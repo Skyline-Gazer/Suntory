@@ -176,3 +176,14 @@ Use small coherent PRs, not one giant PR per batch. Required CI and CodeRabbit r
 ## Remaining verification
 
 No code fixes, tests, CodeRabbit reviews or PRs were executed by this triage setup. Revalidate candidates on the actual product SHA. Report each local and upstream PR's head, checks, review disposition, merge SHA and remaining gaps. Do not mark an unverified or deferred finding as fixed.
+
+## Owner decisions
+
+Recorded 2026-11-28 on the Owner's instruction. They fix the shape of two fixes and authorize remediation work in this session; they do not authorize a release, deployment or upstream merge.
+
+| Finding | Decision | Scope boundary | Implementation |
+| --- | --- | --- | --- |
+| F-95 | Gate, not an error-message change. `--force` must never bypass output-directory ownership: refuse foreign directories, the project root and its ancestors, other protected paths; resolve symlinks before comparing; verify ownership before any destructive step; test only against disposable fixtures. | `scripts/package-skills.mjs` only. `init --force` is outside this finding and out of scope. | [PR #23](https://github.com/markd3ng/Suntory/pull/23), branch `fix/package-skills-force-gate` |
+| F-21 | Gate. Require the starter signal and verify the two `src/assets` SVGs against known starter content or hashes; preserve modified or unidentified assets; never infer ownership from a filename. | `clearStarterFiles()` only; do not widen into other `init` behavior. | [PR #24](https://github.com/markd3ng/Suntory/pull/24), branch `fix/starter-asset-ownership` |
+
+Remediation of the findings in [#9](https://github.com/markd3ng/Suntory/issues/9)–[#14](https://github.com/markd3ng/Suntory/issues/14) proceeds without further approval. Work stops only for a new product decision, a breaking change, a security disclosure, or a blocker that tools cannot resolve.
