@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 
 /**
@@ -99,14 +100,26 @@ function installCommand(
 /**
  * The version actually installed for the project, or null when it is not.
  *
- * A symlink under pnpm's strict layout, so `readFileSync` following it is what
- * finds the real package.json. A missing directory is a normal answer — the
- * project is simply not installed yet — and not an error to report.
+ * Resolved through Node's own lookup so pnpm workspaces and non-hoisted
+ * layouts find the real install location; the direct `node_modules` read
+ * stays as the fallback for packages that do not export their `package.json`
+ * subpath. A missing install is a normal answer — the project is simply not
+ * installed yet — and not an error to report.
  */
 function installedVersion(projectRoot: string, name: string): string | null {
-	const pkg = readPackageJson(
-		join(projectRoot, "node_modules", ...name.split("/"), "package.json"),
-	);
+	let pkg: Record<string, unknown> | null = null;
+	try {
+		pkg = readPackageJson(
+			createRequire(join(projectRoot, "package.json")).resolve(
+				`${name}/package.json`,
+			),
+		);
+	} catch {
+		// Fallback for packages that do not export their `package.json` subpath.
+		pkg = readPackageJson(
+			join(projectRoot, "node_modules", ...name.split("/"), "package.json"),
+		);
+	}
 	return typeof pkg?.version === "string" ? pkg.version : null;
 }
 

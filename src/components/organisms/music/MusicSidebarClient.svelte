@@ -42,14 +42,17 @@ interface Props {
 
 let { options, labels }: Props = $props();
 let runtime = $state<MusicRuntime | null>(null);
-const hasInitialTracks = options.playlist.length > 0;
-const hasMeting =
+// options/labels 是水合时的静态配置；闭包保持对配置的实时读取
+const hasInitialTracks = () => options.playlist.length > 0;
+const hasMeting = () =>
 	(options.provider === "meting" || options.provider === "mixed") &&
 	Boolean(options.meting?.id);
 
+// 初始快照取自水合配置；运行时状态由音乐运行时驱动更新
+// svelte-ignore state_referenced_locally
 let snapshot = $state<MusicSnapshot>({
 	playlist: options.playlist,
-	currentIndex: hasInitialTracks ? 0 : -1,
+	currentIndex: hasInitialTracks() ? 0 : -1,
 	currentTrack: options.playlist[0] ?? null,
 	status: "idle",
 	currentTime: 0,
@@ -57,22 +60,22 @@ let snapshot = $state<MusicSnapshot>({
 	volume: options.defaultVolume,
 	muted: false,
 	mode: options.defaultMode,
-	error: hasInitialTracks || hasMeting ? null : "empty-playlist",
+	error: hasInitialTracks() || hasMeting() ? null : "empty-playlist",
 });
 let playlistOpen = $state(false);
 let playerEl = $state<HTMLElement | null>(null);
 const playlistId = "sidebar-music-playlist";
 
-const modeLabels: Record<PlaybackMode, string> = {
+const modeLabels = $derived<Record<PlaybackMode, string>>({
 	sequence: labels.modeSequence,
 	"repeat-one": labels.modeRepeatOne,
 	shuffle: labels.modeShuffle,
-};
-const modeIcons: Record<PlaybackMode, string> = {
+});
+const modeIcons = $derived<Record<PlaybackMode, string>>({
 	sequence: "material-symbols:repeat-rounded",
 	"repeat-one": "material-symbols:repeat-one-rounded",
 	shuffle: "material-symbols:shuffle-rounded",
-};
+});
 
 const playing = $derived(snapshot.status === "playing");
 const loading = $derived(snapshot.status === "loading");
@@ -80,7 +83,7 @@ const hasTracks = $derived(snapshot.playlist.length > 0);
 // meting 源配置了但尚未发起过请求：此时既不是「正在加载」也不是「歌单为空」，
 // 显示「尚未请求」占位，不能把「尚未请求」谎报成「正在加载」（见 issue #58）。
 const notYetRequested = $derived(
-	hasMeting &&
+	hasMeting() &&
 		!hasTracks &&
 		snapshot.status === "idle" &&
 		snapshot.error === null,
@@ -143,8 +146,8 @@ onMount(() => {
 		// preload: "metadata" —— 组件进入视口时预取歌单元数据（仅元信息，不预取音频）。
 		// 未配置/配置 "none" 时保持按需：等用户播放或展开播放列表才请求。
 		if (
-			hasMeting &&
-			!hasInitialTracks &&
+			hasMeting() &&
+			!hasInitialTracks() &&
 			options.meting?.preload === "metadata" &&
 			playerEl &&
 			typeof IntersectionObserver !== "undefined"
@@ -336,7 +339,7 @@ function setVolume(event: Event): void {
 					size="medium"
 					toggle
 					checked={playing}
-					disabled={!hasTracks && !hasMeting}
+					disabled={!hasTracks && !hasMeting()}
 					onclick={() => void runtime?.toggle()}
 				/>
 			</Tooltip>
@@ -357,7 +360,7 @@ function setVolume(event: Event): void {
 					class="music-player__playlist-toggle"
 					ariaExpanded={playlistOpen}
 					ariaControls={playlistId}
-					disabled={!hasTracks && !hasMeting}
+					disabled={!hasTracks && !hasMeting()}
 					onclick={togglePlaylist}
 				/>
 			</Tooltip>

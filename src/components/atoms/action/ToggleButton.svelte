@@ -22,6 +22,7 @@ let {
 	class: className = "",
 	style = "",
 	onclick,
+	children,
 	onpointerdown,
 }: {
 	checked?: boolean;
@@ -36,6 +37,7 @@ let {
 	style?: string;
 	onclick?: () => void;
 	onpointerdown?: (e: PointerEvent) => void;
+	children?: import("svelte").Snippet;
 } = $props();
 
 function handleClick() {
@@ -56,7 +58,7 @@ function handleClick() {
     onclick={handleClick}
     onpointerdown={onpointerdown}
 >
-    <slot />
+    {@render children?.()}
     {#if label}
         <span class="m3-toggle-button__label">{label}</span>
     {/if}

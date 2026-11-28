@@ -26,6 +26,8 @@ let {
 	oninput = () => {},
 	onblur = () => {},
 	class: className = "",
+	leading,
+	trailing,
 }: {
 	type?: string;
 	placeholder?: string;
@@ -44,6 +46,8 @@ let {
 	oninput?: () => void;
 	onblur?: () => void;
 	class?: string;
+	leading?: import("svelte").Snippet;
+	trailing?: import("svelte").Snippet;
 } = $props();
 
 let focused = $state(false);
@@ -54,7 +58,7 @@ let focused = $state(false);
     class:m3-text-field--error={!!error}
     class:m3-text-field--focused={focused}
 >
-    <span class="m3-text-field__icon"><slot name="leading" /></span>
+    <span class="m3-text-field__icon">{@render leading?.()}</span>
     <div class="m3-text-field__field">
         <input
             {type}
@@ -86,7 +90,7 @@ let focused = $state(false);
             </span>
         {/if}
     </div>
-    <span class="m3-text-field__trailing"><slot name="trailing" /></span>
+    <span class="m3-text-field__trailing">{@render trailing?.()}</span>
     <span class="m3-text-field__underline" aria-hidden="true"></span>
     {#if error}
         <span id={id ? `${id}-error` : undefined} class="m3-text-field__error" aria-live="polite">{error}</span>

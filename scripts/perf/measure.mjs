@@ -2,8 +2,9 @@
  * Shirone Performance Measurement Tool (P3 Observability)
  * Measures LCP, CLS, FCP, TTFB, and DOM ready times across key pages.
  */
-import { chromium } from "@playwright/test";
+
 import { spawn } from "node:child_process";
+import { chromium } from "@playwright/test";
 
 const TEST_PAGES = [
 	{ name: "Home", path: "/" },
@@ -94,6 +95,7 @@ async function main() {
 	const baseUrl = "http://127.0.0.1:4321";
 
 	let serverProcess = null;
+	let exitedBeforeReady = null;
 	try {
 		await fetch(baseUrl);
 	} catch {
@@ -101,14 +103,52 @@ async function main() {
 			previewCmd,
 			["preview", "--host", "127.0.0.1", "--port", "4321"],
 			{
-				stdio: "ignore",
+				// Capture startup diagnostics so an early exit can say why.
+				stdio: ["ignore", "pipe", "pipe"],
 				shell: isWin,
 			},
 		);
+		let startupOutput = "";
+		// A UTF-8 character can be split across chunks; `setEncoding` keeps a
+		// persistent decoder so multibyte diagnostics stay intact.
+		for (const stream of [serverProcess.stdout, serverProcess.stderr]) {
+			stream?.setEncoding("utf8");
+			stream?.on("data", (chunk) => {
+				startupOutput += chunk;
+			});
+		}
+		serverProcess.on("error", (error) => {
+			console.error(
+				`[perf:measure] Failed to start preview server: ${error.message}`,
+			);
+			process.exit(1);
+		});
+		// On Windows a missing command can still spawn successfully (via the
+		// shell) and then die immediately; `stdio` no longer hides the cause,
+		// and waiting for the 20s timeout would misreport it. `close` fires
+		// only once the stdio streams are done, so the captured output is
+		// complete when the diagnostic is built.
+		exitedBeforeReady = new Promise((_, reject) => {
+			serverProcess.once("close", (code, signal) => {
+				const diagnostics = startupOutput.trim().slice(-2000);
+				reject(
+					new Error(
+						`Preview server exited before becoming ready (code: ${code ?? "none"}, signal: ${signal ?? "none"})` +
+							(diagnostics
+								? `\n${diagnostics}`
+								: "\n(startup output was empty)"),
+					),
+				);
+			});
+		});
 	}
 
 	try {
-		await waitForServer(baseUrl + "/");
+		if (exitedBeforeReady) {
+			await Promise.race([waitForServer(`${baseUrl}/`), exitedBeforeReady]);
+		} else {
+			await waitForServer(`${baseUrl}/`);
+		}
 		const browser = await chromium.launch({
 			channel: "chrome",
 			headless: true,

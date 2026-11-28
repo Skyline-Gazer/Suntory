@@ -23,6 +23,8 @@ let {
 	onclick = () => {},
 	trailingLabel = "更多操作",
 	class: className = "",
+	children,
+	trailing,
 }: {
 	variant?: "filled" | "tonal" | "outlined" | "elevated";
 	size?: "xs" | "s" | "m" | "l" | "xl";
@@ -31,6 +33,8 @@ let {
 	onclick?: () => void;
 	trailingLabel?: string;
 	class?: string;
+	children?: import("svelte").Snippet;
+	trailing?: import("svelte").Snippet;
 } = $props();
 </script>
 
@@ -44,7 +48,7 @@ let {
         onclick={onclick}
         {disabled}
     >
-        <span class="m3-split-button__content"><slot /></span>
+        <span class="m3-split-button__content">{@render children?.()}</span>
     </button>
     <button
         type="button"
@@ -56,9 +60,11 @@ let {
         onclick={() => (menuOpen = !menuOpen)}
     >
         <span class="m3-split-button__trailing-icon">
-            <slot name="trailing">
+            {#if trailing}
+                {@render trailing()}
+            {:else}
                 <Icon icon="material-symbols:arrow-drop-down"></Icon>
-            </slot>
+            {/if}
         </span>
     </button>
 </div>
