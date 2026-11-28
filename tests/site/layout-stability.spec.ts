@@ -68,10 +68,17 @@ async function hasVerticalScrollbar(page: Page): Promise<boolean> {
 async function navigateTo(page: Page, path: string) {
 	await page.evaluate((target) => window.swup?.navigate(target), path);
 	await page.waitForFunction((target) => location.pathname === target, path);
-	// Swup 生命周期与 onload 动效收敛：新页面的入场动画播放完毕（opacity 到 1）
+	// Swup 生命周期与 onload 动效收敛：新页面的入场动画播放完毕（opacity 到 1）。
+	// 只判定真正参与渲染的元素：位于 `display:none` 子树里的元素浏览器不会为它
+	// 创建 CSS Animation，opacity 永远停在动画起始值 0，要求它们「动画播完」根本
+	// 无法满足（侧栏过滤后的隐藏 widget、`lg:hidden` 的移动端 footer 都属于此类）。
 	await page.waitForFunction(() =>
 		[...document.querySelectorAll(".onload-animation")].every(
-			(el) => getComputedStyle(el).opacity === "1",
+			(el) =>
+				!el.checkVisibility({
+					checkVisibilityCSS: true,
+					checkContentVisibility: true,
+				}) || getComputedStyle(el).opacity === "1",
 		),
 	);
 }
