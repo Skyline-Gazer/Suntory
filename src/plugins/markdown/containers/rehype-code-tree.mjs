@@ -153,8 +153,8 @@ function renderNavNode(node, level, iconMode) {
 	);
 }
 
-function renderNav(tree, iconMode, title) {
-	const ariaLabel = title ? `${title} 文件导航` : "文件导航";
+function renderNav(tree, iconMode, title, labels) {
+	const ariaLabel = title ? `${title} ${labels.nav}` : labels.nav;
 	return h("nav", { class: "m3-code-tree__nav", "aria-label": ariaLabel }, [
 		h(
 			"ul",
@@ -168,12 +168,27 @@ function renderNav(tree, iconMode, title) {
 	]);
 }
 
-function renderPanels(files, codeChildren, activePath, title) {
-	const panels = files.map((file, index) => {
-		const child = codeChildren[index] ?? h("pre", {}, "");
+function renderPanels(files, codeChildren, activePath, title, labels) {
+	// remark 阶段已为每个代码块写入 data-file-index（回退 data-file-path）；
+	// 按索引配对才能容忍子元素与 files 声明顺序不一致，已配对的从候选池移除。
+	const remaining = [...codeChildren];
+	const pickChild = (file, cleanPath) => {
+		let at = remaining.findIndex(
+			(child) =>
+				String(child.properties?.["data-file-index"]) === String(file.index),
+		);
+		if (at === -1) {
+			at = remaining.findIndex(
+				(child) => child.properties?.["data-file-path"] === cleanPath,
+			);
+		}
+		return at === -1 ? h("pre", {}, "") : remaining.splice(at, 1)[0];
+	};
+	const panels = files.map((file) => {
 		const cleanPath = String(file.path)
 			.replace(/\\/g, "/")
 			.replace(/^\.?\//, "");
+		const child = pickChild(file, cleanPath);
 		const isSelected = cleanPath === activePath;
 		const props = {
 			class: ["m3-code-tree__panel", isSelected ? "" : "hidden"]
@@ -188,7 +203,7 @@ function renderPanels(files, codeChildren, activePath, title) {
 		return h("div", props, [child]);
 	});
 
-	const contentLabel = title ? `${title} 代码` : "代码内容";
+	const contentLabel = title ? `${title} ${labels.content}` : labels.content;
 	return h(
 		"div",
 		{
@@ -200,13 +215,13 @@ function renderPanels(files, codeChildren, activePath, title) {
 	);
 }
 
-function renderHeader(title) {
+function renderHeader(title, labels) {
 	return h("div", { class: "m3-code-tree__header" }, [
 		h("div", { class: "m3-code-tree__header-start" }, [
 			h("span", { class: "m3-code-tree__header-icon", "aria-hidden": "true" }, [
 				createCodeTreeHeaderIcon(),
 			]),
-			h("span", { class: "m3-code-tree__title" }, title || "Project"),
+			h("span", { class: "m3-code-tree__title" }, title || labels.defaultTitle),
 		]),
 		h("div", { class: "m3-code-tree__header-actions" }, [
 			h(
@@ -214,10 +229,10 @@ function renderHeader(title) {
 				{
 					type: "button",
 					class: "m3-code-tree__action-btn m3-code-tree__expand-btn",
-					"aria-label": "放大代码树",
-					"data-expand-label": "放大代码树",
-					"data-collapse-label": "退出放大",
-					title: "放大代码树",
+					"aria-label": labels.expand,
+					"data-expand-label": labels.expand,
+					"data-collapse-label": labels.collapse,
+					title: labels.expand,
 				},
 				[
 					h("span", { class: "m3-code-tree__icon-expand" }, [
@@ -236,7 +251,14 @@ export function CodeTreeComponent(properties, children) {
 	const title = resolveTitle(properties?.title);
 	const height = resolveHeight(properties?.height);
 	const iconMode = resolveIconMode(properties?.icon);
-
+	// 无障碍标签由 markdown-processor 注入（i18n），此处仅为独立调用兜底
+	const labels = {
+		nav: properties?.["label-nav"] ?? "File navigation",
+		content: properties?.["label-content"] ?? "Code content",
+		expand: properties?.["label-expand"] ?? "Expand code tree",
+		collapse: properties?.["label-collapse"] ?? "Collapse code tree",
+		defaultTitle: properties?.["label-default-title"] ?? "Project",
+	};
 	let files = [];
 	if (properties?.files) {
 		try {
@@ -297,9 +319,9 @@ export function CodeTreeComponent(properties, children) {
 	}
 
 	const tree = buildCodeFileTree(files, activePath);
-	const header = renderHeader(title);
-	const nav = renderNav(tree, iconMode, title);
-	const main = renderPanels(files, codeChildren, activePath, title);
+	const header = renderHeader(title, labels);
+	const nav = renderNav(tree, iconMode, title, labels);
+	const main = renderPanels(files, codeChildren, activePath, title, labels);
 
 	const bodyChildren = [nav, main];
 	const containerChildren = [
