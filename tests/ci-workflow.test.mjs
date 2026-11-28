@@ -62,3 +62,43 @@ test("lighthouse budgets execute on a schedule and on dispatch", () => {
 	);
 });
 
+test("browser shards pin their dev server port instead of racing for 4321", () => {
+	// F-7x flake: every shard started `astro dev --port 4321`, so when the port
+	// was busy Astro fell back to a random port while Playwright still talked to
+	// 4321 — i.e. whatever foreign dev server owned it. The port must come from
+	// E2E_PORT, the runner must clear leftover background servers, and CI must
+	// never reuse a server it did not start.
+	const config = readFileSync(join(ROOT, "playwright.config.ts"), "utf8");
+	assert.match(config, /process\.env\.E2E_PORT/);
+	assert.match(config, /--port \$\{e2ePort\} --host/);
+	assert.match(config, /baseURL: e2eOrigin/);
+	assert.match(config, /url: e2eOrigin/);
+	assert.match(config, /reuseExistingServer: !process\.env\.CI/);
+
+	const shardScript = readFileSync(
+		join(ROOT, "scripts", "ci", "run-style-regressions.sh"),
+		"utf8",
+	);
+	assert.match(
+		shardScript,
+		/export E2E_PORT="\$\{E2E_PORT:-4321\}"/,
+		"the shard runner must pass an explicit dev port to Playwright",
+	);
+	assert.match(
+		shardScript,
+		/astro dev stop/,
+		"the shard runner must stop leftover background dev servers so the port is free",
+	);
+
+	const workflow = parse(readFileSync(CI_WORKFLOW, "utf8"));
+	const steps = Object.values(workflow.jobs).flatMap((job) => job.steps ?? []);
+	const shardStep = steps.find(
+		(step) =>
+			typeof step.run === "string" &&
+			step.run.includes("scripts/ci/run-style-regressions.sh"),
+	);
+	assert.ok(
+		shardStep,
+		"style shards must run through the port-pinning shard script",
+	);
+});
