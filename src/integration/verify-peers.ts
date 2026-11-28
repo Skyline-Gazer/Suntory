@@ -59,41 +59,12 @@ export interface PeerRequirement {
 	reason: string;
 }
 
-export const PEER_REQUIREMENTS: readonly PeerRequirement[] = [
-	{
-		name: "astro",
-		tier: "runtime",
-		reason: "the project's `astro.config.mjs` imports it",
-	},
-	{
-		name: "svelte",
-		tier: "runtime",
-		reason:
-			"`@astrojs/svelte` (which `astro.config.mjs` imports) declares `svelte` a peer dependency, so it must resolve from the project root",
-	},
-	{
-		name: "@astrojs/svelte",
-		tier: "runtime",
-		reason:
-			"`astro.config.mjs` imports it to register the integration, so it must resolve from the project root",
-	},
-	{
-		name: "sharp",
-		tier: "runtime",
-		reason:
-			"Astro's image service imports it from the project root, and its native bindings must be version-matched",
-	},
-	{
-		name: "@astrojs/check",
-		tier: "tooling",
-		reason: "only `astro check` needs it — `build` and `dev` do not",
-	},
-	{
-		name: "typescript",
-		tier: "tooling",
-		reason: "only `astro check` needs it — `build` and `dev` do not",
-	},
-];
+export { PEER_REQUIREMENTS, requiredRanges } from "./peer-ranges.mjs";
+import {
+	PEER_REQUIREMENTS,
+	readPackageJson,
+	requiredRanges,
+} from "./peer-ranges.mjs";
 
 export interface PeerViolation {
 	name: string;
@@ -107,11 +78,12 @@ export interface PeerViolation {
 	stale: boolean;
 }
 
-// The range engine is shared with `cli.mjs`, which repairs the ranges this
-// module reports. Two copies used to live, one per file, and they drifted three
-// times: the integration rejected `astro: <7.3.5` while `init --update` left it
-// alone, and it bumped `^7.3.0` although that range still has a valid
-// intersection. See `version-range.mjs` for why it is a `.mjs`.
+// The range engine and the requirement list are shared with `cli.mjs`,
+// which repairs the ranges this module reports. Two copies used to live,
+// one per file, and they drifted three times: the integration rejected
+// `astro: <7.3.5` while `init --update` left it alone, and it bumped
+// `^7.3.0` although that range still has a valid intersection. See
+// `version-range.mjs` for why it is a `.mjs`.
 import { rangesIntersect, versionSatisfies } from "./version-range.mjs";
 
 /** Turn `"pnpm add x@^1"` into something safe to paste into a shell. */
@@ -132,15 +104,6 @@ function installCommand(
 	return `${manager} ${specs.join(" ")}`;
 }
 
-function readPackageJson(file: string): Record<string, unknown> | null {
-	try {
-		const parsed = JSON.parse(readFileSync(file, "utf8"));
-		return typeof parsed === "object" && parsed !== null ? parsed : null;
-	} catch {
-		return null;
-	}
-}
-
 /**
  * The version actually installed for the project, or null when it is not.
  *
@@ -153,34 +116,6 @@ function installedVersion(projectRoot: string, name: string): string | null {
 		join(projectRoot, "node_modules", ...name.split("/"), "package.json"),
 	);
 	return typeof pkg?.version === "string" ? pkg.version : null;
-}
-
-/**
- * The ranges the theme needs, read from the package being run.
- *
- * `peerDependencies` is the published shape; `dependencies` and
- * `devDependencies` are the source-repo shape, where everything is declared
- * flat. Both are consulted so the same code works in either mode, and an
- * unparseable manifest simply yields no requirement rather than a crash.
- */
-function requiredRanges(packageRoot: string): Map<string, string> {
-	const pkg = readPackageJson(join(packageRoot, "package.json"));
-	const sources = [
-		pkg?.peerDependencies,
-		pkg?.dependencies,
-		pkg?.devDependencies,
-	];
-	const ranges = new Map<string, string>();
-	for (const source of sources) {
-		if (typeof source !== "object" || source === null) continue;
-		for (const [name, range] of Object.entries(
-			source as Record<string, unknown>,
-		)) {
-			if (typeof range === "string" && !ranges.has(name))
-				ranges.set(name, range);
-		}
-	}
-	return ranges;
 }
 
 export interface VerifyPeerRequirementsOptions {

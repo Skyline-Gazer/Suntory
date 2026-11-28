@@ -30,6 +30,7 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 // Shared with `src/integration/verify-peers.ts`. See `version-range.mjs`
 // for why it is a `.mjs` and not a `.ts`.
+import { PEER_REQUIREMENTS, requiredRanges } from "./peer-ranges.mjs";
 import { rangesIntersect } from "./version-range.mjs";
 
 const PACKAGE_ROOT = resolve(fileURLToPath(import.meta.url), "../..");
@@ -531,14 +532,23 @@ const ICONIFY_SET_PACKAGES = [
 	"@iconify-json/twemoji",
 ];
 
-/** Read the theme's declared peer dependencies. */
-async function themePeers() {
-	try {
-		const raw = await readFile(join(PACKAGE_ROOT, "package.json"), "utf8");
-		return JSON.parse(raw).peerDependencies ?? {};
-	} catch {
-		return {};
+/**
+ * The theme's project-root requirements, as `verify-peers.ts` reads them.
+ *
+ * Only the names `PEER_REQUIREMENTS` enforces are genuine project-root
+ * requirements: the theme's own runtime dependencies install with the theme
+ * itself and must not land in the user's `package.json`. The three-source
+ * read (`peerDependencies` first, then `dependencies`/`devDependencies`)
+ * is what makes `init` from a source checkout repair the same manifest the
+ * published package would.
+ */
+function themePeers() {
+	const ranges = requiredRanges(PACKAGE_ROOT);
+	const peers = {};
+	for (const { name } of PEER_REQUIREMENTS) {
+		if (ranges.has(name)) peers[name] = ranges.get(name);
 	}
+	return peers;
 }
 
 /**
