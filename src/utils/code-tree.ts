@@ -7,6 +7,7 @@ let lastFocusedExpandBtn: HTMLElement | null = null;
 let originalCodeTreePlaceholder: HTMLDivElement | null = null;
 let mountedCodeTree: HTMLElement | null = null;
 let unlockPageScroll: (() => void) | null = null;
+let modalNavigateDismiss: (() => void) | null = null;
 
 function setExpandButtonState(
 	button: HTMLButtonElement,
@@ -111,6 +112,17 @@ function closeCodeTreeModal(): void {
 
 	const dialog = activeModalDialog;
 	const restoreDom = () => {
+		// 关闭动画期间又打开了新弹窗时，共享状态已归新弹窗所有；
+		// 这里只丢弃这段延迟回调所属的旧 dialog，绝不清全局状态。
+		if (activeModalDialog !== dialog) {
+			if (dialog.open) dialog.close();
+			dialog.remove();
+			return;
+		}
+		if (modalNavigateDismiss) {
+			window.swup?.hooks.off?.("visit:start", modalNavigateDismiss);
+			modalNavigateDismiss = null;
+		}
 		if (mountedCodeTree && originalCodeTreePlaceholder?.parentNode) {
 			originalCodeTreePlaceholder.parentNode.replaceChild(
 				mountedCodeTree,
@@ -150,6 +162,19 @@ function closeCodeTreeModal(): void {
 	}
 }
 
+/** 弹窗挂在 document.body（Swup 容器之外），导航开始时必须收掉，否则滚动锁泄漏 */
+function armNavigateDismiss(): void {
+	if (!window.swup?.hooks.once) return;
+	if (modalNavigateDismiss) {
+		window.swup?.hooks.off?.("visit:start", modalNavigateDismiss);
+	}
+	modalNavigateDismiss = () => {
+		modalNavigateDismiss = null;
+		closeCodeTreeModal();
+	};
+	window.swup.hooks.once("visit:start", modalNavigateDismiss);
+}
+
 function openCodeTreeModal(
 	codeTree: HTMLElement,
 	triggerBtn: HTMLButtonElement,
@@ -173,6 +198,7 @@ function openCodeTreeModal(
 
 	document.body.appendChild(dialog);
 	activeModalDialog = dialog;
+	armNavigateDismiss();
 
 	// Backdrop click handler
 	dialog.addEventListener("click", (event) => {
