@@ -1,8 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { registerPersistentShellSync } from "./feature-page";
+import { skillsConfig } from "../../src/config/skillsConfig";
+import { resolveSkillsData } from "../../src/utils/feature-data";
 
-const SKILL_COUNT = 21;
-const FRONTEND_COUNT = 8;
+// 计数从配置与数据源推导，避免内容增删时硬编码计数失真（F-77）。
+const SKILL_COUNT = resolveSkillsData(skillsConfig).length;
+const FRONTEND_COUNT = resolveSkillsData(skillsConfig).filter(
+	(skill) => skill.category === "frontend",
+).length;
 
 test.describe("技能页", () => {
 	test.beforeEach(async ({ page }) => {
@@ -17,7 +22,7 @@ test.describe("技能页", () => {
 		);
 		await expect(page.locator(".page-header__title")).toHaveText("Skills");
 		await expect(page.locator(".skills-section__count")).toHaveText(
-			"21 skills",
+			`${SKILL_COUNT} skills`,
 		);
 
 		const typescript = page.locator(".skill-card", { hasText: "TypeScript" });

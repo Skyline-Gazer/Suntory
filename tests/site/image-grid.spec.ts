@@ -1,5 +1,18 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+
+// 画廊网格数量从示例文章源内容推导（排除代码块示例中的 :::grid 文本），
+// 避免内容增删时硬编码计数失真（F-77）。
+const GRID_COUNT = (() => {
+	const source = readFileSync(
+		resolve("src/content/posts/image-grid-demo/index.md"),
+		"utf8",
+	);
+	const withoutFences = source.replace(/^```[\s\S]*?^```/gm, "");
+	return withoutFences.match(/^:::grid\b/gm)?.length ?? 0;
+})();
 
 /**
  * Markdown 图片画廊（:::grid）端到端测试 — 基于 image-grid-demo 示例文章
@@ -21,8 +34,8 @@ async function openPost(page: import("@playwright/test").Page) {
 		),
 	);
 	const grids = page.locator(".custom-md .image-grid");
-	// 示例文章共 19 个画廊网格
-	await expect(grids).toHaveCount(19);
+	// 画廊网格数量见文件头 GRID_COUNT（从示例文章源内容推导）
+	await expect(grids).toHaveCount(GRID_COUNT);
 	return grids;
 }
 
@@ -293,7 +306,7 @@ test.describe("Markdown image grid gallery", () => {
 		await page.waitForURL(`**${POST_PATH}`);
 
 		const grids = page.locator(".custom-md .image-grid");
-		await expect(grids).toHaveCount(19);
+		await expect(grids).toHaveCount(GRID_COUNT);
 		await expect(page.locator("html")).toHaveAttribute(
 			"data-fancybox-ready",
 			"true",

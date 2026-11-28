@@ -1,8 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { registerPersistentShellSync } from "./feature-page";
+import { timelineConfig } from "../../src/config/timelineConfig";
+import { resolveTimelineData } from "../../src/utils/feature-data";
 
-const TOTAL_COUNT = 5;
-const MILESTONE_COUNT = 1;
+// 计数从配置与数据源推导，避免内容增删时硬编码计数失真（F-77）。
+const timelineItems = resolveTimelineData(timelineConfig);
+const TOTAL_COUNT = timelineItems.length;
+const MILESTONE_COUNT = timelineItems.filter(
+	(item) => item.category === "milestone",
+).length;
 
 test.describe("时间线页", () => {
 	test.beforeEach(async ({ page }) => {
