@@ -184,7 +184,7 @@ pnpm content:status             # 状态体检：检查内容源连接、文件�
 pnpm content:status --remote    # 额外检查远端 Git 仓库连接与最新版本（会联网）
 pnpm content:export             # 预演反向导出计划（不修改磁盘文件）
 pnpm content:clean              # 预演重置还原计划（不修改磁盘文件）
-node --test tests/content/*.test.mjs  # 运行内容分离全套单元测试
+node --test --test-concurrency=1 tests/content/*.test.mjs  # 运行内容分离全套单元测试（用例改写 user-config.ts，必须串行，见 .github/workflows/ci.yml）
 npx.cmd astro check             # 检查全站 TypeScript 与 Astro 类型（0 error）
 pnpm build                      # 执行完整生产打包构建
 ```
