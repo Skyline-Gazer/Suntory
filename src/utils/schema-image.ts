@@ -9,7 +9,7 @@ import { url } from "./url-utils";
 // 本模块只被服务端 .astro 组件导入（构建期），不要被客户端 .svelte 引用，
 // 否则会把 import.meta.glob（Vite 构建期特性）连带进客户端 bundle。
 const projectImages = import.meta.glob<ImageMetadata>(
-	"/src/**/*.{png,jpg,jpeg,webp,avif,gif,svg}",
+	"../**/*.{png,jpg,jpeg,webp,avif,gif,svg}",
 	{ import: "default" },
 );
 
@@ -22,11 +22,11 @@ export async function loadLocalImage(
 	const full = path
 		.normalize(path.join(basePath || "", rel))
 		.replace(/\\/g, "/");
-	const key = `/src/${full}`;
+	const key = `../${full}`;
 	const loader = projectImages[key];
 	if (!loader) {
 		console.error(
-			`[schema-image] 图片资源未找到: ${key}（src="${src}", basePath="${basePath}"）`,
+			`[schema-image] 图片资源未找到: ${full}（src="${src}", basePath="${basePath}"）`,
 		);
 		return null;
 	}

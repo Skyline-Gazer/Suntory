@@ -1,6 +1,6 @@
+import { readFileSync } from "node:fs";
 import { h } from "hastscript";
 import { visit } from "unist-util-visit";
-import plantumlThemeScript from "./plantuml-theme-switch.js?raw";
 import {
 	DIAGRAM_CONTAINER,
 	DIAGRAM_WRAPPER,
@@ -9,6 +9,8 @@ import {
 	PLANTUML_WRAPPER,
 } from "./utils/diagramConstants.js";
 import { extractText } from "./utils/extractText.js";
+
+const plantumlThemeScript = readFileSync(new URL("./plantuml-theme-switch.js", import.meta.url), "utf8");
 
 /**
  * 生成当前 HAST 节点的随机 id，避免同一页多个图表冲突。

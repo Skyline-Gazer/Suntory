@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import * as fs from "node:fs";
 import type { APIContext, GetStaticPaths } from "astro";
 import type { FontDetails } from "takumi-js";
-import { ImageResponse } from "takumi-js/response";
 import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { removeFileExtension } from "@/utils/url-utils";
@@ -32,14 +31,15 @@ export const getStaticPaths: GetStaticPaths = async () => {
 // 该包把 CJK 按 unicode-range 切成百余个分片，Takumi 用 subsetOf + subsetRank 把它们
 // 组织成同一个逻辑家族（font-family: subsetOf 会展开到全部分片）。
 const OG_FONT_FAMILY = "Noto Sans SC";
-const OG_FONT_DIR = "node_modules/@fontsource-variable/noto-sans-sc";
+declare const __FIREFLY_OG_FONT_DIR__: string;
+declare const __FIREFLY_OG_RENDERER__: string;
 let ogFonts: FontDetails[] | undefined;
 
 const loadOgFonts = (): FontDetails[] => {
 	if (ogFonts) return ogFonts;
 
 	const unicodeRanges: Record<string, string> = JSON.parse(
-		fs.readFileSync(`${OG_FONT_DIR}/unicode.json`, "utf-8"),
+		fs.readFileSync(`${__FIREFLY_OG_FONT_DIR__}/unicode.json`, "utf-8"),
 	);
 
 	const fonts: FontDetails[] = Object.entries(unicodeRanges).map(
@@ -54,7 +54,7 @@ const loadOgFonts = (): FontDetails[] => {
 			return {
 				name,
 				data: fs.readFileSync(
-					`${OG_FONT_DIR}/files/noto-sans-sc-${name}-wght-normal.woff2`,
+					`${__FIREFLY_OG_FONT_DIR__}/files/noto-sans-sc-${name}-wght-normal.woff2`,
 				),
 				subsetOf: OG_FONT_FAMILY,
 				subsetRank: starts.length > 0 ? Math.min(...starts) : 0,
@@ -240,6 +240,10 @@ export async function GET({
 	});
 
 	const description = post.data.description;
+	// Keep Takumi's native binding resolution relative to the installed renderer.
+	const { ImageResponse }: typeof import("takumi-js/response") = await import(
+		/* @vite-ignore */ __FIREFLY_OG_RENDERER__
+	);
 
 	return new ImageResponse(
 		{

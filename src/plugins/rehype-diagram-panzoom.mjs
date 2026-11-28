@@ -1,7 +1,9 @@
+import { readFileSync } from "node:fs";
 import { h } from "hastscript";
 import { visit } from "unist-util-visit";
-import clientScript from "./diagram-panzoom-script.js?raw";
 import { DIAGRAM_CONTAINER } from "./utils/diagramConstants.js";
+
+const clientScript = readFileSync(new URL("./diagram-panzoom-script.js", import.meta.url), "utf8");
 
 /** 已注入脚本的 tree 集合，避免同一 tree 多次注入 */
 const injectedTrees = new WeakSet();

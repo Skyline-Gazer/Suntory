@@ -1,0 +1,8 @@
+---
+import DefaultLayout from "firefly/MainGridLayout.astro";
+---
+<DefaultLayout {...Astro.props}>
+  <slot slot="head" name="head" />
+  <span hidden data-site-layout="active"></span>
+  <slot />
+</DefaultLayout>

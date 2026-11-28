@@ -40,6 +40,8 @@ const pages = resolvePageToggles({
 	sponsor: true,
 });
 
+declare const __FIREFLY_SITE__: Pick<Partial<SiteConfig>, "title" | "subtitle" | "site_url"> | undefined;
+
 export const siteConfig: SiteConfig = {
 	// 站点标题
 	title: "Firefly",
@@ -362,4 +364,5 @@ export const siteConfig: SiteConfig = {
 
 	// 页面开关配置，在本配置文件顶部pages定义
 	pages,
+	...(typeof __FIREFLY_SITE__ === "undefined" ? {} : __FIREFLY_SITE__),
 };
