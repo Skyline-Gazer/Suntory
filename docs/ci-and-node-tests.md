@@ -42,7 +42,7 @@ is needed.
 
 The main `ci.yml` runs quality checks, diagnostics, Node unit tests, a Node 26.13.0 production build, and the cross-repository package-mode validation for every PR and push. Only the Playwright browser suites are path-gated.
 
-`pnpm test` discovers browser specs under `tests/site/`. Run `node --test "tests/**/*.test.mjs"` for the separate Node suite.
+`pnpm test` discovers browser specs under `tests/site/`. Run `node --test --test-concurrency=1 "tests/**/*.test.mjs"` for the separate Node suite. Keep `--test-concurrency=1`: several suites under `tests/content/` drive `scripts/content/config-overlay.mjs` against the tracked `src/user/user-config.ts`, so running test files concurrently lets one file read another's residual overlay (13 spurious failures on an 8-core machine, green when serialized).
 
 - For a PR, changed paths are computed from the base SHA to the PR merge commit; for a push, from the event's `before` SHA to the current commit. Manual dispatches and new-branch pushes select both browser suites. The Shirones package-mode job is unconditional and runs on every workflow trigger.
 - `tests/fixtures/**` selects the comment suite. Source, dependencies, runtime/build config, scripts, public assets, and workflow changes select both browser suites. Fast paths are limited to explicit documentation/Markdown patterns and the Node-test globs (`tests/*.test.mjs`, `tests/*/*.test.mjs`). Bash `*` can match `/`, so the second pattern also matches deeper paths such as `tests/plugins/markdown/katex-version.test.mjs`; these globs are not limited to one directory level. Unrecognized paths fail closed and select both browser suites; mixed changes take the most conservative selection.
@@ -62,7 +62,7 @@ After changing Markdown processing, i18n modules, or test loading paths, run:
 pnpm.cmd exec biome ci ./src
 npx.cmd astro check
 pnpm.cmd check:manifest
-node --test "tests/**/*.test.mjs"
+node --test --test-concurrency=1 "tests/**/*.test.mjs"
 git diff --check
 ```
 

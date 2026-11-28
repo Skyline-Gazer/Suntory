@@ -37,8 +37,39 @@ test("Windows leg runs the full unit suite, not a hand-picked subset", () => {
 	const windowsJob = workflow.jobs["windows-paths"];
 	assert.ok(windowsJob, "windows-paths job must exist");
 	const runStep = windowsJob.steps.at(-1);
-	assert.equal(runStep.run, 'node --test "tests/**/*.test.mjs"');
-	assert.doesNotMatch(runStep.run, /\btests\/[\w-]+\.test\.mjs tests\//);
+	assert.match(
+		runStep.run,
+		/^node --test --test-concurrency=1 "tests\/\*\*\/\*\.test\.mjs"$/,
+		"the Windows leg must run the whole suite, one test file at a time",
+	);
+});
+
+test("unit suite runs one test file at a time", () => {
+	// Node executes test files concurrently by default (one per core). Several
+	// suites under tests/content/ drive scripts/content/config-overlay.mjs
+	// against the tracked src/user/user-config.ts, so a parallel run lets one
+	// file read another's residual overlay: 13 spurious failures on an 8-core
+	// box, green when serialized.
+	const workflow = parse(readFileSync(CI_WORKFLOW, "utf8"));
+	const unitSteps = Object.entries(workflow.jobs).flatMap(([job, spec]) =>
+		(spec.steps ?? [])
+			.filter(
+				(step) =>
+					typeof step.run === "string" && step.run.includes("node --test"),
+			)
+			.map((step) => [job, step]),
+	);
+	assert.ok(
+		unitSteps.length >= 2,
+		"expected the diagnostics and Windows legs to run the unit suite",
+	);
+	for (const [job, step] of unitSteps) {
+		assert.match(
+			step.run,
+			/--test-concurrency=1/,
+			`the ${job} unit suite must not run test files concurrently`,
+		);
+	}
 });
 
 test("lighthouse budgets execute on a schedule and on dispatch", () => {
