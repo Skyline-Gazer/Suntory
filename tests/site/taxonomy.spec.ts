@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 import { parse as parseYaml } from "yaml";
+import { normalizeTags } from "../../src/utils/taxonomy-utils";
 
 // 标签计数从内容源推导，与 utils/content-utils 的 getTagList 同口径
 // （开发服务器包含草稿），避免内容增删时硬编码计数失真（F-77）。
@@ -25,7 +26,9 @@ const collectTags = (): string[] => {
 					: data.tags
 						? [data.tags]
 						: [];
-				tags.push(...list.map(String));
+				// 与运行时 getTagList 同一套归一化（trim、丢弃空串、同一篇内去重），
+				// 否则带空格或重复的前置元数据标签会让计数断言悄悄失真（F-77）。
+				tags.push(...normalizeTags(list.map(String)));
 			}
 		}
 	};

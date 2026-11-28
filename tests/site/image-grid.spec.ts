@@ -10,7 +10,9 @@ const GRID_COUNT = (() => {
 		resolve("src/content/posts/image-grid-demo/index.md"),
 		"utf8",
 	);
-	const withoutFences = source.replace(/^```[\s\S]*?^```/gm, "");
+	// ``` 与 ~~~ 都是 CommonMark 围栏，只剥一种会把示例里的缩进当成真 gallery
+	// 块统计进来（F-77）。
+	const withoutFences = source.replace(/^("```"|"~~~")[\s\S]*?^\1/gm, "");
 	return withoutFences.match(/^:::grid\b/gm)?.length ?? 0;
 })();
 
