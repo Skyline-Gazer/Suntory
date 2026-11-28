@@ -76,11 +76,16 @@ test.describe("sidebar calendar widget", () => {
 		maxClicks = 40,
 	) {
 		for (let i = 0; i < maxClicks; i++) {
-			if ((await title(page).textContent())?.trim() === target) return;
+			const current = (await title(page).textContent())?.trim();
+			if (current === target) return;
 			await prevBtn(page).click();
+			// 切月是异步的：等标题离开当前月即可，是否到达 target 由下一轮判断
 			await expect
-				.poll(() => title(page).textContent()?.trim(), { timeout: 1000 })
-				.toBe(target);
+				.poll(
+					async () => (await title(page).textContent())?.trim(),
+					{ timeout: 1000 },
+				)
+				.not.toBe(current);
 		}
 		throw new Error(`month ${target} not reached`);
 	}
