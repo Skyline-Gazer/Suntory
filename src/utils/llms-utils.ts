@@ -126,14 +126,21 @@ export function dropDisabledCorePages(
 	return (corePages ?? []).filter((page) => {
 		if (/^https?:\/\//i.test(page.url)) return true;
 		// 查询串与锚点不参与页面匹配（"/about#bio" 的页面是 "about"）；
-		// 按 WHATWG 语义消解 "." / ".." 段：内部空段是真实段、可被 ".." 弹出
-		// （"/posts//../about/" 解析为 "/posts/about/"，而非 "/about/"），
-		// 之后取第一个非空段作为页面名。
+		// 按 WHATWG 语义消解 "." / ".." 段（含 %2e 编码形式）：
+		// 单点段为 ".", "%2e"；双点段为 "..", ".%2e", "%2e.", "%2e%2e"（大小写不敏感）。
+		// 内部空段是真实段、可被 ".." 弹出（"/posts//../about/" 解析为
+		// "/posts/about/"，而非 "/about/"），之后取第一个非空段作为页面名。
 		const path = page.url.split(/[?#]/, 1)[0] ?? "";
 		const stack: string[] = [];
 		for (const part of path.split("/")) {
-			if (part === ".") continue;
-			if (part === "..") {
+			const dot = part.toLowerCase();
+			if (dot === "." || dot === "%2e") continue;
+			if (
+				dot === ".." ||
+				dot === ".%2e" ||
+				dot === "%2e." ||
+				dot === "%2e%2e"
+			) {
 				stack.pop();
 				continue;
 			}
