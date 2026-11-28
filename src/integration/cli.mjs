@@ -1338,11 +1338,18 @@ async function clearStarterFiles() {
 
 // ══ State check: `init` on an already-initialised project ══════════════════
 
-/** Recursively list relative file paths (POSIX separators) under `dir`. */
 async function listRelative(dir, { skipHidden = false } = {}) {
+	let entries;
+	try {
+		entries = await readdir(dir, { withFileTypes: true });
+	} catch {
+		// An unreadable directory (permission error, not just a hidden name)
+		// is skipped so the scan never aborts `init`; readable siblings are
+		// still reported.
+		return [];
+	}
 	const out = [];
-	if (!existsSync(dir)) return out;
-	for (const entry of await readdir(dir, { withFileTypes: true })) {
+	for (const entry of entries) {
 		// Hidden entries are excluded before recursion, so an unreadable
 		// hidden directory (e.g. `src/pages/.private`) never aborts the scan.
 		if (skipHidden && entry.name.startsWith(".")) continue;

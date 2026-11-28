@@ -875,6 +875,25 @@ test("init skips hidden directories when scanning for starter page leftovers", (
 	assert.doesNotMatch(result.stdout, /\.private/);
 });
 
+test("init skips unreadable directories and keeps readable sibling leftovers", (t) => {
+	if (process.platform === "win32" || process.getuid?.() === 0) t.skip();
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	const unreadable = join(fixture.project, "src/pages/private");
+	mkdirSync(unreadable, { recursive: true });
+	mkdirSync(join(fixture.project, "src/pages/blog"), { recursive: true });
+	writeFileSync(
+		join(fixture.project, "src/pages/blog/[tag].astro"),
+		"---\n---\n",
+	);
+	chmodSync(unreadable, 0o000);
+
+	const result = fixture.runInit();
+	chmodSync(unreadable, 0o755);
+	assert.equal(result.status, 0, result.stderr);
+	assert.match(result.stdout, /still contains blog\/\[tag\]\.astro/);
+});
+
 test("init reports nested starter pages as leftovers, not just top-level files", (t) => {
 	const fixture = createFixture();
 	t.after(() => fixture.cleanup());
