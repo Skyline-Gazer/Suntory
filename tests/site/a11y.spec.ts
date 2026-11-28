@@ -100,7 +100,12 @@ async function openSitePage(
 	await page.waitForFunction(
 		() =>
 			[...document.querySelectorAll("astro-island")].every(
-				(el) => el.childElementCount > 0,
+				(el) =>
+					el.childElementCount > 0 ||
+					// ContextMenu 在右键前合法渲染为空，永远不会挂出子节点
+					el
+						.getAttribute("component-url")
+						?.endsWith("ContextMenu.svelte"),
 			),
 		undefined,
 		{ timeout: 15_000 },
