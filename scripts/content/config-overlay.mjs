@@ -469,10 +469,49 @@ export function syncUserConfig({
 	// 变成 CRLF；按原始字节比较会让每次同步都判定为「有改动」。
 	const changed = current.split("\r\n").join("\n") !== source;
 	const needsCheck = entries.length > 0 && validated !== digest;
-
 	if (changed) {
 		mkdirSync(dirname(targetPath), { recursive: true });
 		writeAtomically(targetPath, source);
+	}
+	let restoreNow = null;
+	let cleanupHandlers = null;
+	if (dryRun && changed) {
+		// dry-run 在「落盘→校验→还原」之间可能收到 SIGINT/SIGTERM：默认处置会直接
+		// 终止进程，把临时生成的配置留在仓库里（F-81）。挂一次性信号守卫，先还原
+		// 再按原信号退出；还原失败必须以非零退出，避免残留被当成成功。
+		let restored = false;
+		restoreNow = () => {
+			if (restored) return true;
+			restored = true;
+			try {
+				if (existedBefore) writeAtomically(targetPath, current);
+				else rmSync(targetPath, { force: true });
+				return true;
+			} catch (error) {
+				console.error(
+					`config-overlay: 无法还原 ${targetPath}，请手动恢复：${error?.message ?? error}`,
+				);
+				return false;
+			}
+		};
+		for (const signal of ["SIGINT", "SIGTERM"]) {
+			process.once(signal, () => {
+				if (restoreNow()) process.kill(process.pid, signal);
+				else process.exit(1);
+			});
+		}
+		const exitHandler = () => {
+			restoreNow();
+		};
+		process.once("exit", exitHandler);
+		// 只注销 exit 钩子；SIGINT/SIGTERM 的 once 处理器故意保留——若信号落在
+		// typeCheckModule 的 execFileSync 阻塞期间，Node 只在事件循环恢复后才投递，
+		// 且循环若无后续工作会在投递前退出（信号被吞、进程以 0 退出）。setImmediate
+		// 给排队信号一个循环回合，让处理器跑幂等还原并按原信号退出（F-81）。
+		cleanupHandlers = () => {
+			process.removeListener("exit", exitHandler);
+			setImmediate(() => {});
+		};
 	}
 	try {
 		// 校验读的是磁盘上的文件，所以必须发生在落盘之后。
@@ -489,10 +528,9 @@ export function syncUserConfig({
 		}
 	} finally {
 		// dry-run 先写后还原，净效果仍是「校验了，但没改动仓库」。
-		if (dryRun && changed) {
-			if (existedBefore) writeAtomically(targetPath, current);
-			else rmSync(targetPath, { force: true });
-		}
+		// 先注销信号守卫再还原，避免守卫与正常路径重复还原。
+		cleanupHandlers?.();
+		if (dryRun && changed) restoreNow?.();
 	}
 
 	const files = entries.map((entry) => entry.file);
