@@ -1,4 +1,8 @@
-import { appendFile, rm, writeFile } from "node:fs/promises";
+import { rmSync, writeFileSync } from "node:fs";
+import { appendFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+
+import { registerCrashCleanup } from "./crash-cleanup.mjs";
 
 // Created only by this spec and removed afterwards; never ship demo content.
 const file = new URL(
@@ -6,6 +10,15 @@ const file = new URL(
 	import.meta.url,
 );
 let owned = false;
+let unregister;
+
+function removeSync() {
+	if (!owned) return;
+	unregister?.();
+	unregister = undefined;
+	owned = false;
+	rmSync(fileURLToPath(file), { force: true });
+}
 
 export async function createEncryptedMoment() {
 	const frontmatter = [
@@ -31,9 +44,21 @@ export async function createEncryptedMoment() {
 		"Second protected paragraph.",
 		"",
 	].join("\n");
-	// `wx` fails instead of overwriting a file the developer put there.
-	await writeFile(file, frontmatter, { flag: "wx" });
+	try {
+		// `wx` fails instead of overwriting a file the developer put there.
+		writeFileSync(fileURLToPath(file), frontmatter, { flag: "wx" });
+	} catch (error) {
+		if (/** @type {NodeJS.ErrnoException} */ (error).code === "EEXIST") {
+			throw new Error(
+				`Residual encrypted-moment probe exists; delete it before rerunning: ${fileURLToPath(file)}`,
+				{ cause: error },
+			);
+		}
+		throw error;
+	}
 	owned = true;
+	// Crash guard: a mid-run abort must not leave probe content in src/.
+	unregister = registerCrashCleanup(removeSync);
 }
 
 // Changes the file without changing what it renders, so the dev server syncs
@@ -43,7 +68,5 @@ export async function touchEncryptedMoment() {
 }
 
 export async function removeEncryptedMoment() {
-	if (!owned) return;
-	await rm(file, { force: true });
-	owned = false;
+	removeSync();
 }
