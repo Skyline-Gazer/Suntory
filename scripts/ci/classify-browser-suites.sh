@@ -31,9 +31,10 @@ select_both_suites() {
 
 while IFS= read -r -d '' path; do
   case "$path" in
-    # Comment suites also consume fixtures outside tests/site/; keep this before docs/config patterns.
+    # Shared fixtures feed the comment suites and the unit tests that import
+    # them directly, so fixture edits select both browser regression suites.
     tests/fixtures/*)
-      comments=true
+      select_both_suites
       ;;
     # Source, dependency, runtime/build config, scripts, assets and workflow
     # changes select both browser regression suites.

@@ -172,6 +172,8 @@ const hasMath = hasMarkdownSyntax(markdownSyntaxes, "math");
 const markdownStylesheetAssets =
 	await getMarkdownStylesheetAssets(markdownSyntaxes);
 const effectiveHeadings = isEncrypted ? [] : headings;
+// 正文自带 `#` 一级标题时，标题栏退回 div，保证每页只有一个可见 h1（WCAG）。
+const bodyHasH1 = !isEncrypted && headings.some((h) => h.depth === 1);
 const imageBasePath = entry.filePath
 	? path.relative(path.resolve("src"), path.dirname(entry.filePath))
 	: path.join("content/posts/", getDir(entry.id));
@@ -263,9 +265,12 @@ const jsonLd = {
 					flex items-center gap-3"
 				>
 					<AccentBar size="large" />
-					<div class="inline-block">
-						{entry.data.title}
-					</div>
+					<!-- 正文没有 h1 时标题升为 h1（WCAG 1.3.1）；否则保持 div 避免双 h1 -->
+					{bodyHasH1 ? (
+						<div class="inline-block">{entry.data.title}</div>
+					) : (
+						<h1 class="inline-block m-0 text-[1em]">{entry.data.title}</h1>
+					)}
 					<IconButton
 						id="copy-post-link"
 						label={i18n(I18nKey.copyLink)}

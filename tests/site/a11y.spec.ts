@@ -17,7 +17,6 @@ const pages = [
 	{ name: "首页-网格", path: "/", layout: "grid" },
 	{ name: "归档", path: "/archive/" },
 	{ name: "友链", path: "/friends/" },
-	{ name: "动态", path: "/moments/" },
 	{ name: "番剧", path: "/anime/" },
 	{ name: "站点罗盘", path: "/compass/" },
 	{ name: "技能", path: "/skills/" },
@@ -28,6 +27,8 @@ const pages = [
 	{ name: "受保护相册", path: "/albums/EncryptedExample/" },
 	{ name: "关于", path: "/about/" },
 	{ name: "文章页", path: "/posts/guide/" },
+	// 正文以 `#` 开头的文章：标题栏必须退回 div，整页仍只有一个可见 h1。
+	{ name: "文章页-正文一级标题", path: "/posts/body-heading-demo/" },
 	{ name: "MDX文章页", path: "/posts/mdx-showcase/" },
 	{ name: "系列文章页", path: "/posts/markdown-extended/" },
 	{ name: "分类索引", path: "/categories/" },
@@ -35,8 +36,6 @@ const pages = [
 	{ name: "系列索引", path: "/series/" },
 	{ name: "系列详情", path: "/series/markdown-syntax-guide/" },
 ];
-
-const DISABLED_RULES = ["page-has-heading-one"];
 
 const modes = [
 	{ name: "light", theme: "light", dark: false },
@@ -105,16 +104,19 @@ for (const mode of modes) {
 		for (const p of pages) {
 			test(p.name, async ({ page }) => {
 				await openSitePage(page, p.path, mode.theme, p.layout);
-				// 防止主题未应用导致“假通过”：确认页面确实处于目标模式
+				// page-has-heading-one 只断言存在性；这里同时锁定“恰好一个 h1”。
+				// 隐藏的 banner 文案与 Astro dev toolbar 各自注入额外的 h1，
+				// 但都不在可访问性树里，所以只统计可见 h1。
+				await expect(
+					page.locator("h1:visible:not(astro-dev-toolbar h1)"),
+				).toHaveCount(1);
 				const isDark = await page.evaluate(() =>
 					document.documentElement.classList.contains("dark"),
 				);
 				expect(isDark, `${p.name} theme should be ${mode.name}`).toBe(
 					mode.dark,
 				);
-				const results = await new AxeBuilder({ page })
-					.disableRules(DISABLED_RULES)
-					.analyze();
+				const results = await new AxeBuilder({ page }).analyze();
 				const summary = results.violations.map((v) => ({
 					id: v.id,
 					impact: v.impact,

@@ -319,7 +319,6 @@ test("changed-path browser classifier handles Git paths and fails closed", {
 	skip: !CAN_RUN_BASH_PATH_TESTS,
 }, async (t) => {
 	const both = { comments: "true", styles: "true" };
-	const commentsOnly = { comments: "true", styles: "false" };
 	const none = { comments: "false", styles: "false" };
 	const cases = [
 		["Unicode content paths", ["src/content/posts/中文文章.md"], both],
@@ -344,16 +343,16 @@ test("changed-path browser classifier handles Git paths and fails closed", {
 		["package manifest checker", ["scripts/check-package-manifest.mjs"], both],
 		["classifier self-change", ["scripts/ci/classify-browser-suites.sh"], both],
 		["CLI test-only change", ["tests/cli-package-init.test.mjs"], none],
-		["fixture-only change", ["tests/fixtures/waline-options.ts"], commentsOnly],
+		["fixture-only change", ["tests/fixtures/waline-options.ts"], both],
 		[
-			"fixture config remains comment-only",
+			"fixture config also selects both suites",
 			["tests/fixtures/content/waline/config/site.config.ts"],
-			commentsOnly,
+			both,
 		],
 		[
-			"fixture plus docs still selects comments only",
+			"fixture plus docs still selects both suites",
 			["tests/fixtures/waline-options.ts", "docs/guide.md"],
-			commentsOnly,
+			both,
 		],
 		["documentation-only change", ["docs/guide.md"], none],
 		[

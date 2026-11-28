@@ -23,9 +23,20 @@ test("style runner includes every applicable site spec and excludes local-only s
 	assert.equal(expected.length, discovered.length - EXCLUDED_STYLE_SPECS.size);
 	assert.ok(expected.includes("series.spec.ts"));
 	assert.ok(expected.includes("taxonomy.spec.ts"));
-	assert.ok(!expected.includes("visual.spec.ts"));
 	assert.ok(!expected.includes("comments.spec.ts"));
 	assert.ok(!expected.includes("waline.spec.ts"));
+});
+
+test("excluded style specs stay referenced by name in the CI workflow", () => {
+	// A spec removed from the style shards must still run somewhere; a name
+	// that no workflow step mentions would silently never execute (F-71).
+	const workflow = readFileSync(WORKFLOW_PATH, "utf8");
+	for (const name of EXCLUDED_STYLE_SPECS) {
+		assert.ok(
+			workflow.includes(`tests/site/${name}`),
+			`${name} is excluded from the style shards but never named in ci.yml`,
+		);
+	}
 });
 
 test("workflow runs four style shards and retains a stable aggregate check", () => {
