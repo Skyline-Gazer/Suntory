@@ -242,7 +242,7 @@ export function generateConfigSchemas() {
 }
 
 /**
- * 把 yaml.schemas 映射合并进 settings.json 文本，其余内容（含注释）逐字节保留。
+ * 把 yaml.schemas 映射合并进 settings.json 文本，其余内容（含映射内部注释）逐字节保留。
  * 解析失败时返回 error 与原文，由调用方拒绝写入——旧实现会把文件重置成 `{}`。
  */
 export function mergeYamlSchemas(settingsText, schemaMappings) {
@@ -260,17 +260,27 @@ export function mergeYamlSchemas(settingsText, schemaMappings) {
 	if (!settings || typeof settings !== "object" || Array.isArray(settings)) {
 		return { error: "the document is not a JSON object", text: settingsText };
 	}
-	const existing = settings["yaml.schemas"] ?? {};
-	if (typeof existing !== "object" || Array.isArray(existing)) {
+	const existing = Object.hasOwn(settings, "yaml.schemas")
+		? settings["yaml.schemas"]
+		: {};
+	if (
+		existing === null ||
+		typeof existing !== "object" ||
+		Array.isArray(existing)
+	) {
 		return { error: "yaml.schemas is not an object", text: settingsText };
 	}
-	const edits = modify(
-		settingsText,
-		["yaml.schemas"],
-		{ ...existing, ...schemaMappings },
-		{ formattingOptions: { insertSpaces: true, tabSize: 2, eol: "\n" } },
-	);
-	let text = applyEdits(settingsText, edits);
+	// 逐个键编辑：整块替换会丢掉映射内部的注释，也会在无变化时重排格式。
+	let text = settingsText;
+	for (const [key, value] of Object.entries(schemaMappings)) {
+		if (JSON.stringify(existing[key]) === JSON.stringify(value)) continue;
+		text = applyEdits(
+			text,
+			modify(text, ["yaml.schemas", key], value, {
+				formattingOptions: { insertSpaces: true, tabSize: 2, eol: "\n" },
+			}),
+		);
+	}
 	if (!text.endsWith("\n")) text += "\n";
 	return { text };
 }

@@ -57,4 +57,31 @@ describe("mergeYamlSchemas", () => {
 		assert.equal(error, undefined);
 		assert.deepEqual(parse(text)["yaml.schemas"], MAPPING);
 	});
+
+	it("refuses an explicit null yaml.schemas", () => {
+		const source = '{ "yaml.schemas": null }\n';
+		const { error, text } = mergeYamlSchemas(source, MAPPING);
+
+		assert.equal(error, "yaml.schemas is not an object");
+		assert.equal(text, source);
+	});
+
+	it("keeps comments inside yaml.schemas and does not rewrite configured keys", () => {
+		const source = `{
+  "yaml.schemas": {
+    // Legacy mapping, hand-written.
+    "./.vscode/schemas/legacy.schema.json": ["config/legacy.yaml"]
+  }
+}
+`;
+		const first = mergeYamlSchemas(source, MAPPING);
+
+		assert.equal(first.error, undefined);
+		assert.ok(first.text.includes("// Legacy mapping, hand-written."));
+		assert.deepEqual(parse(first.text)["yaml.schemas"], {
+			"./.vscode/schemas/legacy.schema.json": ["config/legacy.yaml"],
+			...MAPPING,
+		});
+		assert.equal(mergeYamlSchemas(first.text, MAPPING).text, first.text);
+	});
 });
