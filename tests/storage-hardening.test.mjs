@@ -78,19 +78,27 @@ test("bootstrap script validates stored hue (F-110)", () => {
 	assert.match(script ?? "", /hueMatch \? hueMatch\[0\] : configHue/);
 });
 
-test("theme storage reads/writes are guarded (round-3)", () => {
-	const fn = (name) =>
-		settingUtils.match(
-			new RegExp(`export function ${name}[\\s\\S]*?\\n}`),
-		)?.[0];
-	assert.match(fn("setHue"), /safeSetItem\(/);
-	assert.match(fn("setTheme"), /safeSetItem\(/);
-	assert.match(fn("getStoredTheme"), /safeGetItem\(/);
+test("theme storage reads/writes are guarded (round-3 + round-4)", () => {
+	const fn = (name, src) =>
+		src.match(new RegExp(`export function ${name}[\\s\\S]*?\\n}`))?.[0];
+	assert.match(fn("setHue", settingUtils), /safeSetItem\(/);
+	assert.match(fn("setTheme", settingUtils), /safeSetItem\(/);
+	assert.match(fn("getStoredTheme", settingUtils), /safeGetItem\(/);
+	// round-4：applyCurrentScheme 的真实调用路径（getStyle/getSpec）也必须有守卫
+	const themeUtils = readFileSync(
+		join(root, "src/utils/theme-utils.ts"),
+		"utf8",
+	);
+	assert.match(fn("getStyle", themeUtils), /safeGetItem\(STYLE_KEY\)/);
+	assert.match(fn("getSpec", themeUtils), /safeGetItem\(SPEC_KEY\)/);
+	assert.match(fn("setStyle", themeUtils), /safeSetItem\(/);
+	assert.match(fn("setSpec", themeUtils), /safeSetItem\(/);
 });
 
 test("initialization path survives blocked storage (F-70/F-110 behavioral)", async () => {
-	// 打包 setting-utils（配置/主题工具用 shim 替换），在“存储被禁”沙箱中
-	// 走完 getHue → setHue → setTheme → getStoredTheme 完整初始化路径
+	// 打包 setting-utils（保留真实 applyCurrentScheme；仅替换 @/config 与
+	// mc-utils 调色引擎这两个争议路径之外的依赖），在“存储被禁”沙箱中
+	// 走完 getHue → setHue(→applyCurrentScheme) → setTheme → getStoredTheme 完整路径
 	const bundled = await esbuild.build({
 		entryPoints: [join(root, "src/utils/setting-utils.ts")],
 		bundle: true,
@@ -102,7 +110,7 @@ test("initialization path survives blocked storage (F-70/F-110 behavioral)", asy
 			{
 				name: "shim-config-theme-utils",
 				setup(build) {
-					for (const target of ["@/config", "@utils/theme-utils"]) {
+					for (const target of ["@/config", "@utils/mc-utils"]) {
 						build.onResolve(
 							{ filter: new RegExp(`^${target.replaceAll("/", "\\/")}$`) },
 							() => ({ path: target, namespace: "shim" }),
@@ -110,9 +118,9 @@ test("initialization path survives blocked storage (F-70/F-110 behavioral)", asy
 					}
 					build.onLoad({ filter: /.*/, namespace: "shim" }, (args) => ({
 						contents:
-							args.path === "@utils/theme-utils"
-								? "export function applyCurrentScheme() {}"
-								: "export const siteConfig = { themeColor: { hue: 260 } };\nexport const expressiveCodeConfig = {};",
+							args.path === "@/config"
+								? 'export const siteConfig = { themeColor: { hue: 260 } };\nexport const expressiveCodeConfig = {};\nexport const getDefaultStyle = () => "default-style";\nexport const getDefaultSpec = () => "default-spec";'
+								: 'export const MC_STYLES = ["default-style"];\nexport const MC_SPECS = ["default-spec"];\nexport function resolveScheme() { return {}; }',
 						loader: "js",
 					}));
 				},
@@ -139,7 +147,11 @@ test("initialization path survives blocked storage (F-70/F-110 behavioral)", asy
 				return false;
 			},
 		},
-		style: { setProperty() {} },
+		style: {
+			getPropertyValue: () => "",
+			setProperty() {},
+			removeProperty() {},
+		},
 		dataset: {},
 		setAttribute() {},
 	};
