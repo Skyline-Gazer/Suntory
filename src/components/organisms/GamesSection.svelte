@@ -195,10 +195,6 @@ onMount(() => {
 @import "../../styles/breakpoints.styl"
 
 .games-section
-	display: block
-
-	@media (max-width: bp-sm - 1px)
-		padding: 1rem 0.75rem
 
 	&__tools
 		display: flex

@@ -190,8 +190,6 @@ onMount(() => {
 @import "../../styles/breakpoints.styl"
 
 .friend-section
-	display: block
-
 	&__tools
 		display: flex
 		flex-direction: column

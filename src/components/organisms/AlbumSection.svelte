@@ -141,7 +141,6 @@ onMount(() => {
 
 <style lang="stylus">
 .album-section
-	display: block
 	&__tools
 		display: grid
 		gap: 0.875rem

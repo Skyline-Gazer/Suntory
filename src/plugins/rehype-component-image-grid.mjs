@@ -6,11 +6,12 @@
  * - `aspect` 形如 `16 / 10` 的宽高比字符串，默认 `16 / 10`，非法值回退默认；
  * - `fit` `cover` | `contain`，默认 `cover`。
  *
- * 每个网格分配独立的 `data-fancybox="image-grid-N"` 分组 ID，
- * 灯箱轮播范围仅限当前网格，不与文章整体图片组合并。
+ * 每个网格分配独立的 `data-fancybox` 分组 ID，
  */
 import { h } from "hastscript";
 
+// gallerySequence 仅兜底无位置信息的合成节点；正常 Markdown 网格的分组 ID
+// 由首图 position 派生（文件内稳定），跨构建/同进程多站构建不再漂移。
 let gallerySequence = 0;
 
 const DEFAULT_COLUMNS = 3;
@@ -104,6 +105,21 @@ function findImages(nodes = []) {
 }
 
 /**
+ * 从首图 position 派生分组 ID：确定性、文件内唯一，且不随构建次数漂移。
+ * 同页 DOM 内分组按文档隔离，不同文件行号重复不会串组。
+ *
+ * @param {import('hast').Element[]} images 网格内图片节点。
+ * @returns {string}
+ */
+function deriveGalleryId(images) {
+	const start = images[0]?.position?.start;
+	if (start?.line != null) {
+		return `image-grid-${start.line}-${start.column ?? 0}`;
+	}
+	return `image-grid-${gallerySequence++}`;
+}
+
+/**
  * 将 `:::grid` 指令渲染为响应式图片画廊。
  *
  * @param {Record<string, unknown>} properties 指令属性。
@@ -120,7 +136,7 @@ export function ImageGridComponent(properties, children) {
 		);
 	}
 
-	const galleryId = `image-grid-${gallerySequence++}`;
+	const galleryId = deriveGalleryId(images);
 	const columns = parseColumns(properties?.columns);
 	const aspectRatio = parseAspectRatio(properties?.aspect);
 	const fit = parseFit(properties?.fit);

@@ -116,7 +116,14 @@ export function getDefaultHue(): number {
 
 export function getHue(): number {
 	const stored = localStorage.getItem("hue");
-	return stored ? Number.parseInt(stored, 10) : getDefaultHue();
+	if (stored) {
+		const parsed = Number.parseInt(stored, 10);
+		// 脏值（'NaN' 等）回落到配置主题色，避免 NaN 持久化导致主题色失效
+		if (Number.isFinite(parsed)) {
+			return parsed;
+		}
+	}
+	return getDefaultHue();
 }
 
 export function setHue(hue: number): void {

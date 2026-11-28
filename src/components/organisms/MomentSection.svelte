@@ -218,8 +218,6 @@ onMount(() => {
 @import "../../styles/breakpoints.styl"
 
 .moment-section
-	display: block
-
 	&__tools
 		display: flex
 		flex-direction: column

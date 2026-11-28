@@ -36,7 +36,7 @@ test("renders a default grid with three tracks and one lightbox group", async ()
 	assert.equal(figureCount, 3);
 
 	// 同一网格共享独立分组 ID
-	const groupIds = new Set(html.match(/data-fancybox="image-grid-\d+"/g) ?? []);
+	const groupIds = new Set(html.match(/data-fancybox="image-grid-[\d-]+"/g) ?? []);
 	assert.equal(groupIds.size, 1);
 
 	// 零额外负担：惰性加载与异步解码
@@ -119,6 +119,17 @@ test("assigns independent lightbox groups per grid", async () => {
 		].join("\n"),
 	);
 
-	const groupIds = new Set(html.match(/data-fancybox="image-grid-\d+"/g) ?? []);
+	const groupIds = new Set(html.match(/data-fancybox="image-grid-[\d-]+"/g) ?? []);
 	assert.equal(groupIds.size, 2);
+});
+
+test("gallery group ids are deterministic across repeated renders (F-17)", async () => {
+	const markdown = `:::grid\n${THREE_IMAGES}\n:::`;
+	const first = await render(markdown);
+	const second = await render(markdown);
+	const idOf = (html) => html.match(/data-fancybox="(image-grid-[\d-]+)"/)?.[1];
+	assert.ok(idOf(first));
+	// 同进程多站构建/多次构建不漂移：同内容得到同分组 ID
+	assert.equal(idOf(first), idOf(second));
+	assert.doesNotMatch(idOf(first) ?? "", /undefined|NaN/);
 });

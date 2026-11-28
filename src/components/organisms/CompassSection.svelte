@@ -199,13 +199,8 @@ onMount(() => {
 <style lang="stylus">
 @import "../../styles/breakpoints.styl"
 
-/* 卡片容器（Card 原子根）移动端收窄内边距（同 anime/moment 风格） */
+/* 卡片容器根：仅作 &__xxx 嵌套上下文，自身无声明（选择器经 Card 落在子组件根上，作用域内不可命中） */
 .compass-section
-	display: block
-
-	@media (max-width: bp-sm - 1px)
-		padding: 1rem 0.75rem
-
 	&__tools
 		display: flex
 		flex-direction: column
