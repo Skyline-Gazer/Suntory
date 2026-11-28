@@ -189,10 +189,10 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 			}
 
 			document.documentElement.setAttribute('data-theme', isDark ? darkTheme : lightTheme);
-			// 脏值（'NaN'/任意字符串）回落到配置主题色
+			// 完全数值校验（拒绝 '120oops' 等前缀解析误判），脏值回落到配置主题色并应用校验后的数值
 			const storedHue = readStorage('hue') ?? '';
-			const hue = Number.isFinite(Number.parseFloat(storedHue)) ? storedHue : configHue;
-			document.documentElement.style.setProperty('--hue', hue);
+			const hueMatch = /^\d+(?:\.\d+)?$/.exec(storedHue.trim());
+			document.documentElement.style.setProperty('--hue', hueMatch ? hueMatch[0] : configHue);
 			if (readStorage('mc-motion') === 'reduced') {
 				document.documentElement.classList.add('motion-reduced');
 			}

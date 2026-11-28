@@ -115,12 +115,20 @@ export function getDefaultHue(): number {
 }
 
 export function getHue(): number {
-	const stored = localStorage.getItem("hue");
+	let stored: string | null = null;
+	try {
+		stored = localStorage.getItem("hue");
+	} catch {
+		// 浏览器策略阻止存储访问时直接回落，避免中断 loadTheme() 及后续初始化
+		return getDefaultHue();
+	}
 	if (stored) {
-		const parsed = Number.parseInt(stored, 10);
-		// 脏值（'NaN' 等）回落到配置主题色，避免 NaN 持久化导致主题色失效
-		if (Number.isFinite(parsed)) {
-			return parsed;
+		// 完全数值校验（拒绝 '120oops' 等前缀解析误判），脏值回落到配置主题色
+		if (/^\d+(?:\.\d+)?$/.test(stored.trim())) {
+			const parsed = Number.parseInt(stored, 10);
+			if (Number.isFinite(parsed)) {
+				return parsed;
+			}
 		}
 	}
 	return getDefaultHue();

@@ -28,6 +28,10 @@ test("getHue rejects non-numeric stored values (F-110)", () => {
 		settingUtils.match(/export function getHue[\s\S]*?\n}/)?.[0];
 	assert.ok(fn, "getHue 函数存在");
 	assert.match(fn, /Number\.isFinite/);
+	// 完全数值校验（拒绝 '120oops' 等前缀解析误判）
+	assert.match(fn, /\/\^\\d\+\(\?:\\\.\\d\+\)\?\$\/\.test/);
+	// 存储访问被浏览器策略阻止时回落，不中断初始化
+	assert.match(fn, /catch/);
 	assert.match(fn, /getDefaultHue\(\)/);
 	// 脏值不再被写回
 	const setHue = settingUtils.match(/export function setHue[\s\S]*?\n}/)?.[0];
@@ -66,7 +70,8 @@ test("bootstrap script validates stored hue (F-110)", () => {
 	)?.[0];
 	assert.match(
 		script ?? "",
-		/Number\.isFinite\(Number\.parseFloat\(storedHue\)\)/,
+		/\/\^\\d\+\(\?:\\\.\\d\+\)\?\$\/\.exec\(storedHue\.trim\(\)\)/,
 	);
-	assert.match(script ?? "", /: configHue/);
+	// 应用校验后的数值，而非原始字符串
+	assert.match(script ?? "", /hueMatch \? hueMatch\[0\] : configHue/);
 });
