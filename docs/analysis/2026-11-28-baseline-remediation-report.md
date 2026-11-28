@@ -76,7 +76,7 @@ Per-fix, on the final head of each PR (Node v26.13.0, `CI=1`, `ASTRO_TELEMETRY_D
 
 Every PR additionally passed the full required CI set on its final head — changed-path detection, code quality (Biome), diagnostics and tests, Windows path regressions, build, the full `shirones` package validation pipeline, the four comment fixtures, the four style-regression shards and their aggregate, comment regressions, and the automated review. `./node_modules/.bin/biome ci` was run read-only on every changed file.
 
-Post-merge state of `main` at `11b78c149c8677d3b83ca0658edae8ffd440d2e1`:
+Post-merge state of `main` at `11b78c149c8677d3b83ca0658edae8ffd440d2e1` (CI: [run 46133955695](https://github.com/markd3ng/Suntory/actions/runs/46133955695), 17/17 jobs green on this SHA; an earlier citation in the evidence README pointed at the Stage 0 run and was corrected 2026-11-28):
 
 | Check | Command | Result |
 | --- | --- | --- |
@@ -331,7 +331,7 @@ Acceptance against [#1](https://github.com/markd3ng/Suntory/issues/1):
 | --- | --- |
 | Coverage matrix complete, no silent omissions | Met by the audit snapshot `fbd97494`; this round adds no new subsystem. |
 | Evidence statuses tied to command/SHA/retained output | Met — per-fix commands and merge SHAs in §B/§C; verdict provenance in §E. |
-| Dynamic verification set executed | Met with the named residual: the audit ran install, Astro/TypeScript/Svelte checks, Biome, manifest checks, all Node tests, Playwright (513/517 before the job timeout), build and `npm pack`; the tarball-install and Source-Mode/Package-Mode consumer legs stopped at the external F-96 failure. Their authority in this round is the per-PR CI runs, not a local reproduction — see §H. |
+| Dynamic verification set executed | Met. The audit ran install, Astro/TypeScript/Svelte checks, Biome, manifest checks, all Node tests, Playwright (513/517 before the job timeout), build and `npm pack`. The consumer legs (tarball install, Source/Package Mode) are proven by CI [run 46133955695](https://github.com/markd3ng/Suntory/actions/runs/46133955695) on `main` at `11b78c149c8677d3b83ca0658edae8ffd440d2e1`: all 17 jobs green, `Shirones full package validation` included — per the Owner's 2026-11-28 clarification, actual CI evidence replaces a local duplicate. Per-fix runs are listed in §C. |
 | Failures reported, not hidden | Met — pre-existing upstream Biome failure, missing upstream test file, and F-96 external blocker are reported rather than papered over. |
 | Verdict declared | `AUDIT_COMPLETE` for the audit snapshot (with residual `NOT_VERIFIED` listed there); this remediation report is `REVIEW` until the Owner accepts the deferral mass. |
 | No fixes authorized by the audit task itself | Met — remediation ran under the separate owner authorization. |

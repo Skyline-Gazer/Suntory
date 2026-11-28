@@ -62,7 +62,7 @@ Per-fix commands and counts are in [§C of the report](../../analysis/2026-11-28
 
 ## Final `main` state
 
-**VERIFIED_RUNTIME.** [Diagnostics and tests](https://github.com/markd3ng/Suntory/actions/runs/46118365681) style checks re-ran on `main` at `11b78c149c8677d3b83ca0658edae8ffd440d2e1` in a detached worktree:
+**VERIFIED_RUNTIME.** CI evidence for the final head is [run 46133955695](https://github.com/markd3ng/Suntory/actions/runs/46133955695) — push workflow on `main` at `11b78c149c8677d3b83ca0658edae8ffd440d2e1`, all 17 jobs successful, including **Shirones full package validation** (`pnpm all`, tarball install and package-consumer checks) on that exact SHA. Local re-verification of the static set in a detached worktree at the same SHA:
 
 | Check | Command | Result |
 | --- | --- | --- |
