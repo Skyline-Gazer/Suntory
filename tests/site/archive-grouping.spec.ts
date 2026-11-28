@@ -87,7 +87,9 @@ test.describe("archive grouping switch", () => {
 		const tagTitles = await page
 			.locator(".m3-blog-archive__group-title")
 			.allTextContents();
-		expect(tagTitles.length).toBe(27);
+		// Demo-content tags: the upstream "Fuwari" demo tag was removed from
+		// the extended-markdown post, so the tag set is one smaller than before.
+		expect(tagTitles.length).toBe(26);
 		expect(tagTitles[0]).toBe("#Accessibility");
 		expect(tagTitles).toContain("#Blogging");
 		expect(tagTitles).toContain("#Guide");
