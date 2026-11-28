@@ -122,6 +122,8 @@ Re-verification verdicts behind those dispositions (114 re-read rows; the 10 mer
 
 `CHANGED` rows are not cosmetic: F-20 (most sub-claims real, font-script premise dead, line numbers stale), F-34 (`aria-modal`/initial focus now present; illegal `role="dialog"` on `<aside>` and missing focus trap/restore remain), F-72 (a real CI build exists; the subpath test still passes silently when `dist` is absent).
 
+`REFUTED` never denotes a live defect. F-42, F-43, and F-75 were refuted on their merits. F-31, F-32, and F-33 read `REFUTED` because their re-read happened at `bda2de2fc413135b749e02c1848c23955ec2bddb`, after Stage 0 (PR #16) had merged the fix: for those three the verdict confirms the fix, which is why their disposition is `FIXED` and not `INVALIDATED`.
+
 ## E. Complete disposition register
 
 Every finding, its re-verification verdict, its assessed fix size (S ≤ one function, M ≤ one file/subsystem, L > that), and its final disposition with the reason. Provenance: the eight retained verdict tables from the `bda2de2fc413135b749e02c1848c23955ec2bddb` re-read, kept at [`docs/evidence/2026-11-28-baseline-remediation/verdicts/`](../evidence/2026-11-28-baseline-remediation/verdicts/).
