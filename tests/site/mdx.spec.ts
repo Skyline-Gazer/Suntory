@@ -78,7 +78,6 @@ test.describe("MDX Support and M3E Integration", () => {
 		page,
 	}) => {
 		await page.goto("/posts/mdx-showcase/", { waitUntil: "networkidle" });
-		await page.waitForTimeout(600);
 
 		// 验证标题与元数据
 		// `#post-container` no longer exists; the article body is wrapped in
@@ -126,7 +125,6 @@ test.describe("MDX Support and M3E Integration", () => {
 			.locator("#swup-container .m3-switch__input")
 			.first();
 		await switchInput.scrollIntoViewIfNeeded();
-		await page.waitForTimeout(300);
 		await expect(switchInput).toBeVisible();
 		await expect(switchInput).toBeChecked();
 
@@ -161,7 +159,6 @@ test.describe("MDX Support and M3E Integration", () => {
 	}) => {
 		// 该文章已不在首页列表里；/archive/ 是唯一稳定列出它的入口。
 		await page.goto("/archive/", { waitUntil: "networkidle" });
-		await page.waitForTimeout(500);
 
 		// 点击跳转到 MDX 演示文章
 		const mdxPostLink = page.locator('a[href*="/posts/mdx-showcase/"]').first();
@@ -170,14 +167,12 @@ test.describe("MDX Support and M3E Integration", () => {
 
 		// 等待 Swup 页面过渡完成并进入文章页
 		await expect(page).toHaveURL(/\/posts\/mdx-showcase\/?/);
-		await page.waitForTimeout(600);
 
 		// 验证文章正文与水合状态
 		const switchInput = page
 			.locator("#swup-container .m3-switch__input")
 			.first();
 		await switchInput.scrollIntoViewIfNeeded();
-		await page.waitForTimeout(400);
 		await expect(switchInput).toBeVisible();
 		await expect(switchInput).toBeChecked();
 

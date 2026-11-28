@@ -11,7 +11,9 @@ test.describe("Site motion", () => {
 
 	async function openArchive(page: import("@playwright/test").Page) {
 		await page.goto("/archive/", { waitUntil: "networkidle" });
-		await page.waitForTimeout(600);
+		await page.waitForFunction(() =>
+			Boolean(document.querySelector(".m3-blog-archive__body")),
+		);
 	}
 
 	async function bodyHeight(
@@ -43,9 +45,9 @@ test.describe("Site motion", () => {
 		expect(mid).toBeGreaterThan(0);
 
 		// 结束后归位 auto（内容完整高度）
-		await page.waitForTimeout(300);
-		const expanded = await bodyHeight(page, 1);
-		expect(expanded).toBeGreaterThan(mid);
+		await expect
+			.poll(async () => bodyHeight(page, 1))
+			.toBeGreaterThan(mid);
 		await expect(
 			page.locator(
 				".m3-blog-archive__group:nth-child(2) .m3-blog-archive__item",
@@ -134,7 +136,6 @@ test.describe("Site motion", () => {
 		);
 		await secondHeader.click();
 		await expect(secondHeader).toHaveAttribute("aria-expanded", "true");
-		await page.waitForTimeout(300);
 		expect(
 			await page.evaluate(
 				() =>
@@ -189,9 +190,10 @@ test.describe("Site motion", () => {
 		expect(await bodyHeight(page, 1)).toBe(0);
 
 		await header.click();
-		await page.waitForTimeout(400);
 		await expect(header).toHaveAttribute("aria-expanded", "true");
-		expect(await bodyHeight(page, 1)).toBeGreaterThan(0);
+		await expect
+			.poll(async () => bodyHeight(page, 1))
+			.toBeGreaterThan(0);
 	});
 });
 

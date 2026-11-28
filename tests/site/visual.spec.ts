@@ -99,7 +99,9 @@ async function captureAndCompare(
 		});
 		window.scrollTo(0, 0);
 	});
-	await page.waitForTimeout(300);
+	await page.waitForFunction(() =>
+		[...document.images].every((img) => img.complete),
+	);
 	await expect(page).toHaveScreenshot(`${p.name}-${mode.name}.png`, {
 		fullPage: true,
 		maxDiffPixelRatio: 0.01,
