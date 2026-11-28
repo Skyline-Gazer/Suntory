@@ -17,7 +17,6 @@ const pages = [
 	{ name: "首页-网格", path: "/", layout: "grid" },
 	{ name: "归档", path: "/archive/" },
 	{ name: "友链", path: "/friends/" },
-	{ name: "动态", path: "/moments/" },
 	{ name: "番剧", path: "/anime/" },
 	{ name: "站点罗盘", path: "/compass/" },
 	{ name: "技能", path: "/skills/" },
@@ -28,6 +27,8 @@ const pages = [
 	{ name: "受保护相册", path: "/albums/EncryptedExample/" },
 	{ name: "关于", path: "/about/" },
 	{ name: "文章页", path: "/posts/guide/" },
+	// 正文以 `#` 开头的文章：标题栏必须退回 div，整页仍只有一个可见 h1。
+	{ name: "文章页-正文一级标题", path: "/posts/body-heading-demo/" },
 	{ name: "MDX文章页", path: "/posts/mdx-showcase/" },
 	{ name: "系列文章页", path: "/posts/markdown-extended/" },
 	{ name: "分类索引", path: "/categories/" },
