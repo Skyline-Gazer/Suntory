@@ -20,6 +20,7 @@ test("dropDisabledCorePages removes disabled top-level pages but keeps others", 
 		{ title: "About anchored", url: "/about#bio" },
 		{ title: "About dot", url: "./about/" },
 		{ title: "About dotdot", url: "../about/" },
+		{ title: "About double slash", url: "/posts//../about/" },
 		{ title: "About via parent", url: "/posts/../about/" },
 		{ title: "Archive", url: "/posts/", description: "" },
 		{ title: "Root", url: "/" },
@@ -28,7 +29,7 @@ test("dropDisabledCorePages removes disabled top-level pages but keeps others", 
 	const kept = dropDisabledCorePages(corePages, disabled);
 	assert.deepEqual(
 		kept.map((page) => page.title),
-		["Archive", "Root", "External"],
+		["About double slash", "Archive", "Root", "External"],
 	);
 });
 

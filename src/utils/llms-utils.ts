@@ -126,18 +126,20 @@ export function dropDisabledCorePages(
 	return (corePages ?? []).filter((page) => {
 		if (/^https?:\/\//i.test(page.url)) return true;
 		// 查询串与锚点不参与页面匹配（"/about#bio" 的页面是 "about"）；
-		// 先消解 "." / ".." 段（"./about/" 实际指向 about）再取首段
+		// 按 WHATWG 语义消解 "." / ".." 段：内部空段是真实段、可被 ".." 弹出
+		// （"/posts//../about/" 解析为 "/posts/about/"，而非 "/about/"），
+		// 之后取第一个非空段作为页面名。
 		const path = page.url.split(/[?#]/, 1)[0] ?? "";
 		const stack: string[] = [];
 		for (const part of path.split("/")) {
-			if (part === "" || part === ".") continue;
+			if (part === ".") continue;
 			if (part === "..") {
 				stack.pop();
 				continue;
 			}
 			stack.push(part);
 		}
-		const segment = stack[0] ?? "";
+		const segment = stack.find((part) => part !== "") ?? "";
 		return segment.length === 0 || !disabledPages.includes(segment);
 	});
 }
