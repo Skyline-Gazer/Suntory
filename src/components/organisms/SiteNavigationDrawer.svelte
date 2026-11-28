@@ -90,14 +90,18 @@ onMount(() => {
 			return;
 		}
 		lastTrigger =
-			document.activeElement instanceof HTMLElement ? document.activeElement : null;
+			document.activeElement instanceof HTMLElement
+				? document.activeElement
+				: null;
 		open = true;
 		tick().then(() => {
 			drawerEl?.querySelector<HTMLElement>("a, button")?.focus();
 		});
 	};
 	const focusables = () =>
-		drawerEl?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? [];
+		drawerEl?.querySelectorAll<HTMLElement>(
+			"a[href], button:not([disabled])",
+		) ?? [];
 	const onKey = (e: KeyboardEvent) => {
 		if (e.key === "Escape") {
 			if (open) close();

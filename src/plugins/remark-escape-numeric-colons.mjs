@@ -89,7 +89,10 @@ export function escapeNumericColons(source) {
 		// 跟踪仍然活跃的列表内容列宽：顶层缩进行若 ≥ 该列宽即列表续行段落
 		if (container && list) {
 			activeListColumns = columnsOf(prefix);
-		} else if (!/^[\t ]*$/.test(part) && indentColumns(part) < activeListColumns) {
+		} else if (
+			!/^[\t ]*$/.test(part) &&
+			indentColumns(part) < activeListColumns
+		) {
 			// 缩进低于列表内容列宽的行（含回到顶层的容器行）结束列表
 			activeListColumns = 0;
 		}
@@ -161,7 +164,6 @@ export function escapeNumericColons(source) {
 			inIndentedCode = false;
 			continue;
 		}
-
 
 		// blockquote / 列表行属于不同块，切换块时先冲刷缓冲
 		const mode = container ? "container" : "text";

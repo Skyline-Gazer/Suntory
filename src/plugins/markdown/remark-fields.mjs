@@ -29,12 +29,12 @@ export function remarkFields() {
 					return part;
 				}
 
-			const match = part.match(FIELD_OPENER);
-			if (!match) return part;
-			const lead = part.slice(
-				0,
-				match[0].length - match[0].trimStart().length,
-			);
+				const match = part.match(FIELD_OPENER);
+				if (!match) return part;
+				const lead = part.slice(
+					0,
+					match[0].length - match[0].trimStart().length,
+				);
 				const marker = match[2];
 				const value = part.slice(match[0].length).trim();
 				const name = /field-group/i.test(match[0]) ? "field-group" : "field";
