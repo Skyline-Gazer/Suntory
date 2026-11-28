@@ -483,7 +483,7 @@ test("init adds aliases to JSONC tsconfig and preserves comments", (t) => {
 	assert.deepEqual(parseErrors, []);
 	assert.equal(parsed.compilerOptions.baseUrl, ".");
 	assert.deepEqual(parsed.compilerOptions.paths["@/*"], [
-		"../node_modules/shirones/src/*",
+		"./node_modules/shirones/src/*",
 	]);
 });
 
@@ -504,7 +504,7 @@ test("init preserves a tsconfig BOM and tab indentation", (t) => {
 	});
 	assert.deepEqual(parseErrors, []);
 	assert.deepEqual(parsed.compilerOptions.paths["@/*"], [
-		"../node_modules/shirones/src/*",
+		"./node_modules/shirones/src/*",
 	]);
 });
 
@@ -530,7 +530,7 @@ test("init resolves added paths relative to an existing baseUrl and keeps four-s
 	});
 	assert.deepEqual(parseErrors, []);
 	assert.deepEqual(parsed.compilerOptions.paths["@/*"], [
-		"../../node_modules/shirones/src/*",
+		"../node_modules/shirones/src/*",
 	]);
 });
 

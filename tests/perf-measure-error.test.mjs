@@ -16,9 +16,12 @@ test("perf measure reports preview spawn failure and early exit", async () => {
 		"utf8",
 	);
 	assert.match(source, /serverProcess\.on\(\s*["']error["']/);
-	// An exit before readiness rejects instead of waiting for the timeout.
-	assert.match(source, /serverProcess\.once\(\s*["']exit["']/);
+	// An exit before readiness rejects instead of waiting for the timeout;
+	// the diagnostic is built on `close`, after the streams are drained.
+	assert.match(source, /serverProcess\.once\(\s*["']close["']/);
 	assert.match(source, /Promise\.race\(/);
-	// Startup diagnostics are captured, not discarded.
+	// Startup diagnostics are captured, not discarded, and decoded with a
+	// persistent UTF-8 decoder so split multibyte characters survive.
 	assert.match(source, /stdio:\s*\[\s*"ignore",\s*"pipe",\s*"pipe"\s*\]/);
+	assert.match(source, /setEncoding\(\s*["']utf8["']\)/);
 });

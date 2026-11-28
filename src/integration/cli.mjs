@@ -16,7 +16,7 @@
 
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, realpathSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import {
 	cp,
 	mkdir,
@@ -25,7 +25,6 @@ import {
 	rename,
 	writeFile,
 } from "node:fs/promises";
-import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -812,48 +811,17 @@ function inferJsoncFormattingOptions(source) {
 }
 
 /**
- * The theme's install location reachable from the project, resolved through
- * Node's own lookup so pnpm workspaces and non-hoisted layouts are found.
- * Falls back to the classic `node_modules` layout guess when resolution
- * fails; a resolved install without `src` keeps the resolved location.
- *
- * The returned path must be stable across upgrades: `require.resolve`
- * follows package symlinks to their real path, which under pnpm is a
- * version-specific store location. The aliases written into tsconfig would
- * keep selecting the old version's directory after an upgrade, so the
- * stable package-link path (the closest `node_modules/<pkg>` entry walking
- * up from the project, which keeps workspace layouts working) is preferred
- * whenever its real path is the resolved install.
+ * The theme source the project's aliases must select: the project-local
+ * `node_modules` link. `init`/`--update` declare the theme dependency before
+ * writing aliases (see the sequencing around `ensureTsConfig`) and install
+ * it right after, so this path holds the version the project actually
+ * resolves. An ancestor `node_modules` copy can hold a different version —
+ * selecting it would leave the aliases stale after the local install, and
+ * `require.resolve` would only make things worse by returning the
+ * version-specific store real path under pnpm.
  */
 function resolveThemeSource(packageName) {
-	try {
-		const pkgPath = createRequire(join(CWD, "package.json")).resolve(
-			`${packageName}/package.json`,
-		);
-		const resolvedSource = join(dirname(pkgPath), "src");
-		let realSource = null;
-		try {
-			realSource = realpathSync(resolvedSource);
-		} catch {
-			// The resolved install has no `src`; the resolved location is
-			// still the truthful answer — keep it.
-			return resolvedSource;
-		}
-		for (let dir = resolve(CWD); ; dir = dirname(dir)) {
-			const linkSource = resolve(dir, "node_modules", packageName, "src");
-			try {
-				if (realpathSync(linkSource) === realSource) return linkSource;
-			} catch {
-				// No package link at this level; keep walking up.
-			}
-			const parent = dirname(dir);
-			if (parent === dir) return resolvedSource;
-		}
-	} catch {
-		// Not resolvable from the project (e.g. the package does not export
-		// its `package.json` subpath) — keep the classic layout guess.
-		return resolve(CWD, "node_modules", packageName, "src");
-	}
+	return resolve(CWD, "node_modules", packageName, "src");
 }
 
 function getThemeTsConfigPaths(packageName, baseUrl) {
@@ -1789,10 +1757,13 @@ async function checkAndUpdate(packageName, { apply, restorePublic }) {
 	}
 	await mkdir(join(CWD, "src/icons"), { recursive: true });
 	await installRootFiles({ force: false });
-	await ensureTsConfig(packageName, { force: false });
+	// The manifest is written first: `ensureTsConfig` aliases the theme
+	// through the project-local `node_modules` link, which is only correct
+	// once the dependency is declared.
 	const addedDeps = await ensurePackageJson(packageName, {
 		syncPackageManager: true,
 	});
+	await ensureTsConfig(packageName, { force: false });
 	await ensurePnpmWorkspace();
 
 	if (addedDeps.length > 0) {
@@ -1897,9 +1868,11 @@ async function init(args) {
 	//    directory to read rather than a confusing ENOENT.
 	await mkdir(join(CWD, "src/icons"), { recursive: true });
 
-	// 5. Project metadata.
-	await ensureTsConfig(packageName, { force });
+	// 5. Project metadata. The manifest is written first: `ensureTsConfig`
+	//    aliases the theme through the project-local `node_modules` link,
+	//    which is only correct once the dependency is declared.
 	const addedDeps = await ensurePackageJson(packageName);
+	await ensureTsConfig(packageName, { force });
 	await ensurePnpmWorkspace();
 
 	// 6. If package.json was created or gained dependencies, install them now —

@@ -109,12 +109,14 @@ async function main() {
 			},
 		);
 		let startupOutput = "";
-		serverProcess.stdout?.on("data", (chunk) => {
-			startupOutput += chunk;
-		});
-		serverProcess.stderr?.on("data", (chunk) => {
-			startupOutput += chunk;
-		});
+		// A UTF-8 character can be split across chunks; `setEncoding` keeps a
+		// persistent decoder so multibyte diagnostics stay intact.
+		for (const stream of [serverProcess.stdout, serverProcess.stderr]) {
+			stream?.setEncoding("utf8");
+			stream?.on("data", (chunk) => {
+				startupOutput += chunk;
+			});
+		}
 		serverProcess.on("error", (error) => {
 			console.error(
 				`[perf:measure] Failed to start preview server: ${error.message}`,
@@ -123,9 +125,11 @@ async function main() {
 		});
 		// On Windows a missing command can still spawn successfully (via the
 		// shell) and then die immediately; `stdio` no longer hides the cause,
-		// and waiting for the 20s timeout would misreport it.
+		// and waiting for the 20s timeout would misreport it. `close` fires
+		// only once the stdio streams are done, so the captured output is
+		// complete when the diagnostic is built.
 		exitedBeforeReady = new Promise((_, reject) => {
-			serverProcess.once("exit", (code, signal) => {
+			serverProcess.once("close", (code, signal) => {
 				const diagnostics = startupOutput.trim().slice(-2000);
 				reject(
 					new Error(
