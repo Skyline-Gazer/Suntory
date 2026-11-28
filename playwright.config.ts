@@ -5,9 +5,10 @@ import { defineConfig } from "@playwright/test";
  * 说明：测试针对 Astro 开发服务器上的 atoms-*-test 页面（组件库验证页）。
  * 复用系统 Chrome（channel: chrome），避免额外下载浏览器。
  *
- * 端口由 E2E_PORT 指定（默认 4321）：CI 的各分片必须各占一个端口，否则
- * `astro dev` 遇到端口被占会退到随机端口，用例就可能打到别的仓库/别的流的
- * 服务器上（表现为莫名其妙的断言失败）。
+ * 端口由 E2E_PORT 集中指定（默认 4321）：`astro dev` 遇到端口被占会退到随机端口，
+ * 而用例仍按 baseURL 访问固定端口，就会打到别的仓库或别的流的服务器上（表现为与
+ * 代码无关的断言失败）。CI 跑用例前先停掉残留的后台服务器，并且不复用外部服务器；
+ * 需要并行跑多路 Playwright（例如同时开两个 worktree）时用 E2E_PORT 隔离。
  */
 const e2ePort = Number(process.env.E2E_PORT ?? 4321);
 if (!Number.isInteger(e2ePort) || e2ePort < 1024 || e2ePort > 65535) {
