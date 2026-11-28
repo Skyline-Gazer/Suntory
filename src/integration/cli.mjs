@@ -1326,9 +1326,7 @@ async function clearStarterFiles() {
 	// A `src/pages/` that still holds routes shadows the theme's own pages.
 	const pagesDir = join(CWD, "src/pages");
 	if (existsSync(pagesDir)) {
-		const leftovers = (await listRelative(pagesDir)).filter(
-			(rel) => !rel.split(/[\\/]/).some((seg) => seg.startsWith(".")),
-		);
+		const leftovers = await listRelative(pagesDir, { skipHidden: true });
 		if (leftovers.length > 0) {
 			log.warn(
 				`src/pages/ still contains ${leftovers.join(", ")} — ` +
@@ -1341,13 +1339,16 @@ async function clearStarterFiles() {
 // ══ State check: `init` on an already-initialised project ══════════════════
 
 /** Recursively list relative file paths (POSIX separators) under `dir`. */
-async function listRelative(dir) {
+async function listRelative(dir, { skipHidden = false } = {}) {
 	const out = [];
 	if (!existsSync(dir)) return out;
 	for (const entry of await readdir(dir, { withFileTypes: true })) {
+		// Hidden entries are excluded before recursion, so an unreadable
+		// hidden directory (e.g. `src/pages/.private`) never aborts the scan.
+		if (skipHidden && entry.name.startsWith(".")) continue;
 		const full = join(dir, entry.name);
 		if (entry.isDirectory()) {
-			for (const sub of await listRelative(full))
+			for (const sub of await listRelative(full, { skipHidden }))
 				out.push(`${entry.name}/${sub}`);
 		} else {
 			out.push(entry.name);

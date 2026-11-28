@@ -861,6 +861,20 @@ test("init leaves a starter asset path it cannot read", (t) => {
 	assert.match(result.stdout, /could not be read/);
 });
 
+test("init skips hidden directories when scanning for starter page leftovers", (t) => {
+	if (process.platform === "win32" || process.getuid?.() === 0) t.skip();
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	const privateDir = join(fixture.project, "src/pages/.private");
+	mkdirSync(privateDir, { recursive: true });
+	chmodSync(privateDir, 0o000);
+
+	const result = fixture.runInit();
+	chmodSync(privateDir, 0o755);
+	assert.equal(result.status, 0, result.stderr);
+	assert.doesNotMatch(result.stdout, /\.private/);
+});
+
 test("init reports nested starter pages as leftovers, not just top-level files", (t) => {
 	const fixture = createFixture();
 	t.after(() => fixture.cleanup());
