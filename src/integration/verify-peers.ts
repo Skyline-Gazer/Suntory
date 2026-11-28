@@ -44,21 +44,10 @@ import { join } from "node:path";
  * these a build actually needs.
  */
 
-/**
- * `runtime` — the build or dev server cannot work without it. A missing one is
- * an error, because it fails later as a cryptic resolution error.
- * `tooling` — only `astro check` and editor tooling need it. `astro build` and
- * `astro dev` succeed without it, so a missing one is a warning.
- */
-export type PeerTier = "runtime" | "tooling";
-
-export interface PeerRequirement {
-	name: string;
-	tier: PeerTier;
-	/** Why this one cannot ship inside the theme. Shown with the error. */
-	reason: string;
-}
-
+// The types live with the data in peer-ranges.mjs (declared in its .d.mts);
+// re-exported so `verify-peers.ts` stays the public surface for consumers.
+export type { PeerRequirement, PeerTier } from "./peer-ranges.mjs";
+import type { PeerTier } from "./peer-ranges.mjs";
 export { PEER_REQUIREMENTS, requiredRanges } from "./peer-ranges.mjs";
 import {
 	PEER_REQUIREMENTS,
