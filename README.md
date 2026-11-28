@@ -122,7 +122,7 @@ reported nor restored, unless you ask for the template assets back with
 
 ### Customize your site
 
-1. Set the canonical URL, title, language, theme, banner, and display options in `src/config/siteConfig.ts`.
+1. Set the canonical URL, title, language, theme, banner, and display options in `src/config/siteConfig.ts`. Set `lang` to match your content language (`en`, `es`, `zh_CN`, `zh_TW`, `ja`, `ko`, `th`, `vi`, `id`, `tr`); the default `en` targets English sites.
 2. Update the profile and navigation in `src/config/profileConfig.ts` and `src/config/navBarConfig.ts`.
 3. Review the feature-specific files in `src/config/`; their inline comments document defaults and supported values.
 4. Replace the sample posts, personal data, and media under `src/content/`, `src/data/`, and `public/`.
@@ -177,7 +177,8 @@ Frequently used optional fields include `updated`, `pinned`, `comment`, `lang`, 
 | --- | --- |
 | `pnpm dev` | Start the development server |
 | `pnpm new-post <filename>` | Create a new post |
-| `pnpm format` | Format source files with Biome (mandatory before commit) |
+| `pnpm format` | Format source files with Biome |
+| `pnpm lint` | Auto-fix Biome lint and formatting (CI runs `biome ci` on the same rules; mandatory before commit) |
 | `pnpm check` | Run Astro diagnostics |
 | `pnpm type-check` | Run TypeScript checks |
 | `pnpm check:manifest` | Validate the component manifest |
@@ -223,7 +224,7 @@ Use `pnpm build` as the build command and `dist` as the output directory. More d
 
 ## Contributing
 
-Issues and pull requests are welcome. For substantial features or visual changes, please open an issue or discussion first. Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) and the repository rules before submitting code. Always format your changes with `pnpm format` before committing, keep each pull request focused, and use Conventional Commits.
+Issues and pull requests are welcome. For substantial features or visual changes, please open an issue or discussion first. Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) and the repository rules before submitting code. Always run `pnpm lint` (which includes formatting) before committing — CI enforces the same Biome rules — keep each pull request focused, and use Conventional Commits.
 
 ## Acknowledgements
 

@@ -2,9 +2,9 @@
 title: Markdown Extended Features
 published: 2024-05-01
 updated: 2024-11-29
-description: 'Read more about Markdown features in Fuwari'
+description: 'Extended Markdown syntax demos: GitHub repository cards, MDX, and on-demand styles'
 image: ''
-tags: [Demo, Example, Markdown, Fuwari]
+tags: [Demo, Example, Markdown]
 series: markdown-syntax-guide
 seriesOrder: 2
 draft: false 
@@ -13,7 +13,7 @@ draft: false
 ## GitHub Repository Cards
 You can add dynamic cards that link to GitHub repositories, on page load, the repository information is pulled from the GitHub API. 
 
-::github{repo="Fabrizz/MMM-OnSpotify"}
+::github{repo="LyraVoid/Shirone"}
 
 Create a GitHub repository card with the code `::github{repo="<owner>/<repo>"}`.
 
