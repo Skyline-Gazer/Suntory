@@ -169,10 +169,16 @@ function renderNav(tree, iconMode, title, labels) {
 }
 
 function renderPanels(files, codeChildren, activePath, title, labels) {
-	// remark 阶段会为每个代码块写入 data-file-index（回退 data-file-path），
-	// 但 Astro 的 Markdown 处理器并不保证这些属性传到组件（实测属性为空）。
-	// 因此：属性存在时按索引/路径配对（容忍声明顺序不一致），否则退回
-	// 按 pre 元素位置配对——过滤掉容器里夹带的散文段落，避免整体错位。
+	// 配对策略（重要）：remark 会在每个代码块的 mdast data 上写入
+	// data-file-index / data-file-path（见 src/plugins/markdown/code/remark-code-tree.mjs），
+	// 但这些属性并不会随 Astro 的 Markdown 处理器传到这里——实测到达组件的
+	// 直接子元素是不带任何属性的裸 pre。因此：
+	//   1. 若子元素确实带索引/路径属性（单元测试、其他处理器管线），按
+	//      索引优先、路径回退配对，可容忍子元素与 files 声明顺序不一致；
+	//   2. 否则退回按 pre 元素位置配对。这在真实管线上是正确的：remark
+	//      构建 files[] 与遍历代码子节点用的是同一次循环，files[i].index ===
+	//      第 i 个代码块的位置；只需过滤掉容器里夹带的散文段落，避免整体错位。
+	// hast 属性键为驼峰（dataFileIndex），兼容连字符原始拼写。
 	const childAttr = (child, name) =>
 		child.properties?.[name] ??
 		child.properties?.[name.replace(/-([a-z])/g, (_, c) => c.toUpperCase())];

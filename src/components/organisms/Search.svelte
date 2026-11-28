@@ -60,8 +60,11 @@ const setPanelVisibility = (show: boolean, isDesktop: boolean): void => {
 
 const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 	if (!keyword) {
+		// 使在途请求失效：清空查询时旧请求仍可能晚到并覆盖空结果
+		searchToken++;
 		setPanelVisibility(false, isDesktop);
 		result = [];
+		isSearching = false;
 		return;
 	}
 

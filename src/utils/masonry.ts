@@ -134,8 +134,9 @@ export function setupMasonry(container: HTMLElement): void {
 			const target = masonryContainer;
 			if (!target) return;
 			if (!target.isConnected) {
-				// 容器已被 swup 替换丢弃：断开，让旧子树整体可回收
+				// 容器已被 swup 替换丢弃：断开并释放引用，让旧子树整体可回收
 				masonryObserver?.disconnect();
+				masonryContainer = null;
 				return;
 			}
 			if (masonryFrameId !== null) cancelAnimationFrame(masonryFrameId);

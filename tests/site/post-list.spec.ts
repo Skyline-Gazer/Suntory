@@ -3,6 +3,11 @@ import { expect, test } from "@playwright/test";
 declare global {
 	interface Window {
 		__roCreated?: number;
+		__swupContentReplaced?: boolean;
+		swup?: {
+			navigate: (url: string) => void;
+			hooks: { on: (name: string, handler: () => void) => void };
+		};
 	}
 }
 /**
@@ -181,8 +186,20 @@ test.describe("文章列表布局模式", () => {
 		await page.waitForFunction(() => Boolean(window.__roCreated));
 		const before = await page.evaluate(() => window.__roCreated);
 
+		// 注册 content:replace 标记钩子（须在导航前注册——Swup 4.10 的
+		// content:replace 可能在 waitForURL 返回前就已触发，迟到的一次性
+		// 监听会永远挂起）
+		await page.evaluate(() => {
+			window.swup?.hooks.on("content:replace", () => {
+				window.__swupContentReplaced = true;
+			});
+		});
 		await page.evaluate(() => window.swup?.navigate("/posts/guide/"));
 		await page.waitForURL("**/posts/guide/");
+		// Swup 4.10 先更新历史再替换内容：等 content:replace 落地再发起下一次导航
+		await page.waitForFunction(
+			() => window.__swupContentReplaced === true,
+		);
 		await page.evaluate(() => window.swup?.navigate("/"));
 		await page.waitForFunction(() => window.location.pathname === "/");
 
