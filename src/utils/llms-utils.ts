@@ -113,6 +113,22 @@ export function toAbsoluteUrl(url: string, baseUrl: string): string {
 	return `${cleanBase}${cleanPath}`;
 }
 
+/**
+ * F-125：默认 corePages 可能指向已被 enable: false 关闭的顶层页面——
+ * 这些页面构建期不再产出（重定向存根会被删除，直达即 404），目录里不能留死链接。
+ * 只过滤站内相对路径；外链（http(s)://）不参与过滤。
+ */
+export function dropDisabledCorePages(
+	corePages: LlmsCustomLink[] | undefined,
+	disabledPages: readonly string[],
+): LlmsCustomLink[] {
+	return (corePages ?? []).filter((page) => {
+		if (!page.url.startsWith("/")) return true;
+		const segment = page.url.replace(/^\/+/, "").split("/")[0] ?? "";
+		return segment.length === 0 || !disabledPages.includes(segment);
+	});
+}
+
 export interface GenerateLlmsTxtOptions {
 	posts: CollectionEntry<"posts">[];
 	baseUrl: string;
