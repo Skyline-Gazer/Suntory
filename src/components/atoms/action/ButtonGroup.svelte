@@ -102,9 +102,10 @@ function scheduleMeasure() {
 	});
 }
 
-// items 变化：清缓存、重置为全可见后重测
+// items / variant（gapPx）变化：清缓存（variant 会改变项渲染宽度）、重置为全可见后重测
 $effect(() => {
 	items;
+	gapPx;
 	untrack(() => {
 		itemWidths = [];
 		visibleCount = items.length;
