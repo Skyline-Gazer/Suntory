@@ -171,15 +171,19 @@ function renderNav(tree, iconMode, title, labels) {
 function renderPanels(files, codeChildren, activePath, title, labels) {
 	// remark 阶段已为每个代码块写入 data-file-index（回退 data-file-path）；
 	// 按索引配对才能容忍子元素与 files 声明顺序不一致，已配对的从候选池移除。
+	// hast 属性键为驼峰（dataFileIndex），兼容连字符原始拼写。
+	const childAttr = (child, name) =>
+		child.properties?.[name] ??
+		child.properties?.[name.replace(/-([a-z])/g, (_, c) => c.toUpperCase())];
 	const remaining = [...codeChildren];
 	const pickChild = (file, cleanPath) => {
 		let at = remaining.findIndex(
 			(child) =>
-				String(child.properties?.["data-file-index"]) === String(file.index),
+				String(childAttr(child, "data-file-index")) === String(file.index),
 		);
 		if (at === -1) {
 			at = remaining.findIndex(
-				(child) => child.properties?.["data-file-path"] === cleanPath,
+				(child) => childAttr(child, "data-file-path") === cleanPath,
 			);
 		}
 		return at === -1 ? h("pre", {}, "") : remaining.splice(at, 1)[0];
