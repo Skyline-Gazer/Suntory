@@ -111,3 +111,38 @@ test("escapes continuation lines of a paragraph normally (F-111)", () => {
 		["- item one", "      continued 3\\:4 ratio"].join("\n"),
 	);
 });
+
+test("matches inline-code delimiters by equal length (review: remark-escape-numeric-colons.mjs:15)", () => {
+	assert.equal(
+		escapeNumericColons("x 16:9 use ``a`3:4`b`` y 2:1"),
+		"x 16\\:9 use ``a`3:4`b`` y 2\\:1",
+	);
+});
+
+test("protects inline-code spans across line endings (review: remark-escape-numeric-colons.mjs:41)", () => {
+	assert.equal(
+		escapeNumericColons("use `first\n3:4` outside 5:6"),
+		"use `first\n3:4` outside 5\\:6",
+	);
+});
+
+test("allows indented code right after a closed fence (review: remark-escape-numeric-colons.mjs:52)", () => {
+	assert.equal(
+		escapeNumericColons("~~~\ncode\n~~~\n    12:30"),
+		"~~~\ncode\n~~~\n    12:30",
+	);
+});
+
+test("protects fenced code inside blockquote containers (review: remark-escape-numeric-colons.mjs:57)", () => {
+	assert.equal(
+		escapeNumericColons("> ```\n> 3:4\n> ```\n\nafter 5:6"),
+		"> ```\n> 3:4\n> ```\n\nafter 5\\:6",
+	);
+});
+
+test("protects fenced code inside list containers", () => {
+	assert.equal(
+		escapeNumericColons("- ~~~\n  3:4\n  ~~~\n\nafter 5:6"),
+		"- ~~~\n  3:4\n  ~~~\n\nafter 5\\:6",
+	);
+});

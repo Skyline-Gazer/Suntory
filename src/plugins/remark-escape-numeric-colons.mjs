@@ -1,34 +1,44 @@
-/**
- * remark 源码预处理：转义文本中的数字比例冒号。
- *
- * `remark-directive` 会把 `3:4`、`16:9` 这类文本里的 `:4`、`:9` 误判为
- * Text Directive（包括出现在图片 alt 文本中的情况），导致内容解析中断或丢失。
- * 这里在 Markdown 解析前把「数字:数字」中的冒号替换为 `\:` 转义写法；
- * Markdown 渲染 `\:` 时正常输出 `:`，作者可见文本保持不变。
- *
- * 围栏代码块（``` / ~~~）、行内代码、缩进代码块与 `<…>` autolink 不参与替换，原样保护。
- */
+import {
+	matchFenceCloser,
+	matchFenceOpener,
+	splitContainerPrefix,
+} from "./markdown/fence-scan.mjs";
 
-const FENCE_OPENER = /^ {0,3}(`{3,}|~{3,})/;
-const FENCE_CLOSER = /^ {0,3}(`{3,}|~{3,})[\t ]*$/;
 const INDENTED_CODE_LINE = /^(?: {4,}|\t)/;
-const INLINE_SPAN = /(`+[^`\n]*`+|<[a-z][a-z0-9+.-]*:[^\s<>]*>)/i;
+
+/**
+ * 行内代码 span（反引号开闭长度须一致，内部允许更短的反引号串与换行）或
+ * `<scheme:…>` autolink；捕获组 1 为完整片段，片段之外才是普通文本。
+ */
+const INLINE_SPAN = /(`+)(?:[^`]|`(?!\1))+?\1|<[a-z][a-z0-9+.-]*:[^\s<>]*>/i;
 
 /** 仅匹配两侧均为数字的冒号（比例写法） */
 const NUMERIC_COLON_PATTERN = /(?<=\d):(?=\d)/g;
 
-function escapeOutsideInlineSpans(line) {
-	return line
-		.split(INLINE_SPAN)
-		.map((part, index) =>
-			// split 带捕获组时奇数下标为行内代码 / autolink 片段，保持原样
-			index % 2 === 0 ? part.replace(NUMERIC_COLON_PATTERN, "\\:") : part,
-		)
-		.join("");
+function escapeOutsideInlineSpans(text) {
+	const spans = new RegExp(INLINE_SPAN.source, "gi");
+	let result = "";
+	let last = 0;
+	for (const match of text.matchAll(spans)) {
+		// 片段（行内代码 / autolink）保持原样，片段之间的普通文本执行转义
+		result += text
+			.slice(last, match.index)
+			.replace(NUMERIC_COLON_PATTERN, "\\:");
+		result += match[0];
+		last = match.index + match[0].length;
+	}
+	result += text.slice(last).replace(NUMERIC_COLON_PATTERN, "\\:");
+	return result;
 }
 
 /**
  * 对 Markdown 源码执行比例冒号转义。
+ *
+ * 这里在 Markdown 解析前把「数字:数字」中的冒号替换为 `\:` 转义写法；
+ * Markdown 渲染 `\:` 时正常输出 `:`，作者可见文本保持不变。
+ *
+ * 围栏代码块（``` / ~~~，含 blockquote / 列表容器内）、行内代码、
+ * 缩进代码块与 `<…>` autolink 不参与替换，原样保护。
  *
  * @param {string} source 原始 Markdown 源码。
  * @returns {string} 转义后的源码。
@@ -37,48 +47,70 @@ export function escapeNumericColons(source) {
 	let fence = null;
 	let inIndentedCode = false;
 	let prevBlank = true;
-	return source
-		.split(/(\r?\n)/)
-		.map((part) => {
-			if (part === "\n" || part === "\r\n") return part;
+	let buffer = [];
+	const chunks = [];
 
-			if (fence) {
-				const closer = part.match(FENCE_CLOSER);
-				if (
-					closer &&
-					closer[1][0] === fence.character &&
-					closer[1].length >= fence.length
-				) {
-					fence = null;
-				}
-				return part;
-			}
+	// 连续的普通文本行先缓冲，行内代码 span 允许跨行
+	function flush() {
+		if (buffer.length > 0) {
+			chunks.push(escapeOutsideInlineSpans(buffer.join("")));
+			buffer = [];
+		}
+	}
 
-			const opener = part.match(FENCE_OPENER);
-			if (opener) {
-				fence = { character: opener[1][0], length: opener[1].length };
-				inIndentedCode = false;
-				prevBlank = false;
-				return part;
-			}
+	for (const part of source.split(/(\r?\n)/)) {
+		if (part === "\n" || part === "\r\n") {
+			if (fence || buffer.length === 0) chunks.push(part);
+			else buffer.push(part);
+			continue;
+		}
 
-			if (/^[\t ]*$/.test(part)) {
+		const { rest } = splitContainerPrefix(part);
+
+		if (fence) {
+			flush();
+			if (matchFenceCloser(rest, fence)) {
+				fence = null;
+				// 围栏闭合即块结束：其后允许出现缩进代码块
 				prevBlank = true;
 				inIndentedCode = false;
-				return part;
 			}
+			chunks.push(part);
+			continue;
+		}
 
-			// 缩进代码块与 autolink 不解析反斜杠转义，注入 \: 会破坏输出
-			if (INDENTED_CODE_LINE.test(part) && (prevBlank || inIndentedCode)) {
-				inIndentedCode = true;
-				return part;
-			}
-
+		const opener = matchFenceOpener(rest);
+		if (opener) {
+			flush();
+			fence = opener;
 			prevBlank = false;
 			inIndentedCode = false;
-			return escapeOutsideInlineSpans(part);
-		})
-		.join("");
+			chunks.push(part);
+			continue;
+		}
+
+		if (/^[\t ]*$/.test(rest)) {
+			flush();
+			chunks.push(part);
+			prevBlank = true;
+			inIndentedCode = false;
+			continue;
+		}
+
+		// 缩进代码块与 autolink 不解析反斜杠转义，注入 \: 会破坏输出
+		if (INDENTED_CODE_LINE.test(rest) && (prevBlank || inIndentedCode)) {
+			flush();
+			inIndentedCode = true;
+			chunks.push(part);
+			continue;
+		}
+
+		prevBlank = false;
+		inIndentedCode = false;
+		buffer.push(part);
+	}
+	flush();
+	return chunks.join("");
 }
 
 /**

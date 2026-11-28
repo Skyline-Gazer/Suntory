@@ -54,3 +54,31 @@ test("keeps field syntax verbatim inside fence content (F-4)", () => {
 		["~~~ts", 'const s = "::: field x";', "~~~"].join("\n"),
 	);
 });
+
+test("treats a tab-indented fence as indented code (review: remark-fields.mjs:2)", () => {
+	assert.equal(
+		rewrite(["\t~~~", "", "::: field mood"].join("\n")),
+		["\t~~~", "", ':::field{name="mood"}'].join("\n"),
+	);
+});
+
+test("rejects a tab-indented fence closer (review: remark-fields.mjs:2)", () => {
+	assert.equal(
+		rewrite(["~~~", "x", "\t~~~", "::: field y"].join("\n")),
+		["~~~", "x", "\t~~~", "::: field y"].join("\n"),
+	);
+});
+
+test("keeps list-contained fenced examples and normalizes after the list (review: remark-fields.mjs:16)", () => {
+	assert.equal(
+		rewrite(["- ~~~", "  ::: field example", "  ~~~", "", "::: field real"].join("\n")),
+		["- ~~~", "  ::: field example", "  ~~~", "", ':::field{name="real"}'].join("\n"),
+	);
+});
+
+test("does not treat inline code as a backtick fence opener (review: remark-fields.mjs:20)", () => {
+	assert.equal(
+		rewrite(["```example```", "", "::: field mood"].join("\n")),
+		["```example```", "", ':::field{name="mood"}'].join("\n"),
+	);
+});

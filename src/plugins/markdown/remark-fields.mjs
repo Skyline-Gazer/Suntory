@@ -1,5 +1,10 @@
+import {
+	matchFenceCloser,
+	matchFenceOpener,
+	splitContainerPrefix,
+} from "./fence-scan.mjs";
+
 const FIELD_OPENER = /^(\s*)(:{3,})[\t ]*field(?:-group)?(?:[\t ]|$)/i;
-const FENCE_OPENER = /^[\t ]{0,3}(`{3,}|~{3,})/;
 
 /** Normalizes spaced field containers for the directive parser. */
 export function remarkFields() {
@@ -13,24 +18,16 @@ export function remarkFields() {
 			.map((part) => {
 				if (part === "\n" || part === "\r\n") return part;
 
-				const fenceMatch = part.match(FENCE_OPENER);
-				if (fenceMatch) {
-					const marker = fenceMatch[1];
-					if (!fence) {
-						fence = { character: marker[0], length: marker.length };
-					} else if (
-						marker[0] === fence.character &&
-						marker.length >= fence.length &&
-						new RegExp(
-							`^[\\t ]{0,3}${fence.character}{${fence.length},}[\\t ]*$`,
-						).test(part)
-					) {
-						fence = null;
-					}
+				const { rest } = splitContainerPrefix(part);
+				if (fence) {
+					if (matchFenceCloser(rest, fence)) fence = null;
 					return part;
 				}
-
-				if (fence) return part;
+				const opener = matchFenceOpener(rest);
+				if (opener) {
+					fence = opener;
+					return part;
+				}
 
 				const match = part.match(FIELD_OPENER);
 				if (!match) return part;
@@ -39,12 +36,12 @@ export function remarkFields() {
 					match[0].length - match[0].trimStart().length,
 				);
 				const marker = match[2];
-				const rest = part.slice(match[0].length).trim();
+				const value = part.slice(match[0].length).trim();
 				const name = /field-group/i.test(match[0]) ? "field-group" : "field";
-				if (name === "field-group" || !rest) return `${prefix}${marker}${name}`;
-				if (rest.startsWith("{") || rest.startsWith("["))
-					return `${prefix}${marker}${name}${rest}`;
-				return `${prefix}${marker}${name}{name="${rest.replaceAll('"', "&quot;")}"}`;
+				if (name === "field-group" || !value) return `${prefix}${marker}${name}`;
+				if (value.startsWith("{") || value.startsWith("["))
+					return `${prefix}${marker}${name}${value}`;
+				return `${prefix}${marker}${name}{name="${value.replaceAll('"', "&quot;")}"}`;
 			})
 			.join("");
 		return parser(normalized);
