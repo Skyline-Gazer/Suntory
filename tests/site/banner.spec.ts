@@ -173,7 +173,7 @@ test.describe("banner wallpaper", () => {
 		expect(response.ok()).toBe(true);
 		const html = await response.text();
 		expect(html).toContain("data-banner-context-title");
-		expect(html).toContain("Shirone Authoring & Usage Guide");
+		expect(html).toContain("Shirone Authoring &amp; Usage Guide");
 		expect(html).toContain(
 			"A comprehensive guide to post authoring, frontmatter schema, Markdown extensions, encryption, and media in Shirone.",
 		);
