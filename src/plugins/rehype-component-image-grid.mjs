@@ -128,7 +128,10 @@ function hashString(value) {
 function deriveGalleryId(images, docKey) {
 	const start = images[0]?.position?.start;
 	if (start?.line != null) {
-		const doc = docKey ? `${hashString(docKey)}-` : "";
+		// 有文档身份（vfile 路径）→ 文档散列保证跨文档不碰撞；
+		// 无文档身份（如 moment 正文逐条渲染）→ 每次渲染分配独立序号，
+		// 同页多正文即使首图行列相同也不会串组
+		const doc = docKey ? `${hashString(docKey)}-` : `${gallerySequence++}-`;
 		return `image-grid-${doc}${start.line}-${start.column ?? 0}`;
 	}
 	return `image-grid-${gallerySequence++}`;

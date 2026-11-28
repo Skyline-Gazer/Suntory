@@ -127,15 +127,24 @@ test("assigns independent lightbox groups per grid", async () => {
 	assert.equal(groupIds.size, 2);
 });
 
-test("gallery group ids are deterministic across repeated renders (F-17)", async () => {
-	const markdown = `:::grid\n${THREE_IMAGES}\n:::`;
-	const first = await render(markdown);
-	const second = await render(markdown);
-	const idOf = (html) => html.match(/data-fancybox="(image-grid-[\d-]+)"/)?.[1];
-	assert.ok(idOf(first));
-	// 同进程多站构建/多次构建不漂移：同内容得到同分组 ID
-	assert.equal(idOf(first), idOf(second));
-	assert.doesNotMatch(idOf(first) ?? "", /undefined|NaN/);
+test("gallery group ids are deterministic across repeated renders (F-17)", () => {
+	// 有文档身份的正文：同文档同位置 → 稳定 ID（跨构建/多站构建不漂移）
+	const image = (src) => ({
+		type: "element",
+		tagName: "img",
+		properties: { src, alt: "x" },
+		children: [],
+		position: { start: { line: 2, column: 1 } },
+	});
+	const idOf = (el) => el.children[0].children[0].properties.dataFancybox;
+	const render = () =>
+		ImageGridComponent({}, [image("/images/albums/01.webp")], {
+			vfile: { path: "src/content/posts/x.md" },
+		});
+	const id = idOf(render());
+	assert.ok(id);
+	assert.equal(id, idOf(render()));
+	assert.doesNotMatch(id, /undefined|NaN/);
 });
 
 test("gallery group ids stay distinct across documents with identical positions (F-17)", () => {
@@ -161,4 +170,20 @@ test("gallery group ids stay distinct across documents with identical positions 
 	// 同一文档重复渲染 → 相同 ID
 	const again = render("/images/albums/01.webp", "src/content/posts/one.md");
 	assert.equal(idOf(one), idOf(again));
+});
+
+test("gallery group ids stay distinct for bodies without document identity (F-17)", () => {
+	const image = (src) => ({
+		type: "element",
+		tagName: "img",
+		properties: { src, alt: "x" },
+		children: [],
+		position: { start: { line: 3, column: 1 } },
+	});
+	const idOf = (el) => el.children[0].children[0].properties.dataFancybox;
+	// moment 正文等无 vfile 路径的场景：每次渲染分配独立序号，不共享空文档键
+	const first = ImageGridComponent({}, [image("/m/01.webp")], {});
+	const second = ImageGridComponent({}, [image("/m/01.webp")], {});
+	assert.notEqual(idOf(first), idOf(second), "无文档身份的正文不得共享分组");
+	assert.match(idOf(first), /^image-grid-[\d-]+$/);
 });
