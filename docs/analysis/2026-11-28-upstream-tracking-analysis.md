@@ -1,6 +1,6 @@
 # Upstream Tracking — Selective Adoption Register
 
-- **Status:** ACTIVE — seven native Git tracking refs verified at initial observation; one direct-upstream mirror; additional public mirrors not required.
+- **Status:** REVIEW — revised dual-source strategy pending PoC and owner base decision; existing tracking remains active.
 - **Created:** 2026-11-28
 - **Updated:** 2026-11-28
 - **Baseline:** `923da07e4b897c3b0040c3647809bf9b6f302f09` (Suntory main)
@@ -8,6 +8,14 @@
 - **Task:** [#15 — Upstream Tracking](https://github.com/markd3ng/Suntory/issues/15)
 - **Related:** [Baseline Findings Triage](2026-11-28-baseline-findings-triage-analysis.md)
 - **Evidence:** [Git refs, mirror safety and F-96](../evidence/2026-11-28-upstream-tracking/README.md)
+
+## Current direction (2026-11-28) — Firefly candidate, dual-source strategy
+
+This direction supersedes the earlier Shirone-only product-base assumption; the original observations and contribution history below remain historical evidence. Firefly is the preferred candidate product/presentation upstream, not yet the approved base. Shirone remains the actual ancestor of current Suntory main and the proposed future Theme Integration/Component Override technical upstream. The five other sources remain tracked references/dependencies. Retain upstream/shirone; plan an exact upstream/firefly mirror using native Git, only publish after checking applicable redistribution and execution safety. Existing local Firefly remote tracking suffices if publication cannot be safely completed. No other public mirrors required.
+
+Three parallel research tracks now run independently of current Shirone Bugfix (#1, #10–#14): [#35 Firefly Full Audit](https://github.com/markd3ng/Suntory/issues/35), [#36 Integration Research & PoC](https://github.com/markd3ng/Suntory/issues/36) (reuses R1–R6 #2–#7), and [#15 Upstream Strategy](https://github.com/markd3ng/Suntory/issues/15). Review results before approving the base, trim list or implementation. Subsequent order: Firefly Trim Down -> integration into Suntory -> integrated bugfix/stabilization -> Feature Test (including Shirone #191) -> deployment/upgrade -> product acceptance. No main switch, release or deployment authorized by this planning change.
+
+Plan independent reviewed cursors and per-port provenance for both primary sources; route contributions to the originating project. Record CORE/OPTIONAL/REMOVE/REPLACE/EVALUATE boundaries and reject reintroduction of deliberately removed features. Maintain one existing register; no extra governance system or automated merges. Agent C owns GitHub Project #3 reconciliation and Git migration strategy (preserve both actual ancestry and existing work where feasible; no force-push). Read-only digest is a proposal, not authorized automation.
 
 ## 1. Purpose and boundaries
 
