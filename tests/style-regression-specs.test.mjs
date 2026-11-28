@@ -33,10 +33,33 @@ test("workflow runs four style shards and retains a stable aggregate check", () 
 	const matrix = workflow.jobs["style-tests"]?.strategy?.matrix?.shard;
 	assert.deepEqual(matrix, ["1/4", "2/4", "3/4", "4/4"]);
 	assert.equal(workflow.jobs.styles.name, "Style regressions");
-	assert.ok(workflow.jobs.styles.needs.includes("style-tests"));
-	assert.match(
-		workflow.jobs["style-tests"].steps.at(-1).run,
-		/scripts\/ci\/run-style-regressions\.sh/,
+	const styleSteps = workflow.jobs["style-tests"].steps;
+	assert.ok(
+		styleSteps.some((step) =>
+			step.run?.includes("scripts/ci/run-style-regressions.sh"),
+		),
+		"style shards must run the regression runner",
+	);
+	// trace: retain-on-failure uploads are what keep failed-run traces
+	// available; every Playwright job must have one. The action must be the
+	// artifact uploader: actions/cache has no `name` input and `key` is
+	// mandatory, so pointing the trace step at it silently drops every
+	// recorded trace (and makes the upload step fail outright).
+	for (const job of ["comment-tests", "style-tests", "music-tests"]) {
+		const upload = (workflow.jobs[job]?.steps ?? []).find(
+			(step) =>
+				typeof step.uses === "string" &&
+				step.uses.startsWith("actions/upload-artifact@"),
+		);
+		assert.ok(upload, `${job} must upload Playwright failure traces`);
+		assert.equal(upload.if, "failure()");
+		assert.equal(upload.with.path, "test-results/");
+		assert.match(upload.with.name, /^playwright-traces-/);
+		assert.equal(upload.with["retention-days"], 7);
+	}
+	assert.ok(
+		workflow.jobs.styles.needs.includes("music-tests"),
+		"styles guard must include the music-disabled fixture run",
 	);
 	// Preserve the core fixtures while allowing focused modes (for example,
 	// `no-toc`) to be added without making this test brittle.

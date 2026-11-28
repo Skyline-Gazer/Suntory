@@ -159,6 +159,7 @@ test.describe("Mermaid diagrams", () => {
 				Number(await viewport.getAttribute("data-mermaid-user-zoom")),
 			)
 			.toBeGreaterThan(1);
+		// 缩放手势后等过渡落定再采样包围盒（负向断言无法用状态等待表达）
 		await page.waitForTimeout(260);
 
 		const viewportBox = await viewport.boundingBox();

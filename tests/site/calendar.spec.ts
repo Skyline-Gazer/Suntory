@@ -52,7 +52,9 @@ test.describe("sidebar calendar widget", () => {
 	async function openHome(page: import("@playwright/test").Page) {
 		await page.goto("/", { waitUntil: "networkidle" });
 		await calendar(page).scrollIntoViewIfNeeded();
-		await page.waitForTimeout(800);
+		await expect(
+			calendar(page).locator(".m3-calendar__day").first(),
+		).toBeVisible();
 	}
 
 	function calendar(page: import("@playwright/test").Page) {
@@ -74,9 +76,16 @@ test.describe("sidebar calendar widget", () => {
 		maxClicks = 40,
 	) {
 		for (let i = 0; i < maxClicks; i++) {
-			if ((await title(page).textContent())?.trim() === target) return;
+			const current = (await title(page).textContent())?.trim();
+			if (current === target) return;
 			await prevBtn(page).click();
-			await page.waitForTimeout(30);
+			// 切月是异步的：等标题离开当前月即可，是否到达 target 由下一轮判断
+			await expect
+				.poll(
+					async () => (await title(page).textContent())?.trim(),
+					{ timeout: 1000 },
+				)
+				.not.toBe(current);
 		}
 		throw new Error(`month ${target} not reached`);
 	}
@@ -106,12 +115,10 @@ test.describe("sidebar calendar widget", () => {
 
 		const initial = (await title(page).textContent())?.trim();
 		await prevBtn(page).click();
-		await page.waitForTimeout(300);
-		expect((await title(page).textContent())?.trim()).not.toBe(initial);
+		await expect(title(page)).not.toHaveText(initial ?? "");
 		// 非当前月：标题可点击回今天
 		await title(page).click();
-		await page.waitForTimeout(300);
-		expect((await title(page).textContent())?.trim()).toBe(initial);
+		await expect(title(page)).toHaveText(initial ?? "");
 	});
 
 	test("prev/next skip empty months and disable at boundaries", async ({
@@ -121,8 +128,7 @@ test.describe("sidebar calendar widget", () => {
 
 		// 当前月（2026-09）无文：一次 prev 直达最近有文月（2026-08）
 		await prevBtn(page).click();
-		await page.waitForTimeout(300);
-		expect((await title(page).textContent())?.trim()).toBe("August 2026");
+		await expect(title(page)).toHaveText("August 2026");
 		// 2026-08 之后无有文月：next 禁用
 		await expect(
 			calendar(page).locator('[aria-label="Next month"]'),
@@ -138,8 +144,7 @@ test.describe("sidebar calendar widget", () => {
 			"July 2022",
 		]) {
 			await prevBtn(page).click();
-			await page.waitForTimeout(250);
-			expect((await title(page).textContent())?.trim()).toBe(expected);
+			await expect(title(page)).toHaveText(expected);
 		}
 		// 最早有文月：prev 禁用
 		await expect(
@@ -167,19 +172,23 @@ test.describe("sidebar calendar widget", () => {
 		await expect(
 			calendar(page).locator(".m3-calendar__post a"),
 		).toHaveAttribute("href", "/posts/markdown-extended/");
-		await page.waitForTimeout(400);
-		const openHeight = await calendar(page)
-			.locator(".m3-calendar__panel")
-			.evaluate((el) => el.getBoundingClientRect().height);
-		expect(openHeight).toBeGreaterThan(0);
+		await expect
+			.poll(() =>
+				calendar(page)
+					.locator(".m3-calendar__panel")
+					.evaluate((el) => el.getBoundingClientRect().height),
+			)
+			.toBeGreaterThan(0);
 
 		// 收起：panel 归零
 		await postDay.click();
-		await page.waitForTimeout(400);
-		const closedHeight = await calendar(page)
-			.locator(".m3-calendar__panel")
-			.evaluate((el) => el.getBoundingClientRect().height);
-		expect(closedHeight).toBeLessThanOrEqual(4); // 顶部 padding 4px 残留
+		await expect
+			.poll(() =>
+				calendar(page)
+					.locator(".m3-calendar__panel")
+					.evaluate((el) => el.getBoundingClientRect().height),
+			)
+			.toBeLessThanOrEqual(4); // 顶部 padding 4px 残留
 	});
 
 	test("uses the localized plural post count in day accessible names", async ({

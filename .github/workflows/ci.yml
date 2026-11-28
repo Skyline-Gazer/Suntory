@@ -272,6 +272,68 @@ jobs:
         if: matrix.mode == 'no-toc'
         run: pnpm exec playwright test tests/site/swup-navigation.spec.ts
 
+      # trace: retain-on-failure keeps the recorded trace/zips of any failed
+      # step; without this upload they never leave the runner (finding F-40).
+      - name: Upload Playwright failure traces
+        if: failure()
+        uses: actions/upload-artifact@26f96dfa697d77e81fd5907df203aa23a56210a8 # v4.3.0
+        with:
+          name: playwright-traces-comments-${{ matrix.mode }}
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  music-tests:
+    name: Music widget contract (music disabled)
+    needs: changes
+    if: needs.changes.outputs.styles == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          # Omit the version so the action reads `packageManager` from package.json.
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.13.0
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The fixture turns the music widget off through the content-repository
+      # config overlay; this is the configuration where the widget's
+      # zero-footprint contract runs instead of silently skipping (F-73).
+      - name: Enable the music-disabled fixture
+        run: pnpm content:sync
+        env:
+          CONTENT_DIR: tests/fixtures/content/music-disabled
+
+      - name: Run music widget regressions with music disabled
+        run: pnpm exec playwright test tests/site/music-widget.spec.ts
+
+      # trace: retain-on-failure keeps the recorded trace/zips of any failed
+      # step; without this upload they never leave the runner (finding F-40).
+      - name: Upload Playwright failure traces
+        if: failure()
+        uses: actions/upload-artifact@26f96dfa697d77e81fd5907df203aa23a56210a8 # v4.3.0
+        with:
+          name: playwright-traces-music-disabled
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
   comments:
     # Keep the required check name stable for branch protection.
     name: Comment regressions
@@ -336,17 +398,31 @@ jobs:
       - name: Run site browser regression shard
         run: bash scripts/ci/run-style-regressions.sh "${{ matrix.shard }}"
 
+      # trace: retain-on-failure keeps the recorded trace/zips of any failed
+      # step; without this upload they never leave the runner (finding F-40).
+      # `strategy.job-index` keeps names unique since shard values contain
+      # characters artifact names cannot.
+      - name: Upload Playwright failure traces
+        if: failure()
+        uses: actions/upload-artifact@26f96dfa697d77e81fd5907df203aa23a56210a8 # v4.3.0
+        with:
+          name: playwright-traces-styles-${{ strategy.job-index }}
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
   styles:
     # Keep the required check name stable while running four parallel shards.
     name: Style regressions
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    needs: [changes, style-tests]
+    needs: [changes, style-tests, music-tests]
     if: always()
     env:
       CHANGES_RESULT: ${{ needs.changes.result }}
       SHOULD_RUN: ${{ needs.changes.outputs.styles }}
       TEST_RESULT: ${{ needs.style-tests.result }}
+      MUSIC_RESULT: ${{ needs.music-tests.result }}
 
     steps:
       - name: Verify style regression result
@@ -359,9 +435,13 @@ jobs:
             echo "::error::Changed-path detection produced an invalid styles value."
             exit 1
           fi
-          if [[ "$SHOULD_RUN" == "true" && "$TEST_RESULT" != "success" ]]; then
-            echo "::error::Style regression matrix did not succeed ($TEST_RESULT)."
-            exit 1
+          if [[ "$SHOULD_RUN" == "true" ]]; then
+            for result in "$TEST_RESULT" "$MUSIC_RESULT"; do
+              if [[ "$result" != "success" ]]; then
+                echo "::error::Style regression matrix did not succeed ($result)."
+                exit 1
+              fi
+            done
           fi
           echo "Style regression check passed (suite selected: $SHOULD_RUN)."
 

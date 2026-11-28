@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 /**
  * 动效回归锁定（归档页年份折叠，use:collapse 插件）：
@@ -9,15 +9,23 @@ import { expect, test } from "@playwright/test";
 test.describe("Site motion", () => {
 	test.use({ viewport: { width: 1280, height: 900 } });
 
-	async function openArchive(page: import("@playwright/test").Page) {
+	async function openArchive(page: Page) {
 		await page.goto("/archive/", { waitUntil: "networkidle" });
-		await page.waitForTimeout(600);
+		// 等 use:collapse 挂载完成：插件初始化时会给每个年份正文写下内联 height
+		// （折叠 0px / 展开 auto），SSR 阶段没有这个内联样式。只等元素存在就可能在
+		// 水合前读到自然高度，让「默认折叠 = 0」断言随调度时序抖动（F-80）。
+		await page.waitForFunction(() => {
+			const bodies = document.querySelectorAll<HTMLElement>(
+				".m3-blog-archive__body",
+			);
+			return (
+				bodies.length > 1 &&
+				Array.from(bodies).every((body) => body.style.height !== "")
+			);
+		});
 	}
 
-	async function bodyHeight(
-		page: import("@playwright/test").Page,
-		index: number,
-	) {
+	async function bodyHeight(page: Page, index: number) {
 		return page.evaluate((i) => {
 			const body = document.querySelectorAll<HTMLElement>(
 				".m3-blog-archive__body",
@@ -25,6 +33,16 @@ test.describe("Site motion", () => {
 			return body
 				? Number.parseFloat(getComputedStyle(body).height)
 				: Number.NaN;
+		}, index);
+	}
+
+	/** 内联高度：collapse 插件用 `auto` / `0px` 标记动画已落位（F-80） */
+	async function inlineHeight(page: Page, index: number) {
+		return page.evaluate((i) => {
+			const body = document.querySelectorAll<HTMLElement>(
+				".m3-blog-archive__body",
+			)[i];
+			return body ? body.style.height : null;
 		}, index);
 	}
 
@@ -42,10 +60,9 @@ test.describe("Site motion", () => {
 		const mid = await bodyHeight(page, 1);
 		expect(mid).toBeGreaterThan(0);
 
-		// 结束后归位 auto（内容完整高度）
-		await page.waitForTimeout(300);
-		const expanded = await bodyHeight(page, 1);
-		expect(expanded).toBeGreaterThan(mid);
+		// 结束后必须真正归位 auto（内容完整高度）：只要求「比中间值更大」在动画
+		// 中途也成立，证明不了动画播完（F-80）。
+		await expect.poll(() => inlineHeight(page, 1)).toBe("auto");
 		await expect(
 			page.locator(
 				".m3-blog-archive__group:nth-child(2) .m3-blog-archive__item",
@@ -134,7 +151,6 @@ test.describe("Site motion", () => {
 		);
 		await secondHeader.click();
 		await expect(secondHeader).toHaveAttribute("aria-expanded", "true");
-		await page.waitForTimeout(300);
 		expect(
 			await page.evaluate(
 				() =>
@@ -189,9 +205,10 @@ test.describe("Site motion", () => {
 		expect(await bodyHeight(page, 1)).toBe(0);
 
 		await header.click();
-		await page.waitForTimeout(400);
 		await expect(header).toHaveAttribute("aria-expanded", "true");
-		expect(await bodyHeight(page, 1)).toBeGreaterThan(0);
+		// 展开完成：内联高度归位 auto，而不只是「比 0 大」（F-80）。
+		await expect.poll(() => inlineHeight(page, 1)).toBe("auto");
+		await expect.poll(async () => bodyHeight(page, 1)).toBeGreaterThan(0);
 	});
 });
 
@@ -271,16 +288,13 @@ test.describe("layout shift motion primitive", () => {
 test.describe("sidebar pages filter (swup sync)", () => {
 	test.use({ viewport: { width: 1280, height: 900 } });
 
-	async function clickLink(
-		page: import("@playwright/test").Page,
-		selector: string,
-	) {
+	async function clickLink(page: Page, selector: string) {
 		await page.evaluate((sel) => {
 			(document.querySelector(sel) as HTMLAnchorElement | null)?.click();
 		}, selector);
 	}
 
-	async function statsWrapperHidden(page: import("@playwright/test").Page) {
+	async function statsWrapperHidden(page: Page) {
 		return page.evaluate(() => {
 			const wrapper = document
 				.querySelector('widget-layout[data-id="site-stats"]')
@@ -289,9 +303,7 @@ test.describe("sidebar pages filter (swup sync)", () => {
 		});
 	}
 
-	async function statsTagIconHasInlinePath(
-		page: import("@playwright/test").Page,
-	) {
+	async function statsTagIconHasInlinePath(page: Page) {
 		return page.evaluate(() => {
 			const row = [...document.querySelectorAll(".m3-site-stats__row")].find(
 				(element) => element.textContent?.includes("Tags"),
@@ -301,10 +313,7 @@ test.describe("sidebar pages filter (swup sync)", () => {
 		});
 	}
 
-	function waitStatsHidden(
-		page: import("@playwright/test").Page,
-		hidden: boolean,
-	) {
+	function waitStatsHidden(page: Page, hidden: boolean) {
 		return page.waitForFunction(
 			(expectHidden) => {
 				const wrapper = document
@@ -318,10 +327,7 @@ test.describe("sidebar pages filter (swup sync)", () => {
 		);
 	}
 
-	function waitCurrentPage(
-		page: import("@playwright/test").Page,
-		value: string,
-	) {
+	function waitCurrentPage(page: Page, value: string) {
 		return page.waitForFunction(
 			(expected) =>
 				document.getElementById("swup-container")?.dataset.currentPage ===

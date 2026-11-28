@@ -1,5 +1,7 @@
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+
+import { registerCrashCleanup } from "./crash-cleanup.mjs";
 
 // Created only by this spec and removed afterwards; never ship test/demo routes.
 const directory = new URL(
@@ -7,9 +9,32 @@ const directory = new URL(
 	import.meta.url,
 );
 let owned = false;
+let unregister;
+
+function removeSync() {
+	// Fixed child path inside this workspace, created exclusively above.
+	if (!owned) return;
+	unregister?.();
+	unregister = undefined;
+	owned = false;
+	rmSync(fileURLToPath(directory), { recursive: true, force: true });
+}
+
 export async function createPaginationPages() {
-	await mkdir(directory); // Fail if a developer already owns this path.
+	try {
+		mkdirSync(directory); // Fail if a developer already owns this path.
+	} catch (error) {
+		if (/** @type {NodeJS.ErrnoException} */ (error).code === "EEXIST") {
+			throw new Error(
+				`Residual pagination fixture path exists; delete it before rerunning: ${fileURLToPath(directory)}`,
+				{ cause: error },
+			);
+		}
+		throw error;
+	}
 	owned = true;
+	// Crash guard: a mid-run abort must not leave fixture routes in src/.
+	unregister = registerCrashCleanup(removeSync);
 	for (const [name, anime, pageSize, delayed] of [
 		["friends", false, 12],
 		["anime", true, 12],
@@ -46,12 +71,9 @@ export async function createPaginationPages() {
 					: "} client:visible />"),
 			"</MainGridLayout>",
 		].join("\n");
-		await writeFile(new URL(`${name}.astro`, directory), source);
+		writeFileSync(new URL(`${name}.astro`, directory), source);
 	}
 }
 export async function removePaginationPages() {
-	// Fixed child path inside this workspace, created exclusively above.
-	if (!owned) return;
-	await rm(fileURLToPath(directory), { recursive: true });
-	owned = false;
+	removeSync();
 }

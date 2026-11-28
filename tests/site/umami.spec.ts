@@ -125,7 +125,6 @@ test.describe("Umami analytics", () => {
 		});
 
 		await page.goto(POST_PATH, { waitUntil: "domcontentloaded" });
-		await page.waitForTimeout(500);
 
 		await expect(page.locator("[data-shirone-umami]")).toHaveCount(0);
 		await expect(page.locator("style[data-shirone-umami-runtime]")).toHaveCount(

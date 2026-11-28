@@ -1,0 +1,6 @@
+# Music widget fixture. `CONTENT_DIR=tests/fixtures/content/music-disabled pnpm content:sync`
+# compiles it into src/user/user-config.ts, the same path a content repository takes.
+# The music override turns the widget off — the configuration where the widget's
+# zero-footprint contract (no DOM, CSS or JS) can execute instead of skipping,
+# because the repository default ships with the player enabled (finding F-73).
+enable: false
