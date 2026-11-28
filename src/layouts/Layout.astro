@@ -45,10 +45,21 @@ interface Props {
 	lang?: string;
 	setOGTypeArticle?: boolean;
 	page?: SidebarPage;
+	/** 规范地址（BASE 相对路径）。双路由文章页（/posts/<slug>/ 与
+	 *  /<permalink>/）都传入同一个 canonical，避免两份 HTML 分裂收录权重 */
+	canonical?: string;
 }
 
-let { title, banner, ogImage, description, lang, setOGTypeArticle, page } =
-	Astro.props;
+let {
+	title,
+	banner,
+	ogImage,
+	description,
+	lang,
+	setOGTypeArticle,
+	page,
+	canonical,
+} = Astro.props;
 
 const initialPage =
 	page ?? (pathsEqual(Astro.url.pathname, url("/")) ? "home" : undefined);
@@ -57,9 +68,15 @@ const initialPage =
 // integration's `updateConfig()` — Astro snapshots the build origin in the
 // build constructor before the `astro:config:setup` hook runs. Derive the
 // absolute URL from `Astro.site` ourselves so og/twitter URLs stay correct.
-const canonicalUrl = Astro.site
+const pageUrl = Astro.site
 	? new URL(Astro.url.pathname + Astro.url.search, Astro.site)
 	: Astro.url;
+// 页面显式声明 canonical（如文章页双路由）时以其为准；`url()` 负责补 BASE
+const canonicalUrl = canonical
+	? Astro.site
+		? new URL(url(canonical), Astro.site)
+		: new URL(url(canonical), pageUrl)
+	: pageUrl;
 function getFirstBannerImage(source: BannerSourceValue | undefined): string {
 	if (!source) return "";
 	if (Array.isArray(source)) return source[0] || "";
@@ -120,6 +137,7 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 		<style is:inline>@layer properties, theme, base, components, utilities;</style>
 
 		<title>{pageTitle}</title>
+		<link rel="canonical" href={canonicalUrl} />
 
 		<meta charset="UTF-8" />
 		<meta name="description" content={description || pageTitle}>
@@ -165,7 +183,11 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 		))}
 
 		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, configHue, lightTheme, darkTheme, defaultWallpaperMode, defaultTexturePreset, defaultTextureOpacity, textureEnabled}}>
-			const theme = localStorage.getItem('theme') || DEFAULT_THEME;
+			// localStorage 被禁（隐私模式/企业策略）时静默降级，避免首屏引导脚本抛错
+			const readStorage = (key) => {
+				try { return localStorage.getItem(key); } catch { return null; }
+			};
+			const theme = readStorage('theme') || DEFAULT_THEME;
 			let isDark = false;
 			switch (theme) {
 				case LIGHT_MODE:
@@ -185,25 +207,27 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 			}
 
 			document.documentElement.setAttribute('data-theme', isDark ? darkTheme : lightTheme);
-			const hue = localStorage.getItem('hue') || configHue;
-			document.documentElement.style.setProperty('--hue', hue);
-			if (localStorage.getItem('mc-motion') === 'reduced') {
+			// 完全数值校验（拒绝 '120oops' 等前缀解析误判），脏值回落到配置主题色并应用校验后的数值
+			const storedHue = readStorage('hue') ?? '';
+			const hueMatch = /^\d+(?:\.\d+)?$/.exec(storedHue.trim());
+			document.documentElement.style.setProperty('--hue', hueMatch ? hueMatch[0] : configHue);
+			if (readStorage('mc-motion') === 'reduced') {
 				document.documentElement.classList.add('motion-reduced');
 			}
-			const storedWallpaperMode = localStorage.getItem('wallpaper-mode');
+			const storedWallpaperMode = readStorage('wallpaper-mode');
 			const wallpaperMode = storedWallpaperMode === 'banner' || storedWallpaperMode === 'none'
 				? storedWallpaperMode
 				: defaultWallpaperMode;
 			document.documentElement.dataset.wallpaperMode = wallpaperMode;
 
 			if (textureEnabled) {
-				const storedTexturePreset = localStorage.getItem('texture-preset');
+				const storedTexturePreset = readStorage('texture-preset');
 				const validPresets = ['none', 'starlight', 'cyber-dots', 'topography', 'geometric', 'sakura'];
 				const texturePreset = storedTexturePreset && validPresets.includes(storedTexturePreset)
 					? storedTexturePreset
 					: defaultTexturePreset;
 				document.documentElement.dataset.texturePreset = texturePreset;
-				const storedTextureOpacity = localStorage.getItem('texture-opacity');
+				const storedTextureOpacity = readStorage('texture-opacity');
 				const textureOpacity = storedTextureOpacity ? parseFloat(storedTextureOpacity) : defaultTextureOpacity;
 				if (!isNaN(textureOpacity)) {
 					document.documentElement.style.setProperty('--texture-opacity', String(textureOpacity));
@@ -233,7 +257,7 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 		data-banner-has-mobile={String(hasMobileBanner)}
 	>
 		<ConfigCarrier></ConfigCarrier>
-		{umamiOptions && <UmamiRuntime />}
+		{umamiOptions?.shareUrl && <UmamiRuntime />}
 		{textureEnabled && (
 			<div
 				id="m3e-texture-canvas"

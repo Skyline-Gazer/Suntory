@@ -160,7 +160,8 @@ draft: false
 | --- | --- |
 | `pnpm dev` | 開発サーバーを起動 |
 | `pnpm new-post <filename>` | 新しい記事を作成 |
-| `pnpm format` | Biome でコードをフォーマット（コミット前に必須） |
+| `pnpm format` | Biome でコードをフォーマット |
+| `pnpm lint` | Biome でリントとフォーマットを自動修正（CI は同一ルールの `biome ci` を実行、コミット前に必須） |
 | `pnpm check` | Astro の診断を実行 |
 | `pnpm type-check` | TypeScript の検査を実行 |
 | `pnpm check:manifest` | コンポーネントマニフェストを検証 |
@@ -198,7 +199,7 @@ pnpm build
 
 ## コントリビューション
 
-Issue と Pull Request を歓迎します。大きな機能追加やビジュアル変更に着手する前に、Issue または Discussion を作成してください。コードを提出する際は [`CONTRIBUTING.md`](./CONTRIBUTING.md) とリポジトリのルールを読み、コミット前に必ず `pnpm format` でフォーマットを実行し、Pull Request の目的を一つに絞り、Conventional Commits を使用してください。
+Issue と Pull Request を歓迎します。大きな機能追加やビジュアル変更に着手する前に、Issue または Discussion を作成してください。コードを提出する際は [`CONTRIBUTING.md`](./CONTRIBUTING.md) とリポジトリのルールを読み、コミット前に必ず `pnpm lint`（フォーマットを含む）を実行し（CI は同じ Biome ルールを強制します）、Pull Request の目的を一つに絞り、Conventional Commits を使用してください。
 
 ## 謝辞
 

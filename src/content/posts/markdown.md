@@ -96,42 +96,27 @@ Now a nested list:
 Notice again how text always lines up on 4-space indents (including
 that last line which continues item 3 above).
 
-Here's a link to [a website](http://foo.bar), to a [local
-doc](local-doc.html), and to a [section heading in the current
-doc](#an-h2-header). Here's a footnote [^1].
+Here's a link to the [Astro docs](https://docs.astro.build), and to a [section
+heading in the current doc](#an-h2-header). Here's a footnote [^1].
 
 [^1]: Footnote text goes here.
 
 Tables can look like this:
 
-size material color
+| size | material | color |
+| ---- | -------- | ----- |
+| 9 | leather | brown |
+| 10 | hemp | canvas natural |
+| 11 | glass | transparent |
 
----
+*Table: Shoes, their sizes, and what they're made of*
 
-9 leather brown
-10 hemp canvas natural
-11 glass transparent
+The same pipe syntax handles a second table:
 
-Table: Shoes, their sizes, and what they're made of
-
-(The above is the caption for the table.) Pandoc also supports
-multi-line tables:
-
----
-
-keyword text
-
----
-
-red Sunsets, apples, and
-other red or reddish
-things.
-
-green Leaves, grass, frogs
-and other things it's
-not easy being.
-
----
+| keyword | text |
+| ------- | ---- |
+| red | Sunsets, apples, and other red or reddish things. |
+| green | Leaves, grass, frogs and other things it's not easy being. |
 
 A horizontal rule follows.
 

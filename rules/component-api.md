@@ -103,8 +103,8 @@ let { checked = $bindable(false), open = $bindable(false) } = $props();
 
 1. `docs/m3e-standard.md` §4 清单补一行（含「移植 / 原创」来源）；
 2. `*Demo.svelte` 演示页（不入库）；
-3. `tests/atoms/*.spec.ts`（渲染 token + 交互 + 键盘）；
-4. a11y 扫描清单（`tests/atoms/a11y.spec.ts` 的 pages 数组）。
+3. 交互、键盘断言落在 `tests/site/` / `tests/plugins/` 现有组件 spec（atoms 级测试体系 2026-08 移除，见 `rules/project-rules.md` §4）；
+4. a11y 扫描清单（`tests/site/a11y.spec.ts` 的 pages 数组）。
 
 ---
 

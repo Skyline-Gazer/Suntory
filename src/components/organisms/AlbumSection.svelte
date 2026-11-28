@@ -7,7 +7,7 @@ import AlbumCard from "@components/molecules/AlbumCard.svelte";
 import PageHeader from "@components/molecules/PageHeader.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import Icon from "@iconify/svelte";
+import Icon from "@components/atoms/display/Icon.svelte";
 import { onMount } from "svelte";
 import type { AlbumIndexItem } from "@/types/album";
 
@@ -97,7 +97,9 @@ onMount(() => {
 					variant="outlined"
 					class="!rounded-(--shape-corner-l)"
 				>
-					<Icon slot="leading" icon="material-symbols:search-rounded" aria-hidden="true" />
+					{#snippet leading()}
+						<Icon icon="material-symbols:search-rounded" aria-hidden="true" />
+					{/snippet}
 				</TextField>
 				{#if query}
 					<button
@@ -141,7 +143,6 @@ onMount(() => {
 
 <style lang="stylus">
 .album-section
-	display: block
 	&__tools
 		display: grid
 		gap: 0.875rem

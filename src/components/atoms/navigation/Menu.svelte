@@ -21,12 +21,14 @@ let {
 	variant = "standard",
 	exclusive = true,
 	class: className = "",
+	children,
 }: {
 	open?: boolean;
 	label?: string;
 	variant?: "standard" | "vibrant";
 	exclusive?: boolean;
 	class?: string;
+	children?: import("svelte").Snippet;
 } = $props();
 
 const instanceId = nextMenuInstanceId();
@@ -86,7 +88,7 @@ $effect(() => {
     aria-label={label}
     bind:this={menuEl}
 >
-    <slot />
+    {@render children?.()}
 </div>
 
 <style lang="stylus">

@@ -30,6 +30,7 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 // Shared with `src/integration/verify-peers.ts`. See `version-range.mjs`
 // for why it is a `.mjs` and not a `.ts`.
+import { PEER_REQUIREMENTS, requiredRanges } from "./peer-ranges.mjs";
 import { rangesIntersect } from "./version-range.mjs";
 
 const PACKAGE_ROOT = resolve(fileURLToPath(import.meta.url), "../..");
@@ -450,8 +451,12 @@ async function ensurePackageJson(
 			// disjoint and both get rewritten here, while `^7.3.0` for
 			// `^7.3.5` keeps a valid intersection and is left alone.
 			if (!rangesIntersect(declared, range)) {
-				pkg.dependencies[dep] = range;
-				delete pkg.devDependencies[dep];
+				// Bump in place: a devDependency the theme no longer shares a
+				// version with stays a devDependency instead of silently
+				// becoming a production dependency.
+				const inDev = !pkg.dependencies[dep];
+				pkg[inDev ? "devDependencies" : "dependencies"][dep] = range;
+				if (!inDev) delete pkg.devDependencies[dep];
 				upgradedDeps.push({ dep, from: declared, to: range });
 				changed = true;
 			}
@@ -531,14 +536,23 @@ const ICONIFY_SET_PACKAGES = [
 	"@iconify-json/twemoji",
 ];
 
-/** Read the theme's declared peer dependencies. */
-async function themePeers() {
-	try {
-		const raw = await readFile(join(PACKAGE_ROOT, "package.json"), "utf8");
-		return JSON.parse(raw).peerDependencies ?? {};
-	} catch {
-		return {};
+/**
+ * The theme's project-root requirements, as `verify-peers.ts` reads them.
+ *
+ * Only the names `PEER_REQUIREMENTS` enforces are genuine project-root
+ * requirements: the theme's own runtime dependencies install with the theme
+ * itself and must not land in the user's `package.json`. The three-source
+ * read (`peerDependencies` first, then `dependencies`/`devDependencies`)
+ * is what makes `init` from a source checkout repair the same manifest the
+ * published package would.
+ */
+function themePeers() {
+	const ranges = requiredRanges(PACKAGE_ROOT);
+	const peers = {};
+	for (const { name } of PEER_REQUIREMENTS) {
+		if (ranges.has(name)) peers[name] = ranges.get(name);
 	}
+	return peers;
 }
 
 /**
@@ -806,9 +820,23 @@ function inferJsoncFormattingOptions(source) {
 	};
 }
 
+/**
+ * The theme source the project's aliases must select: the project-local
+ * `node_modules` link. `init`/`--update` declare the theme dependency before
+ * writing aliases (see the sequencing around `ensureTsConfig`) and install
+ * it right after, so this path holds the version the project actually
+ * resolves. An ancestor `node_modules` copy can hold a different version —
+ * selecting it would leave the aliases stale after the local install, and
+ * `require.resolve` would only make things worse by returning the
+ * version-specific store real path under pnpm.
+ */
+function resolveThemeSource(packageName) {
+	return resolve(CWD, "node_modules", packageName, "src");
+}
+
 function getThemeTsConfigPaths(packageName, baseUrl) {
 	const baseDirectory = resolve(CWD, baseUrl);
-	const themeSource = resolve(CWD, "node_modules", packageName, "src");
+	const themeSource = resolveThemeSource(packageName);
 	const relativeSource = relative(baseDirectory, themeSource).replaceAll(
 		"\\",
 		"/",
@@ -1201,14 +1229,14 @@ async function ensureAstroConfig(packageName, { force }) {
 
 		if (status === "wired" && !force) {
 			log.skip(`${name} already wires the theme in`);
-			return;
+			return "wired";
 		}
 		if (status === "uncertain" && !force) {
 			log.warn(
 				`${name} may wire ${packageName} indirectly, but init could not confirm ` +
 					"its registration; left it unchanged — check that the theme is registered.",
 			);
-			return;
+			return "uncertain";
 		}
 
 		const saved = await backup(name);
@@ -1223,6 +1251,7 @@ async function ensureAstroConfig(packageName, { force }) {
 
 	await cp(join(TEMPLATE_DIR, "astro.config.mjs"), target, { force: true });
 	log.ok("astro.config.mjs");
+	return "wired";
 }
 
 /**
@@ -1307,9 +1336,7 @@ async function clearStarterFiles() {
 	// A `src/pages/` that still holds routes shadows the theme's own pages.
 	const pagesDir = join(CWD, "src/pages");
 	if (existsSync(pagesDir)) {
-		const leftovers = (await readdir(pagesDir)).filter(
-			(name) => !name.startsWith("."),
-		);
+		const leftovers = await listRelative(pagesDir, { skipHidden: true });
 		if (leftovers.length > 0) {
 			log.warn(
 				`src/pages/ still contains ${leftovers.join(", ")} — ` +
@@ -1321,15 +1348,25 @@ async function clearStarterFiles() {
 
 // ══ State check: `init` on an already-initialised project ══════════════════
 
-/** Recursively list relative file paths (POSIX separators) under `dir`. */
-async function listRelative(dir) {
+async function listRelative(dir, { skipHidden = false } = {}) {
+	let entries;
+	try {
+		entries = await readdir(dir, { withFileTypes: true });
+	} catch {
+		// An unreadable directory (permission error, not just a hidden name)
+		// is skipped so the scan never aborts `init`; readable siblings are
+		// still reported.
+		return [];
+	}
 	const out = [];
-	if (!existsSync(dir)) return out;
-	for (const entry of await readdir(dir, { withFileTypes: true })) {
+	for (const entry of entries) {
+		// Hidden entries are excluded before recursion, so an unreadable
+		// hidden directory (e.g. `src/pages/.private`) never aborts the scan.
+		if (skipHidden && entry.name.startsWith(".")) continue;
 		const full = join(dir, entry.name);
 		if (entry.isDirectory()) {
-			for (const sub of await listRelative(full))
-				out.push(join(entry.name, sub));
+			for (const sub of await listRelative(full, { skipHidden }))
+				out.push(`${entry.name}/${sub}`);
 		} else {
 			out.push(entry.name);
 		}
@@ -1721,7 +1758,9 @@ async function checkAndUpdate(packageName, { apply, restorePublic }) {
 	// The remaining pieces are idempotent: they only add what is missing.
 	// Run on `--update` even when the config is clean, so deleted root files
 	// and `src/icons/` come back too.
-	await ensureAstroConfig(packageName, { force: false });
+	const astroConfigStatus = await ensureAstroConfig(packageName, {
+		force: false,
+	});
 	await copyEntry(
 		join(TEMPLATE_DIR, "src/content.config.ts"),
 		join(CWD, "src/content.config.ts"),
@@ -1736,10 +1775,13 @@ async function checkAndUpdate(packageName, { apply, restorePublic }) {
 	}
 	await mkdir(join(CWD, "src/icons"), { recursive: true });
 	await installRootFiles({ force: false });
-	await ensureTsConfig(packageName, { force: false });
+	// The manifest is written first: `ensureTsConfig` aliases the theme
+	// through the project-local `node_modules` link, which is only correct
+	// once the dependency is declared.
 	const addedDeps = await ensurePackageJson(packageName, {
 		syncPackageManager: true,
 	});
+	await ensureTsConfig(packageName, { force: false });
 	await ensurePnpmWorkspace();
 
 	if (addedDeps.length > 0) {
@@ -1748,6 +1790,13 @@ async function checkAndUpdate(packageName, { apply, restorePublic }) {
 		log.skip("dependencies already declared");
 	}
 
+	if (astroConfigStatus === "uncertain") {
+		log.warn(
+			"astro.config registration could not be confirmed — verify that the theme is registered before building.",
+		);
+		process.exitCode = 1;
+		return;
+	}
 	if (!clean)
 		console.log(`\n${colours.green}${colours.bold}Done.${colours.reset}\n`);
 }
@@ -1827,7 +1876,7 @@ async function init(args) {
 		join(CWD, "src/content.config.ts"),
 		{ force },
 	);
-	await ensureAstroConfig(packageName, { force });
+	const astroConfigStatus = await ensureAstroConfig(packageName, { force });
 
 	// 3b. Starter files from `pnpm create astro` shadow the theme.
 	await clearStarterFiles();
@@ -1837,9 +1886,11 @@ async function init(args) {
 	//    directory to read rather than a confusing ENOENT.
 	await mkdir(join(CWD, "src/icons"), { recursive: true });
 
-	// 5. Project metadata.
-	await ensureTsConfig(packageName, { force });
+	// 5. Project metadata. The manifest is written first: `ensureTsConfig`
+	//    aliases the theme through the project-local `node_modules` link,
+	//    which is only correct once the dependency is declared.
 	const addedDeps = await ensurePackageJson(packageName);
+	await ensureTsConfig(packageName, { force });
 	await ensurePnpmWorkspace();
 
 	// 6. If package.json was created or gained dependencies, install them now —
@@ -1858,6 +1909,14 @@ async function init(args) {
   ${colours.dim}If that fails: corepack pnpm dev${colours.reset}
   ${colours.dim}If that also fails: npx --yes pnpm@${pin.spec} dev${colours.reset}`
 		: `  ${colours.dim}pnpm dev${colours.reset}`;
+
+	if (astroConfigStatus === "uncertain") {
+		log.warn(
+			"astro.config registration could not be confirmed — verify that the theme is registered before building.",
+		);
+		process.exitCode = 1;
+		return;
+	}
 
 	console.log(`
 ${colours.green}${colours.bold}Done.${colours.reset} ${postCount} example content files installed.

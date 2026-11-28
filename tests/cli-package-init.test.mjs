@@ -8,7 +8,9 @@ import {
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
+	renameSync,
 	rmSync,
+	symlinkSync,
 	writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
@@ -21,6 +23,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const cliSource = join(ROOT, "src/integration/cli.mjs");
 const rangeSource = join(ROOT, "src/integration/version-range.mjs");
+const peerRangesSource = join(ROOT, "src/integration/peer-ranges.mjs");
 const peers = {
 	astro: "^7.4.5",
 	svelte: "^5.57.3",
@@ -54,6 +57,8 @@ function createFixture({
 	createPackageJson = true,
 	includeJsoncParser = true,
 	includeYaml = true,
+	/** `"peerDependencies"` (published shape) or `"dependencies"` (source-repo shape). */
+	themeDependencyField = "peerDependencies",
 } = {}) {
 	const root = mkdtempSync(join(tmpdir(), "shirones-cli-package-init-"));
 	const packageRoot = join(root, "node_modules", "shirones");
@@ -67,6 +72,7 @@ function createFixture({
 
 	copyFileSync(cliSource, join(packageRoot, "bin/cli.mjs"));
 	copyFileSync(rangeSource, join(packageRoot, "bin/version-range.mjs"));
+	copyFileSync(peerRangesSource, join(packageRoot, "bin/peer-ranges.mjs"));
 	if (includeJsoncParser) {
 		const jsoncParserRoot = findPackageRoot(
 			require.resolve("jsonc-parser"),
@@ -91,7 +97,7 @@ function createFixture({
 				version: "1.0.0",
 				type: "module",
 				packageManager: "pnpm@11.28.2",
-				peerDependencies: peers,
+				[themeDependencyField]: peers,
 			},
 			null,
 			2,
@@ -188,6 +194,27 @@ test("init creates a new ESM package manifest for an empty project", (t) => {
 		readFileSync(join(fixture.project, "package.json"), "utf8"),
 	);
 	assert.equal(pkg.type, "module");
+});
+
+test("init reads the theme's requirements from a source-repo shaped manifest", (t) => {
+	// Running `init` from a source checkout has no `peerDependencies`; the
+	// requirements live flat in `dependencies`. The CLI must repair the same
+	// six project-root requirements the published package would, or a fresh
+	// project misses e.g. `svelte` and fails its first build.
+	const fixture = createFixture({
+		createPackageJson: false,
+		themeDependencyField: "dependencies",
+	});
+	t.after(() => fixture.cleanup());
+
+	const result = fixture.runInit();
+	assert.equal(result.status, 0, result.stderr);
+	const pkg = JSON.parse(
+		readFileSync(join(fixture.project, "package.json"), "utf8"),
+	);
+	for (const [name, range] of Object.entries(peers)) {
+		assert.equal(pkg.dependencies[name], range);
+	}
 });
 
 test("help and info do not eagerly load the tsconfig parser", (t) => {
@@ -532,6 +559,50 @@ test("init resolves added paths relative to an existing baseUrl and keeps four-s
 	]);
 });
 
+test("init writes stable package-link aliases instead of resolved store paths", (t) => {
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	// pnpm-style layout: the real package lives in the virtual store, and the
+	// project's node_modules only holds a symlink to it.
+	const store = join(
+		fixture.root,
+		".pnpm",
+		"shirones@1.0.0",
+		"node_modules",
+		"shirones",
+	);
+	mkdirSync(dirname(store), { recursive: true });
+	mkdirSync(join(fixture.root, "node_modules", "shirones", "src"));
+	renameSync(join(fixture.root, "node_modules", "shirones"), store);
+	symlinkSync(
+		store,
+		join(fixture.root, "node_modules", "shirones"),
+		"junction",
+	);
+	mkdirSync(join(fixture.project, "node_modules"));
+	symlinkSync(
+		store,
+		join(fixture.project, "node_modules", "shirones"),
+		"junction",
+	);
+
+	const result = fixture.runInit();
+	assert.equal(result.status, 0, result.stderr);
+	const updated = readFileSync(join(fixture.project, "tsconfig.json"), "utf8");
+	const parseErrors = [];
+	const parsed = require("jsonc-parser").parse(updated, parseErrors, {
+		allowTrailingComma: true,
+	});
+	assert.deepEqual(parseErrors, []);
+	// The alias targets the stable `node_modules` link, never the store path:
+	// `require.resolve` would leak the version-specific `.pnpm` location,
+	// which stops selecting the theme after an upgrade.
+	assert.deepEqual(parsed.compilerOptions.paths["@/*"], [
+		"./node_modules/shirones/src/*",
+	]);
+	assert.doesNotMatch(updated, /\.pnpm/);
+});
+
 test("malformed tsconfig does not leave a partially initialized project", (t) => {
 	const fixture = createFixture({
 		tsconfig: `{
@@ -632,7 +703,8 @@ test("an Astro config with a locally imported integration is preserved as uncert
 	t.after(() => fixture.cleanup());
 
 	const result = fixture.runInit();
-	assert.equal(result.status, 0, result.stderr);
+	assert.equal(result.status, 1, result.stderr);
+	assert.doesNotMatch(result.stdout, /Done\./);
 	assert.match(result.stdout, /may wire shirones indirectly/);
 	assert.equal(
 		readFileSync(join(fixture.project, "astro.config.mjs"), "utf8"),
@@ -647,7 +719,8 @@ test("an Astro config re-exporting a local base config is preserved as uncertain
 	t.after(() => fixture.cleanup());
 
 	const result = fixture.runInit();
-	assert.equal(result.status, 0, result.stderr);
+	assert.equal(result.status, 1, result.stderr);
+	assert.doesNotMatch(result.stdout, /Done\./);
 	assert.match(result.stdout, /may wire shirones indirectly/);
 	assert.equal(
 		readFileSync(join(fixture.project, "astro.config.mjs"), "utf8"),
@@ -662,7 +735,8 @@ test("a package re-export is preserved as uncertain", (t) => {
 	t.after(() => fixture.cleanup());
 
 	const result = fixture.runInit();
-	assert.equal(result.status, 0, result.stderr);
+	assert.equal(result.status, 1, result.stderr);
+	assert.doesNotMatch(result.stdout, /Done\./);
 	assert.match(result.stdout, /may wire shirones indirectly/);
 	assert.equal(
 		readFileSync(join(fixture.project, "astro.config.mjs"), "utf8"),
@@ -810,4 +884,89 @@ test("init leaves a starter asset path it cannot read", (t) => {
 	assert.equal(result.status, 0, result.stderr);
 	assert.equal(existsSync(unreadable), true);
 	assert.match(result.stdout, /could not be read/);
+});
+
+test("init skips hidden directories when scanning for starter page leftovers", (t) => {
+	if (process.platform === "win32" || process.getuid?.() === 0) t.skip();
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	const privateDir = join(fixture.project, "src/pages/.private");
+	mkdirSync(privateDir, { recursive: true });
+	chmodSync(privateDir, 0o000);
+
+	const result = fixture.runInit();
+	chmodSync(privateDir, 0o755);
+	assert.equal(result.status, 0, result.stderr);
+	assert.doesNotMatch(result.stdout, /\.private/);
+});
+
+test("init skips unreadable directories and keeps readable sibling leftovers", (t) => {
+	if (process.platform === "win32" || process.getuid?.() === 0) t.skip();
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	const unreadable = join(fixture.project, "src/pages/private");
+	mkdirSync(unreadable, { recursive: true });
+	mkdirSync(join(fixture.project, "src/pages/blog"), { recursive: true });
+	writeFileSync(
+		join(fixture.project, "src/pages/blog/[tag].astro"),
+		"---\n---\n",
+	);
+	chmodSync(unreadable, 0o000);
+
+	const result = fixture.runInit();
+	chmodSync(unreadable, 0o755);
+	assert.equal(result.status, 0, result.stderr);
+	assert.match(result.stdout, /still contains blog\/\[tag\]\.astro/);
+});
+
+test("init reports nested starter pages as leftovers, not just top-level files", (t) => {
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	mkdirSync(join(fixture.project, "src/pages/blog"), { recursive: true });
+	writeFileSync(
+		join(fixture.project, "src/pages/blog/[tag].astro"),
+		"---\n---\n",
+	);
+
+	const result = fixture.runInit();
+	assert.equal(result.status, 0, result.stderr);
+	assert.match(result.stdout, /blog\/\[tag\]\.astro/);
+});
+
+test("init bumps an outdated devDependency in place instead of moving it", (t) => {
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	// A project that keeps astro in devDependencies pins an outdated range;
+	// the bump must not silently promote it to a production dependency.
+	const projectPackage = {
+		name: "existing-astro-project",
+		version: "1.0.0",
+		private: true,
+		type: "module",
+		packageManager: "pnpm@11.28.2",
+		dependencies: {
+			shirones: "^1.0.0",
+			svelte: peers.svelte,
+			"@astrojs/svelte": peers["@astrojs/svelte"],
+		},
+		devDependencies: {
+			astro: "5.0.0",
+			sharp: peers.sharp,
+			"@astrojs/check": peers["@astrojs/check"],
+			typescript: peers.typescript,
+		},
+	};
+	writeFileSync(
+		join(fixture.project, "package.json"),
+		`${JSON.stringify(projectPackage, null, 2)}\n`,
+	);
+
+	const result = fixture.runInit();
+	assert.equal(result.status, 0, result.stderr);
+	const pkg = JSON.parse(
+		readFileSync(join(fixture.project, "package.json"), "utf8"),
+	);
+	assert.equal(pkg.devDependencies.astro, peers.astro);
+	assert.equal(pkg.dependencies.astro, undefined);
+	assert.equal(pkg.dependencies.svelte, peers.svelte);
 });

@@ -86,7 +86,7 @@ resolveDeviceClasses(undefined)              => "flex"              // 全设备
 - **容器材质**：M3 `Surface Container High` 令牌色（`var(--surface-container-high)`）+ 1px `var(--outline-variant)` 微边框；
 - **阴影与圆角**：`box-shadow: var(--m3e-elevation-3)`，圆角 `var(--shape-corner-xl)`（28px）；
 - **动效规格**：
-  - 展开：`transform: translateY(0) scale(1)`，持续时间 `--m3e-duration-medium`（350ms），缓动 `--m3e-easing-emphasized-decelerate`；
+  - 展开：`transform: translateY(0) scale(1)`，持续时间 `--m3e-duration-medium`（250ms），缓动 `--m3e-easing-emphasized-decelerate`；
   - 收起：`transform: translateY(0.75rem) scale(0.94)`，渐隐过渡；
 - **滚动条隐藏与顺畅触控**：
   ```stylus

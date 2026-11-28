@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 
 /**
@@ -44,56 +45,16 @@ import { join } from "node:path";
  * these a build actually needs.
  */
 
-/**
- * `runtime` — the build or dev server cannot work without it. A missing one is
- * an error, because it fails later as a cryptic resolution error.
- * `tooling` — only `astro check` and editor tooling need it. `astro build` and
- * `astro dev` succeed without it, so a missing one is a warning.
- */
-export type PeerTier = "runtime" | "tooling";
-
-export interface PeerRequirement {
-	name: string;
-	tier: PeerTier;
-	/** Why this one cannot ship inside the theme. Shown with the error. */
-	reason: string;
-}
-
-export const PEER_REQUIREMENTS: readonly PeerRequirement[] = [
-	{
-		name: "astro",
-		tier: "runtime",
-		reason: "the project's `astro.config.mjs` imports it",
-	},
-	{
-		name: "svelte",
-		tier: "runtime",
-		reason:
-			"`@astrojs/svelte` (which `astro.config.mjs` imports) declares `svelte` a peer dependency, so it must resolve from the project root",
-	},
-	{
-		name: "@astrojs/svelte",
-		tier: "runtime",
-		reason:
-			"`astro.config.mjs` imports it to register the integration, so it must resolve from the project root",
-	},
-	{
-		name: "sharp",
-		tier: "runtime",
-		reason:
-			"Astro's image service imports it from the project root, and its native bindings must be version-matched",
-	},
-	{
-		name: "@astrojs/check",
-		tier: "tooling",
-		reason: "only `astro check` needs it — `build` and `dev` do not",
-	},
-	{
-		name: "typescript",
-		tier: "tooling",
-		reason: "only `astro check` needs it — `build` and `dev` do not",
-	},
-];
+// The types live with the data in peer-ranges.mjs (declared in its .d.mts);
+// re-exported so `verify-peers.ts` stays the public surface for consumers.
+export type { PeerRequirement, PeerTier } from "./peer-ranges.mjs";
+import type { PeerTier } from "./peer-ranges.mjs";
+export { PEER_REQUIREMENTS, requiredRanges } from "./peer-ranges.mjs";
+import {
+	PEER_REQUIREMENTS,
+	readPackageJson,
+	requiredRanges,
+} from "./peer-ranges.mjs";
 
 export interface PeerViolation {
 	name: string;
@@ -107,11 +68,12 @@ export interface PeerViolation {
 	stale: boolean;
 }
 
-// The range engine is shared with `cli.mjs`, which repairs the ranges this
-// module reports. Two copies used to live, one per file, and they drifted three
-// times: the integration rejected `astro: <7.3.5` while `init --update` left it
-// alone, and it bumped `^7.3.0` although that range still has a valid
-// intersection. See `version-range.mjs` for why it is a `.mjs`.
+// The range engine and the requirement list are shared with `cli.mjs`,
+// which repairs the ranges this module reports. Two copies used to live,
+// one per file, and they drifted three times: the integration rejected
+// `astro: <7.3.5` while `init --update` left it alone, and it bumped
+// `^7.3.0` although that range still has a valid intersection. See
+// `version-range.mjs` for why it is a `.mjs`.
 import { rangesIntersect, versionSatisfies } from "./version-range.mjs";
 
 /** Turn `"pnpm add x@^1"` into something safe to paste into a shell. */
@@ -132,55 +94,30 @@ function installCommand(
 	return `${manager} ${specs.join(" ")}`;
 }
 
-function readPackageJson(file: string): Record<string, unknown> | null {
-	try {
-		const parsed = JSON.parse(readFileSync(file, "utf8"));
-		return typeof parsed === "object" && parsed !== null ? parsed : null;
-	} catch {
-		return null;
-	}
-}
-
 /**
  * The version actually installed for the project, or null when it is not.
  *
- * A symlink under pnpm's strict layout, so `readFileSync` following it is what
- * finds the real package.json. A missing directory is a normal answer — the
- * project is simply not installed yet — and not an error to report.
+ * Resolved through Node's own lookup so pnpm workspaces and non-hoisted
+ * layouts find the real install location; the direct `node_modules` read
+ * stays as the fallback for packages that do not export their `package.json`
+ * subpath. A missing install is a normal answer — the project is simply not
+ * installed yet — and not an error to report.
  */
 function installedVersion(projectRoot: string, name: string): string | null {
-	const pkg = readPackageJson(
-		join(projectRoot, "node_modules", ...name.split("/"), "package.json"),
-	);
-	return typeof pkg?.version === "string" ? pkg.version : null;
-}
-
-/**
- * The ranges the theme needs, read from the package being run.
- *
- * `peerDependencies` is the published shape; `dependencies` and
- * `devDependencies` are the source-repo shape, where everything is declared
- * flat. Both are consulted so the same code works in either mode, and an
- * unparseable manifest simply yields no requirement rather than a crash.
- */
-function requiredRanges(packageRoot: string): Map<string, string> {
-	const pkg = readPackageJson(join(packageRoot, "package.json"));
-	const sources = [
-		pkg?.peerDependencies,
-		pkg?.dependencies,
-		pkg?.devDependencies,
-	];
-	const ranges = new Map<string, string>();
-	for (const source of sources) {
-		if (typeof source !== "object" || source === null) continue;
-		for (const [name, range] of Object.entries(
-			source as Record<string, unknown>,
-		)) {
-			if (typeof range === "string" && !ranges.has(name))
-				ranges.set(name, range);
-		}
+	let pkg: Record<string, unknown> | null = null;
+	try {
+		pkg = readPackageJson(
+			createRequire(join(projectRoot, "package.json")).resolve(
+				`${name}/package.json`,
+			),
+		);
+	} catch {
+		// Fallback for packages that do not export their `package.json` subpath.
+		pkg = readPackageJson(
+			join(projectRoot, "node_modules", ...name.split("/"), "package.json"),
+		);
 	}
-	return ranges;
+	return typeof pkg?.version === "string" ? pkg.version : null;
 }
 
 export interface VerifyPeerRequirementsOptions {

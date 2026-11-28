@@ -260,10 +260,10 @@ pnpm.cmd astro dev --port 4321
 
 **现象**：Skills 等普通内容正常，但 About 页的 GitHub 卡片只剩无样式链接；检查 HTML 时 `.card-github` 节点仍然存在。
 
-**根因**：rehype 插件负责生成 DOM，`src/styles/markdown-extend.styl` 负责扩展卡片样式，两者是独立链路。若 `src/components/content/Markdown.astro` 遗漏全局样式导入，插件仍会生成正确 HTML，但卡片视觉完全丢失。这种情况清浏览器缓存不会解决。
+**根因**：rehype 插件负责生成 DOM，样式则由 `Markdown.astro` 的 `markdown/generic.styl` 全局导入与 manifest `stylesheetPacks` 注册的特征包共同提供，两条链路独立。若全局导入遗漏或特征包未注册，插件仍会生成正确 HTML，但卡片视觉完全丢失。这种情况清浏览器缓存不会解决。
 
 **解法**：
-- `Markdown.astro` 必须保留 `<style lang="stylus" is:global>` 对 `markdown-extend.styl` 的导入；
+- `Markdown.astro` 必须保留 `<style lang="stylus" is:global>` 对 `markdown/generic.styl` 的导入；GitHub 卡片样式属 `markdown/github-card.css` 特征包，确认其 manifest 探针与 `stylesheetPacks` 注册齐全；
 - 先区分“DOM 未生成”和“CSS 未命中”：前者查插件与 Astro 内容缓存，后者查样式入口、全局作用域和 computed style；
 - 回归测试不能只断言 `.card-github` 存在，还要断言关键计算样式，例如 `display: block` 和无下划线链接。
 
@@ -594,11 +594,11 @@ snapshotPathTemplate: "{snapshotDir}/{testFileDir}/{testFileName}-snapshots/{arg
 **解法（演进，非一步到位）**：
 
 - **短期**：`@iconify-json/*` 留在 peer 依赖里。`package.manifest.json` 的 `extraDependencies` 也不要因「主题自己 import 了」就删——真正判断某个包该放哪，按「谁需要发现它」而不是「谁能 import 它」。
-- **终局（已落地）**：彻底删掉 `astro-icon`，改由 `vite/icon/collections.ts` 用
+- **终局（已落地）**：彻底删掉 `astro-icon`，改由 `src/integration/vite/icon/collections.ts` 用
   `createRequire(import.meta.url)` 在**包内部**解析并摇出小集合，`Icon.svelte` +
   `@shirone/iconify-offline` 消费。这条链路没有发现环节，所以四个图标集现在是
   shirones 的普通 `dependencies`，用户 `package.json` 里一个都不用写。
-  `src/icons/*.svg` 的 `local` 集合也由同一模块接管（`collectLocalIcons`），
+  `local` 集合（用户项目 `src/icons/*.svg`，`shirones init` 会创建该目录；主题仓自身的该目录已随 astro-icon 移除）也由同一模块接管（`collectLocalIcons`），
   `Icon.svelte` 对裸名回退 `local:` 前缀以保持 astro-icon 时代的调用写法。
   代价是放弃 astro-icon 的 symbol/use 复用——实测全站 HTML 只涨 0.65%
   （去重本来就是每页的，跨页重复它也没解决），为这一点在 Svelte SSR 里自建
