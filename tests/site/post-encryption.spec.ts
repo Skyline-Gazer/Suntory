@@ -149,13 +149,16 @@ test.describe("文章加密交互与解密流", () => {
 		).toBeVisible();
 
 		// 验证动态重建的 TOC 结构与样式完整性。
-		// 正文自带 "# Password Protected Article" 一级标题使整份正文层级下移一层，
-		// 相对结构与降级前一致：TOC 仍为 5 项，"Security Architecture" 是缩进子项。
+		// 只把正文自带的 h1 降级为 h2（页面标题保持唯一可见 h1）：
+		// 顶层由降级的 “Password Protected Article” 占据（mark 1），
+		// 正文原有的 “## 1. Security Architecture…” 因此是 mark 2 的顶层项，
+		// 其标题文本自带 “1.”，故整条 anchor 文本为 “21. Security…”，需分开断言。
 		const tocHeading = page
 			.locator("#toc a.m3-blog-toc__item")
 			.filter({ hasText: "Security Architecture and Core Features" });
 		await expect(tocHeading).toHaveCount(1);
-		await expect(tocHeading).toHaveText(
+		await expect(tocHeading.locator(".m3-blog-toc__mark")).toHaveText("2");
+		await expect(tocHeading.locator(".m3-blog-toc__text")).toHaveText(
 			"1. Security Architecture and Core Features",
 		);
 		await expect(tocHeading).toHaveCSS("display", "flex");
@@ -208,7 +211,10 @@ test.describe("文章加密交互与解密流", () => {
 			timeout: 10000,
 		});
 		await expect(page.locator(".password-gate")).toBeHidden();
-		await expect(page.locator("#toc a.m3-blog-toc__item")).toHaveCount(5);
+		// 只降级 h1 会让顶层合并（正文 h1 与原 h2 同为 depth 2），
+		// TocList 按“最浅层级 + maxDepth”做相对过滤，因此下一层一并显示：
+		// 5 个顶层 + 5 个子项 = 10 项，与不含正文 h1 的文章行为一致。
+		await expect(page.locator("#toc a.m3-blog-toc__item")).toHaveCount(10);
 
 		// 清除会话后刷新，应当重新出现密码门
 		await page.evaluate(() => sessionStorage.clear());

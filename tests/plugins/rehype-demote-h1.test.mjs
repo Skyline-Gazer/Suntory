@@ -16,18 +16,19 @@ async function render(markdown, filePath) {
 const POST_PATH = "/site/src/content/posts/demo.md";
 const ABOUT_PATH = "/site/src/content/spec/about.md";
 
-test("shifts the whole outline down one level when the body has an h1", async () => {
+test("demotes body h1 headings so the post title stays the only h1", async () => {
 	const html = await render("# Title Bar Takes Over\n\nBody text.\n", POST_PATH);
 	assert.doesNotMatch(html, /<h1[^>]*>/);
 	assert.match(html, /<h2[^>]*id="title-bar-takes-over"/);
 });
 
-test("shifts every heading level down one while keeping relative structure", async () => {
+test("leaves heading levels below the demoted h1 untouched", async () => {
+	// 只降级 h1：h2 / h3 的标签名（以及依赖标签名的排版间距）必须保持不变。
 	const html = await render("# First\n\n## Second\n\n### Third\n", POST_PATH);
 	assert.doesNotMatch(html, /<h1/);
 	assert.match(html, /<h2[^>]*id="first"/);
-	assert.match(html, /<h3[^>]*id="second"/);
-	assert.match(html, /<h4[^>]*id="third"/);
+	assert.match(html, /<h2[^>]*id="second"/);
+	assert.match(html, /<h3[^>]*id="third"/);
 });
 
 test("leaves non-post markdown (about) h1 untouched", async () => {

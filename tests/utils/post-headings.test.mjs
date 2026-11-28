@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { demoteBodyH1Headings } from "../../src/utils/post-headings.ts";
 
 describe("demoteBodyH1Headings", () => {
-	it("shifts every heading one level deeper when the body has an h1", () => {
+	it("demotes only the h1 entries when the body has an h1", () => {
 		assert.deepEqual(
 			demoteBodyH1Headings([
 				{ depth: 1, slug: "first", text: "First" },
@@ -12,7 +12,7 @@ describe("demoteBodyH1Headings", () => {
 			]),
 			[
 				{ depth: 2, slug: "first", text: "First" },
-				{ depth: 3, slug: "nested", text: "Nested" },
+				{ depth: 2, slug: "nested", text: "Nested" },
 				{ depth: 2, slug: "second", text: "Second" },
 			],
 		);

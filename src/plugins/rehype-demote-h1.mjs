@@ -16,17 +16,8 @@ export function rehypeDemoteH1() {
 			typeof raw === "string" ? raw : (raw?.href ?? ""),
 		).replace(/\\/g, "/");
 		if (!filePath.includes("/posts/")) return;
-		// 只有正文真的带 `#` 一级标题时才整体下移一层，保证标题层级相对结构
-		// （以及 TOC 的相对层级过滤）与降级前完全一致。
-		let hasH1 = false;
-		visit(tree, (node) => {
-			if (node.type === "element" && node.tagName === "h1") hasH1 = true;
-		});
-		if (!hasH1) return;
-		visit(tree, (node) => {
-			if (node.type === "element" && /^h[1-5]$/.test(node.tagName)) {
-				node.tagName = `h${Number(node.tagName.slice(1)) + 1}`;
-			}
+		visit(tree, "element", (node) => {
+			if (node.tagName === "h1") node.tagName = "h2";
 		});
 	};
 }
