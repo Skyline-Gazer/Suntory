@@ -25,6 +25,4 @@ export function readPackageJson(file: string): Record<string, unknown> | null;
  * first (published shape), then `dependencies`/`devDependencies` (source-repo
  * shape), so the same code works in either mode.
  */
-export function requiredRanges(
-	packageRoot: string,
-): Map<string, string>;
+export function requiredRanges(packageRoot: string): Map<string, string>;
