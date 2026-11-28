@@ -125,8 +125,9 @@ test.describe("archive grouping switch", () => {
 			page.getByRole("group", { name: "Group archive by" }),
 		).toHaveCount(0);
 		// 直接呈现筛选后的年份时间轴。Asserted by title rather than count: the
-		// Examples category gains posts as features are documented, so a literal
-		// number drifts without any filter behaviour changing.
+		// Examples category gains posts as features are documented, and the
+		// `body-heading-demo` a11y fixture (body starts with `#`) shares the
+		// category, so a literal number drifts without any filter behaviour changing.
 		await expect(page.locator(".m3-blog-archive__title-text")).toHaveText([
 			"Password Protection and Post Encryption Demo",
 			"Audio Reader: Japanese Anime Mystery Voices",
@@ -135,6 +136,7 @@ test.describe("archive grouping switch", () => {
 			"Expressive Code Example",
 			"Markdown Example",
 			"Include Video in the Posts",
+			"Body Heading Demo",
 			"Draft Example",
 		]);
 		await expect(page.locator(".m3-blog-archive__group-title")).toHaveText([

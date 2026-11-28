@@ -47,7 +47,12 @@ export function splitContainerPrefix(line) {
 		}
 		break;
 	}
-	return { prefix: line.slice(0, index), rest: line.slice(index), container, list };
+	return {
+		prefix: line.slice(0, index),
+		rest: line.slice(index),
+		container,
+		list,
+	};
 }
 
 const FENCE_MARKER = /^([\t ]*)(`{3,}|~{3,})(.*)$/;
@@ -114,5 +119,8 @@ export function matchFenceCloserLine(line, fence) {
 	const contentColumns = columnsOf(fence.owner);
 	const lead = /^[\t ]*/.exec(line)[0];
 	if (indentColumns(lead) < contentColumns) return false;
-	return matchFenceCloser(line.slice(stripWhitespaceColumns(line, contentColumns)), fence);
+	return matchFenceCloser(
+		line.slice(stripWhitespaceColumns(line, contentColumns)),
+		fence,
+	);
 }

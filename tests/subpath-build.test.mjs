@@ -3,9 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-test("subpath build output does not contain un-prefixed theme internal routes", () => {
+test("subpath build output does not contain un-prefixed theme internal routes", (t) => {
 	const distDir = path.resolve("dist");
 	if (!fs.existsSync(distDir)) {
+		t.skip("dist/ is absent; run a base /Shirone build first");
 		return;
 	}
 
@@ -25,6 +26,7 @@ test("subpath build output does not contain un-prefixed theme internal routes", 
 	// Check if this dist was built with /Shirone base
 	const indexHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
 	if (!indexHtml.includes('href="/Shirone/')) {
+		t.skip("dist/ was not built with base /Shirone; run a subpath build first");
 		return;
 	}
 

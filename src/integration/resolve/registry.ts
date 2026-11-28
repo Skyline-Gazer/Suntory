@@ -16,7 +16,10 @@ export const CONFIG_EXTENSIONS: string[] = [".ts", ".mts", ".js", ".mjs"];
  * to be anchored (`/^index\./`), so a nested `atoms/index.ts` would have been
  * overridable despite the comment claiming otherwise.
  */
-const BARREL_RE = /(?:^|\/)index\.(ts|js|mts|mjs)$/;
+// Matches `relative()` output on any platform: Windows yields backslash
+// separators, so a plain `/` alternation would let nested barrels slip through
+// as overridable on win32.
+const BARREL_RE = /(?:^|[/\\])index\.(ts|js|mts|mjs)$/;
 export const COMPONENT_EXTENSIONS: string[] = [
 	".astro",
 	".svelte",

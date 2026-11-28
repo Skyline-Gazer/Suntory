@@ -37,6 +37,7 @@ import {
 	mergeMarkdownSyntaxSnapshots,
 } from "@utils/markdown-syntaxes.mjs";
 import { initPostIdMap } from "@utils/permalink-utils";
+import { demoteBodyH1Headings } from "@utils/post-headings";
 import {
 	buildSeriesContexts,
 	type SeriesPostContext,
@@ -176,7 +177,9 @@ const markdownSyntaxes = mergeMarkdownSyntaxSnapshots(
 const hasMath = hasMarkdownSyntax(markdownSyntaxes, "math");
 const markdownStylesheetAssets =
 	await getMarkdownStylesheetAssets(markdownSyntaxes);
-const effectiveHeadings = isEncrypted ? [] : headings;
+// 正文自带的一级标题整体降级为二级：页面标题保持唯一的可见 h1（WCAG 1.3.1），
+// 且标题保留在 TOC 中；锚点 id 不受降级影响。
+const effectiveHeadings = demoteBodyH1Headings(isEncrypted ? [] : headings);
 const imageBasePath = entry.filePath
 	? path.relative(path.resolve("src"), path.dirname(entry.filePath))
 	: path.join("content/posts/", getDir(entry.id));
@@ -273,10 +276,8 @@ const jsonLd = {
 					text-[var(--on-surface)]
 					flex items-center gap-3"
 				>
-					<AccentBar size="large" />
-					<div class="inline-block">
-						{entry.data.title}
-					</div>
+					<!-- 标题恒为 h1；正文自带的一级标题已由 rehypeDemoteH1 降级为 h2（WCAG 1.3.1） -->
+					<h1 class="inline-block m-0 text-[1em]">{entry.data.title}</h1>
 					<IconButton
 						id="copy-post-link"
 						label={i18n(I18nKey.copyLink)}

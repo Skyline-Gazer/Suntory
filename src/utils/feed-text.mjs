@@ -1,5 +1,5 @@
-import { siteMarkdownProcessor } from "./markdown-processor.mjs";
 import sanitizeHtml from "sanitize-html";
+import { siteMarkdownProcessor } from "./markdown-processor.mjs";
 
 export function escapeXml(value) {
 	return String(value ?? "")

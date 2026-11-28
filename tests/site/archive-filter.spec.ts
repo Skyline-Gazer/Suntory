@@ -28,7 +28,9 @@ test.describe("archive filter breadcrumb", () => {
 		).toBeVisible();
 		// Asserted by title rather than by a literal count. The Examples category
 		// gains posts as the theme documents features — `image-grid-demo` arrived
-		// at a nested path, which is where a hard-coded number drifts from.
+		// at a nested path, and the `body-heading-demo` a11y fixture (a post whose
+		// body starts with `#`, locking the single-visible-h1 contract) shares the
+		// category so the fixture stays out of unrelated taxonomy assertions.
 		await expect(
 			page.locator(".m3-blog-archive__title-text"),
 		).toHaveText([
@@ -39,6 +41,7 @@ test.describe("archive filter breadcrumb", () => {
 			"Expressive Code Example",
 			"Markdown Example",
 			"Include Video in the Posts",
+			"Body Heading Demo",
 			"Draft Example",
 		]);
 	});

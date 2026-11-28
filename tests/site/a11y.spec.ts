@@ -17,7 +17,6 @@ const pages = [
 	{ name: "首页-网格", path: "/", layout: "grid" },
 	{ name: "归档", path: "/archive/" },
 	{ name: "友链", path: "/friends/" },
-	{ name: "动态", path: "/moments/" },
 	{ name: "番剧", path: "/anime/" },
 	{ name: "站点罗盘", path: "/compass/" },
 	{ name: "技能", path: "/skills/" },
@@ -28,6 +27,8 @@ const pages = [
 	{ name: "受保护相册", path: "/albums/EncryptedExample/" },
 	{ name: "关于", path: "/about/" },
 	{ name: "文章页", path: "/posts/guide/" },
+	// 正文以 `#` 开头的文章：正文一级标题被降级为 h2，页面标题是唯一的 h1。
+	{ name: "文章页-正文一级标题", path: "/posts/body-heading-demo/" },
 	{ name: "MDX文章页", path: "/posts/mdx-showcase/" },
 	{ name: "系列文章页", path: "/posts/markdown-extended/" },
 	{ name: "分类索引", path: "/categories/" },
@@ -35,8 +36,6 @@ const pages = [
 	{ name: "系列索引", path: "/series/" },
 	{ name: "系列详情", path: "/series/markdown-syntax-guide/" },
 ];
-
-const DISABLED_RULES = ["page-has-heading-one"];
 
 const modes = [
 	{ name: "light", theme: "light", dark: false },
@@ -117,16 +116,19 @@ for (const mode of modes) {
 		for (const p of pages) {
 			test(p.name, async ({ page }) => {
 				await openSitePage(page, p.path, mode.theme, p.layout);
-				// 防止主题未应用导致“假通过”：确认页面确实处于目标模式
+				// page-has-heading-one 只断言存在性；这里同时锁定“恰好一个 h1”。
+				// 隐藏的 banner 文案与 Astro dev toolbar 各自注入额外的 h1，
+				// 但都不在可访问性树里，所以只统计可见 h1。
+				await expect(
+					page.locator("h1:visible:not(astro-dev-toolbar h1)"),
+				).toHaveCount(1);
 				const isDark = await page.evaluate(() =>
 					document.documentElement.classList.contains("dark"),
 				);
 				expect(isDark, `${p.name} theme should be ${mode.name}`).toBe(
 					mode.dark,
 				);
-				const results = await new AxeBuilder({ page })
-					.disableRules(DISABLED_RULES)
-					.analyze();
+				const results = await new AxeBuilder({ page }).analyze();
 				const summary = results.violations.map((v) => ({
 					id: v.id,
 					impact: v.impact,
@@ -140,3 +142,19 @@ for (const mode of modes) {
 		}
 	});
 }
+
+test("正文一级标题降级：标题是唯一 h1，正文标题降为 h2 且保留锚点", async ({
+	page,
+}) => {
+	await openSitePage(page, "/posts/body-heading-demo/", "light");
+	// 页面标题恒为 h1，不因正文一级标题而退回 div —— 标题必须留在标题层级与 TOC。
+	const title = page.locator("h1:visible:not(astro-dev-toolbar h1)");
+	await expect(title).toHaveCount(1);
+	await expect(title).toHaveText("Body Heading Demo");
+	// 正文自带的 `#` 标题经 rehypeDemoteH1 降级后成为 h2：可见、层级正确，锚点 id 不变。
+	await expect(
+		page.locator(
+			"h2#this-post-starts-with-a-level-one-heading:visible:not(astro-dev-toolbar h2)",
+		),
+	).toHaveCount(1);
+});

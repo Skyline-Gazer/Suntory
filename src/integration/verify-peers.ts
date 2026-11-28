@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
@@ -48,8 +48,11 @@ import { join } from "node:path";
 // The types live with the data in peer-ranges.mjs (declared in its .d.mts);
 // re-exported so `verify-peers.ts` stays the public surface for consumers.
 export type { PeerRequirement, PeerTier } from "./peer-ranges.mjs";
+
 import type { PeerTier } from "./peer-ranges.mjs";
+
 export { PEER_REQUIREMENTS, requiredRanges } from "./peer-ranges.mjs";
+
 import {
 	PEER_REQUIREMENTS,
 	readPackageJson,

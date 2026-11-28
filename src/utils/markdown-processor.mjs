@@ -49,6 +49,7 @@ import { ImageGridComponent } from "../plugins/rehype-component-image-grid.mjs";
 import { MarkerComponent } from "../plugins/rehype-component-marker.mjs";
 import { SpoilerComponent } from "../plugins/rehype-component-spoiler.mjs";
 import { YouTubeComponent } from "../plugins/rehype-component-youtube.mjs";
+import { rehypeDemoteH1 } from "../plugins/rehype-demote-h1.mjs";
 import { rehypeMarkdownImages } from "../plugins/rehype-markdown-images.mjs";
 import { rehypeMermaidFallback } from "../plugins/rehype-mermaid-fallback.mjs";
 import { rehypeResponsiveTables } from "../plugins/rehype-responsive-tables.mjs";
@@ -116,6 +117,7 @@ export const siteRemarkPlugins = [
  * 站点统一 Rehype 插件链（单一事实来源）
  */
 export const siteRehypePlugins = [
+	rehypeDemoteH1,
 	rehypeKatex,
 	rehypeSlug,
 	rehypeCollapseGroups,

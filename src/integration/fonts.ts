@@ -10,8 +10,8 @@ import {
 	writeFile,
 } from "node:fs/promises";
 import { basename, extname, join } from "node:path";
-import { FONT_ROLES } from "../types/fontConfig.ts";
 import type { AstroConfig } from "astro";
+import { FONT_ROLES } from "../types/fontConfig.ts";
 import type { MetingMusicConfig, MusicProvider } from "../types/musicConfig.ts";
 import { buildMetingUrl } from "../utils/music/meting.ts";
 import { getFontFallbackOptions } from "./font-fallback.ts";
@@ -330,9 +330,7 @@ export async function runFontSubsetting(
 		// charset: swapping in a different font under the same basename with
 		// an unchanged charset would otherwise keep shipping the old glyphs.
 		const sourceBytes = await readFile(source);
-		const sourceDigest = createHash("sha256")
-			.update(sourceBytes)
-			.digest("hex");
+		const sourceDigest = createHash("sha256").update(sourceBytes).digest("hex");
 
 		const ext = extname(variant.file);
 		const name = basename(variant.file, ext);

@@ -5,7 +5,6 @@ import { fileURLToPath } from "node:url";
 export const EXCLUDED_STYLE_SPECS = new Set([
 	"comments.spec.ts",
 	"waline.spec.ts",
-	"visual.spec.ts",
 ]);
 
 const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
