@@ -8,7 +8,8 @@
 - **Status:** REVIEW（未记录 Owner 批准）
 - **Created:** 2026-11-27
 - **Updated:** 2026-11-28（仅文档迁移）
-- **Baseline:** `ea3372de72f51e5680771345892cfc844dc1e434`（迁移来源；不代表全部研究已验证）
+- **Baseline:** `2a91f32510384f7c26dfa5984ab47721a836ecf2`（产品源码等价基线；原始文档提交 `ea3372de72f51e5680771345892cfc844dc1e434` 仅添加 SPEC / PLAN，不代表全部研究已验证）
+- **Project:** [Suntory Development #3](https://github.com/users/markd3ng/projects/3)
 - **Related:** [Implementation PLAN](../plans/2026-11-27-unified-content-contract-plan.md)
 
 研发交付物存放于 `audit-and-analysis`；正式、已落地的产品契约留在产品分支。遵循产品分支 `rules/project-rules.md` §13。

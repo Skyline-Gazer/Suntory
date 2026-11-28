@@ -13,11 +13,12 @@
 - **Status:** REVIEW（未记录 Owner 批准）
 - **Created:** 2026-11-27
 - **Updated:** 2026-11-28（仅文档迁移与输出路径对齐）
-- **Baseline:** `ea3372de72f51e5680771345892cfc844dc1e434`（迁移来源；实际实施须重新核验产品 HEAD）
+- **Baseline:** `2a91f32510384f7c26dfa5984ab47721a836ecf2`（产品源码等价基线；原始文档提交 `ea3372de72f51e5680771345892cfc844dc1e434` 仅添加 SPEC / PLAN；实施须重新核验产品 HEAD）
 - **Project:** [Suntory Development #3](https://github.com/users/markd3ng/projects/3)
 
 ## Global Constraints
 
+- 本计划为 REVIEW，未授权实施；Task 2–6 的产品变更须待 SPEC §10 的 Gate 1–4 满足且 Owner 明确授权。研究阶段只允许与研究授权相符的调查和临时验证，不得提前提交产品变更。Task 1 的 Project 对齐可独立执行。
 - 本计划只存放于 `audit-and-analysis`。实施从产品目标分支创建，使用独立文档 worktree 或等效方式写入工作文档；不要把整个文档分支合入产品分支。实施报告、研究 ADR、验证矩阵及原始证据按 `rules/project-rules.md` §13 保存。产品分支仅提交源码、测试及已落地的正式契约文档；既有 Stop Gates 不变。
 
 - One Content Contract, Multiple Theme Delivery Modes：模式差异只允许存在于主题加载、构建集成与适配层（SPEC §2）。
@@ -29,6 +30,8 @@
 - 验证结果诚实分级 VERIFIED / INFERRED / NOT VERIFIED；未运行的矩阵行必须写 `NOT VERIFIED`（SPEC §7/§11）。
 - GitHub Project 只允许用现有 Project #3（`markd3ng` 用户级 Projects V2），禁止新建重复 Project（SPEC §8）。
 - 事实基线（本计划写作时已核）：仓库 `git status` 干净；`markd3ng/Suntory` `hasIssuesEnabled=false`，当前 token `viewerPermission=ADMIN`；Project #3 存在，标题 `Suntory Development`；schema 重复三份实为 `src/content.config.ts` + `src/integration/collections.ts` + `src/integration/collections.manifest.json`，`tests/collections-manifest.test.mjs` 只守卫 key/pattern/schema 名，不守卫字段。
+
+工作文档输出路径中的 `YYYY-MM-DD` 是命名模板，首次创建时使用北京时间当天日期；复用已存在的文档时保留原路径。执行前以独立文档 worktree 的实际路径设置 `DOC_WORKTREE`，确认 `git -C "$DOC_WORKTREE" branch --show-current` 为 `audit-and-analysis`。`DOC_DATE` 为本次首次创建文档的日期（例如 `TZ=Asia/Shanghai date +%F`）；不同日期创建的文档分别取值，已存在文档不得因重跑而更名。下面命令中的 `VERIFICATION_REPORT`、`DECISION_ANALYSIS`、`FINAL_REPORT` 设为对应文档在文档 worktree 中的实际相对路径（已有则复用），例如 `VERIFICATION_REPORT="docs/reports/${DOC_DATE}-unified-content-verification-report.md"`。执行前验证这些变量非空且目标文件存在。
 
 ## Review Focus
 
@@ -61,7 +64,7 @@ Expected: `number: 3`（"Suntory Development"）存在；其 items 中没有标�
 gh repo edit markd3ng/Suntory --enable-issues
 gh repo view markd3ng/Suntory --json hasIssuesEnabled   # 期望 true
 ```
-若命令被拒（权限不足），停止本任务并在回报中记录 `BLOCKED: issues enable`，继续后续代码任务；Gate 1 标记未通过。
+若命令被拒（权限不足），记录 `BLOCKED: issues enable`；若能复用现有 Project draft items，按实际可用工作流登记并报告差异，否则 Gate 1 未通过，停止进入产品代码任务。不得为文档迁移或 Project 对齐自动批准实施。
 
 - [ ] **Step 3: 创建 R1–R6 Issue 并关联 Project #3**
 
@@ -306,7 +309,7 @@ git commit -m "test(content): pin frontmatter schema semantics against contract 
 ### Task 5: 三模式构建对照 + 验证矩阵登记
 
 **Files:**
-- Create: `docs/reports/2026-11-27-unified-content-verification-report.md`
+- Create: `docs/reports/YYYY-MM-DD-unified-content-verification-report.md`
 
 **Interfaces:**
 - Consumes: Task 2 单一 schema（typegen 正确性的构建级证据）、Task 3 fixture 树（唯一输入内容）。
@@ -349,18 +352,18 @@ external 构建结束后：`git -C <fixture仓> status --porcelain`（fixture �
 
 - [ ] **Step 5: 写验证报告、清理、提交（报告提交至 audit-and-analysis）**
 
-按 SPEC §7 表头复刻矩阵，每格填状态+命令/链接；列出未运行项。清理：`git worktree remove /tmp/contract-local --force && git worktree remove /tmp/contract-external --force && git worktree prune`；确认主工作区 `git status` 干净。
+按 SPEC §7 表头复刻矩阵，每格填状态+命令/链接；列出未运行项。原始证据写入 `docs/evidence/YYYY-MM-DD-unified-content/`，以实际主题首次创建日期为准，报告关联 README 索引及实际产品 SHA；失败记录不得覆盖。清理：`git worktree remove /tmp/contract-local --force && git worktree remove /tmp/contract-external --force && git worktree prune`；确认主工作区 `git status` 干净。
 
 ```bash
-git -C <audit-and-analysis-worktree> add docs/reports/2026-11-27-unified-content-verification-report.md
-git -C <audit-and-analysis-worktree> commit -m "docs(content): record cross-mode content contract verification matrix"
+git -C "$DOC_WORKTREE" add "$VERIFICATION_REPORT"
+git -C "$DOC_WORKTREE" commit -m "docs(content): record cross-mode content contract verification matrix"
 ```
 
 ### Task 6: ADR、内容契约文档与 AS-IS/Gap 报告（含最终报告）
 
 **Files:**
-- Create: `docs/reports/2026-11-27-unified-content-report.md`（AS-IS 报告 + Gap/Risk Register + Final Report 汇总）
-- Create: `docs/analysis/2026-11-27-unified-content-decision-analysis.md`
+- Create: `docs/reports/YYYY-MM-DD-unified-content-report.md`（AS-IS 报告 + Gap/Risk Register + Final Report 汇总）
+- Create: `docs/analysis/YYYY-MM-DD-unified-content-decision-analysis.md`
 - Create: `docs/content-architecture/content-contract.md`
 - Modify: `docs/packaging-contract.md`（第 239 行「Three things」段落）
 - Modify: `docs/content-separation/README.md`（顶部加一行指向正式 contract 文档；ADR 使用固定 SHA 跨分支链接）
@@ -392,8 +395,8 @@ Run: `node --test tests/collections-manifest.test.mjs tests/content/content-cont
 ```bash
 git add docs/content-architecture/content-contract.md docs/packaging-contract.md docs/content-separation/README.md
 git commit -m "docs(content): document unified content contract"
-git -C <audit-and-analysis-worktree> add docs/analysis/2026-11-27-unified-content-decision-analysis.md docs/reports/2026-11-27-unified-content-report.md
-git -C <audit-and-analysis-worktree> commit -m "docs(content): record ADR and research report"
+git -C "$DOC_WORKTREE" add "$DECISION_ANALYSIS" "$FINAL_REPORT"
+git -C "$DOC_WORKTREE" commit -m "docs(content): record ADR and research report"
 ```
 
 ---

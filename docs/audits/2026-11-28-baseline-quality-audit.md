@@ -1,6 +1,12 @@
 # Shirone 全量质量审计（2026-11-28）
 
-- **基线**：`ea3372de`（`docs(content): add unified content architecture spec and implementation plan`）
+- **Status:** DRAFT（覆盖缺口仍未完成）
+- **Created:** 2026-11-28
+- **Updated:** 2026-11-28（仅补充迁移元数据）
+- **Baseline:** `ea3372de72f51e5680771345892cfc844dc1e434`（原始审计基线；该提交仅添加 SPEC / PLAN，产品源码等价基线为 `2a91f32510384f7c26dfa5984ab47721a836ecf2`）
+- **Project:** [Suntory Development #3](https://github.com/users/markd3ng/projects/3)
+- **Related:** [Evidence index](../evidence/2026-11-28-baseline-quality/README.md)
+- **说明：** 原始 1–30 项发现及结论原样保留；静态发现、报告所述测量与独立运行时验证不可混淆。当前仍有未检查范围，不能认定全量审计完成。
 - **范围**：`src/`、`src/integration/`、`scripts/`、`tests/`、`package.json`、`docs/`
 - **方法**：逐文件阅读定位；`npm pack --dry-run --json` 实测包体；i18n 十语言 key 集合与占位符全量比对；未运行测试（见「未检查」）
 - **本提交不修改任何代码**，仅新增本报告
