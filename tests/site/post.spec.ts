@@ -121,21 +121,19 @@ test.describe("Site post", () => {
 		page,
 		context,
 	}) => {
-		await context.grantPermissions(["clipboard-read", "clipboard-write"], {
-			origin: "http://localhost:4321",
-		});
+		// 权限授予当前 origin 即可；端口由配置动态决定，不硬编码（F-78）。
+		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 		await page.goto("/posts/guide/", { waitUntil: "networkidle" });
-		await page.waitForTimeout(600);
+		await expect(page.locator("#copy-post-link")).toBeVisible();
 
-		await expect(page.locator("#copy-post-link")).toHaveCount(1);
 		await page.click("#copy-post-link");
-		await page.waitForTimeout(400);
+		// 等复制成功的 snackbar 出现再读剪贴板，避免竞态（F-79）。
+		await expect(page.locator(".m3-snackbar")).toHaveClass(/visible/);
+		const expectedUrl = await page.evaluate(() => window.location.href);
+		await expect
+			.poll(() => page.evaluate(() => navigator.clipboard.readText()))
+			.toBe(expectedUrl);
 
-		const clipboard = await page.evaluate(() => navigator.clipboard.readText());
-		expect(clipboard).toBe("http://localhost:4321/posts/guide/");
-
-		const snackbar = page.locator(".m3-snackbar");
-		await expect(snackbar).toHaveClass(/visible/);
 		await expect(page.locator(".m3-snackbar__message")).toHaveText(
 			"Copied to clipboard",
 		);

@@ -73,9 +73,8 @@ test.describe("desktop context menu", () => {
 		page,
 		context,
 	}) => {
-		await context.grantPermissions(["clipboard-read", "clipboard-write"], {
-			origin: "http://localhost:4321",
-		});
+		// 权限授予当前 origin 即可；端口由配置动态决定，不硬编码（F-78）。
+		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 		const { paragraph, selectedText } = await selectFirstParagraph(page);
 		expect(selectedText).not.toBe("");
 
@@ -152,9 +151,8 @@ test.describe("desktop context menu", () => {
 		page,
 		context,
 	}) => {
-		await context.grantPermissions(["clipboard-read", "clipboard-write"], {
-			origin: "http://localhost:4321",
-		});
+		// 权限授予当前 origin 即可；端口由配置动态决定，不硬编码（F-78）。
+		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 		await page.addInitScript(() => {
 			Object.defineProperty(navigator, "share", {
 				configurable: true,

@@ -74,11 +74,13 @@ test.describe("Feed and Subscription System", () => {
 		await rssFooterLink.first().click();
 		await expect(page.locator(".feed-guide h1")).toContainText(/RSS/);
 		await expect(page.locator("[data-feed-copy-btn]")).toBeVisible();
+		// 端口由 Playwright 配置动态决定，从当前页面推导而非硬编码（F-78）。
+		const origin = new URL(page.url()).origin;
 		const feedDisplay = page.locator("[data-feed-url-display]");
-		await expect(feedDisplay).toHaveText(/http:\/\/localhost:4321\/rss\.xml/);
+		await expect(feedDisplay).toContainText(`${origin}/rss.xml`);
 		await expect(page.locator("[data-feed-copy-btn]")).toHaveAttribute(
 			"data-feed-url",
-			/http:\/\/localhost:4321\/rss\.xml/,
+			`${origin}/rss.xml`,
 		);
 		await expect(
 			page
@@ -93,8 +95,8 @@ test.describe("Feed and Subscription System", () => {
 		await atomFooterLinkOnRss.click();
 		await expect(page.locator(".feed-guide h1")).toContainText(/Atom/);
 		await expect(page.locator("[data-feed-copy-btn]")).toBeVisible();
-		await expect(page.locator("[data-feed-url-display]")).toHaveText(
-			/http:\/\/localhost:4321\/atom\.xml/,
+		await expect(page.locator("[data-feed-url-display]")).toContainText(
+			`${origin}/atom.xml`,
 		);
 	});
 
