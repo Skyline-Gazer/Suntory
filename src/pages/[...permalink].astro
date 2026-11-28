@@ -165,6 +165,8 @@ const hasMath = hasMarkdownSyntax(markdownSyntaxes, "math");
 const markdownStylesheetAssets =
 	await getMarkdownStylesheetAssets(markdownSyntaxes);
 const effectiveHeadings = isEncrypted ? [] : headings;
+// 正文自带 `#` 一级标题时，标题栏退回 div，保证每页只有一个可见 h1（WCAG）。
+const bodyHasH1 = !isEncrypted && headings.some((h) => h.depth === 1);
 const imageBasePath = entry.filePath
 	? path.relative(path.resolve("src"), path.dirname(entry.filePath))
 	: path.join("content/posts/", getDir(entry.id));
