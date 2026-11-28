@@ -124,7 +124,7 @@ export async function getTagList(): Promise<Tag[]> {
 		return import.meta.env.PROD ? data.draft !== true : true;
 	});
 
-	const countMap: { [key: string]: number } = {};
+	const countMap = Object.create(null) as { [key: string]: number };
 	allBlogPosts.forEach((post: { data: { tags: string[] } }) => {
 		for (const tag of normalizeTags(post.data.tags)) {
 			countMap[tag] = (countMap[tag] ?? 0) + 1;
