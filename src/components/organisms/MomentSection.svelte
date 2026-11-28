@@ -146,7 +146,9 @@ onMount(() => {
 					variant="outlined"
 					class="!rounded-(--shape-corner-l)"
 				>
-					<Icon slot="leading" icon="material-symbols:search-rounded" aria-hidden="true" />
+					{#snippet leading()}
+						<Icon icon="material-symbols:search-rounded" aria-hidden="true" />
+					{/snippet}
 				</TextField>
 				{#if query}
 					<button
@@ -218,8 +220,6 @@ onMount(() => {
 @import "../../styles/breakpoints.styl"
 
 .moment-section
-	display: block
-
 	&__tools
 		display: flex
 		flex-direction: column

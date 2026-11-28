@@ -193,19 +193,20 @@ async function unlock() {
 					oninput={clearError}
 					class="password-gate__input"
 				>
-					<Icon slot="leading" icon="material-symbols:lock-rounded" aria-hidden="true" />
-					<IconButton
-						slot="trailing"
-						icon={passwordVisible
-							? "material-symbols:visibility-off-rounded"
-							: "material-symbols:visibility-rounded"}
-						size="small"
-						label={i18n(
-							passwordVisible ? copy.hide : copy.show,
-						)}
-						disabled={loading}
-						onclick={() => (passwordVisible = !passwordVisible)}
-					/>
+					{#snippet leading()}
+						<Icon icon="material-symbols:lock-rounded" aria-hidden="true" />
+					{/snippet}
+					{#snippet trailing()}
+						<IconButton
+							icon={passwordVisible
+								? "material-symbols:visibility-off-rounded"
+								: "material-symbols:visibility-rounded"}
+							size="small"
+							label={i18n(passwordVisible ? copy.hide : copy.show)}
+							disabled={loading}
+							onclick={() => (passwordVisible = !passwordVisible)}
+						/>
+					{/snippet}
 				</TextField>
 			</div>
 			<Button

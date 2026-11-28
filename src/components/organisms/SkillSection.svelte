@@ -67,10 +67,6 @@ const filteredItems = $derived(
 @import "../../styles/breakpoints.styl"
 
 .skills-section
-	display: block
-
-	@media (max-width: bp-sm - 1px)
-		padding: 1rem 0.75rem
 
 	&__filters
 		padding-bottom: 1rem

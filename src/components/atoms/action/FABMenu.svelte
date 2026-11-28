@@ -42,6 +42,7 @@ let {
 	menuItemContentColor = "var(--on-primary-container)",
 	exclusive = true,
 	class: className = "",
+	children,
 }: {
 	expanded?: boolean;
 	icon?: string;
@@ -55,6 +56,7 @@ let {
 	menuItemContentColor?: string;
 	exclusive?: boolean;
 	class?: string;
+	children?: import("svelte").Snippet;
 } = $props();
 
 const instanceId = nextMenuInstanceId();
@@ -135,7 +137,7 @@ onMount(() => {
     bind:this={fabMenuEl}
 >
     <div class="m3-fab-menu__items" aria-hidden={!expanded} inert={!expanded}>
-        <slot />
+        {@render children?.()}
     </div>
     <button
         type="button"

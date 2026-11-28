@@ -47,11 +47,13 @@ let {
 	onchange?: (value: string | string[]) => void;
 } = $props();
 
-const gapPx = variant === "connected" ? 2 : 12;
+const gapPx = $derived(variant === "connected" ? 2 : 12);
 const MORE_BTN_W = 40; // 溢出「更多」按钮宽（官方 FilledIconButton 40dp）
 
 // === 溢出测量（官方 ButtonGroupMeasurePolicy） ===
 let containerEl: HTMLDivElement;
+// 初始快照是有意的：items 变化由下方 $effect 重置计数后重新测量
+// svelte-ignore state_referenced_locally
 let visibleCount = $state(items.length);
 let moreOpen = $state(false);
 let itemWidths = $state<number[]>([]);
@@ -100,9 +102,10 @@ function scheduleMeasure() {
 	});
 }
 
-// items 变化：清缓存、重置为全可见后重测
+// items / variant（gapPx）变化：清缓存（variant 会改变项渲染宽度）、重置为全可见后重测
 $effect(() => {
 	items;
+	gapPx;
 	untrack(() => {
 		itemWidths = [];
 		visibleCount = items.length;
