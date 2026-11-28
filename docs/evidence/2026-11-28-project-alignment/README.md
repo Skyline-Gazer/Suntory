@@ -17,6 +17,8 @@
 | `metrics/repo-settings.json` | `gh repo view` after enabling Issues (`hasIssuesEnabled=true`, default `main`, `ADMIN`) | VERIFIED_RUNTIME |
 | `metrics/refs.txt` | `ls-remote` + local tree SHAs (main unchanged, doc branch head) | VERIFIED_RUNTIME |
 | `metrics/permalink-checks.txt` | `contents` HEAD checks: 6 permalinks @ `3e28619…` → HTTP 200; rules anchor @ `923da07…` | VERIFIED_RUNTIME |
+| `metrics/project-final.json` | Post-Done GraphQL re-read: 8 items, final statuses, issue states (#8 CLOSED) | VERIFIED_RUNTIME |
+| `metrics/issue-8-events.txt` | Timeline showing Done-status write → platform auto-close of issue #8 (no explicit close call) | VERIFIED_RUNTIME |
 | `commands/create-link-log.txt` | Per-issue create/link/status results | VERIFIED_RUNTIME |
 
 ## Method

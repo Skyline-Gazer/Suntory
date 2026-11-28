@@ -32,7 +32,9 @@ After (VERIFIED_RUNTIME): 8 items linked, mapping 1:1 to canonical docs on `audi
 | 5 | R4 Research Cross-Mode Build Compatibility | `PVTI_lAHODRFUbM4BtfS4zhMjW9g` | Todo | SPEC §7 matrix (NOT_VERIFIED) |
 | 6 | R5 Evaluate Unified Content Architecture | `PVTI_lAHODRFUbM4BtfS4zhMjW_g` | In Progress | SPEC §5 A/B/C (Option C drafted) |
 | 7 | R6 Produce SPEC, ADR & Research Report | `PVTI_lAHODRFUbM4BtfS4zhMjXBc` | In Progress | SPEC §9 C/D/E/F (SPEC/PLAN drafted) |
-| 8 | Engineering Working Document & Evidence Governance | `PVTI_lAHODRFUbM4BtfS4zhMjXDk` | Done (set after this report + re-read) | governance report + evidence + this report |
+| 8 | Engineering Working Document & Evidence Governance | `PVTI_lAHODRFUbM4BtfS4zhMjXDk` | Done | governance report + evidence + this report |
+
+#8 is CLOSED on the tracker: 2 seconds after this run set Status → Done (`project_v2_item_status_changed` 03:19:41Z), the platform automation closed the issue (timeline event `closed`, actor `markd3ng`, 03:19:43Z, no commit). No explicit close was issued by this session; state is consistent with Done. Issues #1–#7 remain OPEN, matching their non-Done statuses.
 
 Status rationale (per SPEC §11 honesty rules): In Progress only where drafted deliverables exist on the branch (SPEC §4/§5/§6, PLAN Tasks 2–4, audit doc 30 findings); Todo where no dedicated work product exists (R3 asset/config review; R4 cross-mode builds — baseline evidence records them NOT_VERIFIED). No task marked Done except #8, whose acceptance is exactly this reconciliation, verified by remote re-read. Priority is recorded as `**Priority:** P0` body line on all eight (project has no Priority field).
 
