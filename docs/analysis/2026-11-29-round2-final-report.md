@@ -60,7 +60,7 @@
 ## 验证（终局，全部合并后一次性执行，基线 `main @ 443ab39f`）
 
 - `pnpm type-check`：除 4 条已知 TS9013 外无错误（exit 0）
-- `node --test --test-concurrency=1 "tests/**/*.test.mjs"`：1052 tests / 1051 pass / 0 fail / 1 skipped / 0 cancelled（44 套件，146.9 s；串行口径与 #32 后的 CI 一致——并行下 `tests/content` 存在共享 `src/user/user-config.ts` 的时序性 flake，已列为遗留项）
+- `node --test --test-concurrency=1 "tests/**/*.test.mjs"`：1052 tests / 1051 pass / 0 fail / 1 skipped / 0 cancelled（44 套件，146.9 s；串行口径与 #32 后的 CI 一致——并行下 `tests/content` 存在共享 `src/user/user-config.ts` 的时序性 flake，已列为遗留项；诊断文档示例已随 #38（759853f8）补上 --test-concurrency=1）
 - `npx astro check`：312 files，0 errors / 0 warnings / 2 hints
 - `pnpm exec biome ci ./src`：473 files，1 warning（基线内），exit 0
 - PR 级：每个 PR head 上 CI 全绿（含 4 路 style 分片、评论矩阵、Windows 单元/路径、Shirones 全包验证）
