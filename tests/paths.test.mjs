@@ -205,7 +205,21 @@ test("isPathUnder compares watcher paths across separators and Vite IDs", () => 
 	assert.equal(isPathUnder("/home/user/site/config-other/x.ts", "/home/user/site/config"), false);
 	// Case-insensitive on Windows drives, exact elsewhere.
 	assert.equal(isPathUnder("D:\\Site\\Config\\x.ts", "d:/site/config"), true);
-	assert.equal(isPathUnder("/home/user/Site/x.ts", "/home/user/site"), false);
+	// POSIX paths compare exactly; pin the semantics so the assertion does
+	// not depend on the CI host (on a Windows runner every path, drive or
+	// not, is case-insensitive because the filesystem is).
+	assert.equal(
+		isPathUnder("/home/user/Site/x.ts", "/home/user/site", {
+			caseInsensitive: false,
+		}),
+		false,
+	);
+	assert.equal(
+		isPathUnder("/home/user/Site/x.ts", "/home/user/site", {
+			caseInsensitive: true,
+		}),
+		true,
+	);
 });
 
 // ── The gate that used to misfire for a linked install ──────────────────────
