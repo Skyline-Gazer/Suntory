@@ -1,0 +1,19 @@
+check	exit_code	tests	files	interpretation
+clean-type-check	0			Fresh Astro declarations; four documented exceptions
+astro-check	0		305	0 errors, 0 warnings, 1 hint
+ci-declarations	0			Four documented exceptions
+first-declaration-control	0			Fixture did not emit intended diagnostic; control inconclusive
+unrelated-declaration-ts9013	1			Expected failure; unrelated TS9013 rejected
+style-selector	0	2	1	2 passed
+browser-discovery	0	517	69	Discovery only; no Node tests executed
+shard-1	0	135	15	Discovery only
+shard-2	0	91	20	Discovery only
+shard-3	0	124	11	Discovery only
+shard-4	0	101	21	Discovery only
+comment-disabled	0	109	5	Discovery only
+comment-waline	0	54	2	Discovery only
+comment-twikoo	0	24	1	Discovery only
+comment-no-toc	0	3	1	Discovery only
+visual-discovery	0	12	1	Discovery only
+formatting	0		2	Biome configuration file check
+whitespace	0			git diff --check

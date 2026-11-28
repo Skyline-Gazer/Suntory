@@ -1,0 +1,23 @@
+[clean-type-check — selected output]
+$ astro sync && node scripts/type-check.mjs
+14:34:46 [types] Generated 1.13s
+[type-check] src/content.config.ts: 4 allowed — Astro derives entry schemas from this file at build time; see the header comment.
+src/content.config.ts(125,9): error TS9013: Expression type can't be inferred with --isolatedDeclarations.
+src/content.config.ts(126,8): error TS9013: Expression type can't be inferred with --isolatedDeclarations.
+src/content.config.ts(127,10): error TS9013: Expression type can't be inferred with --isolatedDeclarations.
+src/content.config.ts(128,11): error TS9013: Expression type can't be inferred with --isolatedDeclarations.
+[type-check] ✓ no errors beyond the documented exception
+
+[astro-check — selected output]
+Result (305 files):
+- 0 errors
+- 0 warnings
+- 1 hint
+
+[unrelated-declaration-ts9013 — selected output]
+src/stage0-declaration-control.o4hLWW.ts(1,39): error TS9013: Expression type can't be inferred with --isolatedDeclarations.
+[type-check] ✗ 1 error(s) beyond the documented exception:
+    src/stage0-declaration-control.o4hLWW.ts  TS9013  src/stage0-declaration-control.o4hLWW.ts(1,39): error TS9013: Expression type can't be inferred with --isolatedDeclarations.
+
+[browser-discovery — totals line]
+Total: 517 tests in 69 files
