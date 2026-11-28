@@ -125,9 +125,19 @@ export function dropDisabledCorePages(
 ): LlmsCustomLink[] {
 	return (corePages ?? []).filter((page) => {
 		if (/^https?:\/\//i.test(page.url)) return true;
-		// 查询串与锚点不参与页面匹配（"/about#bio" 的页面是 "about"）
+		// 查询串与锚点不参与页面匹配（"/about#bio" 的页面是 "about"）；
+		// 先消解 "." / ".." 段（"./about/" 实际指向 about）再取首段
 		const path = page.url.split(/[?#]/, 1)[0] ?? "";
-		const segment = path.replace(/^\/+/, "").split("/")[0] ?? "";
+		const stack: string[] = [];
+		for (const part of path.split("/")) {
+			if (part === "" || part === ".") continue;
+			if (part === "..") {
+				stack.pop();
+				continue;
+			}
+			stack.push(part);
+		}
+		const segment = stack[0] ?? "";
 		return segment.length === 0 || !disabledPages.includes(segment);
 	});
 }

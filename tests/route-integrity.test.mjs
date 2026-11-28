@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { permalinkConfig } from "../src/config/permalinkConfig.ts";
 import { dropDisabledCorePages } from "../src/utils/llms-utils.ts";
 import { clearPostIdMap, initPostIdMap } from "../src/utils/permalink-utils.ts";
-import { getPostUrl } from "../src/utils/url-utils.ts";
+import { buildPermalinkUrl, getPostUrl } from "../src/utils/url-utils.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(ROOT, path), "utf8");
@@ -18,6 +18,9 @@ test("dropDisabledCorePages removes disabled top-level pages but keeps others", 
 		{ title: "Skills", url: "/skills" },
 		{ title: "Skills relative", url: "skills/" },
 		{ title: "About anchored", url: "/about#bio" },
+		{ title: "About dot", url: "./about/" },
+		{ title: "About dotdot", url: "../about/" },
+		{ title: "About via parent", url: "/posts/../about/" },
 		{ title: "Archive", url: "/posts/", description: "" },
 		{ title: "Root", url: "/" },
 		{ title: "External", url: "https://example.com/about/" },
@@ -124,4 +127,18 @@ test("permalink URLs percent-encode category and postname segments", () => {
 		permalinkConfig.format = originalFormat;
 		clearPostIdMap();
 	}
+});
+
+test("buildPermalinkUrl keeps the base even when the slug starts with the base segment", () => {
+	assert.equal(
+		buildPermalinkUrl("my%20blog/entry", "/my%20blog/"),
+		"/my%20blog/my%20blog/entry/",
+	);
+	assert.equal(buildPermalinkUrl("entry/post", "/"), "/entry/post/");
+	// getPostUrl 的 permalink 分支必须经由显式 base 拼接，不走 url() 前缀检查
+	const source = read("src/utils/url-utils.ts");
+	assert.match(
+		source,
+		/buildPermalinkUrl\(encodePermalinkSegments\(slug\), url\("\/"\)\)/,
+	);
 });
