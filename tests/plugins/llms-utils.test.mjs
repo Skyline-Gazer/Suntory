@@ -171,3 +171,17 @@ test("cleanMarkdownForLLM restores code blocks without dollar-pattern expansion 
 	assert.match(cleaned, /s\/a\/\$&\/"/);
 	assert.doesNotMatch(cleaned, /s\/a\/sed/);
 });
+
+test("rejects backticks in backtick-fence info strings (review round 2)", () => {
+	const input = [
+		"```literal```",
+		"<llm-exclude>omit me</llm-exclude>",
+		"```js",
+		"kept()",
+		"```",
+	].join("\n");
+	const cleaned = cleanMarkdownForLLM(input);
+	assert.doesNotMatch(cleaned, /omit me/);
+	assert.match(cleaned, /```js/);
+	assert.match(cleaned, /kept\(\)/);
+});

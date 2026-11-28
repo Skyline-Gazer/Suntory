@@ -1,5 +1,5 @@
 import {
-	matchFenceCloser,
+	matchFenceCloserLine,
 	matchFenceOpener,
 	splitContainerPrefix,
 } from "./markdown/fence-scan.mjs";
@@ -8,7 +8,7 @@ const INDENTED_CODE_LINE = /^(?: {4,}|\t)/;
 
 /**
  * 行内代码 span（反引号开闭长度须一致，内部允许更短的反引号串与换行）或
- * `<scheme:…>` autolink；捕获组 1 为完整片段，片段之外才是普通文本。
+ * `<scheme:…>` autolink；匹配从普通文本起，片段本身保持原样。
  */
 const INLINE_SPAN = /(`+)(?:[^`]|`(?!\1))+?\1|<[a-z][a-z0-9+.-]*:[^\s<>]*>/i;
 
@@ -48,14 +48,16 @@ export function escapeNumericColons(source) {
 	let inIndentedCode = false;
 	let prevBlank = true;
 	let buffer = [];
+	let bufferMode = null; // "container" | "text"
 	const chunks = [];
 
-	// 连续的普通文本行先缓冲，行内代码 span 允许跨行
+	// 连续的普通文本行先缓冲，行内代码 span 允许在同一块内跨行
 	function flush() {
 		if (buffer.length > 0) {
 			chunks.push(escapeOutsideInlineSpans(buffer.join("")));
 			buffer = [];
 		}
+		bufferMode = null;
 	}
 
 	for (const part of source.split(/(\r?\n)/)) {
@@ -65,11 +67,9 @@ export function escapeNumericColons(source) {
 			continue;
 		}
 
-		const { rest } = splitContainerPrefix(part);
-
 		if (fence) {
 			flush();
-			if (matchFenceCloser(rest, fence)) {
+			if (matchFenceCloserLine(part, fence)) {
 				fence = null;
 				// 围栏闭合即块结束：其后允许出现缩进代码块
 				prevBlank = true;
@@ -79,10 +79,12 @@ export function escapeNumericColons(source) {
 			continue;
 		}
 
+		const { prefix, rest, container } = splitContainerPrefix(part);
+
 		const opener = matchFenceOpener(rest);
 		if (opener) {
 			flush();
-			fence = opener;
+			fence = { ...opener, owner: prefix };
 			prevBlank = false;
 			inIndentedCode = false;
 			chunks.push(part);
@@ -97,8 +99,13 @@ export function escapeNumericColons(source) {
 			continue;
 		}
 
-		// 缩进代码块与 autolink 不解析反斜杠转义，注入 \: 会破坏输出
-		if (INDENTED_CODE_LINE.test(rest) && (prevBlank || inIndentedCode)) {
+		// 缩进代码块与 autolink 不解析反斜杠转义，注入 \: 会破坏输出；
+		// 容器行（blockquote / 列表）上的缩进属于容器内容，不是缩进代码
+		if (
+			!container &&
+			INDENTED_CODE_LINE.test(rest) &&
+			(prevBlank || inIndentedCode)
+		) {
 			flush();
 			inIndentedCode = true;
 			chunks.push(part);
@@ -107,6 +114,21 @@ export function escapeNumericColons(source) {
 
 		prevBlank = false;
 		inIndentedCode = false;
+
+		// 标题 / 主题分隔线自成一个块，行内片段不跨越块边界
+		const isOwnBlock =
+			/^#{1,6}(?:[\t ]|$)/.test(rest) ||
+			/^(?:-{3,}|\*{3,}|_{3,})[\t ]*$/.test(rest);
+		if (isOwnBlock) {
+			flush();
+			chunks.push(escapeOutsideInlineSpans(part));
+			continue;
+		}
+
+		// blockquote / 列表行属于不同块，切换块时先冲刷缓冲
+		const mode = container ? "container" : "text";
+		if (bufferMode && bufferMode !== mode) flush();
+		bufferMode = mode;
 		buffer.push(part);
 	}
 	flush();

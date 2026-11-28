@@ -146,3 +146,24 @@ test("protects fenced code inside list containers", () => {
 		"- ~~~\n  3:4\n  ~~~\n\nafter 5\\:6",
 	);
 });
+
+test("keeps blockquote markers literal inside a top-level fence (review round 2)", () => {
+	assert.equal(
+		escapeNumericColons("~~~\n> ~~~\n field example\n3:4\n~~~\n\nafter 5:6"),
+		"~~~\n> ~~~\n field example\n3:4\n~~~\n\nafter 5\\:6",
+	);
+});
+
+test("escapes colons after a list line with significant content indentation (review round 2)", () => {
+	assert.equal(
+		escapeNumericColons("-     ~~~\n     3:4\n\nafter 5:6"),
+		"-     ~~~\n     3\\:4\n\nafter 5\\:6",
+	);
+});
+
+test("does not match inline spans across Markdown blocks (review round 2)", () => {
+	assert.equal(
+		escapeNumericColons("prefix `open\n# ratio 3:4\nclose` and 5:6"),
+		"prefix `open\n# ratio 3\\:4\nclose` and 5\\:6",
+	);
+});

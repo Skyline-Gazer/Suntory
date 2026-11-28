@@ -31,9 +31,11 @@ function splitOutsideFences(source) {
 	let fence = null;
 	let buffer = [];
 	for (const line of source.split("\n")) {
+		// CRLF 换行时行尾残留 \r：围栏比较去掉它，缓冲保留原始行
+		const compare = line.endsWith("\r") ? line.slice(0, -1) : line;
 		if (fence) {
 			buffer.push(line);
-			const closer = line.match(FENCE_CLOSER);
+			const closer = compare.match(FENCE_CLOSER);
 			if (
 				closer &&
 				closer[1][0] === fence.character &&
@@ -45,7 +47,7 @@ function splitOutsideFences(source) {
 			}
 			continue;
 		}
-		const opener = line.match(FENCE_OPENER);
+		const opener = compare.match(FENCE_OPENER);
 		if (opener) {
 			if (buffer.length > 0) {
 				segments.push({ fenced: false, text: buffer.join("\n") });

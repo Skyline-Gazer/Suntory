@@ -82,3 +82,17 @@ test("does not treat inline code as a backtick fence opener (review: remark-fiel
 		["```example```", "", ':::field{name="mood"}'].join("\n"),
 	);
 });
+
+test("keeps blockquote markers literal inside a top-level fence (review round 2)", () => {
+	assert.equal(
+		rewrite(["~~~", "> ~~~", "::: field example", "3:4", "~~~", "", "::: field real"].join("\n")),
+		["~~~", "> ~~~", "::: field example", "3:4", "~~~", "", ':::field{name="real"}'].join("\n"),
+	);
+});
+
+test("treats a list line with four extra spaces as indented content, not a fence (review round 2)", () => {
+	assert.equal(
+		rewrite(["-     ~~~", "::: field real"].join("\n")),
+		["-     ~~~", ':::field{name="real"}'].join("\n"),
+	);
+});

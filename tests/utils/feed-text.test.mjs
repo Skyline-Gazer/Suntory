@@ -56,3 +56,36 @@ test("rss.xml escapes the language attribute (F-49)", () => {
 		/customData: `<language>\$\{escapeXml\(siteConfig\.lang\)\}<\/language>`/,
 	);
 });
+
+test("sanitizeMdxForFeed recognizes CRLF closing fences (review round 2)", () => {
+	const source = [
+		'import A from "a";',
+		"```js",
+		'import B from "b";',
+		"```",
+		'import C from "c";',
+	].join("\r\n");
+	const result = sanitizeMdxForFeed(source);
+	assert.match(result, /import B from "b";/);
+	assert.doesNotMatch(result, /import [AC]/);
+});
+
+test("renderFeedHtml keeps fence-like lines from closing includes fences (review round 2)", async () => {
+	const source = [
+		"```html",
+		"<!-- @include: package.json -->",
+		"```not-a-close",
+		"```",
+	].join("\n");
+	const html = await renderFeedHtml(source);
+	assert.match(html, /@include: package\.json/);
+	assert.doesNotMatch(html, /shirone/);
+});
+
+test("renderFeedHtml still expands ordinary includes outside fences (review round 2)", async () => {
+	const html = await renderFeedHtml(
+		"before\n\n<!-- @include: package.json -->\n\nafter",
+	);
+	assert.match(html, /shirone/);
+	assert.doesNotMatch(html, /@include: package\.json/);
+});
