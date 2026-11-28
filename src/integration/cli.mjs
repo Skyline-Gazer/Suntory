@@ -1352,7 +1352,7 @@ async function listRelative(dir) {
 		const full = join(dir, entry.name);
 		if (entry.isDirectory()) {
 			for (const sub of await listRelative(full))
-				out.push(join(entry.name, sub));
+				out.push(`${entry.name}/${sub}`);
 		} else {
 			out.push(entry.name);
 		}
