@@ -165,3 +165,112 @@ Shirone 以两种形态运行：**源码模式**（本仓库 checkout，`astro.c
 8. **新增 `src/` 顶层目录自动进包**：`shirones` 仓库的 `scripts/config.mjs#PACKAGE_SRC_EXCLUDES` 现在是排除集（排除 `content`、`integration`），其余顶层目录一律自动复制，新增目录无需改动（先例：上游 `7ca4118` 引入 `src/user/user-config.ts`，当年还是白名单 `PACKAGE_SRC_DIRS` 漏加，导致包模式 `astro:config:setup` 解析失败；改为排除集后该问题不再可能）。仅当新增目录属于 `content/`（用户内容，走模板）或 `integration/`（主题接线，shirones 会重建）时才需额外处理。
 
 > 参考先例：上游 `feb8803` 给 `astro.config.mjs` 加了 `@shirone/iconify-offline*` 两个 alias 并改写 `Icon.svelte` 的 import，导致包模式一度解析失败；修复是镜像 alias 到 `createAliases()`（`createRequire` 定位包内 dist）。
+
+---
+
+## 13. 研发工作文档与证据管理（Engineering Working Documents & Evidence）
+
+### 13.1 目的与分支边界
+
+适用于所有开发者与 AI Agent。GitHub Project #3 管理工作追踪；`audit-and-analysis` 保存研发过程文档及证据；产品分支保存实际产品实现及正式契约。
+
+- 所有审计、调研、分析、SPEC、PLAN、实施/验证/验收报告及其长期证据，必须存放在唯一长期文档分支 [audit-and-analysis](https://github.com/markd3ng/Suntory/tree/audit-and-analysis)。
+- 产品分支保留源码、配置、测试及正式 Fixture、构建脚本、项目规范，以及与当前产品实际实现一致的技术文档和用户文档。
+- 禁止在产品分支提交过程性研发文档，禁止从文档分支创建产品实施分支、将该分支整体合入产品分支，或将其用于 npm 发布及网站部署。
+- 文档分支可为独立的纯文档历史；不得将产品源码同步进该分支。审计、分析和实施的事实基线是实际产品 commit，而非文档分支 HEAD。
+- 使用独立 worktree 或等效方式并行操作产品与文档分支，避免在不干净的工作区切换分支。规范的权威版本始终是产品分支的本文件与 AGENTS.md。
+
+### 13.2 目录结构
+
+研发文档统一存放在文档分支：
+
+| 目录 | 职责 |
+| --- | --- |
+| `docs/audits/` | 代码、架构、性能、安全、依赖及工程规范审计 |
+| `docs/analysis/` | 调研、上游研究、方案比较、可行性分析及研究决策记录 |
+| `docs/specs/` | 产品及技术需求、约束、非目标与验收标准 |
+| `docs/plans/` | 实施计划、任务依赖及测试策略 |
+| `docs/reports/` | 实施结果、验证矩阵、验收及最终报告 |
+| `docs/evidence/` | 支撑上述文档的共享证据 |
+
+按实际需求创建目录与主题子目录；不提交空目录占位文件，不强制每项任务生成整套文档。
+
+### 13.3 命名
+
+工作文档格式：`YYYY-MM-DD-<topic>-<document-type>.md`。
+
+- 日期为首次创建日期，采用北京时间（Asia/Shanghai）；topic 为英文小写 kebab-case。
+- document-type 为 audit、analysis、research、spec、plan、report；research 归入 analysis/。
+- 同一主题使用一致的 topic，更新文档保留文件名，通过 Git 追踪历史。
+- 不使用 latest、final-v2、new、updated 等模糊版本后缀；任务编号通过元数据关联，无需强制写进文件名。
+
+### 13.4 文档元数据与生命周期
+
+每份正式研发工作文档应注明标题、Status、Created、Updated、Baseline（实际研究/验证的完整源码 commit SHA）、Project/Task（如适用）、Related（关联文档及证据，如适用）。
+
+Status 采用 DRAFT、REVIEW、APPROVED、COMPLETED、SUPERSEDED。不得将文档状态等同于任务状态或验证通过；没有批准证据不得标 APPROVED。缺失或未知信息如实注明，不虚构历史元数据。
+
+### 13.5 SPEC 与 PLAN
+
+SPEC 定义目标、需求、约束、非目标与验收标准；PLAN 以 SPEC 为输入，描述实施、测试及依赖，不得擅自扩大范围或改变已批准的决策。
+
+实施前从实际产品目标分支创建实施分支，并在任务、PR 或报告中引用已批准 SPEC/PLAN 的固定文档 commit SHA。实质性 SPEC 变化需要记录原因并重新取得必要批准。简单 Bugfix 或机械性变更无需强制生成完整 SPEC/PLAN。既有任务的 Stop Gate 不因文档迁移而改变。
+
+### 13.6 GitHub Project 关联
+
+复用 [Suntory Development — Project #3](https://github.com/users/markd3ng/projects/3)，现有任务优先关联对应审计、分析、SPEC、PLAN、报告和证据链接。不得重复创建 Project、重复维护任务状态，或机械地为每份文档创建 Issue。
+
+### 13.7 分支维护与正式文档
+
+文档提交采用现有 Conventional Commits 规范，不夹带产品源码、测试或正式项目规范修改，不 force-push 或重写普通文档历史。修改已有文档时更新关联引用，保留原始事实与历史记录。
+
+研发工作文档始终留在文档分支。工作完成且产品行为实际落地后，如有需要，将当前行为、使用方法及长期技术契约整理至产品正式文档；不把完整过程性 SPEC、PLAN 或审计报告复制回产品分支。
+
+### 13.8 Evidence 目录与命名
+
+证据按研发主题共享，避免按引用文档重复存储：
+
+```text
+docs/evidence/YYYY-MM-DD-<topic>/
+  README.md
+  commands/
+  logs/
+  metrics/
+  screenshots/
+  reproductions/
+  fixtures/
+  references/
+  artifacts/
+```
+
+子目录按需创建。README.md 为轻量索引，记录实际验证对象、源码 SHA、环境、证据清单、复现方法及限制。多个运行应分别记录实际日期/标识、源码 SHA 和环境，不得覆盖历史结果。
+
+具体发现的证据使用稳定 Finding ID 前缀，例如 `finding-026-heap-growth.csv`、`finding-027-toc-history-duplicate.png`；通用证据可用 `baseline-astro-check.log` 等。修复前后使用 before/after 等明确标识，分别关联源码 SHA。文件名英文小写 kebab-case，扩展名与实际格式一致。
+
+commands 存实际验证命令或探针，logs 存真实输出，metrics 存可解析数据，screenshots 存必要图像，reproductions/fixtures 存调查样本，references 存版本化外部来源，artifacts 存必要小型产物。正式回归测试及其 Fixture 留在产品分支。
+
+### 13.9 Evidence Integrity & Provenance
+
+验证结果应区分：
+
+- VERIFIED_RUNTIME：实际执行并取得运行时证据。
+- VERIFIED_STATIC：通过实际源码、配置或依赖实现确认。
+- INFERRED：有依据但尚未确认。
+- NOT_VERIFIED：未验证或无法验证。
+- INVALIDATED：已被证据推翻。
+
+每份证据须可追溯至实际验证对象、完整源码 commit SHA、执行环境、方法、命令和退出状态（如适用）。未提供原始输出或环境时明确说明，不能补造证据。失败与成功记录分开保存；不得把截图当作完整功能测试、把静态推断当作运行时实测或把旧版本证据当作当前验证。
+
+同分支文档使用相对路径；跨分支、Project 或外部引用优先采用固定 commit SHA 的永久链接。第三方行为优先引用对应版本源码及官方文档。重要结论必须能从保留的证据或复现方法得到支撑。
+
+### 13.10 Evidence Storage & Retention
+
+Git 仅保存有长期价值、体积合理的证据。单文件超过 5 MiB 默认采用外部 Artifact，单主题超过 20 MiB 应评估冗余材料；这两项为管理阈值，不是 GitHub 技术限制。不得为精简而丢失必要证据。
+
+大型 Playwright Trace、Heap Snapshot、完整 Lighthouse HTML、测试视频、npm tarball 等优先保存在 GitHub Actions Artifacts 或合适外部存储。记录来源、链接、对应源码 SHA、校验值（如适用）、保留期限/访问限制、关键结果摘要和复现方法。有期限的外部 Artifact 不得成为重要验收结论的唯一证据。
+
+禁止提交凭据、敏感数据、依赖目录、完整构建目录及无长期价值的临时日志；日志/截图提交前脱敏。不默认引入 Git LFS、证据数据库、专用 CLI 或额外管理系统。
+
+### 13.11 精简原则
+
+不额外引入治理框架、文档生成器、自动状态管理或重复规范。优先更新已有文档，按实际复杂度选择交付物。研发文档和 Evidence 不得进入 npm 包或部署产物。

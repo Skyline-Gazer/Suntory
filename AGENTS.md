@@ -6,6 +6,8 @@ Shirone is a blog theme built with Astro 7, Svelte 5, Tailwind 4, Stylus, and pn
 
 ## Must-follow rules
 
+- All engineering working documents (audits, research, analyses, SPECs, PLANs, execution/verification reports and supporting evidence) must live exclusively on the long-lived [`audit-and-analysis` branch](https://github.com/markd3ng/Suntory/tree/audit-and-analysis), following `rules/project-rules.md` §13. Product branches retain source, tests, repository rules and maintained product documentation. Do not merge the documentation branch into product branches, implement from it, publish it or deploy it. Reference the approved SPEC/PLAN revision by commit SHA when applicable; record evidence against the actual product SHA, not the documentation branch HEAD.
+
 - Optional features and third-party integrations (comments, analytics, widgets, etc.) must follow the **zero extra burden** rule: when disabled (`enable: false` or omitted), they must produce zero external network requests, zero DOM footprint/layout shift, zero npm bundle bloat (dynamic loading only), and full backward compatibility without requiring mass edits to existing content frontmatter.
 - Read the relevant files in `rules/` and `docs/` before changing architecture, components, routing, or content pipelines. Run `npx.cmd astro check` before committing; it must report 0 errors. Use conventional commits in the form `type(scope): subject` (`feat`, `fix`, `test`, `docs`, `refactor`, `chore`, or another justified type).
 - For UI and visual changes, read the root `DESIGN.md` alongside `docs/m3e-standard.md`; `DESIGN.md` is the machine-readable and narrative source of truth for Shirone's visual identity.
@@ -23,7 +25,7 @@ Shirone is a blog theme built with Astro 7, Svelte 5, Tailwind 4, Stylus, and pn
 
 - `rules/pitfalls.md` — Svelte/Astro integration, Stylus, cache, and testing pitfalls.
 - `rules/css-important.md` — allowed CSS `!important` ownership boundaries, comments, and validation.
-- `rules/project-rules.md` — project conventions and commit policy.
+- `rules/project-rules.md` — project conventions, commit policy, and §13 working-document/evidence governance.
 - `docs/atomic-structure.md` — component layering and ownership.
 - `docs/m3e-standard.md` — M3E tokens and component standard.
 - `docs/markdown-extensions.md` — Markdown plugin pipeline, Typography boundaries, cache refresh, and validation.
