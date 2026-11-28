@@ -263,9 +263,10 @@ const jsonLd = {
 					flex items-center gap-3"
 				>
 					<AccentBar size="large" />
-					<div class="inline-block">
+					<!-- h1 而非 div：文章页此前没有任何 h1（WCAG 1.3.1），字号由父级字体类承担 -->
+					<h1 class="inline-block m-0 text-[1em]">
 						{entry.data.title}
-					</div>
+					</h1>
 					<IconButton
 						id="copy-post-link"
 						label={i18n(I18nKey.copyLink)}

@@ -36,8 +36,6 @@ const pages = [
 	{ name: "系列详情", path: "/series/markdown-syntax-guide/" },
 ];
 
-const DISABLED_RULES = ["page-has-heading-one"];
-
 const modes = [
 	{ name: "light", theme: "light", dark: false },
 	{ name: "dark", theme: "dark", dark: true },
@@ -105,16 +103,19 @@ for (const mode of modes) {
 		for (const p of pages) {
 			test(p.name, async ({ page }) => {
 				await openSitePage(page, p.path, mode.theme, p.layout);
-				// 防止主题未应用导致“假通过”：确认页面确实处于目标模式
+				// page-has-heading-one 只断言存在性；这里同时锁定“恰好一个 h1”。
+				// 隐藏的 banner 文案与 Astro dev toolbar 各自注入额外的 h1，
+				// 但都不在可访问性树里，所以只统计可见 h1。
+				await expect(
+					page.locator("h1:visible:not(astro-dev-toolbar h1)"),
+				).toHaveCount(1);
 				const isDark = await page.evaluate(() =>
 					document.documentElement.classList.contains("dark"),
 				);
 				expect(isDark, `${p.name} theme should be ${mode.name}`).toBe(
 					mode.dark,
 				);
-				const results = await new AxeBuilder({ page })
-					.disableRules(DISABLED_RULES)
-					.analyze();
+				const results = await new AxeBuilder({ page }).analyze();
 				const summary = results.violations.map((v) => ({
 					id: v.id,
 					impact: v.impact,
