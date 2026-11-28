@@ -40,19 +40,23 @@ describe("font CSS variable contract", () => {
 			await readFile(join(ROOT, "src/styles/main.css"), "utf8"),
 		);
 
-		assert.equal(
-			fontFaces.get("--m3e-font-mono-family"),
-			EXPECTED_MONO_FAMILY,
-		);
+		assert.equal(fontFaces.get("--m3e-font-mono-family"), EXPECTED_MONO_FAMILY);
 		// --m3e-font-mono-stack 由 Layout 在启用 CJK 补充时运行时注入，
 		// 这里只对静态声明了的消费方做禁环检查。
 		for (const consumer of MONO_FAMILY_CONSUMERS) {
-			const value = fontFaces.get(consumer) ?? main.get(consumer);
-			if (value === undefined) continue;
-			assert.ok(
-				!value.includes("--m3e-font-mono-family"),
-				`${consumer} must not reference --m3e-font-mono-family (would cycle)`,
-			);
+			// 两份样式表都要查：`??` 只看第一处声明，font-faces.css 里一旦声明了
+			// 同名消费方，main.css 中的禁环写法就永远不被检查（F-82）。
+			for (const [name, sheet] of [
+				["src/styles/font-faces.css", fontFaces],
+				["src/styles/main.css", main],
+			]) {
+				const value = sheet.get(consumer);
+				if (value === undefined) continue;
+				assert.ok(
+					!value.includes("--m3e-font-mono-family"),
+					`${consumer} in ${name} must not reference --m3e-font-mono-family (would cycle)`,
+				);
+			}
 		}
 		assert.equal(main.get("--font-mono"), "var(--m3e-font-mono-fallback)");
 		assert.match(
