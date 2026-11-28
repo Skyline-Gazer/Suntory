@@ -235,7 +235,29 @@ test("F-112: code tree aria labels come from i18n, no hardcoded Chinese", async 
 	assert.match(html, /aria-label="File navigation"/);
 	assert.match(html, /<span class="m3-code-tree__title">Project<\/span>/);
 });
-
+test("F-5: without attributes (real Astro pipeline), pre children pair positionally and prose is skipped", () => {
+	const files = JSON.stringify([
+		{ path: "src/a.ts", index: 0 },
+		{ path: "src/b.ts", index: 1 },
+	]);
+	// Astro 的处理器把代码块渲染成无属性的 pre，容器里可能夹带散文段落
+	const tree = CodeTreeComponent(
+		{ files, ...LABELS },
+		[
+			h("p", {}, [h("text", {}, "intro prose")]),
+			h("pre", {}, [h("code", {}, "AAA")]),
+			h("pre", {}, [h("code", {}, "BBB")]),
+		],
+	);
+	const panels = collectNodes(tree).filter((node) =>
+		node.properties?.className?.includes("m3-code-tree__panel"),
+	);
+	assert.equal(panels.length, 2);
+	const textFor = (path) =>
+		textOf(panels.find((p) => p.properties.dataFilePath === path));
+	assert.equal(textFor("src/a.ts"), "AAA");
+	assert.equal(textFor("src/b.ts"), "BBB");
+});
 test("F-112: every locale defines the code tree label keys", () => {
 	const dir = fileURLToPath(
 		new URL("../../../../src/i18n/languages/", import.meta.url),

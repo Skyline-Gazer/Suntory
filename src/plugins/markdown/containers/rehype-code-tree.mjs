@@ -169,30 +169,43 @@ function renderNav(tree, iconMode, title, labels) {
 }
 
 function renderPanels(files, codeChildren, activePath, title, labels) {
-	// remark 阶段已为每个代码块写入 data-file-index（回退 data-file-path）；
-	// 按索引配对才能容忍子元素与 files 声明顺序不一致，已配对的从候选池移除。
-	// hast 属性键为驼峰（dataFileIndex），兼容连字符原始拼写。
+	// remark 阶段会为每个代码块写入 data-file-index（回退 data-file-path），
+	// 但 Astro 的 Markdown 处理器并不保证这些属性传到组件（实测属性为空）。
+	// 因此：属性存在时按索引/路径配对（容忍声明顺序不一致），否则退回
+	// 按 pre 元素位置配对——过滤掉容器里夹带的散文段落，避免整体错位。
 	const childAttr = (child, name) =>
 		child.properties?.[name] ??
 		child.properties?.[name.replace(/-([a-z])/g, (_, c) => c.toUpperCase())];
-	const remaining = [...codeChildren];
-	const pickChild = (file, cleanPath) => {
-		let at = remaining.findIndex(
-			(child) =>
-				String(childAttr(child, "data-file-index")) === String(file.index),
-		);
-		if (at === -1) {
-			at = remaining.findIndex(
-				(child) => childAttr(child, "data-file-path") === cleanPath,
+	const hasIndexedChildren = codeChildren.some(
+		(child) => childAttr(child, "data-file-index") !== undefined,
+	);
+	const codeBlocks = codeChildren.filter(
+		(child) =>
+			child.tagName === "pre" ||
+			childAttr(child, "data-file-index") !== undefined,
+	);
+	const remaining = [...codeBlocks];
+	const pickChild = (file, cleanPath, position) => {
+		if (hasIndexedChildren) {
+			let at = remaining.findIndex(
+				(child) =>
+					String(childAttr(child, "data-file-index")) === String(file.index),
 			);
+			if (at === -1) {
+				at = remaining.findIndex(
+					(child) => childAttr(child, "data-file-path") === cleanPath,
+				);
+			}
+			if (at === -1) return h("pre", {}, "");
+			return remaining.splice(at, 1)[0];
 		}
-		return at === -1 ? h("pre", {}, "") : remaining.splice(at, 1)[0];
+		return remaining.shift() ?? h("pre", {}, "");
 	};
-	const panels = files.map((file) => {
+	const panels = files.map((file, position) => {
 		const cleanPath = String(file.path)
 			.replace(/\\/g, "/")
 			.replace(/^\.?\//, "");
-		const child = pickChild(file, cleanPath);
+		const child = pickChild(file, cleanPath, position);
 		const isSelected = cleanPath === activePath;
 		const props = {
 			class: ["m3-code-tree__panel", isSelected ? "" : "hidden"]
