@@ -35,9 +35,10 @@ test.describe("navigation drawer dialog semantics", () => {
 
 		await trigger.click();
 		await expect(wrapper).toHaveClass(/site-drawer--open/);
+		// 面板宽 360px；.site-drawer fixed 区域宽 375px（390 视口扣除滚动条），须点在 [360, 375) 的 scrim 露出带内
 		await page
 			.locator(".site-drawer__scrim")
-			.click({ position: { x: 5, y: 5 } });
+			.click({ position: { x: 372, y: 400 } });
 		await expect(wrapper).not.toHaveClass(/site-drawer--open/);
 		await expect(trigger).toBeFocused();
 	});
