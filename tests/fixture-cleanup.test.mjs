@@ -22,6 +22,9 @@ const MOMENT_PATH = fileURLToPath(
 	new URL("../src/content/moments/zz-encrypted-probe.md", import.meta.url),
 );
 const READY = "fixture-created";
+// Windows 的 child.kill() 走 TerminateProcess：信号处理器没有机会运行，
+// 「SIGINT/SIGTERM 也清理临时 fixture」在这里根本无法验证，只能跳过（F-74）。
+const POSIX = process.platform !== "win32";
 
 function spawnFixtureChild(fixtureUrl, createExport, tail) {
 	return spawn(
@@ -56,6 +59,8 @@ async function collectUntilReady(child) {
 }
 
 test("pagination fixture is removed when the process exits uncleanly", async () => {
+	// 只有本次创建的目录才是临时文件；测试前就存在的同名内容绝不能被 finally 删掉。
+	const createdByChild = !existsSync(PAGINATION_PATH);
 	const child = spawnFixtureChild(
 		new URL("./fixtures/pagination-pages.mjs", import.meta.url),
 		"createPaginationPages",
@@ -76,45 +81,61 @@ test("pagination fixture is removed when the process exits uncleanly", async () 
 			"exit-time cleanup must remove the fixture directory",
 		);
 	} finally {
-		rmSync(PAGINATION_PATH, { recursive: true, force: true });
+		if (createdByChild) {
+			rmSync(PAGINATION_PATH, { recursive: true, force: true });
+		}
 	}
 });
 
-test("pagination fixture is removed on SIGINT", async () => {
-	const child = spawnFixtureChild(
-		new URL("./fixtures/pagination-pages.mjs", import.meta.url),
-		"createPaginationPages",
-		"setInterval(() => {}, 1000);",
-	);
-	const { closed, stdout, stderr } = await collectUntilReady(child);
-	try {
-		assert.ok(stdout.includes(READY), stderr);
-		child.kill("SIGINT");
-		const { signal } = await closed;
-		assert.equal(signal, "SIGINT");
-		assert.equal(existsSync(PAGINATION_PATH), false);
-	} finally {
-		rmSync(PAGINATION_PATH, { recursive: true, force: true });
-	}
-});
+test(
+	"pagination fixture is removed on SIGINT",
+	{ skip: !POSIX && "POSIX signal semantics only" },
+	async () => {
+		const createdByChild = !existsSync(PAGINATION_PATH);
+		const child = spawnFixtureChild(
+			new URL("./fixtures/pagination-pages.mjs", import.meta.url),
+			"createPaginationPages",
+			"setInterval(() => {}, 1000);",
+		);
+		const { closed, stdout, stderr } = await collectUntilReady(child);
+		try {
+			assert.ok(stdout.includes(READY), stderr);
+			child.kill("SIGINT");
+			const { signal } = await closed;
+			assert.equal(signal, "SIGINT");
+			assert.equal(existsSync(PAGINATION_PATH), false);
+		} finally {
+			if (createdByChild) {
+				rmSync(PAGINATION_PATH, { recursive: true, force: true });
+			}
+		}
+	},
+);
 
-test("encrypted moment is removed on SIGTERM", async () => {
-	const child = spawnFixtureChild(
-		new URL("./fixtures/moments-encrypted.mjs", import.meta.url),
-		"createEncryptedMoment",
-		"setInterval(() => {}, 1000);",
-	);
-	const { closed, stdout, stderr } = await collectUntilReady(child);
-	try {
-		assert.ok(stdout.includes(READY), stderr);
-		child.kill("SIGTERM");
-		const { signal } = await closed;
-		assert.equal(signal, "SIGTERM");
-		assert.equal(existsSync(MOMENT_PATH), false);
-	} finally {
-		rmSync(MOMENT_PATH, { force: true });
-	}
-});
+test(
+	"encrypted moment is removed on SIGTERM",
+	{ skip: !POSIX && "POSIX signal semantics only" },
+	async () => {
+		const createdByChild = !existsSync(MOMENT_PATH);
+		const child = spawnFixtureChild(
+			new URL("./fixtures/moments-encrypted.mjs", import.meta.url),
+			"createEncryptedMoment",
+			"setInterval(() => {}, 1000);",
+		);
+		const { closed, stdout, stderr } = await collectUntilReady(child);
+		try {
+			assert.ok(stdout.includes(READY), stderr);
+			child.kill("SIGTERM");
+			const { signal } = await closed;
+			assert.equal(signal, "SIGTERM");
+			assert.equal(existsSync(MOMENT_PATH), false);
+		} finally {
+			if (createdByChild) {
+				rmSync(MOMENT_PATH, { force: true });
+			}
+		}
+	},
+);
 
 test("re-creating an existing pagination fixture fails with the residual path", async () => {
 	await createPaginationPages();
