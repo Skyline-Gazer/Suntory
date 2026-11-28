@@ -150,3 +150,24 @@ test("generateLlmsFullTxt aggregates post metadata and cleaned body into Markdow
 	assert.match(fullTxt, /Content of article 1\./);
 	assert.doesNotMatch(fullTxt, /Exclude this/);
 });
+
+test("cleanMarkdownForLLM protects code fences with attribute info strings (F-107)", () => {
+	const raw = [
+		'```js title="demo"',
+		"<llm-exclude>skip me</llm-exclude>",
+		'console.log("kept");',
+		"```",
+	].join("\n");
+	const cleaned = cleanMarkdownForLLM(raw);
+	assert.match(cleaned, /```js title="demo"/);
+	// 围栏内的 <llm-exclude> 是代码示例，不是页面标签，必须原样保留
+	assert.match(cleaned, /<llm-exclude>skip me<\/llm-exclude>/);
+	assert.match(cleaned, /console\.log\("kept"\);/);
+});
+
+test("cleanMarkdownForLLM restores code blocks without dollar-pattern expansion (F-120)", () => {
+	const raw = '```sh\nsed -e "s/a/$&/" -e "s/b/\\$1/"\n```';
+	const cleaned = cleanMarkdownForLLM(raw);
+	assert.match(cleaned, /s\/a\/\$&\/"/);
+	assert.doesNotMatch(cleaned, /s\/a\/sed/);
+});

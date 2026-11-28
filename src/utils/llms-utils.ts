@@ -3,7 +3,7 @@ import type { LlmsConfig, LlmsCustomLink } from "@/types/llmsConfig";
 import { getPostUrl } from "./url-utils.ts";
 
 const CODE_BLOCK_RE =
-	/(?:^|\n)(?<marker>\s*(?:`{3,}|~{3,}))([\s\w-]*)\n[\s\S]*?\n\k<marker>(?:\n|$)/g;
+	/(?:^|\n)(?<marker>\s*(?:`{3,}|~{3,}))[^\n]*\n[\s\S]*?\n\k<marker>(?:\n|$)/g;
 const LLM_ONLY_RE = /<llm-only>([\s\S]*?)<\/llm-only>/gi;
 const LLM_EXCLUDE_RE = /<llm-exclude>[\s\S]*?<\/llm-exclude>/gi;
 const HTML_COMMENT_RE = /<!--[\s\S]*?-->/g;
@@ -84,7 +84,7 @@ export function cleanMarkdownForLLM(rawMarkdown: string): string {
 
 	// 7. 还原受保护的代码块
 	for (const [key, code] of Object.entries(placeholders)) {
-		content = content.replace(key, code.trim());
+		content = content.replace(key, () => code.trim());
 	}
 
 	// 8. 规范化连续多余空行
