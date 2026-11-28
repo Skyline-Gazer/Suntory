@@ -179,6 +179,8 @@ function armNavigateDismiss(): void {
 			closeCodeTreeModal(true);
 		};
 		window.swup.hooks.once("visit:start", modalNavigateDismiss);
+		// 测试可观察的信号：导航 dismiss 钩子已挂上（弹窗打开时 swup 可能尚未初始化）
+		document.documentElement.dataset.codeTreeDismissArmed = "true";
 	};
 	// swup 在 idle 后才初始化，且仓库内没有任何组件派发 swup:enable，
 	// 弹窗先于 swup 打开时改为轮询等待（10s 上限，随弹窗关闭停止）

@@ -482,9 +482,11 @@ test.describe("Markdown interactive code trees", () => {
 		const dialog = page.locator("dialog.m3-code-tree-dialog");
 		await expect(dialog).toBeVisible();
 
-		await page.waitForFunction(() => Boolean(window.swup?.navigate));
+		// dismiss 钩子可能由轮询延迟挂载：等它真正挂上再导航，否则 visit:start 会漏接
+		await page.waitForFunction(() =>
+			document.documentElement.dataset.codeTreeDismissArmed === "true",
+		);
 		await page.evaluate(() => window.swup?.navigate("/"));
-
 		await expect(dialog).toHaveCount(0);
 		// 滚动锁必须随弹窗一起释放
 		await expect
