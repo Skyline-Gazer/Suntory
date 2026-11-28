@@ -323,7 +323,7 @@ Phase 2 inputs:
 | Upstream merges performed | 0 (not authorized) |
 | Tests added | 35 net new Node tests (546 at the audit baseline → 581 after the fixes), plus one CLI fixture pair |
 | Register ([#15](https://github.com/markd3ng/Suntory/issues/15)) | Updated with this round's milestone; digest stays `REVIEW` — no numeric threshold is authorized |
-| Project #3 | Batch items moved to `Done` as each issue closes |
+| Project #3 | Batch A `Done` and closed (all ten findings fixed); Batches B–F `In Progress`, each carrying its own deferral register; register #15 `In Progress` |
 
 Acceptance against [#1](https://github.com/markd3ng/Suntory/issues/1):
 
@@ -331,10 +331,10 @@ Acceptance against [#1](https://github.com/markd3ng/Suntory/issues/1):
 | --- | --- |
 | Coverage matrix complete, no silent omissions | Met by the audit snapshot `fbd97494`; this round adds no new subsystem. |
 | Evidence statuses tied to command/SHA/retained output | Met — per-fix commands and merge SHAs in §B/§C; verdict provenance in §E. |
-| Dynamic verification set executed | Met in the audit run; per-fix runs and full CI in this round; limits named in §H. |
+| Dynamic verification set executed | Met with the named residual: the audit ran install, Astro/TypeScript/Svelte checks, Biome, manifest checks, all Node tests, Playwright (513/517 before the job timeout), build and `npm pack`; the tarball-install and Source-Mode/Package-Mode consumer legs stopped at the external F-96 failure. Their authority in this round is the per-PR CI runs, not a local reproduction — see §H. |
 | Failures reported, not hidden | Met — pre-existing upstream Biome failure, missing upstream test file, and F-96 external blocker are reported rather than papered over. |
 | Verdict declared | `AUDIT_COMPLETE` for the audit snapshot (with residual `NOT_VERIFIED` listed there); this remediation report is `REVIEW` until the Owner accepts the deferral mass. |
 | No fixes authorized by the audit task itself | Met — remediation ran under the separate owner authorization. |
 | Phase 2 handoff section | §H supplies it. |
 
-The remediation of #9–#14 is disposed. What remains open is Owner acceptance of the 100 deferrals and upstream review of the eight ports, neither of which this round can grant itself.
+The remediation of #9–#14 is disposed. What remains open is Owner acceptance of the 100 deferrals, the Gate ruling on the consumer-leg provenance, and upstream review of the eight ports, none of which this round can grant itself.
