@@ -146,8 +146,8 @@ onMount(() => {
 		// preload: "metadata" —— 组件进入视口时预取歌单元数据（仅元信息，不预取音频）。
 		// 未配置/配置 "none" 时保持按需：等用户播放或展开播放列表才请求。
 		if (
-			hasMeting &&
-			!hasInitialTracks &&
+			hasMeting() &&
+			!hasInitialTracks() &&
 			options.meting?.preload === "metadata" &&
 			playerEl &&
 			typeof IntersectionObserver !== "undefined"
@@ -339,7 +339,7 @@ function setVolume(event: Event): void {
 					size="medium"
 					toggle
 					checked={playing}
-					disabled={!hasTracks && !hasMeting}
+					disabled={!hasTracks && !hasMeting()}
 					onclick={() => void runtime?.toggle()}
 				/>
 			</Tooltip>
@@ -360,7 +360,7 @@ function setVolume(event: Event): void {
 					class="music-player__playlist-toggle"
 					ariaExpanded={playlistOpen}
 					ariaControls={playlistId}
-					disabled={!hasTracks && !hasMeting}
+					disabled={!hasTracks && !hasMeting()}
 					onclick={togglePlaylist}
 				/>
 			</Tooltip>

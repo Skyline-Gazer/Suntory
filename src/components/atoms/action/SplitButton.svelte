@@ -61,7 +61,7 @@ let {
     >
         <span class="m3-split-button__trailing-icon">
             {#if trailing}
-                {@render trailing}
+                {@render trailing()}
             {:else}
                 <Icon icon="material-symbols:arrow-drop-down"></Icon>
             {/if}
