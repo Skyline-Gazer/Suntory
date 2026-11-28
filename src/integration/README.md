@@ -7,9 +7,10 @@ The theme runs in two modes and this directory is where they meet.
 | Source | the repo itself, via `astro.config.mjs` | `<repo>/src` |
 | Package | `node_modules/shirones/dist/index.js` | `<repo>/node_modules/shirones/dist/src` |
 
-`detectPluginMode()` (`resolve/paths.ts`) tells the two apart by looking for
-`/node_modules/` in its own module URL. It is the single switch that decides
-whether user overrides, Vite shims and route injection apply.
+`detectThemeRepo()` (`resolve/paths.ts`) tells the two apart by comparing the
+project root against the theme's own package root (symlinked installs report
+realpaths, so there is no separate node_modules probe). It is the single switch
+that decides whether user overrides, Vite shims and route injection apply.
 
 ## Layout
 
@@ -82,6 +83,6 @@ listens to `server.watcher` for that reason.
 
 Register it in the `vite.plugins` array inside `updateConfig()` in `index.ts`.
 Give it a `shirone:`-prefixed name so it is identifiable in Vite's debug output,
-and gate anything package-mode-only on `paths.isPluginMode` — the dev server runs
+and gate anything package-mode-only on `paths.isThemeRepo` — the dev server runs
 the same plugin list, so an ungated plugin that touches user paths will fail on
 the theme's own checkout.

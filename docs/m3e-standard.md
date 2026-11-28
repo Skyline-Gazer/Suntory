@@ -31,7 +31,7 @@ theme-utils.ts  写入 :root 的 --mc-* 自定义属性（localStorage 持久化
 variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…），带 oklch 回退
    │
    ▼
-原子组件（60 个：Button / Chip / IconButton / FAB / FABMenu / Slider / SegmentedButton / TextField / Switch / Checkbox / RadioButton / Dialog / Menu / Badge / Divider / Snackbar / Tabs / Select / DataTable / SearchView / Autocomplete / SheetSide / Carousel / PullToRefresh / DatePicker / TimePicker / Chips / Banner / Tooltip / …，完整清单见 §4）
+原子组件（完整清单单一真源：`src/components/atoms/manifest.json`，来源标注见 §4）
    │
    ▼
 分子/有机体（Navbar / SideBar / Search / PostCard…）
@@ -67,7 +67,7 @@ variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…
 | `--float-panel-bg` | 浮层面板背景（container） |
 | `--field-filled-bg` | 填充输入框容器（light: container-high / dark: surface-bright，避开暗色卡片的 container-high） |
 | `--btn-regular-bg/-hover/-active` | 常规按钮的层级渐升（container-low → container → high → highest） |
-| `--btn-plain-bg-hover/-active`、`--btn-card-bg-hover/-active` | 其他按钮层叠 |
+| `--btn-plain-bg-hover/-active` | 其他按钮层叠 |
 | `--deep-text` | 主色背景上的深色文字（= on-primary） |
 | `--link-underline/-hover/-active`、`--title-active` | 链接 / 标题强调色 |
 | `--line-divider`、`--line-color`、`--meta-divider` | 分隔线 |
@@ -315,7 +315,7 @@ variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…
 | `src/utils/menu-bus.ts` | 菜单互斥事件总线（Menu/FABMenu 单开联动，`exclusive` 参数） |
 | `src/styles/variables.styl` | 全部设计令牌（颜色/形状/动效/高度/字体） |
 | `src/styles/main.css` | Tailwind 层序、状态层、组件类 |
-| `src/components/atoms/*` | 63 个原子组件（清单单一真源见 `manifest.json`） |
+| `src/components/atoms/*` | 原子组件（清单单一真源见 `manifest.json`） |
 | `src/components/atoms/manifest.json` | 原子清单单一真源（tier / source / landed），由 `pnpm check:manifest` 校验 |
 | `src/components/organisms/DisplaySettings.svelte` | 色相/风格/规范控制面板 |
 | `src/components/molecules/PageHeader.svelte` | 页面级标题（图标 + 标题 + 副标题），见 `docs/common-components.md` |

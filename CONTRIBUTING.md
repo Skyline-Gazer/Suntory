@@ -86,12 +86,12 @@ Read [`src/config/README.md`](./src/config/README.md) before changing configurat
 
 Before committing or submitting a pull request, you must format your code and ensure all quality checks pass:
 
-### 1. Mandatory Code Formatting
+### 1. Mandatory Biome Check (Lint + Formatting)
 
 All source files must be formatted with Biome before committing:
 
 ```bash
-pnpm format
+pnpm lint
 ```
 
 To verify formatting in CI or pre-commit checks without writing files:
@@ -114,7 +114,7 @@ Choose the additional checks that match your change:
 
 | Check / Task | Command | Note |
 | --- | --- | --- |
-| **Code Formatting** | `pnpm format` | **Mandatory before committing** |
+| **Lint & Formatting** | `pnpm lint` | **Mandatory before committing** |
 | **Format Verification** | `pnpm exec biome ci ./src` | Read-only check for CI |
 | **Astro Diagnostics** | `npx astro check` | **Must report 0 errors** |
 | **TypeScript Checks** | `pnpm type-check` | For TypeScript or shared APIs |
@@ -129,7 +129,7 @@ UI changes should be checked at relevant desktop and mobile sizes in both light 
 ## Commits
 
 Before committing, make sure:
-1. All files are formatted using `pnpm format`;
+1. All files pass `pnpm lint` (Biome lint + formatting);
 2. `npx astro check` reports 0 errors;
 3. Relevant tests pass.
 
@@ -149,7 +149,7 @@ Keep each commit centered on one concern and review the staged diff before commi
 
 Before opening a pull request:
 
-1. Format all modified files with `pnpm format`.
+1. Run `pnpm lint` on all modified files.
 2. Rebase or update your branch against the current default branch.
 3. Review the complete diff and remove unrelated changes.
 4. Run `npx astro check` and confirm zero errors.

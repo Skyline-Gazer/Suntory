@@ -85,7 +85,8 @@ test.describe("标签索引页 /tags/", () => {
 			page.locator(".page-header__icon svg path").first(),
 		).toBeVisible();
 		const chips = page.locator(".tag-index__chip");
-		await expect(chips).toHaveCount(27);
+		// Upstream "Fuwari" demo tag removed from the extended-markdown post.
+		await expect(chips).toHaveCount(26);
 		const bloggingChip = chips.filter({ hasText: "Blogging" });
 		await expect(bloggingChip).toBeVisible();
 		await expect(bloggingChip.locator(".tag-index__count")).toHaveText("4");
