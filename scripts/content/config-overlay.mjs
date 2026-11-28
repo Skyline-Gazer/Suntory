@@ -469,10 +469,6 @@ export function syncUserConfig({
 	// 变成 CRLF；按原始字节比较会让每次同步都判定为「有改动」。
 	const changed = current.split("\r\n").join("\n") !== source;
 	const needsCheck = entries.length > 0 && validated !== digest;
-	if (changed) {
-		mkdirSync(dirname(targetPath), { recursive: true });
-		writeAtomically(targetPath, source);
-	}
 	let restoreNow = null;
 	let cleanupHandlers = null;
 	if (dryRun && changed) {
@@ -512,6 +508,10 @@ export function syncUserConfig({
 			process.removeListener("exit", exitHandler);
 			setImmediate(() => {});
 		};
+	}
+	if (changed) {
+		mkdirSync(dirname(targetPath), { recursive: true });
+		writeAtomically(targetPath, source);
 	}
 	try {
 		// 校验读的是磁盘上的文件，所以必须发生在落盘之后。
