@@ -1,0 +1,233 @@
+
+> build
+> astro build && pagefind --site dist
+
+01:07:05 [content] Syncing content
+01:07:05 [WARN] [glob-loader] The base directory "$SITES/matrix-8/linked/content/dynamic/" does not exist.
+01:07:05 [WARN] [glob-loader] The base directory "$SITES/matrix-8/linked/content/projects/" does not exist.
+01:07:05 [content] Synced content
+01:07:05 [types] Generated 1.17s
+01:07:05 [build] output: "static"
+01:07:05 [build] mode: "static"
+01:07:05 [build] directory: $SITES/matrix-8/linked/dist/
+01:07:05 [build] Collecting build info...
+01:07:05 [build] ✓ Completed in 1.40s.
+01:07:05 [build] Building static entrypoints...
+01:07:07 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+01:07:15 [astro-icon] Loaded icons from $POC/src/icons, fa7-brands, fa7-regular, fa7-solid, material-symbols, mdi, mingcute, simple-icons, svg-spinners
+01:07:15 [assets] Copying fonts (22 files)...
+01:07:19 [WARN] [vite] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "" in "../../../../.omp/wt/suntory-track-b-firefly/node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+    ╭─[ ../../../../.omp/wt/suntory-track-b-firefly/node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 ]
+    │
+ 48 │ ''
+    │ ─┬  
+    │  ╰── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+01:07:19 [WARN] [vite] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "" in "../../../../.omp/wt/suntory-track-b-firefly/node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+   ╭─[ ../../../../.omp/wt/suntory-track-b-firefly/node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 ]
+   │
+ 6 │ ''
+   │ ─┬  
+   │  ╰── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+01:07:19 [WARN] [vite] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "" in "../../../../.omp/wt/suntory-track-b-firefly/node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+    ╭─[ ../../../../.omp/wt/suntory-track-b-firefly/node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 ]
+    │
+ 11 │ ''
+    │ ─┬  
+    │  ╰── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+01:07:19 [WARN] [vite] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "" in "../../../../.omp/wt/suntory-track-b-firefly/node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+   ╭─[ ../../../../.omp/wt/suntory-track-b-firefly/node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 ]
+   │
+ 9 │ ''
+   │ ─┬  
+   │  ╰── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+01:07:19 [WARN] [vite] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "" in "../../../../.omp/wt/suntory-track-b-firefly/node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+    ╭─[ ../../../../.omp/wt/suntory-track-b-firefly/node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 ]
+    │
+ 12 │ ''
+    │ ─┬  
+    │  ╰── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+01:07:19 [vite] ✓ built in 13.68s
+01:07:19 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+01:07:21 [WARN] [vite] [plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+01:07:21 [vite] ✓ built in 1.38s
+01:07:21 [build] Rearranging server assets...
+
+ generating static routes 
+01:07:21 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+01:07:21   ├─ /404.html (+118ms) 
+01:07:21   ├─ /about/index.html (+38ms) 
+01:07:21   ├─ /api/allPostMeta.json (+6ms) 
+01:07:21   ├─ /api/dynamic.json01:07:22 [WARN] [content] The collection "dynamic" does not exist or is empty. Please check your content config file for errors.
+ (+93ms) 
+01:07:22   ├─ /archive/index.html (+37ms) 
+01:07:22   ├─ /atom/index.html (+38ms) 
+01:07:22   ├─ /atom.xml (+60ms) 
+01:07:22   ├─ /bangumi/index.html (+10ms) 
+01:07:22   ├─ /bilibili/index.html (+5ms) 
+01:07:22   ├─ /booknav/index.html (+52ms) 
+01:07:22   ├─ /categories/index.html (+28ms) 
+01:07:22   ├─ /dynamic/comments/index.html (+3ms) 
+01:07:22   ├─ /dynamic/index.html (+53ms) 
+01:07:22   ├─ /friends/index.html (+27ms) 
+01:07:22   ├─ /gallery/firefly-2026/index.html (+26ms) 
+01:07:22   ├─ /gallery/encrypted-test/index.html (+27ms) 
+01:07:22   ├─ /gallery/index.html (+29ms) 
+01:07:22   ├─ /guestbook/index.html (+40ms) 
+01:07:22   ├─ /llms.txt (+3ms) 
+01:07:22   ├─ /myanimelist/index.html (+4ms) 
+01:07:22   ├─ /og/field/aurora.png/
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "assets/images/avatar.avif"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "assets/images/avatar.avif", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Tried paths: ./src/assets/images/avatar.avif, ./public/assets/images/avatar.avif[0m
+
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "/favicon/firefly-32.png"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "/favicon/firefly-32.png", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Tried paths: ./src//favicon/firefly-32.png, ./public//favicon/firefly-32.png[0m
+takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+140ms) 
+01:07:22   ├─ /og/manual-id.png/
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "assets/images/avatar.avif"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "assets/images/avatar.avif", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Tried paths: ./src/assets/images/avatar.avif, ./public/assets/images/avatar.avif[0m
+
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "/favicon/firefly-32.png"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "/favicon/firefly-32.png", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Tried paths: ./src//favicon/firefly-32.png, ./public//favicon/firefly-32.png[0m
+takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+31ms) 
+01:07:22   ├─ /posts/manual-id/index.html (+37ms) 
+01:07:22   ├─ /posts/field/aurora/index.html (+27ms) 
+01:07:22   ├─ /projects/index.html01:07:22 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+ (+26ms) 
+01:07:22   ├─ /robots.txt (+2ms) 
+01:07:22   ├─ /rss/index.html (+26ms) 
+01:07:22   ├─ /rss.xml (+28ms) 
+01:07:22   ├─ /search/index.html (+26ms) 
+01:07:22   ├─ /series/index.html (+25ms) 
+01:07:22   ├─ /site-probe/index.html (+3ms) 
+01:07:22   ├─ /sponsor/index.html (+47ms) 
+01:07:22   ├─ /tags/index.html (+36ms) 
+01:07:22   ├─ /vndb/index.html (+11ms) 
+01:07:22   ├─ /index.html (+32ms) 
+01:07:22 ✓ Completed in 1.77s.
+
+ generating optimized images 
+01:07:23 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+01:07:23 [vite] ✓ built in 170ms
+01:07:23   ▶ /_astro/avatar.BcAu2wMi_yT6PR.webp (before: 28kB, after: 20kB) (+757ms) (1/35)
+01:07:23   ▶ /_astro/m2.DdvPaSds_IzGBP.webp (before: 27kB, after: 31kB) (+757ms) (2/35)
+01:07:23   ▶ /_astro/m3.D3bdkV68_1B5y44.webp (before: 118kB, after: 64kB) (+757ms) (3/35)
+01:07:23   ▶ /_astro/m1.DEh_M2ue_Z1S1lrt.webp (before: 135kB, after: 70kB) (+758ms) (4/35)
+01:07:23   ▶ /_astro/m4.DzLJp29g_1oUPkN.webp (before: 142kB, after: 68kB) (+757ms) (5/35)
+01:07:24   ▶ /_astro/avatar.BcAu2wMi_Z2kMBUQ.webp (before: 28kB, after: 68kB) (+536ms) (6/35)
+01:07:24   ▶ /_astro/m5.UNwLEw9O_Z1lqfdc.webp (before: 79kB, after: 54kB) (+1.29s) (7/35)
+01:07:24   ▶ /_astro/d1.v_J1gD3P_tz0F7.webp (before: 71kB, after: 70kB) (+1.29s) (8/35)
+01:07:24   ▶ /_astro/m6.Ca2EuEDu_P3oOm.webp (before: 73kB, after: 42kB) (+1.29s) (9/35)
+01:07:24   ▶ /_astro/m2.DdvPaSds_rxT1.webp (before: 27kB, after: 42kB) (+536ms) (10/35)
+01:07:24   ▶ /_astro/avatar.BcAu2wMi_DTisN.webp (before: 28kB, after: 3kB) (+647ms) (11/35)
+01:07:24   ▶ /_astro/m1.DEh_M2ue_Z1L1IBE.webp (before: 135kB, after: 104kB) (+1.18s) (12/35)
+01:07:24   ▶ /_astro/m3.D3bdkV68_1I5aSS.webp (before: 118kB, after: 94kB) (+1.18s) (13/35)
+01:07:24   ▶ /_astro/m4.DzLJp29g_Z1siWVv.webp (before: 142kB, after: 100kB) (+1.18s) (14/35)
+01:07:24   ▶ /_astro/m5.UNwLEw9O_16Ihom.webp (before: 79kB, after: 77kB) (+650ms) (15/35)
+01:07:25   ▶ /_astro/m6.Ca2EuEDu_rBfB3.webp (before: 73kB, after: 60kB) (+1.18s) (16/35)
+01:07:25   ▶ /_astro/d2.G7EObyHu_Z1DLAKS.webp (before: 56kB, after: 51kB) (+1.18s) (17/35)
+01:07:25   ▶ /_astro/d1.v_J1gD3P_ZDw30v.webp (before: 71kB, after: 124kB) (+1.19s) (18/35)
+01:07:25   ▶ /_astro/d3.CGCRs0-H_Z4ue21.webp (before: 99kB, after: 87kB) (+541ms) (19/35)
+01:07:25   ▶ /_astro/d4.Brgr35k-_QbpD3.webp (before: 73kB, after: 74kB) (+647ms) (20/35)
+01:07:25   ▶ /_astro/firefly-light.DZ-mS7Sc_Z4p5YL.webp (before: 3kB, after: 0kB) (+739ms) (21/35)
+01:07:25   ▶ /_astro/d5.z7QGp_dj_1EwU7g.webp (before: 50kB, after: 60kB) (+742ms) (22/35)
+01:07:25   ▶ /_astro/firefly-dark.b7MsfgPt_RPm6p.webp (before: 4kB, after: 0kB) (+206ms) (23/35)
+01:07:26   ▶ /_astro/prism.DPMC3fFj_Vl1wu.webp (before: 11kB, after: 1kB) (+640ms) (24/35)
+01:07:26   ▶ /_astro/d6.DetxM4Sl_wvX9N.webp (before: 64kB, after: 62kB) (+1.18s) (25/35)
+01:07:26   ▶ /_astro/firefly-light.DZ-mS7Sc_Z1n8zmu.webp (before: 3kB, after: 1kB) (+524ms) (26/35)
+01:07:26   ▶ /_astro/d2.G7EObyHu_2sTS0J.webp (before: 56kB, after: 87kB) (+726ms) (27/35)
+01:07:26   ▶ /_astro/firefly-dark.b7MsfgPt_1Ub8hw.webp (before: 4kB, after: 1kB) (+524ms) (28/35)
+01:07:26   ▶ /_astro/prism.DPMC3fFj_ozOs0.webp (before: 11kB, after: 2kB) (+108ms) (29/35)
+01:07:26   ▶ /_astro/d3.CGCRs0-H_Z11YS4k.webp (before: 99kB, after: 150kB) (+749ms) (30/35)
+01:07:26   ▶ /_astro/firefly-light.DZ-mS7Sc_Z3pH8y.webp (before: 3kB, after: 2kB) (+39ms) (31/35)
+01:07:26   ▶ /_astro/d4.Brgr35k-_ZgTD2z.webp (before: 73kB, after: 126kB) (+658ms) (32/35)
+01:07:26   ▶ /_astro/firefly-dark.b7MsfgPt_Zr6Cr1.webp (before: 4kB, after: 2kB) (+45ms) (33/35)
+01:07:26   ▶ /_astro/d5.z7QGp_dj_H2g4W.webp (before: 50kB, after: 93kB) (+670ms) (34/35)
+01:07:26   ▶ /_astro/d6.DetxM4Sl_ZpXFRv.webp (before: 64kB, after: 106kB) (+720ms) (35/35)
+01:07:26 ✓ Completed in 3.84s.
+
+01:07:26 [build] ✓ Completed in 21.01s.
+01:07:26 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+01:07:26 [build] 27 page(s) built in 22.43s
+01:07:26 [build] Complete!
+
+Running Pagefind v1.6.0 (Extended)
+Running from: "$SITES/matrix-8/linked"
+Source:       "dist"
+Output:       "dist/pagefind"
+
+[Walking source directory]
+Found 27 files matching **/*.{html}
+
+[Parsing files]
+Found a data-pagefind-body element on the site.
+↳ Ignoring pages without this tag.
+
+[Reading languages]
+Discovered 2 languages: zh-cn, en
+
+[Building search indexes]
+6 pages found without an <html> element. 
+Pages without an outer <html> element will not be processed by default. 
+If adding this element is not possible, use the root selector config to target a different root element. 
+Run Pagefind with --verbose for more information.
+Total: 
+  Indexed 2 languages
+  Indexed 5 pages
+  Indexed 92 words
+  Indexed 0 filters
+  Indexed 0 sorts
+
+Finished in 0.038 seconds
+elapsed=31.88 exit=0

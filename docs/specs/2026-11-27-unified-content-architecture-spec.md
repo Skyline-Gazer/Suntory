@@ -1,18 +1,50 @@
-# SPEC — Suntory Unified Content Architecture
+# SPEC — Suntory Unified Theme & Content Architecture
 
-> 本文件是 2026-11 收到的 SPEC 附件的仓库内副本，作为
-> `docs/plans/2026-11-27-unified-content-contract-plan.md` 的输入契约随计划一起维护。
-> 原始出处：Suntory Project #3（https://github.com/users/markd3ng/projects/3），
-> Phase P1 — Content Architecture Research & Specification。
 
 - **Status:** REVIEW（未记录 Owner 批准）
 - **Created:** 2026-11-27
-- **Updated:** 2026-11-28（仅文档迁移）
-- **Baseline:** `2a91f32510384f7c26dfa5984ab47721a836ecf2`（产品源码等价基线；原始文档提交 `ea3372de72f51e5680771345892cfc844dc1e434` 仅添加 SPEC / PLAN，不代表全部研究已验证）
+- **Updated:** 2026-11-29（Track B 提案）
+- **Baseline:** Firefly `5de25c40cf3778451107dd2508e869536dac27ad`、Shirone `2a91f32510384f7c26dfa5984ab47721a836ecf2`
 - **Project:** [Suntory Development #3](https://github.com/users/markd3ng/projects/3)
 - **Related:** [Implementation PLAN](../plans/2026-11-27-unified-content-contract-plan.md)
 
 研发交付物存放于 `audit-and-analysis`；正式、已落地的产品契约留在产品分支。遵循产品分支 `rules/project-rules.md` §13。
+
+## Track B · 当前审阅提案
+
+历史输入：[Shirone-only SPEC 固定版本](https://github.com/markd3ng/Suntory/blob/3e286198d85480909b79e028b3d2767634263ccb/docs/specs/2026-11-27-unified-content-architecture-spec.md)。下方历史正文保留既有审阅记录，本节取代其中的技术提案。审批闸门仍见 §10。
+
+### 目标与所有权
+
+- 以 Firefly 保留的产品面、组件与 Swup 生命周期为候选基座。站点拥有 Astro 项目、内容、配置、数据和自有媒体；主题依赖拥有默认配置、主题资产、路由实现与渲染组件。
+- `astro.config.mjs` 显式启用主题。使用 Astro `injectRoute` 和用户入口注册一个 `glob()` schema factory。Linked 和 npm tarball 读取同一站点目录，无构建前内容同步。两种模式必须保留同一接口和输出语义。
+- 站点透过显式 config 数据覆盖主题默认值，只开放经验证的具名组件槽。Layout 覆盖必须保留 `<head>` 与 Swup 壳层契约。公开文件仅在站点 cache 暂存，同路径站点文件优先。站点作者文件及已安装包不可在构建或 dev 中改变。
+
+### 内容和迁移契约
+
+- 候选集合为 `posts`、`spec`、`dynamic`、`projects`。共用 Firefly schema；正文按集合支持 Markdown/MDX，正文图与 MDX import 由 Astro 处理。封面、社交图片和站点数据需独立验证。保留必需 `spec` 页面的诊断和缺省行为。
+- `posts.id` 是路由键。显式 `slug` 优先，其余 ID 由 Astro 文件路径产生；路径改名可能改变 URL。迁移干跑必须列出 ID、旧 URL、新 URL、冲突与批准的重定向。正式发布必须对重复 ID 中止并报告两处来源。已发布地址必须保留或有明确 301 映射。
+- 保持 `published`／`updated`、草稿、置顶、标签、分类、语言和系列排序的可观察语义。迁移必须显式映射历史字段（含 moments/dynamic、系列数据、日期与旧 permalink），对无法映射的值报错。草稿正文及元数据在生产 HTML、RSS、Atom、Pagefind 均不可暴露。
+
+### 验收与批准
+
+- 同一夹具验证 source、linked、真实 tarball 的 dev 和生产命令；比较路由、首屏/切页、资源、Pagefind、RSS/Atom、SEO、用户覆盖和草稿。保留构建时长、包体、实际依赖树、失败记录和截图。
+- npm 升级与回退在同一站点只更换包版本；验证输出版本及用户文件、当前包在每一步前后的逐项哈希。测试受支持的 Node/OS、部署目标、子路径及生产依赖安装；差异须可重复、可诊断。
+- [Track B 研究与限制](../analysis/2026-11-28-firefly-theme-integration-research.md) 为提案证据。Owner 批准候选基座、保留功能、首发平台、迁移和公开覆盖面后，方可记录 Gate 3；正式实现另需 Gate 4。增量构建作为未来兼容输入，不进入本次工程范围。
+
+### 实证状态（2026-11-29，PoC）
+
+以下为同一夹具在 `link:` 与真实 tarball 两种消费、dev 与生产预览两条链路上的实测结论，证据见 [证据索引](../evidence/2026-11-28-firefly-theme/README.md)，决策见 [ADR](../analysis/2026-11-29-firefly-theme-architecture-decision.md)。状态仍为 **REVIEW**，未实施。
+
+- **VERIFIED_RUNTIME** 上述“目标与所有权”“内容和迁移契约”中除下列三项外均已按提案行为运行：同一站点目录、零构建前同步、`injectRoute` 路由、单 schema 工厂、显式覆盖槽、`public` 站点优先、草稿生产不可见、系列与 `lang` 语义、OG 原生渲染、Pagefind 双语索引、Swup 壳层保持。
+- **契约缺口（必须由集成层补齐）** 重复 `slug` 当前静默覆盖、无告警；主题/站点必须在构建前做 `id` 唯一性 fail-fast，不能依赖 Astro 的 `prerenderConflictBehavior`。
+- **契约缺口（必须由集成层补齐）** 内容根相对的 frontmatter 图（封面、项目图）在消费方不可解析：`src/utils/schema-image.ts` 的 `import.meta.glob("../**/*")` 以主题包内 `src/` 为根，而站点内容在其外部，`loadLocalImage()` 只打印 `[schema-image] 图片资源未找到` 并返回 `null`，封面与结构化数据图被静默省略。正文相对图走 Astro 资源管线，不受影响。集成层必须把这种情况变成构建期显式错误，或在文档中明确只支持站点 `public/` 绝对路径与远程 URL。`og:image` 始终使用生成的 `/og/<id>.png`。
+- **兼容限制** 链接模式要求站点目录与主题目录共享非根祖先；跨根场景只能使用 tarball 模式。集成应给出显式诊断而不是上游的 `No cached compile metadata found`。
+- **NOT_VERIFIED** Firefly 完整发布流水线（FF-6）与本项目部署链路的一致性、子路径部署（FF-16）、标签空白（FF-13）。
+
+---
+
+以下 §1–§11 为 Shirone-only 历史正文。§10 的审批闸门继续有效。
 
 ## 1. Background
 

@@ -1,20 +1,62 @@
-# Unified Content Contract Implementation Plan
+# Unified Theme & Content Implementation Plan Proposal
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 消除双模式 Frontmatter Schema 重复定义，建立覆盖 SPEC §7 全部条目类的共用内容契约 Fixture，并以可复现的测试/构建证据证明 Source Local / Source External / npm Package 三模式读取同一份内容契约。
+**Goal:** 按获批的 Unified Theme & Content SPEC 将同一站点内容交给链接和 npm 安装的 Firefly 主题，并验证可迁移、可升级、可回退。
 
-**Architecture:** 保留已实装的「内容仓 → `content:sync` 物化 → `src/content/`」架构（SPEC Option C：现有体系整合）。新建 `src/integration/content-schemas.ts` 作为唯一 schema 源；`collections.ts` 仅做 re-export 与 loader 组合（`shirones/collections` 包模式 API 不变）；仓库自身 `content.config.ts` 改为引用共享 schema。验证靠两组 Node 契约测试（同步字节等价 + schema 语义）加一次三模式构建对照。
+**Architecture:** 暂定 Firefly + Astro 原生 Integration，沿用 Firefly 原路由和运行时。站点直接注册主题的共享 collections，显式传入配置及具名覆盖。保留独立的上游跟踪和同仓 tarball 验证。
 
-**Tech Stack:** Astro 7 content layer、`astro/zod`、`yaml`、Node `--test`、`gh` CLI（Projects V2 GraphQL）、pnpm。
+**Tech Stack:** Astro 7、Svelte 5、Vite、Zod、npm pack、Pagefind、Playwright、Node。
 
 **Spec:** [Unified Content Architecture SPEC](../specs/2026-11-27-unified-content-architecture-spec.md)（同一文档分支；实施时固定批准版本 SHA）
 
 - **Status:** REVIEW（未记录 Owner 批准）
 - **Created:** 2026-11-27
-- **Updated:** 2026-11-28（仅文档迁移与输出路径对齐）
-- **Baseline:** `2a91f32510384f7c26dfa5984ab47721a836ecf2`（产品源码等价基线；原始文档提交 `ea3372de72f51e5680771345892cfc844dc1e434` 仅添加 SPEC / PLAN；实施须重新核验产品 HEAD）
+- **Updated:** 2026-11-29（Track B 提案）
+- **Baseline:** Firefly `5de25c40cf3778451107dd2508e869536dac27ad`、Shirone `2a91f32510384f7c26dfa5984ab47721a836ecf2`。执行前固定获批文档与实际产品 SHA。
 - **Project:** [Suntory Development #3](https://github.com/users/markd3ng/projects/3)
+
+## Track B · 当前实施提案
+
+下方旧计划仅供查阅，固定版本见 [Shirone-only PLAN](https://github.com/markd3ng/Suntory/blob/3e286198d85480909b79e028b3d2767634263ccb/docs/plans/2026-11-27-unified-content-contract-plan.md)。路由、schema 和构建验收以新 SPEC 为准。项目板由 Track C 对齐。每个任务从获批产品基线分支执行，采用先失败的定向回归测试、最小实现、同一测试通过后独立提交。Gate 3/4 前仅有本提案。
+
+### T1 · 冻结保留面与资源（依赖 Owner 授权）
+
+- [ ] 固定保留路由、壳层、互动与静态媒体清单。使用 `src/pages/`、`src/layouts/`、`public/` 生成路由／资产基线，比对 Track A FF-6/FF-8/FF-13/FF-16。落实可发布的默认媒体和来源。
+- [ ] 对批准的裁剪点写直达与 Swup 测试，验证保留页面及数据加载。按批准清单调整 `src/config/`、路由和其直接依赖，测量包体和运行时差异。
+
+### T2 · 共享内容契约与迁移（依赖 T1 的保留集合）
+
+**Review:** per-task — 数据迁移与持久 URL
+
+- [ ] 在 `poc/site` 的正式测试接替夹具覆盖 explicit slug、重名、迁移后旧 URL、草稿输出、日期和中文路径。重名用例必须返回冲突双方，不能静默覆盖。输出 `/posts/manual-id/`，物理路径 URL 不输出。
+- [ ] `src/firefly-collections.ts` 提供 `defineFireflyCollections(contentRoot?: string)`。独立站负责注册。实现清单式迁移干跑，输出旧 URL → 新 URL、重定向、冲突及漏映射字段。输入文件保持逐文件相同。将迁移应用与回退单独提交审阅。
+
+### T3 · 稳定主题入口与所有权（依赖 T1/T2）
+
+**Review:** per-task — 文件写入边界与并发
+
+- [ ] 用安装包测试读取站点配置、布局透传 head、Footer 同名覆盖、public 碰撞、Markdown/MDX 图与 frontmatter 图。失败输入覆盖两个同目录构建、意外路径和站点重名路由。全量哈希验证站点与依赖字节、模式和文件名。
+- [ ] 在 `theme.mjs`、`firefly.config.mjs` 和 `package.json#exports` 实装 `await firefly({ site, overrides })` 及显式入口，避免以 cwd 读取包资产。以受支持的 Vite/Integration 边界解决外部链接解析与依赖归属。限定 public 暂存于站点 cache，记录误配置诊断。
+
+### T4 · 发行验证与回退（依赖 T3）
+
+- [ ] 在同仓 CI 增加 tarball 消费测试。固定 lockfile 与 Node/Astro 版本，测试普通安装、链接、独立安装 dev/build、平台矩阵、同站点两版本切换和依赖清单。逐次检查 Astro 诊断、产物、头部/语言、搜索、草稿和哈希。覆盖选定发布流水线全部生成器。
+- [ ] 审阅证据和包内资产许可。记录兼容范围、已批准覆盖 API、迁移方案、包体和升级回退手册；发行与部署按另行授权执行。
+
+### 研究收敛（2026-11-29）
+
+状态仍为 **REVIEW**；下列勾选只表示 PoC 已用运行期证据回答对应问题，不代表产品分支已实施。证据：[证据索引](../evidence/2026-11-28-firefly-theme/README.md)；决策：[ADR](../analysis/2026-11-29-firefly-theme-architecture-decision.md)。
+
+- [x] T2 中的重名问题已定量：重复 `slug` 在 Firefly/Astro 默认下静默覆盖且无告警，因此“返回冲突双方”必须是集成层新增校验，不能靠既有 loader。explicit slug、物理路径 URL 不输出、草稿生产不可见、系列排序已在夹具上验证。
+- [x] T3 中的读取站点配置、Layout 透传 head、Footer 同名覆盖、`public` 碰撞、Markdown/MDX 图与站点/依赖字节不变性已在 tarball 模式验证。frontmatter 封面与项目图需写死“站点 `public/` + 远程 URL”的契约：解析器 glob 根固定在主题包 `src/`，内容根相对图在消费方必然失败且只打印 `[schema-image]` 诊断。
+- [ ] T3 剩余：两个同目录同时构建、意外路径输入、站点与主题重名路由的诊断测试。
+- [x] T4 中的 tarball 消费、linked 独立安装、dev/build、同站点两版本切换与依赖清单已跑通；平台矩阵、Node/Astro 版本矩阵与真实发布流水线仍未覆盖。
+- [ ] T1 保留面裁剪清单、T4 平台矩阵与包内资产许可审阅，均需 Owner 授权后再执行。
+
+---
+
+以下为历史 Shirone-only 执行提案，步骤和旧工具链不作为本轮实施授权。
 
 ## Global Constraints
 

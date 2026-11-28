@@ -1,0 +1,183 @@
+
+> build
+> astro build && pagefind --site dist
+
+01:09:47 [content] Syncing content
+01:09:47 [WARN] [glob-loader] The base directory "$SITES/matrix-8/packed/content/dynamic/" does not exist.
+01:09:47 [WARN] [glob-loader] The base directory "$SITES/matrix-8/packed/content/projects/" does not exist.
+01:09:47 [content] Synced content
+01:09:47 [types] Generated 1.05s
+01:09:47 [build] output: "static"
+01:09:47 [build] mode: "static"
+01:09:47 [build] directory: $SITES/matrix-8/packed/dist/
+01:09:47 [build] Collecting build info...
+01:09:47 [build] ✓ Completed in 1.29s.
+01:09:47 [build] Building static entrypoints...
+01:09:48 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+01:09:55 [astro-icon] Loaded icons from $SITES/matrix-8/packed/node_modules/firefly/src/icons, fa7-brands, fa7-regular, fa7-solid, material-symbols, mdi, mingcute, simple-icons, svg-spinners
+01:09:56 [assets] Copying fonts (22 files)...
+01:09:59 [vite] ✓ built in 11.98s
+01:09:59 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+01:10:01 [WARN] [vite] [plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+01:10:01 [vite] ✓ built in 2.02s
+01:10:01 [build] Rearranging server assets...
+
+ generating static routes 
+01:10:01 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+01:10:01   ├─ /404.html (+107ms) 
+01:10:02   ├─ /about/index.html (+34ms) 
+01:10:02   ├─ /api/allPostMeta.json (+4ms) 
+01:10:02   ├─ /api/dynamic.json01:10:02 [WARN] [content] The collection "dynamic" does not exist or is empty. Please check your content config file for errors.
+ (+219ms) 
+01:10:02   ├─ /archive/index.html (+44ms) 
+01:10:02   ├─ /atom/index.html (+29ms) 
+01:10:02   ├─ /atom.xml (+64ms) 
+01:10:02   ├─ /bangumi/index.html (+8ms) 
+01:10:02   ├─ /bilibili/index.html (+4ms) 
+01:10:02   ├─ /booknav/index.html (+30ms) 
+01:10:02   ├─ /categories/index.html (+27ms) 
+01:10:02   ├─ /dynamic/comments/index.html (+3ms) 
+01:10:02   ├─ /dynamic/index.html (+42ms) 
+01:10:02   ├─ /friends/index.html (+45ms) 
+01:10:02   ├─ /gallery/firefly-2026/index.html (+25ms) 
+01:10:02   ├─ /gallery/encrypted-test/index.html (+22ms) 
+01:10:02   ├─ /gallery/index.html (+28ms) 
+01:10:02   ├─ /guestbook/index.html (+24ms) 
+01:10:02   ├─ /llms.txt (+3ms) 
+01:10:02   ├─ /myanimelist/index.html (+4ms) 
+01:10:02   ├─ /og/field/aurora.png/
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "assets/images/avatar.avif"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "assets/images/avatar.avif", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Tried paths: ./src/assets/images/avatar.avif, ./public/assets/images/avatar.avif[0m
+
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "/favicon/firefly-32.png"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "/favicon/firefly-32.png", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Tried paths: ./src//favicon/firefly-32.png, ./public//favicon/firefly-32.png[0m
+takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+121ms) 
+01:10:02   ├─ /og/manual-id.png/
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "assets/images/avatar.avif"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "assets/images/avatar.avif", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Tried paths: ./src/assets/images/avatar.avif, ./public/assets/images/avatar.avif[0m
+
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "/favicon/firefly-32.png"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "/favicon/firefly-32.png", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Tried paths: ./src//favicon/firefly-32.png, ./public//favicon/firefly-32.png[0m
+takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+28ms) 
+01:10:02   ├─ /posts/manual-id/index.html (+36ms) 
+01:10:02   ├─ /posts/field/aurora/index.html (+27ms) 
+01:10:02   ├─ /projects/index.html01:10:02 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+ (+37ms) 
+01:10:02   ├─ /robots.txt (+2ms) 
+01:10:03   ├─ /rss/index.html (+23ms) 
+01:10:03   ├─ /rss.xml (+51ms) 
+01:10:03   ├─ /search/index.html (+23ms) 
+01:10:03   ├─ /series/index.html (+24ms) 
+01:10:03   ├─ /site-probe/index.html (+3ms) 
+01:10:03   ├─ /sponsor/index.html (+26ms) 
+01:10:03   ├─ /tags/index.html (+23ms) 
+01:10:03   ├─ /vndb/index.html (+6ms) 
+01:10:03   ├─ /index.html (+30ms) 
+01:10:03 ✓ Completed in 1.80s.
+
+ generating optimized images 
+01:10:03 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+01:10:03 [vite] ✓ built in 115ms
+01:10:03   ▶ /_astro/avatar.BcAu2wMi_yT6PR.webp (before: 28kB, after: 20kB) (+713ms) (1/35)
+01:10:03   ▶ /_astro/m2.DdvPaSds_IzGBP.webp (before: 27kB, after: 31kB) (+712ms) (2/35)
+01:10:03   ▶ /_astro/m1.DEh_M2ue_Z1S1lrt.webp (before: 135kB, after: 70kB) (+713ms) (3/35)
+01:10:03   ▶ /_astro/m3.D3bdkV68_1B5y44.webp (before: 118kB, after: 64kB) (+713ms) (4/35)
+01:10:03   ▶ /_astro/m5.UNwLEw9O_Z1lqfdc.webp (before: 79kB, after: 54kB) (+713ms) (5/35)
+01:10:04   ▶ /_astro/m4.DzLJp29g_1oUPkN.webp (before: 142kB, after: 68kB) (+1.20s) (6/35)
+01:10:04   ▶ /_astro/m6.Ca2EuEDu_P3oOm.webp (before: 73kB, after: 42kB) (+1.20s) (7/35)
+01:10:04   ▶ /_astro/avatar.BcAu2wMi_Z2kMBUQ.webp (before: 28kB, after: 68kB) (+486ms) (8/35)
+01:10:04   ▶ /_astro/m2.DdvPaSds_rxT1.webp (before: 27kB, after: 42kB) (+486ms) (9/35)
+01:10:04   ▶ /_astro/d1.v_J1gD3P_tz0F7.webp (before: 71kB, after: 70kB) (+1.20s) (10/35)
+01:10:04   ▶ /_astro/m3.D3bdkV68_1I5aSS.webp (before: 118kB, after: 94kB) (+1.06s) (11/35)
+01:10:04   ▶ /_astro/m1.DEh_M2ue_Z1L1IBE.webp (before: 135kB, after: 104kB) (+1.06s) (12/35)
+01:10:04   ▶ /_astro/avatar.BcAu2wMi_DTisN.webp (before: 28kB, after: 3kB) (+577ms) (13/35)
+01:10:04   ▶ /_astro/m4.DzLJp29g_Z1siWVv.webp (before: 142kB, after: 100kB) (+578ms) (14/35)
+01:10:04   ▶ /_astro/m5.UNwLEw9O_16Ihom.webp (before: 79kB, after: 77kB) (+1.07s) (15/35)
+01:10:05   ▶ /_astro/m6.Ca2EuEDu_rBfB3.webp (before: 73kB, after: 60kB) (+1.15s) (16/35)
+01:10:05   ▶ /_astro/d2.G7EObyHu_Z1DLAKS.webp (before: 56kB, after: 51kB) (+1.15s) (17/35)
+01:10:05   ▶ /_astro/d1.v_J1gD3P_ZDw30v.webp (before: 71kB, after: 124kB) (+1.15s) (18/35)
+01:10:05   ▶ /_astro/d4.Brgr35k-_QbpD3.webp (before: 73kB, after: 74kB) (+579ms) (19/35)
+01:10:05   ▶ /_astro/firefly-light.DZ-mS7Sc_Z4p5YL.webp (before: 3kB, after: 0kB) (+820ms) (20/35)
+01:10:05   ▶ /_astro/d3.CGCRs0-H_Z4ue21.webp (before: 99kB, after: 87kB) (+869ms) (21/35)
+01:10:05   ▶ /_astro/d5.z7QGp_dj_1EwU7g.webp (before: 50kB, after: 60kB) (+870ms) (22/35)
+01:10:05   ▶ /_astro/firefly-dark.b7MsfgPt_RPm6p.webp (before: 4kB, after: 0kB) (+430ms) (23/35)
+01:10:06   ▶ /_astro/prism.DPMC3fFj_Vl1wu.webp (before: 11kB, after: 1kB) (+739ms) (24/35)
+01:10:06   ▶ /_astro/firefly-light.DZ-mS7Sc_Z1n8zmu.webp (before: 3kB, after: 1kB) (+494ms) (25/35)
+01:10:06   ▶ /_astro/d6.DetxM4Sl_wvX9N.webp (before: 64kB, after: 62kB) (+1.37s) (26/35)
+01:10:06   ▶ /_astro/d2.G7EObyHu_2sTS0J.webp (before: 56kB, after: 87kB) (+793ms) (27/35)
+01:10:06   ▶ /_astro/firefly-dark.b7MsfgPt_1Ub8hw.webp (before: 4kB, after: 1kB) (+407ms) (28/35)
+01:10:06   ▶ /_astro/prism.DPMC3fFj_ozOs0.webp (before: 11kB, after: 2kB) (+99ms) (29/35)
+01:10:06   ▶ /_astro/firefly-light.DZ-mS7Sc_Z3pH8y.webp (before: 3kB, after: 2kB) (+100ms) (30/35)
+01:10:06   ▶ /_astro/d4.Brgr35k-_ZgTD2z.webp (before: 73kB, after: 126kB) (+856ms) (31/35)
+01:10:06   ▶ /_astro/firefly-dark.b7MsfgPt_Zr6Cr1.webp (before: 4kB, after: 2kB) (+20ms) (32/35)
+01:10:06   ▶ /_astro/d5.z7QGp_dj_H2g4W.webp (before: 50kB, after: 93kB) (+806ms) (33/35)
+01:10:06   ▶ /_astro/d3.CGCRs0-H_Z11YS4k.webp (before: 99kB, after: 150kB) (+906ms) (34/35)
+01:10:07   ▶ /_astro/d6.DetxM4Sl_ZpXFRv.webp (before: 64kB, after: 106kB) (+650ms) (35/35)
+01:10:07 ✓ Completed in 3.80s.
+
+01:10:07 [build] ✓ Completed in 19.95s.
+01:10:07 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+01:10:07 [build] 27 page(s) built in 21.26s
+01:10:07 [build] Complete!
+
+Running Pagefind v1.6.0 (Extended)
+Running from: "$SITES/matrix-8/packed"
+Source:       "dist"
+Output:       "dist/pagefind"
+
+[Walking source directory]
+Found 27 files matching **/*.{html}
+
+[Parsing files]
+Found a data-pagefind-body element on the site.
+↳ Ignoring pages without this tag.
+
+[Reading languages]
+Discovered 2 languages: en, zh-cn
+
+[Building search indexes]
+6 pages found without an <html> element. 
+Pages without an outer <html> element will not be processed by default. 
+If adding this element is not possible, use the root selector config to target a different root element. 
+Run Pagefind with --verbose for more information.
+Total: 
+  Indexed 2 languages
+  Indexed 5 pages
+  Indexed 92 words
+  Indexed 0 filters
+  Indexed 0 sorts
+
+Finished in 0.045 seconds
+elapsed=31.32 exit=0

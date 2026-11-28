@@ -1,0 +1,1 @@
+node_modules/.bin/astro dev --host 127.0.0.1 --ignore-lock --port 40043 
