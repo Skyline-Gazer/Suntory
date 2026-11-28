@@ -276,7 +276,7 @@ jobs:
       # step; without this upload they never leave the runner (finding F-40).
       - name: Upload Playwright failure traces
         if: failure()
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/upload-artifact@26f96dfa697d77e81fd5907df203aa23a56210a8 # v4.3.0
         with:
           name: playwright-traces-comments-${{ matrix.mode }}
           path: test-results/
@@ -327,7 +327,7 @@ jobs:
       # step; without this upload they never leave the runner (finding F-40).
       - name: Upload Playwright failure traces
         if: failure()
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/upload-artifact@26f96dfa697d77e81fd5907df203aa23a56210a8 # v4.3.0
         with:
           name: playwright-traces-music-disabled
           path: test-results/
@@ -404,7 +404,7 @@ jobs:
       # characters artifact names cannot.
       - name: Upload Playwright failure traces
         if: failure()
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/upload-artifact@26f96dfa697d77e81fd5907df203aa23a56210a8 # v4.3.0
         with:
           name: playwright-traces-styles-${{ strategy.job-index }}
           path: test-results/
