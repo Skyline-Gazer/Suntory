@@ -1,0 +1,524 @@
+$ pnpm test:version && pnpm test:config && pnpm test:templates && pnpm test:collections && pnpm test:upstream-patches && pnpm templates && pnpm test:icons && pnpm build && pnpm validate && SHIRONES_OVERTEST_SKIP_BUILD=1 pnpm override-test
+$ node --test scripts/semver.test.mjs
+✔ accepts valid release, prerelease and build metadata (1.655791ms)
+✔ rejects malformed versions and numeric prerelease leading zeroes (0.341646ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.288371
+$ node --test scripts/config.test.mjs
+✔ widens only exact SemVer pins (4.52198ms)
+✔ preserves comparator sets, unions, tags, and workspace ranges verbatim (0.413896ms)
+✔ does not turn an upper bound into a lower bound (0.33656ms)
+✔ uses the documented fallbacks only when upstream omits a peer (0.268265ms)
+✔ the configured package manifest includes the CLI's JSONC runtime parser (0.266748ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.390819
+$ node --test scripts/template-rewrites.test.mjs
+✔ rewrites config imports and the anime snapshot path (2.734129ms)
+✔ rewrites data imports without changing legal sibling paths (0.317547ms)
+✔ rewrites the two supported Markdown project paths (0.215209ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.507933
+$ node --test scripts/collections-dts.test.mjs
+✔ collections declarations contain a safe glob example (1.382549ms)
+✔ collections declarations expose all four schemas (0.519718ms)
+✔ collections declaration generic brackets are balanced (5.250602ms)
+✔ already exported schemas are not re-exported redundantly (0.390286ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.648969
+$ node --test scripts/upstream-patches.test.mjs
+✔ moves Material Color Utilities from resolve.noExternal to vite.ssr.noExternal (3.66642ms)
+✔ preserves an already-correct vite.ssr.noExternal setting (3.86041ms)
+✔ removes a redundant misplaced key without duplicating a correct SSR setting (0.470728ms)
+✔ extends an existing vite.ssr.noExternal array without dropping entries (0.624392ms)
+✔ adds vite.ssr when upstream has not configured SSR externalization (0.281532ms)
+✔ fails closed when the upstream Vite config shape is unfamiliar (0.644971ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.14373
+$ node scripts/prepare-templates.mjs
+[sync] /home/ian/workspace/Suntory@main
+Cloning into '/tmp/shirones-pipeline/.upstream'...
+warning: --depth is ignored in local clones; use file:// instead.
+done.
+[sync] upstream sha 923da07e4b897c3b0040c3647809bf9b6f302f09
+[templates] building template tree
+[templates] config: 34 files
+[templates] config/data: 9 files
+[templates] content: copied (2 articles rewritten)
+[templates] moment thumbnails: 45 generated, 15 images
+[templates] public: copied
+[templates] content.config.ts: 4 collections (posts, moments, spec, series)
+[templates] done
+$ node --test scripts/icon-contract.test.mjs scripts/icon-probe.test.mjs
+✔ a source that registers the plugin and redirects the specifier is fine (3.646ms)
+✔ the real theme source satisfies the contract (11.000941ms)
+✔ a plugin call outside vite.plugins[] is reported (0.662987ms)
+✔ only the direct updateConfig().vite.plugins[] path satisfies registration (1.977183ms)
+✔ comments, strings, regexes, and templates cannot fake plugin registration (1.400973ms)
+✔ commented alias text does not satisfy the alias contract (4.50577ms)
+✔ string literals cannot fake the alias contract (0.552173ms)
+✔ a quoted icon specifier and replacement satisfy the alias contract (0.443291ms)
+✔ an unterminated vite.plugins[] array gets a distinct diagnostic (0.430504ms)
+✔ an empty vite.plugins[] is reported (3.778288ms)
+✔ no vite.plugins[] at all is reported (0.295871ms)
+✔ an alias with no replacement is reported (0.338408ms)
+✔ an alias redirected to the upstream component is reported (0.326339ms)
+✔ names are collected whole, from nested files, for one prefix only (8.675576ms)
+✔ the unused icon is one nothing references, the control one something does (0.783137ms)
+✔ no probe is chosen when there is no control or no unused icon (0.272804ms)
+✔ the page marks each icon and imports the aliased component (0.539069ms)
+✔ a drawn icon is told apart from an empty node (0.59856ms)
+✔ the expected rendering reports nothing (0.284583ms)
+✔ a blank project icon is reported as the parity failure it is (0.328957ms)
+✔ a blank control and a missing page are reported (0.329539ms)
+✔ only a theme whose Icon.svelte imports the virtual module is probed (1.186778ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.688134
+$ node scripts/build-package.mjs
+[build] Vite SSR noExternal: @material/material-color-utilities
+[build] packaging shirones@0.0.0
+
+  dist/index.js  110.6kb
+
+⚡ Done in 36ms
+[build] index.js
+
+  dist/collections.js  3.8kb
+
+⚡ Done in 6ms
+[build] collections.js
+[build] bin/cli.mjs
+[build] icon collections: virtual module, nothing to generate
+[build] src/ (13 directories)
+[build] anime providers (3 files)
+[build] type declarations
+[build] dependency scan clean (59 deps)
+[build] package.json
+[build] local-import check clean
+[build] README.md
+[build] manifest.json
+  routes      28
+  components  151
+  layouts     2
+  config      34
+  data        9
+[build] done — dist is 68M
+$ node scripts/validate.mjs
+[validate] ✓ astro.config.mjs is delegation-only (integrations)
+[validate] ✓ integration sets (site, base, trailingSlash, image, fonts, integrations, markdown, vite)
+[validate] ✓ bundled integrations (swup, expressiveCode, svelte, sitemap, mdx, umami (conditional spread))
+[validate] ✓ icon pipeline (regeneration plugin + @iconify/svelte alias)
+[validate] ✓ bin/cli.mjs resolves 1 sibling module(s) (bin/version-range.mjs)
+[validate] preparing throwaway project
+[validate] ✓ packed shirones-0.0.0.tgz (742 files)
+[validate] installing
+  $ pnpm install --no-frozen-lockfile --loglevel=error
+[validate] running `init`
+  $ pnpm exec shirones init
+
+[1mShirone[0m · package manager
+[2m  shirones uses pnpm@11.28.2 — the version shipped with this release.
+  `init` sets up pnpm projects only; if npm or yarn is your jam, please migrate manually. Your lockfile, your adventure.
+  If you like the project, give https://github.com/yCENzh/shirones a star. It helps keep the maintainer's terminal pleasantly quiet.[0m
+
+
+[1mShirone[0m · initialising project
+[32m✓[0m shirones (108 files)
+[32m✓[0m public (121 files)
+[32m✓[0m root files (7 added, 1 kept)
+[32m✓[0m src/content.config.ts
+[32m✓[0m astro.config.mjs
+[32m✓[0m tsconfig.json
+[32m✓[0m package.json
+[33m![0m bumped typescript ^5.3.3 -> ^6.0.3 — the declared version no longer satisfies the theme
+[2m·[0m [2mpnpm-workspace.yaml already configured[0m
+[36m›[0m installing dependencies with pnpm@11.28.2 --no-frozen-lockfile
+[WARN] The store at /home/ian/.local/share/pnpm/store/v11 is not used because packages cannot be hard linked from it into this project. Using the store at /tmp/.pnpm-store/v11 instead. Set storeDir to choose the store.
+✓ Lockfile passes supply-chain policies (verified 3s ago)
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 23, reused 6, downloaded 1, added 0
+Progress: resolved 323, reused 228, downloaded 1, added 0
+Progress: resolved 646, reused 513, downloaded 1, added 0
+Progress: resolved 964, reused 783, downloaded 1, added 0
+Progress: resolved 1280, reused 1154, downloaded 1, added 0
+[WARN] 6 deprecated subdependencies found: @babel/plugin-proposal-class-properties@7.12.1, glob@7.2.3, inflight@1.0.6, rollup-plugin-terser@7.0.2, sourcemap-codec@1.4.8, stable@0.1.8
+Packages: +17 -17
++++++++++++++++++-----------------
+Progress: resolved 1280, reused 1154, downloaded 1, added 1
+Progress: resolved 1280, reused 1154, downloaded 1, added 17, done
+
+dependencies:
++ @astrojs/check 0.9.12
++ @astrojs/svelte 9.1.6
++ sharp 0.35.5
++ svelte 5.59.2
+- typescript 5.9.3
++ typescript 6.0.3 (7.0.2 is available)
+
+Done in 7.9s using pnpm v11.28.2
+
+[32m[1mDone.[0m 55 example content files installed.
+
+[1mProject layout[0m
+  astro.config.mjs          the only Astro config
+  src/content.config.ts     inline collection schemas (postSchema, momentSchema, specSchema)
+  src/components/           drop a file here to override a theme component
+  src/layouts/              …same for layouts
+  shirones/config/            site configuration (TypeScript, fully typed)
+  shirones/config/data/       friends, projects, skills, timeline, …
+  shirones/content/           posts, moments, about
+  public/                   static assets
+
+[1mNext[0m
+  [2mpnpm dev[0m
+  [2mIf that fails: corepack pnpm dev[0m
+  [2mIf that also fails: npx --yes pnpm@11.28.2 dev[0m
+
+[validate] installing dependencies added by init
+  $ pnpm install --no-frozen-lockfile --loglevel=error
+[validate] ✓ scaffold contains 13 expected entries
+[validate] ✓ all 4 collection bases resolve (./shirones/content/posts, ./shirones/content/moments, ./shirones/content/spec, ./shirones/content/series)
+  $ pnpm exec shirones init --force
+
+[1mShirone[0m · package manager
+[2m  shirones uses pnpm@11.28.2 — the version shipped with this release.
+  `init` sets up pnpm projects only; if npm or yarn is your jam, please migrate manually. Your lockfile, your adventure.
+  If you like the project, give https://github.com/yCENzh/shirones a star. It helps keep the maintainer's terminal pleasantly quiet.[0m
+
+
+[1mShirone[0m · initialising project
+[32m✓[0m shirones replaced (--force), kept a copy at .shirones-backup/shirones
+[32m✓[0m public replaced (--force), kept a copy at .shirones-backup/public
+[32m✓[0m root files (8 added, 8 previous copies backed up)
+[32m✓[0m src/content.config.ts replaced (--force), kept a copy at .shirones-backup/src/content.config.ts
+[32m✓[0m astro.config.mjs already wires the theme in — replaced with the template (--force), kept a copy at .shirones-backup/astro.config.mjs
+[32m✓[0m astro.config.mjs
+[2m·[0m [2mtsconfig.json already configured[0m
+[2m·[0m [2mpnpm-workspace.yaml already configured[0m
+[2m·[0m [2mdependencies already declared[0m
+
+[32m[1mDone.[0m 55 example content files installed.
+
+[1mProject layout[0m
+  astro.config.mjs          the only Astro config
+  src/content.config.ts     inline collection schemas (postSchema, momentSchema, specSchema)
+  src/components/           drop a file here to override a theme component
+  src/layouts/              …same for layouts
+  shirones/config/            site configuration (TypeScript, fully typed)
+  shirones/config/data/       friends, projects, skills, timeline, …
+  shirones/content/           posts, moments, about
+  public/                   static assets
+
+[1mNext[0m
+  [2mpnpm dev[0m
+  [2mIf that fails: corepack pnpm dev[0m
+  [2mIf that also fails: npx --yes pnpm@11.28.2 dev[0m
+
+[validate] ✓ init --force replaces the scaffold and backs up the previous copy
+[validate] running `info`
+  $ pnpm exec shirones info
+
+[1mShirone[0m · package manager
+[2m  shirones uses pnpm@11.28.2 — the version shipped with this release.
+  `init` sets up pnpm projects only; if npm or yarn is your jam, please migrate manually. Your lockfile, your adventure.
+  If you like the project, give https://github.com/yCENzh/shirones a star. It helps keep the maintainer's terminal pleasantly quiet.[0m
+
+
+[1mShirone project info[0m
+
+[1mPackage[0m
+  package             shirones v0.0.0
+  package root        /tmp/shirones-pipeline/.validate/node_modules/.pnpm/shirones@file+shirones-0.0.0.tgz_@astrojs+check@0.9.12_prettier@3.10.1_typescript@6.0.3_79d8b4c261b1ba22f93519bd0a8ac7c3/node_modules/shirones
+  template            [32mpresent[0m
+  manifest            [32mpresent[0m
+  upstream            main@923da07e4b89
+  built               2026-11-28T04:41:35.718Z (v26.13.0)
+  Node                v26.13.0 / requires >=26.13.0 [32m✓[0m
+
+[1mProject[0m
+  project root        /tmp/shirones-pipeline/.validate
+  status              [32minitialised[0m
+  package dependency  file:/tmp/shirones-pipeline/.validate/shirones-0.0.0.tgz
+  package manager     pnpm (project: pnpm@11.28.2)
+  content             /tmp/shirones-pipeline/.validate/shirones (65 files; 55 posts, 6 moments)
+  public              121 files
+  backup              240 files in /tmp/shirones-pipeline/.validate/.shirones-backup
+
+[1mTheme inventory[0m
+  routes              28 page modules
+  components          151 overridable components
+  layouts             2 overridable layouts
+  config              34 default modules
+  data                9 data modules
+
+[1mDrift[0m
+  status              [32mup to date[0m
+
+[validate] icon parity probe: material-symbols:10k in src/pages/shirones-icon-probe.astro
+[validate] building the scaffolded site
+  $ pnpm exec astro build
+12:42:12 [shirones] installed package mode | content: /tmp/shirones-pipeline/.validate/shirones/content
+12:42:12 [shirones] [overrides] 43 registered (config:34, data:9, components:0, layouts:0)
+12:42:12 [shirones] [fonts] fetching Meting playlist text: https://api.injahow.cn/meting/?server=netease&type=playlist&id=14164869977&r=1795840932904
+12:42:13 [shirones] [fonts] collected text from 12 Meting remote songs
+12:42:13 [shirones] [fonts] collected 1914 unique characters
+12:42:16 [build] Waiting for integration "shirones", hook "astro:config:setup"...
+12:42:16 [shirones] [fonts] Yozai-Medium: 14.52 MB -> 361.8 KB (-97.6%) in 3672ms
+12:42:20 [shirones] injected 28 routes
+12:42:20 [WARN] [shirones] Unknown icon material-symbols:shirones-probe-no-such-icon (referenced in /tmp/shirones-pipeline/.validate/src/pages/shirones-icon-probe.astro) is skipped and renders as nothing.
+[moment-thumbnails] Generated 45 thumbnail assets for 15 images.
+12:42:26 [content] Syncing content
+12:42:30 [content] Synced content
+12:42:30 [types] Generated 10.26s
+12:42:30 [build] output: "static"
+12:42:30 [build] mode: "static"
+12:42:30 [build] directory: /tmp/shirones-pipeline/.validate/dist/
+12:42:30 [build] Collecting build info...
+12:42:30 [build] ✓ Completed in 17.98s.
+12:42:30 [build] Building static entrypoints...
+12:43:04 [assets] Copying fonts (4 files)...
+12:43:07 [WARN] [vite] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@7.2.0/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+    ╭─[ node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@7.2.0/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 ]
+    │
+ 48 │ ''
+    │ ─┬  
+    │  ╰── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+12:43:07 [WARN] [vite] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@7.2.0/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+    ╭─[ node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@7.2.0/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 ]
+    │
+ 11 │ ''
+    │ ─┬  
+    │  ╰── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+12:43:07 [WARN] [vite] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@7.2.0/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+   ╭─[ node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@7.2.0/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 ]
+   │
+ 6 │ ''
+   │ ─┬  
+   │  ╰── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+12:43:07 [WARN] [vite] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@7.2.0/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+    ╭─[ node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@7.2.0/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 ]
+    │
+ 12 │ ''
+    │ ─┬  
+    │  ╰── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+12:43:07 [WARN] [vite] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@7.2.0/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+   ╭─[ node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@7.2.0/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 ]
+   │
+ 9 │ ''
+   │ ─┬  
+   │  ╰── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+12:43:07 [vite] ✓ built in 36.98s
+12:43:11 [vite] [plugin shirones:fallback-resolver] resolved from the theme package: @swup/astro/client/Swup, @swup/astro/client/SwupA11yPlugin, @swup/astro/client/SwupHeadPlugin, @swup/astro/client/SwupPreloadPlugin, @swup/astro/client/SwupScriptsPlugin, @swup/astro/client/SwupScrollPlugin, @swup/astro/idle, @swup/astro/serialise
+12:43:13 [WARN] [vite] [plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 1000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+12:43:13 [vite] ✓ built in 5.30s
+12:43:13 [build] Rearranging server assets...
+
+ generating static routes 
+12:43:14   ├─ /404.html (+526ms) 
+12:43:14   ├─ /about/index.html (+107ms) 
+12:43:14   ├─ /albums/ExternalExample/index.html (+106ms) 
+12:43:14   ├─ /albums/HiddenExample/index.html (+104ms) 
+12:43:14   ├─ /albums/AcgExample/index.html (+97ms) 
+12:43:15   ├─ /albums/EncryptedExample/index.html (+312ms) 
+12:43:15   ├─ /albums/index.html (+111ms) 
+12:43:15   ├─ /anime/index.html (+114ms) 
+12:43:15   ├─ /archive/index.html (+104ms) 
+12:43:15   ├─ /atom/index.html (+102ms) 
+12:43:15   ├─ /atom.xml (+99ms) 
+12:43:15   ├─ /categories/index.html (+92ms) 
+12:43:15   ├─ /compass/index.html (+101ms) 
+12:43:16   ├─ /devices/index.html (+108ms) 
+12:43:16   ├─ /friends/index.html (+92ms) 
+12:43:16   ├─ /games/index.html (+104ms) 
+12:43:16   ├─ /llms-full.txt (+16ms) 
+12:43:16   ├─ /llms.txt (+6ms) 
+12:43:16   ├─ /moments/index.html (+121ms) 
+12:43:16   ├─ /posts/guide/index.html (+113ms) 
+12:43:16   ├─ /posts/encrypted-demo/index.html (+231ms) 
+12:43:16   ├─ /posts/markdown-enhancements/index.html (+122ms) 
+12:43:16   ├─ /posts/audio-reader/index.html (+102ms) 
+12:43:17   ├─ /posts/collapse-panels/index.html (+100ms) 
+12:43:17   ├─ /posts/markdown-abbreviations/index.html (+100ms) 
+12:43:17   ├─ /posts/markdown-includes/index.html (+99ms) 
+12:43:17   ├─ /posts/marker-highlights/index.html (+99ms) 
+12:43:17   ├─ /posts/option-groups/index.html (+100ms) 
+12:43:17   ├─ /posts/spoilers/index.html (+98ms) 
+12:43:17   ├─ /posts/admonitions/index.html (+97ms) 
+12:43:17   ├─ /posts/content-annotations/index.html (+98ms) 
+12:43:17   ├─ /posts/steps/index.html (+98ms) 
+12:43:17   ├─ /posts/mdx-showcase/index.html (+141ms) 
+12:43:18   ├─ /posts/image-grid-demo/index.html (+107ms) 
+12:43:18   ├─ /posts/markdown-mermaid/index.html (+107ms) 
+12:43:18   ├─ /posts/markdown-extended/index.html (+102ms) 
+12:43:18   ├─ /posts/expressive-code/index.html (+99ms) 
+12:43:18   ├─ /posts/markdown/index.html (+99ms) 
+12:43:18   ├─ /posts/video/index.html (+98ms) 
+12:43:18   ├─ /projects/index.html (+94ms) 
+12:43:18   ├─ /robots.txt (+2ms) 
+12:43:18   ├─ /rss/index.html (+93ms) 
+12:43:18   ├─ /rss.xml (+63ms) 
+12:43:18   ├─ /series/markdown-syntax-guide/index.html (+84ms) 
+12:43:19   ├─ /series/media-embeds/index.html (+85ms) 
+12:43:19   ├─ /series/index.html (+92ms) 
+12:43:19   ├─ /shirones-icon-probe/index.html (+5ms) 
+12:43:19   ├─ /skills/index.html (+106ms) 
+12:43:19   ├─ /tags/index.html (+96ms) 
+12:43:19   ├─ /timeline/index.html (+116ms) 
+12:43:19   ├─ /index.html (+127ms) 
+12:43:19   ├─ /2/index.html (+138ms) 
+12:43:19   ├─ /3/index.html (+107ms) 
+12:43:19 ✓ Completed in 6.39s.
+
+ generating optimized images 
+12:43:20 [vite] [plugin shirones:fallback-resolver] resolved from the theme package: @swup/astro/client/Swup, @swup/astro/client/SwupA11yPlugin, @swup/astro/client/SwupHeadPlugin, @swup/astro/client/SwupPreloadPlugin, @swup/astro/client/SwupScriptsPlugin, @swup/astro/client/SwupScrollPlugin, @swup/astro/idle, @swup/astro/serialise
+12:43:20 [vite] ✓ built in 192ms
+12:43:21   ▶ /_astro/landscape-3.r6gFk8gB_Z186q9b.webp (before: 115kB, after: 107kB) (+1.50s) (1/77)
+12:43:21   ▶ /_astro/default-portrait-1.D5AfS-Hs_Ilcys.webp (before: 138kB, after: 114kB) (+1.50s) (2/77)
+12:43:21   ▶ /_astro/square-2.DEKWwL3t_2sYRz8.webp (before: 400kB, after: 394kB) (+1.50s) (3/77)
+12:43:21   ▶ /_astro/square-1.Df5_v7b8_1ivlBT.webp (before: 326kB, after: 319kB) (+1.50s) (4/77)
+12:43:21   ▶ /_astro/square-3.DW4p19km_22LXjO.webp (before: 332kB, after: 321kB) (+1.50s) (5/77)
+12:43:22   ▶ /_astro/default-portrait-3.BKwuMfhx_1hDcny.webp (before: 344kB, after: 330kB) (+752ms) (6/77)
+12:43:22   ▶ /_astro/feature-landscape-1.CQ43LQej_9N1o7.webp (before: 64kB, after: 46kB) (+754ms) (7/77)
+12:43:22   ▶ /_astro/feature-landscape-2.LEz5rAa0_ZcdQE7.webp (before: 96kB, after: 69kB) (+879ms) (8/77)
+12:43:22   ▶ /_astro/landscape-2.C8jTurf1_aCBrU.webp (before: 539kB, after: 536kB) (+2.58s) (9/77)
+12:43:22   ▶ /_astro/landscape-1.DYNGlITy_ZMNe4P.webp (before: 582kB, after: 556kB) (+2.58s) (10/77)
+12:43:22   ▶ /_astro/mixed-square-2.DAmusdY0_ZKoO0s.webp (before: 66kB, after: 56kB) (+375ms) (11/77)
+12:43:22   ▶ /_astro/mixed-square-1.Bu6S_fEv_Z1tIAfn.webp (before: 153kB, after: 71kB) (+1.13s) (12/77)
+12:43:22   ▶ /_astro/mixed-square-3.B95pTANv_1xMfPN.webp (before: 99kB, after: 44kB) (+423ms) (13/77)
+12:43:23   ▶ /_astro/landscape-4.B_0McH7b_1j1f2X.webp (before: 226kB, after: 213kB) (+988ms) (14/77)
+12:43:23   ▶ /_astro/landscape-6.-zig-J4d_25sd6L.webp (before: 88kB, after: 81kB) (+1.11s) (15/77)
+12:43:23   ▶ /_astro/square-4.BdmMYoJH_f8Nf.webp (before: 223kB, after: 217kB) (+1.63s) (16/77)
+12:43:23   ▶ /_astro/portrait-2.BqsI3XDZ_ZGmF6E.webp (before: 32kB, after: 29kB) (+903ms) (17/77)
+12:43:23   ▶ /_astro/default-portrait-2.Dp0-dXgO_Z1ob8n9.webp (before: 682kB, after: 598kB) (+4.01s) (18/77)
+12:43:24   ▶ /_astro/portrait-3.DU18shjb_24PPMr.webp (before: 105kB, after: 101kB) (+872ms) (19/77)
+12:43:25   ▶ /_astro/portrait-1.BMZOxicB_2stlO2.webp (before: 321kB, after: 287kB) (+3.19s) (20/77)
+12:43:27   ▶ /_astro/feature-landscape-3.B0e2eik5_Z2k3A94.webp (before: 535kB, after: 387kB) (+5.82s) (21/77)
+12:43:27   ▶ /_astro/portrait-4.CpJ3GnPC_Z1Q2mgO.webp (before: 442kB, after: 428kB) (+3.31s) (22/77)
+12:43:27   ▶ /_astro/critical-1.BNVveQgX_Z1X87Gq.webp (before: 101kB, after: 96kB) (+3.31s) (23/77)
+12:43:27   ▶ /_astro/critical-2.DEwfHFRG_ZcmMk4.webp (before: 37kB, after: 34kB) (+1.59s) (24/77)
+12:43:27   ▶ /_astro/portrait-5.Q8TO6l5d_2gPpmB.webp (before: 397kB, after: 378kB) (+3.57s) (25/77)
+12:43:28   ▶ /_astro/portrait-6.Dq2SUVe2_Z1QtzwO.webp (before: 476kB, after: 449kB) (+4.08s) (26/77)
+12:43:28   ▶ /_astro/extreme-2.FC2NLxwD_1SPNYx.webp (before: 130kB, after: 231kB) (+769ms) (27/77)
+12:43:28   ▶ /_astro/critical-3.CspLVlT3_1m69oN.webp (before: 132kB, after: 125kB) (+1.49s) (28/77)
+12:43:28   ▶ /_astro/transparent-1.COt1jhzI_WtLI1.webp (before: 30kB, after: 30kB) (+617ms) (29/77)
+12:43:28   ▶ /_astro/demo-avatar.B0TLgbTh_Z1BTJga.webp (before: 166kB, after: 14kB) (+703ms) (30/77)
+12:43:28   ▶ /_astro/1.BYNc7uBQ_egSfu.webp (before: 676kB, after: 153kB) (+1.06s) (31/77)
+12:43:28   ▶ /_astro/dazbee.Ck4Hukb1_ZkD5Vu.webp (before: 19kB, after: 4kB) (+639ms) (32/77)
+12:43:31   ▶ /_astro/hitori.DYBDyoI1_2vAlvo.webp (before: 5kB, after: 3kB) (+3.03s) (33/77)
+12:43:31   ▶ /_astro/xryx.BynEIvPj_14YQjT.webp (before: 67kB, after: 4kB) (+2.45s) (34/77)
+12:43:31   ▶ /_astro/demo-avatar.B0TLgbTh_1Kppty.webp (before: 166kB, after: 4kB) (+2.45s) (35/77)
+12:43:31   ▶ /_astro/dazbee.Ck4Hukb1_1zWLrG.webp (before: 19kB, after: 1kB) (+2.45s) (36/77)
+12:43:31   ▶ /_astro/hitori.DYBDyoI1_Z1e72Ba.webp (before: 5kB, after: 1kB) (+131ms) (37/77)
+12:43:31   ▶ /_astro/xryx.BynEIvPj_2kWbw8.webp (before: 67kB, after: 1kB) (+131ms) (38/77)
+12:43:31   ▶ /_astro/demo-avatar.B0TLgbTh_4WeN3.webp (before: 166kB, after: 26kB) (+115ms) (39/77)
+12:43:31   ▶ /_astro/extreme-1.ByZfMdhp_Z1g1tAY.webp (before: 543kB, after: 1094kB) (+4.05s) (40/77)
+12:43:31   ▶ /_astro/cl.CmIDm8LQ_ZugKW3.webp (before: 6kB, after: 3kB) (+121ms) (41/77)
+12:43:32   ▶ /_astro/demo-avatar.B0TLgbTh_1YMm2F.webp (before: 166kB, after: 38kB) (+1.57s) (42/77)
+12:43:32   ▶ /_astro/1.gBuj2H5F_Z1R50l1.webp (before: 166kB, after: 93kB) (+1.57s) (43/77)
+12:43:32   ▶ /_astro/cover.CgGywNHJ_Z8d8nG.avif (before: 218kB, after: 14kB) (+1.57s) (44/77)
+12:43:32   ▶ /_astro/cl.CmIDm8LQ_2nCj4J.webp (before: 6kB, after: 1kB) (+1.57s) (45/77)
+12:43:38   ▶ /_astro/demo-avatar.B0TLgbTh_Z181774.webp (before: 166kB, after: 1kB) (+5.15s) (46/77)
+12:43:38   ▶ /_astro/1.BYNc7uBQ_2iL6p0.avif (before: 676kB, after: 58kB) (+9.29s) (47/77)
+12:43:40   ▶ /_astro/demo-avatar.B0TLgbTh_Z1FEDz4.webp (before: 166kB, after: 2kB) (+2.47s) (48/77)
+12:43:40   ▶ /_astro/cover.CgGywNHJ_Z1C6DG0.avif (before: 218kB, after: 39kB) (+7.62s) (49/77)
+12:43:40   ▶ /_astro/landscape-5.BClpGDSa_ZOqPcD.webp (before: 1340kB, after: 1263kB) (+17.93s) (50/77)
+12:43:40   ▶ /_astro/1.gBuj2H5F_Z1G9Y1v.avif (before: 166kB, after: 39kB) (+8.04s) (51/77)
+12:43:47   ▶ /_astro/cover.CgGywNHJ_28X28t.avif (before: 218kB, after: 67kB) (+6.88s) (52/77)
+12:43:50   ▶ /_astro/1.BYNc7uBQ_fvU9P.avif (before: 676kB, after: 75kB) (+12.42s) (53/77)
+12:43:52   ▶ /_astro/1.gBuj2H5F_xiwze.avif (before: 166kB, after: 53kB) (+11.67s) (54/77)
+12:43:58   ▶ /_astro/cover.CgGywNHJ_1J5iAj.avif (before: 218kB, after: 94kB) (+11.24s) (55/77)
+12:43:58   ▶ /_astro/cover.CgGywNHJ_Z1jeusg.webp (before: 218kB, after: 11kB) (+58ms) (56/77)
+12:43:58   ▶ /_astro/cover.CgGywNHJ_2h483m.webp (before: 218kB, after: 32kB) (+154ms) (57/77)
+12:43:59   ▶ /_astro/cover.CgGywNHJ_18EOxe.webp (before: 218kB, after: 53kB) (+236ms) (58/77)
+12:43:59   ▶ /_astro/cover.CgGywNHJ_IM604.webp (before: 218kB, after: 73kB) (+539ms) (59/77)
+12:43:59   ▶ /_astro/cover.CgGywNHJ_Z1JrNYX.jpg (before: 218kB, after: 13kB) (+23ms) (60/77)
+12:43:59   ▶ /_astro/cover.CgGywNHJ_1PPNvE.jpg (before: 218kB, after: 41kB) (+52ms) (61/77)
+12:43:59   ▶ /_astro/cover.CgGywNHJ_Z20GNqK.jpg (before: 218kB, after: 75kB) (+68ms) (62/77)
+12:43:59   ▶ /_astro/cover.CgGywNHJ_Z2pzwXU.jpg (before: 218kB, after: 112kB) (+70ms) (63/77)
+12:43:59   ▶ /_astro/cover.CgGywNHJ_dd266.jpg (before: 218kB, after: 193kB) (+73ms) (64/77)
+12:44:00   ▶ /_astro/cover.CgGywNHJ_2gSBRW.webp (before: 218kB, after: 28kB) (+129ms) (65/77)
+12:44:00   ▶ /_astro/cover.CgGywNHJ_ZjkBFy.webp (before: 218kB, after: 10kB) (+72ms) (66/77)
+12:44:00   ▶ /_astro/cover.CgGywNHJ_C48e5.webp (before: 218kB, after: 19kB) (+77ms) (67/77)
+12:44:01   ▶ /_astro/cover.CgGywNHJ_Zalklb.avif (before: 218kB, after: 8kB) (+966ms) (68/77)
+12:44:02   ▶ /_astro/cover.CgGywNHJ_L3pys.avif (before: 218kB, after: 16kB) (+1.82s) (69/77)
+12:44:05   ▶ /_astro/cover.CgGywNHJ_2pRTdk.avif (before: 218kB, after: 24kB) (+2.92s) (70/77)
+12:44:09   ▶ /_astro/extreme-3.C8NBEDJ2_ZJL09W.webp (before: 1614kB, after: 3817kB) (+41.82s) (71/77)
+12:44:10   ▶ /_astro/1.BYNc7uBQ_Z1NWWIx.avif (before: 676kB, after: 112kB) (+19.74s) (72/77)
+12:44:10   ▶ /_astro/1.BYNc7uBQ_M7tLL.webp (before: 676kB, after: 76kB) (+357ms) (73/77)
+12:44:11   ▶ /_astro/1.BYNc7uBQ_Z1g7Gso.webp (before: 676kB, after: 99kB) (+556ms) (74/77)
+12:44:15   ▶ /_astro/1.gBuj2H5F_19RhtS.avif (before: 166kB, after: 86kB) (+22.86s) (75/77)
+12:44:15   ▶ /_astro/1.gBuj2H5F_ZN5zh6.webp (before: 166kB, after: 45kB) (+267ms) (76/77)
+12:44:16   ▶ /_astro/1.gBuj2H5F_1qmVjD.webp (before: 166kB, after: 60kB) (+415ms) (77/77)
+12:44:16 ✓ Completed in 56.19s.
+
+12:44:16 [build] ✓ Completed in 1m 45s.
+12:44:16 [shirones] pagefind index generated
+12:44:16 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+12:44:16 [build] 48 page(s) built in 2m 4s
+12:44:16 [build] Complete!
+[validate] ✓ 23 static routes emitted
+[validate] ✓ the production build rendered a project-only icon and skipped an unknown one
+[validate] booting the dev server
+{"message":"Dev server running at http://127.0.0.1:4331 (pid 1641653)\n  Stop:   astro dev stop\n  Status: astro dev status\n  Logs:   astro dev logs","label":"SKIP_FORMAT","level":"info"}
+[validate] ✗ the dev server exited before it was ready
+[ELIFECYCLE] Command failed with exit code 1.
+[ELIFECYCLE] Command failed with exit code 1.

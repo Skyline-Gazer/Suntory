@@ -1,0 +1,115 @@
+[WebServer] (node:1685925) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] $ astro dev --port 4321 --host
+
+[WebServer] (node:1685938) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] 1:40:15 PM [vite-plugin-svelte] The custom compilerOptions.cssHash in your svelte config can degrade your DX. See https://github.com/sveltejs/vite-plugin-svelte/blob/main/docs/faq.md#why-should-csshash-be-calculated-from-filename-during-dev for more information.
+
+
+Running 12 tests using 1 worker
+
+(node:1686011) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/12] tests/site/visual.spec.ts:112:4 › Site visual (light) › 首页
+[2/12] tests/site/visual.spec.ts:112:4 › Site visual (light) › 首页-网格
+[3/12] tests/site/visual.spec.ts:112:4 › Site visual (light) › 归档
+[4/12] tests/site/visual.spec.ts:112:4 › Site visual (light) › 动态
+[5/12] tests/site/visual.spec.ts:112:4 › Site visual (light) › 关于
+[6/12] tests/site/visual.spec.ts:112:4 › Site visual (light) › 文章页
+  1) tests/site/visual.spec.ts:112:4 › Site visual (light) › 文章页 ───────────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+    Timeout: 5000ms
+      Timeout 5000ms exceeded.
+
+      Snapshot: 文章页-light.png
+
+    Call log:
+      - Expect "toHaveScreenshot(文章页-light.png)" with timeout 5000ms
+        - generating new stable screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - Timeout 5000ms exceeded.
+
+
+      101 | 	});
+      102 | 	await page.waitForTimeout(300);
+    > 103 | 	await expect(page).toHaveScreenshot(`${p.name}-${mode.name}.png`, {
+          | 	                   ^
+      104 | 		fullPage: true,
+      105 | 		maxDiffPixelRatio: 0.01,
+      106 | 	});
+        at captureAndCompare (/home/ian/workspace/Suntory-verify-26/tests/site/visual.spec.ts:103:21)
+        at /home/ian/workspace/Suntory-verify-26/tests/site/visual.spec.ts:113:5
+
+    Error Context: test-results/site-visual-Site-visual-light-文章页/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-visual-Site-visual-light-文章页/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/site-visual-Site-visual-light-文章页/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:1686782) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[7/12] tests/site/visual.spec.ts:112:4 › Site visual (dark) › 首页
+[8/12] tests/site/visual.spec.ts:112:4 › Site visual (dark) › 首页-网格
+[9/12] tests/site/visual.spec.ts:112:4 › Site visual (dark) › 归档
+[10/12] tests/site/visual.spec.ts:112:4 › Site visual (dark) › 动态
+[11/12] tests/site/visual.spec.ts:112:4 › Site visual (dark) › 关于
+[12/12] tests/site/visual.spec.ts:112:4 › Site visual (dark) › 文章页
+  2) tests/site/visual.spec.ts:112:4 › Site visual (dark) › 文章页 ────────────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+    Timeout: 5000ms
+      Timeout 5000ms exceeded.
+
+      Snapshot: 文章页-dark.png
+
+    Call log:
+      - Expect "toHaveScreenshot(文章页-dark.png)" with timeout 5000ms
+        - generating new stable screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - Timeout 5000ms exceeded.
+
+
+      101 | 	});
+      102 | 	await page.waitForTimeout(300);
+    > 103 | 	await expect(page).toHaveScreenshot(`${p.name}-${mode.name}.png`, {
+          | 	                   ^
+      104 | 		fullPage: true,
+      105 | 		maxDiffPixelRatio: 0.01,
+      106 | 	});
+        at captureAndCompare (/home/ian/workspace/Suntory-verify-26/tests/site/visual.spec.ts:103:21)
+        at /home/ian/workspace/Suntory-verify-26/tests/site/visual.spec.ts:113:5
+
+    Error Context: test-results/site-visual-Site-visual-dark-文章页/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-visual-Site-visual-dark-文章页/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/site-visual-Site-visual-dark-文章页/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  2 failed
+    tests/site/visual.spec.ts:112:4 › Site visual (light) › 文章页 ────────────────────────────────────
+    tests/site/visual.spec.ts:112:4 › Site visual (dark) › 文章页 ─────────────────────────────────────
+  10 passed (2.0m)

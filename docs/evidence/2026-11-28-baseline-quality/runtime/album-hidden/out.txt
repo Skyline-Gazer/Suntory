@@ -1,0 +1,20 @@
+> ls -la dist/albums/HiddenExample/index.html
+-rw-rw-r-- 1 ian ian 183766 Nov 28 12:42 /home/ian/workspace/Suntory-verify-26/dist/albums/HiddenExample/index.html
+> grep -o 'albums/[A-Za-z]*/' dist/sitemap-0.xml | sort -u
+albums/AcgExample/
+albums/EncryptedExample/
+albums/ExternalExample/
+albums/HiddenExample/
+> grep -c HiddenExample dist/albums/index.html
+0
+> cat public/images/albums/HiddenExample/info.json
+{
+  "title": "Hidden album",
+  "description": "This album is omitted from the index but remains available by direct URL.",
+  "date": "2025-08-28",
+  "location": "Private route",
+  "tags": ["hidden", "example"],
+  "layout": "grid",
+  "columns": 3,
+  "hidden": true
+}

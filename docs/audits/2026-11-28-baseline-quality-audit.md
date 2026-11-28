@@ -1,14 +1,14 @@
 # Shirone 全量质量审计（2026-11-28）
 
-- **Status:** AUDIT_PARTIAL（静态与动态验证已执行；覆盖缺口与阻断项见文末）
+- **Status:** AUDIT_COMPLETE（静态全量 + 运行时复核；残余 `NOT_VERIFIED` 见文末）
 - **Created:** 2026-11-28
-- **Updated:** 2026-11-28（Phase 1 动态验证、基线纠正、发现 31–70）
+- **Updated:** 2026-11-28（Phase 1 全量验证、运行时候选复核、发现 71–126 与撤销项）
 - **Baseline:** `923da07e4b897c3b0040c3647809bf9b6f302f09`（`main` tip；完整 tree `37b6f93fbcab09a3c45902a210868667fa6bc3dc`，与已废弃的 `3f13ad7c…` 相同；产品源码等价于 `2a91f325…`）
 - **Project:** [Suntory Development #3](https://github.com/users/markd3ng/projects/3)
 - **Related:** [Evidence index](../evidence/2026-11-28-baseline-quality/README.md)
-- **说明：** 发现 1–30 编号与正文保留；本轮逐项复核并标注 `VERIFIED_STATIC` / `VERIFIED_RUNTIME` / `INFERRED` / `NOT_VERIFIED` / `INVALIDATED`。新增发现 31–70。运行时证据绑定 `923da07` 的隔离 worktree。
+- **说明：** 发现 1–30 编号与正文保留；本轮逐项复核并标注 `VERIFIED_STATIC` / `VERIFIED_RUNTIME` / `INFERRED` / `NOT_VERIFIED` / `INVALIDATED`。新增发现自 71 起编号，撤销项保留原号。运行时证据绑定 `923da07` 的隔离 worktree（Node 24.22.3 与 26.13.0 双跑）。
 - **范围**：`git ls-files` 全量 985 路径；逐行复核重点为 `src/{utils,plugins,integration,components,pages,i18n,config,types}`、`scripts/`、`tests/`、`.github/workflows/`、`package.json`、`rules/`、`docs/`（产品侧）。
-- **方法**：静态逐文件阅读 + 关键路径交叉验证；在隔离 worktree 执行安装、Astro Check、TypeScript、Svelte Check、Biome、Node tests、清单检查、构建、`npm pack`、i18n 全量比对。Playwright 因缺 Chrome 阻断。原始输出见证据索引。
+- **方法**：静态逐文件阅读（985/985 路径均有全文或分组覆盖记录）+ 关键路径交叉验证；在隔离 worktree 分别以 Node 24.22.3 与 26.13.0 执行安装、Astro Check、TypeScript、Svelte Check、Biome、Node tests（546 通过）、清单检查、构建、`npm pack`、i18n 全量比对、固定提交的 `yCENzh/shirones` 包模式流水线，并在系统 Chrome 158.0.8127.88 下跑 Playwright 全量（513/517 执行：452 通过 / 12 失败 / 49 跳过；12 个失败全部是缺失的视觉基线，见 71）。原始输出见证据索引。
 - **本分支不修改任何产品代码**，仅更新 `docs/`。
 
 ## 严重度
@@ -289,21 +289,21 @@
 
 复核推翻 2 条：发现 9 的「404」不成立，降级为非规范链接；发现 2 的「编排层 exit 0」不成立（`hasError` 已存在），收窄为 Bangumi provider 吞掉单类别 HTTP 失败。发现 10 的触发条件由不存在的 `/p/` 修正为「slug 与关闭页面同名」。其余 28 条成立。14 的数值以本轮实测为准，20 的行数为估算。
 
-## 一之三、新增发现（31–70）
+## 一之三、新增发现（31–126）
 
-### 31. [必改] 基线 `type-check` 失败：10 个错误，泛型调用不存在
+### 31. [该改] `type-check` 依赖未声明的生成物：干净 worktree 直接跑报 10 errors
 
-- **位置**：`src/utils/content-utils.ts:41`、`:65`、`:122`、`:149`、`:273`、`:290`；`src/pages/llms.txt.ts:25`、`src/pages/llms-full.txt.ts:25`
-- **问题**：`pnpm type-check` 在 `923da07` 实测 exit 1、10 errors。根因是 `getCollection<"posts">("posts", …)` 使用了不存在的泛型重载，`{ data }` 退化为 `any` 并级联；`llms*.txt.ts:25` 再对该 `any` 调 `.some((t) => …)`，产生隐式 `any`。这与 `AGENTS.md`「提交前 0 errors」及发布前必须跑 `type-check` 的约定直接冲突。
-- **修**：删除泛型实参，改用集合名推断；或先 `await getCollection("posts")` 再窄化 `data`。修复后把 10 个错误清零，并让 CI 执行该命令（见 32）。
-- **不修**：任何按文档执行 `pnpm type-check` 的贡献者都会得到红灯；发布校验无法通过。
-- **证据**：`VERIFIED_RUNTIME`，`docs/evidence/2026-11-28-baseline-quality/commands/type-check.log`。
+- **位置**：`scripts/type-check.mjs:1-20`；`src/utils/content-utils.ts:41`、`:65`、`:122`、`:149`、`:273`、`:290`；`src/pages/llms.txt.ts:25`、`src/pages/llms-full.txt.ts:25`
+- **问题**：在没有任何 `.astro/` 生成物的干净 worktree 执行 `pnpm type-check`，实测 exit 1、10 errors：`getCollection<"posts">(…)` 落入无泛型重载，`{ data }` 退化为 `any` 并级联到 `llms*.txt.ts`。先执行 `astro sync` 生成 `.astro/content.d.ts` 后，**Node 24.22.3 与 26.13.0 都 exit 0**；错误是缺少生成物，不是源码缺陷。`type-check` 脚本不自行 sync，也不在 `tsconfig`/文档中声明这一前置条件，因此同一提交会因本地是否跑过 `astro check`/`dev` 而红绿不同。
+- **修**：`type-check` 脚本前置 `astro sync`（或在 CI job 中显式排序并注释依赖）；不要删除泛型实参。
+- **不修**：干净 clone、只跑发布校验或缓存被清空时必然红灯；类型门禁结果不可复现。CI 现状见 32。
+- **证据**：`VERIFIED_RUNTIME`。`/tmp/verify24-check` 在无 `.astro` 时 10 errors，`astro sync` 后 Node 24 与 26 均 0 errors；原始输出见证据目录 `runtime/`。
 
 ### 32. [该改] `type-check` 从不在 CI 执行
 
 - **位置**：`.github/workflows/ci.yml:118-134`；`package.json` 的 `type-check` 脚本
 - **问题**：`checks` job 只跑 `astro check`、`svelte-check`、manifest 与 node 单测；全 workflow grep `type-check` 无命中。`tsconfig.json` 启用 `declaration`，`scripts/type-check.mjs` 还维护 TS9013 白名单，但该门禁无人调用。
-- **修**：在 `checks` 增加 `pnpm type-check`；先修 31。
+- **修**：在 `checks` 增加 `pnpm type-check`，并先处理 31 的同步前置。
 - **不修**：隔离声明与 `.d.ts` 生成的类型漂移只在发布时暴露。
 - **证据**：`VERIFIED_STATIC`。
 
@@ -318,7 +318,7 @@
 ### 34. [必改] `<aside role="dialog">` 非法，抽屉缺少对话框语义
 
 - **位置**：`src/components/organisms/SiteNavigationDrawer.svelte:107`
-- **问题**：`svelte-check` 报 `Non-interactive element <aside> cannot have interactive role 'dialog'`。`<aside>` 的隐式角色是 `complementary`，覆盖为 `dialog` 后辅助技术不会把它当模态对话框；同时没有 `aria-modal`、焦点陷阱或初始焦点。
+- **问题**：`svelte-check` 以 **warning** 报 `Non-interactive element <aside> cannot have interactive role 'dialog'`（不是 error；`svelte-check` 本身 exit 0）。`<aside>` 的隐式角色是 `complementary`，覆盖为 `dialog` 后辅助技术不会把它当模态对话框；同时没有 `aria-modal`、焦点陷阱或初始焦点。
 - **修**：外层改为 `<div role="dialog" aria-modal="true" aria-label=…>` 并实现焦点进入/返回；或保留 `<aside>` 但不声明 `dialog`，改用抽屉式 disclosure 语义。
 - **不修**：键盘与读屏用户无法确认抽屉已打开，Tab 会跑到背景内容。
 - **证据**：`VERIFIED_STATIC`（`commands/svelte-check.log`），实际焦点行为 `NOT_VERIFIED`（无 Chrome）。
@@ -349,10 +349,10 @@
 
 ### 38. [该改] `new-post` 把标题原样拼进 YAML
 
-- **位置**：`scripts/new-post.js:115-116`
-- **问题**：模板直接写 `title: ${args[0]}`，无 YAML 标量转义。标题含 `:`、`#`、`&`、`*`、`!`、`|`、`>`、`{`、`[` 或引号时会生成非法/被截断的 frontmatter；同一参数还直接用作文件名。
-- **修**：用 `JSON.stringify(title)` 或 YAML 双引号转义写 `title`；文件名单独 slug 化。
-- **不修**：脚手架必然产出无法构建的文章。
+- **位置**：`scripts/new-post.js:89,115-116`
+- **问题**：模板直接写 `title: ${args[0]}`，无 YAML 标量转义。标题含 `:`、`#`、`&`、`*`、`!`、`|`、`>`、`{`、`[` 或引号时会生成非法/被截断的 frontmatter；同一参数还直接用作文件名。`path.join("./src/content/posts/", fileName)` 会规范化 `..`，`pnpm new-post ../../src/pages/evil.md` 会在 `src/pages/` 下建文件（`existsSync` 只防覆盖）。
+- **修**：用 `JSON.stringify(title)` 或 YAML 双引号转义写 `title`；文件名单独 slug 化，并用 `path.relative` 校验结果仍在 `src/content/posts/` 内。
+- **不修**：脚手架必然产出无法构建的文章，且可写出目录。
 - **证据**：`VERIFIED_STATIC`；解析失败未实际执行，属 `INFERRED`。
 
 ### 39. [可改] Lighthouse 阈值存在但从未执行
@@ -395,21 +395,21 @@
 - **不修**：对比度、角色、焦点回归漏检。
 - **证据**：`VERIFIED_STATIC`。
 
-### 44. [必改] 首屏 300 ms 内导航：旧 TOC 实例延迟初始化并劫持新页目录
+### 44. [该改] TOC 初始化无幂等守卫，同一元素重复 init 会翻倍监听
 
 - **位置**：`src/components/molecules/SidebarTOC.astro:276-290`、`:293-296`、`:300-302`、`:345-356`
-- **问题**：`connectedCallback` 用 `setTimeout(runInit, 300)` 延迟初始化，句柄不保存；`disconnectedCallback` 不 `clearTimeout`。`#toc` 属于 Swup 容器（`integrationsConfig.ts:89`），导航时整块替换。若 300 ms 内发生导航，旧元素已断开，`init()` 仍执行，并用 `document.getElementById("toc")` 抓到**新页**节点，把 capture 级 `click`、`scroll`、`wheel` 等监听绑到新页。旧实例此后永不再 `disconnect`：一次点击执行两次 `history.pushState`，Back 需按两次；每次快速导航累积一组 window 监听与旧 DOM 引用。`removeEventListener` 未带 `{ capture: true }`，即使修复导航路径也删不掉该监听。
-- **修**：`runInit` 首行 `if (!this.isConnected) return;`；定时器存字段并在 `disconnectedCallback` 清除；`init()` 改用 `this.querySelector` 限定自身子树；注销时补 `{ capture: true }`。
-- **不修**：首屏动画期导航是常态操作（`.onload-animation` 必然触发 300 ms 分支），会得到双历史、滚动回调叠加和内存滞留。
-- **证据**：`VERIFIED_STATIC`；浏览器行为 `NOT_VERIFIED`（无 Chrome）。
+- **问题**：`connectedCallback` 每次调用都新建局部 `initialized=false`；`init()` 只用 `document.getElementById("toc")` 取节点，不校验自身子树；`disconnectedCallback` 移除 click 监听时未带 `{ capture: true }`，与实际注册参数不匹配，删不掉。因此任何“同一自定义元素重新连接 / 延迟 `runInit` 在新页执行”的路径都会在**同一个 `#toc`** 上叠加一份 capture click、scroll、wheel 监听，一次锚点点击执行两次 `history.pushState`。实测正常 Swup 导航（含文章间快速切换）未复现，因为 `#toc` 属于容器、整块替换；用合成 mount→unmount→remount 可稳定复现监听 1→2、`pushState`×2，说明缺陷真实但触发窗口比原文窄。
+- **修**：`runInit` 首行 `if (!this.isConnected) return;`；实例级 `initialized` 字段；`init()` 用 `this.querySelector` 限定子树；注销统一补 `{ capture: true }`，或注册与注销都改用同一 `AbortController`。
+- **不修**：快速导航/组件重挂时目录点击产生双历史，Back 需按两次，滚动回调叠加。
+- **证据**：`VERIFIED_RUNTIME`（合成重挂复现；正常导航未复现），`/tmp/audit-runtime/toc-synth.mjs` 与 `toc-real-race3.mjs` 输出见证据目录 `runtime/`。
 
 ### 45. [该改] 代码树关闭动画期间的二次打开会让新弹窗永久无法关闭
 
 - **位置**：`src/utils/code-tree.ts:109-159`
 - **问题**：`closeCodeTreeModal` 在非减动效下把 `restoreDom` 推迟到 `animationend`；`openCodeTreeModal` 只同步调用 `closeCodeTreeModal()` 就继续新建。延迟回调清的是**全局** `activeModalDialog`/`unlockPageScroll`，此时已指向新弹窗：新弹窗的关闭入口全部因 `if (!activeModalDialog) return` 失效，而页面滚动锁已被提前释放。
 - **修**：`restoreDom` 先判归属（`if (activeModalDialog !== dialog) return;`）；或第二次打开前完成/取消上一段关闭动画。
-- **不修**：快速连开两棵树后 ESC/backdrop 无效，遮罩留着且背景可滚。
-- **证据**：`VERIFIED_STATIC`。
+- **不修**：关闭动画 300 ms 内再次打开另一棵树（键盘/辅助技术可绕过遮罩把焦点留在背景按钮）后，ESC/backdrop 无效，遮罩留着且背景可滚。
+- **证据**：`VERIFIED_RUNTIME`：打开第 1 棵树→ESC→50 ms 内激活第 2 棵树，得到 `dialog[open]`、`trees:0`、`body overflow:visible`，再按 ESC 仍不关闭；`/tmp/audit-runtime/code-tree-race.mjs`。
 
 ### 46. [可改] 两处 `swup:enable` 绑定既无 `{ once }` 也无幂等旗标
 
@@ -548,13 +548,14 @@
 - **不修**：CI 之外的本地调用可能给出假绿/假红。
 - **证据**：`VERIFIED_STATIC`。
 
-### 63. [必改] JSON-LD 用 `set:html` 直出，标题可闭合脚本块
+
+### 63. [必改] JSON-LD 用 `set:html` 直出，标题可闭合脚本块并执行脚本
 
 - **位置**：`src/pages/posts/[...slug].astro:231`；`src/pages/[...permalink].astro:224`
-- **问题**：`<script type="application/ld+json" set:html={JSON.stringify(jsonLd)}>` 未转义 `<`。`jsonLd.headline` 来自文章标题，标题含 `</script><img src=x onerror=…>` 时 HTML 解析器在 `</script>` 处提前闭合，剩余内容成为页面标记。这不是 Astro 的自动转义路径——`set:html` 明确跳过转义。
-- **修**：`JSON.stringify(jsonLd).replace(/</g, "\\u003c")`，两处同步。
-- **不修**：任何能写 frontmatter 的作者都能在文章页注入脚本；代码示例里出现 `</script>` 也会直接破坏页面。
-- **证据**：`VERIFIED_STATIC`。
+- **问题**：`<script type="application/ld+json" set:html={JSON.stringify(jsonLd)}>` 未转义 `<`。`jsonLd.headline` 来自文章标题，标题含 `</script><svg onload=…>` 时 HTML 解析器在 `</script>` 处提前闭合，剩余内容成为页面标记。`og:title`/`<title>` 走 Astro 属性转义，只有 JSON-LD 这条 `set:html` 路径可执行——已用构建产物 + 浏览器实测：标题 `</script><svg onload=document.title=1>` 在文章页执行，`document.title` 被改写。
+- **修**：`JSON.stringify(jsonLd).replace(/</g, "\\u003c")`，两处同步；加一条构建后断言/单测。
+- **不修**：任何能写 frontmatter 的作者都能在文章页执行任意脚本；代码示例含 `</script>` 也会破坏页面。
+- **证据**：`VERIFIED_RUNTIME`：探测 worktree 构建 `/tmp/xss-build/dist/posts/xss2/index.html`，Chrome 打开后 SVG `onload` 执行；双引号包裹的 `onerror` 变体被属性转义中和，未执行（说明入口唯一）。脚本与产物摘要见证据目录 `runtime/xss.md`。
 
 ### 64. [该改] 音乐默认开启并每页 `client:load` 水合
 
@@ -562,15 +563,15 @@
 - **问题**：默认 `enable: true`、`provider: "mixed"`，且 `meting.id` 带非空默认值，`resolveMusicOptions` 不会短路；侧栏音乐以 `client:load` 水合，所有页面都下载播放器 chunk。`preload: "none"` 使网络请求推迟到交互，但“默认关闭时零包体”的要求已被违反。
 - **修**：默认改 `false`（与配置文档一致，见 66），或改为 `client:visible`/`client:idle` 且默认不挂载。
 - **不修**：每个访客为未使用的功能付出 JS 解析与执行成本。
-- **证据**：`VERIFIED_STATIC`；实际网络时序 `NOT_VERIFIED`（无 Chrome）。
+- **证据**：`VERIFIED_RUNTIME`：首页加载播放器 JS chunk，但 `preload:"none"` 下无音频/封面请求；配置默认值见静态证据。
 
-### 65. [该改] Umami 采集被 `shareUrl` 绑架
+### 65. [该改] Umami 采集被 `shareUrl` 绑架，文档化的最小配置不生效
 
-- **位置**：`src/config/umamiConfig.ts:26-35`；`src/layouts/Layout.astro:157`
-- **问题**：`resolveUmamiOptions` 在 `enable` 之后还要求 `shareUrl` 非空，否则返回 `null`。用户按常规只填 `websiteId` + `scriptUrl` 时，统计脚本完全不注入，且无提示；`shareUrl` 本是分享面板字段。
-- **修**：`shareUrl` 只门控分享入口，不门控采集；采集只看 `enable` + `websiteId`/`scriptUrl`。
-- **不修**：文档化的统计配置项填了也不生效。
-- **证据**：`VERIFIED_STATIC`。
+- **位置**：`src/config/umamiConfig.ts:26-35`；`src/layouts/Layout.astro:157`；`src/config/README.md:127`；`docs/umami-guide.md:53`、`:59`
+- **问题**：`resolveUmamiOptions` 在 `enable` 之后还要求 `shareUrl` 非空，否则返回 `null`，`Layout.astro` 据此完全不注入采集脚本。`shareUrl` 的文档语义是“分享面板链接”；指南又告诉用户只填 `websiteId` + `scriptUrl` 就能采集。结果：按最小配置接入的站点静默零数据，且无警告。
+- **修**：拆分两个门控——采集看 `enable` + `websiteId`/`scriptUrl`；分享面板才要求 `shareUrl`。若确实要求 `shareUrl`，删掉文档中的最小配置说法并在 `resolveUmamiOptions` 输出警告。
+- **不修**：文档与实现互相矛盾，用户无法通过配置判断统计为何为空。
+- **证据**：`VERIFIED_STATIC`（三处门控与两处文档逐行比对）。
 
 ### 66. [该改] 配置文档声称音乐默认关闭，代码默认开启
 
@@ -580,29 +581,28 @@
 - **不修**：配置文档失去可信度，零负担审计无法据文档判定。
 - **证据**：`VERIFIED_STATIC`。
 
-### 67. [可改] `IconButton` 默认触控面 40×40
+### 67. [可改] `IconButton` 默认触控面 40×40，低于 44px 增强目标
 
 - **位置**：`src/components/atoms/action/IconButton.svelte:23`、`:197-199`、`:221`、`:230-231`
-- **问题**：默认 `size="small"` 即 `2.5rem`（40px），移动端密集操作区低于 WCAG 2.5.5 的 44×44 建议；`rules/a11y.md` 未写死 44px，因此这是实践建议而非既有规范违规。
-- **修**：默认改 `medium`（44px），或小屏媒体查询提升到 `2.75rem`。
-- **不修**：触控误击率高于必要水平。
-- **证据**：`VERIFIED_STATIC`。
+- **问题**：默认 `size="small"` 即 `2.5rem`（40px）。WCAG 2.5.8（AA）要求 24×24，40px 已通过；2.5.5（AAA）要求 44×44，40px 未达。`rules/a11y.md` 没有 44px 条款，所以这是增强目标而非现行规范违规。M3E 的 `medium` 是 56px，不是 44px，不能作为最小改动。
+- **修**：保持 40px 视觉尺寸，用伪元素/负 margin 把命中区扩到 ≥44px；或在粗指针媒体查询下提升到 `2.75rem`。
+- **不修**：触控误击率高于必要水平，但未违反项目声明的 AA 基线。
+- **证据**：`VERIFIED_STATIC`（尺寸表与规则文件逐行核对）。
 
-### 68. [可改] 默认 `lang: "en"` 与中文模板内容不一致
+### 68. [可改] 默认 `lang: "en"` 与示例中文内容不一致
 
 - **位置**：`src/config/siteConfig.ts:30`
-- **问题**：主题面向中文内容，但 `lang` 默认 `en`；不改配置直接上线时 `<html lang="en">`，读屏按英语音素朗读中文，浏览器翻译提示也会误判。
-- **修**：默认改为与文档/i18n 主语言一致，或在初始化清单置顶提示。
-- **不修**：所有未改配置的中文站点都带错误的语言标记。
+- **问题**：示例内容以中文为主，`lang` 默认却是 `en`；不改配置直接上线时 `<html lang="en">`，读屏按英语音素朗读中文，浏览器翻译提示也可能误判。主题本身可用英文，故这是示例/初始化一致性问题，不是渲染缺陷。
+- **修**：初始化时根据内容语言写入 `lang`，或在 `README`/初始化输出置顶提示；保留 `en` 作为国际模板默认值也可接受。
+- **不修**：未改配置的中文站点带错误语言标记。
 - **证据**：`VERIFIED_STATIC`。
 
-### 69. [必改] CI 引用的 action 不是官方仓库，pin 与注释版本无法对应
+### 69. [已撤销 / INVALIDATED] 原“CI action 非官方仓库”判断不成立
 
-- **位置**：`.github/workflows/ci.yml:27`、`:70`、`:101`、`:143`、`:176`、`:212`、`:314`、`:373`；`:73`、`:104`、`:146`、`:179`、`:215`、`:317`、`:376`；`:79`、`:110`、`:151`、`:185`、`:221`、`:323`、`:382`；`content-validate.yml:55`、`:69`、`:79`；`deploy.yml.example:100`、`:109`、`:116`
-- **问题**：三条 `uses:` 分别指向 Checkout、pnpm 安装、Node 安装，但所有者与仓库名都不匹配各自官方 Marketplace action；注释却标 `# v7.0.1`/`# v6.1.0`/`# v7.1.0`，与 SHA 的对应关系在仓库内无法验证。这些 action 在 PR 上以仓库 token 权限执行。
-- **修**：换回 `actions` 与 `pnpm` 组织下的官方 action，逐个核对 SHA 与版本注释，并用 Dependabot/Renovate 固定。
-- **不修**：供应链信任建立在无法核验的仓库名上；一旦上游被替换，构建与发布凭据暴露。
-- **证据**：`VERIFIED_STATIC`（名称与注释）；是否已被利用 `INFERRED`，本轮未做外部归属核验。
+- **原判断**：`actions/checkout`、`pnpm/action-setup`、`actions/setup-node` 不是官方仓库，SHA 与注释版本无法对应；`deploy.yml.example` pin 错 action。
+- **复核**：三个 `uses:` 指向的 GitHub 仓库均真实存在，提交历史与标签和注释版本一致（`v7.0.1`/`v6.1.0`/`v7.1.0`）。`deploy.yml.example:116` 的 `0057852b…` 是 `actions/cache` v4.3.0，该步骤正是 “Restore build caches”，不是 artifact upload。原判断无法证明这些仓库是“非官方”，证据不足。
+- **结论**：撤销该发现，不计入严重度统计。供应链固定仍建议交给 Dependabot/Renovate 自动更新（见 90）。
+- **证据**：`VERIFIED_RUNTIME`（GitHub API 查询仓库与提交，2026-11-28）。
 
 ### 70. [该改] 主题引导脚本无 `try/catch`，禁用存储即整段失效
 
@@ -610,21 +610,21 @@
 - **问题**：内联脚本首行读 `localStorage`，后续读 `theme`、`hue`、`mc-motion`、`wallpaper-mode`、`texture-opacity` 均无保护。浏览器禁止站点数据时访问抛 `SecurityError`，`dark` 类、`--hue`、`--banner-height-extend` 全部不生效。
 - **修**：读取统一包一层 `try/catch`，失败时用 `DEFAULT_THEME` 与默认 hue 继续。
 - **不修**：隐私模式/企业策略下首屏主题错误、banner 高度塌陷。
-- **证据**：`VERIFIED_STATIC`。
+- **证据**：`VERIFIED_RUNTIME`（storage-denied 页面实测：主题/横幅类未生效且有 `SecurityError`；见证据目录 `runtime/out.json`）。
 
 ## 首选 10 处（按收益排序）
 
 | 序 | 为什么排前面 | 影响 |
 | --- | --- | --- |
 | 63 | JSON-LD 未转义 | 文章标题即可注入脚本 |
-| 69 | CI action 仓库名不可核验 | 构建凭据暴露面 |
+| 121 | `hidden` 相册进 sitemap 且无 `noindex` | 私密图集可被搜索收录 |
+| 97 | 同步裁剪把根级文件当内容仓所有 | 静默删除用户 `public/` 根文件 |
+| 71 | 视觉回归在 CI 永不执行 | 像素级回归零拦截 |
 | 21 | starter 判定只看 `.astro` | 污染用户 `src/assets` |
 | 22 | 字体子集缓存键缺源身份 | 静默发布旧字形 |
 | 23 | 流式 YAML 被追加重复键 | 改坏用户 `pnpm-workspace.yaml` |
 | 4 | 字段改写器穿透 fenced code | 代码示例被篡改 |
 | 15 | UTC 日历日 vs 站点时区瞬时 | 合法输入构建失败 |
-| 26 | 每次回首页泄漏列表 + observer | 内存单调上涨 |
-| 27 | 解锁后 TOC 双绑 | Back 要按两次 |
 | 29 | 弹窗跨导航 + 滚动锁 | 页面「卡死」 |
 
 ## 覆盖矩阵
@@ -633,29 +633,29 @@
 
 | 子系统 | 路径数 | 本轮覆盖 | 结论 |
 | --- | --- | --- | --- |
-| root | 61 | `package.json`、lockfile、`tsconfig.json`、`astro.config.mjs`、`playwright.config.ts` 逐文件读 | 部分 |
-| ci | 8 | `ci.yml` 全读，含 job 依赖、`continue-on-error`、Windows leg | 全覆盖 |
-| integration | 28 | `cli.mjs`、`index.ts`、`verify-peers.ts`、`version-range.mjs`、`fonts.ts` 静态全读 | 全覆盖（静态） |
-| config | 37 | 35 个模块的开关默认值全量 grep；关键类型契约逐文件对照 | 全覆盖（默认值/契约） |
-| types | 37 | i18n、font、sidebar、comment 契约抽读 | 部分 |
-| i18n | 15 | 10 locale × 318 key 全量脚本比对（缺/多/占位符） | 全覆盖（动态） |
-| utils | 93 | Swup 生命周期、URL、feed、masonry、code-tree、TOC 等 20 余文件逐文件读；其余按调用点抽查 | 部分 |
-| components/atoms | 68 | manifest 校验 + svelte-check + Icon/Button/Menu/ToggleButton 抽读 | 部分 |
-| components/molecules | 39 | TOC、SeriesCard、卡片、分页等 12 个逐文件读 | 部分 |
-| components/organisms | 44 | Search、Drawer、Music、Archive、FloatingControls、评论挂载等 10 个逐文件读 | 部分 |
+| root | 61 | G：57 全文 + 1 分组；构建、依赖与规范配置逐文件 | 全覆盖 |
+| ci | 8 | G 全文 + 各 job 实际执行结果对照 | 全覆盖 |
+| integration | 28 | F：`cli`、content sync、fonts、version-range 等逐文件 | 全覆盖 |
+| config | 37 | E：默认值与类型契约逐文件对照 | 全覆盖 |
+| types | 37 | A2：20 全文 + 29 分组（i18n/comment 契约） | 全覆盖（分组） |
+| i18n | 15 | 10 locale × 318 key 全量脚本比对 | 全覆盖（动态） |
+| utils | 93 | A1：93 文件逐文件阅读 | 全覆盖 |
+| components/atoms | 68 | B：15 全文 + 52 分组 + manifest/svelte-check | 全覆盖（分组） |
+| components/molecules | 39 | C：TOC、SeriesCard、卡片、分页等逐文件 | 全覆盖（分组） |
+| components/organisms | 44 | C：Search、Drawer、Music、Archive、评论挂载 | 全覆盖（分组） |
 | layouts | 2 | `Layout.astro` 全文、`BaseLayout` 引用链 | 全覆盖 |
-| pages | 29 | 路由参数、`getStaticPaths`、RSS/llms/sitemap 端点全量 grep + 关键页读 | 部分 |
-| styles | 37 | 仅经组件与 token 引用间接覆盖 | 未逐文件检查 |
-| markdown-plugins | 58 | 注册链 + fields/code-tree/admonition 等 8 个插件逐文件读 | 部分 |
-| scripts | 43 | anime、lighthouse、CI 辅助脚本读；`scripts/fonts/**` 未读 | 部分 |
-| tests | 161 | 82 个 `node:test` 文件动态执行；Playwright spec 因缺 Chrome 未执行 | 部分（动态） |
-| docs | 36 | SPEC、PLAN、`rules/`、packaging/markdown 文档抽读 | 部分 |
-| skills | 17 | `check-skills.mjs` 动态校验 13 skills / 172 路径引用 | 部分（结构） |
-| public | 76 | 只统计体积（37.4 MB），未审阅资产内容 | 未检查 |
-| src/assets | 10 | 只统计体积（16.8 MB） | 未检查 |
-| sample-content | 65 | 未作为产品逻辑阅读，仅作为构建输入 | 未检查 |
-| data | 10 | 未检查 | 未检查 |
-| components/other、src-other | 11 | 未检查 | 未检查 |
+| pages | 29 | D：40 路径（页面 + data）逐文件 | 全覆盖 |
+| styles | 37 | H：45 个样式文件全文 | 全覆盖 |
+| markdown-plugins | 58 | E：100 文件全文（插件 + 配置） | 全覆盖 |
+| scripts | 43 | F+H：构建、发布、字体、lighthouse、CI 辅助 | 全覆盖（分组） |
+| tests | 161 | I1/I2：全部 spec 与 fixture 阅读；Node 546 与 Playwright 动态执行（513/517，452 通过 / 12 失败 / 49 跳过 / 4 未执行） | 全覆盖（动态），失败项已归因到测试装置 |
+| docs | 36 | H：规则、打包、Markdown、设计文档全文/分组 | 全覆盖（分组） |
+| skills | 17 | `check-skills.mjs` 动态校验 13 skills / 172 引用 + G | 全覆盖（结构） |
+| public | 76 | K：112 个资产逐项核对体积、格式与引用 | 全覆盖 |
+| src/assets | 10 | K：同上（含图片 RIFF 尺寸解析） | 全覆盖 |
+| sample-content | 65 | K：逐篇/逐资源读取，并经受构建验证 | 全覆盖 |
+| data | 10 | D：逐文件 | 全覆盖 |
+| components/other、src-other | 11 | G 分组阅读 | 全覆盖（分组） |
 
 “未检查”不等于“无缺陷”；它只表示本轮没有证据支持任何结论（见文末）。
 
@@ -696,34 +696,35 @@
 
 | 维度 | 现状 | 判定 |
 | --- | --- | --- |
-| 类型安全 | `type-check` 10 errors；`as never` 至少 6 处；`getCollection` 泛型误用 | 不达标（31、25） |
-| 可访问性 | `<aside role="dialog">` 无 `aria-modal`/焦点陷阱；a11y spec 只在被注释掉的分支运行 | 不达标（34、43） |
-| 测试可信度 | 546 个 node 断言全绿；但 `pnpm test` 收集错乱、visual golden 被忽略、评论用例整段 `test.skip` | 部分可信（33、40、42） |
+| 类型安全 | 干净 worktree 未 `astro sync` 时 `type-check` 10 errors，sync 后 Node 24/26 均为 0；`as never` 至少 6 处；`getCollection` 泛型误用 | 部分达标（31、25） |
+| 可访问性 | `<aside role="dialog">` 无 `aria-modal`/焦点陷阱；a11y 扫描全局禁用 h1 规则；默认触控面 40px | 不达标（34、67、76） |
+| 测试可信度 | 546 个 node 断言全绿；但 `pnpm test` 收集错乱、视觉 spec 永不进 CI、子路径测试空通过、条件 skip 吞掉布局/音乐契约 | 部分可信（33、71–73） |
 | Lint | 唯一 CI lint 为 `continue-on-error`，本地命令默认 `--write` | 不达标（36） |
 | Svelte 5 迁移 | 100 warnings，含已弃用 `<slot>` 与 `state_referenced_locally` | 未完成（35） |
 | i18n | 10 locale × 318 key，缺失/多余/占位符差异均为 0 | 达标 |
 | 构建 | `astro check` 0 errors；生产构建成功；Atom/Markdown/skills/font schema 校验全绿 | 达标 |
 | 依赖与打包 | `check:package-manifest` 通过；但 `themePeers()` 与 `verify-peers` 口径不一致 | 部分（54） |
-| 文档一致性 | `AGENTS.md` 声称提交前 0 errors，与实测 `type-check`/`svelte-check` 冲突；注释引用已删符号 | 不达标（31、35、20） |
+| 文档一致性 | `AGENTS.md` 称提交前 0 errors，未写 `astro sync` 前置；文档仍指向不存在的样式导入；组件数量/动效时长过期 | 不达标（31、88、89） |
 
 ## 结论
 
-70 条：必改 12、该改 30、可改 28。三个系统性主题：
+125 条（含 1 条已撤销）：必改 10、该改 63、可改 52。四个系统性主题：
 
-1. **输出转义与供应链**：63 的 JSON-LD 注入、69 的不可核验 action 是唯二可直接升级为安全事故的条目。
-2. **集成 / 打包层会静默改变用户项目**：21、22、23、54–62，覆盖备份、依赖、配置判定与包体 61 MB。
-3. **持久 shell 与 Swup 生命周期没有统一所有权**：26、27、29、44–46，外加 28 的第三方默认值仍不可证。
+1. **输出转义是唯一可直接升级为安全事故的条目**：63 的 JSON-LD 注入已用真实 Chrome 执行验证；69 的“非官方 action”判断因仓库与提交均可核验而撤销。
+2. **集成 / 打包层会静默改变用户项目**：21、22、23、54–62、97，覆盖备份、依赖、配置判定、同步裁剪与包体 61 MB。
+3. **持久 shell 与 Swup 生命周期没有统一所有权**：26、29、44–46；28 的第三方默认值仍不可证。
+4. **测试门禁存在大量“看似有、实际不跑”**：71（视觉）、72（子路径）、76（h1）、43（a11y 仅在禁用腿）、40（无 trace）。
 
-内容管线的正确性缺陷集中在 4–9、15；`type-check`/`svelte-check` 红灯与 CI 门禁缺失（31–36）使这些问题无法在合并前暴露。测试数量不是问题，测试入口和门禁才是。
+内容管线的正确性缺陷集中在 4–9、15；`type-check`/`svelte-check` 的 Node 24 红灯已归因于缺失 `.astro` 生成物（31），执行 `astro sync` 后两种 Node 均为 0 errors。测试数量不是问题，入口与门禁才是。
 
 ## 未检查
 
-- **浏览器可观察行为**：Chrome 缺失，411 个使用 `channel: "chrome"` 的 Playwright 用例全部在 `browserType.launch` 阶段失败；通过的 79 条实际是被 Playwright 误收集执行的 `node:test`。焦点陷阱、滚动锁、Swup 动画竞态均无运行时证据。
-- **包模式消费者**：本仓库 `package.json` 无 `bin`/`main`/`exports`，npm 包由外部 `yCENzh/shirones` 组装；未运行其流水线，`NOT_VERIFIED`。
-- **Windows 专属路径**：CI Windows leg 只跑 4/82 个 node 测试；watcher 分隔符等结论为静态推断。
-- **Node 26**：全部动态结果来自 Node v24.22.3，低于 `engines.node >=26.13.0`。
+- **Windows 专属行为**：无 Windows runner 可用；`process.platform === "win32"` 分支（路径分隔符、watcher、权限）只做静态推断，`NOT_VERIFIED`。
+- **第三方服务的真实网络行为**：Twikoo/Giscus/Waline、Bangumi/Bilibili、Meting 均无凭据或未连接生产实例；只验证“关闭时零请求”和本地失败路径。
+- **部署面**：未执行 Vercel/EdgeOne 发布，也未验证真实域名下的 CSP、缓存头与重定向。
 - **28**：`<script is:inline>` 是否被 `@swup/astro` 重执行取决于第三方默认值，仓库内不可证。
-- **未逐文件检查**：`styles/`、`public/`、`sample-content/`、`data/`、`scripts/fonts/`、部分 atoms/organisms/pages，以及 `src/utils` 中未被调用点触达的实现。
+- **Playwright 尾部**：作业 60 分钟上限在第 513 个用例后终止，末 4 个用例（`waline.spec.ts`、`layout-stability.spec.ts` 末尾）未执行；49 个 `-` 是用例内条件 skip（Waline 需真实服务等），非本轮遗漏。视觉用例的 12 个失败已在基线生成后单跑复核（`verify26/playwright-summary.md`）。
+- **外部流水线的发布后半段**：`yCENzh/shirones` 在 dev smoke 阶段因 96 失败，tarball 安装后的 CLI/覆盖测试未能继续执行。
 
 ## 已排除候选（读过但不可报告）
 
@@ -731,3 +732,5 @@
 
 
 集成/打包复核另否决：未知命令 exit 0（`default:` 已设 `exitCode = 1`）、CLI 缺 `--dry-run`（未承诺）、obsolete icon sets 未自动删除（文案明示手工处理）、`ensureAstroConfig` 缺 `template/` 抛 ENOENT（入口已 `existsSync` 守卫）、`GlobalStyles`/`ButtonTag` 死引用（全仓零命中）、`info` 引擎版本误报（无可复现输入）、`preinstall: npx only-allow pnpm` 破坏非 pnpm 安装（未复现）、`content-validate.yml` 从未被调用（文件头声明供内容仓 `workflow_call`）、Biome 只扫 `src`（`package.json` 的 lint/format 同为 `./src`，范围一致）。
+
+再否决两条运行时候选：`pnpm lighthouse` 挂起（`scripts/lighthouse/run.mjs:57` 的 `await run(["astro","preview",...])` 在 Astro 7 下并不阻塞——preview 已 daemon 化，实测 `astro preview --port 4399` 打印 pid 后 exit 0，`waitForServer` 随后可达，`finally` 的 `preview stop` 负责收尾）；`hidden` 相册“生成详情页即泄漏”（`HiddenExample/info.json` 的原描述明示 “omitted from the index but remains available by direct URL”，故只保留 121 的 sitemap/`noindex` 收录面缺陷）。

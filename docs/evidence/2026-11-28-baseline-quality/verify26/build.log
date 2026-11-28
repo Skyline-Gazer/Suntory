@@ -1,0 +1,200 @@
+$ node scripts/content/sync.mjs && astro build && npx pagefind --site dist && node scripts/fonts/check-fonts.mjs
+12:41:36 [shirones] theme repository mode | content: /home/ian/workspace/Suntory-verify-26/src/content
+12:41:36 [shirones] [fonts] fetching Meting playlist text: https://api.injahow.cn/meting/?server=netease&type=playlist&id=14164869977&r=1795840896253
+12:41:36 [shirones] [fonts] collected text from 12 Meting remote songs
+12:41:36 [shirones] [fonts] collected 1949 unique characters
+12:41:40 [build] Waiting for integration "shirones", hook "astro:config:setup"...
+12:41:40 [shirones] [fonts] Yozai-Medium: 14.52 MB -> 371.3 KB (-97.5%) in 3860ms
+[moment-thumbnails] Reused thumbnail assets for 15 images.
+12:41:43 [content] Syncing content
+12:41:43 [content] Astro config changed
+12:41:43 [content] Clearing content store
+12:41:48 [content] Synced content
+12:41:48 [types] Generated 6.24s
+12:41:48 [build] output: "static"
+12:41:48 [build] mode: "static"
+12:41:48 [build] directory: /home/ian/workspace/Suntory-verify-26/dist/
+12:41:48 [build] Collecting build info...
+12:41:48 [build] ✓ Completed in 12.86s.
+12:41:48 [build] Building static entrypoints...
+12:41:56 [assets] Copying fonts (4 files)...
+12:42:00 [vite] ✓ built in 11.45s
+12:42:06 [WARN] [vite] [plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 1000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+12:42:06 [vite] ✓ built in 5.75s
+12:42:06 [build] Rearranging server assets...
+
+ generating static routes 
+12:42:07   ├─ /404.html (+461ms) 
+12:42:07   ├─ /about/index.html (+104ms) 
+12:42:07   ├─ /albums/ExternalExample/index.html (+103ms) 
+12:42:08   ├─ /albums/HiddenExample/index.html (+97ms) 
+12:42:08   ├─ /albums/AcgExample/index.html (+98ms) 
+12:42:08   ├─ /albums/EncryptedExample/index.html (+313ms) 
+12:42:08   ├─ /albums/index.html (+111ms) 
+12:42:08   ├─ /anime/index.html (+117ms) 
+12:42:08   ├─ /archive/index.html (+111ms) 
+12:42:08   ├─ /atom/index.html (+103ms) 
+12:42:09   ├─ /atom.xml (+115ms) 
+12:42:09   ├─ /categories/index.html (+100ms) 
+12:42:09   ├─ /compass/index.html (+104ms) 
+12:42:09   ├─ /devices/index.html (+111ms) 
+12:42:09   ├─ /friends/index.html (+96ms) 
+12:42:09   ├─ /games/index.html (+106ms) 
+12:42:09   ├─ /llms-full.txt (+16ms) 
+12:42:09   ├─ /llms.txt (+6ms) 
+12:42:09   ├─ /moments/index.html (+128ms) 
+12:42:09   ├─ /posts/guide/index.html (+136ms) 
+12:42:09   ├─ /posts/encrypted-demo/index.html (+214ms) 
+12:42:10   ├─ /posts/markdown-enhancements/index.html (+120ms) 
+12:42:10   ├─ /posts/audio-reader/index.html (+103ms) 
+12:42:10   ├─ /posts/collapse-panels/index.html (+101ms) 
+12:42:10   ├─ /posts/markdown-abbreviations/index.html (+101ms) 
+12:42:10   ├─ /posts/markdown-includes/index.html (+100ms) 
+12:42:10   ├─ /posts/marker-highlights/index.html (+102ms) 
+12:42:10   ├─ /posts/option-groups/index.html (+102ms) 
+12:42:10   ├─ /posts/spoilers/index.html (+100ms) 
+12:42:11   ├─ /posts/admonitions/index.html (+100ms) 
+12:42:11   ├─ /posts/content-annotations/index.html (+101ms) 
+12:42:11   ├─ /posts/steps/index.html (+102ms) 
+12:42:11   ├─ /posts/mdx-showcase/index.html (+144ms) 
+12:42:11   ├─ /posts/image-grid-demo/index.html (+108ms) 
+12:42:11   ├─ /posts/markdown-mermaid/index.html (+109ms) 
+12:42:11   ├─ /posts/markdown-extended/index.html (+104ms) 
+12:42:11   ├─ /posts/expressive-code/index.html (+103ms) 
+12:42:11   ├─ /posts/markdown/index.html (+102ms) 
+12:42:11   ├─ /posts/video/index.html (+100ms) 
+12:42:12   ├─ /projects/index.html (+101ms) 
+12:42:12   ├─ /robots.txt (+2ms) 
+12:42:12   ├─ /rss/index.html (+94ms) 
+12:42:12   ├─ /rss.xml (+78ms) 
+12:42:12   ├─ /series/markdown-syntax-guide/index.html (+88ms) 
+12:42:12   ├─ /series/media-embeds/index.html (+86ms) 
+12:42:12   ├─ /series/index.html (+91ms) 
+12:42:12   ├─ /skills/index.html (+107ms) 
+12:42:12   ├─ /tags/index.html (+87ms) 
+12:42:12   ├─ /timeline/index.html (+108ms) 
+12:42:12   ├─ /index.html (+123ms) 
+12:42:13   ├─ /2/index.html (+122ms) 
+12:42:13   ├─ /3/index.html (+103ms) 
+12:42:13 ✓ Completed in 6.61s.
+
+ generating optimized images 
+12:42:13 [vite] ✓ built in 176ms
+12:42:14   ▶ /_astro/default-portrait-1.D5AfS-Hs_Ilcys.webp (before: 138kB, after: 114kB) (+1.33s) (1/77)
+12:42:14   ▶ /_astro/landscape-3.r6gFk8gB_Z186q9b.webp (before: 115kB, after: 107kB) (+1.33s) (2/77)
+12:42:14   ▶ /_astro/square-1.Df5_v7b8_1ivlBT.webp (before: 326kB, after: 319kB) (+1.33s) (3/77)
+12:42:14   ▶ /_astro/square-3.DW4p19km_22LXjO.webp (before: 332kB, after: 321kB) (+1.33s) (4/77)
+12:42:14   ▶ /_astro/square-2.DEKWwL3t_2sYRz8.webp (before: 400kB, after: 394kB) (+1.33s) (5/77)
+12:42:15   ▶ /_astro/default-portrait-3.BKwuMfhx_1hDcny.webp (before: 344kB, after: 330kB) (+744ms) (6/77)
+12:42:15   ▶ /_astro/feature-landscape-1.CQ43LQej_9N1o7.webp (before: 64kB, after: 46kB) (+745ms) (7/77)
+12:42:15   ▶ /_astro/feature-landscape-2.LEz5rAa0_ZcdQE7.webp (before: 96kB, after: 69kB) (+864ms) (8/77)
+12:42:15   ▶ /_astro/landscape-1.DYNGlITy_ZMNe4P.webp (before: 582kB, after: 556kB) (+2.40s) (9/77)
+12:42:15   ▶ /_astro/landscape-2.C8jTurf1_aCBrU.webp (before: 539kB, after: 536kB) (+2.40s) (10/77)
+12:42:15   ▶ /_astro/mixed-square-2.DAmusdY0_ZKoO0s.webp (before: 66kB, after: 56kB) (+330ms) (11/77)
+12:42:15   ▶ /_astro/mixed-square-1.Bu6S_fEv_Z1tIAfn.webp (before: 153kB, after: 71kB) (+1.08s) (12/77)
+12:42:15   ▶ /_astro/mixed-square-3.B95pTANv_1xMfPN.webp (before: 99kB, after: 44kB) (+385ms) (13/77)
+12:42:16   ▶ /_astro/landscape-4.B_0McH7b_1j1f2X.webp (before: 226kB, after: 213kB) (+1.06s) (14/77)
+12:42:16   ▶ /_astro/square-4.BdmMYoJH_f8Nf.webp (before: 223kB, after: 217kB) (+1.27s) (15/77)
+12:42:17   ▶ /_astro/landscape-6.-zig-J4d_25sd6L.webp (before: 88kB, after: 81kB) (+1.61s) (16/77)
+12:42:17   ▶ /_astro/portrait-2.BqsI3XDZ_ZGmF6E.webp (before: 32kB, after: 29kB) (+1.13s) (17/77)
+12:42:17   ▶ /_astro/default-portrait-2.Dp0-dXgO_Z1ob8n9.webp (before: 682kB, after: 598kB) (+4.03s) (18/77)
+12:42:19   ▶ /_astro/portrait-3.DU18shjb_24PPMr.webp (before: 105kB, after: 101kB) (+2.99s) (19/77)
+12:42:19   ▶ /_astro/portrait-1.BMZOxicB_2stlO2.webp (before: 321kB, after: 287kB) (+3.88s) (20/77)
+12:42:20   ▶ /_astro/feature-landscape-3.B0e2eik5_Z2k3A94.webp (before: 535kB, after: 387kB) (+5.59s) (21/77)
+12:42:20   ▶ /_astro/portrait-4.CpJ3GnPC_Z1Q2mgO.webp (before: 442kB, after: 428kB) (+3.07s) (22/77)
+12:42:20   ▶ /_astro/portrait-5.Q8TO6l5d_2gPpmB.webp (before: 397kB, after: 378kB) (+3.07s) (23/77)
+12:42:20   ▶ /_astro/critical-2.DEwfHFRG_ZcmMk4.webp (before: 37kB, after: 34kB) (+1.12s) (24/77)
+12:42:20   ▶ /_astro/critical-1.BNVveQgX_Z1X87Gq.webp (before: 101kB, after: 96kB) (+3.55s) (25/77)
+12:42:21   ▶ /_astro/critical-3.CspLVlT3_1m69oN.webp (before: 132kB, after: 125kB) (+1.16s) (26/77)
+12:42:21   ▶ /_astro/extreme-2.FC2NLxwD_1SPNYx.webp (before: 130kB, after: 231kB) (+990ms) (27/77)
+12:42:21   ▶ /_astro/transparent-1.COt1jhzI_WtLI1.webp (before: 30kB, after: 30kB) (+636ms) (28/77)
+12:42:21   ▶ /_astro/portrait-6.Dq2SUVe2_Z1QtzwO.webp (before: 476kB, after: 449kB) (+4.20s) (29/77)
+12:42:22   ▶ /_astro/demo-avatar.B0TLgbTh_Z1BTJga.webp (before: 166kB, after: 14kB) (+678ms) (30/77)
+12:42:22   ▶ /_astro/1.BYNc7uBQ_egSfu.webp (before: 676kB, after: 153kB) (+882ms) (31/77)
+12:42:22   ▶ /_astro/dazbee.Ck4Hukb1_ZkD5Vu.webp (before: 19kB, after: 4kB) (+678ms) (32/77)
+12:42:24   ▶ /_astro/hitori.DYBDyoI1_2vAlvo.webp (before: 5kB, after: 3kB) (+3.14s) (33/77)
+12:42:24   ▶ /_astro/xryx.BynEIvPj_14YQjT.webp (before: 67kB, after: 4kB) (+2.62s) (34/77)
+12:42:24   ▶ /_astro/demo-avatar.B0TLgbTh_1Kppty.webp (before: 166kB, after: 4kB) (+2.61s) (35/77)
+12:42:24   ▶ /_astro/dazbee.Ck4Hukb1_1zWLrG.webp (before: 19kB, after: 1kB) (+2.61s) (36/77)
+12:42:24   ▶ /_astro/hitori.DYBDyoI1_Z1e72Ba.webp (before: 5kB, after: 1kB) (+112ms) (37/77)
+12:42:24   ▶ /_astro/xryx.BynEIvPj_2kWbw8.webp (before: 67kB, after: 1kB) (+104ms) (38/77)
+12:42:24   ▶ /_astro/demo-avatar.B0TLgbTh_4WeN3.webp (before: 166kB, after: 26kB) (+104ms) (39/77)
+12:42:24   ▶ /_astro/extreme-1.ByZfMdhp_Z1g1tAY.webp (before: 543kB, after: 1094kB) (+4.40s) (40/77)
+12:42:24   ▶ /_astro/cl.CmIDm8LQ_ZugKW3.webp (before: 6kB, after: 3kB) (+117ms) (41/77)
+12:42:26   ▶ /_astro/demo-avatar.B0TLgbTh_1YMm2F.webp (before: 166kB, after: 38kB) (+1.91s) (42/77)
+12:42:26   ▶ /_astro/1.gBuj2H5F_Z1R50l1.webp (before: 166kB, after: 93kB) (+1.91s) (43/77)
+12:42:26   ▶ /_astro/cover.CgGywNHJ_Z8d8nG.avif (before: 218kB, after: 14kB) (+1.92s) (44/77)
+12:42:26   ▶ /_astro/cl.CmIDm8LQ_2nCj4J.webp (before: 6kB, after: 1kB) (+1.91s) (45/77)
+12:42:29   ▶ /_astro/demo-avatar.B0TLgbTh_Z181774.webp (before: 166kB, after: 1kB) (+2.91s) (46/77)
+12:42:29   ▶ /_astro/1.BYNc7uBQ_2iL6p0.avif (before: 676kB, after: 58kB) (+7.53s) (47/77)
+12:42:31   ▶ /_astro/demo-avatar.B0TLgbTh_Z1FEDz4.webp (before: 166kB, after: 2kB) (+2.01s) (48/77)
+12:42:31   ▶ /_astro/cover.CgGywNHJ_Z1C6DG0.avif (before: 218kB, after: 39kB) (+4.91s) (49/77)
+12:42:31   ▶ /_astro/landscape-5.BClpGDSa_ZOqPcD.webp (before: 1340kB, after: 1263kB) (+15.90s) (50/77)
+12:42:33   ▶ /_astro/1.gBuj2H5F_Z1G9Y1v.avif (before: 166kB, after: 39kB) (+6.36s) (51/77)
+12:42:37   ▶ /_astro/cover.CgGywNHJ_28X28t.avif (before: 218kB, after: 67kB) (+5.79s) (52/77)
+12:42:39   ▶ /_astro/1.BYNc7uBQ_fvU9P.avif (before: 676kB, after: 75kB) (+9.79s) (53/77)
+12:42:42   ▶ /_astro/1.gBuj2H5F_xiwze.avif (before: 166kB, after: 53kB) (+9.27s) (54/77)
+12:42:45   ▶ /_astro/cover.CgGywNHJ_1J5iAj.avif (before: 218kB, after: 94kB) (+8.43s) (55/77)
+12:42:45   ▶ /_astro/cover.CgGywNHJ_Z1jeusg.webp (before: 218kB, after: 11kB) (+40ms) (56/77)
+12:42:45   ▶ /_astro/cover.CgGywNHJ_2h483m.webp (before: 218kB, after: 32kB) (+85ms) (57/77)
+12:42:46   ▶ /_astro/cover.CgGywNHJ_18EOxe.webp (before: 218kB, after: 53kB) (+224ms) (58/77)
+12:42:46   ▶ /_astro/cover.CgGywNHJ_IM604.webp (before: 218kB, after: 73kB) (+234ms) (59/77)
+12:42:46   ▶ /_astro/cover.CgGywNHJ_Z1JrNYX.jpg (before: 218kB, after: 13kB) (+19ms) (60/77)
+12:42:46   ▶ /_astro/cover.CgGywNHJ_1PPNvE.jpg (before: 218kB, after: 41kB) (+32ms) (61/77)
+12:42:46   ▶ /_astro/cover.CgGywNHJ_Z20GNqK.jpg (before: 218kB, after: 75kB) (+46ms) (62/77)
+12:42:46   ▶ /_astro/cover.CgGywNHJ_Z2pzwXU.jpg (before: 218kB, after: 112kB) (+49ms) (63/77)
+12:42:46   ▶ /_astro/cover.CgGywNHJ_dd266.jpg (before: 218kB, after: 193kB) (+40ms) (64/77)
+12:42:46   ▶ /_astro/cover.CgGywNHJ_2gSBRW.webp (before: 218kB, after: 28kB) (+66ms) (65/77)
+12:42:46   ▶ /_astro/cover.CgGywNHJ_ZjkBFy.webp (before: 218kB, after: 10kB) (+41ms) (66/77)
+12:42:46   ▶ /_astro/cover.CgGywNHJ_C48e5.webp (before: 218kB, after: 19kB) (+68ms) (67/77)
+12:42:47   ▶ /_astro/cover.CgGywNHJ_Zalklb.avif (before: 218kB, after: 8kB) (+765ms) (68/77)
+12:42:48   ▶ /_astro/cover.CgGywNHJ_L3pys.avif (before: 218kB, after: 16kB) (+1.49s) (69/77)
+12:42:51   ▶ /_astro/cover.CgGywNHJ_2pRTdk.avif (before: 218kB, after: 24kB) (+2.80s) (70/77)
+12:42:56   ▶ /_astro/extreme-3.C8NBEDJ2_ZJL09W.webp (before: 1614kB, after: 3817kB) (+36.37s) (71/77)
+12:42:58   ▶ /_astro/1.BYNc7uBQ_Z1NWWIx.avif (before: 676kB, after: 112kB) (+19.43s) (72/77)
+12:42:59   ▶ /_astro/1.BYNc7uBQ_M7tLL.webp (before: 676kB, after: 76kB) (+300ms) (73/77)
+12:42:59   ▶ /_astro/1.BYNc7uBQ_Z1g7Gso.webp (before: 676kB, after: 99kB) (+366ms) (74/77)
+12:43:01   ▶ /_astro/1.gBuj2H5F_19RhtS.avif (before: 166kB, after: 86kB) (+19.60s) (75/77)
+12:43:02   ▶ /_astro/1.gBuj2H5F_ZN5zh6.webp (before: 166kB, after: 45kB) (+264ms) (76/77)
+12:43:02   ▶ /_astro/1.gBuj2H5F_1qmVjD.webp (before: 166kB, after: 60kB) (+409ms) (77/77)
+12:43:02 ✓ Completed in 49.29s.
+
+12:43:02 [build] ✓ Completed in 1m 14s.
+12:43:02 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+12:43:02 [build] 47 page(s) built in 1m 26s
+12:43:02 [build] Complete!
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Running Pagefind v1.6.0 (Extended)
+Running from: "/home/ian/workspace/Suntory-verify-26"
+Source:       "dist"
+Output:       "dist/pagefind"
+
+[Walking source directory]
+Found 47 files matching **/*.{html}
+
+[Parsing files]
+Found a data-pagefind-body element on the site.
+↳ Ignoring pages without this tag.
+
+[Reading languages]
+Discovered 1 language: en
+
+[Building search indexes]
+Total: 
+  Indexed 1 language
+  Indexed 22 pages
+  Indexed 5852 words
+  Indexed 0 filters
+  Indexed 0 sorts
+
+Finished in 0.292 seconds
+[fonts:check] ✓ Passed! 4 custom font assets referenced (427.4 KB / 6144.0 KB budget):
+  - 4fbcbcf2dd23be2a.woff2: 13.7 KB
+  - 3e54ec9690211478.woff2: 371.3 KB
+  - 81133e6a08c1533e.woff2: 20.7 KB
+  - a2e0e7e2afbca078.woff2: 21.7 KB
