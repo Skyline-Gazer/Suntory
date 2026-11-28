@@ -15,11 +15,50 @@ async function compiledGiscusShellCss() {
 	return stylus.render(block[1]);
 }
 
+/** 解析编译后 CSS 的规则表：选择器 -> 声明映射（F-82 结构化断言）。 */
+function parseRules(css) {
+	const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
+	return new Map(
+		[...stripped.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((match) => [
+			match[1].trim(),
+			new Map(
+				match[2]
+					.split(";")
+					.map((declaration) => declaration.trim())
+					.filter(Boolean)
+					.map((declaration) => {
+						const separator = declaration.indexOf(":");
+						return [
+							declaration.slice(0, separator).trim(),
+							declaration.slice(separator + 1).trim(),
+						];
+					}),
+			),
+		]),
+	);
+}
+
 test("giscus iframe shell keeps both color schemes enabled", async () => {
 	const css = await compiledGiscusShellCss();
+	const rules = parseRules(css);
 
 	// 浏览器偏好暗色而站点为亮色时，light-only 的 iframe 会被 Chromium 强制铺上
 	// 不透明深色画布，评论区出现黑底（Shirone#80）。外壳必须声明 light dark。
-	assert.match(css, /\.giscus-frame\s*\{[^}]*color-scheme:\s*light dark\s*;/);
-	assert.doesNotMatch(css, /color-scheme:\s*(?:normal|only light)\s*;/);
+	const frameRules = [...rules.entries()].filter(([selector]) =>
+		selector.includes(".giscus-frame"),
+	);
+	assert.ok(frameRules.length > 0, ".giscus-frame rules must exist");
+	assert.ok(
+		frameRules.some(
+			([, declarations]) => declarations.get("color-scheme") === "light dark",
+		),
+		".giscus-frame must declare color-scheme: light dark",
+	);
+	for (const declarations of rules.values()) {
+		assert.ok(
+			declarations.get("color-scheme") !== "normal" &&
+				declarations.get("color-scheme") !== "only light",
+			"no rule may disable a color scheme (normal / only light)",
+		);
+	}
 });

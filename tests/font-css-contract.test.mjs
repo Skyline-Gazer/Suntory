@@ -6,27 +6,58 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-async function readSource(relativePath) {
-	return readFile(join(ROOT, relativePath), "utf8");
+/**
+ * 结构化解析 CSS 声明而非对源码整段做正则匹配（F-82）：
+ * 去掉注释后按声明语法切分，值与目标断言一一对应，重排/换行不再破坏断言。
+ */
+function parseDeclarations(css) {
+	const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
+	const declarations = new Map();
+	const declarationRe =
+		/(?<=[;{}])\s*(--[\w-]+|font-family)\s*:\s*([^;{}]+)\s*;/g;
+	for (const match of withoutComments.matchAll(declarationRe)) {
+		declarations.set(match[1], match[2].trim());
+	}
+	return declarations;
 }
+
+const EXPECTED_MONO_FAMILY =
+	"var(--m3e-font-mono-stack, var(--font-mono, var(--m3e-font-mono-fallback)))";
+const MONO_FAMILY_CONSUMERS = [
+	"--m3e-font-mono-stack",
+	"--m3e-font-mono-fallback",
+	"--font-mono",
+];
 
 describe("font CSS variable contract", () => {
 	it("keeps the composed mono stack one-way and acyclic", async () => {
-		const fontFaces = await readSource("src/styles/font-faces.css");
-		const main = await readSource("src/styles/main.css");
+		const fontFacesCss = await readFile(
+			join(ROOT, "src/styles/font-faces.css"),
+			"utf8",
+		);
+		const fontFaces = parseDeclarations(fontFacesCss);
+		const main = parseDeclarations(
+			await readFile(join(ROOT, "src/styles/main.css"), "utf8"),
+		);
 
-		assert.match(
-			fontFaces,
-			/--m3e-font-mono-family:\s*var\(--m3e-font-mono-stack,\s*var\(--font-mono,\s*var\(--m3e-font-mono-fallback\)\)\);/,
+		assert.equal(
+			fontFaces.get("--m3e-font-mono-family"),
+			EXPECTED_MONO_FAMILY,
 		);
-		assert.doesNotMatch(
-			fontFaces,
-			/--font-mono:\s*var\(--m3e-font-mono-family\)\s*;/,
-		);
-		assert.match(main, /--font-mono:\s*var\(--m3e-font-mono-fallback\)\s*;/);
+		// --m3e-font-mono-stack 由 Layout 在启用 CJK 补充时运行时注入，
+		// 这里只对静态声明了的消费方做禁环检查。
+		for (const consumer of MONO_FAMILY_CONSUMERS) {
+			const value = fontFaces.get(consumer) ?? main.get(consumer);
+			if (value === undefined) continue;
+			assert.ok(
+				!value.includes("--m3e-font-mono-family"),
+				`${consumer} must not reference --m3e-font-mono-family (would cycle)`,
+			);
+		}
+		assert.equal(main.get("--font-mono"), "var(--m3e-font-mono-fallback)");
 		assert.match(
-			fontFaces,
-			/font-family:\s*var\(--m3e-font-mono-family\)\s*!important;/,
+			fontFacesCss.replace(/\/\*[\s\S]*?\*\//g, ""),
+			/font-family:\s*var\(--m3e-font-mono-family\)\s*!important\s*;/,
 		);
 	});
 });
