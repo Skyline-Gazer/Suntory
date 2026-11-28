@@ -78,8 +78,22 @@ async function expectToolsBelowNavbar(page: Page, prefix: string) {
 		.toBeGreaterThanOrEqual(-1);
 }
 
-test.beforeAll(async () => {
+test.beforeAll(async ({ playwright }, testInfo) => {
 	await createPaginationPages();
+	// dev 模式下首页与分页路由都是按需编译的：冷编译耗时会计入用例自己的 30s
+	// 预算（CI 报在 page.goto("/") 的 load 等待上，而非分页行为本身失败）。
+	// 先用不执行页面脚本的独立请求预热路由，让断言只衡量真实的分页行为。
+	test.setTimeout(300_000);
+	const baseURL = testInfo.project.use.baseURL ?? "http://localhost:4321";
+	const warmup = await playwright.request.newContext({ baseURL });
+	try {
+		for (const path of ["/", "/2/"]) {
+			const response = await warmup.get(path, { timeout: 240_000 });
+			expect(response.status(), path).toBeLessThan(400);
+		}
+	} finally {
+		await warmup.dispose();
+	}
 });
 test.afterAll(async () => {
 	await removePaginationPages();
