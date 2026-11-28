@@ -21,6 +21,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const cliSource = join(ROOT, "src/integration/cli.mjs");
 const rangeSource = join(ROOT, "src/integration/version-range.mjs");
+const peerRangesSource = join(ROOT, "src/integration/peer-ranges.mjs");
 const peers = {
 	astro: "^7.4.5",
 	svelte: "^5.57.3",
@@ -54,6 +55,8 @@ function createFixture({
 	createPackageJson = true,
 	includeJsoncParser = true,
 	includeYaml = true,
+	/** `"peerDependencies"` (published shape) or `"dependencies"` (source-repo shape). */
+	themeDependencyField = "peerDependencies",
 } = {}) {
 	const root = mkdtempSync(join(tmpdir(), "shirones-cli-package-init-"));
 	const packageRoot = join(root, "node_modules", "shirones");
@@ -67,6 +70,7 @@ function createFixture({
 
 	copyFileSync(cliSource, join(packageRoot, "bin/cli.mjs"));
 	copyFileSync(rangeSource, join(packageRoot, "bin/version-range.mjs"));
+	copyFileSync(peerRangesSource, join(packageRoot, "bin/peer-ranges.mjs"));
 	if (includeJsoncParser) {
 		const jsoncParserRoot = findPackageRoot(
 			require.resolve("jsonc-parser"),
@@ -91,7 +95,7 @@ function createFixture({
 				version: "1.0.0",
 				type: "module",
 				packageManager: "pnpm@11.28.2",
-				peerDependencies: peers,
+				[themeDependencyField]: peers,
 			},
 			null,
 			2,
@@ -188,6 +192,27 @@ test("init creates a new ESM package manifest for an empty project", (t) => {
 		readFileSync(join(fixture.project, "package.json"), "utf8"),
 	);
 	assert.equal(pkg.type, "module");
+});
+
+test("init reads the theme's requirements from a source-repo shaped manifest", (t) => {
+	// Running `init` from a source checkout has no `peerDependencies`; the
+	// requirements live flat in `dependencies`. The CLI must repair the same
+	// six project-root requirements the published package would, or a fresh
+	// project misses e.g. `svelte` and fails its first build.
+	const fixture = createFixture({
+		createPackageJson: false,
+		themeDependencyField: "dependencies",
+	});
+	t.after(() => fixture.cleanup());
+
+	const result = fixture.runInit();
+	assert.equal(result.status, 0, result.stderr);
+	const pkg = JSON.parse(
+		readFileSync(join(fixture.project, "package.json"), "utf8"),
+	);
+	for (const [name, range] of Object.entries(peers)) {
+		assert.equal(pkg.dependencies[name], range);
+	}
 });
 
 test("help and info do not eagerly load the tsconfig parser", (t) => {
