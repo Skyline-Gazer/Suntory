@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 declare global {
 	interface Window {
 		__roCreated?: number;
+		__roLive?: () => number;
 		__swupContentReplaced?: boolean;
 		swup?: {
 			navigate: (url: string) => void;
@@ -174,17 +175,42 @@ test.describe("文章列表布局模式", () => {
 		await page.addInitScript(() => {
 			const Native = window.ResizeObserver;
 			let created = 0;
-			class Counting extends Native {
-				constructor(...args: ConstructorParameters<typeof ResizeObserver>) {
+			// F-26 关注的是"挂在瀑布流容器上的 observer 是否随导航叠加"。
+			// 第三方代码（expressive-code、MarkdownTableViewer）每次页面挂载
+			// 新建自己的实例是正常行为，因此不能按全局实例总数断言；这里只
+			// 跟踪仍活着的、观察 #post-list 的实例集合。
+			const live = new Set<ResizeObserver>();
+			class Tracking extends Native {
+				override observe(
+					target: Element,
+					options?: ResizeObserverOptions,
+				): void {
+					if (target.id === "post-list") live.add(this);
+					super.observe(target, options);
+				}
+				override disconnect(): void {
+					live.delete(this);
+					super.disconnect();
+				}
+				override unobserve(target: Element): void {
+					if (target.id === "post-list") live.delete(this);
+					super.unobserve(target);
+				}
+			}
+			// addInitScript 编译后为 JS：保留 __roCreated 供其他断言/调试使用
+			window.ResizeObserver = class Counting extends Tracking {
+				constructor(
+					...args: ConstructorParameters<typeof ResizeObserver>
+				) {
 					super(...args);
 					window.__roCreated = ++created;
 				}
-			}
-			window.ResizeObserver = Counting;
+			};
+			window.__roLive = () => live.size;
 		});
 		await page.goto("/");
-		await page.waitForFunction(() => Boolean(window.__roCreated));
-		const before = await page.evaluate(() => window.__roCreated);
+		await page.waitForFunction(() => (window.__roLive?.() ?? 0) > 0);
+		const onHome = await page.evaluate(() => window.__roLive?.() ?? -1);
 
 		// 注册 content:replace 标记钩子（须在导航前注册——Swup 4.10 的
 		// content:replace 可能在 waitForURL 返回前就已触发，迟到的一次性
@@ -200,10 +226,20 @@ test.describe("文章列表布局模式", () => {
 		await page.waitForFunction(
 			() => window.__swupContentReplaced === true,
 		);
+		// guide 页没有 #post-list：旧容器断开后实时观察数应回到 0（或保持单实例）
+		const onGuide = await page.evaluate(() => window.__roLive?.() ?? -1);
+		expect(onGuide).toBeLessThanOrEqual(1);
 		await page.evaluate(() => window.swup?.navigate("/"));
 		await page.waitForFunction(() => window.location.pathname === "/");
-
-		const after = await page.evaluate(() => window.__roCreated);
-		expect(after).toBe(before);
+		await page.waitForFunction(
+			() => window.location.pathname === "/" && Boolean(document.querySelector("#post-list")),
+		);
+		await page.waitForFunction(() => (window.__roLive?.() ?? 0) > 0);
+		const afterBack = await page.evaluate(() => window.__roLive?.() ?? -1);
+		// 往返导航后 #post-list 上仍只有一个活的 observer（复用，不叠加）
+		expect(onHome).toBe(1);
+		expect(afterBack).toBe(1);
+		const liveSettled = await page.evaluate(() => window.__roLive?.() ?? -1);
+		expect(liveSettled).toBe(1);
 	});
 });
