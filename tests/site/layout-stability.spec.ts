@@ -35,6 +35,22 @@ declare global {
 	}
 }
 
+/** 入场动画是否已收敛。只判定真正参与渲染的元素：位于 `display:none` 子树里的
+ * 元素浏览器不会为它创建 CSS Animation，opacity 永远停在动画起始值 0，要求它们
+ * 「动画播完」根本无法满足（侧栏过滤后的隐藏 widget、`lg:hidden` 的移动端 footer
+ * 都属于此类）。 */
+async function waitForOnloadAnimations(page: Page) {
+	await page.waitForFunction(() =>
+		[...document.querySelectorAll(".onload-animation")].every(
+			(el) =>
+				!el.checkVisibility({
+					checkVisibilityCSS: true,
+					checkContentVisibility: true,
+				}) || getComputedStyle(el).opacity === "1",
+		),
+	);
+}
+
 async function waitForLayoutReady(page: Page) {
 	await page.waitForFunction(() =>
 		getComputedStyle(document.documentElement)
@@ -43,10 +59,13 @@ async function waitForLayoutReady(page: Page) {
 			.startsWith("#"),
 	);
 	await page.waitForFunction(() => !!document.getElementById("main-grid"));
-	// 字体与 onload 动效收敛后重排才结束：等 webfont 就绪 + 一帧渲染
+	// 字体与 onload 动效收敛后重排才结束：等 webfont 就绪 + 一帧渲染，再等入场
+	// 动画播完。直接加载的页面同样会跑 onload 动画，不等就会把动画中间态的位移
+	// 当成稳定布局采进基线，让偏移/CLS 断言随调度时序抖动（F-80）。
 	await page.evaluate(() =>
 		document.fonts.ready.then(() => new Promise(requestAnimationFrame)),
 	);
+	await waitForOnloadAnimations(page);
 }
 
 async function readGridGeometry(page: Page): Promise<GridGeometry> {
@@ -69,18 +88,7 @@ async function navigateTo(page: Page, path: string) {
 	await page.evaluate((target) => window.swup?.navigate(target), path);
 	await page.waitForFunction((target) => location.pathname === target, path);
 	// Swup 生命周期与 onload 动效收敛：新页面的入场动画播放完毕（opacity 到 1）。
-	// 只判定真正参与渲染的元素：位于 `display:none` 子树里的元素浏览器不会为它
-	// 创建 CSS Animation，opacity 永远停在动画起始值 0，要求它们「动画播完」根本
-	// 无法满足（侧栏过滤后的隐藏 widget、`lg:hidden` 的移动端 footer 都属于此类）。
-	await page.waitForFunction(() =>
-		[...document.querySelectorAll(".onload-animation")].every(
-			(el) =>
-				!el.checkVisibility({
-					checkVisibilityCSS: true,
-					checkContentVisibility: true,
-				}) || getComputedStyle(el).opacity === "1",
-		),
-	);
+	await waitForOnloadAnimations(page);
 }
 
 /** 页面内容是否装得下视口（装得下时浏览器默认不会给滚动条） */
