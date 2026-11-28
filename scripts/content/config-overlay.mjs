@@ -478,10 +478,12 @@ export function syncUserConfig({
 		let restored = false;
 		restoreNow = () => {
 			if (restored) return true;
-			restored = true;
 			try {
 				if (existedBefore) writeAtomically(targetPath, current);
 				else rmSync(targetPath, { force: true });
+				// 只有真正还原成功才算完成：失败时保留状态，让调用方与信号守卫
+				// 各自再试一次并把残留大声报出来（F-81）。
+				restored = true;
 				return true;
 			} catch (error) {
 				console.error(
@@ -490,30 +492,40 @@ export function syncUserConfig({
 				return false;
 			}
 		};
+		const signalHandlers = new Map();
 		for (const signal of ["SIGINT", "SIGTERM"]) {
-			process.once(signal, () => {
+			const onSignal = () => {
 				if (restoreNow()) process.kill(process.pid, signal);
 				else process.exit(1);
-			});
+			};
+			process.once(signal, onSignal);
+			signalHandlers.set(signal, onSignal);
 		}
 		const exitHandler = () => {
 			restoreNow();
 		};
 		process.once("exit", exitHandler);
-		// 只注销 exit 钩子；SIGINT/SIGTERM 的 once 处理器故意保留——若信号落在
-		// typeCheckModule 的 execFileSync 阻塞期间，Node 只在事件循环恢复后才投递，
-		// 且循环若无后续工作会在投递前退出（信号被吞、进程以 0 退出）。setImmediate
-		// 给排队信号一个循环回合，让处理器跑幂等还原并按原信号退出（F-81）。
+		// 让出一个循环回合后再摘掉「全部」监听：信号若落在 typeCheckModule 的
+		// execFileSync 阻塞期间，Node 只在事件循环恢复后才投递它，这一回合就是给它
+		// 的投递机会（F-81）；届时还原已完成，守卫是幂等空操作，进程仍按原信号退出。
+		// 关键在于必须连信号监听一起摘掉——否则 astro watch 的反复同步会累积监听器，
+		// 残留的旧监听还会用上一轮的快照覆盖刚生成的新配置。
 		cleanupHandlers = () => {
-			process.removeListener("exit", exitHandler);
-			setImmediate(() => {});
+			setImmediate(() => {
+				process.removeListener("exit", exitHandler);
+				for (const [signal, handler] of signalHandlers) {
+					process.removeListener(signal, handler);
+				}
+			});
 		};
 	}
-	if (changed) {
-		mkdirSync(dirname(targetPath), { recursive: true });
-		writeAtomically(targetPath, source);
-	}
 	try {
+		// 落盘也放进 try/finally：写入失败时同样要注销监听，且绝不让 exit 钩子
+		// 留在进程上——watch 模式下它会用这次（未写入成功）的快照去改下次的配置。
+		if (changed) {
+			mkdirSync(dirname(targetPath), { recursive: true });
+			writeAtomically(targetPath, source);
+		}
 		// 校验读的是磁盘上的文件，所以必须发生在落盘之后。
 		if (needsCheck) {
 			typeCheckModule(root, lineOwners);
@@ -527,10 +539,16 @@ export function syncUserConfig({
 			}
 		}
 	} finally {
-		// dry-run 先写后还原，净效果仍是「校验了，但没改动仓库」。
-		// 先注销信号守卫再还原，避免守卫与正常路径重复还原。
+		// dry-run 先写后还原，净效果仍是「校验了，但没改动仓库」。还原必须早于注销
+		// 监听：这样排队信号的投递窗口里文件已复原，守卫只是幂等空操作。
+		if (dryRun && changed) {
+			if (!restoreNow()) {
+				throw new Error(
+					`config-overlay: dry-run 无法还原 ${targetPath}，请手动恢复`,
+				);
+			}
+		}
 		cleanupHandlers?.();
-		if (dryRun && changed) restoreNow?.();
 	}
 
 	const files = entries.map((entry) => entry.file);
