@@ -61,3 +61,53 @@ test("throws a helpful error when no parser is configured", () => {
 		/Markdown 解析器配置完成/,
 	);
 });
+
+test("longer fence is not closed by a shorter marker (F-18)", () => {
+	const source = [
+		"````md",
+		"4:5 stays",
+		"```",
+		"6:7 stays too",
+		"````",
+		"",
+		"7:8 escapes",
+	].join("\n");
+	assert.equal(
+		escapeNumericColons(source),
+		[
+			"````md",
+			"4:5 stays",
+			"```",
+			"6:7 stays too",
+			"````",
+			"",
+			"7\\:8 escapes",
+		].join("\n"),
+	);
+});
+
+test("keeps indented code blocks verbatim (F-111)", () => {
+	const source = ["paragraph", "", "    code 12:30 here", "", "text 16:9"].join(
+		"\n",
+	);
+	assert.equal(
+		escapeNumericColons(source),
+		["paragraph", "", "    code 12:30 here", "", "text 16\\:9"].join("\n"),
+	);
+});
+
+test("keeps autolink urls verbatim (F-111)", () => {
+	const source = "dev server at <http://127.0.0.1:8080> and text 16:9";
+	assert.equal(
+		escapeNumericColons(source),
+		"dev server at <http://127.0.0.1:8080> and text 16\\:9",
+	);
+});
+
+test("escapes continuation lines of a paragraph normally (F-111)", () => {
+	const source = ["- item one", "      continued 3:4 ratio"].join("\n");
+	assert.equal(
+		escapeNumericColons(source),
+		["- item one", "      continued 3\\:4 ratio"].join("\n"),
+	);
+});

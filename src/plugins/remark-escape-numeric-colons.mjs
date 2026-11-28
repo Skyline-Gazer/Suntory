@@ -6,15 +6,26 @@
  * 这里在 Markdown 解析前把「数字:数字」中的冒号替换为 `\:` 转义写法；
  * Markdown 渲染 `\:` 时正常输出 `:`，作者可见文本保持不变。
  *
- * 反引号包裹的行内代码与围栏代码块（``` / ~~~）不参与替换，原样保护。
+ * 围栏代码块（``` / ~~~）、行内代码、缩进代码块与 `<…>` autolink 不参与替换，原样保护。
  */
 
-/** 匹配围栏代码块（``` / ~~~）与行内代码段；捕获组之外的片段才是普通文本 */
-const CODE_SEGMENT_PATTERN =
-	/(`{3,}[\s\S]*?`{3,}|~{3,}[\s\S]*?~{3,}|`+[^`\n]*`+)/g;
+const FENCE_OPENER = /^ {0,3}(`{3,}|~{3,})/;
+const FENCE_CLOSER = /^ {0,3}(`{3,}|~{3,})[\t ]*$/;
+const INDENTED_CODE_LINE = /^(?: {4,}|\t)/;
+const INLINE_SPAN = /(`+[^`\n]*`+|<[a-z][a-z0-9+.-]*:[^\s<>]*>)/i;
 
 /** 仅匹配两侧均为数字的冒号（比例写法） */
 const NUMERIC_COLON_PATTERN = /(?<=\d):(?=\d)/g;
+
+function escapeOutsideInlineSpans(line) {
+	return line
+		.split(INLINE_SPAN)
+		.map((part, index) =>
+			// split 带捕获组时奇数下标为行内代码 / autolink 片段，保持原样
+			index % 2 === 0 ? part.replace(NUMERIC_COLON_PATTERN, "\\:") : part,
+		)
+		.join("");
+}
 
 /**
  * 对 Markdown 源码执行比例冒号转义。
@@ -23,12 +34,50 @@ const NUMERIC_COLON_PATTERN = /(?<=\d):(?=\d)/g;
  * @returns {string} 转义后的源码。
  */
 export function escapeNumericColons(source) {
+	let fence = null;
+	let inIndentedCode = false;
+	let prevBlank = true;
 	return source
-		.split(CODE_SEGMENT_PATTERN)
-		.map((segment, index) =>
-			// split 带捕获组时奇数下标为代码段，保持原样
-			index % 2 === 0 ? segment.replace(NUMERIC_COLON_PATTERN, "\\:") : segment,
-		)
+		.split(/(\r?\n)/)
+		.map((part) => {
+			if (part === "\n" || part === "\r\n") return part;
+
+			if (fence) {
+				const closer = part.match(FENCE_CLOSER);
+				if (
+					closer &&
+					closer[1][0] === fence.character &&
+					closer[1].length >= fence.length
+				) {
+					fence = null;
+				}
+				return part;
+			}
+
+			const opener = part.match(FENCE_OPENER);
+			if (opener) {
+				fence = { character: opener[1][0], length: opener[1].length };
+				inIndentedCode = false;
+				prevBlank = false;
+				return part;
+			}
+
+			if (/^[\t ]*$/.test(part)) {
+				prevBlank = true;
+				inIndentedCode = false;
+				return part;
+			}
+
+			// 缩进代码块与 autolink 不解析反斜杠转义，注入 \: 会破坏输出
+			if (INDENTED_CODE_LINE.test(part) && (prevBlank || inIndentedCode)) {
+				inIndentedCode = true;
+				return part;
+			}
+
+			prevBlank = false;
+			inIndentedCode = false;
+			return escapeOutsideInlineSpans(part);
+		})
 		.join("");
 }
 
