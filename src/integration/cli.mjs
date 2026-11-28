@@ -25,6 +25,7 @@ import {
 	rename,
 	writeFile,
 } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -450,8 +451,12 @@ async function ensurePackageJson(
 			// disjoint and both get rewritten here, while `^7.3.0` for
 			// `^7.3.5` keeps a valid intersection and is left alone.
 			if (!rangesIntersect(declared, range)) {
-				pkg.dependencies[dep] = range;
-				delete pkg.devDependencies[dep];
+				// Bump in place: a devDependency the theme no longer shares a
+				// version with stays a devDependency instead of silently
+				// becoming a production dependency.
+				const inDev = !pkg.dependencies[dep];
+				pkg[inDev ? "devDependencies" : "dependencies"][dep] = range;
+				if (!inDev) delete pkg.devDependencies[dep];
 				upgradedDeps.push({ dep, from: declared, to: range });
 				changed = true;
 			}
@@ -806,9 +811,26 @@ function inferJsoncFormattingOptions(source) {
 	};
 }
 
+/**
+ * The theme's real install location, resolved through Node's own lookup so
+ * pnpm workspaces and non-hoisted layouts find it. Falls back to the classic
+ * `node_modules` layout guess when resolution fails (e.g. the package does
+ * not export its `package.json` subpath).
+ */
+function resolveThemeSource(packageName) {
+	try {
+		const pkgPath = createRequire(join(CWD, "package.json")).resolve(
+			`${packageName}/package.json`,
+		);
+		return join(dirname(pkgPath), "src");
+	} catch {
+		return resolve(CWD, "node_modules", packageName, "src");
+	}
+}
+
 function getThemeTsConfigPaths(packageName, baseUrl) {
 	const baseDirectory = resolve(CWD, baseUrl);
-	const themeSource = resolve(CWD, "node_modules", packageName, "src");
+	const themeSource = resolveThemeSource(packageName);
 	const relativeSource = relative(baseDirectory, themeSource).replaceAll(
 		"\\",
 		"/",
@@ -1201,14 +1223,14 @@ async function ensureAstroConfig(packageName, { force }) {
 
 		if (status === "wired" && !force) {
 			log.skip(`${name} already wires the theme in`);
-			return;
+			return "wired";
 		}
 		if (status === "uncertain" && !force) {
 			log.warn(
 				`${name} may wire ${packageName} indirectly, but init could not confirm ` +
 					"its registration; left it unchanged — check that the theme is registered.",
 			);
-			return;
+			return "uncertain";
 		}
 
 		const saved = await backup(name);
@@ -1223,6 +1245,7 @@ async function ensureAstroConfig(packageName, { force }) {
 
 	await cp(join(TEMPLATE_DIR, "astro.config.mjs"), target, { force: true });
 	log.ok("astro.config.mjs");
+	return "wired";
 }
 
 /**
@@ -1307,8 +1330,8 @@ async function clearStarterFiles() {
 	// A `src/pages/` that still holds routes shadows the theme's own pages.
 	const pagesDir = join(CWD, "src/pages");
 	if (existsSync(pagesDir)) {
-		const leftovers = (await readdir(pagesDir)).filter(
-			(name) => !name.startsWith("."),
+		const leftovers = (await listRelative(pagesDir)).filter(
+			(rel) => !rel.split(/[\\/]/).some((seg) => seg.startsWith(".")),
 		);
 		if (leftovers.length > 0) {
 			log.warn(
@@ -1721,7 +1744,9 @@ async function checkAndUpdate(packageName, { apply, restorePublic }) {
 	// The remaining pieces are idempotent: they only add what is missing.
 	// Run on `--update` even when the config is clean, so deleted root files
 	// and `src/icons/` come back too.
-	await ensureAstroConfig(packageName, { force: false });
+	const astroConfigStatus = await ensureAstroConfig(packageName, {
+		force: false,
+	});
 	await copyEntry(
 		join(TEMPLATE_DIR, "src/content.config.ts"),
 		join(CWD, "src/content.config.ts"),
@@ -1748,6 +1773,13 @@ async function checkAndUpdate(packageName, { apply, restorePublic }) {
 		log.skip("dependencies already declared");
 	}
 
+	if (astroConfigStatus === "uncertain") {
+		log.warn(
+			"astro.config registration could not be confirmed — verify that the theme is registered before building.",
+		);
+		process.exitCode = 1;
+		return;
+	}
 	if (!clean)
 		console.log(`\n${colours.green}${colours.bold}Done.${colours.reset}\n`);
 }
@@ -1827,7 +1859,7 @@ async function init(args) {
 		join(CWD, "src/content.config.ts"),
 		{ force },
 	);
-	await ensureAstroConfig(packageName, { force });
+	const astroConfigStatus = await ensureAstroConfig(packageName, { force });
 
 	// 3b. Starter files from `pnpm create astro` shadow the theme.
 	await clearStarterFiles();
@@ -1858,6 +1890,14 @@ async function init(args) {
   ${colours.dim}If that fails: corepack pnpm dev${colours.reset}
   ${colours.dim}If that also fails: npx --yes pnpm@${pin.spec} dev${colours.reset}`
 		: `  ${colours.dim}pnpm dev${colours.reset}`;
+
+	if (astroConfigStatus === "uncertain") {
+		log.warn(
+			"astro.config registration could not be confirmed — verify that the theme is registered before building.",
+		);
+		process.exitCode = 1;
+		return;
+	}
 
 	console.log(`
 ${colours.green}${colours.bold}Done.${colours.reset} ${postCount} example content files installed.

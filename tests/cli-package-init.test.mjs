@@ -481,7 +481,7 @@ test("init adds aliases to JSONC tsconfig and preserves comments", (t) => {
 	assert.deepEqual(parseErrors, []);
 	assert.equal(parsed.compilerOptions.baseUrl, ".");
 	assert.deepEqual(parsed.compilerOptions.paths["@/*"], [
-		"./node_modules/shirones/src/*",
+		"../node_modules/shirones/src/*",
 	]);
 });
 
@@ -502,7 +502,7 @@ test("init preserves a tsconfig BOM and tab indentation", (t) => {
 	});
 	assert.deepEqual(parseErrors, []);
 	assert.deepEqual(parsed.compilerOptions.paths["@/*"], [
-		"./node_modules/shirones/src/*",
+		"../node_modules/shirones/src/*",
 	]);
 });
 
@@ -528,7 +528,7 @@ test("init resolves added paths relative to an existing baseUrl and keeps four-s
 	});
 	assert.deepEqual(parseErrors, []);
 	assert.deepEqual(parsed.compilerOptions.paths["@/*"], [
-		"../node_modules/shirones/src/*",
+		"../../node_modules/shirones/src/*",
 	]);
 });
 
@@ -632,7 +632,8 @@ test("an Astro config with a locally imported integration is preserved as uncert
 	t.after(() => fixture.cleanup());
 
 	const result = fixture.runInit();
-	assert.equal(result.status, 0, result.stderr);
+	assert.equal(result.status, 1, result.stderr);
+	assert.doesNotMatch(result.stdout, /Done\./);
 	assert.match(result.stdout, /may wire shirones indirectly/);
 	assert.equal(
 		readFileSync(join(fixture.project, "astro.config.mjs"), "utf8"),
@@ -647,7 +648,8 @@ test("an Astro config re-exporting a local base config is preserved as uncertain
 	t.after(() => fixture.cleanup());
 
 	const result = fixture.runInit();
-	assert.equal(result.status, 0, result.stderr);
+	assert.equal(result.status, 1, result.stderr);
+	assert.doesNotMatch(result.stdout, /Done\./);
 	assert.match(result.stdout, /may wire shirones indirectly/);
 	assert.equal(
 		readFileSync(join(fixture.project, "astro.config.mjs"), "utf8"),
@@ -662,7 +664,8 @@ test("a package re-export is preserved as uncertain", (t) => {
 	t.after(() => fixture.cleanup());
 
 	const result = fixture.runInit();
-	assert.equal(result.status, 0, result.stderr);
+	assert.equal(result.status, 1, result.stderr);
+	assert.doesNotMatch(result.stdout, /Done\./);
 	assert.match(result.stdout, /may wire shirones indirectly/);
 	assert.equal(
 		readFileSync(join(fixture.project, "astro.config.mjs"), "utf8"),
@@ -810,4 +813,56 @@ test("init leaves a starter asset path it cannot read", (t) => {
 	assert.equal(result.status, 0, result.stderr);
 	assert.equal(existsSync(unreadable), true);
 	assert.match(result.stdout, /could not be read/);
+});
+
+test("init reports nested starter pages as leftovers, not just top-level files", (t) => {
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	mkdirSync(join(fixture.project, "src/pages/blog"), { recursive: true });
+	writeFileSync(
+		join(fixture.project, "src/pages/blog/[tag].astro"),
+		"---\n---\n",
+	);
+
+	const result = fixture.runInit();
+	assert.equal(result.status, 0, result.stderr);
+	assert.match(result.stdout, /blog\/\[tag\]\.astro/);
+});
+
+test("init bumps an outdated devDependency in place instead of moving it", (t) => {
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	// A project that keeps astro in devDependencies pins an outdated range;
+	// the bump must not silently promote it to a production dependency.
+	const projectPackage = {
+		name: "existing-astro-project",
+		version: "1.0.0",
+		private: true,
+		type: "module",
+		packageManager: "pnpm@11.28.2",
+		dependencies: {
+			shirones: "^1.0.0",
+			svelte: peers.svelte,
+			"@astrojs/svelte": peers["@astrojs/svelte"],
+		},
+		devDependencies: {
+			astro: "5.0.0",
+			sharp: peers.sharp,
+			"@astrojs/check": peers["@astrojs/check"],
+			typescript: peers.typescript,
+		},
+	};
+	writeFileSync(
+		join(fixture.project, "package.json"),
+		`${JSON.stringify(projectPackage, null, 2)}\n`,
+	);
+
+	const result = fixture.runInit();
+	assert.equal(result.status, 0, result.stderr);
+	const pkg = JSON.parse(
+		readFileSync(join(fixture.project, "package.json"), "utf8"),
+	);
+	assert.equal(pkg.devDependencies.astro, peers.astro);
+	assert.equal(pkg.dependencies.astro, undefined);
+	assert.equal(pkg.dependencies.svelte, peers.svelte);
 });
