@@ -48,6 +48,17 @@ export function parseCompleted(line) {
 
 // 只跑一次 svelte-check（约 15s），两个用例共享结果。
 let resultPromise;
+/** 解析 WARNING 行中的 JSON 编码路径，并把 Windows 反斜杠归一化为正斜杠。 */
+export function parseFlagged(out) {
+	return [...out.matchAll(/WARNING "([^"]+)"/g)].map((m) => {
+		try {
+			return JSON.parse(`"${m[1]}"`).replaceAll("\\", "/");
+		} catch {
+			return m[1].replaceAll("\\", "/");
+		}
+	});
+}
+
 const runCheck = () => {
 	resultPromise ??= Promise.resolve().then(() => {
 		// 通过 Node 运行包内 JS CLI：Windows 无法直接执行无扩展名的 .bin shim；
@@ -77,7 +88,7 @@ const runCheck = () => {
 			errors: Number.NaN,
 			warnings: Number.NaN,
 		};
-		const flagged = [...out.matchAll(/WARNING "([^"]+)"/g)].map((m) => m[1]);
+		const flagged = parseFlagged(out);
 		return { errors, warnings, flagged };
 	});
 	return resultPromise;
@@ -120,4 +131,13 @@ test("F-35: COMPLETED 行解析（计数位于标签前）", () => {
 		{ errors: 0, warnings: 59, filesWithProblems: 29 },
 	);
 	assert.equal(parseCompleted("noise without completion"), null);
+});
+
+test("F-35: 诊断路径解码与归一化（Windows / POSIX）", () => {
+	const windows =
+		'1795 WARNING "src\\\\components\\\\x.svelte" 1:1 "Unused CSS selector"';
+	const posix =
+		'1795 WARNING "src/components/x.svelte" 1:1 "Unused CSS selector"';
+	assert.deepEqual(parseFlagged(windows), ["src/components/x.svelte"]);
+	assert.deepEqual(parseFlagged(posix), ["src/components/x.svelte"]);
 });
