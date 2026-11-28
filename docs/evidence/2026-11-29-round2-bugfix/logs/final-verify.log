@@ -1,0 +1,17 @@
+== type-check
+src/content.config.ts(126,8): error TS9013: Expression type can't be inferred with --isolatedDeclarations.
+src/content.config.ts(127,10): error TS9013: Expression type can't be inferred with --isolatedDeclarations.
+src/content.config.ts(128,11): error TS9013: Expression type can't be inferred with --isolatedDeclarations.
+[type-check] ✓ no errors beyond the documented exception
+TC=0
+== node-test
+NT=1
+== biome
+[0m[34mChecked 473 files in 194[0m[0m[2m[34mms[0m[0m[34m.[0m[0m[34m No fixes applied.[0m[0m
+[0m[0m[33mFound [0m[0m[33m1[0m[0m[33m warning.[0m
+BI=0
+== astro-check
+- 0 warnings
+- 2 hints
+
+AC=0

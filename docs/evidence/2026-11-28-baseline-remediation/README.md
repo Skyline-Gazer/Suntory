@@ -27,9 +27,11 @@ Run the [checks](commands/stage-zero-checks.md) and compare [exit statuses and c
 | PR checks | [Run 46117487167](https://github.com/markd3ng/Suntory/actions/runs/46117487167) succeeded. All 17 PR rollup checks passed |
 | Review | CodeRabbit recorded the reviewed head as both source and covered commit. Its completed review raised no actionable comments. The paginated GitHub thread query returned no threads. [Review conversation](https://github.com/markd3ng/Suntory/pull/16#issuecomment-7235420232) |
 
-[Readback commands](commands/stage-zero-merge-checks.md) identify the separate PR and merged `main` workflows.
+[Readback commands](commands/stage-zero-merge-checks.md) identify the separate PR and push workflows.
 
-## Merged `main` workflow
+## Stage 0 push workflow (`e2c893a5`) — re-attributed 2026-11-28
+
+Run `46118365681` below is the Stage 0 **push** run on `e2c893a5`, not the final baseline head. Consumer verification of `main @ 11b78c14` is [run 46133955695](https://github.com/markd3ng/Suntory/actions/runs/46133955695) (17/17 jobs green, Shirones full package validation included); see `docs/analysis/2026-11-28-baseline-remediation-report.md` and the Owner correction comment on Suntory issue #1.
 
 **VERIFIED_RUNTIME.** [Diagnostics and tests](https://github.com/markd3ng/Suntory/actions/runs/46118365681/job/140897151419) ran on the merge commit. Astro checked 305 files with 0 errors, 0 warnings, and 1 existing hint. The standalone declaration check ran immediately after Astro and accepted the four documented `TS9013` diagnostics only. Svelte diagnostics recorded 0 errors and 100 warnings in 42 files. Both manifest checks succeeded. The Node runner reported 838 passed, 0 failed, 0 cancelled, and 0 skipped across 35 suites.
 
