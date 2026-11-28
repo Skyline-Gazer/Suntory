@@ -1,6 +1,6 @@
 # Upstream Tracking — Selective Adoption Register
 
-- **Status:** REVIEW (seven native Git tracking refs, one verified public mirror, six publication blockers)
+- **Status:** ACTIVE — seven native Git tracking refs verified at initial observation; one direct-upstream mirror; additional public mirrors not required.
 - **Created:** 2026-11-28
 - **Updated:** 2026-11-28
 - **Baseline:** `923da07e4b897c3b0040c3647809bf9b6f302f09` (Suntory main)
@@ -41,23 +41,22 @@ All seven sources are active tracking subjects as directed by Owner. Reference s
 
 ## 3. Exact Git source tracking
 
-Use separate `upstream/<source>` refs, not a single branch that merges unrelated source histories. Each mirror ref must equal the actual remote commit SHA and preserve original tree and ancestry. The registry records review/adoption decisions, not substitute source snapshots. No Suntory-specific commits, documentation, rebasing, or merge commits on mirror branches.
-
+Keep `upstream/shirone` as an exact mirror of the direct upstream. The other six sources use named Git remotes, exact source commits and upstream permalinks; public mirror branches are optional, not acceptance criteria. Independent forks may be used for contributions. The table below retains the original observed refs and historical publication concerns, not current blockers.
 | Source | Local remote-tracking ref | Suntory mirror branch | Mirrored revision | Publication decision |
 | --- | --- | --- | --- | --- |
 | Shirone | `refs/remotes/shirone/main` | `upstream/shirone` | `2a91f32510384f7c26dfa5984ab47721a836ecf2` | Existing branch. Live source, local and destination commit/tree match |
-| Shirone-Content | `refs/remotes/shirone-content/main` | `upstream/shirone-content` | Absent | BLOCKED. Deployment settings and bundled media rights unverified |
-| shirones | `refs/remotes/shirones/main` | `upstream/shirones` | Absent | BLOCKED. No redistribution grant found in tracked history. Deployment settings unverified |
-| Fuwari | `refs/remotes/fuwari/main` | `upstream/fuwari` | Absent | BLOCKED. Deployment settings unverified. Demo asset history not cleared |
-| Mizuki | `refs/remotes/mizuki/master` | `upstream/mizuki` | Absent | BLOCKED. Media rights and deployment settings unverified. Manual workflow requests `contents: write` |
-| Firefly | `refs/remotes/firefly/master` | `upstream/firefly` | Absent | BLOCKED. README attributes some artwork to miHoYo. Redistribution rights for that artwork and deployment settings remain unverified |
-| KIRARI | `refs/remotes/kirari/main` | `upstream/kirari` | Absent | BLOCKED. Bundled media rights and deployment settings unverified. `.ads` gitlink tracked without fetching the submodule |
+| Shirone-Content | `refs/remotes/shirone-content/main` | `upstream/shirone-content` | Absent (not required) | Historical publication concern: Deployment settings and bundled media rights unverified |
+| shirones | `refs/remotes/shirones/main` | `upstream/shirones` | Absent (not required) | Historical publication concern: No redistribution grant found in tracked history. Deployment settings unverified |
+| Fuwari | `refs/remotes/fuwari/main` | `upstream/fuwari` | Absent (not required) | Historical publication concern: Deployment settings unverified. Demo asset history not cleared |
+| Mizuki | `refs/remotes/mizuki/master` | `upstream/mizuki` | Absent (not required) | Historical publication concern: Media rights and deployment settings unverified. Manual workflow requests `contents: write` |
+| Firefly | `refs/remotes/firefly/master` | `upstream/firefly` | Absent (not required) | Historical publication concern: README attributes some artwork to miHoYo. Redistribution rights for that artwork and deployment settings remain unverified |
+| KIRARI | `refs/remotes/kirari/main` | `upstream/kirari` | Absent (not required) | Historical publication concern: Bundled media rights and deployment settings unverified. `.ads` gitlink tracked without fetching the submodule |
 
-For each source, use a named Git remote and explicit refspec for its default branch. Native Git must fetch foreign commit objects before pushing a branch to Suntory; the current GitHub connector can create refs to existing objects but has no general cross-repository Git object transfer. Never synthesize a commit or point at Suntory main and label it as an upstream mirror. If public mirror rights or safe workflow execution cannot be established, retain source via local remote-tracking refs and exact upstream permalink, record remote mirror BLOCKED, and do not push it.
+For each source, use a named Git remote and explicit default-branch refspec. Fetch when reviewing a relevant fix; record exact source SHA. No public mirror is needed for reference tracking. If a future actual redistribution is proposed, check license/NOTICE, assets and execution safety for that specific action. Never synthesize a mirror or merge unrelated source histories.
 
-Before publishing any external source branch, verify license/NOTICE and redistribution constraints, including bundled assets; inspect source workflow triggers and repository Actions/deployment integration for unintended execution. Branch updates must be fast-forward only by default; stop on upstream history rewrite and review divergence. Do not modify mirrored files to make checks pass. Keep workflows/deploys on product refs only, using repository-level controls if necessary. Do not fetch or push all tags or all branches. No automatic merges into main. Do not delete inherited branches as part of this task.
+Current priority is bugfix: verify, fix, test, open a Suntory PR, pass required CI and final-head CodeRabbit review, resolve actionable threads and merge locally; submit a focused upstream PR for shared defects. Upstream review is asynchronous and does not block local work. No publication or deployment authorized.
 
-Use source mirror refs for reproducible git log/diff and targeted source inspection. Reviewed cursors advance only after inspecting changes; adopted revisions/individual commits advance only after validated PR integration. Observe actual current upstream head separately when a mirror is blocked or stale.
+Use local remote-tracking refs or the direct-upstream mirror for reproducible git log/diff and targeted source inspection. Reviewed cursors advance only after inspecting changes; adopted revisions/individual commits advance only after validated PR integration. Observe actual current upstream head separately when a mirror is blocked or stale.
 
 ## 4. Tracking lifecycle
 
@@ -85,6 +84,6 @@ Current batch issues #9–#14 use normal PR reviews and upstream contribution. R
 
 ## 7. Remaining
 
-- Keep #15 open as the tracker. Recheck source identity, rights and execution controls before any new public mirror or update to the existing mirror. The repository owner needs access to the deployment integration settings and source-specific redistribution evidence for blocked branches.
+- Keep #15 open as the tracker. No further mirror expansion or blanket media-rights review is required for this bugfix phase. Check redistribution and execution controls only for a proposed actual publication.
 - Review reference-source changes when an owned remediation or research task needs them. Record the inspected range and decision in this register.
 - **Automation proposal (REVIEW).** Revisit when manual tracking demonstrates recurring maintenance cost and Owner authorizes it. Use a single job from the default branch with `contents: read` and no secrets. On a weekly schedule or manual dispatch, query default-branch commits, tags and releases for the seven sources. Compare against the recorded reviewed SHA for each source. Match commit and PR URLs and equivalent changes against this register, triage owners and outgoing PRs. Emit one job summary with changed ranges, matches and unmatched candidates. Exit successfully on no change and create zero issues. A human reviews the digest and updates the register through the existing process.
