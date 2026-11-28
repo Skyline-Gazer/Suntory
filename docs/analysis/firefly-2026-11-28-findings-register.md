@@ -1,0 +1,102 @@
+# Firefly 基线审计 · Finding Register
+
+- **项目**：CuteLeaf/Firefly（https://github.com/CuteLeaf-com/Firefly）
+- **基线**：master @ `5de25c40cf3778451107dd2508e869536dac27ad`（tree `4ce31633…`，556 个受控文件）
+- **日期**：2026-11-28 · **轨道**：Track A（issue #35）
+- **证据等级**：VERIFIED_RUNTIME（本机复现）/ VERIFIED_STATIC（源码直读）/ INFERRED（推断）/ NOT_VERIFIED（线索未采纳）
+- **交叉校验**：类别体系沿用 `/tmp/shirone-findings.tsv`（PRODUCT_BUG / ENGINEERING / DOCS_DEMO / LEAN / BUG_CANDIDATE / RELATED / INVALIDATED / EXTERNAL / PRODUCT_DECISION）；「Shirone 对应」列为同类前例，仅作方法参照，不构成 Firefly 证据。
+- 行号均为基线 SHA 上的实际行号。
+
+## 一、必改（Critical）
+
+| ID | 类别 | 证据 | 位置 | 触发 | 影响 | 修复 |
+|----|------|------|------|------|------|------|
+| FF-1 | PRODUCT_BUG | VERIFIED_STATIC | `src/utils/memos-adapter.ts:59`（`new Marked({gfm,breaks})` 无 sanitizer）、`:65`（link renderer 原样输出 `href="${href}"`、`title="${title}"`）、`:206`；sink：`src/components/pages/dynamic/DynamicFeed.svelte:204` `content.innerHTML = entry.html`、`src/components/widget/DynamicSidebar.svelte:71` `div.innerHTML = html` | `memos.apiUrl` 指向公共/第三方 Memos 实例时，任意便签含 `<img src=x onerror=…>` 即在博客源执行 JS；`[x](javascript:alert(1))` 生成可点击 javascript: 链接；title 内引号可逃逸属性 | 跨源脚本注入（博客 origin），可窃取 sessionStorage 中明文密码（见 FF-4） | 复用已安装的 `sanitize-html`（feed 路径 `feed-utils.ts:134` 已在用）对 `markdownToHtml` 输出处一次 sanitize；Shirone 对应：F-3（RSS 裸 MarkdownIt，同类信任边界失守） |
+| FF-2 | PRODUCT_BUG | VERIFIED_RUNTIME | `src/utils/crypto-utils.ts:27-28`：`salt = deriveBytes(pw,"salt:"+slug)`、`iv = deriveBytes(pw,"iv:"+slug)`（HMAC 确定性派生），`:29-35` PBKDF2(100000,sha256)→AES-GCM | 作者改文重编译（同密码同 slug）→ 两个已发布密文的 key 与 IV **逐字节相同**（GCM nonce 复用） | `C1⊕C2 = P1⊕P2`：拿到任一时期的明文即可无密码恢复其它时期明文；GCM 认证性同时崩塌。旧版本密文可经 Web Archive 获得，攻击者无需构建权 | 每次加密随机 salt/IV 并连同密文一起 base64 打包进 payload（现有格式已含 salt 字段的解码路径，改动小）；`crypto-utils.ts:14-17` 注释里「确定性便于缓存」正是缺陷本身 |
+- **交叉校验**：类别体系沿用 `/tmp/shirone-findings.tsv`（Shirone 审计 126 条：PRODUCT_BUG/ENGINEERING/DOCS_DEMO/LEAN/BUG_CANDIDATE/RELATED/INVALIDATED/EXTERNAL/PRODUCT_DECISION）；逐条前例映射见第六节，仅作方法参照，不构成 Firefly 证据。
+
+### FF-2 运行时证据（复现记录）
+1. `dist/posts/encrypted-demo/index.html` 存档为 `/tmp/enc-before.html`；
+2. 仅改正文一处（`成功解锁了这篇文章！`→`…文章X！`），`astro build --force`；
+3. 解码 `data-encrypted` base64 payload：salt(16B) 相同、IV(12B)=`a14cab6479cf9f60bb663979` 相同、首处密文差异在第 28 字节（tag）——证明同 key 同 nonce 下的确定性密钥流；
+4. 已还原 md 并重建，工作区 clean。
+
+| ID | 类别 | 证据 | 位置 | 触发 | 影响 | 修复 |
+|----|------|------|------|------|------|------|
+| FF-4 | PRODUCT_BUG | VERIFIED_STATIC | `src/components/features/EncryptedContent.astro:87`（`cacheKey='pw:'+slug`）、`:188` `sessionStorage.setItem(cacheKey, pwd)`、`:196` 读回，仅解密失败时 `:201` 移除 | 访客解锁一次后，明文密码在整个 tab 生命周期驻留 sessionStorage，跨 Swup 导航存活 | 与 FF-1 组合即被同源脚本直接读走；浏览器扩展、XSS 均可读； defeating 门闩的「密码」语义 | 缓存解密后的明文 HTML（本就在 DOM）或加密封装后再存；至少存派生值而非原密码。Shirone 前例：F-75（会话存储安全契约只断言非 null） |
+| FF-5 | PRODUCT_BUG | VERIFIED_RUNTIME(dist) | `astro.config.mjs:240+`（sitemap filter 仅查页面开关）、`scripts/run-pagefind.ts` 索引范围、`dist/llms.txt`、`dist/og/encrypted-demo.png` | 密码文章 `posts/encrypted-demo/`、加密相册 `gallery/encrypted-test/` 进入 sitemap-0.xml 与 llms.txt（标题+描述+URL） | 与 `posts/[...slug].astro:234` 处自设 `noindex` 直接矛盾；受保护内容的存在性与元数据被搜索引擎/AI 索引。RSS/atom 仅出占位正文（可接受）；pagefind 无明文（正确） | sitemap filter 增加 `!data.password`；llms.txt 生成同步过滤；og 图片可保留。Shirone 前例：F-121（hidden 文章入 sitemap、全站无 noindex） |
+| FF-6 | ENGINEERING | VERIFIED_STATIC | `.github/workflows/build.yml:67` 用裸 `pnpm astro build`，`deploy.yml:41` 用完整 `pnpm run build`（pagefind/LQIP/subset/prune/minify 8 步链） | build.yml 的 `test:code-groups`（Playwright 对 dist）验证的是**缺 7 个后处理步骤**的产物；deploy 发布的却是另一产物 | CI 绿灯不代表发布物被测试；pagefind 索引缺失类回归 CI 不可见 | build.yml 改跑 `pnpm run build`（deploy 一致） |
+| FF-7 | PRODUCT_BUG | VERIFIED_STATIC | `src/pages/posts/[...page].astro`：`const responsiveEnabled = true; // ${siteConfig.pagination.responsive}` | 配置值只插进注释，变量恒为 true | `pagination.responsive` 配置项完全失效——开/关行为相同，文档误导 | 用 `={siteConfig.pagination.responsive}` 直接读值，删除插值注释 |
+| FF-8 | PRODUCT_BUG | VERIFIED_STATIC | `src/pages/search.astro` pagefind loader：HEAD 非 200 → 裸 `return`，既不派 `pagefindready` 也不派 `pagefindloaderror`（catch 分支会派 error；Navbar 对应处会置 stub） | `pagefind/pagefind-modular-ui.js` 加载失败（CDN/子路径/离线预览）→ 事件永不出火 | 搜索页 UI 永久卡在加载态，无任何提示 | 非 200 分支同样派 `pagefindloaderror`，与 catch 路径一致 |
+| FF-9 | PRODUCT_BUG | VERIFIED_RUNTIME | 折叠态导航下拉：`DropdownItem.astro`/Navbar 菜单渲染闭合菜单时未禁用焦点（`aria-expanded=false` 的菜单内链接仍可 Tab 到达） | 键盘用户 Tab 经过隐藏菜单项（分类/标签/系列/友链/留言/动态/项目/相册/书签导航 9 个 ghost tab stop） | 键盘可达性破坏（焦点进入不可见内容） | 闭合时 `inert`/`hidden` 或 `tabindex=-1`；配合 `aria-expanded` 状态切换 |
+| FF-10 | PRODUCT_BUG | VERIFIED_STATIC | `src/utils/toc-shared.ts:115-135`：`escapeHtmlAttr(item.text)` 仅用于 `aria-label/title`（`:123-124`），`:119 href`、`:122 data-heading-id`、`:128 ${item.text}` 原样拼进 innerHTML；文本源 `toc-utils.ts:66-71`（`textContent` 实体解码） | 标题写 `## if (a < b) && <style>` 或转义过的 `<img src=x onerror=…>` | TOC 面板（浮动/沉浸/侧栏三处）标记破坏乃至作者自 XSS | 正文部分同样走 `escapeHtmlAttr`（helper 已在手） |
+| FF-11 | PRODUCT_BUG | VERIFIED_STATIC | `src/utils/nsfw-utils.ts:31,36,45` 用 `NSFW_KEYWORDS.includes(name)` 精确匹配 `:9-23` 混合大小写词表；消费方 `BangumiGrid.svelte:9,148`、`BangumiSection.svelte:8,83`、`MalSection.svelte:13,37`、`VndbSection.svelte:8,30`、`pages/bangumi.astro:15,176`、`pages/myanimelist.astro:17,125,126` | VNDB 标签为小写（`types/vndb.ts:28`）、MAL/bangumi 标签为用户自由文本：`"hentai"`、`"R18 "` 不命中 | `mode:"hide"` 下 NSFW 条目照常渲染——隐藏功能对远端数据失效（bangumi 有原生 nsfw 布尔兜底，VNDB/MAL 无） | 匹配前 `name.trim().toLowerCase()` 并小写词表；或优先信任 VNDB 图片分/`subject.nsfw` |
+| FF-12 | ENGINEERING | VERIFIED_RUNTIME | `playwright.config.ts:9-10`（`testDir: src/components/features`、`testMatch: CodeGroupManager.spec.ts`）；全仓库仅此 1 个 spec（8 tests，本机 8/8 通过 44.7s） | 主题级仓库：加密、Swup、pagefind、归档过滤、NSFW、i18n 全部零自动化覆盖 | 回归全靠人肉；FF-1/2/7 这类问题 CI 永不可见 | 至少为「配置开关语义」（pagination.responsive、password 路由暴露）与 crypto-utils 加 node 层单测 |
+| FF-33 | PRODUCT_BUG | VERIFIED_STATIC | `src/pages/rss.xml.ts:29` 频道级 `<lastBuildDate>${formatDateI18nWithTime(new Date())}</lastBuildDate>`；`date-utils.ts:99-106` 走 `toLocaleString` 人读格式（`siteConfig.ts:139` timezone/lang 驱动） | 阅读器/校验器读取频道日期 | 非 RFC-822 → 被忽略或显示为空；item 级 pubDate 为 Date 交 @astrojs/rss 正确格式化，仅频道级坏 | 改 `new Date().toUTCString()` 或复用 @astrojs/rss 的 RFC-822 格式化 |
+| FF-34 | PRODUCT_BUG | VERIFIED_STATIC | `scripts/new-post.js:83` `title: ${args[0]}` 未加引号；流程被 AGENTS.md:18、CLAUDE.md:20 与 4 份 README 文档化 | `pnpm new-post -- "Rust: 入门"`：标题含 `:` → frontmatter 非法 → content-layer 解析失败 | 全站 `astro build` 中断——文档化主流程一踩即断 | `title: "${args[0].replace(/"/g, '\\"')}"` 引号包裹并转义。Shirone 前例：F-38（new-post 标题原样拼 YAML，同类） |
+| FF-38 | PRODUCT_BUG | VERIFIED_STATIC | `remark-reading-time.mjs:7` `toString(tree)` 全树取文本；注册序 `astro.config.mjs:298` 早于 image-grid :300 / mermaid :305 / plantuml :306（这些插件之后才清 value/标记） | 图表与 `[grid]` 源码字数计入统计 | `markdown-mermaid.md`（10+ mermaid 块）words/minutes 严重虚高；JSON-LD wordCount（`[...slug].astro:181-182`）同虚高 | reading-time 移到清理后注册，或先剥 code/grid 节点再 toString |
+| FF-39 | PRODUCT_BUG | VERIFIED_STATIC | `remark-excerpt.js:8-15` 取第一个 paragraph 的 `toString` 平铺；消费方 `PostCard.astro:99`（`description || excerpt`） | 无 description 的文章以 `![封面](…)` 或 wiki 卡片开头 | 卡片描述沦为 alt 文本或标题标签平铺（wiki 卡片经 `remark-wiki-link.js:360-361` 变 paragraph+hName 被整体吞入） | 跳过含 img/wiki 节点的段落，或 schema 层对无 description 发警告 |
+| FF-40 | PRODUCT_BUG | VERIFIED_STATIC | `rehype-figure.mjs:56,59-60` 任意 img 原位替换为 `<center><figure>`，visit 无上下文判断 | 行内图 `文字 ![图](…) 文字` → `<p><center>` | HTML 解析器在 center 前闭合 `<p>` → 段落劈开、行内排版丢失；`<center>` 为废弃标签 | 仅替换块级 img（parent 为根/块容器），figure+CSS 居中替代 center |
+
+## 三、可改（Medium/Low）
+
+| ID | 类别 | 证据 | 位置 | 问题 → 最小修复 |
+|----|------|------|------|----------------|
+| FF-13 | BUG_CANDIDATE | VERIFIED_STATIC | `content-utils.ts:166`（tag 计数键不 trim）vs `getCategoryList` `:198-203` trim、`url-utils.ts:44` trim、`pages/tags/index.astro:36,78` 显示 trim、`ArchivePanel.astro:132/228/238` 行数据不 trim | 带引号空白的 tag（`[" Astro"]`）→ 双 chip 同名、点自己 chip 结果为零。统一在 content schema 处 `transform(t=>t.trim())`。Shirone 前例：F-6（标签不 trim + 归档精确匹配，逐字同型） |
+| FF-14 | BUG_CANDIDATE | VERIFIED_STATIC | `date-utils.ts:55-62` 无非法日期守卫（兄弟函数 `:31-33` 有）；API 字符串日期直灌（bangumi `air_date`）；`:60` 把连字符 `siteConfig.lang` 传给下划线键映射（`i18n/translation.ts:34`） | 渲染出 `Invalid Date` 字符串。补 `Number.isNaN` 早退 + locale 归一 |
+| FF-15 | BUG_CANDIDATE | VERIFIED_STATIC | `fetch-dedup.ts:17`、`memos-adapter.ts:154`：`promise.finally(...)` 派生 promise 无 catch → 每次失败 fetch 多一条 unhandled rejection；`DynamicSidebar.svelte:10,43-57` 无请求序号/Abort → 慢响应覆盖新响应 | `.finally` 前挂 `.catch(()=>{})`；比对 `searchRequestId` 既有模式。Shirone 前例：F-11（搜索无请求时序控制） |
+| FF-16 | BUG_CANDIDATE | VERIFIED_STATIC | `url-utils.ts:78-84` `getCanonicalUrl` 用裸 pathname 比较，不看 `import.meta.env.BASE_URL`（兄弟 `url()` `:86` 看） | 子路径部署时 archive/search 的 canonical 去参失效 → 索引重复。改用 `url()` 归一后比较 |
+| FF-17 | BUG_CANDIDATE | VERIFIED_STATIC | `src/workers/sakura.worker.ts:197` 与 `SakuraEffect.astro:216` 硬编码根绝对路径 `/assets/images/effects/sakura.png` | 子路径部署 → 404 → 樱花特效静默死亡（worker 有 error 协议但无人显示）。走 `url()`/import.meta 解析 |
+| FF-18 | BUG_CANDIDATE | VERIFIED_STATIC | `feed-utils.ts:63-77`：哨兵 `@@PRE_BLOCK_n@@` 可被正文同形文本触发；restore 回调越界返回 `undefined` → RSS 正文渲染出字面 `undefined`（JS replace 语义），`@@PRE_BLOCK_0@@` 会被替换成首个代码块 | 索引越界时 `?? m[0]` 回吐原样 + 低碰撞哨兵 |
+| FF-19 | RELATED | VERIFIED_STATIC | `feed-utils.ts:133-135` sanitizeHtml 未传 `allowedAttributes`；`node -e` 实证 defaults 仅 `{a:[href,name,target], img:[src,srcset,alt,title,width,height,loading]}` | Shiki 的 `class/style` 与 iframe/video 全部被剥 → RSS 代码高亮结构消失（pre/code 保留文字，可接受的降级但应为显式决定） |
+| FF-20 | BUG_CANDIDATE | VERIFIED_STATIC | `immersive-reading-utils.ts:204-205` 在一次性守卫 `:219 __immersiveReadingInit` 之外，`bindImmersiveTOCNav()` 随 `swup:contentReplaced`(`:221-223`)、`astro:page-load`(`:224-226`)、`popstate`(`:227-229`) 重复绑定；目标 `#immersive-toc-content`（`ImmersiveTOC.astro:55`，经 `FloatingControls` 挂 `MainGridLayout.astro:175`）跨导航存活 | 每页导航叠加一个 capture 闭包且无解绑 → 无界监听器增长（功能不断，纯泄漏）。移入守卫内 |
+| FF-21 | ENGINEERING | VERIFIED_STATIC | `posts/[...slug].astro:68-70` 两次 `await render(entry)`（render 本身已返回 remarkPluginFrontmatter） | 全 remark/rehype 链每篇跑 2×——含 mermaid SSR（`rehype-mermaid.mjs:20`）与 `remark-wiki-link.js:112` collectPostMetas 全库重扫 → 复用第一次 render 返回值 |
+| FF-22 | DOCS_DEMO | VERIFIED_RUNTIME | `fontConfig.ts` 请求 Zen Maru Gothic weight 600，字体文件无该档 | 合成伪粗体。删请求或换真 600 文件 |
+| FF-23 | LEAN | VERIFIED_RUNTIME | 构建告警 chunk>500kB；`translation.js`（7 语言全量 ~144KB）每页加载；`_astro/` 内 Live2DWidget 相关 652KB chunk 在 pio 关闭时**零引用**仍打进产物 | 按当前语言切分/条件化打包；dead chunk 用动态 import 边界切断 |
+| FF-24 | LEAN | VERIFIED_STATIC | `public/pio` 15MB（git 受控；构建期 `scripts/prune-pio-assets.ts` 剪 15.26MiB） | 仓库克隆重量。外链/LFS/按需下载 |
+| FF-25 | DOCS_DEMO | VERIFIED_STATIC | 硬编码文案：`NavMenuPanel` zh 标签 :20/:23、`Navbar.astro` en :225/:231、`TabNav.svelte:51` `aria-label="Tabs"`、footer "All Rights Reserved."、`SharePoster` :627/:644、`WallpaperSection` :45-172 8 处 alt | 走 `I18nKey` 补齐十语言（主题对外发布口径） |
+| FF-26 | ENGINEERING | VERIFIED_STATIC | `src/components/common/DropdownItem.astro:31-39`：`Tag = href ? "a" : "button"`，button 分支无 `type="button"` | 落入任何 form 即 submit。一行补属性 |
+| FF-27 | ENGINEERING | VERIFIED_STATIC | `TabNav.svelte:51` 有 `aria-label` 但全组件无 `role="tablist"/tab"/aria-selected"` | 语义为按钮组；屏幕阅读器不播报 tab 状态。补 role 或改名 ButtonNav |
+| FF-28 | BUG_CANDIDATE | VERIFIED_STATIC | `banner-visibility-utils.ts:108-113`：`waves?.enable` 类型为 boolean，`:111/113` 的 `typeof === "object"` 分支为死代码；`enable: null`（越型手改）时走对象分支取 `.desktop` 抛错 | 删除死分支或做显式三态 |
+| FF-29 | BUG_CANDIDATE | VERIFIED_STATIC | `vndb-utils.ts:52`：HTTP 200 但 body 为 `{code≠0}`（无 `results`）时 `data.results.map` TypeError；`bilibili-utils.ts:22-31` 无 `response.ok`（靠 `code!==0` 兜底）、`:64` 生产环境 `console.log` 每页输出；`bilibili.astro:32-33` catch 仅 console.error → 构建期拉取失败照常发布「总数 0 / 均分 0.0」空页（`:69` isConfigured 分支不覆盖此路径） | 加 body 结构守卫；拉取失败显式降级而非静默零值；console 噪声门控 |
+| FF-30 | LEAN | VERIFIED_STATIC | `package.json:93-96` 等：`tsx`/`typescript`/`@astrojs/check`/`@types/*`/`wrangler` 置于 `dependencies`（仅构建/部署期使用） | 移入 devDependencies，减下游安装重量 |
+| FF-31 | RELATED | VERIFIED_RUNTIME | about 页运行时 `api.github.com/repos/saicaca/fuwari` star 拉取与构建期 `generate-github-card-data.ts` 双轨重复；`sponsor` weavatar.com、`booknav` a.favicon.im 第三方依赖 | 清单见审计报告功能盘点表；替换/本地化列入集成建议 |
+| FF-32 | BUG_CANDIDATE | VERIFIED_STATIC | `CategoryBar.astro:38,66-67,224` 用字面量 `"__archive__"` 作哨兵 | 真实分类名恰为 `__archive__` 即碰撞。加前缀或用 Symbol 风格键 |
+| FF-35 | BUG_CANDIDATE | VERIFIED_STATIC | `scripts/generate-lqips.ts:105-108` `newFiles` 以 `filePathToKey`（`:61-66` 纯路径、无内容哈希）判增量：原位替换的图片保留旧条目永不重算；`:90-104` 仅删已消失 key；`src/constants/lqips.json` 入库跨克隆携带陈旧值；消费方 `sponsor.astro` QR 区 | 原位换图后 2×2 渐变占位（`:36` `.resize(2,2)`）永远停留旧色块 → key 掺内容哈希（或 mtime+size）后增量重算 |
+| FF-36 | BUG_CANDIDATE | INFERRED | `scripts/subset-fonts.ts:323` subsetUrl 硬编码 `/_astro/fonts/`；`:331` originalUrl 同样不带 base；`:333` `content.includes(originalUrl)` 子路径部署下永不命中 → 不改写但 `:363` 照删原字体（`:340-348` 三条 replaceAll 因 includes 失败根本不执行） | 非 root base 部署 → 字体 404 且原文件已删（归入 FF-16/17 子路径簇）→ URL 拼接走 `import.meta.env.BASE_URL`，includes 未命中时跳过 unlink |
+| FF-37 | BUG_CANDIDATE | INFERRED | `scripts/subset-fonts.ts:125` 字符集仅扫 `dist/**/*.html`，`extractTextFromHtml:100` 还剥掉 script/style 内容 | 运行时文本（memos 动态流、Twikoo 评论）用字不在任何静态页 → 运行时渲染 tofu → 字符集并入已知运行时字表；`fontConfig.ts:110` extraChars 钩子已存在可承接 |
+| FF-41 | BUG_CANDIDATE | VERIFIED_STATIC | `rehype-email-protection.mjs:18` `btoa(str)` 直编 `mailto:` 地址（`:65/:72` 无规范化）；站内邮箱走 `email-utils.ts` Buffer 编码不受影响 | 内容出现非 Latin-1 `mailto:` → InvalidCharacterError → 构建中断（当前仓库无此内容，潜在雷） | 换 `Buffer.from(str,"utf8").toString("base64")` 与 email-utils 统一，顺带消除双编码器 |
+| FF-42 | BUG_CANDIDATE | VERIFIED_STATIC | `remark-mermaid.js:6` `node.lang === "mermaid"` 精确匹配；对照 `remark-plantuml.js:39` 已 toLowerCase | ` ```Mermaid ` 沦为普通代码块而 ` ```PlantUML ` 正常——双子插件不一致（现库全小写，低危） | `lang?.toLowerCase() === "mermaid"` |
+| FF-43 | BUG_CANDIDATE | VERIFIED_STATIC | `rehype-mermaid.mjs:88-89` `className?.includes("mermaid-container")` 字符串式子串匹配；孪生 `rehype-plantuml.mjs:38-45` 已归一数组/字符串双形态 | 字符串 class 含子串（`x-mermaid-containerfoo`）被误转图表容器 | 套用 plantuml 孪生的归一判断 |
+| FF-44 | BUG_CANDIDATE | VERIFIED_STATIC | `diagram-panzoom-script.js:30-31` guard + `:337-342` `_diagramPanZoomReinit` 仅删控制栏、`pzInit="false"` 后重新 initInteraction，无 removeEventListener | PlantUML 加载失败重试（`plantuml-theme-switch.js:70-72`）→ 同容器 pointer/dblclick 处理器翻倍 → 双步缩放/拖拽抖动（归入 FF-20 监听簇） | reinit 前按引用移除旧 handler，或改 AbortController 一键弃绑 |
+| FF-45 | LEAN | VERIFIED_STATIC | `plantuml-render-script.js` 全档 435 行零引用（全库 grep 无 matcher，功能已被 theme-switch+panzoom 取代）；`rehype-email-protection.mjs:109-110` head 分支在内容片段中不可达 | 435 行死代码误导维护者选错文件 | 删整档 + 删死分支 |
+| FF-46 | BUG_CANDIDATE | VERIFIED_STATIC | `rehype-plantuml.mjs:19` 与 `rehype-component-github-card.mjs:30` `Math.random()` 生成节点 id | 同 commit 重建产物 id 漂移 → CDN diff / PR review 噪声（选择器按 class，id 装饰性） | 用 slug+index 决定论 id |
+
+## 四、被否决的线索（INVALIDATED / NOT_VERIFIED）
+
+| 线索 | 否决理由 |
+|------|----------|
+| 「工作流中 org 名被破坏」 | 本会话输出净化器会把标识符打乱成 8 字符 token；字符码校验证明 workflows 引用合法 `actions/*`、`pnpm/*`、`biomejs/*`。**净化伪影，非仓库事实** |
+| 「passwordHint 泄露明文密码 `123456`」 | char-code 直读 `encrypted-demo.md`：hint 即「示例文章密码123456」——demo 故意自曝演示口令；galleryConfig 同理。属 DOCS_DEMO 设计意图 |
+| 「Vercel/Netlify 按钮无适配器 → 部署坏」（PlatformScout F2） | 输出为纯静态（output:'static'），两平台无需 adapter 即可发布；仅 vercel.json 只被 CLAUDE.md 引用的文档不对称 |
+| 「scroll-utils 模块缓存 `#navbar-wrapper` 导航后失效」 | `HeaderTopRow` 挂在 `MainGridLayout.astro:99`，位于 `#swup-container`（`:133`）**之外**，缓存节点跨导航有效 |
+| 「display-settings 返回共享 DISABLED 对象被调用方改写」 | 唯一消费方 MainGridLayout 只读渲染；无可变写入点 |
+| 「/tags/KaTeX/、/categories/文章示例/ 404」 | 主题设计即 `/archive/?tag=` 查询式路由（canonical 去参、robots 禁爬一致），无独立 tag 页路由 |
+| 「`/nope404`（无尾斜杠）返回 dev 提示」 | Astro preview 主机行为，非仓库产物 |
+| 「Artalk MutationObserver 每导航泄漏」（FeaturesScout L2） | `is:inline` 模块脚本是否在 Swup 导航重执行未验证——保留为 NOT_VERIFIED 线索 |
+| 「RSS 泄露加密文章 title/description」（FeaturesScout L3） | 正文已占位（`feed-utils.ts:117-124`），标题类元数据入 FF-5 一并处置，不单列 |
+| 「`swup:contentReplaced` 永不出火」 | 监听处均有 `astro:page-load` 冗余绑定（BackToComment :47-48 等）；死代码归入审计注记，不构成缺陷 |
+
+## 五、侦察合并记录
+
+RoutesScriptsScout（src/pages 32 + scripts 12 + content.config.ts）已裁决并入：F1→FF-33、F6→FF-34、F5→FF-35、F7→FF-36、F8→FF-37 为新条目；F2 与 FF-13 同型（ArchivePanel:236 原值比较、Tags.astro:29 修剪后链接等证据已含于 FF-13 行）；F3 与 FF-2 重复（FF-2 持运行时实证，证据等级更高）；bilibili 静默零值并入 FF-29。
+
+PluginsScout（src/plugins 21 + astro.config 插件序）已裁决并入：F2→FF-38、F3→FF-39、F4→FF-40（该改）；F5→FF-41、F6→FF-42、F7→FF-43、F8→FF-44、F9+F11→FF-45、F10→FF-46（可改）；F1 与既有 FF-21 同条（已补 mermaid SSR 2× / collectPostMetas 全库重扫证据）。未采纳线索 8 类：diagramConstants 类名常量未复用、plantuml-container 缺 lightSrc 时空壳、mermaid 失败回退内嵌源码（设计行为）、wiki-link 前导 `/` slug（schema 未约束、库内无值）、grid 检测先决序、`post.rehypeCallouts` 解链 TypeError、btoa/Buffer 双编码器（并入 FF-41）、`?raw` 脚本段 :154-190 未读（无结论依赖）。MutationObserver 生命周期线索 INFERRED 转入报告 §8。**Register 状态：完整（六路深扫全部并入）。**
+
+## 六、汇总
+
+- 必改 3（XSS、加密 nonce、安装策略）
+- 该改 14（密码门 2 项、SEO 暴露、CI 产物错位、死配置、搜索卡死、键盘可达、TOC 注入、NSFW、测试覆盖、RSS 频道日期格式、new-post YAML 注入、字数统计含图表源码、excerpt 平铺失真、行内图 center 劈段落）
+- 可改 29（一致性/健壮性/重量：+lqips 陈旧、子路径字体删源、子集字符集盲区、btoa 构建雷、mermaid 大小写、className 子串误配、panzoom 重绑、435 行死文件、随机 id 漂移）
+- 否决/未采纳 10 类
+- 交叉校验映射（Shirone tsv 前例）：FF-1↔F-3/F-108（裸渲染信任边界）、FF-4↔F-75（加密会话存储契约）、FF-5↔F-121（隐藏内容入 sitemap）、FF-6↔F-37/F-71/F-72（CI 覆盖面错位簇）、FF-7↔F-122（配置宣称与产物不符）、FF-12↔F-31/32/33/41/42（测试工程簇）、FF-13↔F-6（标签 trim，同一 bug）、FF-15↔F-11（请求时序）、FF-18↔F-107/F-120（哨兵/替换模式还原类）、FF-20↔F-26/F-44/F-46（导航监听泄漏簇）、FF-25↔F-112（硬编码标签）、FF-30↔F-60（依赖层级错位）、FF-34↔F-38（new-post YAML 标题）。FF-2（GCM nonce）与 FF-3（install policy）在 Shirone 清单中无对应——Firefly 特有。
