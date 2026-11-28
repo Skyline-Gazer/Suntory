@@ -149,14 +149,13 @@ test.describe("文章加密交互与解密流", () => {
 		).toBeVisible();
 
 		// 验证动态重建的 TOC 结构与样式完整性。
-		// 正文自带 "# Password Protected Article" 一级标题已被 rehypeDemoteH1 降为 h2，
-		// 因此解密后的 TOC 以 h2 为顶层：它是第 1 项，"Security Architecture" 是第 2 项。
+		// 正文自带 "# Password Protected Article" 一级标题使整份正文层级下移一层，
+		// 相对结构与降级前一致：TOC 仍为 5 项，"Security Architecture" 是缩进子项。
 		const tocHeading = page
 			.locator("#toc a.m3-blog-toc__item")
 			.filter({ hasText: "Security Architecture and Core Features" });
 		await expect(tocHeading).toHaveCount(1);
-		await expect(tocHeading.locator(".m3-blog-toc__mark")).toHaveText("2");
-		await expect(tocHeading.locator(".m3-blog-toc__text")).toHaveText(
+		await expect(tocHeading).toHaveText(
 			"1. Security Architecture and Core Features",
 		);
 		await expect(tocHeading).toHaveCSS("display", "flex");

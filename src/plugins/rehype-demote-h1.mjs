@@ -11,14 +11,22 @@ import { visit } from "unist-util-visit";
 export function rehypeDemoteH1() {
 	return (tree, file) => {
 		const raw = file?.history?.[0];
-		const filePath = typeof raw === "string" ? raw : (raw?.href ?? "");
+		// Windows 下 vfile 的 history 可能是反斜杠路径字符串，统一成正斜杠再判断。
+		const filePath = String(
+			typeof raw === "string" ? raw : (raw?.href ?? ""),
+		).replace(/\\/g, "/");
 		if (!filePath.includes("/posts/")) return;
-		visit(
-			tree,
-			(node) => node.type === "element" && node.tagName === "h1",
-			(node) => {
-				node.tagName = "h2";
-			},
-		);
+		// 只有正文真的带 `#` 一级标题时才整体下移一层，保证标题层级相对结构
+		// （以及 TOC 的相对层级过滤）与降级前完全一致。
+		let hasH1 = false;
+		visit(tree, (node) => {
+			if (node.type === "element" && node.tagName === "h1") hasH1 = true;
+		});
+		if (!hasH1) return;
+		visit(tree, (node) => {
+			if (node.type === "element" && /^h[1-5]$/.test(node.tagName)) {
+				node.tagName = `h${Number(node.tagName.slice(1)) + 1}`;
+			}
+		});
 	};
 }

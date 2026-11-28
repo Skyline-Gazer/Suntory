@@ -139,7 +139,7 @@ test("正文一级标题降级：标题是唯一 h1，正文标题降为 h2 且�
 	const title = page.locator("h1:visible:not(astro-dev-toolbar h1)");
 	await expect(title).toHaveCount(1);
 	await expect(title).toHaveText("Body Heading Demo");
-	// 正文自带的 `#` 标题被 DemotedH1 降级为 h2：可见、层级正确，锚点 id 不变。
+	// 正文自带的 `#` 标题经 rehypeDemoteH1 整体下移后成为 h2：可见、层级正确，锚点 id 不变。
 	await expect(
 		page.locator(
 			"h2#this-post-starts-with-a-level-one-heading:visible:not(astro-dev-toolbar h2)",
