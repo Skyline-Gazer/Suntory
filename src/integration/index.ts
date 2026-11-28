@@ -27,6 +27,7 @@ import {
 	resolveInjectedRoutes,
 	runPlugins,
 } from "./plugins.ts";
+import { removeDisabledRedirectStubs } from "./redirect-stubs.ts";
 import {
 	invalidateConfigCache,
 	loadConfigModule,
@@ -407,6 +408,9 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 					...(siteConfig?.site ? { site: siteConfig.site } : {}),
 					base: siteConfig?.base ?? "/",
 					trailingSlash: TRAILING_SLASH,
+					// F-123：permalink/alias 与静态页、分页或其他文章路由冲突时，
+					// Astro 默认只告警并静默丢弃后者；构建必须直接失败。
+					prerenderConflictBehavior: "error",
 					image: { endpoint: { route: IMAGE_ENDPOINT_ROUTE } },
 					...(fonts.length > 0 ? { fonts } : {}),
 					integrations,
@@ -553,6 +557,11 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 			},
 
 			"astro:build:done": async ({ dir, logger }) => {
+				// F-125：先删除被关闭功能页的 200 重定向存根，让托管端对
+				// 这些路由返回真实的 404（存根只是 Astro.redirect 的空壳）。
+				for (const page of removeDisabledRedirectStubs(fileURLToPath(dir))) {
+					logger.info(`removed disabled-page redirect stub: /${page}/`);
+				}
 				// Plugin scripts first, so a script that rewrites the output is
 				// indexed as it left it. A failing handler fails the build.
 				for (const { plugin, handler } of plugins.buildDone) {
