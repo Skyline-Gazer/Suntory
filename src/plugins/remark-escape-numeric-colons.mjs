@@ -87,9 +87,11 @@ export function escapeNumericColons(source) {
 		const { prefix, rest, container, list } = splitContainerPrefix(part);
 
 		// 跟踪仍然活跃的列表内容列宽：顶层缩进行若 ≥ 该列宽即列表续行段落
-		if (container && list) activeListColumns = columnsOf(prefix);
-		else if (!container && !/^[\t ]*$/.test(part)) {
-			if (indentColumns(part) < activeListColumns) activeListColumns = 0;
+		if (container && list) {
+			activeListColumns = columnsOf(prefix);
+		} else if (!/^[\t ]*$/.test(part) && indentColumns(part) < activeListColumns) {
+			// 缩进低于列表内容列宽的行（含回到顶层的容器行）结束列表
+			activeListColumns = 0;
 		}
 
 		const opener = matchFenceOpener(rest);
@@ -115,10 +117,13 @@ export function escapeNumericColons(source) {
 		// 缩进代码块可在容器结束时重新开始（blockquote 的代码行不允许惰性续行，
 		// CommonMark Example 236）；但列表续行段落（顶层缩进 ≥ 列表内容列宽）
 		// 不是缩进代码块。
+		const topIndent = indentColumns(part);
 		const isListContinuation =
 			!container &&
 			activeListColumns > 0 &&
-			indentColumns(part) >= activeListColumns;
+			topIndent >= activeListColumns &&
+			// 相对列表内容列宽 ≥4 列是列表内缩进代码，中间区间才是续行段落
+			topIndent < activeListColumns + 4;
 		const startsOrContinuesIndentedCode =
 			prevBlank ||
 			(inIndentedCode && container === indentedInContainer) ||

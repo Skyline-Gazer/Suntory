@@ -233,3 +233,37 @@ test("accepts longer closing fences and protects only the fenced block (review r
 	assert.match(cleaned, /example\(\)/);
 	assert.match(cleaned, /second\(\)/);
 });
+
+test("protects fenced blocks in CRLF input (review round 5)", () => {
+	const input = [
+		"~~~html",
+		"<llm-exclude>keep</llm-exclude>",
+		"~~~",
+	].join("\r\n");
+	const cleaned = cleanMarkdownForLLM(input);
+	assert.match(cleaned, /keep/);
+});
+
+test("protects list-contained fences with item-relative indentation (review round 5)", () => {
+	const input = [
+		"1.  Example",
+		"",
+		"    ~~~html",
+		"    <llm-exclude>keep example</llm-exclude>",
+		"    ~~~",
+	].join("\n");
+	const cleaned = cleanMarkdownForLLM(input);
+	assert.match(cleaned, /keep example/);
+	assert.match(cleaned, /Example/);
+});
+
+test("does not close a fence with a tab-indented marker (review round 5)", () => {
+	const input = [
+		"~~~html",
+		"\t~~~",
+		"<llm-exclude>keep</llm-exclude>",
+		"~~~",
+	].join("\n");
+	const cleaned = cleanMarkdownForLLM(input);
+	assert.match(cleaned, /keep/);
+});

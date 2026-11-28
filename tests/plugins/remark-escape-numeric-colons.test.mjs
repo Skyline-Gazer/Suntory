@@ -216,3 +216,24 @@ test("still protects top-level indented code after a heading when no list is act
 		"- item\n\n# heading\n    12:30\n\nafter 5\\:6",
 	);
 });
+
+test("clears list state when a dedented container ends the list (review round 5)", () => {
+	assert.equal(
+		escapeNumericColons("- item\n\n> quote\n\n    3:4"),
+		"- item\n\n> quote\n\n    3:4",
+	);
+});
+
+test("preserves indented code inside an active list (review round 5)", () => {
+	assert.equal(
+		escapeNumericColons("- item\n\n      12:30"),
+		"- item\n\n      12:30",
+	);
+});
+
+test("still escapes list continuation paragraphs within the content column range (review round 5)", () => {
+	assert.equal(
+		escapeNumericColons("- item\n      continued 3:4"),
+		"- item\n      continued 3\\:4",
+	);
+});

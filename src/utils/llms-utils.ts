@@ -1,19 +1,30 @@
 import type { CollectionEntry } from "astro:content";
 import type { LlmsConfig, LlmsCustomLink } from "@/types/llmsConfig";
 import { getPostUrl } from "./url-utils.ts";
+import {
+	columnsOf,
+	indentColumns,
+	splitContainerPrefix,
+} from "../plugins/markdown/fence-scan.mjs";
 
-// 反引号围栏的 info string 不允许包含反引号（CommonMark：否则是行内代码），
-// 因此反引号围栏与波浪线围栏分列两个分支；无效的开栏在匹配阶段即被拒绝，
-// 不会吞掉后续合法围栏的闭栏。
-const CODE_BLOCK_RE =
-	/(?:^|\n)(?<bt>\s*`{3,})(?<bti>[^`\n]*)\n[\s\S]*?\n\k<bt>(?:\n|$)|(?:^|\n)(?<tl>\s*~{3,})[^\n]*\n[\s\S]*?\n\k<tl>(?:\n|$)/g;
-const LLM_ONLY_RE = /<llm-only>([\s\S]*?)<\/llm-only>/gi;
-const LLM_EXCLUDE_RE = /<llm-exclude>[\s\S]*?<\/llm-exclude>/gi;
-const HTML_COMMENT_RE = /<!--[\s\S]*?-->/g;
-const ENCRYPT_CONTAINER_RE =
-	/(?:^|\n)\s*:{3,}\s*encrypt\b[\s\S]*?\n\s*:{3,}(?:\n|$)/gi;
-const DIRECTIVE_CONTAINER_RE =
-	/(?:^|\n)\s*:{3,}\s*([\w-]+)(?:\[(.*?)\])?(?:\{.*?\})?\s*\n([\s\S]*?)\n\s*:{3,}(?:\n|$)/g;
+// 反引号围栏的 info string 不允许包含反引号（CommonMark：否则是行内代码）。
+const FENCE_OPEN_RE = /^([\t ]*)(`{3,}|~{3,})(.*)$/;
+const FENCE_CLOSE_RE = /^([\t ]*)(`{3,}|~{3,})[\t ]*$/;
+
+/** 去除行首至多 columns 列的空白（tab 展开到 4 列制表位） */
+function stripColumns(line: string, columns: number): string {
+	if (columns <= 0) return line;
+	let used = 0;
+	let index = 0;
+	while (index < line.length && used < columns) {
+		const ch = line[index];
+		if (ch === "\t") used += 4 - (used % 4);
+		else if (ch === " ") used += 1;
+		else break;
+		index += 1;
+	}
+	return line.slice(index);
+}
 
 /**
  * 扫描受保护的围栏代码块（``` / ~~~）。
@@ -22,7 +33,10 @@ const DIRECTIVE_CONTAINER_RE =
  *   无效的开栏按普通文本保留，不会吞掉后续合法围栏；
  * - 闭栏使用同一标记字符、长度不小于开栏（CommonMark），支持带属性的
  *   开栏（info string 中的 title 等）；
- * - 相邻围栏块之间无需空行。
+ * - 相邻围栏块之间无需空行；
+ * - CRLF 输入先去掉行尾 \r 再匹配围栏行；
+ * - 缩进上限 ≤3 列相对活跃列表的内容列宽计算，列表项内的围栏有效，
+ *   而根级 tab（4 列）不能开 / 闭围栏。
  */
 function protectFencedCodeBlocks(
 	source: string,
@@ -30,40 +44,67 @@ function protectFencedCodeBlocks(
 ): string {
 	const lines = source.split("\n");
 	const output: string[] = [];
+	let open: { character: string; length: number; start: number } | null = null;
+	let containerColumns = 0;
 	for (let index = 0; index < lines.length; index += 1) {
-		const line = lines[index];
-		const opener = /^[ \t]{0,3}(`{3,}|~{3,})(.*)$/.exec(line);
-		if (!opener) {
-			output.push(line);
-			continue;
-		}
-		const marker = opener[1];
-		const info = opener[2];
-		if (marker[0] === "`" && info.includes("`")) {
-			// 反引号 + info 含反引号：行内代码而非围栏，不保护
-			output.push(line);
-			continue;
-		}
-		const closerPattern = new RegExp(
-			`^[ \\t]{0,3}\\${marker[0]}{${marker.length},}[ \\t]*$`,
-		);
-		let closer = -1;
-		for (let next = index + 1; next < lines.length; next += 1) {
-			if (closerPattern.test(lines[next])) {
-				closer = next;
-				break;
+		const raw = lines[index];
+		// CRLF：去掉行尾 \r 后再匹配围栏行
+		const line = raw.endsWith("\r") ? raw.slice(0, -1) : raw;
+		const { prefix, rest, container, list } = splitContainerPrefix(line);
+		if (!open) {
+			// 与 remark-escape-numeric-colons 相同：跟踪活跃列表内容列宽
+			if (container && list) {
+				containerColumns = columnsOf(prefix);
+			} else if (
+				!/^[\t ]*$/.test(line) &&
+				indentColumns(line) < containerColumns
+			) {
+				// 缩进低于列表内容列宽（含回到顶层的容器行）结束列表
+				containerColumns = 0;
 			}
 		}
-		if (closer === -1) {
-			// 未闭合：按普通文本保留（与原先正则行为一致）
-			output.push(line);
+		// 视图行：容器前缀与列表内容缩进剥离后，相对缩进 ≤3 列才是围栏
+		const view = stripColumns(rest, containerColumns);
+		if (open) {
+			const closer = FENCE_CLOSE_RE.exec(view);
+			if (
+				closer &&
+				closer[2][0] === open.character &&
+				closer[2].length >= open.length &&
+				indentColumns(closer[1]) <= 3
+			) {
+				output.push(protect(lines.slice(open.start, index + 1).join("\n")));
+				open = null;
+			} else {
+				output.push(raw);
+			}
 			continue;
 		}
-		output.push(protect(lines.slice(index, closer + 1).join("\n")));
-		index = closer;
+		const opener = FENCE_OPEN_RE.exec(view);
+		if (
+			opener &&
+			indentColumns(opener[1]) <= 3 &&
+			!(opener[2][0] === "`" && opener[3].includes("`"))
+		) {
+			open = {
+				character: opener[2][0],
+				length: opener[2].length,
+				start: index,
+			};
+			continue;
+		}
+		output.push(raw);
 	}
 	return output.join("\n");
 }
+
+const LLM_ONLY_RE = /<llm-only>([\s\S]*?)<\/llm-only>/gi;
+const LLM_EXCLUDE_RE = /<llm-exclude>[\s\S]*?<\/llm-exclude>/gi;
+const HTML_COMMENT_RE = /<!--[\s\S]*?-->/g;
+const ENCRYPT_CONTAINER_RE =
+	/(?:^|\n)\s*:{3,}\s*encrypt\b[\s\S]*?\n\s*:{3,}(?:\n|$)/gi;
+const DIRECTIVE_CONTAINER_RE =
+	/(?:^|\n)\s*:{3,}\s*([\w-]+)(?:\[(.*?)\])?(?:\{.*?\})?\s*\n([\s\S]*?)\n\s*:{3,}(?:\n|$)/g;
 
 /**
  * 清洗 Markdown 源码，去除 HTML 噪音与复杂交互容器，输出对 LLM 友好的纯净 Markdown
