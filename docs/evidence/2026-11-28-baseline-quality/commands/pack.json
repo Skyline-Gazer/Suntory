@@ -1,0 +1,4926 @@
+[
+  {
+    "id": "shirone@2.0.0",
+    "name": "shirone",
+    "version": "2.0.0",
+    "size": 61145643,
+    "unpackedSize": 70587360,
+    "shasum": "6407e988cec278803bc48b5ecfd5a555e8ec40d4",
+    "integrity": "sha512-tUc7O97uQTcxn5aeQo5+XhF1XDAQIYPRfkqqq3d0LxD6IgRsHkPTTARBIdAafsRlyId4IG1Xl7y7Ta5l2Oq0xw==",
+    "filename": "shirone-2.0.0.tgz",
+    "files": [
+      {
+        "path": ".agents/skills/README.md",
+        "size": 4078,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-component-dev/SKILL.md",
+        "size": 4136,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-config/SKILL.md",
+        "size": 7063,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-content-config/agents/openai.yaml",
+        "size": 262,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-content-config/SKILL.md",
+        "size": 3996,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-content-workflow/agents/openai.yaml",
+        "size": 292,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-content-workflow/SKILL.md",
+        "size": 10307,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-context-menu/SKILL.md",
+        "size": 3653,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-data/agents/openai.yaml",
+        "size": 234,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-data/SKILL.md",
+        "size": 3136,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-dev-workflow/SKILL.md",
+        "size": 4643,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-feature/SKILL.md",
+        "size": 4707,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-i18n/SKILL.md",
+        "size": 2384,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-markdown-dev/SKILL.md",
+        "size": 4064,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-markdown-syntax/SKILL.md",
+        "size": 6706,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-sidebar/SKILL.md",
+        "size": 3633,
+        "mode": 420
+      },
+      {
+        "path": ".agents/skills/shirone-writing/SKILL.md",
+        "size": 6577,
+        "mode": 420
+      },
+      {
+        "path": ".env.example",
+        "size": 2510,
+        "mode": 420
+      },
+      {
+        "path": ".github/dependabot.yml",
+        "size": 960,
+        "mode": 420
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/01-bug_report.yml",
+        "size": 1405,
+        "mode": 420
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/02-feature_request.yml",
+        "size": 1364,
+        "mode": 420
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/03-custom_issue.yml",
+        "size": 260,
+        "mode": 420
+      },
+      {
+        "path": ".github/pull_request_template.md",
+        "size": 1142,
+        "mode": 420
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "size": 12622,
+        "mode": 420
+      },
+      {
+        "path": ".github/workflows/content-validate.yml",
+        "size": 3914,
+        "mode": 420
+      },
+      {
+        "path": ".github/workflows/deploy.yml.example",
+        "size": 9551,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/extensions.json",
+        "size": 71,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/about.schema.json",
+        "size": 1066,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/albums.schema.json",
+        "size": 1070,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/anime.schema.json",
+        "size": 12773,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/announcement.schema.json",
+        "size": 3157,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/article.schema.json",
+        "size": 2240,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/comment.schema.json",
+        "size": 17720,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/compass.schema.json",
+        "size": 1074,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/context-menu.schema.json",
+        "size": 3963,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/devices.schema.json",
+        "size": 7303,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/expressive-code.schema.json",
+        "size": 560,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/fab.schema.json",
+        "size": 27775,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/font.schema.json",
+        "size": 7798,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/footer.schema.json",
+        "size": 560,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/friends.schema.json",
+        "size": 1253,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/games.schema.json",
+        "size": 7458,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/i18n.schema.json",
+        "size": 430,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/image-bloom.schema.json",
+        "size": 1022,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/license.schema.json",
+        "size": 407,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/llms.schema.json",
+        "size": 4807,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/moments.schema.json",
+        "size": 1074,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/music.schema.json",
+        "size": 6824,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/nav-bar.schema.json",
+        "size": 1790,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/permalink.schema.json",
+        "size": 1364,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/post-list.schema.json",
+        "size": 1558,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/profile.schema.json",
+        "size": 881,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/projects.schema.json",
+        "size": 5829,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/series.schema.json",
+        "size": 1276,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/sidebar.schema.json",
+        "size": 52196,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/site.schema.json",
+        "size": 18555,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/skills.schema.json",
+        "size": 4206,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/timeline.schema.json",
+        "size": 7447,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/schemas/umami.schema.json",
+        "size": 947,
+        "mode": 420
+      },
+      {
+        "path": ".vscode/settings.json",
+        "size": 4109,
+        "mode": 420
+      },
+      {
+        "path": "AGENTS.md",
+        "size": 11223,
+        "mode": 420
+      },
+      {
+        "path": "Benchmark.webp",
+        "size": 254971,
+        "mode": 420
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "size": 8190,
+        "mode": 420
+      },
+      {
+        "path": "DESIGN.md",
+        "size": 27604,
+        "mode": 420
+      },
+      {
+        "path": "INDEX.md",
+        "size": 5381,
+        "mode": 420
+      },
+      {
+        "path": "LICENSE",
+        "size": 1098,
+        "mode": 420
+      },
+      {
+        "path": "README.ja.md",
+        "size": 15886,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 14441,
+        "mode": 420
+      },
+      {
+        "path": "README.zh-CN.md",
+        "size": 12704,
+        "mode": 420
+      },
+      {
+        "path": "README.zh-TW.md",
+        "size": 12350,
+        "mode": 420
+      },
+      {
+        "path": "artifacts/lighthouse/.gitkeep",
+        "size": 1,
+        "mode": 420
+      },
+      {
+        "path": "astro.config.mjs",
+        "size": 520,
+        "mode": 420
+      },
+      {
+        "path": "biome.json",
+        "size": 1407,
+        "mode": 420
+      },
+      {
+        "path": "docs/ai-skills-maintenance.md",
+        "size": 3354,
+        "mode": 420
+      },
+      {
+        "path": "docs/animation.md",
+        "size": 4743,
+        "mode": 420
+      },
+      {
+        "path": "docs/asset-pipeline.md",
+        "size": 7755,
+        "mode": 420
+      },
+      {
+        "path": "docs/atomic-structure.md",
+        "size": 10995,
+        "mode": 420
+      },
+      {
+        "path": "docs/ci-and-node-tests.md",
+        "size": 7965,
+        "mode": 420
+      },
+      {
+        "path": "docs/common-components.md",
+        "size": 7217,
+        "mode": 420
+      },
+      {
+        "path": "docs/content-separation/cli-workflows.md",
+        "size": 22135,
+        "mode": 420
+      },
+      {
+        "path": "docs/content-separation/config-overlay.md",
+        "size": 13424,
+        "mode": 420
+      },
+      {
+        "path": "docs/content-separation/dual-repo-ci.md",
+        "size": 8929,
+        "mode": 420
+      },
+      {
+        "path": "docs/content-separation/README.md",
+        "size": 13062,
+        "mode": 420
+      },
+      {
+        "path": "docs/context-menu-system.md",
+        "size": 6628,
+        "mode": 420
+      },
+      {
+        "path": "docs/fab-system.md",
+        "size": 8780,
+        "mode": 420
+      },
+      {
+        "path": "docs/font-system.md",
+        "size": 12542,
+        "mode": 420
+      },
+      {
+        "path": "docs/lighthouse.md",
+        "size": 3762,
+        "mode": 420
+      },
+      {
+        "path": "docs/m3e-standard.md",
+        "size": 62959,
+        "mode": 420
+      },
+      {
+        "path": "docs/markdown-extensions.md",
+        "size": 14796,
+        "mode": 420
+      },
+      {
+        "path": "docs/markdown-on-demand-loading.md",
+        "size": 17103,
+        "mode": 420
+      },
+      {
+        "path": "docs/markdown-plugin-order.md",
+        "size": 9581,
+        "mode": 420
+      },
+      {
+        "path": "docs/markdown-syntax-manifest.md",
+        "size": 5789,
+        "mode": 420
+      },
+      {
+        "path": "docs/npm-package-mode.md",
+        "size": 11836,
+        "mode": 420
+      },
+      {
+        "path": "docs/on-demand-loading.md",
+        "size": 19498,
+        "mode": 420
+      },
+      {
+        "path": "docs/packaging-contract.md",
+        "size": 16273,
+        "mode": 420
+      },
+      {
+        "path": "docs/performance-guidelines.md",
+        "size": 8127,
+        "mode": 420
+      },
+      {
+        "path": "docs/plugin-scripts.md",
+        "size": 11392,
+        "mode": 420
+      },
+      {
+        "path": "docs/remote-data-system.md",
+        "size": 7816,
+        "mode": 420
+      },
+      {
+        "path": "docs/sidebar-system.md",
+        "size": 10932,
+        "mode": 420
+      },
+      {
+        "path": "docs/sidebar-widgets.md",
+        "size": 7019,
+        "mode": 420
+      },
+      {
+        "path": "docs/umami-guide.md",
+        "size": 4275,
+        "mode": 420
+      },
+      {
+        "path": "frontmatter.json",
+        "size": 1537,
+        "mode": 420
+      },
+      {
+        "path": "lighthouserc.cjs",
+        "size": 1320,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 5161,
+        "mode": 420
+      },
+      {
+        "path": "pagefind.yml",
+        "size": 130,
+        "mode": 420
+      },
+      {
+        "path": "playwright.config.ts",
+        "size": 1049,
+        "mode": 420
+      },
+      {
+        "path": "pnpm-workspace.yaml",
+        "size": 2616,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/anime/cmmn.webp",
+        "size": 33940,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/anime/covers/.gitkeep",
+        "size": 0,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/anime/laxxx.webp",
+        "size": 23504,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/anime/lkls.webp",
+        "size": 32388,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/anime/rynh.webp",
+        "size": 21332,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/anime/tz1.webp",
+        "size": 33446,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/audio/Baka.wav",
+        "size": 89322,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/audio/Ciallo.wav",
+        "size": 184398,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/audio/Ehe.wav",
+        "size": 102700,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/audio/Imoi.wav",
+        "size": 164740,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/audio/Zako.wav",
+        "size": 345404,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/music/cover/cl.webp",
+        "size": 6366,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/music/cover/dazbee.webp",
+        "size": 19646,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/music/cover/hitori.webp",
+        "size": 6134,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/music/cover/xryx.webp",
+        "size": 68930,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/music/url/cl.mp3",
+        "size": 3886844,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/music/url/dazbee.mp3",
+        "size": 3857561,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/music/url/hitori.mp3",
+        "size": 10154562,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/music/url/xryx.mp3",
+        "size": 3936963,
+        "mode": 420
+      },
+      {
+        "path": "public/assets/projects/shirone.webp",
+        "size": 111558,
+        "mode": 420
+      },
+      {
+        "path": "public/favicon/favicon-dark-32.png",
+        "size": 426,
+        "mode": 420
+      },
+      {
+        "path": "public/favicon/favicon-dark-128.png",
+        "size": 1745,
+        "mode": 420
+      },
+      {
+        "path": "public/favicon/favicon-dark-180.png",
+        "size": 2382,
+        "mode": 420
+      },
+      {
+        "path": "public/favicon/favicon-dark-192.png",
+        "size": 2513,
+        "mode": 420
+      },
+      {
+        "path": "public/favicon/favicon-light-32.png",
+        "size": 554,
+        "mode": 420
+      },
+      {
+        "path": "public/favicon/favicon-light-128.png",
+        "size": 2054,
+        "mode": 420
+      },
+      {
+        "path": "public/favicon/favicon-light-180.png",
+        "size": 2786,
+        "mode": 420
+      },
+      {
+        "path": "public/favicon/favicon-light-192.png",
+        "size": 2942,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/01.webp",
+        "size": 399554,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/02.webp",
+        "size": 694626,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/03.webp",
+        "size": 286146,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/04.webp",
+        "size": 894866,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/05.webp",
+        "size": 323436,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/06.webp",
+        "size": 152646,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/07.webp",
+        "size": 581286,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/08.webp",
+        "size": 138788,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/09.webp",
+        "size": 175264,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/10.webp",
+        "size": 157540,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/11.webp",
+        "size": 216660,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/12.webp",
+        "size": 455544,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/13.webp",
+        "size": 922748,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/14.webp",
+        "size": 323436,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/15.webp",
+        "size": 217054,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/16.webp",
+        "size": 539850,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/17.webp",
+        "size": 512232,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/18.webp",
+        "size": 372210,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/19.webp",
+        "size": 372122,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/20.webp",
+        "size": 283704,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/21.webp",
+        "size": 241560,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/22.webp",
+        "size": 288432,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/cover.webp",
+        "size": 865776,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AcgExample/info.json",
+        "size": 254,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/AGENTS.md",
+        "size": 1068,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/EncryptedExample/info.json",
+        "size": 1140,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/ExternalExample/info.json",
+        "size": 1060,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/HiddenExample/cover.webp",
+        "size": 865776,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/HiddenExample/hidden_01.webp",
+        "size": 399554,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/HiddenExample/hidden_02.webp",
+        "size": 286146,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/HiddenExample/info.json",
+        "size": 266,
+        "mode": 420
+      },
+      {
+        "path": "public/images/albums/README.md",
+        "size": 2604,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/girls-roll/roll-1.webp",
+        "size": 144240,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/girls-roll/roll-2.webp",
+        "size": 66132,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/girls-roll/roll-3.webp",
+        "size": 140204,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/girls-roll/roll-4.webp",
+        "size": 130554,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/girls-roll/roll-5.webp",
+        "size": 232148,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/girls-roll/roll-6.webp",
+        "size": 194588,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/girls-roll/roll-7.webp",
+        "size": 185330,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/girls-trio/girl-1.webp",
+        "size": 199580,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/girls-trio/girl-2.webp",
+        "size": 102738,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/girls-trio/girl-3.webp",
+        "size": 219830,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/night/window-sun.webp",
+        "size": 96462,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/scenery/scene-1.webp",
+        "size": 205624,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/scenery/scene-2.webp",
+        "size": 45050,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/scenery/scene-3.webp",
+        "size": 90798,
+        "mode": 420
+      },
+      {
+        "path": "public/images/moments/scenery/scene-4.webp",
+        "size": 79618,
+        "mode": 420
+      },
+      {
+        "path": "public/logo/icon.webp",
+        "size": 1184416,
+        "mode": 420
+      },
+      {
+        "path": "rules/a11y.md",
+        "size": 4850,
+        "mode": 420
+      },
+      {
+        "path": "rules/ai-skills.md",
+        "size": 4010,
+        "mode": 420
+      },
+      {
+        "path": "rules/component-api.md",
+        "size": 6497,
+        "mode": 420
+      },
+      {
+        "path": "rules/css-important.md",
+        "size": 6715,
+        "mode": 420
+      },
+      {
+        "path": "rules/performance-rules.md",
+        "size": 2331,
+        "mode": 420
+      },
+      {
+        "path": "rules/pitfalls.md",
+        "size": 48628,
+        "mode": 420
+      },
+      {
+        "path": "rules/project-rules.md",
+        "size": 19485,
+        "mode": 420
+      },
+      {
+        "path": "rules/visual-regression.md",
+        "size": 3272,
+        "mode": 420
+      },
+      {
+        "path": "scripts/anime/load-env.mjs",
+        "size": 1054,
+        "mode": 420
+      },
+      {
+        "path": "scripts/anime/providers/bangumi.mjs",
+        "size": 8999,
+        "mode": 420
+      },
+      {
+        "path": "scripts/anime/providers/bilibili.mjs",
+        "size": 7377,
+        "mode": 420
+      },
+      {
+        "path": "scripts/anime/providers/cover.mjs",
+        "size": 4119,
+        "mode": 420
+      },
+      {
+        "path": "scripts/anime/snapshot-store.mjs",
+        "size": 3006,
+        "mode": 420
+      },
+      {
+        "path": "scripts/anime/sync.mjs",
+        "size": 6732,
+        "mode": 420
+      },
+      {
+        "path": "scripts/check-design.mjs",
+        "size": 379,
+        "mode": 420
+      },
+      {
+        "path": "scripts/check-font-schema.mjs",
+        "size": 1160,
+        "mode": 420
+      },
+      {
+        "path": "scripts/check-manifest.mjs",
+        "size": 3776,
+        "mode": 420
+      },
+      {
+        "path": "scripts/check-markdown-manifest.mjs",
+        "size": 7649,
+        "mode": 420
+      },
+      {
+        "path": "scripts/check-package-manifest.mjs",
+        "size": 8996,
+        "mode": 420
+      },
+      {
+        "path": "scripts/check-skills.mjs",
+        "size": 4571,
+        "mode": 420
+      },
+      {
+        "path": "scripts/ci/classifier-change-guard.sh",
+        "size": 1028,
+        "mode": 493
+      },
+      {
+        "path": "scripts/ci/classify-browser-suites.sh",
+        "size": 1881,
+        "mode": 493
+      },
+      {
+        "path": "scripts/ci/detect-browser-suites.sh",
+        "size": 1069,
+        "mode": 493
+      },
+      {
+        "path": "scripts/ci/list-style-regression-specs.mjs",
+        "size": 968,
+        "mode": 420
+      },
+      {
+        "path": "scripts/ci/run-style-regressions.sh",
+        "size": 703,
+        "mode": 493
+      },
+      {
+        "path": "scripts/ci/test-shirones-pipeline.mjs",
+        "size": 3283,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/clean.mjs",
+        "size": 27534,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/cli.mjs",
+        "size": 4261,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/config-diff.mjs",
+        "size": 5094,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/config-domains.mjs",
+        "size": 5231,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/config-introspect-hooks.mjs",
+        "size": 1171,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/config-introspect-worker.mjs",
+        "size": 3178,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/config-introspect.mjs",
+        "size": 5471,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/config-overlay.mjs",
+        "size": 18476,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/eject.mjs",
+        "size": 16008,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/export.mjs",
+        "size": 52109,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/generate-config-schemas.mjs",
+        "size": 7446,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/resolve-source.mjs",
+        "size": 14543,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/status.mjs",
+        "size": 35112,
+        "mode": 420
+      },
+      {
+        "path": "scripts/content/sync.mjs",
+        "size": 17057,
+        "mode": 420
+      },
+      {
+        "path": "scripts/fonts/asset-path.mjs",
+        "size": 1019,
+        "mode": 420
+      },
+      {
+        "path": "scripts/fonts/check-fonts.mjs",
+        "size": 4613,
+        "mode": 420
+      },
+      {
+        "path": "scripts/fonts/inspect-font.mjs",
+        "size": 5742,
+        "mode": 420
+      },
+      {
+        "path": "scripts/fonts/subset-fonts.mjs",
+        "size": 4257,
+        "mode": 420
+      },
+      {
+        "path": "scripts/fonts/text-collector.mjs",
+        "size": 8017,
+        "mode": 420
+      },
+      {
+        "path": "scripts/lighthouse/prepare.cjs",
+        "size": 524,
+        "mode": 420
+      },
+      {
+        "path": "scripts/lighthouse/run.mjs",
+        "size": 2207,
+        "mode": 420
+      },
+      {
+        "path": "scripts/new-post.js",
+        "size": 4018,
+        "mode": 420
+      },
+      {
+        "path": "scripts/package-skills.mjs",
+        "size": 5874,
+        "mode": 420
+      },
+      {
+        "path": "scripts/perf/measure.mjs",
+        "size": 3719,
+        "mode": 420
+      },
+      {
+        "path": "scripts/type-check.mjs",
+        "size": 5834,
+        "mode": 420
+      },
+      {
+        "path": "shirone.content.example.json",
+        "size": 278,
+        "mode": 420
+      },
+      {
+        "path": "src/assets/fonts/Yozai-Medium.ttf",
+        "size": 15225614,
+        "mode": 420
+      },
+      {
+        "path": "src/assets/games/minecraft-hero.jpg",
+        "size": 272344,
+        "mode": 420
+      },
+      {
+        "path": "src/assets/games/yihuan-hero.jpg",
+        "size": 207765,
+        "mode": 420
+      },
+      {
+        "path": "src/assets/images/banner/desktop/1.webp",
+        "size": 692580,
+        "mode": 420
+      },
+      {
+        "path": "src/assets/images/banner/mobile/1.webp",
+        "size": 171002,
+        "mode": 420
+      },
+      {
+        "path": "src/assets/images/demo-avatar.webp",
+        "size": 170282,
+        "mode": 420
+      },
+      {
+        "path": "src/assets/images/music/cl.webp",
+        "size": 6366,
+        "mode": 420
+      },
+      {
+        "path": "src/assets/images/music/dazbee.webp",
+        "size": 19646,
+        "mode": 420
+      },
+      {
+        "path": "src/assets/images/music/hitori.webp",
+        "size": 6134,
+        "mode": 420
+      },
+      {
+        "path": "src/assets/images/music/xryx.webp",
+        "size": 68930,
+        "mode": 420
+      },
+      {
+        "path": "src/components/AGENTS.md",
+        "size": 1963,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/action/Button.svelte",
+        "size": 9379,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/action/ButtonGroup.svelte",
+        "size": 11612,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/action/Chip.astro",
+        "size": 4158,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/action/Chips.svelte",
+        "size": 7661,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/action/FAB.svelte",
+        "size": 6357,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/action/FABMenu.svelte",
+        "size": 9980,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/action/FloatingToolbar.svelte",
+        "size": 3671,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/action/IconButton.svelte",
+        "size": 9632,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/action/SplitButton.svelte",
+        "size": 6299,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/action/ToggleButton.svelte",
+        "size": 4614,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/blog/ArchiveList.svelte",
+        "size": 9551,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/blog/CategoryList.astro",
+        "size": 1482,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/blog/FooterBar.astro",
+        "size": 3139,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/blog/PagePagination.astro",
+        "size": 6587,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/blog/PostCard.astro",
+        "size": 14150,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/blog/PostMeta.astro",
+        "size": 3867,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/blog/SearchPanel.svelte",
+        "size": 4023,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/blog/TagBadge.astro",
+        "size": 1250,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/blog/TagList.astro",
+        "size": 525,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/blog/TocList.astro",
+        "size": 1569,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/AccentBar.svelte",
+        "size": 1261,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/Avatar.svelte",
+        "size": 3091,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/Badge.svelte",
+        "size": 2086,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/BadgedBox.svelte",
+        "size": 674,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/Card.svelte",
+        "size": 4944,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/Carousel.svelte",
+        "size": 4216,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/DataTable.svelte",
+        "size": 6538,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/Divider.svelte",
+        "size": 929,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/Icon.svelte",
+        "size": 2697,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/Icon.svelte.d.ts",
+        "size": 2144,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/ListItem.svelte",
+        "size": 5673,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/MetaIcon.astro",
+        "size": 1017,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/PageHeader.astro",
+        "size": 1536,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/PanelStack.svelte",
+        "size": 1738,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/display/Skeleton.svelte",
+        "size": 1529,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/feedback/LoadingIndicator.svelte",
+        "size": 7358,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/feedback/loadingShapes.ts",
+        "size": 73448,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/feedback/ProgressIndicator.svelte",
+        "size": 38541,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/feedback/PullToRefresh.svelte",
+        "size": 3880,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/input/Autocomplete.svelte",
+        "size": 9693,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/input/DateInput.svelte",
+        "size": 5631,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/input/DatePicker.svelte",
+        "size": 7493,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/input/DateRangePicker.svelte",
+        "size": 8227,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/input/ExposedDropdownMenu.svelte",
+        "size": 6468,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/input/SearchBar.svelte",
+        "size": 7943,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/input/SearchView.svelte",
+        "size": 10493,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/input/Select.svelte",
+        "size": 14083,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/input/TextField.svelte",
+        "size": 6768,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/input/TimePicker.svelte",
+        "size": 15867,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/manifest.json",
+        "size": 12500,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/navigation/AppBar.svelte",
+        "size": 4727,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/navigation/Menu.svelte",
+        "size": 7934,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/navigation/NavigationBar.svelte",
+        "size": 3387,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/navigation/NavigationDrawer.svelte",
+        "size": 6025,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/navigation/NavigationRail.svelte",
+        "size": 6012,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/navigation/Tabs.svelte",
+        "size": 7838,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/overlay/AlertDialog.svelte",
+        "size": 6322,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/overlay/Banner.svelte",
+        "size": 3778,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/overlay/BottomSheet.svelte",
+        "size": 3455,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/overlay/Dialog.svelte",
+        "size": 5275,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/overlay/SheetSide.svelte",
+        "size": 4976,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/overlay/Snackbar.svelte",
+        "size": 3488,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/overlay/Tooltip.svelte",
+        "size": 7855,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/selection/Checkbox.svelte",
+        "size": 4391,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/selection/RadioButton.svelte",
+        "size": 2299,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/selection/SegmentedButton.svelte",
+        "size": 4092,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/selection/Slider.svelte",
+        "size": 2420,
+        "mode": 420
+      },
+      {
+        "path": "src/components/atoms/selection/Switch.svelte",
+        "size": 4401,
+        "mode": 420
+      },
+      {
+        "path": "src/components/content/Markdown.astro",
+        "size": 416,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/AlbumCard.astro",
+        "size": 4907,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/AlbumCard.svelte",
+        "size": 4547,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/AnimeCard.svelte",
+        "size": 10413,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/Announcement.astro",
+        "size": 6203,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/ArticleDiscoveryItem.astro",
+        "size": 2572,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/BannerWaves.astro",
+        "size": 4273,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/ButtonLink.astro",
+        "size": 815,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/ButtonTag.astro",
+        "size": 351,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/Calendar.astro",
+        "size": 1434,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/CalendarView.svelte",
+        "size": 10841,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/Categories.astro",
+        "size": 2154,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/CompassTile.svelte",
+        "size": 5193,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/DeviceCard.svelte",
+        "size": 10033,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/FloatingActionButton.astro",
+        "size": 2153,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/FloatingTOCPanel.astro",
+        "size": 4044,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/FriendCard.svelte",
+        "size": 3617,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/GameCard.svelte",
+        "size": 13313,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/ImageWrapper.astro",
+        "size": 3700,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/LastUpdatedNotice.astro",
+        "size": 2545,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/License.astro",
+        "size": 3970,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/ListPagination.svelte",
+        "size": 3897,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/MarkdownTableViewer.svelte",
+        "size": 4178,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/MermaidDiagramViewer.svelte",
+        "size": 6693,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/MomentCard.svelte",
+        "size": 6012,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/MomentGallery.svelte",
+        "size": 13607,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/PageHeader.svelte",
+        "size": 1603,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/Pagination.astro",
+        "size": 1023,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/PostMeta.astro",
+        "size": 1144,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/ProjectCard.svelte",
+        "size": 12569,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/SearchBar.svelte",
+        "size": 2545,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/SectionTitle.svelte",
+        "size": 1272,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/Series.astro",
+        "size": 3351,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/SeriesCard.astro",
+        "size": 7653,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/SidebarTOC.astro",
+        "size": 9851,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/SiteStats.astro",
+        "size": 4504,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/SkillCard.svelte",
+        "size": 3587,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/Tags.astro",
+        "size": 2052,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/TimelineCard.svelte",
+        "size": 10145,
+        "mode": 420
+      },
+      {
+        "path": "src/components/molecules/WidgetLayout.astro",
+        "size": 3255,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/AlbumGallery.svelte",
+        "size": 4748,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/AlbumSection.svelte",
+        "size": 6146,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/AnimeSection.svelte",
+        "size": 12625,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/ArchivePanel.svelte",
+        "size": 8582,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/ArticleDiscovery.astro",
+        "size": 4345,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/ArticleShare.svelte",
+        "size": 10047,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/BackToTop.astro",
+        "size": 673,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/BannerStage.astro",
+        "size": 36492,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/CategoryBar.astro",
+        "size": 6111,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/comment/CommentSection.astro",
+        "size": 1933,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/comment/Giscus.astro",
+        "size": 9911,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/comment/Twikoo.astro",
+        "size": 17441,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/comment/Waline.astro",
+        "size": 27945,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/CompassSection.svelte",
+        "size": 8494,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/ContextMenu.svelte",
+        "size": 7679,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/DeviceSection.svelte",
+        "size": 8980,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/DisplaySettings.svelte",
+        "size": 17562,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/EncryptedContent.astro",
+        "size": 595,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/FeedGuide.astro",
+        "size": 8898,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/FloatingControls.astro",
+        "size": 5545,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/Footer.astro",
+        "size": 2035,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/FriendSection.svelte",
+        "size": 6971,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/GamesSection.svelte",
+        "size": 8158,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/LightDarkSwitch.svelte",
+        "size": 3946,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/MomentSection.svelte",
+        "size": 8750,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/music/MusicSidebar.astro",
+        "size": 3613,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/music/MusicSidebarClient.svelte",
+        "size": 12483,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/music/musicSidebarStyles.ts",
+        "size": 9093,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/PasswordGate.svelte",
+        "size": 11006,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/PostCard.astro",
+        "size": 4241,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/PostPage.astro",
+        "size": 5347,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/Profile.astro",
+        "size": 5677,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/ProjectSection.svelte",
+        "size": 9033,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/ProtectedAlbum.svelte",
+        "size": 1159,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/ProtectedMoment.svelte",
+        "size": 2580,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/ProtectedPost.svelte",
+        "size": 1640,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/RouteProgress.svelte",
+        "size": 1814,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/Search.svelte",
+        "size": 4816,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/SideBar.astro",
+        "size": 12604,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/SiteNavigationDrawer.svelte",
+        "size": 9192,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/SkillSection.svelte",
+        "size": 2443,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/TimelineSection.svelte",
+        "size": 3953,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/TopAppBar.astro",
+        "size": 13286,
+        "mode": 420
+      },
+      {
+        "path": "src/components/organisms/UmamiStats.astro",
+        "size": 2133,
+        "mode": 420
+      },
+      {
+        "path": "src/components/system/ConfigCarrier.astro",
+        "size": 379,
+        "mode": 420
+      },
+      {
+        "path": "src/components/system/GlobalStyles.astro",
+        "size": 9,
+        "mode": 420
+      },
+      {
+        "path": "src/components/system/UmamiRuntime.astro",
+        "size": 5215,
+        "mode": 420
+      },
+      {
+        "path": "src/config/aboutConfig.ts",
+        "size": 253,
+        "mode": 420
+      },
+      {
+        "path": "src/config/albumsConfig.ts",
+        "size": 266,
+        "mode": 420
+      },
+      {
+        "path": "src/config/animeConfig.ts",
+        "size": 6701,
+        "mode": 420
+      },
+      {
+        "path": "src/config/announcementConfig.ts",
+        "size": 669,
+        "mode": 420
+      },
+      {
+        "path": "src/config/articleConfig.ts",
+        "size": 2307,
+        "mode": 420
+      },
+      {
+        "path": "src/config/commentConfig.ts",
+        "size": 8787,
+        "mode": 420
+      },
+      {
+        "path": "src/config/compassConfig.ts",
+        "size": 273,
+        "mode": 420
+      },
+      {
+        "path": "src/config/contextMenuConfig.ts",
+        "size": 350,
+        "mode": 420
+      },
+      {
+        "path": "src/config/devicesConfig.ts",
+        "size": 1446,
+        "mode": 420
+      },
+      {
+        "path": "src/config/expressiveCodeConfig.ts",
+        "size": 590,
+        "mode": 420
+      },
+      {
+        "path": "src/config/fabConfig.ts",
+        "size": 1761,
+        "mode": 420
+      },
+      {
+        "path": "src/config/fontConfig.ts",
+        "size": 7092,
+        "mode": 420
+      },
+      {
+        "path": "src/config/FooterConfig.html",
+        "size": 329,
+        "mode": 420
+      },
+      {
+        "path": "src/config/footerConfig.ts",
+        "size": 439,
+        "mode": 420
+      },
+      {
+        "path": "src/config/friendsConfig.ts",
+        "size": 375,
+        "mode": 420
+      },
+      {
+        "path": "src/config/gamesConfig.ts",
+        "size": 1626,
+        "mode": 420
+      },
+      {
+        "path": "src/config/i18nConfig.ts",
+        "size": 186,
+        "mode": 420
+      },
+      {
+        "path": "src/config/imageBloomConfig.ts",
+        "size": 749,
+        "mode": 420
+      },
+      {
+        "path": "src/config/index.ts",
+        "size": 2583,
+        "mode": 420
+      },
+      {
+        "path": "src/config/integrationsConfig.ts",
+        "size": 11571,
+        "mode": 420
+      },
+      {
+        "path": "src/config/licenseConfig.ts",
+        "size": 393,
+        "mode": 420
+      },
+      {
+        "path": "src/config/llmsConfig.ts",
+        "size": 6796,
+        "mode": 420
+      },
+      {
+        "path": "src/config/momentsConfig.ts",
+        "size": 273,
+        "mode": 420
+      },
+      {
+        "path": "src/config/musicConfig.ts",
+        "size": 6783,
+        "mode": 420
+      },
+      {
+        "path": "src/config/navBarConfig.ts",
+        "size": 7919,
+        "mode": 420
+      },
+      {
+        "path": "src/config/permalinkConfig.ts",
+        "size": 1319,
+        "mode": 420
+      },
+      {
+        "path": "src/config/postListConfig.ts",
+        "size": 1641,
+        "mode": 420
+      },
+      {
+        "path": "src/config/profileConfig.ts",
+        "size": 1041,
+        "mode": 420
+      },
+      {
+        "path": "src/config/projectsConfig.ts",
+        "size": 1022,
+        "mode": 420
+      },
+      {
+        "path": "src/config/README.md",
+        "size": 18250,
+        "mode": 420
+      },
+      {
+        "path": "src/config/seriesConfig.ts",
+        "size": 343,
+        "mode": 420
+      },
+      {
+        "path": "src/config/sidebarConfig.ts",
+        "size": 2990,
+        "mode": 420
+      },
+      {
+        "path": "src/config/siteConfig.ts",
+        "size": 7848,
+        "mode": 420
+      },
+      {
+        "path": "src/config/sitemapFilter.ts",
+        "size": 1965,
+        "mode": 420
+      },
+      {
+        "path": "src/config/skillsConfig.ts",
+        "size": 1093,
+        "mode": 420
+      },
+      {
+        "path": "src/config/timelineConfig.ts",
+        "size": 1417,
+        "mode": 420
+      },
+      {
+        "path": "src/config/umamiConfig.ts",
+        "size": 1323,
+        "mode": 420
+      },
+      {
+        "path": "src/constants/constants.ts",
+        "size": 1290,
+        "mode": 420
+      },
+      {
+        "path": "src/constants/icon.ts",
+        "size": 772,
+        "mode": 420
+      },
+      {
+        "path": "src/content.config.ts",
+        "size": 4021,
+        "mode": 420
+      },
+      {
+        "path": "src/content/moments/2026-07-27-reading.md",
+        "size": 390,
+        "mode": 420
+      },
+      {
+        "path": "src/content/moments/2026-07-30-desk-setup.md",
+        "size": 652,
+        "mode": 420
+      },
+      {
+        "path": "src/content/moments/2026-08-03-film-roll.md",
+        "size": 905,
+        "mode": 420
+      },
+      {
+        "path": "src/content/moments/2026-08-08-late-night-coding.md",
+        "size": 544,
+        "mode": 420
+      },
+      {
+        "path": "src/content/moments/2026-08-12-riverside.md",
+        "size": 552,
+        "mode": 420
+      },
+      {
+        "path": "src/content/moments/2026-08-15-welcome.md",
+        "size": 345,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/admonitions.md",
+        "size": 1698,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/audio-reader.md",
+        "size": 1358,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/collapse-panels.md",
+        "size": 1991,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/content-annotations.md",
+        "size": 2093,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/draft.md",
+        "size": 602,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/encrypted-demo.md",
+        "size": 6651,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/expressive-code.md",
+        "size": 7507,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/guide/cover.jpeg",
+        "size": 223295,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/guide/index.md",
+        "size": 7172,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/critical-1.webp",
+        "size": 103608,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/critical-2.webp",
+        "size": 38298,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/critical-3.webp",
+        "size": 135338,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/default-portrait-1.webp",
+        "size": 141634,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/default-portrait-2.webp",
+        "size": 698524,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/default-portrait-3.webp",
+        "size": 352842,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/extreme-1.webp",
+        "size": 556504,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/extreme-2.webp",
+        "size": 133610,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/extreme-3.webp",
+        "size": 1652896,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/feature-landscape-1.webp",
+        "size": 66450,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/feature-landscape-2.webp",
+        "size": 98392,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/feature-landscape-3.webp",
+        "size": 548784,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/index.md",
+        "size": 16573,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/landscape-1.webp",
+        "size": 596326,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/landscape-2.webp",
+        "size": 552586,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/landscape-3.webp",
+        "size": 118012,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/landscape-4.webp",
+        "size": 231928,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/landscape-5.webp",
+        "size": 1372782,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/landscape-6.webp",
+        "size": 91100,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/mixed-square-1.webp",
+        "size": 157164,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/mixed-square-2.webp",
+        "size": 68570,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/mixed-square-3.webp",
+        "size": 101690,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/portrait-1.webp",
+        "size": 328888,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/portrait-2.webp",
+        "size": 32880,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/portrait-3.webp",
+        "size": 107746,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/portrait-4.webp",
+        "size": 452742,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/portrait-5.webp",
+        "size": 407460,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/portrait-6.webp",
+        "size": 487454,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/square-1.webp",
+        "size": 333998,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/square-2.webp",
+        "size": 410446,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/square-3.webp",
+        "size": 340864,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/square-4.webp",
+        "size": 229054,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/image-grid-demo/transparent-1.webp",
+        "size": 31478,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/markdown-abbreviations.md",
+        "size": 1646,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/markdown-enhancements.md",
+        "size": 5658,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/markdown-extended.md",
+        "size": 2977,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/markdown-fields.md",
+        "size": 2380,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/markdown-includes.md",
+        "size": 691,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/markdown-mermaid.md",
+        "size": 8738,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/markdown.md",
+        "size": 3564,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/marker-highlights.md",
+        "size": 1545,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/mdx-showcase.mdx",
+        "size": 12579,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/option-groups.md",
+        "size": 2115,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/spoilers.md",
+        "size": 832,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/steps.md",
+        "size": 2276,
+        "mode": 420
+      },
+      {
+        "path": "src/content/posts/video.md",
+        "size": 947,
+        "mode": 420
+      },
+      {
+        "path": "src/content/series/markdown-syntax-guide.md",
+        "size": 600,
+        "mode": 420
+      },
+      {
+        "path": "src/content/series/media-embeds.md",
+        "size": 52,
+        "mode": 420
+      },
+      {
+        "path": "src/content/snippets/include-example.md",
+        "size": 255,
+        "mode": 420
+      },
+      {
+        "path": "src/content/spec/about.md",
+        "size": 1581,
+        "mode": 420
+      },
+      {
+        "path": "src/data/anime-snapshots/.gitkeep",
+        "size": 0,
+        "mode": 420
+      },
+      {
+        "path": "src/data/anime.ts",
+        "size": 3536,
+        "mode": 420
+      },
+      {
+        "path": "src/data/compass.ts",
+        "size": 3199,
+        "mode": 420
+      },
+      {
+        "path": "src/data/devices.ts",
+        "size": 2029,
+        "mode": 420
+      },
+      {
+        "path": "src/data/friends.ts",
+        "size": 1781,
+        "mode": 420
+      },
+      {
+        "path": "src/data/games.ts",
+        "size": 1804,
+        "mode": 420
+      },
+      {
+        "path": "src/data/music.ts",
+        "size": 1320,
+        "mode": 420
+      },
+      {
+        "path": "src/data/projects.ts",
+        "size": 1555,
+        "mode": 420
+      },
+      {
+        "path": "src/data/skills.ts",
+        "size": 3937,
+        "mode": 420
+      },
+      {
+        "path": "src/data/timeline.ts",
+        "size": 3326,
+        "mode": 420
+      },
+      {
+        "path": "src/env.d.ts",
+        "size": 970,
+        "mode": 420
+      },
+      {
+        "path": "src/global.d.ts",
+        "size": 1190,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/AGENTS.md",
+        "size": 1091,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/i18nKey-runtime.d.mts",
+        "size": 87,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/i18nKey-runtime.mjs",
+        "size": 261,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/i18nKey.ts",
+        "size": 11800,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/languages/en.ts",
+        "size": 14059,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/languages/es.ts",
+        "size": 15368,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/languages/id.ts",
+        "size": 14698,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/languages/ja.ts",
+        "size": 16782,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/languages/ko.ts",
+        "size": 15862,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/languages/th.ts",
+        "size": 22775,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/languages/tr.ts",
+        "size": 15099,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/languages/vi.ts",
+        "size": 16364,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/languages/zh_CN.ts",
+        "size": 14053,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/languages/zh_TW.ts",
+        "size": 14110,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n/translation.ts",
+        "size": 1838,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/aliases.ts",
+        "size": 1012,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/cli.mjs",
+        "size": 61711,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/collections.manifest.json",
+        "size": 289,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/collections.ts",
+        "size": 4387,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/font-fallback.ts",
+        "size": 534,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/fonts.ts",
+        "size": 14909,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/index.ts",
+        "size": 27431,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/package.manifest.json",
+        "size": 927,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/pagefind.ts",
+        "size": 904,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/plugins.ts",
+        "size": 15844,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/README.md",
+        "size": 3977,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/resolve/load-config.ts",
+        "size": 13530,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/resolve/paths.ts",
+        "size": 6677,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/resolve/registry.ts",
+        "size": 16778,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/routes.ts",
+        "size": 3370,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/types.ts",
+        "size": 4420,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/verify-peers.ts",
+        "size": 13295,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/version-range.d.mts",
+        "size": 1473,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/version-range.mjs",
+        "size": 18467,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/vite/fallback-resolver.ts",
+        "size": 4801,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/vite/icon/collections.ts",
+        "size": 13264,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/vite/icon/README.md",
+        "size": 5986,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/vite/icon/regeneration.ts",
+        "size": 5933,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/vite/overlay.ts",
+        "size": 8194,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/vite/ssr-node-shims.ts",
+        "size": 3896,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/vite/thumbnails/generate.ts",
+        "size": 6420,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/vite/thumbnails/README.md",
+        "size": 2003,
+        "mode": 420
+      },
+      {
+        "path": "src/integration/vite/thumbnails/regeneration.ts",
+        "size": 3341,
+        "mode": 420
+      },
+      {
+        "path": "src/layouts/Layout.astro",
+        "size": 15948,
+        "mode": 420
+      },
+      {
+        "path": "src/layouts/MainGridLayout.astro",
+        "size": 6632,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/_AGENTS.md",
+        "size": 1439,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/[...page].astro",
+        "size": 926,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/[...permalink].astro",
+        "size": 16295,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/404.astro",
+        "size": 2691,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/about.astro",
+        "size": 1499,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/albums.astro",
+        "size": 832,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/albums/[id]/index.astro",
+        "size": 6181,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/anime.astro",
+        "size": 1038,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/archive.astro",
+        "size": 601,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/atom.astro",
+        "size": 353,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/atom.xml.ts",
+        "size": 681,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/categories.astro",
+        "size": 3444,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/compass.astro",
+        "size": 987,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/devices.astro",
+        "size": 985,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/friends.astro",
+        "size": 821,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/games.astro",
+        "size": 1307,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/llms-full.txt.ts",
+        "size": 1449,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/llms.txt.ts",
+        "size": 1561,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/moments.astro",
+        "size": 1801,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/posts/[...slug].astro",
+        "size": 16487,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/projects.astro",
+        "size": 1000,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/robots.txt.ts",
+        "size": 318,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/rss.astro",
+        "size": 349,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/rss.xml.ts",
+        "size": 674,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/series.astro",
+        "size": 6108,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/series/[slug]/index.astro",
+        "size": 5947,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/skills.astro",
+        "size": 970,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/tags.astro",
+        "size": 2573,
+        "mode": 420
+      },
+      {
+        "path": "src/pages/timeline.astro",
+        "size": 1006,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/expressive-code/custom-copy-button.ts",
+        "size": 3341,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/expressive-code/language-badge.ts",
+        "size": 1509,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/code/remark-code-tree.mjs",
+        "size": 7185,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/code/remark-file-tree.mjs",
+        "size": 1081,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/containers/rehype-code-tree.mjs",
+        "size": 7848,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/containers/rehype-collapse-panels.mjs",
+        "size": 4163,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/containers/rehype-fields.mjs",
+        "size": 2878,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/containers/rehype-file-tree.mjs",
+        "size": 6805,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/containers/rehype-option-groups.mjs",
+        "size": 5766,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/containers/rehype-steps.mjs",
+        "size": 2586,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/acfun.d.mts",
+        "size": 304,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/acfun.mjs",
+        "size": 928,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/artplayer.d.mts",
+        "size": 204,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/artplayer.mjs",
+        "size": 745,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/audio-reader.d.mts",
+        "size": 200,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/audio-reader.mjs",
+        "size": 602,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/bilibili.d.mts",
+        "size": 358,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/bilibili.mjs",
+        "size": 1588,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/disclosure.mjs",
+        "size": 1026,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/file-tree-icons.mjs",
+        "size": 5633,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/image-line.mjs",
+        "size": 434,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/video-preload.mjs",
+        "size": 268,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/youtube.d.mts",
+        "size": 310,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/core/youtube.mjs",
+        "size": 947,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/manifest.json",
+        "size": 42221,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-abbreviations.mjs",
+        "size": 5408,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-acfun.mjs",
+        "size": 737,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-admonitions.mjs",
+        "size": 3302,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-artplayer.mjs",
+        "size": 778,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-audio-reader.mjs",
+        "size": 1112,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-bilibili.mjs",
+        "size": 758,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-collapse-panels.mjs",
+        "size": 2008,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-content-annotations.mjs",
+        "size": 6321,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-fields.mjs",
+        "size": 1050,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-includes.mjs",
+        "size": 4116,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-marker.mjs",
+        "size": 3198,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-option-groups.mjs",
+        "size": 2549,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-restore-bare-directives.mjs",
+        "size": 1269,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/markdown/remark-youtube.mjs",
+        "size": 751,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-component-acfun.mjs",
+        "size": 1278,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-component-admonition.mjs",
+        "size": 2109,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-component-artplayer.mjs",
+        "size": 935,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-component-audio-reader.mjs",
+        "size": 1783,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-component-bilibili.mjs",
+        "size": 1474,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-component-github-card.mjs",
+        "size": 1750,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-component-image-grid.mjs",
+        "size": 4424,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-component-marker.mjs",
+        "size": 565,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-component-spoiler.mjs",
+        "size": 362,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-component-youtube.mjs",
+        "size": 1313,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-markdown-images.mjs",
+        "size": 9237,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-mermaid-fallback.mjs",
+        "size": 618,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/rehype-responsive-tables.mjs",
+        "size": 866,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/remark-directive-rehype.js",
+        "size": 855,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/remark-escape-numeric-colons.mjs",
+        "size": 1864,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/remark-excerpt.js",
+        "size": 466,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/remark-feature-probes.mjs",
+        "size": 4409,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/remark-mermaid.mjs",
+        "size": 1203,
+        "mode": 420
+      },
+      {
+        "path": "src/plugins/remark-reading-time.mjs",
+        "size": 492,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/breakpoints.styl",
+        "size": 575,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/fancybox-custom.css",
+        "size": 2778,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/font-faces.css",
+        "size": 1960,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/image-bloom.css",
+        "size": 1329,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/main.css",
+        "size": 8137,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown-extend.styl",
+        "size": 7784,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown-typography.css",
+        "size": 1100,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown.css",
+        "size": 5560,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/abbreviations.css",
+        "size": 2346,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/acfun.css",
+        "size": 1447,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/admonitions.css",
+        "size": 4836,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/artplayer.css",
+        "size": 701,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/audio-reader.css",
+        "size": 1700,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/bilibili.css",
+        "size": 1477,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/collapse-panels.css",
+        "size": 3433,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/content-annotations.css",
+        "size": 4034,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/disclosures.css",
+        "size": 838,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/expressive-code.css",
+        "size": 6316,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/fields.css",
+        "size": 2393,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/generic.styl",
+        "size": 240,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/github-card.css",
+        "size": 9051,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/image-grids.css",
+        "size": 2291,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/image-presentations.css",
+        "size": 394,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/marker.css",
+        "size": 842,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/math.css",
+        "size": 211,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/option-groups.css",
+        "size": 5074,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/spoiler.css",
+        "size": 1037,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/steps.css",
+        "size": 2699,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/trees.css",
+        "size": 17242,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/markdown/youtube.css",
+        "size": 1467,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/mermaid.css",
+        "size": 16086,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/pagination.styl",
+        "size": 3656,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/scrollbar.css",
+        "size": 1255,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/textures.css",
+        "size": 11706,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/toc.css",
+        "size": 2740,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/transition.css",
+        "size": 1701,
+        "mode": 420
+      },
+      {
+        "path": "src/styles/variables.styl",
+        "size": 16503,
+        "mode": 420
+      },
+      {
+        "path": "src/types/aboutConfig.ts",
+        "size": 97,
+        "mode": 420
+      },
+      {
+        "path": "src/types/album.ts",
+        "size": 717,
+        "mode": 420
+      },
+      {
+        "path": "src/types/albumsConfig.ts",
+        "size": 98,
+        "mode": 420
+      },
+      {
+        "path": "src/types/animeConfig.ts",
+        "size": 7084,
+        "mode": 420
+      },
+      {
+        "path": "src/types/announcementConfig.ts",
+        "size": 1112,
+        "mode": 420
+      },
+      {
+        "path": "src/types/articleConfig.ts",
+        "size": 912,
+        "mode": 420
+      },
+      {
+        "path": "src/types/commentConfig.ts",
+        "size": 5708,
+        "mode": 420
+      },
+      {
+        "path": "src/types/compassConfig.ts",
+        "size": 99,
+        "mode": 420
+      },
+      {
+        "path": "src/types/config.ts",
+        "size": 5755,
+        "mode": 420
+      },
+      {
+        "path": "src/types/contextMenuConfig.ts",
+        "size": 424,
+        "mode": 420
+      },
+      {
+        "path": "src/types/devicesConfig.ts",
+        "size": 2608,
+        "mode": 420
+      },
+      {
+        "path": "src/types/fabConfig.ts",
+        "size": 2756,
+        "mode": 420
+      },
+      {
+        "path": "src/types/fontConfig.ts",
+        "size": 7046,
+        "mode": 420
+      },
+      {
+        "path": "src/types/footerConfig.ts",
+        "size": 339,
+        "mode": 420
+      },
+      {
+        "path": "src/types/friendsConfig.ts",
+        "size": 174,
+        "mode": 420
+      },
+      {
+        "path": "src/types/gamesConfig.ts",
+        "size": 2706,
+        "mode": 420
+      },
+      {
+        "path": "src/types/i18nConfig.ts",
+        "size": 282,
+        "mode": 420
+      },
+      {
+        "path": "src/types/iconify-offline-functions.d.ts",
+        "size": 115,
+        "mode": 420
+      },
+      {
+        "path": "src/types/imageBloomConfig.ts",
+        "size": 600,
+        "mode": 420
+      },
+      {
+        "path": "src/types/llmsConfig.ts",
+        "size": 2237,
+        "mode": 420
+      },
+      {
+        "path": "src/types/momentsConfig.ts",
+        "size": 99,
+        "mode": 420
+      },
+      {
+        "path": "src/types/musicConfig.ts",
+        "size": 3279,
+        "mode": 420
+      },
+      {
+        "path": "src/types/navBarConfig.ts",
+        "size": 1471,
+        "mode": 420
+      },
+      {
+        "path": "src/types/pageMeta.ts",
+        "size": 447,
+        "mode": 420
+      },
+      {
+        "path": "src/types/permalinkConfig.ts",
+        "size": 1119,
+        "mode": 420
+      },
+      {
+        "path": "src/types/plugin.ts",
+        "size": 5893,
+        "mode": 420
+      },
+      {
+        "path": "src/types/postListConfig.ts",
+        "size": 777,
+        "mode": 420
+      },
+      {
+        "path": "src/types/projectsConfig.ts",
+        "size": 1722,
+        "mode": 420
+      },
+      {
+        "path": "src/types/protectedContent.ts",
+        "size": 473,
+        "mode": 420
+      },
+      {
+        "path": "src/types/seriesConfig.ts",
+        "size": 812,
+        "mode": 420
+      },
+      {
+        "path": "src/types/sidebarConfig.ts",
+        "size": 5251,
+        "mode": 420
+      },
+      {
+        "path": "src/types/skillsConfig.ts",
+        "size": 1271,
+        "mode": 420
+      },
+      {
+        "path": "src/types/stylus.d.ts",
+        "size": 573,
+        "mode": 420
+      },
+      {
+        "path": "src/types/subset-font.d.ts",
+        "size": 406,
+        "mode": 420
+      },
+      {
+        "path": "src/types/textureConfig.ts",
+        "size": 841,
+        "mode": 420
+      },
+      {
+        "path": "src/types/timelineConfig.ts",
+        "size": 2309,
+        "mode": 420
+      },
+      {
+        "path": "src/types/umamiConfig.ts",
+        "size": 624,
+        "mode": 420
+      },
+      {
+        "path": "src/user/user-config.ts",
+        "size": 1036,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/abbreviations.ts",
+        "size": 4120,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/acfun.ts",
+        "size": 1821,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/album-scanner.ts",
+        "size": 6603,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/anime-data.ts",
+        "size": 7207,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/anime/normalize.ts",
+        "size": 8458,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/anime/status.ts",
+        "size": 951,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/article-discovery.ts",
+        "size": 3753,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/asset-utils.ts",
+        "size": 1490,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/audio-reader.ts",
+        "size": 1466,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/banner-animation.ts",
+        "size": 2258,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/banner-state.ts",
+        "size": 1268,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/bilibili.ts",
+        "size": 1930,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/calendar-data.ts",
+        "size": 1758,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/code-collapse.ts",
+        "size": 4713,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/code-copy.ts",
+        "size": 1427,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/code-tree.ts",
+        "size": 8143,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/config-overlay.ts",
+        "size": 2425,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/content-date.ts",
+        "size": 4530,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/content-utils.ts",
+        "size": 10397,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/copy-page-link.ts",
+        "size": 566,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/date-utils.ts",
+        "size": 1456,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/emoji-input.ts",
+        "size": 18198,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/emoji-tokens.ts",
+        "size": 6740,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/fab-controller.ts",
+        "size": 15384,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/fab-responsive.ts",
+        "size": 1068,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/fancybox-config.ts",
+        "size": 1485,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/fancybox-handler.ts",
+        "size": 6257,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/fancybox-runtime.ts",
+        "size": 1982,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/feature-data.ts",
+        "size": 6744,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/feed.ts",
+        "size": 4593,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/font-options.ts",
+        "size": 10028,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/github-cards.ts",
+        "size": 4895,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/i18n-utils.ts",
+        "size": 952,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/image-bloom.ts",
+        "size": 592,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/image-feedback.ts",
+        "size": 1017,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/katex-scroll.ts",
+        "size": 1813,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/last-updated-notice.ts",
+        "size": 1127,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/layout-mode.ts",
+        "size": 3164,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/license-utils.ts",
+        "size": 1017,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/list-history.ts",
+        "size": 4827,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/llms-utils.ts",
+        "size": 7184,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/locale-utils.ts",
+        "size": 828,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-assets.ts",
+        "size": 2619,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-extensions.d.mts",
+        "size": 1227,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-extensions.mjs",
+        "size": 6096,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-processor.d.ts",
+        "size": 951,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-processor.mjs",
+        "size": 8082,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-runtime.ts",
+        "size": 4096,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-source-syntaxes.d.mts",
+        "size": 174,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-source-syntaxes.mjs",
+        "size": 1178,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-syntaxes.d.mts",
+        "size": 459,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-syntaxes.mjs",
+        "size": 1115,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/markdown-table-preview.ts",
+        "size": 1604,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/masonry.ts",
+        "size": 5135,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/mc-utils.ts",
+        "size": 7971,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/menu-bus.ts",
+        "size": 729,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/mermaid-config.ts",
+        "size": 512,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/mermaid-interaction.ts",
+        "size": 14410,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/mermaid.ts",
+        "size": 19907,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/moment-encryption.ts",
+        "size": 556,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/motion.ts",
+        "size": 9550,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/music/constants.ts",
+        "size": 143,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/music/index.ts",
+        "size": 563,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/music/meting.ts",
+        "size": 3336,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/music/music-runtime.ts",
+        "size": 18113,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/music/playlist.ts",
+        "size": 902,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/music/types.ts",
+        "size": 139,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/nav-utils.ts",
+        "size": 3418,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/option-groups.ts",
+        "size": 6492,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/pagination.ts",
+        "size": 1391,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/password-protection.ts",
+        "size": 4735,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/permalink-utils.ts",
+        "size": 6516,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/post-decryption.ts",
+        "size": 3257,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/post-encryption.ts",
+        "size": 606,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/project-images.ts",
+        "size": 1396,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/protected-session.ts",
+        "size": 3169,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/responsive-utils.ts",
+        "size": 4569,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/script-loader.ts",
+        "size": 1735,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/scroll-lock.ts",
+        "size": 2328,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/series-utils.ts",
+        "size": 6361,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/setting-utils.ts",
+        "size": 5832,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/share-poster.ts",
+        "size": 16901,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/sidebar-page.ts",
+        "size": 1308,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/site-stats.ts",
+        "size": 2372,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/snackbar.ts",
+        "size": 1050,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/spoilers.ts",
+        "size": 756,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/theme-utils.ts",
+        "size": 5090,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/url-utils.ts",
+        "size": 4640,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/video-facade.ts",
+        "size": 1206,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/waline-emoji.ts",
+        "size": 2691,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/waline-runtime.ts",
+        "size": 18029,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/wavy-progress.ts",
+        "size": 11362,
+        "mode": 420
+      },
+      {
+        "path": "src/utils/youtube.ts",
+        "size": 1863,
+        "mode": 420
+      },
+      {
+        "path": "svelte.config.js",
+        "size": 121,
+        "mode": 420
+      },
+      {
+        "path": "tests/AGENTS.md",
+        "size": 1437,
+        "mode": 420
+      },
+      {
+        "path": "tests/anime-cover.test.mjs",
+        "size": 1713,
+        "mode": 420
+      },
+      {
+        "path": "tests/anime-snapshot.test.mjs",
+        "size": 8699,
+        "mode": 420
+      },
+      {
+        "path": "tests/biome-markdown.test.mjs",
+        "size": 2557,
+        "mode": 420
+      },
+      {
+        "path": "tests/ci-path-filter.test.mjs",
+        "size": 14091,
+        "mode": 420
+      },
+      {
+        "path": "tests/cli-package-init.test.mjs",
+        "size": 19134,
+        "mode": 420
+      },
+      {
+        "path": "tests/collections-manifest.test.mjs",
+        "size": 2974,
+        "mode": 420
+      },
+      {
+        "path": "tests/content/content-clean.test.mjs",
+        "size": 14860,
+        "mode": 420
+      },
+      {
+        "path": "tests/content/content-cli.test.mjs",
+        "size": 3750,
+        "mode": 420
+      },
+      {
+        "path": "tests/content/content-config.test.mjs",
+        "size": 14015,
+        "mode": 420
+      },
+      {
+        "path": "tests/content/content-eject.test.mjs",
+        "size": 8173,
+        "mode": 420
+      },
+      {
+        "path": "tests/content/content-export.test.mjs",
+        "size": 39523,
+        "mode": 420
+      },
+      {
+        "path": "tests/content/content-status.test.mjs",
+        "size": 13133,
+        "mode": 420
+      },
+      {
+        "path": "tests/content/content-sync.test.mjs",
+        "size": 14937,
+        "mode": 420
+      },
+      {
+        "path": "tests/date-picker-locale.test.mjs",
+        "size": 3500,
+        "mode": 420
+      },
+      {
+        "path": "tests/dependency-overrides.test.mjs",
+        "size": 1695,
+        "mode": 420
+      },
+      {
+        "path": "tests/fallback-resolver.test.mjs",
+        "size": 5029,
+        "mode": 420
+      },
+      {
+        "path": "tests/feature-data.test.mjs",
+        "size": 2867,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/content/no-toc/config/sidebar.yaml",
+        "size": 527,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/content/twikoo/config/comment.yaml",
+        "size": 424,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/content/waline/config/comment.yaml",
+        "size": 354,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/moments-encrypted.mjs",
+        "size": 1363,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/music-client.browser.ts",
+        "size": 433,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/music-client.ts",
+        "size": 5620,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/pagination-pages.mjs",
+        "size": 2154,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/waline-options.ts",
+        "size": 1842,
+        "mode": 420
+      },
+      {
+        "path": "tests/font-asset-path.test.mjs",
+        "size": 978,
+        "mode": 420
+      },
+      {
+        "path": "tests/font-css-contract.test.mjs",
+        "size": 1056,
+        "mode": 420
+      },
+      {
+        "path": "tests/font-options.test.mjs",
+        "size": 11880,
+        "mode": 420
+      },
+      {
+        "path": "tests/font-subsetting.test.mjs",
+        "size": 730,
+        "mode": 420
+      },
+      {
+        "path": "tests/giscus-shell-contract.test.mjs",
+        "size": 1142,
+        "mode": 420
+      },
+      {
+        "path": "tests/icon-call-site-contract.test.mjs",
+        "size": 4022,
+        "mode": 420
+      },
+      {
+        "path": "tests/icon-regen-hot-update.test.mjs",
+        "size": 13029,
+        "mode": 420
+      },
+      {
+        "path": "tests/integrations-config.test.mjs",
+        "size": 6052,
+        "mode": 420
+      },
+      {
+        "path": "tests/load-config.test.mjs",
+        "size": 6447,
+        "mode": 420
+      },
+      {
+        "path": "tests/local-icons.test.mjs",
+        "size": 8599,
+        "mode": 420
+      },
+      {
+        "path": "tests/locale-utils.test.mjs",
+        "size": 1737,
+        "mode": 420
+      },
+      {
+        "path": "tests/moment-encryption.test.mjs",
+        "size": 1931,
+        "mode": 420
+      },
+      {
+        "path": "tests/nav-utils.test.mjs",
+        "size": 3496,
+        "mode": 420
+      },
+      {
+        "path": "tests/new-post.test.mjs",
+        "size": 5578,
+        "mode": 420
+      },
+      {
+        "path": "tests/overlay.test.mjs",
+        "size": 6447,
+        "mode": 420
+      },
+      {
+        "path": "tests/package-manifest.test.mjs",
+        "size": 2957,
+        "mode": 420
+      },
+      {
+        "path": "tests/page-scope.test.mjs",
+        "size": 956,
+        "mode": 420
+      },
+      {
+        "path": "tests/pagefind.test.mjs",
+        "size": 1055,
+        "mode": 420
+      },
+      {
+        "path": "tests/pagination.test.mjs",
+        "size": 3089,
+        "mode": 420
+      },
+      {
+        "path": "tests/paths.test.mjs",
+        "size": 9576,
+        "mode": 420
+      },
+      {
+        "path": "tests/permalink-utils.test.mjs",
+        "size": 7047,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugin-scripts.test.mjs",
+        "size": 37771,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/image-grid.test.mjs",
+        "size": 4034,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/llms-utils.test.mjs",
+        "size": 4442,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/containers/admonitions.test.mjs",
+        "size": 3343,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/containers/code-tree.test.mjs",
+        "size": 4866,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/containers/collapse-panels.test.mjs",
+        "size": 2825,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/containers/fields.test.mjs",
+        "size": 1584,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/containers/file-tree.test.mjs",
+        "size": 3338,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/containers/option-groups.test.mjs",
+        "size": 3041,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/containers/steps.test.mjs",
+        "size": 2320,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/core/disclosure.test.mjs",
+        "size": 873,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/feature-probes.test.mjs",
+        "size": 7331,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/inline/abbreviations.test.mjs",
+        "size": 2831,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/inline/audio-reader.test.mjs",
+        "size": 2101,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/inline/content-annotations.test.mjs",
+        "size": 2961,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/inline/includes.test.mjs",
+        "size": 2095,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/inline/markers.test.mjs",
+        "size": 2193,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/inline/spoilers.test.mjs",
+        "size": 955,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/katex-package-mode.test.mjs",
+        "size": 5737,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/katex-version.test.mjs",
+        "size": 544,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/leaf/acfun.test.mjs",
+        "size": 2010,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/leaf/artplayer.test.mjs",
+        "size": 2231,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/leaf/bilibili.test.mjs",
+        "size": 2134,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/leaf/github-card.test.mjs",
+        "size": 994,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/markdown/leaf/youtube.test.mjs",
+        "size": 2054,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/rehype-markdown-images.test.mjs",
+        "size": 7152,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/rehype-responsive-tables.test.mjs",
+        "size": 627,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/remark-escape-numeric-colons.test.mjs",
+        "size": 1894,
+        "mode": 420
+      },
+      {
+        "path": "tests/plugins/remark-restore-bare-directives.test.mjs",
+        "size": 2121,
+        "mode": 420
+      },
+      {
+        "path": "tests/registry.test.mjs",
+        "size": 8290,
+        "mode": 420
+      },
+      {
+        "path": "tests/series-utils.test.mjs",
+        "size": 7059,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/a11y.spec.ts",
+        "size": 4565,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/abbreviations.spec.ts",
+        "size": 3956,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/admonitions.spec.ts",
+        "size": 3430,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/albums.spec.ts",
+        "size": 5119,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/anime-filters.spec.ts",
+        "size": 3988,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/anime-provider-fixtures.spec.ts",
+        "size": 3163,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/anime-scenarios.spec.ts",
+        "size": 6027,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/anime-source.spec.ts",
+        "size": 8375,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/anime.spec.ts",
+        "size": 9497,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/announcement.spec.ts",
+        "size": 1751,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/archive-filter.spec.ts",
+        "size": 3233,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/archive-grouping.spec.ts",
+        "size": 5349,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/article-discovery.spec.ts",
+        "size": 9792,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/article-share.spec.ts",
+        "size": 11813,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/banner.spec.ts",
+        "size": 27602,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/calendar.spec.ts",
+        "size": 6596,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/code-tree.spec.ts",
+        "size": 17432,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/collapse-panels.spec.ts",
+        "size": 3490,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/comments.spec.ts",
+        "size": 38519,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/compass.spec.ts",
+        "size": 7570,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/content-annotations.spec.ts",
+        "size": 3962,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/content-date.spec.ts",
+        "size": 2157,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/context-menu.spec.ts",
+        "size": 7662,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/devices.spec.ts",
+        "size": 6544,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/fab-navigation.spec.ts",
+        "size": 7225,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/feature-page.ts",
+        "size": 2254,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/feed.spec.ts",
+        "size": 3818,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/file-tree.spec.ts",
+        "size": 5616,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/fixtures/component-probes.ts",
+        "size": 1723,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/fonts.spec.ts",
+        "size": 1498,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/footer.spec.ts",
+        "size": 690,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/friends.spec.ts",
+        "size": 4614,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/games.spec.ts",
+        "size": 5321,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/icons.spec.ts",
+        "size": 3278,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/image-grid.spec.ts",
+        "size": 12726,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/inline-code-emphasis.spec.ts",
+        "size": 4038,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/last-updated-notice.spec.ts",
+        "size": 6933,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/layout-stability.spec.ts",
+        "size": 11302,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/list-pagination.spec.ts",
+        "size": 20064,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/llms.spec.ts",
+        "size": 2324,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/markdown-runtime.spec.ts",
+        "size": 40412,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/markers.spec.ts",
+        "size": 2393,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/math.spec.ts",
+        "size": 3091,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/mdx.spec.ts",
+        "size": 16561,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/mermaid.spec.ts",
+        "size": 33957,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/moments-encrypted.spec.ts",
+        "size": 5094,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/moments.spec.ts",
+        "size": 16325,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/motion.spec.ts",
+        "size": 13413,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/music-core.spec.ts",
+        "size": 24761,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/music-widget.spec.ts",
+        "size": 14088,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/not-found.spec.ts",
+        "size": 1273,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/option-groups.spec.ts",
+        "size": 5087,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/post-encryption.spec.ts",
+        "size": 11792,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/post-list.spec.ts",
+        "size": 6539,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/post.spec.ts",
+        "size": 6339,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/projects.spec.ts",
+        "size": 9362,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/series.spec.ts",
+        "size": 6475,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/skills.spec.ts",
+        "size": 2211,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/spoilers.spec.ts",
+        "size": 1343,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/steps.spec.ts",
+        "size": 4146,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/swup-navigation.spec.ts",
+        "size": 3811,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/taxonomy.spec.ts",
+        "size": 5358,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/texture.spec.ts",
+        "size": 6647,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/theme-scheme.spec.ts",
+        "size": 1448,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/timeline.spec.ts",
+        "size": 2312,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/toc.spec.ts",
+        "size": 4650,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/top-app-bar.spec.ts",
+        "size": 3425,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/umami.spec.ts",
+        "size": 7860,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/visual.spec.ts",
+        "size": 3747,
+        "mode": 420
+      },
+      {
+        "path": "tests/site/waline.spec.ts",
+        "size": 67121,
+        "mode": 420
+      },
+      {
+        "path": "tests/ssr-node-shims.test.mjs",
+        "size": 5209,
+        "mode": 420
+      },
+      {
+        "path": "tests/style-regression-specs.test.mjs",
+        "size": 2290,
+        "mode": 420
+      },
+      {
+        "path": "tests/subpath-build.test.mjs",
+        "size": 1381,
+        "mode": 420
+      },
+      {
+        "path": "tests/url-utils.test.mjs",
+        "size": 3580,
+        "mode": 420
+      },
+      {
+        "path": "tests/utils/emoji-tokens.test.mjs",
+        "size": 6540,
+        "mode": 420
+      },
+      {
+        "path": "tests/utils/license-utils.test.mjs",
+        "size": 2234,
+        "mode": 420
+      },
+      {
+        "path": "tests/utils/markdown-assets.test.mjs",
+        "size": 1134,
+        "mode": 420
+      },
+      {
+        "path": "tests/utils/markdown-source-syntaxes.test.mjs",
+        "size": 1120,
+        "mode": 420
+      },
+      {
+        "path": "tests/utils/markdown-syntaxes.test.mjs",
+        "size": 1003,
+        "mode": 420
+      },
+      {
+        "path": "tests/verify-peers.test.mjs",
+        "size": 16247,
+        "mode": 420
+      },
+      {
+        "path": "tests/version-range.test.mjs",
+        "size": 10875,
+        "mode": 420
+      },
+      {
+        "path": "tests/waline-config.test.mjs",
+        "size": 4170,
+        "mode": 420
+      },
+      {
+        "path": "tests/wavy-progress.test.mjs",
+        "size": 1610,
+        "mode": 420
+      },
+      {
+        "path": "tsconfig.json",
+        "size": 812,
+        "mode": 420
+      },
+      {
+        "path": "vercel.json",
+        "size": 3,
+        "mode": 420
+      }
+    ],
+    "entryCount": 982,
+    "bundled": []
+  }
+]

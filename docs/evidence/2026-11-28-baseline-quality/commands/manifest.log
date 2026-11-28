@@ -1,0 +1,16 @@
+[WARN] Unsupported engine: wanted: {"node":">=26.13.0"} (current: {"node":"v24.22.3","pnpm":"11.28.2"})
+$ node scripts/check-manifest.mjs && node scripts/check-markdown-manifest.mjs && node scripts/check-skills.mjs && node scripts/check-font-schema.mjs
+atoms 总数: 65（磁盘 65）
+tier: {"A":31,"C":19,"B":13,"watch":2}
+category: {"action":10,"blog":10,"display":14,"feedback":3,"input":10,"navigation":6,"overlay":7,"selection":5}
+landed: 31/65 = 48%
+
+✓ manifest 与文件系统一致
+Markdown 自定义语法: 23
+status: {"stable":23,"legacy":0,"deprecated":0}
+stylesheet packs: 21
+✓ Markdown manifest 结构与路径有效
+skills 总数: 13，校验路径引用: 172
+
+✓ skills 结构与路径引用一致
+font schema roles: body, cjk, mono, mono-cjk

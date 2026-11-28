@@ -1,0 +1,26 @@
+[WARN] Unsupported engine: wanted: {"node":">=26.13.0"} (current: {"node":"v24.22.3","pnpm":"11.28.2"})
+$ node scripts/type-check.mjs
+[type-check] src/content.config.ts: no matching diagnostic — Astro derives entry schemas from this file at build time; see the header comment.
+[type-check] the documented exception is no longer used; drop it from ALLOWED once the file can be annotated.
+src/pages/llms-full.txt.ts(25,26): error TS7006: Parameter 't' implicitly has an 'any' type.
+src/pages/llms.txt.ts(25,26): error TS7006: Parameter 't' implicitly has an 'any' type.
+src/utils/content-utils.ts(41,55): error TS7031: Binding element 'data' implicitly has an 'any' type.
+src/utils/content-utils.ts(65,15): error TS7006: Parameter 'post' implicitly has an 'any' type.
+src/utils/content-utils.ts(122,43): error TS2558: Expected 0 type arguments, but got 1.
+src/utils/content-utils.ts(122,64): error TS7031: Binding element 'data' implicitly has an 'any' type.
+src/utils/content-utils.ts(149,43): error TS2558: Expected 0 type arguments, but got 1.
+src/utils/content-utils.ts(149,64): error TS7031: Binding element 'data' implicitly has an 'any' type.
+src/utils/content-utils.ts(273,52): error TS7031: Binding element 'data' implicitly has an 'any' type.
+src/utils/content-utils.ts(290,21): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+[type-check] ✗ 10 error(s) beyond the documented exception:
+    src/pages/llms-full.txt.ts  TS7006  src/pages/llms-full.txt.ts(25,26): error TS7006: Parameter 't' implicitly has an 'any' type.
+    src/pages/llms.txt.ts  TS7006  src/pages/llms.txt.ts(25,26): error TS7006: Parameter 't' implicitly has an 'any' type.
+    src/utils/content-utils.ts  TS7031  src/utils/content-utils.ts(41,55): error TS7031: Binding element 'data' implicitly has an 'any' type.
+    src/utils/content-utils.ts  TS7006  src/utils/content-utils.ts(65,15): error TS7006: Parameter 'post' implicitly has an 'any' type.
+    src/utils/content-utils.ts  TS2558  src/utils/content-utils.ts(122,43): error TS2558: Expected 0 type arguments, but got 1.
+    src/utils/content-utils.ts  TS7031  src/utils/content-utils.ts(122,64): error TS7031: Binding element 'data' implicitly has an 'any' type.
+    src/utils/content-utils.ts  TS2558  src/utils/content-utils.ts(149,43): error TS2558: Expected 0 type arguments, but got 1.
+    src/utils/content-utils.ts  TS7031  src/utils/content-utils.ts(149,64): error TS7031: Binding element 'data' implicitly has an 'any' type.
+    src/utils/content-utils.ts  TS7031  src/utils/content-utils.ts(273,52): error TS7031: Binding element 'data' implicitly has an 'any' type.
+    src/utils/content-utils.ts  TS7006  src/utils/content-utils.ts(290,21): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+[ELIFECYCLE] Command failed with exit code 1.
