@@ -105,16 +105,31 @@ function findImages(nodes = []) {
 }
 
 /**
- * 从首图 position 派生分组 ID：确定性、文件内唯一，且不随构建次数漂移。
- * 同页 DOM 内分组按文档隔离，不同文件行号重复不会串组。
+ * FNV-1a 32 位散列（十进制字符串）：把文档身份并入分组 ID，跨文档不碰撞。
+ */
+function hashString(value) {
+	let hash = 0x811c9dc5;
+	for (let i = 0; i < value.length; i++) {
+		hash ^= value.charCodeAt(i);
+		hash = Math.imul(hash, 0x01000193) >>> 0;
+	}
+	return String(hash >>> 0);
+}
+
+/**
+ * 从首图 position + 文档身份派生分组 ID：确定性、文件内唯一，且不随构建次数漂移。
+ * 同一文档重复渲染（相同 vfile 路径）→ 相同 ID；不同文档行号列号重复时由
+ * 文档散列区分，共享处理器渲染多个文档也不会串组。
  *
  * @param {import('hast').Element[]} images 网格内图片节点。
+ * @param {string} docKey 文档身份（vfile 路径；不可用时为空串）。
  * @returns {string}
  */
-function deriveGalleryId(images) {
+function deriveGalleryId(images, docKey) {
 	const start = images[0]?.position?.start;
 	if (start?.line != null) {
-		return `image-grid-${start.line}-${start.column ?? 0}`;
+		const doc = docKey ? `${hashString(docKey)}-` : "";
+		return `image-grid-${doc}${start.line}-${start.column ?? 0}`;
 	}
 	return `image-grid-${gallerySequence++}`;
 }
@@ -126,7 +141,7 @@ function deriveGalleryId(images) {
  * @param {import('hast').RootContent[]} children 指令子节点。
  * @returns {import('hast').Element}
  */
-export function ImageGridComponent(properties, children) {
+export function ImageGridComponent(properties, children, context) {
 	const images = findImages(children);
 	if (images.length === 0) {
 		return h(
@@ -136,7 +151,10 @@ export function ImageGridComponent(properties, children) {
 		);
 	}
 
-	const galleryId = deriveGalleryId(images);
+	const docKey = String(
+		context?.vfile?.path ?? context?.vfile?.history?.[0] ?? "",
+	);
+	const galleryId = deriveGalleryId(images, docKey);
 	const columns = parseColumns(properties?.columns);
 	const aspectRatio = parseAspectRatio(properties?.aspect);
 	const fit = parseFit(properties?.fit);

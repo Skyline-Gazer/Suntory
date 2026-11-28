@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-
+import { ImageGridComponent } from "../../src/plugins/rehype-component-image-grid.mjs";
 import { siteMarkdownProcessor } from "../../src/utils/markdown-processor.mjs";
 
 // unified() 返回配置型处理器，需经 createRenderer 取得真正的渲染器（与 Astro 构建期同一条插件链）
@@ -36,7 +36,9 @@ test("renders a default grid with three tracks and one lightbox group", async ()
 	assert.equal(figureCount, 3);
 
 	// 同一网格共享独立分组 ID
-	const groupIds = new Set(html.match(/data-fancybox="image-grid-[\d-]+"/g) ?? []);
+	const groupIds = new Set(
+		html.match(/data-fancybox="image-grid-[\d-]+"/g) ?? [],
+	);
 	assert.equal(groupIds.size, 1);
 
 	// 零额外负担：惰性加载与异步解码
@@ -119,7 +121,9 @@ test("assigns independent lightbox groups per grid", async () => {
 		].join("\n"),
 	);
 
-	const groupIds = new Set(html.match(/data-fancybox="image-grid-[\d-]+"/g) ?? []);
+	const groupIds = new Set(
+		html.match(/data-fancybox="image-grid-[\d-]+"/g) ?? [],
+	);
 	assert.equal(groupIds.size, 2);
 });
 
@@ -132,4 +136,29 @@ test("gallery group ids are deterministic across repeated renders (F-17)", async
 	// 同进程多站构建/多次构建不漂移：同内容得到同分组 ID
 	assert.equal(idOf(first), idOf(second));
 	assert.doesNotMatch(idOf(first) ?? "", /undefined|NaN/);
+});
+
+test("gallery group ids stay distinct across documents with identical positions (F-17)", () => {
+	// rehype-components 向组件处理器传入 { tree, vfile } 上下文；
+	// 两个文档的首图位于同一行列时，分组 ID 由文档身份散列区分。
+	const image = (src) => ({
+		type: "element",
+		tagName: "img",
+		properties: { src, alt: "x" },
+		children: [],
+		position: { start: { line: 12, column: 2 } },
+	});
+	const idOf = (el) => el.children[0].children[0].properties.dataFancybox;
+	const render = (src, path) =>
+		ImageGridComponent({}, [image(src)], { vfile: { path } });
+
+	const one = render("/images/albums/01.webp", "src/content/posts/one.md");
+	const two = render("/images/albums/01.webp", "src/content/posts/two.md");
+	assert.notEqual(idOf(one), idOf(two), "不同文档同位置不得串组");
+	for (const id of [idOf(one), idOf(two)]) {
+		assert.match(id, /^image-grid-[\d-]+$/);
+	}
+	// 同一文档重复渲染 → 相同 ID
+	const again = render("/images/albums/01.webp", "src/content/posts/one.md");
+	assert.equal(idOf(one), idOf(again));
 });
