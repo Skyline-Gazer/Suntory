@@ -1,4 +1,4 @@
-import { spawn, execSync } from "node:child_process";
+import { execSync, spawn } from "node:child_process";
 
 const deviceArg = process.argv.find((arg) => arg.startsWith("--device="));
 const device = deviceArg?.split("=")[1] === "mobile" ? "mobile" : "desktop";
@@ -49,12 +49,20 @@ async function waitForServer(url, timeoutMs = 20000) {
 	throw new Error(`Server failed to respond at ${url} within ${timeoutMs}ms`);
 }
 
+let server;
 try {
 	console.log("Building site for Lighthouse audit...");
 	await run(["build"]);
 	killPort4321();
 	await run(["astro", "preview", "stop"]).catch(() => undefined);
-	await run(["astro", "preview", "--host", "127.0.0.1", "--port", "4321"]);
+	// Start the preview server without awaiting it: the server never exits on
+	// its own, so awaiting it here would hang the whole audit forever.
+	server = spawn(
+		command,
+		["astro", "preview", "--host", "127.0.0.1", "--port", "4321"],
+		{ stdio: "inherit", shell: process.platform === "win32" },
+	);
+	server.on("error", () => undefined);
 	await waitForServer("http://127.0.0.1:4321/");
 	console.log(
 		`Preview server is running at http://127.0.0.1:4321/. Running Lighthouse CI (${device})...`,
@@ -66,6 +74,7 @@ try {
 	console.error(error instanceof Error ? error.message : error);
 	process.exitCode = 1;
 } finally {
+	server?.kill();
 	await run(["astro", "preview", "stop"]).catch(() => undefined);
 	killPort4321();
 }
