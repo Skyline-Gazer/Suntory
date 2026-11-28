@@ -17,7 +17,10 @@ const POST_PATH = "/site/src/content/posts/demo.md";
 const ABOUT_PATH = "/site/src/content/spec/about.md";
 
 test("demotes body h1 headings so the post title stays the only h1", async () => {
-	const html = await render("# Title Bar Takes Over\n\nBody text.\n", POST_PATH);
+	const html = await render(
+		"# Title Bar Takes Over\n\nBody text.\n",
+		POST_PATH,
+	);
 	assert.doesNotMatch(html, /<h1[^>]*>/);
 	assert.match(html, /<h2[^>]*id="title-bar-takes-over"/);
 });
@@ -54,4 +57,41 @@ test("recognises Windows-style vfile paths", () => {
 		history: ["D:\\site\\src\\content\\posts\\demo.md"],
 	});
 	assert.equal(tree.children[0].tagName, "h2");
+});
+
+test("ignores a repository path that merely contains a posts directory", async () => {
+	// 仓库自身路径含 “posts”（如 /work/posts/site）时，静态页的主标题不能被降级。
+	const html = await render(
+		"# About This Site\n",
+		"/work/posts/site/src/content/spec/about.md",
+	);
+	assert.match(html, /<h1[^>]*id="about-this-site"/);
+});
+
+test("demotes MDX JSX h1 nodes in post bodies", () => {
+	// MDX 正文里的字面 <h1> 是 JSX 节点（用 name 而非 tagName），同样要降级；
+	// 其余 JSX 节点（组件、更深层级）必须保持不变。
+	const tree = {
+		type: "root",
+		children: [
+			{ type: "mdxJsxFlowElement", name: "h1", attributes: [], children: [] },
+			{ type: "mdxJsxTextElement", name: "h2", attributes: [], children: [] },
+			{ type: "mdxJsxFlowElement", name: "Card", attributes: [], children: [] },
+		],
+	};
+	rehypeDemoteH1()(tree, { history: ["/site/src/content/posts/demo.mdx"] });
+	assert.equal(tree.children[0].name, "h2");
+	assert.equal(tree.children[1].name, "h2");
+	assert.equal(tree.children[2].name, "Card");
+});
+
+test("leaves MDX JSX headings outside the posts collection untouched", () => {
+	const tree = {
+		type: "root",
+		children: [
+			{ type: "mdxJsxFlowElement", name: "h1", attributes: [], children: [] },
+		],
+	};
+	rehypeDemoteH1()(tree, { history: ["/site/src/content/spec/about.mdx"] });
+	assert.equal(tree.children[0].name, "h1");
 });
