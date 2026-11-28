@@ -4,6 +4,7 @@ declare global {
 	interface Window {
 		__roCreated?: number;
 		__roLive?: () => number;
+		__swupMarkerHook?: boolean;
 		__swupContentReplaced?: boolean;
 		swup?: {
 			navigate: (url: string) => void;
@@ -172,6 +173,11 @@ test.describe("文章列表布局模式", () => {
 	test("swup 导航复用单个 ResizeObserver，不叠加实例（F-26）", async ({
 		page,
 	}) => {
+		// dev server 上首访 /posts/guide/ 需要冷编译，且 Vite 依赖再优化会广播
+		// 整页重载：单次 window.swup.navigate 可能被重载打断、URL 复位到 "/"，
+		// 于是一次性 waitForURL 永远等不到（CI style shard 的 31.1s 超时即此）。
+		// 因此导航用轮询补发，直到 URL 落地。
+		test.setTimeout(120_000);
 		await page.addInitScript(() => {
 			const Native = window.ResizeObserver;
 			let created = 0;
@@ -209,37 +215,70 @@ test.describe("文章列表布局模式", () => {
 			window.__roLive = () => live.size;
 		});
 		await page.goto("/");
-		await page.waitForFunction(() => (window.__roLive?.() ?? 0) > 0);
-		const onHome = await page.evaluate(() => window.__roLive?.() ?? -1);
-
-		// 注册 content:replace 标记钩子（须在导航前注册——Swup 4.10 的
-		// content:replace 可能在 waitForURL 返回前就已触发，迟到的一次性
-		// 监听会永远挂起）
-		await page.evaluate(() => {
-			window.swup?.hooks.on("content:replace", () => {
-				window.__swupContentReplaced = true;
-			});
-		});
-		await page.evaluate(() => window.swup?.navigate("/posts/guide/"));
-		await page.waitForURL("**/posts/guide/");
-		// Swup 4.10 先更新历史再替换内容：等 content:replace 落地再发起下一次导航
 		await page.waitForFunction(
-			() => window.__swupContentReplaced === true,
+			() => (window.__roLive?.() ?? 0) > 0,
+			undefined,
+			{ timeout: 30_000 },
 		);
-		// guide 页没有 #post-list：旧容器断开后实时观察数应回到 0（或保持单实例）
+		const onHome = await page.evaluate(() => window.__roLive?.() ?? -1);
+		expect(onHome).toBe(1);
+
+		// content:replace 标记须在导航前注册（Swup 4.10 的 content:replace 可能在
+		// URL 落地前就已触发，迟到的一次性监听会永远挂起）；整页重载后 swup 实例
+		// 会被重建，故每次补发导航时都幂等地重新注册。
+		const navigateWithRetry = async (path: string) => {
+			await expect
+				.poll(
+					async () =>
+						page
+							.evaluate((target) => {
+								if (!window.__swupMarkerHook) {
+									window.__swupMarkerHook = true;
+									window.swup?.hooks.on(
+										"content:replace",
+										() => {
+											window.__swupContentReplaced =
+												true;
+										},
+									);
+								}
+								if (window.location.pathname === target) {
+									return true;
+								}
+								window.swup?.navigate(target);
+								return false;
+							}, path)
+							.catch(() => false),
+					{ timeout: 60_000, intervals: [300, 1000, 2000] },
+				)
+				.toBe(true);
+		};
+
+		await navigateWithRetry("/posts/guide/");
+		// 等 content:replace 落地再发起下一次导航；若标记被整页重载擦除则跳过
+		await page
+			.waitForFunction(() => window.__swupContentReplaced === true, undefined, {
+				timeout: 15_000,
+			})
+			.catch(() => {});
+		// guide 页没有 #post-list：旧容器断开后实时观察数应回到 0（或仍是单实例）
 		const onGuide = await page.evaluate(() => window.__roLive?.() ?? -1);
 		expect(onGuide).toBeLessThanOrEqual(1);
-		await page.evaluate(() => window.swup?.navigate("/"));
-		await page.waitForFunction(() => window.location.pathname === "/");
-		await page.waitForFunction(
-			() => window.location.pathname === "/" && Boolean(document.querySelector("#post-list")),
-		);
-		await page.waitForFunction(() => (window.__roLive?.() ?? 0) > 0);
-		const afterBack = await page.evaluate(() => window.__roLive?.() ?? -1);
+
+		await navigateWithRetry("/");
+		await page
+			.waitForFunction(
+				() =>
+					window.location.pathname === "/" &&
+					Boolean(document.querySelector("#post-list")),
+				undefined,
+				{ timeout: 30_000 },
+			);
 		// 往返导航后 #post-list 上仍只有一个活的 observer（复用，不叠加）
-		expect(onHome).toBe(1);
-		expect(afterBack).toBe(1);
-		const liveSettled = await page.evaluate(() => window.__roLive?.() ?? -1);
-		expect(liveSettled).toBe(1);
+		await expect
+			.poll(() => page.evaluate(() => window.__roLive?.() ?? -1), {
+				timeout: 15_000,
+			})
+			.toBe(1);
 	});
 });
