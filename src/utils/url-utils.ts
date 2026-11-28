@@ -42,6 +42,17 @@ export function getPostUrlByAlias(alias: string): string {
 	return url(`/posts/${cleanAlias}/`);
 }
 
+/**
+ * 逐段百分号编码 permalink 路径（按 "/" 分段；已存在的段保持分隔结构），
+ * 使生成的 URL 与 Astro 生成的编码路径一致。
+ */
+function encodePermalinkSegments(slug: string): string {
+	return slug
+		.split("/")
+		.map((segment) => (segment ? encodeURIComponent(segment) : segment))
+		.join("/");
+}
+
 export function getPostUrl(
 	post:
 		| PostLikeForPermalink
@@ -70,7 +81,9 @@ export function getPostUrl(
 
 	if (permalinkConfig.enable) {
 		const slug = generatePermalinkSlug(post as PostLikeForPermalink);
-		return url(`/${slug}/`);
+		// %category%/%postname% 等占位符可能拼出含空格或非 ASCII 的段；
+		// 出口处逐段编码，路由参数仍保持原文，两边语义一致。
+		return url(`/${encodePermalinkSegments(slug)}/`);
 	}
 
 	if (post.data?.alias && post.data.alias.trim().length > 0) {

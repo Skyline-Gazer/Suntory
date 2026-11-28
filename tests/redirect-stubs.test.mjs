@@ -33,6 +33,20 @@ test("isDisabledPageRedirectStub only matches Astro.redirect shells pointing at 
 		isDisabledPageRedirectStub(STUB_HTML.replaceAll("/404/", "/about/")),
 		false,
 	);
+	// 以 "404" 结尾的真实路由不是存根
+	assert.equal(
+		isDisabledPageRedirectStub(
+			STUB_HTML.replace("url=/404/", "url=/posts/chapter-404/"),
+		),
+		false,
+	);
+	// BASE 前缀下的 404 路由仍是存根
+	assert.equal(
+		isDisabledPageRedirectStub(
+			STUB_HTML.replace("url=/404/", "url=/blog/404/"),
+		),
+		true,
+	);
 	assert.equal(isDisabledPageRedirectStub(""), false);
 });
 

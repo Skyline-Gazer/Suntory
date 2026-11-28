@@ -15,7 +15,18 @@ import path from "node:path";
 export function isDisabledPageRedirectStub(html: string): boolean {
 	if (!html.includes("<title>Redirecting to: ")) return false;
 	const match = /content="\d+;url=([^"]+)"/.exec(html);
-	return match?.[1].endsWith("404/") === true;
+	if (!match) return false;
+	try {
+		// 必须恰好指向 404 路由（允许 BASE 前缀）；
+		// "/posts/chapter-404/" 这类以 "404" 结尾的真实路由不算存根
+		const pathname = new URL(match[1], "http://stub.invalid").pathname.replace(
+			/\/+$/,
+			"",
+		);
+		return pathname === "/404" || pathname.endsWith("/404");
+	} catch {
+		return false;
+	}
 }
 
 /** 删除 dist 顶层各页面目录下的重定向存根 index.html，返回被删除的页面名 */

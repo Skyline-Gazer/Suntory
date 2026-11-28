@@ -37,6 +37,7 @@ import {
 	mergeMarkdownSyntaxSnapshots,
 } from "@utils/markdown-syntaxes.mjs";
 import {
+	clearPermalinkReservations,
 	generatePermalinkSlug,
 	hasCustomPermalink,
 	initPostIdMap,
@@ -67,6 +68,9 @@ import {
 
 export async function getStaticPaths() {
 	const blogEntries = await getSortedPosts();
+	// dev 会反复重跑 getStaticPaths：先清空上一轮的 F-8 占用登记，
+	// 否则同一篇文章会被自己的上一轮登记误判为重复 permalink。
+	clearPermalinkReservations();
 	initPostIdMap(blogEntries);
 
 	const discoveryCandidates = blogEntries.map((entry) => ({

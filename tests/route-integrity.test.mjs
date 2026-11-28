@@ -3,7 +3,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { permalinkConfig } from "../src/config/permalinkConfig.ts";
 import { dropDisabledCorePages } from "../src/utils/llms-utils.ts";
+import { clearPostIdMap, initPostIdMap } from "../src/utils/permalink-utils.ts";
+import { getPostUrl } from "../src/utils/url-utils.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(ROOT, path), "utf8");
@@ -13,6 +16,8 @@ test("dropDisabledCorePages removes disabled top-level pages but keeps others", 
 	const corePages = [
 		{ title: "About", url: "/about/", description: "" },
 		{ title: "Skills", url: "/skills" },
+		{ title: "Skills relative", url: "skills/" },
+		{ title: "About anchored", url: "/about#bio" },
 		{ title: "Archive", url: "/posts/", description: "" },
 		{ title: "Root", url: "/" },
 		{ title: "External", url: "https://example.com/about/" },
@@ -85,5 +90,38 @@ test("F-9 series post entries expose their canonical URL", () => {
 	]) {
 		const source = read(page);
 		assert.match(source, /url: getPostUrl\(entry\),/);
+	}
+});
+
+test("F-8 reservations reset at the start of each getStaticPaths run", () => {
+	const source = read("src/pages/[...permalink].astro");
+	const resetIndex = source.indexOf("clearPermalinkReservations();");
+	const initIndex = source.indexOf("initPostIdMap(blogEntries);");
+	assert.ok(resetIndex > -1, "getStaticPaths must clear reservation state");
+	assert.ok(initIndex > resetIndex, "reservations reset before the loop");
+});
+
+test("permalink URLs percent-encode category and postname segments", () => {
+	const post = {
+		id: "tech post.md",
+		data: {
+			published: new Date("2024-01-01T00:00:00Z"),
+			category: "技术 分享",
+		},
+	};
+	initPostIdMap([post]);
+	const originalEnable = permalinkConfig.enable;
+	const originalFormat = permalinkConfig.format;
+	try {
+		permalinkConfig.enable = true;
+		permalinkConfig.format = "%category%/%postname%";
+		assert.equal(
+			getPostUrl(post),
+			`/${encodeURIComponent("技术 分享")}/tech%20post/`,
+		);
+	} finally {
+		permalinkConfig.enable = originalEnable;
+		permalinkConfig.format = originalFormat;
+		clearPostIdMap();
 	}
 });

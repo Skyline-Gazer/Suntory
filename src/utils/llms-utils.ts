@@ -116,15 +116,18 @@ export function toAbsoluteUrl(url: string, baseUrl: string): string {
 /**
  * F-125：默认 corePages 可能指向已被 enable: false 关闭的顶层页面——
  * 这些页面构建期不再产出（重定向存根会被删除，直达即 404），目录里不能留死链接。
- * 只过滤站内相对路径；外链（http(s)://）不参与过滤。
+ * 只过滤站内链接（非 http(s):// 协议，含省略前导斜杠的相对路径）；
+ * 外链（http(s)://）不参与过滤。
  */
 export function dropDisabledCorePages(
 	corePages: LlmsCustomLink[] | undefined,
 	disabledPages: readonly string[],
 ): LlmsCustomLink[] {
 	return (corePages ?? []).filter((page) => {
-		if (!page.url.startsWith("/")) return true;
-		const segment = page.url.replace(/^\/+/, "").split("/")[0] ?? "";
+		if (/^https?:\/\//i.test(page.url)) return true;
+		// 查询串与锚点不参与页面匹配（"/about#bio" 的页面是 "about"）
+		const path = page.url.split(/[?#]/, 1)[0] ?? "";
+		const segment = path.replace(/^\/+/, "").split("/")[0] ?? "";
 		return segment.length === 0 || !disabledPages.includes(segment);
 	});
 }
