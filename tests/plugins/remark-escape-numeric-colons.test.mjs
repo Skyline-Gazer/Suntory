@@ -195,3 +195,24 @@ test("allows indented code directly after a heading (review round 3)", () => {
 		"# 3\\:4\n    12:30\n\nafter 5\\:6",
 	);
 });
+
+test("allows a new top-level indented code block when the blockquote ends (review round 4)", () => {
+	assert.equal(
+		escapeNumericColons(">     12:30\n    3:4"),
+		">     12:30\n    3:4",
+	);
+});
+
+test("escapes list continuation paragraphs after a heading inside a list (review round 4)", () => {
+	assert.equal(
+		escapeNumericColons("- # heading\n    ratio 3:4"),
+		"- # heading\n    ratio 3\\:4",
+	);
+});
+
+test("still protects top-level indented code after a heading when no list is active (review round 4)", () => {
+	assert.equal(
+		escapeNumericColons("- item\n\n# heading\n    12:30\n\nafter 5:6"),
+		"- item\n\n# heading\n    12:30\n\nafter 5\\:6",
+	);
+});

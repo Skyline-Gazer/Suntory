@@ -23,6 +23,7 @@ export function indentColumns(text) {
 export function splitContainerPrefix(line) {
 	let index = 0;
 	let container = false;
+	let list = false;
 	for (;;) {
 		const indent = /^[\t ]*/.exec(line.slice(index))[0];
 		const columns = indentColumns(indent);
@@ -41,11 +42,12 @@ export function splitContainerPrefix(line) {
 			// 仅消耗标记 + 1 个必需空白；其余缩进是容器内容
 			index += listMarker[0].length;
 			container = true;
+			list = true;
 			continue;
 		}
 		break;
 	}
-	return { prefix: line.slice(0, index), rest: line.slice(index), container };
+	return { prefix: line.slice(0, index), rest: line.slice(index), container, list };
 }
 
 const FENCE_MARKER = /^([\t ]*)(`{3,}|~{3,})(.*)$/;
@@ -76,7 +78,7 @@ export function matchFenceCloser(rest, fence) {
  * 计算任意文本占用的列数（非空白字符各占 1 列，tab 展开遵循 CommonMark），
  * 用于得出容器前缀之后的内容列位置。
  */
-function columnsOf(text) {
+export function columnsOf(text) {
 	let columns = 0;
 	for (const ch of text) {
 		columns += ch === "\t" ? 4 - (columns % 4) : 1;

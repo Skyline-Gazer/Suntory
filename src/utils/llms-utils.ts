@@ -16,6 +16,56 @@ const DIRECTIVE_CONTAINER_RE =
 	/(?:^|\n)\s*:{3,}\s*([\w-]+)(?:\[(.*?)\])?(?:\{.*?\})?\s*\n([\s\S]*?)\n\s*:{3,}(?:\n|$)/g;
 
 /**
+ * 扫描受保护的围栏代码块（``` / ~~~）。
+ *
+ * - 反引号围栏的 info string 不允许包含反引号（CommonMark：否则是行内代码），
+ *   无效的开栏按普通文本保留，不会吞掉后续合法围栏；
+ * - 闭栏使用同一标记字符、长度不小于开栏（CommonMark），支持带属性的
+ *   开栏（info string 中的 title 等）；
+ * - 相邻围栏块之间无需空行。
+ */
+function protectFencedCodeBlocks(
+	source: string,
+	protect: (block: string) => string,
+): string {
+	const lines = source.split("\n");
+	const output: string[] = [];
+	for (let index = 0; index < lines.length; index += 1) {
+		const line = lines[index];
+		const opener = /^[ \t]{0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+		if (!opener) {
+			output.push(line);
+			continue;
+		}
+		const marker = opener[1];
+		const info = opener[2];
+		if (marker[0] === "`" && info.includes("`")) {
+			// 反引号 + info 含反引号：行内代码而非围栏，不保护
+			output.push(line);
+			continue;
+		}
+		const closerPattern = new RegExp(
+			`^[ \\t]{0,3}\\${marker[0]}{${marker.length},}[ \\t]*$`,
+		);
+		let closer = -1;
+		for (let next = index + 1; next < lines.length; next += 1) {
+			if (closerPattern.test(lines[next])) {
+				closer = next;
+				break;
+			}
+		}
+		if (closer === -1) {
+			// 未闭合：按普通文本保留（与原先正则行为一致）
+			output.push(line);
+			continue;
+		}
+		output.push(protect(lines.slice(index, closer + 1).join("\n")));
+		index = closer;
+	}
+	return output.join("\n");
+}
+
+/**
  * 清洗 Markdown 源码，去除 HTML 噪音与复杂交互容器，输出对 LLM 友好的纯净 Markdown
  */
 export function cleanMarkdownForLLM(rawMarkdown: string): string {
@@ -25,10 +75,10 @@ export function cleanMarkdownForLLM(rawMarkdown: string): string {
 	let counter = 0;
 
 	// 1. 保护代码块不被后续正则误伤
-	let content = rawMarkdown.replace(CODE_BLOCK_RE, (match) => {
+	let content = protectFencedCodeBlocks(rawMarkdown, (block) => {
 		const key = `__LLMS_CODE_BLOCK_${counter++}__`;
-		placeholders[key] = match;
-		return `\n${key}\n`;
+		placeholders[key] = block;
+		return key;
 	});
 
 	// 2. 彻底剔除加密容器内容

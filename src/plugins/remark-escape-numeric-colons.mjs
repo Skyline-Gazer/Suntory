@@ -1,4 +1,6 @@
 import {
+	columnsOf,
+	indentColumns,
 	matchFenceCloserLine,
 	matchFenceOpener,
 	splitContainerPrefix,
@@ -47,6 +49,8 @@ export function escapeNumericColons(source) {
 	let fence = null;
 	let inIndentedCode = false;
 	let indentedInContainer = false;
+	let indentedOwner = "";
+	let activeListColumns = 0;
 	let prevBlank = true;
 	let buffer = [];
 	let bufferMode = null; // "container" | "text"
@@ -80,7 +84,13 @@ export function escapeNumericColons(source) {
 			continue;
 		}
 
-		const { prefix, rest, container } = splitContainerPrefix(part);
+		const { prefix, rest, container, list } = splitContainerPrefix(part);
+
+		// 跟踪仍然活跃的列表内容列宽：顶层缩进行若 ≥ 该列宽即列表续行段落
+		if (container && list) activeListColumns = columnsOf(prefix);
+		else if (!container && !/^[\t ]*$/.test(part)) {
+			if (indentColumns(part) < activeListColumns) activeListColumns = 0;
+		}
 
 		const opener = matchFenceOpener(rest);
 		if (opener) {
@@ -101,15 +111,31 @@ export function escapeNumericColons(source) {
 		}
 
 		// 缩进代码块与 autolink 不解析反斜杠转义，注入 \: 会破坏输出。
-		// 容器内相对缩进 ≥4 列同样是缩进代码（如 blockquote 里的 "＞     代码"）；
-		// 缩进代码块不可跨容器边界延续（列表续行回到顶层即恢复普通文本）。
+		// 容器内相对缩进 ≥4 列同样是缩进代码（如 blockquote 里的 ">     代码"）。
+		// 缩进代码块可在容器结束时重新开始（blockquote 的代码行不允许惰性续行，
+		// CommonMark Example 236）；但列表续行段落（顶层缩进 ≥ 列表内容列宽）
+		// 不是缩进代码块。
+		const isListContinuation =
+			!container &&
+			activeListColumns > 0 &&
+			indentColumns(part) >= activeListColumns;
+		const startsOrContinuesIndentedCode =
+			prevBlank ||
+			(inIndentedCode && container === indentedInContainer) ||
+			// blockquote 结束后允许新的顶层缩进代码块
+			(inIndentedCode &&
+				indentedInContainer &&
+				!container &&
+				indentedOwner[0] === ">");
 		if (
 			INDENTED_CODE_LINE.test(rest) &&
-			(prevBlank || (inIndentedCode && container === indentedInContainer))
+			!isListContinuation &&
+			startsOrContinuesIndentedCode
 		) {
 			flush();
 			inIndentedCode = true;
 			indentedInContainer = container;
+			indentedOwner = container ? prefix : "";
 			prevBlank = false;
 			chunks.push(part);
 			continue;

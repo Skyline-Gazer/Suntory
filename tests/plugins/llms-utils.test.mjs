@@ -200,3 +200,36 @@ test("protects the valid fence after an invalid backtick-info opener (review rou
 	assert.match(cleaned, /```js/);
 	assert.match(cleaned, /kept\(\)/);
 });
+
+test("protects adjacent tilde and backtick fenced blocks (review round 4)", () => {
+	const input = [
+		'~~~js title="demo"',
+		"first()",
+		"~~~",
+		"```html",
+		"<llm-exclude>keep example</llm-exclude>",
+		"```",
+	].join("\n");
+	const cleaned = cleanMarkdownForLLM(input);
+	assert.match(cleaned, /~~~js/);
+	assert.match(cleaned, /first\(\)/);
+	assert.match(cleaned, /keep example/);
+});
+
+test("accepts longer closing fences and protects only the fenced block (review round 4)", () => {
+	const input = [
+		'```js title="demo"',
+		"example()",
+		"````",
+		"",
+		"<llm-exclude>omit me</llm-exclude>",
+		"",
+		"```text",
+		"second()",
+		"```",
+	].join("\n");
+	const cleaned = cleanMarkdownForLLM(input);
+	assert.doesNotMatch(cleaned, /omit me/);
+	assert.match(cleaned, /example\(\)/);
+	assert.match(cleaned, /second\(\)/);
+});
