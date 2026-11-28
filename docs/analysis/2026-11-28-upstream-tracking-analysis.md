@@ -1,12 +1,13 @@
 # Upstream Tracking — Selective Adoption Register
 
-- **Status:** REVIEW (tracking design, seven active sources, first exact source mirror; no adoption approved)
+- **Status:** REVIEW (seven native Git tracking refs, one verified public mirror, six publication blockers)
 - **Created:** 2026-11-28
 - **Updated:** 2026-11-28
 - **Baseline:** `923da07e4b897c3b0040c3647809bf9b6f302f09` (Suntory main)
 - **Project:** [Suntory Development #3](https://github.com/users/markd3ng/projects/3)
 - **Task:** [#15 — Upstream Tracking](https://github.com/markd3ng/Suntory/issues/15)
 - **Related:** [Baseline Findings Triage](2026-11-28-baseline-findings-triage-analysis.md)
+- **Evidence:** [Git refs, mirror safety and F-96](../evidence/2026-11-28-upstream-tracking/README.md)
 
 ## 1. Purpose and boundaries
 
@@ -14,27 +15,27 @@ Suntory evolves according to its own product requirements. Track direct upstream
 
 ## 2. Registry and initial observations
 
-Verified using GitHub repository metadata, default-branch refs and current Suntory README/AGENTS.md at the baseline above. The observed HEAD is not necessarily reviewed or adopted.
+GitHub confirmed repository identity. Native Git confirmed that each source's symbolic `HEAD`, default-branch tip and local remote-tracking commit agree. The [ref evidence](../evidence/2026-11-28-upstream-tracking/metrics/git-refs.tsv) includes full tree IDs.
 
-| Source | Relationship | Branch | License (GitHub metadata) | Tracked scope |
+| Source | Relationship | Branch | License inspection at the observed revision | Tracked scope |
 | --- | --- | --- | --- | --- |
 | [LyraVoid/Shirone](https://github.com/LyraVoid/Shirone) | Direct fork upstream | main | MIT | Source changes, fixes, security, releases, Astro/Svelte/Swup compatibility |
 | [LyraVoid/Shirone-Content](https://github.com/LyraVoid/Shirone-Content) | Related content template | main | MIT | Content tree, configuration, migration, asset/data conventions |
-| [yCENzh/shirones](https://github.com/yCENzh/shirones) | Actual external packaging/validation dependency | main | NOT_VERIFIED (no SPDX returned) | Build/pack, CLI, consumer validation, toolchain and F-96 |
+| [yCENzh/shirones](https://github.com/yCENzh/shirones) | Actual external packaging/validation dependency | main | No redistribution grant found in tracked history | Build/pack, CLI, consumer validation, toolchain and F-96 |
 | [saicaca/fuwari](https://github.com/saicaca/fuwari) | Historical source and reference | main | MIT | Shared defects, simpler architecture, relevant feature and engineering patterns |
-| [matsuzaka-yuki/Mizuki](https://github.com/matsuzaka-yuki/Mizuki) | Active reference (parent LyraVoid/Mizuki archived) | master | Apache-2.0 | Content, theme configuration, UI, performance and engineering patterns |
+| [matsuzaka-yuki/Mizuki](https://github.com/matsuzaka-yuki/Mizuki) | Active reference (parent LyraVoid/Mizuki archived) | master | Apache-2.0, `LICENSE.MIT`, and `THIRD_PARTY_NOTICES.md` | Content, theme configuration, UI, performance and engineering patterns |
 | [CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly) | Active reference | master | MIT | Feature design, interactions, performance and engineering patterns |
 | [markd3ng/KIRARI](https://github.com/markd3ng/KIRARI) | Active reference | main | MIT | Content architecture, package/deployment, caching, GitHub cards and engineering |
 
-| Source | Latest observed (2026-11-28) | Last reviewed | Adopted / pinned baseline |
-| --- | --- | --- | --- |
-| Shirone | `2a91f32510384f7c26dfa5984ab47721a836ecf2` | NOT_VERIFIED (no comprehensive change review this setup) | Product source equivalent to observed revision; Suntory adds governance |
-| Shirone-Content | `5460070fec4acd2c7b0de80b966941d55a88d0b8` | NOT_VERIFIED | No exact adoption revision established |
-| shirones | `4a7fffb37c8acf384754c383d6e5ddee2dd7594c` | NOT_VERIFIED | `4291a59d63b3aa3e4b9a5e954c9b518598573724` (existing CI pin; different from observed head, relationship/diff not yet reviewed) |
-| Fuwari | `6d39b0dec41282e7852e23e032998a5789abee28` | NOT_VERIFIED | Historical lineage, exact revision NOT_VERIFIED |
-| Mizuki | `14da4262d8aa1d93dc8cff11705f14918ed7369f` | NOT_VERIFIED | No adoption established |
-| Firefly | `5de25c40cf3778451107dd2508e869536dac27ad` | NOT_VERIFIED | No adoption established |
-| KIRARI | `5700bcdeb965de87a1818d5d9aec6bf8e227523d` | NOT_VERIFIED | No adoption established |
+| Source | Observed default-branch revision (2026-11-28) | Reviewed revision and last review | Adopted / pinned baseline | Pending changes |
+| --- | --- | --- | --- | --- |
+| Shirone | [`2a91f32510384f7c26dfa5984ab47721a836ecf2`](https://github.com/LyraVoid/Shirone/commit/2a91f32510384f7c26dfa5984ab47721a836ecf2) | `2a91f32510384f7c26dfa5984ab47721a836ecf2`, 2026-11-28. Suntory delta and #13 workflow paths only | Product source equivalent at the baseline. Suntory adds governance | Recheck relevant upstream ranges with #9–#14 |
+| Shirone-Content | [`5460070fec4acd2c7b0de80b966941d55a88d0b8`](https://github.com/LyraVoid/Shirone-Content/commit/5460070fec4acd2c7b0de80b966941d55a88d0b8) | NOT_VERIFIED | No exact adoption revision established | Template changes relevant to #4 and #5 |
+| shirones | [`4a7fffb37c8acf384754c383d6e5ddee2dd7594c`](https://github.com/yCENzh/shirones/commit/4a7fffb37c8acf384754c383d6e5ddee2dd7594c) | `4a7fffb37c8acf384754c383d6e5ddee2dd7594c`, 2026-11-28. Pin-to-HEAD delta and F-96 startup only | `4291a59d63b3aa3e4b9a5e954c9b518598573724` (current CI pin) | F-96 external fix under #12 and R4 #5 |
+| Fuwari | [`6d39b0dec41282e7852e23e032998a5789abee28`](https://github.com/saicaca/fuwari/commit/6d39b0dec41282e7852e23e032998a5789abee28) | NOT_VERIFIED | Historical lineage, exact revision NOT_VERIFIED | Shared fixes on demand |
+| Mizuki | [`14da4262d8aa1d93dc8cff11705f14918ed7369f`](https://github.com/matsuzaka-yuki/Mizuki/commit/14da4262d8aa1d93dc8cff11705f14918ed7369f) | NOT_VERIFIED | No adoption established | Relevant content, configuration and performance changes on demand |
+| Firefly | [`5de25c40cf3778451107dd2508e869536dac27ad`](https://github.com/CuteLeaf/Firefly/commit/5de25c40cf3778451107dd2508e869536dac27ad) | NOT_VERIFIED | No adoption established | Relevant interaction and engineering changes on demand |
+| KIRARI | [`5700bcdeb965de87a1818d5d9aec6bf8e227523d`](https://github.com/markd3ng/KIRARI/commit/5700bcdeb965de87a1818d5d9aec6bf8e227523d) | NOT_VERIFIED | No adoption established | Relevant content architecture and package validation changes on demand |
 
 All seven sources are active tracking subjects as directed by Owner. Reference status does not imply product dependency or automatic permission to copy implementations. Verify actual licenses/NOTICE and assets before redistribution or adoption.
 
@@ -42,15 +43,15 @@ All seven sources are active tracking subjects as directed by Owner. Reference s
 
 Use separate `upstream/<source>` refs, not a single branch that merges unrelated source histories. Each mirror ref must equal the actual remote commit SHA and preserve original tree and ancestry. The registry records review/adoption decisions, not substitute source snapshots. No Suntory-specific commits, documentation, rebasing, or merge commits on mirror branches.
 
-| Source | Desired mirror | Status |
-| --- | --- | --- |
-| Shirone | `upstream/shirone` | CREATED and verified at `2a91f32510384f7c26dfa5984ab47721a836ecf2` |
-| Shirone-Content | `upstream/shirone-content` | Pending native Git fetch/push and safety review |
-| shirones | `upstream/shirones` | Pending native Git fetch/push; license not verified, do not publicly mirror until redistribution allowed |
-| Fuwari | `upstream/fuwari` | Pending native Git fetch/push and safety review |
-| Mizuki | `upstream/mizuki` | Pending native Git fetch/push and safety review |
-| Firefly | `upstream/firefly` | Pending native Git fetch/push and safety review |
-| KIRARI | `upstream/kirari` | Pending native Git fetch/push and safety review |
+| Source | Local remote-tracking ref | Suntory mirror branch | Mirrored revision | Publication decision |
+| --- | --- | --- | --- | --- |
+| Shirone | `refs/remotes/shirone/main` | `upstream/shirone` | `2a91f32510384f7c26dfa5984ab47721a836ecf2` | Existing branch. Live source, local and destination commit/tree match |
+| Shirone-Content | `refs/remotes/shirone-content/main` | `upstream/shirone-content` | Absent | BLOCKED. Deployment settings and bundled media rights unverified |
+| shirones | `refs/remotes/shirones/main` | `upstream/shirones` | Absent | BLOCKED. No redistribution grant found in tracked history. Deployment settings unverified |
+| Fuwari | `refs/remotes/fuwari/main` | `upstream/fuwari` | Absent | BLOCKED. Deployment settings unverified. Demo asset history not cleared |
+| Mizuki | `refs/remotes/mizuki/master` | `upstream/mizuki` | Absent | BLOCKED. Media rights and deployment settings unverified. Manual workflow requests `contents: write` |
+| Firefly | `refs/remotes/firefly/master` | `upstream/firefly` | Absent | BLOCKED. README attributes some artwork to miHoYo. Redistribution rights for that artwork and deployment settings remain unverified |
+| KIRARI | `refs/remotes/kirari/main` | `upstream/kirari` | Absent | BLOCKED. Bundled media rights and deployment settings unverified. `.ads` gitlink tracked without fetching the submodule |
 
 For each source, use a named Git remote and explicit refspec for its default branch. Native Git must fetch foreign commit objects before pushing a branch to Suntory; the current GitHub connector can create refs to existing objects but has no general cross-repository Git object transfer. Never synthesize a commit or point at Suntory main and label it as an upstream mirror. If public mirror rights or safe workflow execution cannot be established, retain source via local remote-tracking refs and exact upstream permalink, record remote mirror BLOCKED, and do not push it.
 
@@ -73,7 +74,8 @@ Suggested cadence: weekly and before major integration/release/architecture revi
 
 | Source / exact SHA or PR | Change summary | Relevance / Finding IDs | Decision and rationale | Local issue / PR | Validation / provenance |
 | --- | --- | --- | --- | --- | --- | --- |
-| None reviewed in this setup | — | — | — | — | — |
+| `LyraVoid/Shirone` `2a91f325…` → Suntory `923da07e…` | Suntory is one commit ahead and zero behind. Only `AGENTS.md` and `rules/project-rules.md` differ | #13 Stage 0 (F-31, F-32, F-33) | `ALREADY_PRESENT` for current upstream product source. Governance delta only | [#13](https://github.com/markd3ng/Suntory/issues/13). Local fix PR and merge SHA pending | Native Git ancestry and tree diff |
+| `yCENzh/shirones` `4291a59d…` → `4a7fffb3…`, [#12](https://github.com/yCENzh/shirones/pull/12), [#13](https://github.com/yCENzh/shirones/pull/13) | Two commits ahead, zero behind. Identical tree and validator | F-96, R4 | `EXTERNAL`. Startup failure reproduced in agent mode. Foreground control serves HTTP successfully | [#12](https://github.com/markd3ng/Suntory/issues/12), [R4 #5](https://github.com/markd3ng/Suntory/issues/5). Fix PR and merge SHA pending | [Static and runtime evidence](../evidence/2026-11-28-upstream-tracking/README.md#f-96) |
 
 Do not create one issue per upstream commit. Use existing batch or architecture issue for applicable fixes; create a focused issue only for actionable work without a suitable owner. Ordinary dependency updates remain with Dependabot and existing dependency governance. Store detailed research and evidence on audit-and-analysis, linked here when necessary. Maintain this one registry rather than duplicating state in several systems.
 
@@ -83,9 +85,6 @@ Current batch issues #9–#14 use normal PR reviews and upstream contribution. R
 
 ## 7. Remaining
 
-- Link #15 to existing Project #3; connector does not provide Projects V2 mutations.
-- Review the actual pinned-to-observed shirones diff and F-96 relevance; do not infer the latest revision fixes it.
-- Determine initial last-reviewed cursors from actual change review, not observed metadata alone.
-- Complete exact source mirror setup for the six remaining active sources using native Git, subject to license and workflow safety; report actual refs and SHA equality.
-- Evaluate a read-only scheduled GitHub Actions report only after the manual workflow is proven; if adopted, it should update a digest or open a review PR, never auto-merge source.
-- Direct Shirone mirror ref was created; no product source changes, tests, other mirror pushes, automation, release or deployment performed in this setup.
+- Keep #15 open as the tracker. Recheck source identity, rights and execution controls before any new public mirror or update to the existing mirror. The repository owner needs access to the deployment integration settings and source-specific redistribution evidence for blocked branches.
+- Review reference-source changes when an owned remediation or research task needs them. Record the inspected range and decision in this register.
+- **Automation proposal (REVIEW).** Revisit when manual tracking demonstrates recurring maintenance cost and Owner authorizes it. Use a single job from the default branch with `contents: read` and no secrets. On a weekly schedule or manual dispatch, query default-branch commits, tags and releases for the seven sources. Compare against the recorded reviewed SHA for each source. Match commit and PR URLs and equivalent changes against this register, triage owners and outgoing PRs. Emit one job summary with changed ranges, matches and unmatched candidates. Exit successfully on no change and create zero issues. A human reviews the digest and updates the register through the existing process.
