@@ -639,3 +639,33 @@ test("init --update refuses a malformed manifest before repairing drift", (t) =>
 	assert.match(result.stderr, /Could not parse package\.json/);
 	assert.equal(existsSync(join(fixture.project, "public/favicon.svg")), false);
 });
+
+test("init moves the starter's src/assets svgs and keeps a user's own", (t) => {
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	const assets = join(fixture.project, "src/assets");
+	mkdirSync(assets, { recursive: true });
+	const ownSvg =
+		'<svg xmlns="http://www.w3.org/2000/svg"><text>mine</text></svg>\n';
+	writeFileSync(join(assets, "astro.svg"), ownSvg);
+	copyFileSync(
+		join(ROOT, "tests/fixtures/starter-assets/background.svg"),
+		join(assets, "background.svg"),
+	);
+
+	const result = fixture.runInit();
+	assert.equal(result.status, 0, result.stderr);
+
+	assert.equal(readFileSync(join(assets, "astro.svg"), "utf8"), ownSvg);
+	assert.equal(existsSync(join(assets, "background.svg")), false);
+	assert.equal(
+		readFileSync(
+			join(fixture.project, ".shirones-backup/src/assets/background.svg"),
+			"utf8",
+		).length,
+		readFileSync(
+			join(ROOT, "tests/fixtures/starter-assets/background.svg"),
+			"utf8",
+		).length,
+	);
+});
