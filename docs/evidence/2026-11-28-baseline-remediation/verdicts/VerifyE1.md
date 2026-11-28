@@ -1,0 +1,15 @@
+|ID|verdict|evidence (file:line + what it shows)|minimal fix size (S/M/L)|fixable under current contract|disposition|reason (≤15 words)|
+|---|---|---|---|---|---|---|
+|F-31|REFUTED|package.json:55 `"type-check": "astro sync && node scripts/type-check.mjs"` — sync is now a declared prerequisite|S|yes|FIXED|Sync ordered before tsc; fixed by PR #16|
+|F-32|REFUTED|.github/workflows/ci.yml:122-124 "Check TypeScript declarations" step after `astro check` at :120|S|yes|FIXED|Type-check step present in CI; fixed by PR #16|
+|F-33|REFUTED|playwright.config.ts:9 `testDir: "./tests/site"` and no `testMatch`, so `*.test.mjs` files are no longer collected|S|yes|FIXED|Browser runner scoped to site specs; fixed by PR #16|
+|F-36|CONFIRMED|.github/workflows/ci.yml:88-90 Biome step keeps `continue-on-error: true` running `biome ci ./src`|S|yes|DEFERRED_WITH_ISSUE|Lint failures remain non-blocking in CI|
+|F-37|CONFIRMED|scripts/ci/classify-browser-suites.sh:35-37 `tests/fixtures/*)` sets only `comments=true`; `styles` stays false|S|yes|DEFERRED_WITH_ISSUE|Fixture-only changes skip the style suite|
+|F-39|CONFIRMED|No `lighthouse`/budget reference anywhere under `.github/`; package.json:49-53 exposes lighthouse scripts; lighthouserc.cjs and scripts/lighthouse/run.mjs exist|M|yes|DEFERRED_WITH_ISSUE|Budgets configured but never executed in CI|
+|F-40|CONFIRMED|playwright.config.ts:23 `trace: "retain-on-failure"`; no `upload-artifact`/`test-results` step in `.github/`|S|yes|DEFERRED_WITH_ISSUE|Failure traces are discarded with the runner|
+|F-41|CONFIRMED|.github/workflows/ci.yml:165 runs four named files (paths/overlay/pagefind/cli-package-init) on Windows vs ~82 under `tests/**/*.test.mjs`|S|yes|DEFERRED_WITH_ISSUE|Windows leg covers only four named unit tests|
+|F-42|REFUTED|tests/site/comments.spec.ts:561-565 skip guarded by `options?.provider !== "waline"`; ci.yml:249 runs it with the waline fixture (comment.yaml:5 `provider: waline`)|S|yes|INVALIDATED|Skip is provider-conditional and the waline leg executes it|
+|F-43|REFUTED|scripts/ci/list-style-regression-specs.mjs:5-9 excludes only comments/waline/visual; run-style-regressions.sh:19-25 runs every remaining spec, so a11y.spec.ts runs in style shards|S|yes|VERIFIED_NO_DEFECT|a11y spec already runs in the style suite|
+|F-62|CONFIRMED|scripts/check-package-manifest.mjs:25 `ROOT = resolve(".")`; :49-51 regex JSONC strip instead of the declared `jsonc-parser` dependency|S|yes|DEFERRED_WITH_ISSUE|Cwd-dependent root and hand-rolled tsconfig JSONC strip|
+|F-71|CONFIRMED|list-style-regression-specs.mjs:5-9 excludes `visual.spec.ts`; .gitignore:71 ignores baselines; visual.spec.ts:103 uses `toHaveScreenshot` but no workflow names the spec|M|yes|DEFERRED_WITH_ISSUE|Visual regression never runs in CI|
+|F-72|CHANGED|tests/subpath-build.test.mjs:8,26 return silently when `dist`/base are absent; ci.yml:167-199 has a `pnpm build` job, but the unit step (:135) builds nothing and shares no artifact|S|yes|DEFERRED_WITH_ISSUE|Build job exists; subpath test still silently passes|

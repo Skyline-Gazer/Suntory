@@ -1,0 +1,5 @@
+check	command	exit	observed
+astro-check	pnpm exec astro check	0	306 files, 0 errors, 0 warnings, 1 hint
+node-tests	node --test tests/*.test.mjs	0	tests 581, pass 581, fail 0, skipped 0, 21 suites
+type-check	pnpm type-check	0	no errors beyond the documented exception (4 x TS9013)
+biome-src	./node_modules/.bin/biome ci ./src	0	3 pre-existing warnings (rehype-option-groups.mjs:190, remark-restore-bare-directives.mjs:36, feed.ts:127)
