@@ -281,7 +281,20 @@ export function mergeYamlSchemas(settingsText, schemaMappings) {
 			}),
 		);
 	}
+	// shortcut: 某个键的值本身被改写时，该值内部的注释（如 glob 数组里）仍会丢。
 	if (!text.endsWith("\n")) text += "\n";
+	// 重复键会让 parseJsonc 读到最后一个值、modify 却改第一个，静默失效；
+	// 因此按解析结果校验，不一致就拒绝写入。
+	const effective = parseJsonc(text, [], {
+		allowTrailingComma: true,
+	})["yaml.schemas"];
+	const intended = { ...existing, ...schemaMappings };
+	if (JSON.stringify(effective) !== JSON.stringify(intended)) {
+		return {
+			error: "yaml.schemas does not match after the edit (duplicate keys?)",
+			text: settingsText,
+		};
+	}
 	return { text };
 }
 

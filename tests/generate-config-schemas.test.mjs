@@ -84,4 +84,23 @@ describe("mergeYamlSchemas", () => {
 		});
 		assert.equal(mergeYamlSchemas(first.text, MAPPING).text, first.text);
 	});
+
+	it("refuses duplicate yaml.schemas keys instead of silently diverging", () => {
+		const source = '{"yaml.schemas":{"a.json":["p"],"a.json":["q"]}}\n';
+		const { error, text } = mergeYamlSchemas(source, { "a.json": ["z"] });
+
+		assert.match(error, /duplicate keys/);
+		assert.equal(text, source);
+	});
+
+	it("keeps unrelated settings of a single-line document", () => {
+		const source = '{"editor.tabSize":4,"yaml.schemas":{}}\n';
+		const { error, text } = mergeYamlSchemas(source, MAPPING);
+
+		assert.equal(error, undefined);
+		assert.deepEqual(parse(text), {
+			"editor.tabSize": 4,
+			"yaml.schemas": MAPPING,
+		});
+	});
 });
