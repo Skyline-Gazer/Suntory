@@ -168,3 +168,13 @@ export function normalisePath(
 		? trimmed.toLowerCase()
 		: trimmed;
 }
+
+/**
+ * True when `file` sits inside `dir`. Both go through `normalisePath`, so the
+ * check is safe against Windows separators (`D:\dir\file.ts`), Vite's
+ * `/@fs/` module IDs, and a sibling directory such as `dirFoo` (the trailing
+ * separator keeps the prefix from matching).
+ */
+export function isPathUnder(file: string, dir: string): boolean {
+	return normalisePath(file).startsWith(`${normalisePath(dir)}/`);
+}
