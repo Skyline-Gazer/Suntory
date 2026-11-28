@@ -60,4 +60,30 @@ test.describe("navigation drawer dialog semantics", () => {
 		await page.keyboard.press("Shift+Tab");
 		await expect(focusables.nth(count - 1)).toBeFocused();
 	});
+	test("syncs active item and focus contract after Swup navigation", async ({
+		page,
+	}) => {
+		const trigger = page.locator("#nav-drawer-switch");
+		const wrapper = page.locator(".site-drawer");
+
+		// 经抽屉内的 Swup 链接跳转到归档页（swup:content:replace 后组件同步路由）
+		await trigger.click();
+		await expect(wrapper).toHaveClass(/site-drawer--open/);
+		await page.locator('.site-drawer__item[href="/archive/"]').click();
+		await page.waitForURL("**/archive/");
+		await expect(
+			page.locator('.site-drawer__item[aria-current="page"]'),
+		).toHaveAttribute("href", "/archive/");
+
+		// 导航后打开/关闭抽屉，焦点契约保持
+		await trigger.click();
+		await expect(wrapper).toHaveClass(/site-drawer--open/);
+		await expect(
+			page.locator(".site-drawer__panel").locator("a[href], button").first(),
+		).toBeFocused();
+		await page.keyboard.press("Escape");
+		await expect(wrapper).not.toHaveClass(/site-drawer--open/);
+		await expect(trigger).toBeFocused();
+	});
 });
+
