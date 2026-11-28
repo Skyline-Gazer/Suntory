@@ -184,3 +184,95 @@ test("initialization path survives blocked storage (F-70/F-110 behavioral)", asy
 		rmSync(outFile, { force: true });
 	}
 });
+
+test("write-blocked storage keeps the session selection (round-5)", async () => {
+	// 打包 theme-utils（@/config shim，调色引擎保持真实实现）：
+	// 读取可用、写入被禁时，setStyle/setSpec 的选择必须在本会话内生效
+	const bundled = await esbuild.build({
+		entryPoints: [join(root, "src/utils/theme-utils.ts")],
+		bundle: true,
+		format: "esm",
+		platform: "neutral",
+		write: false,
+		plugins: [
+			{
+				name: "shim-config",
+				setup(build) {
+					build.onResolve({ filter: /^@\/config$/ }, () => ({
+						path: "@/config",
+						namespace: "shim",
+					}));
+					build.onLoad({ filter: /.*/, namespace: "shim" }, () => ({
+						contents:
+							'export const siteConfig = { themeColor: { hue: 260 } };\nexport const getDefaultStyle = () => "tonalSpot";\nexport const getDefaultSpec = () => "2021";',
+						loader: "js",
+					}));
+				},
+			},
+		],
+	});
+	const outFile = join(root, ".tmp-theme-utils.test.mjs");
+	writeFileSync(outFile, bundled.outputFiles[0].text);
+
+	const rootEl = {
+		classList: {
+			add() {},
+			remove() {},
+			toggle() {},
+			contains() {
+				return false;
+			},
+		},
+		style: {
+			getPropertyValue: () => "",
+			setProperty() {},
+			removeProperty() {},
+		},
+		dataset: {},
+		setAttribute() {},
+	};
+	globalThis.document = {
+		documentElement: rootEl,
+		querySelector: () => rootEl,
+		getElementById: () => null,
+	};
+	globalThis.window = {
+		matchMedia: () => ({ matches: false }),
+		dispatchEvent() {},
+	};
+	globalThis.CustomEvent = class CustomEvent {
+		constructor(type, init) {
+			this.type = type;
+			this.detail = init?.detail;
+		}
+	};
+
+	try {
+		const tu = await import(pathToFileURL(outFile).href);
+		// 写入成功 → 落盘持久化，选择生效
+		const store = {};
+		globalThis.localStorage = {
+			getItem: (k) => store[k] ?? null,
+			setItem: (k, v) => {
+				store[k] = String(v);
+			},
+		};
+		tu.setStyle("vibrant");
+		assert.equal(tu.getStyle(), "vibrant");
+		assert.equal(store["mc-style"], "vibrant", "成功写入必须持久化");
+
+		// 同一存储、写入被禁（读取仍可用）→ 内存覆盖保住本次会话的选择，
+		// 且既有持久化值不受影响
+		globalThis.localStorage = {
+			getItem: (k) => store[k] ?? null,
+			setItem() {
+				throw new Error("blocked");
+			},
+		};
+		tu.setSpec("2025");
+		assert.equal(tu.getSpec(), "2025", "持久化失败不得丢失会话内选择");
+		assert.equal(tu.getStyle(), "vibrant", "既有持久化值仍要生效");
+	} finally {
+		rmSync(outFile, { force: true });
+	}
+});

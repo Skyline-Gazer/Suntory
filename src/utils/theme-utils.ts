@@ -22,13 +22,18 @@ function safeGetItem(key: string): string | null {
 	}
 }
 
-function safeSetItem(key: string, value: string): void {
+function safeSetItem(key: string, value: string): boolean {
 	try {
 		localStorage.setItem(key, value);
+		return true;
 	} catch {
-		// 持久化失败时保留内存态
+		return false;
 	}
 }
+
+/** 持久化失败时的会话内覆盖：写入被浏览器策略阻止时，用户选择仍要生效。 */
+let styleOverride: McStyle | null = null;
+let specOverride: McSpec | null = null;
 
 const SPEC_KEY = "mc-spec";
 
@@ -96,22 +101,22 @@ export function isMcSpec(v: string): v is McSpec {
 }
 
 export function getStyle(): McStyle {
-	const stored = safeGetItem(STYLE_KEY);
+	const stored = styleOverride ?? safeGetItem(STYLE_KEY);
 	return stored && isMcStyle(stored) ? stored : (getDefaultStyle() as McStyle);
 }
 
 export function getSpec(): McSpec {
-	const stored = safeGetItem(SPEC_KEY);
+	const stored = specOverride ?? safeGetItem(SPEC_KEY);
 	return stored && isMcSpec(stored) ? stored : (getDefaultSpec() as McSpec);
 }
 
 export function setStyle(style: McStyle): void {
-	safeSetItem(STYLE_KEY, style);
+	styleOverride = safeSetItem(STYLE_KEY, style) ? null : style;
 	applyCurrentScheme();
 }
 
 export function setSpec(spec: McSpec): void {
-	safeSetItem(SPEC_KEY, spec);
+	specOverride = safeSetItem(SPEC_KEY, spec) ? null : spec;
 	applyCurrentScheme();
 }
 
