@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+import esbuild from "esbuild";
 
 // F-30 / F-70 / F-110：localStorage 访问必须在“存储被禁”时静默降级，脏值不得进入渲染管线。
 const here = dirname(fileURLToPath(import.meta.url));
@@ -31,7 +33,7 @@ test("getHue rejects non-numeric stored values (F-110)", () => {
 	// 完全数值校验（拒绝 '120oops' 等前缀解析误判）
 	assert.match(fn, /\/\^\\d\+\(\?:\\\.\\d\+\)\?\$\/\.test/);
 	// 存储访问被浏览器策略阻止时回落，不中断初始化
-	assert.match(fn, /catch/);
+	assert.match(fn, /safeGetItem\(/);
 	assert.match(fn, /getDefaultHue\(\)/);
 	// 脏值不再被写回
 	const setHue = settingUtils.match(/export function setHue[\s\S]*?\n}/)?.[0];
@@ -74,4 +76,99 @@ test("bootstrap script validates stored hue (F-110)", () => {
 	);
 	// 应用校验后的数值，而非原始字符串
 	assert.match(script ?? "", /hueMatch \? hueMatch\[0\] : configHue/);
+});
+
+test("theme storage reads/writes are guarded (round-3)", () => {
+	const fn = (name) =>
+		settingUtils.match(
+			new RegExp(`export function ${name}[\\s\\S]*?\\n}`),
+		)?.[0];
+	assert.match(fn("setHue"), /safeSetItem\(/);
+	assert.match(fn("setTheme"), /safeSetItem\(/);
+	assert.match(fn("getStoredTheme"), /safeGetItem\(/);
+});
+
+test("initialization path survives blocked storage (F-70/F-110 behavioral)", async () => {
+	// 打包 setting-utils（配置/主题工具用 shim 替换），在“存储被禁”沙箱中
+	// 走完 getHue → setHue → setTheme → getStoredTheme 完整初始化路径
+	const bundled = await esbuild.build({
+		entryPoints: [join(root, "src/utils/setting-utils.ts")],
+		bundle: true,
+		format: "esm",
+		platform: "neutral",
+		write: false,
+		alias: { "@constants": join(root, "src/constants") },
+		plugins: [
+			{
+				name: "shim-config-theme-utils",
+				setup(build) {
+					for (const target of ["@/config", "@utils/theme-utils"]) {
+						build.onResolve(
+							{ filter: new RegExp(`^${target.replaceAll("/", "\\/")}$`) },
+							() => ({ path: target, namespace: "shim" }),
+						);
+					}
+					build.onLoad({ filter: /.*/, namespace: "shim" }, (args) => ({
+						contents:
+							args.path === "@utils/theme-utils"
+								? "export function applyCurrentScheme() {}"
+								: "export const siteConfig = { themeColor: { hue: 260 } };\nexport const expressiveCodeConfig = {};",
+						loader: "js",
+					}));
+				},
+			},
+		],
+	});
+	const outFile = join(root, ".tmp-setting-utils.test.mjs");
+	writeFileSync(outFile, bundled.outputFiles[0].text);
+
+	const throwingStorage = {
+		getItem() {
+			throw new Error("blocked");
+		},
+		setItem() {
+			throw new Error("blocked");
+		},
+	};
+	const rootEl = {
+		classList: {
+			add() {},
+			remove() {},
+			toggle() {},
+			contains() {
+				return false;
+			},
+		},
+		style: { setProperty() {} },
+		dataset: {},
+		setAttribute() {},
+	};
+	globalThis.localStorage = throwingStorage;
+	globalThis.document = {
+		documentElement: rootEl,
+		querySelector: () => rootEl,
+		getElementById: () => null,
+	};
+	globalThis.window = {
+		matchMedia: () => ({ matches: false }),
+		dispatchEvent() {},
+	};
+	globalThis.CustomEvent = class CustomEvent {
+		constructor(type, init) {
+			this.type = type;
+			this.detail = init?.detail;
+		}
+	};
+
+	try {
+		const su = await import(pathToFileURL(outFile).href);
+		// 读取被禁 → 内存默认值
+		assert.equal(su.getHue(), 260);
+		assert.equal(typeof su.getStoredTheme(), "string");
+		// 写入被禁 → 不抛异常，初始化继续
+		su.setHue(300);
+		su.setTheme("light");
+	} finally {
+		rmSync(outFile, { force: true });
+	}
 });
