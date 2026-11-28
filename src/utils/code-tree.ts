@@ -107,7 +107,7 @@ function switchCodeTreeFile(
 	}
 }
 
-function closeCodeTreeModal(): void {
+function closeCodeTreeModal(immediate = false): void {
 	if (!activeModalDialog) return;
 
 	const dialog = activeModalDialog;
@@ -148,7 +148,8 @@ function closeCodeTreeModal(): void {
 		lastFocusedExpandBtn = null;
 	};
 
-	if (prefersReducedMotion()) {
+	// 重开时必须同步收掉旧弹窗：延迟回调会把树恢复进即将被丢弃的旧 dialog
+	if (immediate || prefersReducedMotion()) {
 		restoreDom();
 	} else {
 		dialog.classList.add("closing");
@@ -180,7 +181,7 @@ function openCodeTreeModal(
 	triggerBtn: HTMLButtonElement,
 ): void {
 	if (activeModalDialog) {
-		closeCodeTreeModal();
+		closeCodeTreeModal(true);
 	}
 
 	lastFocusedExpandBtn = triggerBtn;
