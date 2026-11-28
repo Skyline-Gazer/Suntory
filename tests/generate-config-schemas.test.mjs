@@ -1,0 +1,60 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { parse } from "jsonc-parser";
+import { mergeYamlSchemas } from "../scripts/content/generate-config-schemas.mjs";
+
+const MAPPING = {
+	"./.vscode/schemas/site.schema.json": ["config/site.yaml"],
+};
+
+describe("mergeYamlSchemas", () => {
+	it("keeps comments and unrelated settings byte-for-byte", () => {
+		const source = `{
+  // Editor tuning, hand-written.
+  "editor.tabSize": 4,
+  "yaml.schemas": {
+    "./.vscode/schemas/legacy.schema.json": ["config/legacy.yaml"]
+  }
+}
+`;
+		const { error, text } = mergeYamlSchemas(source, MAPPING);
+
+		assert.equal(error, undefined);
+		assert.ok(text.includes("// Editor tuning, hand-written."));
+		assert.ok(text.includes('"editor.tabSize": 4'));
+		assert.deepEqual(parse(text)["yaml.schemas"], {
+			"./.vscode/schemas/legacy.schema.json": ["config/legacy.yaml"],
+			...MAPPING,
+		});
+	});
+
+	it("reports malformed JSONC instead of resetting the document", () => {
+		const source = '{ "editor.tabSize": 4, ';
+		const { error, text } = mergeYamlSchemas(source, MAPPING);
+
+		assert.match(error, /at offset \d+/);
+		assert.equal(text, source);
+	});
+
+	it("refuses a top-level value that is not an object", () => {
+		const { error, text } = mergeYamlSchemas("[]\n", MAPPING);
+
+		assert.equal(error, "the document is not a JSON object");
+		assert.equal(text, "[]\n");
+	});
+
+	it("refuses a yaml.schemas value that is not an object", () => {
+		const source = '{ "yaml.schemas": [] }\n';
+		const { error, text } = mergeYamlSchemas(source, MAPPING);
+
+		assert.equal(error, "yaml.schemas is not an object");
+		assert.equal(text, source);
+	});
+
+	it("creates the key in an empty document", () => {
+		const { error, text } = mergeYamlSchemas("{}\n", MAPPING);
+
+		assert.equal(error, undefined);
+		assert.deepEqual(parse(text)["yaml.schemas"], MAPPING);
+	});
+});
