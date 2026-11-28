@@ -27,7 +27,7 @@ const pages = [
 	{ name: "受保护相册", path: "/albums/EncryptedExample/" },
 	{ name: "关于", path: "/about/" },
 	{ name: "文章页", path: "/posts/guide/" },
-	// 正文以 `#` 开头的文章：标题栏必须退回 div，整页仍只有一个可见 h1。
+	// 正文以 `#` 开头的文章：正文一级标题被降级为 h2，页面标题是唯一的 h1。
 	{ name: "文章页-正文一级标题", path: "/posts/body-heading-demo/" },
 	{ name: "MDX文章页", path: "/posts/mdx-showcase/" },
 	{ name: "系列文章页", path: "/posts/markdown-extended/" },
@@ -130,3 +130,19 @@ for (const mode of modes) {
 		}
 	});
 }
+
+test("正文一级标题降级：标题是唯一 h1，正文标题降为 h2 且保留锚点", async ({
+	page,
+}) => {
+	await openSitePage(page, "/posts/body-heading-demo/", "light");
+	// 页面标题恒为 h1，不因正文一级标题而退回 div —— 标题必须留在标题层级与 TOC。
+	const title = page.locator("h1:visible:not(astro-dev-toolbar h1)");
+	await expect(title).toHaveCount(1);
+	await expect(title).toHaveText("Body Heading Demo");
+	// 正文自带的 `#` 标题被 DemotedH1 降级为 h2：可见、层级正确，锚点 id 不变。
+	await expect(
+		page.locator(
+			"h2#this-post-starts-with-a-level-one-heading:visible:not(astro-dev-toolbar h2)",
+		),
+	).toHaveCount(1);
+});

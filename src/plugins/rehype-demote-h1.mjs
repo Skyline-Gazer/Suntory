@@ -1,0 +1,24 @@
+import { visit } from "unist-util-visit";
+
+/**
+ * 文章正文自带的一级标题全部降级为二级：页面标题保持唯一的可见 h1
+ * （WCAG 1.3.1），标题也保留在 TOC 与标题层级中。锚点 id 与 autolink
+ * 不受影响（rehype-slug / rehype-autolink-headings 对降级后的标题照常工作）。
+ *
+ * 只作用于文章内容（文件路径位于 `content/posts/` 下）：about 等静态页
+ * 以正文的 `#` 作为页面主标题，不在本契约范围内。
+ */
+export function rehypeDemoteH1() {
+	return (tree, file) => {
+		const raw = file?.history?.[0];
+		const filePath = typeof raw === "string" ? raw : (raw?.href ?? "");
+		if (!filePath.includes("/posts/")) return;
+		visit(
+			tree,
+			(node) => node.type === "element" && node.tagName === "h1",
+			(node) => {
+				node.tagName = "h2";
+			},
+		);
+	};
+}
