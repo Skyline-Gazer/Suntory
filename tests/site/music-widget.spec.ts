@@ -105,8 +105,9 @@ test.describe("music sidebar architecture", () => {
 		page,
 	}) => {
 		test.skip(
-			musicConfig.provider !== "mixed",
-			"Local configuration is not using the mixed provider",
+			musicConfig.provider !== "mixed" ||
+				resolveMusicOptions(musicConfig) === null,
+			"Music feature is disabled or local configuration is not using the mixed provider",
 		);
 		let metingRequests = 0;
 		await page.route("**/meting/**", async (route) => {
@@ -130,8 +131,10 @@ test.describe("music sidebar architecture", () => {
 		page,
 	}) => {
 		test.skip(
-			musicConfig.provider !== "local" && musicConfig.provider !== "mixed",
-			"Local configuration is not using local tracks",
+			(musicConfig.provider !== "local" &&
+				musicConfig.provider !== "mixed") ||
+				resolveMusicOptions(musicConfig) === null,
+			"Music feature is disabled or local configuration is not using local tracks",
 		);
 
 		await page.goto("/");

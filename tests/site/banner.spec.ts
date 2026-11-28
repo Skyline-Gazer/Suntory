@@ -635,6 +635,7 @@ test.describe("banner wallpaper", () => {
 		const before = await page
 			.locator(".banner-stage__image--active")
 			.getAttribute("src");
+		// 轮播无切换标记可等；等 6.5s 后断言活动图未变属于负向断言，只能定长采样
 		await page.waitForTimeout(6500);
 		const after = await page
 			.locator(".banner-stage__image--active")

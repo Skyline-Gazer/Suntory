@@ -28,14 +28,13 @@ test.describe("FAB Navigation System", () => {
 
 		// 滚动越过 Banner 后 BackToTop 浮现
 		await page.evaluate(() => window.scrollTo(0, 800));
-		await page.waitForTimeout(300);
 		await expect(topBtn).toBeVisible();
 
 		// 点击 BackToTop 返回顶部
 		await topBtn.click();
-		await page.waitForTimeout(500);
-		const scrollY = await page.evaluate(() => window.scrollY);
-		expect(scrollY).toBeLessThanOrEqual(50);
+		await expect
+			.poll(() => page.evaluate(() => window.scrollY))
+			.toBeLessThanOrEqual(50);
 	});
 
 	test("Mobile: Floating TOC is visible, opens modal, supports ESC and heading jumps", async ({

@@ -35,6 +35,22 @@ declare global {
 	}
 }
 
+/** 入场动画是否已收敛。只判定真正参与渲染的元素：位于 `display:none` 子树里的
+ * 元素浏览器不会为它创建 CSS Animation，opacity 永远停在动画起始值 0，要求它们
+ * 「动画播完」根本无法满足（侧栏过滤后的隐藏 widget、`lg:hidden` 的移动端 footer
+ * 都属于此类）。 */
+async function waitForOnloadAnimations(page: Page) {
+	await page.waitForFunction(() =>
+		[...document.querySelectorAll(".onload-animation")].every(
+			(el) =>
+				!el.checkVisibility({
+					checkVisibilityCSS: true,
+					checkContentVisibility: true,
+				}) || getComputedStyle(el).opacity === "1",
+		),
+	);
+}
+
 async function waitForLayoutReady(page: Page) {
 	await page.waitForFunction(() =>
 		getComputedStyle(document.documentElement)
@@ -43,7 +59,13 @@ async function waitForLayoutReady(page: Page) {
 			.startsWith("#"),
 	);
 	await page.waitForFunction(() => !!document.getElementById("main-grid"));
-	await page.waitForTimeout(300);
+	// 字体与 onload 动效收敛后重排才结束：等 webfont 就绪 + 一帧渲染，再等入场
+	// 动画播完。直接加载的页面同样会跑 onload 动画，不等就会把动画中间态的位移
+	// 当成稳定布局采进基线，让偏移/CLS 断言随调度时序抖动（F-80）。
+	await page.evaluate(() =>
+		document.fonts.ready.then(() => new Promise(requestAnimationFrame)),
+	);
+	await waitForOnloadAnimations(page);
 }
 
 async function readGridGeometry(page: Page): Promise<GridGeometry> {
@@ -65,7 +87,8 @@ async function hasVerticalScrollbar(page: Page): Promise<boolean> {
 async function navigateTo(page: Page, path: string) {
 	await page.evaluate((target) => window.swup?.navigate(target), path);
 	await page.waitForFunction((target) => location.pathname === target, path);
-	await page.waitForTimeout(600);
+	// Swup 生命周期与 onload 动效收敛：新页面的入场动画播放完毕（opacity 到 1）。
+	await waitForOnloadAnimations(page);
 }
 
 /** 页面内容是否装得下视口（装得下时浏览器默认不会给滚动条） */
@@ -166,10 +189,10 @@ test.describe("Layout width stability", () => {
 		page,
 	}) => {
 		await openSolidPage(page, SHORT_PAGE);
-		test.skip(
-			!(await fitsViewport(page)),
-			`${SHORT_PAGE} 现在比视口高，缺少「短页」这一前提`,
-		);
+		expect(
+			await fitsViewport(page),
+			`${SHORT_PAGE} 现在比视口高：内容长度已变，请重选更短的「短页」`,
+		).toBe(true);
 
 		await expect(page.locator("html")).toHaveCSS("scrollbar-gutter", "stable");
 		const shortPage = await readGridGeometry(page);
@@ -179,10 +202,10 @@ test.describe("Layout width stability", () => {
 		).toBe(false);
 
 		await navigateTo(page, LONG_PAGE);
-		test.skip(
+		expect(
 			await fitsViewport(page),
-			`${LONG_PAGE} 现在不比视口高，缺少「长页」这一前提`,
-		);
+			`${LONG_PAGE} 现在不比视口高：内容长度已变，请重选更长的「长页」`,
+		).toBe(false);
 		expect(
 			await hasVerticalScrollbar(page),
 			`${LONG_PAGE} 上没有滚动条，缺少「长页有滚动条」这一前提`,
@@ -199,19 +222,19 @@ test.describe("Layout width stability", () => {
 		page,
 	}) => {
 		await openSolidPage(page, SHORT_PAGE);
-		test.skip(
-			!(await fitsViewport(page)),
-			`${SHORT_PAGE} 现在比视口高，缺少「短页」这一前提`,
-		);
+		expect(
+			await fitsViewport(page),
+			`${SHORT_PAGE} 现在比视口高：内容长度已变，请重选更短的「短页」`,
+		).toBe(true);
 
 		const toLong = await sampleGeometryDuringNavigate(page, LONG_PAGE);
 		expectStableGeometry(toLong, `${SHORT_PAGE} -> ${LONG_PAGE}`);
 		expect(new URL(page.url()).pathname).toBe(LONG_PAGE);
 
-		test.skip(
+		expect(
 			await fitsViewport(page),
-			`${LONG_PAGE} 现在不比视口高，缺少「长页」这一前提`,
-		);
+			`${LONG_PAGE} 现在不比视口高：内容长度已变，请重选更长的「长页」`,
+		).toBe(false);
 
 		const toShort = await sampleGeometryDuringNavigate(page, SHORT_PAGE);
 		expectStableGeometry(toShort, `${LONG_PAGE} -> ${SHORT_PAGE}`);
@@ -230,7 +253,10 @@ test.describe("Layout width stability", () => {
 				mod.setWallpaperMode("banner");
 			});
 		});
-		await page.waitForTimeout(400);
+		await expect(page.locator("html")).toHaveAttribute(
+			"data-wallpaper-mode",
+			"banner",
+		);
 		const banner = await readGridGeometry(page);
 
 		await page.evaluate(() => {
@@ -239,7 +265,10 @@ test.describe("Layout width stability", () => {
 				mod.setWallpaperMode("none");
 			});
 		});
-		await page.waitForTimeout(400);
+		await expect(page.locator("html")).toHaveAttribute(
+			"data-wallpaper-mode",
+			"none",
+		);
 		const backToSolid = await readGridGeometry(page);
 
 		expect(banner).toEqual(solid);
@@ -254,10 +283,10 @@ test.describe("Layout width stability", () => {
 		page,
 	}) => {
 		await openSolidPage(page, LONG_PAGE);
-		test.skip(
-			!(await hasVerticalScrollbar(page)),
-			"当前浏览器没有可测量的经典滚动条",
-		);
+		expect(
+			await hasVerticalScrollbar(page),
+			"当前浏览器没有可测量的经典滚动条：本 spec 通过 launchOptions 关闭了 --hide-scrollbars，若仍失败请检查浏览器启动参数",
+		).toBe(true);
 
 		const beforeGrid = await readGridGeometry(page);
 		const beforeTopRow = await readTopRowGeometry(page);
@@ -266,7 +295,6 @@ test.describe("Layout width stability", () => {
 			const mod = await import("/src/utils/scroll-lock.ts");
 			window.__shironeScrollRelease = mod.lockPageScroll();
 		});
-		await page.waitForTimeout(200);
 		await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
 		expect(await readGridGeometry(page)).toEqual(beforeGrid);
 		expect(await readTopRowGeometry(page)).toEqual(beforeTopRow);
@@ -275,7 +303,6 @@ test.describe("Layout width stability", () => {
 			window.__shironeScrollRelease?.();
 			window.__shironeScrollRelease = undefined;
 		});
-		await page.waitForTimeout(200);
 		await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 		expect(await readGridGeometry(page)).toEqual(beforeGrid);
 		expect(await readTopRowGeometry(page)).toEqual(beforeTopRow);
@@ -292,17 +319,16 @@ test.describe("Layout width stability", () => {
 		page,
 	}) => {
 		await openSolidPage(page, LONG_PAGE);
-		test.skip(
-			!(await hasVerticalScrollbar(page)),
-			"当前浏览器没有可测量的经典滚动条",
-		);
+		expect(
+			await hasVerticalScrollbar(page),
+			"当前浏览器没有可测量的经典滚动条：本 spec 通过 launchOptions 关闭了 --hide-scrollbars，若仍失败请检查浏览器启动参数",
+		).toBe(true);
 
 		await page.addStyleTag({
 			content:
 				"html { scrollbar-gutter: auto !important; overflow-y: auto !important; }",
 		});
-		await page.waitForTimeout(200);
-		expect(await hasVerticalScrollbar(page)).toBe(true);
+		await expect.poll(() => hasVerticalScrollbar(page)).toBe(true);
 
 		const before = await readTopRowGeometry(page);
 		await page.evaluate(async () => {
@@ -310,7 +336,6 @@ test.describe("Layout width stability", () => {
 			const mod = await import("/src/utils/scroll-lock.ts");
 			window.__shironeScrollRelease = mod.lockPageScroll();
 		});
-		await page.waitForTimeout(200);
 		await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
 		expect(await readTopRowGeometry(page)).toEqual(before);
 
@@ -318,7 +343,6 @@ test.describe("Layout width stability", () => {
 			window.__shironeScrollRelease?.();
 			window.__shironeScrollRelease = undefined;
 		});
-		await page.waitForTimeout(200);
 		await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 		expect(await readTopRowGeometry(page)).toEqual(before);
 	});

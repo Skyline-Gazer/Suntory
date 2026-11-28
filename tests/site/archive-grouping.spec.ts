@@ -15,7 +15,6 @@ test.describe("archive grouping switch", () => {
 		path = "/archive/",
 	) {
 		await page.goto(path, { waitUntil: "networkidle" });
-		await page.waitForTimeout(600);
 	}
 
 	async function selectGroup(

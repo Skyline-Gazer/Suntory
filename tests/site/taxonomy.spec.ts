@@ -1,10 +1,44 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
+import { parse as parseYaml } from "yaml";
+import { normalizeTags } from "../../src/utils/taxonomy-utils";
 
-/**
- * 分类/标签索引页锁定（pages/categories.astro + pages/tags.astro，纯 SSR 直出）。
- * 数据来自 utils/content-utils（getCategoryList / getTagList），断言基于默认数据集；
- * 站点默认语言为 en（siteConfig.lang），文案断言用英文。
- */
+// 标签计数从内容源推导，与 utils/content-utils 的 getTagList 同口径
+// （开发服务器包含草稿），避免内容增删时硬编码计数失真（F-77）。
+const collectTags = (): string[] => {
+	const tags: string[] = [];
+	const walk = (dir: string): void => {
+		for (const entry of readdirSync(dir)) {
+			const full = join(dir, entry);
+			if (statSync(full).isDirectory()) {
+				walk(full);
+			} else if (/\.mdx?$/.test(entry)) {
+				const frontmatter = readFileSync(full, "utf8").match(
+					/^---\r?\n([\s\S]*?)\r?\n---/,
+				);
+				if (!frontmatter) continue;
+				const data = parseYaml(frontmatter[1]) as {
+					tags?: string | string[];
+				};
+				const list = Array.isArray(data.tags)
+					? data.tags
+					: data.tags
+						? [data.tags]
+						: [];
+				// 与运行时 getTagList 同一套归一化（trim、丢弃空串、同一篇内去重），
+				// 否则带空格或重复的前置元数据标签会让计数断言悄悄失真（F-77）。
+				tags.push(...normalizeTags(list.map(String)));
+			}
+		}
+	};
+	walk(resolve("src/content/posts"));
+	return tags;
+};
+
+const ALL_TAGS = collectTags();
+const TAG_TOTAL = new Set(ALL_TAGS).size;
+const BLOGGING_COUNT = ALL_TAGS.filter((tag) => tag === "Blogging").length;
 
 test.describe("分类索引页 /categories/", () => {
 	test.beforeEach(async ({ page }) => {
@@ -86,12 +120,15 @@ test.describe("标签索引页 /tags/", () => {
 			page.locator(".page-header__icon svg path").first(),
 		).toBeVisible();
 		const chips = page.locator(".tag-index__chip");
-		// Upstream "Fuwari" demo tag removed from the extended-markdown post.
-		await expect(chips).toHaveCount(26);
+		await expect(chips).toHaveCount(TAG_TOTAL);
 		const bloggingChip = chips.filter({ hasText: "Blogging" });
 		await expect(bloggingChip).toBeVisible();
-		await expect(bloggingChip.locator(".tag-index__count")).toHaveText("4");
-		await expect(bloggingChip).toHaveAccessibleName("Blogging 4");
+		await expect(bloggingChip.locator(".tag-index__count")).toHaveText(
+			String(BLOGGING_COUNT),
+		);
+		await expect(bloggingChip).toHaveAccessibleName(
+			`Blogging ${BLOGGING_COUNT}`,
+		);
 		await expect(bloggingChip).toHaveAttribute(
 			"href",
 			"/archive/?tag=Blogging",

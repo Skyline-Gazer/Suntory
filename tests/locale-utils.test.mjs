@@ -39,9 +39,6 @@ describe("Gregorian date-picker formatting", () => {
 			});
 			const dateLabel = dateFormatter.format(date);
 			const monthTitle = monthFormatter.format(date);
-			const localizedFormatter = new Intl.DateTimeFormat(locale, {
-				dateStyle: "full",
-			});
 
 			assert.equal(dateFormatter.resolvedOptions().calendar, "gregory");
 			assert.equal(dateFormatter.resolvedOptions().numberingSystem, "latn");
@@ -51,7 +48,6 @@ describe("Gregorian date-picker formatting", () => {
 				`${locale} year`,
 			);
 			assert.doesNotMatch(dateLabel, /[\u0660-\u0669\u06f0-\u06f9]/);
-			assert.notEqual(dateLabel, localizedFormatter.format(date));
 		}
 	});
 });

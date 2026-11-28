@@ -121,11 +121,9 @@ test.describe("article share page integration", () => {
 		);
 
 		await page.goto("/posts/guide/", { waitUntil: "networkidle" });
-		await page.waitForTimeout(300);
 
 		const shareButton = page.locator("[data-article-share] .m3-button--filled");
 		await shareButton.scrollIntoViewIfNeeded();
-		await page.waitForTimeout(500);
 		await expect(shareButton).toBeVisible();
 		await shareButton.click();
 
@@ -218,7 +216,6 @@ test.describe("article share page integration", () => {
 
 		const shareButton = page.locator("[data-article-share] .m3-button--filled");
 		await shareButton.scrollIntoViewIfNeeded();
-		await page.waitForTimeout(500);
 		await shareButton.click();
 		const previewImg = page.locator(
 			"dialog.m3-dialog .share-poster-preview__img",
@@ -273,15 +270,12 @@ test.describe("article share page integration", () => {
 	});
 
 	test("copies link and shows snackbar feedback", async ({ page, context }) => {
-		await context.grantPermissions(["clipboard-read", "clipboard-write"], {
-			origin: "http://localhost:4321",
-		});
+		// 权限授予当前 origin 即可；端口由配置动态决定，不硬编码（F-78）。
+		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 		await page.goto("/posts/guide/", { waitUntil: "networkidle" });
-		await page.waitForTimeout(300);
-
 		const shareButton = page.locator("[data-article-share] .m3-button--filled");
 		await shareButton.scrollIntoViewIfNeeded();
-		await page.waitForTimeout(500);
+		await expect(shareButton).toBeVisible();
 		await shareButton.click();
 
 		const dialog = page.locator("dialog.m3-dialog");
@@ -292,13 +286,12 @@ test.describe("article share page integration", () => {
 		);
 		await expect(copyBtn).toBeVisible();
 		await copyBtn.click();
-		await page.waitForTimeout(400);
-
-		const clipboard = await page.evaluate(() => navigator.clipboard.readText());
-		expect(clipboard).toContain("/posts/guide/");
-
-		const snackbar = page.locator(".m3-snackbar");
-		await expect(snackbar).toHaveClass(/visible/);
+		// 等复制成功的 snackbar 出现再读剪贴板，避免竞态（F-79）。
+		await expect(page.locator(".m3-snackbar")).toHaveClass(/visible/);
+		const expectedUrl = await page.evaluate(() => window.location.href);
+		await expect
+			.poll(() => page.evaluate(() => navigator.clipboard.readText()))
+			.toBe(expectedUrl);
 	});
 
 	test("handles post navigation via Swup cleanly", async ({ page }) => {
@@ -311,7 +304,6 @@ test.describe("article share page integration", () => {
 		expect(targetHref).toBeTruthy();
 
 		await firstDiscoveryLink.click();
-		await page.waitForTimeout(600);
 
 		const share = page.locator("[data-article-share]");
 		await expect(share).toBeVisible();
@@ -321,9 +313,8 @@ test.describe("article share page integration", () => {
 		page,
 		context,
 	}) => {
-		await context.grantPermissions(["clipboard-read", "clipboard-write"], {
-			origin: "http://localhost:4321",
-		});
+		// 权限授予当前 origin 即可；端口由配置动态决定，不硬编码（F-78）。
+		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 		await page.goto("/", { waitUntil: "networkidle" });
 		await page.waitForFunction(() => Boolean(window.swup?.navigate));
 		await page.evaluate(() => window.swup?.navigate("/posts/guide/"));
@@ -331,8 +322,9 @@ test.describe("article share page integration", () => {
 		await expect(page.locator("#copy-post-link")).toBeVisible();
 
 		await page.locator("#copy-post-link").click();
-		const clipboard = await page.evaluate(() => navigator.clipboard.readText());
-		expect(clipboard).toContain("/posts/");
-		expect(clipboard).toBe(await page.evaluate(() => window.location.href));
+		const expectedUrl = await page.evaluate(() => window.location.href);
+		await expect
+			.poll(() => page.evaluate(() => navigator.clipboard.readText()))
+			.toBe(expectedUrl);
 	});
 });

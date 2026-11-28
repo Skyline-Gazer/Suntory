@@ -96,7 +96,19 @@ async function openSitePage(
 		{ timeout: 15_000 },
 	);
 	// Svelte 客户端挂载（归档页 client:only 需 onMount 构建分组）
-	await page.waitForTimeout(500);
+	await page.waitForFunction(
+		() =>
+			[...document.querySelectorAll("astro-island")].every(
+				(el) =>
+					el.childElementCount > 0 ||
+					// ContextMenu 在右键前合法渲染为空，永远不会挂出子节点
+					el
+						.getAttribute("component-url")
+						?.endsWith("ContextMenu.svelte"),
+			),
+		undefined,
+		{ timeout: 15_000 },
+	);
 }
 
 for (const mode of modes) {

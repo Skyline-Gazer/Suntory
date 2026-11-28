@@ -352,7 +352,7 @@ variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…
 
 ### 9.1 当前状态（2026-08）
 
-- **site 级测试保留**（`tests/site/`，真实页面）：视觉回归（4 页面 × light/dark）、axe 双模式、TOC、文章页（copy-link）、SSR 图标渲染、reduced-motion。
+- **site 级测试保留**（`tests/site/`，真实页面）：axe 双模式、TOC、文章页（copy-link）、SSR 图标渲染、reduced-motion（视觉回归的 golden 截图只在本地产出、CI 从不比对，相关 spec 已在 round 2 移除）。
 - **atoms 级测试已移除**：原子测试页（`src/pages/atoms-*-test.astro`）、演示页（`src/components/atoms/*Demo.svelte`）、`tests/atoms/`（spec + helpers）已删除；**组件文件全部保留**（含 Tier B/C 库存原子）。历史测试记录在 git 中可追溯，未来组件落地/复用时按本节约定重建。
 - 组件质量仍以官方 Material Web（`research/material-web/tokens/versions/v0_192`）为基准。
 
@@ -360,11 +360,11 @@ variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…
 
 ```bash
 pnpm test                                     # 全量（等价 npx playwright test，site 级）
-npx playwright test tests/site/visual.spec.ts  # 单个文件
+npx playwright test tests/site/a11y.spec.ts  # 单个文件
 npx playwright test -g "TOC"                   # 按标题过滤
 ```
 
-- 配置：`playwright.config.ts`，testDir `./tests`，单 worker，`webServer` 自动拉起 Astro dev（http://localhost:4321）。
+- 配置：`playwright.config.ts`，testDir `./tests`，单 worker，`webServer` 自动拉起 Astro dev（端口由 `E2E_PORT` 指定，默认 http://localhost:4321）。
 - 断言要点（重建 atoms 级测试时沿用）：
   - 主题引擎写入 `--mc-*` 后组件颜色带 transition，断言前必须等过渡收敛（`--m3e-duration-short` 150ms），否则会拿到中间帧的 `rgba` 混合值。
   - 交互类断言同样要等动画结束；菜单项选中后容器加 `.closed` 隐藏（项保留在 DOM，应断言容器而非计数）。
