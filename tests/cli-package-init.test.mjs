@@ -8,7 +8,9 @@ import {
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
+	renameSync,
 	rmSync,
+	symlinkSync,
 	writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
@@ -530,6 +532,50 @@ test("init resolves added paths relative to an existing baseUrl and keeps four-s
 	assert.deepEqual(parsed.compilerOptions.paths["@/*"], [
 		"../../node_modules/shirones/src/*",
 	]);
+});
+
+test("init writes stable package-link aliases instead of resolved store paths", (t) => {
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	// pnpm-style layout: the real package lives in the virtual store, and the
+	// project's node_modules only holds a symlink to it.
+	const store = join(
+		fixture.root,
+		".pnpm",
+		"shirones@1.0.0",
+		"node_modules",
+		"shirones",
+	);
+	mkdirSync(dirname(store), { recursive: true });
+	mkdirSync(join(fixture.root, "node_modules", "shirones", "src"));
+	renameSync(join(fixture.root, "node_modules", "shirones"), store);
+	symlinkSync(
+		store,
+		join(fixture.root, "node_modules", "shirones"),
+		"junction",
+	);
+	mkdirSync(join(fixture.project, "node_modules"));
+	symlinkSync(
+		store,
+		join(fixture.project, "node_modules", "shirones"),
+		"junction",
+	);
+
+	const result = fixture.runInit();
+	assert.equal(result.status, 0, result.stderr);
+	const updated = readFileSync(join(fixture.project, "tsconfig.json"), "utf8");
+	const parseErrors = [];
+	const parsed = require("jsonc-parser").parse(updated, parseErrors, {
+		allowTrailingComma: true,
+	});
+	assert.deepEqual(parseErrors, []);
+	// The alias targets the stable `node_modules` link, never the store path:
+	// `require.resolve` would leak the version-specific `.pnpm` location,
+	// which stops selecting the theme after an upgrade.
+	assert.deepEqual(parsed.compilerOptions.paths["@/*"], [
+		"./node_modules/shirones/src/*",
+	]);
+	assert.doesNotMatch(updated, /\.pnpm/);
 });
 
 test("malformed tsconfig does not leave a partially initialized project", (t) => {

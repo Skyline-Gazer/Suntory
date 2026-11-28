@@ -16,7 +16,7 @@
 
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, realpathSync, rmSync } from "node:fs";
 import {
 	cp,
 	mkdir,
@@ -812,18 +812,46 @@ function inferJsoncFormattingOptions(source) {
 }
 
 /**
- * The theme's real install location, resolved through Node's own lookup so
- * pnpm workspaces and non-hoisted layouts find it. Falls back to the classic
- * `node_modules` layout guess when resolution fails (e.g. the package does
- * not export its `package.json` subpath).
+ * The theme's install location reachable from the project, resolved through
+ * Node's own lookup so pnpm workspaces and non-hoisted layouts are found.
+ * Falls back to the classic `node_modules` layout guess when resolution
+ * fails; a resolved install without `src` keeps the resolved location.
+ *
+ * The returned path must be stable across upgrades: `require.resolve`
+ * follows package symlinks to their real path, which under pnpm is a
+ * version-specific store location. The aliases written into tsconfig would
+ * keep selecting the old version's directory after an upgrade, so the
+ * stable package-link path (the closest `node_modules/<pkg>` entry walking
+ * up from the project, which keeps workspace layouts working) is preferred
+ * whenever its real path is the resolved install.
  */
 function resolveThemeSource(packageName) {
 	try {
 		const pkgPath = createRequire(join(CWD, "package.json")).resolve(
 			`${packageName}/package.json`,
 		);
-		return join(dirname(pkgPath), "src");
+		const resolvedSource = join(dirname(pkgPath), "src");
+		let realSource = null;
+		try {
+			realSource = realpathSync(resolvedSource);
+		} catch {
+			// The resolved install has no `src`; the resolved location is
+			// still the truthful answer — keep it.
+			return resolvedSource;
+		}
+		for (let dir = resolve(CWD); ; dir = dirname(dir)) {
+			const linkSource = resolve(dir, "node_modules", packageName, "src");
+			try {
+				if (realpathSync(linkSource) === realSource) return linkSource;
+			} catch {
+				// No package link at this level; keep walking up.
+			}
+			const parent = dirname(dir);
+			if (parent === dir) return resolvedSource;
+		}
 	} catch {
+		// Not resolvable from the project (e.g. the package does not export
+		// its `package.json` subpath) — keep the classic layout guess.
 		return resolve(CWD, "node_modules", packageName, "src");
 	}
 }

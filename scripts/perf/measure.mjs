@@ -95,6 +95,7 @@ async function main() {
 	const baseUrl = "http://127.0.0.1:4321";
 
 	let serverProcess = null;
+	let exitedBeforeReady = null;
 	try {
 		await fetch(baseUrl);
 	} catch {
@@ -102,20 +103,48 @@ async function main() {
 			previewCmd,
 			["preview", "--host", "127.0.0.1", "--port", "4321"],
 			{
-				stdio: "ignore",
+				// Capture startup diagnostics so an early exit can say why.
+				stdio: ["ignore", "pipe", "pipe"],
 				shell: isWin,
 			},
 		);
+		let startupOutput = "";
+		serverProcess.stdout?.on("data", (chunk) => {
+			startupOutput += chunk;
+		});
+		serverProcess.stderr?.on("data", (chunk) => {
+			startupOutput += chunk;
+		});
 		serverProcess.on("error", (error) => {
 			console.error(
 				`[perf:measure] Failed to start preview server: ${error.message}`,
 			);
 			process.exit(1);
 		});
+		// On Windows a missing command can still spawn successfully (via the
+		// shell) and then die immediately; `stdio` no longer hides the cause,
+		// and waiting for the 20s timeout would misreport it.
+		exitedBeforeReady = new Promise((_, reject) => {
+			serverProcess.once("exit", (code, signal) => {
+				const diagnostics = startupOutput.trim().slice(-2000);
+				reject(
+					new Error(
+						`Preview server exited before becoming ready (code: ${code ?? "none"}, signal: ${signal ?? "none"})` +
+							(diagnostics
+								? `\n${diagnostics}`
+								: "\n(startup output was empty)"),
+					),
+				);
+			});
+		});
 	}
 
 	try {
-		await waitForServer(baseUrl + "/");
+		if (exitedBeforeReady) {
+			await Promise.race([waitForServer(`${baseUrl}/`), exitedBeforeReady]);
+		} else {
+			await waitForServer(`${baseUrl}/`);
+		}
 		const browser = await chromium.launch({
 			channel: "chrome",
 			headless: true,
