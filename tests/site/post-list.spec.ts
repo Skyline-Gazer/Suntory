@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+declare global {
+	interface Window {
+		__roCreated?: number;
+	}
+}
 /**
  * 文章列表布局模式（list/grid）锁定：
  * - SSR 输出站点默认模式（postListConfig.layout.mode = list）；
@@ -156,5 +161,32 @@ test.describe("文章列表布局模式", () => {
 		// FLIP 被 reduced-motion 折叠：卡片上无正在播放/待播的动画
 		// （已结束但 fill:forwards 的 onload 动画不计入；页面级常驻动画排除）
 		await expect.poll(() => page.evaluate(runningCardAnimations)).toBe(0);
+	});
+
+	test("swup 导航复用单个 ResizeObserver，不叠加实例（F-26）", async ({
+		page,
+	}) => {
+		await page.addInitScript(() => {
+			const Native = window.ResizeObserver;
+			let created = 0;
+			class Counting extends Native {
+				constructor(...args: ConstructorParameters<typeof ResizeObserver>) {
+					super(...args);
+					window.__roCreated = ++created;
+				}
+			}
+			window.ResizeObserver = Counting;
+		});
+		await page.goto("/");
+		await page.waitForFunction(() => Boolean(window.__roCreated));
+		const before = await page.evaluate(() => window.__roCreated);
+
+		await page.evaluate(() => window.swup?.navigate("/posts/guide/"));
+		await page.waitForURL("**/posts/guide/");
+		await page.evaluate(() => window.swup?.navigate("/"));
+		await page.waitForFunction(() => window.location.pathname === "/");
+
+		const after = await page.evaluate(() => window.__roCreated);
+		expect(after).toBe(before);
 	});
 });

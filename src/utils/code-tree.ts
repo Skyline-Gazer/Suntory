@@ -8,6 +8,7 @@ let originalCodeTreePlaceholder: HTMLDivElement | null = null;
 let mountedCodeTree: HTMLElement | null = null;
 let unlockPageScroll: (() => void) | null = null;
 let modalNavigateDismiss: (() => void) | null = null;
+let modalDismissStop: (() => void) | null = null;
 
 function setExpandButtonState(
 	button: HTMLButtonElement,
@@ -109,7 +110,6 @@ function switchCodeTreeFile(
 
 function closeCodeTreeModal(immediate = false): void {
 	if (!activeModalDialog) return;
-
 	const dialog = activeModalDialog;
 	const restoreDom = () => {
 		// 关闭动画期间又打开了新弹窗时，共享状态已归新弹窗所有；
@@ -123,6 +123,8 @@ function closeCodeTreeModal(immediate = false): void {
 			window.swup?.hooks.off?.("visit:start", modalNavigateDismiss);
 			modalNavigateDismiss = null;
 		}
+		modalDismissStop?.();
+		modalDismissStop = null;
 		if (mountedCodeTree && originalCodeTreePlaceholder?.parentNode) {
 			originalCodeTreePlaceholder.parentNode.replaceChild(
 				mountedCodeTree,
@@ -165,15 +167,35 @@ function closeCodeTreeModal(immediate = false): void {
 
 /** 弹窗挂在 document.body（Swup 容器之外），导航开始时必须收掉，否则滚动锁泄漏 */
 function armNavigateDismiss(): void {
-	if (!window.swup?.hooks.once) return;
-	if (modalNavigateDismiss) {
-		window.swup?.hooks.off?.("visit:start", modalNavigateDismiss);
-	}
-	modalNavigateDismiss = () => {
-		modalNavigateDismiss = null;
-		closeCodeTreeModal();
+	const arm = () => {
+		if (!window.swup?.hooks.once) return;
+		if (modalNavigateDismiss) {
+			window.swup?.hooks.off?.("visit:start", modalNavigateDismiss);
+		}
+		modalNavigateDismiss = () => {
+			modalNavigateDismiss = null;
+			// 页面马上要被 swup 替换，动画路径可能等不到 animationend（如
+			// reduced-motion 下无动画），必须同步收掉
+			closeCodeTreeModal(true);
+		};
+		window.swup.hooks.once("visit:start", modalNavigateDismiss);
 	};
-	window.swup.hooks.once("visit:start", modalNavigateDismiss);
+	// swup 在 idle 后才初始化，且仓库内没有任何组件派发 swup:enable，
+	// 弹窗先于 swup 打开时改为轮询等待（10s 上限，随弹窗关闭停止）
+	if (window.swup?.hooks.once) {
+		arm();
+		return;
+	}
+	const startedAt = Date.now();
+	const poll = setInterval(() => {
+		if (window.swup?.hooks.once) {
+			clearInterval(poll);
+			arm();
+		} else if (Date.now() - startedAt > 10000) {
+			clearInterval(poll);
+		}
+	}, 100);
+	modalDismissStop = () => clearInterval(poll);
 }
 
 function openCodeTreeModal(
@@ -319,4 +341,7 @@ export function initCodeTrees(): void {
 			}
 		}
 	});
+
+	// 测试与延迟脚本的就绪信号：委托处理器已绑定
+	document.documentElement.dataset.codeTreesReady = "true";
 }
