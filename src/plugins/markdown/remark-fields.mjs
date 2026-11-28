@@ -17,7 +17,7 @@ export function remarkFields() {
 			.split(/(\r?\n)/)
 			.map((part) => {
 				if (part === "\n" || part === "\r\n") return part;
-				const { prefix, rest } = splitContainerPrefix(part);
+				const { prefix, rest, container } = splitContainerPrefix(part);
 				if (fence) {
 					// 围栏内容是字面文本；闭栏只认归属容器的前缀
 					if (matchFenceCloserLine(part, fence)) fence = null;
@@ -25,7 +25,7 @@ export function remarkFields() {
 				}
 				const opener = matchFenceOpener(rest);
 				if (opener) {
-					fence = { ...opener, owner: prefix };
+					fence = { ...opener, owner: container ? prefix : "" };
 					return part;
 				}
 

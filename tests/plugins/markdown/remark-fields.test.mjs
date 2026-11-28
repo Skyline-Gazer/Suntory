@@ -96,3 +96,10 @@ test("treats a list line with four extra spaces as indented content, not a fence
 		["-     ~~~", ':::field{name="real"}'].join("\n"),
 	);
 });
+
+test("closes an indented top-level fence with an unindented closer (review round 3)", () => {
+	assert.equal(
+		rewrite(["  ~~~", "code", "~~~", "", "::: field real"].join("\n")),
+		["  ~~~", "code", "~~~", "", ':::field{name="real"}'].join("\n"),
+	);
+});

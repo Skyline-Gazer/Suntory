@@ -73,6 +73,32 @@ export function matchFenceCloser(rest, fence) {
 }
 
 /**
+ * 计算任意文本占用的列数（非空白字符各占 1 列，tab 展开遵循 CommonMark），
+ * 用于得出容器前缀之后的内容列位置。
+ */
+function columnsOf(text) {
+	let columns = 0;
+	for (const ch of text) {
+		columns += ch === "\t" ? 4 - (columns % 4) : 1;
+	}
+	return columns;
+}
+
+/** 从行首剥离指定列数的空白，返回剥离的字符数。 */
+function stripWhitespaceColumns(line, columns) {
+	let used = 0;
+	let index = 0;
+	while (index < line.length && used < columns) {
+		const ch = line[index];
+		if (ch === "\t") used += 4 - (used % 4);
+		else if (ch === " ") used += 1;
+		else break;
+		index += 1;
+	}
+	return index;
+}
+
+/**
  * 对整行判断是否闭合围栏。
  * 围栏内容是字面文本：只有属于开栏容器的前缀才会被剥离；
  * 无容器归属的围栏不接受 `>` / 列表标记开头的行作为闭栏。
@@ -81,8 +107,10 @@ export function matchFenceCloserLine(line, fence) {
 	if (!fence.owner) return matchFenceCloser(line, fence);
 	if (line.startsWith(fence.owner))
 		return matchFenceCloser(line.slice(fence.owner.length), fence);
-	// 容器内容的缩进续行（如列表项内的缩进闭栏）
-	if (/^[\t ]/.test(line))
-		return matchFenceCloser(line.replace(/^[\t ]+/, ""), fence);
-	return false;
+	// 容器内容的缩进续行：只剥离容器内容列宽的空白，
+	// 剩余缩进交由 matchFenceCloser 判定（>3 列即仍是围栏内容）
+	const contentColumns = columnsOf(fence.owner);
+	const lead = /^[\t ]*/.exec(line)[0];
+	if (indentColumns(lead) < contentColumns) return false;
+	return matchFenceCloser(line.slice(stripWhitespaceColumns(line, contentColumns)), fence);
 }

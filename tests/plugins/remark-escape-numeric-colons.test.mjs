@@ -167,3 +167,31 @@ test("does not match inline spans across Markdown blocks (review round 2)", () =
 		"prefix `open\n# ratio 3\\:4\nclose` and 5\\:6",
 	);
 });
+
+test("closes an indented top-level fence with an unindented closer (review round 3)", () => {
+	assert.equal(
+		escapeNumericColons("  ~~~\ncode\n~~~\n\nafter 5:6"),
+		"  ~~~\ncode\n~~~\n\nafter 5\\:6",
+	);
+});
+
+test("keeps an over-indented line inside a list fence as fence content (review round 3)", () => {
+	assert.equal(
+		escapeNumericColons("- ~~~\n      ~~~\n  3:4\n  ~~~\n\nafter 5:6"),
+		"- ~~~\n      ~~~\n  3:4\n  ~~~\n\nafter 5\\:6",
+	);
+});
+
+test("preserves indented code inside a blockquote (review round 3)", () => {
+	assert.equal(
+		escapeNumericColons(">     12:30\n\nafter 3:4"),
+		">     12:30\n\nafter 3\\:4",
+	);
+});
+
+test("allows indented code directly after a heading (review round 3)", () => {
+	assert.equal(
+		escapeNumericColons("# 3:4\n    12:30\n\nafter 5:6"),
+		"# 3\\:4\n    12:30\n\nafter 5\\:6",
+	);
+});

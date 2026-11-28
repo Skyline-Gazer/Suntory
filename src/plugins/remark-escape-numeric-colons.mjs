@@ -46,6 +46,7 @@ function escapeOutsideInlineSpans(text) {
 export function escapeNumericColons(source) {
 	let fence = null;
 	let inIndentedCode = false;
+	let indentedInContainer = false;
 	let prevBlank = true;
 	let buffer = [];
 	let bufferMode = null; // "container" | "text"
@@ -84,7 +85,7 @@ export function escapeNumericColons(source) {
 		const opener = matchFenceOpener(rest);
 		if (opener) {
 			flush();
-			fence = { ...opener, owner: prefix };
+			fence = { ...opener, owner: container ? prefix : "" };
 			prevBlank = false;
 			inIndentedCode = false;
 			chunks.push(part);
@@ -99,15 +100,17 @@ export function escapeNumericColons(source) {
 			continue;
 		}
 
-		// 缩进代码块与 autolink 不解析反斜杠转义，注入 \: 会破坏输出；
-		// 容器行（blockquote / 列表）上的缩进属于容器内容，不是缩进代码
+		// 缩进代码块与 autolink 不解析反斜杠转义，注入 \: 会破坏输出。
+		// 容器内相对缩进 ≥4 列同样是缩进代码（如 blockquote 里的 "＞     代码"）；
+		// 缩进代码块不可跨容器边界延续（列表续行回到顶层即恢复普通文本）。
 		if (
-			!container &&
 			INDENTED_CODE_LINE.test(rest) &&
-			(prevBlank || inIndentedCode)
+			(prevBlank || (inIndentedCode && container === indentedInContainer))
 		) {
 			flush();
 			inIndentedCode = true;
+			indentedInContainer = container;
+			prevBlank = false;
 			chunks.push(part);
 			continue;
 		}
@@ -115,15 +118,19 @@ export function escapeNumericColons(source) {
 		prevBlank = false;
 		inIndentedCode = false;
 
-		// 标题 / 主题分隔线自成一个块，行内片段不跨越块边界
+		// 标题 / 主题分隔线自成一个块，行内片段不跨越块边界；
+		// 块边界之后无需空行即可开始缩进代码块
 		const isOwnBlock =
 			/^#{1,6}(?:[\t ]|$)/.test(rest) ||
 			/^(?:-{3,}|\*{3,}|_{3,})[\t ]*$/.test(rest);
 		if (isOwnBlock) {
 			flush();
 			chunks.push(escapeOutsideInlineSpans(part));
+			prevBlank = true;
+			inIndentedCode = false;
 			continue;
 		}
+
 
 		// blockquote / 列表行属于不同块，切换块时先冲刷缓冲
 		const mode = container ? "container" : "text";

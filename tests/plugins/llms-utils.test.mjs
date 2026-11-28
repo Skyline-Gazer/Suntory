@@ -177,11 +177,26 @@ test("rejects backticks in backtick-fence info strings (review round 2)", () => 
 		"```literal```",
 		"<llm-exclude>omit me</llm-exclude>",
 		"```js",
+		"<llm-exclude>keep this code example</llm-exclude>",
 		"kept()",
 		"```",
 	].join("\n");
 	const cleaned = cleanMarkdownForLLM(input);
 	assert.doesNotMatch(cleaned, /omit me/);
+	// 合法围栏在匹配阶段即被保护，内部的 llm-exclude 不受后续剔除影响
+	assert.match(cleaned, /keep this code example/);
+	assert.match(cleaned, /```js/);
+	assert.match(cleaned, /kept\(\)/);
+});
+
+test("protects the valid fence after an invalid backtick-info opener (review round 3)", () => {
+	const input = [
+		"```literal```",
+		"```js",
+		"kept()",
+		"```",
+	].join("\n");
+	const cleaned = cleanMarkdownForLLM(input);
 	assert.match(cleaned, /```js/);
 	assert.match(cleaned, /kept\(\)/);
 });

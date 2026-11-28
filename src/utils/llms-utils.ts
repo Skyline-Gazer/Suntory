@@ -2,8 +2,11 @@ import type { CollectionEntry } from "astro:content";
 import type { LlmsConfig, LlmsCustomLink } from "@/types/llmsConfig";
 import { getPostUrl } from "./url-utils.ts";
 
+// 反引号围栏的 info string 不允许包含反引号（CommonMark：否则是行内代码），
+// 因此反引号围栏与波浪线围栏分列两个分支；无效的开栏在匹配阶段即被拒绝，
+// 不会吞掉后续合法围栏的闭栏。
 const CODE_BLOCK_RE =
-	/(?:^|\n)(?<marker>\s*(?:`{3,}|~{3,}))(?<info>[^\n]*)\n[\s\S]*?\n\k<marker>(?:\n|$)/g;
+	/(?:^|\n)(?<bt>\s*`{3,})(?<bti>[^`\n]*)\n[\s\S]*?\n\k<bt>(?:\n|$)|(?:^|\n)(?<tl>\s*~{3,})[^\n]*\n[\s\S]*?\n\k<tl>(?:\n|$)/g;
 const LLM_ONLY_RE = /<llm-only>([\s\S]*?)<\/llm-only>/gi;
 const LLM_EXCLUDE_RE = /<llm-exclude>[\s\S]*?<\/llm-exclude>/gi;
 const HTML_COMMENT_RE = /<!--[\s\S]*?-->/g;
@@ -22,17 +25,11 @@ export function cleanMarkdownForLLM(rawMarkdown: string): string {
 	let counter = 0;
 
 	// 1. 保护代码块不被后续正则误伤
-	let content = rawMarkdown.replace(
-		CODE_BLOCK_RE,
-		(match, marker: string, info: string) => {
-			// 反引号围栏的 info string 不允许包含反引号（CommonMark）——
-			// 含反引号视为行内代码的行内围栏，整段不保护
-			if (marker.includes("`") && info.includes("`")) return match;
-			const key = `__LLMS_CODE_BLOCK_${counter++}__`;
-			placeholders[key] = match;
-			return `\n${key}\n`;
-		},
-	);
+	let content = rawMarkdown.replace(CODE_BLOCK_RE, (match) => {
+		const key = `__LLMS_CODE_BLOCK_${counter++}__`;
+		placeholders[key] = match;
+		return `\n${key}\n`;
+	});
 
 	// 2. 彻底剔除加密容器内容
 	content = content.replace(ENCRYPT_CONTAINER_RE, "\n");
