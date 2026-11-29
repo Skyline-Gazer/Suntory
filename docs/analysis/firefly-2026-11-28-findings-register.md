@@ -228,3 +228,22 @@ Suntory Project #3 已按轨道建立 12 个脱敏 issue，并全部通过 Graph
 | #48 | FF-22、FF-23、FF-24、FF-25、FF-30、FF-45 | #746（FF-23/24 记录为 deferred） |
 | #49 | FF-17、FF-21、FF-35、FF-37、FF-46；FF-36 REFUTED | #747 |
 | #50 | FF-19、FF-31 | 无 PR；产品契约调查，待 Owner 决策 |
+
+### §九 上游状态快照（2026-11-29，Observed）
+
+口径：八类状态 = ① OPEN/state ② CI rollup ③ 维护者反馈 ④ 自动复审线程 ⑤ head SHA ⑥ mergeability ⑦ merge/close ⑧ 披露状态。数据取自 GitHub GraphQL/REST 查询；rollup 仅含 `Sourcery review = SUCCESS`，上游 workflow 需维护者批准，`action_required` 不进入 rollup，故不等价于完整 CI 通过。
+
+| PR | ① state | ② CI rollup | ③ 维护者反馈 | ④ 线程 open/total | ⑤ head | ⑥ mergeability | ⑦ merge/close | ⑧ 披露 |
+|----|---------|-------------|--------------|-------------------|--------|----------------|---------------|--------|
+| #738 | OPEN, not draft | Sourcery SUCCESS | 无待处理（8 条 inline 已回复并 resolved） | 0/8 | `00e5a557` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #739 | OPEN, not draft | Sourcery SUCCESS | 无 | 0/0 | `8c1d5cd4` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #740 | OPEN, not draft | Sourcery SUCCESS | 无 | 2/2 | `bbc88135` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #741 | OPEN, not draft | Sourcery SUCCESS | 无待处理（3 条 inline 已修复并 resolved） | 0/3 | `fc366524` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #742 | OPEN, not draft | Sourcery SUCCESS | 无 | 4/4 | `d742bf61` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #743 | OPEN, not draft | Sourcery SUCCESS | 无 | 4/4 | `a1d527d2` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #744 | OPEN, not draft | Sourcery SUCCESS | 无 | 1/1 | `7b7f9922` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #745 | OPEN, not draft | Sourcery SUCCESS | 无 | 4/4 | `f79c8b76` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #746 | OPEN, not draft | Sourcery SUCCESS | 无 | 0/0 | `1cf58649` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #747 | OPEN, not draft | Sourcery SUCCESS | 无 | 5/5 | `7f1cea0c` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+
+复核确认 `ff/build-assets` 远端 head 与 §八记录一致（`7f1cea0c`），无需追加 SHA 修正。公开 PR 均只使用 privacy hardening / defect fix 措辞，未出现 vulnerability 或安全机制细节；FF-1/2/4/10 保持本地协调披露，不进入本表。
