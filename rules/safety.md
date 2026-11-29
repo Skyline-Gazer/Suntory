@@ -10,7 +10,7 @@
 
 ## 秘密
 
-- 仓库内不出现 token、密钥、密码、私密 URL——包括示例文件与注释。平台密钥放在部署平台的 Secret 里。
+- 仓库内不出现 token、密钥、密码、私密 URL——包括示例文件与注释。平台密钥放在部署平台的 Secret 里。加密文章的 `password` 口令不受此限，见下一条。
 - 加密文章口令明文写在 frontmatter（机制如此，见 [`../docs/content-guide.md`](../docs/content-guide.md)）：仓库公开即可读。不要用加密文章承载真敏感信息；机制是防君子不是安全边界。
 - 不改动 `src/utils/crypto-utils.ts` 的算法参数（AES-256-GCM、PBKDF2 100k、slug 派生盐/IV）除非有明确理由并同步文档。
 
@@ -19,7 +19,7 @@
 - 不 `push --force`、不改写已推送历史、不删远端分支，除非维护者明确要求。
 - `public/` 与 `src/content/` 的删除要逐项列出理由；上游许可裁剪记录见 README「项目定位」。
 - 生成常量只重新生成、不手改：`src/constants/lqips.json`、`src/constants/github-card-data.json`、`src/constants/icons-data.json`（icons 无生成脚本，手改即不可再生）。
-- 工作流文件（`.github/workflows/`）与仓库守卫不改，除非维护者明确安排（触发条件收口属 Bootstrap #7）。
+- 工作流文件（`.github/workflows/`）与仓库守卫不改，除非维护者明确安排（触发条件收口属 issue #7（Engineering Cleanup & Product Acceptance））。
 
 ## 构建期网络
 

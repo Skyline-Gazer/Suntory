@@ -1,6 +1,6 @@
 # 配置体系
 
-所有功能开关集中在 `src/config/`：23 个 `*Config.ts` 配置模块 + `index.ts` 桶导出，另有 `README.md`（上游说明）与 `FooterConfig.html`（页脚注入模板）。每个配置模块在 `src/types/` 有对应类型文件，组件消费配置一律通过 `@/config` 桶导出（`src/config/index.ts`）。
+所有功能开关集中在 `src/config/`：22 个 `*Config.ts` 配置模块 + `backgroundWallpaper.ts`（共 23 个配置模块），`index.ts` 桶导出，另有 `README.md`（上游说明）与 `FooterConfig.html`（页脚注入模板）。每个配置模块在 `src/types/` 有对应类型文件，组件消费配置一律通过 `@/config` 桶导出（`src/config/index.ts`）。
 
 ## 配置模块清单
 

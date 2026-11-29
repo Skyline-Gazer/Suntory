@@ -2,7 +2,7 @@
 
 ## What this repository is
 
-Suntory is an Astro 7 blog product baseline: a corrected snapshot of [Firefly](https://github.com/CuteLeaf/Firefly) `main` @ `5de25c40` (itself a Fuwari fork) plus two baseline commits (`968208c` deploy-workflow restriction, `1f57a0d` unlicensed asset pruning). The authoritative product truth is the code in this tree; documentation must always match it.
+Suntory is an Astro 7 blog product baseline: a corrected snapshot of [Firefly](https://github.com/CuteLeaf/Firefly) `master` @ `5de25c40` (itself a Fuwari fork) plus two baseline commits (`968208c` deploy-workflow restriction, `1f57a0d` unlicensed asset pruning). The authoritative product truth is the code in this tree; documentation must always match it.
 
 ## Read order (by task type)
 
@@ -36,7 +36,7 @@ Use `pnpm`; the `preinstall` script enforces it. Dependencies must resolve from 
 
 ## Coding Style & Naming Conventions
 
-Biome is the formatter and linter: tabs for indentation, double quotes, recommended + style rules. Keep Astro and Svelte components in `PascalCase`, config modules in `camelCase` ending with `Config.ts`, utilities in kebab case. Keep `src/types` aligned with `src/config` — one type file per config file, no parallel type sources. Avoid unrelated formatting churn; `pnpm lint`/`format` do not touch `scripts/` lint state (it is type-checked but has pre-existing Biome findings). Details: [`docs/conventions.md`](docs/conventions.md).
+Biome is the formatter and linter: tabs for indentation, double quotes, recommended + style rules. Keep Astro and Svelte components in `PascalCase`, config modules in `camelCase` ending with `Config.ts`, utilities in kebab case. Keep `src/types` aligned with `src/config` — one type file per config file, no parallel type sources. Avoid unrelated formatting churn: `pnpm lint`/`format` cover `./src ./scripts` (biome.json does not exclude `scripts/`) and may rewrite `scripts/` files — it carries pre-existing Biome findings, so don't invoke them repo-wide when a change only touches `src/`. Details: [`docs/conventions.md`](docs/conventions.md).
 
 ## Content & configuration rules
 

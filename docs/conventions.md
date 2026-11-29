@@ -6,7 +6,7 @@ Biome 是唯一格式化/静态检查工具；TypeScript 严格度以 `tsconfig.
 
 - 缩进：tab；引号：double；规则集：recommended + style。
 - `.svelte` / `.astro` / `.vue` 文件放宽：`useConst`、`useImportType`、`noUnusedVariables`、`noUnusedImports` 关闭。
-- 作用域：`pnpm lint` / `pnpm format` 只处理 `./src ./scripts`；`scripts/` 参与 type-check 但**不在 lint 修复范围**（有历史遗留 Biome findings，属现状，勿顺手清理引发无关 diff）。
+- 作用域：`pnpm lint` / `pnpm format` 处理 `./src ./scripts`（biome.json 未排除 `scripts/`，会重写其中文件）；`scripts/` 有历史遗留 Biome findings（属现状），勿在无关改动里顺手触发对它的批量重排、引入无关 diff。
 - 评审用只读检查：`pnpm exec biome ci ./src`。
 - `scripts/subset-font.d.ts` 是手写的 ambient 声明（`subset-font` 包无类型）。
 - `src/constants/icons-data.json` 等 JSON 生成物在 Biome 忽略清单中。

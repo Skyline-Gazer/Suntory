@@ -8,7 +8,7 @@ An Astro 7 blog product baseline based on [Firefly](https://github.com/CuteLeaf/
 
 ## Positioning
 
-Suntory is the single product baseline of this repository: Firefly 6.17.0 (upstream `main` @ `5de25c40`) is the source of code truth, plus two baseline-correction commits that form the "corrected Firefly product baseline":
+Suntory is the single product baseline of this repository: Firefly 6.17.0 (upstream `master` @ `5de25c40`) is the source of code truth, plus two baseline-correction commits that form the "corrected Firefly product baseline":
 
 1. `968208c` — GitHub Pages deploy workflow restricted to the upstream repository;
 2. `1f57a0d` — unlicensed third-party model/audio assets pruned (`public/pio/models`, `public/assets/music`).

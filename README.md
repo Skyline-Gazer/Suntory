@@ -8,7 +8,7 @@
 
 ## 项目定位
 
-Suntory 是本仓库唯一的产品基线：以 Firefly 6.17.0（上游 `main` @ `5de25c40`）为代码事实来源，叠加两条基线修正提交，构成「已修正的 Firefly 产品基线」：
+Suntory 是本仓库唯一的产品基线：以 Firefly 6.17.0（上游 `master` @ `5de25c40`）为代码事实来源，叠加两条基线修正提交，构成「已修正的 Firefly 产品基线」：
 
 1. `968208c` — GitHub Pages 部署工作流收口（仅上游仓库触发）；
 2. `1f57a0d` — 未授权第三方模型 / 音频资产清理（`public/pio/models`、`public/assets/music`）。
@@ -32,7 +32,7 @@ Suntory 是本仓库唯一的产品基线：以 Firefly 6.17.0（上游 `main` @
 - 评论系统：Twikoo / Waline / Artalk / Giscus / Disqus（`commentConfig.type` 选择）；
 - 统计分析：Google Analytics、Microsoft Clarity、Umami、51la；
 - 音乐播放器（Meting API / 本地音乐）、看板娘（Spine / Live2D，构建时按开关裁剪 dist）；
-- 加密文章（AES-256-GCM 客户端加密）、相册、友链、书签导航、追番/游戏/MySQL 数据页（bilibili / MAL / VNDB / Bangumi）;
+- 加密文章（AES-256-GCM 客户端加密）、相册、友链、书签导航、追番/游戏数据页（bilibili / MAL / VNDB / Bangumi）;
 - 字体管理（Google / fontsource / bunny / fontshare / 本地，构建期子集化）、页脚 HTML 注入、360° 主题色。
 
 ## 快速开始

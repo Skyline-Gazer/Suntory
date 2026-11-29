@@ -42,7 +42,7 @@ frontmatter 细节见 [`content-guide.md`](content-guide.md)。
 
 ## 配置体系
 
-`src/config/` 下 24 个 `*Config.ts`，每个配置文件在 `src/types/` 有同名镜像类型文件，通过 `src/config/index.ts` 桶导出，消费方一律 `import { … } from '@/config'`。环境变量覆盖：如 `displaySettingsConfig.ts` 读取 `PUBLIC_DISPLAY_SETTINGS`。详见 [`configuration.md`](configuration.md)。
+`src/config/` 下 23 个配置模块（22 个 `*Config.ts` + `backgroundWallpaper.ts`），每个配置文件在 `src/types/` 有同名镜像类型文件，通过 `src/config/index.ts` 桶导出，消费方一律 `import { … } from '@/config'`。环境变量覆盖：如 `displaySettingsConfig.ts` 读取 `PUBLIC_DISPLAY_SETTINGS`。详见 [`configuration.md`](configuration.md)。
 
 ## 生成常量（勿手改）
 
