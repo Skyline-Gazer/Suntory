@@ -1,0 +1,654 @@
+lang,page,anchor,feature,config_key,claimed_default,claimed_behavior,parity
+zh,zh/index.md,#,文档首页 D-00,-,,features 卡片：20+ 个配置文件，自由定制站点细节,both
+zh,zh/index.md,#,文档首页 D-00,-,,features 卡片：支持 Twikoo、Waline、Giscus、Disqus、Artalk 五种评论系统,both
+zh,zh/index.md,#,文档首页 D-00,-,,features 卡片：内置中文、英文、日文、俄文等多语言界面,both
+zh,zh/index.md,#,文档首页 D-00,-,,features 卡片：KaTeX 与 Mermaid 原生支持,both
+zh,zh/index.md,#,文档首页 D-00,-,,hero action：QQ群 → https://qm.qq.com/q/ZGsFa8qX2G（en 首页无此项）,zh_only
+en,en/index.md,#,文档首页 D-00,-,,hero action：Support → https://ko-fi.com/xiaye@msn.com（zh 首页打赏指向 blog.cuteleaf.cn/sponsor/ ，另有 QQ群）,en_only
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/siteConfig.ts,,站点配置,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/dynamicConfig.ts,,动态,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/navBarConfig.ts,,导航栏,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/sidebarConfig.ts,,侧边栏,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/profileConfig.ts,,个人资料,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/backgroundWallpaper.ts,,背景壁纸,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/commentConfig.ts,,评论系统,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/musicConfig.ts,,音乐播放器,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/fontConfig.ts,,字体,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/coverImageConfig.ts,,封面图片,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/expressiveCodeConfig.ts,,代码块,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/effectsConfig.ts,,特效设置,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/announcementConfig.ts,,公告,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/licenseConfig.ts,,许可证,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/friendsConfig.ts,,友链,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/sponsorConfig.ts,,打赏,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/analyticsConfig.ts,,站点配置,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/galleryConfig.ts,,相册,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/mermaidConfig.ts,,Mermaid 图表,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/plantumlConfig.ts,,PlantUML 图表,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,src/config/pioConfig.ts,,看板娘,both
+zh,zh/guide/getting-started.md,#配置文件概览,快速开始/安装 D-01,-,,所有配置文件位于 src/config/ 目录下,both
+zh,zh/guide/getting-started.md,#环境要求,快速开始/安装 D-01,engines.node,22.23.4,Node.js 需 22.23.4 或更高版本（见 engines 字段）；Git 为必需项,both
+zh,zh/guide/getting-started.md,#环境要求,快速开始/安装 D-01,packageManager,pnpm 12.23.0,pnpm 版本由 packageManager 锁定,both
+zh,zh/guide/getting-started.md,#安装,快速开始/安装 D-01,-,,安装/开发/构建命令为 pnpm install、pnpm dev、pnpm build（文档未提及 preview 脚本）,both
+zh,zh/guide/getting-started.md,#安装,快速开始/安装 D-01,-,,git clone https://github.com/CuteLeaf/Firefly.git 后进入 Firefly 目录,both
+zh,zh/guide/getting-started.md,#项目结构,快速开始/安装 D-01,-,,"项目结构含 src/{config,components,content,layouts,pages,types}、public/、astro.config.mjs",both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.title,,必填｜文章标题,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.published,,必填｜发布日期,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.updated,,可选｜更新日期，未设置则默认使用发布日期,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.description,,可选｜文章简短描述，显示在首页文章卡片上,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.image,,可选｜封面图片路径,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.tags,,可选｜文章标签,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.category,,可选｜文章分类,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.draft,,可选｜是否为草稿，草稿不会对读者可见,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.pinned,,可选｜是否置顶在文章列表顶部,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.slug,,可选｜自定义 URL 路径,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.lang,,可选｜文章语言代码（如 zh-CN），仅当与站点默认语言不同时设置,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.author,,可选｜文章作者,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.comment,,可选｜是否启用评论，默认 true,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.licenseName,,可选｜自定义许可证名称,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.licenseUrl,,可选｜自定义许可证链接,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.sourceLink,,可选｜文章来源链接,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.password,,可选｜文章密码，设置后文章将被加密保护，详见 文章加密,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.passwordHint,,可选｜密码提示，显示在密码输入框上方,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.series,,可选｜所属系列名称。设置后，文章页正文上方会显示可折叠的系列导航，详见 文章系列,both
+zh,zh/guide/writing.md,#完整属性列表,编写文章 D-02,frontmatter.seriesOrder,,可选｜系列内的排序序号，按升序排列；未设置的排在已设置的之后,both
+zh,zh/guide/writing.md,#文章存放位置,编写文章 D-02,-,,文章放在 src/content/posts/，支持 .md/.mdx 与子目录组织,both
+zh,zh/guide/writing.md,#自定义-url-slug,编写文章 D-02,-,,中文文件名生成拼音 slug：src/content/posts/如何使用Firefly.md → /posts/how-to-use-firefly,both
+zh,zh/guide/writing.md,#草稿,编写文章 D-02,frontmatter.draft,false,draft: true 时文章不显示在网站上，改回 false 即发布,both
+zh,zh/guide/writing.md,#数学公式-katex,编写文章 D-02,-,,内置 KaTeX：$...$ 行内、$$...$$ 块级,both
+zh,zh/guide/writing.md,#mermaid-图表,编写文章 D-02,-,,支持 Mermaid 代码块渲染,both
+zh,zh/guide/writing.md,#提醒框-admonitions,编写文章 D-02,-,,支持 Python-Markdown/MkDocs Material admonition 语法（!!! 与 ???）及 :::tip/:note/:info/:warning/:danger,both
+zh,zh/guide/writing.md,#github-仓库卡片,编写文章 D-02,-,,"::github{repo=""CuteLeaf/Firefly""} 从 GitHub API 动态获取仓库卡片",both
+zh,zh/guide/writing.md,#嵌入视频,编写文章 D-02,-,,可直接粘贴 iframe 嵌入 YouTube / Bilibili 视频,both
+zh,zh/guide/writing.md,#剧透文本,编写文章 D-02,-,,`内容 :spoiler[...]` 语法隐藏文本，支持 Markdown,both
+zh,zh/guide/writing.md,#mdx-格式,编写文章 D-02,-,,支持 .mdx，可 import Astro/React 组件,both
+zh,zh/guide/deploy.md,#环境变量,部署 D-03,NODE_VERSION,,Node.js 版本，需设为 22 或更高,both
+zh,zh/guide/deploy.md,#环境变量,部署 D-03,PUBLIC_DISPLAY_SETTINGS,,开启视图设置面板（默认关闭），取值 true / 1 / on / yes，详见显示设置面板,both
+zh,zh/guide/deploy.md,#环境变量,部署 D-03,CF_WORKERS,,启用 Cloudflare 适配器，仅 Workers SSR 部署需要，Pages 不需要,both
+zh,zh/guide/deploy.md,#环境变量,部署 D-03,FIREFLY_BUILD_PLATFORM,,自定义站点信息组件里显示的构建平台名称，不设置则自动识别,both
+zh,zh/guide/deploy.md,#本地构建,部署 D-03,dist,,pnpm build 产物位于 dist/ 目录，上传其下所有文件,both
+zh,zh/guide/deploy.md,#vercel,部署 D-03,vercel.json,,Vercel 预设 Astro：buildCommand pnpm build、outputDirectory dist、installCommand pnpm install、Node 22.x,both
+zh,zh/guide/deploy.md,#netlify,部署 D-03,netlify.toml,,netlify.toml：build.command=pnpm build、publish=dist、build.environment.NODE_VERSION=22,both
+zh,zh/guide/deploy.md,#github-pages,部署 D-03,site,,在 src/config/siteConfig.ts 中设置 site（示例代码字段写作 site_url），并在 astro.config.mjs 设 site=siteConfig.site_url,zh_only
+zh,zh/guide/deploy.md,#github-pages,部署 D-03,base,"""/<repo-name>/""",子路径部署设置 base；自定义域名或 <username>.github.io 无需设置,both
+zh,zh/guide/deploy.md,#cloudflare-workers-pages,部署 D-03,wrangler.jsonc,,wrangler.jsonc 需改 name 与 compatibility_date；compatibility_flags=[nodejs_compat]；assets.directory=./dist,both
+zh,zh/guide/deploy.md,#cloudflare-workers-pages,部署 D-03,CF_WORKERS,,适配器仅 Workers SSR 部署启用；Pages 与其他平台不需要,both
+zh,zh/guide/deploy.md,#edgeone-pages,部署 D-03,NODE_VERSION,22,EdgeOne 与阿里云 ESA 均需在环境变量设 NODE_VERSION=22,both
+zh,zh/guide/deploy.md,#部署注意事项,部署 D-03,-,,astro.config.mjs 的 site 必须为实际域名；子路径需设 base；各平台 Node 需 22+,both
+en,en/guide/deploy.md,#github-pages,部署 D-03,.github/workflows/deploy.yml,,en 版给出完整 GitHub Actions workflow：node-version 22、pnpm install/build、upload dist（zh 版无此 YAML）,en_only
+zh,zh/guide/update.md,#方法一：git-合并（推荐）,更新主题 D-04,upstream,https://github.com/CuteLeaf/Firefly.git,git remote add upstream、git fetch upstream、git merge upstream/master 三步更新,both
+zh,zh/guide/update.md,#方法一：git-合并（推荐）,更新主题 D-04,-,,只改 src/config/ 与 src/content/ 时合并冲突较少,both
+zh,zh/guide/update.md,#方法二：手动覆盖,更新主题 D-04,-,,手动覆盖前备份 src/config/、src/content/、public/,both
+zh,zh/guide/site.md,#基础信息,站点配置 siteConfig D-05,siteConfig.title,"""Firefly""",站点标题,both
+zh,zh/guide/site.md,#基础信息,站点配置 siteConfig D-05,siteConfig.subtitle,"""Demo site""",站点副标题,both
+zh,zh/guide/site.md,#基础信息,站点配置 siteConfig D-05,siteConfig.site_url,-,站点 URL,both
+zh,zh/guide/site.md,#基础信息,站点配置 siteConfig D-05,siteConfig.description,-,"站点描述，用于 <meta name=""description"">",both
+zh,zh/guide/site.md,#基础信息,站点配置 siteConfig D-05,siteConfig.keywords,-,"站点关键词，用于 <meta name=""keywords"">",both
+zh,zh/guide/site.md,#基础信息,站点配置 siteConfig D-05,siteConfig.lang,"""zh_CN""",站点语言，支持 zh_CN、zh_TW、en、ja、ru、ko。可用环境变量 PUBLIC_SITE_LANG 覆盖（见下方提示）,both
+zh,zh/guide/site.md,#基础信息,站点配置 siteConfig D-05,PUBLIC_SITE_LANG,,环境变量覆盖 lang，优先级高于配置文件；取值 en/zh_cn/zh_tw/ja/ja_jp/ru/ko，大小写不敏感，无法识别时回退配置值,both
+zh,zh/guide/site.md,#主题色,站点配置 siteConfig D-05,themeColor.hue,165,主题色色相，范围 0-360。红色：0，青色：200，蓝绿色：250，粉色：345,both
+zh,zh/guide/site.md,#主题色,站点配置 siteConfig D-05,themeColor.defaultMode,"""system""","默认模式：""light"" 亮色、""dark"" 暗色、""system"" 跟随系统",both
+zh,zh/guide/site.md,#页面宽度,站点配置 siteConfig D-05,siteConfig.pageWidth,100,页面整体最大宽度，单位 rem。数值越大页面内容区域越宽,both
+zh,zh/guide/site.md,#卡片样式,站点配置 siteConfig D-05,card.border,true,是否开启卡片边框和阴影，开启后让网站更有立体感,both
+zh,zh/guide/site.md,#卡片样式,站点配置 siteConfig D-05,card.followTheme,false,卡片背景是否在浅色模式下跟随主题色相,both
+zh,zh/guide/site.md,#导航栏,站点配置 siteConfig D-05,navbar.logo,-,导航栏 Logo，详见下方,both
+zh,zh/guide/site.md,#导航栏,站点配置 siteConfig D-05,navbar.title,"""Firefly""",导航栏标题,both
+zh,zh/guide/site.md,#导航栏,站点配置 siteConfig D-05,navbar.widthFull,false,导航栏是否占满屏幕宽度,both
+zh,zh/guide/site.md,#导航栏,站点配置 siteConfig D-05,navbar.menuAlign,"""center""","桌面端导航菜单对齐方式：""left"" 或 ""center""",both
+zh,zh/guide/site.md,#导航栏,站点配置 siteConfig D-05,navbar.followTheme,false,导航栏图标和标题是否跟随主题色,both
+zh,zh/guide/site.md,#导航栏,站点配置 siteConfig D-05,navbar.navbarMode,"""fixed""",导航栏模式：static 不固定随页滚动；fixed 固定在顶部常显；dynamic 固定在顶部，下滑隐藏、轻微上滑显示,both
+zh,zh/guide/site.md,#导航栏,站点配置 siteConfig D-05,logo.type,-,"""icon""、""image"" 或 ""url""",both
+zh,zh/guide/site.md,#导航栏,站点配置 siteConfig D-05,logo.value,-,图标名、图片路径或图片 URL,both
+zh,zh/guide/site.md,#导航栏,站点配置 siteConfig D-05,logo.valueDark,-,暗色模式下使用的另一张图片，仅 image 和 url 类型生效,both
+zh,zh/guide/site.md,#导航栏,站点配置 siteConfig D-05,logo.alt,-,图片的 alt 文本,both
+zh,zh/guide/site.md,#日期与时区,站点配置 siteConfig D-05,siteConfig.siteStartDate,-,站点开始日期（YYYY-MM-DD），用于统计运行天数,both
+zh,zh/guide/site.md,#日期与时区,站点配置 siteConfig D-05,siteConfig.timezone,"""Asia/Shanghai""",IANA 时区字符串，用于格式化日期时间,both
+zh,zh/guide/site.md,#提醒框（admonitions）,站点配置 siteConfig D-05,rehypeCallouts.theme,"""github""","提醒框主题：""github""、""obsidian""、""vitepress""、""docusaurus""",both
+zh,zh/guide/site.md,#提醒框（admonitions）,站点配置 siteConfig D-05,rehypeCallouts.enablePythonMarkdownAdmonitions,false,是否启用 Python Markdown 风格的提醒框语法（使用 !!! 代替 > [!NOTE]）,both
+zh,zh/guide/site.md,#文章配置,站点配置 siteConfig D-05,post.showLastModified,true,"是否显示文章底部的""上次编辑时间""卡片",both
+zh,zh/guide/site.md,#文章配置,站点配置 siteConfig D-05,post.outdatedThreshold,30,"文章过期阈值（天数），超过此天数才显示""上次编辑""卡片",both
+zh,zh/guide/site.md,#文章配置,站点配置 siteConfig D-05,post.share,true,是否显示文章页的分享按钮,both
+zh,zh/guide/site.md,#文章配置,站点配置 siteConfig D-05,post.postNavigation,true,是否显示上一篇/下一篇文章导航,both
+zh,zh/guide/site.md,#文章配置,站点配置 siteConfig D-05,post.relatedPosts,true,是否显示相关文章推荐,both
+zh,zh/guide/site.md,#文章配置,站点配置 siteConfig D-05,post.randomPosts,true,是否显示随机文章推荐,both
+zh,zh/guide/site.md,#文章配置,站点配置 siteConfig D-05,post.generateOgImages,false,是否生成 OpenGraph 图片（开启后构建时间较长）,both
+zh,zh/guide/site.md,#文章列表布局,站点配置 siteConfig D-05,postListLayout.defaultMode,"""list""","默认布局：""list"" 列表模式，""grid"" 网格模式",both
+zh,zh/guide/site.md,#文章列表布局,站点配置 siteConfig D-05,postListLayout.mobileDefaultMode,-,"移动端默认布局：""list"" 或 ""grid""，不设置时跟随 defaultMode",both
+zh,zh/guide/site.md,#文章列表布局,站点配置 siteConfig D-05,postListLayout.coverPosition,"""right""","列表模式下封面图位置：""right"" 右侧，""left"" 左侧。网格模式封面固定在卡片顶部，不受此项影响",both
+zh,zh/guide/site.md,#文章列表布局,站点配置 siteConfig D-05,postListLayout.descriptionLines,2,文章简介显示行数，设为 0 则不截断,both
+zh,zh/guide/site.md,#文章列表布局,站点配置 siteConfig D-05,postListLayout.showStatsIcons,true,文章卡片底部统计（发布日期、字数、阅读时长）是否显示图标,both
+zh,zh/guide/site.md,#文章列表布局,站点配置 siteConfig D-05,postListLayout.tagsPosition,"""meta""","标签显示位置：""meta"" 显示在标题下的元数据行，""bottom"" 显示在卡片底部（将替换 stats 显示，二者只能选其一）。""bottom"" 时标签数超出 meta.tagCount 会追加一个 +N 标记，鼠标悬停可查看被折叠的标签",both
+zh,zh/guide/site.md,#文章列表布局,站点配置 siteConfig D-05,postListLayout.tagsBottomStyle,"""chip""","底部标签样式，仅在 tagsPosition 为 ""bottom"" 时生效：""chip"" 带底色的按钮，形状跟随 tagStyle；""text"" 无底色，只有文字",both
+zh,zh/guide/site.md,#文章列表布局,站点配置 siteConfig D-05,postListLayout.grid.masonry,false,是否开启瀑布流布局,both
+zh,zh/guide/site.md,#文章列表布局,站点配置 siteConfig D-05,postListLayout.grid.columnWidth,320,网格模式卡片最小宽度(px)，浏览器根据容器宽度自动计算列数,both
+zh,zh/guide/site.md,#文章列表布局,站点配置 siteConfig D-05,postListLayout.grid.coverFullWidth,false,网格模式封面是否撑满卡片贴边。true 时封面顶到卡片上、左、右边缘，只有上面两角是圆角；false 时封面按卡片内边距内缩，上、左、右留出间距，四角都是圆角（间距随屏幕宽度变化，与卡片内边距一致）,both
+zh,zh/guide/site.md,#postmeta-元数据显示控制,站点配置 siteConfig D-05,postListLayout.meta.showPublished,true,是否显示发布日期,both
+zh,zh/guide/site.md,#postmeta-元数据显示控制,站点配置 siteConfig D-05,postListLayout.meta.showCategory,true,是否显示分类,both
+zh,zh/guide/site.md,#postmeta-元数据显示控制,站点配置 siteConfig D-05,postListLayout.meta.showTags,true,是否显示标签,both
+zh,zh/guide/site.md,#postmeta-元数据显示控制,站点配置 siteConfig D-05,postListLayout.meta.tagCount,1,"标签数量，设为 0 则不限制。tagsPosition 为 ""bottom"" 时，超出的标签会折叠成一个 +N 标记",both
+zh,zh/guide/site.md,#postmeta-元数据显示控制,站点配置 siteConfig D-05,postListLayout.meta.showWords,true,是否显示字数,both
+zh,zh/guide/site.md,#postmeta-元数据显示控制,站点配置 siteConfig D-05,postListLayout.meta.showReadingTime,true,是否显示阅读时间,both
+zh,zh/guide/site.md,#poststats-底部统计显示控制,站点配置 siteConfig D-05,postListLayout.stats.showPublished,true,是否显示发布日期,both
+zh,zh/guide/site.md,#poststats-底部统计显示控制,站点配置 siteConfig D-05,postListLayout.stats.showWords,true,是否显示字数,both
+zh,zh/guide/site.md,#poststats-底部统计显示控制,站点配置 siteConfig D-05,postListLayout.stats.showReadingTime,true,是否显示阅读时间,both
+zh,zh/guide/site.md,#分类与标签样式,站点配置 siteConfig D-05,siteConfig.categoryStyle,"""rectangle""","分类导航栏按钮样式：""pill"" 胶囊，""rectangle"" 矩形",both
+zh,zh/guide/site.md,#分类与标签样式,站点配置 siteConfig D-05,siteConfig.tagStyle,"""pill""","标签样式：""pill"" 胶囊（主题色底），""pill-gray"" 胶囊（中性灰底），""rectangle"" 矩形（主题色底）",both
+zh,zh/guide/site.md,#tagstyle,站点配置 siteConfig D-05,"tagStyle=""pill""",,全圆角胶囊，主题色底（--btn-content 淡色调），hover 时加深并变为主题强调色,both
+zh,zh/guide/site.md,#tagstyle,站点配置 siteConfig D-05,"tagStyle=""pill-gray""",,全圆角胶囊，中性灰底，hover 时变为主题色底,both
+zh,zh/guide/site.md,#tagstyle,站点配置 siteConfig D-05,"tagStyle=""rectangle""",,小圆角矩形，直接使用主题色底（--btn-regular-bg），hover / 按下有深浅变化,both
+zh,zh/guide/site.md,#分页配置,站点配置 siteConfig D-05,pagination.postsPerPage,10,每页显示的文章数量,both
+zh,zh/guide/site.md,#订阅配置（rss-atom）,站点配置 siteConfig D-05,feed.contentMode,"""full""","订阅条目内容模式。""full"" 包含文章正文全文；""summary"" 仅包含文章摘要/描述，不含正文，体积更小",both
+zh,zh/guide/site.md,#订阅配置（rss-atom）,站点配置 siteConfig D-05,-,,订阅页面 /rss/ 与 /atom/；订阅地址 /rss.xml 与 /atom.xml,both
+zh,zh/guide/site.md,#订阅配置（rss-atom）,站点配置 siteConfig D-05,-,,/llms.txt 按 llmstxt.org 规范生成（站点标题+描述+主要页面+最近文章）,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,pages.friends,true,友链页面开关,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,pages.sponsor,true,打赏页面开关,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,pages.guestbook,true,留言板页面开关（需配置评论系统）,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,pages.bangumi,true,番组计划页面开关,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,pages.vndb,true,VNDB 页面开关,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,pages.gallery,true,相册页面开关,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,pages.bilibili,true,哔哩哔哩追番页面开关,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,pages.dynamic,true,动态页面开关，同时控制动态导航入口和动态侧边栏,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,pages.booknav,true,书签导航页面开关,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,pages.mal,true,MyAnimeList 页面开关,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,siteConfig.categoryBar,true,分类导航栏开关，在首页和归档页顶部显示分类快捷导航,both
+zh,zh/guide/site.md,#页面开关,站点配置 siteConfig D-05,PUBLIC_PAGES_*,,所有页面开关均可被环境变量覆盖（如 PUBLIC_PAGES_BILIBILI=true），取值 true/1/on 开、false/0/off 关,both
+zh,zh/guide/site.md,#bangumi-配置,站点配置 siteConfig D-05,bangumi.userId,-,Bangumi 用户 ID,both
+zh,zh/guide/site.md,#bangumi-配置,站点配置 siteConfig D-05,bangumi.mode,"""dynamic""",数据模式。static 在构建时获取数据并静态渲染；dynamic 在浏览器中实时请求 API，始终显示最新数据,both
+zh,zh/guide/site.md,#bangumi-配置,站点配置 siteConfig D-05,bangumi.apiUrl,"""https://api.bangumi.one""",Bangumi API 地址,both
+zh,zh/guide/site.md,#bangumi-配置,站点配置 siteConfig D-05,bangumi.subjectBaseUrl,"""https://bangumi.one/subject/""",条目详情页地址,both
+zh,zh/guide/site.md,#bangumi-配置,站点配置 siteConfig D-05,bangumi.categoryOrder,"[""anime"", ""book"", ""music"", ""game""]","条目类型排序，数组中的类型将按顺序优先展示。可选值：""anime"" ""book"" ""music"" ""game"" ""real""",both
+zh,zh/guide/site.md,#bangumi-配置,站点配置 siteConfig D-05,bangumi.nsfw,"""off""",NSFW 处理：off 全部显示，blur 模糊封面，hide 隐藏条目,both
+zh,zh/guide/site.md,#vndb-配置,站点配置 siteConfig D-05,vndb.userId,"""""",VNDB 用户 ID，形如 u2,both
+zh,zh/guide/site.md,#vndb-配置,站点配置 siteConfig D-05,vndb.mode,"""static""",数据模式。static 在构建时获取数据并静态渲染；dynamic 在浏览器中实时请求 API，始终显示最新数据,both
+zh,zh/guide/site.md,#vndb-配置,站点配置 siteConfig D-05,vndb.downloadCovers,false,构建时下载并压缩封面到 public/vndb-covers，图片由本站服务器提供，仅 static 模式生效,both
+zh,zh/guide/site.md,#vndb-配置,站点配置 siteConfig D-05,vndb.apiUrl,"""https://api.vndb.org/kana""",VNDB API 地址,both
+zh,zh/guide/site.md,#vndb-配置,站点配置 siteConfig D-05,vndb.vnBaseUrl,"""https://vndb.org/""",条目详情页地址，末尾需要带 /,both
+zh,zh/guide/site.md,#vndb-配置,站点配置 siteConfig D-05,vndb.apiToken,"""""",私密列表访问令牌，仅 static 模式生效。不要把真实令牌提交到公开仓库,both
+zh,zh/guide/site.md,#vndb-配置,站点配置 siteConfig D-05,vndb.nsfw,"""blur""",NSFW 处理：off 全部显示，blur 模糊封面，hide 隐藏条目,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.googleAnalyticsId,"""""",Google Analytics ID,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.microsoftClarityId,"""""",Microsoft Clarity ID,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.umamiAnalytics.websiteId,"""""",Umami 网站 ID,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.umamiAnalytics.scriptUrl,"""https://cloud.umami.is/script.js""",Umami 跟踪脚本地址（支持自建 Umami）,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.umamiAnalytics.replaysScriptUrl,"""https://cloud.umami.is/recorder.js""",Umami 会话回放脚本地址（支持自建 Umami）,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.umamiAnalytics.trackOutboundLinks,true,是否自动为站外链接添加 Umami 出站点击事件,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.umamiAnalytics.collectWebVitals,false,"是否开启 data-performance=""true"" 以收集核心网页指标",both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.umamiAnalytics.replays.enabled,false,是否开启 Umami 会话回放,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.umamiAnalytics.replays.sampleRate,0.15,回放采样率，范围 0 到 1，例如 0.15 表示录制 15% 的会话,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.umamiAnalytics.replays.maskLevel,"""moderate""",隐私遮罩级别；moderate 遮罩输入框，strict 额外遮罩页面全部文本,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.umamiAnalytics.replays.maxDuration,300000,单次录制最大时长（毫秒），默认 5 分钟,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.umamiAnalytics.replays.blockSelector,"""""",要完全排除录制的元素 CSS 选择器；留空时不会输出该属性,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.la51Analytics.Id,"""""",51la 统计 ID,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.la51Analytics.sdkUrl,"""""",自定义 SDK 地址（留空使用默认地址）,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.la51Analytics.ck,"""""",多个统计 ID 的数据分离标识,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.la51Analytics.autoTrack,false,是否开启事件分析功能,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.la51Analytics.hashMode,false,是否开启 Hash 路由模式,both
+zh,zh/guide/site.md,#统计分析,站点配置 siteConfig D-05,analytics.la51Analytics.screenRecord,true,是否开启网站录屏功能,both
+zh,zh/guide/site.md,#图像优化,站点配置 siteConfig D-05,imageOptimization.formats,"""webp""","输出格式：""avif""、""webp""、""both""（推荐）",both
+zh,zh/guide/site.md,#图像优化,站点配置 siteConfig D-05,imageOptimization.quality,85,压缩质量 (1-100)，推荐 70-85,both
+zh,zh/guide/site.md,#图像优化,站点配置 siteConfig D-05,imageOptimization.noReferrerDomains,[],需要添加防盗链处理的域名列表，支持通配符 *,both
+zh,zh/guide/site.md,#图像优化,站点配置 siteConfig D-05,-,,Astro 仅能优化 src 目录下图像；src 图越多构建越慢,both
+zh,zh/guide/site.md,#图像优化,站点配置 siteConfig D-05,-,,"配置 noReferrerDomains 后，匹配域名的 <img> 自动加 referrerpolicy=""no-referrer""，不影响其他链接 referrer",both
+zh,zh/guide/display-settings.md,#总开关,视图设置面板 D-06,displaySettingsConfig.enable,false,视图设置面板总开关,both
+zh,zh/guide/display-settings.md,#总开关,视图设置面板 D-06,-,,面板默认关闭；关闭时不显示齿轮入口、不渲染面板、不加载面板 JS，所有子项视为 false（壁纸等用 backgroundWallpaper 配置值）,both
+zh,zh/guide/display-settings.md,#总开关,视图设置面板 D-06,PUBLIC_DISPLAY_SETTINGS,,构建环境变量可开启面板，无需改代码；取值 true/1/on/yes,both
+zh,zh/guide/display-settings.md,#外观设置,视图设置面板 D-06,displaySettingsConfig.themeColorSwitchable,true,主题色选择器开关,both
+zh,zh/guide/display-settings.md,#外观设置,视图设置面板 D-06,displaySettingsConfig.layoutSwitchable,true,文章列表布局切换开关,both
+zh,zh/guide/display-settings.md,#外观设置,视图设置面板 D-06,displaySettingsConfig.cardBorderSwitchable,true,卡片边框和阴影开关,both
+zh,zh/guide/display-settings.md,#外观设置,视图设置面板 D-06,displaySettingsConfig.cardFollowThemeSwitchable,true,卡片风格跟随主题色开关,both
+zh,zh/guide/display-settings.md,#外观设置,视图设置面板 D-06,-,,面板可切换主题色、布局、卡片边框、卡片跟随主题、壁纸模式、全屏布局、水波纹、渐变、横幅标题、壁纸轮播、遮罩、樱花,both
+zh,zh/guide/display-settings.md,#壁纸设置,视图设置面板 D-06,displaySettingsConfig.wallpaperModeSwitchable,false,壁纸模式切换开关（横幅/全屏/覆盖透明/无），开启会显著增大构建体积,both
+zh,zh/guide/display-settings.md,#壁纸设置,视图设置面板 D-06,displaySettingsConfig.fullscreenLayoutSwitchable,true,"全屏壁纸布局切换开关（""classic"" / ""hero""），仅在全屏壁纸模式下显示该布局切换",both
+zh,zh/guide/display-settings.md,#壁纸设置,视图设置面板 D-06,displaySettingsConfig.wavesSwitchable,true,水波纹动画开关,both
+zh,zh/guide/display-settings.md,#壁纸设置,视图设置面板 D-06,displaySettingsConfig.gradientSwitchable,true,渐变过渡效果开关,both
+zh,zh/guide/display-settings.md,#壁纸设置,视图设置面板 D-06,displaySettingsConfig.bannerTitleSwitchable,true,横幅标题显示开关（需同时启用 homeText.enable）,both
+zh,zh/guide/display-settings.md,#壁纸设置,视图设置面板 D-06,displaySettingsConfig.bannerCarouselSwitchable,true,壁纸轮播开关,both
+zh,zh/guide/display-settings.md,#壁纸设置,视图设置面板 D-06,displaySettingsConfig.overlaySwitchable,"{ opacity: true, blur: true, cardOpacity: true }",覆盖透明 / 全屏壁纸模式的参数调节开关，支持总开关或分项开关,both
+zh,zh/guide/display-settings.md,#特效设置,视图设置面板 D-06,displaySettingsConfig.sakuraSwitchable,true,樱花特效开关,both
+zh,zh/guide/profile.md,#配置项,个人资料 D-07,profileConfig.avatar,,可选｜头像图片路径,both
+zh,zh/guide/profile.md,#配置项,个人资料 D-07,profileConfig.name,,必填｜名字,both
+zh,zh/guide/profile.md,#配置项,个人资料 D-07,profileConfig.bio,,可选｜个人签名,both
+zh,zh/guide/profile.md,#配置项,个人资料 D-07,profileConfig.links,,必填｜社交链接列表,both
+zh,zh/guide/profile.md,#社交链接,个人资料 D-07,links[].name,,必填｜链接名称,both
+zh,zh/guide/profile.md,#社交链接,个人资料 D-07,links[].icon,,必填｜图标（Iconify 格式）,both
+zh,zh/guide/profile.md,#社交链接,个人资料 D-07,links[].url,,必填｜链接地址,both
+zh,zh/guide/profile.md,#社交链接,个人资料 D-07,links[].showName,,可选｜是否显示名称（默认 false 只显示图标）,both
+zh,zh/guide/wallpaper.md,#壁纸模式,背景壁纸 D-08,backgroundWallpaper.mode,"""banner""","壁纸模式：""banner"" 横幅、""fullscreen"" 全屏、""overlay"" 覆盖透明、""none"" 纯色背景",both
+zh,zh/guide/wallpaper.md,#背景视频播放器,背景壁纸 D-08,backgroundWallpaper.playerEnable,false,是否启用背景视频播放，启用后导航栏会显示播放按钮,both
+zh,zh/guide/wallpaper.md,#背景视频播放器,背景壁纸 D-08,backgroundWallpaper.src.playerUrl,-,视频地址，支持单个视频路径或数组（多视频列表循环）,both
+zh,zh/guide/wallpaper.md,#背景视频播放器,背景壁纸 D-08,backgroundWallpaper.common.playerMode,"""order""","多视频播放模式：""order"" 顺序循环，""random"" 随机切换",both
+zh,zh/guide/wallpaper.md,#文字遮罩暗度,背景壁纸 D-08,backgroundWallpaper.common.dimOpacity,0.2,横幅文字遮罩暗度，0-1 之间，值越大越暗,both
+zh,zh/guide/wallpaper.md,#首页横幅文字,背景壁纸 D-08,backgroundWallpaper.common.homeText.enable,true,是否启用横幅文字,both
+zh,zh/guide/wallpaper.md,#首页横幅文字,背景壁纸 D-08,backgroundWallpaper.common.homeText.title,"""Lovely firefly!""",主标题,both
+zh,zh/guide/wallpaper.md,#首页横幅文字,背景壁纸 D-08,backgroundWallpaper.common.homeText.titleSize,"""3.8rem""",主标题字体大小,both
+zh,zh/guide/wallpaper.md,#首页横幅文字,背景壁纸 D-08,backgroundWallpaper.common.homeText.subtitle,-,副标题，支持单个或多个,both
+zh,zh/guide/wallpaper.md,#首页横幅文字,背景壁纸 D-08,backgroundWallpaper.common.homeText.subtitleSize,"""1.5rem""",副标题字体大小,both
+zh,zh/guide/wallpaper.md,#打字机效果,背景壁纸 D-08,backgroundWallpaper.common.homeText.typewriter.enable,true,是否启用打字机效果,both
+zh,zh/guide/wallpaper.md,#打字机效果,背景壁纸 D-08,backgroundWallpaper.common.homeText.typewriter.speed,100,打字速度（毫秒）,both
+zh,zh/guide/wallpaper.md,#打字机效果,背景壁纸 D-08,backgroundWallpaper.common.homeText.typewriter.deleteSpeed,50,删除速度（毫秒）,both
+zh,zh/guide/wallpaper.md,#打字机效果,背景壁纸 D-08,backgroundWallpaper.common.homeText.typewriter.pauseTime,2000,完全显示后的暂停时间（毫秒）,both
+zh,zh/guide/wallpaper.md,#标题下方的链接图标,背景壁纸 D-08,backgroundWallpaper.common.homeText.linksEnable,true,是否显示标题下方的链接图标,both
+zh,zh/guide/wallpaper.md,#标题下方的链接图标,背景壁纸 D-08,backgroundWallpaper.common.homeText.links,-,链接图标列表，为空则不显示,both
+zh,zh/guide/wallpaper.md,#壁纸轮播,背景壁纸 D-08,backgroundWallpaper.common.carousel.enable,false,是否启用壁纸轮播；关闭时保持每次刷新随机显示一张,both
+zh,zh/guide/wallpaper.md,#壁纸轮播,背景壁纸 D-08,backgroundWallpaper.common.carousel.interval,5000,轮播切换间隔（毫秒）,both
+zh,zh/guide/wallpaper.md,#壁纸轮播,背景壁纸 D-08,backgroundWallpaper.common.carousel.transitionEffect,"""fade""","过渡效果：""fade"" 渐变、""zoom"" 缩放、""slide"" 滑动、""kenburns"" 旋转木马",both
+zh,zh/guide/wallpaper.md,#壁纸轮播,背景壁纸 D-08,-,,common.carousel.transitionEffect 取值 -：交叉渐变，两张图片淡入淡出过渡,both
+zh,zh/guide/wallpaper.md,#壁纸轮播,背景壁纸 D-08,-,,common.carousel.transitionEffect 取值 -：缩放切换，新图从小到大出现,both
+zh,zh/guide/wallpaper.md,#壁纸轮播,背景壁纸 D-08,-,,common.carousel.transitionEffect 取值 -：滑动切换，新图从右侧滑入,both
+zh,zh/guide/wallpaper.md,#壁纸轮播,背景壁纸 D-08,-,,common.carousel.transitionEffect 取值 -：旋转木马（推荐），图片缓慢放大的同时通过 LQIP 模糊预览桥接切换，效果最自然,both
+zh,zh/guide/wallpaper.md,#水波纹动画,背景壁纸 D-08,backgroundWallpaper.common.waves.enable,"{ desktop: true, mobile: true }",是否启用水波纹动画,both
+zh,zh/guide/wallpaper.md,#渐变过渡,背景壁纸 D-08,backgroundWallpaper.common.gradient.enable,"{ desktop: true, mobile: true }",是否启用渐变过渡,both
+zh,zh/guide/wallpaper.md,#渐变过渡,背景壁纸 D-08,backgroundWallpaper.common.gradient.height,"""15vh""",渐变高度,both
+zh,zh/guide/wallpaper.md,#图片位置,背景壁纸 D-08,backgroundWallpaper.banner.position,"""0% 20%""",CSS object-position 值。支持 'center'、'top'、'bottom'、'left'、'right'、百分比等,both
+zh,zh/guide/wallpaper.md,#文章横幅信息,背景壁纸 D-08,backgroundWallpaper.banner.postInfo.mode,"""description""","文章详情页横幅信息模式：""description"" 显示文章描述，""meta"" 显示发布日期、更新日期、字数和阅读时长",both
+zh,zh/guide/wallpaper.md,#导航栏透明模式,背景壁纸 D-08,backgroundWallpaper.banner.navbar.transparentMode,"""semi""","透明模式：""semi"" 半透明、""semifull"" 动态透明（仅首页顶部透明、下滑磨砂；非首页与 fullscreen 一致为半透明）、""none"" 纯色不透明",both
+zh,zh/guide/wallpaper.md,#导航栏透明模式,背景壁纸 D-08,backgroundWallpaper.banner.navbar.blur,6,毛玻璃模糊度，0 即关闭导航栏毛玻璃,both
+zh,zh/guide/wallpaper.md,#导航栏透明模式,背景壁纸 D-08,-,,导航栏子菜单与浮动面板始终毛玻璃，模糊度跟随 blur 但有 2px 最小值,both
+zh,zh/guide/wallpaper.md,#hero（固定首屏全屏壁纸，新版）,背景壁纸 D-08,backgroundWallpaper.fullscreen.layout,"""classic""","全屏布局：""classic"" 文档流（旧版）、""hero"" 固定首屏（新版）。未显式设置时默认 ""classic""",both
+zh,zh/guide/wallpaper.md,#hero（固定首屏全屏壁纸，新版）,背景壁纸 D-08,backgroundWallpaper.fullscreen.position,"""center""",CSS object-position 值,both
+zh,zh/guide/wallpaper.md,#hero（固定首屏全屏壁纸，新版）,背景壁纸 D-08,backgroundWallpaper.fullscreen.navbar.transparentMode,"""semifull""","导航栏透明模式：""semi"" 半透明、""semifull"" 动态透明（仅**首页**顶部透明、下滑磨砂；非首页为半透明）",both
+zh,zh/guide/wallpaper.md,#hero（固定首屏全屏壁纸，新版）,背景壁纸 D-08,backgroundWallpaper.fullscreen.navbar.blur,6,导航栏毛玻璃模糊度，0 即关闭（玻璃态生效）,both
+zh,zh/guide/wallpaper.md,#hero（固定首屏全屏壁纸，新版）,背景壁纸 D-08,backgroundWallpaper.fullscreen.blurRamp.enable,"{ desktop: true, mobile: true }",首页下滑时壁纸模糊渐变开关（从 0 渐变为 overlay.blur 的最大模糊），**仅 hero 布局生效**。支持布尔值或分别设置桌面端 / 移动端；关闭后该设备上全屏壁纸保持清晰（首页与非首页都不模糊），设置面板的模糊度滑块也会隐藏,both
+zh,zh/guide/wallpaper.md,#hero（固定首屏全屏壁纸，新版）,背景壁纸 D-08,-,,首页横幅占满首屏 100vh（文档流），桌面其他页面缩为 45vh 横幅,both
+zh,zh/guide/wallpaper.md,#hero（固定首屏全屏壁纸，新版）,背景壁纸 D-08,-,,hero 布局 100lvh 固定首屏，下滑内容覆盖壁纸并由清晰渐变模糊（blurRamp）,both
+zh,zh/guide/wallpaper.md,#overlay-模式配置,背景壁纸 D-08,backgroundWallpaper.overlay.zIndex,-1,层级，确保壁纸在背景层,both
+zh,zh/guide/wallpaper.md,#overlay-模式配置,背景壁纸 D-08,backgroundWallpaper.overlay.opacity,0.8,壁纸透明度（0-1）,both
+zh,zh/guide/wallpaper.md,#overlay-模式配置,背景壁纸 D-08,backgroundWallpaper.overlay.blur,10,背景模糊度（px）,both
+zh,zh/guide/wallpaper.md,#overlay-模式配置,背景壁纸 D-08,backgroundWallpaper.overlay.cardOpacity,0.5,卡片背景透明度（0-1），值越小卡片越透明,both
+zh,zh/guide/wallpaper.md,#图片配置,背景壁纸 D-08,-,,src 三种写法：public 目录（/ 开头，不优化）、src 目录（自动优化，推荐）、远程 URL（不优化）,both
+zh,zh/guide/wallpaper.md,#fullscreen-模式配置,背景壁纸 D-08,-,,hero 全屏布局不显示水波纹与渐变；fullscreen.layout 未显式设置时为 classic,both
+zh,zh/guide/navbar.md,#预设链接,导航栏 D-09,LinkPresets.Home,,主页,both
+zh,zh/guide/navbar.md,#预设链接,导航栏 D-09,LinkPresets.Archive,,归档,both
+zh,zh/guide/navbar.md,#预设链接,导航栏 D-09,LinkPresets.Categories,,分类,both
+zh,zh/guide/navbar.md,#预设链接,导航栏 D-09,LinkPresets.Tags,,标签,both
+zh,zh/guide/navbar.md,#预设链接,导航栏 D-09,LinkPresets.Friends,,友链,both
+zh,zh/guide/navbar.md,#预设链接,导航栏 D-09,LinkPresets.Sponsor,,打赏,both
+zh,zh/guide/navbar.md,#预设链接,导航栏 D-09,LinkPresets.Guestbook,,留言板,both
+zh,zh/guide/navbar.md,#预设链接,导航栏 D-09,LinkPresets.About,,关于,both
+zh,zh/guide/navbar.md,#预设链接,导航栏 D-09,LinkPresets.Bangumi,,番组计划,both
+zh,zh/guide/navbar.md,#预设链接,导航栏 D-09,LinkPresets.Gallery,,相册,both
+zh,zh/guide/navbar.md,#自定义链接,导航栏 D-09,links[].name,,必填｜链接名称,both
+zh,zh/guide/navbar.md,#自定义链接,导航栏 D-09,links[].url,,必填｜链接地址,both
+zh,zh/guide/navbar.md,#自定义链接,导航栏 D-09,links[].icon,,可选｜图标（Iconify 格式）,both
+zh,zh/guide/navbar.md,#自定义链接,导航栏 D-09,links[].external,,可选｜是否为外部链接,both
+zh,zh/guide/navbar.md,#自定义链接,导航栏 D-09,links[].children,,可选｜子菜单项，支持嵌套,both
+zh,zh/guide/navbar.md,#自定义链接,导航栏 D-09,links[].pageKey,,可选｜对应 siteConfig.pages 中的页面键名，用于动态显示/隐藏,both
+zh,zh/guide/navbar.md,#搜索配置,导航栏 D-09,method,NavBarSearchMethod.PageFind,搜索方式，目前支持 PageFind,both
+zh,zh/guide/navbar.md,#示例,导航栏 D-09,siteConfig.pages.guestbook,false,留言板链接不显示,both
+zh,zh/guide/navbar.md,#示例,导航栏 D-09,siteConfig.pages.sponsor,false,打赏链接不显示,both
+zh,zh/guide/navbar.md,#示例,导航栏 D-09,siteConfig.pages.bangumi,false,番组计划链接不显示,both
+zh,zh/guide/navbar.md,#示例,导航栏 D-09,siteConfig.pages.gallery,false,相册链接不显示,both
+zh,zh/guide/navbar.md,#示例,导航栏 D-09,siteConfig.pages.dynamic,false,动态链接不显示,both
+zh,zh/guide/navbar.md,#示例,导航栏 D-09,-,,"pages.gallery=false 且 pages.bangumi=false 时，""我的""整个菜单不显示",both
+zh,zh/guide/sidebar.md,#布局配置,侧边栏 D-10,sidebarLayoutConfig.enable,true,是否启用侧边栏,both
+zh,zh/guide/sidebar.md,#布局配置,侧边栏 D-10,sidebarLayoutConfig.position,"""both""","侧边栏位置：""left"" 左侧、""right"" 右侧、""both"" 双侧",both
+zh,zh/guide/sidebar.md,#布局配置,侧边栏 D-10,sidebarLayoutConfig.tabletSidebar,"""left""","平板端(769-1279px)显示哪侧，仅 position 为 ""both"" 时生效",both
+zh,zh/guide/sidebar.md,#布局配置,侧边栏 D-10,sidebarLayoutConfig.hideSidebarOnPostPage,false,文章详情页隐藏侧边栏，设为 true 则只在首页等非文章页显示,both
+zh,zh/guide/sidebar.md,#布局配置,侧边栏 D-10,sidebarLayoutConfig.noSidebarContentWidth,—,本页没有任何侧栏列时，内容栏占包裹层总宽（侧栏 + 内容栏）的比例，0–1。不设置则铺满页面宽度,both
+zh,zh/guide/sidebar.md,#组件配置,侧边栏 D-10,components[].type,,必填｜组件类型,both
+zh,zh/guide/sidebar.md,#组件配置,侧边栏 D-10,components[].enable,,必填｜是否启用,both
+zh,zh/guide/sidebar.md,#组件配置,侧边栏 D-10,components[].position,,"必填｜位置：""top"" 固定顶部，""sticky"" 粘性定位",both
+zh,zh/guide/sidebar.md,#组件配置,侧边栏 D-10,components[].showOnPostPage,,可选｜是否在文章详情页显示,both
+zh,zh/guide/sidebar.md,#组件配置,侧边栏 D-10,components[].hideOnNonPostPage,,可选｜是否在非文章详情页隐藏（true = 仅文章详情页显示）,both
+zh,zh/guide/sidebar.md,#组件配置,侧边栏 D-10,components[].showTitle,,可选｜是否显示组件标题，默认 true,both
+zh,zh/guide/sidebar.md,#组件配置,侧边栏 D-10,components[].specificConfig,,可选｜组件专属配置，不同组件类型的配置项不同，详见 侧边栏小组件,both
+zh,zh/guide/sidebar.md,#可用组件类型,侧边栏 D-10,"type=""profile""",,用户资料卡片（头像、名称、简介、社交链接）,both
+zh,zh/guide/sidebar.md,#可用组件类型,侧边栏 D-10,"type=""announcement""",,公告栏,both
+zh,zh/guide/sidebar.md,#可用组件类型,侧边栏 D-10,"type=""music""",,音乐播放器,both
+zh,zh/guide/sidebar.md,#可用组件类型,侧边栏 D-10,"type=""categories""",,文章分类列表,both
+zh,zh/guide/sidebar.md,#可用组件类型,侧边栏 D-10,"type=""tags""",,标签云,both
+zh,zh/guide/sidebar.md,#可用组件类型,侧边栏 D-10,"type=""stats""",,站点统计（文章数、字数、运行天数等）,both
+zh,zh/guide/sidebar.md,#可用组件类型,侧边栏 D-10,"type=""siteInfo""",,站点信息（构建平台、版本、系统等）,both
+zh,zh/guide/sidebar.md,#可用组件类型,侧边栏 D-10,"type=""calendar""",,文章日历（可选热力图）,both
+zh,zh/guide/sidebar.md,#可用组件类型,侧边栏 D-10,"type=""sidebarToc""",,文章目录（仅文章详情页可用）,both
+zh,zh/guide/sidebar.md,#可用组件类型,侧边栏 D-10,"type=""advertisement""",,广告栏（支持多个实例）,both
+zh,zh/guide/widgets.md,#可用组件,侧边栏小组件 D-11,"type=""profile""",,用户资料卡片（头像、名称、简介、社交链接）,both
+zh,zh/guide/widgets.md,#可用组件,侧边栏小组件 D-11,"type=""announcement""",,公告栏,both
+zh,zh/guide/widgets.md,#可用组件,侧边栏小组件 D-11,"type=""music""",,音乐播放器,both
+zh,zh/guide/widgets.md,#可用组件,侧边栏小组件 D-11,"type=""categories""",,文章分类列表,both
+zh,zh/guide/widgets.md,#可用组件,侧边栏小组件 D-11,"type=""tags""",,标签云,both
+zh,zh/guide/widgets.md,#可用组件,侧边栏小组件 D-11,"type=""stats""",,站点统计（文章数、字数、运行天数等）,both
+zh,zh/guide/widgets.md,#可用组件,侧边栏小组件 D-11,"type=""siteInfo""",,站点信息（构建平台、版本、系统等）,both
+zh,zh/guide/widgets.md,#可用组件,侧边栏小组件 D-11,"type=""calendar""",,文章日历（可选热力图）,both
+zh,zh/guide/widgets.md,#可用组件,侧边栏小组件 D-11,"type=""sidebarToc""",,文章目录（仅文章详情页可用）,both
+zh,zh/guide/widgets.md,#可用组件,侧边栏小组件 D-11,"type=""advertisement""",,广告栏（支持多个实例）,both
+zh,zh/guide/widgets.md,#分类-标签组件,侧边栏小组件 D-11,specificConfig.collapseThreshold,不折叠,折叠阈值，超过此数量时自动折叠。省略则不折叠,both
+zh,zh/guide/widgets.md,#日历组件,侧边栏小组件 D-11,specificConfig.calendar.showHeatmap,true,是否显示年度文章热力图,both
+zh,zh/guide/widgets.md,#站点信息,侧边栏小组件 D-11,specificConfig.siteInfo.unknownBuildPlatform,"""Unknown CI""",未能识别的构建平台回退显示文本,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.title,i18n 默认文本,广告标题,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.content,—,广告内容文本,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.image.src,—,图片地址（支持本地路径和外部链接）,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.image.alt,"""Advertisement""",图片替代文本,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.image.link,—,图片点击跳转链接,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.image.external,false,图片链接是否在新标签页打开,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.link.text,—,链接按钮文本,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.link.url,—,链接地址,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.link.external,false,是否外部链接（显示外部链接图标）,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.closable,false,是否允许关闭（悬停时显示关闭按钮，点击后滑出隐藏）,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.displayCount,-1,每用户最大显示次数，-1 为无限制（基于 localStorage 记录）,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.expireDate,—,"过期日期（ISO 8601 格式，如 ""2026-12-31""），过期后不再显示",both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.padding.all,"""1rem""",统一内边距,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.padding.top,—,上内边距（未设置 all 时生效）,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.padding.right,—,右内边距,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.padding.bottom,—,下内边距,both
+zh,zh/guide/widgets.md,#广告组件,侧边栏小组件 D-11,specificConfig.ad.padding.left,—,左内边距,both
+zh,zh/guide/font.md,#基础配置,字体 D-12,fontConfig.enable,true,是否启用自定义字体功能,both
+zh,zh/guide/font.md,#基础配置,字体 D-12,fontConfig.selected,"[""system""]","当前选择的字体 CSS 变量名，""system"" 表示系统字体",both
+zh,zh/guide/font.md,#基础配置,字体 D-12,fontConfig.bannerTitleFont,"""""",横幅标题字体 CSS 变量名，留空则使用全局 selected,both
+zh,zh/guide/font.md,#基础配置,字体 D-12,fontConfig.bannerSubtitleFont,"""""",横幅副标题字体 CSS 变量名，留空则使用全局 selected,both
+zh,zh/guide/font.md,#基础配置,字体 D-12,fontConfig.navbarTitleFont,"""""",导航栏标题字体 CSS 变量名，留空则使用全局 selected,both
+zh,zh/guide/font.md,#基础配置,字体 D-12,fontConfig.codeFont,"""""",代码块字体 CSS 变量名，用于代码高亮和等宽字体场景,both
+zh,zh/guide/font.md,#字体定义（fontslist）,字体 D-12,fontsList[].name,,必填｜字体名称,both
+zh,zh/guide/font.md,#字体定义（fontslist）,字体 D-12,fontsList[].cssVariable,,"必填｜CSS 变量名（如 ""--font-inter""）",both
+zh,zh/guide/font.md,#字体定义（fontslist）,字体 D-12,fontsList[].provider,,"必填｜字体提供商：""google""、""fontsource""、""local""、""bunny""、""fontshare""、""npm"" 或自定义 provider",both
+zh,zh/guide/font.md,#字体定义（fontslist）,字体 D-12,fontsList[].weights,,"可选｜字重列表，如 [""400"", ""700""]",both
+zh,zh/guide/font.md,#字体定义（fontslist）,字体 D-12,fontsList[].styles,,"可选｜字体样式，如 [""normal""]",both
+zh,zh/guide/font.md,#字体定义（fontslist）,字体 D-12,fontsList[].subsets,,"可选｜字符子集，如 [""latin"", ""cyrillic""]",both
+zh,zh/guide/font.md,#字体定义（fontslist）,字体 D-12,fontsList[].fallbacks,,可选｜回退字体列表,both
+zh,zh/guide/font.md,#字体定义（fontslist）,字体 D-12,fontsList[].display,,"可选｜字体显示策略：""auto""、""swap""、""block"" 等",both
+zh,zh/guide/font.md,#字体定义（fontslist）,字体 D-12,fontsList[].options,,可选｜本地字体的额外选项（如 variants 定义）,both
+zh,zh/guide/font.md,#内置字体,字体 D-12,--font-zen-maru-gothic,,日文圆体，可用于标题,both
+zh,zh/guide/font.md,#内置字体,字体 D-12,--font-inter,,英文无衬线字体,both
+zh,zh/guide/font.md,#内置字体,字体 D-12,--font-jetbrains-mono,,等宽字体，用于代码块,both
+zh,zh/guide/font.md,#内置字体,字体 D-12,--font-greatvibes,,装饰性字体示例,both
+zh,zh/guide/code-block.md,#配置项,代码块 D-13,expressiveCodeConfig.darkTheme,"""one-dark-pro""",暗色模式下的代码主题,both
+zh,zh/guide/code-block.md,#配置项,代码块 D-13,expressiveCodeConfig.lightTheme,"""one-light""",亮色模式下的代码主题,both
+zh,zh/guide/code-block.md,#代码折叠,代码块 D-13,pluginCollapsible.enable,true,是否启用折叠功能,both
+zh,zh/guide/code-block.md,#代码折叠,代码块 D-13,pluginCollapsible.lineThreshold,15,代码行数超过此值时显示折叠按钮,both
+zh,zh/guide/code-block.md,#代码折叠,代码块 D-13,pluginCollapsible.previewLines,8,折叠时显示的预览行数,both
+zh,zh/guide/code-block.md,#代码折叠,代码块 D-13,pluginCollapsible.defaultCollapsed,true,默认是否折叠长代码块,both
+zh,zh/guide/code-block.md,#语言徽章,代码块 D-13,pluginLanguageBadge.enable,false,是否启用语言徽章,both
+zh,zh/guide/code-block.md,#语言-logo,代码块 D-13,pluginLanguageLogo.enable,false,是否启用语言 Logo,both
+zh,zh/guide/code-block.md,#语言-logo,代码块 D-13,pluginLanguageLogo.color,"""mono""",Logo 颜色模式,both
+zh,zh/guide/code-block.md,#语言-logo,代码块 D-13,pluginLanguageLogo.excludedLangs,[],不显示 Logo 的语言列表,both
+zh,zh/guide/code-block.md,#语言-logo,代码块 D-13,-,,颜色模式：mono（亮 #111/暗 #fff）、original、theme、#hex 自定义,both
+zh,zh/guide/comment.md,#基础配置,评论系统 D-14,commentConfig.type,"""none""","评论系统类型：""none""、""twikoo""、""waline""、""giscus""、""disqus""、""artalk""",both
+zh,zh/guide/comment.md,#基础配置,评论系统 D-14,-,,"设 type=""none"" 不启用评论；六种取值 none/twikoo/waline/giscus/disqus/artalk",both
+zh,zh/guide/comment.md,#twikoo,评论系统 D-14,twikoo.envId,-,Twikoo 环境 ID 或后端地址,both
+zh,zh/guide/comment.md,#twikoo,评论系统 D-14,twikoo.lang,"""zh-CN""",语言设置,both
+zh,zh/guide/comment.md,#twikoo,评论系统 D-14,twikoo.visitorCount,true,是否启用文章访问量统计,both
+zh,zh/guide/comment.md,#twikoo,评论系统 D-14,twikoo.jsUrl,见下方,Twikoo JS 文件地址，支持 CDN 链接,both
+zh,zh/guide/comment.md,#twikoo,评论系统 D-14,twikoo.cssUrl,"""/assets/css/twikoo-custom.css""",自定义 CSS 文件地址，为空则不加载,both
+zh,zh/guide/comment.md,#twikoo,评论系统 D-14,-,,twikoo.jsUrl 默认为见下方 CDN 地址，cssUrl 默认为 /assets/css/twikoo-custom.css,both
+zh,zh/guide/comment.md,#waline,评论系统 D-14,waline.serverURL,-,Waline 后端服务地址,both
+zh,zh/guide/comment.md,#waline,评论系统 D-14,waline.lang,"""zh-CN""",语言设置,both
+zh,zh/guide/comment.md,#waline,评论系统 D-14,waline.emoji,-,自定义表情包地址列表,both
+zh,zh/guide/comment.md,#waline,评论系统 D-14,waline.login,"""enable""","登录模式：""enable"" 允许匿名和登录、""force"" 强制登录、""disable"" 仅匿名",both
+zh,zh/guide/comment.md,#waline,评论系统 D-14,waline.visitorCount,true,是否启用文章访问量统计,both
+zh,zh/guide/comment.md,#artalk,评论系统 D-14,artalk.server,-,Artalk 后端 API 地址,both
+zh,zh/guide/comment.md,#artalk,评论系统 D-14,artalk.locale,"""zh-CN""",语言设置,both
+zh,zh/guide/comment.md,#artalk,评论系统 D-14,artalk.visitorCount,true,是否启用文章访问量统计,both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.repo,,GitHub 仓库（格式：owner/repo）,both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.repoId,,仓库 ID,both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.category,,Discussion 分类名,both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.categoryId,,分类 ID,both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.mapping,,"映射方式（如 ""title""）",both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.strict,,严格模式,both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.reactionsEnabled,,是否启用反应,both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.emitMetadata,,是否发送元数据,both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.inputPosition,,输入框位置,both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.lang,,语言设置,both
+zh,zh/guide/comment.md,#giscus,评论系统 D-14,giscus.loading,,加载方式,both
+zh,zh/guide/comment.md,#disqus,评论系统 D-14,disqus.shortname,,Disqus shortname,both
+zh,zh/guide/cover-image.md,#配置项,封面图片 D-15,coverImageConfig.enableInPost,true,是否在文章详情页显示封面图,both
+zh,zh/guide/cover-image.md,#配置项,封面图片 D-15,coverImageConfig.enableInPostOverlay,true,是否将标题和元数据叠加显示在详情页封面上；关闭后使用传统布局,both
+zh,zh/guide/cover-image.md,#配置项,封面图片 D-15,coverImageConfig.showLoading,false,是否显示加载动画,both
+zh,zh/guide/cover-image.md,#配置项,封面图片 D-15,randomCoverImage.enable,false,是否启用随机封面图功能,both
+zh,zh/guide/cover-image.md,#配置项,封面图片 D-15,randomCoverImage.apis,-,随机图 API 列表,both
+zh,zh/guide/cover-image.md,#配置项,封面图片 D-15,randomCoverImage.fallback,"""assets/images/cover.avif""",API 失败时的回退图片,both
+zh,zh/guide/password.md,#front-matter-属性,文章加密 D-16,frontmatter.password,,可选｜文章密码，设置后文章将被加密,both
+zh,zh/guide/password.md,#front-matter-属性,文章加密 D-16,frontmatter.passwordHint,,可选｜密码提示，显示在密码输入框上方,both
+zh,zh/guide/password.md,#加密范围,文章加密 D-16,-,,构建时 AES-256-GCM 加密，正文不以明文出现在产物中；标题/描述/标签/封面仍公开,both
+zh,zh/guide/password.md,#加密范围,文章加密 D-16,-,,"密钥派生 PBKDF2（SHA-256，100,000 次迭代）；浏览器 Web Crypto API 本地解密，无第三方依赖",both
+zh,zh/guide/password.md,#加密范围,文章加密 D-16,-,,密码缓存在 sessionStorage，同会话刷新免输入，关闭浏览器后清除,both
+zh,zh/guide/password.md,#加密范围,文章加密 D-16,-,,加密文章页与受保护相册页不收录进 sitemap,both
+zh,zh/guide/immersive-reading.md,#配置项,沉浸阅读 D-17,post.immersiveReading.enable,true,总开关。设为 false 时不渲染按钮,both
+zh,zh/guide/immersive-reading.md,#配置项,沉浸阅读 D-17,post.immersiveReading.defaultOn,false,进入文章页是否默认开启沉浸阅读,both
+zh,zh/guide/immersive-reading.md,#配置项,沉浸阅读 D-17,post.immersiveReading.tocEnabled,true,沉浸阅读中是否显示目录栏,both
+zh,zh/guide/immersive-reading.md,#配置项,沉浸阅读 D-17,post.immersiveReading.tocPosition,"""left""",目录栏位置,both
+zh,zh/guide/immersive-reading.md,#配置项,沉浸阅读 D-17,-,,沉浸阅读仅桌面端（窗口宽度 ≥ 1024px）可用，移动端不显示按钮,both
+zh,zh/guide/immersive-reading.md,#配置项,沉浸阅读 D-17,-,,沉浸态隐藏导航栏/壁纸/水波纹/渐变/侧边栏/页脚；Esc 退出并恢复滚动位置,both
+zh,zh/guide/music.md,#基础配置,音乐播放器 D-18,musicPlayerConfig.showInNavbar,true,是否在导航栏显示音乐播放器入口,both
+zh,zh/guide/music.md,#基础配置,音乐播放器 D-18,musicPlayerConfig.showInSidebar,true,是否在侧边栏显示音乐播放器组件,both
+zh,zh/guide/music.md,#基础配置,音乐播放器 D-18,musicPlayerConfig.mode,"""meting""","使用方式：""meting"" 在线平台、""local"" 本地音乐",both
+zh,zh/guide/music.md,#基础配置,音乐播放器 D-18,musicPlayerConfig.volume,0.7,默认音量（0-1）,both
+zh,zh/guide/music.md,#基础配置,音乐播放器 D-18,musicPlayerConfig.playMode,"""list""","播放模式：""list"" 列表循环、""one"" 单曲循环、""random"" 随机播放",both
+zh,zh/guide/music.md,#基础配置,音乐播放器 D-18,musicPlayerConfig.showLyrics,true,是否启用歌词显示,both
+zh,zh/guide/music.md,#meting-api-模式,音乐播放器 D-18,meting.api,默认官方 API,Meting API 地址,both
+zh,zh/guide/music.md,#meting-api-模式,音乐播放器 D-18,meting.server,"""netease""","音乐平台：""netease"" ""tencent"" ""kugou"" ""xiami"" ""baidu""",both
+zh,zh/guide/music.md,#meting-api-模式,音乐播放器 D-18,meting.type,"""playlist""","类型：""song"" ""playlist"" ""album"" ""search"" ""artist""",both
+zh,zh/guide/music.md,#meting-api-模式,音乐播放器 D-18,meting.id,-,歌单/专辑/单曲 ID 或搜索关键词,both
+zh,zh/guide/music.md,#meting-api-模式,音乐播放器 D-18,meting.auth,"""""",认证 token（可选）,both
+zh,zh/guide/music.md,#meting-api-模式,音乐播放器 D-18,meting.fallbackApis,-,备用 API 列表（主 API 失败时使用）,both
+zh,zh/guide/music.md,#播放列表项属性,音乐播放器 D-18,local.playlist[].name,,必填｜歌曲名称,both
+zh,zh/guide/music.md,#播放列表项属性,音乐播放器 D-18,local.playlist[].artist,,必填｜艺术家,both
+zh,zh/guide/music.md,#播放列表项属性,音乐播放器 D-18,local.playlist[].url,,必填｜音乐文件路径（相对于 public 目录）,both
+zh,zh/guide/music.md,#播放列表项属性,音乐播放器 D-18,local.playlist[].cover,,可选｜封面图片路径,both
+zh,zh/guide/music.md,#播放列表项属性,音乐播放器 D-18,local.playlist[].lrc,,可选｜歌词（支持 LRC 文件路径或直接写入歌词字符串）,both
+zh,zh/guide/mermaid.md,#配置文件,Mermaid 图表 D-19,mermaidConfig.lightTheme,"""editor-light""",亮色模式主题,both
+zh,zh/guide/mermaid.md,#配置文件,Mermaid 图表 D-19,mermaidConfig.darkTheme,"""editor-dark""",暗色模式主题,both
+zh,zh/guide/mermaid.md,#配置文件,Mermaid 图表 D-19,-,,Mermaid 使用 merman 在构建时渲染为静态 SVG，无需客户端 Mermaid 运行时,both
+zh,zh/guide/mermaid.md,#可用主题,Mermaid 图表 D-19,-,,亮色主题 editor-light/gruvbox-light/ayu-light；暗色主题 editor-dark/one-dark/gruvbox-dark/ayu-dark,both
+zh,zh/guide/plantuml.md,#配置项,PlantUML 图表 D-20,plantumlConfig.enable,true,是否启用 PlantUML 渲染。关闭后 plantuml 代码块会退化为普通代码高亮。,both
+zh,zh/guide/plantuml.md,#配置项,PlantUML 图表 D-20,plantumlConfig.server,"""https://www.plantuml.com/plantuml""",PlantUML 服务地址。支持官方服务或自建服务。,both
+zh,zh/guide/plantuml.md,#配置项,PlantUML 图表 D-20,plantumlConfig.lightTheme,"""""",亮色模式注入主题名（!theme <name>）。空字符串表示不注入。,both
+zh,zh/guide/plantuml.md,#配置项,PlantUML 图表 D-20,plantumlConfig.darkTheme,"""cyborg""",暗色模式注入主题名（!theme <name>）。空字符串表示不注入。,both
+zh,zh/guide/plantuml.md,#配置项,PlantUML 图表 D-20,-,,plantuml 代码块由 server 端渲染；lightTheme 默认为空、darkTheme 默认 cyborg,both
+zh,zh/guide/dynamic.md,#动态配置,动态页面 D-21,dynamicConfig.title,,页面标题。留空时使用 i18n 翻译,both
+zh,zh/guide/dynamic.md,#动态配置,动态页面 D-21,dynamicConfig.description,,页面描述。留空时使用 i18n 翻译,both
+zh,zh/guide/dynamic.md,#动态配置,动态页面 D-21,dynamicConfig.profileUrl,,动态头像和名称的跳转地址，支持站内路径或完整 URL,both
+zh,zh/guide/dynamic.md,#动态配置,动态页面 D-21,dynamicConfig.showComment,,是否为每条动态显示评论入口,both
+zh,zh/guide/dynamic.md,#动态配置,动态页面 D-21,dynamicConfig.itemsPerPage,,每页显示的动态数量,both
+zh,zh/guide/dynamic.md,#动态配置,动态页面 D-21,dynamicConfig.apiUrl,,动态数据 API 地址，默认 /api/dynamic.json。当 memos.enable 为 true 时忽略,both
+zh,zh/guide/dynamic.md,#memos-数据源,动态页面 D-21,memos.enable,,是否启用 Memos 数据源,both
+zh,zh/guide/dynamic.md,#memos-数据源,动态页面 D-21,memos.apiUrl,,Memos 实例地址,both
+zh,zh/guide/dynamic.md,#memos-数据源,动态页面 D-21,memos.parent,,用户标识，用于过滤指定用户的动态,both
+zh,zh/guide/friends.md,#页面配置,友链 D-22,friendsPageConfig.title,"""""",页面标题，留空则使用 i18n 中的翻译,both
+zh,zh/guide/friends.md,#页面配置,友链 D-22,friendsPageConfig.description,"""""",页面描述，留空则使用 i18n 中的翻译,both
+zh,zh/guide/friends.md,#页面配置,友链 D-22,friendsPageConfig.showCustomContent,true,是否显示底部自定义内容（friends.mdx）,both
+zh,zh/guide/friends.md,#页面配置,友链 D-22,friendsPageConfig.showComment,true,是否显示友链页评论区（需先启用评论系统）,both
+zh,zh/guide/friends.md,#页面配置,友链 D-22,friendsPageConfig.randomizeSort,false,是否开启随机排序配置，如果开启，就会忽略权重规则，构建时进行一次随机排序,both
+zh,zh/guide/friends.md,#友链项属性,友链 D-22,friendsConfig[].title,,必填｜友链标题,both
+zh,zh/guide/friends.md,#友链项属性,友链 D-22,friendsConfig[].imgurl,,必填｜头像图片 URL,both
+zh,zh/guide/friends.md,#友链项属性,友链 D-22,friendsConfig[].desc,,必填｜友链描述,both
+zh,zh/guide/friends.md,#友链项属性,友链 D-22,friendsConfig[].siteurl,,必填｜友链地址,both
+zh,zh/guide/friends.md,#友链项属性,友链 D-22,friendsConfig[].tags,,可选｜标签数组,both
+zh,zh/guide/friends.md,#友链项属性,友链 D-22,friendsConfig[].weight,,必填｜权重，数字越大排序越靠前,both
+zh,zh/guide/friends.md,#友链项属性,友链 D-22,friendsConfig[].enabled,,必填｜是否启用,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,albums[].id,,必填｜相册唯一标识符，同时作为目录名和 URL 路径,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,albums[].name,,必填｜相册名称,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,albums[].description,,可选｜相册描述,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,albums[].date,,可选｜日期，格式 YYYY-MM-DD,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,albums[].location,,可选｜拍摄地点,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,albums[].tags,,可选｜标签，用于首页筛选,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,albums[].cover,,可选｜手动指定封面图，支持本地路径（如 /gallery/album/cover.jpg）和外部链接（如 https://example.com/cover.jpg）,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,albums[].password,,可选｜相册密码，设置后需要输入密码才能查看,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,albums[].passwordHint,,可选｜密码提示信息，帮助访客回忆密码,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,-,,每新增一个数组项即一个相册，须在 public/gallery/ 建对应子目录放图,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,-,,相册详情页点击照片打开 FancyBox 灯箱，支持左右切换,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,-,,相册首页标签筛选基于各相册 tags 自动生成；图片用浏览器原生懒加载,both
+zh,zh/guide/gallery.md,#相册属性,相册 D-23,-,,cover 与 urls.txt 均支持外部图片链接（https://...）,both
+zh,zh/guide/gallery.md,#全局配置,相册 D-23,galleryConfig.columnWidth,240,瀑布流最小列宽（px），浏览器根据容器宽度自动计算列数,both
+zh,zh/guide/gallery.md,#页面路由,相册 D-23,-,,路由 /gallery/：相册首页，展示所有相册封面卡片，支持标签筛选,both
+zh,zh/guide/gallery.md,#页面路由,相册 D-23,-,,路由 /gallery/{id}/：相册详情页，瀑布流展示照片，点击照片打开灯箱预览,both
+zh,zh/guide/bilibili.md,#配置参考,哔哩哔哩 D-24,bilibili.uid,,Bilibili 用户 UID,both
+zh,zh/guide/bilibili.md,#配置参考,哔哩哔哩 D-24,pages.bilibili,,是否启用哔哩哔哩追番页面,both
+zh,zh/guide/sponsor.md,#基础配置,打赏 D-25,sponsorConfig.title,"""""",页面标题（留空使用 i18n 翻译）,both
+zh,zh/guide/sponsor.md,#基础配置,打赏 D-25,sponsorConfig.description,"""""",页面描述文本（留空使用 i18n 翻译）,both
+zh,zh/guide/sponsor.md,#基础配置,打赏 D-25,sponsorConfig.usage,-,打赏用途说明,both
+zh,zh/guide/sponsor.md,#基础配置,打赏 D-25,sponsorConfig.showSponsorsList,true,是否显示打赏者列表,both
+zh,zh/guide/sponsor.md,#基础配置,打赏 D-25,sponsorConfig.showComment,true,是否显示打赏页评论区（需先启用评论系统）,both
+zh,zh/guide/sponsor.md,#基础配置,打赏 D-25,sponsorConfig.showButtonInPost,true,是否在文章详情页底部显示打赏按钮,both
+zh,zh/guide/sponsor.md,#打赏方式,打赏 D-25,methods[].name,,必填｜打赏方式名称,both
+zh,zh/guide/sponsor.md,#打赏方式,打赏 D-25,methods[].icon,,可选｜图标（Iconify 格式）,both
+zh,zh/guide/sponsor.md,#打赏方式,打赏 D-25,methods[].qrCode,,可选｜收款码图片路径（相对于 public 目录）,both
+zh,zh/guide/sponsor.md,#打赏方式,打赏 D-25,methods[].link,,可选｜打赏链接 URL,both
+zh,zh/guide/sponsor.md,#打赏方式,打赏 D-25,methods[].description,,可选｜描述文本,both
+zh,zh/guide/sponsor.md,#打赏方式,打赏 D-25,methods[].enabled,,必填｜是否启用,both
+zh,zh/guide/sponsor.md,#打赏者列表,打赏 D-25,sponsors[].name,,必填｜打赏者名称,both
+zh,zh/guide/sponsor.md,#打赏者列表,打赏 D-25,sponsors[].avatar,,可选｜打赏者头像 URL,both
+zh,zh/guide/sponsor.md,#打赏者列表,打赏 D-25,sponsors[].amount,,可选｜打赏金额,both
+zh,zh/guide/sponsor.md,#打赏者列表,打赏 D-25,sponsors[].date,,可选｜打赏日期（ISO 格式）,both
+zh,zh/guide/vndb.md,#配置参考,VNDB D-26,vndb.userId,"""""",VNDB 用户 ID，形如 u2。留空时页面会显示未配置提示,both
+zh,zh/guide/vndb.md,#配置参考,VNDB D-26,vndb.mode,"""static""",数据获取模式,both
+zh,zh/guide/vndb.md,#配置参考,VNDB D-26,vndb.downloadCovers,false,构建时把封面下载并压缩到本地，仅 static 模式生效,both
+zh,zh/guide/vndb.md,#配置参考,VNDB D-26,vndb.apiUrl,"""https://api.vndb.org/kana""",VNDB API 地址,both
+zh,zh/guide/vndb.md,#配置参考,VNDB D-26,vndb.vnBaseUrl,"""https://vndb.org/""",条目详情页地址前缀，末尾需要带 /,both
+zh,zh/guide/vndb.md,#配置参考,VNDB D-26,vndb.apiToken,"""""",私密列表访问令牌，仅 static 模式生效,both
+zh,zh/guide/vndb.md,#配置参考,VNDB D-26,vndb.nsfw,"""blur""",NSFW 处理：off 全部显示，blur 模糊封面，hide 隐藏条目,both
+zh,zh/guide/vndb.md,#配置参考,VNDB D-26,pages.vndb,true,是否启用 VNDB 页面,both
+zh,zh/guide/vndb.md,#数据模式,VNDB D-26,-,,static 模式：构建时获取数据并静态渲染，部署后数据不会自动更新，需要重新构建。支持私密列表（apiToken）和本地封面（downloadCovers）,both
+zh,zh/guide/vndb.md,#数据模式,VNDB D-26,-,,dynamic 模式：在浏览器中实时请求 VNDB API，始终显示最新数据，无需重新构建。不支持 apiToken 和本地封面，只能读取公开列表,both
+zh,zh/guide/myanimelist.md,#配置参考,MyAnimeList D-27,mal.username,"""""",MyAnimeList 用户名。列表需为公开状态，私密列表无法读取,both
+zh,zh/guide/myanimelist.md,#配置参考,MyAnimeList D-27,mal.clientId,"""""",MyAnimeList Client ID，从 <https://myanimelist.net/apiconfig> 注册免费应用后获取,both
+zh,zh/guide/myanimelist.md,#配置参考,MyAnimeList D-27,mal.apiUrl,"""https://api.myanimelist.net/v2""",MAL API 地址,both
+zh,zh/guide/myanimelist.md,#配置参考,MyAnimeList D-27,mal.animeBaseUrl,"""https://myanimelist.net/anime/""",动画条目详情页地址前缀，末尾需要带 /,both
+zh,zh/guide/myanimelist.md,#配置参考,MyAnimeList D-27,mal.mangaBaseUrl,"""https://myanimelist.net/manga/""",漫画条目详情页地址前缀，末尾需要带 /,both
+zh,zh/guide/myanimelist.md,#配置参考,MyAnimeList D-27,mal.nsfw,"""off""",NSFW 处理：off 全部显示，blur 模糊封面，hide 隐藏条目（按 genre 匹配，如 Hentai）,both
+zh,zh/guide/myanimelist.md,#配置参考,MyAnimeList D-27,pages.mal,true,是否启用 MyAnimeList 页面,both
+zh,zh/guide/bangumi.md,#配置参考,番组计划 D-28,bangumi.userId,-,Bangumi 用户 ID,both
+zh,zh/guide/bangumi.md,#配置参考,番组计划 D-28,bangumi.mode,"""dynamic""",数据获取模式,both
+zh,zh/guide/bangumi.md,#配置参考,番组计划 D-28,bangumi.apiUrl,"""https://api.bangumi.one""",Bangumi API 地址,both
+zh,zh/guide/bangumi.md,#配置参考,番组计划 D-28,bangumi.subjectBaseUrl,"""https://bangumi.one/subject/""",条目详情页地址前缀,both
+zh,zh/guide/bangumi.md,#配置参考,番组计划 D-28,bangumi.categoryOrder,"[""anime"", ""book"", ""music"", ""game""]",条目类型展示排序,both
+zh,zh/guide/bangumi.md,#配置参考,番组计划 D-28,bangumi.nsfw,"""off""",NSFW 处理：off 全部显示，blur 模糊封面，hide 隐藏条目,both
+zh,zh/guide/bangumi.md,#配置参考,番组计划 D-28,pages.bangumi,false,是否启用番组计划页面,both
+zh,zh/guide/bangumi.md,#数据模式,番组计划 D-28,-,,static 模式：构建时获取数据并静态渲染，部署后数据不会自动更新，需要重新构建,both
+zh,zh/guide/bangumi.md,#数据模式,番组计划 D-28,-,,dynamic 模式：在浏览器中实时请求 API，始终显示最新数据，无需重新构建,both
+zh,zh/guide/booknav.md,#页面配置,书签导航 D-29,booknavPageConfig.title,"""""",页面标题，留空则使用 i18n 中的翻译,both
+zh,zh/guide/booknav.md,#页面配置,书签导航 D-29,booknavPageConfig.description,"""""",页面描述，留空则使用 i18n 中的翻译,both
+zh,zh/guide/booknav.md,#页面配置,书签导航 D-29,favicon.enabled,true,书签未填写 icon 时，是否自动获取目标站点的 favicon,both
+zh,zh/guide/booknav.md,#页面配置,书签导航 D-29,favicon.api,"""https://a.favicon.im/{domain}""",favicon 接口地址，{domain} 为占位符,both
+zh,zh/guide/booknav.md,#页面配置,书签导航 D-29,-,,搜索按书签标题、描述、域名匹配，过滤后自动隐藏变空的分组,both
+zh,zh/guide/booknav.md,#页面配置,书签导航 D-29,-,,favicon.api 中的 {domain} 占位符替换为目标站点域名,both
+zh,zh/guide/booknav.md,#分组属性,书签导航 D-29,groups[].id,,必填｜锚点 id，需全局唯一，顶部分类胶囊靠它跳转,both
+zh,zh/guide/booknav.md,#分组属性,书签导航 D-29,groups[].name,,必填｜分组名称,both
+zh,zh/guide/booknav.md,#分组属性,书签导航 D-29,groups[].icon,,可选｜分组图标，astro-icon 图标名，显示在分组标题和分类胶囊前,both
+zh,zh/guide/booknav.md,#分组属性,书签导航 D-29,groups[].desc,,可选｜分组描述，显示在分组标题右侧,both
+zh,zh/guide/booknav.md,#分组属性,书签导航 D-29,groups[].weight,,可选｜分组排序权重，数字越大越靠前，默认 0,both
+zh,zh/guide/booknav.md,#分组属性,书签导航 D-29,groups[].enabled,,可选｜是否启用该分组，默认 true,both
+zh,zh/guide/booknav.md,#分组属性,书签导航 D-29,groups[].items,,必填｜该分组下的书签列表,both
+zh,zh/guide/booknav.md,#书签项属性,书签导航 D-29,groups[].items[].title,,必填｜书签标题,both
+zh,zh/guide/booknav.md,#书签项属性,书签导航 D-29,groups[].items[].url,,必填｜目标站点地址,both
+zh,zh/guide/booknav.md,#书签项属性,书签导航 D-29,groups[].items[].desc,,可选｜书签描述，留空则在卡片上显示域名,both
+zh,zh/guide/booknav.md,#书签项属性,书签导航 D-29,groups[].items[].icon,,可选｜书签图标，留空则自动获取 favicon,both
+zh,zh/guide/booknav.md,#书签项属性,书签导航 D-29,groups[].items[].weight,,可选｜组内排序权重，数字越大越靠前，默认 0,both
+zh,zh/guide/booknav.md,#书签项属性,书签导航 D-29,groups[].items[].enabled,,可选｜是否启用该书签，默认 true,both
+zh,zh/guide/booknav.md,#书签项属性,书签导航 D-29,-,,分组之间与分组内均按 weight 降序，enabled:false 剔除，全被剔除的分组不渲染,both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.title,,必填。项目名称。,both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.slug,,可选，和文章一样使用。,both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.published,,必填。发布/更新日期，如 2025-10-01。用于排序（配合 order）。,both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.draft,,可选，默认 false。设为 true 时生产构建会隐藏该页。,both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.order,,可选。手动排序权重，**越大越靠前**；未设置则按 published 降序。,both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.description,,可选。卡片简介 + 详情页描述。,both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.image,,可选。封面图。支持完整 URL、公共根路径 /images/xxx.png、相对路径（相对本文件目录，如 images/xxx.png）；留空则不显示封面。,both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.tags,,可选。标签。,both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.link,,"可选。外链按钮数组：{ label, icon, value }。icon 可用 astro-icon 名（如 fa7-brands:github）、图片 URL，或留空用 label 首字母。",both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.status,,可选。项目状态，用标准 key（见下表）。,both
+zh,zh/guide/projects.md,#frontmatter-字段,项目 D-30,frontmatter.lang,,可选。页面语言，如 zh_CN。,both
+zh,zh/guide/projects.md,#状态键值（status）,项目 D-30,status=planning,,计划中,both
+zh,zh/guide/projects.md,#状态键值（status）,项目 D-30,status=developing,,开发中,both
+zh,zh/guide/projects.md,#状态键值（status）,项目 D-30,status=published,,已发布,both
+zh,zh/guide/projects.md,#状态键值（status）,项目 D-30,status=archived,,已归档,both
+zh,zh/guide/effects.md,#基础配置,特效（樱花） D-31,sakuraConfig.enable,false,是否启用樱花特效,both
+zh,zh/guide/effects.md,#基础配置,特效（樱花） D-31,sakuraConfig.sakuraNum,21,樱花数量,both
+zh,zh/guide/effects.md,#基础配置,特效（樱花） D-31,sakuraConfig.limitTimes,-1,越界限制次数，-1 为无限循环,both
+zh,zh/guide/effects.md,#基础配置,特效（樱花） D-31,sakuraConfig.zIndex,100,层级,both
+zh,zh/guide/effects.md,#基础配置,特效（樱花） D-31,displaySettingsConfig.sakuraSwitchable,,樱花特效的用户切换开关已移至 displaySettingsConfig.sakuraSwitchable,both
+zh,zh/guide/effects.md,#尺寸配置,特效（樱花） D-31,size.min,0.5,最小尺寸倍数,both
+zh,zh/guide/effects.md,#尺寸配置,特效（樱花） D-31,size.max,1.1,最大尺寸倍数,both
+zh,zh/guide/effects.md,#不透明度,特效（樱花） D-31,opacity.min,0.3,最小不透明度,both
+zh,zh/guide/effects.md,#不透明度,特效（樱花） D-31,opacity.max,0.9,最大不透明度,both
+zh,zh/guide/effects.md,#移动速度,特效（樱花） D-31,speed.horizontal.min,-1.7,水平最小速度,both
+zh,zh/guide/effects.md,#移动速度,特效（樱花） D-31,speed.horizontal.max,-1.2,水平最大速度,both
+zh,zh/guide/effects.md,#移动速度,特效（樱花） D-31,speed.vertical.min,1.5,垂直最小速度,both
+zh,zh/guide/effects.md,#移动速度,特效（樱花） D-31,speed.vertical.max,2.2,垂直最大速度,both
+zh,zh/guide/effects.md,#移动速度,特效（樱花） D-31,speed.rotation,0.03,旋转速度,both
+zh,zh/guide/effects.md,#移动速度,特效（樱花） D-31,speed.fadeSpeed,0.03,消失速度,both
+zh,zh/guide/announcement.md,#配置项,公告 D-32,announcementConfig.title,"""公告""",公告标题,both
+zh,zh/guide/announcement.md,#配置项,公告 D-32,announcementConfig.content,-,公告内容,both
+zh,zh/guide/announcement.md,#配置项,公告 D-32,announcementConfig.icon,-,公告图标（Iconify 格式）,both
+zh,zh/guide/announcement.md,#配置项,公告 D-32,announcementConfig.type,-,"公告类型：""info"" ""warning"" ""success"" ""error""",both
+zh,zh/guide/announcement.md,#配置项,公告 D-32,announcementConfig.closable,true,是否允许用户关闭公告,both
+zh,zh/guide/announcement.md,#链接配置,公告 D-32,link.enable,true,是否启用链接,both
+zh,zh/guide/announcement.md,#链接配置,公告 D-32,link.text,"""了解更多""",链接文本,both
+zh,zh/guide/announcement.md,#链接配置,公告 D-32,link.url,-,链接地址,both
+zh,zh/guide/announcement.md,#链接配置,公告 D-32,link.external,false,是否为外部链接,both
+en,en/guide/announcement.md,#properties,公告 D-32,announcementConfig.title,-,"en 表格未给默认值（zh 为 ""公告""）",en_only
+en,en/guide/announcement.md,#link-configuration,公告 D-32,link.text,-,"en 表格未给默认值（zh 为 ""了解更多""）",en_only
+zh,zh/guide/footer.md,#自定义内容,页脚 D-33,src/config/FooterConfig.html,默认开启（有内容即渲染）,注入内容渲染在页脚居中文字块最上方（版权行之上）；只有 HTML 注释时自动剔除不渲染；清空或删除文件即等于关闭,both
+zh,zh/guide/footer.md,#,页脚 D-33,-,,页脚结构：虚线分隔线 + 居中文字（自定义内容、版权与订阅链接、主题署名），宽度跟随内容区（侧边栏+主内容）,both
+zh,zh/guide/ad.md,#配置项,广告 D-34,specificConfig.ad.title,,可选｜广告标题,both
+zh,zh/guide/ad.md,#配置项,广告 D-34,specificConfig.ad.content,,可选｜广告文本内容,both
+zh,zh/guide/ad.md,#配置项,广告 D-34,specificConfig.ad.image,,可选｜图片配置,both
+zh,zh/guide/ad.md,#配置项,广告 D-34,specificConfig.ad.link,,可选｜链接配置,both
+zh,zh/guide/ad.md,#配置项,广告 D-34,specificConfig.ad.closable,,可选｜是否可关闭,both
+zh,zh/guide/ad.md,#配置项,广告 D-34,specificConfig.ad.displayCount,,可选｜显示次数限制，-1 为无限制,both
+zh,zh/guide/ad.md,#配置项,广告 D-34,specificConfig.ad.expireDate,,可选｜过期时间（ISO 8601 格式）,both
+zh,zh/guide/ad.md,#图片配置,广告 D-34,specificConfig.ad.image.src,,图片地址,both
+zh,zh/guide/ad.md,#图片配置,广告 D-34,specificConfig.ad.image.alt,,图片描述,both
+zh,zh/guide/ad.md,#图片配置,广告 D-34,specificConfig.ad.image.link,,图片点击链接,both
+zh,zh/guide/ad.md,#图片配置,广告 D-34,specificConfig.ad.image.external,,是否外部链接,both
+zh,zh/guide/ad.md,#链接配置,广告 D-34,specificConfig.ad.link.text,,链接文本,both
+zh,zh/guide/ad.md,#链接配置,广告 D-34,specificConfig.ad.link.url,,链接地址,both
+zh,zh/guide/ad.md,#链接配置,广告 D-34,specificConfig.ad.link.external,,是否外部链接,both
+zh,zh/guide/ad.md,#内边距配置,广告 D-34,specificConfig.ad.padding.all,,统一边距（会覆盖单独设置）,both
+zh,zh/guide/ad.md,#内边距配置,广告 D-34,specificConfig.ad.padding.top,,上边距,both
+zh,zh/guide/ad.md,#内边距配置,广告 D-34,specificConfig.ad.padding.right,,右边距,both
+zh,zh/guide/ad.md,#内边距配置,广告 D-34,specificConfig.ad.padding.bottom,,下边距,both
+zh,zh/guide/ad.md,#内边距配置,广告 D-34,specificConfig.ad.padding.left,,左边距,both
+zh,zh/guide/license.md,#配置项,许可证 D-35,licenseConfig.enable,true,是否在文章顶部显示许可证信息,both
+zh,zh/guide/license.md,#配置项,许可证 D-35,licenseConfig.name,"""CC BY-NC-SA 4.0""",许可证名称,both
+zh,zh/guide/license.md,#配置项,许可证 D-35,licenseConfig.url,-,许可证链接,both
+zh,zh/guide/pio.md,#基础配置,Live2D/Spine 看板娘 D-36,spineModelConfig.enable,false,是否启用 Spine 看板娘,both
+zh,zh/guide/pio.md,#模型配置,Live2D/Spine 看板娘 D-36,spineModelConfig.model.path,-,Spine 模型文件路径（.json）,both
+zh,zh/guide/pio.md,#模型配置,Live2D/Spine 看板娘 D-36,spineModelConfig.model.scale,1.0,模型缩放比例,both
+zh,zh/guide/pio.md,#模型配置,Live2D/Spine 看板娘 D-36,spineModelConfig.model.x,0,X 轴偏移,both
+zh,zh/guide/pio.md,#模型配置,Live2D/Spine 看板娘 D-36,spineModelConfig.model.y,0,Y 轴偏移,both
+zh,zh/guide/pio.md,#模型配置,Live2D/Spine 看板娘 D-36,-,,文档示例模型路径为 /pio/models/spine/firefly/1310.json,both
+zh,zh/guide/pio.md,#位置配置,Live2D/Spine 看板娘 D-36,spineModelConfig.position.corner,"""bottom-left""","显示位置：""bottom-left"" ""bottom-right"" ""top-left"" ""top-right""",both
+zh,zh/guide/pio.md,#位置配置,Live2D/Spine 看板娘 D-36,spineModelConfig.position.offsetX,0,水平偏移量,both
+zh,zh/guide/pio.md,#位置配置,Live2D/Spine 看板娘 D-36,spineModelConfig.position.offsetY,0,垂直偏移量,both
+zh,zh/guide/pio.md,#尺寸配置,Live2D/Spine 看板娘 D-36,spineModelConfig.size.width,135,容器宽度,both
+zh,zh/guide/pio.md,#尺寸配置,Live2D/Spine 看板娘 D-36,spineModelConfig.size.height,165,容器高度,both
+zh,zh/guide/pio.md,#交互配置,Live2D/Spine 看板娘 D-36,spineModelConfig.interactive.enabled,true,是否启用交互功能,both
+zh,zh/guide/pio.md,#交互配置,Live2D/Spine 看板娘 D-36,spineModelConfig.interactive.clickAnimations,-,点击时随机播放的动画列表,both
+zh,zh/guide/pio.md,#交互配置,Live2D/Spine 看板娘 D-36,spineModelConfig.interactive.clickMessages,-,点击时随机显示的文字消息,both
+zh,zh/guide/pio.md,#交互配置,Live2D/Spine 看板娘 D-36,spineModelConfig.interactive.messageDisplayTime,3000,文字显示时间（毫秒）,both
+zh,zh/guide/pio.md,#交互配置,Live2D/Spine 看板娘 D-36,spineModelConfig.interactive.idleAnimations,-,待机动画列表,both
+zh,zh/guide/pio.md,#交互配置,Live2D/Spine 看板娘 D-36,spineModelConfig.interactive.idleInterval,8000,待机动画切换间隔（毫秒）,both
+zh,zh/guide/pio.md,#响应式配置,Live2D/Spine 看板娘 D-36,spineModelConfig.responsive.hideOnMobile,true,是否在移动端隐藏,both
+zh,zh/guide/pio.md,#响应式配置,Live2D/Spine 看板娘 D-36,spineModelConfig.responsive.mobileBreakpoint,768,移动端断点（px）,both
+zh,zh/guide/pio.md,#其他,Live2D/Spine 看板娘 D-36,spineModelConfig.zIndex,1000,层级,both
+zh,zh/guide/pio.md,#其他,Live2D/Spine 看板娘 D-36,spineModelConfig.opacity,1.0,透明度（0-1）,both
+zh,zh/guide/pio.md,#基础配置-1,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.enable,false,是否启用 Live2D 看板娘,both
+zh,zh/guide/pio.md,#模型配置-1,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.model.path,-,Live2D 模型文件路径（model.json 或 model3.json），支持外部直连 URL,both
+zh,zh/guide/pio.md,#模型配置-1,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.model.volume,0,动作声音音量（0-1），默认 0 静音,both
+zh,zh/guide/pio.md,#模型配置-1,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.model.scale,1,模型缩放比例,both
+zh,zh/guide/pio.md,#模型配置-1,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.model.x,0,X 轴偏移，范围 -2~2，正值向右,both
+zh,zh/guide/pio.md,#模型配置-1,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.model.y,0,Y 轴偏移，范围 -2~2，正值向上,both
+zh,zh/guide/pio.md,#位置配置-1,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.position,"""bottom-left""","显示位置：""bottom-left"" ""bottom-right""",both
+zh,zh/guide/pio.md,#尺寸配置-1,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.size,"{ width: 200, height: 200 }",画布尺寸（px），可传数字或对象分别指定宽高,both
+zh,zh/guide/pio.md,#主题色,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.primaryColor,"""rgba(96,165,250,0.9)""","主题色，用于菜单、状态条等 UI 元素。支持 CSS 变量如 ""var(--primary)""",both
+zh,zh/guide/pio.md,#动画配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.transitionDuration,1500,入场/退场动画时长（ms）,both
+zh,zh/guide/pio.md,#动画配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.transitionType,"""slide""",入场/退场动画类型,both
+zh,zh/guide/pio.md,#菜单配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.menus.items,,完全替换默认菜单项,both
+zh,zh/guide/pio.md,#菜单配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.menus.extraItems,,追加到默认菜单末尾,both
+zh,zh/guide/pio.md,#菜单配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.menus.align,,菜单对齐方式,both
+zh,zh/guide/pio.md,#菜单配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.icon,,"Iconify 图标名称，如 ""mdi:home""",both
+zh,zh/guide/pio.md,#菜单配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.label,,菜单项文本,both
+zh,zh/guide/pio.md,#菜单配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.action,,"动作标识，支持：""home"" ""scrollToTop"" ""sleep"" ""switchModel"" ""github""",both
+zh,zh/guide/pio.md,#提示气泡配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.tips.enable,true,气泡开关，设为 false 则完全禁用提示气泡,both
+zh,zh/guide/pio.md,#提示气泡配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.tips.welcomeMessage,-,欢迎语，模型首次入场后随机取一条显示,both
+zh,zh/guide/pio.md,#提示气泡配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.tips.messages,-,循环提示内容,both
+zh,zh/guide/pio.md,#提示气泡配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.tips.duration,3000,每条提示展示时长（ms）,both
+zh,zh/guide/pio.md,#提示气泡配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.tips.interval,6000,提示循环间隔（ms）,both
+zh,zh/guide/pio.md,#提示气泡配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.tips.offset.x,0,水平偏移（px），正值右移，负值左移,both
+zh,zh/guide/pio.md,#提示气泡配置,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.tips.offset.y,0,垂直偏移（px），正值下移，负值上移,both
+zh,zh/guide/pio.md,#响应式配置-1,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.responsive.hideOnMobile,true,是否在移动端隐藏,both
+zh,zh/guide/pio.md,#响应式配置-1,Live2D/Spine 看板娘 D-36,live2dWidgetConfig.responsive.mobileBreakpoint,768,移动端断点（px）,both
+zh,zh/guide/pio.md,#配置文件,Live2D/Spine 看板娘 D-36,-,,本仓库不再内置看板娘模型与 Spine 运行时，需自备资源放 public/pio/；Spine 运行时需向 Esoteric Software 取授权,both
+zh,zh/guide/first-paint-flash.md,#根因,首屏闪烁排查 D-37,localStorage.wallpaperMode,,运行时壁纸模式存于 localStorage.wallpaperMode，head 内联脚本同步写 html[data-wallpaper-mode],zh_only
+zh,zh/guide/first-paint-flash.md,#根因,首屏闪烁排查 D-37,-,,wallpaper-fullscreen、wallpaper-overlay、enable-banner/no-banner-layout、data-transparent-mode 等类/属性由 rAF 或 DOMContentLoaded 应用，晚于首帧,zh_only
+zh,zh/guide/first-paint-flash.md,#第-2-步：多点时间采样（捕捉瞬时闪烁）,首屏闪烁排查 D-37,-,,生产构建按 astro.config.mjs 的 esbuild pure 只剥离 console.log/console.debug，诊断需用 console.warn,zh_only
+zh,zh/guide/first-paint-flash.md,#第-3-步：关键时序检查点,首屏闪烁排查 D-37,-,,Layout.astro 中 head is:inline 脚本设 data-wallpaper-mode（此时 document.body 为 null），body 起始 is:inline 脚本设 body 类,zh_only
+zh,zh/guide/first-paint-flash.md,#修复模式,首屏闪烁排查 D-37,-,,修复思路：把依赖晚应用类的样式改为依赖 html[data-wallpaper-mode] 属性；桌面/移动差异用 @media(min-width:641px) 限定,zh_only
