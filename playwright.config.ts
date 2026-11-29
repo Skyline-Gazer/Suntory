@@ -5,7 +5,7 @@ const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
 	testDir: "src/components/features",
-	testMatch: "CodeGroupManager.spec.ts",
+	testMatch: ["CodeGroupManager.spec.ts", "EncryptedSurfaces.spec.ts"],
 	timeout: 60000,
 	expect: { timeout: 10000 },
 	workers: 1,

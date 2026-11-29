@@ -11,7 +11,7 @@
 ## 秘密
 
 - 仓库内不出现 token、密钥、密码、私密 URL——包括示例文件与注释。平台密钥放在部署平台的 Secret 里。加密文章的 `password` 口令不受此限，见下一条。
-- 加密文章口令明文写在 frontmatter（机制如此，见 [`../docs/content-guide.md`](../docs/content-guide.md)）：仓库公开即可读。不要用加密文章承载真敏感信息；机制是防君子不是安全边界。
+- 加密文章口令明文写在 frontmatter（机制如此，见 [`../docs/content-guide.md`](../docs/content-guide.md)）：仓库公开即可读。不要用加密文章承载真敏感信息；机制是防君子不是安全边界。`description` 也是公开元数据（首页卡片照常展示），不能当密文容器；feed / sitemap / OG / JSON-LD / llms / allPostMeta 等派生出口对受保护页只输出提示语或空摘要。
 - 不改动 `src/utils/crypto-utils.ts` 的算法参数（AES-256-GCM、PBKDF2 100k、slug 派生盐/IV）除非有明确理由并同步文档。
 
 ## 破坏性操作
