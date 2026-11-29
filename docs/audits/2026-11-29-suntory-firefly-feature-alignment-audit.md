@@ -6,7 +6,7 @@
 - **Baseline（产品）:** `markd3ng/Suntory` `origin/main @ 759853f8`（tree `2033af37`；产品身份 `shirone` v2.0.0）
 - **Baseline（文档）:** Firefly 官方文档 `CuteLeaf/Firefly-Docs @ 99b1cd7`（即 docs-firefly.cuteleaf.cn 构建源）；Firefly 源码 `CuteLeaf/Firefly @ 5de25c40`（仅作交叉参照，非本轮对齐基线）
 - **Fork 比对:** `Skyline-Gazer/Firefly-Docs @ 99b1cd7`
-- **Project:** [Suntory Development #3](https://github.com/users/markd3ng/projects/3)；本轮另对应「Suntory」项目（Skyline-Gazer）中已有的 Product Scope & Trim 任务，见 §6
+- **Project:** 「Suntory」（Skyline-Gazer）— 本轮研究任务项已创建（"Research: Suntory × Firefly product feature audit & alignment (2026-11-29)"）；关联 [Suntory Development #3](https://github.com/users/markd3ng/projects/3)；Product Scope & Trim 任务（Skyline-Gazer/Suntory#3）已加"等待 Owner 决策"批注，见 §6
 - **说明:** 本分支不修改任何产品代码；本审计为纯静态（未运行构建与站点）。验证级别：`VERIFIED_STATIC`（直接读取代码/配置证据）、`INFERRED`（子审计员全文阅读推断，无逐行复核）、`NOT_VERIFIED`（证据不足，列出待验证点）。
 - **方法:** 5 路并行子审计（官方文档清单 / Fork 比对 / Suntory 站点层 / 内容与 Markdown 管线 / 配置·集成·打包）+ 主审计员二次抽查（本报告内标注为 VS 的关键否定结论均由主审计员 grep/读文件独立复核）。官方文档 zh 全部 39 个文件逐页读完，en 树逐文件名比对；Firefly 全部 26 个配置文件核对；Suntory `src/`、`scripts/`、`tests/`、`.github/workflows/` 按域覆盖。
 
