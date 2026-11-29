@@ -22,7 +22,9 @@
     "preinstall": "npx only-allow pnpm",
     "lqips": "npx tsx scripts/generate-lqips.ts",
     "github-cards": "npx tsx scripts/generate-github-card-data.ts",
-    "test:code-groups": "playwright test"
+    "test:code-groups": "playwright test",
+    "check:links": "node scripts/check-doc-links.mjs",
+    "test:links": "node --test scripts/check-doc-links.test.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

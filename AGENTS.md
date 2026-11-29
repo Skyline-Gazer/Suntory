@@ -28,15 +28,16 @@ Use `pnpm`; the `preinstall` script enforces it. Dependencies must resolve from 
 - `pnpm dev` or `pnpm start`: run the local Astro dev server (port 4321).
 - `pnpm check`: run Astro diagnostics.
 - `pnpm type-check`: run `tsc --noEmit --isolatedDeclarations` over `src/` and `scripts/`.
-- `pnpm lint` / `pnpm format`: Biome with safe fixes / formatting on `./src ./scripts` (both write files — never use them as read-only review checks; use `pnpm exec biome ci ./src`).
+- `pnpm lint` / `pnpm format`: Biome with safe fixes / formatting on `./src ./scripts` (both write files — never use them as read-only review checks; use `pnpm exec biome ci ./src ./scripts`).
 - `pnpm build`: generate icons data, LQIPs, optional VNDB covers, the Astro build, pio asset pruning, font subsets, inline-script minification, and Pagefind search output in `dist`.
 - `pnpm preview`: preview the production build locally.
 - `pnpm new-post` / `pnpm new-dynamic` (`new-d`): scaffold content.
 - `pnpm test:code-groups`: Playwright suite for code groups (serves the production build on port 4336; run `pnpm exec playwright install chromium` once first).
+- `pnpm check:links`: verify repository-relative Markdown links and in-document anchors (no network access; external URLs are not fetched). `pnpm test:links` runs its regression fixtures.
 
 ## Coding Style & Naming Conventions
 
-Biome is the formatter and linter: tabs for indentation, double quotes, recommended + style rules. Keep Astro and Svelte components in `PascalCase`, config modules in `camelCase` ending with `Config.ts`, utilities in kebab case. Keep `src/types` aligned with `src/config` — one type file per config file, no parallel type sources. Avoid unrelated formatting churn: `pnpm lint`/`format` cover `./src ./scripts` (biome.json does not exclude `scripts/`) and may rewrite `scripts/` files — it carries pre-existing Biome findings, so don't invoke them repo-wide when a change only touches `src/`. Details: [`docs/conventions.md`](docs/conventions.md).
+Biome is the formatter and linter: tabs for indentation, double quotes, recommended + style rules. Keep Astro and Svelte components in `PascalCase`, config modules in `camelCase` ending with `Config.ts`, utilities in kebab case. Keep `src/types` aligned with `src/config` — one type file per config file, no parallel type sources. Avoid unrelated formatting churn: `pnpm lint`/`format` cover `./src ./scripts` (biome.json does not exclude `scripts/`) and rewrite files across those trees, so don't invoke them repo-wide when a change only touches `src/`. `biome ci ./src ./scripts` is clean as of this baseline. Details: [`docs/conventions.md`](docs/conventions.md).
 
 ## Content & configuration rules
 

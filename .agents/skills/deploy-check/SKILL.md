@@ -13,7 +13,7 @@ description: 部署前核对构建链、目标平台配置与环境变量
 2. 平台配置：Vercel 看 `vercel.json`（headers、缓存）；Workers 看 `wrangler.jsonc` + `CF_WORKERS`；Pages 看 `.github/workflows/deploy.yml`（仓库守卫使其仅在上游仓库生效）。
 3. 环境变量核对 `docs/deployment.md` 汇总表（`CF_WORKERS`、`PUBLIC_DISPLAY_SETTINGS`）。
 4. 裁剪核对：按 `pioConfig` 关闭态检查 `dist/pio` 是否被裁剪。
-5. CI 现状：触发条件指向上游 `master`，本仓库 CI 不自动运行（`docs/ci.md`）——本地矩阵即门禁。
+5. CI：`build.yml` / `biome.yml` 在 push 与 PR 到 `main` 时自动运行；`deploy.yml` 的仓库守卫使其仅在上游仓库执行（`docs/ci.md`）——本地矩阵仍是提交前门禁。
 
 ## 验证
 
