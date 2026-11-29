@@ -6,6 +6,7 @@
 - **证据等级**：VERIFIED_RUNTIME（本机复现）/ VERIFIED_STATIC（源码直读）/ INFERRED（推断）/ NOT_VERIFIED（线索未采纳）
 - **交叉校验**：类别体系沿用 `/tmp/shirone-findings.tsv`（PRODUCT_BUG / ENGINEERING / DOCS_DEMO / LEAN / BUG_CANDIDATE / RELATED / INVALIDATED / EXTERNAL / PRODUCT_DECISION）；「Shirone 对应」列为同类前例，仅作方法参照，不构成 Firefly 证据。
 - 行号均为基线 SHA 上的实际行号。
+- **2026-11-29 修复前复核**：见 `firefly-2026-11-29-remediation-recheck.md`；下表为对本 register 原行的增量修正，原行证据保留不改写（见 §七）。
 
 ## 一、必改（Critical）
 
@@ -102,3 +103,26 @@ PluginsScout（src/plugins 21 + astro.config 插件序）已裁决并入：F2→
 - 可改 29（一致性/健壮性/重量：+lqips 陈旧、子路径字体删源、子集字符集盲区、btoa 构建雷、mermaid 大小写、className 子串误配、panzoom 重绑、435 行死文件、随机 id 漂移）
 - 否决/未采纳 10 类
 - 交叉校验映射（Shirone tsv 前例）：FF-1↔F-3/F-108（裸渲染信任边界）、FF-4↔F-75（加密会话存储契约）、FF-5↔F-121（隐藏内容入 sitemap）、FF-6↔F-37/F-71/F-72（CI 覆盖面错位簇）、FF-7↔F-122（配置宣称与产物不符）、FF-12↔F-31/32/33/41/42（测试工程簇）、FF-13↔F-6（标签 trim，同一 bug）、FF-15↔F-11（请求时序）、FF-18↔F-107/F-120（哨兵/替换模式还原类）、FF-20↔F-26/F-44/F-46（导航监听泄漏簇）、FF-25↔F-112（硬编码标签）、FF-30↔F-60（依赖层级错位）、FF-34↔F-38（new-post YAML 标题）。FF-2（GCM nonce）与 FF-3（install policy）在 Shirone 清单中无对应——Firefly 特有。
+## 七、修复前复核增量修正（2026-11-29）
+
+基线 `5de25c4` 未变；方法为确定性 harness（esbuild 打包纯函数）、子路径真实构建、`dist` 产物 grep、跨构建密文比对与四路只读侦察。完整三维复核表见 `firefly-2026-11-29-remediation-recheck.md`。
+
+| ID | 原状态 | 复核后 | 修正内容 |
+|----|--------|--------|----------|
+| FF-5 | VERIFIED_STATIC | **CONFIRMED + 扩围** | 暴露面实测新增：`dist/api/allPostMeta.json` 全量元数据、`dist/og/encrypted-demo.png`、`archive/index.html`、`search/index.html`；sitemap 两条加密 URL 与 `llms.txt:22` 复确；`pagefind` 本次构建后确证干净。正文仍仅占位 → 定级不变 |
+| FF-11 | VERIFIED_STATIC | **VERIFIED_RUNTIME** | 实测 `isVndbNsfw({vn:{tags:[{name:"hentai"}]}})=false`、`isMalNsfw` 小写 false、`isBangumiNsfw({tags:["R18 "]})=false`（首尾空白），`{subject:{tags:[…]}}` 形态 true |
+| FF-14 | VERIFIED_STATIC | **REVISED** | `formatDateToYYYYMMDD`（`:19-52`）**有**非法日期守卫（`:53` 返回空串）；缺陷仅限 `formatDateI18n`（`:55-62` 裸 `new Date` → 渲染 `"Invalid Date"`，不抛）。原行「`:31-33` 兄弟函数有守卫」的行段需按此精确化 |
+| FF-18 | VERIFIED_STATIC | **CONFIRMED_STATIC** | 机制行级确证：同形哨兵 `@@PRE_BLOCK_n@@` → 还原为 `protectedBlocks[0]`；越界索引 → 注入字面 `undefined`。`renderFeedEntries`（`:93-142`）内部函数未导出，无法直接单测 → 维持静态定稿转正式缺陷 |
+| FF-19 | VERIFIED_STATIC / RELATED | **REVISED → PD 轨道** | sanitize-html defaults 为 discard 模式且**保留后代文本**（非删节点）；实际影响仅 Shiki span 的 class/style 剥离 → RSS 高亮降级。选项 A 注明降级 / B class 白名单 / C 频道纯文本 → 交 Product Decision |
+| FF-20 | VERIFIED_STATIC | **REVISED** | 累积驱动为 `astro:page-load`，每次 init 仅新增 1 个滚动监听（速率 ~1/导航，history 遍历另计），非「每导航六个监听」；`swup:contentReplaced` 绑定确为死代码（Swup 4.9.2 只派发冒号钩子）→ 泄漏成立、量级修正 |
+| FF-31 | VERIFIED_STATIC | **REVISED** | 实测外部依赖：about = 构建期 GitHub card + 运行时 star 双轨；sponsor = weavatar.com；booknav = a.favicon.im。侦察追加的 `forks` vs `forks_count` 推断 **REFUTED**（GitHub REST 仓库对象同时文档化 `forks` 别名） |
+| FF-36 | INFERRED | **REFUTED** | 子路径构建实证：`astro.config.mjs:74` 改 `base:"/firefly/"` 后 `corepack pnpm run build` → `dist` 内 770/770 字体引用全带前缀、零未改写残留、`dist/_astro/fonts/` 22 个 subset 文件。原推断为子串算术错误：`content.includes("/_astro/fonts/x")` 会命中已带前缀的 URL，而 `:348` catch-all `replaceAll` 为原位替换 → 前缀保留 |
+| FF-37 | VERIFIED_STATIC | **CONFIRMED** | `subset-fonts.ts:125` 只扫 `dist/**/*.html`，且 `:100` 剥离 script/style → 运行时注入文本字符不入子集 → 客户端 tofu；`fontConfig.ts:110` `extraChars` 为承接点 |
+| FF-41 | VERIFIED_STATIC | **VERIFIED_RUNTIME** | `rehypeEmailProtection({method:"base64"})` 对 `mailto:山田@例え.テスト` 抛 `DOMException InvalidCharacterError`（ascii 正常）→ 非 Latin-1 邮箱中断构建 |
+| FF-42 | VERIFIED_STATIC | **VERIFIED_RUNTIME** | remark-parse 实测 ```` ```Mermaid ```` 保留 `lang="Mermaid"` 原大小写；`pipe.runSync` 后小写 converted=true、大写 converted=false |
+| FF-43 | VERIFIED_STATIC | **REVISED** | `rehype-mermaid.mjs:88-89` 的 `className` 判定为数组 `includes` = **精确成员匹配**：`["mermaid-container"]` 转换、`["x-mermaid-container-y"]` 不转换 → 原「字符串子串误转」主张否决。残余价值 = 与孪生 `rehype-plantuml.mjs:42-46` 的数组/字符串双形态归一不一致（健壮性差异），与 FF-42 合并为同一上游 PR |
+| FF-44 | VERIFIED_STATIC | **CONFIRMED** | `diagram-panzoom-script.js:30-31,337-342` reinit 将 `pzInit` 置回 `"false"` 而无对应 `removeEventListener` → k 次失败重试留下 k 份 pointer/dblclick 处理器与 detached img；修复 = per-init `AbortController` |
+| FF-46 | VERIFIED_STATIC | **CONFIRMED_STATIC** | `?raw` 脚本段无法 bundle，维持静态证明（`rehype-plantuml.mjs:19`、`rehype-component-github-card.mjs:30` 的 `Math.random()`） |
+| — | 注记 | **结案** | RSS item pubDate `1970-01-02` = `src/content/posts/encrypted-demo.md:6` demo 故意值，非日期解析缺陷；FF-3 根因 = `pnpm-workspace.yaml:6-7` 的 `minimumReleaseAgeExclude` 未覆盖 2026-11-21 发布的 `@mermanjs/*` 0.11.0 平台二进制 × npmmirror 缺 0.11.0（registry/policy 交互，非 pnpm 或锁文件缺陷）；FF-12 = 全仓仅 1 个 Playwright spec（8/8 通过） |
+
+对 §六 汇总的修正：可改 29 → 28（FF-36 撤销），Bullet 措辞「子路径字体删源」删除，「className 子串误配」改为「mermaid className 双形态归一不一致」。Build&Assets 轨道成员变为 FF-17/21/35/37/46。
