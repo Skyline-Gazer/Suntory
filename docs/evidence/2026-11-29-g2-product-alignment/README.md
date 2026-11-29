@@ -57,4 +57,10 @@ python3 -c "import csv,collections;rows=list(csv.DictReader(open('E-feature-inve
 
 ## 独立复核 verdict
 
-（待补：复核者、固定 SHA、逐项结论、是否放行 G3。）
+- 复核者：独立复核 agent `G2ReReview`（只读，输入仅限证据包与被审 SHA；与被审实现无共享上下文）。
+- 被审对象：`audit-and-analysis` 提交 `7ce35e54`（上溯 `06872900`、`624a802c`），产品 `9df2a1a`、文档 `f4559e6`。
+- 第一轮：FAIL，D-01…D-11 共 11 条缺陷（行号、`default`、F-69/70、`ci.yml`、F-73、38 行缺锚点、F-13/50 运行时未标注、归因偏弱等）。
+- 第二轮（`06872900` 后）：11 条全部 ADDRESSED；新增 2 条 Minor（F-70 名称过宽、章节 §7/§8 重复编号）、1 条口径张力（F-29/F-66 属 MFD 却填 `doc_line`）。
+- 第三轮（`7ce35e54` 后）：上述 3 条全部 ADDRESSED，`verdict = PASS`，`round_verdict = all_addressed`，未发现计数/状态/引用矛盾（82 = 52+20+10+0；§9 差异表 60+2−9−1 = 52）。
+- 复核者提示的两处未展开锚点已由实现方定点确认：`scripts/check-doc-links.mjs`（4.9K，`package.json:26-27` 注册 `check:links`/`test:links`）；`ff-docs/zh/guide/pio.md:194` = `path: "/pio/models/live2d/snow_miku/model.json"`。
+- 放行结论：允许进入 G3；G2 残余风险为 6 项运行时面未验证（不宣称 PASS），以及 108 个结构性不同的文档键延后到 G3 Stream A 裁定。
