@@ -184,3 +184,23 @@ python3 scripts/classify.py        # → analysis/classification.{json,tsv}
 ```
 
 分类器末尾的 `OVERRIDES` 是唯一人工裁决点，每条含理由与置信度；修改它必须同步本报告与 `all-prs.tsv`。
+
+## 8. 已发布 Issue 映射
+
+| 内容 | Issue |
+|---|---|
+| umbrella：557 PR 分类 + 12 项采纳候选 | [#64](https://github.com/markd3ng/Suntory/issues/64)（Project #3 item `PVTI_lAHODRFUbM4BtfS4zhMyIls`） |
+| #435 51LA 侧栏统计 | [#52](https://github.com/markd3ng/Suntory/issues/52) |
+| #451 说说 | [#53](https://github.com/markd3ng/Suntory/issues/53) |
+| #473 渐进加载/LQIP | [#54](https://github.com/markd3ng/Suntory/issues/54) |
+| #522 社交链接交互 | [#55](https://github.com/markd3ng/Suntory/issues/55) |
+| #626 赞助页/Markdown | [#56](https://github.com/markd3ng/Suntory/issues/56) |
+| #641 WebGL 壁纸 | [#57](https://github.com/markd3ng/Suntory/issues/57) |
+| #642 管理后台 | [#58](https://github.com/markd3ng/Suntory/issues/58) |
+| #652 Profile 链接样式 | [#59](https://github.com/markd3ng/Suntory/issues/59) |
+| #659 友链截图 | [#60](https://github.com/markd3ng/Suntory/issues/60) |
+| #705 fcircle | [#61](https://github.com/markd3ng/Suntory/issues/61) |
+| #735 iOS 音量 | [#62](https://github.com/markd3ng/Suntory/issues/62) |
+| #738 加密内容元数据 | [#63](https://github.com/markd3ng/Suntory/issues/63) |
+
+镜像：`Skyline-Gazer/Suntory`（`main` = 产品 `759853f8`，`audit-and-analysis` = 本文档分支）。`Skyline-Gazer/Firefly-Docs` 是 VitePress 用户文档站，不放入内部审计报告。
