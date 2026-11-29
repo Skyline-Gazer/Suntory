@@ -15,7 +15,7 @@ scripts/generate-github-card-data.ts   # GitHub 卡片数据缓存
 → scripts/run-pagefind.ts              # Pagefind 索引（dist/）
 ```
 
-- `astro build` 会全量拷贝 `public/`，与功能开关无关；`prune-pio-assets.ts` 在此之后按 `pioConfig` 删除未用资产（Live2D 关 → 删 `dist/pio/models/live2d` 与孤儿 chunk；Spine 关 → 删 `dist/pio/models/spine` 与 `dist/pio/static`；全关 → 删整个 `dist/pio`，约省 15 MiB）。
+- `astro build` 会全量拷贝 `public/`，与功能开关无关；`prune-pio-assets.ts` 在此之后按 `pioConfig` 删除未用资产（Live2D 关 → 删 `dist/pio/models/live2d` 与孤儿 chunk；Spine 关 → 删 `dist/pio/models/spine` 与 `dist/pio/static`；全关 → 删整个 `dist/pio`）。仓库不再内置任何 `public/pio/` 资源（见 [`asset-provenance.md`](asset-provenance.md)），该步骤只清理用户自备资源。
 - 第 1 步（GitHub 卡片数据）与第 3 步（VNDB 封面）会请求外部 API；离线构建时这两个脚本可能失败，但失败不阻断（脚本自带容错）。GitHub 卡片数据的产物用已提交的缓存（`src/constants/github-card-data.json`）；VNDB 封面不入库（`public/vndb-covers/` 为 gitignored 构建产物），离线构建没有已提交的封面缓存可用。
 
 ## 部署目标

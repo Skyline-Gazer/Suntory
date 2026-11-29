@@ -27,7 +27,7 @@
 ## 看板娘（pio）
 
 - 配置：`pioConfig` → `live2dWidgetConfig`（Live2D）、`spineModelConfig`（Spine）。
-- 入口：`src/components/features/Live2DWidget.astro`、`SpineModel.astro`；模型目录 `public/pio/models/` 已在基线按许可裁剪删除（见 README「项目定位」），`public/pio/static/` 仍在。
+- 入口：`src/components/features/Live2DWidget.astro`、`SpineModel.astro`；演示模型与 Spine 运行时均已按许可移除（`1f57a0d` 与当前 G1 清理，见 [`asset-provenance.md`](asset-provenance.md)）。启用时自备资源放在 `public/pio/`（Spine 运行时需自行取得 Esoteric Software 授权）。
 - 关闭：`scripts/prune-pio-assets.ts` 在构建后从 `dist/` 删除未用模型目录与孤儿 chunk（两者全关时约省 15 MiB）。
 
 ## 加密文章

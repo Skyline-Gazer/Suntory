@@ -187,10 +187,11 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			// 组件专属配置（广告内容直接在此配置）
 			specificConfig: {
 				ad: {
+					// 上游广告图与联盟链接已随基线移除（见 docs/asset-provenance.md），启用前替换为自己的图与链接
 					image: {
-						src: "/assets/images/ad/ad1.webp",
+						src: "",
 						alt: "广告横幅",
-						link: "https://haoka.lot-ml.com/plugreg.html?agentid=1423316",
+						link: "",
 						external: true,
 					},
 					// 是否允许关闭广告
