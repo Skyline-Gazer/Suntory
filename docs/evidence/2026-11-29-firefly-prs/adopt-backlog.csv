@@ -1,0 +1,14 @@
+source_prs,feature,suntory_target,scale,gap_evidence,upstream_scale_additions_files
+#435,feat(sidebar/widget): add 51LA visitor statistics sidebar widget,src/config/sidebarConfig.ts; src/components/organisms/SideBar.astro (componentMap); new src/components/organisms/LaStats.astro; src/i18n/i18nKey.ts,S,no 51LA widget; UmamiStats exists only,"+263/-0, 13f"
+#451,feat: add shuoshuo micro-posts,src/content.config.ts (collection); new src/pages/shuoshuo.astro; src/components/organisms/SideBar.astro; src/config/sidebarConfig.ts,M,moments only; no shuoshuo collection or latest-widget,"+501/-1, 19f"
+#473,feat: 支持图片渐进式加载并添加控制开关,src/components/molecules/ImageWrapper.astro; src/config/imageBloomConfig.ts; src/constants/lqips.json (new); src/utils/image-bloom.ts,M,blur-up only; no LQIP map or progressive toggle,"+244/-30, 20f"
+#522,Feat/social link interaction,src/config/profileConfig.ts; src/components/organisms/Profile.astro; src/utils/copy-page-link.ts,M,links are plain anchors; no copy/share interactions,"+627/-63, 6f"
+#626,feat: 打赏页面的收款方式支持markdown,src/pages/sponsor.astro (new); src/config/sponsorConfig.ts (new); also #64/#349 merged sponsor page+avatar,M,no sponsor page/config at all,"+51/-8, 2f"
+#641,feat: 增加 WebGL 动态壁纸支持,src/components/organisms/BannerStage.astro; src/config (banner/wallpaper); new shader asset route,L,BannerStage has css/image/video modes only,"+1222/-94, 33f"
+#642,增加后台控制面板,new admin/ app; schemas generated from src/config/* and src/content.config.ts,XL,no admin backend; supersedes closed admin PR cluster around #479,"+10082/-111, 94f"
+#652,feat(profile): Profile 链接支持图标/横幅两种样式并可在设置面板切换,src/config/profileConfig.ts; src/components/organisms/Profile.astro; src/components/organisms/DisplaySettings.svelte,M,single link style; no style switch,"+292/-41, 19f"
+#659,feat: 为友链页面添加截图功能并优化样式,src/pages/friends.astro; src/components/organisms/FriendSection.svelte; new src/utils/screenshot-utils.ts,S,no export action (html-to-image would be a new dep),"+130/-33, 4f"
+#705,feat(fcircle): 新增友链朋友圈页面，构建时自动拉取友链 RSS & Astro,src/config/friendsConfig.ts; new src/pages/fcircle.astro; build-time RSS fetch util,L,friends page is static; no RSS aggregation,"+1865/-8, 34f"
+#735,fix(player): 修复移动端 iOS/iPadOS 播放器音量调节失效问题,"src/utils/music/music-runtime.ts:354,588",S,sets HTMLAudioElement.volume only; no WebAudio gain fallback for iOS,"+189/-51, 3f"
+#738,fix(seo): keep protected-post metadata out of public surfaces,src/config/sitemapFilter.ts; src/integration/index.ts:763; src/layouts/Layout.astro; src/utils/feed.ts,M,sitemap filter ignores password posts; OG/meta emitted for encrypted posts,"+138/-24, 15f"
+"#64,#65,#349",Sponsor page (base + payout links + avatar),src/pages/sponsor.astro; src/config/sponsorConfig.ts,M,"merged upstream, capability absent in Suntory",see merged PRs 64/65/349
