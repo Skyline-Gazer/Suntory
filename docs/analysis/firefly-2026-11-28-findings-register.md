@@ -124,5 +124,26 @@ PluginsScout（src/plugins 21 + astro.config 插件序）已裁决并入：F2→
 | FF-44 | VERIFIED_STATIC | **CONFIRMED** | `diagram-panzoom-script.js:30-31,337-342` reinit 将 `pzInit` 置回 `"false"` 而无对应 `removeEventListener` → k 次失败重试留下 k 份 pointer/dblclick 处理器与 detached img；修复 = per-init `AbortController` |
 | FF-46 | VERIFIED_STATIC | **CONFIRMED_STATIC** | `?raw` 脚本段无法 bundle，维持静态证明（`rehype-plantuml.mjs:19`、`rehype-component-github-card.mjs:30` 的 `Math.random()`） |
 | — | 注记 | **结案** | RSS item pubDate `1970-01-02` = `src/content/posts/encrypted-demo.md:6` demo 故意值，非日期解析缺陷；FF-3 根因 = `pnpm-workspace.yaml:6-7` 的 `minimumReleaseAgeExclude` 未覆盖 2026-11-21 发布的 `@mermanjs/*` 0.11.0 平台二进制 × npmmirror 缺 0.11.0（registry/policy 交互，非 pnpm 或锁文件缺陷）；FF-12 = 全仓仅 1 个 Playwright spec（8/8 通过） |
+| FF-3 | VERIFIED_RUNTIME | **CONFIRMED + 扩围** | 豁免需 **9 条**而非 3 条：`@mermanjs/node` 本体 + 8 个平台二进制变体（`{,-darwin-x64,-linux-arm64-musl,-win32-x64-msvc,…}`）；#739 只追加精确版本豁免，不放宽 `minimumReleaseAge` 全局策略 |
+| FF-5 | VERIFIED_STATIC | **CONFIRMED + 补漏项** | 原行只列 title/description/URL；实测另两处明文外泄：相册条目 description、`PostCard.astro` 取 `remarkPluginFrontmatter.excerpt`（加密文章摘要仍进卡片）→ 均随 #738 收敛 |
+| FF-7 | VERIFIED_STATIC | **REVISED（路径与性质）** | 位置应为 `src/pages/[...page].astro`（原行写 `src/pages/posts/[...page].astro`）；且 `siteConfig.pagination` 无 `responsive` 键（`src/types/siteConfig.ts:222-224` 只有 `postsPerPage`）→ 缺陷是「引用不存在的配置项 + 恒真分支」，不是「漏了插值」。修复不新增配置项（避免 feature 扩围），改为删除永不生效的注释与恒真 `if`，脚本本体保留（`device-*` 类确由 `src/styles/main.css:668-676` 的 `.pagination-info` 消费）|
+| FF-12 | VERIFIED_RUNTIME | **REVISED（行号 / 拆分）** | `playwright.config.ts` 的 `testDir`/`testMatch` 在 `:7-8`（原行 `:9-10`）；crypto-utils 单测因披露窗口不随公开 PR 提交，仅留本地分支；#740 附 `src/utils/date-utils.test.ts`（6 tests）并在 `package.json` 增加 `test:unit` |
+| FF-13 | VERIFIED_STATIC | **CONFIRMED + 单点修法 + 评审追加** | 不一致点确为 5 处（`content-utils.ts:166` 无 trim vs `:198-203` 有 trim、`url-utils.ts:44`、`pages/tags/index.astro:36,78`、`ArchivePanel.astro:132,228,238`）→ 只在 schema transform 修一处即覆盖全部消费点。上游评审追加三项并已修复：① 同篇内仅空白差异的标签合并后被重复累加（1 篇显示 3 篇）→ transform 内 `new Set` 按篇去重；② `getTagList`/`getCategoryList` 用普通对象聚合，`constructor` 类标签名读到继承属性后递增得 `NaN` → 改 `Object.create(null)`；③ `remark-wiki-link.js:391-393` 经 gray-matter 直读原始 frontmatter，绕过 transform → 该处同步 trim/去空/去重 |
+| FF-28 | VERIFIED_STATIC | **REVISED（撤销「死分支」）** | `enable` 类型为 `boolean \| { desktop, mobile }`（`src/types/backgroundWallpaper.ts:46-52,55-61`），默认配置 `src/config/backgroundWallpaper.ts:141,150` 即使用对象形态 → 对象分支是活代码，原行「死代码」措辞撤销。真实缺陷仅越型 `null`（越型手改，非可配置值），同形另有 `setting-utils.ts:650-658`、`:708-716`。修复 = 模块级 `resolveDeviceEnable` 归一化（waves 缺省 `false`、gradient 缺省 `true`，保持原语义）+ 两处 `!== null` 守卫 |
+| FF-32 | VERIFIED_STATIC | **CONFIRMED + 扩围** | 哨兵不止 `__archive__`（4 处），另有 `__categories__`（4 处），且 home pill 以空串 `data-category-name=""` 命中；修复 = 特殊 pill 改用独立属性 `data-special-pill="archive|categories"`，构造上不可与真实分类名碰撞（`data-category-name=""` 仍只命中 home pill）|
 
 对 §六 汇总的修正：可改 29 → 28（FF-36 撤销），Bullet 措辞「子路径字体删源」删除，「className 子串误配」改为「mermaid className 双形态归一不一致」。Build&Assets 轨道成员变为 FF-17/21/35/37/46。
+
+## 八、Finding ↔ 处置载体（2026-11-29）
+
+四支上游 PR 均从基线 `5de25c40cf` 切出，互不依赖；SHA 记录的是提交时的分支 HEAD，验收证据对应这些 SHA 而非本文档分支。
+
+| 载体 | 分支 @ HEAD | Finding | 状态 |
+|------|-------------|---------|------|
+| CuteLeaf/Firefly **#738** | `ff/privacy-seo` @ `00e5a557`（含前置 `e875b99c`） | FF-5 | OPEN；Sourcery 8 条意见：①③⑤⑥⑦ 已 resolved，②④⑧ 属维护者判断；仓库 workflow 待维护者批准 |
+| CuteLeaf/Firefly **#739** | `ff/toolchain-merman` @ `8c1d5cd4` | FF-3 | OPEN；同上 |
+| CuteLeaf/Firefly **#740** | `ff/toolchain-ci` @ `bbc88135` | FF-6、FF-12 | OPEN；同上 |
+| CuteLeaf/Firefly **#741** | `ff/config-taxonomy` @ `fc366524`（前置 `0cae7190`） | FF-7、FF-13、FF-28、FF-32 | OPEN；Sourcery 3 条 inline 已在 `fc366524` 修复并 resolved；同上 |
+| 不公开（待披露） | 本地 `ff/security` @ `481a1d81` | FF-1、FF-2、FF-4、FF-10 | coordinated disclosure 进行中（Owner 邮件待发），机制细节不在公开文档记录 |
+
+每支 PR 的验证口径一致：`corepack pnpm run check` = 0 errors / 0 warnings / 0 hints，`astro build` 成功，改动文件 `biome check` 无建议，并以临时 fixture 断言修复效果（fixture 验证后删除，不入库）。
