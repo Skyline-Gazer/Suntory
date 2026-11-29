@@ -1,0 +1,662 @@
+{
+ "_meta": {
+  "captured_at": "2026-11-29T06:00:00Z (UTC, live GraphQL read-back)",
+  "note": "Item count measured live on 2026-11-29; earlier planning notes recorded 15/17 items from stale local snapshots (see SPEC §11.2 勘误).",
+  "redaction": "All GraphQL ids removed: project node id, item node ids, field ids and single-select option ids. No placeholder or truncated id is retained. Project board is private (public:false) while the repository is public, so per Owner 修订指令 6（不发布私有 Project 数据）only counts, names, issue numbers, states and public issue URLs are kept.",
+  "source": "POST https://api.github.com/graphql  query{user(login:\"markd3ng\"){projectV2(number:3){...}}}"
+ },
+ "project": {
+  "closed": false,
+  "fields": {
+   "nodes": [
+    {
+     "dataType": "TITLE",
+     "name": "Title"
+    },
+    {
+     "dataType": "ASSIGNEES",
+     "name": "Assignees"
+    },
+    {
+     "dataType": "SINGLE_SELECT",
+     "name": "Status",
+     "options": [
+      {
+       "name": "Todo"
+      },
+      {
+       "name": "In Progress"
+      },
+      {
+       "name": "Done"
+      }
+     ]
+    },
+    {
+     "dataType": "LABELS",
+     "name": "Labels"
+    },
+    {
+     "dataType": "LINKED_PULL_REQUESTS",
+     "name": "Linked pull requests"
+    },
+    {
+     "dataType": "MILESTONE",
+     "name": "Milestone"
+    },
+    {
+     "dataType": "REPOSITORY",
+     "name": "Repository"
+    },
+    {
+     "dataType": "REVIEWERS",
+     "name": "Reviewers"
+    },
+    {
+     "dataType": "PARENT_ISSUE",
+     "name": "Parent issue"
+    },
+    {
+     "dataType": "SUB_ISSUES_PROGRESS",
+     "name": "Sub-issues progress"
+    },
+    {
+     "dataType": "CREATED",
+     "name": "Created"
+    },
+    {
+     "dataType": "UPDATED",
+     "name": "Updated"
+    }
+   ]
+  },
+  "items": {
+   "nodes": [
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/1",
+      "number": 1,
+      "state": "CLOSED",
+      "title": "Baseline Quality Audit — Full Repository Coverage"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Done"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/2",
+      "number": 2,
+      "state": "OPEN",
+      "title": "R1 Audit Existing Content Architecture"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/3",
+      "number": 3,
+      "state": "OPEN",
+      "title": "R2 Consolidate Content Schema Design"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/4",
+      "number": 4,
+      "state": "OPEN",
+      "title": "R3 Review Assets, Data & Configuration"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Todo"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/5",
+      "number": 5,
+      "state": "OPEN",
+      "title": "R4 Research Cross-Mode Build Compatibility"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Todo"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/6",
+      "number": 6,
+      "state": "OPEN",
+      "title": "R5 Evaluate Unified Content Architecture"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/7",
+      "number": 7,
+      "state": "OPEN",
+      "title": "R6 Produce SPEC, ADR & Research Report"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/8",
+      "number": 8,
+      "state": "CLOSED",
+      "title": "Engineering Working Document & Evidence Governance"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Done"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/9",
+      "number": 9,
+      "state": "CLOSED",
+      "title": "Batch A — Security and user-file integrity"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Done"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/10",
+      "number": 10,
+      "state": "CLOSED",
+      "title": "Batch B — Content, Markdown and URL correctness"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Done"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/11",
+      "number": 11,
+      "state": "CLOSED",
+      "title": "Batch C — Runtime, lifecycle and UI correctness"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Done"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/12",
+      "number": 12,
+      "state": "CLOSED",
+      "title": "Batch D — Integration, CLI and package correctness"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Done"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/13",
+      "number": 13,
+      "state": "CLOSED",
+      "title": "Batch E — Engineering, tests and CI reliability"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Done"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/14",
+      "number": 14,
+      "state": "CLOSED",
+      "title": "Batch F — Documentation, demo and safe lean cleanup"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Done"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/15",
+      "number": 15,
+      "state": "OPEN",
+      "title": "Upstream Tracking — Firefly candidate base, Shirone integration and selective adoption"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/35",
+      "number": 35,
+      "state": "OPEN",
+      "title": "Firefly — Full Baseline Audit & Feature Inventory"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/36",
+      "number": 36,
+      "state": "OPEN",
+      "title": "Firefly + Shirone — Hugo-like Theme Integration Research & PoC"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/39",
+      "number": 39,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-1/2/4/10 owner-controlled disclosure"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/40",
+      "number": 40,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-5/16/33 privacy and SEO"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/41",
+      "number": 41,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-3 toolchain pinning"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/42",
+      "number": 42,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-6/12 toolchain and CI"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/43",
+      "number": 43,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-7/13/28/32 configuration and taxonomy"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/44",
+      "number": 44,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-8/15/20/44 client lifecycle"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/45",
+      "number": 45,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-9/26/27 accessibility"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/46",
+      "number": 46,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-11/14/29 external data"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/47",
+      "number": 47,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-18/34/38/39/40/41/42/43 Markdown and feed"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/48",
+      "number": 48,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-22/23/24/25/30/45 documentation and lean cleanup"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/49",
+      "number": 49,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-17/21/35/37/46 build and assets"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "In Progress"
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "html_url": "https://github.com/markd3ng/Suntory/issues/50",
+      "number": 50,
+      "state": "OPEN",
+      "title": "Firefly remediation — FF-19/31 product decision"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {
+        "field": {
+         "name": "Status"
+        },
+        "name": "Todo"
+       }
+      ]
+     }
+    }
+   ],
+   "totalCount": 29
+  },
+  "number": 3,
+  "public": false,
+  "title": "Suntory Development"
+ }
+}

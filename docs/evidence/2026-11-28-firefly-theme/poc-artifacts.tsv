@@ -1,0 +1,10 @@
+# poc-artifacts.tsv — Track B PoC 产物保全清单（2026-11-29）
+# 来源分支：research/firefly-theme-track-b @ 47db07a42d4bf26fc68905b07f09241b5da17c98（孤儿根提交，2 文件，不新建、不删除）
+# 来源工作树：omp worktree `suntory-track-b-firefly`，HEAD e04a603538b06b05bcfa0bcd84396519e9de37b1（git show --stat = 35 files, +1025/−563）
+# patch 目标树：CuteLeaf/Firefly @ 5de25c40cf3778451107dd2508e869536dac27ad，tree f17a49fb…
+# 泄漏扫描（对复制副本重跑，2026-11-29）：(a) 'GIT binary patch' 命中 1 = PoC 自产 prism.png（literal 11415，其后 literal 0），'Binary files' 0；(b) README 漏洞细节词（XSS|sessionStorage|PBKDF2|salt|绕过|漏洞|FF-[0-9]+）0 命中；(c) 凭据词（token|ghp_|secret|api_key|projectsV2|node id）5 文件全 0；(d) 私有引用（Suntory|markd3ng|pull/|issues/|a249eec1）patch+README 全 0 → 四项审计全清
+file	sha256	source-commit	source-branch	leak-scan
+firefly-theme-track-b.patch	002d03f8a9defd69e0070a3538ad3ca24c5a18fb9aa60dc2d668cae3f81c99c8	47db07a42d4bf26fc68905b07f09241b5da17c98	research/firefly-theme-track-b	clean
+run.sh	036f2f7114455d959ac6989c4c168b4e581ed93ae7019a4919bdb7b4ee70f793	e04a603538b06b05bcfa0bcd84396519e9de37b1	worktree suntory-track-b-firefly @ e04a6035（committed, poc/）	clean
+browser.mjs	9ad2c6f9a51d68c0024b0bff6ec89a2d8fb54d3ce3d7a23126734e726d5961b2	e04a603538b06b05bcfa0bcd84396519e9de37b1	worktree suntory-track-b-firefly @ e04a6035（committed, poc/）	clean
+inventory.mjs	3c6edf8e88ecfeb96ab63244a449010f36948a11b548c3cb2c1578bc1dabe1c4	e04a603538b06b05bcfa0bcd84396519e9de37b1	worktree suntory-track-b-firefly @ e04a6035（committed, poc/）	clean
