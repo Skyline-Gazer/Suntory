@@ -175,6 +175,11 @@ PluginsScout（src/plugins 21 + astro.config 插件序）已裁决并入：F2→
 
 FF-36 已于第一批 REFUTED，不进入 #747 改动；§八 表头「四支」为 2026-11-29 前段快照，下述第三批为完整增补。
 
+#### 产品契约调查（FF-19 / FF-31，仅调查，不改代码）
+
+- FF-19：`src/utils/feed-utils.ts:133-137` 用 `sanitize-html` 默认允许标签集（仅追加 `img`）清洗正文；默认属性集不含 `class`/`style`，所以 Shiki 生成的 `<span class=… style=…>` 被剥成纯文本，代码文字保留但高亮降级。可选口径：A 接受 feed 内无高亮（现状）；B 仅对代码 span 白名单 `class`（不引入任意 `style`）；C feed 正文改为纯文本频道。需 Owner 选择，不擅自改输出契约。
+- FF-31：about 卡片的 description/language/avatar/license 由 `scripts/generate-github-card-data.ts` 在构建期缓存；`src/components/features/GithubCardManager.astro:62-73` 在浏览器运行时按仓库请求一次 `api.github.com`（5s 超时、`no-referrer`、每会话去重 + 24h localStorage 缓存，失败回退静态值）。sponsor 头像来自 `src/config/sponsorConfig.ts:66` 的示例 `weavatar.com` 地址，属内容配置。booknav 的 favicon 由 `src/config/booknavConfig.ts:12-21` 默认启用，端点 `https://a.favicon.im/{domain}` 可替换或关闭，仅在条目未填 icon 时调用。需 Owner 决定这三类外部请求的接受度；未获决策前不改代码。
+
 ## 八、Finding ↔ 处置载体（2026-11-29）
 
 四支上游 PR 均从基线 `5de25c40cf` 切出，互不依赖；SHA 记录的是提交时的分支 HEAD，验收证据对应这些 SHA 而非本文档分支。
