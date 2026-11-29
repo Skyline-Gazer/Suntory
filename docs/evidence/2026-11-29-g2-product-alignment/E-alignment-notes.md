@@ -15,15 +15,15 @@
 
 | 类别 | 特征数 | MATCH | MISMATCH | MISSING_FROM_DOCS | MISSING_FROM_CODE |
 |---|---|---|---|---|---|
-| C1 站点与全局配置 | 10 | 9 | 0 | 1 | 0 |
-| C2 布局、导航与外观 | 19 | 16 | 1 | 2 | 0 |
-| C3 内容、文章与 Markdown | 16 | 16 | 0 | 0 | 0 |
-| C4 页面模块 | 14 | 9 | 1 | 4 | 0 |
-| C5 媒体、特效与看板娘 | 7 | 3 | 3 | 1 | 0 |
-| C6 输出、集成与工程 | 15 | 7 | 6 | 2 | 0 |
-| **合计** | **81** | **60** | **11** | **10** | **0** |
+| C1 站点与全局配置 | 10 | 8 | 1 | 1 | 0 |
+| C2 布局、导航与外观 | 19 | 15 | 2 | 2 | 0 |
+| C3 内容、文章与 Markdown | 16 | 13 | 3 | 0 | 0 |
+| C4 页面模块 | 14 | 6 | 4 | 4 | 0 |
+| C5 媒体、特效与看板娘 | 7 | 2 | 4 | 1 | 0 |
+| C6 输出、集成与工程 | 16 | 8 | 6 | 2 | 0 |
+| **合计** | **82** | **52** | **20** | **10** | **0** |
 
-逐行证据见 `E-feature-inventory.csv`（`code_entry` 形如 `path:line`，可在 `9df2a1a` 直接打开）。
+逐行证据见 `E-feature-inventory.csv`：`code_entry` 为 `path:line`（整文件即功能单元时给 `path` 或文件内区间），`doc_line` 为 `ff-docs@f4559e6` 的 `zh/guide/<页>:行`（`en` 同页镜像，已知差异仅在 F-69 的 259 行），`evidence_grade` 逐行给出等级。全部引用可在固定 SHA 直接打开。
 
 ## 键级覆盖（配置叶键 → 文档）
 
@@ -37,16 +37,16 @@
 
 | ID | 缺陷 | 证据 | 等级 |
 |---|---|---|---|
-| G2-01 | `siteConfig.analytics.*` 的文档路径不存在：代码把分析配置独立为 `src/config/analyticsConfig.ts`，`siteConfig` 无 `analytics` 键；照文档改 `siteConfig.ts` 会静默失效 | `ff-docs@f4559e6:zh/guide/site.md:326-380`；`9df2a1a:src/config/analyticsConfig.ts`；`grep analytics src/config/siteConfig.ts` 无结果 | `VERIFIED_STATIC` |
+| G2-01 | `siteConfig.analytics.*` 的文档路径不存在：代码把分析配置独立为 `src/config/analyticsConfig.ts`，`siteConfig` 无 `analytics` 键；照文档改 `siteConfig.ts` 会静默失效 | `ff-docs@f4559e6:zh/guide/site.md:325-380`；`9df2a1a:src/config/analyticsConfig.ts`；`grep analytics src/config/siteConfig.ts` 无结果 | `VERIFIED_STATIC` |
 | G2-02 | `en/guide/deploy.md` 的 GitHub Pages workflow 引用 4 个不存在的 action：`actions/checkout@v4`、`pnpm/action-setup@v4`、`actions/setup-node@v4`、`actions/upload-pages-artifact@v3`；`zh` 页缺该 YAML。照抄必失败 | `ff-docs@f4559e6:en/guide/deploy.md:102,105,108,120`（`grep -c` 对四条各命中 1） | `VERIFIED_STATIC` |
-| G2-03 | 出厂默认值内嵌作者个人标识：`vndb.userId`、`mal.username`、`mal.clientId`（且字面量含前导制表符）、`bangumi.userId`；文档默认列均为空 | `9df2a1a:src/config/siteConfig.ts:271,295,315,317`；`zh/guide/site.md:312-317` | `VERIFIED_STATIC` |
+| G2-03 | 出厂默认值内嵌作者个人标识：`vndb.userId`、`mal.username`、`mal.clientId`（且字面量含前导制表符）、`bangumi.userId`；文档默认列均为空 | `9df2a1a:src/config/siteConfig.ts:271,295,315,317`；`zh/guide/site.md:300,315`；`zh/guide/myanimelist.md:58-59` | `VERIFIED_STATIC` |
 | G2-04 | Bangumi 默认 API 域名漂移：代码 `https://api.bangumi.pro`，文档 `https://api.bangumi.one`（`subjectBaseUrl` 同） | `9df2a1a:src/config/siteConfig.ts:277,279`；`zh/guide/site.md:300-302` | `VERIFIED_STATIC` |
 | G2-05 | 默认值漂移（10 项）：`card.border` false/true、`navbar.title` "Firefly Blog"/"Firefly"、`navbar.navbarMode` dynamic/fixed、`postListLayout.tagsPosition` bottom/meta、`meta.tagCount` 3/1、`meta.showWords` 与 `showReadingTime` false/true、`post.generateOgImages` true/false、`pluginLanguageBadge.enable` true/false、`imageOptimization.noReferrerDomains` 4 域名/[] | 见 `E-feature-inventory.csv` 对应行；逐键比对脚本输出 20 条精确键命中中的 10 条真实漂移（其余为「见下方」「默认官方 API」等非字面默认） | `VERIFIED_STATIC` |
-| G2-06 | NSFW 策略漂移（3 项）：`bangumi.nsfw` hide/off、`vndb.nsfw` hide/blur、`mal.nsfw` hide/off | `siteConfig.ts:289,309,325`；`site.md:305,321` 及 MAL 段 | `VERIFIED_STATIC` |
-| G2-07 | 看板娘默认路径指向已删除资产：`spineModelConfig.model.path=/pio/models/spine/firefly/1310.json`、`live2dWidgetConfig.model[0].path=/pio/models/live2d/snow_miku/model.json`；`public/pio/` 已在 G1-E 移除，文档示例仍用同一路径 | `pioConfig.ts:11,93`；`zh/guide/pio.md:23,82,163`；G1-E 资产台账 | `VERIFIED_STATIC` |
+| G2-06 | NSFW 策略漂移（3 项）：`bangumi.nsfw` hide/off、`vndb.nsfw` hide/blur、`mal.nsfw` hide/off | `siteConfig.ts:289,309,325`；`site.md:305,321`；`myanimelist.md:63` | `VERIFIED_STATIC` |
+| G2-07 | 看板娘默认路径指向已删除资产：`spineModelConfig.model.path=/pio/models/spine/firefly/1310.json`、`live2dWidgetConfig.model[0].path=/pio/models/live2d/snow_miku/model.json`；`public/pio/` 已在 G1-E 移除，文档示例仍用同一路径 | `pioConfig.ts:11,93`；`zh/guide/pio.md:23,82,163,194`；G1-E 资产台账 | `VERIFIED_STATIC` |
 | G2-08 | G1-E 清空广告位与收款码后文档未同步：`ad.md` 仍写「配置图片与链接」，`sponsor.md` 仍写收款码路径 | `sidebarConfig.ts:189`、`sponsorConfig.ts` vs `zh/guide/ad.md`、`zh/guide/sponsor.md` | `VERIFIED_STATIC` |
 | G2-09 | `pages.bangumi` 默认值文档自相矛盾（site.md `true` / bangumi.md `false`）；代码为 `false` | `zh/guide/site.md`#页面开关、`zh/guide/bangumi.md`#配置参考、`siteConfig.ts:31` | `VERIFIED_STATIC` |
-| G2-10 | 代码独有功能缺文档（10 项）：404、归档、分类/标签/系列聚合、留言板、关于页、llms.txt、两个 JSON API、Swup 过渡、入场动画、设置持久化/主题色注入 | `E-feature-inventory.csv` 中 `MISSING_FROM_DOCS` 行 | `VERIFIED_STATIC` |
+| G2-10 | 代码独有功能缺文档（10 项）：404、归档、分类/标签/系列聚合、留言板、关于页、设置持久化/主题色注入、Swup 过渡、入场动画、`/api/allPostMeta.json`、仓库许可与上游署名 | `E-feature-inventory.csv` 中 `MISSING_FROM_DOCS` 行 | `VERIFIED_STATIC` |
 | G2-11 | 文档站品牌仍为上游：99 处 `Firefly`、0 处 `Suntory`；`.vitepress/config.ts` 元信息/页脚/edit 链接/统计 ID 全为上游；截图与示例外链为上游站点 | `B-notes.md` §d.2 S-1…S-9 | `VERIFIED_STATIC` |
 | G2-12 | 文档缺工程入口说明：Playwright 仅 `testMatch` 两项、`check:links`/`test:links` 脚本、CI job 拓扑、离线图标表 `icons-data.json` 均无指南页说明 | `playwright.config.ts:7-9`、`package.json` scripts、`src/constants/icons-data.json` | `VERIFIED_STATIC` |
 
@@ -73,3 +73,23 @@
 4. `analyticsConfig` 四家脚本在启用后的实际注入顺序与 Swup 重跑行为。
 5. 文档独有声明中无法由静态代码判定的部分（构建耗时、平台限制、UI 截图）——保持 `INFERRED`。
 6. 上游 24 个 open Issue 与 30 个 open PR 是否已被 Suntory 现状覆盖——G3 处理。
+## 复核后修订（v1.1，2026-11-29）
+
+独立复核（固定 SHA 重推）发现下列问题，已逐项修订并重算：
+
+| # | 复核发现 | 修订 |
+|---|---|---|
+| R-01 | 16 行 `code_entry` 指向 `siteConfig.ts` 无关行段（F-01/02/03/04/07/09/11/30/31/32/36/37/53/54/55/56） | 按 `9df2a1a` 实际行段重写（navbar 103-132、themeColor 68-74、pageWidth/card 76-87、siteStartDate 134-139、postListLayout 160-217、pagination 219-223、post 226-260、bilibili 262-266、bangumi 268-290、vndb 292-310、mal 312-326、imageOptimization 328-350、lang 361） |
+| R-02 | `default` 列与代码真值矛盾：F-02 写 `hue 10/auto`（实为 165/system），F-53…F-56 写「空」（实为非空演示值） | 按代码字面量重填，并把内嵌作者标识在 F-54/55/56 显式标为 G2-03 |
+| R-03 | F-69 `llms.txt` 判 `MISSING_FROM_DOCS` 不成立 | `site.md:266`（en `:259`）已说明生成内容 → 改判 `MATCH` |
+| R-04 | F-70 整域判缺文档过宽 | 拆分为 F-70 `/api/dynamic.json`（`MATCH`，`dynamic.md:53,69,105-106`）与 F-82 `/api/allPostMeta.json`（`MISSING_FROM_DOCS`） |
+| R-05 | F-75/F-81 引用不存在的 `.github/workflows/ci.yml` | 改为实际存在的 `build.yml`/`biome.yml`/`deploy.yml` |
+| R-06 | F-68 `code_entry` 非 `path:line` | 改为 `astro.config.mjs:78-131,354` |
+| R-07 | F-73 无代码锚点却判 `MATCH` | 保留 `MATCH` 但等级降为 `INFERRED`，并在 `evidence` 说明「仅基于文档自洽」 |
+| R-08 | 与自身缺陷冲突的 `MATCH`：F-03（card.border）、F-11（navbar.title/navbarMode）、F-30（tagsPosition/tagCount/showWords/showReadingTime）、F-36（generateOgImages）、F-38（pluginLanguageBadge）、F-54/55/56（G2-03/04/06/09）、F-64（noReferrerDomains） | 全部改判 `MISMATCH`，逐行写入对应缺陷编号 |
+| R-09 | F-80「许可证与上游署名」把文章许可证文档当仓库许可证证据 | 改判 `MISSING_FROM_DOCS`（用户指南 `license.md` 讲的是 `licenseConfig`，即 F-43） |
+| R-10 | 38 个 `MATCH` 行 `evidence` 只有文件名 | 新增 `doc_line` 与 `evidence_grade` 两列，全量补行号锚点；无文档行仅有代码的 11 行显式留空并在 `evidence` 说明 |
+| R-11 | 残余未知 #2/#3 覆盖的 F-13/F-50 仍判 `MATCH` | `evidence_grade` 注明「配置层 `VERIFIED_STATIC`；运行时 `NOT_VERIFIED`」，`MATCH` 仅限配置与文档一致 |
+| R-12 | F-22/F-61/F-62 归因写成「文档-代码不一致」偏弱 | 归因改为默认值未同步（F-22）与资产已删（F-61/F-62）：文档与代码的路径字面量一致，冲突对象是仓库文件系统 |
+
+修订后计数：**82 个功能域，52 MATCH / 20 MISMATCH / 10 MISSING_FROM_DOCS / 0 MISSING_FROM_CODE**；`10+19+16+14+7+16 = 82`。MISMATCH 按类型分：默认值漂移 **9**（F-03/11/30/36/38/54/55/56/64）、G1-E 资产清理未同步 **4**（F-22/59/61/62）、文档键路径错误 **1**（F-71）、文档站内容缺陷 **1**（F-72）、文档覆盖不足 **5**（F-65/75/76/78/81），合计 20。
