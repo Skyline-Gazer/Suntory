@@ -5,7 +5,7 @@
 - 上游基线：`CuteLeaf/Firefly@5de25c40cf3778451107dd2508e869536dac27ad`（`9df2a1a` 的祖先；`ahead 6 / behind 0`）
 - 审计文档仓：`markd3ng/Suntory@audit-and-analysis`
 - 结论：**82 个功能域中 52 MATCH / 20 MISMATCH / 10 MISSING_FROM_DOCS / 0 MISSING_FROM_CODE**；无「文档声称存在但代码缺失」的功能。
-- 本版为 v1 的复核修订（v1 → v1.1 差异见 §7）。修订由独立复核在固定 SHA 上逐行重推触发，未改变判定口径。
+- 本版为 v1 的复核修订（v1 → v1.1 差异见 §9）。修订由独立复核在固定 SHA 上逐行重推触发，未改变判定口径。
 
 ## 1. 状态与证据等级
 
@@ -16,7 +16,7 @@
 | `MISSING_FROM_DOCS` | 代码已实现且有用户可见入口，zh 与 en 指南均无对应页或段落 |
 | `MISSING_FROM_CODE` | 文档描述的功能在代码中不存在 |
 
-证据等级（逐行在 `evidence_grade` 列）：`VERIFIED_STATIC` = 固定 SHA 文件内容；`VERIFIED_RUNTIME` = `9df2a1a` 构建与 `dist` 产物检查（G1-D/G1-E 验收）；`INFERRED` = 文档独有声明；`NOT_VERIFIED` = 未执行。仅配置层一致的 `MATCH` 会在该列注明运行时未验证（F-13、F-50）。
+证据等级（逐行在 `evidence_grade` 列）：`VERIFIED_STATIC` = 固定 SHA 文件内容；`VERIFIED_RUNTIME` = `9df2a1a` 构建与 `dist` 产物检查（G1-D/G1-E 验收）；`INFERRED` = 文档独有声明；`NOT_VERIFIED` = 未执行。仅配置层一致的 `MATCH` 会在该列注明运行时未验证（F-13、F-50）。`MISSING_FROM_DOCS` 行的 `doc_line` 为空表示 zh+en 零提及；非空表示仅有顺带一句提及、无正文说明（F-29、F-66）。
 
 ## 2. 六类汇总（总 = 各类之和）
 
@@ -130,7 +130,7 @@
 | F-67 | RSS/Atom 输出与加密内容处理（feed.contentMode） | `MATCH` | `src/utils/feed-utils.ts;src/pages/rss.xml.ts;src/pages/atom.xml.ts` | password.md:50 | VERIFIED_STATIC + VERIFIED_RUNTIME |
 | F-68 | sitemap 与 robots.txt | `MATCH` | `astro.config.mjs:78-131,354;src/pages/robots.txt.ts` | password.md:51 | VERIFIED_STATIC |
 | F-69 | llms.txt 输出 | `MATCH` | `src/pages/llms.txt.ts` | site.md:266 | VERIFIED_STATIC |
-| F-70 | 全站 JSON API（allPostMeta/dynamic） | `MATCH` | `src/pages/api/dynamic.json.ts` | dynamic.md:53 | VERIFIED_STATIC |
+| F-70 | 动态 JSON API（/api/dynamic.json） | `MATCH` | `src/pages/api/dynamic.json.ts` | dynamic.md:53 | VERIFIED_STATIC |
 | F-71 | 分析统计（analyticsConfig 18 键·GA/Clarity/Umami/51LA） | `MISMATCH` | `src/config/analyticsConfig.ts;src/layouts/Layout.astro` | site.md:330 | VERIFIED_STATIC |
 | F-72 | 部署与平台适配 | `MISMATCH` | `astro.config.mjs;.github/workflows/deploy.yml` | deploy.md:103 | VERIFIED_STATIC |
 | F-73 | 升级与迁移指引 | `MATCH` | `N/A（文档型指引）` | update.md:1 | INFERRED |
@@ -144,7 +144,7 @@
 | F-81 | 文档站与产品仓双仓同步（doc-link 检查） | `MISMATCH` | `scripts/check-doc-links.mjs;.github/workflows/build.yml` | 无（zh+en 均无） | VERIFIED_STATIC |
 | F-82 | 全站文章元信息 JSON API（/api/allPostMeta.json） | `MISSING_FROM_DOCS` | `src/pages/api/allPostMeta.json.ts` | 无（zh+en 均无） | VERIFIED_STATIC（zh+en 指南均无对应页/段） |
 
-## 7. v1 → v1.1 差异（复核修订）
+## 9. v1 → v1.1 差异（复核修订）
 
 | 变更 | v1 | v1.1 | 原因 |
 |---|---|---|---|
@@ -158,7 +158,7 @@
 | 文档锚点 | 38 个 MATCH 行只有文件名 | 新增 `doc_line` 与 `evidence_grade` 两列 | 复核 R-08/R-10 |
 | 缺陷引用 | G2-01 326-380；G2-03/G2-06 缺 MAL 文档行 | 325-380；补 `myanimelist.md:58-59,63`；G2-07 补 `pio.md:194` | 复核 R-09 |
 
-## 8. MISMATCH 归因与修复归属
+## 10. MISMATCH 归因与修复归属
 
 | 类型 | 数量 | 功能域 | 修复归属 |
 |---|---|---|---|
@@ -168,7 +168,7 @@
 | 文档站内容缺陷 | 1 | F-72 en deploy YAML 4 个无效 action | 文档仓修正 |
 | 文档覆盖不足 | 5 | F-65 灯箱（仅相册/动态）、F-75 CI、F-76 测试、F-78 图标表、F-81 双仓同步 | 文档补充；代码无缺陷 |
 
-## 9. MISSING_FROM_DOCS（10）
+## 11. MISSING_FROM_DOCS（10）
 
 | ID | 功能域 | 代码入口 |
 |---|---|---|
@@ -183,11 +183,11 @@
 | F-80 | 许可证与上游署名（MIT + Firefly 归属） | `LICENSE;README.md;.github/workflows/deploy.yml` |
 | F-82 | 全站文章元信息 JSON API（/api/allPostMeta.json） | `src/pages/api/allPostMeta.json.ts` |
 
-## 10. 覆盖通道与残余未知
+## 12. 覆盖通道与残余未知
 
 见 `E-alignment-notes.md`「覆盖通道（4 lanes）」与「残余未知」。摘要：L1 450/450 配置叶键枚举；L2 25 页 + 7 端点 + 22 条硬编码入口；L3 zh 38 / en 37 页、653 行、519 去重键、70 条行为声明；L4 旧矩阵与上游开放项仅参照。6 项残余未知不宣称 PASS，覆盖 F-13（Pagefind）、F-50（加密相册浏览器解密）、F-71（分析脚本注入）等运行时面。
 
-## 11. 复现
+## 13. 复现
 
 ```bash
 git -C qv-suntory rev-parse 9df2a1a main
@@ -199,7 +199,7 @@ python3 -c "import csv,collections;rows=list(csv.DictReader(open('E-feature-inve
 python3 -c "import csv,os;print([ (r['id'],t) for r in csv.DictReader(open('E-feature-inventory.csv')) for t in r['code_entry'].split(';') if not t.startswith('N/A') and not os.path.exists(t.split(':')[0])])"
 ```
 
-## 12. 文件哈希（sha256）
+## 14. 文件哈希（sha256）
 
 | 文件 | 数据行 | sha256 |
 |---|---|---|
@@ -210,7 +210,7 @@ python3 -c "import csv,os;print([ (r['id'],t) for r in csv.DictReader(open('E-fe
 | `C-baseline-manifest.md` | — | `79ad4ac4d9146f4ad322274e26911e1123a31f28cc53f649e459ae1abb6339d8` |
 | `D-old-matrix.csv` | 124 | `3f9bd9a0dc5fea40f9404f50e6fee40added2529ca3d34c832608b6b37ed028c` |
 | `D-notes.md` | — | `24a8962dca2b726135cccc8ad989f093f1800cce7980426348aa251460aece10` |
-| `E-feature-inventory.csv` | 82 | `99c10ee076a325e45d0d6d81aba034135d9f52b0623ccb81597d30055a4cb202` |
+| `E-feature-inventory.csv` | 82 | `af5229ec72748f48438b419f719fc52b431d1545a8916441a05b1b6e73078bbb` |
 | `E-alignment-notes.md` | — | `95946a49956fdb72956a12bdbd2c3a6ca027054411e88912954fd58040a0558e` |
 
 `G2-Matrix-v1.md` 自身不列入哈希表（自引用会失配）；其校验值由审计仓提交后的 `git show` 给出。
