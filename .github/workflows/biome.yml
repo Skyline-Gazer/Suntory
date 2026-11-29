@@ -2,9 +2,9 @@ name: Code quality
 
 on:
   push:
-    branches: [ master ] # Adjust branches as needed
+    branches: [ main ]
   pull_request:
-    branches: [ master ] # Adjust branches as needed
+    branches: [ main ]
 
 jobs:
   quality:
@@ -14,5 +14,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Biome
         uses: biomejs/setup-biome@4c91541eaada48f67d7dbd7833600ce162b68f51 # v2.7.1
-      - name: Run Biome
+      - name: Run Biome on src
         run: biome ci ./src --reporter=github
+      - name: Run Biome on scripts
+        run: biome ci ./scripts --reporter=github

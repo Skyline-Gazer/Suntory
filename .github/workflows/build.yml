@@ -2,9 +2,9 @@ name: Build and Check
 
 on:
   push:
-    branches: [ master ] # Adjust branches as needed
+    branches: [ main ]
   pull_request:
-    branches: [ master ] # Adjust branches as needed
+    branches: [ main ]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -39,6 +39,10 @@ jobs:
 
       - name: Run Astro Check
         run: pnpm astro check
+
+      - name: Check documentation links
+        if: matrix.node == 22
+        run: pnpm check:links
 
   build:
     strategy:

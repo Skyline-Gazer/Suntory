@@ -56,7 +56,7 @@
     <td align="center"><img src="./images/4.webp" width="300"><br>純色模式</td>
   </tr>
 </table>
-<img alt="Lighthouse" src="./docs/images/Lighthouse.png" />
+<img alt="Lighthouse" src="./images/Lighthouse.png" />
 
 >[!TIP]
 >
