@@ -6,6 +6,8 @@ import type { FontDetails } from "takumi-js";
 import { ImageResponse } from "takumi-js/response";
 import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import { removeFileExtension } from "@/utils/url-utils";
 
 export const prerender = true;
@@ -239,7 +241,9 @@ export async function GET({
 		day: "numeric",
 	});
 
-	const description = post.data.description;
+	const description = post.data.password
+		? i18n(I18nKey.passwordProtectedDesc)
+		: post.data.description;
 
 	return new ImageResponse(
 		{

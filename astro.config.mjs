@@ -1,4 +1,7 @@
 import { setMaxListeners } from "node:events";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import cloudflare from "@astrojs/cloudflare";
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
@@ -34,6 +37,7 @@ import {
 	expressiveCodeConfig,
 	fontConfig,
 	fontsList,
+	galleryConfig,
 	mermaidConfig,
 	plantumlConfig,
 	siteConfig,
@@ -59,6 +63,70 @@ import { collectUsedFontCssVars } from "./src/utils/fontHelper";
 
 if (process.env.NODE_ENV === "development") {
 	setMaxListeners(20);
+}
+
+// 密码保护页（加密文章/受保护相册）不进 sitemap：配置期读不到 frontmatter.password，
+// 但加密容器会渲染 data-encrypted + data-slug，构建完成后据此从 sitemap-*.xml 移除条目，
+// 与页面自身的 noindex 保持一致（issue #3）。
+const ENCRYPTED_TAG =
+	/<[a-z][^>]*\bdata-encrypted="[^"]*"[^>]*\bdata-slug="[^"]*"[^>]*>|<[a-z][^>]*\bdata-slug="[^"]*"[^>]*\bdata-encrypted="[^"]*"[^>]*>/i;
+
+function toRelativePath(pathname) {
+	return decodeURIComponent(pathname).replace(/^\/+|\/+$/g, "");
+}
+
+function hideEncryptedFromSitemap() {
+	return {
+		name: "hide-encrypted-from-sitemap",
+		hooks: {
+			"astro:build:done": ({ dir }) => {
+				const outDir = fileURLToPath(dir);
+				const protectedPaths = new Set(
+					galleryConfig.albums
+						.filter((album) => album.password)
+						.map((album) => toRelativePath(`/gallery/${album.id}`)),
+				);
+				const walk = (current) => {
+					for (const entry of readdirSync(current, { withFileTypes: true })) {
+						const child = join(current, entry.name);
+						if (entry.isDirectory()) {
+							walk(child);
+							continue;
+						}
+						if (
+							entry.name.endsWith(".html") &&
+							ENCRYPTED_TAG.test(readFileSync(child, "utf-8"))
+						) {
+							const dirs = relative(outDir, child).split(sep).slice(0, -1);
+							const page =
+								entry.name === "index.html"
+									? dirs.join("/")
+									: [...dirs, entry.name.replace(/\.html$/, "")].join("/");
+							protectedPaths.add(toRelativePath(page));
+						}
+					}
+				};
+				walk(outDir);
+
+				const sitePrefix = toRelativePath(new URL(siteConfig.site_url).pathname);
+				for (const file of readdirSync(outDir)) {
+					if (!/^sitemap-.*\.xml$/.test(file)) continue;
+					const xmlPath = join(outDir, file);
+					const xml = readFileSync(xmlPath, "utf-8");
+					const next = xml.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
+						const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+						if (!loc) return block;
+						let page = toRelativePath(new URL(loc).pathname);
+						if (sitePrefix && page.startsWith(`${sitePrefix}/`)) {
+							page = page.slice(sitePrefix.length + 1);
+						}
+						return protectedPaths.has(page) ? "" : block;
+					});
+					if (next !== xml) writeFileSync(xmlPath, next);
+				}
+			},
+		},
+	};
 }
 
 const adapter = process.env.CF_WORKERS
@@ -283,6 +351,7 @@ export default defineConfig({
 				return true;
 			},
 		}),
+		hideEncryptedFromSitemap(),
 		mdx(),
 	],
 	markdown: {

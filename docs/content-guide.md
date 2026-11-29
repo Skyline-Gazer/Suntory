@@ -74,3 +74,5 @@ frontmatter 填 `password` 即触发全文加密。机制（`src/utils/crypto-ut
 - 密文为 base64 帧格式，构建期在 `EncryptedContent.astro` / `EncryptedPost.astro` 生成，客户端解密后派发 `password:decrypted` 事件；FloatingTOC、FancyboxManager、GithubCardManager、SidebarTOC 等监听该事件重新初始化。
 
 **作者流程**：给文章 frontmatter 填 `password: "口令"` 与可选 `passwordHint: "提示"`，正文正常书写即可。口令明文保存在 frontmatter 里——仓库若公开，读者可从 git 历史看到口令；这是「防君子」机制，**不是安全边界**（见 [`../rules/safety.md`](../rules/safety.md)）。
+
+**可见性边界**：`password` 只加密正文渲染（Markdown 正文及其内嵌资源）。frontmatter 的 `title`、`description`、标签、封面属于公开元数据——首页与列表卡片照常展示 `description`，不要把秘密写进摘要。为避免在站外渠道暗示可读内容，派生出口对受保护页统一降级：RSS/Atom 只保留标题与日期（摘要置空）、`llms.txt` 与 `/api/allPostMeta.json` 摘要置空、OG 图 / JSON-LD / `meta description` / 分享海报改用「此内容已被密码保护」提示语、sitemap 移除文章页与受保护相册页。

@@ -8,7 +8,7 @@ export async function GET(): Promise<Response> {
 		.map((post) => ({
 			id: post.id,
 			title: post.data.title,
-			description: post.data.description,
+			description: post.data.password ? "" : post.data.description,
 			published: post.data.published.getTime(),
 			publishedDate: formatDateToYYYYMMDD(post.data.published),
 			category: post.data.category || "",
