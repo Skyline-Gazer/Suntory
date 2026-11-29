@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   build:
+    # Bootstrap isolation: this Pages deploy must only ever run in the upstream repository.
+    if: github.repository == 'CuteLeaf/Firefly'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -50,6 +52,7 @@ jobs:
           include-hidden-files: true  # Keep .nojekyll (excluded by default since v4)
 
   deploy:
+    if: github.repository == 'CuteLeaf/Firefly'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
