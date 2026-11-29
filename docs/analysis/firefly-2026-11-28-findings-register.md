@@ -247,3 +247,36 @@ Suntory Project #3 已按轨道建立 12 个脱敏 issue，并全部通过 Graph
 | #747 | OPEN, not draft | Sourcery SUCCESS | 无 | 5/5 | `7f1cea0c` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
 
 复核确认 `ff/build-assets` 远端 head 与 §八记录一致（`7f1cea0c`），无需追加 SHA 修正。公开 PR 均只使用 privacy hardening / defect fix 措辞，未出现 vulnerability 或安全机制细节；FF-1/2/4/10 保持本地协调披露，不进入本表。
+
+### §八 增量（第四批，2026-11-29，Observed）
+
+复审修复已 push；以下 HEAD 覆盖前述 §八/§九 快照。十支公开 PR 仍全部 OPEN、非 draft、MERGEABLE，均从基线 `5de25c40cf` 切出；rollup 仍仅显示 `Sourcery review = SUCCESS`，上游 workflow 需维护者批准，不等价于完整 CI 通过。
+
+| PR | 新 HEAD | 本轮改动 |
+|----|---------|----------|
+| #740 | `a51ceaa894` | 补记 `pnpm test:unit` 文档 |
+| #742 | `4fe3e3f2db` | 共用 Navbar Pagefind loader；补 `pagefindloaderror` 与生命周期监听清理 |
+| #743 | `553e9e1f8d` | dropdown 状态与可见性对齐；TabNav 缩进质疑经精确提交核对无事实依据 |
+| #744 | `16dffed707` | Bilibili 首页 API 错误改为失败；NSFW 名称判定共用小写 Set |
+| #745 | `cdac1264b7` | feed 空白折叠保护 `<pre>/<code>`；行内图片不转 figure；base64 邮件脚本按 UTF-8 解码；阅读统计插件顺序修正 |
+| #747 | `4b9a8d4ce4` | LQIP 以旧表为底并保留失败项；图片前后快照避免旧任务覆盖新渐变；GitHub card id 按树去重；PlantUML 跳过已存在 id |
+
+未变更 HEAD：#738 `00e5a557`、#739 `8c1d5cd4`、#741 `fc366524`、#746 `1cf58649`。
+
+### §九 增量（2026-11-29，Observed，复审线程收敛后）
+
+| PR | ① state | ② CI rollup | ③ 维护者反馈 | ④ 线程 open/total | ⑤ head | ⑥ mergeability | ⑦ merge/close | ⑧ 披露 |
+|----|---------|-------------|--------------|-------------------|--------|----------------|---------------|--------|
+| #738 | OPEN, not draft | Sourcery SUCCESS | 无待处理 | 0/8 | `00e5a557` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #739 | OPEN, not draft | Sourcery SUCCESS | 无 | 0/0 | `8c1d5cd4` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #740 | OPEN, not draft | Sourcery SUCCESS | 无 | 1/2（VNDB timeout 属既有 external-data 行为，留 maintainer 决定） | `a51ceaa894` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #741 | OPEN, not draft | Sourcery SUCCESS | 无待处理 | 0/3 | `fc366524` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #742 | OPEN, not draft | Sourcery SUCCESS | 无 | 0/4 | `4fe3e3f2db` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #743 | OPEN, not draft | Sourcery SUCCESS | 无 | 0/4 | `553e9e1f8d` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #744 | OPEN, not draft | Sourcery SUCCESS | 无 | 0/1 | `16dffed707` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #745 | OPEN, not draft | Sourcery SUCCESS | 无 | 0/4 | `cdac1264b7` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #746 | OPEN, not draft | Sourcery SUCCESS | 无 | 0/0 | `1cf58649` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+| #747 | OPEN, not draft | Sourcery SUCCESS | 无 | 1/5（运行时 Memos 字形需产品取舍，留 maintainer 决定） | `4b9a8d4ce4` | MERGEABLE | 未合并/未关闭 | 公开，非安全 |
+
+Validation after the last edits: #742/#743/#745/#747 `corepack pnpm run check` = 0 errors / 0 warnings / 0 hints；`astro build --force` = 40 pages。#747 另跑 `scripts/generate-lqips.ts` 36/36，产物未漂移。剩余两个 open thread 均为已回复但需 maintainer 产品/范围决定，不作 resolve。
+
