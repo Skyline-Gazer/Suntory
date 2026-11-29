@@ -1,0 +1,25 @@
+# 工程文档索引
+
+本目录是 Suntory 的权威工程文档：每个主题一个文件，只描述当前代码库的真实行为。上游遗留的 `code-groups.md` 与 `README.ja.md` / `README.ko.md` / `README.zh-TW.md` 原样保留。
+
+| 文档 | 主题 |
+| --- | --- |
+| [`architecture.md`](architecture.md) | 架构：技术栈、渲染模型、Swup、i18n、路径别名、生成常量 |
+| [`content-guide.md`](content-guide.md) | 内容创作：四类集合、frontmatter、系列、加密文章、脚手架命令 |
+| [`configuration.md`](configuration.md) | 配置：`src/config/` 体系、类型镜像、`@/config` 桶导出、环境变量 |
+| [`markdown-pipeline.md`](markdown-pipeline.md) | Markdown：remark/rehype 管线顺序、作者语法、Expressive Code |
+| [`features.md`](features.md) | 功能地图：功能域 → 入口文件 + 配置 + 关闭行为 |
+| [`deployment.md`](deployment.md) | 部署：构建管线、Vercel / Cloudflare Workers / GitHub Pages |
+| [`conventions.md`](conventions.md) | 约定：代码风格、命名、滚动性能、提交规范 |
+| [`ci.md`](ci.md) | CI：工作流矩阵、当前触发状态、测试 |
+| [`code-groups.md`](code-groups.md) | 代码块分组语法专项（上游遗留） |
+
+入口：根目录 [`AGENTS.md`](../AGENTS.md)（按任务类型选文档）、[`CLAUDE.md`](../CLAUDE.md)（速览）、[`README.md`](../README.md)（产品介绍）。
+
+## 维护规则
+
+1. **行为变更必须在同一 PR 内更新对应文档。** 文档描述的是当前代码；PR 合并后文档即失效。
+2. **一个主题一个文件。** 新主题新建文件并加入上表，不要把多个主题塞进一个文档。
+3. **先验证再写。** 命令必须在 `package.json` 中存在、路径必须真实存在，才能写进文档。
+4. **不复制权威文档。** 其他文件引用 `docs/`，不要把它的内容拷贝到 README、skills 或规则文件里重复维护。
+5. **删除的文档从索引移除。** 文档被替换或作废时，同步更新本表，不留死链接。

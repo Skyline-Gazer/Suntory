@@ -1,98 +1,40 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## Project Overview
-
-Firefly is a feature-rich static blog theme built on **Astro 7** with **Svelte 5** for interactive components. It's a fork of [Fuwari](https://github.com/saicaca/fuwari) extended with extensive features. Primary language is Chinese (Simplified) with i18n for en, zh_TW, ja, ko, ru.
+Guidance for Claude Code. `AGENTS.md` is the full agent entry point (read order by task type); `docs/` holds the per-topic authority documents. This file is a quick sheet: commands, architecture digest, hard constraints.
 
 ## Commands
 
 | Command | Purpose |
-|---|---|
+| --- | --- |
 | `pnpm dev` | Dev server at `localhost:4321` |
-| `pnpm build` | Production build (LQIPs → VNDB covers → Astro build → pio asset pruning → font subsetting → Pagefind indexing) |
+| `pnpm build` | Production build (see `docs/deployment.md` for the chain) |
 | `pnpm preview` | Preview production build |
-| `pnpm check` | `astro check` for type/error checking |
-| `pnpm type-check` | `tsc --noEmit --isolatedDeclarations` (covers `src/` and `scripts/`) |
-| `pnpm lint` | Biome lint + auto-fix |
-| `pnpm format` | Biome format |
-| `pnpm new-post <filename>` | Scaffold a new blog post |
-| `pnpm new-dynamic` (`new-d`) | Scaffold a new dynamic (microblog) entry |
-| `pnpm lqips` | Regenerate LQIP data into `src/constants/lqips.json` |
+| `pnpm check` | `astro check` diagnostics |
+| `pnpm type-check` | `tsc --noEmit --isolatedDeclarations` over `src/` + `scripts/` |
+| `pnpm exec biome ci ./src` | Read-only lint/format check (never use `pnpm lint`/`format` for review — they write) |
+| `pnpm new-post <filename>` / `pnpm new-dynamic` (`new-d`) | Scaffold content |
+| `pnpm lqips` | Regenerate `src/constants/lqips.json` |
+| `pnpm github-cards` | Regenerate `src/constants/github-card-data.json` |
+| `pnpm test:code-groups` | Playwright suite, port 4336 (first run: `pnpm exec playwright install chromium`) |
 
-Package manager is **pnpm** (enforced). Node.js >= 22 required.
+pnpm is enforced (`preinstall`); Node.js ≥ 22.23.4.
 
-## Architecture
+## Architecture digest
 
-### Astro + Svelte Hybrid
+- **Astro 7 static + Svelte 5 islands.** `.astro` for static layout/content; `.svelte` for interactive UI (search, settings, pagination), hydrated with `client:load` / `client:visible` / `client:only` as needed.
+- **Swup** provides SPA-like transitions between multiple container targets; persistent-shell logic must hook Swup lifecycle events. Details: `docs/architecture.md`.
+- **Configuration-driven.** Every feature toggle lives in `src/config/*Config.ts`, typed by the mirror file in `src/types/`, exported via the `@/config` barrel. Details: `docs/configuration.md`.
+- **Layouts.** `src/layouts/Layout.astro` is the HTML shell (head, theme init, analytics, Swup hooks); `MainGridLayout.astro` adds the grid, sidebar(s), navbar, wallpaper, footer.
+- **Content collections** in `src/content.config.ts`: `posts`, `spec`, `dynamic`, `projects`. Authoring rules: `docs/content-guide.md`.
+- **Markdown pipeline**: 15 个本地自定义插件（`src/plugins/`）+ npm 插件（Mermaid, PlantUML, KaTeX, GitHub cards, reading time, wiki links, …）。Order and author syntax: `docs/markdown-pipeline.md`.
+- **Generated constants** (committed, never hand-edit): `src/constants/lqips.json`, `src/constants/github-card-data.json`, `src/constants/icons-data.json` (no generator script at this baseline).
+- **Path aliases** (`tsconfig.json`): `@components/*`, `@assets/*`, `@constants/*`, `@utils/*`, `@i18n/*`, `@layouts/*` → `./src/<dir>/*`; `@/*` → `./src/*`.
 
-- `.astro` components for static content and layouts
-- `.svelte` components for interactive UI (search, settings, pagination, archive) — mounted with `client:load` or `client:visible`
-- Swup.js handles SPA-like page transitions with multiple container targets
+## Hard constraints
 
-### Configuration-Driven
-
-All features are toggled/configured via TypeScript files in `src/config/`, exported through the barrel at `src/config/index.ts`. Key configs:
-
-- `siteConfig.ts` — core site settings, theme, pagination
-- `sidebarConfig.ts` — sidebar layout (left/right/both, widget ordering)
-- `commentConfig.ts`, `analyticsConfig.ts`, `fontConfig.ts`, etc.
-
-### Layout System
-
-- `Layout.astro` — base HTML shell (head, body, theme init, analytics, Swup hooks)
-- `MainGridLayout.astro` — full page grid with sidebar(s), navbar, wallpaper, footer
-
-### Scroll Performance Constraints
-
-Scroll-linked work in `src/utils/` is rAF-throttled and must stay cheap on mobile — do not regress these:
-
-- `fullscreen-wallpaper-utils.ts` — fullscreen-mode title fade + blur ramp. The blur value `--fullscreen-blur` is **quantized to 2px steps** (skips writes when unchanged) and the max blur (`--overlay-blur`) is **cached** (read once; refreshed by a MutationObserver on `#wallpaper-wrapper` style). Avoid per-frame `getComputedStyle` or continuous full-screen `filter: blur()` writes — each change re-rasterizes the whole viewport on mobile.
-- `grid-layout-utils.ts` — `updateSidebarStickySpacing()` is the per-scroll path and **must not read layout** (`offsetHeight` etc.). The sidebar top-container visibility (`hasVisibleTop`) is cached by `refreshSidebarStickyState()`, which runs on init/navigation only.
-- Fullscreen blur ramp can be disabled per device via `backgroundWallpaper.fullscreen.blurRamp.enable.{desktop,mobile}` — when off, fullscreen mode has no blur on that device (home + other pages) and the settings-panel blur slider is hidden. Documented in `Firefly-Docs/` (zh/en).
-
-### Content Collections
-
-Defined in `src/content.config.ts`:
-- `posts` — blog posts (`.md`/`.mdx`) with frontmatter: title, published, tags, category, draft, pinned, password, comment, etc.
-- `spec` — special pages (about, guestbook)
-- `dynamic` — microblog entries (`.md`) with frontmatter: published, pinned, location
-
-### Key Directories
-
-- `src/components/` — organized by domain: `analytics/`, `comment/`, `common/`, `controls/`, `features/`, `layout/`, `misc/`, `pages/`, `widget/`
-- `src/plugins/` — 15 custom remark/rehype plugins (Mermaid, PlantUML, KaTeX, GitHub cards, reading time, wiki links, etc.)
-- `src/i18n/` — translation keys in `i18nKey.ts`, language files in `languages/*.ts`, lookup via `translation.ts`
-- `src/utils/` — content sorting, crypto (encrypted posts), date formatting, image processing/LQIP, TOC generation
-- `src/pages/` — Astro file-based routing
-- `scripts/` — build-time utilities (`generate-lqips.ts`, `generate-vndb-covers.ts`, `subset-fonts.ts`, `new-post.js`, `new-dynamic.js`)
-
-### Path Aliases (tsconfig.json)
-
-`@components/*`, `@assets/*`, `@constants/*`, `@utils/*`, `@i18n/*`, `@layouts/*` → `./src/<dir>/*`; `@/*` → `./src/*`
-
-## Code Style
-
-- **Biome** enforces: tab indentation, double quotes, recommended lint rules
-- Relaxed rules for `.svelte`/`.astro`/`.vue` files (`useConst`, `useImportType`, `noUnusedVariables`, `noUnusedImports` off)
-- `pnpm lint`/`pnpm format` only target `./src` — `scripts/` is type-checked (tsconfig `include`) but not linted, and currently has pre-existing Biome findings
-- `scripts/subset-font.d.ts` is a hand-written ambient declaration for the untyped `subset-font` package
-- Commit convention: **Conventional Commits** (`feat:`, `fix:`, `chore:`, etc.)
-
-## Build Pipeline
-
-Multi-step: `scripts/generate-lqips.ts` → `scripts/generate-vndb-covers.ts` → `astro build` → `scripts/prune-pio-assets.ts` → `scripts/subset-fonts.ts` → `scripts/minify-inline-scripts.ts` → `pagefind --site dist`
-
-LQIP data is generated into `src/constants/lqips.json` and committed — regenerate with `pnpm lqips`. Icon data lives in `src/constants/icons-data.json` (committed, Biome-ignored, consumed by `src/components/common/Icon.svelte`) but has no generator script in the current build.
-
-`generate-vndb-covers.ts` downloads VNDB cover art into `public/vndb-covers/` (gitignored, skips files that already exist). It no-ops unless `siteConfig.vndb` has a `userId`, `downloadCovers: true`, and `mode: "static"`.
-
-`prune-pio-assets.ts` deletes unused 看板娘 assets from `dist/` after the Astro build (Astro copies all of `public/` regardless of config). It drops `dist/pio/models/live2d` plus the orphaned `Live2DWidget` client chunk when `live2dWidgetConfig.enable` is false, `dist/pio/models/spine` and `dist/pio/static` when `spineModelConfig.enable` is false, and all of `dist/pio` when both are off (~15 MiB). It no-ops when both are enabled.
-
-## Deployment
-
-- **Vercel** (default, `vercel.json`)
-- **Cloudflare Workers** (`wrangler.jsonc`, set `CF_WORKERS` env var)
-- Static output to `dist/`
-
+- Scroll-linked work in `src/utils/` is rAF-throttled and must stay cheap on mobile — do not regress it. Full rules: `docs/conventions.md` §Scroll performance.
+- Encrypted posts are client-side AES-256-GCM (`src/utils/crypto-utils.ts`); never weaken the crypto or move decryption server-side.
+- All user-visible copy goes through `src/i18n/` (7 locales, parity required).
+- No secrets in config files; platform envs only.
+- Docs must match the code: a change that alters documented behavior updates the matching `docs/` file in the same PR (`docs/README.md` maintenance rules).
+- Baseline facts (what this product is, what is pruned/disabled): `README.md` §定位.
