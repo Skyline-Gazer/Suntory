@@ -60,3 +60,10 @@ canonical register 基座：`docs/audits/2026-11-28-baseline-quality-audit.md` �
 现状核对（2026-11-29）：#1/#8/#9–#14 Done（issue 已关闭）✓；#2/#3/#6/#7、#35/#36、#39–#49 In Progress ✓（#40–#49 有「upstream PR open」阶段证据，#39 为本地修复完成待披露）；#4/#5/#50 Todo ✓。
 
 **唯一不一致**：#15 在看板为 Done 而 issue 已重开 → 按 Issue #15 收口评论要求改为 **In Progress**（已执行）。已完成/延期/上游追踪三类事项状态以本表为准。
+
+## 8. 收口发布记录（2026-11-29 执行完毕）
+
+- 本记录 + `engineering-tech-debt.md` + 终局报告勘误提交于 `audit-and-analysis @ 6a8cf2e0`（已推送 origin）。
+- 评论已发布：PR #30/#37/#38（流程例外证据，walkthrough comment id `RBCD_6413a57c40c84a2d30a53654b994267d` / `RBCD_5083e108951d2c5e2441529d4a37f896` / `RBCD_234d83554d578f2ec75a523ae4309bfd`）；Issue #3/#4/#6/#7（§3 映射）、#13（TD-1 + 台账指针）、#15（追踪入口 + §5 口径 + 看板更正）。
+- Project #3 #15 Status → In Progress 已核验（optionId 47fc9ee4）。
+- Round 2 bugfix 阶段据此收口：不开 Round 3、不发 Release/Tag、不部署；后续按 Owner 优先级转 Firefly 审计与产品适配研究（Issue #35/#36）。
