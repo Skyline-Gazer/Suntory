@@ -1,0 +1,70 @@
+Issue Register 统计(/tmp/audit-work/register-final.csv @ 2026-11-29)
+总行数: 184 (上游 Open/Closed Issues,排除 PR)
+
+== Suntory 适用性(suntory_applicability) ==
+  RESOLVED_IN_BASELINE: 93
+  NOT_IN_BASELINE_FEATURE_REQUEST: 54
+  N_A_NO_DEFECT: 12
+  NOT_IN_BASELINE_NO_CHANGE: 10
+  UNVERIFIED: 6
+  PARTIAL_IN_BASELINE: 6
+  PRESENT_IN_BASELINE: 3
+
+== 分类(classification_primary) ==
+  BUG: 73
+  FEATURE_REQUEST: 70
+  QUESTION_SUPPORT: 14
+  ENHANCEMENT: 6
+  PERFORMANCE: 5
+  INSTALLATION_DEPLOYMENT: 3
+  COMPATIBILITY: 3
+  ENGINEERING: 3
+  DOCUMENTATION: 2
+  UX: 2
+  DUPLICATE: 2
+  CONFIGURATION: 1
+
+== 严重度(severity) ==
+  low: 87
+  medium: 46
+  none: 41
+  high: 10
+
+== 核验状态(verification_status) ==
+  CODE_CROSSCHECKED: 100
+  DIGEST_REVIEWED: 84
+
+== 功能键(feature_primary) Top 15 ==
+  SHARED_MARKDOWN_PIPELINE: 19
+  SHARED_POSTS_PAGES: 11
+  FEATURE_WIDGETS: 11
+  FEATURE_WALLPAPER: 10
+  SHARED_ARCHIVE_TAXONOMY: 8
+  FEATURE_NAVBAR: 8
+  FEATURE_BANGUMI: 6
+  SHARED_BUILD_DEPLOY: 6
+  FEATURE_CODE_BLOCK: 6
+  FEATURE_MUSIC: 6
+  FEATURE_DYNAMIC: 6
+  FEATURE_SIDEBAR: 5
+  FEATURE_COVER: 5
+  FEATURE_MERMAID: 5
+  FEATURE_FONT: 5
+
+== state_reason 对照 ==
+  completed: 137
+  OPEN: 24
+  not_planned: 21
+  duplicate: 2
+
+== 高严重度(high)清单 ==
+  #40 [BUG|SHARED_BUILD_DEPLOY|RESOLVED_IN_BASELINE] 站点非根目录部署、修改 astro.config.mjs 的 base 后仍出现资源 404,维护者确认并修复(拉取最新代码)。
+  #145 [BUG|SHARED_BUILD_DEPLOY|RESOLVED_IN_BASELINE] base 设为相对路径 /Firefly 后构建部署,文章图片加载错误且首页文字无法加载;用户改图片绝对路径可解决但首页文字问题无解;维护者已修复。
+  #227 [PERFORMANCE|FEATURE_MERMAID|RESOLVED_IN_BASELINE] Mermaid 图表文章打开明显卡顿：客户端渲染阻塞主线程导致浏览器无响应，无法滚动点击。讨论多个方案（Rust 渲染器不可用、isomorphic-merma
+  #370 [PERFORMANCE|FEATURE_MUSIC|RESOLVED_IN_BASELINE] 音乐小组件一次性渲染上千首歌(如网易云 6805600770 歌单)导致页面卡顿、动画掉帧、CPU/内存占用极高;请求限制渲染数量或按需加载,维护者已优化。
+  #411 [ENHANCEMENT|FEATURE_DEPLOY|RESOLVED_IN_BASELINE] 用户按部署指南将 GitHub Pages Source 选为 GitHub Actions 后一直 404,原因是 workflow/deploy.yml 仍
+  #456 [BUG|FEATURE_SIDEBAR|RESOLVED_IN_BASELINE] sidebarLayoutConfig.enable=false 完全禁用侧边栏后,文章页/首页/相册所有页面布局异常(内容网格未适配无侧边栏场景);经 #45
+  #538 [BUG|SHARED_A11Y|RESOLVED_IN_BASELINE] 键盘 Tab 导航可进入已关闭的搜索/显示设置/深浅色/音乐/移动端导航浮层,折叠子菜单链接仍可聚焦,侧边栏分类 <a><button> 嵌套产生双停靠点,隐藏
+  #553 [BUG|SHARED_ARCHIVE_TAXONOMY|RESOLVED_IN_BASELINE] 部署时报错 Unable to locate "material-symbols:tag-off" icon,且访问 /tags/ 等含该图标的页面时项目直接崩
+  #608 [BUG|FEATURE_MERMAID|RESOLVED_IN_BASELINE] 在 MDX 文档中使用 Mermaid 图表会导致 pnpm build 失败,报错 Cannot handle unknown node `raw`,构建中断
+  #701 [BUG|SHARED_STYLES_THEME|RESOLVED_IN_BASELINE] Bug：iPad 2021（Safari，约 1194px 视口）上整个右侧侧边栏区域完全消失，也不出现在底部或左侧；后续上游加入平板侧栏支持并修复关闭。

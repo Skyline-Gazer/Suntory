@@ -1,0 +1,38 @@
+=== 基线归属探针复核记录(2026-11-29) ===
+
+背景:register 初判 23 条 PENDING_UPSTREAM_MERGE。其多数与扫描员的"源码已含修复"结论矛盾
+(原关联 commit 不在基线谱系 ⇒ squash/合并路径落地)。逐条在基线 firefly-src@5de25c40
+按修复特征 grep 探针复核;commit/PR 类直接核对 compare status 与 merged 标志。
+
+| issue | 初判证据 | 探针 | 结果 | 终判 |
+|---|---|---|---|---|
+| #131 | commit diverged | setting-utils.ts:69-70 `typeof window === "undefined" \|\| !window.localStorage` 守卫 | 命中 | RESOLVED_IN_BASELINE |
+| #205 | commit diverged | astro.config.mjs:46 `import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs"` | 命中 | RESOLVED_IN_BASELINE |
+| #208 | 无 commit,经 #209 | PR #209 = closed, merged=true(2026-02-15) | merged | RESOLVED_IN_BASELINE |
+| #222 | 诉求相册 | src/components/pages/gallery/ 存在,galleryConfig.ts 存在 | 命中 | RESOLVED_IN_BASELINE |
+| #247 | 表格横向滚动 | markdown.css:138 滚动容器 + content-overflow-utils.ts(扫描员已核) | 命中 | RESOLVED_IN_BASELINE |
+| #281 | AlbumCard url() | AlbumCard 资源改 url() 助手(扫描员已核 src 33 行) | 命中 | RESOLVED_IN_BASELINE |
+| #285 | 类型栏换行 | bangumi/Card.svelte:166 `flex flex-wrap gap-1` | 命中 | RESOLVED_IN_BASELINE |
+| #301 | plantuml 支持 | src/plugins/plantuml-encoder.js / plantuml-render-script.js / plantuml-theme-switch.js | 命中 | RESOLVED_IN_BASELINE |
+| #321 | 全屏壁纸模式 | backgroundWallpaper.ts:4 模式枚举含 "fullscreen";:193 fullscreen{} 配置块 | 命中 | RESOLVED_IN_BASELINE |
+| #332 | 日历组件 | src/components/widget/Calendar.astro | 命中 | RESOLVED_IN_BASELINE |
+| #424 | 请求字体配置 | fontConfig.ts:97/99 `bannerTitleFont`/`bannerSubtitleFont` | 命中 | RESOLVED_IN_BASELINE |
+| #429 | 分隔线样式 | commit 75d81e990636d933b22fa0f0ff682f45ef42d78d compare ⇒ behind | 命中 | RESOLVED_IN_BASELINE |
+| #456 | 禁用侧栏布局 | PR #458 merged(经 #456 关联核验) | merged | RESOLVED_IN_BASELINE |
+| #457 | 同 #456 家族 | sidebarConfig.ts:22 `hideSidebarOnPostPage: false` 配置在 | 命中 | RESOLVED_IN_BASELINE |
+| #485 | mermaid 图鉴库 | package.json `@mermanjs/node` `@mermanjs/web` | 命中 | RESOLVED_IN_BASELINE |
+| #537 | v6.15.4 修复声明 | package.json version=6.17.0 ≥ 6.15.4;声明可追溯 | 版本成立 | RESOLVED_IN_BASELINE |
+| #553 | tag-off 图标缺失崩溃 | PostMeta.astro:148 等改用 `material-symbols:tag-rounded`;全库无 tag-off | 改图标落地 | RESOLVED_IN_BASELINE |
+| #595 | memos 渲染库 | memos-adapter.ts:6,59 `new Marked({gfm:true,breaks:true})` | 命中 | RESOLVED_IN_BASELINE |
+| #599 | parent 过滤 | memos-adapter.ts:146-164 `options.parent` 参数与 cacheKey | 命中 | RESOLVED_IN_BASELINE |
+| #688 | 卡片字数配置 | siteConfig.ts:191/201 字数显示配置注释 | 命中 | RESOLVED_IN_BASELINE |
+| #701 | 平板侧栏 | sidebar-effective-utils.ts:40/68 `tabletSidebar`/`data-tablet-sidebar` | 命中 | RESOLVED_IN_BASELINE |
+| #719 | pnpm 12 | package.json:8 `"packageManager": "pnpm@12.23.0"` | 命中 | RESOLVED_IN_BASELINE |
+| #77 | 壁纸缩放修复声明 | 时间线 connected 无 commit_id;代码特征不可定位 | 未命中 | UNVERIFIED(修复声明无 commit,基线未核验到特征) |
+| #91 | RSS 复制按钮修复声明 | "已修复"无 commit;剪贴板代码未定位 | 未命中 | UNVERIFIED(同上) |
+
+汇总:23 条初判 PENDING ⇒ 21 条改判 RESOLVED_IN_BASELINE、2 条改判 UNVERIFIED;
+终态 PENDING_UPSTREAM_MERGE = 0。改判后全表分布见 register/register-stats.txt。
+
+局限:#429/#537 类"已优化/版本修复"仅核验 commit 谱系与版本号,具体样式逐文件 diff 未展开
+(register unconfirmed 列已标注 NOT_LOCATED 项)。

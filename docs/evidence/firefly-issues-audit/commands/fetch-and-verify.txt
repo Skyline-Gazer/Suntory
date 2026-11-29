@@ -1,0 +1,75 @@
+# 抓取与核验命令记录(2026-11-29,真实执行)
+
+工作目录:/tmp/audit-work(issues.jsonl、comments/、timeline/、digest/、analysis/、firefly-src/)
+认证:gh CLI 已登录(命令经 gh api,无 token 落盘)。
+
+## 1. 抓取全部 Issues(排除 PR,分页)
+
+gh api 'repos/CuteLeaf/Firefly/issues?state=all&per_page=100&page=1' --paginate \
+  --jq '.[] | select(has("pull_request")|not)' > /tmp/audit-work/issues.jsonl   # 184 行
+
+## 2. 抓取评论与时间线
+
+# 逐 issue(1..N),每条:
+gh api repos/CuteLeaf/Firefly/issues/<n>/comments --paginate > comments/<n>.json
+gh api repos/CuteLeaf/Firefly/issues/<n>/timeline --paginate > timeline/<n>.json
+# 产出:comments/ 184 份、timeline/ 184 份
+
+## 3. 逐项 digest(正文+评论+timeline 合成)
+
+python3 脚本按 issues.jsonl 顺序合成 digest/<n>.md × 184。
+
+## 4. 总量与覆盖率核验
+
+gh api 'search/issues?q=repo:CuteLeaf/Firefly+is:issue+is:open'  --jq '.total_count'   # 24
+gh api 'search/issues?q=repo:CuteLeaf/Firefly+is:issue+is:closed' --jq '.total_count'  # 160
+# 24+160=184 与 issues.jsonl 行数一致;每条均有 comments/timeline/digest ⇒ 覆盖率 184/184
+# PR 排除核验:grep -L '"pull_request"' 计数为 0(jq select 已滤);closed_at 非空 160 条
+
+## 5. 基线
+
+git clone --depth 1 https://github.com/CuteLeaf/Firefly /tmp/audit-work/firefly-src
+cd firefly-src && git rev-parse HEAD
+# 5de25c40cf3778451107dd2508e869536dac27ad (2026-11-26)
+
+## 6. commit 谱系归属(checksha.sh,对 all-shas.txt 全量)
+
+for sha in $(cat all-shas.txt); do
+  st=$(gh api "repos/CuteLeaf/Firefly/compare/5de25c40cf3778451107dd2508e869536dac27ad...$sha" --jq '.status')
+  echo "$sha $st"
+done > sha-ancestry.txt
+# 176 个 SHA:behind 68 / diverged 99 / FOREIGN 4 / 无共同祖先 5
+# 判定:behind ⇒ 修复在基线;diverged ⇒ squash-merge 产物不在谱系,以 PR merged 为准
+
+## 7. PR 状态核验(checkpr.sh,15 个关联 PR)
+
+gh api repos/CuteLeaf/Firefly/pulls/<n> --jq '[.state, .merged]'
+# 13 merged;#488 closed(未合并);#659 open
+# merged ⇒ 修复视为在基线
+
+## 8. 扫描代理结果聚合与 schema 校验(aggregate.py)
+
+python3 /tmp/audit-work/aggregate.py   # 184 行,schema 错误 0
+
+## 9. PENDING 初判 23 条的代码探针复核(2026-11-29,在 firefly-src@5de25c40)
+
+# 每条按其"修复特征"grep 基线源码,逐条结论见 verification/baseline-status-check.txt
+# 例:
+grep -n "typeof window" src/utils/setting-utils.ts                                  # #131 守卫在
+grep -n "rehype-external-links" astro.config.mjs                                    # #205
+ls src/plugins | grep -i plantuml                                                   # #301
+ls src/components/widget | grep -i calendar                                          # #332
+grep -n "hideSidebarOnPostPage" src/config/sidebarConfig.ts                          # #456/#457
+grep -o '"@mermanjs[^"]*"' package.json                                              # #485
+grep -n "bannerTitleFont\|bannerSubtitleFont" src/config/fontConfig.ts               # #424
+grep -rn "tag-rounded" src/components/layout/PostMeta.astro                          # #553(改用 tag-rounded)
+grep -n "parent" src/utils/memos-adapter.ts                                          # #599
+grep -n "packageManager" package.json                                                # #719(pnpm@12.23.0)
+grep -rn "tabletSidebar" src/utils/sidebar-effective-utils.ts                         # #701
+grep -n "fullscreen" src/config/backgroundWallpaper.ts                               # #321
+# commit/PR 类:#429 75d81e99… ⇒ behind;#208 ⇒ PR #209 merged;#456 ⇒ PR #458 merged
+
+## 10. Register 重分类与统计
+
+python3(见 register/register-stats.txt 头注):21 条 PENDING→RESOLVED_IN_BASELINE,
+2 条(#77/#91)→UNVERIFIED;最终分布七类,总 184。
