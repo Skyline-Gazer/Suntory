@@ -280,3 +280,7 @@ Suntory Project #3 已按轨道建立 12 个脱敏 issue，并全部通过 Graph
 
 Validation after the last edits: #742/#743/#745/#747 `corepack pnpm run check` = 0 errors / 0 warnings / 0 hints；`astro build --force` = 40 pages。#747 另跑 `scripts/generate-lqips.ts` 36/36，产物未漂移。剩余两个 open thread 均为已回复但需 maintainer 产品/范围决定，不作 resolve。
 
+### §九 增量（2026-11-29，复审线程收敛后复检）
+
+复审 resolve 后，Sourcery 将 4 支 PR 的 review decision 从 COMMENTED 更新为 APPROVED：#741（2026-11-29T04:00:46Z）、#746（04:55:25Z）、#743（05:36:19Z）、#744（05:37:45Z）。该 APPROVED 来自 `sourcery-ai` bot，不是维护者 review；十支 PR 的 `reviewDecision` 其余仍为空，全部未合并、未关闭、MERGEABLE。上游 workflow 的维护者批准门禁未解除，合并动作仍属 XiaYe。
+
