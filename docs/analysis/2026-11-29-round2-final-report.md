@@ -4,7 +4,7 @@
 
 第一轮审计（`2026-11-28-baseline-quality-audit.md`）共 126 项发现（F-1…F-126），其中 100 项标记
 `DEFERRED_WITH_ISSUE`。本轮按 Owner 指令直接修复，不再逐项请示：**92 项修复落地（11 个 PR），
-8 项按契约/外部依赖原因延期**。全部改动带回归测试，逐个 PR 经 CI 全绿 + CodeRabbit 终局审查后合并。
+8 项按契约/外部依赖原因延期**。全部改动带回归测试，逐个 PR 经 CI 全绿 + CodeRabbit 终局审查后合并。**收口勘误（2026-11-29）**：#30/#37/#38 仅有 CodeRabbit walkthrough 自动摘要（行内线程 0、无终局 review 结论），合并依据为 CI 全绿 + Owner 复核，作为流程例外记录；其余 PR 的 97 个行内审查线程全部 resolved。证据见 `../evidence/2026-11-29-round2-bugfix/closure-record.md` §2。
 
 - 基线：`main @ 11b78c14`（第一轮 Stage 0 验证运行 46133955695，17/17 全绿，归因已更正）
 - 修复流：10 个模块 PR（#25–#34）+ 1 个覆盖补漏跟进 PR（#37）
@@ -19,7 +19,7 @@
 | #27 | URL/sitemap | F-8, F-9, F-10, F-48, F-121, F-123, F-124, F-125 | `2fb3d480` |
 | #28 | Markdown/feed | F-3, F-4, F-18, F-49, F-107–F-113, F-120, F-122 | `269ecb44` |
 | #29 | config/字体/统计 | F-22, F-24, F-25, F-28, F-47, F-54, F-65, F-100, F-105 | `77863d40` |
-| #30 | docs/演示资源 | F-20, F-66, F-87–F-90, F-92–F-94, F-101–F-103, F-106 | `52185944` |
+| #30 | docs/演示资源 | F-20, F-66, F-87–F-90, F-92–F-94, F-101–F-103, F-106（收口勘误：本 PR 仅落地 docs 部分；F-20 src 部分、F-88 src 部分、F-90 整体 DEFERRED_TO_SIBLING 未落地 → 技术债 TD-2..4） | `52185944` |
 | #31 | client 状态/a11y/CSS | F-12, F-17, F-30, F-34, F-35, F-70, F-84, F-85, F-86, F-110 | `db67150f` |
 | #32 | CI 门禁/工程 | F-36, F-37, F-39, F-41, F-50†, F-71, F-72, F-76 | `443ab39f` |
 | #33 | e2e/Playwright | F-40, F-73–F-83 | `5ffa99ba` |
@@ -71,7 +71,7 @@
 #193–#200（8 条）查重，不建重复 PR；分叉处以 copy-on-divergence 处理。进度见 Issue #15。
 | 上游 PR | 组（Suntory 来源） | 移植发现 | 跳过/说明 |
 | --- | --- | --- | --- |
-| [shirone#201](https://github.com/LyraVoid/Shirone/pull/201) | URL/sitemap（#27） | F-8/9/48/50/121/123/124 + F-125 局部 | redirect-stub 半段为 Suntory 专属机制，不移植 |
+| [shirone#201](https://github.com/LyraVoid/Shirone/pull/201) | URL/sitemap（#27） | F-8/9/10/48/50/121/123/124 + F-125 局部 | redirect-stub 半段为 Suntory 专属机制，不移植 |
 | [shirone#202](https://github.com/LyraVoid/Shirone/pull/202) | Markdown/feed（#28） | F-3/4/18/49/107/108/109/111/113/120/122 | markdown-it 移除与 #195/#198 依赖面冲突，保留 |
 | [shirone#203](https://github.com/LyraVoid/Shirone/pull/203) | config/集成（#29） | F-22/24/25/28/47/65/100/105 | F-54 与 open #195/#197/#198 文件重叠，跳过 |
 | [shirone#204](https://github.com/LyraVoid/Shirone/pull/204) | client 状态（#31） | F-12/17/30/34/70/84/85/86/110 | F-35 为 Suntory 组件习语现代化，非上游缺陷 |
@@ -80,7 +80,7 @@
 | [shirone#207](https://github.com/LyraVoid/Shirone/pull/207) | CLI（#26）复核 | F-2/13/19/59/62 —— 复核确认 5 个真实上游 bug 未被 #193–#200 触及，补开第 7 个 PR（`1cdbab13`） | F-57/58/60/61 与 #195/#198/#200 重写文件重叠，不移植 |
 | — | docs（#30） | F-68 已并入 #206 | 其余为 Suntory 文档树/品牌专属，无上游对应 |
 
-上游去重基线：开 PR 时 open 状态仅 #193–#200（逐 PR 文件清单核对）；#207 与 #201–#206 零文件重叠。7 个 PR 共移植 56 项（50 全量 + 1 局部 + 5 CLI 复核），docs/CLI 组共 23 项带记录跳过；每个端口 PR 附回归测试，`node --test` 全绿（843–891 pass/0 fail）、`type-check.mjs` 干净、biome 基线持平。完整台账见 `/tmp/r2/upstream-ports.md`。
+上游去重基线：开 PR 时 open 状态仅 #193–#200（逐 PR 文件清单核对）；#207 与 #201–#206 零文件重叠。7 个 PR 共移植 56 项（50 全量 + 1 局部 + 5 CLI 复核），与台账 F-ID 清单一一对账成立（#201 行此前漏列 F-10，致表内加总 55，已勘误）。**收口勘误**：原「docs/CLI 组共 23 项带记录跳过」系口径混用——23 为两组发现总数（#30 行 13 项含 F-90 + #26 行 9 项 + F-68），全台账带记录跳过实为 **19 项**（18 完整 F-ID：F-35、F-54、F-57/58/60/61 与 docs 组 12 项，另加 F-125 后半），F-90 因 src 修复未落地无移植对象不入台账；与 Issue #15 2026-11-28 评论「56 移植 / 19 跳过」口径一致。每个端口 PR 附回归测试，`node --test` 全绿（843–891 pass/0 fail）、`type-check.mjs` 干净、biome 基线持平。完整台账见 `../evidence/2026-11-29-round2-bugfix/ports/upstream-ports.md`。
 
 ## 分批处理明细
 
