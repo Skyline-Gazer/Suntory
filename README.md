@@ -13,6 +13,8 @@ Suntory 是本仓库唯一的产品基线：以 Firefly 6.17.0（上游 `master`
 1. `968208c` — GitHub Pages 部署工作流收口（仅上游仓库触发）；
 2. `1f57a0d` — 未授权第三方模型 / 音频资产清理（`public/pio/models`、`public/assets/music`）。
 
+后续按 issue #6 继续清理了 Spine 运行时、上游个人收款码与广告图；资产来源、许可与分发闸门的权威记录见 [`docs/asset-provenance.md`](docs/asset-provenance.md)。
+
 技术栈：Astro 7 + Svelte 5 + Tailwind CSS 4 + TypeScript 6；Biome 负责格式化与静态检查；pnpm 12.23.0（`packageManager` 锁定）、Node.js ≥ 22.23.4（`engines` 锁定）。
 
 ## 功能特性
