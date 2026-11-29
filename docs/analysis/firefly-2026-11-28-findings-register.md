@@ -13,13 +13,15 @@
 |----|------|------|------|------|------|------|
 | FF-1 | PRODUCT_BUG | VERIFIED_STATIC | `src/utils/memos-adapter.ts:59`（`new Marked({gfm,breaks})` 无 sanitizer）、`:65`（link renderer 原样输出 `href="${href}"`、`title="${title}"`）、`:206`；sink：`src/components/pages/dynamic/DynamicFeed.svelte:204` `content.innerHTML = entry.html`、`src/components/widget/DynamicSidebar.svelte:71` `div.innerHTML = html` | `memos.apiUrl` 指向公共/第三方 Memos 实例时，任意便签含 `<img src=x onerror=…>` 即在博客源执行 JS；`[x](javascript:alert(1))` 生成可点击 javascript: 链接；title 内引号可逃逸属性 | 跨源脚本注入（博客 origin），可窃取 sessionStorage 中明文密码（见 FF-4） | 复用已安装的 `sanitize-html`（feed 路径 `feed-utils.ts:134` 已在用）对 `markdownToHtml` 输出处一次 sanitize；Shirone 对应：F-3（RSS 裸 MarkdownIt，同类信任边界失守） |
 | FF-2 | PRODUCT_BUG | VERIFIED_RUNTIME | `src/utils/crypto-utils.ts:27-28`：`salt = deriveBytes(pw,"salt:"+slug)`、`iv = deriveBytes(pw,"iv:"+slug)`（HMAC 确定性派生），`:29-35` PBKDF2(100000,sha256)→AES-GCM | 作者改文重编译（同密码同 slug）→ 两个已发布密文的 key 与 IV **逐字节相同**（GCM nonce 复用） | `C1⊕C2 = P1⊕P2`：拿到任一时期的明文即可无密码恢复其它时期明文；GCM 认证性同时崩塌。旧版本密文可经 Web Archive 获得，攻击者无需构建权 | 每次加密随机 salt/IV 并连同密文一起 base64 打包进 payload（现有格式已含 salt 字段的解码路径，改动小）；`crypto-utils.ts:14-17` 注释里「确定性便于缓存」正是缺陷本身 |
-- **交叉校验**：类别体系沿用 `/tmp/shirone-findings.tsv`（Shirone 审计 126 条：PRODUCT_BUG/ENGINEERING/DOCS_DEMO/LEAN/BUG_CANDIDATE/RELATED/INVALIDATED/EXTERNAL/PRODUCT_DECISION）；逐条前例映射见第六节，仅作方法参照，不构成 Firefly 证据。
+| FF-3 | PRODUCT_BUG | VERIFIED_RUNTIME | `pnpm-workspace.yaml:6-7`（`minimumReleaseAgeExclude` 仅 `rehype-code-group@2.0.1`）× `pnpm-lock.yaml`（`@mermanjs/node{,-darwin-x64,-linux-arm64-musl,-win32-x64-msvc}@0.11.0`，2026-11-21 发布） | 本机 `pnpm install --frozen-lockfile` 直接失败：3 个平台二进制条目「could not be checked against minimumReleaseAge (version not present in registry manifest)」；npmmirror 确认缺 0.11.0（镜像同步滞后），显式 `--registry=https://registry.npmjs.org/` 则通过 | registry.npmjs.org 的 corgi 缓存同样滞后时全量阻断：镜像配置用户（本项目主要受众）新克隆无法安装；每个 `pnpm run <script>` 的 pre-run 校验都会 WARN node_modules 失同步并打印错误块 | 把 3 个 `@mermanjs/*` 条目加入 `minimumReleaseAgeExclude`（仓库已有同款先例 rehype-code-group）；或改锁 0.10.0 待镜像同步 |
 
 ### FF-2 运行时证据（复现记录）
 1. `dist/posts/encrypted-demo/index.html` 存档为 `/tmp/enc-before.html`；
 2. 仅改正文一处（`成功解锁了这篇文章！`→`…文章X！`），`astro build --force`；
 3. 解码 `data-encrypted` base64 payload：salt(16B) 相同、IV(12B)=`a14cab6479cf9f60bb663979` 相同、首处密文差异在第 28 字节（tag）——证明同 key 同 nonce 下的确定性密钥流；
 4. 已还原 md 并重建，工作区 clean。
+
+## 二、该改（High）
 
 | ID | 类别 | 证据 | 位置 | 触发 | 影响 | 修复 |
 |----|------|------|------|------|------|------|
