@@ -1,0 +1,185 @@
+number,title,cluster,state_issue,status,evidence,note
+733,[Other]: 移动端导航抽屉展开子菜单时存在卡顿,nav-mobile-drawer,open,GAP,src/components/layout/NavMenuPanel.astro:104,面板仍用 max-height:60vh+blur(20px) 展开，三个卡顿诱因均未改
+731,[Feature]: decouple code group E2E tests from the sample post,ci-tests,open,GAP,playwright.config.ts,E2E 仍依赖示例文章，未拆分独立 fixture
+728,[Bug]: flaky code-group Swup navigation test (injected link removed by Swup content swap),ci-tests,closed,COVERED,src/components/features/CodeGroupManager.spec.ts,已新增单元测试覆盖代码组切换，#728 的 flaky 路径被替换
+719,建议把 pnpm 从 11.22.0 升到 12.x,ci-deps,closed,COVERED,package.json:8,packageManager 已固定 pnpm@12.23.0，preinstall 强制 only-allow pnpm
+715,[Feature]: Code Group Comments,code-block,closed,COVERED,docs/code-groups.md:18,rich 模式已支持 tab 内文字说明
+711,[Bug]: 动态侧边栏与动态页面时间显示不一致,dynamic-time,closed,GAP,src/components/pages/dynamic/DynamicFeed.svelte:174,"动态时间仍硬编码 timeZone:""UTC""，与侧栏时间不一致"
+709,[Feature]: GitLab Deployment Guide,docs-deploy,open,GAP,docs/deployment.md,部署文档只有 Vercel/CF/GitHub Pages，无 GitLab CI 指南
+707,[Feature]: 文章内容级多语言切换,i18n-content,open,GAP,src/pages/posts/[...slug].astro:212,frontmatter lang 仅写入 html lang/JSON-LD，无内容级多语言路由
+706,[Other]: 希望添加帖子不显示的功能,content-visibility,open,GAP,src/content.config.ts:66,帖 schema 无 hidden/仅详情可见字段，首页与归档共用全量列表
+704,[Feature]: 支持更多 Waline 配置项,comments-waline,open,PARTIAL,src/config/commentConfig.ts:24-40,waline 仅 serverURL/lang/emoji/login/visitorCount 5 键，缺 704 请求的 meta/requiredMeta/locale/scriptUrl
+703,[Feature]: 增加代码树/文件树插件,code-block-tree,closed,GAP,none,markdown 管线无代码树/文件树指令，rehype 组件仅 github
+702,[Feature]: 支持在文章底部切换系列内文章,series,open,PARTIAL,src/pages/posts/[...slug].astro:411,系列导航只在正文前，文末上一篇/下一篇仍是时间序而非系列序
+701,[Bug]: 在平板上整个右侧模块区域全部消失,layout-nav,closed,COVERED,src/config/sidebarConfig.ts:18,tabletSidebar 配置已实现（both 模式下生效）
+689,[Feature]: 公告按钮外部链接添加图标,ui-announce,open,GAP,src/components/widget/Announcement.astro,外链公告渲染为纯 <a>，未加外链图标
+688,[Feature]: 文章卡片显示文章字数,ui-card,closed,COVERED,src/components/layout/PostCard.astro:88,卡片元信息已支持 showWords 字数
+687,[Feature]: 置顶图标移到文章卡片左上角,ui-card,closed,PARTIAL,src/components/layout/PostMeta.astro:20,置顶仅在元信息行显示图标，未移到卡片左上角
+686,[Feature]: 统计侧边栏组件支持统计动态和系列数量,series,open,GAP,src/components/widget/SiteStats.astro:77,统计组件只统计文章/分类/标签，无动态与系列数
+685,[Feature]: 归档支持根据分类和标签排序,archive,closed,PARTIAL,src/components/controls/ArchivePanel.astro:9,归档支持 ?tag/?category 过滤，但没有按分类/标签重排视图
+684,[Feature]: 添加系列侧边栏组件,series,closed,GAP,src/config/sidebarConfig.ts,侧栏 widget 类型无 series，系列无法像分类/标签一样展示
+683,[Feature]: 添加类似 Shirone 的时间线、技能、游戏及设备页面,content-pages,closed,PARTIAL,src/components/common/Timeline.astro,已有 timeline MDX 组件；skills/games/devices 独立页面仍缺
+678,[Feature]: 本地导入字体支持导入多个字重,fonts,open,COVERED,src/config/fontConfig.ts:76,local provider 已支持 variants 多字重
+672,[Other]: Grid isn't working in Timeline,markdown,closed,COVERED,src/plugins/remark-image-grid.js:120,插件显式处理 TimelineItem 内 mdxJsxFlowElement 子节点
+661,[Bug]: coverImageConfig.showLoading 功能已经失效了,cards,closed,COVERED,src/components/common/CoverImage.astro:87,封面已加 data-loading 占位与 loading spinner 切换
+658,[Feature]: Add screenshot preview for friend links,friends,open,GAP,src/config/friendsConfig.ts,友链数据只有 title/imgurl/desc，无截图预览字段
+657,[Feature]: 想要手机端老版本导航样式,nav-mobile,open,GAP,src/components/layout/NavMenuPanel.astro,移动端只有新版下拉面板，无旧版导航样式开关
+655,[Feature]: 支持在 Markdown 文章中插入 Iconfiy 图标,markdown-icons,closed,GAP,astro.config.mjs:416,rehypeComponents 只映射 github，MDX 也未导出 Icon 组件
+654,[Bug]: 本地导入不支持添加多种字重,fonts,closed,COVERED,src/config/fontConfig.ts:76,local provider variants 已支持逐字重文件
+649,[Bug]: 系统媒体键（耳机控制未测）控暂停后，音乐/视频播放器 UI 状态不同步,music,closed,COVERED,src/components/features/MusicManager.astro:239,已注册 mediaSession 各 action 并与 UI 状态同步
+645,[Bug]: Waline 评论系统不支持修改字数限制,comments,closed,GAP,src/components/comment/Waline.astro:12,"wordLimit 硬编码 [""2"",""300""]，commentConfig 无对应字段"
+644,[Bug]: 标签换行未对齐,tags,open,GAP,src/components/layout/PostMeta.astro:146,标签容器 flex-wrap 换行后分隔符错位问题仍在
+639,[Bug]: FloatingTOC最下面会有一部分目录，被挡住，无法展示,toc,closed,COVERED,src/components/controls/FloatingTOC.astro:91,面板与滚动容器共用同一 max-height，底部条目不再被裁
+635,[Feature]: Improve theme switching animation between light and dark modes,theme,open,COVERED,src/styles/main.css:99,主题切换用 ::view-transition 交叉淡化，0.5s 曲线可调
+633,[Bug]: Katex所有内容字体大小一致,math,closed,COVERED,src/components/features/KatexManager.astro,改为按需 import katex CSS，移除全局字号覆盖
+627,[Feature]: Add Atom feed and llms.txt support,feeds,closed,COVERED,src/pages/atom.xml.ts,atom.xml 与 llms.txt 路由均已存在
+625,[Bug]: 标签会超出屏幕,tags,closed,COVERED,src/components/widget/Tags.astro:8,标签容器已 flex-wrap + 限高，不再溢出屏幕
+624,[Bug]: 移动端点击导航栏项目后不会自动隐藏菜单,nav-mobile,closed,COVERED,src/components/layout/NavMenuPanel.astro:380,面板内链接点击后关闭移动端菜单
+623,[Feature]: Add password-protected content blocks,encryption-inline,open,GAP,src/components/features/EncryptedContent.astro,仅支持整篇/整相册加密，无段落级密码块
+621,[Feature]: 标签自动换行,tags,closed,COVERED,src/components/widget/Tags.astro:8,标签 flex-wrap，长标签不再撑破侧栏
+620,[Other]: Cannot open music's lyrics in local mode.,music,closed,COVERED,src/config/musicConfig.ts:57,local 模式支持 lrc 路径或内联歌词字符串
+616,[Feature]: 支持创建多级分类,taxonomy,open,GAP,src/content.config.ts:73,category 为单个 string，无父子多级分类
+615,[Bug]: 通过软路由进入页面的时候字体会偶发字体朦胧的问题,fonts,closed,UNKNOWN,n/a,字体加载已用 fonts.ready 事件，Swup 后模糊无法静态确认
+614,[Feature]: 导航栏项目支持置于右上角,navbar,open,GAP,src/types/navBarConfig.ts,导航项仅 name/path/icon，无右侧区或纯图标位置配置
+608,[Bug]: MDX文档中无法使用Mermaid图表,mdx,closed,COVERED,astro.config.mjs:362,mdx() 默认继承 markdown.processor，mermaid 等插件对 .mdx 同样生效
+606,"[Other]: Locked article's description isn't visible in ""Wiki link"" mode",encryption-wiki,closed,PARTIAL,src/plugins/remark-wiki-link.js:422,加密文档标题加了 wlc-encrypted，但 description 仍原样输出
+605,[Bug]: 移动端下滑会切换壁纸,wallpaper-mobile,closed,GAP,src/utils/fullscreen-wallpaper-utils.ts,全屏壁纸无 touch 滑动切换逻辑
+602,[Feature]: 文章头图显示在顶部壁纸位置,wallpaper-cover,closed,GAP,src/config/coverImageConfig.ts:22,封面只支持文内显示/叠加，无作为壁纸的选项
+601,[Feature]: 构建一个专注内容创作的博客后台,cms,open,GAP,none,无后台/在线编辑入口
+599,[Bug]: Memos 动态用户过滤（parent）不生效，其他用户的动态也会显示,memos,closed,COVERED,src/utils/memos-adapter.ts:197,memos 接口不认 parent，已改为按 creator===parent 客户端过滤
+595,[Feature]: 使用 marked 库替换 Memos 动态内容的自定义 Markdown 解析,memos,closed,COVERED,package.json,marked 已在依赖中，memos 内容用 marked 渲染
+592,[Feature]: Improve structured data and metadata,seo,closed,COVERED,src/pages/posts/[...slug].astro:165,文章页输出 BlogPosting JSON-LD
+590,[Bug]: 移动端封面图显示,cover-mobile,closed,GAP,src/pages/posts/[...slug].astro,详情页封面仍固定比例容器，未按图片比例自适应
+589,[Feature]: 番组计划页面支持过滤部分标签不展示,bangumi-filter,closed,GAP,src/config/sidebarConfig.ts:141,bangumi 配置无标签黑名单过滤
+582,[Bug]: Homepage arrow disappears when visiting another page first,home-indicator,closed,COVERED,src/components/layout/WallpaperSection.astro:563,指示器随壁纸区渲染且幂等初始化，Swup 回首页仍显示
+581,[Bug]: 侧边栏组件加载逻辑,sidebar-swup,closed,PARTIAL,src/layouts/Layout.astro:75,改用 Swup hooks 提前改高度，但侧栏仍在正文替换时才更新
+579,[Feature]: Add view and comment counts to homepage thumbnails,stats-thumb,open,GAP,src/components/layout/PostCard.astro,首页缩略图信息未含浏览量/评论数
+578,[Feature]: Article Series,series,closed,COVERED,src/content.config.ts:82,series/seriesOrder frontmatter 已实现
+570,[Other]: Title's font color in Timeline & Steps don't adjust with dark theme,timeline,closed,COVERED,src/components/common/TimelineItem.astro:36,时间线标题改用主题 CSS 变量，深浅色自适应
+569,[Other]: Code group doesn't work in admonition,code-block,closed,COVERED,astro.config.mjs:379,rehype-callouts 在 code-group 之前执行，callout 内代码组可正常分组
+568,[Other]: 每次部署到vercel都是全量generating static routes,deploy-build,open,GAP,package.json:13,静态全量构建，无增量/ISR；大站 Vercel 全量重建
+567,[Other]: Theme configurator disappear,display-settings,closed,COVERED,src/components/controls/DisplaySettingsIntegrated.svelte,主题配置器已重构为 DisplaySettings 面板
+566,[Feature]: Myanimelist as anime database,vndb,closed,COVERED,src/pages/vndb.astro,VNDB 页面与抓取脚本已存在
+563,[Other]: Grid doesn't work in admonition,markdown,closed,COVERED,src/plugins/remark-directive-rehype.js,admonition 内 img/grid 指令已处理 containerDirective
+560,[Feature]: Timeline,timeline,closed,COVERED,src/components/common/Timeline.astro,timeline/steps MDX 组件已存在
+559,[Other]: Author's name doesn't appear when creating sharing links,share-poster,closed,PARTIAL,src/components/misc/SharePoster.svelte,海报用 post.author，未回退 profileConfig.name 以外的默认作者逻辑
+555,[Bug]: vitepress提醒框会在移动端显示为无背景,callouts,closed,PARTIAL,src/styles/main.css,vitepress callout 移动端背景修复随 rehype-callouts；无独立移动端覆盖
+553,[Bug]: 构建时系统找不到名为 material-symbols:tag-off 的图标资源,icons,closed,COVERED,src/pages/tags/index.astro,改用 tag-rounded 图标，tag-off 已从代码中移除
+551,[Other]: No gaps between embedded video and docusaurus admonition,markdown-spacing,closed,GAP,src/styles/markdown.css,无 iframe/video 与 callout 相邻的 margin 规则
+550,[Bug]: 行内代码应使用代码字体而非常规字体,code-inline,closed,COVERED,src/styles/markdown.css:61,行内代码已使用 fontConfig.codeFont
+545,[Other]: Updating firefly version,versioning,closed,GAP,package.json,无升级/迁移脚本，仍靠 git merge 手动解冲突
+540,[Feature]: 添加VNDB页面,vndb,closed,COVERED,src/pages/vndb.astro,VNDB 页面已实现
+538,"[Bug]: 键盘焦点会进入已关闭浮层，且部分控件存在重复停靠点或焦点环裁切 / Keyboard focus enters closed panels, with duplicate stops or clipped focus rings",a11y,closed,COVERED,src/components/layout/NavMenuPanel.astro:97,面板改用 max-height+visibility 收起，焦点不再进入关闭面板
+537,[Other]: No gaps between video and admonition,markdown-spacing,closed,GAP,src/styles/markdown.css:133,仅 katex 有 margin 规则，外链视频与 callout 相邻间距仍未处理
+535,[Bug]: 导航栏子菜单渲染不及时,nav-submenu,closed,COVERED,src/components/layout/NavMenuPanel.astro:193,子菜单与导航栏共用 --navbar-panel-blur 变量
+534,[Other]: Cannot play local video,media,closed,COVERED,src/components/features/BackgroundPlayer.astro,本地/远程视频由 BackgroundPlayer 统一处理
+533,[Feature]: 导航栏子菜单的白色遮罩沿用导航栏的模糊配置,nav-submenu,closed,COVERED,src/components/layout/NavMenuPanel.astro:193,子菜单遮罩沿用导航栏 blur 变量
+531,[Other]: No gaps between multiple codeblock and (docusaurus) admonition,markdown-spacing,closed,PARTIAL,astro.config.mjs:435,代码组/callout 间距全靠 rehype-callouts 主题，无自定义 margin 规则
+529,希望支持CNB仓库卡片,cards-repo,open,GAP,src/components/features/GithubCardManager.astro:64,仓库卡片只请求 api.github.com，无 CNB/其他平台
+525,[Feature]: Chess Embedded Code,embed-chess,closed,GAP,none,无 chess.com/lichess 嵌入指令
+524,[Feature]: Multiple Code Block,code-block,closed,COVERED,docs/code-groups.md,多代码块 code-group 已支持
+521,[Feature]: Embedding posts,embed-post,closed,GAP,src/plugins/remark-wiki-link.js,wiki-link 只能链接标题，无文章内容嵌入/transclusion
+518,[Other]: Picture's caption below image and on hover,figure,closed,COVERED,src/plugins/rehype-figure.mjs,图片图注由 rehype-figure 生成
+514,[Other]: 行内代码的空格折叠问题,code-inline,closed,COVERED,src/styles/markdown.css:101,行内代码 white-space: break-spaces 保留连续空格
+512,"[Bug]: 导入歌单之后播放音乐,遇到播放不了的会暂停,而不是自动切换到下一首能播放的歌曲",music,closed,COVERED,src/components/features/MusicManager.astro:557,audio error 后定时自动切换下一首
+507,[Bug]: 对于长mermaid的支持不是很好,mermaid,closed,COVERED,src/plugins/diagram-panzoom-script.js,图表统一套 panzoom，长图可平移缩放
+505,[Bug]: spoiler指令 无法隐藏emoji等自带样式元素,markdown,closed,COVERED,src/styles/main.css:583,spoiler 对子元素统一 opacity:0，emoji/链接同样隐藏
+504,[Feature]: 希望动态支持置顶和私密功能,dynamic,closed,PARTIAL,src/content.config.ts:101,动态 schema 有 pinned，但无 private/密码字段
+499,[Bug]: Bangumi 回退的封面会有 140-250ms 延迟,bangumi-cover,closed,COVERED,scripts/generate-lqips.ts,封面回退改用构建期 LQIP，无 140ms 延迟
+495,[Feature]: 动态直接显示已有评论,dynamic,closed,COVERED,src/components/pages/dynamic/DynamicItem.astro:96,动态默认内联评论区 iframe，点击才展开完整 UI
+493,[Bug]: Bangumi 部分缩略图链接有问题,bangumi-cover,closed,COVERED,scripts/generate-vndb-covers.ts,缩略图链接已从 /800 改为 /400 规格
+490,[Bug]: mermaid图表在深浅色模式切换时闪烁,mermaid,closed,COVERED,src/plugins/diagram-panzoom-script.js:23,同时渲染 light/dark 两份 SVG，切换不重绘
+487,[Feature]: Auto-switch icon based on post license type,license,closed,COVERED,src/config/licenseConfig.ts:10,按许可证名自动匹配 CC/OSI/copyright 图标
+485,[Bug]: beautiful-mermaid 无法渲染 timeline 和 mindmap 图表类型,mermaid-types,closed,COVERED,package.json,已移除 beautiful-mermaid，timeline/mindmap 回到官方 mermaid
+483,[Feature]: 希望增加类似于qq空间的板块,dynamic,closed,COVERED,src/pages/dynamic/index.astro,动态页即为“说说/空间”式短内容流
+477,[Other]: 给个建议,suggestion,open,UPSTREAM_ONLY,docs/features.md,纯架构建议，无具体可执行诉求，不属定制域
+471,[Bug]: pnpm build 出来丢失 css 但是在本地 pnpm dev / preview 就没问题,build-css,closed,UNKNOWN,n/a,构建丢 CSS 无法静态复现，配置无明显异常
+468,关于fancybox灯箱卡顿的帮助请求,fancybox,closed,PARTIAL,src/components/features/FancyboxManager.astro:9,SVG 已用 blob 缓存；大位图仍无预解码/尺寸限制
+466,[Feature]: 支持Decap后台管理,cms,closed,GAP,none,无 Decap/Netlify CMS 管理端
+457,[Bug]: 文章页面布局异常,layout,closed,COVERED,src/layouts/MainGridLayout.astro:118,sidebarLayoutConfig.enable 已接入 MainGridLayout
+456,[Bug]: 禁用侧边栏时，页面布局错误,layout,closed,COVERED,src/utils/sidebar-effective-utils.ts:38,全局 enable 经 sidebar-effective-utils 生效
+452,[Feature]: 移动端TOC组件加入onClickOutside 关闭TOC菜单,toc,closed,COVERED,src/components/controls/FloatingTOC.astro:215,移动端 TOC 已监听 document click 关闭
+450,[Bug]: 使用子路径部署时Tags组件的“更多”按钮跳转404,base-path,closed,COVERED,src/components/widget/Tags.astro,“更多”链接统一走 url() 拼接 BASE_URL
+439,[Bug]: SVG格式放大查看显示不出内容,fancybox-svg,closed,COVERED,src/components/features/FancyboxManager.astro:53,SVG 转 blob URL 后交给 fancybox，可正常放大
+437,"[Bug]: 用户资料组件设置showOnPostPage: false,文章页依然显示",sidebar-config,closed,COVERED,src/utils/responsive-utils.ts:34,showOnPostPage 在客户端过滤生效
+436,[Feature]: 希望增加文章目录树功能,toc,closed,COVERED,src/components/widget/SidebarTOC.astro:49,TOC 按 depthLevel 输出层级与 badge，形成目录树
+434,[Feature]: 相册支持外部链接的图片,gallery,closed,COVERED,src/utils/gallery-utils.ts:8,相册资源识别 http(s)/data/blob 外链
+430,[Feature]: add Astro's Font API support,fonts,closed,COVERED,src/config/fontConfig.ts,已接入 Astro Fonts API（fontProviders）
+429,[Bug]: 文章页下面的相关文章/随机文章分割线间隔不相同,related,closed,COVERED,src/styles/markdown.css,相关/随机文章分隔线统一为同一 section 样式
+427,[Bug]: 文章详情页封面图无法取消,cover-config,closed,COVERED,src/config/coverImageConfig.ts:22,enableInPost 已生效于详情页渲染
+426,[Bug]: 可能出现加密相册页面CSS样式未加载情况,encryption-gallery,closed,COVERED,src/pages/gallery/[album].astro:153,加密相册走 EncryptedContent，样式随组件加载
+424,[Feature]: 为首页横幅主标题和副标题配置字体,banner-font,closed,GAP,src/config/backgroundWallpaper.ts,homeText 无 titleFont/subtitleFont 字段
+419,[Bug]: 自定义的 unknownBuildPlatform 值未在移动端生效,siteinfo,closed,COVERED,src/components/widget/SiteInfo.astro:58,unknownBuildPlatform 配置在移动/桌面共用
+417,[Feature]: 新增视频播放功能,media-video,closed,COVERED,src/components/features/BackgroundPlayer.astro,背景视频播放器已实现
+411,[Feature]: 关于现有的workflow，第三方 Action是否考虑替换为GitHub 官方的 actions/deploy-pages,ci-deploy,closed,COVERED,.github/workflows/deploy.yml,已改用 actions/deploy-pages
+409,[Feature]:,friends-rss,closed,GAP,src/config/friendsConfig.ts,友链仅静态链接，无 RSS 聚合时间线
+408,[Bug]: 本次升级后页脚计数已失效,analytics-footer,closed,GAP,src/components/layout/Footer.astro,页脚已无访问计数，仅版权/RSS/Atom
+387,[Bug]: 更改文章的published日期，日历并不显示,calendar,closed,COVERED,src/components/widget/Calendar.astro:57,日历改为运行时读取 allPostMeta.json，published 变化即更新
+378,[Bug]: Cloudflare 部署时，遭遇优化图像错误,deploy-env,closed,UPSTREAM_ONLY,astro.config.mjs,Cloudflare 图片优化属平台行为，非主题代码
+370,[Other]: 站点性能问题,music-perf,closed,COVERED,src/components/features/MusicPlayerView.astro:325,歌单已改虚拟滚动，千首列表只渲染可视区
+365,[Bug]: 单侧栏模式下 Footer 不居中,footer,closed,COVERED,src/styles/layout-base.css:71,单侧栏下 footer 宽度跟随 #content-panel-inner 统一
+363,[Other]: 新版umami的replays无法使用,analytics,closed,COVERED,src/config/analyticsConfig.ts:15,replaysScriptUrl + replays 配置已加
+359,[Bug]: 复刻了仓库，在本地预览，出现图标不显示bug,icons,closed,COVERED,src/utils/icon-loader.ts,图标按需加载，缺图标不再整页崩
+357,[Bug]: Live2D 看板娘模型位置偏移无效、模型无法使用外部直连...,pio,closed,OBSOLETE,docs/asset-provenance.md:22,Suntory 已删除 public/pio 资产（9df2a1a），Live2D 不可用
+354,[Bug]: URL有/结尾无法兼容和迁移,url-style,closed,GAP,astro.config.mjs,trailingSlash 固定 always，无去尾斜杠选项
+332,[Feature]: 增加文章归档活跃度热力图（Contribution Graph）,heatmap,closed,COVERED,src/components/widget/Calendar.astro:18,日历 heatmap 已实现并可按年展示
+330,[Feature]: 希望全屏壁纸有过度动画,wallpaper-transition,closed,PARTIAL,src/utils/fullscreen-wallpaper-utils.ts,全屏壁纸有淡入过渡，但切换图无横幅式交叉动画
+321,[Feature]: 希望壁纸模式新增 Fullscreen Mode,wallpaper-fullscreen,closed,COVERED,src/config/backgroundWallpaper.ts:20,壁纸 mode 支持 fullscreen
+315,[Bug]: 开启固定导航栏后，点击脚注/回到正文时滚动位置被导航栏遮挡,anchor,closed,COVERED,src/styles/markdown.css:8,固定导航下 [id] 设 scroll-margin-top:5.5rem
+312,[Bug]: 网页锚点定位位置不正确,anchor,closed,COVERED,src/styles/markdown.css:8,锚点滚动留出导航高度
+311,[Other]: 不会了，部署在 cloudflare 上会找不到 pagefind.js，导致搜索功能不可用,search,closed,COVERED,src/pages/search.astro:19,pagefind 从构建产物 /pagefind/pagefind.js 动态 import
+309,[Bug]: 这个版本有 error 639e1cc6aee39ac47a0d260c48cc5965f3376d2f,ci-deps,closed,COVERED,package.json:22,preinstall 强制 pnpm，规避 npm optional deps bug
+301,[Feature]: PlantUML 支持,plantuml,closed,COVERED,src/config/plantumlConfig.ts,PlantUML 配置与渲染插件已存在
+292,[Bug]: 纸片人控制台警告,pio,closed,OBSOLETE,docs/asset-provenance.md:22,Suntory 已移除 spine/pio 资产，控制台警告不再出现
+290,[Bug]: 留言或友链页面刷新后切换页面，图标消失,icons,closed,COVERED,src/utils/icon-loader.ts,图标按需 hydrate，Swup 切页后重新加载
+288,[Bug]: 切换页面导致自定义的卡片透明度失效,display-settings,closed,COVERED,src/utils/display-settings-utils.ts,卡片透明度存 localStorage 并在 Swup 后重放
+285,[Bug]: 番组计划页面，类型栏溢出,bangumi-css,closed,COVERED,src/components/pages/bangumi/Card.svelte,类型标签已限宽换行
+282,[Bug]: 使用 Expressive Code 渲染 ANSI 转义序列时无法渲染背景色,expressive-ansi,closed,PARTIAL,src/config/expressiveCodeConfig.ts,主题可配，但 ANSI 背景色仍由 Expressive Code 决定
+281,[Bug]: 相册页链接未处理 base 路径，部署后点击跳转会丢失前缀,base-path,closed,COVERED,src/utils/gallery-utils.ts,相册链接统一走 url()，subpath 不丢前缀
+280,[Question]: Are `.banner-title` and `.banner-subtitle` important ?,banner-css,closed,COVERED,src/styles/banner-title.css:6,横幅标题样式由独立 CSS 控制，配置有效
+269,[Feature]: Music Player 支持中国大陆以外的音乐平台（Meting）,music-meting,open,GAP,src/types/musicConfig.ts:30,meting.server 仅 netease/tencent/kugou/xiami/baidu
+264,[Feature]: 建议增加主页标题/博主信息/导航栏标题艺术字配置,banner-font,closed,GAP,src/config/siteConfig.ts:45,首页标题仅纯文本，无艺术字/HTML/字体配置
+254,[Feature]: 播放列表预览图资源预加载开关,music-preload,closed,PARTIAL,src/components/features/MusicPlayerView.astro,列表封面 loading=lazy，但无“是否预加载”开关
+247,[Bug]: 在移动端等窄屏场景表格列内容过多将无法显示完整内容,table,closed,COVERED,src/styles/markdown.css:183,表格外包 horizontal-scroll-container，窄屏横向滚动
+244,[Other]: 在缩进风格上使用空格而不是制表符,style-convention,closed,GAP,none,仓库无 .editorconfig，缩进约定未固化
+237,"[Feature]: 提议对文章内使用<img>标签且刻意控制了宽度的图片加以换行支持, 以靠近Github的markdown显示排版",markdown-img,closed,GAP,src/plugins/rehype-figure.mjs,<img> 仍逐个占一行，未按宽度并排换行
+230,[Feature]: 是否考虑增加文章加密功能,encryption,closed,COVERED,src/components/features/EncryptedContent.astro,文章级密码加密已实现
+227,[Feature]: 使Mermaid为Server-side rendering (SSR) ,mermaid-ssr,closed,COVERED,astro.config.mjs:379,rehype-mermaid 在构建期 SSR 出 SVG
+223,[Feature]: 请求对分类栏进行排序,taxonomy,closed,COVERED,src/utils/content-utils.ts,分类列表按文章数降序排序
+222,[Feature]: 请求加入相册功能,gallery,closed,COVERED,src/pages/gallery/index.astro,相册页与相册详情页已实现
+211,[Bug]:明暗主题按钮点击无响应,theme,closed,COVERED,src/components/controls/LightDarkSwitch.svelte,主题切换按钮已修复并接入 display settings
+210,[Bug]: 在更新到最新版本后，随机封面图无法加载,cover-fallback,closed,COVERED,src/utils/failed-covers.ts,随机封面失败有 failed-covers 回退
+208,[Bug]: 侧边栏在文章导航时存在异常抖动行为,sidebar,closed,UNKNOWN,n/a,侧栏粘性/过渡已重构，抖动无静态判据
+206,[Feature]: 建议新增亮色/暗色模式对应不同的背景图片,wallpaper-lightdark,closed,GAP,src/config/backgroundWallpaper.ts,壁纸仅单套 desktop/mobile 配置，无 light/dark 两套
+205,[Feature]: 请求添加文章内超链接新标签页跳转功能,markdown-links,closed,COVERED,astro.config.mjs,rehype-external-links 已启用
+204,[Feature]: 请求增加适配umami的文章访问量管理，并增加文档说明,analytics,closed,COVERED,src/config/analyticsConfig.ts,umami 接入 + 访客计数配置已写文档
+203,[Feature]: 新增图片懒加载实现,images,closed,COVERED,src/components/common/ImageWrapper.astro:151,图片统一输出 loading=lazy
+200,[Feature]: 我想要累计访问次数统计功能,analytics,closed,GAP,src/components/layout/Footer.astro,只有单篇浏览量，无站点累计访问数组件
+198,[Bug]: MD文档中的<img>语法标签无法被正常渲染,markdown-img,closed,COVERED,src/components/common/ImageWrapper.astro,<img> 经 ImageWrapper 统一包装渲染
+197,[Other]: 关于`description` 字段的文档描述疑问,docs,closed,COVERED,docs/configuration.md,description 字段说明已补进配置文档
+195,[Feature]: 提议能够单独配置移动端主页横幅主标题字体大小,banner-css,closed,COVERED,src/styles/banner-title.css:6,横幅标题用 clamp() 自适应移动端字号
+194,[Bug]: `FooterConfig.html` 中写入的 JS 脚本会被重复执行,footer,closed,GAP,src/components/layout/Footer.astro:38,自定义 footer HTML 直接 set:html，未防 Swup 重复执行脚本
+193,[Other]: 能否提供一个最简发行版,dist,closed,UPSTREAM_ONLY,docs/deployment.md,精简发行版属分发策略，非缺陷
+192,[Feature]: 请求增加对新的提醒框语法的支持,markdown,closed,COVERED,astro.config.mjs:368,已支持 python-markdown admonition 语法
+183,[Feature]: 朋友圈功能相关咨询,friends-rss,closed,GAP,src/config/friendsConfig.ts,朋友圈/友链 RSS 聚合未实现
+148,[Bug]: 相对路径下文章内图片显示问题,base-path,closed,COVERED,src/utils/image-utils.ts,相对图片统一解析为 BASE_URL 下绝对路径
+146,[Feature]: 增加对`MDX`的支持,mdx,closed,COVERED,astro.config.mjs:355,MDX 集成已启用
+145,[Bug]: 相对路径问题,base-path,closed,COVERED,src/utils/url-utils.ts,url() 统一拼接 base
+142,[Feature]: 添加文章海报分享功能,share-poster,closed,COVERED,src/components/misc/SharePoster.svelte,海报分享组件已实现
+140,[Feature]: 能否设置文章图片只在文章列表显示，文章内不显示,cover-config,closed,COVERED,src/config/coverImageConfig.ts:22,enableInPost 可关闭详情页封面，只留列表
+137,[Other]: 实现自定义Umami统计组件,analytics,closed,PARTIAL,src/components/analytics/UmamiAnalytics.astro,umami 跟踪已内置，但无独立统计卡片组件/教程
+135,[Bug]: 番组计划游戏分类的标签错误,bangumi-css,closed,COVERED,src/components/pages/bangumi/Card.svelte,游戏分类使用在玩/想玩/已玩标签
+131,[Bug]:,display-settings,closed,UNKNOWN,n/a,正文仅一张报错截图，无法定位
+115,[Other]: 请问一下网站下面的这个链接如何更改？,license,closed,COVERED,src/config/licenseConfig.ts:8,许可证名称与 URL 均可配置
+112,绑定了域名，waline评论要刷新才能加载出来,comments-waline,closed,COVERED,src/components/comment/Waline.astro:31,按当前 path 初始化，Swup 切页重建 Waline
+106,[Feature]: 没有文章过期提示配置,post-expiry,closed,COVERED,src/config/siteConfig.ts:238,post.outdatedThreshold 与过期提示卡已实现
+105,新增自定义侧边栏组件操作步骤,docs,open,GAP,src/components/README.md,文档有组件清单，但没有 Issue 所述自定义侧栏组件步骤
+104,[Feature]: 是否有主题开发轮播图、电子钟、倒计时、天气插件的打算？,widgets,closed,GAP,src/types/sidebarConfig.ts,widget 类型无轮播/时钟/倒计时/天气，亦无第三方注册机制
+101,[Bug]: 侧边栏部分显示有问题,layout,closed,COVERED,src/components/layout/SideBar.astro,侧栏组件渲染已重构，布局问题不复现
+92,[Feature]: 能否增加代码块跟随主题切换,code-block,closed,COVERED,src/config/expressiveCodeConfig.ts,代码块支持 light/dark 双主题
+91,[Bug]: rss订阅页面复制链接按钮无效,feeds,closed,COVERED,src/pages/rss.astro:123,复制走 clipboard API，按钮克隆重绑避免 Swup 后重复监听
+77,[Bug]: 横幅壁纸在浏览器页面缩放后显示错误,wallpaper,closed,COVERED,src/styles/banner-home.css,横幅壁纸用 object-fit/cover 与 vh 单位，缩放正常
+40,[Other]: 资源绝对路径问题,base-path,closed,COVERED,src/utils/url-utils.ts,资源统一走 url() 拼接 base
+39,可以增加一个Waline评论吗,comments-waline,closed,COVERED,src/components/comment/Waline.astro,Waline 评论已实现
+14,[Other]: 请问要改/posts/[...slug]为/post/[...slug]要改哪些文件,url-style,closed,UPSTREAM_ONLY,src/utils/url-utils.ts,纯路径改法咨询，无产品改动诉求
+3,[Bug]: 番剧页面的适配问题,bangumi-css,closed,COVERED,src/components/pages/bangumi,番剧页 CSS 已统一深浅色变量

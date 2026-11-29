@@ -1,0 +1,558 @@
+number,title,cluster,state_pr,status,evidence,note
+747,fix(build): stabilize build assets and remove redundant render,theme,open,CANDIDATE,none,sakura 贴图未用 BASE_URL，LQIP 增量键仅路径
+746,fix(i18n): localize UI copy and trim dev-only dependencies,i18n,open,CANDIDATE,none,UI 文案仍硬编码英文，未入 i18n 目录
+745,fix(markdown-feed): harden markdown pipeline and feed rendering,markdown,open,CANDIDATE,scripts/new-post.js:83,new-post 标题未加引号转义，feed sentinel 未加
+744,fix(data): 加固远端数据处理与构建期失败降级,misc,open,CANDIDATE,src/utils/date-utils.ts:55,日期/远端数据校验未加固
+743,fix(a11y): 修复折叠菜单焦点陷阱与导航选中态语义,a11y,open,CANDIDATE,src/components/layout/DropdownMenu.astro,下拉菜单焦点陷阱/TabNav aria-current 未修
+742,fix(client): pagefind 事件、请求拒绝与图表监听器生命周期,misc,open,CANDIDATE,src/pages/search.astro:33,pagefind 事件派发到 window，消费者监听 document
+741,fix(config): 分页假开关、标签空白、越型 enable 与分类哨兵碰撞,config,open,CANDIDATE,src/pages/[...page].astro:47,分页 responsive 为硬编码 true 的假开关
+740,ci: build the site with pnpm run build and add a unit-test entrypoint,ci,open,CANDIDATE,.github/workflows/build.yml:71,CI 仍跑 pnpm astro build，与 deploy 链路不一致
+739,chore(deps): exempt pinned @mermanjs 0.11.0 from minimumReleaseAge check,deps,open,CANDIDATE,pnpm-workspace.yaml:6,minimumReleaseAgeExclude 仅列 rehype-code-group@2.0.1，未含 @mermanjs 0.11.0
+738,fix(seo): keep protected-post metadata out of public surfaces,seo,open,COVERED,astro.config.mjs:82,加密内容已在 astro:build:done 从 sitemap 剔除
+737,chore(deps): bump biomejs/setup-biome from 2.7.1 to 2.8.0 in the github-actions group,deps,open,NOT_APPLICABLE,none,GitHub Actions 版本升级，属上游 CI（群组 PR，正文截断仅覆盖部分依赖）
+736,fix(layout): 修复平板端双侧栏收缩时右侧组件丢失问题,layout,open,CANDIDATE,none,平板双侧栏收缩未合并到同一轨道
+735,fix(player): 修复移动端 iOS/iPadOS 播放器音量调节失效问题,music-player,open,CANDIDATE,none,iOS 音量调节未用 Web Audio GainNode
+734,chore(deps): bump the minor-updates group with 2 updates,deps,open,CANDIDATE,package.json:73,marked 当前 ^18.2.1 < 目标 18.3.0（群组 PR，正文截断仅覆盖部分依赖）
+732,test(code-groups): use a dedicated fixture page for E2E tests,ci,open,CANDIDATE,playwright.config.ts:7,E2E 仍直接跑组件 spec，无独立 fixture 页
+730,test(code-groups): wait for Swup content swap before injecting return link,ci,closed,COVERED,src/components/features/CodeGroupManager.spec.ts:107,改动已在当前树中
+729,chore(deps): bump the patch-updates group with 19 updates,deps,closed,COVERED,package.json:32,@astrojs/markdown-remark 当前 ^7.3.10 ≥ 目标 7.3.10；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+727,chore(deps): bump the minor-updates group across 1 directory with 16 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.4.9；共 12 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+726,fix(dynamic): show the same time in the sidebar as on the dynamic page,widgets,closed,COVERED,src/components/widget/DynamicSidebar.svelte:76,改动已在当前树中
+725,feat(music): 新增底部悬浮歌词组件,music-player,closed,COVERED,src/components/README.md:111,改动已在当前树中
+724,"fix(mermaid): 升级 Merman 至 0.10.0,新增 linux-arm64 支持并迁移 Options JSON schema 3",markdown,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+723,fix(mermaid): upgrade Merman to 0.10.0 for linux-arm64 and Options JS…,markdown,closed,COVERED,package.json:94,@mermanjs 已升至 0.11.0（高于 0.10）
+722,feat(i18n): add Spanish (es) translation,i18n,closed,COVERED,docs/README.ja.md:80,改动已在当前树中
+721,feat(code-groups): support rich tabs with the upstream client,sync,closed,COVERED,.github/workflows/build.yml:73,改动已在当前树中
+720,chore(deps): bump the minor-updates group across 1 directory with 15 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.4.7；共 12 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+718,fix(katex): 覆盖rehype-katex依赖的katex版本,markdown,closed,COVERED,pnpm-workspace.yaml:9,改动已在当前树中
+717,fix(mermaid): render diagrams with @mermanjs/node for Merman 0.9,markdown,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+716,chore(deps): bump the minor-updates group across 1 directory with 14 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.4.6；共 11 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+714,docs(deploy): add GitLab Pages deployment guide,deploy,open,NOT_APPLICABLE,none,GitLab Pages 部署文档与 .gitlab-ci.yml
+713,fix(sidebar): fall back to the other side on tablet when the preferred side has no widgets,widgets,closed,COVERED,src/utils/responsive-utils.ts:140,改动已在当前树中
+712,chore(deps): bump the minor-updates group across 1 directory with 11 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.4.6；共 11 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+710,chore(deps): bump the minor-updates group across 1 directory with 10 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.4.4；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+708,fix(markdown): 行内代码保留连续空格,markdown,closed,COVERED,src/styles/markdown.css:99,改动已在当前树中
+705,feat(fcircle): 新增友链朋友圈页面，构建时自动拉取友链 RSS & Astro,friends,open,CANDIDATE,none,无 fcircle 友链朋友圈页面
+700,fix(utils): 统一全站日期格式化与归档分组遵循 siteConfig 时区配置,widgets,closed,COVERED,src/components/controls/ArchivePanel.astro:6,改动已在当前树中
+699,fix(gallery): 修复移动端相册详情返回按钮被标题遮挡及点击失效问题,layout,closed,COVERED,src/pages/gallery/[album].astro:46,改动已在当前树中
+698,chore(deps): bump the minor-updates group across 1 directory with 9 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.4.3；共 9 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+697,fix(music): 支持媒体控制键系统同步、支持滑轨拖动并修复无障碍焦点圈裁切,music-player,closed,COVERED,src/components/features/MusicManager.astro:3,改动已在当前树中
+696,chore(deps): bump the patch-updates group across 1 directory with 23 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.12；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+695,chore(deps): bump the minor-updates group across 1 directory with 8 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.4.2；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+694,fix(nav): 修复移动端抽屉菜单背景发灰变暗与遮罩层级问题,layout,closed,COVERED,src/components/layout/BrowserChrome.astro:1,改动已在当前树中
+693,chore(deps): bump the minor-updates group across 1 directory with 9 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.4.2；共 9 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+692,chore(deps): bump the patch-updates group across 1 directory with 22 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.12；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+691,chore(deps): bump the patch-updates group across 1 directory with 21 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.12；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+690,chore(deps): bump the minor-updates group across 1 directory with 8 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.4.2；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+682,Cxqdhh patch 1,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+681,chore(deps): bump the patch-updates group across 1 directory with 19 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.11；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+680,fix: 同步 Biome 2.6.2 并排除 Markdown 内容文件,markdown,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+679,fix: 防止清空内容目录后构建仍保留旧动态和项目,misc,closed,COVERED,package.json:13,改动已在当前树中
+677,docs: add Wasmer Edge deploy option,deploy,open,NOT_APPLICABLE,none,README 增加 Wasmer 部署徽章，属文档
+676,ci: upgrade GitHub Actions to Node.js 24 runtimes,ci,closed,COVERED,.github/dependabot.yml:24,改动已在当前树中
+675,chore(deps): bump the patch-updates group across 1 directory with 17 updates,deps,closed,COVERED,package.json:32,@astrojs/markdown-remark 当前 ^7.3.10 ≥ 目标 7.3.3；共 11 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+674,chore(deps): bump the minor-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.4.0；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+673,Style/admin follow site theme,admin-panel,closed,CANDIDATE,none,依赖后台面板，面板不存在
+671,chore(deps): bump the patch-updates group across 1 directory with 19 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.3.4；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+670,chore(deps): bump the minor-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:52,@mermanjs/web 当前 0.11.0 ≥ 目标 0.9.0（群组 PR，正文截断仅覆盖部分依赖）
+669,chore(deps): bump the minor-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:94,takumi-js 当前 ^2.22.1 ≥ 目标 2.15.0（群组 PR，正文截断仅覆盖部分依赖）
+668,chore(deps): bump the patch-updates group across 1 directory with 18 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.3.4；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+667,Migrate/fuwari to firefly,misc,closed,NOT_APPLICABLE,none,迁移脚手架，与当前 firefly 结构不对应
+666,chore(deps): bump @mermanjs/web from 0.8.0-alpha.3 to 0.8.0,deps,closed,COVERED,package.json:52,@mermanjs/web 当前 0.11.0 ≥ 目标 0.8.0
+665,chore(deps): bump wrangler from 4.147.0 to 4.149.0 in the minor-updates group,deps,closed,COVERED,package.json:98,wrangler 当前 ^4.166.0 ≥ 目标 4.149.0（群组 PR，正文截断仅覆盖部分依赖）
+664,chore(deps): bump the patch-updates group with 17 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.3.4；共 11 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+663,update,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+662,chore(deps): bump the minor-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:71,katex 当前 ^0.19.1 ≥ 目标 0.19.0；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+660,add some scripts to deploy and develope,deploy,closed,NOT_APPLICABLE,none,部署/开发脚本，属上游工具链
+659,feat: 为友链页面添加截图功能并优化样式,friends,open,CANDIDATE,src/pages/friends.astro,友链页无站点截图功能
+656,chore(deps): bump the minor-updates group across 1 directory with 6 updates,deps,closed,COVERED,package.json:71,katex 当前 ^0.19.1 ≥ 目标 0.19.0；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+653,Rebuild,theme,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+652,feat(profile): Profile 链接支持图标/横幅两种样式并可在设置面板切换,widgets,open,CANDIDATE,src/components/widget/Profile.astro,Profile 链接仅图标/逐条名称，无 banner 模式
+651,chore(deps): bump the minor-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:94,takumi-js 当前 ^2.22.1 ≥ 目标 2.14.0（群组 PR，正文截断仅覆盖部分依赖）
+650,fix: 修复 iOS Safari 深色模式下超链接文字异常变为系统蓝的问题,theme,closed,CANDIDATE,none,无 iOS Safari 深色链接色修正
+648,chore(deps): bump the minor-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:94,takumi-js 当前 ^2.22.1 ≥ 目标 2.14.0（群组 PR，正文截断仅覆盖部分依赖）
+647,更新,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+646,fix: resolve conflicts,misc,closed,NOT_APPLICABLE,none,同步上游代码
+643,chore(deps): bump wrangler from 4.127.1 to 4.131.1 in the minor-updates group across 1 directory,deps,closed,COVERED,package.json:98,wrangler 当前 ^4.166.0 ≥ 目标 4.131.1（群组 PR，正文截断仅覆盖部分依赖）
+642,增加后台控制面板,admin-panel,open,CANDIDATE,none,后台控制面板未实现
+641,feat: 增加 WebGL 动态壁纸支持,misc,open,CANDIDATE,src/config/displaySettingsConfig.ts:43,无 WebGL 动态壁纸
+640,feat: 归档时间线与 WebGL 壁纸功能审查（待拆分）,widgets,closed,CANDIDATE,none,归档时间线/WebGL 壁纸审查未落地
+638,更新代码,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+637,912,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+636,fix: 修复评论区表情面板被裁剪及分类切换抖动,misc,closed,COVERED,src/components/comment/Waline.astro:35,改动已在当前树中
+634,chore(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.91；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+632,fix: 修正壁纸处于fullscreen模式时，修改layout会默认读取缓存数据，导致新修改的layout不生效的问题,layout,closed,COVERED,src/layouts/Layout.astro:354,改动已在当前树中
+631,chore(deps): bump the patch-updates group across 1 directory with 4 updates,deps,closed,COVERED,package.json:50,@iconify/utils 当前 ^3.1.7 ≥ 目标 3.1.6；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+630,chore(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:50,@iconify/utils 当前 ^3.1.7 ≥ 目标 3.1.5；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+629,chore(deps): bump the minor-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.3.0（群组 PR，正文截断仅覆盖部分依赖）
+628,chore(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:94,takumi-js 当前 ^2.22.1 ≥ 目标 2.13.5（群组 PR，正文截断仅覆盖部分依赖）
+626,feat: 打赏页面的收款方式支持markdown,markdown,open,CANDIDATE,src/pages/sponsor.astro,打赏方式描述仅支持纯文本
+622,跟随源更新,misc,closed,NOT_APPLICABLE,none,同步上游代码
+619,chore(deps): bump the minor-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:32,@astrojs/markdown-remark 当前 ^7.3.10 ≥ 目标 7.3.0（群组 PR，正文截断仅覆盖部分依赖）
+618,chore(deps): bump the patch-updates group with 14 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.2.6；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+617,feat: 为文章底部按钮区域添加独立显示开关配置,config,closed,COVERED,src/components/misc/RecommendedPost.astro:3,改动已在当前树中
+613,fix: improve category bar wheel scrolling,misc,closed,COVERED,src/components/layout/CategoryBar.astro:342,改动已在当前树中
+612,fix: improve aria-label for uncategorized posts in PostMeta,seo,closed,COVERED,src/components/layout/PostMeta.astro:127,改动已在当前树中
+611,chore(deps): bump the minor-updates group across 1 directory with 5 updates,deps,closed,COVERED,package.json:89,satteri 当前 ^0.11.7 ≥ 目标 0.10.5；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+610,Writing,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+609,chore(deps): bump the minor-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:89,satteri 当前 ^0.11.7 ≥ 目标 0.10.5（群组 PR，正文截断仅覆盖部分依赖）
+607,111111111111111111111,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+604,chore(deps): bump satteri from 0.9.5 to 0.10.5 in the minor-updates group across 1 directory,deps,closed,COVERED,package.json:89,satteri 当前 ^0.11.7 ≥ 目标 0.10.5（群组 PR，正文截断仅覆盖部分依赖）
+603,feat(og): migrate from Satori to Takumi,misc,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+600,fix: 修复 Memos 用户标识无法过滤的问题，确保只显示指定用户的动态,misc,closed,COVERED,src/utils/memos-adapter.ts:195,改动已在当前树中
+598,e,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+597,chore(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.2.3；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+596,feat: 添加 marked 库以优化 Markdown 渲染功能,markdown,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+594,chore(deps): bump the minor-updates group across 1 directory with 2 updates,deps,closed,OBSOLETE,package.json,已被 takumi-js 取代（群组 PR，正文截断仅覆盖部分依赖）
+593,chore(deps): bump the patch-updates group with 6 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.2.3；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+591,fix: 修正 Cloudflare 构建产物路径,deploy,closed,COVERED,scripts/minify-inline-scripts.ts:8,改动已在当前树中
+588,fix: render GitHub cards from build cache,theme,closed,COVERED,package.json:23,改动已在当前树中
+587,fix(layout): forward page head slot,layout,closed,COVERED,src/layouts/MainGridLayout.astro:98,改动已在当前树中
+586,"Revert ""fix: migrate Mermaid rendering to Merman alpha.5""",markdown,closed,OBSOLETE,package.json,回退提交本身被后续 0.11.0 升级取代
+585,chore(deps): bump the patch-updates group across 1 directory with 10 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.2.2；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+584,fix: migrate Mermaid rendering to Merman alpha.5,markdown,closed,OBSOLETE,package.json,Merman alpha.5 迁移被 #586 回退，现用 0.11.0 稳定版
+583,docs: add Korean README,docs,closed,COVERED,docs/README.ja.md:31,改动已在当前树中
+580,chore(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.89；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+577,Sync Upstream,sync,closed,NOT_APPLICABLE,none,同步上游代码
+576,8.19,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+575,chore(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.89；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+574,chore(deps-dev): bump @biomejs/biome from 2.5.7 to 2.5.8 in the patch-updates group across 1 directory,deps,closed,COVERED,package.json:102,@biomejs/biome 当前 2.6.8 ≥ 目标 2.5.8（群组 PR，正文截断仅覆盖部分依赖）
+573,fix: 修复 Star History 图表无法显示的问题,misc,open,NOT_APPLICABLE,none,README Star History 徽章链接，属文档
+572,chore(deps): bump @mermanjs/web from 0.8.0-alpha.3 to 0.8.0-alpha.5,deps,closed,COVERED,package.json:52,@mermanjs/web 当前 0.11.0 ≥ 目标 0.8.0-alpha.5
+571,chore(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 7.2.2（群组 PR，正文截断仅覆盖部分依赖）
+565,chore(deps): bump the patch-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:71,katex 当前 ^0.19.1 ≥ 目标 0.18.3（群组 PR，正文截断仅覆盖部分依赖）
+564,修复 quarantine-bad-posts 脚本的多处缺陷,misc,closed,COVERED,scripts/quarantine-bad-posts.mjs:18,改动已在当前树中
+562,chore(deps): bump wrangler from 4.119.0 to 4.120.0 in the minor-updates group across 1 directory,deps,closed,COVERED,package.json:98,wrangler 当前 ^4.166.0 ≥ 目标 4.120.0（群组 PR，正文截断仅覆盖部分依赖）
+561,chore(deps): bump tsx from 4.23.10 to 4.23.11 in the patch-updates group,deps,closed,COVERED,package.json:95,tsx 当前 ^4.23.15 ≥ 目标 4.23.11（群组 PR，正文截断仅覆盖部分依赖）
+558,fix: 恢复音乐播放器配置从 local 为 meting,music-player,closed,CANDIDATE,src/config/musicConfig.ts:12,"PR 已关闭未合并（merged_at=null），代码仍 mode: ""local""（musicConfig.ts:12），不得计 COVERED"
+557,chore(deps): bump the minor-updates group with 4 updates,deps,closed,COVERED,package.json:53,@napi-rs/wasm-runtime 当前 ^1.2.7 ≥ 目标 1.2.2（群组 PR，正文截断仅覆盖部分依赖）
+556,chore(deps): bump tsx from 4.23.9 to 4.23.10 in the patch-updates group across 1 directory,deps,closed,COVERED,package.json:95,tsx 当前 ^4.23.15 ≥ 目标 4.23.10（群组 PR，正文截断仅覆盖部分依赖）
+554,local_commit_01,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+552,chore(deps): bump the patch-updates group across 1 directory with 11 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.10；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+549,移除 vercel.json 中的 cleanUrls: true,deploy,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+548,feat: 添加项目功能,misc,open,COVERED,src/pages/projects/index.astro,项目页已存在
+547,chore(deps): bump the patch-updates group across 1 directory with 13 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.10；共 9 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+546,feat：修改站点基本信息/音乐配置,music-player,closed,NOT_APPLICABLE,none,站点个人信息/音乐个人配置
+544,Update deploy.yml,deploy,closed,NOT_APPLICABLE,none,仅改 deploy.yml，属上游 CI
+543,test,ci,closed,NOT_APPLICABLE,none,测试用空 PR
+542,feat: 添加VNDB页面,bangumi,closed,COVERED,.gitignore:6,改动已在当前树中
+541,chore(deps): bump the patch-updates group across 1 directory with 12 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.10；共 9 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+539,fix: 改善键盘焦点导航与浮层状态同步,layout,closed,COVERED,src/components/common/ButtonLink.astro:11,改动已在当前树中
+536,feat: 更新背景视频URL,misc,closed,COVERED,src/config/backgroundWallpaper.ts:61,背景视频 URL 配置已支持远程地址
+532,chore(deps): bump the patch-updates group across 1 directory with 10 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.10；共 9 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+530,chore(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.10；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+528,chore(deps): bump the patch-updates group across 1 directory with 10 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.10；共 9 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+527,添加了P3R官网开场特效（Add P3RE style water intro animation）,theme,closed,CANDIDATE,none,首页无 P3RE 水波开场动画
+526,chore(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.10；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+523,chore(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.92；共 3 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+522,Feat/social link interaction,ci,open,COVERED,src/components/widget/Profile.astro:24,社交链接已有 hover 交互
+520,docs: 精简README文件，移除冗余内容，保留核心介绍与许可信息,docs,closed,NOT_APPLICABLE,none,README 精简，属文档整理
+519,Admin panel,admin-panel,closed,CANDIDATE,none,后台控制面板未实现
+517,chore(deps): bump the patch-updates group across 1 directory with 18 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.1.4；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+516,Firefly,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+515,Firefly,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+513,"bug: 添加播放音乐失败逻辑,自动播放下一首",music-player,closed,COVERED,src/components/features/MusicManager.astro:347,改动已在当前树中
+511,将原本在astro文件里的bangumi展示配置项放到config文件里面,bangumi,closed,COVERED,src/config/siteConfig.ts:284,改动已在当前树中
+510,chore(deps): bump the patch-updates group across 1 directory with 17 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.1.4；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+509,fix: 修复navBar配置项中文注释错误,layout,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+508,fix: 解决mermaid显示问题,markdown,closed,COVERED,src/styles/markdown-extend.styl:392,改动已在当前树中
+506,build(deps): bump the patch-updates group across 1 directory with 14 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.1.3；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+503,perf: 将樱花特效移至 Web Worker，通过 OffscreenCanvas 离线渲染，避免切换页面时樱花特效卡顿,misc,closed,COVERED,src/components/features/SakuraEffect.astro:2,改动已在当前树中
+502,build(deps): bump the patch-updates group across 1 directory with 13 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.1.3；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+501,哈哈,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+500,fix(og): 生成的OpenGraph图片缺少icon图标和avatar头像,media,closed,COVERED,src/config/siteConfig.ts:90,改动已在当前树中
+498,fix: 主题设置滑块单行融合 + 移动端滑动修复,layout,closed,PARTIAL,src/components/controls/DisplaySettingsIntegrated.svelte:271,主题滑块组件存在，未做单行融合与移动端手势修复
+497,feat: GitHub OAuth 认证系统,misc,closed,CANDIDATE,none,GitHub OAuth 认证未实现
+496,feat: 友链自助申请页面 + 后台友链审核系统,admin-panel,closed,CANDIDATE,none,友链自助申请 + 审核未实现
+494,feat: 新增动态页,misc,closed,COVERED,astro.config.mjs:312,改动已在当前树中
+492,build(deps): bump the patch-updates group across 1 directory with 12 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.1.3；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+491,添加后台管理功能和修改友链申请功能，添加友链自助申请页面以及后台审核友链功能，并且后台使用GitHub oauthe认证,admin-panel,closed,CANDIDATE,none,后台管理 + GitHub OAuth 未实现
+489,更新,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+488,feat(license): auto switch license icon based on post type,docs,closed,COVERED,src/components/misc/License.astro:48,许可证图标已按 licenseConf 类型选择
+486,build(deps): bump the patch-updates group across 1 directory with 11 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.1.3；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+484,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.84；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+482,合并上游仓库更新,misc,closed,NOT_APPLICABLE,none,同步上游代码
+481,添加带 Front-matter 面板的后台管理页面和友链申请审核以及自助友链申请,admin-panel,closed,CANDIDATE,none,后台管理 + 友链申请审核未实现
+480,refactor: 重构mermaid,markdown,closed,COVERED,astro.config.mjs:48,改动已在当前树中
+479,添加后台管理文章和友链审核以及友链自助申请,admin-panel,closed,CANDIDATE,none,后台文章/友链管理未实现
+478,docs(readme): CJK spacing and typo fix,ci,closed,COVERED,docs/README.ja.md:38,改动已在当前树中
+476,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:56,@types/hast 当前 ^3.0.5 ≥ 目标 3.0.5；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+475,chore(deps): update dependencies to latest versions,deps,closed,NOT_APPLICABLE,none,标题为依赖升级但正文未给出可比版本
+474,feat(i18n): add Korean (ko) translation,i18n,closed,COVERED,src/i18n/languages/ko.ts:1,改动已在当前树中
+473,feat: 支持图片渐进式加载并添加控制开关,media,open,PARTIAL,src/components/common/CoverImage.astro:60,已有 LQIP 占位淡入，无渐进加载开关
+472,feat: 重新设计文章列表卡片部分布局,layout,closed,COVERED,AGENTS.md:1,改动已在当前树中
+470,build(deps): bump the patch-updates group across 1 directory with 19 updates,deps,closed,COVERED,package.json:32,@astrojs/markdown-remark 当前 ^7.3.10 ≥ 目标 7.2.1；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+469,build(deps): bump the minor-updates group across 1 directory with 8 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+467,build(deps): bump the patch-updates group across 1 directory with 19 updates,deps,closed,COVERED,package.json:32,@astrojs/markdown-remark 当前 ^7.3.10 ≥ 目标 7.2.1；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+465,build(deps): bump the patch-updates group across 1 directory with 15 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 7.0.1；共 11 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+464,build(deps): bump the minor-updates group across 1 directory with 7 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+463,feat: 添加文章AI自动总结功能,feature-ai,closed,CANDIDATE,none,AI 摘要未实现，与 #109 重复
+462,build(deps): bump the minor-updates group across 1 directory with 6 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+461,fix: Build error on Astro 7.0.4,theme,closed,COVERED,src/pages/og/[...slug].ts:27,改动已在当前树中
+460,feat: 实现黑暗模式圆形扩散动画,misc,closed,CANDIDATE,src/components/controls/LightDarkSwitch.svelte,主题切换无 View Transitions 圆形扩散
+459,build(deps): bump the patch-updates group across 1 directory with 13 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 14.0.2；共 11 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+458,feat: 新增 hideSidebarOnPostPage 配置，文章详情页可隐藏侧边栏,widgets,closed,COVERED,src/components/controls/FloatingTOC.astro:21,改动已在当前树中
+455,build(deps): bump the patch-updates group across 1 directory with 13 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 11 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+454,build(deps): bump the minor-updates group with 5 updates,deps,closed,COVERED,package.json:38,@expressive-code/plugin-collapsible-sections 当前 ^0.44.4 ≥ 目标 0.44.0；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+453,build(deps): bump the patch-updates group with 11 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 12 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+451,feat: add shuoshuo micro-posts,misc,open,COVERED,src/components/pages/dynamic/DynamicFeed.svelte,说说类微帖由 dynamic 页面实现
+449,fix(site-info): detect EdgeOne Pages and ESA Pages build platforms and support custom platform labels,theme,closed,COVERED,src/components/widget/SiteInfo.astro:11,改动已在当前树中
+448,Main,feature-ai,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+447,Feature/backup,misc,closed,NOT_APPLICABLE,none,仅功能分支骨架，无可识别改动
+446,fix: 修复 SVG 图片在灯箱中无法显示的问题,media,closed,COVERED,src/components/features/FancyboxManager.astro:8,改动已在当前树中
+445,1,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+444,refactor(footer): optimize layout with flex and gap,layout,closed,COVERED,src/components/layout/Footer.astro:73,footer flex/gap 布局已存在
+443,fix: add footer spaces,layout,closed,COVERED,src/components/layout/Footer.astro:42,footer 已用 flex + gap 排布
+442,feat: 使用 Astro Font API 重构字体管理,fonts,closed,COVERED,src/components/features/FontSetup.astro,字体管理已改为 FontSetup + fontConfig
+441,使用Astro's Font API替换原CDN引用,fonts,closed,COVERED,src/components/features/FontSetup.astro,Astro Font API 字体管理已落地
+440,update: Astro V7,misc,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+438,feat: 新增支持 TMDB 和 Bilibili 集成的动漫追更页面,bangumi,closed,OBSOLETE,src/pages/bangumi.astro,动漫追更页已由 bangumi 页替代
+435,feat(sidebar/widget): add 51LA visitor statistics sidebar widget,widgets,open,CANDIDATE,src/config/analyticsConfig.ts,51LA 仅统计脚本，无侧栏访客组件
+433,build(deps): bump wrangler from 4.102.0 to 4.103.0 in the minor-updates group,deps,closed,COVERED,package.json:98,wrangler 当前 ^4.166.0 ≥ 目标 4.103.0（群组 PR，正文截断仅覆盖部分依赖）
+432,build(deps): bump @iconify-json/simple-icons from 1.2.86 to 1.2.87 in the patch-updates group,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.87（群组 PR，正文截断仅覆盖部分依赖）
+431,build(deps): bump the patch-updates group across 1 directory with 6 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.79；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+428,Preview,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+425,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.79；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+423,feat: 导航栏图标支持填写URL图标,layout,closed,CANDIDATE,src/config/navBarConfig.ts,导航图标仅支持 iconify 名称，无 URL 图标
+422,build(deps): bump the minor-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:89,satteri 当前 ^0.11.7 ≥ 目标 0.9.0（群组 PR，正文截断仅覆盖部分依赖）
+421,增加文章,misc,closed,NOT_APPLICABLE,none,新增个人文章内容
+420,Add script to quarantine posts with missing images,media,closed,COVERED,scripts/quarantine-bad-posts.mjs,隔离缺图文章脚本已存在
+418,[Feature]: 新增视频播放功能  #417,misc,closed,COVERED,src/components/features/BackgroundPlayer.astro:3,改动已在当前树中
+416,build(deps): bump wrangler from 4.100.0 to 4.101.0 in the minor-updates group across 1 directory,deps,closed,COVERED,package.json:98,wrangler 当前 ^4.166.0 ≥ 目标 4.101.0（群组 PR，正文截断仅覆盖部分依赖）
+415,build(deps): bump the patch-updates group across 1 directory with 4 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.79；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+414,feat: 修改导航栏的菜单选项逻辑为自动判断,layout,closed,COVERED,src/config/navBarConfig.ts:177,改动已在当前树中
+413,build(deps): bump the minor-updates group across 1 directory with 4 updates,deps,closed,COVERED,package.json:113,rehype-callouts 当前 ^2.2.0 ≥ 目标 2.2.0（群组 PR，正文截断仅覆盖部分依赖）
+412,build(deps): bump the minor-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:90,sharp 当前 ^0.35.5 ≥ 目标 0.35.1（群组 PR，正文截断仅覆盖部分依赖）
+410,SSdyy,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+407,:sparkles: feat(action): auto rebase upstream,ci,closed,NOT_APPLICABLE,none,上游维护者 fork 同步 Action
+406,merge origin,sync,closed,NOT_APPLICABLE,none,上游合并提交，无独立改动
+405,build(deps): bump the minor-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:90,sharp 当前 ^0.35.5 ≥ 目标 0.35.1（群组 PR，正文截断仅覆盖部分依赖）
+404,feat(ArchivePanel): 支持控制归档页自动折叠默认行为,widgets,closed,COVERED,src/config/siteConfig.ts:157,改动已在当前树中
+403,功能：新增支持 TMDB 和 Bilibili 集成的动漫追更页面,bangumi,closed,OBSOLETE,src/pages/bangumi.astro,动漫追更以 bangumi/bilibili 页面实现，TMDB 数据源未采纳
+402,build(deps): bump sharp from 0.34.5 to 0.35.0 in the minor-updates group across 1 directory,deps,closed,COVERED,package.json:90,sharp 当前 ^0.35.5 ≥ 目标 0.35.0（群组 PR，正文截断仅覆盖部分依赖）
+401,build(deps): bump the patch-updates group with 8 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+399,fix: 生产构建中保留 console.warn / console.error,misc,closed,COVERED,astro.config.mjs:442,改动已在当前树中
+398,feat: 「最后活动」改为综合 published 与 updated 的最大值,misc,closed,COVERED,src/components/widget/SiteStats.astro:56,改动已在当前树中
+397,refactor: remove dead banner fallback code in Layout.astro,layout,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+396,初次尝试,misc,closed,NOT_APPLICABLE,none,正文为空，无法识别改动
+395,build(deps): bump the minor-updates group across 1 directory with 8 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 13.7.0；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+394,feat: Expressive Code 代码块折叠渐变样式适配亮暗色,theme,closed,COVERED,src/styles/expressive-code.css:40,代码块折叠渐变已按主题变量着色
+393,Update siteConfig.ts,config,closed,UNKNOWN,none,仅改 siteConfig，正文无说明
+392,build(deps): bump the minor-updates group with 5 updates,deps,closed,COVERED,package.json:38,@expressive-code/plugin-collapsible-sections 当前 ^0.44.4 ≥ 目标 0.43.0；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+391,fix(ArchivePanel): 修复归档页默认折叠年份按钮图标显示异常的问题,widgets,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+390,feat(PostCard): 首页文章列表支持显示文章更新日期,misc,closed,PARTIAL,src/components/layout/PostCard.astro:18,PostCard 已接收 updated 字段但未渲染更新日期
+389,fix(MusicPlayer): 修复打开播放列表时未刷新歌词开启状态的问题,music-player,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+388,fix(LightDarkSwitch): 修复切换颜色模式后导航栏图标未刷新的问题,layout,closed,COVERED,src/components/controls/LightDarkSwitch.svelte:32,改动已在当前树中
+386,Main,feature-ai,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+385,Jmhk,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+384,Configure Vite for external Node.js modules,config,closed,CANDIDATE,astro.config.mjs:426,vite 配置无 ssr.external 处理
+383,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:31,@astrojs/cloudflare 当前 ^14.4.9 ≥ 目标 13.6.1；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+382,Update name in Wrangler configuration file to match deployed Worker,deploy,closed,NOT_APPLICABLE,none,Cloudflare Worker 名称为部署环境专属
+381,fix: 修复全部标签页面标签未适配深色模式的问题,theme,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+380,feat: pubDate 支持定时发布（过滤未来日期）,misc,closed,CANDIDATE,src/utils/content-utils.ts:79,发布排序未过滤未来日期
+379,feat: 支持 pubDate 作为发布时间字段,misc,closed,CANDIDATE,none,content schema 不支持 pubDate 别名
+376,fix: 修复文章封面图被强制裁切,media,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+375,build(deps): bump the patch-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.75；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+374,fix: 修复home icon颜色显示异常,theme,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+373,请输入文本,misc,closed,NOT_APPLICABLE,none,正文为空，无实质变更
+372,build(deps): bump the minor-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 6.4.2（群组 PR，正文截断仅覆盖部分依赖）
+371,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.75；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+369,build(deps): bump the minor-updates group with 2 updates,deps,closed,COVERED,package.json:71,katex 当前 ^0.19.1 ≥ 目标 0.17.0（群组 PR，正文截断仅覆盖部分依赖）
+368,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.55.10（群组 PR，正文截断仅覆盖部分依赖）
+367,chore(gitattributes): 统一行尾序列,misc,closed,COVERED,.gitattributes:1,改动已在当前树中
+366,build(deps): bump the patch-updates group across 1 directory with 8 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+364,build(deps): bump the patch-updates group across 1 directory with 4 updates,deps,closed,NOT_APPLICABLE,none,依赖升级 PR，无代码差异
+362,fix: 修复移动端首页横幅下方空白,layout,closed,CANDIDATE,none,与 #360 同题重复提交，未合入
+361,Main,feature-ai,closed,NOT_APPLICABLE,none,上游合并提交，无独立改动
+360,fix: 修复移动端首页横幅下方空白,layout,closed,CANDIDATE,none,移动端首页横幅下方空白仍由 banner 布局决定，未看到对应修复
+358,build(deps): bump the patch-updates group with 3 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）（群组 PR，正文截断仅覆盖部分依赖）
+356,chore: 清理预设数据，替换为用户占位符,misc,closed,COVERED,src/config/siteConfig.ts:315,预设个人信息已替换为占位符 cuteleaf
+355,Update Firefly,misc,closed,NOT_APPLICABLE,none,同步上游代码
+353,更新项目,misc,closed,NOT_APPLICABLE,none,同步上游代码
+352,更新,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+351,build(deps): bump the minor-updates group across 1 directory with 5 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+350,build(deps): bump the patch-updates group with 6 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.73；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+349,Feature/sponsor avatar,sponsor,closed,COVERED,src/config/sponsorConfig.ts:67,改动已在当前树中
+348,Feature/comment bg guide,comments,closed,CANDIDATE,none,评论背景图配置指南，功能未实现
+347,Fix/twikoo comment bg img,comments,closed,CANDIDATE,none,评论背景图配置未实现
+346,COMMENT_BG_IMG fix,comments,closed,CANDIDATE,none,评论背景图配置未实现
+345,COMMENT_BG_IMG fix,comments,closed,CANDIDATE,none,评论背景图配置未实现
+344,Commit Katex,markdown,open,COVERED,astro.config.mjs:28,KaTeX 与 mhchem 已接入
+343,fix: 修复特定情况下无法正常渲染图标 material-symbols:chevron-right-rounded 的问题,misc,closed,CANDIDATE,src/components/common/Icon.svelte:40,缺失图标回退为圆点，未针对 chevron 系列补图标
+342,build(deps): bump the patch-updates group across 1 directory with 10 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 5.0.6；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+341,build(deps): bump the patch-updates group across 1 directory with 9 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 5.0.5；共 9 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+340,refactor(config): 整理重构配置文件注释,config,closed,COVERED,src/config/siteConfig.ts,配置文件注释已系统整理
+339,Add Deploy to PandaStack button,deploy,closed,NOT_APPLICABLE,none,README 增加第三方部署按钮
+338,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.71；共 3 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+337,fix: 修复 shouldAddNoReferrer 通配符匹配中的正则元字符未转义问题,misc,closed,COVERED,src/utils/image-utils.ts:118,改动已在当前树中
+336,build(deps): bump overlayscrollbars from 2.15.1 to 2.16.0,deps,closed,OBSOLETE,package.json,已改用自研 custom-scrollbar
+335,build(deps-dev): bump @tailwindcss/vite from 4.2.4 to 4.3.0,deps,closed,COVERED,package.json:106,@tailwindcss/vite 当前 ^4.3.5 ≥ 目标 4.3.0
+334,build(deps-dev): bump tailwindcss from 4.2.4 to 4.3.0,deps,closed,COVERED,package.json:93,tailwindcss 当前 ^4.3.5 ≥ 目标 4.3.0
+333,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.71；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+331,Update,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+329,build(deps): bump @expressive-code/plugin-line-numbers from 0.41.7 to 0.42.0,deps,closed,COVERED,package.json:39,@expressive-code/plugin-line-numbers 当前 ^0.44.4 ≥ 目标 0.42.0
+328,build(deps): bump @expressive-code/plugin-collapsible-sections from 0.41.7 to 0.42.0,deps,closed,COVERED,package.json:38,@expressive-code/plugin-collapsible-sections 当前 ^0.44.4 ≥ 目标 0.42.0
+327,build(deps): bump astro-expressive-code from 0.41.7 to 0.42.0,deps,closed,COVERED,package.json:59,astro-expressive-code 当前 ^0.44.4 ≥ 目标 0.42.0
+326,build(deps): bump @astrojs/svelte from 8.0.5 to 8.1.0,deps,closed,COVERED,package.json:37,@astrojs/svelte 当前 9.1.6 ≥ 目标 8.1.0
+325,build(deps): bump astro from 6.1.9 to 6.3.1,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 6.3.1
+324,Ci/update claude api base url,ci,closed,NOT_APPLICABLE,none,仅改 CI 中的 Claude API 地址
+323,feat: 增加全屏壁纸模式,misc,closed,COVERED,src/components/controls/DisplaySettingsIntegrated.svelte:4,改动已在当前树中
+322,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+320,Initial commit,misc,closed,NOT_APPLICABLE,none,初始提交，仓库脚手架
+319,Main,feature-ai,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+318,build(deps): bump the patch-updates group across 1 directory with 6 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+317,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+316,build(deps): bump the patch-updates group across 1 directory with 6 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+314,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+313,build(deps): bump the patch-updates group with 3 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）（群组 PR，正文截断仅覆盖部分依赖）
+310,build(deps): bump the patch-updates group with 4 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）（群组 PR，正文截断仅覆盖部分依赖）
+308,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 5.0.4（群组 PR，正文截断仅覆盖部分依赖）
+307,build(deps): bump the patch-updates group across 1 directory with 6 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+306,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+305,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.79；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+304,:sparkles: feat(markdown): support plantuml,markdown,closed,COVERED,astro.config.mjs:54,改动已在当前树中
+303,更新,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+302,:bug: fix(banner): prevent title overflow on mobile with responsive f…,layout,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+300,Fix link overflow,misc,closed,COVERED,src/styles/markdown.css:4,改动已在当前树中
+299,build(deps): bump overlayscrollbars from 2.14.0 to 2.15.1,deps,closed,OBSOLETE,package.json,已改用自研 custom-scrollbar
+298,build(deps): bump svelte from 5.53.11 to 5.55.4,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.55.4
+297,build(deps): bump pagefind from 1.4.0 to 1.5.2,deps,closed,COVERED,package.json:75,pagefind 当前 ^1.6.0 ≥ 目标 1.5.2
+296,build(deps): bump @iconify-json/material-symbols from 1.2.66 to 1.2.67 in the patch-updates group,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.67（群组 PR，正文截断仅覆盖部分依赖）
+295,build(deps): bump the patch-updates group across 1 directory with 4 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）（群组 PR，正文截断仅覆盖部分依赖）
+294,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+293,License overflow,docs,closed,COVERED,src/components/layout/Footer.astro:38,改动已在当前树中
+291,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,COVERED,package.json:37,@astrojs/svelte 当前 9.1.6 ≥ 目标 8.0.5；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+289,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.66；共 3 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+287,:bug: fix(layout): fix table scroll,layout,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+286,:bug: fix(bangumi): fix mobile overflow for bangumi tab navigation,bangumi,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+284,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.77；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+283,feat(analytics): 为 Umami Analytics 添加出站点击追踪、性能、回放功能,misc,closed,COVERED,src/components/analytics/UmamiAnalytics.astro:6,改动已在当前树中
+279,build(deps): bump the patch-updates group across 1 directory with 8 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 5.0.3；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+278,fix: 修复日历当天日期在最后一行时底部边框被裁切的问题,misc,closed,COVERED,src/components/widget/Calendar.astro:90,改动已在当前树中
+277,feat: 优化分类导航渲染逻辑，仅在首页、首页分页和归档页进行服务端渲染,widgets,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+276,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 5.0.3；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+275,fix 距今修改時間將隨系統時間而非編譯時間,misc,closed,COVERED,src/pages/posts/[...slug].astro:623,改动已在当前树中
+274,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.75；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+273,build(deps): bump the patch-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.75；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+272,build(deps): bump satori from 0.19.2 to 0.26.0,deps,closed,OBSOLETE,package.json,已被 takumi-js 取代
+271,build(deps): bump @iconify-json/simple-icons from 1.2.74 to 1.2.75 in the patch-updates group,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.75（群组 PR，正文截断仅覆盖部分依赖）
+270,feat: 隐藏音乐播放器播放列表滚动条,music-player,closed,CANDIDATE,src/components/features/MusicPlayer.astro:134,播放列表滚动条仍可见，无隐藏开关
+268,feat(bangumi): 支持通过 hash 定位 Bangumi 分类,bangumi,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+267,text,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+266,text,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+265,text,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+263,1,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+262,build(deps-dev): bump tailwindcss from 4.1.18 to 4.2.2,deps,closed,COVERED,package.json:93,tailwindcss 当前 ^4.3.5 ≥ 目标 4.2.2
+261,build(deps-dev): bump @tailwindcss/vite from 4.1.18 to 4.2.2,deps,closed,COVERED,package.json:106,@tailwindcss/vite 当前 ^4.3.5 ≥ 目标 4.2.2
+260,build(deps): bump the patch-updates group with 4 updates,deps,closed,OBSOLETE,package.json,非直接依赖（Astro 内部）（群组 PR，正文截断仅覆盖部分依赖）
+259,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 5.0.2；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+258,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.63；共 3 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+257,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.74；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+256,feat: upgrade to astro v6,misc,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+255,build(deps): bump the patch-updates group across 1 directory with 4 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.8（群组 PR，正文截断仅覆盖部分依赖）
+253,build(deps): bump satori from 0.19.2 to 0.25.0,deps,closed,OBSOLETE,package.json,已被 takumi-js 取代
+252,build(deps): bump node-html-parser from 7.0.2 to 7.1.0,deps,closed,OBSOLETE,package.json,非直接依赖
+251,build(deps): bump the patch-updates group with 3 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.74；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+250,build(deps): bump the patch-updates group across 1 directory with 13 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.7；共 11 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+249,feat(analytics): Add 51LA Analytics Component Support,misc,closed,COVERED,src/components/analytics/La51Analytics.astro:2,改动已在当前树中
+248,build(deps): bump the patch-updates group across 1 directory with 12 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.7；共 10 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+246,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.13；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+245,build(deps): bump svelte from 5.53.3 to 5.53.5,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.53.5
+243,build(deps): bump the patch-updates group across 1 directory with 6 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.13；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+242,feat: add emoji configuration to waline comment system,comments,closed,COVERED,src/config/commentConfig.ts:29,改动已在当前树中
+241,3-4merge,sync,closed,NOT_APPLICABLE,none,上游合并提交，无独立改动
+240,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.13；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+239,feat(config): 添加Bangumi条目类型排序功能,bangumi,closed,COVERED,src/config/siteConfig.ts:280,改动已在当前树中
+238,sync upstream master,sync,closed,NOT_APPLICABLE,none,同步上游代码，无独立改动
+236,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.58；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+235,Revert,misc,closed,OBSOLETE,src/components/common/CoverImage.astro:138,回退 #234 防盗链；当前代码保留 referrerpolicy，回退无意义
+234,feat(media): 为图片组件统一添加防盗链处理功能,media,closed,COVERED,src/components/common/CoverImage.astro:3,改动已在当前树中
+233,build(deps-dev): bump @tailwindcss/vite from 4.1.18 to 4.2.1,deps,closed,COVERED,package.json:106,@tailwindcss/vite 当前 ^4.3.5 ≥ 目标 4.2.1
+232,build(deps-dev): bump tailwindcss from 4.1.18 to 4.2.1,deps,closed,COVERED,package.json:93,tailwindcss 当前 ^4.3.5 ≥ 目标 4.2.1
+231,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.58；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+229,feat(gallery): 新增相册功能,media,closed,COVERED,docs/README.ja.md:20,改动已在当前树中
+228,build(deps): bump the patch-updates group across 1 directory with 11 updates,deps,closed,OBSOLETE,package.json,非直接依赖（astro-expressive-code 内部）；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+226,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,OBSOLETE,package.json,字体改用 fontConfig/Astro Font；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+224,build(deps): bump the patch-updates group across 1 directory with 6 updates,deps,closed,OBSOLETE,package.json,字体改用 fontConfig/Astro Font；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+221,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.11；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+220,my custom settings,misc,closed,NOT_APPLICABLE,none,个人站点设置
+219,build(deps): bump the patch-updates group across 1 directory with 4 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.11（群组 PR，正文截断仅覆盖部分依赖）
+218,build(deps): bump svelte from 5.50.3 to 5.51.3,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.51.3
+217,build(deps): bump @iconify-json/simple-icons from 1.2.70 to 1.2.71 in the patch-updates group,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.71（群组 PR，正文截断仅覆盖部分依赖）
+216,build(deps-dev): bump @biomejs/biome from 2.3.15 to 2.4.2,deps,closed,COVERED,package.json:102,@biomejs/biome 当前 2.6.8 ≥ 目标 2.4.2
+215,build(deps): bump svelte from 5.50.3 to 5.51.2,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.51.2
+214,build(deps-dev): bump @biomejs/biome from 2.3.15 to 2.4.0,deps,closed,COVERED,package.json:102,@biomejs/biome 当前 2.6.8 ≥ 目标 2.4.0
+213,build(deps): bump @swup/astro from 1.7.0 to 1.8.0,deps,closed,COVERED,package.json:54,@swup/astro 当前 ^1.8.0 ≥ 目标 1.8.0
+212,feat: 更新回退封面图片路径说明，支持相对路径和公共目录路径,media,closed,COVERED,src/components/common/CoverImage.astro:132,改动已在当前树中
+209,fix: 优化目录处理逻辑和侧边栏组件初始化逻辑,misc,closed,COVERED,src/components/layout/SideBar.astro:128,改动已在当前树中
+207,build(deps): bump the patch-updates group across 1 directory with 8 updates,deps,closed,OBSOLETE,package.json,已被 takumi-js 取代；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+202,feat: 添加响应式图像优化支持,misc,closed,COVERED,src/components/README.md:66,改动已在当前树中
+201,build(deps): bump the patch-updates group across 1 directory with 4 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.55；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+199,fix: 修复 MusicPlayer 本地相对路径歌词（lrc）无法加载的问题,music-player,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+196,build(deps): bump the patch-updates group with 2 updates,deps,closed,OBSOLETE,package.json,已被 takumi-js 取代；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+191,build(deps): bump svelte from 5.50.0 to 5.50.1 in the patch-updates group,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.50.1（群组 PR，正文截断仅覆盖部分依赖）
+190,build(deps): bump astro from 5.16.15 to 5.17.1,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.17.1
+189,build(deps): bump overlayscrollbars from 2.13.0 to 2.14.0,deps,closed,OBSOLETE,package.json,已改用自研 custom-scrollbar
+188,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.54；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+187,1,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+186,修复导航栏Logo无法使用网络图片的问题,layout,closed,COVERED,src/config/siteConfig.ts:106,改动已在当前树中
+185,build(deps): bump the patch-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.10（群组 PR，正文截断仅覆盖部分依赖）
+184,feat: Tailwind CSS v4 migration support,theme,closed,COVERED,astro.config.mjs:13,改动已在当前树中
+181,1,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+180,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.10（群组 PR，正文截断仅覆盖部分依赖）
+179,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.68；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+178,build(deps): bump @astrojs/sitemap from 3.6.1 to 3.7.0,deps,closed,COVERED,package.json:36,@astrojs/sitemap 当前 ^3.7.6 ≥ 目标 3.7.0
+177,build(deps): bump unist-util-visit from 5.0.0 to 5.1.0,deps,closed,COVERED,package.json:97,unist-util-visit 当前 ^5.2.0 ≥ 目标 5.1.0
+176,build(deps): bump svelte from 5.46.1 to 5.48.5,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.48.5
+175,build(deps): bump satori from 0.18.3 to 0.19.1,deps,closed,OBSOLETE,package.json,已被 takumi-js 取代
+174,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.68；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+173,build(deps): bump the patch-updates group across 1 directory with 11 updates,deps,closed,OBSOLETE,package.json,非直接依赖（astro-expressive-code 内部）；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+172,build(deps): bump the patch-updates group across 1 directory with 9 updates,deps,closed,OBSOLETE,package.json,非直接依赖（astro-expressive-code 内部）；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+171,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,OBSOLETE,package.json,非直接依赖（astro-expressive-code 内部）；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+170,feat: 添加开发者工具提示信息功能,misc,closed,CANDIDATE,none,无开发者工具提示配置
+169,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,OBSOLETE,package.json,非直接依赖（astro-expressive-code 内部）；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+168,fix: 修复可能的跳转路径错误,misc,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+167,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.16.9（群组 PR，正文截断仅覆盖部分依赖）
+166,Feat: add typst basic support,markdown,closed,CANDIDATE,none,无 typst 渲染支持
+165,build(deps): bump @iconify-json/simple-icons from 1.2.65 to 1.2.66 in the patch-updates group,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.66（群组 PR，正文截断仅覆盖部分依赖）
+164,Fix typewriter effect to correctly handle emoji and Unicode characters,misc,closed,COVERED,src/components/features/TypewriterText.astro:88,改动已在当前树中
+163,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,OBSOLETE,package.json,非直接依赖；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+162,build(deps): bump the patch-updates group with 4 updates,deps,closed,COVERED,package.json:36,@astrojs/sitemap 当前 ^3.7.6 ≥ 目标 3.6.1（群组 PR，正文截断仅覆盖部分依赖）
+161,fix: 添加备用 h1 标题解决 SwupA11yPlugin 检查警告,a11y,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+160,build(deps): bump the patch-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.65；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+159,feat: 添加 Google Analytics 和 Clarity 统计组件,misc,closed,COVERED,src/components/analytics/GoogleAnalytics.astro:2,改动已在当前树中
+158,feat: 添加文章评论开关功能,misc,closed,COVERED,src/content.config.ts:79,改动已在当前树中
+157,fix: 移除代码块自定义选中背景色样式,misc,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+156,build(deps-dev): bump @biomejs/biome from 2.3.10 to 2.3.11 in the patch-updates group,deps,closed,COVERED,package.json:102,@biomejs/biome 当前 2.6.8 ≥ 目标 2.3.11（群组 PR，正文截断仅覆盖部分依赖）
+154,perf: 优化 github card 头像加载尺寸,misc,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+153,fix: 优化点击外部关闭面板的逻辑，增加空值校验,misc,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+152,refactor: 移除 Layout.astro 中的硬编码统计代码,layout,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+151,style: Artalk 使用主题色,theme,closed,COVERED,src/components/comment/Artalk.astro:21,改动已在当前树中
+150,build(deps): bump @iconify-json/simple-icons from 1.2.63 to 1.2.64 in the patch-updates group,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.64（群组 PR，正文截断仅覆盖部分依赖）
+149,fix: Node.js 22+ compatibility,misc,closed,COVERED,src/utils/setting-utils.ts:69,改动已在当前树中
+147,build(deps): bump svelte from 5.46.0 to 5.46.1 in the patch-updates group,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.46.1（群组 PR，正文截断仅覆盖部分依赖）
+144,feat: 增加了自定义文章过期时间阈值,misc,closed,COVERED,src/config/siteConfig.ts:237,改动已在当前树中
+143,build(deps-dev): bump @biomejs/biome from 2.3.9 to 2.3.10 in the patch-updates group,deps,closed,COVERED,package.json:102,@biomejs/biome 当前 2.6.8 ≥ 目标 2.3.10（群组 PR，正文截断仅覆盖部分依赖）
+141,build(deps): bump the patch-updates group with 7 updates,deps,closed,OBSOLETE,package.json,非直接依赖（astro-expressive-code 内部）；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+139,build(deps): bump svelte from 5.45.10 to 5.46.0,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.46.0
+138,build(deps): bump @iconify-json/simple-icons from 1.2.62 to 1.2.63 in the patch-updates group,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.63（群组 PR，正文截断仅覆盖部分依赖）
+136,build(deps): bump the patch-updates group across 1 directory with 13 updates,deps,closed,OBSOLETE,package.json,非直接依赖（astro-expressive-code 内部）；共 8 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+134,build(deps): bump the patch-updates group across 1 directory with 9 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 4.3.13；共 9 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+133,build(deps): bump the patch-updates group across 1 directory with 6 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.7；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+132,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.49；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+130,build(deps): bump the patch-updates group across 1 directory with 4 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.49；共 3 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+129,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.61；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+128,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:47,@iconify-json/simple-icons 当前 ^1.2.103 ≥ 目标 1.2.61；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+127,Merge branch 'CuteLeaf:master' into master,sync,closed,NOT_APPLICABLE,none,上游分支合并提交，无独立改动
+126,build(deps): bump svelte from 5.44.0 to 5.45.2,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.45.2
+125,build(deps): bump astro from 5.16.2 to 5.16.3 in the patch-updates group,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.16.3（群组 PR，正文截断仅覆盖部分依赖）
+124,Main,feature-ai,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+123,fix: add .nojekyll to fix missing styles on deploy,deploy,closed,COVERED,.github/workflows/deploy.yml:45,改动已在当前树中
+122,Copilot/add global type declaration,misc,closed,COVERED,src/env.d.ts,全局类型声明文件已存在
+121,feat: 添加 artalk 评论,misc,closed,COVERED,src/components/comment/Artalk.astro:4,改动已在当前树中
+120,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.6；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+119,build(deps): bump the patch-updates group across 1 directory with 4 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.6（群组 PR，正文截断仅覆盖部分依赖）
+118,build(deps): bump overlayscrollbars from 2.12.0 to 2.13.0,deps,closed,OBSOLETE,package.json,已改用自研 custom-scrollbar
+117,build(deps): bump svelte from 5.43.14 to 5.44.0,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.44.0
+116,build(deps): bump @iconify-json/material-symbols from 1.2.47 to 1.2.48 in the patch-updates group,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.48（群组 PR，正文截断仅覆盖部分依赖）
+114,fix(live2d): 修复live2d无法正常显示的问题,widgets,closed,OBSOLETE,src/components/features/Live2DWidget.astro,G1 已移除 public/pio Live2D 模型资产，配置指向的 /pio/models/* 不存在，该修复对象已无资产支撑
+113,build(deps): bump the patch-updates group with 2 updates,deps,closed,OBSOLETE,package.json,字体改用 fontConfig/Astro Font；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+111,build(deps): bump astro from 5.15.9 to 5.16.0,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.16.0
+110,build(deps): bump the patch-updates group with 4 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 4.3.12（群组 PR，正文截断仅覆盖部分依赖）
+109,feat(AI-Summary): Add AI summary feature below the article top image and provide config option to enable/disable it,media,closed,CANDIDATE,none,AI 摘要未实现，无 aiSummary 相关配置
+108,build(deps): bump @fancyapps/ui from 6.1.5 to 6.1.6 in the patch-updates group,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.6（群组 PR，正文截断仅覆盖部分依赖）
+107,build(deps): bump svelte from 5.43.10 to 5.43.12 in the patch-updates group,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.43.12（群组 PR，正文截断仅覆盖部分依赖）
+103,build(deps): bump glob from 11.0.3 to 11.1.0,deps,closed,COVERED,package.json:67,glob 当前 ^13.0.7 ≥ 目标 11.1.0
+102,build(deps): bump the patch-updates group with 5 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 4.3.11；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+100,Update Astro v5 with new API（Astro Content Loader API）,misc,closed,COVERED,src/components/comment/index.astro:6,改动已在当前树中
+99,feat(cover): 为所有封面图片显示加载指示器并添加配置开关,media,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+98,1,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+97,1,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+96,build(deps): bump astro from 5.15.5 to 5.15.6 in the patch-updates group,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.15.6（群组 PR，正文截断仅覆盖部分依赖）
+95,build(deps): bump the patch-updates group with 3 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.45；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+94,build(deps): bump astro from 5.15.4 to 5.15.5 in the patch-updates group,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.15.5（群组 PR，正文截断仅覆盖部分依赖）
+93,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.5（群组 PR，正文截断仅覆盖部分依赖）
+90,fix(markdown): apply text-align for table cells with align attribute,markdown,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+89,fix(giscus): load web component script and use HTML comment syntax,comments,closed,COVERED,src/components/comment/Giscus.astro:14,改动已在当前树中
+88,build(deps): bump the patch-updates group with 6 updates,deps,closed,COVERED,package.json:34,@astrojs/mdx 当前 ^8.1.6 ≥ 目标 4.3.10；共 6 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+87,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.4（群组 PR，正文截断仅覆盖部分依赖）
+86,refactor(config)&feat(integrations): 移除客户端 MeiliSearch Master Key 配置，添加自定义integrations脚本,search,closed,OBSOLETE,none,MeiliSearch 配置已移除
+85,build(deps): bump the patch-updates group across 1 directory with 4 updates,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.3（群组 PR，正文截断仅覆盖部分依赖）
+84,Add license scan report and status,docs,closed,NOT_APPLICABLE,none,FOSSA 许可证徽章，第三方服务推广
+83,合并：优化 MeiliSearch 索引脚本的配置与安全性,search,closed,OBSOLETE,none,MeiliSearch 索引脚本已移除
+82,build(deps): bump the patch-updates group across 1 directory with 3 updates,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.44；共 2 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+81,improve(search): 优化 MeiliSearch 索引脚本的配置与安全性,search,closed,OBSOLETE,none,MeiliSearch 索引脚本已移除
+80,更新,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+79,1,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+78,fix: 把渲染随机封面图相关代码封装成单独组件，避免影响其他图的渲染,media,closed,COVERED,src/pages/posts/[...slug].astro:269,改动已在当前树中
+76,fix: 修复头像显示问题&修复移动端广告组件无外边距,layout,closed,COVERED,src/components/common/ImageWrapper.astro:3,改动已在当前树中
+75,feat(navbar): integrate navBarSearchConfig for improved search functi…,search,closed,OBSOLETE,none,MeiliSearch 导航搜索接入已移除
+74,合并dev,misc,closed,COVERED,package.json:22,改动已在当前树中
+73,refactor: 音乐播放器切换为APlayer,music-player,closed,COVERED,src/config/musicConfig.ts:28,改动已在当前树中
+72,feat(search): 新增 MeiliSearch 作为可选的搜索提供商,search,closed,OBSOLETE,none,MeiliSearch 搜索提供商已移除，现仅 Pagefind
+71,fix: optimize font fetching logic with caching mechanism,fonts,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+70,fix: update cover image API endpoints for improved functionality,media,closed,COVERED,src/config/coverImageConfig.ts:35,改动已在当前树中
+69,feat: implement random cover image feature with API support and fallback mechanism,media,closed,COVERED,src/config/coverImageConfig.ts:11,改动已在当前树中
+68,build(deps): bump @iconify-json/material-symbols from 1.2.43 to 1.2.44 in the patch-updates group,deps,closed,COVERED,package.json:45,@iconify-json/material-symbols 当前 ^1.2.101 ≥ 目标 1.2.44（群组 PR，正文截断仅覆盖部分依赖）
+67,feat: add guestbook page logic to configuration,config,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+66,fix: update guestbook translation,misc,closed,COVERED,src/i18n/languages/zh_CN.ts:105,改动已在当前树中
+65,feat: add guestbook comment hint translations and update guestbook page logic,comments,closed,COVERED,src/content/posts/firefly.md:19,改动已在当前树中
+64,feat: add sponsor page functionality and related configurations,sponsor,closed,COVERED,src/components/layout/DropdownMenu.astro:15,改动已在当前树中
+63,jj,misc,closed,NOT_APPLICABLE,none,空模板 PR，无实质变更
+62,build(deps): bump the patch-updates group with 3 updates,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.15.3（群组 PR，正文截断仅覆盖部分依赖）
+61,"feat: enhance comment system integration, resolves #39",comments,closed,COVERED,src/components/comment/Disqus.astro:4,改动已在当前树中
+60,update: pnpm-lock.yaml,misc,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+59,build(deps-dev): bump @biomejs/biome from 2.2.6 to 2.3.2,deps,closed,COVERED,package.json:102,@biomejs/biome 当前 2.6.8 ≥ 目标 2.3.2
+58,build(deps): bump svelte from 5.41.1 to 5.43.0,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.43.0
+57,build(deps): bump astro from 5.14.7 to 5.15.2,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.15.2
+56,build(deps): bump @fancyapps/ui from 6.0.34 to 6.1.2,deps,closed,COVERED,package.json:40,@fancyapps/ui 当前 ^6.1.15 ≥ 目标 6.1.2
+55,chore: update package dependencies and site configuration,ci,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+54,style: 调整导航栏相关功能面板的透明度,layout,closed,COVERED,src/components/README.md:50,改动已在当前树中
+53,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.5；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+52,fix: 解决部分问题,misc,closed,COVERED,src/components/layout/Navbar.astro:321,改动已在当前树中
+51,fix: 修复切换壁纸模式时导致homeText开关失效,misc,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+50,refactor:  enhance wallpaper mode functionality,misc,closed,COVERED,src/components/layout/Navbar.astro:230,改动已在当前树中
+49,更新预览图,misc,closed,OBSOLETE,none,docs/images 预览图已随资产清理移除
+48,fix: 解决部分bug,misc,closed,COVERED,astro.config.mjs:7,改动已在当前树中
+47,build(deps): bump the patch-updates group across 1 directory with 5 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.5；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+46,"feat&fix: mdx supoort, mdx admonition fix, comment area jitter issue when use twikoo emoji picker",comments,closed,COVERED,astro.config.mjs:7,改动已在当前树中
+45,fix：修复TOC和优化导航栏样式,widgets,closed,COVERED,src/styles/main.css:210,改动已在当前树中
+44,"refactor: Enable wave animations for desktop and mobile, and update n…",layout,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+43,fix：修复部分样式问题,misc,closed,COVERED,src/components/controls/FloatingTOC.astro:121,改动已在当前树中
+42,refactor: Update theme color hue and disable wave animations for desk…,theme,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+41,refactor: 优化大量内容,misc,closed,COVERED,src/components/README.md:23,改动已在当前树中
+38,style: 优化置顶样式,theme,closed,COVERED,src/i18n/i18nKey.ts:353,改动已在当前树中
+37,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.5；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+36,feat: Add pinned icon to PostCard component for highlighted posts,misc,closed,COVERED,src/components/layout/PostCard.astro:115,改动已在当前树中
+35,style: 优化首页文章列表样式,theme,closed,COVERED,src/content/posts/guide/index.md:5,改动已在当前树中
+34,add: Firefly 字体配置指南,fonts,closed,OBSOLETE,none,示例文章 firefly-font-config.md 已移除
+33,Adjust layout styles for improved banner interaction and navbar appea…,ci,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+32,fix: 修复移动端TOC显示问题和优化看板娘消息框,widgets,closed,PARTIAL,src/layouts/MainGridLayout.astro,移动端 TOC 修复仍在；看板娘消息框随 public/pio 资产删除已无对象
+31,build(deps): bump the patch-updates group across 1 directory with 7 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.5；共 7 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+30,Update anime.astro,bangumi,closed,OBSOLETE,src/pages/bangumi.astro,anime.astro 已删除，由 bangumi 页替代
+29,build(deps): bump svelte from 5.39.13 to 5.41.1,deps,closed,COVERED,package.json:92,svelte 当前 ^5.59.1 ≥ 目标 5.41.1
+28,build(deps): bump the patch-updates group with 5 updates,deps,closed,COVERED,package.json:30,@astrojs/check 当前 ^0.9.12 ≥ 目标 0.9.5；共 5 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
+26,fix: vercel build,deploy,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+25,fix: vercel build,deploy,closed,UNKNOWN,none,正文为空，仅标题称修复 Vercel 构建
+24,"chore: update version to 2.6.5, remove umami integration and add twikko visit statistics",misc,closed,COVERED,src/components/widget/Profile.astro:18,改动已在当前树中
+23,build(deps): bump astro from 5.14.6 to 5.14.7 in the patch-updates group,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.14.7（群组 PR，正文截断仅覆盖部分依赖）
+22,style: refine comment component styling for improved layout and respo…,comments,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+21,fix: update comment component to use a custom Twikoo build and improv…,comments,closed,COVERED,src/components/comment/index.astro:44,改动已在当前树中
+20,Enhance comment component to support multiple post types and add comm…,comments,closed,COVERED,src/components/comment/index.astro:15,改动已在当前树中
+19,Update blog links,misc,closed,COVERED,src/config/friendsConfig.ts:30,改动已在当前树中
+18,Update README and configuration for Umami integration,docs,closed,COVERED,src/env.d.ts:5,改动已在当前树中
+17,build(deps): bump the patch-updates group with 2 updates,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.14.6（群组 PR，正文截断仅覆盖部分依赖）
+16,Enhance FloatingTOC functionality and performance,widgets,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+15,style: Update BackToTop and FloatingTOC components for improved respo…,widgets,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+13,upload: demo images,media,closed,COVERED,astro.config.mjs:2,改动已在当前树中
+12,style: Remove layout switch option from NavMenuPanel for cleaner UI,layout,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+11,feat: Implement layout switching for post list and enhance pagination…,layout,closed,COVERED,.agents/skills/README.md:3,改动已在当前树中
+10,Dev,misc,closed,COVERED,package.json:2,改动已在当前树中
+9,Dev,misc,closed,COVERED,src/config/friendsConfig.ts:3,改动已在当前树中
+8,feat: Add site description to configuration and update meta tags for …,seo,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+7,修复rss错误和增加页面访问控制,feed,closed,COVERED,.agents/skills/deploy-check/SKILL.md:16,改动已在当前树中
+6,build(deps): bump the patch-updates group across 1 directory with 2 updates,deps,closed,COVERED,package.json:15,astro 当前 7.4.13 ≥ 目标 5.14.5（群组 PR，正文截断仅覆盖部分依赖）
+5,style: Change title element from div to h1,theme,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+4,fix: Update FloatingTOC visibility logic,widgets,closed,COVERED,none,改动已在当前树中（文件经后续重构迁移）
+2,Bump marked from 16.3.0 to 16.4.0,misc,closed,COVERED,package.json:73,marked 当前 ^18.2.1 ≥ 目标 16.4.0
+1,Bump the patch-updates group with 12 updates,misc,closed,OBSOLETE,package.json,字体改用 fontConfig/Astro Font；共 11 项，另见其余（群组 PR，正文截断仅覆盖部分依赖）
