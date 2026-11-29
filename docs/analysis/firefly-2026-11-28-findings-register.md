@@ -157,6 +157,24 @@ PluginsScout（src/plugins 21 + astro.config 插件序）已裁决并入：F2→
 | FF-42 | VERIFIED_RUNTIME | Mermaid fence 大小写敏感，与 PlantUML 不一致 | `lang?.toLowerCase() === "mermaid"`（#745） |
 | FF-43 | REVISED | 原「字符串子串误转」否决；真实残余为数组/字符串 className 形态未归一 | 按 token 归一双形态匹配（#745） |
 
+### §七 增量（第三批，2026-11-29）
+
+| 项 | 原证据等级 | 定稿口径 | 修复/处置 |
+|----|-----------|---------|----------|
+| FF-17 | VERIFIED_STATIC | 樱花贴图在 worker 与主线程用绝对根路径，子路径部署 404 | 两处统一 `${import.meta.env.BASE_URL}assets/images/effects/sakura.png`；构建产物无未展开变量（#747） |
+| FF-21 | VERIFIED_STATIC | `render(entry)` 调用两次，remark/rehype 管线重复执行 | 单次渲染结果同时供 `Content` 与 `remarkPluginFrontmatter`（#747） |
+| FF-22 | VERIFIED_STATIC | Zen Maru Gothic 声明 `600` 字重但字体文件不支持 | 改为 `300/400/500/700`，浏览器不再合成缺失字重（#746） |
+| FF-23 | VERIFIED_STATIC | 七套 locale 被 `translation.ts` 静态导入 | DEFERRED：按语言拆包需动态同步契约或构建期替换，超出本次低风险清理边界；未改行为（#746） |
+| FF-24 | VERIFIED_STATIC | `public/pio` 体积偏大 | DEFERRED：属内容/产品取舍；现有 `scripts/prune-pio-assets.ts` 已在构建后清除未用模型，未在本次删除内容（#746） |
+| FF-25 | VERIFIED_STATIC | UI 文案硬编码，未全量接入 i18n | 新增 10 个 key × 7 locale，并接入 Footer/Nav/NavMenuPanel/TabNav/SharePoster/WallpaperSection（#746） |
+| FF-30 | VERIFIED_STATIC | 仅构建期使用的依赖列在 `dependencies` | `@astrojs/check`、`@types/hast`、`@types/mdast`、`tsx`、`typescript` 移至 `devDependencies`，同步 lockfile importer（#746） |
+| FF-35 | VERIFIED_STATIC | LQIP 增量键只看路径，原图替换后保留旧 2×2 色块 | 每次全量重算 36 张；重跑值不变，只有 ordering 变化（#747） |
+| FF-37 | CONFIRMED | 字体子集只扫 `dist/**/*.html`，运行时文案字符缺失 | `RUNTIME_TEXT_GLOBS` 追加 `src/content/**/*.{md,mdx,json}` 与 `src/i18n/languages/*.ts`，完整 build 通过（#747） |
+| FF-45 | VERIFIED_STATIC | 435 行死脚本、不可达 head 注入、`data-encoded-email` 链接无光标/下划线提示 | 删除 `plantuml-render-script.js`，移除不可达注入，新增全局 CSS 规则（#746） |
+| FF-46 | CONFIRMED_STATIC | `Math.random()` 导致 plantuml/GitHub card id 每次构建漂移 | 每棵树计数器 + SHA-256 派生 id；`dist` 实测 `plantuml-0…8` 与稳定 `GC862bb9-*`（#747） |
+
+FF-36 已于第一批 REFUTED，不进入 #747 改动；§八 表头「四支」为 2026-11-29 前段快照，下述第三批为完整增补。
+
 ## 八、Finding ↔ 处置载体（2026-11-29）
 
 四支上游 PR 均从基线 `5de25c40cf` 切出，互不依赖；SHA 记录的是提交时的分支 HEAD，验收证据对应这些 SHA 而非本文档分支。
@@ -176,3 +194,32 @@ PluginsScout（src/plugins 21 + astro.config 插件序）已裁决并入：F2→
 每支 PR 的验证口径一致：`corepack pnpm run check` = 0 errors / 0 warnings / 0 hints，`astro build` 成功，改动文件 `biome check` 无建议，并以临时 fixture 断言修复效果（fixture 验证后删除，不入库）。
 
 上表「四支」为 2026-11-29 前段快照；同日后续新增 #742–#745 四支公开 PR，公开 PR 合计十一支，全部从基线 `5de25c40cf` 切出、互不依赖。验证口径同前；后续轨道继续按此表追加。
+
+### §八 增量（第三批，2026-11-29）
+
+截至本批，公开 PR 共十支（#738–#747），全部从基线 `5de25c40cf` 切出、互不依赖；安全轨道保持本地 `ff/security` @ `481a1d81`，不在公开载体记录机制细节。
+修正：前段「公开 PR 合计十一支」为笔误；实际为十支（#738–#747），以本段口径为准。
+
+| 载体 | 分支 @ HEAD | Finding | 状态 |
+|------|-------------|---------|------|
+| CuteLeaf/Firefly **#746** | `ff/documentation-lean` @ `1cf58649` | FF-22、FF-23、FF-24、FF-25、FF-30、FF-45 | OPEN；Sourcery review = approved；`pnpm run check` 0/0/0，`astro build --force` 40 pages |
+| CuteLeaf/Firefly **#747** | `ff/build-assets` @ `7f1cea0c` | FF-17、FF-21、FF-35、FF-37、FF-46（FF-36 REFUTED 不改动） | OPEN；Sourcery review 检查时仍在运行；`biome check` 无诊断，`pnpm run check` 0/0/0，完整 `pnpm run build` 40 pages |
+
+十支 PR 的 rollup 均只显示 `Sourcery review`（#747 检查时结论未出）；上游 workflow 需要维护者批准，`action_required` 不进入 rollup，因此不能把现有 rollup 解读为完整 CI 已通过。
+
+Suntory Project #3 已按轨道建立 12 个脱敏 issue，并全部通过 GraphQL `addProjectV2ItemById` 挂接；公开正文只含 Finding ID 与阶段，不含安全细节：
+
+| Suntory issue | Finding IDs | 对应公开 PR / 状态 |
+|---------------|-------------|--------------------|
+| #39 | FF-1、FF-2、FF-4、FF-10 | 不公开；本地协调披露，Owner 邮件待发 |
+| #40 | FF-5、FF-16、FF-33 | #738 |
+| #41 | FF-3 | #739 |
+| #42 | FF-6、FF-12 | #740 |
+| #43 | FF-7、FF-13、FF-28、FF-32 | #741 |
+| #44 | FF-8、FF-15、FF-20、FF-44 | #742 |
+| #45 | FF-9、FF-26、FF-27 | #743 |
+| #46 | FF-11、FF-14、FF-29 | #744 |
+| #47 | FF-18、FF-34、FF-38、FF-39、FF-40、FF-41、FF-42、FF-43 | #745 |
+| #48 | FF-22、FF-23、FF-24、FF-25、FF-30、FF-45 | #746（FF-23/24 记录为 deferred） |
+| #49 | FF-17、FF-21、FF-35、FF-37、FF-46；FF-36 REFUTED | #747 |
+| #50 | FF-19、FF-31 | 无 PR；产品契约调查，待 Owner 决策 |
