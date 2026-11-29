@@ -134,6 +134,29 @@ PluginsScout（src/plugins 21 + astro.config 插件序）已裁决并入：F2→
 
 对 §六 汇总的修正：可改 29 → 28（FF-36 撤销），Bullet 措辞「子路径字体删源」删除，「className 子串误配」改为「mermaid className 双形态归一不一致」。Build&Assets 轨道成员变为 FF-17/21/35/37/46。
 
+### §七 增量（第二批，2026-11-29）
+
+| 项 | 原证据等级 | 定稿口径 | 修复/处置 |
+|----|-----------|---------|----------|
+| FF-8 | VERIFIED_STATIC | `search.astro` 事件派发目标错误且非 200 静默 return | 统一派发到 `document` 的 `pagefindready` / `pagefindloaderror`，非 200 走 catch（#742） |
+| FF-15 | VERIFIED_STATIC | `.finally()` 派生 promise 未捕获 rejection | `promise.finally(...).catch(() => {})`，不重构 dedup/Abort API（#742） |
+| FF-20 | RUNTIME | TOC 容器随 Swup 换页替换，重绑是必要行为 | 仅加约束注释并保留每次 init 重绑，避免误入一次性守卫（#742） |
+| FF-44 | VERIFIED_STATIC | `pzInit` 重试重置后重复绑定 pointer/dblclick | per-init `AbortController` + `pzInit` 守卫（#742） |
+| FF-9 | VERIFIED_RUNTIME | 桌面下拉菜单隐藏态仍可 Tab 进入，`aria-expanded` 不驱动可见性 | `.dropdown-menu` 基态 `invisible`，`:hover`/`:focus-within`/`:has([aria-expanded=true])` 揭示；不用重复 `inert`（#743） |
+| FF-26 | VERIFIED_STATIC | `DropdownItem` 无 href 时仍渲染为链接语义 | `type={href ? undefined : "button"}`（#743） |
+| FF-27 | VERIFIED_STATIC | `TabNav` active 按钮无状态语义 | 加 `aria-current="true"` + `type="button"`；消费者是过滤按钮+网格，不引入半套 tab role（#743） |
+| FF-11 | VERIFIED_RUNTIME | NSFW 关键词大小写/空白不一致，三处调用点各做匹配 | 模块级小写 `Set` + `isNsfwName`，VNDB/MAL/Bangumi 三处 lockstep（#744） |
+| FF-14 | VERIFIED_RUNTIME | `formatDateI18n` 对非法日期输出 `Invalid Date`，`zh-CN` 语言码未映射 | 非法日期返回 `""`，语言码 `-` → `_`（#744） |
+| FF-29 | VERIFIED_RUNTIME | VNDB HTTP 200 错误体缺 `results`；Bilibili 后续页不查状态码/API code 导致静默零值 | 两处显式 reject；页面级 `fetchFailed` 渲染 7 语言错误提示，日志限 DEV（#744） |
+| FF-18 | CONFIRMED_STATIC | 旧哨兵 `@@PRE_BLOCK_n@@` 可被正文同形文本触发，越界还原注入字面 `undefined` | 低碰撞哨兵 + `?? match` 回吐；RSS/Atom fixture 实证两处字面量保留、无 `undefined`（#745） |
+| FF-34 | VERIFIED_STATIC | `new-post` 标题未引号且残留尾逗号，含 `:`/引号时 YAML 解析失败 | 引号 + 反斜杠/引号转义并删尾逗号；fixture 标题按原样解析（#745） |
+| FF-38 | VERIFIED_STATIC | reading-time 注册早于 mermaid/plantuml 清源，图表代码计入字数 | 移到两插件之后；fixture 旧序 55 → 新序 42（#745） |
+| FF-39 | VERIFIED_STATIC | 摘要吞入 wiki 卡片标签与图片 alt | 跳过 `data.hName` 段落与含 `image`/`imageReference` 段落（#745） |
+| FF-40 | VERIFIED_STATIC | 任意 img 被 `<center><figure>` 包裹，劈开行内段落 | 仅块级 img 转 `figure`，inline 保留在 `<p>`，`<center>` 换 CSS（#745） |
+| FF-41 | VERIFIED_RUNTIME | `btoa` 直编非 Latin-1 `mailto:` 抛 `InvalidCharacterError` | `Buffer.from(str,"utf8")` + 浏览器 `TextDecoder(atob bytes)`；fixture 邮箱往返成功（#745） |
+| FF-42 | VERIFIED_RUNTIME | Mermaid fence 大小写敏感，与 PlantUML 不一致 | `lang?.toLowerCase() === "mermaid"`（#745） |
+| FF-43 | REVISED | 原「字符串子串误转」否决；真实残余为数组/字符串 className 形态未归一 | 按 token 归一双形态匹配（#745） |
+
 ## 八、Finding ↔ 处置载体（2026-11-29）
 
 四支上游 PR 均从基线 `5de25c40cf` 切出，互不依赖；SHA 记录的是提交时的分支 HEAD，验收证据对应这些 SHA 而非本文档分支。
@@ -144,6 +167,12 @@ PluginsScout（src/plugins 21 + astro.config 插件序）已裁决并入：F2→
 | CuteLeaf/Firefly **#739** | `ff/toolchain-merman` @ `8c1d5cd4` | FF-3 | OPEN；同上 |
 | CuteLeaf/Firefly **#740** | `ff/toolchain-ci` @ `bbc88135` | FF-6、FF-12 | OPEN；同上 |
 | CuteLeaf/Firefly **#741** | `ff/config-taxonomy` @ `fc366524`（前置 `0cae7190`） | FF-7、FF-13、FF-28、FF-32 | OPEN；Sourcery 3 条 inline 已在 `fc366524` 修复并 resolved；同上 |
+| CuteLeaf/Firefly **#742** | `ff/client-lifecycle` @ `d742bf6189` | FF-8、FF-15、FF-20、FF-44 | OPEN；Sourcery review = pass；workflow 待维护者批准 |
+| CuteLeaf/Firefly **#743** | `ff/accessibility` @ `a1d527d2be` | FF-9、FF-26、FF-27 | OPEN；同上 |
+| CuteLeaf/Firefly **#744** | `ff/external-data` @ `7b7f9922cd` | FF-11、FF-14、FF-29 | OPEN；同上 |
+| CuteLeaf/Firefly **#745** | `ff/markdown-feed` @ `f79c8b76fc` | FF-18、FF-34、FF-38、FF-39、FF-40、FF-41、FF-42、FF-43 | OPEN；同上 |
 | 不公开（待披露） | 本地 `ff/security` @ `481a1d81` | FF-1、FF-2、FF-4、FF-10 | coordinated disclosure 进行中（Owner 邮件待发），机制细节不在公开文档记录 |
 
 每支 PR 的验证口径一致：`corepack pnpm run check` = 0 errors / 0 warnings / 0 hints，`astro build` 成功，改动文件 `biome check` 无建议，并以临时 fixture 断言修复效果（fixture 验证后删除，不入库）。
+
+上表「四支」为 2026-11-29 前段快照；同日后续新增 #742–#745 四支公开 PR，公开 PR 合计十一支，全部从基线 `5de25c40cf` 切出、互不依赖。验证口径同前；后续轨道继续按此表追加。
