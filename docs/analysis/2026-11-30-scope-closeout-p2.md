@@ -7,6 +7,8 @@
 - Canonical remote: `https://github.com/Skyline-Gazer/Suntory`
 - Date: 2026-11-30
 - Authority: #3 Owner Decision register comment `7273847004`; #15 Owner Scope Delta `7273858313`; #15 ICR Freeze `7272847730`; #3 Matrix v2 acceptance `7267208979`.
+- Evidence commit: `fb2fe0775b40bcc95ad45d15a3be186f915ef97d`
+- Remote readback at evidence commit: `git ls-remote canonical refs/heads/research/scope-closeout-p2` = `fb2fe0775b40bcc95ad45d15a3be186f915ef97d` (MATCH)
 - Exclusive paths: this report + `docs/evidence/2026-11-30-scope-closeout-p2/` only.
 
 > This document applies the final Owner feature scope to the frozen R1–R11 / ICR research. It does **not** rewrite frozen findings, approve any Owner Decision, close any SEC/RH item, execute Shared PoC/C0/C1, modify product code, update Issues/Projects, merge, publish, or deploy. N/A, DEFERRED and NOT_VERIFIED are never counted as PASS.
