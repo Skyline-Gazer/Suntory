@@ -1,0 +1,17 @@
+scope_id	feature_group	feature_ids	issue_clusters	pr_clusters	scope_category	rationale	downstream_issue	issue_count	issue_examples	pr_count	pr_examples	owner_decision
+U-01	核心内容/路由/i18n/SEO/Feed/LLM	F-01,F-04,F-07,F-10,F-12,F-13,F-18,F-21,F-27,F-28,F-30..F-33,F-43,F-45..F-47,F-58,F-64,F-67..F-69,F-72	base-path,markdown,feeds,seo,i18n-content,taxonomy,series,archive,related,toc,table,callouts,anchor,images	deps,misc,markdown,layout,theme,seo,i18n	SHARED_FOUNDATION	Owner 强制核心；缺陷与 PR 必须保留在 #4/#5/#7 轨道	#4/#5/#7	29	450,281,148,145,40,672	428	739,737,734,729,727,720	UNDECIDED
+U-02	布局与外观（KEEP）	F-02,F-03,F-09,F-11,F-14..F-16,F-29,F-38,F-42,F-79	layout,theme,ui-card,ui-announce,footer,cover-config,banner-css,banner-font,code-block,mdx	layout,theme,widgets,markdown	RETAIN_RELEVANT	保留功能的缺陷/PR 需要进入实施与验收；默认值漂移走 #9	#4/#7/#9	22	457,456,101,635,211,688	75	736,699,694,632,587,539	UNDECIDED
+U-03	可选装饰与外观	F-05,F-06,F-17,F-19,F-20,F-23..F-26,F-35,F-37,F-60,F-65,F-66	display-settings,wallpaper,wallpaper-transition,wallpaper-mobile,wallpaper-lightdark,wallpaper-fullscreen,wallpaper-cover,share-poster,calendar,stats-thumb,pio	widgets,theme,media,misc	OPTIONAL_RELEVANT	只在 Owner 选择保留后进入实施；禁用行为与零负担必须验收	#4/#7	15	567,288,131,77,330,605	158	726,713,700,652,640,458	UNDECIDED
+U-04	Markdown 可选扩展	F-39,F-41	mermaid,mermaid-ssr,mermaid-types,math,mdx,callouts	markdown	OPTIONAL_RELEVANT	保留时按需加载；删除时只验证降级渲染	#4/#7	8	507,490,227,485,633,608	17	745,724,723,718,717,708	UNDECIDED
+U-05	PlantUML	F-40	plantuml	-	TRIM_RELATED	推荐 REMOVE；删除前保留安全/网络风险登记	#7	1	301	0		UNDECIDED
+U-06	相册与多媒体	F-50,F-65	gallery,media,media-video,encryption-gallery,fancybox,fancybox-svg	media	TRIM_RELATED	推荐 REMOVE 独立 Gallery；文章图片/Fancybox 另行判断	#7/#8	7	434,222,534,417,426,468	14	500,473,446,420,376,234	UNDECIDED
+U-07	音乐与看板娘	F-61..F-63	music,music-meting,music-perf,music-preload,pio	music-player,widgets	OPTIONAL_RELEVANT	默认关；保留时需修复随机 ID/外部 API/资产缺失	#4/#7	8	649,620,512,269,370,254	26	735,725,697,558,546,513	UNDECIDED
+U-08	外部内容集成	F-53..F-56	bangumi-css,bangumi-cover,bangumi-filter,vndb,myanimelist	bangumi,media	TRIM_RELATED	推荐 REMOVE；安全缺陷随删除+回归关闭，不能预先关闭	#7	8	285,135,3,499,493,589	22	542,511,438,403,286,268	UNDECIDED
+U-09	动态/留言/社交	F-48,F-57,F-70	dynamic,memos,comments,encryption-inline,encryption-wiki	misc,comments	TRIM_RELATED	推荐 REMOVE；SEC-06 表面随删除消失，但仍需回归	#7	8	504,495,483,599,595,645	124	744,742,682,679,667,663	UNDECIDED
+U-10	个人页面	F-49,F-51,F-52,F-59	friends,friends-rss,content-pages,sponsor	friends,sponsor,widgets	OPTIONAL_RELEVANT	默认关；保留时只读静态数据	#4/#7	4	658,409,183,683	20	705,659,349,64,726,713	UNDECIDED
+U-11	评论与统计	F-44,F-71	comments,comments-waline,analytics,analytics-footer	comments,ci	OPTIONAL_RELEVANT	默认关；启用时按需加载与隐私验收	#7/#8	9	645,704,112,39,363,204	23	348,347,346,345,242,89	UNDECIDED
+U-12	加密与安全	F-34	encryption,encryption-inline,encryption-wiki,encryption-gallery	misc	SECURITY_RELEVANT	Owner 强制安全边界；全部 confirmed SEC 缺陷保持 OPEN	#7/#8	4	230,623,606,426	112	744,742,682,679,667,663	UNDECIDED
+U-13	工程/构建/分发	F-72..F-81	ci-tests,ci-deps,ci-deploy,deploy-build,deploy-env,dist,versioning,docs-deploy	deps,ci,deploy,docs,config,sync	SHARED_FOUNDATION	保留；CI/部署/依赖类 PR 进入 #4 筛选与 #5/#8 验收	#4/#5/#8	10	731,728,719,309,411,568	291	739,737,734,729,727,720	UNDECIDED
+U-14	上游治理类	-	admin-panel,feature-ai,sync	admin-panel,feature-ai,sync	OUT_OF_SCOPE	不属于 Suntory 产品范围；不得自动采纳	#4	0		19	673,642,519,496,491,481	UNDECIDED
+U-15	未归因/证据不足	-	UNKNOWN,UPSTREAM_ONLY	UNKNOWN	NEEDS_SCOPE_DECISION	保持未判定；补齐信息后再分类	#3/#4	0		0		UNDECIDED
+U-16	广告位	F-22	-	-	TRIM_RELATED	推荐 REMOVE；无上游依赖	#7	0		0		UNDECIDED

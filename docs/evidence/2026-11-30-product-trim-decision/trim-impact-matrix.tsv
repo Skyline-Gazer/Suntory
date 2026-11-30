@@ -1,0 +1,36 @@
+feature_id	recommendation	routes	components	configuration	npm_dependencies	build_hooks	client_js	client_css	static_assets	external_network	content_schema	shared_utils	markdown_extensions	tests	documentation	upstream	exclusivity_class	disabled_behavior_required	owner_decision
+F-05	OPTIONAL	无独立路由	DisplaySettingsIntegrated/DisplaySettings 组件；Layout 挂载	displaySettingsConfig 12 项	无	无	面板 JS（约数 KB，关闭时不注入）	面板 CSS	无	无	无	Layout/DisplaySettings 共享	无	现有 Playwright 不覆盖	display-settings.md + 默认关说明	#567/#288/#131	SHARED_LAYOUT	关闭后面板不渲染、无 localStorage 读写、无额外 JS/CSS 注入	UNDECIDED
+F-06	OPTIONAL	无	DisplaySettingsIntegrated	与 F-05 共用	无	无	localStorage 持久化	无	无	无	无	Layout/Swup 重放	无	无	display-settings.md 补持久化键	-	SHARED_LAYOUT	关闭后不写 localStorage，主题色仍由预置脚本注入	UNDECIDED
+F-17	OPTIONAL	无	Announcement.astro	announcementConfig	无	无	无	组件 CSS	无	无	无	SideBar widget 编排	无	无	announcement.md 默认值修正	#689	SHARED_SIDEBAR	关闭后 widget 不渲染、无 DOM	UNDECIDED
+F-19	OPTIONAL	无	SiteInfo/Stats 组件	sidebarConfig widget	无	无	无	组件 CSS	无	无	无侧栏统计读取全部文章	R6 缓存键（若显示全站统计）	无	无	widgets.md 说明默认关	#579/#419	SHARED_CACHE	关闭后不统计、不进文章 HTML；启用时统计需进入缓存键或移出文章页	UNDECIDED
+F-20	OPTIONAL	无	Calendar.astro	sidebarConfig widget	无	无	热力图 JS（启用时）	热力图 CSS	无	无	无	文章日期数据	无	无	widgets.md 说明默认关	#387	SHARED_CONTENT	关闭后无渲染、无日期计算	UNDECIDED
+F-23	OPTIONAL	无	Wallpaper/Banner 组件	backgroundWallpaper 43 键	无（用户图源除外）	无	壁纸切换/轮播 JS（启用时）	壁纸 CSS	public 壁纸资产（用户提供）	用户图源 URL（启用时）	无	Layout 首屏、F-24/F-25、LQIP	无	现有视觉快照	wallpaper.md 重写默认	#77	SHARED_LAYOUT	默认关闭时仅静态渐变/纯色，无图片请求、无轮播 JS	UNDECIDED
+F-24	OPTIONAL	无	壁纸轮播组件	backgroundWallpaper.carousel	无	无	轮播 JS	过渡 CSS	用户图源	用户图源	无	F-23 共享	无	视觉快照	wallpaper.md 修正	-	SHARED_LAYOUT	关闭后无轮播与过渡	UNDECIDED
+F-25	OPTIONAL	无	Banner/HomeText/Waves	backgroundWallpaper waves/gradient/homeText	无	无	少量 JS（波浪）	CSS 渐变/波浪	无	无	无	F-23 共享	无	视觉快照	wallpaper.md 修正	#280/#195/#424/#264	SHARED_LAYOUT	默认关闭时使用静态渐变与站点标题	UNDECIDED
+F-26	OPTIONAL	无	DisplaySettings 控件	displaySettingsConfig	无	无	切换按钮 JS	无	无	无	无	F-05 共享	无	无	display-settings.md 已有	-	SHARED_LAYOUT	关闭后无按钮、无全屏 API 调用	UNDECIDED
+F-37	OPTIONAL	无	ImmersiveReading 组件	post.immersiveReading	无	无	沉浸模式 JS	沉浸 CSS	无	无	无	文章页 Layout	无	无	immersive-reading.md 已有	-	SHARED_POST	关闭后无按钮、无 JS	UNDECIDED
+F-39	OPTIONAL	无	Mermaid 渲染管线	mermaidConfig	@mermanjs/node,@mermanjs/web（构建）	rehype-mermaid 构建步骤	无（构建期渲染）	图表 CSS	无	无	无	Markdown 管线	Mermaid 代码块	现有构建测试	mermaid.md 说明默认关	#507/#490/#227	EXCLUSIVE_BUILD	关闭后代码块按普通代码渲染，不加载 merman 依赖/构建步骤	UNDECIDED
+F-41	OPTIONAL	无	KatexManager.astro	无独立配置（按页/全局）	katex,rehype-katex,remark-math	Markdown 插件	KaTeX CSS 按需	无	无	无	无	Markdown 管线	数学语法	现有构建测试	writing.md 说明按需	#633	SHARED_MARKDOWN	关闭后公式按原文渲染，不注入 KaTeX CSS	UNDECIDED
+F-44	OPTIONAL	无	评论组件（5 提供方）	commentConfig 26 键	无（运行时脚本按提供方）	无	启用时加载提供方脚本	提供方 CSS/iframe	无	提供方请求（启用时）	无	文章页/guestbook	无	无	comment.md 已有	#645; PR #348 等	SHARED_POST	默认 none：零请求、零 DOM、零全局脚本；启用时才注入	UNDECIDED
+F-49	OPTIONAL	/friends/	Friends 页面	friendsConfig	无	无	无	页面 CSS	无	无	无	页面模板	无	无	friends.md 说明默认关	#658; PR #705/#659	SHARED_PAGES	默认关时不生成路由；启用时只读静态数据	UNDECIDED
+F-51	OPTIONAL	/projects/、/projects/[slug]/	Projects 页面	content/projects 集合	无	无	无	页面 CSS	无	无	projects 集合 schema	页面模板/集合	无	无	projects.md 说明默认关	#683	SHARED_COLLECTION	默认关时不生成路由；集合存在时按需开启	UNDECIDED
+F-52	OPTIONAL	/booknav/	Booknav 页面	booknavConfig	无	无	无	页面 CSS	无	无	无	页面模板	无	无	booknav.md 已有	-	SHARED_PAGES	默认关时不生成路由	UNDECIDED
+F-59	OPTIONAL	/sponsor/	Sponsor 页面	sponsorConfig	qrcode（若生成二维码）	无	二维码生成（启用时）	页面 CSS	收款码资产（用户提供）	无	无	页面模板	无	无	sponsor.md 修正	PR #349/#64	SHARED_PAGES	默认关时不生成路由；无二维码生成	UNDECIDED
+F-60	OPTIONAL	无	Sakura 特效	effectsConfig	无	无	花瓣 JS	特效 CSS	花瓣资源（若有）	无	无	Layout	无	现有视觉快照	effects.md 已有	-	SHARED_LAYOUT	默认关时无 JS/CSS/资源请求；启用时尊重 reduced motion	UNDECIDED
+F-61	OPTIONAL	无	Live2D 组件	pioConfig/live2dWidgetConfig	l2d-widget	无	Live2D 运行时	组件 CSS	/pio/models 资产	模型/纹理请求（本地或 CDN）	无	Layout	无	无	pio.md 说明默认关	#357/#292	EXCLUSIVE_RUNTIME	默认关时无运行时、无模型请求；资产可随移除清理	UNDECIDED
+F-62	OPTIONAL	无	Spine 组件	spineModelConfig	Spine 运行时/资产	无	Spine 运行时	无	/pio/models/spine	模型请求	无	Layout	无	无	pio.md 说明默认关	-	EXCLUSIVE_RUNTIME	默认关时无运行时；默认路径已失效需移除或替换	UNDECIDED
+F-63	OPTIONAL	无	MusicManager/FloatingLyrics	musicConfig 14 键	Meting 客户端（若用 meting 模式）	无	播放器 JS	播放器 CSS	本地歌单/封面（用户提供）	Meting API（启用时）	无	Layout/F29	无	无	music.md 修正 + 默认关	#649/#620/#512/#269/#370/#254; PR #735 等	EXCLUSIVE_RUNTIME	默认关时无播放器、无 API 请求；随机 DOM id 不得进入确定性产物	UNDECIDED
+F-65	OPTIONAL	无	FancyboxManager	无独立配置	@fancyapps/ui	无	灯箱 JS	灯箱 CSS	无	无	无	文章/相册/动态共享	无	无	新增文档	#468	SHARED_MEDIA	默认关时不加载 Fancybox、无灯箱行为	UNDECIDED
+F-66	OPTIONAL	无	动画样式/脚本	无独立配置	无	无	入场/滚动动画 JS	transition.css	无	无	无	Layout/F29/F60	无	现有视觉快照	新增文档	-	SHARED_LAYOUT	默认关时仅基础 CSS 过渡；reduced motion 始终生效	UNDECIDED
+F-71	OPTIONAL	无	analytics 注入	analyticsConfig 18 键	无（运行时脚本）	无	启用时注入脚本	无	无	GA/Clarity/Umami/51LA（启用时）	无	Layout	无	无	site.md 修正路径	#363/#204/#200/#137	SHARED_LAYOUT	默认全空：零请求、零脚本、零 DOM	UNDECIDED
+F-82	DEFER	/api/allPostMeta.json	API 端点	无	无	无	无	无	无	无	读取全站元信息	与 content-index/llms 共享	无	无	新增文档或移除	-	SHARED_INDEX	待 ICR-OD-07 决定是否合并；合并前不应新增消费者	UNDECIDED
+F-22	REMOVE	无（侧栏 widget）	Advertisement.astro	sidebarConfig.ad 段	无	无	无	广告 CSS	示例资产已清空	无	无	SideBar widget 编排	无	无	ad.md 删除/迁移	-	EXCLUSIVE_WIDGET	删除后无 widget、无配置键、无广告 DOM；共享 sidebars 不受影响	UNDECIDED
+F-40	REMOVE	无	PlantUML 渲染	plantumlConfig 4 键	无（外部服务）	外部渲染步骤	无	图表 CSS	无	PlantUML 服务（启用时）	无	Markdown 管线	PlantUML 语法	无	plantuml.md 迁移	#301	EXCLUSIVE_MARKDOWN	删除后 PlantUML 代码块按普通代码显示；无外部请求	UNDECIDED
+F-48	REMOVE	/dynamic/、/api/dynamic.json	DynamicFeed/Memos 适配	dynamicConfig 9 键	marked（Memos 渲染）	无	动态页 JS	动态 CSS	无	Memos 外部 API（启用时）	dynamic 集合 schema	sanitize-html（feed 仍用）	无	无	dynamic.md 迁移	#504/#495/#483/#599/#595	EXCLUSIVE_ROUTE	删除后无路由、无 API、无外部请求；SEC-06 表面消失但须删除+回归才可关闭	UNDECIDED
+F-50	REMOVE	/gallery/、/gallery/[album]/	Gallery/Masonry |	galleryConfig 5 键	sharp（图片仍用于文章）	无	相册灯箱/布局 JS	相册 CSS	public/gallery/*（含 urls.txt/封面）	无	相册数据/相册加密	Fancybox、图片管线（文章仍用）	无	无	gallery.md 迁移	#434/#222/#426	EXCLUSIVE_ROUTE	删除后无相册路由/资产/清单；SEC-13/15 表面消失但须删除+回归才可关闭；文章图片能力保留	UNDECIDED
+F-53	REMOVE	/bilibili/	Bilibili 页面	siteConfig.bilibili	无	无	无	页面 CSS	无	Bilibili API（构建/运行时）	无	页面模板	无	无	bilibili.md 迁移	-	EXCLUSIVE_ROUTE	删除后无路由、无外部请求	UNDECIDED
+F-54	REMOVE	/bangumi/	Bangumi 页面/CSS	siteConfig.bangumi 6 键	无	无	无	Bangumi CSS	无	Bangumi API（.pro/.one）	无	页面模板	无	无	bangumi.md 迁移	#285/#135/#3/#499/#493/#589; PR #542 等	EXCLUSIVE_ROUTE	删除后无路由/API/CSS；共享图片管线不受影响	UNDECIDED
+F-55	REMOVE	/vndb/	VNDB 页面/封面生成	siteConfig.vndb 8 键	无	generate-vndb-covers 构建步骤	无	页面 CSS	public/vndb-covers	VNDB API	无	页面模板	无	无	vndb.md 迁移	#566/#540	EXCLUSIVE_ROUTE_BUILD	删除后无路由/构建步骤/外部请求；SEC-02 路径穿越表面消失但须删除+回归才可关闭	UNDECIDED
+F-56	REMOVE	/myanimelist/	MAL 页面	siteConfig.mal 7 键	无	无	无	页面 CSS	无	MAL API	无	页面模板	无	无	myanimelist.md 迁移	-	EXCLUSIVE_ROUTE	删除后无路由/API；clientId 等字段一并移除	UNDECIDED
+F-57	REMOVE	/guestbook/	Guestbook 页面	无独立配置	无	无	无	页面 CSS	无	评论提供方（若启用）	无	评论组件（F-44 保留）	无	无	新增迁移说明	-	SHARED_COMMENTS	删除后无路由；评论能力仍可挂在文章页	UNDECIDED
+F-70	REMOVE	/api/dynamic.json	API 端点	dynamicConfig	无	无	无	无	无	无	dynamic 集合	与 F-48 共享	无	无	dynamic.md 迁移	-	EXCLUSIVE_ROUTE	随 F-48 删除后无端点、无数据暴露	UNDECIDED
