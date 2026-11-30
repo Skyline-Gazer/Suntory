@@ -1,0 +1,39 @@
+10:42:55 [types] Generated 113ms
+10:42:55 [build] output: "static"
+10:42:55 [build] mode: "static"
+10:42:55 [build] directory: /home/ian/tmp/r02-poc/dist/
+10:42:55 [build] Collecting build info...
+10:42:55 [build] ✓ Completed in 147ms.
+10:42:55 [build] Building static entrypoints...
+10:42:55 [vite] ✓ built in 402ms
+10:42:55 [vite] ✓ built in 32ms
+10:42:55 [build] Rearranging server assets...
+
+ generating static routes 
+10:42:55   ├─ /about/index.html (+27ms) 
+10:42:55   ├─ /en/demo/index.html (+5ms) 
+10:42:55   ├─ /fr/about/index.html (+4ms) 
+10:42:55   ├─ /fr/demo/index.html (+5ms) 
+10:42:55   ├─ /fr/posts/hello/index.html (+6ms) 
+10:42:55   ├─ /en/posts/hello/index.html (+4ms) 
+10:42:55   ├─ /index.html10:42:55 [ERROR] MissingLocale: The locale/path `fr` does not exist in the configured `i18n.locales`.
+    at getLocaleRelativeUrl (file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/entrypoints_fEanPQMc.mjs:3037:24)
+    at getRelativeLocaleUrl (file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/index_B6O8Owut.mjs:82:55)
+    at file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/index_B6O8Owut.mjs:178:341
+    at Array.map (<anonymous>)
+    at file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/index_B6O8Owut.mjs:178:267
+    at index (file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/compiler_CmVotFe2.mjs:26:10)
+    at callComponentAsTemplateResultOrResponse (file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/server_BTTjpuMC.mjs:2562:30)
+    at renderToString (file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/server_BTTjpuMC.mjs:2552:31)
+    at renderPage (file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/server_BTTjpuMC.mjs:3055:16)
+    at handlePages (file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/entrypoints_fEanPQMc.mjs:3286:22)
+10:42:55 [ERROR] [build] Caught error rendering /: MissingLocale: The locale/path `fr` does not exist in the configured `i18n.locales`.
+[MissingLocale] The locale/path `fr` does not exist in the configured `i18n.locales`.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/missing-locale/
+  Stack trace:
+    at getLocaleRelativeUrl (file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/entrypoints_fEanPQMc.mjs:3037:24)
+    at file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/index_B6O8Owut.mjs:178:341
+    at file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/index_B6O8Owut.mjs:178:267
+    at callComponentAsTemplateResultOrResponse (file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/server_BTTjpuMC.mjs:2562:30)
+    at renderPage (file:///home/ian/tmp/r02-poc/dist/.prerender/chunks/server_BTTjpuMC.mjs:3055:16)

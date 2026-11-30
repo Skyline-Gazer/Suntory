@@ -1,0 +1,12 @@
+---
+export function getStaticPaths() {
+  return [
+    { params: { lang: "fr", slug: "hello" }, props: { real: true } },
+    { params: { lang: "en", slug: "hello" }, props: { real: true } },
+  ];
+}
+const { real } = Astro.props;
+---
+<html lang={Astro.currentLocale ?? "und"}><head><title>post</title></head><body>
+<p id="locale">{Astro.currentLocale ?? "NONE"}</p><p id="real">{String(real)}</p>
+</body></html>

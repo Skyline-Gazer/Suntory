@@ -1,0 +1,16 @@
+---
+import { getRelativeLocaleUrl, getAbsoluteLocaleUrl } from "astro:i18n";
+const locales = ["fr", "ja"];
+---
+<html lang={Astro.currentLocale ?? "und"}>
+<head><title>PoC home</title></head>
+<body>
+  <p data-testid="current-locale">{Astro.currentLocale ?? "NONE"}</p>
+  <p data-testid="base">{import.meta.env.BASE_URL}</p>
+  <ul>
+    {locales.map((l) => (
+      <li data-testid={`rel-${l}`}>{getRelativeLocaleUrl(l, "/demo/")}|{getAbsoluteLocaleUrl(l, "/demo/")}</li>
+    ))}
+  </ul>
+</body>
+</html>
