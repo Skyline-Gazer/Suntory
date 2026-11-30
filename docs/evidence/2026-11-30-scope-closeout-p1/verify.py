@@ -160,10 +160,15 @@ d1 = (
     and "零全局脚本" in impact_map["F-44"]["disabled_behavior_required"]
 )
 check("V13", "D1 F-44/F-57 KEEP; comments default none, not OPTIONAL", d1)
+delta_full = {r["feature_id"]: r for r in delta}
+d2_downstream = delta_full["F-55"]["downstream_scope"]
 d2 = (
     "启用/禁用两态" in impact_map["F-55"]["tests"]
     and "SEC-02" in impact_map["F-55"]["tests"]
     and "无 /vndb/ 路由" in impact_map["F-55"]["disabled_behavior_required"]
+    and "启用/禁用两态" in d2_downstream
+    and "SEC-02" in d2_downstream
+    and "仅在启用时验收" not in d2_downstream
 )
 check("V13b", "D2 F-55 two-state acceptance with SEC-02 gate", d2)
 d3 = (

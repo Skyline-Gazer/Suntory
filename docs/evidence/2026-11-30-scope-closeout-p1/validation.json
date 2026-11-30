@@ -131,44 +131,356 @@
     {
       "id": "V1",
       "check": "82/82 Feature IDs",
-      "result": "PASS"
+      "result": "PASS",
+      "detail": "rows=82 unique=82"
     },
     {
       "id": "V2",
       "check": "No duplicate/missing/UNDECIDED",
-      "result": "PASS"
+      "result": "PASS",
+      "detail": "duplicates/missing/UNDECIDED absent"
     },
     {
       "id": "V3",
       "check": "58 KEEP + 15 OPTIONAL + 8 REMOVE + 1 DOC_ONLY",
-      "result": "PASS"
+      "result": "PASS",
+      "detail": "{\"KEEP\": 58, \"OPTIONAL\": 15, \"REMOVE\": 8, \"DOC_ONLY\": 1}"
     },
     {
       "id": "V4",
-      "check": "20 Proposal deltas",
-      "result": "PASS"
+      "check": "20 Proposal deltas with exact directions",
+      "result": "PASS",
+      "detail": "rows=20"
+    },
+    {
+      "id": "V4b",
+      "check": "Original recommendation preserved for delta rows",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V4c",
+      "check": "delta_from_proposal flags match the 20 deltas",
+      "result": "PASS",
+      "detail": "flags=20"
+    },
+    {
+      "id": "V4d",
+      "check": "Original recommendation preserved for all 82 rows",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V4e",
+      "check": "delta flags exhaustive and disjoint",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V4f",
+      "check": "Owner note present for every row",
+      "result": "PASS",
+      "detail": ""
     },
     {
       "id": "V5",
       "check": "7/7 Research TODOs OPEN",
-      "result": "PASS"
+      "result": "PASS",
+      "detail": "rows=7"
     },
     {
       "id": "V6",
       "check": "Impact matrix covers 82 features",
-      "result": "PASS"
+      "result": "PASS",
+      "detail": "rows=82"
+    },
+    {
+      "id": "V6b",
+      "check": "Impact final_decision matches final matrix",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V6c",
+      "check": "OPTIONAL rows have an activation mode",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V6d",
+      "check": "REMOVE rows require absence behavior",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V6e",
+      "check": "KEEP rows do not inherit REMOVE semantics",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V6f",
+      "check": "Owner-specific conditions recorded (F-22/29/34/35/40/47/48/50/53/54/55/56/57/82)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V13",
+      "check": "D1 F-44/F-57 KEEP; comments default none, not OPTIONAL",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V13b",
+      "check": "D2 F-55 two-state acceptance with SEC-02 gate",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V13c",
+      "check": "D3 F-82 capability/docs retained; OD-07 open",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V13d",
+      "check": "D4 F-60 field-level boundary preserves F-25/F-66/reduced-motion",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V6g",
+      "check": "Shared dependency and reverse-consumer feature references valid",
+      "result": "PASS",
+      "detail": "bad=[]"
+    },
+    {
+      "id": "V6h",
+      "check": "Research TODO feature references valid",
+      "result": "PASS",
+      "detail": ""
     },
     {
       "id": "V7",
-      "check": "SHA256SUMS generated",
-      "result": "PASS"
+      "check": "SHA256SUMS matches evidence files",
+      "result": "PASS",
+      "detail": "entries=7"
     },
     {
       "id": "V8",
-      "check": "Git diff limited to exclusive report/evidence paths",
-      "result": "PASS"
+      "check": "Git diff and working tree limited to exclusive paths",
+      "result": "PASS",
+      "detail": "head=f6c010e15919 committed=9 worktree=5"
+    },
+    {
+      "id": "V9",
+      "check": "Frozen input SHAs resolve exactly",
+      "result": "PASS",
+      "detail": "{\"matrix_v2\": true, \"research_brief\": true, \"icr\": true, \"proposal\": true}"
+    },
+    {
+      "id": "V10",
+      "check": "Report declares P1_REVIEW_READY and STOP",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V11",
+      "check": "Remote branch SHA readback matches local HEAD",
+      "result": "PASS",
+      "detail": "remote=f6c010e15919 local=f6c010e15919"
+    },
+    {
+      "id": "V12",
+      "check": "validation.json counts agree with deliverables",
+      "result": "PASS",
+      "detail": ""
     }
   ],
+  "verification": {
+    "status": "PASS",
+    "checks": [
+      {
+        "id": "V1",
+        "check": "82/82 Feature IDs",
+        "result": "PASS",
+        "detail": "rows=82 unique=82"
+      },
+      {
+        "id": "V2",
+        "check": "No duplicate/missing/UNDECIDED",
+        "result": "PASS",
+        "detail": "duplicates/missing/UNDECIDED absent"
+      },
+      {
+        "id": "V3",
+        "check": "58 KEEP + 15 OPTIONAL + 8 REMOVE + 1 DOC_ONLY",
+        "result": "PASS",
+        "detail": "{\"KEEP\": 58, \"OPTIONAL\": 15, \"REMOVE\": 8, \"DOC_ONLY\": 1}"
+      },
+      {
+        "id": "V4",
+        "check": "20 Proposal deltas with exact directions",
+        "result": "PASS",
+        "detail": "rows=20"
+      },
+      {
+        "id": "V4b",
+        "check": "Original recommendation preserved for delta rows",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V4c",
+        "check": "delta_from_proposal flags match the 20 deltas",
+        "result": "PASS",
+        "detail": "flags=20"
+      },
+      {
+        "id": "V4d",
+        "check": "Original recommendation preserved for all 82 rows",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V4e",
+        "check": "delta flags exhaustive and disjoint",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V4f",
+        "check": "Owner note present for every row",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V5",
+        "check": "7/7 Research TODOs OPEN",
+        "result": "PASS",
+        "detail": "rows=7"
+      },
+      {
+        "id": "V6",
+        "check": "Impact matrix covers 82 features",
+        "result": "PASS",
+        "detail": "rows=82"
+      },
+      {
+        "id": "V6b",
+        "check": "Impact final_decision matches final matrix",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V6c",
+        "check": "OPTIONAL rows have an activation mode",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V6d",
+        "check": "REMOVE rows require absence behavior",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V6e",
+        "check": "KEEP rows do not inherit REMOVE semantics",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V6f",
+        "check": "Owner-specific conditions recorded (F-22/29/34/35/40/47/48/50/53/54/55/56/57/82)",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V13",
+        "check": "D1 F-44/F-57 KEEP; comments default none, not OPTIONAL",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V13b",
+        "check": "D2 F-55 two-state acceptance with SEC-02 gate",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V13c",
+        "check": "D3 F-82 capability/docs retained; OD-07 open",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V13d",
+        "check": "D4 F-60 field-level boundary preserves F-25/F-66/reduced-motion",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V6g",
+        "check": "Shared dependency and reverse-consumer feature references valid",
+        "result": "PASS",
+        "detail": "bad=[]"
+      },
+      {
+        "id": "V6h",
+        "check": "Research TODO feature references valid",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V7",
+        "check": "SHA256SUMS matches evidence files",
+        "result": "PASS",
+        "detail": "entries=7"
+      },
+      {
+        "id": "V8",
+        "check": "Git diff and working tree limited to exclusive paths",
+        "result": "PASS",
+        "detail": "head=f6c010e15919 committed=9 worktree=5"
+      },
+      {
+        "id": "V9",
+        "check": "Frozen input SHAs resolve exactly",
+        "result": "PASS",
+        "detail": "{\"matrix_v2\": true, \"research_brief\": true, \"icr\": true, \"proposal\": true}"
+      },
+      {
+        "id": "V10",
+        "check": "Report declares P1_REVIEW_READY and STOP",
+        "result": "PASS",
+        "detail": ""
+      },
+      {
+        "id": "V11",
+        "check": "Remote branch SHA readback matches local HEAD",
+        "result": "PASS",
+        "detail": "remote=f6c010e15919 local=f6c010e15919"
+      },
+      {
+        "id": "V12",
+        "check": "validation.json counts agree with deliverables",
+        "result": "PASS",
+        "detail": ""
+      }
+    ],
+    "failed": [],
+    "local_head_at_run": "f6c010e159190d4f302fe391f1e59a33a4ea8a06",
+    "remote_head_at_run": "f6c010e159190d4f302fe391f1e59a33a4ea8a06",
+    "note": "Actual verify.py output embedded before final SHA256SUMS regeneration; the final checksum run re-verified after embedding."
+  },
+  "checksum_verification": {
+    "status": "PASS",
+    "command": "sha256sum -c SHA256SUMS",
+    "entries": 7,
+    "note": "Run after SHA256SUMS regeneration; validation.json is included and does not self-reference the delivery commit SHA."
+  },
+  "generated_from_head": "f6c010e159190d4f302fe391f1e59a33a4ea8a06",
   "git_diff_scope": {
     "base": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
     "expected_paths": [
@@ -178,11 +490,25 @@
     "verified_by": "verify.py"
   },
   "remote_readback": {
-    "status": "verified",
-    "ref": "refs/heads/research/scope-closeout-p1",
-    "sha": "eb56a2b12a647d260bcd82f5ede553b93dc89da9",
-    "matches_local_head_at_check": true,
-    "note": "Post-push readback recorded in the follow-up commit; final HEAD is reported in the delivery response."
+    "historical": [
+      {
+        "sha": "f50ccc038b61bc9fff75d89996e10b6410c141e2",
+        "note": "initial P1 deliverables commit; readback recorded"
+      },
+      {
+        "sha": "eb56a2b12a647d260bcd82f5ede553b93dc89da9",
+        "note": "post-push readback record; reviewed HEAD before D1-D4"
+      },
+      {
+        "sha": "f6c010e159190d4f302fe391f1e59a33a4ea8a06",
+        "note": "D1-D4 correction commit; reviewed HEAD before final micro-correction"
+      }
+    ],
+    "current_delivery": {
+      "sha": null,
+      "ref": "refs/heads/research/scope-closeout-p1",
+      "note": "Self-reference not required; final SHA is reported in the delivery response and read back after push."
+    }
   },
   "unverified": [
     "实际产品行为验收：本任务为 docs-only 静态影响分析，不是产品行为/运行时验收。",

@@ -181,7 +181,7 @@ F-34 是唯一从 Proposal KEEP 改为 Owner REMOVE 的加密能力。收口约�
 | `proposal-owner-delta.tsv` | 20 行 × 12 列 | 20 项 Proposal→Owner 差异、保留条件、共享风险、下游范围 |
 | `trim-impact-matrix.tsv` | 82 行 × 25 列 | 最终范围影响、OPTIONAL 启用模式、禁用行为、共享依赖/反向消费者 |
 | `research-todo-register.tsv` | 7 行 × 12 列 | 7 项 OPEN TODO 的稳定 ID/范围/证据/依赖/阶段/门槛 |
-| `validation.json` | — | 计数、集合、Delta、TODO、引用完整性、检查项 |
+| `validation.json` | — | 计数、集合、Delta、TODO、引用完整性；内嵌实际 `verify.py` 28 项结果，区分历史远端回读与当前交付 SHA（当前 SHA 不自引用） |
 | `SHA256SUMS` | — | 证据文件校验和 |
 | `build_deliverables.py` / `verify.py` | — | 可复现生成与独立校验脚本 |
 
@@ -199,7 +199,7 @@ F-34 是唯一从 Proposal KEEP 改为 Owner REMOVE 的加密能力。收口约�
 | OPTIONAL 启用模式/REMOVE absence/KEEP 语义 | `verify.py` V6c–V6e | PASS |
 | Owner 特定条件 | `verify.py` V6f | PASS；F-22/29/34/35/40/47/48/50/53/54/55/56/57/82 |
 | 共享依赖/反向消费者引用 | `verify.py` V6g/V6h | PASS |
-| D1–D4 修正语义 | `verify.py` V13/V13b/V13c/V13d | PASS；F-44/F-57 KEEP、F-55 两态、F-82 文档义务、F-60 字段边界 |
+| D1–D4 修正语义 | `verify.py` V13/V13b/V13c/V13d | PASS；F-44/F-57 KEEP、F-55 两态（含 Delta downstream 一致性）、F-82 文档义务、F-60 字段边界 |
 | SHA256SUMS | `sha256sum -c SHA256SUMS` | 见执行输出 |
 | Git diff 范围 | `git diff --name-only 422cf31e..HEAD` | 仅独占报告与证据路径 |
 | 远端 SHA 回读 | `git ls-remote canonical refs/heads/research/scope-closeout-p1` | 见 §11 |
@@ -218,8 +218,9 @@ F-34 是唯一从 Proposal KEEP 改为 Owner REMOVE 的加密能力。收口约�
 - Base：`422cf31e7aa0b4d5dda851062f13c31a34928b59`
 - 初版交付提交：`f50ccc038b61bc9fff75d89996e10b6410c141e2`（docs-only，9 个独占路径）
 - 复审 HEAD：`eb56a2b12a647d260bcd82f5ede553b93dc89da9`（D1–D4 修正前，CONDITIONAL_PASS）
-- D1–D4 修正提交：本次提交（仅独占报告与证据；最终 SHA 见交付回复）
-- 最终远端回读：见交付回复；修正回读记录由后续独占提交保存。
+- D1–D4 修正提交：`f6c010e159190d4f302fe391f1e59a33a4ea8a06`（D1/D3/D4 已通过独立复审）
+- 最终 micro-correction：本次提交（F-55 downstream_scope、V13b Delta 一致性、validation.json 实际验证记录；最终 SHA 见交付回复）
+- 最终远端回读：见交付回复。
 
 ## 12. STOP
 
