@@ -11,12 +11,11 @@ Evidence: `docs/evidence/2026-11-30-scope-closeout-p4-c/` (this report's sibling
 ## 1. P4-E-P3-01 — Reproducibility — CLOSED
 
 Erratum: the frozen `generate-remapping.py` is stale relative to the frozen final TSVs (still contains `EXPECTED_ANCESTOR_VIA_UPSTREAM_BASELINE` line 300, old `security_fields`, `SHARED_FOUNDATION_REVIEW` early returns lines 432/448); its logic diverges from the frozen output.
-
 Closure:
 
 - `generate-p4c-transform.py` is an independent P4-C **transformation pipeline over the frozen TSVs as fixed input** (`frozen-inputs/`, byte-identical to `git show 6185a544...` blobs — verified per run, see `frozen-inputs/SHA256SUMS`).
 - The stale generator is retained as evidence at `frozen-inputs/generate-remapping.py` and is **never executed**; nothing regenerates over frozen P3.
-- `diff-frozen-vs-p4.tsv` records every changed cell between frozen and P4 outputs (346 cells, one row per cell with column, frozen value, P4 value, reason). All other cells are byte-identical (validator V-04/V-05/V-07).
+- `diff-frozen-vs-p4.tsv` records every changed cell between frozen and P4 outputs (398 cells after the C-F1 micro-correction, one row per cell with column, frozen value, P4 value, reason). All other cells are byte-identical (validator V-04/V-05/V-07).
 - Two consecutive generate+validate cycles produce byte-identical `SHA256SUMS` (`verification/commands.log` TV-P4-04).
 - Original data, derived rules and difference evidence are all preserved: frozen originals in `frozen-inputs/`, derived rules embedded and documented in the pipeline, differences in `diff-frozen-vs-p4.tsv`.
 
@@ -38,11 +37,12 @@ Erratum: direct-defect labels overclaimed for some SEC-record edges — PRs #348
 
 Closure (`security-evidence-reconciliation.tsv`, one row per edge with source evidence, verdict and rationale):
 
-- All **107 frozen direct-defect edges over 70 records** were adjudicated against the rule: an edge stays `DIRECT_DEFECT_EVIDENCE` only when the record's frozen source evidence (g3 evidence anchor / note / reason) specifically supports the SEC's defect mechanism; feature intersection or title keywords alone do not.
-- **15 edges over 12 records retained** as direct-defect with specific source evidence: SEC-R11-01 (#606 locked-article description exposure; #623 EncryptedContent anchor), SEC-R11-02 (#540/#542 vndb.astro = PoC-C1 surface origin), SEC-R11-03/14b/14c (#623), SEC-R11-05a (#592 BlogPosting JSON-LD output), SEC-R11-06 (#595/#596 marked-based Memos HTML rendering, #599/#600 Memos fetch/filter defect), SEC-R11-08e (#81/#83/#86 MeiliSearch master-key removal).
-- **92 edges downgraded**: 84 to `DIRECT_FEATURE_SECURITY_EXPOSURE` (incl. all #345–#348 and #715 edges on SEC-R11-11/11b/11c — SEC-R11-11 is GOOD_PRACTICE_RETAIN, not a confirmed defect), 3 to `SHARED_DEPENDENCY_EXPOSURE` (#178, #2, #55 — record relation is SHARED_DEPENDENCY), 5 to `FEATURE_ASSOCIATED_RISK` (R11-10b records whose frozen relation is only SECONDARY — the frozen direct list itself overclaimed beyond relation). Downgrade class derives from the record's frozen relation to the SEC feature (validator V-24 verifies verdict↔relation consistency).
-- **Recomputed statistics**: unique direct-defect records 70 → 12; per-SEC classes recomputed in `security-traceability-p4.tsv` (SEC-R11-11/11b/11c now zero direct-defect, V-25; SEC-R11-06 4 defect + 9 direct-feature + 3 associated + 1 shared; SEC-R11-07 0 defect + 28 direct-feature).
-- **All 35 SEC rows keep their original P2/P3 columns** — states, severities (`severity_note`), `p2_disposition`, obligations, acceptance phases — byte-identical (V-26). No re-adjudication, no closure, no priority overwrite; multiple obligations per record retained.
+- C-F1 micro-correction re-adjudicated the previously retained edges under the strict rule: **the same component, feature surface, or file path is not the same defect mechanism**, and no minimum retention is required. The 92 already-downgraded edges were not re-examined.
+- All **107 frozen direct-defect edges over 70 records** (identified by the `(record_type, upstream_number, sec_id)` composite key — generator and validator both assert the full unique triple set; the deleted `or True` pseudo-assertion is replaced by a hard uniqueness check) were adjudicated: an edge stays `DIRECT_DEFECT_EVIDENCE` only when the record's frozen source evidence names the exact defect mechanism; feature intersection, title keywords, shared component or shared file path alone do not.
+- **1 edge over 1 record retained**: PR #86 → SEC-R11-08e — the PR title/note name the exact mechanism (removal of the client-side MeiliSearch master key configuration).
+- **106 edges downgraded**: 98 to `DIRECT_FEATURE_SECURITY_EXPOSURE` (incl. all #345–#348 and #715 edges on SEC-R11-11/11b/11c — SEC-R11-11 is GOOD_PRACTICE_RETAIN, not a confirmed defect; and every C-F1 focus edge: #623 on SEC-R11-01/03/14b/14c (paragraph-level feature gap, same EncryptedContent component, no body-fallback/decrypt/sessionStorage mechanism evidence), #540/#542 on SEC-R11-02 (VNDB page implementation, no path-traversal mechanism evidence), #592 on SEC-R11-05a (JSON-LD output existence, no unsafe-serialization evidence), #595/#596 on SEC-R11-06 (marked rendering adoption, no injection-defect evidence), #599/#600 on SEC-R11-06 (parent-filter functional bug/fix, not the injection mechanism), #606 on SEC-R11-01 (wiki-link description output, not the body-fallback mechanism), #81/#83 on SEC-R11-08e (generic index-script hardening, master-key mechanism not specifically evidenced)), 3 to `SHARED_DEPENDENCY_EXPOSURE` (#178, #2, #55 — record relation is SHARED_DEPENDENCY), 5 to `FEATURE_ASSOCIATED_RISK` (R11-10b records whose frozen relation is only SECONDARY). Downgrade class derives from the record's frozen relation to the SEC feature (validator V-24 verifies verdict↔relation consistency).
+- **Recomputed statistics**: unique direct-defect records 70 → 1; per-SEC classes recomputed in `security-traceability-p4.tsv` (only SEC-R11-08e retains the `DIRECT_DEFECT_EVIDENCE` class; SEC-R11-11/11b/11c and SEC-R11-06 zero direct-defect — R11-06 now 0 defect + 13 direct-feature + 3 associated + 1 shared; SEC-R11-07 0 defect + 28 direct-feature; V-25).
+- **All 35 SEC rows keep their original P2/P3 columns** — states, severities (`severity_note`), `p2_disposition`, obligations, acceptance phases — byte-identical (V-26). No re-adjudication of P2 states, no closure, no priority overwrite; multiple obligations per record retained; the 106 downgraded edges lose only the direct-defect *labeling*, not any obligation.
 - Record-level security columns recomputed only where edges changed (V-04/V-05); `security_relevant`, surface/open/confirmed/tool refs, obligations, dispositions untouched (V-07). FEATURE_SEC_EXPOSURE/SHARED_SECURITY_EXPOSURE flags added where a downgrade changed the exposure class.
 
 ## 4. Provenance
@@ -59,7 +59,7 @@ Closure (`security-evidence-reconciliation.tsv`, one row per edge with source ev
 ## 5. Validation
 
 - `validate-p4c.py` (independent logic): **37/37 checks PASS**, status `P4_C_REVIEW_READY`, written to `validation.json`. Covers frozen-input byte identity vs git blobs, row/key preservation, changed-cell accounting, candidate recomputation, filter recomputation, cross-tab reproduction, per-edge security verdict/relation consistency, SEC row preservation, ancestry/runtime/NEEDS_VERIFICATION invariants, SHA256SUMS, and scope isolation.
-- `verification/commands.log`: TV-P4-01..06 run log including frozen-input checksum verification, pipeline run, validator run, double-run reproducibility, `sha256sum -c SHA256SUMS` (14 files OK), and scope-isolation diff.
+- `verification/commands.log`: TV-P4-01..07 run log including frozen-input checksum verification, pipeline run, validator run, double-run reproducibility, `sha256sum -c SHA256SUMS` (all listed files OK), and scope-isolation diff.
 - Final commit/readback SHAs recorded in `verification/remote-readback.txt` and `validation.json` after push.
 
 ## 6. Remaining risks and residuals (all OPEN, unchanged by P4-C)
@@ -69,7 +69,7 @@ Closure (`security-evidence-reconciliation.tsv`, one row per edge with source ev
 - Runtime equivalence `NOT_VERIFIED` for all 557 PRs and 184 issues; reference/successor screening is not closure.
 - 38 review candidates are provisional pending subsequent targeted verification; no adoption approved.
 - 35 SEC remain open/not passed: SEC-R11-06 conditional medium (Memos removal + negative regression), SEC-R11-07 retained analytics CDN SRI/pin, F-55 SEC-R11-02 before enablement, legacy F-34/F-50 fail-closed migration; security obligations unchanged even where the upstream records were downgraded.
-- Downgraded edges lose direct-defect *evidence labeling* only; the underlying P2 obligations and the 12 retained direct-defect records remain the security authority.
+- Downgraded edges lose direct-defect *evidence labeling* only; the underlying P2 obligations and the retained direct-defect record (#86 → SEC-R11-08e) remain the security authority.
 - Stale-generator divergence is documented, not repaired in place; P3 frozen files stay untouched.
 
 ## 7. Errata disposition summary

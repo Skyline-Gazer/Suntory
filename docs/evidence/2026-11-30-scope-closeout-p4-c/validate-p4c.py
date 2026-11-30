@@ -181,27 +181,29 @@ ck('V-19', 'PR cross-tab reproduces frozen cross-tab exactly', not ctp_bad and s
 ck('V-20', 'issue cross-tab sums to 184', sum(int(r['count']) for r in CTI) == 184, sum(int(r['count']) for r in CTI))
 
 # ---- V-21..24 security reconciliation semantics
-frozen_dd_edges = set()
+frozen_dd_edges = set()   # (record_type, upstream_number, sec_id)
 for fr, typ in list(zip(I0, ['ISS'] * len(I0))) + list(zip(P0, ['PR'] * len(P0))):
     for part in (fr['security_relations'] or '').split(';'):
         part = part.strip()
         if part.endswith(':DIRECT_DEFECT_EVIDENCE'):
-            frozen_dd_edges.add((part.rsplit(':', 1)[0], fr['upstream_number']))
-rec_kept = {(r['sec_id'], r['record']) for r in REC if r['p4_verdict'] == 'RETAIN_DIRECT_DEFECT'}
-rec_all = {(r['sec_id'], r['record']) for r in REC}
+            frozen_dd_edges.add((typ, fr['upstream_number'], part.rsplit(':', 1)[0]))
+# full triple set must be unique
+assert len(frozen_dd_edges) == len(set(frozen_dd_edges))
+rec_kept = {(r['record_type'], r['record'], r['sec_id']) for r in REC if r['p4_verdict'] == 'RETAIN_DIRECT_DEFECT'}
+rec_all = {(r['record_type'], r['record'], r['sec_id']) for r in REC}
 ck('V-21', 'reconciliation table covers every frozen direct-defect edge', frozen_dd_edges <= rec_all, len(frozen_dd_edges - rec_all))
 p4_dd_edges = set()
 for r, typ in list(zip(I, ['ISS'] * len(I))) + list(zip(P, ['PR'] * len(P))):
     for part in (r['security_relations'] or '').split(';'):
         part = part.strip()
         if part.endswith(':DIRECT_DEFECT_EVIDENCE'):
-            p4_dd_edges.add((part.rsplit(':', 1)[0], r['upstream_number']))
+            p4_dd_edges.add((typ, r['upstream_number'], part.rsplit(':', 1)[0]))
 ck('V-22', 'retained direct-defect edges == reconciliation RETAIN verdicts and all carry rationale',
    p4_dd_edges == rec_kept and all(r['rationale'] for r in REC if r['p4_verdict'] == 'RETAIN_DIRECT_DEFECT'),
    {'p4': len(p4_dd_edges), 'rec': len(rec_kept)})
 named = {'345', '346', '347', '348', '715'}
 ck('V-23', 'errata-named records (#345-348, issue #715) carry no direct-defect label',
-   all(n not in {num for _s, num in p4_dd_edges} for n in named) and
+   all(n not in {num for _t, num, _s in p4_dd_edges} for n in named) and
    {r['record'] for r in REC if r['record'] in named} == named, sorted(named))
 # verdict vs record relation consistency
 rel_bad = []
@@ -312,9 +314,9 @@ ck('V-38', 'diff touches only P4-C exclusive paths', not outside, outside[:5])
 # ---- write validation.json
 stats_summary = {
     'frozen_direct_defect_edges': len(frozen_dd_edges),
-    'frozen_direct_defect_records': len({n for _s, n in frozen_dd_edges}),
+    'frozen_direct_defect_records': len({n for _t, n, _s in frozen_dd_edges}),
     'retained_direct_defect_edges': len(rec_kept),
-    'retained_direct_defect_records': len({n for _s, n in rec_kept}),
+    'retained_direct_defect_records': len({n for _t, n, _s in rec_kept}),
     'downgraded_edges': len(frozen_dd_edges) - len(rec_kept),
     'ordinary_candidates': len(ord_c), 'retained_subset_candidates': split_c,
     'candidate_gap': 34, 'candidate_partial': 4,

@@ -109,26 +109,30 @@ SEC_SURFACE = {
     'SEC-R11-14c': 'ciphertext length / sessionStorage password (P2 VERIFIED_STATIC)',
     'SEC-R11-15': 'album urls.txt/cover/_astro resource leak, surface removed with F-50 (P2 PoC-D4)',
 }
-# Edges RETAINED as direct-defect with the specific source evidence justifying them.
+# Edges RETAINED as direct-defect under the C-F1 strict rule: same component/feature
+# surface or file path is NOT the same defect mechanism; only records whose frozen
+# evidence names the exact defect mechanism stay. No minimum retention.
 RETAIN_DIRECT_DEFECT = {
-    ('SEC-R11-01', '623'): 'g3 evidence anchors src/components/features/EncryptedContent.astro - the protected-content mechanism named by P2 PoC-A; record defines the affected protected-card surface.',
-    ('SEC-R11-01', '606'): 'issue reports locked-article description exposed in wiki-link mode - direct evidence of the protected-content exposure defect.',
-    ('SEC-R11-02', '540'): 'g3 evidence anchors src/pages/vndb.astro - the VNDB build-time fetch/write surface named by P2 PoC-C1; record is the origin of the vulnerable surface.',
-    ('SEC-R11-02', '542'): 'g3 evidence anchors src/pages/vndb.astro - same VNDB fetch/write surface as P2 PoC-C1; record implements it.',
-    ('SEC-R11-03', '623'): 'g3 evidence anchors EncryptedContent.astro - the legacy protected-content mechanism in P2 PoC-B scope.',
-    ('SEC-R11-05a', '592'): 'g3 evidence anchors src/pages/posts/[...slug].astro:165 BlogPosting JSON-LD output - the exact serialization surface of SEC-R11-05a.',
-    ('SEC-R11-06', '595'): 'record concerns marked-based HTML rendering of Memos content - the origin of the Memos HTML injection mechanism.',
-    ('SEC-R11-06', '596'): 'record introduces marked-based Memos HTML rendering - injection mechanism origin (F-48 DIRECT).',
-    ('SEC-R11-06', '599'): 'issue reports Memos API parent-filter fetch defect - direct evidence on the Memos fetch surface.',
-    ('SEC-R11-06', '600'): 'fix PR for #599 Memos user filtering - direct Memos fetch-path defect fix.',
-    ('SEC-R11-08e', '81'): 'MeiliSearch index-script configuration/security hardening PR - direct evidence on the key-exposure mechanism.',
-    ('SEC-R11-08e', '83'): 'MeiliSearch index-script configuration/security hardening PR - direct evidence on the key-exposure mechanism.',
-    ('SEC-R11-08e', '86'): 'PR removes client-side MeiliSearch master key configuration - direct evidence of the key-exposure mechanism.',
-    ('SEC-R11-14b', '623'): 'same EncryptedContent.astro anchor as SEC-R11-01/03; record defines the legacy protected-content docs/migration scope.',
-    ('SEC-R11-14c', '623'): 'same EncryptedContent.astro anchor; record defines the ciphertext/sessionStorage boundary scope.',
+    ('PR', '86', 'SEC-R11-08e'): 'PR title/note name the exact defect mechanism: removal of the client-side MeiliSearch master key configuration; direct evidence of the key-exposure mechanism and its remediation.',
 }
 # Record-specific downgrade rationales (all other downgrades use the generic rationale).
 SPECIFIC_DOWNGRADE = {
+    # C-F1 re-adjudication of the former retained edges: same component/feature surface
+    # or file path is not the same defect mechanism.
+    ('SEC-R11-01', '606'): 'record evidences wiki-link description output behavior for locked articles, not the protected-card renderer body-fallback mechanism; same F-34 component family, different defect mechanism.',
+    ('SEC-R11-01', '623'): 'record is a paragraph-level protected-content feature gap (g3 GAP, feature not implemented); EncryptedContent.astro is the same component but the record does not evidence the protected-card body-fallback mechanism.',
+    ('SEC-R11-02', '540'): 'record evidences VNDB page implementation; src/pages/vndb.astro is the same component as the PoC-C1 traversal surface but the record does not evidence the path-traversal mechanism itself.',
+    ('SEC-R11-02', '542'): 'record evidences VNDB page implementation (g3 evidence anchor is .gitignore); same component as the PoC-C1 traversal surface but no path-traversal mechanism evidence.',
+    ('SEC-R11-03', '623'): 'record evidences a paragraph-level protected-content feature gap, not the legacy read-only decrypt / new-crypto-absence mechanism of PoC-B.',
+    ('SEC-R11-05a', '592'): 'record evidences that BlogPosting JSON-LD output exists, not unsafe serialization or </script> injection; same serialization surface, no defect mechanism evidence.',
+    ('SEC-R11-06', '595'): 'record evidences adoption of marked-based rendering for Memos content, not an HTML injection defect; same rendering surface, no injection mechanism evidence.',
+    ('SEC-R11-06', '596'): 'record evidences adding the marked library, not an HTML injection defect; same rendering surface, no injection mechanism evidence.',
+    ('SEC-R11-06', '599'): 'record evidences a Memos parent-filter functional bug, not the route/fetch/innerHTML injection mechanism.',
+    ('SEC-R11-06', '600'): 'record is the fix for the #599 Memos parent-filter functional bug, not the route/fetch/innerHTML injection mechanism.',
+    ('SEC-R11-08e', '81'): 'record evidences generic index-script configuration/security hardening; the dead master-key exposure mechanism is not specifically evidenced.',
+    ('SEC-R11-08e', '83'): 'record evidences generic index-script configuration/security hardening; the dead master-key exposure mechanism is not specifically evidenced.',
+    ('SEC-R11-14b', '623'): 'record evidences a paragraph-level protected-content feature gap, not the encryption metadata boundary documentation mechanism.',
+    ('SEC-R11-14c', '623'): 'record evidences a paragraph-level protected-content feature gap, not the ciphertext length / sessionStorage password mechanism.',
     ('SEC-R11-05a', '738'): 'record evidences protected-post metadata (sitemap/OG) exposure, not the JSON-LD </script> serialization mechanism.',
     ('SEC-R11-05c', '32'): 'record evidences mobile TOC layout/pio message box, not TOC innerHTML injection.',
     ('SEC-R11-05c', '639'): 'record evidences FloatingTOC max-height clipping, not innerHTML injection.',
@@ -162,7 +166,7 @@ CLASS_RANK = {'DIRECT_DEFECT_EVIDENCE': 4, 'DIRECT_FEATURE_SECURITY_EXPOSURE': 3
               'SHARED_DEPENDENCY_EXPOSURE': 2, 'FEATURE_ASSOCIATED_RISK': 1}
 
 # Parse every frozen per-record edge and apply verdicts.
-frozen_direct_defect_edges = []   # (sec, record, type) from frozen data
+frozen_direct_defect_edges = []   # (record_type, upstream_number, sec_id) from frozen data
 for rows, typ in ((prs, 'PR'), (issues, 'ISS')):
     for r in rows:
         for part in (r.get('security_relations') or '').split(';'):
@@ -170,15 +174,15 @@ for rows, typ in ((prs, 'PR'), (issues, 'ISS')):
             if part:
                 sec, cls = part.rsplit(':', 1)
                 if cls == 'DIRECT_DEFECT_EVIDENCE':
-                    frozen_direct_defect_edges.append((sec, r['upstream_number'], typ))
+                    frozen_direct_defect_edges.append((typ, r['upstream_number'], sec))
 
 rec_index = {r['upstream_number']: r for r in prs}
 rec_index.update({r['upstream_number']: r for r in issues})
 
 
-verdict = {}   # (sec, record) -> (verdict, class_after, rationale)
-for sec, num, typ in frozen_direct_defect_edges:
-    key = (sec, num)
+verdict = {}   # (record_type, upstream_number, sec_id) -> (verdict, class_after, rationale)
+for typ, num, sec in frozen_direct_defect_edges:
+    key = (typ, num, sec)
     if key in RETAIN_DIRECT_DEFECT:
         verdict[key] = ('RETAIN_DIRECT_DEFECT', 'DIRECT_DEFECT_EVIDENCE', RETAIN_DIRECT_DEFECT[key])
         continue
@@ -193,15 +197,16 @@ for sec, num, typ in frozen_direct_defect_edges:
         dverdict, dclass = 'DOWNGRADE_SHARED_EXPOSURE', 'SHARED_DEPENDENCY_EXPOSURE'
     else:
         dverdict, dclass = 'DOWNGRADE_FEATURE_ASSOCIATED', 'FEATURE_ASSOCIATED_RISK'
-    why = SPECIFIC_DOWNGRADE.get(key)
+    why = SPECIFIC_DOWNGRADE.get((sec, num))
     if not why:
         why = ('record relation to the SEC feature is %s; frozen evidence does not name the defect mechanism (%s); feature intersection only.'
                % ('/'.join(rel) or 'none', SEC_SURFACE[sec]))
     verdict[key] = (dverdict, dclass, why)
-assert len(frozen_direct_defect_edges) == len(set((s, n) for s, n, _ in frozen_direct_defect_edges)) or True
-# sanity: verdict covers every frozen direct-defect edge
+assert len(frozen_direct_defect_edges) == len(set(frozen_direct_defect_edges)), \
+    'duplicate (record_type, upstream_number, sec_id) triples in frozen direct-defect edges'
+# sanity: verdict covers every frozen direct-defect edge (full triple set)
 for edge in frozen_direct_defect_edges:
-    assert (edge[0], edge[1]) in verdict, edge
+    assert edge in verdict, edge
 
 SECURITY_COLS = ['security_relevant', 'security_direct_defect', 'security_feature_exposure',
                  'security_shared_exposure', 'security_evidence_class', 'security_relations',
@@ -220,7 +225,7 @@ def recompute_record(r, is_pr):
     new_rel = []
     for part in rel_parts:
         sec, cls = part.rsplit(':', 1)
-        key = (sec, r['upstream_number'])
+        key = (('PR' if is_pr else 'ISS'), r['upstream_number'], sec)
         if key in verdict and cls == 'DIRECT_DEFECT_EVIDENCE':
             new_rel.append(f'{sec}:{verdict[key][1]}')
         else:
@@ -300,7 +305,7 @@ for row in sec_trace:
     row['p4_relation_summary'] = ('DIRECT_DEFECT=%d;DIRECT_FEATURE=%d;FEATURE_ASSOCIATED=%d;SHARED_DEPENDENCY=%d'
                                   % (len(st['DIRECT_DEFECT_EVIDENCE']), len(st['DIRECT_FEATURE_SECURITY_EXPOSURE']),
                                      len(st['FEATURE_ASSOCIATED_RISK']), len(st['SHARED_DEPENDENCY_EXPOSURE'])))
-    downgrades = len([1 for (s, n) in verdict if s == sid and verdict[(s, n)][0].startswith('DOWNGRADE')])
+    downgrades = len([1 for (_t, _n, s) in verdict if s == sid and verdict[(_t, _n, s)][0].startswith('DOWNGRADE')])
     if downgrades:
         row['p4_reconciliation_note'] = (f'{downgrades} frozen direct-defect edges downgraded per P4-E-P3-03 '
                                          f'(original frozen class {row["p3_evidence_class"]}); P2 status, severity, obligations '
@@ -333,16 +338,16 @@ for rows, typ in ((prs, 'PR'), (issues, 'ISS')):
         for part in (r['security_relations'] or '').split(';'):
             part = part.strip()
             if part:
-                edge_index[(part.rsplit(':', 1)[0], r['upstream_number'])] = (typ, r)
+                edge_index[(typ, r['upstream_number'], part.rsplit(':', 1)[0])] = r
 seen = set()
-for sec, num, typ in frozen_direct_defect_edges:
-    if (sec, num) in seen:
+for typ, num, sec in frozen_direct_defect_edges:
+    if (typ, num, sec) in seen:
         continue
-    seen.add((sec, num))
-    t, r = edge_index[(sec, num)]
-    v, cls_after, why = verdict[(sec, num)]
+    seen.add((typ, num, sec))
+    r = edge_index[(typ, num, sec)]
+    v, cls_after, why = verdict[(typ, num, sec)]
     rec_rows.append({
-        'sec_id': sec, 'record': num, 'record_type': t, 'record_title': r['title'],
+        'sec_id': sec, 'record': num, 'record_type': typ, 'record_title': r['title'],
         'record_g3_status': r['g3_status'], 'record_evidence_anchor': r['g3_evidence'],
         'record_note': r['g3_note'],
         'record_scope_relations': r['scope_relations'],
@@ -493,12 +498,12 @@ write_tsv(os.path.join(OUT, 'provenance.tsv'), prov, ['provenance_id', 'item', '
 
 stats = {
     'frozen_direct_defect_edges': len(frozen_direct_defect_edges),
-    'frozen_direct_defect_records': len({n for _s, n, _t in frozen_direct_defect_edges}),
+    'frozen_direct_defect_records': len({n for _t, n, _s in frozen_direct_defect_edges}),
     'retained_direct_defect_edges': sum(1 for v in verdict.values() if v[0] == 'RETAIN_DIRECT_DEFECT'),
     'downgraded_to_direct_feature': sum(1 for v in verdict.values() if v[0] == 'DOWNGRADE_DIRECT_FEATURE'),
     'downgraded_to_shared': sum(1 for v in verdict.values() if v[0] == 'DOWNGRADE_SHARED_EXPOSURE'),
     'downgraded_to_feature_associated': sum(1 for v in verdict.values() if v[0] == 'DOWNGRADE_FEATURE_ASSOCIATED'),
-    'retained_direct_defect_records': len({n for (s, n), v in verdict.items() if v[0] == 'RETAIN_DIRECT_DEFECT'}),
+    'retained_direct_defect_records': len({n for (_t, n, _s), v in verdict.items() if v[0] == 'RETAIN_DIRECT_DEFECT'}),
     'ordinary_candidates': sum(1 for r in prs if adoption_expr(r)[0]),
     'retained_subset_candidates': sum(1 for r in prs if adoption_expr(r)[1]),
     'candidate_gap': sum(1 for r in prs if (adoption_expr(r)[0] or adoption_expr(r)[1]) and r['technical_disposition'] == 'GAP_FIX_CANDIDATE'),
