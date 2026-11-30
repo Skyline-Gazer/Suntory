@@ -1,0 +1,37 @@
+---
+import { LOCALES, localPath, absUrl, entriesForLocale } from "../data/posts.js";
+const BASE = import.meta.env.BASE_URL || "/";
+const abs = (p) => absUrl(p, BASE);
+const { locale } = Astro.props;
+const meta = LOCALES[locale];
+const homeAlternates = [
+	...Object.entries(LOCALES).map(([l, m]) => ({ hreflang: m.hreflang, href: abs(localPath(l, "")) })),
+	{ hreflang: "x-default", href: abs(localPath("en", "")) },
+];
+const canonical = abs(localPath(locale, ""));
+const title = `R8 PoC Home — ${locale}`;
+---
+
+<!doctype html>
+<html lang={meta.htmlLang}>
+	<head>
+		<meta charset="utf-8" />
+		<title>{title}</title>
+		<meta name="description" content={`Home for locale ${locale}`} />
+		<link rel="canonical" href={canonical} />
+		{homeAlternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+		<link rel="alternate" type="application/rss+xml" title={`RSS ${locale}`} href={abs(`${meta.prefix ? meta.prefix + "/" : ""}rss.xml`)} />
+		<link rel="alternate" type="application/atom+xml" title={`Atom ${locale}`} href={abs(`${meta.prefix ? meta.prefix + "/" : ""}atom.xml`)} />
+		<meta property="og:title" content={title} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content={meta.hreflang} />
+	</head>
+	<body>
+		<main><h1>Home {locale}</h1>
+		<ul>
+			{entriesForLocale(locale).map((e) => (
+				<li><a href={abs(localPath(e.locale, e.slug))}>{e.title}</a></li>
+			))}
+		</ul></main>
+	</body>
+</html>

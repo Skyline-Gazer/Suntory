@@ -1,0 +1,26 @@
+---
+import HomePage from "../components/HomePage.astro";
+import PostPage from "../components/PostPage.astro";
+import { LOCALES, publishedEntries } from "../data/posts.js";
+
+// Posts (all locales) + localized homes. draft/noindex entries build no page —
+// they are ineligible for every public surface (the PoC's eligibility model).
+export function getStaticPaths() {
+	const paths = [];
+	for (const [locale, m] of Object.entries(LOCALES)) {
+		if (!m.prefix) continue;
+		paths.push({ params: { slug: m.prefix }, props: { kind: "home", locale } });
+	}
+	for (const entry of publishedEntries()) {
+		const slugPath = LOCALES[entry.locale].prefix
+			? `${LOCALES[entry.locale].prefix}/${entry.slug}`
+			: entry.slug;
+		paths.push({ params: { slug: slugPath }, props: { kind: "post", entry } });
+	}
+	return paths;
+}
+
+const { kind, entry, locale } = Astro.props;
+---
+
+{kind === "home" ? <HomePage locale={locale} /> : <PostPage entry={entry} />}

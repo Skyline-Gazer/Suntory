@@ -1,0 +1,607 @@
+[
+ {
+  "check": "A_native_i18n: all XML well-formed",
+  "ok": true,
+  "detail": "10 files parsed"
+ },
+ {
+  "check": "A_native_i18n: every sitemap URL exists as built HTML",
+  "ok": true,
+  "detail": "11 URLs verified"
+ },
+ {
+  "check": "A_native_i18n: sitemap contains no endpoints (rss/atom/robots/sitemap)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "A_native_i18n: draft + noindex excluded from sitemap",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "A_native_i18n: hreflang values legal (ISO 639-1 [+15924/3166] or x-default)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "A_native_i18n: no dangling alternate hrefs (closure over sitemap URL set)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "A_native_i18n: reciprocal hreflang (each alternate links back)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "A_native_i18n: lastmod is valid W3C datetime",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "A_native_i18n: no priority/changefreq emitted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "B_serialize_links: all XML well-formed",
+  "ok": true,
+  "detail": "10 files parsed"
+ },
+ {
+  "check": "B_serialize_links: every sitemap URL exists as built HTML",
+  "ok": true,
+  "detail": "11 URLs verified"
+ },
+ {
+  "check": "B_serialize_links: sitemap contains no endpoints (rss/atom/robots/sitemap)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "B_serialize_links: draft + noindex excluded from sitemap",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "B_serialize_links: hreflang values legal (ISO 639-1 [+15924/3166] or x-default)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "B_serialize_links: no dangling alternate hrefs (closure over sitemap URL set)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "B_serialize_links: reciprocal hreflang (each alternate links back)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "B_serialize_links: lastmod is valid W3C datetime",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "B_serialize_links: no priority/changefreq emitted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "C_base_blog: all XML well-formed",
+  "ok": true,
+  "detail": "10 files parsed"
+ },
+ {
+  "check": "C_base_blog: every sitemap URL exists as built HTML",
+  "ok": true,
+  "detail": "11 URLs verified"
+ },
+ {
+  "check": "C_base_blog: sitemap contains no endpoints (rss/atom/robots/sitemap)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "C_base_blog: draft + noindex excluded from sitemap",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "C_base_blog: hreflang values legal (ISO 639-1 [+15924/3166] or x-default)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "C_base_blog: no dangling alternate hrefs (closure over sitemap URL set)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "C_base_blog: reciprocal hreflang (each alternate links back)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "C_base_blog: lastmod is valid W3C datetime",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "C_base_blog: no priority/changefreq emitted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "D_per_locale: all XML well-formed",
+  "ok": true,
+  "detail": "16 files parsed"
+ },
+ {
+  "check": "D_per_locale: every sitemap URL exists as built HTML",
+  "ok": true,
+  "detail": "11 URLs verified"
+ },
+ {
+  "check": "D_per_locale: sitemap contains no endpoints (rss/atom/robots/sitemap)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "D_per_locale: draft + noindex excluded from sitemap",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "D_per_locale: hreflang values legal (ISO 639-1 [+15924/3166] or x-default)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "D_per_locale: no dangling alternate hrefs (closure over sitemap URL set)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "D_per_locale: reciprocal hreflang (each alternate links back)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "D_per_locale: lastmod is valid W3C datetime",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "D_per_locale: no priority/changefreq emitted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A: hello-world cluster alternates exactly en+ja+zh-Hans",
+  "ok": true,
+  "detail": "[('en', 'https://poc.example.com/hello-world/'), ('ja', 'https://poc.example.com/ja/hello-world/'), ('zh-Hans', 'https://poc.example.com/zh-cn/hello-world/')]"
+ },
+ {
+  "check": "A: native mode emits no x-default",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A: en-only-post has NO alternates (no phantom)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A: ja-solo-post has NO alternates (no phantom)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A: no lastmod in native mode (site-wide only option unused)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "B: hello-world lastmod = 2026-06-15T01:30:00.000Z (frontmatter updated)",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z"
+ },
+ {
+  "check": "B: en-only-post lastmod = published",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "B: serialize links exact cluster + x-default->en",
+  "ok": true,
+  "detail": "[('en', 'https://poc.example.com/hello-world/'), ('ja', 'https://poc.example.com/ja/hello-world/'), ('x-default', 'https://poc.example.com/hello-world/'), ('zh-Hans', 'https://poc.example.com/zh-cn/hello-world/')]"
+ },
+ {
+  "check": "B: ja-solo-post self-link only",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "C: all sitemap URLs under /blog/",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "C: robots Sitemap line includes base path",
+  "ok": true,
+  "detail": "User-agent: *\nDisallow: /_astro/\n\nSitemap: https://poc.example.com/blog/sitemap-index.xml\n"
+ },
+ {
+  "check": "C: RSS item links carry base path",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "C: HTML canonical carries base path",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "C: HTML feed discovery carries base path",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "D: en sitemap isolated (no prefixed URLs)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "D: ja sitemap isolated",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "D: per-locale index lists its own child sitemap",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "D: robots lists all four per-locale indexes",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[en]: root is rss 2.0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[en]: <language> = en",
+  "ok": true,
+  "detail": "en"
+ },
+ {
+  "check": "A/rss[en]: item count = 4",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "check": "A/rss[en]: guid isPermaLink=true and equals link",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[en]: guid isPermaLink=true and equals link",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[en]: guid isPermaLink=true and equals link",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[en]: guid isPermaLink=true and equals link",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[en]: no lastBuildDate emitted (absence documented)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[en]: no CDATA in content:encoded (entity-escaped text)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[ja]: root is rss 2.0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[ja]: <language> = ja",
+  "ok": true,
+  "detail": "ja"
+ },
+ {
+  "check": "A/rss[ja]: item count = 2",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "check": "A/rss[ja]: guid isPermaLink=true and equals link",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[ja]: guid isPermaLink=true and equals link",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[ja]: no lastBuildDate emitted (absence documented)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[ja]: no CDATA in content:encoded (entity-escaped text)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[zh-cn]: root is rss 2.0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[zh-cn]: <language> = zh-Hans",
+  "ok": true,
+  "detail": "zh-Hans"
+ },
+ {
+  "check": "A/rss[zh-cn]: item count = 1",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "A/rss[zh-cn]: guid isPermaLink=true and equals link",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[zh-cn]: no lastBuildDate emitted (absence documented)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[zh-cn]: no CDATA in content:encoded (entity-escaped text)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[fr]: root is rss 2.0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[fr]: <language> = fr",
+  "ok": true,
+  "detail": "fr"
+ },
+ {
+  "check": "A/rss[fr]: empty feed has zero items",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[fr]: empty feed well-formed with channel metadata",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[fr]: no lastBuildDate emitted (absence documented)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss[fr]: no CDATA in content:encoded (entity-escaped text)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss: XML special chars escaped in title/description/content",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss: CJK + emoji survive as UTF-8",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss: encrypted masked, plaintext body absent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/rss: draft + noindex absent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[en]: xml:lang=en",
+  "ok": true,
+  "detail": "en"
+ },
+ {
+  "check": "A/atom[en]: feed id = self = https://poc.example.com/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/atom.xml self=https://poc.example.com/atom.xml"
+ },
+ {
+  "check": "A/atom[en]: RFC3339 updated (2026-06-15T01:30:00.000Z)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[en]: entry id == alternate link (stable GUID)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[en]: entry id == alternate link (stable GUID)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[en]: entry id == alternate link (stable GUID)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[en]: entry id == alternate link (stable GUID)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[ja]: xml:lang=ja",
+  "ok": true,
+  "detail": "ja"
+ },
+ {
+  "check": "A/atom[ja]: feed id = self = https://poc.example.com/ja/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/ja/atom.xml self=https://poc.example.com/ja/atom.xml"
+ },
+ {
+  "check": "A/atom[ja]: RFC3339 updated (2026-06-15T01:30:00.000Z)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[ja]: entry id == alternate link (stable GUID)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[ja]: entry id == alternate link (stable GUID)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[zh-cn]: xml:lang=zh-Hans",
+  "ok": true,
+  "detail": "zh-Hans"
+ },
+ {
+  "check": "A/atom[zh-cn]: feed id = self = https://poc.example.com/zh-cn/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/zh-cn/atom.xml self=https://poc.example.com/zh-cn/atom.xml"
+ },
+ {
+  "check": "A/atom[zh-cn]: RFC3339 updated (2026-06-15T01:30:00.000Z)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[zh-cn]: entry id == alternate link (stable GUID)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[fr]: xml:lang=fr",
+  "ok": true,
+  "detail": "fr"
+ },
+ {
+  "check": "A/atom[fr]: feed id = self = https://poc.example.com/fr/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/fr/atom.xml self=https://poc.example.com/fr/atom.xml"
+ },
+ {
+  "check": "A/atom[fr]: RFC3339 updated (1970-01-01T00:00:00.000Z)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/atom[fr]: empty feed updated = deterministic epoch",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z"
+ },
+ {
+  "check": "A/html: canonical absolute self",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/html: head hreflang en -> https://poc.example.com/hello-world/",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/html: head hreflang ja -> https://poc.example.com/ja/hello-world/",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/html: head hreflang zh-Hans -> https://poc.example.com/zh-cn/hello-world/",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/html: head hreflang x-default -> https://poc.example.com/hello-world/",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/html: html lang=en",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/html[ja]: html lang=ja",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/html[zh]: html lang=zh-Hans (script form)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/html[ja-solo]: NO hreflang cluster beyond self (reciprocal-only policy)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/html: full head-level hreflang reciprocity",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "A/html: JSON-LD parses; headline matches visible h1; inLanguage matches html lang",
+  "ok": true,
+  "detail": "headline=Hello World h1=Hello World"
+ },
+ {
+  "check": "A/html: JSON-LD dateModified = updated frontmatter",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z"
+ },
+ {
+  "check": "A/html: RSS+Atom autodiscovery on every page",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "A/html: og:locale emitted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "A/robots: single sitemap-index line",
+  "ok": true,
+  "detail": ""
+ }
+]
