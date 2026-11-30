@@ -1,0 +1,564 @@
+{
+  "artifacts": {
+    "generate-remapping.py": "d47f3be827775573fcab921ea995587acda59bcb69f1ce28aea0552f4de16cca",
+    "shared-security-dependency-register.tsv": "e467f4448a2bee1e61794056470472f4ecb7373ee78d2f6f8e860afb2988d80b",
+    "targeted-verification-register.tsv": "e71b2f724cbb979d58ed9d20fadd6b244de2e434201ba8af7d9177fd6bbcfa9e",
+    "upstream-issue-scope-remapping.tsv": "6d26f94fa200175ff1af84745d3acddfab8922339d9a88996b326999fcf447c6",
+    "upstream-pr-scope-remapping.tsv": "07021897c82d6a3bdd420338cab5231438612b6fe31e408516bbbd6a38219034",
+    "upstream-scope-delta.tsv": "d6164b6d4f04ea2f2208e7080cae80face473ebfbd3bc0a56ba62f9b0313ac81",
+    "validate-remapping.py": "5abe66f944ccb579892b37e6141f0b8c998f95343a4975d9851724584f13675b",
+    "verification/commands.log": "564e9461ca95a5b6267534dfacb75e74f5b76f39c747a0fb13f0e59a1ab1d0fe",
+    "verification/icr-freeze-issue15.md": "cac05d1e90c854a71c16b82e29820b505909b656c93cb9a58640c18b36eb9a26",
+    "verification/owner-decision-issue3.md": "059497aa6898e0f042ab26952b6125328a1189bdaba4145ce086a21a5547fb8d",
+    "verification/owner-scope-delta-issue15.md": "0467f80514ed9c5bc1d8dc6ebe42aad7f0040a94669f557e36a1ee323c55dc68"
+  },
+  "base_commit": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
+  "branch": "research/scope-closeout-p3",
+  "checks": [
+    {
+      "id": "C-01",
+      "name": "feature register is 82 IDs",
+      "observed": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-19",
+        "F-20",
+        "F-21",
+        "F-22",
+        "F-23",
+        "F-24",
+        "F-25",
+        "F-26",
+        "F-27",
+        "F-28",
+        "F-29",
+        "F-30",
+        "F-31",
+        "F-32",
+        "F-33",
+        "F-34",
+        "F-35",
+        "F-36",
+        "F-37",
+        "F-38",
+        "F-39",
+        "F-40",
+        "F-41",
+        "F-42",
+        "F-43",
+        "F-44",
+        "F-45",
+        "F-46",
+        "F-47",
+        "F-48",
+        "F-49",
+        "F-50",
+        "F-51",
+        "F-52",
+        "F-53",
+        "F-54",
+        "F-55",
+        "F-56",
+        "F-57",
+        "F-58",
+        "F-59",
+        "F-60",
+        "F-61",
+        "F-62",
+        "F-63",
+        "F-64",
+        "F-65",
+        "F-66",
+        "F-67",
+        "F-68",
+        "F-69",
+        "F-70",
+        "F-71",
+        "F-72",
+        "F-73",
+        "F-74",
+        "F-75",
+        "F-76",
+        "F-77",
+        "F-78",
+        "F-79",
+        "F-80",
+        "F-81",
+        "F-82"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-02",
+      "name": "owner scope counts 58/15/8/1",
+      "observed": {
+        "doc_only": 1,
+        "keep": 58,
+        "optional": 15,
+        "remove": 8
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-03",
+      "name": "owner scope disjoint",
+      "observed": "disjoint",
+      "status": "PASS"
+    },
+    {
+      "id": "C-04",
+      "name": "184 issue rows",
+      "observed": 184,
+      "status": "PASS"
+    },
+    {
+      "id": "C-05",
+      "name": "557 PR rows",
+      "observed": 557,
+      "status": "PASS"
+    },
+    {
+      "id": "C-06",
+      "name": "issue keys unique",
+      "observed": 184,
+      "status": "PASS"
+    },
+    {
+      "id": "C-07",
+      "name": "PR keys unique",
+      "observed": 557,
+      "status": "PASS"
+    },
+    {
+      "id": "C-08",
+      "name": "issue source numbers complete",
+      "observed": 184,
+      "status": "PASS"
+    },
+    {
+      "id": "C-09",
+      "name": "PR source numbers complete",
+      "observed": 557,
+      "status": "PASS"
+    },
+    {
+      "id": "C-10",
+      "name": "issue applicability in allowed set",
+      "observed": {
+        "NEEDS_VERIFICATION": 10,
+        "OPTIONAL_RELEVANT": 7,
+        "OUT_OF_SCOPE": 7,
+        "RETAIN_RELEVANT": 115,
+        "SECURITY_RELEVANT": 11,
+        "SHARED_FOUNDATION": 22,
+        "TRIM_RELATED": 12
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-11",
+      "name": "PR applicability in allowed set",
+      "observed": {
+        "NEEDS_VERIFICATION": 2,
+        "OPTIONAL_RELEVANT": 4,
+        "OUT_OF_SCOPE": 63,
+        "RETAIN_RELEVANT": 173,
+        "SECURITY_RELEVANT": 4,
+        "SHARED_FOUNDATION": 290,
+        "TRIM_RELATED": 21
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-12",
+      "name": "all Feature references valid",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-13",
+      "name": "primary/secondary/shared are subsets of all",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-14",
+      "name": "no empty feature mapping outside OUT_OF_SCOPE",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-15",
+      "name": "original title/state preserved",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-16",
+      "name": "issue original judgments preserved",
+      "observed": "all non-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "C-17",
+      "name": "PR original judgments preserved",
+      "observed": "all non-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "C-18",
+      "name": "20 owner deltas recorded",
+      "observed": 20,
+      "status": "PASS"
+    },
+    {
+      "id": "C-19",
+      "name": "all deltas impact-checked",
+      "observed": "20/20",
+      "status": "PASS"
+    },
+    {
+      "id": "C-20",
+      "name": "delta old/new scope consistent",
+      "observed": "20/20",
+      "status": "PASS"
+    },
+    {
+      "id": "C-21",
+      "name": "all confirmed SEC present in register",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-22",
+      "name": "no confirmed SEC auto-closed",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-23",
+      "name": "security-flagged records have disposition",
+      "observed": 120,
+      "status": "PASS"
+    },
+    {
+      "id": "C-24",
+      "name": "shared dependency register present",
+      "observed": 26,
+      "status": "PASS"
+    },
+    {
+      "id": "C-25",
+      "name": "PlantUML PRs are not default adoption candidates",
+      "observed": [
+        [
+          "304",
+          "CONDITIONAL_PLANTUML_RESEARCH_ONLY"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-26",
+      "name": "F-82 KEEP applied",
+      "observed": "KEEP in owner set",
+      "status": "PASS"
+    },
+    {
+      "id": "C-27",
+      "name": "F-73 DOC_ONLY applied",
+      "observed": 16,
+      "status": "PASS"
+    },
+    {
+      "id": "C-28",
+      "name": "multi-feature records preserved",
+      "observed": 88,
+      "status": "PASS"
+    }
+  ],
+  "counts": {
+    "delta_rows": 20,
+    "issue_unique": 184,
+    "issues": 184,
+    "pr_unique": 557,
+    "prs": 557,
+    "shared_security_rows": 26,
+    "targeted_verification_rows": 17
+  },
+  "deltas": [
+    {
+      "change_type": "REMOVE->KEEP",
+      "delta_id": "D-01",
+      "feature_id": "F-22",
+      "impact_check": "CHECKED",
+      "issue_count": 0,
+      "pr_count": 1
+    },
+    {
+      "change_type": "REMOVE->KEEP",
+      "delta_id": "D-02",
+      "feature_id": "F-53",
+      "impact_check": "CHECKED",
+      "issue_count": 0,
+      "pr_count": 2
+    },
+    {
+      "change_type": "REMOVE->KEEP",
+      "delta_id": "D-03",
+      "feature_id": "F-54",
+      "impact_check": "CHECKED",
+      "issue_count": 7,
+      "pr_count": 10
+    },
+    {
+      "change_type": "REMOVE->KEEP",
+      "delta_id": "D-04",
+      "feature_id": "F-56",
+      "impact_check": "CHECKED",
+      "issue_count": 2,
+      "pr_count": 0
+    },
+    {
+      "change_type": "REMOVE->KEEP",
+      "delta_id": "D-05",
+      "feature_id": "F-57",
+      "impact_check": "CHECKED",
+      "issue_count": 0,
+      "pr_count": 3
+    },
+    {
+      "change_type": "REMOVE->OPTIONAL",
+      "delta_id": "D-06",
+      "feature_id": "F-40",
+      "impact_check": "CHECKED",
+      "issue_count": 1,
+      "pr_count": 1
+    },
+    {
+      "change_type": "REMOVE->OPTIONAL",
+      "delta_id": "D-07",
+      "feature_id": "F-55",
+      "impact_check": "CHECKED",
+      "issue_count": 2,
+      "pr_count": 1
+    },
+    {
+      "change_type": "OPTIONAL->KEEP",
+      "delta_id": "D-08",
+      "feature_id": "F-23",
+      "impact_check": "CHECKED",
+      "issue_count": 12,
+      "pr_count": 12
+    },
+    {
+      "change_type": "OPTIONAL->KEEP",
+      "delta_id": "D-09",
+      "feature_id": "F-39",
+      "impact_check": "CHECKED",
+      "issue_count": 5,
+      "pr_count": 10
+    },
+    {
+      "change_type": "OPTIONAL->KEEP",
+      "delta_id": "D-10",
+      "feature_id": "F-41",
+      "impact_check": "CHECKED",
+      "issue_count": 1,
+      "pr_count": 2
+    },
+    {
+      "change_type": "OPTIONAL->KEEP",
+      "delta_id": "D-11",
+      "feature_id": "F-44",
+      "impact_check": "CHECKED",
+      "issue_count": 7,
+      "pr_count": 17
+    },
+    {
+      "change_type": "OPTIONAL->KEEP",
+      "delta_id": "D-12",
+      "feature_id": "F-49",
+      "impact_check": "CHECKED",
+      "issue_count": 4,
+      "pr_count": 7
+    },
+    {
+      "change_type": "OPTIONAL->KEEP",
+      "delta_id": "D-13",
+      "feature_id": "F-51",
+      "impact_check": "CHECKED",
+      "issue_count": 0,
+      "pr_count": 1
+    },
+    {
+      "change_type": "OPTIONAL->KEEP",
+      "delta_id": "D-14",
+      "feature_id": "F-65",
+      "impact_check": "CHECKED",
+      "issue_count": 2,
+      "pr_count": 17
+    },
+    {
+      "change_type": "OPTIONAL->REMOVE",
+      "delta_id": "D-15",
+      "feature_id": "F-60",
+      "impact_check": "CHECKED",
+      "issue_count": 0,
+      "pr_count": 2
+    },
+    {
+      "change_type": "OPTIONAL->REMOVE",
+      "delta_id": "D-16",
+      "feature_id": "F-61",
+      "impact_check": "CHECKED",
+      "issue_count": 3,
+      "pr_count": 2
+    },
+    {
+      "change_type": "OPTIONAL->REMOVE",
+      "delta_id": "D-17",
+      "feature_id": "F-62",
+      "impact_check": "CHECKED",
+      "issue_count": 2,
+      "pr_count": 2
+    },
+    {
+      "change_type": "OPTIONAL->REMOVE",
+      "delta_id": "D-18",
+      "feature_id": "F-63",
+      "impact_check": "CHECKED",
+      "issue_count": 6,
+      "pr_count": 10
+    },
+    {
+      "change_type": "KEEP->REMOVE",
+      "delta_id": "D-19",
+      "feature_id": "F-34",
+      "impact_check": "CHECKED",
+      "issue_count": 5,
+      "pr_count": 0
+    },
+    {
+      "change_type": "DEFER->KEEP",
+      "delta_id": "D-20",
+      "feature_id": "F-82",
+      "impact_check": "CHECKED",
+      "issue_count": 0,
+      "pr_count": 0
+    }
+  ],
+  "inputs": {
+    "icr": "40b52ec33e75250cd5418921227ac16cc5849ec1",
+    "matrix_v2": "ed769139d4cd8145c45d95013df5711a51dae592",
+    "proposal": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
+    "research_brief": "a1732e98a7297c2903807ccafd874421dc34fd04"
+  },
+  "issue_applicability": {
+    "NEEDS_VERIFICATION": 10,
+    "OPTIONAL_RELEVANT": 7,
+    "OUT_OF_SCOPE": 7,
+    "RETAIN_RELEVANT": 115,
+    "SECURITY_RELEVANT": 11,
+    "SHARED_FOUNDATION": 22,
+    "TRIM_RELATED": 12
+  },
+  "issue_flags": {
+    "DOC_ONLY": 5,
+    "MIXED_SCOPE": 1,
+    "NEW_FEATURE_OUT_OF_SCOPE": 6,
+    "NO_PRODUCT_FEATURE": 1,
+    "OPTIONAL_RELEVANT": 31,
+    "ORIGINAL_UNVERIFIED": 10,
+    "PLANTUML_CONDITIONAL": 1,
+    "RETAIN_RELEVANT": 159,
+    "SECURITY_RELEVANT": 41,
+    "SHARED_FOUNDATION": 33,
+    "TRIM_RELATED": 25
+  },
+  "owner_decision": {
+    "comment_issue15_delta": "https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7273858313",
+    "comment_issue15_freeze": "https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7272847730",
+    "comment_issue3": "https://github.com/Skyline-Gazer/Suntory/issues/3#issuecomment-7273847004",
+    "deltas": 20,
+    "doc_only": 1,
+    "keep": 58,
+    "optional": 15,
+    "remove": 8
+  },
+  "pr_adoption_screen": {
+    "CONDITIONAL_OPTIONAL_REVIEW": 4,
+    "CONDITIONAL_PLANTUML_RESEARCH_ONLY": 1,
+    "DEFER_VERIFICATION": 2,
+    "ELIGIBLE_FOR_REVIEW": 172,
+    "NOT_FOR_ADOPTION_OUT_OF_SCOPE": 63,
+    "NOT_FOR_ADOPTION_TRIM": 13,
+    "SECURITY_MIGRATION_ONLY": 1,
+    "SECURITY_REVIEW_REQUIRED": 2,
+    "SHARED_REVIEW": 290,
+    "SPLIT_REVIEW_RETAINED_ONLY": 9
+  },
+  "pr_applicability": {
+    "NEEDS_VERIFICATION": 2,
+    "OPTIONAL_RELEVANT": 4,
+    "OUT_OF_SCOPE": 63,
+    "RETAIN_RELEVANT": 173,
+    "SECURITY_RELEVANT": 4,
+    "SHARED_FOUNDATION": 290,
+    "TRIM_RELATED": 21
+  },
+  "pr_flags": {
+    "DOC_ONLY": 11,
+    "MIXED_SCOPE": 9,
+    "NEW_FEATURE_OUT_OF_SCOPE": 8,
+    "NO_PRODUCT_FEATURE": 55,
+    "OPTIONAL_RELEVANT": 28,
+    "ORIGINAL_UNVERIFIED": 2,
+    "PLANTUML_CONDITIONAL": 1,
+    "RETAIN_RELEVANT": 485,
+    "SECURITY_RELEVANT": 79,
+    "SHARED_FOUNDATION": 322,
+    "TRIM_RELATED": 24
+  },
+  "repository": "https://github.com/Skyline-Gazer/Suntory",
+  "schema_version": "p3-scope-remap-1",
+  "security": {
+    "confirmed_sec_open_refs": [
+      "SEC-R11-01",
+      "SEC-R11-02",
+      "SEC-R11-13",
+      "SEC-R11-16"
+    ],
+    "confirmed_sec_required": [
+      "SEC-R11-01",
+      "SEC-R11-02",
+      "SEC-R11-03",
+      "SEC-R11-04",
+      "SEC-R11-12",
+      "SEC-R11-13",
+      "SEC-R11-15",
+      "SEC-R11-16"
+    ],
+    "records_flagged": 120
+  },
+  "shared_dependencies": {
+    "records_flagged": 391
+  },
+  "status": "P3_REVIEW_READY"
+}

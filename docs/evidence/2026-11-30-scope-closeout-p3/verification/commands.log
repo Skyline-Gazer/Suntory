@@ -1,0 +1,296 @@
+
+### TV-01
+$ git rev-parse ed769139 a1732e98 40b52ec3 422cf31e7aa0b4d5dda851062f13c31a34928b59
+ed769139d4cd8145c45d95013df5711a51dae592
+a1732e98a7297c2903807ccafd874421dc34fd04
+40b52ec33e75250cd5418921227ac16cc5849ec1
+422cf31e7aa0b4d5dda851062f13c31a34928b59
+[exit 0]
+
+### TV-01-type-ed769139
+$ git cat-file -t ed769139
+commit
+[exit 0]
+
+### TV-01-type-a1732e98
+$ git cat-file -t a1732e98
+commit
+[exit 0]
+
+### TV-01-type-40b52ec3
+$ git cat-file -t 40b52ec3
+commit
+[exit 0]
+
+### TV-01-type-422cf31
+$ git cat-file -t 422cf31
+commit
+[exit 0]
+
+### TV-02-owner3
+$ gh api repos/Skyline-Gazer/Suntory/issues/comments/7273847004 --jq .body
+## Product Trim — Owner Decision register (2026-11-30, Parts 1–5)
+
+Source: explicit Owner choices in five ChatGPT decision rounds, overriding the PROPOSED recommendations at [422cf31e](https://github.com/Skyline-Gazer/Suntory/blob/422cf31e7aa0b4d5dda851062f13c31a34928b59/docs/analysis/2026-11-30-product-trim-decision.md). **OWNER_FEATURE_DECISIONS_COMPLETE (82/82); integrated contract/implementation approval NOT granted.** This is a durable decision record, not a Trim SPEC/PLAN or approval to edit product code.
+
+### Full ID register (exhaustive, disjoint)
+- KEEP (58 product IDs): F-01,02,03,04,07,08,09,10,11,12,13,14,15,16,18,21,22,23,27,28,29,30,31,32,33,35,36,38,39,41,42,43,44,45,46,47,49,51,53,54,56,57,58,64,65,67,68,69,72,74,75,76,77,78,79,80,81,82.
+- KEEP (DOC_ONLY): F-73.
+- OPTIONAL (15): F-05,06,17,19,20,24,25,26,37,40,52,55,59,66,71.
+- REMOVE (8): F-34 article encryption; F-48 dynamics/Memos; F-50 standalone/encrypted gallery; F-60 sakura; F-61 Live2D; F-62 Spine; F-63 music player; F-70 dynamics JSON API.
+- DEFER: 0; UNDECIDED: 0. F-40 remains OPTIONAL with conditional delivery deferral.
+- Script check of Owner lists: parts 10+6+18+12+36=82; unique=82; missing=0. Product 58+15+8=81, plus DOC_ONLY=1.
+- KEEP is capability retention, not mandatory enablement of external services. OPTIONAL defaults off; content-driven enablement and shared costs to be specified. F-35 includes poster retention; F-47 includes series; F-82 KEEP preserves the capability, not a mandate for duplicate index implementations. No approval of implementation-specific OD items.
+
+### Research TODO (OPEN; not implementation authorization)
+| ID | Scope |
+|---|---|
+| TRIM-TODO-01 | F-40/F-39: local PlantUML vs Mermaid equivalent diagram visual comparison, coverage, security, dependencies, build cost, theme support; no external rendering service; defer PlantUML delivery if local implementation is too costly. |
+| TRIM-TODO-02 | F-53/54/56 KEEP + F-55 OPTIONAL: evaluate unified Media Collection across Bilibili/Bangumi/MAL/VNDB, shared data/cache/config/UI and provider-specific semantics/auth; merge is a research candidate, not an approved implementation. |
+| TRIM-TODO-03 | F-19: evaluate site statistics in Footer, data reuse and incremental/cache effects. |
+| TRIM-TODO-04 | F-25: visually compare wave/gradient/Banner subeffects and performance/maintenance; consider individual removals only after Owner review. |
+| TRIM-TODO-05 | F-52: bookmark navigation layout/style/categories/responsiveness, possible component reuse. |
+| TRIM-TODO-06 | F-59: sponsorship page style/display, mobile layout. |
+| TRIM-TODO-07 | F-46: archive page style discussion later; keep current style for now. |
+
+### Required reconciliation before downstream implementation
+- F-34 REMOVE supersedes former mandatory encryption feature retention in proposal/ICR; it does NOT authorize exposing existing protected content. Keep historical research evidence frozen. Propose fail-closed migration/quarantine for legacy encrypted/protected/password-bearing content and assets, never automatically publish or decrypt into public output; explicit Owner approval needed for migration details. Preserve independent private/draft/noindex/invalid/unknown eligibility semantics and all public-export confidentiality boundaries. No confirmed SEC/RH closure until removal/fix + negative regression and shared-surface verification; retained external integrations (including VNDB/MAL) still require security fixes.
+- F-82 KEEP supersedes prior DEFER; ICR-OD-07 index consolidation/interface/compatibility and F-29 router implementation remain undecided. F-35 poster remains KEEP with privacy obligations.
+- Recompute downstream applicability across 184 Issues / 557 PRs using final Owner IDs, including restored integrations/ads/comment board/PlantUML. No blanket adoption, exclusion or issue closure.
+- Distinguish SP-07 base and incremental subgates; reconcile PoC eligibility changes, security scan gates and full retained-feature acceptance; removed-feature absence tests not a substitute for retained-security PASS. Maintain all RH/SEC/OD and unresolved evidence in existing ledgers; no duplicate audit.
+- Proposal corrections remain to be applied in versioned decision delta: OPTIONAL activation modes, child-feature decisions, shared dependency and maintenance costs, SEC-06 mapping and all confirmed security dispositions. Frozen inputs must not be silently rewritten.
+- #3 remains OPEN; #15 integrated contract/Shared PoC/implementation gates remain subject to existing approvals. No product changes, default changes, PR adoption, Firefly-Docs changes, merge, deployment, or security closure authorized. Next: reconcile Owner decision delta and residuals, then review the resulting contract/scope handoff before any implementation PLAN. Project #19 status not verified by this comment.
+[exit 0]
+
+### TV-02-counts
+$ sh -c grep -c 'F-' verification/owner-decision-issue3.md; grep -c '^-' verification/owner-scope-delta-issue15.md; wc -l verification/icr-freeze-issue15.md
+15
+0
+8 verification/icr-freeze-issue15.md
+[exit 0]
+
+### TV-03-src
+$ git rev-parse 9df2a1a:src
+19ffd60b82885359292d56e1eef19380e966fda8
+[exit 0]
+
+### TV-03-proposal-src
+$ git ls-tree 422cf31 src
+[exit 0]
+TV-04 src/config/effectsConfig.ts
+present
+TV-04 src/config/pioConfig.ts
+present
+TV-04 src/config/musicConfig.ts
+present
+TV-04 src/config/galleryConfig.ts
+present
+TV-04 src/config/plantumlConfig.ts
+present
+TV-04 src/utils/crypto-utils.ts
+present
+TV-04 src/pages/api/dynamic.json.ts
+present
+TV-04 src/pages/api/allPostMeta.json.ts
+present
+TV-04 src/pages/guestbook.astro
+present
+TV-04 src/components/features/EncryptedContent.astro
+present
+TV-04 src/config/sidebarConfig.ts
+present
+
+### TV-05-marked
+$ git grep -n from "marked" 9df2a1a -- src
+[exit 1]
+
+### TV-05-sanitize
+$ git grep -n sanitize-html 9df2a1a -- src
+[exit 1]
+
+### TV-05-l2d
+$ git grep -n l2d-widget 9df2a1a -- src package.json
+[exit 1]
+
+### TV-05-sharp
+$ git show 9df2a1a:package.json
+{
+  "name": "firefly",
+  "type": "module",
+  "version": "6.17.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "check": "astro check",
+    "build": "npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build --force && npx tsx scripts/prune-pio-assets.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts",
+    "preview": "astro preview",
+    "astro": "astro",
+    "type-check": "tsc --noEmit --isolatedDeclarations",
+    "new-dynamic": "tsx scripts/new-dynamic.js",
+    "new-d": "tsx scripts/new-dynamic.js",
+    "new-post": "node scripts/new-post.js",
+    "format": "biome format --write ./src ./scripts",
+    "lint": "biome check --write ./src ./scripts",
+    "preinstall": "npx only-allow pnpm",
+    "lqips": "npx tsx scripts/generate-lqips.ts",
+    "github-cards": "npx tsx scripts/generate-github-card-data.ts",
+    "test:code-groups": "playwright test",
+    "check:links": "node scripts/check-doc-links.mjs",
+    "test:links": "node --test scripts/check-doc-links.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/svelte": "9.1.6",
+    "@expressive-code/plugin-collapsible-sections": "^0.44.4",
+    "@expressive-code/plugin-line-numbers": "^0.44.4",
+    "@fancyapps/ui": "^6.1.15",
+    "@fontsource-variable/noto-sans-sc": "^5.3.1",
+    "@iconify-json/fa7-brands": "^1.2.4",
+    "@iconify-json/fa7-regular": "^1.2.3",
+    "@iconify-json/fa7-solid": "^1.2.5",
+    "@iconify-json/material-symbols": "^1.2.101",
+    "@iconify-json/mingcute": "^1.2.10",
+    "@iconify-json/simple-icons": "^1.2.103",
+    "@iconify/svelte": "^5.2.4",
+    "@iconify/types": "^2.0.0",
+    "@iconify/utils": "^3.1.7",
+    "@mermanjs/node": "0.11.0",
+    "@mermanjs/web": "0.11.0",
+    "@napi-rs/wasm-runtime": "^1.2.7",
+    "@swup/astro": "^1.8.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "astro": "7.4.13",
+    "astro-expressive-code": "^0.44.4",
+    "astro-icon": "^1.2.0",
+    "ci-info": "^4.5.0",
+    "dayjs": "^1.11.23",
+    "ec-lang-logo": "^1.0.5",
+    "expressive-code-collapsible": "^0.1.0",
+    "expressive-code-language-badge": "^1.1.0",
+    "github-slugger": "^2.0.0",
+    "glob": "^13.0.7",
+    "gray-matter": "^4.0.3",
+    "hast-util-from-html": "^2.1.0",
+    "hastscript": "^9.0.3",
+    "katex": "^0.19.1",
+    "l2d-widget": "^0.1.1",
+    "marked": "^18.2.1",
+    "mdast-util-to-string": "^4.0.0",
+    "pagefind": "^1.6.0",
+    "pako": "^3.0.3",
+    "qrcode": "^1.5.4",
+    "reading-time": "^1.5.0",
+    "rehype-autolink-headings": "^7.1.0",
+    "rehype-code-group": "^2.0.1",
+    "rehype-components": "^0.3.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-slug": "^6.0.0",
+    "remark-admonition-to-blockquote-callout": "^1.0.0",
+    "remark-directive": "^4.0.0",
+    "remark-math": "^6.0.0",
+    "remark-sectionize": "^2.1.0",
+    "sanitize-html": "^2.18.2",
+    "satteri": "^0.11.7",
+    "sharp": "^0.35.5",
+    "stylus": "^0.64.0",
+    "svelte": "^5.59.1",
+    "tailwindcss": "^4.3.5",
+    "takumi-js": "^2.22.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "unist-util-visit": "^5.2.0",
+    "wrangler": "^4.166.0"
+  },
+  "devDependencies": {
+    "@astrojs/ts-plugin": "^1.11.0",
+    "@biomejs/biome": "2.6.8",
+    "@iconify-json/mdi": "^1.2.3",
+    "@iconify-json/svg-spinners": "^1.2.4",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/sanitize-html": "^2.16.2",
+    "esbuild": "^0.28.2",
+    "pinyin-pro": "^3.29.5",
+    "postcss-import": "^16.1.1",
+    "postcss-nesting": "^14.0.3",
+    "rehype-callouts": "^2.2.0",
+    "subset-font": "^2.9.0"
+  }
+}
+[exit 0]
+
+### TV-06-allpostmeta
+$ git grep -n allPostMeta 9df2a1a -- src
+[exit 1]
+
+### TV-07-external
+$ git grep -n -E bilibili|bangumi|vndb|mal\. 9df2a1a -- src/config/siteConfig.ts
+[exit 1]
+
+### TV-07-guestbook
+$ git cat-file -e 9df2a1a:src/pages/guestbook.astro
+[exit 0]
+
+### TV-08-ads
+$ git grep -n Advertisement 9df2a1a -- src
+[exit 1]
+
+### TV-08-plantuml
+$ git cat-file -e 9df2a1a:src/config/plantumlConfig.ts
+[exit 0]
+
+### TV-09-crypto
+$ git cat-file -e 9df2a1a:src/utils/crypto-utils.ts
+[exit 0]
+
+### TV-09-mask
+$ git grep -n password 9df2a1a -- src/pages/api/allPostMeta.json.ts src/utils/feed-utils.ts
+[exit 1]
+
+### TV-10-counts
+$ sh -c wc -l docs/evidence/2026-11-29-g3-cross-audit/B-issues.csv docs/evidence/2026-11-29-g3-cross-audit/C-prs.csv
+0 total
+wc: docs/evidence/2026-11-29-g3-cross-audit/B-issues.csv: No such file or directory
+wc: docs/evidence/2026-11-29-g3-cross-audit/C-prs.csv: No such file or directory
+[exit 1]
+
+### TV-10-unique
+$ python3 -c import csv;b=list(csv.DictReader(open('docs/evidence/2026-11-29-g3-cross-audit/B-issues.csv',encoding='utf-8-sig')));p=list(csv.DictReader(open('docs/evidence/2026-11-29-g3-cross-audit/C-prs.csv',encoding='utf-8-sig')));print(len(b),len(p),len({x['number'] for x in b}),len({x['number'] for x in p}))
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import csv;b=list(csv.DictReader(open('docs/evidence/2026-11-29-g3-cross-audit/B-issues.csv',encoding='utf-8-sig')));p=list(csv.DictReader(open('docs/evidence/2026-11-29-g3-cross-audit/C-prs.csv',encoding='utf-8-sig')));print(len(b),len(p),len({x['number'] for x in b}),len({x['number'] for x in p}))
+                                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'docs/evidence/2026-11-29-g3-cross-audit/B-issues.csv'
+[exit 1]
+
+### TV-11-validation
+$ python3 docs/evidence/2026-11-30-scope-closeout-p3/validate-remapping.py
+python3: can't open file '/home/ian/.omp/wt/research-scope-closeout-p3-Suntory/docs/evidence/2026-11-30-scope-closeout-p3/docs/evidence/2026-11-30-scope-closeout-p3/validate-remapping.py': [Errno 2] No such file or directory
+[exit 2]
+
+### TV-11-validation-final
+$ python3 docs/evidence/2026-11-30-scope-closeout-p3/validate-remapping.py
+checks 28 pass 28 fail 0
+status P3_REVIEW_READY
+[exit 0]
+
+### TV-02-owner-count-check
+$ grep -o "KEEP (58 product IDs)\|OPTIONAL (15)\|REMOVE (8)\|DOC_ONLY" verification/owner-decision-issue3.md | sort | uniq -c
+      2 DOC_ONLY
+      1 KEEP (58 product IDs)
+      1 OPTIONAL (15)
+      1 REMOVE (8)
+[exit 0]
