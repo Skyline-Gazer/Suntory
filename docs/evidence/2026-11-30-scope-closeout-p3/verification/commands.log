@@ -1,3 +1,6 @@
+# P3 D1-D7 command log
+# TV-18..TV-24 and TV-11-validation-final-52 are authoritative for the correction round; earlier TV-01..TV-17 sections are retained as pre-correction provenance.
+
 
 ### TV-01
 $ git rev-parse ed769139 a1732e98 40b52ec3 422cf31e7aa0b4d5dda851062f13c31a34928b59
@@ -294,3 +297,81 @@ $ grep -o "KEEP (58 product IDs)\|OPTIONAL (15)\|REMOVE (8)\|DOC_ONLY" verificat
       1 OPTIONAL (15)
       1 REMOVE (8)
 [exit 0]
+
+### TV-05-fixed-source-evidence
+$ git grep -n "sanitize-html" 9df2a1a -- src
+9df2a1a:src/utils/feed-utils.ts:10:import sanitizeHtml from "sanitize-html";
+$ git grep -n "from \"marked\"" 9df2a1a -- src
+9df2a1a:src/utils/memos-adapter.ts:6:import { Marked } from "marked";
+
+### TV-18-D1-baseline-provenance
+merge_state Counter({'NOT_MERGED_UPSTREAM': 288, 'MERGED_UPSTREAM': 269})
+ancestry Counter({'NOT_APPLICABLE': 288, 'EXPECTED_ANCESTOR_VIA_UPSTREAM_BASELINE': 269})
+ancestry_verification Counter({'NOT_APPLICABLE': 288, 'PER_PR_MERGE_COMMIT_NOT_VERIFIED': 269})
+artifact Counter({'NO_ARTIFACT_OBSERVED': 447, 'ARTIFACT_PARTIAL_OBSERVED': 92, 'ARTIFACT_PRESENT_OBSERVED': 13, 'VERBATIM_ARTIFACT_OBSERVED': 5})
+runtime Counter({'NOT_VERIFIED': 557})
+blanket_rule_hits 0
+
+### TV-19-D2-focus
+229 DIRECT_TRIM_WITH_SHARED_RETAINED SPLIT_REVIEW_SHARED_ONLY direct= shared=F-64;F-65 incid= rel=F-50:DIRECT;F-64:SHARED_DEPENDENCY;F-65:SHARED_DEPENDENCY
+699 DIRECT_TRIM_WITH_INCIDENTAL_RETAINED SECURITY_MIGRATION_ONLY direct= shared= incid=F-11;F-14;F-29 rel=F-11:INCIDENTAL;F-14:INCIDENTAL;F-29:INCIDENTAL;F-50:DIRECT
+114 DIRECT_TRIM_WITH_INCIDENTAL_RETAINED NOT_FOR_ADOPTION_TRIM direct= shared= incid=F-14;F-15 rel=F-14:SECONDARY;F-15:SECONDARY;F-61:DIRECT;F-62:DIRECT
+32 DIRECT_RETAINED_VS_DIRECT_TRIM SPLIT_REVIEW_RETAINED_ONLY direct=F-21 shared= incid=F-14;F-15 rel=F-14:SECONDARY;F-15:SECONDARY;F-21:DIRECT;F-61:DIRECT;F-62:DIRECT
+697 DIRECT_TRIM_WITH_INCIDENTAL_RETAINED SECURITY_MIGRATION_ONLY direct= shared= incid=F-11;F-29 rel=F-11:SECONDARY;F-29:SECONDARY;F-63:DIRECT
+725 DIRECT_TRIM_WITH_INCIDENTAL_RETAINED SECURITY_MIGRATION_ONLY direct= shared= incid=F-14;F-15 rel=F-14:SECONDARY;F-15:SECONDARY;F-63:DIRECT
+596 DIRECT_TRIM_WITH_SHARED_RETAINED SPLIT_REVIEW_SHARED_ONLY direct= shared=F-42 incid= rel=F-42:SHARED_DEPENDENCY;F-48:DIRECT;F-70:SECONDARY
+679 DIRECT_RETAINED_VS_DIRECT_TRIM SPLIT_REVIEW_RETAINED_ONLY direct=F-51 shared=F-74 incid=F-21 rel=F-21:INCIDENTAL;F-48:DIRECT;F-51:DIRECT;F-70:DIRECT;F-74:SHARED_DEPENDENCY
+641 DIRECT_RETAINED_VS_DIRECT_TRIM SPLIT_REVIEW_RETAINED_ONLY direct=F-23;F-25 shared= incid= rel=F-23:DIRECT;F-25:DIRECT;F-48:DIRECT;F-60:DIRECT;F-70:DIRECT
+2 SHARED_OR_INCIDENTAL_MIX SECURITY_MIGRATION_ONLY direct= shared=F-74 incid= rel=F-48:SHARED_DEPENDENCY;F-74:SHARED_DEPENDENCY
+
+### TV-20-D3-technical
+PR Counter({'COVERED_REFERENCE_ONLY': 242, 'SUPERSEDED_SUCCESSOR_CHECK': 132, 'NOT_APPLICABLE_ARCHIVE': 71, 'OBSOLETE_SUCCESSOR_CHECK': 58, 'GAP_FIX_CANDIDATE': 48, 'PARTIAL_MISSING_PART': 4, 'UNKNOWN_TARGETED_VERIFY': 2})
+Issue Counter({'COVERED_REFERENCE_ONLY': 112, 'GAP_FIX_CANDIDATE': 46, 'PARTIAL_MISSING_PART': 16, 'UNKNOWN_TARGETED_VERIFY': 4, 'UPSTREAM_ONLY_REFERENCE': 4, 'OBSOLETE_SUCCESSOR_CHECK': 2})
+eligible_not_covered True
+
+### TV-21-D4-security
+rows 35
+confirmation Counter({'p2_open_not_passed': 26, 'confirmed_open': 7, 'confirmed_medium': 1, 'tool_residual_open': 1})
+status Counter({'OPEN_NOT_PASSED': 33, 'SCOPE_REMOVED_NOT_PASSED': 2})
+SEC-R11-06 confirmed_medium F-48,F-70 OPEN_NOT_PASSED REMOVAL_AND_NEGATIVE_REGRESSION
+SEC-R11-07 p2_open_not_passed F-71,F-63 OPEN_NOT_PASSED RETAIN_AND_FIX
+
+### TV-22-D5-optional
+rows 15
+classes Counter({'SITE_CONFIG': 9, 'PAGE_CONFIG': 3, 'CONTENT_DRIVEN': 2, 'PROVIDER_CONFIG': 1})
+F-40 explicit enable; LOCAL renderer only | FORBIDDEN external rendering service | PLANTUML_LOCAL_RESEARCH_ONLY
+
+### TV-23-D6-delta-identity
+D-01 D-01 F-22 REMOVE -> KEEP
+D-02 D-08 F-23 OPTIONAL -> KEEP
+D-03 D-19 F-34 KEEP -> REMOVE
+D-04 D-09 F-39 OPTIONAL -> KEEP
+D-05 D-06 F-40 REMOVE -> OPTIONAL
+D-06 D-10 F-41 OPTIONAL -> KEEP
+D-07 D-11 F-44 OPTIONAL -> KEEP
+D-08 D-12 F-49 OPTIONAL -> KEEP
+D-09 D-13 F-51 OPTIONAL -> KEEP
+D-10 D-02 F-53 REMOVE -> KEEP
+D-11 D-03 F-54 REMOVE -> KEEP
+D-12 D-07 F-55 REMOVE -> OPTIONAL
+D-13 D-04 F-56 REMOVE -> KEEP
+D-14 D-05 F-57 REMOVE -> KEEP
+D-15 D-15 F-60 OPTIONAL -> REMOVE
+D-16 D-16 F-61 OPTIONAL -> REMOVE
+D-17 D-17 F-62 OPTIONAL -> REMOVE
+D-18 D-18 F-63 OPTIONAL -> REMOVE
+D-19 D-14 F-65 OPTIONAL -> KEEP
+D-20 D-20 F-82 DEFER -> KEEP
+
+### TV-24-D7-local-consistency
+grep: ../../../analysis/2026-11-30-scope-closeout-p3.md: No such file or directory
+SD-02 | sanitize-html (feed sanitization only at baseline) | Keep for feed sanitization. Memos remediation may use sanitize-html, but the baseline has no sanitize-html import in the Memos adapter; do n
+SD-05 | Fancybox lightbox | Retain lightbox for article images only; dynamic images are removed with F-48/F-70. Gallery route removal does not remove lightbox.
+SD-06 | Mermaid / @mermanjs renderer | Mermaid is KEEP; on-demand loading/bundle cost is an implementation choice, not an OPTIONAL scope classification.
+SD-09 | PlantUML local-render option | External PlantUML rendering service is FORBIDDEN. Local renderer research only; PR #304 is a research input, not a default adoption candidat
+SD-11 | allPostMeta capability | Retain the capability; current endpoint/interface shape is not approved. Interface/consolidation awaits ICR-OD-07.
+
+### TV-11-validation-final-52
+$ python3 validate-remapping.py
+checks 52 pass 52 fail 0
+status P3_REVIEW_READY

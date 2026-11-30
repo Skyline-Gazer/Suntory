@@ -1,21 +1,44 @@
 {
-  "analysis_commit": "cb46f412afad95ed25e7d3fda767ccd83a9d365f",
+  "analysis_commit": "c593f026114c90bd8bf24f00f1fc166927500f05",
   "artifacts": {
-    "generate-remapping.py": "d47f3be827775573fcab921ea995587acda59bcb69f1ce28aea0552f4de16cca",
-    "shared-security-dependency-register.tsv": "e467f4448a2bee1e61794056470472f4ecb7373ee78d2f6f8e860afb2988d80b",
-    "targeted-verification-register.tsv": "e71b2f724cbb979d58ed9d20fadd6b244de2e434201ba8af7d9177fd6bbcfa9e",
-    "upstream-issue-scope-remapping.tsv": "6d26f94fa200175ff1af84745d3acddfab8922339d9a88996b326999fcf447c6",
-    "upstream-pr-scope-remapping.tsv": "07021897c82d6a3bdd420338cab5231438612b6fe31e408516bbbd6a38219034",
-    "upstream-scope-delta.tsv": "d6164b6d4f04ea2f2208e7080cae80face473ebfbd3bc0a56ba62f9b0313ac81",
-    "validate-remapping.py": "b2b929630de855cac402beca4659c8f63480ef21311ccb940a37fb0b3c3cef95",
-    "verification/commands.log": "e9604239cef14ba19bdccf7127482b3de1791360937e4c1fa2c762450c8c329b",
-    "verification/git-diff-scope.log": "41931ac237a244505bba165c6f828300569ceeeb061dea037fe50c853612cf92",
+    "generate-remapping.py": "b89dcb82add592fbb8f408f16c848495d3b48941d0c4be7a2746e11df465ad79",
+    "optional-activation-register.tsv": "53952c08193c74df3a909de7570d200acfc9fbb102182b2026122695c040d662",
+    "security-traceability.tsv": "143b03e373b07804a46dc30f25f03807394e3895608504f671b41c598c068fa7",
+    "shared-security-dependency-register.tsv": "f7956a25ab31dd93e7a820f7962e4ee67331be9ae9a83db73fccf9d9531f8d0f",
+    "source-manifest.tsv": "321f3581127b190babee36693aac44a90dc333de6625d3bd4092d64dce2636ee",
+    "targeted-verification-register.tsv": "2bdb084036be392ad1509b9c2857ee27e4362d27b46e530c6eb69a970e74ee2f",
+    "upstream-issue-scope-remapping.tsv": "873f33226cfbae5d42ef1113ec11d7bdb7104d115aced0d23789e661fd505700",
+    "upstream-pr-scope-remapping.tsv": "fad85ed8952e125650527507a6160da12aed5c46ffc8af32ca13168363567840",
+    "upstream-scope-delta.tsv": "ac816898b272bb99098a87aa949d94764d49d6076ae97fa79d63b768c9a78a8d",
+    "validate-remapping.py": "932afdc07125c302c46fe13dba20040ff6a781becf67b8ab866653d3e98351c2",
+    "verification/commands.log": "9562921be088db5b70e371bc778770361d4284016d57adeb41d42cb21ab04be0",
     "verification/icr-freeze-issue15.md": "cac05d1e90c854a71c16b82e29820b505909b656c93cb9a58640c18b36eb9a26",
+    "verification/legacy-before-d1-d7/generate-remapping.py": "d47f3be827775573fcab921ea995587acda59bcb69f1ce28aea0552f4de16cca",
+    "verification/legacy-before-d1-d7/upstream-issue-scope-remapping.tsv": "6d26f94fa200175ff1af84745d3acddfab8922339d9a88996b326999fcf447c6",
+    "verification/legacy-before-d1-d7/upstream-pr-scope-remapping.tsv": "07021897c82d6a3bdd420338cab5231438612b6fe31e408516bbbd6a38219034",
+    "verification/legacy-before-d1-d7/upstream-scope-delta.tsv": "d6164b6d4f04ea2f2208e7080cae80face473ebfbd3bc0a56ba62f9b0313ac81",
     "verification/owner-decision-issue3.md": "059497aa6898e0f042ab26952b6125328a1189bdaba4145ce086a21a5547fb8d",
     "verification/owner-scope-delta-issue15.md": "0467f80514ed9c5bc1d8dc6ebe42aad7f0040a94669f557e36a1ee323c55dc68",
-    "verification/remote-readback.txt": "e7b14c89cdac2e1b71a8df4bbf4fa9b4a3e1dc7c6f3fd6f4511d698eb1121c27"
+    "verification/p1-proposal-owner-delta.tsv": "3021628d1309d343a7b4a68ae08fbae154f13d070d9dc535a1491293d06d79b2",
+    "verification/p2-feature-scope-reconciliation.tsv": "684769d01d34b2710a9faf22d4875ed940b77f2da34e59040fc4a411374d0328",
+    "verification/p2-optional-activation-register.tsv": "232e816b3f35b5def73257a4d6893ef75c0c2132415b9ae928eb1f823c5262ce",
+    "verification/p2-residual-security-ledger.tsv": "23988c685b0aecb2cf9582720601d892eff44d1f99e29a50aff7122da6f24cb8"
   },
   "base_commit": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
+  "baseline": {
+    "ancestry": {
+      "EXPECTED_ANCESTOR_VIA_UPSTREAM_BASELINE": 269,
+      "NOT_APPLICABLE": 288
+    },
+    "artifact": {
+      "ARTIFACT_PARTIAL_OBSERVED": 92,
+      "ARTIFACT_PRESENT_OBSERVED": 13,
+      "NO_ARTIFACT_OBSERVED": 447,
+      "VERBATIM_ARTIFACT_OBSERVED": 5
+    },
+    "merged": 269,
+    "not_merged": 288
+  },
   "branch": "research/scope-closeout-p3",
   "checks": [
     {
@@ -109,7 +132,7 @@
     },
     {
       "id": "C-02",
-      "name": "owner scope counts 58/15/8/1",
+      "name": "owner scope 58/15/8/1",
       "observed": {
         "doc_only": 1,
         "keep": 58,
@@ -162,28 +185,28 @@
     },
     {
       "id": "C-10",
-      "name": "issue applicability in allowed set",
+      "name": "issue applicability allowed",
       "observed": {
         "NEEDS_VERIFICATION": 10,
         "OPTIONAL_RELEVANT": 7,
         "OUT_OF_SCOPE": 7,
-        "RETAIN_RELEVANT": 115,
-        "SECURITY_RELEVANT": 11,
+        "RETAIN_RELEVANT": 116,
+        "SECURITY_RELEVANT": 9,
         "SHARED_FOUNDATION": 22,
-        "TRIM_RELATED": 12
+        "TRIM_RELATED": 13
       },
       "status": "PASS"
     },
     {
       "id": "C-11",
-      "name": "PR applicability in allowed set",
+      "name": "PR applicability allowed",
       "observed": {
         "NEEDS_VERIFICATION": 2,
-        "OPTIONAL_RELEVANT": 4,
-        "OUT_OF_SCOPE": 63,
-        "RETAIN_RELEVANT": 173,
-        "SECURITY_RELEVANT": 4,
-        "SHARED_FOUNDATION": 290,
+        "OPTIONAL_RELEVANT": 12,
+        "OUT_OF_SCOPE": 64,
+        "RETAIN_RELEVANT": 192,
+        "SECURITY_RELEVANT": 3,
+        "SHARED_FOUNDATION": 263,
         "TRIM_RELATED": 21
       },
       "status": "PASS"
@@ -196,7 +219,7 @@
     },
     {
       "id": "C-13",
-      "name": "primary/secondary/shared are subsets of all",
+      "name": "relation partitions equal feature_ids_all",
       "observed": [],
       "status": "PASS"
     },
@@ -226,7 +249,7 @@
     },
     {
       "id": "C-18",
-      "name": "20 owner deltas recorded",
+      "name": "20 P1 delta identities exact",
       "observed": 20,
       "status": "PASS"
     },
@@ -238,238 +261,570 @@
     },
     {
       "id": "C-20",
-      "name": "delta old/new scope consistent",
+      "name": "P1 source SHA and historical aliases present",
       "observed": "20/20",
       "status": "PASS"
     },
     {
       "id": "C-21",
-      "name": "all confirmed SEC present in register",
-      "observed": [],
+      "name": "35 SEC authoritative rows mapped",
+      "observed": 35,
       "status": "PASS"
     },
     {
       "id": "C-22",
-      "name": "no confirmed SEC auto-closed",
-      "observed": [],
+      "name": "SEC-R11-06 confirmed medium / F-48,F-70 / not F-44",
+      "observed": "F-48,F-70",
       "status": "PASS"
     },
     {
       "id": "C-23",
-      "name": "security-flagged records have disposition",
-      "observed": 120,
+      "name": "SEC-R11-07 remains OPEN_NOT_PASSED",
+      "observed": "OPEN_NOT_PASSED",
       "status": "PASS"
     },
     {
       "id": "C-24",
-      "name": "shared dependency register present",
-      "observed": 26,
+      "name": "all security refs resolve to P2 SEC rows",
+      "observed": [],
       "status": "PASS"
     },
     {
       "id": "C-25",
-      "name": "PlantUML PRs are not default adoption candidates",
+      "name": "F-44 never carries SEC-R11-06",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-26",
+      "name": "security-flagged records carry obligations/disposition",
+      "observed": 228,
+      "status": "PASS"
+    },
+    {
+      "id": "C-27",
+      "name": "SD-02 sanitize-html is feed-only",
+      "observed": "sanitize-html (feed sanitization only at baseline)",
+      "status": "PASS"
+    },
+    {
+      "id": "C-28",
+      "name": "SD-05 lightbox is article-images only",
+      "observed": "Retain lightbox for article images only; dynamic images are removed with F-48/F-70. Gallery route removal does not remove lightbox.",
+      "status": "PASS"
+    },
+    {
+      "id": "C-29",
+      "name": "SD-06 Mermaid is KEEP",
+      "observed": "Mermaid is KEEP; on-demand loading/bundle cost is an implementation choice, not an OPTIONAL scope classification.",
+      "status": "PASS"
+    },
+    {
+      "id": "C-30",
+      "name": "SD-09 PlantUML local-only / external forbidden",
+      "observed": "External PlantUML rendering service is FORBIDDEN. Local renderer research only; PR #304 is a research input, not a default adoption candidate. Enable only after local-only security/supply-chain/bundle review.",
+      "status": "PASS"
+    },
+    {
+      "id": "C-31",
+      "name": "SD-11 F-82 interface awaits ICR-OD-07",
+      "observed": "Retain the capability; current endpoint/interface shape is not approved. Interface/consolidation awaits ICR-OD-07.",
+      "status": "PASS"
+    },
+    {
+      "id": "C-32",
+      "name": "F-40 screening is local-research only",
       "observed": [
         [
           "304",
-          "CONDITIONAL_PLANTUML_RESEARCH_ONLY"
+          "PLANTUML_LOCAL_RESEARCH_ONLY"
         ]
       ],
       "status": "PASS"
     },
     {
-      "id": "C-26",
-      "name": "F-82 KEEP applied",
-      "observed": "KEEP in owner set",
+      "id": "C-33",
+      "name": "15 OPTIONAL activation rows",
+      "observed": 15,
       "status": "PASS"
     },
     {
-      "id": "C-27",
-      "name": "F-73 DOC_ONLY applied",
-      "observed": 16,
+      "id": "C-34",
+      "name": "F-40 external service forbidden",
+      "observed": "F-40",
       "status": "PASS"
     },
     {
-      "id": "C-28",
-      "name": "multi-feature records preserved",
-      "observed": 88,
+      "id": "C-35",
+      "name": "OPTIONAL activation classes present",
+      "observed": {
+        "CONTENT_DRIVEN": 2,
+        "PAGE_CONFIG": 3,
+        "PROVIDER_CONFIG": 1,
+        "SITE_CONFIG": 9
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-36",
+      "name": "technical disposition covers all G3 states",
+      "observed": {
+        "COVERED_REFERENCE_ONLY": 242,
+        "GAP_FIX_CANDIDATE": 48,
+        "NOT_APPLICABLE_ARCHIVE": 71,
+        "OBSOLETE_SUCCESSOR_CHECK": 58,
+        "PARTIAL_MISSING_PART": 4,
+        "SUPERSEDED_SUCCESSOR_CHECK": 132,
+        "UNKNOWN_TARGETED_VERIFY": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-37",
+      "name": "ELIGIBLE_FOR_REVIEW is not COVERED",
+      "observed": [
+        [
+          "747",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "746",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "745",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "744",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "742",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "741",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "740",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "736",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "732",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "705",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "659",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "652",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "650",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "640",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "626",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "527",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "460",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "435",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "423",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "384",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "380",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "379",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "362",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "360",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "348",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "347",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "346",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "345",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "343",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "166",
+          "GAP_FIX_CANDIDATE"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-38",
+      "name": "downstream work item is non-empty",
+      "observed": "all",
+      "status": "PASS"
+    },
+    {
+      "id": "C-39",
+      "name": "no blanket MERGED_UPSTREAM_NOT_BASELINE",
+      "observed": "absent",
+      "status": "PASS"
+    },
+    {
+      "id": "C-40",
+      "name": "baseline provenance fields complete",
+      "observed": "all PRs",
+      "status": "PASS"
+    },
+    {
+      "id": "C-41",
+      "name": "runtime equivalence never claimed",
+      "observed": "all PRs",
+      "status": "PASS"
+    },
+    {
+      "id": "C-42",
+      "name": "merged/verbatim counts",
+      "observed": [
+        269,
+        5
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-43",
+      "name": "D2 #229 shared split",
+      "observed": "DIRECT_TRIM_WITH_SHARED_RETAINED",
+      "status": "PASS"
+    },
+    {
+      "id": "C-44",
+      "name": "D2 #699 incidental trim",
+      "observed": "DIRECT_TRIM_WITH_INCIDENTAL_RETAINED",
+      "status": "PASS"
+    },
+    {
+      "id": "C-45",
+      "name": "D2 #114 no split",
+      "observed": "NOT_FOR_ADOPTION_TRIM",
+      "status": "PASS"
+    },
+    {
+      "id": "C-46",
+      "name": "D2 #32 retained split",
+      "observed": "F-21",
+      "status": "PASS"
+    },
+    {
+      "id": "C-47",
+      "name": "D2 #697/#725 no split",
+      "observed": [
+        [
+          "697",
+          "SECURITY_MIGRATION_ONLY"
+        ],
+        [
+          "725",
+          "SECURITY_MIGRATION_ONLY"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-48",
+      "name": "D2 #596 shared split",
+      "observed": "F-42",
+      "status": "PASS"
+    },
+    {
+      "id": "C-49",
+      "name": "D2 #679/#641 retained split",
+      "observed": "679/641",
+      "status": "PASS"
+    },
+    {
+      "id": "C-50",
+      "name": "scope_delta_ids use P1 IDs",
+      "observed": "all",
+      "status": "PASS"
+    },
+    {
+      "id": "C-51",
+      "name": "historical delta aliases use old P3 IDs",
+      "observed": "all",
+      "status": "PASS"
+    },
+    {
+      "id": "C-52",
+      "name": "report uses 174/555 and D1-D7 wording",
+      "observed": "report present",
       "status": "PASS"
     }
   ],
   "counts": {
     "delta_rows": 20,
-    "issue_unique": 184,
     "issues": 184,
-    "pr_unique": 557,
+    "optional_activation_rows": 15,
     "prs": 557,
-    "shared_security_rows": 26,
-    "targeted_verification_rows": 17
+    "security_rows": 35,
+    "shared_security_rows": 21,
+    "targeted_verification_rows": 24
   },
   "deltas": [
     {
-      "change_type": "REMOVE->KEEP",
+      "associated_issue_count": 0,
+      "associated_pr_count": 1,
       "delta_id": "D-01",
+      "direct_issue_count": 0,
+      "direct_pr_count": 1,
       "feature_id": "F-22",
-      "impact_check": "CHECKED",
-      "issue_count": 0,
-      "pr_count": 1
+      "historical_p3_delta_id": "D-01",
+      "owner_scope": "KEEP"
     },
     {
-      "change_type": "REMOVE->KEEP",
+      "associated_issue_count": 12,
+      "associated_pr_count": 12,
       "delta_id": "D-02",
-      "feature_id": "F-53",
-      "impact_check": "CHECKED",
-      "issue_count": 0,
-      "pr_count": 2
-    },
-    {
-      "change_type": "REMOVE->KEEP",
-      "delta_id": "D-03",
-      "feature_id": "F-54",
-      "impact_check": "CHECKED",
-      "issue_count": 7,
-      "pr_count": 10
-    },
-    {
-      "change_type": "REMOVE->KEEP",
-      "delta_id": "D-04",
-      "feature_id": "F-56",
-      "impact_check": "CHECKED",
-      "issue_count": 2,
-      "pr_count": 0
-    },
-    {
-      "change_type": "REMOVE->KEEP",
-      "delta_id": "D-05",
-      "feature_id": "F-57",
-      "impact_check": "CHECKED",
-      "issue_count": 0,
-      "pr_count": 3
-    },
-    {
-      "change_type": "REMOVE->OPTIONAL",
-      "delta_id": "D-06",
-      "feature_id": "F-40",
-      "impact_check": "CHECKED",
-      "issue_count": 1,
-      "pr_count": 1
-    },
-    {
-      "change_type": "REMOVE->OPTIONAL",
-      "delta_id": "D-07",
-      "feature_id": "F-55",
-      "impact_check": "CHECKED",
-      "issue_count": 2,
-      "pr_count": 1
-    },
-    {
-      "change_type": "OPTIONAL->KEEP",
-      "delta_id": "D-08",
+      "direct_issue_count": 11,
+      "direct_pr_count": 12,
       "feature_id": "F-23",
-      "impact_check": "CHECKED",
-      "issue_count": 12,
-      "pr_count": 12
+      "historical_p3_delta_id": "D-08",
+      "owner_scope": "KEEP"
     },
     {
-      "change_type": "OPTIONAL->KEEP",
-      "delta_id": "D-09",
-      "feature_id": "F-39",
-      "impact_check": "CHECKED",
-      "issue_count": 5,
-      "pr_count": 10
-    },
-    {
-      "change_type": "OPTIONAL->KEEP",
-      "delta_id": "D-10",
-      "feature_id": "F-41",
-      "impact_check": "CHECKED",
-      "issue_count": 1,
-      "pr_count": 2
-    },
-    {
-      "change_type": "OPTIONAL->KEEP",
-      "delta_id": "D-11",
-      "feature_id": "F-44",
-      "impact_check": "CHECKED",
-      "issue_count": 7,
-      "pr_count": 17
-    },
-    {
-      "change_type": "OPTIONAL->KEEP",
-      "delta_id": "D-12",
-      "feature_id": "F-49",
-      "impact_check": "CHECKED",
-      "issue_count": 4,
-      "pr_count": 7
-    },
-    {
-      "change_type": "OPTIONAL->KEEP",
-      "delta_id": "D-13",
-      "feature_id": "F-51",
-      "impact_check": "CHECKED",
-      "issue_count": 0,
-      "pr_count": 1
-    },
-    {
-      "change_type": "OPTIONAL->KEEP",
-      "delta_id": "D-14",
-      "feature_id": "F-65",
-      "impact_check": "CHECKED",
-      "issue_count": 2,
-      "pr_count": 17
-    },
-    {
-      "change_type": "OPTIONAL->REMOVE",
-      "delta_id": "D-15",
-      "feature_id": "F-60",
-      "impact_check": "CHECKED",
-      "issue_count": 0,
-      "pr_count": 2
-    },
-    {
-      "change_type": "OPTIONAL->REMOVE",
-      "delta_id": "D-16",
-      "feature_id": "F-61",
-      "impact_check": "CHECKED",
-      "issue_count": 3,
-      "pr_count": 2
-    },
-    {
-      "change_type": "OPTIONAL->REMOVE",
-      "delta_id": "D-17",
-      "feature_id": "F-62",
-      "impact_check": "CHECKED",
-      "issue_count": 2,
-      "pr_count": 2
-    },
-    {
-      "change_type": "OPTIONAL->REMOVE",
-      "delta_id": "D-18",
-      "feature_id": "F-63",
-      "impact_check": "CHECKED",
-      "issue_count": 6,
-      "pr_count": 10
-    },
-    {
-      "change_type": "KEEP->REMOVE",
-      "delta_id": "D-19",
+      "associated_issue_count": 5,
+      "associated_pr_count": 0,
+      "delta_id": "D-03",
+      "direct_issue_count": 4,
+      "direct_pr_count": 0,
       "feature_id": "F-34",
-      "impact_check": "CHECKED",
-      "issue_count": 5,
-      "pr_count": 0
+      "historical_p3_delta_id": "D-19",
+      "owner_scope": "REMOVE"
     },
     {
-      "change_type": "DEFER->KEEP",
+      "associated_issue_count": 5,
+      "associated_pr_count": 10,
+      "delta_id": "D-04",
+      "direct_issue_count": 5,
+      "direct_pr_count": 7,
+      "feature_id": "F-39",
+      "historical_p3_delta_id": "D-09",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 1,
+      "associated_pr_count": 1,
+      "delta_id": "D-05",
+      "direct_issue_count": 1,
+      "direct_pr_count": 1,
+      "feature_id": "F-40",
+      "historical_p3_delta_id": "D-06",
+      "owner_scope": "OPTIONAL"
+    },
+    {
+      "associated_issue_count": 1,
+      "associated_pr_count": 2,
+      "delta_id": "D-06",
+      "direct_issue_count": 1,
+      "direct_pr_count": 1,
+      "feature_id": "F-41",
+      "historical_p3_delta_id": "D-10",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 7,
+      "associated_pr_count": 17,
+      "delta_id": "D-07",
+      "direct_issue_count": 6,
+      "direct_pr_count": 17,
+      "feature_id": "F-44",
+      "historical_p3_delta_id": "D-11",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 4,
+      "associated_pr_count": 7,
+      "delta_id": "D-08",
+      "direct_issue_count": 4,
+      "direct_pr_count": 7,
+      "feature_id": "F-49",
+      "historical_p3_delta_id": "D-12",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 2,
+      "delta_id": "D-09",
+      "direct_issue_count": 0,
+      "direct_pr_count": 2,
+      "feature_id": "F-51",
+      "historical_p3_delta_id": "D-13",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 2,
+      "delta_id": "D-10",
+      "direct_issue_count": 0,
+      "direct_pr_count": 2,
+      "feature_id": "F-53",
+      "historical_p3_delta_id": "D-02",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 7,
+      "associated_pr_count": 10,
+      "delta_id": "D-11",
+      "direct_issue_count": 7,
+      "direct_pr_count": 10,
+      "feature_id": "F-54",
+      "historical_p3_delta_id": "D-03",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 2,
+      "associated_pr_count": 1,
+      "delta_id": "D-12",
+      "direct_issue_count": 2,
+      "direct_pr_count": 1,
+      "feature_id": "F-55",
+      "historical_p3_delta_id": "D-07",
+      "owner_scope": "OPTIONAL"
+    },
+    {
+      "associated_issue_count": 2,
+      "associated_pr_count": 0,
+      "delta_id": "D-13",
+      "direct_issue_count": 1,
+      "direct_pr_count": 0,
+      "feature_id": "F-56",
+      "historical_p3_delta_id": "D-04",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 3,
+      "delta_id": "D-14",
+      "direct_issue_count": 0,
+      "direct_pr_count": 3,
+      "feature_id": "F-57",
+      "historical_p3_delta_id": "D-05",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 2,
+      "delta_id": "D-15",
+      "direct_issue_count": 0,
+      "direct_pr_count": 2,
+      "feature_id": "F-60",
+      "historical_p3_delta_id": "D-15",
+      "owner_scope": "REMOVE"
+    },
+    {
+      "associated_issue_count": 3,
+      "associated_pr_count": 2,
+      "delta_id": "D-16",
+      "direct_issue_count": 2,
+      "direct_pr_count": 2,
+      "feature_id": "F-61",
+      "historical_p3_delta_id": "D-16",
+      "owner_scope": "REMOVE"
+    },
+    {
+      "associated_issue_count": 2,
+      "associated_pr_count": 2,
+      "delta_id": "D-17",
+      "direct_issue_count": 2,
+      "direct_pr_count": 2,
+      "feature_id": "F-62",
+      "historical_p3_delta_id": "D-17",
+      "owner_scope": "REMOVE"
+    },
+    {
+      "associated_issue_count": 6,
+      "associated_pr_count": 10,
+      "delta_id": "D-18",
+      "direct_issue_count": 6,
+      "direct_pr_count": 10,
+      "feature_id": "F-63",
+      "historical_p3_delta_id": "D-18",
+      "owner_scope": "REMOVE"
+    },
+    {
+      "associated_issue_count": 2,
+      "associated_pr_count": 17,
+      "delta_id": "D-19",
+      "direct_issue_count": 2,
+      "direct_pr_count": 12,
+      "feature_id": "F-65",
+      "historical_p3_delta_id": "D-14",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 0,
       "delta_id": "D-20",
+      "direct_issue_count": 0,
+      "direct_pr_count": 0,
       "feature_id": "F-82",
-      "impact_check": "CHECKED",
-      "issue_count": 0,
-      "pr_count": 0
+      "historical_p3_delta_id": "D-20",
+      "owner_scope": "KEEP"
     }
   ],
   "inputs": {
     "icr": "40b52ec33e75250cd5418921227ac16cc5849ec1",
     "matrix_v2": "ed769139d4cd8145c45d95013df5711a51dae592",
+    "p1_delta": "eb56a2b12a647d260bcd82f5ede553b93dc89da9",
+    "p2_security": "5876ccad8df30a87a7cd206d1492d545ffc3a7cd",
     "proposal": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
     "research_brief": "a1732e98a7297c2903807ccafd874421dc34fd04"
   },
@@ -477,99 +832,73 @@
     "NEEDS_VERIFICATION": 10,
     "OPTIONAL_RELEVANT": 7,
     "OUT_OF_SCOPE": 7,
-    "RETAIN_RELEVANT": 115,
-    "SECURITY_RELEVANT": 11,
+    "RETAIN_RELEVANT": 116,
+    "SECURITY_RELEVANT": 9,
     "SHARED_FOUNDATION": 22,
-    "TRIM_RELATED": 12
-  },
-  "issue_flags": {
-    "DOC_ONLY": 5,
-    "MIXED_SCOPE": 1,
-    "NEW_FEATURE_OUT_OF_SCOPE": 6,
-    "NO_PRODUCT_FEATURE": 1,
-    "OPTIONAL_RELEVANT": 31,
-    "ORIGINAL_UNVERIFIED": 10,
-    "PLANTUML_CONDITIONAL": 1,
-    "RETAIN_RELEVANT": 159,
-    "SECURITY_RELEVANT": 41,
-    "SHARED_FOUNDATION": 33,
-    "TRIM_RELATED": 25
-  },
-  "owner_decision": {
-    "comment_issue15_delta": "https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7273858313",
-    "comment_issue15_freeze": "https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7272847730",
-    "comment_issue3": "https://github.com/Skyline-Gazer/Suntory/issues/3#issuecomment-7273847004",
-    "deltas": 20,
-    "doc_only": 1,
-    "keep": 58,
-    "optional": 15,
-    "remove": 8
+    "TRIM_RELATED": 13
   },
   "pr_adoption_screen": {
-    "CONDITIONAL_OPTIONAL_REVIEW": 4,
-    "CONDITIONAL_PLANTUML_RESEARCH_ONLY": 1,
     "DEFER_VERIFICATION": 2,
-    "ELIGIBLE_FOR_REVIEW": 172,
-    "NOT_FOR_ADOPTION_OUT_OF_SCOPE": 63,
-    "NOT_FOR_ADOPTION_TRIM": 13,
-    "SECURITY_MIGRATION_ONLY": 1,
-    "SECURITY_REVIEW_REQUIRED": 2,
-    "SHARED_REVIEW": 290,
-    "SPLIT_REVIEW_RETAINED_ONLY": 9
+    "ELIGIBLE_FOR_REVIEW": 30,
+    "NOT_APPLICABLE_REFERENCE": 14,
+    "NOT_FOR_ADOPTION_OUT_OF_SCOPE": 64,
+    "NOT_FOR_ADOPTION_TRIM": 2,
+    "OBSOLETE_SUCCESSOR_CHECK": 13,
+    "OPTIONAL_GATED_REVIEW": 6,
+    "PARTIAL_GAP_REVIEW": 3,
+    "PLANTUML_LOCAL_RESEARCH_ONLY": 1,
+    "REFERENCE_ONLY_COVERED": 134,
+    "SECURITY_MIGRATION_ONLY": 16,
+    "SECURITY_REVIEW_REQUIRED": 1,
+    "SHARED_FOUNDATION_REVIEW": 263,
+    "SPLIT_REVIEW_RETAINED_ONLY": 3,
+    "SPLIT_REVIEW_SHARED_ONLY": 2,
+    "SUPERSEDED_SUCCESSOR_CHECK": 3
   },
   "pr_applicability": {
     "NEEDS_VERIFICATION": 2,
-    "OPTIONAL_RELEVANT": 4,
-    "OUT_OF_SCOPE": 63,
-    "RETAIN_RELEVANT": 173,
-    "SECURITY_RELEVANT": 4,
-    "SHARED_FOUNDATION": 290,
+    "OPTIONAL_RELEVANT": 12,
+    "OUT_OF_SCOPE": 64,
+    "RETAIN_RELEVANT": 192,
+    "SECURITY_RELEVANT": 3,
+    "SHARED_FOUNDATION": 263,
     "TRIM_RELATED": 21
   },
-  "pr_flags": {
-    "DOC_ONLY": 11,
-    "MIXED_SCOPE": 9,
-    "NEW_FEATURE_OUT_OF_SCOPE": 8,
-    "NO_PRODUCT_FEATURE": 55,
-    "OPTIONAL_RELEVANT": 28,
-    "ORIGINAL_UNVERIFIED": 2,
-    "PLANTUML_CONDITIONAL": 1,
-    "RETAIN_RELEVANT": 485,
-    "SECURITY_RELEVANT": 79,
-    "SHARED_FOUNDATION": 322,
-    "TRIM_RELATED": 24
-  },
   "remote_readback": {
-    "analysis_commit": "cb46f412afad95ed25e7d3fda767ccd83a9d365f",
-    "branch": "research/scope-closeout-p3",
-    "command": "git ls-remote canonical refs/heads/research/scope-closeout-p3",
-    "match": "YES",
-    "note": "The analysis commit is pushed and the remote ref matches. The delivery metadata commit follows under the exclusive evidence path; final branch HEAD and remote SHA are reported in the delivery reply.",
-    "remote_head_at_readback": "cb46f412afad95ed25e7d3fda767ccd83a9d365f"
+    "status": "PENDING_DELIVERY"
   },
   "repository": "https://github.com/Skyline-Gazer/Suntory",
-  "schema_version": "p3-scope-remap-1",
+  "schema_version": "p3-scope-remap-2",
   "security": {
-    "confirmed_sec_open_refs": [
-      "SEC-R11-01",
-      "SEC-R11-02",
-      "SEC-R11-13",
-      "SEC-R11-16"
-    ],
-    "confirmed_sec_required": [
+    "confirmed": [
       "SEC-R11-01",
       "SEC-R11-02",
       "SEC-R11-03",
       "SEC-R11-04",
+      "SEC-R11-06",
       "SEC-R11-12",
       "SEC-R11-13",
-      "SEC-R11-15",
-      "SEC-R11-16"
+      "SEC-R11-15"
     ],
-    "records_flagged": 120
+    "open_not_passed": 33,
+    "rows": 35
   },
-  "shared_dependencies": {
-    "records_flagged": 391
+  "status": "P3_REVIEW_READY",
+  "technical_disposition_issue": {
+    "COVERED_REFERENCE_ONLY": 112,
+    "GAP_FIX_CANDIDATE": 46,
+    "OBSOLETE_SUCCESSOR_CHECK": 2,
+    "PARTIAL_MISSING_PART": 16,
+    "UNKNOWN_TARGETED_VERIFY": 4,
+    "UPSTREAM_ONLY_REFERENCE": 4
   },
-  "status": "P3_REVIEW_READY"
+  "technical_disposition_pr": {
+    "COVERED_REFERENCE_ONLY": 242,
+    "GAP_FIX_CANDIDATE": 48,
+    "NOT_APPLICABLE_ARCHIVE": 71,
+    "OBSOLETE_SUCCESSOR_CHECK": 58,
+    "PARTIAL_MISSING_PART": 4,
+    "SUPERSEDED_SUCCESSOR_CHECK": 132,
+    "UNKNOWN_TARGETED_VERIFY": 2
+  }
 }
