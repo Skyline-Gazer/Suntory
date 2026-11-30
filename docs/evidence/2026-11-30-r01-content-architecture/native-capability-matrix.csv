@@ -1,0 +1,22 @@
+requirement,baseline,native,stability,source,alternatives,evidence,decision,gap
+"content storage & collections","collections+content co-located in theme repo","Content Layer glob()/file() base anywhere on FS","stable@5.0.0","content-loader-reference; glob.js:18-29","shirones template copy","01,02,03",adopt,none
+"entry id/slug generation","removeFileExtension(entry.id)","generateId callback; slug frontmatter wins; /index stripped","stable","utils.js:210-220",—,"02",adopt,"theme factory glue"
+"duplicate identity diagnostics","none","DuplicateContentEntrySlugError = WARN only; winner drifts","stable(behavioral defect)","glob.js:121-124; astro#16695/#17624","theme pre-check fatal","02,10,det-*",adapt,"contract must fail build (D5)"
+"flat markdown","supported","glob pattern","stable",docs,—,"02",adopt,none
+"leaf bundle + index URL","author habit only","index.md stripped to dir id; relative images through astro:assets outside src/","stable","astro:assets; content-assets plugin",—,"02",adopt,none
+"arbitrary attachments","manual public/ placement","no native page-resources equivalent","—",—,"build:done copy / public convention","02 dist-check","adapt(candidate)","D4 open"
+"standalone pages","spec collection + hard routes","user src/pages + collections","stable",routing docs,—,"02 about",adopt,"spec semantics -> R5"
+"multilingual content layout","lang metadata only; no locale routing","i18n routing is page-level; collections via generateId choke point","stable","i18n docs",—,"02,03 ja",adapt,"R2 owns suffix-vs-root (D2)"
+"draft gating","PROD filter duplicated 5x","import.meta.env.PROD native","stable","content-utils.ts:9",—,"02,03",retain->unify,"shared eligible() filter"
+"scheduled/expired","absent","no built-in; date compare at build","—","Hugo buildFuture/Expired contrast",—,"02,03",adapt,"platform trigger (D3)"
+"unlisted/noindex","absent","no built-in per-collection","—",—,—,"02",adapt,"polarity D6/D7"
+"encrypted content + derived surfaces","AES-256-GCM client-side; feed/OG/llms suppression","no native","—","safety.md; content-guide",—,"02(flag)",retain,"R11 threat model"
+"frontmatter cover validation","bare string","image() context helper; fatal on missing","stable","SchemaContext config.d.ts:43-45",—,"04,05",adopt,avif benefit untested
+"image optimization/responsive","build-step lqips + remark width","astro:assets automatic","stable",images guide,—,"02 webp",adopt,—
+"fonts/icons/OG","theme build assets","partial native","stable/partial",—,—,—,retain,R1.5 boundary
+"user data files","ad-hoc JSON","file() JSON/YAML/TOML","stable",docs,—,"02 links",adopt,—
+"external API data","build-time fetchers (GitHub/VNDB)","custom Loader API + digest convention","stable API","loader ref","committed snapshots",—,"adapt","network policy untested; R6/R11"
+"theme distribution & consumption","monorepo copy","Integration API injectRoute/updateConfig + exports","stable","integrations-ref; PoC",astro-theme-provider(reject); init-CLI template(reject mandatory),"01,02,07,08",adopt,"7.4.13 entrypoint vs component naming inconsistency (risk R-2)"
+"user CSS/page extension","edit theme repo","vite alias (rolldown: string only) + user src/pages","stable",vite/Astro docs,—,"02",adopt,—
+"incremental build seam","astro build --force full","experimental.incrementalBuild cacheKey=entry.digest: 205 restored/5 rendered","experimental(7.2.0+, default off)","experimental-flags docs","custom caching engine(banned)","11a-c","adopt as opt-in","R6 owns default; concurrency>1 disables"
+"build determinism","untested","identical outputs incl. images; broken only by duplicate fixtures","—",—,—,"det-a/b",adopt,"fix D5"

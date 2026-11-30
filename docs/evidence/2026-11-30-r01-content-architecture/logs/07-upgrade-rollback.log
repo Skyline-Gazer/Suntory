@@ -1,0 +1,7 @@
+ROLLBACK: user files identical to pre-upgrade
+=== UPGRADE 0.1.0 -> 0.2.0 ===
+user files before (21, sha256): see user-files-before.sha
+after upgrade diff: ONLY package.json + package-lock.json (npm rewrites dep spec to new tarball)
+=== ROLLBACK 0.2.0 -> 0.1.0 ===
+build: 8 pages, dist/_astro about llms.txt posts rss.xml sitemap.xml (llms-full.txt removed)
+user files identical to pre-upgrade (19 content/config files, sha256-verified)

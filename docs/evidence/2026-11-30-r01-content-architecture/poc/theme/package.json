@@ -1,0 +1,28 @@
+{
+  "name": "suntory-theme",
+  "version": "0.1.0",
+  "description": "R1 PoC stub: content-contract integration for the Suntory Astro theme",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./collections": "./src/collections.js",
+    "./collections/*": "./src/collections/*",
+    "./styles/theme.css": "./src/styles/theme.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "src"
+  ],
+  "dependencies": {
+    "github-slugger": "^2.0.0"
+  },
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

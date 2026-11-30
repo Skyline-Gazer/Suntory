@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from "astro:content";
+import { eligible, eligiblePosts } from "../../collections/lifecycle.js";
+
+export async function getStaticPaths() {
+  const now = new Date();
+  const posts = await getCollection("posts");
+  return eligiblePosts(posts, { now, isProd: import.meta.env.PROD }, "renderable").map(
+    ({ post }) => ({
+      params: { slug: post.id },
+      props: { post },
+      // Native experimental incremental build hook (R6 contract): content digest as cacheKey.
+      cacheKey: String(post.digest),
+    }),
+  );
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const life = eligible(post.data, { now: new Date(), isProd: import.meta.env.PROD });
+---
+
+<html>
+  <head>
+    <title>{post.data.title}</title>
+    <meta name="description" content={life.protectedMeta ? "" : post.data.description} />
+    {life.indexed ? <meta name="robots" content="index,follow" /> : <meta name="robots" content="noindex" />}
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
+  </head>
+  <body>
+    <h1>{post.data.title}</h1>
+    <p><time datetime={post.data.published.toISOString()}>{post.data.published.toISOString().slice(0, 10)}</time> · lang={post.data.lang || "default"}</p>
+    <article><Content /></article>
+  </body>
+</html>
