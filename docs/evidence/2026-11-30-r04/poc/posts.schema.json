@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Post title"
+    },
+    "description": {
+      "default": "",
+      "description": "Summary for SEO/feed/index surfaces",
+      "type": "string"
+    },
+    "published": {
+      "description": "Publish date, RFC3339",
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated": {
+      "description": "Last meaningful content change",
+      "type": "string",
+      "format": "date-time"
+    },
+    "draft": {
+      "default": false,
+      "description": "true = excluded from build surfaces",
+      "type": "boolean"
+    },
+    "lang": {
+      "default": "en",
+      "description": "BCP47 content language; omitted = site default",
+      "type": "string"
+    },
+    "translationKey": {
+      "description": "Stable identity shared by all translations of one article",
+      "type": "string"
+    },
+    "tags": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "category": {
+      "default": "",
+      "type": "string"
+    },
+    "image": {
+      "default": "",
+      "description": "Cover, article-relative or site-absolute path",
+      "type": "string"
+    },
+    "slug": {
+      "description": "Overrides the entry id (glob loader reserved field)",
+      "type": "string"
+    },
+    "password": {
+      "default": "",
+      "description": "Non-empty encrypts the body. SENSITIVE: tools must never echo this value",
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "published"
+  ],
+  "additionalProperties": false
+}

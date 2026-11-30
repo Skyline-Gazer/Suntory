@@ -1,0 +1,27 @@
+# R4 PoC self-check output (2026-11-30T02:51:43Z, node v24.22.3)
+
+PASS astro sync generates .astro/collections/posts.schema.json
+PASS schema exposes contract properties
+PASS strict schema: additionalProperties=false
+PASS valid content passes validation
+PASS unknown key detected with key path
+PASS bad date type detected at $.published
+PASS missing required title detected
+PASS second unknown key in same file detected
+PASS validator output never echoes password value
+PASS diagnostics carry path/keyword/hint
+PASS validator run leaves content tree untouched
+PASS agent: create from template validates
+PASS agent: update title validates
+PASS agent: rename (identity = file path) validates
+PASS agent: delete restores valid tree
+PASS build emits dist/content-index.json
+PASS translation pair linked by translationKey
+PASS draft excluded from index
+PASS encrypted post flagged, description redacted
+PASS index never contains password value
+PASS slug frontmatter overrides entry id
+PASS index is deterministic across builds (byte-identical)
+PASS no network APIs in validate/index tooling
+
+SELF-CHECK PASSED

@@ -1,0 +1,34 @@
+{
+  "target": "scripts/fixtures/invalid",
+  "ok": false,
+  "diagnostics": [
+    {
+      "file": "scripts/fixtures/invalid/bad-type.md",
+      "path": "$.published",
+      "keyword": "format",
+      "message": "must match format \"date-time\"",
+      "hint": "use RFC3339, e.g. 2026-01-31T09:30:00Z"
+    },
+    {
+      "file": "scripts/fixtures/invalid/missing-title.md",
+      "path": "$",
+      "keyword": "required",
+      "message": "must have required property 'title'",
+      "hint": "add this required field"
+    },
+    {
+      "file": "scripts/fixtures/invalid/redact-check.md",
+      "path": "$.unknownKey",
+      "keyword": "additionalProperties",
+      "message": "must NOT have additional properties",
+      "hint": "unknown key; check spelling against the schema/docs"
+    },
+    {
+      "file": "scripts/fixtures/invalid/unknown-key.md",
+      "path": "$.categry",
+      "keyword": "additionalProperties",
+      "message": "must NOT have additional properties",
+      "hint": "unknown key; check spelling against the schema/docs"
+    }
+  ]
+}
