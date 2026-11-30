@@ -2,28 +2,28 @@
 > r01-consumer@0.0.1 build
 > astro build
 
-11:38:39 [suntory-theme] suntory-theme 0.1.0: content contract routes injected
-11:38:41 [content] Syncing content
-11:38:41 [WARN] [glob-loader] **posts** contains multiple entries with the same slug: `dup-test`. Slugs must be unique.
+13:21:28 [suntory-theme] suntory-theme 0.1.0: content contract routes injected
+13:21:29 [content] Syncing content
+13:21:29 [WARN] [glob-loader] **posts** contains multiple entries with the same slug: `dup-test`. Slugs must be unique.
 
 Entries: 
-- content/posts/dup/index.md
 - content/posts/duplicate-a.md
-11:38:41 [content] Synced content
-11:38:41 [types] Generated 2.16s
-11:38:41 [build] output: "static"
-11:38:41 [build] mode: "static"
-11:38:41 [build] directory: /tmp/r01-poc/consumer/dist/
-11:38:41 [build] Collecting build info...
-11:38:41 [build] ✓ Completed in 2.37s.
-11:38:41 [build] Building static entrypoints...
-11:38:42 [ERROR] [vite] ✗ Build failed in 570ms
+- content/posts/dup/index.md
+13:21:29 [content] Synced content
+13:21:29 [types] Generated 822ms
+13:21:29 [build] output: "static"
+13:21:29 [build] mode: "static"
+13:21:29 [build] directory: /home/ian/workspace/.r01-poc-run/consumer/dist/
+13:21:29 [build] Collecting build info...
+13:21:29 [build] ✓ Completed in 889ms.
+13:21:29 [build] Building static entrypoints...
+13:21:29 [ERROR] [vite] ✗ Build failed in 150ms
 [ImageNotFound] Could not find requested image `./nope.png`. Does it exist?
   Hint:
     This is often caused by a typo in the image path. Please make sure the file exists, and is spelled correctly.
   Error reference:
     https://docs.astro.build/en/reference/errors/image-not-found/
   Location:
-    /tmp/r01-poc/consumer/node_modules/astro/dist/content/vite-plugin-content-assets.js:34:13
+    /home/ian/workspace/.r01-poc-run/consumer/node_modules/astro/dist/content/vite-plugin-content-assets.js:34:13
   Stack trace:
-    at PluginContextImpl.handler (file:///tmp/r01-poc/consumer/node_modules/astro/dist/content/vite-plugin-content-assets.js:34:13)
+    at PluginContextImpl.handler (file:///home/ian/workspace/.r01-poc-run/consumer/node_modules/astro/dist/content/vite-plugin-content-assets.js:34:13)

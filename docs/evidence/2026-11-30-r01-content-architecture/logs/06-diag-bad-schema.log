@@ -2,13 +2,13 @@
 > r01-consumer@0.0.1 build
 > astro build
 
-11:38:56 [suntory-theme] suntory-theme 0.1.0: content contract routes injected
-11:38:58 [content] Syncing content
-11:38:58 [WARN] [glob-loader] **posts** contains multiple entries with the same slug: `dup-test`. Slugs must be unique.
+13:21:31 [suntory-theme] suntory-theme 0.1.0: content contract routes injected
+13:21:32 [content] Syncing content
+13:21:32 [WARN] [glob-loader] **posts** contains multiple entries with the same slug: `dup-test`. Slugs must be unique.
 
 Entries: 
-- content/posts/duplicate-a.md
 - content/posts/dup/index.md
+- content/posts/duplicate-a.md
 [InvalidContentEntryDataError] posts → broken data does not match collection schema.
 
   published**: **published: Expected type `"date"`, received `"object"`
@@ -18,7 +18,7 @@ Entries:
   Error reference:
     https://docs.astro.build/en/reference/errors/invalid-content-entry-data-error/
   Location:
-    /tmp/r01-poc/consumer/content/posts/broken.md:0:0
+    /home/ian/workspace/.r01-poc-run/consumer/content/posts/broken.md:0:0
   Stack trace:
-    at getEntryData (/tmp/r01-poc/consumer/node_modules/astro/dist/content/utils.js:83:15)
-    at async eval (/tmp/r01-poc/consumer/node_modules/astro/dist/content/loaders/glob.js:231:6)
+    at getEntryData (/home/ian/workspace/.r01-poc-run/consumer/node_modules/astro/dist/content/utils.js:83:15)
+    at async eval (/home/ian/workspace/.r01-poc-run/consumer/node_modules/astro/dist/content/loaders/glob.js:231:6)

@@ -1,0 +1,83 @@
+PASS	gate-negative-self-test	
+PASS	pack-0.1.0	
+PASS	pack-0.2.0	
+PASS	npm-install	
+PASS	dep-spec-exact	
+PASS	dep-resolved-slugger	
+PASS	dep-resolved-astro	
+PASS	dep-resolved-check	
+PASS	dep-resolved-typescript	
+PASS	build-run1	
+PASS	build-pages-8	
+PASS	dist-posts/hello-world/index.html	dist/posts/hello-world/index.html
+PASS	dist-posts/guide/index.html	dist/posts/guide/index.html
+PASS	dist-posts/ja/hello-world/index.html	dist/posts/ja/hello-world/index.html
+PASS	dist-about/index.html	dist/about/index.html
+PASS	dist-llms.txt	dist/llms.txt
+PASS	dist-rss.xml	dist/rss.xml
+PASS	dist-sitemap.xml	dist/sitemap.xml
+PASS	bundle-cover-optimized	
+PASS	attachment-not-published	dist/posts/guide/attachment.pdf absent
+PASS	prod-hidden-draft-post	dist/posts/draft-post/index.html absent
+PASS	prod-hidden-scheduled-post	dist/posts/scheduled-post/index.html absent
+PASS	prod-hidden-expired-post	dist/posts/expired-post/index.html absent
+PASS	unlisted-html-exists	dist/posts/unlisted-post/index.html
+PASS	sitemap-excludes-unlisted	
+PASS	sitemap-excludes-noindex	
+PASS	sitemap-excludes-protected	
+PASS	sitemap-has-listed	
+PASS	html-noindex-meta	
+PASS	html-protected-noindex-meta	
+PASS	html-listed-index-meta	
+PASS	rss-includes-protected-title	
+PASS	rss-excludes-unlisted	
+PASS	rss-excludes-draft	
+PASS	llms-excludes-unlisted	
+PASS	dev-draft-200	
+PASS	dev-scheduled-200	
+PASS	dev-expired-200	
+PASS	dev-unlisted-200	
+PASS	dev-rss-has-draft	
+PASS	dev-rss-has-scheduled	
+PASS	dev-rss-has-expired	
+PASS	dev-rss-excludes-unlisted	
+PASS	diag-missing-body-image-fails-build	exit=1
+PASS	diag-missing-body-image-code	
+PASS	diag-missing-cover-fails-build	exit=1
+PASS	diag-missing-cover-code	
+PASS	diag-bad-schema-fails-build	exit=1
+PASS	diag-bad-schema-code	
+PASS	dup-cold-build	
+PASS	dup-warm-build	
+PASS	dup-warm-build-warns	
+PASS	dup-two-builds-observed	
+PASS	det-build-1	
+PASS	det-build-2	
+PASS	determinism-det-a-eq-det-b	537c39a5ce28218fa1f878a6ebe11a114c8df2a56840314c008ee1da302bce0d
+PASS	scale-build	
+PASS	scale-pages-207	
+PASS	upgrade-install	
+PASS	upgrade-dep-spec	
+PASS	upgrade-build	
+PASS	upgrade-new-route	dist/llms-full.txt
+PASS	manifest-file-set-stable	7bef542e5879e644446a4f809d75a1ee  -
+PASS	upgrade-user-files-unchanged	
+PASS	upgrade-config-unchanged	
+PASS	upgrade-src-unchanged	
+PASS	upgrade-package-json-changed	
+PASS	rollback-install	
+PASS	rollback-build	
+PASS	rollback-route-removed	dist/llms-full.txt absent
+PASS	rollback-user-files-unchanged	
+PASS	rollback-config-unchanged	
+PASS	pnpm-install	
+PASS	pnpm-build	
+PASS	pnpm-pages-207	
+PASS	inc-cold-build	
+PASS	inc-edit-build	
+PASS	incremental-restored-205	205
+PASS	incremental-rendered-5	5
+PASS	incremental-rendered-post	
+PASS	astro-check-exit	
+PASS	astro-check-zero-errors	
+GATE	PASS	pass=82 fail=0

@@ -4,9 +4,9 @@
 
 | # | Requirement | Baseline | Native Astro 7.4.13 | Stability | Source | Alternatives | Evidence | Decision | Gap / 备注 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 内容存储与集合 | 集合定义+内容同在主题仓（src/content.config.ts） | Content Layer `glob()`/`file()`，base 任意 FS 位置 | Stable（5.0.0+） | content-loader-reference；glob.js:18-29 | shirones 模板复制 | 01,02 | **Adopt** | 无 |
+| 1 | 内容存储与集合 | 集合定义+内容同在主题仓（src/content.config.ts） | Content Layer `glob()`/`file()`，base 任意 FS 位置 | Stable（5.0.0+） | content-loader-reference；glob.js:18-29 | shirones 模板复制 | 01,02,03 | **Adopt** | 无 |
 | 2 | entry id/slug 生成 | removeFileExtension(entry.id)；slug 字段被 schema 忽略路径 | `generateId` 回调；默认 frontmatter `slug` 优先、`/index` 剥离 | Stable | utils.js:210-220；docs | — | 02 | **Adopt** | 主题提供 locale-aware 工厂（胶水） |
-| 3 | 重复身份诊断 | 无 | `DuplicateContentEntrySlugError` **仅 WARN**；胜出者跨构建漂移 | Stable(行为缺陷) | glob.js:121-124；astro#16695/#17624 | 自研 pre-check | 02,10,det-* | **Adapt** | 契约 fatal 化（D5） |
+| 3 | 重复身份诊断 | 无 | `DuplicateContentEntrySlugError` **仅 WARN**，且冷构建可**完全静默**（仅当 `node_modules/.astro` 已有同 id 条目才告警）；胜出者跨构建漂移 | Stable(行为缺陷) | glob.js:121-124；astro#16695/#17624 | 自研 pre-check | 02,10-dup-*,det-* | **Adapt** | 契约 fatal 化（D5），不得依赖原生告警 |
 | 4 | Flat Markdown | 支持（posts 平铺） | glob pattern 任意 | Stable | docs | — | 02 | **Adopt** | 无 |
 | 5 | Leaf bundle（目录+index+相对图） | 作者习惯使然，非契约 | index.md→目录 id；正文/image() 相对图进 astro:assets 管线（src/ 外亦可） | Stable | astro:assets；vite-plugin-content-assets | Hugo compat layer（禁） | 02,04,05 | **Adopt** | 无 |
 | 6 | 任意附件（pdf 等） | 无（public/ 手放） | **无原生等价**（无 page resources） | — | — | build:done copy / public 约定 | 02(dist 检查) | **Adapt**（候选 copy） | D4 未决 |
@@ -26,4 +26,4 @@
 | 20 | 增量构建接缝 | `astro build --force` 全量 | `experimental.incrementalBuild` + `cacheKey=entry.digest` | **Experimental**（7.2.0+，默认 off） | experimental-flags docs | 缓存分层自研 | 11a-c(205/5) | **Adopt as opt-in** | 默认值属 R6/Owner |
 | 21 | 构建确定性 | 未测 | 相同输入全等输出（重复 fixture 除外） | — | — | — | det-a/b | 验证通过 | D5 联动 |
 
-汇总：Adopt=10、Adapt=8、Retain=2、Reject=2 项机制；实验性仅 1 项（incrementalBuild，opt-in）。所有 Adopt/Adapt 决策均有 PoC 实测编号；Retain 项引产品锚点。
+汇总（21 行逐行清点）：Adopt=11（#1,2,4,5,7,13,14,16,18,19,20，其中 #20 为 opt-in）、Adapt=6（#3,6,8,10,11,17）、Retain=3（#9,12,15）、Reject=0 行（#18 行内另有 2 个被拒替代机制：astro-theme-provider、shirones CLI）、仅验证=1（#21）。实验性仅 1 项（incrementalBuild，opt-in）。所有 Adopt/Adapt 决策均有 PoC 实测编号；Retain 项引产品锚点。

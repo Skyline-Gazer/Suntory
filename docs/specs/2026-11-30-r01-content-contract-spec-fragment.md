@@ -67,23 +67,36 @@ description: string = ""
 ## CC-3 身份、URL、资源解析
 
 - **ID** = entry.id（集合内路径派生，含 locale 前缀）。**单源**：URL `/posts/<id>/`、feed `<guid>`、llms 链接、incremental cacheKey 全由它派生（PoC 实测链）。
-- **冲突**：重复 id（同 slug 双路径/双 locale 同 slug）**必须 fatal**（D5，PoC 实测 Astro 仅 WARN 且非确定胜出）。
+- **身份区分（规范表）**：
+
+  | 概念 | 定义 | 变更语义 | 禁止 |
+  |---|---|---|---|
+  | `entry.id` | 路径派生稳定键（去扩展名、剥 `/index`、locale 根保留）；frontmatter `slug` 优先 | 移动/改 slug = 改 id = 改 URL | 不得以 URL/slug/translationKey 作存储键 |
+  | `slug` | 作者 URL 别名（进入 generateId） | 同 id 行 | 不得与 id 混用为同一概念 |
+  | URL | `/posts/<id>/`（拓扑归 R5） | 随 id；alias 归 R5 | 出口不得自行拼接路径 |
+  | `translationKey` | 译文组键（默认=id 去 locale 根；R2 定名） | 只换组，不改 id/URL | 不得用于 URL |
+  | feed GUID | `urn:post:<id>` | 随 id；改名=新 GUID（RH-08，R8 裁决） | 不得由 title/日期生成 |
+  | cacheKey | `entry.digest` | 内容变即变 | 不得复用 id 作缓存键 |
+
+  派生边仅限：id→URL、id→GUID、id→cacheKey 种子、id+locale→默认 translationKey。同键异 slug（多语译文）与异键同 slug（不同 locale 根）均为合法形态（实测）。
+- **冲突**：重复 id（同 slug 双路径/双 locale 同 slug）**必须 fatal**（D5，PoC 实测：冷构建可完全静默、仅 warm store 才 WARN，胜出者非确定漂移——实现不得依赖 Astro 告警）。
 - **URL 前缀/分页/i18n 拓扑**：R5/R2/R8 管辖；本契约只锁定「id 不含扩展名、index 已剥离、locale 根显式保留」。
-- **资源解析优先级**：`http(s)//` 外链原样 → `/`-rooted 走 `public/` 与部署 base → 相对路径按 entry `filePath` 解析进 `astro:assets`（正文图片与 `image()` 字段均实测）；主题资产仅包内 exports；**附件**解析规则待 D4（候选：build:done copy → `/posts/<id>/<file>`）。
+- **资源解析优先级**：`http(s)//` 外链原样 → `/`-rooted 走 `public/` 与部署 base → 相对路径按 entry `filePath` 解析进 `astro:assets`（正文图片与 `image()` 字段均实测）；主题资产仅包内 exports；**附件**解析规则待 D4（候选：build:done copy → `/posts/<id>/<file>`），受保护内容的附件**永不 copy**。
 - **缺失资源**：图片=构建期 fatal（`[ImageNotFound]`）；非图片链接=构建期告警清单（copy 方案落地后转 fatal，D4 联动）。
 
 ## CC-4 生命周期与出口资格（normative 摘要）
 
 `renderable = ¬draft ∧ ¬(published>now) ∧ ¬(expiresAt≤now)`（prod）
 `listed = renderable ∧ ¬unlisted`
-`indexed = listed ∧ ¬noindex`
-- HTML=renderable；RSS/Atom 与 LLM index（llms.txt/llms-full.txt）=listed（noindex 极性=D7）；Sitemap=indexed；Search 索引=HTML 可达 ∧ robots 允许。
+`indexed = listed ∧ ¬noindex ∧ ¬protected`（protected = password 非空）
+- HTML=renderable；RSS/Atom 与 LLM index（llms.txt/llms-full.txt）=listed（noindex 极性=D7）；Sitemap=indexed；Search 索引=HTML 可达 ∧ robots 允许（**PoC 未测，NOT_VERIFIED**，R2/R6）。
+- 受保护（password）页：HTML 可达并 `robots:noindex`，sitemap 移除，feed/llms 仅标题+日期；其 bundle 附件**永不发布**（附件 copy 步骤必须以 password 过滤，R11 containment 前置）。
 - dev 全可见（草稿预览语义）。
 - **保密性声明**：noindex/unlisted/robots 均非保密手段；`password` 为静态防君子机制（继承 safety.md），真敏感内容不入仓。
 
 ## CC-5 加密内容派生面（继承产品政策）
 
-HTML 标题/日期可见、正文客户端解密；RSS/Atom 仅标题+日期（摘要空）；llms 摘要空或排除；OG/JSON-LD/meta description 用「受保护」提示语；sitemap 移除文章 URL（现产品值）；相册受保护页同理。**禁止**：派生面出现明文正文、口令、提示语之外的元数据。
+HTML 标题/日期可见、正文客户端解密；RSS/Atom 仅标题+日期（摘要空）；llms 摘要空或排除；OG/JSON-LD/meta description 用「受保护」提示语；sitemap 移除文章 URL（现产品值，PoC 实测）；相册受保护页同理；**受保护页 bundle 附件不发布**（copy 方案安全前置）。**禁止**：派生面出现明文正文、口令、提示语之外的元数据。封面图经 `astro:assets` 进入 `/_astro/` 后不随 password 隐藏（公开），是否改用占位图属 R8/R11 开放项。
 
 ## CC-6 输出面（HTML / Feed / Sitemap / Search / LLM）
 

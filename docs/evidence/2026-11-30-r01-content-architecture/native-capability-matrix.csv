@@ -1,7 +1,7 @@
 requirement,baseline,native,stability,source,alternatives,evidence,decision,gap
 "content storage & collections","collections+content co-located in theme repo","Content Layer glob()/file() base anywhere on FS","stable@5.0.0","content-loader-reference; glob.js:18-29","shirones template copy","01,02,03",adopt,none
 "entry id/slug generation","removeFileExtension(entry.id)","generateId callback; slug frontmatter wins; /index stripped","stable","utils.js:210-220",—,"02",adopt,"theme factory glue"
-"duplicate identity diagnostics","none","DuplicateContentEntrySlugError = WARN only; winner drifts","stable(behavioral defect)","glob.js:121-124; astro#16695/#17624","theme pre-check fatal","02,10,det-*",adapt,"contract must fail build (D5)"
+"duplicate identity diagnostics","none","DuplicateContentEntrySlugError = WARN only, and cold builds can be fully silent (warns only when node_modules/.astro already holds the same id); winner drifts","stable(behavioral defect)","glob.js:121-124; astro#16695/#17624","theme pre-check fatal","02,10-dup-*,det-*",adapt,"contract must fail build (D5); do not rely on the native warning"
 "flat markdown","supported","glob pattern","stable",docs,—,"02",adopt,none
 "leaf bundle + index URL","author habit only","index.md stripped to dir id; relative images through astro:assets outside src/","stable","astro:assets; content-assets plugin",—,"02",adopt,none
 "arbitrary attachments","manual public/ placement","no native page-resources equivalent","—",—,"build:done copy / public convention","02 dist-check","adapt(candidate)","D4 open"

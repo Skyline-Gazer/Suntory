@@ -3,15 +3,18 @@
 // Policy proposal (Owner decision pending):
 //   renderable = !draft && !scheduled && !expired            (HTML page exists)
 //   listed     = renderable && !unlisted                       (listings, feeds, llms index)
-//   indexed    = listed && !noindex                            (sitemap)
-//   protected  = password set (derived surfaces degrade; never emit body)
+//   indexed    = listed && !noindex && !protected              (robots index + sitemap)
+//   protected  = password set (derived surfaces degrade; never emit body;
+//                never indexed, never copied as a public attachment — D5/RH-20)
 export function eligible(data, { now, isProd }) {
   const scheduled = data.published ? now < data.published : false;
   const expired = data.expiresAt ? now >= data.expiresAt : false;
+  const protectedMeta = Boolean(data.password);
   const renderable = !(isProd && (data.draft || scheduled || expired));
   const listed = renderable && !data.unlisted;
-  const indexed = listed && !data.noindex;
-  const protectedMeta = Boolean(data.password);
+  // Protected pages stay reachable at their URL but are never indexed (robots noindex,
+  // sitemap URL removed), matching the product's encrypted-page policy (CC-5).
+  const indexed = listed && !data.noindex && !protectedMeta;
   return { scheduled, expired, renderable, listed, indexed, protectedMeta };
 }
 
