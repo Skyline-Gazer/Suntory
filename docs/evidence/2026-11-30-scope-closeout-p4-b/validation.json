@@ -1,6 +1,6 @@
 {
-  "total": 37,
-  "passed": 37,
+  "total": 62,
+  "passed": 62,
   "failed": 0,
   "skipped": 0,
   "frozen_p2_sha": "b9f1d003f7cb9b44c2b26bace13abcc5592f423a",
@@ -64,6 +64,12 @@
       "check": "Frozen P2 gate dispositions carried forward unchanged (derived wording only)",
       "result": "PASS",
       "detail": "drift=[]"
+    },
+    {
+      "id": "C-INV-GATE-APPLICABILITY",
+      "check": "Exact applicability counts: 24 REQUIRED_SECURITY / 7 REQUIRED_ARCH / 2 DEFERRED / 1 REMOVAL_VERIFICATION / 6 NOT_APPLICABLE_WITH_REASON",
+      "result": "PASS",
+      "detail": "{'REQUIRED_SECURITY': 24, 'REQUIRED_ARCH': 7, 'DEFERRED': 2, 'REMOVAL_VERIFICATION': 1, 'NOT_APPLICABLE_WITH_REASON': 6}"
     },
     {
       "id": "C-CLASS-01",
@@ -133,7 +139,7 @@
     },
     {
       "id": "C-OD10-OPEN",
-      "check": "P4B-T05: ICR-OD-10 OPEN/UNAPPROVED; C3 never a prerequisite of SP-09",
+      "check": "P4B-T05: ICR-OD-10 OPEN/UNAPPROVED; C3 never a prerequisite of SP-09 execution (acceptance constraint is B-F1.2)",
       "result": "PASS",
       "detail": ""
     },
@@ -180,6 +186,54 @@
       "detail": ""
     },
     {
+      "id": "C-DEC-GATE-COMPLETE",
+      "check": "B-F1: every blocked_gates/blocks_individual_poc_acceptance relation is an executable edge or acceptance predicate",
+      "result": "PASS",
+      "detail": "missing=[] predicate=[]"
+    },
+    {
+      "id": "C-DEC-OD03-SP0506",
+      "check": "B-F1.2: OD-03 constrains SP-05/SP-06 final acceptance",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-DEC-OD10-SP09",
+      "check": "B-F1.2: ICR-OD-10 constrains SP-09 final contract acceptance",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-DEC-NO-EXEC-BLOCK",
+      "check": "B-F1: no decision blocks a candidate experiment start or candidate evidence node",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "C-AGG-EDGES",
+      "check": "B-F1.4: aggregate membership matches the graph exactly (TSV <-> member edges)",
+      "result": "PASS",
+      "detail": "only-graph=[] only-tsv=[]"
+    },
+    {
+      "id": "C-AGG-CONDITIONS",
+      "check": "B-F1.4: every aggregate member satisfies the aggregate's applicability condition",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "C-SEC-FIX-REGRESSION",
+      "check": "B-F1.5: security subgates require AUTH-08 regression evidence, not raw execution",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-OD07-GATEB-ONLY",
+      "check": "B-F1.4: P2-NEW-OD-07 (TRIM-TODO) blocks Gate B only, never SPEC",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
       "id": "C-XREG-GATE",
       "check": "Every REQUIRED_SECURITY gate binds a security subgate (process gates G-P11-01/02 excepted)",
       "result": "PASS",
@@ -211,7 +265,7 @@
     },
     {
       "id": "C-F55-RECONCILED",
-      "check": "P4B-T13: F-55 activation reconciled with P1 (site-config default-off), both-state acceptance, SEC-R11-02 before enable",
+      "check": "P4B-MC-02: F-55 config form OPEN (both candidates unapproved), default-off + two-state acceptance + SEC-R11-02 pre-enable kept, tied to P2-NEW-OD-04",
       "result": "PASS",
       "detail": ""
     },
@@ -226,6 +280,102 @@
       "check": "P4B-T09: all 84 frozen P2 edges remain represented as integrated paths (no cycle removed by dropping a dependency)",
       "result": "PASS",
       "detail": "dropped=[]"
+    },
+    {
+      "id": "C-MUT-01",
+      "check": "B-F1.6 mutation: removing C2-AVAIL -> SP-08-START fails the bound predicate (C2 scope)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-02",
+      "check": "B-F1.6 mutation: removing Q-SP-QUALIFIED -> SP-10-SECURITY-ACCEPTED fails the bound predicate (Q-SP binding)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-03",
+      "check": "B-F1.6 mutation: removing OD-01-DECIDED -> SP-10-SECURITY-ACCEPTED fails the bound predicate (OD-01 binding)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-04",
+      "check": "B-F1.6 mutation: removing SP-10-SECURITY-ACCEPTED -> SP-10-ACCEPTED fails the bound predicate (subgate blocks gate)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-05",
+      "check": "B-F1.6 mutation: removing SP-07-BASE-ACCEPTED -> SP-07-INCR-START fails the bound predicate (BASE->INCR)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-06",
+      "check": "B-F1.6 mutation: removing SP-10-ATTACHMENT-PROBE -> ICR-OD-05-EVIDENCE fails the bound predicate (probe chain)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-07",
+      "check": "B-F1.6 mutation: removing ICR-OD-05-EVIDENCE -> ICR-OD-05-DECIDED fails the bound predicate (evidence->decision)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-08",
+      "check": "B-F1.6 mutation: removing ICR-OD-05-DECIDED -> SP-10-ACCEPTED fails the bound predicate (decision->final acceptance)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-09",
+      "check": "B-F1.6 mutation: removing RELEASE -> G-P11-44-POST-RELEASE fails the bound predicate (post-release smoke)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-10",
+      "check": "B-F1.6 mutation: removing SP-10-ACCEPTED -> OVERALL-POC-ACCEPTANCE fails the bound predicate (overall completeness)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-11",
+      "check": "B-F1.6 mutation: removing Q-FIXTURE-AVAIL -> SP-10-SECURITY-ACCEPTED fails the bound predicate (legacy fixtures)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-12",
+      "check": "B-F1.6 mutation: removing OD-03-DECIDED -> SP-05-ACCEPTED fails the bound predicate (decision gate predicate)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-13",
+      "check": "B-F1.6 mutation: removing OD-03-DECIDED -> DECISION-PRE-SPEC fails the bound predicate (aggregate member)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-14",
+      "check": "B-F1.6 mutation: removing SEC-FIX-REGRESSION-PASSED -> SP-12-SECURITY-ACCEPTED fails the bound predicate (regression evidence gate)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-15",
+      "check": "B-F1.6 mutation: removing ICR-OD-10-DECIDED -> SP-09-ACCEPTED fails the bound predicate (OD-10 contract acceptance)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-MUT-16",
+      "check": "B-F1.6 mutation: removing AUTH-01 -> AUTH-05 fails the bound predicate (auth prerequisite)",
+      "result": "PASS",
+      "detail": ""
     }
   ]
 }

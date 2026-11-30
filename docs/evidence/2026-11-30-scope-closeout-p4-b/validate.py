@@ -147,6 +147,14 @@ def main():
         results.append(dict(id="C-INV-08", check="16 E1/E2", result="SKIPPED", detail="frozen dir unavailable"))
         results.append(dict(id="C-INV-09", check="50 native capabilities", result="SKIPPED", detail="frozen dir unavailable"))
         results.append(dict(id="C-INV-10", check="frozen gate drift", result="SKIPPED", detail="frozen dir unavailable"))
+    # B-F3 (P4B-MC-03): full enumeration of applicability values
+    app = defaultdict(int)
+    for g in gates:
+        app[g["p2_applicability"]] += 1
+    check("C-INV-GATE-APPLICABILITY", "Exact applicability counts: 24 REQUIRED_SECURITY / 7 REQUIRED_ARCH / 2 DEFERRED / 1 REMOVAL_VERIFICATION / 6 NOT_APPLICABLE_WITH_REASON",
+          dict(app) == {"REQUIRED_SECURITY": 24, "REQUIRED_ARCH": 7, "DEFERRED": 2,
+                        "REMOVAL_VERIFICATION": 1, "NOT_APPLICABLE_WITH_REASON": 6},
+          str(dict(app)))
 
     # ---- graph structure --------------------------------------------------
     bad_endpoints = [(e["edge_id"], e["from_node"], e["to_node"]) for e in edges
@@ -237,10 +245,11 @@ def main():
           and reachable(adj, "SP-07-INCR-EXECUTED", "ICR-OD-08-DECIDED")
           and not reachable(adj, "ICR-OD-08-DECIDED", "SP-07-INCR-START"))
     od10 = dec.get("ICR-OD-10", {})
-    check("C-OD10-OPEN", "P4B-T05: ICR-OD-10 OPEN/UNAPPROVED; C3 never a prerequisite of SP-09",
+    check("C-OD10-OPEN", "P4B-T05: ICR-OD-10 OPEN/UNAPPROVED; C3 never a prerequisite of SP-09 execution (acceptance constraint is B-F1.2)",
           od10.get("status_after_p2") == "UNAPPROVED"
-          and not reachable(adj, "C3-EXECUTED", "SP-09-ACCEPTED")
-          and not reachable(adj, "C3-AVAIL", "SP-09-START"))
+          and not reachable(adj, "C3-EXECUTED", "SP-09-START")
+          and not reachable(adj, "C3-AVAIL", "SP-09-START")
+          and ("ICR-OD-10-DECIDED", "SP-09-ACCEPTED") in edge_pairs)
 
     qsp_anc = ancestors(adj, "Q-SP-QUALIFIED")
     check("C-QSP-INDEP", "P4B-T06: Q-SP qualification has no Q-PKG/C1 ancestry (only ICR-OD-11)",
@@ -250,7 +259,8 @@ def main():
     for d in ("OD-01-DECIDED", "ICR-OD-11-DECIDED"):
         for t in adj.get(d, ()):
             if nodes[t]["node_class"] in ("EXPERIMENT_START", "CANDIDATE_EVIDENCE") or (
-                    t.endswith("-ACCEPTED") and "SECURITY" not in t):
+                    t.endswith("-ACCEPTED") and "SECURITY" not in t
+                    and t not in ("SP-10-ACCEPTED", "SP-12-ACCEPTED")):
                 sec_bad.append((d, t))
     check("C-SEC-BINDING", "P4B-T06: OD-01/ICR-OD-11 bind only security subgate acceptance, AUTH-08, Q-SP and SPEC/Gate B aggregates",
           not sec_bad, str(sec_bad))
@@ -288,6 +298,66 @@ def main():
           and set(agg_of.get("ICR-OD-05", [])) >= {"DECISION-POC-DEPENDENT"}
           and set(agg_of.get("ICR-OD-08", [])) >= {"DECISION-POC-DEPENDENT"}
           and set(agg_of.get("ICR-OD-10", [])) >= {"DECISION-POC-DEPENDENT"})
+
+    # ---- B-F1 (P4B-MC-01): decision / gate consistency --------------------
+    dec_missing, dec_pred = [], []
+    for d in decisions:
+        if d["blocks_individual_poc_acceptance"] != "YES":
+            continue
+        for g in (x.strip() for x in d["blocked_gates"].split(",")):
+            if g in G12:
+                if (f"{d['decision_id']}-DECIDED", f"{g}-ACCEPTED") not in edge_pairs:
+                    dec_missing.append((d["decision_id"], g))
+            elif g == "SP-07-INCR":
+                if not (reachable(adj, "SP-07-INCR-EXECUTED", "ICR-OD-08-DECIDED")
+                        and ("ICR-OD-08-DECIDED", "SPEC") in edge_pairs
+                        and ("ICR-OD-08-DECIDED", "GATE-B") in edge_pairs):
+                    dec_pred.append((d["decision_id"], g, "evidence->decision->SPEC/GateB"))
+            elif g == "Q-PKG":
+                if d["blocking_class"] != "AUTHORIZATION_ONLY" or len(auth) != 8:
+                    dec_pred.append((d["decision_id"], g, "authorization-ledger predicate"))
+    check("C-DEC-GATE-COMPLETE", "B-F1: every blocked_gates/blocks_individual_poc_acceptance relation is an executable edge or acceptance predicate",
+          not dec_missing and not dec_pred, f"missing={dec_missing} predicate={dec_pred}")
+    check("C-DEC-OD03-SP0506", "B-F1.2: OD-03 constrains SP-05/SP-06 final acceptance",
+          ("OD-03-DECIDED", "SP-05-ACCEPTED") in edge_pairs and ("OD-03-DECIDED", "SP-06-ACCEPTED") in edge_pairs)
+    check("C-DEC-OD10-SP09", "B-F1.2: ICR-OD-10 constrains SP-09 final contract acceptance",
+          ("ICR-OD-10-DECIDED", "SP-09-ACCEPTED") in edge_pairs)
+    exec_block = []
+    for n, r in nodes.items():
+        if r["node_class"] == "OWNER_DECISION":
+            for t in adj.get(n, ()):
+                if nodes[t]["node_class"] in ("EXPERIMENT_START", "CANDIDATE_EVIDENCE"):
+                    exec_block.append((n, t))
+    check("C-DEC-NO-EXEC-BLOCK", "B-F1: no decision blocks a candidate experiment start or candidate evidence node",
+          not exec_block, str(exec_block))
+    member_edges = {(s, t) for s, t in edge_pairs if s.endswith("-DECIDED") and t.startswith("DECISION-")}
+    tsv_members = {(f"{r['member_decision_id']}-DECIDED", r["aggregate_node"]) for r in aggregates}
+    check("C-AGG-EDGES", "B-F1.4: aggregate membership matches the graph exactly (TSV <-> member edges)",
+          member_edges == tsv_members, f"only-graph={sorted(member_edges - tsv_members)[:5]} only-tsv={sorted(tsv_members - member_edges)[:5]}")
+    agg_cond_bad = []
+    for r in aggregates:
+        d = dec.get(r["member_decision_id"])
+        if not d:
+            continue
+        agg = r["aggregate_node"]
+        ok = ({"DECISION-PRE-SPEC": d["decision_timing"] == "PRE_SPEC",
+               "DECISION-POC-DEPENDENT": d["decision_timing"] == "POC_DEPENDENT",
+               "DECISION-SECURITY": d["blocks_security_subgate"] == "YES",
+               "DECISION-MIGRATION-BASIC": "MIGRATION_SUBPROBLEM" in d["blocking_class"]}.get(agg, True))
+        if not ok:
+            agg_cond_bad.append((agg, r["member_decision_id"]))
+    check("C-AGG-CONDITIONS", "B-F1.4: every aggregate member satisfies the aggregate's applicability condition",
+          not agg_cond_bad, str(agg_cond_bad))
+    check("C-SEC-FIX-REGRESSION", "B-F1.5: security subgates require AUTH-08 regression evidence, not raw execution",
+          ("SEC-FIX-EXECUTED", "SEC-FIX-REGRESSION-PASSED") in edge_pairs
+          and ("SEC-FIX-REGRESSION-PASSED", "SP-10-SECURITY-ACCEPTED") in edge_pairs
+          and ("SEC-FIX-REGRESSION-PASSED", "SP-12-SECURITY-ACCEPTED") in edge_pairs
+          and ("SEC-FIX-EXECUTED", "SP-10-SECURITY-ACCEPTED") not in edge_pairs
+          and ("SEC-FIX-EXECUTED", "SP-12-SECURITY-ACCEPTED") not in edge_pairs)
+    check("C-OD07-GATEB-ONLY", "B-F1.4: P2-NEW-OD-07 (TRIM-TODO) blocks Gate B only, never SPEC",
+          ("P2-NEW-OD-07-DECIDED", "GATE-B") in edge_pairs
+          and ("P2-NEW-OD-07-DECIDED", "SPEC") not in edge_pairs
+          and not ({"DECISION-PRE-SPEC"} & set(agg_of.get("P2-NEW-OD-07", []))))
 
     sec_gate_bad = []
     for g in gates:
@@ -328,9 +398,13 @@ def main():
           "no Q-PKG" in qsp_row["gate_prerequisite"] and qsp_row["owner_decision"] == "ICR-OD-11"
           and "SEC-R11-16" in errata["P4B-T12"]["integrated_change"])
 
-    check("C-F55-RECONCILED", "P4B-T13: F-55 activation reconciled with P1 (site-config default-off), both-state acceptance, SEC-R11-02 before enable",
+    check("C-F55-RECONCILED", "P4B-MC-02: F-55 config form OPEN (both candidates unapproved), default-off + two-state acceptance + SEC-R11-02 pre-enable kept, tied to P2-NEW-OD-04",
           errata["P4B-T13"]["disposition"] == "ACCEPTED_AND_INTEGRATED"
-          and "site config" in errata["P4B-T13"]["integrated_change"])
+          and "remains OPEN" in errata["P4B-T13"]["requirement"]
+          and "P2-NEW-OD-04" in errata["P4B-T13"]["requirement"]
+          and "OPEN" in errata["P4B-T13"]["integrated_change"]
+          and "two-state" in errata["P4B-T13"]["integrated_change"]
+          and errata["P4B-MC-02"]["disposition"] == "ACCEPTED_AND_INTEGRATED")
 
     check("C-BLOCKERS", "P4B-T15: no experiment/release authorization implied; blockers carried forward",
           all(r["status"] in ("NOT_AUTHORIZED", "DEFERRED") for r in auth)
@@ -362,6 +436,49 @@ def main():
               not dropped, f"dropped={dropped}")
     else:
         results.append(dict(id="C-NO-DROPPED-DEP", check="frozen edge preservation", result="SKIPPED", detail="frozen dir unavailable"))
+
+    # ---- B-F1.6 (P4B-MC-01): negative mutation tests ----------------------
+    # Each mutation removes one dependency in memory; the bound predicate must
+    # fail on the mutated graph, proving a missing dependency fails closed.
+    def mut(mid, desc, frm, to, pred):
+        ep2 = edge_pairs - {(frm, to)}
+        a2 = {s: (set(ts) - {to}) if s == frm else set(ts) for s, ts in adj.items()}
+        ok = pred(adj, edge_pairs) and not pred(a2, ep2)
+        check(mid, f"B-F1.6 mutation: removing {frm} -> {to} fails the bound predicate ({desc})", ok)
+
+    mut("C-MUT-01", "C2 scope", "C2-AVAIL", "SP-08-START",
+        lambda a, ep: ("C2-AVAIL", "SP-08-START") in ep and list(a.get("C2-AVAIL", ())) == ["SP-08-START"])
+    mut("C-MUT-02", "Q-SP binding", "Q-SP-QUALIFIED", "SP-10-SECURITY-ACCEPTED",
+        lambda a, ep: ("Q-SP-QUALIFIED", "SP-10-SECURITY-ACCEPTED") in ep and ("Q-SP-QUALIFIED", "SP-12-SECURITY-ACCEPTED") in ep)
+    mut("C-MUT-03", "OD-01 binding", "OD-01-DECIDED", "SP-10-SECURITY-ACCEPTED",
+        lambda a, ep: ("OD-01-DECIDED", "SP-10-SECURITY-ACCEPTED") in ep and ("OD-01-DECIDED", "SP-12-SECURITY-ACCEPTED") in ep)
+    mut("C-MUT-04", "subgate blocks gate", "SP-10-SECURITY-ACCEPTED", "SP-10-ACCEPTED",
+        lambda a, ep: ("SP-10-SECURITY-ACCEPTED", "SP-10-ACCEPTED") in ep)
+    mut("C-MUT-05", "BASE->INCR", "SP-07-BASE-ACCEPTED", "SP-07-INCR-START",
+        lambda a, ep: ("SP-07-BASE-ACCEPTED", "SP-07-INCR-START") in ep)
+    mut("C-MUT-06", "probe chain", "SP-10-ATTACHMENT-PROBE", "ICR-OD-05-EVIDENCE",
+        lambda a, ep: reachable(a, "SP-10-EXECUTED", "ICR-OD-05-EVIDENCE"))
+    mut("C-MUT-07", "evidence->decision", "ICR-OD-05-EVIDENCE", "ICR-OD-05-DECIDED",
+        lambda a, ep: reachable(a, "SP-02-EXECUTED", "ICR-OD-05-DECIDED"))
+    mut("C-MUT-08", "decision->final acceptance", "ICR-OD-05-DECIDED", "SP-10-ACCEPTED",
+        lambda a, ep: ("ICR-OD-05-DECIDED", "SP-10-ACCEPTED") in ep)
+    mut("C-MUT-09", "post-release smoke", "RELEASE", "G-P11-44-POST-RELEASE",
+        lambda a, ep: ("RELEASE", "G-P11-44-POST-RELEASE") in ep and not a.get("G-P11-44-POST-RELEASE"))
+    mut("C-MUT-10", "overall completeness", "SP-10-ACCEPTED", "OVERALL-POC-ACCEPTANCE",
+        lambda a, ep: ("SP-10-ACCEPTED", "OVERALL-POC-ACCEPTANCE") in ep)
+    mut("C-MUT-11", "legacy fixtures", "Q-FIXTURE-AVAIL", "SP-10-SECURITY-ACCEPTED",
+        lambda a, ep: ("Q-FIXTURE-AVAIL", "SP-10-SECURITY-ACCEPTED") in ep)
+    mut("C-MUT-12", "decision gate predicate", "OD-03-DECIDED", "SP-05-ACCEPTED",
+        lambda a, ep: ("OD-03-DECIDED", "SP-05-ACCEPTED") in ep)
+    mut("C-MUT-13", "aggregate member", "OD-03-DECIDED", "DECISION-PRE-SPEC",
+        lambda a, ep: ("OD-03-DECIDED", "DECISION-PRE-SPEC") in ep)
+    mut("C-MUT-14", "regression evidence gate", "SEC-FIX-REGRESSION-PASSED", "SP-12-SECURITY-ACCEPTED",
+        lambda a, ep: ("SEC-FIX-REGRESSION-PASSED", "SP-12-SECURITY-ACCEPTED") in ep
+        and ("SEC-FIX-EXECUTED", "SP-12-SECURITY-ACCEPTED") not in ep)
+    mut("C-MUT-15", "OD-10 contract acceptance", "ICR-OD-10-DECIDED", "SP-09-ACCEPTED",
+        lambda a, ep: ("ICR-OD-10-DECIDED", "SP-09-ACCEPTED") in ep)
+    mut("C-MUT-16", "auth prerequisite", "AUTH-01", "AUTH-05",
+        lambda a, ep: ("AUTH-01", "AUTH-05") in ep and ("AUTH-03", "AUTH-05") in ep)
 
     # ---- write artifacts --------------------------------------------------
     failed = [r for r in results if r["result"] == "FAIL"]

@@ -116,7 +116,7 @@ AGGREGATES = {
                           "ICR-OD-01", "ICR-OD-02", "ICR-OD-03", "ICR-OD-04", "ICR-OD-06",
                           "ICR-OD-07", "ICR-OD-09", "ICR-OD-11", "ICR-OD-12", "ICR-OD-13",
                           "ICR-OD-14", "ICR-OD-16", "ICR-OD-17",
-                          "P2-NEW-OD-03", "P2-NEW-OD-04", "P2-NEW-OD-05", "P2-NEW-OD-07", "P2-NEW-OD-08"],
+                          "P2-NEW-OD-03", "P2-NEW-OD-04", "P2-NEW-OD-05", "P2-NEW-OD-08"],
     "DECISION-POC-DEPENDENT": ["ICR-OD-05", "ICR-OD-08", "ICR-OD-10"],
     "DECISION-MIGRATION-BASIC": ["OD-02", "OD-05", "P2-NEW-OD-01", "P2-NEW-OD-02"],
     "DECISION-SECURITY": ["OD-01", "ICR-OD-11"],
@@ -221,7 +221,7 @@ AUTH_ROWS = [
          outputs="Fixes/regression evidence", blocks="Retained security acceptance (SP-10/SP-12 security subgates)",
          decision_ref="R11 freeze; D3", status="NOT_AUTHORIZED", owner_action="Authorize fixes separately",
          integrated_prerequisite_edges="AUTH-01 -> AUTH-08; OD-01-DECIDED -> AUTH-08; ICR-OD-11-DECIDED -> AUTH-08",
-         integrated_start_edges="AUTH-08 -> SEC-FIX-EXECUTED; SEC-FIX-EXECUTED -> SP-10-SECURITY-ACCEPTED; SEC-FIX-EXECUTED -> SP-12-SECURITY-ACCEPTED",
+         integrated_start_edges="AUTH-08 -> SEC-FIX-EXECUTED; SEC-FIX-EXECUTED -> SEC-FIX-REGRESSION-PASSED; SEC-FIX-REGRESSION-PASSED -> SP-10-SECURITY-ACCEPTED; SEC-FIX-REGRESSION-PASSED -> SP-12-SECURITY-ACCEPTED",
          notes="P4B-T03: prerequisites fully modeled; no SEC closure by scope."),
 ]
 
@@ -248,7 +248,8 @@ node("C1-AVAIL", "ARTIFACT_AVAILABILITY", "Immutable C1 tarball exists; general 
 node("C2-AVAIL", "ARTIFACT_AVAILABILITY", "Second immutable version exists; upgrade/rollback only")
 node("C3-AVAIL", "ARTIFACT_AVAILABILITY", "Four-router comparison artifact exists; optional")
 node("Q-SP-QUALIFIED", "ARTIFACT_AVAILABILITY", "Offline scanner v3 qualified against full residual set; independent of Q-PKG")
-node("SEC-FIX-EXECUTED", "CANDIDATE_EVIDENCE", "AUTH-08 security fix regression evidence")
+node("SEC-FIX-EXECUTED", "CANDIDATE_EVIDENCE", "AUTH-08 security fix implemented (execution alone is not a pass)")
+node("SEC-FIX-REGRESSION-PASSED", "GATE_ACCEPTANCE", "AUTH-08 security fix regression evidence recorded and passing")
 
 for g in G12:
     node(f"{g}-START", "EXPERIMENT_START", f"{g} experiment start")
@@ -265,11 +266,6 @@ node("C3-EVIDENCE", "CANDIDATE_EVIDENCE", "C3 aggregated router evidence")
 node("ICR-OD-05-EVIDENCE", "CANDIDATE_EVIDENCE", "Aggregated candidate attachment evidence for ICR-OD-05")
 node("ICR-OD-08-EVIDENCE", "CANDIDATE_EVIDENCE", "Aggregated incremental evidence for ICR-OD-08")
 node("ICR-OD-10-EVIDENCE", "CANDIDATE_EVIDENCE", "Aggregated router evidence for ICR-OD-10")
-node("OD-01-DECIDED", "OWNER_DECISION", "OD-01 resolved (secret boundary); UNAPPROVED")
-node("ICR-OD-05-DECIDED", "OWNER_DECISION", "ICR-OD-05 resolved after candidate attachment evidence; UNAPPROVED")
-node("ICR-OD-08-DECIDED", "OWNER_DECISION", "ICR-OD-08 resolved after INCR evidence; UNAPPROVED")
-node("ICR-OD-10-DECIDED", "OWNER_DECISION", "ICR-OD-10 resolved after C3 evidence; UNAPPROVED/OPEN")
-node("ICR-OD-11-DECIDED", "OWNER_DECISION", "ICR-OD-11 resolved (scanner qualification); UNAPPROVED")
 node("DECISION-PRE-SPEC", "OWNER_DECISION", "Aggregate: PRE_SPEC decisions resolved (19 originals + applicable derived)")
 node("DECISION-POC-DEPENDENT", "OWNER_DECISION", "Aggregate: ICR-OD-05/08/10 resolved after evidence")
 node("DECISION-MIGRATION-BASIC", "OWNER_DECISION", "Aggregate: basic legacy fail-closed policy approved (P2-NEW-OD-01/02)")
@@ -363,7 +359,8 @@ for sp, sub in (("SP-10", "SP-10-SECURITY-ACCEPTED"), ("SP-12", "SP-12-SECURITY-
     edge("Q-SP-QUALIFIED", sub, "prerequisite", "security assertion", "Offline scanner qualified", "P4B-T06", "No Q-PKG dependency")
     edge("OD-01-DECIDED", sub, "decision", "security assertion", "OD-01 resolved", "P4B-T06", "Security decision blocker only")
     edge("Q-FIXTURE-AVAIL", sub, "prerequisite", "security assertion", "Legacy synthetic negative fixtures present", "P4B-T11", "Mandatory legacy fixtures")
-    edge("SEC-FIX-EXECUTED", sub, "acceptance", "security assertion", "AUTH-08 fix regression evidence", "P4B-T03", "Retained security fixes required")
+    edge("SEC-FIX-REGRESSION-PASSED", sub, "acceptance", "security assertion", "AUTH-08 fix regression evidence passing", "P4B-T03/P4B-MC-01",
+         "B-F1.5: SEC-FIX-EXECUTED alone is not a security-fix pass; actual regression evidence is required")
     edge(sub, f"{sp}-ACCEPTED", "acceptance", "individual gate acceptance", "Security subgate passed", "P4B-T07", "No security pass without qualification; failing subgate blocks gate and overall")
 
 # gate acceptance + overall
@@ -396,7 +393,34 @@ edge("PRE-RELEASE-ACCEPTANCE", "RELEASE", "release", "Release", "Pre-release gat
 edge("RELEASE", "G-P11-44-POST-RELEASE", "post-release", "post-release smoke", "Release completed", "P4B-T08", "G-P11-44 is not a publish prerequisite; sink node")
 
 
-def build_dependency_model():
+def build_dependency_model(dec_rows):
+    # B-F1 (P4B-MC-01): every blocked_gates / blocks_individual_poc_acceptance
+    # relation becomes an executable decision -> final-acceptance edge.
+    needed = {m for ms in AGGREGATES.values() for m in ms} | {"P2-NEW-OD-07"}
+    for r in dec_rows:
+        if r["blocks_individual_poc_acceptance"] == "YES":
+            gates = [g.strip() for g in r["blocked_gates"].split(",") if g.strip()]
+            if any(g in G12 for g in gates):
+                needed.add(r["decision_id"])
+    needed.discard("P2-NEW-OD-06")  # AUTHORIZATION_ONLY: handled by the authorization ledger, not a graph decision node
+    for did in sorted(needed):
+        node(f"{did}-DECIDED", "OWNER_DECISION", f"{did} resolved; UNAPPROVED")
+    for r in dec_rows:
+        if r["blocks_individual_poc_acceptance"] != "YES":
+            continue
+        for g in (g.strip() for g in r["blocked_gates"].split(",")):
+            if g in G12:
+                edge(f"{r['decision_id']}-DECIDED", f"{g}-ACCEPTED", "decision", "individual gate acceptance",
+                     f"{r['decision_id']} resolved", "P4B-MC-01", "Final acceptance requires this decision; experiment start and candidate evidence are not blocked")
+    for agg, members in AGGREGATES.items():
+        for m in members:
+            edge(f"{m}-DECIDED", agg, "decision", "aggregate condition", f"{m} resolved", "P4B-MC-01",
+                 "B-F1.4: the aggregate is satisfied only when every applicable member condition is met")
+    edge("P2-NEW-OD-07-DECIDED", "GATE-B", "decision", "Gate B", "TRIM-TODO-01 resolved", "P4B-MC-01",
+         "P2-NEW-OD-07 blocks Gate B only, never SPEC; not a member of a SPEC-feeding aggregate")
+    edge("SEC-FIX-EXECUTED", "SEC-FIX-REGRESSION-PASSED", "acceptance", "security fix regression",
+         "Regression evidence recorded and passing", "P4B-MC-01",
+         "B-F1.5: execution alone does not pass the security fix; actual regression evidence required")
     header = ["edge_id"] + list(EDGES[0].keys())
     rows = [dict(edge_id=f"E{i+1:03d}", **e) for i, e in enumerate(EDGES)]
     write_tsv("dependency-model.tsv", header, rows)
@@ -526,9 +550,9 @@ ERRATA = [
      "Derived integrated wording only (frozen records untouched): SEC-R11-06 is the F-48/F-70 Memos/dynamic-HTML removal defect, never a comment-system (F-44) defect, verified by removal + negative regression; SEC-R11-07 supply-chain/SRI obligation stays OPEN for retained third-party surfaces (F-71 enablement; F-63 removal does not close it); SEC-R11-11 restated as F-44/F-57 KEEP with provider default none and F-71 OPTIONAL, preserving the zero-extra-burden rule; SEC-R11-16 scanner qualification retained via ICR-OD-11/Q-SP",
      "C-SEC-WORDING; C-SCANNER-QUAL"),
     ("P4B-T13", "#15 7279776008 item 2 (F-55)",
-     "F-55 activation mode reconciled with P1 (site-config default-off, not content-driven); keep both-state acceptance; SEC-R11-02 containment before enable",
+     "F-55 VNDB OPTIONAL: default off, enabled/disabled two-state acceptance, SEC-R11-02 containment before enable; activation/config form (site-config vs content-driven) remains OPEN as unapproved candidates under P2-NEW-OD-04",
      "ACCEPTED_AND_INTEGRATED",
-     "Integrated position: F-55 VNDB is OPTIONAL, activated by site config, default off; disabled state asserts no /vndb/ route, no build-time fetch/write, no external request, no public/vndb-covers; enabled state requires the SEC-R11-02 containment fix (AUTH-08 scope) and synthetic two-state fixtures; P3 content-driven wording superseded by the pinned P1 position",
+     "Config form stays OPEN: neither site-config nor content-driven is approved; the P1 wording is reference input only, not an approved form. Kept: default-off, two-state acceptance (disabled: no /vndb/ route, no build-time fetch/write, no external request, no public/vndb-covers; enabled: synthetic fixtures + containment), SEC-R11-02 fix (AUTH-08 scope) before enable. P3 content-driven wording is a candidate, not a decision",
      "C-F55-RECONCILED"),
     ("P4B-T14", "#15 7279776008 preamble; task invariants",
      "Pin frozen input SHAs and preserve invariant counts",
@@ -540,6 +564,21 @@ ERRATA = [
      "ACCEPTED_AND_INTEGRATED",
      "AUTH-01..06/08 NOT_AUTHORIZED, AUTH-07 DEFERRED; no PoC/C0/C1/C2/C3/SP-07-INCR/real packed consumer verified; release/crawler/browser/CWV not verified; OD-01/ICR-OD-11/Q-SP remain security assertion blockers; Gate B, integrated SPEC, implementation and release remain blocked; no experiment authorized by P4-B",
      "C-BLOCKERS"),
+    ("P4B-MC-01", "B-F1 final micro-correction (review of ebd55f95)",
+     "Decision/gate consistency: blocked_gates + blocks_individual_poc_acceptance as executable acceptance predicates; OD-03 constrains SP-05/SP-06; ICR-OD-10 constrains SP-09; aggregates satisfy all member conditions; SEC-FIX regression evidence gate; mutation tests",
+     "ACCEPTED_AND_INTEGRATED",
+     "28 decision nodes added; decision -> final-acceptance edges for every blocks_individual_poc_acceptance=YES row (SP-07-INCR and Q-PKG handled as predicates); member -> aggregate edges for all aggregates; P2-NEW-OD-07 -> GATE-B only; SEC-FIX-REGRESSION-PASSED between execution and security subgates; validate.py mutation tests prove missing dependencies fail closed; no decision blocks an experiment start; no new Owner decision; no new cycle (C-ACYCLIC + C-NO-BACK-PATH still PASS)",
+     "C-DEC-GATE-COMPLETE; C-DEC-NO-EXEC-BLOCK; C-AGG-EDGES; C-AGG-CONDITIONS; C-SEC-FIX-REGRESSION; C-MUT-*; C-ACYCLIC"),
+    ("P4B-MC-02", "B-F2 final micro-correction (review of ebd55f95)",
+     "F-55 activation/config form OPEN (site-config and content-driven both unapproved candidates), tied to P2-NEW-OD-04",
+     "ACCEPTED_AND_INTEGRATED",
+     "P4B-T13 rewritten: config form is not reconciled to a closed choice; default-off, two-state acceptance and SEC-R11-02 pre-enable gate unchanged; no new Owner decision created",
+     "C-F55-RECONCILED"),
+    ("P4B-MC-03", "B-F3 final micro-correction (review of ebd55f95)",
+     "Exact applicability counts: 24 REQUIRED_SECURITY / 7 REQUIRED_ARCH / 2 DEFERRED / 1 REMOVAL_VERIFICATION / 6 NOT_APPLICABLE_WITH_REASON",
+     "ACCEPTED_AND_VERIFIED",
+     "Full enumeration count assertion added (C-INV-GATE-APPLICABILITY); the earlier 25 REQUIRED_SECURITY statement was a reporting error; no gate disposition value modified",
+     "C-INV-GATE-APPLICABILITY; C-INV-10"),
 ]
 
 def build_errata():
@@ -573,7 +612,7 @@ def main():
     gates = build_gate_register()
     decisions = build_decision_register()
     auth = build_authorization_register()
-    dep_rows = build_dependency_model()
+    dep_rows = build_dependency_model(decisions)
     poc = build_poc_register()
     errata = build_errata()
     out_files = ["integrated-security-gate.tsv", "integrated-decision-register.tsv",
