@@ -38,7 +38,7 @@ npm run dev
 
 Pass criteria
 
-1. Missing peers fail **fast at `astro:config:setup`** with a per-package list and the exact install command (shirones evidence `09-npm-peer-and-build.txt` is the reference message quality).
+1. Missing peers fail **fast at `astro:config:setup`** with a per-package list and the exact install command (shirones evidence `09-npm-peer-and-build.txt` is the reference message quality). Hard peers are the host integrations (`astro`, renderer); `sharp` and check tooling are **optional peers** whose absence degrades features with a documented warning, never an install failure (dependency-class split per report §5.3, final split audited at #5).
 2. Adding the three-line `src/content.config.ts` re-export yields working collections.
 3. `npx suntory-theme init` (if shipped) writes only missing files and reports drift; `--force` backs up to a recoverable directory and never touches `src/content/`.
 
@@ -49,7 +49,10 @@ sha256_user_tree() { find src/content src/components src/layouts src/pages publi
 hash_before=$(sha256_user_tree)
 npm install suntory-theme@next                  # or pnpm add suntory-theme@next
 hash_upgrade=$(sha256_user_tree)
-npm install suntory-theme@previous             # rollback
+npm install suntory-theme@previous --save-exact     # package-level rollback (or pnpm add … --save-exact)
+# full workspace rollback: restore manifests, then rebuild node_modules per package manager
+#   npm:  git restore -- package.json package-lock.json && npm ci        (npm ci wipes node_modules first)
+#   pnpm: git restore -- package.json pnpm-lock.yaml && pnpm install --frozen-lockfile
 hash_rollback=$(sha256_user_tree)
 ```
 
@@ -61,9 +64,9 @@ Pass criteria: `hash_before == hash_upgrade == hash_rollback`; only `package.jso
 |---|---|---|
 | Draft post | `draft: true`, `npm run dev` vs `npm run build` | Dev renders it; build excludes it from lists, feeds, sitemap, search index, llms, Markdown mirrors |
 | Invalid frontmatter | missing `title` / bad `published` | `astro build` exits 1 with field path and expected type (reference: `InvalidContentEntryDataError` format) |
-| Unknown frontmatter key | `typoKey` | Warning or error naming the file and key; never silent (native behavior silently strips — must be changed at schema level) |
-| Duplicate slug | two files with the same `slug` | Build **fails** naming both files; native behavior silently emits one route with a nondeterministic winner |
-| Missing content directory | rename `src/content/posts` | Warning names the directory; build fails or a prominent error names it (native warning-only must be upgraded) |
+| Unknown frontmatter key | `typoKey` | **Warning-level (exit 0, end-of-build summary)** naming the file and key; never silent (native behavior silently strips — must be changed at schema level; severity per report §12 contract) |
+| Duplicate slug | two files with the same `slug` | Build **fails (error-level, non-zero exit)** naming both files; native behavior silently emits one route with a nondeterministic winner |
+| Missing content directory | rename `src/content/posts` | **Warning-level summary (exit 0)** that names the directory prominently; native warning-only + silent empty collection must be upgraded to a visible end-of-build summary (severity per report §12 contract) |
 | Missing peer | remove `astro` from `package.json` | Fails at config setup with the exact install command |
 | Node below `engines` | Node 20 on a Node 22 floor | Preflight warning with the required range; `npx suntory-theme doctor` (optional) reports it |
 | Lockfile drift | add dep, `pnpm install --frozen-lockfile` | `ERR_PNPM_OUTDATED_LOCKFILE` names the missing specifier |
@@ -115,6 +118,8 @@ Pass criteria: every internal link, asset, feed/llms URL, sitemap `loc`, canonic
 3. Both migrations must not require reading theme internals; the mapping table is user docs.
 
 ## J. What is not yet verifiable
+
+> Closeout note (D-round): this protocol remains a **specification** for the future package. Residual findings from R9 are handed off via issues #16–#24 (see report §17); #24 is the execution checklist for this protocol once #5 delivers the package and starter.
 
 - The actual `suntory-theme` tarball, starter repo, config schema and docs (do not exist yet).
 - Actual deployments (authorized non-goal for #15).

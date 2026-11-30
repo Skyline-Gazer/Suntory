@@ -40,4 +40,4 @@ All values are from this session (2026-11-30, Linux x64, Node v24.22.3, npm 11.1
 
 - M16 cold build was the first full build after `init` (fonts/images uncached). M17 reused font/image caches. Cold timing is not a general benchmark.
 - M19/M20 use the **prior-art** `shirones@0.1.6`, not `suntory-theme`. The npm build failure is package-specific until reproduced on `suntory-theme`.
-- M24 is environment-specific (npm 11.19.1 + `npmmirror` + `sharp` optional packages). `pnpm` is the reliable CI path in this environment; `npm ci` must be re-tested on npm 10 / upstream registry before being declared unsupported.
+- M24 is environment-specific (npm 11.19.1 + `npmmirror` + `sharp` optional packages). **Cause not fully isolated (D3)**: sharp-only reproduction rules out the project, but the npm-version and registry variables were not separated — treat as environment-related with unresolved cause until the #18 retest. `pnpm` is the reliable CI path in this environment; `npm ci` must be re-tested on npm 10 / upstream registry before being declared unsupported.

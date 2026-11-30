@@ -10,7 +10,9 @@ Research target: proposed single npm package `suntory-theme` (does not exist yet
 
 Matrix v2 is delivered and independently reviewed PASS at `ed769139` (`docs/evidence/2026-11-29-g3-cross-audit/ACCEPTANCE-matrix-v2.md`), and the closeout/errata is at `0225e602`/`a1732e98`.
 
-At execution time **no explicit Owner acceptance record was found** on issue #3 or in Project #19 (`Product Scope & Trim` remained `In Review`; #15 body still stated `BLOCKED`). This bundle does not claim Owner acceptance. R9 proceeded under the Owner's direct R9 commission; the missing durable acceptance record is a governance residual for the Owner to resolve before the contract/scope decision.
+**Gate status (updated in the closeout correction round, D1):** Owner acceptance of Matrix v2 was later verified as recorded — issue #3 comment `7267208979` (2026-11-30T02:40:17Z) explicitly accepts Matrix v2 as the frozen research input and accepts the C1–C5 correction commits (`a1732e98`). Gate A is cleared; #15 proceeds with research execution (R9 included). The paragraphs below describe the situation **at execution time** and are retained for honesty of the record.
+
+At execution time no explicit Owner acceptance record had yet been found on issue #3 or in Project #19 (`Product Scope & Trim` remained `In Review`; #15 body still stated `BLOCKED`). R9 proceeded under the Owner's direct R9 commission; the acceptance was subsequently backfilled by the Owner.
 
 ## What was actually verified
 
@@ -113,7 +115,7 @@ Exact outputs are in `logs/`. The PoC directories were `/tmp/r09-poc/*` and are 
 
 1. No `suntory-theme` tarball exists; the end-to-end target consumer is **NOT_VERIFIED**.
 2. `shirones@0.1.6` is prior art, not the target package; its npm build failure may be package-specific.
-3. `npm ci` failed on this host for a `sharp` optional-dependency lockfile mismatch (`Missing: @img/sharp-linuxmusl-x64@`), including a sharp-only project. This is an npm 11.19.1 + `npmmirror` environment defect (or an npm optional-deps bug), not proven to be a Suntory defect. Retest with npm 10 / upstream registry before declaring npm CI unsupported.
+3. `npm ci` failed on this host for a `sharp` optional-dependency lockfile mismatch (`Missing: @img/sharp-linuxmusl-x64@`), including a sharp-only project. Current verdict (D3): **environment-related, cause not fully isolated** — npm version (11 vs 10) and registry (npmmirror vs upstream) variables were not separated; retest per issue #18 before classifying as an npm bug or a mirror defect. Retest with npm 10 / upstream registry before declaring npm CI unsupported.
 4. Build timing/memory was measured on this host with warm caches (pnpm store, image cache). Cold/fresh-machine timing is an upper bound, not a distribution.
 5. The deployment matrix is based on official platform docs read on 2026-11-30; no actual deployment was performed (authorized non-goal).
-6. No Owner acceptance of Matrix v2 was recorded at execution time; see the gate note.
+6. No Owner acceptance of Matrix v2 was recorded **at execution time**; subsequently verified and recorded in the gate note above (issue #3 comment `7267208979`).
