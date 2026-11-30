@@ -97,5 +97,19 @@
     "og/*.png": "Rendered text inside raster image; no OCR verification => NOT_VERIFIED",
     "*.avif/webp/png": "Binary bytes counted; visual content and URL-in-image not scanned",
     "pagefind *.pf_*": "gzip inflation attempted; failures are INCOMPLETE not CLEAN"
-  }
+  },
+  "required_files": [
+    "index.html",
+    "404.html",
+    "rss.xml",
+    "atom.xml",
+    "sitemap-index.xml",
+    "sitemap-0.xml",
+    "robots.txt",
+    "llms.txt",
+    "pagefind/pagefind-entry.json",
+    "posts/public-asset-control/index.html",
+    "posts/encrypted-demo/index.html",
+    "gallery/encrypted-test/index.html"
+  ]
 }

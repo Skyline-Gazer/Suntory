@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 // R11 acceptance scanner v2 — deterministic leak-scan of a built dist/ against a marker spec.
 // Exit codes: 0 = PASS (no violations) | 1 = FAIL | 2 = INCOMPLETE (unreadable/uninflatable
-// files are reported, never silently skipped) | 3 = BASELINE (expected known-defect hits
-// present in baseline mode, nothing unexpected — the current unfixed baseline state).
-// Usage: node scan-leaks.mjs <distDir> --spec spec.json [--mode acceptance|baseline] [--json out.json]
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, extname, relative, sep } from "node:path";
+// files, missing/empty dist, zero text scanned, symlinks — reported, never silently skipped)
+// | 3 = BASELINE (expected known-defect hits present in baseline mode, nothing unexpected).
+// Gates added in P11 (strictly tighter, exit codes unchanged): required_files must exist (else FAIL),
+// and a vacuous scan (no files / no text) is INCOMPLETE instead of PASS.
+// Usage: node scan-leaks-v2.mjs <distDir> --spec spec.json [--mode acceptance|baseline] [--json out.json]
+import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
+import { join, extname, relative, sep, resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
+import { fileURLToPath } from "node:url";
 
 const BINARY_EXT = new Set([
 	".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".ico", ".bmp",
@@ -49,8 +52,14 @@ export function scan(distDir, spec, mode = "acceptance") {
 		symlinks: [],
 		read_failed: [],
 	};
+	const missingRequired = (spec.required_files ?? []).filter((p) => {
+		try { return !statSync(join(distDir, p)).isFile(); } catch { return true; }
+	});
+	let walked = [];
+	let dirReadable = true;
+	try { walked = [...walk(distDir)]; } catch { dirReadable = false; }
 	const hits = [];
-	for (const entry of walk(distDir)) {
+	for (const entry of walked) {
 		if (entry.symlink) { coverage.symlinks.push(relative(distDir, entry.path).split(sep).join("/")); continue; }
 		coverage.total_files++;
 		const rel = relative(distDir, entry.path).split(sep).join("/");
@@ -100,11 +109,14 @@ export function scan(distDir, spec, mode = "acceptance") {
 		if (!hits.some((h) => h.marker === m)) absentSanity.push(m);
 	}
 
-	const incomplete = coverage.read_failed.length + coverage.gzip_failed.length > 0;
+	const vacuous = coverage.total_files === 0 || coverage.text_scanned + coverage.gzip_inflated_ok === 0;
+	const symlinkGap = coverage.symlinks.length > 0 && !spec.allow_symlinks;
+	const incomplete =
+		!dirReadable || coverage.read_failed.length + coverage.gzip_failed.length > 0 || vacuous || symlinkGap;
 	let status;
 	let exit;
 	if (incomplete) { status = "INCOMPLETE"; exit = 2; }
-	else if (unexpected.length || violations.length || absentSanity.length) { status = "FAIL"; exit = 1; }
+	else if (unexpected.length || violations.length || absentSanity.length || missingRequired.length) { status = "FAIL"; exit = 1; }
 	else if (mode === "baseline" && expected.length) { status = "BASELINE"; exit = 3; }
 	else { status = "PASS"; exit = 0; }
 
@@ -131,22 +143,25 @@ export function scan(distDir, spec, mode = "acceptance") {
 			unexpected_hits: unexpected.length,
 			allowed_violations: violations.length,
 			sanity_absent: absentSanity.length,
+			missing_required: missingRequired.length,
+			vacuous,
 		},
 		expected,
 		unexpected,
 		violations,
 		absentSanity,
+		missing_required: missingRequired,
 	};
 }
 
-if (process.argv[1]?.endsWith("scan-leaks.mjs")) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const a = process.argv.slice(2);
 	const dist = a[0];
 	const specPath = a.includes("--spec") ? a[a.indexOf("--spec") + 1] : null;
 	const mode = a.includes("--mode") ? a[a.indexOf("--mode") + 1] : "acceptance";
 	const jsonOut = a.includes("--json") ? a[a.indexOf("--json") + 1] : null;
 	if (!dist || !specPath) {
-		console.error("usage: node scan-leaks.mjs <dist> --spec <spec.json> [--mode acceptance|baseline] [--json out.json]");
+		console.error("usage: node scan-leaks-v2.mjs <dist> --spec <spec.json> [--mode acceptance|baseline] [--json out.json]");
 		process.exit(64);
 	}
 	const spec = JSON.parse(readFileSync(specPath, "utf8"));
