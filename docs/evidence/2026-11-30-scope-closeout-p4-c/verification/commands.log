@@ -1,0 +1,60 @@
+# P4-C verification command log (2026-11-30)
+worktree: ~/workspace/Suntory-p4-c branch research/scope-closeout-p4-c base 422cf31e7aa0b4d5dda851062f13c31a34928b59
+analysis commit: 496ccc935426ba81a445dfd953bf1c547e1609f2 (pushed to canonical, remote readback match=YES)
+
+## TV-P4-01 frozen input identity
+$ cd docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs && sha256sum -c SHA256SUMS
+upstream-pr-scope-remapping.tsv: OK
+upstream-scope-delta.tsv: OK
+validate-remapping.py: OK
+
+## TV-P4-02 pipeline run
+$ python3 generate-p4c-transform.py
+P4-C transform complete: {"candidates_ordinary": 36, "candidates_split": 2, "diff_cells": 346, "down_direct_feature": 84, "down_shared": 3, "edges": 107, "kept": 15, "records": 70}
+
+## TV-P4-03 independent validator
+$ python3 validate-p4c.py
+checks 37 pass 37 fail 0
+status P4_C_REVIEW_READY
+
+## TV-P4-04 double-run reproducibility
+PASS: two consecutive generate+validate cycles produced byte-identical SHA256SUMS
+
+## TV-P4-05 sha256 -c SHA256SUMS (analysis-commit artifact set)
+see sha256-check.log (all listed files OK)
+
+## TV-P4-06 scope isolation
+$ git diff --name-only 422cf31e7aa0b4d5dda851062f13c31a34928b59..496ccc935426ba81a445dfd953bf1c547e1609f2
+docs/analysis/2026-11-30-scope-closeout-p4-c.md
+docs/evidence/2026-11-30-scope-closeout-p4-c/SHA256SUMS
+docs/evidence/2026-11-30-scope-closeout-p4-c/adoption-candidates-p4.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/diff-frozen-vs-p4.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/downstream-filters-p4.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/errata-disposition.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/SHA256SUMS
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/downstream-filters.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/generate-remapping.py
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/optional-activation-register.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/screening-cross-tab.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/security-traceability.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/shared-security-dependency-register.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/source-manifest.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/targeted-verification-register.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/upstream-issue-scope-remapping.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/upstream-pr-scope-remapping.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/upstream-scope-delta.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs/validate-remapping.py
+docs/evidence/2026-11-30-scope-closeout-p4-c/generate-p4c-transform.py
+docs/evidence/2026-11-30-scope-closeout-p4-c/provenance.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/screening-cross-tab-issues-p4.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/screening-cross-tab-pr-p4.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/security-evidence-reconciliation.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/security-traceability-p4.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/upstream-issue-scope-remapping-p4.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/upstream-pr-scope-remapping-p4.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-c/validate-p4c.py
+docs/evidence/2026-11-30-scope-closeout-p4-c/validation.json
+
+## TV-P4-07 remote readback
+$ git ls-remote canonical refs/heads/research/scope-closeout-p4-c
+496ccc935426ba81a445dfd953bf1c547e1609f2 (match=YES; see remote-readback.txt)
