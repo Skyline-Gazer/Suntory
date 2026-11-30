@@ -336,10 +336,16 @@
     "refs/heads/research/r08": "5456ee8ae6dfafbb5b7d45cb7e89a8fcc933bf10",
     "refs/heads/research/r09": "413d15d3e1d9cf3734490243c91cbf004a693aeb",
     "refs/heads/research/r10": "be145156c07e40218d9aa11d32348bd72b481fee",
-    "refs/heads/research/r11": "abe3409fed3818d6c319800d4028d7c4df2dc20e"
+    "refs/heads/research/r11": "abe3409fed3818d6c319800d4028d7c4df2dc20e",
+    "scope_closeout_p2": {
+      "local": "b62eb1f20ec29fcee1330fc3d53dbf5df88efd96",
+      "remote": "b62eb1f20ec29fcee1330fc3d53dbf5df88efd96",
+      "result": "MATCH",
+      "method": "git ls-remote canonical refs/heads/research/scope-closeout-p2"
+    }
   },
   "report": "docs/analysis/2026-11-30-scope-closeout-p2.md",
-  "report_sha256": "e7d2e1757275af235f921f22d8538ae82f24ac01df98078afa291b7732fa1f97",
+  "report_sha256": "8985cf8a945b9f39f769b71d98fb9ad5f1acf5762711845235ed23b27526a6fb",
   "sha256sums": {
     "file": "SHA256SUMS",
     "algorithm": "sha256",
@@ -355,5 +361,6 @@
     "SP-07-INCR and C3 are independent experiments, not minimum artifacts; Swup is a candidate baseline only.",
     "ICR-E1/E2 residual issues remain open; no matrix or security-contract consistency is claimed.",
     "Remote branch HEAD readback is reported in the delivery message."
-  ]
+  ],
+  "evidence_commit": "b62eb1f20ec29fcee1330fc3d53dbf5df88efd96"
 }
