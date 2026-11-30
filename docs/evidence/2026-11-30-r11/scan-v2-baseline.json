@@ -1,0 +1,65 @@
+{
+ "version": 2,
+ "mode": "baseline",
+ "dist": "/home/ian/workspace/r11-poc/prod/dist",
+ "status": "BASELINE",
+ "exit_code": 3,
+ "coverage": {
+  "total_files": 340,
+  "text_scanned": 137,
+  "gzip_inflated_ok": 26,
+  "gzip_failed": [],
+  "binary_skipped": {
+   "count": 177,
+   "by_ext": {
+    ".webp": 57,
+    ".woff2": 41,
+    ".woff": 20,
+    ".ttf": 20,
+    ".avif": 7,
+    ".png": 31,
+    ".otf": 1
+   }
+  },
+  "symlinks": [],
+  "read_failed": [],
+  "accounted_files": 340
+ },
+ "not_verified": {
+  "binary_files_not_scanned": {
+   "count": 177,
+   "by_ext": {
+    ".webp": 57,
+    ".woff2": 41,
+    ".woff": 20,
+    ".ttf": 20,
+    ".avif": 7,
+    ".png": 31,
+    ".otf": 1
+   }
+  },
+  "reasons": {
+   "og/*.png": "Rendered text inside raster image; no OCR verification => NOT_VERIFIED",
+   "*.avif/webp/png": "Binary bytes counted; visual content and URL-in-image not scanned",
+   "pagefind *.pf_*": "gzip inflation attempted; failures are INCOMPLETE not CLEAN"
+  },
+  "note": "binary artifacts (incl. OG PNGs) are counted, never scanned; visual text in images stays NOT_VERIFIED"
+ },
+ "summary": {
+  "hits": 15,
+  "expected_known_defect_hits": 1,
+  "unexpected_hits": 0,
+  "allowed_violations": 0,
+  "sanity_absent": 0
+ },
+ "expected": [
+  {
+   "marker": "BODY_A11F",
+   "file": "index.html",
+   "class": "text"
+  }
+ ],
+ "unexpected": [],
+ "violations": [],
+ "absentSanity": []
+}

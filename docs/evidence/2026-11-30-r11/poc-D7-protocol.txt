@@ -1,0 +1,17 @@
+=== D7 reproducibility protocol ===
+[toolchain]
+v24.22.3
+11.28.2
+astro: 7.4.13
+lockfile sha256: 1af9b541bf153daeab0daa0f2478376292988be9da73119e1d0cbff7bc3e049f
+[fixture sources sha256]
+69fc2a8efe8c9165de0aea676e05671ff1d0d61b186351afcbdb004a7ee54e69  /home/ian/workspace/r11-poc/prod/src/content/posts/encrypted-blank-desc.md
+e85526e81521206df15b07e96e5551365fc9fbfaf9947008475fbf6041f1f921  /home/ian/workspace/r11-poc/prod/src/content/posts/encrypted-with-desc.md
+5d19bd9b5469ebc50e737e64abd8c29c4ab57316914d3d4986caac9c6cb9fe7f  /home/ian/workspace/r11-poc/prod/src/content/posts/encrypted-assets.md
+736cb3d8c182f6ca8002156a8017cf66256807429048c2d9287a0dbab4cf49ea  /home/ian/workspace/r11-poc/prod/src/content/posts/public-asset-control.md
+ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a  /home/ian/workspace/r11-poc/prod/src/content/posts/images/r11secret-only.png
+29393685a1604c08438be66cd0f7332f8c7e8db6d26b81e2251b465541b9f52f  /home/ian/workspace/r11-poc/prod/src/content/posts/files/r11secret-note.txt
+38227131dded3876f60d1ab52bef0def077a852d659c384bd37a4391540191d0  /home/ian/workspace/r11-poc/prod/dist/og/encrypted-assets.png
+[build] full raw log: poc-D7-build.log (BUILD_EXIT=0, 44 pages, pagefind indexed 20)
+[scanner] self-tests: 9/9 PASS (scan-leaks-v2.test.mjs)
+[scan] baseline exit=3 BASELINE, acceptance exit=1 FAIL (SEC-R11-01 active)

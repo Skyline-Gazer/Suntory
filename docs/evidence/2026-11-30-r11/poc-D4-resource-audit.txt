@@ -1,0 +1,32 @@
+=== D4 resource publicity audit — 2026-11-30T11:53:41+08:00 ===
+baseline SHA: 9df2a1a (product), fixture tree at ~/workspace/r11-poc/prod
+
+[1] protected album public/gallery/encrypted-test/urls.txt present in dist:
+urls.txt 435 bytes
+index.html 317892 bytes
+[2] urls.txt content (sample):
+# 每行一个图片 URL，支持 jpg/png/webp/avif/gif后缀
+# # 号开头的行为注释，空行会被忽略
+# 示例：
+https://s41.ax1x.com/2026/05/13/peXsfit.webp
+https://s41.ax1x.com/2026/05/13/peXyh79.jpg
+https://s41.ax1x.com/2026/05/13/peXshJP.webp
+https://s41.ax1x.com/2026/05/13/peXyWm4.jpg
+https://s41.ax1x.com/2026/05/13/peXsRII.webp
+[3] protected album HTML encrypted container count: 2
+[4] album photo URLs present in plaintext HTML? 1 (cover image outside encrypted container; see below)
+[5] encrypted-only article image filename in public HTML/XML/JS/JSON:
+/home/ian/workspace/r11-poc/prod/dist/atom.xml
+/home/ian/workspace/r11-poc/prod/dist/posts/public-asset-control/index.html
+/home/ian/workspace/r11-poc/prod/dist/rss.xml
+[6] _astro emitted copies of protected asset:
+r11secret-only.WQTAsTpP_Z1sS9gi.webp 72 bytes
+[7] protected attachment note (non-image) in dist: 0 files
+[8] OG PNGs for protected pages emitted: 4
+[9] note: direct HTTP GET to /gallery/encrypted-test/urls.txt and /_astro/<hashed-asset> is possible on any static host; filenames are content-hash/known paths, not access control
+
+=== addendum: plaintext cover vs encrypted masonry ===
+plaintext cover img src in album HTML: https://s41.ax1x.com/2026/05/13/peXsfit.webp (cover shown outside encrypted container)
+encrypted masonry container count: 2; photo URLs inside ciphertext not in plaintext HTML
+[5] r11secret-only filename appears ONLY because the public control post shares the same source image; a truly-encrypted-only asset would not appear in plaintext HTML. This fixture pair tests shared-vs-protected asset semantics, not a defect.
+[10] conclusion: encrypted page != encrypted resource. Assets under public/ (album urls.txt, cover) and hashed assets in _astro are served as plaintext by any static host; only the HTML DOM containing references is encrypted. URL obscurity (content-hash filenames) is not access control.

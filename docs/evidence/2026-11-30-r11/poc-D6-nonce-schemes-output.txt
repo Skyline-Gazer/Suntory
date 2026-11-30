@@ -1,0 +1,11 @@
+== current: HMAC(password, iv:slug) ==
+rebuild identical: true
+IV same across versions: true
+cross-version keystream recovery WITHOUT password: "<p>NEW SECRET VERSION BETA diff�#A�8\u0016�(\u0010"
+== scheme B: content-bound IV HMAC(pw, iv:slug:sha256(html)) ==
+rebuild identical (byte-identical build): true
+IV differs across versions: true
+keystream reuse attack output (garbage expected): "I·ë§|=¶i\u001f\u0018å¼!â{9Ê\u00056È$zqKÈ"
+== scheme A: random IV ==
+rebuild identical: false (false => breaks R6 determinism for encrypted pages)
+client parse unchanged (salt|iv|tag|ct frame): frame layout preserved by both schemes: true

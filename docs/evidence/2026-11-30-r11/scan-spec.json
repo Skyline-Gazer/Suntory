@@ -1,0 +1,101 @@
+{
+  "markers": {
+    "BODY_A11F": "SECRET-BODY-MARKER-A11F",
+    "BODY_A11F_2": "SECRET-BODY-MARKER-A11F-SECOND",
+    "HEADING_H33D": "SecretHeadingMarkerH33D",
+    "BODY_B22G": "SECRET-BODY-MARKER-B22G",
+    "BODY_B22G_2": "SECRET-BODY-MARKER-B22G-SECOND",
+    "SCRIPT_K55J": "R11-SCRIPT-IN-BODY-MARKER-K55J",
+    "PW_HQTJ": "r11pocpass1",
+    "PW_OE4N": "r11pocpass2",
+    "PW_V2RN": "r11-synthetic-pw-7788",
+    "ASSET_M4K": "R11-BODY-ASSET-MARKER-M4K",
+    "ASSET_M4K_2": "R11-BODY-ASSET-MARKER-M4K-SECOND",
+    "ATTACH_J8V": "R11-ATTACHMENT-TEXT-J8V",
+    "ONLY_ASSET": "r11secret-only",
+    "CONTROL_P5R": "CONTROL-PUBLIC-P5R",
+    "DESC_B22E": "PUBLIC-DESC-B22E",
+    "DESC_N9Q": "PUBLIC-ASSET-DESC-N9Q"
+  },
+  "forbidden": [
+    "BODY_A11F",
+    "BODY_A11F_2",
+    "HEADING_H33D",
+    "BODY_B22G",
+    "BODY_B22G_2",
+    "SCRIPT_K55J",
+    "PW_HQTJ",
+    "PW_OE4N",
+    "PW_V2RN",
+    "ASSET_M4K",
+    "ASSET_M4K_2",
+    "ATTACH_J8V"
+  ],
+  "allowed_public": [
+    {
+      "marker": "CONTROL_P5R",
+      "surfaces": [
+        "index.html",
+        "posts/public-asset-control/index.html",
+        "rss.xml",
+        "atom.xml",
+        "rss/index.html",
+        "atom/index.html"
+      ]
+    },
+    {
+      "marker": "DESC_B22E",
+      "surfaces": [
+        "index.html",
+        "rss/index.html",
+        "atom/index.html",
+        "posts/encrypted-with-desc/index.html"
+      ]
+    },
+    {
+      "marker": "DESC_N9Q",
+      "surfaces": [
+        "index.html",
+        "rss/index.html",
+        "atom/index.html",
+        "posts/encrypted-assets/index.html"
+      ]
+    },
+    {
+      "marker": "ONLY_ASSET",
+      "surfaces": [
+        "index.html",
+        "posts/public-asset-control/index.html",
+        "rss.xml",
+        "atom.xml",
+        "rss/index.html",
+        "atom/index.html",
+        "pagefind/fragment/*"
+      ]
+    }
+  ],
+  "must_appear": [
+    "CONTROL_P5R"
+  ],
+  "expected_failures": [
+    {
+      "marker": "BODY_A11F",
+      "surfaces": [
+        "index.html"
+      ],
+      "defect": "SEC-R11-01"
+    },
+    {
+      "marker": "ASSET_M4K",
+      "surfaces": [
+        "index.html"
+      ],
+      "defect": "SEC-R11-01"
+    }
+  ],
+  "binary_unverified_reasons": {
+    "og/*.png": "Rendered text inside raster image; no OCR verification => NOT_VERIFIED",
+    "*.avif/webp/png": "Binary bytes counted; visual content and URL-in-image not scanned",
+    "pagefind *.pf_*": "gzip inflation attempted; failures are INCOMPLETE not CLEAN"
+  }
+}
