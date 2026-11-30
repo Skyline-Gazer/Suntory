@@ -213,7 +213,9 @@ F-34 是唯一从 Proposal KEEP 改为 Owner REMOVE 的加密能力。收口约�
 
 - Branch：`research/scope-closeout-p1`
 - Base：`422cf31e7aa0b4d5dda851062f13c31a34928b59`
-- 本地提交与远端 SHA：见最终交付回复及推送后回读；本文件在推送后以独占路径更新一次，记录实际 SHA。
+- 交付提交：`f50ccc038b61bc9fff75d89996e10b6410c141e2`（docs-only，9 个独占路径）
+- 推送后回读：`canonical` 的 `refs/heads/research/scope-closeout-p1` = `f50ccc038b61bc9fff75d89996e10b6410c141e2`，与当时本地 HEAD 一致。
+- 本节的回读记录由独占路径的后续提交保存；最终 HEAD 与最终远端回读见交付回复。
 
 ## 12. STOP
 

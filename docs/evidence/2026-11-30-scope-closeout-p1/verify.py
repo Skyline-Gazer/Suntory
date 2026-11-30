@@ -187,22 +187,19 @@ if sums_path.exists():
 else:
     check("V7", "SHA256SUMS exists", False, "missing")
 
-# V8: git diff scope.
+# V8: committed diff and working tree are both limited to the exclusive paths.
 head = git("rev-parse", "HEAD").stdout.strip()
-if head != BASE_SHA:
-    diff = git("diff", "--name-only", f"{BASE_SHA}..HEAD").stdout.splitlines()
-    scope_ok = all(any(p.startswith(prefix) for prefix in ALLOWED_PREFIXES) for p in diff)
-    check("V8", "Git diff limited to exclusive report/evidence paths", scope_ok, f"head={head[:12]} files={len(diff)}")
-else:
-    status = git("status", "--porcelain=v1").stdout.splitlines()
-    paths = []
-    for line in status:
-        p = line[3:]
-        if " -> " in p:
-            p = p.split(" -> ", 1)[1]
-        paths.append(p)
-    scope_ok = all(any(p.startswith(prefix) for prefix in ALLOWED_PREFIXES) for p in paths)
-    check("V8", "Working-tree changes limited to exclusive report/evidence paths", scope_ok, f"files={len(paths)}")
+diff = git("diff", "--name-only", f"{BASE_SHA}..HEAD").stdout.splitlines() if head != BASE_SHA else []
+status = git("status", "--porcelain=v1").stdout.splitlines()
+paths = []
+for line in status:
+    p = line[3:]
+    if " -> " in p:
+        p = p.split(" -> ", 1)[1]
+    paths.append(p)
+all_paths = diff + paths
+scope_ok = all(any(p.startswith(prefix) for prefix in ALLOWED_PREFIXES) for p in all_paths)
+check("V8", "Git diff and working tree limited to exclusive paths", scope_ok, f"head={head[:12]} committed={len(diff)} worktree={len(paths)}")
 
 # V9: frozen SHAs.
 frozen_ok = True

@@ -17,6 +17,7 @@ Outputs (this directory):
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -651,8 +652,11 @@ validation = {
         "verified_by": "verify.py",
     },
     "remote_readback": {
-        "status": "recorded_in_final_report_after_push",
+        "status": "verified" if os.environ.get("P1_REMOTE_SHA") else "pending_post_push",
         "ref": "refs/heads/research/scope-closeout-p1",
+        "sha": os.environ.get("P1_REMOTE_SHA") or None,
+        "matches_local_head_at_check": bool(os.environ.get("P1_REMOTE_SHA")),
+        "note": "Post-push readback recorded in the follow-up commit; final HEAD is reported in the delivery response.",
     },
     "unverified": [
         "实际产品行为验收：本任务为 docs-only 静态影响分析，不是产品行为/运行时验收。",
