@@ -1,0 +1,31 @@
+{
+  "name": "suntory-mini",
+  "version": "0.0.1",
+  "description": "R3 closeout PoC theme: plain-data config + Astro integration glue (disposable, not the real suntory-theme)",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./loader": "./src/loader.mjs",
+    "./schema/overlay": "./src/schemas/overlay.schema.json",
+    "./schema/effective": "./src/schemas/effective.schema.json",
+    "./zod": "./src/config-schema.zod.mjs",
+    "./collections": "./src/collections-schema.mjs"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "gen:schema": "node scripts/generate-schema.mjs",
+    "prepack": "node scripts/generate-schema.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "ts-json-schema-generator": "^2.10.0",
+    "typescript": "^5.9.3"
+  }
+}

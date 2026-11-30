@@ -1,0 +1,16 @@
+---
+// R3 PoC demo page (injected): renders CLIENT config only.
+import config from "virtual:suntory-config/client";
+const links = config.profile?.links ?? [];
+---
+<html>
+<head><title>{config.site.title}</title></head>
+<body>
+  <h1 id="site-title">{config.site.title}</h1>
+  <p id="site-lang">{config.site.lang}</p>
+  <ul id="nav">
+    {config.nav.items.map((item) => <li>{"preset" in item ? item.preset : item.url}</li>)}
+  </ul>
+  <div id="profile-links">{links.map((l) => `${l.label}:${l.url}`).join(",")}</div>
+</body>
+</html>

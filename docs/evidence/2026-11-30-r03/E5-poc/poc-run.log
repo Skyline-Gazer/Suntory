@@ -1,0 +1,68 @@
+
+> suntory-mini@0.0.1 gen:schema
+> node scripts/generate-schema.mjs
+
+[gen] overlay: {"rootProps":["site","profile","nav","features"],"descriptionDerived":true,"enumDerived":true,"deprecatedDerived":true,"defaultDerived":false}
+[gen] effective required kept: ["title","lang","timeZone"]
+[gen] overlay: {"rootProps":["site","profile","nav","features"],"descriptionDerived":true,"enumDerived":true,"deprecatedDerived":true,"defaultDerived":false}
+[gen] effective required kept: ["title","lang","timeZone"]
+suntory-mini-0.0.1.tgz
+PASS  T01 absent suntory.yaml → defaults, source=null
+PASS  T02 empty file → defaults, no crash
+PASS  T03 comments-only file → defaults
+PASS  T04 unknown key → pre-merge error with key path
+PASS  T05 invalid enum → allowed-values error
+PASS  T06 empty title → type error (not silent null)
+PASS  T07 link item without url → required error inside array item
+PASS  T08 nav.items array replaced wholesale
+PASS  T09 partial site.title keeps lang/timeZone defaults
+PASS  T10 validateEffective rejects incomplete merged object (required kept)
+PASS  T11 loader does not modify user file (hash stable)
+PASS  T12 client module excludes credentials and internal keys
+PASS  T13 overlay schema: description/enum/deprecated derived; map required stripped, entity required kept
+PASS  T14 effective schema keeps map-level required
+PASS  T15 YAML alias → rejected
+PASS  T16 YAML merge key << → rejected
+PASS  T17 YAML custom tag → rejected
+PASS  T18 multi-document → rejected
+PASS  T19 duplicate key → rejected
+PASS  T20 tab indentation → parse error
+PASS  T21 top-level sequence → mapping required
+PASS  T22 error path names paths, not secret values
+PASS  T23 pickWhitelisted copies only listed paths
+
+23 passed, 0 failed
+PASS  A: overlay AJV rejects unknown key
+PASS  B: zod strictObject rejects unknown key with path
+PASS  B: plain z.object would SILENTLY strip typos (anti-pattern documented)
+PASS  B: zod rejects bad enum with path
+PASS  B: zod rejects item missing required url
+PASS  B: zod accepts the same valid overlay route A accepts
+PASS  B: z.toJSONSchema emits overlay artifact (2020-12)
+PASS  C: AJV on z.toJSONSchema reproduces B verdicts
+PASS  B: effectiveSchemaZod enforces required after merge
+
+R3-D7 comparison (same model, measured this run):
+| direct deps | yaml + ajv (+ devDeps typescript + ts-json-schema-generator) | yaml + zod | yaml + zod + ajv |
+| single source | TS interface (types) + loader defaults (values) → schema derived | zod schema (types via z.infer, validation, schema artifact, defaults via .default() possible) | zod schema |
+| overlay semantics | strip required outside arrays (custom post-process) | expressed natively (.optional()); strictObject rejects typos | same as B + AJV compile |
+| defaults in schema | NOT derivable from TS (recorded); defaults live in loader only | .default() embeddable in schema (would duplicate loader defaults — rejected here) | .default() flows into toJSONSchema |
+| diagnostics | AJV keyword messages + instancePath | zod issues with path array | AJV (as A) |
+| IDE (yaml-language-server) | JSON Schema artifact ✓ | JSON Schema artifact via z.toJSONSchema ✓ | ✓ |
+| nonserializable fields | functions/enums in TS need manual exclusion (nav resolution stays internal) | same — zod cannot represent preset resolution; stays loader-side | same |
+
+Finding: route B collapses the chain to ONE validation library (no separate generator, no AJV) while still emitting the IDE JSON Schema artifact via z.toJSONSchema; route C is redundant unless AJV-specific features (custom formats, keyword plugins, $data) are later required. Route A keeps TS as authoring source at the cost of a generator dependency and the required-stripping post-process. No global verdict — candidate tradeoff for R4 SPEC owner.
+
+9 passed, 0 failed
+PASS  packed consumer build (astro 7.4.13, tarball)
+PASS  no synthetic secret in dist HTML/JS
+PASS  no synthetic secret in build log
+PASS  client config rendered (我的博客)
+PASS  theme-exported content schema used
+PASS  invalid config fails build (exit 1)
+PASS  diagnostic names unknown key
+PASS  no secret in failure diagnostics
+PASS  user file hash unchanged after builds
+PASS  addWatchFile → observed dev restart (VERIFIED_RUNTIME)
+build-verify: 0 failures
+REPRO_OK /tmp/r03-poc-v2-run
