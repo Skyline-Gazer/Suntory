@@ -9,7 +9,7 @@
 | G-P11-01 | 证据可校验 | 每个证据目录有 `SHA256SUMS`；`sha256sum -c` 全 OK；记录生成命令与工具版本 |
 | G-P11-02 | 证据不自证 | 报告中的运行时断言必须能由证据文件复核；不得以「测试脚本自检」代替扫描 |
 
-## 2. Scanner v2 门禁（已实现，见 `scan-leaks-v2.mjs` / `scan-gates.test.mjs`）
+## 2. Scanner 门禁（已实现，见 `scan-leaks-v2.mjs` / `scan-gates.test.mjs`）
 
 | 门 | 内容 | 通过条件 |
 | --- | --- | --- |
@@ -20,9 +20,11 @@
 | G-P11-14 | 符号链接 | dist 内出现 symlink → **2**（除非 spec 显式 `allow_symlinks`） |
 | G-P11-15 | 正向标记 | `must_appear` 标记缺失 → **1**（防止标记名漂移导致假 CLEAN） |
 | G-P11-16 | 负向自测 | 每个门有独立负向夹具（空目录、全二进制、缺文件、坏 gzip、不可读、越界命中），预期失败原因明确 |
-| G-P11-17 | CLI 回归 | `node scan-leaks-v2.mjs …` 必须真实执行并返回语义退出码（P11 修复：入口按 `import.meta.url` 判定） |
+| G-P11-17 | CLI 回归 | `node scan-leaks-v2.mjs …` 必须真实执行并返回语义退出码；入口按 realpath 判定，**经符号链接调用也必须执行**（P11 D2） |
+| G-P11-18 | spec 与路径 fail-closed | markers 为空/非字符串、未知 marker 引用、`surfaces` 非法、未知/非法 mode、`required_files` 绝对路径或 `..` 逃逸 → **2**（不可扫描）；CLI 未知参数/缺值 → **64** |
+| G-P11-19 | per-surface 正向控制与扫描覆盖 | 每个必测面须有正向控制命中；零字节必测文本、必测文件为二进制/未实际扫描 → 非 PASS；`must_appear` 仅命中无关面 → FAIL；baseline 声明的预期缺陷未复现 → **2** 并点名 |
 
-当前实测：自检 9 项 + 门禁 6 项 = **15/15 PASS**；固定构建 baseline=`3`、acceptance=`1`（SEC-R11-01 未修），`missing_required=0`、`vacuous=false`。
+当前实测（P11 D2）：自检 9 项 + 门禁 18 项 = **27/27 PASS**；固定构建 baseline=`3`、acceptance=`1`（SEC-R11-01 未修），`missing_required=0`、`required_not_scanned=0`、`expected_missing=0`、`vacuous=false`。CLI 实测四码：`0/1/2/3`（另有非法 mode/参数 `64`）。
 
 ## 3. 内容面门禁
 
@@ -51,7 +53,21 @@
 | G-P11-40 | tarball 白名单 | `npm pack --dry-run` 文件集 == 白名单；无 `src/`/template 全量、无 lifecycle 脚本 |
 | G-P11-41 | 双管理器 | npm 与 pnpm 干净安装、build、check、preview 全部成功；engines 与文档一致 |
 | G-P11-42 | 升级/回滚 | 0.1.x→0.1.y→回滚；用户内容/配置哈希不变；force 路径有备份 |
-| G-P11-43 | 真实消费者 | 仅在真实 `suntory-theme` 发布后执行；在那之前 target packed consumer 保持 NOT_VERIFIED（不得用 Shirone 模拟包替代） |
+| G-P11-43 | 真实消费者（发布前） | 正式发布前，用**本地打包的实际 target 候选**执行安装、build、check、preview 与安全断言；未通过不得发布（非循环；不得用 Shirone 模拟包替代） |
+| G-P11-44 | 发布后 smoke（独立） | registry 安装、provenance/签名验证、engines 与文档一致性；此项**不得**反过来作为发布前提 |
+| G-P11-45 | tarball 内容按实际依赖 | 白名单与 `exports` 对齐；允许必要的构建期源码；不得无条件排除被导出的 `src`；测试/内容/无关全量排除 |
+
+## 5a. 加密验收门禁（D3.1 新增，均为后续验收协议，非产品已验证）
+
+| 门 | 内容 | 通过条件 |
+| --- | --- | --- |
+| G-P11-60 | 错误口令 | 错误口令必须解密失败且不泄漏任何明文/部分明文；错误信息不区分「口令错」与「密文坏」的敏感细节 |
+| G-P11-61 | 密文篡改 | 翻转 salt/nonce/tag/ciphertext/AAD 任一比特 → 认证失败，不输出明文 |
+| G-P11-62 | 跨身份/上下文绑定 | 将 A 页密文替换到 B 页（或改 AAD 中的 slug/版本）→ 解密失败 |
+| G-P11-63 | 口令轮换 | 新口令重加密后旧密文不可用；旧口令不得解密新帧；轮换触发缓存/派生面失效 |
+| G-P11-64 | nonce 安全要求 | CSPRNG 来源；同密钥 nonce 唯一；per-key 加密次数上限有记录；禁止口令/slug 直接映射 nonce |
+| G-P11-65 | 缓存失效 | 口令、内容、算法/帧版本、加密状态任一变化 → 缓存与派生面失效；未变化密文可安全复用 |
+| G-P11-66 | 旧格式兼容/迁移 | 旧帧保留只读解密或提供显式迁移；迁移失败显式报错，不得静默降级参数 |
 
 ## 6. 运行时与缓存门禁
 

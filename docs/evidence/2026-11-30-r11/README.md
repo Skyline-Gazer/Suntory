@@ -8,20 +8,22 @@
 | --- | --- |
 | `frozen-input-register.md` | 12/12 冻结 SHA 核验、4 项前置、RH/E/B/G3 台账范围 |
 | `cross-research-security-matrix.md` | R1–R10 逐项安全契约复审（ALIGNED / CONFLICT / GAP / NOT_VERIFIED） |
-| `generate-surface-matrix.mjs` | 统一安全面矩阵单一数据源（49 行 × 18 列） |
+| `generate-surface-matrix.mjs` | 统一安全面矩阵单一数据源（51 行 × 18 列） |
 | `security-surface-matrix.csv` / `.json` / `.md` | 机器可读 + 人类可读矩阵 |
 | `findings-and-conflict-register.md` | SEC-R11-01…16 最终分类；C-01…C-08 冲突 |
 | `owner-decision-register.md` | OD-01…OD-08（全部待 Owner 裁决） |
-| `shared-poc-security-gates.md` | G-P11-01…53 验收门禁 |
+| `shared-poc-security-gates.md` | 39 条编号门禁（最大 G-P11-66），含加密与预发布打包门禁 |
 | `residual-handoff-register.md` | RH-01…RH-33 处置、关闭条件、承接 Issue |
-| `scan-gates.test.mjs` | 新增门禁测试：空 dist、缺必测产物、全二进制、symlink、CLI 退出码回归 |
-| `scan-v2-*.json` / `scan-v2-results.log` | 修复后的固定构建扫描结果（baseline=3、acceptance=1） |
+| `scan-gates.test.mjs` | 18 项门禁测试：空 dist、缺/零字节/二进制必测产物、非法 spec/mode、per-surface 控制、root/内部 symlink、路径逃逸、CLI 四码与 symlink 调用、baseline 预期缺失 |
+| `scan-v2-*.json` / `scan-v2-results.log` | D2 后的固定构建扫描结果（baseline=3、acceptance=1；含 CLI 四码与非法参数矩阵） |
+
+**D1–D3 closeout correction（2026-11-30）**：加密方向改为标准 AEAD + 随机 salt/nonce + 审查过的 KDF（撤销自造 HMAC IV 推荐与随机 IV 禁令）；scanner 升级为 v3 并补齐 10 类假 PASS 负向测试（27/27）；SEC 原始编号全量保留（34 项 + SEC-R11-16），门禁按实际 39 条报告。
 
 ## 早期证据（R11 独立研究 + D1–D8）
 
 | 文件 | 内容 | 等级 |
 | --- | --- | --- |
-| `scan-leaks-v2.mjs` | 扫描器：机器可读 JSON、白名单/禁止项、退出码 0/1/2/3、覆盖分类（P11 已加固） | tool |
+| `scan-leaks-v2.mjs` | 扫描器 v3（P11 D2）：spec/路径 fail-closed、per-surface 正向控制、symlink/零字节/必测扫描覆盖、baseline 预期缺失报告；退出码 0/1/2/3（非法参数 64） | tool |
 | `scan-leaks-v2.test.mjs` | 自检 9 项（正/负/gzip/坏 gzip/不可读/二进制计数/baseline-vs-acceptance） | VERIFIED_RUNTIME（9/9） |
 | `scan-spec.json` | 基线 spec：markers/forbidden/allowed_public/must_appear/expected_failures/`required_files` | config |
 | `poc-A-runtime-capture.txt` / `poc-A-scan-leaks.mjs` | 原始全量扫描输出与旧扫描器（溯源；旧器静默跳过二进制，已由 v2 纠正） | VERIFIED_RUNTIME |
@@ -40,7 +42,7 @@
 # 矩阵（单一数据源）
 node generate-surface-matrix.mjs
 
-# scanner 自检 + 门禁（15/15）
+# scanner 自检 + 门禁（27/27）
 node --test scan-leaks-v2.test.mjs scan-gates.test.mjs
 
 # 固定构建扫描（dist 为隔离沙箱内产物）

@@ -18,7 +18,7 @@
 | RH-10 | 缓存损坏注入 | 保留；G-P11-52 覆盖 | 截断/半写/并发注入通过 | #7 |
 | RH-11 | 平台缓存端到端 | 保留 | 平台实测 | #8 |
 | RH-12 | 确定性缺陷（随机 ID、构建时钟等） | 保留；与 SEC-R11-03 的豁免清单合并 | L1/L2/L3 三层门禁 | #7 |
-| RH-13 | 加密页缓存资格/盐/nonce | **本轮给出方案（OD-05）**；仍待 Owner 批准 | 内容绑定 IV + 豁免清单 + 缓存键含加密状态 | #5/#7/#8 |
+| RH-13 | 加密页缓存资格/盐/nonce | **D1 修正后方案（OD-05，待批准）** | 标准 AEAD + 随机 salt/nonce + 审查过的 KDF；加密产物豁免 byte-identical；缓存按口令/内容/算法版本/加密状态失效；豁免清单不含明文摘要/口令派生标识 | #5/#7/#8 |
 | RH-14 | 各输出面资格 | **本轮矩阵化（`security-surface-matrix.*`）**；OD-02/03/04 待裁决 | 矩阵逐行 acceptance 通过 | #3/#5 |
 | RH-15 | robots `/_astro/` 与 query disallow | OD-08 待裁决 | base-aware + 渲染影响证据 | #17 |
 | RH-16 | R8 验证器 fail-closed | 保留；G-P11-01…17 覆盖同类要求 | 断言夹具存在 + 负测 + 跨文件重复检测 | #7 |
@@ -41,8 +41,8 @@
 | RH-28 | WebKit/Firefox/真机/SR/CWV | NOT_VERIFIED 保留 | 跨引擎与真机证据 | #7 Shared PoC |
 | RH-29 | R11 confirmed findings | **本登记册最终分类**；未修 | 每项定向正/负回归通过 | #7/#5/#8 |
 | RH-30 | R11 static candidates | 保留；条件与去重记录在 `findings-and-conflict-register.md` | 逐项 verify 或显式处置 | #3/#4/#7/#9 |
-| RH-31 | scanner 覆盖 + 6 项输出面冲突 | **本轮完成**：scanner 加固（SEC-R11-16 修复）+ 冲突 C-01…C-08 + 矩阵 | Shared PoC 按 G-P11-10…25 执行 | #7 |
-| RH-32 | 加密方案与历史披露 | **方案建议（OD-05）**；历史 harness 处置待 Owner（未重写历史） | Owner 决定 + 实现验收 | #5/#7/#8 |
+| RH-31 | scanner 覆盖 + 6 项输出面冲突 | **D2 扩展**：CLI 入口已修，剩余假 PASS 家族已补负向测试；SEC-R11-16 **保持 OPEN（工具范围）**；冲突 C-01…C-08 + 矩阵已登记 | Shared PoC 按 G-P11-10…17 与 D2 新增门禁执行 | #7 |
+| RH-32 | 加密方案与历史披露 | **方案建议（OD-05，D1 修正）**；历史 harness 处置待 Owner（未重写历史） | Owner 决定 + 实现验收；**受控部署可清理自有历史，但第三方归档/镜像/爬虫副本不可保证撤回**（契约明示） | #5/#7/#8 |
 
 ## C. RH-33（R3 server module isolation，P3 冻结时移交 R11）
 

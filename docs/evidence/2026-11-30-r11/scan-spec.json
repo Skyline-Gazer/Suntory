@@ -75,7 +75,37 @@
     }
   ],
   "must_appear": [
-    "CONTROL_P5R"
+    {
+      "marker": "CONTROL_P5R",
+      "surfaces": [
+        "index.html",
+        "posts/public-asset-control/index.html",
+        "rss.xml",
+        "atom.xml"
+      ]
+    },
+    {
+      "marker": "DESC_B22E",
+      "surfaces": [
+        "index.html",
+        "rss/index.html",
+        "atom/index.html"
+      ]
+    },
+    {
+      "marker": "DESC_N9Q",
+      "surfaces": [
+        "index.html",
+        "rss/index.html",
+        "atom/index.html"
+      ]
+    },
+    {
+      "marker": "ONLY_ASSET",
+      "surfaces": [
+        "posts/public-asset-control/index.html"
+      ]
+    }
   ],
   "expected_failures": [
     {
@@ -83,14 +113,8 @@
       "surfaces": [
         "index.html"
       ],
-      "defect": "SEC-R11-01"
-    },
-    {
-      "marker": "ASSET_M4K",
-      "surfaces": [
-        "index.html"
-      ],
-      "defect": "SEC-R11-01"
+      "defect": "SEC-R11-01",
+      "note": "ASSET_M4K expectation removed in P11 D2: marker absent from dist; baseline must reproduce, not over-declare"
     }
   ],
   "binary_unverified_reasons": {

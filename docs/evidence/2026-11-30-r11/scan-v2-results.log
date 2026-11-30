@@ -1,11 +1,18 @@
-=== P11 scanner gate re-run 2026-11-30T13:50:58+08:00 ===
-dist=/home/ian/workspace/r11-poc/prod/dist
+=== P11 D2 scanner fail-closed re-run 2026-11-30T14:53:55+08:00 ===
+scanner=v3 (P11 D2) dist=/home/ian/workspace/r11-poc/prod/dist
 spec=/home/ian/workspace/Suntory-research/r11/docs/evidence/2026-11-30-r11/scan-spec.json
--- self-tests --
-ℹ tests 15
-ℹ pass 15
+-- tests (v2 self-tests + gate tests) --
+ℹ tests 27
+ℹ pass 27
 ℹ fail 0
--- baseline --
+-- fixed build: baseline --
 baseline_exit=3
--- acceptance --
+-- fixed build: acceptance --
 acceptance_exit=1
+-- CLI exit-code matrix (synthetic fixtures) --
+pass/acceptance exit=0
+fail/acceptance exit=1
+empty/acceptance exit=2
+base/baseline exit=3
+invalid-mode exit=64
+unknown-flag exit=64
