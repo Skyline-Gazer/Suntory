@@ -1,0 +1,103 @@
+diff --git a/src/integration/index.ts b/src/integration/index.ts
+index f001d692..eb07c37d 100644
+--- a/src/integration/index.ts
++++ b/src/integration/index.ts
+@@ -646,7 +646,6 @@ async function createBundledIntegrations(
+ 	registryRef?: { overrides: Map<string, string> },
+ ) {
+ 	const [
+-		{ default: swup },
+ 		{ default: expressiveCode },
+ 		{ default: svelte, vitePreprocess },
+ 		{ default: sitemap },
+@@ -654,7 +653,6 @@ async function createBundledIntegrations(
+ 		{ pluginCollapsibleSections },
+ 		{ pluginLineNumbers },
+ 	] = await Promise.all([
+-		import("@swup/astro"),
+ 		import("astro-expressive-code"),
+ 		import("@astrojs/svelte"),
+ 		import("@astrojs/sitemap"),
+@@ -708,7 +706,6 @@ async function createBundledIntegrations(
+ 
+ 	return [
+ 		...(oddmiscIntegration ? [oddmiscIntegration] : []),
+-		swup({ ...swupOptions, ...swupForwardOptions }),
+ 		expressiveCode({
+ 			// `themes` is built here rather than shared: it reads
+ 			// expressiveCodeConfig, which this mode loads through
+diff --git a/src/layouts/Layout.astro b/src/layouts/Layout.astro
+index 2ed49fef..6a6e375e 100644
+--- a/src/layouts/Layout.astro
++++ b/src/layouts/Layout.astro
+@@ -1,5 +1,6 @@
+ ---
+ import { Font } from "astro:assets";
++import { ClientRouter } from "astro:transitions";
+ import Snackbar from "@components/atoms/overlay/Snackbar.svelte";
+ import ConfigCarrier from "@components/system/ConfigCarrier.astro";
+ import UmamiRuntime from "@components/system/UmamiRuntime.astro";
+@@ -117,6 +118,7 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
+ <!DOCTYPE html>
+ <html lang={siteLang} class="bg-[var(--page-bg)] transition text-[14px] md:text-[16px]">
+ 	<head>
++		<ClientRouter />
+ 		<style is:inline>@layer properties, theme, base, components, utilities;</style>
+ 
+ 		<title>{pageTitle}</title>
+@@ -241,9 +243,41 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
+ 				aria-hidden="true"
+ 			></div>
+ 		)}
+-		<Snackbar client:only="svelte"></Snackbar>
++		<Snackbar client:only="svelte" transition:persist></Snackbar>
+ 		<slot />
+ 		<div id="page-height-extend" class="hidden h-[300vh]"></div>
++		<script is:inline define:vars={{adapterLightTheme: lightTheme, adapterDarkTheme: darkTheme}}>
++			// R10 PoC adapter: re-emit Swup DOM lifecycle events from Astro ClientRouter hooks
++			// AND re-apply persisted root state (theme/hue/motion/wallpaper/texture) after each
++			// swap, because the ClientRouter swap replaces <html> attributes with the incoming
++			// document's SSR defaults and does not re-execute the head inline script.
++			(function () {
++				function reapplyRootState() {
++					var theme = localStorage.getItem('theme') || 'auto';
++					var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
++					document.documentElement.classList.toggle('dark', isDark);
++					document.documentElement.setAttribute('data-theme', isDark ? adapterDarkTheme : adapterLightTheme);
++					var hue = localStorage.getItem('hue');
++					if (hue) document.documentElement.style.setProperty('--hue', hue);
++					if (localStorage.getItem('mc-motion') === 'reduced') document.documentElement.classList.add('motion-reduced');
++					var wm = localStorage.getItem('wallpaper-mode');
++					if (wm === 'banner' || wm === 'none') document.documentElement.dataset.wallpaperMode = wm;
++					var c = document.getElementById('swup-container');
++					if (c && c.dataset.currentPage) document.body.dataset.currentPage = c.dataset.currentPage;
++					document.body.setAttribute('tabindex', '-1');
++					document.body.focus({ preventScroll: true });
++					document.body.removeAttribute('tabindex');
++				}
++				window.__r10reapplyRootState = reapplyRootState;
++				document.addEventListener('astro:before-preparation', () => document.dispatchEvent(new Event('swup:visit:start')));
++				document.addEventListener('astro:after-swap', () => {
++					document.dispatchEvent(new Event('swup:content:replace'));
++					document.dispatchEvent(new Event('swup:visit:end'));
++					reapplyRootState();
++				});
++				document.addEventListener('astro:page-load', () => document.dispatchEvent(new Event('swup:page:view')));
++			})();
++		</script>
+ 	</body>
+ </html>
+ 
+diff --git a/src/layouts/MainGridLayout.astro b/src/layouts/MainGridLayout.astro
+index d03ac70e..c187d444 100644
+--- a/src/layouts/MainGridLayout.astro
++++ b/src/layouts/MainGridLayout.astro
+@@ -89,7 +89,7 @@ const hasTocWidget =
+ <!-- Navbar -->
+ <slot slot="head" name="head"></slot>
+ <header id="top-row" class="z-50 pointer-events-none relative transition-all duration-700 max-w-[var(--page-width)] px-0 md:px-4 mx-auto" class:list={[""]}>
+-    <div id="navbar-wrapper" class="pointer-events-auto sticky top-0 transition-all">
++    <div id="navbar-wrapper" class="pointer-events-auto sticky top-0 transition-all" transition:persist="navbar">
+         <TopAppBar></TopAppBar>
+     </div>
+ </header>

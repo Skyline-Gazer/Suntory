@@ -1,0 +1,28 @@
+diff --git a/src/integration/index.ts b/src/integration/index.ts
+index f001d692..eb07c37d 100644
+--- a/src/integration/index.ts
++++ b/src/integration/index.ts
+@@ -646,7 +646,6 @@ async function createBundledIntegrations(
+ 	registryRef?: { overrides: Map<string, string> },
+ ) {
+ 	const [
+-		{ default: swup },
+ 		{ default: expressiveCode },
+ 		{ default: svelte, vitePreprocess },
+ 		{ default: sitemap },
+@@ -654,7 +653,6 @@ async function createBundledIntegrations(
+ 		{ pluginCollapsibleSections },
+ 		{ pluginLineNumbers },
+ 	] = await Promise.all([
+-		import("@swup/astro"),
+ 		import("astro-expressive-code"),
+ 		import("@astrojs/svelte"),
+ 		import("@astrojs/sitemap"),
+@@ -708,7 +706,6 @@ async function createBundledIntegrations(
+ 
+ 	return [
+ 		...(oddmiscIntegration ? [oddmiscIntegration] : []),
+-		swup({ ...swupOptions, ...swupForwardOptions }),
+ 		expressiveCode({
+ 			// `themes` is built here rather than shared: it reads
+ 			// expressiveCodeConfig, which this mode loads through

@@ -1,0 +1,344 @@
+{
+  "target": "crt 923da07e+ClientRouter+adapter",
+  "checks": {
+    "f1_initial_load": {
+      "load_ms": 1222,
+      "requests_total": 61,
+      "js_count": 0,
+      "js_bytes": 0,
+      "css_count": 0,
+      "css_bytes": 0,
+      "byType": {
+        "document": {
+          "count": 1,
+          "bytes": 225411
+        },
+        "script": {
+          "count": 49,
+          "bytes": 608272
+        },
+        "stylesheet": {
+          "count": 5,
+          "bytes": 236415
+        },
+        "image": {
+          "count": 4,
+          "bytes": 92762
+        },
+        "font": {
+          "count": 2,
+          "bytes": 394284
+        }
+      },
+      "listeners_initial": {
+        "window": {
+          "total": 42,
+          "byType": {
+            "scroll": 11,
+            "resize": 11,
+            "keydown": 10,
+            "m3e:snackbar": 1,
+            "popstate": 2,
+            "load": 1,
+            "beforeunload": 1,
+            "pageshow": 1,
+            "scrollend": 1,
+            "wallpaper-mode:change": 2,
+            "shirone:theme-change": 1
+          }
+        },
+        "document": {
+          "total": 69,
+          "byType": {
+            "reset": 1,
+            "swup:content:replace": 8,
+            "astro:before-preparation": 1,
+            "astro:after-swap": 1,
+            "astro:page-load": 4,
+            "focusin": 1,
+            "focusout": 1,
+            "pointerdown": 10,
+            "click": 8,
+            "submit": 1,
+            "touchstart": 1,
+            "mousedown": 1,
+            "swup:page:view": 4,
+            "keydown": 3,
+            "input": 1,
+            "pointerup": 1,
+            "change": 1,
+            "pagefindready": 1,
+            "pagefindloaderror": 1,
+            "swup:visit:start": 3,
+            "swup:visit:end": 1,
+            "swup:visit:abort": 1,
+            "swup:visit:fail": 1,
+            "swup:fetch:error": 1,
+            "swup:fetch:timeout": 1,
+            "visibilitychange": 1,
+            "swup:enable": 6,
+            "shirone:toc-synced": 1,
+            "m3-menu-exclusive-open": 1,
+            "site-drawer:toggle": 1,
+            "contextmenu": 1
+          }
+        },
+        "document.body": {
+          "total": 2,
+          "byType": {
+            "focusin": 1,
+            "focusout": 1
+          }
+        },
+        "documentElement": {
+          "total": 0
+        }
+      }
+    },
+    "f2_swup_nav": {
+      "landed_url": "http://127.0.0.1:4391/archive/",
+      "nav1_requests": {
+        "fetch": {
+          "count": 1,
+          "bytes": 214574
+        },
+        "stylesheet": {
+          "count": 1,
+          "bytes": 7289
+        },
+        "script": {
+          "count": 3,
+          "bytes": 12952
+        }
+      },
+      "nav1_urls": [
+        "/archive/",
+        "/_astro/archive.BtWd3Fcu.css",
+        "/_astro/ArchivePanel.BaHrvmvQ.js",
+        "/_astro/CalendarView.DR9azKBt.js",
+        "/_astro/Card.BmqDHGPA.js"
+      ],
+      "nav2_requests": {
+        "fetch": {
+          "count": 1,
+          "bytes": 239575
+        },
+        "stylesheet": {
+          "count": 5,
+          "bytes": 49918
+        },
+        "other": {
+          "count": 1,
+          "bytes": 0
+        },
+        "font": {
+          "count": 1,
+          "bytes": 21168
+        },
+        "script": {
+          "count": 5,
+          "bytes": 9068
+        }
+      },
+      "nav2_urls": [
+        "/posts/admonitions/",
+        "/_astro/overlayscrollbars.Bnk2lYdj.css",
+        "/_astro/IconButton.DsMIB3T_.css",
+        "/_astro/Button.v0Y95gLZ.css",
+        "/_astro/PasswordGate.BreESXBQ.css",
+        "/posts/admonitions/",
+        "/_astro/ec.erqck.css",
+        "/_astro/fonts/81133e6a08c1533e.woff2",
+        "/_astro/Markdown.astro_astro_type_script_index_0_lang.BsC5aD3n.js",
+        "/_astro/ec.g1fg5.js",
+        "/_astro/markdown-runtime.3IEBErSa.js",
+        "/_astro/code-collapse.1wVNxXaV.js",
+        "/_astro/code-copy.DtPbX_gC.js"
+      ],
+      "final_url": "http://127.0.0.1:4391/posts/admonitions/"
+    },
+    "f5_leak_probe": {
+      "listeners_before_8cycles": {
+        "window": {
+          "total": 47,
+          "byType": {
+            "scroll": 12,
+            "popstate": 2,
+            "load": 1,
+            "beforeunload": 1,
+            "pageshow": 1,
+            "scrollend": 1,
+            "resize": 11,
+            "m3e:snackbar": 1,
+            "wallpaper-mode:change": 2,
+            "shirone:theme-change": 1,
+            "pointerdown": 1,
+            "touchstart": 1,
+            "keydown": 11,
+            "wheel": 1
+          }
+        },
+        "document": {
+          "total": 72,
+          "byType": {
+            "reset": 1,
+            "swup:content:replace": 9,
+            "astro:before-preparation": 1,
+            "astro:after-swap": 1,
+            "astro:page-load": 5,
+            "click": 9,
+            "submit": 1,
+            "touchstart": 1,
+            "mousedown": 1,
+            "swup:page:view": 4,
+            "keydown": 3,
+            "focusin": 1,
+            "focusout": 1,
+            "pointerdown": 10,
+            "input": 1,
+            "pointerup": 1,
+            "change": 1,
+            "pagefindready": 1,
+            "pagefindloaderror": 1,
+            "m3-menu-exclusive-open": 1,
+            "visibilitychange": 1,
+            "swup:visit:start": 3,
+            "swup:enable": 6,
+            "shirone:toc-synced": 1,
+            "swup:visit:end": 1,
+            "swup:visit:abort": 1,
+            "swup:visit:fail": 1,
+            "swup:fetch:error": 1,
+            "swup:fetch:timeout": 1,
+            "site-drawer:toggle": 1,
+            "contextmenu": 1
+          }
+        },
+        "document.body": {
+          "total": 0,
+          "byType": {}
+        },
+        "documentElement": {
+          "total": 0
+        }
+      },
+      "listeners_after_8cycles": {
+        "window": {
+          "total": 47,
+          "byType": {
+            "scroll": 12,
+            "popstate": 2,
+            "load": 1,
+            "beforeunload": 1,
+            "pageshow": 1,
+            "scrollend": 1,
+            "resize": 11,
+            "m3e:snackbar": 1,
+            "wallpaper-mode:change": 2,
+            "shirone:theme-change": 1,
+            "pointerdown": 1,
+            "touchstart": 1,
+            "keydown": 11,
+            "wheel": 1
+          }
+        },
+        "document": {
+          "total": 80,
+          "byType": {
+            "reset": 1,
+            "swup:content:replace": 9,
+            "astro:before-preparation": 1,
+            "astro:after-swap": 1,
+            "astro:page-load": 5,
+            "click": 17,
+            "submit": 1,
+            "touchstart": 1,
+            "mousedown": 1,
+            "swup:page:view": 4,
+            "keydown": 3,
+            "focusin": 1,
+            "focusout": 1,
+            "pointerdown": 10,
+            "input": 1,
+            "pointerup": 1,
+            "change": 1,
+            "pagefindready": 1,
+            "pagefindloaderror": 1,
+            "m3-menu-exclusive-open": 1,
+            "visibilitychange": 1,
+            "swup:visit:start": 3,
+            "swup:enable": 6,
+            "shirone:toc-synced": 1,
+            "swup:visit:end": 1,
+            "swup:visit:abort": 1,
+            "swup:visit:fail": 1,
+            "swup:fetch:error": 1,
+            "swup:fetch:timeout": 1,
+            "site-drawer:toggle": 1,
+            "contextmenu": 1
+          }
+        },
+        "document.body": {
+          "total": 0,
+          "byType": {}
+        },
+        "documentElement": {
+          "total": 0
+        }
+      },
+      "heap_bytes_before": 10000000,
+      "heap_bytes_after": 10000000,
+      "final_url": "http://127.0.0.1:4391/posts/admonitions/"
+    },
+    "f6_hash_links": {
+      "toc_anchor_present": true,
+      "requests_on_hash_click": [],
+      "url_after_backforward": "http://127.0.0.1:4391/posts/admonitions/#semantic-variants"
+    },
+    "f7_theme": {
+      "btn_found": false,
+      "dark_before": false,
+      "dark_after_toggle": false,
+      "dark_after_swup_nav": {
+        "dark": false,
+        "theme": "auto",
+        "hue": ""
+      }
+    },
+    "f8_nojs": {
+      "home_text_len": 400,
+      "home_text_head": "Shirone\nHome\nArchive\nFriends\nMoments\nAnime\nCompass\nAlbums\nMore\nShirone\n\n特別なことはないけど、君がいると十分です\n\nShirone\nThe rain remembers",
+      "home_main_readable": true,
+      "post_readable": true
+    },
+    "f9_reduced_motion": {
+      "motion_reduced_class": false,
+      "media": true,
+      "content_transition": "1e-05s"
+    },
+    "f11_mobile": {
+      "js_bytes": 0,
+      "js_count": 0,
+      "drawer_toggle_found": false,
+      "horizontal_overflow_px": 0
+    },
+    "f12_keyboard_focus": {
+      "first_tab_focus": {
+        "tag": "A",
+        "text": "Shirone",
+        "href": "/"
+      },
+      "focus_after_keyboard_swup_nav": {
+        "active": "BODY:Shirone\nHome\nArchive\nFriends\nMoments\nAni",
+        "url": "/archive/",
+        "title": "Archive - Shirone"
+      }
+    },
+    "f10_axe": {
+      "home": [],
+      "post": [],
+      "home_passes": 29,
+      "post_passes": 30
+    }
+  }
+}

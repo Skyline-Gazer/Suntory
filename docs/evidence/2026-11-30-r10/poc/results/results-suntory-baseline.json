@@ -1,0 +1,315 @@
+{
+  "target": "suntory-baseline 923da07e swup",
+  "checks": {
+    "f1_initial_load": {
+      "load_ms": 1261,
+      "requests_total": 61,
+      "js_count": 0,
+      "js_bytes": 0,
+      "css_count": 0,
+      "css_bytes": 0,
+      "byType": {
+        "document": {
+          "count": 1,
+          "bytes": 224262
+        },
+        "stylesheet": {
+          "count": 5,
+          "bytes": 235570
+        },
+        "image": {
+          "count": 4,
+          "bytes": 92762
+        },
+        "script": {
+          "count": 49,
+          "bytes": 593980
+        },
+        "font": {
+          "count": 2,
+          "bytes": 394284
+        }
+      },
+      "listeners_initial": {
+        "window": {
+          "total": 38,
+          "byType": {
+            "scroll": 11,
+            "load": 1,
+            "popstate": 1,
+            "resize": 11,
+            "keydown": 10,
+            "m3e:snackbar": 1,
+            "wallpaper-mode:change": 2,
+            "shirone:theme-change": 1
+          }
+        },
+        "document": {
+          "total": 59,
+          "byType": {
+            "reset": 1,
+            "swup:content:replace": 8,
+            "swup:page:view": 4,
+            "click": 7,
+            "keydown": 3,
+            "focusin": 1,
+            "focusout": 1,
+            "pointerdown": 10,
+            "input": 1,
+            "pointerup": 1,
+            "change": 1,
+            "contextmenu": 1,
+            "swup:visit:start": 3,
+            "pagefindready": 1,
+            "pagefindloaderror": 1,
+            "m3-menu-exclusive-open": 1,
+            "swup:visit:end": 1,
+            "swup:visit:abort": 1,
+            "swup:visit:fail": 1,
+            "swup:fetch:error": 1,
+            "swup:fetch:timeout": 1,
+            "visibilitychange": 1,
+            "swup:enable": 6,
+            "shirone:toc-synced": 1,
+            "site-drawer:toggle": 1
+          }
+        },
+        "document.body": {
+          "total": 0,
+          "byType": {}
+        },
+        "documentElement": {
+          "total": 4
+        }
+      }
+    },
+    "f2_swup_nav": {
+      "landed_url": "http://127.0.0.1:4390/archive/",
+      "nav1_requests": {
+        "fetch": {
+          "count": 2,
+          "bytes": 426854
+        },
+        "stylesheet": {
+          "count": 1,
+          "bytes": 7289
+        },
+        "script": {
+          "count": 2,
+          "bytes": 8118
+        }
+      },
+      "nav1_urls": [
+        "/archive/",
+        "/archive/",
+        "/_astro/archive.BtWd3Fcu.css",
+        "/_astro/ArchivePanel.BaHrvmvQ.js",
+        "/_astro/Card.BmqDHGPA.js"
+      ],
+      "nav2_requests": {
+        "fetch": {
+          "count": 3,
+          "bytes": 690283
+        },
+        "script": {
+          "count": 6,
+          "bytes": 13902
+        },
+        "stylesheet": {
+          "count": 5,
+          "bytes": 49918
+        },
+        "font": {
+          "count": 1,
+          "bytes": 21168
+        }
+      },
+      "nav2_urls": [
+        "/posts/admonitions/",
+        "/posts/admonitions/",
+        "/_astro/CalendarView.DR9azKBt.js",
+        "/_astro/IconButton.DsMIB3T_.css",
+        "/_astro/overlayscrollbars.Bnk2lYdj.css",
+        "/_astro/Button.v0Y95gLZ.css",
+        "/_astro/PasswordGate.BreESXBQ.css",
+        "/_astro/ec.erqck.css",
+        "/_astro/fonts/81133e6a08c1533e.woff2",
+        "/_astro/Markdown.astro_astro_type_script_index_0_lang.BsC5aD3n.js",
+        "/_astro/ec.g1fg5.js",
+        "/_astro/markdown-runtime.3IEBErSa.js",
+        "/_astro/code-copy.DtPbX_gC.js",
+        "/_astro/code-collapse.1wVNxXaV.js"
+      ],
+      "final_url": "http://127.0.0.1:4390/posts/admonitions/"
+    },
+    "f5_leak_probe": {
+      "listeners_before_8cycles": {
+        "window": {
+          "total": 45,
+          "byType": {
+            "scroll": 12,
+            "load": 1,
+            "popstate": 2,
+            "resize": 11,
+            "keydown": 11,
+            "m3e:snackbar": 1,
+            "wallpaper-mode:change": 2,
+            "shirone:theme-change": 1,
+            "mousewheel": 1,
+            "pointerdown": 1,
+            "touchstart": 1,
+            "wheel": 1
+          }
+        },
+        "document": {
+          "total": 62,
+          "byType": {
+            "reset": 1,
+            "swup:content:replace": 13,
+            "swup:page:view": 4,
+            "click": 8,
+            "keydown": 3,
+            "focusin": 1,
+            "focusout": 1,
+            "pointerdown": 10,
+            "input": 1,
+            "pointerup": 1,
+            "change": 1,
+            "pagefindready": 1,
+            "pagefindloaderror": 1,
+            "contextmenu": 1,
+            "swup:visit:start": 3,
+            "m3-menu-exclusive-open": 1,
+            "visibilitychange": 1,
+            "swup:enable": 2,
+            "shirone:toc-synced": 1,
+            "swup:visit:end": 1,
+            "swup:visit:abort": 1,
+            "swup:visit:fail": 1,
+            "swup:fetch:error": 1,
+            "swup:fetch:timeout": 1,
+            "site-drawer:toggle": 1,
+            "astro:page-load": 1
+          }
+        },
+        "document.body": {
+          "total": 0,
+          "byType": {}
+        },
+        "documentElement": {
+          "total": 4
+        }
+      },
+      "listeners_after_8cycles": {
+        "window": {
+          "total": 45,
+          "byType": {
+            "scroll": 12,
+            "load": 1,
+            "popstate": 2,
+            "resize": 11,
+            "keydown": 11,
+            "m3e:snackbar": 1,
+            "wallpaper-mode:change": 2,
+            "shirone:theme-change": 1,
+            "mousewheel": 1,
+            "pointerdown": 1,
+            "touchstart": 1,
+            "wheel": 1
+          }
+        },
+        "document": {
+          "total": 94,
+          "byType": {
+            "reset": 1,
+            "swup:content:replace": 45,
+            "swup:page:view": 4,
+            "click": 8,
+            "keydown": 3,
+            "focusin": 1,
+            "focusout": 1,
+            "pointerdown": 10,
+            "input": 1,
+            "pointerup": 1,
+            "change": 1,
+            "pagefindready": 1,
+            "pagefindloaderror": 1,
+            "contextmenu": 1,
+            "swup:visit:start": 3,
+            "m3-menu-exclusive-open": 1,
+            "visibilitychange": 1,
+            "swup:enable": 2,
+            "shirone:toc-synced": 1,
+            "swup:visit:end": 1,
+            "swup:visit:abort": 1,
+            "swup:visit:fail": 1,
+            "swup:fetch:error": 1,
+            "swup:fetch:timeout": 1,
+            "site-drawer:toggle": 1,
+            "astro:page-load": 1
+          }
+        },
+        "document.body": {
+          "total": 0,
+          "byType": {}
+        },
+        "documentElement": {
+          "total": 4
+        }
+      },
+      "heap_bytes_before": 10000000,
+      "heap_bytes_after": 10000000,
+      "final_url": "http://127.0.0.1:4390/posts/admonitions/"
+    },
+    "f6_hash_links": {
+      "toc_anchor_present": true,
+      "requests_on_hash_click": [],
+      "url_after_backforward": "http://127.0.0.1:4390/posts/admonitions/#semantic-variants"
+    },
+    "f7_theme": {
+      "btn_found": false,
+      "dark_before": false,
+      "dark_after_toggle": false,
+      "dark_after_swup_nav": {
+        "dark": false,
+        "theme": "auto",
+        "hue": "315"
+      }
+    },
+    "f8_nojs": {
+      "home_text_len": 400,
+      "home_text_head": "Shirone\nHome\nArchive\nFriends\nMoments\nAnime\nCompass\nAlbums\nMore\nShirone\n\n特別なことはないけど、君がいると十分です\n\nShirone\nThe rain remembers",
+      "home_main_readable": true,
+      "post_readable": true
+    },
+    "f9_reduced_motion": {
+      "motion_reduced_class": false,
+      "media": true,
+      "content_transition": "1e-05s"
+    },
+    "f11_mobile": {
+      "js_bytes": 0,
+      "js_count": 0,
+      "drawer_toggle_found": false,
+      "horizontal_overflow_px": 0
+    },
+    "f12_keyboard_focus": {
+      "first_tab_focus": {
+        "tag": "A",
+        "text": "Shirone",
+        "href": "/"
+      },
+      "focus_after_keyboard_swup_nav": {
+        "active": "BODY:Shirone\nHome\nArchive\nFriends\nMoments\nAni",
+        "url": "/archive/",
+        "title": "Archive - Shirone"
+      }
+    },
+    "f10_axe": {
+      "home": [],
+      "post": [],
+      "home_passes": 29,
+      "post_passes": 30
+    }
+  }
+}
