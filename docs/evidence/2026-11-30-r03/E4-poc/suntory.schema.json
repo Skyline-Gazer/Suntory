@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "site": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Site title used in <title>, header and metadata"
+        },
+        "lang": {
+          "type": "string",
+          "description": "BCP 47 content locale, e.g. zh-CN, en"
+        },
+        "timeZone": {
+          "type": "string",
+          "description": "IANA time zone for published/updated timestamps"
+        }
+      },
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "comment": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean"
+            },
+            "provider": {
+              "type": "string",
+              "enum": [
+                "twikoo",
+                "giscus",
+                "waline"
+              ],
+              "description": "comment provider id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "music": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "demoPage": {
+          "type": "boolean",
+          "description": "inject the R3 PoC demo route (internal; remove before contract)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "nav": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "full replacement list of nav link paths"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {},
+  "$id": "https://suntory-theme.dev/schemas/config-v1.json",
+  "title": "suntory-theme configuration v1"
+}

@@ -1,0 +1,8 @@
+---
+import config from "virtual:suntory-config";
+---
+<h1 id="site-title">{config.site.title}</h1>
+<p id="site-lang">{config.site.lang}</p>
+<ul id="nav">
+  {config.nav.items.map((item) => <li>{item}</li>)}
+</ul>

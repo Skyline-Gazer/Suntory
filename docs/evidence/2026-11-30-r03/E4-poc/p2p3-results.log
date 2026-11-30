@@ -1,0 +1,14 @@
+PASS  valid
+REJECTED badkey
+Invalid suntory-theme configuration:
+  suntory.yaml's site: unknown key 'ttle'
+REJECTED badtype
+Invalid suntory-theme configuration:
+  suntory.yaml's features.comment.provider: must be equal to one of the allowed values
+REJECTED badempty
+Invalid suntory-theme configuration:
+  suntory.yaml's site.title: must be string
+merge obj-deep: true
+merge arr-replace: true
+merge null-explicit: true
+merge nested-deep: true
