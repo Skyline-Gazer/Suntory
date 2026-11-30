@@ -1,0 +1,23 @@
+source_id	sha_or_ref	authority	path	readback	role
+BASE	422cf31e7aa0b4d5dda851062f13c31a34928b59	#3 7273847004	docs/analysis/2026-11-30-product-trim-decision.md	git object store	frozen P4-E base
+P1	a4d32fbb38ef3912e0ba699d801bb1c8aa32f225	#3 7279694960	docs/analysis/2026-11-30-scope-closeout-p1.md + docs/evidence/2026-11-30-scope-closeout-p1/	git object store + SHA256SUMS + P4-E integrity	frozen delivery
+P2	b9f1d003f7cb9b44c2b26bace13abcc5592f423a	#15 7279776008	docs/analysis/2026-11-30-scope-closeout-p2.md + docs/evidence/2026-11-30-scope-closeout-p2/	git object store + SHA256SUMS + P4-E integrity	frozen delivery
+P3	6185a544d21481a48a83f7d33ac9fec4012d0236	#4 7279996046	docs/analysis/2026-11-30-scope-closeout-p3.md + docs/evidence/2026-11-30-scope-closeout-p3/	git object store + SHA256SUMS + P4-E integrity	frozen delivery
+P4-A	07c263a98ae946a362e4173b0d7c3517c4811f41	#3 7281888748	docs/analysis/2026-11-30-scope-closeout-p4-a.md + docs/evidence/2026-11-30-scope-closeout-p4-a/	git object store + SHA256SUMS + P4-E integrity	frozen delivery
+P4-B	d95bd0704225ad8d0d31b692d5af6e2b0a0b4aff	#15 7281840741	docs/analysis/2026-11-30-scope-closeout-p4-b.md + docs/evidence/2026-11-30-scope-closeout-p4-b/	git object store + SHA256SUMS + P4-E integrity	frozen delivery
+P4-C	d9bb681d2eed125996055dd0db5d056a397333c5	#4 7282289780	docs/analysis/2026-11-30-scope-closeout-p4-c.md + docs/evidence/2026-11-30-scope-closeout-p4-c/	git object store + SHA256SUMS + P4-E integrity	frozen delivery
+P4-D	18bd94cc23f01e2025222b5317090c4f465dd92c	#15 7282945414	docs/analysis/2026-11-30-scope-closeout-p4-d.md + docs/evidence/2026-11-30-scope-closeout-p4-d/	git object store + SHA256SUMS + P4-E integrity	frozen delivery
+COMMENT-P4A_FREEZE	7281888748	#3 issue comment	https://github.com/Skyline-Gazer/Suntory/issues/3#issuecomment-7281888748	gh api (full body read)	binding review/freeze comment
+COMMENT-P4B_FREEZE	7281840741	#15 issue comment	https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7281840741	gh api (full body read)	binding review/freeze comment
+COMMENT-P4C_FREEZE	7282289780	#4 issue comment	https://github.com/Skyline-Gazer/Suntory/issues/4#issuecomment-7282289780	gh api (full body read)	binding review/freeze comment
+COMMENT-P4D_FREEZE	7282945414	#15 issue comment	https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7282945414	gh api (full body read)	binding review/freeze comment
+COMMENT-P1_FREEZE	7279694960	#3 issue comment	https://github.com/Skyline-Gazer/Suntory/issues/3#issuecomment-7279694960	gh api (full body read)	binding review/freeze comment
+COMMENT-P2_FREEZE	7279776008	#15 issue comment	https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7279776008	gh api (full body read)	binding review/freeze comment
+COMMENT-P3_FREEZE	7279996046	#4 issue comment	https://github.com/Skyline-Gazer/Suntory/issues/4#issuecomment-7279996046	gh api (full body read)	binding review/freeze comment
+COMMENT-OWNER_DECISION	7273847004	#3 issue comment	https://github.com/Skyline-Gazer/Suntory/issues/3#issuecomment-7273847004	gh api (full body read)	binding review/freeze comment
+COMMENT-B_MC	7281085496	#15 issue comment	https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7281085496	gh api (full body read)	binding review/freeze comment
+COMMENT-C_F1	7281938547	#4 issue comment	https://github.com/Skyline-Gazer/Suntory/issues/4#issuecomment-7281938547	gh api (full body read)	binding review/freeze comment
+ICR	40b52ec33e75250cd5418921227ac16cc5849ec1	#15 7272847730	docs/analysis/2026-11-30-integrated-cross-review.md	git object store	25 decisions / 39 gates / Shared PoC protocol
+PRODUCT	9df2a1a2ebe895c277ea267434476acff7758fd6	P2/P3 provenance	product source baseline	git object store	product facts; unchanged
+GITHUB-ISSUES	17 issues (#3-#9, #15-#24)	live GitHub	docs/evidence/2026-11-30-scope-closeout-p4-d/github/issues-metadata.jsonl	gh api + P4-E re-read	issue responsibility mapping
+PROJECT-19	Project #19 Suntory	live GitHub Project	docs/evidence/2026-11-30-scope-closeout-p4-e/project19-readback.tsv	gh GraphQL read-only	#16-#24 add-as-Todo proposal (pending Owner)

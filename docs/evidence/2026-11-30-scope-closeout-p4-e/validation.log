@@ -1,0 +1,49 @@
+PASS	V001	all seven frozen commits and base resolve	
+PASS	V002	frozen-input-integrity covers 157 files	157
+PASS	V003	every frozen file byte-identical to its frozen blob	[]
+PASS	V004	re-hash of combined frozen tree equals frozen SHA256	
+PASS	V005	scope isolation: only frozen docs + P4-E paths touched	[]
+PASS	V010	82 feature IDs F-01..F-82 unique	
+PASS	V011	58 KEEP / 15 OPTIONAL / 8 REMOVE / 1 DOC_ONLY	{'KEEP': 58, 'OPTIONAL': 15, 'REMOVE': 8, 'DOC_ONLY': 1}
+PASS	V012	20 owner deltas	
+PASS	V013	15 OPTIONAL default off, NEG IDs, costs NOT_MEASURED	
+PASS	V014	8 REMOVE features	
+PASS	V015	optional derivations separate shared footprint; no zero-cost claim	
+PASS	V016	F-37 activation routes to P2-NEW-OD-04, not ICR-OD-17	P2-NEW-OD-04 (UNAPPROVED)
+PASS	V017	F-55 shape OPEN, default off, two-state, SEC-R11-02	
+PASS	V020	107 dependency nodes / 232 edges / acyclic	cyclic=False
+PASS	V021	25 product ODs + 8 derived records, none approved	
+PASS	V022	46 decision-gate pairs = 44 direct + 2 predicates	direct=44 pred=[('ICR-OD-08', 'SP-07-INCR'), ('P2-NEW-OD-06', 'Q-PKG')]
+PASS	V023	AUTH-01 indegree 0; C2 gates SP-08 only	
+PASS	V024	SPEC precedes Gate B; no Gate B -> SPEC path	
+PASS	V025	P2-NEW-OD-07 stays NO; B E231 documented, not a mandatory Gate B blocker	
+PASS	V026	39 original gate IDs / 40 dispositions; applicability 24/7/2/1/6	
+PASS	V030	184 issues / 557 PRs; typed keys unique; zero number overlap	
+PASS	V031	107 frozen direct-defect edges/70 records; exact typed triple equality	107/107
+PASS	V032	1 retained PR#86/SEC-R11-08e; 106 downgraded; P4 labels match	{('PR', '86', 'SEC-R11-08e')}
+PASS	V033	38 candidates = 36 ordinary + 2 retained; 34 GAP + 4 PARTIAL	
+PASS	V034	35 SEC rows preserve original P2/P3 fields	
+PASS	V035	398 frozen-vs-P4 changed cells recorded	
+PASS	V040	112 residuals: class 34/35/8/8/9/8/10; status 98/8/6	{'residual': 34, 'security': 35, 'conflict': 8, 'owner-decision': 8, 'errata': 9, 'backlog': 8, 'unknown': 10}
+PASS	V041	16 E1/E2, 35 SEC, 7 TODO, 12 targets, 39 D errata	
+PASS	V042	D-F1: 112 linkage rows; 45 unresolved / 29 none / 38 explicit	{'UNRESOLVED_AS_REGISTERED': 45, 'EXPLICIT_ID': 38, 'NO_DECISION_REQUIRED': 29}
+PASS	V043	D-F1 named references resolve exactly; no explicit NONE	
+PASS	V044	D-F4: SEC-R11-07 routed #7/#22/#8; unique counts recomputed	{'7': ('50', '20'), '22': ('9', '6'), '8': ('11', '2')}
+PASS	V045	17 issue rows; all statuses unchanged; no Project mutation	
+PASS	V046	unified index 192 rows / 189 canonical / 3 aliases	
+PASS	V047	project readback 20 rows: 11 in Project + 9 outside; proposals only	
+PASS	V048	no SEC/OD/RH closure or PASS in derived handoff	
+PASS	V050	errata 43 rows / 40 canonical; all dispositioned	
+PASS	V051	3 aliases retained and mapped to canonical	{'E-P4A-07': 'P4-E-P3-01', 'E-P4A-08': 'P4-E-P3-02', 'E-P4A-09': 'P4-E-P3-03'}
+PASS	V052	D-F1..D-F4 present and closed	
+PASS	V053	stage table corrects SPEC circularity and legacy decrypt wording	
+PASS	V054	authority corrections cover TODO routing, #20, SEC-11, F-37, shared cost, OD-07	
+PASS	V055	final index has 30 families and all PASS	
+PASS	V056	acceptance invariant counts present in final index	
+PASS	V057	source manifest pins all seven SHAs + four frozen comments + project	
+PASS	V058	A/B/C/D validators rerun PASS	
+PASS	V059	double-run build reproducibility MATCH YES	
+PASS	V060	P4-E report exists with STOP P4_E_REVIEW_READY	
+PASS	V061	SHA256SUMS verifies all listed files	[]
+PASS	V062	no product source file touched	[]
+SUMMARY	48/48 PASS	status=P4_E_REVIEW_READY

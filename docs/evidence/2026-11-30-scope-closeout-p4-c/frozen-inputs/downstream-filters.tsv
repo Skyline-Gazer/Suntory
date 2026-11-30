@@ -1,0 +1,12 @@
+filter_id	applies_to	expression	issue_count	pr_count	note
+ADOPTION_CANDIDATE	PR	applicability_primary IN (RETAIN,OPTIONAL,SHARED) AND adoption_candidate=Y AND technical_disposition IN (GAP_FIX_CANDIDATE,PARTIAL_MISSING_PART)	0	38	Default adoption review only; technical gate must pass.
+FIX_CANDIDATE	Issue	work_adoption=Y	49	0	Issue fix review; not upstream PR adoption.
+SECURITY_REMEDIATION	Both	work_security_remediation=Y	31	32	Separate from adoption; SEC remains open.
+REMOVAL_VERIFICATION	Both	work_removal_verification=Y	20	22	Removal + negative regression; not adoption.
+SUCCESSOR_CHECK	Both	work_successor_check=Y	2	189	SUPERSEDED/OBSOLETE successor evidence; not adoption.
+REFERENCE_ONLY	Both	work_reference_only=Y	115	261	COVERED/NOT_APPLICABLE/UPSTREAM_ONLY reference; not default candidate.
+OPTIONAL_GATED	Both	work_optional_gated=Y	4	6	Enable/disable two-state; defaults unapproved.
+PLANTUML_LOCAL_RESEARCH	Both	work_plantuml_local_research=Y	1	1	Local renderer research only; external service forbidden.
+TARGETED_VERIFICATION	Both	work_targeted_verification=Y	10	2	UNKNOWN/UNVERIFIED; targeted read-only verification.
+SHARED_FOUNDATION	Both	work_shared_foundation=Y	22	263	Shared dependency/build/CI/config track; technical disposition still applies.
+NO_PRODUCT_ACTION	Both	applicability_primary=OUT_OF_SCOPE	7	64	Non-product / instance / admin / new-feature out of 82 IDs.

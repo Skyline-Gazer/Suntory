@@ -1,0 +1,1035 @@
+{
+  "analysis_commit": "e8046571e21a8b6e4b96d154e78ce1c9a90fbbce",
+  "artifacts": {
+    "downstream-filters.tsv": "7b6c51a92aa144852afe4336d6381cf8ac249ce7082c8ad832a3c75b5b26b73d",
+    "generate-remapping.py": "b89dcb82add592fbb8f408f16c848495d3b48941d0c4be7a2746e11df465ad79",
+    "optional-activation-register.tsv": "7c1a509e9877389e64e4b5c90d547fc5c00948e7b03667d852bf0712057dc112",
+    "screening-cross-tab.tsv": "c73fbe3e2aa9d47994c517230668bea013e8d7ceb3ab35e11bf52686167a73f0",
+    "security-traceability.tsv": "5bd37c7525492d403301c266353f2607b5ef331629f682ed5ab8878037bed351",
+    "shared-security-dependency-register.tsv": "bb3dc6c39741c86733069a02072ee6abe15b9233ca140b7855f47902878a5480",
+    "source-manifest.tsv": "6f8b9551e8410c2259ca77008d301cc180476eefbab602a65e3c7b0ec2ab2e89",
+    "targeted-verification-register.tsv": "2bdb084036be392ad1509b9c2857ee27e4362d27b46e530c6eb69a970e74ee2f",
+    "upstream-issue-scope-remapping.tsv": "37c50dae669621a51e91529b72acc643b4cf015b427122da3b0bea5d5d3f048e",
+    "upstream-pr-scope-remapping.tsv": "fd10a924920388b5c1929890e76b675508dfd6e14acad6e6f8c5e1644615e5ae",
+    "upstream-scope-delta.tsv": "ac816898b272bb99098a87aa949d94764d49d6076ae97fa79d63b768c9a78a8d",
+    "validate-remapping.py": "6c3555b8aea11f71e1204134665e97e6f8cbeb9b70bf989c2d8ec3344b7dbac2",
+    "verification/commands.log": "e646392b20eb49039ee3447cd2a562e24511a1e590c205b459500f4ad7b18645",
+    "verification/icr-freeze-issue15.md": "cac05d1e90c854a71c16b82e29820b505909b656c93cb9a58640c18b36eb9a26",
+    "verification/legacy-before-d1-d7/generate-remapping.py": "d47f3be827775573fcab921ea995587acda59bcb69f1ce28aea0552f4de16cca",
+    "verification/legacy-before-d1-d7/upstream-issue-scope-remapping.tsv": "6d26f94fa200175ff1af84745d3acddfab8922339d9a88996b326999fcf447c6",
+    "verification/legacy-before-d1-d7/upstream-pr-scope-remapping.tsv": "07021897c82d6a3bdd420338cab5231438612b6fe31e408516bbbd6a38219034",
+    "verification/legacy-before-d1-d7/upstream-scope-delta.tsv": "d6164b6d4f04ea2f2208e7080cae80face473ebfbd3bc0a56ba62f9b0313ac81",
+    "verification/owner-decision-issue3.md": "059497aa6898e0f042ab26952b6125328a1189bdaba4145ce086a21a5547fb8d",
+    "verification/owner-scope-delta-issue15.md": "0467f80514ed9c5bc1d8dc6ebe42aad7f0040a94669f557e36a1ee323c55dc68",
+    "verification/p1-proposal-owner-delta.tsv": "3021628d1309d343a7b4a68ae08fbae154f13d070d9dc535a1491293d06d79b2",
+    "verification/p2-feature-scope-reconciliation.tsv": "684769d01d34b2710a9faf22d4875ed940b77f2da34e59040fc4a411374d0328",
+    "verification/p2-optional-activation-register.tsv": "232e816b3f35b5def73257a4d6893ef75c0c2132415b9ae928eb1f823c5262ce",
+    "verification/p2-residual-security-ledger.tsv": "23988c685b0aecb2cf9582720601d892eff44d1f99e29a50aff7122da6f24cb8",
+    "verification/pr-merge-provenance.tsv": "a71da40ff2da4baa19bdee84c5cbb89a375237ed6e66e36e9f8e6160be829a14"
+  },
+  "base_commit": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
+  "baseline": {
+    "ancestry": {
+      "NOT_APPLICABLE": 288,
+      "TIME_PLAUSIBLE_NOT_VERIFIED": 263,
+      "VERIFIED_ANCESTOR": 6
+    },
+    "artifact": {
+      "ARTIFACT_PARTIAL_RECORD": 92,
+      "ARTIFACT_PRESENT_RECORD": 13,
+      "NO_ARTIFACT_RECORD": 447,
+      "VERBATIM_ARTIFACT_RECORD": 5
+    },
+    "merged": 269,
+    "not_merged": 288
+  },
+  "branch": "research/scope-closeout-p3",
+  "checks": [
+    {
+      "id": "C-01",
+      "name": "feature register is 82 IDs",
+      "observed": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-19",
+        "F-20",
+        "F-21",
+        "F-22",
+        "F-23",
+        "F-24",
+        "F-25",
+        "F-26",
+        "F-27",
+        "F-28",
+        "F-29",
+        "F-30",
+        "F-31",
+        "F-32",
+        "F-33",
+        "F-34",
+        "F-35",
+        "F-36",
+        "F-37",
+        "F-38",
+        "F-39",
+        "F-40",
+        "F-41",
+        "F-42",
+        "F-43",
+        "F-44",
+        "F-45",
+        "F-46",
+        "F-47",
+        "F-48",
+        "F-49",
+        "F-50",
+        "F-51",
+        "F-52",
+        "F-53",
+        "F-54",
+        "F-55",
+        "F-56",
+        "F-57",
+        "F-58",
+        "F-59",
+        "F-60",
+        "F-61",
+        "F-62",
+        "F-63",
+        "F-64",
+        "F-65",
+        "F-66",
+        "F-67",
+        "F-68",
+        "F-69",
+        "F-70",
+        "F-71",
+        "F-72",
+        "F-73",
+        "F-74",
+        "F-75",
+        "F-76",
+        "F-77",
+        "F-78",
+        "F-79",
+        "F-80",
+        "F-81",
+        "F-82"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-02",
+      "name": "owner scope 58/15/8/1",
+      "observed": {
+        "doc_only": 1,
+        "keep": 58,
+        "optional": 15,
+        "remove": 8
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-03",
+      "name": "owner scope disjoint",
+      "observed": "disjoint",
+      "status": "PASS"
+    },
+    {
+      "id": "C-04",
+      "name": "184 issue rows",
+      "observed": 184,
+      "status": "PASS"
+    },
+    {
+      "id": "C-05",
+      "name": "557 PR rows",
+      "observed": 557,
+      "status": "PASS"
+    },
+    {
+      "id": "C-06",
+      "name": "issue keys unique",
+      "observed": 184,
+      "status": "PASS"
+    },
+    {
+      "id": "C-07",
+      "name": "PR keys unique",
+      "observed": 557,
+      "status": "PASS"
+    },
+    {
+      "id": "C-08",
+      "name": "issue source numbers complete",
+      "observed": 184,
+      "status": "PASS"
+    },
+    {
+      "id": "C-09",
+      "name": "PR source numbers complete",
+      "observed": 557,
+      "status": "PASS"
+    },
+    {
+      "id": "C-10",
+      "name": "issue applicability allowed",
+      "observed": {
+        "NEEDS_VERIFICATION": 10,
+        "OPTIONAL_RELEVANT": 7,
+        "OUT_OF_SCOPE": 7,
+        "RETAIN_RELEVANT": 116,
+        "SECURITY_RELEVANT": 9,
+        "SHARED_FOUNDATION": 22,
+        "TRIM_RELATED": 13
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-11",
+      "name": "PR applicability allowed",
+      "observed": {
+        "NEEDS_VERIFICATION": 2,
+        "OPTIONAL_RELEVANT": 12,
+        "OUT_OF_SCOPE": 64,
+        "RETAIN_RELEVANT": 192,
+        "SECURITY_RELEVANT": 3,
+        "SHARED_FOUNDATION": 263,
+        "TRIM_RELATED": 21
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-12",
+      "name": "all Feature references valid",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-13",
+      "name": "relation partitions equal feature_ids_all",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-14",
+      "name": "no empty feature mapping outside OUT_OF_SCOPE",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-15",
+      "name": "original title/state preserved",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-16",
+      "name": "issue original judgments preserved",
+      "observed": "all non-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "C-17",
+      "name": "PR original judgments preserved",
+      "observed": "all non-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "C-18",
+      "name": "20 P1 delta identities exact",
+      "observed": 20,
+      "status": "PASS"
+    },
+    {
+      "id": "C-19",
+      "name": "all deltas impact-checked",
+      "observed": "20/20",
+      "status": "PASS"
+    },
+    {
+      "id": "C-20",
+      "name": "P1 source SHA and historical aliases present",
+      "observed": "20/20",
+      "status": "PASS"
+    },
+    {
+      "id": "C-21",
+      "name": "35 SEC authoritative rows mapped",
+      "observed": 35,
+      "status": "PASS"
+    },
+    {
+      "id": "C-22",
+      "name": "SEC-R11-06 confirmed medium / F-48,F-70 / not F-44",
+      "observed": "F-48,F-70",
+      "status": "PASS"
+    },
+    {
+      "id": "C-23",
+      "name": "SEC-R11-07 remains OPEN_NOT_PASSED",
+      "observed": "OPEN_NOT_PASSED",
+      "status": "PASS"
+    },
+    {
+      "id": "C-24",
+      "name": "all security refs resolve to P2 SEC rows",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-25",
+      "name": "F-44 never carries SEC-R11-06",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C-26",
+      "name": "security-flagged records carry obligations/disposition",
+      "observed": 234,
+      "status": "PASS"
+    },
+    {
+      "id": "C-27",
+      "name": "SD-02 sanitize-html is feed-only",
+      "observed": "sanitize-html (feed sanitization only at baseline)",
+      "status": "PASS"
+    },
+    {
+      "id": "C-28",
+      "name": "SD-05 lightbox is article-images only",
+      "observed": "Retain lightbox for article images only; dynamic images are removed with F-48/F-70. Gallery route removal does not remove lightbox.",
+      "status": "PASS"
+    },
+    {
+      "id": "C-29",
+      "name": "SD-06 Mermaid is KEEP",
+      "observed": "Mermaid is KEEP; on-demand loading/bundle cost is an implementation choice, not an OPTIONAL scope classification.",
+      "status": "PASS"
+    },
+    {
+      "id": "C-30",
+      "name": "SD-09 PlantUML local-only / external forbidden",
+      "observed": "External PlantUML rendering service is FORBIDDEN. Local renderer research only; PR #304 is a research input, not a default adoption candidate. Enable only after local-only security/supply-chain/bundle review.",
+      "status": "PASS"
+    },
+    {
+      "id": "C-31",
+      "name": "SD-11 F-82 interface awaits ICR-OD-07",
+      "observed": "Retain the capability; current endpoint/interface shape is not approved. Interface/consolidation awaits ICR-OD-07.",
+      "status": "PASS"
+    },
+    {
+      "id": "C-32",
+      "name": "F-40 screening is local-research only",
+      "observed": [
+        [
+          "304",
+          "PLANTUML_LOCAL_RESEARCH_ONLY"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-33",
+      "name": "15 OPTIONAL activation rows",
+      "observed": 15,
+      "status": "PASS"
+    },
+    {
+      "id": "C-34",
+      "name": "F-40 external service forbidden",
+      "observed": "F-40",
+      "status": "PASS"
+    },
+    {
+      "id": "C-35",
+      "name": "OPTIONAL activation classes present",
+      "observed": {
+        "CONTENT_DRIVEN": 2,
+        "PAGE_CONFIG": 3,
+        "PROVIDER_CONFIG": 1,
+        "SITE_CONFIG": 9
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-36",
+      "name": "technical disposition covers all G3 states",
+      "observed": {
+        "COVERED_REFERENCE_ONLY": 242,
+        "GAP_FIX_CANDIDATE": 48,
+        "NOT_APPLICABLE_ARCHIVE": 71,
+        "OBSOLETE_SUCCESSOR_CHECK": 58,
+        "PARTIAL_MISSING_PART": 4,
+        "SUPERSEDED_SUCCESSOR_CHECK": 132,
+        "UNKNOWN_TARGETED_VERIFY": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-37",
+      "name": "adoption candidates pass technical gate",
+      "observed": [
+        [
+          "747",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "746",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "745",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "744",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "743",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "742",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "741",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "740",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "739",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "736",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "734",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "732",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "705",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "659",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "652",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "650",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "641",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "640",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "626",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "527",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "498",
+          "PARTIAL_MISSING_PART"
+        ],
+        [
+          "473",
+          "PARTIAL_MISSING_PART"
+        ],
+        [
+          "460",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "435",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "423",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "390",
+          "PARTIAL_MISSING_PART"
+        ],
+        [
+          "384",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "380",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "379",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "362",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "360",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "348",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "347",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "346",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "345",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "343",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "166",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "32",
+          "PARTIAL_MISSING_PART"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-38",
+      "name": "downstream work item is non-empty",
+      "observed": "all",
+      "status": "PASS"
+    },
+    {
+      "id": "C-39",
+      "name": "no time-only or blanket baseline inference",
+      "observed": "absent",
+      "status": "PASS"
+    },
+    {
+      "id": "C-40",
+      "name": "baseline provenance fields complete",
+      "observed": "all PRs",
+      "status": "PASS"
+    },
+    {
+      "id": "C-41",
+      "name": "runtime equivalence never claimed",
+      "observed": "all PRs",
+      "status": "PASS"
+    },
+    {
+      "id": "C-42",
+      "name": "merged/verbatim/provenance counts",
+      "observed": [
+        269,
+        5
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-43",
+      "name": "D2 #229 shared split",
+      "observed": "DIRECT_TRIM_WITH_SHARED_RETAINED",
+      "status": "PASS"
+    },
+    {
+      "id": "C-44",
+      "name": "D2 #699 incidental trim",
+      "observed": "DIRECT_TRIM_WITH_INCIDENTAL_RETAINED",
+      "status": "PASS"
+    },
+    {
+      "id": "C-45",
+      "name": "D2 #114 no split",
+      "observed": "REMOVAL_VERIFICATION",
+      "status": "PASS"
+    },
+    {
+      "id": "C-46",
+      "name": "D2 #32 retained split",
+      "observed": "F-21",
+      "status": "PASS"
+    },
+    {
+      "id": "C-47",
+      "name": "D2 #697/#725 no split",
+      "observed": [
+        [
+          "697",
+          "SECURITY_REMEDIATION"
+        ],
+        [
+          "725",
+          "SECURITY_REMEDIATION"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-48",
+      "name": "D2 #596 shared split",
+      "observed": "F-42",
+      "status": "PASS"
+    },
+    {
+      "id": "C-49",
+      "name": "D2 #679/#641 retained split",
+      "observed": "679/641",
+      "status": "PASS"
+    },
+    {
+      "id": "C-50",
+      "name": "scope_delta_ids use P1 IDs",
+      "observed": "all",
+      "status": "PASS"
+    },
+    {
+      "id": "C-51",
+      "name": "historical delta aliases use old P3 IDs",
+      "observed": "all",
+      "status": "PASS"
+    },
+    {
+      "id": "C-52",
+      "name": "report uses 174/555 and D1-D7 wording",
+      "observed": "report present",
+      "status": "PASS"
+    },
+    {
+      "id": "C-53",
+      "name": "D1 #304 preserved plantuml merge target",
+      "observed": [
+        "plantuml",
+        "VERIFIED_ANCESTOR"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-54",
+      "name": "D1 silence is not absence",
+      "observed": 447,
+      "status": "PASS"
+    },
+    {
+      "id": "C-55",
+      "name": "D3 shared screening split by technical",
+      "observed": {
+        "SHARED_GAP_REVIEW": 3,
+        "SHARED_OBSOLETE_SUCCESSOR_CHECK": 43,
+        "SHARED_REFERENCE_ONLY_COVERED": 83,
+        "SHARED_REFERENCE_ONLY_NOT_APPLICABLE": 6,
+        "SHARED_SUCCESSOR_CHECK": 128
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-56",
+      "name": "D3 adoption separate from security/removal/successor",
+      "observed": "adoption gate",
+      "status": "PASS"
+    },
+    {
+      "id": "C-57",
+      "name": "D3 downstream filters and cross-tab present",
+      "observed": [
+        11,
+        33
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-58",
+      "name": "D4 four security evidence classes",
+      "observed": {
+        "DIRECT_DEFECT_EVIDENCE": 70,
+        "DIRECT_FEATURE_SECURITY_EXPOSURE": 164,
+        "FEATURE_ASSOCIATED_RISK": 18,
+        "NOT_SECURITY": 225,
+        "SHARED_DEPENDENCY_EXPOSURE": 264
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-59",
+      "name": "D4 direct defect refs are per-SEC and subset of open refs",
+      "observed": "all",
+      "status": "PASS"
+    },
+    {
+      "id": "C-60",
+      "name": "D4 SEC-R11-06/07 relation classes present",
+      "observed": [
+        "DIRECT_DEFECT=6;DIRECT_FEATURE=8;FEATURE_ASSOCIATED=3;SHARED_DEPENDENCY=0",
+        "DIRECT_DEFECT=10;DIRECT_FEATURE=18;FEATURE_ASSOCIATED=0;SHARED_DEPENDENCY=0"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-61",
+      "name": "D5 15 optional concrete assertions",
+      "observed": 15,
+      "status": "PASS"
+    },
+    {
+      "id": "C-62",
+      "name": "D5 F-40 local-only and F-55 two-state",
+      "observed": "F-40/F-55",
+      "status": "PASS"
+    },
+    {
+      "id": "C-63",
+      "name": "D5 optional source uses actual SHA256 and P4 binding",
+      "observed": "all optional rows",
+      "status": "PASS"
+    }
+  ],
+  "counts": {
+    "delta_rows": 20,
+    "issues": 184,
+    "optional_activation_rows": 15,
+    "prs": 557,
+    "security_rows": 35,
+    "shared_security_rows": 21,
+    "targeted_verification_rows": 24
+  },
+  "deltas": [
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 1,
+      "delta_id": "D-01",
+      "direct_issue_count": 0,
+      "direct_pr_count": 1,
+      "feature_id": "F-22",
+      "historical_p3_delta_id": "D-01",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 12,
+      "associated_pr_count": 12,
+      "delta_id": "D-02",
+      "direct_issue_count": 11,
+      "direct_pr_count": 12,
+      "feature_id": "F-23",
+      "historical_p3_delta_id": "D-08",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 5,
+      "associated_pr_count": 0,
+      "delta_id": "D-03",
+      "direct_issue_count": 4,
+      "direct_pr_count": 0,
+      "feature_id": "F-34",
+      "historical_p3_delta_id": "D-19",
+      "owner_scope": "REMOVE"
+    },
+    {
+      "associated_issue_count": 5,
+      "associated_pr_count": 10,
+      "delta_id": "D-04",
+      "direct_issue_count": 5,
+      "direct_pr_count": 7,
+      "feature_id": "F-39",
+      "historical_p3_delta_id": "D-09",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 1,
+      "associated_pr_count": 1,
+      "delta_id": "D-05",
+      "direct_issue_count": 1,
+      "direct_pr_count": 1,
+      "feature_id": "F-40",
+      "historical_p3_delta_id": "D-06",
+      "owner_scope": "OPTIONAL"
+    },
+    {
+      "associated_issue_count": 1,
+      "associated_pr_count": 2,
+      "delta_id": "D-06",
+      "direct_issue_count": 1,
+      "direct_pr_count": 1,
+      "feature_id": "F-41",
+      "historical_p3_delta_id": "D-10",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 7,
+      "associated_pr_count": 17,
+      "delta_id": "D-07",
+      "direct_issue_count": 6,
+      "direct_pr_count": 17,
+      "feature_id": "F-44",
+      "historical_p3_delta_id": "D-11",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 4,
+      "associated_pr_count": 7,
+      "delta_id": "D-08",
+      "direct_issue_count": 4,
+      "direct_pr_count": 7,
+      "feature_id": "F-49",
+      "historical_p3_delta_id": "D-12",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 2,
+      "delta_id": "D-09",
+      "direct_issue_count": 0,
+      "direct_pr_count": 2,
+      "feature_id": "F-51",
+      "historical_p3_delta_id": "D-13",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 2,
+      "delta_id": "D-10",
+      "direct_issue_count": 0,
+      "direct_pr_count": 2,
+      "feature_id": "F-53",
+      "historical_p3_delta_id": "D-02",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 7,
+      "associated_pr_count": 10,
+      "delta_id": "D-11",
+      "direct_issue_count": 7,
+      "direct_pr_count": 10,
+      "feature_id": "F-54",
+      "historical_p3_delta_id": "D-03",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 2,
+      "associated_pr_count": 1,
+      "delta_id": "D-12",
+      "direct_issue_count": 2,
+      "direct_pr_count": 1,
+      "feature_id": "F-55",
+      "historical_p3_delta_id": "D-07",
+      "owner_scope": "OPTIONAL"
+    },
+    {
+      "associated_issue_count": 2,
+      "associated_pr_count": 0,
+      "delta_id": "D-13",
+      "direct_issue_count": 1,
+      "direct_pr_count": 0,
+      "feature_id": "F-56",
+      "historical_p3_delta_id": "D-04",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 3,
+      "delta_id": "D-14",
+      "direct_issue_count": 0,
+      "direct_pr_count": 3,
+      "feature_id": "F-57",
+      "historical_p3_delta_id": "D-05",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 2,
+      "delta_id": "D-15",
+      "direct_issue_count": 0,
+      "direct_pr_count": 2,
+      "feature_id": "F-60",
+      "historical_p3_delta_id": "D-15",
+      "owner_scope": "REMOVE"
+    },
+    {
+      "associated_issue_count": 3,
+      "associated_pr_count": 2,
+      "delta_id": "D-16",
+      "direct_issue_count": 2,
+      "direct_pr_count": 2,
+      "feature_id": "F-61",
+      "historical_p3_delta_id": "D-16",
+      "owner_scope": "REMOVE"
+    },
+    {
+      "associated_issue_count": 2,
+      "associated_pr_count": 2,
+      "delta_id": "D-17",
+      "direct_issue_count": 2,
+      "direct_pr_count": 2,
+      "feature_id": "F-62",
+      "historical_p3_delta_id": "D-17",
+      "owner_scope": "REMOVE"
+    },
+    {
+      "associated_issue_count": 6,
+      "associated_pr_count": 10,
+      "delta_id": "D-18",
+      "direct_issue_count": 6,
+      "direct_pr_count": 10,
+      "feature_id": "F-63",
+      "historical_p3_delta_id": "D-18",
+      "owner_scope": "REMOVE"
+    },
+    {
+      "associated_issue_count": 2,
+      "associated_pr_count": 17,
+      "delta_id": "D-19",
+      "direct_issue_count": 2,
+      "direct_pr_count": 12,
+      "feature_id": "F-65",
+      "historical_p3_delta_id": "D-14",
+      "owner_scope": "KEEP"
+    },
+    {
+      "associated_issue_count": 0,
+      "associated_pr_count": 0,
+      "delta_id": "D-20",
+      "direct_issue_count": 0,
+      "direct_pr_count": 0,
+      "feature_id": "F-82",
+      "historical_p3_delta_id": "D-20",
+      "owner_scope": "KEEP"
+    }
+  ],
+  "inputs": {
+    "icr": "40b52ec33e75250cd5418921227ac16cc5849ec1",
+    "matrix_v2": "ed769139d4cd8145c45d95013df5711a51dae592",
+    "p1_delta": "eb56a2b12a647d260bcd82f5ede553b93dc89da9",
+    "p2_security": "5876ccad8df30a87a7cd206d1492d545ffc3a7cd",
+    "proposal": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
+    "research_brief": "a1732e98a7297c2903807ccafd874421dc34fd04"
+  },
+  "issue_applicability": {
+    "NEEDS_VERIFICATION": 10,
+    "OPTIONAL_RELEVANT": 7,
+    "OUT_OF_SCOPE": 7,
+    "RETAIN_RELEVANT": 116,
+    "SECURITY_RELEVANT": 9,
+    "SHARED_FOUNDATION": 22,
+    "TRIM_RELATED": 13
+  },
+  "pr_adoption_screen": {
+    "ADOPTION_REVIEW": 30,
+    "DEFER_VERIFICATION": 2,
+    "NOT_APPLICABLE_REFERENCE": 14,
+    "NOT_FOR_ADOPTION_OUT_OF_SCOPE": 64,
+    "OPTIONAL_GATED_REFERENCE_ONLY": 6,
+    "PARTIAL_GAP_REVIEW": 3,
+    "PLANTUML_LOCAL_RESEARCH_ONLY": 1,
+    "REFERENCE_ONLY_COVERED": 134,
+    "REMOVAL_VERIFICATION": 2,
+    "SECURITY_REMEDIATION": 17,
+    "SHARED_GAP_REVIEW": 3,
+    "SHARED_OBSOLETE_SUCCESSOR_CHECK": 43,
+    "SHARED_REFERENCE_ONLY_COVERED": 83,
+    "SHARED_REFERENCE_ONLY_NOT_APPLICABLE": 6,
+    "SHARED_SUCCESSOR_CHECK": 128,
+    "SPLIT_REVIEW_RETAINED_ONLY": 3,
+    "SPLIT_REVIEW_SHARED_ONLY": 2,
+    "SUCCESSOR_CHECK": 16
+  },
+  "pr_applicability": {
+    "NEEDS_VERIFICATION": 2,
+    "OPTIONAL_RELEVANT": 12,
+    "OUT_OF_SCOPE": 64,
+    "RETAIN_RELEVANT": 192,
+    "SECURITY_RELEVANT": 3,
+    "SHARED_FOUNDATION": 263,
+    "TRIM_RELATED": 21
+  },
+  "remote_readback": {
+    "analysis_commit": "e8046571e21a8b6e4b96d154e78ce1c9a90fbbce",
+    "branch": "research/scope-closeout-p3",
+    "command": "git ls-remote canonical refs/heads/research/scope-closeout-p3",
+    "match": "YES",
+    "note": "The final D1/D3/D4/D5 analysis commit is pushed and the remote ref matches. The delivery metadata commit follows under the exclusive evidence path; final branch HEAD and remote SHA are reported in the delivery reply.",
+    "remote_head_at_readback": "e8046571e21a8b6e4b96d154e78ce1c9a90fbbce",
+    "reviewed_prior_head": "940c291578c5d085188b331fab82122e764f5072"
+  },
+  "repository": "https://github.com/Skyline-Gazer/Suntory",
+  "schema_version": "p3-scope-remap-2",
+  "security": {
+    "confirmed": [
+      "SEC-R11-01",
+      "SEC-R11-02",
+      "SEC-R11-03",
+      "SEC-R11-04",
+      "SEC-R11-06",
+      "SEC-R11-12",
+      "SEC-R11-13",
+      "SEC-R11-15"
+    ],
+    "open_not_passed": 33,
+    "rows": 35
+  },
+  "status": "P3_REVIEW_READY",
+  "technical_disposition_issue": {
+    "COVERED_REFERENCE_ONLY": 112,
+    "GAP_FIX_CANDIDATE": 46,
+    "OBSOLETE_SUCCESSOR_CHECK": 2,
+    "PARTIAL_MISSING_PART": 16,
+    "UNKNOWN_TARGETED_VERIFY": 4,
+    "UPSTREAM_ONLY_REFERENCE": 4
+  },
+  "technical_disposition_pr": {
+    "COVERED_REFERENCE_ONLY": 242,
+    "GAP_FIX_CANDIDATE": 48,
+    "NOT_APPLICABLE_ARCHIVE": 71,
+    "OBSOLETE_SUCCESSOR_CHECK": 58,
+    "PARTIAL_MISSING_PART": 4,
+    "SUPERSEDED_SUCCESSOR_CHECK": 132,
+    "UNKNOWN_TARGETED_VERIFY": 2
+  }
+}

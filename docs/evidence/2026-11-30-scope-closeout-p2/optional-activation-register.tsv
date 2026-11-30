@@ -1,0 +1,16 @@
+feature_id	feature	activation_mode	default	shared_cost	external_service	security_precondition	related_decision	owner_decision_status	notes
+F-05	View settings panel	explicit enable; panel UI only	off	Panel JS/CSS; no route; no network	none	no localStorage when off	ICR-OD-17 / P2-NEW-OD-04	UNAPPROVED	Disabled => no DOM/JS/storage
+F-06	Runtime settings persistence	depends on F-05; explicit enable	off	localStorage keys; no route	none	no persistence when off	ICR-OD-17 / P2-NEW-OD-04	UNAPPROVED	Disabled => no storage writes
+F-17	Announcement widget	sidebar widget; explicit enable	off	component CSS/DOM only	none	no script	P2-NEW-OD-04	UNAPPROVED	Disabled => widget absent
+F-19	Site stats widget	explicit enable; move stats out of post HTML or into cache key	off	may affect cache correctness; no network	none	cache invalidation required when enabled	ICR-OD-08 / P2-NEW-OD-04	UNAPPROVED	Default off; shared cache cost recorded
+F-20	Calendar heatmap	explicit enable; sidebar widget	off	client JS/CSS when enabled	none	no script when off	P2-NEW-OD-04	UNAPPROVED	Disabled => no date computation
+F-24	Wallpaper carousel	explicit enable; depends on F-23	off	assets + client transition	none	reduced motion respected	P2-NEW-OD-04	UNAPPROVED	Disabled => static wallpaper
+F-25	Wave/gradient/banner variants	explicit enable; subeffect selection	off	CSS/client variants	none	reduced motion respected	TRIM-TODO-04 / P2-NEW-OD-04	UNAPPROVED	Owner may remove subeffects after review
+F-26	Fullscreen/layout switch	explicit enable; depends on F-05	off	panel JS/CSS	none	no storage when off	P2-NEW-OD-04	UNAPPROVED	Disabled => no control
+F-37	Immersive reading	explicit enable; page-level	off	client JS/CSS when enabled	none	no script when off	P2-NEW-OD-04	UNAPPROVED	Disabled => normal reading view
+F-40	PlantUML diagram	explicit enable; LOCAL renderer only	off	build dependency only when enabled; no external service	FORBIDDEN external rendering service	local-only; supply-chain review	TRIM-TODO-01 / P2-NEW-OD-07	UNAPPROVED	May defer if local cost too high
+F-52	Bookmark navigation	explicit enable; static data	off	route/component only when enabled	none	static data validation	TRIM-TODO-05 / P2-NEW-OD-04	UNAPPROVED	Disabled => no route
+F-55	VNDB collection	explicit enable; content-driven	off	build-time fetch/write only when enabled	external VNDB API	SEC-R11-02 containment fix before enable	P2-NEW-OD-04	UNAPPROVED	Disabled => no fetch/write
+F-59	Sponsor page	explicit enable; static page	off	route/assets only when enabled	none	asset/license review	TRIM-TODO-06 / P2-NEW-OD-04	UNAPPROVED	Disabled => no route
+F-66	Entrance/interaction animation	explicit enable	off	client JS/CSS when enabled	none	reduced motion respected	P2-NEW-OD-04	UNAPPROVED	Disabled => no animation
+F-71	Analytics	explicit enable; per provider	off	third-party script only when enabled	external analytics provider	privacy/zero-request when off	P2-NEW-OD-04	UNAPPROVED	Disabled => no network/DOM

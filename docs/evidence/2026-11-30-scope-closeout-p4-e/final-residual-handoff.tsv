@@ -1,0 +1,12 @@
+handoff_id	scope	record_count	unique_count	status_distribution	owner_issue_unique_counts	correction	full_ledger	obligations	notes
+FINAL-RESIDUAL-SET	112 original residuals	112	112	CLOSED_TEXT_HISTORICAL=6;OPEN_NOT_VERIFIED=98;OPEN_SCOPE_REMOVED_NOT_VERIFIED=8	ALL=1,#15=3,#16=1,#17=4,#18=3,#19=1,#22=9,#24=3,#3=14,#4=7,#5=29,#7=50,#8=11,#9=17	D-F1 decision linkage; D-F4 SEC-R11-07 routing	docs/evidence/2026-11-30-scope-closeout-p4-d/residual-handoff.tsv	All residual closure conditions retained; no silent closure	D file remains the full 112-row fact ledger; this file indexes corrections
+RESIDUAL_CLASS_SPLIT	RESIDUAL_CLASS_SPLIT	112	112			34 residual / 35 security / 8 conflict / 8 owner-decision / 9 errata / 8 backlog / 10 unknown	docs/evidence/2026-11-30-scope-closeout-p4-d/	Preserve frozen status; no closure	
+SECURITY	SECURITY	35	35			33 OPEN_NOT_VERIFIED + 2 OPEN_SCOPE_REMOVED_NOT_VERIFIED; 0 PASS	docs/evidence/2026-11-30-scope-closeout-p4-d/	Preserve frozen status; no closure	
+ICR_E1E2	ICR_E1E2	16	16			8 identity + 8 eligibility; all OPEN	docs/evidence/2026-11-30-scope-closeout-p4-d/	Preserve frozen status; no closure	
+PRODUCT_OD	PRODUCT_OD	25	25			8 OD + 17 ICR-OD; all unapproved	docs/evidence/2026-11-30-scope-closeout-p4-d/	Preserve frozen status; no closure	
+DERIVED_RECORDS	DERIVED_RECORDS	8	8			UNAPPROVED_NOT_A_PRODUCT_DECISION	docs/evidence/2026-11-30-scope-closeout-p4-d/	Preserve frozen status; no closure	
+RESEARCH_TODO	RESEARCH_TODO	7	7			OPEN_NOT_EXECUTED	docs/evidence/2026-11-30-scope-closeout-p4-d/	Preserve frozen status; no closure	
+UPSTREAM_TARGETED_VERIFICATION	UPSTREAM_TARGETED_VERIFICATION	12	12			10 issues + 2 PRs NOT_VERIFIED	docs/evidence/2026-11-30-scope-closeout-p4-d/	Preserve frozen status; no closure	
+ERRATA	ERRATA	43	40			39 D rows (36 canonical) + D-F1..F4; all closed	docs/evidence/2026-11-30-scope-closeout-p4-d/	Preserve frozen status; no closure	
+OWNER_DECISION_LINKAGE	OWNER_DECISION_LINKAGE	112	112			45 unresolved / 29 none / 38 explicit	docs/evidence/2026-11-30-scope-closeout-p4-d/	Preserve frozen status; no closure	
+PROJECT_PROPOSAL	PROJECT_PROPOSAL	9	9			#16-#24 add-as-Todo pending Owner; no mutation	docs/evidence/2026-11-30-scope-closeout-p4-d/	Preserve frozen status; no closure	

@@ -1,0 +1,359 @@
+{
+  "checks": [
+    {
+      "id": "V-01",
+      "name": "frozen inputs byte-identical to git show 6185a544d21481a48a83f7d33ac9fec4012d0236",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-02",
+      "name": "row counts 184/557/35 preserved",
+      "observed": {
+        "issues": 184,
+        "prs": 557,
+        "sec": 35
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "V-03",
+      "name": "record keys identical to frozen",
+      "observed": "ordered keys equal",
+      "status": "PASS"
+    },
+    {
+      "id": "V-04",
+      "name": "only security reconciliation columns changed",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-05",
+      "name": "every changed cell recorded in diff-frozen-vs-p4.tsv",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-06",
+      "name": "reconciliation note marks exactly the reconciled records",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-07",
+      "name": "original evidence/keys/security obligations untouched",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-08",
+      "name": "36 ordinary + 2 retained-subset candidates computed from rows",
+      "observed": {
+        "ordinary": 36,
+        "retained_subset": [
+          "641",
+          "32"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "V-09",
+      "name": "34 GAP + 4 PARTIAL candidate split computed from rows",
+      "observed": "34/4",
+      "status": "PASS"
+    },
+    {
+      "id": "V-10",
+      "name": "no COVERED/SUPERSEDED/OBSOLETE/NOT_APPLICABLE/UNKNOWN in default adoption",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-11",
+      "name": "retained-subset candidates are exactly #641 and #32 (computed then compared)",
+      "observed": [
+        "641",
+        "32"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "V-12",
+      "name": "adoption-candidates-p4.tsv matches the recomputation",
+      "observed": 38,
+      "status": "PASS"
+    },
+    {
+      "id": "V-13",
+      "name": "candidates are GAP/PARTIAL with PASS_ADOPTION gate",
+      "observed": "gate",
+      "status": "PASS"
+    },
+    {
+      "id": "V-14",
+      "name": "frozen adoption_candidate column unchanged by P4",
+      "observed": "unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "V-15",
+      "name": "downstream-filters-p4 counts recomputed from rows",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-17",
+      "name": "all recomputed filter counts equal the frozen counts",
+      "observed": "38 = 36 + 2",
+      "status": "PASS"
+    },
+    {
+      "id": "V-18",
+      "name": "per-record filter membership reproduces the frozen column",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-19",
+      "name": "PR cross-tab reproduces frozen cross-tab exactly",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-20",
+      "name": "issue cross-tab sums to 184",
+      "observed": 184,
+      "status": "PASS"
+    },
+    {
+      "id": "V-21",
+      "name": "reconciliation table covers every frozen direct-defect edge",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "V-22",
+      "name": "retained direct-defect edges == reconciliation RETAIN verdicts and all carry rationale",
+      "observed": {
+        "p4": 1,
+        "rec": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "V-23",
+      "name": "errata-named records (#345-348, issue #715) carry no direct-defect label",
+      "observed": [
+        "345",
+        "346",
+        "347",
+        "348",
+        "715"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "V-24",
+      "name": "verdicts consistent with frozen record feature relations",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-25",
+      "name": "SEC-R11-11/11b/11c have zero direct-defect records",
+      "observed": "0/0/0",
+      "status": "PASS"
+    },
+    {
+      "id": "V-26",
+      "name": "35 SEC rows: all original P2/P3 columns preserved",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-27",
+      "name": "p4_* SEC statistics independently recomputed from P4 record rows",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-28",
+      "name": "ancestry 6/263/288 preserved",
+      "observed": "6/263/288",
+      "status": "PASS"
+    },
+    {
+      "id": "V-29",
+      "name": "runtime equivalence NOT_VERIFIED for all 741 records",
+      "observed": "741",
+      "status": "PASS"
+    },
+    {
+      "id": "V-30",
+      "name": "12 NEEDS_VERIFICATION (10 issues + 2 PRs) preserved",
+      "observed": "10+2",
+      "status": "PASS"
+    },
+    {
+      "id": "V-31",
+      "name": "scope_delta_ids use P1 D-01..D-20 with historical aliases",
+      "observed": "P1 IDs",
+      "status": "PASS"
+    },
+    {
+      "id": "V-32",
+      "name": "merge targets preserved (5 master, #304 plantuml)",
+      "observed": "5+1",
+      "status": "PASS"
+    },
+    {
+      "id": "V-33",
+      "name": "20 delta rows and P1 identities",
+      "observed": 20,
+      "status": "PASS"
+    },
+    {
+      "id": "V-34",
+      "name": "provenance binds final P1/P2/P3 SHAs and base",
+      "observed": [
+        "PV-01",
+        "PV-02",
+        "PV-03",
+        "PV-04",
+        "PV-05",
+        "PV-06",
+        "PV-07",
+        "PV-08",
+        "PV-09",
+        "PV-10"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "V-35",
+      "name": "three binding errata dispositioned CLOSED_P4",
+      "observed": [
+        "P4-E-P3-01",
+        "P4-E-P3-02",
+        "P4-E-P3-03"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "V-36",
+      "name": "errata stats consistent with recomputation",
+      "observed": {
+        "P4-E-P3-01": {
+          "candidate_gap": 34,
+          "candidate_partial": 4,
+          "downgraded_to_direct_feature": 98,
+          "downgraded_to_feature_associated": 5,
+          "downgraded_to_shared": 3,
+          "frozen_direct_defect_edges": 107,
+          "frozen_direct_defect_records": 70,
+          "ordinary_candidates": 36,
+          "retained_direct_defect_edges": 1,
+          "retained_direct_defect_records": 1,
+          "retained_subset_candidates": 2
+        },
+        "P4-E-P3-02": {
+          "gap": 34,
+          "ordinary": 36,
+          "partial": 4,
+          "retained_subset": 2
+        },
+        "P4-E-P3-03": {
+          "downgraded_to_direct_feature": 98,
+          "downgraded_to_feature_associated": 5,
+          "downgraded_to_shared": 3,
+          "frozen_direct_defect_edges": 107,
+          "frozen_direct_defect_records": 70,
+          "retained_direct_defect_edges": 1,
+          "retained_direct_defect_records": 1
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "V-37",
+      "name": "SHA256SUMS verifies for all listed outputs",
+      "observed": [],
+      "status": "PASS"
+    },
+    {
+      "id": "V-38",
+      "name": "diff touches only P4-C exclusive paths",
+      "observed": [],
+      "status": "PASS"
+    }
+  ],
+  "date": "2026-11-30",
+  "inputs": {
+    "P1": "a4d32fbb38ef3912e0ba699d801bb1c8aa32f225",
+    "P2": "b9f1d003f7cb9b44c2b26bace13abcc5592f423a",
+    "P3": "6185a544d21481a48a83f7d33ac9fec4012d0236",
+    "base": "422cf31e7aa0b4d5dda851062f13c31a34928b59"
+  },
+  "schema_version": "p4-c-scope-reconciliation-1",
+  "stats": {
+    "candidate_gap": 34,
+    "candidate_partial": 4,
+    "downgraded_edges": 106,
+    "frozen_direct_defect_edges": 107,
+    "frozen_direct_defect_records": 70,
+    "ordinary_candidates": 36,
+    "retained_direct_defect_edges": 1,
+    "retained_direct_defect_records": 1,
+    "retained_subset_candidates": [
+      "641",
+      "32"
+    ],
+    "sec_evidence_class_p4": {
+      "SEC-R11-01": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-02": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-03": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-04": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-05a": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-05b": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-05c": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-06": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-07": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-08": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-08b": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-08c": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-08d": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-08e": "DIRECT_DEFECT_EVIDENCE",
+      "SEC-R11-10a": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-10b": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-10c": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-10d": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-10e": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-11": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-11b": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-11c": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-12": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-12b": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-12c": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-12d": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-13": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-14": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-14b": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-14c": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-14d": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-15": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-16": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-T1": "DIRECT_FEATURE_SECURITY_EXPOSURE",
+      "SEC-R11-T2": "DIRECT_FEATURE_SECURITY_EXPOSURE"
+    },
+    "security_evidence_class_p4": {
+      "DIRECT_DEFECT_EVIDENCE": 1,
+      "DIRECT_FEATURE_SECURITY_EXPOSURE": 227,
+      "FEATURE_ASSOCIATED_RISK": 19,
+      "NOT_SECURITY": 225,
+      "SHARED_DEPENDENCY_EXPOSURE": 269
+    }
+  },
+  "status": "P4_C_REVIEW_READY"
+}

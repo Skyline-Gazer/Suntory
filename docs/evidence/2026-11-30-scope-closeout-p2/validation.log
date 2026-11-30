@@ -1,0 +1,74 @@
+PASS: feature_id_set — 82/82; missing=[] extra=[]
+PASS: feature_owner_counts — {'KEEP': 58, 'OPTIONAL': 15, 'REMOVE': 8, 'KEEP_DOC_ONLY': 1}
+PASS: feature_owner_disjoint — rows=82 decisions=['KEEP', 'KEEP_DOC_ONLY', 'OPTIONAL', 'REMOVE']
+PASS: feature_owner_changes — 20 changed vs proposal
+PASS: security_gate_set — 39/39; missing=[] extra=[]
+PASS: security_gate_disposition_count — 40 rows
+PASS: security_gate_66_split — G-P11-66a old-frame compatibility / G-P11-66b no silent downgrade
+PASS: security_no_pass — {'APPLICABLE_NOT_PASSED': 31, 'DEFERRED_NOT_PASSED': 2, 'REMOVAL_VERIFICATION_REQUIRED': 1, 'NOT_APPLICABLE_NOT_PASSED': 6}
+PASS: security_applicability_counts — {'REQUIRED_SECURITY': 24, 'REQUIRED_ARCH': 7, 'DEFERRED': 2, 'REMOVAL_VERIFICATION': 1, 'NOT_APPLICABLE_WITH_REASON': 6}
+PASS: security_legacy_fixtures — 13 legacy gates require synthetic fixtures
+PASS: icr_decision_set — 25/25; missing=[] extra=[]
+PASS: icr_decision_count — 25 rows
+PASS: icr_decision_timing — {'PRE_SPEC': 19, 'SCOPE_REMOVED': 2, 'POC_DEPENDENT': 3, 'DEFERRED_NON_MANDATORY': 1}
+PASS: icr_blocking_counts — {'BLOCKS_SECURITY_ASSERTION_SPEC_GATE_B': 2, 'MIGRATION_SUBPROBLEM_SPEC_GATE_B': 2, 'BLOCKS_INDIVIDUAL_SPEC_GATE_B': 15, 'N/A_SCOPE_REMOVED': 2, 'POC_DEPENDENT_SPEC_GATE_B': 3, 'DEFERRED_NON_MANDATORY': 1}
+PASS: icr_no_poc_execution_block — no decision blocks PoC execution; security assertions are conditional
+PASS: icr_corrected_timing — corrected=['ICR-OD-03', 'ICR-OD-06', 'ICR-OD-09', 'ICR-OD-13', 'ICR-OD-14', 'OD-03', 'OD-07']
+PASS: icr_applicable_gate_b — 22 applicable decisions block Gate B
+PASS: icr_no_vague_defer — no decision labeled DEFER_TO_IMPL/DEFER_TO_RELEASE
+PASS: pre_poc_dedup — product_ods=25 derived=8
+PASS: pre_poc_derived_traceability — P2 derived records retain related/merged identity
+PASS: optional_activation_register — 15 OPTIONAL features
+PASS: authorization_ledger — 8 authorizations; AUTH-05 present
+PASS: residual_set — 112/112; missing=[] extra=[]
+PASS: residual_count — 112 rows
+PASS: residual_class_counts — {'residual': 34, 'security': 35, 'conflict': 8, 'owner-decision': 8, 'errata': 9, 'backlog': 8, 'unknown': 10}
+PASS: residual_no_silent_close — no SILENT_DROP disposition
+PASS: icr_e1_e4 — 4 rows
+PASS: shared_poc_rows — 16 rows
+PASS: sp07_split — SP-07-BASE and SP-07-INCR present
+PASS: encryption_impact_rows — 15 rows
+PASS: encryption_impact_categories — all A–E fields populated
+PASS: native_capability_rows — 50 rows
+PASS: removal_feature_rows — 8 rows
+PASS: pre_poc_register — {'ICR_25': 25, 'P2_DERIVED': 8}
+PASS: pre_poc_no_poc_execution_block — no product/derived record blocks PoC execution
+PASS: pre_poc_product_boundaries — 22 product decisions block individual acceptance/SPEC/Gate B
+PASS: dependency_acyclic — 48/48 nodes topologically ordered
+PASS: qsp_scope — Q-SP targets=['SP-10-SECURITY', 'SP-12-SECURITY']; no non-security gate
+PASS: od01_scope — OD-01 targets=['SP-10-SECURITY', 'SP-12-SECURITY']; no independent non-security experiment
+PASS: dependency_no_incremental_cycle — SP-07-BASE -> SP-07-INCR -> evidence -> ICR-OD-08; no reverse edge
+PASS: dependency_c3_optional — C3 is output of AUTH-06, not its prerequisite; C3 informs ICR-OD-10
+PASS: legacy_fixture_all_encryption — 15 encryption impact rows
+PASS: legacy_fixture_minimum_poc — P2-NEW-OD-01 includes synthetic legacy fixtures; no exclusion
+PASS: gate_66_split_semantics — 66a deferred old-frame compatibility; 66b required no-silent-downgrade
+PASS: legacy_no_decrypt_approval — 66a explicitly does not approve legacy decrypt
+PASS: incremental_experiment_split — SP-07-BASE gate / SP-07-INCR independent experiment
+PASS: router_c3_optional — C3 optional; Swup candidate baseline
+PASS: q_pkg_minimum_artifacts — C0/C1 minimum; C2 only SP-08; C3 separate
+PASS: authorization_auth05 — SP-07-INCR experiment authorization exists
+PASS: auth01_independent — AUTH-01 authorization does not depend on Q-PKG or C2
+PASS: qsp_independent_of_pkg — Q-SP offline qualification does not depend on Q-PKG
+PASS: c2_only_upgrade — C2 in=['AUTH-04'] out=['SP-08']
+PASS: security_fixture_prereqs — SP-10/SP-12 have fixture prerequisites; legacy fixtures feed SP-10
+PASS: security_assertion_to_gate — security assertions feed their gate acceptance
+PASS: evidence_path_ICR-OD-05 — ICR-OD-05-EVIDENCE -> ICR-OD-05 -> SPEC/Gate B
+PASS: evidence_path_ICR-OD-08 — ICR-OD-08-EVIDENCE -> ICR-OD-08 -> SPEC/Gate B
+PASS: evidence_path_ICR-OD-10 — ICR-OD-10-EVIDENCE -> ICR-OD-10 -> SPEC/Gate B
+PASS: decision_evidence_paths — ICR-OD-05/08/10 record experiment evidence paths
+PASS: post_release_not_prereq — G-P11-44 is post-release smoke, not a publish prerequisite
+PASS: auth05_start — AUTH-05 authorizes experiment; SP-07-BASE is a start condition
+PASS: auth06_c3_output — C3 is not a prerequisite of AUTH-06
+PASS: g21_basic_fail_closed — G-P11-21 basic legacy metadata/assets fail-closed is minimum security
+PASS: report_66_split — report does not describe the whole G-P11-66 as deferred
+PASS: icr_e1_e2_residuals — E1=8 E2=8
+PASS: icr_e1_e2_closure_fields — every residual has closure condition and blocking stage
+PASS: icr_e1_e2_no_consistency_claim — no unverified matrix/security consistency claim
+PASS: icr_e1_e2_residual_open — E1/E2 marked residual open
+PASS: source_objects_present — missing=[]
+PASS: source_reference_integrity — unresolved=[]
+PASS: remote_frozen_refs — 15/15 refs read
+PASS: exclusive_worktree_paths — unexpected=[]
+PASS: no_false_pass_or_approval — offenders=[]
+SHA256SUMS: PASS (20 files)
+validation.json written; checks=72; features=82; gates=40; decisions=25; residuals=112

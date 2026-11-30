@@ -1,0 +1,12 @@
+stage	authorization	required_decisions	evidence_gate	status	owner_issues
+P4-E reconciliation	NONE (docs-only)	P4-E accepts 36 unique errata + 1 realignment proposal	P4-E 43-row errata disposition + A/B/C/D validators + P4-E validator PASS; independent review pending	P4_E_REVIEW_READY	#3,#4,#5,#7,#8,#9,#15
+Integrated Content Contract SPEC	Owner decision approval	19 PRE_SPEC + 3 POC_DEPENDENT (+2 scope-removed, 1 deferred)	SPEC frozen (decision-complete); Gate B follows SPEC (P4-B E144)	BLOCKED	#3,#4,#5,#7,#8,#9,#15
+Minimum Shared PoC	AUTH-01 NOT_AUTHORIZED	OD-01 + ICR-OD-11 for security subgates only	12 gate acceptances + security subgates + overall	NOT_AUTHORIZED	#3,#4,#5,#7,#8,#9,#15
+SP-07-INCR experiment	AUTH-05 NOT_AUTHORIZED	ICR-OD-08 after evidence	300-post/nine-class/L1-L3 evidence	NOT_AUTHORIZED	#3,#4,#5,#7,#8,#9,#15
+C3 four-router comparison	AUTH-06 NOT_AUTHORIZED	ICR-OD-10 after evidence	C3 executed + decision	NOT_AUTHORIZED	#3,#4,#5,#7,#8,#9,#15
+Legacy migration tooling	AUTH-07 DEFERRED	P2-NEW-OD-01/02	basic fail-closed policy P2-NEW-OD-01/02 approved; decrypt NOT approved; AUTH-07 DEFERRED	DEFERRED	#3,#4,#5,#7,#8,#9,#15
+Security remediation execution	AUTH-08 NOT_AUTHORIZED	OD-01; ICR-OD-11	SEC-FIX-EXECUTED -> regression -> subgate	NOT_AUTHORIZED	#3,#4,#5,#7,#8,#9,#15
+Trim implementation	NOT_AUTHORIZED	OD-03/07/ICR-OD-* applicable	removal + retained acceptance	BLOCKED	#3,#4,#5,#7,#8,#9,#15
+Upstream adoption (#4)	Owner adoption decision	none new; existing gates	diff/runtime evidence + no duplicate upstream PR	BLOCKED	#3,#4,#5,#7,#8,#9,#15
+Packaging / #5 implementation	NOT_AUTHORIZED	ICR-OD-01/05/12/13/14/17 etc.	clean packed consumer npm+pnpm	BLOCKED	#3,#4,#5,#7,#8,#9,#15
+Release (#8)	Separate Owner approval	release decisions	tarball/package/docs/hash + independent approval	BLOCKED	#3,#4,#5,#7,#8,#9,#15

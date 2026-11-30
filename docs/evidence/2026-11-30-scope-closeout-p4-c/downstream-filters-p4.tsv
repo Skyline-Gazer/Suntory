@@ -1,0 +1,12 @@
+filter_id	applies_to	expression	issue_count	pr_count	note
+ADOPTION_CANDIDATE	PR	applicability_primary IN ('RETAIN_RELEVANT','OPTIONAL_RELEVANT','SHARED_FOUNDATION') AND adoption_candidate='Y' AND technical_disposition IN ('GAP_FIX_CANDIDATE','PARTIAL_MISSING_PART') OR (retained_subset_adoption_candidate='Y' AND retained_subset_technical_disposition IN ('GAP_FIX_CANDIDATE','PARTIAL_MISSING_PART'))	0	38	Corrected P4-E-P3-02: literal applicability enum (frozen expression used nonliteral RETAIN/OPTIONAL/SHARED) and explicit retained_subset_adoption_candidate clause (frozen expression excluded TRIM_RELATED retained subsets). Counts computed from rows. COVERED/SUPERSEDED/OBSOLETE/NOT_APPLICABLE/UNKNOWN cannot enter default adoption (technical gate GAP/PARTIAL only).
+FIX_CANDIDATE	Issue	work_adoption='Y'	49	0	Recomputed from rows by generate-p4c-transform.py; expression validated against every row.
+SECURITY_REMEDIATION	Both	work_security_remediation='Y'	31	32	Recomputed from rows by generate-p4c-transform.py; expression validated against every row.
+REMOVAL_VERIFICATION	Both	work_removal_verification='Y'	20	22	Recomputed from rows by generate-p4c-transform.py; expression validated against every row.
+SUCCESSOR_CHECK	Both	work_successor_check='Y'	2	189	Recomputed from rows by generate-p4c-transform.py; expression validated against every row.
+REFERENCE_ONLY	Both	work_reference_only='Y'	115	261	Recomputed from rows by generate-p4c-transform.py; expression validated against every row.
+OPTIONAL_GATED	Both	work_optional_gated='Y'	4	6	Recomputed from rows by generate-p4c-transform.py; expression validated against every row.
+PLANTUML_LOCAL_RESEARCH	Both	work_plantuml_local_research='Y'	1	1	Recomputed from rows by generate-p4c-transform.py; expression validated against every row.
+TARGETED_VERIFICATION	Both	work_targeted_verification='Y'	10	2	Recomputed from rows by generate-p4c-transform.py; expression validated against every row.
+SHARED_FOUNDATION	Both	work_shared_foundation='Y'	22	263	Recomputed from rows by generate-p4c-transform.py; expression validated against every row.
+NO_PRODUCT_ACTION	Both	applicability_primary=OUT_OF_SCOPE	7	64	Recomputed from rows by generate-p4c-transform.py; expression validated against every row.

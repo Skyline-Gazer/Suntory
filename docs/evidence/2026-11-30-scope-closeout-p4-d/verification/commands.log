@@ -1,0 +1,69 @@
+P4-D verification 2026-11-30T15:15:11Z
+$ python3 build_deliverables.py
+emitted
+$ python3 verify.py
+73/73 PASS status=P4_D_REVIEW_READY
+$ sha256sum -c SHA256SUMS
+authorization-ledger.tsv: OK
+build_deliverables.py: OK
+decision-register-p4d.tsv: OK
+e1e2-register.tsv: OK
+firefly-docs-sync-scope.tsv: OK
+github-sync-proposal.md: OK
+github/comments-index.tsv: OK
+github/fetch-github.sh: OK
+github/issues-metadata.jsonl: OK
+github/key-comments.md: OK
+github/project-items.tsv: OK
+github/project19-suntory.json: OK
+github/upstream-issues.jsonl: OK
+github/upstream-prs.jsonl: OK
+integration-errata-register.tsv: OK
+issue-handoff-register.tsv: OK
+project-state-snapshot.tsv: OK
+research-todo-register.tsv: OK
+residual-handoff.tsv: OK
+run_verification.sh: OK
+security-traceability-p4d.tsv: OK
+source-manifest.tsv: OK
+stage-dependency-authorization.tsv: OK
+unified-residual-index.tsv: OK
+upstream-targeted-verification.tsv: OK
+verification/git-diff-scope.log: OK
+verification/reproducibility.log: OK
+verify.py: OK
+$ git -C /home/ian/workspace/Suntory-p4-d diff --name-only 422cf31e..HEAD
+docs/analysis/2026-11-30-scope-closeout-p4-d.md
+docs/evidence/2026-11-30-scope-closeout-p4-d/SHA256SUMS
+docs/evidence/2026-11-30-scope-closeout-p4-d/authorization-ledger.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/build_deliverables.py
+docs/evidence/2026-11-30-scope-closeout-p4-d/decision-register-p4d.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/e1e2-register.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/firefly-docs-sync-scope.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/github-sync-proposal.md
+docs/evidence/2026-11-30-scope-closeout-p4-d/github/comments-index.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/github/fetch-github.sh
+docs/evidence/2026-11-30-scope-closeout-p4-d/github/issues-metadata.jsonl
+docs/evidence/2026-11-30-scope-closeout-p4-d/github/key-comments.md
+docs/evidence/2026-11-30-scope-closeout-p4-d/github/project-items.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/github/project19-suntory.json
+docs/evidence/2026-11-30-scope-closeout-p4-d/github/upstream-issues.jsonl
+docs/evidence/2026-11-30-scope-closeout-p4-d/github/upstream-prs.jsonl
+docs/evidence/2026-11-30-scope-closeout-p4-d/integration-errata-register.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/issue-handoff-register.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/project-state-snapshot.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/research-todo-register.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/residual-handoff.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/run_verification.sh
+docs/evidence/2026-11-30-scope-closeout-p4-d/security-traceability-p4d.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/source-manifest.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/stage-dependency-authorization.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/unified-residual-index.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/upstream-targeted-verification.tsv
+docs/evidence/2026-11-30-scope-closeout-p4-d/validation.json
+docs/evidence/2026-11-30-scope-closeout-p4-d/validation.log
+docs/evidence/2026-11-30-scope-closeout-p4-d/verification/commands.log
+docs/evidence/2026-11-30-scope-closeout-p4-d/verification/git-diff-scope.log
+docs/evidence/2026-11-30-scope-closeout-p4-d/verification/reproducibility.log
+docs/evidence/2026-11-30-scope-closeout-p4-d/verification/sha256-check.log
+docs/evidence/2026-11-30-scope-closeout-p4-d/verify.py

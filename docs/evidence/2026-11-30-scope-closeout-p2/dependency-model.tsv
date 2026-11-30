@@ -1,0 +1,85 @@
+edge_id	from_node	to_node	relation	blocking_scope	condition	notes
+E01	AUTH-01	AUTH-02	authorization	experiment authorization	AUTH-01 granted	C0 creation
+E02	AUTH-02	AUTH-03	artifact	experiment start	C0 exists	C1 immutable
+E03	AUTH-03	AUTH-04	artifact	upgrade/rollback experiment	C1 exists	C2 second version
+E04	AUTH-01	Q-FIXTURE	authorization	experiment start	AUTH-01 granted	Fixture freeze
+E05	AUTH-03	Q-PKG-C1	artifact	experiment start	C1 exists	Q-PKG-C1 is C0/C1; C2 separate
+E06	AUTH-04	C2	artifact	upgrade/rollback experiment	AUTH-04 granted	C2 output
+E07	AUTH-05	SP-07-INCR	authorization	independent experiment	AUTH-05 granted	Credential/authorization only
+E08	AUTH-06	C3	authorization	optional router experiment	AUTH-06 granted	C3 output; not an authorization prerequisite
+E09	Q-FIXTURE	SP-01	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E10	Q-FIXTURE	SP-02	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E11	Q-FIXTURE	SP-03	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E12	Q-FIXTURE	SP-04	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E13	Q-FIXTURE	SP-05	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E14	Q-FIXTURE	SP-06	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E15	Q-FIXTURE	SP-07-BASE	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E16	Q-FIXTURE	SP-08	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E17	Q-FIXTURE	SP-09	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E18	Q-FIXTURE	SP-10	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E19	Q-FIXTURE	SP-11	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E20	Q-FIXTURE	SP-12	prerequisite	individual gate start	Fixture tree frozen	Includes legacy synthetic fixtures
+E21	Q-PKG-C1	SP-01	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E22	Q-PKG-C1	SP-02	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E23	Q-PKG-C1	SP-03	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E24	Q-PKG-C1	SP-04	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E25	Q-PKG-C1	SP-05	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E26	Q-PKG-C1	SP-06	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E27	Q-PKG-C1	SP-07-BASE	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E28	Q-PKG-C1	SP-08	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E29	Q-PKG-C1	SP-09	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E30	Q-PKG-C1	SP-10	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E31	Q-PKG-C1	SP-11	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E32	Q-PKG-C1	SP-12	prerequisite	individual gate start	C1 exists	C2 only for SP-08
+E33	C2	SP-08	prerequisite	upgrade/rollback gate	C2 exists and C1 exists	C2 does not block non-upgrade experiments
+E34	ICR-OD-11	Q-SP	decision	scanner qualification requirement	Owner requires qualification	Owner decision vs actual qualification
+E35	Q-SP	SP-10-SECURITY	prerequisite	security assertion	Offline scanner qualified	No Q-PKG dependency
+E36	Q-SP	SP-12-SECURITY	prerequisite	security assertion	Offline scanner qualified	No Q-PKG dependency
+E37	OD-01	SP-10-SECURITY	decision	security assertion	OD-01 resolved	No non-security edge
+E38	OD-01	SP-12-SECURITY	decision	security assertion	OD-01 resolved	No non-security edge
+E39	SP-10-SECURITY	SP-10	acceptance	individual gate acceptance	Security assertion passed	Security portion of SP-10
+E40	SP-12-SECURITY	SP-12	acceptance	individual gate acceptance	Security assertion passed	Security portion of SP-12
+E41	SP-07-BASE	SP-07-INCR	prerequisite	independent experiment	SP-07-BASE complete	No reverse edge
+E42	SP-07-INCR	ICR-OD-08-EVIDENCE	evidence	experiment evidence	Experiment executed	No cycle
+E43	ICR-OD-08-EVIDENCE	ICR-OD-08	evidence	product policy decision	Evidence recorded	Decision follows evidence
+E44	SP-02	ICR-OD-05-EVIDENCE	evidence	attachment PoC evidence	SP-02 executed	Attachment containment probe
+E45	SP-10	ICR-OD-05-EVIDENCE	evidence	attachment PoC evidence	SP-10 executed	Legacy/attachment security probe
+E46	ICR-OD-05-EVIDENCE	ICR-OD-05	evidence	attachment decision	Evidence recorded	Decision follows evidence
+E47	C3	ICR-OD-10-EVIDENCE	evidence	router experiment evidence	C3 executed	C3 is output of AUTH-06
+E48	ICR-OD-10-EVIDENCE	ICR-OD-10	evidence	router decision	Evidence recorded	Decision follows evidence
+E49	LEGACY-FIXTURES	SP-10	fixture	legacy fail-closed verification	Synthetic fixtures present	Minimum PoC; full tooling separate
+E50	LEGACY-FIXTURES	SPEC	contract	basic fail-closed policy	P2-NEW-OD-01/02 basic policy approved	Confidentiality floor cannot defer
+E51	SP-01	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E52	SP-02	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E53	SP-03	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E54	SP-04	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E55	SP-05	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E56	SP-06	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E57	SP-07-BASE	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E58	SP-08	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E59	SP-09	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E60	SP-10	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E61	SP-11	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E62	SP-12	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate passed with controls	Security gates additionally need OD-01/Q-SP
+E63	OVERALL-POC-ACCEPTANCE	GATE-B	acceptance	Gate B	All included gates pass	Not a substitute for SPEC
+E64	ICR-OD-05	SPEC	decision	SPEC freeze	Evidence + Owner decision	POC_DEPENDENT decision
+E65	ICR-OD-05	GATE-B	decision	Gate B	Evidence + Owner decision	POC_DEPENDENT decision
+E66	ICR-OD-08	SPEC	decision	SPEC freeze	Evidence + Owner decision	POC_DEPENDENT decision
+E67	ICR-OD-08	GATE-B	decision	Gate B	Evidence + Owner decision	POC_DEPENDENT decision
+E68	ICR-OD-10	SPEC	decision	SPEC freeze	Evidence + Owner decision	POC_DEPENDENT decision
+E69	ICR-OD-10	GATE-B	decision	Gate B	Evidence + Owner decision	POC_DEPENDENT decision
+E70	DECISION-PRE-SPEC	SPEC	decision	SPEC freeze	19 pre-SPEC decisions resolved	Includes corrected OD-03/07 and ICR-OD-03/06/09/13/14
+E71	DECISION-POC-DEPENDENT	SPEC	decision	SPEC freeze	ICR-OD-05/08/10 resolved after evidence	No cycle
+E72	DECISION-MIGRATION-BASIC	SPEC	decision	SPEC freeze	Basic legacy fail-closed policy approved	Full tooling deferred
+E73	DECISION-SECURITY	SPEC	decision	SPEC freeze	OD-01 and ICR-OD-11 resolved	Security contract
+E74	DECISION-PRE-SPEC	GATE-B	decision	Gate B	All applicable decisions resolved	ICR §13.2
+E75	DECISION-POC-DEPENDENT	GATE-B	decision	Gate B	PoC evidence and decisions complete	ICR §13.2
+E76	DECISION-MIGRATION-BASIC	GATE-B	decision	Gate B	Basic migration policy complete	ICR §13.2
+E77	DECISION-SECURITY	GATE-B	decision	Gate B	Security decisions complete	ICR §13.2
+E78	SPEC	GATE-B	contract	Gate B	Integrated SPEC frozen	Gate B requires SPEC + PoC
+E79	GATE-B	PRE-RELEASE-ACCEPTANCE	acceptance	pre-release acceptance	Gate B passed	Pre-release
+E80	G-P11-42	PRE-RELEASE-ACCEPTANCE	release	pre-release acceptance	Gate passed	Pre-release gate
+E81	G-P11-43	PRE-RELEASE-ACCEPTANCE	release	pre-release acceptance	Gate passed	Pre-release gate
+E82	G-P11-45	PRE-RELEASE-ACCEPTANCE	release	pre-release acceptance	Gate passed	Pre-release gate
+E83	PRE-RELEASE-ACCEPTANCE	RELEASE	release	Release	Pre-release gates passed	Release
+E84	RELEASE	G-P11-44-POST-RELEASE	post-release	post-release smoke	Release completed	G-P11-44 is not a publish prerequisite

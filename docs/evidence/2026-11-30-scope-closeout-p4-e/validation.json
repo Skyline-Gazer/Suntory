@@ -1,0 +1,296 @@
+{
+  "status": "P4_E_REVIEW_READY",
+  "checks_total": 48,
+  "checks_passed": 48,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "id": "V001",
+      "name": "all seven frozen commits and base resolve",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V002",
+      "name": "frozen-input-integrity covers 157 files",
+      "result": "PASS",
+      "detail": "157"
+    },
+    {
+      "id": "V003",
+      "name": "every frozen file byte-identical to its frozen blob",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "V004",
+      "name": "re-hash of combined frozen tree equals frozen SHA256",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V005",
+      "name": "scope isolation: only frozen docs + P4-E paths touched",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "V010",
+      "name": "82 feature IDs F-01..F-82 unique",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V011",
+      "name": "58 KEEP / 15 OPTIONAL / 8 REMOVE / 1 DOC_ONLY",
+      "result": "PASS",
+      "detail": "{'KEEP': 58, 'OPTIONAL': 15, 'REMOVE': 8, 'DOC_ONLY': 1}"
+    },
+    {
+      "id": "V012",
+      "name": "20 owner deltas",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V013",
+      "name": "15 OPTIONAL default off, NEG IDs, costs NOT_MEASURED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V014",
+      "name": "8 REMOVE features",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V015",
+      "name": "optional derivations separate shared footprint; no zero-cost claim",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V016",
+      "name": "F-37 activation routes to P2-NEW-OD-04, not ICR-OD-17",
+      "result": "PASS",
+      "detail": "P2-NEW-OD-04 (UNAPPROVED)"
+    },
+    {
+      "id": "V017",
+      "name": "F-55 shape OPEN, default off, two-state, SEC-R11-02",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V020",
+      "name": "107 dependency nodes / 232 edges / acyclic",
+      "result": "PASS",
+      "detail": "cyclic=False"
+    },
+    {
+      "id": "V021",
+      "name": "25 product ODs + 8 derived records, none approved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V022",
+      "name": "46 decision-gate pairs = 44 direct + 2 predicates",
+      "result": "PASS",
+      "detail": "direct=44 pred=[('ICR-OD-08', 'SP-07-INCR'), ('P2-NEW-OD-06', 'Q-PKG')]"
+    },
+    {
+      "id": "V023",
+      "name": "AUTH-01 indegree 0; C2 gates SP-08 only",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V024",
+      "name": "SPEC precedes Gate B; no Gate B -> SPEC path",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V025",
+      "name": "P2-NEW-OD-07 stays NO; B E231 documented, not a mandatory Gate B blocker",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V026",
+      "name": "39 original gate IDs / 40 dispositions; applicability 24/7/2/1/6",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V030",
+      "name": "184 issues / 557 PRs; typed keys unique; zero number overlap",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V031",
+      "name": "107 frozen direct-defect edges/70 records; exact typed triple equality",
+      "result": "PASS",
+      "detail": "107/107"
+    },
+    {
+      "id": "V032",
+      "name": "1 retained PR#86/SEC-R11-08e; 106 downgraded; P4 labels match",
+      "result": "PASS",
+      "detail": "{('PR', '86', 'SEC-R11-08e')}"
+    },
+    {
+      "id": "V033",
+      "name": "38 candidates = 36 ordinary + 2 retained; 34 GAP + 4 PARTIAL",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V034",
+      "name": "35 SEC rows preserve original P2/P3 fields",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V035",
+      "name": "398 frozen-vs-P4 changed cells recorded",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V040",
+      "name": "112 residuals: class 34/35/8/8/9/8/10; status 98/8/6",
+      "result": "PASS",
+      "detail": "{'residual': 34, 'security': 35, 'conflict': 8, 'owner-decision': 8, 'errata': 9, 'backlog': 8, 'unknown': 10}"
+    },
+    {
+      "id": "V041",
+      "name": "16 E1/E2, 35 SEC, 7 TODO, 12 targets, 39 D errata",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V042",
+      "name": "D-F1: 112 linkage rows; 45 unresolved / 29 none / 38 explicit",
+      "result": "PASS",
+      "detail": "{'UNRESOLVED_AS_REGISTERED': 45, 'EXPLICIT_ID': 38, 'NO_DECISION_REQUIRED': 29}"
+    },
+    {
+      "id": "V043",
+      "name": "D-F1 named references resolve exactly; no explicit NONE",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V044",
+      "name": "D-F4: SEC-R11-07 routed #7/#22/#8; unique counts recomputed",
+      "result": "PASS",
+      "detail": "{'7': ('50', '20'), '22': ('9', '6'), '8': ('11', '2')}"
+    },
+    {
+      "id": "V045",
+      "name": "17 issue rows; all statuses unchanged; no Project mutation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V046",
+      "name": "unified index 192 rows / 189 canonical / 3 aliases",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V047",
+      "name": "project readback 20 rows: 11 in Project + 9 outside; proposals only",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V048",
+      "name": "no SEC/OD/RH closure or PASS in derived handoff",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V050",
+      "name": "errata 43 rows / 40 canonical; all dispositioned",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V051",
+      "name": "3 aliases retained and mapped to canonical",
+      "result": "PASS",
+      "detail": "{'E-P4A-07': 'P4-E-P3-01', 'E-P4A-08': 'P4-E-P3-02', 'E-P4A-09': 'P4-E-P3-03'}"
+    },
+    {
+      "id": "V052",
+      "name": "D-F1..D-F4 present and closed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V053",
+      "name": "stage table corrects SPEC circularity and legacy decrypt wording",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V054",
+      "name": "authority corrections cover TODO routing, #20, SEC-11, F-37, shared cost, OD-07",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V055",
+      "name": "final index has 30 families and all PASS",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V056",
+      "name": "acceptance invariant counts present in final index",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V057",
+      "name": "source manifest pins all seven SHAs + four frozen comments + project",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V058",
+      "name": "A/B/C/D validators rerun PASS",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V059",
+      "name": "double-run build reproducibility MATCH YES",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V060",
+      "name": "P4-E report exists with STOP P4_E_REVIEW_READY",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V061",
+      "name": "SHA256SUMS verifies all listed files",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "V062",
+      "name": "no product source file touched",
+      "result": "PASS",
+      "detail": "[]"
+    }
+  ]
+}
