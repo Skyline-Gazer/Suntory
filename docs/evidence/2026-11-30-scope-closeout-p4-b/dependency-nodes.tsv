@@ -1,0 +1,83 @@
+node_id	node_class	description
+AUTH-01	AUTHORIZATION	Minimum Shared PoC execution (NOT_AUTHORIZED)
+AUTH-02	AUTHORIZATION	C0 disposable candidate (NOT_AUTHORIZED)
+AUTH-03	AUTHORIZATION	C1 primary tarball (NOT_AUTHORIZED)
+AUTH-04	AUTHORIZATION	C2 second version (NOT_AUTHORIZED)
+AUTH-05	AUTHORIZATION	SP-07-INCR incremental feasibility experiment (NOT_AUTHORIZED)
+AUTH-06	AUTHORIZATION	C3 four-router comparison (NOT_AUTHORIZED)
+AUTH-07	AUTHORIZATION	Legacy migration tooling/policy implementation (DEFERRED)
+AUTH-08	AUTHORIZATION	Security fix implementation (SEC-02/04/12/16) (NOT_AUTHORIZED)
+Q-FIXTURE-AVAIL	ARTIFACT_AVAILABILITY	Fixture tree frozen incl. mandatory legacy synthetic negative fixtures
+C0-AVAIL	ARTIFACT_AVAILABILITY	Disposable C0 candidate exists
+C1-AVAIL	ARTIFACT_AVAILABILITY	Immutable C1 tarball exists; general readiness artifact (Q-PKG-C1)
+C2-AVAIL	ARTIFACT_AVAILABILITY	Second immutable version exists; upgrade/rollback only
+C3-AVAIL	ARTIFACT_AVAILABILITY	Four-router comparison artifact exists; optional
+Q-SP-QUALIFIED	ARTIFACT_AVAILABILITY	Offline scanner v3 qualified against full residual set; independent of Q-PKG
+SEC-FIX-EXECUTED	CANDIDATE_EVIDENCE	AUTH-08 security fix regression evidence
+SP-01-START	EXPERIMENT_START	SP-01 experiment start
+SP-01-EXECUTED	CANDIDATE_EVIDENCE	SP-01 executed candidate run/evidence (not an accepted contract)
+SP-01-ACCEPTED	GATE_ACCEPTANCE	SP-01 individual gate acceptance
+SP-02-START	EXPERIMENT_START	SP-02 experiment start
+SP-02-EXECUTED	CANDIDATE_EVIDENCE	SP-02 executed candidate run/evidence (not an accepted contract)
+SP-02-ACCEPTED	GATE_ACCEPTANCE	SP-02 individual gate acceptance
+SP-03-START	EXPERIMENT_START	SP-03 experiment start
+SP-03-EXECUTED	CANDIDATE_EVIDENCE	SP-03 executed candidate run/evidence (not an accepted contract)
+SP-03-ACCEPTED	GATE_ACCEPTANCE	SP-03 individual gate acceptance
+SP-04-START	EXPERIMENT_START	SP-04 experiment start
+SP-04-EXECUTED	CANDIDATE_EVIDENCE	SP-04 executed candidate run/evidence (not an accepted contract)
+SP-04-ACCEPTED	GATE_ACCEPTANCE	SP-04 individual gate acceptance
+SP-05-START	EXPERIMENT_START	SP-05 experiment start
+SP-05-EXECUTED	CANDIDATE_EVIDENCE	SP-05 executed candidate run/evidence (not an accepted contract)
+SP-05-ACCEPTED	GATE_ACCEPTANCE	SP-05 individual gate acceptance
+SP-06-START	EXPERIMENT_START	SP-06 experiment start
+SP-06-EXECUTED	CANDIDATE_EVIDENCE	SP-06 executed candidate run/evidence (not an accepted contract)
+SP-06-ACCEPTED	GATE_ACCEPTANCE	SP-06 individual gate acceptance
+SP-07-BASE-START	EXPERIMENT_START	SP-07-BASE experiment start
+SP-07-BASE-EXECUTED	CANDIDATE_EVIDENCE	SP-07-BASE executed candidate run/evidence (not an accepted contract)
+SP-07-BASE-ACCEPTED	GATE_ACCEPTANCE	SP-07-BASE individual gate acceptance
+SP-08-START	EXPERIMENT_START	SP-08 experiment start
+SP-08-EXECUTED	CANDIDATE_EVIDENCE	SP-08 executed candidate run/evidence (not an accepted contract)
+SP-08-ACCEPTED	GATE_ACCEPTANCE	SP-08 individual gate acceptance
+SP-09-START	EXPERIMENT_START	SP-09 experiment start
+SP-09-EXECUTED	CANDIDATE_EVIDENCE	SP-09 executed candidate run/evidence (not an accepted contract)
+SP-09-ACCEPTED	GATE_ACCEPTANCE	SP-09 individual gate acceptance
+SP-10-START	EXPERIMENT_START	SP-10 experiment start
+SP-10-EXECUTED	CANDIDATE_EVIDENCE	SP-10 executed candidate run/evidence (not an accepted contract)
+SP-10-ACCEPTED	GATE_ACCEPTANCE	SP-10 individual gate acceptance
+SP-11-START	EXPERIMENT_START	SP-11 experiment start
+SP-11-EXECUTED	CANDIDATE_EVIDENCE	SP-11 executed candidate run/evidence (not an accepted contract)
+SP-11-ACCEPTED	GATE_ACCEPTANCE	SP-11 individual gate acceptance
+SP-12-START	EXPERIMENT_START	SP-12 experiment start
+SP-12-EXECUTED	CANDIDATE_EVIDENCE	SP-12 executed candidate run/evidence (not an accepted contract)
+SP-12-ACCEPTED	GATE_ACCEPTANCE	SP-12 individual gate acceptance
+SP-07-INCR-START	EXPERIMENT_START	Incremental feasibility experiment start (AUTH-05)
+SP-07-INCR-EXECUTED	CANDIDATE_EVIDENCE	Incremental experiment evidence (OUT of minimum PoC)
+C3-START	EXPERIMENT_START	Router comparison experiment start (AUTH-06)
+C3-EXECUTED	CANDIDATE_EVIDENCE	Router comparison executed
+SP-02-ATTACHMENT-PROBE	CANDIDATE_EVIDENCE	SP-02 candidate attachment containment probe evidence
+SP-10-ATTACHMENT-PROBE	CANDIDATE_EVIDENCE	SP-10 candidate legacy/attachment security probe evidence
+SP-07-INCR-EVIDENCE	CANDIDATE_EVIDENCE	SP-07-INCR aggregated forensic evidence
+C3-EVIDENCE	CANDIDATE_EVIDENCE	C3 aggregated router evidence
+ICR-OD-05-EVIDENCE	CANDIDATE_EVIDENCE	Aggregated candidate attachment evidence for ICR-OD-05
+ICR-OD-08-EVIDENCE	CANDIDATE_EVIDENCE	Aggregated incremental evidence for ICR-OD-08
+ICR-OD-10-EVIDENCE	CANDIDATE_EVIDENCE	Aggregated router evidence for ICR-OD-10
+OD-01-DECIDED	OWNER_DECISION	OD-01 resolved (secret boundary); UNAPPROVED
+ICR-OD-05-DECIDED	OWNER_DECISION	ICR-OD-05 resolved after candidate attachment evidence; UNAPPROVED
+ICR-OD-08-DECIDED	OWNER_DECISION	ICR-OD-08 resolved after INCR evidence; UNAPPROVED
+ICR-OD-10-DECIDED	OWNER_DECISION	ICR-OD-10 resolved after C3 evidence; UNAPPROVED/OPEN
+ICR-OD-11-DECIDED	OWNER_DECISION	ICR-OD-11 resolved (scanner qualification); UNAPPROVED
+DECISION-PRE-SPEC	OWNER_DECISION	Aggregate: PRE_SPEC decisions resolved (19 originals + applicable derived)
+DECISION-POC-DEPENDENT	OWNER_DECISION	Aggregate: ICR-OD-05/08/10 resolved after evidence
+DECISION-MIGRATION-BASIC	OWNER_DECISION	Aggregate: basic legacy fail-closed policy approved (P2-NEW-OD-01/02)
+DECISION-SECURITY	OWNER_DECISION	Aggregate: OD-01 + ICR-OD-11 resolved
+SP-10-SECURITY-ACCEPTED	GATE_ACCEPTANCE	SP-10 security subgate accepted (OD-01 + Q-SP + fixtures + fixes)
+SP-12-SECURITY-ACCEPTED	GATE_ACCEPTANCE	SP-12 security subgate accepted (OD-01 + Q-SP + fixtures + fixes)
+G-P11-42-ACCEPTED	GATE_ACCEPTANCE	Upgrade/rollback release gate accepted (inside SP-08)
+G-P11-43-ACCEPTED	GATE_ACCEPTANCE	Local packed-candidate gate accepted (inside SP-01)
+G-P11-45-ACCEPTED	GATE_ACCEPTANCE	Whitelist/exports gate accepted (inside SP-01)
+OVERALL-POC-ACCEPTANCE	OVERALL_POC_ACCEPTANCE	Overall minimum-PoC acceptance; requires every gate acceptance incl. security subgates
+SPEC	SPEC	Integrated SPEC freeze
+GATE-B	GATE_B	Gate B: SPEC + overall PoC + applicable decisions
+PRE-RELEASE-ACCEPTANCE	RELEASE	Pre-release acceptance
+RELEASE	RELEASE	Release (future, unauthorized)
+G-P11-44-POST-RELEASE	POST_RELEASE_SMOKE	G-P11-44 post-release smoke; sink node, out-degree 0

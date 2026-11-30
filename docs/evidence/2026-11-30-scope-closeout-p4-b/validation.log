@@ -1,0 +1,37 @@
+[PASS] C-INV-01: 39 unique original Security Gate IDs / 40 dispositions | rows=40 unique=39
+[PASS] C-INV-02: Actual security PASS = 0 | no gate disposition claims a PASS
+[PASS] C-INV-03: 25 original ODs / 8 derived records; nothing approved | original=25 derived=8 timing={'PRE_SPEC': 19, 'SCOPE_REMOVED': 2, 'POC_DEPENDENT': 3, 'DEFERRED_NON_MANDATORY': 1}
+[PASS] C-INV-04: Decision timing: 19 PRE_SPEC / 3 POC_DEPENDENT / 2 SCOPE_REMOVED / 1 DEFERRED | {'PRE_SPEC': 19, 'SCOPE_REMOVED': 2, 'POC_DEPENDENT': 3, 'DEFERRED_NON_MANDATORY': 1}
+[PASS] C-INV-05: 8 authorization records; AUTH-01..06/08 NOT_AUTHORIZED, AUTH-07 DEFERRED | rows=8
+[PASS] C-INV-06: 16 Shared PoC records | rows=16
+[PASS] C-INV-07: 112 original residuals traced (34 RH, 35 SEC, 8 C, 8 OD, 9 E, 8 B, 10 G3-U) | rows=112 SEC=35 classes={'residual': 34, 'security': 35, 'conflict': 8, 'owner-decision': 8, 'errata': 9, 'backlog': 8, 'unknown': 10}
+[PASS] C-INV-08: 16 ICR E1/E2 residuals | rows=16
+[PASS] C-INV-09: 50 Native Capabilities | rows=50
+[PASS] C-INV-10: Frozen P2 gate dispositions carried forward unchanged (derived wording only) | drift=[]
+[PASS] C-CLASS-01: Every edge endpoint is a declared node | []
+[PASS] C-CLASS-02: Node classes restricted to the 11 separated classes | []
+[PASS] C-ACYCLIC: Combined dependency graph is acyclic (topological sort of all nodes)
+[PASS] C-AUTH01-PERM: P4B-T02: AUTH-01 is permission-only (in-degree 0) | no edge targets AUTH-01
+[PASS] C-C2-SCOPE: P4B-T01: C2/AUTH-04 gates SP-08 only | C2-AVAIL -> ['SP-08-START']
+[PASS] C-AUTH-COMPLETE: P4B-T03: every authorization-ledger prerequisite is a graph edge | missing=[]
+[PASS] C-AUTH-COMPLETE-2: P4B-T03: every authorization-ledger start condition is modeled | missing=[]
+[PASS] C-XREG-AUTH: P4B-T09: every integrated-authorization-ledger edge exists in the graph | []
+[PASS] C-OD05-ORDER: P4B-T04: candidate probes -> ICR-OD-05-EVIDENCE -> ICR-OD-05-DECIDED -> SP-02/SP-10 final acceptance
+[PASS] C-NO-BACK-PATH: P4B-T04/T09: no path from acceptance/overall/SPEC/Gate B/release into a decision, candidate-evidence or experiment-start node | []
+[PASS] C-INCR-ORDER: P4B-T05: BASE -> INCR only; INCR evidence precedes ICR-OD-08; ICR-OD-08 never feeds back into BASE/INCR start
+[PASS] C-OD10-OPEN: P4B-T05: ICR-OD-10 OPEN/UNAPPROVED; C3 never a prerequisite of SP-09
+[PASS] C-QSP-INDEP: P4B-T06: Q-SP qualification has no Q-PKG/C1 ancestry (only ICR-OD-11) | ancestors=['ICR-OD-11-DECIDED']
+[PASS] C-SEC-BINDING: P4B-T06: OD-01/ICR-OD-11 bind only security subgate acceptance, AUTH-08, Q-SP and SPEC/Gate B aggregates | []
+[PASS] C-SEC-GATE-BLOCK: P4B-T07: security subgates gate SP-10/SP-12 acceptance and overall acceptance
+[PASS] C-OVERALL-COMPLETE: Overall acceptance requires all 12 gate acceptances | ['SP-01-ACCEPTED', 'SP-02-ACCEPTED', 'SP-03-ACCEPTED', 'SP-04-ACCEPTED', 'SP-05-ACCEPTED', 'SP-06-ACCEPTED', 'SP-07-BASE-ACCEPTED', 'SP-08-ACCEPTED', 'SP-09-ACCEPTED', 'SP-10-ACCEPTED', 'SP-11-ACCEPTED', 'SP-12-ACCEPTED']
+[PASS] C-POSTRELEASE: P4B-T08: G-P11-44 is post-release smoke and a sink | in=['RELEASE']
+[PASS] C-XREG-DECISION: P4B-T09: every decision blocking SPEC/Gate B is reachable through an aggregate | spec=[] gateB=[]
+[PASS] C-XREG-DECISION-2: OD-01/ICR-OD-11 in DECISION-SECURITY; ICR-OD-05/08/10 in DECISION-POC-DEPENDENT
+[PASS] C-XREG-GATE: Every REQUIRED_SECURITY gate binds a security subgate (process gates G-P11-01/02 excepted) | []
+[PASS] C-LEGACY-POLICY: P4B-T10: G-P11-21/66b mandatory; 66a + full tooling deferred; no legacy decrypt approval
+[PASS] C-NEGATIVE-TESTS: P4B-T11: legacy synthetic fixtures feed every start + security subgates; negative-assertion gates retained
+[PASS] C-SEC-WORDING: P4B-T12: SEC-R11-06/07/11 derived wording corrected; SEC-R11-16 retained
+[PASS] C-SCANNER-QUAL: SEC-R11-16: scanner qualification retained; Q-SP offline and Q-PKG-independent
+[PASS] C-F55-RECONCILED: P4B-T13: F-55 activation reconciled with P1 (site-config default-off), both-state acceptance, SEC-R11-02 before enable
+[PASS] C-BLOCKERS: P4B-T15: no experiment/release authorization implied; blockers carried forward
+[PASS] C-NO-DROPPED-DEP: P4B-T09: all 84 frozen P2 edges remain represented as integrated paths (no cycle removed by dropping a dependency) | dropped=[]
