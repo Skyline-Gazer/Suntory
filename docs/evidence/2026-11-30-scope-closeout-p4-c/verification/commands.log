@@ -1,6 +1,6 @@
-# P4-C verification command log (2026-11-30)
+# P4-C verification command log (2026-11-30, C-F1 micro-correction)
 worktree: ~/workspace/Suntory-p4-c branch research/scope-closeout-p4-c base 422cf31e7aa0b4d5dda851062f13c31a34928b59
-analysis commit: 496ccc935426ba81a445dfd953bf1c547e1609f2 (pushed to canonical, remote readback match=YES)
+analysis commit: b43c4e349fcf8792a8a06dbeb0907e0145dc3442 (pushed to canonical, remote readback match=YES)
 
 ## TV-P4-01 frozen input identity
 $ cd docs/evidence/2026-11-30-scope-closeout-p4-c/frozen-inputs && sha256sum -c SHA256SUMS
@@ -8,23 +8,23 @@ upstream-pr-scope-remapping.tsv: OK
 upstream-scope-delta.tsv: OK
 validate-remapping.py: OK
 
-## TV-P4-02 pipeline run
+## TV-P4-02 pipeline run (C-F1 strict rule; composite (record_type, upstream_number, sec_id) keys)
 $ python3 generate-p4c-transform.py
-P4-C transform complete: {"candidates_ordinary": 36, "candidates_split": 2, "diff_cells": 346, "down_direct_feature": 84, "down_shared": 3, "edges": 107, "kept": 15, "records": 70}
+P4-C transform complete: {"candidates_ordinary": 36, "candidates_split": 2, "diff_cells": 398, "down_direct_feature": 98, "down_shared": 3, "edges": 107, "kept": 1, "records": 70}
 
-## TV-P4-03 independent validator
+## TV-P4-03 independent validator (37 checks incl. full triple-set uniqueness)
 $ python3 validate-p4c.py
 checks 37 pass 37 fail 0
 status P4_C_REVIEW_READY
 
-## TV-P4-04 double-run reproducibility
-PASS: two consecutive generate+validate cycles produced byte-identical SHA256SUMS
+## TV-P4-04 double-run reproducibility (three consecutive cycles)
+PASS: three consecutive generate+validate cycles produced byte-identical SHA256SUMS and validation.json
 
 ## TV-P4-05 sha256 -c SHA256SUMS (analysis-commit artifact set)
 see sha256-check.log (all listed files OK)
 
 ## TV-P4-06 scope isolation
-$ git diff --name-only 422cf31e7aa0b4d5dda851062f13c31a34928b59..496ccc935426ba81a445dfd953bf1c547e1609f2
+$ git diff --name-only 422cf31e7aa0b4d5dda851062f13c31a34928b59..b43c4e349fcf8792a8a06dbeb0907e0145dc3442
 docs/analysis/2026-11-30-scope-closeout-p4-c.md
 docs/evidence/2026-11-30-scope-closeout-p4-c/SHA256SUMS
 docs/evidence/2026-11-30-scope-closeout-p4-c/adoption-candidates-p4.tsv
@@ -54,7 +54,11 @@ docs/evidence/2026-11-30-scope-closeout-p4-c/upstream-issue-scope-remapping-p4.t
 docs/evidence/2026-11-30-scope-closeout-p4-c/upstream-pr-scope-remapping-p4.tsv
 docs/evidence/2026-11-30-scope-closeout-p4-c/validate-p4c.py
 docs/evidence/2026-11-30-scope-closeout-p4-c/validation.json
+docs/evidence/2026-11-30-scope-closeout-p4-c/verification/commands.log
+docs/evidence/2026-11-30-scope-closeout-p4-c/verification/git-diff-scope.log
+docs/evidence/2026-11-30-scope-closeout-p4-c/verification/remote-readback.txt
+docs/evidence/2026-11-30-scope-closeout-p4-c/verification/sha256-check.log
 
 ## TV-P4-07 remote readback
 $ git ls-remote canonical refs/heads/research/scope-closeout-p4-c
-496ccc935426ba81a445dfd953bf1c547e1609f2 (match=YES; see remote-readback.txt)
+b43c4e349fcf8792a8a06dbeb0907e0145dc3442 (match=YES; see remote-readback.txt)
