@@ -1,4 +1,5 @@
 {
+  "analysis_commit": "cb46f412afad95ed25e7d3fda767ccd83a9d365f",
   "artifacts": {
     "generate-remapping.py": "d47f3be827775573fcab921ea995587acda59bcb69f1ce28aea0552f4de16cca",
     "shared-security-dependency-register.tsv": "e467f4448a2bee1e61794056470472f4ecb7373ee78d2f6f8e860afb2988d80b",
@@ -6,11 +7,13 @@
     "upstream-issue-scope-remapping.tsv": "6d26f94fa200175ff1af84745d3acddfab8922339d9a88996b326999fcf447c6",
     "upstream-pr-scope-remapping.tsv": "07021897c82d6a3bdd420338cab5231438612b6fe31e408516bbbd6a38219034",
     "upstream-scope-delta.tsv": "d6164b6d4f04ea2f2208e7080cae80face473ebfbd3bc0a56ba62f9b0313ac81",
-    "validate-remapping.py": "5abe66f944ccb579892b37e6141f0b8c998f95343a4975d9851724584f13675b",
-    "verification/commands.log": "564e9461ca95a5b6267534dfacb75e74f5b76f39c747a0fb13f0e59a1ab1d0fe",
+    "validate-remapping.py": "b2b929630de855cac402beca4659c8f63480ef21311ccb940a37fb0b3c3cef95",
+    "verification/commands.log": "e9604239cef14ba19bdccf7127482b3de1791360937e4c1fa2c762450c8c329b",
+    "verification/git-diff-scope.log": "41931ac237a244505bba165c6f828300569ceeeb061dea037fe50c853612cf92",
     "verification/icr-freeze-issue15.md": "cac05d1e90c854a71c16b82e29820b505909b656c93cb9a58640c18b36eb9a26",
     "verification/owner-decision-issue3.md": "059497aa6898e0f042ab26952b6125328a1189bdaba4145ce086a21a5547fb8d",
-    "verification/owner-scope-delta-issue15.md": "0467f80514ed9c5bc1d8dc6ebe42aad7f0040a94669f557e36a1ee323c55dc68"
+    "verification/owner-scope-delta-issue15.md": "0467f80514ed9c5bc1d8dc6ebe42aad7f0040a94669f557e36a1ee323c55dc68",
+    "verification/remote-readback.txt": "e7b14c89cdac2e1b71a8df4bbf4fa9b4a3e1dc7c6f3fd6f4511d698eb1121c27"
   },
   "base_commit": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
   "branch": "research/scope-closeout-p3",
@@ -535,6 +538,14 @@
     "SECURITY_RELEVANT": 79,
     "SHARED_FOUNDATION": 322,
     "TRIM_RELATED": 24
+  },
+  "remote_readback": {
+    "analysis_commit": "cb46f412afad95ed25e7d3fda767ccd83a9d365f",
+    "branch": "research/scope-closeout-p3",
+    "command": "git ls-remote canonical refs/heads/research/scope-closeout-p3",
+    "match": "YES",
+    "note": "The analysis commit is pushed and the remote ref matches. The delivery metadata commit follows under the exclusive evidence path; final branch HEAD and remote SHA are reported in the delivery reply.",
+    "remote_head_at_readback": "cb46f412afad95ed25e7d3fda767ccd83a9d365f"
   },
   "repository": "https://github.com/Skyline-Gazer/Suntory",
   "schema_version": "p3-scope-remap-1",

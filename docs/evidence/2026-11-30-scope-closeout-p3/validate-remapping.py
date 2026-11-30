@@ -1,4 +1,4 @@
-import csv, os, json, hashlib, re, sys, collections
+import csv, os, json, hashlib, re, sys, collections, subprocess
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../..'))
 E='docs/evidence/'
 D='docs/evidence/2026-11-30-scope-closeout-p3'
@@ -86,13 +86,20 @@ def files():
         for f in fs:
             p=os.path.join(base,f)
             rel=os.path.relpath(p,os.path.join(ROOT,D))
-            if rel in {'SHA256SUMS','validation.json'}: continue
+            if rel in {'SHA256SUMS','validation.json','verification/sha256-check.log'}: continue
             out.append(rel)
     return sorted(out)
 sha_map={f:sha(os.path.join(D,f)) for f in files()}
 # validation json
+analysis_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip()
+rr_path=os.path.join(ROOT,D,'verification/remote-readback.txt')
+remote={}
+if os.path.exists(rr_path):
+    for line in open(rr_path,encoding='utf-8'):
+        if '=' in line:
+            k,v=line.strip().split('=',1); remote[k]=v
 val={'schema_version':'p3-scope-remap-1','status':'P3_REVIEW_READY' if all(c['status']=='PASS' for c in checks) else 'FAIL',
- 'repository':'https://github.com/Skyline-Gazer/Suntory','branch':'research/scope-closeout-p3','base_commit':'422cf31e7aa0b4d5dda851062f13c31a34928b59',
+ 'repository':'https://github.com/Skyline-Gazer/Suntory','branch':'research/scope-closeout-p3','base_commit':'422cf31e7aa0b4d5dda851062f13c31a34928b59','analysis_commit':analysis_commit,
  'inputs':{'matrix_v2':'ed769139d4cd8145c45d95013df5711a51dae592','research_brief':'a1732e98a7297c2903807ccafd874421dc34fd04','icr':'40b52ec33e75250cd5418921227ac16cc5849ec1','proposal':'422cf31e7aa0b4d5dda851062f13c31a34928b59'},
  'owner_decision':{'comment_issue3':'https://github.com/Skyline-Gazer/Suntory/issues/3#issuecomment-7273847004','comment_issue15_delta':'https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7273858313','comment_issue15_freeze':'https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7272847730','keep':58,'optional':15,'remove':8,'doc_only':1,'deltas':20},
  'counts':{'issues':len(I),'prs':len(P),'issue_unique':len({r['issue_key'] for r in I}),'pr_unique':len({r['pr_key'] for r in P}),'delta_rows':len(DD),'shared_security_rows':len(SR),'targeted_verification_rows':len(TV)},
@@ -105,7 +112,7 @@ val={'schema_version':'p3-scope-remap-1','status':'P3_REVIEW_READY' if all(c['st
  'shared_dependencies':{'records_flagged':sum(1 for r in I+P if r['shared_dependency']=='Y')},
  'deltas':[{'delta_id':r['delta_id'],'feature_id':r['feature_id'],'change_type':r['change_type'],'issue_count':int(r['issue_count']),'pr_count':int(r['pr_count']),'impact_check':r['impact_check']} for r in DD],
  'artifacts':sha_map,
- 'checks':checks}
+ 'remote_readback':remote or {'status':'PENDING_DELIVERY'},'checks':checks}
 with open(os.path.join(ROOT,D,'validation.json'),'w',encoding='utf-8') as f: json.dump(val,f,ensure_ascii=False,indent=2,sort_keys=True); f.write('\n')
 print('checks',len(checks),'pass',sum(c['status']=='PASS' for c in checks),'fail',sum(c['status']=='FAIL' for c in checks))
 print('status',val['status'])
