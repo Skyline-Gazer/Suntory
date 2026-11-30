@@ -47,3 +47,26 @@ All labels per issue #3 §D standard. Everything below is **VERIFIED_RUNTIME** u
 - Locale path mapping form `{path:'english', codes:['en','en-US']}` (docs-quoted only).
 - ClientRouter + locale switch interplay (no documented behavior; untested).
 - Request-time i18n middleware behavior (SSG prerenders; no runtime host involved).
+
+---
+
+# Closeout addendum (D2/D3, 2026-11-30 correction round)
+
+## Reproduction (D3)
+
+`project/reproduce.sh` performs the complete automated reproduction: clean dir per variant (`$WORK/run-<name>`), one `npm ci` install (`--registry=https://registry.npmjs.org/`; the pre-generated lockfile is platform-complete — sha256 `00105a01b117f8749eaa9c25ccff73dd262122ef6b7c4c93cc5d8b57c47f3dd7`), per-variant source patches (c6-clean strips the `astro:i18n` import; d2-single additionally removes fr/ja pages and the fr `getStaticPaths` entry), exit-code recording, and full dist manifests (exact bytes + SHA-256 per file + counts). Raw output: `results-2026-11-30/` (per-variant `.status`, `.manifest`, `.log`, plus `npm-ci.log`, `lockfile.sha256`).
+
+Counts: **13 config files** in `configs/`; **13 build scenarios** executed (12 config-variant scenarios + `d2-single` content-reduction scenario sharing `configs/c6.mjs`); expected failures included (`c6`, `c7-upper2`, `c7-baddefault`). Final run 2026-11-30: all 13 scenarios match expected exit codes. Diagnostics contract logic: `project/diagnostics-selfcheck.mjs` → `diagnostics-selfcheck: ALL 8 use-case groups PASS`.
+
+## Exact monolingual/multilingual metrics (D2)
+
+| Scenario | routes (HTML) | HTML bytes | JS files | JS bytes | dist files | dist bytes |
+|---|---|---|---|---|---|---|
+| c1 — multilingual content + native `i18n` config | 7 | 941 | 0 | 0 | 7 | 941 |
+| c6-clean — same content, NO `i18n` config | 7 | 916 | 0 | 0 | 7 | 916 |
+| d2-single — true monolingual site (en content only, no config) | 4 | 572 | 0 | 0 | 4 | 572 |
+
+- Native-config delta (c1 vs c6-clean): **same route set (7 = 7 identical paths), 0 JS in both, 4/7 files byte-identical**; the 3 differing files (`index.html`, `en|fr/posts/hello/index.html`) differ only because the fixtures render `Astro.currentLocale`/helper output as test instrumentation — the `i18n` config itself adds no routes, no files, no client payload in SSG. Per-file SHA-256s in `results-2026-11-30/*.manifest`.
+- Multilingual-content delta (c6-clean vs d2-single): +3 routes / +344 HTML bytes — that is the author's own extra locale pages, not i18n machinery.
+- Correction of v1 claim: the earlier `72KB=72KB` note used `du -sk` (4 KB-block granularity) between c1 and a not-yet-content-reduced "clean" run and is **superseded** by the byte-exact table above.
+- Theme-layer overhead is judged **separately** (reviewer requirement): the contract's monolingual requirement (enabled-locale-only routes, no `astro:i18n` import, no fallback stub pages) is demonstrated mechanically by d2-single, but the packaged theme's own registry/lookup cost is unmeasured — deferred to the Shared packed-consumer PoC (NOT_VERIFIED here).

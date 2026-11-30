@@ -1,6 +1,6 @@
-# Static audit — Shirone/Suntory-main i18n (VERIFIED_STATIC)
+# Static audit — Shirone / old Suntory main i18n (HISTORICAL CANDIDATE SOURCE, NOT canonical product baseline)
 
-Targets: `LyraVoid/Shirone` @ `2a91f32510384f7c26dfa5984ab47721a836ecf2` (`shirone/main`) and Suntory `main` @ `923da07e` — identical file inventories (`git ls-tree` diff: none in i18n-relevant paths); Suntory main is the Shirone-derived M3E product.
+Targets: `LyraVoid/Shirone` @ `2a91f32510384f7c26dfa5984ab47721a836ecf2` (`shirone/main`) and old markd3ng/Suntory `main` @ `923da07e` — identical file inventories (`git ls-tree` diff: none in i18n-relevant paths). **Both are historical sources only**; canonical product baseline is `9df2a1a` (see `canonical-9df2a1a-i18n-audit.md`). Everything below is evidence for ADOPT/ADAPT candidates, not existing canonical capability.
 
 ## Model: UI dictionary with user-override layer; single-language site; article-level `lang` frontmatter only
 

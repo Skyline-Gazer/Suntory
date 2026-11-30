@@ -1,0 +1,39 @@
+11:38:57 [types] Generated 372ms
+11:38:57 [build] output: "static"
+11:38:57 [build] mode: "static"
+11:38:57 [build] directory: /home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/
+11:38:57 [build] Collecting build info...
+11:38:57 [build] ✓ Completed in 408ms.
+11:38:57 [build] Building static entrypoints...
+11:38:57 [vite] ✓ built in 347ms
+11:38:57 [vite] ✓ built in 29ms
+11:38:57 [build] Rearranging server assets...
+
+ generating static routes 
+11:38:57   ├─ /about/index.html (+39ms) 
+11:38:57   ├─ /en/demo/index.html (+7ms) 
+11:38:57   ├─ /fr/about/index.html (+5ms) 
+11:38:57   ├─ /fr/demo/index.html (+3ms) 
+11:38:57   ├─ /fr/posts/hello/index.html (+4ms) 
+11:38:57   ├─ /en/posts/hello/index.html (+3ms) 
+11:38:57   ├─ /index.html11:38:57 [ERROR] MissingLocale: The locale/path `fr` does not exist in the configured `i18n.locales`.
+    at getLocaleRelativeUrl (file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/entrypoints_uXu7IT8J.mjs:3037:24)
+    at getRelativeLocaleUrl (file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/index_CSc1d6k_.mjs:86:55)
+    at file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/index_CSc1d6k_.mjs:182:341
+    at Array.map (<anonymous>)
+    at file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/index_CSc1d6k_.mjs:182:267
+    at index (file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/compiler_CmVotFe2.mjs:26:10)
+    at callComponentAsTemplateResultOrResponse (file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/server_BTTjpuMC.mjs:2562:30)
+    at renderToString (file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/server_BTTjpuMC.mjs:2552:31)
+    at renderPage (file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/server_BTTjpuMC.mjs:3055:16)
+    at handlePages (file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/entrypoints_uXu7IT8J.mjs:3286:22)
+11:38:57 [ERROR] [build] Caught error rendering /: MissingLocale: The locale/path `fr` does not exist in the configured `i18n.locales`.
+[MissingLocale] The locale/path `fr` does not exist in the configured `i18n.locales`.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/missing-locale/
+  Stack trace:
+    at getLocaleRelativeUrl (file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/entrypoints_uXu7IT8J.mjs:3037:24)
+    at file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/index_CSc1d6k_.mjs:182:341
+    at file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/index_CSc1d6k_.mjs:182:267
+    at callComponentAsTemplateResultOrResponse (file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/server_BTTjpuMC.mjs:2562:30)
+    at renderPage (file:///home/ian/tmp/r02-poc-repro/run-c7-upper2/dist/.prerender/chunks/server_BTTjpuMC.mjs:3055:16)
