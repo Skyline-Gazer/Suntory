@@ -36,7 +36,7 @@ Evidence index:
 | `icr-e1-e4-applicability.tsv` | ICR-E1–E4 closeout |
 | `icr-e1-e2-residuals.tsv` | 16 E1/E2 residual issues; closure condition and blocking stage |
 | `shared-poc-scope-mapping.tsv` | 16 rows: 15 gates with SP-07 split; authorization/start/gate/overall/SPEC/Gate B/Release |
-| `dependency-model.tsv` | 62 acyclic edges; experiment authorization, start condition, gate prerequisite, overall acceptance, SPEC, Gate B, Release |
+| `dependency-model.tsv` | 84 acyclic edges; experiment authorization, start condition, gate prerequisite, overall acceptance, SPEC, Gate B, Release |
 | `residual-handoff.tsv` | 112/112 residual records; no silent drop |
 | `pre-poc-decision-register.tsv` | 25 product ODs + 8 derived records (D6 dedup) |
 | `optional-activation-register.tsv` | 15 OPTIONAL features; activation mode/shared cost/external service |
@@ -44,7 +44,7 @@ Evidence index:
 | `native-capability-scope-delta.tsv` | 50/50 Native Capability rows |
 | `removal-feature-register.tsv` | 8 REMOVE features; routes/assets/schema/absence |
 | `source-manifest.tsv` | Source SHAs and readback method |
-| `validate.py`, `validation.json`, `validation.log` | Executed structural validation (58 checks) |
+| `validate.py`, `validation.json`, `validation.log` | Executed structural validation (72 checks) |
 | `SHA256SUMS` | Evidence integrity |
 
 ---
@@ -90,13 +90,13 @@ Authorization is separate: `AUTH-01` minimum PoC execution, `AUTH-02/03/04` C0/C
 
 | Set | Count | Result |
 |---|---:|---|
-| G-P11 security gates | 39 original IDs / 40 dispositions | 23 REQUIRED_SECURITY, 7 REQUIRED_ARCH, 1 OWNER_SCOPE_DEPENDENT, 2 DEFERRED, 1 REMOVAL_VERIFICATION, 6 N/A with reason; 0 PASS. G-P11-66 split into 66a (deferred old-frame compatibility) and 66b (required no-silent-downgrade). |
+| G-P11 security gates | 39 original IDs / 40 dispositions | 24 REQUIRED_SECURITY, 7 REQUIRED_ARCH, 2 DEFERRED, 1 REMOVAL_VERIFICATION, 6 N/A with reason; 0 PASS. G-P11-21 basic legacy metadata/assets fail-closed is required; G-P11-66 split into 66a (deferred old-frame compatibility) and 66b (required no-silent-downgrade). |
 | ICR decisions | 25 | 19 PRE_SPEC, 3 POC_DEPENDENT, 2 SCOPE_REMOVED, 1 DEFERRED_NON_MANDATORY; 0 block PoC execution; 2 block security assertions; 22 block individual acceptance/SPEC/Gate B |
 | Residual ledger | 112 | 34 RH (incl. RH-33.5), 35 SEC, 8 C, 8 OD, 9 E, 8 B, 10 G3-U; no silent drop |
 | ICR-E1/E2 residuals | 16 | 8 identity + 8 eligibility; closure condition and blocking stage per row; no consistency claim |
 | Native capabilities | 50 | 41 retained, 3 retained-reduced, 5 deferred, 1 removed |
 | Shared PoC gates | 15 (+SP-07 split = 16 rows) | 15 included with qualifiers; SP-07-INCR is a separate experiment, not a minimum gate |
-| Dependency model | 62 edges | Acyclic; Q-SP only to SP-10/SP-12 security; OD-01 only to security assertions/SPEC/Gate B |
+| Dependency model | 84 edges | Acyclic; Q-SP only to SP-10/SP-12 security; OD-01 only to security assertions/SPEC/Gate B |
 
 ### 1.6 Minimum Shared PoC
 
@@ -115,7 +115,7 @@ The minimum sufficient PoC covers the retained architecture and security spine, 
 
 | Correction | Applied result |
 |---|---|
-| D1 Gate dependency | `dependency-model.tsv`: 62 acyclic edges; experiment authorization, start condition, individual gate prerequisite, overall PoC, SPEC, Gate B and Release separated. Q-SP only gates security assertions; OD-01 does not block non-security experiments. |
+| D1 Gate dependency | `dependency-model.tsv`: 84 acyclic edges; experiment authorization, start condition, individual gate prerequisite, overall PoC, SPEC, Gate B and Release separated. Q-SP only gates security assertions; OD-01 does not block non-security experiments. |
 | D2 Decision timing | 25 decisions re-timed: 19 PRE_SPEC, 3 POC_DEPENDENT, 2 scope-removed, 1 deferred. OD-03/07 and ICR-OD-03/06/09/13/14 corrected to SPEC/Gate B blockers; no vague DEFER_TO_IMPL/DEFER_TO_RELEASE. |
 | D3 Legacy confidentiality | Synthetic legacy fixtures required in minimum PoC; G-P11-66 split into 66a deferred compatibility and 66b required no-silent-downgrade; no approval of legacy decrypt. |
 | D4 Incremental build | `SP-07-BASE` minimum gate; `SP-07-INCR` independent experiment (`AUTH-05`); ICR-OD-08 product policy after results; 300-post/nine-class/L1/L2/L3/stale obligations retained. |
@@ -195,7 +195,7 @@ Every encryption-related requirement is classified as one of:
 - `password`/`encrypted` schema fields and encryption-specific identity/cache coupling.
 - Encrypt/decrypt implementation, KDF/nonce/frame format, password rotation, decrypt UI, sessionStorage password, ciphertext cache.
 - Protected-state eligibility branches, encrypted album manifest/cover, encrypted OG placeholder/masking, encrypted-title-in-llms policy, encrypted feed mask.
-- Encryption acceptance gates G-P11-60–65; G-P11-66 is deferred to the legacy migration decision; G-P11-50 becomes removal verification.
+- Encryption acceptance gates G-P11-60–65; G-P11-66 is split: 66a old-frame compatibility/migration is deferred; 66b no-silent-downgrade remains required; G-P11-50 becomes removal verification.
 - OD-04 (encrypted title in llms) and OD-06 (Memos sanitizer) become scope-removed; they are not approved.
 
 ### 4.3 What remains (B)
@@ -258,9 +258,8 @@ This is a candidate, not an approved policy. It is registered as `P2-NEW-OD-01` 
 
 | Applicability | Count | Gates |
 |---|---:|---|
-| REQUIRED_SECURITY | 23 | 01,02,10–20,22,23,25,30–33,51,53,66b |
+| REQUIRED_SECURITY | 24 | 01,02,10–21,22,23,25,30–33,51,53,66b |
 | REQUIRED_ARCH | 7 | 24,40–43,45,52 |
-| OWNER_SCOPE_DEPENDENT | 1 | 21 |
 | DEFERRED | 2 | 44,66a |
 | REMOVAL_VERIFICATION | 1 | 50 |
 | NOT_APPLICABLE_WITH_REASON | 6 | 60,61,62,63,64,65 |
@@ -336,7 +335,7 @@ No record is silently dropped. `CLOSED_TEXT` applies only to E1–E6, which were
 - **DEFERRED**: not part of the minimum PoC.
 - **NOT_APPLICABLE_WITH_REASON**: no new-product surface.
 
-`dependency-model.tsv` separates seven layers: experiment authorization (`AUTH-*`), experiment start conditions (`Q-FIXTURE`, `Q-PKG`), individual gate prerequisites (`Q-SP` only for security assertions), overall PoC acceptance, SPEC freeze, Gate B, and Release. The graph is acyclic (62 edges, 39 nodes). The original 15-gate mapping is preserved; SP-07 is split into `SP-07-BASE` (minimum gate) and `SP-07-INCR` (independent experiment). Total rows: 16.
+`dependency-model.tsv` separates seven layers: experiment authorization (`AUTH-*`), experiment start conditions (`Q-FIXTURE`, `Q-PKG`), individual gate prerequisites (`Q-SP` only for security assertions), overall PoC acceptance, SPEC freeze, Gate B, and Release. The graph is acyclic (84 edges, 48 nodes). The original 15-gate mapping is preserved; SP-07 is split into `SP-07-BASE` (minimum gate) and `SP-07-INCR` (independent experiment). Total rows: 16.
 
 ### 6.2 Minimum sufficient scope
 
@@ -435,7 +434,7 @@ OD-01 must not be read as a ban on independent non-security experiments. ICR-OD-
 | Scope Delta vs Owner IDs | PASS (every row uses the final Owner decision) |
 | No unauthorized OD approval | PASS (no status is APPROVED; all decisions unapproved/deferred/scope-removed) |
 | No false security PASS | PASS (no gate status is PASS; N/A/DEFERRED/NOT_VERIFIED distinct) |
-| Dependency model | PASS (62 edges, 39 nodes, acyclic; Q-SP only security; OD-01 no non-security edge) |
+| Dependency model | PASS (84 edges, 48 nodes, acyclic; Q-SP only security; OD-01 no non-security edge) |
 | Legacy fail-closed fixtures | PASS (15/15 encryption impact rows; 13 legacy gates; G-P11-66a deferred / 66b required) |
 | Incremental/router split | PASS (SP-07-BASE gate / SP-07-INCR experiment; C3 optional; Swup candidate baseline) |
 | Decision dedup | PASS (25 product ODs + 8 derived records; no product OD inflation) |
@@ -444,7 +443,7 @@ OD-01 must not be read as a ban on independent non-security experiments. ICR-OD-
 | Git diff exclusive paths | PASS (only the two exclusive paths) |
 | Remote SHA readback | Performed after push; result reported in delivery |
 
-The validation distinguishes `APPLICABLE_NOT_PASSED`, `OWNER_DECISION_REQUIRED`, `DEFERRED_NOT_PASSED`, `NOT_APPLICABLE_NOT_PASSED`, `REMOVAL_VERIFICATION_REQUIRED`, and `SECURITY_OPEN_NOT_PASSED`. None is a PASS. `validate.py` runs 58 checks; all PASS.
+The validation distinguishes `APPLICABLE_NOT_PASSED`, `OWNER_DECISION_REQUIRED`, `DEFERRED_NOT_PASSED`, `NOT_APPLICABLE_NOT_PASSED`, `REMOVAL_VERIFICATION_REQUIRED`, and `SECURITY_OPEN_NOT_PASSED`. None is a PASS. `validate.py` runs 72 checks; all PASS.
 
 ---
 

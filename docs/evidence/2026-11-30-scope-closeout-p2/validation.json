@@ -3,7 +3,7 @@
   "branch": "research/scope-closeout-p2",
   "base_sha": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
   "canonical_remote": "https://github.com/Skyline-Gazer/Suntory",
-  "generated_at_utc": "2026-11-30T12:54:19Z",
+  "generated_at_utc": "2026-11-30T13:20:37Z",
   "counts": {
     "features": 82,
     "keep": 58,
@@ -22,7 +22,7 @@
     "icr_e1_e2_residuals": 16,
     "native_capabilities": 50,
     "shared_poc_rows": 16,
-    "dependency_edges": 62,
+    "dependency_edges": 84,
     "encryption_impact_rows": 15,
     "removal_features": 8,
     "pre_poc_records": 33,
@@ -68,12 +68,12 @@
     {
       "check": "security_no_pass",
       "result": "PASS",
-      "detail": "{'APPLICABLE_NOT_PASSED': 30, 'OWNER_DECISION_REQUIRED': 1, 'DEFERRED_NOT_PASSED': 2, 'REMOVAL_VERIFICATION_REQUIRED': 1, 'NOT_APPLICABLE_NOT_PASSED': 6}"
+      "detail": "{'APPLICABLE_NOT_PASSED': 31, 'DEFERRED_NOT_PASSED': 2, 'REMOVAL_VERIFICATION_REQUIRED': 1, 'NOT_APPLICABLE_NOT_PASSED': 6}"
     },
     {
       "check": "security_applicability_counts",
       "result": "PASS",
-      "detail": "{'REQUIRED_SECURITY': 23, 'OWNER_SCOPE_DEPENDENT': 1, 'REQUIRED_ARCH': 7, 'DEFERRED': 2, 'REMOVAL_VERIFICATION': 1, 'NOT_APPLICABLE_WITH_REASON': 6}"
+      "detail": "{'REQUIRED_SECURITY': 24, 'REQUIRED_ARCH': 7, 'DEFERRED': 2, 'REMOVAL_VERIFICATION': 1, 'NOT_APPLICABLE_WITH_REASON': 6}"
     },
     {
       "check": "security_legacy_fixtures",
@@ -213,7 +213,7 @@
     {
       "check": "dependency_acyclic",
       "result": "PASS",
-      "detail": "39/39 nodes topologically ordered"
+      "detail": "48/48 nodes topologically ordered"
     },
     {
       "check": "qsp_scope",
@@ -228,12 +228,12 @@
     {
       "check": "dependency_no_incremental_cycle",
       "result": "PASS",
-      "detail": "SP-07-BASE does not depend on ICR-OD-08"
+      "detail": "SP-07-BASE -> SP-07-INCR -> evidence -> ICR-OD-08; no reverse edge"
     },
     {
       "check": "dependency_c3_optional",
       "result": "PASS",
-      "detail": "C3 informs ICR-OD-10 but is not a minimum artifact"
+      "detail": "C3 is output of AUTH-06, not its prerequisite; C3 informs ICR-OD-10"
     },
     {
       "check": "legacy_fixture_all_encryption",
@@ -268,12 +268,82 @@
     {
       "check": "q_pkg_minimum_artifacts",
       "result": "PASS",
-      "detail": "C0/C1/C2 minimum; C3 separate"
+      "detail": "C0/C1 minimum; C2 only SP-08; C3 separate"
     },
     {
       "check": "authorization_auth05",
       "result": "PASS",
       "detail": "SP-07-INCR experiment authorization exists"
+    },
+    {
+      "check": "auth01_independent",
+      "result": "PASS",
+      "detail": "AUTH-01 authorization does not depend on Q-PKG or C2"
+    },
+    {
+      "check": "qsp_independent_of_pkg",
+      "result": "PASS",
+      "detail": "Q-SP offline qualification does not depend on Q-PKG"
+    },
+    {
+      "check": "c2_only_upgrade",
+      "result": "PASS",
+      "detail": "C2 in=['AUTH-04'] out=['SP-08']"
+    },
+    {
+      "check": "security_fixture_prereqs",
+      "result": "PASS",
+      "detail": "SP-10/SP-12 have fixture prerequisites; legacy fixtures feed SP-10"
+    },
+    {
+      "check": "security_assertion_to_gate",
+      "result": "PASS",
+      "detail": "security assertions feed their gate acceptance"
+    },
+    {
+      "check": "evidence_path_ICR-OD-05",
+      "result": "PASS",
+      "detail": "ICR-OD-05-EVIDENCE -> ICR-OD-05 -> SPEC/Gate B"
+    },
+    {
+      "check": "evidence_path_ICR-OD-08",
+      "result": "PASS",
+      "detail": "ICR-OD-08-EVIDENCE -> ICR-OD-08 -> SPEC/Gate B"
+    },
+    {
+      "check": "evidence_path_ICR-OD-10",
+      "result": "PASS",
+      "detail": "ICR-OD-10-EVIDENCE -> ICR-OD-10 -> SPEC/Gate B"
+    },
+    {
+      "check": "decision_evidence_paths",
+      "result": "PASS",
+      "detail": "ICR-OD-05/08/10 record experiment evidence paths"
+    },
+    {
+      "check": "post_release_not_prereq",
+      "result": "PASS",
+      "detail": "G-P11-44 is post-release smoke, not a publish prerequisite"
+    },
+    {
+      "check": "auth05_start",
+      "result": "PASS",
+      "detail": "AUTH-05 authorizes experiment; SP-07-BASE is a start condition"
+    },
+    {
+      "check": "auth06_c3_output",
+      "result": "PASS",
+      "detail": "C3 is not a prerequisite of AUTH-06"
+    },
+    {
+      "check": "g21_basic_fail_closed",
+      "result": "PASS",
+      "detail": "G-P11-21 basic legacy metadata/assets fail-closed is minimum security"
+    },
+    {
+      "check": "report_66_split",
+      "result": "PASS",
+      "detail": "report does not describe the whole G-P11-66 as deferred"
     },
     {
       "check": "icr_e1_e2_residuals",
@@ -336,16 +406,10 @@
     "refs/heads/research/r08": "5456ee8ae6dfafbb5b7d45cb7e89a8fcc933bf10",
     "refs/heads/research/r09": "413d15d3e1d9cf3734490243c91cbf004a693aeb",
     "refs/heads/research/r10": "be145156c07e40218d9aa11d32348bd72b481fee",
-    "refs/heads/research/r11": "abe3409fed3818d6c319800d4028d7c4df2dc20e",
-    "scope_closeout_p2": {
-      "local": "b62eb1f20ec29fcee1330fc3d53dbf5df88efd96",
-      "remote": "b62eb1f20ec29fcee1330fc3d53dbf5df88efd96",
-      "result": "MATCH",
-      "method": "git ls-remote canonical refs/heads/research/scope-closeout-p2"
-    }
+    "refs/heads/research/r11": "abe3409fed3818d6c319800d4028d7c4df2dc20e"
   },
   "report": "docs/analysis/2026-11-30-scope-closeout-p2.md",
-  "report_sha256": "8985cf8a945b9f39f769b71d98fb9ad5f1acf5762711845235ed23b27526a6fb",
+  "report_sha256": "c0a4946920af263cec29dcb57e7365e8fe842ba14be9eadf813051820e8b9c00",
   "sha256sums": {
     "file": "SHA256SUMS",
     "algorithm": "sha256",
@@ -361,6 +425,5 @@
     "SP-07-INCR and C3 are independent experiments, not minimum artifacts; Swup is a candidate baseline only.",
     "ICR-E1/E2 residual issues remain open; no matrix or security-contract consistency is claimed.",
     "Remote branch HEAD readback is reported in the delivery message."
-  ],
-  "evidence_commit": "b62eb1f20ec29fcee1330fc3d53dbf5df88efd96"
+  ]
 }

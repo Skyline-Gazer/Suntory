@@ -99,8 +99,8 @@ def main() -> None:
                         str(dict(gate_status))))
     gate_app = Counter(r["p2_applicability"] for r in gate_rows)
     checks.append(check("security_applicability_counts",
-                        gate_app == Counter({"REQUIRED_SECURITY": 23, "REQUIRED_ARCH": 7,
-                                             "OWNER_SCOPE_DEPENDENT": 1, "DEFERRED": 2,
+                        gate_app == Counter({"REQUIRED_SECURITY": 24, "REQUIRED_ARCH": 7,
+                                             "DEFERRED": 2,
                                              "REMOVAL_VERIFICATION": 1, "NOT_APPLICABLE_WITH_REASON": 6}),
                         str(dict(gate_app))))
     legacy_gates = {"G-P11-20", "G-P11-21", "G-P11-22", "G-P11-23", "G-P11-50",
@@ -258,11 +258,17 @@ def main() -> None:
     checks.append(check("od01_scope", od01_targets <= {"SP-10-SECURITY", "SP-12-SECURITY", "SPEC", "GATE-B"},
                         f"OD-01 targets={sorted(od01_targets)}; no independent non-security experiment"))
     checks.append(check("dependency_no_incremental_cycle",
-                        ("SP-07-INCR", "ICR-OD-08") in edges and ("ICR-OD-08", "SP-07-BASE") not in edges,
-                        "SP-07-BASE does not depend on ICR-OD-08"))
+                        ("SP-07-BASE", "SP-07-INCR") in edges
+                        and ("SP-07-INCR", "ICR-OD-08-EVIDENCE") in edges
+                        and ("ICR-OD-08-EVIDENCE", "ICR-OD-08") in edges
+                        and ("ICR-OD-08", "SP-07-BASE") not in edges,
+                        "SP-07-BASE -> SP-07-INCR -> evidence -> ICR-OD-08; no reverse edge"))
     checks.append(check("dependency_c3_optional",
-                        ("C3", "ICR-OD-10") in edges and ("Q-PKG-C0C1C2", "C3") not in edges,
-                        "C3 informs ICR-OD-10 but is not a minimum artifact"))
+                        ("AUTH-06", "C3") in edges
+                        and ("C3", "ICR-OD-10-EVIDENCE") in edges
+                        and ("ICR-OD-10-EVIDENCE", "ICR-OD-10") in edges
+                        and ("C3", "AUTH-06") not in edges,
+                        "C3 is output of AUTH-06, not its prerequisite; C3 informs ICR-OD-10"))
 
     # 8a. D3 legacy fail-closed fixtures.
     checks.append(check("legacy_fixture_all_encryption",
@@ -294,11 +300,72 @@ def main() -> None:
                         and "not mandatory" in sp_map["SP-09"]["notes"],
                         "C3 optional; Swup candidate baseline"))
     checks.append(check("q_pkg_minimum_artifacts",
-                        "C0/C1/C2" in sp_map["Q-PKG"]["shared_poc_scope"]
+                        "C0/C1" in sp_map["Q-PKG"]["shared_poc_scope"]
+                        and "C2" in sp_map["Q-PKG"]["shared_poc_scope"]
                         and "C3" in sp_map["Q-PKG"]["notes"],
-                        "C0/C1/C2 minimum; C3 separate"))
+                        "C0/C1 minimum; C2 only SP-08; C3 separate"))
     checks.append(check("authorization_auth05", any(r["authorization_id"] == "AUTH-05" for r in auth_rows),
                         "SP-07-INCR experiment authorization exists"))
+
+    # 8b.1 D1 cross-register dependency consistency.
+    auth = {r["authorization_id"]: r for r in auth_rows}
+    checks.append(check("auth01_independent",
+                        auth["AUTH-01"]["authorization_prerequisites"] == "Owner authorization only"
+                        and ("Q-PKG-C1", "AUTH-01") not in edges
+                        and ("C2", "AUTH-01") not in edges,
+                        "AUTH-01 authorization does not depend on Q-PKG or C2"))
+    checks.append(check("qsp_independent_of_pkg",
+                        ("Q-PKG-C1", "Q-SP") not in edges
+                        and "no Q-PKG" in sp_map["Q-SP"]["gate_prerequisite"],
+                        "Q-SP offline qualification does not depend on Q-PKG"))
+    c2_in = {a for a, b in edges if b == "C2"}
+    c2_out = {b for a, b in edges if a == "C2"}
+    checks.append(check("c2_only_upgrade",
+                        c2_in == {"AUTH-04"} and c2_out == {"SP-08"},
+                        f"C2 in={sorted(c2_in)} out={sorted(c2_out)}"))
+    checks.append(check("security_fixture_prereqs",
+                        ("Q-FIXTURE", "SP-10") in edges
+                        and ("Q-FIXTURE", "SP-12") in edges
+                        and ("LEGACY-FIXTURES", "SP-10") in edges,
+                        "SP-10/SP-12 have fixture prerequisites; legacy fixtures feed SP-10"))
+    checks.append(check("security_assertion_to_gate",
+                        ("SP-10-SECURITY", "SP-10") in edges
+                        and ("SP-12-SECURITY", "SP-12") in edges,
+                        "security assertions feed their gate acceptance"))
+    for did, ev in (("ICR-OD-05", "ICR-OD-05-EVIDENCE"),
+                    ("ICR-OD-08", "ICR-OD-08-EVIDENCE"),
+                    ("ICR-OD-10", "ICR-OD-10-EVIDENCE")):
+        checks.append(check(f"evidence_path_{did}",
+                            (ev, did) in edges and (did, "SPEC") in edges and (did, "GATE-B") in edges,
+                            f"{ev} -> {did} -> SPEC/Gate B"))
+    dec_map = {r["decision_id"]: r for r in dec_rows}
+    checks.append(check("decision_evidence_paths",
+                        all(dec_map[d]["evidence_path"] != "-" for d in ("ICR-OD-05", "ICR-OD-08", "ICR-OD-10")),
+                        "ICR-OD-05/08/10 record experiment evidence paths"))
+    checks.append(check("post_release_not_prereq",
+                        ("RELEASE", "G-P11-44-POST-RELEASE") in edges
+                        and ("G-P11-44-POST-RELEASE", "PRE-RELEASE-ACCEPTANCE") not in edges
+                        and ("G-P11-44-POST-RELEASE", "RELEASE") not in edges,
+                        "G-P11-44 is post-release smoke, not a publish prerequisite"))
+    checks.append(check("auth05_start",
+                        "SP-07-BASE" in auth["AUTH-05"]["experiment_start_conditions"]
+                        and ("AUTH-03" in auth["AUTH-05"]["authorization_prerequisites"]),
+                        "AUTH-05 authorizes experiment; SP-07-BASE is a start condition"))
+    checks.append(check("auth06_c3_output",
+                        "C3 is output" in auth["AUTH-06"]["notes"],
+                        "C3 is not a prerequisite of AUTH-06"))
+    g21 = next(r for r in gate_rows if r["gate_id"] == "G-P11-21")
+    checks.append(check("g21_basic_fail_closed",
+                        g21["p2_applicability"] == "REQUIRED_SECURITY"
+                        and "Basic fail-closed" in g21["replacement_assertion_or_reason"]
+                        and g21["legacy_fixture_required"] == "YES",
+                        "G-P11-21 basic legacy metadata/assets fail-closed is minimum security"))
+    report_text = (ROOT / "docs/analysis/2026-11-30-scope-closeout-p2.md").read_text(encoding="utf-8")
+    checks.append(check("report_66_split",
+                        "G-P11-66 is deferred to the legacy migration decision" not in report_text
+                        and "66a" in report_text and "66b" in report_text,
+                        "report does not describe the whole G-P11-66 as deferred"))
+
 
     # 8c. D7 ICR-E1/E2 residual register.
     e12 = read_tsv("icr-e1-e2-residuals.tsv")

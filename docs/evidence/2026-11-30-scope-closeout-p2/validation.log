@@ -5,8 +5,8 @@ PASS: feature_owner_changes — 20 changed vs proposal
 PASS: security_gate_set — 39/39; missing=[] extra=[]
 PASS: security_gate_disposition_count — 40 rows
 PASS: security_gate_66_split — G-P11-66a old-frame compatibility / G-P11-66b no silent downgrade
-PASS: security_no_pass — {'APPLICABLE_NOT_PASSED': 30, 'OWNER_DECISION_REQUIRED': 1, 'DEFERRED_NOT_PASSED': 2, 'REMOVAL_VERIFICATION_REQUIRED': 1, 'NOT_APPLICABLE_NOT_PASSED': 6}
-PASS: security_applicability_counts — {'REQUIRED_SECURITY': 23, 'OWNER_SCOPE_DEPENDENT': 1, 'REQUIRED_ARCH': 7, 'DEFERRED': 2, 'REMOVAL_VERIFICATION': 1, 'NOT_APPLICABLE_WITH_REASON': 6}
+PASS: security_no_pass — {'APPLICABLE_NOT_PASSED': 31, 'DEFERRED_NOT_PASSED': 2, 'REMOVAL_VERIFICATION_REQUIRED': 1, 'NOT_APPLICABLE_NOT_PASSED': 6}
+PASS: security_applicability_counts — {'REQUIRED_SECURITY': 24, 'REQUIRED_ARCH': 7, 'DEFERRED': 2, 'REMOVAL_VERIFICATION': 1, 'NOT_APPLICABLE_WITH_REASON': 6}
 PASS: security_legacy_fixtures — 13 legacy gates require synthetic fixtures
 PASS: icr_decision_set — 25/25; missing=[] extra=[]
 PASS: icr_decision_count — 25 rows
@@ -34,19 +34,33 @@ PASS: removal_feature_rows — 8 rows
 PASS: pre_poc_register — {'ICR_25': 25, 'P2_DERIVED': 8}
 PASS: pre_poc_no_poc_execution_block — no product/derived record blocks PoC execution
 PASS: pre_poc_product_boundaries — 22 product decisions block individual acceptance/SPEC/Gate B
-PASS: dependency_acyclic — 39/39 nodes topologically ordered
+PASS: dependency_acyclic — 48/48 nodes topologically ordered
 PASS: qsp_scope — Q-SP targets=['SP-10-SECURITY', 'SP-12-SECURITY']; no non-security gate
 PASS: od01_scope — OD-01 targets=['SP-10-SECURITY', 'SP-12-SECURITY']; no independent non-security experiment
-PASS: dependency_no_incremental_cycle — SP-07-BASE does not depend on ICR-OD-08
-PASS: dependency_c3_optional — C3 informs ICR-OD-10 but is not a minimum artifact
+PASS: dependency_no_incremental_cycle — SP-07-BASE -> SP-07-INCR -> evidence -> ICR-OD-08; no reverse edge
+PASS: dependency_c3_optional — C3 is output of AUTH-06, not its prerequisite; C3 informs ICR-OD-10
 PASS: legacy_fixture_all_encryption — 15 encryption impact rows
 PASS: legacy_fixture_minimum_poc — P2-NEW-OD-01 includes synthetic legacy fixtures; no exclusion
 PASS: gate_66_split_semantics — 66a deferred old-frame compatibility; 66b required no-silent-downgrade
 PASS: legacy_no_decrypt_approval — 66a explicitly does not approve legacy decrypt
 PASS: incremental_experiment_split — SP-07-BASE gate / SP-07-INCR independent experiment
 PASS: router_c3_optional — C3 optional; Swup candidate baseline
-PASS: q_pkg_minimum_artifacts — C0/C1/C2 minimum; C3 separate
+PASS: q_pkg_minimum_artifacts — C0/C1 minimum; C2 only SP-08; C3 separate
 PASS: authorization_auth05 — SP-07-INCR experiment authorization exists
+PASS: auth01_independent — AUTH-01 authorization does not depend on Q-PKG or C2
+PASS: qsp_independent_of_pkg — Q-SP offline qualification does not depend on Q-PKG
+PASS: c2_only_upgrade — C2 in=['AUTH-04'] out=['SP-08']
+PASS: security_fixture_prereqs — SP-10/SP-12 have fixture prerequisites; legacy fixtures feed SP-10
+PASS: security_assertion_to_gate — security assertions feed their gate acceptance
+PASS: evidence_path_ICR-OD-05 — ICR-OD-05-EVIDENCE -> ICR-OD-05 -> SPEC/Gate B
+PASS: evidence_path_ICR-OD-08 — ICR-OD-08-EVIDENCE -> ICR-OD-08 -> SPEC/Gate B
+PASS: evidence_path_ICR-OD-10 — ICR-OD-10-EVIDENCE -> ICR-OD-10 -> SPEC/Gate B
+PASS: decision_evidence_paths — ICR-OD-05/08/10 record experiment evidence paths
+PASS: post_release_not_prereq — G-P11-44 is post-release smoke, not a publish prerequisite
+PASS: auth05_start — AUTH-05 authorizes experiment; SP-07-BASE is a start condition
+PASS: auth06_c3_output — C3 is not a prerequisite of AUTH-06
+PASS: g21_basic_fail_closed — G-P11-21 basic legacy metadata/assets fail-closed is minimum security
+PASS: report_66_split — report does not describe the whole G-P11-66 as deferred
 PASS: icr_e1_e2_residuals — E1=8 E2=8
 PASS: icr_e1_e2_closure_fields — every residual has closure condition and blocking stage
 PASS: icr_e1_e2_no_consistency_claim — no unverified matrix/security consistency claim
@@ -57,4 +71,4 @@ PASS: remote_frozen_refs — 15/15 refs read
 PASS: exclusive_worktree_paths — unexpected=[]
 PASS: no_false_pass_or_approval — offenders=[]
 SHA256SUMS: PASS (20 files)
-validation.json written; checks=58; features=82; gates=40; decisions=25; residuals=112
+validation.json written; checks=72; features=82; gates=40; decisions=25; residuals=112
