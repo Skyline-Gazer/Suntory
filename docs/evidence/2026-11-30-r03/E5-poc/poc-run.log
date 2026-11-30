@@ -7,17 +7,20 @@
 [gen] overlay: {"rootProps":["site","profile","nav","features"],"descriptionDerived":true,"enumDerived":true,"deprecatedDerived":true,"defaultDerived":false}
 [gen] effective required kept: ["title","lang","timeZone"]
 suntory-mini-0.0.1.tgz
-PASS  S01 guard refuses relative OUTPUT_DIR (exit 64)
-PASS  S02 guard refuses root / (exit 64)
-PASS  S03 guard refuses home directory ~ expansion (exit 64)
-PASS  S04 guard refuses the evidence tree itself (exit 64)
-PASS  S05 guard refuses path-traversal escape …/../../ (exit 64)
-PASS  S06 guard refuses symlink escape: link inside root → outside target
-PASS  S07 guard accepts nested dir inside allowed root
-PASS  S08 default mode: no OUTPUT_DIR arg → inside mktemp root (integration)
+PASS  S01 guard refuses a relative staging root (exit 64)
+PASS  S02 guard refuses staging root / (exit 64)
+PASS  S03 guard refuses $HOME as staging root (exit 64)
+PASS  S04 guard refuses a staging root inside $HOME (exit 64)
+PASS  S05 guard refuses the evidence tree and anything inside it (exit 64)
+PASS  S06 guard refuses a staging root that is a regular file (exit 64)
+PASS  S07 guard refuses an unwritable staging root (exit 64)
+PASS  S08 guard creates a fresh child inside a safe root, never the root itself, and deletes nothing
+PASS  S09 guard refuses a symlinked root that canonicalizes to $HOME
+PASS  S10 integration: real repro.sh creates its own workdir and never touches the staging root
+PASS  S11 integration: real repro.sh refuses an unsafe staging root without writing
 
-8 passed, 0 failed
-(node:2787506) Warning: mkdtemp() templates ending with X are not portable. For details see: https://nodejs.org/api/fs.html
+11 passed, 0 failed
+(node:2799708) Warning: mkdtemp() templates ending with X are not portable. For details see: https://nodejs.org/api/fs.html
 (Use `node --trace-warnings ...` to show where the warning was created)
 PASS  T01 absent suntory.yaml → defaults, source=null
 PASS  T02 empty file → defaults, no crash
@@ -67,15 +70,30 @@ R3-D7 comparison (same model, measured this run):
 Finding: route B collapses the chain to ONE validation library (no separate generator, no AJV) while still emitting the IDE JSON Schema artifact via z.toJSONSchema; route C is redundant unless AJV-specific features (custom formats, keyword plugins, $data) are later required. Route A keeps TS as authoring source at the cost of a generator dependency and the required-stripping post-process. No global verdict — candidate tradeoff for R4 SPEC owner.
 
 9 passed, 0 failed
+PASS  negative self-check: scanner reports a planted secret (rc=1)
+PASS  negative self-check: scanner reports clean file as clean (rc=0)
+scan: missing ./neg-scan-cnTFcY/does-not-exist
+PASS  negative self-check: missing target is an error, not a pass (rc=2)
+scan: unreadable ./neg-scan-cnTFcY/unreadable.txt
+PASS  negative self-check: unreadable target is an error, not a pass (rc=2)
 PASS  packed consumer build (astro 7.4.13, tarball)
+PASS  user file hash unchanged after packed build
+PASS  build output directory exists and is readable
 PASS  no synthetic secret in dist HTML/JS
 PASS  no synthetic secret in build log
 PASS  features.demoPage:false suppresses injected demo route
 PASS  theme-exported content schema used
 PASS  invalid config fails build (exit 1)
+PASS  user file hash unchanged after failed build
 PASS  diagnostic names unknown key
-PASS  no secret in failure diagnostics
-PASS  user file hash unchanged after builds
-PASS  addWatchFile → observed dev restart (VERIFIED_RUNTIME)
-build-verify: 0 failures
-REPRO_OK /tmp/r03-verify-root/run
+PASS  no synthetic secret in failure diagnostics
+PASS  dev server serves the configured value before change (我的博客)
+PASS  user file hash unchanged after dev server start
+PASS  dev restart applies a changed config value (重启后标题 served)
+PASS  stale value no longer served after restart
+PASS  dev-time config edit preserved on disk (harness did not rewrite it)
+PASS  dev log reports a restart (advisory corroboration)
+LIMITATION  client page import of virtual:suntory-config/server is NOT blocked: synthetic credential rendered into dist-probe/server-probe/index.html. Vite resolves the id for ANY importer, so CLIENT_WHITELIST is default-deny for theme-owned modules only, not an isolation boundary. R11 must own the importer-side guard; full isolation is NOT claimed.
+PASS  no legit consumer source imports the server virtual module
+build-verify: 0 failures, 1 limitations
+REPRO_OK /tmp/r03-p3-root/r03-repro-83lirL
