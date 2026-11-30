@@ -1,0 +1,83 @@
+feature_id	feature	matrix_status	contract_class	contract_section	primary_dims	residual_refs	integration_verdict	notes
+F-01	Site metadata (title/subtitle/site_url/description/keywords/lang)	MATCH	FOUNDATION	suntory.yaml site{}, astro site/base	R3,R8	RH-23	site metadata stays; lang moves to locale registry	lang now means default locale
+F-02	Theme color and dark mode	MATCH	DEFERRED-R3	config display + tokens	R3,R10	-	retain as theme config	no content-contract impact
+F-03	Page width and card border	MISMATCH	DEFERRED-R3	config layout	R3	-	retain; docs drift B2	-
+F-04	Site start date and timezone	MATCH	FOUNDATION	CC-4 date semantics	R1,R6,R8	ICR-OD-03	retain; timezone feeds scheduled/expired	-
+F-05	Display settings panel	MISMATCH	DEFERRED-R3	config display + localStorage	R3,R10	-	retain as optional UI	-
+F-06	Runtime settings persistence	MISSING_FROM_DOCS	DEFERRED-R10	runtime state replay	R10	RH-01	retain; add replay rule	doc gap B1
+F-07	UI multilingual dictionary	MATCH	FOUNDATION	locale registry + dictionaries	R2	RH-03	retain; fix zh_CN fallback	scope expansion approved by R2 research
+F-08	Font configuration	MATCH	CONDITIONAL-R1	asset domain + config	R1,R3,R6	RH-21	retain; font cache in R6 matrix	-
+F-09	Favicon and navbar logo	MATCH	DEFERRED-R3	config	R3	-	retain	-
+F-10	Collections and frontmatter schema	MATCH	FOUNDATION	CC-2	R1,R4	RH-22	contract core; strictObject	-
+F-11	Navbar mode and appearance	MISMATCH	DEFERRED-R3	config navbar	R3,R10	-	retain; docs drift	-
+F-12	Nav links and page presets	MATCH	FOUNDATION	config nav items	R3	-	single nav schema	$t: i18n key precedent
+F-13	Site search (Pagefind)	MATCH	CONDITIONAL-R2	CC-4 search column	R2,R6	RH-02	retain; per-locale isolation	-
+F-14	Sidebar layout and visibility	MATCH	DEFERRED-R3	config layout.sidebar	R3	-	retain	-
+F-15	Sidebar component orchestration	MATCH	DEFERRED-R3	config widgets	R3	-	retain; one componentMap	-
+F-16	Profile widget	MATCH	DEFERRED-R3	config profile	R3	-	retain	-
+F-17	Announcement widget	MISMATCH	DEFERRED-R3	config	R3	-	retain; docs drift	-
+F-18	Category/tag widget	MATCH	CONDITIONAL-R5	term routes + config	R5,R3	RH-14	retain; consumes term identity	-
+F-19	Site info and stats widget	MATCH	DEFERRED-R3/R6	config + stats source	R3,R6	RH-12	retain; stats must leave article HTML if incremental	-
+F-20	Calendar heatmap	MATCH	DEFERRED-R3	config	R3	-	retain	-
+F-21	TOC widget	MATCH	DEFERRED-R10	rendering	R10	SEC-R11-05c	retain; escape fix	-
+F-22	Ads component	MISMATCH	TRIM-DEPENDENT	asset references	R3,R11	-	AWAITS #3	retain if in scope
+F-23	Wallpaper modes and sources	MISMATCH	TRIM-DEPENDENT	config wallpaper	R3	-	AWAITS #3	-
+F-24	Wallpaper carousel/transition	MISMATCH	TRIM-DEPENDENT	config	R3,R10	-	AWAITS #3	-
+F-25	Waves/gradient/banner	MISMATCH	TRIM-DEPENDENT	config	R3	-	AWAITS #3	-
+F-26	Fullscreen/layout switch	MATCH	DEFERRED-R3	config	R3,R10	-	retain	-
+F-27	Footer	MATCH	DEFERRED-R3	config	R3	-	retain	-
+F-28	404 page	MISSING_FROM_DOCS	FOUNDATION	R1 pages + R5 routes	R1,R5	-	retain; doc gap B1	-
+F-29	Swup page transition and container	MISSING_FROM_DOCS	CONDITIONAL-R10	lifecycle adapter	R10	RH-27	replace conditional on ICR-OD-10	doc gap B1
+F-30	Post list layout and meta	MISMATCH	TRIM-DEPENDENT	CC-2/R3	R1,R3,R5	SEC-R11-01	retain with protected renderer	-
+F-31	Pagination	MATCH	FOUNDATION	R5 pagination	R5	RH-08	retain; self-canonical	-
+F-32	Post meta/related/prev-next/update notice	MATCH	CONDITIONAL-R1	CC-2	R1,R6	RH-12	retain; related set in cacheKey	-
+F-33	Cover image and random cover	MISMATCH	CONDITIONAL-R1	CC-3 image()	R1,R8	OD-02	retain; image() validation	protected cover policy OD-02
+F-34	Post encryption	MATCH	FOUNDATION	CC-5 + R11 crypto	R1,R11	SEC-R11-03,OD-05	retain mechanism; replace derivation	-
+F-35	Share and poster	MATCH	TRIM-DEPENDENT	CC-5 masking	R11	SEC-R11-14b	conditional on #3	protected page masking required if kept
+F-36	OG image generation and masking	MISMATCH	CONDITIONAL-R8	CC-5/R8 OG	R8,R11	SEC-R11-01	retain; placeholder policy	-
+F-37	Immersive reading	MATCH	TRIM-DEPENDENT	config	R10	-	AWAITS #3	-
+F-38	Expressive Code	MISMATCH	CONDITIONAL-R1	R1 portability	R1,R7	-	retain; llms degradation	-
+F-39	Mermaid	MISMATCH	CONDITIONAL-R1	R1 portability	R1,R7,R11	-	retain; self-contained check	-
+F-40	PlantUML	MATCH	CONDITIONAL-R1	R1 portability	R1	-	retain; external image	-
+F-41	KaTeX	MATCH	CONDITIONAL-R1	R1 portability	R1,R7	-	retain; math in mirror	-
+F-42	Markdown extensions	MATCH	CONDITIONAL-R1	R1 mapping table	R1,R7	-	retain; per-surface degradation	-
+F-43	License block	MATCH	FOUNDATION	CC-2	R1	-	retain	-
+F-44	Comments (5 providers)	MATCH	TRIM-DEPENDENT	config + R11	R11,R7	SEC-R11-11b	AWAITS #3	default off; pageKey validation
+F-45	Post route and slug rules	MATCH	FOUNDATION	CC-3	R1,R5	RH-08	contract core	-
+F-46	Archive page	MISSING_FROM_DOCS	CONDITIONAL-R5	taxonomy/archive routes	R5	RH-06	retain as query+static; doc gap	year/month optional
+F-47	Category/tag/series aggregation	MISSING_FROM_DOCS	CONDITIONAL-R5	static term routes	R5,R8	RH-14	retain; static routes replace query destination	doc gap B1
+F-48	Dynamic page and Memos	MATCH	TRIM-DEPENDENT	CC-2 + R11	R1,R11	SEC-R11-06	AWAITS #3	needs sanitize if kept
+F-49	Friends page	MATCH	TRIM-DEPENDENT	data collection	R1	-	AWAITS #3	-
+F-50	Albums and encrypted album	MATCH	TRIM-DEPENDENT	CC-2 + R11	R1,R11	SEC-R11-13,15	AWAITS #3	if kept, seal manifest/cover
+F-51	Projects page	MATCH	CONDITIONAL-R1	isomorphic collection	R1	-	retain as collection	-
+F-52	Book navigation	MATCH	TRIM-DEPENDENT	data collection	R1	-	AWAITS #3	-
+F-53	Bilibili favorites	MATCH	TRIM-DEPENDENT	external data	R1,R11	SEC-R11-08	AWAITS #3	-
+F-54	Bangumi	MISMATCH	TRIM-DEPENDENT	external data	R1,R11	SEC-R11-08	AWAITS #3	-
+F-55	VNDB	MISMATCH	TRIM-DEPENDENT	external data	R1,R11	SEC-R11-02	AWAITS #3	containment required if kept
+F-56	MyAnimeList	MISMATCH	TRIM-DEPENDENT	external data	R1,R11	SEC-R11-08	AWAITS #3	-
+F-57	Guestbook	MISSING_FROM_DOCS	TRIM-DEPENDENT	R1 pages	R1,R11	-	AWAITS #3	-
+F-58	About page	MISSING_FROM_DOCS	CONDITIONAL-R1	content/pages	R1,R7	-	retain; mirror eligible	-
+F-59	Sponsor page	MISMATCH	TRIM-DEPENDENT	R1 pages	R1	-	AWAITS #3	-
+F-60	Sakura effect	MATCH	TRIM-DEPENDENT	config	R3,R10	-	AWAITS #3	reduced-motion guard required
+F-61	Live2D widget	MISMATCH	TRIM-DEPENDENT	config	R3,R10	RH-01	AWAITS #3	-
+F-62	Spine widget	MISMATCH	TRIM-DEPENDENT	config	R3,R10	RH-01	AWAITS #3	-
+F-63	Music player	MISMATCH	TRIM-DEPENDENT	config + determinism	R3,R6,R10	RH-12	AWAITS #3	random id causes L2 drift
+F-64	Image optimization and hotlink	MISMATCH	FOUNDATION	CC-3	R1	-	retain astro:assets	-
+F-65	Fancybox lightbox	MISSING_FROM_DOCS	TRIM-DEPENDENT	runtime	R10	-	AWAITS #3	doc gap B1
+F-66	Entrance/interaction animation	MISSING_FROM_DOCS	CONDITIONAL-R10	motion + reduced-motion	R10	RH-28	retain; guard	doc gap B1
+F-67	RSS/Atom with encrypted policy	MATCH	FOUNDATION	R8 feed contract	R8,R11	RH-08,ICR-OD-09	retain; add language/xml:lang/lastmod/empty determinism	-
+F-68	Sitemap and robots	MATCH	FOUNDATION	R8 sitemap/robots	R8,R5	RH-15,OD-08	retain; replace post-build regex with predicate	-
+F-69	llms.txt	MATCH	FOUNDATION (Owner-mandated)	R7 contract	R7,R8,R11	RH-19,OD-04	expand to llms.txt + llms-full + mirrors per locale	must not shrink to recent N
+F-70	Dynamic JSON API	MATCH	CONDITIONAL-R4	index consolidation	R4,R11	ICR-OD-07	retain only if index consolidation keeps it	public-only by design
+F-71	Analytics (4 providers)	MISMATCH	TRIM-DEPENDENT	config + privacy	R3,R11	SEC-R11-11	AWAITS #3	default off zero-burden
+F-72	Deployment and platform adaptation	MATCH	FOUNDATION	CC-9/R9 deploy	R9,R8	RH-23	retain; base must be configurable	-
+F-73	Upgrade and migration guide	DOC_ONLY	FOUNDATION	CC-8/R9 migration	R9	RH-25	retain as docs deliverable	not counted in 81
+F-74	Build toolchain and scripts	MATCH	FOUNDATION	CC-8	R6,R9	RH-12	retain; remove --force default candidate	-
+F-75	CI workflows	MISSING_FROM_DOCS	CONDITIONAL-R9	CI + cache contract	R6,R9	RH-11	retain; add cache + gates	doc gap B1
+F-76	Component tests (Playwright 2)	MISSING_FROM_DOCS	CONDITIONAL-#7	acceptance	#7	RH-28	expand per #7	doc gap B1
+F-77	Config types and barrel exports	MATCH	FOUNDATION	R3 schema source	R3	RH-18	retain internally; user surface becomes YAML	-
+F-78	Icon system	MISMATCH	CONDITIONAL-R1	asset domain	R1,R10	-	retain; build-time tree shaking	-
+F-79	First-paint flash control	MATCH	CONDITIONAL-R10	pre-paint script + replay	R10	RH-27	retain; same constants as adapter	-
+F-80	License and upstream attribution	MISSING_FROM_DOCS	FOUNDATION	packaging	#8	-	retain; tarball LICENSE	doc gap B1
+F-81	Docs/product dual-repo sync	MISSING_FROM_DOCS	CONDITIONAL-#9	docs	#9	E8	EVIDENCE_DEFERRED	E8 blocks status; do not absorb
+F-82	All-post metadata JSON API	MISSING_FROM_DOCS	CONDITIONAL-R4	index consolidation	R4,R7	ICR-OD-07	retain only if consolidated	doc gap B1

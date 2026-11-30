@@ -1,0 +1,26 @@
+id	mechanism	proposed_by	necessity	simplest_sufficient	maintenance_cost	risk	disposition	reason	evidence
+CR-01	Overlay engine / virtual filesystem	rejected in brief (not proposed by research)	none	buy none	high	if built	REJECT	No requirement; Astro integration + exports suffice; explicitly forbidden baseline path	Brief §R1; R1 CC-10
+CR-02	Hugo compatibility layer	rejected	none	path-move migration guide	high	if built	REJECT	One-time migration, not a runtime contract	R1 §6; R9 §8
+CR-03	Custom content engine / routing engine	rejected	none	Content Layer + getStaticPaths	high	if built	REJECT	Native capabilities cover all verified needs	R1 CC-10; R5 N-1/N-2
+CR-04	Parallel publishing framework (feeds/sitemap/llms)	rejected	none	@astrojs/sitemap + @astrojs/rss + 2 endpoints	high	if built	REJECT	Official integrations + thin serialize	R8 §5.1; R7 §5
+CR-05	Mandatory custom CLI / CMS / online editor	rejected	none	thin starter + npm scripts; optional init	medium if built	lock-in and maintenance	REJECT as mandatory	R9 proves native create astro + package path	R9 §3; Brief non-goals
+CR-06	Second handwritten schema (`_frontmatter.json`)	baseline drift; retired by R4	schema required	zod strictObject -> derived JSON Schema	low	drift	DELETE	Single authority; derive the rest	R4 C1/B3
+CR-07	Duplicate metadata index (3 competing: allPostMeta, dynamic.json, content-index)	R4/R7/F-82	index required	one index + one llms artifact set	medium	confusion/staleness	CONSOLIDATE (owner scope)	One record, many projections; retire duplicates	R1 CC-6; R4 C9; R7 §4.1; ICR-OD-07
+CR-08	Per-category config `_merge` knobs	R3 rejected	none	object deep merge, arrays replace	low	complexity	REJECT	No demand; semantics testable without knobs	R3 §4.2
+CR-09	Split config directory (`config/`)	R3 rejected as default	optional demand only	single suntory.yaml	low	splits defaults	DEFER	Add only on measured demand	R3 §2
+CR-10	Server virtual module holding effective config	R3 implemented, R11 disproved isolation	not required	integration reads config in Node; client projection default-deny	medium	secret leak	DELETE unnecessary module (OD-01 A)	Whitelist is projection, not boundary	R3 §5.4; R11 SURF-070/RH-33.5
+CR-11	Per-locale sitemap topology (variant D)	R8 opt-in	not default	native single index + chunks	medium	duplicate config	DEFER	Only on measured isolation/audit benefit	R8 §6.2/§6.1
+CR-12	Hand-written Atom serializer	baseline; R8 keeps	required (Atom retained)	fix 3 defects on existing builder	low	drift with RSS	REUSE + FIX	Already compliant; replace would add risk	R8 §6.3
+CR-13	Swup + 4 plugins	baseline; R10 replaces	not required	if ClientRouter parity holds	high (event bridges)	lifecycle bugs	REPLACE (conditional on RH-27)	Native router; remove 5 unguarded rerun scripts	R10 §3.9/§7
+CR-14	scroll-plugin	baseline; measured failing	not required	history.state restore after swap	low	loss of long-list restore	DELETE after router migration	Measured 0px restore	R10 canonical
+CR-15	Third-party llms frameworks	R7 rejected	none	2 endpoints + shared module	low	lock-in	REJECT	Zero new dependencies	R7 §5
+CR-16	Custom incremental build engine	R6 rejected	none	Astro incremental, opt-in	high	correctness	REJECT	Native only after determinism fix	R6 §7
+CR-17	Custom sitemap generator	R8 rejected	none	@astrojs/sitemap + serialize	medium	SEO bugs	REJECT	644/644 PoC	R8 §5.1
+CR-18	Automatic transliteration / translated slugs	R5 rejected	none	explicit registry/aliases	low	URL churn	REJECT	Nondeterministic; CJK slugs valid percent-encoded	R5 §7.1/§8.6
+CR-19	Client-side query filtering as canonical archive	baseline	keep as enhancement only	ArchivePanel enhancement + static term routes	low	duplicate canonical	DEMOTE	Term pages canonical; query canonical->/archive/	R5 §7.3
+CR-20	Content fallback rewrite / redirect-stub farms	Astro native; R2 rejects	not required	404 or opt-in explicit redirect	low	language mixing	REJECT default	Silent mixing; nested path defect	R2 §2.3
+CR-21	Default-locale prefixed export root duplication	R7 D6	not required	root discovery-only in prefixed mode	low	locale mixing	ADOPT single rule	No implicit mixing	R7 §4.1
+CR-22	Build-time HMAC content-bound IV / deterministic encryption	R11 D1 withdrew	not required	standard AEAD + random salt/nonce	medium	keystream reuse	REJECT as normative	Security over byte determinism	R11 OD-05/C-01
+CR-23	Custom scanner v3	R11 needed	for acceptance only until qualified	qualify existing v3	medium	false PASS	QUALIFY (gate)	SEC-R11-16 OPEN; not yet release gate	R11 §2; G-P11-10..19
+CR-24	`--force` on every production build	baseline; R6 rejects	not required	plain build; force only as fallback	low	hides incremental	REMOVE default (candidate)	Mutually exclusive with incremental; discards manifest	R6 §5.1/§5.8
+CR-25	Global stats inside every article HTML	baseline; R6 prerequisite	not required	shared data surface for non-core stats	medium	stale/incorrect totals	if incremental adopted	Move out; L1 failure otherwise	R6 §5.3/L1 16754 vs 16806
