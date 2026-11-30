@@ -1,607 +1,3866 @@
 [
  {
-  "check": "A_native_i18n: all XML well-formed",
+  "check": "A_native_i18n: all 11 XML artifacts well-formed",
   "ok": true,
-  "detail": "10 files parsed"
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: encrypted plaintext body absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: encrypted description absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: draft body absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: no draft page built",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: no duplicate URLs across sitemap files",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: draft+noindex+encrypted excluded from sitemap",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: no endpoints in sitemap",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: sitemap URLs absolute and base-aware",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
  },
  {
   "check": "A_native_i18n: every sitemap URL exists as built HTML",
   "ok": true,
-  "detail": "11 URLs verified"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "A_native_i18n: sitemap contains no endpoints (rss/atom/robots/sitemap)",
+  "check": "A_native_i18n: hreflang values legal",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "A_native_i18n: draft + noindex excluded from sitemap",
+  "check": "A_native_i18n: lastmod W3C datetime format",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "A_native_i18n: hreflang values legal (ISO 639-1 [+15924/3166] or x-default)",
+  "check": "A_native_i18n: no priority/changefreq",
   "ok": true,
-  "detail": "[]"
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A_native_i18n: no dangling alternate hrefs (closure over sitemap URL set)",
+  "check": "A_native_i18n: alternate closure (targets in sitemap)",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "A_native_i18n: reciprocal hreflang (each alternate links back)",
+  "check": "A_native_i18n: sitemap hreflang reciprocity",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "A_native_i18n: lastmod is valid W3C datetime",
+  "check": "A_native_i18n: self-reference in every alternates cluster",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "A_native_i18n: no priority/changefreq emitted",
+  "check": "A_native_i18n/rss[en]: <language>=en",
   "ok": true,
-  "detail": ""
+  "detail": "en",
+  "class": "measured"
  },
  {
-  "check": "B_serialize_links: all XML well-formed",
+  "check": "A_native_i18n/rss[en]: item count=5",
   "ok": true,
-  "detail": "10 files parsed"
+  "detail": "5",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>English body with a <a href=\"https://poc.example.com/hello-world/\">relative s",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 01 Apr 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>EN half of a cross-slug translation pair.</p>Different slug per locale, one k",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Sun, 01 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>English page at /clash/.</p>Same slug, different key.",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 20 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>Ampersand & CDATA end ]]> plus </p>5 < 6 & 7 > 5 — 中文 & emoji 🎉 — ]]> and </s",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Mon, 05 Jan 2026 08:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p><em>🔒 This article is password-protected.</em></p>",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "1",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: encrypted description emptied",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[en]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: xml:lang=en",
+  "ok": true,
+  "detail": "en",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: feed id=self=https://poc.example.com/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/legacy-en-slug/",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-04-01T00:00:00.000Z 2026-04-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/clash/",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-01T00:00:00.000Z 2026-03-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/escaping-test/",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-20T00:00:00.000Z 2026-03-20T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/encrypted-demo/",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-01-05T08:00:00.000Z 2026-01-05T08:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: <language>=ja",
+  "ok": true,
+  "detail": "ja",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: item count=4",
+  "ok": true,
+  "detail": "4",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>日本語の本文。</p>日本語版です。",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 01 Apr 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>ja half of cross-slug pair.</p>別スラッグ同キー。",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Mon, 02 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>Japanese page at /ja/clash/ — not a translation.</p>同一スラッグ別キー。",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 11 Feb 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>日本語のみ。</p>ja-only.",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[ja]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: xml:lang=ja",
+  "ok": true,
+  "detail": "ja",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: feed id=self=https://poc.example.com/ja/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/ja/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/renamed-ja-slug/",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-04-01T00:00:00.000Z 2026-04-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/clash/",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-02T00:00:00.000Z 2026-03-02T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/ja-solo-post/",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-02-11T00:00:00.000Z 2026-02-11T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[zh-cn]: <language>=zh-Hans",
+  "ok": true,
+  "detail": "zh-Hans",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[zh-cn]: item count=1",
+  "ok": true,
+  "detail": "1",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[zh-cn]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[zh-cn]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[zh-cn]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[zh-cn]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[zh-cn]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[zh-cn]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>简体中文正文。</p>简体中文版。",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[zh-cn]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[zh-cn]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[zh-cn]: xml:lang=zh-Hans",
+  "ok": true,
+  "detail": "zh-Hans",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[zh-cn]: feed id=self=https://poc.example.com/zh-cn/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/zh-cn/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[zh-cn]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[zh-cn]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[zh-cn]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/zh-cn/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[zh-cn]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[fr]: <language>=fr",
+  "ok": true,
+  "detail": "fr",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[fr]: item count=0",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[fr]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[fr]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[fr]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[fr]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/rss[fr]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[fr]: xml:lang=fr",
+  "ok": true,
+  "detail": "fr",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[fr]: feed id=self=https://poc.example.com/fr/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/fr/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[fr]: updated RFC3339",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/atom[fr]: empty feed deterministic epoch updated",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n/probe: native @astrojs/rss relative-link form",
+  "ok": true,
+  "detail": "ABSOLUTE:https://poc.example.com/hello-world/",
+  "class": "measured_native_behavior"
+ },
+ {
+  "check": "A_native_i18n: canonical absolute self on every page",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: HTML hreflang reciprocity complete",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: og:locale underscore-territory form",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: protected pages built with robots meta",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: JSON-LD single parseable block (no early </script> break)",
+  "ok": true,
+  "detail": "blocks=1",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: JSON-LD headline round-trips injected </script> title",
+  "ok": true,
+  "detail": "</script><script>alert(1)</script> & B <Tags> \"Q\"",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: JSON-LD serialization has no raw < or &",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: encrypted-demo page emits NO JSON-LD",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: noindex-demo page emits NO JSON-LD",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A_native_i18n: encrypted page body masked",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: all 11 XML artifacts well-formed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: encrypted plaintext body absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: encrypted description absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: draft body absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: no draft page built",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: no duplicate URLs across sitemap files",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: draft+noindex+encrypted excluded from sitemap",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: no endpoints in sitemap",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: sitemap URLs absolute and base-aware",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
  },
  {
   "check": "B_serialize_links: every sitemap URL exists as built HTML",
   "ok": true,
-  "detail": "11 URLs verified"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "B_serialize_links: sitemap contains no endpoints (rss/atom/robots/sitemap)",
+  "check": "B_serialize_links: hreflang values legal",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "B_serialize_links: draft + noindex excluded from sitemap",
+  "check": "B_serialize_links: lastmod W3C datetime format",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "B_serialize_links: hreflang values legal (ISO 639-1 [+15924/3166] or x-default)",
+  "check": "B_serialize_links: no priority/changefreq",
   "ok": true,
-  "detail": "[]"
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "B_serialize_links: no dangling alternate hrefs (closure over sitemap URL set)",
+  "check": "B_serialize_links: alternate closure (targets in sitemap)",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "B_serialize_links: reciprocal hreflang (each alternate links back)",
+  "check": "B_serialize_links: sitemap hreflang reciprocity",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "B_serialize_links: lastmod is valid W3C datetime",
+  "check": "B_serialize_links: self-reference in every alternates cluster",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "B_serialize_links: no priority/changefreq emitted",
+  "check": "B_serialize_links/rss[en]: <language>=en",
   "ok": true,
-  "detail": ""
+  "detail": "en",
+  "class": "measured"
  },
  {
-  "check": "C_base_blog: all XML well-formed",
+  "check": "B_serialize_links/rss[en]: item count=5",
   "ok": true,
-  "detail": "10 files parsed"
+  "detail": "5",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>English body with a <a href=\"https://poc.example.com/hello-world/\">relative s",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 01 Apr 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>EN half of a cross-slug translation pair.</p>Different slug per locale, one k",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Sun, 01 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>English page at /clash/.</p>Same slug, different key.",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 20 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>Ampersand & CDATA end ]]> plus </p>5 < 6 & 7 > 5 — 中文 & emoji 🎉 — ]]> and </s",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Mon, 05 Jan 2026 08:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p><em>🔒 This article is password-protected.</em></p>",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "1",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: encrypted description emptied",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[en]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: xml:lang=en",
+  "ok": true,
+  "detail": "en",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: feed id=self=https://poc.example.com/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/legacy-en-slug/",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-04-01T00:00:00.000Z 2026-04-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/clash/",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-01T00:00:00.000Z 2026-03-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/escaping-test/",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-20T00:00:00.000Z 2026-03-20T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/encrypted-demo/",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-01-05T08:00:00.000Z 2026-01-05T08:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: <language>=ja",
+  "ok": true,
+  "detail": "ja",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: item count=4",
+  "ok": true,
+  "detail": "4",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>日本語の本文。</p>日本語版です。",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 01 Apr 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>ja half of cross-slug pair.</p>別スラッグ同キー。",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Mon, 02 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>Japanese page at /ja/clash/ — not a translation.</p>同一スラッグ別キー。",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 11 Feb 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>日本語のみ。</p>ja-only.",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[ja]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: xml:lang=ja",
+  "ok": true,
+  "detail": "ja",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: feed id=self=https://poc.example.com/ja/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/ja/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/renamed-ja-slug/",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-04-01T00:00:00.000Z 2026-04-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/clash/",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-02T00:00:00.000Z 2026-03-02T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/ja-solo-post/",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-02-11T00:00:00.000Z 2026-02-11T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[zh-cn]: <language>=zh-Hans",
+  "ok": true,
+  "detail": "zh-Hans",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[zh-cn]: item count=1",
+  "ok": true,
+  "detail": "1",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[zh-cn]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[zh-cn]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[zh-cn]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[zh-cn]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[zh-cn]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[zh-cn]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>简体中文正文。</p>简体中文版。",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[zh-cn]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[zh-cn]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[zh-cn]: xml:lang=zh-Hans",
+  "ok": true,
+  "detail": "zh-Hans",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[zh-cn]: feed id=self=https://poc.example.com/zh-cn/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/zh-cn/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[zh-cn]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[zh-cn]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[zh-cn]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/zh-cn/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[zh-cn]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[fr]: <language>=fr",
+  "ok": true,
+  "detail": "fr",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[fr]: item count=0",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[fr]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[fr]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[fr]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[fr]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/rss[fr]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[fr]: xml:lang=fr",
+  "ok": true,
+  "detail": "fr",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[fr]: feed id=self=https://poc.example.com/fr/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/fr/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[fr]: updated RFC3339",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/atom[fr]: empty feed deterministic epoch updated",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links/probe: native @astrojs/rss relative-link form",
+  "ok": true,
+  "detail": "ABSOLUTE:https://poc.example.com/hello-world/",
+  "class": "measured_native_behavior"
+ },
+ {
+  "check": "B_serialize_links: canonical absolute self on every page",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: HTML hreflang reciprocity complete",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: og:locale underscore-territory form",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: protected pages built with robots meta",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: JSON-LD single parseable block (no early </script> break)",
+  "ok": true,
+  "detail": "blocks=1",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: JSON-LD headline round-trips injected </script> title",
+  "ok": true,
+  "detail": "</script><script>alert(1)</script> & B <Tags> \"Q\"",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: JSON-LD serialization has no raw < or &",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: encrypted-demo page emits NO JSON-LD",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: noindex-demo page emits NO JSON-LD",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: encrypted page body masked",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: all 11 XML artifacts well-formed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: encrypted plaintext body absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: encrypted description absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: draft body absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: no draft page built",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: no duplicate URLs across sitemap files",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: draft+noindex+encrypted excluded from sitemap",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: no endpoints in sitemap",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: sitemap URLs absolute and base-aware",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
  },
  {
   "check": "C_base_blog: every sitemap URL exists as built HTML",
   "ok": true,
-  "detail": "11 URLs verified"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "C_base_blog: sitemap contains no endpoints (rss/atom/robots/sitemap)",
+  "check": "C_base_blog: hreflang values legal",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "C_base_blog: draft + noindex excluded from sitemap",
+  "check": "C_base_blog: lastmod W3C datetime format",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "C_base_blog: hreflang values legal (ISO 639-1 [+15924/3166] or x-default)",
+  "check": "C_base_blog: no priority/changefreq",
   "ok": true,
-  "detail": "[]"
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "C_base_blog: no dangling alternate hrefs (closure over sitemap URL set)",
+  "check": "C_base_blog: alternate closure (targets in sitemap)",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "C_base_blog: reciprocal hreflang (each alternate links back)",
+  "check": "C_base_blog: sitemap hreflang reciprocity",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "C_base_blog: lastmod is valid W3C datetime",
+  "check": "C_base_blog: self-reference in every alternates cluster",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "C_base_blog: no priority/changefreq emitted",
+  "check": "C_base_blog/rss[en]: <language>=en",
   "ok": true,
-  "detail": ""
+  "detail": "en",
+  "class": "measured"
  },
  {
-  "check": "D_per_locale: all XML well-formed",
+  "check": "C_base_blog/rss[en]: item count=5",
   "ok": true,
-  "detail": "16 files parsed"
+  "detail": "5",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>English body with a <a href=\"https://poc.example.com/blog/hello-world/\">relat",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 01 Apr 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>EN half of a cross-slug translation pair.</p>Different slug per locale, one k",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Sun, 01 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>English page at /clash/.</p>Same slug, different key.",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 20 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>Ampersand & CDATA end ]]> plus </p>5 < 6 & 7 > 5 — 中文 & emoji 🎉 — ]]> and </s",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Mon, 05 Jan 2026 08:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p><em>🔒 This article is password-protected.</em></p>",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "1",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: encrypted description emptied",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[en]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: xml:lang=en",
+  "ok": true,
+  "detail": "en",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: feed id=self=https://poc.example.com/blog/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/blog/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/blog/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/blog/legacy-en-slug/",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-04-01T00:00:00.000Z 2026-04-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/blog/clash/",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-01T00:00:00.000Z 2026-03-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/blog/escaping-test/",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-20T00:00:00.000Z 2026-03-20T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/blog/encrypted-demo/",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-01-05T08:00:00.000Z 2026-01-05T08:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: <language>=ja",
+  "ok": true,
+  "detail": "ja",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: item count=4",
+  "ok": true,
+  "detail": "4",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>日本語の本文。</p>日本語版です。",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 01 Apr 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>ja half of cross-slug pair.</p>別スラッグ同キー。",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Mon, 02 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>Japanese page at /ja/clash/ — not a translation.</p>同一スラッグ別キー。",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 11 Feb 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>日本語のみ。</p>ja-only.",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[ja]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: xml:lang=ja",
+  "ok": true,
+  "detail": "ja",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: feed id=self=https://poc.example.com/blog/ja/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/blog/ja/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/blog/ja/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/blog/ja/renamed-ja-slug/",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-04-01T00:00:00.000Z 2026-04-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/blog/ja/clash/",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-02T00:00:00.000Z 2026-03-02T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/blog/ja/ja-solo-post/",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-02-11T00:00:00.000Z 2026-02-11T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[zh-cn]: <language>=zh-Hans",
+  "ok": true,
+  "detail": "zh-Hans",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[zh-cn]: item count=1",
+  "ok": true,
+  "detail": "1",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[zh-cn]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[zh-cn]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[zh-cn]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[zh-cn]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[zh-cn]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[zh-cn]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>简体中文正文。</p>简体中文版。",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[zh-cn]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[zh-cn]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[zh-cn]: xml:lang=zh-Hans",
+  "ok": true,
+  "detail": "zh-Hans",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[zh-cn]: feed id=self=https://poc.example.com/blog/zh-cn/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/blog/zh-cn/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[zh-cn]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[zh-cn]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[zh-cn]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/blog/zh-cn/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[zh-cn]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[fr]: <language>=fr",
+  "ok": true,
+  "detail": "fr",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[fr]: item count=0",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[fr]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[fr]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[fr]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[fr]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/rss[fr]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[fr]: xml:lang=fr",
+  "ok": true,
+  "detail": "fr",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[fr]: feed id=self=https://poc.example.com/blog/fr/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/blog/fr/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[fr]: updated RFC3339",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/atom[fr]: empty feed deterministic epoch updated",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog/probe: native @astrojs/rss relative-link form",
+  "ok": true,
+  "detail": "ABSOLUTE:https://poc.example.com/hello-world/",
+  "class": "measured_native_behavior"
+ },
+ {
+  "check": "C_base_blog: canonical absolute self on every page",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: HTML hreflang reciprocity complete",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: og:locale underscore-territory form",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: protected pages built with robots meta",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: JSON-LD single parseable block (no early </script> break)",
+  "ok": true,
+  "detail": "blocks=1",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: JSON-LD headline round-trips injected </script> title",
+  "ok": true,
+  "detail": "</script><script>alert(1)</script> & B <Tags> \"Q\"",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: JSON-LD serialization has no raw < or &",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: encrypted-demo page emits NO JSON-LD",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: noindex-demo page emits NO JSON-LD",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: encrypted page body masked",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: all 17 XML artifacts well-formed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: encrypted plaintext body absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: encrypted description absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: draft body absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: no draft page built",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: no duplicate URLs across sitemap files",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: draft+noindex+encrypted excluded from sitemap",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: no endpoints in sitemap",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: sitemap URLs absolute and base-aware",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
  },
  {
   "check": "D_per_locale: every sitemap URL exists as built HTML",
   "ok": true,
-  "detail": "11 URLs verified"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "D_per_locale: sitemap contains no endpoints (rss/atom/robots/sitemap)",
+  "check": "D_per_locale: hreflang values legal",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "D_per_locale: draft + noindex excluded from sitemap",
+  "check": "D_per_locale: lastmod W3C datetime format",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "D_per_locale: hreflang values legal (ISO 639-1 [+15924/3166] or x-default)",
+  "check": "D_per_locale: no priority/changefreq",
   "ok": true,
-  "detail": "[]"
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "D_per_locale: no dangling alternate hrefs (closure over sitemap URL set)",
+  "check": "D_per_locale: alternate closure (targets in sitemap)",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "D_per_locale: reciprocal hreflang (each alternate links back)",
+  "check": "D_per_locale: sitemap hreflang reciprocity",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "D_per_locale: lastmod is valid W3C datetime",
+  "check": "D_per_locale: self-reference in every alternates cluster",
   "ok": true,
-  "detail": "[]"
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "D_per_locale: no priority/changefreq emitted",
+  "check": "D_per_locale/rss[en]: <language>=en",
   "ok": true,
-  "detail": ""
+  "detail": "en",
+  "class": "measured"
  },
  {
-  "check": "A: hello-world cluster alternates exactly en+ja+zh-Hans",
+  "check": "D_per_locale/rss[en]: item count=5",
   "ok": true,
-  "detail": "[('en', 'https://poc.example.com/hello-world/'), ('ja', 'https://poc.example.com/ja/hello-world/'), ('zh-Hans', 'https://poc.example.com/zh-cn/hello-world/')]"
+  "detail": "5",
+  "class": "measured"
  },
  {
-  "check": "A: native mode emits no x-default",
+  "check": "D_per_locale/rss[en]: no lastBuildDate (contract default)",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A: en-only-post has NO alternates (no phantom)",
+  "check": "D_per_locale/rss[en]: no CDATA passthrough (entity-escaped content)",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A: ja-solo-post has NO alternates (no phantom)",
+  "check": "D_per_locale/rss[en]: item links absolute (contract form)",
   "ok": true,
-  "detail": ""
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "A: no lastmod in native mode (site-wide only option unused)",
+  "check": "D_per_locale/rss[en]: guid isPermaLink=link",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "B: hello-world lastmod = 2026-06-15T01:30:00.000Z (frontmatter updated)",
+  "check": "D_per_locale/rss[en]: pubDate RFC822",
   "ok": true,
-  "detail": "2026-06-15T01:30:00.000Z"
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
  },
  {
-  "check": "B: en-only-post lastmod = published",
+  "check": "D_per_locale/rss[en]: no relative resource refs in content",
   "ok": true,
-  "detail": ""
+  "detail": "<p>English body with a <a href=\"https://poc.example.com/hello-world/\">relative s",
+  "class": "measured"
  },
  {
-  "check": "B: serialize links exact cluster + x-default->en",
+  "check": "D_per_locale/rss[en]: guid isPermaLink=link",
   "ok": true,
-  "detail": "[('en', 'https://poc.example.com/hello-world/'), ('ja', 'https://poc.example.com/ja/hello-world/'), ('x-default', 'https://poc.example.com/hello-world/'), ('zh-Hans', 'https://poc.example.com/zh-cn/hello-world/')]"
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "B: ja-solo-post self-link only",
+  "check": "D_per_locale/rss[en]: pubDate RFC822",
   "ok": true,
-  "detail": ""
+  "detail": "Wed, 01 Apr 2026 00:00:00 GMT",
+  "class": "measured"
  },
  {
-  "check": "C: all sitemap URLs under /blog/",
+  "check": "D_per_locale/rss[en]: no relative resource refs in content",
   "ok": true,
-  "detail": ""
+  "detail": "<p>EN half of a cross-slug translation pair.</p>Different slug per locale, one k",
+  "class": "measured"
  },
  {
-  "check": "C: robots Sitemap line includes base path",
+  "check": "D_per_locale/rss[en]: guid isPermaLink=link",
   "ok": true,
-  "detail": "User-agent: *\nDisallow: /_astro/\n\nSitemap: https://poc.example.com/blog/sitemap-index.xml\n"
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "C: RSS item links carry base path",
+  "check": "D_per_locale/rss[en]: pubDate RFC822",
   "ok": true,
-  "detail": ""
+  "detail": "Sun, 01 Mar 2026 00:00:00 GMT",
+  "class": "measured"
  },
  {
-  "check": "C: HTML canonical carries base path",
+  "check": "D_per_locale/rss[en]: no relative resource refs in content",
   "ok": true,
-  "detail": ""
+  "detail": "<p>English page at /clash/.</p>Same slug, different key.",
+  "class": "measured"
  },
  {
-  "check": "C: HTML feed discovery carries base path",
+  "check": "D_per_locale/rss[en]: guid isPermaLink=link",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "D: en sitemap isolated (no prefixed URLs)",
+  "check": "D_per_locale/rss[en]: pubDate RFC822",
   "ok": true,
-  "detail": ""
+  "detail": "Fri, 20 Mar 2026 00:00:00 GMT",
+  "class": "measured"
  },
  {
-  "check": "D: ja sitemap isolated",
+  "check": "D_per_locale/rss[en]: no relative resource refs in content",
   "ok": true,
-  "detail": ""
+  "detail": "<p>Ampersand & CDATA end ]]> plus </p>5 < 6 & 7 > 5 — 中文 & emoji 🎉 — ]]> and </s",
+  "class": "measured"
  },
  {
-  "check": "D: per-locale index lists its own child sitemap",
+  "check": "D_per_locale/rss[en]: guid isPermaLink=link",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "D: robots lists all four per-locale indexes",
+  "check": "D_per_locale/rss[en]: pubDate RFC822",
   "ok": true,
-  "detail": ""
+  "detail": "Mon, 05 Jan 2026 08:00:00 GMT",
+  "class": "measured"
  },
  {
-  "check": "A/rss[en]: root is rss 2.0",
+  "check": "D_per_locale/rss[en]: no relative resource refs in content",
   "ok": true,
-  "detail": ""
+  "detail": "<p><em>🔒 This article is password-protected.</em></p>",
+  "class": "measured"
  },
  {
-  "check": "A/rss[en]: <language> = en",
+  "check": "D_per_locale/rss[en]: encrypted listed once with masked content",
   "ok": true,
-  "detail": "en"
+  "detail": "1",
+  "class": "measured"
  },
  {
-  "check": "A/rss[en]: item count = 4",
+  "check": "D_per_locale/rss[en]: encrypted description emptied",
   "ok": true,
-  "detail": "4"
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/rss[en]: guid isPermaLink=true and equals link",
+  "check": "D_per_locale/rss[en]: noindex/draft absent from feed",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/rss[en]: guid isPermaLink=true and equals link",
+  "check": "D_per_locale/atom[en]: xml:lang=en",
   "ok": true,
-  "detail": ""
+  "detail": "en",
+  "class": "measured"
  },
  {
-  "check": "A/rss[en]: guid isPermaLink=true and equals link",
+  "check": "D_per_locale/atom[en]: feed id=self=https://poc.example.com/atom.xml",
   "ok": true,
-  "detail": ""
+  "detail": "id=https://poc.example.com/atom.xml",
+  "class": "measured"
  },
  {
-  "check": "A/rss[en]: guid isPermaLink=true and equals link",
+  "check": "D_per_locale/atom[en]: updated RFC3339",
   "ok": true,
-  "detail": ""
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/rss[en]: no lastBuildDate emitted (absence documented)",
+  "check": "D_per_locale/atom[en]: non-empty updated ≠ epoch",
   "ok": true,
-  "detail": ""
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/rss[en]: no CDATA in content:encoded (entity-escaped text)",
+  "check": "D_per_locale/atom[en]: entry id=link (permalink GUID)",
   "ok": true,
-  "detail": ""
+  "detail": "https://poc.example.com/hello-world/",
+  "class": "measured"
  },
  {
-  "check": "A/rss[ja]: root is rss 2.0",
+  "check": "D_per_locale/atom[en]: entry dates RFC3339",
   "ok": true,
-  "detail": ""
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/rss[ja]: <language> = ja",
+  "check": "D_per_locale/atom[en]: entry id=link (permalink GUID)",
   "ok": true,
-  "detail": "ja"
+  "detail": "https://poc.example.com/legacy-en-slug/",
+  "class": "measured"
  },
  {
-  "check": "A/rss[ja]: item count = 2",
+  "check": "D_per_locale/atom[en]: entry dates RFC3339",
   "ok": true,
-  "detail": "2"
+  "detail": "2026-04-01T00:00:00.000Z 2026-04-01T00:00:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/rss[ja]: guid isPermaLink=true and equals link",
+  "check": "D_per_locale/atom[en]: entry id=link (permalink GUID)",
   "ok": true,
-  "detail": ""
+  "detail": "https://poc.example.com/clash/",
+  "class": "measured"
  },
  {
-  "check": "A/rss[ja]: guid isPermaLink=true and equals link",
+  "check": "D_per_locale/atom[en]: entry dates RFC3339",
   "ok": true,
-  "detail": ""
+  "detail": "2026-03-01T00:00:00.000Z 2026-03-01T00:00:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/rss[ja]: no lastBuildDate emitted (absence documented)",
+  "check": "D_per_locale/atom[en]: entry id=link (permalink GUID)",
   "ok": true,
-  "detail": ""
+  "detail": "https://poc.example.com/escaping-test/",
+  "class": "measured"
  },
  {
-  "check": "A/rss[ja]: no CDATA in content:encoded (entity-escaped text)",
+  "check": "D_per_locale/atom[en]: entry dates RFC3339",
   "ok": true,
-  "detail": ""
+  "detail": "2026-03-20T00:00:00.000Z 2026-03-20T00:00:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/rss[zh-cn]: root is rss 2.0",
+  "check": "D_per_locale/atom[en]: entry id=link (permalink GUID)",
   "ok": true,
-  "detail": ""
+  "detail": "https://poc.example.com/encrypted-demo/",
+  "class": "measured"
  },
  {
-  "check": "A/rss[zh-cn]: <language> = zh-Hans",
+  "check": "D_per_locale/atom[en]: entry dates RFC3339",
   "ok": true,
-  "detail": "zh-Hans"
+  "detail": "2026-01-05T08:00:00.000Z 2026-01-05T08:00:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/rss[zh-cn]: item count = 1",
+  "check": "D_per_locale/rss[ja]: <language>=ja",
   "ok": true,
-  "detail": "1"
+  "detail": "ja",
+  "class": "measured"
  },
  {
-  "check": "A/rss[zh-cn]: guid isPermaLink=true and equals link",
+  "check": "D_per_locale/rss[ja]: item count=4",
   "ok": true,
-  "detail": ""
+  "detail": "4",
+  "class": "measured"
  },
  {
-  "check": "A/rss[zh-cn]: no lastBuildDate emitted (absence documented)",
+  "check": "D_per_locale/rss[ja]: no lastBuildDate (contract default)",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/rss[zh-cn]: no CDATA in content:encoded (entity-escaped text)",
+  "check": "D_per_locale/rss[ja]: no CDATA passthrough (entity-escaped content)",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/rss[fr]: root is rss 2.0",
+  "check": "D_per_locale/rss[ja]: item links absolute (contract form)",
   "ok": true,
-  "detail": ""
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "A/rss[fr]: <language> = fr",
+  "check": "D_per_locale/rss[ja]: guid isPermaLink=link",
   "ok": true,
-  "detail": "fr"
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/rss[fr]: empty feed has zero items",
+  "check": "D_per_locale/rss[ja]: pubDate RFC822",
   "ok": true,
-  "detail": ""
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
  },
  {
-  "check": "A/rss[fr]: empty feed well-formed with channel metadata",
+  "check": "D_per_locale/rss[ja]: no relative resource refs in content",
   "ok": true,
-  "detail": ""
+  "detail": "<p>日本語の本文。</p>日本語版です。",
+  "class": "measured"
  },
  {
-  "check": "A/rss[fr]: no lastBuildDate emitted (absence documented)",
+  "check": "D_per_locale/rss[ja]: guid isPermaLink=link",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/rss[fr]: no CDATA in content:encoded (entity-escaped text)",
+  "check": "D_per_locale/rss[ja]: pubDate RFC822",
   "ok": true,
-  "detail": ""
+  "detail": "Wed, 01 Apr 2026 00:00:00 GMT",
+  "class": "measured"
  },
  {
-  "check": "A/rss: XML special chars escaped in title/description/content",
+  "check": "D_per_locale/rss[ja]: no relative resource refs in content",
   "ok": true,
-  "detail": ""
+  "detail": "<p>ja half of cross-slug pair.</p>別スラッグ同キー。",
+  "class": "measured"
  },
  {
-  "check": "A/rss: CJK + emoji survive as UTF-8",
+  "check": "D_per_locale/rss[ja]: guid isPermaLink=link",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/rss: encrypted masked, plaintext body absent",
+  "check": "D_per_locale/rss[ja]: pubDate RFC822",
   "ok": true,
-  "detail": ""
+  "detail": "Mon, 02 Mar 2026 00:00:00 GMT",
+  "class": "measured"
  },
  {
-  "check": "A/rss: draft + noindex absent",
+  "check": "D_per_locale/rss[ja]: no relative resource refs in content",
   "ok": true,
-  "detail": ""
+  "detail": "<p>Japanese page at /ja/clash/ — not a translation.</p>同一スラッグ別キー。",
+  "class": "measured"
  },
  {
-  "check": "A/atom[en]: xml:lang=en",
+  "check": "D_per_locale/rss[ja]: guid isPermaLink=link",
   "ok": true,
-  "detail": "en"
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/atom[en]: feed id = self = https://poc.example.com/atom.xml",
+  "check": "D_per_locale/rss[ja]: pubDate RFC822",
   "ok": true,
-  "detail": "id=https://poc.example.com/atom.xml self=https://poc.example.com/atom.xml"
+  "detail": "Wed, 11 Feb 2026 00:00:00 GMT",
+  "class": "measured"
  },
  {
-  "check": "A/atom[en]: RFC3339 updated (2026-06-15T01:30:00.000Z)",
+  "check": "D_per_locale/rss[ja]: no relative resource refs in content",
   "ok": true,
-  "detail": ""
+  "detail": "<p>日本語のみ。</p>ja-only.",
+  "class": "measured"
  },
  {
-  "check": "A/atom[en]: entry id == alternate link (stable GUID)",
+  "check": "D_per_locale/rss[ja]: encrypted listed once with masked content",
   "ok": true,
-  "detail": ""
+  "detail": "0",
+  "class": "measured"
  },
  {
-  "check": "A/atom[en]: entry id == alternate link (stable GUID)",
+  "check": "D_per_locale/rss[ja]: noindex/draft absent from feed",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/atom[en]: entry id == alternate link (stable GUID)",
+  "check": "D_per_locale/atom[ja]: xml:lang=ja",
   "ok": true,
-  "detail": ""
+  "detail": "ja",
+  "class": "measured"
  },
  {
-  "check": "A/atom[en]: entry id == alternate link (stable GUID)",
+  "check": "D_per_locale/atom[ja]: feed id=self=https://poc.example.com/ja/atom.xml",
   "ok": true,
-  "detail": ""
+  "detail": "id=https://poc.example.com/ja/atom.xml",
+  "class": "measured"
  },
  {
-  "check": "A/atom[ja]: xml:lang=ja",
+  "check": "D_per_locale/atom[ja]: updated RFC3339",
   "ok": true,
-  "detail": "ja"
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/atom[ja]: feed id = self = https://poc.example.com/ja/atom.xml",
+  "check": "D_per_locale/atom[ja]: non-empty updated ≠ epoch",
   "ok": true,
-  "detail": "id=https://poc.example.com/ja/atom.xml self=https://poc.example.com/ja/atom.xml"
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/atom[ja]: RFC3339 updated (2026-06-15T01:30:00.000Z)",
+  "check": "D_per_locale/atom[ja]: entry id=link (permalink GUID)",
   "ok": true,
-  "detail": ""
+  "detail": "https://poc.example.com/ja/hello-world/",
+  "class": "measured"
  },
  {
-  "check": "A/atom[ja]: entry id == alternate link (stable GUID)",
+  "check": "D_per_locale/atom[ja]: entry dates RFC3339",
   "ok": true,
-  "detail": ""
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/atom[ja]: entry id == alternate link (stable GUID)",
+  "check": "D_per_locale/atom[ja]: entry id=link (permalink GUID)",
   "ok": true,
-  "detail": ""
+  "detail": "https://poc.example.com/ja/renamed-ja-slug/",
+  "class": "measured"
  },
  {
-  "check": "A/atom[zh-cn]: xml:lang=zh-Hans",
+  "check": "D_per_locale/atom[ja]: entry dates RFC3339",
   "ok": true,
-  "detail": "zh-Hans"
+  "detail": "2026-04-01T00:00:00.000Z 2026-04-01T00:00:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/atom[zh-cn]: feed id = self = https://poc.example.com/zh-cn/atom.xml",
+  "check": "D_per_locale/atom[ja]: entry id=link (permalink GUID)",
   "ok": true,
-  "detail": "id=https://poc.example.com/zh-cn/atom.xml self=https://poc.example.com/zh-cn/atom.xml"
+  "detail": "https://poc.example.com/ja/clash/",
+  "class": "measured"
  },
  {
-  "check": "A/atom[zh-cn]: RFC3339 updated (2026-06-15T01:30:00.000Z)",
+  "check": "D_per_locale/atom[ja]: entry dates RFC3339",
   "ok": true,
-  "detail": ""
+  "detail": "2026-03-02T00:00:00.000Z 2026-03-02T00:00:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/atom[zh-cn]: entry id == alternate link (stable GUID)",
+  "check": "D_per_locale/atom[ja]: entry id=link (permalink GUID)",
   "ok": true,
-  "detail": ""
+  "detail": "https://poc.example.com/ja/ja-solo-post/",
+  "class": "measured"
  },
  {
-  "check": "A/atom[fr]: xml:lang=fr",
+  "check": "D_per_locale/atom[ja]: entry dates RFC3339",
   "ok": true,
-  "detail": "fr"
+  "detail": "2026-02-11T00:00:00.000Z 2026-02-11T00:00:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/atom[fr]: feed id = self = https://poc.example.com/fr/atom.xml",
+  "check": "D_per_locale/rss[zh-cn]: <language>=zh-Hans",
   "ok": true,
-  "detail": "id=https://poc.example.com/fr/atom.xml self=https://poc.example.com/fr/atom.xml"
+  "detail": "zh-Hans",
+  "class": "measured"
  },
  {
-  "check": "A/atom[fr]: RFC3339 updated (1970-01-01T00:00:00.000Z)",
+  "check": "D_per_locale/rss[zh-cn]: item count=1",
   "ok": true,
-  "detail": ""
+  "detail": "1",
+  "class": "measured"
  },
  {
-  "check": "A/atom[fr]: empty feed updated = deterministic epoch",
+  "check": "D_per_locale/rss[zh-cn]: no lastBuildDate (contract default)",
   "ok": true,
-  "detail": "1970-01-01T00:00:00.000Z"
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/html: canonical absolute self",
+  "check": "D_per_locale/rss[zh-cn]: no CDATA passthrough (entity-escaped content)",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/html: head hreflang en -> https://poc.example.com/hello-world/",
+  "check": "D_per_locale/rss[zh-cn]: item links absolute (contract form)",
   "ok": true,
-  "detail": ""
+  "detail": "[]",
+  "class": "measured"
  },
  {
-  "check": "A/html: head hreflang ja -> https://poc.example.com/ja/hello-world/",
+  "check": "D_per_locale/rss[zh-cn]: guid isPermaLink=link",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/html: head hreflang zh-Hans -> https://poc.example.com/zh-cn/hello-world/",
+  "check": "D_per_locale/rss[zh-cn]: pubDate RFC822",
   "ok": true,
-  "detail": ""
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
  },
  {
-  "check": "A/html: head hreflang x-default -> https://poc.example.com/hello-world/",
+  "check": "D_per_locale/rss[zh-cn]: no relative resource refs in content",
   "ok": true,
-  "detail": ""
+  "detail": "<p>简体中文正文。</p>简体中文版。",
+  "class": "measured"
  },
  {
-  "check": "A/html: html lang=en",
+  "check": "D_per_locale/rss[zh-cn]: encrypted listed once with masked content",
   "ok": true,
-  "detail": ""
+  "detail": "0",
+  "class": "measured"
  },
  {
-  "check": "A/html[ja]: html lang=ja",
+  "check": "D_per_locale/rss[zh-cn]: noindex/draft absent from feed",
   "ok": true,
-  "detail": ""
+  "detail": "",
+  "class": "measured"
  },
  {
-  "check": "A/html[zh]: html lang=zh-Hans (script form)",
+  "check": "D_per_locale/atom[zh-cn]: xml:lang=zh-Hans",
   "ok": true,
-  "detail": ""
+  "detail": "zh-Hans",
+  "class": "measured"
  },
  {
-  "check": "A/html[ja-solo]: NO hreflang cluster beyond self (reciprocal-only policy)",
+  "check": "D_per_locale/atom[zh-cn]: feed id=self=https://poc.example.com/zh-cn/atom.xml",
   "ok": true,
-  "detail": ""
+  "detail": "id=https://poc.example.com/zh-cn/atom.xml",
+  "class": "measured"
  },
  {
-  "check": "A/html: full head-level hreflang reciprocity",
+  "check": "D_per_locale/atom[zh-cn]: updated RFC3339",
   "ok": true,
-  "detail": "[]"
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/html: JSON-LD parses; headline matches visible h1; inLanguage matches html lang",
+  "check": "D_per_locale/atom[zh-cn]: non-empty updated ≠ epoch",
   "ok": true,
-  "detail": "headline=Hello World h1=Hello World"
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/html: JSON-LD dateModified = updated frontmatter",
+  "check": "D_per_locale/atom[zh-cn]: entry id=link (permalink GUID)",
   "ok": true,
-  "detail": "2026-06-15T01:30:00.000Z"
+  "detail": "https://poc.example.com/zh-cn/hello-world/",
+  "class": "measured"
  },
  {
-  "check": "A/html: RSS+Atom autodiscovery on every page",
+  "check": "D_per_locale/atom[zh-cn]: entry dates RFC3339",
   "ok": true,
-  "detail": "[]"
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
  },
  {
-  "check": "A/html: og:locale emitted",
+  "check": "D_per_locale/rss[fr]: <language>=fr",
   "ok": true,
-  "detail": ""
+  "detail": "fr",
+  "class": "measured"
  },
  {
-  "check": "A/robots: single sitemap-index line",
+  "check": "D_per_locale/rss[fr]: item count=0",
   "ok": true,
-  "detail": ""
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale/rss[fr]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale/rss[fr]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale/rss[fr]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale/rss[fr]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale/rss[fr]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale/atom[fr]: xml:lang=fr",
+  "ok": true,
+  "detail": "fr",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale/atom[fr]: feed id=self=https://poc.example.com/fr/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/fr/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale/atom[fr]: updated RFC3339",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale/atom[fr]: empty feed deterministic epoch updated",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale/probe: native @astrojs/rss relative-link form",
+  "ok": true,
+  "detail": "ABSOLUTE:https://poc.example.com/hello-world/",
+  "class": "measured_native_behavior"
+ },
+ {
+  "check": "D_per_locale: canonical absolute self on every page",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: HTML hreflang reciprocity complete",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: og:locale underscore-territory form",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: protected pages built with robots meta",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: JSON-LD single parseable block (no early </script> break)",
+  "ok": true,
+  "detail": "blocks=1",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: JSON-LD headline round-trips injected </script> title",
+  "ok": true,
+  "detail": "</script><script>alert(1)</script> & B <Tags> \"Q\"",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: JSON-LD serialization has no raw < or &",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: encrypted-demo page emits NO JSON-LD",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: noindex-demo page emits NO JSON-LD",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "D_per_locale: encrypted page body masked",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: all 11 XML artifacts well-formed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: encrypted plaintext body absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: encrypted description absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: draft body absent from ALL artifacts",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: no draft page built",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: no duplicate URLs across sitemap files",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: draft+noindex+encrypted excluded from sitemap",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: no endpoints in sitemap",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: sitemap URLs absolute and base-aware",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: every sitemap URL exists as built HTML",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: hreflang values legal",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: lastmod W3C datetime format",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: no priority/changefreq",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: alternate closure (targets in sitemap)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: sitemap hreflang reciprocity",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: self-reference in every alternates cluster",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: <language>=en",
+  "ok": true,
+  "detail": "en",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: item count=5",
+  "ok": true,
+  "detail": "5",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>English body with a <a href=\"https://poc.example.com/hello-world/\">relative s",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 01 Apr 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>EN half of a cross-slug translation pair.</p>Different slug per locale, one k",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Sun, 01 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>English page at /clash/.</p>Same slug, different key.",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 20 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>Ampersand & CDATA end ]]> plus </p>5 < 6 & 7 > 5 — 中文 & emoji 🎉 — ]]> and </s",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: pubDate RFC822",
+  "ok": true,
+  "detail": "Mon, 05 Jan 2026 08:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p><em>🔒 This article is password-protected.</em></p>",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "1",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: encrypted description emptied",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[en]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: xml:lang=en",
+  "ok": true,
+  "detail": "en",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: feed id=self=https://poc.example.com/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/renamed-en-slug/",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-04-01T00:00:00.000Z 2026-04-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/clash/",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-01T00:00:00.000Z 2026-03-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/escaping-test/",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-20T00:00:00.000Z 2026-03-20T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/encrypted-demo/",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[en]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-01-05T08:00:00.000Z 2026-01-05T08:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: <language>=ja",
+  "ok": true,
+  "detail": "ja",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: item count=4",
+  "ok": true,
+  "detail": "4",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>日本語の本文。</p>日本語版です。",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 01 Apr 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>ja half of cross-slug pair.</p>別スラッグ同キー。",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Mon, 02 Mar 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>Japanese page at /ja/clash/ — not a translation.</p>同一スラッグ別キー。",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: pubDate RFC822",
+  "ok": true,
+  "detail": "Wed, 11 Feb 2026 00:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>日本語のみ。</p>ja-only.",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[ja]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: xml:lang=ja",
+  "ok": true,
+  "detail": "ja",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: feed id=self=https://poc.example.com/ja/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/ja/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/renamed-ja-slug/",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-04-01T00:00:00.000Z 2026-04-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/clash/",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-03-02T00:00:00.000Z 2026-03-02T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/ja/ja-solo-post/",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[ja]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-02-11T00:00:00.000Z 2026-02-11T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[zh-cn]: <language>=zh-Hans",
+  "ok": true,
+  "detail": "zh-Hans",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[zh-cn]: item count=1",
+  "ok": true,
+  "detail": "1",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[zh-cn]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[zh-cn]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[zh-cn]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[zh-cn]: guid isPermaLink=link",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[zh-cn]: pubDate RFC822",
+  "ok": true,
+  "detail": "Fri, 01 May 2026 02:00:00 GMT",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[zh-cn]: no relative resource refs in content",
+  "ok": true,
+  "detail": "<p>简体中文正文。</p>简体中文版。",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[zh-cn]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[zh-cn]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[zh-cn]: xml:lang=zh-Hans",
+  "ok": true,
+  "detail": "zh-Hans",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[zh-cn]: feed id=self=https://poc.example.com/zh-cn/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/zh-cn/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[zh-cn]: updated RFC3339",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[zh-cn]: non-empty updated ≠ epoch",
+  "ok": true,
+  "detail": "2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[zh-cn]: entry id=link (permalink GUID)",
+  "ok": true,
+  "detail": "https://poc.example.com/zh-cn/hello-world/",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[zh-cn]: entry dates RFC3339",
+  "ok": true,
+  "detail": "2026-05-01T02:00:00.000Z 2026-06-15T01:30:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[fr]: <language>=fr",
+  "ok": true,
+  "detail": "fr",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[fr]: item count=0",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[fr]: no lastBuildDate (contract default)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[fr]: no CDATA passthrough (entity-escaped content)",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[fr]: item links absolute (contract form)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[fr]: encrypted listed once with masked content",
+  "ok": true,
+  "detail": "0",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/rss[fr]: noindex/draft absent from feed",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[fr]: xml:lang=fr",
+  "ok": true,
+  "detail": "fr",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[fr]: feed id=self=https://poc.example.com/fr/atom.xml",
+  "ok": true,
+  "detail": "id=https://poc.example.com/fr/atom.xml",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[fr]: updated RFC3339",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/atom[fr]: empty feed deterministic epoch updated",
+  "ok": true,
+  "detail": "1970-01-01T00:00:00.000Z",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename/probe: native @astrojs/rss relative-link form",
+  "ok": true,
+  "detail": "ABSOLUTE:https://poc.example.com/hello-world/",
+  "class": "measured_native_behavior"
+ },
+ {
+  "check": "E_rename: canonical absolute self on every page",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: HTML hreflang reciprocity complete",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: og:locale underscore-territory form",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: protected pages built with robots meta",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: JSON-LD single parseable block (no early </script> break)",
+  "ok": true,
+  "detail": "blocks=1",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: JSON-LD headline round-trips injected </script> title",
+  "ok": true,
+  "detail": "</script><script>alert(1)</script> & B <Tags> \"Q\"",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: JSON-LD serialization has no raw < or &",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: encrypted-demo page emits NO JSON-LD",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: noindex-demo page emits NO JSON-LD",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: encrypted page body masked",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A/native-i18n: path-shape WRONGLY clusters same-slug non-translations (k-clash-en/ja)",
+  "ok": true,
+  "detail": "['en', 'ja']",
+  "class": "measured_native_behavior"
+ },
+ {
+  "check": "A/native-i18n: path-shape MISSES different-slug real translations (k-renamed)",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured_native_behavior"
+ },
+ {
+  "check": "A/native-i18n: no x-default capability",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "A/native-i18n: no per-page lastmod",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: translationKey cluster exact for https://poc.example.com/hello-world/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/hello-world/', 'ja': 'https://poc.example.com/ja/hello-world/', 'zh-Hans': 'https://poc.example.com/zh-cn/hello-world/', 'x-default': 'https://poc.example.com/hello-wor",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: translationKey cluster exact for https://poc.example.com/legacy-en-slug/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/legacy-en-slug/', 'ja': 'https://poc.example.com/ja/renamed-ja-slug/', 'x-default': 'https://poc.example.com/legacy-en-slug/'}",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: translationKey cluster exact for https://poc.example.com/ja/renamed-ja-slug/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/legacy-en-slug/', 'ja': 'https://poc.example.com/ja/renamed-ja-slug/', 'x-default': 'https://poc.example.com/legacy-en-slug/'}",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: translationKey cluster exact for https://poc.example.com/clash/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/clash/'}",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: translationKey cluster exact for https://poc.example.com/ja/clash/",
+  "ok": true,
+  "detail": "{'ja': 'https://poc.example.com/ja/clash/'}",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: translationKey cluster exact for https://poc.example.com/ja/ja-solo-post/",
+  "ok": true,
+  "detail": "{'ja': 'https://poc.example.com/ja/ja-solo-post/'}",
+  "class": "measured"
+ },
+ {
+  "check": "B_serialize_links: per-page lastmod from content dates",
+  "ok": true,
+  "detail": "{'2026-06-15T01:30:00.000Z'}",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: translationKey cluster exact for https://poc.example.com/hello-world/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/blog/hello-world/', 'ja': 'https://poc.example.com/blog/ja/hello-world/', 'zh-Hans': 'https://poc.example.com/blog/zh-cn/hello-world/', 'x-default': 'https://poc.exampl",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: translationKey cluster exact for https://poc.example.com/legacy-en-slug/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/blog/legacy-en-slug/', 'ja': 'https://poc.example.com/blog/ja/renamed-ja-slug/', 'x-default': 'https://poc.example.com/blog/legacy-en-slug/'}",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: translationKey cluster exact for https://poc.example.com/ja/renamed-ja-slug/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/blog/legacy-en-slug/', 'ja': 'https://poc.example.com/blog/ja/renamed-ja-slug/', 'x-default': 'https://poc.example.com/blog/legacy-en-slug/'}",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: translationKey cluster exact for https://poc.example.com/clash/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/blog/clash/'}",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: translationKey cluster exact for https://poc.example.com/ja/clash/",
+  "ok": true,
+  "detail": "{'ja': 'https://poc.example.com/blog/ja/clash/'}",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: translationKey cluster exact for https://poc.example.com/ja/ja-solo-post/",
+  "ok": true,
+  "detail": "{'ja': 'https://poc.example.com/blog/ja/ja-solo-post/'}",
+  "class": "measured"
+ },
+ {
+  "check": "C_base_blog: per-page lastmod from content dates",
+  "ok": true,
+  "detail": "{'2026-06-15T01:30:00.000Z'}",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: translationKey cluster exact for https://poc.example.com/hello-world/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/hello-world/', 'ja': 'https://poc.example.com/ja/hello-world/', 'zh-Hans': 'https://poc.example.com/zh-cn/hello-world/', 'x-default': 'https://poc.example.com/hello-wor",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: translationKey cluster exact for https://poc.example.com/renamed-en-slug/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/renamed-en-slug/', 'ja': 'https://poc.example.com/ja/renamed-ja-slug/', 'x-default': 'https://poc.example.com/renamed-en-slug/'}",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: translationKey cluster exact for https://poc.example.com/ja/renamed-ja-slug/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/renamed-en-slug/', 'ja': 'https://poc.example.com/ja/renamed-ja-slug/', 'x-default': 'https://poc.example.com/renamed-en-slug/'}",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: translationKey cluster exact for https://poc.example.com/clash/",
+  "ok": true,
+  "detail": "{'en': 'https://poc.example.com/clash/'}",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: translationKey cluster exact for https://poc.example.com/ja/clash/",
+  "ok": true,
+  "detail": "{'ja': 'https://poc.example.com/ja/clash/'}",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: translationKey cluster exact for https://poc.example.com/ja/ja-solo-post/",
+  "ok": true,
+  "detail": "{'ja': 'https://poc.example.com/ja/ja-solo-post/'}",
+  "class": "measured"
+ },
+ {
+  "check": "E_rename: per-page lastmod from content dates",
+  "ok": true,
+  "detail": "{'2026-06-15T01:30:00.000Z'}",
+  "class": "measured"
+ },
+ {
+  "check": "D/per-locale: en file has no prefixed URLs",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D/per-locale: ja file only /ja/ URLs",
+  "ok": true,
+  "detail": "[]",
+  "class": "measured"
+ },
+ {
+  "check": "D/per-locale: robots lists four indexes",
+  "ok": true,
+  "detail": "User-agent: *\n\nSitemap: https://poc.example.com/sitemap-en-index.xml\nSitemap: https://poc.example.com/sitemap-ja-index.xml\nSitemap: https://poc.example.com/sitemap-zh-cn-index.xml\nSitemap: https://poc.example.com/sitemap-fr-index.xml\n",
+  "class": "measured"
+ },
+ {
+  "check": "D/per-locale: no /_astro/ disallow (candidate policy)",
+  "ok": true,
+  "detail": "User-agent: *\n\nSitemap: https://poc.example.com/sitemap-en-index.xml\nSitemap: https://poc.example.com/sitemap-ja-index.xml\nSitemap: https://poc.example.com/sitemap-zh-cn-index.xml\nSitemap: https://poc.example.com/sitemap-fr-index.xml\n",
+  "class": "measured"
+ },
+ {
+  "check": "E/rename: new slug in sitemap",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E/rename: old slug absent from sitemap",
+  "ok": true,
+  "detail": "",
+  "class": "measured"
+ },
+ {
+  "check": "E/rename: RSS GUID for renamed post CHANGES (reader duplicate risk)",
+  "ok": true,
+  "detail": "B=https://poc.example.com/legacy-en-slug/ E=https://poc.example.com/renamed-en-slug/",
+  "class": "measured"
+ },
+ {
+  "check": "A: robots single sitemap-index line, no /_astro/ disallow",
+  "ok": true,
+  "detail": "User-agent: *\n\nSitemap: https://poc.example.com/sitemap-index.xml\n",
+  "class": "measured"
+ },
+ {
+  "check": "C: robots sitemap line base-aware",
+  "ok": true,
+  "detail": "User-agent: *\n\nSitemap: https://poc.example.com/blog/sitemap-index.xml\n",
+  "class": "measured"
  }
 ]

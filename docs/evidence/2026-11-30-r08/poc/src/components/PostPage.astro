@@ -1,49 +1,60 @@
 ---
-import { LOCALES, localPath, alternatesFor, absUrl } from "../data/posts.js";
+// Post page: consumes the shared record for canonical, hreflang (translationKey
+// graph), og:locale (underscore territory form), robots meta per eligibility,
+// and the encrypted-projection rule (masked body, no JSON-LD, noindex,noarchive).
+import { jsonLdSafe } from "../lib/xml.js";
+import { LOCALES, alternatesFor, absUrl, pagePath } from "../data/posts.js";
 const BASE = import.meta.env.BASE_URL || "/";
 const abs = (p) => absUrl(p, BASE);
 const { entry } = Astro.props;
 const meta = LOCALES[entry.locale];
-const canonical = abs(localPath(entry.locale, entry.slug));
-const alternates = alternatesFor(entry);
-const title = entry.title;
+const canonical = abs(pagePath(entry));
+const alternates = entry.encrypted || entry.noindex ? [] : alternatesFor(entry);
+const cluster = alternates.map((a) => ({ ...a, href: abs(a.path) }));
 const published = new Date(entry.published).toISOString();
 const updated = new Date(entry.updated ?? entry.published).toISOString();
-const jsonLd = JSON.stringify({
+// Structured data only for indexable, non-protected pages whose visible content
+// matches the markup (Google sd-policies: never mark up hidden content).
+const ld = entry.encrypted || entry.noindex ? null : jsonLdSafe({
 	"@context": "https://schema.org",
 	"@type": "BlogPosting",
-	headline: title,
+	headline: entry.title,
 	datePublished: published,
 	dateModified: updated,
 	author: { "@type": "Person", name: "R8 PoC Author" },
 	mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
 	inLanguage: meta.htmlLang,
 });
+const robotsContent = entry.noindex ? "noindex" : entry.encrypted ? "noindex, noarchive" : null;
 ---
 
 <!doctype html>
 <html lang={meta.htmlLang}>
 	<head>
 		<meta charset="utf-8" />
-		<title>{title}</title>
-		<meta name="description" content={entry.description} />
+		<title>{entry.title}</title>
+		<meta name="description" content={entry.encrypted ? "" : entry.description} />
 		<link rel="canonical" href={canonical} />
-		{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={abs(a.href)} />)}
+		{cluster.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 		<link rel="alternate" type="application/rss+xml" title={`RSS ${entry.locale}`} href={abs(`${meta.prefix ? meta.prefix + "/" : ""}rss.xml`)} />
 		<link rel="alternate" type="application/atom+xml" title={`Atom ${entry.locale}`} href={abs(`${meta.prefix ? meta.prefix + "/" : ""}atom.xml`)} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={entry.description} />
+		<meta property="og:title" content={entry.title} />
+		<meta property="og:description" content={entry.encrypted ? "" : entry.description} />
 		<meta property="og:url" content={canonical} />
-		<meta property="og:locale" content={meta.hreflang} />
+		<meta property="og:locale" content={meta.ogLocale} />
+		{cluster.filter((a) => a.hreflang !== "x-default").map((a) => <meta property="og:locale:alternate" content={Object.values(LOCALES).find((m) => m.hreflang === a.hreflang)?.ogLocale} />)}
 		<meta property="og:type" content="article" />
-		<script type="application/ld+json" set:html={jsonLd} />
+		{robotsContent && <meta name="robots" content={robotsContent} />}
+		{ld && <script type="application/ld+json" set:html={ld} />}
 	</head>
 	<body>
 		<main>
 			<article>
-				<h1>{title}</h1>
+				<h1>{entry.title}</h1>
 				<time datetime={published}>{published}</time>
-				<div set:html={entry.body} />
+				{entry.encrypted
+					? <p><em>🔒 This article is password-protected.</em></p>
+					: <div set:html={entry.body} />}
 			</article>
 		</main>
 	</body>

@@ -1,7 +1,10 @@
-// Atom XML builder — mirrors the product's src/utils/feed.ts pattern, with the
-// contract fixes under test: feed <id> = feed URL (not site URL), xml:lang,
-// RFC3339 timestamps, deterministic empty-feed <updated>.
+// Atom 1.0 (RFC 4287) builder — contract form: xml:lang, feed <id> = feed URL,
+// RFC3339 timestamps, deterministic empty-feed <updated> documented below.
 import { escapeXml, cdata, stripInvalidXmlChars } from "./xml.js";
+
+// Contract: empty feeds emit a DETERMINISTIC epoch timestamp instead of the
+// build clock (baseline 9df2a1a used `new Date()` — non-reproducible).
+export const EMPTY_FEED_UPDATED = new Date(0).toISOString();
 
 export function buildAtomXml({ title, subtitle, lang, author, siteUrl, feedUrl, items }) {
 	const latestUpdated = items.reduce(
@@ -17,7 +20,7 @@ export function buildAtomXml({ title, subtitle, lang, author, siteUrl, feedUrl, 
     <id>${escapeXml(item.id)}</id>
     <published>${item.published.toISOString()}</published>
     <updated>${item.updated.toISOString()}</updated>
-    <summary>${escapeXml(item.description)}</summary>
+    ${item.description ? `<summary>${escapeXml(item.description)}</summary>` : ""}
     <content type="html">${cdata(item.contentHtml)}</content>
     <author><name>${escapeXml(author)}</name></author>
   </entry>`,
@@ -31,10 +34,10 @@ export function buildAtomXml({ title, subtitle, lang, author, siteUrl, feedUrl, 
   <link href="${escapeXml(siteUrl)}" rel="alternate" type="text/html"/>
   <link href="${escapeXml(feedUrl)}" rel="self" type="application/atom+xml"/>
   <id>${escapeXml(feedUrl)}</id>
-  <updated>${latestUpdated.toISOString()}</updated>
+  <updated>${items.length ? latestUpdated.toISOString() : EMPTY_FEED_UPDATED}</updated>
 ${entries}
 </feed>
 `;
 }
 
-export { escapeXml, cdata, stripInvalidXmlChars };
+export { stripInvalidXmlChars };

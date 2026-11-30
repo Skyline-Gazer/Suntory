@@ -1,26 +1,29 @@
-// serialize-links mode: per-page lastmod + exact reciprocal hreflang links
-// derived from the shared model (runs inside the sitemap integration).
-import { publishedEntries, LOCALES, DEFAULT_LOCALE, localPath } from "../data/posts.js";
+// serialize-links mode: per-page lastmod + exact reciprocal hreflang links from
+// the translation GRAPH (translationKey), not URL path shape.
+import { ENTRIES, LOCALES, DEFAULT_LOCALE, clusterFor, pagePath, indexable, builds } from "../data/posts.js";
 
 const BASE = process.env.POC_BASE || "/";
 
-function pageUrl(locale, slug) {
+function fullUrl(path) {
 	const normalized = BASE.endsWith("/") ? BASE : `${BASE}/`;
-	return new URL(
-		normalized.replace(/^\//, "") + localPath(locale, slug).replace(/^\//, ""),
-		"https://poc.example.com",
-	).href;
+	return new URL(normalized.replace(/^\//, "") + path.replace(/^\//, ""), "https://poc.example.com").href;
 }
 
+const BY_URL = new Map(
+	ENTRIES.filter((e) => builds(e) && indexable(e)).map((e) => [fullUrl(pagePath(e)), e]),
+);
+
 export function serializeLinks(item) {
-	const entry = publishedEntries().find((e) => item.url === pageUrl(e.locale, e.slug));
+	const entry = BY_URL.get(item.url);
 	if (!entry) return item;
-	const cluster = publishedEntries().filter((c) => c.slug === entry.slug);
+	const cluster = clusterFor(entry);
 	const links = cluster.map((c) => ({
-		url: pageUrl(c.locale, c.slug),
+		url: fullUrl(pagePath(c)),
 		hreflang: LOCALES[c.locale].hreflang,
 	}));
 	const en = cluster.find((c) => c.locale === DEFAULT_LOCALE);
-	if (en) links.push({ url: pageUrl(en.locale, en.slug), hreflang: "x-default" });
+	if (en && cluster.length > 1) {
+		links.push({ url: fullUrl(pagePath(en)), hreflang: "x-default" });
+	}
 	return { ...item, lastmod: new Date(entry.updated ?? entry.published), links };
 }

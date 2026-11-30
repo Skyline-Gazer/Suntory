@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <title>R8 PoC (ja)</title>
+  <subtitle>Atom feed for locale ja</subtitle>
+  <link href="https://poc.example.com/blog/" rel="alternate" type="text/html"/>
+  <link href="https://poc.example.com/blog/ja/atom.xml" rel="self" type="application/atom+xml"/>
+  <id>https://poc.example.com/blog/ja/atom.xml</id>
+  <updated>2026-06-15T01:30:00.000Z</updated>
+  <entry>
+    <title>こんにちは世界</title>
+    <link href="https://poc.example.com/blog/ja/hello-world/" rel="alternate" type="text/html"/>
+    <id>https://poc.example.com/blog/ja/hello-world/</id>
+    <published>2026-05-01T02:00:00.000Z</published>
+    <updated>2026-06-15T01:30:00.000Z</updated>
+    <summary>日本語版です。</summary>
+    <content type="html"><![CDATA[<p>日本語の本文。</p>]]></content>
+    <author><name>R8 PoC Author</name></author>
+  </entry>
+  <entry>
+    <title>リネーム済みクラスター</title>
+    <link href="https://poc.example.com/blog/ja/renamed-ja-slug/" rel="alternate" type="text/html"/>
+    <id>https://poc.example.com/blog/ja/renamed-ja-slug/</id>
+    <published>2026-04-01T00:00:00.000Z</published>
+    <updated>2026-04-01T00:00:00.000Z</updated>
+    <summary>別スラッグ同キー。</summary>
+    <content type="html"><![CDATA[<p>ja half of cross-slug pair.</p>]]></content>
+    <author><name>R8 PoC Author</name></author>
+  </entry>
+  <entry>
+    <title>クラッシュ JA（無関係）</title>
+    <link href="https://poc.example.com/blog/ja/clash/" rel="alternate" type="text/html"/>
+    <id>https://poc.example.com/blog/ja/clash/</id>
+    <published>2026-03-02T00:00:00.000Z</published>
+    <updated>2026-03-02T00:00:00.000Z</updated>
+    <summary>同一スラッグ別キー。</summary>
+    <content type="html"><![CDATA[<p>Japanese page at /ja/clash/ — not a translation.</p>]]></content>
+    <author><name>R8 PoC Author</name></author>
+  </entry>
+  <entry>
+    <title>日本語のみの記事</title>
+    <link href="https://poc.example.com/blog/ja/ja-solo-post/" rel="alternate" type="text/html"/>
+    <id>https://poc.example.com/blog/ja/ja-solo-post/</id>
+    <published>2026-02-11T00:00:00.000Z</published>
+    <updated>2026-02-11T00:00:00.000Z</updated>
+    <summary>ja-only.</summary>
+    <content type="html"><![CDATA[<p>日本語のみ。</p>]]></content>
+    <author><name>R8 PoC Author</name></author>
+  </entry>
+</feed>

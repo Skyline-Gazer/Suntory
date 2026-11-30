@@ -1,30 +1,29 @@
-// per-locale mode: one sitemap integration instance per locale via filenameBase,
-// plus a hand-written master sitemap index endpoint and extra index entries.
-import { LOCALES, localPath } from "../data/posts.js";
+import { LOCALES, ENTRIES, builds, indexable, pagePath, localPath } from "../data/posts.js";
+// each with the shared eligibility filter (PoC variant D).
 import sitemap from "@astrojs/sitemap";
 
 const BASE = process.env.POC_BASE || "/";
 
-function pageUrl(locale, slug) {
+function fullUrl(path) {
 	const normalized = BASE.endsWith("/") ? BASE : `${BASE}/`;
-	return new URL(
-		normalized.replace(/^\//, "") + localPath(locale, slug).replace(/^\//, ""),
-		"https://poc.example.com",
-	).href;
+	return new URL(normalized.replace(/^\//, "") + path.replace(/^\//, ""), "https://poc.example.com").href;
 }
 
-export const perLocaleIntegrations = Object.entries(LOCALES)
-	.filter(([locale, meta]) => meta.prefix !== "" || locale === "en")
-	.map(([locale]) =>
-		sitemap({
-			filenameBase: `sitemap-${locale}`,
-			i18n: undefined,
-			serialize: (item) => {
-				const belongs = locale === "en"
-					? !Object.values(LOCALES).some((m) => m.prefix && item.url.includes(`/${m.prefix}/`))
-					: item.url.includes(`/${LOCALES[locale].prefix}/`);
-				if (!belongs) return undefined;
-				return item;
-			},
-		}),
-	);
+function localeOfPath(url, locale) {
+	const prefix = LOCALES[locale].prefix;
+	return prefix ? url.includes(`/${prefix}/`) : !Object.values(LOCALES).some((m) => m.prefix && url.includes(`/${m.prefix}/`));
+}
+
+export const perLocaleIntegrations = Object.keys(LOCALES).map((locale) =>
+	sitemap({
+		filenameBase: `sitemap-${locale}`,
+		filter: (page) => {
+			if (!localeOfPath(page, locale)) return false;
+			const isHome = page === fullUrl(localPath(locale, ""));
+			const eligible = ENTRIES.some(
+				(e) => builds(e) && indexable(e) && e.locale === locale && page === fullUrl(pagePath(e)),
+			);
+			return eligible || isHome;
+		},
+	}),
+);
