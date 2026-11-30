@@ -6,6 +6,7 @@
 - 独立 worktree：`/home/ian/workspace/Suntory-p4-d`
 - 独占报告：`docs/analysis/2026-11-30-scope-closeout-p4-d.md`
 - 独占证据：`docs/evidence/2026-11-30-scope-closeout-p4-d/`
+- 交付 commit：`e9abac15cd66167f9c25be7cb15652799c2999a9`（evidence commit；最终 metadata commit SHA 见交付回复）
 - 任务性质：docs-only 残余移交与 GitHub 只读对账；**未**创建/修改 Issue、Project、产品代码、冻结输入或其他 worktree；**未**执行 TODO、PoC、SPEC 或 implementation；**未**合并、发布、部署。
 - 上游固定输入：P1 `a4d32fbb38ef3912e0ba699d801bb1c8aa32f225`；P2 `b9f1d003f7cb9b44c2b26bace13abcc5592f423a`；P3 `6185a544d21481a48a83f7d33ac9fec4012d0236`。
 - P4 兄弟输入（committed frozen）：P4-A `07c263a98ae946a362e4173b0d7c3517c4811f41`；P4-B `d95bd0704225ad8d0d31b692d5af6e2b0a0b4aff`；P4-C `d9bb681d2eed125996055dd0db5d056a397333c5`。
@@ -310,7 +311,7 @@
 - 结果：`validation.json` 记录 `status=P4_D_REVIEW_READY`；`validation.log` 逐项 PASS。
 - 复现：连续两次运行 `build_deliverables.py` 后重新生成 `SHA256SUMS`，字节一致（见 `verification/reproducibility.log`）。
 - 范围：`git diff --name-only 422cf31e..HEAD` 仅本报告 + 本证据目录（见 `verification/git-diff-scope.log`）。
-- 远端回读：`verification/remote-readback.txt`。
+- 远端回读：`verification/remote-readback.txt`，本地 `e9abac15` = canonical `e9abac15`（MATCH）。
 
 ## 14. 未解决与未验证
 
