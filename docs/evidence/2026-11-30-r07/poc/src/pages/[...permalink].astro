@@ -1,41 +1,36 @@
 ---
 import { getCollection, render } from "astro:content";
 import {
-  eligibility,
-  mirrorPathForHtmlPath,
-  postHtmlPath,
-  resolveLocale,
-  localePrefix,
+  htmlPostsFor, isEncrypted, llmExportEligible, makeCtx,
+  mirrorPathForHtmlPath, postHtmlPath, resolveLocale, sortPosts,
   type ExportContext,
 } from "../utils/llms-export";
 
+/** D4: HTML publication is independent of LLM export. A page can be publicly
+ * published (HTML exists) while LLM export fully excludes it (no mirror, no
+ * index/aggregate entry, and no discovery links pointing at a missing mirror). */
 export async function getStaticPaths() {
-  const ctx: ExportContext = {
-    siteUrl: "https://example.com",
-    basePath: import.meta.env.BASE_URL.replace(/\/$/, ""),
-    defaultLocale: "en",
-    locales: ["ja"],
-    now: new Date(),
-    indexDescriptionMaxLength: 200,
-    excludeTags: ["secret", "private"],
-    excludeCategories: [],
-  };
+  const ctx: ExportContext = makeCtx();
   const all = await getCollection("posts");
-  return all
-    .filter((post) => eligibility(post, ctx).eligible)
-    .map((post) => {
-      const { locale, slug } = resolveLocale(post.id, ctx);
-      const html = postHtmlPath(slug, locale, ctx);
-      return { params: { permalink: html.replace(/^\//, "").replace(/\/$/, "") }, props: { post, locale, html } };
-    });
+  const published = sortPosts(all.filter((p) => htmlPostsFor([p], resolveLocale(p.id, ctx).locale, ctx).includes(p)));
+  return published.map((post) => {
+    const { locale, slug } = resolveLocale(post.id, ctx);
+    const html = postHtmlPath(slug, locale, ctx);
+    return {
+      params: { permalink: html.replace(/^\//, "").replace(/\/$/, "") },
+      props: { post, locale, html },
+    };
+  });
 }
 
 const { post, locale, html } = Astro.props;
-const enabled = process.env.POIC_DISABLE !== "1";
-const { Content } = await render(post);
+const ctx: ExportContext = makeCtx();
+const enabled = process.env.POIC_DISABLE !== "1" && llmExportEligible(post.data, ctx);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const mirror = base + mirrorPathForHtmlPath(html);
-const describedby = base + `${localePrefix(locale, { defaultLocale: "en" })}/llms.txt`;
+const describedby = base + (ctx.prefixDefaultLocale ? `/${locale}` : (locale === ctx.defaultLocale ? "" : `/${locale}`)) + "/llms.txt";
+const encrypted = isEncrypted(post.data);
+const { Content } = encrypted ? { Content: null } : await render(post);
 ---
 <html lang={locale}>
   <head>
@@ -47,8 +42,9 @@ const describedby = base + `${localePrefix(locale, { defaultLocale: "en" })}/llm
   <body>
     <article>
       <h1>{post.data.title}</h1>
-      <Content />
+      {encrypted
+        ? <p data-encrypted-gate="1">This post is encrypted. Its body is not published as plaintext.</p>
+        : Content ? <Content /> : null}
     </article>
-    {enabled && <p><a href={describedby} rel="describedby">llms.txt</a></p>}
   </body>
 </html>

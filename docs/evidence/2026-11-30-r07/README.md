@@ -1,52 +1,58 @@
-# R7 Evidence Index — 2026-11-30 LLM Content Export
+# R7 Evidence Index — 2026-11-30 LLM Content Export（Closeout Correction D1–D6）
 
-Owner gate: Research Brief @ `a1732e98a7297c2903807ccafd874421dc34fd04` §R7; #3 Matrix v2 acceptance (`ed769139`, round-4 PASS). All content is synthetic except read-only observations of frozen/current product source and their build output.
+Owner gate: #3 Owner Acceptance comment [`7267208979`](https://github.com/Skyline-Gazer/Suntory/issues/3#issuecomment-7267208979) **explicitly lifted Gate A** for #15 (Matrix v2 + C1–C5 `a1732e98` accepted as frozen research input only). Canonical product baseline = `Skyline-Gazer/Suntory@9df2a1a`. `923da07e` evidence below is a **historical reuse candidate source**, NOT current product capability. Controlled spec: Brief @ `a1732e98` §R7. All PoC content is synthetic.
 
 ## grading
 
-- `VERIFIED_STATIC` — source/spec bytes read, no execution needed.
-- `VERIFIED_RUNTIME` — command + output captured (Astro build / validator / curl).
+- `VERIFIED_STATIC` — source/spec bytes read, no execution.
+- `VERIFIED_RUNTIME` — command + exit code + output captured (fresh-directory `npm ci`, builds, validator).
 - `INFERRED` — reasoned from evidence but not directly exercised.
-- `NOT_VERIFIED` — cannot claim; listed in report §10.
+- `NOT_VERIFIED` — cannot claim; listed in report §10 and preserved from first round.
 
-## contents
+## directory map
 
 ### `spec/`
-- `llmstxt.org-index.html/.txt` — v2.1 proposal page (Published 2024-09-03, Modified 2026-11-28), curl 2026-11-30.
-- `llmstxt.org-changes.html/.txt` — v1→v2→v2.1 changes (relative URL + Base URL, H3+, section summaries, discovery link relations).
-- `llmstxt.org-parser-js.html` — official parser demo page (reference-compatible parsing basis).
-- `fetch-manifest.txt` — URLs, date, sha256 of raw HTML.
+llmstxt.org v2.1 index/changes HTML+TXT, parser demo page, `fetch-manifest.txt` (URLs/date/sha256). v1→v2→v2.1 clause history; `llms-full.txt` is a platform convention, not spec text.
 
 ### `audit/`
-- frozen `9df2a1a` `src/pages/llms.txt.ts` (F-69 basis, 133 lines) and Firefly `5de25c40` counterpart; `firefly-diff.txt` — only line 119 differs (password description suppression added by Suntory).
-- current `main@923da07e` llms endpoints + `llms-utils.ts` + `llmsConfig.ts` + types + `post-encryption.ts`.
-- `site-doc-266.txt` — Firefly-Docs `zh/guide/site.md:266` doc anchor (MATCH basis).
-- `astro-version.txt` — npm dist-tag/release verification (Astro 7.4.13).
-
-### `poc/` — isolated Astro 7.4.13 consumer
-- `src/`, `astro.config.mjs`, `package.json`, `tests/verify.mjs`, `scripts/gen-scale.mjs`, `scripts/run-poc.mjs` — reproducible PoC source.
-- Logs: `build-root.log`, `verify-root.log` (1428/1428), `build-blog.log`, `verify-blog.log` (1428/1428 with `POIC_BASE=/blog`), `build-disabled.log`, `build-disabled-404mode.log` (GET-404 writes a 9-byte `dist/llms.txt` — G5), `build-encrypted-nopass.log` (build fails closed), `timing.txt`, `sizes.json`, `hashes.txt`, `artifacts.txt`.
-- `out-*.txt/.md` — representative generated index/aggregate/mirror outputs (head samples).
+- `frozen-9df2a1a-src-pages-llms.txt.ts` — **canonical product baseline** F-69 basis.
+- `firefly-5de25c40-*.ts` + `firefly-diff.txt` — upstream diff (one line: password-description suppression).
+- `reuse-candidate-923da07e-*` — **historical reuse candidate only** (llms endpoints, llms-utils, config, types, post-encryption). Their `llms-full`/filter/cleanup capabilities are NOT product-owned.
+- `site-doc-266.txt` — Firefly-Docs anchor (MATCH basis).
+- `astro-version.txt` — Astro 7.4.13 dist-tag/release verification.
 
 ### `product-builds/`
-- `baseline-9df2a1a-llms.txt` — real frozen product build output; line 22 lists encrypted demo post title+URL (BOM present).
-- `current-llms.txt`, `current-llms-full-sample.txt` — real main build output; 22 public articles, full dump with nondeterministic `Generated on` line, encrypted/draft excluded.
-- `baseline-build.log`, `current-build.log` — build logs (external pre/post steps skipped; llms endpoints independent).
+- `baseline-9df2a1a-llms.txt` + `baseline-build.log` — real canonical baseline build: BOM, 23 links, encrypted demo title+URL listed, no full/mirrors.
+- `reuse-candidate-923da07e-*` — real isolated build of the later branch, for implementation-pattern reference only.
 
-## reproduce
+### `poc/` — self-contained snapshot (D2/D3)
+Single reproduction entry: `npm run reproduce` (→ `scripts/reproduce.mjs`). Snapshot contains `package.json` with **exact direct dep** `astro: "7.4.13"`, full `package-lock.json` (npmjs.org resolved + integrity), `astro.config.mjs`, `src/` (incl. `src/utils/eligibility.mjs` three predicates, `src/utils/ctx.mjs`, `src/utils/llms-export.ts`, endpoints, pages, 9 hand fixtures + generator), `scripts/gen-scale.mjs`, `scripts/reproduce.mjs`, `tests/verify.mjs`, `results/`. No zero-byte files, no duplicate scripts, no hardcoded `/tmp` paths: every path derives from `import.meta.url`.
 
+Reproduce from a **fresh directory with snapshot only**:
 ```bash
-cd <poc dir>
-npm i astro@7.4.13 --no-audit --no-fund
-node scripts/gen-scale.mjs
-npx astro build && node tests/verify.mjs
-POIC_BASE=blog npx astro build && POIC_BASE=/blog node tests/verify.mjs
-POIC_DISABLE=1 npx astro build   # zero artifacts / zero discovery links
-node scripts/run-poc.mjs         # all scenarios and evidence logs
+cp -r docs/evidence/2026-11-30-r07/poc <fresh-dir>
+cd <fresh-dir>
+npm run reproduce
 ```
+`reproduce.mjs` runs `npm ci` itself, then every scenario; writes `results/results.json` (per-step exit codes, assertion counts, artifact SHA-256) and `results/*.log` (stdout/stderr), `results/artifacts-*.sha256`, plus representative `out-*.txt/.md`.
 
-Expected: 1428/1428 on both build modes, `RESULT determinism identical=true`, fail-closed build error present, disabled variant emits no llms artifacts.
+Recorded results (fresh-directory run):
+- root `1228/1228` exit 0; base `/blog` `1228/1228` exit 0; D6 prefixed `1242/1242` exit 0.
+- determinism: root/rebuild artifact SHA-256 maps identical (exit 0).
+- disabled: zero llms artifacts emitted; 404-mode control still writes a stub file (`results/41_build_404mode.log`).
+- fail-closed encryption: expected exit **1** with "Encrypted posts require a non-empty password".
+- stale rename/delete: no stale path or index reference.
+- D4 negative test: `excluded-tag`, `unlisted-post`, `encrypted-post` keep public HTML pages while LLM artifacts fully exclude them and their HTML carries no discovery links; encrypted HTML has no plaintext body.
+- D6: prefixed root `/llms.txt` is discovery-only (`## Locales`, no articles), default export at `/en/`, no root `llms-full.txt`, no language mixing.
 
-## privacy note
+### D1–D6 checkpoints
+- D1: all `923da07e` artifacts named `reuse-candidate-*`; report §2/§3/§4.8/§5/§6.5 relabeled; Native Capability Matrix splits baseline vs candidate.
+- D2: full `package-lock.json` + exact direct version; fresh-dir `npm ci` exit 0.
+- D3: three zero-byte scripts replaced, duplicates/old logs removed, single entry, all scenarios re-run with exit codes/assertion counts/SHA-256.
+- D4: `src/utils/eligibility.mjs` three predicates; validator D4 negative test; report §4.2/§9/R11 boundary.
+- D5: Gate A comment `7267208979` in report §0 and this index.
+- D6: `POIC_PREFIX=1` mode + validator `--prefix`; report §4.1/§5/§10.
 
-All PoC fixture bodies/markers are invented (`MARKER-*`, `SCALE-BODY-END-*`, fake encrypted password). No real password or protected content is used; product build outputs contain only public demo content from the frozen/current trees.
+## preserved NOT_VERIFIED (not expanded this round)
+
+Real agent/crawler consumption; `llms-full.txt` consumer parsing; MDX export fidelity; production MIME/`Link:` header; ten-thousand-post split threshold; product lifecycle contract (R1); final locale URL strategy (R2).

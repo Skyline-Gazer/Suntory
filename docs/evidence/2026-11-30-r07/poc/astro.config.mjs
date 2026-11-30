@@ -6,6 +6,6 @@ export default defineConfig({
   i18n: {
     locales: ["en", "ja"],
     defaultLocale: "en",
-    routing: { prefixDefaultLocale: false },
+    routing: { prefixDefaultLocale: process.env.POIC_PREFIX === "1" },
   },
 });
