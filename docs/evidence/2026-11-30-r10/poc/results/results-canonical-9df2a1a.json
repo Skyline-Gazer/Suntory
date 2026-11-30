@@ -1,0 +1,558 @@
+{
+  "target": "canonical 9df2a1a (Firefly lineage) — Swup baseline",
+  "checks": {
+    "f1_initial_load": {
+      "load_ms": 1592,
+      "requests_total": 55,
+      "js_count": 37,
+      "js_bytes": 439393,
+      "css_count": 3,
+      "css_bytes": 249249,
+      "byType": {
+        "stylesheet": {
+          "count": 3,
+          "bytes": 249249
+        },
+        "document": {
+          "count": 1,
+          "bytes": 370160
+        },
+        "image": {
+          "count": 9,
+          "bytes": 373961
+        },
+        "script": {
+          "count": 37,
+          "bytes": 439393
+        },
+        "font": {
+          "count": 2,
+          "bytes": 35272
+        },
+        "fetch": {
+          "count": 3,
+          "bytes": 374875
+        }
+      }
+    },
+    "f2_nav_payload": {
+      "hover_requests": [
+        {
+          "url": "/archive/",
+          "type": "fetch",
+          "bytes": 335236
+        },
+        {
+          "url": "/categories/",
+          "type": "fetch",
+          "bytes": 304488
+        },
+        {
+          "url": "/tags/",
+          "type": "fetch",
+          "bytes": 314770
+        },
+        {
+          "url": "/series/",
+          "type": "fetch",
+          "bytes": 318310
+        },
+        {
+          "url": "/friends/",
+          "type": "fetch",
+          "bytes": 325415
+        },
+        {
+          "url": "/guestbook/",
+          "type": "fetch",
+          "bytes": 304173
+        },
+        {
+          "url": "/dynamic/",
+          "type": "fetch",
+          "bytes": 314699
+        },
+        {
+          "url": "/projects/",
+          "type": "fetch",
+          "bytes": 322734
+        },
+        {
+          "url": "/gallery/",
+          "type": "fetch",
+          "bytes": 317144
+        },
+        {
+          "url": "/booknav/",
+          "type": "fetch",
+          "bytes": 337264
+        },
+        {
+          "url": "/sponsor/",
+          "type": "fetch",
+          "bytes": 308959
+        },
+        {
+          "url": "/about/",
+          "type": "fetch",
+          "bytes": 305291
+        },
+        {
+          "url": "/archive/?category=%E6%96%87%E7%AB%A0%E7%A4%BA%E4%BE%8B",
+          "type": "fetch",
+          "bytes": 335236
+        },
+        {
+          "url": "/rss/",
+          "type": "fetch",
+          "bytes": 309671
+        },
+        {
+          "url": "/archive/?category=%E5%8D%9A%E5%AE%A2%E6%8C%87%E5%8D%97",
+          "type": "fetch",
+          "bytes": 335236
+        },
+        {
+          "url": "/posts/firefly/",
+          "type": "fetch",
+          "bytes": 354657
+        },
+        {
+          "url": "/archive/?tag=Markdown",
+          "type": "fetch",
+          "bytes": 335236
+        },
+        {
+          "url": "/archive/?tag=Firefly",
+          "type": "fetch",
+          "bytes": 335236
+        },
+        {
+          "url": "/archive/?tag=%E5%8D%9A%E5%AE%A2",
+          "type": "fetch",
+          "bytes": 335236
+        },
+        {
+          "url": "/dynamic/",
+          "type": "fetch",
+          "bytes": 314699
+        },
+        {
+          "url": "/dynamic/",
+          "type": "fetch",
+          "bytes": 314699
+        }
+      ],
+      "click_requests": [
+        {
+          "url": "/posts/code-examples/",
+          "type": "fetch",
+          "bytes": 526124
+        },
+        {
+          "url": "/posts/guide/firefly-layout-system/",
+          "type": "fetch",
+          "bytes": 406964
+        },
+        {
+          "url": "/posts/guide/firefly-wiki-link/",
+          "type": "fetch",
+          "bytes": 373773
+        },
+        {
+          "url": "/posts/guide/",
+          "type": "fetch",
+          "bytes": 371508
+        },
+        {
+          "url": "/posts/encrypted-demo/",
+          "type": "fetch",
+          "bytes": 490431
+        }
+      ],
+      "html_fetches_total": 1,
+      "landed_url": "http://127.0.0.1:4394/archive/"
+    },
+    "f5a_leak_post_archive": {
+      "listeners_before_8cycles": {
+        "window": {
+          "total": 56,
+          "byType": {
+            "load": 1,
+            "bannerCarouselChange": 1,
+            "wallpaperModeChange": 5,
+            "bg-player-toggle": 1,
+            "fm:init": 2,
+            "fm:track": 2,
+            "fm:play-state": 3,
+            "fm:time": 2,
+            "fm:volume": 2,
+            "fm:mode": 2,
+            "fm:lyrics": 3,
+            "fm:lrc-index": 3,
+            "fm:error": 2,
+            "resize": 6,
+            "theme-change": 2,
+            "bg-player-state-change": 1,
+            "popstate": 5,
+            "hashchange": 3,
+            "beforeunload": 1,
+            "pagehide": 1,
+            "layoutChange": 1,
+            "keydown": 1,
+            "sakuraToggle": 1,
+            "scroll": 4,
+            "fullscreenLayoutChange": 1
+          }
+        },
+        "document": {
+          "total": 73,
+          "byType": {
+            "reset": 1,
+            "keydown": 3,
+            "touchstart": 1,
+            "touchend": 1,
+            "astro:before-swap": 1,
+            "click": 13,
+            "swup:contentReplaced": 13,
+            "astro:page-load": 14,
+            "swup:enable": 5,
+            "DOMContentLoaded": 4,
+            "pagefindready": 1,
+            "pagefindloaderror": 1,
+            "swup:content:replace": 3,
+            "swup:page:view": 1,
+            "password:decrypted": 6,
+            "visibilitychange": 2,
+            "astro:before-preparation": 1,
+            "dynamic-gallery:ready": 1,
+            "swup:visit:start": 1
+          }
+        },
+        "document.body": {
+          "total": 1,
+          "byType": {
+            "click": 1
+          }
+        },
+        "document.documentElement": {
+          "total": 4,
+          "byType": {
+            "mouseenter": 1,
+            "touchstart": 1,
+            "focus": 1,
+            "click": 1
+          }
+        }
+      },
+      "listeners_after_8cycles": {
+        "window": {
+          "total": 88,
+          "byType": {
+            "load": 1,
+            "bannerCarouselChange": 1,
+            "wallpaperModeChange": 21,
+            "bg-player-toggle": 1,
+            "fm:init": 2,
+            "fm:track": 2,
+            "fm:play-state": 3,
+            "fm:time": 2,
+            "fm:volume": 2,
+            "fm:mode": 2,
+            "fm:lyrics": 3,
+            "fm:lrc-index": 3,
+            "fm:error": 2,
+            "resize": 6,
+            "theme-change": 2,
+            "bg-player-state-change": 17,
+            "popstate": 5,
+            "hashchange": 3,
+            "beforeunload": 1,
+            "pagehide": 1,
+            "layoutChange": 1,
+            "keydown": 1,
+            "sakuraToggle": 1,
+            "scroll": 4,
+            "fullscreenLayoutChange": 1
+          }
+        },
+        "document": {
+          "total": 249,
+          "byType": {
+            "reset": 1,
+            "keydown": 3,
+            "touchstart": 1,
+            "touchend": 1,
+            "astro:before-swap": 1,
+            "click": 61,
+            "swup:contentReplaced": 45,
+            "astro:page-load": 46,
+            "swup:enable": 5,
+            "DOMContentLoaded": 36,
+            "pagefindready": 1,
+            "pagefindloaderror": 1,
+            "swup:content:replace": 19,
+            "swup:page:view": 1,
+            "password:decrypted": 22,
+            "visibilitychange": 2,
+            "astro:before-preparation": 1,
+            "dynamic-gallery:ready": 1,
+            "swup:visit:start": 1
+          }
+        },
+        "document.body": {
+          "total": 1,
+          "byType": {
+            "click": 1
+          }
+        },
+        "document.documentElement": {
+          "total": 4,
+          "byType": {
+            "mouseenter": 1,
+            "touchstart": 1,
+            "focus": 1,
+            "click": 1
+          }
+        }
+      },
+      "final_url": "http://127.0.0.1:4394/posts/code-examples/"
+    },
+    "f5b_leak_home_archive": {
+      "listeners_before_8cycles": {
+        "window": {
+          "total": 58,
+          "byType": {
+            "load": 1,
+            "bannerCarouselChange": 1,
+            "wallpaperModeChange": 5,
+            "bg-player-toggle": 1,
+            "fm:init": 2,
+            "fm:track": 2,
+            "fm:play-state": 3,
+            "fm:time": 2,
+            "fm:volume": 2,
+            "fm:mode": 2,
+            "fm:lyrics": 3,
+            "fm:lrc-index": 3,
+            "fm:error": 2,
+            "resize": 8,
+            "bg-player-state-change": 1,
+            "layoutChange": 2,
+            "theme-change": 2,
+            "popstate": 5,
+            "hashchange": 2,
+            "beforeunload": 1,
+            "pagehide": 1,
+            "keydown": 1,
+            "sakuraToggle": 1,
+            "scroll": 4,
+            "fullscreenLayoutChange": 1
+          }
+        },
+        "document": {
+          "total": 76,
+          "byType": {
+            "reset": 1,
+            "keydown": 4,
+            "touchstart": 1,
+            "touchend": 1,
+            "astro:before-swap": 1,
+            "swup:contentReplaced": 12,
+            "astro:page-load": 13,
+            "swup:enable": 5,
+            "DOMContentLoaded": 6,
+            "click": 12,
+            "swup:content:replace": 3,
+            "swup:page:view": 1,
+            "visibilitychange": 3,
+            "astro:after-swap": 1,
+            "pagefindready": 1,
+            "pagefindloaderror": 1,
+            "input": 1,
+            "password:decrypted": 6,
+            "astro:before-preparation": 1,
+            "dynamic-gallery:ready": 1,
+            "swup:visit:start": 1
+          }
+        },
+        "document.body": {
+          "total": 0,
+          "byType": {}
+        },
+        "document.documentElement": {
+          "total": 4,
+          "byType": {
+            "mouseenter": 1,
+            "touchstart": 1,
+            "focus": 1,
+            "click": 1
+          }
+        }
+      },
+      "listeners_after_8cycles": {
+        "window": {
+          "total": 90,
+          "byType": {
+            "load": 1,
+            "bannerCarouselChange": 1,
+            "wallpaperModeChange": 21,
+            "bg-player-toggle": 1,
+            "fm:init": 2,
+            "fm:track": 2,
+            "fm:play-state": 3,
+            "fm:time": 2,
+            "fm:volume": 2,
+            "fm:mode": 2,
+            "fm:lyrics": 3,
+            "fm:lrc-index": 3,
+            "fm:error": 2,
+            "resize": 8,
+            "bg-player-state-change": 17,
+            "layoutChange": 2,
+            "theme-change": 2,
+            "popstate": 5,
+            "hashchange": 2,
+            "beforeunload": 1,
+            "pagehide": 1,
+            "keydown": 1,
+            "sakuraToggle": 1,
+            "scroll": 4,
+            "fullscreenLayoutChange": 1
+          }
+        },
+        "document": {
+          "total": 268,
+          "byType": {
+            "reset": 1,
+            "keydown": 4,
+            "touchstart": 1,
+            "touchend": 1,
+            "astro:before-swap": 1,
+            "swup:contentReplaced": 44,
+            "astro:page-load": 45,
+            "swup:enable": 5,
+            "DOMContentLoaded": 54,
+            "click": 60,
+            "swup:content:replace": 19,
+            "swup:page:view": 1,
+            "visibilitychange": 3,
+            "astro:after-swap": 1,
+            "pagefindready": 1,
+            "pagefindloaderror": 1,
+            "input": 1,
+            "password:decrypted": 22,
+            "astro:before-preparation": 1,
+            "dynamic-gallery:ready": 1,
+            "swup:visit:start": 1
+          }
+        },
+        "document.body": {
+          "total": 0,
+          "byType": {}
+        },
+        "document.documentElement": {
+          "total": 4,
+          "byType": {
+            "mouseenter": 1,
+            "touchstart": 1,
+            "focus": 1,
+            "click": 1
+          }
+        }
+      },
+      "final_url": "http://127.0.0.1:4394/"
+    },
+    "f6_scroll_restore": {
+      "archive_scrolled_to": 1000,
+      "archive_back_scroll": 0,
+      "post_url": "http://127.0.0.1:4394/posts/code-examples/",
+      "home_scrolled_to": 1000,
+      "home_back_scroll": 0,
+      "url_after_back": "http://127.0.0.1:4394/"
+    },
+    "f7_theme": {
+      "before": {
+        "dark": false,
+        "theme": null
+      },
+      "toggled": {
+        "dark": true,
+        "theme": "dark"
+      },
+      "after_swup_nav": {
+        "dark": true,
+        "theme": "dark",
+        "hue": "165"
+      }
+    },
+    "f8_nojs": {
+      "home": {
+        "text_len": 1798,
+        "main_readable": true
+      },
+      "post": {
+        "text_len": 8876
+      }
+    },
+    "f9_reduced_motion": {
+      "media": true,
+      "container_transition": "0.12s, 0.12s",
+      "scroll_behavior": "smooth"
+    },
+    "f10_axe": {
+      "home": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 92
+        }
+      ],
+      "post": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 114
+        }
+      ],
+      "home_passes": 28,
+      "post_passes": 33
+    },
+    "f11_mobile": {
+      "js_bytes": 380837,
+      "js_count": 35,
+      "horizontal_overflow_px": 0
+    },
+    "f12_keyboard_focus": {
+      "first_tab": {
+        "tag": "A",
+        "text": "Firefly Blog",
+        "href": "/"
+      },
+      "after_enter_nav": {
+        "active": "BODY",
+        "url": "/archive/",
+        "title": "归档 - Firefly"
+      }
+    },
+    "f13_nav_timing_4x": [
+      {
+        "wall_ms": 1268,
+        "inpage_ms": 1412
+      },
+      {
+        "wall_ms": 1787,
+        "inpage_ms": 1142
+      },
+      {
+        "wall_ms": 1616,
+        "inpage_ms": 1214
+      },
+      {
+        "wall_ms": 1532,
+        "inpage_ms": 1084
+      }
+    ]
+  },
+  "errors": {}
+}

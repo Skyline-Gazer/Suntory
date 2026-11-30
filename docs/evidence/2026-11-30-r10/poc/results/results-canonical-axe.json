@@ -1,0 +1,55 @@
+{
+  "target": "canonical 9df2a1a axe detail",
+  "checks": {
+    "/": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 92,
+          "sample_targets": [
+            ".mb-4.gap-4.flex-col > .p-3.onload-animation.card-base > .px-2 > .mb-2\\.5.text-neutral-400.text-center",
+            ".mb-4.gap-4.flex-col > widget-layout[data-id=\"announcement\"][data-is-collapsed=\"undefined\"][data-use-expanded-button-spacing=\"false\"] > .collapse-wrapper.px-4[data-astro-cid-feazkes2=\"\"] > div > .gap-3.justify-between.items-center > div > .transition-transform[target=\"_self\"][href$=\"about/\"]",
+            "#music-widget-486kdsn > .px-1.gap-2.mb-2 > .flex-1.min-w-0.flex-col > .h-5.gap-3.text-neutral-400 > .font-mono.text-\\[10px\\][aria-live=\"polite\"] > .current-time[data-astro-cid-h2szdtt3=\"\"]",
+            "#music-widget-486kdsn > .px-1.gap-2.mb-2 > .flex-1.min-w-0.flex-col > .h-5.gap-3.text-neutral-400 > .font-mono.text-\\[10px\\][aria-live=\"polite\"] > .total-time[data-astro-cid-h2szdtt3=\"\"]",
+            "#left-sidebar-sticky > widget-layout[data-id=\"categories\"][data-is-collapsed=\"false\"][data-use-expanded-button-spacing=\"false\"] > .collapse-wrapper.px-4[data-astro-cid-feazkes2=\"\"] > .bg-none.pl-2.hover\\:pl-3:nth-child(1) > .mr-2.min-w-0.justify-between > .ml-4.min-w-8.dark\\:text-\\(--deep-text\\)",
+            "#left-sidebar-sticky > widget-layout[data-id=\"tags\"][data-is-collapsed=\"true\"][data-use-expanded-button-spacing=\"true\"] > .collapsed.collapse-wrapper.px-4 > .tags-container[data-astro-cid-iahrlnn4=\"\"] > .py-1\\.5.tag-item[href=\"/archive/?tag=Firefly\"]",
+            "#left-sidebar-sticky > widget-layout[data-id=\"tags\"][data-is-collapsed=\"true\"][data-use-expanded-button-spacing=\"true\"] > .collapsed.collapse-wrapper.px-4 > .tags-container[data-astro-cid-iahrlnn4=\"\"] > .py-1\\.5.tag-item[href=\"/archive/?tag=KaTeX\"]",
+            "#left-sidebar-sticky > widget-layout[data-id=\"tags\"][data-is-collapsed=\"true\"][data-use-expanded-button-spacing=\"true\"] > .collapsed.collapse-wrapper.px-4 > .tags-container[data-astro-cid-iahrlnn4=\"\"] > .py-1\\.5.tag-item[href=\"/archive/?tag=Markdown\"]"
+          ],
+          "sample_html": [
+            "<div class=\"text-center text-neutral-400 mb-2.5 transition\">Hello, I'm XiaYe.</div>",
+            "<a href=\"/about/\" target=\"_self\" class=\"btn-regular rounded-lg px-3 py-1.5 text-sm font-medium activ",
+            "<span class=\"current-time\" data-astro-cid-h2szdtt3=\"\">0:00</span>"
+          ]
+        }
+      ],
+      "passes": 28
+    },
+    "/posts/code-examples/": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 114,
+          "sample_targets": [
+            ".mb-4.gap-4.flex-col > .p-3.card-base.onload-animation > .px-2 > .mb-2\\.5.text-neutral-400.text-center",
+            ".mb-4.gap-4.flex-col > widget-layout[data-id=\"announcement\"][data-is-collapsed=\"undefined\"][data-use-expanded-button-spacing=\"false\"] > .collapse-wrapper.px-4[data-astro-cid-feazkes2=\"\"] > div > .gap-3.justify-between.items-center > div > .btn-regular[target=\"_self\"][href$=\"about/\"]",
+            "#music-widget-nkhb3kn > .px-1.mb-2.gap-2 > .flex-1.min-w-0.flex-col > .h-5.text-neutral-400.gap-3 > .font-mono.text-\\[10px\\].gap-1 > .current-time[data-astro-cid-h2szdtt3=\"\"]",
+            "#music-widget-nkhb3kn > .px-1.mb-2.gap-2 > .flex-1.min-w-0.flex-col > .h-5.text-neutral-400.gap-3 > .font-mono.text-\\[10px\\].gap-1 > .total-time[data-astro-cid-h2szdtt3=\"\"]",
+            "#left-sidebar-sticky > widget-layout[data-id=\"categories\"][data-is-collapsed=\"false\"][data-use-expanded-button-spacing=\"false\"] > .collapse-wrapper.px-4[data-astro-cid-feazkes2=\"\"] > .bg-none.pl-2.hover\\:pl-3:nth-child(1) > .mr-2.min-w-0.justify-between > .ml-4.min-w-8.dark\\:text-\\(--deep-text\\)",
+            "#left-sidebar-sticky > widget-layout[data-id=\"tags\"][data-is-collapsed=\"true\"][data-use-expanded-button-spacing=\"true\"] > .collapsed.collapse-wrapper.px-4 > .tags-container[data-astro-cid-iahrlnn4=\"\"] > .tag-item.py-1\\.5[href=\"/archive/?tag=Firefly\"]",
+            "#left-sidebar-sticky > widget-layout[data-id=\"tags\"][data-is-collapsed=\"true\"][data-use-expanded-button-spacing=\"true\"] > .collapsed.collapse-wrapper.px-4 > .tags-container[data-astro-cid-iahrlnn4=\"\"] > .tag-item.py-1\\.5[href=\"/archive/?tag=KaTeX\"]",
+            "#left-sidebar-sticky > widget-layout[data-id=\"tags\"][data-is-collapsed=\"true\"][data-use-expanded-button-spacing=\"true\"] > .collapsed.collapse-wrapper.px-4 > .tags-container[data-astro-cid-iahrlnn4=\"\"] > .tag-item.py-1\\.5[href=\"/archive/?tag=Markdown\"]"
+          ],
+          "sample_html": [
+            "<div class=\"text-center text-neutral-400 mb-2.5 transition\">Hello, I'm XiaYe.</div>",
+            "<a href=\"/about/\" target=\"_self\" class=\"btn-regular rounded-lg px-3 py-1.5 text-sm font-medium activ",
+            "<span class=\"current-time\" data-astro-cid-h2szdtt3=\"\">0:00</span>"
+          ]
+        }
+      ],
+      "passes": 33
+    }
+  }
+}
