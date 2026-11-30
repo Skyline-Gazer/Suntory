@@ -1,0 +1,282 @@
+{
+  "status": "P4_A_REVIEW_READY",
+  "checks_total": 42,
+  "checks_passed": 42,
+  "failed": [],
+  "checks": [
+    {
+      "id": "V1",
+      "name": "82 IDs unique/complete F-01..F-82",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V2",
+      "name": "58 KEEP/15 OPTIONAL/8 REMOVE/1 DOC_ONLY disjoint",
+      "result": "PASS",
+      "detail": "KEEP=58 DOC_ONLY=['F-73']"
+    },
+    {
+      "id": "V3",
+      "name": "KEEP set == Owner register",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V4",
+      "name": "20 Delta IDs with exact directions",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V5",
+      "name": "Delta decision == final scope",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V6",
+      "name": "Delta p2/p3 consistency columns present & no MISMATCH",
+      "result": "PASS",
+      "detail": "p2 mismatch rows=[]"
+    },
+    {
+      "id": "V7",
+      "name": "OPTIONAL register 15 rows == OPTIONAL set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V8",
+      "name": "OPTIONAL default off everywhere",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V9",
+      "name": "NEG-OPT negative assertion IDs present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V10",
+      "name": "OPTIONAL disabled behavior + assertion non-empty",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V11",
+      "name": "F-40 local-only, external service forbidden",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V12",
+      "name": "F-55 OPEN shape, default off, two-state, SEC-R11-02 gate",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V13",
+      "name": "F-71 provider two-state evidence",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V14",
+      "name": "Activation classes recorded for all 15",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V15",
+      "name": "Removal register 8 rows == REMOVE set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V16",
+      "name": "F-34 legacy fail-closed mandatory (no auto-public/decrypt)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V17",
+      "name": "F-50 encrypted album assets fail-closed + article image pipeline protected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V18",
+      "name": "F-60 sakura-exclusive boundary protects F-25/F-66/reduced-motion",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V19",
+      "name": "F-48/F-70 do not touch F-82 or feed sanitizer",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V20",
+      "name": "F-63 removal keeps F-71 SRI/pin (SEC-R11-07) and no random DOM id",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V21",
+      "name": "F-61/F-62 no CDN/model requests + licensing record",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V22",
+      "name": "All removal rows carry open SEC/obligation or explicit none; none claims closure",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V23",
+      "name": "F-44/F-57 KEEP provider none (SEC-R11-11 erratum)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V24",
+      "name": "F-71 stays OPTIONAL",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V25",
+      "name": "F-82 KEEP with OD-07 OPEN note",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V26",
+      "name": "F-29 KEEP with OD-10 OPEN note",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V27",
+      "name": "F-40 OPTIONAL preserved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V28",
+      "name": "Integrated trim impact 82 rows, decision == scope",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V29",
+      "name": "F-55 impact unified (OPEN mode)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V30",
+      "name": "Errata disposition covers E-P4A-01..10 with non-empty fields",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V31",
+      "name": "Errata statuses valid (no silent closure)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V32",
+      "name": "F-55 mode erratum + P1 UX-routing erratum recorded",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V33",
+      "name": "P3 filter erratum resolved with 36+2=38 claim",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V34-P1",
+      "name": "source manifest binds P1 SHA",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V34-P2",
+      "name": "source manifest binds P2 SHA",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V34-P3",
+      "name": "source manifest binds P3 SHA",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V34-base",
+      "name": "source manifest binds base SHA",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V34-Owner Decision",
+      "name": "source manifest binds Owner Decision SHA",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V34-P1 freeze",
+      "name": "source manifest binds P1 freeze SHA",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V34-P2 freeze",
+      "name": "source manifest binds P2 freeze SHA",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V34-P3 freeze",
+      "name": "source manifest binds P3 freeze SHA",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V35",
+      "name": "No PASS/CLOSED claim for any SEC in registers",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "frozen_input_facts": {
+    "p2_optional_file_sha256": "232e816b3f35b5def73257a4d6893ef75c0c2132415b9ae928eb1f823c5262ce",
+    "p2_optional_file_sha_expected": "232e816b3f35b5def73257a4d6893ef75c0c2132415b9ae928eb1f823c5262ce",
+    "p1_matrix_rows": 82,
+    "p1_ids_complete": true,
+    "p2_rows": 82,
+    "p2_decision_matches_p1": 82,
+    "p2_decision_mismatches": [],
+    "p3_delta_rows": 20,
+    "p3_delta_matches_p1": 20,
+    "p3_delta_mismatches": [],
+    "p2_removal_set_matches": true,
+    "p3_opt_set_matches_optional": true,
+    "p2_opt_set_matches_optional": true,
+    "p3_filter_ordinary": 36,
+    "p3_filter_split": [
+      "641",
+      "32"
+    ],
+    "p3_filter_total": 38,
+    "p3_filter_expected": 38
+  }
+}

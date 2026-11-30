@@ -1,0 +1,22 @@
+name	path_or_reference	sha256_or_git_sha	readback_method	note
+P4-A base / Product Trim Proposal	git commit 422cf31e7aa0b4d5dda851062f13c31a34928b59	422cf31e7aa0b4d5dda851062f13c31a34928b59	git rev-parse	docs-only 提案基线；82 行 PROPOSED
+P1 frozen (authority)	research/scope-closeout-p1 @ a4d32fbb38ef3912e0ba699d801bb1c8aa32f225	a4d32fbb38ef3912e0ba699d801bb1c8aa32f225	git ls-remote + local worktree	Feature Scope / Delta / Trim Impact 权威；worktree: Suntory-p1
+P2 frozen	research/scope-closeout-p2 @ b9f1d003f7cb9b44c2b26bace13abcc5592f423a	b9f1d003f7cb9b44c2b26bace13abcc5592f423a	git ls-remote + local worktree	安全/架构/PoC 收口；worktree: Suntory-p2
+P3 frozen	research/scope-closeout-p3 @ 6185a544d21481a48a83f7d33ac9fec4012d0236	6185a544d21481a48a83f7d33ac9fec4012d0236	git ls-remote + local worktree	上游 Issue/PR 重映射；worktree: ~/.omp/wt/research-scope-closeout-p3-Suntory
+Owner Decision register	issues/3#issuecomment-7273847004	7273847004	gh api	58 KEEP/15 OPTIONAL/8 REMOVE/1 DOC_ONLY；TRIM-TODO-01..07
+P1 Freeze	issues/3#issuecomment-7279694960	7279694960	gh api	P1 PASS/FREEZE；D1–D4 accepted
+P2 Freeze	issues/3#issuecomment-7279776008	7279776008	gh api	P2 PASS/FREEZE；binding errata
+P3 Freeze	issues/3#issuecomment-7279996046	7279996046	gh api	FREEZE WITH BINDING ERRATA
+P1 final-feature-decision-matrix.tsv	docs/evidence/2026-11-30-scope-closeout-p1/final-feature-decision-matrix.tsv @ a4d32fbb38ef3912e0ba699d801bb1c8aa32f225	a4d32fbb38ef3912e0ba699d801bb1c8aa32f225	本地 worktree 读取	82 行权威分类
+P1 proposal-owner-delta.tsv	docs/evidence/2026-11-30-scope-closeout-p1/proposal-owner-delta.tsv @ a4d32fbb38ef3912e0ba699d801bb1c8aa32f225	a4d32fbb38ef3912e0ba699d801bb1c8aa32f225	本地 worktree 读取	20 Delta 权威
+P1 trim-impact-matrix.tsv	docs/evidence/2026-11-30-scope-closeout-p1/trim-impact-matrix.tsv @ a4d32fbb38ef3912e0ba699d801bb1c8aa32f225	a4d32fbb38ef3912e0ba699d801bb1c8aa32f225	本地 worktree 读取	82 行影响权威
+P2 feature-scope-reconciliation.tsv	docs/evidence/2026-11-30-scope-closeout-p2/feature-scope-reconciliation.tsv @ b9f1d003f7cb9b44c2b26bace13abcc5592f423a	b9f1d003f7cb9b44c2b26bace13abcc5592f423a	本地 worktree 读取	82 行一致性核对
+P2 removal-feature-register.tsv	docs/evidence/2026-11-30-scope-closeout-p2/removal-feature-register.tsv @ b9f1d003f7cb9b44c2b26bace13abcc5592f423a	b9f1d003f7cb9b44c2b26bace13abcc5592f423a	本地 worktree 读取	8 REMOVE 面
+P2 optional-activation-register.tsv	docs/evidence/2026-11-30-scope-closeout-p2/optional-activation-register.tsv @ b9f1d003f7cb9b44c2b26bace13abcc5592f423a	232e816b3f35b5def73257a4d6893ef75c0c2132415b9ae928eb1f823c5262ce	sha256sum	冻结 P2 文件实测哈希 = P3 登记 232e816b…；P2 accepted SHA 绑定为 b9f1d003f7cb9b44c2b26bace13abcc5592f423a
+P3 optional-activation-register.tsv	docs/evidence/2026-11-30-scope-closeout-p3/optional-activation-register.tsv @ 6185a544d21481a48a83f7d33ac9fec4012d0236	6185a544d21481a48a83f7d33ac9fec4012d0236	本地 worktree 读取	15 行禁用行为/负向断言
+P3 upstream-scope-delta.tsv	docs/evidence/2026-11-30-scope-closeout-p3/upstream-scope-delta.tsv @ 6185a544d21481a48a83f7d33ac9fec4012d0236	6185a544d21481a48a83f7d33ac9fec4012d0236	本地 worktree 读取	20 Delta 一致性核对
+P3 upstream-pr-scope-remapping.tsv	docs/evidence/2026-11-30-scope-closeout-p3/upstream-pr-scope-remapping.tsv @ 6185a544d21481a48a83f7d33ac9fec4012d0236	6185a544d21481a48a83f7d33ac9fec4012d0236	本地 worktree 读取	557 行；E-P4A-08 表达式实测数据源
+Matrix v2	docs/evidence/2026-11-29-g3-cross-audit @ ed769139d4cd8145c45d95013df5711a51dae592	ed769139d4cd8145c45d95013df5711a51dae592	冻结引用	82 Feature ID 来源
+Product baseline	Skyline-Gazer/Suntory main @ 9df2a1a2ebe895c277ea267434476acff7758fd6	9df2a1a2ebe895c277ea267434476acff7758fd6	冻结引用	静态事实源
+Firefly upstream	CuteLeaf/Firefly @ 5de25c40cf3778451107dd2508e869536dac27ad	5de25c40cf3778451107dd2508e869536dac27ad	冻结引用	上游基线
+ICR freeze	research/integrated-cross-review @ 40b52ec33e75250cd5418921227ac16cc5849ec1	40b52ec33e75250cd5418921227ac16cc5849ec1	冻结引用	OD/ICR-OD 记录来源
