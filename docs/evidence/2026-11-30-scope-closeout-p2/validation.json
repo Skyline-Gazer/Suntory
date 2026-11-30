@@ -1,0 +1,207 @@
+{
+  "status": "P2_REVIEW_READY",
+  "branch": "research/scope-closeout-p2",
+  "base_sha": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
+  "canonical_remote": "https://github.com/Skyline-Gazer/Suntory",
+  "generated_at_utc": "2026-11-30T09:39:14Z",
+  "counts": {
+    "features": 82,
+    "keep": 58,
+    "optional": 15,
+    "remove": 8,
+    "doc_only": 1,
+    "security_gates": 39,
+    "icr_decisions": 25,
+    "rh_records": 34,
+    "residual_records": 112,
+    "icr_e_records": 4,
+    "native_capabilities": 50,
+    "shared_poc_rows": 16,
+    "encryption_impact_rows": 15,
+    "removal_features": 8,
+    "pre_poc_decisions": 33
+  },
+  "checks": [
+    {
+      "check": "feature_id_set",
+      "result": "PASS",
+      "detail": "82/82; missing=[] extra=[]"
+    },
+    {
+      "check": "feature_owner_counts",
+      "result": "PASS",
+      "detail": "{'KEEP': 58, 'OPTIONAL': 15, 'REMOVE': 8, 'KEEP_DOC_ONLY': 1}"
+    },
+    {
+      "check": "feature_owner_disjoint",
+      "result": "PASS",
+      "detail": "rows=82 decisions=['KEEP', 'KEEP_DOC_ONLY', 'OPTIONAL', 'REMOVE']"
+    },
+    {
+      "check": "feature_owner_changes",
+      "result": "PASS",
+      "detail": "20 changed vs proposal"
+    },
+    {
+      "check": "security_gate_set",
+      "result": "PASS",
+      "detail": "39/39; missing=[] extra=[]"
+    },
+    {
+      "check": "security_gate_count",
+      "result": "PASS",
+      "detail": "39 rows"
+    },
+    {
+      "check": "security_no_pass",
+      "result": "PASS",
+      "detail": "{'APPLICABLE_NOT_PASSED': 29, 'OWNER_DECISION_REQUIRED': 1, 'DEFERRED_NOT_PASSED': 2, 'REMOVAL_VERIFICATION_REQUIRED': 1, 'NOT_APPLICABLE_NOT_PASSED': 6}"
+    },
+    {
+      "check": "security_applicability_counts",
+      "result": "PASS",
+      "detail": "{'REQUIRED_SECURITY': 22, 'OWNER_SCOPE_DEPENDENT': 1, 'REQUIRED_ARCH': 7, 'DEFERRED': 2, 'REMOVAL_VERIFICATION': 1, 'NOT_APPLICABLE_WITH_REASON': 6}"
+    },
+    {
+      "check": "icr_decision_set",
+      "result": "PASS",
+      "detail": "25/25; missing=[] extra=[]"
+    },
+    {
+      "check": "icr_decision_count",
+      "result": "PASS",
+      "detail": "25 rows"
+    },
+    {
+      "check": "icr_blocking_counts",
+      "result": "PASS",
+      "detail": "{'BLOCKS_SHARED_POC': 2, 'DEFER_TO_MIGRATION': 2, 'DEFER_TO_IMPL': 8, 'N/A_SCOPE_REMOVED': 2, 'BLOCKS_SPEC': 7, 'POC_DEPENDENT': 2, 'DEFER_TO_RELEASE': 1, 'DEFERRED': 1}"
+    },
+    {
+      "check": "icr_no_approval",
+      "result": "PASS",
+      "detail": "no decision marked PASS/APPROVED"
+    },
+    {
+      "check": "residual_set",
+      "result": "PASS",
+      "detail": "112/112; missing=[] extra=[]"
+    },
+    {
+      "check": "residual_count",
+      "result": "PASS",
+      "detail": "112 rows"
+    },
+    {
+      "check": "residual_class_counts",
+      "result": "PASS",
+      "detail": "{'residual': 34, 'security': 35, 'conflict': 8, 'owner-decision': 8, 'errata': 9, 'backlog': 8, 'unknown': 10}"
+    },
+    {
+      "check": "residual_no_silent_close",
+      "result": "PASS",
+      "detail": "no SILENT_DROP disposition"
+    },
+    {
+      "check": "icr_e1_e4",
+      "result": "PASS",
+      "detail": "4 rows"
+    },
+    {
+      "check": "shared_poc_rows",
+      "result": "PASS",
+      "detail": "16 rows"
+    },
+    {
+      "check": "sp07_split",
+      "result": "PASS",
+      "detail": "SP-07-BASE and SP-07-INCR present"
+    },
+    {
+      "check": "encryption_impact_rows",
+      "result": "PASS",
+      "detail": "15 rows"
+    },
+    {
+      "check": "encryption_impact_categories",
+      "result": "PASS",
+      "detail": "all A–E fields populated"
+    },
+    {
+      "check": "native_capability_rows",
+      "result": "PASS",
+      "detail": "50 rows"
+    },
+    {
+      "check": "removal_feature_rows",
+      "result": "PASS",
+      "detail": "8 rows"
+    },
+    {
+      "check": "pre_poc_register",
+      "result": "PASS",
+      "detail": "{'ICR_25': 25, 'P2_NEW': 8}"
+    },
+    {
+      "check": "pre_poc_hard_blockers",
+      "result": "PASS",
+      "detail": "2 product decisions + 1 authorization"
+    },
+    {
+      "check": "source_objects_present",
+      "result": "PASS",
+      "detail": "missing=[]"
+    },
+    {
+      "check": "source_reference_integrity",
+      "result": "PASS",
+      "detail": "unresolved=[]"
+    },
+    {
+      "check": "remote_frozen_refs",
+      "result": "PASS",
+      "detail": "15/15 refs read"
+    },
+    {
+      "check": "exclusive_worktree_paths",
+      "result": "PASS",
+      "detail": "unexpected=[]"
+    },
+    {
+      "check": "no_false_pass_or_approval",
+      "result": "PASS",
+      "detail": "offenders=[]"
+    }
+  ],
+  "remote_readback": {
+    "refs/heads/audit-and-analysis": "a1732e98a7297c2903807ccafd874421dc34fd04",
+    "refs/heads/main": "9df2a1a2ebe895c277ea267434476acff7758fd6",
+    "refs/heads/research/integrated-cross-review": "40b52ec33e75250cd5418921227ac16cc5849ec1",
+    "refs/heads/research/product-trim-decision": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
+    "refs/heads/research/r01": "181722bb3c4c5e334a15f7de88d9bc7135eab618",
+    "refs/heads/research/r02": "34b4670c4c20b758fd015126c27f851979f809e3",
+    "refs/heads/research/r03": "93b087105f8c82189b1deb6a3f570f615ab1b7ee",
+    "refs/heads/research/r04": "3fe0da7a3cd96cec4a99e8389fb09b0cf88011ae",
+    "refs/heads/research/r05": "0c4e09d7bd9d4fe5ed75ad7dc8e7b0f785a64028",
+    "refs/heads/research/r06": "b5e4a658d3efa7f5b711daf2600909aad01625e4",
+    "refs/heads/research/r07": "629ca2ac36ce0f6bcaca84ca1df305edc127cf18",
+    "refs/heads/research/r08": "5456ee8ae6dfafbb5b7d45cb7e89a8fcc933bf10",
+    "refs/heads/research/r09": "413d15d3e1d9cf3734490243c91cbf004a693aeb",
+    "refs/heads/research/r10": "be145156c07e40218d9aa11d32348bd72b481fee",
+    "refs/heads/research/r11": "abe3409fed3818d6c319800d4028d7c4df2dc20e"
+  },
+  "report": "docs/analysis/2026-11-30-scope-closeout-p2.md",
+  "report_sha256": "97f85b87ba5427e5b6764a5d99098743c1895639559925004c30ff394f43dad8",
+  "sha256sums": {
+    "file": "SHA256SUMS",
+    "algorithm": "sha256",
+    "check_file": "SHA256SUMS.check",
+    "note": "Regenerated after the validation log flush; SHA256SUMS.check is the authoritative verification output."
+  },
+  "limitations": [
+    "No PoC executed; no Shared PoC/C0/C1 artifact created.",
+    "No SPEC, Owner Decision, SEC or RH item approved/closed.",
+    "N/A, DEFERRED and NOT_VERIFIED are not PASS.",
+    "Remote branch HEAD readback is reported in the delivery message."
+  ]
+}

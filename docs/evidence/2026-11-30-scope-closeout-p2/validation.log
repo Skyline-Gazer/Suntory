@@ -1,0 +1,32 @@
+PASS: feature_id_set — 82/82; missing=[] extra=[]
+PASS: feature_owner_counts — {'KEEP': 58, 'OPTIONAL': 15, 'REMOVE': 8, 'KEEP_DOC_ONLY': 1}
+PASS: feature_owner_disjoint — rows=82 decisions=['KEEP', 'KEEP_DOC_ONLY', 'OPTIONAL', 'REMOVE']
+PASS: feature_owner_changes — 20 changed vs proposal
+PASS: security_gate_set — 39/39; missing=[] extra=[]
+PASS: security_gate_count — 39 rows
+PASS: security_no_pass — {'APPLICABLE_NOT_PASSED': 29, 'OWNER_DECISION_REQUIRED': 1, 'DEFERRED_NOT_PASSED': 2, 'REMOVAL_VERIFICATION_REQUIRED': 1, 'NOT_APPLICABLE_NOT_PASSED': 6}
+PASS: security_applicability_counts — {'REQUIRED_SECURITY': 22, 'OWNER_SCOPE_DEPENDENT': 1, 'REQUIRED_ARCH': 7, 'DEFERRED': 2, 'REMOVAL_VERIFICATION': 1, 'NOT_APPLICABLE_WITH_REASON': 6}
+PASS: icr_decision_set — 25/25; missing=[] extra=[]
+PASS: icr_decision_count — 25 rows
+PASS: icr_blocking_counts — {'BLOCKS_SHARED_POC': 2, 'DEFER_TO_MIGRATION': 2, 'DEFER_TO_IMPL': 8, 'N/A_SCOPE_REMOVED': 2, 'BLOCKS_SPEC': 7, 'POC_DEPENDENT': 2, 'DEFER_TO_RELEASE': 1, 'DEFERRED': 1}
+PASS: icr_no_approval — no decision marked PASS/APPROVED
+PASS: residual_set — 112/112; missing=[] extra=[]
+PASS: residual_count — 112 rows
+PASS: residual_class_counts — {'residual': 34, 'security': 35, 'conflict': 8, 'owner-decision': 8, 'errata': 9, 'backlog': 8, 'unknown': 10}
+PASS: residual_no_silent_close — no SILENT_DROP disposition
+PASS: icr_e1_e4 — 4 rows
+PASS: shared_poc_rows — 16 rows
+PASS: sp07_split — SP-07-BASE and SP-07-INCR present
+PASS: encryption_impact_rows — 15 rows
+PASS: encryption_impact_categories — all A–E fields populated
+PASS: native_capability_rows — 50 rows
+PASS: removal_feature_rows — 8 rows
+PASS: pre_poc_register — {'ICR_25': 25, 'P2_NEW': 8}
+PASS: pre_poc_hard_blockers — 2 product decisions + 1 authorization
+PASS: source_objects_present — missing=[]
+PASS: source_reference_integrity — unresolved=[]
+PASS: remote_frozen_refs — 15/15 refs read
+PASS: exclusive_worktree_paths — unexpected=[]
+PASS: no_false_pass_or_approval — offenders=[]
+SHA256SUMS: PASS (16 files)
+validation.json written; checks=30; features=82; gates=39; decisions=25; residuals=112

@@ -1,0 +1,23 @@
+source_id	source	ref	sha_or_id	kind	readback_method	readback_result	used_for
+SRC-01	Skyline-Gazer/Suntory	main	9df2a1a2ebe895c277ea267434476acff7758fd6	commit	git cat-file + git ls-remote canonical refs/heads/main	MATCH	Product baseline / Matrix v2 code base
+SRC-02	CuteLeaf/Firefly	master	5de25c40cf3778451107dd2508e869536dac27ad	commit	git cat-file (local clone)	MATCH	Upstream baseline
+SRC-03	Skyline-Gazer/Firefly-Docs	main	f4559e6008040a86ca34981b2c1103dadffc9fb4	commit (external)	GitHub API / pinned docs reference from ICR	MATCH_EXTERNAL	Docs baseline
+SRC-04	Skyline-Gazer/Suntory	audit-and-analysis	a1732e98a7297c2903807ccafd874421dc34fd04	commit	git ls-remote canonical refs/heads/audit-and-analysis	MATCH	Research Brief + errata + Matrix v2 closeout
+SRC-05	Skyline-Gazer/Suntory	Matrix v2 freeze	ed769139d4cd8145c45d95013df5711a51dae592	commit	git cat-file + ICR frozen-input manifest	MATCH	82-feature matrix / evidence
+SRC-06	Skyline-Gazer/Suntory	research/integrated-cross-review	40b52ec33e75250cd5418921227ac16cc5849ec1	commit	git ls-remote canonical refs/heads/research/integrated-cross-review	MATCH	ICR report + 25 decisions + 39 gates + 112 residual ledger
+SRC-07	Skyline-Gazer/Suntory	research/product-trim-decision	422cf31e7aa0b4d5dda851062f13c31a34928b59	commit	git ls-remote canonical refs/heads/research/product-trim-decision	MATCH	P2 worktree base / proposal input
+SRC-08	Skyline-Gazer/Suntory	research/r01	181722bb3c4c5e334a15f7de88d9bc7135eab618	commit	git ls-remote canonical refs/heads/research/r01	MATCH	R1 content architecture
+SRC-09	Skyline-Gazer/Suntory	research/r02	34b4670c4c20b758fd015126c27f851979f809e3	commit	git ls-remote canonical refs/heads/research/r02	MATCH	R2 i18n
+SRC-10	Skyline-Gazer/Suntory	research/r03	93b087105f8c82189b1deb6a3f570f615ab1b7ee	commit	git ls-remote canonical refs/heads/research/r03	MATCH	R3 config
+SRC-11	Skyline-Gazer/Suntory	research/r04	3fe0da7a3cd96cec4a99e8389fb09b0cf88011ae	commit	git ls-remote canonical refs/heads/research/r04	MATCH	R4 AI-native authoring
+SRC-12	Skyline-Gazer/Suntory	research/r05	0c4e09d7bd9d4fe5ed75ad7dc8e7b0f785a64028	commit	git ls-remote canonical refs/heads/research/r05	MATCH	R5 taxonomy/permalink/SEO
+SRC-13	Skyline-Gazer/Suntory	research/r06	b5e4a658d3efa7f5b711daf2600909aad01625e4	commit	git ls-remote canonical refs/heads/research/r06	MATCH	R6 build/cache
+SRC-14	Skyline-Gazer/Suntory	research/r07	629ca2ac36ce0f6bcaca84ca1df305edc127cf18	commit	git ls-remote canonical refs/heads/research/r07	MATCH	R7 LLM export
+SRC-15	Skyline-Gazer/Suntory	research/r08	5456ee8ae6dfafbb5b7d45cb7e89a8fcc933bf10	commit	git ls-remote canonical refs/heads/research/r08	MATCH	R8 multilingual publishing
+SRC-16	Skyline-Gazer/Suntory	research/r09	413d15d3e1d9cf3734490243c91cbf004a693aeb	commit	git ls-remote canonical refs/heads/research/r09	MATCH	R9 authoring/consumer
+SRC-17	Skyline-Gazer/Suntory	research/r10	be145156c07e40218d9aa11d32348bd72b481fee	commit	git ls-remote canonical refs/heads/research/r10	MATCH	R10 frontend runtime
+SRC-18	Skyline-Gazer/Suntory	research/r11	abe3409fed3818d6c319800d4028d7c4df2dc20e	commit	git ls-remote canonical refs/heads/research/r11	MATCH	R11 security / 39 gates / SEC / OD / RH
+SRC-19	Skyline-Gazer/Suntory#3	owner decision comment	7273847004	issue comment	gh api repos/Skyline-Gazer/Suntory/issues/comments/7273847004	MATCH	58/15/8/1 Owner feature decisions + 7 TODOs
+SRC-20	Skyline-Gazer/Suntory#15	owner scope delta comment	7273858313	issue comment	gh api repos/Skyline-Gazer/Suntory/issues/comments/7273858313	MATCH	Encryption removal / F-82 / F-35 / F-47 / router / SP-07
+SRC-21	Skyline-Gazer/Suntory#15	ICR freeze comment	7272847730	issue comment	gh api repos/Skyline-Gazer/Suntory/issues/comments/7272847730	MATCH	ICR-E1-E4 / freeze conditions
+SRC-22	Skyline-Gazer/Suntory#3	Matrix v2 acceptance comment	7267208979	issue comment	gh api repos/Skyline-Gazer/Suntory/issues/comments/7267208979	MATCH	Matrix v2 accepted; Gate A lifted
