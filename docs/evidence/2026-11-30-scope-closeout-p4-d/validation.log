@@ -1,0 +1,74 @@
+PASS	V-INPUT-a4d32fbb	frozen commit a4d32fbb resolves	
+PASS	V-INPUT-b9f1d003	frozen commit b9f1d003 resolves	
+PASS	V-INPUT-6185a544	frozen commit 6185a544 resolves	
+PASS	V-INPUT-07c263a9	frozen commit 07c263a9 resolves	
+PASS	V-INPUT-d95bd070	frozen commit d95bd070 resolves	
+PASS	V-INPUT-d9bb681d	frozen commit d9bb681d resolves	
+PASS	V-INPUT-422cf31e	frozen commit 422cf31e resolves	
+PASS	V-01	112 residual rows	112
+PASS	V-02	residual ID set equals frozen P2 set	
+PASS	V-03	no duplicate residual ID	
+PASS	V-04	class split 34/35/8/8/9/8/10	{"backlog": 8, "conflict": 8, "errata": 9, "owner-decision": 8, "residual": 34, "security": 35, "unknown": 10}
+PASS	V-05	residual statuses are handoff states only	
+PASS	V-06	no residual marked PASS/DONE/CLOSED	
+PASS	V-07	all residuals declare p4d_silent_closure=NO	
+PASS	V-08	6 historical text closures preserved, not reopened	
+PASS	V-09	all 35 security residuals are OPEN (no closure)	
+PASS	V-10	35 SEC rows	35
+PASS	V-11	SEC ID set equals frozen P4-C traceability	
+PASS	V-12	SEC statuses all OPEN (33 open + 2 scope-removed, none closed)	
+PASS	V-13	SEC rows preserve P2 dispositions/obligations	
+PASS	V-14	exactly one SEC mapping realignment pending P4-E	
+PASS	V-15	16 E1/E2 rows	16
+PASS	V-16	E1/E2 ID set equals frozen P2	
+PASS	V-17	E1/E2 statuses not closed	
+PASS	V-18	33 decision rows	
+PASS	V-19	25 product ODs preserved	
+PASS	V-20	8 derived records preserved	
+PASS	V-21	decision IDs equal frozen P4-B register	
+PASS	V-22	all 25 product ODs UNAPPROVED	
+PASS	V-23	derived records not counted as product ODs	
+PASS	V-24	OD-01..08 appear once in residual set and once in OD register	
+PASS	V-25	7 research TODOs	
+PASS	V-26	all research TODOs OPEN and unexecuted	
+PASS	V-27	TODO ID set equals frozen P1 register	
+PASS	V-28	39 P4 binding errata rows	
+PASS	V-29	36 unique errata, 3 A->C aliases	
+PASS	V-30	every errata PENDING_P4_RECONCILIATION	
+PASS	V-31	no errata marked CLOSED	
+PASS	V-32	aliases point at existing canonical errata	
+PASS	V-33	required errata groups present (P3 freeze, A, B, C, E integration)	
+PASS	V-34	unified index 192 rows	192
+PASS	V-35	unified record IDs unique	
+PASS	V-36	family counts 112/16/17/8/39	{"DERIVED_RECORD": 8, "ICR_E1E2": 16, "OWNER_DECISION": 17, "P4_ERRATUM": 39, "RESIDUAL": 112}
+PASS	V-37	112 counted-in-112 rows	
+PASS	V-38	35 counted SEC rows	
+PASS	V-39	25 counted OD rows	
+PASS	V-40	all 112 residual IDs indexed exactly once	
+PASS	V-41	all E1/E2 IDs indexed exactly once	
+PASS	V-42	all 25 product OD IDs indexed exactly once	
+PASS	V-43	all unique errata indexed	
+PASS	V-44	17 in-scope issues (#3-#9, #15-#24)	
+PASS	V-45	all in-scope issues OPEN	
+PASS	V-46	every residual owner reference resolves to a registered issue	
+PASS	V-47	no residual has an empty owner	
+PASS	V-48	only 1 owner realignment proposed	
+PASS	V-49	issue register has real responsibility and closure condition	
+PASS	V-50	11 live Project #19 items	11
+PASS	V-51	9 in-scope issues absent from Project #19	
+PASS	V-52	project snapshot statuses match captured API rows	
+PASS	V-53	no project mutation proposed beyond ADD/Todo	
+PASS	V-54	12 upstream targeted verifications	
+PASS	V-55	10 issues + 2 PRs, all CuteLeaf/Firefly	
+PASS	V-56	all upstream targets NOT_VERIFIED	
+PASS	V-57	11 stage dependency rows	
+PASS	V-58	only P4-E stage is READY_FOR_REVIEW	
+PASS	V-59	8 authorization records, none authorized	
+PASS	V-60	AUTH-07 remains DEFERRED	
+PASS	V-61	8 Firefly-Docs obligations all owned by #9	
+PASS	V-62	source manifest binds P1/P2/P3/P4-A/P4-B/P4-C	
+PASS	V-63	all 9 required comments captured verbatim	
+PASS	V-64	comment index covers all 17 issues	
+PASS	V-65	SHA256SUMS verifies all listed files	
+PASS	V-66	report exists with STOP P4_D_REVIEW_READY	
+SUMMARY	73/73 PASS	status=P4_D_REVIEW_READY

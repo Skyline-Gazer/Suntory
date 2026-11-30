@@ -1,0 +1,446 @@
+{
+  "status": "P4_D_REVIEW_READY",
+  "checks_total": 73,
+  "checks_passed": 73,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "id": "V-INPUT-a4d32fbb",
+      "name": "frozen commit a4d32fbb resolves",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-INPUT-b9f1d003",
+      "name": "frozen commit b9f1d003 resolves",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-INPUT-6185a544",
+      "name": "frozen commit 6185a544 resolves",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-INPUT-07c263a9",
+      "name": "frozen commit 07c263a9 resolves",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-INPUT-d95bd070",
+      "name": "frozen commit d95bd070 resolves",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-INPUT-d9bb681d",
+      "name": "frozen commit d9bb681d resolves",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-INPUT-422cf31e",
+      "name": "frozen commit 422cf31e resolves",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-01",
+      "name": "112 residual rows",
+      "result": "PASS",
+      "detail": "112"
+    },
+    {
+      "id": "V-02",
+      "name": "residual ID set equals frozen P2 set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-03",
+      "name": "no duplicate residual ID",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-04",
+      "name": "class split 34/35/8/8/9/8/10",
+      "result": "PASS",
+      "detail": "{\"backlog\": 8, \"conflict\": 8, \"errata\": 9, \"owner-decision\": 8, \"residual\": 34, \"security\": 35, \"unknown\": 10}"
+    },
+    {
+      "id": "V-05",
+      "name": "residual statuses are handoff states only",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-06",
+      "name": "no residual marked PASS/DONE/CLOSED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-07",
+      "name": "all residuals declare p4d_silent_closure=NO",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-08",
+      "name": "6 historical text closures preserved, not reopened",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-09",
+      "name": "all 35 security residuals are OPEN (no closure)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-10",
+      "name": "35 SEC rows",
+      "result": "PASS",
+      "detail": "35"
+    },
+    {
+      "id": "V-11",
+      "name": "SEC ID set equals frozen P4-C traceability",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-12",
+      "name": "SEC statuses all OPEN (33 open + 2 scope-removed, none closed)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-13",
+      "name": "SEC rows preserve P2 dispositions/obligations",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-14",
+      "name": "exactly one SEC mapping realignment pending P4-E",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-15",
+      "name": "16 E1/E2 rows",
+      "result": "PASS",
+      "detail": "16"
+    },
+    {
+      "id": "V-16",
+      "name": "E1/E2 ID set equals frozen P2",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-17",
+      "name": "E1/E2 statuses not closed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-18",
+      "name": "33 decision rows",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-19",
+      "name": "25 product ODs preserved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-20",
+      "name": "8 derived records preserved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-21",
+      "name": "decision IDs equal frozen P4-B register",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-22",
+      "name": "all 25 product ODs UNAPPROVED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-23",
+      "name": "derived records not counted as product ODs",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-24",
+      "name": "OD-01..08 appear once in residual set and once in OD register",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-25",
+      "name": "7 research TODOs",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-26",
+      "name": "all research TODOs OPEN and unexecuted",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-27",
+      "name": "TODO ID set equals frozen P1 register",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-28",
+      "name": "39 P4 binding errata rows",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-29",
+      "name": "36 unique errata, 3 A->C aliases",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-30",
+      "name": "every errata PENDING_P4_RECONCILIATION",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-31",
+      "name": "no errata marked CLOSED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-32",
+      "name": "aliases point at existing canonical errata",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-33",
+      "name": "required errata groups present (P3 freeze, A, B, C, E integration)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-34",
+      "name": "unified index 192 rows",
+      "result": "PASS",
+      "detail": "192"
+    },
+    {
+      "id": "V-35",
+      "name": "unified record IDs unique",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-36",
+      "name": "family counts 112/16/17/8/39",
+      "result": "PASS",
+      "detail": "{\"DERIVED_RECORD\": 8, \"ICR_E1E2\": 16, \"OWNER_DECISION\": 17, \"P4_ERRATUM\": 39, \"RESIDUAL\": 112}"
+    },
+    {
+      "id": "V-37",
+      "name": "112 counted-in-112 rows",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-38",
+      "name": "35 counted SEC rows",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-39",
+      "name": "25 counted OD rows",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-40",
+      "name": "all 112 residual IDs indexed exactly once",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-41",
+      "name": "all E1/E2 IDs indexed exactly once",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-42",
+      "name": "all 25 product OD IDs indexed exactly once",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-43",
+      "name": "all unique errata indexed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-44",
+      "name": "17 in-scope issues (#3-#9, #15-#24)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-45",
+      "name": "all in-scope issues OPEN",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-46",
+      "name": "every residual owner reference resolves to a registered issue",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-47",
+      "name": "no residual has an empty owner",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-48",
+      "name": "only 1 owner realignment proposed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-49",
+      "name": "issue register has real responsibility and closure condition",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-50",
+      "name": "11 live Project #19 items",
+      "result": "PASS",
+      "detail": "11"
+    },
+    {
+      "id": "V-51",
+      "name": "9 in-scope issues absent from Project #19",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-52",
+      "name": "project snapshot statuses match captured API rows",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-53",
+      "name": "no project mutation proposed beyond ADD/Todo",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-54",
+      "name": "12 upstream targeted verifications",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-55",
+      "name": "10 issues + 2 PRs, all CuteLeaf/Firefly",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-56",
+      "name": "all upstream targets NOT_VERIFIED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-57",
+      "name": "11 stage dependency rows",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-58",
+      "name": "only P4-E stage is READY_FOR_REVIEW",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-59",
+      "name": "8 authorization records, none authorized",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-60",
+      "name": "AUTH-07 remains DEFERRED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-61",
+      "name": "8 Firefly-Docs obligations all owned by #9",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-62",
+      "name": "source manifest binds P1/P2/P3/P4-A/P4-B/P4-C",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-63",
+      "name": "all 9 required comments captured verbatim",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-64",
+      "name": "comment index covers all 17 issues",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-65",
+      "name": "SHA256SUMS verifies all listed files",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V-66",
+      "name": "report exists with STOP P4_D_REVIEW_READY",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}
