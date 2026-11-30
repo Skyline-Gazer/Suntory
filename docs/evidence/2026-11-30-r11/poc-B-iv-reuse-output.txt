@@ -1,0 +1,4 @@
+salt1==salt2: true  iv1==iv2: true
+salt3 differs from salt1: true
+recovered without key: "R11POC-PLAINTEXT-TWO-beta"
+VERDICT: nonce reuse across versions leaks plaintext XOR (GCM keystream reuse)

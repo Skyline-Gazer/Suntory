@@ -1,0 +1,43 @@
+=== poc-A: scanner output ===
+scanned 333 files: 156 plain, 23 gunzipped(pagefind), 154 binary/skipped
+
+HIT    BODY-A(blank-desc 1st para) (SECRET-BODY-MARKER-A11F)
+        -> index.html
+CLEAN  BODY-A2(blank-desc 2nd) (SECRET-BODY-MARKER-A11F-SECOND)
+CLEAN  HEADING-H(blank-desc h2) (SecretHeadingMarkerH33D)
+CLEAN  BODY-B(with-desc 1st para) (SECRET-BODY-MARKER-B22G)
+CLEAN  BODY-B2(with-desc 2nd) (SECRET-BODY-MARKER-B22G-SECOND)
+CLEAN  SCRIPT-K(raw <script> in protected body) (R11-SCRIPT-IN-BODY-MARKER-K55J)
+HIT    DESC-B(public metadata description) (PUBLIC-DESC-B22E)
+        -> atom/index.html
+        -> index.html
+        -> rss/index.html
+CLEAN  PASSWORD-1(frontmatter) (r11pocpass1)
+CLEAN  PASSWORD-2(frontmatter) (r11pocpass2)
+=== leak context in index.html ===
+ext-75 md:pr-4 description grow description-clamped" title="SECRET-BODY-MARKER-A11F first paragraph of protected body with no description field
+h: 30%;--descriptionClampLines: 2;" data-astro-cid-bcbntzfu>SECRET-BODY-MARKER-A11F first paragraph of protected body with no description field
+
+=== per-surface checks ===
+pages containing data-encrypted:
+3
+<meta name="robots" content="noindex, noarchive">
+sitemap-0.xml loc entries containing 'encrypted':
+0
+llms.txt protected entries:
+- [R11 PoC Encrypted With Desc](https://firefly.cuteleaf.cn/posts/encrypted-with-desc/)
+- [R11 PoC Encrypted Blank Desc](https://firefly.cuteleaf.cn/posts/encrypted-blank-desc/)
+allPostMeta protected rows:
+[{"id":"encrypted-with-desc","title":"R11 PoC Encrypted With Desc","description":"","published":1771545600000,"publishedDate":"2026-02-20","category":"R11PoC","password":true},{"id":"encrypted-blank-desc","title":"R11 PoC Encrypted Blank Desc","description":"","published":1768435200000,"publishedDate":"2026-01-15","category":"R11PoC","password":true},{"id":"encrypted-demo","title":"Firefly 文章加密","description":"","published":86400000,"publishedDate":"1970-01-02","category":"文章示例","password":true}]
+
+=== feed & album addendum (2026-11-30T11:13:56+08:00) ===
+rss.xml item count: 12
+protected posts in rss.xml: encrypted-blank-desc encrypted-demo encrypted-with-desc 
+feed placeholder in rss.xml: 2 / atom.xml: 3
+robots meta count on protected album page: 0
+robots meta count on public album page: 0
+JSON-LD set:html anchors:
+/home/ian/workspace/r11-poc/prod/src/pages/posts/[...slug].astro:248:    set:html={JSON.stringify(jsonLd)}
+/home/ian/workspace/r11-poc/prod/src/layouts/Layout.astro:241:          set:html={JSON.stringify(
+/home/ian/workspace/r11-poc/prod/src/pages/about.astro:31:    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+fixtures: encrypted-blank-desc.md, encrypted-with-desc.md (copied alongside)
