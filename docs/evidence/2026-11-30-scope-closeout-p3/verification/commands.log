@@ -375,3 +375,48 @@ SD-11 | allPostMeta capability | Retain the capability; current endpoint/interfa
 $ python3 validate-remapping.py
 checks 52 pass 52 fail 0
 status P3_REVIEW_READY
+
+### TV-18-D1-final
+ancestry Counter({'NOT_APPLICABLE': 288, 'TIME_PLAUSIBLE_NOT_VERIFIED': 263, 'VERIFIED_ANCESTOR': 6})
+verification Counter({'NOT_APPLICABLE': 288, 'NOT_VERIFIED': 263, 'GITHUB_COMPARE_BEHIND': 6})
+merge_target Counter({'UNKNOWN': 551, 'master': 5, 'plantuml': 1})
+artifact Counter({'NO_ARTIFACT_RECORD': 447, 'ARTIFACT_PARTIAL_RECORD': 92, 'ARTIFACT_PRESENT_RECORD': 13, 'VERBATIM_ARTIFACT_RECORD': 5})
+time_plausibility Counter({'NOT_MERGED': 288, 'BEFORE_OR_AT_BASELINE_OBSERVATION': 269})
+#304 plantuml VERIFIED_ANCESTOR GITHUB_COMPARE_BEHIND merge_target=plantuml (GitHub API pulls/<n>.base.ref); time=BEFORE_OR_AT_BASELINE_OBSERVATION; ancestry=VERIFIED_ANCESTOR (GITHUB_COMPARE_BEHIND); artifact_record=ARTIFACT_PARTIAL_RECORD; absence of an artifact record is not evidence of code absence
+old_time_inference_hits 0
+
+### TV-19-D3-final
+shared screens {'SHARED_GAP_REVIEW': 3, 'SHARED_REFERENCE_ONLY_COVERED': 83, 'SHARED_SUCCESSOR_CHECK': 128, 'SHARED_OBSOLETE_SUCCESSOR_CHECK': 43, 'SHARED_REFERENCE_ONLY_NOT_APPLICABLE': 6}
+adoption candidates 38
+bad adoption technical []
+filters [('ADOPTION_CANDIDATE', '0', '38'), ('FIX_CANDIDATE', '49', '0'), ('SECURITY_REMEDIATION', '31', '32'), ('REMOVAL_VERIFICATION', '20', '22'), ('SUCCESSOR_CHECK', '2', '189'), ('REFERENCE_ONLY', '115', '261'), ('OPTIONAL_GATED', '4', '6'), ('PLANTUML_LOCAL_RESEARCH', '1', '1'), ('TARGETED_VERIFICATION', '10', '2'), ('SHARED_FOUNDATION', '22', '263'), ('NO_PRODUCT_ACTION', '7', '64')]
+
+### TV-20-D4-final
+classes Counter({'SHARED_DEPENDENCY_EXPOSURE': 264, 'NOT_SECURITY': 225, 'DIRECT_FEATURE_SECURITY_EXPOSURE': 164, 'DIRECT_DEFECT_EVIDENCE': 70, 'FEATURE_ASSOCIATED_RISK': 18})
+SEC-R11-06 confirmed_medium DIRECT_DEFECT=6;DIRECT_FEATURE=8;FEATURE_ASSOCIATED=3;SHARED_DEPENDENCY=0 OPEN_NOT_PASSED
+SEC-R11-07 p2_open_not_passed DIRECT_DEFECT=10;DIRECT_FEATURE=18;FEATURE_ASSOCIATED=0;SHARED_DEPENDENCY=0 OPEN_NOT_PASSED
+direct_defect_subset True
+
+### TV-21-D5-final
+rows 15
+F-05 NEG-OPT-F-05 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-06 NEG-OPT-F-06 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-17 NEG-OPT-F-17 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-19 NEG-OPT-F-19 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-20 NEG-OPT-F-20 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-24 NEG-OPT-F-24 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-25 NEG-OPT-F-25 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-26 NEG-OPT-F-26 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-37 NEG-OPT-F-37 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-40 NEG-OPT-F-40 FORBIDDEN external rendering service P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-52 NEG-OPT-F-52 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-55 NEG-OPT-F-55 external VNDB API P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-59 NEG-OPT-F-59 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-66 NEG-OPT-F-66 none P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-71 NEG-OPT-F-71 external analytics provider P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d68 PENDING_P4_BINDING
+F-55 two-state two-state: disabled/enabled | SEC-R11-02 containment fix before enable。
+
+### TV-11-validation-final-63
+$ python3 validate-remapping.py
+checks 63 pass 63 fail 0
+status P3_REVIEW_READY

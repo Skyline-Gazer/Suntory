@@ -17,6 +17,8 @@ SR=rd(D+'/shared-security-dependency-register.tsv','\t')
 ST=rd(D+'/security-traceability.tsv','\t')
 OA=rd(D+'/optional-activation-register.tsv','\t')
 TV=rd(D+'/targeted-verification-register.tsv','\t')
+F=rd(D+'/downstream-filters.tsv','\t')
+CT=rd(D+'/screening-cross-tab.tsv','\t')
 checks=[]
 def ck(i,name,cond,observed):
     checks.append({'id':i,'name':name,'status':'PASS' if cond else 'FAIL','observed':observed})
@@ -101,18 +103,18 @@ ck('C-35','OPTIONAL activation classes present',all(r['activation_class'] in {'S
 # technical
 TECH={'COVERED_REFERENCE_ONLY','GAP_FIX_CANDIDATE','PARTIAL_MISSING_PART','OBSOLETE_SUCCESSOR_CHECK','NOT_APPLICABLE_ARCHIVE','UNKNOWN_TARGETED_VERIFY','UPSTREAM_ONLY_REFERENCE','SUPERSEDED_SUCCESSOR_CHECK','DUPLICATE_REFERENCE'}
 ck('C-36','technical disposition covers all G3 states',all(r['technical_disposition'] in TECH for r in I+P) and {'COVERED_REFERENCE_ONLY','GAP_FIX_CANDIDATE','PARTIAL_MISSING_PART','OBSOLETE_SUCCESSOR_CHECK','NOT_APPLICABLE_ARCHIVE','UNKNOWN_TARGETED_VERIFY','SUPERSEDED_SUCCESSOR_CHECK'}<= {r['technical_disposition'] for r in P}|{r['technical_disposition'] for r in I},collections.Counter(r['technical_disposition'] for r in P))
-ck('C-37','ELIGIBLE_FOR_REVIEW is not COVERED',all(r['technical_disposition']!='COVERED_REFERENCE_ONLY' for r in P if r['adoption_screen']=='ELIGIBLE_FOR_REVIEW'),[(r['upstream_number'],r['technical_disposition']) for r in P if r['adoption_screen']=='ELIGIBLE_FOR_REVIEW'])
+ck('C-37','adoption candidates pass technical gate',all(r['technical_disposition'] in {'GAP_FIX_CANDIDATE','PARTIAL_MISSING_PART'} for r in P if r['adoption_candidate']=='Y'),[(r['upstream_number'],r['technical_disposition']) for r in P if r['adoption_candidate']=='Y'])
 ck('C-38','downstream work item is non-empty',all(r['downstream_work_item'] for r in I+P),'all')
 # baseline D1
-ck('C-39','no blanket MERGED_UPSTREAM_NOT_BASELINE',all('MERGED_UPSTREAM_NOT_BASELINE' not in json.dumps(r,ensure_ascii=False) for r in P),'absent')
-ck('C-40','baseline provenance fields complete',all(r['upstream_merge_state'] and r['baseline_ancestry'] and r['baseline_ancestry_verification'] and r['baseline_artifact_provenance'] and r['g3_technical_coverage'] and r['runtime_equivalence'] for r in P),'all PRs')
+ck('C-39','no time-only or blanket baseline inference',all('MERGED_UPSTREAM_NOT_BASELINE' not in json.dumps(r,ensure_ascii=False) and 'EXPECTED_ANCESTOR_VIA_UPSTREAM_BASELINE' not in json.dumps(r,ensure_ascii=False) for r in P),'absent')
+ck('C-40','baseline provenance fields complete',all(r['upstream_merge_state'] and r['merge_target'] and r['baseline_time_plausibility'] and r['baseline_ancestry'] and r['baseline_ancestry_verification'] and r['baseline_artifact_provenance'] and r['g3_technical_coverage'] and r['runtime_equivalence'] for r in P),'all PRs')
 ck('C-41','runtime equivalence never claimed',all(r['runtime_equivalence']=='NOT_VERIFIED' for r in P),'all PRs')
-ck('C-42','merged/verbatim counts',sum(1 for r in P if r['upstream_merge_state']=='MERGED_UPSTREAM')==269 and sum(1 for r in P if r['baseline_artifact_provenance']=='VERBATIM_ARTIFACT_OBSERVED')==5,(sum(1 for r in P if r['upstream_merge_state']=='MERGED_UPSTREAM'),sum(1 for r in P if r['baseline_artifact_provenance']=='VERBATIM_ARTIFACT_OBSERVED')))
+ck('C-42','merged/verbatim/provenance counts',sum(1 for r in P if r['upstream_merge_state']=='MERGED_UPSTREAM')==269 and sum(1 for r in P if r['baseline_artifact_provenance']=='VERBATIM_ARTIFACT_RECORD')==5 and sum(1 for r in P if r['baseline_ancestry']=='VERIFIED_ANCESTOR')==6 and sum(1 for r in P if r['baseline_ancestry']=='TIME_PLAUSIBLE_NOT_VERIFIED')==263,(sum(1 for r in P if r['upstream_merge_state']=='MERGED_UPSTREAM'),sum(1 for r in P if r['baseline_artifact_provenance']=='VERBATIM_ARTIFACT_RECORD')))
 # D2 focus
 def prow(n): return next(r for r in P if r['upstream_number']==n)
 ck('C-43','D2 #229 shared split',prow('229')['mixed_scope_basis']=='DIRECT_TRIM_WITH_SHARED_RETAINED' and prow('229')['adoption_screen']=='SPLIT_REVIEW_SHARED_ONLY' and 'F-64' in prow('229')['retained_subset_shared'].split(';') and not prow('229')['retained_subset_direct'],prow('229')['mixed_scope_basis'])
-ck('C-44','D2 #699 incidental trim',prow('699')['mixed_scope_basis']=='DIRECT_TRIM_WITH_INCIDENTAL_RETAINED' and prow('699')['adoption_screen']=='SECURITY_MIGRATION_ONLY' and not prow('699')['retained_subset_direct'] and not prow('699')['retained_subset_shared'],prow('699')['mixed_scope_basis'])
-ck('C-45','D2 #114 no split',prow('114')['adoption_screen'] in {'NOT_FOR_ADOPTION_TRIM','SECURITY_MIGRATION_ONLY'} and not prow('114')['retained_subset_direct'],prow('114')['adoption_screen'])
+ck('C-44','D2 #699 incidental trim',prow('699')['mixed_scope_basis']=='DIRECT_TRIM_WITH_INCIDENTAL_RETAINED' and prow('699')['adoption_screen']=='SECURITY_REMEDIATION' and not prow('699')['retained_subset_direct'] and not prow('699')['retained_subset_shared'],prow('699')['mixed_scope_basis'])
+ck('C-45','D2 #114 no split',prow('114')['adoption_screen'] in {'REMOVAL_VERIFICATION','SECURITY_REMEDIATION'} and not prow('114')['retained_subset_direct'],prow('114')['adoption_screen'])
 ck('C-46','D2 #32 retained split',prow('32')['adoption_screen']=='SPLIT_REVIEW_RETAINED_ONLY' and 'F-21' in prow('32')['retained_subset_direct'].split(';'),prow('32')['retained_subset_direct'])
 ck('C-47','D2 #697/#725 no split',all(prow(n)['adoption_screen']!='SPLIT_REVIEW_RETAINED_ONLY' for n in ['697','725']),[(n,prow(n)['adoption_screen']) for n in ['697','725']])
 ck('C-48','D2 #596 shared split',prow('596')['adoption_screen']=='SPLIT_REVIEW_SHARED_ONLY' and 'F-42' in prow('596')['retained_subset_shared'].split(';'),prow('596')['retained_subset_shared'])
@@ -123,6 +125,19 @@ ck('C-51','historical delta aliases use old P3 IDs',all({x for x in r['scope_del
 # D7 report
 report=open(os.path.join(ROOT,D.replace('evidence','analysis').replace('2026-11-30-scope-closeout-p3','2026-11-30-scope-closeout-p3.md')),encoding='utf-8').read() if os.path.exists(os.path.join(ROOT,'docs/analysis/2026-11-30-scope-closeout-p3.md')) else ''
 ck('C-52','report uses 174/555 and D1-D7 wording',('174' in report and '555' in report and 'SEC-R11-06' in report and 'SEC-R11-07' in report and 'local renderer only' in report.lower() or 'local-only' in report.lower()),'report present')
+ck('C-53','D1 #304 preserved plantuml merge target',prow('304')['merge_target']=='plantuml' and prow('304')['baseline_ancestry']=='VERIFIED_ANCESTOR' and prow('304')['baseline_ancestry_verification']=='GITHUB_COMPARE_BEHIND',(prow('304')['merge_target'],prow('304')['baseline_ancestry']))
+ck('C-54','D1 silence is not absence',all(r['baseline_artifact_provenance']=='NO_ARTIFACT_RECORD' and 'not evidence' in r['baseline_evidence'] for r in P if r['original_suntory_artifact']=='none'),sum(1 for r in P if r['original_suntory_artifact']=='none'))
+sc=collections.Counter(r['adoption_screen'] for r in P)
+ck('C-55','D3 shared screening split by technical',sc['SHARED_SUCCESSOR_CHECK']==128 and sc['SHARED_REFERENCE_ONLY_COVERED']==83 and sc['SHARED_OBSOLETE_SUCCESSOR_CHECK']==43 and sc['SHARED_REFERENCE_ONLY_NOT_APPLICABLE']==6 and sc['SHARED_GAP_REVIEW']==3,{k:sc[k] for k in ['SHARED_SUCCESSOR_CHECK','SHARED_REFERENCE_ONLY_COVERED','SHARED_OBSOLETE_SUCCESSOR_CHECK','SHARED_REFERENCE_ONLY_NOT_APPLICABLE','SHARED_GAP_REVIEW']})
+ck('C-56','D3 adoption separate from security/removal/successor',all(r['applicability_primary'] in ('RETAIN_RELEVANT','OPTIONAL_RELEVANT','SHARED_FOUNDATION') or (r['applicability_primary']=='TRIM_RELATED' and r['retained_subset_adoption_candidate']=='Y') for r in P if r['adoption_candidate']=='Y'),'adoption gate')
+ck('C-57','D3 downstream filters and cross-tab present',len(F)==11 and len(CT)>0 and all(r['downstream_filters'] and r['downstream_filters']!='NONE' for r in I+P if r['applicability_primary']!='OUT_OF_SCOPE'),(len(F),len(CT)))
+ck('C-58','D4 four security evidence classes',{'DIRECT_DEFECT_EVIDENCE','DIRECT_FEATURE_SECURITY_EXPOSURE','FEATURE_ASSOCIATED_RISK','SHARED_DEPENDENCY_EXPOSURE'}<= {r['security_evidence_class'] for r in I+P},collections.Counter(r['security_evidence_class'] for r in I+P))
+ck('C-59','D4 direct defect refs are per-SEC and subset of open refs',all({x for x in r['security_direct_defect_refs'].split(';') if x}<=set(r['security_open_refs'].split(';')) for r in I+P),'all')
+r6=next(r for r in ST if r['sec_id']=='SEC-R11-06'); r7=next(r for r in ST if r['sec_id']=='SEC-R11-07')
+ck('C-60','D4 SEC-R11-06/07 relation classes present',int(r6['p3_direct_defect_count'])>0 and int(r6['p3_direct_feature_count'])>0 and int(r7['p3_direct_defect_count'])>0 and int(r7['p3_direct_feature_count'])>0,(r6['p3_relation_summary'],r7['p3_relation_summary']))
+ck('C-61','D5 15 optional concrete assertions',len(OA)==15 and all(r['disabled_behavior_concrete'] and r['negative_verification_assertion'] and r['exclusive_incremental_cost'] and r['shared_resource_preserved'] and r['disabled_negative_assertion_id'].startswith('NEG-OPT-') for r in OA),len(OA))
+ck('C-62','D5 F-40 local-only and F-55 two-state',next(r for r in OA if r['feature_id']=='F-40')['external_service']=='FORBIDDEN external rendering service' and 'two-state' in next(r for r in OA if r['feature_id']=='F-55')['two_state_evidence'],'F-40/F-55')
+ck('C-63','D5 optional source uses actual SHA256 and P4 binding',all('sha256:' in r['source_ref'] and '5876ccad' not in r['source_ref'] and 'not present' in r['source_note'] and r['p2_accepted_sha']=='PENDING_P4_BINDING' for r in OA),'all optional rows')
 # artifacts
 def files():
     out=[]

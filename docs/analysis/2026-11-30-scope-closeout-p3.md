@@ -1,30 +1,26 @@
-# P3 — Upstream Issue / PR Scope Remapping（D1–D7 Closeout Correction）
+# P3 — Upstream Issue / PR Scope Remapping（Final Micro-Correction: D1/D3/D4/D5）
 
 - **Status: P3_REVIEW_READY。** 仅交付范围筛选输入；不执行上游 PR adoption、不关闭 Issue/SEC、不提交上游 PR、不更新 GitHub Issue/Project、不修改产品代码、不 merge、不执行 P4。
 - **Branch:** `research/scope-closeout-p3`
 - **Base:** `422cf31e7aa0b4d5dda851062f13c31a34928b59`（固定 Product Trim Proposal，docs-only）
-- **Reviewed previous HEAD:** `c593f026114c90bd8bf24f00f1fc166927500f05`
-- **Correction inputs:** P1 reviewed delta `eb56a2b12a647d260bcd82f5ede553b93dc89da9`；P2 security ledger `5876ccad8df30a87a7cd206d1492d545ffc3a7cd`
+- **Reviewed prior HEAD:** `940c291578c5d085188b331fab82122e764f5072`
+- **Correction scope:** 仅 D1/D3/D4/D5；D2/D6/D7 已通过独立复审，不再重开。
+- **Inputs:** P1 delta `eb56a2b12a647d260bcd82f5ede553b93dc89da9`；P2 SEC ledger `5876ccad8df30a87a7cd206d1492d545ffc3a7cd`；P2 optional activation 为工作树复制件（实际 SHA256 见 §8）。
 - **Exclusive paths:** `docs/analysis/2026-11-30-scope-closeout-p3.md`；`docs/evidence/2026-11-30-scope-closeout-p3/`
-- **Remote readback:** 推送后记录于 `docs/evidence/2026-11-30-scope-closeout-p3/verification/remote-readback.txt`；最终 HEAD/远端 SHA 在交付回复中报告。
+- **Remote readback:** `verification/remote-readback.txt`；最终 HEAD/远端 SHA 在交付回复中报告。
 
 ---
 
-## 1. 本轮修正范围（D1–D7）
-
-本轮只做 docs-only 修正，不重新抓取上游、不重跑全量审计：
+## 1. 修正摘要
 
 | ID | 修正 |
 |---|---|
-| D1 | 删除 `MERGED_UPSTREAM → MERGED_UPSTREAM_NOT_BASELINE` 的自动规则；拆分 merge state、baseline ancestry、artifact provenance、G3 coverage、runtime equivalence |
-| D2 | Mixed Scope 覆盖 primary/secondary/shared/incidental；区分直接修改、共享依赖、偶然关联；重核 #229/#699 等 |
-| D3 | 增加独立 `technical_disposition` 与 `downstream_work_item`；COVERED 不再默认进入 adoption 候选 |
-| D4 | 以 P2 35 SEC 台账为权威；补正 SEC-R11-06 confirmed medium、SEC-R11-07 OPEN；区分直接证据/Feature 风险/共享依赖暴露；SEC-R11-06 不映射 F-44 |
-| D5 | F-40 仅允许本地渲染研究，禁止外部 PlantUML 服务；增加 15 项 OPTIONAL 激活/禁用登记 |
-| D6 | 使用 P1 `proposal-owner-delta.tsv` 的 Delta ID；P3 旧 ID 作为历史别名 |
-| D7 | 修正 174/555、SD-02/05/06/09/11、SEC-R11-06/F-44 等局部一致性问题 |
+| **D1** | 取消“merged_at 早于基线日期 ⇒ ancestry”推断；拆分 `VERIFIED_ANCESTOR`、`TIME_PLAUSIBLE_NOT_VERIFIED`、`NOT_APPLICABLE`；保留 merge target，尤其 #304 的 `plantuml` 分支；`none` artifact 改为 `NO_ARTIFACT_RECORD`，不表示代码不存在 |
+| **D3** | `work_item()`/`screen()` 不再让 SHARED/OPTIONAL/SPLIT 绕过 technical disposition；shared 263 条按 technical 拆分为 128 successor / 83 covered / 43 obsolete / 6 not-applicable / 3 gap；新增 `downstream-filters.tsv` 与 `screening-cross-tab.tsv` |
+| **D4** | 安全证据拆为 `DIRECT_DEFECT_EVIDENCE` / `DIRECT_FEATURE_SECURITY_EXPOSURE` / `FEATURE_ASSOCIATED_RISK` / `SHARED_DEPENDENCY_EXPOSURE`；按 SEC-record 关系记录，不再用 Feature 交集宣称直接缺陷；保留 35 SEC、多重 obligations 与原状态 |
+| **D5** | 15 个 OPTIONAL 逐项生成具体禁用行为与负向验证断言；只验证功能独占增量，不删除 KEEP 共享资源；保留 F-40 local-only、F-55 两态与 SEC-R11-02 门禁；P2 optional 来源改为实际 SHA256，P2 accepted SHA 由 P4 绑定 |
 
-固定输入、Owner 82 项决策、20 项变化、184 Issues/557 PRs 原始 bucket/G3 判定/证据均未改变。
+D2/D6/D7 的结论、Delta ID、mixed-scope 关系与局部一致性修正保持不变。
 
 ---
 
@@ -43,8 +39,6 @@
 | OUT_OF_SCOPE | 7 |
 | **合计** | **184** |
 
-正交 flags（可重叠）：RETAIN 155、SECURITY 93、CONFIRMED_SEC_DIRECT 33、TRIM 25、FEATURE_SEC_EXPOSURE 16、MIXED_SCOPE 12、SHARED 12、ORIGINAL_UNVERIFIED 10、OPTIONAL 9、INCIDENTAL_KEEP_ONLY 6、DOC_ONLY 5、TOOL_RESIDUAL_OPEN 3、SHARED_SECURITY_EXPOSURE 3、PLANTUML_LOCAL_RESEARCH 1。
-
 ### 2.2 PRs（557/557）
 
 | applicability_primary | 数量 |
@@ -58,34 +52,34 @@
 | OUT_OF_SCOPE | 64 |
 | **合计** | **557** |
 
-正交 flags：SHARED 282、FEATURE_SEC_EXPOSURE 272、SHARED_SECURITY_EXPOSURE 266、RETAIN 175、SECURITY 135、NO_PRODUCT_FEATURE 56、SECONDARY_ONLY_RETAINED 41、CONFIRMED_SEC_DIRECT 40、TRIM 24、MIXED_SCOPE 14、OPTIONAL 13、DOC_ONLY 11、TOOL_RESIDUAL_OPEN 10、PLANTUML_LOCAL_RESEARCH 1。
-
-### 2.3 PR screening（仅供 #4，不构成 adoption）
+### 2.3 PR screening（Scope × Technical）
 
 | adoption_screen | 数量 |
 |---|---:|
-| SHARED_FOUNDATION_REVIEW | 263 |
+| SHARED_SUCCESSOR_CHECK | 128 |
+| SHARED_REFERENCE_ONLY_COVERED | 83 |
+| SHARED_OBSOLETE_SUCCESSOR_CHECK | 43 |
+| SHARED_REFERENCE_ONLY_NOT_APPLICABLE | 6 |
+| SHARED_GAP_REVIEW | 3 |
 | REFERENCE_ONLY_COVERED | 134 |
 | NOT_FOR_ADOPTION_OUT_OF_SCOPE | 64 |
-| ELIGIBLE_FOR_REVIEW | 30 |
-| SECURITY_MIGRATION_ONLY | 16 |
+| ADOPTION_REVIEW | 30 |
+| SECURITY_REMEDIATION | 17 |
+| SUCCESSOR_CHECK | 16 |
 | NOT_APPLICABLE_REFERENCE | 14 |
-| OBSOLETE_SUCCESSOR_CHECK | 13 |
-| OPTIONAL_GATED_REVIEW | 6 |
-| SUPERSEDED_SUCCESSOR_CHECK | 3 |
+| OPTIONAL_GATED_REFERENCE_ONLY | 6 |
 | SPLIT_REVIEW_RETAINED_ONLY | 3 |
 | PARTIAL_GAP_REVIEW | 3 |
 | SPLIT_REVIEW_SHARED_ONLY | 2 |
-| NOT_FOR_ADOPTION_TRIM | 2 |
+| REMOVAL_VERIFICATION | 2 |
 | DEFER_VERIFICATION | 2 |
-| SECURITY_REVIEW_REQUIRED | 1 |
 | PLANTUML_LOCAL_RESEARCH_ONLY | 1 |
 
-`REFERENCE_ONLY_COVERED` 与 `SUPERSEDED_SUCCESSOR_CHECK` 明确不是默认采纳候选；`ELIGIBLE_FOR_REVIEW` 仅覆盖 GAP/CANDIDATE 且 retained 的记录（30 条）。
+`SHARED_*` 263 条合计：128 + 83 + 43 + 6 + 3 = 263。`ADOPTION_REVIEW`/`SHARED_GAP_REVIEW`/`PARTIAL_GAP_REVIEW` 与拆分 retained 子集共 **38** 条 `adoption_candidate=Y`，全部通过 technical gate（GAP/PARTIAL），无 COVERED/SUPERSEDED/OBSOLETE/NOT_APPLICABLE/UNKNOWN 进入默认 adoption。
 
-### 2.4 Technical Disposition（D3）
+### 2.4 Technical Disposition
 
-| technical_disposition | Issues | PRs |
+| technical | Issues | PRs |
 |---|---:|---:|
 | COVERED_REFERENCE_ONLY | 112 | 242 |
 | GAP_FIX_CANDIDATE | 46 | 48 |
@@ -95,179 +89,188 @@
 | UNKNOWN_TARGETED_VERIFY | 4 | 2 |
 | UPSTREAM_ONLY_REFERENCE | 4 | 0 |
 | SUPERSEDED_SUCCESSOR_CHECK | 0 | 132 |
-| DUPLICATE_REFERENCE | 0 | 0 |
-
-原始 G3 状态与 bucket 全部保留；technical disposition 是组合筛选字段，不覆盖原判定。
 
 ### 2.5 Baseline Provenance（D1）
 
 | 字段 | 分布 |
 |---|---|
 | upstream_merge_state | MERGED 269 / NOT_MERGED 288 |
-| baseline_ancestry | EXPECTED_ANCESTOR_VIA_UPSTREAM_BASELINE 269 / NOT_APPLICABLE 288 |
-| baseline_ancestry_verification | PER_PR_MERGE_COMMIT_NOT_VERIFIED（269 merged） |
-| baseline_artifact_provenance | VERBATIM 5 / PRESENT 13 / PARTIAL 92 / NO_ARTIFACT 447 |
-| runtime_equivalence | NOT_VERIFIED（557/557） |
+| merge_target | master 5 / plantuml 1 / UNKNOWN 551 |
+| baseline_ancestry | VERIFIED_ANCESTOR 6 / TIME_PLAUSIBLE_NOT_VERIFIED 263 / NOT_APPLICABLE 288 |
+| baseline_ancestry_verification | GITHUB_COMPARE_BEHIND 6 / NOT_VERIFIED 263 / NOT_APPLICABLE 288 |
+| baseline_artifact_provenance | VERBATIM 5 / PRESENT 13 / PARTIAL 92 / NO_ARTIFACT_RECORD 447 |
+| runtime_equivalence | NOT_VERIFIED 557 |
 
-`5de25c40` 是 `9df2a1a` 的祖先；merged PR 的 `merged_at` 不晚于上游基线观测。P3 只记录 ancestry **期望**，未逐 PR 重验 merge commit，因此 `baseline_ancestry_verification=PER_PR_MERGE_COMMIT_NOT_VERIFIED`。Merged 不再自动判为不在基线；COVERED 也不再自动视为行为等价。
-
----
-
-## 3. 相较上一版（c593f026）的分类差异
-
-### 3.1 Issue 变化（2 条）
-
-| Issue | 旧 | 新 | 原因 |
-|---|---|---|---|
-| #504 | SECURITY_RELEVANT | TRIM_RELATED | 动态/私密功能请求；F-34 为 secondary，删除义务保留在 security flags |
-| #439 | SECURITY_RELEVANT | RETAIN_RELEVANT | SVG 灯箱缺陷；F-50 为 secondary，F-65 为直接 retained |
-
-### 3.2 PR applicability 变化（64 条）
-
-主要模式：
-
-- `SHARED_FOUNDATION → RETAIN_RELEVANT`：记录在共享 domain 下但标题/内容直接指向 retained 产品 Feature（如 #747 build assets、#741 config、#738 feed/SEO、#742 pagefind、#721 code groups、#680 Biome、#64、#67、#8 等）。
-- `SHARED_FOUNDATION → OPTIONAL_RELEVANT`：如 #18（umami/analytics）。
-- `RETAIN_RELEVANT → OPTIONAL_RELEVANT`：如 #435（51LA widget）、#283/#278/#249/#159/#152（analytics/calendar 可选面）。
-- `SHARED_FOUNDATION → OUT_OF_SCOPE`：#520（instance README）。
-- `SECURITY_RELEVANT → RETAIN_RELEVANT`：#738（feed/SEO retained，安全风险降为 feature exposure）。
-
-完整逐条见 TSV 的 `legacy_applicability` 与 `applicability_primary`。
-
-### 3.3 PR screen 主要迁移
-
-| 旧 screen | 新 screen | 数量 |
-|---|---|---|---:|
-| SHARED_REVIEW | SHARED_FOUNDATION_REVIEW | 262 |
-| ELIGIBLE_FOR_REVIEW | REFERENCE_ONLY_COVERED | 117 |
-| SHARED_REVIEW | REFERENCE_ONLY_COVERED | 16 |
-| ELIGIBLE_FOR_REVIEW | OBSOLETE_SUCCESSOR_CHECK | 13 |
-| NOT_FOR_ADOPTION_TRIM | SECURITY_MIGRATION_ONLY | 12 |
-| ELIGIBLE_FOR_REVIEW | NOT_APPLICABLE_REFERENCE | 9 |
-| SHARED_REVIEW | ELIGIBLE_FOR_REVIEW | 5 |
-| SPLIT_REVIEW_RETAINED_ONLY | SECURITY_MIGRATION_ONLY | 4 |
-| CONDITIONAL_OPTIONAL_REVIEW | OPTIONAL_GATED_REVIEW | 4 |
-| ELIGIBLE_FOR_REVIEW | SUPERSEDED_SUCCESSOR_CHECK | 3 |
-| ELIGIBLE_FOR_REVIEW | PARTIAL_GAP_REVIEW | 3 |
-| SECURITY_REVIEW_REQUIRED | REFERENCE_ONLY_COVERED | 1 |
-| SPLIT_REVIEW_RETAINED_ONLY | SPLIT_REVIEW_SHARED_ONLY | 1 |
-| SHARED_REVIEW | NOT_FOR_ADOPTION_OUT_OF_SCOPE | 1 |
-| ELIGIBLE_FOR_REVIEW | SHARED_FOUNDATION_REVIEW | 1 |
-| CONDITIONAL_PLANTUML_RESEARCH_ONLY | PLANTUML_LOCAL_RESEARCH_ONLY | 1 |
-| SECURITY_MIGRATION_ONLY | SPLIT_REVIEW_SHARED_ONLY | 1 |
-| SPLIT_REVIEW_RETAINED_ONLY | NOT_FOR_ADOPTION_TRIM | 1 |
-| ELIGIBLE_FOR_REVIEW | OPTIONAL_GATED_REVIEW | 1 |
-| SHARED_REVIEW | OPTIONAL_GATED_REVIEW | 1 |
-
-核心变化：COVERED 从 `ELIGIBLE_FOR_REVIEW` 退出，进入 `REFERENCE_ONLY_COVERED`；OBSOLETE/SUPERSEDED/NOT_APPLICABLE 进入后继/参考检查；trim 记录按安全义务进入 migration/negative regression。
+`NO_ARTIFACT_RECORD` 只表示原始 artifact 字段为 `none`，**不是**代码不存在的证据。`TIME_PLAUSIBLE_NOT_VERIFIED` 只表示 merged_at 不晚于上游基线观测，**不是**已确认 ancestry。
 
 ---
 
-## 4. D1 — Baseline Provenance
+## 3. D1 — Baseline Provenance
 
-- **不再**使用 `MERGED_UPSTREAM_NOT_BASELINE` 规则。
-- 每个 PR 分离：
-  - `upstream_merge_state`：MERGED / NOT_MERGED；
-  - `baseline_ancestry`：`EXPECTED_ANCESTOR_VIA_UPSTREAM_BASELINE` / `NOT_APPLICABLE`；
-  - `baseline_ancestry_verification`：`PER_PR_MERGE_COMMIT_NOT_VERIFIED`（merged）；
-  - `baseline_artifact_provenance`：VERBATIM / PRESENT / PARTIAL / NO_ARTIFACT；
-  - `g3_technical_coverage`：原 G3 状态；
-  - `runtime_equivalence`：NOT_VERIFIED。
-- `baseline_evidence` 逐条说明证据/限制。
-- 5 个 verbatim artifact 观测：#10、#41、#61、#229、#438；其余 13 个 `present` 只记 artifact presence，不记行为等价。
-- COVERED 只说明代码/版本在树内，不说明运行时等价；不得由 COVERED 推导 adoption。
+### 3.1 不再使用时间推断
 
----
+- 取消 `EXPECTED_ANCESTOR_VIA_UPSTREAM_BASELINE` 与 `MERGED_UPSTREAM_NOT_BASELINE`。
+- 所有 merged PR 默认 `TIME_PLAUSIBLE_NOT_VERIFIED`，除非有逐 PR 的 ancestry 证据。
+- 未 merged：`NOT_APPLICABLE`。
+- 逐 PR 验证只做最小定向样本，不重跑 269 个 PR。
 
-## 5. D2 — Mixed Scope
+### 3.2 已验证样本与 merge target
 
-Mixed 判断现在覆盖 primary、secondary、shared、incidental，并输出：
+GitHub API 只读核验 6 个 PR（`pulls/<n>` + `compare/5de25c40...<merge_sha>`）：
 
-- `scope_relations`：`F-xx:DIRECT/SECONDARY/SHARED_DEPENDENCY/INCIDENTAL/REFERENCE`
-- `mixed_scope_basis`
-- `retained_subset_direct`
-- `retained_subset_shared`
-- `incidental_retain_features`
+| PR | merge target | merge commit | compare | ancestry |
+|---|---|---|---|---|
+| #304 | **plantuml** | `67945fd4…` | behind | VERIFIED_ANCESTOR |
+| #10 | master | `4cdcaad4…` | behind | VERIFIED_ANCESTOR |
+| #41 | master | `f01e84c1…` | behind | VERIFIED_ANCESTOR |
+| #61 | master | `bec66fc9…` | behind | VERIFIED_ANCESTOR |
+| #229 | master | `db2b1d7f…` | behind | VERIFIED_ANCESTOR |
+| #438 | master | `a53fa040…` | behind | VERIFIED_ANCESTOR |
 
-Basis 分布（PR）：SINGLE_SCOPE 477、NO_FEATURE 56、DIRECT_TRIM_ONLY 10、DIRECT_TRIM_WITH_INCIDENTAL_RETAINED 7、DIRECT_RETAINED_VS_DIRECT_TRIM 3、DIRECT_TRIM_WITH_SHARED_RETAINED 2、RETAINED_WITH_TRIM_ASSOCIATION 1、SHARED_OR_INCIDENTAL_MIX 1。
+**#304 保留 `merge_target=plantuml`**；虽然 compare 显示其后进入基线 ancestry，非 master merge target 的事实不被抹去。其余 263 个 merged PR 未逐 PR 查询，保持 `TIME_PLAUSIBLE_NOT_VERIFIED`。
 
-重点复核：
+### 3.3 Artifact 字段
 
-| PR | 关系 | 结果 |
-|---|---|---|
-| #229 | F-50 DIRECT remove；F-64/F-65 SHARED retained | `SPLIT_REVIEW_SHARED_ONLY`；只审共享媒体/灯箱子集 |
-| #699 | F-50 DIRECT remove；F-11/F-14/F-29 INCIDENTAL | `SECURITY_MIGRATION_ONLY`；不 split，不因布局关联复用相册 |
-| #114 | F-61/F-62 DIRECT remove；F-14/F-15 SECONDARY | `NOT_FOR_ADOPTION_TRIM` |
-| #32 | F-21 DIRECT retained；F-61/F-62 DIRECT remove | `SPLIT_REVIEW_RETAINED_ONLY`；保留 TOC 子集 |
-| #697 | F-63 DIRECT remove；F-11/F-29 SECONDARY | `SECURITY_MIGRATION_ONLY`；不 split |
-| #725 | F-63 DIRECT remove；F-14/F-15 SECONDARY | `SECURITY_MIGRATION_ONLY`；不 split |
-| #596 | F-48 DIRECT remove；F-42 SHARED | `SPLIT_REVIEW_SHARED_ONLY`；只审共享 Markdown 管线 |
-| #679 | F-51 DIRECT retained；F-48/F-70 DIRECT remove；F-74 SHARED | `SPLIT_REVIEW_RETAINED_ONLY`；保留项目/构建子集 |
-| #641 | F-23/F-25 DIRECT retained；F-48/F-60/F-70 DIRECT remove | `SPLIT_REVIEW_RETAINED_ONLY` |
-| #2 | F-48/F-74 SHARED dependency | `SECURITY_MIGRATION_ONLY`；按依赖退役处理 |
-
-真实 retained 子集才进入拆分审查；incidental KEEP 关联不会自动批准复用。
+- `VERBATIM_ARTIFACT_RECORD` 5；`ARTIFACT_PRESENT_RECORD` 13；`ARTIFACT_PARTIAL_RECORD` 92；`NO_ARTIFACT_RECORD` 447。
+- `suntory_artifact=none` 只记录“无 artifact 记录”；`baseline_evidence` 明确写入“absence of an artifact record is not evidence of code absence”。
+- G3 `COVERED` 只表示静态代码/版本在树内；不等于运行时等价，也不等于 adoption。
 
 ---
 
-## 6. D3 — Technical Disposition 与 #4 消费
+## 4. D3 — Technical Screening
 
-### 6.1 组合筛选规则
+### 4.1 Shared 263 条拆分
 
-1. **Adoption review**：`applicability_primary` 为 RETAIN/OPTIONAL/SHARED，且 `technical_disposition` 为 `GAP_FIX_CANDIDATE` 或 `PARTIAL_MISSING_PART`，且 `adoption_screen=ELIGIBLE_FOR_REVIEW`/`PARTIAL_GAP_REVIEW`。
-2. **Reference only**：`COVERED_REFERENCE_ONLY`、`SUPERSEDED_SUCCESSOR_CHECK`、`NOT_APPLICABLE_ARCHIVE`、OBSOLETE 后继检查；不得当作默认采纳。
-3. **Fix candidate**：Issue `GAP_FIX_CANDIDATE` → `FIX_CANDIDATE`；`PARTIAL_MISSING_PART` → `PARTIAL_FIX_REVIEW`。
-4. **Security migration**：`SECURITY_MIGRATION_ONLY` + `security_obligations`；只做删除/迁移/负向回归，不做功能采纳。
-5. **Split**：`SPLIT_REVIEW_RETAINED_ONLY` / `SPLIT_REVIEW_SHARED_ONLY`；只审 `retained_subset_direct` / `retained_subset_shared`。
-6. **PlantUML**：`PLANTUML_LOCAL_RESEARCH_ONLY`，非默认候选。
-7. **OPTIONAL**：`OPTIONAL_GATED_REVIEW`，仅在选择启用时修复。
+| technical | 新 screen | 数量 |
+|---|---|---:|
+| SUPERSEDED_SUCCESSOR_CHECK | SHARED_SUCCESSOR_CHECK | 128 |
+| COVERED_REFERENCE_ONLY | SHARED_REFERENCE_ONLY_COVERED | 83 |
+| OBSOLETE_SUCCESSOR_CHECK | SHARED_OBSOLETE_SUCCESSOR_CHECK | 43 |
+| NOT_APPLICABLE_ARCHIVE | SHARED_REFERENCE_ONLY_NOT_APPLICABLE | 6 |
+| GAP_FIX_CANDIDATE | SHARED_GAP_REVIEW | 3 |
 
-`scope relevant` 不等于 fix candidate，也不等于 adoption approval。
+Scope 分类仍为 SHARED_FOUNDATION；technical disposition 不再被 scope 分支吞掉。
+
+### 4.2 工作项分离
+
+每条记录新增：
+
+- `adoption_candidate`
+- `work_adoption`
+- `work_security_remediation`
+- `work_removal_verification`
+- `work_successor_check`
+- `work_reference_only`
+- `work_optional_gated`
+- `work_plantuml_local_research`
+- `work_targeted_verification`
+- `work_shared_foundation`
+- `downstream_filters`
+- `technical_gate`
+- `retained_subset_technical_disposition` / `retained_subset_adoption_candidate`（split）
+
+`downstream-filters.tsv` 11 条规则（计数）：
+
+| Filter | Issues | PRs |
+|---|---:|---:|
+| ADOPTION_CANDIDATE | 0 | 38 |
+| FIX_CANDIDATE | 49 | 0 |
+| SECURITY_REMEDIATION | 31 | 32 |
+| REMOVAL_VERIFICATION | 20 | 22 |
+| SUCCESSOR_CHECK | 2 | 189 |
+| REFERENCE_ONLY | 115 | 261 |
+| OPTIONAL_GATED | 4 | 6 |
+| PLANTUML_LOCAL_RESEARCH | 1 | 1 |
+| TARGETED_VERIFICATION | 10 | 2 |
+| SHARED_FOUNDATION | 22 | 263 |
+| NO_PRODUCT_ACTION | 7 | 64 |
+
+`screening-cross-tab.tsv` 33 行，按 Scope × technical × screen × adoption_candidate × work_primary 汇总。
+
+### 4.3 #4 组合筛选
+
+```text
+ADOPTION_CANDIDATE  = scope IN (RETAIN, OPTIONAL, SHARED)
+                      AND adoption_candidate = Y
+                      AND technical IN (GAP_FIX_CANDIDATE, PARTIAL_MISSING_PART)
+
+SECURITY_REMEDIATION = work_security_remediation = Y
+REMOVAL_VERIFICATION = work_removal_verification = Y
+SUCCESSOR_CHECK      = work_successor_check = Y
+REFERENCE_ONLY       = work_reference_only = Y
+OPTIONAL_GATED       = work_optional_gated = Y
+PLANTUML_LOCAL       = work_plantuml_local_research = Y
+TARGETED_VERIFY      = work_targeted_verification = Y
+SHARED_FOUNDATION    = work_shared_foundation = Y
+```
+
+Security remediation、removal verification、successor check 与 adoption 是并列工作项，不再由单一 screen 优先级吞并。
 
 ---
 
-## 7. D4 — Security Traceability（P2 35 SEC 权威）
+## 5. D2 — Mixed Scope（保持不变）
 
-P3 不重复维护完整安全事实台账；`security-traceability.tsv` 逐行映射 P2 35 SEC，并保留 P2 的 evidence、disposition、scope effect、obligation、acceptance phase、status。
+D2 已通过复审，不再重开。关系字段、mixed basis、retained subset 与 incidental 判定保持：
 
-### 7.1 状态与确认
+- #229：F-50 DIRECT remove；F-64/F-65 SHARED → `SPLIT_REVIEW_SHARED_ONLY`
+- #699：F-50 DIRECT remove；F-11/F-14/F-29 INCIDENTAL → `SECURITY_REMEDIATION`（不 split）
+- #114：F-61/F-62 DIRECT remove；F-14/F-15 SECONDARY → `REMOVAL_VERIFICATION`
+- #32：F-21 DIRECT retained；F-61/F-62 DIRECT remove → `SPLIT_REVIEW_RETAINED_ONLY`
+- #697/#725：F-63 DIRECT remove；a11y/sidebar SECONDARY → `SECURITY_REMEDIATION`（不 split）
+- #596：F-48 DIRECT remove；F-42 SHARED → `SPLIT_REVIEW_SHARED_ONLY`
+- #679：F-51 DIRECT retained；F-48/F-70 DIRECT remove；F-74 SHARED → `SPLIT_REVIEW_RETAINED_ONLY`
+- #641：F-23/F-25 DIRECT retained；F-48/F-60/F-70 DIRECT remove → `SPLIT_REVIEW_RETAINED_ONLY`
+- #2：F-48/F-74 SHARED dependency → `SECURITY_REMEDIATION`
+
+仅 retained subset 进入拆分审查；incidental KEEP 不复用。
+
+---
+
+## 6. D4 — Security Evidence
+
+### 6.1 四种证据类别
+
+| 类别 | 含义 |
+|---|---|
+| `DIRECT_DEFECT_EVIDENCE` | 记录标题/证据直接命中该 SEC 的缺陷面（如 Memos innerHTML、加密、VNDB id、protected album） |
+| `DIRECT_FEATURE_SECURITY_EXPOSURE` | 记录直接修改该 SEC 关联的 Feature，但未提供该缺陷的直接记录证据 |
+| `FEATURE_ASSOCIATED_RISK` | 通过 secondary/incidental Feature 关联 |
+| `SHARED_DEPENDENCY_EXPOSURE` | F-72/F-74/F-81 等共享依赖/工具链暴露 |
+
+记录级分布（184+557=741）：
+
+| 类别 | 记录数 |
+|---|---:|
+| DIRECT_DEFECT_EVIDENCE | 70 |
+| DIRECT_FEATURE_SECURITY_EXPOSURE | 164 |
+| FEATURE_ASSOCIATED_RISK | 18 |
+| SHARED_DEPENDENCY_EXPOSURE | 264 |
+| NOT_SECURITY | 225 |
+
+**70 条是“带直接缺陷证据的记录”，不是 70 个 confirmed 缺陷。** confirmed 事实仍以 P2 35 SEC 为准。
+
+### 6.2 35 SEC 状态
 
 | 分类 | 数量 |
 |---|---:|
-| confirmed_open（SEC-R11-01/02/03/04/12/13/15） | 7 |
+| confirmed_open（01/02/03/04/12/13/15） | 7 |
 | confirmed_medium（SEC-R11-06） | 1 |
 | tool_residual_open（SEC-R11-16） | 1 |
 | p2_open_not_passed（其余） | 26 |
 | **合计** | **35** |
 
-状态：`OPEN_NOT_PASSED` 33、`SCOPE_REMOVED_NOT_PASSED` 2；无 CLOSED/FIXED/RESOLVED。P3 不重新裁定 SEC，只映射 scope。
+状态：`OPEN_NOT_PASSED` 33、`SCOPE_REMOVED_NOT_PASSED` 2；无 CLOSED/FIXED/RESOLVED。
 
-### 7.2 SEC-R11-06 与 SEC-R11-07 修正
-
-- **SEC-R11-06（Memos HTML injection）**：confirmed medium，`OPEN_NOT_PASSED`，关联 **F-48/F-70**；删除后仍需 removal + negative regression。**不映射 F-44 评论系统**；F-44 的旧矩阵 `SEC-06` 缩写不作为 SEC-R11-06。
-- **SEC-R11-07（第三方 CDN 缺 SRI/pin）**：`OPEN_NOT_PASSED`，关联 **F-71/F-63**；删除 F-63 不关闭 F-71 的 SRI/pin 要求。不得写成“SEC-07 已关闭”。
-
-### 7.3 证据分层（不是 confirmed defect 计数）
-
-- `security_relevant=Y`：228 条记录（直接安全面/标题直接安全语义），这是**记录级直接安全面**，不是 228 个 confirmed 缺陷。
-- `security_feature_exposure=Y`：288 条记录，来自 Feature 关联的暴露。
-- `security_shared_exposure=Y`：269 条记录，来自共享依赖/工具链暴露。
-- 三者可重叠；confirmed 缺陷数仍以 P2 35 SEC 台账为准。
-- 每条记录可有多个 `security_obligations`（如 `SEC-R11-01:...;SEC-R11-03:...`），不因单值优先级丢风险。
+- **SEC-R11-06**：confirmed medium，`OPEN_NOT_PASSED`，F-48/F-70；关系摘要 `DIRECT_DEFECT=6;DIRECT_FEATURE=8;FEATURE_ASSOCIATED=3`；删除后仍需 removal + negative regression；**不映射 F-44**。
+- **SEC-R11-07**：`OPEN_NOT_PASSED`，F-71/F-63；关系摘要 `DIRECT_DEFECT=10;DIRECT_FEATURE=18`；删除 F-63 不关闭 F-71 的 SRI/pin。
+- 每条记录可带多个 `security_obligations`；`security_direct_defect_refs` 是 `security_open_refs` 的子集。
+- P3 不重新审计安全；只映射 P2 状态。
 
 ---
 
-## 8. D5 — PlantUML / OPTIONAL
+## 7. D6 — Delta Identity（保持不变）
 
-- **F-40 PlantUML**：OPTIONAL，**只允许本地渲染研究**；外部 PlantUML 渲染服务 **FORBIDDEN**。PR #304 为 `PLANTUML_LOCAL_RESEARCH_ONLY`，仅研究输入，不是默认采纳候选。启用前需 local-only、supply-chain、bundle/security 审查。
-- **OPTIONAL 激活登记**：`optional-activation-register.tsv` 共 15 项，按 `SITE_CONFIG` 9、`PAGE_CONFIG` 3、`CONTENT_DRIVEN` 2、`PROVIDER_CONFIG` 1 分类；逐项记录默认关闭、禁用行为、共享成本、外部服务、启用前安全门禁、禁用负向验证。
-- 激活默认值仍为 **UNAPPROVED**；Owner 的 OPTIONAL 决策不等于批准具体默认/启用模式。
-
----
-
-## 9. D6 — Delta Identity（P1）
-
-以 Feature ID 为稳定键，采用 P1 `proposal-owner-delta.tsv@eb56a2b`：
+P1 `proposal-owner-delta.tsv@eb56a2b` 的 D-01…D-20 已用于全部 TSV：
 
 | Delta | Feature | 变化 | 历史 P3 ID |
 |---|---|---|---:|
@@ -292,122 +295,79 @@ P3 不重复维护完整安全事实台账；`security-traceability.tsv` 逐行�
 | D-19 | F-65 | OPTIONAL→KEEP | D-14 |
 | D-20 | F-82 | DEFER→KEEP | D-20 |
 
-Issue/PR 的 `scope_delta_ids` 使用 P1 ID；`scope_delta_historical_ids` 保留旧 P3 ID。20 项 Owner 决策未改变。
+`scope_delta_ids` 使用 P1 ID；`scope_delta_historical_ids` 保留旧 P3 ID。20 项 Owner 决策未改变。
 
 ---
 
-## 10. D7 — 局部一致性修正
+## 8. D5 — OPTIONAL Verification
 
-- **§6.2 计数**：184 - 10 = **174** 条非 NEEDS Issue；557 - 2 = **555** 条非 NEEDS PR（上一版误写 172）。
-- **SD-05**：Fancybox 只保留文章图片；动态图片随 F-48/F-70 删除，不再描述为最终保留消费者。
-- **SD-06**：Mermaid 为 **KEEP**；按需加载是实现选择，不是 OPTIONAL 分类。
-- **SD-09**：PlantUML 改为 local-render only，外部服务 FORBIDDEN。
-- **SD-11**：F-82 保留能力，当前 endpoint/interface 形态待 **ICR-OD-07**，不视为已批准接口。
-- **TV-05 / SD-02**：`sanitize-html` 在 `9df2a1a` 仅由 `src/utils/feed-utils.ts:10` 导入；Memos adapter 使用 `marked`。不得把 sanitize-html 描述为当前 Memos 依赖；Memos 修复可用 sanitize-html，但这是 remediation，不是基线依赖事实。
-- **SEC-R11-06 / F-44**：F-44 不携带 SEC-R11-06。F-44 的 `security_refs_raw` 保留旧矩阵 `SEC-06/11b` 作为原始证据，但 `security_surface_refs/open_refs/confirmed_refs` 按 P2 映射，不把 SEC-R11-06 归给评论系统。
+`optional-activation-register.tsv` 15 行，逐项包含：
 
----
+- `disabled_behavior_concrete`
+- `negative_verification_assertion`
+- `exclusive_incremental_cost`
+- `shared_resource_preserved`
+- `enable_precondition`
+- `two_state_evidence`（F-40/F-55/F-71）
+- `disabled_negative_assertion_id`（`NEG-OPT-F-xx`）
 
-## 11. 无法明确映射与剩余核验
+激活分类：SITE_CONFIG 9、PAGE_CONFIG 3、CONTENT_DRIVEN 2、PROVIDER_CONFIG 1。
 
-### 11.1 NEEDS_VERIFICATION（10 Issues + 2 PRs）
+重点：
 
-| 记录 | 原状态/原因 | Technical |
+| Feature | 禁用行为 / 负向断言 | 前置 |
 |---|---|---|
-| #654 | UNVERIFIED | COVERED_REFERENCE_ONLY |
-| #649 | UNVERIFIED；F-63 REMOVE | COVERED_REFERENCE_ONLY |
-| #615 | UNVERIFIED | UNKNOWN_TARGETED_VERIFY |
-| #581 | UNVERIFIED | PARTIAL_MISSING_PART |
-| #471 | UNKNOWN | UNKNOWN_TARGETED_VERIFY |
-| #378 | UNKNOWN | UPSTREAM_ONLY_REFERENCE |
-| #208 | UNKNOWN | UNKNOWN_TARGETED_VERIFY |
-| #131 | UNKNOWN | UNKNOWN_TARGETED_VERIFY |
-| #91 | UNKNOWN | COVERED_REFERENCE_ONLY |
-| #77 | UNKNOWN | COVERED_REFERENCE_ONLY |
-| PR #393 | UNKNOWN | UNKNOWN_TARGETED_VERIFY |
-| PR #25 | UNKNOWN | UNKNOWN_TARGETED_VERIFY |
+| F-40 PlantUML | 无构建依赖/路由/网络；外部服务 FORBIDDEN；Mermaid/KaTeX/code block 保留 | local-only renderer + supply-chain review |
+| F-55 VNDB | 禁用无 fetch/write/route/covers；启用态仅 SEC-R11-02 containment 修复后验证 | SEC-R11-02 |
+| F-71 Analytics | 禁用无第三方脚本/请求/DOM/localStorage | 按 provider 隐私审核 |
 
-这 12 条保留 Feature 关联与 flags，待 #4 定向核验；其余 174 Issues / 555 PRs 均有明确适用性或 OUT_OF_SCOPE 理由。
+来源修正：
 
-### 11.2 OUT_OF_SCOPE
-
-- Issue 7 条：#683、#601、#529、#525、#466、#104、#560。
-- PR 64 条：instance-content/instance-config 空壳或个人内容、admin/后台、AI 摘要、devtools、star-history、新功能等；完整清单在 TSV。
-- 无记录遗漏；所有 184/557 行均可追溯。
+- `source_ref = P2 optional-activation-register.tsv sha256:232e816b3f35b5def73257a4d6893ef75c0c2132415b9ae928eb1f823c5262ce`
+- `source_note` 明确该文件在 P2 `5876ccad` 尚不存在，是工作树复制件；`p2_accepted_sha=PENDING_P4_BINDING`，最终由 P4 绑定。
+- 不删除 KEEP 所需共享资源（主题 token、feed、评论、Mermaid/KaTeX、图片管线等）。
 
 ---
 
-## 12. 验证与证据
+## 9. D7 — 局部一致性（保持不变）
 
-### 12.1 机械校验
+- 174 条非 NEEDS Issue、555 条非 NEEDS PR。
+- SD-02 sanitize-html 仅 feed；SD-05 灯箱仅文章图片；SD-06 Mermaid KEEP；SD-09 local-only；SD-11 接口待 ICR-OD-07。
+- SEC-R11-06 不映射 F-44；F-44 的旧矩阵 `SEC-06` 缩写不作为 SEC-R11-06。
 
-`validate-remapping.py`：**52 项检查，52 PASS，0 FAIL**；`validation.json.status = P3_REVIEW_READY`。包括：
+---
 
-- 184/184、557/557、唯一键、原始 title/state/G3/bucket 保留；
-- 82 Feature、58/15/8/1、20 P1 Delta、历史别名；
-- relation 分区 = `feature_ids_all`；
-- D1 无 `MERGED_UPSTREAM_NOT_BASELINE`；baseline 字段完整；runtime 全 NOT_VERIFIED；
-- D2 #229/#699/#114/#32/#697/#725/#596/#679/#641 断言；
-- D3 technical disposition 覆盖、COVERED 不进入 ELIGIBLE；
-- D4 35 SEC、SEC-R11-06 confirmed medium、SEC-R11-07 OPEN、F-44 不携带 SEC-R11-06；
-- D5 15 OPTIONAL、F-40 外部服务 FORBIDDEN；
-- D6 P1 Delta ID、D7 174/555 与 SD-02/05/06/09/11。
+## 10. 剩余 NEEDS 与 OUT_OF_SCOPE
 
-### 12.2 定向核验
+### NEEDS_VERIFICATION（10 Issues + 2 PRs）
 
-TV-01…TV-24，详见 `targeted-verification-register.tsv` 与 `verification/commands.log`。关键：
+#654、#649、#615、#581、#471、#378、#208、#131、#91、#77；PR #393、#25。  
+原 `UNKNOWN`/`UNVERIFIED`；Feature 与 flags 保留，待 #4 定向核验。
 
-- P1/P2/Matrix/Proposal SHA 回读；
-- `9df2a1a` 产品源码固定点；`marked` 仅 Memos、`sanitize-html` 仅 feed、`l2d-widget` 仅 Live2D、`sharp` 保留；
-- 35 SEC P2 台账导入；SEC-R11-06/07 修正；
-- P1 Delta ID 映射；
-- SHA256SUMS、git diff scope、remote readback。
+### OUT_OF_SCOPE
 
-### 12.3 未验证 / 限制
+Issue 7 条：#683、#601、#529、#525、#466、#104、#560。  
+PR 64 条：instance-content/instance-config 空壳、个人内容、admin/后台、AI 摘要、devtools、star-history、新功能等。完整清单在 TSV。
 
-- 未执行运行时、浏览器、E2E 或行为等价验证；产品事实是 `9df2a1a` 静态读取。
-- 未逐 PR 重验 merge commit ancestry；merged 归属为 `EXPECTED_ANCESTOR_VIA_UPSTREAM_BASELINE` + `PER_PR_MERGE_COMMIT_NOT_VERIFIED`。
-- 未重新测试 35 SEC；P3 只映射 P2 状态，不宣称安全 PASS。
+---
+
+## 11. 验证
+
+- `validate-remapping.py`：**63 项检查，63 PASS，0 FAIL**；`validation.json.status = P3_REVIEW_READY`。
+- 检查覆盖：184/557、唯一键、原始 G3/bucket/title/state、82 Feature、20 P1 Delta、35 SEC、D1 ancestry/merge target/artifact caveat、D3 technical gate/shared 263 拆分/filters、D4 四类证据、D5 15 项断言与来源 SHA。
+- `SHA256SUMS`：提交后回读；`remote-readback.txt` 记录最终远端 SHA。
+- `git diff --name-only 422cf31..HEAD`：仅独占路径。
+
+### 未验证声明
+
+- 未执行运行时/浏览器/E2E/行为等价验证；产品事实为 `9df2a1a` 静态读取。
+- 未逐 PR 重验 269 个 merged PR；仅 6 个定向样本有 ancestry 证据，其余为 `TIME_PLAUSIBLE_NOT_VERIFIED`。
+- 未重新测试 35 SEC；P3 只映射 P2 状态。
 - 原 GAP/PARTIAL/UNKNOWN 未复现；12 条 NEEDS 保留。
-- P1/P2 工作树未修改；P2 的 optional activation 文件为工作树文件，已复制并以 SHA256 记录在 `source-manifest.tsv`。
-- 远端 SHA 在推送后回读。
+- P1/P2 工作树未修改；P2 optional activation 的实际 SHA256 见 §8，最终 accepted SHA 由 P4 绑定。
 
 ---
 
-## 13. 与 P1/P2 交叉核验
+## 12. 最终状态
 
-1. P1 Delta ID/Feature 映射逐项一致（D-01…D-20）。
-2. F-34/F-50、F-48/F-70、F-53/54/55/56、F-61/62/63、F-40、F-71、F-82 的 scope/security 口径一致。
-3. P2 35 SEC 的 ID、status、related features、obligation 未被 P3 改写；SEC-R11-06/07 修正已对齐。
-4. 删除迁移：F-34/F-50 fail-closed；F-48/F-70 removal + negative regression；F-63 删除不关闭 F-71 的 SEC-R11-07。
-5. P1 的 activation/default 决策仍为 UNAPPROVED；P3 不把它当作已批准实现。
-6. P3 分类不得作为 #4 adoption 批准、#5 实现批准或安全关闭依据。
-7. P1/P2 并行输出未读取/修改（本文件只引用固定 SHA 与复制件）。
-
----
-
-## 14. #4 消费方式（最终）
-
-- **Retained review**：`ELIGIBLE_FOR_REVIEW` / `PARTIAL_GAP_REVIEW` / `SPLIT_REVIEW_RETAINED_ONLY` / `SPLIT_REVIEW_SHARED_ONLY`。
-- **Reference only**：`REFERENCE_ONLY_COVERED` / `SUPERSEDED_SUCCESSOR_CHECK` / `OBSOLETE_SUCCESSOR_CHECK` / `NOT_APPLICABLE_REFERENCE`，不作为默认采纳。
-- **Security**：`SECURITY_MIGRATION_ONLY` / `SECURITY_REVIEW_REQUIRED` + `security_obligations`；不得以 merge/删除/上游已合并关闭 SEC。
-- **Optional**：`OPTIONAL_GATED_REVIEW`；仅在启用时修复，禁用需负向验证。
-- **PlantUML**：`PLANTUML_LOCAL_RESEARCH_ONLY`；非默认候选。
-- **Shared**：`SHARED_FOUNDATION_REVIEW`；按依赖/构建/CI/配置/文档轨道处理，技术 disposition 另行判断后继。
-- **Merged**：`MERGED_UPSTREAM` 不等于进入 Suntory 基线；`baseline_provenance` 逐条给出 ancestry/artifact/runtime 限制。
-- **Delta**：`scope_delta_ids` 为 P1 ID；`scope_delta_historical_ids` 仅历史别名。
-
----
-
-## 15. 结论
-
-D1–D7 已完成 docs-only 修正：
-
-- 184/184 Issues、557/557 PRs 全量保留；
-- 82 Owner Feature、58/15/8/1、20 项 P1 Delta 完整；
-- 原 G3 状态、bucket、证据、原始判定保留；
-- Baseline provenance、Mixed Scope、Technical Disposition、Security Traceability、OPTIONAL activation 独立可消费；
-- 52 项机械校验全部 PASS；
-- 未执行 PR adoption、SEC/Issue 关闭、产品代码修改、merge 或 P4。
-
-**状态：P3_REVIEW_READY。** STOP，等待独立复审与 P4 Combine。
+**P3_REVIEW_READY。** 未执行 adoption、SEC/Issue 关闭、产品代码修改、merge 或 P4。STOP，等待独立复审与 P4 Combine。

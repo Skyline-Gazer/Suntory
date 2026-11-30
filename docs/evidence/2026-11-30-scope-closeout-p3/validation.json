@@ -1,17 +1,19 @@
 {
-  "analysis_commit": "0453b76c01cd4be2adc3307ea0c7037288d6a433",
+  "analysis_commit": "940c291578c5d085188b331fab82122e764f5072",
   "artifacts": {
+    "downstream-filters.tsv": "7b6c51a92aa144852afe4336d6381cf8ac249ce7082c8ad832a3c75b5b26b73d",
     "generate-remapping.py": "b89dcb82add592fbb8f408f16c848495d3b48941d0c4be7a2746e11df465ad79",
-    "optional-activation-register.tsv": "53952c08193c74df3a909de7570d200acfc9fbb102182b2026122695c040d662",
-    "security-traceability.tsv": "143b03e373b07804a46dc30f25f03807394e3895608504f671b41c598c068fa7",
-    "shared-security-dependency-register.tsv": "f7956a25ab31dd93e7a820f7962e4ee67331be9ae9a83db73fccf9d9531f8d0f",
-    "source-manifest.tsv": "321f3581127b190babee36693aac44a90dc333de6625d3bd4092d64dce2636ee",
+    "optional-activation-register.tsv": "7c1a509e9877389e64e4b5c90d547fc5c00948e7b03667d852bf0712057dc112",
+    "screening-cross-tab.tsv": "c73fbe3e2aa9d47994c517230668bea013e8d7ceb3ab35e11bf52686167a73f0",
+    "security-traceability.tsv": "5bd37c7525492d403301c266353f2607b5ef331629f682ed5ab8878037bed351",
+    "shared-security-dependency-register.tsv": "bb3dc6c39741c86733069a02072ee6abe15b9233ca140b7855f47902878a5480",
+    "source-manifest.tsv": "6f8b9551e8410c2259ca77008d301cc180476eefbab602a65e3c7b0ec2ab2e89",
     "targeted-verification-register.tsv": "2bdb084036be392ad1509b9c2857ee27e4362d27b46e530c6eb69a970e74ee2f",
-    "upstream-issue-scope-remapping.tsv": "873f33226cfbae5d42ef1113ec11d7bdb7104d115aced0d23789e661fd505700",
-    "upstream-pr-scope-remapping.tsv": "fad85ed8952e125650527507a6160da12aed5c46ffc8af32ca13168363567840",
+    "upstream-issue-scope-remapping.tsv": "37c50dae669621a51e91529b72acc643b4cf015b427122da3b0bea5d5d3f048e",
+    "upstream-pr-scope-remapping.tsv": "fd10a924920388b5c1929890e76b675508dfd6e14acad6e6f8c5e1644615e5ae",
     "upstream-scope-delta.tsv": "ac816898b272bb99098a87aa949d94764d49d6076ae97fa79d63b768c9a78a8d",
-    "validate-remapping.py": "932afdc07125c302c46fe13dba20040ff6a781becf67b8ab866653d3e98351c2",
-    "verification/commands.log": "9562921be088db5b70e371bc778770361d4284016d57adeb41d42cb21ab04be0",
+    "validate-remapping.py": "6c3555b8aea11f71e1204134665e97e6f8cbeb9b70bf989c2d8ec3344b7dbac2",
+    "verification/commands.log": "e646392b20eb49039ee3447cd2a562e24511a1e590c205b459500f4ad7b18645",
     "verification/icr-freeze-issue15.md": "cac05d1e90c854a71c16b82e29820b505909b656c93cb9a58640c18b36eb9a26",
     "verification/legacy-before-d1-d7/generate-remapping.py": "d47f3be827775573fcab921ea995587acda59bcb69f1ce28aea0552f4de16cca",
     "verification/legacy-before-d1-d7/upstream-issue-scope-remapping.tsv": "6d26f94fa200175ff1af84745d3acddfab8922339d9a88996b326999fcf447c6",
@@ -22,19 +24,21 @@
     "verification/p1-proposal-owner-delta.tsv": "3021628d1309d343a7b4a68ae08fbae154f13d070d9dc535a1491293d06d79b2",
     "verification/p2-feature-scope-reconciliation.tsv": "684769d01d34b2710a9faf22d4875ed940b77f2da34e59040fc4a411374d0328",
     "verification/p2-optional-activation-register.tsv": "232e816b3f35b5def73257a4d6893ef75c0c2132415b9ae928eb1f823c5262ce",
-    "verification/p2-residual-security-ledger.tsv": "23988c685b0aecb2cf9582720601d892eff44d1f99e29a50aff7122da6f24cb8"
+    "verification/p2-residual-security-ledger.tsv": "23988c685b0aecb2cf9582720601d892eff44d1f99e29a50aff7122da6f24cb8",
+    "verification/pr-merge-provenance.tsv": "a71da40ff2da4baa19bdee84c5cbb89a375237ed6e66e36e9f8e6160be829a14"
   },
   "base_commit": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
   "baseline": {
     "ancestry": {
-      "EXPECTED_ANCESTOR_VIA_UPSTREAM_BASELINE": 269,
-      "NOT_APPLICABLE": 288
+      "NOT_APPLICABLE": 288,
+      "TIME_PLAUSIBLE_NOT_VERIFIED": 263,
+      "VERIFIED_ANCESTOR": 6
     },
     "artifact": {
-      "ARTIFACT_PARTIAL_OBSERVED": 92,
-      "ARTIFACT_PRESENT_OBSERVED": 13,
-      "NO_ARTIFACT_OBSERVED": 447,
-      "VERBATIM_ARTIFACT_OBSERVED": 5
+      "ARTIFACT_PARTIAL_RECORD": 92,
+      "ARTIFACT_PRESENT_RECORD": 13,
+      "NO_ARTIFACT_RECORD": 447,
+      "VERBATIM_ARTIFACT_RECORD": 5
     },
     "merged": 269,
     "not_merged": 288
@@ -298,7 +302,7 @@
     {
       "id": "C-26",
       "name": "security-flagged records carry obligations/disposition",
-      "observed": 228,
+      "observed": 234,
       "status": "PASS"
     },
     {
@@ -381,7 +385,7 @@
     },
     {
       "id": "C-37",
-      "name": "ELIGIBLE_FOR_REVIEW is not COVERED",
+      "name": "adoption candidates pass technical gate",
       "observed": [
         [
           "747",
@@ -400,6 +404,10 @@
           "GAP_FIX_CANDIDATE"
         ],
         [
+          "743",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
           "742",
           "GAP_FIX_CANDIDATE"
         ],
@@ -412,7 +420,15 @@
           "GAP_FIX_CANDIDATE"
         ],
         [
+          "739",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
           "736",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "734",
           "GAP_FIX_CANDIDATE"
         ],
         [
@@ -436,6 +452,10 @@
           "GAP_FIX_CANDIDATE"
         ],
         [
+          "641",
+          "GAP_FIX_CANDIDATE"
+        ],
+        [
           "640",
           "GAP_FIX_CANDIDATE"
         ],
@@ -448,6 +468,14 @@
           "GAP_FIX_CANDIDATE"
         ],
         [
+          "498",
+          "PARTIAL_MISSING_PART"
+        ],
+        [
+          "473",
+          "PARTIAL_MISSING_PART"
+        ],
+        [
           "460",
           "GAP_FIX_CANDIDATE"
         ],
@@ -458,6 +486,10 @@
         [
           "423",
           "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "390",
+          "PARTIAL_MISSING_PART"
         ],
         [
           "384",
@@ -502,6 +534,10 @@
         [
           "166",
           "GAP_FIX_CANDIDATE"
+        ],
+        [
+          "32",
+          "PARTIAL_MISSING_PART"
         ]
       ],
       "status": "PASS"
@@ -514,7 +550,7 @@
     },
     {
       "id": "C-39",
-      "name": "no blanket MERGED_UPSTREAM_NOT_BASELINE",
+      "name": "no time-only or blanket baseline inference",
       "observed": "absent",
       "status": "PASS"
     },
@@ -532,7 +568,7 @@
     },
     {
       "id": "C-42",
-      "name": "merged/verbatim counts",
+      "name": "merged/verbatim/provenance counts",
       "observed": [
         269,
         5
@@ -554,7 +590,7 @@
     {
       "id": "C-45",
       "name": "D2 #114 no split",
-      "observed": "NOT_FOR_ADOPTION_TRIM",
+      "observed": "REMOVAL_VERIFICATION",
       "status": "PASS"
     },
     {
@@ -569,11 +605,11 @@
       "observed": [
         [
           "697",
-          "SECURITY_MIGRATION_ONLY"
+          "SECURITY_REMEDIATION"
         ],
         [
           "725",
-          "SECURITY_MIGRATION_ONLY"
+          "SECURITY_REMEDIATION"
         ]
       ],
       "status": "PASS"
@@ -606,6 +642,93 @@
       "id": "C-52",
       "name": "report uses 174/555 and D1-D7 wording",
       "observed": "report present",
+      "status": "PASS"
+    },
+    {
+      "id": "C-53",
+      "name": "D1 #304 preserved plantuml merge target",
+      "observed": [
+        "plantuml",
+        "VERIFIED_ANCESTOR"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-54",
+      "name": "D1 silence is not absence",
+      "observed": 447,
+      "status": "PASS"
+    },
+    {
+      "id": "C-55",
+      "name": "D3 shared screening split by technical",
+      "observed": {
+        "SHARED_GAP_REVIEW": 3,
+        "SHARED_OBSOLETE_SUCCESSOR_CHECK": 43,
+        "SHARED_REFERENCE_ONLY_COVERED": 83,
+        "SHARED_REFERENCE_ONLY_NOT_APPLICABLE": 6,
+        "SHARED_SUCCESSOR_CHECK": 128
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-56",
+      "name": "D3 adoption separate from security/removal/successor",
+      "observed": "adoption gate",
+      "status": "PASS"
+    },
+    {
+      "id": "C-57",
+      "name": "D3 downstream filters and cross-tab present",
+      "observed": [
+        11,
+        33
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-58",
+      "name": "D4 four security evidence classes",
+      "observed": {
+        "DIRECT_DEFECT_EVIDENCE": 70,
+        "DIRECT_FEATURE_SECURITY_EXPOSURE": 164,
+        "FEATURE_ASSOCIATED_RISK": 18,
+        "NOT_SECURITY": 225,
+        "SHARED_DEPENDENCY_EXPOSURE": 264
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C-59",
+      "name": "D4 direct defect refs are per-SEC and subset of open refs",
+      "observed": "all",
+      "status": "PASS"
+    },
+    {
+      "id": "C-60",
+      "name": "D4 SEC-R11-06/07 relation classes present",
+      "observed": [
+        "DIRECT_DEFECT=6;DIRECT_FEATURE=8;FEATURE_ASSOCIATED=3;SHARED_DEPENDENCY=0",
+        "DIRECT_DEFECT=10;DIRECT_FEATURE=18;FEATURE_ASSOCIATED=0;SHARED_DEPENDENCY=0"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C-61",
+      "name": "D5 15 optional concrete assertions",
+      "observed": 15,
+      "status": "PASS"
+    },
+    {
+      "id": "C-62",
+      "name": "D5 F-40 local-only and F-55 two-state",
+      "observed": "F-40/F-55",
+      "status": "PASS"
+    },
+    {
+      "id": "C-63",
+      "name": "D5 optional source uses actual SHA256 and P4 binding",
+      "observed": "all optional rows",
       "status": "PASS"
     }
   ],
@@ -838,22 +961,24 @@
     "TRIM_RELATED": 13
   },
   "pr_adoption_screen": {
+    "ADOPTION_REVIEW": 30,
     "DEFER_VERIFICATION": 2,
-    "ELIGIBLE_FOR_REVIEW": 30,
     "NOT_APPLICABLE_REFERENCE": 14,
     "NOT_FOR_ADOPTION_OUT_OF_SCOPE": 64,
-    "NOT_FOR_ADOPTION_TRIM": 2,
-    "OBSOLETE_SUCCESSOR_CHECK": 13,
-    "OPTIONAL_GATED_REVIEW": 6,
+    "OPTIONAL_GATED_REFERENCE_ONLY": 6,
     "PARTIAL_GAP_REVIEW": 3,
     "PLANTUML_LOCAL_RESEARCH_ONLY": 1,
     "REFERENCE_ONLY_COVERED": 134,
-    "SECURITY_MIGRATION_ONLY": 16,
-    "SECURITY_REVIEW_REQUIRED": 1,
-    "SHARED_FOUNDATION_REVIEW": 263,
+    "REMOVAL_VERIFICATION": 2,
+    "SECURITY_REMEDIATION": 17,
+    "SHARED_GAP_REVIEW": 3,
+    "SHARED_OBSOLETE_SUCCESSOR_CHECK": 43,
+    "SHARED_REFERENCE_ONLY_COVERED": 83,
+    "SHARED_REFERENCE_ONLY_NOT_APPLICABLE": 6,
+    "SHARED_SUCCESSOR_CHECK": 128,
     "SPLIT_REVIEW_RETAINED_ONLY": 3,
     "SPLIT_REVIEW_SHARED_ONLY": 2,
-    "SUPERSEDED_SUCCESSOR_CHECK": 3
+    "SUCCESSOR_CHECK": 16
   },
   "pr_applicability": {
     "NEEDS_VERIFICATION": 2,
@@ -865,13 +990,7 @@
     "TRIM_RELATED": 21
   },
   "remote_readback": {
-    "analysis_commit": "0453b76c01cd4be2adc3307ea0c7037288d6a433",
-    "branch": "research/scope-closeout-p3",
-    "command": "git ls-remote canonical refs/heads/research/scope-closeout-p3",
-    "match": "YES",
-    "note": "The D1-D7 analysis commit is pushed and the remote ref matches. The delivery metadata commit follows under the exclusive evidence path; final branch HEAD and remote SHA are reported in the delivery reply.",
-    "remote_head_at_readback": "0453b76c01cd4be2adc3307ea0c7037288d6a433",
-    "reviewed_previous_head": "c593f026114c90bd8bf24f00f1fc166927500f05"
+    "status": "PENDING_DELIVERY"
   },
   "repository": "https://github.com/Skyline-Gazer/Suntory",
   "schema_version": "p3-scope-remap-2",
