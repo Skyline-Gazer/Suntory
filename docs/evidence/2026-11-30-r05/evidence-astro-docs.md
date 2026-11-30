@@ -1,3 +1,4 @@
+> **RECONSTRUCTED（2026-11-30）**：首次 heredoc 写入因 /tmp 配额事故丢失；依据会话内 scout 原文转录重写。来源/核验方法见 `closeout/evidence-closeout.md`「RECONSTRUCTED 标记」；不冒充原始构建日志。
 # Astro 官方文档证据（R5）— 采集 2026-11-30
 
 > 采集方式：scout agent 直读官方文档；版本事实与 npm registry 独立核对（本机 `npm view astro dist-tags.latest` = 7.4.13）。

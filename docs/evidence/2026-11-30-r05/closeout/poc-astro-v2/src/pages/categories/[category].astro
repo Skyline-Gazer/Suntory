@@ -1,0 +1,26 @@
+---
+// zh 分类页：/categories/<slug>/
+import { getCollection } from "astro:content";
+import { registry, termsForLocale } from "../../taxonomy/registry";
+
+registry();
+
+export async function getStaticPaths() {
+	const posts = await getCollection("posts");
+	return termsForLocale(posts, "category", "zh").map((t) => ({
+		params: { category: t.slug },
+		props: { label: t.label, members: t.members },
+	}));
+}
+const { label, members } = Astro.props;
+---
+<html lang="zh">
+	<head>
+		<title>{label} · 分类</title>
+		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+	</head>
+	<body>
+		<h1>{label}</h1>
+		<ul>{members.map((id) => <li>{id}</li>)}</ul>
+	</body>
+</html>

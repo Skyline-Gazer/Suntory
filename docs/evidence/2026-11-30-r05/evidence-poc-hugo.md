@@ -35,6 +35,10 @@
 - 文档 F12（term 输出 `index.html` + `index.xml`）实测一致：每 term 目录有 `index.html` + `index.xml`（默认 RSS）——**RSS per-term 是默认行为**，Suntory 契约需显式决定是否保留。
 - `--printPathWarnings` 只警告不失败；失败需叠加 `--panicOnWarning`（文档 F26，未实测 panic 路径）。
 
+## Closeout 补充（D5）：碰撞标题 5 轮原始输出
+
+`closeout/hugo-collision-5rounds.txt`：Hugo v0.170.1，同一夹具连续 5 次 `--cleanDestinationDir` 构建，round1 `<title>A,b</title>`、round2–5 `<title>A:b</title>`；**观测=5 次、切换=1 次**。结论边界：该夹具/版本存在跨构建不稳定；不外推到所有版本/每次构建。
+
 ## 复现命令
 
 ```

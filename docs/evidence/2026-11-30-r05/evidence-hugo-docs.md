@@ -1,3 +1,4 @@
+> **RECONSTRUCTED（2026-11-30）**：首次 heredoc 写入因 /tmp 配额事故丢失；依据会话内 scout 原文转录重写。来源/核验方法见 `closeout/evidence-closeout.md`「RECONSTRUCTED 标记」；不冒充原始构建日志。
 # Hugo 官方文档证据（R5）— 采集 2026-11-30（scout 直读 gohugo.io；运行时验证见 evidence-poc-hugo.md）
 
 > 版本观察：最新稳定 **Hugo v0.170.1**（2026-11-17 发布）。文档页面引用特性至 v0.167.0；permalinks array 形式 v0.161.0；canonical output format v0.154.4。

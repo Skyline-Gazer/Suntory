@@ -1,0 +1,39 @@
+---
+// zh（默认 locale，无前缀）tag 页：/tags/<slug>/ + /tags/<slug>/N/
+// D2：严格按 lang 过滤成员；0 成员术语不生成路由（无空/假翻译页）
+// D3：URL 用 slug，显示用 labels[locale]，文章引用 identity
+import { getCollection } from "astro:content";
+import { registry, termsForLocale } from "../../../taxonomy/registry";
+
+registry(); // 校验失败 → getStaticPaths 抛错 → astro build 非零退出
+
+export async function getStaticPaths({ paginate }) {
+	const posts = await getCollection("posts");
+	return termsForLocale(posts, "tag", "zh").flatMap((t) =>
+		paginate(t.members, {
+			params: { tag: t.slug },
+			pageSize: 2,
+			props: { label: t.label, total: t.members.length },
+		}),
+	);
+}
+const { page, label, total } = Astro.props;
+---
+<html lang="zh">
+	<head>
+		<title>{label} · 标签</title>
+		<link rel="canonical" href={new URL(page.url.current, Astro.site).href} />
+		{page.url.next && <link rel="next" href={new URL(page.url.next, Astro.site).href} />}
+		{page.url.prev && <link rel="prev" href={new URL(page.url.prev, Astro.site).href} />}
+	</head>
+	<body>
+		<h1>{label}</h1>
+		<p class="post-count">{total} posts</p>
+		<p class="page-info">{page.currentPage}/{page.lastPage}</p>
+		<ul>{page.data.map((id) => <li>{id}</li>)}</ul>
+		<nav>
+			{page.url.prev && <a href={page.url.prev}>prev</a>}
+			{page.url.next && <a href={page.url.next}>next</a>}
+		</nav>
+	</body>
+</html>

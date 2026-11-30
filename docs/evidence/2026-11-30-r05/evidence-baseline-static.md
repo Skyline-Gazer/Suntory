@@ -48,13 +48,13 @@
   - robots `Disallow` 为**抓取指令非索引指令**；Google robots 规范按 path+query 前缀匹配（待 spec 复核标注）。与 canonical 剥离叠加：query 变体不被抓取、且若被抓取会 canonical 到 `/archive/` —— 双保险设计。
   - main robots/canonical delta 详见 §5。
 
-## 5. main 分支漂移（canonical/robots 回归，VERIFIED_STATIC）
+## 5. 【已撤回】旁支历史差异（原误判为 main 回归；D1 更正）
 
-- **main `923da07e` 相对基线的回归**（`git diff 9df2a1a main -- src/pages/robots.txt.ts`、`src/layouts/Layout.astro` 实测）：
+- **【撤回】** 以下比较对象 `923da07e` 经 D1 核验为旁支历史 markd3ng（Shirone 血统）提交，与 canonical main `9df2a1a` 互不为祖先；差异仅作历史参考，不构成当前产品回归或 errata 依据。原记录（保留供审计追溯）：（`git diff 9df2a1a main -- src/pages/robots.txt.ts`、`src/layouts/Layout.astro` 实测）：
   1. `robots.txt.ts` 删除了全部三条 query Disallow（`/archive/?tag=` 等）→ query 筛选 URL 变为**可抓取**。
   2. `url-utils.ts` 的 `getCanonicalUrl()`（query 剥离）被整体移除（`git log -S getCanonicalUrl`）。
   3. `Layout.astro:60-62` canonical 构造改为 `new URL(Astro.url.pathname + Astro.url.search, Astro.site)`（**含查询串**），且仅用于 og:url/twitter:url（:129/:140）；**全 src/ 已无 `<link rel="canonical">` 元素**（`grep -rn 'rel="canonical"' src/` 零命中；历史引入于 ce99f650/d81f88f9，后被移除）。
-  - 组合效果（main）：`/archive/?tag=X` 可抓取、自 canonical（无合并信号）、og:url 带查询串。对照 Google faceted-nav 文档（canonical 指向未过滤 URL 或 robots/noindex），main 两者的防重复机制都不在了。此为 R5→R8 的登记事实（R5 只记录，不做生产修改）。
+  - 组合效果（main）：`/archive/?tag=X` 可抓取、自 canonical（无合并信号）、og:url 带查询串。对照 Google faceted-nav 文档（canonical 指向未过滤 URL 或 robots/noindex），main 两者的防重复机制都不在了。**该结论已撤回；9df2a1a 重验见 `closeout/evidence-closeout.md` D1。**
 - `src/pages/posts/[...slug].astro:202` 与 `[...permalink].astro:195` 的 `canonicalPostUrl` 是统计组件的路径规范化（双路由归一），非 `<link rel=canonical>`。
 
 ## 6. 现有分页路由

@@ -1,7 +1,7 @@
 # Astro PoC 运行时证据（R5）— 2026-11-30
 
 > 环境：`astro@7.4.13`（npm registry `latest` + 本地 `npx astro --version` 双确认）+ `@astrojs/sitemap@3.7.6`，Node v24.22.3，`npm install` 干净安装。夹具随证据归档 `poc/astro-poc/`（无 node_modules；复现：`npm install && npx astro build`）。
-> 等级：VERIFIED_RUNTIME。
+> 等级：VERIFIED_RUNTIME。> **Closeout 注（D2/D5/D7）**：本文件为 v1 隔离 PoC；默认语言 tags 路由未过滤 locale 的缺陷已由 `closeout/poc-astro-v2/` 修正，v1 的 query-redirect 负测试由 `closeout/neg-query-redirect/` 独立复现。以 `closeout/evidence-closeout.md` 的 35 条断言结果为准。
 
 ## 夹具设计
 

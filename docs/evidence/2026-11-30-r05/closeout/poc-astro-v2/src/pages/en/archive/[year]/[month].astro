@@ -1,0 +1,37 @@
+---
+// zh 年/月归档：/archive/YYYY/MM/（时间线，非 taxonomy；严格 lang 过滤）
+import { getCollection } from "astro:content";
+import { registry } from "../../../../taxonomy/registry";
+
+registry();
+
+export async function getStaticPaths() {
+	const posts = (await getCollection("posts")).filter(
+		(p) => (p.data.lang ?? "en") === "en",
+	);
+	const byMonth = new Map();
+	for (const p of posts) {
+		const y = String(p.data.published.getUTCFullYear());
+		const m = String(p.data.published.getUTCMonth() + 1).padStart(2, "0");
+		const key = `${y}/${m}`;
+		if (!byMonth.has(key)) byMonth.set(key, []);
+		byMonth.get(key).push(p.id);
+	}
+	return [...byMonth].map(([key, ids]) => {
+		const [year, month] = key.split("/");
+		return { params: { year, month }, props: { ids } };
+	});
+}
+const { ids } = Astro.props;
+const { year, month } = Astro.params;
+---
+<html lang="en">
+	<head>
+		<title>归档 {year}-{month}</title>
+		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+	</head>
+	<body>
+		<h1>{year}-{month}</h1>
+		<ul>{ids.map((id) => <li>{id}</li>)}</ul>
+	</body>
+</html>

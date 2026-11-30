@@ -1,3 +1,4 @@
+> **RECONSTRUCTED（2026-11-30）**：首次 heredoc 写入因 /tmp 配额事故丢失；依据会话内 scout 原文转录重写。来源/核验方法见 `closeout/evidence-closeout.md`「RECONSTRUCTED 标记」；不冒充原始构建日志。
 # 权威 SEO 文档证据（R5）— 采集 2026-11-30（Google/Bing/OGP 官方一手文档）
 
 > 等级：VERIFIED_STATIC。所有引用为原文摘录，URL 为当前有效地址（旧 URL 404 亦如实记录）。注：本文件曾因磁盘异常丢失，2026-11-30 由会话内原文重写，内容与 scout 采集一致。

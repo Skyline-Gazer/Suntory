@@ -1,0 +1,13 @@
+PASS case collision AI vs ai :: [tag] slug path collision: "ai" vs "ai2" -> "ai" | ambiguous resolution "ai" -> ai vs ai2
+PASS NFC vs NFD collision :: [tag] slug path collision: "c1" vs "c2" -> "café" | ambiguous resolution "café" -> c1 vs c2
+PASS space vs hyphen collision :: [tag] slug path collision: "w1" vs "w2" -> "web-dev" | ambiguous resolution "web-dev" -> w1 vs w2
+PASS reserved punctuation a,b vs a:b :: [tag] slug path collision: "p1" vs "p2" -> "ab" | ambiguous resolution "ab" -> p1 vs p2
+PASS reserved route segment as slug :: [tag] reserved segment as slug: "page"
+PASS cross-kind identity reuse :: duplicate identity "ai" across kinds: tag & category
+PASS alias equals existing term route :: duplicate identity "ml" across kinds: tag & tag | alias targets existing term route: "/tags/ai/" == "/tags/ai/"
+PASS alias path escape :: duplicate identity "ai" across kinds: tag & tag | alias must be site-absolute: "../escape" (ai) | path escape in alias: "../escape" (ai)
+PASS alias with query :: duplicate identity "ai" across kinds: tag & tag | alias with query/fragment unsupported (would be stripped/mis-matched): "/archive/?tag=ai" (ai) | alias reserved root segment: "/archive/?tag=ai" (ai)
+PASS alias reserved root segment :: duplicate identity "ai" across kinds: tag & tag | alias reserved root segment: "/archive/2026/" (ai)
+PASS duplicate alias source :: duplicate identity "ai" across kinds: tag & tag | duplicate identity "ml" across kinds: tag & tag | duplicate alias source: "/tags/legacy/" (ml vs ai:/tags/legacy/)
+PASS normalize/pathNorm: NFC, whitespace, case, punctuation
+ALL SELFTEST CASES PASSED

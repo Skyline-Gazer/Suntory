@@ -1,0 +1,31 @@
+12:01:23 [types] Generated 68ms
+12:01:23 [build] output: "static"
+12:01:23 [build] mode: "static"
+12:01:23 [build] directory: /home/ian/.cache/r05-closeout/neg-collision/dist/
+12:01:23 [build] Collecting build info...
+12:01:23 [build] ✓ Completed in 141ms.
+12:01:23 [build] Building static entrypoints...
+12:01:24 [vite] ✓ built in 266ms
+12:01:24 [vite] ✓ built in 31ms
+12:01:24 [build] Rearranging server assets...
+
+ generating static routes 
+12:01:24   ├─ /archive/2026/01/index.html12:01:24 [ERROR] Error: [taxonomy] build failed: [tag] slug path collision: "a-comma" vs "a-colon" -> "ab"; ambiguous resolution "ab" -> a-comma vs a-colon
+    at registry (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/chunks/registry_DTEl52qi.mjs:313:27)
+    at file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/chunks/_month__C023I5VB.mjs:34:2
+    at [month] (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/chunks/_astro_content_IhLS1Uz3.mjs:29:10)
+    at callComponentAsTemplateResultOrResponse (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/chunks/console_BUEpCKwe.mjs:2748:30)
+    at renderToString (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/chunks/console_BUEpCKwe.mjs:2738:31)
+    at renderPage (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/chunks/console_BUEpCKwe.mjs:3241:16)
+    at handlePages (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/prerender-entry.sddFEXm0.mjs:3241:22)
+    at async callMiddleware (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/prerender-entry.sddFEXm0.mjs:4120:9)
+    at async handleMiddleware (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/prerender-entry.sddFEXm0.mjs:4245:18)
+    at async render (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/prerender-entry.sddFEXm0.mjs:5744:15)
+12:01:24 [ERROR] [build] Caught error rendering /archive/2026/01/: Error: [taxonomy] build failed: [tag] slug path collision: "a-comma" vs "a-colon" -> "ab"; ambiguous resolution "ab" -> a-comma vs a-colon
+[taxonomy] build failed: [tag] slug path collision: "a-comma" vs "a-colon" -> "ab"; ambiguous resolution "ab" -> a-comma vs a-colon
+  Stack trace:
+    at registry (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/chunks/registry_DTEl52qi.mjs:313:27)
+    at [month] (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/chunks/_astro_content_IhLS1Uz3.mjs:29:10)
+    at renderToString (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/chunks/console_BUEpCKwe.mjs:2738:31)
+    at handlePages (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/prerender-entry.sddFEXm0.mjs:3241:22)
+    at async handleMiddleware (file:///home/ian/.cache/r05-closeout/neg-collision/dist/.prerender/prerender-entry.sddFEXm0.mjs:4245:18)

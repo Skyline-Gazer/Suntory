@@ -1,0 +1,15 @@
+---
+// zh 归档根索引（年份列表）。真实页面存在时，astro.config redirects 的文件路由优先级
+// 保护本页不被 query-redirect key 覆盖（见 neg-query-redirect 变体）。
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("posts")).filter((p) => (p.data.lang ?? "zh") === "zh");
+const years = [...new Set(posts.map((p) => p.data.published.getUTCFullYear()))].sort((a, b) => b - a);
+---
+<html lang="zh">
+	<head><title>归档</title></head>
+	<body>
+		<h1>归档</h1>
+		<ul>{years.map((y) => <li><a href={`/archive/${y}/`}>{y}</a></li>)}</ul>
+	</body>
+</html>

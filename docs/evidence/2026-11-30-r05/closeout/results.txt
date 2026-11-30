@@ -1,0 +1,44 @@
+== main build (astro@7.4.13, pinned lockfile) ==
+PASS test -f /home/ian/.cache/r05-closeout/poc-astro-v2/build-main.log
+PASS test -f /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/machine-learning/index.html
+PASS not present: test -e /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/ml
+PASS test -f /home/ian/.cache/r05-closeout/poc-astro-v2/dist/categories/technology/index.html
+PASS test -f /home/ian/.cache/r05-closeout/poc-astro-v2/dist/ja/tags/machine-learning/index.html
+PASS not present: test -e /home/ian/.cache/r05-closeout/poc-astro-v2/dist/en/tags/machine-learning
+PASS not present: test -e /home/ian/.cache/r05-closeout/poc-astro-v2/dist/ja/categories/technology
+PASS not present: test -e /home/ian/.cache/r05-closeout/poc-astro-v2/dist/categories/life
+PASS grep -q <h1>人工智能</h1> /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/ai/index.html
+PASS grep -q <h1>机器学习</h1> /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/machine-learning/index.html
+PASS grep -q <h1>人工知能</h1> /home/ian/.cache/r05-closeout/poc-astro-v2/dist/ja/tags/ai/index.html
+PASS grep -q post-count">2 posts /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/Café/index.html
+PASS test -f /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/漢字語/index.html
+PASS grep -q http-equiv="refresh" /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/frontend/index.html
+PASS grep -q noindex /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/frontend/index.html
+PASS grep -q http-equiv="refresh" /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/legacy-ai/index.html
+PASS grep -q <h1>归档</h1> /home/ian/.cache/r05-closeout/poc-astro-v2/dist/archive/index.html
+PASS grep -q hreflang="ja" /home/ian/.cache/r05-closeout/poc-astro-v2/dist/sitemap-0.xml
+PASS hreflang exact-equivalence set (machine-learning) = ja+zh-CN only
+== selftest (D4 validation cases) ==
+PASS selftest exit 0
+== label-only change (D3) ==
+PASS grep -q <h1>网页开发</h1> /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/web-dev/index.html
+PASS diff -q /home/ian/.cache/r05-closeout/routes-main.txt /home/ian/.cache/r05-closeout/routes-relabel.txt
+== slug rename -> alias (D3/D7) ==
+PASS grep -q <h1>Web 开发</h1> /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/frontend-dev/index.html
+PASS grep -q url=/tags/frontend-dev/ /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/web-dev/index.html
+== base path (D2/D7) ==
+PASS grep -q url=/blog/tags/web-dev/ /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/frontend/index.html
+PASS grep -q https://example.com/blog/tags/ai/ /home/ian/.cache/r05-closeout/poc-astro-v2/dist/sitemap-0.xml
+PASS test -f /home/ian/.cache/r05-closeout/poc-astro-v2/dist/tags/ai/index.html
+== single-language mode (D2) ==
+PASS test -f /home/ian/.cache/r05-closeout/poc-astro-single/dist/tags/ai/index.html
+PASS not present: test -e /home/ian/.cache/r05-closeout/poc-astro-single/dist/en
+PASS not present: test -e /home/ian/.cache/r05-closeout/poc-astro-single/dist/ja
+== negative: static route collision must FAIL (D4) ==
+PASS collision build exit 1 (non-zero)
+PASS grep -q slug path collision /home/ian/.cache/r05-closeout/neg-collision/build.log
+== negative: query redirect must not overwrite /archive/ (D7) ==
+PASS test -f /home/ian/.cache/r05-closeout/neg-query-redirect/dist/archive/index.html
+PASS grep -q <h1>归档</h1> /home/ian/.cache/r05-closeout/neg-query-redirect/dist/archive/index.html
+PASS not present: grep -q http-equiv="refresh" /home/ian/.cache/r05-closeout/neg-query-redirect/dist/archive/index.html
+== RESULT: PASS=35 FAIL=0 ==
