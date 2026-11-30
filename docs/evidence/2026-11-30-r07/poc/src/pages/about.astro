@@ -1,0 +1,16 @@
+---
+import { ABOUT_MD } from "../utils/static-pages";
+const enabled = process.env.POIC_DISABLE !== "1";
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>About — R7 PoC Site</title>
+    {enabled && <link rel="alternate" type="text/markdown" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/about/index.md`} title="About (Markdown)" />}
+    {enabled && <link rel="describedby" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/llms.txt`} />}
+  </head>
+  <body>
+    <main><pre>{ABOUT_MD}</pre></main>
+    <p><a href="/" rel="describedby">Home</a></p>
+  </body>
+</html>

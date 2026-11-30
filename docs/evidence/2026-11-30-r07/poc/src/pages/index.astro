@@ -1,0 +1,55 @@
+---
+import { getCollection } from "astro:content";
+import {
+  eligibility,
+  postHtmlPath,
+  mirrorPathForHtmlPath,
+  resolveLocale,
+  localePrefix,
+  sortPosts,
+  type ExportContext,
+} from "../utils/llms-export";
+
+const ctx: ExportContext = {
+  siteUrl: "https://example.com",
+  basePath: import.meta.env.BASE_URL.replace(/\/$/, ""),
+  defaultLocale: "en",
+  locales: ["ja"],
+  now: new Date(),
+  indexDescriptionMaxLength: 200,
+  excludeTags: ["secret", "private"],
+  excludeCategories: [],
+};
+
+const all = await getCollection("posts");
+const enPosts = sortPosts(all.filter((p) => resolveLocale(p.id, ctx).locale === "en" && eligibility(p, ctx).eligible));
+
+const enabled = process.env.POIC_DISABLE !== "1";
+const llmsHref = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/llms.txt`.replace("//llms", "/llms");
+const llmsFullHref = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/llms-full.txt`.replace("//llms", "/llms");
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>R7 PoC Site</title>
+    {enabled && <link rel="alternate" type="text/markdown" href={llmsFullHref} title="Full content (Markdown)" />}
+    {enabled && <link rel="describedby" href={llmsHref} />}
+  </head>
+  <body>
+    <h1>R7 PoC Site</h1>
+    <ul>
+      {enPosts.map((post) => {
+        const { slug } = resolveLocale(post.id, ctx);
+        const html = postHtmlPath(slug, "en", ctx);
+        const mirror = mirrorPathForHtmlPath(html);
+        return (
+          <li>
+            <a href={html}>{post.data.title}</a>
+            {enabled && <link rel="alternate" type="text/markdown" href={mirror} />}
+          </li>
+        );
+      })}
+    </ul>
+    {enabled && <p><a href={llmsHref} rel="describedby">llms.txt</a> · <a href={llmsFullHref}>llms-full.txt</a></p>}
+  </body>
+</html>

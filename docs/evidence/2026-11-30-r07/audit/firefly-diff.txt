@@ -1,0 +1,11 @@
+--- /tmp/r07-work/audit/firefly-llms.txt.ts	2026-11-30 10:38:23.765549789 +0800
++++ /tmp/r07-work/audit/frozen/llms.txt.ts	2026-11-30 10:37:31.822245009 +0800
+@@ -116,7 +116,7 @@
+ 	lines.push("", "## Recent Posts");
+ 	for (const post of recentPosts) {
+ 		const link = abs(url(`/posts/${post.id}/`));
+-		const desc = post.data.description || "";
++		const desc = post.data.password ? "" : post.data.description || "";
+ 		lines.push(
+ 			desc
+ 				? `- [${post.data.title}](${link}): ${desc}`
