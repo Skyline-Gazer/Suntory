@@ -1,5 +1,5 @@
 {
-  "analysis_commit": "940c291578c5d085188b331fab82122e764f5072",
+  "analysis_commit": "e8046571e21a8b6e4b96d154e78ce1c9a90fbbce",
   "artifacts": {
     "downstream-filters.tsv": "7b6c51a92aa144852afe4336d6381cf8ac249ce7082c8ad832a3c75b5b26b73d",
     "generate-remapping.py": "b89dcb82add592fbb8f408f16c848495d3b48941d0c4be7a2746e11df465ad79",
@@ -990,7 +990,13 @@
     "TRIM_RELATED": 21
   },
   "remote_readback": {
-    "status": "PENDING_DELIVERY"
+    "analysis_commit": "e8046571e21a8b6e4b96d154e78ce1c9a90fbbce",
+    "branch": "research/scope-closeout-p3",
+    "command": "git ls-remote canonical refs/heads/research/scope-closeout-p3",
+    "match": "YES",
+    "note": "The final D1/D3/D4/D5 analysis commit is pushed and the remote ref matches. The delivery metadata commit follows under the exclusive evidence path; final branch HEAD and remote SHA are reported in the delivery reply.",
+    "remote_head_at_readback": "e8046571e21a8b6e4b96d154e78ce1c9a90fbbce",
+    "reviewed_prior_head": "940c291578c5d085188b331fab82122e764f5072"
   },
   "repository": "https://github.com/Skyline-Gazer/Suntory",
   "schema_version": "p3-scope-remap-2",
