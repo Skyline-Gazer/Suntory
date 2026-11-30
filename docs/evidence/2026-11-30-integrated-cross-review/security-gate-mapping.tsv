@@ -1,0 +1,40 @@
+gate	original_scope	original_condition	mapped_sp	residual_condition_p11_final	coverage_status	notes
+G-P11-01	evidence integrity	Every evidence dir has SHA256SUMS; sha256sum -c all OK; commands and tool versions recorded	SP-01, SP-12	Include protocol, matrices and fixture tree; failed cleanup must propagate	MAPPED	-
+G-P11-02	evidence independence	Runtime assertions can be rechecked from evidence; a self-test cannot replace a scan	SP-12	Evidence must include raw exit codes and artifact manifests	MAPPED	-
+G-P11-10	scanner exit codes	0=PASS, 1=FAIL, 2=INCOMPLETE, 3=BASELINE	SP-10	Actual CLI codes 0/1/2/3 observed; illegal args 64	MAPPED	-
+G-P11-11	non-vacuous pass	Missing/unreadable dist, 0 files, 0 text => 2	SP-10	Empty gzip payload must not count as scanned	MAPPED	-
+G-P11-12	required artifacts	Missing required_files => 1 with names	SP-10	Each of the 12 required files proven individually, not by one glob	MAPPED	-
+G-P11-13	coverage accounting	Text/unpacked/binary/read failures/unpack failures counted; binary only counted	SP-10	Binary stays NOT_VERIFIED; never printed as PASS	MAPPED	-
+G-P11-14	symlinks	Symlink in dist => 2 unless allow_symlinks	SP-10	Alias vs target classification; allowed symlink must not double count	MAPPED	-
+G-P11-15	positive markers	Missing must_appear => 1	SP-10	Every expected hit must be present per surface, not any-match	MAPPED	-
+G-P11-16	negative self-tests	Independent negative fixture per gate with a specific reason	SP-10, SP-12	Covers zero-byte, unknown/empty marker, path escape, symlink, illegal mode	MAPPED	-
+G-P11-17	CLI regression	CLI entry resolved by realpath; symlinked invocation still executes	SP-01, SP-10	CLI entry invoked via symlink and absolute path	MAPPED	-
+G-P11-18	spec/path fail-closed	Empty/non-string markers, unknown refs, bad surfaces/mode, absolute or `..` escape => 2; CLI bad args => 64	SP-12	Incomplete glob/path/CLI validation must be closed; no default fallback	MAPPED	-
+G-P11-19	per-surface control	Each required surface has a positive control; zero-byte/binary required file or unscanned file is non-PASS; must_appear only on unrelated surface => FAIL; missing baseline expectation => 2 with name	SP-10, SP-12	Empty baseline expectation list must not pass; full per-locale mandatory outputs	MAPPED	-
+G-P11-20	protected body	Zero plaintext body markers in HTML/list/feed/llms/mirror/index/OG description; one marker per state	SP-10	Per-locale variants and translated pages	MAPPED	-
+G-P11-21	protected metadata	Assert each item per OD-02 (title/date/tags/cover/summary)	SP-10	OD-02 still unapproved; both allowed and forbidden variants tested as expectations	MAPPED	-
+G-P11-22	resource boundary	Protected attachments, album manifest and cover asserted; ciphertext HTML is not resource confidentiality	SP-10	`_astro` asset bytes; manifest inside or outside the frame	MAPPED	-
+G-P11-23	state transitions	public->protected, protected->public, delete, rename: stale plaintext must disappear in full and incremental builds	SP-10	Pagefind shards included; incremental transition NOT_VERIFIED today	MAPPED	-
+G-P11-24	locale + base	Under `/blog/` every locale's sitemap/feed/llms/mirror/search isolated; cross-locale query zero hits	SP-03, SP-10	Unified `/blog/` path (no `/base/` alias)	MAPPED	-
+G-P11-25	binary/images	OG PNG visual text is OCR-asserted or explicitly NOT_VERIFIED; never claim overall CLEAN	SP-10, SP-11	Binary counted-only remains a limitation	MAPPED	-
+G-P11-30	secret boundary negative	Deliberate client import of a theme server-only module must fail with a specific reason; any build failure is not proof	SP-10, SP-12	Reason must name the import and the boundary	MAPPED	-
+G-P11-31	secret boundary positive	Allowed consumer paths (client projection, astro:env) build and expose the correct values	SP-10, SP-12	Include a secret that must not appear and one public value that must	MAPPED	-
+G-P11-32	output/diagnostic scan	Synthetic secret absent from dist HTML/JS/JSON/feed/llms/sourcemaps and logs	SP-10	Index exports, cache paths and error output included	MAPPED	-
+G-P11-33	config parsing	YAML aliases/multi-doc/custom tags rejected; unknown key diagnostic has file+path; password values never echoed	SP-12	Unknown key severity per ICR-OD-04	MAPPED	-
+G-P11-40	tarball whitelist	npm pack file set equals whitelist; no full src/template; no lifecycle scripts	SP-01	Files required by exports are allowed; test/content excluded	MAPPED	-
+G-P11-41	dual manager	npm and pnpm clean install/build/check/preview; engines match docs	SP-01	Official registry only; no legacy peer override	MAPPED	-
+G-P11-42	upgrade/rollback	0.1.x->0.1.y->rollback; user content/config hashes unchanged; force path backs up	SP-08	Two immutable versions; manifests restored	MAPPED	-
+G-P11-43	pre-release real consumer	Local packed candidate installed and fully exercised before any publish; Shimone-style simulated package is not acceptable	SP-01	Disposable lab candidate is allowed; provenance recorded	MAPPED	-
+G-P11-44	post-release smoke	Registry install, provenance/signature, engines consistency	POST-RELEASE	Explicitly not a prerequisite for publishing; separate gate after a future publish authorization	SEPARATE	Not in SP-01..12
+G-P11-45	tarball content	Whitelist aligned with exports; necessary build-time source allowed; tests/content/fixtures excluded	SP-01	No unconditional exclusion of exported src	MAPPED	-
+G-P11-50	decrypted state	After leaving: no plaintext DOM, no password in sessionStorage, back/forward no replay	SP-09, SP-10	Router variants all tested; prefetch excluded	MAPPED	-
+G-P11-51	prefetch boundary	Protected/unlisted not in prefetch graph; request budget bounded	SP-09	Four-router variants share the same fixture and budget	MAPPED	-
+G-P11-52	cache lifecycle	Missing -> cold; version/config/lockfile mismatch -> cold; corruption injection fails or recovers, never silently wrong	SP-07	Manifest truncation, half-write, concurrency	MAPPED	-
+G-P11-53	build logs	Failure logs contain path and reason, no secret/password/body	SP-12	Diagnostics and sourcemaps included	MAPPED	-
+G-P11-60	wrong password	Decrypt fails without plaintext or partial plaintext; error does not distinguish wrong password from corrupt ciphertext	SP-10	Browser KDF compatibility and offline guessing risk recorded	MAPPED	-
+G-P11-61	tamper	Flipping salt/nonce/tag/ciphertext/AAD bit fails authentication	SP-10	Both current and migrated frame	MAPPED	-
+G-P11-62	cross-identity	Moving A's ciphertext to B or changing AAD slug/version fails	SP-10	Locale-qualified identity included in AAD	MAPPED	-
+G-P11-63	password rotation	New password re-encrypts; old ciphertext unusable; rotation invalidates caches/derived surfaces	SP-10	Rotation never promises retraction of third-party copies; controlled purge only	MAPPED	-
+G-P11-64	nonce safety	CSPRNG source; unique per key; per-key encryption bound recorded; password/password-derived value never maps directly to nonce	SP-10	Offline guessing cost and browser resource limits recorded	MAPPED	-
+G-P11-65	cache invalidation	Password/content/algorithm/frame/state change invalidates caches; unchanged ciphertext may be safely reused	SP-10	Cache key excludes plaintext digests and password-derived identifiers	MAPPED	-
+G-P11-66	old frame	Old frames keep read-only decrypt or explicit migration; migration failure is explicit	SP-10	No silent parameter downgrade	MAPPED	-

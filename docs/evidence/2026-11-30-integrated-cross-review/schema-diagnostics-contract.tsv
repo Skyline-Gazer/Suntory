@@ -1,0 +1,16 @@
+id	condition	behavior	exit_code	rationale	owner_decision	poc_gate
+D-01	Unknown theme config key	Build error naming file, key path, expected keys; no silent ignore	1	Fail closed; a typo must not silently disable a feature	ICR-OD-04	SP-02, SP-12
+D-02	Unknown frontmatter key	strictObject build error naming file, JSON path, key; no silent stripping	1	Prevents data loss and hidden typos; rejects the baseline silent-strip behavior	ICR-OD-04	SP-02, SP-12
+D-03	Known but deprecated key	Warning with replacement and removal version; build succeeds	0	Forward compatibility without silent data loss	ICR-OD-04	SP-12
+D-04	Required content root missing	Error; validator exit 2 ("missing required root"), build fails unless `allowEmptyContent: true`	1/2	Missing root is not an empty site; fail closed	ICR-OD-12	SP-02, SP-12
+D-05	Existing root with zero entries	Warning at end of build; build succeeds	0	Legitimate empty site must be distinguishable from a missing root	ICR-OD-12	SP-02, SP-12
+D-06	Missing image referenced by `image()`	Build error `[ImageNotFound]` with file and field	1	Native behavior; verified R1	NO	SP-02
+D-07	Missing non-image link/attachment	Warning list until attachment contract; then error	0 then 1	Attachment publication is undecided (ICR-OD-05)	ICR-OD-05	SP-02
+D-08	Duplicate contentKey or urlSlug in one locale	Build fatal naming both source paths	1	Astro only warns conditionally and the winner drifts	NO	SP-02
+D-09	Reserved segment used as slug	Build error with the reserved list	1	Prevents route shadowing	NO	SP-02
+D-10	Invalid locale code / duplicate locale	Build error	1	Native validation is permissive (R2 c7)	ICR-OD-02	SP-03
+D-11	Malformed YAML / JSON	Parse error with location; no partial config	1	Safe parsing; reject aliases/custom tags per R3	NO	SP-12
+D-12	Secret-looking value in committed config	Error or redacted diagnostic; never echo the value	1	Secrets belong in env (OD-01)	OD-01	SP-10, SP-12
+D-13	Schema file missing before validate	Explicit "run astro sync" error	2	Validator cannot validate without a derived schema	NO	SP-12
+D-14	Validator target missing	Explicit error, not "no files found"	3	Distinguishes missing from empty (R4 D3)	NO	SP-12
+D-15	Validator success	Deterministic `{file,path,keyword,message,hint}` output	0	Machine-readable diagnostics	NO	SP-12

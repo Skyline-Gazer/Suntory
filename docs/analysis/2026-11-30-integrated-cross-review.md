@@ -1,6 +1,6 @@
 # Integrated Cross-Review — 2026-11-30
 
-- **Status: REVIEW_READY**（可提交 Owner 复审；不批准架构、不执行 PoC、不进入 Implementation PLAN）
+- **Status: REVIEW_READY after D1–D6 closeout correction**（等待 Owner 最终复审与冻结；不批准架构、不执行 PoC、不进入 Implementation PLAN）
 - 分支：`research/integrated-cross-review`，自 canonical `audit-and-analysis` `a1732e98a7297c2903807ccafd874421dc34fd04` 派生
 - 输入：R1–R11 全部冻结交付（12/12 PASS / FREEZE）、Matrix v2 `ed769139`、Brief `a1732e98`、Ledger v2 与后续 freeze/correction/handoff 评论
 - 本轮只做只读核验、跨维度综合与协议定义；未修改产品代码、未合并任何研究分支、未发布、未部署、未批准任何 Owner Decision
@@ -19,14 +19,14 @@
 
 | 交付 | 行数 | 结果 |
 |---|---|---|
-| 唯一跨维度组合 | 55/55 | 29 DEPENDENCY（含 6 带 NEEDS_OWNER_DECISION/NEEDS_POC）、9 CONSISTENT、6 CONFLICT、3 OVERLAP、8 NO_DIRECT_INTERACTION |
+| 唯一跨维度组合 | 55/55 | 34 DEPENDENCY（含 6 带 NEEDS_OWNER_DECISION/NEEDS_POC）、9 CONSISTENT、6 CONFLICT、3 OVERLAP、3 NO_DIRECT_INTERACTION（其余原 NO_DIRECT 已按真实共享契约改判 DEPENDENCY） |
 | 研究输入 | 12/12 | 全部 SHA 与远端 ref 一致；报告/SPEC 内容哈希已记录 |
 | Matrix v2 Feature | 82/82 | 81 可判域 + 1 DOC_ONLY；逐行映射契约与 Trim 类别 |
 | 残余台账 | 112 | RH 34（含 RH-33.5）、SEC 35、C 8、OD 8、E 9、B 8、G3-U 10 |
 | Native Capability | 50 | ADOPT 10 / REUSE 8 / ADAPT 9 / THIN_ADAPTER 11 / CUSTOM_REQUIRED 8 / DEFER 4 |
 | 复杂度与复用 | 25 | REJECT 12、DELETE/CONSOLIDATE/QUALIFY 5、其余 ADOPT/DEFER |
-| Owner Decisions | 23 | 8 原始 OD + 15 ICR；19 READY_FOR_OWNER_DECISION、3 NEEDS_SHARED_POC、1 DEFERRED |
-| Shared PoC Gates | 12 + 2 prerequisites | 全部具备正向/负向控制、判定与证据路径 |
+| Owner Decisions | 25 | 8 原始 OD + 17 ICR；21 READY_FOR_OWNER_DECISION、3 NEEDS_SHARED_POC、1 DEFERRED |
+| Shared PoC Gates | 12 + 3 prerequisites | 全部具备正向/负向控制、判定与证据路径；Q-FIXTURE/Q-PKG/Q-SP |
 
 ### 1.3 最重要的五个判断
 
@@ -38,9 +38,9 @@
 
 ### 1.4 未批准、未执行、未关闭
 
-- OD-01–08 全部未批准；ICR-OD-01–15 全部未批准。
+- OD-01–08 与 ICR-OD-01–17 全部未批准。
 - Shared PoC 未执行；本文件只定义协议。
-- SEC-R11-01（高危内容泄漏）、SEC-R11-13/15、SEC-R11-16（scanner 残余）保持 OPEN；研究冻结不等于安全验收。
+- 全部已确认 SEC 缺陷保持 OPEN：SEC-R11-01（高危）、02、03、04、12、13、15；SEC-R11-16 仍为工具残余。研究冻结不等于安全验收。
 - RH-01–RH-33 全部保持 OPEN；NOT_VERIFIED 未转换为 PASS。
 - 未修改任何冻结报告、证据或产品代码；未合并研究分支；未创建实施 issue。
 
@@ -60,7 +60,7 @@
 | Closeout Errata | `cadc08e0…` @ `a1732e98` | blob id + sha256 | MATCH |
 | R1–R11 | `181722bb / 34b4670c / 93b08710 / 3fe0da7a / 0c4e09d7 / b5e4a658 / 629ca2ac / 5456ee8a / 413d15d3 / be145156 / abe3409f` | 本地分支 + `git ls-remote canonical` | 11/11 MATCH |
 
-逐项路径、字节数、SHA-256 与远端回读见 `frozen-input-manifest.tsv`（22 行）。
+逐项路径、字节数、SHA-256、证据 tree pin 与远端回读见 `frozen-input-manifest.tsv`（33 行：12 条 prompt-level + 21 条 supporting）。
 
 ### 2.2 冻结过程核验
 
@@ -151,7 +151,7 @@ flowchart LR
 | 内容入口 | `src/content/posts`，集合内联 | `content/`，主题工厂 + context schema |
 | 配置 | 23 个 TS 模块，450 叶 | 单一 `suntory.yaml`（偏差）+ 类型化默认值 |
 | 身份 | `id` 部分使用，URL 另拼 | 六元组单源，重复 id fatal |
-| 生命周期 | 5 处重复 PROD 判断 | 一个 record + 三个 predicate |
+| 生命周期 | 5 处重复 PROD 判断 | 一个 record + base eligibility + 5 个 surface predicate |
 | 加密派生面 | 4 处独立逻辑 + post-build 正则 | 单一受保护渲染器 + 资格表 |
 | 出口 | feed/sitemap/llms 各自实现 | 同一 record 的 projections |
 | 打包 | 仓库克隆 / `firefly` 包 | 单一 `suntory-theme` tarball + exports |
@@ -169,11 +169,11 @@ flowchart LR
 | R4 AI-native | 一个 strictObject schema；`astro sync` 派生 JSON Schema；只读 validator；`content-index.json` | C1–C10、诊断形状 | 编辑器 GUI；索引与 F-82/F-70 合并未决 |
 | R5 Taxonomy | 静态 term 路由；identity/label/slug 解耦；真实 hreflang；alias stub | 路由拓扑、canonical、robots、别名 | 宿主 301、真实抓取、Hugo term translationKey（RH-06/07） |
 | R6 Build | `--force` 与 incremental 互斥；digest-only cacheKey 不可靠；L1/L2/L3；37+16 漂移 | 缓存键、失效矩阵、确定性门 | 规模、损坏恢复、平台端到端（RH-09/10/11） |
-| R7 LLM | 三件套 + 三谓词 + 每 locale 全量 + 硬排除加密 | LLM 出口契约、发现链接、确定性排序 | 真实消费端、MDX、MIME、万篇（RH-19） |
+| R7 LLM | 三件套 + R7 三谓词（并入统一 base+5）+ 每 locale 全量 + 硬排除加密 | LLM 出口契约、发现链接、确定性排序 | 真实消费端、MDX、MIME、万篇（RH-19） |
 | R8 Publishing | Single Publication Model；sitemap/RSS/Atom 语义缺口；GEO 无捷径 | 14 条不变量、feed/sitemap 规则 | XSD/阅读器、真实爬虫、GUID 稳定性（RH-07/17） |
 | R9 Authoring | starter + 包；npm/pnpm 一等；升级/回滚零覆盖；打包白名单 | 消费者契约、依赖分类、验收协议 | 目标包不存在 → NOT_VERIFIED（RH-24/25） |
 | R10 Frontend | canonical Swup 监听器增长 + 滚动丢失；ClientRouter 仅在旧树 parity | 生命周期适配器契约、replay 清单 | canonical B/C/D 未重建（RH-27）；WebKit/Firefox（RH-28） |
-| R11 Security | 威胁模型 S-1..S-4；SEC 35 项；加密方向 D1 修正；scanner v3 | 信任边界、资格矩阵、加密策略 | SEC-R11-01/13/15 未修；SEC-R11-16 OPEN |
+| R11 Security | 威胁模型 S-1..S-4；SEC 35 项；加密方向 D1 修正；scanner v3 | 信任边界、资格矩阵、加密策略 | SEC-01/02/03/04/12/13/15 未修；SEC-R11-16 OPEN |
 
 **整合判断**：十一份研究在“内容所有权、身份、资格、原生优先、安全优先”上一致；真正的分歧集中在六个点（第 5 节），其余是依赖或重复实现，不应误判为架构冲突。
 
@@ -294,34 +294,43 @@ description: string = ""
 
 ### 7.3 身份与 URL
 
-| 概念 | 定义 | 变更语义 | 禁止 |
-|---|---|---|---|
-| `entry.id` | 路径派生（剥 index、保留 locale 根）；`slug` 优先 | 移动/改 slug = 改 id/URL | 不得以 URL/slug/translationKey 作存储键 |
-| `slug` | 作者 URL 别名 | 随 id | 不得与 id 混用 |
-| URL | `/posts/<id>/` | 随 id；alias 归 R5 | 出口不得自拼 |
-| `translationId` | `key:<translationKey>` 或 `auto:<neutralId>` | 只换组 | 不得用于 URL |
-| feed GUID | `urn:post:<id>` 或 link（ICR-OD-09） | 随 id | 不得由 title/日期生成 |
-| cacheKey | 内容 digest + 跨条目输入签名 | 内容变即变 | 不得复用 id；不得含口令 |
+| 概念 | 定义 | 稳定于 | 变更语义 | 禁止 |
+|---|---|---|---|---|
+| `declaredId` | 可选 frontmatter `id`，显式稳定身份 | 文件移动/slug 变更/locale 移动 | 显式编辑 = major 迁移 | 重复、用 URL/title 代替 |
+| `contentKey` | locale 根内的规范化路径（去扩展名、去 `/index`） | slug、frontmatter 编辑 | 文件移动/改名 | 用作 URL 或缓存键 |
+| `storageId` | Astro `entry.id` = `locale:contentKey`（默认 locale 可省略前缀），由 `generateId` **仅从路径**生成 | slug 变更、frontmatter 编辑 | 文件移动/改名、locale 移动 | 依赖 `data.slug`；仅改 URL 时变化 |
+| `urlSlug` | `data.slug ?? contentKey` 末段，规范化并检查保留段 | storageId | `slug` 编辑、路径末段变化 | 作存储键或缓存键 |
+| `canonicalUrl` | site + base + locale + collection + urlSlug + 尾斜杠 | storageId/urlSlug | urlSlug、locale、base、site | 各出口自行拼接 |
+| `translationId` | `key:<translationKey>` 或 `auto:<contentKey>` | slug、URL | 无显式 key 时 contentKey 变化 | 用 URL 作翻译身份 |
+| `guid` | 选项 A = canonical link；选项 B = `urn:post:<declaredId|contentKey>` | 选项 B：slug；选项 A：URL | 命名/移动按选项 | 由 title/日期派生 |
+| `cacheKey` | 实际渲染输入 digest + 依赖签名 | 无关编辑 | 任一输入/依赖变化 | storageId、URL、口令、明文摘要 |
+
+**矛盾消解（D2）**：R1 原提案的 "`slug` 优先进入 `generateId`" 与 "不得以 URL/slug 作存储键" 冲突。修正为 **`generateId` 只使用路径**；`slug` 仅是 URL 别名。改 slug 只改 URL，不改 storageId/translationId；文件移动改 contentKey/storageId（除非 `declaredId`）；locale 移动拆分翻译组（除非显式 `translationKey`）。同 locale 的 URL slug 冲突 fatal；跨 locale 同 slug 合法但只有真实翻译进入 hreflang。rename/redirect/GUID 连续性见 `identity-model.tsv` 与 ICR-OD-09/17，均未批准。
+
+完整模型见 `identity-model.tsv`（16 行）与 `schema-diagnostics-contract.tsv`（15 行）。
 
 ### 7.4 生命周期与资格
 
 ```text
-renderable = ¬draft ∧ published ≤ now ∧ (expiresAt 为空 ∨ expiresAt > now)
-listed     = renderable ∧ ¬unlisted
-indexed    = listed ∧ ¬noindex ∧ ¬protected
-searchable = HTML 可达 ∧ 允许索引（Pagefind 规则）
-llmExport  = listed ∧ ¬noindex ∧ ¬protected ∧ 未命中排除标签
+base:        publishable = valid ∧ ¬private ∧ ¬draft ∧ published ≤ now ∧ ¬(expiresAt ≤ now)
+             discoverable = publishable ∧ listed
+             indexable    = discoverable ∧ ¬noindex ∧ unprotected
+             syndication  = discoverable ∧ ¬noindex            (protected => MASK only)
+             search       = publishable ∧ ¬noindex ∧ unprotected
+             llm          = discoverable ∧ ¬noindex ∧ taxonomy ≠ excluded   (llms.txt; full/mirror then field-exclude protected)
 ```
 
-受保护内容：HTML 密文 + `noindex,noarchive`；卡片/taxonomy/archive 仅标题（+ 显式 description）；feed 掩码；sitemap 排除；`llms-full`/mirror 整条排除；`llms.txt` 极性 OD-04；附件永不发布；封面与相册 manifest 按 OD-02 处置。
+**D1 修正**：资格拆分为正交属性（validity、protection、lifecycle、indexability、visibility、locale、taxonomy），优先级 `validity > protection > lifecycle > indexability > visibility`；`private` 与 `invalid/unknown` 显式加入，全部 fail-closed。`noindex` 同时排除 list 与 search；`protected` 在 sitemap/search/llms-full/mirror 一律排除，feed 仅 MASK；`llms.txt` 极性仍由 OD-04 决定。组合状态（draft+protected、future+unlisted、noindex+protected、private+draft）逐行定义。
 
-完整矩阵见 `publication-eligibility-matrix.tsv`（12 状态 × 15 出口）。
+每个出口采用**字段白名单**（`publication-eligibility-fields.tsv`，29 条），不再有 "public 行允许全部 frontmatter" 的表述；禁止项包含 secrets、raw body、protected 明文、口令、构建缓存与 source map。受保护资源的**字节边界**独立声明：加密 URL 或 manifest 不等于加密资源；无法安全保护的资源不得发布，也不得宣称保密（SEC-R11-15）。
+
+完整矩阵见 `publication-eligibility-matrix.tsv`（17 状态 × 19 出口）；属性与谓词见 `publication-eligibility-attributes.tsv`；信任边界见 `publication-eligibility-trust-boundaries.tsv`（9 类）。
 
 ### 7.5 配置契约（候选）
 
 - 单一 `suntory.yaml`（YAML 1.2），只写偏差；缺省即默认。
 - TS 类型是唯一权威；生成 overlay/effective 两个 JSON Schema；预合并 + 后合并两阶段校验。
-- 合并：对象深合并；数组整体替换；null 仅在 nullable；未知键报错。
+- 合并：对象深合并；数组整体替换；null 仅在 nullable；未知键 = 构建错误（不静默忽略）。
 - `configVersion` 可选；越界报错并给出迁移目标；主题永不改写用户文件。
 - `astro.config.mjs` 只作可执行胶水；Astro 不读 YAML 作为框架配置。
 - 秘密只走 `process.env`/`astro:env`；主题不提供含秘密的虚拟模块。
@@ -353,9 +362,12 @@ llmExport  = listed ∧ ¬noindex ∧ ¬protected ∧ 未命中排除标签
 | ID | 内容 | 状态 |
 |---|---|---|
 | SEC-R11-01 | 受保护卡片 description 为空时回退正文首段（高危） | 未修；单一受保护渲染器 |
-| SEC-R11-03 | 确定性 `(key,IV)` 跨版本复用导致 keystream 复用 | 未修；OD-05 |
-| SEC-R11-13 | 受保护相册缺 `noindex` | 未修 |
-| SEC-R11-15 | 相册 `urls.txt`/封面/`_astro` 资源明文 | 未修；OD-02 |
+| SEC-R11-02 | VNDB 远端 id 穿越写 `public/vndb-covers/` 之外（中） | 未修；白名单 + containment |
+| SEC-R11-03 | 确定性 `(key,IV)` 跨版本复用导致 keystream 复用（中） | 未修；OD-05 |
+| SEC-R11-04 | `new-post` argv 穿越内容目录（低） | 未修；argv 归一化 |
+| SEC-R11-12 | 无 `private`/`files`/`publishConfig`，误发布会整树上传（中） | 未修；打包契约 |
+| SEC-R11-13 | 受保护相册缺 `noindex`（低） | 未修 |
+| SEC-R11-15 | 相册 `urls.txt`/封面/`_astro` 资源明文（中） | 未修；OD-02 |
 | SEC-R11-16 | scanner 假 PASS 家族 | OPEN；未获准作验收工具 |
 | RH-33.5 | server 模块无 importer 侧隔离 | 确认限制；OD-01 |
 
@@ -388,7 +400,7 @@ llmExport  = listed ∧ ¬noindex ∧ ¬protected ∧ 未命中排除标签
 
 ## 10. Owner Decision Register
 
-完整字段（选项、推荐理由、证据等级、安全/维护成本、跨维影响、PoC 依赖、是否影响 Scope）见 `integrated-decision-register.tsv`（23 行）。摘要：
+完整字段（选项、推荐理由、证据等级、安全/维护成本、跨维影响、PoC 依赖、是否影响 Scope、`timing_class`）见 `integrated-decision-register.tsv`（25 行：PRE_POC 19、POC_DEPENDENT 3、FINAL_SPEC 3）。摘要：
 
 ### 10.1 原始 OD（R11 保留编号）
 
@@ -410,7 +422,7 @@ llmExport  = listed ∧ ¬noindex ∧ ¬protected ∧ 未命中排除标签
 | ICR-OD-01 | 配置格式 | 单一 `suntory.yaml`；TS 仅主题内部 | READY |
 | ICR-OD-02 | 多语言布局/前缀/translationKey 默认 | locale 根；默认语言不前缀；translationKey=去 locale 根 id | READY |
 | ICR-OD-03 | scheduled/expired 时区与触发 | 站点时区日界；显式时间戳精确；外部重建 | READY |
-| ICR-OD-04 | unknown key 严重级 | config=error；frontmatter=warning | READY |
+| ICR-OD-04 | unknown key 严重级 | config 与 frontmatter 的未知键 = 构建错误；已知但弃用的键 = warning | READY |
 | ICR-OD-05 | 附件发布机制 | `build:done` copy + containment + protected skip | NEEDS_POC |
 | ICR-OD-06 | taxonomy registry 与跨 locale term slug | 可选 registry + 隐式 fallback；默认共享 slug | READY |
 | ICR-OD-07 | 元数据索引合并 | 一个索引 + llms 工件 | READY |
@@ -421,7 +433,9 @@ llmExport  = listed ∧ ¬noindex ∧ ¬protected ∧ 未命中排除标签
 | ICR-OD-12 | 内容根位置 | 顶层 `content/`（工厂可配置） | READY |
 | ICR-OD-13 | schema 派生路线 | config=TS→JSON Schema；content=zod→astro sync | READY |
 | ICR-OD-14 | starter vs init | thin starter + 可选 init | READY |
-| ICR-OD-15 | 延期增强合集 | 全部 defer（JSON-LD、term feed、per-locale sitemap、Link header、分段） | DEFERRED |
+| ICR-OD-15 | 延期增强合集 | 仅延期非强制项（JSON-LD、term feed、per-locale sitemap 文件、Link header、分段）；R7/R8 强制能力不得延期 | DEFERRED |
+| ICR-OD-16 | private 内容语义 | `private:true` 永不构建；默认无 dev 预览；显式 opt-in 才可本地预览 | READY |
+| ICR-OD-17 | 身份与存储模型 | `generateId` 仅路径；slug 只作 URL；declaredId 可选；translation/GUID/cache 独立 | READY |
 
 **已由 Owner 决定、无需再裁决**：单一包 `suntory-theme`；R7 三件套强制保留；Matrix v2 为冻结输入；研究冻结 12/12；禁止强制自定义引擎/CLI/CMS；安全优先于逐字节确定性（方向），但具体方案仍需 OD-05。
 
@@ -456,30 +470,38 @@ llmExport  = listed ∧ ¬noindex ∧ ¬protected ∧ 未命中排除标签
 
 ## 12. Shared PoC 范围与验收协议
 
-完整定义见 `shared-poc-protocol.md`，摘要见 `shared-poc-acceptance-matrix.tsv`（14 行）。
+完整定义见 `shared-poc-protocol.md`，摘要见 `shared-poc-acceptance-matrix.tsv`（15 行：Q-FIXTURE + Q-SP + Q-PKG + 12 Gate）。
 
 ### 12.1 统一环境
 
-单一本地 packed tarball `suntory-theme@0.0.0-poc.N`；干净外部 consumer；npm 11.19.1 + pnpm 10.34.9；Node 24.22.3（engines 下限 22.23.4）；Astro 7.4.13；单/多 locale；root 与 `/blog/`；固定 lockfile；`mktemp -d` 隔离。
+单一本地 packed tarball `suntory-theme@0.0.0-poc.N`；干净外部 consumer；npm 11.19.1 + pnpm 10.34.9；Node 24.22.3（engines 下限 22.23.4）；Astro 7.4.13；单/多 locale；root 与 `/blog/`（唯一子路径，不使用 `/base/`）；固定 fixture tree 与 lockfile；`mktemp -d` 隔离。
 
-### 12.2 十二个 Gate
+Astro 7.4.13 于 2026-11-30 由 npm registry（`time["7.4.13"]=2026-11-18T17:35:55Z`）与 GitHub release（`astro@7.4.13`，2026-11-18T17:33:44Z）复核；执行时重读并记录时间戳，读不到则 NOT_VERIFIED。
 
-SP-01 安装/初始化/打包边界；SP-02 Content model/schema；SP-03 i18n/translation identity；SP-04 routing/taxonomy/canonical；SP-05 sitemap/RSS/Atom/SEO/GEO；SP-06 LLM export/mirror；SP-07 build/cache/determinism；SP-08 upgrade/rollback；SP-09 frontend runtime；SP-10 security/privacy/eligibility；SP-11 performance/a11y/browser；SP-12 diagnostics/negative tests。
+### 12.2 候选包治理（D3）
 
-每个 Gate 均定义：研究/残余引用、前置、fixtures、命令设计、正向与负向控制、预期、PASS/FAIL/INCOMPLETE 判定、证据路径、性能方法、阻塞等级、SPEC 影响。
+| 类别 | 内容 | 授权 |
+|---|---|---|
+| C0 | 独立实验目录中的 disposable candidate | 后续单独授权；不改产品主线 |
+| C1 | 唯一主 tarball，全程固定 SHA | Q-PKG |
+| C2 | 第二个版本，仅用于升级/回滚 | Q-PKG |
+| C3 | 四个路由变体（同一 fixtures、固定 SHA、可比方法） | Q-PKG + SP-09 |
 
-### 12.3 两个前置而非 Gate
+PoC 不依赖 #5 正式实施、Gate B 或 registry 发布；C0 的创建是独立授权动作，不是产品实施。每个 artifact 记录来源 SHA、构建命令、工具链、tarball SHA 与类别。
 
-- **Q-SP**：scanner 资格认证（SEC-R11-16）。未通过前，扫描结果不得作为安全验收证据。
-- **Q-PKG**：候选 tarball 存在。未存在时相关 Gate 一律 INCOMPLETE。
+### 12.3 十二个 Gate 与前置
 
-### 12.4 不成环
+SP-01 安装/初始化/打包边界；SP-02 Content model/schema/agent tasks；SP-03 i18n/translation identity/CJK search；SP-04 routing/taxonomy/canonical/identity；SP-05 sitemap/RSS/Atom/SEO/GEO/validators；SP-06 LLM export/mirror（全 locale、全量）；SP-07 L1/L2/L3 build/cache/determinism；SP-08 upgrade/rollback；SP-09 四路由 canonical 对比；SP-10 security/privacy/eligibility（含状态转换、KDF、nonce、轮换、旧帧）；SP-11 performance/a11y/browsers（数值预算，axe ≠ WCAG）；SP-12 diagnostics/negative tests/agent errors。
 
-SP-01 使用本地 tarball，不要求先发布；发布后 registry/provenance smoke 是独立后续项，不得反过来作为发布前提；Q-SP 离线完成，不以扫描器自身结果自证。
+前置而非 Gate：**Q-FIXTURE**（fixture tree 冻结并记录哈希）、**Q-PKG**（C1 存在）、**Q-SP**（scanner 全残余资格认证）。依赖图 `Q-FIXTURE → Q-PKG → SP-01..12`；`Q-SP → SP-10, SP-12`。
+
+### 12.4 R11 Gate 映射与不成环
+
+39 条原始 G-P11 逐条映射见 `security-gate-mapping.tsv`；G-P11-44 为独立 post-release smoke，不是发布前提。SP-01 使用 C1，不要求先发布；Q-SP 离线完成，不以扫描器自身结果自证；缺前置 = INCOMPLETE。
 
 ### 12.5 判定纪律
 
-PASS 仅当所有列出的正向与负向控制都执行且匹配；缺失、不可读、零字节、未扫描 = INCOMPLETE；INCOMPLETE 永不记为 PASS；binary counted-only 必须显式报告。
+PASS 仅当所有正向与负向控制执行且匹配；缺失、不可读、零字节、未扫描 = INCOMPLETE；INCOMPLETE 永不记为 PASS；binary counted-only 必须显式报告；L1/L2/L3 分层报告，L3 在 L2 失败时 INCOMPLETE。
 
 ---
 
@@ -489,14 +511,14 @@ PASS 仅当所有列出的正向与负向控制都执行且匹配；缺失、不
 
 1. Owner 复审本报告与证据，裁决第 10 节 Decision Register。
 2. 在裁决后修订 Integrated SPEC（本轮的候选结构 + 已批准决策）。
-3. 修复可独立确认的缺陷（SEC-R11-01/13/15、RH-33 harness），不依赖 PoC。
+3. 在另行授权下修复已确认缺陷（SEC-R11-01/02/03/04/12/13/15、RH-33 harness）；本轮不实施。
 4. 准备 Shared PoC 环境与 fixtures（不执行）。
 
 ### 13.2 Gate B 之前必须满足
 
 - 第 10 节所有 READY 项获得 Owner 明确裁决；NEEDS_SHARED_POC 项由 PoC 提供证据后再裁决。
-- Shared PoC 的 SP-01..SP-12 至少完成 Q-PKG/Q-SP 前置并给出逐 Gate 判定。
-- SEC-R11-01/13/15 有修复或明确的 Scope 处置；SEC-R11-16 有资格结论。
+- Shared PoC 的 SP-01..SP-12 至少完成 Q-FIXTURE/Q-PKG/Q-SP 前置并给出逐 Gate 判定。
+- 全部 confirmed SEC 缺陷有修复或明确的 Scope 处置；SEC-R11-16 有资格结论。
 - Integrated SPEC 冻结，包含 Content Contract、Publication Eligibility、LLM Export、Security Contract。
 - 不满足上述条件时，不得进入 Gate B、Trim、PR Adoption、Implementation PLAN 或产品实施。
 
@@ -506,8 +528,8 @@ PASS 仅当所有列出的正向与负向控制都执行且匹配；缺失、不
 |---|---|---|
 | OD-01–08 / ICR-OD 未裁决 | 无法冻结 SPEC | Owner 决策 |
 | Q-SP 未完成 | 安全 Gate 不可用 | scanner 资格认证 |
-| Q-PKG 不存在 | 十一个 Gate INCOMPLETE | #5 交付候选包（需授权） |
-| SEC-R11-01/13/15 | 受保护内容不可验收 | #7 修复 + 回归证据 |
+| C0/C1 不存在 | 所有 Gate INCOMPLETE | 单独授权的 disposable candidate；非 #5 实施 |
+| SEC-R11-01/02/03/04/12/13/15 | 受保护内容/打包不可验收 | #7/#8/#22 修复 + 回归证据 |
 | RH-27 | 路由无法定案 | canonical B/C/D parity PoC |
 | RH-24/25 | 消费者契约不可验收 | 真实 tarball + 升级回滚矩阵 |
 
@@ -522,16 +544,52 @@ PASS 仅当所有列出的正向与负向控制都执行且匹配；缺失、不
 | R1–R11 全范围可追溯 | PASS | 第 4 节 + 各报告路径/哈希 |
 | 每项冲突有处置或明确未决 | PASS | `architecture-conflict-register.tsv` 22 行 |
 | Native Capability Matrix 完整 | PASS | 50 行 |
-| Publication Eligibility Matrix 完整 | PASS | 12 状态 × 15 出口 |
+| Publication Eligibility Matrix 完整 | PASS | 17 状态 × 19 出口 + 29 条字段白名单 + 9 类信任边界 |
 | RH-01–33 无遗漏 | PASS | `residual-traceability.tsv` |
-| SEC 全量编号与原始分类保留 | PASS | 35 行含 T1/T2/子编号 |
+| SEC 全量编号与原始分类保留 | PASS | 35 行含 T1/T2/子编号；全部 confirmed 缺陷 OPEN |
 | OD/C/E/B/G3-U 无静默丢失 | PASS | 112 行台账 |
-| Shared PoC Gate 均有证据与判定 | PASS（定义级） | protocol + acceptance matrix |
+| Shared PoC Gate 均有证据与判定 | PASS（定义级） | protocol + 15 行 acceptance matrix + 39 行 G-P11 映射 |
 | Matrix v2 Feature ID 映射完整 | PASS | 82 行 |
 | 无未经授权的设计批准 | PASS | 全部 OD/ICR 未批准 |
 | 无循环依赖/循环门槛 | PASS | 协议 §7 |
-| 未修改产品代码/冻结研究 | PASS | 分支 docs-only；工作树差异仅本轮新增 |
+| 未修改产品代码/冻结研究 | PASS | 分支 docs-only；仅 ICR 报告/证据 |
 | 交付文件与哈希清单一致 | PASS | `SHA256SUMS` |
 | 远端提交 SHA 已回读 | PASS | 见 #15 delivery comment |
 
 **统计口径**：所有计数由 TSV 行数与字段分布生成，不手工声明。
+
+---
+
+## 15. Closeout Correction D1–D6（2026-11-30）
+
+Owner Review：**CONDITIONAL PASS**。候选方向（统一 Publication Record、Astro native-first、单一 npm package）已接受；本轮只做定向修正，不重新研究、不批准设计。修正基线 `5075ef43`，全部改动限于本报告与本证据目录。
+
+| 项 | 修正 | 证据 |
+|---|---|---|
+| D1 | 资格拆为正交属性与优先级；加入 private、invalid/unknown 与组合状态；base + 5 个 surface predicate 与矩阵一致；删除 "public 允许全部字段"，改为 29 条出口字段白名单；声明资源字节边界；无法保护的资源不发布、不宣称保密；OD-02/03/04 未提前批准 | `publication-eligibility-attributes.tsv`、`publication-eligibility-matrix.tsv`（17×19）、`publication-eligibility-fields.tsv`、`publication-eligibility-trust-boundaries.tsv` |
+| D2 | 区分 declaredId/contentKey/storageId/urlSlug/canonicalUrl/translationId/guid/cacheKey；`generateId` 改为仅路径，消除 slug-first 与存储键禁令的矛盾；定义 rename/move/locale collision/redirect/GUID 连续性；unknown key 一律构建错误、不静默丢弃；missing root ≠ 空站点；相关选项仍未批准 | `identity-model.tsv`、`schema-diagnostics-contract.tsv`、§7.3–§7.5 |
+| D3 | 引入 C0/C1/C2/C3 artifact 治理，解除 #5/Gate B 循环；C0 需单独授权且不改主线；一个主 tarball + 两版本升级 + 四路由变体；定义 Q-FIXTURE；统一 `/blog/`；决策分为 PRE_POC/POC_DEPENDENT/FINAL_SPEC | `shared-poc-protocol.md` §1/§5、`shared-poc-acceptance-matrix.tsv`、`integrated-decision-register.tsv` |
+| D4 | 39 条 G-P11 逐条映射到 SP Gate；post-release 独立；Q-SP 覆盖全部 final-freeze 残余（逐 surface/逐文件/空 gzip/alias 分类/symlink 计数/glob/CLI/空 baseline/全 locale）；SP-10 增加状态转换、资源、轮换、nonce 上限、缓存失效、旧帧、浏览器 KDF 与离线猜测 | `security-gate-mapping.tsv`、`shared-poc-protocol.md` §5.2/SP-10 |
+| D5 | 四路由 canonical 对比；R8 validators 与多语言 sitemap/feed；R7 全量与全 locale；R4 agent tasks；R2 CJK 隔离；R6 L1/L2/L3 分层；数值预算；axe ≠ WCAG；Astro 7.4.13 时间戳复核；延期项不覆盖 Owner 强制功能 | `shared-poc-protocol.md` §2.1/§4/§6、`shared-poc-acceptance-matrix.tsv` |
+| D6 | manifest 增加 11 条 evidence tree pin；统计口径统一（33 条 = 12 prompt-level + 21 supporting）；三谓词改为 base+5；5 条 NO_DIRECT 按真实共享契约改判 DEPENDENCY；ID/severity/Feature/双向引用复核；重算统计与 SHA256SUMS | `frozen-input-manifest.tsv`、`cross-dimension-matrix.tsv`、本文件 §1/§14、`SHA256SUMS` |
+
+### 15.1 修正前后差异摘要
+
+- 资格矩阵 12 状态 × 15 出口 → 17 状态 × 19 出口；新增 private、invalid、unknown、三个组合状态；公开行从 "全部字段" 改为白名单引用。
+- 谓词从 "三谓词" 表述改为 `base + 5 surface predicates`，并让 noindex/search、protected/llms 与公式一致。
+- `generateId` 从 "slug 优先" 改为 "仅路径"；新增 8 概念身份表与 rename/move 语义。
+- PoC 从 "依赖 #5 候选包" 改为 "C0→C1 治理"；新增 Q-FIXTURE、四路由、L1/L2/L3 分层、数值预算。
+- 安全从 "列 01/13/15/16" 改为 "全部 confirmed 缺陷 OPEN + 39 Gate 映射"。
+- 跨维度 5 条 NO_DIRECT 改判 DEPENDENCY；决策表新增 timing_class 与 ICR-OD-16/17。
+
+### 15.2 无循环依赖证明
+
+1. C1 由 C0 产生；C0 只需单独授权，不依赖 #5、Gate B 或发布。
+2. SP-01 使用 C1；不要求 registry 版本。
+3. G-P11-44 post-release smoke 在 SP-01..12 之外，且不是发布前提。
+4. Q-SP 离线认证，不以扫描结果自证。
+5. 缺 C1 时 Gate INCOMPLETE，不反向授权实施。
+
+### 15.3 未解决与未批准
+
+OD-01–08、ICR-OD-01–17 全部未批准；SEC-R11-01/02/03/04/12/13/15 与 SEC-R11-16 保持 OPEN；RH-01–RH-33 保持 OPEN；E8/F-81 仍暂缓；未新建 issue、未关闭任何问题。

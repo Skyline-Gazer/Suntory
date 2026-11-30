@@ -1,0 +1,22 @@
+attribute	values	meaning	precedence	notes
+validity	valid | invalid | unknown	Schema/frontmatter parses and is supported	1 (highest)	invalid and unknown fail closed: build error, no artifacts, validator non-zero
+protection	private | protected | none	Author-declared confidentiality class	2	private never builds; protected builds ciphertext only
+lifecycle	draft | scheduled | expired | published	Publication time state	3	draft dev-only; scheduled/expired are build-clock gates
+indexability	index | noindex	Search-engine metadata policy	4	noindex is not access control
+visibility	listed | unlisted	Listing/discovery policy	5	unlisted is not access control
+locale	<bcp47> | default	Content locale root	6	locale is identity, not a visibility flag
+taxonomy	member | excluded	Term membership	7	excluded tag removes from discovery/LLM, not HTML
+predicate	formula	scope	-	-
+publishable	valid ∧ protected≠private ∧ ¬draft ∧ published ≤ now ∧ ¬(expiresAt ≤ now)	HTML artifact exists	-	base eligibility; private excluded even in dev by default
+discoverable	publishable ∧ listed	lists, taxonomy, archive, related, feed discovery	-	unlisted excluded
+indexable	discoverable ∧ ¬noindex ∧ protected=none	sitemap, canonical cluster, JSON-LD, hreflang	-	protected excluded
+syndicationEligible	discoverable ∧ ¬noindex	RSS/Atom	-	protected allowed only as MASK (title+date, empty description, notice body)
+searchEligible	publishable ∧ ¬noindex ∧ protected=none	Pagefind index	-	protected excluded fail-closed; title-only indexing is an OD-02 option, not the default formula
+llmEligible	discoverable ∧ ¬noindex ∧ taxonomy≠excluded	llms.txt; llms-full.txt and Markdown mirror then apply the protected field exclusion	-	llms.txt protected polarity per OD-04 (degraded title or excluded); full/mirror hard-exclude protected by field rules FT-17/FT-19
+combination_rule	-	-	-	-
+draft+protected	no production artifact; dev ciphertext preview only	-	-	protected does not relax draft
+scheduled+unlisted	no artifact until published; then unlisted row	-	-	lifecycle wins over visibility
+noindex+protected	ciphertext HTML + noindex,noarchive; title-only cards; excluded sitemap/search/llms-full/mirror; feed MASK if OD-03 allows	-	-	protection wins over indexability
+private+draft	private wins: no build, no dev preview by default	-	-	dev preview for private requires explicit opt-in (ICR-OD-16)
+expired+protected	pruned everywhere	-	-	lifecycle terminal
+invalid+anything	build error, no output, validator exit 2	-	-	fail closed

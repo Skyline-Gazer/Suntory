@@ -1,0 +1,30 @@
+rule_id	surface	state_class	allowed_fields	forbidden_fields	notes	source
+FT-00	all surfaces	invalid, unknown, private, draft, scheduled, expired, draft+protected, future+unlisted	none	all fields including title, body, description, tags, cover, password	No artifact may exist; dev preview only where explicitly stated; fail closed	R1 CC-4; R8 §8; Owner D1
+FT-01	HTML page	public	published content body; title, description, tags, categories, author, dates, cover, license, canonical, hreflang, OG/JSON-LD fields	env secrets, session data, build cache paths, protected attachments	Full public render	R1 CC-4; R8 §7; R11 SURF-001
+FT-02	HTML page	protected	ciphertext body; title; date; explicit description only; tags/categories per OD-02; placeholder OG text; noindex,noarchive	plaintext body; password; attachments; derived plaintext of embedded assets	Authorized decrypted DOM exists only after correct password in the page lifecycle	R1 CC-5; R11 SURF-040/100
+FT-03	list / card / taxonomy / archive / related	public	title; explicit description or approved excerpt rule; date; tags/categories; cover	body fallback for protected; password	One public renderer	R1 CC-4; R8 §8; R11 SURF-002
+FT-04	list / card / taxonomy / archive / related	protected	title; date; explicit description only if OD-02 allows; never body-derived excerpt; cover per OD-02	body first paragraph; body excerpt; attachments	SEC-R11-01 fix requires a separate protected renderer	R11 SURF-041/094; C-06
+FT-05	sitemap	public, indexable	loc; lastmod from content clock; hreflang links for real equivalents	noindex, protected, private, draft, scheduled, expired, unlisted, query URLs	Indexable set only	R8 §6.2/§7.2
+FT-06	RSS/Atom	public	site/feed title; entry title; link; pubDate/updated; description or content per contentMode; author; categories	env secrets; protected plaintext	Per-locale feed	R8 §6.3
+FT-07	RSS/Atom	protected	entry title; date; empty description; notice body; link	body; description derived from body; attachments	Masked entry; GUID policy ICR-OD-09	R8 §8; R11 SURF-042
+FT-08	Pagefind	public	title; body text; description; tags	password; env secrets; protected body	Per-locale shard	R2 A11; R11 SURF-005
+FT-09	Pagefind	protected	none by default; title-only only if OD-02 explicitly selects it	body; description derived from body	Default fail-closed exclusion; title-only is an option, not the formula	R11 SURF-044; Owner D1
+FT-10	OG image	public	title; description; cover; site name; locale	env secrets	Rendered PNG is counted-not-scanned until OCR gate	R8 §7.5; R11 SURF-048/090
+FT-11	OG image	protected	placeholder title/text only	body text; description derived from body; attachments	Visual text NOT_VERIFIED without OCR	R11 SURF-048
+FT-12	JSON-LD	public	headline; datePublished; dateModified; author; mainEntityOfPage; inLanguage; image	env secrets; fields not visible on page	Safe serialization required	R8 §7.4
+FT-13	JSON-LD	protected	none	all	No JSON-LD for protected/noindex pages	R11 SURF-047
+FT-14	llms.txt	public	H1; summary; section headings; title; canonical link; short summary; locale links	body; password	Full eligible index per locale	R7 §4.1
+FT-15	llms.txt	protected	title + canonical link + empty summary (default) or full exclusion (option)	body; description; tags; passwordHint; OG; attachments	OD-04 pending; llms-full/mirror always exclude	R7 §4.2; R11 SURF-045
+FT-16	llms-full.txt	public	full body; deterministic ordering; canonical/mirror links; dates; category	env secrets; build timestamp	All eligible content in the locale, not the latest N	R7 §4.1/§4.3
+FT-17	llms-full.txt	protected	none	all	Hard exclusion; no empty shell or dangling rel=alternate	R7 §4.2; R11 SURF-046
+FT-18	Markdown mirror	public	full body; header comment with title/dates/canonical/index link	env secrets; build timestamp	One mirror per eligible page; locale-scoped	R7 §4.1
+FT-19	Markdown mirror	protected	none	all	Hard exclusion	R7 §4.2
+FT-20	client data / hydration	public, unlisted, noindex	locale; theme state; public metadata; ciphertext for protected routes	secrets; password; protected plaintext; other locale bodies	No server config projection beyond the whitelist	R3 §5.4; R10 §7
+FT-21	index exports (allPostMeta / dynamic / content-index)	public, unlisted	contentKey; locale; translationKey; title; description (redacted for protected); dates; tags; encrypted flag	password; body; protected plaintext; env secrets	One consolidated index (ICR-OD-07)	R4 C9; R11 SURF-074; Owner D6
+FT-22	index exports	protected	contentKey; locale; translationKey; title; empty description; encrypted=true	body; description derived from body; password	Redaction is mandatory	R4 C5; R11 SURF-074
+FT-23	static assets	public	image/font/pdf bytes referenced by public content	secrets; protected attachments	Assets are public by URL	R1 CC-3; R11 SURF-015/090
+FT-24	static assets	protected	none by default; placeholder cover only if OD-02 selects it	protected attachments; album manifest (urls.txt); protected originals	Encrypting a URL or manifest does not encrypt the resource bytes	SEC-R11-15; Owner D1
+FT-25	logs / build cache / source maps	all	redacted diagnostics; file+key+rule; no values	password; env secrets; protected plaintext; body excerpts	Never deployed; failure logs must still be redacted	G-P11-32/53; SEC-R11-08d
+FT-26	npm tarball	all	theme runtime files in the whitelist; LICENSE; schema; templates	user content; fixtures; secrets; test artifacts; install scripts	Site content is never in the theme tarball	SEC-R11-12; G-P11-40/45
+FT-27	deploy cache / history	all	content-addressed public artifacts	ciphertext-private expectations do not apply to previously public bytes	Controlled deployment may purge its own history; third-party copies cannot be retracted	R11 SURF-061/101
+FT-28	locale paths	all	locale root segments; real translation links	cross-locale body; fake locale variants	Root has a real page; missing translation is 404 or approved opt-in	R2 C-L4/C-L5; R11 SURF-082
