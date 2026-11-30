@@ -1,7 +1,7 @@
 {
   "status": "P4_A_REVIEW_READY",
-  "checks_total": 42,
-  "checks_passed": 42,
+  "checks_total": 44,
+  "checks_passed": 44,
   "failed": [],
   "checks": [
     {
@@ -198,7 +198,7 @@
     },
     {
       "id": "V33",
-      "name": "P3 filter erratum resolved with 36+2=38 claim",
+      "name": "P3 filter cross-check 36+2=38; final executable filter closed by P4-C",
       "result": "PASS",
       "detail": ""
     },
@@ -253,6 +253,18 @@
     {
       "id": "V35",
       "name": "No PASS/CLOSED claim for any SEC in registers",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V36",
+      "name": "F-55 activation uses P2-NEW-OD-04 register, no ICR-OD-17 linkage",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V37",
+      "name": "shared_resource_preserved covers 15 OPTIONAL; costs NOT_MEASURED",
       "result": "PASS",
       "detail": ""
     }

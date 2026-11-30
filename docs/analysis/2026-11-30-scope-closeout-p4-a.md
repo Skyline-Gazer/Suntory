@@ -11,8 +11,8 @@
 | 输入 | SHA / Comment | 角色 |
 |---|---|---|
 | P1（权威） | `a4d32fbb38ef3912e0ba699d801bb1c8aa32f225`（Freeze #3 7279694960） | Feature Scope / 20 Delta / Trim Impact 权威 |
-| P2 | `b9f1d003f7cb9b44c2b26bace13abcc5592f423a`（Freeze #3 7279776008） | 安全/架构/PoC 收口 + binding errata |
-| P3 | `6185a544d21481a48a83f7d33ac9fec4012d0236`（Freeze #3 7279996046） | 上游 Issue/PR 重映射 + binding errata |
+| P2 | `b9f1d003f7cb9b44c2b26bace13abcc5592f423a`（Freeze #15 comment 7279776008） | 安全/架构/PoC 收口 + binding errata |
+| P3 | `6185a544d21481a48a83f7d33ac9fec4012d0236`（Freeze #4 comment 7279996046） | 上游 Issue/PR 重映射 + binding errata |
 | Owner Decision | #3 comment `7273847004` | 58/15/8/1 + TRIM-TODO-01..07 |
 | Base | `422cf31e7aa0b4d5dda851062f13c31a34928b59` | Product Trim Proposal |
 
@@ -38,7 +38,7 @@ P2 optional-activation-register.tsv 冻结文件实测 SHA-256 = `232e816b…c52
 | P3 upstream-scope-delta 20/20 Delta（ID + owner_scope）与 P1 一致 | PASS（20/20 MATCH） |
 | P2 removal-feature-register = 8 REMOVE 集 | PASS |
 | P2/P3 optional-activation-register = 15 OPTIONAL 集 | PASS |
-| P3 ADOPTION_CANDIDATE 修正表达式实测（E-P4A-08） | 36 普通 + 2 split（#641、#32）= 38 |
+| P3 ADOPTION_CANDIDATE 修正表达式交叉核验（E-P4A-08；最终 executable filter 归 P4-C） | 36 普通 + 2 split（#641、#32）= 38 |
 
 ## 4. 交付物
 
@@ -47,17 +47,17 @@ P2 optional-activation-register.tsv 冻结文件实测 SHA-256 = `232e816b…c52
 | `final-feature-scope.tsv` | 82×23 | P1 权威 20 列 + p2_consistency / p3_delta_consistency / p4_unified_note |
 | `final-owner-delta.tsv` | 20×13 | 20 项 Delta（方向不变），downstream_scope 统一改写 |
 | `integrated-trim-impact.tsv` | 82×26 | P1 trim impact 25 列 + p4_unified_note；F-55 激活形态统一 |
-| `optional-activation-register.tsv` | 15×17 | 激活分类/模式、默认关、禁用行为、负向断言（NEG-OPT-F-xx）、独占增量成本、共享成本、启用门禁、两态证据、来源 |
+| `optional-activation-register.tsv` | 15×19 | 激活分类/模式、默认关、禁用行为、负向断言（NEG-OPT-F-xx）、独占增量成本、共享成本、共享资源保留（shared_resource_preserved）、成本核验状态（cost_verification=NOT_MEASURED）、启用门禁、两态证据、来源 |
 | `removal-shared-dependency-register.tsv` | 8×14 | 独占删除边界、共享依赖保护、absence 断言、legacy fail-closed、SEC 义务 |
 | `errata-disposition.tsv` | 10×7 | E-P4A-01..10 处置 |
 | `source-manifest.tsv` | 21×5 | 来源与回读方法 |
-| `verify.py` / `validation.json` | 42 项检查 | 全部 PASS，status=P4_A_REVIEW_READY |
-| `SHA256SUMS` | 9 条 | 证据完整性 |
-| `build_deliverables.py` | — | 可复现生成脚本（正确逻辑，无 P3 陈旧逻辑，见 E-P4A-07） |
+| `verify.py` / `validation.json` | 44 项检查 | 全部 PASS，status=P4_A_REVIEW_READY |
+| `SHA256SUMS` | 10 条 | 证据完整性 |
+| `build_deliverables.py` | — | 可复现生成脚本（正确逻辑，无 P3 陈旧逻辑；最终可复现集成生成/变换由 P4-C 收口，见 E-P4A-07） |
 
 ## 5. 统一裁决（逐项）
 
-1. **F-55 激活模式（E-P4A-03）**：P1 记录全站配置默认关，P2/P3 记录内容驱动（"explicit enable; content-driven"）。统一为 **OPEN 未批准配置形态**（两个候选并存记录，不裁决任一）；保持默认关、启用/禁用两态验收（禁用无 /vndb/ 路由/构建抓取/外部请求/封面产物）、启用前 SEC-R11-02 路径穿越修复门禁。ICR-OD-17 / P2-NEW-OD-04 维持 UNAPPROVED。
+1. **F-55 激活模式（E-P4A-03）**：P1 记录全站配置默认关，P2/P3 记录内容驱动（"explicit enable; content-driven"）。统一为 **OPEN 未批准配置形态**（两个候选并存记录，不裁决任一）；保持默认关、启用/禁用两态验收（禁用无 /vndb/ 路由/构建抓取/外部请求/封面产物）、启用前 SEC-R11-02 路径穿越修复门禁。激活登记归属 **P2-NEW-OD-04**（逐功能激活登记），不关联 ICR-OD-17（Identity and Storage Model）；P2-NEW-OD-04 维持 UNAPPROVED。
 2. **F-44/F-57/F-71（E-P4A-06）**：SEC-R11-11 旧措辞 "Analytics/comments remain OPTIONAL" 不覆盖 Owner Decision。F-44/F-57 KEEP，评论提供方默认 none/关闭（零请求/零 DOM/零全局脚本；默认 none 不是 OPTIONAL 分类）；F-71 OPTIONAL 默认关，关闭零脚本/零请求，SEC-R11-07 SRI/pin 义务保留。SEC-R11-06 仅映射 F-48/F-70；F-44 的历史 SEC-06 缩写关联不是已确认缺陷（E-P4A-02）。
 3. **F-40**：OPTIONAL 保持；仅本地渲染，外部渲染服务 FORBIDDEN；TRIM-TODO-01 研究后本地成本过高可延期交付，分类不变。
 4. **F-82**：KEEP；allPostMeta 能力与文档义务保留；ICR-OD-07（索引合并/接口/兼容性）未批准，不预设删除能力。
@@ -96,15 +96,15 @@ P2 optional-activation-register.tsv 冻结文件实测 SHA-256 = `232e816b…c52
 | E-P4A-04 | Q-PKG 通用 gate_prerequisite 仍列 AUTH-04 | RECORDED_RULE（执行计划调和 OPEN） |
 | E-P4A-05 | E44/E45 探针 ≠ 最终 PASS | RECORDED_RULE（执行计划调和 OPEN） |
 | E-P4A-06 | SEC-R11-11 旧 OPTIONAL 措辞 | RESOLVED_IN_P4A |
-| E-P4A-07 | P3 generator 陈旧逻辑（P4-E-P3-01） | RESOLVED_IN_P4A（集成层） |
-| E-P4A-08 | P3 ADOPTION_CANDIDATE 可执行过滤器（P4-E-P3-02） | RESOLVED_IN_P4A（已实测 36+2=38） |
+| E-P4A-07 | P3 generator 陈旧逻辑（P4-E-P3-01） | PENDING_P4_C（P4-A 集成层已按正确逻辑生成；最终可复现集成生成归 P4-C） |
+| E-P4A-08 | P3 ADOPTION_CANDIDATE 可执行过滤器（P4-E-P3-02） | CROSS_CHECK_ONLY（本轮仅筛选计数交叉核验 36+2=38；最终 executable filter 归 P4-C） |
 | E-P4A-09 | P3 direct-defect 过度声明（P4-E-P3-03） | OPEN_TARGETED_REVISION |
 | E-P4A-10 | 112 residuals 处置 ≠ 关闭 | RECORDED（持续约束） |
+最终 micro-correction（A-F1/A-F2/A-F3，2026-11-30 复审）：F-55 激活登记改挂 P2-NEW-OD-04（不关联 ICR-OD-17）；恢复 P3 的 shared_resource_preserved 覆盖全部 15 项 OPTIONAL，区分共享资源/成本与独占增量成本，未实测成本标注 cost_verification=NOT_MEASURED；P2/P3 Freeze 的 Issue 引用修正为 #15/#4；E-P4A-07 → PENDING_P4_C，E-P4A-08 → CROSS_CHECK_ONLY（最终 executable filter 由 P4-C 收口）。
 
 ## 9. 已执行验证
 
-- `build_deliverables.py` → `verify.py` 42/42 PASS（validation.json `status=P4_A_REVIEW_READY`，无自引用 SHA，历史回读与当前交付分离）。
-- `sha256sum -c SHA256SUMS`：9/9 OK（见交付回复执行输出）。
+- `build_deliverables.py` → `verify.py` 44/44 PASS（validation.json `status=P4_A_REVIEW_READY`，无自引用 SHA，历史回读与当前交付分离）。
 - `git diff --name-only 422cf31e..HEAD`：仅本报告与 `docs/evidence/2026-11-30-scope-closeout-p4-a/`。
 - 远端 SHA 回读：见交付回复。
 

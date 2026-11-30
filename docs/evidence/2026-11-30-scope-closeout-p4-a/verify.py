@@ -114,12 +114,13 @@ all_ok &= check("V30", "Errata disposition covers E-P4A-01..10 with non-empty fi
                 need <= set(emap) and all(emap[e]["p4a_disposition"] and emap[e]["status"] and emap[e]["source_ref"] for e in need))
 statuses = {emap[e]["status"] for e in need}
 all_ok &= check("V31", "Errata statuses valid (no silent closure)",
-                statuses <= {"RESOLVED_IN_P4A", "RESOLVED_IN_P4A(形状决策 OPEN)", "RESOLVED_IN_P4A(集成层)",
-                             "RESOLVED_IN_P4A(已实测)", "RECORDED_RULE(执行计划调和 OPEN)", "OPEN_TARGETED_REVISION", "RECORDED(持续约束)"})
+                statuses <= {"RESOLVED_IN_P4A", "RESOLVED_IN_P4A(形状决策 OPEN)", "PENDING_P4_C",
+                             "CROSS_CHECK_ONLY(P4-C 收口)", "RECORDED_RULE(执行计划调和 OPEN)", "OPEN_TARGETED_REVISION", "RECORDED(持续约束)"})
 all_ok &= check("V32", "F-55 mode erratum + P1 UX-routing erratum recorded",
                 "F-55" in emap["E-P4A-03"]["erratum"] and "P3" in emap["E-P4A-01"]["erratum"])
-all_ok &= check("V33", "P3 filter erratum resolved with 36+2=38 claim",
-                "36" in emap["E-P4A-08"]["p4a_disposition"] and "#641" in emap["E-P4A-08"]["p4a_disposition"])
+all_ok &= check("V33", "P3 filter cross-check 36+2=38; final executable filter closed by P4-C",
+                "36" in emap["E-P4A-08"]["p4a_disposition"] and "#641" in emap["E-P4A-08"]["p4a_disposition"]
+                and "P4-C" in emap["E-P4A-08"]["status"] and emap["E-P4A-07"]["status"] == "PENDING_P4_C")
 
 src_blob = json.dumps(sources, ensure_ascii=False)
 for sha, label in (("a4d32fbb38ef3912e0ba699d801bb1c8aa32f225", "P1"), ("b9f1d003f7cb9b44c2b26bace13abcc5592f423a", "P2"),
@@ -128,6 +129,14 @@ for sha, label in (("a4d32fbb38ef3912e0ba699d801bb1c8aa32f225", "P1"), ("b9f1d00
     all_ok &= check(f"V34-{label}", f"source manifest binds {label} SHA", sha in src_blob)
 all_ok &= check("V35", "No PASS/CLOSED claim for any SEC in registers",
                 not re.search(r"(SEC|G-P11)[^\n]{0,80}(CLOSED|已关闭)", json.dumps(remreg, ensure_ascii=False)))
+all_ok &= check("V36", "F-55 activation uses P2-NEW-OD-04 register, no ICR-OD-17 linkage",
+                "ICR-OD-17" not in json.dumps(orows["F-55"], ensure_ascii=False).replace("不关联 ICR-OD-17", "")
+                and "ICR-OD-17/" not in emap["E-P4A-03"]["blocking_stage"]
+                and "ICR-OD-17" not in emap["E-P4A-03"]["blocking_stage"].replace("不关联 ICR-OD-17", "")
+                and "P2-NEW-OD-04" in emap["E-P4A-03"]["blocking_stage"])
+all_ok &= check("V37", "shared_resource_preserved covers 15 OPTIONAL; costs NOT_MEASURED",
+                all(r["shared_resource_preserved"] for r in optreg)
+                and all(r["cost_verification"] == "NOT_MEASURED" for r in optreg))
 
 failed = [c["id"] for c in checks if c["result"] == "FAIL"]
 status = "P4_A_REVIEW_READY" if all_ok else "FAIL"

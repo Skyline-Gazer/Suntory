@@ -207,8 +207,8 @@ write_tsv(os.path.join(HERE, "integrated-trim-impact.tsv"), impact_header, impac
 # ---------- 4. optional-activation-register.tsv (15 rows unified) ----------
 opt_header = ["feature_id","feature","activation_class","activation_mode","default",
   "disabled_behavior_concrete","negative_verification_assertion","exclusive_incremental_cost","shared_cost",
-  "enable_precondition","two_state_evidence","disabled_negative_assertion_id","external_service",
-  "owner_decision_status","p1_mode_ref","p4_unified_note","source_ref"]
+  "shared_resource_preserved","cost_verification","enable_precondition","two_state_evidence",
+  "disabled_negative_assertion_id","external_service","owner_decision_status","p1_mode_ref","p4_unified_note","source_ref"]
 p1_modes = {r["feature_id"]: r["activation_mode"] for r in p1_impact}
 opt_rows = []
 for r in p3_opt:
@@ -218,7 +218,7 @@ for r in p3_opt:
     if fid == "F-55":
         cls = "OPEN_UNAPPROVED_SHAPE"
         mode = "OPEN：未批准配置形态（候选：全站配置 / 内容驱动）；默认关"
-        note = "E-P4A-03：P1 记录全站配置，P2/P3 记录内容驱动；未批准前不裁决任一形态；保持默认关、两态验收与 SEC-R11-02 门禁。"
+        note = "E-P4A-03：P1 记录全站配置，P2/P3 记录内容驱动；未批准前不裁决任一形态；保持默认关、两态验收与 SEC-R11-02 门禁；激活登记归属 P2-NEW-OD-04，不关联 ICR-OD-17。"
     elif fid == "F-37":
         note = "P1 表述为“内容驱动 + 全站配置”；统一为页面级显式启用（具体形态未批准，ICR-OD-17/P2-NEW-OD-04 UNAPPROVED）。"
     elif fid == "F-40":
@@ -228,10 +228,12 @@ for r in p3_opt:
         "default": r["default"], "disabled_behavior_concrete": r["disabled_behavior_concrete"],
         "negative_verification_assertion": r["negative_verification_assertion"],
         "exclusive_incremental_cost": r["exclusive_incremental_cost"],
-        "shared_cost": r["shared_cost"], "enable_precondition": r["enable_precondition"],
+        "shared_cost": r["shared_cost"], "shared_resource_preserved": r["shared_resource_preserved"],
+        "enable_precondition": r["enable_precondition"],
         "two_state_evidence": r["two_state_evidence"],
         "disabled_negative_assertion_id": r["disabled_negative_assertion_id"],
         "external_service": r["external_service"], "owner_decision_status": r["owner_decision_status"],
+        "p1_mode_ref": p1_modes.get(fid, ""), "cost_verification": "NOT_MEASURED",
         "p4_unified_note": note,
         "source_ref": f"P3 optional-activation-register.tsv@{P3_SHA}; P2 optional-activation-register.tsv sha256:{facts['p2_optional_file_sha256']}@{P2_SHA}; P1 authority {P1_SHA}"})
 write_tsv(os.path.join(HERE, "optional-activation-register.tsv"), opt_header, opt_rows)
@@ -327,35 +329,35 @@ errata = [
   "继承的 F-44 SEC-06/11b 引用混淆历史 proposal 关联与 SEC-R11-06",
   "登记表记录 SEC-R11-06（confirmed medium）仅映射 F-48/F-70（Memos）；F-44 历史 SEC-06 缩写不作为 SEC-R11-06，非已确认评论缺陷；F-44/F-57 KEEP 提供方默认 none",
   "RESOLVED_IN_P4A","下游安全执行","removal-shared-dependency-register.tsv F-48; final-feature-scope.tsv F-44/F-57"),
- ("E-P4A-03", "#3 7279694960; #3 7279776008 (P2 freeze errata 2)",
+ ("E-P4A-03", "#3 7279694960; #15 7279776008 (P2 freeze errata 2)",
   "F-55 激活模式跨任务差异：P1 全站配置默认关 vs P2/P3 内容驱动",
   "统一为 OPEN 未批准配置形态（候选两者并存记录）；保持默认关、启用/禁用两态验收、SEC-R11-02 启用前门禁；不裁决为任一已批准形态",
-  "RESOLVED_IN_P4A(形状决策 OPEN)","ICR-OD-17/P2-NEW-OD-04 未批准；下游 SPEC","optional-activation-register.tsv F-55; final-owner-delta.tsv D-12"),
- ("E-P4A-04", "#3 7279776008 (P2 freeze errata 1)",
+  "RESOLVED_IN_P4A(形状决策 OPEN)","P2-NEW-OD-04 逐功能激活登记未批准（不关联 ICR-OD-17）；下游 SPEC","optional-activation-register.tsv F-55; final-owner-delta.tsv D-12"),
+ ("E-P4A-04", "#15 7279776008 (P2 freeze errata 1)",
   "Q-PKG 通用 gate_prerequisite 仍列 AUTH-04，与 C2-only-SP-08 注记矛盾",
   "集成口径记录：非升级门禁使用 C1-only readiness，SP-08 使用 C2；授权与实际制品可用性分离；dependency graph/mapping 的执行前调和归执行计划，本轮不执行 PoC",
   "RECORDED_RULE(执行计划调和 OPEN)","执行计划","本报告 §6"),
- ("E-P4A-05", "#3 7279776008 (P2 freeze errata 1)",
+ ("E-P4A-05", "#15 7279776008 (P2 freeze errata 1)",
   "E44/E45 SP-02/SP-10 → ICR-OD-05-EVIDENCE 为已执行候选探针，非最终 PASS",
   "记录：执行/证据节点与已接受门禁节点分离，避免与 OD-05 循环终验；归执行计划，本轮无实验授权",
   "RECORDED_RULE(执行计划调和 OPEN)","执行计划","本报告 §6"),
- ("E-P4A-06", "#3 7279776008 (P2 freeze errata 2)",
+ ("E-P4A-06", "#15 7279776008 (P2 freeze errata 2)",
   "SEC-R11-11 旧措辞 “Analytics/comments remain OPTIONAL” 与 Owner Decision 冲突",
   "派生集成措辞修正：F-44/F-57 KEEP（提供方默认 none，零请求/零 DOM/零全局脚本），F-71 OPTIONAL 默认关；零额外负担规则保留；冻结 P2 记录不改写",
   "RESOLVED_IN_P4A","下游 SPEC/实现验收","final-feature-scope.tsv F-44/F-57/F-71 p4_unified_note"),
- ("E-P4A-07", "#3 7279996046 (P3 freeze, P4-E-P3-01)",
+ ("E-P4A-07", "#4 7279996046 (P3 freeze, P4-E-P3-01)",
   "generate-remapping.py 旧逻辑（EXPECTED_ANCESTOR…、旧 security_fields、SHARED_FOUNDATION_REVIEW 早退）与最终 TSV 不一致",
-  "P4-A 集成输出由本目录 build_deliverables.py 以正确逻辑重新生成并经 verify.py 校验；冻结 P3 证据保持原样；不从陈旧 generator 重生成；原始 ID 与历史保留",
-  "RESOLVED_IN_P4A(集成层)","下游执行计划","validation.json"),
- ("E-P4A-08", "#3 7279996046 (P3 freeze, P4-E-P3-02)",
+  "P4-A 集成输出由本目录 build_deliverables.py 以正确逻辑重新生成并经 verify.py 校验；冻结 P3 证据保持原样；不从陈旧 generator 重生成；原始 ID 与历史保留；最终可复现集成生成/变换由 P4-C 收口",
+  "PENDING_P4_C","P4-C 最终可复现集成生成","validation.json"),
+ ("E-P4A-08", "#4 7279996046 (P3 freeze, P4-E-P3-02)",
   "downstream-filters ADOPTION_CANDIDATE 使用非字面 RETAIN/OPTIONAL/SHARED 枚举且排除 TRIM_RELATED retained 子集",
-  "修正后的可执行表达式（全枚举名 + retained_subset 子句）对冻结 P3 upstream-pr-scope-remapping.tsv 实测：36 普通 + 2 split（#641,#32）= 38 adoption candidates；仅拆分范围，不扩大 adoption",
-  "RESOLVED_IN_P4A(已实测)","下游定向验证","validation.json p3_filter_*"),
- ("E-P4A-09", "#3 7279996046 (P3 freeze, P4-E-P3-03)",
+  "修正后的可执行表达式（全枚举名 + retained_subset 子句）对冻结 P3 upstream-pr-scope-remapping.tsv 实测：36 普通 + 2 split（#641,#32）= 38 adoption candidates；仅拆分范围，不扩大 adoption；本轮仅作筛选计数交叉核验，最终 executable filter 由 P4-C 收口",
+  "CROSS_CHECK_ONLY(P4-C 收口)","P4-C","validation.json p3_filter_*"),
+ ("E-P4A-09", "#4 7279996046 (P3 freeze, P4-E-P3-03)",
   "DIRECT_DEFECT_EVIDENCE 部分边缘过度声明（#348/#347/#346/#345 背景样式 PR、#715 代码组评论；70 条为暂计数）",
   "集成安全措辞要求逐记录源证据；无直接证据的标签降级为 feature/shared/uncertain exposure；35 条 SEC 状态与义务不变；逐记录重分类与统计重算归定向证据修订，不新开全量审计",
   "OPEN_TARGETED_REVISION","定向安全证据修订轮","P3 security-traceability.tsv（冻结）"),
- ("E-P4A-10", "#3 7279776008 (P2 freeze errata 3); #3 7273847004",
+ ("E-P4A-10", "#15 7279776008 (P2 freeze errata 3); #3 7273847004",
   "112 项 residual 处置 ≠ 关闭；SEC 一律未关闭；OD/ICR-OD 均未批准",
   "全量承接：P4-A 不新增台账、不重复审计、不宣布任何 PASS；F-34/F-50 legacy fail-closed、保留外部集成安全、TRIM-TODO-01..07 全部保持 OPEN",
   "RECORDED(持续约束)","下游各阶段","residual 承接见本报告 §7"),
@@ -371,8 +373,8 @@ sources = [
  ("P3 frozen", "research/scope-closeout-p3 @ "+P3_SHA, P3_SHA, "git ls-remote + local worktree", "上游 Issue/PR 重映射；worktree: ~/.omp/wt/research-scope-closeout-p3-Suntory"),
  ("Owner Decision register", "issues/3#issuecomment-7273847004", "7273847004", "gh api", "58 KEEP/15 OPTIONAL/8 REMOVE/1 DOC_ONLY；TRIM-TODO-01..07"),
  ("P1 Freeze", "issues/3#issuecomment-7279694960", "7279694960", "gh api", "P1 PASS/FREEZE；D1–D4 accepted"),
- ("P2 Freeze", "issues/3#issuecomment-7279776008", "7279776008", "gh api", "P2 PASS/FREEZE；binding errata"),
- ("P3 Freeze", "issues/3#issuecomment-7279996046", "7279996046", "gh api", "FREEZE WITH BINDING ERRATA"),
+ ("P2 Freeze", "issues/15#issuecomment-7279776008", "7279776008", "gh api", "P2 PASS/FREEZE；binding errata（#15）"),
+ ("P3 Freeze", "issues/4#issuecomment-7279996046", "7279996046", "gh api", "FREEZE WITH BINDING ERRATA（#4）"),
  ("P1 final-feature-decision-matrix.tsv", "docs/evidence/2026-11-30-scope-closeout-p1/final-feature-decision-matrix.tsv @ "+P1_SHA, P1_SHA, "本地 worktree 读取", "82 行权威分类"),
  ("P1 proposal-owner-delta.tsv", "docs/evidence/2026-11-30-scope-closeout-p1/proposal-owner-delta.tsv @ "+P1_SHA, P1_SHA, "本地 worktree 读取", "20 Delta 权威"),
  ("P1 trim-impact-matrix.tsv", "docs/evidence/2026-11-30-scope-closeout-p1/trim-impact-matrix.tsv @ "+P1_SHA, P1_SHA, "本地 worktree 读取", "82 行影响权威"),
