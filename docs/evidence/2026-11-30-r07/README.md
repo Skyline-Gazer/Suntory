@@ -34,16 +34,21 @@ cp -r docs/evidence/2026-11-30-r07/poc <fresh-dir>
 cd <fresh-dir>
 npm run reproduce
 ```
-`reproduce.mjs` runs `npm ci` itself, then every scenario; writes `results/results.json` (per-step exit codes, assertion counts, artifact SHA-256) and `results/*.log` (stdout/stderr), `results/artifacts-*.sha256`, plus representative `out-*.txt/.md`.
+`reproduce.mjs` runs `npm ci` itself, then every scenario; writes `results/results.json` (per-step exit codes, assertion counts, artifact SHA-256, overall PASS/FAIL) and `results/*.log` (stdout/stderr), `results/artifacts-*.sha256`, plus representative `out-*.txt/.md`.
 
-Recorded results (fresh-directory run):
-- root `1228/1228` exit 0; base `/blog` `1228/1228` exit 0; D6 prefixed `1242/1242` exit 0.
-- determinism: root/rebuild artifact SHA-256 maps identical (exit 0).
-- disabled: zero llms artifacts emitted; 404-mode control still writes a stub file (`results/41_build_404mode.log`).
+**Harness gate semantics** (closeout hard-gating round): every spawn records `exit_code` and `expected` (`0` or `nonzero`); a step passes only with the matching exit code AND (negative steps) the expected error signature. Scenario-level assertions are hard (`assert()` collects into `scenario_checks`); any unexpected failure flips `overall` to `FAIL` and the process exits 1. A gate self-check (step 99) corrupts `dist/llms.txt`, REQUIRES the validator to exit nonzero, then restores the artifact byte-identically — proving `npm run reproduce` itself regresses to nonzero on artifact corruption.
+
+Recorded results (fresh-directory run, `overall=PASS`, exit 0):
+- 19 steps / 22 scenario checks / **0 unexpected failures**; 2 expected failures (`43_fail_closed`, `99_gate_selfcheck`).
+- root `1228/1228` exit 0; base `/blog` `1228/1228` exit 0; D6 prefixed `1242/1242` exit 0; validator totals `6153/6154` (the single `6154`th miss is the gate self-check's expected validator failure).
+- determinism: root/rebuild artifact SHA-256 maps identical (222 files, exit 0).
+- disabled: zero llms artifacts emitted; public HTML incl. `ja` still published (D4); no discovery links in any HTML.
+- 404-mode control: stub llms artifacts exist (G5 documented limitation).
 - fail-closed encryption: expected exit **1** with "Encrypted posts require a non-empty password".
-- stale rename/delete: no stale path or index reference.
+- stale rename/delete (hard path assertions): old html/mirror gone, new html/mirror exist, index drops old path and lists the new one; `llms-full.txt` drops the old canonical/mirror doc lines and lists the new canonical path; after delete, zero renamed residue anywhere and the restored guide doc block is back.
 - D4 negative test: `excluded-tag`, `unlisted-post`, `encrypted-post` keep public HTML pages while LLM artifacts fully exclude them and their HTML carries no discovery links; encrypted HTML has no plaintext body.
 - D6: prefixed root `/llms.txt` is discovery-only (`## Locales`, no articles), default export at `/en/`, no root `llms-full.txt`, no language mixing.
+- gate self-check: validator `1227/1228` exit 1 on corrupted artifact; artifact restored byte-identical (`ad49b74dce42…`).
 
 ### D1–D6 checkpoints
 - D1: all `923da07e` artifacts named `reuse-candidate-*`; report §2/§3/§4.8/§5/§6.5 relabeled; Native Capability Matrix splits baseline vs candidate.
