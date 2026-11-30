@@ -124,7 +124,7 @@ DELTA = {
     },
     "F-44": {
         "rationale": "Owner KEEP：评论系统能力保留；KEEP 不等于默认启用第三方服务。",
-        "conditions": "默认 none/关闭；零请求、零 DOM、零全局脚本；启用时按需注入；隐私与 SEC-06/11b 仍须处理。",
+        "conditions": "分类为 KEEP，不是 OPTIONAL；提供方默认 none/关闭；零请求、零 DOM、零全局脚本；启用时按需注入；隐私与 SEC-06/11b 仍须处理。",
         "shared": "文章页/留言板（F-57）、R11 第三方运行时、F-71 分析。",
         "downstream": "P2 安全门禁保留；P3 验证禁用行为。",
     },
@@ -154,7 +154,7 @@ DELTA = {
     },
     "F-55": {
         "rationale": "Owner OPTIONAL：VNDB 保留为可选能力，默认关闭；不是 REMOVE。",
-        "conditions": "默认关；启用前必须修复 SEC-02 路径穿越；关闭时无 /vndb/ 路由、无构建抓取、无外部请求。",
+        "conditions": "默认关；验收覆盖启用/禁用两态：禁用时无 /vndb/ 路由、无构建抓取、无外部请求；启用前必须修复 SEC-02 路径穿越并满足安全门禁。",
         "shared": "F-53/F-54/F-56、构建 hooks、public/vndb-covers。",
         "downstream": "P2 安全门禁优先；P3 仅在启用时验收。",
     },
@@ -166,14 +166,14 @@ DELTA = {
     },
     "F-57": {
         "rationale": "Owner KEEP：留言板保留；不再以“评论能力可覆盖”为由删除。",
-        "conditions": "保留 /guestbook/ 路由；评论提供方仍为 OPTIONAL 默认关；删除评论能力不得反向删除留言板。",
+        "conditions": "保留 /guestbook/ 路由；F-44 评论为 KEEP 能力，提供方默认 none/关闭（不是 OPTIONAL 分类）；删除评论能力不得反向删除留言板。",
         "shared": "F-44 评论、页面模板、R11。",
         "downstream": "P3 页面与禁用行为验收。",
     },
     "F-60": {
         "rationale": "Owner REMOVE：樱花特效移出产品范围。",
-        "conditions": "删除 effectsConfig/特效组件/花瓣资产；删除后无 JS/CSS/资源请求；尊重 reduced motion 的要求随功能移除。",
-        "shared": "Layout（F-29/F-66/F-79）、effects 配置。",
+        "conditions": "仅删除樱花独占配置/组件/运行时/资产：effectsConfig.ts 的 SakuraConfig 字段（enable/sakuraNum/limitTimes/size/opacity/speed/zIndex）、SakuraEffect.astro、sakura.worker.ts、types/sakura-worker.ts、types/effectsConfig.ts、public/assets/images/effects/sakura.png，以及 sakuraSwitchable/sakuraEnabled 开关；删除后无樱花 JS/CSS/资源请求。不得删除 F-25 的 backgroundWallpaper waves/gradient/homeText、F-66 的 transition.css/onload animation、全局 prefers-reduced-motion 规则、siteConfig.allowMotion 或其他共享动画配置。",
+        "shared": "Layout（F-29/F-66/F-79）、F-25 backgroundWallpaper、F-66 transition.css、全局 reduced-motion；effectsConfig 仅樱花字段。",
         "downstream": "P3 删除与 absence 回归；不得以删除代替其他 SEC 关闭。",
     },
     "F-61": {
@@ -202,7 +202,7 @@ DELTA = {
     },
     "F-82": {
         "rationale": "Owner KEEP：allPostMeta 能力保留；不批准重复索引实现。",
-        "conditions": "保留能力；OD-07 的索引合并/接口/兼容性仍开放；不得新增第二套索引事实源；受保护描述必须脱敏/fail-closed。",
+        "conditions": "能力及文档义务保留；接口形态/兼容性/索引合并等待 ICR-OD-07 裁决；不得预设删除能力或建立重复索引；受保护描述必须脱敏/fail-closed。",
         "shared": "F-69 llms、F-70 dynamic JSON、R4 content-index。",
         "downstream": "P2 先裁决 ICR-OD-07；实现不得绕过统一索引。",
     },
@@ -215,6 +215,14 @@ OWNER_NOTES = {
 }
 for fid in DELTA:
     OWNER_NOTES[fid] = DELTA[fid]["rationale"]
+OWNER_NOTES.update({
+    "F-44": "Owner KEEP：评论能力保留；提供方默认 none/关闭（不是 OPTIONAL 分类）；零请求/零 DOM/零脚本。",
+    "F-55": "Owner OPTIONAL：默认关；验收覆盖启用/禁用两态；启用前满足 SEC-02 安全门禁。",
+    "F-57": "Owner KEEP：留言板保留；F-44 评论为 KEEP，提供方默认 none/关闭。",
+    "F-60": "Owner REMOVE：仅删除樱花独占配置/组件/运行时/资产；保留 F-25/F-66 共享配置与全局 reduced-motion。",
+    "F-82": "Owner KEEP：能力及文档义务保留；接口形态/兼容性/索引合并待 ICR-OD-07；不得预设删除或重复索引。",
+})
+
 
 # ---------------------------------------------------------------------------
 # final-feature-decision-matrix.tsv
@@ -226,6 +234,8 @@ fm_rows = []
 for r in prop_rows:
     fid = r["feature_id"]
     out = dict(r)
+    if fid == "F-82":
+        out["docs_impact"] = "保留 allPostMeta 文档义务；接口形态/兼容性/索引合并待 ICR-OD-07"
     out["owner_decision"] = FINAL[fid]
     out["owner_decision_basis"] = OWNER_BASIS
     out["owner_note"] = OWNER_NOTES.get(fid, "与 Proposal 一致；保留原 recommendation、理由、来源与证据。")
@@ -332,7 +342,7 @@ OVERRIDES = {
     "F-53": dict(routes="/bilibili/", components="Bilibili 页面", configuration="siteConfig.ts:262-266", authorization="演示 uid 必须移除/配置化", external_network="Bilibili API", tests="页面/网络失败", documentation="bilibili.md", shared_dependencies="F-54..F-56/R11", reverse_consumers="F-54..F-56", exclusivity_class="KEEP_ROUTE", disabled_behavior_required="N/A（KEEP）", impact_notes="Owner KEEP；保留外部集成；SEC-08/演示值仍须修复。"),
     "F-54": dict(routes="/bangumi/", components="Bangumi 页面/CSS", configuration="siteConfig.ts:268-290", authorization="演示 userId/API URL 必须修正", external_network="Bangumi API", tests="页面/网络失败", documentation="bangumi.md", shared_dependencies="F-53..F-56/R11", reverse_consumers="F-53..F-56", exclusivity_class="KEEP_ROUTE", disabled_behavior_required="N/A（KEEP）", impact_notes="Owner KEEP；SEC-08/CSS/封面缺陷仍开放。"),
     "F-56": dict(routes="/myanimelist/", components="MAL 页面", configuration="siteConfig.ts:312-326", authorization="clientId/username 密钥字段处理", external_network="MAL API", tests="页面/网络失败", documentation="myanimelist.md", shared_dependencies="F-53..F-55/R11", reverse_consumers="F-53..F-55", exclusivity_class="KEEP_ROUTE", disabled_behavior_required="N/A（KEEP）", impact_notes="Owner KEEP；SEC-08d/演示值仍须修复。"),
-    "F-57": dict(routes="/guestbook/", components="Guestbook", client_code="评论提供方（若启用）", authorization="评论后端/隐私", external_network="评论提供方（仅启用时）", tests="路由/禁用行为", documentation="新增迁移说明", shared_dependencies="F-44", reverse_consumers="F-44", exclusivity_class="KEEP_ROUTE", disabled_behavior_required="N/A（KEEP）", impact_notes="Owner KEEP；留言板保留；评论能力仍 OPTIONAL 默认关。"),
+    "F-57": dict(routes="/guestbook/", components="Guestbook", client_code="评论提供方（若启用）", authorization="评论后端/隐私", external_network="评论提供方（仅启用时）", tests="路由/禁用行为 + 评论提供方默认 none", documentation="新增迁移说明", shared_dependencies="F-44", reverse_consumers="F-44", exclusivity_class="KEEP_ROUTE", disabled_behavior_required="N/A（KEEP）", impact_notes="Owner KEEP；留言板保留；F-44 评论为 KEEP 能力，提供方默认 none/关闭（不是 OPTIONAL 分类）。"),
     "F-58": dict(routes="/about/", components="About", content_schema="pages 内容", authorization="发布谓词", tests="路由", documentation="新增 B1", shared_dependencies="F-10/F-69", reverse_consumers="F-10", exclusivity_class="KEEP_ROUTE"),
     "F-64": dict(components="图片优化/防盗链", npm_dependencies="sharp/astro:assets", build_hooks="图片服务", configuration="siteConfig.ts:328-350; astro.config.mjs", content_schema="image 字段", static_assets="用户图片", authorization="no-referrer 域名", tests="图片管线", documentation="site.md 修正 B3", shared_dependencies="F-08/F-23/F-33/F-36/F-50", reverse_consumers="F-08/F-23/F-33/F-36/F-50", exclusivity_class="KEEP_CONTENT", impact_notes="删除 F-50 不得移除 sharp/astro:assets 或文章图片优化。"),
     "F-65": dict(components="FancyboxManager", client_code="灯箱", npm_dependencies="@fancyapps/ui", authorization="受保护图片不得进入灯箱", tests="灯箱/禁用行为", documentation="新增文档", shared_dependencies="F-50/F-30", reverse_consumers="F-30/F-50", exclusivity_class="KEEP_CONTENT", impact_notes="Owner KEEP 灯箱；F-50 删除后仍服务文章图片；默认/启用策略待 SPEC。"),
@@ -349,7 +359,7 @@ OVERRIDES = {
     "F-79": dict(components="critical CSS/主题预置", client_code="内联首屏脚本", build_hooks="critical CSS", configuration="src/styles; astro.config.mjs", tests="视觉/首屏", documentation="first-paint-flash.md", shared_dependencies="F-02/F-29/F-66/R10", reverse_consumers="F-02/F-29/F-66", exclusivity_class="KEEP_LAYOUT", impact_notes="RH-27；与 F-29 重放共享常量。"),
     "F-80": dict(components="LICENSE/README", tests="doc", documentation="新增 B1", shared_dependencies="F-72", reverse_consumers="F-72", exclusivity_class="KEEP_ENGINEERING"),
     "F-81": dict(components="check-doc-links 脚本", build_hooks="CI 调用", configuration="build.yml", external_network="文档仓", tests="脚本自测", documentation="新增维护文档", shared_dependencies="F-75", reverse_consumers="F-75", exclusivity_class="KEEP_ENGINEERING", impact_notes="E8：build.yml 尚未调用，仍为低严重度。"),
-    "F-82": dict(routes="/api/allPostMeta.json", components="API 端点", build_hooks="元信息导出", content_schema="全站元信息", authorization="受保护描述脱敏；fail-closed", tests="API/遮蔽", documentation="新增文档或移除", shared_dependencies="F-69/F-70/content-index/R4", reverse_consumers="F-69/F-70", exclusivity_class="KEEP_OUTPUT", impact_notes="Owner KEEP 能力；不批准重复索引实现；ICR-OD-07 合并/接口仍开放。"),
+    "F-82": dict(routes="/api/allPostMeta.json", components="API 端点", build_hooks="元信息导出", content_schema="全站元信息", authorization="受保护描述脱敏；fail-closed", tests="API/遮蔽 + 文档契约", documentation="保留 allPostMeta 文档义务；接口形态/兼容性待 ICR-OD-07", shared_dependencies="F-69/F-70/content-index/R4", reverse_consumers="F-69/F-70", exclusivity_class="KEEP_OUTPUT", activation_mode="KEEP 能力", minimal_shared_cost="统一索引/元信息导出；不得新增第二事实源", disabled_behavior_required="N/A（KEEP）", migration="无（KEEP，不迁移）", impact_notes="Owner KEEP；能力及文档义务保留；不批准重复索引实现；不得预设删除；ICR-OD-07 合并/接口仍开放。"),
     # OPTIONAL / REMOVE rows from the Proposal impact matrix are mapped below;
     # these overrides change only the Owner-delta semantics.
     "F-05": dict(activation_mode="全站配置（默认关）", minimal_shared_cost="Layout 挂载点；关闭时不注入面板 JS/CSS", disabled_behavior_required="关闭后面板不渲染、无 localStorage 读写、无额外 JS/CSS 注入", migration="无（保留能力；默认关）"),
@@ -365,13 +375,13 @@ OVERRIDES = {
     "F-39": dict(activation_mode="KEEP 能力；内容驱动（代码围栏）", minimal_shared_cost="Markdown 管线；仅启用时注册插件", disabled_behavior_required="N/A（KEEP）", migration="无（KEEP，不迁移）", impact_notes="Owner KEEP；默认/按需策略待 SPEC；TRIM-TODO-01。"),
     "F-40": dict(activation_mode="内容驱动（代码围栏）+ 全站配置门控", minimal_shared_cost="Markdown 管线；仅本地渲染；禁止外部服务", disabled_behavior_required="关闭时 PlantUML 代码块按普通代码显示，无外部请求", migration="无（保留能力；本地渲染；成本过高可延期交付）", impact_notes="Owner OPTIONAL；允许依据本地渲染成本延期交付，但不得改为 DEFER；TRIM-TODO-01。"),
     "F-41": dict(activation_mode="KEEP 能力；内容驱动（数学语法）", minimal_shared_cost="Markdown 管线；仅启用时注入 KaTeX", disabled_behavior_required="N/A（KEEP）", migration="无（KEEP，不迁移）", impact_notes="Owner KEEP；按页/全局策略待 SPEC。"),
-    "F-44": dict(activation_mode="KEEP 能力；默认关闭（第三方服务）", minimal_shared_cost="文章页/留言板挂载点；未启用不注入", disabled_behavior_required="默认 none：零请求、零 DOM、零全局脚本；启用时才注入", migration="无（KEEP；默认关）", impact_notes="Owner KEEP 能力；KEEP 不等于默认启用第三方服务；零负担规则。"),
+    "F-44": dict(activation_mode="KEEP 能力；默认关闭（第三方服务）", minimal_shared_cost="文章页/留言板挂载点；未启用不注入", disabled_behavior_required="默认 none：零请求、零 DOM、零全局脚本；启用时才注入", tests="禁用行为：零请求/零 DOM/零脚本；启用时按需注入", migration="无（KEEP；默认关）", impact_notes="Owner KEEP 能力；分类为 KEEP，不是 OPTIONAL；提供方默认 none/关闭；零负担规则。"),
     "F-49": dict(activation_mode="KEEP 能力；页面配置", minimal_shared_cost="页面模板；关闭时不生成路由", disabled_behavior_required="N/A（KEEP）", migration="无（KEEP，不迁移）", impact_notes="Owner KEEP；默认/启用策略待 SPEC。"),
     "F-51": dict(activation_mode="KEEP 能力；内容驱动", minimal_shared_cost="页面模板/集合；未启用不生成路由", disabled_behavior_required="N/A（KEEP）", migration="无（KEEP，不迁移）", impact_notes="Owner KEEP；内容存在时按需启用。"),
     "F-52": dict(activation_mode="页面配置", minimal_shared_cost="页面模板/路由开关；关闭时不生成路由", disabled_behavior_required="默认关时不生成路由", migration="无（保留能力；默认关）", impact_notes="Owner OPTIONAL；TRIM-TODO-05。"),
-    "F-55": dict(activation_mode="全站配置（默认关）", minimal_shared_cost="页面模板/构建步骤；关闭时无路由/抓取", disabled_behavior_required="关闭时无 /vndb/ 路由、无构建抓取、无外部请求", migration="无（保留能力；默认关；启用前修 SEC-02）", impact_notes="Owner OPTIONAL；启用前必须修复 SEC-02 路径穿越；TRIM-TODO-02。"),
+    "F-55": dict(activation_mode="全站配置（默认关）", minimal_shared_cost="页面模板/构建步骤；关闭时无路由/抓取", disabled_behavior_required="关闭时无 /vndb/ 路由、无构建抓取、无外部请求", shared_dependencies="F-53/F-54/F-56/R11；构建 hooks、public/vndb-covers", reverse_consumers="F-53/F-54/F-56（Media Collection 研究）", tests="启用/禁用两态验收：禁用无 /vndb/ 路由/构建抓取/外部请求；启用前 SEC-02 门禁", migration="无（保留能力；默认关；启用前修 SEC-02）", impact_notes="Owner OPTIONAL；验收覆盖启用/禁用两态；启用前必须修复 SEC-02 路径穿越；TRIM-TODO-02。"),
     "F-59": dict(activation_mode="页面配置", minimal_shared_cost="页面模板；关闭时不生成路由", disabled_behavior_required="默认关时不生成路由；无二维码生成", migration="无（保留能力；默认关）", impact_notes="Owner OPTIONAL；TRIM-TODO-06。"),
-    "F-60": dict(activation_mode="N/A（删除）", minimal_shared_cost="N/A（删除）", disabled_behavior_required="删除后无 JS/CSS/资源请求", migration="删除/迁移说明 + 删除后 absence 回归", impact_notes="Owner REMOVE；删除 effectsConfig/组件/花瓣资产。"),
+    "F-60": dict(activation_mode="N/A（删除）", minimal_shared_cost="N/A（删除）", components="SakuraEffect.astro（仅樱花）", client_code="sakura.worker.ts / 花瓣 JS（仅樱花）", configuration="effectsConfig.ts 的 SakuraConfig 字段（仅樱花）", static_assets="public/assets/images/effects/sakura.png（仅樱花）", shared_dependencies="Layout（F-29/F-66/F-79）；F-25 backgroundWallpaper、F-66 transition.css、全局 reduced-motion 不随 F-60 删除", reverse_consumers="Layout（F-29）、displaySettings（F-05）的 sakuraSwitchable/sakuraEnabled 开关", disabled_behavior_required="删除后无樱花 JS/CSS/资源请求", tests="absence 回归 + F-25/F-66/reduced-motion 回归", documentation="effects.md 删除说明 + F-25/F-66 保留边界", migration="删除/迁移说明 + 删除后 absence 回归；字段级边界见 impact_notes", impact_notes="Owner REMOVE；仅删除樱花独占配置/组件/运行时/资产；保留 F-25 backgroundWallpaper、F-66 transition.css、全局 reduced-motion 与 siteConfig.allowMotion。"),
     "F-61": dict(activation_mode="N/A（删除）", minimal_shared_cost="N/A（删除）", disabled_behavior_required="删除后无运行时、无模型/CDN 请求", migration="删除/迁移说明 + 删除后 absence 回归", impact_notes="Owner REMOVE；删除运行时/配置/模型资产。"),
     "F-62": dict(activation_mode="N/A（删除）", minimal_shared_cost="N/A（删除）", disabled_behavior_required="删除后无运行时、无模型请求", migration="删除/迁移说明 + 删除后 absence 回归", impact_notes="Owner REMOVE；删除运行时/配置/模型资产。"),
     "F-63": dict(activation_mode="N/A（删除）", minimal_shared_cost="N/A（删除）", disabled_behavior_required="删除后无播放器、无 Meting 请求、无随机 DOM id", migration="删除/迁移说明 + 删除后 absence 回归", impact_notes="Owner REMOVE；删除 MusicManager/FloatingLyrics/配置/歌单资产。"),
@@ -381,7 +391,6 @@ OVERRIDES = {
     "F-48": dict(activation_mode="N/A（删除）", minimal_shared_cost="N/A（删除）", disabled_behavior_required="删除后无路由、无 API、无外部请求；不得误伤其他合法 JSON 接口", migration="删除/迁移说明 + 删除后 absence 回归", impact_notes="Owner REMOVE；删除 Memos 不得误伤其他合法 JSON 接口；SEC-06 表面消失但须删除+回归才可关闭。"),
     "F-50": dict(activation_mode="N/A（删除）", minimal_shared_cost="N/A（删除）", disabled_behavior_required="删除后无相册路由/资产/清单；文章图片、图片优化、灯箱保留", migration="删除/迁移说明 + 删除后 absence 回归", impact_notes="Owner REMOVE；删除相册不得误伤文章图片、图片优化和灯箱；SEC-13/15 未关闭。"),
     "F-70": dict(activation_mode="N/A（删除）", minimal_shared_cost="N/A（删除）", disabled_behavior_required="删除后无端点、无数据暴露；其他合法 JSON 接口不受影响", migration="删除/迁移说明 + 删除后 absence 回归", impact_notes="Owner REMOVE；仅删除 Memos JSON API；F-82 等其他合法接口不受影响。"),
-    "F-82": dict(activation_mode="KEEP 能力", minimal_shared_cost="统一索引/元信息导出；不得新增第二事实源", disabled_behavior_required="N/A（KEEP）", migration="无（KEEP，不迁移）", impact_notes="Owner KEEP；不批准重复索引实现；ICR-OD-07 合并/接口仍开放。"),
 }
 
 # F-34 has no Proposal impact row (Proposal recommended KEEP).
@@ -478,7 +487,7 @@ TODOS = [
         "related_features": "F-53; F-54; F-56; F-55",
         "owner_requirement": "Bilibili、Bangumi、MyAnimeList、VNDB 统一 Media Collection：研究数据模型、适配器、缓存、配置、UI 复用及平台差异。",
         "research_scope": "四平台的数据模型/认证/速率/字段差异；统一适配器与缓存键；配置形态；UI 复用与降级；VNDB SEC-02 路径穿越修复；演示值清理；离线/网络失败行为。",
-        "expected_evidence": "平台字段映射表；适配器接口草案；缓存/增量键；配置 schema；UI 复用清单；安全修复与负向测试；平台差异与不可统一项。",
+        "expected_evidence": "平台字段映射表；适配器接口草案；缓存/增量键；配置 schema；UI 复用清单；安全修复与负向测试；VNDB 启用/禁用两态验收；平台差异与不可统一项。",
         "dependencies": "F-53/F-54/F-56 KEEP；F-55 OPTIONAL 默认关；R11 网络/第三方边界；SEC-02/08；P2 安全门禁。",
         "recommended_phase": "P2（保留集成实现前的适配器研究）；P1 仅固化。",
         "owner_location": "#3 comment 7273847004；本 register。",

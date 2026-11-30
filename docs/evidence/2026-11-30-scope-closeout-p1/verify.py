@@ -150,6 +150,37 @@ conditions = {
 }
 cond_ok = all(needle in (impact_map[fid]["impact_notes"] + impact_map[fid]["authorization"] + impact_map[fid]["migration"] + impact_map[fid]["activation_mode"]) for fid, needle in conditions.items())
 check("V6f", "Owner-specific conditions recorded (F-22/29/34/35/40/47/48/50/53/54/55/56/57/82)", cond_ok)
+# V13: D1-D4 correction semantics.
+d1_text = impact_map["F-44"]["impact_notes"] + impact_map["F-57"]["impact_notes"]
+d1 = (
+    final_map["F-44"] == "KEEP" and final_map["F-57"] == "KEEP"
+    and "不是 OPTIONAL" in d1_text
+    and "零请求" in impact_map["F-44"]["disabled_behavior_required"]
+    and "零 DOM" in impact_map["F-44"]["disabled_behavior_required"]
+    and "零全局脚本" in impact_map["F-44"]["disabled_behavior_required"]
+)
+check("V13", "D1 F-44/F-57 KEEP; comments default none, not OPTIONAL", d1)
+d2 = (
+    "启用/禁用两态" in impact_map["F-55"]["tests"]
+    and "SEC-02" in impact_map["F-55"]["tests"]
+    and "无 /vndb/ 路由" in impact_map["F-55"]["disabled_behavior_required"]
+)
+check("V13b", "D2 F-55 two-state acceptance with SEC-02 gate", d2)
+d3 = (
+    "文档义务" in impact_map["F-82"]["documentation"]
+    and "ICR-OD-07" in impact_map["F-82"]["documentation"]
+    and "不批准重复索引" in impact_map["F-82"]["impact_notes"]
+    and "不得预设删除" in impact_map["F-82"]["impact_notes"]
+    and "文档义务" in fm_map["F-82"]["docs_impact"]
+)
+check("V13c", "D3 F-82 capability/docs retained; OD-07 open", d3)
+d4 = (
+    "effectsConfig" in impact_map["F-60"]["configuration"]
+    and "SakuraConfig" in impact_map["F-60"]["configuration"]
+    and all(t in impact_map["F-60"]["impact_notes"] for t in ["F-25", "F-66", "reduced-motion"])
+)
+check("V13d", "D4 F-60 field-level boundary preserves F-25/F-66/reduced-motion", d4)
+
 
 # V6g: shared dependency and reverse-consumer references valid.
 ref_ok = True

@@ -63,31 +63,32 @@
 | D-04 | F-39 Mermaid | OPTIONAL → KEEP | 保留能力；默认/按需策略待 SPEC；与 TRIM-TODO-01 联动 |
 | D-05 | F-40 PlantUML | REMOVE → OPTIONAL | 仅本地渲染，禁止外部服务；成本过高可延期交付，但不得改为 DEFER |
 | D-06 | F-41 KaTeX | OPTIONAL → KEEP | 保留能力；不得解释为默认注入全部 CSS/字体 |
-| D-07 | F-44 评论系统 | OPTIONAL → KEEP | 能力保留；默认关闭第三方服务；零请求/零 DOM/零脚本 |
+| D-07 | F-44 评论系统 | OPTIONAL → KEEP | 分类 KEEP；提供方默认 none/关闭；零请求/零 DOM/零脚本（默认 none 不是 OPTIONAL 分类） |
 | D-08 | F-49 友链页 | OPTIONAL → KEEP | 保留页面；默认/启用策略待 SPEC |
 | D-09 | F-51 项目页 | OPTIONAL → KEEP | 保留页面/集合；内容驱动启用 |
 | D-10 | F-53 Bilibili | REMOVE → KEEP | 保留；清理演示 uid；SEC-08/网络边界仍须处理 |
 | D-11 | F-54 Bangumi | REMOVE → KEEP | 保留；修正演示 userId/.pro API；SEC-08/封面缺陷仍开放 |
-| D-12 | F-55 VNDB | REMOVE → OPTIONAL | 默认关；启用前必须修复 SEC-02 路径穿越 |
+| D-12 | F-55 VNDB | REMOVE → OPTIONAL | 默认关；验收覆盖启用/禁用两态；禁用无路由/构建抓取/外部请求；启用前满足 SEC-02 |
 | D-13 | F-56 MyAnimeList | REMOVE → KEEP | 保留；处理 clientId/username 密钥与演示值 |
-| D-14 | F-57 留言板 | REMOVE → KEEP | 保留路由；评论能力仍 OPTIONAL 默认关 |
-| D-15 | F-60 樱花 | OPTIONAL → REMOVE | 删除配置/组件/资产；删除后无 JS/CSS/资源请求 |
+| D-14 | F-57 留言板 | REMOVE → KEEP | 保留路由；F-44 评论为 KEEP；提供方默认 none/关闭 |
+| D-15 | F-60 樱花 | OPTIONAL → REMOVE | 仅删樱花独占配置/组件/运行时/资产；保留 F-25/F-66 共享配置与全局 reduced-motion |
 | D-16 | F-61 Live2D | OPTIONAL → REMOVE | 删除运行时/配置/模型；无 CDN/模型请求 |
 | D-17 | F-62 Spine | OPTIONAL → REMOVE | 删除运行时/配置/模型；无模型请求 |
 | D-18 | F-63 音乐播放器 | OPTIONAL → REMOVE | 删除运行时/配置/歌单；无 Meting 请求/随机 DOM id |
 | D-19 | F-65 图片灯箱 | OPTIONAL → KEEP | 保留；F-50 删除后仍服务文章图片；默认策略待 SPEC |
-| D-20 | F-82 allPostMeta | DEFER → KEEP | 保留能力；不批准重复索引实现；ICR-OD-07 仍开放 |
+| D-20 | F-82 allPostMeta | DEFER → KEEP | 能力及文档义务保留；不批准重复索引；接口/兼容性/索引合并等待 ICR-OD-07 |
 
 ## 4. 最终范围语义
 
 - **F-35**：分享与海报均保留；海报为子能力，默认/展示策略待 SPEC，不得包含受保护内容。
 - **F-47**：分类/标签/系列聚合保留；series 保留；不批准重复索引实现。
-- **F-82**：`allPostMeta` 能力保留；不批准第二套索引事实源；OD-07 的合并/接口/兼容性仍开放。
+- **F-82**：`allPostMeta` 能力及对应文档义务保留；不批准第二套索引事实源；接口形态、兼容性及索引合并等待 OD-07 裁决，不得预设删除能力。
 - **F-29**：页面过渡与容器生命周期能力保留；Swup/ClientRouter 实现未预先指定，仍由架构裁决。
 - **F-22 / F-57**：广告与留言板均保留；不得以“博客主题不做”或“评论可覆盖”为由删除。
-- **F-53 / F-54 / F-56 / F-55**：Bilibili、Bangumi、MyAnimeList 保留；VNDB 为 OPTIONAL 默认关；外部集成的安全修复与演示值清理仍是开放项。
+- **F-53 / F-54 / F-56 / F-55**：Bilibili、Bangumi、MyAnimeList 保留；VNDB 为 OPTIONAL 默认关，验收覆盖启用/禁用两态；外部集成的安全修复与演示值清理仍是开放项。
 - **F-50 REMOVE**：只删除独立相册/加密相册的路由、清单与资产；文章图片、`sharp`/`astro:assets` 图片优化、OG 输入与 F-65 灯箱必须保留。
 - **F-48 REMOVE**：只删除动态/Memos 及其页面/适配器；不得误伤其他合法 JSON 接口（包括 F-82）。
+- **F-60 REMOVE**：仅删除樱花独占配置/组件/运行时/资产（`effectsConfig.ts` 的 `SakuraConfig` 字段、`SakuraEffect.astro`、`sakura.worker.ts`、`types/sakura-worker.ts`、`types/effectsConfig.ts`、`public/assets/images/effects/sakura.png`、`sakuraSwitchable`/`sakuraEnabled` 开关）；不得删除 F-25 `backgroundWallpaper`、F-66 `transition.css`/onload animation、全局 `prefers-reduced-motion` 与 `siteConfig.allowMotion`。
 - **F-34 REMOVE**：只删除文章加密能力；不得隐式公开或解密既有受保护内容；draft/private/noindex/invalid/unknown 边界与所有公开导出谓词保留；SEC/RH 在删除 + 负向回归前保持 OPEN。
 
 ## 5. Trim Impact Matrix
@@ -109,7 +110,7 @@
 | F-37 沉浸阅读 | 内容驱动 + 全站配置 | 关 | 文章页挂载点 |
 | F-40 PlantUML | 内容驱动 + 全站配置门控 | 关 | Markdown 管线；仅本地渲染；禁止外部服务 |
 | F-52 书签导航 | 页面配置 | 关 | 页面模板/路由开关 |
-| F-55 VNDB | 全站配置 | 关 | 页面模板/构建步骤；启用前修 SEC-02 |
+| F-55 VNDB | 全站配置 | 关 | 页面模板/构建步骤；验收覆盖启用/禁用两态；启用前修 SEC-02 |
 | F-59 赞助页 | 页面配置 | 关 | 页面模板 |
 | F-66 入场/交互动画 | 全站配置 | 关 | Layout 基础过渡；reduced motion 始终生效 |
 | F-71 分析统计 | 全站配置 | 关 | Layout 注入点；关闭零脚本/请求 |
@@ -122,13 +123,13 @@
 |---|---|---|---|
 | 文章图片管线（`sharp`/`astro:assets`） | F-33、F-36、F-50、F-64、F-65 | 删除相册误删文章图片优化/灯箱 | 只删相册路由与资产；保留图片服务与 F-65 |
 | Markdown 管线 | F-38–F-42、F-69 | 删除/按需化图表插件破坏基础 Markdown 与 mirror | 基础 pipeline 不变；F-39/F-40/F-41 按需注册 |
-| 评论/留言板 | F-44、F-57 | 删除留言板误伤评论，或反之 | 两者均 KEEP；评论仍 OPTIONAL 默认关 |
-| Layout/运行时 | F-02、F-05/06、F-23–F-26、F-29、F-37、F-60–F-63、F-66、F-71、F-79 | 删除装饰功能破坏主题重放/首屏/导航 | 共享常量与重放清单保留；可选脚本不注入 |
+| 评论/留言板 | F-44、F-57 | 删除留言板误伤评论，或反之 | 两者均 KEEP；评论提供方默认 none/关闭（不是 OPTIONAL 分类） |
+| Layout/运行时 | F-02、F-05/06、F-23–F-26、F-29、F-37、F-60–F-63、F-66、F-71、F-79 | 删除装饰功能破坏主题重放/首屏/导航 | 共享常量与重放清单保留；F-60 仅删樱花独占字段，F-25/F-66 与全局 reduced-motion 保留 |
 | 发布谓词 | F-34、F-67、F-68、F-69、F-82 | F-34 删除后误公开受保护内容 | 统一谓词 + fail-closed；SEC/RH 不预关闭 |
 | 统计与缓存 | F-19、F-32、F-74 | 侧栏统计/相关文章进入文章 HTML，破坏增量 | 默认关；启用时移出文章 HTML 或进入 cacheKey |
 | 搜索索引 | F-13、F-67、F-68、F-69 | URL/资格规则漂移 | 保留 per-locale 隔离与统一资格 |
-| 外部集成 | F-53、F-54、F-55、F-56 | 保留后仍带外部 API/演示值/安全缺陷 | 演示值清理；SEC-02/08 修复；VNDB 默认关 |
-| JSON 接口 | F-48、F-70、F-82 | 删除 Memos API 误伤其他合法接口 | 仅删 F-48/F-70；F-82 能力保留 |
+| 外部集成 | F-53、F-54、F-55、F-56 | 保留后仍带外部 API/演示值/安全缺陷 | 演示值清理；SEC-02/08 修复；VNDB 默认关 + 两态验收 |
+| JSON 接口 | F-48、F-70、F-82 | 删除 Memos API 误伤其他合法接口 | 仅删 F-48/F-70；F-82 能力及文档义务保留 |
 | 广告/分享/系列 | F-22、F-35、F-47 | 误按 Proposal 删除 | Owner KEEP；保留配置/组件/路由 |
 
 ## 7. F-34 删除与 fail-closed 迁移
@@ -146,7 +147,7 @@ F-34 是唯一从 Proposal KEEP 改为 Owner REMOVE 的加密能力。收口约�
 | ID | 关联 Feature | 研究范围（摘要） | 建议阶段 | 未来裁决门槛 |
 |---|---|---|---|---|
 | TRIM-TODO-01 | F-40、F-39 | PlantUML vs Mermaid 视觉/本地渲染/覆盖/主题/安全/性能/依赖 | P2（架构/SPEC 前） | 本地可行性 + 成本证据 + Owner 批准；否则延期交付，不得改 DEFER |
-| TRIM-TODO-02 | F-53、F-54、F-56、F-55 | 统一 Media Collection 数据模型/适配器/缓存/配置/UI/平台差异 | P2（保留集成实现前） | 适配器契约 + 缓存/配置/UI 证据 + VNDB SEC-02 修复 + Owner 批准 |
+| TRIM-TODO-02 | F-53、F-54、F-56、F-55 | 统一 Media Collection 数据模型/适配器/缓存/配置/UI/平台差异 | P2（保留集成实现前） | 适配器契约 + 缓存/配置/UI 证据 + VNDB SEC-02 修复 + VNDB 启用/禁用两态验收 + Owner 批准 |
 | TRIM-TODO-03 | F-19 | 站点信息/统计 Footer 化；组件复用、缓存、增量 | P2（布局/缓存研究） | 缓存/增量正确性 + Owner 批准 |
 | TRIM-TODO-04 | F-25 | 波浪/渐变/Banner 子效果视觉、性能、维护、精简 | P3（视觉/性能） | 视觉/性能证据 + Owner 复审 |
 | TRIM-TODO-05 | F-52 | 书签导航样式/布局/分类/响应式/复用 | P3（UI） | 响应式/a11y 证据 + Owner 批准 |
@@ -161,11 +162,12 @@ F-34 是唯一从 Proposal KEEP 改为 Owner REMOVE 的加密能力。收口约�
 |---|---|---|
 | F-34 删除 | fail-closed 迁移/隔离要求；SEC/RH 不预关闭 | P2 给出删除/迁移门禁、负向回归、受保护内容不泄漏证明 |
 | F-50 删除 | 只删相册；保留图片管线/灯箱 | P2 安全边界；P3 文章图片/灯箱回归 |
+| F-60 删除 | 仅樱花独占字段/组件/运行时/资产；F-25/F-66/reduced-motion 保留 | P3 absence 回归 + F-25/F-66 回归 |
 | F-48/F-70 删除 | 只删 Memos/动态 API；其他 JSON 接口保留 | P2 公开面/接口清单；P3 absence 回归 |
-| F-82 KEEP | 能力保留；不批准重复索引 | P2 先裁决 ICR-OD-07；实现走统一索引 |
+| F-82 KEEP | 能力及文档义务保留；不批准重复索引 | P2 先裁决 ICR-OD-07；文档契约与实现走统一索引 |
 | F-29 KEEP | 能力保留；router 实现未定 | P2 按 ICR-OD-10 的 PoC 结果裁决 |
-| F-53/54/55/56 | KEEP/OPTIONAL + 安全/演示值条件 | P2 安全门禁（SEC-02/08）；P3 页面/网络失败 |
-| F-44/F-57 | 均 KEEP；评论默认关 | P3 禁用行为；P2 第三方运行时隐私 |
+| F-53/54/55/56 | KEEP/OPTIONAL + 安全/演示值条件；F-55 启用/禁用两态 | P2 安全门禁（SEC-02/08）；P3 页面/网络失败 |
+| F-44/F-57 | 均 KEEP；评论提供方默认 none/关闭 | P3 禁用行为；P2 第三方运行时隐私 |
 | F-39/F-40/F-41 | KEEP/OPTIONAL；本地渲染 | P2/P3 按 TRIM-TODO-01 与构建成本验收 |
 | 共享发布谓词 | 统一 fail-closed | P2 的 publication eligibility/字段/属性矩阵必须覆盖最终范围 |
 
@@ -197,6 +199,7 @@ F-34 是唯一从 Proposal KEEP 改为 Owner REMOVE 的加密能力。收口约�
 | OPTIONAL 启用模式/REMOVE absence/KEEP 语义 | `verify.py` V6c–V6e | PASS |
 | Owner 特定条件 | `verify.py` V6f | PASS；F-22/29/34/35/40/47/48/50/53/54/55/56/57/82 |
 | 共享依赖/反向消费者引用 | `verify.py` V6g/V6h | PASS |
+| D1–D4 修正语义 | `verify.py` V13/V13b/V13c/V13d | PASS；F-44/F-57 KEEP、F-55 两态、F-82 文档义务、F-60 字段边界 |
 | SHA256SUMS | `sha256sum -c SHA256SUMS` | 见执行输出 |
 | Git diff 范围 | `git diff --name-only 422cf31e..HEAD` | 仅独占报告与证据路径 |
 | 远端 SHA 回读 | `git ls-remote canonical refs/heads/research/scope-closeout-p1` | 见 §11 |
@@ -213,9 +216,10 @@ F-34 是唯一从 Proposal KEEP 改为 Owner REMOVE 的加密能力。收口约�
 
 - Branch：`research/scope-closeout-p1`
 - Base：`422cf31e7aa0b4d5dda851062f13c31a34928b59`
-- 交付提交：`f50ccc038b61bc9fff75d89996e10b6410c141e2`（docs-only，9 个独占路径）
-- 推送后回读：`canonical` 的 `refs/heads/research/scope-closeout-p1` = `f50ccc038b61bc9fff75d89996e10b6410c141e2`，与当时本地 HEAD 一致。
-- 本节的回读记录由独占路径的后续提交保存；最终 HEAD 与最终远端回读见交付回复。
+- 初版交付提交：`f50ccc038b61bc9fff75d89996e10b6410c141e2`（docs-only，9 个独占路径）
+- 复审 HEAD：`eb56a2b12a647d260bcd82f5ede553b93dc89da9`（D1–D4 修正前，CONDITIONAL_PASS）
+- D1–D4 修正提交：本次提交（仅独占报告与证据；最终 SHA 见交付回复）
+- 最终远端回读：见交付回复；修正回读记录由后续独占提交保存。
 
 ## 12. STOP
 
