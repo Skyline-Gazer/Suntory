@@ -1,0 +1,272 @@
+{
+  "task": "P1 Product Scope & Feature Decision Closeout",
+  "status": "P1_REVIEW_READY",
+  "generated_at": "2026-11-30",
+  "base_sha": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
+  "branch": "research/scope-closeout-p1",
+  "frozen_inputs": {
+    "matrix_v2": {
+      "sha": "ed769139d4cd8145c45d95013df5711a51dae592",
+      "path": "docs/evidence/2026-11-29-g3-cross-audit/v2/E-feature-inventory.csv",
+      "readback": "verified"
+    },
+    "research_brief": {
+      "sha": "a1732e98a7297c2903807ccafd874421dc34fd04",
+      "path": "docs/analysis/2026-11-30-suntory-integrated-architecture-research-brief.md",
+      "readback": "verified"
+    },
+    "integrated_cross_review": {
+      "sha": "40b52ec33e75250cd5418921227ac16cc5849ec1",
+      "path": "docs/analysis/2026-11-30-integrated-cross-review.md",
+      "readback": "verified"
+    },
+    "product_trim_proposal": {
+      "sha": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
+      "path": "docs/analysis/2026-11-30-product-trim-decision.md",
+      "readback": "verified"
+    },
+    "owner_decision": {
+      "url": "https://github.com/Skyline-Gazer/Suntory/issues/3#issuecomment-7273847004",
+      "readback": "verified"
+    },
+    "owner_scope_delta": {
+      "url": "https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7273858313",
+      "readback": "verified"
+    },
+    "icr_freeze": {
+      "url": "https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7272847730",
+      "readback": "verified"
+    }
+  },
+  "feature_counts": {
+    "total": 82,
+    "keep": 58,
+    "optional": 15,
+    "remove": 8,
+    "doc_only": 1,
+    "defer": 0,
+    "undecided": 0
+  },
+  "feature_ids": {
+    "expected": "F-01..F-82",
+    "present": 82,
+    "unique": 82,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": []
+  },
+  "proposal_delta": {
+    "count": 20,
+    "ids": [
+      "F-22",
+      "F-23",
+      "F-34",
+      "F-39",
+      "F-40",
+      "F-41",
+      "F-44",
+      "F-49",
+      "F-51",
+      "F-53",
+      "F-54",
+      "F-55",
+      "F-56",
+      "F-57",
+      "F-60",
+      "F-61",
+      "F-62",
+      "F-63",
+      "F-65",
+      "F-82"
+    ],
+    "directions": {
+      "F-22": "REMOVE -> KEEP",
+      "F-23": "OPTIONAL -> KEEP",
+      "F-34": "KEEP -> REMOVE",
+      "F-39": "OPTIONAL -> KEEP",
+      "F-40": "REMOVE -> OPTIONAL",
+      "F-41": "OPTIONAL -> KEEP",
+      "F-44": "OPTIONAL -> KEEP",
+      "F-49": "OPTIONAL -> KEEP",
+      "F-51": "OPTIONAL -> KEEP",
+      "F-53": "REMOVE -> KEEP",
+      "F-54": "REMOVE -> KEEP",
+      "F-55": "REMOVE -> OPTIONAL",
+      "F-56": "REMOVE -> KEEP",
+      "F-57": "REMOVE -> KEEP",
+      "F-60": "OPTIONAL -> REMOVE",
+      "F-61": "OPTIONAL -> REMOVE",
+      "F-62": "OPTIONAL -> REMOVE",
+      "F-63": "OPTIONAL -> REMOVE",
+      "F-65": "OPTIONAL -> KEEP",
+      "F-82": "DEFER -> KEEP"
+    },
+    "expected_count": 20
+  },
+  "research_todos": {
+    "count": 7,
+    "ids": [
+      "TRIM-TODO-01",
+      "TRIM-TODO-02",
+      "TRIM-TODO-03",
+      "TRIM-TODO-04",
+      "TRIM-TODO-05",
+      "TRIM-TODO-06",
+      "TRIM-TODO-07"
+    ],
+    "open": 7,
+    "expected_count": 7
+  },
+  "referential_integrity": {
+    "impact_rows": 82,
+    "impact_unique": 82,
+    "impact_missing": [],
+    "impact_unexpected": [],
+    "delta_ids_valid": true,
+    "todo_feature_refs_valid": true,
+    "shared_dependency_refs_valid": true,
+    "note": "Feature references were checked against F-01..F-82; shared-dependency references are feature IDs or named pipelines."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "check": "82/82 Feature IDs",
+      "result": "PASS"
+    },
+    {
+      "id": "V2",
+      "check": "No duplicate/missing/UNDECIDED",
+      "result": "PASS"
+    },
+    {
+      "id": "V3",
+      "check": "58 KEEP + 15 OPTIONAL + 8 REMOVE + 1 DOC_ONLY",
+      "result": "PASS"
+    },
+    {
+      "id": "V4",
+      "check": "20 Proposal deltas",
+      "result": "PASS"
+    },
+    {
+      "id": "V5",
+      "check": "7/7 Research TODOs OPEN",
+      "result": "PASS"
+    },
+    {
+      "id": "V6",
+      "check": "Impact matrix covers 82 features",
+      "result": "PASS"
+    },
+    {
+      "id": "V7",
+      "check": "SHA256SUMS generated",
+      "result": "PASS"
+    },
+    {
+      "id": "V8",
+      "check": "Git diff limited to exclusive report/evidence paths",
+      "result": "PASS"
+    }
+  ],
+  "git_diff_scope": {
+    "base": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
+    "expected_paths": [
+      "docs/analysis/2026-11-30-scope-closeout-p1.md",
+      "docs/evidence/2026-11-30-scope-closeout-p1/"
+    ],
+    "verified_by": "verify.py"
+  },
+  "remote_readback": {
+    "status": "recorded_in_final_report_after_push",
+    "ref": "refs/heads/research/scope-closeout-p1"
+  },
+  "unverified": [
+    "实际产品行为验收：本任务为 docs-only 静态影响分析，不是产品行为/运行时验收。",
+    "OPTIONAL 的零运行时/零构建/零维护成本：未经验证；本文件只记录禁用行为要求与最小共享成本。",
+    "PlantUML 本地渲染成本与 Mermaid 等价性：TRIM-TODO-01 未执行。",
+    "统一 Media Collection 可行性：TRIM-TODO-02 未执行。",
+    "共享 PoC/C0、Integrated SPEC/Gate B、Trim 代码/PLAN：未授权、未执行。",
+    "SEC/RH 关闭：未关闭；删除功能不等于关闭缺陷。"
+  ],
+  "notes": [
+    "保留原 recommendation、理由、来源与证据；Owner Decision 为独立字段。",
+    "F-40 保持 OPTIONAL；允许依据本地渲染成本延期交付，不得改为 DEFER。",
+    "F-73 为 DOC_ONLY，不计入 81 个可判产品功能。",
+    "不修改 GitHub Issue/Project；统一由 P4 完成。"
+  ],
+  "group_statistics": {
+    "G1 核心博客与内容管理": {
+      "KEEP": 15,
+      "OPTIONAL": 0,
+      "REMOVE": 0,
+      "DOC_ONLY": 0
+    },
+    "G5 主题外观与布局": {
+      "KEEP": 8,
+      "OPTIONAL": 8,
+      "REMOVE": 0,
+      "DOC_ONLY": 0
+    },
+    "G3 多语言、搜索、分类与归档": {
+      "KEEP": 6,
+      "OPTIONAL": 0,
+      "REMOVE": 0,
+      "DOC_ONLY": 0
+    },
+    "G6 交互、动画与装饰": {
+      "KEEP": 2,
+      "OPTIONAL": 2,
+      "REMOVE": 0,
+      "DOC_ONLY": 0
+    },
+    "G11 加密与内容安全": {
+      "KEEP": 0,
+      "OPTIONAL": 0,
+      "REMOVE": 1,
+      "DOC_ONLY": 0
+    },
+    "G9 个人项目与社交页面": {
+      "KEEP": 4,
+      "OPTIONAL": 2,
+      "REMOVE": 2,
+      "DOC_ONLY": 0
+    },
+    "G4 SEO、Feed、LLM Export": {
+      "KEEP": 5,
+      "OPTIONAL": 0,
+      "REMOVE": 0,
+      "DOC_ONLY": 0
+    },
+    "G2 Markdown 渲染与扩展": {
+      "KEEP": 5,
+      "OPTIONAL": 1,
+      "REMOVE": 0,
+      "DOC_ONLY": 0
+    },
+    "G10 评论、统计与第三方服务": {
+      "KEEP": 1,
+      "OPTIONAL": 1,
+      "REMOVE": 0,
+      "DOC_ONLY": 0
+    },
+    "G7 音乐、多媒体与相册": {
+      "KEEP": 1,
+      "OPTIONAL": 0,
+      "REMOVE": 5,
+      "DOC_ONLY": 0
+    },
+    "G8 外部内容集成": {
+      "KEEP": 3,
+      "OPTIONAL": 1,
+      "REMOVE": 0,
+      "DOC_ONLY": 0
+    },
+    "G12 工程、构建与分发": {
+      "KEEP": 8,
+      "OPTIONAL": 0,
+      "REMOVE": 0,
+      "DOC_ONLY": 1
+    }
+  }
+}
