@@ -3,23 +3,31 @@
   "branch": "research/scope-closeout-p2",
   "base_sha": "422cf31e7aa0b4d5dda851062f13c31a34928b59",
   "canonical_remote": "https://github.com/Skyline-Gazer/Suntory",
-  "generated_at_utc": "2026-11-30T09:39:14Z",
+  "generated_at_utc": "2026-11-30T12:54:19Z",
   "counts": {
     "features": 82,
     "keep": 58,
     "optional": 15,
     "remove": 8,
     "doc_only": 1,
-    "security_gates": 39,
+    "security_gates_distinct": 39,
+    "security_gate_dispositions": 40,
+    "security_gate_66_split": true,
     "icr_decisions": 25,
+    "product_ods": 25,
+    "derived_records": 8,
     "rh_records": 34,
     "residual_records": 112,
     "icr_e_records": 4,
+    "icr_e1_e2_residuals": 16,
     "native_capabilities": 50,
     "shared_poc_rows": 16,
+    "dependency_edges": 62,
     "encryption_impact_rows": 15,
     "removal_features": 8,
-    "pre_poc_decisions": 33
+    "pre_poc_records": 33,
+    "optional_activation_rows": 15,
+    "authorization_rows": 8
   },
   "checks": [
     {
@@ -48,19 +56,29 @@
       "detail": "39/39; missing=[] extra=[]"
     },
     {
-      "check": "security_gate_count",
+      "check": "security_gate_disposition_count",
       "result": "PASS",
-      "detail": "39 rows"
+      "detail": "40 rows"
+    },
+    {
+      "check": "security_gate_66_split",
+      "result": "PASS",
+      "detail": "G-P11-66a old-frame compatibility / G-P11-66b no silent downgrade"
     },
     {
       "check": "security_no_pass",
       "result": "PASS",
-      "detail": "{'APPLICABLE_NOT_PASSED': 29, 'OWNER_DECISION_REQUIRED': 1, 'DEFERRED_NOT_PASSED': 2, 'REMOVAL_VERIFICATION_REQUIRED': 1, 'NOT_APPLICABLE_NOT_PASSED': 6}"
+      "detail": "{'APPLICABLE_NOT_PASSED': 30, 'OWNER_DECISION_REQUIRED': 1, 'DEFERRED_NOT_PASSED': 2, 'REMOVAL_VERIFICATION_REQUIRED': 1, 'NOT_APPLICABLE_NOT_PASSED': 6}"
     },
     {
       "check": "security_applicability_counts",
       "result": "PASS",
-      "detail": "{'REQUIRED_SECURITY': 22, 'OWNER_SCOPE_DEPENDENT': 1, 'REQUIRED_ARCH': 7, 'DEFERRED': 2, 'REMOVAL_VERIFICATION': 1, 'NOT_APPLICABLE_WITH_REASON': 6}"
+      "detail": "{'REQUIRED_SECURITY': 23, 'OWNER_SCOPE_DEPENDENT': 1, 'REQUIRED_ARCH': 7, 'DEFERRED': 2, 'REMOVAL_VERIFICATION': 1, 'NOT_APPLICABLE_WITH_REASON': 6}"
+    },
+    {
+      "check": "security_legacy_fixtures",
+      "result": "PASS",
+      "detail": "13 legacy gates require synthetic fixtures"
     },
     {
       "check": "icr_decision_set",
@@ -73,14 +91,54 @@
       "detail": "25 rows"
     },
     {
-      "check": "icr_blocking_counts",
+      "check": "icr_decision_timing",
       "result": "PASS",
-      "detail": "{'BLOCKS_SHARED_POC': 2, 'DEFER_TO_MIGRATION': 2, 'DEFER_TO_IMPL': 8, 'N/A_SCOPE_REMOVED': 2, 'BLOCKS_SPEC': 7, 'POC_DEPENDENT': 2, 'DEFER_TO_RELEASE': 1, 'DEFERRED': 1}"
+      "detail": "{'PRE_SPEC': 19, 'SCOPE_REMOVED': 2, 'POC_DEPENDENT': 3, 'DEFERRED_NON_MANDATORY': 1}"
     },
     {
-      "check": "icr_no_approval",
+      "check": "icr_blocking_counts",
       "result": "PASS",
-      "detail": "no decision marked PASS/APPROVED"
+      "detail": "{'BLOCKS_SECURITY_ASSERTION_SPEC_GATE_B': 2, 'MIGRATION_SUBPROBLEM_SPEC_GATE_B': 2, 'BLOCKS_INDIVIDUAL_SPEC_GATE_B': 15, 'N/A_SCOPE_REMOVED': 2, 'POC_DEPENDENT_SPEC_GATE_B': 3, 'DEFERRED_NON_MANDATORY': 1}"
+    },
+    {
+      "check": "icr_no_poc_execution_block",
+      "result": "PASS",
+      "detail": "no decision blocks PoC execution; security assertions are conditional"
+    },
+    {
+      "check": "icr_corrected_timing",
+      "result": "PASS",
+      "detail": "corrected=['ICR-OD-03', 'ICR-OD-06', 'ICR-OD-09', 'ICR-OD-13', 'ICR-OD-14', 'OD-03', 'OD-07']"
+    },
+    {
+      "check": "icr_applicable_gate_b",
+      "result": "PASS",
+      "detail": "22 applicable decisions block Gate B"
+    },
+    {
+      "check": "icr_no_vague_defer",
+      "result": "PASS",
+      "detail": "no decision labeled DEFER_TO_IMPL/DEFER_TO_RELEASE"
+    },
+    {
+      "check": "pre_poc_dedup",
+      "result": "PASS",
+      "detail": "product_ods=25 derived=8"
+    },
+    {
+      "check": "pre_poc_derived_traceability",
+      "result": "PASS",
+      "detail": "P2 derived records retain related/merged identity"
+    },
+    {
+      "check": "optional_activation_register",
+      "result": "PASS",
+      "detail": "15 OPTIONAL features"
+    },
+    {
+      "check": "authorization_ledger",
+      "result": "PASS",
+      "detail": "8 authorizations; AUTH-05 present"
     },
     {
       "check": "residual_set",
@@ -140,12 +198,102 @@
     {
       "check": "pre_poc_register",
       "result": "PASS",
-      "detail": "{'ICR_25': 25, 'P2_NEW': 8}"
+      "detail": "{'ICR_25': 25, 'P2_DERIVED': 8}"
     },
     {
-      "check": "pre_poc_hard_blockers",
+      "check": "pre_poc_no_poc_execution_block",
       "result": "PASS",
-      "detail": "2 product decisions + 1 authorization"
+      "detail": "no product/derived record blocks PoC execution"
+    },
+    {
+      "check": "pre_poc_product_boundaries",
+      "result": "PASS",
+      "detail": "22 product decisions block individual acceptance/SPEC/Gate B"
+    },
+    {
+      "check": "dependency_acyclic",
+      "result": "PASS",
+      "detail": "39/39 nodes topologically ordered"
+    },
+    {
+      "check": "qsp_scope",
+      "result": "PASS",
+      "detail": "Q-SP targets=['SP-10-SECURITY', 'SP-12-SECURITY']; no non-security gate"
+    },
+    {
+      "check": "od01_scope",
+      "result": "PASS",
+      "detail": "OD-01 targets=['SP-10-SECURITY', 'SP-12-SECURITY']; no independent non-security experiment"
+    },
+    {
+      "check": "dependency_no_incremental_cycle",
+      "result": "PASS",
+      "detail": "SP-07-BASE does not depend on ICR-OD-08"
+    },
+    {
+      "check": "dependency_c3_optional",
+      "result": "PASS",
+      "detail": "C3 informs ICR-OD-10 but is not a minimum artifact"
+    },
+    {
+      "check": "legacy_fixture_all_encryption",
+      "result": "PASS",
+      "detail": "15 encryption impact rows"
+    },
+    {
+      "check": "legacy_fixture_minimum_poc",
+      "result": "PASS",
+      "detail": "P2-NEW-OD-01 includes synthetic legacy fixtures; no exclusion"
+    },
+    {
+      "check": "gate_66_split_semantics",
+      "result": "PASS",
+      "detail": "66a deferred old-frame compatibility; 66b required no-silent-downgrade"
+    },
+    {
+      "check": "legacy_no_decrypt_approval",
+      "result": "PASS",
+      "detail": "66a explicitly does not approve legacy decrypt"
+    },
+    {
+      "check": "incremental_experiment_split",
+      "result": "PASS",
+      "detail": "SP-07-BASE gate / SP-07-INCR independent experiment"
+    },
+    {
+      "check": "router_c3_optional",
+      "result": "PASS",
+      "detail": "C3 optional; Swup candidate baseline"
+    },
+    {
+      "check": "q_pkg_minimum_artifacts",
+      "result": "PASS",
+      "detail": "C0/C1/C2 minimum; C3 separate"
+    },
+    {
+      "check": "authorization_auth05",
+      "result": "PASS",
+      "detail": "SP-07-INCR experiment authorization exists"
+    },
+    {
+      "check": "icr_e1_e2_residuals",
+      "result": "PASS",
+      "detail": "E1=8 E2=8"
+    },
+    {
+      "check": "icr_e1_e2_closure_fields",
+      "result": "PASS",
+      "detail": "every residual has closure condition and blocking stage"
+    },
+    {
+      "check": "icr_e1_e2_no_consistency_claim",
+      "result": "PASS",
+      "detail": "no unverified matrix/security consistency claim"
+    },
+    {
+      "check": "icr_e1_e2_residual_open",
+      "result": "PASS",
+      "detail": "E1/E2 marked residual open"
     },
     {
       "check": "source_objects_present",
@@ -188,16 +336,10 @@
     "refs/heads/research/r08": "5456ee8ae6dfafbb5b7d45cb7e89a8fcc933bf10",
     "refs/heads/research/r09": "413d15d3e1d9cf3734490243c91cbf004a693aeb",
     "refs/heads/research/r10": "be145156c07e40218d9aa11d32348bd72b481fee",
-    "refs/heads/research/r11": "abe3409fed3818d6c319800d4028d7c4df2dc20e",
-    "scope_closeout_p2": {
-      "local": "fb2fe0775b40bcc95ad45d15a3be186f915ef97d",
-      "remote": "fb2fe0775b40bcc95ad45d15a3be186f915ef97d",
-      "result": "MATCH",
-      "method": "git ls-remote canonical refs/heads/research/scope-closeout-p2"
-    }
+    "refs/heads/research/r11": "abe3409fed3818d6c319800d4028d7c4df2dc20e"
   },
   "report": "docs/analysis/2026-11-30-scope-closeout-p2.md",
-  "report_sha256": "927d78e3469946c89c70ee6a27743b435a4d2341c3c51f153839e5c4bb928220",
+  "report_sha256": "e7d2e1757275af235f921f22d8538ae82f24ac01df98078afa291b7732fa1f97",
   "sha256sums": {
     "file": "SHA256SUMS",
     "algorithm": "sha256",
@@ -208,7 +350,10 @@
     "No PoC executed; no Shared PoC/C0/C1 artifact created.",
     "No SPEC, Owner Decision, SEC or RH item approved/closed.",
     "N/A, DEFERRED and NOT_VERIFIED are not PASS.",
+    "Gate dependencies distinguish experiment authorization/start, individual gate prerequisites, overall PoC acceptance, SPEC freeze, Gate B and Release.",
+    "Legacy synthetic password/encrypted/protected fixtures are required in the minimum PoC; full migration tooling is deferred.",
+    "SP-07-INCR and C3 are independent experiments, not minimum artifacts; Swup is a candidate baseline only.",
+    "ICR-E1/E2 residual issues remain open; no matrix or security-contract consistency is claimed.",
     "Remote branch HEAD readback is reported in the delivery message."
-  ],
-  "evidence_commit": "fb2fe0775b40bcc95ad45d15a3be186f915ef97d"
+  ]
 }

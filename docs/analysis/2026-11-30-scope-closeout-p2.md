@@ -1,6 +1,7 @@
 # P2 — Architecture, Security & Shared PoC Scope Closeout
 
 - **Status: P2_REVIEW_READY — research scope closeout only; no PoC executed, no SPEC approved, no Trim implemented.**
+- **Closeout correction: D1–D7 applied** after independent review CONDITIONAL_PASS on HEAD `5876ccad8df30a87a7cd206d1492d545ffc3a7cd`. This revision is docs-only; no PoC, SPEC, implementation or Owner decision approval.
 - Branch: `research/scope-closeout-p2`
 - Worktree: `/home/ian/workspace/Suntory-p2`
 - Base: `422cf31e7aa0b4d5dda851062f13c31a34928b59` (`research/product-trim-decision`, from canonical `audit-and-analysis` `a1732e98`)
@@ -29,17 +30,21 @@ Evidence index:
 |---|---|
 | `feature-scope-reconciliation.tsv` | 82 Feature IDs; proposal vs Owner decision; P2 effect |
 | `research-scope-delta.tsv` | R1–R11 + ICR; original requirement, new applicability, risk, acceptance |
-| `encryption-removal-impact.tsv` | 15 impact areas; categories A–E |
-| `security-gate-applicability.tsv` | 39/39 G-P11 gates; no PASS |
-| `icr-decision-applicability.tsv` | 25/25 OD/ICR-OD decisions |
+| `encryption-removal-impact.tsv` | 15 impact areas; categories A–E; legacy fixture obligation |
+| `security-gate-applicability.tsv` | 39 original G-P11 IDs; 40 dispositions (G-P11-66a/b); no PASS |
+| `icr-decision-applicability.tsv` | 25/25 OD/ICR-OD decisions; D2 timing and blocking stage |
 | `icr-e1-e4-applicability.tsv` | ICR-E1–E4 closeout |
-| `shared-poc-scope-mapping.tsv` | 16 rows: 15 gates with SP-07 split |
+| `icr-e1-e2-residuals.tsv` | 16 E1/E2 residual issues; closure condition and blocking stage |
+| `shared-poc-scope-mapping.tsv` | 16 rows: 15 gates with SP-07 split; authorization/start/gate/overall/SPEC/Gate B/Release |
+| `dependency-model.tsv` | 62 acyclic edges; experiment authorization, start condition, gate prerequisite, overall acceptance, SPEC, Gate B, Release |
 | `residual-handoff.tsv` | 112/112 residual records; no silent drop |
-| `pre-poc-decision-register.tsv` | 25 original + 8 P2 decisions; blocking class |
+| `pre-poc-decision-register.tsv` | 25 product ODs + 8 derived records (D6 dedup) |
+| `optional-activation-register.tsv` | 15 OPTIONAL features; activation mode/shared cost/external service |
+| `authorization-ledger.tsv` | 8 experiment/artifact authorizations; not product ODs |
 | `native-capability-scope-delta.tsv` | 50/50 Native Capability rows |
 | `removal-feature-register.tsv` | 8 REMOVE features; routes/assets/schema/absence |
 | `source-manifest.tsv` | Source SHAs and readback method |
-| `validate.py`, `validation.json`, `validation.log` | Executed structural validation |
+| `validate.py`, `validation.json`, `validation.log` | Executed structural validation (58 checks) |
 | `SHA256SUMS` | Evidence integrity |
 
 ---
@@ -70,26 +75,28 @@ The Owner changed 20 of the 82 proposal recommendations: 7 OPTIONAL→KEEP, 5 RE
 - Encryption-specific schema fields, decrypt UI, ciphertext cache, encrypted OG/masking, encrypted album resources, protected metadata policy for new content, and encryption acceptance gates G-P11-60–66 (N/A for new content; legacy migration only).
 - Memos sanitization decision OD-06 and the encrypted-title-in-llms decision OD-04 become scope-removed; they are not approved, they are no longer applicable to new product behavior.
 
-### 1.4 What still blocks Shared PoC
+### 1.4 Blocking model (D1/D2)
 
-Only two product decisions are hard Shared PoC blockers:
+No product decision blocks PoC execution. The minimum PoC can start once `AUTH-01` and `Q-FIXTURE/Q-PKG` are authorized; independent non-security experiments do not wait for OD-01 or Q-SP.
 
-1. **OD-01** — config secret boundary / RH-33.5. The current server-module claim is a confirmed reachable surface; no safe default exists. Security PoC and SPEC cannot be accepted without it.
-2. **ICR-OD-11** — scanner qualification. Security gate credibility depends on Q-SP; SEC-R11-16 remains OPEN. No security PASS may be claimed before qualification.
+- **2 decisions block security assertions and SPEC/Gate B:** OD-01 (secret boundary) and ICR-OD-11 (scanner-gate requirement). They do not block SP-01–SP-09 non-security experiments. Actual Q-SP qualification is the experiment prerequisite, separate from the Owner decision.
+- **22 applicable product decisions block individual PoC acceptance, SPEC freeze and Gate B:** 15 pre-SPEC contract decisions, 3 POC_DEPENDENT decisions, 2 migration subproblems (basic fail-closed policy), and the 2 security decisions above. The 3 POC_DEPENDENT decisions are ICR-OD-05, -08, -10.
+- **2 scope-removed decisions** (OD-04, OD-06) and **1 deferred non-mandatory decision** (ICR-OD-15) do not block.
+- **8 derived P2 records are not product ODs:** 2 migration subproblems (P2-NEW-OD-01/02, related to OD-02/05), 1 asset gate (P2-NEW-OD-03), 1 activation register (P2-NEW-OD-04), 1 existing security closure rule (P2-NEW-OD-05), 1 authorization-only record (P2-NEW-OD-06), 1 TRIM-TODO reference (P2-NEW-OD-07), 1 merged into ICR-OD-07 (P2-NEW-OD-08). Product OD count remains 25.
 
-One additional **authorization**, not a product decision, is required before artifacts exist: **P2-NEW-OD-06** (create C0/C1/C2/C3 under a separate authorization). It does not authorize product implementation.
-
-Seven decisions are SPEC blockers but do not prevent executing the minimum PoC against candidates: ICR-OD-01, -02, -04, -07, -12, -16, -17. Two are PoC-dependent (ICR-OD-05, -08); two are migration-deferred (OD-02, OD-05); eight are implementation-deferred; one is release-deferred; two are scope-removed; one is deferred with no decision now.
+Authorization is separate: `AUTH-01` minimum PoC execution, `AUTH-02/03/04` C0/C1/C2, `AUTH-05` SP-07-INCR experiment, `AUTH-06` C3 router experiment, `AUTH-07` full migration tooling, `AUTH-08` security fixes. Authorizations are not product decisions.
 
 ### 1.5 Gate and residual statistics
 
 | Set | Count | Result |
 |---|---:|---|
-| G-P11 security gates | 39 | 22 REQUIRED_SECURITY, 7 REQUIRED_ARCH, 1 OWNER_SCOPE_DEPENDENT, 2 DEFERRED, 1 REMOVAL_VERIFICATION, 6 N/A with reason; 0 PASS |
-| ICR decisions | 25 | 2 BLOCKS_SHARED_POC, 7 BLOCKS_SPEC, 2 POC_DEPENDENT, 2 DEFER_TO_MIGRATION, 8 DEFER_TO_IMPL, 1 DEFER_TO_RELEASE, 2 N/A_SCOPE_REMOVED, 1 DEFERRED |
+| G-P11 security gates | 39 original IDs / 40 dispositions | 23 REQUIRED_SECURITY, 7 REQUIRED_ARCH, 1 OWNER_SCOPE_DEPENDENT, 2 DEFERRED, 1 REMOVAL_VERIFICATION, 6 N/A with reason; 0 PASS. G-P11-66 split into 66a (deferred old-frame compatibility) and 66b (required no-silent-downgrade). |
+| ICR decisions | 25 | 19 PRE_SPEC, 3 POC_DEPENDENT, 2 SCOPE_REMOVED, 1 DEFERRED_NON_MANDATORY; 0 block PoC execution; 2 block security assertions; 22 block individual acceptance/SPEC/Gate B |
 | Residual ledger | 112 | 34 RH (incl. RH-33.5), 35 SEC, 8 C, 8 OD, 9 E, 8 B, 10 G3-U; no silent drop |
+| ICR-E1/E2 residuals | 16 | 8 identity + 8 eligibility; closure condition and blocking stage per row; no consistency claim |
 | Native capabilities | 50 | 41 retained, 3 retained-reduced, 5 deferred, 1 removed |
-| Shared PoC gates | 15 (+SP-07 split = 16 rows) | 15 included with qualifiers, 1 deferred (SP-07-INCR) |
+| Shared PoC gates | 15 (+SP-07 split = 16 rows) | 15 included with qualifiers; SP-07-INCR is a separate experiment, not a minimum gate |
+| Dependency model | 62 edges | Acyclic; Q-SP only to SP-10/SP-12 security; OD-01 only to security assertions/SPEC/Gate B |
 
 ### 1.6 Minimum Shared PoC
 
@@ -97,10 +104,24 @@ The minimum sufficient PoC covers the retained architecture and security spine, 
 
 - one package, site-owned content/config/assets, Content Layer + Integration, flat + leaf bundle + relative images;
 - default + one non-default locale, translation identity, locale isolation, CJK search, no fallback rewrite;
-- public/draft/scheduled/expired/unlisted/noindex/private/invalid/unknown eligibility; legacy encrypted/protected content excluded and fail-closed;
+- public/draft/scheduled/expired/unlisted/noindex/private/invalid/unknown eligibility;
+- **synthetic legacy password/encrypted/protected fixtures are required** (D3). They must prove rejection/quarantine, no auto-public/decrypt/downgrade, no leak in public exports, and static-asset/tarball/log/cache boundaries. Full migration tooling is deferred;
 - HTML, lists/taxonomy/archive, sitemap, per-locale RSS/Atom, llms/llms-full/mirror, index export, Pagefind, public OG;
-- scanner qualification, secret boundary, path containment, XSS, packaging, upgrade/rollback, diagnostics, a11y/performance on the agreed page set;
-- base determinism L1/L2/L3. Incremental SP-07-INCR is deferred until ICR-OD-08 is authorized; router replacement and optional-feature enablement are deferred.
+- scanner qualification for security assertions only; non-security experiments can run without Q-SP;
+- path containment, XSS, packaging, upgrade/rollback, diagnostics, a11y/performance on the agreed page set;
+- base determinism L1/L2/L3 (`SP-07-BASE`). `SP-07-INCR` is an independent 300-post experiment (`AUTH-05`), not a minimum gate. C3 four-router comparison is optional (`AUTH-06`); Swup is a candidate baseline only.
+
+### 1.7 D1–D7 correction map
+
+| Correction | Applied result |
+|---|---|
+| D1 Gate dependency | `dependency-model.tsv`: 62 acyclic edges; experiment authorization, start condition, individual gate prerequisite, overall PoC, SPEC, Gate B and Release separated. Q-SP only gates security assertions; OD-01 does not block non-security experiments. |
+| D2 Decision timing | 25 decisions re-timed: 19 PRE_SPEC, 3 POC_DEPENDENT, 2 scope-removed, 1 deferred. OD-03/07 and ICR-OD-03/06/09/13/14 corrected to SPEC/Gate B blockers; no vague DEFER_TO_IMPL/DEFER_TO_RELEASE. |
+| D3 Legacy confidentiality | Synthetic legacy fixtures required in minimum PoC; G-P11-66 split into 66a deferred compatibility and 66b required no-silent-downgrade; no approval of legacy decrypt. |
+| D4 Incremental build | `SP-07-BASE` minimum gate; `SP-07-INCR` independent experiment (`AUTH-05`); ICR-OD-08 product policy after results; 300-post/nine-class/L1/L2/L3/stale obligations retained. |
+| D5 Router/artifacts | C0/C1/C2 minimum artifacts; C3 four-router comparison optional (`AUTH-06`); Swup candidate baseline only; ICR-OD-10 retained before SPEC/Gate B. |
+| D6 Decision dedup | 25 product ODs preserved; 8 derived records retained with traceability; P2-NEW-OD-08 merged into ICR-OD-07; P2-NEW-OD-06 moved to authorization ledger. |
+| D7 ICR-E1/E2 | 16 residual rows with original conflict, applicability, responsibility, closure condition and blocking stage; no unverified consistency claim. |
 
 ---
 
@@ -213,7 +234,7 @@ Absence is verified as a negative regression. It is **not** a security PASS.
 | SEC-R11-02 VNDB path traversal | Retained fix; F-55 OPTIONAL must be fixed before enablement |
 | SEC-R11-04 new-post traversal | Retained fix; F-74 remains |
 | SEC-R11-12 packaging | Retained fix; single package remains |
-| SEC-R11-16 scanner | Retained qualification; hard Shared PoC blocker |
+| SEC-R11-16 scanner | Retained qualification; blocks security assertions/SPEC/Gate B, not independent non-security experiments |
 | SEC-R11-05a/b/c, 07, 08, 08b/d/e, 10a/b, 11b, 12b/c/d | Retained fixes or explicit dispositions |
 | SEC-R11-T1/T2 | Retained design boundaries/docs |
 
@@ -233,18 +254,18 @@ This is a candidate, not an approved policy. It is registered as `P2-NEW-OD-01` 
 
 ### 4.7 Security gate applicability
 
-`security-gate-applicability.tsv` contains 39/39 gates. Distribution:
+`security-gate-applicability.tsv` contains 39 original G-P11 IDs in 40 disposition rows. G-P11-66 is split into 66a (old-frame compatibility/migration, deferred) and 66b (no silent downgrade, required).
 
 | Applicability | Count | Gates |
 |---|---:|---|
-| REQUIRED_SECURITY | 22 | 01,02,10–20,22,23,25,30–33,51,53 |
+| REQUIRED_SECURITY | 23 | 01,02,10–20,22,23,25,30–33,51,53,66b |
 | REQUIRED_ARCH | 7 | 24,40–43,45,52 |
 | OWNER_SCOPE_DEPENDENT | 1 | 21 |
-| DEFERRED | 2 | 44,66 |
+| DEFERRED | 2 | 44,66a |
 | REMOVAL_VERIFICATION | 1 | 50 |
 | NOT_APPLICABLE_WITH_REASON | 6 | 60,61,62,63,64,65 |
 
-No gate is marked PASS. G-P11-60–65 are N/A for new content because no encryption implementation exists; G-P11-66 is deferred to the legacy migration decision; G-P11-50 verifies the absence of a decrypt/sessionStorage path. If the Owner retains legacy read-only decrypt, 60–66 re-activate. G-P11-63 additionally records that deletion/rotation cannot retract external copies.
+No gate is marked PASS. G-P11-60–65 are N/A for new content because no encryption implementation exists. G-P11-66a is deferred to the legacy migration decision; G-P11-66b remains required: legacy password/encrypted/protected entries must be rejected/quarantined with no auto-public/decrypt/downgrade. G-P11-50 verifies the absence of a decrypt/sessionStorage path. If the Owner retains legacy read-only decrypt, 60–66 re-activate; the P2 delta does **not** approve that choice. G-P11-63 additionally records that deletion/rotation cannot retract external copies. Synthetic legacy fixtures are required in the minimum PoC (D3).
 
 ---
 
@@ -256,27 +277,27 @@ No gate is marked PASS. G-P11-60–65 are N/A for new content because no encrypt
 
 | Dimension | Source | P2 applicability | Main delta |
 |---|---|---|---|
-| R1 Content | `181722bb` | REQUIRED_ARCH + retained implementation | Protected/encrypted state and encrypted album removed; content ownership, identity, Markdown, relative images, attachments retained |
+| R1 Content | `181722bb` | REQUIRED_ARCH + retained implementation | Protected/encrypted state and encrypted album removed; content ownership, identity, Markdown, relative images, attachments retained; legacy synthetic fixtures fail closed |
 | R2 i18n | `34b4670c` | REQUIRED_ARCH | Encrypted locale variants removed; locale isolation, translation identity, no fallback rewrite retained |
-| R3 Config | `93b08710` | REQUIRED_ARCH + REQUIRED_SECURITY | Encryption config keys removed; secret boundary (OD-01) remains a hard blocker |
-| R4 AI-native | `3fe0da7a` | Retained implementation | Password/encrypted fields removed; F-82 KEEP; index consolidation open |
+| R3 Config | `93b08710` | REQUIRED_ARCH + REQUIRED_SECURITY | Encryption config keys removed; secret boundary (OD-01) blocks security assertions/SPEC/Gate B, not non-security experiments |
+| R4 AI-native | `3fe0da7a` | Retained implementation | Password/encrypted fields removed; F-82 KEEP; index consolidation open; legacy fields reject/quarantine |
 | R5 Taxonomy | `0c4e09d7` | Retained implementation | Protected-term case removed; stable taxonomy/permalink/series retained |
-| R6 Build | `b5e4a658` | REQUIRED_ARCH | Encryption determinism exemption and encrypted cache removed; base determinism retained; incremental POC_DEPENDENT |
+| R6 Build | `b5e4a658` | REQUIRED_ARCH (SP-07-BASE) + EXPERIMENT (SP-07-INCR) | Encryption determinism exemption and encrypted cache removed; base determinism retained; incremental is an independent 300-post experiment (AUTH-05) |
 | R7 LLM export | `629ca2ac` | Retained implementation | Encrypted-title policy N/A; legacy protected hard-excluded; all-locale full export retained |
 | R8 Publishing | `5456ee8a` | Retained implementation | Protected masking N/A for new content; legacy excluded; sitemap/feeds/canonical retained |
 | R9 Packaging | `413d15d3` | REQUIRED_ARCH | Removed feature assets/demos and encryption demos removed from tarball; upgrade/rollback retained |
-| R10 Frontend | `be145156` | Retained implementation | Removed runtime features; decrypt replay N/A; router decision open |
-| R11 Security | `abe3409f` | REQUIRED_SECURITY + REMOVAL_VERIFICATION | Encryption/Memos/album gates become N/A or removal verification; confirmed SEC stay OPEN |
-| ICR | `40b52ec3` | REQUIRED_ARCH + REQUIRED_SECURITY + OWNER_SCOPE_DEPENDENT | 25 decisions re-evaluated; 112 residual records dispositioned; no approval |
+| R10 Frontend | `be145156` | Retained implementation (Swup candidate) + OPTIONAL EXPERIMENT (C3) | Removed runtime features; decrypt replay N/A; router decision open; C3 not minimum |
+| R11 Security | `abe3409f` | REQUIRED_SECURITY + REMOVAL_VERIFICATION + LEGACY_FAIL_CLOSED | Encryption/Memos/album gates become N/A or removal verification; 66a deferred/66b required; confirmed SEC stay OPEN; synthetic legacy fixtures required |
+| ICR | `40b52ec3` | REQUIRED_ARCH + REQUIRED_SECURITY + OWNER_SCOPE_DEPENDENT + DEPENDENCY_MODEL | 25 decisions re-timed; 112 residual records dispositioned; 16 E1/E2 residuals; no approval |
 
-### 5.2 ICR-E1–E4
+### 5.2 ICR-E1–E4 and D7 residuals
 
-`icr-e1-e4-applicability.tsv` records the four freeze conditions:
+`icr-e1-e4-applicability.tsv` records the four freeze conditions; `icr-e1-e2-residuals.tsv` records 16 open E1/E2 issues with original conflict, current applicability, responsibility, closure condition and blocking stage. No matrix or security-contract consistency is claimed.
 
-- **ICR-E1 identity**: six-tuple candidate retained; path-only storageId, URL-only slug, optional declaredId, translationId, GUID option A provisional. Encryption identity removed. ICR-OD-09/-17 unapproved.
-- **ICR-E2 eligibility**: protected/encrypted rows removed; private/draft/scheduled/expired/unlisted/noindex/invalid/unknown retained; one base predicate + field allowlists; OD-03 and ICR-OD-16 unapproved.
-- **ICR-E3 security**: 39/39 gates dispositioned; encryption gates N/A/deferred/removal; no product security PASS; SEC and SEC-R11-16 OPEN; external copies non-revocable.
-- **ICR-E4 decisions**: 25/25 re-evaluated; 2 hard Shared PoC blockers, 7 SPEC blockers, 2 PoC-dependent, 2 migration-deferred, 8 implementation-deferred, 1 release-deferred, 2 scope-removed, 1 deferred. PRE_POC labels are not treated as automatic blockers.
+- **ICR-E1 identity**: six-tuple candidate retained; path-only storageId, URL-only slug, optional declaredId, translationId, GUID option A provisional. Encryption identity removed. E1 residuals cover declaredId/storageId, slug/URL, GUID rename, locale-move translationId, cacheKey, duplicate-id fatal, rename/delete and term identity. ICR-OD-09/-17 unapproved.
+- **ICR-E2 eligibility**: protected/encrypted rows removed; private/draft/scheduled/expired/unlisted/noindex/invalid/unknown retained; one base predicate + field allowlists. E2 residuals cover noindex polarity, private semantics, combination states, field allowlists, cross-surface consistency, legacy protected mapping and metadata. OD-03 and ICR-OD-16 unapproved.
+- **ICR-E3 security**: 39 original gate IDs traced in 40 dispositions; G-P11-66a deferred, 66b required; encryption gates N/A/deferred/removal; no product security PASS; SEC and SEC-R11-16 OPEN; external copies non-revocable; synthetic legacy fixtures required.
+- **ICR-E4 decisions**: 25/25 re-timed; 0 block PoC execution; 2 block security assertions; 22 block individual acceptance/SPEC/Gate B; 2 scope-removed; 1 deferred. 8 derived records retain traceability and are not product ODs. PRE_POC labels are not automatic blockers.
 
 ### 5.3 Residual ledger
 
@@ -302,7 +323,7 @@ No record is silently dropped. `CLOSED_TEXT` applies only to E1–E6, which were
 
 ## 6. Shared PoC reconciliation
 
-### 6.1 Applicability categories
+### 6.1 Applicability and dependency categories
 
 `shared-poc-scope-mapping.tsv` uses the required categories:
 
@@ -311,58 +332,75 @@ No record is silently dropped. `CLOSED_TEXT` applies only to E1–E6, which were
 - **OWNER_SCOPE_DEPENDENT**: depends on an unapproved decision or optional scope.
 - **RETAINED_IMPL_ACCEPTANCE**: retained UI/performance/a11y.
 - **REMOVAL_VERIFICATION**: removed-feature absence and legacy fail-closed.
+- **EXPERIMENT**: a separately authorized feasibility experiment, not a minimum gate.
 - **DEFERRED**: not part of the minimum PoC.
 - **NOT_APPLICABLE_WITH_REASON**: no new-product surface.
 
-The original 15-gate mapping is preserved; SP-07 is split into `SP-07-BASE` (required) and `SP-07-INCR` (deferred/owner-dependent). Total rows: 16.
+`dependency-model.tsv` separates seven layers: experiment authorization (`AUTH-*`), experiment start conditions (`Q-FIXTURE`, `Q-PKG`), individual gate prerequisites (`Q-SP` only for security assertions), overall PoC acceptance, SPEC freeze, Gate B, and Release. The graph is acyclic (62 edges, 39 nodes). The original 15-gate mapping is preserved; SP-07 is split into `SP-07-BASE` (minimum gate) and `SP-07-INCR` (independent experiment). Total rows: 16.
 
 ### 6.2 Minimum sufficient scope
 
 **IN:**
 
-- Q-FIXTURE, Q-SP; Q-PKG only under separate authorization.
-- SP-01 install/packaging; SP-02 content/schema/attachments/duplicate diagnostics; SP-03 i18n/CJK; SP-04 routing/taxonomy/identity; SP-05 sitemap/feeds/SEO; SP-06 LLM exports/mirrors; SP-07-BASE build/determinism; SP-08 upgrade/rollback; SP-09 retained navigation (not four-router replacement); SP-10 security/privacy/eligibility; SP-11 retained UI a11y/performance; SP-12 diagnostics/negative tests.
-- One package, site-owned content/config/assets, default + one non-default locale, public/draft/scheduled/expired/unlisted/noindex/private/invalid/unknown fixtures, legacy encrypted/protected absence fixtures, scanner qualification, path containment, secret boundary, packaging, upgrade/rollback.
+- Q-FIXTURE; Q-PKG C0/C1/C2 under separate authorization; Q-SP for security assertions only.
+- SP-01 install/packaging; SP-02 content/schema/attachments/duplicate diagnostics; SP-03 i18n/CJK; SP-04 routing/taxonomy/identity; SP-05 sitemap/feeds/SEO; SP-06 LLM exports/mirrors; SP-07-BASE build/determinism; SP-08 upgrade/rollback; SP-09 retained navigation with Swup as candidate baseline; SP-10 security/privacy/eligibility; SP-11 retained UI a11y/performance; SP-12 diagnostics/negative tests.
+- One package, site-owned content/config/assets, default + one non-default locale, public/draft/scheduled/expired/unlisted/noindex/private/invalid/unknown fixtures.
+- **Synthetic legacy password/encrypted/protected fixtures are mandatory** (D3), covering metadata rejection/quarantine, no auto-public/decrypt/downgrade, all public export surfaces, static assets/tarball/log/cache boundaries, and old-artifact cleanup/state transitions.
+- Path containment, secret boundary, packaging, upgrade/rollback.
 
 **OUT / deferred:**
 
-- SP-07-INCR until ICR-OD-08 and determinism fixes are authorized.
-- Four-router canonical comparison / ClientRouter replacement (ICR-OD-10). Minimum PoC keeps Swup and tests retained navigation.
+- SP-07-INCR until `AUTH-05`; it is an independent 300-post experiment, not a minimum gate.
+- C3 four-router comparison until `AUTH-06`; minimum PoC uses Swup as a candidate baseline, not a final approval.
+- Full migration tooling and migration policy (`AUTH-07`); the basic fail-closed fixtures cannot be deferred.
 - Full enablement of all OPTIONAL features; only disabled zero-burden assertions are required.
-- Full PlantUML local implementation; F-40 may be deferred if local cost is too high.
+- Full PlantUML local implementation; F-40 may be deferred if local cost is too high (TRIM-TODO-01).
 - Removed features: no implementation; absence verification only.
-- Encryption/decryption implementation; legacy migration is a separate Owner decision.
-- Release/deploy, registry publish, provenance smoke (G-P11-44) and real-crawler/AT/CWV release gates.
+- Encryption/decryption implementation; no approval of legacy decrypt.
+- Release/deploy, registry publish, provenance smoke (G-P11-44), real-crawler/AT/CWV release gates.
 
-### 6.3 SP-07 split
+### 6.3 SP-07 split (D4)
 
 | Subgate | Applicability | Condition | Verdict rule |
 |---|---|---|---|
-| SP-07-BASE | REQUIRED_ARCH | Cold/full + warm/full; L1 semantic, L2 byte, L3 manifest; stale cleanup; removed-feature steps absent | PASS only if L1/L2/L3 applicable gates are executed and reported; L3 INCOMPLETE if L2 fails |
-| SP-07-INCR | OWNER_SCOPE_DEPENDENT | Opt-in after ICR-OD-08 and determinism fixes; 300-post scale; nine-class invalidation; no stale encrypted/removed artifact | Deferred; not part of the minimum PoC; no PASS by omission |
+| SP-07-BASE | REQUIRED_ARCH minimum gate | Cold/full + warm/full; L1 semantic, L2 byte, L3 manifest; stale cleanup; removed-feature steps absent | PASS only if L1/L2/L3 applicable gates are executed and reported; L3 INCOMPLETE if L2 fails |
+| SP-07-INCR | INDEPENDENT EXPERIMENT (`AUTH-05`) | 300-post scale; nine-class invalidation; L1/L2/L3; stale cleanup; phased execution allowed | Not part of minimum PoC; results inform ICR-OD-08; no cancellation or completion declaration without Owner approval |
 
-### 6.4 Decisions that actually block Shared PoC
+There is no cycle: `SP-07-BASE` does not depend on ICR-OD-08; `SP-07-INCR` produces evidence, then ICR-OD-08 decides the product policy.
 
-| Decision | Why it blocks | Minimum resolution |
+### 6.4 What blocks what (D1)
+
+**No product decision blocks PoC execution.** The minimum PoC can start once `AUTH-01` and `Q-FIXTURE/Q-PKG` are authorized. Independent non-security experiments do not wait for OD-01 or Q-SP.
+
+| Layer | Blocking item | Scope |
 |---|---|---|
-| OD-01 | Confirmed reachable server-module secret surface; no safe default | Approve safe boundary (remove server module + client default-deny + astro:env; guard as regression) |
-| ICR-OD-11 | Scanner is the only leak gate; SEC-R11-16 OPEN | Complete Q-SP qualification; no PASS on unscanned bytes |
-| P2-NEW-OD-06 (authorization) | C0/C1/C2/C3 do not exist; all gates would be INCOMPLETE | Authorize disposable lab artifacts separately; not product implementation |
+| Experiment authorization | `AUTH-01` minimum PoC; `AUTH-02/03/04` C0/C1/C2; `AUTH-05` SP-07-INCR; `AUTH-06` C3 | Authorization ledger, not product OD |
+| Experiment start | `Q-FIXTURE`, `Q-PKG` C0/C1/C2 | All included experiments |
+| Individual gate prerequisite | `Q-SP` | SP-10/SP-12 security assertions only; not SP-01–SP-09 |
+| Security assertion decision | OD-01, ICR-OD-11 | SP-10/SP-12 security; not non-security experiments |
+| Overall PoC acceptance | All included gates; security part additionally OD-01/Q-SP | Overall acceptance, not experiment start |
+| SPEC freeze / Gate B | 22 applicable product decisions | Contract decisions; POC_DEPENDENT ones after evidence |
+| Release | Release verification + G-P11-44/45 + real consumer | After Gate B |
 
-### 6.5 Decisions that can be deferred
+OD-01 must not be read as a ban on independent non-security experiments. ICR-OD-11 is the Owner decision to require scanner qualification; actual qualification is Q-SP.
 
-- **SPEC blockers (not PoC execution blockers):** ICR-OD-01 config format, -02 locale layout, -04 unknown-key severity, -07 index consolidation, -12 content root, -16 private semantics, -17 identity.
-- **PoC-dependent:** ICR-OD-05 attachments, -08 incremental.
-- **Migration-deferred:** OD-02 legacy metadata/resource policy, OD-05 legacy crypto policy; P2-NEW-OD-01/02.
-- **Implementation-deferred:** OD-03 noindex polarity, OD-07 dev preview, OD-08 robots, ICR-OD-03 timezone, -06 taxonomy registry, -10 router, -13 schema route, -14 starter/init; P2-NEW-OD-04 optional activation, -07 PlantUML.
-- **Release-deferred:** ICR-OD-09 GUID, G-P11-44 post-release smoke, P2-NEW-OD-03 asset/license disposition, P2-NEW-OD-05 SEC closure policy.
-- **Scope-removed:** OD-04 encrypted llms title, OD-06 Memos sanitizer.
+### 6.5 Decision timing and dedup (D2/D6)
+
+- **No PoC-execution blockers.** Contract decisions can use candidates in the PoC; their acceptance and SPEC/Gate B freeze require the decision.
+- **2 security-assertion blockers:** OD-01, ICR-OD-11.
+- **22 applicable product decisions block individual acceptance, SPEC freeze and Gate B.** This includes the corrected OD-03/07 and ICR-OD-03/06/09/13/14, which are contract decisions, not implementation or release details.
+- **3 POC_DEPENDENT:** ICR-OD-05 attachments, ICR-OD-08 incremental, ICR-OD-10 router. Their evidence is produced by PoC/experiment; the decision follows.
+- **2 migration subproblems:** OD-02/OD-05 basic fail-closed policy; P2-NEW-OD-01/02 retain the independent migration subproblem; full tooling is `AUTH-07`.
+- **2 scope-removed:** OD-04 encrypted llms title, OD-06 Memos sanitizer.
+- **1 deferred non-mandatory:** ICR-OD-15. Any mandatory deferral needs explicit Owner approval.
+- **8 derived records are not product ODs:** P2-NEW-OD-03 asset gate, -04 activation register, -05 existing security rule, -06 authorization, -07 TRIM-TODO-01, -08 merged into ICR-OD-07; P2-NEW-OD-01/02 migration subproblems. Product OD count remains 25.
 
 ### 6.6 Product implementation acceptance gates
 
 - All retained feature contracts from R1–R11, with the P2 scope deltas.
-- 39/39 gate dispositions executed at their applicable phase; no N/A/DEFERRED/NOT_VERIFIED counted as PASS.
+- 39 original G-P11 IDs in 40 dispositions executed at their applicable phase; no N/A/DEFERRED/NOT_VERIFIED counted as PASS.
 - Confirmed SEC fixes or removal + negative regression; no closure by scope alone.
+- Legacy synthetic fixtures pass: rejection/quarantine, no auto-public/decrypt/downgrade, public export leak-free, asset/tarball/log/cache boundaries, stale cleanup.
 - F-82 index capability retained; ICR-OD-07 interface/consolidation decided.
 - OPTIONAL default-off zero-burden verified; external integrations security fixed before enablement.
 - PlantUML local-only or deferred; no external rendering service.
@@ -376,6 +414,7 @@ The original 15-gate mapping is preserved; SP-07 is split into `SP-07-BASE` (req
 - Documentation: removed features, legacy migration, encryption non-revocation, optional activation, security limits.
 - No release claim of encryption/privacy that the product no longer provides.
 
+
 ---
 
 ## 7. Verification
@@ -384,34 +423,42 @@ The original 15-gate mapping is preserved; SP-07 is split into `SP-07-BASE` (req
 
 | Check | Result |
 |---|---|
-| 39/39 original G-P11 gates | PASS (set equality; 0 missing, 0 extra) |
-| 25/25 ICR decisions | PASS (set equality) |
+| 39/39 original G-P11 gates | PASS (39 distinct families; 40 dispositions with G-P11-66a/b) |
+| 25/25 ICR decisions | PASS (set equality; timing: 19 PRE_SPEC, 3 POC_DEPENDENT, 2 scope-removed, 1 deferred) |
+| 0 PoC-execution blockers | PASS (all 25 decisions `blocks_poc_execution=NO`) |
+| Corrected timing | PASS (OD-03/07 and ICR-OD-03/06/09/13/14 block SPEC/Gate B) |
 | RH-01–RH-33 + RH-33.5 | PASS (34/34) |
 | 112/112 residual records | PASS (set equality; no silent drop) |
 | ICR-E1–E4 | PASS (4/4 rows) |
+| ICR-E1/E2 residuals | PASS (16 rows: 8 E1 + 8 E2; closure condition and blocking stage each) |
 | 82/82 Feature IDs | PASS (58 KEEP, 15 OPTIONAL, 8 REMOVE, 1 DOC_ONLY; disjoint) |
 | Scope Delta vs Owner IDs | PASS (every row uses the final Owner decision) |
 | No unauthorized OD approval | PASS (no status is APPROVED; all decisions unapproved/deferred/scope-removed) |
 | No false security PASS | PASS (no gate status is PASS; N/A/DEFERRED/NOT_VERIFIED distinct) |
+| Dependency model | PASS (62 edges, 39 nodes, acyclic; Q-SP only security; OD-01 no non-security edge) |
+| Legacy fail-closed fixtures | PASS (15/15 encryption impact rows; 13 legacy gates; G-P11-66a deferred / 66b required) |
+| Incremental/router split | PASS (SP-07-BASE gate / SP-07-INCR experiment; C3 optional; Swup candidate baseline) |
+| Decision dedup | PASS (25 product ODs + 8 derived records; no product OD inflation) |
 | Source reference integrity | PASS (all cited SHAs in source manifest; 11/11 research refs match remote) |
 | SHA256SUMS | Generated; `sha256sum -c` result recorded in `SHA256SUMS.check` |
 | Git diff exclusive paths | PASS (only the two exclusive paths) |
 | Remote SHA readback | Performed after push; result reported in delivery |
 
-The validation distinguishes `APPLICABLE_NOT_PASSED`, `OWNER_DECISION_REQUIRED`, `DEFERRED_NOT_PASSED`, `NOT_APPLICABLE_NOT_PASSED`, `REMOVAL_VERIFICATION_REQUIRED`, and `SECURITY_OPEN_NOT_PASSED`. None is a PASS.
+The validation distinguishes `APPLICABLE_NOT_PASSED`, `OWNER_DECISION_REQUIRED`, `DEFERRED_NOT_PASSED`, `NOT_APPLICABLE_NOT_PASSED`, `REMOVAL_VERIFICATION_REQUIRED`, and `SECURITY_OPEN_NOT_PASSED`. None is a PASS. `validate.py` runs 58 checks; all PASS.
 
 ---
 
 ## 8. Residual risks and unverified items
 
-- Legacy encrypted/protected content migration is not decided; the fail-closed candidate is not approved.
-- SEC-R11-01/03/06/13/15 are removal verification, not closed; SEC-R11-02/04/12/16 remain fixes.
-- Scanner qualification (Q-SP) is not complete; no security PASS is claimed.
+- No product decision blocks PoC execution, but **OD-01 and ICR-OD-11 block security assertions and SPEC/Gate B**; Q-SP is not complete and no security PASS is claimed.
+- Legacy basic fail-closed policy is not approved; synthetic legacy fixtures are mandatory in the minimum PoC, but full migration tooling/policy is `AUTH-07` and deferred.
+- SEC-R11-01/03/06/13/15 are removal verification, not closed; SEC-R11-02/04/12/16 remain fixes. No SEC is closed by scope.
 - RH-01–RH-33 remain open or explicitly deferred; NOT_VERIFIED items remain NOT_VERIFIED.
-- SP-07-INCR, four-router parity, full optional-feature enablement, release/crawler/browser/CWV evidence are not executed.
-- The target package `suntory-theme` does not exist; R9 packed-consumer acceptance remains NOT_VERIFIED.
+- SP-07-INCR (`AUTH-05`) and C3 (`AUTH-06`) are not executed; no incremental or router policy is approved. Swup is a candidate baseline only.
+- Full optional-feature enablement, release/crawler/browser/CWV evidence and the real `suntory-theme` packed consumer are not executed.
 - External copies of ciphertext/history cannot be revoked; documentation must state the limit.
 - F-82 KEEP does not approve index consolidation; F-29 KEEP does not approve a router; F-40 OPTIONAL does not approve an external rendering service.
+- ICR-E1/E2 remain open; no matrix or security-contract consistency is claimed.
 
 ---
 
