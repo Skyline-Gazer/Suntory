@@ -1,0 +1,6 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p>translations:{{ range .Translations }} [{{ .Language.Lang }}]{{ .Permalink }}{{ end }} allTranslations:{{ range .AllTranslations }} [{{ .Language.Lang }}]{{ .Permalink }}{{ end }}</p>
+<ul>{{ range .Paginator.Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+{{ template "_internal/pagination.html" . }}
+{{ end }}

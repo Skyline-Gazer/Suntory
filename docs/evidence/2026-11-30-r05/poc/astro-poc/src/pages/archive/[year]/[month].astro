@@ -1,0 +1,24 @@
+---
+// 年/月 archive 路由：/archive/2026/01/
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  const byMonth = new Map();
+  for (const p of posts) {
+    const y = String(p.data.published.getUTCFullYear()).padStart(4, '0');
+    const m = String(p.data.published.getUTCMonth() + 1).padStart(2, '0');
+    const key = `${y}/${m}`;
+    if (!byMonth.has(key)) byMonth.set(key, []);
+    byMonth.get(key).push(p);
+  }
+  return [...byMonth].map(([key, members]) => {
+    const [year, month] = key.split('/');
+    return { params: { year, month }, props: { members } };
+  });
+}
+const { members } = Astro.props;
+const { year, month } = Astro.params;
+---
+<html><head><title>Archive {year}-{month}</title></head>
+<body><h1>{year}-{month}</h1><ul>{members.map(m => <li>{m.data.title}</li>)}</ul></body></html>

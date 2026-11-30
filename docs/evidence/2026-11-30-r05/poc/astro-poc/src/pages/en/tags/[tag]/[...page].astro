@@ -1,0 +1,26 @@
+---
+// 嵌套分页：/tags/<slug>/ 与 /tags/<slug>/2/
+import { getCollection } from 'astro:content';
+import REGISTRY from '../../../../data/taxonomy-registry';
+
+export async function getStaticPaths({ paginate }) {
+  const posts = await getCollection('posts');
+  return Object.values(REGISTRY).flatMap((def) =>
+    paginate(
+      posts.filter((p) => p.data.lang === "en" && p.data.tags.includes(def.slug)),
+      { params: { tag: def.slug }, pageSize: 2, props: { label: def.labels.en } },
+    ),
+  );
+}
+const { page, label } = Astro.props;
+---
+<html lang="en"><head>
+<title>{label}  · tags · 第 {page.currentPage} 页</title>
+<link rel="canonical" href={new URL(page.url.current, Astro.site)} />
+{page.url.next && <link rel="next" href={new URL(page.url.next, Astro.site).href} />}
+{page.url.prev && <link rel="prev" href={new URL(page.url.prev, Astro.site).href} />}
+</head>
+<body><h1>{label} ({page.currentPage}/{page.lastPage})</h1>
+<ul>{page.data.map(m => <li>{m.data.title}</li>)}</ul>
+<nav>{page.url.prev && <a href={page.url.prev}>prev</a>} {page.url.next && <a href={page.url.next}>next</a>}</nav>
+</body></html>

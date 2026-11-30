@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import { slugify } from '../../data/slugify';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).filter((p) => p.data.category);
+  const byCat = new Map();
+  for (const p of posts) {
+    const slug = slugify(p.data.category);
+    if (!byCat.has(slug)) byCat.set(slug, { label: p.data.category, members: [] });
+    byCat.get(slug).members.push(p);
+  }
+  return [...byCat].map(([slug, v]) => ({ params: { category: slug }, props: v }));
+}
+const { label, members } = Astro.props;
+---
+<html lang="zh"><head><title>{label} · 分类</title></head>
+<body><h1>{label}</h1><ul>{members.map(m => <li>{m.data.title}</li>)}</ul></body></html>

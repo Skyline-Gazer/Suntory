@@ -1,0 +1,4 @@
+<!doctype html><html lang="{{ site.Language.Lang }}"><head>
+<meta charset="utf-8"><title>{{ .Title }}</title>
+{{ with .OutputFormats.Canonical }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
+</head><body>{{ block "main" . }}{{ end }}</body></html>

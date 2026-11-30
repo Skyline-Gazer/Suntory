@@ -1,0 +1,30 @@
+baseURL = "https://example.com/"
+title = "R5 PoC"
+defaultContentLanguage = "en"
+# defaultContentLanguageInSubdir 默认 false：默认语言无前缀（对照 Astro prefixDefaultLocale:false）
+
+[languages.en]
+languageName = "English"
+weight = 1
+[languages.en.taxonomies]
+tag = "tags"
+category = "categories"
+
+[languages.zh]
+languageName = "中文"
+weight = 2
+# 每语言 taxonomy 改名测试：URL 段仍为复数值，此处仅改显示键名观测行为
+[languages.zh.taxonomies]
+tag = "tags"
+category = "categories"
+
+[languages.ja]
+languageName = "日本語"
+weight = 3
+[languages.ja.taxonomies]
+tag = "tags"
+category = "categories"
+
+[pagination]
+pagerSize = 2   # 强制分页观测 /page/2/
+path = "page"

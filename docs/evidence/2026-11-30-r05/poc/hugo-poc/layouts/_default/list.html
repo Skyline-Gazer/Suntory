@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<ul>{{ range .Paginator.Pages }}<li>{{ .Title }}</li>{{ end }}</ul>
+{{ template "_internal/pagination.html" . }}
+{{ end }}
