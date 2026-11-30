@@ -1,20 +1,24 @@
-# R5 执行检查点（上下文压缩后重读）
+# R5 执行检查点（Closeout Correction 后；上下文压缩后重读）
 
-## 状态：研究完成，报告撰写中
-- 分支 worktree：`/tmp/r05`（research/r05，基于 origin/main 923da07e + main 演进）→ 实际报告/证据在 `/tmp/r05/docs/{analysis,evidence}/2026-11-30-r05/`（注意：/tmp/r05 worktree 是 main 的工作树，R5 报告将提交到 research/r05 分支）
-- 前置：Matrix v2 交付确认（#3 G3 评论 2026-11-29T15:44Z + errata E1–E9 @ a1732e98）；Owner 派发任务明示验收已落地；#3 按 STOP 规则保持 open。Astro latest = 7.4.13（npm + 本地双确认）。
-- Hugo v0.170.1 二进制已用于 PoC（/tmp/r05/poc/hugo-poc，已归档 evidence/poc/hugo-poc）。
-- Astro PoC：/tmp/r05/poc/astro-poc（astro@7.4.13 + @astrojs/sitemap@3.7.6，已归档配置要点到 evidence-poc-astro.md）。
-- 基线运行时构建：9df2a1a @ /tmp/r05/poc/baseline-suntory（已删除，证据已提取：dist 结构、canonical、robots、sitemap 32 URL、CJK 编码链接）。重建命令：`git archive 9df2a1a | tar -x -C DIR && pnpm install --frozen-lockfile && pnpm build`。
+## 状态：研究 + D1–D8 修正完成，待 Owner 合同/范围裁决（STOP）
 
-## 关键事实（全部有证据文件支撑）
-1. 基线=Firefly：`/archive/?tag=`/`?category=`/`?uncategorized=` 客户端过滤；tag/category 总览页存在；无 term 独立路由；canonical 剥 query（9df2a1a）；robots Disallow query。
-2. **main 923da07e 回归**：无 `<link rel=canonical>`；canonical 仅 og:url/twitter:url 且含 query；robots query Disallow 全删 → query URL 可抓取且无合并信号。
-3. Astro 7.4.13：getStaticPaths/[tag]/[...page] 嵌套分页/i18n locale 目录/redirects（meta-refresh+noindex）/sitemap i18n hreflang（同 slug 前提）全运行时确认；query 重定向不可行（key 的 ? 被剥）；路由同形碰撞无警告。
-4. Hugo 0.170.1：term 独立静态页/CJK 百分号编码/显式 slug 解耦/别名 meta-refresh/跨语言 .Translations 接线/碰撞标题跨构建漂移（非确定性）运行时确认；taxonomy.html 遮蔽 term.html 陷阱；term 页默认输出含 RSS index.xml。
-5. SEO 权威文档：query URL 可索引非惩罚；percent-encoded CJK 合规非惩罚；canonical self+绝对+信号一致；hreflang 互惠自引用全 URL；rel=prev/next 已废；分页逐页自 canonical；faceted nav 官方认可 canonical-to-base 或 robots。
-6. Matrix v2 R5 相关 ID：F-45（文章 slug 路由）、F-46（archive，MFD）、F-47（categories/tags/series 聚合页，MFD）、F-67（RSS/Atom）、F-68（sitemap+robots）、F-69（llms.txt）、F-82（allPostMeta.json，MFD）。
+- 规范 worktree：`/home/ian/workspace/Suntory-research/r05`；分支 `research/r05`；远端 `canonical` → Skyline-Gazer/Suntory；冻结 base `a1732e98`；冻结产品基线 `9df2a1a`（经 D1 复核 = canonical 当前 main）。
+- 首次交付 commit `2229df6d8fb7a5cf77c07409f23a34595fa94ded`；本次 closeout 在其上追加提交。
+- Gate A（D8）：Owner Acceptance 存在，issue #3 评论 7267208979 @ 2026-11-30T02:40:17Z。
 
-## 未决项
-- 报告撰写 + Matrix 映射表 + 提交推送 research/r05。
-- Owner 范围决策点（报告中列出）：term registry 形态、per-locale slug vs 共享 slug、archive 年/月路由是否保留、legacy query URL 处置（robots/canonical/redirect 组合）、非 ASCII slug 默认策略。
+## Closeout 关键事实
+
+1. D1：`923da07e` = 历史 markd3ng（Shirone 血统）谱系，非 canonical main；“main 回归”判定已撤回；9df2a1a 在全新隔离目录重建验证：canonical query 剥离、robots Disallow、无 term 路由、archive 单页、sitemap 32 URL 全部成立。
+2. D2–D5/D7：`closeout/poc-astro-v2`（pinned lockfile，完整源码）断言 35 PASS / 0 FAIL；identity≠slug≠label、locale 三路严格隔离、NFC/NFD、碰撞非零失败、alias base-aware、query redirect 不覆盖 archive。
+3. D6：R2/R8/R11 五项契约冲突已登记（R2 不强制 i18n 配置；R8 serialize 用真实翻译图；robots 不得宣称无渲染影响；加密资格归 R11；分页 hreflang 基于真实等价）。
+4. D5：Hugo 5 轮碰撞输出 `closeout/hugo-collision-5rounds.txt`（观测 5 次、切换 1 次）；SHA256SUMS 已生成（236 文件）。
+5. RECONSTRUCTED：astro/hugo/seo 三份 docs 证据已标头说明来源/重建/核验方法。
+6. NOT_VERIFIED：宿主 HTTP 301（归 R9）；真实引擎抓取（无部署）；`translationKey` 对 Hugo term（未文档化）。
+
+## 复现
+
+```
+cd <worktree>/docs/evidence/2026-11-30-r05/closeout
+bash run-all.sh <work-root-with-poc-dirs>   # 35 PASS / 0 FAIL，失败非零
+sha256sum -c SHA256SUMS                     # 在 evidence/2026-11-30-r05 目录内
+```
