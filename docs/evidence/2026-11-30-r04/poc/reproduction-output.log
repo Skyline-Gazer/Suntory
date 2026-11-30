@@ -1,0 +1,42 @@
+# R4 fresh-directory reproduction (2026-11-30T03:39:21Z)
+# sole input: docs/evidence/2026-11-30-r04/poc/ snapshot incl README (original PoC dir untouched, not referenced)
+# dir: /home/ian/tmp/r04-repro-20261130T113921Z | node v24.22.3 | npm 11.19.1
+# commands: npm ci && npm run selfcheck
+
+added 194 packages in 7s
+
+
+> r04-ai-native-authoring-poc@0.0.0 selfcheck
+> node scripts/r04-selfcheck.mjs
+
+PASS astro sync generates .astro/collections/posts.schema.json
+PASS schema exposes contract properties
+PASS strict schema: additionalProperties=false
+PASS valid content passes validation
+PASS unknown key detected with key path
+PASS bad date type detected at $.published
+PASS missing required title detected
+PASS second unknown key in same file detected
+PASS malformed YAML yields parse diagnostic without crash
+PASS spaced-password fixture detected
+PASS validator output never echoes secrets (sentinel, quoted, spaced)
+PASS diagnostics carry path/keyword/hint
+PASS missing target: explicit error, exit 3
+PASS validator run leaves every fixture file byte-identical (SHA-256)
+PASS agent: create from template validates
+PASS agent: update title validates
+PASS agent: rename (identity = file path) validates
+PASS agent: delete restores valid tree
+PASS build emits dist/content-index.json
+PASS translation pair linked by translationKey
+PASS draft excluded from index
+PASS encrypted post flagged, description redacted
+PASS index never contains password value
+PASS slug frontmatter overrides entry id
+PASS index is deterministic across builds (byte-identical)
+PASS no network APIs in validate/index tooling
+
+SELF-CHECK PASSED
+
+determinism: fresh content-index.json byte-identical to archived copy
+exit=0

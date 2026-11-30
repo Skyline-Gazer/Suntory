@@ -13,6 +13,10 @@ const SCHEMA = ".astro/collections/posts.schema.json";
 const args = process.argv.slice(2);
 const asJson = args.includes("--json");
 const target = args.find((a) => !a.startsWith("--")) || "src/content/posts";
+if (!fs.existsSync(target)) {
+	console.error(`error: target does not exist: ${target}`);
+	process.exit(3);
+}
 
 const HINTS = {
 	required: "add this required field",
@@ -34,7 +38,9 @@ const validate = ajv.compile(schema);
 
 // Defense in depth: validator output must not leak sensitive values.
 const redact = (s) =>
-	s.replace(/({{SECRET_\w+}})/g, "***").replace(/(password"?\s*[:=]\s*)(["']?)[^\s,"']+\2/gi, "$1$2***$2");
+	s
+		.replace(/({{SECRET_\w+}})/g, "***")
+		.replace(/(password"?\s*[:=]\s*)("[^"]*"|'[^']*'|[^\s,}\]]+)/gi, "$1***");
 
 function walk(dir) {
 	if (!fs.existsSync(dir)) return [];

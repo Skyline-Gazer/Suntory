@@ -1,5 +1,3 @@
-# R4 PoC self-check output (2026-11-30T02:51:43Z, node v24.22.3)
-
 PASS astro sync generates .astro/collections/posts.schema.json
 PASS schema exposes contract properties
 PASS strict schema: additionalProperties=false
@@ -8,9 +6,12 @@ PASS unknown key detected with key path
 PASS bad date type detected at $.published
 PASS missing required title detected
 PASS second unknown key in same file detected
-PASS validator output never echoes password value
+PASS malformed YAML yields parse diagnostic without crash
+PASS spaced-password fixture detected
+PASS validator output never echoes secrets (sentinel, quoted, spaced)
 PASS diagnostics carry path/keyword/hint
-PASS validator run leaves content tree untouched
+PASS missing target: explicit error, exit 3
+PASS validator run leaves every fixture file byte-identical (SHA-256)
 PASS agent: create from template validates
 PASS agent: update title validates
 PASS agent: rename (identity = file path) validates

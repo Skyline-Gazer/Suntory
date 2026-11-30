@@ -10,6 +10,13 @@
       "hint": "use RFC3339, e.g. 2026-01-31T09:30:00Z"
     },
     {
+      "file": "scripts/fixtures/invalid/malformed-yaml.md",
+      "path": "$",
+      "keyword": "yaml_parse",
+      "message": "Nested mappings are not allowed in compact mappings at line 3, column 11:\n\npassword: *** extra: [unclosed\n          ^\n",
+      "hint": "fix YAML syntax"
+    },
+    {
       "file": "scripts/fixtures/invalid/missing-title.md",
       "path": "$",
       "keyword": "required",
@@ -18,6 +25,13 @@
     },
     {
       "file": "scripts/fixtures/invalid/redact-check.md",
+      "path": "$.unknownKey",
+      "keyword": "additionalProperties",
+      "message": "must NOT have additional properties",
+      "hint": "unknown key; check spelling against the schema/docs"
+    },
+    {
+      "file": "scripts/fixtures/invalid/spaced-password.md",
       "path": "$.unknownKey",
       "keyword": "additionalProperties",
       "message": "must NOT have additional properties",

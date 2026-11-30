@@ -39,14 +39,40 @@ ok(find("unknown-key.md", "$.categry"), "unknown key detected with key path", JS
 ok(find("bad-type.md", "$.published"), "bad date type detected at $.published");
 ok(find("missing-title.md", "$"), "missing required title detected");
 ok(find("redact-check.md", "$.unknownKey"), "second unknown key in same file detected");
-ok(!res.includes("hunter2secret-value"), "validator output never echoes password value");
+ok(diags.some((d) => d.file.endsWith("malformed-yaml.md") && d.keyword === "yaml_parse"), "malformed YAML yields parse diagnostic without crash");
+ok(diags.some((d) => d.file.endsWith("spaced-password.md") && d.path === "$.unknownKey"), "spaced-password fixture detected");
+const SENTINELS = ["zulu top secret phrase 7", "quiet vault phrase 99", "{{SECRET_"];
+ok(!SENTINELS.some((s) => res.includes(s)), "validator output never echoes secrets (sentinel, quoted, spaced)");
 ok(diags.every((d) => d.path && d.keyword && d.hint !== undefined), "diagnostics carry path/keyword/hint");
 
-// 4. Validator is read-only
-const before = fs.readdirSync("src/content/posts", { recursive: true }).sort().join(",");
+// 3b. Missing target: explicit error + nonzero exit
+let missCode = 0,
+	missOut = "";
+try {
+	execSync("node scripts/validate-content.mjs src/content/no-such-dir", { encoding: "utf8", stdio: "pipe" });
+} catch (e) {
+	missCode = e.status;
+	missOut = String(e.stdout || "") + String(e.stderr || "");
+}
+ok(missCode === 3 && missOut.includes("does not exist"), "missing target: explicit error, exit 3");
+
+// 4. Validator is read-only: SHA-256 of every fixture file before/after
+const walkFiles = (dir) =>
+	fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+		const p = path.join(dir, e.name);
+		return e.isDirectory() ? walkFiles(p) : [p];
+	});
+const hashTree = (dirs) =>
+	dirs
+		.flatMap(walkFiles)
+		.sort()
+		.map((p) => `${p}=${crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex")}`)
+		.join("\n");
+const before = hashTree(["src/content/posts", "scripts/fixtures/invalid"]);
 run("node scripts/validate-content.mjs src/content/posts", { stdio: "pipe" });
-const after = fs.readdirSync("src/content/posts", { recursive: true }).sort().join(",");
-ok(before === after, "validator run leaves content tree untouched");
+run("node scripts/validate-content.mjs scripts/fixtures/invalid || true", { stdio: "pipe" });
+const after = hashTree(["src/content/posts", "scripts/fixtures/invalid"]);
+ok(before === after, "validator run leaves every fixture file byte-identical (SHA-256)");
 
 // 5. Agent flow: create -> update -> rename -> delete (template copy, no template engine)
 run("mkdir -p src/content/posts && cp templates/post.md src/content/posts/agent-post.md", { stdio: "pipe" });
