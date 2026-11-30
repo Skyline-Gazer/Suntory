@@ -1,0 +1,8 @@
+file:///home/ian/workspace/r6-scratch/checks.mjs:73
+	out.sampleNumsSha = sha.update(nums.join("|")).digest("hex").slice(0, 16);
+	                        ^
+
+TypeError: sha.update is not a function
+    at file:///home/ian/workspace/r6-scratch/checks.mjs:73:26
+
+Node.js v24.22.3

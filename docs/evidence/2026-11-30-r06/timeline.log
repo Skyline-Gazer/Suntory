@@ -1,0 +1,68 @@
+cold-full-1 rc=0 dur=55.7s mode=incr=0 key=none 2026-11-30T11:10:15+08:00
+warm-full-2-force rc=0 dur=44.3s mode=incr=0 key=none 2026-11-30T11:14:50+08:00
+=== R6 sequence start 2026-11-30T11:14:58+08:00 ===
+cold-full-2 rc=0 dur=65.3s mode=incr=0 key=none 2026-11-30T11:16:03+08:00
+warm-full-1 rc=0 dur=42.3s mode=incr=0 key=none 2026-11-30T11:16:46+08:00
+warm-noforce-1 rc=0 dur=43.1s mode=incr=0 key=none 2026-11-30T11:17:30+08:00
+pr679-empty-plain(astro-only) rc=0 dur=22.7s mode=incr=0 key=none args= 2026-11-30T11:17:53+08:00
+pr679-restored-plain(astro-only) rc=0 dur=21.7s mode=incr=0 key=none args= 2026-11-30T11:18:15+08:00
+pr679-empty-forced(astro-only) rc=0 dur=32.1s mode=incr=0 key=none args=--force 2026-11-30T11:18:48+08:00
+incr-digest-establish rc=0 dur=68.4s mode=incr=1 key=digest 2026-11-30T11:19:57+08:00
+incr-digest-restored rc=0 dur=35.5s mode=incr=1 key=digest 2026-11-30T11:20:33+08:00
+incr-digest-bodyedit rc=0 dur=33.8s mode=incr=1 key=digest 2026-11-30T11:21:07+08:00
+incr-digest-force-full(astro-only) rc=0 dur=24.9s mode=incr=1 key=digest args=--force 2026-11-30T11:21:32+08:00
+incr-digest-titleedit rc=0 dur=36.3s mode=incr=1 key=digest 2026-11-30T11:22:09+08:00
+incr-stats-establish rc=1 dur=24.9s mode=incr=1 key=stats 2026-11-30T11:22:34+08:00
+incr-stats-restored rc=0 dur=44.9s mode=incr=1 key=stats 2026-11-30T11:23:20+08:00
+incr-stats-bodyedit rc=0 dur=33.8s mode=incr=1 key=stats 2026-11-30T11:23:54+08:00
+incr-stats-titleedit rc=0 dur=34.9s mode=incr=1 key=stats 2026-11-30T11:24:29+08:00
+incr-full-establish rc=0 dur=53.0s mode=incr=1 key=full 2026-11-30T11:25:23+08:00
+incr-full-restored rc=0 dur=33.9s mode=incr=1 key=full 2026-11-30T11:25:57+08:00
+incr-full-titleedit rc=1 dur=1.3s mode=incr=1 key=full 2026-11-30T11:25:59+08:00
+incr-full-verify-full(astro-only) rc=0 dur=20.9s mode=incr=1 key=full args= 2026-11-30T11:26:20+08:00
+incr-full-delete rc=1 dur=1.1s mode=incr=1 key=full 2026-11-30T11:26:22+08:00
+incr-full-undelete rc=1 dur=1.0s mode=incr=1 key=full 2026-11-30T11:26:23+08:00
+incr-full-rename rc=1 dur=1.1s mode=incr=1 key=full 2026-11-30T11:26:24+08:00
+incr-full-renameback rc=1 dur=1.2s mode=incr=1 key=full 2026-11-30T11:26:25+08:00
+incr-full-draft rc=1 dur=1.3s mode=incr=1 key=full 2026-11-30T11:26:27+08:00
+incr-full-undraft rc=1 dur=1.2s mode=incr=1 key=full 2026-11-30T11:26:28+08:00
+incr-full-codechange rc=1 dur=1.2s mode=incr=1 key=full 2026-11-30T11:26:30+08:00
+incr-full-configcomment rc=0 dur=39.8s mode=incr=1 key=full 2026-11-30T11:27:10+08:00
+incr-full-configvalue rc=0 dur=43.3s mode=incr=1 key=full 2026-11-30T11:27:53+08:00
+incr-conc2-restored rc=0 dur=35.3s mode=incr=1 key=full 2026-11-30T11:28:29+08:00
+incr-conc2-restored-quick(astro-only) rc=0 dur=20.9s mode=incr=1 key=full args= 2026-11-30T11:28:50+08:00
+race-warm-pre(astro-only) rc=0 dur=25.9s mode=incr=1 key=digest args= 2026-11-30T11:29:17+08:00
+race-a rc=0
+race-b rc=0
+race-after files=296 bytes=25687992
+race-recovery(astro-only) rc=0 dur=21.6s mode=incr=1 key=digest args= 2026-11-30T11:30:06+08:00
+determinism-localeC rc=0 dur=36.2s mode=incr=0 key=none 2026-11-30T11:30:42+08:00
+determinism-localeDefault rc=0 dur=31.6s mode=incr=0 key=none 2026-11-30T11:31:15+08:00
+=== R6 sequence end 2026-11-30T11:31:15+08:00 ===
+s2-full-establish rc=0 dur=81.9s mode=incr=1 key=full 2026-11-30T11:39:40+08:00
+s2-full-restored rc=0 dur=42.5s mode=incr=1 key=full 2026-11-30T11:40:23+08:00
+s2-titleedit rc=0 dur=36.9s mode=incr=1 key=full 2026-11-30T11:41:00+08:00
+s2-titleedit-fullchain rc=0 dur=37.6s mode=incr=1 key=full 2026-11-30T11:41:39+08:00
+s2-delete rc=0 dur=38.8s mode=incr=1 key=full 2026-11-30T11:42:18+08:00
+s2-rename rc=0 dur=55.2s mode=incr=1 key=full 2026-11-30T11:43:14+08:00
+s2-renameback rc=0 dur=48.7s mode=incr=1 key=full 2026-11-30T11:44:03+08:00
+s2-draft rc=0 dur=39.4s mode=incr=1 key=full 2026-11-30T11:44:43+08:00
+s2-undraft rc=0 dur=40.8s mode=incr=1 key=full 2026-11-30T11:45:25+08:00
+s2-codechange rc=0 dur=35.2s mode=incr=1 key=full 2026-11-30T11:46:00+08:00
+s2-digest-establish rc=0 dur=57.9s mode=incr=1 key=digest 2026-11-30T11:46:59+08:00
+s2-digest-bodyedit rc=0 dur=48.9s mode=incr=1 key=digest 2026-11-30T11:47:48+08:00
+s2-digest-bodyedit-fullchain rc=0 dur=38.0s mode=incr=1 key=digest 2026-11-30T11:48:27+08:00
+=== S2 end 2026-11-30T11:48:27+08:00
+s5-edit-establish rc=0 dur=54.1s mode=incr=1 key=full 2026-11-30T11:49:30+08:00
+s5-edit-incremental rc=0 dur=37.1s mode=incr=1 key=full 2026-11-30T11:50:07+08:00
+s5-edit-fullforce rc=0 dur=46.9s mode=incr=1 key=full 2026-11-30T11:50:55+08:00
+s5-edit-fullforce2 rc=0 dur=50.4s mode=incr=1 key=full 2026-11-30T11:51:46+08:00
+s5-slugbase rc=0 dur=38.6s mode=incr=1 key=full 2026-11-30T11:52:25+08:00
+s5-slugrename rc=0 dur=37.3s mode=incr=1 key=full 2026-11-30T11:53:03+08:00
+s5-slugrestore rc=0 dur=43.4s mode=incr=1 key=full 2026-11-30T11:53:47+08:00
+s5-digest-establish rc=1 dur=30.9s mode=incr=1 key=digest 2026-11-30T11:54:19+08:00
+s5-digest-bodyedit rc=0 dur=61.4s mode=incr=1 key=digest 2026-11-30T11:55:20+08:00
+s5-digest-bodyedit-fullforce rc=0 dur=52.7s mode=incr=1 key=digest 2026-11-30T11:56:14+08:00
+s5-detA rc=0 dur=53.1s mode=incr=0 key=digest 2026-11-30T11:57:07+08:00
+s5-detB rc=0 dur=51.2s mode=incr=1 key=digest 2026-11-30T11:57:59+08:00
+=== S5 end 2026-11-30T11:58:00+08:00

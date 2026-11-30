@@ -1,0 +1,113 @@
+diff --git a/astro.config.mjs b/astro.config.mjs
+index ed0c562d..3290f05e 100644
+--- a/astro.config.mjs
++++ b/astro.config.mjs
+@@ -142,6 +142,17 @@ export default defineConfig({
+ 	base: "/",
+ 	trailingSlash: "always",
+ 
++	// R6 research instrumentation (uncommitted experiment patch): env-gated
++	// incrementalBuild + build.concurrency. Without these env vars behavior
++	// equals the frozen baseline.
++	experimental:
++		process.env.R6_INCREMENTAL === "1"
++			? { incrementalBuild: true }
++			: undefined,
++	build: process.env.R6_CONCURRENCY
++		? { concurrency: Number(process.env.R6_CONCURRENCY) }
++		: undefined,
++
+ 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
+ 	fonts: (() => {
+ 		// 禁用字体功能时直接返回空数组，跳过 Astro Font API 集成
+diff --git a/package.json b/package.json
+index e1e32e7b..18a9b563 100644
+--- a/package.json
++++ b/package.json
+@@ -11,6 +11,7 @@
+     "start": "astro dev",
+     "check": "astro check",
+     "build": "npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build --force && npx tsx scripts/prune-pio-assets.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts",
++    "build:r6": "npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build && npx tsx scripts/prune-pio-assets.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts",
+     "preview": "astro preview",
+     "astro": "astro",
+     "type-check": "tsc --noEmit --isolatedDeclarations",
+diff --git a/src/pages/posts/[...slug].astro b/src/pages/posts/[...slug].astro
+index 9059ffec..95cd429e 100644
+--- a/src/pages/posts/[...slug].astro
++++ b/src/pages/posts/[...slug].astro
+@@ -54,14 +54,66 @@ const showPostActionCard = siteConfig.post.share || showSponsorButton;
+ 
+ export async function getStaticPaths() {
+ 	const blogEntries = await getSortedPosts();
+-	return blogEntries.map((entry) => {
+-		// 将 id 转换为 slug（移除扩展名）以匹配路由参数
+-		const slug = removeFileExtension(entry.id);
+-		return {
+-			params: { slug },
+-			props: { entry },
+-		};
+-	});
++	// R6 research instrumentation (uncommitted experiment patch):
++	// R6_KEY_MODE=digest  -> cacheKey = entry.digest (Shirone #191 experiment)
++	// R6_KEY_MODE=stats   -> digest + site-wide stats signature (SiteStats widget)
++	// R6_KEY_MODE=full    -> digest + stats + related + series render inputs
++	// Absent R6_KEY_MODE, no cacheKey is emitted (baseline behavior).
++	const r6KeyMode = process.env.R6_KEY_MODE;
++	let r6StatsSig = "";
++	if (r6KeyMode && r6KeyMode !== "digest") {
++		let totalWords = 0;
++		let lastActivity = 0;
++		for (const post of blogEntries) {
++			const text = (post.body ?? "")
++				.replace(/```[\s\S]*?```/g, "")
++				.replace(/`[^`]*`/g, "")
++				.replace(/\s+/g, " ")
++				.trim();
++			totalWords +=
++				(text.match(/[\u4e00-\u9fa5]/g) || []).length +
++				(text.match(/[a-zA-Z]/g) || []).length;
++			const activity =
++				post.data.updated && post.data.updated > post.data.published
++					? post.data.updated
++					: post.data.published;
++			if (activity && activity.getTime() > lastActivity)
++				lastActivity = activity.getTime();
++		}
++		r6StatsSig = `posts:${blogEntries.length};tw:${totalWords};act:${lastActivity}`;
++	}
++	return Promise.all(
++		blogEntries.map(async (entry) => {
++			// 将 id 转换为 slug（移除扩展名）以匹配路由参数
++			const slug = removeFileExtension(entry.id);
++			const props = { entry };
++			if (r6KeyMode === "digest") {
++				return { params: { slug }, props, cacheKey: String(entry.digest) };
++			}
++			if (r6KeyMode === "stats") {
++				return {
++					params: { slug },
++					props,
++					cacheKey: `${entry.digest}|${r6StatsSig}`,
++				};
++			}
++			if (r6KeyMode === "full") {
++				const related = (await getRelatedPosts(entry, 5))
++					.map((p) => p.id)
++					.join(",");
++				const seriesData = await getSeriesPosts(entry);
++				const seriesSig = seriesData
++					? seriesData.posts.map((p) => `${p.id}:${p.data.title}`).join(",")
++					: "";
++				return {
++					params: { slug },
++					props,
++					cacheKey: `${entry.digest}|${r6StatsSig}|rel:${related}|ser:${seriesSig}`,
++				};
++			}
++			return { params: { slug }, props };
++		}),
++	);
+ }
+ 
+ const { entry } = Astro.props;

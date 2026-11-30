@@ -1,0 +1,43 @@
+$ npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build && npx tsx scripts/prune-pio-assets.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[GITHUB-CARD] Cached 2 repositories (2 refreshed).
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Loaded 33 existing entries from src/constants/lqips.json
+Found 33 images, 0 new to process.
+
+Done! Processed 0/0 new images. Total: 33. Output: src/constants/lqips.json
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[VNDB] Page not enabled, skipping cover download
+11:54:04 [content] Syncing content
+11:54:09 [content] Synced content
+11:54:09 [types] Generated 6.30s
+11:54:09 [build] output: "static"
+11:54:09 [build] mode: "static"
+11:54:09 [build] directory: /home/ian/workspace/r6-runtime/dist/
+11:54:09 [build] Collecting build info...
+11:54:09 [build] ✓ Completed in 6.79s.
+11:54:09 [build] Building static entrypoints...
+11:54:10 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+11:54:17 [astro-icon] Loaded icons from src/icons, fa7-brands, fa7-regular, fa7-solid, material-symbols, mingcute, simple-icons, mdi, svg-spinners
+11:54:17 [assets] Copying fonts (22 files)...
+11:54:18 [ERROR] [vite] ✗ Build failed in 8.72s
+[CannotFetchFontFile] An error occurred while fetching the font file from https://cdn.jsdelivr.net/fontsource/fonts/zen-maru-gothic@5.3.1/latin-400-normal.woff2.
+  Hint:
+    This is often caused by connectivity issues. If the error persists, open an issue at https://github.com/withastro/astro/issues.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/cannot-fetch-font-file/
+  Location:
+    /home/ian/workspace/r6-runtime/node_modules/.pnpm/astro@7.4.13_@astrojs+markdown-remark@7.3.10_supports-color@10.2.2__@types+node@26.4.1__d9627fc707244ddd0f5b445563c8d0d7/node_modules/astro/dist/assets/fonts/infra/cached-font-fetcher.js:33:11
+  Stack trace:
+    at file:///home/ian/workspace/r6-runtime/node_modules/.pnpm/astro@7.4.13_@astrojs+markdown-remark@7.3.10_supports-color@10.2.2__@types+node@26.4.1__d9627fc707244ddd0f5b445563c8d0d7/node_modules/astro/dist/assets/fonts/infra/cached-font-fetcher.js:33:11
+    at async #cache (file:///home/ian/workspace/r6-runtime/node_modules/.pnpm/astro@7.4.13_@astrojs+markdown-remark@7.3.10_supports-color@10.2.2__@types+node@26.4.1__d9627fc707244ddd0f5b445563c8d0d7/node_modules/astro/dist/assets/fonts/infra/cached-font-fetcher.js:17:16)
+    at async file:///home/ian/workspace/r6-runtime/node_modules/.pnpm/astro@7.4.13_@astrojs+markdown-remark@7.3.10_supports-color@10.2.2__@types+node@26.4.1__d9627fc707244ddd0f5b445563c8d0d7/node_modules/astro/dist/assets/fonts/vite-plugin-fonts.js:315:7
+    at async PluginContextImpl.buildEnd (file:///home/ian/workspace/r6-runtime/node_modules/.pnpm/astro@7.4.13_@astrojs+markdown-remark@7.3.10_supports-color@10.2.2__@types+node@26.4.1__d9627fc707244ddd0f5b445563c8d0d7/node_modules/astro/dist/assets/fonts/vite-plugin-fonts.js:312:6)
+    at async plugin.<computed> (file:///home/ian/workspace/r6-runtime/node_modules/.pnpm/rolldown@1.2.19/node_modules/rolldown/dist/shared/bindingify-input-options-BjFSnI07.mjs:2343:12)
+  Caused by:
+  fetch failed
+
+[ELIFECYCLE] Command failed with exit code 1.
