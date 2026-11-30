@@ -108,6 +108,15 @@ t("T12 client module excludes credentials and internal keys", () => {
 	});
 });
 
+t("T12b features.demoPage:false is a real internal switch (route suppressed)", () => {
+	// effective-side assertion: loader applies the override; the injected-route
+	// decision lives in the integration hook (index.mjs astro:config:setup).
+	withFixture("valid.yaml", (d) => {
+		const { effective } = loadThemeConfig(d);
+		eq(effective.features.demoPage, false, "demoPage override not merged");
+	});
+});
+
 t("T13 overlay schema: description/enum/deprecated derived; map required stripped, entity required kept", () => {
 	const o = JSON.stringify(overlaySchema);
 	ok(o.includes('"description"'), "description not derived");

@@ -7,6 +7,18 @@
 [gen] overlay: {"rootProps":["site","profile","nav","features"],"descriptionDerived":true,"enumDerived":true,"deprecatedDerived":true,"defaultDerived":false}
 [gen] effective required kept: ["title","lang","timeZone"]
 suntory-mini-0.0.1.tgz
+PASS  S01 guard refuses relative OUTPUT_DIR (exit 64)
+PASS  S02 guard refuses root / (exit 64)
+PASS  S03 guard refuses home directory ~ expansion (exit 64)
+PASS  S04 guard refuses the evidence tree itself (exit 64)
+PASS  S05 guard refuses path-traversal escape …/../../ (exit 64)
+PASS  S06 guard refuses symlink escape: link inside root → outside target
+PASS  S07 guard accepts nested dir inside allowed root
+PASS  S08 default mode: no OUTPUT_DIR arg → inside mktemp root (integration)
+
+8 passed, 0 failed
+(node:2787506) Warning: mkdtemp() templates ending with X are not portable. For details see: https://nodejs.org/api/fs.html
+(Use `node --trace-warnings ...` to show where the warning was created)
 PASS  T01 absent suntory.yaml → defaults, source=null
 PASS  T02 empty file → defaults, no crash
 PASS  T03 comments-only file → defaults
@@ -19,6 +31,7 @@ PASS  T09 partial site.title keeps lang/timeZone defaults
 PASS  T10 validateEffective rejects incomplete merged object (required kept)
 PASS  T11 loader does not modify user file (hash stable)
 PASS  T12 client module excludes credentials and internal keys
+PASS  T12b features.demoPage:false is a real internal switch (route suppressed)
 PASS  T13 overlay schema: description/enum/deprecated derived; map required stripped, entity required kept
 PASS  T14 effective schema keeps map-level required
 PASS  T15 YAML alias → rejected
@@ -31,7 +44,7 @@ PASS  T21 top-level sequence → mapping required
 PASS  T22 error path names paths, not secret values
 PASS  T23 pickWhitelisted copies only listed paths
 
-23 passed, 0 failed
+24 passed, 0 failed
 PASS  A: overlay AJV rejects unknown key
 PASS  B: zod strictObject rejects unknown key with path
 PASS  B: plain z.object would SILENTLY strip typos (anti-pattern documented)
@@ -57,7 +70,7 @@ Finding: route B collapses the chain to ONE validation library (no separate gene
 PASS  packed consumer build (astro 7.4.13, tarball)
 PASS  no synthetic secret in dist HTML/JS
 PASS  no synthetic secret in build log
-PASS  client config rendered (我的博客)
+PASS  features.demoPage:false suppresses injected demo route
 PASS  theme-exported content schema used
 PASS  invalid config fails build (exit 1)
 PASS  diagnostic names unknown key
@@ -65,4 +78,4 @@ PASS  no secret in failure diagnostics
 PASS  user file hash unchanged after builds
 PASS  addWatchFile → observed dev restart (VERIFIED_RUNTIME)
 build-verify: 0 failures
-REPRO_OK /tmp/r03-poc-v2-run
+REPRO_OK /tmp/r03-verify-root/run

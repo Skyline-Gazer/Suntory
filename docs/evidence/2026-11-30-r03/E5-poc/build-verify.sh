@@ -18,7 +18,11 @@ HASH_BEFORE=$(sha256sum "$CONSUMER/suntory.yaml" | cut -d' ' -f1)
 if [ $? -ne 0 ]; then fail "packed consumer build"; tail -15 build-ok.log; else pass "packed consumer build (astro 7.4.13, tarball)"; fi
 if grep -rq "$SECRET" "$CONSUMER/dist"; then fail "synthetic secret leaked into dist"; grep -rl "$SECRET" "$CONSUMER/dist" | head; else pass "no synthetic secret in dist HTML/JS"; fi
 if grep -q "$SECRET" build-ok.log; then fail "secret leaked into build log"; else pass "no synthetic secret in build log"; fi
-if grep -q '我的博客' "$CONSUMER/dist/suntory-demo/index.html"; then pass "client config rendered (我的博客)"; else fail "config value not rendered"; fi
+# client config rendered via the injected demo page — only present when the
+# internal demoPage switch is not disabled by the user config
+if grep -q 'demoPage: false' "$CONSUMER/suntory.yaml"; then
+  if [ ! -e "$CONSUMER/dist/suntory-demo/index.html" ]; then pass "features.demoPage:false suppresses injected demo route"; else fail "demo route built despite demoPage:false"; fi
+elif grep -q '我的博客' "$CONSUMER/dist/suntory-demo/index.html"; then pass "client config rendered (我的博客)"; else fail "config value not rendered"; fi
 if grep -q 'Hello' "$CONSUMER/dist/index.html"; then pass "theme-exported content schema used"; else fail "content collection not rendered"; fi
 
 # 2) invalid config → build fails with path diagnostic, no value echo

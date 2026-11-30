@@ -11,7 +11,7 @@ Produced against frozen base `a1732e98` / product baseline `9df2a1a`, committed 
 | `E2-astro-latest-stable.md` | MD | VERIFIED_RUNTIME | Astro 7.4.13 latest-stable verification + official docs facts + runtime PoC findings |
 | `E3-precedents.md` | MD | VERIFIED_STATIC + web fetches | Shirone overlay mechanism, Hugo config model, Starlight glue, Fuwari |
 | `E4-poc/` | dir | VERIFIED_RUNTIME | original isolated PoC (P1–P4), retained for continuity; superseded by E5 for reproduction |
-| `E5-poc/` | dir | VERIFIED_RUNTIME | fresh-directory locked-dependency PoC v2: complete theme + consumer sources, lockfiles, TS/zod schema sources, schema generator, 14 fixtures, assertion suites, pack/install/build scripts, raw logs; `bash repro.sh` → exit 0, 42 PASS, 0 NOT_VERIFIED |
+| `E5-poc/` | dir | VERIFIED_RUNTIME | fresh-directory locked-dependency PoC v2: complete theme + consumer sources, lockfiles, TS/zod schema sources, schema generator, 14 fixtures, assertion suites (loader/merge/YAML/whitelist, schema routes A/B/C, path-safety guard), pack/install/build scripts, raw logs; `bash repro.sh` → exit 0, 51 PASS, 0 NOT_VERIFIED |
 
 ## Inputs referenced (not copied)
 
@@ -21,7 +21,7 @@ Produced against frozen base `a1732e98` / product baseline `9df2a1a`, committed 
 
 ## E5 PoC (reproduction authoritative)
 
-`cd docs/evidence/2026-11-30-r03/E5-poc && bash repro.sh [OUT]` — wipes a fresh directory, `npm ci` both packages from committed lockfiles, generates both JSON Schemas from the TS source, `npm pack` → tarball, installs into the consumer, runs 23 loader/merge/YAML/whitelist assertions, 9 schema-route (A/B/C) assertions, and the packed build + leak + hash + dev-restart verifications. Recorded run: `poc-run.log` (exit 0, 42 PASS, 0 NOT_VERIFIED).
+`cd docs/evidence/2026-11-30-r03/E5-poc && bash repro.sh [OUT]` — wipes a fresh directory (path-guarded: the output root is a private `mktemp -d` staging dir or an explicit `REPRO_ALLOWED_ROOT`; arbitrary caller paths are refused with exit 64, proven by `repro-safety.mjs`, 8 assertions), `npm ci` both packages from committed lockfiles, generates both JSON Schemas from the TS source, `npm pack` → tarball, installs into the consumer, runs 24 loader/merge/YAML/whitelist assertions (incl. the `features.demoPage:false` internal switch), 8 path-safety guard assertions, 9 schema-route (A/B/C) assertions, and the packed build + leak + hash + dev-restart + route-suppression verifications. Recorded run: `poc-run.log` (exit 0, 51 PASS, 0 NOT_VERIFIED, REPRO_OK).
 
 Key corrections proven: overlay schema strips required only in config maps while entity array items keep required; effective schema keeps completeness required; astro dev restart verified via `astro dev logs`; synthetic secret absent from dist/logs/errors; user file hash unchanged; zod `strictObject` vs `z.object` typo behavior measured.
 

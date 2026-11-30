@@ -1,6 +1,6 @@
 # E5 — Reproducible PoC v2 (R3 closeout D2–D7)
 
-Fresh-directory, locked-dependency PoC. **Does not depend on the earlier `/tmp/r03-poc`.** Location of committed sources: `docs/evidence/2026-11-30-r03/E5-poc/`. One-command reproduction: `bash repro.sh [OUT_DIR]` (default `/tmp/r03-poc-v2-run`; wiped each run). This run: 2026-11-30, output log `poc-run.log`, exit 0, 42 PASS lines, 0 NOT_VERIFIED.
+Fresh-directory, locked-dependency PoC. **Does not depend on the earlier `/tmp/r03-poc`.** Location of committed sources: `docs/evidence/2026-11-30-r03/E5-poc/`. One-command reproduction: `bash repro.sh [OUT_DIR]` (default: a private `mktemp -d` root, wiped each run; a caller-supplied OUT_DIR is accepted only inside `REPRO_ALLOWED_ROOT` — arbitrary paths are refused with exit 64, proven by `repro-safety.mjs`). This run: 2026-11-30, output log `poc-run.log`, exit 0, 51 PASS lines, 0 NOT_VERIFIED.
 
 ## What is committed (complete source, no prebuilt node_modules)
 
@@ -16,15 +16,16 @@ Fresh-directory, locked-dependency PoC. **Does not depend on the earlier `/tmp/r
 | `theme/src/collections-schema.mjs` | theme-exported collection zod schema for user `content.config.ts` |
 | `consumer/{package.json,package-lock.json,astro.config.mjs,src/...}` | pinned `astro@7.4.13` + packed tarball consumer, `file:./vendor/...` |
 | `fixtures/` | 14 YAML fixtures (valid, empty, comments-only, bad key/enum/empty/item, alias, merge-key, custom tag, multi-doc, duplicate key, tabs, top-level sequence) |
-| `run-tests.mjs`, `d7-compare.mjs`, `build-verify.sh`, `repro.sh` | assertion suites and orchestration (non-zero on unexpected results) |
+| `run-tests.mjs`, `d7-compare.mjs`, `build-verify.sh`, `repro-safety.mjs`, `repro.sh` | assertion suites and orchestration (non-zero on unexpected results); `repro-safety.mjs` = path-guard negative tests for `repro.sh`'s OUTPUT_DIR handling |
 | `poc-run.log`, `build-ok.log`, `build-bad.log`, `dev-before.log`, `dev-after.log` | raw outputs of the recorded run |
 
 ## Actual results (this run)
 
 - Schema metadata derivation: `description: true`, `enum: true`, `deprecated: true`, **`default: false`** from plain TS types → defaults kept in loader only (single home). `effective` keeps `site.required=["title","lang","timeZone"]`; overlay strips map-level required while `["label","url"]` stays required in entity items.
-- `run-tests.mjs`: **23/23 assertions PASS** (T01 no config, T02 empty, T03 comments-only, T04–T07 invalid cases, T08 array replace, T09 nested merge, T10 post-merge completeness, T11 user-file hash invariant, T12 client whitelist isolation, T13/T14 metadata + required split, T15–T21 YAML hardening, T22 error-path leak, T23 whitelist selectivity).
+- `run-tests.mjs`: **24/24 assertions PASS** (T01 no config, T02 empty, T03 comments-only, T04–T07 invalid cases, T08 array replace, T09 nested merge, T10 post-merge completeness, T11 user-file hash invariant, T12 client whitelist isolation, T12b `features.demoPage:false` internal switch (effective-side; route suppression proven by build), T13/T14 metadata + required split, T15–T21 YAML hardening, T22 error-path leak, T23 whitelist selectivity).
+- `repro-safety.mjs`: **8/8 PASS** — guard refuses relative paths, `/`, `$HOME`, the evidence tree, traversal escapes, symlink escapes; accepts paths inside the allowed root; integration run proves a poisoned OUTPUT_DIR cannot delete outside it.
 - `d7-compare.mjs`: **9/9 PASS**; comparison table printed (dependencies, source of truth, overlay semantics, defaults, diagnostics, IDE artifact, non-serializable fields). Key finding: zod `strictObject` is REQUIRED — plain `z.object` silently strips unknown keys (verified). Route B needs no generator and no AJV while still emitting IDE JSON Schema via `z.toJSONSchema`; route C is redundant unless AJV-specific keywords are needed. No global verdict — candidate tradeoff for R4/owner.
-- `build-verify.sh`: packed tarball install + `astro build` green; synthetic secret `SUPERSECRET_ALPHA_42` absent from `dist/`, build log, failure log; unknown key fails build with path diagnostic; user file hash unchanged; **dev restart VERIFIED_RUNTIME** via `astro dev logs` (`Configuration file updated. Restarting...`, `server restarted.`) after touching `suntory.yaml`.
+- `build-verify.sh`: packed tarball install + `astro build` green; synthetic secret `SUPERSECRET_ALPHA_42` absent from `dist/`, build log, failure log; unknown key fails build with path diagnostic; user file hash unchanged; **`features.demoPage:false` suppresses the injected `/suntory-demo` route** (10/10 PASS); **dev restart VERIFIED_RUNTIME** via `astro dev logs` (`Configuration file updated. Restarting...`, `server restarted.`) after touching `suntory.yaml`.
 - Environment: Node v24.22.3, npm 10.34.9, astro 7.4.13, yaml 2.9.1, ajv 8.20.0, zod 4.6.7, ts-json-schema-generator 2.10.0.
 
 ## Caveats / NOT_VERIFIED (unchanged from R3 report §9)
