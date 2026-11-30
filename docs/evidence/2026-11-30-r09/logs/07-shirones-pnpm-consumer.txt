@@ -1,0 +1,95 @@
+# Real packed consumer: shirones 0.1.6 (pnpm)
+
+## info after upgrade
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1mShirone[0m · package manager
+[2m  shirones uses pnpm@12.18.0 — the version shipped with this release.
+  `init` sets up pnpm projects only; if npm or yarn is your jam, please migrate manually. Your lockfile, your adventure.
+  If you like the project, give https://github.com/yCENzh/shirones a star. It helps keep the maintainer's terminal pleasantly quiet.[0m
+
+
+[1mShirone project info[0m
+
+[1mPackage[0m
+  package             shirones v0.1.6
+  package root        /tmp/r09-poc/shirones-consumer/node_modules/.pnpm/shirones@0.1.6_@astrojs+check@0.9.12_prettier@3.10.1_typescript@6.0.3__@astrojs+markdow_f5b4c214f1518433b82f86ef778f6197/node_modules/shirones
+  template            [32mpresent[0m
+  manifest            [32mpresent[0m
+  upstream            main@4e7306c9d111
+  built               2026-11-09T14:25:11.344Z (v26.13.0)
+  Node                v24.22.3 / requires >=26.13.0 [31m✗[0m
+
+[1mProject[0m
+  project root        /tmp/r09-poc/shirones-consumer
+  status              [32minitialised[0m
+  package dependency  0.1.6
+  package manager     pnpm (project: pnpm@12.18.0)
+  content             /tmp/r09-poc/shirones-consumer/shirones (65 files; 55 posts, 6 moments)
+  public              120 files
+  backup              none
+
+[1mTheme inventory[0m
+  routes              28 page modules
+  components          148 overridable components
+  layouts             2 overridable layouts
+  config              34 default modules
+  data                9 data modules
+
+[1mDrift[0m
+  status              [32mup to date[0m
+
+
+## astro check
+10:45:13 [shirones] installed package mode | content: /tmp/r09-poc/shirones-consumer/shirones/content
+10:45:13 [shirones] [overrides] 43 registered (config:34, data:9, components:0, layouts:0)
+10:45:16 [build] Waiting for integration "shirones", hook "astro:config:setup"...
+10:45:16 [shirones] injected 28 routes
+[moment-thumbnails] Reused thumbnail assets for 15 images.
+10:45:17 [vite] Re-optimizing dependencies because lockfile has changed
+10:45:18 [content] Syncing content
+10:45:19 [content] Synced content
+10:45:19 [types] Generated 2.52s
+10:45:19 [check] Getting diagnostics for Astro files in /tmp/r09-poc/shirones-consumer...
+Result (46 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+CHECK_EXIT=0
+
+## build after upgrade (cache warm)
+10:46:01   ▶ /_astro/cover.CgGywNHJ_C48e5.webp (reused cache entry) (+0ms) (74/77)
+10:46:01   ▶ /_astro/cover.CgGywNHJ_Zalklb.avif (reused cache entry) (+0ms) (75/77)
+10:46:01   ▶ /_astro/cover.CgGywNHJ_L3pys.avif (reused cache entry) (+0ms) (76/77)
+10:46:01   ▶ /_astro/cover.CgGywNHJ_2pRTdk.avif (reused cache entry) (+0ms) (77/77)
+10:46:01 ✓ Completed in 30ms.
+
+10:46:01 [build] ✓ Completed in 25.39s.
+10:46:02 [shirones] pagefind index generated
+10:46:02 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+10:46:02 [build] 47 page(s) built in 36.49s
+10:46:02 [build] Complete!
+elapsed=0:38.67 maxrss=2076208KB
+BUILD_EXIT=0
+74M	dist
+
+## missing content base warning
+10:46:09 [content] Astro config changed
+10:46:09 [content] Clearing content store
+10:46:09 [WARN] [glob-loader] The base directory "/tmp/r09-poc/shirones-consumer/shirones/content/posts/" does not exist.
+10:46:09 [content] Synced content
+10:46:09 [types] Generated 1.75s
+10:46:09 [check] Getting diagnostics for Astro files in /tmp/r09-poc/shirones-consumer...
+Result (46 files): 
+CHECK_EXIT=0
+
+## base handling static search
+node_modules/shirones/src/config/navBarConfig.ts:211:		let base: NavBarLink | null = null;
+node_modules/shirones/src/config/siteConfig.ts:14:	base: "/",
+node_modules/shirones/src/utils/config-overlay.ts:24:function deepMerge(base: unknown, override: unknown): unknown {
+node_modules/shirones/src/utils/license-utils.ts:12:	base: LicenseConfig,
+node_modules/shirones/src/utils/nav-utils.ts:66:	const rawBase = baseUrlOverride ?? import.meta.env?.BASE_URL ?? "/";
+node_modules/shirones/src/utils/url-utils.ts:118:		return baseUrlOverride ?? import.meta.env?.BASE_URL ?? "/";
+node_modules/shirones/src/utils/url-utils.ts:131:	const baseUrl = baseUrlOverride ?? import.meta.env?.BASE_URL ?? "/";
+node_modules/shirones/index.js:2526:          base: siteConfig?.base ?? "/",

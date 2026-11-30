@@ -1,0 +1,71 @@
+# npm consumer: declared peer dependencies and build failure
+
+## 1. Missing declared peers (node_modules still contains them; check is declaration-based)
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> shirones-npm@1.0.0 build
+> astro build
+
+10:46:21 [WARN] [shirones] @astrojs/check not declared — only `astro check` needs it — `build` and `dev` do not. This only affects `astro check` and editor tooling; the build is unaffected.
+10:46:21 [WARN] [shirones] typescript not declared — only `astro check` needs it — `build` and `dev` do not. This only affects `astro check` and editor tooling; the build is unaffected.
+10:46:21 [ERROR] [shirones] 4 required dependencies are unusable in this project:
+  - not declared: astro
+    the project's `astro.config.mjs` imports it
+  - not declared: svelte
+    `@astrojs/svelte` (which `astro.config.mjs` imports) declares `svelte` a peer dependency, so it must resolve from the project root
+  - not declared: @astrojs/svelte
+    `astro.config.mjs` imports it to register the integration, so it must resolve from the project root
+  - not declared: sharp
+    Astro's image service imports it from the project root, and its native bindings must be version-matched
+  pnpm prints an unmet peer warning for these, but it does not say that the
+  build will fail. Install them, or run `npx shirones init --update`:
+    npm install astro@^7.4.5 svelte@^5.57.3 @astrojs/svelte@^9.1.2 sharp@^0.35.5
+10:46:21 [ERROR] [shirones] An unhandled error occurred while running the "astro:config:setup" hook
+[shirones] the project is missing dependencies the theme requires — see the error above for the list and the install command.
+  Location:
+    /tmp/r09-poc/shirones-npm/node_modules/shirones/index.js:2414:17
+  Stack trace:
+    at astro:config:setup (file:///tmp/r09-poc/shirones-npm/node_modules/shirones/index.js:2414:17)
+    at withTakingALongTimeMsg (file:///tmp/r09-poc/shirones-npm/node_modules/astro/dist/integrations/hooks.js:23:16)
+    at time (file:///tmp/r09-poc/shirones-npm/node_modules/@astrojs/internal-helpers/dist/timings.js:31:24)
+    at runHookConfigSetup (file:///tmp/r09-poc/shirones-npm/node_modules/astro/dist/integrations/hooks.js:140:39)
+    at async AstroBuilder.run (file:///tmp/r09-poc/shirones-npm/node_modules/astro/dist/core/build/index.js:215:21)
+EXIT=1
+
+## 2. Declared peers present, full npm build
+10:46:24 [shirones] [fonts] collected 1914 unique characters
+10:46:24 [shirones] [fonts] Yozai-Medium: reused cached subset
+10:46:27 [build] Waiting for integration "shirones", hook "astro:config:setup"...
+10:46:27 [shirones] injected 28 routes
+[moment-thumbnails] Reused thumbnail assets for 15 images.
+10:46:28 [vite] Re-optimizing dependencies because lockfile has changed
+10:46:29 [content] Syncing content
+10:46:30 [content] Synced content
+10:46:30 [types] Generated 2.29s
+10:46:30 [build] output: "static"
+10:46:30 [build] mode: "static"
+10:46:30 [build] directory: /tmp/r09-poc/shirones-npm/dist/
+10:46:30 [build] Collecting build info...
+10:46:30 [build] ✓ Completed in 6.38s.
+10:46:30 [build] Building static entrypoints...
+10:46:36 [assets] Copying fonts (4 files)...
+10:46:38 [vite] ✓ built in 7.97s
+10:46:46 [WARN] [vite] [plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 1000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+10:46:46 [vite] ✓ built in 7.93s
+10:46:46 [build] Rearranging server assets...
+
+ generating static routes 
+Cannot find module '/tmp/r09-poc/shirones-npm/node_modules/@material/material-color-utilities/dynamiccolor/dynamic_color' imported from /tmp/r09-poc/shirones-npm/node_modules/@material/material-color-utilities/dynamiccolor/color_spec_2025.js
+  Stack trace:
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at Ke (file:///tmp/r09-poc/shirones-npm/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at customizationHookResolve (file:///tmp/r09-poc/shirones-npm/node_modules/vite/dist/node/module-runner.js:1022:9)
+Command exited with non-zero status 1
+elapsed=0:25.71 maxrss=1538320KB
+EXIT=1

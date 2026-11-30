@@ -1,0 +1,98 @@
+// shirones template astro.config.mjs
+import { defineConfig } from "astro/config";
+import shirones from "shirones";
+
+// Site-level settings (site URL, base, title, theme colour, fonts, …) live in
+// `shirones/config/` so they stay typed and version-controlled with your
+// content. This file only wires the theme in.
+export default defineConfig({
+  integrations: [
+    shirones({
+      // Override individual components by mirroring the theme's structure in
+      // `src/components/`, or point at them explicitly:
+      // components: { "atoms/blog/PostCard": "./src/components/PostCard.astro" },
+    }),
+  ],
+});
+
+// shirones template src/content.config.ts
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { postSchema, momentSchema, specSchema, seriesSchema } from "shirones/collections";
+
+/**
+ * Shirone content collections — inline schemas for full type safety and Astro
+ * typegen support (a schema hidden behind a helper call cannot be
+ * introspected). Edit the `base` paths if you moved the content directory;
+ * the schemas themselves come from the theme.
+ *
+ * Generated from the theme's `src/integration/collections.manifest.json`.
+ */
+const posts = defineCollection({
+	loader: glob({ base: "./shirones/content/posts", pattern: "**/*.{md,mdx}" }),
+	schema: postSchema,
+});
+
+const moments = defineCollection({
+	loader: glob({ base: "./shirones/content/moments", pattern: "**/*.md" }),
+	schema: momentSchema,
+});
+
+const spec = defineCollection({
+	loader: glob({ base: "./shirones/content/spec", pattern: "**/*.{md,mdx}" }),
+	schema: specSchema,
+});
+
+const series = defineCollection({
+	loader: glob({ base: "./shirones/content/series", pattern: "**/*.md" }),
+	schema: seriesSchema,
+});
+
+export const collections = { posts, moments, spec, series } as const;
+
+// shirones template siteConfig.ts (head)
+import type { SiteConfig } from "@/types/config";
+import type {
+	ResolvedTextureOptions,
+	TextureConfig,
+} from "@/types/textureConfig";
+import { withUserConfig } from "@/utils/config-overlay.ts";
+
+/**
+ * 站点核心配置：标题 / 语言 / 主题色（HCT 动态配色）/ 横幅 / 目录 / 进度条 / favicon。
+ * 类型见 src/types/config.ts。
+ */
+export const siteConfig: SiteConfig = withUserConfig("site", {
+	site: "https://shirone.mysqil.com/",
+	base: "/",
+	title: "Shirone",
+	subtitle: "A Material 3 anime blog",
+	// 电脑端顶栏标题与导航内容区域："left" 左对齐，"center" 居中。
+	topAppBar: {
+		contentAlign: "center",
+	},
+	// 显示设置面板控制：配置各项前端切换项的可见性（默认全部开启）。
+	displaySettings: {
+		colorStyle: true, // 是否展示配色风格 9 宫格
+		colorSpec: true, // 是否展示 Color Spec 调色规范切换
+		wallpaperMode: true, // 是否展示页面背景（纯色/横幅）切换
+		layoutMode: true, // 是否展示文章列表布局（列表/网格）切换
+		reduceMotion: true, // 是否展示减少动效切换
+		texture: true, // 是否展示背景纹理选择
+	},
+	lang: "en", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
+	// IANA time zone for precise post and moment timestamps. It is independent of lang.
+	timeZone: "Asia/Shanghai",
+	themeColor: {
+		hue: 315, // Default hue 0-360. 站点设计默认粉紫（偏二次元）；262 紫 / 345 粉 也可选
+		fixed: false, // Hide the theme color picker for visitors
+		// Dynamic Material 3 palette style (TonalSpot/Vibrant/Content/Expressive/Rainbow/FruitSalad/Monochrome/Neutral/Fidelity)
+		style: "tonalSpot",
+		// Design spec version: "2021" (MD3) or "2025" (M3 Expressive)。角色集一致，
+		// 差异仅在调色板派生（库的 colorSpec 静态为 2025 委托）
+		spec: "2025",
+	},
+	// 默认页面背景模式："banner" 使用壁纸横幅，"none" 使用主题纯色。
+	// 访客在“显示设置”中的选择会保存在浏览器中，并覆盖这里的默认值。
+	wallpaperMode: {
+		defaultMode: "banner",

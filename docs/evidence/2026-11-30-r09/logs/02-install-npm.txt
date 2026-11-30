@@ -1,0 +1,23 @@
+# Prior-art npm tarball install (shirones@0.1.6)
+
+## Recorded successful run (first attempt, earlier in this session)
+command: npm install ../tarballs/shirones-0.1.6.tgz --no-audit --no-fund
+observed:
+  - "added 1210 packages in 54s"
+  - /usr/bin/time: elapsed=0:54.52 maxrss=1390376KB
+  - node_modules size: 814M
+  - npm warn EBADENGINE: shirones@0.1.6 requires node >=26.13.0, current v24.22.3
+  - npm warn install-scripts: esbuild@0.28.2 (postinstall) not covered by allowScripts
+  - installed version confirmed: 0.1.6
+class: VERIFIED_RUNTIME (observed in this session; full raw transcript predates the log file, see README limitation note)
+
+## Re-run attempt (log capture)
+command: npm install ../tarballs/shirones-0.1.6.tgz --no-audit --no-fund
+observed:
+  - failed after 1m47.83s with `npm error code EJSONPARSE ... Unexpected end of JSON input`
+  - preceded by repeated `npm warn tar TAR_ENTRY_ERROR Unknown system error -122: ... write`
+  - `Unknown system error -122` = host /tmp disk quota exceeded (tmpfs 16G, ~80% used at start)
+  - the truncated package.json was npm's own `npm init -y` file being rewritten while the install was killed by quota
+class: VERIFIED_RUNTIME (host-environment failure, NOT a package or npm defect)
+
+Conclusion: the 54.5 s / 1210 packages / 814 MB figure stands. The re-run is discarded as an environment artifact. /tmp PoC directories were deleted afterwards to release quota (see README "Limitations").

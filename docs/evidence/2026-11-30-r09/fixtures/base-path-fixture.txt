@@ -1,0 +1,18 @@
+// Base-path fixture used by the R9 PoC.
+import { defineConfig } from "astro/config";
+export default defineConfig({
+  site: "https://example.github.io",
+  base: "/my-blog",
+  trailingSlash: "always",
+});
+
+// src/pages/index.astro
+---
+const base = import.meta.env.BASE_URL;
+---
+<html><head><title>Base PoC</title></head><body>
+<h1>Base path</h1>
+<a id="relative" href={`${base}about/`}>about</a>
+<a id="hardcoded" href="/about/">hardcoded</a>
+<img src={`${base}favicon.svg`} alt="logo" />
+</body></html>

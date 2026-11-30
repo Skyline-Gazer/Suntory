@@ -1,0 +1,59 @@
+# Content diagnostics PoC against the Matrix v2 posts schema
+
+## 1. Firefly-compatible frontmatter
+10:44:37 ✓ Completed in 80ms.
+
+10:44:37 [build] ✓ Completed in 658ms.
+10:44:37 [build] 1 page(s) built in 2.85s
+10:44:37 [build] Complete!
+EXIT=0
+
+## 2. Hugo-style frontmatter (date/lastmod/categories)
+
+  published**: **published: Required
+
+  Hint:
+    See https://docs.astro.build/en/guides/content-collections/ for more information on content schemas.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/invalid-content-entry-data-error/
+  Location:
+    /tmp/r09-poc/astro-schema-poc/src/content/posts/hugo.md:0:0
+  Stack trace:
+    at getEntryData (/tmp/r09-poc/astro-schema-poc/node_modules/astro/dist/content/utils.js:83:15)
+    at async eval (/tmp/r09-poc/astro-schema-poc/node_modules/astro/dist/content/loaders/glob.js:231:6)
+EXIT=1
+
+## 3. Unknown frontmatter key
+10:44:46 ✓ Completed in 133ms.
+
+10:44:46 [build] ✓ Completed in 721ms.
+10:44:46 [build] 1 page(s) built in 2.47s
+10:44:46 [build] Complete!
+EXIT=0
+0
+
+## 4. Duplicate slug, two clean builds
+10:44:49 [build] ✓ Completed in 603ms.
+10:44:49 [build] 1 page(s) built in 2.04s
+10:44:49 [build] Complete!
+run=1 EXIT=0
+routes:
+dist/posts/same-slug/index.html
+winner:
+<title>Dup B</title>
+10:44:53 [build] ✓ Completed in 552ms.
+10:44:53 [build] 1 page(s) built in 2.07s
+10:44:53 [build] Complete!
+run=2 EXIT=0
+routes:
+dist/posts/same-slug/index.html
+winner:
+<title>Dup A</title>
+
+## 5. Locale suffix filenames
+10:44:57 [build] ✓ Completed in 742ms.
+10:44:57 [build] 2 page(s) built in 2.17s
+10:44:57 [build] Complete!
+EXIT=0
+dist/posts/hello/index.html
+dist/posts/helloja/index.html

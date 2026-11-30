@@ -1,0 +1,69 @@
+# Fresh Astro consumer install/build: npm vs pnpm
+
+## npm install (clean copy, no lockfile)
+
+added 188 packages in 14s
+elapsed=0:14.09 maxrss=517316KB
+EXIT=0
+node_modules=166M
+lockfile=3
+## npm build
+10:46:39 [build] ✓ Completed in 659ms.
+10:46:39 [build] 1 page(s) built in 983ms
+10:46:39 [build] Complete!
+elapsed=0:02.69
+EXIT=0
+
+## pnpm install (clean copy, no lockfile)
+dependencies:
++ astro 7.4.13
+
+Done in 4.1s using pnpm v10.34.9
+elapsed=0:04.40 maxrss=535856KB
+EXIT=0
+node_modules=157M
+lockfile=lockfileVersion: '9.0'
+## pnpm build
+10:46:47 [build] ✓ Completed in 559ms.
+10:46:47 [build] 1 page(s) built in 982ms
+10:46:47 [build] Complete!
+elapsed=0:03.38
+EXIT=0
+
+## base path build
+10:46:49 [build] ✓ Completed in 439ms.
+10:46:49 [build] 1 page(s) built in 581ms
+10:46:49 [build] Complete!
+EXIT=0
+dist/index.html:
+<!DOCTYPE html><html><head><title>Base PoC</title></head><body><h1>Base path</h1><a id="relative" href="/my-blog/about/">about</a><a id="hardcoded" href="/about/">hardcoded</a><img src="/my-blog/favicon.svg" alt="logo"></body></html>
+## npm ci (from clean cwd lockfile)
+npm error code EUSAGE
+npm error
+npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+npm error
+npm error Missing: @img/sharp-linuxmusl-x64@ from lock file
+npm error
+npm error Clean install a project
+npm error
+npm error Usage:
+npm error npm ci
+EXIT=1
+
+## pnpm frozen lockfile (generated lockfile)
+dependencies:
++ astro 7.4.13
+
+Done in 1.3s using pnpm v10.34.9
+EXIT=0
+
+## pnpm frozen mismatch
+ ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-lockfile" because pnpm-lock.yaml is not up to date with <ROOT>/package.json
+
+Note that in CI environments this setting is true by default. If you still need to run install in such cases, use "pnpm install --no-frozen-lockfile"
+
+  Failure reason:
+  specifiers in the lockfile don't match specifiers in package.json:
+* 1 dependencies were added: is-number@7.0.0
+
+EXIT=1

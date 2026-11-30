@@ -1,0 +1,79 @@
+# shirones init from a completely empty folder
+
+## command
+node /tmp/r09-poc/shirones-pkg/package/bin/cli.mjs init
+
+
+[1mShirone[0m · package manager
+[2m  shirones uses pnpm@12.18.0 — the version shipped with this release.
+  `init` sets up pnpm projects only; if npm or yarn is your jam, please migrate manually. Your lockfile, your adventure.
+  If you like the project, give https://github.com/yCENzh/shirones a star. It helps keep the maintainer's terminal pleasantly quiet.[0m
+
+
+[1mShirone[0m · initialising project
+[32m✓[0m shirones (108 files)
+[32m✓[0m public (120 files)
+[32m✓[0m root files (6 added)
+[32m✓[0m src/content.config.ts
+[32m✓[0m astro.config.mjs
+[32m✓[0m tsconfig.json
+[32m✓[0m package.json (created)
+[32m✓[0m pnpm-workspace.yaml
+[36m›[0m installing dependencies with pnpm@12.18.0 --no-frozen-lockfile
+[36m›[0m pnpm 10.34.9 differs from pnpm@12.18.0; using Corepack
+[WARN] The store at /home/ian/.local/share/pnpm/store/v11 is not used because packages cannot be hard linked from it into this project. Using the store at /tmp/.pnpm-store/v11 instead. Set storeDir to choose the store.
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /tmp/.pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+[WARN] 6 deprecated subdependencies found: @babel/plugin-proposal-class-properties@7.12.1, glob@7.2.3, inflight@1.0.6, rollup-plugin-terser@7.0.2, sourcemap-codec@1.4.8, stable@0.1.8
+Packages: +1148
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1148, reused 1158, downloaded 1, added 1148, done
+
+dependencies:
++ @astrojs/check 0.9.12
++ @astrojs/svelte 9.1.6
++ astro 7.4.13
++ sharp 0.35.6
++ shirones 0.1.6
++ svelte 5.59.2
++ typescript 6.0.3
+
+Done in 1.6s using pnpm v12.18.0
+
+[32m[1mDone.[0m 55 example content files installed.
+
+[1mProject layout[0m
+  astro.config.mjs          the only Astro config
+  src/content.config.ts     inline collection schemas (postSchema, momentSchema, specSchema)
+  src/components/           drop a file here to override a theme component
+  src/layouts/              …same for layouts
+  shirones/config/            site configuration (TypeScript, fully typed)
+  shirones/config/data/       friends, projects, skills, timeline, …
+  shirones/content/           posts, moments, about
+  public/                   static assets
+
+[1mNext[0m
+  [2mpnpm dev[0m
+  [2mIf that fails: corepack pnpm dev[0m
+  [2mIf that also fails: npx --yes pnpm@12.18.0 dev[0m
+
+EXIT=0
+
+## files
+./.gitignore
+./.npmrc
+./AGENTS.md
+./README.md
+./astro.config.mjs
+./frontmatter.json
+./node_modules/.modules.yaml
+./node_modules/.pnpm-workspace-state-v1.json
+./package.json
+./pagefind.yml
+./pnpm-lock.yaml
+./pnpm-workspace.yaml
+./src/content.config.ts
+./tsconfig.json
+node_modules=745M
+content=65

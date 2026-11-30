@@ -1,0 +1,13 @@
+# Local dev server (Astro 7.4.13, base=/my-blog)
+
+## HTTP
+200 text/html
+<!DOCTYPE html><html><head><title>Base PoC</title><script type="module" src="/@vite/client"></script><script type="module" src="/@id/astro/runtime/client/dev-toolbar/entrypoint.js"></script><script>window.__astro_dev_toolbar__ = {"root":"/tmp/r09-poc/astro-minimal/","version":"7.4.13","debugInfo":"Astro                    v7.4.13\nNode                     v24.22.3\nSystem                   Linux (
+
+## server log
+
+## astro preview (base=/my-blog)
+200 text/html
+<!DOCTYPE html><html><head><title>Base PoC</title></head><body><h1>Base path</h1><a id="relative" href="/my-blog/about/">about</a><a id="hardcoded" href="/about/">hardcoded</a><img src="/my-blog/favicon.svg" alt="logo"></body></html>
+
+## preview server log
