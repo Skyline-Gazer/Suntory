@@ -537,7 +537,11 @@ errata = [
 write_tsv(os.path.join(OUT, 'errata-disposition.tsv'), errata, ['errata_id', 'title', 'disposition', 'evidence', 'stats'])
 
 # SHA256SUMS over the outputs (frozen inputs keep their own SHA256SUMS).
-out_files = sorted(f for f in os.listdir(OUT) if os.path.isfile(os.path.join(OUT, f)))
+out_files = sorted(
+    os.path.relpath(os.path.join(dirpath, f), OUT)
+    for dirpath, dirs, files in os.walk(OUT) for f in files
+    if os.path.relpath(os.path.join(dirpath, f), OUT) != 'SHA256SUMS'
+    and not os.path.relpath(os.path.join(dirpath, f), OUT).startswith('frozen-inputs/'))
 with open(os.path.join(OUT, 'SHA256SUMS'), 'w', encoding='utf-8') as f:
     for name in out_files:
         if name == 'SHA256SUMS':

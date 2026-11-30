@@ -290,7 +290,11 @@ ck('V-36', 'errata stats consistent with recomputation',
    and stats['P4-E-P3-03']['retained_direct_defect_edges'] == len(rec_kept), stats)
 
 # regenerate SHA256SUMS over all outputs (validation.json now present), then verify below
-out_files = sorted(f for f in os.listdir(HERE) if os.path.isfile(os.path.join(HERE, f)))
+out_files = sorted(
+    os.path.relpath(os.path.join(dirpath, f), HERE)
+    for dirpath, dirs, files in os.walk(HERE) for f in files
+    if os.path.relpath(os.path.join(dirpath, f), HERE) != 'SHA256SUMS'
+    and not os.path.relpath(os.path.join(dirpath, f), HERE).startswith('frozen-inputs/'))
 with open(os.path.join(HERE, 'SHA256SUMS'), 'w', encoding='utf-8') as f:
     for name in out_files:
         if name != 'SHA256SUMS':
