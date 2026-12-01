@@ -84,8 +84,7 @@ assert_contains "rss-protected-title-only" dist/en/rss.xml "Protected Post"
 assert_not_contains "llms-excludes-unlisted" dist/en/llms.txt "Unlisted Post"
 assert_not_contains "llms-full-excludes-protected" dist/en/llms-full.txt "Protected Post"
 assert_not_contains "llms-full-excludes-protected-body" dist/en/llms-full.txt "Protected body must never"
-assert_not_contains "mirror-protected-absent" dist/en/posts/protected.md "Protected body must never"
-assert_not_contains "no-secret-in-dist" "$LOGS/c1-dist-secret-scan.txt" "poc-secret"
+assert_no_file "mirror-protected-absent" dist/en/posts/protected.md
 grep -R "Protected body must never\|poc-secret" dist > "$LOGS/c1-dist-secret-scan.txt" 2>&1 || true
 assert_not_contains "no-protected-body-in-dist" "$LOGS/c1-dist-secret-scan.txt" "Protected body must never"
 assert_not_contains "no-secret-in-dist-scan" "$LOGS/c1-dist-secret-scan.txt" "poc-secret"
