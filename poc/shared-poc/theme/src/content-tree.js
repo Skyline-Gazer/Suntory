@@ -1,8 +1,9 @@
-// Build-time fail-closed checks that Astro's content layer does not guarantee:
-// duplicate ids, reserved slugs, symlinks, unreadable files and legacy encrypted containers.
-// Astro 7 can silently pick a duplicate winner, so this check runs before routes are injected.
+// Build-time fail-closed checks: legacy protected/encrypted content, duplicates,
+// reserved slugs, unknown taxonomy terms, invalid time metadata and unsafe files.
 import fs from "node:fs";
 import path from "node:path";
+import { parse as parseYaml } from "yaml";
+import { parseInstant } from "./dates.js";
 import { slugify } from "./slug.js";
 
 const RESERVED = new Set([
@@ -19,14 +20,22 @@ const RESERVED = new Set([
   "llms-full.txt",
 ]);
 
+const LEGACY_KEYS = ["password", "encrypted", "cipher"];
 const LEGACY_BODY = /:::\s*encrypt\b/i;
-const LEGACY_FRONTMATTER = /^(?:encrypted|cipher)\s*:/m;
 
-function walk(root, dir) {
-  const absolute = path.join(root, dir);
-  if (!fs.existsSync(absolute)) {
-    throw new Error(`[CONTENT_ROOT_MISSING] path=${dir} expected=directory actual=absent fix=create the directory or configure the content root`);
+function frontmatterOf(text) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  if (!match) return {};
+  const parsed = parseYaml(match[1]);
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("frontmatter must be a mapping");
   }
+  return parsed;
+}
+
+function walk(root, dir, errors) {
+  const absolute = path.join(root, dir);
+  if (!fs.existsSync(absolute)) return null;
   const files = [];
   const stack = [absolute];
   while (stack.length > 0) {
@@ -34,7 +43,8 @@ function walk(root, dir) {
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
       const file = path.join(current, entry.name);
       if (entry.isSymbolicLink()) {
-        throw new Error(`[CONTENT_SYMLINK] path=${path.relative(root, file)} expected=regular file inside the content root actual=symlink fix=replace the symlink with a regular file`);
+        errors.push(`[CONTENT_SYMLINK] path=${path.relative(root, file)} expected=regular file inside the content root actual=symlink fix=replace the symlink with a regular file`);
+        continue;
       }
       if (entry.isDirectory()) stack.push(file);
       else if (entry.isFile() && /\.(md|mdx|markdown)$/i.test(entry.name)) files.push(file);
@@ -43,35 +53,65 @@ function walk(root, dir) {
   return files.sort();
 }
 
-function frontmatter(text) {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
-  return match ? match[1] : "";
+function localeFromRelative(relative, config) {
+  const first = relative.split("/")[0];
+  return config.locales.supported.includes(first) && first !== config.locales.default ? first : config.locales.default;
 }
 
-function declaredSlug(text) {
-  const match = /^slug\s*:\s*["']?([^"'\r\n]+?)["']?\s*$/m.exec(frontmatter(text));
-  return match ? match[1].trim() : undefined;
-}
-
-function identity(file, contentRoot, { locales, defaultLocale }) {
-  const relative = path.relative(contentRoot, file).replaceAll("\\", "/");
+function storageIdFromRelative(relative, config) {
+  const locale = localeFromRelative(relative, config);
   const withoutExt = relative.replace(/\.(md|mdx|markdown)$/i, "");
   const segments = withoutExt.split("/").filter((segment) => segment !== "index");
-  let lang = defaultLocale;
-  let scoped = segments;
-  if (segments.length > 1 && locales.includes(segments[0])) {
-    lang = segments[0];
-    scoped = segments.slice(1);
-  }
-  const slug = scoped.map(slugify).filter(Boolean).join("/");
-  return lang === defaultLocale ? slug : `${lang}/${slug}`;
+  const scoped =
+    segments.length > 1 && config.locales.supported.includes(segments[0]) && segments[0] !== config.locales.default
+      ? segments.slice(1)
+      : segments;
+  const base = scoped.map(slugify).filter(Boolean).join("/");
+  return locale === config.locales.default ? base : `${locale}/${base}`;
 }
 
-export function assertContentTree({ root, locales, defaultLocale, postsDir = "content/posts" }) {
-  const files = walk(root, postsDir);
-  const seen = new Map();
-  const errors = [];
+function urlIdFrom(relative, data, config) {
+  const locale = localeFromRelative(relative, config);
+  const storageId = storageIdFromRelative(relative, config);
+  const slug = data.slug ? String(data.slug) : storageId;
+  return locale === config.locales.default ? slug : `${locale}/${slug}`;
+}
 
+function checkDates(data, relative, config, errors, { requirePublished = true } = {}) {
+  for (const [key, endOfDay] of [
+    ["published", false],
+    ["updated", false],
+    ["expiresAt", true],
+  ]) {
+    if (data[key] === undefined) continue;
+    try {
+      parseInstant(data[key], { timeZone: config.site.timeZone, endOfDay });
+    } catch (error) {
+      errors.push(`[${error.code}] path=${relative} field=${key} fix=${error.code === "TIME_AMBIGUOUS" ? "add Z or an explicit offset" : "use YYYY-MM-DD or an explicit ISO timestamp"}`);
+    }
+  }
+  if (requirePublished && data.published === undefined) {
+    errors.push(`[CONTENT_DATE_MISSING] path=${relative} field=published expected=published date fix=add published: YYYY-MM-DD`);
+  }
+}
+
+export function assertContentTree({ root, config }) {
+  const errors = [];
+  const warnings = [];
+  const postsRoot = path.resolve(root, config.content.posts);
+  const pagesRoot = path.resolve(root, config.content.pages);
+
+  if (!fs.existsSync(postsRoot)) {
+    throw new Error(`[CONTENT_ROOT_MISSING] path=${config.content.posts} expected=directory actual=absent fix=create the content root; a missing root never builds silently`);
+  }
+
+  const files = walk(root, config.content.posts, errors) ?? [];
+  if (files.length === 0) {
+    warnings.push(`[CONTENT_EMPTY_ROOT] path=${config.content.posts} expected=content files actual=empty fix=add content or explicitly configure an empty site`);
+  }
+
+  const urlIds = new Map();
+  const storageIds = new Map();
   for (const file of files) {
     const relative = path.relative(root, file).replaceAll("\\", "/");
     let text;
@@ -82,27 +122,87 @@ export function assertContentTree({ root, locales, defaultLocale, postsDir = "co
       continue;
     }
 
-    if (LEGACY_BODY.test(text) || LEGACY_FRONTMATTER.test(frontmatter(text))) {
-      errors.push(`[LEGACY_ENCRYPTED_FAIL_CLOSED] path=${relative} expected=no legacy encrypted container actual=legacy marker found fix=remove the legacy container; no decrypt or downgrade is performed by this candidate`);
+    let data;
+    try {
+      data = frontmatterOf(text);
+    } catch {
+      errors.push(`[CONTENT_FRONTMATTER] path=${relative} expected=valid YAML frontmatter actual=parse error fix=fix the frontmatter; values are not echoed`);
       continue;
     }
 
-    const id = declaredSlug(text) ?? identity(file, path.join(root, postsDir), { locales, defaultLocale });
-    const first = id.split("/")[0];
-    if (RESERVED.has(first)) {
-      errors.push(`[CONTENT_RESERVED_SLUG] path=${relative} expected=non-reserved slug actual=${id} fix=rename the file or frontmatter slug; reserved=${[...RESERVED].join(",")}`);
+    const legacyKey = LEGACY_KEYS.find((key) => Object.hasOwn(data, key));
+    if (legacyKey || LEGACY_BODY.test(text)) {
+      errors.push(`[LEGACY_ENCRYPTED_FAIL_CLOSED] path=${relative} expected=no legacy protected/encrypted content actual=legacy marker fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed`);
+      continue;
     }
 
-    const previous = seen.get(id);
-    if (previous) {
-      errors.push(`[CONTENT_DUPLICATE_ID] id=${id} paths=${previous},${relative} fix=make ids unique; a duplicate id must never be resolved silently`);
+    checkDates(data, relative, config, errors);
+
+    if (data.tags !== undefined && !Array.isArray(data.tags)) {
+      errors.push(`[CONTENT_TAGS] path=${relative} field=tags expected=array of registered term ids actual=${typeof data.tags} fix=use tags: [term-id]`);
     } else {
-      seen.set(id, relative);
+      for (const termId of data.tags ?? []) {
+        if (typeof termId !== "string" || !Object.hasOwn(config.taxonomies.tags, termId)) {
+          errors.push(`[TAXONOMY_UNKNOWN_TERM] path=${relative} term=${String(termId)} expected=registered tag term fix=add the term to taxonomies.tags`);
+        }
+      }
     }
+
+    const relativeToPosts = path.relative(postsRoot, file).replaceAll("\\", "/");
+    const urlId = urlIdFrom(relativeToPosts, data, config);
+    const storageId = storageIdFromRelative(relativeToPosts, config);
+    const first = urlId.split("/")[0];
+    if (RESERVED.has(first)) {
+      errors.push(`[CONTENT_RESERVED_SLUG] path=${relative} expected=non-reserved slug actual=${urlId} fix=rename the file or frontmatter slug`);
+    }
+    if (urlIds.has(urlId)) {
+      errors.push(`[CONTENT_DUPLICATE_ID] id=${urlId} paths=${urlIds.get(urlId)},${relative} fix=make URL ids unique; duplicates must never be resolved silently`);
+    } else {
+      urlIds.set(urlId, relative);
+    }
+    if (storageIds.has(storageId)) {
+      errors.push(`[CONTENT_DUPLICATE_STORAGE_ID] storageId=${storageId} paths=${storageIds.get(storageId)},${relative} fix=make storage paths unique`);
+    } else {
+      storageIds.set(storageId, relative);
+    }
+  }
+
+  if (fs.existsSync(pagesRoot)) {
+    const pageFiles = walk(root, config.content.pages, errors) ?? [];
+    const pageIds = new Map();
+    for (const file of pageFiles) {
+      const relative = path.relative(root, file).replaceAll("\\", "/");
+      let text;
+      try {
+        text = fs.readFileSync(file, "utf8");
+      } catch {
+        errors.push(`[CONTENT_UNREADABLE] path=${relative} expected=readable UTF-8 file actual=read failed fix=fix file permissions`);
+        continue;
+      }
+      let data;
+      try {
+        data = frontmatterOf(text);
+      } catch {
+        errors.push(`[CONTENT_FRONTMATTER] path=${relative} expected=valid YAML frontmatter actual=parse error fix=fix the frontmatter`);
+        continue;
+      }
+      checkDates(data, relative, config, errors, { requirePublished: false });
+      const relativeToPages = path.relative(pagesRoot, file).replaceAll("\\", "/");
+      const id = urlIdFrom(relativeToPages, data, config);
+      if (pageIds.has(id)) {
+        errors.push(`[CONTENT_DUPLICATE_ID] id=${id} paths=${pageIds.get(id)},${relative} fix=make page ids unique`);
+      } else {
+        pageIds.set(id, relative);
+      }
+    }
+  } else {
+    warnings.push(`[CONTENT_PAGES_MISSING] path=${config.content.pages} expected=directory actual=absent fix=create it if the site has standalone pages`);
   }
 
   if (errors.length > 0) {
-    throw new Error(`suntory-theme content tree rejected:\n${errors.join("\n")}`);
+    const error = new Error(`suntory-theme content tree rejected:\n${errors.join("\n")}`);
+    error.diagnostics = errors;
+    throw error;
   }
-  return { files: files.length, ids: seen.size };
+  return { files: files.length, ids: urlIds.size, warnings };
 }

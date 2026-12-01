@@ -1,7 +1,7 @@
 {
   "name": "suntory-theme",
-  "version": "0.0.0-poc.2",
-  "description": "Disposable Shared PoC candidate C2 (upgrade/rollback only); not a product release",
+  "version": "0.0.0-poc.4",
+  "description": "Disposable Shared PoC candidate C2 successor (upgrade/rollback only); not a product release",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -15,9 +15,14 @@
       "types": "./src/collections.d.ts",
       "default": "./src/collections.js"
     },
-    "./lifecycle": "./src/lifecycle.js",
-    "./i18n": "./src/i18n.js",
-    "./config": "./src/config.js",
+    "./config": {
+      "types": "./src/config.d.ts",
+      "default": "./src/config.js"
+    },
+    "./dates": "./src/dates.js",
+    "./identity": "./src/identity.js",
+    "./publication": "./src/publication.js",
+    "./taxonomy": "./src/taxonomy.js",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -30,6 +35,9 @@
     "bin",
     "README.md"
   ],
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
   "peerDependencies": {
     "astro": "^7.4.13"
   },

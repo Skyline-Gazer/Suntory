@@ -1,0 +1,27 @@
+import { parseInstant } from "suntory-theme/dates";
+
+const cases = [
+  ["2020-01-02", { timeZone: "UTC" }, "2020-01-02T00:00:00.000Z", null],
+  ["2020-01-02", { timeZone: "Asia/Tokyo" }, "2020-01-01T15:00:00.000Z", null],
+  ["2020-01-02T00:00:00Z", { timeZone: "Asia/Tokyo" }, "2020-01-02T00:00:00.000Z", null],
+  ["2020-01-02", { timeZone: "Asia/Tokyo", endOfDay: true }, "2020-01-02T15:00:00.000Z", null],
+  ["2020-01-02T00:00:00", { timeZone: "Asia/Tokyo" }, null, "TIME_AMBIGUOUS"],
+  ["not-a-date", { timeZone: "UTC" }, null, "TIME_INVALID"],
+];
+
+let fail = 0;
+for (const [value, options, expected, expectedError] of cases) {
+  try {
+    const actual = parseInstant(value, options).toISOString();
+    if (expectedError || actual !== expected) {
+      console.error("FAIL", value, JSON.stringify(options), actual, expected);
+      fail += 1;
+    } else console.log("PASS", value, JSON.stringify(options), actual);
+  } catch (error) {
+    if (error.code !== expectedError) {
+      console.error("FAIL", value, JSON.stringify(options), error.code, expectedError);
+      fail += 1;
+    } else console.log("PASS", value, JSON.stringify(options), error.code);
+  }
+}
+process.exit(fail ? 1 : 0);

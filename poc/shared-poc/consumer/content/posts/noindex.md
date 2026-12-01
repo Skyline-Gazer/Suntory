@@ -1,8 +1,8 @@
 ---
 title: Noindex Post
-published: 2020-01-08
+published: "2020-01-09"
 noindex: true
-description: Noindex HTML and meta, excluded from sitemap
+description: Noindex direct URL, excluded from discovery
 ---
 
-Noindex body remains readable but must not be indexed.
+Noindex body remains readable at its direct URL but must not be indexed or exported.

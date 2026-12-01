@@ -1,8 +1,8 @@
 ---
 title: Unlisted Post
-published: 2020-01-07
+published: "2020-01-08"
 unlisted: true
-description: Unlisted HTML exists but listings must exclude it
+description: Unlisted is direct-access only
 ---
 
-Unlisted body appears in HTML only.
+Unlisted body appears at its direct URL but never in discovery surfaces.

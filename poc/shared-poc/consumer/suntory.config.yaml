@@ -1,0 +1,29 @@
+site:
+  title: Suntory Shared PoC
+  description: Disposable Shared PoC candidate; not a product release
+  timeZone: UTC
+locales:
+  default: en
+  supported: [en, ja]
+content:
+  root: content
+  posts: content/posts
+  pages: content/pages
+archive:
+  pageSize: 2
+feeds:
+  limit: 20
+taxonomies:
+  tags:
+    ai:
+      label: { en: AI, ja: AI }
+      slug: { en: ai, ja: ai }
+    poc:
+      label: { en: PoC, ja: PoC }
+      slug: { en: poc, ja: poc }
+    cjk:
+      label: { en: CJK, ja: CJK }
+      slug: { en: cjk, ja: cjk }
+    ja-only:
+      label: { en: Japanese only, ja: 日本語のみ }
+      slug: { en: ja-only, ja: ja-only }

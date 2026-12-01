@@ -1,41 +1,43 @@
 // Content-contract factories for the consumer's src/content.config.ts.
-// Content stays in the consumer; the package only supplies the loader and schema.
+// The internal id encodes storageId::urlSlug so path identity survives a slug edit
+// even though Astro's public collection entry does not expose filePath.
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { slugify } from "./slug.js";
 
+function localeOfEntry(entry, { locales, defaultLocale }) {
+  const first = entry.replaceAll("\\", "/").split("/")[0];
+  return locales.includes(first) && first !== defaultLocale ? first : defaultLocale;
+}
+
 export function makeGenerateId({ locales, defaultLocale }) {
   return ({ entry, data }) => {
-    if (data.slug) return String(data.slug);
+    const locale = localeOfEntry(entry, { locales, defaultLocale });
     const withoutExt = entry.replace(/\.(md|mdx|markdown)$/i, "");
     const segments = withoutExt.split("/").filter((segment) => segment !== "index");
-    let lang = defaultLocale;
-    let scoped = segments;
-    if (segments.length > 1 && locales.includes(segments[0])) {
-      lang = segments[0];
-      scoped = segments.slice(1);
-    }
-    const slug = scoped.map(slugify).filter(Boolean).join("/");
-    if (!slug) {
+    const scoped = segments.length > 1 && locales.includes(segments[0]) && segments[0] !== defaultLocale ? segments.slice(1) : segments;
+    const storageBase = scoped.map(slugify).filter(Boolean).join("/");
+    if (!storageBase) {
       throw new Error(`[CONTENT_EMPTY_SLUG] entry=${entry} fix=rename the file or set a frontmatter slug`);
     }
-    return lang === defaultLocale ? slug : `${lang}/${slug}`;
+    const storageId = locale === defaultLocale ? storageBase : `${locale}/${storageBase}`;
+    const urlSlug = data.slug ? String(data.slug) : storageBase;
+    return `${storageId}::${urlSlug}`;
   };
 }
 
 export function postSchema() {
-  // Context form: image() comes from SchemaContext, not a virtual-module import.
   return ({ image }) =>
     z.strictObject({
       title: z.string().min(1),
-      published: z.coerce.date(),
-      updated: z.coerce.date().optional(),
-      expiresAt: z.coerce.date().optional(),
+      published: z.string(),
+      updated: z.string().optional(),
+      expiresAt: z.string().optional(),
       draft: z.boolean().default(false),
+      private: z.boolean().default(false),
       unlisted: z.boolean().default(false),
       noindex: z.boolean().default(false),
-      password: z.string().default(""),
-      lang: z.string().optional(),
+      declaredId: z.string().optional(),
       slug: z.string().optional(),
       translationKey: z.string().optional(),
       tags: z.array(z.string()).default([]),
@@ -48,9 +50,9 @@ export function pageSchema() {
   return z.strictObject({
     title: z.string().min(1),
     description: z.string().default(""),
-    updated: z.coerce.date().optional(),
+    updated: z.string().optional(),
     slug: z.string().optional(),
-    lang: z.string().optional(),
+    declaredId: z.string().optional(),
     noindex: z.boolean().default(false),
   });
 }

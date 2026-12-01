@@ -1,0 +1,21 @@
+---
+import { render } from "astro:content";
+import { absolute, pagePath } from "../paths.js";
+import Base from "./Base.astro";
+
+const { item } = Astro.props;
+const { entry, identity, publication } = item;
+const { Content } = await render(entry);
+---
+<Base
+  title={entry.data.title}
+  description={entry.data.description}
+  locale={identity.locale}
+  canonical={absolute(pagePath(item))}
+  robots={publication.robots}
+>
+  <article>
+    <h1>{entry.data.title}</h1>
+    <Content />
+  </article>
+</Base>

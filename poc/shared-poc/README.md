@@ -1,38 +1,52 @@
-# Shared PoC Candidates (C0/C1/C2) — disposable
+# Shared PoC Candidates — disposable
 
 This directory contains the **disposable** Shared PoC candidate architecture, not product code.
-It exists to produce one immutable primary tarball (C1) and one upgrade/rollback version (C2)
-for the Shared PoC gates. It must never be merged into `dev`/`main`, published to a registry,
-or treated as an implementation of the Integrated SPEC.
+It produces immutable candidate tarballs for the Shared PoC gates. It must never be merged into
+`dev`/`main`, published to a registry, or treated as an implementation of the Integrated SPEC.
+
+## Artifact classes
+
+| Candidate | Version | Role |
+|---|---|---|
+| C1 historical | `0.0.0-poc.1` | Original primary tarball; preserved byte-for-byte |
+| C2 historical | `0.0.0-poc.2` | Original upgrade/rollback version; preserved byte-for-byte |
+| C1 successor | `0.0.0-poc.3` | Corrected primary candidate for approved contracts |
+| C2 successor | `0.0.0-poc.4` | Corrected upgrade/rollback version; C1 successor + overlay |
+
+Historical hashes are pinned in `scripts/artifacts.lock`; successors are pinned there too.
+Never overwrite a tarball or reuse a candidate identity for changed bytes.
 
 ## Layout
 
-- `theme/` — C0 source; packed as `suntory-theme@0.0.0-poc.1` (C1).
-- `c2/overrides/` — the only files that differ in C2; `scripts/build-c2.sh` copies C1 and overlays them.
-- `consumer/` — a user-owned consumer project: content, config, `src/content.config.ts`, one user page.
-- `fixtures/` — negative fixtures (legacy encrypted, duplicate id, reserved slug, unknown config key).
-- `scripts/` — reproducible build and verification recipes.
-- `artifacts/` — committed immutable tarballs, provenance and checksums.
+- `theme/` — C1 successor source (site-owned YAML config, public projection, identity, publication).
+- `c2/overrides/` — only the files C2 successor changes; `scripts/build-c4.sh` copies C1 and overlays them.
+- `consumer/` — user-owned YAML config, content, `src/content.config.ts`, one user page.
+- `fixtures/` — negative fixtures (legacy password/encrypt, duplicate, reserved, unknown taxonomy,
+  invalid/ambiguous time, secret-bearing YAML, unknown integration option).
+- `scripts/` — build/verification recipes, artifact hash lock, time/publication self-tests.
+- `artifacts/` — immutable tarballs, provenance and checksums.
 
-## Candidate choices (unapproved, recorded for the PoC)
+## Approved-contract behavior exercised
 
-- All locales are URL-prefixed (`/en/...`, `/ja/...`); `/` redirects to the default locale.
-  ICR-OD-02 (locale layout) remains OPEN.
-- The theme is an Astro integration that injects routes; the consumer owns content, config
-  and `src/content.config.ts`. Content never lives in the package.
-- Lifecycle is one shared filter (`src/lifecycle.js`); every HTML/feed/llms/mirror surface consumes it.
-- Protected content is title-only; no body is rendered or exported. Legacy `:::encrypt`
-  containers fail closed at build time; no decrypt or downgrade exists.
-- The package is `private: true` with a `files` whitelist and `publishConfig` (SEC-R11-12 present).
+- Site-owned declarative YAML (`suntory.config.yaml`), strict validation, Node/build-only effective config.
+- Default-deny public projection; no importable server config; redacted config diagnostics.
+- Default locale unprefixed; non-default locales prefixed; configurable default; en only as starter fallback.
+- Path-derived `storageId`, locale-neutral `contentKey`, optional `declaredId`, independent
+  `translationId`, URL-only slug, stable feed GUID (`isPermaLink=false`) and cacheKey.
+- Taxonomy identity is the term id; label and slug are per-locale.
+- One publication eligibility record with per-surface projections: noindex/unlisted direct-URL only,
+  private/draft/scheduled/expired excluded from production, legacy protected/encrypted rejected.
+- Deterministic build instant, site timezone, bare-date interpretation, explicit timestamp preservation,
+  local end-of-day expiry.
+- One shared public surface model for HTML, sitemap, RSS, Atom, llms and Markdown mirrors.
 
 ## Reproduce
 
 ```sh
-bash scripts/build-c1.sh
-bash scripts/verify-c1.sh
-bash scripts/build-c2.sh
-bash scripts/verify-c2.sh
+bash scripts/build-c3.sh
+SPOC_WORKDIR=/path bash scripts/verify-c3.sh
+bash scripts/build-c4.sh
+SPOC_WORKDIR=/path bash scripts/verify-c4.sh
 ```
 
-All scripts use a fresh `mktemp -d` work directory and install the tarball by absolute path.
-They never link a workspace and never modify product code.
+`/tmp` on this host is a small tmpfs; use a workspace path for `SPOC_WORKDIR`.

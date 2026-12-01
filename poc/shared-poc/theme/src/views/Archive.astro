@@ -1,0 +1,31 @@
+---
+import config from "suntory-theme:public";
+import { forSurface, loadPosts, sortPosts } from "../data.js";
+import { absolute, archivePath, href, postPath } from "../paths.js";
+import Base from "./Base.astro";
+
+const { locale, pageNumber, total } = Astro.props;
+const listed = forSurface(
+  sortPosts(await loadPosts(config), config).filter((item) => item.identity.locale === locale),
+  "list",
+);
+const start = (pageNumber - 1) * config.archive.pageSize;
+const items = listed.slice(start, start + config.archive.pageSize);
+---
+<Base
+  title={`Archive ${pageNumber} · ${config.site.title}`}
+  description={`Archive page ${pageNumber}`}
+  locale={locale}
+  canonical={absolute(archivePath(locale, pageNumber))}
+>
+  <h1>Archive {pageNumber} / {total}</h1>
+  <ul>
+    {items.map((item) => (
+      <li><a href={href(postPath(item))}>{item.entry.data.title}</a></li>
+    ))}
+  </ul>
+  <nav>
+    {pageNumber > 1 && <a href={href(archivePath(locale, pageNumber - 1))}>Previous</a>}
+    {pageNumber < total && <a href={href(archivePath(locale, pageNumber + 1))}>Next</a>}
+  </nav>
+</Base>

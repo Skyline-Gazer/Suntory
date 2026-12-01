@@ -1,6 +1,6 @@
 ---
 title: Scheduled Post
-published: 2099-01-01
+published: "2099-01-01"
 description: Scheduled content must stay absent before publication
 ---
 

@@ -1,11 +1,13 @@
-// The consumer owns content.config.ts. The theme supplies collection factories pointed
-// at the consumer's content directories; no content ever lives in the package.
+// The consumer owns content.config.ts. The theme supplies collection factories and
+// reads the site-owned YAML in Node/build scope; no server config is exposed to routes.
 import { defineCollection } from "astro:content";
 import { file } from "astro/loaders";
 import { pagesCollection, postsCollection } from "suntory-theme/collections";
+import { loadSiteConfig } from "suntory-theme/config";
 
-const locales = ["en", "ja"];
-const defaultLocale = "en";
+const site = loadSiteConfig();
+const locales = site.locales.supported;
+const defaultLocale = site.locales.default;
 
 export const collections = {
   posts: defineCollection(postsCollection({ locales, defaultLocale })),

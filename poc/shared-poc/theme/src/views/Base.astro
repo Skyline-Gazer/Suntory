@@ -1,0 +1,41 @@
+---
+import config from "suntory-theme:public";
+import { absolute, href, localePrefix } from "../paths.js";
+
+const {
+  title,
+  description = "",
+  locale,
+  canonical,
+  alternates = [],
+  robots = "index,follow",
+  jsonLd = null,
+} = Astro.props;
+---
+<!doctype html>
+<html lang={locale} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+    ))}
+    <link rel="alternate" type="application/rss+xml" title={`${config.site.title} RSS`} href={absolute(`${localePrefix(locale)}/rss.xml`)} />
+    <link rel="alternate" type="application/atom+xml" title={`${config.site.title} Atom`} href={absolute(`${localePrefix(locale)}/atom.xml`)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header>
+      <a href={href(`${localePrefix(locale)}/`)}>{config.site.title}</a>
+      <nav>
+        <a href={href(`${localePrefix(locale)}/archive/`)}>Archive</a>
+        <a href={href(`${localePrefix(locale)}/llms.txt`)}>llms.txt</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>

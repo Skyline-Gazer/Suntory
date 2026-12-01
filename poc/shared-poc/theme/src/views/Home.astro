@@ -1,0 +1,28 @@
+---
+import config from "suntory-theme:public";
+import { forSurface, loadPosts, sortPosts } from "../data.js";
+import { absolute, href, localePrefix, postPath } from "../paths.js";
+import Base from "./Base.astro";
+
+const { locale } = Astro.props;
+const posts = forSurface(
+  sortPosts(await loadPosts(config), config).filter((item) => item.identity.locale === locale),
+  "list",
+);
+---
+<Base
+  title={config.site.title}
+  description={config.site.description}
+  locale={locale}
+  canonical={absolute(`${localePrefix(locale)}/`)}
+  alternates={config.locales.supported.map((value) => ({ hreflang: value, href: absolute(`${localePrefix(value)}/`) }))}
+  jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: config.site.title, url: absolute(`${localePrefix(locale)}/`) }}
+>
+  <h1>{config.site.title}</h1>
+  <p>{config.site.description}</p>
+  <ul>
+    {posts.map((item) => (
+      <li><a href={href(postPath(item))}>{item.entry.data.title}</a></li>
+    ))}
+  </ul>
+</Base>

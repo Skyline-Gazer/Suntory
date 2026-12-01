@@ -1,0 +1,19 @@
+---
+import { htmlPaths } from "../../paths.js";
+import Home from "../../views/Home.astro";
+import Post from "../../views/Post.astro";
+import Tag from "../../views/Tag.astro";
+import Archive from "../../views/Archive.astro";
+import Page from "../../views/Page.astro";
+
+export async function getStaticPaths() {
+  return htmlPaths("default");
+}
+
+const { kind, ...props } = Astro.props;
+---
+{kind === "home" && <Home locale={props.locale} />}
+{kind === "post" && <Post item={props.item} />}
+{kind === "tag" && <Tag locale={props.locale} termId={props.termId} />}
+{kind === "archive" && <Archive locale={props.locale} pageNumber={props.pageNumber} total={props.total} />}
+{kind === "page" && <Page item={props.item} />}

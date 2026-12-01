@@ -1,0 +1,29 @@
+---
+import config from "suntory-theme:public";
+import { forSurface, loadPosts, sortPosts } from "../data.js";
+import { absolute, href, postPath, tagPath } from "../paths.js";
+import { termFor, termIdsOf } from "../taxonomy.js";
+import Base from "./Base.astro";
+
+const { locale, termId } = Astro.props;
+const term = termFor(config, termId, locale);
+const posts = forSurface(
+  sortPosts(await loadPosts(config), config).filter(
+    (item) => item.identity.locale === locale && termIdsOf(item.entry).includes(termId),
+  ),
+  "list",
+);
+---
+<Base
+  title={`${term.label} · ${config.site.title}`}
+  description={`Posts tagged ${term.label}`}
+  locale={locale}
+  canonical={absolute(tagPath(locale, term.slug))}
+>
+  <h1>Tag: {term.label}</h1>
+  <ul>
+    {posts.map((item) => (
+      <li><a href={href(postPath(item))}>{item.entry.data.title}</a></li>
+    ))}
+  </ul>
+</Base>
