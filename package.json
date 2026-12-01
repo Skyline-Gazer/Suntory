@@ -2,6 +2,7 @@
   "name": "firefly",
   "type": "module",
   "version": "6.17.0",
+  "private": true,
   "engines": {
     "node": ">=22.23.4"
   },
@@ -24,7 +25,8 @@
     "github-cards": "npx tsx scripts/generate-github-card-data.ts",
     "test:code-groups": "playwright test",
     "check:links": "node scripts/check-doc-links.mjs",
-    "test:links": "node --test scripts/check-doc-links.test.mjs"
+    "test:links": "node --test scripts/check-doc-links.test.mjs",
+    "test:security": "node --test scripts/security-regressions.test.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

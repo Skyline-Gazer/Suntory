@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pinyin } from "pinyin-pro";
+import { isSafeRelativePath, resolveWithinRoot } from "./lib/safe-path.ts";
 
 function getDate() {
 	const today = new Date();
@@ -30,7 +31,19 @@ if (!fileExtensionRegex.test(fileName)) {
 }
 
 const targetDir = "./src/content/posts/";
-const fullPath = path.join(targetDir, fileName);
+
+if (!isSafeRelativePath(fileName)) {
+	console.error(`Error: Invalid filename "${args[0]}"
+Usage: pnpm new-post -- <name>
+The name must stay inside src/content/posts (no "..", absolute paths or backslashes).`);
+	process.exit(1);
+}
+
+const fullPath = resolveWithinRoot(targetDir, fileName);
+if (!fullPath) {
+	console.error(`Error: "${args[0]}" resolves outside src/content/posts`);
+	process.exit(1);
+}
 
 // Generate slug from filename: strip extension, strip trailing /index
 let slug = fileName.replace(fileExtensionRegex, "");
@@ -92,6 +105,6 @@ slug: ${slug}
 ---
 `;
 
-fs.writeFileSync(path.join(targetDir, fileName), content);
+fs.writeFileSync(fullPath, content);
 
 console.log(`Post ${fullPath} created`);
