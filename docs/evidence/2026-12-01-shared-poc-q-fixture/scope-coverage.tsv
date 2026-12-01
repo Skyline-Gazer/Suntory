@@ -1,0 +1,29 @@
+feature_id	feature	decision	fixture_id	expectation	status	notes
+F-34	article encryption	REMOVE	FX-LEGACY-ARTICLE	ERROR	COVERED	legacy reject, no decrypt, no public artifact
+F-50	gallery and encrypted album	REMOVE	FX-LEGACY-GALLERY	ABSENT	COVERED	manifest, cover, originals quarantined
+F-48	Memos/dynamic page	REMOVE	FX-REMOVE-ABSENCE	ABSENT	COVERED	no dynamic route or runtime
+F-60	sakura effect	REMOVE	FX-REMOVE-ABSENCE	ABSENT	COVERED	no sakura asset or runtime
+F-61	Live2D	REMOVE	FX-REMOVE-ABSENCE	ABSENT	COVERED	no model or CDN request
+F-62	Spine	REMOVE	FX-REMOVE-ABSENCE	ABSENT	COVERED	no model request
+F-63	music player	REMOVE	FX-REMOVE-ABSENCE	ABSENT	COVERED	no player or Meting request
+F-70	dynamic JSON API	REMOVE	FX-REMOVE-ABSENCE	ABSENT	COVERED	no /api/dynamic.json
+F-44	comments	KEEP default provider none	FX-OPTIONAL-DEFAULT-OFF	ABSENT	COVERED	disabled state has no provider DOM or script; runtime NOT_VERIFIED
+F-57	guestbook	KEEP	FX-CONTENT-PAGE	PRESENT	PARTIAL	generic retained-page coverage; no dedicated guestbook route fixture
+F-55	VNDB	OPTIONAL default off	FX-OPTIONAL-DEFAULT-OFF	ABSENT	COVERED	default-off two-state acceptance; runtime NOT_VERIFIED
+F-71	analytics	OPTIONAL default off	FX-OPTIONAL-DEFAULT-OFF	ABSENT	COVERED	no analytics script when disabled; runtime NOT_VERIFIED
+F-67	RSS/Atom	KEEP	FX-FEED-STABLE-ID	PRESENT	COVERED	per-locale feed identity and transitions
+F-68	sitemap and robots	KEEP	FX-ROBOTS-BASE	PRESENT	COVERED	base-aware robots and sitemap exclusions
+F-69	llms.txt/full/mirror	KEEP	FX-STATE-PUBLIC	PRESENT	COVERED	per-locale export surfaces
+F-82	allPostMeta	KEEP derived view	FX-STATE-PUBLIC	PRESENT	COVERED	index export projection
+F-22	advertisement	KEEP			OUT_OF_Q_FIXTURE_SCOPE	UI feature; Q-FIXTURE scope is freeze/absence, not widget rendering
+F-23	background wallpaper	KEEP			OUT_OF_Q_FIXTURE_SCOPE	shared visual surface; removal regression is not a fixture input
+F-39	mermaid	KEEP	FX-MARKDOWN-EXT	PRESENT	COVERED	markdown extension degradation
+F-40	PlantUML	OPTIONAL			OUT_OF_Q_FIXTURE_SCOPE	local renderer cost is TRIM-TODO-01, not a fixture
+F-41	KaTeX	KEEP	FX-MARKDOWN-EXT	PRESENT	COVERED	math degradation
+F-49	friends page	KEEP			OUT_OF_Q_FIXTURE_SCOPE	page-specific UI; generic page fixture only
+F-51	projects page	KEEP			OUT_OF_Q_FIXTURE_SCOPE	page-specific UI; generic page fixture only
+F-53	Bilibili	KEEP			OUT_OF_Q_FIXTURE_SCOPE	external integration; network behavior NOT_VERIFIED
+F-54	Bangumi	KEEP			OUT_OF_Q_FIXTURE_SCOPE	external integration; network behavior NOT_VERIFIED
+F-56	MyAnimeList	KEEP			OUT_OF_Q_FIXTURE_SCOPE	external integration; secret boundary covered generically
+F-65	image lightbox	KEEP			OUT_OF_Q_FIXTURE_SCOPE	UI behavior; not a content fixture
+F-25	background wallpaper shared animation	KEEP	FX-REMOVE-ABSENCE	PRESENT	PARTIAL	sakura removal must not remove shared animation; no dedicated regression fixture

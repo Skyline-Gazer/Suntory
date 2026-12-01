@@ -1,0 +1,10 @@
+mutation	expected_failure	exit_code	result	matched_failure
+modified_fixture	baseline.tree	1	PASS	FAIL baseline.tree: 85d032c821bd31e0c90720dc40aecd21cb006b69f6d06799cd04ddd52d7e7b7f == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+missing_fixture	baseline.tree,exception	1	PASS	FAIL baseline.tree: bc91a8c8017a4ec8f2565247fcf6576374eec01b7fdced2a590682033c7be9c7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+unexpected_fixture	baseline.tree	1	PASS	FAIL baseline.tree: 47813a3c8e7216a14481e58b6ee17efabd0e61f1157249b7f27e6e0dee30de6e == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+changed_symlink	baseline.tree	1	PASS	FAIL baseline.tree: 7b7fae7cfd31247934b71743925a467e476b23342defe7986f4b0cc391a233d7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+modified_outcomes	baseline.sums,outcomes.rows	1	PASS	FAIL outcomes.rows: 503 == 502
+modified_manifest	baseline.sums,manifest.rows	1	PASS	FAIL manifest.rows: 162 == 161
+checksum_drift	baseline.sums	1	PASS	FAIL baseline.sums: a5a6e246f4b65f1acea30352b4b137fc6664ae1eacc450451787343081f4bb83
+silent_repair	baseline.tree,baseline.sums	1	PASS	FAIL baseline.tree: 85d032c821bd31e0c90720dc40aecd21cb006b69f6d06799cd04ddd52d7e7b7f == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+baseline_tamper	baseline.tree	1	PASS	FAIL baseline.tree: 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5 == 00003caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5

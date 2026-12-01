@@ -1,0 +1,22 @@
+# Synthetic Q-FIXTURE site configuration (fixture dialect; not a final schema).
+site:
+  title: "Q-Fixture Removed Features"
+  base: "/"
+  defaultLocale: "en"
+  locales: [en]
+  timezone: "UTC"
+content:
+  root: "content"
+features:
+  comments: false
+  analytics: false
+  gallery: false
+  music: false
+removed:
+  encryption: true
+  gallery: true
+  sakura: true
+  live2d: true
+  spine: true
+  music: true
+  dynamic: true

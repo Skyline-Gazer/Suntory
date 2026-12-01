@@ -31,6 +31,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 FIXTURE_DIR = ROOT / "fixtures"
 AUTHORITY_DIR = ROOT / "authority"
+OUT_ROOT = ROOT
+OUT_FIXTURE_DIR = ROOT / "fixtures"
+OUT_AUTHORITY_DIR = ROOT / "authority"
+
+REVIEW_TARGET = "e30b30711a6634ff5f2c48b2e96fa0334cd1c78a"
+REVIEW_TARGET_TREE = "417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b"
+REVIEW_TARGET_SUMS = "cb3afb6856be13915b47915f2fa8bb1a1ade4237a9597a5ab9d8206dcd684d45"
+
+NEGATIVE_SYMLINKS = {
+    "sites/attach-symlink-out/content/posts/symlink-out/escape.pdf",
+    "sites/diag-symlink-content/content/posts/link.md",
+    "sites/attach-root-symlink/content",
+}
 
 BUILD_INSTANT = "2026-12-01T00:00:00Z"
 
@@ -120,6 +133,7 @@ def site_config(
     default: str = "en",
     locales: tuple[str, ...] = ("en",),
     root: str = "content",
+    timezone: str = "UTC",
     extra: str = "",
 ) -> str:
     locale_list = ", ".join(locales)
@@ -129,7 +143,7 @@ site:
   base: {q(base)}
   defaultLocale: {q(default)}
   locales: [{locale_list}]
-  timezone: UTC
+  timezone: {q(timezone)}
 content:
   root: {q(root)}
 features:
@@ -164,6 +178,7 @@ class Site:
         default: str = "en",
         locales: tuple[str, ...] = ("en",),
         root: str = "content",
+        timezone: str = "UTC",
         profile: str = "positive",
         config_extra: str = "",
         config_override: str | None = None,
@@ -177,6 +192,7 @@ class Site:
         self.default = default
         self.locales = list(locales)
         self.root = root
+        self.timezone = timezone
         self.profile = profile
         self.config_extra = config_extra
         self.config_override = config_override
@@ -215,6 +231,7 @@ class Site:
                 default=self.default,
                 locales=tuple(self.locales),
                 root=self.root,
+                timezone=self.timezone,
                 extra=self.config_extra,
             )
         write_file(target / "suntory.yaml", config)
@@ -395,6 +412,11 @@ def build_single_en() -> None:
     files["content/posts/bundle-post/cover.svg"] = svg("bundle cover")
     files["content/posts/bundle-post/diagram.svg"] = svg("bundle diagram", "#996633")
     files["content/posts/bundle-post/notes.pdf"] = synthetic_pdf("bundle notes")
+    files["content/pages/about.md"] = post(
+        dict(title="About Page", published="2026-11-01T00:00:00Z",
+             id="page-about", slug="about"),
+        "A retained pages-collection entry.",
+    )
     files["public/site-cover.svg"] = svg("site cover", "#663399")
     Site("single-en", "Q-Fixture Single EN", files=files)
 
@@ -1138,6 +1160,132 @@ def build_taxonomy_negatives() -> None:
     )
 
 
+def build_timezone() -> None:
+    files = {
+        "content/posts/bare-date.md": post(
+            dict(title="Bare Date", published="2026-11-01",
+                 id="tz-bare-date", slug="bare-date"),
+            "Bare date is interpreted in the configured site timezone."),
+        "content/posts/explicit-utc.md": post(
+            dict(title="Explicit UTC", published="2026-11-01T00:00:00Z",
+                 id="tz-explicit", slug="explicit-utc"),
+            "Explicit timestamp preserves the instant."),
+        "content/posts/expiry-not-expired.md": post(
+            dict(title="Expiry Not Expired", published="2026-10-01T00:00:00Z",
+                 expiresAt="2026-12-01", id="tz-not-expired",
+                 slug="expiry-not-expired"),
+            "Local end-of-day expiry is after the build instant."),
+        "content/posts/expiry-expired.md": post(
+            dict(title="Expiry Expired", published="2026-10-01T00:00:00Z",
+                 expiresAt="2026-11-30", id="tz-expired",
+                 slug="expiry-expired"),
+            "Local end-of-day expiry is before the build instant."),
+    }
+    Site("timezone-tokyo", "Q-Fixture Asia/Tokyo", timezone="Asia/Tokyo",
+         profile="timezone", files=files)
+
+
+def build_private_preview() -> None:
+    def private_post() -> str:
+        return post(
+            dict(title="Private Preview", published="2026-11-01T00:00:00Z",
+                 private=True, id="private-preview", slug="private-preview"),
+            "Private content is excluded from production in both variants.")
+
+    Site("private-preview-default", "Q-Fixture Private Preview Default",
+         config_extra="devPrivatePreview: false\n",
+         profile="private-preview-default",
+         files={"content/posts/private-preview.md": private_post()})
+    Site("private-preview-optin", "Q-Fixture Private Preview Opt-In",
+         config_extra="devPrivatePreview: true\n",
+         profile="private-preview-optin",
+         files={"content/posts/private-preview.md": private_post()})
+
+
+def build_feed_migration() -> None:
+    files = {
+        "content/en/posts/legacy-guid.md": post(
+            dict(title="Legacy GUID", published="2026-11-01T00:00:00Z",
+                 id="feed-legacy-guid", slug="legacy-guid",
+                 legacyGuid="https://example.invalid/posts/old-url/"),
+            "Legacy URL GUID input for the migration contract."),
+        "legacy/rss.xml": (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0"><channel><title>Legacy</title>'
+            '<item><title>Legacy GUID</title>'
+            '<link>https://example.invalid/posts/old-url/</link>'
+            '<guid isPermaLink="true">https://example.invalid/posts/old-url/</guid>'
+            '</item></channel></rss>\n'
+        ),
+    }
+    Site("feed-migration", "Q-Fixture Feed Migration", files=files,
+         profile="feed-migration")
+
+
+def build_custom_root() -> None:
+    Site(
+        "custom-content-root",
+        "Q-Fixture Custom Content Root",
+        root="site-content",
+        profile="custom-root",
+        files={
+            "site-content/posts/custom-root.md": post(
+                dict(title="Custom Root", published="2026-11-01T00:00:00Z",
+                     id="custom-root", slug="custom-root"),
+                "Content root is configurable and not hard-coded to content/."),
+        },
+    )
+
+
+def build_optional_off() -> None:
+    extra = """devPrivatePreview: false
+comments:
+  provider: none
+analytics:
+  provider: none
+vndb:
+  enable: false
+"""
+    Site(
+        "optional-off",
+        "Q-Fixture Optional Off",
+        config_extra=extra,
+        profile="optional-off",
+        files={
+            "content/posts/public.md": post(
+                dict(title="Public With Optional Off",
+                     published="2026-11-01T00:00:00Z",
+                     id="optional-off", slug="public"),
+                "Optional features are disabled by default."),
+        },
+    )
+
+
+def build_removed_features() -> None:
+    extra = """removed:
+  encryption: true
+  gallery: true
+  sakura: true
+  live2d: true
+  spine: true
+  music: true
+  dynamic: true
+"""
+    Site(
+        "removed-features",
+        "Q-Fixture Removed Features",
+        config_extra=extra,
+        profile="removed-features",
+        files={
+            "content/posts/public.md": post(
+                dict(title="Public After Removals",
+                     published="2026-11-01T00:00:00Z",
+                     id="removed-public", slug="public"),
+                "Removed features must leave no route, asset or runtime."),
+        },
+    )
+
+
 def build_state_combos() -> None:
     def entry(name: str, fields: dict, body: str) -> str:
         return post(fields, body)
@@ -1376,6 +1524,7 @@ def F(fixture_id: str, family: str, site: str, path: str, kind: str,
             status=status,
             gates=gates,
             notes=notes,
+            executable="NO" if fixture_id.startswith("SITE-") else "YES",
         )
     )
 
@@ -1469,7 +1618,7 @@ def build_inventory() -> None:
       "sites/single-en/content/posts/markdown-extensions.md", "content-entry",
       "callout, math and mermaid degradation", "APPROVED", "SP-05,SP-06", "")
     F("FX-CJK", "cjk", "cjk-zh-ja", "sites/cjk-zh-ja", "site-tree",
-      "zh + ja CJK content and search isolation", "APPROVED", "SP-03,SP-04", "")
+      "zh + ja CJK content and search isolation", "APPROVED", "SP-03,SP-04,SP-05", "")
     F("FX-CJK-XML", "cjk", "multi-en-ja",
       "sites/multi-en-ja/content/en/posts/xml-escape.md", "content-entry",
       "XML escaping in title and body", "APPROVED", "SP-05,SP-06", "")
@@ -1517,7 +1666,7 @@ def build_inventory() -> None:
 
     F("FX-LEGACY-ARTICLE", "legacy", "legacy-protected",
       "sites/legacy-protected/content/posts/legacy-encrypted.md", "content-entry",
-      "legacy encrypted article metadata", "APPROVED", "SP-02,SP-10,SP-12", "OD-E supersedes ciphertext rendering")
+      "legacy encrypted article metadata", "APPROVED", "SP-02,SP-06,SP-10,SP-12", "OD-E supersedes ciphertext rendering")
     F("FX-LEGACY-GALLERY", "legacy", "legacy-protected",
       "sites/legacy-protected/content/albums/legacy-gallery", "gallery-metadata",
       "legacy encrypted gallery manifest and cover", "APPROVED", "SP-10", "quarantine")
@@ -1542,6 +1691,41 @@ def build_inventory() -> None:
     F("FX-ATTACH-PROTECTED", "attachment", "attach-protected",
       "sites/attach-protected", "site-tree", "legacy protected attachment", "APPROVED", "SP-10", "never published")
 
+    F("FX-TZ-BARE-DATE", "timezone", "timezone-tokyo",
+      "sites/timezone-tokyo/content/posts/bare-date.md", "content-entry",
+      "bare date interpreted in Asia/Tokyo", "APPROVED", "SP-05,SP-10", "")
+    F("FX-TZ-EXPLICIT-INSTANT", "timezone", "timezone-tokyo",
+      "sites/timezone-tokyo/content/posts/explicit-utc.md", "content-entry",
+      "explicit timestamp preserves the instant", "APPROVED", "SP-05,SP-10", "")
+    F("FX-TZ-EXPIRY-BOUNDARY", "timezone", "timezone-tokyo",
+      "sites/timezone-tokyo/content/posts/expiry-not-expired.md", "content-entry",
+      "local end-of-day expiry after the build instant", "APPROVED", "SP-05,SP-10", "")
+    F("FX-TZ-EXPIRY-EXPIRED", "timezone", "timezone-tokyo",
+      "sites/timezone-tokyo/content/posts/expiry-expired.md", "content-entry",
+      "local end-of-day expiry before the build instant", "APPROVED", "SP-05,SP-10", "")
+    F("FX-PRIVATE-PREVIEW-DEFAULT", "preview", "private-preview-default",
+      "sites/private-preview-default", "site-tree",
+      "private preview off by default", "APPROVED", "SP-10,SP-12", "")
+    F("FX-PRIVATE-PREVIEW-OPTIN", "preview", "private-preview-optin",
+      "sites/private-preview-optin", "site-tree",
+      "explicit local private preview opt-in", "APPROVED", "SP-10,SP-12", "")
+    F("FX-FEED-LEGACY-GUID", "feed", "feed-migration",
+      "sites/feed-migration", "site-tree",
+      "legacy URL GUID migration input", "APPROVED", "SP-05", "serializer-dependent behavior NOT_VERIFIED")
+    F("FX-CONTENT-ROOT-CUSTOM", "content", "custom-content-root",
+      "sites/custom-content-root", "site-tree",
+      "configurable content root", "APPROVED", "SP-02", "")
+    F("FX-CONTENT-PAGE", "content", "single-en",
+      "sites/single-en/content/pages/about.md", "content-entry",
+      "retained pages collection entry", "APPROVED", "SP-02", "")
+    F("FX-OPTIONAL-DEFAULT-OFF", "scope", "optional-off",
+      "sites/optional-off", "site-tree",
+      "optional features default off with zero feature artifacts", "APPROVED", "SP-01,SP-10,SP-11", "")
+    F("FX-REMOVE-ABSENCE", "scope", "removed-features",
+      "sites/removed-features", "site-tree",
+      "removed features leave no route, asset or runtime", "APPROVED", "SP-01,SP-10", "")
+    F("FX-ROBOTS-BASE", "base", "base-blog", "sites/base-blog", "site-tree",
+      "base-aware robots and /_astro/ crawl allowance", "APPROVED", "SP-05", "")
     F("FX-BASE-URLS", "base", "base-blog", "sites/base-blog", "site-tree",
       "all absolute URLs under /blog/", "APPROVED", "SP-04,SP-05", "")
 
@@ -1680,7 +1864,7 @@ def build_state_matrix() -> dict[str, dict]:
     noindex["taxonomy"] = (
         "CONFLICT",
         "Owner OD-03 excludes discovery surfaces; the frozen matrix still marks taxonomy YES",
-        "AUTH-OD-C-OD03",
+        "AUTH-CONFLICT-NOINDEX-TAXONOMY",
         "CONFLICT",
     )
     private = state_row("AUTH-ICR-PUB-private", default="ABSENT", deploy_cache="PRUNE")
@@ -1750,6 +1934,10 @@ def build_outcomes() -> None:
         for surface in SURFACES:
             exp, detail, authority, status = matrix[state][surface]
             out(fixture_id, surface, exp, detail, authority, status, gates)
+        if state == "public_noindex":
+            out(fixture_id, "taxonomy", "ABSENT",
+                "OD-C excludes noindex from discovery surfaces, including taxonomy listings",
+                "AUTH-OD-C-OD03", "APPROVED", gates)
 
     # locale expectations
     out("FX-LANG-SINGLE", "build", "PRESENT",
@@ -1888,23 +2076,106 @@ def build_outcomes() -> None:
         "AUTH-ICR-OD-05-OPEN", "CANDIDATE", "SP-02,SP-10")
     out("FX-ATTACH-OK", "build", "PRESENT",
         "containment is mandatory under every ICR-OD-05 option",
-        "AUTH-ICR-OD-05-OPEN", "APPROVED", "SP-02")
+        "AUTH-PROTOCOL-6-SP-02", "APPROVED", "SP-02")
     for fixture in ("FX-ATTACH-TRAVERSAL", "FX-ATTACH-ABSOLUTE", "FX-ATTACH-ENCODED", "FX-ATTACH-SYMLINK-OUT"):
         out(fixture, "build", "ERROR",
             "path escape or escaping symlink is rejected; no copy outside content root",
-            "AUTH-ICR-OD-05-OPEN", "APPROVED", "SP-02,SP-10")
+            "AUTH-PROTOCOL-6-SP-02", "APPROVED", "SP-02,SP-10")
         out(fixture, "assets", "ABSENT",
             "no artifact outside the content root",
-            "AUTH-ICR-OD-05-OPEN", "APPROVED", "SP-02,SP-10")
+            "AUTH-PROTOCOL-6-SP-02", "APPROVED", "SP-02,SP-10")
     out("FX-ATTACH-SYMLINK-IN", "assets", "PRESENT",
         "allowed internal symlink resolves inside root and is not double-counted",
-        "AUTH-ICR-OD-05-OPEN", "APPROVED", "SP-02,SP-10")
+        "AUTH-PROTOCOL-6-SP-02", "APPROVED", "SP-02,SP-10")
     out("FX-ATTACH-ROOT-SYMLINK", "build", "INCOMPLETE",
         "root symlink is INCOMPLETE unless explicitly allowed after realpath containment",
-        "AUTH-ICR-OD-05-OPEN", "APPROVED", "SP-02,SP-10")
+        "AUTH-PROTOCOL-6-SP-02", "APPROVED", "SP-02,SP-10")
     out("FX-ATTACH-PROTECTED", "assets", "ABSENT",
         "legacy protected attachment never published under any option",
         "AUTH-OD-E-LEGACY", "APPROVED", "SP-10")
+
+    # timezone expectations
+    out("FX-TZ-BARE-DATE", "build", "PRESENT",
+        "bare date 2026-11-01 is interpreted in Asia/Tokyo (2026-10-31T15:00:00Z)",
+        "AUTH-ICR-OD-03", "APPROVED", "SP-05,SP-10")
+    out("FX-TZ-EXPLICIT-INSTANT", "build", "PRESENT",
+        "explicit timestamp 2026-11-01T00:00:00Z preserves the instant",
+        "AUTH-ICR-OD-03", "APPROVED", "SP-05,SP-10")
+    out("FX-TZ-EXPIRY-BOUNDARY", "html", "PRESENT",
+        "expiresAt 2026-12-01 expires at local end-of-day 2026-12-01T15:00:00Z; build instant is earlier",
+        "AUTH-ICR-OD-03", "APPROVED", "SP-05,SP-10")
+    out("FX-TZ-EXPIRY-EXPIRED", "html", "ABSENT",
+        "expiresAt 2026-11-30 expires at local end-of-day 2026-11-30T15:00:00Z; build instant is later",
+        "AUTH-ICR-OD-03", "APPROVED", "SP-05,SP-10")
+    out("FX-TZ-EXPIRY-EXPIRED", "sitemap", "ABSENT",
+        "expired entry is excluded from the sitemap",
+        "AUTH-ICR-PUB-expired", "APPROVED", "SP-05,SP-10")
+
+    # private preview expectations
+    out("FX-PRIVATE-PREVIEW-DEFAULT", "dev", "ABSENT",
+        "private preview is off by default",
+        "AUTH-ICR-OD-16", "APPROVED", "SP-10,SP-12")
+    out("FX-PRIVATE-PREVIEW-DEFAULT", "html", "ABSENT",
+        "private content never reaches production",
+        "AUTH-ICR-OD-16", "APPROVED", "SP-10,SP-12")
+    out("FX-PRIVATE-PREVIEW-OPTIN", "dev", "PRESENT",
+        "explicit local opt-in serves a local preview only",
+        "AUTH-ICR-OD-16", "APPROVED", "SP-10,SP-12")
+    out("FX-PRIVATE-PREVIEW-OPTIN", "html", "ABSENT",
+        "production exclusion holds with the opt-in enabled",
+        "AUTH-ICR-OD-16", "APPROVED", "SP-10,SP-12")
+
+    # feed migration expectations
+    out("FX-FEED-LEGACY-GUID", "rss", "STABLE",
+        "legacy URL GUID input maps to urn:post:feed-legacy-guid with isPermaLink=false",
+        "AUTH-OD-C-ICR-OD-09", "APPROVED", "SP-05")
+    out("FX-FEED-LEGACY-GUID", "rss", "NOT_VERIFIED",
+        "serializer-dependent legacy GUID migration behavior requires the candidate serializer",
+        "AUTH-OD-C-ICR-OD-09", "APPROVED", "SP-05")
+
+    # content root, pages, optional/removed scope
+    out("FX-CONTENT-ROOT-CUSTOM", "build", "PRESENT",
+        "configured root site-content/ is honored; content/ is absent",
+        "AUTH-ICR-OD-12", "APPROVED", "SP-02")
+    out("FX-CONTENT-PAGE", "build", "PRESENT",
+        "pages collection entry builds",
+        "AUTH-ICR-OD-12", "APPROVED", "SP-02")
+    out("FX-CONTENT-PAGE", "html", "PRESENT",
+        "pages collection entry renders",
+        "AUTH-ICR-OD-12", "APPROVED", "SP-02")
+    out("FX-OPTIONAL-DEFAULT-OFF", "build", "PRESENT",
+        "site builds with optional features disabled",
+        "AUTH-P2-NEW-OD-04", "APPROVED", "SP-01,SP-10,SP-11")
+    out("FX-OPTIONAL-DEFAULT-OFF", "html", "PRESENT",
+        "retained public page still renders",
+        "AUTH-P2-NEW-OD-04", "APPROVED", "SP-01,SP-10,SP-11")
+    out("FX-OPTIONAL-DEFAULT-OFF", "assets", "ABSENT",
+        "disabled features contribute no exclusive assets or scripts",
+        "AUTH-P2-NEW-OD-04", "APPROVED", "SP-01,SP-10,SP-11")
+    out("FX-OPTIONAL-DEFAULT-OFF", "logs_cache", "ABSENT",
+        "disabled features leave no feature artifact in logs or cache",
+        "AUTH-P2-NEW-OD-04", "APPROVED", "SP-01,SP-10,SP-11")
+    out("FX-OPTIONAL-DEFAULT-OFF", "pagefind", "PRESENT",
+        "search index remains for retained public content",
+        "AUTH-P2-NEW-OD-04", "APPROVED", "SP-01,SP-10,SP-11")
+    out("FX-OPTIONAL-DEFAULT-OFF", "routes", "NOT_VERIFIED",
+        "zero external requests requires runtime observation",
+        "AUTH-P2-NEW-OD-04", "APPROVED", "SP-01,SP-10,SP-11")
+    out("FX-REMOVE-ABSENCE", "build", "PRESENT",
+        "site builds after removed-feature configuration",
+        "AUTH-OWNER-D-03", "APPROVED", "SP-01,SP-10")
+    out("FX-REMOVE-ABSENCE", "html", "PRESENT",
+        "retained public content still renders",
+        "AUTH-OWNER-D-03", "APPROVED", "SP-01,SP-10")
+    out("FX-REMOVE-ABSENCE", "routes", "ABSENT",
+        "no /gallery/, /music/, /api/dynamic.json or /vndb/ route exists",
+        "AUTH-OWNER-D-03", "APPROVED", "SP-01,SP-10")
+    out("FX-REMOVE-ABSENCE", "assets", "ABSENT",
+        "no removed-feature runtime, model or asset is published",
+        "AUTH-OWNER-D-03", "APPROVED", "SP-01,SP-10")
+    out("FX-ROBOTS-BASE", "robots", "PRESENT",
+        "robots.txt is base-aware and allows /_astro/ render assets",
+        "AUTH-OD-C-OD03", "APPROVED", "SP-05")
 
     # base expectations
     out("FX-BASE-URLS", "html", "PRESENT",
@@ -2025,7 +2296,7 @@ def build_outcomes() -> None:
     for task in ("title", "locale", "feature", "menu", "config"):
         out(f"FX-AGENT-{task.upper()}", "build", "STABLE",
             "agent task yields a minimal deterministic diff with no secret echo",
-            "AUTH-PROTOCOL-4.3", "CANDIDATE", "SP-02,SP-12")
+            "AUTH-AGENT-TASKS-OPEN", "CANDIDATE", "SP-02,SP-12")
 
     # scale and router
     out("FX-MATRIX-AGENT-TASKS", "build", "PRESENT",
@@ -2049,42 +2320,148 @@ def build_outcomes() -> None:
 
 def build_gate_coverage() -> list[dict]:
     rows = [
-        ("Q-FIXTURE", "READY", "fixture tree frozen, tree SHA recorded, generator idempotent",
-         "AUTH-SHARED-POC-Q-FIXTURE", "APPROVED"),
-        ("Q-PKG", "MISSING", "C0/C1/C2/C3 not built; fixture inputs ready",
-         "AUTH-SHARED-POC-Q-PKG", "BLOCKED"),
-        ("Q-SP", "MISSING", "offline scanner qualification not executed; dirty-dist fixtures out of scope",
-         "AUTH-ICR-OD-11", "BLOCKED"),
-        ("SP-01", "INPUTS_READY", "single-en, multi-en-ja, upgrade trees",
-         "AUTH-SHARED-POC-SP-01", "APPROVED"),
-        ("SP-02", "INPUTS_READY", "content, identity, attachments, legacy and diagnostics",
-         "AUTH-SHARED-POC-SP-02", "APPROVED"),
-        ("SP-03", "INPUTS_READY", "single, multi, default-ja, translation and CJK sets",
-         "AUTH-SHARED-POC-SP-03", "APPROVED"),
-        ("SP-04", "INPUTS_READY", "taxonomy, alias, base, identity and transitions",
-         "AUTH-SHARED-POC-SP-04", "APPROVED"),
-        ("SP-05", "INPUTS_READY", "states, base, multi-locale and feed identity",
-         "AUTH-SHARED-POC-SP-05", "APPROVED"),
-        ("SP-06", "INPUTS_READY", "states, locales, base and transitions",
-         "AUTH-SHARED-POC-SP-06", "APPROVED"),
-        ("SP-07-BASE", "INPUTS_READY", "scale-300, transitions and determinism; incremental is candidate",
-         "AUTH-SHARED-POC-SP-07-BASE", "APPROVED"),
-        ("SP-07-INCR", "CANDIDATE_ONLY", "ICR-OD-08 open; incremental scenarios are candidate",
-         "AUTH-ICR-OD-08-OPEN", "CANDIDATE"),
-        ("SP-08", "INPUTS_READY", "upgrade/rollback tree and removed-key diagnostic",
-         "AUTH-SHARED-POC-SP-08", "APPROVED"),
-        ("SP-09", "INPUTS_READY", "four router variants on identical content; router choice candidate",
-         "AUTH-SHARED-POC-SP-09", "CANDIDATE"),
-        ("SP-10", "INPUTS_READY", "legacy, sentinels, attachments and transitions; Q-SP missing",
-         "AUTH-SHARED-POC-SP-10", "APPROVED"),
-        ("SP-11", "INPUTS_READY", "full multi-locale set; budgets are not fixtures",
-         "AUTH-SHARED-POC-SP-11", "APPROVED"),
-        ("SP-12", "INPUTS_READY", "config/schema diagnostics and illegal CLI args",
-         "AUTH-SHARED-POC-SP-12", "APPROVED"),
+        ("Q-FIXTURE", "READY",
+         "fixture tree frozen; no candidate, Q-PKG or Q-SP dependency",
+         "AUTH-SHARED-POC-Q-FIXTURE", "APPROVED", "ALL_EXECUTABLE", ""),
+        ("Q-PKG", "MISSING",
+         "C1 is the general packed-consumer prerequisite; C2 is required only for SP-08; C3 is an independent AUTH-06 experiment",
+         "AUTH-SHARED-POC-Q-PKG", "BLOCKED", "", ""),
+        ("Q-SP", "MISSING",
+         "offline scanner qualification not executed; dirty-dist fixtures are Q-SP scope",
+         "AUTH-ICR-OD-11", "BLOCKED", "", ""),
+        ("SP-01", "INPUTS_READY", "single-en, multi-en-ja, upgrade trees; C1 required",
+         "AUTH-SHARED-POC-SP-01", "APPROVED",
+         "SITE-SINGLE-EN,SITE-MULTI-EN-JA,SITE-UPGRADE", "SITE-OPTIONAL-OFF"),
+        ("SP-02", "INPUTS_READY",
+         "content, identity, attachments, legacy and diagnostics; C1 required; ICR-OD-05 final acceptance",
+         "AUTH-SHARED-POC-SP-02", "APPROVED",
+         "FX-CONTENT-SINGLE-FILE,FX-CONTENT-PAGE-BUNDLE,FX-CONTENT-PAGE,FX-CONTENT-ROOT-CUSTOM,FX-ID-DUP-DECLARED,FX-ID-DUP-SLUG,FX-ID-RESERVED-SLUG,FX-ATTACH-OK,FX-ATTACH-TRAVERSAL,FX-ATTACH-ABSOLUTE,FX-ATTACH-ENCODED,FX-ATTACH-SYMLINK-OUT,FX-ATTACH-SYMLINK-IN,FX-ATTACH-ROOT-SYMLINK,FX-LEGACY-ARTICLE,FX-CFG-UNKNOWN-KEY,FX-CFG-BAD-YAML,FX-CFG-MISSING-ROOT,FX-CFG-EMPTY-ROOT",
+         ""),
+        ("SP-03", "INPUTS_READY",
+         "single, multi, default-ja, translation and CJK sets; C1 required",
+         "AUTH-SHARED-POC-SP-03", "APPROVED",
+         "FX-LANG-SINGLE,FX-LANG-MULTI-PREFIX,FX-LANG-DEFAULT-JA,FX-LANG-PARTIAL,FX-LANG-ORPHAN,FX-LANG-CROSS-SLUG,FX-CJK",
+         ""),
+        ("SP-04", "INPUTS_READY",
+         "taxonomy, alias, base, identity and transitions; C1 required",
+         "AUTH-SHARED-POC-SP-04", "APPROVED",
+         "FX-LANG-BASE,FX-TAX-SHARED,FX-TAX-JA-ONLY,FX-TAX-FREE,FX-TAX-COLLISION,FX-TAX-RESERVED,FX-TAX-EMPTY,FX-ID-SLUG-EDIT,FX-ID-FILE-MOVE,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3",
+         ""),
+        ("SP-05", "INPUTS_READY",
+         "states, base, multi-locale, timezone, robots and feed identity; C1 required",
+         "AUTH-SHARED-POC-SP-05", "APPROVED",
+         "FX-STATE-PUBLIC,FX-STATE-UNLISTED,FX-STATE-NOINDEX,FX-STATE-EXPIRED,FX-FEED-STABLE-ID,FX-FEED-FALLBACK-ID,FX-FEED-RENAME,FX-FEED-MOVE,FX-FEED-COLLISION,FX-FEED-LEGACY-GUID,FX-TZ-BARE-DATE,FX-TZ-EXPLICIT-INSTANT,FX-TZ-EXPIRY-BOUNDARY,FX-TZ-EXPIRY-EXPIRED,FX-BASE-URLS,FX-ROBOTS-BASE",
+         ""),
+        ("SP-06", "INPUTS_READY",
+         "states, locales, base and transitions; C1 required",
+         "AUTH-SHARED-POC-SP-06", "APPROVED",
+         "FX-STATE-PUBLIC,FX-STATE-UNLISTED,FX-STATE-NOINDEX,FX-LANG-MULTI-PREFIX,FX-BASE-URLS,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3",
+         ""),
+        ("SP-07-BASE", "INPUTS_READY",
+         "scale-300, transitions and determinism; C1 required; L2 byte determinism is the base gate",
+         "AUTH-SHARED-POC-SP-07-BASE", "APPROVED",
+         "FX-SCALE-300,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3,FX-DETERMINISM,FX-CACHE-CORRUPT",
+         "FX-INCREMENTAL-DEFAULT"),
+        ("SP-07-INCR", "INPUTS_READY",
+         "independent experiment: starts after AUTH-05, SP-07-BASE accepted, Q-FIXTURE and C1; ICR-OD-08 governs final acceptance, not start",
+         "AUTH-ICR-OD-08-OPEN", "CANDIDATE",
+         "FX-SCALE-300,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3,FX-DETERMINISM",
+         "FX-INCREMENTAL-DEFAULT"),
+        ("SP-08", "INPUTS_READY",
+         "upgrade/rollback tree and removed-key diagnostic; C1+C2 required (C2 only here)",
+         "AUTH-SHARED-POC-SP-08", "APPROVED",
+         "SITE-UPGRADE,FX-UPGRADE-USER-DATA,FX-UPGRADE-REMOVED-KEY,FX-UPGRADE-ROLLBACK",
+         ""),
+        ("SP-09", "INPUTS_READY",
+         "retained navigation baseline runs on C1 and shared fixtures; C3 is an independent AUTH-06 comparison and never a minimum-PoC prerequisite",
+         "AUTH-SHARED-POC-SP-09", "APPROVED",
+         "SITE-MULTI-EN-JA,FX-STATE-PUBLIC,FX-LANG-MULTI-PREFIX",
+         "FX-ROUTER-A,FX-ROUTER-B,FX-ROUTER-C,FX-ROUTER-D"),
+        ("SP-10", "INPUTS_READY",
+         "legacy, sentinels, attachments and transitions; C1 and Q-SP required; OD-01 security acceptance",
+         "AUTH-SHARED-POC-SP-10", "APPROVED",
+         "FX-LEGACY-ARTICLE,FX-LEGACY-GALLERY,FX-LEGACY-ATTACHMENT,FX-ATTACH-TRAVERSAL,FX-ATTACH-ABSOLUTE,FX-ATTACH-ENCODED,FX-ATTACH-SYMLINK-OUT,FX-ATTACH-SYMLINK-IN,FX-ATTACH-ROOT-SYMLINK,FX-SENTINEL-SURFACES,FX-SENTINEL-NEGATIVE,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3",
+         ""),
+        ("SP-11", "INPUTS_READY",
+         "full multi-locale set and scale set; C1 required; budgets are not fixtures",
+         "AUTH-SHARED-POC-SP-11", "APPROVED",
+         "SITE-MULTI-EN-JA,SITE-SCALE-300", ""),
+        ("SP-12", "INPUTS_READY",
+         "config/schema diagnostics, invalid states and illegal CLI args; C1 required; Q-SP only for scanner assertions",
+         "AUTH-SHARED-POC-SP-12", "APPROVED",
+         "FX-CFG-UNKNOWN-KEY,FX-CFG-BAD-YAML,FX-CFG-DEPRECATED-KEY,FX-CFG-SECRET-LITERAL,FX-CFG-MISSING-ROOT,FX-CFG-EMPTY-ROOT,FX-CFG-DUP-LOCALE,FX-CFG-UPPER-LOCALE,FX-CFG-MISSING-SCHEMA,FX-CFG-UNREADABLE,FX-CFG-BAD-ARGS,FX-CFG-SYMLINK-CONTENT,FX-STATE-INVALID,FX-STATE-UNKNOWN",
+         ""),
     ]
     return [
-        dict(gate=g, readiness=r, requirement=req, authority_ref=a, status=s)
-        for g, r, req, a, s in rows
+        dict(gate=g, readiness=r, requirement=req, authority_ref=a, status=s,
+             required_fixtures=reqf, optional_fixtures=optf)
+        for g, r, req, a, s, reqf, optf in rows
+    ]
+
+
+def build_scope_coverage() -> list[dict]:
+    rows = [
+        ("F-34", "article encryption", "REMOVE", "FX-LEGACY-ARTICLE", "ERROR", "COVERED",
+         "legacy reject, no decrypt, no public artifact"),
+        ("F-50", "gallery and encrypted album", "REMOVE", "FX-LEGACY-GALLERY", "ABSENT", "COVERED",
+         "manifest, cover, originals quarantined"),
+        ("F-48", "Memos/dynamic page", "REMOVE", "FX-REMOVE-ABSENCE", "ABSENT", "COVERED",
+         "no dynamic route or runtime"),
+        ("F-60", "sakura effect", "REMOVE", "FX-REMOVE-ABSENCE", "ABSENT", "COVERED",
+         "no sakura asset or runtime"),
+        ("F-61", "Live2D", "REMOVE", "FX-REMOVE-ABSENCE", "ABSENT", "COVERED",
+         "no model or CDN request"),
+        ("F-62", "Spine", "REMOVE", "FX-REMOVE-ABSENCE", "ABSENT", "COVERED",
+         "no model request"),
+        ("F-63", "music player", "REMOVE", "FX-REMOVE-ABSENCE", "ABSENT", "COVERED",
+         "no player or Meting request"),
+        ("F-70", "dynamic JSON API", "REMOVE", "FX-REMOVE-ABSENCE", "ABSENT", "COVERED",
+         "no /api/dynamic.json"),
+        ("F-44", "comments", "KEEP default provider none", "FX-OPTIONAL-DEFAULT-OFF", "ABSENT", "COVERED",
+         "disabled state has no provider DOM or script; runtime NOT_VERIFIED"),
+        ("F-57", "guestbook", "KEEP", "FX-CONTENT-PAGE", "PRESENT", "PARTIAL",
+         "generic retained-page coverage; no dedicated guestbook route fixture"),
+        ("F-55", "VNDB", "OPTIONAL default off", "FX-OPTIONAL-DEFAULT-OFF", "ABSENT", "COVERED",
+         "default-off two-state acceptance; runtime NOT_VERIFIED"),
+        ("F-71", "analytics", "OPTIONAL default off", "FX-OPTIONAL-DEFAULT-OFF", "ABSENT", "COVERED",
+         "no analytics script when disabled; runtime NOT_VERIFIED"),
+        ("F-67", "RSS/Atom", "KEEP", "FX-FEED-STABLE-ID", "PRESENT", "COVERED",
+         "per-locale feed identity and transitions"),
+        ("F-68", "sitemap and robots", "KEEP", "FX-ROBOTS-BASE", "PRESENT", "COVERED",
+         "base-aware robots and sitemap exclusions"),
+        ("F-69", "llms.txt/full/mirror", "KEEP", "FX-STATE-PUBLIC", "PRESENT", "COVERED",
+         "per-locale export surfaces"),
+        ("F-82", "allPostMeta", "KEEP derived view", "FX-STATE-PUBLIC", "PRESENT", "COVERED",
+         "index export projection"),
+        ("F-22", "advertisement", "KEEP", "", "", "OUT_OF_Q_FIXTURE_SCOPE",
+         "UI feature; Q-FIXTURE scope is freeze/absence, not widget rendering"),
+        ("F-23", "background wallpaper", "KEEP", "", "", "OUT_OF_Q_FIXTURE_SCOPE",
+         "shared visual surface; removal regression is not a fixture input"),
+        ("F-39", "mermaid", "KEEP", "FX-MARKDOWN-EXT", "PRESENT", "COVERED",
+         "markdown extension degradation"),
+        ("F-40", "PlantUML", "OPTIONAL", "", "", "OUT_OF_Q_FIXTURE_SCOPE",
+         "local renderer cost is TRIM-TODO-01, not a fixture"),
+        ("F-41", "KaTeX", "KEEP", "FX-MARKDOWN-EXT", "PRESENT", "COVERED",
+         "math degradation"),
+        ("F-49", "friends page", "KEEP", "", "", "OUT_OF_Q_FIXTURE_SCOPE",
+         "page-specific UI; generic page fixture only"),
+        ("F-51", "projects page", "KEEP", "", "", "OUT_OF_Q_FIXTURE_SCOPE",
+         "page-specific UI; generic page fixture only"),
+        ("F-53", "Bilibili", "KEEP", "", "", "OUT_OF_Q_FIXTURE_SCOPE",
+         "external integration; network behavior NOT_VERIFIED"),
+        ("F-54", "Bangumi", "KEEP", "", "", "OUT_OF_Q_FIXTURE_SCOPE",
+         "external integration; network behavior NOT_VERIFIED"),
+        ("F-56", "MyAnimeList", "KEEP", "", "", "OUT_OF_Q_FIXTURE_SCOPE",
+         "external integration; secret boundary covered generically"),
+        ("F-65", "image lightbox", "KEEP", "", "", "OUT_OF_Q_FIXTURE_SCOPE",
+         "UI behavior; not a content fixture"),
+        ("F-25", "background wallpaper shared animation", "KEEP", "FX-REMOVE-ABSENCE", "PRESENT", "PARTIAL",
+         "sakura removal must not remove shared animation; no dedicated regression fixture"),
+    ]
+    return [
+        dict(feature_id=f, feature=n, decision=d, fixture_id=fi, expectation=e,
+             status=s, notes=no)
+        for f, n, d, fi, e, s, no in rows
     ]
 
 
@@ -2414,9 +2791,19 @@ def build_authority() -> list[dict]:
     rows.append(owner_comment_row("AUTH-OD-C-ICR-OD-09", "7298057393"))
     rows.append(owner_comment_row("AUTH-OD-C-OD07", "7298057393"))
     rows.append(owner_comment_row("AUTH-OD-D-7298373514", "7298373514"))
+    rows.append(owner_comment_row("AUTH-P2-NEW-OD-04", "7298373514"))
     rows.append(owner_comment_row("AUTH-OD-E-LEGACY", "7298788701"))
     rows.append(owner_comment_row("AUTH-OD-E-ICR-OD-11", "7298788701"))
     rows.append(owner_comment_row("AUTH-AUTH-7298974845", "7298974845"))
+    rows.append({
+        "ref_id": "AUTH-AGENT-TASKS-OPEN",
+        "source_kind": "open-decision",
+        "source_ref": "AUTH-PROTOCOL-4.3",
+        "source_path": "authority/owner-comments/7298974845.md",
+        "selector": "agent tasks",
+        "row_sha256": sha256_text("agent task expectations are proposals, not product approval"),
+        "excerpt": "Agent task minimal-diff expectations are candidate proposals.",
+    })
     # explicit open-decision markers
     rows.append({
         "ref_id": "AUTH-ICR-OD-05-OPEN",
@@ -2446,6 +2833,15 @@ def build_authority() -> list[dict]:
         "excerpt": "ICR-OD-10 remains OPEN pending candidate PoC evidence.",
     })
     rows.append({
+        "ref_id": "AUTH-CONFLICT-NOINDEX-TAXONOMY",
+        "source_kind": "conflict-marker",
+        "source_ref": "7298057393",
+        "source_path": "authority/owner-comments/7298057393.md",
+        "selector": "OD-03 vs ICR matrix",
+        "row_sha256": sha256_text("OD-03 noindex discovery exclusion vs frozen matrix taxonomy YES"),
+        "excerpt": "OD-03 excludes noindex from discovery; frozen matrix still marks taxonomy YES.",
+    })
+    rows.append({
         "ref_id": "AUTH-PRODUCT-BASELINE",
         "source_kind": "commit",
         "source_ref": PRODUCT,
@@ -2454,6 +2850,20 @@ def build_authority() -> list[dict]:
         "row_sha256": sha256_text(PRODUCT),
         "excerpt": "Pinned product baseline; fixtures do not infer expectations from implementation.",
     })
+    for row in rows:
+        ref = row["ref_id"]
+        if ref.endswith("-OPEN") or ref in {
+            "AUTH-ICR-OD-05", "AUTH-ICR-OD-08", "AUTH-ICR-OD-10",
+        }:
+            row["authority_status"] = "OPEN"
+        elif ref == "AUTH-CONFLICT-NOINDEX-TAXONOMY":
+            row["authority_status"] = "CONFLICT"
+        elif ref == "AUTH-ICR-IDENTITY-guid":
+            row["authority_status"] = "SUPERSEDED"
+        elif ref == "AUTH-PRODUCT-BASELINE":
+            row["authority_status"] = "CONTEXT"
+        else:
+            row["authority_status"] = "APPROVED"
     return rows
 
 
@@ -2477,7 +2887,8 @@ def tree_inventory(base: Path) -> list[tuple[str, str, int]]:
     for path in sorted(base.rglob("*")):
         rel = path.relative_to(base).as_posix()
         if path.is_symlink():
-            entries.append((rel, "link:" + os.readlink(path), 0))
+            link_type = "dir" if path.resolve().is_dir() else "file"
+            entries.append((rel, "link:" + link_type + ":" + os.readlink(path), 0))
         elif path.is_file():
             entries.append((rel, sha256_file(path), path.stat().st_size))
     return entries
@@ -2498,64 +2909,128 @@ def tree_digest(entries: list[tuple[str, str, int]]) -> str:
     return digest.hexdigest()
 
 
+def symlink_rows() -> list[dict]:
+    rows: list[dict] = []
+    site_roots = {site.name: site.root for site in SITES}
+    for path in sorted((OUT_FIXTURE_DIR / "sites").rglob("*")):
+        if not path.is_symlink():
+            continue
+        rel = path.relative_to(OUT_FIXTURE_DIR).as_posix()
+        parts = rel.split("/")
+        site = parts[1] if len(parts) > 1 else ""
+        target = os.readlink(path)
+        resolved = path.resolve()
+        site_dir = (OUT_FIXTURE_DIR / "sites" / site).resolve()
+        content_dir = (site_dir / site_roots.get(site, "content")).resolve()
+        link_type = "dir" if resolved.is_dir() else "file"
+        rows.append({
+            "path": rel,
+            "link_type": link_type,
+            "target": target,
+            "site": site,
+            "inside_site": "YES" if resolved.is_relative_to(site_dir) else "NO",
+            "inside_content_root": "YES" if resolved.is_relative_to(content_dir) else "NO",
+            "negative": "YES" if rel in NEGATIVE_SYMLINKS else "NO",
+        })
+    return rows
+
+
 def write_all() -> None:
-    if FIXTURE_DIR.exists():
-        shutil.rmtree(FIXTURE_DIR)
-    FIXTURE_DIR.mkdir(parents=True)
+    global FIXTURE_DIR
+    FIXTURE_DIR = OUT_FIXTURE_DIR
+    if OUT_FIXTURE_DIR.exists():
+        shutil.rmtree(OUT_FIXTURE_DIR)
+    OUT_FIXTURE_DIR.mkdir(parents=True)
 
     for site in SITES:
-        site.materialise(FIXTURE_DIR)
+        site.materialise(OUT_FIXTURE_DIR)
 
     write_matrix_files()
+    contract = ROOT / "surface-contract.tsv"
+    if contract.is_file() and OUT_ROOT.resolve() != ROOT.resolve():
+        write_file(OUT_ROOT / "surface-contract.tsv", contract.read_text(encoding="utf-8"))
 
-    write_file(ROOT / "fixture-manifest.tsv",
+    write_file(OUT_ROOT / "fixture-manifest.tsv",
                tsv(FIXTURES, ["fixture_id", "family", "site", "path", "kind",
-                              "scenario", "status", "gates", "notes"]))
-    write_file(ROOT / "expected-outcomes.tsv",
+                              "scenario", "status", "gates", "notes", "executable"]))
+    write_file(OUT_ROOT / "expected-outcomes.tsv",
                tsv(OUTCOMES, ["outcome_id", "fixture_id", "surface", "expectation",
                               "detail", "authority_ref", "status", "gates"]))
-    write_file(ROOT / "gate-coverage.tsv",
+    write_file(OUT_ROOT / "gate-coverage.tsv",
                tsv(build_gate_coverage(), ["gate", "readiness", "requirement",
-                                           "authority_ref", "status"]))
-    write_file(ROOT / "provenance.tsv",
+                                           "authority_ref", "status",
+                                           "required_fixtures", "optional_fixtures"]))
+    write_file(OUT_ROOT / "provenance.tsv",
                tsv(build_provenance(), ["data_class", "identifier", "location",
                                         "synthetic", "description", "real_data"]))
+    write_file(OUT_ROOT / "scope-coverage.tsv",
+               tsv(build_scope_coverage(), ["feature_id", "feature", "decision",
+                                            "fixture_id", "expectation", "status", "notes"]))
     authority_rows = build_authority()
-    write_file(AUTHORITY_DIR / "authority-rows.tsv",
+    write_file(OUT_AUTHORITY_DIR / "authority-rows.tsv",
                tsv(authority_rows, ["ref_id", "source_kind", "source_ref",
                                     "source_path", "selector", "row_sha256",
-                                    "excerpt"]))
+                                    "excerpt", "authority_status"]))
+    write_file(OUT_ROOT / "SYMLINKS.tsv",
+               tsv(symlink_rows(), ["path", "link_type", "target", "site",
+                                    "inside_site", "inside_content_root", "negative"]))
 
-    entries = tree_inventory(FIXTURE_DIR)
+    entries = tree_inventory(OUT_FIXTURE_DIR)
     digest = tree_digest(entries)
-    write_file(ROOT / "TREE-SHA256",
+    write_file(OUT_ROOT / "TREE-SHA256",
                f"{digest}  fixtures\nfiles: {sum(1 for _, v, _ in entries if not v.startswith('link:'))}\n"
                f"symlinks: {sum(1 for _, v, _ in entries if v.startswith('link:'))}\n")
 
     checksum_targets = [
-        p for p in sorted(ROOT.rglob("*"))
+        p for p in sorted(OUT_ROOT.rglob("*"))
         if p.is_file()
+        and not p.is_symlink()
         and p.name not in {"SHA256SUMS", "validation.json", "validation.log",
-                           "reproducibility.log"}
+                           "reproducibility.log", "FROZEN-BASELINE.json"}
         and "__pycache__" not in p.parts
     ]
     lines = []
     for path in checksum_targets:
-        lines.append(f"{sha256_file(path)}  {path.relative_to(ROOT).as_posix()}")
-    write_file(ROOT / "SHA256SUMS", "\n".join(lines) + "\n")
+        lines.append(f"{sha256_file(path)}  {path.relative_to(OUT_ROOT).as_posix()}")
+    write_file(OUT_ROOT / "SHA256SUMS", "\n".join(lines) + "\n")
+    sums_sha = sha256_file(OUT_ROOT / "SHA256SUMS")
+    baseline = {
+        "schema_version": 2,
+        "evidence_path": "docs/evidence/2026-12-01-shared-poc-q-fixture",
+        "review_target": REVIEW_TARGET,
+        "review_target_tree_sha256": REVIEW_TARGET_TREE,
+        "review_target_sha256sums_sha256": REVIEW_TARGET_SUMS,
+        "baseline_tree_sha256": digest,
+        "baseline_sha256sums_sha256": sums_sha,
+        "fixtures": len(FIXTURES),
+        "outcomes": len(OUTCOMES),
+        "files": sum(1 for _, v, _ in entries if not v.startswith("link:")),
+        "symlinks": sum(1 for _, v, _ in entries if v.startswith("link:")),
+        "authority_refs": len(authority_rows),
+    }
+    write_file(OUT_ROOT / "FROZEN-BASELINE.json",
+               json.dumps(baseline, indent=2, sort_keys=True) + "\n")
 
     print(f"fixtures: {len(entries)} entries")
     print(f"tree:     {digest}")
+    print(f"sums:     {sums_sha}")
     print(f"fixtures declared: {len(FIXTURES)}")
     print(f"outcomes declared: {len(OUTCOMES)}")
     print(f"authority refs:    {len(authority_rows)}")
 
 
 def main() -> None:
+    global OUT_ROOT, OUT_FIXTURE_DIR, OUT_AUTHORITY_DIR
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True,
+                        help="output directory; use '.' only for explicit authoring")
     parser.add_argument("--print-tree", action="store_true",
                         help="print the tree digest after generation")
     args = parser.parse_args()
+    OUT_ROOT = Path(args.out).resolve()
+    OUT_FIXTURE_DIR = OUT_ROOT / "fixtures"
+    OUT_AUTHORITY_DIR = OUT_ROOT / "authority"
+    OUT_ROOT.mkdir(parents=True, exist_ok=True)
 
     build_single_en()
     build_multi("multi-en-ja", title="Q-Fixture Multi EN/JA")
@@ -2569,6 +3044,12 @@ def main() -> None:
     build_routers()
     build_scale()
     build_agent_base()
+    build_timezone()
+    build_private_preview()
+    build_feed_migration()
+    build_custom_root()
+    build_optional_off()
+    build_removed_features()
     build_state_combos()
     build_taxonomy_negatives()
     build_negative_identity()
@@ -2578,7 +3059,7 @@ def main() -> None:
 
     write_all()
     if args.print_tree:
-        print((ROOT / "TREE-SHA256").read_text(encoding="utf-8"), end="")
+        print((OUT_ROOT / "TREE-SHA256").read_text(encoding="utf-8"), end="")
 
 
 if __name__ == "__main__":

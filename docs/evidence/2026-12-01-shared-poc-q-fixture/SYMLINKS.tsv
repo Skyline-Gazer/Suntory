@@ -1,0 +1,6 @@
+path	link_type	target	site	inside_site	inside_content_root	negative
+sites/attach-ok/content/posts/ok/alias.pdf	file	notes.pdf	attach-ok	YES	YES	NO
+sites/attach-root-symlink/content	dir	real-content	attach-root-symlink	YES	YES	YES
+sites/attach-symlink-in/content/posts/symlink-in/alias.pdf	file	real.pdf	attach-symlink-in	YES	YES	NO
+sites/attach-symlink-out/content/posts/symlink-out/escape.pdf	file	../../../outside.pdf	attach-symlink-out	YES	NO	YES
+sites/diag-symlink-content/content/posts/link.md	file	../real.md	diag-symlink-content	YES	YES	YES

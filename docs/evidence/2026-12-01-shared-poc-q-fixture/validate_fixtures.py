@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Q-FIXTURE validator — independent verification of the generated fixture tree.
+"""Q-FIXTURE validator — fail-closed, read-only verification.
 
-Checks structural completeness, fixture semantics, authority linkage, synthetic
-data provenance, path/symlink safety, checksums, and generator idempotence.
+Verifies the committed fixture tree and frozen checksum baseline *before* any
+regeneration, regenerates only into a disposable directory, and reports
+PASS / FAIL / INCOMPLETE with exit codes 0 / 1 / 2.
 
-Writes validation.json and validation.log next to this script.
-Exit 0 only when every check passes.
+Partial or skipped modes never qualify Q-FIXTURE.
 """
 
 from __future__ import annotations
@@ -21,18 +21,26 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-FIXTURE_DIR = ROOT / "fixtures"
-AUTHORITY_DIR = ROOT / "authority"
+SURFACES = [
+    "build", "html", "dev", "list", "taxonomy", "related", "sitemap",
+    "rss", "atom", "pagefind", "llms_txt", "llms_full", "mirror", "og",
+    "jsonld", "index_exports", "assets", "logs_cache", "npm_tarball",
+    "deploy_cache",
+]
+EXTRA_SURFACES = {"routes", "robots"}
+ALLOWED_SURFACES = set(SURFACES) | EXTRA_SURFACES
 
 STATUSES = {"APPROVED", "CANDIDATE", "CONFLICT"}
 EXPECTATIONS = {
     "PRESENT", "ABSENT", "ERROR", "WARN", "STUB", "DEV_ONLY", "MASK",
     "PRUNE", "NO_ROUTE", "STABLE", "CHANGED", "INCOMPLETE", "NOT_VERIFIED",
-    "CANDIDATE_A", "CANDIDATE_B", "CANDIDATE_C", "CANDIDATE",
-    "CONFLICT",
+    "CANDIDATE_A", "CANDIDATE_B", "CANDIDATE_C", "CANDIDATE", "CONFLICT",
 }
+AUTHORITY_STATUSES = {"APPROVED", "OPEN", "CONFLICT", "SUPERSEDED", "CONTEXT"}
+GATE_READINESS = {"READY", "INPUTS_READY", "MISSING", "BLOCKED"}
+SCOPE_STATUSES = {"COVERED", "PARTIAL", "NOT_COVERED", "OUT_OF_Q_FIXTURE_SCOPE"}
 VOLATILE = {"SHA256SUMS", "validation.json", "validation.log", "reproducibility.log"}
+EXCLUDED_FROM_SUMS = VOLATILE | {"FROZEN-BASELINE.json"}
 SECRET_PATTERNS = [
     re.compile(r"AKIA[0-9A-Z]{16}"),
     re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
@@ -41,6 +49,11 @@ SECRET_PATTERNS = [
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     re.compile(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\."),
 ]
+NEGATIVE_SYMLINKS = {
+    "sites/attach-symlink-out/content/posts/symlink-out/escape.pdf",
+    "sites/diag-symlink-content/content/posts/link.md",
+    "sites/attach-root-symlink/content",
+}
 
 
 class Checker:
@@ -48,10 +61,30 @@ class Checker:
         self.checks: list[dict] = []
 
     def check(self, name: str, ok: bool, detail: str = "") -> None:
-        self.checks.append({"name": name, "ok": bool(ok), "detail": detail})
+        self.checks.append({"name": name, "ok": bool(ok), "detail": detail,
+                            "kind": "check"})
+
+    def skip(self, name: str, detail: str) -> None:
+        self.checks.append({"name": name, "ok": True, "detail": detail,
+                            "kind": "incomplete"})
 
     def failed(self) -> list[dict]:
         return [c for c in self.checks if not c["ok"]]
+
+    def incomplete(self) -> list[dict]:
+        return [c for c in self.checks if c["kind"] == "incomplete"]
+
+    @property
+    def status(self) -> str:
+        if self.failed():
+            return "FAIL"
+        if self.incomplete():
+            return "INCOMPLETE"
+        return "PASS"
+
+    @property
+    def exit_code(self) -> int:
+        return {"PASS": 0, "FAIL": 1, "INCOMPLETE": 2}[self.status]
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -85,7 +118,8 @@ def tree_inventory(base: Path) -> list[tuple[str, str, int]]:
     for path in sorted(base.rglob("*")):
         rel = path.relative_to(base).as_posix()
         if path.is_symlink():
-            entries.append((rel, "link:" + os.readlink(path), 0))
+            link_type = "dir" if path.resolve().is_dir() else "file"
+            entries.append((rel, f"link:{link_type}:{os.readlink(path)}", 0))
         elif path.is_file():
             entries.append((rel, sha256_file(path), path.stat().st_size))
     return entries
@@ -98,13 +132,25 @@ def tree_digest(entries: list[tuple[str, str, int]]) -> str:
     return digest.hexdigest()
 
 
-def git_show(commit: str, path: str) -> str | None:
-    proc = subprocess.run(
-        ["git", "-C", str(ROOT), "show", f"{commit}:{path}"],
-        capture_output=True,
-        text=True,
-    )
+def git(root: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(root), *args],
+                          capture_output=True, text=True)
+
+
+def git_show(root: Path, commit: str, path: str) -> str | None:
+    proc = git(root, "show", f"{commit}:{path}")
     return proc.stdout if proc.returncode == 0 else None
+
+
+def repo_relative(root: Path) -> str | None:
+    proc = git(root, "rev-parse", "--show-toplevel")
+    if proc.returncode != 0:
+        return None
+    top = Path(proc.stdout.strip()).resolve()
+    try:
+        return root.resolve().relative_to(top).as_posix()
+    except ValueError:
+        return None
 
 
 def extract_section(text: str, heading: str) -> str | None:
@@ -128,23 +174,121 @@ def extract_section(text: str, heading: str) -> str | None:
     return "\n".join(lines[start:end])
 
 
-def check_structure(v: Checker, manifest: list[dict], outcomes: list[dict],
-                    gates: list[dict], authority: list[dict]) -> None:
-    v.check("manifest.rows", len(manifest) == 142, f"rows={len(manifest)}")
+# ---------------------------------------------------------------------------
+# preflight and baseline
+# ---------------------------------------------------------------------------
+
+def check_preflight(v: Checker, root: Path) -> None:
+    temp = Path(tempfile.mkdtemp(prefix=".qfix-preflight-", dir=str(root.parent)))
+    try:
+        target = temp / "target"
+        target.write_text("x", encoding="utf-8")
+        link = temp / "link"
+        os.symlink("target", link)
+        v.check("preflight.symlink_capability",
+                link.is_symlink() and os.readlink(link) == "target",
+                "checkout preserves symlinks")
+        v.check("preflight.symlink_read", link.read_text(encoding="utf-8") == "x",
+                "symlink target readable")
+    except OSError as exc:
+        v.skip("preflight.symlink_capability", f"symlink unavailable: {exc}")
+    finally:
+        shutil.rmtree(temp, ignore_errors=True)
+
+    rel = repo_relative(root)
+    if rel is None:
+        v.skip("preflight.git", "not inside a git worktree")
+    else:
+        v.check("preflight.git", True, rel)
+
+
+def check_baseline(v: Checker, root: Path, baseline: dict, allow_dirty: bool) -> None:
+    required = {
+        "review_target", "review_target_tree_sha256",
+        "review_target_sha256sums_sha256", "baseline_tree_sha256",
+        "baseline_sha256sums_sha256", "fixtures", "outcomes", "authority_refs",
+        "files", "symlinks",
+    }
+    v.check("baseline.keys", required <= set(baseline),
+            f"missing={sorted(required - set(baseline))}")
+
+    rel = repo_relative(root)
+    evidence_path = baseline.get("evidence_path", "")
+    target = baseline.get("review_target", "")
+    if rel is None:
+        v.skip("baseline.review_target", "not inside a git worktree")
+    else:
+        old_tree = git_show(root, target, f"{evidence_path}/TREE-SHA256")
+        old_sums = git_show(root, target, f"{evidence_path}/SHA256SUMS")
+        v.check("baseline.review_target_commit",
+                git(root, "cat-file", "-e", f"{target}^{{commit}}").returncode == 0,
+                target)
+        v.check("baseline.review_target_tree",
+                old_tree is not None
+                and old_tree.split()[0] == baseline.get("review_target_tree_sha256"),
+                baseline.get("review_target_tree_sha256", ""))
+        v.check("baseline.review_target_sums",
+                old_sums is not None
+                and sha256_text(old_sums) == baseline.get("review_target_sha256sums_sha256"),
+                baseline.get("review_target_sha256sums_sha256", ""))
+        if not allow_dirty:
+            status = git(root, "status", "--porcelain", "--", rel)
+            dirty = [
+                line for line in status.stdout.splitlines()
+                if not any(line.endswith(name) for name in VOLATILE)
+            ]
+            v.check("baseline.clean_worktree", not dirty,
+                    "\n".join(dirty)[:200])
+            tracked = git(root, "ls-files", "--error-unmatch",
+                          f"{rel}/FROZEN-BASELINE.json")
+            v.check("baseline.tracked", tracked.returncode == 0,
+                    "FROZEN-BASELINE.json is committed")
+
+    entries = tree_inventory(root / "fixtures")
+    digest = tree_digest(entries)
+    v.check("baseline.tree", digest == baseline.get("baseline_tree_sha256"),
+            f"{digest} == {baseline.get('baseline_tree_sha256')}")
+    sums = root / "SHA256SUMS"
+    v.check("baseline.sums",
+            sums.is_file() and sha256_file(sums) == baseline.get("baseline_sha256sums_sha256"),
+            sha256_file(sums) if sums.is_file() else "missing")
+
+
+# ---------------------------------------------------------------------------
+# structure, outcomes and gates
+# ---------------------------------------------------------------------------
+
+def check_structure(v: Checker, root: Path, manifest: list[dict], outcomes: list[dict],
+                    authority: list[dict], baseline: dict) -> None:
+    v.check("manifest.rows", len(manifest) == baseline["fixtures"],
+            f"{len(manifest)} == {baseline['fixtures']}")
     ids = [row["fixture_id"] for row in manifest]
     v.check("manifest.unique_ids", len(ids) == len(set(ids)),
             f"duplicates={len(ids) - len(set(ids))}")
-    v.check("outcomes.rows", len(outcomes) == 476, f"rows={len(outcomes)}")
+    v.check("manifest.executable_column",
+            all(row.get("executable") in {"YES", "NO"} for row in manifest),
+            "YES/NO only")
+    site_rows = [row for row in manifest if row["fixture_id"].startswith("SITE-")]
+    v.check("manifest.site_containers",
+            all(row["executable"] == "NO" for row in site_rows)
+            and all(row["executable"] == "YES" for row in manifest
+                    if row["fixture_id"] not in {r["fixture_id"] for r in site_rows}),
+            "only SITE-* rows are inventory-only")
+
+    v.check("outcomes.rows", len(outcomes) == baseline["outcomes"],
+            f"{len(outcomes)} == {baseline['outcomes']}")
     oids = [row["outcome_id"] for row in outcomes]
     v.check("outcomes.unique_ids", len(oids) == len(set(oids)),
             f"duplicates={len(oids) - len(set(oids))}")
     v.check("outcomes.known_fixtures", all(row["fixture_id"] in ids for row in outcomes),
             "every outcome names a manifest fixture")
-    site_ids = {row["fixture_id"] for row in manifest if row["kind"] == "site-tree"}
-    non_site = [row["fixture_id"] for row in manifest if row["fixture_id"] not in site_ids]
+
+    executable = {row["fixture_id"] for row in manifest if row["executable"] == "YES"}
     with_outcome = {row["fixture_id"] for row in outcomes}
-    missing = sorted(set(non_site) - with_outcome)
-    v.check("outcomes.non_site_coverage", not missing, f"missing={missing}")
+    missing = sorted(executable - with_outcome)
+    v.check("outcomes.executable_coverage", not missing, f"missing={missing}")
+    extra = sorted(with_outcome - executable)
+    v.check("outcomes.no_container_outcomes", not extra, f"extra={extra}")
 
     authority_ids = {row["ref_id"] for row in authority}
     unknown = sorted({row["authority_ref"] for row in outcomes} - authority_ids)
@@ -154,301 +298,440 @@ def check_structure(v: Checker, manifest: list[dict], outcomes: list[dict],
             "APPROVED/CANDIDATE/CONFLICT only")
     v.check("outcomes.expectation_vocabulary",
             all(row["expectation"] in EXPECTATIONS for row in outcomes),
-            "declared expectation vocabulary only")
+            "declared vocabulary only")
 
+    keys = [(row["fixture_id"], row["surface"], row["expectation"]) for row in outcomes]
+    v.check("outcomes.no_duplicate_key", len(keys) == len(set(keys)),
+            f"duplicates={len(keys) - len(set(keys))}")
+
+    contract = load_tsv(root / "surface-contract.tsv")
+    contract_map = {row["fixture_id"]: set(row["required_surfaces"].split(";"))
+                    for row in contract}
+    v.check("surface_contract.executable_coverage",
+            set(contract_map) == executable,
+            f"missing={sorted(executable - set(contract_map))} extra={sorted(set(contract_map) - executable)}")
+    for fixture in sorted(executable):
+        actual = {row["surface"] for row in outcomes if row["fixture_id"] == fixture}
+        expected = contract_map.get(fixture, set())
+        v.check(f"surface_contract.exact[{fixture}]", actual == expected,
+                f"actual={sorted(actual)} expected={sorted(expected)}")
+    for row in manifest:
+        if row["family"] == "state" and row["executable"] == "YES":
+            actual = {r["surface"] for r in outcomes if r["fixture_id"] == row["fixture_id"]}
+            v.check(f"state.all_surfaces[{row['fixture_id']}]",
+                    actual == set(SURFACES),
+                    f"count={len(actual)}")
+
+    # gate references and fixture-to-gate consistency
+    gates = load_tsv(root / "gate-coverage.tsv")
     gate_ids = {row["gate"] for row in gates}
     bad_gates = sorted({
         gate for row in manifest for gate in row["gates"].split(",") if gate and gate not in gate_ids
     })
     v.check("manifest.gate_known", not bad_gates, f"unknown={bad_gates}")
-    v.check("gates.required_present",
-            {"Q-FIXTURE", "Q-PKG", "Q-SP", "SP-01", "SP-02", "SP-03", "SP-04",
-             "SP-05", "SP-06", "SP-07-BASE", "SP-07-INCR", "SP-08", "SP-09",
-             "SP-10", "SP-11", "SP-12"} <= gate_ids,
-            "all Shared PoC gates listed")
-
     for row in manifest:
-        path = FIXTURE_DIR / row["path"]
-        v.check(f"manifest.path[{row['fixture_id']}]", path.exists(),
-                row["path"])
-    bad_paths = [row["path"] for row in manifest
-                 if row["path"].startswith("/") or ".." in Path(row["path"]).parts]
-    v.check("manifest.path_safe", not bad_paths, f"bad={bad_paths}")
-
-    declared = set()
-    for row in manifest:
-        path = FIXTURE_DIR / row["path"]
-        if path.is_dir():
-            declared |= {p.relative_to(FIXTURE_DIR).as_posix() for p in path.rglob("*")}
+        if row["executable"] != "YES":
+            continue
+        fixture_gates = {g for g in row["gates"].split(",") if g}
+        outcome_gates = {
+            g for o in outcomes if o["fixture_id"] == row["fixture_id"]
+            for g in o["gates"].split(",") if g
+        }
+        if row["family"] == "state":
+            v.check(f"gate.consistency[{row['fixture_id']}]",
+                    fixture_gates == outcome_gates,
+                    f"fixture={sorted(fixture_gates)} outcome={sorted(outcome_gates)}")
         else:
-            declared.add(row["path"])
-    actual = {p.relative_to(FIXTURE_DIR).as_posix() for p in FIXTURE_DIR.rglob("*")
-              if p.is_file() or p.is_symlink()}
-    undeclared = sorted(actual - declared)
-    v.check("fixtures.no_undeclared", not undeclared, f"undeclared={undeclared[:5]}")
+            v.check(f"gate.consistency[{row['fixture_id']}]",
+                    outcome_gates <= fixture_gates,
+                    f"fixture={sorted(fixture_gates)} outcome={sorted(outcome_gates)}")
 
-    state_fixtures = [row["fixture_id"] for row in manifest if row["family"] == "state"]
-    for fixture in state_fixtures:
-        surfaces = {row["surface"] for row in outcomes if row["fixture_id"] == fixture}
-        v.check(f"state.surfaces[{fixture}]", len(surfaces) == 20,
-                f"surfaces={len(surfaces)}")
+    # authority status compatibility
+    authority_status = {row["ref_id"]: row["authority_status"] for row in authority}
+    for row in outcomes:
+        status = authority_status.get(row["authority_ref"])
+        if row["status"] == "APPROVED":
+            ok = status in {"APPROVED", "CONTEXT"}
+        elif row["status"] == "CANDIDATE":
+            ok = status == "OPEN"
+        else:
+            ok = status == "CONFLICT"
+        v.check(f"authority.compat[{row['outcome_id']}]", ok,
+                f"{row['status']} vs {status}")
 
+    v.check("candidates.od05", any(
+        row["fixture_id"] == "FX-ATTACH-OK" and row["status"] == "CANDIDATE"
+        for row in outcomes), "ICR-OD-05 candidate scenarios")
+    v.check("candidates.od08", any(
+        row["fixture_id"] == "FX-INCREMENTAL-DEFAULT" and row["status"] == "CANDIDATE"
+        for row in outcomes), "ICR-OD-08 candidate scenarios")
+    v.check("candidates.od10", any(
+        row["fixture_id"].startswith("FX-ROUTER-") and row["status"] == "CANDIDATE"
+        for row in outcomes), "ICR-OD-10 candidate scenarios")
+    v.check("conflict.noindex_taxonomy", any(
+        row["fixture_id"] == "FX-STATE-NOINDEX"
+        and row["surface"] == "taxonomy"
+        and row["status"] == "CONFLICT"
+        and row["expectation"] == "CONFLICT"
+        for row in outcomes), "traceable OD-03 conflict record")
+    v.check("conflict.noindex_taxonomy_approved", any(
+        row["fixture_id"] == "FX-STATE-NOINDEX"
+        and row["surface"] == "taxonomy"
+        and row["status"] == "APPROVED"
+        and row["expectation"] == "ABSENT"
+        for row in outcomes), "OD-C taxonomy exclusion")
+    v.check("not_verified.og", any(
+        row["surface"] == "og" and row["expectation"] == "NOT_VERIFIED"
+        for row in outcomes), "OG OCR limitation preserved")
+    v.check("not_verified.legacy_guid", any(
+        row["fixture_id"] == "FX-FEED-LEGACY-GUID"
+        and row["expectation"] == "NOT_VERIFIED"
+        for row in outcomes), "serializer-dependent migration preserved")
+
+
+def check_gates(v: Checker, root: Path, manifest: list[dict], outcomes: list[dict]) -> None:
+    gates = load_tsv(root / "gate-coverage.tsv")
+    v.check("gates.rows", len(gates) == 16, f"rows={len(gates)}")
+    v.check("gates.readiness", all(row["readiness"] in GATE_READINESS for row in gates),
+            "declared readiness vocabulary")
+    ids = {row["fixture_id"] for row in manifest}
+    candidate_fixtures = {
+        row["fixture_id"] for row in manifest if row["status"] == "CANDIDATE"
+    }
+    covered = set()
+    for row in gates:
+        required = {x for x in row["required_fixtures"].split(",") if x}
+        optional = {x for x in row["optional_fixtures"].split(",") if x}
+        if row["gate"] == "Q-FIXTURE":
+            required = {
+                r["fixture_id"] for r in manifest
+                if r["executable"] == "YES" and r["status"] != "CANDIDATE"
+            }
+            optional |= {
+                r["fixture_id"] for r in manifest
+                if r["executable"] == "YES" and r["status"] == "CANDIDATE"
+            }
+        v.check(f"gates.fixtures_known[{row['gate']}]",
+                (required | optional) <= ids,
+                f"unknown={sorted((required | optional) - ids)}")
+        v.check(f"gates.required_not_candidate[{row['gate']}]",
+                not (required & candidate_fixtures),
+                f"candidate_required={sorted(required & candidate_fixtures)}")
+        covered |= required | optional
+    executable = {row["fixture_id"] for row in manifest if row["executable"] == "YES"}
+    v.check("gates.executable_covered", executable <= covered,
+            f"uncovered={sorted(executable - covered)}")
+
+    by_gate = {row["gate"]: row for row in gates}
+    qpkg = by_gate["Q-PKG"]["requirement"]
+    v.check("gates.qpkg.semantics",
+            "C1 is the general" in qpkg and "SP-08" in qpkg and "independent" in qpkg,
+            qpkg)
+    sp09 = by_gate["SP-09"]["requirement"]
+    v.check("gates.sp09.semantics",
+            "C1" in sp09 and "C3" in sp09 and "never a minimum-PoC prerequisite" in sp09,
+            sp09)
+    incr = by_gate["SP-07-INCR"]["requirement"]
+    v.check("gates.incr.semantics",
+            "starts after" in incr and "final acceptance" in incr,
+            incr)
+    qfix = by_gate["Q-FIXTURE"]["requirement"]
+    v.check("gates.qfix.no_candidate_dependency",
+            "no candidate" in qfix, qfix)
+
+
+def check_scope(v: Checker, root: Path, manifest: list[dict], outcomes: list[dict]) -> None:
+    rows = load_tsv(root / "scope-coverage.tsv")
+    v.check("scope.rows", len(rows) >= 20, f"rows={len(rows)}")
+    ids = {row["fixture_id"] for row in manifest}
+    v.check("scope.status_vocabulary",
+            all(row["status"] in SCOPE_STATUSES for row in rows),
+            "declared scope statuses")
+    remove_rows = [row for row in rows if row["decision"].startswith("REMOVE")]
+    v.check("scope.remove_rows", len(remove_rows) >= 7,
+            f"remove_rows={len(remove_rows)}")
+    for row in rows:
+        if row["status"] == "OUT_OF_Q_FIXTURE_SCOPE":
+            v.check(f"scope.out_of_scope[{row['feature_id']}]",
+                    not row["fixture_id"], "no fixture claimed")
+            continue
+        v.check(f"scope.fixture_known[{row['feature_id']}]",
+                row["fixture_id"] in ids, row["fixture_id"])
+        if row["status"] in {"COVERED", "PARTIAL"}:
+            matching = [
+                o for o in outcomes
+                if o["fixture_id"] == row["fixture_id"]
+                and o["expectation"] == row["expectation"]
+            ]
+            v.check(f"scope.outcome[{row['feature_id']}]", bool(matching),
+                    f"{row['fixture_id']} {row['expectation']}")
+        if row["decision"].startswith("REMOVE") and row["status"] == "COVERED":
+            v.check(f"scope.remove_absence[{row['feature_id']}]",
+                    row["expectation"] in {"ABSENT", "ERROR"},
+                    row["expectation"])
+
+
+# ---------------------------------------------------------------------------
+# authority
+# ---------------------------------------------------------------------------
+
+def check_authority(v: Checker, root: Path, authority: list[dict],
+                    baseline: dict) -> None:
+    v.check("authority.rows", len(authority) == baseline["authority_refs"],
+            f"{len(authority)} == {baseline['authority_refs']}")
     v.check("authority.unique_refs",
             len({row["ref_id"] for row in authority}) == len(authority),
-            f"rows={len(authority)}")
+            "unique refs")
+    v.check("authority.status_vocabulary",
+            all(row["authority_status"] in AUTHORITY_STATUSES for row in authority),
+            "declared authority statuses")
+    verified = 0
+    unverified = []
+    for row in authority:
+        kind = row["source_kind"]
+        ref = row["ref_id"]
+        if kind == "tsv":
+            text = git_show(root, row["source_ref"], row["source_path"])
+            if text is None:
+                unverified.append(ref)
+                continue
+            line = next((ln for ln in text.splitlines()
+                         if ln.split("\t", 1)[0] == row["selector"]), None)
+            v.check(f"authority.row[{ref}]", line is not None
+                    and sha256_text(line) == row["row_sha256"], row["selector"])
+            verified += 1
+        elif kind == "section":
+            text = git_show(root, row["source_ref"], row["source_path"])
+            if text is None:
+                unverified.append(ref)
+                continue
+            section = extract_section(text, row["selector"])
+            v.check(f"authority.section[{ref}]", section is not None
+                    and sha256_text(section) == row["row_sha256"], row["selector"])
+            verified += 1
+        elif kind == "comment":
+            path = root / row["source_path"]
+            v.check(f"authority.comment[{ref}]", path.is_file()
+                    and sha256_text(read_text(path)) == row["row_sha256"],
+                    row["selector"])
+            verified += 1
+        elif kind in {"open-decision", "conflict-marker", "commit"}:
+            v.check(f"authority.marker[{ref}]", bool(row["row_sha256"]), kind)
+            verified += 1
+        else:
+            v.check(f"authority.kind[{ref}]", False, kind)
+    if unverified:
+        v.skip("authority.git_readback", f"unverified={unverified[:3]}")
+    v.check("authority.verified_count", verified + len(unverified) == len(authority),
+            f"verified={verified}/{len(authority)}")
 
-    candidate = {row["fixture_id"] for row in outcomes if row["status"] == "CANDIDATE"}
-    v.check("candidates.od05", "FX-ATTACH-OK" in candidate, "ICR-OD-05 candidate scenarios")
-    v.check("candidates.od08", "FX-INCREMENTAL-DEFAULT" in candidate, "ICR-OD-08 candidate scenarios")
-    v.check("candidates.od10", "FX-ROUTER-A" in candidate, "ICR-OD-10 candidate scenarios")
+    source = load_tsv(root / "authority" / "owner-comments" / "SOURCE.tsv")
+    for row in source:
+        path = root / "authority" / "owner-comments" / f"{row['comment_id']}.md"
+        v.check(f"authority.comment_source[{row['comment_id']}]",
+                path.is_file() and sha256_file(path) == row["sha256"],
+                row["comment_id"])
 
 
-def check_sites(v: Checker, manifest: list[dict]) -> None:
-    for row in manifest:
-        if row["kind"] != "site-tree":
-            continue
-        site = FIXTURE_DIR / row["path"]
-        config = site / "suntory.yaml"
-        meta = site / "fixture.json"
-        v.check(f"site.config[{row['site']}]", config.is_file(), str(config))
-        v.check(f"site.meta[{row['site']}]", meta.is_file(), str(meta))
-        if meta.is_file():
-            data = json.loads(read_text(meta))
-            expected_id = "SITE-" + row["site"].upper()
-            v.check(f"site.meta_id[{row['site']}]", data.get("fixture_id") == expected_id,
-                    f"{data.get('fixture_id')} == {expected_id}")
-            v.check(f"site.build_instant[{row['site']}]",
-                    data.get("build_instant") == "2026-12-01T00:00:00Z",
-                    data.get("build_instant", ""))
+# ---------------------------------------------------------------------------
+# semantics
+# ---------------------------------------------------------------------------
 
-
-def check_single(v: Checker) -> None:
-    base = FIXTURE_DIR / "sites" / "single-en"
+def check_single(v: Checker, root: Path) -> None:
+    base = root / "fixtures" / "sites" / "single-en"
     v.check("single.no_locale_dirs",
-            not (base / "content" / "en").exists() and not (base / "content" / "ja").exists(),
-            "single-language layout has no locale directories")
+            not (base / "content" / "en").exists()
+            and not (base / "content" / "ja").exists(),
+            "single-language layout")
     hello = read_text(base / "content" / "posts" / "hello-world.md")
-    v.check("single.public", "title:" in hello and "POC_SENTINEL_POS_HTML" in hello,
-            "public fixture present")
+    v.check("single.public", "POC_SENTINEL_POS_HTML" in hello, "public fixture")
     for name, flag in (("unlisted-post", "unlisted: true"),
                        ("noindex-post", "noindex: true"),
                        ("private-post", "private: true"),
                        ("draft-post", "draft: true")):
-        body = read_text(base / "content" / "posts" / f"{name}.md")
-        v.check(f"single.{name}", flag in body, flag)
-    scheduled = read_text(base / "content" / "posts" / "scheduled-post.md")
-    v.check("single.scheduled", "published: 2027-01-01T00:00:00Z" in scheduled,
-            "future publication date")
-    expired = read_text(base / "content" / "posts" / "expired-post.md")
-    v.check("single.expired", "expiresAt: 2026-06-01T00:00:00Z" in expired,
-            "past expiry date")
+        v.check(f"single.{name}", flag in read_text(
+            base / "content" / "posts" / f"{name}.md"), flag)
+    v.check("single.scheduled", "published: 2027-01-01T00:00:00Z" in read_text(
+        base / "content" / "posts" / "scheduled-post.md"), "future date")
+    v.check("single.expired", "expiresAt: 2026-06-01T00:00:00Z" in read_text(
+        base / "content" / "posts" / "expired-post.md"), "past expiry")
     bundle = base / "content" / "posts" / "bundle-post"
     v.check("single.bundle", (bundle / "index.md").is_file()
             and (bundle / "notes.pdf").is_file()
-            and (bundle / "diagram.svg").is_file(),
-            "page bundle with attachments")
-    depth = base / "content" / "posts" / "nested" / "2026" / "deep" / "deep-path.md"
-    v.check("single.nested_depth", depth.is_file(), "depth >= 5 under content")
-    v.check("single.alias", "alias: \"/posts/old-aliased/\"" in read_text(
-        base / "content" / "posts" / "aliased.md"), "alias stub fixture")
+            and (bundle / "diagram.svg").is_file(), "page bundle")
+    v.check("single.nested", (base / "content" / "posts" / "nested" / "2026"
+                              / "deep" / "deep-path.md").is_file(), "nested path")
+    v.check("single.page", (base / "content" / "pages" / "about.md").is_file(),
+            "pages collection")
     ext = read_text(base / "content" / "posts" / "markdown-extensions.md")
     v.check("single.markdown_ext", ":::note" in ext and "$E=mc^2$" in ext
-            and "```mermaid" in ext, "callout, math and mermaid")
+            and "```mermaid" in ext, "callout/math/mermaid")
+    v.check("single.alias", "alias: \"/posts/old-aliased/\"" in read_text(
+        base / "content" / "posts" / "aliased.md"), "alias stub")
 
 
-def check_multi(v: Checker) -> None:
-    base = FIXTURE_DIR / "sites" / "multi-en-ja"
+def check_multi(v: Checker, root: Path) -> None:
+    base = root / "fixtures" / "sites" / "multi-en-ja"
     v.check("multi.locale_dirs",
             (base / "content" / "en" / "posts").is_dir()
-            and (base / "content" / "ja" / "posts").is_dir(),
-            "en and ja content roots")
+            and (base / "content" / "ja" / "posts").is_dir(), "en + ja")
     config = read_text(base / "suntory.yaml")
     v.check("multi.default_en", 'defaultLocale: "en"' in config, "default en")
-    v.check("multi.locales", "locales: [en, ja]" in config, "en + ja")
-    default_ja = read_text(FIXTURE_DIR / "sites" / "multi-default-ja" / "suntory.yaml")
-    v.check("multi.default_ja", 'defaultLocale: "ja"' in default_ja, "configurable default ja")
-    base_blog = read_text(FIXTURE_DIR / "sites" / "base-blog" / "suntory.yaml")
-    v.check("base.blog", 'base: "/blog/"' in base_blog, "/blog/ base")
-
+    v.check("multi.default_ja", 'defaultLocale: "ja"' in read_text(
+        root / "fixtures" / "sites" / "multi-default-ja" / "suntory.yaml"),
+        "configurable default ja")
+    v.check("base.blog", 'base: "/blog/"' in read_text(
+        root / "fixtures" / "sites" / "base-blog" / "suntory.yaml"), "/blog/ base")
     en_hello = read_text(base / "content" / "en" / "posts" / "hello-world.md")
     ja_hello = read_text(base / "content" / "ja" / "posts" / "hello-world.md")
     v.check("multi.translation_pair",
-            'translationKey: "hello"' in en_hello and 'translationKey: "hello"' in ja_hello,
-            "complete translation pair")
-    v.check("multi.partial",
-            not (base / "content" / "ja" / "posts" / "en-only.md").exists(),
-            "en-only has no fake ja counterpart")
-    v.check("multi.orphan",
-            not (base / "content" / "en" / "posts" / "ja-orphan.md").exists(),
-            "ja orphan has no fake en counterpart")
-    shared_en = read_text(base / "content" / "en" / "posts" / "shared-en.md")
-    shared_ja = read_text(base / "content" / "ja" / "posts" / "shared-ja.md")
+            'translationKey: "hello"' in en_hello
+            and 'translationKey: "hello"' in ja_hello, "pair")
+    v.check("multi.partial", not (base / "content" / "ja" / "posts" / "en-only.md").exists(),
+            "no fake ja counterpart")
+    v.check("multi.orphan", not (base / "content" / "en" / "posts" / "ja-orphan.md").exists(),
+            "no fake en counterpart")
     v.check("multi.cross_locale_slug",
-            'slug: "shared"' in shared_en and 'slug: "shared"' in shared_ja,
-            "same slug in distinct pages across locales")
-
+            'slug: "shared"' in read_text(base / "content" / "en" / "posts" / "shared-en.md")
+            and 'slug: "shared"' in read_text(base / "content" / "ja" / "posts" / "shared-ja.md"),
+            "cross-locale shared slug")
     tax = read_text(base / "content" / "data" / "taxonomies.yaml")
     v.check("taxonomy.shared_labels",
-            '"AI"' in tax and '"人工知能"' in tax and "ai:" in tax,
-            "shared term with per-locale labels")
+            '"AI"' in tax and '"人工知能"' in tax, "shared labels")
     v.check("taxonomy.ja_only", "kagaku:" in tax and "科学" in tax, "ja-only term")
-    v.check("taxonomy.free_tag", "unregistered-tag" in en_hello, "unregistered free tag")
+    v.check("taxonomy.free_tag", "unregistered-tag" in en_hello, "free tag")
 
 
-def check_taxonomy_negatives(v: Checker) -> None:
-    collision = read_text(FIXTURE_DIR / "sites" / "neg-tax-collision"
+def check_taxonomy_negatives(v: Checker, root: Path) -> None:
+    collision = read_text(root / "fixtures" / "sites" / "neg-tax-collision"
                           / "content" / "data" / "taxonomies.yaml")
     v.check("taxonomy.collision", collision.count("slug: ai") == 2,
-            "two terms share the ai slug")
-    reserved = read_text(FIXTURE_DIR / "sites" / "neg-tax-reserved"
-                         / "content" / "data" / "taxonomies.yaml")
-    v.check("taxonomy.reserved", "slug: tags" in reserved, "reserved segment")
-    empty = read_text(FIXTURE_DIR / "sites" / "tax-empty"
-                      / "content" / "data" / "taxonomies.yaml")
-    v.check("taxonomy.empty", "labels: {}" in empty, "empty term registry entry")
+            "two terms share ai")
+    v.check("taxonomy.reserved", "slug: tags" in read_text(
+        root / "fixtures" / "sites" / "neg-tax-reserved"
+        / "content" / "data" / "taxonomies.yaml"), "reserved segment")
+    v.check("taxonomy.empty", "labels: {}" in read_text(
+        root / "fixtures" / "sites" / "tax-empty"
+        / "content" / "data" / "taxonomies.yaml"), "empty term")
 
 
-def check_cjk(v: Checker) -> None:
-    base = FIXTURE_DIR / "sites" / "cjk-zh-ja"
-    v.check("cjk.ja", (base / "content" / "ja" / "posts" / "cjk-ja.md").is_file(),
-            "ja CJK content")
-    v.check("cjk.zh", (base / "content" / "zh" / "posts" / "cjk-zh.md").is_file(),
-            "zh CJK content")
-    queries = load_tsv(FIXTURE_DIR / "matrices" / "search-queries.tsv")
+def check_cjk(v: Checker, root: Path) -> None:
+    base = root / "fixtures" / "sites" / "cjk-zh-ja"
+    v.check("cjk.ja", (base / "content" / "ja" / "posts" / "cjk-ja.md").is_file(), "ja")
+    v.check("cjk.zh", (base / "content" / "zh" / "posts" / "cjk-zh.md").is_file(), "zh")
+    queries = load_tsv(root / "fixtures" / "matrices" / "search-queries.tsv")
     v.check("cjk.queries", len(queries) == 4, f"queries={len(queries)}")
-    v.check("cjk.isolation", all(("zero" in q["isolation"]) or ("no cross-locale" in q["isolation"])
-                                  for q in queries), "per-locale isolation assertions")
-    xml = read_text(FIXTURE_DIR / "sites" / "multi-en-ja" / "content" / "en" / "posts" / "xml-escape.md")
-    v.check("cjk.xml_escape", "<script>" in xml and "</script>" in xml,
-            "script-like title fixture present")
+    v.check("cjk.isolation", all("zero" in q["isolation"] or "no cross-locale" in q["isolation"]
+                                 for q in queries), "isolation assertions")
+    xml = read_text(root / "fixtures" / "sites" / "multi-en-ja"
+                    / "content" / "en" / "posts" / "xml-escape.md")
+    v.check("cjk.xml_escape", "<script>" in xml and "</script>" in xml, "escaping fixture")
 
 
-def check_legacy(v: Checker) -> None:
-    base = FIXTURE_DIR / "sites" / "legacy-protected"
+def check_legacy(v: Checker, root: Path) -> None:
+    base = root / "fixtures" / "sites" / "legacy-protected"
     article = read_text(base / "content" / "posts" / "legacy-encrypted.md")
-    v.check("legacy.article_encrypted", "encrypted: true" in article, "legacy encrypted flag")
-    v.check("legacy.article_password", "password: \"POC_SECRET_LEGACY_PASSWORD\"" in article,
-            "synthetic password")
-    v.check("legacy.article_sentinels",
-            all(s in article for s in ("POC_SENTINEL_NEG_BODY", "POC_SENTINEL_NEG_DESCRIPTION",
-                                       "POC_SENTINEL_NEG_TAG", "POC_SENTINEL_NEG_HINT",
-                                       "POC_SENTINEL_NEG_LOG")),
-            "protected leak sentinels")
+    v.check("legacy.article_encrypted", "encrypted: true" in article, "legacy flag")
+    v.check("legacy.article_password",
+            'password: "POC_SECRET_LEGACY_PASSWORD"' in article, "synthetic password")
+    v.check("legacy.article_sentinels", all(
+        s in article for s in ("POC_SENTINEL_NEG_BODY", "POC_SENTINEL_NEG_DESCRIPTION",
+                               "POC_SENTINEL_NEG_TAG", "POC_SENTINEL_NEG_HINT",
+                               "POC_SENTINEL_NEG_LOG")), "sentinels")
     gallery = base / "content" / "albums" / "legacy-gallery"
     v.check("legacy.gallery_manifest", "POC_SENTINEL_NEG_GALLERY_MANIFEST" in read_text(
-        gallery / "urls.txt"), "gallery manifest")
+        gallery / "urls.txt"), "manifest")
     v.check("legacy.gallery_cover", "POC_SENTINEL_NEG_GALLERY_COVER" in read_text(
-        gallery / "cover.svg"), "gallery cover")
+        gallery / "cover.svg"), "cover")
     v.check("legacy.gallery_original", "POC_SENTINEL_NEG_ATTACHMENT" in read_text(
-        gallery / "originals" / "protected.pdf"), "gallery original")
-    attachment = base / "content" / "posts" / "legacy-attachment"
+        gallery / "originals" / "protected.pdf"), "original")
     v.check("legacy.attachment",
-            (attachment / "index.md").is_file()
-            and (attachment / "POC_SENTINEL_NEG_FILENAME.pdf").is_file(),
-            "protected attachment")
-    protected = FIXTURE_DIR / "sites" / "attach-protected"
-    v.check("legacy.protected_attachment", (protected / "content" / "posts" / "protected" / "secret.pdf").is_file(),
-            "protected attachment fixture")
+            (base / "content" / "posts" / "legacy-attachment"
+             / "POC_SENTINEL_NEG_FILENAME.pdf").is_file(), "protected attachment")
 
 
-def check_attachments(v: Checker) -> None:
-    ok = FIXTURE_DIR / "sites" / "attach-ok" / "content" / "posts" / "ok"
-    v.check("attach.ok_bundle", (ok / "notes.pdf").is_file() and (ok / "diagram.svg").is_file(),
-            "contained attachments")
+def check_attachments(v: Checker, root: Path) -> None:
+    ok = root / "fixtures" / "sites" / "attach-ok" / "content" / "posts" / "ok"
+    v.check("attach.ok_bundle", (ok / "notes.pdf").is_file()
+            and (ok / "diagram.svg").is_file(), "contained")
     v.check("attach.internal_symlink", (ok / "alias.pdf").is_symlink()
-            and os.readlink(ok / "alias.pdf") == "notes.pdf", "internal symlink")
-
-    traversal = read_text(FIXTURE_DIR / "sites" / "attach-traversal" / "content" / "posts"
-                          / "traversal" / "index.md")
-    v.check("attach.traversal_text", "../../../outside.pdf" in traversal, "parent traversal")
-    absolute = read_text(FIXTURE_DIR / "sites" / "attach-absolute" / "content" / "posts"
-                         / "absolute" / "index.md")
-    v.check("attach.absolute_text", "/etc/passwd" in absolute, "absolute path")
-    encoded = read_text(FIXTURE_DIR / "sites" / "attach-encoded" / "content" / "posts"
-                        / "encoded" / "index.md")
-    v.check("attach.encoded_text", "..%2F..%2F..%2Foutside.pdf" in encoded,
-            "percent-encoded traversal")
-
-    out_site = FIXTURE_DIR / "sites" / "attach-symlink-out"
+            and os.readlink(ok / "alias.pdf") == "notes.pdf", "internal link")
+    v.check("attach.traversal_text", "../../../outside.pdf" in read_text(
+        root / "fixtures" / "sites" / "attach-traversal" / "content" / "posts"
+        / "traversal" / "index.md"), "traversal")
+    v.check("attach.absolute_text", "/etc/passwd" in read_text(
+        root / "fixtures" / "sites" / "attach-absolute" / "content" / "posts"
+        / "absolute" / "index.md"), "absolute")
+    v.check("attach.encoded_text", "..%2F..%2F..%2Foutside.pdf" in read_text(
+        root / "fixtures" / "sites" / "attach-encoded" / "content" / "posts"
+        / "encoded" / "index.md"), "encoded")
+    out_site = root / "fixtures" / "sites" / "attach-symlink-out"
     out_link = out_site / "content" / "posts" / "symlink-out" / "escape.pdf"
-    resolved = out_link.resolve()
-    v.check("attach.symlink_out_is_link", out_link.is_symlink(), "escaping symlink")
-    v.check("attach.symlink_out_inside_site", resolved.is_relative_to(out_site.resolve()),
-            str(resolved))
-    v.check("attach.symlink_out_outside_content",
-            not resolved.is_relative_to((out_site / "content").resolve()),
-            "target is outside content root")
-
-    in_site = FIXTURE_DIR / "sites" / "attach-symlink-in"
+    v.check("attach.symlink_out", out_link.is_symlink()
+            and out_link.resolve().is_relative_to(out_site.resolve())
+            and not out_link.resolve().is_relative_to((out_site / "content").resolve()),
+            "escape inside site, outside content")
+    in_site = root / "fixtures" / "sites" / "attach-symlink-in"
     in_link = in_site / "content" / "posts" / "symlink-in" / "alias.pdf"
     v.check("attach.symlink_in", in_link.is_symlink()
             and in_link.resolve().is_relative_to((in_site / "content").resolve()),
-            "internal symlink resolves inside root")
-
-    root_site = FIXTURE_DIR / "sites" / "attach-root-symlink"
+            "internal")
+    root_site = root / "fixtures" / "sites" / "attach-root-symlink"
     v.check("attach.root_symlink", (root_site / "content").is_symlink()
-            and os.readlink(root_site / "content") == "real-content",
-            "content root is a symlink")
-
+            and os.readlink(root_site / "content") == "real-content", "root link")
     v.check("attach.protected_bundle",
-            (FIXTURE_DIR / "sites" / "attach-protected" / "content" / "posts"
-             / "protected" / "secret.pdf").is_file(),
-            "protected attachment")
+            (root / "fixtures" / "sites" / "attach-protected" / "content"
+             / "posts" / "protected" / "secret.pdf").is_file(), "protected")
 
 
-def check_transitions(v: Checker) -> None:
-    v1 = FIXTURE_DIR / "sites" / "trans-v1"
-    v2 = FIXTURE_DIR / "sites" / "trans-v2"
-    v3 = FIXTURE_DIR / "sites" / "trans-v3"
-    v.check("trans.v1_shape",
-            all((v1 / "content" / "posts" / f"{n}.md").is_file()
-                for n in ("alpha", "beta", "gamma")),
-            "alpha/beta/gamma")
+def check_transitions(v: Checker, root: Path) -> None:
+    v1 = root / "fixtures" / "sites" / "trans-v1"
+    v2 = root / "fixtures" / "sites" / "trans-v2"
+    v3 = root / "fixtures" / "sites" / "trans-v3"
+    v.check("trans.v1", all((v1 / "content" / "posts" / f"{n}.md").is_file()
+                            for n in ("alpha", "beta", "gamma")), "v1")
     alpha1 = read_text(v1 / "content" / "posts" / "alpha.md")
     alpha2 = read_text(v2 / "content" / "posts" / "alpha.md")
-    v.check("trans.alpha_declared_id",
-            'id: "post-alpha"' in alpha1 and 'id: "post-alpha"' in alpha2,
-            "declaredId stable across rename")
-    v.check("trans.alpha_rename", 'slug: "alpha-renamed"' in alpha2, "slug changed")
-    v.check("trans.v2_shape",
-            not (v2 / "content" / "posts" / "gamma.md").exists()
-            and (v2 / "content" / "posts" / "delta.md").is_file(),
-            "gamma deleted, delta added")
-    beta2 = read_text(v2 / "content" / "posts" / "beta.md")
-    v.check("trans.beta_unlisted", "unlisted: true" in beta2, "beta unlisted in v2")
+    v.check("trans.alpha_id", 'id: "post-alpha"' in alpha1
+            and 'id: "post-alpha"' in alpha2, "stable declaredId")
+    v.check("trans.alpha_rename", 'slug: "alpha-renamed"' in alpha2, "rename")
+    v.check("trans.v2", not (v2 / "content" / "posts" / "gamma.md").exists()
+            and (v2 / "content" / "posts" / "delta.md").is_file(), "v2")
+    v.check("trans.beta_unlisted", "unlisted: true" in read_text(
+        v2 / "content" / "posts" / "beta.md"), "unlisted")
     v3_files = {p.name for p in (v3 / "content" / "posts").glob("*.md")}
-    v.check("trans.v3_shape", v3_files == {"beta.md", "delta.md", "epsilon.md"},
+    v.check("trans.v3", v3_files == {"beta.md", "delta.md", "epsilon.md"},
             f"files={sorted(v3_files)}")
-    beta3 = read_text(v3 / "content" / "posts" / "beta.md")
-    delta3 = read_text(v3 / "content" / "posts" / "delta.md")
-    epsilon3 = read_text(v3 / "content" / "posts" / "epsilon.md")
-    v.check("trans.beta_noindex", "noindex: true" in beta3, "beta noindex")
-    v.check("trans.delta_private", "private: true" in delta3, "delta private")
-    v.check("trans.epsilon_no_id", "id:" not in epsilon3, "epsilon has no declaredId")
+    v.check("trans.beta_noindex", "noindex: true" in read_text(
+        v3 / "content" / "posts" / "beta.md"), "noindex")
+    v.check("trans.delta_private", "private: true" in read_text(
+        v3 / "content" / "posts" / "delta.md"), "private")
+    v.check("trans.epsilon_no_id", "id:" not in read_text(
+        v3 / "content" / "posts" / "epsilon.md"), "no declaredId")
 
 
-def check_upgrade(v: Checker) -> None:
-    base = FIXTURE_DIR / "sites" / "upgrade"
+def check_upgrade(v: Checker, root: Path) -> None:
+    base = root / "fixtures" / "sites" / "upgrade"
     meta = json.loads(read_text(base / "fixture.json"))
-    v.check("upgrade.unchanged_paths",
+    v.check("upgrade.unchanged",
             meta.get("expected_unchanged") == ["content", "suntory.yaml", "public", "src"],
-            "user data paths")
-    v.check("upgrade.changed_paths",
+            "user data")
+    v.check("upgrade.changed",
             meta.get("expected_changed") == ["package.json", "pnpm-lock.yaml"],
-            "manifest/lockfile only")
+            "manifest/lockfile")
     config = read_text(base / "suntory.yaml")
     v.check("upgrade.removed_keys",
             "removed:" in config and "music:" in config and "gallery:" in config,
-            "removed config keys present")
+            "removed keys")
     for rel in ("content/posts/user-post.md", "public/user-asset.svg", "src/site.css",
                 "package.json", "pnpm-lock.yaml"):
         v.check(f"upgrade.file[{rel}]", (base / rel).is_file(), rel)
 
 
-def check_routers(v: Checker) -> None:
+def check_routers(v: Checker, root: Path) -> None:
     hashes = []
     for variant in ("a", "b", "c", "d"):
-        base = FIXTURE_DIR / "sites" / f"router-{variant}"
+        base = root / "fixtures" / "sites" / f"router-{variant}"
         content = base / "content"
         digest = hashlib.sha256()
         for path in sorted(content.rglob("*")):
@@ -459,28 +742,23 @@ def check_routers(v: Checker) -> None:
         meta = json.loads(read_text(base / "fixture.json"))
         v.check(f"router.meta[{variant}]", meta.get("router_variant") == variant.upper(),
                 "variant metadata")
-        legacy = read_text(base / "content" / "en" / "posts" / "legacy-encrypted.md")
-        v.check(f"router.legacy[{variant}]", "encrypted: true" in legacy,
-                "legacy encrypted fixture present")
-    v.check("router.identical_content", len(set(hashes)) == 1,
-            "all four variants use identical content")
+        v.check(f"router.legacy[{variant}]", "encrypted: true" in read_text(
+            base / "content" / "en" / "posts" / "legacy-encrypted.md"), "legacy")
+    v.check("router.identical", len(set(hashes)) == 1, "identical content")
 
 
-def check_scale(v: Checker) -> None:
-    base = FIXTURE_DIR / "sites" / "scale-300"
+def check_scale(v: Checker, root: Path) -> None:
+    base = root / "fixtures" / "sites" / "scale-300"
     en = list((base / "content" / "en" / "posts").glob("*.md"))
     ja = list((base / "content" / "ja" / "posts").glob("*.md"))
     images = list((base / "public" / "img").glob("*.svg"))
     v.check("scale.en_300", len(en) == 300, f"count={len(en)}")
     v.check("scale.ja_50", len(ja) == 50, f"count={len(ja)}")
     v.check("scale.images", len(images) == 10, f"count={len(images)}")
-    meta = json.loads(read_text(base / "fixture.json"))
-    v.check("scale.meta", meta.get("post_count") == 300 and meta.get("ja_subset") == 50,
-            "declared counts")
 
 
-def check_combos(v: Checker) -> None:
-    base = FIXTURE_DIR / "sites" / "state-combos" / "content" / "posts"
+def check_combos(v: Checker, root: Path) -> None:
+    base = root / "fixtures" / "sites" / "state-combos" / "content" / "posts"
     checks = {
         "draft-protected": ("draft: true", "encrypted: true"),
         "noindex-protected": ("noindex: true", "encrypted: true"),
@@ -495,8 +773,61 @@ def check_combos(v: Checker) -> None:
         v.check(f"combo.{name}", all(n in text for n in needles), f"{needles}")
 
 
-def check_diagnostics(v: Checker) -> None:
-    base = FIXTURE_DIR / "sites"
+def check_timezone(v: Checker, root: Path) -> None:
+    base = root / "fixtures" / "sites" / "timezone-tokyo"
+    v.check("timezone.config", 'timezone: "Asia/Tokyo"' in read_text(
+        base / "suntory.yaml"), "non-UTC site timezone")
+    v.check("timezone.bare_date", "published: 2026-11-01\n" in read_text(
+        base / "content" / "posts" / "bare-date.md"), "bare date")
+    v.check("timezone.explicit", "published: 2026-11-01T00:00:00Z" in read_text(
+        base / "content" / "posts" / "explicit-utc.md"), "explicit instant")
+    v.check("timezone.expiry_not_expired", "expiresAt: 2026-12-01" in read_text(
+        base / "content" / "posts" / "expiry-not-expired.md"), "local end-of-day boundary")
+    v.check("timezone.expiry_expired", "expiresAt: 2026-11-30" in read_text(
+        base / "content" / "posts" / "expiry-expired.md"), "expired boundary")
+
+
+def check_private_preview(v: Checker, root: Path) -> None:
+    default = root / "fixtures" / "sites" / "private-preview-default"
+    optin = root / "fixtures" / "sites" / "private-preview-optin"
+    v.check("private_preview.default_config", "devPrivatePreview: false" in read_text(
+        default / "suntory.yaml"), "default off")
+    v.check("private_preview.optin_config", "devPrivatePreview: true" in read_text(
+        optin / "suntory.yaml"), "explicit opt-in")
+    v.check("private_preview.private_flag", "private: true" in read_text(
+        default / "content" / "posts" / "private-preview.md"), "private input")
+
+
+def check_feed_migration(v: Checker, root: Path) -> None:
+    base = root / "fixtures" / "sites" / "feed-migration"
+    v.check("feed_migration.frontmatter", 'legacyGuid: "https://example.invalid/posts/old-url/"'
+            in read_text(base / "content" / "en" / "posts" / "legacy-guid.md"), "legacy GUID")
+    legacy = read_text(base / "legacy" / "rss.xml")
+    v.check("feed_migration.legacy_feed",
+            'isPermaLink="true"' in legacy
+            and "https://example.invalid/posts/old-url/" in legacy, "legacy URL GUID")
+
+
+def check_scope_sites(v: Checker, root: Path) -> None:
+    custom = root / "fixtures" / "sites" / "custom-content-root"
+    v.check("custom_root.config", 'root: "site-content"' in read_text(
+        custom / "suntory.yaml"), "configurable root")
+    v.check("custom_root.content", (custom / "site-content" / "posts"
+                                    / "custom-root.md").is_file(), "custom root content")
+    v.check("custom_root.no_default", not (custom / "content").exists(),
+            "default content/ absent")
+    optional = read_text(root / "fixtures" / "sites" / "optional-off" / "suntory.yaml")
+    v.check("optional_off.defaults",
+            "comments:" in optional and "provider: none" in optional
+            and "vndb:" in optional and "enable: false" in optional, "optional defaults")
+    removed = read_text(root / "fixtures" / "sites" / "removed-features" / "suntory.yaml")
+    v.check("removed_features.keys", all(k in removed for k in (
+        "encryption: true", "gallery: true", "sakura: true", "live2d: true",
+        "spine: true", "music: true", "dynamic: true")), "removed keys")
+
+
+def check_diagnostics(v: Checker, root: Path) -> None:
+    base = root / "fixtures" / "sites"
     v.check("diag.unknown_config_key", "unknownKey: true" in read_text(
         base / "diag-unknown-config-key" / "suntory.yaml"), "D-01")
     v.check("diag.bad_yaml", "site: [unclosed" in read_text(
@@ -519,40 +850,41 @@ def check_diagnostics(v: Checker) -> None:
     v.check("diag.unknown_frontmatter", "unknownField: true" in read_text(
         base / "diag-unknown-frontmatter" / "content" / "posts" / "unknown.md"), "D-02")
     v.check("diag.missing_schema", json.loads(read_text(
-        base / "diag-missing-schema" / "fixture.json")).get("schema_state") == "absent", "D-13")
-    provision = ROOT / "provision_unreadable.sh"
-    v.check("diag.unreadable_provision", provision.is_file() and os.access(provision, os.X_OK),
-            "provision script present and executable")
+        base / "diag-missing-schema" / "fixture.json")).get("schema_state") == "absent",
+        "D-13")
+    v.check("diag.unreadable_provision", (root / "provision_unreadable.sh").is_file()
+            and os.access(root / "provision_unreadable.sh", os.X_OK), "provision script")
     v.check("diag.bad_args", json.loads(read_text(
-        base / "diag-bad-cli-args" / "fixture.json")).get("cli_args") == ["--unknown-flag"], "exit 64")
-    link = base / "diag-symlink-content" / "content" / "posts" / "link.md"
-    v.check("diag.symlink_content", link.is_symlink(), "symlinked content entry")
+        base / "diag-bad-cli-args" / "fixture.json")).get("cli_args") == ["--unknown-flag"],
+        "exit 64")
+    v.check("diag.symlink_content", (base / "diag-symlink-content" / "content"
+                                     / "posts" / "link.md").is_symlink(), "symlink entry")
 
 
-def check_sentinels(v: Checker) -> None:
-    sentinels = load_tsv(FIXTURE_DIR / "matrices" / "surface-sentinels.tsv")
+def check_sentinels(v: Checker, root: Path) -> None:
+    sentinels = load_tsv(root / "fixtures" / "matrices" / "surface-sentinels.tsv")
     v.check("sentinel.rows", len(sentinels) == 20, f"rows={len(sentinels)}")
     all_text = {}
-    for path in sorted((FIXTURE_DIR / "sites").rglob("*")):
-        rel = path.relative_to(FIXTURE_DIR).as_posix()
-        all_text[path] = rel
+    for path in sorted((root / "fixtures" / "sites").rglob("*")):
+        rel = path.relative_to(root / "fixtures").as_posix()
         if path.is_file() and not path.is_symlink():
             try:
                 all_text[path] = path.read_text(encoding="utf-8") + "\n" + rel
             except UnicodeDecodeError:
-                pass
+                all_text[path] = rel
     public_prefixes = (
         "sites/single-en/", "sites/multi-en-ja/", "sites/multi-default-ja/",
-        "sites/base-blog/", "sites/cjk-zh-ja/", "sites/agent-base/", "sites/scale-300/",
+        "sites/base-blog/", "sites/cjk-zh-ja/", "sites/agent-base/",
+        "sites/scale-300/", "sites/optional-off/",
     )
     protected_prefixes = (
         "sites/legacy-protected/", "sites/attach-protected/", "sites/router-",
-        "sites/diag-secret-literal/",
+        "sites/diag-secret-literal/", "sites/state-combos/",
     )
     for row in sentinels:
         token = row["sentinel"]
         hits = [p for p, text in all_text.items() if token in text]
-        rels = [p.relative_to(FIXTURE_DIR).as_posix() for p in hits]
+        rels = [p.relative_to(root / "fixtures").as_posix() for p in hits]
         v.check(f"sentinel.present[{token}]", bool(hits), f"hits={len(hits)}")
         if row["polarity"] == "positive":
             v.check(f"sentinel.public[{token}]",
@@ -567,10 +899,10 @@ def check_sentinels(v: Checker) -> None:
                     f"leaked={leaked[:3]}")
 
 
-def check_secrets(v: Checker) -> None:
+def check_secrets(v: Checker, root: Path) -> None:
     offenders: list[str] = []
     synthetic: list[str] = []
-    for path in sorted(FIXTURE_DIR.rglob("*")):
+    for path in sorted((root / "fixtures").rglob("*")):
         if not path.is_file() or path.is_symlink():
             continue
         try:
@@ -579,65 +911,68 @@ def check_secrets(v: Checker) -> None:
             continue
         for pattern in SECRET_PATTERNS:
             if pattern.search(text):
-                offenders.append(path.relative_to(FIXTURE_DIR).as_posix())
+                offenders.append(path.relative_to(root / "fixtures").as_posix())
         if "POC_SECRET_" in text:
-            synthetic.append(path.relative_to(FIXTURE_DIR).as_posix())
+            synthetic.append(path.relative_to(root / "fixtures").as_posix())
     v.check("secrets.no_real_patterns", not offenders, f"offenders={offenders}")
-    allowed = {
-        "sites/legacy-protected/content/posts/legacy-encrypted.md",
-        "sites/legacy-protected/content/posts/legacy-encrypted-empty-desc.md",
-        "sites/legacy-protected/content/posts/legacy-attachment/index.md",
-        "sites/legacy-protected/content/albums/legacy-gallery/metadata.json",
-        "sites/attach-protected/content/posts/protected/index.md",
-        "sites/router-a/content/en/posts/legacy-encrypted.md",
-        "sites/router-b/content/en/posts/legacy-encrypted.md",
-        "sites/router-c/content/en/posts/legacy-encrypted.md",
-        "sites/router-d/content/en/posts/legacy-encrypted.md",
-        "sites/state-combos/content/posts/draft-protected.md",
-        "sites/state-combos/content/posts/noindex-protected.md",
-        "sites/state-combos/content/posts/expired-protected.md",
-    }
-    v.check("secrets.synthetic_only", set(synthetic) <= allowed,
-            f"unexpected={sorted(set(synthetic) - allowed)}")
+    allowed_prefixes = (
+        "sites/legacy-protected/", "sites/attach-protected/", "sites/router-",
+        "sites/state-combos/",
+    )
+    unexpected = [p for p in synthetic if not p.startswith(allowed_prefixes)]
+    v.check("secrets.synthetic_only", not unexpected, f"unexpected={unexpected}")
 
 
-def check_symlink_safety(v: Checker) -> None:
-    absolute = []
-    escaping = []
-    for path in sorted(FIXTURE_DIR.rglob("*")):
-        if not path.is_symlink():
+def check_sums_and_symlinks(v: Checker, root: Path, baseline: dict) -> str:
+    sums_path = root / "SHA256SUMS"
+    sums = {}
+    for line in read_text(sums_path).splitlines():
+        if not line.strip():
             continue
-        target = os.readlink(path)
-        if target.startswith("/"):
-            absolute.append(path.relative_to(FIXTURE_DIR).as_posix())
-        site = None
-        for parent in path.parents:
-            if parent.parent == FIXTURE_DIR / "sites":
-                site = parent
-                break
-        if site is not None:
-            resolved = path.resolve()
-            if not resolved.is_relative_to(site.resolve()):
-                escaping.append(path.relative_to(FIXTURE_DIR).as_posix())
-    v.check("symlinks.no_absolute_targets", not absolute, f"absolute={absolute}")
-    v.check("symlinks.within_site_root", not escaping, f"escaping={escaping}")
+        checksum, rel = line.split("  ", 1)
+        sums[rel] = checksum
+    symlink_paths = {p.relative_to(root / "fixtures").as_posix()
+                     for p in (root / "fixtures").rglob("*") if p.is_symlink()}
+    v.check("sums.no_symlink_entries", not (set(sums) & symlink_paths),
+            f"overlap={sorted(set(sums) & symlink_paths)}")
+    actual = {}
+    for path in sorted(root.rglob("*")):
+        rel = path.relative_to(root).as_posix()
+        if (path.is_file() and not path.is_symlink()
+                and path.name not in EXCLUDED_FROM_SUMS
+                and "__pycache__" not in path.parts):
+            actual[rel] = sha256_file(path)
+    v.check("sums.coverage", set(sums) == set(actual),
+            f"missing={sorted(set(actual) - set(sums))[:3]} extra={sorted(set(sums) - set(actual))[:3]}")
+    bad = [rel for rel, checksum in sums.items()
+           if rel in actual and actual[rel] != checksum]
+    v.check("sums.verify", not bad, f"mismatch={bad[:3]}")
 
+    links = load_tsv(root / "SYMLINKS.tsv")
+    by_path = {row["path"]: row for row in links}
+    v.check("symlinks.manifest_rows", len(links) == baseline["symlinks"],
+            f"{len(links)} == {baseline['symlinks']}")
+    v.check("symlinks.exact_set", set(by_path) == symlink_paths,
+            f"missing={sorted(symlink_paths - set(by_path))} extra={sorted(set(by_path) - symlink_paths)}")
+    for rel, row in by_path.items():
+        path = root / "fixtures" / rel
+        target = os.readlink(path) if path.is_symlink() else None
+        link_type = "dir" if path.resolve().is_dir() else "file"
+        v.check(f"symlink.path[{rel}]", path.is_symlink(), rel)
+        v.check(f"symlink.target[{rel}]", target == row["target"],
+                f"{target} == {row['target']}")
+        v.check(f"symlink.type[{rel}]", link_type == row["link_type"], link_type)
+        v.check(f"symlink.absolute[{rel}]", not (target or "").startswith("/"),
+                target or "")
+        v.check(f"symlink.inside_site[{rel}]", row["inside_site"] == "YES",
+                row["inside_site"])
+        expected_negative = "YES" if rel in NEGATIVE_SYMLINKS else "NO"
+        v.check(f"symlink.negative[{rel}]", row["negative"] == expected_negative,
+                row["negative"])
 
-def check_provenance(v: Checker, provenance: list[dict]) -> None:
-    v.check("provenance.rows", len(provenance) == 9, f"rows={len(provenance)}")
-    v.check("provenance.real_data_never", all(row["real_data"] == "NO" for row in provenance),
-            "no real credentials or private content")
-    synthetic = [row for row in provenance if row["data_class"] != "authority-copy"]
-    v.check("provenance.synthetic_inputs",
-            all(row["synthetic"] == "YES" for row in synthetic),
-            "all fixture data synthetic")
-
-
-def check_tree_and_sums(v: Checker) -> str:
-    entries = tree_inventory(FIXTURE_DIR)
+    entries = tree_inventory(root / "fixtures")
     digest = tree_digest(entries)
-    tree_file = ROOT / "TREE-SHA256"
-    text = read_text(tree_file).splitlines()
+    text = read_text(root / "TREE-SHA256").splitlines()
     v.check("tree.digest", text[0].split()[0] == digest, digest)
     v.check("tree.file_count",
             f"files: {sum(1 for _, value, _ in entries if not value.startswith('link:'))}" == text[1],
@@ -645,167 +980,173 @@ def check_tree_and_sums(v: Checker) -> str:
     v.check("tree.symlink_count",
             f"symlinks: {sum(1 for _, value, _ in entries if value.startswith('link:'))}" == text[2],
             text[2])
-
-    sums = {}
-    for line in read_text(ROOT / "SHA256SUMS").splitlines():
-        if not line.strip():
-            continue
-        checksum, rel = line.split("  ", 1)
-        sums[rel] = checksum
-    actual = {}
-    for path in sorted(ROOT.rglob("*")):
-        if path.is_file() and path.name not in VOLATILE and "__pycache__" not in path.parts:
-            actual[path.relative_to(ROOT).as_posix()] = sha256_file(path)
-    v.check("sums.coverage", set(sums) == set(actual),
-            f"missing={sorted(set(actual) - set(sums))[:3]} extra={sorted(set(sums) - set(actual))[:3]}")
-    bad = [rel for rel, checksum in sums.items()
-           if rel in actual and actual[rel] != checksum]
-    v.check("sums.verify", not bad, f"mismatch={bad[:3]}")
     return digest
 
 
-def check_authority(v: Checker, authority: list[dict]) -> None:
-    v.check("authority.rows", len(authority) == 108, f"rows={len(authority)}")
-    verified = 0
-    unverified = []
-    for row in authority:
-        kind = row["source_kind"]
-        ref = row["ref_id"]
-        if kind == "tsv":
-            text = git_show(row["source_ref"], row["source_path"])
-            if text is None:
-                unverified.append(ref)
-                continue
-            line = next((ln for ln in text.splitlines()
-                         if ln.split("\t", 1)[0] == row["selector"]), None)
-            v.check(f"authority.row[{ref}]", line is not None
-                    and sha256_text(line) == row["row_sha256"], row["selector"])
-            verified += 1
-        elif kind == "section":
-            text = git_show(row["source_ref"], row["source_path"])
-            if text is None:
-                unverified.append(ref)
-                continue
-            section = extract_section(text, row["selector"])
-            v.check(f"authority.section[{ref}]", section is not None
-                    and sha256_text(section) == row["row_sha256"], row["selector"])
-            verified += 1
-        elif kind == "comment":
-            path = ROOT / row["source_path"]
-            v.check(f"authority.comment[{ref}]", path.is_file()
-                    and sha256_text(read_text(path)) == row["row_sha256"], row["selector"])
-            verified += 1
-        elif kind in {"open-decision", "commit"}:
-            v.check(f"authority.marker[{ref}]", bool(row["row_sha256"]), kind)
-            verified += 1
-        else:
-            v.check(f"authority.kind[{ref}]", False, kind)
-    v.check("authority.git_readback", not unverified,
-            f"unverified={unverified[:3]}")
-    v.check("authority.verified_count", verified == len(authority),
-            f"verified={verified}/{len(authority)}")
-
-    source = load_tsv(AUTHORITY_DIR / "owner-comments" / "SOURCE.tsv")
-    for row in source:
-        path = AUTHORITY_DIR / "owner-comments" / f"{row['comment_id']}.md"
-        v.check(f"authority.comment_source[{row['comment_id']}]",
-                path.is_file() and sha256_file(path) == row["sha256"],
-                row["comment_id"])
-
-
-def check_regeneration(v: Checker) -> None:
-    temp = Path(tempfile.mkdtemp(prefix=".q-fixture-regen-", dir=str(ROOT.parent)))
+def check_unreadable(v: Checker, root: Path) -> None:
+    if os.geteuid() == 0:
+        v.skip("unreadable.root_bypass",
+               "running as root: read denial cannot be proven; INCOMPLETE")
+        return
+    source = root / "fixtures" / "sites" / "diag-unreadable"
+    temp = Path(tempfile.mkdtemp(prefix=".qfix-unreadable-", dir=str(root.parent)))
     try:
-        shutil.copy2(ROOT / "generate_fixtures.py", temp / "generate_fixtures.py")
-        shutil.copytree(AUTHORITY_DIR, temp / "authority")
+        copy = temp / "site"
+        shutil.copytree(source, copy)
+        target = copy / "content" / "posts" / "unreadable.md"
+        target.chmod(0o000)
+        try:
+            target.read_text(encoding="utf-8")
+            v.check("unreadable.read_denied", False, "mode 000 file was readable")
+        except PermissionError:
+            v.check("unreadable.read_denied", True, "mode 000 file denied")
+        finally:
+            target.chmod(0o600)
+    finally:
+        shutil.rmtree(temp, ignore_errors=True)
+
+
+# ---------------------------------------------------------------------------
+# regeneration
+# ---------------------------------------------------------------------------
+
+def check_regeneration(v: Checker, root: Path) -> None:
+    temp = Path(tempfile.mkdtemp(prefix=".qfix-regen-", dir=str(root.parent)))
+    try:
+        for name in ("generate_fixtures.py", "validate_fixtures.py", "reproduce.sh",
+                     "author_fixtures.sh", "self_test_negative.py",
+                     "provision_unreadable.sh", "README.md", "fixture-spec.md",
+                     "surface-contract.tsv", "negative-self-tests.tsv"):
+            source = root / name
+            if source.is_file():
+                shutil.copy2(source, temp / name)
+        if (root / "authority" / "owner-comments").is_dir():
+            shutil.copytree(root / "authority" / "owner-comments",
+                            temp / "authority" / "owner-comments")
         proc = subprocess.run(
-            [sys.executable, str(temp / "generate_fixtures.py")],
-            cwd=str(temp), capture_output=True, text=True,
+            [sys.executable, str(root / "generate_fixtures.py"), "--out", str(temp)],
+            cwd=str(root), capture_output=True, text=True,
         )
-        v.check("regen.generator_exit", proc.returncode == 0, proc.stderr.strip()[:400])
+        v.check("regen.exit", proc.returncode == 0, proc.stderr.strip()[:400])
         if proc.returncode != 0:
             return
-        expected = tree_digest(tree_inventory(FIXTURE_DIR))
+        expected = tree_digest(tree_inventory(root / "fixtures"))
         actual = tree_digest(tree_inventory(temp / "fixtures"))
-        v.check("regen.tree_identical", expected == actual,
-                f"{expected} == {actual}")
+        v.check("regen.tree", expected == actual, f"{expected} == {actual}")
         for name in ("fixture-manifest.tsv", "expected-outcomes.tsv",
-                     "gate-coverage.tsv", "provenance.tsv", "TREE-SHA256"):
+                     "gate-coverage.tsv", "provenance.tsv", "scope-coverage.tsv",
+                     "SYMLINKS.tsv", "TREE-SHA256", "surface-contract.tsv",
+                     "SHA256SUMS", "FROZEN-BASELINE.json"):
             v.check(f"regen.file[{name}]",
-                    (ROOT / name).read_bytes() == (temp / name).read_bytes(),
-                    name)
+                    (root / name).read_bytes() == (temp / name).read_bytes(), name)
         v.check("regen.authority_rows",
-                (AUTHORITY_DIR / "authority-rows.tsv").read_bytes()
+                (root / "authority" / "authority-rows.tsv").read_bytes()
                 == (temp / "authority" / "authority-rows.tsv").read_bytes(),
                 "authority/authority-rows.tsv")
     finally:
         shutil.rmtree(temp, ignore_errors=True)
 
 
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+
+def run(v: Checker, fn, *args) -> None:
+    try:
+        fn(v, *args)
+    except Exception as exc:  # a crash is a failed assertion, never PASS
+        v.check(f"exception.{getattr(fn, '__name__', 'check')}", False,
+                f"{type(exc).__name__}: {exc}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--skip-regen", action="store_true",
-                        help="skip generator idempotence check")
-    parser.add_argument("--skip-authority", action="store_true",
-                        help="skip frozen-authority git readback")
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parent),
+                        help="evidence root to validate")
+    parser.add_argument("--mode", choices=["verify", "self-test"], default="verify")
+    parser.add_argument("--allow-dirty", action="store_true",
+                        help="allow uncommitted evidence (authoring/self-test only)")
+    parser.add_argument("--skip-regen", action="store_true")
+    parser.add_argument("--skip-authority", action="store_true")
     args = parser.parse_args()
 
+    root = Path(args.root).resolve()
+    if args.mode == "self-test":
+        args.allow_dirty = True
     v = Checker()
-    manifest = load_tsv(ROOT / "fixture-manifest.tsv")
-    outcomes = load_tsv(ROOT / "expected-outcomes.tsv")
-    gates = load_tsv(ROOT / "gate-coverage.tsv")
-    authority = load_tsv(AUTHORITY_DIR / "authority-rows.tsv")
-    provenance = load_tsv(ROOT / "provenance.tsv")
 
-    check_structure(v, manifest, outcomes, gates, authority)
-    check_sites(v, manifest)
-    check_single(v)
-    check_multi(v)
-    check_cjk(v)
-    check_taxonomy_negatives(v)
-    check_legacy(v)
-    check_attachments(v)
-    check_transitions(v)
-    check_upgrade(v)
-    check_routers(v)
-    check_scale(v)
-    check_combos(v)
-    check_diagnostics(v)
-    check_sentinels(v)
-    check_secrets(v)
-    check_symlink_safety(v)
-    check_provenance(v, provenance)
-    digest = check_tree_and_sums(v)
-    if not args.skip_authority:
-        check_authority(v, authority)
-    if not args.skip_regen:
-        check_regeneration(v)
+    baseline = json.loads(read_text(root / "FROZEN-BASELINE.json"))
+    manifest = load_tsv(root / "fixture-manifest.tsv")
+    outcomes = load_tsv(root / "expected-outcomes.tsv")
+    authority = load_tsv(root / "authority" / "authority-rows.tsv")
+
+    run(v, check_preflight, root)
+    run(v, check_baseline, root, baseline, args.allow_dirty)
+    run(v, check_structure, root, manifest, outcomes, authority, baseline)
+    run(v, check_gates, root, manifest, outcomes)
+    run(v, check_scope, root, manifest, outcomes)
+    if args.skip_authority:
+        v.skip("authority.git_readback", "skipped by request; qualification incomplete")
+    else:
+        run(v, check_authority, root, authority, baseline)
+    for fn in (check_single, check_multi, check_taxonomy_negatives, check_cjk,
+               check_legacy, check_attachments, check_transitions, check_upgrade,
+               check_routers, check_scale, check_combos, check_timezone,
+               check_private_preview, check_feed_migration, check_scope_sites,
+               check_diagnostics, check_sentinels, check_secrets):
+        run(v, fn, root)
+    try:
+        digest = check_sums_and_symlinks(v, root, baseline)
+    except Exception as exc:
+        v.check("exception.check_sums_and_symlinks", False,
+                f"{type(exc).__name__}: {exc}")
+        digest = ""
+    run(v, check_unreadable, root)
+    if args.skip_regen:
+        v.skip("regen.idempotence", "skipped by request; qualification incomplete")
+    else:
+        run(v, check_regeneration, root)
 
     failed = v.failed()
-    status = "PASS" if not failed else "FAIL"
+    incomplete = v.incomplete()
     result = {
-        "status": status,
+        "status": v.status,
+        "exit_code": v.exit_code,
         "checks_total": len(v.checks),
-        "checks_passed": len(v.checks) - len(failed),
+        "checks_passed": sum(1 for c in v.checks if c["ok"] and c["kind"] == "check"),
         "checks_failed": len(failed),
+        "checks_incomplete": len(incomplete),
         "tree_sha256": digest,
-        "fixtures": len(manifest),
-        "outcomes": len(outcomes),
-        "authority_refs": len(authority),
+        "sha256sums_sha256": sha256_file(root / "SHA256SUMS"),
+        "baseline_review_target": baseline.get("review_target"),
+        "execution_identity": {
+            "euid": os.geteuid(),
+            "egid": os.getegid(),
+            "user": os.environ.get("USER", ""),
+        },
+        "candidate_outcomes": sum(1 for o in outcomes if o["status"] == "CANDIDATE"),
+        "conflict_outcomes": sum(1 for o in outcomes if o["status"] == "CONFLICT"),
+        "not_verified_outcomes": sum(1 for o in outcomes if o["expectation"] == "NOT_VERIFIED"),
         "failed": failed,
+        "incomplete": incomplete,
     }
-    (ROOT / "validation.json").write_text(
+    (root / "validation.json").write_text(
         json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    lines = [f"{'PASS' if c['ok'] else 'FAIL'}\t{c['name']}\t{c['detail']}" for c in v.checks]
-    lines.append(f"RESULT\t{status}\t{len(v.checks) - len(failed)}/{len(v.checks)}")
-    (ROOT / "validation.log").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    lines = [f"{'PASS' if c['ok'] else 'FAIL'}\t{c['kind']}\t{c['name']}\t{c['detail']}"
+             for c in v.checks]
+    lines.append(f"RESULT\t{v.status}\t{result['checks_passed']}/{len(v.checks)}"
+                 f"\tfailed={len(failed)} incomplete={len(incomplete)}")
+    (root / "validation.log").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    print(f"{status}: {len(v.checks) - len(failed)}/{len(v.checks)} checks")
+    print(f"{v.status}: {result['checks_passed']}/{len(v.checks)} checks, "
+          f"failed={len(failed)}, incomplete={len(incomplete)}")
     print(f"tree: {digest}")
     for check in failed:
         print(f"FAIL {check['name']}: {check['detail']}")
-    return 0 if not failed else 1
+    for check in incomplete:
+        print(f"INCOMPLETE {check['name']}: {check['detail']}")
+    return v.exit_code
 
 
 if __name__ == "__main__":

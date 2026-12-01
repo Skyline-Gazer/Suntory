@@ -22,10 +22,10 @@ accepted decisions, not to those spellings.
 `fixture.json` keys: `fixture_id`, `build_instant`, `default_locale`,
 `locales`, `base`, `profile`, plus fixture-specific metadata.
 
-All sites use `build_instant = 2026-12-01T00:00:00Z`. Scheduled and expired
-fixtures are evaluated against that instant. Time semantics follow ICR-OD-03:
-site timezone is configurable (UTC default), bare dates use the site timezone,
-explicit timestamps preserve the instant, expiry is at local end-of-day.
+All sites use `build_instant = 2026-12-01T00:00:00Z`. Time semantics follow
+ICR-OD-03 and OD-C: site timezone is configurable (UTC default), bare dates use
+the site timezone, explicit timestamps preserve the instant, expiry is at local
+end-of-day, and rebuilds are externally triggered.
 
 ## Configuration keys used by fixtures
 
@@ -35,11 +35,18 @@ site:
   base: string            # "/" or "/blog/"
   defaultLocale: string   # configurable; package starter default is en
   locales: [string]       # default locale unprefixed
-  timezone: string        # UTC in all fixtures
+  timezone: string        # UTC, or Asia/Tokyo in the timezone fixture
 content:
-  root: string            # "content"
+  root: string            # "content" or "site-content"
+devPrivatePreview: bool   # private preview default-off / explicit opt-in
 features:
   <name>: false           # disabled features
+comments:
+  provider: none
+analytics:
+  provider: none
+vndb:
+  enable: false
 ```
 
 ## Content frontmatter keys used by fixtures
@@ -47,7 +54,7 @@ features:
 `title`, `published`, `expiresAt`, `draft`, `unlisted`, `noindex`, `private`,
 `encrypted` (legacy), `password` (legacy), `passwordHint` (legacy),
 `description`, `tags`, `category`, `cover`, `id` (declaredId), `slug`,
-`translationKey`, `alias`.
+`translationKey`, `alias`, `legacyGuid` (feed-migration input).
 
 `id` is optional. `slug` is URL-only. `translationKey` is independent of both.
 `encrypted`/`password` are legacy metadata only; OD-E rejects or quarantines
@@ -58,15 +65,17 @@ them and never decrypts.
 | Family | Meaning |
 |---|---|
 | `locale` | single-language, multilingual, default-locale and prefix behavior |
-| `content` | single-file Markdown, page bundle, nested path |
+| `content` | single-file Markdown, page bundle, pages collection, nested path, custom root |
 | `identity` | declaredId, slug edit, file move, duplicate identity |
 | `taxonomy` | shared slug with labels, ja-only term, free tag, collision, reserved, empty |
 | `cjk` | zh/ja content, search isolation, XML escaping |
 | `state` | publication states and restrictive combinations |
+| `preview` | private preview default-off and explicit local opt-in |
+| `timezone` | non-UTC bare date, explicit instant, local end-of-day expiry |
 | `legacy` | legacy encrypted article, gallery metadata, protected assets |
 | `attachment` | containment, traversal, absolute/encoded paths, symlinks |
-| `base` | `/blog/` deployment |
-| `feed` | stable feed identity and rename/move behavior |
+| `base` | `/blog/` deployment, base-aware robots |
+| `feed` | stable feed identity, rename/move, legacy URL-GUID input |
 | `transition` | rename/delete/unpublish snapshots |
 | `determinism` | repeated build and corrupt cache scenarios |
 | `diagnostics` | config/schema/CLI negative inputs |
@@ -76,6 +85,7 @@ them and never decrypts.
 | `agent` | agent task definitions and minimal-diff expectations |
 | `scale` | 300 posts, 50 ja, 10 images |
 | `router` | four router variants on identical content |
+| `scope` | optional default-off and removed-feature absence |
 | `matrix` | auxiliary task/query/sentinel matrices |
 
 ## Expected-outcome vocabulary
@@ -96,14 +106,17 @@ them and never decrypts.
 | `NOT_VERIFIED` | surface cannot be proven by this fixture (for example OG OCR) |
 | `CANDIDATE_A/B/C` | unapproved ICR-OD-05 option scenario |
 | `CANDIDATE` | unapproved ICR-OD-08/10 scenario or agent-task expectation |
+| `CONFLICT` | frozen matrix and Owner decision disagree; retained as a traceable record |
 
 ## Authority status
 
 | Status | Meaning |
 |---|---|
 | `APPROVED` | accepted Owner decision or frozen contract |
-| `CANDIDATE` | ICR-OD-05/08/10 scenario or agent-task proposal; not approved |
-| `CONFLICT` | frozen matrix and Owner decision disagree; Owner decision governs, SPEC must resolve the residual wording |
+| `OPEN` | open decision (ICR-OD-05/08/10 or candidate-only expectation) |
+| `CONFLICT` | frozen matrix and Owner decision disagree |
+| `SUPERSEDED` | frozen row superseded by a later Owner decision |
+| `CONTEXT` | reference-only marker, not an acceptance assertion |
 
 ## Symlinks and unreadable inputs
 
@@ -113,12 +126,12 @@ them and never decrypts.
 - Root symlink: `attach-root-symlink`.
 - Symlinked content entry: `diag-symlink-content`.
 - `diag-unreadable` is committed readable; `provision_unreadable.sh` creates a
-  disposable copy with mode 000 because Git cannot store that mode.
+  disposable copy with mode 000 because Git cannot store that mode. The
+  verifier proves actual read denial and refuses to count a root bypass as PASS.
 
-No symlink target is absolute and no fixture follows a symlink outside its site
-root. Symlink fixtures require a checkout that preserves symlinks (Linux/macOS,
-or Git for Windows with symlink support); a checkout that materialises them as
-plain files makes those fixtures INCOMPLETE, never PASS.
+`SYMLINKS.tsv` records every symlink path, type and target independently of
+dereferenced file hashes. Symlink fixtures require a checkout that preserves
+symlinks; a checkout that materialises them as plain files is INCOMPLETE.
 
 ## Synthetic data rules
 
