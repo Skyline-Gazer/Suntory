@@ -15,7 +15,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { downloadCover } from "./generate-vndb-covers.ts";
+import { downloadCover, prepareCoverOutput } from "./generate-vndb-covers.ts";
 import { inspectConfig, inspectProject } from "./lib/config-module-boundary.ts";
 import { scanEnvAccess } from "./lib/env-boundary.ts";
 import {
@@ -339,10 +339,34 @@ test("OD-01: env scanner covers Astro/Svelte markup and TSX", () => {
 	);
 });
 
+test("OD-01: env scanner sees whitespace/comment-separated import.meta", () => {
+	assert.equal(
+		scanEnvAccess("x.ts", "import . meta . env . SECRET;")[0].reason,
+		"non-public",
+	);
+	assert.equal(
+		scanEnvAccess("x.ts", "import /*a*/ . /*b*/ meta . env . SECRET;")[0]
+			.reason,
+		"non-public",
+	);
+	assert.equal(scanEnvAccess("x.ts", "import . meta;")[0].reason, "unresolved");
+	assert.equal(
+		scanEnvAccess(
+			"x.astro",
+			"<div>{import /*a*/ . meta . env . SECRET}</div>",
+		)[0].reason,
+		"non-public",
+	);
+	assert.equal(
+		scanEnvAccess("x.svelte", "<div>{import . meta}</div>")[0].reason,
+		"unresolved",
+	);
+});
+
 test("OD-01: client source stays inside the public env projection", () => {
 	const findings = [];
 	for (const file of walk(path.join(repoRoot, "src"))) {
-		if (!/\.(astro|svelte|ts|tsx|js|jsx|mjs)$/.test(file)) continue;
+		if (!/\.(astro|svelte|[cm]?[jt]sx?)$/.test(file)) continue;
 		findings.push(...scanEnvAccess(file, readFileSync(file, "utf8")));
 	}
 	assert.deepEqual(findings, []);
@@ -469,6 +493,31 @@ test("OD-01/D5: actual Astro/Vite config has no unaccounted unresolved entries",
 		report.excluded.some((entry) => entry.includes("astro:config:setup")),
 		"integration lifecycle must be named as a downstream obligation",
 	);
+});
+
+test("SEC-R11-02/D1: cover directory initialization validates before mkdir", async () => {
+	const workspace = tempRoot("vndb-init");
+	const outside = tempRoot("vndb-init-outside");
+	const valid = tempRoot("vndb-init-valid");
+	try {
+		writeFileSync(path.join(outside, "SENTINEL.txt"), "OUTSIDE");
+		if (canSymlink) {
+			symlinkSync(outside, path.join(workspace, "public"));
+			const prepared = await prepareCoverOutput(
+				workspace,
+				"public/vndb-covers",
+			);
+			assert.equal(prepared, null);
+			assert.deepEqual(readdirSync(outside).sort(), ["SENTINEL.txt"]);
+		}
+		const preparedValid = await prepareCoverOutput(valid, "public/vndb-covers");
+		assert.equal(preparedValid, path.join(valid, "public", "vndb-covers"));
+		assert.ok(lstatSync(preparedValid).isDirectory());
+	} finally {
+		rmSync(workspace, { recursive: true, force: true });
+		rmSync(outside, { recursive: true, force: true });
+		rmSync(valid, { recursive: true, force: true });
+	}
 });
 
 test("SEC-R11-02/D7: VNDB E2E keeps writes inside an owned workspace", async () => {

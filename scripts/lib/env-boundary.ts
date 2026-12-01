@@ -38,6 +38,8 @@ const BUILTIN_ENV: Record<string, true> = {
 	SSR: true,
 };
 
+const IMPORT_META_TOKENS =
+	/import(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*\.(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*meta/;
 function isPublicKey(key: string): boolean {
 	return key.startsWith("PUBLIC_") || BUILTIN_ENV[key] === true;
 }
@@ -372,11 +374,24 @@ function scriptKind(extension: string): ts.ScriptKind | null {
 	}
 }
 
+const JAVASCRIPT_SCRIPT_TYPES: Record<string, true> = {
+	module: true,
+	"text/javascript": true,
+	"application/javascript": true,
+};
+
+function isInlineJavaScript(attributes: string): boolean {
+	if (/\bsrc\s*=/.test(attributes)) return false;
+	const type = /\btype\s*=\s*["']?([^"'\s>]+)/i.exec(attributes);
+	if (!type) return true;
+	return JAVASCRIPT_SCRIPT_TYPES[type[1].toLowerCase()] === true;
+}
+
 /**
- * Extract script-bearing regions. `.astro` frontmatter and `<script>` blocks
- * and `.svelte` `<script>` blocks are parsed as TypeScript modules; client
- * scripts with a `src` attribute are skipped because they carry no inline
- * source.
+ * Extract script-bearing regions. `.astro` frontmatter and JavaScript
+ * `<script>` blocks and `.svelte` `<script>` blocks are parsed as TypeScript
+ * modules. Scripts with a `src` attribute or a non-JavaScript `type`
+ * (e.g. `application/ld+json`) carry no inline script source and are skipped.
  */
 export function extractEnvContexts(fileName: string, text: string): Context[] {
 	const extension = path.extname(fileName).toLowerCase();
@@ -389,7 +404,7 @@ export function extractEnvContexts(fileName: string, text: string): Context[] {
 		for (const match of text.matchAll(
 			/<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
 		)) {
-			if (/\bsrc\s*=/.test(match[1])) continue;
+			if (!isInlineJavaScript(match[1])) continue;
 			contexts.push({ source: match[2], kind: ts.ScriptKind.TS });
 		}
 		return contexts;
@@ -399,7 +414,7 @@ export function extractEnvContexts(fileName: string, text: string): Context[] {
 		for (const match of text.matchAll(
 			/<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
 		)) {
-			if (/\bsrc\s*=/.test(match[1])) continue;
+			if (!isInlineJavaScript(match[1])) continue;
 			contexts.push({ source: match[2], kind: ts.ScriptKind.TS });
 		}
 		return contexts;
@@ -417,8 +432,8 @@ function remainingMarkup(fileName: string, text: string): string | null {
 		if (frontmatter) remainder = remainder.replace(frontmatter[0], "");
 	}
 	return remainder
-		.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " null ")
-		.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
+		.replace(/<script\b([^>]*)>[\s\S]*?<\/script>/gi, "<script$1></script>")
+		.replace(/<style\b([^>]*)>[\s\S]*?<\/style>/gi, "<style$1></style>");
 }
 
 function extractMarkupExpressions(markup: string): string[] {
@@ -434,7 +449,7 @@ function extractMarkupExpressions(markup: string): string[] {
 			depth -= 1;
 			if (depth === 0 && start >= 0) {
 				const content = markup.slice(start, index);
-				if (content.includes("import.meta")) expressions.push(content);
+				if (IMPORT_META_TOKENS.test(content)) expressions.push(content);
 				start = -1;
 			}
 		}
@@ -443,7 +458,7 @@ function extractMarkupExpressions(markup: string): string[] {
 }
 
 function inspectMarkup(fileName: string, markup: string): EnvFinding[] {
-	if (!markup.includes("import.meta")) return [];
+	if (!IMPORT_META_TOKENS.test(markup)) return [];
 	const expressions = extractMarkupExpressions(markup);
 	if (expressions.length === 0) {
 		return [{ file: fileName, key: "<markup>", reason: "unresolved" }];
@@ -493,7 +508,6 @@ export function scanEnvAccess(fileName: string, text: string): EnvFinding[] {
 	const markup = remainingMarkup(fileName, text);
 	if (markup !== null) findings.push(...inspectMarkup(fileName, markup));
 	for (const context of extractEnvContexts(fileName, text)) {
-		if (!context.source.includes("import.meta")) continue;
 		const parsed: ParsedSourceFile = ts.createSourceFile(
 			fileName,
 			context.source,

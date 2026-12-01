@@ -111,16 +111,14 @@ export function resolveWithinRoot(
 }
 
 /**
- * Anchor an output root to a trusted workspace root before resolving a file.
- * The workspace root itself may be a symlink and is canonicalized, but any
- * symlink between it and the output root, or an output root that canonicalizes
- * outside the workspace, is rejected. The destination is then contained with
- * `resolveWithinRoot`.
+ * Validate a trusted workspace root and an output root under it without
+ * creating anything. The workspace root itself may be a symlink and is
+ * canonicalized, but any symlink between it and the output root, or an output
+ * root that canonicalizes outside the workspace, is rejected.
  */
-export function resolveWorkspacePath(
+export function resolveWorkspaceRoot(
 	workspaceRoot: string,
 	outputRoot: string,
-	relativePath: string,
 ): string | null {
 	try {
 		const resolvedWorkspace = path.resolve(workspaceRoot);
@@ -135,10 +133,24 @@ export function resolveWorkspacePath(
 		if (!isWithin(canonicalWorkspace, canonicalOutput)) return null;
 		if (hasSymlinkComponent(resolvedWorkspace, resolvedOutput)) return null;
 
-		return resolveWithinRoot(canonicalOutput, relativePath);
+		return canonicalOutput;
 	} catch {
 		return null;
 	}
+}
+
+/**
+ * Resolve a file under a workspace-anchored output root. Directory creation
+ * must use `resolveWorkspaceRoot` first; this helper only contains the file.
+ */
+export function resolveWorkspacePath(
+	workspaceRoot: string,
+	outputRoot: string,
+	relativePath: string,
+): string | null {
+	const canonicalOutput = resolveWorkspaceRoot(workspaceRoot, outputRoot);
+	if (!canonicalOutput) return null;
+	return resolveWithinRoot(canonicalOutput, relativePath);
 }
 
 /**

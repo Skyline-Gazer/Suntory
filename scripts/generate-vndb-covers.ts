@@ -5,7 +5,7 @@ import sharp from "sharp";
 import { siteConfig } from "../src/config";
 import type { VndbUlistEntry } from "../src/types/vndb";
 import { fetchVndbUlist } from "../src/utils/vndb-utils";
-import { resolveCoverPath } from "./lib/safe-path";
+import { resolveCoverPath, resolveWorkspaceRoot } from "./lib/safe-path";
 
 const OUTPUT_DIR = "public/vndb-covers";
 const COVER_WIDTH = 400;
@@ -86,6 +86,21 @@ export async function downloadCover(
 	}
 }
 
+/**
+ * Validate the trusted workspace and output root before creating anything.
+ * A redirected ancestor must not gain a `vndb-covers` directory as a side
+ * effect of a rejected download.
+ */
+export async function prepareCoverOutput(
+	workspaceRoot: string = process.cwd(),
+	outputDir: string = OUTPUT_DIR,
+): Promise<string | null> {
+	const root = resolveWorkspaceRoot(workspaceRoot, outputDir);
+	if (!root) return null;
+	await fs.mkdir(root, { recursive: true });
+	return root;
+}
+
 async function mapLimit<T>(
 	items: T[],
 	limit: number,
@@ -128,7 +143,13 @@ async function main() {
 		return;
 	}
 
-	await fs.mkdir(OUTPUT_DIR, { recursive: true });
+	const outputRoot = await prepareCoverOutput();
+	if (!outputRoot) {
+		console.warn(
+			"[VNDB] Cover output root is not contained in the workspace, skipping",
+		);
+		return;
+	}
 	const items = await fetchAllItems(
 		config.apiUrl || "https://api.vndb.org/kana",
 		userId,
