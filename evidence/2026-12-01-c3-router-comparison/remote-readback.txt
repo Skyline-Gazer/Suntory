@@ -1,9 +1,10 @@
 branch=c3-router-compare
 remote=https://github.com/Skyline-Gazer/Suntory.git
 base_commit=f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2
-candidate_commit=c68910b5fe8da4506d16e74b94d582d9d662e507
-remote_readback=c68910b5fe8da4506d16e74b94d582d9d662e507
-verification=git ls-remote origin refs/heads/c3-router-compare  (equals local git rev-parse HEAD)
+evidence_commit=c68910b5fe8da4506d16e74b94d582d9d662e507
+evidence_commit_remote=c68910b5fe8da4506d16e74b94d582d9d662e507
+verification=git ls-remote origin refs/heads/c3-router-compare equals local git rev-parse HEAD (verified at each push)
+note=the branch HEAD also carries this readback record as a follow-up commit; the final branch HEAD SHA is reported in the THEB-20 issue comment and is verifiable via git ls-remote
 frozen_inputs_unmodified=YES
 pushed_to_main_or_dev=NO
 force_push=NO
