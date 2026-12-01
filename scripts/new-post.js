@@ -16,13 +16,29 @@ function getDate() {
 
 const args = process.argv.slice(2);
 
+const rawName = args[0];
+
 if (args.length === 0) {
 	console.error(`Error: No filename argument provided
-Usage: npm run new-post -- <filename>`);
-	process.exit(1); // Terminate the script and return error code 1
+Usage: pnpm new-post <name>`);
+	process.exit(1);
 }
 
-let fileName = args[0];
+if (typeof rawName !== "string" || rawName.trim() === "") {
+	console.error(`Error: Empty filename
+Usage: pnpm new-post <name>
+The name must stay inside src/content/posts (no "..", absolute paths or backslashes).`);
+	process.exit(1);
+}
+
+if (!isSafeRelativePath(rawName)) {
+	console.error(`Error: Invalid filename "${rawName}"
+Usage: pnpm new-post <name>
+The name must stay inside src/content/posts (no "..", absolute paths or backslashes).`);
+	process.exit(1);
+}
+
+let fileName = rawName;
 
 // Add .md extension if not present
 const fileExtensionRegex = /\.(md|mdx)$/i;
@@ -30,18 +46,20 @@ if (!fileExtensionRegex.test(fileName)) {
 	fileName += ".md";
 }
 
-const targetDir = "./src/content/posts/";
-
-if (!isSafeRelativePath(fileName)) {
-	console.error(`Error: Invalid filename "${args[0]}"
-Usage: pnpm new-post -- <name>
-The name must stay inside src/content/posts (no "..", absolute paths or backslashes).`);
+const stem = fileName.replace(fileExtensionRegex, "");
+const segments = stem.split("/");
+if (!stem || segments.some((segment) => segment === "" || segment === ".")) {
+	console.error(`Error: Invalid filename "${rawName}"
+Usage: pnpm new-post <name>
+The name must be a non-empty path inside src/content/posts.`);
 	process.exit(1);
 }
 
+const targetDir = "./src/content/posts/";
+
 const fullPath = resolveWithinRoot(targetDir, fileName);
 if (!fullPath) {
-	console.error(`Error: "${args[0]}" resolves outside src/content/posts`);
+	console.error(`Error: "${rawName}" resolves outside src/content/posts`);
 	process.exit(1);
 }
 
@@ -81,11 +99,6 @@ slug = slug
 	})
 	.join("/");
 
-if (fs.existsSync(fullPath)) {
-	console.error(`Error: File ${fullPath} already exists `);
-	process.exit(1);
-}
-
 // recursive mode creates multi-level directories
 const dirPath = path.dirname(fullPath);
 if (!fs.existsSync(dirPath)) {
@@ -105,6 +118,15 @@ slug: ${slug}
 ---
 `;
 
-fs.writeFileSync(fullPath, content);
+try {
+	fs.writeFileSync(fullPath, content, { flag: "wx" });
+} catch (error) {
+	if (error && error.code === "EEXIST") {
+		console.error(`Error: Post already exists: ${path.relative(process.cwd(), fullPath)}
+Choose another name or edit the existing file.`);
+		process.exit(1);
+	}
+	throw error;
+}
 
-console.log(`Post ${fullPath} created`);
+console.log(`Post ${path.relative(process.cwd(), fullPath)} created`);

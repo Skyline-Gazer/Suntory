@@ -1,4 +1,6 @@
 import fs from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 import { siteConfig } from "../src/config";
 import type { VndbUlistEntry } from "../src/types/vndb";
@@ -46,11 +48,14 @@ async function fetchAllItems(
 	return allItems;
 }
 
-async function downloadCover(item: VndbUlistEntry): Promise<boolean> {
+export async function downloadCover(
+	item: VndbUlistEntry,
+	outputDir: string = OUTPUT_DIR,
+): Promise<boolean> {
 	const remoteUrl = item.vn?.image?.thumbnail || item.vn?.image?.url;
 	if (!remoteUrl) return false;
 
-	const localPath = resolveCoverPath(OUTPUT_DIR, item.id);
+	const localPath = resolveCoverPath(outputDir, item.id);
 	if (!localPath) {
 		console.warn(`[VNDB] Unsafe cover id ${JSON.stringify(item.id)}, skipping`);
 		return false;
@@ -144,4 +149,9 @@ async function main() {
 	);
 }
 
-main();
+if (
+	process.argv[1] &&
+	import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+) {
+	main();
+}
