@@ -26,10 +26,11 @@ suffix is a package version, not the AUTH-06 C3 experiment.
 
 ## Verification
 
-- `Q-PKG C1_GATE: PASS (171 checks)` — `verification/qpkg-c1-assertions.tsv`.
-- `Q-PKG C2_GATE: PASS (54 checks)` — `verification/qpkg-c2-assertions.tsv`.
-- Harness self-tests: failure→1, missing/unreadable/grep error→3, missing/empty/omitted lock→1,
-  extra installed entry→1, extraction failure→1.
+- `Q-PKG C1_GATE: PASS (176 checks)` — `verification/qpkg-c1-assertions.tsv`.
+- `Q-PKG C2_GATE: PASS (62 checks)` — `verification/qpkg-c2-assertions.tsv`.
+- Harness self-tests (14): failure→1, missing/unreadable/grep error→3, missing/empty/omitted lock→1,
+  extra installed entry→1, extraction failure→1, both inventories missing→1, missing vs empty→1,
+  injected inventory failure→1, injected hash failure→1, installed hash producer failure→1.
 - npm and pnpm packed consumers: exact tarball, no source substitution, exact installed inventory
   and byte parity, path and content parity.
 - Packed CLI `--version`/`validate` for both successors.

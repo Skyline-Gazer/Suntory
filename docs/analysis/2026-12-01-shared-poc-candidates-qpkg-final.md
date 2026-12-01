@@ -23,7 +23,7 @@ Full table: `docs/evidence/2026-12-01-shared-poc-candidates/closeout/qpkg-final-
 |---|---|---|---|
 | D2 content boundary | Legacy checks only in posts; pages could carry legacy body/metadata; validator and loader roots could diverge; lexical containment followed symlinks | Shared legacy detector applied to posts and pages at build and render; consumer passes effective `site.content.posts/pages` to loaders; realpath containment and symlink-root rejection; custom-root negatives | RESOLVED |
 | D3 secret evidence | Env test scanned only the variable name; grep errors hidden | Unique synthetic value sentinel scanned in `dist`; positive detection control; grep rc 1 vs >1 distinguished; no secret in diagnostics/projection | RESOLVED |
-| D6 harness integrity | Lock accepted empty/omitted records; grep nonzero treated as absence; installed inventory only expected files | Exact nonempty six-artifact lock with safe basenames and 64-hex hashes; grep rc handling; exact installed inventory and byte parity including extras; extraction/inventory failures; negative self-tests | RESOLVED |
+| D6 harness integrity | Lock accepted empty/omitted records; grep nonzero treated as absence; installed inventory only expected files | Exact nonempty six-artifact lock with safe basenames and 64-hex hashes; grep rc handling; successful nonempty expected and actual inventories; cd/find/hash producer failures propagate; exact installed inventory and byte parity including extras; user hash generation checked before upgrade/rollback; 14 negative self-tests | RESOLVED |
 | D7 date validation | `Date.UTC` normalized invalid calendar dates | Strict calendar/leap-year/time validation; invalid month/day and explicit invalid timestamps rejected; DST cases added; injected instant and exclusive next-local-day expiry retained | RESOLVED |
 | D8 overlay integrity | Obsolete route overlays; provenance listed five files while packed differences were unproven | Obsolete overlay routes removed; overlay reduced to four changed files; build/verify prove identical packed inventory and exact changed set; installed C2/rollback contents match locked tarballs | RESOLVED |
 
@@ -82,9 +82,9 @@ Obsolete `src/routes/atom.js`/`src/routes/rss.js` overlays were removed. Evidenc
 
 | Gate | Result |
 |---|---|
-| Q-PKG C1 | **PASS (171 checks)** — `verification/qpkg-c1-assertions.tsv` |
-| Q-PKG C2 | **PASS (54 checks)** — `verification/qpkg-c2-assertions.tsv` |
-| Harness self-tests | failure→1; missing/unreadable/grep error→3; missing/empty/omitted lock→1; extra installed entry→1; extraction failure→1 |
+| Q-PKG C1 | **PASS (176 checks)** — `verification/qpkg-c1-assertions.tsv` |
+| Q-PKG C2 | **PASS (62 checks)** — `verification/qpkg-c2-assertions.tsv` |
+| Harness self-tests (14) | failure→1; missing/unreadable/grep error→3; missing/empty/omitted lock→1; extra installed entry→1; extraction failure→1; both inventories missing→1; missing vs empty→1; injected inventory failure→1; injected hash failure→1; installed hash producer failure→1 |
 | npm packed consumer | exact tarball, no source substitution, exact inventory and byte parity |
 | pnpm packed consumer | pnpm 10.34.9, no source substitution, path + content parity |
 | Installed CLI | `0.0.0-poc.5`/`0.0.0-poc.6`; `validate --json` → `ok:true` |

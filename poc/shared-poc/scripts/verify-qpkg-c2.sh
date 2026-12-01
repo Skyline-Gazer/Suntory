@@ -74,8 +74,16 @@ assert_eq qpkg-c2-overlay-changed-set "$CHANGED" "$DECLARED_OVERLAY"
 assert_not_contains qpkg-c2-no-obsolete-routes "$LOGS/qpkg-c2-overlay-diff.tsv" "src/routes/atom.js"
 assert_not_contains qpkg-c2-no-obsolete-rss "$LOGS/qpkg-c2-overlay-diff.tsv" "src/routes/rss.js"
 
-hash_user_files() {
-  ( cd "$1" && find content src -type f -print0 | sort -z | xargs -0 sha256sum && sha256sum astro.config.mjs suntory.config.yaml tsconfig.json )
+generate_user_hashes() {
+  local dir="$1" out="$2" rc
+  ( cd "$dir" && find content src -type f -print0 | sort -z | xargs -0 sha256sum && sha256sum astro.config.mjs suntory.config.yaml tsconfig.json ) > "$out" 2>"$out.err"
+  rc=$?
+  if [ "$rc" -ne 0 ] || [ ! -s "$out" ]; then
+    bad "$(basename "$out")-generation" "rc=$rc"
+    return 1
+  fi
+  ok "$(basename "$out")-generation"
+  return 0
 }
 
 UP="$WORK/upgrade"
@@ -85,7 +93,8 @@ assert_eq qpkg-c2-c1-install "$?" 0
 installed_matches_tarball "$UP" "$TGZ1" qpkg-c2-c1
 ( cd "$UP" && SUNTORY_BUILD_INSTANT="$INSTANT" npm run build ) > "$LOGS/81-qpkg-c2-c1-build.log" 2>&1
 assert_eq qpkg-c2-c1-build "$?" 0
-hash_user_files "$UP" > "$LOGS/qpkg-c2-user-before.sha"
+BEFORE_OK=1
+if ! generate_user_hashes "$UP" "$LOGS/qpkg-c2-user-before.sha"; then BEFORE_OK=0; fi
 
 ( cd "$UP" && npm install --no-audit --no-fund "$TGZ2" ) > "$LOGS/82-qpkg-c2-upgrade-install.log" 2>&1
 assert_eq qpkg-c2-upgrade-install "$?" 0
@@ -94,9 +103,12 @@ installed_matches_tarball "$UP" "$TGZ2" qpkg-c2-upgrade
 ( cd "$UP" && SUNTORY_BUILD_INSTANT="$INSTANT" npm run build ) > "$LOGS/83-qpkg-c2-upgrade-build.log" 2>&1
 assert_eq qpkg-c2-upgrade-build "$?" 0
 assert_contains qpkg-c2-upgrade-deprecation "$LOGS/83-qpkg-c2-upgrade-build.log" "CONFIG_DEPRECATED_KEY"
-hash_user_files "$UP" > "$LOGS/qpkg-c2-user-after.sha"
-diff -u "$LOGS/qpkg-c2-user-before.sha" "$LOGS/qpkg-c2-user-after.sha" > "$LOGS/qpkg-c2-user-upgrade.diff"
-assert_eq qpkg-c2-upgrade-user-files-unchanged "$?" 0
+if [ "$BEFORE_OK" -eq 1 ] && generate_user_hashes "$UP" "$LOGS/qpkg-c2-user-after.sha"; then
+  diff -u "$LOGS/qpkg-c2-user-before.sha" "$LOGS/qpkg-c2-user-after.sha" > "$LOGS/qpkg-c2-user-upgrade.diff"
+  assert_eq qpkg-c2-upgrade-user-files-unchanged "$?" 0
+else
+  incomplete qpkg-c2-upgrade-user-files-unchanged "user hash generation failed"
+fi
 assert_file qpkg-c2-upgrade-post "$UP/dist/posts/hello/index.html"
 
 MAX="$WORK/max"
@@ -127,9 +139,12 @@ assert_eq qpkg-c2-rollback-version "$(cd "$UP" && node -p "require('./node_modul
 installed_matches_tarball "$UP" "$TGZ1" qpkg-c2-rollback
 ( cd "$UP" && SUNTORY_BUILD_INSTANT="$INSTANT" npm run build ) > "$LOGS/89-qpkg-c2-rollback-build.log" 2>&1
 assert_eq qpkg-c2-rollback-build "$?" 0
-hash_user_files "$UP" > "$LOGS/qpkg-c2-user-rollback.sha"
-diff -u "$LOGS/qpkg-c2-user-before.sha" "$LOGS/qpkg-c2-user-rollback.sha" > "$LOGS/qpkg-c2-user-rollback.diff"
-assert_eq qpkg-c2-rollback-user-files-unchanged "$?" 0
+if [ "$BEFORE_OK" -eq 1 ] && generate_user_hashes "$UP" "$LOGS/qpkg-c2-user-rollback.sha"; then
+  diff -u "$LOGS/qpkg-c2-user-before.sha" "$LOGS/qpkg-c2-user-rollback.sha" > "$LOGS/qpkg-c2-user-rollback.diff"
+  assert_eq qpkg-c2-rollback-user-files-unchanged "$?" 0
+else
+  incomplete qpkg-c2-rollback-user-files-unchanged "user hash generation failed"
+fi
 
 cp "$UP/package-lock.json" "$LOGS/qpkg-c2-package-lock.json"
 finish

@@ -7,6 +7,11 @@ PASS	selftest-empty-lock-fails	exit=1
 PASS	selftest-omitted-lock-record-fails	exit=1
 PASS	selftest-extra-installed-entry-fails	exit=1
 PASS	selftest-extraction-failure-fails	exit=1
+PASS	selftest-both-inventory-missing-fails	exit=1
+PASS	selftest-missing-vs-empty-inventory-fails	exit=1
+PASS	selftest-inventory-command-failure-fails	exit=1
+PASS	selftest-hash-command-failure-fails	exit=1
+PASS	selftest-installed-hash-command-failure-fails	exit=1
 PASS	artifact-lock-count	6
 PASS	artifact-suntory-theme-0.0.0-poc.1.tgz	b4389b4f6968dce41160699435dca31b02cf2d76215a09a9a12b57a727afcc22
 PASS	artifact-suntory-theme-0.0.0-poc.2.tgz	8fbe7bf879bc16739b35a109186803029a483fab3284d5435ea81269a3d26484
@@ -30,12 +35,14 @@ PASS	qpkg-c2-c1-install	0
 PASS	qpkg-c2-c1-inventory	
 PASS	qpkg-c2-c1-hashes	
 PASS	qpkg-c2-c1-build	0
+PASS	qpkg-c2-user-before.sha-generation	
 PASS	qpkg-c2-upgrade-install	0
 PASS	qpkg-c2-upgrade-version	0.0.0-poc.6
 PASS	qpkg-c2-upgrade-inventory	
 PASS	qpkg-c2-upgrade-hashes	
 PASS	qpkg-c2-upgrade-build	0
 PASS	qpkg-c2-upgrade-deprecation	
+PASS	qpkg-c2-user-after.sha-generation	
 PASS	qpkg-c2-upgrade-user-files-unchanged	0
 PASS	qpkg-c2-upgrade-post	/home/ian/workspace/.spoc-work/verify-qpkg-c2/upgrade/dist/posts/hello/index.html
 PASS	qpkg-c2-max-install	0
@@ -51,4 +58,5 @@ PASS	qpkg-c2-rollback-version	0.0.0-poc.5
 PASS	qpkg-c2-rollback-inventory	
 PASS	qpkg-c2-rollback-hashes	
 PASS	qpkg-c2-rollback-build	0
+PASS	qpkg-c2-user-rollback.sha-generation	
 PASS	qpkg-c2-rollback-user-files-unchanged	0
