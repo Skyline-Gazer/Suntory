@@ -240,7 +240,7 @@ def check_baseline(v: Checker, root: Path, baseline: dict, allow_dirty: bool) ->
             v.check("baseline.clean_worktree", not dirty,
                     "\n".join(dirty)[:200])
             tracked = git(root, "ls-files", "--error-unmatch",
-                          f"{rel}/FROZEN-BASELINE.json")
+                          "FROZEN-BASELINE.json")
             v.check("baseline.tracked", tracked.returncode == 0,
                     "FROZEN-BASELINE.json is committed")
 
