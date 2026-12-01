@@ -155,7 +155,7 @@ Q-SP-only paths changed:
 - `docs/evidence/2026-12-01-shared-poc-q-sp/scanner/*`（v5、scenarios、obligations、runner、verifier、tests）
 - `docs/evidence/2026-12-01-shared-poc-q-sp/verification/*`
 
-Final commit/remote readback and protected-branch verification are recorded in `REMOTE_SHA.txt` after push; no product path is modified.
+Closeout evidence commit: `695bbca3f5f37476199a34b495fe8f0c0609170f` on `canonical/research/shared-poc-q-sp`; protected branches and product paths are unchanged. The final provenance-only branch readback is recorded in `REMOTE_SHA.txt`.
 
 ## 8. 不声称的事项
 
