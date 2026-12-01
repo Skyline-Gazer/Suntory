@@ -104,9 +104,14 @@ Result: **21/21 PASS**.
 
 Authoring validation: **PASS**, **1281/1281 checks**, exit 0.
 
-Full clean detached-worktree verification under euid 1000 is executed after the
-closeout commit; the final PASS/FAIL/INCOMPLETE counts, exit code and self-test
-result are recorded in the delivery reply.
+Full clean detached-worktree verification under euid 1000 at patch commit
+`68170da6eb92ecd9cc248e7d35585c4774db5583`:
+
+- **PASS**, **1283/1283 checks**, 0 failed, 0 incomplete
+- exit code **0**
+- negative self-tests **21/21 PASS**
+- `sha256sum -c SHA256SUMS`: all OK
+- execution identity: euid 1000 / egid 1000 (`ian`)
 
 Partial modes (`--skip-regen`, `--skip-authority`) return INCOMPLETE exit 2 and
 never qualify Q-FIXTURE.
@@ -173,8 +178,8 @@ No fixture, manifest, outcome, surface-contract or gate-outcome content changed.
 
 ## 8. Commit, remote and protected branches
 
-- Patch implementation commit: pending at report authoring; reported in the
-  delivery reply.
+- Patch implementation commit: `68170da6eb92ecd9cc248e7d35585c4774db5583`
+- Freeze parent: `59b2b3a4f21391c9b34e72a5930f7995d5ade12f`
 - Remote: `origin/research/shared-poc-q-fixture`; final tip readback reported in
   the delivery reply.
 - Remote `main` and `dev`: `9df2a1a2ebe895c277ea267434476acff7758fd6`;
