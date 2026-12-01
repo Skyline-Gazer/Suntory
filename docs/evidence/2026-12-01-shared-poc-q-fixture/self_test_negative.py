@@ -119,6 +119,38 @@ def mutate(name: str, root: Path) -> None:
         path = root / "surface-contract.tsv"
         lines = path.read_text(encoding="utf-8").splitlines()
         path.write_text("\n".join(lines + [lines[1]]) + "\n", encoding="utf-8")
+    elif name == "missing_checksum":
+        (root / "SHA256SUMS").unlink()
+    elif name == "missing_execution_input":
+        path = root / "execution-input-contract.tsv"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        path.write_text("\n".join(
+            line for line in lines if "FX-CFG-UNKNOWN-KEY" not in line
+        ) + "\n", encoding="utf-8")
+    elif name == "incr_empty":
+        path = root / "execution-input-contract.tsv"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        path.write_text("\n".join(
+            line for line in lines if "\tSP-07-INCR\t" not in line
+        ) + "\n", encoding="utf-8")
+    elif name == "sp09_vacuous":
+        path = root / "execution-input-contract.tsv"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        path.write_text("\n".join(
+            line for line in lines
+            if not ("\tSP-09\t" in line and "RETAINED_NAVIGATION_ACCEPTANCE" in line)
+        ) + "\n", encoding="utf-8")
+    elif name == "candidate_as_execution_acceptance":
+        path = root / "execution-input-contract.tsv"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        out = []
+        changed = False
+        for line in lines:
+            if not changed and "\tCANDIDATE_PROBE_HANDOFF\t" in line and "FX-ROUTER-" in line:
+                line = line.replace("CANDIDATE_PROBE_HANDOFF", "RETAINED_NAVIGATION_ACCEPTANCE")
+                changed = True
+            out.append(line)
+        path.write_text("\n".join(out) + "\n", encoding="utf-8")
     elif name == "baseline_tamper":
         path = root / "FROZEN-BASELINE.json"
         text = path.read_text(encoding="utf-8")
@@ -147,6 +179,12 @@ CASES = [
     ("missing_gate_assignment", "FAIL", ["gate_outcome.exact"]),
     ("candidate_as_mandatory", "FAIL", ["gates.required_exact", "gates.required_not_candidate"]),
     ("duplicate_contract_key", "FAIL", ["surface_contract.unique_fixtures"]),
+    ("missing_checksum", "FAIL", ["checksum.final", "exception.check_sums_and_symlinks"]),
+    ("missing_execution_input", "FAIL", ["execution_input.restored"]),
+    ("incr_empty", "FAIL", ["execution_input.incr"]),
+    ("sp09_vacuous", "FAIL", ["execution_input.sp09"]),
+    ("candidate_as_execution_acceptance", "FAIL",
+     ["execution_input.sp09", "execution_input.handoff_not_binding"]),
 ]
 
 

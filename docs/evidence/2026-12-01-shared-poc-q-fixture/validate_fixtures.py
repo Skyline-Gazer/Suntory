@@ -49,6 +49,33 @@ SECRET_PATTERNS = [
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     re.compile(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\."),
 ]
+EXPECTED_RESTORED_PAIRS = {
+    ("SP-02", "FX-CFG-UNKNOWN-KEY"),
+    ("SP-02", "FX-CFG-BAD-YAML"),
+    ("SP-02", "FX-CFG-MISSING-ROOT"),
+    ("SP-02", "FX-CFG-EMPTY-ROOT"),
+    ("SP-04", "FX-TRANS-V1"),
+    ("SP-04", "FX-TRANS-V2"),
+    ("SP-04", "FX-TRANS-V3"),
+    ("SP-06", "FX-LANG-MULTI-PREFIX"),
+    ("SP-06", "FX-BASE-URLS"),
+    ("SP-06", "FX-TRANS-V1"),
+    ("SP-06", "FX-TRANS-V2"),
+    ("SP-06", "FX-TRANS-V3"),
+    ("SP-07-INCR", "FX-SCALE-300"),
+    ("SP-07-INCR", "FX-TRANS-V1"),
+    ("SP-07-INCR", "FX-TRANS-V2"),
+    ("SP-07-INCR", "FX-TRANS-V3"),
+    ("SP-07-INCR", "FX-DETERMINISM"),
+    ("SP-09", "FX-STATE-PUBLIC"),
+    ("SP-09", "FX-LANG-MULTI-PREFIX"),
+}
+FREEZE_FILES = {
+    "fixture-manifest.tsv": "freeze_target_manifest_sha256",
+    "expected-outcomes.tsv": "freeze_target_outcomes_sha256",
+    "surface-contract.tsv": "freeze_target_surface_contract_sha256",
+    "gate-outcome-coverage.tsv": "freeze_target_gate_outcome_sha256",
+}
 SITE_CONTAINERS = {
     "SP-01": ["SITE-SINGLE-EN", "SITE-MULTI-EN-JA", "SITE-UPGRADE"],
     "SP-08": ["SITE-UPGRADE"],
@@ -288,6 +315,107 @@ def check_baseline(v: Checker, root: Path, baseline: dict, allow_dirty: bool) ->
     v.check("baseline.sums",
             sums.is_file() and sha256_file(sums) == baseline.get("baseline_sha256sums_sha256"),
             sha256_file(sums) if sums.is_file() else "missing")
+
+
+def check_freeze(v: Checker, root: Path, baseline: dict) -> None:
+    required = {
+        "freeze_target", "freeze_target_tree_sha256",
+        "freeze_target_manifest_sha256", "freeze_target_outcomes_sha256",
+        "freeze_target_surface_contract_sha256",
+        "freeze_target_gate_outcome_sha256", "freeze_target_gate_outcome_rows",
+        "execution_contract_rows",
+    }
+    v.check("freeze.keys", required <= set(baseline),
+            f"missing={sorted(required - set(baseline))}")
+    entries = tree_inventory(root / "fixtures")
+    if v.symlink_flattened:
+        v.skip("freeze.tree", "symlink checkout flattened; tree digest is INCOMPLETE")
+    else:
+        v.check("freeze.tree", tree_digest(entries) == baseline.get("freeze_target_tree_sha256"),
+                baseline.get("freeze_target_tree_sha256", ""))
+    for name, key in FREEZE_FILES.items():
+        v.check(f"freeze.file[{name}]",
+                sha256_file(root / name) == baseline.get(key), name)
+    rows = len(load_tsv(root / "gate-outcome-coverage.tsv"))
+    v.check("freeze.gate_outcome_rows",
+            rows == baseline.get("freeze_target_gate_outcome_rows") == 1012,
+            f"rows={rows}")
+    evidence_path = baseline.get("evidence_path", "")
+    target = baseline.get("freeze_target", "")
+    for name, key in FREEZE_FILES.items():
+        old = git_show(root, target, f"{evidence_path}/{name}")
+        v.check(f"freeze.git[{name}]",
+                old is not None and sha256_text(old) == baseline.get(key), name)
+    v.check("freeze.execution_rows",
+            baseline.get("execution_contract_rows") == 25,
+            f"rows={baseline.get('execution_contract_rows')}")
+
+
+def check_execution_inputs(v: Checker, root: Path, manifest: list[dict],
+                           outcomes: list[dict], gate_outcomes: list[dict],
+                           execution: list[dict]) -> None:
+    ids = {row["fixture_id"] for row in manifest}
+    classes = {"MANDATORY_EXECUTION_INPUT", "RETAINED_NAVIGATION_ACCEPTANCE",
+               "CANDIDATE_PROBE_HANDOFF"}
+    statuses = {"REQUIRED", "HANDOFF"}
+    v.check("execution_input.rows", len(execution) == 25, f"rows={len(execution)}")
+    v.check("execution_input.unique_ids",
+            len({r["contract_id"] for r in execution}) == len(execution),
+            "unique contract IDs")
+    v.check("execution_input.fixtures_known",
+            all(r["fixture_id"] in ids for r in execution),
+            "all execution inputs exist in the frozen manifest")
+    v.check("execution_input.classes",
+            all(r["input_class"] in classes for r in execution),
+            "declared input classes")
+    v.check("execution_input.statuses",
+            all(r["status"] in statuses for r in execution),
+            "declared execution statuses")
+
+    pairs = {(r["gate"], r["fixture_id"]) for r in execution}
+    v.check("execution_input.restored", EXPECTED_RESTORED_PAIRS <= pairs,
+            f"missing={sorted(EXPECTED_RESTORED_PAIRS - pairs)}")
+    map_pairs = {(r["gate"], r["fixture_id"]) for r in gate_outcomes}
+    independent = {p for p in EXPECTED_RESTORED_PAIRS if p not in map_pairs}
+    v.check("execution_input.independent", independent == EXPECTED_RESTORED_PAIRS,
+            f"still_derived={sorted(EXPECTED_RESTORED_PAIRS - independent)}")
+
+    incr_required = [r for r in execution if r["gate"] == "SP-07-INCR"
+                     and r["input_class"] == "MANDATORY_EXECUTION_INPUT"
+                     and r["acceptance_plan"].strip()]
+    incr_candidate = [r for r in execution if r["gate"] == "SP-07-INCR"
+                      and r["input_class"] == "CANDIDATE_PROBE_HANDOFF"
+                      and r["status"] == "HANDOFF"]
+    v.check("execution_input.incr", len(incr_required) >= 5 and bool(incr_candidate),
+            f"required={len(incr_required)} candidate={len(incr_candidate)}")
+
+    nav = [r for r in execution if r["gate"] == "SP-09"
+           and r["input_class"] == "RETAINED_NAVIGATION_ACCEPTANCE"
+           and r["acceptance_plan"].strip()]
+    routers = [r for r in execution if r["gate"] == "SP-09"
+               and r["fixture_id"].startswith("FX-ROUTER-")
+               and r["input_class"] == "CANDIDATE_PROBE_HANDOFF"
+               and r["status"] == "HANDOFF"]
+    v.check("execution_input.sp09", len(nav) >= 2 and len(routers) == 4,
+            f"retained={len(nav)} routers={len(routers)}")
+    gates = load_tsv(root / "gate-coverage.tsv")
+    sp09 = next(r for r in gates if r["gate"] == "SP-09")
+    required_sp09 = {x for x in sp09["required_fixtures"].split(",") if x}
+    v.check("execution_input.sp09_no_c3_required",
+            not any(x.startswith("FX-ROUTER-") for x in required_sp09),
+            f"required={sorted(required_sp09)}")
+
+    for row in execution:
+        if row["input_class"] != "CANDIDATE_PROBE_HANDOFF":
+            continue
+        binding = any(
+            m["gate"] == row["gate"] and m["fixture_id"] == row["fixture_id"]
+            and m["classification"] == "BINDING_ACCEPTANCE"
+            for m in gate_outcomes
+        )
+        v.check(f"execution_input.handoff_not_binding[{row['contract_id']}]",
+                row["status"] == "HANDOFF" and not binding,
+                row["fixture_id"])
 
 
 # ---------------------------------------------------------------------------
@@ -1196,6 +1324,7 @@ def check_regeneration(v: Checker, root: Path) -> None:
                      "gate-coverage.tsv", "provenance.tsv", "scope-coverage.tsv",
                      "SYMLINKS.tsv", "TREE-SHA256", "surface-contract.tsv",
                      "gate-outcome-coverage.tsv", "site-expansion.tsv",
+                     "execution-input-contract.tsv",
                      "SHA256SUMS", "FROZEN-BASELINE.json"):
             v.check(f"regen.file[{name}]",
                     (root / name).read_bytes() == (temp / name).read_bytes(), name)
@@ -1242,6 +1371,7 @@ def main() -> int:
         authority = load_tsv(root / "authority" / "authority-rows.tsv")
         gate_outcomes = load_tsv(root / "gate-outcome-coverage.tsv")
         site_expansion = load_tsv(root / "site-expansion.tsv")
+        execution = load_tsv(root / "execution-input-contract.tsv")
     except Exception as exc:
         v.check("control.load", False, f"{type(exc).__name__}: {exc}")
         result = {
@@ -1262,8 +1392,10 @@ def main() -> int:
 
     run(v, check_preflight, root)
     run(v, check_baseline, root, baseline, args.allow_dirty)
+    run(v, check_freeze, root, baseline)
     run(v, check_structure, root, manifest, outcomes, authority, baseline)
     run(v, check_gates, root, manifest, outcomes, gate_outcomes, site_expansion)
+    run(v, check_execution_inputs, root, manifest, outcomes, gate_outcomes, execution)
     run(v, check_scope, root, manifest, outcomes)
     if args.skip_authority:
         v.skip("authority.git_readback", "skipped by request; qualification incomplete")
@@ -1287,6 +1419,12 @@ def main() -> int:
     else:
         run(v, check_regeneration, root)
 
+    try:
+        sums_digest = sha256_file(root / "SHA256SUMS")
+    except Exception as exc:
+        v.check("checksum.final", False, f"{type(exc).__name__}: {exc}")
+        sums_digest = ""
+
     failed = v.failed()
     incomplete = v.incomplete()
     result = {
@@ -1297,7 +1435,7 @@ def main() -> int:
         "checks_failed": len(failed),
         "checks_incomplete": len(incomplete),
         "tree_sha256": digest,
-        "sha256sums_sha256": sha256_file(root / "SHA256SUMS"),
+        "sha256sums_sha256": sums_digest,
         "baseline_review_target": baseline.get("review_target"),
         "execution_identity": {
             "euid": os.geteuid(),

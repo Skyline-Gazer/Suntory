@@ -7,10 +7,20 @@ PASS	check	baseline.keys	missing=[]
 PASS	check	baseline.review_target_commit	e30b30711a6634ff5f2c48b2e96fa0334cd1c78a
 PASS	check	baseline.review_target_tree	417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b
 PASS	check	baseline.review_target_sums	cb3afb6856be13915b47915f2fa8bb1a1ade4237a9597a5ab9d8206dcd684d45
-PASS	check	baseline.clean_worktree	
-PASS	check	baseline.tracked	FROZEN-BASELINE.json is committed
 PASS	check	baseline.tree	3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
-PASS	check	baseline.sums	12f4d90012bd4fbda75f8e33ff42e0508a1f246d7e508877e9d84f2273366249
+PASS	check	baseline.sums	cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2
+PASS	check	freeze.keys	missing=[]
+PASS	check	freeze.tree	3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+PASS	check	freeze.file[fixture-manifest.tsv]	fixture-manifest.tsv
+PASS	check	freeze.file[expected-outcomes.tsv]	expected-outcomes.tsv
+PASS	check	freeze.file[surface-contract.tsv]	surface-contract.tsv
+PASS	check	freeze.file[gate-outcome-coverage.tsv]	gate-outcome-coverage.tsv
+PASS	check	freeze.gate_outcome_rows	rows=1012
+PASS	check	freeze.git[fixture-manifest.tsv]	fixture-manifest.tsv
+PASS	check	freeze.git[expected-outcomes.tsv]	expected-outcomes.tsv
+PASS	check	freeze.git[surface-contract.tsv]	surface-contract.tsv
+PASS	check	freeze.git[gate-outcome-coverage.tsv]	gate-outcome-coverage.tsv
+PASS	check	freeze.execution_rows	rows=25
 PASS	check	manifest.rows	161 == 161
 PASS	check	manifest.unique_ids	duplicates=0
 PASS	check	manifest.executable_column	YES/NO only
@@ -851,6 +861,21 @@ PASS	check	gates.qpkg.semantics	Q-FIXTURE-local readiness: C1 is the general pac
 PASS	check	gates.sp09.semantics	retained navigation baseline runs on C1 and shared fixtures; C3 is an independent AUTH-06 comparison and never a minimum-PoC prerequisite
 PASS	check	gates.incr.semantics	independent experiment: starts after AUTH-05, SP-07-BASE accepted, Q-FIXTURE and C1; ICR-OD-08 governs final acceptance, not start
 PASS	check	gates.qfix.no_candidate_dependency	fixture tree frozen; no candidate, Q-PKG or Q-SP dependency; global prerequisite, never a substitute for SP gate coverage
+PASS	check	execution_input.rows	rows=25
+PASS	check	execution_input.unique_ids	unique contract IDs
+PASS	check	execution_input.fixtures_known	all execution inputs exist in the frozen manifest
+PASS	check	execution_input.classes	declared input classes
+PASS	check	execution_input.statuses	declared execution statuses
+PASS	check	execution_input.restored	missing=[]
+PASS	check	execution_input.independent	still_derived=[]
+PASS	check	execution_input.incr	required=5 candidate=1
+PASS	check	execution_input.sp09	retained=2 routers=4
+PASS	check	execution_input.sp09_no_c3_required	required=['SITE-MULTI-EN-JA']
+PASS	check	execution_input.handoff_not_binding[EXE-018]	FX-INCREMENTAL-DEFAULT
+PASS	check	execution_input.handoff_not_binding[EXE-022]	FX-ROUTER-A
+PASS	check	execution_input.handoff_not_binding[EXE-023]	FX-ROUTER-B
+PASS	check	execution_input.handoff_not_binding[EXE-024]	FX-ROUTER-C
+PASS	check	execution_input.handoff_not_binding[EXE-025]	FX-ROUTER-D
 PASS	check	scope.rows	rows=29
 PASS	check	scope.status_vocabulary	declared scope statuses
 PASS	check	scope.remove_rows	remove_rows=8
@@ -1250,7 +1275,8 @@ PASS	check	regen.file[TREE-SHA256]	TREE-SHA256
 PASS	check	regen.file[surface-contract.tsv]	surface-contract.tsv
 PASS	check	regen.file[gate-outcome-coverage.tsv]	gate-outcome-coverage.tsv
 PASS	check	regen.file[site-expansion.tsv]	site-expansion.tsv
+PASS	check	regen.file[execution-input-contract.tsv]	execution-input-contract.tsv
 PASS	check	regen.file[SHA256SUMS]	SHA256SUMS
 PASS	check	regen.file[FROZEN-BASELINE.json]	FROZEN-BASELINE.json
 PASS	check	regen.authority_rows	authority/authority-rows.tsv
-RESULT	PASS	1255/1255	failed=0 incomplete=0
+RESULT	PASS	1281/1281	failed=0 incomplete=0

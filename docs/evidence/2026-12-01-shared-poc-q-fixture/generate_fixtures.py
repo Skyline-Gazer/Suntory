@@ -39,6 +39,14 @@ REVIEW_TARGET = "e30b30711a6634ff5f2c48b2e96fa0334cd1c78a"
 REVIEW_TARGET_TREE = "417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b"
 REVIEW_TARGET_SUMS = "cb3afb6856be13915b47915f2fa8bb1a1ade4237a9597a5ab9d8206dcd684d45"
 
+FREEZE_TARGET = "59b2b3a4f21391c9b34e72a5930f7995d5ade12f"
+FREEZE_TARGET_TREE = "3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5"
+FREEZE_TARGET_MANIFEST = "a7ef3abc03dd17d174c23f3de8e6fe55e1ba11f3352cd20afeff1c38d22df892"
+FREEZE_TARGET_OUTCOMES = "cd90c7c06eb0450a080b2afb01af197209c25af15e3fa7d4a042c10d6665d5e9"
+FREEZE_TARGET_SURFACE = "393fab3717a0b13b0190a2c2cf3e1c26a2268c32f65baf04ef90599d53f2d235"
+FREEZE_TARGET_GATE_OUTCOME = "76f0dc4671aacc1a6c04a9c8d78a6fe410c04ca620fdac520eb0016f6897662c"
+FREEZE_TARGET_GATE_OUTCOME_ROWS = 1012
+
 NEGATIVE_SYMLINKS = {
     "sites/attach-symlink-out/content/posts/symlink-out/escape.pdf",
     "sites/diag-symlink-content/content/posts/link.md",
@@ -2526,6 +2534,107 @@ def build_scope_coverage() -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
+# execution-input contract (metadata only; frozen outcomes unchanged)
+# ---------------------------------------------------------------------------
+
+EXECUTION_INPUTS = [
+    ("SP-02", "FX-CFG-UNKNOWN-KEY", "MANDATORY_EXECUTION_INPUT",
+     "run the unknown-key negative input and record exit code and diagnostic fields",
+     "AUTH-PROTOCOL-6-SP-02", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-02", "REQUIRED"),
+    ("SP-02", "FX-CFG-BAD-YAML", "MANDATORY_EXECUTION_INPUT",
+     "run the malformed-YAML negative input and record exit code and diagnostic fields",
+     "AUTH-PROTOCOL-6-SP-02", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-02", "REQUIRED"),
+    ("SP-02", "FX-CFG-MISSING-ROOT", "MANDATORY_EXECUTION_INPUT",
+     "run the missing-root negative input and record exit code and diagnostic fields",
+     "AUTH-PROTOCOL-6-SP-02", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-02", "REQUIRED"),
+    ("SP-02", "FX-CFG-EMPTY-ROOT", "MANDATORY_EXECUTION_INPUT",
+     "run the empty-root positive input and record warning and build result",
+     "AUTH-PROTOCOL-6-SP-02", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-02", "REQUIRED"),
+    ("SP-04", "FX-TRANS-V1", "MANDATORY_EXECUTION_INPUT",
+     "build v1 and record route inventory and identity continuity",
+     "AUTH-SHARED-POC-SP-04", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-04", "REQUIRED"),
+    ("SP-04", "FX-TRANS-V2", "MANDATORY_EXECUTION_INPUT",
+     "build v2 and record rename/unlist/delete continuity",
+     "AUTH-SHARED-POC-SP-04", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-04", "REQUIRED"),
+    ("SP-04", "FX-TRANS-V3", "MANDATORY_EXECUTION_INPUT",
+     "build v3 and record delete/noindex/private continuity",
+     "AUTH-SHARED-POC-SP-04", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-04", "REQUIRED"),
+    ("SP-06", "FX-LANG-MULTI-PREFIX", "MANDATORY_EXECUTION_INPUT",
+     "build every configured locale and record per-locale export surfaces",
+     "AUTH-SHARED-POC-SP-06", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-06", "REQUIRED"),
+    ("SP-06", "FX-BASE-URLS", "MANDATORY_EXECUTION_INPUT",
+     "record base-aware canonical, feed, sitemap and mirror links",
+     "AUTH-SHARED-POC-SP-06", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-06", "REQUIRED"),
+    ("SP-06", "FX-TRANS-V1", "MANDATORY_EXECUTION_INPUT",
+     "record v1 export membership",
+     "AUTH-SHARED-POC-SP-06", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-06", "REQUIRED"),
+    ("SP-06", "FX-TRANS-V2", "MANDATORY_EXECUTION_INPUT",
+     "record v2 export membership after rename/unlist",
+     "AUTH-SHARED-POC-SP-06", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-06", "REQUIRED"),
+    ("SP-06", "FX-TRANS-V3", "MANDATORY_EXECUTION_INPUT",
+     "record v3 export membership after delete/noindex/private",
+     "AUTH-SHARED-POC-SP-06", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-06", "REQUIRED"),
+    ("SP-07-INCR", "FX-SCALE-300", "MANDATORY_EXECUTION_INPUT",
+     "run the independent incremental experiment on the scale set after AUTH-05 and SP-07-BASE acceptance",
+     "AUTH-PROTOCOL-6-SP-07", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07", "REQUIRED"),
+    ("SP-07-INCR", "FX-TRANS-V1", "MANDATORY_EXECUTION_INPUT",
+     "record transition pruning under incremental execution",
+     "AUTH-PROTOCOL-6-SP-07", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07", "REQUIRED"),
+    ("SP-07-INCR", "FX-TRANS-V2", "MANDATORY_EXECUTION_INPUT",
+     "record rename/unlist invalidation under incremental execution",
+     "AUTH-PROTOCOL-6-SP-07", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07", "REQUIRED"),
+    ("SP-07-INCR", "FX-TRANS-V3", "MANDATORY_EXECUTION_INPUT",
+     "record delete/noindex/private invalidation under incremental execution",
+     "AUTH-PROTOCOL-6-SP-07", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07", "REQUIRED"),
+    ("SP-07-INCR", "FX-DETERMINISM", "MANDATORY_EXECUTION_INPUT",
+     "record L1/L2/L3 determinism and stale cleanup; ICR-OD-08 final acceptance remains open",
+     "AUTH-PROTOCOL-6-SP-07", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07", "REQUIRED"),
+    ("SP-07-INCR", "FX-INCREMENTAL-DEFAULT", "CANDIDATE_PROBE_HANDOFF",
+     "record candidate nine-class invalidation probe; not approval of ICR-OD-08",
+     "AUTH-ICR-OD-08-OPEN", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07", "HANDOFF"),
+    ("SP-09", "FX-STATE-PUBLIC", "RETAINED_NAVIGATION_ACCEPTANCE",
+     "8-cycle navigation, back/forward, scroll restore, theme persist, focus, reduced motion and no-JS on the C1 retained-navigation baseline",
+     "AUTH-SHARED-POC-SP-09", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-09", "REQUIRED"),
+    ("SP-09", "FX-LANG-MULTI-PREFIX", "RETAINED_NAVIGATION_ACCEPTANCE",
+     "language switch, html lang/dir and cross-locale isolation on the C1 retained-navigation baseline",
+     "AUTH-SHARED-POC-SP-09", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-09", "REQUIRED"),
+    ("SP-09", "SITE-MULTI-EN-JA", "MANDATORY_EXECUTION_INPUT",
+     "consume the shared retained-navigation consumer scaffold; C1 required",
+     "AUTH-SHARED-POC-SP-09", "gate-coverage@6a946077; shared-poc-protocol.md §6 SP-09", "REQUIRED"),
+    ("SP-09", "FX-ROUTER-A", "CANDIDATE_PROBE_HANDOFF",
+     "optional C3 router-A comparison handoff; never a minimum-PoC prerequisite; ICR-OD-10 remains open",
+     "AUTH-ICR-OD-10-OPEN", "shared-poc-protocol.md §6 SP-09", "HANDOFF"),
+    ("SP-09", "FX-ROUTER-B", "CANDIDATE_PROBE_HANDOFF",
+     "optional C3 router-B comparison handoff; never a minimum-PoC prerequisite; ICR-OD-10 remains open",
+     "AUTH-ICR-OD-10-OPEN", "shared-poc-protocol.md §6 SP-09", "HANDOFF"),
+    ("SP-09", "FX-ROUTER-C", "CANDIDATE_PROBE_HANDOFF",
+     "optional C3 router-C comparison handoff; never a minimum-PoC prerequisite; ICR-OD-10 remains open",
+     "AUTH-ICR-OD-10-OPEN", "shared-poc-protocol.md §6 SP-09", "HANDOFF"),
+    ("SP-09", "FX-ROUTER-D", "CANDIDATE_PROBE_HANDOFF",
+     "optional C3 router-D comparison handoff; never a minimum-PoC prerequisite; ICR-OD-10 remains open",
+     "AUTH-ICR-OD-10-OPEN", "shared-poc-protocol.md §6 SP-09", "HANDOFF"),
+]
+
+
+def build_execution_input_contract() -> list[dict]:
+    rows = []
+    for i, (gate, fixture, input_class, requirement, authority, source, status) in enumerate(
+            EXECUTION_INPUTS, start=1):
+        rows.append({
+            "contract_id": f"EXE-{i:03d}",
+            "gate": gate,
+            "fixture_id": fixture,
+            "input_class": input_class,
+            "requirement": requirement,
+            "acceptance_plan": requirement,
+            "authority_ref": authority,
+            "source": source,
+            "status": status,
+        })
+    return rows
+
+
+# ---------------------------------------------------------------------------
 # provenance and fixture matrices
 # ---------------------------------------------------------------------------
 
@@ -3028,6 +3137,11 @@ def write_all() -> None:
                                                    "classification", "expectation", "status"]))
     write_file(OUT_ROOT / "site-expansion.tsv",
                tsv(build_site_expansion(), ["gate", "site_fixture", "expanded_fixture"]))
+    write_file(OUT_ROOT / "execution-input-contract.tsv",
+               tsv(build_execution_input_contract(), ["contract_id", "gate", "fixture_id",
+                                                      "input_class", "requirement",
+                                                      "acceptance_plan", "authority_ref",
+                                                      "source", "status"]))
     write_file(OUT_ROOT / "provenance.tsv",
                tsv(build_provenance(), ["data_class", "identifier", "location",
                                         "synthetic", "description", "real_data"]))
@@ -3068,6 +3182,14 @@ def write_all() -> None:
         "review_target": REVIEW_TARGET,
         "review_target_tree_sha256": REVIEW_TARGET_TREE,
         "review_target_sha256sums_sha256": REVIEW_TARGET_SUMS,
+        "freeze_target": FREEZE_TARGET,
+        "freeze_target_tree_sha256": FREEZE_TARGET_TREE,
+        "freeze_target_manifest_sha256": FREEZE_TARGET_MANIFEST,
+        "freeze_target_outcomes_sha256": FREEZE_TARGET_OUTCOMES,
+        "freeze_target_surface_contract_sha256": FREEZE_TARGET_SURFACE,
+        "freeze_target_gate_outcome_sha256": FREEZE_TARGET_GATE_OUTCOME,
+        "freeze_target_gate_outcome_rows": FREEZE_TARGET_GATE_OUTCOME_ROWS,
+        "execution_contract_rows": len(EXECUTION_INPUTS),
         "baseline_tree_sha256": digest,
         "baseline_sha256sums_sha256": sums_sha,
         "fixtures": len(FIXTURES),

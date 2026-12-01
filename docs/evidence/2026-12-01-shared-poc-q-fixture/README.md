@@ -56,6 +56,7 @@ surface-contract.tsv            exact required surface set per executable fixtur
 gate-coverage.tsv               gate readiness, required/optional fixtures and counts
 gate-outcome-coverage.tsv       1012 Gate -> Fixture -> Outcome rows with classification
 site-expansion.tsv              explicit gate-specific SITE -> FX expansion
+execution-input-contract.tsv    25 execution inputs and candidate handoffs
 scope-coverage.tsv              KEEP / OPTIONAL-default-off / REMOVE audit
 provenance.tsv                  synthetic-data provenance
 authority/                      frozen authority rows and Owner comment copies
@@ -76,9 +77,11 @@ FROZEN-BASELINE.json            reviewed-commit anchor and frozen digests
 `FROZEN-BASELINE.json` records:
 
 - the reviewed commit `e30b3071` and its frozen tree/checksum digests;
+- the fixture-dataset freeze target `59b2b3a4` and the frozen
+  manifest/outcome/surface-contract/gate-outcome hashes;
 - the current fixture tree digest;
 - the current `SHA256SUMS` digest;
-- fixture, outcome, authority, file and symlink counts.
+- fixture, outcome, authority, execution-contract, file and symlink counts.
 
 `SHA256SUMS` covers every immutable non-symlink file except itself,
 `FROZEN-BASELINE.json` and the volatile validation outputs. Symlinks are covered
@@ -92,5 +95,6 @@ symlink-capable checkout produces FAIL.
 - Not C0/C1/C2/C3 construction.
 - Not scanner qualification (Q-SP); dirty-dist scanner fixtures remain Q-SP scope.
 - Not an approval of ICR-OD-05, ICR-OD-08 or ICR-OD-10; their scenarios are
-  marked `CANDIDATE`.
+  marked `CANDIDATE`. `execution-input-contract.tsv` records required evidence
+  inputs and candidate handoffs separately from binding acceptance outcomes.
 - Not a SPEC, Gate B, release or product change.

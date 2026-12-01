@@ -130,6 +130,24 @@ SITE container only to the FX fixtures that the specific gate actually consumes.
 Q-FIXTURE is a global prerequisite and is never used to satisfy an individual SP
 gate's coverage.
 
+## Execution-input contract
+
+`execution-input-contract.tsv` is separate from the frozen outcome dataset. It
+records required execution inputs that are not derived from the 1012
+gate-outcome mappings, including the 19 previously required fixture/gate pairs
+removed when gate coverage became outcome-derived. Input classes:
+
+| Class | Meaning |
+|---|---|
+| `MANDATORY_EXECUTION_INPUT` | fixture must be consumed to collect evidence |
+| `RETAINED_NAVIGATION_ACCEPTANCE` | nonvacuous SP-09 retained-navigation plan on C1, independent of C3 |
+| `CANDIDATE_PROBE_HANDOFF` | candidate probe handoff; never mandatory acceptance or OD approval |
+
+SP-07-INCR has required scale/transition/determinism inputs plus a candidate
+incremental handoff. SP-09 has retained-navigation acceptance inputs plus
+optional C3 router handoffs. Adding runtime assertions to this contract does not
+rewrite the frozen outcomes.
+
 ## Authority status
 
 | Status | Meaning |
