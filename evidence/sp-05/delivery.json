@@ -1,0 +1,17 @@
+{
+  "task": "THEB-9",
+  "gate": "SP-05",
+  "agent": "Suntory Executor",
+  "branch": "sp-05-poc",
+  "upstream": "origin/sp-05-poc",
+  "product_baseline": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "evidence_commit": "b4ed8b9b45e5c8ee74021f8a7037d47dd233600a",
+  "evidence_commit_subject": "test(sp-05): evaluate frozen gate outcomes against candidate C1",
+  "first_push_remote_readback": "b4ed8b9b45e5c8ee74021f8a7037d47dd233600a",
+  "verify_command": "git ls-remote origin refs/heads/sp-05-poc",
+  "first_push_verified_at": "2026-12-01",
+  "note": "This delivery record is committed in a follow-up commit on the same branch. The branch head after that push is reported in THEB-9 and re-verified with the same command; it is intentionally not written here because a commit cannot contain its own SHA.",
+  "frozen_inputs_unchanged": true,
+  "protected_refs_pushed": false,
+  "scope_violations": []
+}
