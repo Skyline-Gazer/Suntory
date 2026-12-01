@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-01T04:22:54.700Z",
+ "generated_at": "2026-12-01T05:41:17.687Z",
  "fixture_set": "QSP synthetic qualification fixtures (distinct from canonical Q-FIXTURE)",
  "authority": {
   "research_archive": "2d3be761df75c10dbc72c2dbb0c8573941d47c70",
@@ -14,7 +14,7 @@
  },
  "scanner": {
   "file": "scan-leaks-qsp.mjs",
-  "sha256": "4eef8a11b62ceca1fda4f815623b0d373ebb7b1119be5ad41c7471730703c563",
+  "sha256": "8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984",
   "frozen_source": {
    "path": "research/r11@abe3409f docs/evidence/2026-11-30-r11/scan-leaks-v2.mjs",
    "sha256": "77504fba8f01700a4c604d61b7e2f53a5ceceffd705d70aa6a5514f4a60dd983",
@@ -23,10 +23,10 @@
    "commit": "abe3409fed3818d6c319800d4028d7c4df2dc20e"
   }
  },
- "fixture_spec_digest": "97a0431fc155256d9384a354684e0a573c800a1a2bb420d34410cb9230875f50",
+ "fixture_spec_digest": "68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a",
  "summary": {
-  "scenarios": 102,
-  "passed": 102,
+  "scenarios": 104,
+  "passed": 104,
   "failed": 0,
   "skipped": 0,
   "cli_failures": 0,
@@ -2670,22 +2670,22 @@
    }
   },
   {
-   "id": "pass-required-surface-mixed",
+   "id": "fail-required-surface-partial",
    "obligations": [
     "QSP-OB-04",
     "QSP-OB-08",
     "QSP-OB-23"
    ],
-   "description": "A required surface with scanned text plus an unverified binary is SCANNED; binary is disclosed.",
+   "description": "A required surface with scanned text plus an unverified binary is PARTIAL and fails.",
    "expected": {
-    "status": "PASS",
-    "exit": 0
+    "status": "FAIL",
+    "exit": 1
    },
    "skipped": false,
    "ok": true,
    "actual": {
-    "status": "PASS",
-    "exit_code": 0,
+    "status": "FAIL",
+    "exit_code": 1,
     "incomplete_reasons": [],
     "summary": {
      "hits": 23,
@@ -2696,7 +2696,7 @@
      "missing_required": 0,
      "required_not_scanned": 0,
      "missing_surfaces": 0,
-     "unsatisfied_surfaces": 0,
+     "unsatisfied_surfaces": 1,
      "forbidden_present": 0,
      "field_violations": 0,
      "unsupported_artifacts": 0,
@@ -2776,6 +2776,46 @@
      "required_not_scanned": 0,
      "missing_surfaces": 0,
      "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 1,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "fail-required-empty-member-archive",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-16",
+    "QSP-OB-20",
+    "QSP-OB-23"
+   ],
+   "description": "A required archive with an empty text member has no nonempty scanned content and fails.",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 1,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 1,
      "forbidden_present": 0,
      "field_violations": 0,
      "unsupported_artifacts": 0,
@@ -3809,14 +3849,52 @@
    }
   },
   {
-   "id": "pass-required-mixed-archive",
+   "id": "fail-required-mixed-archive",
    "obligations": [
     "QSP-OB-04",
     "QSP-OB-08",
     "QSP-OB-16",
     "QSP-OB-23"
    ],
-   "description": "Mixed text+binary archive has actual scanned text; binary remains NOT_VERIFIED.",
+   "description": "Required mixed text+binary archive is PARTIAL/non-PASS; mandatory content is incomplete.",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 1,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 1,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 1,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "pass-nonrequired-mixed-archive",
+   "obligations": [
+    "QSP-OB-08",
+    "QSP-OB-16"
+   ],
+   "description": "A non-required mixed archive passes text scan with binary NOT_VERIFIED disclosure.",
    "expected": {
     "status": "PASS",
     "exit": 0

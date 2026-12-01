@@ -63,9 +63,10 @@ SCENARIO PASS incomplete-tar-size-limit expected=INCOMPLETE/2 actual=INCOMPLETE/
 SCENARIO PASS fail-required-surface-binary-only expected=FAIL/1 actual=FAIL/1
 SCENARIO PASS fail-required-surface-empty expected=FAIL/1 actual=FAIL/1
 SCENARIO PASS fail-required-surface-unsupported expected=INCOMPLETE/2 actual=INCOMPLETE/2
-SCENARIO PASS pass-required-surface-mixed expected=PASS/0 actual=PASS/0
+SCENARIO PASS fail-required-surface-partial expected=FAIL/1 actual=FAIL/1
 SCENARIO PASS fail-required-archive-binary-only expected=FAIL/1 actual=FAIL/1
 SCENARIO PASS pass-required-archive-text expected=PASS/0 actual=PASS/0
+SCENARIO PASS fail-required-empty-member-archive expected=FAIL/1 actual=FAIL/1
 SCENARIO PASS fail-must-appear-all-one-missing expected=FAIL/1 actual=FAIL/1
 SCENARIO PASS pass-must-appear-any-justified expected=PASS/0 actual=PASS/0
 SCENARIO PASS incomplete-baseline-no-expectations expected=INCOMPLETE/2 actual=INCOMPLETE/2
@@ -92,7 +93,8 @@ SCENARIO PASS fail-required-empty-tar expected=FAIL/1 actual=FAIL/1
 SCENARIO PASS incomplete-only-empty-tar expected=INCOMPLETE/2 actual=INCOMPLETE/2
 SCENARIO PASS fail-required-directory-only-tar expected=FAIL/1 actual=FAIL/1
 SCENARIO PASS fail-required-binary-archive expected=FAIL/1 actual=FAIL/1
-SCENARIO PASS pass-required-mixed-archive expected=PASS/0 actual=PASS/0
+SCENARIO PASS fail-required-mixed-archive expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS pass-nonrequired-mixed-archive expected=PASS/0 actual=PASS/0
 SCENARIO PASS incomplete-tar-one-terminator expected=INCOMPLETE/2 actual=INCOMPLETE/2
 SCENARIO PASS incomplete-tar-nonzero-padding expected=INCOMPLETE/2 actual=INCOMPLETE/2
 SCENARIO PASS incomplete-tar-directory-payload expected=INCOMPLETE/2 actual=INCOMPLETE/2
@@ -107,9 +109,9 @@ CLI PASS baseline expected=3 actual=3
 CLI PASS invalid-mode expected=64 actual=64
 CLI PASS unknown-flag expected=64 actual=64
 CLI PASS symlink-invocation expected=0 actual=0
-SCENARIOS total=102 passed=102 failed=0 skipped=0
+SCENARIOS total=104 passed=104 failed=0 skipped=0
 CLI cases=7 failures=0
 COVERAGE obligations=27 uncovered=0
-SCANNER sha256=4eef8a11b62ceca1fda4f815623b0d373ebb7b1119be5ad41c7471730703c563
-FIXTURE_SPEC sha256=97a0431fc155256d9384a354684e0a573c800a1a2bb420d34410cb9230875f50
+SCANNER sha256=8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984
+FIXTURE_SPEC sha256=68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a
 QSP_QUALIFICATION=PASS

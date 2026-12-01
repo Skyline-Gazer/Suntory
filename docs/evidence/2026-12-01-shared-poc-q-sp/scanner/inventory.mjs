@@ -1,7 +1,7 @@
 // Exact, pinned evidence inventory for Q-SP verification. This module is shared by the
 // independent verifier and by direct negative mutation tests; it performs no writes.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { scenarios } from "./scenarios.mjs";
 
@@ -14,6 +14,7 @@ export const REQUIRED_TEST_FILES = [
 
 export const REQUIRED_EVIDENCE = [
 	"README.md",
+	"REMOTE_SHA.txt",
 	"coverage-matrix.tsv",
 	"residual-applicability.tsv",
 	"provenance.json",
@@ -28,6 +29,7 @@ export const REQUIRED_EVIDENCE = [
 	"authority/issue15-comment-7298974845.json",
 	"scanner/scan-leaks-qsp.mjs",
 	"scanner/scan-leaks-qsp-v5.mjs",
+	"scanner/scan-leaks-qsp-v6.mjs",
 	"scanner/scenarios.mjs",
 	"scanner/obligations.mjs",
 	"scanner/run-qualification.mjs",
@@ -59,11 +61,14 @@ export function validateEvidenceInventory(evidenceDir) {
 		seen.add(rel);
 		const p = join(evidenceDir, rel);
 		if (!existsSync(p)) { missing.push(rel); continue; }
+		try { if (lstatSync(p).isSymbolicLink()) unsafe.push(`${rel} (symlink)`); } catch { unsafe.push(`${rel} (lstat failed)`); }
 		const actual = digest(readFileSync(p));
 		if (actual !== expected) bad.push(`${rel}: expected ${expected} actual ${actual}`);
 	}
 	const requiredMissing = REQUIRED_EVIDENCE.filter((rel) => !seen.has(rel));
 	const scenarioReports = scenarios.map((s) => `results/reports/${s.id}.json`);
+	const expectedSet = new Set([...REQUIRED_EVIDENCE, ...scenarioReports]);
+	const extra = [...seen].filter((rel) => !expectedSet.has(rel));
 	const reportMissing = scenarioReports.filter((rel) => !seen.has(rel) || !existsSync(join(evidenceDir, rel)));
 	const reportExtra = [];
 	try {
@@ -73,18 +78,18 @@ export function validateEvidenceInventory(evidenceDir) {
 		}
 	} catch { reportExtra.push("results/reports unavailable"); }
 	const testMissing = REQUIRED_TEST_FILES.filter((rel) => !seen.has(rel) || !existsSync(join(evidenceDir, rel)));
-	const inventoryOk = lines.length > 0 && requiredMissing.length === 0 &&
-		reportMissing.length === 0 && reportExtra.length === 0 && testMissing.length === 0 &&
+	const inventoryOk = lines.length === expectedSet.size && requiredMissing.length === 0 &&
+		extra.length === 0 && reportMissing.length === 0 && reportExtra.length === 0 && testMissing.length === 0 &&
 		duplicate.length === 0 && unsafe.length === 0;
 	return {
 		checksums: {
 			ok: lines.length > 0 && bad.length === 0 && missing.length === 0 && inventoryOk,
-			entries: lines.length, bad, missing, duplicate, unsafe, requiredMissing, reportMissing, reportExtra, testMissing,
+			entries: lines.length, expectedEntries: expectedSet.size, bad, missing, duplicate, unsafe, requiredMissing, extra, reportMissing, reportExtra, testMissing,
 		},
 		inventory: {
 			ok: inventoryOk,
 			required: REQUIRED_EVIDENCE.length,
-			scenarioReports: scenarioReports.length,
+			expected: expectedSet.size,
 			tests: REQUIRED_TEST_FILES.length,
 		},
 	};

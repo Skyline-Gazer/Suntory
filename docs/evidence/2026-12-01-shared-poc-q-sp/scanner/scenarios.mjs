@@ -837,13 +837,13 @@ export const scenarios = [
 		verify: (r) => r.surface_coverage.some((s) => s.surface === "data/allPostMeta.json" && s.status === "UNSCANNED"),
 	},
 	{
-		id: "pass-required-surface-mixed",
+		id: "fail-required-surface-partial",
 		obligations: ["QSP-OB-04", "QSP-OB-08", "QSP-OB-23"],
-		description: "A required surface with scanned text plus an unverified binary is SCANNED; binary is disclosed.",
+		description: "A required surface with scanned text plus an unverified binary is PARTIAL and fails.",
 		build: () => extra({ "data/extra.png": Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]) }),
 		spec: () => spec({ required_surfaces: [...BASE_SPEC.required_surfaces, "data/**"] }),
-		expected: { status: "PASS", exit: 0 },
-		verify: (r) => r.surface_coverage.some((s) => s.surface === "data/**" && s.status === "SCANNED" && s.binary === 1),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.surface_coverage.some((s) => s.surface === "data/**" && s.status === "PARTIAL" && s.binary === 1),
 	},
 	{
 		id: "fail-required-archive-binary-only",
@@ -862,6 +862,19 @@ export const scenarios = [
 		spec: () => spec({ required_surfaces: [...BASE_SPEC.required_surfaces, "package*.tgz"] }),
 		expected: { status: "PASS", exit: 0 },
 		verify: (r) => r.surface_coverage.some((s) => s.surface === "package*.tgz" && s.status === "SCANNED"),
+	},
+	{
+		id: "fail-required-empty-member-archive",
+		obligations: ["QSP-OB-04", "QSP-OB-16", "QSP-OB-20", "QSP-OB-23"],
+		description: "A required archive with an empty text member has no nonempty scanned content and fails.",
+		build: () => extra({ "package.tgz": makeTgz({ "dist/empty.txt": "" }) }),
+		spec: () => spec({
+			required_files: [...BASE_SPEC.required_files, "package.tgz"],
+			required_surfaces: [...BASE_SPEC.required_surfaces, "package*.tgz"],
+		}),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.required_not_scanned.includes("package.tgz") &&
+			r.surface_coverage.some((s) => s.surface === "package*.tgz" && s.status === "EMPTY"),
 	},
 	{
 		id: "fail-must-appear-all-one-missing",
@@ -1112,9 +1125,9 @@ export const scenarios = [
 			r.not_verified.archive_binary_entries.count === 1,
 	},
 	{
-		id: "pass-required-mixed-archive",
+		id: "fail-required-mixed-archive",
 		obligations: ["QSP-OB-04", "QSP-OB-08", "QSP-OB-16", "QSP-OB-23"],
-		description: "Mixed text+binary archive has actual scanned text; binary remains NOT_VERIFIED.",
+		description: "Required mixed text+binary archive is PARTIAL/non-PASS; mandatory content is incomplete.",
 		build: () => extra({ "package.tgz": makeTgz({
 			"dist/index.html": MARKERS.TITLE,
 			"protected/cover.png": Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]),
@@ -1123,10 +1136,22 @@ export const scenarios = [
 			required_files: [...BASE_SPEC.required_files, "package.tgz"],
 			required_surfaces: [...BASE_SPEC.required_surfaces, "package*.tgz"],
 		}),
-		expected: { status: "PASS", exit: 0 },
-		verify: (r) => !r.required_not_scanned.includes("package.tgz") &&
-			r.surface_coverage.some((s) => s.surface === "package*.tgz" && s.status === "SCANNED" && s.binary === 1) &&
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.required_not_scanned.includes("package.tgz") &&
+			r.surface_coverage.some((s) => s.surface === "package*.tgz" && s.status === "PARTIAL" && s.binary === 1) &&
 			r.not_verified.archive_binary_entries.count === 1,
+	},
+	{
+		id: "pass-nonrequired-mixed-archive",
+		obligations: ["QSP-OB-08", "QSP-OB-16"],
+		description: "A non-required mixed archive passes text scan with binary NOT_VERIFIED disclosure.",
+		build: () => extra({ "package.tgz": makeTgz({
+			"dist/index.html": MARKERS.TITLE,
+			"protected/cover.png": Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]),
+		}) }),
+		expected: { status: "PASS", exit: 0 },
+		verify: (r) => r.not_verified.archive_binary_entries.count === 1 &&
+			r.surface_coverage.every((s) => s.surface !== "package*.tgz"),
 	},
 	{
 		id: "incomplete-tar-one-terminator",

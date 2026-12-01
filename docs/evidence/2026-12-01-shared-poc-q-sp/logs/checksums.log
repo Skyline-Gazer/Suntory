@@ -43,11 +43,14 @@ results/reports/fail-required-binary-archive.json: OK
 results/reports/fail-required-binary.json: OK
 results/reports/fail-required-directory-only-tar.json: OK
 results/reports/fail-required-empty-gzip.json: OK
+results/reports/fail-required-empty-member-archive.json: OK
 results/reports/fail-required-empty-tar.json: OK
 results/reports/fail-required-file-missing.json: OK
+results/reports/fail-required-mixed-archive.json: OK
 results/reports/fail-required-surface-binary-only.json: OK
 results/reports/fail-required-surface-empty.json: OK
 results/reports/fail-required-surface-missing.json: OK
+results/reports/fail-required-surface-partial.json: OK
 results/reports/fail-required-surface-unsupported.json: OK
 results/reports/fail-tar-longname-leak.json: OK
 results/reports/fail-tarball-leak.json: OK
@@ -108,10 +111,9 @@ results/reports/pass-clean-accounting.json: OK
 results/reports/pass-clean-current-policy.json: OK
 results/reports/pass-clean-surface-allowlists.json: OK
 results/reports/pass-must-appear-any-justified.json: OK
+results/reports/pass-nonrequired-mixed-archive.json: OK
 results/reports/pass-removed-surface-absence.json: OK
 results/reports/pass-required-archive-text.json: OK
-results/reports/pass-required-mixed-archive.json: OK
-results/reports/pass-required-surface-mixed.json: OK
 results/reports/pass-tarball-public-only.json: OK
 scanner/inventory.mjs: OK
 scanner/obligations.mjs: OK
@@ -120,6 +122,7 @@ scanner/run-qualification.mjs: OK
 scanner/scan-gates-qsp.test.mjs: OK
 scanner/scan-leaks-qsp-v3-self.test.mjs: OK
 scanner/scan-leaks-qsp-v5.mjs: OK
+scanner/scan-leaks-qsp-v6.mjs: OK
 scanner/scan-leaks-qsp.mjs: OK
 scanner/scenarios.mjs: OK
 scanner/verification-mutation.test.mjs: OK

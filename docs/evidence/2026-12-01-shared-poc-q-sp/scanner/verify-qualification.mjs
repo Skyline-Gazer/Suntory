@@ -33,8 +33,8 @@ const AUTHORITY = [
 	{ id: 7298788701, file: "authority/issue15-comment-7298788701.json" },
 	{ id: 7298974845, file: "authority/issue15-comment-7298974845.json" },
 ];
-const EXPECTED_SCENARIOS = 102;
-const EXPECTED_TESTS = 139;
+const EXPECTED_SCENARIOS = 104;
+const EXPECTED_TESTS = 144;
 const EXPECTED_OBLIGATIONS = 27;
 const EXPECTED_CLI = 7;
 const EXPECTED_VERIFY_CLI = 10;
@@ -51,6 +51,7 @@ const ENV = {
 	uid: process.getuid?.() ?? null, user: process.env.USER ?? null,
 	cwd: process.cwd(), tmpdir: tmpdir(),
 };
+const CHECKS_ONLY = process.env.QSP_VERIFY_CHECKS_ONLY === "1";
 const checks = {};
 const failures = [];
 const incomplete = [];
@@ -68,7 +69,7 @@ function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 }
 
 // 1b. Required scenario/test/obligation identities and counts.
-{
+try {
 	const qualification = JSON.parse(readFileSync(join(EVIDENCE, "results", "qualification.json"), "utf8"));
 	const coverage = JSON.parse(readFileSync(join(EVIDENCE, "results", "coverage.json"), "utf8"));
 	const fixture = JSON.parse(readFileSync(join(EVIDENCE, "fixtures", "fixture-spec.json"), "utf8"));
@@ -96,6 +97,9 @@ function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 		matrixRows: matrixRows.length,
 	};
 	if (!ok) failures.push("identity");
+} catch (err) {
+	checks.identity = { ok: false, error: String(err?.message ?? err) };
+	failures.push("identity");
 }
 
 // 2. Frozen source against actual pinned Git objects.
@@ -130,7 +134,12 @@ function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 		}
 		let live;
 		try { live = JSON.parse(r.stdout); } catch { unavailable = true; results.push({ id: a.id, ok: false, reason: "gh api non-JSON" }); continue; }
-		const stored = JSON.parse(readFileSync(join(EVIDENCE, a.file), "utf8"));
+		let stored;
+		try { stored = JSON.parse(readFileSync(join(EVIDENCE, a.file), "utf8")); } catch {
+			unavailable = true;
+			results.push({ id: a.id, ok: false, reason: "authority copy unreadable" });
+			continue;
+		}
 		const same = live.id === stored.id && live.created_at === stored.created_at && live.body === stored.body;
 		results.push({ id: a.id, ok: same, created_at: live.created_at, body_sha256: digest(Buffer.from(live.body)) });
 		if (!same) failures.push(`authority:${a.id}`);
@@ -140,7 +149,7 @@ function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 }
 
 // 4. Provenance and fixture spec.
-{
+try {
 	const prov = JSON.parse(readFileSync(join(EVIDENCE, "provenance.json"), "utf8"));
 	const scannerSha = digest(readFileSync(join(HERE, "scan-leaks-qsp.mjs")));
 	const specDigest = fixtureSpecDigest();
@@ -151,9 +160,13 @@ function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 	];
 	checks.provenance = { ok: results.every((r) => r.ok), results };
 	if (!checks.provenance.ok) failures.push("provenance");
+} catch (err) {
+	checks.provenance = { ok: false, error: String(err?.message ?? err) };
+	failures.push("provenance");
 }
 
 // 5. Every scenario in a disposable directory, including accounting.
+if (!CHECKS_ONLY) {
 {
 	const results = [];
 	for (const s of scenarios) {
@@ -264,6 +277,13 @@ function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 	if (!checks.cli.ok) failures.push("cli");
 }
 
+}
+if (CHECKS_ONLY) {
+	checks.scenarios = { ok: true, skipped: true };
+	checks.self_tests = { ok: true, skipped: true };
+	checks.cli = { ok: true, skipped: true };
+	incomplete.push("runtime_skipped");
+}
 // 8. Qualification status: missing mandatory checks are INCOMPLETE; mismatches are FAIL.
 const status = incomplete.length > 0 ? "INCOMPLETE" : failures.length > 0 ? "FAIL" : "PASS";
 const obligation26 = {

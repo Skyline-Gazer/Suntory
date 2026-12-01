@@ -1,9 +1,9 @@
 {
- "version": 6,
+ "version": 7,
  "mode": "acceptance",
- "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-qD9bPP/dist",
- "status": "PASS",
- "exit_code": 0,
+ "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-dMA8xm/dist",
+ "status": "FAIL",
+ "exit_code": 1,
  "spec_errors": [],
  "coverage": {
   "total_files": 18,
@@ -22,34 +22,38 @@
    {
     "file": "package.tgz",
     "kind": "tar.gz",
-    "entries": 2,
-    "records": 2,
+    "entries": 1,
+    "records": 1,
     "directories": 0,
     "metadata": 0
    }
   ],
-  "archive_entries_total": 2,
-  "archive_records_total": 2,
+  "archive_entries_total": 1,
+  "archive_records_total": 1,
   "archive_entries": {
-   "text": 1,
-   "binary": 1,
+   "text": 0,
+   "binary": 0,
    "unsupported": 0,
-   "empty": 0,
+   "empty": 1,
    "rejected": 0
   },
   "archive_records": {
-   "regular": 2,
+   "regular": 1,
    "directory": 0,
    "metadata": 0
   },
-  "empty_archives": [],
+  "empty_archives": [
+   {
+    "file": "package.tgz",
+    "kind": "tar.gz",
+    "records": 1
+   }
+  ],
   "directory_only_archives": [],
   "empty_compressed_payloads": [],
   "archive_binary": {
-   "count": 1,
-   "by_ext": {
-    ".png": 1
-   }
+   "count": 0,
+   "by_ext": {}
   },
   "unsupported_artifacts": [],
   "archive_escape": [],
@@ -67,7 +71,6 @@
    "index.html",
    "llms-full.txt",
    "llms.txt",
-   "package.tgz!dist/index.html",
    "pagefind/fragment/entry.pf_fragment",
    "pagefind/pagefind-entry.json",
    "posts/public/index.html",
@@ -83,11 +86,11 @@
   "dispositions": {
    "text": 14,
    "compressed_text": 1,
-   "archive": 1,
+   "archive": 0,
    "binary": 2,
    "unsupported": 0,
    "unreadable": 0,
-   "empty": 0,
+   "empty": 1,
    "rejected": 0,
    "compressed_failed": 0
   },
@@ -193,15 +196,15 @@
   },
   {
    "surface": "package*.tgz",
-   "matched": 3,
-   "scanned": 2,
-   "binary": 1,
+   "matched": 2,
+   "scanned": 0,
+   "binary": 0,
    "unsupported": 0,
    "unreadable": 0,
-   "empty": 0,
+   "empty": 2,
    "rejected": 0,
    "other": 0,
-   "status": "SCANNED"
+   "status": "EMPTY"
   }
  ],
  "not_verified": {
@@ -213,10 +216,8 @@
    }
   },
   "archive_binary_entries": {
-   "count": 1,
-   "by_ext": {
-    ".png": 1
-   }
+   "count": 0,
+   "by_ext": {}
   },
   "reasons": {
    "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
@@ -225,15 +226,15 @@
   "note": "binary artifacts (incl. OG PNGs and archive-contained binaries) are counted, never scanned; visual text in images stays NOT_VERIFIED"
  },
  "summary": {
-  "hits": 24,
+  "hits": 23,
   "expected_known_defect_hits": 0,
   "unexpected_hits": 0,
   "allowed_violations": 0,
   "sanity_absent": 0,
   "missing_required": 0,
-  "required_not_scanned": 0,
+  "required_not_scanned": 1,
   "missing_surfaces": 0,
-  "unsatisfied_surfaces": 0,
+  "unsatisfied_surfaces": 1,
   "forbidden_present": 0,
   "field_violations": 0,
   "unsupported_artifacts": 0,
@@ -247,9 +248,13 @@
  "violations": [],
  "absentSanity": [],
  "missing_required": [],
- "required_not_scanned": [],
+ "required_not_scanned": [
+  "package.tgz"
+ ],
  "expected_missing": [],
  "missing_surfaces": [],
- "unsatisfied_surfaces": [],
+ "unsatisfied_surfaces": [
+  "package*.tgz=EMPTY"
+ ],
  "forbidden_present": []
 }

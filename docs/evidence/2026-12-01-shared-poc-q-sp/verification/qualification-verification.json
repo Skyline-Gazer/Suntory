@@ -18,25 +18,27 @@
  "checks": {
   "checksums": {
    "ok": true,
-   "entries": 127,
+   "entries": 130,
+   "expectedEntries": 130,
    "bad": [],
    "missing": [],
    "duplicate": [],
    "unsafe": [],
    "requiredMissing": [],
+   "extra": [],
    "reportMissing": [],
    "reportExtra": [],
    "testMissing": []
   },
   "inventory": {
    "ok": true,
-   "required": 24,
-   "scenarioReports": 102,
+   "required": 26,
+   "expected": 130,
    "tests": 4
   },
   "identity": {
    "ok": true,
-   "scenarios": 102,
+   "scenarios": 104,
    "cli": 7,
    "obligations": 27,
    "matrixRows": 27
@@ -119,14 +121,14 @@
     {
      "name": "scanner_sha256",
      "ok": true,
-     "expected": "4eef8a11b62ceca1fda4f815623b0d373ebb7b1119be5ad41c7471730703c563",
-     "actual": "4eef8a11b62ceca1fda4f815623b0d373ebb7b1119be5ad41c7471730703c563"
+     "expected": "8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984",
+     "actual": "8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984"
     },
     {
      "name": "fixture_spec_digest",
      "ok": true,
-     "expected": "97a0431fc155256d9384a354684e0a573c800a1a2bb420d34410cb9230875f50",
-     "actual": "97a0431fc155256d9384a354684e0a573c800a1a2bb420d34410cb9230875f50"
+     "expected": "68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a",
+     "actual": "68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a"
     },
     {
      "name": "frozen_source_sha256",
@@ -136,7 +138,7 @@
   },
   "scenarios": {
    "ok": true,
-   "count": 102,
+   "count": 104,
    "results": [
     {
      "id": "pass-clean-surface-allowlists",
@@ -1157,14 +1159,14 @@
      "ok": true
     },
     {
-     "id": "pass-required-surface-mixed",
+     "id": "fail-required-surface-partial",
      "expected": {
-      "status": "PASS",
-      "exit": 0
+      "status": "FAIL",
+      "exit": 1
      },
      "actual": {
-      "status": "PASS",
-      "exit_code": 0,
+      "status": "FAIL",
+      "exit_code": 1,
       "reasons": []
      },
      "accounting": true,
@@ -1193,6 +1195,20 @@
      "actual": {
       "status": "PASS",
       "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-empty-member-archive",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
       "reasons": []
      },
      "accounting": true,
@@ -1584,7 +1600,21 @@
      "ok": true
     },
     {
-     "id": "pass-required-mixed-archive",
+     "id": "fail-required-mixed-archive",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "pass-nonrequired-mixed-archive",
      "expected": {
       "status": "PASS",
       "exit": 0
@@ -1721,7 +1751,7 @@
   "self_tests": {
    "ok": true,
    "exit": 0,
-   "pass": 139,
+   "pass": 144,
    "fail": 0,
    "skipped": 0
   },

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Q-SP scanner v6 (D2/D3 payload-coverage successor to v5), derived from the frozen R11
+// Q-SP scanner v7 (strict mandatory-coverage successor to v6), derived from the frozen R11
 // P11 D2 scanner v3 in research/r11@abe3409f docs/evidence/2026-11-30-r11/scan-leaks-v2.mjs
 // (sha256 77504fba8f01700a4c604d61b7e2f53a5ceceffd705d70aa6a5514f4a60dd983).
 // Exit codes: 0 = PASS | 1 = FAIL | 2 = INCOMPLETE | 3 = BASELINE. CLI usage errors = 64.
 // v6: archive/compressed containers count as scanned only with nonempty text payload;
 // empty/directory-only/binary-only archives stay empty/binary; tar records, metadata and
 // directories are accounted; termination/padding/directory/long-name validation is strict.
-// v5 retained as scanner/scan-leaks-qsp-v5.mjs. Archives precede binary exemptions;
+// v5/v6 retained as scan-leaks-qsp-v5.mjs and scan-leaks-qsp-v6.mjs. Archives precede
 // required surfaces require actual scan coverage; controls use ALL/ANY; spec/CLI strict.
 // Usage: node scan-leaks-qsp.mjs <distDir> --spec spec.json [--mode acceptance|baseline] [--json out.json]
 import {
@@ -360,7 +360,7 @@ export function validateSpec(spec) {
 
 function baseReport(distDir, mode) {
 	return {
-		version: 6,
+		version: 7,
 		mode,
 		dist: distDir,
 		status: "INCOMPLETE",
@@ -524,6 +524,9 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 		archiveEntries.set(rel, []);
 		let textEntries = 0;
 		let binaryEntries = 0;
+		let emptyEntries = 0;
+		let unsupportedEntries = 0;
+		let rejectedEntries = 0;
 		for (const entry of entries) {
 			const id = `${rel}!${entry.name}`;
 			archiveEntries.get(rel).push(id);
@@ -531,11 +534,13 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 				coverage.archive_escape.push({ file: rel, entry: entry.name });
 				entryDisposition.set(id, "rejected");
 				coverage.archive_entries.rejected++;
+				rejectedEntries++;
 				continue;
 			}
 			if (entry.data.length === 0) {
 				entryDisposition.set(id, "empty");
 				coverage.archive_entries.empty++;
+				emptyEntries++;
 				continue;
 			}
 			const nested = classifyArchive(entry.data, entry.name);
@@ -543,6 +548,7 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 				unsupported(id, `nested ${nested} archive requires explicit extraction`);
 				entryDisposition.set(id, "unsupported");
 				coverage.archive_entries.unsupported++;
+				unsupportedEntries++;
 				continue;
 			}
 			const eext = extname(entry.name).toLowerCase();
@@ -558,10 +564,10 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 			coverage.archive_entries.text++;
 			textEntries++;
 		}
-		if (textEntries > 0) {
-			scannedSet.add(rel);
-			return "archive";
-		}
+		const complete = textEntries > 0 && binaryEntries === 0 &&
+			emptyEntries === 0 && unsupportedEntries === 0 && rejectedEntries === 0;
+		if (complete) scannedSet.add(rel);
+		if (textEntries > 0) return "archive";
 		if (binaryEntries > 0) return "binary";
 		coverage.empty_archives.push({ file: rel, kind, records: records.length });
 		if (directories > 0 && entries.length === 0) {
@@ -776,7 +782,7 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 			else counts.other++;
 		}
 		let status;
-		const unresolved = counts.unsupported + counts.unreadable + counts.empty + counts.rejected + counts.other;
+		const unresolved = counts.binary + counts.unsupported + counts.unreadable + counts.empty + counts.rejected + counts.other;
 		if (ids.length === 0) status = "MISSING";
 		else if (counts.scanned === 0 && counts.empty === ids.length) status = "EMPTY";
 		else if (counts.scanned === 0) status = "UNSCANNED";
