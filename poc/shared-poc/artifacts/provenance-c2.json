@@ -1,0 +1,66 @@
+{
+  "candidate": "C2",
+  "package": {
+    "name": "suntory-theme",
+    "version": "0.0.0-poc.2"
+  },
+  "derived_from": "C1 theme source + c2/overrides overlay",
+  "source_sha": "a4cabba1bdbd84672bfb83279ec074281f176e78",
+  "source_tree_sha": "bd2d41733d86a08c0f34fda760cc8f4a4cc4bfe1",
+  "overlay_tree_sha": "65e336911364dd8cb4b2c6ed9a3bef8a5c40c2e3",
+  "built_at_utc": "2026-12-01T03:30:49.417Z",
+  "toolchain": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "astro_peer": "^7.4.13"
+  },
+  "tarball": {
+    "file": "/home/ian/workspace/Suntory-shared-poc/poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.2.tgz",
+    "sha256": "8fbe7bf879bc16739b35a109186803029a483fab3284d5435ea81269a3d26484",
+    "bytes": 11084
+  },
+  "package_manifest_sha256": "fc54d82e1169629eb39a5e09720319cb3a2a519b21f7abfb3a49b4f6c2228892",
+  "deliberate_differences": [
+    "removed deprecated pageSize alias; CONFIG_REMOVED_KEY migration diagnostic",
+    "added optional feedLimit (default 20) for RSS/Atom",
+    "version 0.0.0-poc.2"
+  ],
+  "overlay_files": [
+    "package.json",
+    "index.d.ts",
+    "src/config.js",
+    "src/routes/rss.js",
+    "src/routes/atom.js"
+  ],
+  "packed_files": [
+    "bin/cli.mjs",
+    "index.d.ts",
+    "index.js",
+    "package.json",
+    "src/collections.d.ts",
+    "src/collections.js",
+    "src/components/Base.astro",
+    "src/config.js",
+    "src/content-tree.js",
+    "src/i18n.js",
+    "src/lifecycle.js",
+    "src/routes/archive.astro",
+    "src/routes/atom.js",
+    "src/routes/home.astro",
+    "src/routes/llms-full.js",
+    "src/routes/llms.js",
+    "src/routes/mirror.js",
+    "src/routes/page.astro",
+    "src/routes/posts.astro",
+    "src/routes/redirect.astro",
+    "src/routes/rss.js",
+    "src/routes/sitemap.js",
+    "src/routes/tags.astro",
+    "src/runtime.js",
+    "src/slug.js",
+    "src/url.js",
+    "src/xml.js"
+  ],
+  "packed_entry_count": 27,
+  "provenance_class": "DISPOSABLE_SHARED_POC_CANDIDATE_NOT_A_PRODUCT_RELEASE"
+}

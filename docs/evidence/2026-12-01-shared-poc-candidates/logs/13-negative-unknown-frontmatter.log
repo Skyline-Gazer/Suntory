@@ -1,0 +1,19 @@
+
+> build
+> astro build
+
+11:27:29 [suntory-theme] suntory-theme 0.0.0-poc.1: injected 12 routes
+11:27:29 [content] Syncing content
+[InvalidContentEntryDataError] posts → bogus data does not match collection schema.
+
+  ****: Unrecognized key: "bogus"
+
+  Hint:
+    See https://docs.astro.build/en/guides/content-collections/ for more information on content schemas.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/invalid-content-entry-data-error/
+  Location:
+    /home/ian/workspace/.spoc-work/verify-c1/consumer/content/posts/bogus.md:0:0
+  Stack trace:
+    at getEntryData (/home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/astro/dist/content/utils.js:83:15)
+    at async eval (/home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/astro/dist/content/loaders/glob.js:231:6)

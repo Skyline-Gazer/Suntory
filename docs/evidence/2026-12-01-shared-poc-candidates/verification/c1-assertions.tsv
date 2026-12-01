@@ -1,0 +1,89 @@
+PASS	tarball-entrypoint	
+PASS	tarball-route	
+PASS	tarball-cli	
+PASS	tarball-no-consumer-content	
+PASS	tarball-no-dist	
+PASS	package-private	
+PASS	package-peer-astro	
+PASS	package-no-lifecycle	
+PASS	package-engines	
+PASS	npm-install	0
+PASS	installed-not-symlink	
+PASS	installed-version	0.0.0-poc.1
+PASS	npm-build	0
+PASS	npm-check	0
+PASS	dist-en/index.html	dist/en/index.html
+PASS	dist-ja/index.html	dist/ja/index.html
+PASS	dist-en/posts/hello/index.html	dist/en/posts/hello/index.html
+PASS	dist-ja/posts/hello/index.html	dist/ja/posts/hello/index.html
+PASS	dist-en/posts/hello.md	dist/en/posts/hello.md
+PASS	dist-ja/posts/hello.md	dist/ja/posts/hello.md
+PASS	dist-en/sitemap.xml	dist/en/sitemap.xml
+PASS	dist-ja/sitemap.xml	dist/ja/sitemap.xml
+PASS	dist-en/rss.xml	dist/en/rss.xml
+PASS	dist-ja/rss.xml	dist/ja/rss.xml
+PASS	dist-en/atom.xml	dist/en/atom.xml
+PASS	dist-ja/atom.xml	dist/ja/atom.xml
+PASS	dist-en/llms.txt	dist/en/llms.txt
+PASS	dist-ja/llms.txt	dist/ja/llms.txt
+PASS	dist-en/llms-full.txt	dist/en/llms-full.txt
+PASS	dist-ja/llms-full.txt	dist/ja/llms-full.txt
+PASS	dist-en/archive/index.html	dist/en/archive/index.html
+PASS	dist-en/archive/page/2/index.html	dist/en/archive/page/2/index.html
+PASS	dist-en/tags/ai/index.html	dist/en/tags/ai/index.html
+PASS	dist-ja/tags/ai/index.html	dist/ja/tags/ai/index.html
+PASS	dist-en/about/index.html	dist/en/about/index.html
+PASS	dist-health.txt	dist/health.txt
+PASS	canonical-pair-en	
+PASS	canonical-pair-ja	
+PASS	canonical-x-default	
+PASS	solo-no-fake-alternate	
+PASS	noindex-meta	
+PASS	sitemap-excludes-noindex	
+PASS	sitemap-excludes-unlisted	
+PASS	sitemap-excludes-protected	
+PASS	sitemap-includes-listed	
+PASS	rss-excludes-unlisted	
+PASS	rss-excludes-draft	
+PASS	rss-protected-title-only	
+PASS	llms-excludes-unlisted	
+PASS	llms-full-excludes-protected	
+PASS	llms-full-excludes-protected-body	
+PASS	mirror-protected-absent	dist/en/posts/protected.md absent
+PASS	no-protected-body-in-dist	
+PASS	no-secret-in-dist-scan	
+PASS	prod-hidden-draft	dist/en/posts/draft/index.html absent
+PASS	prod-hidden-scheduled	dist/en/posts/scheduled/index.html absent
+PASS	prod-hidden-expired	dist/en/posts/expired/index.html absent
+PASS	mirror-clean-markdown	
+PASS	cjk-body	
+PASS	npm-build-repeat	0
+PASS	byte-determinism	0
+PASS	base-build	0
+PASS	base-canonical	
+PASS	base-sitemap	
+PASS	base-redirect	
+PASS	base-llms	
+PASS	pnpm-install	0
+PASS	pnpm-build	0
+PASS	npm-pnpm-same-files	0
+PASS	negative-legacy-fails	1
+PASS	negative-legacy-code	
+PASS	negative-duplicate-fails	1
+PASS	negative-duplicate-code	
+PASS	negative-reserved-fails	1
+PASS	negative-reserved-code	
+PASS	negative-bad-config-fails	1
+PASS	negative-bad-config-code	
+PASS	negative-missing-site-fails	1
+PASS	negative-missing-site-code	
+PASS	deprecated-pageSize-builds	0
+PASS	deprecated-pageSize-warning	
+PASS	negative-unknown-frontmatter-fails	1
+PASS	negative-unknown-frontmatter-code	
+PASS	cli-clean-exit	0
+PASS	cli-legacy-exit	2
+PASS	cli-legacy-code	
+PASS	cli-duplicate-exit	2
+PASS	cli-reserved-exit	2
+PASS	cli-bad-args-exit	64

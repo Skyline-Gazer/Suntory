@@ -1,0 +1,23 @@
+{
+  "date_utc": "2026-12-01T03:29:14Z",
+  "os": "Linux 7.0.0-44-generic x86_64",
+  "protocol_pins": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "pnpm": "10.34.9",
+    "astro": "7.4.13"
+  },
+  "observed": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "pnpm_theme_build_shell": "12.23.0",
+    "pnpm_packed_consumer_install": "10.34.9",
+    "astro_installed_in_consumer": "7.4.13",
+    "registry": "https://registry.npmmirror.com"
+  },
+  "mismatches": [
+    "pnpm resolved 12.23.0 in the theme build shell (directory-dependent shim); every packed-consumer install used pnpm 10.34.9, which matches the protocol pin",
+    "musl, Windows, WebKit and Firefox are not exercised and remain NOT_VERIFIED"
+  ],
+  "network_rule": "registry access only for install; the candidate build requires no external network"
+}

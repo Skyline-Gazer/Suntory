@@ -1,0 +1,15 @@
+
+> build
+> astro build
+
+[astro] Unable to load your Astro config
+
+[CONFIG_UNKNOWN_KEY] file=astro.config.mjs key=unknownOption expected=locales|defaultLocale|archivePageSize|siteTitle|siteDescription|pageSize actual=true fix=remove the unknown key or check the theme migration notes
+  Location:
+    /home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/suntory-theme/src/config.js:17:9
+  Stack trace:
+    at fail (file:///home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/suntory-theme/src/config.js:17:9)
+    at suntoryTheme (file:///home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/suntory-theme/index.js:27:19)
+    at async ESModulesEvaluator.runInlinedModule (file:///home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/vite/dist/node/module-runner.js:1086:3)
+    at async ModuleRunner.cachedRequest (file:///home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/vite/dist/node/module-runner.js:1492:73)
+    at async loadConfigWithVite (file:///home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/astro/dist/core/config/vite-load.js:34:16)

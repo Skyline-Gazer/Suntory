@@ -1,0 +1,14 @@
+
+> build
+> astro build
+
+11:27:24 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+[CONFIG_SITE_REQUIRED] file=astro.config.mjs key=site expected=absolute site URL actual=null fix=set site in astro.config.mjs; sitemap, feeds and canonical URLs require it
+  Location:
+    /home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/suntory-theme/index.js:33:17
+  Stack trace:
+    at astro:config:setup (file:///home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/suntory-theme/index.js:33:17)
+    at withTakingALongTimeMsg (file:///home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/astro/dist/integrations/hooks.js:23:16)
+    at time (file:///home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/@astrojs/internal-helpers/dist/timings.js:31:24)
+    at runHookConfigSetup (file:///home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/astro/dist/integrations/hooks.js:140:39)
+    at async AstroBuilder.run (file:///home/ian/workspace/.spoc-work/verify-c1/consumer/node_modules/astro/dist/core/build/index.js:215:21)
