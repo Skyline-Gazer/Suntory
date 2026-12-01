@@ -1,0 +1,1 @@
+Distinct page with a cross-locale shared slug.

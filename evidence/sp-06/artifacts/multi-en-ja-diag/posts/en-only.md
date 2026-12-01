@@ -1,0 +1,1 @@
+No Japanese counterpart exists.

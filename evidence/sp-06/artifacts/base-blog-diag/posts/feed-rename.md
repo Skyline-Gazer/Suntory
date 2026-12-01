@@ -1,0 +1,1 @@
+DeclaredId keeps feed identity across slug rename.

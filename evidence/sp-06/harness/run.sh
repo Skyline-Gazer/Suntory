@@ -399,6 +399,22 @@ phase_controls() {
   probe_control NC6-public-missing-from-llms OUT-0015 'grep -v "hello-world" llms.txt > llms.tmp && mv llms.tmp llms.txt'
 }
 
+phase_artifacts() {
+  echo "== exported artifacts =="
+  local dest="$OUT/artifacts"
+  rm -rf "$dest"; mkdir -p "$dest"
+  for pair in "single-en:diag" "multi-en-ja:diag" "base-blog:diag" "trans-v1:primary" "trans-v2:primary" "trans-v3:primary"; do
+    local site="${pair%%:*}" kind="${pair##*:}"
+    local src="$WORK/sites/$site/$kind/dist"
+    local out="$dest/$site-$kind"
+    [ -d "$src" ] || { nv "artifacts-$site-$kind" "dist absent; no artifact to retain" "-"; continue; }
+    mkdir -p "$out"
+    ( cd "$src" && find . -type f \( -name '*.txt' -o -name '*.xml' -o -name '*.md' -o -name '*.html' \) -print0 | xargs -0 cp --parents -t "$out" )
+    ( cd "$out" && find . -type f -print0 | sort -z | xargs -0 sha256sum ) > "$out/SHA256SUMS.txt"
+    ok "artifacts-$site-$kind" "retained exported text artifacts for review" "artifacts/$site-$kind"
+  done
+}
+
 phase_aggregate() {
   echo "== aggregate =="
   for pair in "WORK:$WORK" "REPO:$REPO" "FIXTURE:$FIXTURE_DIR" "QPKG:$QPKG_DIR"; do
@@ -466,8 +482,9 @@ main() {
     outcomes) phase_outcomes;;
     exec-inputs) phase_exec_inputs;;
     controls) phase_controls;;
+    artifacts) phase_artifacts;;
     aggregate) phase_aggregate;;
-    all) init_records; phase_frozen; phase_sites; phase_outcomes; phase_exec_inputs; phase_controls; phase_aggregate;;
+    all) init_records; phase_frozen; phase_sites; phase_outcomes; phase_exec_inputs; phase_controls; phase_artifacts; phase_aggregate;;
     *) echo "unknown: $cmd"; exit 2;;
   esac
 }

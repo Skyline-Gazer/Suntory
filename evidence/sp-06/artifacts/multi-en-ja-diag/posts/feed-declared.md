@@ -1,0 +1,1 @@
+Stable feed identity fixture.

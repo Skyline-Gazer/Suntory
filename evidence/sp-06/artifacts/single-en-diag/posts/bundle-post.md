@@ -1,0 +1,1 @@
+Bundle body links to [notes](notes.pdf) and [diagram](diagram.svg).

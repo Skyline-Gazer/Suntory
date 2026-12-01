@@ -1,0 +1,1 @@
+同一 translation group でも feed item は別 ID。

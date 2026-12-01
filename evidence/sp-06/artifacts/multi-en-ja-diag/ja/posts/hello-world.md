@@ -1,0 +1,1 @@
+日本語の本文。CJK search fixture: 人工知能 と 技術用語。

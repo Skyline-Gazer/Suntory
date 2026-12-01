@@ -94,8 +94,10 @@ fail (`controls.tsv`).
 
 ## 5. Results
 
-211 assertions (`assertions.tsv`), 51 recorded commands with exit codes
-(`commands.tsv`).
+217 assertions (`assertions.tsv`), 51 recorded commands with exit codes
+(`commands.tsv`). Every exported text artifact the verdicts rest on is retained
+under `artifacts/<site>-<mode>/` (llms.txt, llms-full.txt, sitemap, feeds, mirror
+files and the post HTML), so each row can be re-derived without rebuilding.
 
 | Gate | Verdict | Basis |
 |---|---|---|

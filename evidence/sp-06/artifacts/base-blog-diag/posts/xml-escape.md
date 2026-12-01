@@ -1,0 +1,1 @@
+Body with <script>alert('fixture')</script> and & ampersand.
