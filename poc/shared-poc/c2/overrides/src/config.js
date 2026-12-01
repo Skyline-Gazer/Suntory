@@ -80,10 +80,23 @@ function assertUnderProject(value, base, field, file, root) {
   if (path.isAbsolute(value)) {
     throw new ConfigError("CONFIG_PATH_ABSOLUTE", { file, path: field, expected: "relative path", receivedType: "string", fix: "use a relative path inside the project" });
   }
+  const lexicalBase = path.resolve(base);
   const target = path.resolve(root, value);
-  const relative = path.relative(base, target);
-  if (relative.startsWith("..") || path.isAbsolute(relative)) {
+  const lexicalRelative = path.relative(lexicalBase, target);
+  if (lexicalRelative.startsWith("..") || path.isAbsolute(lexicalRelative)) {
     throw new ConfigError("CONFIG_PATH_ESCAPE", { file, path: field, expected: "path inside the allowed root", receivedType: "string", fix: "keep content paths inside the site content directory" });
+  }
+  if (!fs.existsSync(target)) return;
+  if (fs.lstatSync(target).isSymbolicLink()) {
+    throw new ConfigError("CONFIG_PATH_SYMLINK", { file, path: field, expected: "real directory", receivedType: "symlink", fix: "replace the content root symlink with a real directory" });
+  }
+  const realRoot = fs.realpathSync(root);
+  const realBase = fs.existsSync(lexicalBase) ? fs.realpathSync(lexicalBase) : lexicalBase;
+  const realTarget = fs.realpathSync(target);
+  for (const realRelative of [path.relative(realBase, realTarget), path.relative(realRoot, realTarget)]) {
+    if (realRelative.startsWith("..") || path.isAbsolute(realRelative)) {
+      throw new ConfigError("CONFIG_PATH_ESCAPE", { file, path: field, expected: "path inside the real project root", receivedType: "string", fix: "keep content paths inside the project" });
+    }
   }
 }
 export function loadSiteConfig({ root = process.cwd(), configFile = "suntory.config.yaml", env = process.env } = {}) {

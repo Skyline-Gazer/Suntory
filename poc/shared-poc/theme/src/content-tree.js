@@ -5,6 +5,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { parseInstant } from "./dates.js";
 import { slugify } from "./slug.js";
+import { legacyError, legacyMarker } from "./legacy.js";
 
 const RESERVED = new Set([
   "admin",
@@ -20,8 +21,6 @@ const RESERVED = new Set([
   "llms-full.txt",
 ]);
 
-const LEGACY_KEYS = ["password", "encrypted", "cipher"];
-const LEGACY_BODY = /:::\s*encrypt\b/i;
 
 function frontmatterOf(text) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
@@ -35,7 +34,24 @@ function frontmatterOf(text) {
 
 function walk(root, dir, errors) {
   const absolute = path.join(root, dir);
-  if (!fs.existsSync(absolute)) return null;
+  let stat;
+  try {
+    stat = fs.lstatSync(absolute);
+  } catch {
+    return null;
+  }
+  if (stat.isSymbolicLink()) {
+    errors.push(`[CONTENT_SYMLINK_ROOT] path=${path.relative(root, absolute)} expected=real directory actual=symlink fix=replace the content root symlink with a real directory`);
+    return [];
+  }
+  if (!stat.isDirectory()) return null;
+  const realRoot = fs.realpathSync(root);
+  const realAbsolute = fs.realpathSync(absolute);
+  const rootRelative = path.relative(realRoot, realAbsolute);
+  if (rootRelative.startsWith("..") || path.isAbsolute(rootRelative)) {
+    errors.push(`[CONTENT_ROOT_ESCAPE] path=${path.relative(root, absolute)} expected=inside the real project root actual=outside fix=keep content roots inside the project`);
+    return [];
+  }
   const files = [];
   const stack = [absolute];
   while (stack.length > 0) {
@@ -130,9 +146,9 @@ export function assertContentTree({ root, config }) {
       continue;
     }
 
-    const legacyKey = LEGACY_KEYS.find((key) => Object.hasOwn(data, key));
-    if (legacyKey || LEGACY_BODY.test(text)) {
-      errors.push(`[LEGACY_ENCRYPTED_FAIL_CLOSED] path=${relative} expected=no legacy protected/encrypted content actual=legacy marker fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed`);
+    const marker = legacyMarker(data, text);
+    if (marker) {
+      errors.push(legacyError(relative, marker));
       continue;
     }
 
@@ -184,6 +200,11 @@ export function assertContentTree({ root, config }) {
         data = frontmatterOf(text);
       } catch {
         errors.push(`[CONTENT_FRONTMATTER] path=${relative} expected=valid YAML frontmatter actual=parse error fix=fix the frontmatter`);
+        continue;
+      }
+      const pageMarker = legacyMarker(data, text);
+      if (pageMarker) {
+        errors.push(legacyError(relative, pageMarker));
         continue;
       }
       checkDates(data, relative, config, errors, { requirePublished: false });

@@ -2,9 +2,16 @@ import { getCollection } from "astro:content";
 import { identityOf, pageIdentityOf } from "./identity.js";
 import { publicationOf } from "./publication.js";
 import { parseInstant } from "./dates.js";
+import { legacyError, legacyMarker } from "./legacy.js";
+
+function assertNotLegacy(entry) {
+  const marker = legacyMarker(entry.data, entry.body);
+  if (marker) throw new Error(legacyError(entry.id, marker));
+}
 
 export async function loadPosts(config) {
   const entries = await getCollection("posts");
+  for (const entry of entries) assertNotLegacy(entry);
   return entries.map((entry) => ({
     entry,
     identity: identityOf(entry, config),
@@ -14,6 +21,7 @@ export async function loadPosts(config) {
 
 export async function loadPages(config) {
   const entries = await getCollection("pages");
+  for (const entry of entries) assertNotLegacy(entry);
   return entries.map((entry) => ({
     entry,
     identity: pageIdentityOf(entry, config),

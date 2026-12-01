@@ -82,7 +82,7 @@ export default function suntoryTheme(rawOptions = {}) {
         for (const [pattern, file] of [...DEFAULT_ROUTES, ...LOCALE_ROUTES]) {
           injectRoute({ pattern, entrypoint: route(file), prerender: true });
         }
-        logger.info(`suntory-theme 0.0.0-poc.3: ${tree.files} posts, ${tree.ids} url ids, ${DEFAULT_ROUTES.length + LOCALE_ROUTES.length} routes`);
+        logger.info(`suntory-theme 0.0.0-poc.5: ${tree.files} posts, ${tree.ids} url ids, ${DEFAULT_ROUTES.length + LOCALE_ROUTES.length} routes`);
       },
     },
   };

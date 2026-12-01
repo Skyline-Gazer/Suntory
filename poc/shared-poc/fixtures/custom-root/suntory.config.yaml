@@ -1,0 +1,20 @@
+site:
+  title: Custom Root PoC
+  description: Custom content root candidate
+  timeZone: UTC
+locales:
+  default: en
+  supported: [en]
+content:
+  root: site-content
+  posts: site-content/posts
+  pages: site-content/pages
+archive:
+  pageSize: 2
+feeds:
+  limit: 20
+taxonomies:
+  tags:
+    ai:
+      label: { en: AI }
+      slug: { en: ai }

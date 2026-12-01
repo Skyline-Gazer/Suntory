@@ -10,7 +10,7 @@ const locales = site.locales.supported;
 const defaultLocale = site.locales.default;
 
 export const collections = {
-  posts: defineCollection(postsCollection({ locales, defaultLocale })),
-  pages: defineCollection(pagesCollection({ locales, defaultLocale })),
+  posts: defineCollection(postsCollection({ contentDir: site.content.posts, locales, defaultLocale })),
+  pages: defineCollection(pagesCollection({ contentDir: site.content.pages, locales, defaultLocale })),
   links: defineCollection({ loader: file("content/data/links.json") }),
 };
