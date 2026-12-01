@@ -6,6 +6,8 @@
  "obligation_26": {
   "result": "PASS",
   "checksums_verified": true,
+  "inventory_verified": true,
+  "identity_verified": true,
   "frozen_git_objects_verified": true,
   "authority_verified": true,
   "provenance_verified": true,
@@ -16,9 +18,28 @@
  "checks": {
   "checksums": {
    "ok": true,
-   "entries": 110,
+   "entries": 127,
    "bad": [],
-   "missing": []
+   "missing": [],
+   "duplicate": [],
+   "unsafe": [],
+   "requiredMissing": [],
+   "reportMissing": [],
+   "reportExtra": [],
+   "testMissing": []
+  },
+  "inventory": {
+   "ok": true,
+   "required": 24,
+   "scenarioReports": 102,
+   "tests": 4
+  },
+  "identity": {
+   "ok": true,
+   "scenarios": 102,
+   "cli": 7,
+   "obligations": 27,
+   "matrixRows": 27
   },
   "frozen": {
    "ok": true,
@@ -98,14 +119,14 @@
     {
      "name": "scanner_sha256",
      "ok": true,
-     "expected": "ac3442c99ecbd7897f1e957e977adeb95e21ada601ba89f7e196a4f8002b87ec",
-     "actual": "ac3442c99ecbd7897f1e957e977adeb95e21ada601ba89f7e196a4f8002b87ec"
+     "expected": "4eef8a11b62ceca1fda4f815623b0d373ebb7b1119be5ad41c7471730703c563",
+     "actual": "4eef8a11b62ceca1fda4f815623b0d373ebb7b1119be5ad41c7471730703c563"
     },
     {
      "name": "fixture_spec_digest",
      "ok": true,
-     "expected": "c7470d9dcc20e04a90422df2e6455fe310c09ea9ad711e6114742488ed8dddee",
-     "actual": "c7470d9dcc20e04a90422df2e6455fe310c09ea9ad711e6114742488ed8dddee"
+     "expected": "97a0431fc155256d9384a354684e0a573c800a1a2bb420d34410cb9230875f50",
+     "actual": "97a0431fc155256d9384a354684e0a573c800a1a2bb420d34410cb9230875f50"
     },
     {
      "name": "frozen_source_sha256",
@@ -115,6 +136,7 @@
   },
   "scenarios": {
    "ok": true,
+   "count": 102,
    "results": [
     {
      "id": "pass-clean-surface-allowlists",
@@ -1135,14 +1157,14 @@
      "ok": true
     },
     {
-     "id": "fail-required-surface-partial",
+     "id": "pass-required-surface-mixed",
      "expected": {
-      "status": "FAIL",
-      "exit": 1
+      "status": "PASS",
+      "exit": 0
      },
      "actual": {
-      "status": "FAIL",
-      "exit_code": 1,
+      "status": "PASS",
+      "exit_code": 0,
       "reasons": []
      },
      "accounting": true,
@@ -1470,18 +1492,242 @@
      },
      "accounting": true,
      "ok": true
+    },
+    {
+     "id": "fail-required-empty-gzip",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-only-empty-gzip",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "vacuous_text_coverage"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "vacuous_text_coverage"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-empty-tar",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-only-empty-tar",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "vacuous_text_coverage"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "vacuous_text_coverage"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-directory-only-tar",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-binary-archive",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "pass-required-mixed-archive",
+     "expected": {
+      "status": "PASS",
+      "exit": 0
+     },
+     "actual": {
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-one-terminator",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-nonzero-padding",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-directory-payload",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-unsafe-directory",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-orphan-longname",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-longname-before-directory",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-empty-size",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
     }
    ]
   },
   "self_tests": {
    "ok": true,
    "exit": 0,
-   "pass": 121,
+   "pass": 139,
    "fail": 0,
    "skipped": 0
   },
   "cli": {
    "ok": true,
+   "count": 10,
    "results": [
     {
      "id": "pass",

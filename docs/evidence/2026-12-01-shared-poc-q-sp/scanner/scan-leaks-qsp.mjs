@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Q-SP scanner v5 (offline qualification closeout build), derived from the frozen R11
+// Q-SP scanner v6 (D2/D3 payload-coverage successor to v5), derived from the frozen R11
 // P11 D2 scanner v3 in research/r11@abe3409f docs/evidence/2026-11-30-r11/scan-leaks-v2.mjs
 // (sha256 77504fba8f01700a4c604d61b7e2f53a5ceceffd705d70aa6a5514f4a60dd983).
 // Exit codes: 0 = PASS | 1 = FAIL | 2 = INCOMPLETE | 3 = BASELINE. CLI usage errors = 64.
-// v5 closeout: archives are classified before any binary exemption; archive parsing is
-// fail-closed (PAX/hardlink/symlink/sparse/unknown types are unsupported); required
-// surfaces require actual scan coverage; positive/baseline controls use explicit ALL/ANY;
-// spec and CLI parsing are strict; top-level and archive-entry accounting are exclusive.
+// v6: archive/compressed containers count as scanned only with nonempty text payload;
+// empty/directory-only/binary-only archives stay empty/binary; tar records, metadata and
+// directories are accounted; termination/padding/directory/long-name validation is strict.
+// v5 retained as scanner/scan-leaks-qsp-v5.mjs. Archives precede binary exemptions;
+// required surfaces require actual scan coverage; controls use ALL/ANY; spec/CLI strict.
 // Usage: node scan-leaks-qsp.mjs <distDir> --spec spec.json [--mode acceptance|baseline] [--json out.json]
 import {
 	readdirSync,
@@ -83,6 +84,7 @@ const isXz = (b) => b.length >= 6 && b[0] === 0xfd && b[1] === 0x37 && b[2] === 
 const isCab = (b) => b.length >= 4 && b.subarray(0, 4).toString("latin1") === "MSCF";
 const isLz4 = (b) => b.length >= 4 && b[0] === 0x04 && b[1] === 0x22 && b[2] === 0x4d && b[3] === 0x18;
 const isTarMagic = (b) => b.length >= 512 && b.subarray(257, 262).toString("latin1") === "ustar";
+const looksLikeTar = (b) => isTarMagic(b) || (b.length >= 1024 && b.subarray(0, 1024).every((x) => x === 0));
 
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const normRel = (p) => posix.normalize(String(p).replace(/\\/g, "/"));
@@ -108,7 +110,7 @@ function tarHeaderValid(h) {
 
 function tarSize(h) {
 	const raw = cstr(h, 124, 12);
-	if (raw === "") return 0;
+	if (raw === "") throw new Error("empty tar entry size field");
 	if (!isOctal(raw)) throw new Error("invalid tar entry size field");
 	const size = Number.parseInt(raw, 8);
 	if (!Number.isSafeInteger(size) || size > LIMITS.maxEntryBytes) {
@@ -117,20 +119,30 @@ function tarSize(h) {
 	return size;
 }
 
-// Minimal ustar/GNU-longname reader. It intentionally rejects PAX, hardlink, symlink,
-// sparse, unknown and duplicate entries: fail-closed is preferable to silently skipping.
+// Narrow ustar/GNU-longname reader. It rejects PAX, hardlink, symlink, sparse,
+// unknown/duplicate records, nonzero directory payloads, unsafe directory names,
+// incomplete termination and non-zero padding. All headers, including metadata and
+// directory records, count against the resource bound.
 export function parseTar(buf) {
 	if (buf.length > LIMITS.maxArchiveBytes) throw new Error("archive exceeds the configured size limit");
 	const entries = [];
+	const records = [];
 	const names = new Set();
-	let off = 0;
+	let directories = 0;
+	let metadata = 0;
 	let longName = null;
+	let longNamePending = false;
 	let terminated = false;
+	let off = 0;
 	while (off + 512 <= buf.length) {
 		const h = buf.subarray(off, off + 512);
 		if (h.every((b) => b === 0)) {
 			terminated = true;
-			for (let i = off + 512; i < buf.length; i += 512) {
+			if (off + 1024 > buf.length) throw new Error("incomplete tar terminator");
+			if (!buf.subarray(off + 512, off + 1024).every((b) => b === 0)) {
+				throw new Error("incomplete tar terminator");
+			}
+			for (let i = off + 1024; i < buf.length; i += 512) {
 				if (!buf.subarray(i, Math.min(i + 512, buf.length)).every((b) => b === 0)) {
 					throw new Error("non-zero data after tar terminator");
 				}
@@ -140,26 +152,41 @@ export function parseTar(buf) {
 		if (!tarHeaderValid(h)) throw new Error("invalid tar header checksum");
 		const prefix = cstr(h, 345, 155);
 		const short = cstr(h, 0, 100);
-		const name = longName ?? (prefix ? `${prefix}/${short}` : short);
-		longName = null;
-		if (!name) throw new Error("empty tar entry name");
+		const rawName = prefix ? `${prefix}/${short}` : short;
+		if (!rawName) throw new Error("empty tar record name");
 		const size = tarSize(h);
 		const type = String.fromCharCode(h[156] || 0x30);
 		const dataStart = off + 512;
 		if (dataStart + size > buf.length) throw new Error("truncated tar entry payload");
 		const padded = Math.ceil(size / 512) * 512;
 		if (dataStart + padded > buf.length) throw new Error("truncated tar entry padding");
+		if (!buf.subarray(dataStart + size, dataStart + padded).every((b) => b === 0)) {
+			throw new Error("non-zero tar entry padding");
+		}
+		records.push({ name: rawName, type, size });
+		if (records.length > LIMITS.maxArchiveEntries) throw new Error("archive exceeds the record limit");
+
 		if (type === "L") {
+			if (longNamePending) throw new Error("orphan or repeated GNU long-name record");
 			if (size === 0) throw new Error("empty GNU long-name record");
 			longName = buf.subarray(dataStart, dataStart + size).toString("utf8").replace(/\0+$/s, "");
 			if (!longName) throw new Error("empty GNU long-name record");
+			longNamePending = true;
+			metadata++;
 		} else if (type === "0" || type === "\0" || type === "7") {
+			const name = longNamePending ? longName : rawName;
+			longName = null;
+			longNamePending = false;
 			if (names.has(name)) throw new Error(`duplicate tar entry name: ${name}`);
 			names.add(name);
 			entries.push({ name, data: buf.subarray(dataStart, dataStart + size), size });
-			if (entries.length > LIMITS.maxArchiveEntries) throw new Error("archive exceeds the entry limit");
 		} else if (type === "5") {
-			// Directory marker: supported, no payload scan.
+			if (longNamePending) throw new Error("orphan GNU long-name record before directory");
+			if (size !== 0) throw new Error("non-zero directory payload");
+			if (unsafePath(rawName)) throw new Error("unsafe directory name");
+			if (names.has(rawName)) throw new Error(`duplicate tar directory name: ${rawName}`);
+			names.add(rawName);
+			directories++;
 		} else if (type === "x" || type === "g") {
 			throw new Error("PAX extended headers are unsupported");
 		} else if (type === "K") {
@@ -176,7 +203,8 @@ export function parseTar(buf) {
 		off = dataStart + padded;
 	}
 	if (!terminated) throw new Error("missing tar terminator");
-	return entries;
+	if (longNamePending) throw new Error("orphan GNU long-name record");
+	return { entries, records, directories, metadata };
 }
 
 function classifyArchive(buf, name) {
@@ -190,7 +218,7 @@ function classifyArchive(buf, name) {
 	if (isXz(buf)) return "xz";
 	if (isCab(buf)) return "cab";
 	if (isLz4(buf)) return "lz4";
-	if (isTarMagic(buf)) return "tar";
+	if (looksLikeTar(buf) || ext === ".tar") return "tar";
 	if (ext === ".br") return "brotli";
 	if (ARCHIVE_EXT.has(ext)) return ext;
 	return null;
@@ -332,7 +360,7 @@ export function validateSpec(spec) {
 
 function baseReport(distDir, mode) {
 	return {
-		version: 5,
+		version: 6,
 		mode,
 		dist: distDir,
 		status: "INCOMPLETE",
@@ -341,8 +369,10 @@ function baseReport(distDir, mode) {
 		coverage: {
 			total_files: 0, text_scanned: 0, compressed_text_scanned: 0, gzip_inflated_ok: 0,
 			gzip_failed: [], binary_skipped: { count: 0, by_ext: {} },
-			archives_scanned: [], archive_entries_total: 0,
+			archives_scanned: [], archive_entries_total: 0, archive_records_total: 0,
 			archive_entries: { text: 0, binary: 0, unsupported: 0, empty: 0, rejected: 0 },
+			archive_records: { regular: 0, directory: 0, metadata: 0 },
+			empty_archives: [], directory_only_archives: [], empty_compressed_payloads: [],
 			archive_binary: { count: 0, by_ext: {} },
 			unsupported_artifacts: [], archive_escape: [],
 			symlinks: [], symlinks_scanned: 0, symlink_escape: [], read_failed: [], zero_byte_files: [],
@@ -379,7 +409,9 @@ function finish(report) {
 	const c = report.coverage;
 	c.accounted_files = Object.values(c.dispositions).reduce((a, b) => a + b, 0);
 	const entrySum = Object.values(c.archive_entries).reduce((a, b) => a + b, 0);
-	c.accounting_ok = c.accounted_files === c.total_files && entrySum === c.archive_entries_total;
+	const recordSum = c.archive_records.regular + c.archive_records.directory + c.archive_records.metadata;
+	c.accounting_ok = c.accounted_files === c.total_files &&
+		entrySum === c.archive_entries_total && recordSum === c.archive_records_total;
 	report.not_verified.binary_files_not_scanned = c.binary_skipped;
 	report.not_verified.archive_binary_entries = c.archive_binary;
 	report.summary.unsupported_artifacts = c.unsupported_artifacts.length;
@@ -475,15 +507,23 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 			unsupported(rel, "archive exceeds the configured size limit");
 			return "unsupported";
 		}
-		let entries;
-		try { entries = parseTar(buf); } catch (err) {
+		let parsed;
+		try { parsed = parseTar(buf); } catch (err) {
 			unsupported(rel, `unreadable ${kind} archive: ${String(err?.message ?? err)}`);
 			return "unsupported";
 		}
-		scannedSet.add(rel);
-		coverage.archives_scanned.push({ file: rel, kind, entries: entries.length });
+		const { entries, records, directories, metadata } = parsed;
+		coverage.archives_scanned.push({
+			file: rel, kind, entries: entries.length, records: records.length, directories, metadata,
+		});
 		coverage.archive_entries_total += entries.length;
+		coverage.archive_records_total += records.length;
+		coverage.archive_records.regular += entries.length;
+		coverage.archive_records.directory += directories;
+		coverage.archive_records.metadata += metadata;
 		archiveEntries.set(rel, []);
+		let textEntries = 0;
+		let binaryEntries = 0;
 		for (const entry of entries) {
 			const id = `${rel}!${entry.name}`;
 			archiveEntries.get(rel).push(id);
@@ -510,13 +550,24 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 				recordArchiveBinary(eext);
 				entryDisposition.set(id, "binary");
 				coverage.archive_entries.binary++;
+				binaryEntries++;
 				continue;
 			}
 			recordText(id, entry.data, `${kind}-entry`);
 			entryDisposition.set(id, "text");
 			coverage.archive_entries.text++;
+			textEntries++;
 		}
-		return "archive";
+		if (textEntries > 0) {
+			scannedSet.add(rel);
+			return "archive";
+		}
+		if (binaryEntries > 0) return "binary";
+		coverage.empty_archives.push({ file: rel, kind, records: records.length });
+		if (directories > 0 && entries.length === 0) {
+			coverage.directory_only_archives.push({ file: rel, kind, directories });
+		}
+		return "empty";
 	};
 
 	const processArtifact = (rel, raw) => {
@@ -530,6 +581,10 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 			} catch (err) {
 				coverage.gzip_failed.push({ file: rel, error: String(err?.code ?? err) });
 				return "compressed_failed";
+			}
+			if (inflated.length === 0) {
+				coverage.empty_compressed_payloads.push(rel);
+				return "empty";
 			}
 			const nested = classifyArchive(inflated, "");
 			if (nested === "tar") return scanArchive(rel, inflated, "tar.gz");
@@ -556,6 +611,10 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 				unsupported(rel, `corrupt zstd: ${String(err?.code ?? err)}`);
 				return "unsupported";
 			}
+			if (inflated.length === 0) {
+				coverage.empty_compressed_payloads.push(rel);
+				return "empty";
+			}
 			const nested = classifyArchive(inflated, "");
 			if (nested === "tar") return scanArchive(rel, inflated, "tar.zst");
 			if (nested) {
@@ -579,6 +638,10 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 			catch (err) {
 				unsupported(rel, `corrupt brotli: ${String(err?.code ?? err)}`);
 				return "unsupported";
+			}
+			if (inflated.length === 0) {
+				coverage.empty_compressed_payloads.push(rel);
+				return "empty";
 			}
 			const nested = classifyArchive(inflated, "");
 			if (nested === "tar") return scanArchive(rel, inflated, "tar.br");
@@ -713,10 +776,11 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 			else counts.other++;
 		}
 		let status;
+		const unresolved = counts.unsupported + counts.unreadable + counts.empty + counts.rejected + counts.other;
 		if (ids.length === 0) status = "MISSING";
 		else if (counts.scanned === 0 && counts.empty === ids.length) status = "EMPTY";
 		else if (counts.scanned === 0) status = "UNSCANNED";
-		else if (counts.binary + counts.unsupported + counts.unreadable + counts.empty + counts.rejected + counts.other > 0) status = "PARTIAL";
+		else if (unresolved > 0) status = "PARTIAL";
 		else status = "SCANNED";
 		report.surface_coverage.push({ surface: s, matched: ids.length, ...counts, status });
 		if (status === "MISSING") missingSurfaces.push(s);
@@ -757,7 +821,9 @@ export function scan(distDir, spec, mode = "acceptance", options = {}) {
 	coverage.compressed_text_scanned = dispos.compressed_text;
 	coverage.accounted_files = Object.values(dispos).reduce((a, b) => a + b, 0);
 	coverage.accounting_ok = coverage.accounted_files === coverage.total_files &&
-		Object.values(coverage.archive_entries).reduce((a, b) => a + b, 0) === coverage.archive_entries_total;
+		Object.values(coverage.archive_entries).reduce((a, b) => a + b, 0) === coverage.archive_entries_total &&
+		coverage.archive_records.regular + coverage.archive_records.directory + coverage.archive_records.metadata ===
+			coverage.archive_records_total;
 
 	const vacuous = dispos.text + dispos.compressed_text + coverage.archive_entries.text === 0;
 	const symlinkGap = coverage.symlinks.length > 0 && !spec.allow_symlinks;

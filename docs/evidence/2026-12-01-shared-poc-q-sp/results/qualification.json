@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-01T04:03:56.082Z",
+ "generated_at": "2026-12-01T04:22:54.700Z",
  "fixture_set": "QSP synthetic qualification fixtures (distinct from canonical Q-FIXTURE)",
  "authority": {
   "research_archive": "2d3be761df75c10dbc72c2dbb0c8573941d47c70",
@@ -14,7 +14,7 @@
  },
  "scanner": {
   "file": "scan-leaks-qsp.mjs",
-  "sha256": "ac3442c99ecbd7897f1e957e977adeb95e21ada601ba89f7e196a4f8002b87ec",
+  "sha256": "4eef8a11b62ceca1fda4f815623b0d373ebb7b1119be5ad41c7471730703c563",
   "frozen_source": {
    "path": "research/r11@abe3409f docs/evidence/2026-11-30-r11/scan-leaks-v2.mjs",
    "sha256": "77504fba8f01700a4c604d61b7e2f53a5ceceffd705d70aa6a5514f4a60dd983",
@@ -23,10 +23,10 @@
    "commit": "abe3409fed3818d6c319800d4028d7c4df2dc20e"
   }
  },
- "fixture_spec_digest": "c7470d9dcc20e04a90422df2e6455fe310c09ea9ad711e6114742488ed8dddee",
+ "fixture_spec_digest": "97a0431fc155256d9384a354684e0a573c800a1a2bb420d34410cb9230875f50",
  "summary": {
-  "scenarios": 88,
-  "passed": 88,
+  "scenarios": 102,
+  "passed": 102,
   "failed": 0,
   "skipped": 0,
   "cli_failures": 0,
@@ -2670,22 +2670,22 @@
    }
   },
   {
-   "id": "fail-required-surface-partial",
+   "id": "pass-required-surface-mixed",
    "obligations": [
     "QSP-OB-04",
     "QSP-OB-08",
     "QSP-OB-23"
    ],
-   "description": "A required surface with scanned text plus an unverified binary is PARTIAL and fails.",
+   "description": "A required surface with scanned text plus an unverified binary is SCANNED; binary is disclosed.",
    "expected": {
-    "status": "FAIL",
-    "exit": 1
+    "status": "PASS",
+    "exit": 0
    },
    "skipped": false,
    "ok": true,
    "actual": {
-    "status": "FAIL",
-    "exit_code": 1,
+    "status": "PASS",
+    "exit_code": 0,
     "incomplete_reasons": [],
     "summary": {
      "hits": 23,
@@ -2696,7 +2696,7 @@
      "missing_required": 0,
      "required_not_scanned": 0,
      "missing_surfaces": 0,
-     "unsatisfied_surfaces": 1,
+     "unsatisfied_surfaces": 0,
      "forbidden_present": 0,
      "field_violations": 0,
      "unsupported_artifacts": 0,
@@ -2716,7 +2716,7 @@
     "QSP-OB-16",
     "QSP-OB-23"
    ],
-   "description": "A required archive is PARTIAL when its only entry is an unverified binary.",
+   "description": "A required archive with only an unverified binary entry is UNSCANNED and fails.",
    "expected": {
     "status": "FAIL",
     "exit": 1
@@ -3561,6 +3561,578 @@
      "accounting_ok": true
     },
     "archives_scanned": 1,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "fail-required-empty-gzip",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-07",
+    "QSP-OB-20",
+    "QSP-OB-23"
+   ],
+   "description": "Empty gzip payload is EMPTY, not scanned; required file and surface fail.",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 1,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 1,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 0,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "incomplete-only-empty-gzip",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-07",
+    "QSP-OB-20"
+   ],
+   "description": "A tree containing only an empty gzip payload is vacuous, never PASS.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "vacuous_text_coverage"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "vacuous_text_coverage"
+    ],
+    "summary": {
+     "hits": 0,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": true,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 0,
+    "absence_controls": 0
+   }
+  },
+  {
+   "id": "fail-required-empty-tar",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-16",
+    "QSP-OB-20",
+    "QSP-OB-23"
+   ],
+   "description": "Empty tar is EMPTY, not scanned; required file and surface fail.",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 1,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 1,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 1,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "incomplete-only-empty-tar",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-16",
+    "QSP-OB-20"
+   ],
+   "description": "A tree containing only an empty tar is vacuous, never PASS.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "vacuous_text_coverage"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "vacuous_text_coverage"
+    ],
+    "summary": {
+     "hits": 0,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": true,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 1,
+    "absence_controls": 0
+   }
+  },
+  {
+   "id": "fail-required-directory-only-tar",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-16",
+    "QSP-OB-20",
+    "QSP-OB-23"
+   ],
+   "description": "Directory-only tar has records but no scanned text; required file/surface fail.",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 1,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 1,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 1,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "fail-required-binary-archive",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-08",
+    "QSP-OB-16",
+    "QSP-OB-23"
+   ],
+   "description": "Required archive with only a binary entry is UNSCANNED and not required-scanned.",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 1,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 1,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 1,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "pass-required-mixed-archive",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-08",
+    "QSP-OB-16",
+    "QSP-OB-23"
+   ],
+   "description": "Mixed text+binary archive has actual scanned text; binary remains NOT_VERIFIED.",
+   "expected": {
+    "status": "PASS",
+    "exit": 0
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "PASS",
+    "exit_code": 0,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 1,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "incomplete-tar-one-terminator",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "A single zero block is not a valid tar terminator.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 0,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "incomplete-tar-nonzero-padding",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Non-zero tar entry padding is INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 0,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "incomplete-tar-directory-payload",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Directory record with nonzero payload is INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 0,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "incomplete-tar-unsafe-directory",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20",
+    "QSP-OB-25"
+   ],
+   "description": "Unsafe directory name is INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 0,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "incomplete-tar-orphan-longname",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Orphan GNU long-name record is INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 0,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "incomplete-tar-longname-before-directory",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "GNU long-name before a directory is an orphan and INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 0,
+    "absence_controls": 9
+   }
+  },
+  {
+   "id": "incomplete-tar-empty-size",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Empty tar size field is INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "unsatisfied_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0,
+     "accounting_ok": true
+    },
+    "archives_scanned": 0,
     "absence_controls": 9
    }
   }

@@ -1,7 +1,7 @@
 {
- "version": 5,
+ "version": 6,
  "mode": "acceptance",
- "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-WYK25E/dist",
+ "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-YluKn6/dist",
  "status": "INCOMPLETE",
  "exit_code": 2,
  "spec_errors": [],
@@ -22,10 +22,14 @@
    {
     "file": "bundle.tar.gz",
     "kind": "tar.gz",
-    "entries": 1
+    "entries": 1,
+    "records": 1,
+    "directories": 0,
+    "metadata": 0
    }
   ],
   "archive_entries_total": 1,
+  "archive_records_total": 1,
   "archive_entries": {
    "text": 0,
    "binary": 0,
@@ -33,6 +37,20 @@
    "empty": 0,
    "rejected": 0
   },
+  "archive_records": {
+   "regular": 1,
+   "directory": 0,
+   "metadata": 0
+  },
+  "empty_archives": [
+   {
+    "file": "bundle.tar.gz",
+    "kind": "tar.gz",
+    "records": 1
+   }
+  ],
+  "directory_only_archives": [],
+  "empty_compressed_payloads": [],
   "archive_binary": {
    "count": 0,
    "by_ext": {}
@@ -73,11 +91,11 @@
   "dispositions": {
    "text": 14,
    "compressed_text": 1,
-   "archive": 1,
+   "archive": 0,
    "binary": 2,
    "unsupported": 0,
    "unreadable": 0,
-   "empty": 0,
+   "empty": 1,
    "rejected": 0,
    "compressed_failed": 0
   },

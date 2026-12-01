@@ -22,11 +22,11 @@
 | ID | 修正 | 实现 | 实际结果 |
 | --- | --- | --- | --- |
 | D1 | 归档豁免 | `classifyArchive()` 在 `binary_assets` 与普通 binary 判断之前识别 gzip/zip/7z/rar/zstd/bzip2/xz/cab/lz4/tar/Brotli/扩展名；归档与解压失败永不转为 binary；`binary_assets` 中的归档扩展在 spec 校验期拒绝 | 11 个新场景全部符合预期；`assets/**` 内 ZIP、`bundle.*` 匹配 ZIP、corrupt zstd/Brotli、不可用 zstd、误导扩展、嵌套 gzip→ZIP 均为 INCOMPLETE/2 |
-| D2 | 归档解析 | `parseTar` 校验 header checksum、严格 octal size、payload/padding 截断、终止零块、终止后非零数据、重复名、entry/archive 上限；PAX、hardlink、symlink、sparse、unknown 显式 unsupported；GNU long name 已实现并测试 | 12 个 tar 场景：long-name leak FAIL/1；PAX/hardlink/symlink/sparse/unknown/bad-checksum/truncated/trailing/duplicate/size-limit 均 INCOMPLETE/2 |
-| D3 | 必测面实际覆盖 | `required_surfaces` 输出 MISSING / EMPTY / UNSCANNED / PARTIAL / SCANNED；只有 SCANNED 才通过；归档容器展开为 entries 后逐项计数 | binary-only → UNSCANNED、zero-byte → EMPTY、unsupported → UNSCANNED、text+binary → PARTIAL、archive binary-only → PARTIAL；archive text-only → SCANNED/PASS |
+| D2 | 归档解析/载荷 | `parseTar` 校验 checksum、严格 octal size、payload/padding 截断、零填充、双零块终止、重复名、目录 payload/名称安全、orphan long-name、record/entry 上限；PAX、hardlink、symlink、sparse、unknown 显式 unsupported；GNU long name 支持。`scanArchive` 仅在存在非空 text payload 时计为 scanned；empty/directory-only/binary-only 分别为 empty/empty/binary | long-name leak FAIL/1；PAX/hardlink/symlink/sparse/unknown/bad-checksum/truncated/trailing/duplicate/size-limit/one-terminator/nonzero-padding/directory-payload/unsafe-directory/orphan-longname/empty-size 均 INCOMPLETE/2 |
+| D3 | 必测面实际载荷 | `required_surfaces` 要求实际非空 text payload；状态 MISSING / EMPTY / UNSCANNED / PARTIAL / SCANNED；empty gzip/zstd/Brotli 不进入 `compressed_text`；mixed text+binary archive 计为 SCANNED 并披露 binary；required_files 与 required_surfaces 使用同一 scanned 集合 | binary-only → UNSCANNED、zero-byte/empty archive/empty gzip → EMPTY、unsupported → UNSCANNED、text+binary → SCANNED with binary NOT_VERIFIED、archive text-only → SCANNED/PASS |
 | D4 | 正向控制 / BASELINE | `must_appear` 与 `expected_failures` 默认 `match:"all"`；`match:"any"` 必须带 justification；baseline 无 expected 断言 → INCOMPLETE；每个声明面必须复现；额外泄漏 → FAIL | ALL 缺一面 FAIL/1；显式 ANY+justification PASS/0；baseline 无断言 2；额外泄漏 1；baseline 多面缺一 2 |
 | D5 | spec / CLI 严格性 | 未知 spec 字段、未知 marker/field、矛盾规则、非法 glob/path、archive `binary_assets` 全部拒绝；CLI 拒绝未知/重复选项、缺值、额外位置参数、非法 mode；spec 读取/解析与 report 写入失败均输出机器可读 `incomplete_reasons` | API 场景 2；CLI 重复/额外/缺参 64；malformed spec `spec_parse_error`/2；unreadable `spec_unreadable`/2；report write failure `report_write_failed`/2 |
-| D6 | 独立证据验证 | `verify-qualification.mjs` 只读验证 committed `SHA256SUMS`、实际 pinned Git objects、Owner authority 原文、provenance、88 scenarios、121 tests、CLI matrix；不覆盖已提交证据；输出仅写入 `verification/` | `QSP_VERIFICATION=PASS`；checksums 110 entries、frozen、authority、provenance、scenarios、self-tests、CLI 全部 true；0 skipped |
+| D6 | 独立证据验证 | `verify-qualification.mjs` + `inventory.mjs` 验证非空 exact checksum set、唯一安全相对路径、pinned required evidence、102 个 scenario reports、4 个 test files、102 scenarios/139 tests/27 obligations 身份与计数、frozen Git objects、Owner authority、provenance、scenarios、tests、CLI；empty/omitted checksum 与 missing scenario/test 的 mutation tests | `QSP_VERIFICATION=PASS`；checksums 127 entries、inventory/identity true、frozen/authority/provenance/scenarios/self-tests/CLI true；0 skipped |
 | D7 | 当前 Owner 政策 fixtures | 当前 clean 移除 legacy protected route/title/URL/ciphertext；历史 R11 baseline 保留；新增 legacy title/URL/description/tags/cover/filename/asset 负向控制 | 10 个当前政策场景全部符合预期；clean 无 protected/ciphertext；legacy 内容或路径均 FAIL/1 |
 | D8 | 覆盖记账 | top-level 与 archive-entry 互斥 disposition；archive-contained binaries 进入 `NOT_VERIFIED`；`accounting_ok` 不一致 → INCOMPLETE | clean 与 archive-binary 场景 `accounting_ok=true`；top sum == total_files；entry sum == archive_entries_total |
 
@@ -56,9 +56,20 @@
 | D3 | `fail-required-surface-binary-only` | FAIL/1，UNSCANNED |
 | D3 | `fail-required-surface-empty` | FAIL/1，EMPTY |
 | D3 | `fail-required-surface-unsupported` | INCOMPLETE/2，UNSCANNED |
-| D3 | `fail-required-surface-partial` | FAIL/1，PARTIAL |
-| D3 | `fail-required-archive-binary-only` | FAIL/1，PARTIAL |
+| D3 | `pass-required-surface-mixed` | PASS/0，SCANNED + binary NOT_VERIFIED |
+| D3 | `fail-required-archive-binary-only` | FAIL/1，UNSCANNED |
 | D3 | `pass-required-archive-text` | PASS/0，SCANNED |
+| D3 | `fail-required-empty-gzip` | FAIL/1，EMPTY/required-not-scanned |
+| D3 | `incomplete-only-empty-gzip` | INCOMPLETE/2，vacuous |
+| D3 | `fail-required-empty-tar` | FAIL/1，EMPTY/required-not-scanned |
+| D3 | `incomplete-only-empty-tar` | INCOMPLETE/2，vacuous |
+| D3 | `fail-required-directory-only-tar` | FAIL/1，EMPTY/directory-only |
+| D3 | `fail-required-binary-archive` | FAIL/1，UNSCANNED |
+| D3 | `pass-required-mixed-archive` | PASS/0，SCANNED + binary NOT_VERIFIED |
+| D2 | `incomplete-tar-one-terminator` / `-nonzero-padding` | INCOMPLETE/2 |
+| D2 | `incomplete-tar-directory-payload` / `-unsafe-directory` | INCOMPLETE/2 |
+| D2 | `incomplete-tar-orphan-longname` / `-longname-before-directory` | INCOMPLETE/2 |
+| D2 | `incomplete-tar-empty-size` | INCOMPLETE/2 |
 | D4 | `fail-must-appear-all-one-missing` | FAIL/1，ALL 缺面 |
 | D4 | `pass-must-appear-any-justified` | PASS/0，ANY + justification |
 | D4 | `incomplete-baseline-no-expectations` | INCOMPLETE/2 |
@@ -74,7 +85,7 @@
 | D8 | `pass-clean-accounting` | PASS/0，互斥记账 |
 | D8 | `pass-archive-binary-accounting` | PASS/0，archive binary NOT_VERIFIED |
 
-全量 88 场景：**PASS 9、FAIL 37、INCOMPLETE 41、BASELINE 1**，全部符合预期；0 skipped。
+全量 102 场景：**PASS 11、FAIL 40、INCOMPLETE 50、BASELINE 1**，全部符合预期；0 skipped。
 
 ## 4. Obligation → evidence 矩阵
 
@@ -112,16 +123,16 @@
 
 ## 5. 扫描器、测试与验证事实
 
-- Scanner：`scanner/scan-leaks-qsp.mjs`，内部 `version: 5`，sha256 `ac3442c99ecbd7897f1e957e977adeb95e21ada601ba89f7e196a4f8002b87ec`。
-- Fixture spec digest：`c7470d9dcc20e04a90422df2e6455fe310c09ea9ad711e6114742488ed8dddee`。
-- 自测：`node --test scanner/*.test.mjs` → **121/121 pass, 0 fail, 0 skipped**（88 场景 + 9 冻结 v3 + 18 冻结 P11 + 6 Q-SP 自测）。
-- CLI：7/7 通过；真实 `0/1/2/3`，usage `64`，symlink invocation `0`；严格解析测试覆盖重复/额外/缺参、malformed/unreadable spec、report write failure。
-- 独立验证：`QSP_VERIFICATION=PASS`；`SHA256SUMS` 110 entries 全部 OK；frozen Git objects、Owner authority、provenance、88 scenarios、121 tests、CLI 全部 true；0 skipped。
+- Scanner：`scanner/scan-leaks-qsp.mjs`，内部 `version: 6`，sha256 `4eef8a11b62ceca1fda4f815623b0d373ebb7b1119be5ad41c7471730703c563`；v5 保留为 `scanner/scan-leaks-qsp-v5.mjs`。
+- Fixture spec digest：`97a0431fc155256d9384a354684e0a573c800a1a2bb420d34410cb9230875f50`。
+- 自测：`node --test scanner/*.test.mjs` → **139/139 pass, 0 fail, 0 skipped**（102 场景 + 9 冻结 v3 + 18 冻结 P11 + 6 Q-SP 自测 + 4 inventory mutation）。
+- CLI：runner 7/7；verifier 10/10；真实 `0/1/2/3`，usage `64`，symlink invocation `0`；严格解析测试覆盖重复/额外/缺参、malformed/unreadable spec、report write failure。
+- 独立验证：`QSP_VERIFICATION=PASS`；`SHA256SUMS` 127 entries 全部 OK；inventory/identity、frozen Git objects、Owner authority、provenance、102 scenarios、139 tests、CLI 全部 true；0 skipped。
 - 验证输出：`verification/qualification-verification.json`、`verification/self-tests.tap`、`verification/verification.log`；`verification/SHA256SUMS` 单独校验。
 
 ## 6. 残留适用性与限制
 
-`residual-applicability.tsv` 共 85 行：**14 QUALIFIED、11 PARTIAL、50 NOT_SCANNER、2 NOT_CLAIMED、8 CLOSED (QSP-D1..D8)**。QUALIFIED 仅表示扫描器检测能力已认证，不表示产品缺陷已修复。
+`residual-applicability.tsv` 共 88 行：**14 QUALIFIED、11 PARTIAL、50 NOT_SCANNER、2 NOT_CLAIMED、11 CLOSED (QSP-D1..D8 + D2b/D3b/D6b)**。QUALIFIED 仅表示扫描器检测能力已认证，不表示产品缺陷已修复。
 
 明确 remaining NOT_VERIFIED / INCOMPLETE：
 
@@ -151,8 +162,8 @@ Q-SP-only paths changed:
 - `docs/evidence/2026-12-01-shared-poc-q-sp/authority/*`
 - `docs/evidence/2026-12-01-shared-poc-q-sp/fixtures/fixture-spec.json`
 - `docs/evidence/2026-12-01-shared-poc-q-sp/logs/*`
-- `docs/evidence/2026-12-01-shared-poc-q-sp/results/*`（含 88 个 `reports/*.json`）
-- `docs/evidence/2026-12-01-shared-poc-q-sp/scanner/*`（v5、scenarios、obligations、runner、verifier、tests）
+- `docs/evidence/2026-12-01-shared-poc-q-sp/results/*`（含 102 个 `reports/*.json`）
+- `docs/evidence/2026-12-01-shared-poc-q-sp/scanner/*`（v6、v5、scenarios、obligations、runner、verifier、inventory、tests）
 - `docs/evidence/2026-12-01-shared-poc-q-sp/verification/*`
 
 Closeout evidence commit: `695bbca3f5f37476199a34b495fe8f0c0609170f` on `canonical/research/shared-poc-q-sp`; protected branches and product paths are unchanged. The final provenance-only branch readback is recorded in `REMOTE_SHA.txt`.

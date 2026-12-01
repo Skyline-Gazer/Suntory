@@ -1,7 +1,7 @@
 {
- "version": 5,
+ "version": 6,
  "mode": "acceptance",
- "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-KJdUdd/dist",
+ "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-w9enNR/dist",
  "status": "FAIL",
  "exit_code": 1,
  "spec_errors": [],
@@ -22,10 +22,14 @@
    {
     "file": "package.tgz",
     "kind": "tar.gz",
-    "entries": 1
+    "entries": 1,
+    "records": 1,
+    "directories": 0,
+    "metadata": 0
    }
   ],
   "archive_entries_total": 1,
+  "archive_records_total": 1,
   "archive_entries": {
    "text": 0,
    "binary": 1,
@@ -33,6 +37,14 @@
    "empty": 0,
    "rejected": 0
   },
+  "archive_records": {
+   "regular": 1,
+   "directory": 0,
+   "metadata": 0
+  },
+  "empty_archives": [],
+  "directory_only_archives": [],
+  "empty_compressed_payloads": [],
   "archive_binary": {
    "count": 1,
    "by_ext": {
@@ -70,8 +82,8 @@
   "dispositions": {
    "text": 14,
    "compressed_text": 1,
-   "archive": 1,
-   "binary": 2,
+   "archive": 0,
+   "binary": 3,
    "unsupported": 0,
    "unreadable": 0,
    "empty": 0,
@@ -181,14 +193,14 @@
   {
    "surface": "package*.tgz",
    "matched": 2,
-   "scanned": 1,
-   "binary": 1,
+   "scanned": 0,
+   "binary": 2,
    "unsupported": 0,
    "unreadable": 0,
    "empty": 0,
    "rejected": 0,
    "other": 0,
-   "status": "PARTIAL"
+   "status": "UNSCANNED"
   }
  ],
  "not_verified": {
@@ -238,7 +250,7 @@
  "expected_missing": [],
  "missing_surfaces": [],
  "unsatisfied_surfaces": [
-  "package*.tgz=PARTIAL"
+  "package*.tgz=UNSCANNED"
  ],
  "forbidden_present": []
 }

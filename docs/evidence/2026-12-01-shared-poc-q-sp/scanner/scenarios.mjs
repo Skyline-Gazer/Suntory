@@ -160,6 +160,16 @@ export function tarWithLongName(longName, data) {
 	]);
 }
 
+export function tarWithEmptySize(name) {
+	const h = tarHeader(name, 0);
+	h.write("            ", 124, 12, "latin1");
+	h.write("        ", 148, 8, "latin1");
+	let sum = 0;
+	for (const b of h) sum += b;
+	h.write(`${sum.toString(8).padStart(6, "0")}\0 `, 148, "latin1");
+	return Buffer.concat([h, Buffer.alloc(1024)]);
+}
+
 export const makeTgz = (files) => gzipSync(makeTar(files));
 
 // ---- tree helpers ---------------------------------------------------------
@@ -827,22 +837,22 @@ export const scenarios = [
 		verify: (r) => r.surface_coverage.some((s) => s.surface === "data/allPostMeta.json" && s.status === "UNSCANNED"),
 	},
 	{
-		id: "fail-required-surface-partial",
+		id: "pass-required-surface-mixed",
 		obligations: ["QSP-OB-04", "QSP-OB-08", "QSP-OB-23"],
-		description: "A required surface with scanned text plus an unverified binary is PARTIAL and fails.",
+		description: "A required surface with scanned text plus an unverified binary is SCANNED; binary is disclosed.",
 		build: () => extra({ "data/extra.png": Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]) }),
 		spec: () => spec({ required_surfaces: [...BASE_SPEC.required_surfaces, "data/**"] }),
-		expected: { status: "FAIL", exit: 1 },
-		verify: (r) => r.surface_coverage.some((s) => s.surface === "data/**" && s.status === "PARTIAL"),
+		expected: { status: "PASS", exit: 0 },
+		verify: (r) => r.surface_coverage.some((s) => s.surface === "data/**" && s.status === "SCANNED" && s.binary === 1),
 	},
 	{
 		id: "fail-required-archive-binary-only",
 		obligations: ["QSP-OB-04", "QSP-OB-08", "QSP-OB-16", "QSP-OB-23"],
-		description: "A required archive is PARTIAL when its only entry is an unverified binary.",
+		description: "A required archive with only an unverified binary entry is UNSCANNED and fails.",
 		build: () => extra({ "package.tgz": makeTgz({ "protected/cover.png": Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]) }) }),
 		spec: () => spec({ required_surfaces: [...BASE_SPEC.required_surfaces, "package*.tgz"] }),
 		expected: { status: "FAIL", exit: 1 },
-		verify: (r) => r.surface_coverage.some((s) => s.surface === "package*.tgz" && s.status === "PARTIAL"),
+		verify: (r) => r.surface_coverage.some((s) => s.surface === "package*.tgz" && s.status === "UNSCANNED"),
 	},
 	{
 		id: "pass-required-archive-text",
@@ -1028,6 +1038,158 @@ export const scenarios = [
 		build: () => extra({ "package.tgz": makeTgz({ [`gallery/${MARKERS.LEGACY_MANIFEST}.json`]: "{}" }) }),
 		expected: { status: "FAIL", exit: 1 },
 		verify: (r) => r.forbidden_present.some((p) => p.includes(MARKERS.LEGACY_MANIFEST)),
+	},
+	{
+		id: "fail-required-empty-gzip",
+		obligations: ["QSP-OB-04", "QSP-OB-07", "QSP-OB-20", "QSP-OB-23"],
+		description: "Empty gzip payload is EMPTY, not scanned; required file and surface fail.",
+		build: () => extra({ "empty.gz": gzipSync(Buffer.alloc(0)) }),
+		spec: () => spec({
+			required_files: [...BASE_SPEC.required_files, "empty.gz"],
+			required_surfaces: [...BASE_SPEC.required_surfaces, "empty.gz"],
+		}),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.coverage.empty_compressed_payloads.includes("empty.gz") &&
+			r.required_not_scanned.includes("empty.gz") &&
+			r.surface_coverage.some((s) => s.surface === "empty.gz" && s.status === "EMPTY"),
+	},
+	{
+		id: "incomplete-only-empty-gzip",
+		obligations: ["QSP-OB-04", "QSP-OB-07", "QSP-OB-20"],
+		description: "A tree containing only an empty gzip payload is vacuous, never PASS.",
+		build: () => fixture({ "empty.gz": gzipSync(Buffer.alloc(0)) }),
+		spec: () => spec({ required_files: [], required_surfaces: [], must_appear: [], forbidden_paths: [] }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "vacuous_text_coverage" },
+	},
+	{
+		id: "fail-required-empty-tar",
+		obligations: ["QSP-OB-04", "QSP-OB-16", "QSP-OB-20", "QSP-OB-23"],
+		description: "Empty tar is EMPTY, not scanned; required file and surface fail.",
+		build: () => extra({ "empty.tar": makeTar({}) }),
+		spec: () => spec({
+			required_files: [...BASE_SPEC.required_files, "empty.tar"],
+			required_surfaces: [...BASE_SPEC.required_surfaces, "empty.tar"],
+		}),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.coverage.empty_archives.some((a) => a.file === "empty.tar") &&
+			r.required_not_scanned.includes("empty.tar") &&
+			r.surface_coverage.some((s) => s.surface === "empty.tar" && s.status === "EMPTY"),
+	},
+	{
+		id: "incomplete-only-empty-tar",
+		obligations: ["QSP-OB-04", "QSP-OB-16", "QSP-OB-20"],
+		description: "A tree containing only an empty tar is vacuous, never PASS.",
+		build: () => fixture({ "empty.tar": makeTar({}) }),
+		spec: () => spec({ required_files: [], required_surfaces: [], must_appear: [], forbidden_paths: [] }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "vacuous_text_coverage" },
+	},
+	{
+		id: "fail-required-directory-only-tar",
+		obligations: ["QSP-OB-04", "QSP-OB-16", "QSP-OB-20", "QSP-OB-23"],
+		description: "Directory-only tar has records but no scanned text; required file/surface fail.",
+		build: () => extra({ "dir.tar": makeTarEntries([{ name: "dir/", type: "5", data: "" }]) }),
+		spec: () => spec({
+			required_files: [...BASE_SPEC.required_files, "dir.tar"],
+			required_surfaces: [...BASE_SPEC.required_surfaces, "dir.tar"],
+		}),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.coverage.directory_only_archives.some((a) => a.file === "dir.tar") &&
+			r.required_not_scanned.includes("dir.tar") &&
+			r.surface_coverage.some((s) => s.surface === "dir.tar" && s.status === "EMPTY"),
+	},
+	{
+		id: "fail-required-binary-archive",
+		obligations: ["QSP-OB-04", "QSP-OB-08", "QSP-OB-16", "QSP-OB-23"],
+		description: "Required archive with only a binary entry is UNSCANNED and not required-scanned.",
+		build: () => extra({ "package.tgz": makeTgz({ "protected/cover.png": Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]) }) }),
+		spec: () => spec({
+			required_files: [...BASE_SPEC.required_files, "package.tgz"],
+			required_surfaces: [...BASE_SPEC.required_surfaces, "package*.tgz"],
+		}),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.required_not_scanned.includes("package.tgz") &&
+			r.surface_coverage.some((s) => s.surface === "package*.tgz" && s.status === "UNSCANNED") &&
+			r.not_verified.archive_binary_entries.count === 1,
+	},
+	{
+		id: "pass-required-mixed-archive",
+		obligations: ["QSP-OB-04", "QSP-OB-08", "QSP-OB-16", "QSP-OB-23"],
+		description: "Mixed text+binary archive has actual scanned text; binary remains NOT_VERIFIED.",
+		build: () => extra({ "package.tgz": makeTgz({
+			"dist/index.html": MARKERS.TITLE,
+			"protected/cover.png": Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]),
+		}) }),
+		spec: () => spec({
+			required_files: [...BASE_SPEC.required_files, "package.tgz"],
+			required_surfaces: [...BASE_SPEC.required_surfaces, "package*.tgz"],
+		}),
+		expected: { status: "PASS", exit: 0 },
+		verify: (r) => !r.required_not_scanned.includes("package.tgz") &&
+			r.surface_coverage.some((s) => s.surface === "package*.tgz" && s.status === "SCANNED" && s.binary === 1) &&
+			r.not_verified.archive_binary_entries.count === 1,
+	},
+	{
+		id: "incomplete-tar-one-terminator",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "A single zero block is not a valid tar terminator.",
+		build: () => extra({ "bundle.tar": makeTar({ "x.txt": "ok" }).subarray(0, -512) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /terminator/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-nonzero-padding",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Non-zero tar entry padding is INCOMPLETE.",
+		build: () => {
+			const b = makeTar({ "x.txt": "abc" });
+			b[515] = 1;
+			return extra({ "bundle.tar": b });
+		},
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /padding/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-directory-payload",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Directory record with nonzero payload is INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([{ name: "dir/", type: "5", data: "x" }]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /directory payload/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-unsafe-directory",
+		obligations: ["QSP-OB-06", "QSP-OB-20", "QSP-OB-25"],
+		description: "Unsafe directory name is INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([{ name: "../dir/", type: "5", data: "" }]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /unsafe directory/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-orphan-longname",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Orphan GNU long-name record is INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([{ name: "short", type: "L", data: "long-name" }]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /long-name/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-longname-before-directory",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "GNU long-name before a directory is an orphan and INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([
+			{ name: "short", type: "L", data: "long-name" },
+			{ name: "dir/", type: "5", data: "" },
+		]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /orphan/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-empty-size",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Empty tar size field is INCOMPLETE.",
+		build: () => extra({ "bundle.tar": tarWithEmptySize("x.txt") }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /size field/.test(u.reason)),
 	},
 ];
 

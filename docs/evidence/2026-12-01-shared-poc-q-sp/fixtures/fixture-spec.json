@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-01T04:03:56.082Z",
+ "generated_at": "2026-12-01T04:22:54.700Z",
  "fixture_set": "QSP synthetic qualification fixtures (distinct from canonical Q-FIXTURE)",
- "digest": "c7470d9dcc20e04a90422df2e6455fe310c09ea9ad711e6114742488ed8dddee",
+ "digest": "97a0431fc155256d9384a354684e0a573c800a1a2bb420d34410cb9230875f50",
  "base_spec": {
   "markers": {
    "TITLE": "QSP-PUBLIC-TITLE-4D2A",
@@ -15125,16 +15125,16 @@
    }
   },
   {
-   "id": "fail-required-surface-partial",
+   "id": "pass-required-surface-mixed",
    "obligations": [
     "QSP-OB-04",
     "QSP-OB-08",
     "QSP-OB-23"
    ],
-   "description": "A required surface with scanned text plus an unverified binary is PARTIAL and fails.",
+   "description": "A required surface with scanned text plus an unverified binary is SCANNED; binary is disclosed.",
    "expected": {
-    "status": "FAIL",
-    "exit": 1
+    "status": "PASS",
+    "exit": 0
    },
    "skip": false,
    "resolved_spec": {
@@ -15365,7 +15365,7 @@
     "QSP-OB-16",
     "QSP-OB-23"
    ],
-   "description": "A required archive is PARTIAL when its only entry is an unverified binary.",
+   "description": "A required archive with only an unverified binary entry is UNSCANNED and fails.",
    "expected": {
     "status": "FAIL",
     "exit": 1
@@ -20166,6 +20166,3184 @@
    "expected": {
     "status": "FAIL",
     "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-required-empty-gzip",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-07",
+    "QSP-OB-20",
+    "QSP-OB-23"
+   ],
+   "description": "Empty gzip payload is EMPTY, not scanned; required file and surface fail.",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json",
+     "empty.gz"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json",
+     "empty.gz"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-only-empty-gzip",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-07",
+    "QSP-OB-20"
+   ],
+   "description": "A tree containing only an empty gzip payload is vacuous, never PASS.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "vacuous_text_coverage"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [],
+    "forbidden_paths": [],
+    "required_files": [],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": []
+   }
+  },
+  {
+   "id": "fail-required-empty-tar",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-16",
+    "QSP-OB-20",
+    "QSP-OB-23"
+   ],
+   "description": "Empty tar is EMPTY, not scanned; required file and surface fail.",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json",
+     "empty.tar"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json",
+     "empty.tar"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-only-empty-tar",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-16",
+    "QSP-OB-20"
+   ],
+   "description": "A tree containing only an empty tar is vacuous, never PASS.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "vacuous_text_coverage"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [],
+    "forbidden_paths": [],
+    "required_files": [],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": []
+   }
+  },
+  {
+   "id": "fail-required-directory-only-tar",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-16",
+    "QSP-OB-20",
+    "QSP-OB-23"
+   ],
+   "description": "Directory-only tar has records but no scanned text; required file/surface fail.",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json",
+     "dir.tar"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json",
+     "dir.tar"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-required-binary-archive",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-08",
+    "QSP-OB-16",
+    "QSP-OB-23"
+   ],
+   "description": "Required archive with only a binary entry is UNSCANNED and not required-scanned.",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json",
+     "package*.tgz"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json",
+     "package.tgz"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pass-required-mixed-archive",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-08",
+    "QSP-OB-16",
+    "QSP-OB-23"
+   ],
+   "description": "Mixed text+binary archive has actual scanned text; binary remains NOT_VERIFIED.",
+   "expected": {
+    "status": "PASS",
+    "exit": 0
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json",
+     "package*.tgz"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json",
+     "package.tgz"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-tar-one-terminator",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "A single zero block is not a valid tar terminator.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-tar-nonzero-padding",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Non-zero tar entry padding is INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-tar-directory-payload",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Directory record with nonzero payload is INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-tar-unsafe-directory",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20",
+    "QSP-OB-25"
+   ],
+   "description": "Unsafe directory name is INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-tar-orphan-longname",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Orphan GNU long-name record is INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-tar-longname-before-directory",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "GNU long-name before a directory is an orphan and INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D",
+     "LEGACY_TITLE": "QSP-LEGACY-TITLE-1A2B",
+     "LEGACY_URL": "QSP-LEGACY-URL-3C4D",
+     "LEGACY_DESC": "QSP-LEGACY-DESC-5E6F",
+     "LEGACY_TAGS": "QSP-LEGACY-TAGS-7A8B",
+     "LEGACY_FILENAME": "QSP-LEGACY-FILENAME-2B4D",
+     "LEGACY_MANIFEST": "QSP-LEGACY-MANIFEST-6F8A",
+     "LEGACY_ASSET": "QSP-LEGACY-ASSET-0D2E"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER",
+     "LEGACY_TITLE",
+     "LEGACY_URL",
+     "LEGACY_DESC",
+     "LEGACY_TAGS",
+     "LEGACY_FILENAME",
+     "LEGACY_MANIFEST",
+     "LEGACY_ASSET"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset",
+     "legacy_title",
+     "legacy_url",
+     "legacy_description",
+     "legacy_tags",
+     "legacy_cover",
+     "legacy_filename",
+     "legacy_manifest"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_cover",
+     "LEGACY_TITLE": "legacy_title",
+     "LEGACY_URL": "legacy_url",
+     "LEGACY_DESC": "legacy_description",
+     "LEGACY_TAGS": "legacy_tags",
+     "LEGACY_FILENAME": "legacy_filename",
+     "LEGACY_MANIFEST": "legacy_manifest",
+     "LEGACY_ASSET": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**",
+     "**/*QSP-LEGACY-FILENAME-2B4D**",
+     "**/*QSP-LEGACY-MANIFEST-6F8A**",
+     "**/*QSP-LEGACY-ASSET-0D2E**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-tar-empty-size",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Empty tar size field is INCOMPLETE.",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
    },
    "skip": false,
    "resolved_spec": {

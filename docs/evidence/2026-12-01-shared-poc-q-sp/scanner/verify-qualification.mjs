@@ -4,7 +4,7 @@
 // Usage: node verify-qualification.mjs [--repo <path>] [--out <dir>]
 import { createHash } from "node:crypto";
 import {
-	existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
+	existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -12,6 +12,8 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { scan } from "./scan-leaks-qsp.mjs";
 import { BASE_SPEC, MARKERS, cleanFiles, fixtureSpecDigest, scenarios, writeFiles } from "./scenarios.mjs";
+import { OBLIGATIONS } from "./obligations.mjs";
+import { validateEvidenceInventory } from "./inventory.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const EVIDENCE = dirname(HERE);
@@ -31,6 +33,11 @@ const AUTHORITY = [
 	{ id: 7298788701, file: "authority/issue15-comment-7298788701.json" },
 	{ id: 7298974845, file: "authority/issue15-comment-7298974845.json" },
 ];
+const EXPECTED_SCENARIOS = 102;
+const EXPECTED_TESTS = 139;
+const EXPECTED_OBLIGATIONS = 27;
+const EXPECTED_CLI = 7;
+const EXPECTED_VERIFY_CLI = 10;
 
 function argValue(name, fallback) {
 	const i = process.argv.indexOf(name);
@@ -51,22 +58,44 @@ const incomplete = [];
 function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 
 
-// 1. Checksums: verify the committed manifest before any regeneration.
+// 1. Exact checksum inventory, verified before any regeneration.
 {
-	const lines = readFileSync(join(EVIDENCE, "SHA256SUMS"), "utf8").trim().split("\n").filter(Boolean);
-	const bad = [];
-	const missing = [];
-	for (const line of lines) {
-		const m = line.match(/^([0-9a-f]{64})\s{2}(.+)$/);
-		if (!m) { bad.push(`malformed line: ${line}`); continue; }
-		const [, expected, rel] = m;
-		const p = join(EVIDENCE, rel);
-		if (!existsSync(p)) { missing.push(rel); continue; }
-		const actual = digest(readFileSync(p));
-		if (actual !== expected) bad.push(`${rel}: expected ${expected} actual ${actual}`);
-	}
-	checks.checksums = { ok: bad.length === 0 && missing.length === 0, entries: lines.length, bad, missing };
+	const inventory = validateEvidenceInventory(EVIDENCE);
+	checks.checksums = inventory.checksums;
+	checks.inventory = inventory.inventory;
 	if (!checks.checksums.ok) failures.push("checksums");
+	if (!checks.inventory.ok) failures.push("inventory");
+}
+
+// 1b. Required scenario/test/obligation identities and counts.
+{
+	const qualification = JSON.parse(readFileSync(join(EVIDENCE, "results", "qualification.json"), "utf8"));
+	const coverage = JSON.parse(readFileSync(join(EVIDENCE, "results", "coverage.json"), "utf8"));
+	const fixture = JSON.parse(readFileSync(join(EVIDENCE, "fixtures", "fixture-spec.json"), "utf8"));
+	const expectedScenarios = scenarios.map((s) => s.id);
+	const qualificationIds = qualification.scenarios.map((s) => s.id);
+	const coverageIds = coverage.obligations.map((o) => o.obligation);
+	const fixtureIds = fixture.scenarios.map((s) => s.id);
+	const matrixRows = readFileSync(join(EVIDENCE, "coverage-matrix.tsv"), "utf8").trim().split("\n").slice(1).filter(Boolean);
+	const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+	const ok = qualification.scenarios.length === EXPECTED_SCENARIOS &&
+		same(qualificationIds, expectedScenarios) &&
+		qualification.summary.scenarios === EXPECTED_SCENARIOS &&
+		qualification.cli.length === EXPECTED_CLI &&
+		coverage.obligations.length === EXPECTED_OBLIGATIONS &&
+		coverage.obligations.every((o) => o.result === "PASS") &&
+		same(coverageIds, OBLIGATIONS.map((o) => o.id)) &&
+		fixture.scenarios.length === EXPECTED_SCENARIOS &&
+		same(fixtureIds, expectedScenarios) &&
+		matrixRows.length === EXPECTED_OBLIGATIONS;
+	checks.identity = {
+		ok,
+		scenarios: qualification.scenarios.length,
+		cli: qualification.cli.length,
+		obligations: coverage.obligations.length,
+		matrixRows: matrixRows.length,
+	};
+	if (!ok) failures.push("identity");
 }
 
 // 2. Frozen source against actual pinned Git objects.
@@ -140,8 +169,10 @@ function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 		finally { tree.cleanup(); }
 		const topSum = Object.values(report.coverage.dispositions).reduce((a, b) => a + b, 0);
 		const entrySum = Object.values(report.coverage.archive_entries).reduce((a, b) => a + b, 0);
+		const recordSum = report.coverage.archive_records.regular +
+			report.coverage.archive_records.directory + report.coverage.archive_records.metadata;
 		const accounting = report.coverage.accounting_ok && topSum === report.coverage.total_files &&
-			entrySum === report.coverage.archive_entries_total;
+			entrySum === report.coverage.archive_entries_total && recordSum === report.coverage.archive_records_total;
 		const ok = report.status === s.expected.status && report.exit_code === s.expected.exit &&
 			(!s.expected.reason || report.incomplete_reasons.includes(s.expected.reason)) &&
 			(report.exit_code !== 2 || report.incomplete_reasons.length > 0) &&
@@ -149,7 +180,7 @@ function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 		results.push({ id: s.id, expected: s.expected, actual: { status: report.status, exit_code: report.exit_code, reasons: report.incomplete_reasons }, accounting, ok });
 		if (!ok) failures.push(`scenario:${s.id}`);
 	}
-	checks.scenarios = { ok: results.every((r) => r.ok), results };
+	checks.scenarios = { ok: results.length === EXPECTED_SCENARIOS && results.every((r) => r.ok), count: results.length, results };
 }
 
 // 6. Full self-test run; skipped tests are INCOMPLETE, not qualification PASS.
@@ -160,12 +191,13 @@ function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 		"scanner/scan-leaks-qsp-v3-self.test.mjs",
 		"scanner/scan-gates-qsp.test.mjs",
 		"scanner/qsp-qualification.test.mjs",
+		"scanner/verification-mutation.test.mjs",
 	], { cwd: EVIDENCE, encoding: "utf8", env: { ...process.env, TMPDIR: temp } });
 	rmSync(temp, { recursive: true, force: true });
 	const pass = Number((r.stdout.match(/^# pass (\d+)$/m) ?? [])[1] ?? -1);
 	const fail = Number((r.stdout.match(/^# fail (\d+)$/m) ?? [])[1] ?? -1);
 	const skipped = Number((r.stdout.match(/^# skipped (\d+)$/m) ?? [])[1] ?? 0);
-	checks.self_tests = { ok: r.status === 0 && pass > 0 && fail === 0 && skipped === 0, exit: r.status, pass, fail, skipped };
+	checks.self_tests = { ok: r.status === 0 && pass === EXPECTED_TESTS && fail === 0 && skipped === 0, exit: r.status, pass, fail, skipped };
 	if (!checks.self_tests.ok) failures.push("self_tests");
 	if (skipped > 0) incomplete.push("self_tests_skipped");
 	writeFileSync(tap, r.stdout);
@@ -228,7 +260,7 @@ function digest(buf) { return createHash("sha256").update(buf).digest("hex"); }
 		reasons: writeReport?.incomplete_reasons ?? [],
 	});
 	rmSync(base, { recursive: true, force: true });
-	checks.cli = { ok: results.every((r) => r.ok), results };
+	checks.cli = { ok: results.length === EXPECTED_VERIFY_CLI && results.every((r) => r.ok), count: results.length, results };
 	if (!checks.cli.ok) failures.push("cli");
 }
 
@@ -237,6 +269,8 @@ const status = incomplete.length > 0 ? "INCOMPLETE" : failures.length > 0 ? "FAI
 const obligation26 = {
 	result: status === "PASS" ? "PASS" : "FAIL",
 	checksums_verified: checks.checksums?.ok === true,
+	inventory_verified: checks.inventory?.ok === true,
+	identity_verified: checks.identity?.ok === true,
 	frozen_git_objects_verified: checks.frozen?.ok === true,
 	authority_verified: checks.authority?.ok === true,
 	provenance_verified: checks.provenance?.ok === true,
@@ -259,6 +293,7 @@ writeFileSync(join(OUT, "qualification-verification.json"), `${JSON.stringify(ve
 const log = [
 	`QSP_VERIFICATION=${status}`,
 	`checksums=${checks.checksums?.ok} entries=${checks.checksums?.entries}`,
+	`inventory=${checks.inventory?.ok} identity=${checks.identity?.ok}`,
 	`frozen=${checks.frozen?.ok}`,
 	`authority=${checks.authority?.ok}`,
 	`provenance=${checks.provenance?.ok}`,

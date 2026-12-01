@@ -1,9 +1,9 @@
 {
- "version": 5,
+ "version": 6,
  "mode": "acceptance",
- "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-E8Bwwh/dist",
- "status": "FAIL",
- "exit_code": 1,
+ "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-N5g4JB/dist",
+ "status": "INCOMPLETE",
+ "exit_code": 2,
  "spec_errors": [],
  "coverage": {
   "total_files": 18,
@@ -12,14 +12,15 @@
   "gzip_inflated_ok": 1,
   "gzip_failed": [],
   "binary_skipped": {
-   "count": 3,
+   "count": 2,
    "by_ext": {
-    ".png": 3,
+    ".png": 2,
     ".png:declared": 2
    }
   },
   "archives_scanned": [],
   "archive_entries_total": 0,
+  "archive_records_total": 0,
   "archive_entries": {
    "text": 0,
    "binary": 0,
@@ -27,11 +28,24 @@
    "empty": 0,
    "rejected": 0
   },
+  "archive_records": {
+   "regular": 0,
+   "directory": 0,
+   "metadata": 0
+  },
+  "empty_archives": [],
+  "directory_only_archives": [],
+  "empty_compressed_payloads": [],
   "archive_binary": {
    "count": 0,
    "by_ext": {}
   },
-  "unsupported_artifacts": [],
+  "unsupported_artifacts": [
+   {
+    "file": "bundle.tar",
+    "reason": "unreadable tar archive: non-zero directory payload"
+   }
+  ],
   "archive_escape": [],
   "symlinks": [],
   "symlinks_scanned": 0,
@@ -63,8 +77,8 @@
    "text": 14,
    "compressed_text": 1,
    "archive": 0,
-   "binary": 3,
-   "unsupported": 0,
+   "binary": 2,
+   "unsupported": 1,
    "unreadable": 0,
    "empty": 0,
    "rejected": 0,
@@ -169,25 +183,13 @@
    "rejected": 0,
    "other": 0,
    "status": "SCANNED"
-  },
-  {
-   "surface": "data/**",
-   "matched": 2,
-   "scanned": 1,
-   "binary": 1,
-   "unsupported": 0,
-   "unreadable": 0,
-   "empty": 0,
-   "rejected": 0,
-   "other": 0,
-   "status": "PARTIAL"
   }
  ],
  "not_verified": {
   "binary_files_not_scanned": {
-   "count": 3,
+   "count": 2,
    "by_ext": {
-    ".png": 3,
+    ".png": 2,
     ".png:declared": 2
    }
   },
@@ -210,15 +212,17 @@
   "missing_required": 0,
   "required_not_scanned": 0,
   "missing_surfaces": 0,
-  "unsatisfied_surfaces": 1,
+  "unsatisfied_surfaces": 0,
   "forbidden_present": 0,
   "field_violations": 0,
-  "unsupported_artifacts": 0,
+  "unsupported_artifacts": 1,
   "vacuous": false,
   "spec_errors": 0,
   "accounting_ok": true
  },
- "incomplete_reasons": [],
+ "incomplete_reasons": [
+  "unsupported_artifacts"
+ ],
  "expected": [],
  "unexpected": [],
  "violations": [],
@@ -227,8 +231,6 @@
  "required_not_scanned": [],
  "expected_missing": [],
  "missing_surfaces": [],
- "unsatisfied_surfaces": [
-  "data/**=PARTIAL"
- ],
+ "unsatisfied_surfaces": [],
  "forbidden_present": []
 }
