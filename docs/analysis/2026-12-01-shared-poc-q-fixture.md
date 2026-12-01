@@ -108,9 +108,14 @@ Result: **16/16 PASS**.
 Authoring validation (dirty worktree allowed): **PASS**, **1253/1253 checks**,
 exit **0**.
 
-Full clean detached-worktree verification under euid 1000 is executed after the
-closeout commit; the PASS/FAIL/INCOMPLETE counts, exit code and self-test result
-are recorded in the delivery reply.
+Full clean detached-worktree verification under euid 1000 at closeout commit
+`1371cf4cbaf14808d2b4914d1a811564b669f275`:
+
+- **PASS**, **1255/1255 checks**, 0 failed, 0 incomplete
+- exit code **0**
+- negative self-tests **16/16 PASS**
+- `sha256sum -c SHA256SUMS`: all OK
+- execution identity: euid 1000 / egid 1000 (`ian`)
 
 Partial modes (`--skip-regen`, `--skip-authority`) return INCOMPLETE (exit 2)
 and never qualify Q-FIXTURE.
@@ -181,10 +186,10 @@ Full list: `git diff --name-only 6a946077..<correction-tip>`.
 
 ## 8. Commit, remote and protected branches
 
-- Closeout implementation commit: pending at report authoring; reported in the
-  delivery reply.
-- Remote: `origin/research/shared-poc-q-fixture`; readback reported in the
-  delivery reply.
+- Closeout implementation commit: `1371cf4cbaf14808d2b4914d1a811564b669f275`
+- Parent reviewed HEAD: `6a9460770edebc18cc64014d43c1eb887e0096de`
+- Remote: `origin/research/shared-poc-q-fixture`; final tip readback reported in
+  the delivery reply.
 - `main` and `dev` are both `9df2a1a2ebe895c277ea267434476acff7758fd6` (not
   `923da07e`); `audit-and-analysis` remains `2d3be761`.
 - No product branch, Issue, Project, candidate, SPEC, Gate B or release state

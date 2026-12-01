@@ -1,5 +1,5 @@
 == preflight + verify committed tree (read-only) ==
-PASS: 1204/1204 checks, failed=0, incomplete=0
+PASS: 1255/1255 checks, failed=0, incomplete=0
 tree: 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 == negative self-tests (disposable copies) ==
 PASS	modified_fixture	FAIL baseline.tree: 85d032c821bd31e0c90720dc40aecd21cb006b69f6d06799cd04ddd52d7e7b7f == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
@@ -8,10 +8,17 @@ PASS	unexpected_fixture	FAIL baseline.tree: 47813a3c8e7216a14481e58b6ee17efabd0e
 PASS	changed_symlink	FAIL baseline.tree: 7b7fae7cfd31247934b71743925a467e476b23342defe7986f4b0cc391a233d7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 PASS	modified_outcomes	FAIL outcomes.rows: 503 == 502
 PASS	modified_manifest	FAIL manifest.rows: 162 == 161
-PASS	checksum_drift	FAIL baseline.sums: 1ab3d909178f031ee431f3b9f47e9a2d82ddc6d7c05bf133ccffa23077f80c01
+PASS	checksum_drift	FAIL baseline.sums: 85b1a604350a91b6cbf7a6db792e8b53bc56756d13d7f33922065dba6275c59c
 PASS	silent_repair	FAIL baseline.tree: 85d032c821bd31e0c90720dc40aecd21cb006b69f6d06799cd04ddd52d7e7b7f == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 PASS	baseline_tamper	FAIL baseline.tree: 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5 == 00003caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
-RESULT	PASS	9/9
+PASS	symlink_flattened	INCOMPLETE symlink.environment: flattened symlink checkout; qualification INCOMPLETE (1 paths)
+PASS	symlink_target_changed	FAIL baseline.tree: 7b7fae7cfd31247934b71743925a467e476b23342defe7986f4b0cc391a233d7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+PASS	missing_control	FAIL control.load: mandatory control file missing or malformed
+PASS	malformed_control	FAIL control.load: mandatory control file missing or malformed
+PASS	missing_gate_assignment	FAIL gate_outcome.exact: missing=1 extra=0
+PASS	candidate_as_mandatory	FAIL gates.required_exact[SP-01]: missing=[] extra=['FX-ROUTER-A']
+PASS	duplicate_contract_key	FAIL surface_contract.unique_fixtures: duplicates=1
+RESULT	PASS	16/16
 == checksums ==
 README.md: OK
 SYMLINKS.tsv: OK
@@ -672,6 +679,7 @@ fixtures/sites/upgrade/public/user-asset.svg: OK
 fixtures/sites/upgrade/src/site.css: OK
 fixtures/sites/upgrade/suntory.yaml: OK
 gate-coverage.tsv: OK
+gate-outcome-coverage.tsv: OK
 generate_fixtures.py: OK
 negative-self-tests.tsv: OK
 provenance.tsv: OK
@@ -679,5 +687,6 @@ provision_unreadable.sh: OK
 reproduce.sh: OK
 scope-coverage.tsv: OK
 self_test_negative.py: OK
+site-expansion.tsv: OK
 surface-contract.tsv: OK
 validate_fixtures.py: OK
