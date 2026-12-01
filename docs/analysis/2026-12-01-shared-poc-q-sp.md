@@ -167,7 +167,7 @@ Q-SP-only paths changed:
 - `docs/evidence/2026-12-01-shared-poc-q-sp/scanner/*`（v7、v6、v5、scenarios、obligations、runner、verifier、inventory、tests）
 - `docs/evidence/2026-12-01-shared-poc-q-sp/verification/*`
 
-Micro-correction evidence commit: `e93032f072f53420e3477d64413c8fad70665f0b` on `canonical/research/shared-poc-q-sp`; protected branches and product paths are unchanged. The final provenance-only branch readback is recorded in `REMOTE_SHA.txt`.
+Final correction evidence commit: `03f0f91512ef5efb5be28d878a363525d2057d23` on `canonical/research/shared-poc-q-sp`; protected branches and product paths are unchanged. The final provenance-only branch readback is recorded in `REMOTE_SHA.txt`.
 
 ## 8. 不声称的事项
 

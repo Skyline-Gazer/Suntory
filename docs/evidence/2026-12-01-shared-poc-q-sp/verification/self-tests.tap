@@ -2,661 +2,661 @@ TAP version 13
 # Subtest: scenario pass-clean-surface-allowlists
 ok 1 - scenario pass-clean-surface-allowlists
   ---
-  duration_ms: 18.963064
+  duration_ms: 19.677774
   type: 'test'
   ...
 # Subtest: scenario pass-removed-surface-absence
 ok 2 - scenario pass-removed-surface-absence
   ---
-  duration_ms: 7.474759
+  duration_ms: 7.617511
   type: 'test'
   ...
 # Subtest: scenario pass-binary-assets-disclosed
 ok 3 - scenario pass-binary-assets-disclosed
   ---
-  duration_ms: 8.873968
+  duration_ms: 8.057671
   type: 'test'
   ...
 # Subtest: scenario pass-tarball-public-only
 ok 4 - scenario pass-tarball-public-only
   ---
-  duration_ms: 7.72527
+  duration_ms: 7.748548
   type: 'test'
   ...
 # Subtest: scenario fail-body-html
 ok 5 - scenario fail-body-html
   ---
-  duration_ms: 6.162924
+  duration_ms: 6.215992
   type: 'test'
   ...
 # Subtest: scenario fail-body-json
 ok 6 - scenario fail-body-json
   ---
-  duration_ms: 5.350757
+  duration_ms: 5.316872
   type: 'test'
   ...
 # Subtest: scenario fail-body-feed
 ok 7 - scenario fail-body-feed
   ---
-  duration_ms: 5.094431
+  duration_ms: 6.728344
   type: 'test'
   ...
 # Subtest: scenario fail-body-search-gzip
 ok 8 - scenario fail-body-search-gzip
   ---
-  duration_ms: 5.74998
+  duration_ms: 5.941918
   type: 'test'
   ...
 # Subtest: scenario fail-body-brotli
 ok 9 - scenario fail-body-brotli
   ---
-  duration_ms: 6.944845
+  duration_ms: 7.056538
   type: 'test'
   ...
 # Subtest: scenario fail-body-zstd
 ok 10 - scenario fail-body-zstd
   ---
-  duration_ms: 6.457102
+  duration_ms: 6.392711
   type: 'test'
   ...
 # Subtest: scenario fail-body-llm
 ok 11 - scenario fail-body-llm
   ---
-  duration_ms: 5.388863
+  duration_ms: 5.072041
   type: 'test'
   ...
 # Subtest: scenario fail-body-cache
 ok 12 - scenario fail-body-cache
   ---
-  duration_ms: 5.199059
+  duration_ms: 5.124028
   type: 'test'
   ...
 # Subtest: scenario fail-text-asset-leak
 ok 13 - scenario fail-text-asset-leak
   ---
-  duration_ms: 5.238988
+  duration_ms: 5.029419
   type: 'test'
   ...
 # Subtest: scenario fail-tarball-leak
 ok 14 - scenario fail-tarball-leak
   ---
-  duration_ms: 5.74289
+  duration_ms: 5.477899
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-plaintext
 ok 15 - scenario fail-legacy-plaintext
   ---
-  duration_ms: 6.833653
+  duration_ms: 6.8018
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-album-manifest
 ok 16 - scenario fail-legacy-album-manifest
   ---
-  duration_ms: 5.373837
+  duration_ms: 5.180349
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-password
 ok 17 - scenario fail-legacy-password
   ---
-  duration_ms: 4.791228
+  duration_ms: 4.846717
   type: 'test'
   ...
 # Subtest: scenario fail-field-outside-allowlist
 ok 18 - scenario fail-field-outside-allowlist
   ---
-  duration_ms: 5.815682
+  duration_ms: 15.643329
   type: 'test'
   ...
 # Subtest: scenario fail-must-appear-wrong-surface
 ok 19 - scenario fail-must-appear-wrong-surface
   ---
-  duration_ms: 4.770077
+  duration_ms: 5.123171
   type: 'test'
   ...
 # Subtest: scenario fail-required-surface-missing
 ok 20 - scenario fail-required-surface-missing
   ---
-  duration_ms: 5.331377
+  duration_ms: 4.878526
   type: 'test'
   ...
 # Subtest: scenario fail-required-file-missing
 ok 21 - scenario fail-required-file-missing
   ---
-  duration_ms: 5.524551
+  duration_ms: 5.655935
   type: 'test'
   ...
 # Subtest: scenario fail-zero-byte-required
 ok 22 - scenario fail-zero-byte-required
   ---
-  duration_ms: 5.025209
+  duration_ms: 4.759936
   type: 'test'
   ...
 # Subtest: scenario fail-required-binary
 ok 23 - scenario fail-required-binary
   ---
-  duration_ms: 5.061926
+  duration_ms: 28.992555
   type: 'test'
   ...
 # Subtest: scenario incomplete-empty
 ok 24 - scenario incomplete-empty
   ---
-  duration_ms: 1.208974
+  duration_ms: 1.327534
   type: 'test'
   ...
 # Subtest: scenario incomplete-missing-dist
 ok 25 - scenario incomplete-missing-dist
   ---
-  duration_ms: 0.655266
+  duration_ms: 0.679017
   type: 'test'
   ...
 # Subtest: scenario incomplete-all-binary
 ok 26 - scenario incomplete-all-binary
   ---
-  duration_ms: 2.122942
+  duration_ms: 1.599768
   type: 'test'
   ...
 # Subtest: scenario incomplete-corrupt-gzip
 ok 27 - scenario incomplete-corrupt-gzip
   ---
-  duration_ms: 5.882854
+  duration_ms: 6.839606
   type: 'test'
   ...
 # Subtest: scenario incomplete-unreadable
 ok 28 - scenario incomplete-unreadable
   ---
-  duration_ms: 4.903924
+  duration_ms: 5.144604
   type: 'test'
   ...
 # Subtest: scenario incomplete-symlink
 ok 29 - scenario incomplete-symlink
   ---
-  duration_ms: 6.161218
+  duration_ms: 6.512412
   type: 'test'
   ...
 # Subtest: scenario incomplete-root-symlink
 ok 30 - scenario incomplete-root-symlink
   ---
-  duration_ms: 2.788777
+  duration_ms: 2.594473
   type: 'test'
   ...
 # Subtest: scenario incomplete-zip-unsupported
 ok 31 - scenario incomplete-zip-unsupported
   ---
-  duration_ms: 4.640083
+  duration_ms: 4.634918
   type: 'test'
   ...
 # Subtest: scenario incomplete-zstd-corrupt
 ok 32 - scenario incomplete-zstd-corrupt
   ---
-  duration_ms: 5.154906
+  duration_ms: 5.011141
   type: 'test'
   ...
 # Subtest: scenario incomplete-brotli-corrupt
 ok 33 - scenario incomplete-brotli-corrupt
   ---
-  duration_ms: 5.802728
+  duration_ms: 5.519501
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-path-escape
 ok 34 - scenario incomplete-tar-path-escape
   ---
-  duration_ms: 6.31749
+  duration_ms: 6.274404
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-nested-archive
 ok 35 - scenario incomplete-tar-nested-archive
   ---
-  duration_ms: 5.773886
+  duration_ms: 5.704372
   type: 'test'
   ...
 # Subtest: scenario incomplete-invalid-spec
 ok 36 - scenario incomplete-invalid-spec
   ---
-  duration_ms: 3.121644
+  duration_ms: 2.446844
   type: 'test'
   ...
 # Subtest: scenario incomplete-baseline-expected-missing
 ok 37 - scenario incomplete-baseline-expected-missing
   ---
-  duration_ms: 6.017185
+  duration_ms: 5.690003
   type: 'test'
   ...
 # Subtest: scenario baseline-known-defect
 ok 38 - scenario baseline-known-defect
   ---
-  duration_ms: 5.583905
+  duration_ms: 12.938524
   type: 'test'
   ...
 # Subtest: scenario acceptance-known-defect
 ok 39 - scenario acceptance-known-defect
   ---
-  duration_ms: 5.37452
+  duration_ms: 40.962221
   type: 'test'
   ...
 # Subtest: scenario acceptance-symlink-allowed-scan
 ok 40 - scenario acceptance-symlink-allowed-scan
   ---
-  duration_ms: 6.230969
+  duration_ms: 6.112111
   type: 'test'
   ...
 # Subtest: scenario incomplete-zip-in-binary-dir
 ok 41 - scenario incomplete-zip-in-binary-dir
   ---
-  duration_ms: 5.538899
+  duration_ms: 5.222486
   type: 'test'
   ...
 # Subtest: scenario incomplete-zip-explicit-binary-glob
 ok 42 - scenario incomplete-zip-explicit-binary-glob
   ---
-  duration_ms: 6.420987
+  duration_ms: 5.988372
   type: 'test'
   ...
 # Subtest: scenario incomplete-zip-explicit-binary-name
 ok 43 - scenario incomplete-zip-explicit-binary-name
   ---
-  duration_ms: 3.63526
+  duration_ms: 2.513874
   type: 'test'
   ...
 # Subtest: scenario incomplete-corrupt-zstd-binary-asset
 ok 44 - scenario incomplete-corrupt-zstd-binary-asset
   ---
-  duration_ms: 5.589973
+  duration_ms: 4.982323
   type: 'test'
   ...
 # Subtest: scenario incomplete-corrupt-brotli-binary-asset
 ok 45 - scenario incomplete-corrupt-brotli-binary-asset
   ---
-  duration_ms: 5.36708
+  duration_ms: 4.911614
   type: 'test'
   ...
 # Subtest: scenario incomplete-unavailable-zstd
 ok 46 - scenario incomplete-unavailable-zstd
   ---
-  duration_ms: 4.707604
+  duration_ms: 4.73944
   type: 'test'
   ...
 # Subtest: scenario incomplete-misleading-png-zip
 ok 47 - scenario incomplete-misleading-png-zip
   ---
-  duration_ms: 4.730192
+  duration_ms: 58.55404
   type: 'test'
   ...
 # Subtest: scenario incomplete-misleading-zip-text
 ok 48 - scenario incomplete-misleading-zip-text
   ---
-  duration_ms: 4.455862
+  duration_ms: 8.58162
   type: 'test'
   ...
 # Subtest: scenario incomplete-misleading-tgz-text
 ok 49 - scenario incomplete-misleading-tgz-text
   ---
-  duration_ms: 4.89965
+  duration_ms: 6.86281
   type: 'test'
   ...
 # Subtest: scenario incomplete-nested-gzip-zip
 ok 50 - scenario incomplete-nested-gzip-zip
   ---
-  duration_ms: 4.664383
+  duration_ms: 7.053935
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-entry-nested
 ok 51 - scenario incomplete-tar-entry-nested
   ---
-  duration_ms: 5.92065
+  duration_ms: 10.425549
   type: 'test'
   ...
 # Subtest: scenario fail-tar-longname-leak
 ok 52 - scenario fail-tar-longname-leak
   ---
-  duration_ms: 5.220843
+  duration_ms: 9.593715
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-pax
 ok 53 - scenario incomplete-tar-pax
   ---
-  duration_ms: 4.833552
+  duration_ms: 7.733129
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-symlink
 ok 54 - scenario incomplete-tar-symlink
   ---
-  duration_ms: 5.257924
+  duration_ms: 9.715361
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-hardlink
 ok 55 - scenario incomplete-tar-hardlink
   ---
-  duration_ms: 4.643547
+  duration_ms: 8.011257
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-sparse
 ok 56 - scenario incomplete-tar-sparse
   ---
-  duration_ms: 4.65044
+  duration_ms: 8.020146
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-unknown-type
 ok 57 - scenario incomplete-tar-unknown-type
   ---
-  duration_ms: 5.630156
+  duration_ms: 8.909913
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-bad-checksum
 ok 58 - scenario incomplete-tar-bad-checksum
   ---
-  duration_ms: 5.126333
+  duration_ms: 9.424311
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-truncated
 ok 59 - scenario incomplete-tar-truncated
   ---
-  duration_ms: 5.177697
+  duration_ms: 9.553146
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-trailing-data
 ok 60 - scenario incomplete-tar-trailing-data
   ---
-  duration_ms: 5.209176
+  duration_ms: 10.212814
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-duplicate
 ok 61 - scenario incomplete-tar-duplicate
   ---
-  duration_ms: 4.840361
+  duration_ms: 7.041021
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-size-limit
 ok 62 - scenario incomplete-tar-size-limit
   ---
-  duration_ms: 4.460574
+  duration_ms: 7.042691
   type: 'test'
   ...
 # Subtest: scenario fail-required-surface-binary-only
 ok 63 - scenario fail-required-surface-binary-only
   ---
-  duration_ms: 4.899353
+  duration_ms: 9.365278
   type: 'test'
   ...
 # Subtest: scenario fail-required-surface-empty
 ok 64 - scenario fail-required-surface-empty
   ---
-  duration_ms: 4.493562
+  duration_ms: 7.934697
   type: 'test'
   ...
 # Subtest: scenario fail-required-surface-unsupported
 ok 65 - scenario fail-required-surface-unsupported
   ---
-  duration_ms: 5.146572
+  duration_ms: 33.433638
   type: 'test'
   ...
 # Subtest: scenario fail-required-surface-partial
 ok 66 - scenario fail-required-surface-partial
   ---
-  duration_ms: 4.738221
+  duration_ms: 6.175302
   type: 'test'
   ...
 # Subtest: scenario fail-required-archive-binary-only
 ok 67 - scenario fail-required-archive-binary-only
   ---
-  duration_ms: 5.485278
+  duration_ms: 6.388829
   type: 'test'
   ...
 # Subtest: scenario pass-required-archive-text
 ok 68 - scenario pass-required-archive-text
   ---
-  duration_ms: 5.170135
+  duration_ms: 5.106904
   type: 'test'
   ...
 # Subtest: scenario fail-required-empty-member-archive
 ok 69 - scenario fail-required-empty-member-archive
   ---
-  duration_ms: 5.011122
+  duration_ms: 4.787989
   type: 'test'
   ...
 # Subtest: scenario fail-must-appear-all-one-missing
 ok 70 - scenario fail-must-appear-all-one-missing
   ---
-  duration_ms: 4.691569
+  duration_ms: 39.73315
   type: 'test'
   ...
 # Subtest: scenario pass-must-appear-any-justified
 ok 71 - scenario pass-must-appear-any-justified
   ---
-  duration_ms: 5.276956
+  duration_ms: 21.619071
   type: 'test'
   ...
 # Subtest: scenario incomplete-baseline-no-expectations
 ok 72 - scenario incomplete-baseline-no-expectations
   ---
-  duration_ms: 4.08441
+  duration_ms: 4.67855
   type: 'test'
   ...
 # Subtest: scenario fail-baseline-additional-leak
 ok 73 - scenario fail-baseline-additional-leak
   ---
-  duration_ms: 5.212813
+  duration_ms: 21.713682
   type: 'test'
   ...
 # Subtest: scenario incomplete-baseline-all-surfaces
 ok 74 - scenario incomplete-baseline-all-surfaces
   ---
-  duration_ms: 4.656359
+  duration_ms: 15.541757
   type: 'test'
   ...
 # Subtest: scenario incomplete-spec-unknown-field
 ok 75 - scenario incomplete-spec-unknown-field
   ---
-  duration_ms: 2.394525
+  duration_ms: 3.564612
   type: 'test'
   ...
 # Subtest: scenario incomplete-spec-contradiction
 ok 76 - scenario incomplete-spec-contradiction
   ---
-  duration_ms: 2.615286
+  duration_ms: 3.904618
   type: 'test'
   ...
 # Subtest: scenario incomplete-spec-field-vocabulary
 ok 77 - scenario incomplete-spec-field-vocabulary
   ---
-  duration_ms: 2.426367
+  duration_ms: 3.663561
   type: 'test'
   ...
 # Subtest: scenario pass-clean-current-policy
 ok 78 - scenario pass-clean-current-policy
   ---
-  duration_ms: 4.130824
+  duration_ms: 4.567307
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-title
 ok 79 - scenario fail-legacy-title
   ---
-  duration_ms: 5.154523
+  duration_ms: 4.77451
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-url
 ok 80 - scenario fail-legacy-url
   ---
-  duration_ms: 4.883971
+  duration_ms: 4.932791
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-description
 ok 81 - scenario fail-legacy-description
   ---
-  duration_ms: 4.318508
+  duration_ms: 45.944225
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-tags
 ok 82 - scenario fail-legacy-tags
   ---
-  duration_ms: 4.155026
+  duration_ms: 15.16922
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-cover
 ok 83 - scenario fail-legacy-cover
   ---
-  duration_ms: 4.36473
+  duration_ms: 23.444226
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-filename
 ok 84 - scenario fail-legacy-filename
   ---
-  duration_ms: 4.193813
+  duration_ms: 4.449894
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-manifest
 ok 85 - scenario fail-legacy-manifest
   ---
-  duration_ms: 4.798772
+  duration_ms: 4.386025
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-asset
 ok 86 - scenario fail-legacy-asset
   ---
-  duration_ms: 4.262326
+  duration_ms: 4.911223
   type: 'test'
   ...
 # Subtest: scenario pass-archive-binary-accounting
 ok 87 - scenario pass-archive-binary-accounting
   ---
-  duration_ms: 4.604954
+  duration_ms: 4.775615
   type: 'test'
   ...
 # Subtest: scenario pass-clean-accounting
 ok 88 - scenario pass-clean-accounting
   ---
-  duration_ms: 4.009006
+  duration_ms: 4.076457
   type: 'test'
   ...
 # Subtest: scenario fail-legacy-manifest-in-archive
 ok 89 - scenario fail-legacy-manifest-in-archive
   ---
-  duration_ms: 4.394609
+  duration_ms: 4.442759
   type: 'test'
   ...
 # Subtest: scenario fail-required-empty-gzip
 ok 90 - scenario fail-required-empty-gzip
   ---
-  duration_ms: 4.611689
+  duration_ms: 4.835031
   type: 'test'
   ...
 # Subtest: scenario incomplete-only-empty-gzip
 ok 91 - scenario incomplete-only-empty-gzip
   ---
-  duration_ms: 1.063292
+  duration_ms: 1.120367
   type: 'test'
   ...
 # Subtest: scenario fail-required-empty-tar
 ok 92 - scenario fail-required-empty-tar
   ---
-  duration_ms: 5.454815
+  duration_ms: 5.245804
   type: 'test'
   ...
 # Subtest: scenario incomplete-only-empty-tar
 ok 93 - scenario incomplete-only-empty-tar
   ---
-  duration_ms: 0.996273
+  duration_ms: 0.937999
   type: 'test'
   ...
 # Subtest: scenario fail-required-directory-only-tar
 ok 94 - scenario fail-required-directory-only-tar
   ---
-  duration_ms: 4.677447
+  duration_ms: 4.565189
   type: 'test'
   ...
 # Subtest: scenario fail-required-binary-archive
 ok 95 - scenario fail-required-binary-archive
   ---
-  duration_ms: 5.092141
+  duration_ms: 4.766452
   type: 'test'
   ...
 # Subtest: scenario fail-required-mixed-archive
 ok 96 - scenario fail-required-mixed-archive
   ---
-  duration_ms: 5.029312
+  duration_ms: 4.924571
   type: 'test'
   ...
 # Subtest: scenario pass-nonrequired-mixed-archive
 ok 97 - scenario pass-nonrequired-mixed-archive
   ---
-  duration_ms: 4.600929
+  duration_ms: 4.723392
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-one-terminator
 ok 98 - scenario incomplete-tar-one-terminator
   ---
-  duration_ms: 4.95647
+  duration_ms: 4.381292
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-nonzero-padding
 ok 99 - scenario incomplete-tar-nonzero-padding
   ---
-  duration_ms: 4.385678
+  duration_ms: 5.418088
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-directory-payload
 ok 100 - scenario incomplete-tar-directory-payload
   ---
-  duration_ms: 4.483483
+  duration_ms: 4.40144
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-unsafe-directory
 ok 101 - scenario incomplete-tar-unsafe-directory
   ---
-  duration_ms: 4.548415
+  duration_ms: 4.837182
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-orphan-longname
 ok 102 - scenario incomplete-tar-orphan-longname
   ---
-  duration_ms: 4.552188
+  duration_ms: 4.559712
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-longname-before-directory
 ok 103 - scenario incomplete-tar-longname-before-directory
   ---
-  duration_ms: 5.607271
+  duration_ms: 4.469788
   type: 'test'
   ...
 # Subtest: scenario incomplete-tar-empty-size
 ok 104 - scenario incomplete-tar-empty-size
   ---
-  duration_ms: 5.066868
+  duration_ms: 6.118556
   type: 'test'
   ...
 # Subtest: every obligation is exercised by a scenario or an artifact
 ok 105 - every obligation is exercised by a scenario or an artifact
   ---
-  duration_ms: 0.494981
+  duration_ms: 0.614494
   type: 'test'
   ...
 # Subtest: CLI preserves 0/1/2/3 and rejects usage with 64
 ok 106 - CLI preserves 0/1/2/3 and rejects usage with 64
   ---
-  duration_ms: 496.212798
+  duration_ms: 472.189139
   type: 'test'
   ...
 # Subtest: tarball reader accepts system tar output
 ok 107 - tarball reader accepts system tar output
   ---
-  duration_ms: 19.49041
+  duration_ms: 13.406642
   type: 'test'
   ...
 # Subtest: scanner provenance header pins the frozen R11 source hash
 ok 108 - scanner provenance header pins the frozen R11 source hash
   ---
-  duration_ms: 0.62309
+  duration_ms: 0.64492
   type: 'test'
   ...
 # Subtest: generated tarball builder is readable by the scanner (synthetic path)
 ok 109 - generated tarball builder is readable by the scanner (synthetic path)
   ---
-  duration_ms: 1.47202
+  duration_ms: 1.544899
   type: 'test'
   ...
 # Subtest: CLI strict parsing and machine-readable pre-scan failures
 ok 110 - CLI strict parsing and machine-readable pre-scan failures
   ---
-  duration_ms: 450.057072
+  duration_ms: 443.287465
   type: 'test'
   ...
 # usage: node scan-leaks-qsp.mjs <dist> --spec <spec.json> [--mode acceptance|baseline] [--json out.json]
@@ -666,205 +666,205 @@ ok 110 - CLI strict parsing and machine-readable pre-scan failures
 # Subtest: gate: empty dist is INCOMPLETE, never PASS
 ok 111 - gate: empty dist is INCOMPLETE, never PASS
   ---
-  duration_ms: 5.409246
+  duration_ms: 4.766894
   type: 'test'
   ...
 # Subtest: gate: missing dist directory is INCOMPLETE
 ok 112 - gate: missing dist directory is INCOMPLETE
   ---
-  duration_ms: 3.848233
+  duration_ms: 1.680395
   type: 'test'
   ...
 # Subtest: gate: required artifact missing => FAIL naming the artifact
 ok 113 - gate: required artifact missing => FAIL naming the artifact
   ---
-  duration_ms: 4.787924
+  duration_ms: 2.635399
   type: 'test'
   ...
 # Subtest: gate: all-binary tree is INCOMPLETE (vacuous text coverage)
 ok 114 - gate: all-binary tree is INCOMPLETE (vacuous text coverage)
   ---
-  duration_ms: 2.046301
+  duration_ms: 1.098394
   type: 'test'
   ...
 # Subtest: gate: symlink in dist is INCOMPLETE unless explicitly allowed
 ok 115 - gate: symlink in dist is INCOMPLETE unless explicitly allowed
   ---
-  duration_ms: 6.256377
+  duration_ms: 2.012797
   type: 'test'
   ...
 # Subtest: gate: CLI propagates exit codes (entrypoint regression)
 ok 116 - gate: CLI propagates exit codes (entrypoint regression)
   ---
-  duration_ms: 72.853496
+  duration_ms: 69.755872
   type: 'test'
   ...
 # Subtest: D2.1 zero-byte required text file => FAIL, not scanned
 ok 117 - D2.1 zero-byte required text file => FAIL, not scanned
   ---
-  duration_ms: 1.667337
+  duration_ms: 1.595957
   type: 'test'
   ...
 # Subtest: D2.2 invalid spec: empty markers / unknown refs / bad surfaces => INCOMPLETE
 ok 118 - D2.2 invalid spec: empty markers / unknown refs / bad surfaces => INCOMPLETE
   ---
-  duration_ms: 0.900832
+  duration_ms: 0.800637
   type: 'test'
   ...
 # Subtest: D2.2b invalid mode => INCOMPLETE via scan(), 64 via CLI
 ok 119 - D2.2b invalid mode => INCOMPLETE via scan(), 64 via CLI
   ---
-  duration_ms: 71.07261
+  duration_ms: 70.297571
   type: 'test'
   ...
 # Subtest: D2.3 required file present but binary => not scanned => FAIL
 ok 120 - D2.3 required file present but binary => not scanned => FAIL
   ---
-  duration_ms: 2.824752
+  duration_ms: 1.506442
   type: 'test'
   ...
 # Subtest: D2.4 positive marker only on an unrelated surface => FAIL
 ok 121 - D2.4 positive marker only on an unrelated surface => FAIL
   ---
-  duration_ms: 1.642772
+  duration_ms: 1.681403
   type: 'test'
   ...
 # Subtest: D2.5 dist root symlink => INCOMPLETE
 ok 122 - D2.5 dist root symlink => INCOMPLETE
   ---
-  duration_ms: 0.740386
+  duration_ms: 0.712675
   type: 'test'
   ...
 # Subtest: D2.6 required_files absolute or escaping => spec INCOMPLETE
 ok 123 - D2.6 required_files absolute or escaping => spec INCOMPLETE
   ---
-  duration_ms: 0.396163
+  duration_ms: 0.371905
   type: 'test'
   ...
 # Subtest: D2.7 allow_symlinks cannot bypass scanning; escape => INCOMPLETE
 ok 124 - D2.7 allow_symlinks cannot bypass scanning; escape => INCOMPLETE
   ---
-  duration_ms: 2.605327
+  duration_ms: 2.48882
   type: 'test'
   ...
 # Subtest: D2.8 CLI rejects unknown flags => 64
 ok 125 - D2.8 CLI rejects unknown flags => 64
   ---
-  duration_ms: 69.982926
+  duration_ms: 74.970075
   type: 'test'
   ...
 # Subtest: D2.9 CLI invoked through a symlink still runs (entry regression)
 ok 126 - D2.9 CLI invoked through a symlink still runs (entry regression)
   ---
-  duration_ms: 84.853997
+  duration_ms: 81.180854
   type: 'test'
   ...
 # Subtest: D2.10 baseline expected hit missing => INCOMPLETE and named
 ok 127 - D2.10 baseline expected hit missing => INCOMPLETE and named
   ---
-  duration_ms: 1.142795
+  duration_ms: 2.985785
   type: 'test'
   ...
 # Subtest: D2.11 CLI covers all four exit codes on real invocations
 ok 128 - D2.11 CLI covers all four exit codes on real invocations
   ---
-  duration_ms: 254.431072
+  duration_ms: 360.244011
   type: 'test'
   ...
 # Subtest: negative: clean tree passes acceptance
 ok 129 - negative: clean tree passes acceptance
   ---
-  duration_ms: 7.301765
+  duration_ms: 18.226611
   type: 'test'
   ...
 # Subtest: positive: planted forbidden marker fails with exact file
 ok 130 - positive: planted forbidden marker fails with exact file
   ---
-  duration_ms: 2.691798
+  duration_ms: 3.748883
   type: 'test'
   ...
 # Subtest: sanity: must_appear marker missing => FAIL (scanner self-check for dead markers)
 ok 131 - sanity: must_appear marker missing => FAIL (scanner self-check for dead markers)
   ---
-  duration_ms: 1.072382
+  duration_ms: 1.041213
   type: 'test'
   ...
 # Subtest: allowed-public violation outside declared surfaces
 ok 132 - allowed-public violation outside declared surfaces
   ---
-  duration_ms: 1.16657
+  duration_ms: 1.165245
   type: 'test'
   ...
 # Subtest: gzip: marker inside inflated payload is found
 ok 133 - gzip: marker inside inflated payload is found
   ---
-  duration_ms: 2.867644
+  duration_ms: 2.596311
   type: 'test'
   ...
 # Subtest: coverage integrity: corrupt gzip => INCOMPLETE exit 2, never silent
 ok 134 - coverage integrity: corrupt gzip => INCOMPLETE exit 2, never silent
   ---
-  duration_ms: 2.819834
+  duration_ms: 2.149855
   type: 'test'
   ...
 # Subtest: coverage integrity: unreadable file => INCOMPLETE exit 2
 ok 135 - coverage integrity: unreadable file => INCOMPLETE exit 2
   ---
-  duration_ms: 1.51709
+  duration_ms: 1.154315
   type: 'test'
   ...
 # Subtest: binary: counted in coverage, not scanned; accounted_files matches total
 ok 136 - binary: counted in coverage, not scanned; accounted_files matches total
   ---
-  duration_ms: 1.65887
+  duration_ms: 1.273313
   type: 'test'
   ...
 # Subtest: baseline mode: expected failure => BASELINE exit 3; same tree acceptance => FAIL
 ok 137 - baseline mode: expected failure => BASELINE exit 3; same tree acceptance => FAIL
   ---
-  duration_ms: 3.27176
+  duration_ms: 2.356994
   type: 'test'
   ...
 # Subtest: mutation: empty checksum manifest cannot qualify
 ok 138 - mutation: empty checksum manifest cannot qualify
   ---
-  duration_ms: 14.810138
+  duration_ms: 15.701873
   type: 'test'
   ...
 # Subtest: mutation: omitted required checksum entry cannot qualify
 ok 139 - mutation: omitted required checksum entry cannot qualify
   ---
-  duration_ms: 31.060154
+  duration_ms: 30.304282
   type: 'test'
   ...
 # Subtest: mutation: missing scenario report cannot qualify
 ok 140 - mutation: missing scenario report cannot qualify
   ---
-  duration_ms: 28.678555
+  duration_ms: 27.93402
   type: 'test'
   ...
 # Subtest: mutation: missing test inventory cannot qualify
 ok 141 - mutation: missing test inventory cannot qualify
   ---
-  duration_ms: 23.234618
+  duration_ms: 31.303752
   type: 'test'
   ...
 # Subtest: mutation: omitted non-core evidence cannot qualify
 ok 142 - mutation: omitted non-core evidence cannot qualify
   ---
-  duration_ms: 26.265705
+  duration_ms: 37.867723
   type: 'test'
   ...
 # Subtest: mutation: extra manifest entry cannot qualify
 ok 143 - mutation: extra manifest entry cannot qualify
   ---
-  duration_ms: 23.544974
+  duration_ms: 37.236597
   type: 'test'
   ...
 # Subtest: mutation: malformed mandatory control produces structured non-PASS
 ok 144 - mutation: malformed mandatory control produces structured non-PASS
   ---
-  duration_ms: 3553.403154
+  duration_ms: 3127.350201
   type: 'test'
   ...
 1..144
@@ -875,4 +875,4 @@ ok 144 - mutation: malformed mandatory control produces structured non-PASS
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3867.910818
+# duration_ms 3457.861454
