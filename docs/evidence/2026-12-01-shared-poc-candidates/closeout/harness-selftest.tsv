@@ -1,6 +1,11 @@
 PASS	selftest-failure-propagates	exit=1
 PASS	selftest-missing-is-incomplete	exit=3
 PASS	selftest-unreadable-is-incomplete	exit=3
-PASS	selftest-hash-missing-is-incomplete	exit=3
-PASS	c3-time-selftest	0
-PASS	c3-publication-selftest	0
+PASS	selftest-grep-error-is-incomplete	exit=3
+PASS	selftest-missing-lock-fails	exit=1
+PASS	selftest-empty-lock-fails	exit=1
+PASS	selftest-omitted-lock-record-fails	exit=1
+PASS	selftest-extra-installed-entry-fails	exit=1
+PASS	selftest-extraction-failure-fails	exit=1
+PASS	qpkg-c1-time-selftest	0
+PASS	qpkg-c1-publication-selftest	0

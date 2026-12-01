@@ -1,5 +1,5 @@
 {
-  "date_utc": "2026-12-01T04:20:00Z",
+  "date_utc": "2026-12-01T13:50:00Z",
   "protocol_pins": { "node": "24.22.3", "npm": "11.19.1", "pnpm": "10.34.9", "astro": "7.4.13" },
   "observed": {
     "node": "24.22.3",
@@ -10,13 +10,24 @@
     "yaml_runtime_dependency": "2.9.1",
     "os": "Linux 7.0.0-44-generic x86_64"
   },
+  "artifacts": {
+    "historical": ["0.0.0-poc.1", "0.0.0-poc.2", "0.0.0-poc.3", "0.0.0-poc.4"],
+    "qualified_successors": ["0.0.0-poc.5", "0.0.0-poc.6"]
+  },
+  "q_fixture": {
+    "status": "ACCEPTED/FROZEN",
+    "commit": "0e108359228e834b7d15c85ad58161da1c86f6dd",
+    "tree_sha256": "3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5",
+    "sha256sums_sha256": "cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2"
+  },
   "mismatches": [
     "pnpm resolved 12.23.0 in the theme build shell; every packed-consumer install used pnpm 10.34.9",
     "musl, Windows, WebKit and Firefox are not exercised and remain NOT_VERIFIED"
   ],
   "notes": [
     "artifact hashes are pinned in poc/shared-poc/scripts/artifacts.lock",
-    "historical poc.1/poc.2 bytes are unchanged",
-    "successors poc.3/poc.4 are built from correction commit c2d8bc36"
+    "historical poc.1..poc.4 bytes are unchanged",
+    "Q-PKG successors poc.5/poc.6 are built from correction commit 8c59323",
+    "Q-SP and AUTH-08 remain independent"
   ]
 }

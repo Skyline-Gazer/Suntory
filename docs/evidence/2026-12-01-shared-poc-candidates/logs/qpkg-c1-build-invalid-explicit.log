@@ -1,0 +1,15 @@
+
+> build
+> astro build
+
+13:47:33 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+suntory-theme content tree rejected:
+[TIME_INVALID] path=content/posts/bad.md field=published fix=use YYYY-MM-DD or an explicit ISO timestamp
+  Location:
+    /home/ian/workspace/.spoc-work/verify-qpkg-c1/npm/node_modules/suntory-theme/src/content-tree.js:224:19
+  Stack trace:
+    at assertContentTree (file:///home/ian/workspace/.spoc-work/verify-qpkg-c1/npm/node_modules/suntory-theme/src/content-tree.js:224:19)
+    at hookFn (file:///home/ian/workspace/.spoc-work/verify-qpkg-c1/npm/node_modules/astro/dist/integrations/hooks.js:39:18)
+    at time.hook (file:///home/ian/workspace/.spoc-work/verify-qpkg-c1/npm/node_modules/astro/dist/integrations/hooks.js:36:53)
+    at runHookInternal (file:///home/ian/workspace/.spoc-work/verify-qpkg-c1/npm/node_modules/astro/dist/integrations/hooks.js:36:9)
+    at async AstroBuilder.setup (file:///home/ian/workspace/.spoc-work/verify-qpkg-c1/npm/node_modules/astro/dist/core/build/index.js:88:19)

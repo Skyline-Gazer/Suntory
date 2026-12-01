@@ -1,0 +1,71 @@
+{
+  "candidate": "Q-PKG C1 successor",
+  "package": {
+    "name": "suntory-theme",
+    "version": "0.0.0-poc.5"
+  },
+  "source_sha": "8c593235df6ea3fa20c339c99901943fed59fb27",
+  "source_tree_sha": "0ecad9e75bfea9c87978efa0e5d5ed4a3d77802d",
+  "built_at_utc": "2026-12-01T05:50:09.964Z",
+  "toolchain": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "astro_peer": "^7.4.13"
+  },
+  "tarball": {
+    "file": "/home/ian/workspace/Suntory-shared-poc/poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.5.tgz",
+    "sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+    "bytes": 17827
+  },
+  "package_manifest_sha256": "538cd991d87c443d404437fc727616ffbd13f3473db9cca9e506b8866a3b386f",
+  "runtime_dependencies": {
+    "yaml": "2.9.1"
+  },
+  "lockfile": "theme package has no lockfile; the consumer lockfile is captured per verification run",
+  "build_commands": [
+    "npm pack --json --pack-destination artifacts"
+  ],
+  "packed_files": [
+    "bin/cli.mjs",
+    "index.d.ts",
+    "index.js",
+    "package.json",
+    "src/collections.d.ts",
+    "src/collections.js",
+    "src/config.d.ts",
+    "src/config.js",
+    "src/content-tree.js",
+    "src/data.js",
+    "src/dates.js",
+    "src/identity.js",
+    "src/legacy.js",
+    "src/paths.js",
+    "src/publication.js",
+    "src/respond.js",
+    "src/routes/default/[...path].astro",
+    "src/routes/default/atom.xml.js",
+    "src/routes/default/llms-full.txt.js",
+    "src/routes/default/llms.txt.js",
+    "src/routes/default/posts/[...slug].md.js",
+    "src/routes/default/rss.xml.js",
+    "src/routes/default/sitemap.xml.js",
+    "src/routes/locale/[locale]/[...path].astro",
+    "src/routes/locale/[locale]/atom.xml.js",
+    "src/routes/locale/[locale]/llms-full.txt.js",
+    "src/routes/locale/[locale]/llms.txt.js",
+    "src/routes/locale/[locale]/posts/[...slug].md.js",
+    "src/routes/locale/[locale]/rss.xml.js",
+    "src/routes/locale/[locale]/sitemap.xml.js",
+    "src/slug.js",
+    "src/taxonomy.js",
+    "src/views/Archive.astro",
+    "src/views/Base.astro",
+    "src/views/Home.astro",
+    "src/views/Page.astro",
+    "src/views/Post.astro",
+    "src/views/Tag.astro",
+    "src/xml.js"
+  ],
+  "packed_entry_count": 39,
+  "provenance_class": "DISPOSABLE_SHARED_POC_CANDIDATE_NOT_A_PRODUCT_RELEASE"
+}

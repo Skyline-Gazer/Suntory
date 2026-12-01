@@ -1,0 +1,77 @@
+{
+  "candidate": "Q-PKG C2 successor",
+  "package": {
+    "name": "suntory-theme",
+    "version": "0.0.0-poc.6"
+  },
+  "derived_from": "Q-PKG C1 successor 0.0.0-poc.5 + c2/overrides overlay",
+  "source_sha": "8c593235df6ea3fa20c339c99901943fed59fb27",
+  "source_tree_sha": "598bd55d296b3e06647605b55308c45476892f9c",
+  "overlay_tree_sha": "9ec9a39ee714f3063602f30fcec63f3f51d242c1",
+  "built_at_utc": "2026-12-01T05:50:10.881Z",
+  "toolchain": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "astro_peer": "^7.4.13"
+  },
+  "tarball": {
+    "file": "/home/ian/workspace/Suntory-shared-poc/poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.6.tgz",
+    "sha256": "8ad22bc68619eb711fdd3243d5391d3ada1857dcf7b29423b998ba6b3470ad38",
+    "bytes": 17970
+  },
+  "package_manifest_sha256": "465b3f3ae85f08ce601b1aac23cd24e6dec8e4da5541894107bbf64ba131c2c0",
+  "deliberate_differences": [
+    "feeds.maxItems added; feeds.limit remains a deprecated alias with a warning",
+    "public projection exposes feeds.maxItems",
+    "version 0.0.0-poc.6"
+  ],
+  "overlay_files": [
+    "package.json",
+    "src/config.d.ts",
+    "src/config.js",
+    "src/respond.js"
+  ],
+  "packed_files": [
+    "bin/cli.mjs",
+    "index.d.ts",
+    "index.js",
+    "package.json",
+    "src/collections.d.ts",
+    "src/collections.js",
+    "src/config.d.ts",
+    "src/config.js",
+    "src/content-tree.js",
+    "src/data.js",
+    "src/dates.js",
+    "src/identity.js",
+    "src/legacy.js",
+    "src/paths.js",
+    "src/publication.js",
+    "src/respond.js",
+    "src/routes/default/[...path].astro",
+    "src/routes/default/atom.xml.js",
+    "src/routes/default/llms-full.txt.js",
+    "src/routes/default/llms.txt.js",
+    "src/routes/default/posts/[...slug].md.js",
+    "src/routes/default/rss.xml.js",
+    "src/routes/default/sitemap.xml.js",
+    "src/routes/locale/[locale]/[...path].astro",
+    "src/routes/locale/[locale]/atom.xml.js",
+    "src/routes/locale/[locale]/llms-full.txt.js",
+    "src/routes/locale/[locale]/llms.txt.js",
+    "src/routes/locale/[locale]/posts/[...slug].md.js",
+    "src/routes/locale/[locale]/rss.xml.js",
+    "src/routes/locale/[locale]/sitemap.xml.js",
+    "src/slug.js",
+    "src/taxonomy.js",
+    "src/views/Archive.astro",
+    "src/views/Base.astro",
+    "src/views/Home.astro",
+    "src/views/Page.astro",
+    "src/views/Post.astro",
+    "src/views/Tag.astro",
+    "src/xml.js"
+  ],
+  "packed_entry_count": 39,
+  "provenance_class": "DISPOSABLE_SHARED_POC_CANDIDATE_NOT_A_PRODUCT_RELEASE"
+}

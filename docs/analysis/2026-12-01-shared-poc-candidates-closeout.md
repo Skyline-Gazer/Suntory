@@ -10,6 +10,10 @@
 - Owner authority: OD-A `7297642050`/`7297679354`, OD-B `7297747807`, OD-C `7298057393`,
   OD-D `7298373514`, OD-E `7298788701`; authorization delta `7298974845`
 
+> **SUPERSEDED for Q-PKG qualification** by
+> `docs/analysis/2026-12-01-shared-poc-candidates-qpkg-final.md`.
+> Historical `poc.1`–`poc.4` remain preserved; Q-PKG C1/C2 successors are `poc.5`/`poc.6`.
+
 > Disposable candidate correction only. No product implementation, product branch change, research
 > archive change, Issue/Project mutation, C3 execution, formal SP gate, Gate B, SPEC freeze, release,
 > publish or merge. Candidate evidence is not security acceptance.
