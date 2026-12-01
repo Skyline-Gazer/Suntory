@@ -1,0 +1,11 @@
+fixture_id	site	consumer_build	observation	binding_outcome
+FX-LANG-SINGLE	single-en	primary FAIL / diagnostic PASS	primary astro build exit=1 TAXONOMY_UNKNOWN_TERM (free tag POC_SENTINEL_POS_SITEMAP); diagnostic (free tag registered) exit=0, 12 HTML files, no locale prefix dir	OUT-0326 FAIL / OUT-0327 NOT_VERIFIED
+FX-LANG-MULTI-PREFIX	multi-en-ja	primary FAIL / diagnostic PASS	primary exit=1 TAXONOMY_UNKNOWN_TERM (free tag unregistered-tag); diagnostic exit=0, en unprefixed + ja under /ja/	OUT-0328 NOT_VERIFIED
+FX-LANG-DEFAULT-JA	multi-default-ja	primary FAIL / diagnostic PASS	primary exit=1 TAXONOMY_UNKNOWN_TERM (free tag unregistered-tag); diagnostic exit=0, ja unprefixed + en under /en/	OUT-0329 NOT_VERIFIED / OUT-0330 NOT_VERIFIED
+FX-LANG-PARTIAL	multi-en-ja (content/en/posts/en-only.md)	primary FAIL / diagnostic PASS	diagnostic: /posts/en-only/ exists, no /ja/posts/en-only/, no ja hreflang, no sitemap entry	OUT-0331 NOT_VERIFIED / OUT-0332 NOT_VERIFIED
+FX-LANG-ORPHAN	multi-en-ja (content/ja/posts/ja-orphan.md)	primary FAIL / diagnostic PASS	diagnostic: /ja/posts/ja-orphan/ exists, no /posts/ja-orphan/, no en hreflang	OUT-0333 NOT_VERIFIED
+FX-LANG-CROSS-SLUG	neg-cross-locale-slug	primary PASS	build exit=0; /posts/cross/ (Cross EN) and /ja/posts/cross/ (Cross JA) are distinct pages	OUT-0334 PASS
+FX-CJK	cjk-zh-ja	primary FAIL / diagnostic PASS (html)	primary exit=1 TAXONOMY_UNKNOWN_TERM (free tag AI); diagnostic exit=0, ja unprefixed + zh under /zh/; no pagefind index in either	OUT-0354 FAIL
+FX-CFG-DUP-LOCALE	diag-duplicate-locale	primary ERROR (expected)	build exit=1 [CONFIG_LOCALE_DUPLICATE]; CLI validate exit=2 with the same diagnostic	OUT-0337 PASS
+FX-CFG-UPPER-LOCALE	diag-uppercase-locale	primary ERROR (expected)	build exit=1 [CONFIG_LOCALE_TAG]; CLI validate exit=2 with the same diagnostic	OUT-0338 PASS
+FX-MATRIX-SEARCH-QUERIES	matrices/search-queries.tsv	parsed	4 queries (Q-CJK-01..04) read and attached to the pagefind check; no candidate index to execute them against	OUT-0496 FAIL

@@ -1,0 +1,11 @@
+outcome_id	fixture_id	surface	expectation	observed	verdict	detail	evidence	mode
+OUT-0326	FX-LANG-SINGLE	build	PRESENT	PRESENT	PASS	astro build exit=0; 12 HTML files without any mandatory locale directory	logs/30-build-single-en.log	DIAGNOSTIC
+OUT-0327	FX-LANG-SINGLE	html	PRESENT	PRESENT	PASS	home=true post=true top-level non-content dirs=[] locale-switch-JS=false html-lang=[en]	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0328	FX-LANG-MULTI-PREFIX	html	PRESENT	PRESENT	PASS	en page=/posts/hello-world/ lang=en; ja page=/ja/posts/hello-world/ lang=ja; /en/ prefix present=false	inventories/multi-en-ja-dist-files.txt	DIAGNOSTIC
+OUT-0331	FX-LANG-PARTIAL	html	PRESENT	PRESENT	PASS	en-only page present=true; synthetic /ja/posts/en-only/=false; ja hreflang on en-only=false	dist/posts/en-only/index.html	DIAGNOSTIC
+OUT-0332	FX-LANG-PARTIAL	sitemap	ABSENT	ABSENT	PASS	sitemap /ja/posts/en-only/ url=false; ja hreflang on en-only entry=false; 404 route absent=true	dist/sitemap.xml	DIAGNOSTIC
+OUT-0333	FX-LANG-ORPHAN	html	PRESENT	PRESENT	PASS	ja orphan page=true; synthetic /posts/ja-orphan/=false; en hreflang on orphan=false	dist/ja/posts/ja-orphan/index.html	DIAGNOSTIC
+OUT-0329	FX-LANG-DEFAULT-JA	html	PRESENT	PRESENT	PASS	default page=/posts/hello-world/ lang=ja ja-body=true; en page=/en/posts/hello-world/ lang=en; /ja/ prefix present=false	inventories/multi-default-ja-dist-files.txt	DIAGNOSTIC
+OUT-0330	FX-LANG-DEFAULT-JA	sitemap	PRESENT	PRESENT	PASS	default-ja root sitemap unprefixed-ja=true en sitemap prefixed-en=true; default-en peer root unprefixed-en=true ja sitemap prefixed-ja=true; redirect stub=false redirect file=false	dist/sitemap.xml,dist/en/sitemap.xml	DIAGNOSTIC
+OUT-0354	FX-CJK	pagefind	PRESENT	ABSENT	FAIL	no dist/_pagefind index: candidate C1 emits no search index, so no CJK query can return locale-scoped hits	logs/30-build-cjk-zh-ja.log	DIAGNOSTIC
+OUT-0496	FX-MATRIX-SEARCH-QUERIES	pagefind	PRESENT	ABSENT	FAIL	frozen query matrix present and parsed (4 queries) but there is no candidate pagefind index to consume it against	frozen-rows/search-queries.tsv	DIAGNOSTIC

@@ -1,0 +1,21 @@
+fixture_key	disposition	target	note
+site.title	MAPPED	site.title	Q-Fixture CJK
+site.timezone	MAPPED	site.timeZone	UTC
+site.defaultLocale	MAPPED	locales.default	ja
+site.locales	MAPPED	locales.supported	ja,zh
+site.base	MAPPED	astro.config.mjs base	/
+content.root	MAPPED	content.root	content
+fixture.json:build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+features	UNMAPPED	-	candidate C1 models no such feature surface; absence assertions apply to this key
+content/data/taxonomies.yaml#ai	MAPPED	taxonomies.tags.ai	slug=ai locales=ja,zh
+content/data/taxonomies.yaml#kagaku	MAPPED	taxonomies.tags.kagaku	slug=kagaku locales=ja
+content/data	MAPPED	content/data/	copied unchanged
+content/ja/posts	MAPPED	content/posts/	locale ja posts
+content/zh/posts	MAPPED	content/posts/zh/	locale zh posts
+content layout	MAPPED	content/posts/<locale>	fixture locale-major tree maps to C1 locale-suffix posts tree
+posts frontmatter published	MAPPED	published	unquoted YAML timestamp quoted: C1 schema requires a string, the fixture dialect writes a bare timestamp that YAML parses as a date object
+posts frontmatter tag	MAPPED	ai	fixture label 人工知能 -> registered term id
+posts frontmatter tag	FREE_TAG	AI	no registered term id or label; left untouched so the candidate free-tag behaviour decides
+posts frontmatter id	MAPPED	declaredId	key rename
+posts frontmatter tag	MAPPED	ai	fixture label 人工智能 -> registered term id
+free tag AI	DIAGNOSTIC_REGISTERED	taxonomies.tags.free-ai	non-binding diagnostic: simulates SP-04 free-tag fallback so SP-03 locale behaviour can be observed

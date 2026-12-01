@@ -1,0 +1,56 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/neg-cross-locale-slug/primary' && npx astro build 2>&1 | tail -n 80
+17:27:03 [WARN] [suntory-theme] [CONTENT_PAGES_MISSING] path=content/pages expected=directory actual=absent fix=create it if the site has standalone pages
+17:27:03 [suntory-theme] suntory-theme 0.0.0-poc.5: 2 posts, 2 url ids, 14 routes
+17:27:04 [content] Syncing content
+17:27:04 [WARN] [glob-loader] The base directory "<WORK>/sites/neg-cross-locale-slug/primary/content/pages/" does not exist.
+17:27:04 [content] Synced content
+17:27:04 [types] Generated 1.23s
+17:27:04 [build] output: "static"
+17:27:04 [build] mode: "static"
+17:27:04 [build] directory: <WORK>/sites/neg-cross-locale-slug/primary/dist/
+17:27:04 [build] Collecting build info...
+17:27:04 [build] ✓ Completed in 1.34s.
+17:27:04 [build] Building static entrypoints...
+17:27:04 [vite] ✓ built in 376ms
+17:27:04 [vite] ✓ built in 38ms
+17:27:04 [build] Rearranging server assets...
+
+ generating static routes 
+17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:27:04   ├─ /atom.xml17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+10ms) 
+17:27:04   ├─ /llms-full.txt17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+7ms) 
+17:27:04   ├─ /llms.txt17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:27:04   ├─ /posts/cross.md17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:27:04   ├─ /rss.xml17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+5ms) 
+17:27:04   ├─ /sitemap.xml17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+17:27:04   ├─ /ja/atom.xml17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+17:27:04   ├─ /ja/llms-full.txt17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+17:27:04   ├─ /ja/llms.txt17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+17:27:04   ├─ /ja/posts/cross.md17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+17:27:04   ├─ /ja/rss.xml17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+17:27:04   ├─ /ja/sitemap.xml17:27:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+17:27:04   ├─ /ja/index.html (+11ms) 
+17:27:04   ├─ /ja/posts/cross/index.html (+3ms) 
+17:27:04   ├─ /ja/archive/index.html (+2ms) 
+17:27:04   ├─ /index.html (+2ms) 
+17:27:04   ├─ /posts/cross/index.html (+3ms) 
+17:27:04   ├─ /archive/index.html (+2ms) 
+17:27:04 ✓ Completed in 112ms.
+
+17:27:04 [build] ✓ Completed in 603ms.
+17:27:04 [build] 6 page(s) built in 1.94s
+17:27:04 [build] Complete!
+exit=0

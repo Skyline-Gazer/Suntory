@@ -1,0 +1,14 @@
+outcome_id	fixture_id	surface	expectation	observed	verdict	detail	evidence	mode
+OUT-0326	FX-LANG-SINGLE	build	PRESENT	ERROR	FAIL	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the single-language site does not build	logs/30-build-single-en.log	BINDING
+OUT-0327	FX-LANG-SINGLE	html	PRESENT	ABSENT	NOT_VERIFIED	no dist: the build failed, so no HTML surface exists to inspect	logs/30-build-single-en.log	BINDING
+OUT-0328	FX-LANG-MULTI-PREFIX	html	PRESENT	ABSENT	NOT_VERIFIED	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build, so the surface cannot be observed	logs/30-build-multi-en-ja.log	BINDING
+OUT-0331	FX-LANG-PARTIAL	html	PRESENT	ABSENT	NOT_VERIFIED	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build, so the surface cannot be observed	logs/30-build-multi-en-ja.log	BINDING
+OUT-0332	FX-LANG-PARTIAL	sitemap	ABSENT	ABSENT	NOT_VERIFIED	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build, so the surface cannot be observed	logs/30-build-multi-en-ja.log	BINDING
+OUT-0333	FX-LANG-ORPHAN	html	PRESENT	ABSENT	NOT_VERIFIED	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build, so the surface cannot be observed	logs/30-build-multi-en-ja.log	BINDING
+OUT-0329	FX-LANG-DEFAULT-JA	html	PRESENT	ABSENT	NOT_VERIFIED	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build	logs/30-build-multi-default-ja.log	BINDING
+OUT-0330	FX-LANG-DEFAULT-JA	sitemap	PRESENT	ABSENT	NOT_VERIFIED	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build	logs/30-build-multi-default-ja.log	BINDING
+OUT-0354	FX-CJK	pagefind	PRESENT	ABSENT	FAIL	no dist/_pagefind index: candidate C1 emits no search index, so no CJK query can return locale-scoped hits	logs/30-build-cjk-zh-ja.log	BINDING
+OUT-0496	FX-MATRIX-SEARCH-QUERIES	pagefind	PRESENT	ABSENT	FAIL	frozen query matrix present and parsed (4 queries) but there is no candidate pagefind index to consume it against	frozen-rows/search-queries.tsv	BINDING
+OUT-0334	FX-LANG-CROSS-SLUG	build	PRESENT	PRESENT	PASS	build exit=0; /posts/cross/=true title=Cross EN; /ja/posts/cross/=true title=Cross JA; distinct=true	inventories/neg-cross-locale-slug-dist-files.txt	BINDING
+OUT-0337	FX-CFG-DUP-LOCALE	build	ERROR	ERROR	PASS	astro build exit=1; diagnostic CONFIG_LOCALE_DUPLICATE present=true	logs/30-build-diag-duplicate-locale.log	BINDING
+OUT-0338	FX-CFG-UPPER-LOCALE	build	ERROR	ERROR	PASS	astro build exit=1; diagnostic CONFIG_LOCALE_TAG present=true	logs/30-build-diag-uppercase-locale.log	BINDING

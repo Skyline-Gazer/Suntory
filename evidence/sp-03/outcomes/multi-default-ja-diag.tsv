@@ -1,0 +1,3 @@
+outcome_id	fixture_id	surface	expectation	observed	verdict	detail	evidence	mode
+OUT-0329	FX-LANG-DEFAULT-JA	html	PRESENT	PRESENT	PASS	default page=/posts/hello-world/ lang=ja ja-body=true; en page=/en/posts/hello-world/ lang=en; /ja/ prefix present=false	inventories/multi-default-ja-dist-files.txt	DIAGNOSTIC
+OUT-0330	FX-LANG-DEFAULT-JA	sitemap	PRESENT	PRESENT	PASS	default-ja root sitemap unprefixed-ja=true en sitemap prefixed-en=true; default-en peer root unprefixed-en=true ja sitemap prefixed-ja=true; redirect stub=false redirect file=false	dist/sitemap.xml,dist/en/sitemap.xml	DIAGNOSTIC

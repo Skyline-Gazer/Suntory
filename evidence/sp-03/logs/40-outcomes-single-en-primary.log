@@ -1,0 +1,5 @@
++ node <REPO>/evidence/sp-03/harness/check-outcomes.mjs --site single-en --dist <WORK>/sites/single-en/primary/dist --build-exit 1 --log <REPO>/evidence/sp-03/logs/30-build-single-en-primary.log --mode BINDING --peer-dist <WORK>/sites/multi-en-ja/primary/dist --matrix <REPO>/evidence/sp-03/frozen-rows/search-queries.tsv --out <REPO>/evidence/sp-03/outcomes/single-en-primary.tsv
+single-en BINDING: 2 outcomes -> Suntory/evidence/sp-03/outcomes/single-en-primary.tsv
+  FAIL	OUT-0326	build	PRESENT	ERROR
+  NOT_VERIFIED	OUT-0327	html	PRESENT	ABSENT
+exit=0

@@ -1,0 +1,3 @@
+outcome_id	fixture_id	surface	expectation	observed	verdict	detail	evidence	mode
+OUT-0354	FX-CJK	pagefind	PRESENT	ABSENT	FAIL	no dist/_pagefind index: candidate C1 emits no search index, so no CJK query can return locale-scoped hits	logs/30-build-cjk-zh-ja.log	BINDING
+OUT-0496	FX-MATRIX-SEARCH-QUERIES	pagefind	PRESENT	ABSENT	FAIL	frozen query matrix present and parsed (4 queries) but there is no candidate pagefind index to consume it against	frozen-rows/search-queries.tsv	BINDING

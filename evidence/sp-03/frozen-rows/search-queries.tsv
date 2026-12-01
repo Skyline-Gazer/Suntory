@@ -1,0 +1,5 @@
+query_id	locale	query	expected_hits	isolation
+Q-CJK-01	ja	人工知能	ja only	zero zh hits
+Q-CJK-02	zh	人工智能	zh only	zero ja hits
+Q-CJK-03	ja	AI	ja content	no cross-locale body copy
+Q-CJK-04	zh	机器学习	zh only	zero ja hits

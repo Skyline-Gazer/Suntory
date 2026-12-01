@@ -1,0 +1,79 @@
+PASS	frozen-qpkg-sums	SHA256SUMS: all entries OK (271)	logs/00-qpkg-sha256sums.log
+PASS	frozen-fixture-sums	SHA256SUMS: all entries OK (671)	logs/01-fixture-sums.log
+PASS	frozen-fixture-sums-digest	SHA256SUMS sha256=cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	logs/01-fixture-sums.log
+PASS	frozen-fixture-tree-digest	tree digest 3caa8c1e... files=642 symlinks=5	logs/02-fixture-tree-digest.log
+PASS	frozen-c1-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	logs/03-c1-sha256.log
+NOT_VERIFIED	frozen-qsp-scanner	Q-SP tree not provided; SP-03 register row declares security_acceptance_binding=NONE	-
+PASS	install-single-en-primary	packed install exit=0	logs/20-install-single-en-primary.log
+PASS	installed-version-single-en-primary	0.0.0-poc.5	logs/20-install-single-en-primary.log
+PASS	map-single-en-primary	fixture dialect mapped to C1 SPEC	mapping/single-en-primary.tsv
+FAIL	build-single-en-primary	astro build exit=1	logs/30-build-single-en-primary.log
+FAIL	cli-validate-single-en-primary	validate exit=2	logs/31-cli-validate-single-en-primary.log
+PASS	install-multi-en-ja-primary	packed install exit=0	logs/20-install-multi-en-ja-primary.log
+PASS	installed-version-multi-en-ja-primary	0.0.0-poc.5	logs/20-install-multi-en-ja-primary.log
+PASS	map-multi-en-ja-primary	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-primary.tsv
+FAIL	build-multi-en-ja-primary	astro build exit=1	logs/30-build-multi-en-ja-primary.log
+FAIL	cli-validate-multi-en-ja-primary	validate exit=2	logs/31-cli-validate-multi-en-ja-primary.log
+PASS	install-multi-default-ja-primary	packed install exit=0	logs/20-install-multi-default-ja-primary.log
+PASS	installed-version-multi-default-ja-primary	0.0.0-poc.5	logs/20-install-multi-default-ja-primary.log
+PASS	map-multi-default-ja-primary	fixture dialect mapped to C1 SPEC	mapping/multi-default-ja-primary.tsv
+FAIL	build-multi-default-ja-primary	astro build exit=1	logs/30-build-multi-default-ja-primary.log
+FAIL	cli-validate-multi-default-ja-primary	validate exit=2	logs/31-cli-validate-multi-default-ja-primary.log
+PASS	install-cjk-zh-ja-primary	packed install exit=0	logs/20-install-cjk-zh-ja-primary.log
+PASS	installed-version-cjk-zh-ja-primary	0.0.0-poc.5	logs/20-install-cjk-zh-ja-primary.log
+PASS	map-cjk-zh-ja-primary	fixture dialect mapped to C1 SPEC	mapping/cjk-zh-ja-primary.tsv
+FAIL	build-cjk-zh-ja-primary	astro build exit=1	logs/30-build-cjk-zh-ja-primary.log
+FAIL	cli-validate-cjk-zh-ja-primary	validate exit=2	logs/31-cli-validate-cjk-zh-ja-primary.log
+PASS	install-neg-cross-locale-slug-primary	packed install exit=0	logs/20-install-neg-cross-locale-slug-primary.log
+PASS	installed-version-neg-cross-locale-slug-primary	0.0.0-poc.5	logs/20-install-neg-cross-locale-slug-primary.log
+PASS	map-neg-cross-locale-slug-primary	fixture dialect mapped to C1 SPEC	mapping/neg-cross-locale-slug-primary.tsv
+PASS	build-neg-cross-locale-slug-primary	astro build exit=0	logs/30-build-neg-cross-locale-slug-primary.log
+PASS	cli-validate-neg-cross-locale-slug-primary	validate exit=0	logs/31-cli-validate-neg-cross-locale-slug-primary.log
+PASS	install-diag-duplicate-locale-primary	packed install exit=0	logs/20-install-diag-duplicate-locale-primary.log
+PASS	installed-version-diag-duplicate-locale-primary	0.0.0-poc.5	logs/20-install-diag-duplicate-locale-primary.log
+PASS	map-diag-duplicate-locale-primary	fixture dialect mapped to C1 SPEC	mapping/diag-duplicate-locale-primary.tsv
+PASS	build-diag-duplicate-locale-primary	astro build rejected the input with exit=1 (expected fail-closed)	logs/30-build-diag-duplicate-locale-primary.log
+PASS	cli-validate-diag-duplicate-locale-primary	validate exit=2 with actionable diagnostic	logs/31-cli-validate-diag-duplicate-locale-primary.log
+PASS	install-diag-uppercase-locale-primary	packed install exit=0	logs/20-install-diag-uppercase-locale-primary.log
+PASS	installed-version-diag-uppercase-locale-primary	0.0.0-poc.5	logs/20-install-diag-uppercase-locale-primary.log
+PASS	map-diag-uppercase-locale-primary	fixture dialect mapped to C1 SPEC	mapping/diag-uppercase-locale-primary.tsv
+PASS	build-diag-uppercase-locale-primary	astro build rejected the input with exit=1 (expected fail-closed)	logs/30-build-diag-uppercase-locale-primary.log
+PASS	cli-validate-diag-uppercase-locale-primary	validate exit=2 with actionable diagnostic	logs/31-cli-validate-diag-uppercase-locale-primary.log
+PASS	install-single-en-diag	packed install exit=0	logs/20-install-single-en-diag.log
+PASS	installed-version-single-en-diag	0.0.0-poc.5	logs/20-install-single-en-diag.log
+PASS	map-single-en-diag	fixture dialect mapped to C1 SPEC	mapping/single-en-diag.tsv
+PASS	build-single-en-diag	astro build exit=0	logs/30-build-single-en-diag.log
+PASS	install-multi-en-ja-diag	packed install exit=0	logs/20-install-multi-en-ja-diag.log
+PASS	installed-version-multi-en-ja-diag	0.0.0-poc.5	logs/20-install-multi-en-ja-diag.log
+PASS	map-multi-en-ja-diag	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-diag.tsv
+PASS	build-multi-en-ja-diag	astro build exit=0	logs/30-build-multi-en-ja-diag.log
+PASS	install-multi-default-ja-diag	packed install exit=0	logs/20-install-multi-default-ja-diag.log
+PASS	installed-version-multi-default-ja-diag	0.0.0-poc.5	logs/20-install-multi-default-ja-diag.log
+PASS	map-multi-default-ja-diag	fixture dialect mapped to C1 SPEC	mapping/multi-default-ja-diag.tsv
+PASS	build-multi-default-ja-diag	astro build exit=0	logs/30-build-multi-default-ja-diag.log
+PASS	install-cjk-zh-ja-diag	packed install exit=0	logs/20-install-cjk-zh-ja-diag.log
+PASS	installed-version-cjk-zh-ja-diag	0.0.0-poc.5	logs/20-install-cjk-zh-ja-diag.log
+PASS	map-cjk-zh-ja-diag	fixture dialect mapped to C1 SPEC	mapping/cjk-zh-ja-diag.tsv
+PASS	build-cjk-zh-ja-diag	astro build exit=0	logs/30-build-cjk-zh-ja-diag.log
+FAIL	OUT-0326	PRESENT on build observed ERROR (astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the single-language site does not build)	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0327	no dist: the build failed, so no HTML surface exists to inspect	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0328	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build, so the surface cannot be observed	logs/30-build-multi-en-ja.log
+NOT_VERIFIED	OUT-0331	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build, so the surface cannot be observed	logs/30-build-multi-en-ja.log
+NOT_VERIFIED	OUT-0332	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build, so the surface cannot be observed	logs/30-build-multi-en-ja.log
+NOT_VERIFIED	OUT-0333	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build, so the surface cannot be observed	logs/30-build-multi-en-ja.log
+NOT_VERIFIED	OUT-0329	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build	logs/30-build-multi-default-ja.log
+NOT_VERIFIED	OUT-0330	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build	logs/30-build-multi-default-ja.log
+FAIL	OUT-0354	PRESENT on pagefind observed ABSENT (no dist/_pagefind index: candidate C1 emits no search index, so no CJK query can return locale-scoped hits)	logs/30-build-cjk-zh-ja.log
+FAIL	OUT-0496	PRESENT on pagefind observed ABSENT (frozen query matrix present and parsed (4 queries) but there is no candidate pagefind index to consume it against)	frozen-rows/search-queries.tsv
+PASS	OUT-0334	PRESENT on build observed PRESENT (build exit=0; /posts/cross/=true title=Cross EN; /ja/posts/cross/=true title=Cross JA; distinct=true)	inventories/neg-cross-locale-slug-dist-files.txt
+PASS	OUT-0337	ERROR on build observed ERROR (astro build exit=1; diagnostic CONFIG_LOCALE_DUPLICATE present=true)	logs/30-build-diag-duplicate-locale.log
+PASS	OUT-0338	ERROR on build observed ERROR (astro build exit=1; diagnostic CONFIG_LOCALE_TAG present=true)	logs/30-build-diag-uppercase-locale.log
+FAIL	gate-pagefind-integration	candidate source contains no pagefind/search integration; the required search surface cannot exist	logs/41-gate-surface.txt
+FAIL	gate-ui-dictionary	candidate source has no UI dictionary/i18n layer; minimum_sufficient_scope requires a UI dictionary across all configured locales	logs/41-gate-surface.txt
+FAIL	gate-ui-hardcoded-english	candidate views contain hard-coded English UI copy (Archive / llms.txt / Tag:)	logs/41-gate-surface.txt
+PASS	nc1-tampered-candidate	digest check rejects a changed byte	controls.tsv
+PASS	nc2-fake-url-detected	OUT-0332 detector notices a fake missing-translation URL	controls.tsv
+PASS	nc3-synthetic-page-detected	OUT-0331 detector notices a synthetic counterpart	controls.tsv
+PASS	nc4-default-prefix-detected	OUT-0328 detector notices a prefixed default locale	controls.tsv
+PASS	nc5-duplicate-locale-detected	OUT-0337 detector notices an accepted duplicate locale	controls.tsv
+PASS	nc6-pagefind-sensitivity	OUT-0354 detector is sensitive to index presence	controls.tsv

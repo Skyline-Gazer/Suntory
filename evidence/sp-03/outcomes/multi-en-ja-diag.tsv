@@ -1,0 +1,5 @@
+outcome_id	fixture_id	surface	expectation	observed	verdict	detail	evidence	mode
+OUT-0328	FX-LANG-MULTI-PREFIX	html	PRESENT	PRESENT	PASS	en page=/posts/hello-world/ lang=en; ja page=/ja/posts/hello-world/ lang=ja; /en/ prefix present=false	inventories/multi-en-ja-dist-files.txt	DIAGNOSTIC
+OUT-0331	FX-LANG-PARTIAL	html	PRESENT	PRESENT	PASS	en-only page present=true; synthetic /ja/posts/en-only/=false; ja hreflang on en-only=false	dist/posts/en-only/index.html	DIAGNOSTIC
+OUT-0332	FX-LANG-PARTIAL	sitemap	ABSENT	ABSENT	PASS	sitemap /ja/posts/en-only/ url=false; ja hreflang on en-only entry=false; 404 route absent=true	dist/sitemap.xml	DIAGNOSTIC
+OUT-0333	FX-LANG-ORPHAN	html	PRESENT	PRESENT	PASS	ja orphan page=true; synthetic /posts/ja-orphan/=false; en hreflang on orphan=false	dist/ja/posts/ja-orphan/index.html	DIAGNOSTIC

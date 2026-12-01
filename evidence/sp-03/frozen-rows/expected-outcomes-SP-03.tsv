@@ -1,0 +1,14 @@
+outcome_id	fixture_id	surface	expectation	detail	authority_ref	status	gates
+OUT-0326	FX-LANG-SINGLE	build	PRESENT	single-language site builds without mandatory locale directories	AUTH-ICR-OD-02	APPROVED	SP-03
+OUT-0327	FX-LANG-SINGLE	html	PRESENT	default locale unprefixed; no extra locale routes or JS	AUTH-ICR-OD-02	APPROVED	SP-03
+OUT-0328	FX-LANG-MULTI-PREFIX	html	PRESENT	default en unprefixed; ja under /ja/	AUTH-ICR-OD-02	APPROVED	SP-03
+OUT-0329	FX-LANG-DEFAULT-JA	html	PRESENT	configured default ja unprefixed; en under /en/; never hard-code en or zh	AUTH-OD-B-7297747807	APPROVED	SP-03
+OUT-0330	FX-LANG-DEFAULT-JA	sitemap	PRESENT	changing the configured default locale is a URL migration, not a silent redirect	AUTH-OD-B-7297747807	APPROVED	SP-03,SP-04
+OUT-0331	FX-LANG-PARTIAL	html	PRESENT	translation pair missing one side: no synthetic alternate page	AUTH-ICR-OD-02	APPROVED	SP-03
+OUT-0332	FX-LANG-PARTIAL	sitemap	ABSENT	missing translation is 404 or approved opt-in; no fake hreflang	AUTH-ICR-OD-02	APPROVED	SP-03
+OUT-0333	FX-LANG-ORPHAN	html	PRESENT	orphan translationKey produces no fake counterpart	AUTH-ICR-OD-02	APPROVED	SP-03
+OUT-0334	FX-LANG-CROSS-SLUG	build	PRESENT	same slug in different locales is legal when pages are distinct	AUTH-ICR-IDENTITY-cross_locale_same_slug	APPROVED	SP-03,SP-04
+OUT-0337	FX-CFG-DUP-LOCALE	build	ERROR	duplicate locale is fatal	AUTH-ICR-DIAG-D-10	APPROVED	SP-03,SP-12
+OUT-0338	FX-CFG-UPPER-LOCALE	build	ERROR	uppercase locale code is rejected	AUTH-ICR-DIAG-D-10	APPROVED	SP-03,SP-12
+OUT-0354	FX-CJK	pagefind	PRESENT	CJK query returns only its own locale; zero cross-locale hits	AUTH-ICR-OD-02	APPROVED	SP-03
+OUT-0496	FX-MATRIX-SEARCH-QUERIES	pagefind	PRESENT	CJK query matrix is present and consumed by SP-03	AUTH-ICR-OD-02	APPROVED	SP-03
