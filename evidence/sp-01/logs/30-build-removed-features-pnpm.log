@@ -1,0 +1,41 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/removed-features/pnpm' && npx astro build 2>&1 | tail -n 60
+16:49:33 [WARN] [suntory-theme] [CONTENT_PAGES_MISSING] path=content/pages expected=directory actual=absent fix=create it if the site has standalone pages
+16:49:33 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+16:49:34 [content] Syncing content
+16:49:34 [WARN] [glob-loader] The base directory "<WORK>/sites/removed-features/pnpm/content/pages/" does not exist.
+16:49:34 [content] Synced content
+16:49:34 [types] Generated 979ms
+16:49:34 [build] output: "static"
+16:49:34 [build] mode: "static"
+16:49:34 [build] directory: <WORK>/sites/removed-features/pnpm/dist/
+16:49:34 [build] Collecting build info...
+16:49:34 [build] ✓ Completed in 1.07s.
+16:49:34 [build] Building static entrypoints...
+16:49:35 [vite] ✓ built in 351ms
+16:49:35 [vite] ✓ built in 23ms
+16:49:35 [build] Rearranging server assets...
+
+ generating static routes 
+16:49:35 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+16:49:35 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+16:49:35   ├─ /atom.xml16:49:35 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+9ms) 
+16:49:35   ├─ /llms-full.txt16:49:35 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+16:49:35   ├─ /llms.txt16:49:35 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+16:49:35   ├─ /posts/public.md16:49:35 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+16:49:35   ├─ /rss.xml16:49:35 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+16:49:35   ├─ /sitemap.xml16:49:35 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+16:49:35   ├─ /index.html (+8ms) 
+16:49:35   ├─ /posts/public/index.html (+3ms) 
+16:49:35   ├─ /archive/index.html (+3ms) 
+16:49:35 ✓ Completed in 77ms.
+
+16:49:35 [build] ✓ Completed in 525ms.
+16:49:35 [build] 3 page(s) built in 1.59s
+16:49:35 [build] Complete!
+exit=0

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "identified_by": "THEB-4",
+    "issue_id": "01a230a7-542c-7865-823d-bd6ab7508692",
+    "graph_nodes": ["SP-01-START", "SP-01-EXECUTED"],
+    "graph_edges": ["E066"],
+    "agent": "Suntory Executor (36e9ad7e-5af6-4f7d-a157-23e337445990)",
+    "executed_at_utc": "2026-12-01T16:35:00Z"
+  },
+  "runtime": {
+    "hostname": "DevBox",
+    "kernel": "Linux 7.0.0-44-generic x86_64",
+    "model": "group/free-deepseek[1m]",
+    "multica_cli": "0.13.0 (commit 35b54a374, built 2026-11-25T10:20:04Z)",
+    "claude_code": "2.1.326"
+  },
+  "toolchain": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "pnpm": "12.23.0",
+    "astro": "7.4.13",
+    "typescript": "6.0.3",
+    "python3": "3.12 (fixture tree digest cross-check)"
+  },
+  "worktree": {
+    "branch": "sp-01-poc",
+    "base_commit": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+    "base_branch": "dev",
+    "worktree_path": "<WORKTREE>",
+    "independent_worktree": true
+  },
+  "frozen_inputs": {
+    "q_fixture": {
+      "branch": "research/shared-poc-q-fixture",
+      "commit": "0e108359228e834b7d15c85ad58161da1c86f6dd",
+      "tree_sha256": "3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5",
+      "sha256sums_sha256": "cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2",
+      "files": 642,
+      "symlinks": 5,
+      "verification": "sha256sum -c SHA256SUMS exit 0; tree digest recomputed with validate_fixtures.py algorithm"
+    },
+    "q_pkg": {
+      "branch": "research/shared-poc-candidates",
+      "commit": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+      "artifact_freeze": "c7e31f8e7978183a42d42cf231c9af26d3f2a788",
+      "c1_tarball": "docs/evidence/2026-12-01-shared-poc-candidates/artifacts/suntory-theme-0.0.0-poc.5.tgz",
+      "c1_sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+      "c1_bytes": 17827,
+      "verification": "sha256sum -c SHA256SUMS exit 0 (271 entries)"
+    },
+    "q_sp_v7": {
+      "branch": "research/shared-poc-q-sp",
+      "commit": "8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68",
+      "scanner_sha256": "8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984",
+      "consumed": false,
+      "note": "SP-01 has no scanner obligation; digest recorded for input-integrity only"
+    },
+    "product_dev": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+    "product_main_frozen": "9df2a1a2ebe895c277ea267434476acff7758fd6"
+  }
+}

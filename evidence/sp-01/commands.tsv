@@ -1,0 +1,51 @@
+phase	command	exit_code	log
+frozen	bash -c cd '<Q-PKG>' && sha256sum -c SHA256SUMS	0	logs/00-qpkg-sha256sums.log
+frozen	bash -c cd '<Q-FIXTURE>' && sha256sum -c SHA256SUMS	0	logs/01-fixture-sums.log
+frozen	node <REPO>/evidence/sp-01/harness/tree-digest.mjs --root <Q-FIXTURE>	0	logs/02-fixture-tree-digest.log
+frozen	sha256sum <Q-PKG>/artifacts/suntory-theme-0.0.0-poc.5.tgz	0	logs/03-c1-sha256.log
+tarball	bash -c tar -tzf '<Q-PKG>/artifacts/suntory-theme-0.0.0-poc.5.tgz' | sort > '<REPO>/evidence/sp-01/tarball/listing.txt' && wc -l < '<REPO>/evidence/sp-01/tarball/listing.txt'	0	logs/10-tarball-listing.log
+tarball	node <REPO>/evidence/sp-01/harness/check-tarball.mjs --tgz <Q-PKG>/artifacts/suntory-theme-0.0.0-poc.5.tgz --listing <REPO>/evidence/sp-01/tarball/listing.txt --product-package <REPO>/package.json --out <REPO>/evidence/sp-01/tarball	1	logs/11-tarball-check.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/npm' && npm install --no-audit --no-fund 2>&1 | tail -n 60	0	logs/20-install-optional-off-npm.log
+map	node <REPO>/evidence/sp-01/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/optional-off --consumer <WORK>/sites/optional-off/npm --report <REPO>/evidence/sp-01/mapping/optional-off-npm.tsv	0	logs/21-map-optional-off-npm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/npm' && npx astro build 2>&1 | tail -n 60	0	logs/30-build-optional-off-npm.log
+cli-version	bash -c cd '<WORK>/sites/optional-off/npm' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-optional-off-npm.log
+cli-validate	bash -c cd '<WORK>/sites/optional-off/npm' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/32-cli-validate-optional-off-npm.log
+check	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/npm' && npx astro check 2>&1 | tail -n 40	0	logs/33-check-optional-off-npm.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/removed-features/npm' && npm install --no-audit --no-fund 2>&1 | tail -n 60	0	logs/20-install-removed-features-npm.log
+map	node <REPO>/evidence/sp-01/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/removed-features --consumer <WORK>/sites/removed-features/npm --report <REPO>/evidence/sp-01/mapping/removed-features-npm.tsv	0	logs/21-map-removed-features-npm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/removed-features/npm' && npx astro build 2>&1 | tail -n 60	0	logs/30-build-removed-features-npm.log
+cli-version	bash -c cd '<WORK>/sites/removed-features/npm' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-removed-features-npm.log
+cli-validate	bash -c cd '<WORK>/sites/removed-features/npm' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/32-cli-validate-removed-features-npm.log
+check	bash -c set -o pipefail; cd '<WORK>/sites/removed-features/npm' && npx astro check 2>&1 | tail -n 40	0	logs/33-check-removed-features-npm.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/single-en/npm' && npm install --no-audit --no-fund 2>&1 | tail -n 60	0	logs/20-install-single-en-npm.log
+map	node <REPO>/evidence/sp-01/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/single-en --consumer <WORK>/sites/single-en/npm --report <REPO>/evidence/sp-01/mapping/single-en-npm.tsv	0	logs/21-map-single-en-npm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/single-en/npm' && npx astro build 2>&1 | tail -n 60	1	logs/30-build-single-en-npm.log
+cli-version	bash -c cd '<WORK>/sites/single-en/npm' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-single-en-npm.log
+check	bash -c set -o pipefail; cd '<WORK>/sites/single-en/npm' && npx astro check 2>&1 | tail -n 40	1	logs/33-check-single-en-npm.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/npm' && npm install --no-audit --no-fund 2>&1 | tail -n 60	0	logs/20-install-multi-en-ja-npm.log
+map	node <REPO>/evidence/sp-01/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/multi-en-ja --consumer <WORK>/sites/multi-en-ja/npm --report <REPO>/evidence/sp-01/mapping/multi-en-ja-npm.tsv	0	logs/21-map-multi-en-ja-npm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/npm' && npx astro build 2>&1 | tail -n 60	1	logs/30-build-multi-en-ja-npm.log
+cli-version	bash -c cd '<WORK>/sites/multi-en-ja/npm' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-multi-en-ja-npm.log
+check	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/npm' && npx astro check 2>&1 | tail -n 40	1	logs/33-check-multi-en-ja-npm.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/upgrade/npm' && npm install --no-audit --no-fund 2>&1 | tail -n 60	0	logs/20-install-upgrade-npm.log
+map	node <REPO>/evidence/sp-01/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/upgrade --consumer <WORK>/sites/upgrade/npm --report <REPO>/evidence/sp-01/mapping/upgrade-npm.tsv	0	logs/21-map-upgrade-npm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/upgrade/npm' && npx astro build 2>&1 | tail -n 60	0	logs/30-build-upgrade-npm.log
+cli-version	bash -c cd '<WORK>/sites/upgrade/npm' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-upgrade-npm.log
+cli-validate	bash -c cd '<WORK>/sites/upgrade/npm' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/32-cli-validate-upgrade-npm.log
+check	bash -c set -o pipefail; cd '<WORK>/sites/upgrade/npm' && npx astro check 2>&1 | tail -n 40	0	logs/33-check-upgrade-npm.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/pnpm' && pnpm install --reporter=append-only 2>&1 | tail -n 60	0	logs/20-install-optional-off-pnpm.log
+map	node <REPO>/evidence/sp-01/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/optional-off --consumer <WORK>/sites/optional-off/pnpm --report <REPO>/evidence/sp-01/mapping/optional-off-pnpm.tsv	0	logs/21-map-optional-off-pnpm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/pnpm' && npx astro build 2>&1 | tail -n 60	0	logs/30-build-optional-off-pnpm.log
+cli-version	bash -c cd '<WORK>/sites/optional-off/pnpm' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-optional-off-pnpm.log
+cli-validate	bash -c cd '<WORK>/sites/optional-off/pnpm' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/32-cli-validate-optional-off-pnpm.log
+check	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/pnpm' && npx astro check 2>&1 | tail -n 40	0	logs/33-check-optional-off-pnpm.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/removed-features/pnpm' && pnpm install --reporter=append-only 2>&1 | tail -n 60	0	logs/20-install-removed-features-pnpm.log
+map	node <REPO>/evidence/sp-01/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/removed-features --consumer <WORK>/sites/removed-features/pnpm --report <REPO>/evidence/sp-01/mapping/removed-features-pnpm.tsv	0	logs/21-map-removed-features-pnpm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/removed-features/pnpm' && npx astro build 2>&1 | tail -n 60	0	logs/30-build-removed-features-pnpm.log
+cli-version	bash -c cd '<WORK>/sites/removed-features/pnpm' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-removed-features-pnpm.log
+cli-validate	bash -c cd '<WORK>/sites/removed-features/pnpm' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/32-cli-validate-removed-features-pnpm.log
+check	bash -c set -o pipefail; cd '<WORK>/sites/removed-features/pnpm' && npx astro check 2>&1 | tail -n 40	0	logs/33-check-removed-features-pnpm.log
+outcomes	node <REPO>/evidence/sp-01/harness/check-outcomes.mjs --outcome-set optional-off --dist <WORK>/sites/optional-off/npm/dist --build-exit 0 --log <REPO>/evidence/sp-01/logs/30-build-optional-off-npm.log --cache <WORK>/sites/optional-off/npm/node_modules/.astro --expect-html Public With Optional Off --out <REPO>/evidence/sp-01/outcomes/optional-off-npm.tsv	0	logs/40-outcomes-optional-off-npm.log
+outcomes	node <REPO>/evidence/sp-01/harness/check-outcomes.mjs --outcome-set removed-features --dist <WORK>/sites/removed-features/npm/dist --build-exit 0 --log <REPO>/evidence/sp-01/logs/30-build-removed-features-npm.log --cache <WORK>/sites/removed-features/npm/node_modules/.astro --expect-html Public After Removals --out <REPO>/evidence/sp-01/outcomes/removed-features-npm.tsv	0	logs/40-outcomes-removed-features-npm.log
+outcomes	node <REPO>/evidence/sp-01/harness/check-outcomes.mjs --outcome-set optional-off --dist <WORK>/sites/optional-off/pnpm/dist --build-exit 0 --log <REPO>/evidence/sp-01/logs/30-build-optional-off-pnpm.log --cache <WORK>/sites/optional-off/pnpm/node_modules/.astro --expect-html Public With Optional Off --out <REPO>/evidence/sp-01/outcomes/optional-off-pnpm.tsv	0	logs/40-outcomes-optional-off-pnpm.log
+outcomes	node <REPO>/evidence/sp-01/harness/check-outcomes.mjs --outcome-set removed-features --dist <WORK>/sites/removed-features/pnpm/dist --build-exit 0 --log <REPO>/evidence/sp-01/logs/30-build-removed-features-pnpm.log --cache <WORK>/sites/removed-features/pnpm/node_modules/.astro --expect-html Public After Removals --out <REPO>/evidence/sp-01/outcomes/removed-features-pnpm.tsv	0	logs/40-outcomes-removed-features-pnpm.log

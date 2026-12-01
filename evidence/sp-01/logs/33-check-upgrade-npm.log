@@ -1,0 +1,14 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/upgrade/npm' && npx astro check 2>&1 | tail -n 40
+16:49:08 [WARN] [suntory-theme] [CONTENT_PAGES_MISSING] path=content/pages expected=directory actual=absent fix=create it if the site has standalone pages
+16:49:08 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+16:49:09 [content] Syncing content
+16:49:09 [WARN] [glob-loader] The base directory "<WORK>/sites/upgrade/npm/content/pages/" does not exist.
+16:49:09 [content] Synced content
+16:49:09 [types] Generated 783ms
+16:49:09 [check] Getting diagnostics for Astro files in <WORK>/sites/upgrade/npm...
+Result (3 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+exit=0

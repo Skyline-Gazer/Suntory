@@ -1,0 +1,22 @@
+field	value	source
+task_id	THEB-4	Multica issue 01a230a7-542c-7865-823d-bd6ab7508692
+task_title	SP-01 | 安装、打包与分发边界 — Shared PoC Gate（Canary）	issue description
+graph_nodes	SP-01-START -> SP-01-EXECUTED	issue description section 1
+graph_edges	E066 (SP-01-START -> SP-01-EXECUTED)	issue description section 1
+accepted_after_this_step	SP-01-ACCEPTED (E111) is produced by review, not by this execution	issue description section 1
+authorization	AUTH-01 AUTHORIZED (SP-01 entry edge E022); AUTH-07 DEFERRED, not used	GitHub issue #15 comment 7298974845; register SP-01 row
+pre_spec_decisions	ICR-OD-12, ICR-OD-14, P2-NEW-OD-03, P2-NEW-OD-04 decided in pre-spec; static disposition recorded in SP-POC-COORD	issue description section 1
+product_baseline	dev = f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2; main frozen = 9df2a1a2ebe895c277ea267434476acff7758fd6	issue description; git rev-parse
+candidate	Q-PKG C1 = docs/evidence/2026-12-01-shared-poc-candidates/artifacts/suntory-theme-0.0.0-poc.5.tgz sha256 6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes 17827	issue description; measured
+candidate_note	poc.1-poc.4 forbidden; C2 (poc.6) is SP-08 only; no repack of frozen C1	issue description
+fixture_freeze	research/shared-poc-q-fixture@0e108359228e834b7d15c85ad58161da1c86f6dd tree_sha256 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5 SHA256SUMS_sha256 cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	issue description; measured
+scanner_freeze	research/shared-poc-q-sp@8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68 scanner sha256 8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984 (not consumed: SP-01 has no scanner obligation)	issue description; measured
+register_row_SP-01	SP-01 | SP-01 | GATE | install/packaging | REQUIRED_ARCH | IN | AUTH-01 | Q-FIXTURE + Q-PKG | Q-FIXTURE, Q-PKG-C1 | Tarball whitelist reflects retained scope; both npm/pnpm; no removed assets/demos | Exports/files/engines for retained features | No removed-feature assets/templates; encryption demos removed | Minimum PoC | SEC-R11-12,G-P11-40..45 | ICR-OD-14 | YES | YES | NO | - | YES | YES | DEFINED_NOT_EXECUTED |  | NONE (no separate security subgate) | 	exact bytes copied to frozen-rows/register-SP-01.tsv; source research/scope-closeout-p4-b docs/evidence/2026-11-30-scope-closeout-p4-b/shared-poc-register.tsv
+gate_coverage_row_SP-01	SP-01 | INPUTS_READY | single-en, multi-en-ja, upgrade trees; C1 required | AUTH-SHARED-POC-SP-01 | APPROVED | 9 | 0 | 0 | 1 | FX-OPTIONAL-DEFAULT-OFF,FX-REMOVE-ABSENCE,SITE-MULTI-EN-JA,SITE-SINGLE-EN,SITE-UPGRADE |  | SITE-SINGLE-EN,SITE-MULTI-EN-JA,SITE-UPGRADE	exact bytes copied to frozen-rows/gate-coverage-SP-01.tsv; source research/shared-poc-q-fixture docs/evidence/2026-12-01-shared-poc-q-fixture/gate-coverage.tsv
+binding_outcomes	9 BINDING_ACCEPTANCE: OUT-0394..OUT-0398 (FX-OPTIONAL-DEFAULT-OFF), OUT-0400..OUT-0403 (FX-REMOVE-ABSENCE); 1 NOT_VERIFIED: OUT-0399	exact bytes copied to frozen-rows/gate-outcome-coverage-SP-01.tsv and frozen-rows/expected-outcomes-SP-01.tsv
+gate_assertions	in scope: G-P11-40, G-P11-41, G-P11-43, G-P11-45; out of scope: G-P11-42 (SP-08), G-P11-44 (post-release, DEFERRED)	exact bytes copied to frozen-rows/integrated-security-gate-G-P11-4x.tsv
+sec_r11_12_binding	RETAINED_PACKAGING, status OPEN_NOT_PASSED, owner_decision P2-NEW-OD-03, gate_mapping SP-01, security_subgate_binding NONE	audit-and-analysis docs/evidence/2026-11-30-scope-closeout-p2/residual-handoff.tsv
+execution_input_contract	no SP-01 row; obligations are the gate-outcome-coverage binding outcomes	research/shared-poc-q-fixture execution-input-contract.tsv
+worktree	<WORKTREE> (Multica-managed independent worktree)	git worktree list
+branch	sp-01-poc branched from dev f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2	git rev-parse
+scope_boundaries	no SPEC, Gate B, release, publish, PR merge, upgrade/rollback (SP-08), runtime network observation	issue description; register rows

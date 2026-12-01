@@ -1,0 +1,14 @@
+status	assertion	detail	evidence
+PASS	tarball-frozen-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	tarball/facts.json
+PASS	tarball-entry-count	entries=39	tarball/listing.txt
+PASS	tarball-no-lifecycle-scripts	lifecycle=[]	tarball/package-boundary.json
+PASS	tarball-no-unexpected-entries	unexpected=[]	tarball/facts.json
+FAIL	tarball-whitelist-equals-file-set	declared=[index.js,index.d.ts,src,bin,README.md] not_present_in_tarball=[README.md]	tarball/facts.json
+PASS	tarball-no-content-fixtures-tests	matches=[]	tarball/facts.json
+PASS	tarball-no-removed-feature-assets	path_hits=[] content_hits=[]	tarball/removed-feature-scan.tsv
+PASS	tarball-exports-resolve	11 export targets checked	tarball/exports-resolution.tsv
+PASS	tarball-engines-match-product-baseline	candidate=>=22.23.4 product=>=22.23.4	tarball/package-boundary.json
+PASS	tarball-peer-astro-pin	peer=^7.4.13 product=7.4.13	tarball/package-boundary.json
+PASS	sec-r11-12-private-flag	private=true	tarball/package-boundary.json
+PASS	sec-r11-12-files-whitelist	files=["index.js","index.d.ts","src","bin","README.md"]	tarball/package-boundary.json
+FAIL	sec-r11-12-no-publishconfig	publishConfig={"access":"public"} (mitigated by private=true)	tarball/package-boundary.json

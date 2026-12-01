@@ -1,0 +1,100 @@
+PASS	frozen-qpkg-sums	SHA256SUMS: all entries OK (271)	logs/00-qpkg-sha256sums.log
+PASS	frozen-fixture-sums	SHA256SUMS: all entries OK (671)	logs/01-fixture-sums.log
+PASS	frozen-fixture-sums-digest	SHA256SUMS sha256=cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	logs/01-fixture-sums.log
+PASS	frozen-fixture-tree-digest	tree digest 3caa8c1e... files=642 symlinks=5	logs/02-fixture-tree-digest.log
+PASS	frozen-c1-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	tarball/facts.json
+PASS	tarball-frozen-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	tarball/facts.json
+PASS	tarball-entry-count	entries=39	tarball/listing.txt
+PASS	tarball-no-lifecycle-scripts	lifecycle=[]	tarball/package-boundary.json
+PASS	tarball-no-unexpected-entries	unexpected=[]	tarball/facts.json
+FAIL	tarball-whitelist-equals-file-set	declared=[index.js,index.d.ts,src,bin,README.md] not_present_in_tarball=[README.md]	tarball/facts.json
+PASS	tarball-no-content-fixtures-tests	matches=[]	tarball/facts.json
+PASS	tarball-no-removed-feature-assets	path_hits=[] content_hits=[]	tarball/removed-feature-scan.tsv
+PASS	tarball-exports-resolve	11 export targets checked	tarball/exports-resolution.tsv
+PASS	tarball-engines-match-product-baseline	candidate=>=22.23.4 product=>=22.23.4	tarball/package-boundary.json
+PASS	tarball-peer-astro-pin	peer=^7.4.13 product=7.4.13	tarball/package-boundary.json
+PASS	sec-r11-12-private-flag	private=true	tarball/package-boundary.json
+PASS	sec-r11-12-files-whitelist	files=["index.js","index.d.ts","src","bin","README.md"]	tarball/package-boundary.json
+FAIL	sec-r11-12-no-publishconfig	publishConfig={"access":"public"} (mitigated by private=true)	tarball/package-boundary.json
+PASS	install-optional-off-npm	packed install exit=0	logs/20-install-optional-off-npm.log
+PASS	installed-version-optional-off-npm	0.0.0-poc.5	logs/20-install-optional-off-npm.log
+PASS	installed-not-source-optional-off-npm	resolves inside consumer node_modules: node_modules/suntory-theme	logs/20-install-optional-off-npm.log
+PASS	installed-parity-optional-off-npm	byte-identical (39 files)	inventories/installed-parity-optional-off-npm-a.sha256
+PASS	map-optional-off-npm	fixture dialect mapped to C1 SPEC	mapping/optional-off-npm.tsv
+PASS	build-optional-off-npm	astro build exit=0	logs/30-build-optional-off-npm.log
+PASS	cli-version-optional-off-npm	--version printed 0.0.0-poc.5	logs/31-cli-version-optional-off-npm.log
+PASS	cli-validate-optional-off-npm	validate exit=0 ok:true	logs/32-cli-validate-optional-off-npm.log
+PASS	check-optional-off-npm	astro check exit=0	logs/33-check-optional-off-npm.log
+PASS	preview-optional-off-npm	preview http://127.0.0.1:4704 served /posts/public/ and / with 200	logs/34-preview-optional-off-npm.log
+PASS	install-removed-features-npm	packed install exit=0	logs/20-install-removed-features-npm.log
+PASS	installed-version-removed-features-npm	0.0.0-poc.5	logs/20-install-removed-features-npm.log
+PASS	installed-not-source-removed-features-npm	resolves inside consumer node_modules: node_modules/suntory-theme	logs/20-install-removed-features-npm.log
+PASS	installed-parity-removed-features-npm	byte-identical (39 files)	inventories/installed-parity-removed-features-npm-a.sha256
+PASS	map-removed-features-npm	fixture dialect mapped to C1 SPEC	mapping/removed-features-npm.tsv
+PASS	build-removed-features-npm	astro build exit=0	logs/30-build-removed-features-npm.log
+PASS	cli-version-removed-features-npm	--version printed 0.0.0-poc.5	logs/31-cli-version-removed-features-npm.log
+PASS	cli-validate-removed-features-npm	validate exit=0 ok:true	logs/32-cli-validate-removed-features-npm.log
+PASS	check-removed-features-npm	astro check exit=0	logs/33-check-removed-features-npm.log
+PASS	install-single-en-npm	packed install exit=0	logs/20-install-single-en-npm.log
+PASS	installed-version-single-en-npm	0.0.0-poc.5	logs/20-install-single-en-npm.log
+PASS	installed-not-source-single-en-npm	resolves inside consumer node_modules: node_modules/suntory-theme	logs/20-install-single-en-npm.log
+PASS	installed-parity-single-en-npm	byte-identical (39 files)	inventories/installed-parity-single-en-npm-a.sha256
+PASS	map-single-en-npm	fixture dialect mapped to C1 SPEC	mapping/single-en-npm.tsv
+FAIL	build-single-en-npm	astro build exit=1	logs/30-build-single-en-npm.log
+PASS	cli-version-single-en-npm	--version printed 0.0.0-poc.5	logs/31-cli-version-single-en-npm.log
+NOT_VERIFIED	cli-validate-single-en-npm	build failed; validate not exercised	logs/30-build-single-en-npm.log
+FAIL	check-single-en-npm	astro check exit=1	logs/33-check-single-en-npm.log
+PASS	install-multi-en-ja-npm	packed install exit=0	logs/20-install-multi-en-ja-npm.log
+PASS	installed-version-multi-en-ja-npm	0.0.0-poc.5	logs/20-install-multi-en-ja-npm.log
+PASS	installed-not-source-multi-en-ja-npm	resolves inside consumer node_modules: node_modules/suntory-theme	logs/20-install-multi-en-ja-npm.log
+PASS	installed-parity-multi-en-ja-npm	byte-identical (39 files)	inventories/installed-parity-multi-en-ja-npm-a.sha256
+PASS	map-multi-en-ja-npm	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-npm.tsv
+FAIL	build-multi-en-ja-npm	astro build exit=1	logs/30-build-multi-en-ja-npm.log
+PASS	cli-version-multi-en-ja-npm	--version printed 0.0.0-poc.5	logs/31-cli-version-multi-en-ja-npm.log
+NOT_VERIFIED	cli-validate-multi-en-ja-npm	build failed; validate not exercised	logs/30-build-multi-en-ja-npm.log
+FAIL	check-multi-en-ja-npm	astro check exit=1	logs/33-check-multi-en-ja-npm.log
+PASS	install-upgrade-npm	packed install exit=0	logs/20-install-upgrade-npm.log
+PASS	installed-version-upgrade-npm	0.0.0-poc.5	logs/20-install-upgrade-npm.log
+PASS	installed-not-source-upgrade-npm	resolves inside consumer node_modules: node_modules/suntory-theme	logs/20-install-upgrade-npm.log
+PASS	installed-parity-upgrade-npm	byte-identical (39 files)	inventories/installed-parity-upgrade-npm-a.sha256
+PASS	map-upgrade-npm	fixture dialect mapped to C1 SPEC	mapping/upgrade-npm.tsv
+PASS	build-upgrade-npm	astro build exit=0	logs/30-build-upgrade-npm.log
+PASS	cli-version-upgrade-npm	--version printed 0.0.0-poc.5	logs/31-cli-version-upgrade-npm.log
+PASS	cli-validate-upgrade-npm	validate exit=0 ok:true	logs/32-cli-validate-upgrade-npm.log
+PASS	check-upgrade-npm	astro check exit=0	logs/33-check-upgrade-npm.log
+PASS	install-optional-off-pnpm	packed install exit=0	logs/20-install-optional-off-pnpm.log
+PASS	installed-version-optional-off-pnpm	0.0.0-poc.5	logs/20-install-optional-off-pnpm.log
+PASS	installed-not-source-optional-off-pnpm	resolves inside consumer node_modules: node_modules/.pnpm/suntory-theme@file+suntory-theme-0.0.0-poc.5.tgz_astro@7.4.13_yaml@2.9.1_/node_modules/suntory-theme	logs/20-install-optional-off-pnpm.log
+PASS	installed-parity-optional-off-pnpm	byte-identical (39 files)	inventories/installed-parity-optional-off-pnpm-a.sha256
+PASS	map-optional-off-pnpm	fixture dialect mapped to C1 SPEC	mapping/optional-off-pnpm.tsv
+PASS	build-optional-off-pnpm	astro build exit=0	logs/30-build-optional-off-pnpm.log
+PASS	cli-version-optional-off-pnpm	--version printed 0.0.0-poc.5	logs/31-cli-version-optional-off-pnpm.log
+PASS	cli-validate-optional-off-pnpm	validate exit=0 ok:true	logs/32-cli-validate-optional-off-pnpm.log
+PASS	check-optional-off-pnpm	astro check exit=0	logs/33-check-optional-off-pnpm.log
+PASS	preview-optional-off-pnpm	preview http://127.0.0.1:4553 served /posts/public/ and / with 200	logs/34-preview-optional-off-pnpm.log
+PASS	install-removed-features-pnpm	packed install exit=0	logs/20-install-removed-features-pnpm.log
+PASS	installed-version-removed-features-pnpm	0.0.0-poc.5	logs/20-install-removed-features-pnpm.log
+PASS	installed-not-source-removed-features-pnpm	resolves inside consumer node_modules: node_modules/.pnpm/suntory-theme@file+suntory-theme-0.0.0-poc.5.tgz_astro@7.4.13_yaml@2.9.1_/node_modules/suntory-theme	logs/20-install-removed-features-pnpm.log
+PASS	installed-parity-removed-features-pnpm	byte-identical (39 files)	inventories/installed-parity-removed-features-pnpm-a.sha256
+PASS	map-removed-features-pnpm	fixture dialect mapped to C1 SPEC	mapping/removed-features-pnpm.tsv
+PASS	build-removed-features-pnpm	astro build exit=0	logs/30-build-removed-features-pnpm.log
+PASS	cli-version-removed-features-pnpm	--version printed 0.0.0-poc.5	logs/31-cli-version-removed-features-pnpm.log
+PASS	cli-validate-removed-features-pnpm	validate exit=0 ok:true	logs/32-cli-validate-removed-features-pnpm.log
+PASS	check-removed-features-pnpm	astro check exit=0	logs/33-check-removed-features-pnpm.log
+PASS	OUT-0394	PRESENT on build observed PRESENT (build exit=0)	logs/30-build-optional-off-npm.log
+PASS	OUT-0395	PRESENT on html observed PRESENT (dist/posts/public/index.html contains "Public With Optional Off")	inventories/optional-off-dist-files.txt
+PASS	OUT-0396	ABSENT on assets observed ABSENT (asset_path_hits=[] html_refs=[])	inventories/optional-off-asset-scan.json
+PASS	OUT-0397	ABSENT on logs_cache observed ABSENT (log_hits=[] cache_hits=[])	inventories/optional-off-log-cache-scan.json
+FAIL	OUT-0398	PRESENT on pagefind observed ABSENT (pagefind_paths=[])	inventories/optional-off-dist-files.txt
+NOT_VERIFIED	OUT-0399	zero external requests requires runtime network observation; not observable from static build output	-
+PASS	OUT-0400	PRESENT on build observed PRESENT (build exit=0)	logs/30-build-removed-features-npm.log
+PASS	OUT-0401	PRESENT on html observed PRESENT (dist/posts/public/index.html contains "Public After Removals")	inventories/removed-features-dist-files.txt
+PASS	OUT-0402	ABSENT on routes observed ABSENT (route_paths=[] html_refs=[])	inventories/removed-features-asset-scan.json
+PASS	OUT-0403	ABSENT on assets observed ABSENT (asset_path_hits=[])	inventories/removed-features-dist-files.txt
+PASS	outcome-manager-parity-optional-off	npm and pnpm observations agree	outcomes/optional-off-npm.tsv,outcomes/optional-off-pnpm.tsv
+PASS	outcome-manager-parity-removed-features	npm and pnpm observations agree	outcomes/removed-features-npm.tsv,outcomes/removed-features-pnpm.tsv
+PASS	nc1-tampered-tarball-detected	digest check rejects a changed byte	controls.tsv
+PASS	nc2-unexpected-entry-detected	whitelist check rejects an extra entry	controls.tsv
+PASS	nc3-missing-export-target-detected	exports resolution rejects a missing target	controls.tsv
+PASS	nc4-removed-feature-detected	removed-feature scan rejects an injected asset	controls.tsv
+PASS	nc5-pagefind-sensitivity	OUT-0398 passes with an index and fails without one	controls.tsv

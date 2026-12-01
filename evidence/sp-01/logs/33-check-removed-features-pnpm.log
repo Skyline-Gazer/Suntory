@@ -1,0 +1,14 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/removed-features/pnpm' && npx astro check 2>&1 | tail -n 40
+16:49:37 [WARN] [suntory-theme] [CONTENT_PAGES_MISSING] path=content/pages expected=directory actual=absent fix=create it if the site has standalone pages
+16:49:37 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+16:49:38 [content] Syncing content
+16:49:38 [WARN] [glob-loader] The base directory "<WORK>/sites/removed-features/pnpm/content/pages/" does not exist.
+16:49:38 [content] Synced content
+16:49:38 [types] Generated 829ms
+16:49:38 [check] Getting diagnostics for Astro files in <WORK>/sites/removed-features/pnpm...
+Result (3 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+exit=0

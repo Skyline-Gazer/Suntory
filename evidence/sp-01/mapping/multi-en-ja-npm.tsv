@@ -1,0 +1,19 @@
+fixture_key	disposition	target	note
+site.title	MAPPED	site.title	Q-Fixture Multi EN/JA
+site.timezone	MAPPED	site.timeZone	UTC
+site.defaultLocale	MAPPED	locales.default	en
+site.locales	MAPPED	locales.supported	en,ja
+site.base	MAPPED	astro.config.mjs base	/
+content.root	MAPPED	content.root	content
+build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+fixture.json:build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+features	UNMAPPED	-	candidate C1 models no such feature surface; absence assertions apply to this key
+content/data/taxonomies.yaml#ai	MAPPED	taxonomies.tags.ai	slug=ai locales=en,ja
+content/data/taxonomies.yaml#kagaku	MAPPED	taxonomies.tags.kagaku	slug=kagaku locales=ja
+content/data	MAPPED	content/data/	copied unchanged
+content/en/posts	MAPPED	content/posts/	locale en posts
+content/ja/posts	MAPPED	content/posts/ja/	locale ja posts
+content layout	MAPPED	content/posts/<locale>	fixture locale-major tree maps to C1 locale-suffix posts tree
+posts frontmatter published	MAPPED	published	unquoted YAML timestamp quoted: C1 schema requires a string, the fixture dialect writes a bare timestamp that YAML parses as a date object
+posts frontmatter id	MAPPED	declaredId	key rename
+posts frontmatter expiresAt	MAPPED	expiresAt	unquoted YAML timestamp quoted: C1 schema requires a string, the fixture dialect writes a bare timestamp that YAML parses as a date object

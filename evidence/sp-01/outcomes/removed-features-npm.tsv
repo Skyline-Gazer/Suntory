@@ -1,0 +1,5 @@
+outcome_id	fixture_id	surface	expected	observed	verdict	detail	evidence
+OUT-0400	FX-REMOVE-ABSENCE	build	PRESENT	PRESENT	PASS	build exit=0	logs/30-build-removed-features-npm.log
+OUT-0401	FX-REMOVE-ABSENCE	html	PRESENT	PRESENT	PASS	dist/posts/public/index.html contains "Public After Removals"	inventories/removed-features-dist-files.txt
+OUT-0402	FX-REMOVE-ABSENCE	routes	ABSENT	ABSENT	PASS	route_paths=[] html_refs=[]	inventories/removed-features-asset-scan.json
+OUT-0403	FX-REMOVE-ABSENCE	assets	ABSENT	ABSENT	PASS	asset_path_hits=[]	inventories/removed-features-dist-files.txt

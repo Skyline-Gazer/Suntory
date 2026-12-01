@@ -1,0 +1,11 @@
+outcome_id	fixture_id	surface	expectation	detail	authority_ref	status	gates
+OUT-0394	FX-OPTIONAL-DEFAULT-OFF	build	PRESENT	site builds with optional features disabled	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0395	FX-OPTIONAL-DEFAULT-OFF	html	PRESENT	retained public page still renders	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0396	FX-OPTIONAL-DEFAULT-OFF	assets	ABSENT	disabled features contribute no exclusive assets or scripts	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0397	FX-OPTIONAL-DEFAULT-OFF	logs_cache	ABSENT	disabled features leave no feature artifact in logs or cache	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0398	FX-OPTIONAL-DEFAULT-OFF	pagefind	PRESENT	search index remains for retained public content	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0399	FX-OPTIONAL-DEFAULT-OFF	routes	NOT_VERIFIED	zero external requests requires runtime observation	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0400	FX-REMOVE-ABSENCE	build	PRESENT	site builds after removed-feature configuration	AUTH-OWNER-D-03	APPROVED	SP-01,SP-10
+OUT-0401	FX-REMOVE-ABSENCE	html	PRESENT	retained public content still renders	AUTH-OWNER-D-03	APPROVED	SP-01,SP-10
+OUT-0402	FX-REMOVE-ABSENCE	routes	ABSENT	no /gallery/, /music/, /api/dynamic.json or /vndb/ route exists	AUTH-OWNER-D-03	APPROVED	SP-01,SP-10
+OUT-0403	FX-REMOVE-ABSENCE	assets	ABSENT	no removed-feature runtime, model or asset is published	AUTH-OWNER-D-03	APPROVED	SP-01,SP-10

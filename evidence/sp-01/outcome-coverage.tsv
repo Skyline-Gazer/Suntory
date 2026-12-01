@@ -1,0 +1,11 @@
+outcome_id	fixture_id	surface	expected	observed	verdict	detail	evidence
+OUT-0394	FX-OPTIONAL-DEFAULT-OFF	build	PRESENT	PRESENT	PASS	build exit=0	logs/30-build-optional-off-npm.log
+OUT-0395	FX-OPTIONAL-DEFAULT-OFF	html	PRESENT	PRESENT	PASS	dist/posts/public/index.html contains "Public With Optional Off"	inventories/optional-off-dist-files.txt
+OUT-0396	FX-OPTIONAL-DEFAULT-OFF	assets	ABSENT	ABSENT	PASS	asset_path_hits=[] html_refs=[]	inventories/optional-off-asset-scan.json
+OUT-0397	FX-OPTIONAL-DEFAULT-OFF	logs_cache	ABSENT	ABSENT	PASS	log_hits=[] cache_hits=[]	inventories/optional-off-log-cache-scan.json
+OUT-0398	FX-OPTIONAL-DEFAULT-OFF	pagefind	PRESENT	ABSENT	FAIL	pagefind_paths=[]	inventories/optional-off-dist-files.txt
+OUT-0399	FX-OPTIONAL-DEFAULT-OFF	routes	NOT_VERIFIED	NOT_VERIFIED	NOT_VERIFIED	zero external requests requires runtime network observation; not observable from static build output	-
+OUT-0400	FX-REMOVE-ABSENCE	build	PRESENT	PRESENT	PASS	build exit=0	logs/30-build-removed-features-npm.log
+OUT-0401	FX-REMOVE-ABSENCE	html	PRESENT	PRESENT	PASS	dist/posts/public/index.html contains "Public After Removals"	inventories/removed-features-dist-files.txt
+OUT-0402	FX-REMOVE-ABSENCE	routes	ABSENT	ABSENT	PASS	route_paths=[] html_refs=[]	inventories/removed-features-asset-scan.json
+OUT-0403	FX-REMOVE-ABSENCE	assets	ABSENT	ABSENT	PASS	asset_path_hits=[]	inventories/removed-features-dist-files.txt
