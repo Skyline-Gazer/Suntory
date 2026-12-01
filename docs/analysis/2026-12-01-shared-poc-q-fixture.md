@@ -72,16 +72,20 @@ INCOMPLETE fails the self-test.
 
 ## 4. Qualification result
 
-Full authoring validation:
+Full authoring validation (dirty worktree allowed):
+
+- **PASS**, 1202/1202 checks, exit 0.
+
+Full read-only reproduction from a fresh detached worktree at closeout commit
+`a0df259c37a8cecc6a17291b61c819317c085ab0`:
 
 - **PASS**
-- **1202/1202 checks**, 0 failed, 0 incomplete
+- **1204/1204 checks**, 0 failed, 0 incomplete
 - exit code **0**
 - execution identity: euid 1000 / egid 1000 (`ian`)
 - unreadable fixture: mode 000 read denied under euid 1000
-
-Full read-only reproduction is executed from a clean pinned checkout after the
-closeout commit; the result and exit code are reported in the delivery reply.
+- negative self-tests: **9/9 PASS**
+- `sha256sum -c SHA256SUMS`: all OK
 
 Partial modes (`--skip-regen`, `--skip-authority`) return INCOMPLETE (exit 2)
 and never qualify Q-FIXTURE.
@@ -94,7 +98,7 @@ and never qualify Q-FIXTURE.
 |---|---|
 | Fixture tree SHA-256 | `3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5` |
 | Tree entries | 647 (642 files + 5 symlinks) |
-| `SHA256SUMS` SHA-256 | `da8c0a67b028582162bfdb40d61e4edfc693cd1e27398e1768c68efeba8b508a` |
+| `SHA256SUMS` SHA-256 | `2c17e2a318c938abf95af295e828d27d74481930beee06be609a491363cf9817` |
 | Reviewed-commit tree | `417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b` |
 | Reviewed-commit sums | `cb3afb6856be13915b47915f2fa8bb1a1ade4237a9597a5ab9d8206dcd684d45` |
 
@@ -171,15 +175,17 @@ explicitly marked CANDIDATE / NOT_VERIFIED / PARTIAL.
   - new fixture entries: timezone, preview, legacy GUID, custom root, pages,
     optional-off, removed absence, robots; expanded state combinations
 
-Full path list: `git diff --name-only 2d3be761..<closeout-tip>`.
+Full path list: `git diff --name-only 2d3be761..a0df259c37a8cecc6a17291b61c819317c085ab0`
+(92 paths in the closeout implementation commit).
 
 ---
 
 ## 9. Commit and remote
 
-- Closeout commit: pending at report authoring; reported in the delivery reply.
-- Remote: `origin/research/shared-poc-q-fixture`; readback reported in the
-  delivery reply.
+- Closeout implementation commit: `a0df259c37a8cecc6a17291b61c819317c085ab0`
+- Parent closeout commit: `4affd5bb87a2a5117a9a755fd7b2d301bc91cd5b`
+- Remote: `origin/research/shared-poc-q-fixture`; final tip readback reported in
+  the delivery reply.
 - Delivery worktree: clean after the final commit.
 
 ## 10. Protected branches and frozen authority
