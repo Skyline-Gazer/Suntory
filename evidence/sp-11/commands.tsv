@@ -1,0 +1,43 @@
+phase	command	exit_code	log
+frozen	bash -c cd '<Q-PKG>' && sha256sum -c SHA256SUMS	0	logs/00-qpkg-sha256sums.log
+frozen	bash -c cd '<Q-FIXTURE>' && sha256sum -c SHA256SUMS	0	logs/01-fixture-sums.log
+frozen	node <REPO>/evidence/sp-11/harness/tree-digest.mjs --root <Q-FIXTURE>	0	logs/02-fixture-tree-digest.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/npm' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-optional-off-npm.log
+map	node <REPO>/evidence/sp-11/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/optional-off --consumer <WORK>/sites/optional-off/npm --report <REPO>/evidence/sp-11/mapping/optional-off-npm.tsv	0	logs/21-map-optional-off-npm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/npm' && npx astro build 2>&1 | tail -n 80	0	logs/30-build-optional-off-npm.log
+cli-version	bash -c cd '<WORK>/sites/optional-off/npm' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-optional-off-npm.log
+cli-validate	bash -c cd '<WORK>/sites/optional-off/npm' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/32-cli-validate-optional-off-npm.log
+check	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/npm' && npx astro check 2>&1 | tail -n 40	0	logs/33-check-optional-off-npm.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/pnpm' && pnpm install --reporter=append-only 2>&1 | tail -n 40	0	logs/20-install-optional-off-pnpm.log
+map	node <REPO>/evidence/sp-11/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/optional-off --consumer <WORK>/sites/optional-off/pnpm --report <REPO>/evidence/sp-11/mapping/optional-off-pnpm.tsv	0	logs/21-map-optional-off-pnpm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/pnpm' && npx astro build 2>&1 | tail -n 80	0	logs/30-build-optional-off-pnpm.log
+cli-version	bash -c cd '<WORK>/sites/optional-off/pnpm' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-optional-off-pnpm.log
+cli-validate	bash -c cd '<WORK>/sites/optional-off/pnpm' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/32-cli-validate-optional-off-pnpm.log
+check	bash -c set -o pipefail; cd '<WORK>/sites/optional-off/pnpm' && npx astro check 2>&1 | tail -n 40	0	logs/33-check-optional-off-pnpm.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/npm' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-multi-en-ja-npm.log
+map	node <REPO>/evidence/sp-11/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/multi-en-ja --consumer <WORK>/sites/multi-en-ja/npm --report <REPO>/evidence/sp-11/mapping/multi-en-ja-npm.tsv	0	logs/21-map-multi-en-ja-npm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/npm' && npx astro build 2>&1 | tail -n 80	1	logs/30-build-multi-en-ja-npm.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/scale-300/npm' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-scale-300-npm.log
+map	node <REPO>/evidence/sp-11/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/scale-300 --consumer <WORK>/sites/scale-300/npm --report <REPO>/evidence/sp-11/mapping/scale-300-npm.tsv	0	logs/21-map-scale-300-npm.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/scale-300/npm' && npx astro build 2>&1 | tail -n 80	1	logs/30-build-scale-300-npm.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/derived' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-multi-en-ja-derived.log
+map	node <REPO>/evidence/sp-11/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/multi-en-ja --consumer <WORK>/sites/multi-en-ja/derived --report <REPO>/evidence/sp-11/mapping/multi-en-ja-derived.tsv	0	logs/21-map-multi-en-ja-derived.log
+strip-tags	node <REPO>/evidence/sp-11/harness/strip-tags.mjs --content <WORK>/sites/multi-en-ja/derived/content --report <REPO>/evidence/sp-11/probes/derived-multi-en-ja-derived-tags-removed.tsv	0	logs/23-strip-tags-multi-en-ja-derived.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/derived' && npx astro build 2>&1 | tail -n 80	0	logs/30-build-multi-en-ja-derived.log
+cli-version	bash -c cd '<WORK>/sites/multi-en-ja/derived' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-multi-en-ja-derived.log
+cli-validate	bash -c cd '<WORK>/sites/multi-en-ja/derived' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/32-cli-validate-multi-en-ja-derived.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/scale-300/derived' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-scale-300-derived.log
+map	node <REPO>/evidence/sp-11/harness/map-fixture.mjs --fixture <Q-FIXTURE>/fixtures/sites/scale-300 --consumer <WORK>/sites/scale-300/derived --report <REPO>/evidence/sp-11/mapping/scale-300-derived.tsv	0	logs/21-map-scale-300-derived.log
+strip-tags	node <REPO>/evidence/sp-11/harness/strip-tags.mjs --content <WORK>/sites/scale-300/derived/content --report <REPO>/evidence/sp-11/probes/derived-scale-300-derived-tags-removed.tsv	0	logs/23-strip-tags-scale-300-derived.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/scale-300/derived' && npx astro build 2>&1 | tail -n 80	0	logs/30-build-scale-300-derived.log
+cli-version	bash -c cd '<WORK>/sites/scale-300/derived' && ./node_modules/.bin/suntory-theme --version	0	logs/31-cli-version-scale-300-derived.log
+cli-validate	bash -c cd '<WORK>/sites/scale-300/derived' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/32-cli-validate-scale-300-derived.log
+outcomes	node <REPO>/evidence/sp-11/harness/check-outcomes.mjs --outcome-set optional-off --dist <WORK>/sites/optional-off/npm/dist --build-exit 0 --log <REPO>/evidence/sp-11/logs/30-build-optional-off-npm.log --cache <WORK>/sites/optional-off/npm/node_modules/.astro --expect-html Public With Optional Off --out <REPO>/evidence/sp-11/outcomes/optional-off-npm.tsv	0	logs/40-outcomes-optional-off-npm.log
+outcomes	node <REPO>/evidence/sp-11/harness/check-outcomes.mjs --outcome-set optional-off --dist <WORK>/sites/optional-off/pnpm/dist --build-exit 0 --log <REPO>/evidence/sp-11/logs/30-build-optional-off-pnpm.log --cache <WORK>/sites/optional-off/pnpm/node_modules/.astro --expect-html Public With Optional Off --out <REPO>/evidence/sp-11/outcomes/optional-off-pnpm.tsv	0	logs/40-outcomes-optional-off-pnpm.log
+outcomes	node <REPO>/evidence/sp-11/harness/check-outcomes.mjs --outcome-set scale-300 --dist <WORK>/sites/scale-300/npm/dist --build-exit 1 --log <REPO>/evidence/sp-11/logs/30-build-scale-300-npm.log --out <REPO>/evidence/sp-11/outcomes/scale-300-npm.tsv	0	logs/40-outcomes-scale-300-npm.log
+perf	node <REPO>/evidence/sp-11/harness/dist-stats.mjs --dist <WORK>/sites/optional-off/npm/dist --out <REPO>/evidence/sp-11/perf/optional-off-npm-stats.json --label optional-off-npm	0	logs/60-perf-optional-off-npm.log
+perf	node <REPO>/evidence/sp-11/harness/dist-stats.mjs --dist <WORK>/sites/multi-en-ja/derived/dist --out <REPO>/evidence/sp-11/perf/multi-en-ja-derived-stats.json --label multi-en-ja-derived	0	logs/60-perf-multi-en-ja-derived.log
+perf	node <REPO>/evidence/sp-11/harness/dist-stats.mjs --dist <WORK>/sites/scale-300/derived/dist --out <REPO>/evidence/sp-11/perf/scale-300-derived-stats.json --label scale-300-derived	0	logs/60-perf-scale-300-derived.log
+a11y	env NODE_PATH=<PROBE>/node_modules node <REPO>/evidence/sp-11/harness/a11y-probe.mjs --dist <WORK>/sites/optional-off/npm/dist --pages index.html,posts/public/index.html,archive/index.html --engines chromium,firefox,webkit --axe <PROBE>/node_modules/axe-core/axe.min.js --playwright <PROBE>/node_modules/playwright --out <REPO>/evidence/sp-11/a11y/optional-off.json	0	logs/70-a11y-optional-off.log
+a11y	env NODE_PATH=<PROBE>/node_modules node <REPO>/evidence/sp-11/harness/a11y-probe.mjs --dist <WORK>/sites/multi-en-ja/derived/dist --pages index.html,posts/hello-world/index.html,ja/posts/hello-world/index.html,archive/index.html --engines chromium,firefox,webkit --axe <PROBE>/node_modules/axe-core/axe.min.js --playwright <PROBE>/node_modules/playwright --out <REPO>/evidence/sp-11/a11y/multi-en-ja-derived.json	0	logs/70-a11y-multi-en-ja-derived.log
+a11y	env NODE_PATH=<PROBE>/node_modules node <REPO>/evidence/sp-11/harness/a11y-probe.mjs --dist <WORK>/sites/scale-300/derived/dist --pages index.html,posts/p001/index.html,ja/posts/p001/index.html,archive/index.html --engines chromium,firefox,webkit --axe <PROBE>/node_modules/axe-core/axe.min.js --playwright <PROBE>/node_modules/playwright --out <REPO>/evidence/sp-11/a11y/scale-300-derived.json	0	logs/70-a11y-scale-300-derived.log

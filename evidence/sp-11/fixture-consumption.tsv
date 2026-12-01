@@ -1,0 +1,10 @@
+fixture_id	fixture_class	site_container	required_by	consumed_mode	result	evidence	notes
+FX-OPTIONAL-DEFAULT-OFF	scope	optional-off	gate-coverage SP-11	BINDING	npm: build exit=0; pnpm: build exit=0	logs/30-build-optional-off-npm.log,logs/30-build-optional-off-pnpm.log	OUT-0394..OUT-0399 observed on both managers
+FX-SCALE-300	scale	scale-300	gate-coverage SP-11	BINDING	build exit=1 [TAXONOMY_UNKNOWN_TERM]	logs/30-build-scale-300-npm.log	OUT-0498 FAIL; 300 posts cannot build because free tags are rejected by C1
+FX-SCALE-300	scale	scale-300	gate-coverage SP-11	DERIVED	build exit=0; 356 pages / 697 files	logs/30-build-scale-300-derived.log	non-binding: free tags removed on a disposable copy; used only for perf/a11y measurement
+SITE-MULTI-EN-JA	locale	multi-en-ja	gate-coverage SP-11 (site_containers)	BINDING	build exit=1 [TAXONOMY_UNKNOWN_TERM]	logs/30-build-multi-en-ja-npm.log	required site container; cannot build as mapped because free tag is rejected
+SITE-MULTI-EN-JA	locale	multi-en-ja	gate-coverage SP-11 (site_containers)	DERIVED	build exit=0; 17 pages / 38 files	logs/30-build-multi-en-ja-derived.log	non-binding: free tags removed on a disposable copy; used only for perf/a11y measurement
+SITE-SCALE-300	scale	scale-300	gate-coverage SP-11 (site_containers)	same tree as FX-SCALE-300	see FX-SCALE-300 rows	-	SITE-SCALE-300 and FX-SCALE-300 are the same fixture tree
+Q-FIXTURE	prerequisite	-	all PoC gates	READ-ONLY	verified tree digest + SHA256SUMS	logs/01-fixture-sums.log,logs/02-fixture-tree-digest.log	never modified; extracted read-only
+Q-PKG-C1	prerequisite	-	SP-11	READ-ONLY	verified digest + byte count	logs/03-c1-sha256.log	installed as a real packed file: dependency
+Q-SP v7	security	-	none for SP-11	RECORDED_NOT_CONSUMED	scanner digest recorded	logs/05-qsp-digests.log	register: security_acceptance_binding = NONE

@@ -1,0 +1,29 @@
+fixture_key	disposition	target	note
+site.title	MAPPED	site.title	Q-Fixture Scale 300
+site.timezone	MAPPED	site.timeZone	UTC
+site.defaultLocale	MAPPED	locales.default	en
+site.locales	MAPPED	locales.supported	en,ja
+site.base	MAPPED	astro.config.mjs base	/
+content.root	MAPPED	content.root	content
+build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+fixture.json:build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+features	UNMAPPED	-	candidate C1 models no such feature surface; absence assertions apply to this key
+content/data/taxonomies.yaml	ABSENT	-	fixture declares no taxonomy registry
+content/en/posts	MAPPED	content/posts/	locale en posts
+content/ja/posts	MAPPED	content/posts/ja/	locale ja posts
+content layout	MAPPED	content/posts/<locale>	fixture locale-major tree maps to C1 locale-suffix posts tree
+content/pages	CREATED	content/pages	C1 pages collection root must exist; fixture declares no standalone pages
+public/img	MAPPED	public/img	user-owned file copied unchanged
+posts frontmatter published	MAPPED	published	unquoted YAML timestamp quoted: C1 schema requires a string
+posts frontmatter id	MAPPED	declaredId	key rename
+posts frontmatter cover	UNMAPPED	-	public path "/img/i01.svg" has no C1 content-relative image equivalent; key dropped
+posts frontmatter tags entry "scale-1"	IMPLICIT	scale-1	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it
+posts frontmatter tags entry "scale-2"	IMPLICIT	scale-2	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it
+posts frontmatter tags entry "scale-3"	IMPLICIT	scale-3	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it
+posts frontmatter tags entry "scale-4"	IMPLICIT	scale-4	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it
+posts frontmatter tags entry "scale-5"	IMPLICIT	scale-5	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it
+posts frontmatter tags entry "scale-6"	IMPLICIT	scale-6	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it
+posts frontmatter tags entry "scale-7"	IMPLICIT	scale-7	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it
+posts frontmatter tags entry "scale-8"	IMPLICIT	scale-8	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it
+posts frontmatter tags entry "scale-9"	IMPLICIT	scale-9	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it
+posts frontmatter tags entry "scale-0"	IMPLICIT	scale-0	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it

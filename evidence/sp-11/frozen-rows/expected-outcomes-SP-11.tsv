@@ -1,0 +1,8 @@
+outcome_id	fixture_id	surface	expectation	detail	authority_ref	status	gates
+OUT-0394	FX-OPTIONAL-DEFAULT-OFF	build	PRESENT	site builds with optional features disabled	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0395	FX-OPTIONAL-DEFAULT-OFF	html	PRESENT	retained public page still renders	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0396	FX-OPTIONAL-DEFAULT-OFF	assets	ABSENT	disabled features contribute no exclusive assets or scripts	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0397	FX-OPTIONAL-DEFAULT-OFF	logs_cache	ABSENT	disabled features leave no feature artifact in logs or cache	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0398	FX-OPTIONAL-DEFAULT-OFF	pagefind	PRESENT	search index remains for retained public content	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0399	FX-OPTIONAL-DEFAULT-OFF	routes	NOT_VERIFIED	zero external requests requires runtime observation	AUTH-P2-NEW-OD-04	APPROVED	SP-01,SP-10,SP-11
+OUT-0498	FX-SCALE-300	build	PRESENT	300 posts build; timings and determinism recorded by SP-07-BASE	AUTH-PROTOCOL-6-SP-07	APPROVED	SP-07-BASE,SP-11

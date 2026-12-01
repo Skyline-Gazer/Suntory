@@ -1,0 +1,25 @@
++ env NODE_PATH=<PROBE>/node_modules node <REPO>/evidence/sp-11/harness/a11y-probe.mjs --dist <WORK>/sites/optional-off/npm/dist --pages index.html,posts/public/index.html,archive/index.html --engines chromium,firefox,webkit --axe <PROBE>/node_modules/axe-core/axe.min.js --playwright <PROBE>/node_modules/playwright --out <REPO>/evidence/sp-11/a11y/optional-off.json
+{
+  "chromium": {
+    "pages": 3,
+    "violations": 1,
+    "byRule": {
+      "landmark-unique": 1
+    }
+  },
+  "firefox": {
+    "pages": 3,
+    "violations": 1,
+    "byRule": {
+      "landmark-unique": 1
+    }
+  },
+  "webkit": {
+    "pages": 3,
+    "violations": 1,
+    "byRule": {
+      "landmark-unique": 1
+    }
+  }
+}
+exit=0

@@ -1,0 +1,40 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/optional-off/pnpm' && npx astro build 2>&1 | tail -n 80
+18:50:12 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+18:50:13 [content] Syncing content
+18:50:13 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+18:50:13 [content] Synced content
+18:50:13 [types] Generated 1.13s
+18:50:13 [build] output: "static"
+18:50:13 [build] mode: "static"
+18:50:13 [build] directory: <WORK>/sites/optional-off/pnpm/dist/
+18:50:13 [build] Collecting build info...
+18:50:13 [build] ✓ Completed in 1.25s.
+18:50:13 [build] Building static entrypoints...
+18:50:14 [vite] ✓ built in 328ms
+18:50:14 [vite] ✓ built in 24ms
+18:50:14 [build] Rearranging server assets...
+
+ generating static routes 
+18:50:14 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+18:50:14 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+18:50:14   ├─ /atom.xml18:50:14 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+10ms) 
+18:50:14   ├─ /llms-full.txt18:50:14 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:50:14   ├─ /llms.txt18:50:14 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:50:14   ├─ /posts/public.md18:50:14 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:50:14   ├─ /rss.xml18:50:14 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:50:14   ├─ /sitemap.xml18:50:14 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:50:14   ├─ /index.html (+8ms) 
+18:50:14   ├─ /posts/public/index.html (+3ms) 
+18:50:14   ├─ /archive/index.html (+3ms) 
+18:50:14 ✓ Completed in 79ms.
+
+18:50:14 [build] ✓ Completed in 504ms.
+18:50:14 [build] 3 page(s) built in 1.75s
+18:50:14 [build] Complete!
+exit=0

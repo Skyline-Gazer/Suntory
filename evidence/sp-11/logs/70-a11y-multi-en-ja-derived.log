@@ -1,0 +1,25 @@
++ env NODE_PATH=<PROBE>/node_modules node <REPO>/evidence/sp-11/harness/a11y-probe.mjs --dist <WORK>/sites/multi-en-ja/derived/dist --pages index.html,posts/hello-world/index.html,ja/posts/hello-world/index.html,archive/index.html --engines chromium,firefox,webkit --axe <PROBE>/node_modules/axe-core/axe.min.js --playwright <PROBE>/node_modules/playwright --out <REPO>/evidence/sp-11/a11y/multi-en-ja-derived.json
+{
+  "chromium": {
+    "pages": 4,
+    "violations": 1,
+    "byRule": {
+      "landmark-unique": 1
+    }
+  },
+  "firefox": {
+    "pages": 4,
+    "violations": 1,
+    "byRule": {
+      "landmark-unique": 1
+    }
+  },
+  "webkit": {
+    "pages": 4,
+    "violations": 1,
+    "byRule": {
+      "landmark-unique": 1
+    }
+  }
+}
+exit=0

@@ -1,0 +1,19 @@
+field	value	evidence	notes
+task_id	THEB-18	issue	SP-11 Performance & Accessibility
+graph_start_node	SP-11-START	effective-dependency-nodes.tsv	edge E052 AUTH-01 -> START
+graph_executed_node	SP-11-EXECUTED	effective-dependency-model.tsv	edge E076 START -> EXECUTED
+graph_accepted_node	SP-11-ACCEPTED	effective-dependency-model.tsv	edge E131 EXECUTED -> ACCEPTED (acceptance belongs to the reviewer)
+edges_static_satisfied	E052,E053,E054	effective-dependency-model.tsv	AUTH-01 granted; Q-FIXTURE frozen; C1 exists
+edge_decision	E195	effective-dependency-model.tsv	P2-NEW-OD-04 resolved by #15 comment 7298373514
+decision_authority	P2-NEW-OD-04	AUTH-P2-NEW-OD-04	OD-D accepted 2026-12-01
+owner_authorization	AUTH-01	#15 comment 7298974845	Shared PoC minimum retained
+product_baseline	dev f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2	git rev-parse	main 9df2a1a2 frozen and untouched
+task_branch	sp-11-poc	git branch	created from f3f1c085
+candidate	C1 suntory-theme-0.0.0-poc.5.tgz	environment.json	immutable; not repacked
+required_fixtures	FX-OPTIONAL-DEFAULT-OFF,FX-SCALE-300,SITE-MULTI-EN-JA,SITE-SCALE-300	frozen-rows/gate-coverage-SP-11.tsv	site_containers = SITE-MULTI-EN-JA,SITE-SCALE-300
+binding_outcomes	OUT-0394..OUT-0399,OUT-0498	frozen-rows/gate-outcome-coverage-SP-11.tsv	6 BINDING_ACCEPTANCE + 1 NOT_VERIFIED
+security_gate_refs	RH-01,RH-28	frozen-rows/register-SP-11.tsv	security_acceptance_binding = NONE
+in_scope	binding outcomes; RH-01 output-shape; RH-28 automated runtime probes; performance measurement	README.md	-
+out_of_scope	product code changes; SPEC; Gate B; release; publish; PR merge; C2 (SP-08); Q-SP scanner assertions; other gates	README.md	-
+forbidden	modify frozen inputs; push dev/main; force-push; rewrite history; merge protected branches; delete other branches/worktrees	issue description	none performed
+acceptance_target	GATE_ACCEPTANCE	frozen-rows/register-SP-11.tsv	SP-11 product gate final pass; not declared here

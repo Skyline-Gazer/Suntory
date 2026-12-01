@@ -1,0 +1,99 @@
+PASS	frozen-qpkg-sums	SHA256SUMS: all entries OK (271)	logs/00-qpkg-sha256sums.log
+PASS	frozen-fixture-sums	SHA256SUMS: all entries OK (671)	logs/01-fixture-sums.log
+PASS	frozen-fixture-sums-digest	SHA256SUMS sha256=cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	logs/01-fixture-sums.log
+PASS	frozen-fixture-tree-digest	tree digest 3caa8c1e... files=642 symlinks=5	logs/02-fixture-tree-digest.log
+PASS	frozen-c1-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	logs/03-c1-sha256.log
+PASS	frozen-qsp-scanner-digest	scanner sha256=8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984 (recorded, not consumed)	logs/05-qsp-digests.log
+PASS	install-optional-off-npm	packed C1 install exit=0	logs/20-install-optional-off-npm.log
+PASS	installed-version-optional-off-npm	0.0.0-poc.5	logs/20-install-optional-off-npm.log
+PASS	installed-not-source-optional-off-npm	resolves inside consumer node_modules: node_modules/suntory-theme	logs/20-install-optional-off-npm.log
+PASS	installed-parity-optional-off-npm	byte-identical (39 files)	inventories/installed-parity-optional-off-npm-a.sha256
+PASS	map-optional-off-npm	fixture dialect mapped to C1 SPEC	mapping/optional-off-npm.tsv
+PASS	build-optional-off-npm	astro build exit=0	logs/30-build-optional-off-npm.log
+PASS	cli-version-optional-off-npm	--version printed 0.0.0-poc.5	logs/31-cli-version-optional-off-npm.log
+PASS	cli-validate-optional-off-npm	validate exit=0 ok:true	logs/32-cli-validate-optional-off-npm.log
+PASS	check-optional-off-npm	astro check exit=0	logs/33-check-optional-off-npm.log
+PASS	install-optional-off-pnpm	packed C1 install exit=0	logs/20-install-optional-off-pnpm.log
+PASS	installed-version-optional-off-pnpm	0.0.0-poc.5	logs/20-install-optional-off-pnpm.log
+PASS	installed-not-source-optional-off-pnpm	resolves inside consumer node_modules: node_modules/.pnpm/suntory-theme@file+suntory-theme-0.0.0-poc.5.tgz_astro@7.4.13_yaml@2.9.1_/node_modules/suntory-theme	logs/20-install-optional-off-pnpm.log
+PASS	installed-parity-optional-off-pnpm	byte-identical (39 files)	inventories/installed-parity-optional-off-pnpm-a.sha256
+PASS	map-optional-off-pnpm	fixture dialect mapped to C1 SPEC	mapping/optional-off-pnpm.tsv
+PASS	build-optional-off-pnpm	astro build exit=0	logs/30-build-optional-off-pnpm.log
+PASS	cli-version-optional-off-pnpm	--version printed 0.0.0-poc.5	logs/31-cli-version-optional-off-pnpm.log
+PASS	cli-validate-optional-off-pnpm	validate exit=0 ok:true	logs/32-cli-validate-optional-off-pnpm.log
+PASS	check-optional-off-pnpm	astro check exit=0	logs/33-check-optional-off-pnpm.log
+PASS	install-multi-en-ja-npm	packed C1 install exit=0	logs/20-install-multi-en-ja-npm.log
+PASS	installed-version-multi-en-ja-npm	0.0.0-poc.5	logs/20-install-multi-en-ja-npm.log
+PASS	installed-not-source-multi-en-ja-npm	resolves inside consumer node_modules: node_modules/suntory-theme	logs/20-install-multi-en-ja-npm.log
+PASS	installed-parity-multi-en-ja-npm	byte-identical (39 files)	inventories/installed-parity-multi-en-ja-npm-a.sha256
+PASS	map-multi-en-ja-npm	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-npm.tsv
+PASS	build-multi-en-ja-npm	astro build failed closed exit=1 (expected)	logs/30-build-multi-en-ja-npm.log
+PASS	install-scale-300-npm	packed C1 install exit=0	logs/20-install-scale-300-npm.log
+PASS	installed-version-scale-300-npm	0.0.0-poc.5	logs/20-install-scale-300-npm.log
+PASS	installed-not-source-scale-300-npm	resolves inside consumer node_modules: node_modules/suntory-theme	logs/20-install-scale-300-npm.log
+PASS	installed-parity-scale-300-npm	byte-identical (39 files)	inventories/installed-parity-scale-300-npm-a.sha256
+PASS	map-scale-300-npm	fixture dialect mapped to C1 SPEC	mapping/scale-300-npm.tsv
+PASS	build-scale-300-npm	astro build failed closed exit=1 (expected)	logs/30-build-scale-300-npm.log
+PASS	install-multi-en-ja-derived	packed C1 install exit=0	logs/20-install-multi-en-ja-derived.log
+PASS	installed-version-multi-en-ja-derived	0.0.0-poc.5	logs/20-install-multi-en-ja-derived.log
+PASS	installed-not-source-multi-en-ja-derived	resolves inside consumer node_modules: node_modules/suntory-theme	logs/20-install-multi-en-ja-derived.log
+PASS	installed-parity-multi-en-ja-derived	byte-identical (39 files)	inventories/installed-parity-multi-en-ja-derived-a.sha256
+PASS	map-multi-en-ja-derived	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-derived.tsv
+PASS	strip-tags-multi-en-ja-derived	free tags removed on disposable copy (derived probe, non-binding)	probes/derived-multi-en-ja-derived-tags-removed.tsv
+PASS	build-multi-en-ja-derived	astro build exit=0	logs/30-build-multi-en-ja-derived.log
+PASS	cli-version-multi-en-ja-derived	--version printed 0.0.0-poc.5	logs/31-cli-version-multi-en-ja-derived.log
+PASS	cli-validate-multi-en-ja-derived	validate exit=0 ok:true	logs/32-cli-validate-multi-en-ja-derived.log
+PASS	install-scale-300-derived	packed C1 install exit=0	logs/20-install-scale-300-derived.log
+PASS	installed-version-scale-300-derived	0.0.0-poc.5	logs/20-install-scale-300-derived.log
+PASS	installed-not-source-scale-300-derived	resolves inside consumer node_modules: node_modules/suntory-theme	logs/20-install-scale-300-derived.log
+PASS	installed-parity-scale-300-derived	byte-identical (39 files)	inventories/installed-parity-scale-300-derived-a.sha256
+PASS	map-scale-300-derived	fixture dialect mapped to C1 SPEC	mapping/scale-300-derived.tsv
+PASS	strip-tags-scale-300-derived	free tags removed on disposable copy (derived probe, non-binding)	probes/derived-scale-300-derived-tags-removed.tsv
+PASS	build-scale-300-derived	astro build exit=0	logs/30-build-scale-300-derived.log
+PASS	cli-version-scale-300-derived	--version printed 0.0.0-poc.5	logs/31-cli-version-scale-300-derived.log
+PASS	cli-validate-scale-300-derived	validate exit=0 ok:true	logs/32-cli-validate-scale-300-derived.log
+PASS	OUT-0394	PRESENT on build observed PRESENT (build exit=0)	logs/30-build-optional-off-npm.log
+PASS	OUT-0395	PRESENT on html observed PRESENT (dist/posts/public/index.html contains "Public With Optional Off")	inventories/optional-off-dist-files.txt
+PASS	OUT-0396	ABSENT on assets observed ABSENT (asset_path_hits=[] html_refs=[])	inventories/optional-off-asset-scan.json
+PASS	OUT-0397	ABSENT on logs_cache observed ABSENT (log_hits=[] cache_hits=[])	inventories/optional-off-log-cache-scan.json
+FAIL	OUT-0398	PRESENT on pagefind observed ABSENT (pagefind_paths=[])	inventories/optional-off-dist-files.txt
+NOT_VERIFIED	OUT-0399	zero external requests requires runtime network observation; frozen row is NOT_VERIFIED (see probes/ runtime request counts as supplementary evidence)	-
+PASS	OUT-0394	PRESENT on build observed PRESENT (build exit=0)	logs/30-build-optional-off-pnpm.log
+PASS	OUT-0395	PRESENT on html observed PRESENT (dist/posts/public/index.html contains "Public With Optional Off")	inventories/optional-off-dist-files.txt
+PASS	OUT-0396	ABSENT on assets observed ABSENT (asset_path_hits=[] html_refs=[])	inventories/optional-off-asset-scan.json
+PASS	OUT-0397	ABSENT on logs_cache observed ABSENT (log_hits=[] cache_hits=[])	inventories/optional-off-log-cache-scan.json
+FAIL	OUT-0398	PRESENT on pagefind observed ABSENT (pagefind_paths=[])	inventories/optional-off-dist-files.txt
+NOT_VERIFIED	OUT-0399	zero external requests requires runtime network observation; frozen row is NOT_VERIFIED (see probes/ runtime request counts as supplementary evidence)	-
+FAIL	OUT-0498	PRESENT on build observed ABSENT (build exit=1: [TAXONOMY_UNKNOWN_TERM] path=content/posts/p229.md term=scale-9 expected=registered tag term fix=add the term to taxonomies.tags)	logs/30-build-scale-300-npm.log
+PASS	outcome-manager-parity-optional-off	npm and pnpm observations agree	outcomes/optional-off-npm.tsv,outcomes/optional-off-pnpm.tsv
+PASS	perf-optional-off-npm	9 files / 5497 bytes / js=0 css=0 / stubs=0 dupes=0 / build=2896ms	perf/optional-off-npm-stats.json
+PASS	perf-multi-en-ja-derived	38 files / 38709 bytes / js=0 css=0 / stubs=0 dupes=0 / build=2910ms	perf/multi-en-ja-derived-stats.json
+PASS	perf-scale-300-derived	697 files / 627693 bytes / js=0 css=0 / stubs=0 dupes=0 / build=9592ms	perf/scale-300-derived-stats.json
+PASS	rh-01-no-runtime-js	0 JS bytes emitted across optional-off, multi-en-ja and scale-300 outputs	perf/budgets.tsv
+PASS	rh-01-no-fallback-stubs	0 fallback stubs (meta-refresh) across the agreed page set	perf/budgets.tsv
+PASS	rh-01-no-duplicate-bodies	0 duplicate rendered bodies across locales	perf/budgets.tsv
+PASS	rh-01-single-locale-no-locale-routes	optional-off (single locale en) emits no locale-prefixed routes	perf/optional-off-npm-stats.json
+NOT_VERIFIED	budget-conformance	no frozen numeric budget/threshold in register or frozen contracts; measurements recorded, threshold comparison NOT_VERIFIED	perf/budgets.tsv
+NOT_VERIFIED	perf-binding-agreed-page-set	binding SITE-MULTI-EN-JA and SITE-SCALE-300 builds fail ([TAXONOMY_UNKNOWN_TERM]); performance/accessibility measurements use disposable derived builds with free tags removed, so binding-surface measurement is NOT_VERIFIED	logs/30-build-multi-en-ja-npm.log,logs/30-build-scale-300-npm.log
+NOT_VERIFIED	optional-cost-measurement	candidate C1 models no optional feature surface (features/comments/analytics/vndb are UNMAPPED in mapping/optional-off-npm.tsv), so there is no optional-on variant to compare; the enabled-state cost cannot be measured	mapping/optional-off-npm.tsv
+PASS	a11y-axe-executed-optional-off	axe-core ran in chromium, firefox and webkit	a11y/optional-off.json
+NOT_VERIFIED	a11y-axe-findings-optional-off	axe found critical=0 serious=0 moderate=3; axe is not WCAG conformance and no manual/AT pass was performed	a11y/optional-off.json
+PASS	a11y-axe-executed-multi-en-ja-derived	axe-core ran in chromium, firefox and webkit	a11y/multi-en-ja-derived.json
+NOT_VERIFIED	a11y-axe-findings-multi-en-ja-derived	axe found critical=0 serious=0 moderate=3; axe is not WCAG conformance and no manual/AT pass was performed	a11y/multi-en-ja-derived.json
+PASS	a11y-axe-executed-scale-300-derived	axe-core ran in chromium, firefox and webkit	a11y/scale-300-derived.json
+NOT_VERIFIED	a11y-axe-findings-scale-300-derived	axe found critical=0 serious=0 moderate=3; axe is not WCAG conformance and no manual/AT pass was performed	a11y/scale-300-derived.json
+NOT_VERIFIED	rh-28-real-device-screen-reader	no physical device or screen-reader (AT) run was performed	-
+NOT_VERIFIED	rh-28-manual-keyboard	no manual keyboard traversal/focus-order test was performed; only focusable-element counts were recorded	a11y/*.json
+NOT_VERIFIED	rh-28-long-run-memory	no long-run memory measurement was performed	-
+NOT_VERIFIED	rh-28-field-cwv	only loopback lab LCP/CLS in Chromium was recorded; field CWV (real network/device) not measured	a11y/*.json
+NOT_VERIFIED	rh-28-immutable-cache	static probe server sets no cache headers; deployment immutable-cache behavior not exercised	-
+NOT_VERIFIED	a11y-wcag-conformance	axe-core is not WCAG conformance; no manual WCAG 2.2 AA audit or AT testing was performed	a11y/summary.tsv
+PASS	rh-28-no-motion-surface	candidate emits no JS/CSS, so the static output contains no animation to gate on reduced motion	perf/budgets.tsv
+PASS	rh-28-engine-coverage	axe executed in chromium, firefox and webkit on the multi-en-ja derived build	a11y/multi-en-ja-derived.json
+PASS	nc1-tampered-c1-detected	digest check rejects a changed byte	controls.tsv
+PASS	nc2-pagefind-sensitivity	OUT-0398 passes with an index and fails without one	controls.tsv
+PASS	nc3-asset-sensitivity	OUT-0396 detects a disabled-feature asset	controls.tsv
+PASS	nc4-log-sensitivity	OUT-0397 detects a disabled-feature log artifact	controls.tsv
+PASS	nc5-axe-sensitivity	axe flags a deliberately inaccessible page	controls.tsv
+PASS	nc6-stub-sensitivity	dist-stats detects a fallback stub	controls.tsv
+PASS	nc7-build-sensitivity	OUT-0498 follows the build exit	controls.tsv

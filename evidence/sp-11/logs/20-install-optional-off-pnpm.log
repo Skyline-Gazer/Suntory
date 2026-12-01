@@ -1,0 +1,18 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/optional-off/pnpm' && pnpm install --reporter=append-only 2>&1 | tail -n 40
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 122, reused 122, downloaded 0, added 0
+Progress: resolved 345, reused 260, downloaded 0, added 0
+Packages: +268
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 361, reused 277, downloaded 0, added 268, done
+
+dependencies:
++ astro 7.4.13
++ suntory-theme 0.0.0-poc.5
+
+devDependencies:
++ @astrojs/check 0.9.12
++ typescript 6.0.3 (7.0.2 is available)
+
+Done in 3.3s using pnpm v10.34.9
+exit=0
