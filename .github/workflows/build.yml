@@ -2,9 +2,9 @@ name: Build and Check
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, dev ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, dev ]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -43,6 +43,10 @@ jobs:
       - name: Check documentation links
         if: matrix.node == 22
         run: pnpm check:links
+
+      - name: Run security regression tests
+        if: matrix.node == 22
+        run: pnpm test:security
 
   build:
     strategy:
