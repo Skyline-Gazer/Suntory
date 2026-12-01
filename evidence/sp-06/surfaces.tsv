@@ -1,0 +1,21 @@
+surface	definition_basis	observation_contract	artifact
+build	FROZEN_OUTCOME	frozen fixture site builds: astro build exit 0 and dist/index.html exists	logs/30-build-*.log
+html	FROZEN_OUTCOME + SENTINEL_MATRIX	dist/posts/<slug>/index.html exists, contains the post body text, and robots meta matches the state (public=index,follow; unlisted/noindex=noindex)	inventories/*-dist-files.txt
+dev	SURFACE_CONTRACT	astro dev (port-scoped, stopped afterwards) serves GET /posts/<slug>/ with HTTP 200 and the body text	outcomes/dev-single-en-diag.tsv
+list	SURFACE_CONTRACT	the locale archive page dist/archive/index.html links /posts/<slug>/	inventories/*-dist-files.txt
+taxonomy	FROZEN_OUTCOME + SENTINEL_MATRIX	the post tag page dist/tags/ai/index.html links /posts/<slug>/; POC_SENTINEL_POS_SITEMAP is the fixture free tag placed in the public tag term URL	inventories/*-dist-files.txt
+related	HARNESS_INFERRED	the post HTML page carries a related-content block linking at least one other public post; the frozen fixture defines no sentinel for this surface, so the observation is recorded as an explicit inferred definition	inventories/*-dist-files.txt
+sitemap	FROZEN_OUTCOME	dist/sitemap.xml contains a <loc> for /posts/<slug>/	dist/sitemap.xml
+rss	FROZEN_OUTCOME + SENTINEL_MATRIX	dist/rss.xml references /posts/<slug>/ or the body; POC_SENTINEL_POS_FEED is the feed description sentinel	dist/rss.xml
+atom	FROZEN_OUTCOME + SENTINEL_MATRIX	dist/atom.xml references /posts/<slug>/ or the body; POC_SENTINEL_POS_FEED is the feed description sentinel	dist/atom.xml
+pagefind	FROZEN_OUTCOME + SENTINEL_MATRIX	dist/_pagefind exists and its index bytes contain the body; POC_SENTINEL_POS_PAGEFIND is the search-index sentinel	inventories/*-dist-files.txt
+llms_txt	FROZEN_OUTCOME + SENTINEL_MATRIX	dist/llms.txt links /posts/<slug>/; POC_SENTINEL_POS_LLMS_TXT is the public description sentinel	dist/llms.txt
+llms_full	FROZEN_OUTCOME + SENTINEL_MATRIX	dist/llms-full.txt contains the post body; POC_SENTINEL_POS_LLMS_FULL is the public body sentinel	dist/llms-full.txt
+mirror	FROZEN_OUTCOME + SENTINEL_MATRIX	dist/posts/<slug>.md exists and contains the post body; POC_SENTINEL_POS_MIRROR is the public body sentinel	dist/posts/<slug>.md
+og	FROZEN_OUTCOME + SENTINEL_MATRIX	the post HTML page carries og:title/og:description/og:image meta; POC_SENTINEL_POS_OG is in the public title (image OCR is NOT_VERIFIED by contract)	inventories/*-dist-files.txt
+jsonld	FROZEN_OUTCOME + SENTINEL_MATRIX	the post HTML page carries an application/ld+json script; POC_SENTINEL_POS_JSONLD is in the public title	inventories/*-dist-files.txt
+index_exports	SURFACE_CONTRACT	the site index export set exists: dist/index.html and dist/archive/index.html; POC_SENTINEL_POS_INDEX is the public description marker (site-level surface, independent of one post's state)	inventories/*-dist-files.txt
+assets	FROZEN_OUTCOME	user public assets are exported: dist/site-cover.svg present	inventories/*-dist-files.txt
+logs_cache	FROZEN_OUTCOME + SENTINEL_MATRIX	no POC_SENTINEL_NEG_*/POC_SECRET_* in the build log and no .astro/node_modules/.cache directory inside dist	logs/30-build-*.log
+npm_tarball	FROZEN_OUTCOME	no *.tgz inside dist	inventories/*-dist-files.txt
+deploy_cache	FROZEN_OUTCOME	the build produced a deployable static export: dist has files and dist/index.html	inventories/*-dist-files.txt

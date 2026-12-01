@@ -1,0 +1,3 @@
+contract_id	fixture_id	requirement	observed	verdict	detail	evidence
+EXE-009	FX-BASE-URLS	record base-aware canonical, feed, sitemap and mirror links	PRESENT	PASS	canonical=https://poc.example.com/blog/posts/hello-world/ sitemapLocs=11 baseLessUrls=0 llmsLinks=7 mirrorArtifact=true	inventories/base-blog-diag-dist-files.txt
+EXE-009	FX-BASE-URLS	record base-aware link inventory	RECORDED	PASS	sitemapFirst=https://poc.example.com/blog/ llmsFirst=https://poc.example.com/blog/posts/xml-escape/ rssSelf=https://poc.example.com/blog/	dist/sitemap.xml,dist/llms.txt,dist/rss.xml

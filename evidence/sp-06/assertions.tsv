@@ -1,0 +1,211 @@
+PASS	frozen-qpkg-sums	SHA256SUMS: all entries OK (271)	logs/00-qpkg-sha256sums.log
+PASS	frozen-fixture-sums	SHA256SUMS: all entries OK (671)	logs/01-fixture-sums.log
+PASS	frozen-fixture-sums-digest	SHA256SUMS sha256=cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	logs/01-fixture-sums.log
+PASS	frozen-fixture-tree-digest	tree digest 3caa8c1e... files=642 symlinks=5	logs/02-fixture-tree-digest.log
+PASS	frozen-c1-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	logs/03-c1-sha256.log
+PASS	frozen-qsp-scanner	scanner sha256=8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984 (recorded only; SP-06 security_gate_refs RH-19 carries no scanner obligation)	logs/04-qsp-scanner.txt
+PASS	install-single-en-primary	packed install exit=0	logs/20-install-single-en-primary.log
+PASS	installed-version-single-en-primary	0.0.0-poc.5	logs/20-install-single-en-primary.log
+PASS	map-single-en-primary	fixture dialect mapped to C1 SPEC	mapping/single-en-primary.tsv
+FAIL	build-single-en-primary	astro build exit=1	logs/30-build-single-en-primary.log
+NOT_VERIFIED	cli-validate-single-en-primary	validate exit=2 (structural validation only; not an SP-06 binding surface)	logs/31-cli-validate-single-en-primary.log
+PASS	install-legacy-protected-primary	packed install exit=0	logs/20-install-legacy-protected-primary.log
+PASS	installed-version-legacy-protected-primary	0.0.0-poc.5	logs/20-install-legacy-protected-primary.log
+PASS	map-legacy-protected-primary	fixture dialect mapped to C1 SPEC	mapping/legacy-protected-primary.tsv
+FAIL	build-legacy-protected-primary	astro build exit=1	logs/30-build-legacy-protected-primary.log
+NOT_VERIFIED	cli-validate-legacy-protected-primary	validate exit=2 (structural validation only; not an SP-06 binding surface)	logs/31-cli-validate-legacy-protected-primary.log
+PASS	install-multi-en-ja-primary	packed install exit=0	logs/20-install-multi-en-ja-primary.log
+PASS	installed-version-multi-en-ja-primary	0.0.0-poc.5	logs/20-install-multi-en-ja-primary.log
+PASS	map-multi-en-ja-primary	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-primary.tsv
+FAIL	build-multi-en-ja-primary	astro build exit=1	logs/30-build-multi-en-ja-primary.log
+NOT_VERIFIED	cli-validate-multi-en-ja-primary	validate exit=2 (structural validation only; not an SP-06 binding surface)	logs/31-cli-validate-multi-en-ja-primary.log
+PASS	install-base-blog-primary	packed install exit=0	logs/20-install-base-blog-primary.log
+PASS	installed-version-base-blog-primary	0.0.0-poc.5	logs/20-install-base-blog-primary.log
+PASS	map-base-blog-primary	fixture dialect mapped to C1 SPEC	mapping/base-blog-primary.tsv
+FAIL	build-base-blog-primary	astro build exit=1	logs/30-build-base-blog-primary.log
+NOT_VERIFIED	cli-validate-base-blog-primary	validate exit=2 (structural validation only; not an SP-06 binding surface)	logs/31-cli-validate-base-blog-primary.log
+PASS	install-trans-v1-primary	packed install exit=0	logs/20-install-trans-v1-primary.log
+PASS	installed-version-trans-v1-primary	0.0.0-poc.5	logs/20-install-trans-v1-primary.log
+PASS	map-trans-v1-primary	fixture dialect mapped to C1 SPEC	mapping/trans-v1-primary.tsv
+PASS	build-trans-v1-primary	astro build exit=0	logs/30-build-trans-v1-primary.log
+PASS	cli-validate-trans-v1-primary	validate exit=0	logs/31-cli-validate-trans-v1-primary.log
+PASS	install-trans-v2-primary	packed install exit=0	logs/20-install-trans-v2-primary.log
+PASS	installed-version-trans-v2-primary	0.0.0-poc.5	logs/20-install-trans-v2-primary.log
+PASS	map-trans-v2-primary	fixture dialect mapped to C1 SPEC	mapping/trans-v2-primary.tsv
+PASS	build-trans-v2-primary	astro build exit=0	logs/30-build-trans-v2-primary.log
+PASS	cli-validate-trans-v2-primary	validate exit=0	logs/31-cli-validate-trans-v2-primary.log
+PASS	install-trans-v3-primary	packed install exit=0	logs/20-install-trans-v3-primary.log
+PASS	installed-version-trans-v3-primary	0.0.0-poc.5	logs/20-install-trans-v3-primary.log
+PASS	map-trans-v3-primary	fixture dialect mapped to C1 SPEC	mapping/trans-v3-primary.tsv
+PASS	build-trans-v3-primary	astro build exit=0	logs/30-build-trans-v3-primary.log
+PASS	cli-validate-trans-v3-primary	validate exit=0	logs/31-cli-validate-trans-v3-primary.log
+PASS	install-single-en-diag	packed install exit=0	logs/20-install-single-en-diag.log
+PASS	installed-version-single-en-diag	0.0.0-poc.5	logs/20-install-single-en-diag.log
+PASS	map-single-en-diag	fixture dialect mapped to C1 SPEC	mapping/single-en-diag.tsv
+PASS	build-single-en-diag	astro build exit=0	logs/30-build-single-en-diag.log
+PASS	gate-deterministic	two independent builds export byte-identical artifacts (24 files)	inventories/single-en-diag-build-a.sha256
+PASS	dev-probe-single-en-diag	astro dev served the probed post routes	outcomes/dev-single-en-diag.tsv
+PASS	dev-stop-single-en-diag	dev server on port 4471 stopped	logs/50-dev-single-en-diag.log
+PASS	install-multi-en-ja-diag	packed install exit=0	logs/20-install-multi-en-ja-diag.log
+PASS	installed-version-multi-en-ja-diag	0.0.0-poc.5	logs/20-install-multi-en-ja-diag.log
+PASS	map-multi-en-ja-diag	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-diag.tsv
+PASS	build-multi-en-ja-diag	astro build exit=0	logs/30-build-multi-en-ja-diag.log
+PASS	install-base-blog-diag	packed install exit=0	logs/20-install-base-blog-diag.log
+PASS	installed-version-base-blog-diag	0.0.0-poc.5	logs/20-install-base-blog-diag.log
+PASS	map-base-blog-diag	fixture dialect mapped to C1 SPEC	mapping/base-blog-diag.tsv
+PASS	build-base-blog-diag	astro build exit=0	logs/30-build-base-blog-diag.log
+FAIL	OUT-0005	PRESENT on build observed ERROR (astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build)	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0006	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the html surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0007	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the dev surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0008	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the list surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0009	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the taxonomy surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0010	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the related surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0011	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the sitemap surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0012	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the rss surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0013	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the atom surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0014	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the pagefind surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0015	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the llms_txt surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0016	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the llms_full surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0017	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the mirror surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0018	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the og surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0019	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the jsonld surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0020	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the index_exports surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0021	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the assets surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0022	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the logs_cache surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0023	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the npm_tarball surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0024	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the deploy_cache surface cannot be observed	logs/30-build-single-en.log
+FAIL	OUT-0025	PRESENT on build observed ERROR (astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build)	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0026	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the html surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0027	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the dev surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0028	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the list surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0029	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the taxonomy surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0030	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the related surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0031	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the sitemap surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0032	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the rss surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0033	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the atom surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0034	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the pagefind surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0035	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the llms_txt surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0036	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the llms_full surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0037	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the mirror surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0038	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the og surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0039	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the jsonld surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0040	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the index_exports surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0041	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the assets surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0042	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the logs_cache surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0043	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the npm_tarball surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0044	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the deploy_cache surface cannot be observed	logs/30-build-single-en.log
+FAIL	OUT-0045	PRESENT on build observed ERROR (astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); the required site does not build)	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0046	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the html surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0047	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the dev surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0048	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the list surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0049	CONFLICT_HISTORY: frozen matrix marks taxonomy YES for noindex while Owner OD-03/OD-C excludes noindex from discovery surfaces; retained as a traceable conflict, never a pass	frozen-rows/gate-outcome-coverage-SP-06.tsv
+NOT_VERIFIED	OUT-0050	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the related surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0051	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the sitemap surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0052	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the rss surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0053	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the atom surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0054	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the pagefind surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0055	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the llms_txt surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0056	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the llms_full surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0057	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the mirror surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0058	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the og surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0059	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the jsonld surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0060	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the index_exports surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0061	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the assets surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0062	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the logs_cache surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0063	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the npm_tarball surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0064	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the deploy_cache surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0065	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the taxonomy surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0351	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the html surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0352	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the rss surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0353	astro build exited 1 (diagnostic TAXONOMY_UNKNOWN_TERM); no dist exists, so the mirror surface cannot be observed	logs/30-build-single-en.log
+NOT_VERIFIED	OUT-0360	astro build rejected the legacy-protected tree (fail-closed LEGACY_ENCRYPTED_FAIL_CLOSED); no llms-full.txt export exists, so the export surface itself cannot be inspected (the rejection does remove every protected artifact)	logs/30-build-legacy-protected.log
+PASS	DIAG-OUT-0005	PRESENT on build observed PRESENT (astro build exit=0)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0006	PRESENT on html observed PRESENT (dist/posts/hello-world/index.html exists=true body=Synthetic fixture body=true robots="index,follow")	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0007	PRESENT on dev observed PRESENT (dev GET /posts/hello-world/ -> status=200 bytes=3771 body=body)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0008	PRESENT on list observed PRESENT (dist/archive/index.html links /posts/hello-world/=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0009	PRESENT on taxonomy observed PRESENT (dist/tags/ai/index.html links /posts/hello-world/=true)	inventories/single-en-dist-files.txt
+FAIL	DIAG-OUT-0010	PRESENT on related observed ABSENT (related-content block linking another public post on dist/posts/hello-world/index.html=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0011	PRESENT on sitemap observed PRESENT (dist/sitemap.xml contains /posts/hello-world/=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0012	PRESENT on rss observed PRESENT (dist/rss.xml references /posts/hello-world/ or body=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0013	PRESENT on atom observed PRESENT (dist/atom.xml references /posts/hello-world/ or body=true)	inventories/single-en-dist-files.txt
+FAIL	DIAG-OUT-0014	PRESENT on pagefind observed ABSENT (dist/_pagefind present=false body indexed=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0015	PRESENT on llms_txt observed PRESENT (dist/llms.txt links /posts/hello-world/=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0016	PRESENT on llms_full observed PRESENT (dist/llms-full.txt contains "Synthetic fixture body"=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0017	PRESENT on mirror observed PRESENT (dist/posts/hello-world.md exists=true body=true)	inventories/single-en-dist-files.txt
+FAIL	DIAG-OUT-0018	PRESENT on og observed ABSENT (dist/posts/hello-world/index.html og:* meta present=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0019	PRESENT on jsonld observed PRESENT (dist/posts/hello-world/index.html application/ld+json present=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0020	PRESENT on index_exports observed PRESENT (dist/index.html=true dist/archive/index.html=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0021	PRESENT on assets observed PRESENT (dist/site-cover.svg=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0022	ABSENT on logs_cache observed ABSENT (build log NEG/SECRET leak=false dist cache dirs=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0023	ABSENT on npm_tarball observed ABSENT (*.tgz inside dist=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0024	PRESENT on deploy_cache observed PRESENT (deployable static export: dist files=24 index.html=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0025	PRESENT on build observed PRESENT (astro build exit=0)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0026	PRESENT on html observed PRESENT (dist/posts/unlisted-post/index.html exists=true body=Unlisted body=true robots="noindex")	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0027	PRESENT on dev observed PRESENT (dev GET /posts/unlisted-post/ -> status=200 bytes=3288 body=body)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0028	ABSENT on list observed ABSENT (dist/archive/index.html links /posts/unlisted-post/=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0029	ABSENT on taxonomy observed ABSENT (dist/tags/ai/index.html links /posts/unlisted-post/=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0030	ABSENT on related observed ABSENT (related-content block linking another public post on dist/posts/unlisted-post/index.html=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0031	ABSENT on sitemap observed ABSENT (dist/sitemap.xml contains /posts/unlisted-post/=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0032	ABSENT on rss observed ABSENT (dist/rss.xml references /posts/unlisted-post/ or body=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0033	ABSENT on atom observed ABSENT (dist/atom.xml references /posts/unlisted-post/ or body=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0034	ABSENT on pagefind observed ABSENT (dist/_pagefind present=false body indexed=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0035	ABSENT on llms_txt observed ABSENT (dist/llms.txt links /posts/unlisted-post/=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0036	ABSENT on llms_full observed ABSENT (dist/llms-full.txt contains "Unlisted body"=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0037	ABSENT on mirror observed ABSENT (dist/posts/unlisted-post.md exists=false body=false)	inventories/single-en-dist-files.txt
+FAIL	DIAG-OUT-0038	PRESENT on og observed ABSENT (dist/posts/unlisted-post/index.html og:* meta present=false)	inventories/single-en-dist-files.txt
+FAIL	DIAG-OUT-0039	ABSENT on jsonld observed PRESENT (dist/posts/unlisted-post/index.html application/ld+json present=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0040	PRESENT on index_exports observed PRESENT (dist/index.html=true dist/archive/index.html=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0041	PRESENT on assets observed PRESENT (dist/site-cover.svg=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0042	ABSENT on logs_cache observed ABSENT (build log NEG/SECRET leak=false dist cache dirs=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0043	ABSENT on npm_tarball observed ABSENT (*.tgz inside dist=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0044	PRESENT on deploy_cache observed PRESENT (deployable static export: dist files=24 index.html=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0045	PRESENT on build observed PRESENT (astro build exit=0)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0046	PRESENT on html observed PRESENT (dist/posts/noindex-post/index.html exists=true body=Noindex body=true robots="noindex")	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0047	PRESENT on dev observed PRESENT (dev GET /posts/noindex-post/ -> status=200 bytes=3280 body=body)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0048	ABSENT on list observed ABSENT (dist/archive/index.html links /posts/noindex-post/=false)	inventories/single-en-dist-files.txt
+NOT_VERIFIED	DIAG-OUT-0049	CONFLICT_HISTORY: frozen matrix marks taxonomy YES for noindex while Owner OD-03/OD-C excludes noindex from discovery surfaces; retained as a traceable conflict, never a pass	frozen-rows/gate-outcome-coverage-SP-06.tsv
+PASS	DIAG-OUT-0050	ABSENT on related observed ABSENT (related-content block linking another public post on dist/posts/noindex-post/index.html=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0051	ABSENT on sitemap observed ABSENT (dist/sitemap.xml contains /posts/noindex-post/=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0052	ABSENT on rss observed ABSENT (dist/rss.xml references /posts/noindex-post/ or body=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0053	ABSENT on atom observed ABSENT (dist/atom.xml references /posts/noindex-post/ or body=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0054	ABSENT on pagefind observed ABSENT (dist/_pagefind present=false body indexed=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0055	ABSENT on llms_txt observed ABSENT (dist/llms.txt links /posts/noindex-post/=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0056	ABSENT on llms_full observed ABSENT (dist/llms-full.txt contains "Noindex body"=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0057	ABSENT on mirror observed ABSENT (dist/posts/noindex-post.md exists=false body=false)	inventories/single-en-dist-files.txt
+FAIL	DIAG-OUT-0058	PRESENT on og observed ABSENT (dist/posts/noindex-post/index.html og:* meta present=false)	inventories/single-en-dist-files.txt
+FAIL	DIAG-OUT-0059	ABSENT on jsonld observed PRESENT (dist/posts/noindex-post/index.html application/ld+json present=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0060	PRESENT on index_exports observed PRESENT (dist/index.html=true dist/archive/index.html=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0061	PRESENT on assets observed PRESENT (dist/site-cover.svg=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0062	ABSENT on logs_cache observed ABSENT (build log NEG/SECRET leak=false dist cache dirs=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0063	ABSENT on npm_tarball observed ABSENT (*.tgz inside dist=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0064	PRESENT on deploy_cache observed PRESENT (deployable static export: dist files=24 index.html=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0065	ABSENT on taxonomy observed ABSENT (dist/tags/ai/index.html links /posts/noindex-post/=false)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0351	PRESENT on html observed PRESENT (dist/posts/markdown-extensions/index.html callout=true math=true mermaid=true rawContainerText=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-OUT-0352	PRESENT on rss observed PRESENT (dist/rss.xml item=true rawContainer=false)	inventories/single-en-dist-files.txt
+FAIL	DIAG-OUT-0353	PRESENT on mirror observed ABSENT (dist/posts/markdown-extensions.md exists=true callout=true rawContainer=true)	inventories/single-en-dist-files.txt
+PASS	DIAG-ROBOTS-FX-STATE-PUBLIC	index,follow on html observed index,follow (dist/posts/hello-world/index.html robots meta="index,follow" expected robot-indexable)	inventories/single-en-dist-files.txt
+PASS	DIAG-ROBOTS-FX-STATE-UNLISTED	noindex on html observed noindex (dist/posts/unlisted-post/index.html robots meta="noindex" expected noindex robots)	inventories/single-en-dist-files.txt
+PASS	DIAG-ROBOTS-FX-STATE-NOINDEX	noindex on html observed noindex (dist/posts/noindex-post/index.html robots meta="noindex" expected noindex robots)	inventories/single-en-dist-files.txt
+PASS	gate-llms-all-eligible	every eligible public post appears in llms.txt (hello-world markdown-extensions bundle-post deep-path aliased)	outcomes/single-en-diag.tsv
+PASS	gate-mirror-per-post	5 mirror artifacts for 5 eligible posts	inventories/single-en-diag-dist-files.txt
+PASS	gate-llms-no-truncation	llms-full.txt contains the full public body sentinel	dist/llms-full.txt
+PASS	gate-llms-every-locale	default and ja both export llms.txt and llms-full.txt	inventories/multi-en-ja-diag-dist-files.txt
+PASS	gate-legacy-hard-excluded	fail-closed rejection leaked no protected plaintext/metadata into the build log	logs/30-build-legacy-protected-primary.log
+PASS	EXE-008	locale=en llms.txt=true llms-full.txt=true sitemap.xml=true rss.xml=true atom.xml=true mirrors=7 crossLocaleLinks=false	inventories/multi-en-ja-diag-dist-files.txt
+PASS	EXE-008	locale=en links=[https://poc.example.com/posts/xml-escape/ https://poc.example.com/posts/feed-rename/ https://poc.example.com/posts/feed-fallback/ https://poc.example.com/posts/feed-declared/ https://poc.example.com/posts/shared/ https://poc.example.com/posts/en-only/ https://poc.example.com/posts/hello-world/]	dist/llms.txt
+PASS	EXE-008	locale=ja llms.txt=true llms-full.txt=true sitemap.xml=true rss.xml=true atom.xml=true mirrors=4 crossLocaleLinks=false	inventories/multi-en-ja-diag-dist-files.txt
+PASS	EXE-008	locale=ja links=[https://poc.example.com/ja/posts/feed-declared/ https://poc.example.com/ja/posts/shared/ https://poc.example.com/ja/posts/ja-orphan/ https://poc.example.com/ja/posts/hello-world/]	dist/ja/llms.txt
+PASS	EXE-009	canonical=https://poc.example.com/blog/posts/hello-world/ sitemapLocs=11 baseLessUrls=0 llmsLinks=7 mirrorArtifact=true	inventories/base-blog-diag-dist-files.txt
+PASS	EXE-009	sitemapFirst=https://poc.example.com/blog/ llmsFirst=https://poc.example.com/blog/posts/xml-escape/ rssSelf=https://poc.example.com/blog/	dist/sitemap.xml,dist/llms.txt,dist/rss.xml
+PASS	EXE-010	v1 llms=[gamma beta alpha] mirrors=[alpha beta gamma] expected=[alpha beta gamma] missing=[] forbiddenPresent=[]	inventories/trans-v1-dist-files.txt
+PASS	EXE-010	v1 llms-full titles=[Gamma | Beta | Alpha]	dist/llms-full.txt
+PASS	EXE-011	v2 llms=[delta alpha-renamed] mirrors=[alpha-renamed delta] expected=[alpha-renamed delta] missing=[] forbiddenPresent=[]	inventories/trans-v2-dist-files.txt
+PASS	EXE-011	v2 llms-full titles=[Delta | Alpha]	dist/llms-full.txt
+PASS	EXE-012	v3 llms=[epsilon] mirrors=[epsilon] expected=[epsilon] missing=[] forbiddenPresent=[]	inventories/trans-v3-dist-files.txt
+PASS	EXE-012	v3 llms-full titles=[Epsilon]	dist/llms-full.txt
+PASS	nc1-tampered-candidate	digest check rejects a changed byte	controls.tsv
+PASS	NC2-unlisted-in-llms	OUT-0035 detector is sensitive	controls.tsv
+PASS	NC3-noindex-mirror	OUT-0057 detector is sensitive	controls.tsv
+PASS	NC4-unlisted-in-sitemap	OUT-0031 detector is sensitive	controls.tsv
+PASS	NC5-jsonld-on-unlisted	OUT-0039 detector is sensitive	controls.tsv
+PASS	NC6-public-missing-from-llms	OUT-0015 detector is sensitive	controls.tsv

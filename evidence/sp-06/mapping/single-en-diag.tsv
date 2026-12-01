@@ -1,0 +1,23 @@
+fixture_key	disposition	target	note
+site.title	MAPPED	site.title	Q-Fixture Single EN
+site.timezone	MAPPED	site.timeZone	UTC
+site.defaultLocale	MAPPED	locales.default	en
+site.locales	MAPPED	locales.supported	en
+site.base	MAPPED	astro.config.mjs base	/
+content.root	MAPPED	content.root	content
+fixture.json:build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+features	UNMAPPED	-	candidate C1 models no such feature surface; absence assertions apply to this key
+content/data/taxonomies.yaml#ai	MAPPED	taxonomies.tags.ai	slug=ai locales=en
+content layout	MAPPED	content/	fixture content/posts -> C1 content/posts
+content layout	MAPPED	content/posts	fixture posts root maps 1:1
+public/site-cover.svg	MAPPED	public/site-cover.svg	user-owned file copied unchanged
+pages frontmatter published	DROPPED	-	candidate C1 schema has no such field
+pages frontmatter id	MAPPED	declaredId	key rename
+posts frontmatter published	MAPPED	published	unquoted YAML timestamp quoted: C1 schema requires a string, the fixture dialect writes a bare timestamp that YAML parses as a date object
+posts frontmatter id	MAPPED	declaredId	key rename
+posts frontmatter alias	DROPPED	-	candidate C1 schema has no such field
+posts frontmatter cover	MAPPED	image	key rename
+posts frontmatter expiresAt	MAPPED	expiresAt	unquoted YAML timestamp quoted: C1 schema requires a string, the fixture dialect writes a bare timestamp that YAML parses as a date object
+posts frontmatter tag	FREE_TAG	POC_SENTINEL_POS_SITEMAP	no registered term id or label; left untouched so the candidate free-tag behaviour decides
+posts frontmatter category	DROPPED	-	candidate C1 schema has no such field
+free tag POC_SENTINEL_POS_SITEMAP	DIAGNOSTIC_REGISTERED	taxonomies.tags.free-poc-sentinel-pos-sitemap	non-binding diagnostic: simulates SP-04 free-tag fallback so SP-06 export-surface behaviour can be observed

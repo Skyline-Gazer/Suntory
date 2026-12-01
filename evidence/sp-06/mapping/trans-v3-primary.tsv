@@ -1,0 +1,14 @@
+fixture_key	disposition	target	note
+site.title	MAPPED	site.title	Q-Fixture trans-v3
+site.timezone	MAPPED	site.timeZone	UTC
+site.defaultLocale	MAPPED	locales.default	en
+site.locales	MAPPED	locales.supported	en
+site.base	MAPPED	astro.config.mjs base	/
+content.root	MAPPED	content.root	content
+fixture.json:build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+features	UNMAPPED	-	candidate C1 models no such feature surface; absence assertions apply to this key
+content/data/taxonomies.yaml	ABSENT	-	fixture declares no taxonomy registry
+content layout	MAPPED	content/	fixture content/posts -> C1 content/posts
+content layout	MAPPED	content/posts	fixture posts root maps 1:1
+posts frontmatter published	MAPPED	published	unquoted YAML timestamp quoted: C1 schema requires a string, the fixture dialect writes a bare timestamp that YAML parses as a date object
+posts frontmatter id	MAPPED	declaredId	key rename

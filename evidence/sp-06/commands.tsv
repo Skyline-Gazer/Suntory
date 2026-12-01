@@ -1,0 +1,51 @@
+phase	command	exit_code	log
+frozen	bash -c cd '<QPKG>' && sha256sum -c SHA256SUMS	0	logs/00-qpkg-sha256sums.log
+frozen	bash -c cd '<FIXTURE>' && sha256sum -c SHA256SUMS	0	logs/01-fixture-sums.log
+frozen	node <REPO>/evidence/sp-06/harness/tree-digest.mjs --root <FIXTURE>	0	logs/02-fixture-tree-digest.log
+frozen	sha256sum <QPKG>/artifacts/suntory-theme-0.0.0-poc.5.tgz	0	logs/03-c1-sha256.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/single-en/primary' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-single-en-primary.log
+map	node <REPO>/evidence/sp-06/harness/map-fixture.mjs --fixture <FIXTURE>/fixtures/sites/single-en --consumer <WORK>/sites/single-en/primary --report <REPO>/evidence/sp-06/mapping/single-en-primary.tsv	0	logs/21-map-single-en-primary.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/single-en/primary' && npx astro build 2>&1 | tail -n 80	1	logs/30-build-single-en-primary.log
+cli-validate	bash -c cd '<WORK>/sites/single-en/primary' && ./node_modules/.bin/suntory-theme validate --root . --json	2	logs/31-cli-validate-single-en-primary.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/legacy-protected/primary' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-legacy-protected-primary.log
+map	node <REPO>/evidence/sp-06/harness/map-fixture.mjs --fixture <FIXTURE>/fixtures/sites/legacy-protected --consumer <WORK>/sites/legacy-protected/primary --report <REPO>/evidence/sp-06/mapping/legacy-protected-primary.tsv	0	logs/21-map-legacy-protected-primary.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/legacy-protected/primary' && npx astro build 2>&1 | tail -n 80	1	logs/30-build-legacy-protected-primary.log
+cli-validate	bash -c cd '<WORK>/sites/legacy-protected/primary' && ./node_modules/.bin/suntory-theme validate --root . --json	2	logs/31-cli-validate-legacy-protected-primary.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/primary' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-multi-en-ja-primary.log
+map	node <REPO>/evidence/sp-06/harness/map-fixture.mjs --fixture <FIXTURE>/fixtures/sites/multi-en-ja --consumer <WORK>/sites/multi-en-ja/primary --report <REPO>/evidence/sp-06/mapping/multi-en-ja-primary.tsv	0	logs/21-map-multi-en-ja-primary.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/primary' && npx astro build 2>&1 | tail -n 80	1	logs/30-build-multi-en-ja-primary.log
+cli-validate	bash -c cd '<WORK>/sites/multi-en-ja/primary' && ./node_modules/.bin/suntory-theme validate --root . --json	2	logs/31-cli-validate-multi-en-ja-primary.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/base-blog/primary' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-base-blog-primary.log
+map	node <REPO>/evidence/sp-06/harness/map-fixture.mjs --fixture <FIXTURE>/fixtures/sites/base-blog --consumer <WORK>/sites/base-blog/primary --report <REPO>/evidence/sp-06/mapping/base-blog-primary.tsv	0	logs/21-map-base-blog-primary.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/base-blog/primary' && npx astro build 2>&1 | tail -n 80	1	logs/30-build-base-blog-primary.log
+cli-validate	bash -c cd '<WORK>/sites/base-blog/primary' && ./node_modules/.bin/suntory-theme validate --root . --json	2	logs/31-cli-validate-base-blog-primary.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/trans-v1/primary' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-trans-v1-primary.log
+map	node <REPO>/evidence/sp-06/harness/map-fixture.mjs --fixture <FIXTURE>/fixtures/sites/trans-v1 --consumer <WORK>/sites/trans-v1/primary --report <REPO>/evidence/sp-06/mapping/trans-v1-primary.tsv	0	logs/21-map-trans-v1-primary.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/trans-v1/primary' && npx astro build 2>&1 | tail -n 80	0	logs/30-build-trans-v1-primary.log
+cli-validate	bash -c cd '<WORK>/sites/trans-v1/primary' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/31-cli-validate-trans-v1-primary.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/trans-v2/primary' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-trans-v2-primary.log
+map	node <REPO>/evidence/sp-06/harness/map-fixture.mjs --fixture <FIXTURE>/fixtures/sites/trans-v2 --consumer <WORK>/sites/trans-v2/primary --report <REPO>/evidence/sp-06/mapping/trans-v2-primary.tsv	0	logs/21-map-trans-v2-primary.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/trans-v2/primary' && npx astro build 2>&1 | tail -n 80	0	logs/30-build-trans-v2-primary.log
+cli-validate	bash -c cd '<WORK>/sites/trans-v2/primary' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/31-cli-validate-trans-v2-primary.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/trans-v3/primary' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-trans-v3-primary.log
+map	node <REPO>/evidence/sp-06/harness/map-fixture.mjs --fixture <FIXTURE>/fixtures/sites/trans-v3 --consumer <WORK>/sites/trans-v3/primary --report <REPO>/evidence/sp-06/mapping/trans-v3-primary.tsv	0	logs/21-map-trans-v3-primary.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/trans-v3/primary' && npx astro build 2>&1 | tail -n 80	0	logs/30-build-trans-v3-primary.log
+cli-validate	bash -c cd '<WORK>/sites/trans-v3/primary' && ./node_modules/.bin/suntory-theme validate --root . --json	0	logs/31-cli-validate-trans-v3-primary.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/single-en/diag' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-single-en-diag.log
+map	node <REPO>/evidence/sp-06/harness/map-fixture.mjs --fixture <FIXTURE>/fixtures/sites/single-en --consumer <WORK>/sites/single-en/diag --report <REPO>/evidence/sp-06/mapping/single-en-diag.tsv --register-free	0	logs/21-map-single-en-diag.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/single-en/diag' && npx astro build 2>&1 | tail -n 80	0	logs/30-build-single-en-diag.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/single-en/diag' && rm -rf dist && npx astro build 2>&1 | tail -n 20	0	logs/30-build-single-en-diag-rebuild.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/diag' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-multi-en-ja-diag.log
+map	node <REPO>/evidence/sp-06/harness/map-fixture.mjs --fixture <FIXTURE>/fixtures/sites/multi-en-ja --consumer <WORK>/sites/multi-en-ja/diag --report <REPO>/evidence/sp-06/mapping/multi-en-ja-diag.tsv --register-free	0	logs/21-map-multi-en-ja-diag.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/diag' && npx astro build 2>&1 | tail -n 80	0	logs/30-build-multi-en-ja-diag.log
+install	bash -c set -o pipefail; cd '<WORK>/sites/base-blog/diag' && npm install --no-audit --no-fund 2>&1 | tail -n 40	0	logs/20-install-base-blog-diag.log
+map	node <REPO>/evidence/sp-06/harness/map-fixture.mjs --fixture <FIXTURE>/fixtures/sites/base-blog --consumer <WORK>/sites/base-blog/diag --report <REPO>/evidence/sp-06/mapping/base-blog-diag.tsv --register-free	0	logs/21-map-base-blog-diag.log
+build	bash -c set -o pipefail; cd '<WORK>/sites/base-blog/diag' && npx astro build 2>&1 | tail -n 80	0	logs/30-build-base-blog-diag.log
+outcomes	node <REPO>/evidence/sp-06/harness/check-outcomes.mjs --site single-en --dist <WORK>/sites/single-en/primary/dist --build-exit 1 --log <REPO>/evidence/sp-06/logs/30-build-single-en-primary.log --expected <REPO>/evidence/sp-06/frozen-rows/expected-outcomes-SP-06.tsv --mode BINDING --out <REPO>/evidence/sp-06/outcomes/single-en-primary.tsv	0	logs/40-outcomes-single-en-primary.log
+outcomes	node <REPO>/evidence/sp-06/harness/check-outcomes.mjs --site legacy-protected --dist <WORK>/sites/legacy-protected/primary/dist --build-exit 1 --log <REPO>/evidence/sp-06/logs/30-build-legacy-protected-primary.log --expected <REPO>/evidence/sp-06/frozen-rows/expected-outcomes-SP-06.tsv --mode BINDING --out <REPO>/evidence/sp-06/outcomes/legacy-protected-primary.tsv	0	logs/40-outcomes-legacy-protected-primary.log
+outcomes	node <REPO>/evidence/sp-06/harness/check-outcomes.mjs --site single-en --dist <WORK>/sites/single-en/diag/dist --build-exit 0 --log <REPO>/evidence/sp-06/logs/30-build-single-en-diag.log --expected <REPO>/evidence/sp-06/frozen-rows/expected-outcomes-SP-06.tsv --mode DIAGNOSTIC --dev <REPO>/evidence/sp-06/outcomes/dev-single-en-diag.tsv --out <REPO>/evidence/sp-06/outcomes/single-en-diag.tsv	0	logs/40-outcomes-single-en-diag.log
+exec-input	node <REPO>/evidence/sp-06/harness/check-execution-inputs.mjs --exe EXE-008 --dist <WORK>/sites/multi-en-ja/diag/dist --build-exit 0 --log <REPO>/evidence/sp-06/logs/30-build-multi-en-ja-diag.log --out <REPO>/evidence/sp-06/exec-input-008.tsv	0	logs/41-exe-008.log
+exec-input	node <REPO>/evidence/sp-06/harness/check-execution-inputs.mjs --exe EXE-009 --dist <WORK>/sites/base-blog/diag/dist --build-exit 0 --log <REPO>/evidence/sp-06/logs/30-build-base-blog-diag.log --out <REPO>/evidence/sp-06/exec-input-009.tsv	0	logs/41-exe-009.log
+exec-input	node <REPO>/evidence/sp-06/harness/check-execution-inputs.mjs --exe EXE-010 --dist <WORK>/sites/trans-v1/primary/dist --build-exit 0 --log <REPO>/evidence/sp-06/logs/30-build-trans-v1-primary.log --expect alpha,beta,gamma --out <REPO>/evidence/sp-06/exec-input-010.tsv	0	logs/41-exe-010.log
+exec-input	node <REPO>/evidence/sp-06/harness/check-execution-inputs.mjs --exe EXE-011 --dist <WORK>/sites/trans-v2/primary/dist --build-exit 0 --log <REPO>/evidence/sp-06/logs/30-build-trans-v2-primary.log --expect alpha-renamed,delta --forbid beta,alpha,gamma --out <REPO>/evidence/sp-06/exec-input-011.tsv	0	logs/41-exe-011.log
+exec-input	node <REPO>/evidence/sp-06/harness/check-execution-inputs.mjs --exe EXE-012 --dist <WORK>/sites/trans-v3/primary/dist --build-exit 0 --log <REPO>/evidence/sp-06/logs/30-build-trans-v3-primary.log --expect epsilon --forbid beta,delta,alpha --out <REPO>/evidence/sp-06/exec-input-012.tsv	0	logs/41-exe-012.log

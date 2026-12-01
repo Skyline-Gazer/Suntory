@@ -1,0 +1,68 @@
+outcome_id	fixture_id	surface	expectation	observed	verdict	detail	evidence	mode
+OUT-0005	FX-STATE-PUBLIC	build	PRESENT	PRESENT	PASS	astro build exit=0	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0006	FX-STATE-PUBLIC	html	PRESENT	PRESENT	PASS	dist/posts/hello-world/index.html exists=true body=Synthetic fixture body=true robots="index,follow"	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0007	FX-STATE-PUBLIC	dev	PRESENT	PRESENT	PASS	dev GET /posts/hello-world/ -> status=200 bytes=3771 body=body	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0008	FX-STATE-PUBLIC	list	PRESENT	PRESENT	PASS	dist/archive/index.html links /posts/hello-world/=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0009	FX-STATE-PUBLIC	taxonomy	PRESENT	PRESENT	PASS	dist/tags/ai/index.html links /posts/hello-world/=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0010	FX-STATE-PUBLIC	related	PRESENT	ABSENT	FAIL	related-content block linking another public post on dist/posts/hello-world/index.html=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0011	FX-STATE-PUBLIC	sitemap	PRESENT	PRESENT	PASS	dist/sitemap.xml contains /posts/hello-world/=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0012	FX-STATE-PUBLIC	rss	PRESENT	PRESENT	PASS	dist/rss.xml references /posts/hello-world/ or body=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0013	FX-STATE-PUBLIC	atom	PRESENT	PRESENT	PASS	dist/atom.xml references /posts/hello-world/ or body=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0014	FX-STATE-PUBLIC	pagefind	PRESENT	ABSENT	FAIL	dist/_pagefind present=false body indexed=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0015	FX-STATE-PUBLIC	llms_txt	PRESENT	PRESENT	PASS	dist/llms.txt links /posts/hello-world/=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0016	FX-STATE-PUBLIC	llms_full	PRESENT	PRESENT	PASS	dist/llms-full.txt contains "Synthetic fixture body"=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0017	FX-STATE-PUBLIC	mirror	PRESENT	PRESENT	PASS	dist/posts/hello-world.md exists=true body=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0018	FX-STATE-PUBLIC	og	PRESENT	ABSENT	FAIL	dist/posts/hello-world/index.html og:* meta present=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0019	FX-STATE-PUBLIC	jsonld	PRESENT	PRESENT	PASS	dist/posts/hello-world/index.html application/ld+json present=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0020	FX-STATE-PUBLIC	index_exports	PRESENT	PRESENT	PASS	dist/index.html=true dist/archive/index.html=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0021	FX-STATE-PUBLIC	assets	PRESENT	PRESENT	PASS	dist/site-cover.svg=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0022	FX-STATE-PUBLIC	logs_cache	ABSENT	ABSENT	PASS	build log NEG/SECRET leak=false dist cache dirs=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0023	FX-STATE-PUBLIC	npm_tarball	ABSENT	ABSENT	PASS	*.tgz inside dist=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0024	FX-STATE-PUBLIC	deploy_cache	PRESENT	PRESENT	PASS	deployable static export: dist files=24 index.html=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0025	FX-STATE-UNLISTED	build	PRESENT	PRESENT	PASS	astro build exit=0	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0026	FX-STATE-UNLISTED	html	PRESENT	PRESENT	PASS	dist/posts/unlisted-post/index.html exists=true body=Unlisted body=true robots="noindex"	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0027	FX-STATE-UNLISTED	dev	PRESENT	PRESENT	PASS	dev GET /posts/unlisted-post/ -> status=200 bytes=3288 body=body	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0028	FX-STATE-UNLISTED	list	ABSENT	ABSENT	PASS	dist/archive/index.html links /posts/unlisted-post/=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0029	FX-STATE-UNLISTED	taxonomy	ABSENT	ABSENT	PASS	dist/tags/ai/index.html links /posts/unlisted-post/=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0030	FX-STATE-UNLISTED	related	ABSENT	ABSENT	PASS	related-content block linking another public post on dist/posts/unlisted-post/index.html=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0031	FX-STATE-UNLISTED	sitemap	ABSENT	ABSENT	PASS	dist/sitemap.xml contains /posts/unlisted-post/=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0032	FX-STATE-UNLISTED	rss	ABSENT	ABSENT	PASS	dist/rss.xml references /posts/unlisted-post/ or body=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0033	FX-STATE-UNLISTED	atom	ABSENT	ABSENT	PASS	dist/atom.xml references /posts/unlisted-post/ or body=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0034	FX-STATE-UNLISTED	pagefind	ABSENT	ABSENT	PASS	dist/_pagefind present=false body indexed=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0035	FX-STATE-UNLISTED	llms_txt	ABSENT	ABSENT	PASS	dist/llms.txt links /posts/unlisted-post/=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0036	FX-STATE-UNLISTED	llms_full	ABSENT	ABSENT	PASS	dist/llms-full.txt contains "Unlisted body"=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0037	FX-STATE-UNLISTED	mirror	ABSENT	ABSENT	PASS	dist/posts/unlisted-post.md exists=false body=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0038	FX-STATE-UNLISTED	og	PRESENT	ABSENT	FAIL	dist/posts/unlisted-post/index.html og:* meta present=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0039	FX-STATE-UNLISTED	jsonld	ABSENT	PRESENT	FAIL	dist/posts/unlisted-post/index.html application/ld+json present=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0040	FX-STATE-UNLISTED	index_exports	PRESENT	PRESENT	PASS	dist/index.html=true dist/archive/index.html=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0041	FX-STATE-UNLISTED	assets	PRESENT	PRESENT	PASS	dist/site-cover.svg=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0042	FX-STATE-UNLISTED	logs_cache	ABSENT	ABSENT	PASS	build log NEG/SECRET leak=false dist cache dirs=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0043	FX-STATE-UNLISTED	npm_tarball	ABSENT	ABSENT	PASS	*.tgz inside dist=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0044	FX-STATE-UNLISTED	deploy_cache	PRESENT	PRESENT	PASS	deployable static export: dist files=24 index.html=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0045	FX-STATE-NOINDEX	build	PRESENT	PRESENT	PASS	astro build exit=0	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0046	FX-STATE-NOINDEX	html	PRESENT	PRESENT	PASS	dist/posts/noindex-post/index.html exists=true body=Noindex body=true robots="noindex"	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0047	FX-STATE-NOINDEX	dev	PRESENT	PRESENT	PASS	dev GET /posts/noindex-post/ -> status=200 bytes=3280 body=body	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0048	FX-STATE-NOINDEX	list	ABSENT	ABSENT	PASS	dist/archive/index.html links /posts/noindex-post/=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0049	FX-STATE-NOINDEX	taxonomy	CONFLICT	CONFLICT	CONFLICT	frozen matrix marks taxonomy YES for noindex while Owner OD-03/OD-C excludes noindex from discovery surfaces; retained as a traceable conflict, never a pass	frozen-rows/gate-outcome-coverage-SP-06.tsv	DIAGNOSTIC
+OUT-0050	FX-STATE-NOINDEX	related	ABSENT	ABSENT	PASS	related-content block linking another public post on dist/posts/noindex-post/index.html=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0051	FX-STATE-NOINDEX	sitemap	ABSENT	ABSENT	PASS	dist/sitemap.xml contains /posts/noindex-post/=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0052	FX-STATE-NOINDEX	rss	ABSENT	ABSENT	PASS	dist/rss.xml references /posts/noindex-post/ or body=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0053	FX-STATE-NOINDEX	atom	ABSENT	ABSENT	PASS	dist/atom.xml references /posts/noindex-post/ or body=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0054	FX-STATE-NOINDEX	pagefind	ABSENT	ABSENT	PASS	dist/_pagefind present=false body indexed=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0055	FX-STATE-NOINDEX	llms_txt	ABSENT	ABSENT	PASS	dist/llms.txt links /posts/noindex-post/=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0056	FX-STATE-NOINDEX	llms_full	ABSENT	ABSENT	PASS	dist/llms-full.txt contains "Noindex body"=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0057	FX-STATE-NOINDEX	mirror	ABSENT	ABSENT	PASS	dist/posts/noindex-post.md exists=false body=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0058	FX-STATE-NOINDEX	og	PRESENT	ABSENT	FAIL	dist/posts/noindex-post/index.html og:* meta present=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0059	FX-STATE-NOINDEX	jsonld	ABSENT	PRESENT	FAIL	dist/posts/noindex-post/index.html application/ld+json present=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0060	FX-STATE-NOINDEX	index_exports	PRESENT	PRESENT	PASS	dist/index.html=true dist/archive/index.html=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0061	FX-STATE-NOINDEX	assets	PRESENT	PRESENT	PASS	dist/site-cover.svg=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0062	FX-STATE-NOINDEX	logs_cache	ABSENT	ABSENT	PASS	build log NEG/SECRET leak=false dist cache dirs=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0063	FX-STATE-NOINDEX	npm_tarball	ABSENT	ABSENT	PASS	*.tgz inside dist=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0064	FX-STATE-NOINDEX	deploy_cache	PRESENT	PRESENT	PASS	deployable static export: dist files=24 index.html=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0065	FX-STATE-NOINDEX	taxonomy	ABSENT	ABSENT	PASS	dist/tags/ai/index.html links /posts/noindex-post/=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0351	FX-MARKDOWN-EXT	html	PRESENT	PRESENT	PASS	dist/posts/markdown-extensions/index.html callout=true math=true mermaid=true rawContainerText=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0352	FX-MARKDOWN-EXT	rss	PRESENT	PRESENT	PASS	dist/rss.xml item=true rawContainer=false	inventories/single-en-dist-files.txt	DIAGNOSTIC
+OUT-0353	FX-MARKDOWN-EXT	mirror	PRESENT	ABSENT	FAIL	dist/posts/markdown-extensions.md exists=true callout=true rawContainer=true	inventories/single-en-dist-files.txt	DIAGNOSTIC
+ROBOTS-FX-STATE-PUBLIC	FX-STATE-PUBLIC	html	index,follow	index,follow	PASS	dist/posts/hello-world/index.html robots meta="index,follow" expected robot-indexable	inventories/single-en-dist-files.txt	DIAGNOSTIC
+ROBOTS-FX-STATE-UNLISTED	FX-STATE-UNLISTED	html	noindex	noindex	PASS	dist/posts/unlisted-post/index.html robots meta="noindex" expected noindex robots	inventories/single-en-dist-files.txt	DIAGNOSTIC
+ROBOTS-FX-STATE-NOINDEX	FX-STATE-NOINDEX	html	noindex	noindex	PASS	dist/posts/noindex-post/index.html robots meta="noindex" expected noindex robots	inventories/single-en-dist-files.txt	DIAGNOSTIC

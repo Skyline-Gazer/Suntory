@@ -1,0 +1,5 @@
++ node <REPO>/evidence/sp-06/harness/check-execution-inputs.mjs --exe EXE-011 --dist <WORK>/sites/trans-v2/primary/dist --build-exit 0 --log <REPO>/evidence/sp-06/logs/30-build-trans-v2-primary.log --expect alpha-renamed,delta --forbid beta,alpha,gamma --out <REPO>/evidence/sp-06/exec-input-011.tsv
+EXE-011: 2 rows -> evidence/sp-06/exec-input-011.tsv
+  PASS	record v2 export membership after rename/unlist	PRESENT
+  PASS	record v2 llms-full membership	RECORDED
+exit=0

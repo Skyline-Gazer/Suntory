@@ -1,0 +1,13 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/base-blog/primary' && npx astro build 2>&1 | tail -n 80
+18:03:50 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+suntory-theme content tree rejected:
+[TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=unregistered-tag expected=registered tag term fix=add the term to taxonomies.tags
+  Location:
+    <WORK>/sites/base-blog/primary/node_modules/suntory-theme/src/content-tree.js:224:19
+  Stack trace:
+    at assertContentTree (file://<WORK>/sites/base-blog/primary/node_modules/suntory-theme/src/content-tree.js:224:19)
+    at hookFn (file://<WORK>/sites/base-blog/primary/node_modules/astro/dist/integrations/hooks.js:39:18)
+    at time.hook (file://<WORK>/sites/base-blog/primary/node_modules/astro/dist/integrations/hooks.js:36:53)
+    at runHookInternal (file://<WORK>/sites/base-blog/primary/node_modules/astro/dist/integrations/hooks.js:36:9)
+    at async AstroBuilder.setup (file://<WORK>/sites/base-blog/primary/node_modules/astro/dist/core/build/index.js:88:19)
+exit=1

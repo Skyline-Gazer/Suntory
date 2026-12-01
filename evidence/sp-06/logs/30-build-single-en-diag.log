@@ -1,0 +1,44 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/single-en/diag' && npx astro build 2>&1 | tail -n 80
+18:04:43 [suntory-theme] suntory-theme 0.0.0-poc.5: 11 posts, 11 url ids, 14 routes
+18:04:44 [content] Syncing content
+18:04:44 [content] Synced content
+18:04:44 [types] Generated 1.29s
+18:04:44 [build] output: "static"
+18:04:44 [build] mode: "static"
+18:04:44 [build] directory: <WORK>/sites/single-en/diag/dist/
+18:04:44 [build] Collecting build info...
+18:04:44 [build] ✓ Completed in 1.40s.
+18:04:44 [build] Building static entrypoints...
+18:04:45 [vite] ✓ built in 297ms
+18:04:45 [vite] ✓ built in 63ms
+18:04:45 [build] Rearranging server assets...
+
+ generating static routes 
+18:04:45   ├─ /atom.xml (+11ms) 
+18:04:45   ├─ /llms-full.txt (+3ms) 
+18:04:45   ├─ /llms.txt (+3ms) 
+18:04:45   ├─ /posts/markdown-extensions.md (+3ms) 
+18:04:45   ├─ /posts/aliased.md (+2ms) 
+18:04:45   ├─ /posts/deep-path.md (+2ms) 
+18:04:45   ├─ /posts/bundle-post.md (+2ms) 
+18:04:45   ├─ /posts/hello-world.md (+2ms) 
+18:04:45   ├─ /rss.xml (+3ms) 
+18:04:45   ├─ /sitemap.xml (+3ms) 
+18:04:45   ├─ /index.html (+8ms) 
+18:04:45   ├─ /posts/markdown-extensions/index.html (+3ms) 
+18:04:45   ├─ /posts/aliased/index.html (+2ms) 
+18:04:45   ├─ /posts/noindex-post/index.html (+2ms) 
+18:04:45   ├─ /posts/unlisted-post/index.html (+2ms) 
+18:04:45   ├─ /posts/deep-path/index.html (+2ms) 
+18:04:45   ├─ /posts/bundle-post/index.html (+2ms) 
+18:04:45   ├─ /posts/hello-world/index.html (+2ms) 
+18:04:45   ├─ /tags/ai/index.html (+3ms) 
+18:04:45   ├─ /tags/free-poc-sentinel-pos-sitemap/index.html (+2ms) 
+18:04:45   ├─ /archive/index.html (+2ms) 
+18:04:45   ├─ /about/index.html (+1ms) 
+18:04:45 ✓ Completed in 101ms.
+
+18:04:45 [build] ✓ Completed in 532ms.
+18:04:45 [build] 12 page(s) built in 1.93s
+18:04:45 [build] Complete!
+exit=0

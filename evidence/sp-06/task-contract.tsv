@@ -1,0 +1,15 @@
+field	value	verification
+task_id	THEB-10 (SP-06)	Multica issue 01a230a7-73ef-7130-a887-e586b4d2ee5d
+graph_nodes	SP-06-START -> SP-06-EXECUTED -> SP-06-ACCEPTED	edge E071 (execution); E037/E038/E039 static; E121
+owner_authorization	GitHub issue #15 comment 7298974845 (AUTH-01..04, AUTH-05, AUTH-06, AUTH-08 AUTHORIZED; AUTH-07 DEFERRED)	authority_ref AUTH-SHARED-POC-SP-06 in gate-coverage-SP-06.tsv
+product_baseline	dev = f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2	frozen; main 9df2a1a2 frozen and untouched
+task_branch	sp-06-poc (created from f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2)	git rev-parse HEAD on branch creation
+worktree	independent Multica worktree	 sibling agent worktrees untouched
+candidate	Q-PKG C1 suntory-theme-0.0.0-poc.5.tgz sha256 6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes 17827	logs/03-c1-sha256.log
+q_pkg	research/shared-poc-candidates@921d3ec18709e9ecc53c74bd5ee7469ee08a3baa	logs/00-qpkg-sha256sums.log
+q_fixture	research/shared-poc-q-fixture@0e108359228e834b7d15c85ad58161da1c86f6dd tree digest 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5	logs/01-fixture-sums.log logs/02-fixture-tree-digest.log
+q_sp	research/shared-poc-q-sp@8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68 scanner sha256 8a0c9a07... recorded only	logs/04-qsp-scanner.txt
+security_gate_refs	RH-19; security_acceptance_binding=NONE (no separate security subgate)	frozen-rows/register-SP-06.tsv
+in_scope	llms.txt / llms-full.txt / Markdown mirror exports across publication states, locales, base and transitions; 64 binding outcomes + 1 conflict history; EXE-008..EXE-012	frozen-rows/gate-coverage-SP-06.tsv execution-input-contract-SP-06.tsv
+out_of_scope	SP-04 free-tag support, SP-03 i18n routing, SP-05 sitemap/feeds, SP-08 upgrade/rollback, packaging, SPEC, Gate B, release, PR merge, frozen-input repair	not executed and not judged here
+prohibited_actions_not_performed	push main/dev, force-push, history rewrite, frozen ref modification, unauthorized merge, deleting other branches/worktrees, writing shared unisolated artifacts	git status/remote readback recorded in delivery record

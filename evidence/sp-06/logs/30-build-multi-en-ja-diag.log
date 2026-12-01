@@ -1,0 +1,82 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/multi-en-ja/diag' && npx astro build 2>&1 | tail -n 80
+18:05:11 [build] output: "static"
+18:05:11 [build] mode: "static"
+18:05:11 [build] directory: <WORK>/sites/multi-en-ja/diag/dist/
+18:05:11 [build] Collecting build info...
+18:05:11 [build] ✓ Completed in 1.14s.
+18:05:11 [build] Building static entrypoints...
+18:05:11 [vite] ✓ built in 262ms
+18:05:11 [vite] ✓ built in 26ms
+18:05:11 [build] Rearranging server assets...
+
+ generating static routes 
+18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+18:05:11   ├─ /atom.xml18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+14ms) 
+18:05:11   ├─ /llms-full.txt18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+6ms) 
+18:05:11   ├─ /llms.txt18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+5ms) 
+18:05:11   ├─ /posts/xml-escape.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+18:05:11   ├─ /posts/feed-rename.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:05:11   ├─ /posts/feed-fallback.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+25ms) 
+18:05:11   ├─ /posts/feed-declared.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /posts/shared.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /posts/en-only.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /posts/hello-world.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /rss.xml18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:05:11   ├─ /sitemap.xml18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:05:11   ├─ /ja/atom.xml18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /ja/llms-full.txt18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /ja/llms.txt18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /ja/posts/feed-declared.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /ja/posts/shared.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+18:05:11   ├─ /ja/posts/ja-orphan.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /ja/posts/hello-world.md18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+1ms) 
+18:05:11   ├─ /ja/rss.xml18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /ja/sitemap.xml18:05:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:05:11   ├─ /ja/index.html (+8ms) 
+18:05:11   ├─ /ja/posts/feed-declared/index.html (+3ms) 
+18:05:11   ├─ /ja/posts/shared/index.html (+2ms) 
+18:05:11   ├─ /ja/posts/ja-orphan/index.html (+2ms) 
+18:05:11   ├─ /ja/posts/hello-world/index.html (+2ms) 
+18:05:11   ├─ /ja/tags/ai/index.html (+3ms) 
+18:05:11   ├─ /ja/archive/index.html (+2ms) 
+18:05:11   ├─ /index.html (+2ms) 
+18:05:11   ├─ /posts/noindex-en/index.html (+3ms) 
+18:05:11   ├─ /posts/unlisted-en/index.html (+2ms) 
+18:05:11   ├─ /posts/xml-escape/index.html (+1ms) 
+18:05:11   ├─ /posts/feed-rename/index.html (+1ms) 
+18:05:11   ├─ /posts/feed-fallback/index.html (+1ms) 
+18:05:11   ├─ /posts/feed-declared/index.html (+1ms) 
+18:05:11   ├─ /posts/shared/index.html (+1ms) 
+18:05:11   ├─ /posts/en-only/index.html (+1ms) 
+18:05:11   ├─ /posts/hello-world/index.html (+1ms) 
+18:05:11   ├─ /tags/ai/index.html (+2ms) 
+18:05:11   ├─ /tags/free-unregistered-tag/index.html (+2ms) 
+18:05:11   ├─ /archive/index.html (+1ms) 
+18:05:11 ✓ Completed in 174ms.
+
+18:05:11 [build] ✓ Completed in 528ms.
+18:05:11 [build] 20 page(s) built in 1.67s
+18:05:11 [build] Complete!
+exit=0
