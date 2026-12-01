@@ -1,0 +1,51 @@
++ bash -c set -o pipefail; cd '<WORK>/consumer' && npx astro build 2>&1 | tail -n 120
+19:20:56 [WARN] [suntory-theme] [CONTENT_EMPTY_ROOT] path=content expected=content files actual=empty fix=add content or explicitly configure an empty site
+19:20:56 [WARN] [suntory-theme] [CONTENT_PAGES_MISSING] path=content/pages expected=directory actual=absent fix=create it if the site has standalone pages
+19:20:56 [suntory-theme] suntory-theme 0.0.0-poc.5: 0 posts, 0 url ids, 14 routes
+19:20:57 [content] Syncing content
+19:20:57 [WARN] [glob-loader] The base directory "<WORK>/consumer/content/pages/" does not exist.
+19:20:57 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content"
+19:20:57 [content] Synced content
+19:20:57 [types] Generated 894ms
+19:20:57 [build] output: "static"
+19:20:57 [build] mode: "static"
+19:20:57 [build] directory: <WORK>/consumer/dist/
+19:20:57 [build] Collecting build info...
+19:20:57 [build] ✓ Completed in 981ms.
+19:20:57 [build] Building static entrypoints...
+19:20:57 [vite] ✓ built in 281ms
+19:20:57 [vite] ✓ built in 25ms
+19:20:57 [build] Rearranging server assets...
+
+ generating static routes 
+19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+19:20:57 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+19:20:57 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:20:57   ├─ /atom.xml19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+19:20:57 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+21ms) 
+19:20:57   ├─ /llms-full.txt19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+19:20:57 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:20:57   ├─ /llms.txt19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+19:20:57 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:20:57   ├─ /rss.xml19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+19:20:57 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:20:57   ├─ /sitemap.xml19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+19:20:57 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:20:57   ├─ /index.html19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+ (+8ms) 
+19:20:57   ├─ /archive/index.html19:20:57 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:20:57 ✓ Completed in 79ms.
+
+19:20:57 [build] ✓ Completed in 450ms.
+19:20:57 [build] 2 page(s) built in 1.43s
+19:20:57 [build] Complete!
+exit=0

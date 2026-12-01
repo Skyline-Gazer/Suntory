@@ -1,0 +1,3 @@
+outcome_id	fixture_id	classification	expected	surface	observed	verdict	detail	evidence
+OUT-0429	FX-CFG-BAD-YAML	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	malformed YAML reports location; no partial config	logs/30-build-bad-yaml.log
+OUT-0430	FX-CFG-BAD-YAML	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	logs/30-build-bad-yaml.log

@@ -1,0 +1,13 @@
++ bash -c set -o pipefail; cd '<WORK>/consumer' && npx astro build 2>&1 | tail -n 60
+19:22:39 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+suntory-theme content tree rejected:
+[LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/noindex-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed
+  Location:
+    <WORK>/consumer/node_modules/suntory-theme/src/content-tree.js:224:19
+  Stack trace:
+    at assertContentTree (file://<WORK>/consumer/node_modules/suntory-theme/src/content-tree.js:224:19)
+    at hookFn (file://<WORK>/consumer/node_modules/astro/dist/integrations/hooks.js:39:18)
+    at time.hook (file://<WORK>/consumer/node_modules/astro/dist/integrations/hooks.js:36:53)
+    at runHookInternal (file://<WORK>/consumer/node_modules/astro/dist/integrations/hooks.js:36:9)
+    at async AstroBuilder.setup (file://<WORK>/consumer/node_modules/astro/dist/core/build/index.js:88:19)
+exit=1

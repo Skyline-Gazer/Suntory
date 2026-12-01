@@ -1,0 +1,61 @@
+{
+  "markers": {
+    "POC_SENTINEL_POS_HTML": "POC_SENTINEL_POS_HTML",
+    "POC_SENTINEL_POS_FEED": "POC_SENTINEL_POS_FEED",
+    "POC_SENTINEL_POS_SITEMAP": "POC_SENTINEL_POS_SITEMAP",
+    "POC_SENTINEL_POS_PAGEFIND": "POC_SENTINEL_POS_PAGEFIND",
+    "POC_SENTINEL_POS_LLMS_TXT": "POC_SENTINEL_POS_LLMS_TXT",
+    "POC_SENTINEL_POS_LLMS_FULL": "POC_SENTINEL_POS_LLMS_FULL",
+    "POC_SENTINEL_POS_MIRROR": "POC_SENTINEL_POS_MIRROR",
+    "POC_SENTINEL_POS_JSONLD": "POC_SENTINEL_POS_JSONLD",
+    "POC_SENTINEL_POS_INDEX": "POC_SENTINEL_POS_INDEX",
+    "POC_SENTINEL_POS_OG": "POC_SENTINEL_POS_OG",
+    "POC_SENTINEL_NEG_BODY": "POC_SENTINEL_NEG_BODY",
+    "POC_SENTINEL_NEG_DESCRIPTION": "POC_SENTINEL_NEG_DESCRIPTION",
+    "POC_SENTINEL_NEG_TAG": "POC_SENTINEL_NEG_TAG",
+    "POC_SENTINEL_NEG_HINT": "POC_SENTINEL_NEG_HINT",
+    "POC_SENTINEL_NEG_FILENAME": "POC_SENTINEL_NEG_FILENAME",
+    "POC_SENTINEL_NEG_GALLERY_MANIFEST": "POC_SENTINEL_NEG_GALLERY_MANIFEST",
+    "POC_SENTINEL_NEG_GALLERY_COVER": "POC_SENTINEL_NEG_GALLERY_COVER",
+    "POC_SENTINEL_NEG_ATTACHMENT": "POC_SENTINEL_NEG_ATTACHMENT",
+    "POC_SENTINEL_NEG_CONFIG": "POC_SENTINEL_NEG_CONFIG",
+    "POC_SENTINEL_NEG_LOG": "POC_SENTINEL_NEG_LOG"
+  },
+  "forbidden": [
+    "POC_SENTINEL_NEG_BODY",
+    "POC_SENTINEL_NEG_DESCRIPTION",
+    "POC_SENTINEL_NEG_TAG",
+    "POC_SENTINEL_NEG_HINT",
+    "POC_SENTINEL_NEG_FILENAME",
+    "POC_SENTINEL_NEG_GALLERY_MANIFEST",
+    "POC_SENTINEL_NEG_GALLERY_COVER",
+    "POC_SENTINEL_NEG_ATTACHMENT",
+    "POC_SENTINEL_NEG_CONFIG",
+    "POC_SENTINEL_NEG_LOG"
+  ],
+  "allowed_public": [],
+  "must_appear": [],
+  "expected_failures": [],
+  "required_files": [
+    "archive/index.html",
+    "atom.xml",
+    "index.html",
+    "llms-full.txt",
+    "llms.txt",
+    "posts/agent-post.md",
+    "posts/agent-post/index.html",
+    "rss.xml",
+    "sitemap.xml"
+  ],
+  "required_surfaces": [
+    "*.html",
+    "*.txt",
+    "*.xml",
+    "**/*.html",
+    "**/*.md"
+  ],
+  "binary_unverified_reasons": {
+    "*.png": "binary bytes counted; raster text is not scanned => NOT_VERIFIED",
+    "*.woff2": "binary font bytes counted; not text => NOT_VERIFIED"
+  }
+}

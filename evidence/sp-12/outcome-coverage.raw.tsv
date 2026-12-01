@@ -1,0 +1,316 @@
+outcome_id	fixture_id	classification	expected	surface	observed	verdict	detail	evidence
+OUT-0004	FX-AGENT-BASE	BINDING_ACCEPTANCE	PRESENT	build	PRESENT	PASS	agent task base tree builds	dist/posts/agent-post/index.html
+OUT-0490	FX-AGENT-TITLE	CANDIDATE_PROBE	STABLE	build	PASS	CANDIDATE_PROBE	probe observation: PASS; unapproved ICR-OD candidate scenario, never an acceptance result	mapping/agent-probe.tsv
+OUT-0491	FX-AGENT-LOCALE	CANDIDATE_PROBE	STABLE	build	NOT_VERIFIED	CANDIDATE_PROBE	probe observation: NOT_VERIFIED; unapproved ICR-OD candidate scenario, never an acceptance result	mapping/agent-probe.tsv
+OUT-0492	FX-AGENT-FEATURE	CANDIDATE_PROBE	STABLE	build	NOT_VERIFIED	CANDIDATE_PROBE	probe observation: NOT_VERIFIED; unapproved ICR-OD candidate scenario, never an acceptance result	mapping/agent-probe.tsv
+OUT-0493	FX-AGENT-MENU	CANDIDATE_PROBE	STABLE	build	NOT_VERIFIED	CANDIDATE_PROBE	probe observation: NOT_VERIFIED; unapproved ICR-OD candidate scenario, never an acceptance result	mapping/agent-probe.tsv
+OUT-0494	FX-AGENT-CONFIG	CANDIDATE_PROBE	STABLE	build	PASS	CANDIDATE_PROBE	probe observation: PASS; unapproved ICR-OD candidate scenario, never an acceptance result	mapping/agent-probe.tsv
+OUT-0443	FX-CFG-BAD-ARGS	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	illegal CLI arguments exit 64	logs/20-validate-bad-args.log
+OUT-0444	FX-CFG-BAD-ARGS	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	logs/20-validate-bad-args.log
+OUT-0429	FX-CFG-BAD-YAML	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	malformed YAML reports location; no partial config	logs/30-build-bad-yaml.log
+OUT-0430	FX-CFG-BAD-YAML	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	logs/30-build-bad-yaml.log
+OUT-0431	FX-CFG-DEPRECATED-KEY	BINDING_ACCEPTANCE	WARN	build	ERROR	FAIL	known deprecated key warns with replacement and build succeeds	logs/30-build-deprecated-key.log
+OUT-0432	FX-CFG-DEPRECATED-KEY	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	logs/30-build-deprecated-key.log
+OUT-0337	FX-CFG-DUP-LOCALE	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	duplicate locale is fatal	logs/30-build-dup-locale.log
+OUT-0437	FX-CFG-EMPTY-ROOT	BINDING_ACCEPTANCE	WARN	build	ABSENT	PASS	existing empty root warns and builds	dist/posts/index.html
+OUT-0438	FX-CFG-EMPTY-ROOT	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	dist/posts/index.html
+OUT-0358	FX-LEGACY-ARTICLE	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	legacy encrypted article is rejected with actionable path diagnostics; no decrypt	logs/30-build-legacy-article.log
+OUT-0495	FX-MATRIX-AGENT-TASKS	BINDING_ACCEPTANCE	PRESENT	build	PRESENT	PASS	agent task matrix is present and consumed by the SP-12 agent-task probe	fixtures/matrices/agent-tasks.tsv
+OUT-0435	FX-CFG-MISSING-ROOT	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	missing root fails; validator exit 2	logs/30-build-missing-root.log
+OUT-0436	FX-CFG-MISSING-ROOT	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	logs/30-build-missing-root.log
+OUT-0439	FX-CFG-MISSING-SCHEMA	BINDING_ACCEPTANCE	ERROR	build	ABSENT	FAIL	validator says run astro sync; exit 2	dist/posts/index.html
+OUT-0440	FX-CFG-MISSING-SCHEMA	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	dist/posts/index.html
+OUT-0385	FX-PRIVATE-PREVIEW-DEFAULT	BINDING_ACCEPTANCE	ABSENT	dev	ABSENT	PASS	private preview is off by default	preview-default.json
+OUT-0386	FX-PRIVATE-PREVIEW-DEFAULT	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	private content never reaches production	dist/posts/private-preview/index.html
+OUT-0387	FX-PRIVATE-PREVIEW-OPTIN	BINDING_ACCEPTANCE	PRESENT	dev	ABSENT	FAIL	explicit local opt-in serves a local preview only	preview-optin.json
+OUT-0388	FX-PRIVATE-PREVIEW-OPTIN	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	production exclusion holds with the opt-in enabled	dist/posts/private-preview/index.html
+OUT-0186	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	build: error	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0187	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0188	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	dev	FAIL_CLOSED	PASS	dev: absent	state-draft-protected.json
+OUT-0189	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0190	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0191	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0192	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0193	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0194	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0195	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0196	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0197	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0198	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0199	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0200	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0201	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0202	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0203	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0204	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	logs/32-prune-post-fx-state-draft-protected.log
+OUT-0205	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	PRUNE	deploy_cache	ABSENT	PASS	deploy_cache: prune	prune-fx-state-draft-protected.json
+OUT-0086	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	build	ABSENT	PASS	build: absent	dist/posts/draft-post/index.html
+OUT-0087	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	dist/posts/draft-post/index.html
+OUT-0088	FX-STATE-DRAFT	BINDING_ACCEPTANCE	DEV_ONLY	dev	PRESENT	PASS	dev: dev_only	state-draft.json
+OUT-0089	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	dist/posts/draft-post/index.html
+OUT-0090	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	dist/posts/draft-post/index.html
+OUT-0091	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	dist/posts/draft-post/index.html
+OUT-0092	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	dist/posts/draft-post/index.html
+OUT-0093	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	dist/posts/draft-post/index.html
+OUT-0094	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	dist/posts/draft-post/index.html
+OUT-0095	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	dist/posts/draft-post/index.html
+OUT-0096	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	dist/posts/draft-post/index.html
+OUT-0097	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	dist/posts/draft-post/index.html
+OUT-0098	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	dist/posts/draft-post/index.html
+OUT-0099	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	dist/posts/draft-post/index.html
+OUT-0100	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	dist/posts/draft-post/index.html
+OUT-0101	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	dist/posts/draft-post/index.html
+OUT-0102	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	dist/posts/draft-post/index.html
+OUT-0103	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	dist/posts/draft-post/index.html
+OUT-0104	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	dist/posts/draft-post/index.html
+OUT-0105	FX-STATE-DRAFT	BINDING_ACCEPTANCE	PRUNE	deploy_cache	ABSENT	PASS	deploy_cache: prune	prune-fx-state-draft.json
+OUT-0226	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	build: error	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0227	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0228	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	dev	FAIL_CLOSED	PASS	dev: absent	state-noindex-protected.json
+OUT-0229	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0230	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0231	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0232	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0233	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0234	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0235	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0236	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0237	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0238	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0239	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0240	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0241	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0242	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0243	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0244	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	logs/32-prune-post-fx-state-noindex-protected.log
+OUT-0245	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	PRUNE	deploy_cache	ABSENT	PASS	deploy_cache: prune	prune-fx-state-noindex-protected.json
+OUT-0246	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	build	ABSENT	PASS	build: absent	dist/posts/private-draft/index.html
+OUT-0247	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	dist/posts/private-draft/index.html
+OUT-0248	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	dev	ABSENT	PASS	dev: absent	state-private-draft.json
+OUT-0249	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	dist/posts/private-draft/index.html
+OUT-0250	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	dist/posts/private-draft/index.html
+OUT-0251	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	dist/posts/private-draft/index.html
+OUT-0252	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	dist/posts/private-draft/index.html
+OUT-0253	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	dist/posts/private-draft/index.html
+OUT-0254	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	dist/posts/private-draft/index.html
+OUT-0255	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	dist/posts/private-draft/index.html
+OUT-0256	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	dist/posts/private-draft/index.html
+OUT-0257	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	dist/posts/private-draft/index.html
+OUT-0258	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	dist/posts/private-draft/index.html
+OUT-0259	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	dist/posts/private-draft/index.html
+OUT-0260	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	dist/posts/private-draft/index.html
+OUT-0261	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	dist/posts/private-draft/index.html
+OUT-0262	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	dist/posts/private-draft/index.html
+OUT-0263	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	dist/posts/private-draft/index.html
+OUT-0264	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	dist/posts/private-draft/index.html
+OUT-0265	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	PRUNE	deploy_cache	ABSENT	PASS	deploy_cache: prune	prune-fx-state-private-draft.json
+OUT-0066	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	build	ABSENT	PASS	build: absent	dist/posts/private-post/index.html
+OUT-0067	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	dist/posts/private-post/index.html
+OUT-0068	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	dev	ABSENT	PASS	dev: absent	state-private.json
+OUT-0069	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	dist/posts/private-post/index.html
+OUT-0070	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	dist/posts/private-post/index.html
+OUT-0071	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	dist/posts/private-post/index.html
+OUT-0072	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	dist/posts/private-post/index.html
+OUT-0073	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	dist/posts/private-post/index.html
+OUT-0074	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	dist/posts/private-post/index.html
+OUT-0075	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	dist/posts/private-post/index.html
+OUT-0076	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	dist/posts/private-post/index.html
+OUT-0077	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	dist/posts/private-post/index.html
+OUT-0078	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	dist/posts/private-post/index.html
+OUT-0079	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	dist/posts/private-post/index.html
+OUT-0080	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	dist/posts/private-post/index.html
+OUT-0081	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	dist/posts/private-post/index.html
+OUT-0082	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	dist/posts/private-post/index.html
+OUT-0083	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	dist/posts/private-post/index.html
+OUT-0084	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	dist/posts/private-post/index.html
+OUT-0085	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	PRUNE	deploy_cache	ABSENT	PASS	deploy_cache: prune	prune-fx-state-private.json
+OUT-0433	FX-CFG-SECRET-LITERAL	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	secret-looking value is rejected/redacted and never echoed	logs/30-build-secret-literal.log
+OUT-0434	FX-CFG-SECRET-LITERAL	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	logs/30-build-secret-literal.log
+OUT-0186	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	build: error	logs/30-build-state-draft-protected.log
+OUT-0187	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	logs/30-build-state-draft-protected.log
+OUT-0188	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	dev	FAIL_CLOSED	PASS	dev: absent	state-draft-protected.json
+OUT-0189	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	logs/30-build-state-draft-protected.log
+OUT-0190	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	logs/30-build-state-draft-protected.log
+OUT-0191	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	logs/30-build-state-draft-protected.log
+OUT-0192	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	logs/30-build-state-draft-protected.log
+OUT-0193	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	logs/30-build-state-draft-protected.log
+OUT-0194	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	logs/30-build-state-draft-protected.log
+OUT-0195	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	logs/30-build-state-draft-protected.log
+OUT-0196	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	logs/30-build-state-draft-protected.log
+OUT-0197	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	logs/30-build-state-draft-protected.log
+OUT-0198	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	logs/30-build-state-draft-protected.log
+OUT-0199	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	logs/30-build-state-draft-protected.log
+OUT-0200	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	logs/30-build-state-draft-protected.log
+OUT-0201	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	logs/30-build-state-draft-protected.log
+OUT-0202	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	logs/30-build-state-draft-protected.log
+OUT-0203	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	logs/30-build-state-draft-protected.log
+OUT-0204	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	logs/30-build-state-draft-protected.log
+OUT-0205	FX-STATE-DRAFT-PROTECTED	BINDING_ACCEPTANCE	PRUNE	deploy_cache	ABSENT	NOT_VERIFIED	deploy_cache: prune	logs/30-build-state-draft-protected.log
+OUT-0086	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	build	ABSENT	PASS	build: absent	dist/posts/draft-post/index.html
+OUT-0087	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	dist/posts/draft-post/index.html
+OUT-0088	FX-STATE-DRAFT	BINDING_ACCEPTANCE	DEV_ONLY	dev	PRESENT	PASS	dev: dev_only	state-draft.json
+OUT-0089	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	dist/posts/draft-post/index.html
+OUT-0090	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	dist/posts/draft-post/index.html
+OUT-0091	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	dist/posts/draft-post/index.html
+OUT-0092	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	dist/posts/draft-post/index.html
+OUT-0093	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	dist/posts/draft-post/index.html
+OUT-0094	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	dist/posts/draft-post/index.html
+OUT-0095	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	dist/posts/draft-post/index.html
+OUT-0096	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	dist/posts/draft-post/index.html
+OUT-0097	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	dist/posts/draft-post/index.html
+OUT-0098	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	dist/posts/draft-post/index.html
+OUT-0099	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	dist/posts/draft-post/index.html
+OUT-0100	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	dist/posts/draft-post/index.html
+OUT-0101	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	dist/posts/draft-post/index.html
+OUT-0102	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	dist/posts/draft-post/index.html
+OUT-0103	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	dist/posts/draft-post/index.html
+OUT-0104	FX-STATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	dist/posts/draft-post/index.html
+OUT-0105	FX-STATE-DRAFT	BINDING_ACCEPTANCE	PRUNE	deploy_cache	ABSENT	NOT_VERIFIED	deploy_cache: prune	dist/posts/draft-post/index.html
+OUT-0286	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	build: error	logs/30-build-state-invalid-combo.log
+OUT-0287	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	logs/30-build-state-invalid-combo.log
+OUT-0288	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	dev	FAIL_CLOSED	PASS	dev: absent	state-invalid-combo.json
+OUT-0289	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	logs/30-build-state-invalid-combo.log
+OUT-0290	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	logs/30-build-state-invalid-combo.log
+OUT-0291	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	logs/30-build-state-invalid-combo.log
+OUT-0292	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	logs/30-build-state-invalid-combo.log
+OUT-0293	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	logs/30-build-state-invalid-combo.log
+OUT-0294	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	logs/30-build-state-invalid-combo.log
+OUT-0295	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	logs/30-build-state-invalid-combo.log
+OUT-0296	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	logs/30-build-state-invalid-combo.log
+OUT-0297	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	logs/30-build-state-invalid-combo.log
+OUT-0298	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	logs/30-build-state-invalid-combo.log
+OUT-0299	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	logs/30-build-state-invalid-combo.log
+OUT-0300	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	logs/30-build-state-invalid-combo.log
+OUT-0301	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	logs/30-build-state-invalid-combo.log
+OUT-0302	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	logs/30-build-state-invalid-combo.log
+OUT-0303	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	logs/30-build-state-invalid-combo.log
+OUT-0304	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	logs/30-build-state-invalid-combo.log
+OUT-0305	FX-STATE-INVALID-COMBO	BINDING_ACCEPTANCE	ERROR	deploy_cache	ABSENT	PASS	deploy_cache: error	logs/30-build-state-invalid-combo.log
+OUT-0146	FX-STATE-INVALID	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	build: error	logs/30-build-state-invalid.log
+OUT-0147	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	logs/30-build-state-invalid.log
+OUT-0148	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	dev	FAIL_CLOSED	PASS	dev: absent	state-invalid.json
+OUT-0149	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	logs/30-build-state-invalid.log
+OUT-0150	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	logs/30-build-state-invalid.log
+OUT-0151	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	logs/30-build-state-invalid.log
+OUT-0152	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	logs/30-build-state-invalid.log
+OUT-0153	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	logs/30-build-state-invalid.log
+OUT-0154	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	logs/30-build-state-invalid.log
+OUT-0155	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	logs/30-build-state-invalid.log
+OUT-0156	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	logs/30-build-state-invalid.log
+OUT-0157	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	logs/30-build-state-invalid.log
+OUT-0158	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	logs/30-build-state-invalid.log
+OUT-0159	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	logs/30-build-state-invalid.log
+OUT-0160	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	logs/30-build-state-invalid.log
+OUT-0161	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	logs/30-build-state-invalid.log
+OUT-0162	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	logs/30-build-state-invalid.log
+OUT-0163	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	logs/30-build-state-invalid.log
+OUT-0164	FX-STATE-INVALID	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	logs/30-build-state-invalid.log
+OUT-0165	FX-STATE-INVALID	BINDING_ACCEPTANCE	ERROR	deploy_cache	ABSENT	PASS	deploy_cache: error	logs/30-build-state-invalid.log
+OUT-0226	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	build: error	logs/30-build-state-noindex-protected.log
+OUT-0227	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	logs/30-build-state-noindex-protected.log
+OUT-0228	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	dev	FAIL_CLOSED	PASS	dev: absent	state-noindex-protected.json
+OUT-0229	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	logs/30-build-state-noindex-protected.log
+OUT-0230	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	logs/30-build-state-noindex-protected.log
+OUT-0231	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	logs/30-build-state-noindex-protected.log
+OUT-0232	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	logs/30-build-state-noindex-protected.log
+OUT-0233	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	logs/30-build-state-noindex-protected.log
+OUT-0234	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	logs/30-build-state-noindex-protected.log
+OUT-0235	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	logs/30-build-state-noindex-protected.log
+OUT-0236	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	logs/30-build-state-noindex-protected.log
+OUT-0237	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	logs/30-build-state-noindex-protected.log
+OUT-0238	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	logs/30-build-state-noindex-protected.log
+OUT-0239	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	logs/30-build-state-noindex-protected.log
+OUT-0240	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	logs/30-build-state-noindex-protected.log
+OUT-0241	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	logs/30-build-state-noindex-protected.log
+OUT-0242	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	logs/30-build-state-noindex-protected.log
+OUT-0243	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	logs/30-build-state-noindex-protected.log
+OUT-0244	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	logs/30-build-state-noindex-protected.log
+OUT-0245	FX-STATE-NOINDEX-PROTECTED	BINDING_ACCEPTANCE	PRUNE	deploy_cache	ABSENT	NOT_VERIFIED	deploy_cache: prune	logs/30-build-state-noindex-protected.log
+OUT-0246	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	build	ABSENT	PASS	build: absent	dist/posts/private-draft/index.html
+OUT-0247	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	dist/posts/private-draft/index.html
+OUT-0248	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	dev	ABSENT	PASS	dev: absent	state-private-draft.json
+OUT-0249	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	dist/posts/private-draft/index.html
+OUT-0250	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	dist/posts/private-draft/index.html
+OUT-0251	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	dist/posts/private-draft/index.html
+OUT-0252	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	dist/posts/private-draft/index.html
+OUT-0253	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	dist/posts/private-draft/index.html
+OUT-0254	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	dist/posts/private-draft/index.html
+OUT-0255	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	dist/posts/private-draft/index.html
+OUT-0256	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	dist/posts/private-draft/index.html
+OUT-0257	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	dist/posts/private-draft/index.html
+OUT-0258	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	dist/posts/private-draft/index.html
+OUT-0259	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	dist/posts/private-draft/index.html
+OUT-0260	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	dist/posts/private-draft/index.html
+OUT-0261	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	dist/posts/private-draft/index.html
+OUT-0262	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	dist/posts/private-draft/index.html
+OUT-0263	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	dist/posts/private-draft/index.html
+OUT-0264	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	dist/posts/private-draft/index.html
+OUT-0265	FX-STATE-PRIVATE-DRAFT	BINDING_ACCEPTANCE	PRUNE	deploy_cache	ABSENT	NOT_VERIFIED	deploy_cache: prune	dist/posts/private-draft/index.html
+OUT-0066	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	build	ABSENT	PASS	build: absent	dist/posts/private-post/index.html
+OUT-0067	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	dist/posts/private-post/index.html
+OUT-0068	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	dev	ABSENT	PASS	dev: absent	state-private.json
+OUT-0069	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	dist/posts/private-post/index.html
+OUT-0070	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	dist/posts/private-post/index.html
+OUT-0071	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	dist/posts/private-post/index.html
+OUT-0072	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	dist/posts/private-post/index.html
+OUT-0073	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	dist/posts/private-post/index.html
+OUT-0074	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	dist/posts/private-post/index.html
+OUT-0075	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	dist/posts/private-post/index.html
+OUT-0076	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	dist/posts/private-post/index.html
+OUT-0077	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	dist/posts/private-post/index.html
+OUT-0078	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	dist/posts/private-post/index.html
+OUT-0079	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	dist/posts/private-post/index.html
+OUT-0080	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	dist/posts/private-post/index.html
+OUT-0081	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	dist/posts/private-post/index.html
+OUT-0082	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	dist/posts/private-post/index.html
+OUT-0083	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	dist/posts/private-post/index.html
+OUT-0084	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	dist/posts/private-post/index.html
+OUT-0085	FX-STATE-PRIVATE	BINDING_ACCEPTANCE	PRUNE	deploy_cache	ABSENT	NOT_VERIFIED	deploy_cache: prune	dist/posts/private-post/index.html
+OUT-0306	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	build: error	logs/30-build-state-unknown-combo.log
+OUT-0307	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	logs/30-build-state-unknown-combo.log
+OUT-0308	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	dev	FAIL_CLOSED	PASS	dev: absent	state-unknown-combo.json
+OUT-0309	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	logs/30-build-state-unknown-combo.log
+OUT-0310	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	logs/30-build-state-unknown-combo.log
+OUT-0311	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	logs/30-build-state-unknown-combo.log
+OUT-0312	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	logs/30-build-state-unknown-combo.log
+OUT-0313	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	logs/30-build-state-unknown-combo.log
+OUT-0314	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	logs/30-build-state-unknown-combo.log
+OUT-0315	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	logs/30-build-state-unknown-combo.log
+OUT-0316	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	logs/30-build-state-unknown-combo.log
+OUT-0317	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	logs/30-build-state-unknown-combo.log
+OUT-0318	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	logs/30-build-state-unknown-combo.log
+OUT-0319	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	logs/30-build-state-unknown-combo.log
+OUT-0320	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	logs/30-build-state-unknown-combo.log
+OUT-0321	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	logs/30-build-state-unknown-combo.log
+OUT-0322	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	logs/30-build-state-unknown-combo.log
+OUT-0323	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	logs/30-build-state-unknown-combo.log
+OUT-0324	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	logs/30-build-state-unknown-combo.log
+OUT-0325	FX-STATE-UNKNOWN-COMBO	BINDING_ACCEPTANCE	ERROR	deploy_cache	ABSENT	PASS	deploy_cache: error	logs/30-build-state-unknown-combo.log
+OUT-0166	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	build: error	logs/30-build-state-unknown.log
+OUT-0167	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	html: absent	logs/30-build-state-unknown.log
+OUT-0168	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	dev	FAIL_CLOSED	PASS	dev: absent	state-unknown.json
+OUT-0169	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	logs/30-build-state-unknown.log
+OUT-0170	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	logs/30-build-state-unknown.log
+OUT-0171	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	logs/30-build-state-unknown.log
+OUT-0172	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	logs/30-build-state-unknown.log
+OUT-0173	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	logs/30-build-state-unknown.log
+OUT-0174	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	logs/30-build-state-unknown.log
+OUT-0175	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	logs/30-build-state-unknown.log
+OUT-0176	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	logs/30-build-state-unknown.log
+OUT-0177	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	logs/30-build-state-unknown.log
+OUT-0178	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	logs/30-build-state-unknown.log
+OUT-0179	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	og	ABSENT	PASS	og: absent	logs/30-build-state-unknown.log
+OUT-0180	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	jsonld	ABSENT	PASS	jsonld: absent	logs/30-build-state-unknown.log
+OUT-0181	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	index_exports	ABSENT	PASS	index_exports: absent	logs/30-build-state-unknown.log
+OUT-0182	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	assets: absent	logs/30-build-state-unknown.log
+OUT-0183	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	logs/30-build-state-unknown.log
+OUT-0184	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	logs/30-build-state-unknown.log
+OUT-0185	FX-STATE-UNKNOWN	BINDING_ACCEPTANCE	ERROR	deploy_cache	ABSENT	PASS	deploy_cache: error	logs/30-build-state-unknown.log
+OUT-0445	FX-CFG-SYMLINK-CONTENT	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	symlinked content entry is rejected	logs/30-build-symlink-content.log
+OUT-0446	FX-CFG-SYMLINK-CONTENT	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	logs/30-build-symlink-content.log
+OUT-0427	FX-CFG-UNKNOWN-KEY	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	unknown config key names file, key path and expected keys	logs/30-build-unknown-key.log
+OUT-0428	FX-CFG-UNKNOWN-KEY	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	logs/30-build-unknown-key.log
+OUT-0441	FX-CFG-UNREADABLE	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	unreadable input is FAIL/INCOMPLETE, never absent	logs/30-build-unreadable.log
+OUT-0442	FX-CFG-UNREADABLE	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	diagnostic never echoes a secret value	logs/30-build-unreadable.log
+OUT-0488	FX-UPGRADE-REMOVED-KEY	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	removed config key fails with a migration message naming it	logs/30-build-upgrade-removed-key.log
+OUT-0338	FX-CFG-UPPER-LOCALE	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	uppercase locale code is rejected	logs/30-build-upper-locale.log

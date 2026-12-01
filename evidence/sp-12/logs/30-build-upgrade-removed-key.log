@@ -1,0 +1,12 @@
++ bash -c set -o pipefail; cd '<WORK>/consumer' && npx astro build 2>&1 | tail -n 120
+19:21:12 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+[CONFIG_UNKNOWN_KEY] file=suntory.config.yaml path=(root) expected=no unknown keys received=unrecognized_keys fix=remove unknown keys; values are redacted
+  Location:
+    <WORK>/consumer/node_modules/suntory-theme/src/config.js:63:12
+  Stack trace:
+    at file://<WORK>/consumer/node_modules/suntory-theme/src/config.js:63:12
+    at zodDiagnostics (file://<WORK>/consumer/node_modules/suntory-theme/src/config.js:60:30)
+    at astro:config:setup (file://<WORK>/consumer/node_modules/suntory-theme/index.js:54:28)
+    at withTakingALongTimeMsg (file://<WORK>/consumer/node_modules/astro/dist/integrations/hooks.js:23:16)
+    at time (file://<WORK>/consumer/node_modules/@astrojs/internal-helpers/dist/timings.js:31:24)
+exit=1

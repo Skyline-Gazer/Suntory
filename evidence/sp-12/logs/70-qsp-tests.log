@@ -1,0 +1,27 @@
++ bash -c cd '<WORK>/qsp-copy' && node --test scanner/*.test.mjs 2>&1 | tail -n 25
+✔ D2.11 CLI covers all four exit codes on real invocations (306.495527ms)
+✔ negative: clean tree passes acceptance (6.394832ms)
+✔ positive: planted forbidden marker fails with exact file (2.443421ms)
+✔ sanity: must_appear marker missing => FAIL (scanner self-check for dead markers) (1.016088ms)
+✔ allowed-public violation outside declared surfaces (2.591715ms)
+✔ gzip: marker inside inflated payload is found (2.355851ms)
+✔ coverage integrity: corrupt gzip => INCOMPLETE exit 2, never silent (2.101593ms)
+✔ coverage integrity: unreadable file => INCOMPLETE exit 2 (1.137392ms)
+✔ binary: counted in coverage, not scanned; accounted_files matches total (1.3149ms)
+✔ baseline mode: expected failure => BASELINE exit 3; same tree acceptance => FAIL (2.942242ms)
+✔ mutation: empty checksum manifest cannot qualify (19.863139ms)
+✔ mutation: omitted required checksum entry cannot qualify (33.003824ms)
+✔ mutation: missing scenario report cannot qualify (29.168201ms)
+✔ mutation: missing test inventory cannot qualify (32.990992ms)
+✔ mutation: omitted non-core evidence cannot qualify (27.526129ms)
+✔ mutation: extra manifest entry cannot qualify (28.542302ms)
+✔ mutation: malformed mandatory control produces structured non-PASS (2930.703336ms)
+ℹ tests 144
+ℹ suites 0
+ℹ pass 144
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3242.47581
+exit=0

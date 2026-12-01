@@ -1,0 +1,13 @@
++ bash -c cd '<WORK>/qsp-verify-src' && node scanner/verify-qualification.mjs --repo '<REPO>' --out '<WORK>/qsp-verify-out' 2>&1 | tail -n 20
+QSP_VERIFICATION=PASS
+checksums=true entries=130
+inventory=true identity=true
+frozen=true
+authority=true
+provenance=true
+scenarios=true
+self_tests=true pass=144 fail=0 skipped=0
+cli=true
+failures=none
+incomplete=none
+exit=0

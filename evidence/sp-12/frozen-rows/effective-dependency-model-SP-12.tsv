@@ -1,0 +1,13 @@
+edge_id	from_node	to_node	relation	blocking_scope	condition	errata_ref	notes
+E055	AUTH-01	SP-12-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E056	Q-FIXTURE-AVAIL	SP-12-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E057	C1-AVAIL	SP-12-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E077	SP-12-START	SP-12-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E105	SP-12-EXECUTED	SP-12-SECURITY-ACCEPTED	acceptance	security assertion	SP-12 executed incl. legacy fixtures	P4B-T07	Executed candidate run feeds the security subgate
+E109	SEC-FIX-REGRESSION-PASSED	SP-12-SECURITY-ACCEPTED	acceptance	security assertion	AUTH-08 fix regression evidence passing	P4B-T03/P4B-MC-01	B-F1.5: SEC-FIX-EXECUTED alone is not a security-fix pass; actual regression evidence is required
+E110	SP-12-SECURITY-ACCEPTED	SP-12-ACCEPTED	acceptance	individual gate acceptance	Security subgate passed	P4B-T07	No security pass without qualification; failing subgate blocks gate and overall
+E156	OD-01-DECIDED	SP-12-ACCEPTED	decision	individual gate acceptance	OD-01 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E171	ICR-OD-04-DECIDED	SP-12-ACCEPTED	decision	individual gate acceptance	ICR-OD-04 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E180	ICR-OD-11-DECIDED	SP-12-ACCEPTED	decision	individual gate acceptance	ICR-OD-11 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E186	ICR-OD-16-DECIDED	SP-12-ACCEPTED	decision	individual gate acceptance	ICR-OD-16 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E232	SEC-FIX-EXECUTED	SEC-FIX-REGRESSION-PASSED	acceptance	security fix regression	Regression evidence recorded and passing	P4B-MC-01	B-F1.5: execution alone does not pass the security fix; actual regression evidence required

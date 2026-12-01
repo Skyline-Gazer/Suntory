@@ -1,0 +1,22 @@
++ bash -c cd '<WORK>/qsp-copy' && node scanner/run-qualification.mjs 2>&1 | tail -n 20
+SCENARIO PASS incomplete-tar-one-terminator expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-nonzero-padding expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-directory-payload expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-unsafe-directory expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-orphan-longname expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-longname-before-directory expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-empty-size expected=INCOMPLETE/2 actual=INCOMPLETE/2
+CLI PASS pass expected=0 actual=0
+CLI PASS fail expected=1 actual=1
+CLI PASS incomplete-empty expected=2 actual=2
+CLI PASS baseline expected=3 actual=3
+CLI PASS invalid-mode expected=64 actual=64
+CLI PASS unknown-flag expected=64 actual=64
+CLI PASS symlink-invocation expected=0 actual=0
+SCENARIOS total=104 passed=104 failed=0 skipped=0
+CLI cases=7 failures=0
+COVERAGE obligations=27 uncovered=0
+SCANNER sha256=8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984
+FIXTURE_SPEC sha256=68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a
+QSP_QUALIFICATION=PASS
+exit=0

@@ -1,0 +1,12 @@
++ bash -c set -o pipefail; cd '<WORK>/consumer' && npx astro build 2>&1 | tail -n 120
+19:20:47 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+[CONFIG_YAML] file=suntory.config.yaml path=line 1 expected=valid YAML 1.2 received=parse error fix=fix the YAML syntax; values are not echoed
+  Location:
+    <WORK>/consumer/node_modules/suntory-theme/src/config.js:111:11
+  Stack trace:
+    at loadSiteConfig (file://<WORK>/consumer/node_modules/suntory-theme/src/config.js:111:11)
+    at hookFn (file://<WORK>/consumer/node_modules/astro/dist/integrations/hooks.js:39:18)
+    at time.hook (file://<WORK>/consumer/node_modules/astro/dist/integrations/hooks.js:36:53)
+    at runHookInternal (file://<WORK>/consumer/node_modules/astro/dist/integrations/hooks.js:36:9)
+    at async AstroBuilder.setup (file://<WORK>/consumer/node_modules/astro/dist/core/build/index.js:88:19)
+exit=1

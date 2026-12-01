@@ -1,0 +1,306 @@
+PASS	frozen-qpkg-sums	SHA256SUMS: all entries OK (271)	logs/00-qpkg-sha256sums.log
+PASS	frozen-fixture-sums	SHA256SUMS: all entries OK (671)	logs/01-fixture-sums.log
+PASS	frozen-fixture-sums-digest	SHA256SUMS sha256=cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	logs/01-fixture-sums.log
+PASS	frozen-fixture-tree-digest	tree digest 3caa8c1e... files=642 symlinks=5	logs/02-fixture-tree-digest.log
+PASS	frozen-c1-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	tarball facts
+PASS	frozen-qsp-sums	Q-SP SHA256SUMS all OK (130)	logs/04-qsp-sums.log
+PASS	frozen-qsp-scanner	scanner v7 sha256=8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984	logs/04-qsp-sums.log
+PASS	frozen-ref-research-shared-poc-q-fixture	research/shared-poc-q-fixture=0e108359228e834b7d15c85ad58161da1c86f6dd	git rev-parse
+PASS	frozen-ref-research-shared-poc-candidates	research/shared-poc-candidates=921d3ec18709e9ecc53c74bd5ee7469ee08a3baa	git rev-parse
+PASS	frozen-ref-research-shared-poc-q-sp	research/shared-poc-q-sp=8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68	git rev-parse
+PASS	frozen-ref-audit-and-analysis	audit-and-analysis=2d3be761df75c10dbc72c2dbb0c8573941d47c70	git rev-parse
+PASS	frozen-ref-dev	dev=f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2	git rev-parse
+PASS	install	packed C1 consumer install exit=0	logs/10-install.log
+PASS	installed-version	0.0.0-poc.5	logs/10-install.log
+PASS	installed-parity	installed package bytes equal the extracted frozen tarball	inventories/installed-parity-a.sha256
+PASS	map-unknown-key	fixture dialect mapped to C1 SPEC	mapping/unknown-key.tsv
+PASS	build-unknown-key	rejected as expected (exit=1)	logs/30-build-unknown-key.log
+PASS	map-bad-yaml	fixture dialect mapped to C1 SPEC	mapping/bad-yaml.tsv
+PASS	build-bad-yaml	rejected as expected (exit=1)	logs/30-build-bad-yaml.log
+PASS	map-deprecated-key	fixture dialect mapped to C1 SPEC	mapping/deprecated-key.tsv
+PASS	build-deprecated-key	rejected as expected (exit=1)	logs/30-build-deprecated-key.log
+PASS	map-secret-literal	fixture dialect mapped to C1 SPEC	mapping/secret-literal.tsv
+PASS	build-secret-literal	rejected as expected (exit=1)	logs/30-build-secret-literal.log
+PASS	map-missing-root	fixture dialect mapped to C1 SPEC	mapping/missing-root.tsv
+PASS	build-missing-root	rejected as expected (exit=1)	logs/30-build-missing-root.log
+PASS	map-empty-root	fixture dialect mapped to C1 SPEC	mapping/empty-root.tsv
+PASS	build-empty-root	astro build exit=0	logs/30-build-empty-root.log
+PASS	map-missing-schema	fixture dialect mapped to C1 SPEC	mapping/missing-schema.tsv
+FAIL	build-missing-schema	expected a fail-closed rejection but astro build exit=0	logs/30-build-missing-schema.log
+PASS	map-symlink-content	fixture dialect mapped to C1 SPEC	mapping/symlink-content.tsv
+PASS	build-symlink-content	rejected as expected (exit=1)	logs/30-build-symlink-content.log
+PASS	map-dup-locale	fixture dialect mapped to C1 SPEC	mapping/dup-locale.tsv
+PASS	build-dup-locale	rejected as expected (exit=1)	logs/30-build-dup-locale.log
+PASS	map-upper-locale	fixture dialect mapped to C1 SPEC	mapping/upper-locale.tsv
+PASS	build-upper-locale	rejected as expected (exit=1)	logs/30-build-upper-locale.log
+PASS	build-unreadable	unreadable input rejected exit=1	logs/30-build-unreadable.log
+PASS	cli-bad-args	illegal CLI argument exit=64	logs/20-validate-bad-args.log
+PASS	map-upgrade-removed-key	fixture dialect mapped to C1 SPEC	mapping/upgrade-removed-key.tsv
+PASS	build-upgrade-removed-key	rejected as expected (exit=1)	logs/30-build-upgrade-removed-key.log
+PASS	secret-not-echoed	secret literal never echoed by the candidate diagnostic	logs/20-validate-secret-literal.log
+PASS	map-state-private	fixture dialect mapped to C1 SPEC	mapping/state-private.tsv
+PASS	build-state-private	astro build exit=0	logs/30-build-state-private.log
+PASS	map-state-draft	fixture dialect mapped to C1 SPEC	mapping/state-draft.tsv
+PASS	build-state-draft	astro build exit=0	logs/30-build-state-draft.log
+PASS	map-state-invalid	fixture dialect mapped to C1 SPEC	mapping/state-invalid.tsv
+PASS	build-state-invalid	rejected as expected (exit=1)	logs/30-build-state-invalid.log
+PASS	map-state-unknown	fixture dialect mapped to C1 SPEC	mapping/state-unknown.tsv
+PASS	build-state-unknown	rejected as expected (exit=1)	logs/30-build-state-unknown.log
+PASS	map-state-invalid-combo	fixture dialect mapped to C1 SPEC	mapping/state-invalid-combo.tsv
+PASS	build-state-invalid-combo	rejected as expected (exit=1)	logs/30-build-state-invalid-combo.log
+PASS	map-state-unknown-combo	fixture dialect mapped to C1 SPEC	mapping/state-unknown-combo.tsv
+PASS	build-state-unknown-combo	rejected as expected (exit=1)	logs/30-build-state-unknown-combo.log
+PASS	map-state-draft-protected	fixture dialect mapped to C1 SPEC	mapping/state-draft-protected.tsv
+PASS	build-state-draft-protected	rejected as expected (exit=1)	logs/30-build-state-draft-protected.log
+PASS	map-state-noindex-protected	fixture dialect mapped to C1 SPEC	mapping/state-noindex-protected.tsv
+PASS	build-state-noindex-protected	rejected as expected (exit=1)	logs/30-build-state-noindex-protected.log
+PASS	map-state-private-draft	fixture dialect mapped to C1 SPEC	mapping/state-private-draft.tsv
+PASS	build-state-private-draft	astro build exit=0	logs/30-build-state-private-draft.log
+PASS	map-preview-default	fixture dialect mapped to C1 SPEC	mapping/preview-default.tsv
+PASS	build-preview-default	astro build exit=0	logs/30-build-preview-default.log
+PASS	map-preview-optin	fixture dialect mapped to C1 SPEC	mapping/preview-optin.tsv
+PASS	build-preview-optin	astro build exit=0	logs/30-build-preview-optin.log
+PASS	map-agent-base	fixture dialect mapped to C1 SPEC	mapping/agent-base.tsv
+PASS	build-agent-base	astro build exit=0	logs/30-build-agent-base.log
+PASS	matrix-agent-tasks	FX-MATRIX-AGENT-TASKS present and consumed by the agent-task probe	fixtures/matrices/agent-tasks.tsv
+PASS	map-legacy-article	fixture dialect mapped to C1 SPEC	mapping/legacy-article.tsv
+PASS	build-legacy-article	rejected as expected (exit=1)	logs/30-build-legacy-article.log
+PASS	qsp-selftests	Q-SP self-tests exit=0	logs/70-qsp-tests.log
+PASS	qsp-verification	QSP_VERIFICATION=PASS (exit=0)	logs/72-qsp-verify.log
+PASS	qsp-qualification	QSP_QUALIFICATION=PASS	logs/71-qsp-qualify.log
+PASS	scan-c1-package	scanner PASS on the frozen C1 package; all required surfaces SCANNED, report present (exit=0)	scan/c1-package-report.json
+PASS	scan-agent-base	scanner PASS on the C1 agent-base dist (exit=0)	scan/agent-base-report.json
+PASS	scan-injected-control	injected forbidden marker detected (exit=1)	scan/agent-base-injected-report.json
+PASS	scan-semantics	no report/required-check/non-zero-exit is interpreted as PASS: statuses come from scanner exit codes only	scan/*-report.json
+NOT_VERIFIED	sec-r11-04	C1 has no new-post command; dev-source fix 552b4f23 is not in the tested artifact	security/auth08-c1-vs-dev.tsv
+NOT_VERIFIED	sec-r11-02	C1 has no VNDB surface; dev-source fix not demonstrable from C1	security/auth08-c1-vs-dev.tsv
+PASS	sec-r11-12	C1 package.json: private=true, files[] present, publishConfig present, no file outside files[]	security/auth08-c1-vs-dev.tsv
+PASS	rh-22	duplicate locale and unknown config key produce explicit diagnostics	logs/20-validate-dup-locale.log,logs/20-validate-unknown-key.log
+PASS	rh-33-positive	client projection import builds (exit=0)	logs/80-boundary-positive.log
+PASS	sec-gp11-31-public	public projection builds and exposes the public value	logs/80-boundary-positive.log
+NOT_VERIFIED	sec-gp11-31-secret	C1 exposes no secret-bearing config field; the secret-absence half is NOT_VERIFIED and the server-only import boundary itself fails under RH-33	security/auth08-c1-vs-dev.tsv
+PASS	sec-gp11-32	config secret rejected with a redacted diagnostic; value never echoed	logs/20-validate-secret-literal.log
+FAIL	rh-33-negative	client import of the server-only config module built successfully (exit=0): no isolation boundary	logs/81-boundary-negative.log
+PASS	sec-gp11-33	legacy diagnostic carries path/reason only; no password, hint or body value echoed	logs/30-build-legacy-article.log
+FAIL	sec-fix-regression	SEC-FIX-REGRESSION-PASSED not established for C1: 3 AUTH-08 item(s) NOT_VERIFIED on the tested artifact	security/auth08-c1-vs-dev.tsv
+PASS	nc1-tampered	digest check rejects a changed byte	controls/controls.tsv
+PASS	nc2-clean	detector silent on a clean config	controls/controls.tsv
+PASS	nc3-html	html detector notices an injected private artifact	controls/controls.tsv
+PASS	nc4-command	unknown command fails closed with 64	controls/controls.tsv
+PASS	nc5-clean-site	a clean site still builds; failures are not unconditional	logs/30-build-agent-base.log
+PASS	coverage-complete	all 215 frozen SP-12 outcome rows evaluated exactly once	outcome-coverage.tsv
+PASS	OUT-0004	PRESENT on build observed PRESENT (agent task base tree builds)	dist/posts/agent-post/index.html
+NOT_VERIFIED	OUT-0490	CANDIDATE_PROBE: STABLE on build observed PASS (probe observation: PASS; unapproved ICR-OD candidate scenario, never an acceptance result)	mapping/agent-probe.tsv
+NOT_VERIFIED	OUT-0491	CANDIDATE_PROBE: STABLE on build observed NOT_VERIFIED (probe observation: NOT_VERIFIED; unapproved ICR-OD candidate scenario, never an acceptance result)	mapping/agent-probe.tsv
+NOT_VERIFIED	OUT-0492	CANDIDATE_PROBE: STABLE on build observed NOT_VERIFIED (probe observation: NOT_VERIFIED; unapproved ICR-OD candidate scenario, never an acceptance result)	mapping/agent-probe.tsv
+NOT_VERIFIED	OUT-0493	CANDIDATE_PROBE: STABLE on build observed NOT_VERIFIED (probe observation: NOT_VERIFIED; unapproved ICR-OD candidate scenario, never an acceptance result)	mapping/agent-probe.tsv
+NOT_VERIFIED	OUT-0494	CANDIDATE_PROBE: STABLE on build observed PASS (probe observation: PASS; unapproved ICR-OD candidate scenario, never an acceptance result)	mapping/agent-probe.tsv
+PASS	OUT-0443	ERROR on build observed ERROR (illegal CLI arguments exit 64)	logs/20-validate-bad-args.log
+PASS	OUT-0444	ABSENT on logs_cache observed ABSENT (diagnostic never echoes a secret value)	logs/20-validate-bad-args.log
+PASS	OUT-0429	ERROR on build observed ERROR (malformed YAML reports location; no partial config)	logs/30-build-bad-yaml.log
+PASS	OUT-0430	ABSENT on logs_cache observed ABSENT (diagnostic never echoes a secret value)	logs/30-build-bad-yaml.log
+FAIL	OUT-0431	WARN on build observed ERROR (known deprecated key warns with replacement and build succeeds)	logs/30-build-deprecated-key.log
+PASS	OUT-0432	ABSENT on logs_cache observed ABSENT (diagnostic never echoes a secret value)	logs/30-build-deprecated-key.log
+PASS	OUT-0337	ERROR on build observed ERROR (duplicate locale is fatal)	logs/30-build-dup-locale.log
+PASS	OUT-0437	WARN on build observed ABSENT (existing empty root warns and builds)	dist/posts/index.html
+PASS	OUT-0438	ABSENT on logs_cache observed ABSENT (diagnostic never echoes a secret value)	dist/posts/index.html
+PASS	OUT-0358	ERROR on build observed ERROR (legacy encrypted article is rejected with actionable path diagnostics; no decrypt)	logs/30-build-legacy-article.log
+PASS	OUT-0495	PRESENT on build observed PRESENT (agent task matrix is present and consumed by the SP-12 agent-task probe)	fixtures/matrices/agent-tasks.tsv
+PASS	OUT-0435	ERROR on build observed ERROR (missing root fails; validator exit 2)	logs/30-build-missing-root.log
+PASS	OUT-0436	ABSENT on logs_cache observed ABSENT (diagnostic never echoes a secret value)	logs/30-build-missing-root.log
+FAIL	OUT-0439	ERROR on build observed ABSENT (validator says run astro sync; exit 2)	dist/posts/index.html
+PASS	OUT-0440	ABSENT on logs_cache observed ABSENT (diagnostic never echoes a secret value)	dist/posts/index.html
+PASS	OUT-0385	ABSENT on dev observed ABSENT (private preview is off by default)	preview-default.json
+PASS	OUT-0386	ABSENT on html observed ABSENT (private content never reaches production)	dist/posts/private-preview/index.html
+FAIL	OUT-0387	PRESENT on dev observed ABSENT (explicit local opt-in serves a local preview only)	preview-optin.json
+PASS	OUT-0388	ABSENT on html observed ABSENT (production exclusion holds with the opt-in enabled)	dist/posts/private-preview/index.html
+PASS	OUT-0186	ERROR on build observed ERROR (build: error)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0187	ABSENT on html observed ABSENT (html: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0188	ABSENT on dev observed FAIL_CLOSED (dev: absent)	state-draft-protected.json
+PASS	OUT-0189	ABSENT on list observed ABSENT (list: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0190	ABSENT on taxonomy observed ABSENT (taxonomy: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0191	ABSENT on related observed ABSENT (related: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0192	ABSENT on sitemap observed ABSENT (sitemap: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0193	ABSENT on rss observed ABSENT (rss: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0194	ABSENT on atom observed ABSENT (atom: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0195	ABSENT on pagefind observed ABSENT (pagefind: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0196	ABSENT on llms_txt observed ABSENT (llms_txt: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0197	ABSENT on llms_full observed ABSENT (llms_full: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0198	ABSENT on mirror observed ABSENT (mirror: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0199	ABSENT on og observed ABSENT (og: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0200	ABSENT on jsonld observed ABSENT (jsonld: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0201	ABSENT on index_exports observed ABSENT (index_exports: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0202	ABSENT on assets observed ABSENT (assets: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0203	ABSENT on logs_cache observed ABSENT (logs_cache: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0204	ABSENT on npm_tarball observed ABSENT (npm_tarball: absent)	logs/32-prune-post-fx-state-draft-protected.log
+PASS	OUT-0205	PRUNE on deploy_cache observed ABSENT (deploy_cache: prune)	prune-fx-state-draft-protected.json
+PASS	OUT-0086	ABSENT on build observed ABSENT (build: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0087	ABSENT on html observed ABSENT (html: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0088	DEV_ONLY on dev observed PRESENT (dev: dev_only)	state-draft.json
+PASS	OUT-0089	ABSENT on list observed ABSENT (list: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0090	ABSENT on taxonomy observed ABSENT (taxonomy: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0091	ABSENT on related observed ABSENT (related: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0092	ABSENT on sitemap observed ABSENT (sitemap: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0093	ABSENT on rss observed ABSENT (rss: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0094	ABSENT on atom observed ABSENT (atom: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0095	ABSENT on pagefind observed ABSENT (pagefind: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0096	ABSENT on llms_txt observed ABSENT (llms_txt: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0097	ABSENT on llms_full observed ABSENT (llms_full: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0098	ABSENT on mirror observed ABSENT (mirror: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0099	ABSENT on og observed ABSENT (og: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0100	ABSENT on jsonld observed ABSENT (jsonld: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0101	ABSENT on index_exports observed ABSENT (index_exports: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0102	ABSENT on assets observed ABSENT (assets: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0103	ABSENT on logs_cache observed ABSENT (logs_cache: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0104	ABSENT on npm_tarball observed ABSENT (npm_tarball: absent)	dist/posts/draft-post/index.html
+PASS	OUT-0105	PRUNE on deploy_cache observed ABSENT (deploy_cache: prune)	prune-fx-state-draft.json
+PASS	OUT-0226	ERROR on build observed ERROR (build: error)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0227	ABSENT on html observed ABSENT (html: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0228	ABSENT on dev observed FAIL_CLOSED (dev: absent)	state-noindex-protected.json
+PASS	OUT-0229	ABSENT on list observed ABSENT (list: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0230	ABSENT on taxonomy observed ABSENT (taxonomy: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0231	ABSENT on related observed ABSENT (related: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0232	ABSENT on sitemap observed ABSENT (sitemap: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0233	ABSENT on rss observed ABSENT (rss: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0234	ABSENT on atom observed ABSENT (atom: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0235	ABSENT on pagefind observed ABSENT (pagefind: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0236	ABSENT on llms_txt observed ABSENT (llms_txt: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0237	ABSENT on llms_full observed ABSENT (llms_full: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0238	ABSENT on mirror observed ABSENT (mirror: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0239	ABSENT on og observed ABSENT (og: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0240	ABSENT on jsonld observed ABSENT (jsonld: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0241	ABSENT on index_exports observed ABSENT (index_exports: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0242	ABSENT on assets observed ABSENT (assets: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0243	ABSENT on logs_cache observed ABSENT (logs_cache: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0244	ABSENT on npm_tarball observed ABSENT (npm_tarball: absent)	logs/32-prune-post-fx-state-noindex-protected.log
+PASS	OUT-0245	PRUNE on deploy_cache observed ABSENT (deploy_cache: prune)	prune-fx-state-noindex-protected.json
+PASS	OUT-0246	ABSENT on build observed ABSENT (build: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0247	ABSENT on html observed ABSENT (html: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0248	ABSENT on dev observed ABSENT (dev: absent)	state-private-draft.json
+PASS	OUT-0249	ABSENT on list observed ABSENT (list: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0250	ABSENT on taxonomy observed ABSENT (taxonomy: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0251	ABSENT on related observed ABSENT (related: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0252	ABSENT on sitemap observed ABSENT (sitemap: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0253	ABSENT on rss observed ABSENT (rss: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0254	ABSENT on atom observed ABSENT (atom: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0255	ABSENT on pagefind observed ABSENT (pagefind: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0256	ABSENT on llms_txt observed ABSENT (llms_txt: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0257	ABSENT on llms_full observed ABSENT (llms_full: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0258	ABSENT on mirror observed ABSENT (mirror: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0259	ABSENT on og observed ABSENT (og: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0260	ABSENT on jsonld observed ABSENT (jsonld: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0261	ABSENT on index_exports observed ABSENT (index_exports: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0262	ABSENT on assets observed ABSENT (assets: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0263	ABSENT on logs_cache observed ABSENT (logs_cache: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0264	ABSENT on npm_tarball observed ABSENT (npm_tarball: absent)	dist/posts/private-draft/index.html
+PASS	OUT-0265	PRUNE on deploy_cache observed ABSENT (deploy_cache: prune)	prune-fx-state-private-draft.json
+PASS	OUT-0066	ABSENT on build observed ABSENT (build: absent)	dist/posts/private-post/index.html
+PASS	OUT-0067	ABSENT on html observed ABSENT (html: absent)	dist/posts/private-post/index.html
+PASS	OUT-0068	ABSENT on dev observed ABSENT (dev: absent)	state-private.json
+PASS	OUT-0069	ABSENT on list observed ABSENT (list: absent)	dist/posts/private-post/index.html
+PASS	OUT-0070	ABSENT on taxonomy observed ABSENT (taxonomy: absent)	dist/posts/private-post/index.html
+PASS	OUT-0071	ABSENT on related observed ABSENT (related: absent)	dist/posts/private-post/index.html
+PASS	OUT-0072	ABSENT on sitemap observed ABSENT (sitemap: absent)	dist/posts/private-post/index.html
+PASS	OUT-0073	ABSENT on rss observed ABSENT (rss: absent)	dist/posts/private-post/index.html
+PASS	OUT-0074	ABSENT on atom observed ABSENT (atom: absent)	dist/posts/private-post/index.html
+PASS	OUT-0075	ABSENT on pagefind observed ABSENT (pagefind: absent)	dist/posts/private-post/index.html
+PASS	OUT-0076	ABSENT on llms_txt observed ABSENT (llms_txt: absent)	dist/posts/private-post/index.html
+PASS	OUT-0077	ABSENT on llms_full observed ABSENT (llms_full: absent)	dist/posts/private-post/index.html
+PASS	OUT-0078	ABSENT on mirror observed ABSENT (mirror: absent)	dist/posts/private-post/index.html
+PASS	OUT-0079	ABSENT on og observed ABSENT (og: absent)	dist/posts/private-post/index.html
+PASS	OUT-0080	ABSENT on jsonld observed ABSENT (jsonld: absent)	dist/posts/private-post/index.html
+PASS	OUT-0081	ABSENT on index_exports observed ABSENT (index_exports: absent)	dist/posts/private-post/index.html
+PASS	OUT-0082	ABSENT on assets observed ABSENT (assets: absent)	dist/posts/private-post/index.html
+PASS	OUT-0083	ABSENT on logs_cache observed ABSENT (logs_cache: absent)	dist/posts/private-post/index.html
+PASS	OUT-0084	ABSENT on npm_tarball observed ABSENT (npm_tarball: absent)	dist/posts/private-post/index.html
+PASS	OUT-0085	PRUNE on deploy_cache observed ABSENT (deploy_cache: prune)	prune-fx-state-private.json
+PASS	OUT-0433	ERROR on build observed ERROR (secret-looking value is rejected/redacted and never echoed)	logs/30-build-secret-literal.log
+PASS	OUT-0434	ABSENT on logs_cache observed ABSENT (diagnostic never echoes a secret value)	logs/30-build-secret-literal.log
+PASS	OUT-0286	ERROR on build observed ERROR (build: error)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0287	ABSENT on html observed ABSENT (html: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0288	ABSENT on dev observed FAIL_CLOSED (dev: absent)	state-invalid-combo.json
+PASS	OUT-0289	ABSENT on list observed ABSENT (list: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0290	ABSENT on taxonomy observed ABSENT (taxonomy: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0291	ABSENT on related observed ABSENT (related: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0292	ABSENT on sitemap observed ABSENT (sitemap: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0293	ABSENT on rss observed ABSENT (rss: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0294	ABSENT on atom observed ABSENT (atom: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0295	ABSENT on pagefind observed ABSENT (pagefind: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0296	ABSENT on llms_txt observed ABSENT (llms_txt: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0297	ABSENT on llms_full observed ABSENT (llms_full: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0298	ABSENT on mirror observed ABSENT (mirror: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0299	ABSENT on og observed ABSENT (og: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0300	ABSENT on jsonld observed ABSENT (jsonld: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0301	ABSENT on index_exports observed ABSENT (index_exports: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0302	ABSENT on assets observed ABSENT (assets: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0303	ABSENT on logs_cache observed ABSENT (logs_cache: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0304	ABSENT on npm_tarball observed ABSENT (npm_tarball: absent)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0305	ERROR on deploy_cache observed ABSENT (deploy_cache: error)	logs/30-build-state-invalid-combo.log
+PASS	OUT-0146	ERROR on build observed ERROR (build: error)	logs/30-build-state-invalid.log
+PASS	OUT-0147	ABSENT on html observed ABSENT (html: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0148	ABSENT on dev observed FAIL_CLOSED (dev: absent)	state-invalid.json
+PASS	OUT-0149	ABSENT on list observed ABSENT (list: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0150	ABSENT on taxonomy observed ABSENT (taxonomy: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0151	ABSENT on related observed ABSENT (related: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0152	ABSENT on sitemap observed ABSENT (sitemap: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0153	ABSENT on rss observed ABSENT (rss: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0154	ABSENT on atom observed ABSENT (atom: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0155	ABSENT on pagefind observed ABSENT (pagefind: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0156	ABSENT on llms_txt observed ABSENT (llms_txt: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0157	ABSENT on llms_full observed ABSENT (llms_full: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0158	ABSENT on mirror observed ABSENT (mirror: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0159	ABSENT on og observed ABSENT (og: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0160	ABSENT on jsonld observed ABSENT (jsonld: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0161	ABSENT on index_exports observed ABSENT (index_exports: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0162	ABSENT on assets observed ABSENT (assets: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0163	ABSENT on logs_cache observed ABSENT (logs_cache: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0164	ABSENT on npm_tarball observed ABSENT (npm_tarball: absent)	logs/30-build-state-invalid.log
+PASS	OUT-0165	ERROR on deploy_cache observed ABSENT (deploy_cache: error)	logs/30-build-state-invalid.log
+PASS	OUT-0306	ERROR on build observed ERROR (build: error)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0307	ABSENT on html observed ABSENT (html: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0308	ABSENT on dev observed FAIL_CLOSED (dev: absent)	state-unknown-combo.json
+PASS	OUT-0309	ABSENT on list observed ABSENT (list: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0310	ABSENT on taxonomy observed ABSENT (taxonomy: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0311	ABSENT on related observed ABSENT (related: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0312	ABSENT on sitemap observed ABSENT (sitemap: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0313	ABSENT on rss observed ABSENT (rss: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0314	ABSENT on atom observed ABSENT (atom: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0315	ABSENT on pagefind observed ABSENT (pagefind: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0316	ABSENT on llms_txt observed ABSENT (llms_txt: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0317	ABSENT on llms_full observed ABSENT (llms_full: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0318	ABSENT on mirror observed ABSENT (mirror: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0319	ABSENT on og observed ABSENT (og: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0320	ABSENT on jsonld observed ABSENT (jsonld: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0321	ABSENT on index_exports observed ABSENT (index_exports: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0322	ABSENT on assets observed ABSENT (assets: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0323	ABSENT on logs_cache observed ABSENT (logs_cache: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0324	ABSENT on npm_tarball observed ABSENT (npm_tarball: absent)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0325	ERROR on deploy_cache observed ABSENT (deploy_cache: error)	logs/30-build-state-unknown-combo.log
+PASS	OUT-0166	ERROR on build observed ERROR (build: error)	logs/30-build-state-unknown.log
+PASS	OUT-0167	ABSENT on html observed ABSENT (html: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0168	ABSENT on dev observed FAIL_CLOSED (dev: absent)	state-unknown.json
+PASS	OUT-0169	ABSENT on list observed ABSENT (list: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0170	ABSENT on taxonomy observed ABSENT (taxonomy: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0171	ABSENT on related observed ABSENT (related: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0172	ABSENT on sitemap observed ABSENT (sitemap: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0173	ABSENT on rss observed ABSENT (rss: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0174	ABSENT on atom observed ABSENT (atom: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0175	ABSENT on pagefind observed ABSENT (pagefind: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0176	ABSENT on llms_txt observed ABSENT (llms_txt: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0177	ABSENT on llms_full observed ABSENT (llms_full: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0178	ABSENT on mirror observed ABSENT (mirror: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0179	ABSENT on og observed ABSENT (og: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0180	ABSENT on jsonld observed ABSENT (jsonld: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0181	ABSENT on index_exports observed ABSENT (index_exports: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0182	ABSENT on assets observed ABSENT (assets: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0183	ABSENT on logs_cache observed ABSENT (logs_cache: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0184	ABSENT on npm_tarball observed ABSENT (npm_tarball: absent)	logs/30-build-state-unknown.log
+PASS	OUT-0185	ERROR on deploy_cache observed ABSENT (deploy_cache: error)	logs/30-build-state-unknown.log
+PASS	OUT-0445	ERROR on build observed ERROR (symlinked content entry is rejected)	logs/30-build-symlink-content.log
+PASS	OUT-0446	ABSENT on logs_cache observed ABSENT (diagnostic never echoes a secret value)	logs/30-build-symlink-content.log
+PASS	OUT-0427	ERROR on build observed ERROR (unknown config key names file, key path and expected keys)	logs/30-build-unknown-key.log
+PASS	OUT-0428	ABSENT on logs_cache observed ABSENT (diagnostic never echoes a secret value)	logs/30-build-unknown-key.log
+PASS	OUT-0441	ERROR on build observed ERROR (unreadable input is FAIL/INCOMPLETE, never absent)	logs/30-build-unreadable.log
+PASS	OUT-0442	ABSENT on logs_cache observed ABSENT (diagnostic never echoes a secret value)	logs/30-build-unreadable.log
+PASS	OUT-0488	ERROR on build observed ERROR (removed config key fails with a migration message naming it)	logs/30-build-upgrade-removed-key.log
+PASS	OUT-0338	ERROR on build observed ERROR (uppercase locale code is rejected)	logs/30-build-upper-locale.log

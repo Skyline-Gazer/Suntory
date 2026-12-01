@@ -1,0 +1,12 @@
++ bash -c set -o pipefail; cd '<WORK>/consumer' && npx astro build 2>&1 | tail -n 120
+19:20:54 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+[CONTENT_ROOT_MISSING] path=content/posts expected=directory actual=absent fix=create the content root; a missing root never builds silently
+  Location:
+    <WORK>/consumer/node_modules/suntory-theme/src/content-tree.js:121:11
+  Stack trace:
+    at assertContentTree (file://<WORK>/consumer/node_modules/suntory-theme/src/content-tree.js:121:11)
+    at hookFn (file://<WORK>/consumer/node_modules/astro/dist/integrations/hooks.js:39:18)
+    at time.hook (file://<WORK>/consumer/node_modules/astro/dist/integrations/hooks.js:36:53)
+    at runHookInternal (file://<WORK>/consumer/node_modules/astro/dist/integrations/hooks.js:36:9)
+    at async AstroBuilder.setup (file://<WORK>/consumer/node_modules/astro/dist/core/build/index.js:88:19)
+exit=1

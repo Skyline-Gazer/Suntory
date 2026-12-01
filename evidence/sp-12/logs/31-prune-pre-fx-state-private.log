@@ -1,0 +1,40 @@
++ bash -c set -o pipefail; cd '<WORK>/consumer' && npx astro build 2>&1 | tail -n 60
+19:22:19 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+19:22:20 [content] Syncing content
+19:22:20 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+19:22:20 [content] Synced content
+19:22:20 [types] Generated 928ms
+19:22:20 [build] output: "static"
+19:22:20 [build] mode: "static"
+19:22:20 [build] directory: <WORK>/consumer/dist/
+19:22:20 [build] Collecting build info...
+19:22:20 [build] ✓ Completed in 1.02s.
+19:22:20 [build] Building static entrypoints...
+19:22:20 [vite] ✓ built in 308ms
+19:22:20 [vite] ✓ built in 25ms
+19:22:20 [build] Rearranging server assets...
+
+ generating static routes 
+19:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:22:20   ├─ /atom.xml19:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+10ms) 
+19:22:20   ├─ /llms-full.txt19:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:22:20   ├─ /llms.txt19:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:22:20   ├─ /posts/private-post.md19:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:22:20   ├─ /rss.xml19:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:22:20   ├─ /sitemap.xml19:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:22:20   ├─ /index.html (+8ms) 
+19:22:20   ├─ /posts/private-post/index.html (+3ms) 
+19:22:20   ├─ /archive/index.html (+2ms) 
+19:22:20 ✓ Completed in 72ms.
+
+19:22:20 [build] ✓ Completed in 478ms.
+19:22:20 [build] 3 page(s) built in 1.50s
+19:22:20 [build] Complete!
+exit=0

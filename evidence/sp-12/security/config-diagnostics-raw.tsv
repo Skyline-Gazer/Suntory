@@ -1,0 +1,14 @@
+case	dist_files	validate_exit	diagnostic	build_exit	log
+unknown-key	0	2	CONFIG_UNKNOWN_KEY	1	<REPO>/evidence/sp-12/logs/20-validate-unknown-key.log
+bad-yaml	0	2	CONFIG_YAML	1	<REPO>/evidence/sp-12/logs/20-validate-bad-yaml.log
+deprecated-key	0	2	CONFIG_UNKNOWN_KEY	1	<REPO>/evidence/sp-12/logs/20-validate-deprecated-key.log
+secret-literal	0	2	CONFIG_UNKNOWN_KEY	1	<REPO>/evidence/sp-12/logs/20-validate-secret-literal.log
+missing-root	0	1	CONTENT_ROOT_MISSING	1	<REPO>/evidence/sp-12/logs/20-validate-missing-root.log
+empty-root	7	0	CONTENT_EMPTY_ROOT	0	<REPO>/evidence/sp-12/logs/20-validate-empty-root.log
+missing-schema	9	0	CONTENT_PAGES_MISSING	0	<REPO>/evidence/sp-12/logs/20-validate-missing-schema.log
+symlink-content	0	2	CONTENT_SYMLINK	1	<REPO>/evidence/sp-12/logs/20-validate-symlink-content.log
+dup-locale	0	2	CONFIG_LOCALE_DUPLICATE	1	<REPO>/evidence/sp-12/logs/20-validate-dup-locale.log
+upper-locale	0	2	CONFIG_LOCALE_TAG	1	<REPO>/evidence/sp-12/logs/20-validate-upper-locale.log
+unreadable	0	2	CONTENT_UNREADABLE	1	logs/20-validate-unreadable.log
+bad-args	0	64	CLI_UNKNOWN_ARG	64	logs/20-validate-bad-args.log
+upgrade-removed-key	0	2	CONFIG_UNKNOWN_KEY	1	<REPO>/evidence/sp-12/logs/20-validate-upgrade-removed-key.log

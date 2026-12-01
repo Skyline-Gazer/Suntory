@@ -1,0 +1,6 @@
+control	verdict	detail
+NC1-tampered-tarball	DETECTED	digest differs
+NC2-clean-config-no-unknown-key	DETECTED	clean empty-root config reports no CONFIG_UNKNOWN_KEY
+NC3-html-detector	DETECTED	injected private page flips html to PRESENT and the ABSENT expectation to FAIL
+NC4-unknown-command	DETECTED	exit=64 CLI_UNKNOWN_COMMAND
+NC5-clean-site-builds	DETECTED	agent-base build exit=0

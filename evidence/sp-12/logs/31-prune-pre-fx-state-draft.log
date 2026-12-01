@@ -1,0 +1,40 @@
++ bash -c set -o pipefail; cd '<WORK>/consumer' && npx astro build 2>&1 | tail -n 60
+19:22:25 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+19:22:26 [content] Syncing content
+19:22:26 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+19:22:26 [content] Synced content
+19:22:26 [types] Generated 1.17s
+19:22:26 [build] output: "static"
+19:22:26 [build] mode: "static"
+19:22:26 [build] directory: <WORK>/consumer/dist/
+19:22:26 [build] Collecting build info...
+19:22:26 [build] ✓ Completed in 1.27s.
+19:22:26 [build] Building static entrypoints...
+19:22:26 [vite] ✓ built in 282ms
+19:22:26 [vite] ✓ built in 28ms
+19:22:26 [build] Rearranging server assets...
+
+ generating static routes 
+19:22:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:22:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:22:27   ├─ /atom.xml19:22:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+11ms) 
+19:22:27   ├─ /llms-full.txt19:22:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+5ms) 
+19:22:27   ├─ /llms.txt19:22:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+19:22:27   ├─ /posts/draft-post.md19:22:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:22:27   ├─ /rss.xml19:22:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+19:22:27   ├─ /sitemap.xml19:22:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+19:22:27   ├─ /index.html (+9ms) 
+19:22:27   ├─ /posts/draft-post/index.html (+27ms) 
+19:22:27   ├─ /archive/index.html (+3ms) 
+19:22:27 ✓ Completed in 113ms.
+
+19:22:27 [build] ✓ Completed in 497ms.
+19:22:27 [build] 3 page(s) built in 1.77s
+19:22:27 [build] Complete!
+exit=0

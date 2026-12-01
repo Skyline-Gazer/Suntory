@@ -1,0 +1,12 @@
+item	requirement	dev_source_evidence	c1_artifact_evidence	c1_verdict	detail
+SEC-R11-04	argv normalization; no write outside content root	commit 552b4f23 (PR #27) changes scripts/new-post.js + scripts/lib/safe-path.ts; not shipped in C1	new-post command present in C1=no	NOT_VERIFIED	C1 ships only validate/check; the argv-traversal surface does not exist in the tested artifact, so the dev fix cannot be demonstrated from C1
+SEC-R11-02	whitelist + real containment; disabled => no build-time write	commit 552b4f23 changes scripts/generate-vndb-covers.ts; not shipped in C1	no VNDB surface in C1 (grep: 0)	NOT_VERIFIED	C1 has no VNDB cover generator; disabled-feature absence holds but the containment fix is not in the artifact
+SEC-R11-12	private/files/publishConfig + tarball audit	not in PR #27 change set	private=true files=true publishConfig=true files-outside-list=0	PASS	C1 packaging metadata satisfies the retained packaging protection
+SEC-R11-16	Q-SP qualification; no PASS on unscanned bytes	Q-SP v7 frozen scanner 8a0c9a07	qualification reproduced PASS; C1 package + dist scanned PASS with required surfaces SCANNED	PASS	see logs/70..78 and scan/*.json
+RH-22	duplicate slug/unknown key diagnostics	-	dup_locale=CONFIG_LOCALE_DUPLICATE unknown_key=CONFIG_UNKNOWN_KEY	PASS	explicit fail-closed diagnostics observed
+G-P11-31a	allowed client projection builds and exposes the public value	-	build_exit=0 public_value=yes	PASS	positive control builds and the public title reaches the output
+G-P11-31b	one secret that must not appear in client output	-	no secret-bearing config field in C1 (unknown keys rejected per D-01)	NOT_VERIFIED	not exercisable on this artifact; RH-33 negative import already fails
+G-P11-32	synthetic secret absent from diagnostics and outputs	-	config_secret_echo=no	PASS	CONFIG_UNKNOWN_KEY redacts values; the sentinel never appears in validate/build output
+RH-33/G-P11-30	client import of a theme server-only module must fail with a specific reason	-	positive=0 negative_exit=0	FAIL	no server-module isolation: client import built
+G-P11-33/53	YAML/unknown-key diagnostics name file+path; legacy password, hint and body never echoed	-	legacy_log_echo=no	PASS	failure log inspected for the synthetic password, hint and body sentinels: none present
+G-P11-10..19	scanner exit codes, INCOMPLETE semantics, required files/surfaces, accounting	Q-SP v7 frozen scanner	qualification reproduced 104/104 scenarios, CLI 7/7, obligations 27/27	PASS	see logs/70..72

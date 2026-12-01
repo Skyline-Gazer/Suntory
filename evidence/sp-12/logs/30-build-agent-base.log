@@ -1,0 +1,41 @@
++ bash -c set -o pipefail; cd '<WORK>/consumer' && npx astro build 2>&1 | tail -n 120
+19:23:06 [WARN] [suntory-theme] [CONTENT_PAGES_MISSING] path=content/pages expected=directory actual=absent fix=create it if the site has standalone pages
+19:23:06 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+19:23:07 [content] Syncing content
+19:23:07 [WARN] [glob-loader] The base directory "<WORK>/consumer/content/pages/" does not exist.
+19:23:07 [content] Synced content
+19:23:07 [types] Generated 1.24s
+19:23:07 [build] output: "static"
+19:23:07 [build] mode: "static"
+19:23:07 [build] directory: <WORK>/consumer/dist/
+19:23:07 [build] Collecting build info...
+19:23:07 [build] ✓ Completed in 1.35s.
+19:23:07 [build] Building static entrypoints...
+19:23:08 [vite] ✓ built in 373ms
+19:23:08 [vite] ✓ built in 38ms
+19:23:08 [build] Rearranging server assets...
+
+ generating static routes 
+19:23:08 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:23:08 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:23:08   ├─ /atom.xml19:23:08 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+10ms) 
+19:23:08   ├─ /llms-full.txt19:23:08 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:23:08   ├─ /llms.txt19:23:08 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:23:08   ├─ /posts/agent-post.md19:23:08 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:23:08   ├─ /rss.xml19:23:08 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:23:08   ├─ /sitemap.xml19:23:08 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:23:08   ├─ /index.html (+9ms) 
+19:23:08   ├─ /posts/agent-post/index.html (+3ms) 
+19:23:08   ├─ /archive/index.html (+3ms) 
+19:23:08 ✓ Completed in 77ms.
+
+19:23:08 [build] ✓ Completed in 570ms.
+19:23:08 [build] 3 page(s) built in 1.92s
+19:23:08 [build] Complete!
+exit=0
