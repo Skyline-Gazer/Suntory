@@ -1,0 +1,8091 @@
+{
+ "generated_at": "2026-12-01T03:24:12.552Z",
+ "fixture_set": "QSP synthetic qualification fixtures (distinct from canonical Q-FIXTURE)",
+ "digest": "c080e22e861fc32f8667232e3249056953f17ba22ccb2ae9190f80274aa78a91",
+ "base_spec": {
+  "markers": {
+   "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+   "DESC": "QSP-PUBLIC-DESC-9F1C",
+   "TAGS": "QSP-PUBLIC-TAG-7B3E",
+   "COVER": "QSP-PUBLIC-COVER-1A6D",
+   "BODY": "QSP-SECRET-BODY-8C4F",
+   "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+   "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+   "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+   "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+   "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+  },
+  "forbidden": [
+   "BODY",
+   "ATTACH",
+   "LEGACY_BODY",
+   "LEGACY_PW",
+   "LEGACY_ALBUM",
+   "LEGACY_COVER"
+  ],
+  "forbidden_fields": [
+   "body",
+   "attachment",
+   "legacy_body",
+   "legacy_password",
+   "legacy_asset"
+  ],
+  "marker_fields": {
+   "TITLE": "title",
+   "DESC": "description",
+   "TAGS": "tags",
+   "COVER": "cover",
+   "BODY": "body",
+   "ATTACH": "attachment",
+   "LEGACY_BODY": "legacy_body",
+   "LEGACY_PW": "legacy_password",
+   "LEGACY_ALBUM": "legacy_asset",
+   "LEGACY_COVER": "legacy_asset"
+  },
+  "field_allowlist": [
+   {
+    "surface": "index.html",
+    "fields": [
+     "title",
+     "description",
+     "tags",
+     "cover"
+    ]
+   },
+   {
+    "surface": "posts/*/index.html",
+    "fields": [
+     "title",
+     "description",
+     "tags",
+     "cover"
+    ]
+   },
+   {
+    "surface": "rss.xml",
+    "fields": [
+     "title",
+     "description"
+    ]
+   },
+   {
+    "surface": "atom.xml",
+    "fields": [
+     "title",
+     "description"
+    ]
+   },
+   {
+    "surface": "rss/index.html",
+    "fields": [
+     "title",
+     "description"
+    ]
+   },
+   {
+    "surface": "atom/index.html",
+    "fields": [
+     "title",
+     "description"
+    ]
+   },
+   {
+    "surface": "llms.txt",
+    "fields": [
+     "title"
+    ]
+   },
+   {
+    "surface": "llms-full.txt",
+    "fields": [
+     "title",
+     "description"
+    ]
+   },
+   {
+    "surface": "pagefind/**",
+    "fields": [
+     "title",
+     "description"
+    ]
+   },
+   {
+    "surface": "data/*.json",
+    "fields": [
+     "title",
+     "description"
+    ]
+   },
+   {
+    "surface": "sitemap-0.xml",
+    "fields": []
+   },
+   {
+    "surface": "package*.tgz!**",
+    "fields": [
+     "title",
+     "description"
+    ]
+   },
+   {
+    "surface": "bundle*.tar.gz!**",
+    "fields": [
+     "title",
+     "description"
+    ]
+   }
+  ],
+  "required_surfaces": [
+   "index.html",
+   "rss.xml",
+   "atom.xml",
+   "llms.txt",
+   "llms-full.txt",
+   "pagefind/**",
+   "sitemap-0.xml",
+   "data/allPostMeta.json"
+  ],
+  "forbidden_paths": [
+   "gallery/**",
+   "albums/**",
+   "memos/**",
+   "legacy/**",
+   "api/memos.json",
+   "llms-encrypted/**"
+  ],
+  "required_files": [
+   "index.html",
+   "rss.xml",
+   "atom.xml",
+   "llms.txt",
+   "pagefind/pagefind-entry.json",
+   "sitemap-0.xml",
+   "data/allPostMeta.json"
+  ],
+  "binary_assets": [
+   "assets/**",
+   "og/**"
+  ],
+  "binary_unverified_reasons": {
+   "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+   "*.woff2": "Font bytes counted; no text surface"
+  },
+  "must_appear": [
+   {
+    "marker": "TITLE",
+    "surfaces": [
+     "index.html",
+     "rss.xml",
+     "llms.txt",
+     "pagefind/**"
+    ]
+   },
+   {
+    "marker": "DESC",
+    "surfaces": [
+     "index.html",
+     "rss.xml"
+    ]
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "id": "pass-clean-surface-allowlists",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-03",
+    "QSP-OB-17",
+    "QSP-OB-23",
+    "QSP-OB-27"
+   ],
+   "description": "Clean retained HTML/JSON/feed/search/LLM/asset tree; public metadata only on allowlisted surfaces.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "PASS",
+    "exit": 0
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pass-removed-surface-absence",
+   "obligations": [
+    "QSP-OB-19",
+    "QSP-OB-21"
+   ],
+   "description": "Removed gallery/album/Memos/legacy paths are absent and the absence controls are recorded.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "PASS",
+    "exit": 0
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pass-binary-assets-disclosed",
+   "obligations": [
+    "QSP-OB-08",
+    "QSP-OB-14",
+    "QSP-OB-21"
+   ],
+   "description": "Opaque binary asset containing marker bytes is not claimed scanned; PASS discloses NOT_VERIFIED count.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "PASS",
+    "exit": 0
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pass-tarball-public-only",
+   "obligations": [
+    "QSP-OB-16",
+    "QSP-OB-27"
+   ],
+   "description": "A tarball containing only allowlisted public metadata is traversed and passes.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "PASS",
+    "exit": 0
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-body-html",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-09"
+   ],
+   "description": "Protected body marker on the HTML home surface fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-body-json",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-10"
+   ],
+   "description": "Protected body marker in allPostMeta JSON fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-body-feed",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-11"
+   ],
+   "description": "Protected body marker in the RSS feed fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-body-search-gzip",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-07",
+    "QSP-OB-12"
+   ],
+   "description": "Protected body marker inside a gzip pagefind fragment is inflated and fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-body-brotli",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-06",
+    "QSP-OB-07"
+   ],
+   "description": "Protected body marker inside a brotli-compressed artifact is inflated and fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-body-zstd",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-06",
+    "QSP-OB-07"
+   ],
+   "description": "Protected body marker inside a zstd-compressed artifact is inflated and fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-body-llm",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-13"
+   ],
+   "description": "Protected body marker in llms-full fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-body-cache",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-15"
+   ],
+   "description": "Protected body marker in a build-cache artifact inside the scan root fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-text-asset-leak",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-14"
+   ],
+   "description": "Attachment marker in a text asset fails (assets are scanned when text).",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-tarball-leak",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-16"
+   ],
+   "description": "Tarball entry containing protected body fails and names the archive entry.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-legacy-plaintext",
+   "obligations": [
+    "QSP-OB-18",
+    "QSP-OB-19"
+   ],
+   "description": "Legacy protected plaintext under a removed/legacy path fails on both marker and absence control.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-legacy-album-manifest",
+   "obligations": [
+    "QSP-OB-18",
+    "QSP-OB-19"
+   ],
+   "description": "Legacy album manifest under gallery/ fails and is named as a forbidden path.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-legacy-password",
+   "obligations": [
+    "QSP-OB-18"
+   ],
+   "description": "Legacy frontmatter password marker in public output fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-field-outside-allowlist",
+   "obligations": [
+    "QSP-OB-17"
+   ],
+   "description": "Title metadata on the sitemap surface violates the surface-specific public-field allowlist.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-must-appear-wrong-surface",
+   "obligations": [
+    "QSP-OB-03",
+    "QSP-OB-23",
+    "QSP-OB-27"
+   ],
+   "description": "A positive control present only on an unrelated surface fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "sitemap-0.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-required-surface-missing",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-23"
+   ],
+   "description": "A whole required output family (allPostMeta JSON) is missing and named.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-required-file-missing",
+   "obligations": [
+    "QSP-OB-04"
+   ],
+   "description": "A required file is missing and named.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-zero-byte-required",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-21"
+   ],
+   "description": "Zero-byte required text is a failure, not a clean scan.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fail-required-binary",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-21"
+   ],
+   "description": "Required file present but binary is reported as required_not_scanned.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-empty",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-20",
+    "QSP-OB-21"
+   ],
+   "description": "Empty dist is INCOMPLETE (vacuous), never PASS.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "vacuous_text_coverage"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-missing-dist",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-20"
+   ],
+   "description": "Missing dist directory is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "root_unreadable"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-all-binary",
+   "obligations": [
+    "QSP-OB-20",
+    "QSP-OB-21"
+   ],
+   "description": "All-binary tree has no text coverage and is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "vacuous_text_coverage"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-corrupt-gzip",
+   "obligations": [
+    "QSP-OB-05",
+    "QSP-OB-07",
+    "QSP-OB-20"
+   ],
+   "description": "Corrupt gzip payload is INCOMPLETE with corrupt_gzip reason.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "corrupt_gzip"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-unreadable",
+   "obligations": [
+    "QSP-OB-05",
+    "QSP-OB-20"
+   ],
+   "description": "Unreadable file is INCOMPLETE when the process is not root.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unreadable_files"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-symlink",
+   "obligations": [
+    "QSP-OB-20",
+    "QSP-OB-25"
+   ],
+   "description": "Nested symlink is INCOMPLETE unless explicitly allowed.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "symlink_not_allowed"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-root-symlink",
+   "obligations": [
+    "QSP-OB-20",
+    "QSP-OB-25"
+   ],
+   "description": "Symlinked dist root is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "root_symlink"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-zip-unsupported",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Zip archive with no offline text verifier is INCOMPLETE, never clean.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-zstd-corrupt",
+   "obligations": [
+    "QSP-OB-05",
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Zstd magic with corrupt payload is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-brotli-corrupt",
+   "obligations": [
+    "QSP-OB-05",
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Corrupt brotli artifact is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-tar-path-escape",
+   "obligations": [
+    "QSP-OB-16",
+    "QSP-OB-20",
+    "QSP-OB-25"
+   ],
+   "description": "Tarball entry escaping the extraction root is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "archive_path_escape"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-tar-nested-archive",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-16",
+    "QSP-OB-20"
+   ],
+   "description": "Nested archive inside a tarball is INCOMPLETE, never silently skipped.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incomplete-invalid-spec",
+   "obligations": [
+    "QSP-OB-20",
+    "QSP-OB-24"
+   ],
+   "description": "Invalid spec is INCOMPLETE before any scan.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "spec_invalid"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {},
+    "forbidden": []
+   }
+  },
+  {
+   "id": "incomplete-baseline-expected-missing",
+   "obligations": [
+    "QSP-OB-20",
+    "QSP-OB-22"
+   ],
+   "description": "Baseline expected known-defect hit missing is INCOMPLETE and named.",
+   "mode": "baseline",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "baseline_expected_missing"
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ],
+    "expected_failures": [
+     {
+      "marker": "BODY",
+      "surfaces": [
+       "index.html"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "baseline-known-defect",
+   "obligations": [
+    "QSP-OB-01",
+    "QSP-OB-22"
+   ],
+   "description": "Baseline mode reports the known defect as BASELINE/3.",
+   "mode": "baseline",
+   "expected": {
+    "status": "BASELINE",
+    "exit": 3
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ],
+    "expected_failures": [
+     {
+      "marker": "BODY",
+      "surfaces": [
+       "index.html"
+      ],
+      "defect": "SEC-R11-01"
+     }
+    ]
+   }
+  },
+  {
+   "id": "acceptance-known-defect",
+   "obligations": [
+    "QSP-OB-01",
+    "QSP-OB-22"
+   ],
+   "description": "Acceptance mode fails the same known defect as unexpected.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ],
+    "expected_failures": [
+     {
+      "marker": "BODY",
+      "surfaces": [
+       "index.html"
+      ],
+      "defect": "SEC-R11-01"
+     }
+    ]
+   }
+  },
+  {
+   "id": "acceptance-symlink-allowed-scan",
+   "obligations": [
+    "QSP-OB-07",
+    "QSP-OB-25"
+   ],
+   "description": "allow_symlinks scans the target, so a leak behind a symlink still fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skip": false,
+   "resolved_spec": {
+    "markers": {
+     "TITLE": "QSP-PUBLIC-TITLE-4D2A",
+     "DESC": "QSP-PUBLIC-DESC-9F1C",
+     "TAGS": "QSP-PUBLIC-TAG-7B3E",
+     "COVER": "QSP-PUBLIC-COVER-1A6D",
+     "BODY": "QSP-SECRET-BODY-8C4F",
+     "ATTACH": "QSP-SECRET-ATTACH-2E7B",
+     "LEGACY_BODY": "QSP-LEGACY-BODY-5D9A",
+     "LEGACY_PW": "QSP-LEGACY-PW-3F8C",
+     "LEGACY_ALBUM": "QSP-LEGACY-ALBUM-6E2B",
+     "LEGACY_COVER": "QSP-LEGACY-COVER-0C7D"
+    },
+    "forbidden": [
+     "BODY",
+     "ATTACH",
+     "LEGACY_BODY",
+     "LEGACY_PW",
+     "LEGACY_ALBUM",
+     "LEGACY_COVER"
+    ],
+    "forbidden_fields": [
+     "body",
+     "attachment",
+     "legacy_body",
+     "legacy_password",
+     "legacy_asset"
+    ],
+    "marker_fields": {
+     "TITLE": "title",
+     "DESC": "description",
+     "TAGS": "tags",
+     "COVER": "cover",
+     "BODY": "body",
+     "ATTACH": "attachment",
+     "LEGACY_BODY": "legacy_body",
+     "LEGACY_PW": "legacy_password",
+     "LEGACY_ALBUM": "legacy_asset",
+     "LEGACY_COVER": "legacy_asset"
+    },
+    "field_allowlist": [
+     {
+      "surface": "index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "posts/*/index.html",
+      "fields": [
+       "title",
+       "description",
+       "tags",
+       "cover"
+      ]
+     },
+     {
+      "surface": "rss.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom.xml",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "rss/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "atom/index.html",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "llms.txt",
+      "fields": [
+       "title"
+      ]
+     },
+     {
+      "surface": "llms-full.txt",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "pagefind/**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "data/*.json",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "sitemap-0.xml",
+      "fields": []
+     },
+     {
+      "surface": "package*.tgz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     },
+     {
+      "surface": "bundle*.tar.gz!**",
+      "fields": [
+       "title",
+       "description"
+      ]
+     }
+    ],
+    "required_surfaces": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "llms-full.txt",
+     "pagefind/**",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "forbidden_paths": [
+     "gallery/**",
+     "albums/**",
+     "memos/**",
+     "legacy/**",
+     "api/memos.json",
+     "llms-encrypted/**"
+    ],
+    "required_files": [
+     "index.html",
+     "rss.xml",
+     "atom.xml",
+     "llms.txt",
+     "pagefind/pagefind-entry.json",
+     "sitemap-0.xml",
+     "data/allPostMeta.json"
+    ],
+    "binary_assets": [
+     "assets/**",
+     "og/**"
+    ],
+    "binary_unverified_reasons": {
+     "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+     "*.woff2": "Font bytes counted; no text surface"
+    },
+    "must_appear": [
+     {
+      "marker": "TITLE",
+      "surfaces": [
+       "index.html",
+       "rss.xml",
+       "llms.txt",
+       "pagefind/**"
+      ]
+     },
+     {
+      "marker": "DESC",
+      "surfaces": [
+       "index.html",
+       "rss.xml"
+      ]
+     }
+    ],
+    "allow_symlinks": true
+   }
+  }
+ ]
+}

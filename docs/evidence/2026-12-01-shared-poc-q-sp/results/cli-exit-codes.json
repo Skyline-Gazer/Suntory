@@ -1,0 +1,61 @@
+{
+ "generated_at": "2026-12-01T03:24:12.552Z",
+ "cases": [
+  {
+   "case": "pass",
+   "expected_exit": 0,
+   "actual_exit": 0,
+   "ok": true,
+   "stdout_last": "}",
+   "stderr": ""
+  },
+  {
+   "case": "fail",
+   "expected_exit": 1,
+   "actual_exit": 1,
+   "ok": true,
+   "stdout_last": "}",
+   "stderr": ""
+  },
+  {
+   "case": "incomplete-empty",
+   "expected_exit": 2,
+   "actual_exit": 2,
+   "ok": true,
+   "stdout_last": "}",
+   "stderr": ""
+  },
+  {
+   "case": "baseline",
+   "expected_exit": 3,
+   "actual_exit": 3,
+   "ok": true,
+   "stdout_last": "}",
+   "stderr": ""
+  },
+  {
+   "case": "invalid-mode",
+   "expected_exit": 64,
+   "actual_exit": 64,
+   "ok": true,
+   "stdout_last": "",
+   "stderr": "usage: node scan-leaks-qsp.mjs <dist> --spec <spec.json> [--mode acceptance|baseline] [--json out.json]"
+  },
+  {
+   "case": "unknown-flag",
+   "expected_exit": 64,
+   "actual_exit": 64,
+   "ok": true,
+   "stdout_last": "",
+   "stderr": "usage: node scan-leaks-qsp.mjs <dist> --spec <spec.json> [--mode acceptance|baseline] [--json out.json]"
+  },
+  {
+   "case": "symlink-invocation",
+   "expected_exit": 0,
+   "actual_exit": 0,
+   "ok": true,
+   "stdout_last": "}",
+   "stderr": ""
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+residual	category	disposition	qsp_obligation	evidence
+SEC-R11-01	confirmed defect	QUALIFIED (detection only; defect not fixed)	QSP-OB-09	fail-body-html; pass-clean-surface-allowlists
+SEC-R11-02	confirmed defect	PARTIAL (public/archive path containment; VNDB build-time write not exercised)	QSP-OB-16, QSP-OB-25	incomplete-tar-path-escape; incomplete-symlink; incomplete-root-symlink
+SEC-R11-03	confirmed defect	NOT_SCANNER (cryptographic construction)	-	not exercised; scanner qualification is not crypto acceptance
+SEC-R11-04	confirmed defect	NOT_SCANNER (CLI argv normalization)	-	not exercised
+SEC-R11-05a	static candidate	NOT_SCANNER (HTML escaping semantics)	-	not exercised
+SEC-R11-05b	static candidate	NOT_SCANNER (DOM construction semantics)	-	not exercised
+SEC-R11-05c	static candidate	NOT_SCANNER (HTML escaping semantics)	-	not exercised
+SEC-R11-06	conditional risk	NOT_SCANNER (third-party HTML sanitizer); removed-surface absence only	QSP-OB-19	forbidden_paths memos/**
+SEC-R11-T1	design boundary	NOT_SCANNER (author trust domain)	-	not exercised
+SEC-R11-T2	good practice	NOT_SCANNER (plugin injection model)	-	not exercised
+SEC-R11-07	static candidate	NOT_SCANNER (SRI/pin)	-	not exercised
+SEC-R11-08	static candidate	NOT_SCANNER (timeout)	-	not exercised
+SEC-R11-08b	static candidate	NOT_SCANNER (schema validation)	-	not exercised
+SEC-R11-08c	static candidate	NOT_SCANNER (failure semantics)	-	not exercised
+SEC-R11-08d	static candidate	NOT_SCANNER (.gitignore/env files)	-	not exercised
+SEC-R11-08e	static candidate	NOT_SCANNER (dead env declaration)	-	not exercised
+SEC-R11-10a	static candidate	NOT_SCANNER (OG path containment)	-	not exercised
+SEC-R11-10b	static candidate	NOT_SCANNER (font/album path containment)	-	not exercised
+SEC-R11-10c	theoretical	NOT_SCANNER (author tool read boundary)	-	not exercised
+SEC-R11-10d	theoretical	NOT_SCANNER (symlink recursion in author tool)	-	not exercised
+SEC-R11-10e	design boundary	NOT_SCANNER (loader base)	-	not exercised
+SEC-R11-11	theoretical/good practice	NOT_SCANNER (optional integrations default off)	-	not exercised
+SEC-R11-11b	static candidate	NOT_SCANNER (comment pageKey)	-	not exercised
+SEC-R11-11c	good practice	NOT_SCANNER (referrer policy)	-	not exercised
+SEC-R11-12	confirmed defect	PARTIAL (tarball content boundary; publish configuration not executed)	QSP-OB-16	pass-tarball-public-only; fail-tarball-leak
+SEC-R11-12b	static candidate	NOT_SCANNER (dependency/build policy)	-	not exercised
+SEC-R11-12c	static candidate	NOT_SCANNER (dependency classification)	-	not exercised
+SEC-R11-12d	good practice	NOT_SCANNER (CI pinning)	-	not exercised
+SEC-R11-13	confirmed defect	NOT_SCANNER (noindex meta semantics; marker scan cannot assert robots semantics)	-	not exercised
+SEC-R11-14	theoretical (defence effective)	QUALIFIED (coverage honesty: gzip scanned, binary NOT_VERIFIED)	QSP-OB-07, QSP-OB-08, QSP-OB-20	fail-body-search-gzip; pass-binary-assets-disclosed; incomplete-corrupt-gzip
+SEC-R11-14b	design boundary	QUALIFIED (surface-specific public-field allowlist)	QSP-OB-17	pass-clean-surface-allowlists; fail-field-outside-allowlist
+SEC-R11-14c	theoretical	NOT_SCANNER (ciphertext length/session storage)	-	not exercised
+SEC-R11-14d	theoretical/not verified	PARTIAL (cache artifact leak scan; incremental stale lifecycle not exercised)	QSP-OB-15	fail-body-cache
+SEC-R11-15	confirmed defect	QUALIFIED (detection/absence only; product asset boundary not fixed)	QSP-OB-18, QSP-OB-19	fail-legacy-album-manifest; fail-legacy-plaintext
+SEC-R11-16	harness defect	QUALIFIED (all named false-PASS families)	QSP-OB-01..QSP-OB-27	results/qualification.json; coverage-matrix.tsv
+RH-01	residual	NOT_SCANNER (packed single-language overhead)	-	not exercised
+RH-02	residual	PARTIAL (search fragment surface scan; multilingual isolation not exercised)	QSP-OB-12	fail-body-search-gzip
+RH-03	residual	NOT_SCANNER (i18n combination support)	-	not exercised
+RH-04	residual	NOT_SCANNER (editor GUI)	-	not exercised
+RH-05	residual	NOT_SCANNER (clean-machine install)	-	not exercised
+RH-06	residual	PARTIAL (alias/removed path absence; host redirect not exercised)	QSP-OB-19	pass-removed-surface-absence
+RH-07	residual	NOT_SCANNER (crawler/hreflang)	-	not exercised
+RH-08	residual	NOT_SCANNER (identity contract)	-	not exercised
+RH-09	residual	NOT_SCANNER (300-post scale)	-	not exercised
+RH-10	residual	PARTIAL (cache artifact leak scan; corruption injection not exercised)	QSP-OB-15	fail-body-cache
+RH-11	residual	NOT_SCANNER (platform cache E2E)	-	not exercised
+RH-12	residual	NOT_SCANNER (determinism defect set)	-	not exercised
+RH-13	residual	PARTIAL (legacy absence/cache surface; AEAD/KDF/cache eligibility not exercised)	QSP-OB-18, QSP-OB-19	fail-legacy-plaintext; fail-legacy-album-manifest
+RH-14	residual	QUALIFIED (surface eligibility matrix for scan targets)	QSP-OB-09..QSP-OB-17	all surface scenarios
+RH-15	residual	NOT_SCANNER (robots base-aware policy)	-	not exercised
+RH-16	residual	QUALIFIED (fail-closed verifier)	QSP-OB-01..QSP-OB-27	results/qualification.json; scan-gates-qsp.test.mjs
+RH-17	residual	NOT_SCANNER (external XSD/reader validation)	-	not exercised
+RH-18	residual	NOT_SCANNER (content-root/config contract)	-	not exercised
+RH-19	residual	PARTIAL (llms/llms-full leak and field policy; real consumer not exercised)	QSP-OB-13	fail-body-llm; pass-clean-surface-allowlists
+RH-20	residual	PARTIAL (text attachment and legacy manifest detection; containment not exercised)	QSP-OB-14, QSP-OB-18	fail-text-asset-leak; fail-legacy-album-manifest
+RH-21	residual	NOT_SCANNER (platform/migration matrix)	-	not exercised
+RH-22	residual	NOT_SCANNER (duplicate slug/unknown key diagnostics)	-	not exercised
+RH-23	residual	NOT_SCANNER (base path)	-	not exercised
+RH-24	residual	NOT_SCANNER (target package install)	-	not exercised
+RH-25	residual	NOT_SCANNER (upgrade/rollback)	-	not exercised
+RH-26	residual	NOT_SCANNER (prior-art/lineage)	-	not exercised
+RH-27	residual	NOT_SCANNER (ClientRouter parity)	-	not exercised
+RH-28	residual	NOT_SCANNER (cross-engine/CWV)	-	not exercised
+RH-29	residual	PARTIAL (R11 confirmed findings detection only; no SEC closure)	QSP-OB-09..QSP-OB-19	all negative scenarios
+RH-30	residual	NOT_SCANNER (static candidate adjudication)	-	not exercised
+RH-31	residual	QUALIFIED (scanner coverage portion; C-01..C-08 conflicts remain open)	QSP-OB-01..QSP-OB-27	coverage-matrix.tsv; results/qualification.json
+RH-32	residual	NOT_SCANNER (crypto scheme/history disclosure)	-	not exercised
+RH-33	residual	NOT_SCANNER (R3 server-module isolation; scanner does not qualify secret import boundaries)	-	not exercised
+OD-02/OD-05	owner policy	QUALIFIED (legacy fail-closed negative/absence fixtures; no implementation)	QSP-OB-18, QSP-OB-19	fail-legacy-*; pass-removed-surface-absence
+OD-04/OD-06	owner policy	QUALIFIED (removed LLM/Memos surfaces checked for absence; no sanitizer acceptance)	QSP-OB-19	forbidden_paths llms-encrypted/**, memos/**
+P2-NEW-OD-01/02	policy	QUALIFIED (legacy rejection/quarantine negatives; no migration tooling)	QSP-OB-18	fail-legacy-plaintext; fail-legacy-album-manifest; fail-legacy-password
+P2-NEW-OD-05	policy	NOT_CLAIMED (closure rule; Q-SP evidence cannot close a SEC finding)	-	analysis report boundaries
+ICR-OD-11	owner decision	QUALIFIED (offline scanner qualification evidence; acceptance remains Owner)	QSP-OB-26	provenance.json; SHA256SUMS
+SP-10/SP-12	gate	NOT_CLAIMED (security acceptance; Q-SP is a prerequisite only)	-	analysis report boundaries
+G-P11-10..G-P11-19	scanner gates	QUALIFIED	QSP-OB-01..QSP-OB-27	coverage-matrix.tsv
+G-P11-20..G-P11-25	content gates	QUALIFIED (marker/binary aspects); PARTIAL where product semantics are out of scanner scope	QSP-OB-09..QSP-OB-19	residual rows above
+G-P11-40/G-P11-45	tarball gates	PARTIAL (tarball content traversal; actual npm pack whitelist not executed)	QSP-OB-16	pass-tarball-public-only; fail-tarball-leak

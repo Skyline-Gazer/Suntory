@@ -1,0 +1,1668 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-01T03:24:12.552Z",
+ "fixture_set": "QSP synthetic qualification fixtures (distinct from canonical Q-FIXTURE)",
+ "authority": {
+  "research_archive": "2d3be761df75c10dbc72c2dbb0c8573941d47c70",
+  "od_e_comment": "https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7298788701",
+  "execution_comment": "https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7298974845"
+ },
+ "environment": {
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64"
+ },
+ "scanner": {
+  "file": "scan-leaks-qsp.mjs",
+  "sha256": "ba4168942186c539c10c445264f5bb834e3f22cf2d9c8043cc624308e69368fe",
+  "frozen_source": {
+   "path": "research/r11@abe3409f docs/evidence/2026-11-30-r11/scan-leaks-v2.mjs",
+   "sha256": "77504fba8f01700a4c604d61b7e2f53a5ceceffd705d70aa6a5514f4a60dd983",
+   "gate_sha256": "f0f0274eca67615d296f385223f6a9bc5a76acdb69f401fabcda665e00138f30",
+   "selftest_sha256": "13622bb7a522919ebd06b1812c2e5a9e34a48d9e5ac31d4b741d2c9223838501",
+   "commit": "abe3409fed3818d6c319800d4028d7c4df2dc20e"
+  }
+ },
+ "fixture_spec_digest": "c080e22e861fc32f8667232e3249056953f17ba22ccb2ae9190f80274aa78a91",
+ "summary": {
+  "scenarios": 40,
+  "passed": 40,
+  "failed": 0,
+  "skipped": 0,
+  "cli_failures": 0,
+  "uncovered_obligations": 0
+ },
+ "scenarios": [
+  {
+   "id": "pass-clean-surface-allowlists",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-03",
+    "QSP-OB-17",
+    "QSP-OB-23",
+    "QSP-OB-27"
+   ],
+   "description": "Clean retained HTML/JSON/feed/search/LLM/asset tree; public metadata only on allowlisted surfaces.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "PASS",
+    "exit": 0
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "PASS",
+    "exit_code": 0,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "pass-removed-surface-absence",
+   "obligations": [
+    "QSP-OB-19",
+    "QSP-OB-21"
+   ],
+   "description": "Removed gallery/album/Memos/legacy paths are absent and the absence controls are recorded.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "PASS",
+    "exit": 0
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "PASS",
+    "exit_code": 0,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "pass-binary-assets-disclosed",
+   "obligations": [
+    "QSP-OB-08",
+    "QSP-OB-14",
+    "QSP-OB-21"
+   ],
+   "description": "Opaque binary asset containing marker bytes is not claimed scanned; PASS discloses NOT_VERIFIED count.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "PASS",
+    "exit": 0
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "PASS",
+    "exit_code": 0,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "pass-tarball-public-only",
+   "obligations": [
+    "QSP-OB-16",
+    "QSP-OB-27"
+   ],
+   "description": "A tarball containing only allowlisted public metadata is traversed and passes.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "PASS",
+    "exit": 0
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "PASS",
+    "exit_code": 0,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 26,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 1,
+    "archive_entries_scanned": 1,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-body-html",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-09"
+   ],
+   "description": "Protected body marker on the HTML home surface fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 22,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-body-json",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-10"
+   ],
+   "description": "Protected body marker in allPostMeta JSON fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 23,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-body-feed",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-11"
+   ],
+   "description": "Protected body marker in the RSS feed fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-body-search-gzip",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-07",
+    "QSP-OB-12"
+   ],
+   "description": "Protected body marker inside a gzip pagefind fragment is inflated and fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 25,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-body-brotli",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-06",
+    "QSP-OB-07"
+   ],
+   "description": "Protected body marker inside a brotli-compressed artifact is inflated and fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 25,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-body-zstd",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-06",
+    "QSP-OB-07"
+   ],
+   "description": "Protected body marker inside a zstd-compressed artifact is inflated and fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 25,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-body-llm",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-13"
+   ],
+   "description": "Protected body marker in llms-full fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-body-cache",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-15"
+   ],
+   "description": "Protected body marker in a build-cache artifact inside the scan root fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 25,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-text-asset-leak",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-14"
+   ],
+   "description": "Attachment marker in a text asset fails (assets are scanned when text).",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 25,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-tarball-leak",
+   "obligations": [
+    "QSP-OB-02",
+    "QSP-OB-16"
+   ],
+   "description": "Tarball entry containing protected body fails and names the archive entry.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 26,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 1,
+    "archive_entries_scanned": 2,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-legacy-plaintext",
+   "obligations": [
+    "QSP-OB-18",
+    "QSP-OB-19"
+   ],
+   "description": "Legacy protected plaintext under a removed/legacy path fails on both marker and absence control.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 26,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 1,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 1,
+     "field_violations": 1,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-legacy-album-manifest",
+   "obligations": [
+    "QSP-OB-18",
+    "QSP-OB-19"
+   ],
+   "description": "Legacy album manifest under gallery/ fails and is named as a forbidden path.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 25,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 1,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-legacy-password",
+   "obligations": [
+    "QSP-OB-18"
+   ],
+   "description": "Legacy frontmatter password marker in public output fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 25,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 1,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-field-outside-allowlist",
+   "obligations": [
+    "QSP-OB-17"
+   ],
+   "description": "Title metadata on the sitemap surface violates the surface-specific public-field allowlist.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 25,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 1,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 1,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-must-appear-wrong-surface",
+   "obligations": [
+    "QSP-OB-03",
+    "QSP-OB-23",
+    "QSP-OB-27"
+   ],
+   "description": "A positive control present only on an unrelated surface fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 1,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-required-surface-missing",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-23"
+   ],
+   "description": "A whole required output family (allPostMeta JSON) is missing and named.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 22,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 1,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-required-file-missing",
+   "obligations": [
+    "QSP-OB-04"
+   ],
+   "description": "A required file is missing and named.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 22,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 1,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-zero-byte-required",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-21"
+   ],
+   "description": "Zero-byte required text is a failure, not a clean scan.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 20,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 1,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "fail-required-binary",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-21"
+   ],
+   "description": "Required file present but binary is reported as required_not_scanned.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 20,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 1,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-empty",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-20",
+    "QSP-OB-21"
+   ],
+   "description": "Empty dist is INCOMPLETE (vacuous), never PASS.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "vacuous_text_coverage"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "vacuous_text_coverage"
+    ],
+    "summary": {
+     "hits": 0,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 2,
+     "missing_required": 7,
+     "required_not_scanned": 0,
+     "missing_surfaces": 8,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": true,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-missing-dist",
+   "obligations": [
+    "QSP-OB-04",
+    "QSP-OB-20"
+   ],
+   "description": "Missing dist directory is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "root_unreadable"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "root_unreadable"
+    ],
+    "summary": {
+     "hits": 0,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": true,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 0
+   }
+  },
+  {
+   "id": "incomplete-all-binary",
+   "obligations": [
+    "QSP-OB-20",
+    "QSP-OB-21"
+   ],
+   "description": "All-binary tree has no text coverage and is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "vacuous_text_coverage"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "vacuous_text_coverage"
+    ],
+    "summary": {
+     "hits": 0,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 2,
+     "missing_required": 6,
+     "required_not_scanned": 1,
+     "missing_surfaces": 7,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": true,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-corrupt-gzip",
+   "obligations": [
+    "QSP-OB-05",
+    "QSP-OB-07",
+    "QSP-OB-20"
+   ],
+   "description": "Corrupt gzip payload is INCOMPLETE with corrupt_gzip reason.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "corrupt_gzip"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "corrupt_gzip"
+    ],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-unreadable",
+   "obligations": [
+    "QSP-OB-05",
+    "QSP-OB-20"
+   ],
+   "description": "Unreadable file is INCOMPLETE when the process is not root.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unreadable_files"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unreadable_files"
+    ],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-symlink",
+   "obligations": [
+    "QSP-OB-20",
+    "QSP-OB-25"
+   ],
+   "description": "Nested symlink is INCOMPLETE unless explicitly allowed.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "symlink_not_allowed"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "symlink_not_allowed"
+    ],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-root-symlink",
+   "obligations": [
+    "QSP-OB-20",
+    "QSP-OB-25"
+   ],
+   "description": "Symlinked dist root is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "root_symlink"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "root_symlink"
+    ],
+    "summary": {
+     "hits": 0,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": true,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 0
+   }
+  },
+  {
+   "id": "incomplete-zip-unsupported",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Zip archive with no offline text verifier is INCOMPLETE, never clean.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-zstd-corrupt",
+   "obligations": [
+    "QSP-OB-05",
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Zstd magic with corrupt payload is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-brotli-corrupt",
+   "obligations": [
+    "QSP-OB-05",
+    "QSP-OB-06",
+    "QSP-OB-20"
+   ],
+   "description": "Corrupt brotli artifact is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-tar-path-escape",
+   "obligations": [
+    "QSP-OB-16",
+    "QSP-OB-20",
+    "QSP-OB-25"
+   ],
+   "description": "Tarball entry escaping the extraction root is INCOMPLETE.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "archive_path_escape"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "archive_path_escape"
+    ],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 1,
+    "archive_entries_scanned": 1,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-tar-nested-archive",
+   "obligations": [
+    "QSP-OB-06",
+    "QSP-OB-16",
+    "QSP-OB-20"
+   ],
+   "description": "Nested archive inside a tarball is INCOMPLETE, never silently skipped.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "unsupported_artifacts"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "unsupported_artifacts"
+    ],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 1,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 1,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "incomplete-invalid-spec",
+   "obligations": [
+    "QSP-OB-20",
+    "QSP-OB-24"
+   ],
+   "description": "Invalid spec is INCOMPLETE before any scan.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "spec_invalid"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "spec_invalid"
+    ],
+    "summary": {
+     "hits": 0,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": true,
+     "spec_errors": 1
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 0
+   }
+  },
+  {
+   "id": "incomplete-baseline-expected-missing",
+   "obligations": [
+    "QSP-OB-20",
+    "QSP-OB-22"
+   ],
+   "description": "Baseline expected known-defect hit missing is INCOMPLETE and named.",
+   "mode": "baseline",
+   "expected": {
+    "status": "INCOMPLETE",
+    "exit": 2,
+    "reason": "baseline_expected_missing"
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "INCOMPLETE",
+    "exit_code": 2,
+    "incomplete_reasons": [
+     "baseline_expected_missing"
+    ],
+    "summary": {
+     "hits": 24,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "baseline-known-defect",
+   "obligations": [
+    "QSP-OB-01",
+    "QSP-OB-22"
+   ],
+   "description": "Baseline mode reports the known defect as BASELINE/3.",
+   "mode": "baseline",
+   "expected": {
+    "status": "BASELINE",
+    "exit": 3
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "BASELINE",
+    "exit_code": 3,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 22,
+     "expected_known_defect_hits": 1,
+     "unexpected_hits": 0,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "acceptance-known-defect",
+   "obligations": [
+    "QSP-OB-01",
+    "QSP-OB-22"
+   ],
+   "description": "Acceptance mode fails the same known defect as unexpected.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 22,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 1,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  },
+  {
+   "id": "acceptance-symlink-allowed-scan",
+   "obligations": [
+    "QSP-OB-07",
+    "QSP-OB-25"
+   ],
+   "description": "allow_symlinks scans the target, so a leak behind a symlink still fails.",
+   "mode": "acceptance",
+   "expected": {
+    "status": "FAIL",
+    "exit": 1
+   },
+   "skipped": false,
+   "ok": true,
+   "actual": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "incomplete_reasons": [],
+    "summary": {
+     "hits": 26,
+     "expected_known_defect_hits": 0,
+     "unexpected_hits": 2,
+     "allowed_violations": 0,
+     "sanity_absent": 0,
+     "missing_required": 0,
+     "required_not_scanned": 0,
+     "missing_surfaces": 0,
+     "forbidden_present": 0,
+     "field_violations": 0,
+     "unsupported_artifacts": 0,
+     "vacuous": false,
+     "spec_errors": 0
+    },
+    "archives_scanned": 0,
+    "archive_entries_scanned": 0,
+    "absence_controls": 6
+   }
+  }
+ ],
+ "cli": [
+  {
+   "case": "pass",
+   "expected_exit": 0,
+   "actual_exit": 0,
+   "ok": true,
+   "stdout_last": "}",
+   "stderr": ""
+  },
+  {
+   "case": "fail",
+   "expected_exit": 1,
+   "actual_exit": 1,
+   "ok": true,
+   "stdout_last": "}",
+   "stderr": ""
+  },
+  {
+   "case": "incomplete-empty",
+   "expected_exit": 2,
+   "actual_exit": 2,
+   "ok": true,
+   "stdout_last": "}",
+   "stderr": ""
+  },
+  {
+   "case": "baseline",
+   "expected_exit": 3,
+   "actual_exit": 3,
+   "ok": true,
+   "stdout_last": "}",
+   "stderr": ""
+  },
+  {
+   "case": "invalid-mode",
+   "expected_exit": 64,
+   "actual_exit": 64,
+   "ok": true,
+   "stdout_last": "",
+   "stderr": "usage: node scan-leaks-qsp.mjs <dist> --spec <spec.json> [--mode acceptance|baseline] [--json out.json]"
+  },
+  {
+   "case": "unknown-flag",
+   "expected_exit": 64,
+   "actual_exit": 64,
+   "ok": true,
+   "stdout_last": "",
+   "stderr": "usage: node scan-leaks-qsp.mjs <dist> --spec <spec.json> [--mode acceptance|baseline] [--json out.json]"
+  },
+  {
+   "case": "symlink-invocation",
+   "expected_exit": 0,
+   "actual_exit": 0,
+   "ok": true,
+   "stdout_last": "}",
+   "stderr": ""
+  }
+ ]
+}

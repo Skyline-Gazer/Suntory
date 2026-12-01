@@ -1,0 +1,132 @@
+{
+ "version": 4,
+ "mode": "acceptance",
+ "dist": "/home/ian/workspace/.qsp-tmp/qsp-bin-EE43ke/dist",
+ "status": "INCOMPLETE",
+ "exit_code": 2,
+ "spec_errors": [],
+ "coverage": {
+  "total_files": 2,
+  "text_scanned": 0,
+  "gzip_inflated_ok": 0,
+  "gzip_text_scanned": 0,
+  "gzip_failed": [],
+  "binary_skipped": {
+   "count": 2,
+   "by_ext": {
+    ".woff2": 1,
+    ".html": 1
+   }
+  },
+  "archives_scanned": [],
+  "archive_entries_scanned": 0,
+  "archive_binary_entries": 0,
+  "unsupported_artifacts": [],
+  "archive_escape": [],
+  "symlinks": [],
+  "symlink_escape": [],
+  "read_failed": [],
+  "zero_byte_files": [],
+  "scanned": [],
+  "root_symlink": false,
+  "root_readable": true,
+  "forbidden_paths_checked": 6,
+  "absence_controls": 6,
+  "accounted_files": 2
+ },
+ "surface_coverage": [
+  {
+   "surface": "index.html",
+   "matched": true
+  },
+  {
+   "surface": "rss.xml",
+   "matched": false
+  },
+  {
+   "surface": "atom.xml",
+   "matched": false
+  },
+  {
+   "surface": "llms.txt",
+   "matched": false
+  },
+  {
+   "surface": "llms-full.txt",
+   "matched": false
+  },
+  {
+   "surface": "pagefind/**",
+   "matched": false
+  },
+  {
+   "surface": "sitemap-0.xml",
+   "matched": false
+  },
+  {
+   "surface": "data/allPostMeta.json",
+   "matched": false
+  }
+ ],
+ "not_verified": {
+  "binary_files_not_scanned": {
+   "count": 2,
+   "by_ext": {
+    ".woff2": 1,
+    ".html": 1
+   }
+  },
+  "reasons": {
+   "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+   "*.woff2": "Font bytes counted; no text surface"
+  },
+  "note": "binary artifacts (incl. OG PNGs) are counted, never scanned; visual text in images stays NOT_VERIFIED"
+ },
+ "summary": {
+  "hits": 0,
+  "expected_known_defect_hits": 0,
+  "unexpected_hits": 0,
+  "allowed_violations": 0,
+  "sanity_absent": 2,
+  "missing_required": 6,
+  "required_not_scanned": 1,
+  "missing_surfaces": 7,
+  "forbidden_present": 0,
+  "field_violations": 0,
+  "unsupported_artifacts": 0,
+  "vacuous": true,
+  "spec_errors": 0
+ },
+ "incomplete_reasons": [
+  "vacuous_text_coverage"
+ ],
+ "expected": [],
+ "unexpected": [],
+ "violations": [],
+ "absentSanity": [
+  "TITLE@[index.html,rss.xml,llms.txt,pagefind/**]",
+  "DESC@[index.html,rss.xml]"
+ ],
+ "missing_required": [
+  "rss.xml",
+  "atom.xml",
+  "llms.txt",
+  "pagefind/pagefind-entry.json",
+  "sitemap-0.xml",
+  "data/allPostMeta.json"
+ ],
+ "required_not_scanned": [
+  "index.html"
+ ],
+ "expected_missing": [],
+ "missing_surfaces": [
+  "rss.xml",
+  "atom.xml",
+  "llms.txt",
+  "llms-full.txt",
+  "pagefind/**",
+  "sitemap-0.xml",
+  "data/allPostMeta.json"
+ ],
+ "forbidden_present": []
+}
