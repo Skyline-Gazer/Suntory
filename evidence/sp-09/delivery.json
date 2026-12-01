@@ -1,0 +1,18 @@
+{
+  "task": "THEB-14",
+  "graph_node": "SP-09-EXECUTED",
+  "graph_edges": ["E046", "E047", "E048", "E074"],
+  "evidence_branch": "sp-09-evid",
+  "product_baseline": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "candidate": "suntory-theme-0.0.0-poc.5.tgz",
+  "candidate_sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+  "gate_verdict": "SP-09-GATE = FAIL",
+  "assertion_counts": { "PASS": 32, "FAIL": 9, "NOT_VERIFIED": 1, "CANDIDATE_PROBE_NOT_EXECUTED": 4 },
+  "evidence_commit": "be6f0bee393656057b3d2bd1675303c006f87e91",
+  "remote": "https://github.com/Skyline-Gazer/Suntory",
+  "remote_readback_command": "git ls-remote origin refs/heads/sp-09-evid",
+  "remote_readback_sha": "be6f0bee393656057b3d2bd1675303c006f87e91",
+  "remote_readback_match": true,
+  "recorded_at": "2026-12-01T18:33:00Z",
+  "note": "evidence_commit is the commit carrying the SP-09 evidence body; it was pushed and read back before this delivery record was committed. The delivery record and the regenerated SHA256SUMS are committed immediately after it on the same branch; the readback in this file therefore names the evidence body commit, and the branch head is reported separately in the issue comment."
+}
