@@ -1,7 +1,7 @@
 {
   "status": "P4_E_REVIEW_READY",
-  "checks_total": 48,
-  "checks_passed": 48,
+  "checks_total": 52,
+  "checks_passed": 52,
   "checks_failed": 0,
   "checks": [
     {
@@ -119,6 +119,24 @@
       "detail": ""
     },
     {
+      "id": "V063",
+      "name": "E-F2: override is exactly E231 with effective_edge=NO",
+      "result": "PASS",
+      "detail": "[{'override_id': 'OVR-E231', 'edge_id': 'E231', 'frozen_from': 'P2-NEW-OD-07-DECIDED', 'frozen_to': 'GATE-B', 'override_class': 'HISTORICAL_NON_BLOCKING', 'effective_edge': 'NO', 'authority': 'D-F2; P2 blocks_gate_b=NO; Owner/ICR: TRIM-TODO reference is not a mandatory execution/approval gate', 'reason': 'Retain frozen structural evidence without promoting TRIM-TODO-01 into a new mandatory Gate B blocker', 'effective_model': 'effective-dependency-model.tsv'}]"
+    },
+    {
+      "id": "V064",
+      "name": "E-F2: effective model = frozen 232 minus E231; 107 nodes; no other edge removed; acyclic",
+      "result": "PASS",
+      "detail": "edges=231 nodes=107 cyclic=False"
+    },
+    {
+      "id": "V065",
+      "name": "E-F2: effective graph keeps SPEC->Gate B, 46 pairs and security regression chain",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
       "id": "V026",
       "name": "39 original gate IDs / 40 dispositions; applicability 24/7/2/1/6",
       "result": "PASS",
@@ -210,9 +228,9 @@
     },
     {
       "id": "V048",
-      "name": "no SEC/OD/RH closure or PASS in derived handoff",
+      "name": "E-F1: P4-D residual status preserved per ID (98/8/6)",
       "result": "PASS",
-      "detail": ""
+      "detail": "{'OPEN_NOT_VERIFIED': 98, 'OPEN_SCOPE_REMOVED_NOT_VERIFIED': 8, 'CLOSED_TEXT_HISTORICAL': 6}"
     },
     {
       "id": "V050",
@@ -246,13 +264,19 @@
     },
     {
       "id": "V055",
-      "name": "final index has 30 families and all PASS",
+      "name": "final index has 34 families and all PASS",
       "result": "PASS",
       "detail": ""
     },
     {
       "id": "V056",
       "name": "acceptance invariant counts present in final index",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V066",
+      "name": "E-F2: final index states dependency authority precedence",
       "result": "PASS",
       "detail": ""
     },

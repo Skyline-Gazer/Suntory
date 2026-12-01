@@ -8,6 +8,7 @@
 - 独占证据：`docs/evidence/2026-11-30-scope-closeout-p4-e/`
 - 任务性质：七份冻结交付的只读合并、派生对账与交接索引；**未**修改产品代码、冻结输入、Issue 状态、Project 字段或 Firefly-Docs；**未**执行 TODO/PoC/SPEC/Gate B/implementation；**未**合并、发布、部署。
 - 最终分支 SHA 与 GitHub 同步回读见 `github-sync.tsv`、`project19-live-readback.tsv` 及交付回复。
+- 复审后微修正：**E-F1** residual 状态逐 ID 保留（98/8/6）；**E-F2** 有效依赖模型排除历史非阻断边 E231（232→231），冻结 B 图不变。
 
 > 研究整合通过 **不等于** SEC 修复/关闭、PoC 通过、SPEC 批准、Gate B 通过或实施授权。所有 35 个 SEC、25 个产品 OD、8 条派生记录、112 条 residual、7 个 TODO 与 12 个上游定向目标保持原状态。
 
@@ -58,7 +59,7 @@
 
 ## 3. 最终权威数据索引
 
-`final-authoritative-index.tsv` 共 30 个族；每行绑定权威任务、路径、冻结 SHA、期望/实际计数与验证检查。验收不变量：
+`final-authoritative-index.tsv` 共 34 个族；每行绑定权威任务、路径、冻结 SHA、期望/实际计数与验证检查。验收不变量：
 
 | 族 | 计数 | 状态 |
 |---|---:|---|
@@ -76,7 +77,12 @@
 | Security direct-defect edges / records / retained | 107 / 70 / 1 | 1 条 PR#86→SEC-R11-08e |
 | Decision/Gate pairs | 46（44 直接 + 2 谓词） | 图结构，非已执行验收 |
 | Authorization / Shared PoC | 8 / 16 | 7 NOT_AUTHORIZED + AUTH-07 DEFERRED |
-| Dependency nodes / edges | 107 / 232 | 拓扑无环 |
+| Dependency nodes | 107 | 冻结图节点保留 |
+| Frozen dependency edges | 232 | 冻结证据，不删除 |
+| Dependency override | 1（E231，`effective_edge=NO`） | 历史非阻断边 |
+| Effective dependency edges | 231 | 冻结 232 − E231；无环 |
+| Effective dependency nodes | 107 | 全部冻结节点保留；E231 源节点孤立而非删除 |
+| Authority precedence | 3 rules | frozen → override → effective |
 | Errata | 43 行 / 40 canonical | 全部 dispositioned |
 | Unified residual index | 192 行 / 189 canonical | 3 个显式 alias |
 | Issue handoff / stages | 17 / 11 | 状态未变 |
@@ -107,7 +113,7 @@
 - **P4-E-P3-03 / C-F1**：107 条冻结节 / 70 记录；严格机制重审后仅 1 条保留（PR #86 → SEC-R11-08e），106 条降级；35 条 SEC 原始字段保持不变。
 - **P4B-MC-01**：实际 46 对 = 44 直接边 + 2 谓词（ICR-OD-08/SP-07-INCR；P2-NEW-OD-06/Q-PKG），不是 29/27。
 - **D-F1**：112 条 residual 重新绑定原决策：45 条 `AS_REGISTERED_UNRESOLVED`、29 条 `NONE_IDENTIFIED`、38 条显式 canonical ID；RH-13/14/27、SEC-R11-02/16 逐项核对。
-- **D-F2**：Stage 表改为「SPEC frozen；Gate B follows SPEC」（P4-B E144）。P2-NEW-OD-07 `blocks_gate_b=NO`；P4-B E231（OD-07→Gate B）保留为冻结结构性证据，但按 Owner/ICR 权限不升级为新的强制门；TRIM-TODO-01 仍为 OPEN，不新增阻断。基础 fail-closed policy 的 P2-NEW-OD-01/02 仍是迁移侧的 Gate B 前置。
+- **D-F2 / E-F2**：Stage 表改为「SPEC frozen；Gate B follows SPEC」（P4-B E144）。P2-NEW-OD-07 `blocks_gate_b=NO`；冻结 B 图 232 边完整保留，`dependency-override.tsv` 将 E231 标记为 `HISTORICAL_NON_BLOCKING` / `effective_edge=NO`，`effective-dependency-model.tsv` 为 231 边有效强制模型，未移除其他依赖；TRIM-TODO-01 仍为 OPEN，不新增阻断。基础 fail-closed policy 的 P2-NEW-OD-01/02 仍是迁移侧的 Gate B 前置。
 - **D-F3**：TODO-04..07 的 `P3 UI/visual` 历史引用改为下游 UI/行为研究；#20 的 quarantine/explicit/decrypt 仅为选项，decrypt 未批准；SEC-R11-11 历史 OPTIONAL 措辞与 Owner KEEP 分离。
 - **D-F4**：SEC-R11-07 移交路由接受为 #7（实现/运行时 SRI、pin、回归）、#22（包分发边界）、#8（发布核验）；原始 #22 保留，风险未关闭。
 - **E-INT-06**：P4-E 使用 `(record_type, number, sec_id)` 类型化复合键、长度唯一性与精确三元组相等；实际数据无 Issue/PR 编号重叠。
@@ -131,7 +137,7 @@
 | 7 TODO | 全部 `OPEN_NOT_EXECUTED` |
 | 12 上游目标 | 全部 `NOT_VERIFIED` |
 
-`final-residual-owner-linkage.tsv` 逐条给出原始决策字段、最终 canonical ID、解析类型与状态；`issue-responsibility-map.tsv` 重算多归属计数：
+`final-residual-owner-linkage.tsv` 逐条给出原始决策字段、最终 canonical ID、解析类型与状态。**E-F1**：`p4e_status` 不统一硬编码，逐 ID 保留 P4-D 状态（98 `OPEN_NOT_VERIFIED` / 8 `OPEN_SCOPE_REMOVED_NOT_VERIFIED` / 6 `CLOSED_TEXT_HISTORICAL`）；38 显式关联、45 未解析关联、29 无已识别决策关联保持不变。`issue-responsibility-map.tsv` 重算多归属计数：
 
 - #7 = 50 residuals / 20 SEC；#22 = 9 / 6；#8 = 11 / 2。
 - 全体 Issue 的 residual 并集 = 112，无重复计数；G3-U10 为全局约束（`ALL`）。
@@ -180,7 +186,8 @@ Project #19 只读回读见 `project19-live-readback.tsv` 与 `github/project19-
 | P4-B `validate.py` | 62 PASS / 0 FAIL / 0 SKIPPED |
 | P4-C `validate-p4c.py` | 37/37 PASS，`P4_C_REVIEW_READY` |
 | P4-D `verify.py` | 73/73 PASS，`P4_D_REVIEW_READY` |
-| P4-E `verify_p4e.py` | 48/48 PASS，`P4_E_REVIEW_READY` |
+| P4-E `verify_p4e.py` | 52/52 PASS，`P4_E_REVIEW_READY` |
+| Effective dependency model | 232→231，E231 excluded；无环；SPEC→Gate B / 46 pairs / SEC regression 保持 |
 | Builder 双跑 | `reproducibility.log`：MATCH YES |
 | 冻结文件完整性 | 157/157 byte-identical |
 | 范围隔离 | 仅七份冻结 docs + P4-E docs；无产品代码变更 |

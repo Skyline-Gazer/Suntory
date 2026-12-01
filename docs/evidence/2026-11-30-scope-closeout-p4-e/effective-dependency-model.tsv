@@ -1,0 +1,232 @@
+edge_id	from_node	to_node	relation	blocking_scope	condition	errata_ref	notes
+E001	AUTH-01	AUTH-02	authorization	experiment authorization	AUTH-01 granted	P4B-T02	C0 creation permission
+E002	AUTH-02	AUTH-03	authorization	experiment authorization	AUTH-02 granted	P4B-T02	C1 creation permission
+E003	AUTH-03	AUTH-04	authorization	upgrade/rollback experiment	AUTH-03 granted	P4B-T02	C2 creation permission
+E004	AUTH-01	AUTH-05	authorization	independent experiment	AUTH-01 granted	P4B-T03	AUTH-05 ledger prerequisite
+E005	AUTH-03	AUTH-05	authorization	independent experiment	AUTH-03 granted (C1)	P4B-T03	AUTH-05 ledger prerequisite
+E006	AUTH-01	AUTH-06	authorization	optional router experiment	AUTH-01 granted	P4B-T03	AUTH-06 ledger prerequisite
+E007	AUTH-03	AUTH-06	authorization	optional router experiment	AUTH-03 granted (C1)	P4B-T03	AUTH-06 ledger prerequisite
+E008	AUTH-01	AUTH-07	authorization	deferred implementation	AUTH-01 granted	P4B-T03	AUTH-07 ledger prerequisite (DEFERRED)
+E009	AUTH-01	AUTH-08	authorization	security fix implementation	AUTH-01 granted	P4B-T03	AUTH-08 ledger prerequisite
+E010	AUTH-01	Q-FIXTURE-AVAIL	authorization	experiment start	AUTH-01 grants fixture freeze activity	P4B-T02	Fixture freeze authorized by AUTH-01; no reverse dependency from readiness back to AUTH-01
+E011	AUTH-02	C0-AVAIL	artifact	experiment start	AUTH-02 granted		C0 output
+E012	AUTH-03	C1-AVAIL	artifact	experiment start	AUTH-03 granted	P4B-T01	C1 creation authorized
+E013	C0-AVAIL	C1-AVAIL	artifact	experiment start	C0 exists	P4B-T02	C1 packed from C0
+E014	AUTH-04	C2-AVAIL	artifact	upgrade/rollback experiment	AUTH-04 granted	P4B-T01	C2 creation authorized
+E015	C1-AVAIL	C2-AVAIL	artifact	upgrade/rollback experiment	C1 exists	P4B-T01	C2 built from C1
+E016	AUTH-06	C3-AVAIL	artifact	optional router experiment	AUTH-06 granted	P4B-T03/T05	C3 is an output of AUTH-06, never a prerequisite of AUTH-06
+E017	ICR-OD-11-DECIDED	Q-SP-QUALIFIED	decision	scanner qualification	Owner decision ICR-OD-11 resolved; offline scanner v3 available	P4B-T06	Q-SP qualification depends on the Owner decision only; no C0/C1/C2/C3 or Q-PKG dependency
+E018	OD-01-DECIDED	AUTH-08	decision	security fix implementation	OD-01 resolved	P4B-T03	AUTH-08 relevant decision
+E019	ICR-OD-11-DECIDED	AUTH-08	decision	security fix implementation	ICR-OD-11 resolved	P4B-T03	AUTH-08 relevant decision
+E020	DECISION-MIGRATION-BASIC	AUTH-07	decision	deferred implementation	Basic fail-closed policy approved	P4B-T03/T10	Deferred tooling starts only after basic policy
+E021	AUTH-08	SEC-FIX-EXECUTED	experiment	security fix implementation	AUTH-08 granted and decisions resolved	P4B-T03	Fix regression evidence
+E022	AUTH-01	SP-01-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E023	Q-FIXTURE-AVAIL	SP-01-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E024	C1-AVAIL	SP-01-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E025	AUTH-01	SP-02-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E026	Q-FIXTURE-AVAIL	SP-02-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E027	C1-AVAIL	SP-02-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E028	AUTH-01	SP-03-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E029	Q-FIXTURE-AVAIL	SP-03-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E030	C1-AVAIL	SP-03-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E031	AUTH-01	SP-04-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E032	Q-FIXTURE-AVAIL	SP-04-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E033	C1-AVAIL	SP-04-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E034	AUTH-01	SP-05-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E035	Q-FIXTURE-AVAIL	SP-05-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E036	C1-AVAIL	SP-05-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E037	AUTH-01	SP-06-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E038	Q-FIXTURE-AVAIL	SP-06-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E039	C1-AVAIL	SP-06-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E040	AUTH-01	SP-07-BASE-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E041	Q-FIXTURE-AVAIL	SP-07-BASE-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E042	C1-AVAIL	SP-07-BASE-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E043	AUTH-01	SP-08-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E044	Q-FIXTURE-AVAIL	SP-08-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E045	C1-AVAIL	SP-08-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E046	AUTH-01	SP-09-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E047	Q-FIXTURE-AVAIL	SP-09-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E048	C1-AVAIL	SP-09-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E049	AUTH-01	SP-10-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E050	Q-FIXTURE-AVAIL	SP-10-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E051	C1-AVAIL	SP-10-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E052	AUTH-01	SP-11-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E053	Q-FIXTURE-AVAIL	SP-11-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E054	C1-AVAIL	SP-11-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E055	AUTH-01	SP-12-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E056	Q-FIXTURE-AVAIL	SP-12-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E057	C1-AVAIL	SP-12-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E058	C2-AVAIL	SP-08-START	prerequisite	upgrade/rollback gate	C2 exists and C1 exists	P4B-T01	C2 gates SP-08 only; no other SP-xx-START has a C2 edge
+E059	AUTH-05	SP-07-INCR-START	experiment	independent experiment	AUTH-05 granted	P4B-T03/T05	Credential/authorization
+E060	SP-07-BASE-ACCEPTED	SP-07-INCR-START	prerequisite	independent experiment	SP-07-BASE complete	P4B-T03/T05	BASE -> INCR; no reverse edge; BASE never depends on ICR-OD-08
+E061	Q-FIXTURE-AVAIL	SP-07-INCR-START	prerequisite	independent experiment	Fixture tree frozen	P4B-T03	
+E062	C1-AVAIL	SP-07-INCR-START	prerequisite	independent experiment	C1 exists	P4B-T03	
+E063	AUTH-06	C3-START	experiment	optional router experiment	AUTH-06 granted	P4B-T03/T05	Independent authorization; C3 output not prerequisite
+E064	AUTH-01	C3-START	experiment	optional router experiment	AUTH-01 granted	P4B-T03	Permission only, consistent with gate starts
+E065	C1-AVAIL	C3-START	prerequisite	optional router experiment	C1 exists	P4B-T03	
+E066	SP-01-START	SP-01-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E067	SP-02-START	SP-02-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E068	SP-03-START	SP-03-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E069	SP-04-START	SP-04-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E070	SP-05-START	SP-05-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E071	SP-06-START	SP-06-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E072	SP-07-BASE-START	SP-07-BASE-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E073	SP-08-START	SP-08-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E074	SP-09-START	SP-09-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E075	SP-10-START	SP-10-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E076	SP-11-START	SP-11-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E077	SP-12-START	SP-12-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E078	SP-07-INCR-START	SP-07-INCR-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E079	C3-START	C3-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E080	SP-02-EXECUTED	SP-02-ATTACHMENT-PROBE	evidence	attachment PoC evidence	SP-02 executed	P4B-T04	Candidate containment probe
+E081	SP-10-EXECUTED	SP-10-ATTACHMENT-PROBE	evidence	attachment PoC evidence	SP-10 executed	P4B-T04	Candidate legacy/attachment security probe
+E082	SP-02-ATTACHMENT-PROBE	ICR-OD-05-EVIDENCE	evidence	attachment PoC evidence	Probe recorded	P4B-T04	
+E083	SP-10-ATTACHMENT-PROBE	ICR-OD-05-EVIDENCE	evidence	attachment PoC evidence	Probe recorded	P4B-T04	
+E084	ICR-OD-05-EVIDENCE	ICR-OD-05-DECIDED	decision	attachment decision	Candidate evidence complete	P4B-T04	Decision follows candidate evidence, not final acceptance
+E085	ICR-OD-05-DECIDED	SP-02-ACCEPTED	acceptance	individual gate acceptance	ICR-OD-05 resolved	P4B-T04	Final SP-02 acceptance happens AFTER the decision
+E086	ICR-OD-05-DECIDED	SP-10-ACCEPTED	acceptance	individual gate acceptance	ICR-OD-05 resolved	P4B-T04	Final SP-10 acceptance happens AFTER the decision
+E087	ICR-OD-05-DECIDED	SPEC	decision	SPEC freeze	Evidence + Owner decision	P4B-T04	POC_DEPENDENT decision
+E088	ICR-OD-05-DECIDED	GATE-B	decision	Gate B	Evidence + Owner decision	P4B-T04	POC_DEPENDENT decision
+E089	SP-07-INCR-EXECUTED	SP-07-INCR-EVIDENCE	evidence	experiment evidence	Experiment executed	P4B-T05	
+E090	SP-07-INCR-EVIDENCE	ICR-OD-08-EVIDENCE	evidence	experiment evidence	Evidence recorded	P4B-T05	INCR forensics precede ICR-OD-08
+E091	ICR-OD-08-EVIDENCE	ICR-OD-08-DECIDED	decision	product policy decision	Evidence complete	P4B-T05	
+E092	ICR-OD-08-DECIDED	SPEC	decision	SPEC freeze	Evidence + Owner decision	P4B-T05	POC_DEPENDENT
+E093	ICR-OD-08-DECIDED	GATE-B	decision	Gate B	Evidence + Owner decision	P4B-T05	POC_DEPENDENT
+E094	C3-EXECUTED	C3-EVIDENCE	evidence	router experiment evidence	C3 executed	P4B-T05	
+E095	C3-EVIDENCE	ICR-OD-10-EVIDENCE	evidence	router experiment evidence	Evidence recorded	P4B-T05	
+E096	ICR-OD-10-EVIDENCE	ICR-OD-10-DECIDED	decision	router decision	Evidence complete	P4B-T05	ICR-OD-10 remains OPEN until this node exists
+E097	ICR-OD-10-DECIDED	SPEC	decision	SPEC freeze	Evidence + Owner decision	P4B-T05	POC_DEPENDENT
+E098	ICR-OD-10-DECIDED	GATE-B	decision	Gate B	Evidence + Owner decision	P4B-T05	POC_DEPENDENT
+E099	SP-10-EXECUTED	SP-10-SECURITY-ACCEPTED	acceptance	security assertion	SP-10 executed incl. legacy fixtures	P4B-T07	Executed candidate run feeds the security subgate
+E100	Q-SP-QUALIFIED	SP-10-SECURITY-ACCEPTED	prerequisite	security assertion	Offline scanner qualified	P4B-T06	No Q-PKG dependency
+E101	OD-01-DECIDED	SP-10-SECURITY-ACCEPTED	decision	security assertion	OD-01 resolved	P4B-T06	Security decision blocker only
+E102	Q-FIXTURE-AVAIL	SP-10-SECURITY-ACCEPTED	prerequisite	security assertion	Legacy synthetic negative fixtures present	P4B-T11	Mandatory legacy fixtures
+E103	SEC-FIX-REGRESSION-PASSED	SP-10-SECURITY-ACCEPTED	acceptance	security assertion	AUTH-08 fix regression evidence passing	P4B-T03/P4B-MC-01	B-F1.5: SEC-FIX-EXECUTED alone is not a security-fix pass; actual regression evidence is required
+E104	SP-10-SECURITY-ACCEPTED	SP-10-ACCEPTED	acceptance	individual gate acceptance	Security subgate passed	P4B-T07	No security pass without qualification; failing subgate blocks gate and overall
+E105	SP-12-EXECUTED	SP-12-SECURITY-ACCEPTED	acceptance	security assertion	SP-12 executed incl. legacy fixtures	P4B-T07	Executed candidate run feeds the security subgate
+E106	Q-SP-QUALIFIED	SP-12-SECURITY-ACCEPTED	prerequisite	security assertion	Offline scanner qualified	P4B-T06	No Q-PKG dependency
+E107	OD-01-DECIDED	SP-12-SECURITY-ACCEPTED	decision	security assertion	OD-01 resolved	P4B-T06	Security decision blocker only
+E108	Q-FIXTURE-AVAIL	SP-12-SECURITY-ACCEPTED	prerequisite	security assertion	Legacy synthetic negative fixtures present	P4B-T11	Mandatory legacy fixtures
+E109	SEC-FIX-REGRESSION-PASSED	SP-12-SECURITY-ACCEPTED	acceptance	security assertion	AUTH-08 fix regression evidence passing	P4B-T03/P4B-MC-01	B-F1.5: SEC-FIX-EXECUTED alone is not a security-fix pass; actual regression evidence is required
+E110	SP-12-SECURITY-ACCEPTED	SP-12-ACCEPTED	acceptance	individual gate acceptance	Security subgate passed	P4B-T07	No security pass without qualification; failing subgate blocks gate and overall
+E111	SP-01-EXECUTED	SP-01-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E112	SP-01-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E113	SP-02-EXECUTED	SP-02-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E114	SP-02-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E115	SP-03-EXECUTED	SP-03-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E116	SP-03-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E117	SP-04-EXECUTED	SP-04-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E118	SP-04-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E119	SP-05-EXECUTED	SP-05-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E120	SP-05-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E121	SP-06-EXECUTED	SP-06-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E122	SP-06-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E123	SP-07-BASE-EXECUTED	SP-07-BASE-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E124	SP-07-BASE-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E125	SP-08-EXECUTED	SP-08-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E126	SP-08-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E127	SP-09-EXECUTED	SP-09-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E128	SP-09-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E129	SP-10-EXECUTED	SP-10-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E130	SP-10-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E131	SP-11-EXECUTED	SP-11-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E132	SP-11-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E133	SP-12-EXECUTED	SP-12-ACCEPTED	acceptance	individual gate acceptance	Gate passed with controls		
+E134	SP-12-ACCEPTED	OVERALL-POC-ACCEPTANCE	gate	overall PoC acceptance	Gate accepted	P4B-T07	Includes SP-10/SP-12 whose acceptance is security-subgated; a failed security subgate propagates to overall
+E135	DECISION-PRE-SPEC	SPEC	decision	SPEC freeze	19 PRE_SPEC decisions + applicable derived resolved	P4B-T09	Membership in decision-aggregate-membership.tsv
+E136	DECISION-POC-DEPENDENT	SPEC	decision	SPEC freeze	ICR-OD-05/08/10 resolved after evidence	P4B-T04/T05	
+E137	DECISION-MIGRATION-BASIC	SPEC	decision	SPEC freeze	Basic legacy fail-closed policy approved	P4B-T10	Full tooling deferred (AUTH-07)
+E138	Q-FIXTURE-AVAIL	DECISION-MIGRATION-BASIC	prerequisite	basic fail-closed policy	Legacy synthetic negative fixtures present	P4B-T11	Retains frozen E50 (LEGACY-FIXTURES -> SPEC): the basic fail-closed policy decision requires the mandatory legacy fixtures; confidentiality floor cannot defer
+E139	DECISION-SECURITY	SPEC	decision	SPEC freeze	OD-01 and ICR-OD-11 resolved	P4B-T06	
+E140	DECISION-PRE-SPEC	GATE-B	decision	Gate B	All applicable decisions resolved	P4B-T09	ICR §13.2
+E141	DECISION-POC-DEPENDENT	GATE-B	decision	Gate B	PoC evidence and decisions complete	P4B-T09	ICR §13.2
+E142	DECISION-MIGRATION-BASIC	GATE-B	decision	Gate B	Basic migration policy complete	P4B-T10	ICR §13.2
+E143	DECISION-SECURITY	GATE-B	decision	Gate B	Security decisions complete	P4B-T06	ICR §13.2
+E144	SPEC	GATE-B	contract	Gate B	Integrated SPEC frozen		Gate B requires SPEC + PoC
+E145	OVERALL-POC-ACCEPTANCE	GATE-B	acceptance	Gate B	All included gates pass		Not a substitute for SPEC
+E146	SP-08-ACCEPTED	G-P11-42-ACCEPTED	gate	pre-release acceptance	SP-08 accepted		G-P11-42 release gate
+E147	SP-01-ACCEPTED	G-P11-43-ACCEPTED	gate	pre-release acceptance	SP-01 accepted		G-P11-43 local candidate gate
+E148	SP-01-ACCEPTED	G-P11-45-ACCEPTED	gate	pre-release acceptance	SP-01 accepted		G-P11-45 whitelist gate
+E149	GATE-B	PRE-RELEASE-ACCEPTANCE	acceptance	pre-release acceptance	Gate B passed		
+E150	G-P11-42-ACCEPTED	PRE-RELEASE-ACCEPTANCE	release	pre-release acceptance	Gate passed		
+E151	G-P11-43-ACCEPTED	PRE-RELEASE-ACCEPTANCE	release	pre-release acceptance	Gate passed		
+E152	G-P11-45-ACCEPTED	PRE-RELEASE-ACCEPTANCE	release	pre-release acceptance	Gate passed		
+E153	PRE-RELEASE-ACCEPTANCE	RELEASE	release	Release	Pre-release gates passed		
+E154	RELEASE	G-P11-44-POST-RELEASE	post-release	post-release smoke	Release completed	P4B-T08	G-P11-44 is not a publish prerequisite; sink node
+E155	OD-01-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	OD-01 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E156	OD-01-DECIDED	SP-12-ACCEPTED	decision	individual gate acceptance	OD-01 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E157	OD-02-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	OD-02 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E158	OD-03-DECIDED	SP-05-ACCEPTED	decision	individual gate acceptance	OD-03 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E159	OD-03-DECIDED	SP-06-ACCEPTED	decision	individual gate acceptance	OD-03 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E160	OD-05-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	OD-05 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E161	OD-07-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	OD-07 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E162	OD-07-DECIDED	SP-12-ACCEPTED	decision	individual gate acceptance	OD-07 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E163	OD-08-DECIDED	SP-05-ACCEPTED	decision	individual gate acceptance	OD-08 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E164	ICR-OD-01-DECIDED	SP-01-ACCEPTED	decision	individual gate acceptance	ICR-OD-01 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E165	ICR-OD-01-DECIDED	SP-02-ACCEPTED	decision	individual gate acceptance	ICR-OD-01 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E166	ICR-OD-02-DECIDED	SP-03-ACCEPTED	decision	individual gate acceptance	ICR-OD-02 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E167	ICR-OD-02-DECIDED	SP-04-ACCEPTED	decision	individual gate acceptance	ICR-OD-02 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E168	ICR-OD-03-DECIDED	SP-07-BASE-ACCEPTED	decision	individual gate acceptance	ICR-OD-03 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E169	ICR-OD-03-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	ICR-OD-03 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E170	ICR-OD-04-DECIDED	SP-02-ACCEPTED	decision	individual gate acceptance	ICR-OD-04 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E171	ICR-OD-04-DECIDED	SP-12-ACCEPTED	decision	individual gate acceptance	ICR-OD-04 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E172	ICR-OD-05-DECIDED	SP-02-ACCEPTED	decision	individual gate acceptance	ICR-OD-05 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E173	ICR-OD-05-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	ICR-OD-05 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E174	ICR-OD-06-DECIDED	SP-04-ACCEPTED	decision	individual gate acceptance	ICR-OD-06 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E175	ICR-OD-07-DECIDED	SP-02-ACCEPTED	decision	individual gate acceptance	ICR-OD-07 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E176	ICR-OD-07-DECIDED	SP-06-ACCEPTED	decision	individual gate acceptance	ICR-OD-07 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E177	ICR-OD-09-DECIDED	SP-05-ACCEPTED	decision	individual gate acceptance	ICR-OD-09 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E178	ICR-OD-10-DECIDED	SP-09-ACCEPTED	decision	individual gate acceptance	ICR-OD-10 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E179	ICR-OD-11-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	ICR-OD-11 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E180	ICR-OD-11-DECIDED	SP-12-ACCEPTED	decision	individual gate acceptance	ICR-OD-11 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E181	ICR-OD-12-DECIDED	SP-01-ACCEPTED	decision	individual gate acceptance	ICR-OD-12 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E182	ICR-OD-12-DECIDED	SP-02-ACCEPTED	decision	individual gate acceptance	ICR-OD-12 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E183	ICR-OD-13-DECIDED	SP-02-ACCEPTED	decision	individual gate acceptance	ICR-OD-13 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E184	ICR-OD-14-DECIDED	SP-01-ACCEPTED	decision	individual gate acceptance	ICR-OD-14 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E185	ICR-OD-16-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	ICR-OD-16 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E186	ICR-OD-16-DECIDED	SP-12-ACCEPTED	decision	individual gate acceptance	ICR-OD-16 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E187	ICR-OD-17-DECIDED	SP-02-ACCEPTED	decision	individual gate acceptance	ICR-OD-17 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E188	ICR-OD-17-DECIDED	SP-04-ACCEPTED	decision	individual gate acceptance	ICR-OD-17 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E189	ICR-OD-17-DECIDED	SP-05-ACCEPTED	decision	individual gate acceptance	ICR-OD-17 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E190	P2-NEW-OD-01-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	P2-NEW-OD-01 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E191	P2-NEW-OD-02-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	P2-NEW-OD-02 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E192	P2-NEW-OD-03-DECIDED	SP-01-ACCEPTED	decision	individual gate acceptance	P2-NEW-OD-03 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E193	P2-NEW-OD-04-DECIDED	SP-01-ACCEPTED	decision	individual gate acceptance	P2-NEW-OD-04 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E194	P2-NEW-OD-04-DECIDED	SP-06-ACCEPTED	decision	individual gate acceptance	P2-NEW-OD-04 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E195	P2-NEW-OD-04-DECIDED	SP-11-ACCEPTED	decision	individual gate acceptance	P2-NEW-OD-04 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E196	P2-NEW-OD-05-DECIDED	SP-10-ACCEPTED	decision	individual gate acceptance	P2-NEW-OD-05 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E197	P2-NEW-OD-08-DECIDED	SP-02-ACCEPTED	decision	individual gate acceptance	P2-NEW-OD-08 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E198	P2-NEW-OD-08-DECIDED	SP-06-ACCEPTED	decision	individual gate acceptance	P2-NEW-OD-08 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
+E199	OD-01-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	OD-01 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E200	OD-02-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	OD-02 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E201	OD-03-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	OD-03 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E202	OD-05-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	OD-05 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E203	OD-07-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	OD-07 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E204	OD-08-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	OD-08 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E205	ICR-OD-01-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-01 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E206	ICR-OD-02-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-02 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E207	ICR-OD-03-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-03 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E208	ICR-OD-04-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-04 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E209	ICR-OD-06-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-06 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E210	ICR-OD-07-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-07 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E211	ICR-OD-09-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-09 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E212	ICR-OD-11-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-11 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E213	ICR-OD-12-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-12 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E214	ICR-OD-13-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-13 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E215	ICR-OD-14-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-14 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E216	ICR-OD-16-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-16 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E217	ICR-OD-17-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	ICR-OD-17 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E218	P2-NEW-OD-03-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	P2-NEW-OD-03 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E219	P2-NEW-OD-04-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	P2-NEW-OD-04 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E220	P2-NEW-OD-05-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	P2-NEW-OD-05 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E221	P2-NEW-OD-08-DECIDED	DECISION-PRE-SPEC	decision	aggregate condition	P2-NEW-OD-08 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E222	ICR-OD-05-DECIDED	DECISION-POC-DEPENDENT	decision	aggregate condition	ICR-OD-05 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E223	ICR-OD-08-DECIDED	DECISION-POC-DEPENDENT	decision	aggregate condition	ICR-OD-08 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E224	ICR-OD-10-DECIDED	DECISION-POC-DEPENDENT	decision	aggregate condition	ICR-OD-10 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E225	OD-02-DECIDED	DECISION-MIGRATION-BASIC	decision	aggregate condition	OD-02 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E226	OD-05-DECIDED	DECISION-MIGRATION-BASIC	decision	aggregate condition	OD-05 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E227	P2-NEW-OD-01-DECIDED	DECISION-MIGRATION-BASIC	decision	aggregate condition	P2-NEW-OD-01 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E228	P2-NEW-OD-02-DECIDED	DECISION-MIGRATION-BASIC	decision	aggregate condition	P2-NEW-OD-02 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E229	OD-01-DECIDED	DECISION-SECURITY	decision	aggregate condition	OD-01 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E230	ICR-OD-11-DECIDED	DECISION-SECURITY	decision	aggregate condition	ICR-OD-11 resolved	P4B-MC-01	B-F1.4: the aggregate is satisfied only when every applicable member condition is met
+E232	SEC-FIX-EXECUTED	SEC-FIX-REGRESSION-PASSED	acceptance	security fix regression	Regression evidence recorded and passing	P4B-MC-01	B-F1.5: execution alone does not pass the security fix; actual regression evidence required

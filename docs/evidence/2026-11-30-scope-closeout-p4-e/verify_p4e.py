@@ -76,6 +76,9 @@ handoff = read_tsv("final-residual-handoff.tsv")
 issue_map = read_tsv("issue-responsibility-map.tsv")
 stage = read_tsv("stage-dependency-authorization.tsv")
 optional = read_tsv("optional-activation-derivations.tsv")
+override = read_tsv("dependency-override.tsv")
+eff_edges = read_tsv("effective-dependency-model.tsv")
+eff_nodes = read_tsv("effective-dependency-nodes.tsv")
 authority = read_tsv("authority-corrections.tsv")
 project = read_tsv("project19-readback.tsv")
 blockers = read_tsv("final-stage-blockers.tsv")
@@ -238,6 +241,70 @@ check("V025", "P2-NEW-OD-07 stays NO; B E231 documented, not a mandatory Gate B 
       and "HIST-OD07-GATEB-EDGE" in auth_ids
       and "P2-NEW-OD-07" not in stage_text
       and "TRIM-TODO-01" not in stage_text)
+
+eff_pairs = {(e["from_node"], e["to_node"]) for e in eff_edges}
+eff_adj = defaultdict(list)
+for e in eff_edges:
+    eff_adj[e["from_node"]].append(e["to_node"])
+
+
+def reach(adjacency, start, goal):
+    stack, seen = [start], {start}
+    while stack:
+        n = stack.pop()
+        if n == goal:
+            return True
+        for m in adjacency.get(n, ()):
+            if m not in seen:
+                seen.add(m)
+                stack.append(m)
+    return False
+
+
+eff_temp, eff_perm, eff_cyclic = set(), set(), False
+
+
+def eff_visit(n):
+    global eff_cyclic
+    if n in eff_perm:
+        return
+    if n in eff_temp:
+        eff_cyclic = True
+        return
+    eff_temp.add(n)
+    for m in eff_adj.get(n, ()):
+        eff_visit(m)
+    eff_temp.discard(n)
+    eff_perm.add(n)
+
+
+for n in {r["node_id"] for r in bnodes}:
+    eff_visit(n)
+
+check("V063", "E-F2: override is exactly E231 with effective_edge=NO",
+      len(override) == 1 and override[0]["edge_id"] == "E231"
+      and override[0]["frozen_from"] == "P2-NEW-OD-07-DECIDED"
+      and override[0]["frozen_to"] == "GATE-B"
+      and override[0]["effective_edge"] == "NO"
+      and override[0]["effective_model"] == "effective-dependency-model.tsv",
+      override)
+frozen_triples = {(e["edge_id"], e["from_node"], e["to_node"]) for e in bedges}
+eff_triples = {(e["edge_id"], e["from_node"], e["to_node"]) for e in eff_edges}
+check("V064", "E-F2: effective model = frozen 232 minus E231; 107 nodes; no other edge removed; acyclic",
+      len(eff_edges) == 231
+      and frozen_triples - eff_triples == {("E231", "P2-NEW-OD-07-DECIDED", "GATE-B")}
+      and eff_triples < frozen_triples
+      and len(eff_nodes) == 107
+      and {r["node_id"] for r in eff_nodes} == {r["node_id"] for r in bnodes}
+      and not eff_cyclic,
+      f"edges={len(eff_edges)} nodes={len(eff_nodes)} cyclic={eff_cyclic}")
+check("V065", "E-F2: effective graph keeps SPEC->Gate B, 46 pairs and security regression chain",
+      not reach(eff_adj, "P2-NEW-OD-07-DECIDED", "GATE-B")
+      and ("SPEC", "GATE-B") in eff_pairs
+      and all((f"{d}-DECIDED", f"{g}-ACCEPTED") in eff_pairs for d, g in direct)
+      and ("SEC-FIX-EXECUTED", "SEC-FIX-REGRESSION-PASSED") in eff_pairs
+      and ("SEC-FIX-REGRESSION-PASSED", "SP-10-SECURITY-ACCEPTED") in eff_pairs
+      and ("SEC-FIX-REGRESSION-PASSED", "SP-12-SECURITY-ACCEPTED") in eff_pairs)
 check("V026", "39 original gate IDs / 40 dispositions; applicability 24/7/2/1/6",
       len(p2gates) == 40 and len({r["gate_family"] for r in p2gates}) == 39
       and Counter(r["p2_applicability"] for r in p2gates) == Counter({
@@ -332,11 +399,17 @@ check("V047", "project readback 20 rows: 11 in Project + 9 outside; proposals on
       and sum(1 for r in project if r["project_membership"] == "Y") == 11
       and sum(1 for r in project if r["p4e_proposal"].startswith("ADD AS TODO")) == 9
       and all(r["p4e_action"] == "NONE" for r in project))
-check("V048", "no SEC/OD/RH closure or PASS in derived handoff",
-      all(r["p4d_status"].startswith("OPEN") for r in dsec)
-      and all(r["p4e_status"] == "OPEN_NOT_VERIFIED" for r in linkage)
+lstatus = Counter(r["p4e_status"] for r in linkage)
+check("V048", "E-F1: P4-D residual status preserved per ID (98/8/6)",
+      len(linkage) == 112
+      and all(r["p4e_status"] == r["p4d_status"] for r in linkage)
+      and lstatus == Counter({"OPEN_NOT_VERIFIED": 98,
+                              "OPEN_SCOPE_REMOVED_NOT_VERIFIED": 8,
+                              "CLOSED_TEXT_HISTORICAL": 6})
+      and all(r["p4d_status"].startswith("OPEN") for r in dsec)
       and all("UNAPPROVED" in r["owner_decision_ref"] for r in optional)
-      and not any("PASS" in r["p4d_current_status"] for r in residuals))
+      and not any("PASS" in r["p4d_current_status"] for r in residuals),
+      dict(lstatus))
 
 # ------------------------------------------------------------------ E/errata
 check("V050", "errata 43 rows / 40 canonical; all dispositioned",
@@ -364,8 +437,8 @@ check("V054", "authority corrections cover TODO routing, #20, SEC-11, F-37, shar
                                 "HIST-F37-ACTIVATION", "HIST-SHARED-COST",
                                 "HIST-OD07-GATEB-EDGE"} <=
       {r["correction_id"] for r in authority})
-check("V055", "final index has 30 families and all PASS",
-      len(index) == 30 and all(r["status"] == "PASS" for r in index))
+check("V055", "final index has 34 families and all PASS",
+      len(index) == 34 and all(r["status"] == "PASS" for r in index))
 idx = {r["family_id"]: r for r in index}
 check("V056", "acceptance invariant counts present in final index",
       all(idx[k]["observed_count"] == v for k, v in {
@@ -374,7 +447,14 @@ check("V056", "acceptance invariant counts present in final index",
           "SECURITY_TRACEABILITY": "35", "RESEARCH_TODO": "7",
           "TARGETED_VERIFICATION": "12", "ADOPTION_CANDIDATES": "38",
           "DECISION_GATE_PAIRS": "46", "SECURITY_DIRECT_DEFECT": "107",
-          "ERRATA": "43"}.items()))
+          "DEPENDENCY_EDGES": "232", "DEPENDENCY_OVERRIDE": "1",
+          "EFFECTIVE_DEPENDENCY_EDGES": "231",
+          "EFFECTIVE_DEPENDENCY_NODES": "107", "ERRATA": "43"}.items()))
+check("V066", "E-F2: final index states dependency authority precedence",
+      idx["DEPENDENCY_AUTHORITY_PRECEDENCE"]["notes"].startswith(
+          "1 frozen graph retained; 2 override E231 non-blocking; 3 effective 231 governs stages")
+      and "E231" in idx["DEPENDENCY_OVERRIDE"]["notes"]
+      and "E231" in idx["DEPENDENCY_EDGES"]["notes"])
 man = "\n".join(r["sha_or_ref"] for r in sources)
 check("V057", "source manifest pins all seven SHAs + four frozen comments + project",
       all(s in man for s in (BASE, P1, P2, P3, P4A, P4B, P4C, P4D))

@@ -210,6 +210,37 @@ require(len(direct) == 44 and len(predicates) == 2 and not missing,
 require(predicates == [("ICR-OD-08", "SP-07-INCR"), ("P2-NEW-OD-06", "Q-PKG")],
         f"predicate set {predicates}")
 
+# E-F2: frozen B graph stays intact; one historical non-blocking edge is
+# excluded from the effective mandatory model.
+override = [{
+    "override_id": "OVR-E231",
+    "edge_id": "E231",
+    "frozen_from": "P2-NEW-OD-07-DECIDED",
+    "frozen_to": "GATE-B",
+    "override_class": "HISTORICAL_NON_BLOCKING",
+    "effective_edge": "NO",
+    "authority": "D-F2; P2 blocks_gate_b=NO; Owner/ICR: TRIM-TODO reference is not a mandatory execution/approval gate",
+    "reason": "Retain frozen structural evidence without promoting TRIM-TODO-01 into a new mandatory Gate B blocker",
+    "effective_model": "effective-dependency-model.tsv",
+}]
+effective_edges = [e for e in bedges if e["edge_id"] != "E231"]
+frozen_edge_ids = {e["edge_id"] for e in bedges}
+effective_edge_ids = {e["edge_id"] for e in effective_edges}
+require(len(override) == 1 and override[0]["edge_id"] == "E231"
+        and override[0]["effective_edge"] == "NO", "override row")
+require(len(effective_edges) == 231
+        and frozen_edge_ids - effective_edge_ids == {"E231"}
+        and effective_edge_ids <= frozen_edge_ids, "effective edge set")
+write_tsv("dependency-override.tsv",
+          ["override_id", "edge_id", "frozen_from", "frozen_to", "override_class",
+           "effective_edge", "authority", "reason", "effective_model"], override)
+write_tsv("effective-dependency-model.tsv",
+          ["edge_id", "from_node", "to_node", "relation", "blocking_scope",
+           "condition", "errata_ref", "notes"], effective_edges)
+write_tsv("effective-dependency-nodes.tsv",
+          ["node_id", "node_class", "description"], bnodes)
+require(len(bnodes) == 107, "effective node set")
+
 # C security edges: exact typed key, no untyped collisions
 def sec_edges(records, typ):
     out = set()
@@ -283,11 +314,15 @@ for r in residuals:
         "p2_disposition": r["p2_disposition"],
         "p2_status": r["status_after_p2"],
         "p4d_status": r["p4d_current_status"],
-        "p4e_status": "OPEN_NOT_VERIFIED",
+        "p4e_status": r["p4d_current_status"],
         "p4e_silent_closure": "NO",
         "source_ref": "P4-D residual-handoff.tsv@18bd94cc",
     })
 require(len(linkage) == 112, "linkage rows")
+require(all(x["p4e_status"] == x["p4d_status"] for x in linkage), "p4e status not preserved")
+require(Counter(x["p4e_status"] for x in linkage) == Counter({
+    "OPEN_NOT_VERIFIED": 98, "OPEN_SCOPE_REMOVED_NOT_VERIFIED": 8,
+    "CLOSED_TEXT_HISTORICAL": 6}), "p4e status split")
 res_counts = Counter(x["decision_resolution"] for x in linkage)
 require(res_counts == Counter({"UNRESOLVED_AS_REGISTERED": 45,
                                "NO_DECISION_REQUIRED": 29,
@@ -524,7 +559,7 @@ df_rows = [
         "owner_decision": "NOT_A_PRODUCT_DECISION", "related_residual_ids": "P2-NEW-OD-07;TRIM-TODO-01",
         "alias_of": "", "counted_unique": "Y",
         "p4e_disposition": "CLOSED_ACCEPTED",
-        "p4e_evidence": "stage table corrected (SPEC frozen -> Gate B); B E144 preserved; B E231 (OD-07->Gate B) recorded but not promoted as a mandatory blocker",
+        "p4e_evidence": "dependency-override.tsv (E231 effective_edge=NO) + effective-dependency-model.tsv (231 edges); SPEC frozen -> Gate B preserved",
         "p4e_check": "P4E-V-D-F2",
         "p4e_residual_risk": "Gate B remains blocked by 25 unapproved ODs and PoC/SPEC evidence",
     },
@@ -728,7 +763,7 @@ authority = [
      "record": "P2-NEW-OD-07;TRIM-TODO-01",
      "historical_field": "P4-B E231 P2-NEW-OD-07-DECIDED -> GATE-B",
      "current_authority": "P2/D record blocks_gate_b=NO; Owner/ICR did not make TRIM-TODO-01 a mandatory execution or approval gate",
-     "correction": "B E231 is retained as frozen structural evidence but is NOT promoted to a new mandatory Gate B blocker; basic policy P2-NEW-OD-01/02 remain the migration Gate B prerequisite",
+     "correction": "B E231 is retained in the frozen graph but excluded from the effective mandatory model via dependency-override.tsv; no other edge is removed; basic policy P2-NEW-OD-01/02 remain the migration Gate B prerequisite",
      "obligations": "No silent new blocker; TRIM-TODO-01 stays OPEN_NOT_EXECUTED pending Owner",
      "source_ref": "D-F2; P4-B dependency-model.tsv E231; P4-D pre-poc decision register"},
 ]
@@ -823,7 +858,15 @@ idx("NATIVE_CAPABILITIES", "P2", f"{EV}/2026-11-30-scope-closeout-p2/native-capa
 idx("DEPENDENCY_NODES", "P4-B", f"{EV}/2026-11-30-scope-closeout-p4-b/dependency-nodes.tsv", P4B,
     "107", len(bnodes), 107, "nodes", "P4E-V-B1", "PASS", "11 node classes")
 idx("DEPENDENCY_EDGES", "P4-B", f"{EV}/2026-11-30-scope-closeout-p4-b/dependency-model.tsv", P4B,
-    "232", len(bedges), 232, "edges", "P4E-V-B1", "PASS", "acyclic topological sort")
+    "232", len(bedges), 232, "edges", "P4E-V-B1", "PASS", "frozen graph retained; effective model excludes E231")
+idx("DEPENDENCY_OVERRIDE", "P4-E", f"{EV}/2026-11-30-scope-closeout-p4-e/dependency-override.tsv", "P4-E",
+    "1", len(override), 1, "override", "P4E-V-E5", "PASS", "E231 historical non-blocking; effective_edge=NO")
+idx("EFFECTIVE_DEPENDENCY_EDGES", "P4-E", f"{EV}/2026-11-30-scope-closeout-p4-e/effective-dependency-model.tsv", "P4-E",
+    "231", len(effective_edges), 231, "edges", "P4E-V-E6", "PASS", "frozen 232 minus E231; no other edge removed")
+idx("EFFECTIVE_DEPENDENCY_NODES", "P4-E", f"{EV}/2026-11-30-scope-closeout-p4-e/effective-dependency-nodes.tsv", "P4-E",
+    "107", len(bnodes), 107, "nodes", "P4E-V-E6", "PASS", "all frozen nodes retained; E231 source becomes isolated, not removed")
+idx("DEPENDENCY_AUTHORITY_PRECEDENCE", "P4-E", f"{EV}/2026-11-30-scope-closeout-p4-e/dependency-override.tsv", "P4-E",
+    "3", 3, 3, "rules", "P4E-V-E7", "PASS", "1 frozen graph retained; 2 override E231 non-blocking; 3 effective 231 governs stages")
 idx("TARGETED_VERIFICATION", "P4-D", f"{EV}/2026-11-30-scope-closeout-p4-d/upstream-targeted-verification.tsv", P4D,
     "12", len(dtargets), 12, "targets", "P4E-V-D2", "PASS", "all NOT_VERIFIED")
 idx("ERRATA", "P4-E", f"{EV}/2026-11-30-scope-closeout-p4-e/integration-errata-register.tsv", "P4-E",
@@ -846,7 +889,7 @@ write_tsv("final-authoritative-index.tsv",
           ["family_id", "family", "authority_task", "authority_path", "frozen_sha",
            "expected_count", "observed_count", "unique_count", "unit",
            "validation_check", "status", "notes"], index)
-require(len(index) == 30, f"index rows {len(index)}")
+require(len(index) == 34, f"index rows {len(index)}")
 
 # ---------------------------------------------------------------- project snapshot
 # Reuse the frozen D read-only snapshot; P4-E re-read is written by sync_p4e.py.
