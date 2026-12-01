@@ -1,0 +1,13 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/neg-reserved-slug/npm' && npx astro build 2>&1 | tail -n 80
+17:35:15 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+suntory-theme content tree rejected:
+[CONTENT_RESERVED_SLUG] path=content/posts/reserved.md expected=non-reserved slug actual=tags fix=rename the file or frontmatter slug
+  Location:
+    <WORK>/sites/neg-reserved-slug/npm/node_modules/suntory-theme/src/content-tree.js:224:19
+  Stack trace:
+    at assertContentTree (file://<WORK>/sites/neg-reserved-slug/npm/node_modules/suntory-theme/src/content-tree.js:224:19)
+    at hookFn (file://<WORK>/sites/neg-reserved-slug/npm/node_modules/astro/dist/integrations/hooks.js:39:18)
+    at time.hook (file://<WORK>/sites/neg-reserved-slug/npm/node_modules/astro/dist/integrations/hooks.js:36:53)
+    at runHookInternal (file://<WORK>/sites/neg-reserved-slug/npm/node_modules/astro/dist/integrations/hooks.js:36:9)
+    at async AstroBuilder.setup (file://<WORK>/sites/neg-reserved-slug/npm/node_modules/astro/dist/core/build/index.js:88:19)
+exit=1

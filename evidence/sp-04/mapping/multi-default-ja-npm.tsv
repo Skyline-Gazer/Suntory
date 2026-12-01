@@ -1,0 +1,22 @@
+fixture_key	disposition	target	note
+site.title	MAPPED	site.title	Q-Fixture Default JA
+site.timezone	MAPPED	site.timeZone	UTC
+site.defaultLocale	MAPPED	locales.default	ja
+site.locales	MAPPED	locales.supported	en,ja
+site.base	MAPPED	astro.config.mjs base	/
+content.root	MAPPED	content.root	content
+build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+fixture.json:build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+features	UNMAPPED	-	candidate C1 models no such feature surface; absence assertions apply to this key
+content/data/taxonomies.yaml#ai	MAPPED	taxonomies.tags.ai	slug=ai shared across en,ja; labels=en,ja
+content/data/taxonomies.yaml#kagaku	MAPPED	taxonomies.tags.kagaku	slug=kagaku shared across en,ja; labels=ja
+content/data	MAPPED	content/data/	copied unchanged
+content/en/posts	MAPPED	content/posts/en/	locale en posts
+content/ja/posts	MAPPED	content/posts/	locale ja posts
+content layout	MAPPED	content/posts/<locale>	fixture locale-major tree maps to C1 locale-suffix posts tree
+content/pages	CREATED	content/pages	C1 pages collection root must exist; fixture declares no standalone pages
+posts frontmatter published	MAPPED	published	unquoted YAML timestamp quoted: C1 schema requires a string
+posts frontmatter id	MAPPED	declaredId	key rename
+posts frontmatter expiresAt	MAPPED	expiresAt	unquoted YAML timestamp quoted: C1 schema requires a string
+posts frontmatter tags entry "ai"	MAPPED	ai	tag resolves to registered term via registered-id
+posts frontmatter tags entry "unregistered-tag"	IMPLICIT	unregistered-tag	unregistered free tag: ICR-OD-06(a) requires an implicit term; C1 has no implicit fallback and rejects it

@@ -1,0 +1,41 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/trans-v3/npm' && npx astro build 2>&1 | tail -n 80
+17:36:45 [suntory-theme] suntory-theme 0.0.0-poc.5: 3 posts, 3 url ids, 14 routes
+17:36:47 [content] Syncing content
+17:36:47 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+17:36:47 [content] Synced content
+17:36:47 [types] Generated 1.65s
+17:36:47 [build] output: "static"
+17:36:47 [build] mode: "static"
+17:36:47 [build] directory: <WORK>/sites/trans-v3/npm/dist/
+17:36:47 [build] Collecting build info...
+17:36:47 [build] ✓ Completed in 1.78s.
+17:36:47 [build] Building static entrypoints...
+17:36:47 [vite] ✓ built in 377ms
+17:36:47 [vite] ✓ built in 33ms
+17:36:47 [build] Rearranging server assets...
+
+ generating static routes 
+17:36:47 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:36:47 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:36:47   ├─ /atom.xml17:36:47 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+20ms) 
+17:36:47   ├─ /llms-full.txt17:36:47 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+17:36:47   ├─ /llms.txt17:36:47 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+17:36:47   ├─ /posts/epsilon.md17:36:47 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+30ms) 
+17:36:47   ├─ /rss.xml17:36:47 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+17:36:47   ├─ /sitemap.xml17:36:47 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:36:47   ├─ /index.html (+8ms) 
+17:36:47   ├─ /posts/epsilon/index.html (+4ms) 
+17:36:47   ├─ /posts/beta/index.html (+2ms) 
+17:36:47   ├─ /archive/index.html (+3ms) 
+17:36:47 ✓ Completed in 124ms.
+
+17:36:47 [build] ✓ Completed in 613ms.
+17:36:47 [build] 4 page(s) built in 2.40s
+17:36:47 [build] Complete!
+exit=0

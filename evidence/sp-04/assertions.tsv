@@ -1,0 +1,113 @@
+PASS	frozen-qpkg-sums	SHA256SUMS: all entries OK (271)	logs/00-qpkg-sha256sums.log
+PASS	frozen-fixture-sums	SHA256SUMS: all entries OK (671)	logs/01-fixture-sums.log
+PASS	frozen-fixture-sums-digest	SHA256SUMS sha256=cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	logs/01-fixture-sums.log
+PASS	frozen-fixture-tree-digest	tree digest 3caa8c1e... files=642 symlinks=5	logs/02-fixture-tree-digest.log
+PASS	frozen-c1-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	logs/03-c1-sha256.log
+PASS	frozen-qsp-scanner	scanner sha256=8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984 (recorded, not consumed)	logs/05-qsp-scanner.log
+PASS	frozen-rows-sp04	17 binding outcome rows copied verbatim (header + 17)	frozen-rows/gate-outcome-coverage-SP-04.tsv
+PASS	install-multi-en-ja-npm	packed install exit=0	logs/20-install-multi-en-ja-npm.log
+PASS	installed-version-multi-en-ja-npm	0.0.0-poc.5	logs/20-install-multi-en-ja-npm.log
+PASS	map-multi-en-ja-npm	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-npm.tsv
+NOT_VERIFIED	build-multi-en-ja-npm	astro build exit=1 (see diagnostics)	logs/30-build-multi-en-ja-npm.log
+PASS	install-multi-default-ja-npm	packed install exit=0	logs/20-install-multi-default-ja-npm.log
+PASS	installed-version-multi-default-ja-npm	0.0.0-poc.5	logs/20-install-multi-default-ja-npm.log
+PASS	map-multi-default-ja-npm	fixture dialect mapped to C1 SPEC	mapping/multi-default-ja-npm.tsv
+NOT_VERIFIED	build-multi-default-ja-npm	astro build exit=1 (see diagnostics)	logs/30-build-multi-default-ja-npm.log
+PASS	install-neg-cross-locale-slug-npm	packed install exit=0	logs/20-install-neg-cross-locale-slug-npm.log
+PASS	installed-version-neg-cross-locale-slug-npm	0.0.0-poc.5	logs/20-install-neg-cross-locale-slug-npm.log
+PASS	map-neg-cross-locale-slug-npm	fixture dialect mapped to C1 SPEC	mapping/neg-cross-locale-slug-npm.tsv
+PASS	build-neg-cross-locale-slug-npm	astro build exit=0	logs/30-build-neg-cross-locale-slug-npm.log
+PASS	install-base-blog-npm	packed install exit=0	logs/20-install-base-blog-npm.log
+PASS	installed-version-base-blog-npm	0.0.0-poc.5	logs/20-install-base-blog-npm.log
+PASS	map-base-blog-npm	fixture dialect mapped to C1 SPEC	mapping/base-blog-npm.tsv
+NOT_VERIFIED	build-base-blog-npm	astro build exit=1 (see diagnostics)	logs/30-build-base-blog-npm.log
+PASS	install-cjk-zh-ja-npm	packed install exit=0	logs/20-install-cjk-zh-ja-npm.log
+PASS	installed-version-cjk-zh-ja-npm	0.0.0-poc.5	logs/20-install-cjk-zh-ja-npm.log
+PASS	map-cjk-zh-ja-npm	fixture dialect mapped to C1 SPEC	mapping/cjk-zh-ja-npm.tsv
+NOT_VERIFIED	build-cjk-zh-ja-npm	astro build exit=1 (see diagnostics)	logs/30-build-cjk-zh-ja-npm.log
+PASS	install-neg-dup-id-npm	packed install exit=0	logs/20-install-neg-dup-id-npm.log
+PASS	installed-version-neg-dup-id-npm	0.0.0-poc.5	logs/20-install-neg-dup-id-npm.log
+PASS	map-neg-dup-id-npm	fixture dialect mapped to C1 SPEC	mapping/neg-dup-id-npm.tsv
+PASS	build-neg-dup-id-npm	astro build exit=0	logs/30-build-neg-dup-id-npm.log
+PASS	install-neg-dup-slug-npm	packed install exit=0	logs/20-install-neg-dup-slug-npm.log
+PASS	installed-version-neg-dup-slug-npm	0.0.0-poc.5	logs/20-install-neg-dup-slug-npm.log
+PASS	map-neg-dup-slug-npm	fixture dialect mapped to C1 SPEC	mapping/neg-dup-slug-npm.tsv
+NOT_VERIFIED	build-neg-dup-slug-npm	astro build exit=1 (see diagnostics)	logs/30-build-neg-dup-slug-npm.log
+PASS	install-neg-reserved-slug-npm	packed install exit=0	logs/20-install-neg-reserved-slug-npm.log
+PASS	installed-version-neg-reserved-slug-npm	0.0.0-poc.5	logs/20-install-neg-reserved-slug-npm.log
+PASS	map-neg-reserved-slug-npm	fixture dialect mapped to C1 SPEC	mapping/neg-reserved-slug-npm.tsv
+NOT_VERIFIED	build-neg-reserved-slug-npm	astro build exit=1 (see diagnostics)	logs/30-build-neg-reserved-slug-npm.log
+PASS	install-neg-tax-collision-npm	packed install exit=0	logs/20-install-neg-tax-collision-npm.log
+PASS	installed-version-neg-tax-collision-npm	0.0.0-poc.5	logs/20-install-neg-tax-collision-npm.log
+PASS	map-neg-tax-collision-npm	fixture dialect mapped to C1 SPEC	mapping/neg-tax-collision-npm.tsv
+PASS	build-neg-tax-collision-npm	astro build exit=0	logs/30-build-neg-tax-collision-npm.log
+PASS	install-neg-tax-reserved-npm	packed install exit=0	logs/20-install-neg-tax-reserved-npm.log
+PASS	installed-version-neg-tax-reserved-npm	0.0.0-poc.5	logs/20-install-neg-tax-reserved-npm.log
+PASS	map-neg-tax-reserved-npm	fixture dialect mapped to C1 SPEC	mapping/neg-tax-reserved-npm.tsv
+PASS	build-neg-tax-reserved-npm	astro build exit=0	logs/30-build-neg-tax-reserved-npm.log
+PASS	install-tax-empty-npm	packed install exit=0	logs/20-install-tax-empty-npm.log
+PASS	installed-version-tax-empty-npm	0.0.0-poc.5	logs/20-install-tax-empty-npm.log
+PASS	map-tax-empty-npm	fixture dialect mapped to C1 SPEC	mapping/tax-empty-npm.tsv
+PASS	build-tax-empty-npm	astro build exit=0	logs/30-build-tax-empty-npm.log
+PASS	install-trans-v1-npm	packed install exit=0	logs/20-install-trans-v1-npm.log
+PASS	installed-version-trans-v1-npm	0.0.0-poc.5	logs/20-install-trans-v1-npm.log
+PASS	map-trans-v1-npm	fixture dialect mapped to C1 SPEC	mapping/trans-v1-npm.tsv
+PASS	build-trans-v1-npm	astro build exit=0	logs/30-build-trans-v1-npm.log
+PASS	install-trans-v2-npm	packed install exit=0	logs/20-install-trans-v2-npm.log
+PASS	installed-version-trans-v2-npm	0.0.0-poc.5	logs/20-install-trans-v2-npm.log
+PASS	map-trans-v2-npm	fixture dialect mapped to C1 SPEC	mapping/trans-v2-npm.tsv
+PASS	build-trans-v2-npm	astro build exit=0	logs/30-build-trans-v2-npm.log
+PASS	install-trans-v3-npm	packed install exit=0	logs/20-install-trans-v3-npm.log
+PASS	installed-version-trans-v3-npm	0.0.0-poc.5	logs/20-install-trans-v3-npm.log
+PASS	map-trans-v3-npm	fixture dialect mapped to C1 SPEC	mapping/trans-v3-npm.tsv
+PASS	build-trans-v3-npm	astro build exit=0	logs/30-build-trans-v3-npm.log
+PASS	install-neg-cross-locale-slug-pnpm	packed install exit=0	logs/20-install-neg-cross-locale-slug-pnpm.log
+PASS	installed-version-neg-cross-locale-slug-pnpm	0.0.0-poc.5	logs/20-install-neg-cross-locale-slug-pnpm.log
+PASS	map-neg-cross-locale-slug-pnpm	fixture dialect mapped to C1 SPEC	mapping/neg-cross-locale-slug-pnpm.tsv
+PASS	build-neg-cross-locale-slug-pnpm	astro build exit=0	logs/30-build-neg-cross-locale-slug-pnpm.log
+PASS	install-trans-v2-pnpm	packed install exit=0	logs/20-install-trans-v2-pnpm.log
+PASS	installed-version-trans-v2-pnpm	0.0.0-poc.5	logs/20-install-trans-v2-pnpm.log
+PASS	map-trans-v2-pnpm	fixture dialect mapped to C1 SPEC	mapping/trans-v2-pnpm.tsv
+PASS	build-trans-v2-pnpm	astro build exit=0	logs/30-build-trans-v2-pnpm.log
+PASS	outcome-OUT-0334	same slug resolves to two distinct pages: /posts/cross/ (EN) and /ja/posts/cross/ (JA)	outcomes/OUT-0334.tsv
+FAIL	outcome-OUT-0330	build exit=1 rootHome=false enHome=false jaPrefixPresent=false	outcomes/OUT-0330.tsv
+FAIL	outcome-OUT-0335	build exit=1 sitemap=absent locs=0 allPrefixed=false sample=[]	outcomes/OUT-0335.tsv
+FAIL	outcome-OUT-0405	build exit=1 canonical=(none) badAbs=[] badHreflang=[]	outcomes/OUT-0405.tsv
+FAIL	outcome-OUT-0355	build exit=1 sitemap=absent locs=0 cjkBody=false	outcomes/OUT-0355.tsv
+PASS	outcome-OUT-0339	declaredId=feed-stable-en keeps feedId=urn:suntory:post:feed-stable-en:en and translationId=feed-pair across slug edit and file move	outcomes/OUT-0339.tsv
+PASS	outcome-OUT-0340	urlSlug alpha->alpha-renamed; storageId=alpha contentKey=alpha translationId=post-alpha unchanged	outcomes/OUT-0340.tsv
+PASS	outcome-OUT-0341	no declaredId: move epsilon->moved/epsilon changes storageId and feedId (urn:suntory:post:epsilon:en->urn:suntory:post:moved/epsilon:en); migration must be explicit	outcomes/OUT-0341.tsv
+FAIL	outcome-OUT-0342	build exit=0 duplicateDeclaredDiagnostics=0 namesBothPaths=false; C1 has no declaredId uniqueness check	outcomes/OUT-0342.tsv
+PASS	outcome-OUT-0343	build fails with CONTENT_DUPLICATE_ID naming both source paths	outcomes/OUT-0343.tsv
+PARTIAL	outcome-OUT-0344	build rejected the slug ([CONTENT_RESERVED_SLUG] path=content/posts/reserved.md expected=non-reserved slug actual=tags fix=rename the file or frontmatter slug) but the diagnostic omits the reserved list required by D-09	outcomes/OUT-0344.tsv
+FAIL	outcome-OUT-0345	build exit=1 en=false ja=false enLabel=false jaLabel=false	outcomes/OUT-0345.tsv
+PASS	outcome-OUT-0346	term kagaku carries a ja label only (labels={"ja":"科学"}, slug={"en":"kagaku","ja":"kagaku"}); no en label in the registry	outcomes/OUT-0346.tsv
+FAIL	outcome-OUT-0347	build exit=1; C1 rejects the free tag: [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=unregistered-tag expected=registered tag term fix=add the term to taxonomies.tags	outcomes/OUT-0347.tsv
+FAIL	outcome-OUT-0348	build exit=0 collisionDiagnostics=0; C1 validates neither registry slug uniqueness nor the colliding term	outcomes/OUT-0348.tsv
+FAIL	outcome-OUT-0349	build exit=0 reservedTermDiagnostics=0; C1 applies the reserved check only to post urlSlug first segments, never to term slugs	outcomes/OUT-0349.tsv
+FAIL	outcome-OUT-0350	empty term (no labels) still renders a term page: tags/empty-term/index.html	outcomes/OUT-0350.tsv
+PASS	parity-neg-cross-locale-slug	byte-identical (18 files)	inventories/parity-neg-cross-locale-slug-a.sha256
+PASS	parity-trans-v2	byte-identical (12 files)	inventories/parity-trans-v2-a.sha256
+PASS	probe-multi-en-ja	derived probe builds without the free tag	logs/50-probe-multi-en-ja-build.log
+PASS	probe-tax-shared	shared term slug renders per-locale tag pages once the free tag is removed	probes/outcome-tax-shared-derived.tsv
+PASS	probe-multi-default-ja	derived probe builds without the free tag	logs/51-probe-multi-default-ja-build.log
+PASS	probe-default-ja	default ja stays unprefixed and en is prefixed once the free tag is removed	probes/outcome-default-ja-derived.tsv
+PASS	probe-base-blog	derived probe builds without the free tag	logs/52-probe-base-blog-build.log
+PASS	probe-lang-base	derived probe passes once the free tag is removed	probes/outcome-lang-base-derived.tsv
+PASS	probe-base-urls	derived probe passes once the free tag is removed	probes/outcome-base-urls-derived.tsv
+PASS	probe-cjk-term-slug	C1 rejects a CJK term slug with CONFIG_TERM_SLUG; a CJK term URL is unrepresentable	logs/53-probe-cjk-cjk-slug.log
+PASS	probe-cjk-term-id	C1 rejects a CJK term id with CONFIG_TERM_ID	logs/53b-probe-cjk-cjk-id.log
+PASS	probe-cjk-xml	CJK-bearing sitemap XML is well-formed once tags are registered	logs/55-probe-cjk-xml.log
+PASS	probe-tax-collision	C1 emits no taxonomy diagnostic even with both colliding terms referenced (build exit=0); the failure, if any, is incidental route duplication, not a registry collision check	logs/56-probe-tax-collision.log
+PASS	route-inventory-v1	route inventory recorded	transitions/route-inventory-v1.tsv
+PASS	route-inventory-v2	route inventory recorded	transitions/route-inventory-v2.tsv
+PASS	route-inventory-v3	route inventory recorded	transitions/route-inventory-v3.tsv
+PASS	exe-005-trans-v1	v1 builds (exit 0) and records 5 HTML routes with feed GUIDs	transitions/route-inventory-v1.tsv,transitions/feed-identity.tsv
+PASS	exe-006-trans-v2	v2 builds; alpha renamed (old route absent), beta unlisted (out of sitemap), gamma deleted, delta added	transitions/continuity.tsv
+PASS	exe-006-alpha-feed-identity	alpha keeps declaredId feed GUID across the slug rename	transitions/feed-identity.tsv
+PASS	exe-007-trans-v3	v3 builds; beta noindex (HTML present, out of sitemap), delta private (no HTML), epsilon added	transitions/continuity.tsv
+PASS	nc1-tampered-c1-detected	digest check rejects a changed byte	controls.tsv
+PASS	nc2-tampered-fixture-detected	fixture checksum rejects a changed byte	controls.tsv
+PASS	nc3-empty-term-sensitivity	OUT-0350 fails when a term page exists	controls.tsv
+PASS	nc4-base-prefix-sensitivity	OUT-0405 fails on an unprefixed canonical	controls.tsv
+PASS	nc5-free-tag-sensitivity	OUT-0347 fails when the free tag is rejected	controls.tsv

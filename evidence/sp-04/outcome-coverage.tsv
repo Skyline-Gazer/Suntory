@@ -1,0 +1,18 @@
+outcome_id	fixture_id	surface	expected	observed	verdict	detail	evidence
+OUT-0405	FX-BASE-URLS	html	PRESENT	ERROR	FAIL	build exit=1 canonical=(none) badAbs=[] badHreflang=[]	logs/30-build-base-blog-npm.log
+OUT-0355	FX-CJK	sitemap	PRESENT	ERROR	FAIL	build exit=1 sitemap=absent locs=0 cjkBody=false	logs/30-build-cjk-zh-ja-npm.log
+OUT-0339	FX-ID-DECLARED-STABLE	build	PRESENT	PRESENT	PASS	declaredId=feed-stable-en keeps feedId=urn:suntory:post:feed-stable-en:en and translationId=feed-pair across slug edit and file move	probes/identity-declared-stable.json
+OUT-0342	FX-ID-DUP-DECLARED	build	ERROR	PRESENT	FAIL	build exit=0 duplicateDeclaredDiagnostics=0 namesBothPaths=false; C1 has no declaredId uniqueness check	logs/30-build-neg-dup-id-npm.log
+OUT-0343	FX-ID-DUP-SLUG	build	ERROR	ERROR	PASS	build fails with CONTENT_DUPLICATE_ID naming both source paths	logs/30-build-neg-dup-slug-npm.log
+OUT-0341	FX-ID-FILE-MOVE	build	CHANGED	CHANGED	PASS	no declaredId: move epsilon->moved/epsilon changes storageId and feedId (urn:suntory:post:epsilon:en->urn:suntory:post:moved/epsilon:en); migration must be explicit	probes/identity-file-move.json
+OUT-0344	FX-ID-RESERVED-SLUG	build	ERROR	ERROR	PARTIAL	build rejected the slug ([CONTENT_RESERVED_SLUG] path=content/posts/reserved.md expected=non-reserved slug actual=tags fix=rename the file or frontmatter slug) but the diagnostic omits the reserved list required by D-09	logs/30-build-neg-reserved-slug-npm.log
+OUT-0340	FX-ID-SLUG-EDIT	build	STABLE	STABLE	PASS	urlSlug alpha->alpha-renamed; storageId=alpha contentKey=alpha translationId=post-alpha unchanged	probes/identity-slug-edit.json
+OUT-0335	FX-LANG-BASE	sitemap	PRESENT	ERROR	FAIL	build exit=1 sitemap=absent locs=0 allPrefixed=false sample=[]	logs/30-build-base-blog-npm.log
+OUT-0334	FX-LANG-CROSS-SLUG	build	PRESENT	PRESENT	PASS	same slug resolves to two distinct pages: /posts/cross/ (EN) and /ja/posts/cross/ (JA)	inventories/neg-cross-locale-slug-npm-dist-files.txt
+OUT-0330	FX-LANG-DEFAULT-JA	html;sitemap	PRESENT	ERROR	FAIL	build exit=1 rootHome=false enHome=false jaPrefixPresent=false	logs/30-build-multi-default-ja-npm.log
+OUT-0348	FX-TAX-COLLISION	build	ERROR	PRESENT	FAIL	build exit=0 collisionDiagnostics=0; C1 validates neither registry slug uniqueness nor the colliding term	logs/30-build-neg-tax-collision-npm.log
+OUT-0350	FX-TAX-EMPTY	taxonomy	ABSENT	PRESENT	FAIL	empty term (no labels) still renders a term page: tags/empty-term/index.html	inventories/tax-empty-npm-dist-files.txt
+OUT-0347	FX-TAX-FREE	taxonomy	PRESENT	ERROR	FAIL	build exit=1; C1 rejects the free tag: [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=unregistered-tag expected=registered tag term fix=add the term to taxonomies.tags	logs/30-build-multi-en-ja-npm.log
+OUT-0346	FX-TAX-JA-ONLY	taxonomy	PRESENT	PRESENT	PASS	term kagaku carries a ja label only (labels={"ja":"科学"}, slug={"en":"kagaku","ja":"kagaku"}); no en label in the registry	probes/taxonomy-registry.json
+OUT-0349	FX-TAX-RESERVED	build	ERROR	PRESENT	FAIL	build exit=0 reservedTermDiagnostics=0; C1 applies the reserved check only to post urlSlug first segments, never to term slugs	logs/30-build-neg-tax-reserved-npm.log
+OUT-0345	FX-TAX-SHARED	taxonomy	PRESENT	ERROR	FAIL	build exit=1 en=false ja=false enLabel=false jaLabel=false	logs/30-build-multi-en-ja-npm.log

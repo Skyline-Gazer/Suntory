@@ -1,0 +1,41 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/tax-empty/npm' && npx astro build 2>&1 | tail -n 80
+17:35:58 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+17:35:59 [content] Syncing content
+17:35:59 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+17:35:59 [content] Synced content
+17:35:59 [types] Generated 1.15s
+17:35:59 [build] output: "static"
+17:35:59 [build] mode: "static"
+17:35:59 [build] directory: <WORK>/sites/tax-empty/npm/dist/
+17:35:59 [build] Collecting build info...
+17:35:59 [build] ✓ Completed in 1.25s.
+17:35:59 [build] Building static entrypoints...
+17:35:59 [vite] ✓ built in 331ms
+17:35:59 [vite] ✓ built in 36ms
+17:35:59 [build] Rearranging server assets...
+
+ generating static routes 
+17:35:59 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:35:59 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:35:59   ├─ /atom.xml17:35:59 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+16ms) 
+17:35:59   ├─ /llms-full.txt17:35:59 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+5ms) 
+17:35:59   ├─ /llms.txt17:35:59 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+7ms) 
+17:35:59   ├─ /posts/tax-empty.md17:35:59 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+6ms) 
+17:35:59   ├─ /rss.xml17:35:59 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+17:35:59   ├─ /sitemap.xml17:35:59 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+17:35:59   ├─ /index.html (+34ms) 
+17:35:59   ├─ /posts/tax-empty/index.html (+4ms) 
+17:35:59   ├─ /tags/empty-term/index.html (+3ms) 
+17:35:59   ├─ /archive/index.html (+2ms) 
+17:35:59 ✓ Completed in 145ms.
+
+17:35:59 [build] ✓ Completed in 594ms.
+17:35:59 [build] 4 page(s) built in 1.84s
+17:35:59 [build] Complete!
+exit=0

@@ -1,0 +1,13 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/neg-dup-slug/npm' && npx astro build 2>&1 | tail -n 80
+17:35:01 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+suntory-theme content tree rejected:
+[CONTENT_DUPLICATE_ID] id=dup paths=content/posts/dup-a.md,content/posts/dup-b.md fix=make URL ids unique; duplicates must never be resolved silently
+  Location:
+    <WORK>/sites/neg-dup-slug/npm/node_modules/suntory-theme/src/content-tree.js:224:19
+  Stack trace:
+    at assertContentTree (file://<WORK>/sites/neg-dup-slug/npm/node_modules/suntory-theme/src/content-tree.js:224:19)
+    at hookFn (file://<WORK>/sites/neg-dup-slug/npm/node_modules/astro/dist/integrations/hooks.js:39:18)
+    at time.hook (file://<WORK>/sites/neg-dup-slug/npm/node_modules/astro/dist/integrations/hooks.js:36:53)
+    at runHookInternal (file://<WORK>/sites/neg-dup-slug/npm/node_modules/astro/dist/integrations/hooks.js:36:9)
+    at async AstroBuilder.setup (file://<WORK>/sites/neg-dup-slug/npm/node_modules/astro/dist/core/build/index.js:88:19)
+exit=1

@@ -1,0 +1,32 @@
+item	value	source
+task_id	THEB-8 / SP-04	Multica issue 01a230a7-6a97-705b-871f-8ba0ff1d9427
+graph_node_start	SP-04-START	effective-dependency-nodes.tsv (2d3be761)
+graph_node_executed	SP-04-EXECUTED	effective-dependency-nodes.tsv (2d3be761)
+graph_edges_static	E031,E032,E033	issue description
+graph_edges_dynamic	E069,E117	issue description
+graph_decision_edges	E167,E174,E188 (ICR-OD-02, ICR-OD-06, ICR-OD-17)	issue description
+acceptance_target	GATE_ACCEPTANCE	issue section 8
+authorization	Issue #15 comment 7298974845 (AUTH-01..04, AUTH-05, AUTH-06, AUTH-08 AUTHORIZED; AUTH-07 DEFERRED)	issue description
+authorization_checkpoint	Issue #15 comment 7302956846	issue description
+owner_decisions	#15 comments 7297642050,7297679354,7297747807,7298057393,7298373514,7298788701	issue description
+qualification_accepted	Q-FIXTURE #15/7301794181; Q-PKG #15/7302679043; Q-SP #15/7302467586	issue description
+product_baseline	dev = f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2	issue description
+frozen_main	main = 9df2a1a2ebe895c277ea267434476acff7758fd6 (not modified)	issue description
+research_archive	audit-and-analysis@2d3be761df75c10dbc72c2dbb0c8573941d47c70	issue description
+register_row	shared-poc-register.tsv SP-04 @ d95bd0704225ad8d0d31b692d5af6e2b0a0b4aff	frozen-rows/register-SP-04.tsv
+gate_coverage_row	gate-coverage.tsv SP-04 (binding=17, required fixtures listed)	frozen-rows/gate-coverage-SP-04.tsv
+outcome_coverage_rows	17 BINDING_ACCEPTANCE rows for SP-04	frozen-rows/gate-outcome-coverage-SP-04.tsv
+execution_inputs	EXE-005, EXE-006, EXE-007 (MANDATORY_EXECUTION_INPUT)	frozen-rows/execution-input-contract-SP-04.tsv
+security_gate_refs	RH-06,RH-08,RH-14; security_acceptance_binding=NONE (no separate security subgate)	frozen-rows/register-SP-04.tsv
+q_fixture	research/shared-poc-q-fixture@0e108359228e834b7d15c85ad58161da1c86f6dd	issue description; verified in logs/01-fixture-sums.log
+q_fixture_sums_sha256	cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	logs/01-fixture-sums.log
+q_fixture_tree_sha256	3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5	logs/02-fixture-tree-digest.log
+q_pkg	research/shared-poc-candidates@921d3ec18709e9ecc53c74bd5ee7469ee08a3baa	issue description; verified in logs/00-qpkg-sha256sums.log
+candidate	C1 suntory-theme-0.0.0-poc.5.tgz	issue description
+candidate_sha256	6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2	logs/03-c1-sha256.log
+candidate_bytes	17827	logs/03-c1-sha256.log
+q_sp	research/shared-poc-q-sp@8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68 (recorded, not consumed)	issue description
+q_sp_scanner_sha256	8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984	logs/05-qsp-scanner.log
+task_branch	sp-04-poc (created from f3f1c085)	git
+worktree	independent Multica worktree; frozen trees extracted read-only into disk-backed scratch	run.sh
+scope_out	SP-01 packaging, SP-02 schema, SP-03 locale, SP-05 feeds, SP-06 exports, SP-07 incremental, SPEC, Gate B, release, PR merge	issue section 11 / register row

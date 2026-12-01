@@ -1,0 +1,18 @@
+outcome_id	fixture_id	surface	expectation	detail	authority_ref	status	gates
+OUT-0330	FX-LANG-DEFAULT-JA	sitemap	PRESENT	changing the configured default locale is a URL migration, not a silent redirect	AUTH-OD-B-7297747807	APPROVED	SP-03,SP-04
+OUT-0334	FX-LANG-CROSS-SLUG	build	PRESENT	same slug in different locales is legal when pages are distinct	AUTH-ICR-IDENTITY-cross_locale_same_slug	APPROVED	SP-03,SP-04
+OUT-0335	FX-LANG-BASE	sitemap	PRESENT	every absolute URL includes /blog/	AUTH-ICR-PUB-public	APPROVED	SP-04,SP-05
+OUT-0339	FX-ID-DECLARED-STABLE	build	PRESENT	declaredId is optional and stable across slug edits and file moves	AUTH-ICR-IDENTITY-declaredId	APPROVED	SP-02,SP-04
+OUT-0340	FX-ID-SLUG-EDIT	build	STABLE	slug edit changes URL only; storageId and translationId stay stable	AUTH-ICR-IDENTITY-rename_slug	APPROVED	SP-04
+OUT-0341	FX-ID-FILE-MOVE	build	CHANGED	path move without declaredId changes contentKey/storageId; explicit migration required	AUTH-ICR-IDENTITY-rename_file	APPROVED	SP-04
+OUT-0342	FX-ID-DUP-DECLARED	build	ERROR	duplicate declaredId is fatal and names both source paths	AUTH-ICR-DIAG-D-08	APPROVED	SP-02,SP-04
+OUT-0343	FX-ID-DUP-SLUG	build	ERROR	duplicate urlSlug in one locale is fatal and names both source paths	AUTH-ICR-DIAG-D-08	APPROVED	SP-02,SP-04
+OUT-0344	FX-ID-RESERVED-SLUG	build	ERROR	reserved route segment is rejected with the reserved list	AUTH-ICR-DIAG-D-09	APPROVED	SP-02,SP-04
+OUT-0345	FX-TAX-SHARED	taxonomy	PRESENT	shared term slug ai with per-locale labels	AUTH-ICR-OD-06	APPROVED	SP-04
+OUT-0346	FX-TAX-JA-ONLY	taxonomy	PRESENT	ja-only term exists only in the ja taxonomy	AUTH-ICR-OD-06	APPROVED	SP-04
+OUT-0347	FX-TAX-FREE	taxonomy	PRESENT	unregistered free tag falls back to implicit term	AUTH-ICR-OD-06	APPROVED	SP-04
+OUT-0348	FX-TAX-COLLISION	build	ERROR	same-locale term slug collision is fatal and names both terms	AUTH-ICR-OD-06	APPROVED	SP-04
+OUT-0349	FX-TAX-RESERVED	build	ERROR	reserved term segment is rejected	AUTH-ICR-DIAG-D-09	APPROVED	SP-04
+OUT-0350	FX-TAX-EMPTY	taxonomy	ABSENT	empty term has no term page	AUTH-ICR-OD-06	APPROVED	SP-04
+OUT-0355	FX-CJK	sitemap	PRESENT	CJK URL/XML escaping and UTF-8 are valid	AUTH-ICR-PUB-public	APPROVED	SP-04,SP-05
+OUT-0405	FX-BASE-URLS	html	PRESENT	canonical, hreflang, OG and links are /blog/-prefixed	AUTH-ICR-PUB-public	APPROVED	SP-04,SP-05

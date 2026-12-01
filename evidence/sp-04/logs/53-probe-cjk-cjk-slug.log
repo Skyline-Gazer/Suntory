@@ -1,0 +1,4 @@
++ bash -c cd '<WORK>/probes/cjk-registered-cjk-slug' && ./node_modules/.bin/suntory-theme validate --json; echo
+{"ok":false,"exitCode":2,"message":"[CONFIG_TERM_SLUG] file=suntory.config.yaml path=taxonomies.tags.cjk-term.slug.ja expected=lowercase URL slug received=string fix=use lowercase kebab-case"}
+
+exit=0
