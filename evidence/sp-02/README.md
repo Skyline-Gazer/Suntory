@@ -235,7 +235,16 @@ bash evidence/sp-02/harness/run.sh all
 `run.sh` subcommands: `frozen | install | cases | supplementary | diagnostics |
 attachment | matrix | agentprobe | controls | aggregate`.
 
-## 12. Files
+## 12. Delivery
+
+- branch `sp-02-evid` on `https://github.com/Skyline-Gazer/Suntory`
+- evidence commit `f9433121447b5bf3a5b21066500b418e16d33b83`
+- remote readback `git ls-remote origin refs/heads/sp-02-evid` ->
+  `f9433121447b5bf3a5b21066500b418e16d33b83` (match)
+- `delivery.json` records the same values; it is committed immediately after the
+  evidence body on the same branch.
+
+## 13. Files
 
 - `frozen-rows/` — verbatim SP-02 rows from the frozen contracts.
 - `harness/` — adapter, surface checker, tree digest, driver.
