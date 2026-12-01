@@ -85,8 +85,8 @@ flowchart LR
 |---|---|---:|---|---|
 | `poc.1` | `b4389b4f6968dce41160699435dca31b02cf2d76215a09a9a12b57a727afcc22` | 11062 | `a4cabba1` | historical C1 |
 | `poc.2` | `8fbe7bf879bc16739b35a109186803029a483fab3284d5435ea81269a3d26484` | 11084 | `a4cabba1` | historical C2 |
-| `poc.3` | `6f43d3e9702f72bf3871b6930ad14a2d68edc6cddf8b7a0d4a2da39927e24445` | 20643 | `c2d8bc36` | C1 successor |
-| `poc.4` | `fe601eeaa9c3b38a5e0fa46eaff64a531c6a6bf750ae99b63cfc06edb450147d` | 22247 | `c2d8bc36` | C2 successor |
+| `poc.3` | `6f43d3e9702f72bf3871b6930ad14a2d68edc6cddf8b7a0d4a2da39927e24445` | 16914 | `c2d8bc36` | C1 successor |
+| `poc.4` | `fe601eeaa9c3b38a5e0fa46eaff64a531c6a6bf750ae99b63cfc06edb450147d` | 18130 | `c2d8bc36` | C2 successor |
 
 Provenance includes source/tree/overlay hashes, toolchain, manifest hash, packed-file list and the
 `yaml@2.9.1` runtime dependency. Historical tarballs were not overwritten.

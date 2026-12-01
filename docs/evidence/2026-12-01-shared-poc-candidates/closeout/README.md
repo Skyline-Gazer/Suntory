@@ -20,8 +20,8 @@ This directory is the closeout correction of the first candidate delivery. Histo
 
 | Artifact | SHA-256 | Bytes | Source SHA | Role |
 |---|---|---:|---|---|
-| `suntory-theme-0.0.0-poc.3.tgz` | `6f43d3e9702f72bf3871b6930ad14a2d68edc6cddf8b7a0d4a2da39927e24445` | 20643 | `c2d8bc364dd672e5ae963d91b9f67443c7506a15` | C1 successor |
-| `suntory-theme-0.0.0-poc.4.tgz` | `fe601eeaa9c3b38a5e0fa46eaff64a531c6a6bf750ae99b63cfc06edb450147d` | 22247 | `c2d8bc364dd672e5ae963d91b9f67443c7506a15` | C2 successor (C1 successor + overlay) |
+| `suntory-theme-0.0.0-poc.3.tgz` | `6f43d3e9702f72bf3871b6930ad14a2d68edc6cddf8b7a0d4a2da39927e24445` | 16914 | `c2d8bc364dd672e5ae963d91b9f67443c7506a15` | C1 successor |
+| `suntory-theme-0.0.0-poc.4.tgz` | `fe601eeaa9c3b38a5e0fa46eaff64a531c6a6bf750ae99b63cfc06edb450147d` | 18130 | `c2d8bc364dd672e5ae963d91b9f67443c7506a15` | C2 successor (C1 successor + overlay) |
 
 Full provenance: `provenance/provenance-c3.json`, `provenance/provenance-c4.json`.
 Hash lock: `../poc/shared-poc/scripts/artifacts.lock`.
