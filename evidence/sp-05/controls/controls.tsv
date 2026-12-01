@@ -1,0 +1,11 @@
+control_id	description	planted_defect	detected	verdict	evidence
+CTRL-BASE-LOC	sitemap loc outside /blog/ is flagged	base-less <loc>	DETECTED	PASS	sitemapLocs/allLocsUnder
+CTRL-BASE-LOC-NEG	base-aware sitemap is not falsely flagged	valid <loc>	DETECTED	PASS	sitemapLocs/allLocsUnder
+CTRL-BASE-LEAK	base-less public URL in text is flagged	base-less URL	DETECTED	PASS	baseLessUrls
+CTRL-XML-INJECT	raw script element in a feed item is detected	unescaped <script>	DETECTED	PASS	xmlWellFormed/rssItems
+CTRL-XML-ESCAPED	escaped script text stays well-formed and un-injected	escaped text	DETECTED	PASS	xmlWellFormed/rssItems
+CTRL-STABLE-ID	identity comparison detects a changed GUID	urn:post:x vs urn:post:y	DETECTED	PASS	rssItems guid compare
+CTRL-ROBOTS-ABSENT	missing robots.txt is reported absent	no robots.txt	DETECTED	PASS	fs.existsSync
+CTRL-LOGS-CACHE	build log in the deploy output is flagged	dist/build.log	DETECTED	PASS	listDist/log filter
+CTRL-OG	HTML without og:title is flagged	no og:title	DETECTED	PASS	hasOgTitle
+CTRL-TZ	wrong bare-date instant is flagged	expected Sat, 31 Oct 2026 15:00:00 GMT	DETECTED	PASS	pubDate compare

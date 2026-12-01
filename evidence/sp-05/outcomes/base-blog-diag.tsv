@@ -1,0 +1,7 @@
+outcome_id	fixture_id	surface	expectation	observed	verdict	detail	evidence	mode
+OUT-0335	FX-LANG-BASE	sitemap	PRESENT	PRESENT	PASS	locs=11 all-under-/blog/=true xml-wellformed=true	dist/sitemap.xml	DIAGNOSTIC
+OUT-0336	FX-LANG-BASE	rss	PRESENT	PRESENT	PASS	links=9 all-under-/blog/=true xml-wellformed=true channel=https://poc.example.com/blog/	dist/rss.xml	DIAGNOSTIC
+OUT-0404	FX-ROBOTS-BASE	robots	PRESENT	ABSENT	FAIL	robots=absent allow-_astro=false base-aware-sitemap=false	dist/robots.txt	DIAGNOSTIC
+OUT-0405	FX-BASE-URLS	html	PRESENT	PRESENT	FAIL	canonical=https://poc.example.com/blog/posts/hello-world/ canonical-ok=true hreflang-ok=true internal-links-ok=true og=false	dist/posts/hello-world/index.html	DIAGNOSTIC
+OUT-0406	FX-BASE-URLS	sitemap	PRESENT	PRESENT	PASS	locs=11 all-under-/blog/=true query-url=false	dist/sitemap.xml	DIAGNOSTIC
+OUT-0407	FX-BASE-URLS	logs_cache	ABSENT	ABSENT	PASS	base-less-urls-in-dist=0 in-build-log=0	dist inventory,build log	DIAGNOSTIC

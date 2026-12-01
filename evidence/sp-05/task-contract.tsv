@@ -1,0 +1,38 @@
+field	value
+task_id	THEB-9
+gate	SP-05 (sitemap / feeds / SEO — Shared PoC Gate)
+agent	Suntory Executor (36e9ad7e-5af6-4f7d-a157-23e337445990)
+acceptance_target	GATE_ACCEPTANCE SP-05 final pass, decided by Suntory Reviewer
+product_baseline	f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2 (dev; frozen)
+branch	sp-05-poc
+worktree	multica worktree theb-9-0026e701f57b / Suntory
+candidate	candidate C1 / suntory-theme 0.0.0-poc.5
+candidate_file	artifacts/suntory-theme-0.0.0-poc.5.tgz
+candidate_sha256	6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2
+candidate_bytes	17827
+candidate_rule	no repack, no replacement, no source patch; installed as a packed file: dependency
+fixture	research/shared-poc-q-fixture
+fixture_commit	0e108359228e834b7d15c85ad58161da1c86f6dd
+fixture_tree_sha256	3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+fixture_sums_sha256	cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2
+scanner	Q-SP scanner not provided to this workspace; SP-05 register row declares security_acceptance_binding=NONE (no separate security subgate)
+register_source	origin/research/scope-closeout-p4-b@d95bd0704225ad8d0d31b692d5af6e2b0a0b4aff:docs/evidence/2026-11-30-scope-closeout-p4-b/shared-poc-register.tsv (blob d4c42199b2be09f4dd9aa38de641a9fed2160b1c)
+gate_rows_source	frozen gate-outcome-coverage.tsv (SP-05 rows, 169)
+expected_rows_source	frozen expected-outcomes.tsv (joined on the 169 gate outcome ids)
+surface_contract_source	frozen surface-contract.tsv (25 SP-05 fixture ids)
+input_contract_source	frozen execution-input-contract.tsv contains no SP-05 rows; SP-05 execution obligations are the gate-outcome-coverage rows
+authority_discrepancy	execution-input-contract.tsv cites shared-poc-protocol.md §6, which does not exist anywhere in the frozen fixture tree (verified: find -iname '*protocol*' returns none); no obligation was invented from it
+experiment_scope	build every required site through the documented dialect adapter, then probe sitemap/RSS/Atom/robots/html/mirror/llms surfaces plus dev-only routes and state/migration/timezone matrices
+sites	binding: single-en multi-en-ja base-blog cjk-zh-ja feed-migration trans-v1 trans-v2 trans-v3 neg-dup-id state-combos timezone-tokyo
+derived_diagnostics	state-combos-future (single FUTURE-UNLISTED entry, avoids SP-10/SP-02 constructs), multi-en-ja peer rebuild (determinism), trans-v3 moved path (identity churn)
+outcome_coverage	169/169 frozen SP-05 gate rows observed
+binding_rows	167 (pass 9 / fail 5 / not_verified 153)
+approved_not_verified_rows	1 (OUT-0390 legacy GUID serializer)
+conflict_history_rows	1 (OUT-0049 noindex taxonomy)
+diagnostic_rows	169 (non-binding): pass 153 / fail 14 / not_verified 1
+negative_controls	10/10 detected
+assertions	88 (81 PASS / 6 FAIL / 1 NOT_VERIFIED; the 6 FAIL include 5 binding build failures and the gate verdict itself)
+local_verdict	FAIL (see gate-verdicts.tsv; not acceptance)
+scope_violations	none: frozen inputs read-only, no protected ref pushed, no other worktree touched
+candidate_commit	recorded in evidence/sp-05/delivery.json after push
+remote_readback	recorded in evidence/sp-05/delivery.json after push

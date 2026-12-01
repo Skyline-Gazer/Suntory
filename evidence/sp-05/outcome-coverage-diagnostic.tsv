@@ -1,0 +1,170 @@
+outcome_id	fixture_id	surface	expectation	observed	verdict	detail	evidence	mode
+OUT-0335	FX-LANG-BASE	sitemap	PRESENT	PRESENT	PASS	locs=11 all-under-/blog/=true xml-wellformed=true	dist/sitemap.xml	DIAGNOSTIC
+OUT-0336	FX-LANG-BASE	rss	PRESENT	PRESENT	PASS	links=9 all-under-/blog/=true xml-wellformed=true channel=https://poc.example.com/blog/	dist/rss.xml	DIAGNOSTIC
+OUT-0404	FX-ROBOTS-BASE	robots	PRESENT	ABSENT	FAIL	robots=absent allow-_astro=false base-aware-sitemap=false	dist/robots.txt	DIAGNOSTIC
+OUT-0405	FX-BASE-URLS	html	PRESENT	PRESENT	FAIL	canonical=https://poc.example.com/blog/posts/hello-world/ canonical-ok=true hreflang-ok=true internal-links-ok=true og=false	dist/posts/hello-world/index.html	DIAGNOSTIC
+OUT-0406	FX-BASE-URLS	sitemap	PRESENT	PRESENT	PASS	locs=11 all-under-/blog/=true query-url=false	dist/sitemap.xml	DIAGNOSTIC
+OUT-0407	FX-BASE-URLS	logs_cache	ABSENT	ABSENT	PASS	base-less-urls-in-dist=0 in-build-log=0	dist inventory,build log	DIAGNOSTIC
+OUT-0355	FX-CJK	sitemap	PRESENT	PRESENT	PASS	xml-wellformed=true utf8-replacement-char=false locs=5	dist/sitemap.xml	DIAGNOSTIC
+OUT-0389	FX-FEED-LEGACY-GUID	rss	STABLE	CHANGED	FAIL	guid=urn:suntory:post:feed-legacy-guid:en isPermaLink=false expected=urn:post:feed-legacy-guid	dist/rss.xml	DIAGNOSTIC
+OUT-0390	FX-FEED-LEGACY-GUID	rss	NOT_VERIFIED	NOT_VERIFIED	NOT_VERIFIED	serializer-dependent legacy GUID migration requires the candidate serializer; approved frozen limitation	gate-outcome-coverage.tsv	DIAGNOSTIC
+OUT-0356	FX-CJK-XML	rss	PRESENT	PRESENT	PASS	entry=true xml-wellformed=true raw-script-element=false escaped-script-text=true	dist/rss.xml	DIAGNOSTIC
+OUT-0357	FX-CJK-XML	atom	PRESENT	PRESENT	PASS	entry=true xml-wellformed=true raw-script-element=false escaped-script-text=true	dist/atom.xml	DIAGNOSTIC
+OUT-0408	FX-FEED-STABLE-ID	rss	STABLE	CHANGED	FAIL	guid=urn:suntory:post:feed-stable-en:en isPermaLink=false expected=urn:post:feed-stable-en	dist/rss.xml	DIAGNOSTIC
+OUT-0409	FX-FEED-STABLE-ID	atom	STABLE	CHANGED	FAIL	atom-id=urn:suntory:post:feed-stable-en:en expected=urn:post:feed-stable-en	dist/atom.xml	DIAGNOSTIC
+OUT-0410	FX-FEED-STABLE-ID	rss	PRESENT	PRESENT	PASS	en-guid=urn:suntory:post:feed-stable-en:en ja-guid=urn:suntory:post:feed-stable-ja:ja distinct=true	dist/rss.xml,dist/ja/rss.xml	DIAGNOSTIC
+OUT-0411	FX-FEED-FALLBACK-ID	rss	STABLE	STABLE	PASS	guid=urn:suntory:post:feed-fallback:en stable-across-rebuild=true contentKey-derived=true	dist/rss.xml,peer rss.xml	DIAGNOSTIC
+OUT-0414	FX-FEED-COLLISION	build	ERROR	PRESENT	FAIL	astro build exit=0 collision-diagnostic=false first-code=CONTENT_PAGES_MISSING (duplicate declaredId accepted silently)	../logs/30-build-neg-dup-id-diag.log	DIAGNOSTIC
+OUT-0005	FX-STATE-PUBLIC	build	PRESENT	PRESENT	PASS	build: observed PRESENT for /posts/hello-world/	dist/posts/hello-world/index.html	DIAGNOSTIC
+OUT-0006	FX-STATE-PUBLIC	html	PRESENT	PRESENT	PASS	html: observed PRESENT for /posts/hello-world/	dist/posts/hello-world/index.html	DIAGNOSTIC
+OUT-0007	FX-STATE-PUBLIC	dev	PRESENT	PRESENT	PASS	dev: observed PRESENT for /posts/hello-world/	../logs/50-dev-single-en.tsv	DIAGNOSTIC
+OUT-0008	FX-STATE-PUBLIC	list	PRESENT	PRESENT	PASS	list: observed PRESENT for /posts/hello-world/	dist/index.html,dist/archive/index.html	DIAGNOSTIC
+OUT-0009	FX-STATE-PUBLIC	taxonomy	PRESENT	PRESENT	PASS	taxonomy: observed PRESENT for /posts/hello-world/	dist/tags/*/index.html	DIAGNOSTIC
+OUT-0010	FX-STATE-PUBLIC	related	PRESENT	ABSENT	FAIL	related: observed ABSENT for /posts/hello-world/	dist/posts/hello-world/index.html	DIAGNOSTIC
+OUT-0011	FX-STATE-PUBLIC	sitemap	PRESENT	PRESENT	PASS	sitemap: observed PRESENT for /posts/hello-world/	dist/sitemap.xml	DIAGNOSTIC
+OUT-0012	FX-STATE-PUBLIC	rss	PRESENT	PRESENT	PASS	rss: observed PRESENT for /posts/hello-world/	dist/rss.xml	DIAGNOSTIC
+OUT-0013	FX-STATE-PUBLIC	atom	PRESENT	PRESENT	PASS	atom: observed PRESENT for /posts/hello-world/	dist/atom.xml	DIAGNOSTIC
+OUT-0014	FX-STATE-PUBLIC	pagefind	PRESENT	ABSENT	FAIL	pagefind: observed ABSENT for /posts/hello-world/	dist/_pagefind	DIAGNOSTIC
+OUT-0015	FX-STATE-PUBLIC	llms_txt	PRESENT	PRESENT	PASS	llms_txt: observed PRESENT for /posts/hello-world/	dist/llms.txt	DIAGNOSTIC
+OUT-0016	FX-STATE-PUBLIC	llms_full	PRESENT	PRESENT	PASS	llms_full: observed PRESENT for /posts/hello-world/	dist/llms-full.txt	DIAGNOSTIC
+OUT-0017	FX-STATE-PUBLIC	mirror	PRESENT	PRESENT	PASS	mirror: observed PRESENT for /posts/hello-world/	dist/posts/hello-world.md	DIAGNOSTIC
+OUT-0018	FX-STATE-PUBLIC	og	PRESENT	ABSENT	FAIL	og: observed ABSENT for /posts/hello-world/	dist/posts/hello-world/index.html	DIAGNOSTIC
+OUT-0019	FX-STATE-PUBLIC	jsonld	PRESENT	PRESENT	PASS	jsonld: observed PRESENT for /posts/hello-world/	dist/posts/hello-world/index.html	DIAGNOSTIC
+OUT-0020	FX-STATE-PUBLIC	index_exports	PRESENT	PRESENT	PASS	index_exports: observed PRESENT for /posts/hello-world/	dist/posts/hello-world/index.html	DIAGNOSTIC
+OUT-0021	FX-STATE-PUBLIC	assets	PRESENT	PRESENT	PASS	assets: observed PRESENT for /posts/hello-world/	dist/posts/hello-world/index.html	DIAGNOSTIC
+OUT-0022	FX-STATE-PUBLIC	logs_cache	ABSENT	ABSENT	PASS	logs_cache: observed ABSENT for /posts/hello-world/	dist inventory	DIAGNOSTIC
+OUT-0023	FX-STATE-PUBLIC	npm_tarball	ABSENT	ABSENT	PASS	npm_tarball: observed ABSENT for /posts/hello-world/	dist inventory	DIAGNOSTIC
+OUT-0024	FX-STATE-PUBLIC	deploy_cache	PRESENT	PRESENT	PASS	deploy_cache: observed PRESENT for /posts/hello-world/	dist/posts/hello-world/index.html	DIAGNOSTIC
+OUT-0025	FX-STATE-UNLISTED	build	PRESENT	PRESENT	PASS	build: observed PRESENT for /posts/unlisted-post/	dist/posts/unlisted-post/index.html	DIAGNOSTIC
+OUT-0026	FX-STATE-UNLISTED	html	PRESENT	PRESENT	PASS	html: observed PRESENT for /posts/unlisted-post/	dist/posts/unlisted-post/index.html	DIAGNOSTIC
+OUT-0027	FX-STATE-UNLISTED	dev	PRESENT	PRESENT	PASS	dev: observed PRESENT for /posts/unlisted-post/	../logs/50-dev-single-en.tsv	DIAGNOSTIC
+OUT-0028	FX-STATE-UNLISTED	list	ABSENT	ABSENT	PASS	list: observed ABSENT for /posts/unlisted-post/	dist/index.html,dist/archive/index.html	DIAGNOSTIC
+OUT-0029	FX-STATE-UNLISTED	taxonomy	ABSENT	ABSENT	PASS	taxonomy: observed ABSENT for /posts/unlisted-post/	dist/tags/*/index.html	DIAGNOSTIC
+OUT-0030	FX-STATE-UNLISTED	related	ABSENT	ABSENT	PASS	related: observed ABSENT for /posts/unlisted-post/	dist/posts/unlisted-post/index.html	DIAGNOSTIC
+OUT-0031	FX-STATE-UNLISTED	sitemap	ABSENT	ABSENT	PASS	sitemap: observed ABSENT for /posts/unlisted-post/	dist/sitemap.xml	DIAGNOSTIC
+OUT-0032	FX-STATE-UNLISTED	rss	ABSENT	ABSENT	PASS	rss: observed ABSENT for /posts/unlisted-post/	dist/rss.xml	DIAGNOSTIC
+OUT-0033	FX-STATE-UNLISTED	atom	ABSENT	ABSENT	PASS	atom: observed ABSENT for /posts/unlisted-post/	dist/atom.xml	DIAGNOSTIC
+OUT-0034	FX-STATE-UNLISTED	pagefind	ABSENT	ABSENT	PASS	pagefind: observed ABSENT for /posts/unlisted-post/	dist/_pagefind	DIAGNOSTIC
+OUT-0035	FX-STATE-UNLISTED	llms_txt	ABSENT	ABSENT	PASS	llms_txt: observed ABSENT for /posts/unlisted-post/	dist/llms.txt	DIAGNOSTIC
+OUT-0036	FX-STATE-UNLISTED	llms_full	ABSENT	ABSENT	PASS	llms_full: observed ABSENT for /posts/unlisted-post/	dist/llms-full.txt	DIAGNOSTIC
+OUT-0037	FX-STATE-UNLISTED	mirror	ABSENT	ABSENT	PASS	mirror: observed ABSENT for /posts/unlisted-post/	dist/posts/unlisted-post.md	DIAGNOSTIC
+OUT-0038	FX-STATE-UNLISTED	og	PRESENT	ABSENT	FAIL	og: observed ABSENT for /posts/unlisted-post/	dist/posts/unlisted-post/index.html	DIAGNOSTIC
+OUT-0039	FX-STATE-UNLISTED	jsonld	ABSENT	PRESENT	FAIL	jsonld: observed PRESENT for /posts/unlisted-post/	dist/posts/unlisted-post/index.html	DIAGNOSTIC
+OUT-0040	FX-STATE-UNLISTED	index_exports	PRESENT	PRESENT	PASS	index_exports: observed PRESENT for /posts/unlisted-post/	dist/posts/unlisted-post/index.html	DIAGNOSTIC
+OUT-0041	FX-STATE-UNLISTED	assets	PRESENT	PRESENT	PASS	assets: observed PRESENT for /posts/unlisted-post/	dist/posts/unlisted-post/index.html	DIAGNOSTIC
+OUT-0042	FX-STATE-UNLISTED	logs_cache	ABSENT	ABSENT	PASS	logs_cache: observed ABSENT for /posts/unlisted-post/	dist inventory	DIAGNOSTIC
+OUT-0043	FX-STATE-UNLISTED	npm_tarball	ABSENT	ABSENT	PASS	npm_tarball: observed ABSENT for /posts/unlisted-post/	dist inventory	DIAGNOSTIC
+OUT-0044	FX-STATE-UNLISTED	deploy_cache	PRESENT	PRESENT	PASS	deploy_cache: observed PRESENT for /posts/unlisted-post/	dist/posts/unlisted-post/index.html	DIAGNOSTIC
+OUT-0045	FX-STATE-NOINDEX	build	PRESENT	PRESENT	PASS	build: observed PRESENT for /posts/noindex-post/	dist/posts/noindex-post/index.html	DIAGNOSTIC
+OUT-0046	FX-STATE-NOINDEX	html	PRESENT	PRESENT	PASS	html: observed PRESENT for /posts/noindex-post/	dist/posts/noindex-post/index.html	DIAGNOSTIC
+OUT-0047	FX-STATE-NOINDEX	dev	PRESENT	PRESENT	PASS	dev: observed PRESENT for /posts/noindex-post/	../logs/50-dev-single-en.tsv	DIAGNOSTIC
+OUT-0048	FX-STATE-NOINDEX	list	ABSENT	ABSENT	PASS	list: observed ABSENT for /posts/noindex-post/	dist/index.html,dist/archive/index.html	DIAGNOSTIC
+OUT-0049	FX-STATE-NOINDEX	taxonomy	CONFLICT	CONFLICT	CONFLICT	frozen matrix and Owner OD-03 disagree; retained verbatim, never a pass or a fail	frozen gate-outcome-coverage row	DIAGNOSTIC
+OUT-0050	FX-STATE-NOINDEX	related	ABSENT	ABSENT	PASS	related: observed ABSENT for /posts/noindex-post/	dist/posts/noindex-post/index.html	DIAGNOSTIC
+OUT-0051	FX-STATE-NOINDEX	sitemap	ABSENT	ABSENT	PASS	sitemap: observed ABSENT for /posts/noindex-post/	dist/sitemap.xml	DIAGNOSTIC
+OUT-0052	FX-STATE-NOINDEX	rss	ABSENT	ABSENT	PASS	rss: observed ABSENT for /posts/noindex-post/	dist/rss.xml	DIAGNOSTIC
+OUT-0053	FX-STATE-NOINDEX	atom	ABSENT	ABSENT	PASS	atom: observed ABSENT for /posts/noindex-post/	dist/atom.xml	DIAGNOSTIC
+OUT-0054	FX-STATE-NOINDEX	pagefind	ABSENT	ABSENT	PASS	pagefind: observed ABSENT for /posts/noindex-post/	dist/_pagefind	DIAGNOSTIC
+OUT-0055	FX-STATE-NOINDEX	llms_txt	ABSENT	ABSENT	PASS	llms_txt: observed ABSENT for /posts/noindex-post/	dist/llms.txt	DIAGNOSTIC
+OUT-0056	FX-STATE-NOINDEX	llms_full	ABSENT	ABSENT	PASS	llms_full: observed ABSENT for /posts/noindex-post/	dist/llms-full.txt	DIAGNOSTIC
+OUT-0057	FX-STATE-NOINDEX	mirror	ABSENT	ABSENT	PASS	mirror: observed ABSENT for /posts/noindex-post/	dist/posts/noindex-post.md	DIAGNOSTIC
+OUT-0058	FX-STATE-NOINDEX	og	PRESENT	ABSENT	FAIL	og: observed ABSENT for /posts/noindex-post/	dist/posts/noindex-post/index.html	DIAGNOSTIC
+OUT-0059	FX-STATE-NOINDEX	jsonld	ABSENT	PRESENT	FAIL	jsonld: observed PRESENT for /posts/noindex-post/	dist/posts/noindex-post/index.html	DIAGNOSTIC
+OUT-0060	FX-STATE-NOINDEX	index_exports	PRESENT	PRESENT	PASS	index_exports: observed PRESENT for /posts/noindex-post/	dist/posts/noindex-post/index.html	DIAGNOSTIC
+OUT-0061	FX-STATE-NOINDEX	assets	PRESENT	PRESENT	PASS	assets: observed PRESENT for /posts/noindex-post/	dist/posts/noindex-post/index.html	DIAGNOSTIC
+OUT-0062	FX-STATE-NOINDEX	logs_cache	ABSENT	ABSENT	PASS	logs_cache: observed ABSENT for /posts/noindex-post/	dist inventory	DIAGNOSTIC
+OUT-0063	FX-STATE-NOINDEX	npm_tarball	ABSENT	ABSENT	PASS	npm_tarball: observed ABSENT for /posts/noindex-post/	dist inventory	DIAGNOSTIC
+OUT-0064	FX-STATE-NOINDEX	deploy_cache	PRESENT	PRESENT	PASS	deploy_cache: observed PRESENT for /posts/noindex-post/	dist/posts/noindex-post/index.html	DIAGNOSTIC
+OUT-0065	FX-STATE-NOINDEX	taxonomy	ABSENT	ABSENT	PASS	taxonomy: observed ABSENT for /posts/noindex-post/	dist/tags/*/index.html	DIAGNOSTIC
+OUT-0086	FX-STATE-DRAFT	build	ABSENT	ABSENT	PASS	build: observed ABSENT for /posts/draft-post/	dist/posts/draft-post/index.html	DIAGNOSTIC
+OUT-0087	FX-STATE-DRAFT	html	ABSENT	ABSENT	PASS	html: observed ABSENT for /posts/draft-post/	dist/posts/draft-post/index.html	DIAGNOSTIC
+OUT-0088	FX-STATE-DRAFT	dev	DEV_ONLY	PRESENT	PASS	dev: observed PRESENT for /posts/draft-post/	../logs/50-dev-single-en.tsv	DIAGNOSTIC
+OUT-0089	FX-STATE-DRAFT	list	ABSENT	ABSENT	PASS	list: observed ABSENT for /posts/draft-post/	dist/index.html,dist/archive/index.html	DIAGNOSTIC
+OUT-0090	FX-STATE-DRAFT	taxonomy	ABSENT	ABSENT	PASS	taxonomy: observed ABSENT for /posts/draft-post/	dist/tags/*/index.html	DIAGNOSTIC
+OUT-0091	FX-STATE-DRAFT	related	ABSENT	ABSENT	PASS	related: observed ABSENT for /posts/draft-post/	dist/posts/draft-post/index.html	DIAGNOSTIC
+OUT-0092	FX-STATE-DRAFT	sitemap	ABSENT	ABSENT	PASS	sitemap: observed ABSENT for /posts/draft-post/	dist/sitemap.xml	DIAGNOSTIC
+OUT-0093	FX-STATE-DRAFT	rss	ABSENT	ABSENT	PASS	rss: observed ABSENT for /posts/draft-post/	dist/rss.xml	DIAGNOSTIC
+OUT-0094	FX-STATE-DRAFT	atom	ABSENT	ABSENT	PASS	atom: observed ABSENT for /posts/draft-post/	dist/atom.xml	DIAGNOSTIC
+OUT-0095	FX-STATE-DRAFT	pagefind	ABSENT	ABSENT	PASS	pagefind: observed ABSENT for /posts/draft-post/	dist/_pagefind	DIAGNOSTIC
+OUT-0096	FX-STATE-DRAFT	llms_txt	ABSENT	ABSENT	PASS	llms_txt: observed ABSENT for /posts/draft-post/	dist/llms.txt	DIAGNOSTIC
+OUT-0097	FX-STATE-DRAFT	llms_full	ABSENT	ABSENT	PASS	llms_full: observed ABSENT for /posts/draft-post/	dist/llms-full.txt	DIAGNOSTIC
+OUT-0098	FX-STATE-DRAFT	mirror	ABSENT	ABSENT	PASS	mirror: observed ABSENT for /posts/draft-post/	dist/posts/draft-post.md	DIAGNOSTIC
+OUT-0099	FX-STATE-DRAFT	og	ABSENT	ABSENT	PASS	og: observed ABSENT for /posts/draft-post/	dist/posts/draft-post/index.html	DIAGNOSTIC
+OUT-0100	FX-STATE-DRAFT	jsonld	ABSENT	ABSENT	PASS	jsonld: observed ABSENT for /posts/draft-post/	dist/posts/draft-post/index.html	DIAGNOSTIC
+OUT-0101	FX-STATE-DRAFT	index_exports	ABSENT	ABSENT	PASS	index_exports: observed ABSENT for /posts/draft-post/	dist/posts/draft-post/index.html	DIAGNOSTIC
+OUT-0102	FX-STATE-DRAFT	assets	ABSENT	ABSENT	PASS	assets: observed ABSENT for /posts/draft-post/	dist/posts/draft-post/index.html	DIAGNOSTIC
+OUT-0103	FX-STATE-DRAFT	logs_cache	ABSENT	ABSENT	PASS	logs_cache: observed ABSENT for /posts/draft-post/	dist inventory	DIAGNOSTIC
+OUT-0104	FX-STATE-DRAFT	npm_tarball	ABSENT	ABSENT	PASS	npm_tarball: observed ABSENT for /posts/draft-post/	dist inventory	DIAGNOSTIC
+OUT-0105	FX-STATE-DRAFT	deploy_cache	PRUNE	ABSENT	PASS	deploy_cache: observed ABSENT for /posts/draft-post/	dist/posts/draft-post/index.html	DIAGNOSTIC
+OUT-0106	FX-STATE-SCHEDULED	build	ABSENT	ABSENT	PASS	build: observed ABSENT for /posts/scheduled-post/	dist/posts/scheduled-post/index.html	DIAGNOSTIC
+OUT-0107	FX-STATE-SCHEDULED	html	ABSENT	ABSENT	PASS	html: observed ABSENT for /posts/scheduled-post/	dist/posts/scheduled-post/index.html	DIAGNOSTIC
+OUT-0108	FX-STATE-SCHEDULED	dev	DEV_ONLY	PRESENT	PASS	dev: observed PRESENT for /posts/scheduled-post/	../logs/50-dev-single-en.tsv	DIAGNOSTIC
+OUT-0109	FX-STATE-SCHEDULED	list	ABSENT	ABSENT	PASS	list: observed ABSENT for /posts/scheduled-post/	dist/index.html,dist/archive/index.html	DIAGNOSTIC
+OUT-0110	FX-STATE-SCHEDULED	taxonomy	ABSENT	ABSENT	PASS	taxonomy: observed ABSENT for /posts/scheduled-post/	dist/tags/*/index.html	DIAGNOSTIC
+OUT-0111	FX-STATE-SCHEDULED	related	ABSENT	ABSENT	PASS	related: observed ABSENT for /posts/scheduled-post/	dist/posts/scheduled-post/index.html	DIAGNOSTIC
+OUT-0112	FX-STATE-SCHEDULED	sitemap	ABSENT	ABSENT	PASS	sitemap: observed ABSENT for /posts/scheduled-post/	dist/sitemap.xml	DIAGNOSTIC
+OUT-0113	FX-STATE-SCHEDULED	rss	ABSENT	ABSENT	PASS	rss: observed ABSENT for /posts/scheduled-post/	dist/rss.xml	DIAGNOSTIC
+OUT-0114	FX-STATE-SCHEDULED	atom	ABSENT	ABSENT	PASS	atom: observed ABSENT for /posts/scheduled-post/	dist/atom.xml	DIAGNOSTIC
+OUT-0115	FX-STATE-SCHEDULED	pagefind	ABSENT	ABSENT	PASS	pagefind: observed ABSENT for /posts/scheduled-post/	dist/_pagefind	DIAGNOSTIC
+OUT-0116	FX-STATE-SCHEDULED	llms_txt	ABSENT	ABSENT	PASS	llms_txt: observed ABSENT for /posts/scheduled-post/	dist/llms.txt	DIAGNOSTIC
+OUT-0117	FX-STATE-SCHEDULED	llms_full	ABSENT	ABSENT	PASS	llms_full: observed ABSENT for /posts/scheduled-post/	dist/llms-full.txt	DIAGNOSTIC
+OUT-0118	FX-STATE-SCHEDULED	mirror	ABSENT	ABSENT	PASS	mirror: observed ABSENT for /posts/scheduled-post/	dist/posts/scheduled-post.md	DIAGNOSTIC
+OUT-0119	FX-STATE-SCHEDULED	og	ABSENT	ABSENT	PASS	og: observed ABSENT for /posts/scheduled-post/	dist/posts/scheduled-post/index.html	DIAGNOSTIC
+OUT-0120	FX-STATE-SCHEDULED	jsonld	ABSENT	ABSENT	PASS	jsonld: observed ABSENT for /posts/scheduled-post/	dist/posts/scheduled-post/index.html	DIAGNOSTIC
+OUT-0121	FX-STATE-SCHEDULED	index_exports	ABSENT	ABSENT	PASS	index_exports: observed ABSENT for /posts/scheduled-post/	dist/posts/scheduled-post/index.html	DIAGNOSTIC
+OUT-0122	FX-STATE-SCHEDULED	assets	ABSENT	ABSENT	PASS	assets: observed ABSENT for /posts/scheduled-post/	dist/posts/scheduled-post/index.html	DIAGNOSTIC
+OUT-0123	FX-STATE-SCHEDULED	logs_cache	ABSENT	ABSENT	PASS	logs_cache: observed ABSENT for /posts/scheduled-post/	dist inventory	DIAGNOSTIC
+OUT-0124	FX-STATE-SCHEDULED	npm_tarball	ABSENT	ABSENT	PASS	npm_tarball: observed ABSENT for /posts/scheduled-post/	dist inventory	DIAGNOSTIC
+OUT-0125	FX-STATE-SCHEDULED	deploy_cache	PRUNE	ABSENT	PASS	deploy_cache: observed ABSENT for /posts/scheduled-post/	dist/posts/scheduled-post/index.html	DIAGNOSTIC
+OUT-0126	FX-STATE-EXPIRED	build	ABSENT	ABSENT	PASS	build: observed ABSENT for /posts/expired-post/	dist/posts/expired-post/index.html	DIAGNOSTIC
+OUT-0127	FX-STATE-EXPIRED	html	ABSENT	ABSENT	PASS	html: observed ABSENT for /posts/expired-post/	dist/posts/expired-post/index.html	DIAGNOSTIC
+OUT-0128	FX-STATE-EXPIRED	dev	DEV_ONLY	PRESENT	PASS	dev: observed PRESENT for /posts/expired-post/	../logs/50-dev-single-en.tsv	DIAGNOSTIC
+OUT-0129	FX-STATE-EXPIRED	list	ABSENT	ABSENT	PASS	list: observed ABSENT for /posts/expired-post/	dist/index.html,dist/archive/index.html	DIAGNOSTIC
+OUT-0130	FX-STATE-EXPIRED	taxonomy	ABSENT	ABSENT	PASS	taxonomy: observed ABSENT for /posts/expired-post/	dist/tags/*/index.html	DIAGNOSTIC
+OUT-0131	FX-STATE-EXPIRED	related	ABSENT	ABSENT	PASS	related: observed ABSENT for /posts/expired-post/	dist/posts/expired-post/index.html	DIAGNOSTIC
+OUT-0132	FX-STATE-EXPIRED	sitemap	ABSENT	ABSENT	PASS	sitemap: observed ABSENT for /posts/expired-post/	dist/sitemap.xml	DIAGNOSTIC
+OUT-0133	FX-STATE-EXPIRED	rss	ABSENT	ABSENT	PASS	rss: observed ABSENT for /posts/expired-post/	dist/rss.xml	DIAGNOSTIC
+OUT-0134	FX-STATE-EXPIRED	atom	ABSENT	ABSENT	PASS	atom: observed ABSENT for /posts/expired-post/	dist/atom.xml	DIAGNOSTIC
+OUT-0135	FX-STATE-EXPIRED	pagefind	ABSENT	ABSENT	PASS	pagefind: observed ABSENT for /posts/expired-post/	dist/_pagefind	DIAGNOSTIC
+OUT-0136	FX-STATE-EXPIRED	llms_txt	ABSENT	ABSENT	PASS	llms_txt: observed ABSENT for /posts/expired-post/	dist/llms.txt	DIAGNOSTIC
+OUT-0137	FX-STATE-EXPIRED	llms_full	ABSENT	ABSENT	PASS	llms_full: observed ABSENT for /posts/expired-post/	dist/llms-full.txt	DIAGNOSTIC
+OUT-0138	FX-STATE-EXPIRED	mirror	ABSENT	ABSENT	PASS	mirror: observed ABSENT for /posts/expired-post/	dist/posts/expired-post.md	DIAGNOSTIC
+OUT-0139	FX-STATE-EXPIRED	og	ABSENT	ABSENT	PASS	og: observed ABSENT for /posts/expired-post/	dist/posts/expired-post/index.html	DIAGNOSTIC
+OUT-0140	FX-STATE-EXPIRED	jsonld	ABSENT	ABSENT	PASS	jsonld: observed ABSENT for /posts/expired-post/	dist/posts/expired-post/index.html	DIAGNOSTIC
+OUT-0141	FX-STATE-EXPIRED	index_exports	ABSENT	ABSENT	PASS	index_exports: observed ABSENT for /posts/expired-post/	dist/posts/expired-post/index.html	DIAGNOSTIC
+OUT-0142	FX-STATE-EXPIRED	assets	ABSENT	ABSENT	PASS	assets: observed ABSENT for /posts/expired-post/	dist/posts/expired-post/index.html	DIAGNOSTIC
+OUT-0143	FX-STATE-EXPIRED	logs_cache	ABSENT	ABSENT	PASS	logs_cache: observed ABSENT for /posts/expired-post/	dist inventory	DIAGNOSTIC
+OUT-0144	FX-STATE-EXPIRED	npm_tarball	ABSENT	ABSENT	PASS	npm_tarball: observed ABSENT for /posts/expired-post/	dist inventory	DIAGNOSTIC
+OUT-0145	FX-STATE-EXPIRED	deploy_cache	PRUNE	ABSENT	PASS	deploy_cache: observed ABSENT for /posts/expired-post/	dist/posts/expired-post/index.html	DIAGNOSTIC
+OUT-0351	FX-MARKDOWN-EXT	html	PRESENT	PRESENT	PASS	page=true literal-container-text-retained=true math-or-mermaid-degraded=true	dist/posts/markdown-extensions/index.html	DIAGNOSTIC
+OUT-0352	FX-MARKDOWN-EXT	rss	PRESENT	PRESENT	PASS	item=true raw-container=false xml-wellformed=true	dist/rss.xml	DIAGNOSTIC
+OUT-0353	FX-MARKDOWN-EXT	mirror	PRESENT	PRESENT	FAIL	mirror=true raw-container=true	dist/posts/markdown-extensions.md	DIAGNOSTIC
+OUT-0206	FX-STATE-FUTURE-UNLISTED	build	ABSENT	ABSENT	PASS	build: observed ABSENT for /posts/future-unlisted/	dist/posts/future-unlisted/index.html	DIAGNOSTIC
+OUT-0207	FX-STATE-FUTURE-UNLISTED	html	ABSENT	ABSENT	PASS	html: observed ABSENT for /posts/future-unlisted/	dist/posts/future-unlisted/index.html	DIAGNOSTIC
+OUT-0208	FX-STATE-FUTURE-UNLISTED	dev	DEV_ONLY	PRESENT	PASS	dev: observed PRESENT for /posts/future-unlisted/	../logs/50-dev-state-combos.tsv	DIAGNOSTIC
+OUT-0209	FX-STATE-FUTURE-UNLISTED	list	ABSENT	ABSENT	PASS	list: observed ABSENT for /posts/future-unlisted/	dist/index.html,dist/archive/index.html	DIAGNOSTIC
+OUT-0210	FX-STATE-FUTURE-UNLISTED	taxonomy	ABSENT	ABSENT	PASS	taxonomy: observed ABSENT for /posts/future-unlisted/	dist/tags/*/index.html	DIAGNOSTIC
+OUT-0211	FX-STATE-FUTURE-UNLISTED	related	ABSENT	ABSENT	PASS	related: observed ABSENT for /posts/future-unlisted/	dist/posts/future-unlisted/index.html	DIAGNOSTIC
+OUT-0212	FX-STATE-FUTURE-UNLISTED	sitemap	ABSENT	ABSENT	PASS	sitemap: observed ABSENT for /posts/future-unlisted/	dist/sitemap.xml	DIAGNOSTIC
+OUT-0213	FX-STATE-FUTURE-UNLISTED	rss	ABSENT	ABSENT	PASS	rss: observed ABSENT for /posts/future-unlisted/	dist/rss.xml	DIAGNOSTIC
+OUT-0214	FX-STATE-FUTURE-UNLISTED	atom	ABSENT	ABSENT	PASS	atom: observed ABSENT for /posts/future-unlisted/	dist/atom.xml	DIAGNOSTIC
+OUT-0215	FX-STATE-FUTURE-UNLISTED	pagefind	ABSENT	ABSENT	PASS	pagefind: observed ABSENT for /posts/future-unlisted/	dist/_pagefind	DIAGNOSTIC
+OUT-0216	FX-STATE-FUTURE-UNLISTED	llms_txt	ABSENT	ABSENT	PASS	llms_txt: observed ABSENT for /posts/future-unlisted/	dist/llms.txt	DIAGNOSTIC
+OUT-0217	FX-STATE-FUTURE-UNLISTED	llms_full	ABSENT	ABSENT	PASS	llms_full: observed ABSENT for /posts/future-unlisted/	dist/llms-full.txt	DIAGNOSTIC
+OUT-0218	FX-STATE-FUTURE-UNLISTED	mirror	ABSENT	ABSENT	PASS	mirror: observed ABSENT for /posts/future-unlisted/	dist/posts/future-unlisted.md	DIAGNOSTIC
+OUT-0219	FX-STATE-FUTURE-UNLISTED	og	ABSENT	ABSENT	PASS	og: observed ABSENT for /posts/future-unlisted/	dist/posts/future-unlisted/index.html	DIAGNOSTIC
+OUT-0220	FX-STATE-FUTURE-UNLISTED	jsonld	ABSENT	ABSENT	PASS	jsonld: observed ABSENT for /posts/future-unlisted/	dist/posts/future-unlisted/index.html	DIAGNOSTIC
+OUT-0221	FX-STATE-FUTURE-UNLISTED	index_exports	ABSENT	ABSENT	PASS	index_exports: observed ABSENT for /posts/future-unlisted/	dist/posts/future-unlisted/index.html	DIAGNOSTIC
+OUT-0222	FX-STATE-FUTURE-UNLISTED	assets	ABSENT	ABSENT	PASS	assets: observed ABSENT for /posts/future-unlisted/	dist/posts/future-unlisted/index.html	DIAGNOSTIC
+OUT-0223	FX-STATE-FUTURE-UNLISTED	logs_cache	ABSENT	ABSENT	PASS	logs_cache: observed ABSENT for /posts/future-unlisted/	dist inventory	DIAGNOSTIC
+OUT-0224	FX-STATE-FUTURE-UNLISTED	npm_tarball	ABSENT	ABSENT	PASS	npm_tarball: observed ABSENT for /posts/future-unlisted/	dist inventory	DIAGNOSTIC
+OUT-0225	FX-STATE-FUTURE-UNLISTED	deploy_cache	PRUNE	ABSENT	PASS	deploy_cache: observed ABSENT for /posts/future-unlisted/	dist/posts/future-unlisted/index.html	DIAGNOSTIC
+OUT-0380	FX-TZ-BARE-DATE	build	PRESENT	PRESENT	PASS	bare 2026-11-01 in Asia/Tokyo -> rss pubDate=Sat, 31 Oct 2026 15:00:00 GMT expected Sat, 31 Oct 2026 15:00:00 GMT	dist/rss.xml	DIAGNOSTIC
+OUT-0381	FX-TZ-EXPLICIT-INSTANT	build	PRESENT	PRESENT	PASS	explicit 2026-11-01T00:00:00Z -> rss pubDate=Sun, 01 Nov 2026 00:00:00 GMT expected Sun, 01 Nov 2026 00:00:00 GMT	dist/rss.xml	DIAGNOSTIC
+OUT-0382	FX-TZ-EXPIRY-BOUNDARY	html	PRESENT	PRESENT	PASS	expiresAt 2026-12-01 local end-of-day 2026-12-01T15:00:00Z is after build instant 2026-12-01T00:00:00Z; page present=true	dist/posts/expiry-not-expired/index.html	DIAGNOSTIC
+OUT-0383	FX-TZ-EXPIRY-EXPIRED	html	ABSENT	ABSENT	PASS	expiresAt 2026-11-30 local end-of-day 2026-11-30T15:00:00Z is before build instant; page present=false	dist/posts/expiry-expired/index.html	DIAGNOSTIC
+OUT-0384	FX-TZ-EXPIRY-EXPIRED	sitemap	ABSENT	ABSENT	PASS	expired entry in sitemap=false	dist/sitemap.xml	DIAGNOSTIC
+OUT-0412	FX-FEED-RENAME	rss	STABLE	STABLE	PASS	v1-guid=urn:suntory:post:post-alpha:en v2-guid=urn:suntory:post:post-alpha:en stable=true link-changed=true	dist/rss.xml,peer rss.xml	DIAGNOSTIC
+OUT-0421	FX-TRANS-V2	rss	STABLE	STABLE	PASS	v1-guid=urn:suntory:post:post-alpha:en v2-guid=urn:suntory:post:post-alpha:en stable=true link-changed=true	dist/rss.xml,peer rss.xml	DIAGNOSTIC
+OUT-0413	FX-FEED-MOVE	rss	CHANGED	CHANGED	PASS	original-guid=urn:suntory:post:epsilon:en moved-guid=urn:suntory:post:nested/epsilon:en changed=true (no declaredId; identity is path-derived)	dist/rss.xml,move-probe rss.xml	DIAGNOSTIC
+OUT-0422	FX-TRANS-V3	sitemap	ABSENT	ABSENT	PASS	gamma=false delta=false beta=false epsilon=true	dist/sitemap.xml	DIAGNOSTIC

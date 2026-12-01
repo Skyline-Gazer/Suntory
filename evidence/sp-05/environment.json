@@ -1,0 +1,35 @@
+{
+  "task": "THEB-9",
+  "gate": "SP-05",
+  "agent": "Suntory Executor",
+  "os": "Linux 7.0.0-44-generic",
+  "platform": "linux",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "python": "3.14.4",
+  "astro": "7.4.13",
+  "theme_version_installed": "0.0.0-poc.5",
+  "package_manager": "npm (per-consumer package.json; packed file: dependency)",
+  "network": "npm registry reachable for astro 7.4.13 install; site builds are offline after install",
+  "product_baseline": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "branch": "sp-05-poc",
+  "worktree_layout": {
+    "repo": "workdir/Suntory",
+    "scratch": "workdir/scratch/sp05-work",
+    "fixture": "workdir/scratch/q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture",
+    "candidate": "workdir/scratch/q-pkg/docs/evidence/2026-12-01-shared-poc-candidates",
+    "tmpdir": "workdir/scratch/sp05-work/tmp (disk-backed; /tmp is tmpfs and was under pressure)"
+  },
+  "frozen_input_digests": {
+    "candidate_c1_sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+    "candidate_c1_bytes": 17827,
+    "fixture_tree_sha256": "3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5",
+    "fixture_sums_sha256": "cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2",
+    "qsp_scanner": "not provided; register declares security_acceptance_binding=NONE"
+  },
+  "determinism_notes": [
+    "site URL is the fixed https://poc.example.com",
+    "builds run with an empty consumer src/ except the content.config.ts shim supplied by the harness",
+    "dev-server probes bind 127.0.0.1 on an ephemeral port and are killed after probing"
+  ]
+}

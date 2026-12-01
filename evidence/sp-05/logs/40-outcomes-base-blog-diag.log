@@ -1,0 +1,9 @@
++ node /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/Suntory/evidence/sp-05/harness/check-outcomes.mjs --site base-blog --dist /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/scratch/sp05-work/dists/base-blog-diag --build-exit 0 --log /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/Suntory/evidence/sp-05/logs/30-build-base-blog-diag.log --out /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/Suntory/evidence/sp-05/outcomes/base-blog-diag.tsv --mode DIAGNOSTIC --fixtures FX-LANG-BASE,FX-ROBOTS-BASE,FX-BASE-URLS --expected /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/Suntory/evidence/sp-05/frozen-rows/expected-outcomes-SP-05.tsv --base /blog/
+base-blog DIAGNOSTIC: 6 rows -> evidence/sp-05/outcomes/base-blog-diag.tsv
+  PASS	OUT-0335	sitemap	PRESENT	PRESENT
+  PASS	OUT-0336	rss	PRESENT	PRESENT
+  FAIL	OUT-0404	robots	PRESENT	ABSENT
+  FAIL	OUT-0405	html	PRESENT	PRESENT
+  PASS	OUT-0406	sitemap	PRESENT	PRESENT
+  PASS	OUT-0407	logs_cache	ABSENT	ABSENT
+exit=0

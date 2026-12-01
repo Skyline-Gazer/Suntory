@@ -1,0 +1,7 @@
+outcome_id	fixture_id	surface	expectation	observed	verdict	detail	evidence	mode
+OUT-0356	FX-CJK-XML	rss	PRESENT	PRESENT	PASS	entry=true xml-wellformed=true raw-script-element=false escaped-script-text=true	dist/rss.xml	DIAGNOSTIC
+OUT-0357	FX-CJK-XML	atom	PRESENT	PRESENT	PASS	entry=true xml-wellformed=true raw-script-element=false escaped-script-text=true	dist/atom.xml	DIAGNOSTIC
+OUT-0408	FX-FEED-STABLE-ID	rss	STABLE	CHANGED	FAIL	guid=urn:suntory:post:feed-stable-en:en isPermaLink=false expected=urn:post:feed-stable-en	dist/rss.xml	DIAGNOSTIC
+OUT-0409	FX-FEED-STABLE-ID	atom	STABLE	CHANGED	FAIL	atom-id=urn:suntory:post:feed-stable-en:en expected=urn:post:feed-stable-en	dist/atom.xml	DIAGNOSTIC
+OUT-0410	FX-FEED-STABLE-ID	rss	PRESENT	PRESENT	PASS	en-guid=urn:suntory:post:feed-stable-en:en ja-guid=urn:suntory:post:feed-stable-ja:ja distinct=true	dist/rss.xml,dist/ja/rss.xml	DIAGNOSTIC
+OUT-0411	FX-FEED-FALLBACK-ID	rss	STABLE	STABLE	PASS	guid=urn:suntory:post:feed-fallback:en stable-across-rebuild=true contentKey-derived=true	dist/rss.xml,peer rss.xml	DIAGNOSTIC

@@ -1,0 +1,13 @@
++ node /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/Suntory/evidence/sp-05/harness/controls.mjs --out /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/Suntory/evidence/sp-05/controls/controls.tsv
+10 controls, 0 missed
+  PASS	CTRL-BASE-LOC	sitemap loc outside /blog/ is flagged
+  PASS	CTRL-BASE-LOC-NEG	base-aware sitemap is not falsely flagged
+  PASS	CTRL-BASE-LEAK	base-less public URL in text is flagged
+  PASS	CTRL-XML-INJECT	raw script element in a feed item is detected
+  PASS	CTRL-XML-ESCAPED	escaped script text stays well-formed and un-injected
+  PASS	CTRL-STABLE-ID	identity comparison detects a changed GUID
+  PASS	CTRL-ROBOTS-ABSENT	missing robots.txt is reported absent
+  PASS	CTRL-LOGS-CACHE	build log in the deploy output is flagged
+  PASS	CTRL-OG	HTML without og:title is flagged
+  PASS	CTRL-TZ	wrong bare-date instant is flagged
+exit=0

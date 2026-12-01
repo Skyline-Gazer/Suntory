@@ -1,0 +1,9 @@
++ node /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/Suntory/evidence/sp-05/harness/check-outcomes.mjs --site multi-en-ja --dist /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/scratch/sp05-work/dists/multi-en-ja-diag --build-exit 0 --log /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/Suntory/evidence/sp-05/logs/30-build-multi-en-ja-diag.log --out /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/Suntory/evidence/sp-05/outcomes/multi-en-ja-diag.tsv --mode DIAGNOSTIC --fixtures FX-CJK-XML,FX-FEED-STABLE-ID,FX-FEED-FALLBACK-ID --expected /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/Suntory/evidence/sp-05/frozen-rows/expected-outcomes-SP-05.tsv --peer-dist /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-9-0026e701f57b/workdir/scratch/sp05-work/dists/multi-en-ja-diag-2
+multi-en-ja DIAGNOSTIC: 6 rows -> evidence/sp-05/outcomes/multi-en-ja-diag.tsv
+  PASS	OUT-0356	rss	PRESENT	PRESENT
+  PASS	OUT-0357	atom	PRESENT	PRESENT
+  FAIL	OUT-0408	rss	STABLE	CHANGED
+  FAIL	OUT-0409	atom	STABLE	CHANGED
+  PASS	OUT-0410	rss	PRESENT	PRESENT
+  PASS	OUT-0411	rss	STABLE	STABLE
+exit=0

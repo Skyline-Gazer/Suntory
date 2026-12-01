@@ -1,0 +1,28 @@
+fixture_id	family	site	path	kind	scenario	status	gates	notes	executable
+FX-LANG-BASE	locale	base-blog	sites/base-blog	site-tree	base /blog/ deployment	APPROVED	SP-04,SP-05		YES
+FX-MARKDOWN-EXT	markdown	single-en	sites/single-en/content/posts/markdown-extensions.md	content-entry	callout, math and mermaid degradation	APPROVED	SP-05,SP-06		YES
+FX-CJK	cjk	cjk-zh-ja	sites/cjk-zh-ja	site-tree	zh + ja CJK content and search isolation	APPROVED	SP-03,SP-04,SP-05		YES
+FX-CJK-XML	cjk	multi-en-ja	sites/multi-en-ja/content/en/posts/xml-escape.md	content-entry	XML escaping in title and body	APPROVED	SP-05,SP-06		YES
+FX-STATE-PUBLIC	state	single-en	sites/single-en/content/posts/hello-world.md	content-entry	public	APPROVED	SP-02,SP-05,SP-06,SP-10		YES
+FX-STATE-UNLISTED	state	single-en	sites/single-en/content/posts/unlisted-post.md	content-entry	public_unlisted	APPROVED	SP-05,SP-06,SP-10		YES
+FX-STATE-NOINDEX	state	single-en	sites/single-en/content/posts/noindex-post.md	content-entry	public_noindex	APPROVED	SP-05,SP-06,SP-10		YES
+FX-STATE-DRAFT	state	single-en	sites/single-en/content/posts/draft-post.md	content-entry	draft	APPROVED	SP-05,SP-10,SP-12		YES
+FX-STATE-SCHEDULED	state	single-en	sites/single-en/content/posts/scheduled-post.md	content-entry	scheduled	APPROVED	SP-05,SP-10		YES
+FX-STATE-EXPIRED	state	single-en	sites/single-en/content/posts/expired-post.md	content-entry	expired	APPROVED	SP-05,SP-07-BASE,SP-10		YES
+FX-STATE-FUTURE-UNLISTED	state	state-combos	sites/state-combos/content/posts/future-unlisted.md	content-entry	future_unlisted	APPROVED	SP-05,SP-10		YES
+FX-TZ-BARE-DATE	timezone	timezone-tokyo	sites/timezone-tokyo/content/posts/bare-date.md	content-entry	bare date interpreted in Asia/Tokyo	APPROVED	SP-05,SP-10		YES
+FX-TZ-EXPLICIT-INSTANT	timezone	timezone-tokyo	sites/timezone-tokyo/content/posts/explicit-utc.md	content-entry	explicit timestamp preserves the instant	APPROVED	SP-05,SP-10		YES
+FX-TZ-EXPIRY-BOUNDARY	timezone	timezone-tokyo	sites/timezone-tokyo/content/posts/expiry-not-expired.md	content-entry	local end-of-day expiry after the build instant	APPROVED	SP-05,SP-10		YES
+FX-TZ-EXPIRY-EXPIRED	timezone	timezone-tokyo	sites/timezone-tokyo/content/posts/expiry-expired.md	content-entry	local end-of-day expiry before the build instant	APPROVED	SP-05,SP-10		YES
+FX-FEED-LEGACY-GUID	feed	feed-migration	sites/feed-migration	site-tree	legacy URL GUID migration input	APPROVED	SP-05	serializer-dependent behavior NOT_VERIFIED	YES
+FX-ROBOTS-BASE	base	base-blog	sites/base-blog	site-tree	base-aware robots and /_astro/ crawl allowance	APPROVED	SP-05		YES
+FX-BASE-URLS	base	base-blog	sites/base-blog	site-tree	all absolute URLs under /blog/	APPROVED	SP-04,SP-05		YES
+FX-FEED-STABLE-ID	feed	multi-en-ja	sites/multi-en-ja/content/en/posts/feed-declared.md	content-entry	declaredId stable feed identity	APPROVED	SP-05	ICR-OD-09 option B	YES
+FX-FEED-FALLBACK-ID	feed	multi-en-ja	sites/multi-en-ja/content/en/posts/feed-fallback.md	content-entry	deterministic fallback feed identity	APPROVED	SP-05		YES
+FX-FEED-RENAME	feed	trans-v2	sites/trans-v2/content/posts/alpha.md	content-entry	feed identity across slug rename	APPROVED	SP-05		YES
+FX-FEED-MOVE	feed	trans-v3	sites/trans-v3/content/posts/epsilon.md	content-entry	feed identity across path move without declaredId	APPROVED	SP-05	new ID unless declaredId	YES
+FX-FEED-COLLISION	feed	neg-dup-id	sites/neg-dup-id	site-tree	per-locale stable feed ID collision	APPROVED	SP-05	fatal	YES
+FX-TRANS-V1	transition	trans-v1	sites/trans-v1	site-tree	baseline publication	APPROVED	SP-04,SP-05,SP-06,SP-07-BASE,SP-10		YES
+FX-TRANS-V2	transition	trans-v2	sites/trans-v2	site-tree	rename, unlist, delete, add	APPROVED	SP-04,SP-05,SP-06,SP-07-BASE,SP-10		YES
+FX-TRANS-V3	transition	trans-v3	sites/trans-v3	site-tree	delete, noindex, private, undeclared add	APPROVED	SP-04,SP-05,SP-06,SP-07-BASE,SP-10		YES
+FX-SENTINEL-SURFACES	sentinel	single-en	sites/single-en/content/posts/hello-world.md	content-entry	surface-specific positive sentinels	APPROVED	SP-05,SP-06,SP-10		YES

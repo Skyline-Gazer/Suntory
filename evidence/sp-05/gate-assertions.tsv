@@ -1,0 +1,8 @@
+PASS	gate-binding-count	frozen binding_outcomes=167 observed=167	gate-coverage-SP-05.tsv
+PASS	gate-conflict-count	frozen conflict_outcomes=1 observed=1	gate-coverage-SP-05.tsv
+PASS	gate-not-verified-count	frozen not_verified_outcomes=1 observed=1	gate-coverage-SP-05.tsv
+PASS	evidence-integrity	every frozen gate row has one consistent observation	outcome-coverage.tsv
+PASS	required-fixture-consumption	fixture-consumption rows=25 unique=25 required=25	fixture-consumption.tsv
+PASS	diagnostic-outcome-count	diagnostic rows=169 frozen rows=169	outcome-coverage-diagnostic.tsv
+PASS	verdict-derivation	verdict FAIL derived from binding rows pass=9 fail=5 not_verified=153 integrity-problems=0	outcome-coverage.tsv
+FAIL	gate-sp05-acceptance	GATE_ACCEPTANCE SP-05: FAIL (binding: pass=9 fail=5 not_verified=153; approved-not-verified=1; conflict=1; diagnostic(non-binding): pass=153 fail=14 not_verified=1)	gate-verdicts.tsv

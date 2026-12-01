@@ -1,0 +1,88 @@
+PASS	frozen-qpkg-sums	SHA256SUMS: all entries OK (271)	logs/00-qpkg-sha256sums.log
+PASS	frozen-fixture-sums	SHA256SUMS: all entries OK (671)	logs/01-fixture-sums.log
+PASS	frozen-fixture-sums-digest	SHA256SUMS sha256=cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	logs/01-fixture-sums.log
+PASS	frozen-fixture-tree-digest	tree digest 3caa8c1e... files=642 symlinks=5	logs/02-fixture-tree-digest.log
+PASS	frozen-c1-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	logs/03-c1-sha256.log
+PASS	frozen-product-baseline	HEAD=f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2	logs/04-baseline.txt
+PASS	frozen-gate-rows	gate-outcome-coverage SP-05 rows=169	frozen-rows/gate-outcome-coverage-SP-05.tsv
+NOT_VERIFIED	frozen-qsp-scanner	Q-SP tree not provided; SP-05 register row declares security_acceptance_binding=NONE	-
+PASS	install-single-en	packed install exit=0	logs/20-install-single-en.log
+PASS	installed-version-single-en	0.0.0-poc.5	logs/20-install-single-en.log
+PASS	map-single-en-binding	fixture dialect mapped to C1 SPEC	mapping/single-en-binding.tsv
+FAIL	build-single-en-binding	astro build exit=1	logs/30-build-single-en-binding.log
+PASS	map-single-en-diag	fixture dialect mapped to C1 SPEC	mapping/single-en-diag.tsv
+PASS	build-single-en-diag	astro build exit=0	logs/30-build-single-en-diag.log
+PASS	install-multi-en-ja	packed install exit=0	logs/20-install-multi-en-ja.log
+PASS	installed-version-multi-en-ja	0.0.0-poc.5	logs/20-install-multi-en-ja.log
+PASS	map-multi-en-ja-binding	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-binding.tsv
+FAIL	build-multi-en-ja-binding	astro build exit=1	logs/30-build-multi-en-ja-binding.log
+PASS	map-multi-en-ja-diag	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-diag.tsv
+PASS	build-multi-en-ja-diag	astro build exit=0	logs/30-build-multi-en-ja-diag.log
+PASS	install-base-blog	packed install exit=0	logs/20-install-base-blog.log
+PASS	installed-version-base-blog	0.0.0-poc.5	logs/20-install-base-blog.log
+PASS	map-base-blog-binding	fixture dialect mapped to C1 SPEC	mapping/base-blog-binding.tsv
+FAIL	build-base-blog-binding	astro build exit=1	logs/30-build-base-blog-binding.log
+PASS	map-base-blog-diag	fixture dialect mapped to C1 SPEC	mapping/base-blog-diag.tsv
+PASS	build-base-blog-diag	astro build exit=0	logs/30-build-base-blog-diag.log
+PASS	install-cjk-zh-ja	packed install exit=0	logs/20-install-cjk-zh-ja.log
+PASS	installed-version-cjk-zh-ja	0.0.0-poc.5	logs/20-install-cjk-zh-ja.log
+PASS	map-cjk-zh-ja-binding	fixture dialect mapped to C1 SPEC	mapping/cjk-zh-ja-binding.tsv
+FAIL	build-cjk-zh-ja-binding	astro build exit=1	logs/30-build-cjk-zh-ja-binding.log
+PASS	map-cjk-zh-ja-diag	fixture dialect mapped to C1 SPEC	mapping/cjk-zh-ja-diag.tsv
+PASS	build-cjk-zh-ja-diag	astro build exit=0	logs/30-build-cjk-zh-ja-diag.log
+PASS	install-feed-migration	packed install exit=0	logs/20-install-feed-migration.log
+PASS	installed-version-feed-migration	0.0.0-poc.5	logs/20-install-feed-migration.log
+PASS	map-feed-migration-binding	fixture dialect mapped to C1 SPEC	mapping/feed-migration-binding.tsv
+PASS	build-feed-migration-binding	astro build exit=0	logs/30-build-feed-migration-binding.log
+PASS	map-feed-migration-diag	fixture dialect mapped to C1 SPEC	mapping/feed-migration-diag.tsv
+PASS	build-feed-migration-diag	astro build exit=0	logs/30-build-feed-migration-diag.log
+PASS	install-trans-v1	packed install exit=0	logs/20-install-trans-v1.log
+PASS	installed-version-trans-v1	0.0.0-poc.5	logs/20-install-trans-v1.log
+PASS	map-trans-v1-binding	fixture dialect mapped to C1 SPEC	mapping/trans-v1-binding.tsv
+PASS	build-trans-v1-binding	astro build exit=0	logs/30-build-trans-v1-binding.log
+PASS	map-trans-v1-diag	fixture dialect mapped to C1 SPEC	mapping/trans-v1-diag.tsv
+PASS	build-trans-v1-diag	astro build exit=0	logs/30-build-trans-v1-diag.log
+PASS	install-trans-v2	packed install exit=0	logs/20-install-trans-v2.log
+PASS	installed-version-trans-v2	0.0.0-poc.5	logs/20-install-trans-v2.log
+PASS	map-trans-v2-binding	fixture dialect mapped to C1 SPEC	mapping/trans-v2-binding.tsv
+PASS	build-trans-v2-binding	astro build exit=0	logs/30-build-trans-v2-binding.log
+PASS	map-trans-v2-diag	fixture dialect mapped to C1 SPEC	mapping/trans-v2-diag.tsv
+PASS	build-trans-v2-diag	astro build exit=0	logs/30-build-trans-v2-diag.log
+PASS	install-trans-v3	packed install exit=0	logs/20-install-trans-v3.log
+PASS	installed-version-trans-v3	0.0.0-poc.5	logs/20-install-trans-v3.log
+PASS	map-trans-v3-binding	fixture dialect mapped to C1 SPEC	mapping/trans-v3-binding.tsv
+PASS	build-trans-v3-binding	astro build exit=0	logs/30-build-trans-v3-binding.log
+PASS	map-trans-v3-diag	fixture dialect mapped to C1 SPEC	mapping/trans-v3-diag.tsv
+PASS	build-trans-v3-diag	astro build exit=0	logs/30-build-trans-v3-diag.log
+PASS	install-neg-dup-id	packed install exit=0	logs/20-install-neg-dup-id.log
+PASS	installed-version-neg-dup-id	0.0.0-poc.5	logs/20-install-neg-dup-id.log
+PASS	map-neg-dup-id-binding	fixture dialect mapped to C1 SPEC	mapping/neg-dup-id-binding.tsv
+PASS	build-neg-dup-id-binding	astro build exit=0	logs/30-build-neg-dup-id-binding.log
+PASS	map-neg-dup-id-diag	fixture dialect mapped to C1 SPEC	mapping/neg-dup-id-diag.tsv
+PASS	build-neg-dup-id-diag	astro build exit=0	logs/30-build-neg-dup-id-diag.log
+PASS	install-state-combos	packed install exit=0	logs/20-install-state-combos.log
+PASS	installed-version-state-combos	0.0.0-poc.5	logs/20-install-state-combos.log
+PASS	map-state-combos-binding	fixture dialect mapped to C1 SPEC	mapping/state-combos-binding.tsv
+FAIL	build-state-combos-binding	astro build exit=1	logs/30-build-state-combos-binding.log
+PASS	map-state-combos-diag	fixture dialect mapped to C1 SPEC	mapping/state-combos-diag.tsv
+PASS	build-state-combos-diag	astro build exit=0	logs/30-build-state-combos-diag.log
+PASS	install-timezone-tokyo	packed install exit=0	logs/20-install-timezone-tokyo.log
+PASS	installed-version-timezone-tokyo	0.0.0-poc.5	logs/20-install-timezone-tokyo.log
+PASS	map-timezone-tokyo-binding	fixture dialect mapped to C1 SPEC	mapping/timezone-tokyo-binding.tsv
+PASS	build-timezone-tokyo-binding	astro build exit=0	logs/30-build-timezone-tokyo-binding.log
+PASS	map-timezone-tokyo-diag	fixture dialect mapped to C1 SPEC	mapping/timezone-tokyo-diag.tsv
+PASS	build-timezone-tokyo-diag	astro build exit=0	logs/30-build-timezone-tokyo-diag.log
+PASS	build-multi-en-ja-diag-2	astro build exit=0	logs/30-build-multi-en-ja-diag-2.log
+PASS	build-trans-v3-moved-diag	astro build exit=0	logs/30-build-trans-v3-moved-diag.log
+PASS	dev-probe-single-en	dev server ready on :4575; 5 routes probed	logs/50-dev-single-en.tsv
+PASS	dev-probe-state-combos	dev server ready on :4574; 0 routes probed	logs/50-dev-state-combos.tsv
+PASS	controls	negative controls: every detector caught its planted defect	controls/controls.tsv
+PASS	aggregate	coverage + gate verdict computed	gate-verdicts.tsv
+PASS	gate-binding-count	frozen binding_outcomes=167 observed=167	gate-coverage-SP-05.tsv
+PASS	gate-conflict-count	frozen conflict_outcomes=1 observed=1	gate-coverage-SP-05.tsv
+PASS	gate-not-verified-count	frozen not_verified_outcomes=1 observed=1	gate-coverage-SP-05.tsv
+PASS	evidence-integrity	every frozen gate row has one consistent observation	outcome-coverage.tsv
+PASS	required-fixture-consumption	fixture-consumption rows=25 unique=25 required=25	fixture-consumption.tsv
+PASS	diagnostic-outcome-count	diagnostic rows=169 frozen rows=169	outcome-coverage-diagnostic.tsv
+PASS	verdict-derivation	verdict FAIL derived from binding rows pass=9 fail=5 not_verified=153 integrity-problems=0	outcome-coverage.tsv
+FAIL	gate-sp05-acceptance	GATE_ACCEPTANCE SP-05: FAIL (binding: pass=9 fail=5 not_verified=153; approved-not-verified=1; conflict=1; diagnostic(non-binding): pass=153 fail=14 not_verified=1)	gate-verdicts.tsv
