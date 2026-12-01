@@ -8,10 +8,28 @@ export type EnvFinding = {
 };
 
 type Context = { source: string; kind: ts.ScriptKind };
+
 type ParsedSourceFile = ts.SourceFile & {
 	readonly parseDiagnostics?: readonly ts.Diagnostic[];
 };
 
+type Binding = {
+	count: number;
+	constInitializer?: ts.Expression;
+	mutable: boolean;
+};
+
+const IMPORT_META_MEMBERS: Record<string, true> = {
+	url: true,
+	resolve: true,
+	dirname: true,
+	filename: true,
+	main: true,
+	hot: true,
+	glob: true,
+	globEager: true,
+	env: true,
+};
 const BUILTIN_ENV: Record<string, true> = {
 	BASE_URL: true,
 	DEV: true,
@@ -36,11 +54,19 @@ function unwrap(node: ts.Node): ts.Node {
 	return current;
 }
 
-function isImportMeta(node: ts.Node): boolean {
+function isImportMeta(node: ts.Node): node is ts.MetaProperty {
 	return (
 		ts.isMetaProperty(node) &&
 		node.keywordToken === ts.SyntaxKind.ImportKeyword &&
 		node.name.text === "meta"
+	);
+}
+
+function isEnvLiteral(node: ts.Node): boolean {
+	const value = unwrap(node);
+	return (
+		(ts.isStringLiteral(value) || ts.isNoSubstitutionTemplateLiteral(value)) &&
+		value.text === "env"
 	);
 }
 
@@ -50,12 +76,9 @@ function isEnvBase(node: ts.Node): boolean {
 		return value.name.text === "env" && isImportMeta(unwrap(value.expression));
 	}
 	if (ts.isElementAccessExpression(value)) {
-		const argument = unwrap(value.argumentExpression);
 		return (
 			isImportMeta(unwrap(value.expression)) &&
-			(ts.isStringLiteral(argument) ||
-				ts.isNoSubstitutionTemplateLiteral(argument)) &&
-			argument.text === "env"
+			isEnvLiteral(value.argumentExpression)
 		);
 	}
 	return false;
@@ -79,39 +102,123 @@ function outerExpression(node: ts.Node): ts.Node {
 	}
 }
 
-type ResolvedKey = { kind: "literal"; key: string } | { kind: "public-prefix" };
+function forEachBindingName(
+	name: ts.BindingName,
+	callback: (identifier: ts.Identifier) => void,
+): void {
+	if (ts.isIdentifier(name)) {
+		callback(name);
+		return;
+	}
+	for (const element of name.elements) {
+		if (ts.isOmittedExpression(element)) continue;
+		forEachBindingName(element.name, callback);
+	}
+}
 
-type Declarations = {
-	initializers: Map<string, ts.Expression>;
-	ambiguous: Set<string>;
-};
-
-function collectDeclarations(sourceFile: ts.SourceFile): Declarations {
-	const initializers = new Map<string, ts.Expression>();
-	const ambiguous = new Set<string>();
-	const visit = (node: ts.Node): void => {
-		if (
-			ts.isVariableDeclaration(node) &&
-			ts.isIdentifier(node.name) &&
-			node.initializer
-		) {
-			const name = node.name.text;
-			if (initializers.has(name)) {
-				ambiguous.add(name);
-				initializers.delete(name);
-			} else if (!ambiguous.has(name)) {
-				initializers.set(name, node.initializer);
+function collectBindings(sourceFile: ts.SourceFile): Map<string, Binding> {
+	const bindings = new Map<string, Binding>();
+	const declare = (name: string, constInitializer?: ts.Expression): void => {
+		const existing = bindings.get(name);
+		if (existing) {
+			existing.count += 1;
+			existing.constInitializer = undefined;
+			return;
+		}
+		bindings.set(name, { count: 1, constInitializer, mutable: false });
+	};
+	const markAssigned = (target: ts.Expression): void => {
+		const value = unwrap(target);
+		if (ts.isIdentifier(value)) {
+			const binding = bindings.get(value.text);
+			if (binding) binding.mutable = true;
+			return;
+		}
+		if (ts.isArrayLiteralExpression(value)) {
+			for (const element of value.elements) markAssigned(element);
+			return;
+		}
+		if (ts.isObjectLiteralExpression(value)) {
+			for (const property of value.properties) {
+				if (ts.isShorthandPropertyAssignment(property)) {
+					markAssigned(property.name);
+				} else if (ts.isPropertyAssignment(property)) {
+					markAssigned(property.initializer);
+				} else if (ts.isSpreadAssignment(property)) {
+					markAssigned(property.expression);
+				}
 			}
 		}
+	};
+	const visit = (node: ts.Node): void => {
+		if (ts.isVariableDeclaration(node)) {
+			const declarationList = node.parent;
+			const isConst =
+				ts.isVariableDeclarationList(declarationList) &&
+				(declarationList.flags & ts.NodeFlags.Const) !== 0;
+			const initializer = isConst ? node.initializer : undefined;
+			if (ts.isIdentifier(node.name)) {
+				declare(node.name.text, initializer);
+			} else {
+				forEachBindingName(node.name, (identifier) => {
+					declare(identifier.text);
+				});
+			}
+		} else if (ts.isParameter(node)) {
+			forEachBindingName(node.name, (identifier) => {
+				declare(identifier.text);
+			});
+		} else if (ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node)) {
+			if (node.name) declare(node.name.text);
+		} else if (
+			ts.isImportClause(node) ||
+			ts.isImportSpecifier(node) ||
+			ts.isNamespaceImport(node) ||
+			ts.isImportEqualsDeclaration(node)
+		) {
+			if (node.name) declare(node.name.text);
+		} else if (ts.isCatchClause(node) && node.variableDeclaration) {
+			forEachBindingName(node.variableDeclaration.name, (identifier) => {
+				declare(identifier.text);
+			});
+		}
+
+		if (ts.isBinaryExpression(node)) {
+			const kind = node.operatorToken.kind;
+			if (
+				kind >= ts.SyntaxKind.FirstAssignment &&
+				kind <= ts.SyntaxKind.LastAssignment
+			) {
+				markAssigned(node.left);
+			}
+		} else if (
+			ts.isPrefixUnaryExpression(node) ||
+			ts.isPostfixUnaryExpression(node)
+		) {
+			if (
+				node.operator === ts.SyntaxKind.PlusPlusToken ||
+				node.operator === ts.SyntaxKind.MinusMinusToken
+			) {
+				markAssigned(node.operand);
+			}
+		} else if (
+			(ts.isForOfStatement(node) || ts.isForInStatement(node)) &&
+			!ts.isVariableDeclarationList(node.initializer)
+		) {
+			markAssigned(node.initializer);
+		}
+
 		ts.forEachChild(node, visit);
 	};
 	visit(sourceFile);
-	return { initializers, ambiguous };
+	return bindings;
 }
+
+type ResolvedKey = { kind: "literal"; key: string } | { kind: "public-prefix" };
 
 function resolveKey(
 	expression: ts.Expression,
-	declarations: Declarations,
+	bindings: Map<string, Binding>,
 	depth: number,
 ): ResolvedKey | null {
 	if (depth > 3) return null;
@@ -125,9 +232,12 @@ function resolveKey(
 			: null;
 	}
 	if (ts.isIdentifier(value)) {
-		const initializer = declarations.initializers.get(value.text);
-		if (!initializer) return null;
-		return resolveKey(initializer, declarations, depth + 1);
+		const binding = bindings.get(value.text);
+		if (!binding) return null;
+		if (binding.count !== 1 || binding.mutable || !binding.constInitializer) {
+			return null;
+		}
+		return resolveKey(binding.constInitializer, bindings, depth + 1);
 	}
 	return null;
 }
@@ -136,7 +246,7 @@ type Report = (key: string, reason: EnvFinding["reason"]) => void;
 
 function inspectEnvBase(
 	node: ts.Node,
-	declarations: Declarations,
+	bindings: Map<string, Binding>,
 	report: Report,
 ): void {
 	const outer = outerExpression(node);
@@ -157,7 +267,7 @@ function inspectEnvBase(
 		ts.isElementAccessExpression(container) &&
 		container.expression === outer
 	) {
-		const resolved = resolveKey(container.argumentExpression, declarations, 0);
+		const resolved = resolveKey(container.argumentExpression, bindings, 0);
 		if (!resolved) {
 			report("<computed>", "unresolved");
 			return;
@@ -189,8 +299,40 @@ function inspectEnvBase(
 	report("<escape>", "unresolved");
 }
 
+function inspectImportMeta(node: ts.MetaProperty, report: Report): void {
+	const outer = outerExpression(node);
+	const parent = outer.parent;
+	if (
+		parent &&
+		ts.isPropertyAccessExpression(parent) &&
+		parent.expression === outer
+	) {
+		if (IMPORT_META_MEMBERS[parent.name.text] !== true) {
+			report("<import-meta>", "unresolved");
+		}
+		return;
+	}
+	if (
+		parent &&
+		ts.isElementAccessExpression(parent) &&
+		parent.expression === outer
+	) {
+		const argument = unwrap(parent.argumentExpression);
+		const member =
+			ts.isStringLiteral(argument) ||
+			ts.isNoSubstitutionTemplateLiteral(argument)
+				? argument.text
+				: null;
+		if (member === null || IMPORT_META_MEMBERS[member] !== true) {
+			report("<import-meta>", "unresolved");
+		}
+		return;
+	}
+	report("<import-meta>", "unresolved");
+}
+
 function inspectContext(file: string, context: Context): EnvFinding[] {
-	const sourceFile = ts.createSourceFile(
+	const sourceFile: ParsedSourceFile = ts.createSourceFile(
 		file,
 		context.source,
 		ts.ScriptTarget.Latest,
@@ -198,16 +340,36 @@ function inspectContext(file: string, context: Context): EnvFinding[] {
 		context.kind,
 	);
 	const findings: EnvFinding[] = [];
-	const declarations = collectDeclarations(sourceFile);
+	const bindings = collectBindings(sourceFile);
 	const report: Report = (key, reason) => {
 		findings.push({ file, key, reason });
 	};
 	const visit = (node: ts.Node): void => {
-		if (isEnvBase(node)) inspectEnvBase(node, declarations, report);
+		if (isImportMeta(node)) inspectImportMeta(node, report);
+		if (isEnvBase(node)) inspectEnvBase(node, bindings, report);
 		ts.forEachChild(node, visit);
 	};
 	visit(sourceFile);
 	return findings;
+}
+
+function scriptKind(extension: string): ts.ScriptKind | null {
+	switch (extension) {
+		case ".ts":
+		case ".mts":
+		case ".cts":
+			return ts.ScriptKind.TS;
+		case ".tsx":
+			return ts.ScriptKind.TSX;
+		case ".jsx":
+			return ts.ScriptKind.JSX;
+		case ".js":
+		case ".mjs":
+		case ".cjs":
+			return ts.ScriptKind.JS;
+		default:
+			return null;
+	}
 }
 
 /**
@@ -242,22 +404,94 @@ export function extractEnvContexts(fileName: string, text: string): Context[] {
 		}
 		return contexts;
 	}
-	if (/\.(?:[cm]?[jt]sx?)$/.test(extension)) {
-		const kind = /\.(?:[cm]?js|jsx)$/.test(extension)
-			? ts.ScriptKind.JS
-			: ts.ScriptKind.TS;
-		return [{ source: text, kind }];
+	const kind = scriptKind(extension);
+	return kind === null ? [] : [{ source: text, kind }];
+}
+
+function remainingMarkup(fileName: string, text: string): string | null {
+	const extension = path.extname(fileName).toLowerCase();
+	if (extension !== ".astro" && extension !== ".svelte") return null;
+	let remainder = text;
+	if (extension === ".astro") {
+		const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+		if (frontmatter) remainder = remainder.replace(frontmatter[0], "");
 	}
-	return [];
+	return remainder
+		.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " null ")
+		.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
+}
+
+function extractMarkupExpressions(markup: string): string[] {
+	const expressions: string[] = [];
+	let depth = 0;
+	let start = -1;
+	for (let index = 0; index < markup.length; index += 1) {
+		const character = markup[index];
+		if (character === "{") {
+			if (depth === 0) start = index + 1;
+			depth += 1;
+		} else if (character === "}" && depth > 0) {
+			depth -= 1;
+			if (depth === 0 && start >= 0) {
+				const content = markup.slice(start, index);
+				if (content.includes("import.meta")) expressions.push(content);
+				start = -1;
+			}
+		}
+	}
+	return expressions;
+}
+
+function inspectMarkup(fileName: string, markup: string): EnvFinding[] {
+	if (!markup.includes("import.meta")) return [];
+	const expressions = extractMarkupExpressions(markup);
+	if (expressions.length === 0) {
+		return [{ file: fileName, key: "<markup>", reason: "unresolved" }];
+	}
+	const findings: EnvFinding[] = [];
+	for (const expression of expressions) {
+		const wrapped = `const __markup = (${expression});`;
+		const parsed: ParsedSourceFile = ts.createSourceFile(
+			fileName,
+			wrapped,
+			ts.ScriptTarget.Latest,
+			true,
+			ts.ScriptKind.TSX,
+		);
+		if (parsed.parseDiagnostics?.length) {
+			findings.push({ file: fileName, key: "<markup>", reason: "unresolved" });
+			continue;
+		}
+		findings.push(
+			...inspectContext(fileName, {
+				source: wrapped,
+				kind: ts.ScriptKind.TSX,
+			}),
+		);
+	}
+	return findings;
+}
+
+function dedupe(findings: EnvFinding[]): EnvFinding[] {
+	const seen = new Set<string>();
+	return findings.filter((finding) => {
+		const key = `${finding.file}\0${finding.key}\0${finding.reason}`;
+		if (seen.has(key)) return false;
+		seen.add(key);
+		return true;
+	});
 }
 
 /**
  * Report environment reads that are not provably public. Computed keys are
- * resolved one declaration level; anything the scanner cannot establish is
- * reported as unresolved so the caller fails closed.
+ * resolved only through a single, never-reassigned `const` binding; anything
+ * the scanner cannot establish (mutable, shadowed, aliased, escaped, dynamic
+ * `import.meta` member) is reported as unresolved so the caller fails closed.
  */
 export function scanEnvAccess(fileName: string, text: string): EnvFinding[] {
 	const findings: EnvFinding[] = [];
+	const markup = remainingMarkup(fileName, text);
+	if (markup !== null) findings.push(...inspectMarkup(fileName, markup));
 	for (const context of extractEnvContexts(fileName, text)) {
 		if (!context.source.includes("import.meta")) continue;
 		const parsed: ParsedSourceFile = ts.createSourceFile(
@@ -273,5 +507,5 @@ export function scanEnvAccess(fileName: string, text: string): EnvFinding[] {
 		}
 		findings.push(...inspectContext(fileName, context));
 	}
-	return findings;
+	return dedupe(findings);
 }

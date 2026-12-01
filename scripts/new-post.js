@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pinyin } from "pinyin-pro";
-import { isSafeRelativePath, resolveWithinRoot } from "./lib/safe-path.ts";
+import { isSafeRelativePath, resolveWorkspacePath } from "./lib/safe-path.ts";
 
 function getDate() {
 	const today = new Date();
@@ -57,7 +57,7 @@ The name must be a non-empty path inside src/content/posts.`);
 
 const targetDir = "./src/content/posts/";
 
-const fullPath = resolveWithinRoot(targetDir, fileName);
+const fullPath = resolveWorkspacePath(process.cwd(), targetDir, fileName);
 if (!fullPath) {
 	console.error(`Error: "${rawName}" resolves outside src/content/posts`);
 	process.exit(1);

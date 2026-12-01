@@ -2,9 +2,13 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
+export type ViteHookHandler = (...args: unknown[]) => unknown;
+
 export type VitePluginLike = {
 	name?: string;
-	resolveId?: (id: string, importer?: string, options?: unknown) => unknown;
+	resolveId?: unknown;
+	config?: unknown;
+	configResolved?: unknown;
 };
 
 export type AstroConfigLike = {
@@ -16,8 +20,11 @@ export type AstroConfigLike = {
 export type ConfigBoundaryReport = {
 	offenders: string[];
 	unresolved: string[];
+	excluded: string[];
 	plugins: number;
 	integrations: number;
+	aliasEntries: number;
+	inspectableHooks: number;
 };
 
 const FORBIDDEN_ID = /server[-_]?(?:config|env)|secret/i;
@@ -29,30 +36,80 @@ const PROBE_IDS = [
 	"virtual:secret",
 ];
 
-function flatten(value: unknown, out: unknown[]): void {
-	if (Array.isArray(value)) {
-		for (const entry of value) flatten(entry, out);
+function errorMessage(error: unknown): string {
+	return error instanceof Error ? error.message : String(error);
+}
+
+function hookHandler(hook: unknown): ViteHookHandler | null {
+	if (typeof hook === "function") return hook as ViteHookHandler;
+	if (hook !== null && typeof hook === "object" && "handler" in hook) {
+		const handler = hook.handler;
+		if (typeof handler === "function") return handler as ViteHookHandler;
+	}
+	return null;
+}
+
+function isThenable(value: unknown): value is PromiseLike<unknown> {
+	return (
+		value !== null &&
+		typeof value === "object" &&
+		"then" in value &&
+		typeof value.then === "function"
+	);
+}
+
+async function flattenOptions(
+	value: unknown,
+	out: unknown[],
+	unresolved: string[],
+): Promise<void> {
+	if (value === null || value === undefined || value === false) return;
+	if (typeof value === "function") {
+		unresolved.push(
+			`plugin callback not expanded: ${value.name || "<anonymous>"}`,
+		);
 		return;
 	}
-	if (value) out.push(value);
+	if (isThenable(value)) {
+		try {
+			await flattenOptions(await value, out, unresolved);
+		} catch (error) {
+			unresolved.push(`plugin promise rejected: ${errorMessage(error)}`);
+		}
+		return;
+	}
+	if (Array.isArray(value)) {
+		for (const entry of value) await flattenOptions(entry, out, unresolved);
+		return;
+	}
+	if (typeof value !== "object") {
+		unresolved.push(`unsupported plugin option: ${typeof value}`);
+		return;
+	}
+	out.push(value);
 }
 
 function inspectAliases(alias: unknown, report: ConfigBoundaryReport): void {
-	if (!alias) return;
+	if (alias === null || alias === undefined) return;
 	const entries = Array.isArray(alias)
 		? alias
-		: Object.entries(alias as Record<string, unknown>).map(
-				([find, replacement]) => ({ find, replacement }),
-			);
+		: typeof alias === "object"
+			? Object.entries(alias).map(([find, replacement]) => ({
+					find,
+					replacement,
+				}))
+			: null;
+	if (!entries) {
+		report.unresolved.push("vite alias declaration is not inspectable");
+		return;
+	}
 	for (const entry of entries) {
 		if (!entry || typeof entry !== "object") {
 			report.unresolved.push("vite alias entry is not inspectable");
 			continue;
 		}
-		const { find, replacement } = entry as {
-			find?: unknown;
-			replacement?: unknown;
-		};
+		const find = "find" in entry ? entry.find : undefined;
+		const replacement = "replacement" in entry ? entry.replacement : undefined;
 		const findText =
 			typeof find === "string"
 				? find
@@ -60,43 +117,65 @@ function inspectAliases(alias: unknown, report: ConfigBoundaryReport): void {
 					? find.source
 					: "";
 		const replacementText = typeof replacement === "string" ? replacement : "";
+		report.aliasEntries += 1;
 		if (FORBIDDEN_ID.test(findText) || FORBIDDEN_ID.test(replacementText)) {
 			report.offenders.push(`vite alias ${findText} -> ${replacementText}`);
 		}
 	}
 }
 
-async function probePlugin(
-	plugin: VitePluginLike,
+async function inspectPlugin(
+	candidate: unknown,
 	report: ConfigBoundaryReport,
 ): Promise<void> {
+	if (!candidate || typeof candidate !== "object") {
+		report.unresolved.push(`unsupported plugin option: ${typeof candidate}`);
+		return;
+	}
+	const plugin = candidate as VitePluginLike;
 	const name = plugin.name ?? "<anonymous>";
-	if (typeof plugin.resolveId !== "function") return;
+	report.plugins += 1;
+
+	const handler = hookHandler(plugin.resolveId);
+	if (plugin.resolveId !== undefined && handler === null) {
+		report.unresolved.push(`resolveId hook form not supported: ${name}`);
+		return;
+	}
+	if (handler === null) {
+		const configHook = plugin.config ?? plugin.configResolved;
+		report.excluded.push(
+			configHook === undefined
+				? `plugin has no resolveId hook: ${name}`
+				: `plugin config hook not executed: ${name}`,
+		);
+		return;
+	}
+
+	report.inspectableHooks += 1;
 	for (const id of PROBE_IDS) {
 		try {
-			const resolved = await plugin.resolveId.call(
-				plugin,
-				id,
-				"/client-entry.ts",
-				{ ssr: false },
-			);
+			const resolved = await handler.call(plugin, id, "/client-entry.ts", {
+				ssr: false,
+			});
 			const found =
 				typeof resolved === "string" ||
 				(resolved !== null && typeof resolved === "object" && "id" in resolved);
 			if (found) report.offenders.push(`${name} resolved ${id}`);
 		} catch (error) {
 			report.unresolved.push(
-				`${name}.resolveId(${id}) threw: ${(error as Error).message}`,
+				`${name}.resolveId(${id}) threw: ${errorMessage(error)}`,
 			);
 		}
 	}
 }
 
 /**
- * Probe the actual Vite plugin objects exported by the loaded Astro config.
- * Function-form plugins and integration-registered plugins cannot be expanded
- * here; they are reported as unresolved, and built-output verification remains
- * a separate candidate-artifact obligation.
+ * Probe the Vite plugin objects exported by the loaded Astro config.
+ * Claimed scope: direct `resolveId` hooks (function or `{ handler }`) and
+ * `vite.resolve.alias` in the resolved config. Everything outside that scope
+ * is named in `excluded` or `unresolved`; it is never silently dropped.
+ * Integration `astro:config:setup` hooks and built client output are downstream
+ * obligations, not proven here.
  */
 export async function inspectConfig(
 	config: AstroConfigLike,
@@ -104,25 +183,24 @@ export async function inspectConfig(
 	const report: ConfigBoundaryReport = {
 		offenders: [],
 		unresolved: [],
+		excluded: [],
 		plugins: 0,
 		integrations: Array.isArray(config.integrations)
 			? config.integrations.length
 			: 0,
+		aliasEntries: 0,
+		inspectableHooks: 0,
 	};
 	const candidates: unknown[] = [];
-	flatten(config.vite?.plugins, candidates);
-	flatten(config.plugins, candidates);
-	for (const candidate of candidates) {
-		if (typeof candidate === "function") {
-			report.unresolved.push("plugin callback not expanded");
-			continue;
-		}
-		if (!candidate || typeof candidate !== "object") continue;
-		const plugin = candidate as VitePluginLike;
-		report.plugins += 1;
-		await probePlugin(plugin, report);
-	}
+	await flattenOptions(config.vite?.plugins, candidates, report.unresolved);
+	await flattenOptions(config.plugins, candidates, report.unresolved);
+	for (const candidate of candidates) await inspectPlugin(candidate, report);
 	inspectAliases(config.vite?.resolve?.alias, report);
+	if (report.integrations > 0) {
+		report.excluded.push(
+			`integration Vite plugins are not executed (astro:config:setup): ${report.integrations}`,
+		);
+	}
 	return report;
 }
 

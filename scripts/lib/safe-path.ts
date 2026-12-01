@@ -3,13 +3,13 @@ import path from "node:path";
 
 const VNDB_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
-function isOutside(root: string, target: string): boolean {
+function isWithin(root: string, target: string): boolean {
 	const relative = path.relative(root, target);
 	return (
 		relative === "" ||
-		relative === ".." ||
-		relative.startsWith(`..${path.sep}`) ||
-		path.isAbsolute(relative)
+		(!relative.startsWith(`..${path.sep}`) &&
+			relative !== ".." &&
+			!path.isAbsolute(relative))
 	);
 }
 
@@ -88,7 +88,7 @@ export function resolveWithinRoot(
 	try {
 		const resolvedRoot = path.resolve(root);
 		const target = path.resolve(resolvedRoot, relativePath);
-		if (isOutside(resolvedRoot, target)) return null;
+		if (target === resolvedRoot || !isWithin(resolvedRoot, target)) return null;
 
 		const rootStat = lstatOrNull(resolvedRoot);
 		if (rootStat && (rootStat.isSymbolicLink() || !rootStat.isDirectory())) {
@@ -98,7 +98,8 @@ export function resolveWithinRoot(
 		const canonicalRoot = canonicalize(resolvedRoot);
 		const canonicalTarget = canonicalize(target);
 		if (!canonicalRoot || !canonicalTarget) return null;
-		if (isOutside(canonicalRoot, canonicalTarget)) return null;
+		if (!isWithin(canonicalRoot, canonicalTarget)) return null;
+		if (canonicalTarget === canonicalRoot) return null;
 		if (hasSymlinkComponent(resolvedRoot, target)) return null;
 
 		const targetStat = lstatOrNull(target);
@@ -110,10 +111,45 @@ export function resolveWithinRoot(
 }
 
 /**
- * Remote VNDB ids become cover file names: whitelist first, then
- * filesystem containment (string filtering alone is not a boundary).
+ * Anchor an output root to a trusted workspace root before resolving a file.
+ * The workspace root itself may be a symlink and is canonicalized, but any
+ * symlink between it and the output root, or an output root that canonicalizes
+ * outside the workspace, is rejected. The destination is then contained with
+ * `resolveWithinRoot`.
  */
-export function resolveCoverPath(outputDir: string, id: string): string | null {
+export function resolveWorkspacePath(
+	workspaceRoot: string,
+	outputRoot: string,
+	relativePath: string,
+): string | null {
+	try {
+		const resolvedWorkspace = path.resolve(workspaceRoot);
+		const canonicalWorkspace = canonicalize(resolvedWorkspace);
+		if (!canonicalWorkspace) return null;
+
+		const resolvedOutput = path.resolve(resolvedWorkspace, outputRoot);
+		if (!isWithin(resolvedWorkspace, resolvedOutput)) return null;
+
+		const canonicalOutput = canonicalize(resolvedOutput);
+		if (!canonicalOutput) return null;
+		if (!isWithin(canonicalWorkspace, canonicalOutput)) return null;
+		if (hasSymlinkComponent(resolvedWorkspace, resolvedOutput)) return null;
+
+		return resolveWithinRoot(canonicalOutput, relativePath);
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * Remote VNDB ids become cover file names: whitelist first, then workspace
+ * and output-root containment (string filtering alone is not a boundary).
+ */
+export function resolveCoverPath(
+	outputDir: string,
+	id: string,
+	workspaceRoot: string = process.cwd(),
+): string | null {
 	if (!VNDB_ID.test(id)) return null;
-	return resolveWithinRoot(outputDir, `${id}.webp`);
+	return resolveWorkspacePath(workspaceRoot, outputDir, `${id}.webp`);
 }

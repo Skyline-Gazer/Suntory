@@ -51,11 +51,12 @@ async function fetchAllItems(
 export async function downloadCover(
 	item: VndbUlistEntry,
 	outputDir: string = OUTPUT_DIR,
+	workspaceRoot: string = process.cwd(),
 ): Promise<boolean> {
 	const remoteUrl = item.vn?.image?.thumbnail || item.vn?.image?.url;
 	if (!remoteUrl) return false;
 
-	const localPath = resolveCoverPath(outputDir, item.id);
+	const localPath = resolveCoverPath(outputDir, item.id, workspaceRoot);
 	if (!localPath) {
 		console.warn(`[VNDB] Unsafe cover id ${JSON.stringify(item.id)}, skipping`);
 		return false;

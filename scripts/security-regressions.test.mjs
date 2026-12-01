@@ -22,6 +22,7 @@ import {
 	isSafeRelativePath,
 	resolveCoverPath,
 	resolveWithinRoot,
+	resolveWorkspacePath,
 } from "./lib/safe-path.ts";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
@@ -41,10 +42,13 @@ function walk(dir) {
 	});
 }
 
-test("SEC-R11-02: cover ids and symlinks cannot escape the cover directory", () => {
-	const root = tempRoot("vndb-unit");
+test("SEC-R11-02/D1: cover paths stay inside a trusted workspace", () => {
+	const workspace = tempRoot("vndb-unit");
 	const outside = tempRoot("vndb-unit-outside");
 	try {
+		mkdirSync(path.join(workspace, "public", "vndb-covers"), {
+			recursive: true,
+		});
 		for (const id of [
 			"../../R11-PWN",
 			"..",
@@ -56,20 +60,46 @@ test("SEC-R11-02: cover ids and symlinks cannot escape the cover directory", () 
 			"",
 			"x".repeat(65),
 		]) {
-			assert.equal(resolveCoverPath(root, id), null, `accepted ${id}`);
+			assert.equal(
+				resolveCoverPath("public/vndb-covers", id, workspace),
+				null,
+				`accepted ${id}`,
+			);
 		}
 		for (const id of ["v123", "u1", "abc_DEF-9"]) {
-			assert.equal(resolveCoverPath(root, id), path.join(root, `${id}.webp`));
+			assert.equal(
+				resolveCoverPath("public/vndb-covers", id, workspace),
+				path.join(workspace, "public", "vndb-covers", `${id}.webp`),
+			);
 		}
 		if (canSymlink) {
-			symlinkSync(outside, path.join(root, "dir.webp"));
-			assert.equal(resolveCoverPath(root, "dir"), null);
-			const linkRoot = path.join(outside, "root-link");
-			symlinkSync(root, linkRoot);
-			assert.equal(resolveCoverPath(linkRoot, "v1"), null);
+			symlinkSync(
+				outside,
+				path.join(workspace, "public", "vndb-covers", "dir.webp"),
+			);
+			assert.equal(
+				resolveCoverPath("public/vndb-covers", "dir", workspace),
+				null,
+			);
+			const redirected = tempRoot("vndb-unit-redirect");
+			try {
+				symlinkSync(outside, path.join(redirected, "public"));
+				assert.equal(
+					resolveWorkspacePath(redirected, "public/vndb-covers", "v1.webp"),
+					null,
+				);
+			} finally {
+				rmSync(redirected, { recursive: true, force: true });
+			}
+			const linkRoot = path.join(outside, "workspace-link");
+			symlinkSync(workspace, linkRoot);
+			assert.equal(
+				resolveCoverPath("public/vndb-covers", "v1", linkRoot),
+				path.join(workspace, "public", "vndb-covers", "v1.webp"),
+			);
 		}
 	} finally {
-		rmSync(root, { recursive: true, force: true });
+		rmSync(workspace, { recursive: true, force: true });
 		rmSync(outside, { recursive: true, force: true });
 	}
 });
@@ -147,6 +177,53 @@ test("SEC-R11-04/D2/D3/D6: new-post is contained, exclusive and non-destructive"
 	}
 });
 
+test("SEC-R11-04/D1: new-post rejects a redirected src/content ancestor", () => {
+	const root = tempRoot("new-post-redirect");
+	const outside = tempRoot("new-post-redirect-outside");
+	try {
+		mkdirSync(path.join(root, "src"), { recursive: true });
+		if (canSymlink) {
+			symlinkSync(outside, path.join(root, "src", "content"));
+			const result = spawnSync(process.execPath, [cli, "escape-post"], {
+				cwd: root,
+				encoding: "utf8",
+			});
+			assert.notEqual(result.status, 0);
+			assert.deepEqual(readdirSync(outside), []);
+		}
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(outside, { recursive: true, force: true });
+	}
+});
+
+test("SEC-R11-04/D1: a symlinked workspace root is canonicalized, not rejected", () => {
+	if (!canSymlink) return;
+	const real = tempRoot("workspace-real");
+	const linkParent = tempRoot("workspace-link-holder");
+	const link = path.join(linkParent, "workspace");
+	try {
+		symlinkSync(real, link);
+		mkdirSync(path.join(real, "src", "content", "posts"), {
+			recursive: true,
+		});
+		const result = spawnSync(process.execPath, [cli, "root-link-post"], {
+			cwd: link,
+			encoding: "utf8",
+		});
+		assert.equal(result.status, 0, result.stderr);
+		assert.equal(
+			existsSync(
+				path.join(real, "src", "content", "posts", "root-link-post.md"),
+			),
+			true,
+		);
+	} finally {
+		rmSync(linkParent, { recursive: true, force: true });
+		rmSync(real, { recursive: true, force: true });
+	}
+});
+
 test("SEC-R11-04/D3: concurrent creation keeps exactly one post", async () => {
 	const root = tempRoot("concurrent");
 	const posts = path.join(root, "src", "content", "posts");
@@ -188,7 +265,7 @@ test("SEC-R11-12: package is marked private", () => {
 	assert.equal(pkg.private, true);
 });
 
-test("OD-01: env scanner resolves public keys and fails closed", () => {
+test("OD-01: env scanner resolves provable keys and fails closed", () => {
 	assert.deepEqual(
 		scanEnvAccess(
 			"x.ts",
@@ -215,28 +292,48 @@ test("OD-01: env scanner resolves public keys and fails closed", () => {
 	assert.equal(
 		scanEnvAccess(
 			"x.ts",
-			"const k = process.env.X; export const v = import.meta.env[k];",
-		)[0].reason,
-		"unresolved",
-	);
-	assert.equal(
-		scanEnvAccess(
-			"x.ts",
 			"const { SECRET } = import.meta.env; export default SECRET;",
 		)[0].reason,
 		"non-public",
 	);
+});
+
+test("OD-01: env scanner rejects mutable, shadowed, aliased and dynamic access", () => {
+	const cases = [
+		"let k = 'PUBLIC_X'; k = 'SECRET'; import.meta.env[k];",
+		"const k = 'PUBLIC_X'; k = 'SECRET'; import.meta.env[k];",
+		"const k = 'PUBLIC_X'; function f(){ const k = 'SECRET'; return import.meta.env[k]; }",
+		"function f(k){ return import.meta.env[k]; }",
+		"const m = import.meta; m.env.SECRET;",
+		"import.meta[process.env.K];",
+		"const env = import.meta.env; env.SECRET;",
+	];
+	for (const source of cases) {
+		const findings = scanEnvAccess("x.ts", source);
+		assert.equal(findings[0]?.reason, "unresolved", source);
+	}
+});
+
+test("OD-01: env scanner covers Astro/Svelte markup and TSX", () => {
 	assert.equal(
 		scanEnvAccess(
-			"x.ts",
-			"const env = import.meta.env; export const v = env.SECRET;",
+			"x.astro",
+			"---\nconst a = 1;\n---\n<div>{import.meta.env.SECRET}</div>\n",
 		)[0].reason,
+		"non-public",
+	);
+	assert.equal(
+		scanEnvAccess("x.svelte", "<div>{import.meta.env.SECRET}</div>")[0].reason,
+		"non-public",
+	);
+	assert.equal(
+		scanEnvAccess("x.svelte", "{#if import.meta.env.SECRET}")[0].reason,
 		"unresolved",
 	);
 	assert.equal(
 		scanEnvAccess(
-			"x.astro",
-			"---\nconst k = import.meta.env.SECRET;\n---\n<div></div>\n",
+			"x.tsx",
+			"export const x = <div>{import.meta.env.SECRET}</div>;",
 		)[0].reason,
 		"non-public",
 	);
@@ -245,43 +342,76 @@ test("OD-01: env scanner resolves public keys and fails closed", () => {
 test("OD-01: client source stays inside the public env projection", () => {
 	const findings = [];
 	for (const file of walk(path.join(repoRoot, "src"))) {
-		if (!/\.(astro|svelte|ts|js|mjs)$/.test(file)) continue;
+		if (!/\.(astro|svelte|ts|tsx|js|jsx|mjs)$/.test(file)) continue;
 		findings.push(...scanEnvAccess(file, readFileSync(file, "utf8")));
 	}
 	assert.deepEqual(findings, []);
 });
 
-test("OD-01: config guard detects synthetic server-config modules", async () => {
-	const evil = await inspectConfig({
+test("OD-01/D5: config guard inspects supported hook forms and names the rest", async () => {
+	const objectForm = await inspectConfig({
 		vite: {
 			plugins: [
 				{
-					name: "evil",
-					resolveId(id) {
-						return id === "virtual:server-config"
-							? "\0virtual:server-config"
-							: null;
+					name: "object-form",
+					resolveId: {
+						order: "pre",
+						handler(id) {
+							return id === "virtual:server-config"
+								? "\0virtual:server-config"
+								: null;
+						},
 					},
 				},
 			],
 		},
 	});
-	assert.equal(evil.offenders.length, 1);
-	assert.match(evil.offenders[0], /virtual:server-config/);
+	assert.equal(objectForm.offenders.length, 1);
+	assert.equal(objectForm.inspectableHooks, 1);
+	assert.deepEqual(objectForm.unresolved, []);
 
-	const benign = await inspectConfig({
+	const thrown = await inspectConfig({
 		vite: {
 			plugins: [
 				{
-					name: "benign",
+					name: "boom",
 					resolveId() {
-						return null;
+						throw new Error("nope");
 					},
 				},
 			],
 		},
 	});
-	assert.deepEqual(benign.offenders, []);
+	assert.ok(thrown.unresolved.length > 0);
+	assert.ok(thrown.unresolved.every((entry) => entry.includes("threw")));
+
+	const callback = await inspectConfig({ vite: { plugins: [() => ({})] } });
+	assert.equal(callback.unresolved.length, 1);
+	assert.match(callback.unresolved[0], /callback not expanded/);
+
+	const unsupported = await inspectConfig({
+		vite: { plugins: [{ name: "weird", resolveId: { order: "pre" } }] },
+	});
+	assert.match(unsupported.unresolved[0], /hook form not supported/);
+
+	const promised = await inspectConfig({
+		vite: {
+			plugins: [
+				Promise.resolve({
+					name: "async-evil",
+					resolveId(id) {
+						return id === "virtual:secret" ? "\0virtual:secret" : null;
+					},
+				}),
+			],
+		},
+	});
+	assert.equal(promised.offenders.length, 1);
+
+	const rejected = await inspectConfig({
+		vite: { plugins: [Promise.reject(new Error("no"))] },
+	});
+	assert.match(rejected.unresolved[0], /promise rejected/);
 
 	const alias = await inspectConfig({
 		vite: {
@@ -289,21 +419,63 @@ test("OD-01: config guard detects synthetic server-config modules", async () => 
 		},
 	});
 	assert.equal(alias.offenders.length, 1);
-
-	const callback = await inspectConfig({ vite: { plugins: [() => ({})] } });
-	assert.equal(callback.unresolved.length, 1);
+	assert.equal(alias.aliasEntries, 1);
 });
 
-test("OD-01: actual Astro/Vite config registers no server-config module", async () => {
+test("OD-01/D5: config loader detects a forbidden module registered through imports", async () => {
+	const root = tempRoot("config-loader");
+	try {
+		mkdirSync(path.join(root, "src"), { recursive: true });
+		writeFileSync(
+			path.join(root, "package.json"),
+			JSON.stringify({ name: "synthetic", private: true, type: "module" }),
+		);
+		if (canSymlink) {
+			symlinkSync(
+				path.join(repoRoot, "node_modules"),
+				path.join(root, "node_modules"),
+				"dir",
+			);
+			writeFileSync(
+				path.join(root, "evil-plugin.mjs"),
+				'export function evil() { return { name: "evil", resolveId: { handler(id) { return id === "virtual:server-config" ? "\\0evil" : null; } } }; }\n',
+			);
+			writeFileSync(
+				path.join(root, "astro.config.mjs"),
+				'import { defineConfig } from "astro/config";\nimport { evil } from "./evil-plugin.mjs";\nexport default defineConfig({ vite: { plugins: [evil()] } });\n',
+			);
+			const report = await inspectProject(root);
+			assert.equal(report.offenders.length, 1);
+			assert.match(report.offenders[0], /virtual:server-config/);
+			assert.deepEqual(report.unresolved, []);
+		}
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("OD-01/D5: actual Astro/Vite config has no unaccounted unresolved entries", async () => {
 	const report = await inspectProject(repoRoot);
 	assert.deepEqual(report.offenders, []);
+	assert.deepEqual(report.unresolved, []);
 	assert.ok(report.plugins > 0, "no Vite plugin was inspected");
 	assert.ok(report.integrations > 0, "no integration was observed");
+	assert.ok(report.aliasEntries > 0, "no alias was observed");
+	assert.equal(
+		report.excluded.filter((entry) => entry.startsWith("plugin ")).length,
+		report.plugins,
+	);
+	assert.ok(
+		report.excluded.some((entry) => entry.includes("astro:config:setup")),
+		"integration lifecycle must be named as a downstream obligation",
+	);
 });
 
-test("SEC-R11-02/D7: mocked VNDB download cannot escape through traversal or symlinks", async () => {
-	const root = tempRoot("vndb-e2e");
-	const outside = tempRoot("vndb-e2e-outside");
+test("SEC-R11-02/D7: VNDB E2E keeps writes inside an owned workspace", async () => {
+	const parent = tempRoot("vndb-e2e-parent");
+	const workspace = path.join(parent, "workspace");
+	const outside = path.join(parent, "outside");
+	const coverDir = path.join(workspace, "public", "vndb-covers");
 	const png = Buffer.from(
 		"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
 		"base64",
@@ -315,39 +487,61 @@ test("SEC-R11-02/D7: mocked VNDB download cannot escape through traversal or sym
 	await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 	const { port } = server.address();
 	const url = `http://127.0.0.1:${port}/cover.png`;
-	const escaped = path.resolve(
-		root,
-		`../../SUNTORY-E2E-PWN-${process.pid}.webp`,
-	);
+	// Exact escaped target for the supplied id `../../SUNTORY-E2E-PWN`.
+	const escaped = path.resolve(coverDir, "../../SUNTORY-E2E-PWN.webp");
 	try {
+		mkdirSync(coverDir, { recursive: true });
+		mkdirSync(outside, { recursive: true });
+		const sentinel = path.join(coverDir, "SENTINEL.webp");
+		writeFileSync(sentinel, "SENTINEL");
+		writeFileSync(path.join(outside, "SENTINEL.txt"), "OUTSIDE");
+		assert.equal(escaped, path.join(workspace, "SUNTORY-E2E-PWN.webp"));
+
 		const bad = await downloadCover(
 			{ id: "../../SUNTORY-E2E-PWN", vn: { image: { thumbnail: url } } },
-			root,
+			"public/vndb-covers",
+			workspace,
 		);
 		assert.equal(bad, false);
 		assert.equal(existsSync(escaped), false);
-
-		if (canSymlink) {
-			const linkTarget = path.join(outside, "linked.webp");
-			writeFileSync(linkTarget, "sentinel");
-			symlinkSync(linkTarget, path.join(root, "linked.webp"));
-			const linked = await downloadCover(
-				{ id: "linked", vn: { image: { thumbnail: url } } },
-				root,
-			);
-			assert.equal(linked, false);
-			assert.equal(readFileSync(linkTarget, "utf8"), "sentinel");
-		}
+		assert.equal(readFileSync(sentinel, "utf8"), "SENTINEL");
 
 		const good = await downloadCover(
 			{ id: "v123", vn: { image: { thumbnail: url } } },
-			root,
+			"public/vndb-covers",
+			workspace,
 		);
 		assert.equal(good, true);
-		assert.ok(lstatSync(path.join(root, "v123.webp")).isFile());
+		assert.ok(lstatSync(path.join(coverDir, "v123.webp")).isFile());
+
+		if (canSymlink) {
+			const redirected = tempRoot("vndb-e2e-redirect");
+			try {
+				symlinkSync(outside, path.join(redirected, "public"));
+				const rejected = await downloadCover(
+					{ id: "v456", vn: { image: { thumbnail: url } } },
+					"public/vndb-covers",
+					redirected,
+				);
+				assert.equal(rejected, false);
+				assert.deepEqual(readdirSync(outside).sort(), ["SENTINEL.txt"]);
+			} finally {
+				rmSync(redirected, { recursive: true, force: true });
+			}
+			symlinkSync(outside, path.join(coverDir, "link.webp"));
+			const linked = await downloadCover(
+				{ id: "link", vn: { image: { thumbnail: url } } },
+				"public/vndb-covers",
+				workspace,
+			);
+			assert.equal(linked, false);
+			assert.equal(
+				readFileSync(path.join(outside, "SENTINEL.txt"), "utf8"),
+				"OUTSIDE",
+			);
+		}
 	} finally {
 		await new Promise((resolve) => server.close(resolve));
-		rmSync(root, { recursive: true, force: true });
-		rmSync(outside, { recursive: true, force: true });
+		rmSync(parent, { recursive: true, force: true });
 	}
 });
