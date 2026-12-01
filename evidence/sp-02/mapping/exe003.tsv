@@ -1,0 +1,12 @@
+fixture_key	disposition	target	note
+site.title	MAPPED	site.title	Q-Fixture Missing Root
+site.timezone	MAPPED	site.timeZone	UTC
+site.defaultLocale	MAPPED	locales.default	en
+site.locales	MAPPED	locales.supported	en
+site.base	MAPPED	astro.config.mjs base	/
+content.root	MAPPED	content.root	content
+fixture.json:build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+features	UNMAPPED	-	candidate C1 models no such feature surface; absence assertions apply to this key
+taxonomies.yaml	ABSENT	-	fixture declares no taxonomy registry
+content root content	ABSENT	-	fixture has no content root (missing-root diagnostics input)
+root:README.md	MAPPED	README.md	site-root sibling copied so escape references resolve exactly as in the fixture

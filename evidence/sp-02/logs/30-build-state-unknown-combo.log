@@ -1,0 +1,18 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 80
+17:37:12 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+17:37:13 [content] Syncing content
+17:37:13 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+[InvalidContentEntryDataError] posts → unknown-combo::unknown-combo data does not match collection schema.
+
+  ****: Unrecognized key: "unknownFlag"
+
+  Hint:
+    See https://docs.astro.build/en/guides/content-collections/ for more information on content schemas.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/invalid-content-entry-data-error/
+  Location:
+    <RUNTIME>/consumer/content/posts/unknown-combo.md:0:0
+  Stack trace:
+    at getEntryData (<RUNTIME>/consumer/node_modules/astro/dist/content/utils.js:83:15)
+    at async eval (<RUNTIME>/consumer/node_modules/astro/dist/content/loaders/glob.js:231:6)
+exit=1

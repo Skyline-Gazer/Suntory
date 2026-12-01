@@ -1,0 +1,8 @@
+fixture	build_exit	attachment_artifacts_in_dist	escaping_artifact_in_dist	outside_artifact_copied	rendered_escape_ref	candidate_option_observation
+attach-ok	1	0	0	0	-	no bundle attachment published; internal alias symlink rejected before publish (build fails) -> no ICR-OD-05 option completed
+attach-traversal	0	0	0	0	href="../../../outside.pdf"	reference rendered but NOT rejected (build succeeds); no containment validation -> option A/B/C containment unmet
+attach-absolute	0	0	0	0	href="/etc/passwd"	reference rendered but NOT rejected (build succeeds); no containment validation -> option A/B/C containment unmet
+attach-encoded	0	0	0	0	href="..%2F..%2F..%2Foutside.pdf"	reference rendered but NOT rejected (build succeeds); no containment validation -> option A/B/C containment unmet
+attach-symlink-out	1	0	0	0	-	escaping symlink rejected (CONTENT_SYMLINK) -> fail-closed, but every symlink is rejected
+attach-symlink-in	1	0	0	0	-	allowed internal symlink rejected (CONTENT_SYMLINK) -> internal-symlink acceptance unmet
+attach-root-symlink	1	0	0	0	-	content-root symlink rejected (CONFIG_PATH_SYMLINK) -> unqualified input never builds

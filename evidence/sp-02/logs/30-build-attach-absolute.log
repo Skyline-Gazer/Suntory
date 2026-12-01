@@ -1,0 +1,41 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 80
+17:37:25 [WARN] [suntory-theme] [CONTENT_PAGES_MISSING] path=content/pages expected=directory actual=absent fix=create it if the site has standalone pages
+17:37:25 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+17:37:27 [content] Syncing content
+17:37:27 [WARN] [glob-loader] The base directory "<RUNTIME>/consumer/content/pages/" does not exist.
+17:37:27 [content] Synced content
+17:37:27 [types] Generated 1.39s
+17:37:27 [build] output: "static"
+17:37:27 [build] mode: "static"
+17:37:27 [build] directory: <RUNTIME>/consumer/dist/
+17:37:27 [build] Collecting build info...
+17:37:27 [build] ✓ Completed in 1.49s.
+17:37:27 [build] Building static entrypoints...
+17:37:27 [vite] ✓ built in 303ms
+17:37:27 [vite] ✓ built in 59ms
+17:37:27 [build] Rearranging server assets...
+
+ generating static routes 
+17:37:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:37:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:37:27   ├─ /atom.xml17:37:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+10ms) 
+17:37:27   ├─ /llms-full.txt17:37:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:37:27   ├─ /llms.txt17:37:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+6ms) 
+17:37:27   ├─ /posts/absolute.md17:37:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+17:37:27   ├─ /rss.xml17:37:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+17:37:27   ├─ /sitemap.xml17:37:27 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:37:27   ├─ /index.html (+13ms) 
+17:37:27   ├─ /posts/absolute/index.html (+5ms) 
+17:37:27   ├─ /archive/index.html (+4ms) 
+17:37:27 ✓ Completed in 89ms.
+
+17:37:27 [build] ✓ Completed in 528ms.
+17:37:27 [build] 3 page(s) built in 2.01s
+17:37:27 [build] Complete!
+exit=0

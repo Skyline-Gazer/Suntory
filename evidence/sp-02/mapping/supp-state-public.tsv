@@ -1,0 +1,16 @@
+fixture_key	disposition	target	note
+site.title	MAPPED	site.title	Q-Fixture Single EN
+site.timezone	MAPPED	site.timeZone	UTC
+site.defaultLocale	MAPPED	locales.default	en
+site.locales	MAPPED	locales.supported	en
+site.base	MAPPED	astro.config.mjs base	/
+content.root	MAPPED	content.root	content
+fixture.json:build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+features	UNMAPPED	-	candidate C1 models no such feature surface; absence assertions apply to this key
+taxonomies.yaml#ai	MAPPED	taxonomies.tags.ai	slug=ai locales=en
+entry:content/posts/hello-world.md	MAPPED	content/posts/hello-world.md	content-entry isolated for its outcome
+public	MAPPED	public/	user-owned tree copied unchanged
+posts frontmatter published	MAPPED	published	unquoted timestamp quoted: C1 schema requires a string
+posts frontmatter category	DROPPED	-	candidate C1 schema has no such field
+posts frontmatter id	MAPPED	declaredId	key rename
+SUPPLEMENTARY_ADAPTATION removed tag POC_SENTINEL_POS_SITEMAP (FX-TAX-FREE/SP-04) from the derived consumer only

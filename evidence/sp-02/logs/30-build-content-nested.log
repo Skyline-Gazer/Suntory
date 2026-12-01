@@ -1,0 +1,40 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 80
+17:36:38 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+17:36:39 [content] Syncing content
+17:36:39 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+17:36:39 [content] Synced content
+17:36:39 [types] Generated 973ms
+17:36:39 [build] output: "static"
+17:36:39 [build] mode: "static"
+17:36:39 [build] directory: <RUNTIME>/consumer/dist/
+17:36:39 [build] Collecting build info...
+17:36:39 [build] ✓ Completed in 1.07s.
+17:36:39 [build] Building static entrypoints...
+17:36:39 [vite] ✓ built in 345ms
+17:36:39 [vite] ✓ built in 27ms
+17:36:39 [build] Rearranging server assets...
+
+ generating static routes 
+17:36:39 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:36:39 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:36:39   ├─ /atom.xml17:36:39 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+11ms) 
+17:36:39   ├─ /llms-full.txt17:36:39 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:36:39   ├─ /llms.txt17:36:39 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:36:39   ├─ /posts/deep-path.md17:36:39 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:36:39   ├─ /rss.xml17:36:39 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:36:39   ├─ /sitemap.xml17:36:39 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:36:39   ├─ /index.html (+7ms) 
+17:36:39   ├─ /posts/deep-path/index.html (+10ms) 
+17:36:39   ├─ /archive/index.html (+3ms) 
+17:36:39 ✓ Completed in 83ms.
+
+17:36:39 [build] ✓ Completed in 529ms.
+17:36:39 [build] 3 page(s) built in 1.60s
+17:36:39 [build] Complete!
+exit=0

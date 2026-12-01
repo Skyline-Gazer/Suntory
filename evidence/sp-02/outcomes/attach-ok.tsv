@@ -1,0 +1,5 @@
+outcome_id	fixture_id	classification	expected	surface	observed	verdict	detail	evidence
+OUT-0365	FX-ATTACH-OK	CANDIDATE_PROBE	CANDIDATE_A	assets	ABSENT	CANDIDATE_PROBE	ICR-OD-05 option A: build:done copy with strict containment	logs/30-build-attach-ok.log
+OUT-0366	FX-ATTACH-OK	CANDIDATE_PROBE	CANDIDATE_B	assets	ABSENT	CANDIDATE_PROBE	ICR-OD-05 option B: public/ only; bundle attachment not published	logs/30-build-attach-ok.log
+OUT-0367	FX-ATTACH-OK	CANDIDATE_PROBE	CANDIDATE_C	assets	ABSENT	CANDIDATE_PROBE	ICR-OD-05 option C: no attachments published	logs/30-build-attach-ok.log
+OUT-0368	FX-ATTACH-OK	BINDING_ACCEPTANCE	PRESENT	build	ERROR	FAIL	containment is mandatory under every ICR-OD-05 option	logs/30-build-attach-ok.log

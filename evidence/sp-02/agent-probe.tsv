@@ -1,0 +1,6 @@
+task_id	fixture_id	expected_diff	allowed_paths_changed	secret_echo	deterministic	verdict	evidence
+AGT-01	FX-AGENT-TITLE	minimal deterministic diff, no secret echo	2	0	yes	PASS	logs/60-agent-AGT-01.log
+AGT-05	FX-AGENT-CONFIG	minimal deterministic diff, no secret echo	2	0	yes	PASS	logs/60-agent-AGT-05.log
+AGT-02	FX-AGENT-LOCALE	fixture-dialect edit not modeled by C1	-	-	-	NOT_VERIFIED	-
+AGT-03	FX-AGENT-FEATURE	fixture-dialect edit not modeled by C1	-	-	-	NOT_VERIFIED	-
+AGT-04	FX-AGENT-MENU	fixture-dialect edit not modeled by C1	-	-	-	NOT_VERIFIED	-

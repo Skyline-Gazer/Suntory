@@ -1,0 +1,52 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 80
+17:36:49 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+17:36:50 [content] Syncing content
+17:36:50 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+17:36:50 [content] Synced content
+17:36:50 [types] Generated 1.58s
+17:36:50 [build] output: "static"
+17:36:50 [build] mode: "static"
+17:36:50 [build] directory: <RUNTIME>/consumer/dist/
+17:36:50 [build] Collecting build info...
+17:36:50 [build] ✓ Completed in 1.70s.
+17:36:50 [build] Building static entrypoints...
+17:36:51 [vite] ✓ built in 412ms
+17:36:51 [vite] ✓ built in 80ms
+17:36:51 [build] Rearranging server assets...
+
+ generating static routes 
+17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+17:36:51   ├─ /atom.xml17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+13ms) 
+17:36:51   ├─ /llms-full.txt17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+5ms) 
+17:36:51   ├─ /llms.txt17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+5ms) 
+17:36:51   ├─ /posts/feed-declared.md17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+17:36:51   ├─ /rss.xml17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:36:51   ├─ /sitemap.xml17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+17:36:51   ├─ /ja/atom.xml17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:36:51   ├─ /ja/llms-full.txt17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+17:36:51   ├─ /ja/llms.txt17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+17:36:51   ├─ /ja/rss.xml17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+17:36:51   ├─ /ja/sitemap.xml17:36:51 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+17:36:51   ├─ /ja/index.html (+9ms) 
+17:36:51   ├─ /ja/archive/index.html (+3ms) 
+17:36:51   ├─ /index.html (+3ms) 
+17:36:51   ├─ /posts/feed-declared/index.html (+3ms) 
+17:36:51   ├─ /archive/index.html (+2ms) 
+17:36:51 ✓ Completed in 120ms.
+
+17:36:51 [build] ✓ Completed in 696ms.
+17:36:51 [build] 5 page(s) built in 2.40s
+17:36:51 [build] Complete!
+exit=0
