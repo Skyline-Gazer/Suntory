@@ -1,0 +1,10 @@
+control	detector	injected_surface	expected	observed	result
+CTL-01	client script	script src plus inline script	detector sees 1 src and 1 inline	scriptSrcCount=1 inlineNonLdScripts=1	CAN_FAIL
+CTL-02	motion / stylesheet	style with transition and prefers-reduced-motion rule	styleSheets>=1 transitioned>=1 rule=true	styleSheets=1 transitioned=1 reducedMotionMediaRule=true	CAN_FAIL
+CTL-03	theme control	button[data-theme-toggle]	controls=1	controls=1	CAN_FAIL
+CTL-04	focus management	main > h1[tabindex=-1] focused	h1Focused=true mainFocus=true	activeElement=H1 mainFocus=true h1Focused=true	CAN_FAIL
+CTL-05	full-reload probe	window marker then page.reload on served page	marker lost after reload	before=ctl after=null	CAN_FAIL
+CTL-06	non-reload discriminator	window marker then history.pushState	marker survives	after=ctl2	CAN_PASS
+CTL-07	html lang predicate	same predicate on ja page and en page	true on ja, false on en	onJa=true onEn=false	CAN_FAIL
+CTL-08	localStorage availability	set item, reload, read	value round-trips	1	CAN_PASS
+CTL-09	cross-locale isolation	own locale route vs cross-locale route	own=200 cross=404	ja own=200, ja-of-en-only=404	CAN_FAIL

@@ -1,0 +1,18 @@
+seq	command	exit	log
+01	git archive research/shared-poc-q-fixture then tar -x -C <scratch>/frozen/q-fixture	0	read-only extraction of the frozen commit
+02	sha256sum -c SHA256SUMS (Q-FIXTURE contract dir)	0	logs/01-q-fixture-sha256sums.log
+03	node harness/tree-digest.mjs --root <Q-FIXTURE evidence dir>	0	logs/03-q-fixture-tree-digest.log
+04	sha256sum -c SHA256SUMS (Q-PKG contract dir)	0	logs/02-q-pkg-sha256sums.log
+05	sha256sum artifacts/suntory-theme-0.0.0-poc.5.tgz; stat -c %s	0	C1 6d45afad... 17827 bytes
+06	cp -a poc/shared-poc/consumer <scratch>/work/consumer-sp09; node -e add suntory-theme file:<C1>	0	logs/04-consumer-scaffold-inventory.sha256
+07	npm install --no-audit --no-fund (consumer-sp09)	0	logs/05-consumer-install.log
+08	diff -r <c1-extract>/package node_modules/suntory-theme	0	logs/06-installed-parity.diff (empty)
+09	SUNTORY_BUILD_INSTANT=2026-12-01T00:00:00Z npx astro build (consumer-sp09)	0	logs/08-scaffold-build.log
+10	node harness/nav-probe.mjs --dist=<consumer-sp09/dist> --plan=plans/scaffold.json	0	logs/10-scaffold-probe.json
+11	node harness/fixture-adapter.mjs --fixture=<SITE-MULTI-EN-JA> --consumer=<consumer-fixture>	0	logs/13-fixture-adapter.log
+12	node harness/locale-layout.mjs --consumer=<consumer-fixture>	0	inputs/fixture-mapping-SITE-MULTI-EN-JA.tsv
+13	SUNTORY_BUILD_INSTANT=2026-12-01T00:00:00Z npx astro build (consumer-fixture, unmodified fixture)	1	logs/14-fixture-build-primary.log
+14	node harness/fixture-adapter.mjs --extra-term unregistered-tag:unregistered-tag (supplementary)	0	inputs/fixture-mapping-SITE-MULTI-EN-JA-supplementary.tsv
+15	SUNTORY_BUILD_INSTANT=2026-12-01T00:00:00Z npx astro build (consumer-fixture-supp)	0	logs/17-fixture-build-supplementary.log
+16	node harness/nav-probe.mjs --dist=<consumer-fixture-supp/dist> --plan=plans/fixture.json	0	logs/18-fixture-probe.json
+17	node harness/detector-controls.mjs	0	logs/21-detector-controls.json

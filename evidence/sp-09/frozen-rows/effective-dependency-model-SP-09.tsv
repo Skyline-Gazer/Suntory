@@ -1,0 +1,6 @@
+edge_id	from_node	to_node	relation	blocking_scope	condition	errata_ref	notes
+E046	AUTH-01	SP-09-START	experiment	individual gate start	AUTH-01 granted	P4B-T02	Permission only
+E047	Q-FIXTURE-AVAIL	SP-09-START	prerequisite	individual gate start	Fixture tree frozen incl. legacy synthetic fixtures	P4B-T11	
+E048	C1-AVAIL	SP-09-START	prerequisite	individual gate start	C1 exists	P4B-T01	General readiness is C1-only
+E074	SP-09-START	SP-09-EXECUTED	experiment	candidate evidence collection	Start conditions satisfied	P4B-T02	Execution is candidate evidence, not acceptance
+E178	ICR-OD-10-DECIDED	SP-09-ACCEPTED	decision	individual gate acceptance	ICR-OD-10 resolved	P4B-MC-01	Final acceptance requires this decision; experiment start and candidate evidence are not blocked
