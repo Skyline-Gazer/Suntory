@@ -1,0 +1,11 @@
+fixture_id	site	required_surfaces	build_exit	observation
+FX-CACHE-CORRUPT	multi-en-ja	build	1	[TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=unregistered-tag expected=registered tag term fix=add the term to taxonomies.tags build exit=1
+FX-DETERMINISM	multi-en-ja	build	1	[TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=unregistered-tag expected=registered tag term fix=add the term to taxonomies.tags build exit=1
+FX-INCREMENTAL-DEFAULT	multi-en-ja	build	1	[TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=unregistered-tag expected=registered tag term fix=add the term to taxonomies.tags build exit=1
+FX-SCALE-300	scale-300	build	1	[TAXONOMY_UNKNOWN_TERM] path=content/posts/p189.md term=scale-9 expected=registered tag term fix=add the term to taxonomies.tags build exit=1
+FX-STATE-EXPIRED	single-en	html;list;taxonomy;sitemap;rss;atom;pagefind;mirror;llms_txt;llms_full	1	[TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags build exit=1
+FX-STATE-EXPIRED-PROTECTED	state-combos	build;html;assets;logs_cache	1	[LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quara build exit=1
+FX-TRANS-V1	trans-v1	build;deploy_cache	0	build exit=0
+FX-TRANS-V2	trans-v2	build;deploy_cache	0	build exit=0
+FX-TRANS-V3	trans-v3	build;deploy_cache;sitemap	0	build exit=0
+EXE-013..EXE-018	-	-	not-run	SP-07-INCR execution inputs; AUTH-05 and SP-07-BASE acceptance are prerequisites; this task must not start INCR

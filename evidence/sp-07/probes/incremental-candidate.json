@@ -1,0 +1,11 @@
+{
+  "fixture": "FX-INCREMENTAL-DEFAULT",
+  "site": "multi-en-ja",
+  "icr": "ICR-OD-08 (OPEN)",
+  "product_incremental_mode": "none: C1 exposes no incremental/cacheDir option; every astro build is a full build",
+  "framework_force_flag": "astro build --force clears the content-layer cache and forces a full rebuild (framework flag, not a product option)",
+  "cache_dir": "node_modules/.astro (Astro content-layer data-store.json + vite-sync deps; observed in the derived probe)",
+  "option_a": "incremental default off; --force removed: consistent with observed full-build behavior, but --force is a framework flag C1 does not remove",
+  "option_b": "enable incremental now after determinism fixes: not implemented by C1; no incremental mode exists to enable",
+  "evidence": "logs/90-astro-build-help.log,determinism/multi-en-ja-derived.json"
+}

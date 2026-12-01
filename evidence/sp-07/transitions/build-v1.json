@@ -1,0 +1,17 @@
+{
+  "build_ok": true,
+  "build_exit": 0,
+  "routes": [
+    "/",
+    "/archive/",
+    "/posts/alpha/",
+    "/posts/beta/",
+    "/posts/gamma/"
+  ],
+  "expect_routes": [
+    "/posts/alpha/",
+    "/posts/beta/",
+    "/posts/gamma/"
+  ],
+  "inventory": "transitions/route-inventory-v1.tsv"
+}

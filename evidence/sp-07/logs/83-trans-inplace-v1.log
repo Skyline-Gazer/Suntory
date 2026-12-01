@@ -1,0 +1,22 @@
++ bash -c set -o pipefail; cd '<WORK>/derived/trans-inplace' && npx astro build 2>&1 | tail -n 20
+18:24:05   ├─ /posts/gamma.md18:24:05 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:24:05   ├─ /posts/beta.md18:24:05 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:24:05   ├─ /posts/alpha.md18:24:05 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:24:05   ├─ /rss.xml18:24:05 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:24:05   ├─ /sitemap.xml18:24:05 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:24:05   ├─ /index.html (+8ms) 
+18:24:05   ├─ /posts/gamma/index.html (+3ms) 
+18:24:05   ├─ /posts/beta/index.html (+2ms) 
+18:24:05   ├─ /posts/alpha/index.html (+2ms) 
+18:24:05   ├─ /archive/index.html (+2ms) 
+18:24:05 ✓ Completed in 92ms.
+
+18:24:05 [build] ✓ Completed in 488ms.
+18:24:05 [build] 5 page(s) built in 1.56s
+18:24:05 [build] Complete!
+exit=0

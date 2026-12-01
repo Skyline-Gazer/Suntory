@@ -1,0 +1,7 @@
+control	verdict	detail
+NC1-tampered-c1	DETECTED	tampered copy digest differs
+NC2-tampered-fixture	DETECTED	SHA256SUMS reports FAILED
+NC3-determinism-sensitivity	DETECTED	one changed byte flips L2 to differ
+NC4-stale-sensitivity	DETECTED	injected ghost artifact appears in the inventory
+NC5-absence-sensitivity	DETECTED	injected expired page flips OUT-0127 to FAIL
+NC6-build-error-sensitivity	DETECTED	successful build flips OUT-0266 to FAIL

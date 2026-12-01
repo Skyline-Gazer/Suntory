@@ -1,0 +1,105 @@
+PASS	frozen-qpkg-sums	SHA256SUMS: all entries OK (271)	logs/00-qpkg-sha256sums.log
+PASS	frozen-fixture-sums	SHA256SUMS: all entries OK (671)	logs/01-fixture-sums.log
+PASS	frozen-fixture-sums-digest	SHA256SUMS sha256=cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	logs/01-fixture-sums.log
+PASS	frozen-fixture-tree-digest	tree digest 3caa8c1e... (files 642 symlinks 5)	logs/02-fixture-tree-digest.log
+PASS	frozen-c1-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	logs/03-c1-sha256.log
+PASS	frozen-qsp-scanner	scanner sha256=8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984 (recorded, not consumed: SP-07-BASE register security_acceptance_binding=NONE)	logs/05-qsp-scanner.log
+PASS	frozen-rows-sp07	50 binding + 2 candidate outcome rows copied verbatim (header + 52)	frozen-rows/gate-outcome-coverage-SP-07-BASE.tsv
+PASS	frozen-rows-classification	classification counts:      50 BINDING_ACCEPTANCE       2 CANDIDATE_PROBE 	frozen-rows/gate-outcome-coverage-SP-07-BASE.tsv
+PASS	install-multi-en-ja	packed C1 install exit=0	logs/20-install-multi-en-ja.log
+PASS	installed-version-multi-en-ja	0.0.0-poc.5	logs/20-install-multi-en-ja.log
+PASS	map-multi-en-ja-npm	fixture dialect mapped to C1 SPEC	mapping/multi-en-ja-npm.tsv
+NOT_VERIFIED	build-multi-en-ja-npm	astro build exit=1: [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=unregistered-tag expected=registered tag term fix=add the term to taxonomies.tags	logs/30-build-multi-en-ja-npm.log
+PASS	install-scale-300	packed C1 install exit=0	logs/20-install-scale-300.log
+PASS	installed-version-scale-300	0.0.0-poc.5	logs/20-install-scale-300.log
+PASS	map-scale-300-npm	fixture dialect mapped to C1 SPEC	mapping/scale-300-npm.tsv
+NOT_VERIFIED	build-scale-300-npm	astro build exit=1: [TAXONOMY_UNKNOWN_TERM] path=content/posts/p189.md term=scale-9 expected=registered tag term fix=add the term to taxonomies.tags	logs/30-build-scale-300-npm.log
+PASS	install-trans-v1	packed C1 install exit=0	logs/20-install-trans-v1.log
+PASS	installed-version-trans-v1	0.0.0-poc.5	logs/20-install-trans-v1.log
+PASS	map-trans-v1-npm	fixture dialect mapped to C1 SPEC	mapping/trans-v1-npm.tsv
+PASS	build-trans-v1-npm	astro build exit=0	logs/30-build-trans-v1-npm.log
+PASS	install-trans-v2	packed C1 install exit=0	logs/20-install-trans-v2.log
+PASS	installed-version-trans-v2	0.0.0-poc.5	logs/20-install-trans-v2.log
+PASS	map-trans-v2-npm	fixture dialect mapped to C1 SPEC	mapping/trans-v2-npm.tsv
+PASS	build-trans-v2-npm	astro build exit=0	logs/30-build-trans-v2-npm.log
+PASS	install-trans-v3	packed C1 install exit=0	logs/20-install-trans-v3.log
+PASS	installed-version-trans-v3	0.0.0-poc.5	logs/20-install-trans-v3.log
+PASS	map-trans-v3-npm	fixture dialect mapped to C1 SPEC	mapping/trans-v3-npm.tsv
+PASS	build-trans-v3-npm	astro build exit=0	logs/30-build-trans-v3-npm.log
+PASS	install-single-en	packed C1 install exit=0	logs/20-install-single-en.log
+PASS	installed-version-single-en	0.0.0-poc.5	logs/20-install-single-en.log
+PASS	map-single-en-npm	fixture dialect mapped to C1 SPEC	mapping/single-en-npm.tsv
+NOT_VERIFIED	build-single-en-npm	astro build exit=1: [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags	logs/30-build-single-en-npm.log
+PASS	install-state-combos	packed C1 install exit=0	logs/20-install-state-combos.log
+PASS	installed-version-state-combos	0.0.0-poc.5	logs/20-install-state-combos.log
+PASS	map-state-combos-npm	fixture dialect mapped to C1 SPEC	mapping/state-combos-npm.tsv
+NOT_VERIFIED	build-state-combos-npm	astro build exit=1: [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no 	logs/30-build-state-combos-npm.log
+FAIL	det-binding-fixture	FX-DETERMINISM fixture build exit=1 ([TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=unregistered-tag expected=registered tag term fix=add the term to taxonomies.tags)	logs/30-build-multi-en-ja-npm.log
+PASS	det-derived	derived probe: 3 builds byte-identical over 38 files (L2 + L3)	determinism/multi-en-ja-derived.json
+NOT_VERIFIED	cache-binding	FX-CACHE-CORRUPT fixture build exit=1; corrupt-cache behavior not isolatable	cache/multi-en-ja-binding.json
+PASS	cache-derived	corrupt data-store and vite cache both rebuild cold to identical bytes; content deletion with a corrupt cache leaves no stale artifact	cache/multi-en-ja-derived.json
+FAIL	scale-binding	scale-300 build exit=1 ([TAXONOMY_UNKNOWN_TERM] path=content/posts/p189.md term=scale-9 expected=registered tag term fix=add the term to taxonomies.tags)	logs/30-build-scale-300-npm.log
+PASS	scale-derived	derived probe: 321 post pages, 697 files, cold 8.49s / warm 7.88s, cold==warm bytes	scale/scale-300-derived.json
+PASS	route-inventory-v1	route inventory recorded	transitions/route-inventory-v1.tsv
+PASS	route-inventory-v2	route inventory recorded	transitions/route-inventory-v2.tsv
+PASS	route-inventory-v3	route inventory recorded	transitions/route-inventory-v3.tsv
+PASS	candidate-incremental	ICR-OD-08 stays open; C1 has no incremental mode, astro --force is framework-level, cache dir recorded	probes/incremental-candidate.json
+NOT_VERIFIED	outcome-OUT-0126	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the build surface	outcomes/OUT-0126.tsv
+NOT_VERIFIED	outcome-OUT-0127	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the html surface	outcomes/OUT-0127.tsv
+NOT_VERIFIED	outcome-OUT-0128	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the dev surface	outcomes/OUT-0128.tsv
+NOT_VERIFIED	outcome-OUT-0129	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the list surface	outcomes/OUT-0129.tsv
+NOT_VERIFIED	outcome-OUT-0130	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the taxonomy surface	outcomes/OUT-0130.tsv
+NOT_VERIFIED	outcome-OUT-0131	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the related surface	outcomes/OUT-0131.tsv
+NOT_VERIFIED	outcome-OUT-0132	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the sitemap surface	outcomes/OUT-0132.tsv
+NOT_VERIFIED	outcome-OUT-0133	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the rss surface	outcomes/OUT-0133.tsv
+NOT_VERIFIED	outcome-OUT-0134	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the atom surface	outcomes/OUT-0134.tsv
+NOT_VERIFIED	outcome-OUT-0135	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the pagefind surface	outcomes/OUT-0135.tsv
+NOT_VERIFIED	outcome-OUT-0136	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the llms_txt surface	outcomes/OUT-0136.tsv
+NOT_VERIFIED	outcome-OUT-0137	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the llms_full surface	outcomes/OUT-0137.tsv
+NOT_VERIFIED	outcome-OUT-0138	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the mirror surface	outcomes/OUT-0138.tsv
+NOT_VERIFIED	outcome-OUT-0139	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the og surface	outcomes/OUT-0139.tsv
+NOT_VERIFIED	outcome-OUT-0140	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the jsonld surface	outcomes/OUT-0140.tsv
+NOT_VERIFIED	outcome-OUT-0141	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the index_exports surface	outcomes/OUT-0141.tsv
+NOT_VERIFIED	outcome-OUT-0142	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the assets surface	outcomes/OUT-0142.tsv
+PASS	outcome-OUT-0143	logs_cache: no artifact carries expired-post	outcomes/OUT-0143.tsv
+PASS	outcome-OUT-0144	npm_tarball: no artifact carries expired-post	outcomes/OUT-0144.tsv
+NOT_VERIFIED	outcome-OUT-0145	build aborted (exit=1); [TAXONOMY_UNKNOWN_TERM] path=content/posts/hello-world.md term=POC_SENTINEL_POS_SITEMAP expected=registered tag term fix=add the term to taxonomies.tags; absence/existence cannot be attributed to the deploy_cache surface	outcomes/OUT-0145.tsv
+NOT_VERIFIED	outcome-OUT-0267	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the html surface	outcomes/OUT-0267.tsv
+NOT_VERIFIED	outcome-OUT-0268	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the dev surface	outcomes/OUT-0268.tsv
+NOT_VERIFIED	outcome-OUT-0269	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the list surface	outcomes/OUT-0269.tsv
+NOT_VERIFIED	outcome-OUT-0270	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the taxonomy surface	outcomes/OUT-0270.tsv
+NOT_VERIFIED	outcome-OUT-0271	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the related surface	outcomes/OUT-0271.tsv
+NOT_VERIFIED	outcome-OUT-0272	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the sitemap surface	outcomes/OUT-0272.tsv
+NOT_VERIFIED	outcome-OUT-0273	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the rss surface	outcomes/OUT-0273.tsv
+NOT_VERIFIED	outcome-OUT-0274	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the atom surface	outcomes/OUT-0274.tsv
+NOT_VERIFIED	outcome-OUT-0275	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the pagefind surface	outcomes/OUT-0275.tsv
+NOT_VERIFIED	outcome-OUT-0276	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the llms_txt surface	outcomes/OUT-0276.tsv
+NOT_VERIFIED	outcome-OUT-0277	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the llms_full surface	outcomes/OUT-0277.tsv
+NOT_VERIFIED	outcome-OUT-0278	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the mirror surface	outcomes/OUT-0278.tsv
+NOT_VERIFIED	outcome-OUT-0279	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the og surface	outcomes/OUT-0279.tsv
+NOT_VERIFIED	outcome-OUT-0280	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the jsonld surface	outcomes/OUT-0280.tsv
+NOT_VERIFIED	outcome-OUT-0281	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the index_exports surface	outcomes/OUT-0281.tsv
+NOT_VERIFIED	outcome-OUT-0282	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the assets surface	outcomes/OUT-0282.tsv
+PASS	outcome-OUT-0283	logs_cache: no artifact carries expired-protected	outcomes/OUT-0283.tsv
+PASS	outcome-OUT-0284	npm_tarball: no artifact carries expired-protected	outcomes/OUT-0284.tsv
+NOT_VERIFIED	outcome-OUT-0285	build aborted (exit=1); [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed; absence/existence cannot be attributed to the deploy_cache surface	outcomes/OUT-0285.tsv
+PASS	outcome-OUT-0266	build exit=1 with [LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/posts/draft-protected.md expected=no legacy protected/encrypted content actual=metadata:password fix=reject or quara	outcomes/OUT-0266.tsv
+PASS	outcome-OUT-0415	snapshot builds on its own (exit 0) with 5 HTML routes, including /posts/alpha/,/posts/beta/,/posts/gamma/	outcomes/OUT-0415.tsv
+PASS	outcome-OUT-0416	2 prior-snapshot artifact(s) checked; none survived the in-place rebuild	outcomes/OUT-0416.tsv
+PASS	outcome-OUT-0417	snapshot builds on its own (exit 0) with 5 HTML routes, including /posts/alpha-renamed/,/posts/beta/,/posts/delta/	outcomes/OUT-0417.tsv
+PASS	outcome-OUT-0418	2 prior-snapshot artifact(s) checked; none survived the in-place rebuild	outcomes/OUT-0418.tsv
+PASS	outcome-OUT-0419	snapshot builds on its own (exit 0) with 4 HTML routes, including /posts/beta/,/posts/epsilon/	outcomes/OUT-0419.tsv
+PASS	outcome-OUT-0420	2 prior-snapshot artifact(s) checked; none survived the in-place rebuild	outcomes/OUT-0420.tsv
+PASS	outcome-OUT-0422	sitemap excludes gamma,delta,beta and the noindex beta page; beta HTML is present	outcomes/OUT-0422.tsv
+FAIL	outcome-OUT-0423	the determinism fixture does not build (exit=1); L2 byte determinism cannot be established	outcomes/OUT-0423.tsv
+NOT_VERIFIED	outcome-OUT-0424	the clean fixture build fails (exit=1), so corrupt-cache handling cannot be isolated from the baseline failure	outcomes/OUT-0424.tsv
+FAIL	outcome-OUT-0498	scale-300 build exit=1: [TAXONOMY_UNKNOWN_TERM] path=content/posts/p189.md term=scale-9 expected=registered tag term fix=add the term to taxonomies.tags	outcomes/OUT-0498.tsv
+CANDIDATE	outcome-OUT-0425	ICR-OD-08 remains open; observed: incremental cache directory node_modules/.astro (Astro content-layer data-store.json + vite-sync deps; observed in the derived probe); --force (no such flag); option A (default off) and option B (enable now) are recorded as candidate probes only	outcomes/OUT-0425.tsv
+CANDIDATE	outcome-OUT-0426	ICR-OD-08 remains open; observed: incremental cache directory node_modules/.astro (Astro content-layer data-store.json + vite-sync deps; observed in the derived probe); --force (no such flag); option A (default off) and option B (enable now) are recorded as candidate probes only	outcomes/OUT-0426.tsv
+PASS	outcomes-coverage	outcome-coverage.tsv rows: 52 (50 binding + 2 candidate)	outcome-coverage.tsv
+PASS	nc1-tampered-c1	digest check rejects a changed byte	controls.tsv
+PASS	nc2-tampered-fixture	fixture checksum rejects a changed byte	controls.tsv
+PASS	nc3-determinism-sensitivity	L2 comparator detects a one-byte change	controls.tsv
+PASS	nc4-stale-sensitivity	stale inventory lists an injected ghost artifact	controls.tsv
+PASS	nc5-absence-sensitivity	OUT-0127 fails when an expired page is injected	controls.tsv
+PASS	nc6-build-error-sensitivity	OUT-0266 fails on a successful build	controls.tsv

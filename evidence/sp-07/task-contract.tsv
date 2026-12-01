@@ -1,0 +1,22 @@
+field	value	source
+task	THEB-11 / SP-07-BASE	Multica issue 01a230a7-779d-708d-beba-fbec9858bcf4
+graph_nodes	SP-07-BASE-START -> SP-07-BASE-EXECUTED -> SP-07-BASE-ACCEPTED	issue description §1
+graph_edges	E040,E041,E042 (static satisfied),E072,E123	issue description §1
+decision_edge	ICR-OD-03 (E168, decided)	issue description §1
+frozen_note	BASE->INCR one-way; BASE never depends on ICR-OD-08 (E060)	issue description §1
+acceptance_target	GATE_ACCEPTANCE (product gate; not EVIDENCE_ACCEPTANCE)	issue description §8
+product_baseline	dev f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2	issue description
+frozen_main	9df2a1a2ebe895c277ea267434476acff7758fd6 (not modified)	issue description
+task_branch	sp-07-poc (from dev f3f1c085)	repo branch convention sp-01-poc..sp-06-poc
+candidate	C1 suntory-theme-0.0.0-poc.5.tgz sha256 6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes 17827	Q-PKG
+q_fixture	research/shared-poc-q-fixture@0e108359228e834b7d15c85ad58161da1c86f6dd	issue description
+q_pkg	research/shared-poc-candidates@921d3ec18709e9ecc53c74bd5ee7469ee08a3baa	issue description
+q_sp	research/shared-poc-q-sp@8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68 (scanner recorded, not consumed)	issue description
+binding_outcomes	50 (gate-outcome-coverage SP-07-BASE BINDING_ACCEPTANCE)	gate-coverage.tsv SP-07-BASE row
+candidate_outcomes	2 (OUT-0425, OUT-0426; CANDIDATE_PROBE)	gate-outcome-coverage.tsv SP-07-BASE rows
+required_fixtures	FX-CACHE-CORRUPT,FX-DETERMINISM,FX-SCALE-300,FX-STATE-EXPIRED,FX-STATE-EXPIRED-PROTECTED,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3	gate-coverage.tsv SP-07-BASE row
+optional_fixtures	FX-INCREMENTAL-DEFAULT (candidate only)	gate-coverage.tsv SP-07-BASE row
+scope_in	build/cache/determinism base: cold/full and warm/full build, L1 semantic / L2 byte / L3 manifest determinism, stale cleanup, corrupt cache handling, scale-300 build, transition snapshot builds and deploy-cache pruning, state-surface absence on the frozen fixtures bound to this gate	register SP-07-BASE row; gate-coverage SP-07-BASE row
+scope_out	SP-07-INCR (AUTH-05; EXE-013..EXE-018), nine-class incremental invalidation probes, ICR-OD-08 decision, SP-05/SP-09/SP-10/SP-11/SP-12 gates, SPEC, Gate B, release, PR merge, product code changes	issue description §3,§6,§7,§11
+security_binding	NONE (register security_acceptance_binding = NONE); Q-SP scanner not consumed	register SP-07-BASE row
+frozen_input_policy	read-only extraction; SHA256SUMS and tree digest verified before use; no repack, no rewrite	issue description "通用执行与证据要求"

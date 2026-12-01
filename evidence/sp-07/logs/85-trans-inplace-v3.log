@@ -1,0 +1,22 @@
++ bash -c set -o pipefail; cd '<WORK>/derived/trans-inplace' && npx astro build 2>&1 | tail -n 20
+ (+11ms) 
+18:24:11   ├─ /llms-full.txt18:24:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+18:24:11   ├─ /llms.txt18:24:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+6ms) 
+18:24:11   ├─ /posts/epsilon.md18:24:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:24:11   ├─ /rss.xml18:24:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+18:24:11   ├─ /sitemap.xml18:24:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:24:11   ├─ /index.html (+8ms) 
+18:24:11   ├─ /posts/epsilon/index.html (+4ms) 
+18:24:11   ├─ /posts/beta/index.html (+3ms) 
+18:24:11   ├─ /archive/index.html (+3ms) 
+18:24:11 ✓ Completed in 89ms.
+
+18:24:11 [build] ✓ Completed in 483ms.
+18:24:11 [build] 4 page(s) built in 1.51s
+18:24:11 [build] Complete!
+exit=0

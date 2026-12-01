@@ -1,0 +1,46 @@
++ bash -c set -o pipefail; cd '<WORK>/sites/trans-v1/npm' && npx astro build 2>&1 | tail -n 120
+18:22:18 [suntory-theme] suntory-theme 0.0.0-poc.5: 3 posts, 3 url ids, 14 routes
+18:22:19 [content] Syncing content
+18:22:19 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+18:22:19 [content] Synced content
+18:22:19 [types] Generated 1.27s
+18:22:19 [build] output: "static"
+18:22:19 [build] mode: "static"
+18:22:19 [build] directory: <WORK>/sites/trans-v1/npm/dist/
+18:22:19 [build] Collecting build info...
+18:22:19 [build] ✓ Completed in 1.38s.
+18:22:19 [build] Building static entrypoints...
+18:22:20 [vite] ✓ built in 399ms
+18:22:20 [vite] ✓ built in 102ms
+18:22:20 [build] Rearranging server assets...
+
+ generating static routes 
+18:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+18:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+18:22:20   ├─ /atom.xml18:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+23ms) 
+18:22:20   ├─ /llms-full.txt18:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+6ms) 
+18:22:20   ├─ /llms.txt18:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+5ms) 
+18:22:20   ├─ /posts/gamma.md18:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+9ms) 
+18:22:20   ├─ /posts/beta.md18:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+18:22:20   ├─ /posts/alpha.md18:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+2ms) 
+18:22:20   ├─ /rss.xml18:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+5ms) 
+18:22:20   ├─ /sitemap.xml18:22:20 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+6ms) 
+18:22:20   ├─ /index.html (+17ms) 
+18:22:20   ├─ /posts/gamma/index.html (+7ms) 
+18:22:20   ├─ /posts/beta/index.html (+4ms) 
+18:22:20   ├─ /posts/alpha/index.html (+4ms) 
+18:22:20   ├─ /archive/index.html (+4ms) 
+18:22:20 ✓ Completed in 169ms.
+
+18:22:20 [build] ✓ Completed in 757ms.
+18:22:20 [build] 5 page(s) built in 2.14s
+18:22:20 [build] Complete!
+exit=0

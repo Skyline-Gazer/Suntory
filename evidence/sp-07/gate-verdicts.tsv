@@ -1,0 +1,11 @@
+gate	verdict	assertions	failed	partial	not_verified	incomplete
+SP-07-frozen-integrity	PASS	8	-	-	-	-
+SP-07-build-matrix	PARTIAL	28	-	-	build-multi-en-ja-npm,build-scale-300-npm,build-single-en-npm,build-state-combos-npm	-
+SP-07-determinism	FAIL	2	det-binding-fixture	-	-	-
+SP-07-cache	PARTIAL	2	-	-	cache-binding	-
+SP-07-scale	FAIL	2	scale-binding	-	-	-
+SP-07-transitions	PASS	3	-	-	-	-
+SP-07-candidate-probes	PASS	1	-	-	-	-
+SP-07-negative-controls	PASS	6	-	-	-	-
+SP-07-binding-outcomes	FAIL	50	OUT-0423,OUT-0498	-	OUT-0424,OUT-0126,OUT-0127,OUT-0128,OUT-0129,OUT-0130,OUT-0131,OUT-0132,OUT-0133,OUT-0134,OUT-0135,OUT-0136,OUT-0137,OUT-0138,OUT-0139,OUT-0140,OUT-0141,OUT-0142,OUT-0145,OUT-0267,OUT-0268,OUT-0269,OUT-0270,OUT-0271,OUT-0272,OUT-0273,OUT-0274,OUT-0275,OUT-0276,OUT-0277,OUT-0278,OUT-0279,OUT-0280,OUT-0281,OUT-0282,OUT-0285	-
+SP-07-GATE	FAIL	9	SP-07-determinism,SP-07-scale	-	-	-

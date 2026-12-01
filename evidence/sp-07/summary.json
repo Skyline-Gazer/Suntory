@@ -1,0 +1,90 @@
+{
+  "assertion_counts": {
+    "PASS": 58,
+    "NOT_VERIFIED": 41,
+    "FAIL": 4,
+    "CANDIDATE": 2
+  },
+  "groups": {
+    "SP-07-frozen-integrity": "PASS",
+    "SP-07-build-matrix": "PARTIAL",
+    "SP-07-determinism": "FAIL",
+    "SP-07-cache": "PARTIAL",
+    "SP-07-scale": "FAIL",
+    "SP-07-transitions": "PASS",
+    "SP-07-candidate-probes": "PASS",
+    "SP-07-negative-controls": "PASS"
+  },
+  "binding_outcomes": {
+    "pass": [
+      "OUT-0143",
+      "OUT-0144",
+      "OUT-0266",
+      "OUT-0283",
+      "OUT-0284",
+      "OUT-0415",
+      "OUT-0416",
+      "OUT-0417",
+      "OUT-0418",
+      "OUT-0419",
+      "OUT-0420",
+      "OUT-0422"
+    ],
+    "fail": [
+      "OUT-0423",
+      "OUT-0498"
+    ],
+    "partial": [],
+    "not_verified": [
+      "OUT-0424",
+      "OUT-0126",
+      "OUT-0127",
+      "OUT-0128",
+      "OUT-0129",
+      "OUT-0130",
+      "OUT-0131",
+      "OUT-0132",
+      "OUT-0133",
+      "OUT-0134",
+      "OUT-0135",
+      "OUT-0136",
+      "OUT-0137",
+      "OUT-0138",
+      "OUT-0139",
+      "OUT-0140",
+      "OUT-0141",
+      "OUT-0142",
+      "OUT-0145",
+      "OUT-0267",
+      "OUT-0268",
+      "OUT-0269",
+      "OUT-0270",
+      "OUT-0271",
+      "OUT-0272",
+      "OUT-0273",
+      "OUT-0274",
+      "OUT-0275",
+      "OUT-0276",
+      "OUT-0277",
+      "OUT-0278",
+      "OUT-0279",
+      "OUT-0280",
+      "OUT-0281",
+      "OUT-0282",
+      "OUT-0285"
+    ]
+  },
+  "candidate_probes": [
+    {
+      "outcome": "OUT-0425",
+      "verdict": "CANDIDATE",
+      "detail": "ICR-OD-08 remains open; observed: incremental cache directory node_modules/.astro (Astro content-layer data-store.json + vite-sync deps; observed in the derived probe); --force (no such flag); option A (default off) and option B (enable now) are recorded as candidate probes only"
+    },
+    {
+      "outcome": "OUT-0426",
+      "verdict": "CANDIDATE",
+      "detail": "ICR-OD-08 remains open; observed: incremental cache directory node_modules/.astro (Astro content-layer data-store.json + vite-sync deps; observed in the derived probe); --force (no such flag); option A (default off) and option B (enable now) are recorded as candidate probes only"
+    }
+  ],
+  "overall_sp07": "FAIL"
+}

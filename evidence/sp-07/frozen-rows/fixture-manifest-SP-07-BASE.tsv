@@ -1,0 +1,11 @@
+fixture_id	family	site	path	kind	scenario	status	gates	notes	executable
+fixture_id	family	site	path	kind	scenario	status	gates	notes	executable
+FX-STATE-EXPIRED	state	single-en	sites/single-en/content/posts/expired-post.md	content-entry	expired	APPROVED	SP-05,SP-07-BASE,SP-10		YES
+FX-STATE-EXPIRED-PROTECTED	state	state-combos	sites/state-combos/content/posts/expired-protected.md	content-entry	expired_protected	APPROVED_SUPERSEDES_PROTOCOL	SP-07-BASE,SP-10		YES
+FX-TRANS-V1	transition	trans-v1	sites/trans-v1	site-tree	baseline publication	APPROVED	SP-04,SP-05,SP-06,SP-07-BASE,SP-10		YES
+FX-TRANS-V2	transition	trans-v2	sites/trans-v2	site-tree	rename, unlist, delete, add	APPROVED	SP-04,SP-05,SP-06,SP-07-BASE,SP-10		YES
+FX-TRANS-V3	transition	trans-v3	sites/trans-v3	site-tree	delete, noindex, private, undeclared add	APPROVED	SP-04,SP-05,SP-06,SP-07-BASE,SP-10		YES
+FX-DETERMINISM	determinism	multi-en-ja	sites/multi-en-ja	site-tree	repeated build byte determinism	APPROVED	SP-07-BASE	L2	YES
+FX-CACHE-CORRUPT	determinism	multi-en-ja	sites/multi-en-ja	site-tree	corrupt cache handling	APPROVED	SP-07-BASE	cold or explicit failure	YES
+FX-INCREMENTAL-DEFAULT	determinism	multi-en-ja	sites/multi-en-ja	site-tree	incremental default and --force	CANDIDATE	SP-07-BASE	ICR-OD-08 open	YES
+FX-SCALE-300	scale	scale-300	sites/scale-300	site-tree	300 posts, 50 ja, 10 images	APPROVED	SP-07-BASE,SP-11		YES
