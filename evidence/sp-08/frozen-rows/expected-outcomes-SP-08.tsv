@@ -1,0 +1,5 @@
+outcome_id	fixture_id	surface	expectation	detail	authority_ref	status	gates
+OUT-0486	FX-UPGRADE-USER-DATA	build	STABLE	content, config, public and src hashes unchanged across C1 -> C2 -> C1	AUTH-PROTOCOL-6-SP-08	APPROVED	SP-08
+OUT-0487	FX-UPGRADE-USER-DATA	deploy_cache	PRESENT	only package manifest and lockfile change	AUTH-PROTOCOL-6-SP-08	APPROVED	SP-08
+OUT-0488	FX-UPGRADE-REMOVED-KEY	build	ERROR	removed config key fails with a migration message naming it	AUTH-PROTOCOL-6-SP-08	APPROVED	SP-08,SP-12
+OUT-0489	FX-UPGRADE-ROLLBACK	build	PRESENT	rollback to C1 rebuilds; downgrade never rewrites user config	AUTH-PROTOCOL-6-SP-08	APPROVED	SP-08

@@ -1,0 +1,5 @@
+input_id	family	fixture_path	scenario	consumers	mapped_markdown	fixture_bytes_changed	build_result	note	evidence
+SITE-UPGRADE	site	sites/upgrade	upgrade site container	upgrade-npm,upgrade-pnpm	1	no	PASS	complete synthetic upgrade site mapped to candidate SPEC; fixture package.json/pnpm-lock dropped (pin forbidden poc.1)	logs/30-build-c1-npm.log
+FX-UPGRADE-USER-DATA	upgrade	sites/upgrade	user content/config/public/src hash invariance	upgrade-npm,upgrade-pnpm	1	no	PASS	OUT-0486/OUT-0487 from recorded inventories	outcome-coverage.tsv
+FX-UPGRADE-ROLLBACK	upgrade	sites/upgrade	rollback rebuild and manifest-only change	upgrade-npm,upgrade-pnpm	1	no	PASS	OUT-0489 from rollback build + inventories	outcome-coverage.tsv
+FX-UPGRADE-REMOVED-KEY	upgrade	sites/upgrade/suntory.yaml	removed config key migration diagnostic	removed-key-c1-npm,removed-key-c2-npm,removed-key-c1-pnpm,removed-key-c2-pnpm	1	no	FAIL	OUT-0488; removed_keys fed verbatim because candidate SPEC has no removed-feature namespace	outcome-coverage.tsv

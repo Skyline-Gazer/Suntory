@@ -1,0 +1,17 @@
+fixture_key	disposition	target	note
+site.title	MAPPED	site.title	Q-Fixture Upgrade
+site.timezone	MAPPED	site.timeZone	UTC
+site.defaultLocale	MAPPED	locales.default	en
+site.locales	MAPPED	locales.supported	en
+site.base	MAPPED	astro.config.mjs base	/
+content.root	MAPPED	content.root	content
+build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+features	UNMAPPED	-	candidate C1/C2 models no such feature surface
+removed	UNMAPPED_MAIN_SITE	-	the base upgrade site must build; the removed-key experiment feeds fixture.json removed_keys verbatim into a separate consumer config copy
+package.json	DROPPED	-	fixture pins historical candidate poc.1 (forbidden); SP-08 installs frozen C1/C2 instead
+pnpm-lock.yaml	DROPPED	-	fixture pins historical candidate poc.1 (forbidden); SP-08 installs frozen C1/C2 instead
+content layout	MAPPED	content/	fixture content/posts -> candidate content/posts
+public/user-asset.svg	MAPPED	public/user-asset.svg	user-owned file copied unchanged
+src/site.css	MAPPED	src/site.css	user-owned file copied unchanged
+posts frontmatter published	MAPPED	published	bare YAML timestamp quoted; candidate schema requires a string
+posts frontmatter id	MAPPED	declaredId	key rename

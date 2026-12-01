@@ -1,0 +1,12 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumers/pnpm' && ./node_modules/.bin/astro build 2>&1 | tail -n 60
+18:27:27 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+[CONFIG_UNKNOWN_KEY] file=suntory.config.yaml path=(root) expected=no unknown keys received=unrecognized_keys fix=remove unknown keys; values are redacted
+  Location:
+    <RUNTIME>/consumers/pnpm/node_modules/.pnpm/suntory-theme@file+_vendor+suntory-theme-0.0.0-poc.5.tgz_astro@7.4.13_yaml@2.9.1_/node_modules/suntory-theme/src/config.js:63:12
+  Stack trace:
+    at file://<RUNTIME>/consumers/pnpm/node_modules/.pnpm/suntory-theme@file+_vendor+suntory-theme-0.0.0-poc.5.tgz_astro@7.4.13_yaml@2.9.1_/node_modules/suntory-theme/src/config.js:63:12
+    at zodDiagnostics (file://<RUNTIME>/consumers/pnpm/node_modules/.pnpm/suntory-theme@file+_vendor+suntory-theme-0.0.0-poc.5.tgz_astro@7.4.13_yaml@2.9.1_/node_modules/suntory-theme/src/config.js:60:30)
+    at astro:config:setup (file://<RUNTIME>/consumers/pnpm/node_modules/.pnpm/suntory-theme@file+_vendor+suntory-theme-0.0.0-poc.5.tgz_astro@7.4.13_yaml@2.9.1_/node_modules/suntory-theme/index.js:54:28)
+    at withTakingALongTimeMsg (file://<RUNTIME>/consumers/pnpm/node_modules/.pnpm/astro@7.4.13_yaml@2.9.1/node_modules/astro/dist/integrations/hooks.js:23:16)
+    at time (file://<RUNTIME>/consumers/pnpm/node_modules/.pnpm/@astrojs+internal-helpers@0.13.2/node_modules/@astrojs/internal-helpers/dist/timings.js:31:24)
+exit=1

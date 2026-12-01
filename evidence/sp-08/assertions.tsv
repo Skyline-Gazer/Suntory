@@ -1,0 +1,76 @@
+PASS	frozen-qpkg-sums	SHA256SUMS: all entries OK (271)	logs/00-qpkg-sha256sums.log
+PASS	frozen-fixture-sums	SHA256SUMS: all entries OK (671)	logs/01-fixture-sums.log
+PASS	frozen-fixture-sums-digest	SHA256SUMS sha256=cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	logs/01-fixture-sums.log
+PASS	frozen-fixture-tree-digest	tree digest 3caa8c1e... files=642 symlinks=5	logs/02-fixture-tree-digest.log
+PASS	frozen-c1-digest	sha256=6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes=17827	tarball/facts.txt
+PASS	frozen-c2-digest	sha256=8ad22bc68619eb711fdd3243d5391d3ada1857dcf7b29423b998ba6b3470ad38 bytes=17970	tarball/facts.txt
+PASS	frozen-qsp-scanner-digest	scanner sha256=8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984 (SP-08 has no scanner obligation; recorded only)	logs/05-qsp-scanner.txt
+PASS	frozen-row-register	register SP-08 row copied	frozen-rows/register-SP-08.tsv
+PASS	frozen-row-gp1142	G-P11-42 row copied	frozen-rows/integrated-security-gate-G-P11-42.tsv
+PASS	frozen-row-gate-coverage	SP-08 gate-coverage row copied	frozen-rows/gate-coverage-SP-08.tsv
+PASS	frozen-row-gate-outcome-coverage	4 SP-08 binding outcome rows copied	frozen-rows/gate-outcome-coverage-SP-08.tsv
+PASS	frozen-row-expected-outcomes	OUT-0486..0489 copied	frozen-rows/expected-outcomes-SP-08.tsv
+PASS	tarball-file-set-identical	C1 and C2 packed file sets identical	tarball/file-set-diff.txt
+PASS	tarball-overlay-changed-set	overlay changed set = package.json,src/config.d.ts,src/config.js,src/respond.js	tarball/overlay-changed-paths.txt
+PASS	tarball-versions	C1=0.0.0-poc.5 C2=0.0.0-poc.6	tarball/versions.txt
+PASS	tarball-no-lifecycle-scripts	no install/prepare/prepack lifecycle scripts	tarball/files-c1.txt
+PASS	tarball-no-consumer-content	no consumer content/test/fixture files packed	tarball/files-c1.txt
+PASS	upgrade-c1-install-npm	packed install exit=0	logs/20-install-c1-npm.log
+PASS	map-upgrade-npm	fixture dialect mapped to candidate SPEC	mapping/upgrade-npm.tsv
+PASS	upgrade-version-c1-npm	installed version=0.0.0-poc.5	logs/20-install-c1-npm.log
+PASS	upgrade-c1-build-npm	astro build exit=0	logs/30-build-c1-npm.log
+PASS	removed-key-fails-c1-npm	build exit=1 (fails closed)	logs/50-removed-key-build-c1-npm.log
+FAIL	removed-key-names-c1-npm	diagnostic does not name any removed key (removed.music.enable/removed.gallery.enable)	upgrade/npm-removed-key-c1-npm.txt
+PASS	removed-key-config-restored-c1-npm	user config restored byte-identically	upgrade/npm-removed-key-c1-npm.txt
+PASS	upgrade-c2-install-npm	packed install exit=0	logs/20-install-c2-npm.log
+PASS	upgrade-version-c2-npm	installed version=0.0.0-poc.6	logs/20-install-c2-npm.log
+PASS	upgrade-c2-build-npm	astro build exit=0	logs/30-build-c2-npm.log
+PASS	removed-key-fails-c2-npm	build exit=1 (fails closed)	logs/50-removed-key-build-c2-npm.log
+FAIL	removed-key-names-c2-npm	diagnostic does not name any removed key (removed.music.enable/removed.gallery.enable)	upgrade/npm-removed-key-c2-npm.txt
+PASS	removed-key-config-restored-c2-npm	user config restored byte-identically	upgrade/npm-removed-key-c2-npm.txt
+PASS	supplemental-deprecated-key-named-c2-npm	C2 emits CONFIG_DEPRECATED_KEY naming feeds.limit (supplemental, not a binding outcome)	logs/51-deprecated-key-build-c2-npm.log
+PASS	upgrade-rollback-install-npm	packed install exit=0	logs/20-install-rollback-npm.log
+PASS	upgrade-version-rollback-npm	installed version=0.0.0-poc.5	logs/20-install-rollback-npm.log
+PASS	upgrade-rollback-build-npm	astro build exit=0	logs/30-build-rollback-npm.log
+PASS	restore-npm	lockfile restore install exit=0	logs/40-restore-npm.log
+PASS	restore-version-npm	installed version=0.0.0-poc.5	logs/40-restore-npm.log
+PASS	OUT-0486-npm	STABLE on build observed STABLE (user inventory identical across C1(0.0.0-poc.5) -> C2(0.0.0-poc.6) -> C1(0.0.0-poc.5): 5 files)	npm-before-user.tsv,npm-upgrade-user.tsv,npm-rollback-user.tsv
+PASS	OUT-0487-npm	PRESENT on deploy_cache observed PRESENT (changed_paths_upgrade=[package-lock.json,package.json] expected=[package.json,package-lock.json])	npm-changed-upgrade.txt
+FAIL	OUT-0488-npm	ERROR on build observed ERROR (C1 build_exit=1 C2 build_exit=1; C1 names=[-] C2 names=[-]; build fails closed with a generic CONFIG_UNKNOWN_KEY but the diagnostic does not name any removed key (removed.music.enable,removed.gallery.enable))	npm-removed-key-c1-npm.txt,npm-removed-key-c2-npm.txt
+PASS	OUT-0489-npm	PRESENT on build observed PRESENT (rollback build_exit=0 version=0.0.0-poc.5; user_inventory_unchanged=true; changed_paths_rollback=[])	npm-changed-rollback.txt
+PASS	user-data-stable-npm	content/config/public/src identical across C1->C2->C1	upgrade/npm-*-user.tsv
+PASS	manifests-only-npm	changed set = package.json,package-lock.json	upgrade/npm-changed-upgrade.txt
+PASS	rollback-user-config-npm	rollback did not rewrite suntory.config.yaml	upgrade/npm-rollback-user.tsv
+PASS	upgrade-c1-install-pnpm	packed install exit=0	logs/20-install-c1-pnpm.log
+PASS	map-upgrade-pnpm	fixture dialect mapped to candidate SPEC	mapping/upgrade-pnpm.tsv
+PASS	upgrade-version-c1-pnpm	installed version=0.0.0-poc.5	logs/20-install-c1-pnpm.log
+PASS	upgrade-c1-build-pnpm	astro build exit=0	logs/30-build-c1-pnpm.log
+PASS	removed-key-fails-c1-pnpm	build exit=1 (fails closed)	logs/50-removed-key-build-c1-pnpm.log
+FAIL	removed-key-names-c1-pnpm	diagnostic does not name any removed key (removed.music.enable/removed.gallery.enable)	upgrade/pnpm-removed-key-c1-pnpm.txt
+PASS	removed-key-config-restored-c1-pnpm	user config restored byte-identically	upgrade/pnpm-removed-key-c1-pnpm.txt
+PASS	upgrade-c2-install-pnpm	packed install exit=0	logs/20-install-c2-pnpm.log
+PASS	upgrade-version-c2-pnpm	installed version=0.0.0-poc.6	logs/20-install-c2-pnpm.log
+PASS	upgrade-c2-build-pnpm	astro build exit=0	logs/30-build-c2-pnpm.log
+PASS	removed-key-fails-c2-pnpm	build exit=1 (fails closed)	logs/50-removed-key-build-c2-pnpm.log
+FAIL	removed-key-names-c2-pnpm	diagnostic does not name any removed key (removed.music.enable/removed.gallery.enable)	upgrade/pnpm-removed-key-c2-pnpm.txt
+PASS	removed-key-config-restored-c2-pnpm	user config restored byte-identically	upgrade/pnpm-removed-key-c2-pnpm.txt
+PASS	supplemental-deprecated-key-named-c2-pnpm	C2 emits CONFIG_DEPRECATED_KEY naming feeds.limit (supplemental, not a binding outcome)	logs/51-deprecated-key-build-c2-pnpm.log
+PASS	upgrade-rollback-install-pnpm	packed install exit=0	logs/20-install-rollback-pnpm.log
+PASS	upgrade-version-rollback-pnpm	installed version=0.0.0-poc.5	logs/20-install-rollback-pnpm.log
+PASS	upgrade-rollback-build-pnpm	astro build exit=0	logs/30-build-rollback-pnpm.log
+PASS	restore-pnpm	lockfile restore install exit=0	logs/40-restore-pnpm.log
+PASS	restore-version-pnpm	installed version=0.0.0-poc.5	logs/40-restore-pnpm.log
+PASS	OUT-0486-pnpm	STABLE on build observed STABLE (user inventory identical across C1(0.0.0-poc.5) -> C2(0.0.0-poc.6) -> C1(0.0.0-poc.5): 5 files)	pnpm-before-user.tsv,pnpm-upgrade-user.tsv,pnpm-rollback-user.tsv
+PASS	OUT-0487-pnpm	PRESENT on deploy_cache observed PRESENT (changed_paths_upgrade=[package.json,pnpm-lock.yaml] expected=[package.json,pnpm-lock.yaml])	pnpm-changed-upgrade.txt
+FAIL	OUT-0488-pnpm	ERROR on build observed ERROR (C1 build_exit=1 C2 build_exit=1; C1 names=[-] C2 names=[-]; build fails closed with a generic CONFIG_UNKNOWN_KEY but the diagnostic does not name any removed key (removed.music.enable,removed.gallery.enable))	pnpm-removed-key-c1-pnpm.txt,pnpm-removed-key-c2-pnpm.txt
+PASS	OUT-0489-pnpm	PRESENT on build observed PRESENT (rollback build_exit=0 version=0.0.0-poc.5; user_inventory_unchanged=true; changed_paths_rollback=[])	pnpm-changed-rollback.txt
+PASS	user-data-stable-pnpm	content/config/public/src identical across C1->C2->C1	upgrade/pnpm-*-user.tsv
+PASS	manifests-only-pnpm	changed set = package.json,pnpm-lock.yaml	upgrade/pnpm-changed-upgrade.txt
+PASS	rollback-user-config-pnpm	rollback did not rewrite suntory.config.yaml	upgrade/pnpm-rollback-user.tsv
+PASS	outcome-manager-parity	npm and pnpm binding-outcome verdicts agree	outcomes/npm.tsv,outcomes/pnpm.tsv
+PASS	nc1-tampered-c2	digest check rejects a changed C2 byte	controls.tsv
+PASS	nc2-user-hash-sensitivity	user inventory is sensitive to a one-byte change	controls.tsv
+PASS	nc3-naming-detector	naming detector recognises a diagnostic that names the key	controls.tsv
+PASS	nc4-changed-path-sensitivity	changed-path detector reports an injected user-file change	controls.tsv
+PASS	nc5-overlay-set-sensitivity	overlay changed-set predicate rejects an injected fifth path	controls.tsv
+NOT_VERIFIED	force-backup	candidate CLI exposes only validate/check; no force/init/upgrade path, so 'force path backs up' cannot be exercised	logs/60-cli-usage.txt

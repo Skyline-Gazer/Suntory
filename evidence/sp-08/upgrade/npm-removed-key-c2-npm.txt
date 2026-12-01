@@ -1,0 +1,17 @@
+== validate --json ==
++ bash -c cd '<RUNTIME>/consumers/npm' && ./node_modules/.bin/suntory-theme validate --root . --config sp08-removed.config.yaml --json
+{"ok":false,"exitCode":2,"message":"[CONFIG_UNKNOWN_KEY] file=sp08-removed.config.yaml path=(root) expected=no unknown keys received=unrecognized_keys fix=remove unknown keys; values are redacted"}
+exit=2
+== build ==
++ bash -c set -o pipefail; cd '<RUNTIME>/consumers/npm' && ./node_modules/.bin/astro build 2>&1 | tail -n 60
+18:27:05 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+[CONFIG_UNKNOWN_KEY] file=suntory.config.yaml path=(root) expected=no unknown keys received=unrecognized_keys fix=remove unknown keys; values are redacted
+  Location:
+    <RUNTIME>/consumers/npm/node_modules/suntory-theme/src/config.js:68:12
+  Stack trace:
+    at file://<RUNTIME>/consumers/npm/node_modules/suntory-theme/src/config.js:68:12
+    at zodDiagnostics (file://<RUNTIME>/consumers/npm/node_modules/suntory-theme/src/config.js:65:30)
+    at astro:config:setup (file://<RUNTIME>/consumers/npm/node_modules/suntory-theme/index.js:54:28)
+    at withTakingALongTimeMsg (file://<RUNTIME>/consumers/npm/node_modules/astro/dist/integrations/hooks.js:23:16)
+    at time (file://<RUNTIME>/consumers/npm/node_modules/@astrojs/internal-helpers/dist/timings.js:31:24)
+exit=1

@@ -1,0 +1,9 @@
+outcome_id	fixture_id	surface	expected	observed	verdict	detail	evidence
+OUT-0486	FX-UPGRADE-USER-DATA	build	STABLE	STABLE	PASS	user inventory identical across C1(0.0.0-poc.5) -> C2(0.0.0-poc.6) -> C1(0.0.0-poc.5): 5 files	npm-before-user.tsv,npm-upgrade-user.tsv,npm-rollback-user.tsv
+OUT-0487	FX-UPGRADE-USER-DATA	deploy_cache	PRESENT	PRESENT	PASS	changed_paths_upgrade=[package-lock.json,package.json] expected=[package.json,package-lock.json]	npm-changed-upgrade.txt
+OUT-0488	FX-UPGRADE-REMOVED-KEY	build	ERROR	ERROR	FAIL	C1 build_exit=1 C2 build_exit=1; C1 names=[-] C2 names=[-]; build fails closed with a generic CONFIG_UNKNOWN_KEY but the diagnostic does not name any removed key (removed.music.enable,removed.gallery.enable)	npm-removed-key-c1-npm.txt,npm-removed-key-c2-npm.txt
+OUT-0489	FX-UPGRADE-ROLLBACK	build	PRESENT	PRESENT	PASS	rollback build_exit=0 version=0.0.0-poc.5; user_inventory_unchanged=true; changed_paths_rollback=[]	npm-changed-rollback.txt
+OUT-0486	FX-UPGRADE-USER-DATA	build	STABLE	STABLE	PASS	user inventory identical across C1(0.0.0-poc.5) -> C2(0.0.0-poc.6) -> C1(0.0.0-poc.5): 5 files	pnpm-before-user.tsv,pnpm-upgrade-user.tsv,pnpm-rollback-user.tsv
+OUT-0487	FX-UPGRADE-USER-DATA	deploy_cache	PRESENT	PRESENT	PASS	changed_paths_upgrade=[package.json,pnpm-lock.yaml] expected=[package.json,pnpm-lock.yaml]	pnpm-changed-upgrade.txt
+OUT-0488	FX-UPGRADE-REMOVED-KEY	build	ERROR	ERROR	FAIL	C1 build_exit=1 C2 build_exit=1; C1 names=[-] C2 names=[-]; build fails closed with a generic CONFIG_UNKNOWN_KEY but the diagnostic does not name any removed key (removed.music.enable,removed.gallery.enable)	pnpm-removed-key-c1-pnpm.txt,pnpm-removed-key-c2-pnpm.txt
+OUT-0489	FX-UPGRADE-ROLLBACK	build	PRESENT	PRESENT	PASS	rollback build_exit=0 version=0.0.0-poc.5; user_inventory_unchanged=true; changed_paths_rollback=[]	pnpm-changed-rollback.txt

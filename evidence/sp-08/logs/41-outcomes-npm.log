@@ -1,0 +1,23 @@
++ node <RUNTIME>/evidence/sp-08/harness/check-outcomes.mjs --manager npm --before <RUNTIME>/evidence/sp-08/upgrade/npm-before-user.tsv --upgrade <RUNTIME>/evidence/sp-08/upgrade/npm-upgrade-user.tsv --rollback <RUNTIME>/evidence/sp-08/upgrade/npm-rollback-user.tsv --changed-upgrade <RUNTIME>/evidence/sp-08/upgrade/npm-changed-upgrade.txt --changed-rollback <RUNTIME>/evidence/sp-08/upgrade/npm-changed-rollback.txt --lockfile package-lock.json --build-c1 0 --build-c2 0 --build-rollback 0 --version-c1 0.0.0-poc.5 --version-c2 0.0.0-poc.6 --version-rollback 0.0.0-poc.5 --removed-build-c1 1 --removed-build-c2 1 --removed-diag-c1 <RUNTIME>/evidence/sp-08/upgrade/npm-removed-key-c1-npm.txt --removed-diag-c2 <RUNTIME>/evidence/sp-08/upgrade/npm-removed-key-c2-npm.txt --removed-keys removed.music.enable,removed.gallery.enable --out <RUNTIME>/evidence/sp-08/outcomes/npm.tsv
+{
+  "manager": "npm",
+  "outcomes": [
+    [
+      "OUT-0486",
+      "PASS"
+    ],
+    [
+      "OUT-0487",
+      "PASS"
+    ],
+    [
+      "OUT-0488",
+      "FAIL"
+    ],
+    [
+      "OUT-0489",
+      "PASS"
+    ]
+  ]
+}
+exit=0

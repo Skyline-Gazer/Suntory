@@ -1,0 +1,24 @@
+field	value	source
+task_id	THEB-13	Multica issue 01a230a7-8687-773e-a243-fd335fd82296
+task_title	SP-08 | C1/C2 Upgrade & Rollback — Shared PoC Gate	issue description
+graph_nodes	SP-08-START -> SP-08-EXECUTED -> SP-08-ACCEPTED; G-P11-42-ACCEPTED is inside SP-08	issue description section 1; effective-dependency-nodes.tsv
+graph_edges	E043 (AUTH-01 -> SP-08-START); E044 (Q-FIXTURE-AVAIL -> SP-08-START); E045 (C1-AVAIL -> SP-08-START); E058 (C2-AVAIL -> SP-08-START, SP-08 only); E073 (SP-08-START -> SP-08-EXECUTED); E125 (SP-08-EXECUTED -> SP-08-ACCEPTED); E146 (SP-08-ACCEPTED -> G-P11-42-ACCEPTED)	issue description section 1; effective-dependency-model.tsv
+decision_edge	E184 ICR-OD-14-DECIDED -> SP-01-ACCEPTED (decision resolved; experiment start not blocked)	effective-dependency-model.tsv; issue description section 1
+accepted_after_this_step	SP-08-ACCEPTED (E125) and G-P11-42-ACCEPTED (E146) are produced by review, not by this execution	issue description section 1
+authorization	AUTH-01 granted (experiment); AUTH-04 covers C2 for SP-08 only	GitHub issue #15 comment 7298974845; register SP-08 row
+pre_spec_decisions	ICR-OD-14 ACCEPTED (conformance PARTIAL: thin starter/init CLI not implemented)	Q-PKG closeout owner-decision-conformance.tsv; register SP-08 row
+product_baseline	dev = f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2; main frozen = 9df2a1a2ebe895c277ea267434476acff7758fd6	issue description; git rev-parse
+candidate_c1	Q-PKG C1 = docs/evidence/2026-12-01-shared-poc-candidates/artifacts/suntory-theme-0.0.0-poc.5.tgz sha256 6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 bytes 17827	issue description; measured
+candidate_c2	Q-PKG C2 = docs/evidence/2026-12-01-shared-poc-candidates/artifacts/suntory-theme-0.0.0-poc.6.tgz sha256 8ad22bc68619eb711fdd3243d5391d3ada1857dcf7b29423b998ba6b3470ad38 bytes 17970; C2 is used by SP-08 only	issue description; measured
+candidate_note	poc.1-poc.4 forbidden; no repack or replacement of frozen C1/C2	issue description; register Q-PKG row
+fixture_freeze	research/shared-poc-q-fixture@0e108359228e834b7d15c85ad58161da1c86f6dd tree_sha256 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5 SHA256SUMS_sha256 cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2	issue description; measured
+scanner_freeze	research/shared-poc-q-sp@8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68 scanner sha256 8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984 (recorded, not consumed: SP-08 has no scanner obligation)	issue description; measured
+register_row_SP-08	SP-08 GATE upgrade/rollback REQUIRED_ARCH IN AUTH-01 Q-FIXTURE + Q-PKG(C1+C2) Q-FIXTURE,Q-PKG-C1,C2/AUTH-04; two immutable versions; user content/config hashes unchanged; removed keys produce migration diagnostics; security_gate_refs RH-25; owner_decision ICR-OD-14; security_acceptance_binding NONE	exact bytes copied to frozen-rows/register-SP-08.tsv; source research/scope-closeout-p4-b shared-poc-register.tsv
+gate_coverage_row_SP-08	SP-08 INPUTS_READY; required FX-UPGRADE-REMOVED-KEY,FX-UPGRADE-ROLLBACK,FX-UPGRADE-USER-DATA,SITE-UPGRADE; binding=4; site container SITE-UPGRADE	exact bytes copied to frozen-rows/gate-coverage-SP-08.tsv; source Q-FIXTURE gate-coverage.tsv
+binding_outcomes	4 BINDING_ACCEPTANCE: OUT-0486 STABLE, OUT-0487 PRESENT (FX-UPGRADE-USER-DATA), OUT-0488 ERROR (FX-UPGRADE-REMOVED-KEY), OUT-0489 PRESENT (FX-UPGRADE-ROLLBACK)	exact bytes copied to frozen-rows/gate-outcome-coverage-SP-08.tsv and frozen-rows/expected-outcomes-SP-08.tsv
+gate_assertions	in scope: G-P11-42 (two immutable versions; user content/config hashes unchanged; force path backs up; removed features do not alter user content; migration diagnostics)	exact bytes copied to frozen-rows/integrated-security-gate-G-P11-42.tsv
+security_binding	security_gate_refs RH-25 (residual risk), security_acceptance_binding NONE (no separate security subgate)	register SP-08 row
+execution_input_contract	no SP-08 row; obligations are the 4 gate-outcome-coverage binding outcomes	Q-FIXTURE execution-input-contract.tsv
+worktree	<WORKTREE> (Multica-managed independent worktree)	git worktree list
+branch	sp-08-poc branched from dev f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2	git rev-parse
+scope_boundaries	no SPEC, Gate B, release, publish, PR merge, or modification of frozen C1/C2/fixtures; C2 consumed only here; no downstream task started	issue description; register rows
