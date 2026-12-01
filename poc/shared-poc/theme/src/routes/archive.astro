@@ -1,0 +1,52 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../components/Base.astro";
+import { localeFromId, stripLocale } from "../i18n.js";
+import { selectPosts } from "../lifecycle.js";
+import { config, lifecycleContext } from "../runtime.js";
+import { absolute, href } from "../url.js";
+
+export async function getStaticPaths() {
+  const context = lifecycleContext();
+  const posts = await getCollection("posts");
+  const paths = [];
+  for (const locale of config.locales) {
+    const listed = selectPosts(posts.filter((post) => localeFromId(post.id, config) === locale), context, "listed");
+    const total = Math.max(1, Math.ceil(listed.length / config.archivePageSize));
+    for (let pageNumber = 1; pageNumber <= total; pageNumber += 1) {
+      paths.push({
+        params: { locale, page: pageNumber === 1 ? undefined : `page/${pageNumber}` },
+        props: { locale, pageNumber, total },
+      });
+    }
+  }
+  return paths;
+}
+
+const { locale, pageNumber, total } = Astro.props;
+const context = lifecycleContext();
+const listed = selectPosts(
+  (await getCollection("posts")).filter((post) => localeFromId(post.id, config) === locale),
+  context,
+  "listed",
+);
+const start = (pageNumber - 1) * config.archivePageSize;
+const items = listed.slice(start, start + config.archivePageSize);
+---
+<Base
+  title={`Archive ${pageNumber} · ${config.siteTitle}`}
+  description={`Archive page ${pageNumber}`}
+  locale={locale}
+  canonical={absolute(pageNumber === 1 ? `/${locale}/archive/` : `/${locale}/archive/page/${pageNumber}/`)}
+>
+  <h1>Archive {pageNumber} / {total}</h1>
+  <ul>
+    {items.map((post) => (
+      <li><a href={href(`/${locale}/posts/${stripLocale(post.id, config)}/`)}>{post.data.title}</a></li>
+    ))}
+  </ul>
+  <nav>
+    {pageNumber > 1 && <a href={href(pageNumber === 2 ? `/${locale}/archive/` : `/${locale}/archive/page/${pageNumber - 1}/`)}>Previous</a>}
+    {pageNumber < total && <a href={href(`/${locale}/archive/page/${pageNumber + 1}/`)}>Next</a>}
+  </nav>
+</Base>

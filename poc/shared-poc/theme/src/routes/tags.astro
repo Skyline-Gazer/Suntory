@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../components/Base.astro";
+import { localeFromId, stripLocale } from "../i18n.js";
+import { eligible } from "../lifecycle.js";
+import { config, lifecycleContext } from "../runtime.js";
+import { absolute, href } from "../url.js";
+import { slugify } from "../slug.js";
+
+export async function getStaticPaths() {
+  const context = lifecycleContext();
+  const posts = await getCollection("posts");
+  const paths = [];
+  for (const locale of config.locales) {
+    const terms = new Set();
+    for (const post of posts) {
+      if (localeFromId(post.id, config) !== locale) continue;
+      if (!eligible(post.data, context).listed) continue;
+      for (const tag of post.data.tags) terms.add(slugify(tag));
+    }
+    for (const term of [...terms].sort()) {
+      paths.push({ params: { locale, tag: term }, props: { locale, term } });
+    }
+  }
+  return paths;
+}
+
+const { locale, term } = Astro.props;
+const context = lifecycleContext();
+const posts = (await getCollection("posts"))
+  .filter((post) => localeFromId(post.id, config) === locale)
+  .filter((post) => eligible(post.data, context).listed)
+  .filter((post) => post.data.tags.some((tag) => slugify(tag) === term))
+  .sort((a, b) => b.data.published - a.data.published || a.id.localeCompare(b.id));
+---
+<Base
+  title={`${term} · ${config.siteTitle}`}
+  description={`Posts tagged ${term}`}
+  locale={locale}
+  canonical={absolute(`/${locale}/tags/${term}/`)}
+  alternates={config.locales.map((value) => ({ hreflang: value, href: absolute(`/${value}/tags/${term}/`) }))}
+>
+  <h1>Tag: {term}</h1>
+  <ul>
+    {posts.map((post) => (
+      <li><a href={href(`/${locale}/posts/${stripLocale(post.id, config)}/`)}>{post.data.title}</a></li>
+    ))}
+  </ul>
+</Base>
