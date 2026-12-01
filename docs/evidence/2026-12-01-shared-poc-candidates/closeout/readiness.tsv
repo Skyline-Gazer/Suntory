@@ -1,0 +1,19 @@
+record	status	basis	notes
+AUTH-01	AUTHORIZED (7298974845)	Owner authorization delta	Permission only; not readiness or acceptance
+AUTH-02	AUTHORIZED (7298974845)	Owner authorization delta	C0 disposable construction only
+AUTH-03	AUTHORIZED (7298974845)	Owner authorization delta	C1 successor artifacts constructed
+AUTH-04	AUTHORIZED (7298974845)	Owner authorization delta	C2 successor constructed; SP-08 only
+AUTH-05	AUTHORIZED (7298974845)	Owner authorization delta	Not executed; remains gated by SP-07-BASE and fixture/C1 readiness
+AUTH-06	AUTHORIZED (7298974845)	Owner authorization delta	C3 not executed; separate experiment
+AUTH-07	DEFERRED (7298974845)	Owner authorization delta	Basic legacy fail-closed remains mandatory; no decrypt
+AUTH-08	AUTHORIZED (7298974845)	Owner authorization delta	Product fixes not present in candidate bytes
+Q-PKG C1 historical	READY (candidate artifact only)	poc.1 hash preserved	Not SP-01 acceptance
+Q-PKG C1 successor	READY (candidate artifact only)	poc.3 packed install/build/check	Not SP-01 acceptance
+Q-PKG C2 successor	READY for SP-08 only	poc.4 upgrade/rollback	Does not block C1-based experiments
+Q-FIXTURE	PENDING	Independent fixture freeze not provided	Candidate fixtures are a minimal contract set
+Q-SP	NOT EXECUTED	No scanner qualification	Independent of package availability
+SP-01..SP-12	NOT EXECUTED	No formal gate run	Candidate evidence only; no PASS claim
+C3	NOT EXECUTED	Separate AUTH-06 experiment	SP-09 minimum navigation does not depend on C3
+SP-09	NOT EXECUTED (C3 not required)	Native MPA candidate	No four-router comparison
+SP-07-INCR	NOT EXECUTED	AUTH-05 prerequisites not met	No incremental claim
+Gate B / SPEC / Release	NOT AUTHORIZED	Owner decisions	No freeze, no merge, no publish

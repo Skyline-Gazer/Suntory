@@ -7,6 +7,10 @@ Authority: Issue #15 comment `7298974845` (AUTH-02/03/04); frozen research
 `2d3be761df75c10dbc72c2dbb0c8573941d47c70`; product baseline
 `9df2a1a2ebe895c277ea267434476acff7758fd6`.
 
+> **Historical first-delivery evidence.** The corrected successors `0.0.0-poc.3`/`0.0.0-poc.4`,
+> the closeout tables and the new verification results are in `closeout/`. Historical
+> `0.0.0-poc.1`/`0.0.0-poc.2` bytes remain preserved.
+
 ## Artifacts
 
 | Candidate | Tarball | SHA-256 | Bytes | Source SHA |

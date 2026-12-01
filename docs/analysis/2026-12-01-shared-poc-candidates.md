@@ -1,12 +1,16 @@
 # Shared PoC Disposable Candidates — C0 / C1 / C2 (2026-12-01)
 
 - **Status: CANDIDATE_ARTIFACTS_REVIEW_READY**
+
 - Branch: `research/shared-poc-candidates`
 - Independent worktree: `/home/ian/workspace/Suntory-shared-poc`
 - Candidate root: `poc/shared-poc/`
 - Frozen research: `2d3be761df75c10dbc72c2dbb0c8573941d47c70`
 - Product baseline: `9df2a1a2ebe895c277ea267434476acff7758fd6`
 - Authority: Issue #15 comment `7298974845` (AUTH-02/03/04, with AUTH-01/05/06/08 context)
+
+> **SUPERSEDED by the closeout correction:** `docs/analysis/2026-12-01-shared-poc-candidates-closeout.md`.
+> This file is the historical first delivery; its artifact versions and some candidate claims were corrected.
 
 > This is disposable PoC construction, not product implementation. No candidate code was merged
 > into `dev`/`main`, no package was published, no product file was modified, and no C3 or downstream

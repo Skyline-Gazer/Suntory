@@ -1,0 +1,5 @@
+candidate	command	result	exit	evidence
+C1 successor	suntory-theme --version	0.0.0-poc.3	0	logs/33-c3-cli-version.log
+C1 successor	suntory-theme validate --root . --json	{"ok":true,...}	0	logs/34-c3-cli-validate.log
+C2 successor	suntory-theme --version	0.0.0-poc.4	0	logs/56-c4-cli-version.log
+C2 successor	suntory-theme validate --root . --json	{"ok":true,...}	0	logs/57-c4-cli-validate.log

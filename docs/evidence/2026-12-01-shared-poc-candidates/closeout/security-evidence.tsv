@@ -1,0 +1,7 @@
+fix_id	C1_successor	C2_successor	basis	evidence	note
+SEC-R11-02	ABSENT	ABSENT	No VNDB integration in candidate	theme/ contains no vndb code; tarball listing	Fix not claimed; no build-time fetch/write surface
+SEC-R11-04	ABSENT	ABSENT	No new-post command; CLI validate only	logs/33-c3-cli-version.log; logs/34-c3-cli-validate.log	Fix not claimed
+SEC-R11-12	PRESENT	PRESENT	private:true; files whitelist; publishConfig	logs/c3-package-boundary.json; logs/c4-package-boundary.json; tarball listing	Candidate packaging only; not SP-01 acceptance
+SEC-R11-16	ABSENT	ABSENT	No scanner; Q-SP not executed	closeout/readiness.tsv	No scanner result claimed
+SEC-R11-01	PRESENT (candidate behavior)	PRESENT (candidate behavior)	Legacy protected/encrypted entries rejected; no title-only publication	logs/c3-build-legacy-password.log; logs/c3-build-legacy-encrypt.log; logs/c3-legacy-leak-scan.txt	No decrypt or derived-surface leakage
+LEGACY-FAIL-CLOSED	PRESENT	PRESENT	Basic legacy reject policy	verification/c3-assertions.tsv; verification/c4-assertions.tsv	AUTH-07 full migration remains deferred

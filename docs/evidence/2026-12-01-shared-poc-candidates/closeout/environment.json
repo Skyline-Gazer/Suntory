@@ -1,0 +1,22 @@
+{
+  "date_utc": "2026-12-01T04:20:00Z",
+  "protocol_pins": { "node": "24.22.3", "npm": "11.19.1", "pnpm": "10.34.9", "astro": "7.4.13" },
+  "observed": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "pnpm_packed_consumer": "10.34.9",
+    "pnpm_theme_build_shell": "12.23.0",
+    "astro_installed_in_consumer": "7.4.13",
+    "yaml_runtime_dependency": "2.9.1",
+    "os": "Linux 7.0.0-44-generic x86_64"
+  },
+  "mismatches": [
+    "pnpm resolved 12.23.0 in the theme build shell; every packed-consumer install used pnpm 10.34.9",
+    "musl, Windows, WebKit and Firefox are not exercised and remain NOT_VERIFIED"
+  ],
+  "notes": [
+    "artifact hashes are pinned in poc/shared-poc/scripts/artifacts.lock",
+    "historical poc.1/poc.2 bytes are unchanged",
+    "successors poc.3/poc.4 are built from correction commit c2d8bc36"
+  ]
+}
