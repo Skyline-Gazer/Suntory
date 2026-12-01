@@ -157,6 +157,6 @@ sha256sum -c SHA256SUMS                 # all OK
 
 实际输出保存在 `logs/self-tests.log` 与 `logs/qualification.log`；机器可读结果在 `results/qualification.json`、`results/coverage.json`、`results/cli-exit-codes.json`；每个场景的完整报告在 `results/reports/`。`coverage-matrix.tsv` 为 27/27 PASS；`fixtures/fixture-spec.json` 为 fixture spec；`provenance.json` 与 `source-manifest.tsv` 钉住输入与产物 SHA。
 
-Remote evidence SHA: recorded in `REMOTE_SHA.txt` at push time (post-push provenance commit).
+Remote evidence SHA: `25ff4a8f2ece3ea3a99096152450923627bd76a8` (branch `research/shared-poc-q-sp`; recorded in `REMOTE_SHA.txt`).
 
 **STOP at Q_SP_REVIEW_READY.**
