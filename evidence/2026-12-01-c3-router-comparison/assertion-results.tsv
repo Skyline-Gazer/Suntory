@@ -1,0 +1,9 @@
+assertion_class	count	result	note
+BINDING_ACCEPTANCE (router)	0	NOT_APPLICABLE	gate-outcome-coverage.tsv classifies all four FX-ROUTER outcomes OUT-0499..0502 as CANDIDATE_PROBE; no binding acceptance assertion exists for C3
+CANDIDATE_PROBE (build surface)	4	PARTIAL	All four measured; frozen content fails closed under C1 on legacy; neutral control builds identically
+CANDIDATE_PROBE_HANDOFF (EXE-022..025)	4	CONSUMED	All four frozen site trees consumed read-only; comparison NOT_VERIFIED
+MANDATORY_EXECUTION_INPUT (router)	0	NOT_APPLICABLE	No mandatory C3 input in execution-input-contract.tsv
+positive control builds	8	PASS	ctrl1 x4 (faithful title) + ctrl2b x4 (constant title, pinned instant)
+determinism checks	1	PASS	repeat build byte-identical
+negative + integrity controls	6	PASS	malformed config, dialect reject, legacy fail-closed, variant-inert, determinism, candidate integrity (see negative-controls.tsv)
+variant differentiation	0	NOT_FOUND	No byte difference across A/B/C/D attributable to a router mechanism

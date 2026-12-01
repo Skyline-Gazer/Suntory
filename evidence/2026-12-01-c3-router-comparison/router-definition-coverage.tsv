@@ -1,0 +1,15 @@
+dimension	frozen_source	frozen_definition	fixture_binding	candidate_availability	status	note
+variant A mechanism	audit-and-analysis@2d3be761 docs/evidence/2026-11-30-scope-closeout-p2/pre-poc-decision-register.tsv ICR_25 (ICR-OD-10)	(a) keep Swup + fix guards	NOT_DEFINED (fixture labels FX-ROUTER-A only; no frozen artifact asserts A=(a))	NOT_AVAILABLE (C1 poc.5 has no client router)	NOT_DEFINED	Mechanism frozen in decision register; A/B/C/D binding not frozen in Q-FIXTURE or execution-input-contract
+variant B mechanism	audit-and-analysis@2d3be761 .../pre-poc-decision-register.tsv ICR_25 (ICR-OD-10)	(b) ClientRouter + lifecycle adapter	NOT_DEFINED	NOT_AVAILABLE (C1 has no ClientRouter)	NOT_DEFINED	Same; natural order (b) is not an asserted binding
+variant C mechanism	audit-and-analysis@2d3be761 .../pre-poc-decision-register.tsv ICR_25 (ICR-OD-10)	(c) pure MPA	NOT_DEFINED	AVAILABLE (C1 is native MPA)	PARTIAL	Only C1's native-MPA build is constructible without new candidate code
+variant D mechanism	audit-and-analysis@2d3be761 .../pre-poc-decision-register.tsv ICR_25 (ICR-OD-10)	(d) MPA + native cross-doc VT	NOT_DEFINED	NOT_AVAILABLE (C1 has no cross-doc VT config)	NOT_DEFINED	Same
+binding A/B/C/D -> (a)/(b)/(c)/(d)	task description section 3 (definition basis = FX-ROUTER-A/B/C/D + gate-outcome-coverage CANDIDATE only)	no mapping stated in fixture, fixture-manifest, surface-contract, expected-outcomes, gate-outcome-coverage, or execution-input-contract	NOT_DEFINED	-	NOT_DEFINED	Task forbids self-defining or modifying router schemes; no frozen artifact binds labels to mechanisms
+comparison: state replay	audit-and-analysis@2d3be761 .../research-scope-delta.tsv R10	state replay	not encoded by fixture	NOT_AVAILABLE	NOT_VERIFIED	Requires four live router implementations
+comparison: listener cleanup	R10	listener cleanup	not encoded	NOT_AVAILABLE	NOT_VERIFIED	Requires four live router implementations
+comparison: scroll/focus/history	R10	scroll/focus/history	not encoded	NOT_AVAILABLE	NOT_VERIFIED	Requires four live router implementations
+comparison: prefetch budget	R10	prefetch budget	not encoded	NOT_AVAILABLE	NOT_VERIFIED	Requires four live router implementations
+comparison: no-JS	R10	no-JS	not encoded	NOT_AVAILABLE	NOT_VERIFIED	Requires four live router implementations
+comparison: a11y	R10	a11y	not encoded	NOT_AVAILABLE	NOT_VERIFIED	Requires four live router implementations
+comparison: performance	R10	performance	not encoded	NOT_AVAILABLE	NOT_VERIFIED	Requires four live router implementations
+comparison: browser coverage	R10	browser coverage	not encoded	NOT_AVAILABLE	NOT_VERIFIED	Requires four live router implementations
+C3 four-router artifact	C3-AVAIL node (effective-dependency-nodes.tsv)	Four-router comparison artifact exists; optional	-	ABSENT	NOT_AVAILABLE	No C3 branch/artifact/tarball exists; C1 is native MPA only (candidates analysis: "No client router: Swup/ClientRouter/View Transitions are absent; SP-09's four-router comparison is C3 and out of scope")

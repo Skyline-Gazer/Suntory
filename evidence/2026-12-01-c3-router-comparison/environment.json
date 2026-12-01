@@ -1,0 +1,27 @@
+{
+  "task": "THEB-20",
+  "stable_task_id": "C3",
+  "graph_nodes": ["C3-START", "C3-EXECUTED", "C3-EVIDENCE", "ICR-OD-10-EVIDENCE"],
+  "acceptance_target": "EVIDENCE_ACCEPTANCE",
+  "executed_at_utc": "2026-12-01",
+  "product_baseline": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "task_branch": "c3-router-compare",
+  "branch_base": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "worktree": "multica managed worktree (agent/suntory-executor/3a43bde7fbaf -> c3-router-compare)",
+  "toolchain": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "astro": "7.4.13",
+    "yaml": "2.9.1"
+  },
+  "harness": {
+    "path": "c3-scratch/harness (outside repo worktree; not committed)",
+    "candidate_install": "file:<frozen C1 tarball>",
+    "installed_packages": 189,
+    "note": "Harness is disposable and outside the repo worktree. node_modules are not committed; reproduce.sh rebuilds them from the frozen C1 tarball."
+  },
+  "notes": [
+    "All frozen inputs were consumed read-only via git show/archive from the pinned refs; no frozen ref was modified.",
+    "No product/dev/main branch was pushed, merged, or rewritten; only the task branch c3-router-compare is pushed."
+  ]
+}

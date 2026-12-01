@@ -1,0 +1,20 @@
+id	probe	variant	command	exit	observed	outcome_class	log
+P1-A	as-is C1 validate	router-a	node node_modules/suntory-theme/bin/cli.mjs validate --root <frozen>/router-a --config suntory.yaml --json	2	[CONFIG_UNKNOWN_KEY] file=suntory.yaml path=site expected=no unknown keys	FAIL_CLOSED (dialect not consumable)	logs/router-a.json
+P1-B	as-is C1 validate	router-b	(same, router-b)	2	[CONFIG_UNKNOWN_KEY]	FAIL_CLOSED	logs/router-b.json
+P1-C	as-is C1 validate	router-c	(same, router-c)	2	[CONFIG_UNKNOWN_KEY]	FAIL_CLOSED	logs/router-c.json
+P1-D	as-is C1 validate	router-d	(same, router-d)	2	[CONFIG_UNKNOWN_KEY]	FAIL_CLOSED	logs/router-d.json
+P2-A	frozen fixture build	router-a	astro build (frozen content/config + variant-neutral config adapter)	1	[LEGACY_ENCRYPTED_FAIL_CLOSED] path=content/en/posts/legacy-encrypted.md	FAIL_CLOSED (correct C1 legacy policy)	logs/router-a.log
+P2-B	frozen fixture build	router-b	(same, router-b)	1	[LEGACY_ENCRYPTED_FAIL_CLOSED] identical	FAIL_CLOSED	logs/router-b.log
+P2-C	frozen fixture build	router-c	(same, router-c)	1	[LEGACY_ENCRYPTED_FAIL_CLOSED] identical	FAIL_CLOSED	logs/router-c.log
+P2-D	frozen fixture build	router-d	(same, router-d)	1	[LEGACY_ENCRYPTED_FAIL_CLOSED] identical	FAIL_CLOSED	logs/router-d.log
+P3-A	derived control build (legacy quarantined, frontmatter normalized, faithful title)	router-a	astro build in controls/router-a	0	18 files; tree=01cec72ca0b217b698fcd9887b2f85d501713865d9e5edd5cbf0d1b6d7ebb1a6	PASS (control)	logs/ctrl1-router-a.log
+P3-B	derived control build	router-b	(same)	0	18 files; tree=db21f52fb75580b6129d47b1ef0ac85a6db3c2125d9afdfafe6271092ca1b8e6	PASS (control)	logs/ctrl1-router-b.log
+P3-C	derived control build	router-c	(same)	0	18 files; tree=a0619fc031a47bc3d55fa52973506f1987b821959f4a082460755f74d17e2a7c	PASS (control)	logs/ctrl1-router-c.log
+P3-D	derived control build	router-d	(same)	0	18 files; tree=87d0074f996c32c8689573f59e56f3a5cffdbd18a5b71a1c311ee71b1e940547	PASS (control)	logs/ctrl1-router-d.log
+P4-A	derived control build (constant title + pinned build instant)	router-a	SUNTORY_BUILD_INSTANT=2026-12-01T00:00:00Z astro build in controls/router-a-consttitle	0	18 files; tree=516008c8ae89f51e90b0e655a68cd10d17cd55fade05277c4a37cbd0abc53e1c	PASS (control)	logs/ctrl2b-router-a.log
+P4-B	derived control build	router-b	(same)	0	18 files; tree=516008c8... identical	PASS (control)	logs/ctrl2b-router-b.log
+P4-C	derived control build	router-c	(same)	0	18 files; tree=516008c8... identical	PASS (control)	logs/ctrl2b-router-c.log
+P4-D	derived control build	router-d	(same)	0	18 files; tree=516008c8... identical	PASS (control)	logs/ctrl2b-router-d.log
+P5	determinism repeat	router-a	SUNTORY_BUILD_INSTANT=2026-12-01T00:00:00Z astro build (second run)	0	tree=516008c8... identical to P4-A	DETERMINISTIC	logs/det-router-a.log
+P6	negative control: malformed YAML	control	astro build with malformed suntory.config.yaml	1	[CONFIG_YAML]	FAIL_CLOSED	logs/neg-badyaml.log
+P7	installed C1 integrity	harness	sha256 installed vs tar -xzOf (index.js, package.json, src/config.js, src/content-tree.js)	0	4/4 MATCH	PASS	-

@@ -1,0 +1,7 @@
+control	id	description	expected	observed	result	log
+malformed config	NEG-01	suntory.config.yaml replaced with malformed YAML	fail closed	astro build exit 1; [CONFIG_YAML]	PASS	logs/neg-badyaml.log
+frozen dialect rejected	NEG-02	C1 strict schema rejects Q-FIXTURE dialect (site.base/defaultLocale/locales/timezone unknown)	reject, no partial output	cli validate exit 2; [CONFIG_UNKNOWN_KEY]	PASS (all 4)	logs/router-{a,b,c,d}.json
+legacy fail-closed	NEG-03	router fixture contains legacy-encrypted.md (POC_SECRET_ROUTER_LEGACY)	reject; no decrypt/downgrade/publish	astro build exit 1; [LEGACY_ENCRYPTED_FAIL_CLOSED]; no dist produced	PASS (all 4)	logs/router-{a,b,c,d}.log
+variant label inert	NEG-04	constant-title + pinned instant control; only remaining difference is unused router_variant	no output difference	byte-identical dist tree 516008c8... across A/B/C/D	PASS	logs/ctrl2b-router-{a,b,c,d}.log
+determinism	DET-01	rebuild router-a control with pinned instant	identical bytes	tree 516008c8... identical	PASS	logs/det-router-a.log
+candidate integrity	INT-01	installed C1 vs frozen tarball (4 files)	byte-identical	4/4 MATCH	PASS	-

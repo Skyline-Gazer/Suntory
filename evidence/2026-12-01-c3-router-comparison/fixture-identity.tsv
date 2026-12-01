@@ -1,0 +1,7 @@
+path	sha256_router_a	identical_across_abcd	differing_field	note
+content/data/taxonomies.yaml	c944fc4c0e569f2df92eba60e795842ece8b7b98e5b7c737f4ba503d74fb6d05	YES	-	byte-identical in A/B/C/D
+content/en/posts/hello.md	dbd3ccb708f8017592ab1264e0e3914a77b947647c3efd60ed883c2c5c93d589	YES	-	byte-identical; frontmatter dialect: published timestamp, id
+content/en/posts/legacy-encrypted.md	f586bc5cd62dba4e87b984230f0a62927107369c9cad75ab7680e385cc5d1bbf	YES	-	byte-identical; triggers C1 LEGACY_ENCRYPTED_FAIL_CLOSED
+content/ja/posts/hello.md	4917e1bc4f5ee492d187009f146040dcbb6d7aba25ac049d18de87f7286bbfbe	YES	-	byte-identical
+fixture.json	bf14290471d7a27b8dfff4a3ec4fee12fd05910c2ffff7c8ec9ec6822b7e99d4	NO	fixture_id, profile, router_variant	only label differs; fixture-spec.md line 14: fixture.json is "not consumed by the candidate"
+suntory.yaml	efb4edb7f857906a969cdefbb8225fb24d9dbff8d4931d34c8baccb586d91130	NO	site.title	only "Q-Fixture Router <A|B|C|D>" label differs; all other keys/values identical

@@ -1,0 +1,16 @@
+ref_type	id	from	to	condition	observed_status	note
+node	C3-START	AUTH-06; AUTH-01; C1-AVAIL	-	AUTH-06 granted; AUTH-01 granted; C1 exists	SATISFIED	AUTH-06 authorized by #15 comment 7298974845; C1 = poc.5 (digest verified)
+node	C3-EXECUTED	C3-START	-	start conditions satisfied	EXECUTED	Maximal reproducible experiment run within frozen definition basis
+node	C3-EVIDENCE	C3-EXECUTED	-	router experiment evidence	DELIVERED	This evidence directory
+node	ICR-OD-10-EVIDENCE	C3-EVIDENCE	-	evidence recorded	DELIVERED	Aggregated router evidence; ICR-OD-10 remains OPEN
+node	ICR-OD-10-DECIDED	ICR-OD-10-EVIDENCE	-	evidence complete	NOT_REACHED	Owner decision; out of Executor scope
+edge	E063	AUTH-06	C3-START	optional router experiment	AUTH-06 granted	Independent authorization; C3 output not prerequisite
+edge	E064	AUTH-01	C3-START	optional router experiment	AUTH-01 granted	Permission only
+edge	E065	C1-AVAIL	C3-START	optional router experiment	C1 exists	Q-PKG C1 successor poc.5 verified
+edge	E079	C3-START	C3-EXECUTED	candidate evidence collection	Start conditions satisfied	Execution is candidate evidence, not acceptance
+edge	E094	C3-EXECUTED	C3-EVIDENCE	router experiment evidence	C3 executed	This evidence directory
+edge	E095	C3-EVIDENCE	ICR-OD-10-EVIDENCE	router experiment evidence	Evidence recorded	This evidence directory
+edge	E096	ICR-OD-10-EVIDENCE	ICR-OD-10-DECIDED	router decision	Evidence complete	Owner decision; NOT reached by Executor
+edge	E097	ICR-OD-10-DECIDED	SPEC	decision	Evidence + Owner decision	NOT AUTHORIZED (SPEC downstream; not created)
+edge	E098	ICR-OD-10-DECIDED	GATE-B	decision	Evidence + Owner decision	NOT AUTHORIZED (Gate B downstream; not created)
+edge	E178	ICR-OD-10-DECIDED	SP-09-ACCEPTED	individual gate acceptance	ICR-OD-10 resolved	NOT REACHED; SP-09-GATE owns acceptance

@@ -1,0 +1,10 @@
+19:03:19 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+[CONFIG_YAML] file=suntory.config.yaml path=line 1 expected=valid YAML 1.2 received=parse error fix=fix the YAML syntax; values are not echoed
+  Location:
+    /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-20-3a43bde7fbaf/workdir/c3-scratch/harness/node_modules/suntory-theme/src/config.js:111:11
+  Stack trace:
+    at loadSiteConfig (file:///home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-20-3a43bde7fbaf/workdir/c3-scratch/harness/node_modules/suntory-theme/src/config.js:111:11)
+    at hookFn (file:///home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-20-3a43bde7fbaf/workdir/c3-scratch/harness/node_modules/astro/dist/integrations/hooks.js:39:18)
+    at time.hook (file:///home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-20-3a43bde7fbaf/workdir/c3-scratch/harness/node_modules/astro/dist/integrations/hooks.js:36:53)
+    at runHookInternal (file:///home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-20-3a43bde7fbaf/workdir/c3-scratch/harness/node_modules/astro/dist/integrations/hooks.js:36:9)
+    at async AstroBuilder.setup (file:///home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-20-3a43bde7fbaf/workdir/c3-scratch/harness/node_modules/astro/dist/core/build/index.js:88:19)
