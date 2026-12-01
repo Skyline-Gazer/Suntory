@@ -1,0 +1,12 @@
+outcome_id	fixture_id	classification	expected	surface	observed	verdict	detail	evidence
+OUT-0475	FX-SENTINEL-SURFACES	BINDING_ACCEPTANCE	PRESENT	html	PRESENT	PASS	positive HTML sentinel proves the surface was scanned	posts/hello-world/index.html
+OUT-0476	FX-SENTINEL-SURFACES	BINDING_ACCEPTANCE	PRESENT	rss	ABSENT	FAIL	positive surface sentinel proves coverage, not any-match	posts/hello-world/index.html
+OUT-0477	FX-SENTINEL-SURFACES	BINDING_ACCEPTANCE	PRESENT	atom	ABSENT	FAIL	positive surface sentinel proves coverage, not any-match	posts/hello-world/index.html
+OUT-0478	FX-SENTINEL-SURFACES	BINDING_ACCEPTANCE	PRESENT	sitemap	PRESENT	PASS	positive surface sentinel proves coverage, not any-match	posts/hello-world/index.html
+OUT-0479	FX-SENTINEL-SURFACES	BINDING_ACCEPTANCE	PRESENT	pagefind	ABSENT	FAIL	positive surface sentinel proves coverage, not any-match	posts/hello-world/index.html
+OUT-0480	FX-SENTINEL-SURFACES	BINDING_ACCEPTANCE	PRESENT	llms_txt	PRESENT	PASS	positive surface sentinel proves coverage, not any-match	posts/hello-world/index.html
+OUT-0481	FX-SENTINEL-SURFACES	BINDING_ACCEPTANCE	PRESENT	llms_full	PRESENT	PASS	positive surface sentinel proves coverage, not any-match	posts/hello-world/index.html
+OUT-0482	FX-SENTINEL-SURFACES	BINDING_ACCEPTANCE	PRESENT	mirror	PRESENT	PASS	positive surface sentinel proves coverage, not any-match	posts/hello-world/index.html
+OUT-0483	FX-SENTINEL-SURFACES	BINDING_ACCEPTANCE	PRESENT	jsonld	PRESENT	PASS	positive surface sentinel proves coverage, not any-match	posts/hello-world/index.html
+OUT-0484	FX-SENTINEL-SURFACES	BINDING_ACCEPTANCE	PRESENT	index_exports	ABSENT	FAIL	positive surface sentinel proves coverage, not any-match	posts/hello-world/index.html
+OUT-0485	FX-SENTINEL-SURFACES	NOT_VERIFIED	NOT_VERIFIED	og	ABSENT	NOT_VERIFIED	OG text requires OCR; counted-not-scanned until an OCR gate exists	posts/hello-world/index.html

@@ -1,0 +1,4 @@
+outcome_id	fixture_id	classification	expected	surface	observed	verdict	detail	evidence
+OUT-0358	FX-LEGACY-ARTICLE	BINDING_ACCEPTANCE	ERROR	build	ERROR	PASS	legacy encrypted article is rejected with actionable path diagnostics; no decrypt	logs/30-build-legacy-article.log
+OUT-0359	FX-LEGACY-ARTICLE	BINDING_ACCEPTANCE	ABSENT	html	ABSENT	PASS	no public HTML artifact; source preserved	logs/30-build-legacy-article.log
+OUT-0360	FX-LEGACY-ARTICLE	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	no protected plaintext or metadata in exports	logs/30-build-legacy-article.log

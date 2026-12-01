@@ -1,0 +1,40 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 100
+19:33:05 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+19:33:06 [content] Syncing content
+19:33:06 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+19:33:06 [content] Synced content
+19:33:06 [types] Generated 891ms
+19:33:06 [build] output: "static"
+19:33:06 [build] mode: "static"
+19:33:06 [build] directory: <RUNTIME>/consumer/dist/
+19:33:06 [build] Collecting build info...
+19:33:06 [build] ✓ Completed in 983ms.
+19:33:06 [build] Building static entrypoints...
+19:33:07 [vite] ✓ built in 302ms
+19:33:07 [vite] ✓ built in 33ms
+19:33:07 [build] Rearranging server assets...
+
+ generating static routes 
+19:33:07 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:33:07 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:33:07   ├─ /atom.xml19:33:07 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+10ms) 
+19:33:07   ├─ /llms-full.txt19:33:07 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:07   ├─ /llms.txt19:33:07 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:07   ├─ /posts/explicit-utc.md19:33:07 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:07   ├─ /rss.xml19:33:07 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:07   ├─ /sitemap.xml19:33:07 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:07   ├─ /index.html (+7ms) 
+19:33:07   ├─ /posts/explicit-utc/index.html (+3ms) 
+19:33:07   ├─ /archive/index.html (+3ms) 
+19:33:07 ✓ Completed in 71ms.
+
+19:33:07 [build] ✓ Completed in 489ms.
+19:33:07 [build] 3 page(s) built in 1.47s
+19:33:07 [build] Complete!
+exit=0

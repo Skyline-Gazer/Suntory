@@ -1,0 +1,62 @@
+{
+  "task": "THEB-16 / SP-10-EVID",
+  "issue_id": "01a230a7-91e9-71ec-9aa9-eb51cc8838d6",
+  "agent": "Suntory Executor",
+  "branch": "sp-10-evid",
+  "product_baseline": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "acceptance_target": "EVIDENCE_ACCEPTANCE",
+  "gate_acceptance": "NOT_CLAIMED",
+  "icr_od_05": "OPEN",
+  "candidate": {
+    "name": "suntory-theme-0.0.0-poc.5.tgz",
+    "sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+    "bytes": 17827,
+    "install": "file: tarball dependency in an Astro 7.4.13 consumer; installed bytes equal the frozen tarball"
+  },
+  "frozen_inputs": {
+    "q_fixture": "research/shared-poc-q-fixture@0e108359228e834b7d15c85ad58161da1c86f6dd",
+    "q_fixture_tree_digest": "3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5",
+    "q_pkg": "research/shared-poc-candidates@921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+    "q_sp": "research/shared-poc-q-sp@8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68",
+    "q_sp_scanner_sha256": "8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984",
+    "audit_baseline": "audit-and-analysis@2d3be761df75c10dbc72c2dbb0c8573941d47c70"
+  },
+  "coverage": {
+    "required_fixtures": 37,
+    "required_fixtures_executed": 37,
+    "optional_fixtures_executed": ["FX-ATTACH-OK"],
+    "outcome_rows": 324,
+    "binding_acceptance": 318,
+    "candidate_probe": 3,
+    "conflict_history": 1,
+    "frozen_not_verified_rows": 2,
+    "binding_pass": 293,
+    "binding_fail": 20,
+    "binding_not_verified": 5
+  },
+  "gate_result": "FAIL",
+  "failure_groups": {
+    "attachment_containment_not_enforced": ["OUT-0369", "OUT-0371", "OUT-0373"],
+    "legacy_gallery_hard_error_not_quarantine": ["OUT-0361"],
+    "missing_contract_surfaces": 15,
+    "private_preview_opt_in_unrepresentable": ["OUT-0387"]
+  },
+  "qsp_v7": {
+    "acceptance": "FAIL (missing pagefind + index_exports; 0 leaks)",
+    "produced_surfaces": "FAIL (positive POS_FEED sanity only; 0 leaks)",
+    "leak_only": "PASS (0 forbidden/secret hits)",
+    "injected_control": "FAIL (expected; injected marker detected)",
+    "qualified_verifier": "INCOMPLETE (frozen git objects unavailable in scratch repo)"
+  },
+  "auth08_fix_regression": {
+    "dev_source_f3f1c085": "PASS (18/18 node:test cases)",
+    "frozen_c1_poc5": "NOT_VERIFIED (0 of 5 AUTH-08 fix modules present; suite not runnable against the artifact)",
+    "E103_E109_E232": "NOT_VERIFIED for the frozen candidate"
+  },
+  "negative_controls": "6/6 detected",
+  "notes": [
+    "No frozen input was modified.",
+    "No SEC finding is closed by this delivery.",
+    "SP-10 final acceptance still requires ICR-OD-05 and SP-10-GATE."
+  ]
+}

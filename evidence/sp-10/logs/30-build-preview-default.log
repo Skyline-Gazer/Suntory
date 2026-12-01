@@ -1,0 +1,38 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 100
+19:33:14 [WARN] [suntory-theme] [CONTENT_PAGES_MISSING] path=content/pages expected=directory actual=absent fix=create it if the site has standalone pages
+19:33:14 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+19:33:15 [content] Syncing content
+19:33:15 [WARN] [glob-loader] The base directory "<RUNTIME>/consumer/content/pages/" does not exist.
+19:33:15 [content] Synced content
+19:33:15 [types] Generated 866ms
+19:33:15 [build] output: "static"
+19:33:15 [build] mode: "static"
+19:33:15 [build] directory: <RUNTIME>/consumer/dist/
+19:33:15 [build] Collecting build info...
+19:33:15 [build] ✓ Completed in 958ms.
+19:33:15 [build] Building static entrypoints...
+19:33:16 [vite] ✓ built in 355ms
+19:33:16 [vite] ✓ built in 30ms
+19:33:16 [build] Rearranging server assets...
+
+ generating static routes 
+19:33:16 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:33:16 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:33:16   ├─ /atom.xml19:33:16 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+35ms) 
+19:33:16   ├─ /llms-full.txt19:33:16 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+19:33:16   ├─ /llms.txt19:33:16 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:16   ├─ /rss.xml19:33:16 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:16   ├─ /sitemap.xml19:33:16 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:16   ├─ /index.html (+8ms) 
+19:33:16   ├─ /archive/index.html (+3ms) 
+19:33:16 ✓ Completed in 98ms.
+
+19:33:16 [build] ✓ Completed in 558ms.
+19:33:16 [build] 2 page(s) built in 1.52s
+19:33:16 [build] Complete!
+exit=0

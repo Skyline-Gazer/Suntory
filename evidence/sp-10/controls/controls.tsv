@@ -1,0 +1,7 @@
+control	verdict	detail
+NC1-tampered-tarball	DETECTED	digest differs
+NC2-tree-digest-tamper	DETECTED	digest changed
+NC3-negative-sentinel-detector	DETECTED	injected POC_SENTINEL_NEG_LOG flips llms_full to PRESENT
+NC4-attachment-detector	DETECTED	injected escaping outside.pdf flips assets to PRESENT
+NC5-legacy-detector-silent-on-clean	DETECTED	no LEGACY diagnostic on a clean public build
+NC6-fail-closed-build	DETECTED	legacy article build exit=1

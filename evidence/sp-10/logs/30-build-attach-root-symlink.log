@@ -1,0 +1,12 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 100
+19:32:59 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+[CONFIG_PATH_SYMLINK] file=suntory.config.yaml path=content.root expected=real directory received=symlink fix=replace the content root symlink with a real directory
+  Location:
+    <RUNTIME>/consumer/node_modules/suntory-theme/src/config.js:86:11
+  Stack trace:
+    at assertUnderProject (file://<RUNTIME>/consumer/node_modules/suntory-theme/src/config.js:86:11)
+    at astro:config:setup (file://<RUNTIME>/consumer/node_modules/suntory-theme/index.js:54:28)
+    at withTakingALongTimeMsg (file://<RUNTIME>/consumer/node_modules/astro/dist/integrations/hooks.js:23:16)
+    at time (file://<RUNTIME>/consumer/node_modules/@astrojs/internal-helpers/dist/timings.js:31:24)
+    at runHookConfigSetup (file://<RUNTIME>/consumer/node_modules/astro/dist/integrations/hooks.js:140:39)
+exit=1

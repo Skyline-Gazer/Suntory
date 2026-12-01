@@ -1,0 +1,42 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 100
+19:29:45 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+19:29:46 [content] Syncing content
+19:29:46 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+19:29:46 [content] Synced content
+19:29:46 [types] Generated 831ms
+19:29:46 [build] output: "static"
+19:29:46 [build] mode: "static"
+19:29:46 [build] directory: <RUNTIME>/consumer/dist/
+19:29:46 [build] Collecting build info...
+19:29:46 [build] ✓ Completed in 923ms.
+19:29:46 [build] Building static entrypoints...
+19:29:46 [vite] ✓ built in 289ms
+19:29:46 [vite] ✓ built in 23ms
+19:29:46 [build] Rearranging server assets...
+
+ generating static routes 
+19:29:46 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:29:46 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:29:46   ├─ /atom.xml19:29:46 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+20ms) 
+19:29:46   ├─ /llms-full.txt19:29:46 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+19:29:46   ├─ /llms.txt19:29:46 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:29:46   ├─ /posts/hello-world.md19:29:46 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:29:46   ├─ /rss.xml19:29:46 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:29:46   ├─ /sitemap.xml19:29:46 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:29:46   ├─ /index.html (+8ms) 
+19:29:46   ├─ /posts/hello-world/index.html (+3ms) 
+19:29:46   ├─ /tags/ai/index.html (+3ms) 
+19:29:46   ├─ /tags/poc-sentinel-pos-sitemap/index.html (+2ms) 
+19:29:46   ├─ /archive/index.html (+2ms) 
+19:29:46 ✓ Completed in 90ms.
+
+19:29:46 [build] ✓ Completed in 469ms.
+19:29:46 [build] 5 page(s) built in 1.39s
+19:29:46 [build] Complete!
+exit=0

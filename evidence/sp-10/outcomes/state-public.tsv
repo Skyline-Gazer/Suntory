@@ -1,0 +1,21 @@
+outcome_id	fixture_id	classification	expected	surface	observed	verdict	detail	evidence
+OUT-0005	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	build	PRESENT	PASS	build: present	posts/hello-world/index.html
+OUT-0006	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	html	PRESENT	PASS	html: present	posts/hello-world/index.html
+OUT-0007	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	dev	PRESENT	PASS	dev: present	logs/70-dev-state-public.log
+OUT-0008	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	list	PRESENT	PASS	list: present	posts/hello-world/index.html
+OUT-0009	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	taxonomy	PRESENT	PASS	taxonomy: present	posts/hello-world/index.html
+OUT-0010	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	related	ABSENT	FAIL	related: present	posts/hello-world/index.html
+OUT-0011	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	sitemap	PRESENT	PASS	sitemap: present	posts/hello-world/index.html
+OUT-0012	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	rss	PRESENT	PASS	rss: present	posts/hello-world/index.html
+OUT-0013	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	atom	PRESENT	PASS	atom: present	posts/hello-world/index.html
+OUT-0014	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	pagefind	ABSENT	FAIL	pagefind: present	posts/hello-world/index.html
+OUT-0015	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	llms_txt	PRESENT	PASS	llms_txt: present	posts/hello-world/index.html
+OUT-0016	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	llms_full	PRESENT	PASS	llms_full: present	posts/hello-world/index.html
+OUT-0017	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	mirror	PRESENT	PASS	mirror: present	posts/hello-world/index.html
+OUT-0018	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	og	ABSENT	FAIL	og: present	posts/hello-world/index.html
+OUT-0019	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	jsonld	PRESENT	PASS	jsonld: present	posts/hello-world/index.html
+OUT-0020	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	index_exports	ABSENT	FAIL	index_exports: present	posts/hello-world/index.html
+OUT-0021	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	assets	PRESENT	PASS	assets: present	posts/hello-world/index.html
+OUT-0022	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	posts/hello-world/index.html
+OUT-0023	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	posts/hello-world/index.html
+OUT-0024	FX-STATE-PUBLIC	BINDING_ACCEPTANCE	PRESENT	deploy_cache	PRESENT	PASS	deploy_cache: present	posts/hello-world/index.html

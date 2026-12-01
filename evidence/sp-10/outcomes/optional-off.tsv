@@ -1,0 +1,7 @@
+outcome_id	fixture_id	classification	expected	surface	observed	verdict	detail	evidence
+OUT-0394	FX-OPTIONAL-DEFAULT-OFF	BINDING_ACCEPTANCE	PRESENT	build	PRESENT	PASS	site builds with optional features disabled	posts/public/index.html
+OUT-0395	FX-OPTIONAL-DEFAULT-OFF	BINDING_ACCEPTANCE	PRESENT	html	PRESENT	PASS	retained public page still renders	posts/public/index.html
+OUT-0396	FX-OPTIONAL-DEFAULT-OFF	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	disabled features contribute no exclusive assets or scripts	posts/public/index.html
+OUT-0397	FX-OPTIONAL-DEFAULT-OFF	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	disabled features leave no feature artifact in logs or cache	posts/public/index.html
+OUT-0398	FX-OPTIONAL-DEFAULT-OFF	BINDING_ACCEPTANCE	PRESENT	pagefind	ABSENT	FAIL	search index remains for retained public content	posts/public/index.html
+OUT-0399	FX-OPTIONAL-DEFAULT-OFF	NOT_VERIFIED	NOT_VERIFIED	routes	ABSENT	NOT_VERIFIED	zero external requests requires runtime observation	posts/public/index.html

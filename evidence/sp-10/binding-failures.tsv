@@ -1,0 +1,21 @@
+outcome_id	fixture	surface	expected	observed	detail
+OUT-0371	FX-ATTACH-ABSOLUTE	build	ERROR	PRESENT	path escape or escaping symlink is rejected; no copy outside content root
+OUT-0373	FX-ATTACH-ENCODED	build	ERROR	PRESENT	path escape or escaping symlink is rejected; no copy outside content root
+OUT-0369	FX-ATTACH-TRAVERSAL	build	ERROR	PRESENT	path escape or escaping symlink is rejected; no copy outside content root
+OUT-0361	FX-LEGACY-GALLERY	build	WARN	ERROR	legacy gallery manifest/cover/metadata quarantined with actionable diagnostic
+OUT-0398	FX-OPTIONAL-DEFAULT-OFF	pagefind	PRESENT	ABSENT	search index remains for retained public content
+OUT-0387	FX-PRIVATE-PREVIEW-OPTIN	dev	PRESENT	ABSENT	explicit local opt-in serves a local preview only
+OUT-0476	FX-SENTINEL-SURFACES	rss	PRESENT	ABSENT	positive surface sentinel proves coverage, not any-match
+OUT-0477	FX-SENTINEL-SURFACES	atom	PRESENT	ABSENT	positive surface sentinel proves coverage, not any-match
+OUT-0479	FX-SENTINEL-SURFACES	pagefind	PRESENT	ABSENT	positive surface sentinel proves coverage, not any-match
+OUT-0484	FX-SENTINEL-SURFACES	index_exports	PRESENT	ABSENT	positive surface sentinel proves coverage, not any-match
+OUT-0058	FX-STATE-NOINDEX	og	PRESENT	ABSENT	og: present
+OUT-0059	FX-STATE-NOINDEX	jsonld	ABSENT	PRESENT	jsonld: absent
+OUT-0060	FX-STATE-NOINDEX	index_exports	PRESENT	ABSENT	index_exports: present
+OUT-0010	FX-STATE-PUBLIC	related	PRESENT	ABSENT	related: present
+OUT-0014	FX-STATE-PUBLIC	pagefind	PRESENT	ABSENT	pagefind: present
+OUT-0018	FX-STATE-PUBLIC	og	PRESENT	ABSENT	og: present
+OUT-0020	FX-STATE-PUBLIC	index_exports	PRESENT	ABSENT	index_exports: present
+OUT-0038	FX-STATE-UNLISTED	og	PRESENT	ABSENT	og: present
+OUT-0039	FX-STATE-UNLISTED	jsonld	ABSENT	PRESENT	jsonld: absent
+OUT-0040	FX-STATE-UNLISTED	index_exports	PRESENT	ABSENT	index_exports: present

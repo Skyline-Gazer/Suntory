@@ -1,0 +1,32 @@
++ bash -c cd '<RUNTIME>' && TMPDIR=<RUNTIME> npx tsx --test scripts/security-regressions.test.mjs
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+✔ SEC-R11-02/D1: cover paths stay inside a trusted workspace (4.928568ms)
+✔ argv filter rejects traversal, absolute and Windows paths (0.456691ms)
+✔ containment rejects escaping relative paths (0.745382ms)
+✔ SEC-R11-04/D2/D3/D6: new-post is contained, exclusive and non-destructive (814.516776ms)
+✔ SEC-R11-04/D1: new-post rejects a redirected src/content ancestor (194.800317ms)
+✔ SEC-R11-04/D1: a symlinked workspace root is canonicalized, not rejected (188.77514ms)
+✔ SEC-R11-04/D3: concurrent creation keeps exactly one post (211.401816ms)
+✔ SEC-R11-12: package is marked private (0.950931ms)
+✔ OD-01: env scanner resolves provable keys and fails closed (17.605874ms)
+✔ OD-01: env scanner rejects mutable, shadowed, aliased and dynamic access (7.451186ms)
+✔ OD-01: env scanner covers Astro/Svelte markup and TSX (10.00425ms)
+✔ OD-01: env scanner sees whitespace/comment-separated import.meta (2.716372ms)
+✔ OD-01: client source stays inside the public env projection (884.452446ms)
+✔ OD-01/D5: config guard inspects supported hook forms and names the rest (1.681177ms)
+✔ OD-01/D5: config loader detects a forbidden module registered through imports (1086.479647ms)
+✔ OD-01/D5: actual Astro/Vite config has no unaccounted unresolved entries (6963.069651ms)
+[VNDB] Unsafe cover id "../../SUNTORY-E2E-PWN", skipping
+✔ SEC-R11-02/D1: cover directory initialization validates before mkdir (1.998056ms)
+[VNDB] Unsafe cover id "v456", skipping
+[VNDB] Unsafe cover id "link", skipping
+✔ SEC-R11-02/D7: VNDB E2E keeps writes inside an owned workspace (42.99404ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11924.51422
+exit=0

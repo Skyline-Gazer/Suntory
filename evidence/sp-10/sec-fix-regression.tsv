@@ -1,0 +1,6 @@
+source	baseline	check	result	detail	evidence
+dev-source	f3f1c085 (contains 552b4f2)	scripts/security-regressions.test.mjs	PASS	18 node:test cases pass, 0 fail	logs/90-dev-security-tests.log
+frozen-C1	poc.5 6d45afad...	AUTH-08 fix modules present	NOT_VERIFIED	0 of 5 fix modules in the tarball; the fix exists only in dev source 552b4f2	inventories/c1-package-files.txt
+frozen-C1	poc.5 6d45afad...	scripts/security-regressions.test.mjs	NOT_RUNNABLE	the suite imports dev-only modules absent from the candidate	inventories/c1-package-files.txt
+frozen-C1	poc.5 6d45afad...	installed diagnostics validate	OBSERVED	exit=0; behavioural check only, no regression suite in the artifact	logs/91-c1-validate.log
+E103/E109/E232	SEC-FIX-REGRESSION-PASSED	dev source PASS / frozen C1 NOT_VERIFIED	NOT_VERIFIED	AUTH-08 regression evidence is required for SP-10/SP-12 security acceptance; the frozen candidate does not carry the fix. This task does not close SEC findings.	sec-fix-regression.tsv

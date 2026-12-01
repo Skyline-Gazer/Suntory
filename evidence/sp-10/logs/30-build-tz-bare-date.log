@@ -1,0 +1,40 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 100
+19:33:02 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+19:33:03 [content] Syncing content
+19:33:03 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+19:33:03 [content] Synced content
+19:33:03 [types] Generated 868ms
+19:33:03 [build] output: "static"
+19:33:03 [build] mode: "static"
+19:33:03 [build] directory: <RUNTIME>/consumer/dist/
+19:33:03 [build] Collecting build info...
+19:33:03 [build] ✓ Completed in 966ms.
+19:33:03 [build] Building static entrypoints...
+19:33:04 [vite] ✓ built in 310ms
+19:33:04 [vite] ✓ built in 25ms
+19:33:04 [build] Rearranging server assets...
+
+ generating static routes 
+19:33:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:33:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:33:04   ├─ /atom.xml19:33:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+10ms) 
+19:33:04   ├─ /llms-full.txt19:33:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:04   ├─ /llms.txt19:33:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:04   ├─ /posts/bare-date.md19:33:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:04   ├─ /rss.xml19:33:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:04   ├─ /sitemap.xml19:33:04 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:33:04   ├─ /index.html (+8ms) 
+19:33:04   ├─ /posts/bare-date/index.html (+3ms) 
+19:33:04   ├─ /archive/index.html (+3ms) 
+19:33:04 ✓ Completed in 76ms.
+
+19:33:04 [build] ✓ Completed in 487ms.
+19:33:04 [build] 3 page(s) built in 1.46s
+19:33:04 [build] Complete!
+exit=0

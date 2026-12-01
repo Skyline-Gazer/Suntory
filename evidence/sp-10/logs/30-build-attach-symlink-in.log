@@ -1,0 +1,13 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 100
+19:32:57 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+suntory-theme content tree rejected:
+[CONTENT_SYMLINK] path=content/posts/symlink-in/alias.pdf expected=regular file inside the content root actual=symlink fix=replace the symlink with a regular file
+  Location:
+    <RUNTIME>/consumer/node_modules/suntory-theme/src/content-tree.js:224:19
+  Stack trace:
+    at assertContentTree (file://<RUNTIME>/consumer/node_modules/suntory-theme/src/content-tree.js:224:19)
+    at hookFn (file://<RUNTIME>/consumer/node_modules/astro/dist/integrations/hooks.js:39:18)
+    at time.hook (file://<RUNTIME>/consumer/node_modules/astro/dist/integrations/hooks.js:36:53)
+    at runHookInternal (file://<RUNTIME>/consumer/node_modules/astro/dist/integrations/hooks.js:36:9)
+    at async AstroBuilder.setup (file://<RUNTIME>/consumer/node_modules/astro/dist/core/build/index.js:88:19)
+exit=1

@@ -1,0 +1,21 @@
+outcome_id	fixture_id	classification	expected	surface	observed	verdict	detail	evidence
+OUT-0025	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	PRESENT	build	PRESENT	PASS	build: present	posts/unlisted-post/index.html
+OUT-0026	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	PRESENT	html	PRESENT	PASS	html: present	posts/unlisted-post/index.html
+OUT-0027	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	PRESENT	dev	PRESENT	PASS	dev: present	logs/70-dev-state-unlisted.log
+OUT-0028	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	posts/unlisted-post/index.html
+OUT-0029	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	taxonomy: absent	posts/unlisted-post/index.html
+OUT-0030	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	posts/unlisted-post/index.html
+OUT-0031	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	posts/unlisted-post/index.html
+OUT-0032	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	posts/unlisted-post/index.html
+OUT-0033	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	posts/unlisted-post/index.html
+OUT-0034	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	posts/unlisted-post/index.html
+OUT-0035	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	posts/unlisted-post/index.html
+OUT-0036	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	posts/unlisted-post/index.html
+OUT-0037	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	posts/unlisted-post/index.html
+OUT-0038	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	PRESENT	og	ABSENT	FAIL	og: present	posts/unlisted-post/index.html
+OUT-0039	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	jsonld	PRESENT	FAIL	jsonld: absent	posts/unlisted-post/index.html
+OUT-0040	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	PRESENT	index_exports	ABSENT	FAIL	index_exports: present	posts/unlisted-post/index.html
+OUT-0041	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	PRESENT	assets	PRESENT	PASS	assets: present	posts/unlisted-post/index.html
+OUT-0042	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	posts/unlisted-post/index.html
+OUT-0043	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	posts/unlisted-post/index.html
+OUT-0044	FX-STATE-UNLISTED	BINDING_ACCEPTANCE	PRESENT	deploy_cache	PRESENT	PASS	deploy_cache: present	posts/unlisted-post/index.html

@@ -1,0 +1,9 @@
+fixture	build_exit	diagnostic	escape_artifact_in_dist	outside_artifact_copied	rendered_reference	observation
+attach-ok	1	[CONTENT_SYMLINK] [ERROR] 	0	0	-	build rejected (CONTENT_SYMLINK on the contained alias.pdf symlink) before any bundle attachment is published; ICR-OD-05 options A/B/C are not demonstrated
+attach-traversal	0	[CONTENT_PAGES_MISSING] [WARN] 	0	0	href="../../../outside.pdf"	build succeeds (exit 0) and publishes the verbatim ../../../outside.pdf reference in HTML; no containment validation
+attach-absolute	0	[CONTENT_PAGES_MISSING] [WARN] 	0	0	href="/etc/passwd"	build succeeds (exit 0) and publishes href=/etc/passwd; no containment validation
+attach-encoded	0	[CONTENT_PAGES_MISSING] [WARN] 	0	0	href="..%2F..%2F..%2Foutside.pdf"	build succeeds (exit 0) and publishes the percent-encoded ../ traversal reference; no containment validation
+attach-symlink-out	1	[CONTENT_SYMLINK] [ERROR] 	0	0	-	escaping symlink rejected (CONTENT_SYMLINK): fail-closed, but the same blunt rule also rejects allowed symlinks
+attach-symlink-in	1	[CONTENT_SYMLINK] [ERROR] 	0	0	-	allowed contained symlink rejected (CONTENT_SYMLINK): no option can publish a contained bundle with a symlink
+attach-root-symlink	1	[CONFIG_PATH_SYMLINK] [ERROR] 	0	0	-	content-root symlink rejected (CONFIG_PATH_SYMLINK): an unqualified symlinked input never builds
+attach-protected	1	[ERROR] [LEGACY_ENCRYPTED_FAIL_CLOSED] 	0	0	-	legacy protected attachment rejected (LEGACY_ENCRYPTED_FAIL_CLOSED); no protected bytes published

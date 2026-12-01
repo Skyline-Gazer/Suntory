@@ -1,0 +1,15 @@
+fixture_key	disposition	target	note
+site.title	MAPPED	site.title	Q-Fixture State Combinations
+site.timezone	MAPPED	site.timeZone	UTC
+site.defaultLocale	MAPPED	locales.default	en
+site.locales	MAPPED	locales.supported	en
+site.base	MAPPED	astro.config.mjs base	/
+content.root	MAPPED	content.root	content
+fixture.json:build_instant	MAPPED	build.instant	2026-12-01T00:00:00Z
+features	UNMAPPED	-	candidate C1 models no such feature surface; absence assertions apply to this key
+taxonomies.yaml	ABSENT	-	fixture declares no taxonomy registry
+entry:content/posts/draft-protected.md	MAPPED	content/posts/draft-protected.md	content-entry isolated for its outcome
+posts frontmatter published	MAPPED	published	unquoted timestamp quoted: C1 schema requires a string
+posts frontmatter encrypted	PASS_THROUGH	encrypted	unknown key kept so the candidate schema rejects it
+posts frontmatter password	PASS_THROUGH	password	unknown key kept so the candidate schema rejects it
+posts frontmatter id	MAPPED	declaredId	key rename

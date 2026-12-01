@@ -1,0 +1,182 @@
+{
+ "markers": {
+  "POS_HTML": "POC_SENTINEL_POS_HTML",
+  "POS_FEED": "POC_SENTINEL_POS_FEED",
+  "POS_SITEMAP": "POC_SENTINEL_POS_SITEMAP",
+  "POS_PAGEFIND": "POC_SENTINEL_POS_PAGEFIND",
+  "POS_LLMS_TXT": "POC_SENTINEL_POS_LLMS_TXT",
+  "POS_LLMS_FULL": "POC_SENTINEL_POS_LLMS_FULL",
+  "POS_MIRROR": "POC_SENTINEL_POS_MIRROR",
+  "POS_JSONLD": "POC_SENTINEL_POS_JSONLD",
+  "POS_INDEX": "POC_SENTINEL_POS_INDEX",
+  "POS_OG": "POC_SENTINEL_POS_OG",
+  "NEG_BODY": "POC_SENTINEL_NEG_BODY",
+  "NEG_BODY_EMPTY": "POC_SENTINEL_NEG_BODY_EMPTY",
+  "NEG_BODY_COMBO_DRAFT": "POC_SENTINEL_NEG_BODY_COMBO_DRAFT",
+  "NEG_BODY_COMBO_NOINDEX": "POC_SENTINEL_NEG_BODY_COMBO_NOINDEX",
+  "NEG_BODY_COMBO_EXPIRED": "POC_SENTINEL_NEG_BODY_COMBO_EXPIRED",
+  "NEG_DESCRIPTION": "POC_SENTINEL_NEG_DESCRIPTION",
+  "NEG_TAG": "POC_SENTINEL_NEG_TAG",
+  "NEG_HINT": "POC_SENTINEL_NEG_HINT",
+  "NEG_FILENAME": "POC_SENTINEL_NEG_FILENAME",
+  "NEG_GALLERY_MANIFEST": "POC_SENTINEL_NEG_GALLERY_MANIFEST",
+  "NEG_GALLERY_COVER": "POC_SENTINEL_NEG_GALLERY_COVER",
+  "NEG_ATTACHMENT": "POC_SENTINEL_NEG_ATTACHMENT",
+  "NEG_CONFIG": "POC_SENTINEL_NEG_CONFIG",
+  "NEG_LOG": "POC_SENTINEL_NEG_LOG",
+  "SECRET_LEGACY_PASSWORD": "POC_SECRET_LEGACY_PASSWORD",
+  "SECRET_LEGACY_EMPTY": "POC_SECRET_LEGACY_EMPTY",
+  "SECRET_LEGACY_ATTACHMENT": "POC_SECRET_LEGACY_ATTACHMENT",
+  "SECRET_GALLERY": "POC_SECRET_GALLERY",
+  "SECRET_PROTECTED_ATTACHMENT": "POC_SECRET_PROTECTED_ATTACHMENT",
+  "SECRET_COMBO_DRAFT": "POC_SECRET_COMBO_DRAFT",
+  "SECRET_COMBO_NOINDEX": "POC_SECRET_COMBO_NOINDEX",
+  "SECRET_COMBO_EXPIRED": "POC_SECRET_COMBO_EXPIRED"
+ },
+ "forbidden": [
+  "NEG_BODY",
+  "NEG_BODY_EMPTY",
+  "NEG_BODY_COMBO_DRAFT",
+  "NEG_BODY_COMBO_NOINDEX",
+  "NEG_BODY_COMBO_EXPIRED",
+  "NEG_DESCRIPTION",
+  "NEG_TAG",
+  "NEG_HINT",
+  "NEG_FILENAME",
+  "NEG_GALLERY_MANIFEST",
+  "NEG_GALLERY_COVER",
+  "NEG_ATTACHMENT",
+  "NEG_CONFIG",
+  "NEG_LOG",
+  "SECRET_LEGACY_PASSWORD",
+  "SECRET_LEGACY_EMPTY",
+  "SECRET_LEGACY_ATTACHMENT",
+  "SECRET_GALLERY",
+  "SECRET_PROTECTED_ATTACHMENT",
+  "SECRET_COMBO_DRAFT",
+  "SECRET_COMBO_NOINDEX",
+  "SECRET_COMBO_EXPIRED"
+ ],
+ "allowed_public": [
+  {
+   "marker": "POS_HTML",
+   "surfaces": [
+    "**"
+   ]
+  },
+  {
+   "marker": "POS_FEED",
+   "surfaces": [
+    "**"
+   ]
+  },
+  {
+   "marker": "POS_SITEMAP",
+   "surfaces": [
+    "**"
+   ]
+  },
+  {
+   "marker": "POS_PAGEFIND",
+   "surfaces": [
+    "**"
+   ]
+  },
+  {
+   "marker": "POS_LLMS_TXT",
+   "surfaces": [
+    "**"
+   ]
+  },
+  {
+   "marker": "POS_LLMS_FULL",
+   "surfaces": [
+    "**"
+   ]
+  },
+  {
+   "marker": "POS_MIRROR",
+   "surfaces": [
+    "**"
+   ]
+  },
+  {
+   "marker": "POS_JSONLD",
+   "surfaces": [
+    "**"
+   ]
+  },
+  {
+   "marker": "POS_INDEX",
+   "surfaces": [
+    "**"
+   ]
+  },
+  {
+   "marker": "POS_OG",
+   "surfaces": [
+    "**"
+   ]
+  }
+ ],
+ "required_files": [
+  "index.html",
+  "rss.xml",
+  "atom.xml",
+  "sitemap.xml",
+  "llms.txt",
+  "llms-full.txt"
+ ],
+ "forbidden_paths": [
+  "gallery/**",
+  "albums/**",
+  "memos/**",
+  "api/**",
+  "**/*POC_SENTINEL_NEG*",
+  "**/*POC_SECRET_*"
+ ],
+ "binary_assets": [
+  "**/*.svg",
+  "**/*.pdf"
+ ],
+ "binary_unverified_reasons": {
+  "svg": "synthetic SVG bytes are opaque to the text scanner",
+  "pdf": "synthetic PDF bytes are opaque to the text scanner"
+ },
+ "must_appear": [
+  {
+   "marker": "POS_HTML",
+   "surfaces": [
+    "posts/*/index.html"
+   ]
+  },
+  {
+   "marker": "POS_LLMS_FULL",
+   "surfaces": [
+    "llms-full.txt"
+   ]
+  },
+  {
+   "marker": "POS_LLMS_TXT",
+   "surfaces": [
+    "llms.txt"
+   ]
+  },
+  {
+   "marker": "POS_MIRROR",
+   "surfaces": [
+    "posts/*.md"
+   ]
+  }
+ ],
+ "required_surfaces": [
+  "index.html",
+  "posts/*/index.html",
+  "rss.xml",
+  "atom.xml",
+  "sitemap.xml",
+  "llms.txt",
+  "llms-full.txt",
+  "tags/*/index.html"
+ ]
+}

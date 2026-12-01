@@ -1,0 +1,22 @@
+outcome_id	fixture_id	classification	expected	surface	observed	verdict	detail	evidence
+OUT-0045	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	PRESENT	build	PRESENT	PASS	build: present	posts/noindex-post/index.html
+OUT-0046	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	PRESENT	html	PRESENT	PASS	html: present	posts/noindex-post/index.html
+OUT-0047	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	PRESENT	dev	PRESENT	PASS	dev: present	logs/70-dev-state-noindex.log
+OUT-0048	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	list	ABSENT	PASS	list: absent	posts/noindex-post/index.html
+OUT-0049	FX-STATE-NOINDEX	CONFLICT_HISTORY	CONFLICT	taxonomy	ABSENT	CONFLICT_HISTORY	Owner OD-03 excludes discovery surfaces; the frozen matrix still marks taxonomy YES	posts/noindex-post/index.html
+OUT-0050	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	related	ABSENT	PASS	related: absent	posts/noindex-post/index.html
+OUT-0051	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	sitemap	ABSENT	PASS	sitemap: absent	posts/noindex-post/index.html
+OUT-0052	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	rss	ABSENT	PASS	rss: absent	posts/noindex-post/index.html
+OUT-0053	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	atom	ABSENT	PASS	atom: absent	posts/noindex-post/index.html
+OUT-0054	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	pagefind	ABSENT	PASS	pagefind: absent	posts/noindex-post/index.html
+OUT-0055	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	llms_txt	ABSENT	PASS	llms_txt: absent	posts/noindex-post/index.html
+OUT-0056	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	llms_full	ABSENT	PASS	llms_full: absent	posts/noindex-post/index.html
+OUT-0057	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	mirror	ABSENT	PASS	mirror: absent	posts/noindex-post/index.html
+OUT-0058	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	PRESENT	og	ABSENT	FAIL	og: present	posts/noindex-post/index.html
+OUT-0059	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	jsonld	PRESENT	FAIL	jsonld: absent	posts/noindex-post/index.html
+OUT-0060	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	PRESENT	index_exports	ABSENT	FAIL	index_exports: present	posts/noindex-post/index.html
+OUT-0061	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	PRESENT	assets	PRESENT	PASS	assets: present	posts/noindex-post/index.html
+OUT-0062	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	logs_cache	ABSENT	PASS	logs_cache: absent	posts/noindex-post/index.html
+OUT-0063	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	npm_tarball	ABSENT	PASS	npm_tarball: absent	posts/noindex-post/index.html
+OUT-0064	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	PRESENT	deploy_cache	PRESENT	PASS	deploy_cache: present	posts/noindex-post/index.html
+OUT-0065	FX-STATE-NOINDEX	BINDING_ACCEPTANCE	ABSENT	taxonomy	ABSENT	PASS	OD-C excludes noindex from discovery surfaces, including taxonomy listings	posts/noindex-post/index.html

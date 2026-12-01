@@ -1,0 +1,5 @@
+outcome_id	fixture_id	classification	expected	surface	observed	verdict	detail	evidence
+OUT-0400	FX-REMOVE-ABSENCE	BINDING_ACCEPTANCE	PRESENT	build	PRESENT	PASS	site builds after removed-feature configuration	posts/public/index.html
+OUT-0401	FX-REMOVE-ABSENCE	BINDING_ACCEPTANCE	PRESENT	html	PRESENT	PASS	retained public content still renders	posts/public/index.html
+OUT-0402	FX-REMOVE-ABSENCE	BINDING_ACCEPTANCE	ABSENT	routes	ABSENT	PASS	no /gallery/, /music/, /api/dynamic.json or /vndb/ route exists	posts/public/index.html
+OUT-0403	FX-REMOVE-ABSENCE	BINDING_ACCEPTANCE	ABSENT	assets	ABSENT	PASS	no removed-feature runtime, model or asset is published	posts/public/index.html

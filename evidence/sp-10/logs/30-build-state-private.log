@@ -1,0 +1,37 @@
++ bash -c set -o pipefail; cd '<RUNTIME>/consumer' && npx astro build 2>&1 | tail -n 100
+19:30:09 [suntory-theme] suntory-theme 0.0.0-poc.5: 1 posts, 1 url ids, 14 routes
+19:30:10 [content] Syncing content
+19:30:10 [WARN] [glob-loader] No files found matching "**/*.{md,mdx}" in directory "content/pages"
+19:30:10 [content] Synced content
+19:30:10 [types] Generated 910ms
+19:30:10 [build] output: "static"
+19:30:10 [build] mode: "static"
+19:30:10 [build] directory: <RUNTIME>/consumer/dist/
+19:30:10 [build] Collecting build info...
+19:30:10 [build] ✓ Completed in 1.01s.
+19:30:10 [build] Building static entrypoints...
+19:30:11 [vite] ✓ built in 286ms
+19:30:11 [vite] ✓ built in 24ms
+19:30:11 [build] Rearranging server assets...
+
+ generating static routes 
+19:30:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:30:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+19:30:11   ├─ /atom.xml19:30:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+9ms) 
+19:30:11   ├─ /llms-full.txt19:30:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:30:11   ├─ /llms.txt19:30:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:30:11   ├─ /rss.xml19:30:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+3ms) 
+19:30:11   ├─ /sitemap.xml19:30:11 [WARN] [content] The collection "pages" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+19:30:11   ├─ /index.html (+8ms) 
+19:30:11   ├─ /archive/index.html (+3ms) 
+19:30:11 ✓ Completed in 66ms.
+
+19:30:11 [build] ✓ Completed in 445ms.
+19:30:11 [build] 2 page(s) built in 1.45s
+19:30:11 [build] Complete!
+exit=0
