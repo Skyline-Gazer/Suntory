@@ -15,7 +15,9 @@ fixture	research/shared-poc-q-fixture
 fixture_commit	0e108359228e834b7d15c85ad58161da1c86f6dd
 fixture_tree_sha256	3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 fixture_sums_sha256	cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2
-scanner	Q-SP scanner not provided to this workspace; SP-05 register row declares security_acceptance_binding=NONE (no separate security subgate)
+scanner	Q-SP v7 @8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68 scanner/scan-leaks-qsp.mjs sha256=8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984 (matches); register declares security_acceptance_binding=NONE
+qsp_fixture_spec	file sha256=9d8975bfc47800093de6003bef91f66e60926d728d230b35324c7a270105008f (frozen SHA256SUMS agrees); issue text labels embedded digest 68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a as the file SHA — recorded as a label discrepancy, not used by SP-05
+qsp_source	origin/research/shared-poc-q-sp@8559fc22 (extracted read-only with git archive; SHA256SUMS verifies)
 register_source	origin/research/scope-closeout-p4-b@d95bd0704225ad8d0d31b692d5af6e2b0a0b4aff:docs/evidence/2026-11-30-scope-closeout-p4-b/shared-poc-register.tsv (blob d4c42199b2be09f4dd9aa38de641a9fed2160b1c)
 gate_rows_source	frozen gate-outcome-coverage.tsv (SP-05 rows, 169)
 expected_rows_source	frozen expected-outcomes.tsv (joined on the 169 gate outcome ids)
@@ -31,7 +33,7 @@ approved_not_verified_rows	1 (OUT-0390 legacy GUID serializer)
 conflict_history_rows	1 (OUT-0049 noindex taxonomy)
 diagnostic_rows	169 (non-binding): pass 153 / fail 14 / not_verified 1
 negative_controls	10/10 detected
-assertions	88 (81 PASS / 6 FAIL / 1 NOT_VERIFIED; the 6 FAIL include 5 binding build failures and the gate verdict itself)
+assertions	91 (84 PASS / 6 FAIL / 1 NOT_VERIFIED; the 6 FAIL include 5 binding build failures and the gate verdict itself)
 local_verdict	FAIL (see gate-verdicts.tsv; not acceptance)
 scope_violations	none: frozen inputs read-only, no protected ref pushed, no other worktree touched
 candidate_commit	recorded in evidence/sp-05/delivery.json after push

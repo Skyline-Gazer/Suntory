@@ -24,9 +24,12 @@ This is an executor result, not acceptance; the Suntory Reviewer decides.
 | candidate `suntory-theme-0.0.0-poc.5.tgz` (17827 B) | `6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2` | sha256 + size |
 | Q-FIXTURE tree | `3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5` | tree digest (642 files, 5 symlinks) |
 | Q-FIXTURE `SHA256SUMS` | `cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2` | `sha256sum -c` all OK |
-| Q-SP scanner | — | not provided to this worktree; register declares no security binding |
+| Q-SP v7 scanner `scan-leaks-qsp.mjs` | `8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984` | `sha256sum`, matches the issue |
+| Q-SP v7 `fixtures/fixture-spec.json` | file `9d8975bfc47800093de6003bef91f66e60926d728d230b35324c7a270105008f`; embedded `"digest"` `68eee1ec…` | frozen `SHA256SUMS` agrees; see discrepancy note below |
 
-The candidate was consumed read-only and installed as `file:./suntory-theme-0.0.0-poc.5.tgz`; no repack, no replacement, no source patch. All frozen digests were checked **before** any experiment (`assertions.tsv`, `logs/00-…`, `logs/01-…`, `logs/02-…`, `logs/03-…`).
+The candidate was consumed read-only and installed as `file:./suntory-theme-0.0.0-poc.5.tgz`; no repack, no replacement, no source patch. All frozen digests were checked **before** any experiment (`assertions.tsv`, `logs/00-…`, `logs/01-…`, `logs/02-…`, `logs/03-…`, `logs/05-…`, `logs/06-…`). The product-baseline check compares the branch point (`git merge-base HEAD origin/dev`) with `f3f1c085…`, and asserts that the only commits on top of it touch `evidence/sp-05/`.
+
+**Digest-label discrepancy (recorded, not resolved by amendment):** the issue text calls `68eee1ec…` the SHA256 of Q-SP `fixtures/fixture-spec.json`. That value is actually the source-spec digest **embedded inside** the JSON; the file's own SHA256 is `9d8975bf…`, which is what the frozen tree's `SHA256SUMS` lists. Both values were checked. SP-05 consumes neither value (the scanner digest is the applicable security input and it matches exactly), so this does not change any SP-05 observation; it is surfaced for the integrator.
 
 ## 3. Method
 
@@ -87,7 +90,8 @@ Diagnostic-only confirmations also include: base-aware sitemap/RSS under `/blog/
 
 ## 6. Missing / unsupported checks
 
-- **Q-SP scanner**: not provided; `NOT_VERIFIED` (register declares `security_acceptance_binding=NONE`).
+- **Q-SP scanner**: verified (`8a0c9a07…`); the register nonetheless declares `security_acceptance_binding=NONE`, so no separate security subgate is claimed.
+- **Q-SP fixture-spec digest label**: the issue-cited `68eee1ec…` is not the file's SHA256; recorded as `NOT_VERIFIED` for the label, with the file's real digest verified against the frozen `SHA256SUMS`.
 - **Strict-build surfaces** for the five failed sites: no observation exists → `NOT_VERIFIED`, never PASS.
 - **OUT-0390** legacy GUID serializer: approved `NOT_VERIFIED`; the legacy GUID fixture field is intentionally dropped by the adapter.
 - **OUT-0049**: retained as `CONFLICT` exactly as frozen; not resolved.
@@ -110,8 +114,8 @@ Phases can be rerun separately (`frozen|sites|outcomes|controls|aggregate`). `WO
 | --- | --- |
 | `task-contract.tsv` | task, scope, baseline, frozen digests, counts, delivery fields |
 | `environment.json` | toolchain and worktree layout |
-| `assertions.tsv` | harness assertions (88: 81 PASS, 6 FAIL, 1 NOT_VERIFIED) |
-| `commands.tsv` | every command and exit code |
+| `assertions.tsv` | harness assertions (91: 84 PASS, 6 FAIL, 1 NOT_VERIFIED) |
+| `commands.tsv` | every command and exit code (append-only; the frozen phase was rerun last to add the Q-SP digests and the corrected baseline check, so its rows follow the site phases) |
 | `frozen-rows/` | verbatim SP-05 register, coverage, expected, surface, manifest rows |
 | `outcome-coverage.tsv` | 169 binding observations with detail |
 | `outcome-coverage-diagnostic.tsv` | 169 diagnostic observations |

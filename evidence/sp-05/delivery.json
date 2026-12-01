@@ -10,7 +10,8 @@
   "first_push_remote_readback": "b4ed8b9b45e5c8ee74021f8a7037d47dd233600a",
   "verify_command": "git ls-remote origin refs/heads/sp-05-poc",
   "first_push_verified_at": "2026-12-01",
-  "note": "This delivery record is committed in a follow-up commit on the same branch. The branch head after that push is reported in THEB-9 and re-verified with the same command; it is intentionally not written here because a commit cannot contain its own SHA.",
+  "follow_up_evidence_commits": "later commits on sp-05-poc add the Q-SP scanner/fixture-spec digests, correct the product-baseline assertion to merge-base semantics, refresh SHA256SUMS and this record; git log sp-05-poc is authoritative",
+  "note": "This delivery record is committed in a follow-up commit on the same branch. The branch head after the final push is reported in THEB-9 and re-verified with the same command; a commit cannot contain its own SHA.",
   "frozen_inputs_unchanged": true,
   "protected_refs_pushed": false,
   "scope_violations": []

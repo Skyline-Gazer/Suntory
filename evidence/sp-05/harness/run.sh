@@ -64,11 +64,15 @@ phase_frozen() {
     || bad frozen-c1-digest "sha256=$c1sha bytes=$c1bytes expected $C1_SHA / 17827" "logs/03-c1-sha256.log"
   run_cmd frozen "$OUT/logs/03-c1-sha256.log" -- sha256sum "$C1_TGZ"
 
-  local head; head=$(git -C "$REPO" rev-parse HEAD)
-  [ "$head" = "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2" ] \
-    && ok frozen-product-baseline "HEAD=$head" "logs/04-baseline.txt" \
-    || bad frozen-product-baseline "HEAD=$head expected f3f1c085..." "logs/04-baseline.txt"
-  printf 'HEAD %s\nbranch %s\n' "$head" "$(git -C "$REPO" rev-parse --abbrev-ref HEAD)" > "$OUT/logs/04-baseline.txt"
+  local head base; head=$(git -C "$REPO" rev-parse HEAD); base=$(git -C "$REPO" merge-base HEAD origin/dev)
+  [ "$base" = "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2" ] \
+    && ok frozen-product-baseline "baseline(merge-base HEAD origin/dev)=$base; worktree HEAD=$head" "logs/04-baseline.txt" \
+    || bad frozen-product-baseline "merge-base HEAD origin/dev=$base expected f3f1c085... (HEAD=$head)" "logs/04-baseline.txt"
+  local outside; outside=$(git -C "$REPO" diff --name-only "$base"..HEAD | grep -vc '^evidence/sp-05/')
+  [ "$outside" = "0" ] \
+    && ok scope-evidence-only "commits on this branch touch only evidence/sp-05/ ($(git -C "$REPO" rev-list --count "$base"..HEAD) commits)" "logs/04-baseline.txt" \
+    || bad scope-evidence-only "$outside changed file(s) outside evidence/sp-05/" "logs/04-baseline.txt"
+  printf 'HEAD %s\nbaseline %s\nbranch %s\n' "$head" "$base" "$(git -C "$REPO" rev-parse --abbrev-ref HEAD)" > "$OUT/logs/04-baseline.txt"
 
   # frozen rows, copied verbatim from the frozen fixture dataset
   awk -F'\t' 'NR==1 || $1=="SP-05"' "$FIXTURE_DIR/gate-coverage.tsv" > "$OUT/frozen-rows/gate-coverage-SP-05.tsv"
@@ -83,11 +87,30 @@ phase_frozen() {
                        || bad frozen-gate-rows "gate-outcome-coverage SP-05 rows=$nrows expected 169" "frozen-rows/gate-outcome-coverage-SP-05.tsv"
 
   if [ -n "$QSP_DIR" ] && [ -f "$QSP_DIR/scanner/scan-leaks-qsp.mjs" ]; then
+    run_cmd frozen "$OUT/logs/05-qsp-scanner.log" -- sha256sum "$QSP_DIR/scanner/scan-leaks-qsp.mjs"
     local sc; sc=$(sha256 "$QSP_DIR/scanner/scan-leaks-qsp.mjs")
     [ "$sc" = "8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984" ] \
       && ok frozen-qsp-scanner "scanner sha256=$sc (recorded; SP-05 register declares security_acceptance_binding=NONE)" "logs/05-qsp-scanner.txt" \
       || bad frozen-qsp-scanner "scanner sha256=$sc expected 8a0c9a07..." "logs/05-qsp-scanner.txt"
     printf 'scanner %s\n' "$sc" > "$OUT/logs/05-qsp-scanner.txt"
+
+    # The issue text calls 68eee1ec... the SHA256 of fixtures/fixture-spec.json.
+    # The frozen file's own SHA256 is 9d8975bf... (and the tree's SHA256SUMS says so);
+    # 68eee1ec... is the source-spec digest embedded inside the JSON. Record both,
+    # and do not report the issue-cited value as a matching file digest.
+    run_cmd frozen "$OUT/logs/06-qsp-fixture-spec.log" -- sha256sum "$QSP_DIR/fixtures/fixture-spec.json"
+    local spec spec_embedded
+    spec=$(sha256 "$QSP_DIR/fixtures/fixture-spec.json")
+    spec_embedded=$(sed -n 's/.*"digest": "\([0-9a-f]\{64\}\)".*/\1/p' "$QSP_DIR/fixtures/fixture-spec.json" | head -1)
+    [ "$spec" = "9d8975bfc47800093de6003bef91f66e60926d728d230b35324c7a270105008f" ] \
+      && ok frozen-qsp-fixture-spec "file sha256=$spec matches the frozen SHA256SUMS" "logs/06-qsp-fixture-spec.txt" \
+      || bad frozen-qsp-fixture-spec "file sha256=$spec expected 9d8975bf..." "logs/06-qsp-fixture-spec.txt"
+    if [ "$spec_embedded" = "68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a" ]; then
+      nv frozen-qsp-fixture-spec-issue-label "issue text labels 68eee1ec... as the file SHA, but it is the embedded source-spec digest; file SHA=9d8975bf...; SP-05 consumes neither value" "logs/06-qsp-fixture-spec.txt"
+    else
+      bad frozen-qsp-fixture-spec-embedded "embedded digest=$spec_embedded expected 68eee1ec..." "logs/06-qsp-fixture-spec.txt"
+    fi
+    printf 'file %s\nembedded_digest %s\n' "$spec" "$spec_embedded" > "$OUT/logs/06-qsp-fixture-spec.txt"
   else
     nv frozen-qsp-scanner "Q-SP tree not provided; SP-05 register row declares security_acceptance_binding=NONE" "-"
   fi
