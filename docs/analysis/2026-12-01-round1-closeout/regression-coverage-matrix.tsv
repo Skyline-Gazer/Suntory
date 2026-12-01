@@ -1,0 +1,15 @@
+finding_id	affected_outcomes	rerun_target_gate	remediation_wp	reusable_evidence	reuse_validity_basis
+RC-01	OUT-0347 + 5 项 SP-04 清单；SP-03 3F/7NV；SP-05 5F/153NV；SP-06 3F/61NV；SP-07 OUT-0423/0498+36NV；SP-09 C-04；SP-11 OUT-0498；SP-01 站点级 FAIL	SP-04, SP-03, SP-05, SP-06, SP-07-BASE, SP-09-EVID, SP-11, SP-01（新候选全量 binding）	WP-01	各 SP harness 脚本与负控设计；Q-FIXTURE/Q-SP 冻结本体；诊断性机制探针（base-prefix/default-ja/tax-shared 机制面 PASS）	冻结 fixture/scanner 未变；harness→register 行映射不变；机制面结论仅作机制信任。binding 判定值不可复用（候选=被测变量）
+RC-02	OUT-0398 (SP-01/SP-11); OUT-0354/0496 (SP-03); SP-06 search faces; SP-10 missing-surface 子集	SP-01, SP-03, SP-06, SP-10, SP-11	WP-09	同上 harness 复用	同上
+RC-03	OUT-0342 (SP-02/SP-04); OUT-0414 (SP-05)	SP-02, SP-04, SP-05	WP-01（identity 边界）	负控设计（重复 declaredId fixture 模式）	负控 fixture 输入不变；判定重执行
+RC-04	OUT-0369/0371/0373; OUT-0368; OUT-0361; attachment probe A/B/C	SP-02, SP-10	WP-05（ICR-OD-05 裁决后）	SP-02/SP-10 probe 脚本与威胁模型假设	probe 输入不变；按裁决方案重执行三选项
+RC-05	OUT-0389/0408/0409; OUT-0414	SP-05	WP-04	ICR-OD-09 Option B 冻结裁决文本	裁决不变，期望值权威；判定重执行
+RC-06	SEC-FIX-REGRESSION-PASSED (E103/E109/E232); SP-12 安全子门禁; RH-33/G-P11-30	SP-10, SP-12（安全子门禁重评）	WP-10	dev 源码 security-regressions 18/18 实测；AUTH-08 资格记录 #15/7302573153	修复面已在 dev 验证；需在 artifact 内实测成立（不可引用 dev 结果替代 artifact 判定）
+RC-07	SP-09 A-03..A-12/B-04 (9 FAIL)	SP-09-EVID	WP-08（ICR-OD-10 裁决后）	SP-09 probe 脚本（nav-probe.mjs）；(c) MPA 时合同期望须随裁决修订后重对齐	探测方法不变；期望值按裁决更新
+RC-08	OUT-0488 (SP-08/SP-12); OUT-0431; OUT-0439	SP-08（G-P11-42 重评）, SP-12	WP-06	SP-08 负控 NC1-5 设计；[CONFIG_DEPRECATED_KEY] 机制探针	负控输入不变；判定重执行
+RC-09	OUT-0387 (SP-10/SP-12)	SP-10, SP-12	WP-07	P2-NEW-OD-04 两态验收裁决	裁决不变；两态各自重执行
+RC-10	OUT-0039/0059; SP-06 og/JSON-LD/mirror; OUT-0049 conflict 保留	SP-02, SP-06（diagnostic 重跑 + binding 复核）	WP-02	OD-03/OD-C 冻结裁决	裁决不变；OUT-0049 冻结 conflict 行按原样保留不得消除
+RC-11	OUT-0360; SP-07 16 个 state surface	SP-06, SP-07-BASE	WP-11（harness 镜像探针）	OUT-0266 fail-closed PASS 负控	fail-closed 行为不变；镜像站点仅测下游 surface
+RC-12	OUT-0499..0502; binding NOT_DEFINED; OUT-0010; 计数/digest/§6 记录缺陷	C3（绑定冻结后重对比）; SP-06 探针标注复核	WP-12 + ICR-OD-10 裁决	本 closeout 的 digest 实测（9d8975bf）	记录修正以实测 digest 为准；四机制对比在绑定冻结前不可判定
+RC-13	SP-11 阈值行; OUT-0399 (SP-01/SP-11)	SP-11	WP-13	SP-11 实测记录（356 页 / 627693 B / 9544 ms）	实测值有效；判定依赖预算冻结结果
+RC-14	THEB-6/12/15/17/22/24 全部 NOT_VERIFIED-by-absence	对应任务按触发链释放	WP-12/流程	本 closeout 触发链	释放条件 = 对应 OD 裁决核验 + 前置 gate GATE_ACCEPTANCE；禁止 EVIDENCE 升格 GATE
