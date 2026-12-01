@@ -2318,85 +2318,143 @@ def build_outcomes() -> None:
 # gate coverage
 # ---------------------------------------------------------------------------
 
+SITE_CONTAINERS = {
+    "SP-01": ["SITE-SINGLE-EN", "SITE-MULTI-EN-JA", "SITE-UPGRADE"],
+    "SP-08": ["SITE-UPGRADE"],
+    "SP-09": ["SITE-MULTI-EN-JA"],
+    "SP-11": ["SITE-MULTI-EN-JA", "SITE-SCALE-300"],
+}
+
+
+def classify_outcome(outcome: dict) -> str:
+    if outcome["status"] == "CANDIDATE" or outcome["expectation"].startswith("CANDIDATE"):
+        return "CANDIDATE_PROBE"
+    if outcome["status"] == "CONFLICT" or outcome["expectation"] == "CONFLICT":
+        return "CONFLICT_HISTORY"
+    if outcome["expectation"] == "NOT_VERIFIED":
+        return "NOT_VERIFIED"
+    return "BINDING_ACCEPTANCE"
+
+
+def build_gate_outcome_coverage() -> list[dict]:
+    rows = []
+    for outcome in OUTCOMES:
+        classification = classify_outcome(outcome)
+        for gate in outcome["gates"].split(","):
+            if not gate:
+                continue
+            rows.append({
+                "gate": gate,
+                "fixture_id": outcome["fixture_id"],
+                "outcome_id": outcome["outcome_id"],
+                "classification": classification,
+                "expectation": outcome["expectation"],
+                "status": outcome["status"],
+            })
+    return sorted(rows, key=lambda r: (r["gate"], r["fixture_id"], r["outcome_id"]))
+
+
+def build_site_expansion() -> list[dict]:
+    coverage = build_gate_outcome_coverage()
+    rows = []
+    for gate, sites in SITE_CONTAINERS.items():
+        derived = {r["fixture_id"] for r in coverage if r["gate"] == gate}
+        for site_id in sites:
+            site = next(f for f in FIXTURES if f["fixture_id"] == site_id)
+            prefix = site["path"].rstrip("/") + "/"
+            for fixture in FIXTURES:
+                if (fixture["fixture_id"] in derived
+                        and (fixture["path"] == site["path"]
+                             or fixture["path"].startswith(prefix))):
+                    rows.append({
+                        "gate": gate,
+                        "site_fixture": site_id,
+                        "expanded_fixture": fixture["fixture_id"],
+                    })
+    return sorted(rows, key=lambda r: (r["gate"], r["site_fixture"], r["expanded_fixture"]))
+
+
 def build_gate_coverage() -> list[dict]:
-    rows = [
+    coverage = build_gate_outcome_coverage()
+    base = [
         ("Q-FIXTURE", "READY",
-         "fixture tree frozen; no candidate, Q-PKG or Q-SP dependency",
-         "AUTH-SHARED-POC-Q-FIXTURE", "APPROVED", "ALL_EXECUTABLE", ""),
+         "fixture tree frozen; no candidate, Q-PKG or Q-SP dependency; global prerequisite, never a substitute for SP gate coverage",
+         "AUTH-SHARED-POC-Q-FIXTURE", "APPROVED"),
         ("Q-PKG", "MISSING",
-         "C1 is the general packed-consumer prerequisite; C2 is required only for SP-08; C3 is an independent AUTH-06 experiment",
-         "AUTH-SHARED-POC-Q-PKG", "BLOCKED", "", ""),
+         "Q-FIXTURE-local readiness: C1 is the general packed-consumer prerequisite; C2 is required only for SP-08; C3 is an independent AUTH-06 experiment",
+         "AUTH-SHARED-POC-Q-PKG", "BLOCKED"),
         ("Q-SP", "MISSING",
-         "offline scanner qualification not executed; dirty-dist fixtures are Q-SP scope",
-         "AUTH-ICR-OD-11", "BLOCKED", "", ""),
+         "Q-FIXTURE-local readiness: offline scanner qualification not executed; dirty-dist fixtures are Q-SP scope",
+         "AUTH-ICR-OD-11", "BLOCKED"),
         ("SP-01", "INPUTS_READY", "single-en, multi-en-ja, upgrade trees; C1 required",
-         "AUTH-SHARED-POC-SP-01", "APPROVED",
-         "SITE-SINGLE-EN,SITE-MULTI-EN-JA,SITE-UPGRADE", "SITE-OPTIONAL-OFF"),
+         "AUTH-SHARED-POC-SP-01", "APPROVED"),
         ("SP-02", "INPUTS_READY",
          "content, identity, attachments, legacy and diagnostics; C1 required; ICR-OD-05 final acceptance",
-         "AUTH-SHARED-POC-SP-02", "APPROVED",
-         "FX-CONTENT-SINGLE-FILE,FX-CONTENT-PAGE-BUNDLE,FX-CONTENT-PAGE,FX-CONTENT-ROOT-CUSTOM,FX-ID-DUP-DECLARED,FX-ID-DUP-SLUG,FX-ID-RESERVED-SLUG,FX-ATTACH-OK,FX-ATTACH-TRAVERSAL,FX-ATTACH-ABSOLUTE,FX-ATTACH-ENCODED,FX-ATTACH-SYMLINK-OUT,FX-ATTACH-SYMLINK-IN,FX-ATTACH-ROOT-SYMLINK,FX-LEGACY-ARTICLE,FX-CFG-UNKNOWN-KEY,FX-CFG-BAD-YAML,FX-CFG-MISSING-ROOT,FX-CFG-EMPTY-ROOT",
-         ""),
-        ("SP-03", "INPUTS_READY",
-         "single, multi, default-ja, translation and CJK sets; C1 required",
-         "AUTH-SHARED-POC-SP-03", "APPROVED",
-         "FX-LANG-SINGLE,FX-LANG-MULTI-PREFIX,FX-LANG-DEFAULT-JA,FX-LANG-PARTIAL,FX-LANG-ORPHAN,FX-LANG-CROSS-SLUG,FX-CJK",
-         ""),
-        ("SP-04", "INPUTS_READY",
-         "taxonomy, alias, base, identity and transitions; C1 required",
-         "AUTH-SHARED-POC-SP-04", "APPROVED",
-         "FX-LANG-BASE,FX-TAX-SHARED,FX-TAX-JA-ONLY,FX-TAX-FREE,FX-TAX-COLLISION,FX-TAX-RESERVED,FX-TAX-EMPTY,FX-ID-SLUG-EDIT,FX-ID-FILE-MOVE,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3",
-         ""),
+         "AUTH-SHARED-POC-SP-02", "APPROVED"),
+        ("SP-03", "INPUTS_READY", "single, multi, default-ja, translation and CJK sets; C1 required",
+         "AUTH-SHARED-POC-SP-03", "APPROVED"),
+        ("SP-04", "INPUTS_READY", "taxonomy, alias, base, identity and transitions; C1 required",
+         "AUTH-SHARED-POC-SP-04", "APPROVED"),
         ("SP-05", "INPUTS_READY",
          "states, base, multi-locale, timezone, robots and feed identity; C1 required",
-         "AUTH-SHARED-POC-SP-05", "APPROVED",
-         "FX-STATE-PUBLIC,FX-STATE-UNLISTED,FX-STATE-NOINDEX,FX-STATE-EXPIRED,FX-FEED-STABLE-ID,FX-FEED-FALLBACK-ID,FX-FEED-RENAME,FX-FEED-MOVE,FX-FEED-COLLISION,FX-FEED-LEGACY-GUID,FX-TZ-BARE-DATE,FX-TZ-EXPLICIT-INSTANT,FX-TZ-EXPIRY-BOUNDARY,FX-TZ-EXPIRY-EXPIRED,FX-BASE-URLS,FX-ROBOTS-BASE",
-         ""),
-        ("SP-06", "INPUTS_READY",
-         "states, locales, base and transitions; C1 required",
-         "AUTH-SHARED-POC-SP-06", "APPROVED",
-         "FX-STATE-PUBLIC,FX-STATE-UNLISTED,FX-STATE-NOINDEX,FX-LANG-MULTI-PREFIX,FX-BASE-URLS,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3",
-         ""),
+         "AUTH-SHARED-POC-SP-05", "APPROVED"),
+        ("SP-06", "INPUTS_READY", "states, locales, base and transitions; C1 required",
+         "AUTH-SHARED-POC-SP-06", "APPROVED"),
         ("SP-07-BASE", "INPUTS_READY",
          "scale-300, transitions and determinism; C1 required; L2 byte determinism is the base gate",
-         "AUTH-SHARED-POC-SP-07-BASE", "APPROVED",
-         "FX-SCALE-300,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3,FX-DETERMINISM,FX-CACHE-CORRUPT",
-         "FX-INCREMENTAL-DEFAULT"),
+         "AUTH-SHARED-POC-SP-07-BASE", "APPROVED"),
         ("SP-07-INCR", "INPUTS_READY",
          "independent experiment: starts after AUTH-05, SP-07-BASE accepted, Q-FIXTURE and C1; ICR-OD-08 governs final acceptance, not start",
-         "AUTH-ICR-OD-08-OPEN", "CANDIDATE",
-         "FX-SCALE-300,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3,FX-DETERMINISM",
-         "FX-INCREMENTAL-DEFAULT"),
+         "AUTH-ICR-OD-08-OPEN", "CANDIDATE"),
         ("SP-08", "INPUTS_READY",
          "upgrade/rollback tree and removed-key diagnostic; C1+C2 required (C2 only here)",
-         "AUTH-SHARED-POC-SP-08", "APPROVED",
-         "SITE-UPGRADE,FX-UPGRADE-USER-DATA,FX-UPGRADE-REMOVED-KEY,FX-UPGRADE-ROLLBACK",
-         ""),
+         "AUTH-SHARED-POC-SP-08", "APPROVED"),
         ("SP-09", "INPUTS_READY",
          "retained navigation baseline runs on C1 and shared fixtures; C3 is an independent AUTH-06 comparison and never a minimum-PoC prerequisite",
-         "AUTH-SHARED-POC-SP-09", "APPROVED",
-         "SITE-MULTI-EN-JA,FX-STATE-PUBLIC,FX-LANG-MULTI-PREFIX",
-         "FX-ROUTER-A,FX-ROUTER-B,FX-ROUTER-C,FX-ROUTER-D"),
+         "AUTH-SHARED-POC-SP-09", "APPROVED"),
         ("SP-10", "INPUTS_READY",
          "legacy, sentinels, attachments and transitions; C1 and Q-SP required; OD-01 security acceptance",
-         "AUTH-SHARED-POC-SP-10", "APPROVED",
-         "FX-LEGACY-ARTICLE,FX-LEGACY-GALLERY,FX-LEGACY-ATTACHMENT,FX-ATTACH-TRAVERSAL,FX-ATTACH-ABSOLUTE,FX-ATTACH-ENCODED,FX-ATTACH-SYMLINK-OUT,FX-ATTACH-SYMLINK-IN,FX-ATTACH-ROOT-SYMLINK,FX-SENTINEL-SURFACES,FX-SENTINEL-NEGATIVE,FX-TRANS-V1,FX-TRANS-V2,FX-TRANS-V3",
-         ""),
+         "AUTH-SHARED-POC-SP-10", "APPROVED"),
         ("SP-11", "INPUTS_READY",
          "full multi-locale set and scale set; C1 required; budgets are not fixtures",
-         "AUTH-SHARED-POC-SP-11", "APPROVED",
-         "SITE-MULTI-EN-JA,SITE-SCALE-300", ""),
+         "AUTH-SHARED-POC-SP-11", "APPROVED"),
         ("SP-12", "INPUTS_READY",
          "config/schema diagnostics, invalid states and illegal CLI args; C1 required; Q-SP only for scanner assertions",
-         "AUTH-SHARED-POC-SP-12", "APPROVED",
-         "FX-CFG-UNKNOWN-KEY,FX-CFG-BAD-YAML,FX-CFG-DEPRECATED-KEY,FX-CFG-SECRET-LITERAL,FX-CFG-MISSING-ROOT,FX-CFG-EMPTY-ROOT,FX-CFG-DUP-LOCALE,FX-CFG-UPPER-LOCALE,FX-CFG-MISSING-SCHEMA,FX-CFG-UNREADABLE,FX-CFG-BAD-ARGS,FX-CFG-SYMLINK-CONTENT,FX-STATE-INVALID,FX-STATE-UNKNOWN",
-         ""),
+         "AUTH-SHARED-POC-SP-12", "APPROVED"),
     ]
-    return [
-        dict(gate=g, readiness=r, requirement=req, authority_ref=a, status=s,
-             required_fixtures=reqf, optional_fixtures=optf)
-        for g, r, req, a, s, reqf, optf in rows
-    ]
+    rows = []
+    for gate, readiness, requirement, authority, status in base:
+        if gate == "Q-FIXTURE":
+            executable = [f for f in FIXTURES if f["executable"] == "YES"]
+            required = sorted(f["fixture_id"] for f in executable if f["status"] != "CANDIDATE")
+            optional = sorted(f["fixture_id"] for f in executable if f["status"] == "CANDIDATE")
+            map_rows = [{"classification": classify_outcome(o)} for o in OUTCOMES]
+        elif gate in {"Q-PKG", "Q-SP"}:
+            required, optional, map_rows = [], [], []
+        else:
+            map_rows = [r for r in coverage if r["gate"] == gate]
+            fixtures = {r["fixture_id"] for r in map_rows}
+            required_set = {r["fixture_id"] for r in map_rows
+                            if r["classification"] != "CANDIDATE_PROBE"}
+            optional_set = fixtures - required_set
+            required_set |= set(SITE_CONTAINERS.get(gate, []))
+            required = sorted(required_set)
+            optional = sorted(optional_set)
+        rows.append({
+            "gate": gate,
+            "readiness": readiness,
+            "requirement": requirement,
+            "authority_ref": authority,
+            "status": status,
+            "binding_outcomes": sum(1 for r in map_rows if r["classification"] == "BINDING_ACCEPTANCE"),
+            "candidate_outcomes": sum(1 for r in map_rows if r["classification"] == "CANDIDATE_PROBE"),
+            "conflict_outcomes": sum(1 for r in map_rows if r["classification"] == "CONFLICT_HISTORY"),
+            "not_verified_outcomes": sum(1 for r in map_rows if r["classification"] == "NOT_VERIFIED"),
+            "required_fixtures": ",".join(required),
+            "optional_fixtures": ",".join(optional),
+            "site_containers": ",".join(SITE_CONTAINERS.get(gate, [])),
+        })
+    return rows
 
 
 def build_scope_coverage() -> list[dict]:
@@ -2455,8 +2513,10 @@ def build_scope_coverage() -> list[dict]:
          "external integration; secret boundary covered generically"),
         ("F-65", "image lightbox", "KEEP", "", "", "OUT_OF_Q_FIXTURE_SCOPE",
          "UI behavior; not a content fixture"),
-        ("F-25", "background wallpaper shared animation", "KEEP", "FX-REMOVE-ABSENCE", "PRESENT", "PARTIAL",
-         "sakura removal must not remove shared animation; no dedicated regression fixture"),
+        ("F-25", "waves/gradient/banner text", "OPTIONAL", "FX-REMOVE-ABSENCE", "PRESENT", "PARTIAL",
+         "frozen decision is OPTIONAL; F-60 removal must not delete shared waves/gradient/homeText; no dedicated regression fixture"),
+        ("F-66", "onload/scroll animation", "OPTIONAL", "FX-REMOVE-ABSENCE", "PRESENT", "PARTIAL",
+         "shared transition.css/onload animation and reduced-motion rules must survive F-60 removal; no dedicated regression fixture"),
     ]
     return [
         dict(feature_id=f, feature=n, decision=d, fixture_id=fi, expectation=e,
@@ -2959,7 +3019,15 @@ def write_all() -> None:
     write_file(OUT_ROOT / "gate-coverage.tsv",
                tsv(build_gate_coverage(), ["gate", "readiness", "requirement",
                                            "authority_ref", "status",
-                                           "required_fixtures", "optional_fixtures"]))
+                                           "binding_outcomes", "candidate_outcomes",
+                                           "conflict_outcomes", "not_verified_outcomes",
+                                           "required_fixtures", "optional_fixtures",
+                                           "site_containers"]))
+    write_file(OUT_ROOT / "gate-outcome-coverage.tsv",
+               tsv(build_gate_outcome_coverage(), ["gate", "fixture_id", "outcome_id",
+                                                   "classification", "expectation", "status"]))
+    write_file(OUT_ROOT / "site-expansion.tsv",
+               tsv(build_site_expansion(), ["gate", "site_fixture", "expanded_fixture"]))
     write_file(OUT_ROOT / "provenance.tsv",
                tsv(build_provenance(), ["data_class", "identifier", "location",
                                         "synthetic", "description", "real_data"]))

@@ -26,4 +26,5 @@ F-53	Bilibili	KEEP			OUT_OF_Q_FIXTURE_SCOPE	external integration; network behavi
 F-54	Bangumi	KEEP			OUT_OF_Q_FIXTURE_SCOPE	external integration; network behavior NOT_VERIFIED
 F-56	MyAnimeList	KEEP			OUT_OF_Q_FIXTURE_SCOPE	external integration; secret boundary covered generically
 F-65	image lightbox	KEEP			OUT_OF_Q_FIXTURE_SCOPE	UI behavior; not a content fixture
-F-25	background wallpaper shared animation	KEEP	FX-REMOVE-ABSENCE	PRESENT	PARTIAL	sakura removal must not remove shared animation; no dedicated regression fixture
+F-25	waves/gradient/banner text	OPTIONAL	FX-REMOVE-ABSENCE	PRESENT	PARTIAL	frozen decision is OPTIONAL; F-60 removal must not delete shared waves/gradient/homeText; no dedicated regression fixture
+F-66	onload/scroll animation	OPTIONAL	FX-REMOVE-ABSENCE	PRESENT	PARTIAL	shared transition.css/onload animation and reduced-motion rules must survive F-60 removal; no dedicated regression fixture

@@ -5,6 +5,13 @@ unexpected_fixture	baseline.tree	1	PASS	FAIL baseline.tree: 47813a3c8e7216a14481
 changed_symlink	baseline.tree	1	PASS	FAIL baseline.tree: 7b7fae7cfd31247934b71743925a467e476b23342defe7986f4b0cc391a233d7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 modified_outcomes	baseline.sums,outcomes.rows	1	PASS	FAIL outcomes.rows: 503 == 502
 modified_manifest	baseline.sums,manifest.rows	1	PASS	FAIL manifest.rows: 162 == 161
-checksum_drift	baseline.sums	1	PASS	FAIL baseline.sums: c8a8a2be44de117837a9e04c8802e419573663003b113d1dcbdb0e268569e875
+checksum_drift	baseline.sums	1	PASS	FAIL baseline.sums: 876e83d30f76933bc2b3d99e2c4491da8212f4623e1a9ae86258964383bbd4ad
 silent_repair	baseline.tree,baseline.sums	1	PASS	FAIL baseline.tree: 85d032c821bd31e0c90720dc40aecd21cb006b69f6d06799cd04ddd52d7e7b7f == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 baseline_tamper	baseline.tree	1	PASS	FAIL baseline.tree: 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5 == 00003caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+symlink_flattened	symlink.environment,baseline.tree	2	PASS	INCOMPLETE symlink.environment: flattened symlink checkout; qualification INCOMPLETE (1 paths)
+symlink_target_changed	baseline.tree,symlink.target	1	PASS	FAIL baseline.tree: 7b7fae7cfd31247934b71743925a467e476b23342defe7986f4b0cc391a233d7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+missing_control	control.load	1	PASS	FAIL control.load: mandatory control file missing or malformed
+malformed_control	control.load	1	PASS	FAIL control.load: mandatory control file missing or malformed
+missing_gate_assignment	gate_outcome.exact	1	PASS	FAIL gate_outcome.exact: missing=1 extra=0
+candidate_as_mandatory	gates.required_exact,gates.required_not_candidate	1	PASS	FAIL gates.required_exact[SP-01]: missing=[] extra=['FX-ROUTER-A']
+duplicate_contract_key	surface_contract.unique_fixtures	1	PASS	FAIL surface_contract.unique_fixtures: duplicates=1

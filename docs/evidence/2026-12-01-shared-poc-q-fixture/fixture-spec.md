@@ -108,6 +108,28 @@ them and never decrypts.
 | `CANDIDATE` | unapproved ICR-OD-08/10 scenario or agent-task expectation |
 | `CONFLICT` | frozen matrix and Owner decision disagree; retained as a traceable record |
 
+`NOT_VERIFIED` is a separate expectation dimension, not an outcome status. An
+APPROVED outcome may be NOT_VERIFIED (for example OG OCR or legacy GUID
+serializer behavior) without becoming a binding acceptance assertion.
+
+## Gate coverage model
+
+`gate-outcome-coverage.tsv` maps every `(gate, fixture, outcome)` pair to one
+classification:
+
+| Classification | Meaning |
+|---|---|
+| `BINDING_ACCEPTANCE` | approved, non-NOT_VERIFIED acceptance assertion |
+| `NOT_VERIFIED` | approved limitation; recorded, not binding |
+| `CANDIDATE_PROBE` | unapproved ICR-OD-05/08/10 or agent-task probe |
+| `CONFLICT_HISTORY` | retained frozen-matrix conflict record |
+
+`gate-coverage.tsv` derives `required_fixtures` from non-candidate fixtures and
+`optional_fixtures` from candidate-only fixtures. `site-expansion.tsv` expands a
+SITE container only to the FX fixtures that the specific gate actually consumes.
+Q-FIXTURE is a global prerequisite and is never used to satisfy an individual SP
+gate's coverage.
+
 ## Authority status
 
 | Status | Meaning |
@@ -131,7 +153,8 @@ them and never decrypts.
 
 `SYMLINKS.tsv` records every symlink path, type and target independently of
 dereferenced file hashes. Symlink fixtures require a checkout that preserves
-symlinks; a checkout that materialises them as plain files is INCOMPLETE.
+symlinks; a checkout that materialises them as plain files is INCOMPLETE, while
+a changed target in a symlink-capable checkout is FAIL.
 
 ## Synthetic data rules
 

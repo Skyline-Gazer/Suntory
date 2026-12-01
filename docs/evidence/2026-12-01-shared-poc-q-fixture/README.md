@@ -25,10 +25,12 @@ from current product implementation behavior.
 
 ## Read-only reproduction vs authoring
 
-- `./reproduce.sh` is read-only. It validates the committed tree and frozen
-  checksums **before** regenerating, regenerates only into a disposable
-  directory, compares the result, runs negative self-tests on disposable copies,
-  and verifies `SHA256SUMS`. It never rewrites fixtures or the checksum baseline.
+- `./reproduce.sh` verifies immutable inputs read-only. It validates the
+  committed tree and frozen checksums **before** regenerating, regenerates only
+  into a disposable directory, compares the result, runs negative self-tests on
+  disposable copies, and verifies `SHA256SUMS`. It never rewrites fixtures,
+  manifests or the checksum baseline; only volatile execution logs
+  (`validation.json`, `validation.log`, `reproducibility.log`) are writable.
 - `./author_fixtures.sh` is the explicit authoring/update operation. Only it may
   rewrite the fixture tree, manifests, `TREE-SHA256`, `SYMLINKS.tsv`,
   `SHA256SUMS` and `FROZEN-BASELINE.json`.
@@ -39,7 +41,7 @@ from current product implementation behavior.
 |---|---|---|
 | PASS | every required qualification check ran and passed | 0 |
 | FAIL | an assertion or integrity check failed | 1 |
-| INCOMPLETE | a prerequisite, environment capability or mandatory check was skipped | 2 |
+| INCOMPLETE | a prerequisite, environment capability or mandatory check was skipped; flattened symlink checkout is this case, not tamper | 2 |
 
 Partial or skipped modes never qualify Q-FIXTURE.
 
@@ -51,7 +53,9 @@ fixtures/matrices/              agent tasks, CJK queries, sentinel inventory
 fixture-manifest.tsv            161 fixture rows
 expected-outcomes.tsv           502 per-surface expectations
 surface-contract.tsv            exact required surface set per executable fixture
-gate-coverage.tsv               gate readiness, required and optional fixtures
+gate-coverage.tsv               gate readiness, required/optional fixtures and counts
+gate-outcome-coverage.tsv       1012 Gate -> Fixture -> Outcome rows with classification
+site-expansion.tsv              explicit gate-specific SITE -> FX expansion
 scope-coverage.tsv              KEEP / OPTIONAL-default-off / REMOVE audit
 provenance.tsv                  synthetic-data provenance
 authority/                      frozen authority rows and Owner comment copies
@@ -78,7 +82,9 @@ FROZEN-BASELINE.json            reviewed-commit anchor and frozen digests
 
 `SHA256SUMS` covers every immutable non-symlink file except itself,
 `FROZEN-BASELINE.json` and the volatile validation outputs. Symlinks are covered
-by `SYMLINKS.tsv` and the tree digest, never by dereferenced file hashes.
+by `SYMLINKS.tsv` and the tree digest, never by dereferenced file hashes. A
+flattened symlink checkout produces INCOMPLETE; a changed symlink target in a
+symlink-capable checkout produces FAIL.
 
 ## What this is not
 

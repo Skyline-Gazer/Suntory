@@ -1,14 +1,14 @@
 PASS	check	preflight.symlink_capability	checkout preserves symlinks
 PASS	check	preflight.symlink_read	symlink target readable
+PASS	check	symlink.environment	symlinks preserved
+PASS	check	symlink.fixture_missing	missing=[]
 PASS	check	preflight.git	docs/evidence/2026-12-01-shared-poc-q-fixture
 PASS	check	baseline.keys	missing=[]
 PASS	check	baseline.review_target_commit	e30b30711a6634ff5f2c48b2e96fa0334cd1c78a
 PASS	check	baseline.review_target_tree	417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b
 PASS	check	baseline.review_target_sums	cb3afb6856be13915b47915f2fa8bb1a1ade4237a9597a5ab9d8206dcd684d45
-PASS	check	baseline.clean_worktree	
-PASS	check	baseline.tracked	FROZEN-BASELINE.json is committed
 PASS	check	baseline.tree	3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
-PASS	check	baseline.sums	2c17e2a318c938abf95af295e828d27d74481930beee06be609a491363cf9817
+PASS	check	baseline.sums	12f4d90012bd4fbda75f8e33ff42e0508a1f246d7e508877e9d84f2273366249
 PASS	check	manifest.rows	161 == 161
 PASS	check	manifest.unique_ids	duplicates=0
 PASS	check	manifest.executable_column	YES/NO only
@@ -22,6 +22,8 @@ PASS	check	outcomes.authority_known	unknown=[]
 PASS	check	outcomes.status_vocabulary	APPROVED/CANDIDATE/CONFLICT only
 PASS	check	outcomes.expectation_vocabulary	declared vocabulary only
 PASS	check	outcomes.no_duplicate_key	duplicates=0
+PASS	check	surface_contract.unique_fixtures	duplicates=0
+PASS	check	surface_contract.unique_surfaces	duplicates=[]
 PASS	check	surface_contract.executable_coverage	missing=[] extra=[]
 PASS	check	surface_contract.exact[FX-AGENT-BASE]	actual=['build'] expected=['build']
 PASS	check	surface_contract.exact[FX-AGENT-CONFIG]	actual=['build'] expected=['build']
@@ -767,44 +769,87 @@ PASS	check	not_verified.og	OG OCR limitation preserved
 PASS	check	not_verified.legacy_guid	serializer-dependent migration preserved
 PASS	check	gates.rows	rows=16
 PASS	check	gates.readiness	declared readiness vocabulary
+PASS	check	site_expansion.exact	missing=[] extra=[]
+PASS	check	site_expansion.unique	rows=4
+PASS	check	gate_outcome.unique	duplicates=0
+PASS	check	gate_outcome.exact	missing=0 extra=0
+PASS	check	gate_outcome.classification	classification matches status/expectation
 PASS	check	gates.fixtures_known[Q-FIXTURE]	unknown=[]
-PASS	check	gates.required_not_candidate[Q-FIXTURE]	candidate_required=[]
+PASS	check	gates.qfix.required	missing=[]
+PASS	check	gates.qfix.optional	missing=[]
 PASS	check	gates.fixtures_known[Q-PKG]	unknown=[]
-PASS	check	gates.required_not_candidate[Q-PKG]	candidate_required=[]
 PASS	check	gates.fixtures_known[Q-SP]	unknown=[]
-PASS	check	gates.required_not_candidate[Q-SP]	candidate_required=[]
 PASS	check	gates.fixtures_known[SP-01]	unknown=[]
+PASS	check	gates.required_exact[SP-01]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-01]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-01]	candidate_required=[]
+PASS	check	gates.counts[SP-01]	SP-01
 PASS	check	gates.fixtures_known[SP-02]	unknown=[]
+PASS	check	gates.required_exact[SP-02]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-02]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-02]	candidate_required=[]
+PASS	check	gates.counts[SP-02]	SP-02
 PASS	check	gates.fixtures_known[SP-03]	unknown=[]
+PASS	check	gates.required_exact[SP-03]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-03]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-03]	candidate_required=[]
+PASS	check	gates.counts[SP-03]	SP-03
 PASS	check	gates.fixtures_known[SP-04]	unknown=[]
+PASS	check	gates.required_exact[SP-04]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-04]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-04]	candidate_required=[]
+PASS	check	gates.counts[SP-04]	SP-04
 PASS	check	gates.fixtures_known[SP-05]	unknown=[]
+PASS	check	gates.required_exact[SP-05]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-05]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-05]	candidate_required=[]
+PASS	check	gates.counts[SP-05]	SP-05
 PASS	check	gates.fixtures_known[SP-06]	unknown=[]
+PASS	check	gates.required_exact[SP-06]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-06]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-06]	candidate_required=[]
+PASS	check	gates.counts[SP-06]	SP-06
 PASS	check	gates.fixtures_known[SP-07-BASE]	unknown=[]
+PASS	check	gates.required_exact[SP-07-BASE]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-07-BASE]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-07-BASE]	candidate_required=[]
+PASS	check	gates.counts[SP-07-BASE]	SP-07-BASE
 PASS	check	gates.fixtures_known[SP-07-INCR]	unknown=[]
+PASS	check	gates.required_exact[SP-07-INCR]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-07-INCR]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-07-INCR]	candidate_required=[]
+PASS	check	gates.counts[SP-07-INCR]	SP-07-INCR
 PASS	check	gates.fixtures_known[SP-08]	unknown=[]
+PASS	check	gates.required_exact[SP-08]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-08]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-08]	candidate_required=[]
+PASS	check	gates.counts[SP-08]	SP-08
 PASS	check	gates.fixtures_known[SP-09]	unknown=[]
+PASS	check	gates.required_exact[SP-09]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-09]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-09]	candidate_required=[]
+PASS	check	gates.counts[SP-09]	SP-09
 PASS	check	gates.fixtures_known[SP-10]	unknown=[]
+PASS	check	gates.required_exact[SP-10]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-10]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-10]	candidate_required=[]
+PASS	check	gates.counts[SP-10]	SP-10
 PASS	check	gates.fixtures_known[SP-11]	unknown=[]
+PASS	check	gates.required_exact[SP-11]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-11]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-11]	candidate_required=[]
+PASS	check	gates.counts[SP-11]	SP-11
 PASS	check	gates.fixtures_known[SP-12]	unknown=[]
+PASS	check	gates.required_exact[SP-12]	missing=[] extra=[]
+PASS	check	gates.optional_exact[SP-12]	missing=[] extra=[]
 PASS	check	gates.required_not_candidate[SP-12]	candidate_required=[]
-PASS	check	gates.executable_covered	uncovered=[]
-PASS	check	gates.qpkg.semantics	C1 is the general packed-consumer prerequisite; C2 is required only for SP-08; C3 is an independent AUTH-06 experiment
+PASS	check	gates.counts[SP-12]	SP-12
+PASS	check	gates.sp_coverage	uncovered=[]
+PASS	check	gates.qpkg.semantics	Q-FIXTURE-local readiness: C1 is the general packed-consumer prerequisite; C2 is required only for SP-08; C3 is an independent AUTH-06 experiment
 PASS	check	gates.sp09.semantics	retained navigation baseline runs on C1 and shared fixtures; C3 is an independent AUTH-06 comparison and never a minimum-PoC prerequisite
 PASS	check	gates.incr.semantics	independent experiment: starts after AUTH-05, SP-07-BASE accepted, Q-FIXTURE and C1; ICR-OD-08 governs final acceptance, not start
-PASS	check	gates.qfix.no_candidate_dependency	fixture tree frozen; no candidate, Q-PKG or Q-SP dependency
-PASS	check	scope.rows	rows=28
+PASS	check	gates.qfix.no_candidate_dependency	fixture tree frozen; no candidate, Q-PKG or Q-SP dependency; global prerequisite, never a substitute for SP gate coverage
+PASS	check	scope.rows	rows=29
 PASS	check	scope.status_vocabulary	declared scope statuses
 PASS	check	scope.remove_rows	remove_rows=8
 PASS	check	scope.fixture_known[F-34]	FX-LEGACY-ARTICLE
@@ -862,6 +907,8 @@ PASS	check	scope.out_of_scope[F-56]	no fixture claimed
 PASS	check	scope.out_of_scope[F-65]	no fixture claimed
 PASS	check	scope.fixture_known[F-25]	FX-REMOVE-ABSENCE
 PASS	check	scope.outcome[F-25]	FX-REMOVE-ABSENCE PRESENT
+PASS	check	scope.fixture_known[F-66]	FX-REMOVE-ABSENCE
+PASS	check	scope.outcome[F-66]	FX-REMOVE-ABSENCE PRESENT
 PASS	check	authority.rows	111 == 111
 PASS	check	authority.unique_refs	unique refs
 PASS	check	authority.status_vocabulary	declared authority statuses
@@ -1199,7 +1246,9 @@ PASS	check	regen.file[scope-coverage.tsv]	scope-coverage.tsv
 PASS	check	regen.file[SYMLINKS.tsv]	SYMLINKS.tsv
 PASS	check	regen.file[TREE-SHA256]	TREE-SHA256
 PASS	check	regen.file[surface-contract.tsv]	surface-contract.tsv
+PASS	check	regen.file[gate-outcome-coverage.tsv]	gate-outcome-coverage.tsv
+PASS	check	regen.file[site-expansion.tsv]	site-expansion.tsv
 PASS	check	regen.file[SHA256SUMS]	SHA256SUMS
 PASS	check	regen.file[FROZEN-BASELINE.json]	FROZEN-BASELINE.json
 PASS	check	regen.authority_rows	authority/authority-rows.tsv
-RESULT	PASS	1204/1204	failed=0 incomplete=0
+RESULT	PASS	1253/1253	failed=0 incomplete=0

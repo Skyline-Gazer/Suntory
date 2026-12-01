@@ -87,6 +87,38 @@ def mutate(name: str, root: Path) -> None:
         path.write_text(path.read_text(encoding="utf-8") + "\nmutated\n",
                         encoding="utf-8")
         rewrite_sums(root)
+    elif name == "symlink_flattened":
+        link = root / "fixtures/sites/attach-ok/content/posts/ok/alias.pdf"
+        target = link.read_bytes()
+        link.unlink()
+        link.write_bytes(target)
+    elif name == "symlink_target_changed":
+        link = root / "fixtures/sites/attach-ok/content/posts/ok/alias.pdf"
+        link.unlink()
+        os.symlink("diagram.svg", link)
+    elif name == "missing_control":
+        (root / "FROZEN-BASELINE.json").unlink()
+    elif name == "malformed_control":
+        (root / "FROZEN-BASELINE.json").write_text("{not-json\n", encoding="utf-8")
+    elif name == "missing_gate_assignment":
+        path = root / "gate-outcome-coverage.tsv"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        path.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
+    elif name == "candidate_as_mandatory":
+        path = root / "gate-coverage.tsv"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        out = []
+        for line in lines:
+            if line.startswith("SP-01\t"):
+                cols = line.split("\t")
+                cols[9] = cols[9] + ",FX-ROUTER-A"
+                line = "\t".join(cols)
+            out.append(line)
+        path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    elif name == "duplicate_contract_key":
+        path = root / "surface-contract.tsv"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        path.write_text("\n".join(lines + [lines[1]]) + "\n", encoding="utf-8")
     elif name == "baseline_tamper":
         path = root / "FROZEN-BASELINE.json"
         text = path.read_text(encoding="utf-8")
@@ -99,15 +131,22 @@ def mutate(name: str, root: Path) -> None:
 
 
 CASES = [
-    ("modified_fixture", ["baseline.tree"]),
-    ("missing_fixture", ["baseline.tree", "exception"]),
-    ("unexpected_fixture", ["baseline.tree"]),
-    ("changed_symlink", ["baseline.tree"]),
-    ("modified_outcomes", ["baseline.sums", "outcomes.rows"]),
-    ("modified_manifest", ["baseline.sums", "manifest.rows"]),
-    ("checksum_drift", ["baseline.sums"]),
-    ("silent_repair", ["baseline.tree", "baseline.sums"]),
-    ("baseline_tamper", ["baseline.tree"]),
+    ("modified_fixture", "FAIL", ["baseline.tree"]),
+    ("missing_fixture", "FAIL", ["baseline.tree", "exception"]),
+    ("unexpected_fixture", "FAIL", ["baseline.tree"]),
+    ("changed_symlink", "FAIL", ["baseline.tree"]),
+    ("modified_outcomes", "FAIL", ["baseline.sums", "outcomes.rows"]),
+    ("modified_manifest", "FAIL", ["baseline.sums", "manifest.rows"]),
+    ("checksum_drift", "FAIL", ["baseline.sums"]),
+    ("silent_repair", "FAIL", ["baseline.tree", "baseline.sums"]),
+    ("baseline_tamper", "FAIL", ["baseline.tree"]),
+    ("symlink_flattened", "INCOMPLETE", ["symlink.environment", "baseline.tree"]),
+    ("symlink_target_changed", "FAIL", ["baseline.tree", "symlink.target"]),
+    ("missing_control", "FAIL", ["control.load"]),
+    ("malformed_control", "FAIL", ["control.load"]),
+    ("missing_gate_assignment", "FAIL", ["gate_outcome.exact"]),
+    ("candidate_as_mandatory", "FAIL", ["gates.required_exact", "gates.required_not_candidate"]),
+    ("duplicate_contract_key", "FAIL", ["surface_contract.unique_fixtures"]),
 ]
 
 
@@ -120,7 +159,7 @@ def main() -> int:
     rows = []
     ok = True
 
-    for name, expected_failure in CASES:
+    for name, expected_status, expected_failure in CASES:
         temp = Path(tempfile.mkdtemp(prefix=".qfix-neg-", dir=str(root.parent)))
         try:
             copy = temp / "evidence"
@@ -132,20 +171,28 @@ def main() -> int:
                  "--skip-regen", "--skip-authority"],
                 capture_output=True, text=True,
             )
-            failures = [line for line in proc.stdout.splitlines()
-                        if line.startswith("FAIL ")]
+            lines = [line for line in proc.stdout.splitlines()
+                     if line.startswith("FAIL ") or line.startswith("INCOMPLETE ")]
             matched = any(
                 any(expected in line for expected in expected_failure)
-                for line in failures
+                for line in lines
             )
-            case_ok = proc.returncode == 1 and matched
+            log_path = copy / "validation.log"
+            log_ok = True
+            if name == "symlink_flattened":
+                log_ok = log_path.is_file() and any(
+                    line.startswith("INCOMPLETE\tincomplete\t")
+                    for line in log_path.read_text(encoding="utf-8").splitlines()
+                )
+            expected_code = {"PASS": 0, "FAIL": 1, "INCOMPLETE": 2}[expected_status]
+            case_ok = proc.returncode == expected_code and matched and log_ok
             ok = ok and case_ok
             rows.append({
                 "mutation": name,
                 "expected_failure": ",".join(expected_failure),
                 "exit_code": proc.returncode,
                 "result": "PASS" if case_ok else "FAIL",
-                "matched_failure": failures[0] if failures else "",
+                "matched_failure": lines[0] if lines else "",
             })
         finally:
             shutil.rmtree(temp, ignore_errors=True)

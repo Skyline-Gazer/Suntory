@@ -49,6 +49,12 @@ SECRET_PATTERNS = [
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     re.compile(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\."),
 ]
+SITE_CONTAINERS = {
+    "SP-01": ["SITE-SINGLE-EN", "SITE-MULTI-EN-JA", "SITE-UPGRADE"],
+    "SP-08": ["SITE-UPGRADE"],
+    "SP-09": ["SITE-MULTI-EN-JA"],
+    "SP-11": ["SITE-MULTI-EN-JA", "SITE-SCALE-300"],
+}
 NEGATIVE_SYMLINKS = {
     "sites/attach-symlink-out/content/posts/symlink-out/escape.pdf",
     "sites/diag-symlink-content/content/posts/link.md",
@@ -59,6 +65,8 @@ NEGATIVE_SYMLINKS = {
 class Checker:
     def __init__(self) -> None:
         self.checks: list[dict] = []
+        self.symlink_flattened = False
+        self.symlink_missing = False
 
     def check(self, name: str, ok: bool, detail: str = "") -> None:
         self.checks.append({"name": name, "ok": bool(ok), "detail": detail,
@@ -195,6 +203,30 @@ def check_preflight(v: Checker, root: Path) -> None:
     finally:
         shutil.rmtree(temp, ignore_errors=True)
 
+    links_path = root / "SYMLINKS.tsv"
+    if not links_path.is_file():
+        v.check("preflight.symlink_manifest", False, "SYMLINKS.tsv missing")
+    else:
+        rows = load_tsv(links_path)
+        flattened = []
+        missing = []
+        for row in rows:
+            path = root / "fixtures" / row["path"]
+            if path.is_symlink():
+                continue
+            if path.exists():
+                flattened.append(row["path"])
+            else:
+                missing.append(row["path"])
+        v.symlink_flattened = bool(flattened)
+        v.symlink_missing = bool(missing)
+        if flattened:
+            v.skip("symlink.environment",
+                   f"flattened symlink checkout; qualification INCOMPLETE ({len(flattened)} paths)")
+        else:
+            v.check("symlink.environment", True, "symlinks preserved")
+        v.check("symlink.fixture_missing", not missing, f"missing={missing[:3]}")
+
     rel = repo_relative(root)
     if rel is None:
         v.skip("preflight.git", "not inside a git worktree")
@@ -246,8 +278,12 @@ def check_baseline(v: Checker, root: Path, baseline: dict, allow_dirty: bool) ->
 
     entries = tree_inventory(root / "fixtures")
     digest = tree_digest(entries)
-    v.check("baseline.tree", digest == baseline.get("baseline_tree_sha256"),
-            f"{digest} == {baseline.get('baseline_tree_sha256')}")
+    if v.symlink_flattened:
+        v.skip("baseline.tree",
+               "tree digest differs because symlinks are flattened; INCOMPLETE")
+    else:
+        v.check("baseline.tree", digest == baseline.get("baseline_tree_sha256"),
+                f"{digest} == {baseline.get('baseline_tree_sha256')}")
     sums = root / "SHA256SUMS"
     v.check("baseline.sums",
             sums.is_file() and sha256_file(sums) == baseline.get("baseline_sha256sums_sha256"),
@@ -305,6 +341,16 @@ def check_structure(v: Checker, root: Path, manifest: list[dict], outcomes: list
             f"duplicates={len(keys) - len(set(keys))}")
 
     contract = load_tsv(root / "surface-contract.tsv")
+    contract_ids = [row["fixture_id"] for row in contract]
+    v.check("surface_contract.unique_fixtures",
+            len(contract_ids) == len(set(contract_ids)),
+            f"duplicates={len(contract_ids) - len(set(contract_ids))}")
+    duplicate_surfaces = [
+        row["fixture_id"] for row in contract
+        if len(row["required_surfaces"].split(";")) != len(set(row["required_surfaces"].split(";")))
+    ]
+    v.check("surface_contract.unique_surfaces", not duplicate_surfaces,
+            f"duplicates={duplicate_surfaces[:3]}")
     contract_map = {row["fixture_id"]: set(row["required_surfaces"].split(";"))
                     for row in contract}
     v.check("surface_contract.executable_coverage",
@@ -389,38 +435,130 @@ def check_structure(v: Checker, root: Path, manifest: list[dict], outcomes: list
         for row in outcomes), "serializer-dependent migration preserved")
 
 
-def check_gates(v: Checker, root: Path, manifest: list[dict], outcomes: list[dict]) -> None:
+def classify_outcome(outcome: dict) -> str:
+    if outcome["status"] == "CANDIDATE" or outcome["expectation"].startswith("CANDIDATE"):
+        return "CANDIDATE_PROBE"
+    if outcome["status"] == "CONFLICT" or outcome["expectation"] == "CONFLICT":
+        return "CONFLICT_HISTORY"
+    if outcome["expectation"] == "NOT_VERIFIED":
+        return "NOT_VERIFIED"
+    return "BINDING_ACCEPTANCE"
+
+
+def expand_sites(fixtures: set[str], site_expansion: list[dict], gate: str) -> set[str]:
+    expanded = {f for f in fixtures if not f.startswith("SITE-")}
+    for row in site_expansion:
+        if row["gate"] == gate and row["site_fixture"] in fixtures:
+            expanded.add(row["expanded_fixture"])
+    return expanded
+
+
+def check_gates(v: Checker, root: Path, manifest: list[dict], outcomes: list[dict],
+                gate_outcomes: list[dict], site_expansion: list[dict]) -> None:
     gates = load_tsv(root / "gate-coverage.tsv")
     v.check("gates.rows", len(gates) == 16, f"rows={len(gates)}")
     v.check("gates.readiness", all(row["readiness"] in GATE_READINESS for row in gates),
             "declared readiness vocabulary")
     ids = {row["fixture_id"] for row in manifest}
+    executable = {row["fixture_id"] for row in manifest if row["executable"] == "YES"}
     candidate_fixtures = {
         row["fixture_id"] for row in manifest if row["status"] == "CANDIDATE"
     }
-    covered = set()
+
+    # SITE expansion must be complete and unambiguous
+    derived_by_gate = {}
+    for outcome in outcomes:
+        for gate in outcome["gates"].split(","):
+            if gate:
+                derived_by_gate.setdefault(gate, set()).add(outcome["fixture_id"])
+    expected_expansion = set()
+    for gate, sites in SITE_CONTAINERS.items():
+        derived = derived_by_gate.get(gate, set())
+        for site_id in sites:
+            site = next((r for r in manifest if r["fixture_id"] == site_id), None)
+            if site is None:
+                continue
+            prefix = site["path"].rstrip("/") + "/"
+            for fixture in manifest:
+                if (fixture["fixture_id"] in derived
+                        and (fixture["path"] == site["path"]
+                             or fixture["path"].startswith(prefix))):
+                    expected_expansion.add((gate, site_id, fixture["fixture_id"]))
+    actual_expansion = {(r["gate"], r["site_fixture"], r["expanded_fixture"])
+                        for r in site_expansion}
+    v.check("site_expansion.exact", expected_expansion == actual_expansion,
+            f"missing={sorted(expected_expansion - actual_expansion)[:3]} extra={sorted(actual_expansion - expected_expansion)[:3]}")
+    v.check("site_expansion.unique", len(actual_expansion) == len(site_expansion),
+            f"rows={len(site_expansion)}")
+
+    # Gate -> Fixture -> Outcome map is exact and unique
+    map_keys = [(r["gate"], r["fixture_id"], r["outcome_id"]) for r in gate_outcomes]
+    v.check("gate_outcome.unique", len(map_keys) == len(set(map_keys)),
+            f"duplicates={len(map_keys) - len(set(map_keys))}")
+    expected_map = {}
+    for outcome in outcomes:
+        for gate in outcome["gates"].split(","):
+            if gate:
+                expected_map[(gate, outcome["fixture_id"], outcome["outcome_id"])] = (
+                    classify_outcome(outcome), outcome["expectation"], outcome["status"]
+                )
+    actual_map = {
+        (r["gate"], r["fixture_id"], r["outcome_id"]):
+        (r["classification"], r["expectation"], r["status"])
+        for r in gate_outcomes
+    }
+    v.check("gate_outcome.exact", expected_map == actual_map,
+            f"missing={len(set(expected_map) - set(actual_map))} extra={len(set(actual_map) - set(expected_map))}")
+    v.check("gate_outcome.classification",
+            all(actual_map[k][0] == expected_map[k][0]
+                for k in set(expected_map) & set(actual_map)),
+            "classification matches status/expectation")
+
+    sp_covered = set()
     for row in gates:
+        gate = row["gate"]
         required = {x for x in row["required_fixtures"].split(",") if x}
         optional = {x for x in row["optional_fixtures"].split(",") if x}
-        if row["gate"] == "Q-FIXTURE":
-            required = {
-                r["fixture_id"] for r in manifest
-                if r["executable"] == "YES" and r["status"] != "CANDIDATE"
-            }
-            optional |= {
-                r["fixture_id"] for r in manifest
-                if r["executable"] == "YES" and r["status"] == "CANDIDATE"
-            }
-        v.check(f"gates.fixtures_known[{row['gate']}]",
+        v.check(f"gates.fixtures_known[{gate}]",
                 (required | optional) <= ids,
                 f"unknown={sorted((required | optional) - ids)}")
-        v.check(f"gates.required_not_candidate[{row['gate']}]",
-                not (required & candidate_fixtures),
-                f"candidate_required={sorted(required & candidate_fixtures)}")
-        covered |= required | optional
-    executable = {row["fixture_id"] for row in manifest if row["executable"] == "YES"}
-    v.check("gates.executable_covered", executable <= covered,
-            f"uncovered={sorted(executable - covered)}")
+
+        if gate == "Q-FIXTURE":
+            expected_required = executable - candidate_fixtures
+            expected_optional = executable & candidate_fixtures
+            v.check("gates.qfix.required", required == expected_required,
+                    f"missing={sorted(expected_required - required)[:3]}")
+            v.check("gates.qfix.optional", optional == expected_optional,
+                    f"missing={sorted(expected_optional - optional)[:3]}")
+            continue
+        if gate in {"Q-PKG", "Q-SP"}:
+            continue
+
+        map_rows = [r for r in gate_outcomes if r["gate"] == gate]
+        derived = {r["fixture_id"] for r in map_rows}
+        expected_required = {r["fixture_id"] for r in map_rows
+                             if r["classification"] != "CANDIDATE_PROBE"}
+        expected_optional = derived - expected_required
+        expanded_required = expand_sites(required, site_expansion, gate)
+        expanded_optional = expand_sites(optional, site_expansion, gate)
+        v.check(f"gates.required_exact[{gate}]", expanded_required == expected_required,
+                f"missing={sorted(expected_required - expanded_required)[:4]} extra={sorted(expanded_required - expected_required)[:4]}")
+        v.check(f"gates.optional_exact[{gate}]", expanded_optional == expected_optional,
+                f"missing={sorted(expected_optional - expanded_optional)[:4]} extra={sorted(expanded_optional - expected_optional)[:4]}")
+        v.check(f"gates.required_not_candidate[{gate}]",
+                not (expanded_required & candidate_fixtures),
+                f"candidate_required={sorted(expanded_required & candidate_fixtures)}")
+        v.check(f"gates.counts[{gate}]",
+                int(row["binding_outcomes"]) == sum(1 for r in map_rows if r["classification"] == "BINDING_ACCEPTANCE")
+                and int(row["candidate_outcomes"]) == sum(1 for r in map_rows if r["classification"] == "CANDIDATE_PROBE")
+                and int(row["conflict_outcomes"]) == sum(1 for r in map_rows if r["classification"] == "CONFLICT_HISTORY")
+                and int(row["not_verified_outcomes"]) == sum(1 for r in map_rows if r["classification"] == "NOT_VERIFIED"),
+                gate)
+        sp_covered |= expanded_required | expanded_optional
+
+    # Q-FIXTURE global coverage never substitutes for individual SP coverage
+    v.check("gates.sp_coverage", executable <= sp_covered,
+            f"uncovered={sorted(executable - sp_covered)}")
 
     by_gate = {row["gate"]: row for row in gates}
     qpkg = by_gate["Q-PKG"]["requirement"]
@@ -437,7 +575,7 @@ def check_gates(v: Checker, root: Path, manifest: list[dict], outcomes: list[dic
             incr)
     qfix = by_gate["Q-FIXTURE"]["requirement"]
     v.check("gates.qfix.no_candidate_dependency",
-            "no candidate" in qfix, qfix)
+            "no candidate" in qfix and "never a substitute" in qfix, qfix)
 
 
 def check_scope(v: Checker, root: Path, manifest: list[dict], outcomes: list[dict]) -> None:
@@ -654,8 +792,11 @@ def check_attachments(v: Checker, root: Path) -> None:
     ok = root / "fixtures" / "sites" / "attach-ok" / "content" / "posts" / "ok"
     v.check("attach.ok_bundle", (ok / "notes.pdf").is_file()
             and (ok / "diagram.svg").is_file(), "contained")
-    v.check("attach.internal_symlink", (ok / "alias.pdf").is_symlink()
-            and os.readlink(ok / "alias.pdf") == "notes.pdf", "internal link")
+    if v.symlink_flattened:
+        v.skip("attach.internal_symlink", "symlink checkout flattened; INCOMPLETE")
+    else:
+        v.check("attach.internal_symlink", (ok / "alias.pdf").is_symlink()
+                and os.readlink(ok / "alias.pdf") == "notes.pdf", "internal link")
     v.check("attach.traversal_text", "../../../outside.pdf" in read_text(
         root / "fixtures" / "sites" / "attach-traversal" / "content" / "posts"
         / "traversal" / "index.md"), "traversal")
@@ -667,18 +808,23 @@ def check_attachments(v: Checker, root: Path) -> None:
         / "encoded" / "index.md"), "encoded")
     out_site = root / "fixtures" / "sites" / "attach-symlink-out"
     out_link = out_site / "content" / "posts" / "symlink-out" / "escape.pdf"
-    v.check("attach.symlink_out", out_link.is_symlink()
-            and out_link.resolve().is_relative_to(out_site.resolve())
-            and not out_link.resolve().is_relative_to((out_site / "content").resolve()),
-            "escape inside site, outside content")
     in_site = root / "fixtures" / "sites" / "attach-symlink-in"
     in_link = in_site / "content" / "posts" / "symlink-in" / "alias.pdf"
-    v.check("attach.symlink_in", in_link.is_symlink()
-            and in_link.resolve().is_relative_to((in_site / "content").resolve()),
-            "internal")
     root_site = root / "fixtures" / "sites" / "attach-root-symlink"
-    v.check("attach.root_symlink", (root_site / "content").is_symlink()
-            and os.readlink(root_site / "content") == "real-content", "root link")
+    if v.symlink_flattened:
+        v.skip("attach.symlink_out", "symlink checkout flattened; INCOMPLETE")
+        v.skip("attach.symlink_in", "symlink checkout flattened; INCOMPLETE")
+        v.skip("attach.root_symlink", "symlink checkout flattened; INCOMPLETE")
+    else:
+        v.check("attach.symlink_out", out_link.is_symlink()
+                and out_link.resolve().is_relative_to(out_site.resolve())
+                and not out_link.resolve().is_relative_to((out_site / "content").resolve()),
+                "escape inside site, outside content")
+        v.check("attach.symlink_in", in_link.is_symlink()
+                and in_link.resolve().is_relative_to((in_site / "content").resolve()),
+                "internal")
+        v.check("attach.root_symlink", (root_site / "content").is_symlink()
+                and os.readlink(root_site / "content") == "real-content", "root link")
     v.check("attach.protected_bundle",
             (root / "fixtures" / "sites" / "attach-protected" / "content"
              / "posts" / "protected" / "secret.pdf").is_file(), "protected")
@@ -933,11 +1079,17 @@ def check_sums_and_symlinks(v: Checker, root: Path, baseline: dict) -> str:
         sums[rel] = checksum
     symlink_paths = {p.relative_to(root / "fixtures").as_posix()
                      for p in (root / "fixtures").rglob("*") if p.is_symlink()}
+    links = load_tsv(root / "SYMLINKS.tsv")
+    manifest_symlink_paths = {row["path"] for row in links}
     v.check("sums.no_symlink_entries", not (set(sums) & symlink_paths),
             f"overlap={sorted(set(sums) & symlink_paths)}")
     actual = {}
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root).as_posix()
+        if rel.startswith("fixtures/"):
+            rel_fixture = rel[len("fixtures/"):]
+            if rel_fixture in manifest_symlink_paths:
+                continue
         if (path.is_file() and not path.is_symlink()
                 and path.name not in EXCLUDED_FROM_SUMS
                 and "__pycache__" not in path.parts):
@@ -948,38 +1100,45 @@ def check_sums_and_symlinks(v: Checker, root: Path, baseline: dict) -> str:
            if rel in actual and actual[rel] != checksum]
     v.check("sums.verify", not bad, f"mismatch={bad[:3]}")
 
-    links = load_tsv(root / "SYMLINKS.tsv")
     by_path = {row["path"]: row for row in links}
     v.check("symlinks.manifest_rows", len(links) == baseline["symlinks"],
             f"{len(links)} == {baseline['symlinks']}")
-    v.check("symlinks.exact_set", set(by_path) == symlink_paths,
-            f"missing={sorted(symlink_paths - set(by_path))} extra={sorted(set(by_path) - symlink_paths)}")
-    for rel, row in by_path.items():
-        path = root / "fixtures" / rel
-        target = os.readlink(path) if path.is_symlink() else None
-        link_type = "dir" if path.resolve().is_dir() else "file"
-        v.check(f"symlink.path[{rel}]", path.is_symlink(), rel)
-        v.check(f"symlink.target[{rel}]", target == row["target"],
-                f"{target} == {row['target']}")
-        v.check(f"symlink.type[{rel}]", link_type == row["link_type"], link_type)
-        v.check(f"symlink.absolute[{rel}]", not (target or "").startswith("/"),
-                target or "")
-        v.check(f"symlink.inside_site[{rel}]", row["inside_site"] == "YES",
-                row["inside_site"])
-        expected_negative = "YES" if rel in NEGATIVE_SYMLINKS else "NO"
-        v.check(f"symlink.negative[{rel}]", row["negative"] == expected_negative,
-                row["negative"])
+    if v.symlink_flattened:
+        v.skip("symlinks.exact_set", "symlink checkout flattened; INCOMPLETE")
+        v.skip("symlinks.identity", "symlink checkout flattened; INCOMPLETE")
+    else:
+        v.check("symlinks.exact_set", set(by_path) == symlink_paths,
+                f"missing={sorted(symlink_paths - set(by_path))} extra={sorted(set(by_path) - symlink_paths)}")
+        for rel, row in by_path.items():
+            path = root / "fixtures" / rel
+            target = os.readlink(path) if path.is_symlink() else None
+            link_type = "dir" if path.resolve().is_dir() else "file"
+            v.check(f"symlink.path[{rel}]", path.is_symlink(), rel)
+            v.check(f"symlink.target[{rel}]", target == row["target"],
+                    f"{target} == {row['target']}")
+            v.check(f"symlink.type[{rel}]", link_type == row["link_type"], link_type)
+            v.check(f"symlink.absolute[{rel}]", not (target or "").startswith("/"),
+                    target or "")
+            v.check(f"symlink.inside_site[{rel}]", row["inside_site"] == "YES",
+                    row["inside_site"])
+            expected_negative = "YES" if rel in NEGATIVE_SYMLINKS else "NO"
+            v.check(f"symlink.negative[{rel}]", row["negative"] == expected_negative,
+                    row["negative"])
 
     entries = tree_inventory(root / "fixtures")
     digest = tree_digest(entries)
-    text = read_text(root / "TREE-SHA256").splitlines()
-    v.check("tree.digest", text[0].split()[0] == digest, digest)
-    v.check("tree.file_count",
-            f"files: {sum(1 for _, value, _ in entries if not value.startswith('link:'))}" == text[1],
-            text[1])
-    v.check("tree.symlink_count",
-            f"symlinks: {sum(1 for _, value, _ in entries if value.startswith('link:'))}" == text[2],
-            text[2])
+    if v.symlink_flattened:
+        v.skip("tree.digest", "symlink checkout flattened; tree digest is INCOMPLETE")
+        v.skip("tree.counts", "symlink checkout flattened; counts are INCOMPLETE")
+    else:
+        text = read_text(root / "TREE-SHA256").splitlines()
+        v.check("tree.digest", text[0].split()[0] == digest, digest)
+        v.check("tree.file_count",
+                f"files: {sum(1 for _, value, _ in entries if not value.startswith('link:'))}" == text[1],
+                text[1])
+        v.check("tree.symlink_count",
+                f"symlinks: {sum(1 for _, value, _ in entries if value.startswith('link:'))}" == text[2],
+                text[2])
     return digest
 
 
@@ -1036,6 +1195,7 @@ def check_regeneration(v: Checker, root: Path) -> None:
         for name in ("fixture-manifest.tsv", "expected-outcomes.tsv",
                      "gate-coverage.tsv", "provenance.tsv", "scope-coverage.tsv",
                      "SYMLINKS.tsv", "TREE-SHA256", "surface-contract.tsv",
+                     "gate-outcome-coverage.tsv", "site-expansion.tsv",
                      "SHA256SUMS", "FROZEN-BASELINE.json"):
             v.check(f"regen.file[{name}]",
                     (root / name).read_bytes() == (temp / name).read_bytes(), name)
@@ -1075,15 +1235,35 @@ def main() -> int:
         args.allow_dirty = True
     v = Checker()
 
-    baseline = json.loads(read_text(root / "FROZEN-BASELINE.json"))
-    manifest = load_tsv(root / "fixture-manifest.tsv")
-    outcomes = load_tsv(root / "expected-outcomes.tsv")
-    authority = load_tsv(root / "authority" / "authority-rows.tsv")
+    try:
+        baseline = json.loads(read_text(root / "FROZEN-BASELINE.json"))
+        manifest = load_tsv(root / "fixture-manifest.tsv")
+        outcomes = load_tsv(root / "expected-outcomes.tsv")
+        authority = load_tsv(root / "authority" / "authority-rows.tsv")
+        gate_outcomes = load_tsv(root / "gate-outcome-coverage.tsv")
+        site_expansion = load_tsv(root / "site-expansion.tsv")
+    except Exception as exc:
+        v.check("control.load", False, f"{type(exc).__name__}: {exc}")
+        result = {
+            "status": v.status, "exit_code": v.exit_code,
+            "checks_total": 1, "checks_passed": 0, "checks_failed": 1,
+            "checks_incomplete": 0, "failed": v.failed(), "incomplete": [],
+            "tree_sha256": "", "sha256sums_sha256": "",
+            "baseline_review_target": "",
+        }
+        (root / "validation.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        (root / "validation.log").write_text(
+            "FAIL\tcheck\tcontrol.load\t" + result["failed"][0]["detail"] + "\n"
+            "RESULT\tFAIL\t0/1\tfailed=1 incomplete=0\n", encoding="utf-8")
+        print("FAIL control.load: mandatory control file missing or malformed")
+        print(result["failed"][0]["detail"])
+        return 1
 
     run(v, check_preflight, root)
     run(v, check_baseline, root, baseline, args.allow_dirty)
     run(v, check_structure, root, manifest, outcomes, authority, baseline)
-    run(v, check_gates, root, manifest, outcomes)
+    run(v, check_gates, root, manifest, outcomes, gate_outcomes, site_expansion)
     run(v, check_scope, root, manifest, outcomes)
     if args.skip_authority:
         v.skip("authority.git_readback", "skipped by request; qualification incomplete")
@@ -1133,8 +1313,15 @@ def main() -> int:
     (root / "validation.json").write_text(
         json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    lines = [f"{'PASS' if c['ok'] else 'FAIL'}\t{c['kind']}\t{c['name']}\t{c['detail']}"
-             for c in v.checks]
+    lines = []
+    for c in v.checks:
+        if c["kind"] == "incomplete":
+            label = "INCOMPLETE"
+        elif c["ok"]:
+            label = "PASS"
+        else:
+            label = "FAIL"
+        lines.append(f"{label}\t{c['kind']}\t{c['name']}\t{c['detail']}")
     lines.append(f"RESULT\t{v.status}\t{result['checks_passed']}/{len(v.checks)}"
                  f"\tfailed={len(failed)} incomplete={len(incomplete)}")
     (root / "validation.log").write_text("\n".join(lines) + "\n", encoding="utf-8")
