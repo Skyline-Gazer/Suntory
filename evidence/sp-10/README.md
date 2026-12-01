@@ -168,6 +168,14 @@ PRESENT，因此记 FAIL。
 不满足 SP-10 契约要求的全部 surface，且 feeds 不携带正文哨兵，所以 acceptance 扫描
 不能是 PASS。
 
+扫描器自身的覆盖与边界（四份报告一致）：12/12 文件按文本扫描，0 个 opaque binary、
+0 个压缩容器、0 个符号链接、0 个 unsupported artifact；`not_verified` 只保留
+`binary_unverified_reasons` 声明，本次没有命中。扫描是**静态产物**扫描，不执行
+runtime；schema 边界由扫描器的 fail-closed spec 校验承担，四份 spec 原样提交在
+`qsp/`。Q-SP 的适用边界按冻结 `residual-applicability.tsv` 保留：它只提供检测能力，
+大量 SEC-R11 残余为 `NOT_SCANNER`（如 crypto、argv、HTML escaping、SRI、timeout 等），
+Q-SP 资格是前置条件，不是 SP-10/SP-12 的安全验收。
+
 ## 8. AUTH-08 修复回归：dev 源码 vs 冻结 C1
 
 `sec-fix-regression.tsv`、`logs/90`–`91`。两者必须分开读：
