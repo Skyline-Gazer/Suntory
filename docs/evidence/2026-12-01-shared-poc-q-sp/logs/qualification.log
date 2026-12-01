@@ -38,6 +38,54 @@ SCENARIO PASS incomplete-baseline-expected-missing expected=INCOMPLETE/2 actual=
 SCENARIO PASS baseline-known-defect expected=BASELINE/3 actual=BASELINE/3
 SCENARIO PASS acceptance-known-defect expected=FAIL/1 actual=FAIL/1
 SCENARIO PASS acceptance-symlink-allowed-scan expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS incomplete-zip-in-binary-dir expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-zip-explicit-binary-glob expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-zip-explicit-binary-name expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-corrupt-zstd-binary-asset expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-corrupt-brotli-binary-asset expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-unavailable-zstd expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-misleading-png-zip expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-misleading-zip-text expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-misleading-tgz-text expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-nested-gzip-zip expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-entry-nested expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS fail-tar-longname-leak expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS incomplete-tar-pax expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-symlink expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-hardlink expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-sparse expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-unknown-type expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-bad-checksum expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-truncated expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-trailing-data expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-duplicate expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-tar-size-limit expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS fail-required-surface-binary-only expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS fail-required-surface-empty expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS fail-required-surface-unsupported expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS fail-required-surface-partial expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS fail-required-archive-binary-only expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS pass-required-archive-text expected=PASS/0 actual=PASS/0
+SCENARIO PASS fail-must-appear-all-one-missing expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS pass-must-appear-any-justified expected=PASS/0 actual=PASS/0
+SCENARIO PASS incomplete-baseline-no-expectations expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS fail-baseline-additional-leak expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS incomplete-baseline-all-surfaces expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-spec-unknown-field expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-spec-contradiction expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS incomplete-spec-field-vocabulary expected=INCOMPLETE/2 actual=INCOMPLETE/2
+SCENARIO PASS pass-clean-current-policy expected=PASS/0 actual=PASS/0
+SCENARIO PASS fail-legacy-title expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS fail-legacy-url expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS fail-legacy-description expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS fail-legacy-tags expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS fail-legacy-cover expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS fail-legacy-filename expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS fail-legacy-manifest expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS fail-legacy-asset expected=FAIL/1 actual=FAIL/1
+SCENARIO PASS pass-archive-binary-accounting expected=PASS/0 actual=PASS/0
+SCENARIO PASS pass-clean-accounting expected=PASS/0 actual=PASS/0
+SCENARIO PASS fail-legacy-manifest-in-archive expected=FAIL/1 actual=FAIL/1
 CLI PASS pass expected=0 actual=0
 CLI PASS fail expected=1 actual=1
 CLI PASS incomplete-empty expected=2 actual=2
@@ -45,9 +93,9 @@ CLI PASS baseline expected=3 actual=3
 CLI PASS invalid-mode expected=64 actual=64
 CLI PASS unknown-flag expected=64 actual=64
 CLI PASS symlink-invocation expected=0 actual=0
-SCENARIOS total=40 passed=40 failed=0 skipped=0
+SCENARIOS total=88 passed=88 failed=0 skipped=0
 CLI cases=7 failures=0
 COVERAGE obligations=27 uncovered=0
-SCANNER sha256=ba4168942186c539c10c445264f5bb834e3f22cf2d9c8043cc624308e69368fe
-FIXTURE_SPEC sha256=c080e22e861fc32f8667232e3249056953f17ba22ccb2ae9190f80274aa78a91
+SCANNER sha256=ac3442c99ecbd7897f1e957e977adeb95e21ada601ba89f7e196a4f8002b87ec
+FIXTURE_SPEC sha256=c7470d9dcc20e04a90422df2e6455fe310c09ea9ad711e6114742488ed8dddee
 QSP_QUALIFICATION=PASS

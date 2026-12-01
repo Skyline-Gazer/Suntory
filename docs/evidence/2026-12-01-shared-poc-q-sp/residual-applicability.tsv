@@ -76,3 +76,11 @@ SP-10/SP-12	gate	NOT_CLAIMED (security acceptance; Q-SP is a prerequisite only)	
 G-P11-10..G-P11-19	scanner gates	QUALIFIED	QSP-OB-01..QSP-OB-27	coverage-matrix.tsv
 G-P11-20..G-P11-25	content gates	QUALIFIED (marker/binary aspects); PARTIAL where product semantics are out of scanner scope	QSP-OB-09..QSP-OB-19	residual rows above
 G-P11-40/G-P11-45	tarball gates	PARTIAL (tarball content traversal; actual npm pack whitelist not executed)	QSP-OB-16	pass-tarball-public-only; fail-tarball-leak
+QSP-D1	closeout	CLOSED (archive classification precedes binary exemption; runtime ignores binary_assets for archives)	QSP-OB-06, QSP-OB-08	incomplete-zip-in-binary-dir; incomplete-zip-explicit-binary-glob; incomplete-corrupt-*-binary-asset
+QSP-D2	closeout	CLOSED for tested formats; PAX/hardlink/symlink/sparse/unknown/duplicate/truncation/checksum/termination are explicit INCOMPLETE	QSP-OB-06, QSP-OB-16	incomplete-tar-*; fail-tar-longname-leak
+QSP-D3	closeout	CLOSED (required surfaces require actual scanned text; MISSING/EMPTY/UNSCANNED/PARTIAL/SCANNED)	QSP-OB-04, QSP-OB-23	fail-required-surface-*; pass-required-archive-text
+QSP-D4	closeout	CLOSED (ALL default; explicit ANY with justification; baseline no-expectation and per-surface misses INCOMPLETE)	QSP-OB-03, QSP-OB-22	fail-must-appear-all-one-missing; pass-must-appear-any-justified; baseline cases
+QSP-D5	closeout	CLOSED (unknown/contradictory spec fields, field vocabulary, archive binary_assets, duplicate/extra CLI args, pre-scan reasons)	QSP-OB-20, QSP-OB-24	incomplete-spec-*; CLI strictness test
+QSP-D6	closeout	CLOSED (independent verifier: checksums, frozen Git objects, authority readback, provenance, scenarios, tests, CLI)	QSP-OB-26	verification/qualification-verification.json
+QSP-D7	closeout	CLOSED for fixtures; current clean has no legacy route/title/URL/ciphertext; legacy title/URL/description/tags/cover/filename/asset negatives	QSP-OB-18, QSP-OB-19	fail-legacy-*; pass-clean-current-policy
+QSP-D8	closeout	CLOSED (mutually exclusive top-level dispositions, separate archive entries, NOT_VERIFIED archive binaries, accounting gate)	QSP-OB-20, QSP-OB-27	pass-clean-accounting; pass-archive-binary-accounting

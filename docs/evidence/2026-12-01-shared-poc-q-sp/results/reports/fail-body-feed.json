@@ -1,15 +1,15 @@
 {
- "version": 4,
+ "version": 5,
  "mode": "acceptance",
- "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-0P7gQR/dist",
+ "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-Wfc0JJ/dist",
  "status": "FAIL",
  "exit_code": 1,
  "spec_errors": [],
  "coverage": {
-  "total_files": 18,
-  "text_scanned": 15,
+  "total_files": 17,
+  "text_scanned": 14,
+  "compressed_text_scanned": 1,
   "gzip_inflated_ok": 1,
-  "gzip_text_scanned": 1,
   "gzip_failed": [],
   "binary_skipped": {
    "count": 2,
@@ -19,11 +19,22 @@
    }
   },
   "archives_scanned": [],
-  "archive_entries_scanned": 0,
-  "archive_binary_entries": 0,
+  "archive_entries_total": 0,
+  "archive_entries": {
+   "text": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "empty": 0,
+   "rejected": 0
+  },
+  "archive_binary": {
+   "count": 0,
+   "by_ext": {}
+  },
   "unsupported_artifacts": [],
   "archive_escape": [],
   "symlinks": [],
+  "symlinks_scanned": 0,
   "symlink_escape": [],
   "read_failed": [],
   "zero_byte_files": [],
@@ -38,7 +49,6 @@
    "llms.txt",
    "pagefind/fragment/entry.pf_fragment",
    "pagefind/pagefind-entry.json",
-   "posts/protected/index.html",
    "posts/public/index.html",
    "robots.txt",
    "rss/index.html",
@@ -47,42 +57,118 @@
   ],
   "root_symlink": false,
   "root_readable": true,
-  "forbidden_paths_checked": 6,
-  "absence_controls": 6,
-  "accounted_files": 18
+  "forbidden_paths_checked": 9,
+  "absence_controls": 9,
+  "dispositions": {
+   "text": 14,
+   "compressed_text": 1,
+   "archive": 0,
+   "binary": 2,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "compressed_failed": 0
+  },
+  "accounted_files": 17,
+  "accounting_ok": true
  },
  "surface_coverage": [
   {
    "surface": "index.html",
-   "matched": true
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
   },
   {
    "surface": "rss.xml",
-   "matched": true
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
   },
   {
    "surface": "atom.xml",
-   "matched": true
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
   },
   {
    "surface": "llms.txt",
-   "matched": true
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
   },
   {
    "surface": "llms-full.txt",
-   "matched": true
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
   },
   {
    "surface": "pagefind/**",
-   "matched": true
+   "matched": 2,
+   "scanned": 2,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
   },
   {
    "surface": "sitemap-0.xml",
-   "matched": true
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
   },
   {
    "surface": "data/allPostMeta.json",
-   "matched": true
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
   }
  ],
  "not_verified": {
@@ -93,26 +179,32 @@
     ".png:declared": 2
    }
   },
+  "archive_binary_entries": {
+   "count": 0,
+   "by_ext": {}
+  },
   "reasons": {
    "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
    "*.woff2": "Font bytes counted; no text surface"
   },
-  "note": "binary artifacts (incl. OG PNGs) are counted, never scanned; visual text in images stays NOT_VERIFIED"
+  "note": "binary artifacts (incl. OG PNGs and archive-contained binaries) are counted, never scanned; visual text in images stays NOT_VERIFIED"
  },
  "summary": {
-  "hits": 24,
+  "hits": 23,
   "expected_known_defect_hits": 0,
   "unexpected_hits": 1,
   "allowed_violations": 0,
-  "sanity_absent": 0,
+  "sanity_absent": 1,
   "missing_required": 0,
   "required_not_scanned": 0,
   "missing_surfaces": 0,
+  "unsatisfied_surfaces": 0,
   "forbidden_present": 0,
   "field_violations": 0,
   "unsupported_artifacts": 0,
   "vacuous": false,
-  "spec_errors": 0
+  "spec_errors": 0,
+  "accounting_ok": true
  },
  "incomplete_reasons": [],
  "expected": [],
@@ -124,10 +216,13 @@
   }
  ],
  "violations": [],
- "absentSanity": [],
+ "absentSanity": [
+  "DESC@[index.html,rss.xml]"
+ ],
  "missing_required": [],
  "required_not_scanned": [],
  "expected_missing": [],
  "missing_surfaces": [],
+ "unsatisfied_surfaces": [],
  "forbidden_present": []
 }

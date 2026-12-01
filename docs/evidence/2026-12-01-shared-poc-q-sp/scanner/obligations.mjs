@@ -130,7 +130,7 @@ export const OBLIGATIONS = [
 		id: "QSP-OB-26",
 		requirement: "Evidence is reproducible and integrity-checked: provenance SHA, fixture spec, self-tests, coverage matrix, actual logs and SHA256SUMS.",
 		refs: "G-P11-01; G-P11-02; RH-31",
-		covered_by: "results/qualification.json; coverage-matrix.tsv; SHA256SUMS; logs/self-tests.log",
+		evidence: "verification/qualification-verification.json",
 	},
 	{
 		id: "QSP-OB-27",

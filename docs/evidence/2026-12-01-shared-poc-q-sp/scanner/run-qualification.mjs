@@ -2,7 +2,7 @@
 // reports, the fixture spec, the coverage matrix and the CLI exit-code matrix.
 // Reproduction: node run-qualification.mjs
 import {
-	mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, symlinkSync,
+	mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, symlinkSync, existsSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -45,7 +45,7 @@ for (const s of scenarios) {
 	if (!skipped) {
 		const tree = s.build();
 		try {
-			report = scan(tree.root, s.spec ? s.spec() : BASE_SPEC, s.mode);
+			report = scan(tree.root, s.spec ? s.spec() : BASE_SPEC, s.mode, s.options);
 		} catch (err) {
 			error = String(err?.stack ?? err);
 		} finally {
@@ -166,15 +166,20 @@ const coverageRows = OBLIGATIONS.map((o) => {
 	const rows = byObligation.get(o.id) ?? [];
 	const actual = rows.map((r) => `${r.id}=${r.skipped ? "SKIPPED" : `${r.actual?.status ?? "ERROR"}/${r.actual?.exit_code ?? "?"}`}`).join("; ");
 	const expected = rows.map((r) => `${r.id}=${r.expected.status}/${r.expected.exit}`).join("; ");
-	const uncovered = rows.length === 0 && !o.covered_by;
+	const evidencePath = o.evidence ? join(EVIDENCE, o.evidence) : null;
+	let evidenceStatus = null;
+	if (evidencePath && existsSync(evidencePath)) {
+		try { evidenceStatus = JSON.parse(readFileSync(evidencePath, "utf8")).status; } catch { evidenceStatus = null; }
+	}
+	const uncovered = rows.length === 0 && !o.covered_by && evidenceStatus !== "PASS";
 	const failed = rows.some((r) => !r.ok) || uncovered;
 	return {
 		obligation: o.id,
 		requirement: o.requirement,
 		refs: o.refs,
-		scenarios: rows.length ? rows.map((r) => r.id).join("; ") : `artifact: ${o.covered_by}`,
+		scenarios: rows.length ? rows.map((r) => r.id).join("; ") : `evidence: ${o.evidence}`,
 		expected,
-		actual: rows.length ? actual : `verified by ${o.covered_by}`,
+		actual: rows.length ? actual : `verification=${evidenceStatus ?? "MISSING"}`,
 		result: failed ? "FAIL" : "PASS",
 	};
 });
@@ -238,6 +243,7 @@ const provenance = {
 	authority: AUTHORITY,
 	frozen_scanner_source: FROZEN,
 	scanner_sha256: scannerSha,
+	fixture_spec_digest: fixtureSpecDigest(),
 	scenarios_sha256: sha(readFileSync(new URL("./scenarios.mjs", import.meta.url))),
 	obligations_sha256: sha(readFileSync(new URL("./obligations.mjs", import.meta.url))),
 	runner_sha256: sha(readFileSync(new URL("./run-qualification.mjs", import.meta.url))),

@@ -18,14 +18,24 @@ export const MARKERS = {
 	LEGACY_PW: "QSP-LEGACY-PW-3F8C",
 	LEGACY_ALBUM: "QSP-LEGACY-ALBUM-6E2B",
 	LEGACY_COVER: "QSP-LEGACY-COVER-0C7D",
+	LEGACY_TITLE: "QSP-LEGACY-TITLE-1A2B",
+	LEGACY_URL: "QSP-LEGACY-URL-3C4D",
+	LEGACY_DESC: "QSP-LEGACY-DESC-5E6F",
+	LEGACY_TAGS: "QSP-LEGACY-TAGS-7A8B",
+	LEGACY_FILENAME: "QSP-LEGACY-FILENAME-2B4D",
+	LEGACY_MANIFEST: "QSP-LEGACY-MANIFEST-6F8A",
+	LEGACY_ASSET: "QSP-LEGACY-ASSET-0D2E",
 };
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
 export const BASE_SPEC = {
 	markers: MARKERS,
-	forbidden: ["BODY", "ATTACH", "LEGACY_BODY", "LEGACY_PW", "LEGACY_ALBUM", "LEGACY_COVER"],
-	forbidden_fields: ["body", "attachment", "legacy_body", "legacy_password", "legacy_asset"],
+	forbidden: ["BODY", "ATTACH", "LEGACY_BODY", "LEGACY_PW", "LEGACY_ALBUM", "LEGACY_COVER",
+		"LEGACY_TITLE", "LEGACY_URL", "LEGACY_DESC", "LEGACY_TAGS", "LEGACY_FILENAME", "LEGACY_MANIFEST", "LEGACY_ASSET"],
+	forbidden_fields: ["body", "attachment", "legacy_body", "legacy_password", "legacy_asset",
+		"legacy_title", "legacy_url", "legacy_description", "legacy_tags", "legacy_cover",
+		"legacy_filename", "legacy_manifest"],
 	marker_fields: {
 		TITLE: "title",
 		DESC: "description",
@@ -36,7 +46,14 @@ export const BASE_SPEC = {
 		LEGACY_BODY: "legacy_body",
 		LEGACY_PW: "legacy_password",
 		LEGACY_ALBUM: "legacy_asset",
-		LEGACY_COVER: "legacy_asset",
+		LEGACY_COVER: "legacy_cover",
+		LEGACY_TITLE: "legacy_title",
+		LEGACY_URL: "legacy_url",
+		LEGACY_DESC: "legacy_description",
+		LEGACY_TAGS: "legacy_tags",
+		LEGACY_FILENAME: "legacy_filename",
+		LEGACY_MANIFEST: "legacy_manifest",
+		LEGACY_ASSET: "legacy_asset",
 	},
 	field_allowlist: [
 		{ surface: "index.html", fields: ["title", "description", "tags", "cover"] },
@@ -70,6 +87,9 @@ export const BASE_SPEC = {
 		"legacy/**",
 		"api/memos.json",
 		"llms-encrypted/**",
+		`**/*${MARKERS.LEGACY_FILENAME}**`,
+		`**/*${MARKERS.LEGACY_MANIFEST}**`,
+		`**/*${MARKERS.LEGACY_ASSET}**`,
 	],
 	required_files: [
 		"index.html",
@@ -94,7 +114,7 @@ export const BASE_SPEC = {
 export const spec = (overrides = {}) => ({ ...clone(BASE_SPEC), ...clone(overrides) });
 
 // ---- tar writer (synthetic, POSIX ustar, no dependency) --------------------
-function tarHeader(name, size, type = "0") {
+export function tarHeader(name, size, type = "0") {
 	const h = Buffer.alloc(512);
 	h.write(name, 0, 100, "utf8");
 	h.write("0000644\0", 100, "latin1");
@@ -112,14 +132,32 @@ function tarHeader(name, size, type = "0") {
 	return h;
 }
 
-export function makeTar(files) {
+export function makeTarEntries(entries) {
 	const chunks = [];
-	for (const [name, data] of Object.entries(files)) {
-		const body = Buffer.isBuffer(data) ? data : Buffer.from(data);
-		chunks.push(tarHeader(name, body.length), body, Buffer.alloc((512 - (body.length % 512)) % 512));
+	for (const entry of entries) {
+		const body = Buffer.isBuffer(entry.data) ? entry.data : Buffer.from(entry.data ?? "");
+		const size = entry.size ?? body.length;
+		chunks.push(tarHeader(entry.name, size, entry.type ?? "0"), body, Buffer.alloc((512 - (body.length % 512)) % 512));
 	}
 	chunks.push(Buffer.alloc(1024));
 	return Buffer.concat(chunks);
+}
+
+export function makeTar(files) {
+	return makeTarEntries(Object.entries(files).map(([name, data]) => ({ name, data })));
+}
+
+export function corruptTarChecksum(buf) {
+	const out = Buffer.from(buf);
+	out.write("000000\0 ", 148, "latin1");
+	return out;
+}
+
+export function tarWithLongName(longName, data) {
+	return makeTarEntries([
+		{ name: "short", type: "L", data: longName },
+		{ name: "short", data },
+	]);
 }
 
 export const makeTgz = (files) => gzipSync(makeTar(files));
@@ -148,7 +186,6 @@ export function cleanFiles() {
 		"sitemap-0.xml": "<urlset><url><loc>https://example.test/posts/public/</loc></url></urlset>",
 		"data/allPostMeta.json": JSON.stringify({ title: m.TITLE, description: m.DESC }),
 		"posts/public/index.html": `<h1>${m.TITLE}</h1><p>${m.DESC}</p>`,
-		"posts/protected/index.html": `<h1>${m.TITLE}</h1><div class="ciphertext">QSP-CIPHERTEXT-ONLY-0F7A</div>`,
 		"pagefind/pagefind-entry.json": JSON.stringify({ title: m.TITLE, description: m.DESC }),
 		"pagefind/fragment/entry.pf_fragment": gzipSync(Buffer.from(`${m.TITLE} ${m.DESC}`)),
 		"_astro/app.js": "console.log('qsp');",
@@ -212,7 +249,8 @@ export const scenarios = [
 		build: () => extra({ "package.tgz": makeTgz({ "dist/index.html": `${MARKERS.TITLE} ${MARKERS.DESC}` }) }),
 		mode: "acceptance",
 		expected: { status: "PASS", exit: 0 },
-		verify: (r) => r.coverage.archives_scanned.length === 1 && r.coverage.archive_entries_scanned === 1,
+		verify: (r) => r.coverage.archives_scanned.length === 1 && r.coverage.archive_entries_total === 1 &&
+			r.coverage.archive_entries.text === 1,
 	},
 	{
 		id: "fail-body-html",
@@ -549,7 +587,7 @@ export const scenarios = [
 		id: "baseline-known-defect",
 		obligations: ["QSP-OB-01", "QSP-OB-22"],
 		description: "Baseline mode reports the known defect as BASELINE/3.",
-		build: () => extra({ "index.html": `${MARKERS.TITLE} ${MARKERS.BODY}` }),
+		build: () => extra({ "index.html": `${MARKERS.TITLE} ${MARKERS.DESC} ${MARKERS.BODY}` }),
 		spec: () => spec({ expected_failures: [{ marker: "BODY", surfaces: ["index.html"], defect: "SEC-R11-01" }] }),
 		mode: "baseline",
 		expected: { status: "BASELINE", exit: 3 },
@@ -559,7 +597,7 @@ export const scenarios = [
 		id: "acceptance-known-defect",
 		obligations: ["QSP-OB-01", "QSP-OB-22"],
 		description: "Acceptance mode fails the same known defect as unexpected.",
-		build: () => extra({ "index.html": `${MARKERS.TITLE} ${MARKERS.BODY}` }),
+		build: () => extra({ "index.html": `${MARKERS.TITLE} ${MARKERS.DESC} ${MARKERS.BODY}` }),
 		spec: () => spec({ expected_failures: [{ marker: "BODY", surfaces: ["index.html"], defect: "SEC-R11-01" }] }),
 		mode: "acceptance",
 		expected: { status: "FAIL", exit: 1 },
@@ -580,6 +618,417 @@ export const scenarios = [
 		expected: { status: "FAIL", exit: 1 },
 		verify: (r) => r.unexpected.some((h) => h.marker === "BODY" && h.file === "link.txt"),
 	},
+	{
+		id: "incomplete-zip-in-binary-dir",
+		obligations: ["QSP-OB-06", "QSP-OB-08", "QSP-OB-20"],
+		description: "ZIP under a binary_assets directory is still classified as an archive and is INCOMPLETE.",
+		build: () => extra({ "assets/bundle.zip": Buffer.concat([Buffer.from("PK\x03\x04", "latin1"), Buffer.from(MARKERS.BODY)]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => u.file === "assets/bundle.zip"),
+	},
+	{
+		id: "incomplete-zip-explicit-binary-glob",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "A binary_assets glob that matches a ZIP cannot exempt it; archive classification wins.",
+		build: () => extra({ "bundle.zip": Buffer.concat([Buffer.from("PK\x03\x04", "latin1"), Buffer.from(MARKERS.BODY)]) }),
+		spec: () => spec({ binary_assets: ["bundle.*"] }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => u.file === "bundle.zip"),
+	},
+	{
+		id: "incomplete-zip-explicit-binary-name",
+		obligations: ["QSP-OB-06", "QSP-OB-24"],
+		description: "Spec validation rejects a binary_assets declaration that names an archive extension.",
+		build: fixture,
+		spec: () => spec({ binary_assets: ["bundle.zip"] }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "spec_invalid" },
+		verify: (r) => r.spec_errors.some((e) => /archive\/compression paths cannot be binary assets/.test(e)),
+	},
+	{
+		id: "incomplete-corrupt-zstd-binary-asset",
+		obligations: ["QSP-OB-05", "QSP-OB-06", "QSP-OB-20"],
+		description: "Corrupt zstd matched by a broad binary_assets glob remains unsupported, not binary.",
+		build: () => extra({ "blob.zst": Buffer.from([0x28, 0xb5, 0x2f, 0xfd, 0, 1, 2, 3]) }),
+		spec: () => spec({ binary_assets: ["blob.*"] }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => u.file === "blob.zst"),
+	},
+	{
+		id: "incomplete-corrupt-brotli-binary-asset",
+		obligations: ["QSP-OB-05", "QSP-OB-06", "QSP-OB-20"],
+		description: "Corrupt brotli matched by a broad binary_assets glob remains unsupported, not binary.",
+		build: () => extra({ "blob.br": Buffer.from("not-brotli") }),
+		spec: () => spec({ binary_assets: ["blob.*"] }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => u.file === "blob.br"),
+	},
+	{
+		id: "incomplete-unavailable-zstd",
+		obligations: ["QSP-OB-05", "QSP-OB-06", "QSP-OB-20"],
+		description: "Unavailable zstd decompressor is INCOMPLETE, never binary or PASS.",
+		build: () => extra({ "blob.zst": zstdCompressSync(Buffer.from(MARKERS.BODY)) }),
+		options: { decompressors: { zstd: false } },
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /unavailable/.test(u.reason)),
+	},
+	{
+		id: "incomplete-misleading-png-zip",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Archive magic wins over a misleading .png extension and binary_assets directory.",
+		build: () => extra({ "assets/cover.png": Buffer.concat([Buffer.from("PK\x03\x04", "latin1"), Buffer.from(MARKERS.BODY)]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => u.file === "assets/cover.png"),
+	},
+	{
+		id: "incomplete-misleading-zip-text",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "A .zip extension with text content is unsupported, not silently text-scanned.",
+		build: () => extra({ "bundle.zip": Buffer.from(MARKERS.TITLE) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => u.file === "bundle.zip"),
+	},
+	{
+		id: "incomplete-misleading-tgz-text",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "A .tgz extension with non-gzip content is unsupported, not silently text-scanned.",
+		build: () => extra({ "bundle.tgz": Buffer.from(MARKERS.TITLE) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => u.file === "bundle.tgz"),
+	},
+	{
+		id: "incomplete-nested-gzip-zip",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "A gzip payload that is a ZIP is a nested archive and remains INCOMPLETE.",
+		build: () => extra({ "bundle.gz": gzipSync(Buffer.concat([Buffer.from("PK\x03\x04", "latin1"), Buffer.from(MARKERS.BODY)])) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => u.file === "bundle.gz"),
+	},
+	{
+		id: "incomplete-tar-entry-nested",
+		obligations: ["QSP-OB-06", "QSP-OB-16", "QSP-OB-20"],
+		description: "A brotli archive inside a tarball is nested and unsupported.",
+		build: () => extra({ "bundle.tar.gz": makeTgz({ "inner.br": brotliCompressSync(Buffer.from(MARKERS.BODY)) }) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => u.file.includes("inner.br")),
+	},
+	{
+		id: "fail-tar-longname-leak",
+		obligations: ["QSP-OB-02", "QSP-OB-16"],
+		description: "Supported GNU long-name entries are scanned and a protected body inside fails.",
+		build: () => extra({ "bundle.tar": tarWithLongName("very/long/protected/body.txt", MARKERS.BODY) }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.unexpected.some((h) => h.marker === "BODY" && h.file.includes("very/long/protected/body.txt")),
+	},
+	{
+		id: "incomplete-tar-pax",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "PAX extended headers are explicitly unsupported and INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([{ name: "pax", type: "x", data: "path=foo\n" }]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /PAX/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-symlink",
+		obligations: ["QSP-OB-06", "QSP-OB-20", "QSP-OB-25"],
+		description: "Tar symlink entries are explicitly unsupported and INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([{ name: "link", type: "2", data: "target" }]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /symlink/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-hardlink",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Tar hardlink entries are explicitly unsupported and INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([{ name: "link", type: "1", data: "" }]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /hardlink/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-sparse",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Tar sparse entries are explicitly unsupported and INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([{ name: "sparse", type: "S", data: "x" }]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /sparse/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-unknown-type",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Unknown tar entry types are explicitly unsupported and INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([{ name: "unknown", type: "9", data: "x" }]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /unsupported tar entry type/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-bad-checksum",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Invalid tar header checksum is INCOMPLETE.",
+		build: () => extra({ "bundle.tar": corruptTarChecksum(makeTar({ "x.txt": "ok" })) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /checksum/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-truncated",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Truncated tar payload/padding is INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTar({ "x.txt": MARKERS.BODY }).subarray(0, 600) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /truncated/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-trailing-data",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Non-zero data after the tar terminator is INCOMPLETE.",
+		build: () => extra({ "bundle.tar": Buffer.concat([makeTar({ "x.txt": "ok" }), Buffer.from("junk")]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /terminator/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-duplicate",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Duplicate tar entry names are ambiguous and INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([{ name: "dup.txt", data: "a" }, { name: "dup.txt", data: "b" }]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /duplicate/.test(u.reason)),
+	},
+	{
+		id: "incomplete-tar-size-limit",
+		obligations: ["QSP-OB-06", "QSP-OB-20"],
+		description: "Tar entry size above the configured bound is INCOMPLETE.",
+		build: () => extra({ "bundle.tar": makeTarEntries([{ name: "huge.txt", size: 70 * 1024 * 1024, data: Buffer.alloc(0) }]) }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.coverage.unsupported_artifacts.some((u) => /size limit/.test(u.reason)),
+	},
+	{
+		id: "fail-required-surface-binary-only",
+		obligations: ["QSP-OB-04", "QSP-OB-23"],
+		description: "A required surface with only a binary artifact is UNSCANNED, not PASS.",
+		build: () => extra({ "data/allPostMeta.json": Buffer.from([0, 1, 2, 3]) }),
+		spec: () => spec({ required_files: BASE_SPEC.required_files.filter((p) => p !== "data/allPostMeta.json") }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.surface_coverage.some((s) => s.surface === "data/allPostMeta.json" && s.status === "UNSCANNED"),
+	},
+	{
+		id: "fail-required-surface-empty",
+		obligations: ["QSP-OB-04", "QSP-OB-23"],
+		description: "A required surface with only a zero-byte artifact is EMPTY, not PASS.",
+		build: () => extra({ "data/allPostMeta.json": "" }),
+		spec: () => spec({ required_files: BASE_SPEC.required_files.filter((p) => p !== "data/allPostMeta.json") }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.surface_coverage.some((s) => s.surface === "data/allPostMeta.json" && s.status === "EMPTY"),
+	},
+	{
+		id: "fail-required-surface-unsupported",
+		obligations: ["QSP-OB-04", "QSP-OB-23", "QSP-OB-20"],
+		description: "A required surface with only an unsupported archive is UNSCANNED and INCOMPLETE.",
+		build: () => extra({ "data/allPostMeta.json": Buffer.concat([Buffer.from("PK\x03\x04", "latin1"), Buffer.from(MARKERS.BODY)]) }),
+		spec: () => spec({ required_files: BASE_SPEC.required_files.filter((p) => p !== "data/allPostMeta.json") }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "unsupported_artifacts" },
+		verify: (r) => r.surface_coverage.some((s) => s.surface === "data/allPostMeta.json" && s.status === "UNSCANNED"),
+	},
+	{
+		id: "fail-required-surface-partial",
+		obligations: ["QSP-OB-04", "QSP-OB-08", "QSP-OB-23"],
+		description: "A required surface with scanned text plus an unverified binary is PARTIAL and fails.",
+		build: () => extra({ "data/extra.png": Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]) }),
+		spec: () => spec({ required_surfaces: [...BASE_SPEC.required_surfaces, "data/**"] }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.surface_coverage.some((s) => s.surface === "data/**" && s.status === "PARTIAL"),
+	},
+	{
+		id: "fail-required-archive-binary-only",
+		obligations: ["QSP-OB-04", "QSP-OB-08", "QSP-OB-16", "QSP-OB-23"],
+		description: "A required archive is PARTIAL when its only entry is an unverified binary.",
+		build: () => extra({ "package.tgz": makeTgz({ "protected/cover.png": Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]) }) }),
+		spec: () => spec({ required_surfaces: [...BASE_SPEC.required_surfaces, "package*.tgz"] }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.surface_coverage.some((s) => s.surface === "package*.tgz" && s.status === "PARTIAL"),
+	},
+	{
+		id: "pass-required-archive-text",
+		obligations: ["QSP-OB-16", "QSP-OB-23", "QSP-OB-27"],
+		description: "A required archive whose contents are all scanned text is SCANNED.",
+		build: () => extra({ "package.tgz": makeTgz({ "dist/index.html": MARKERS.TITLE }) }),
+		spec: () => spec({ required_surfaces: [...BASE_SPEC.required_surfaces, "package*.tgz"] }),
+		expected: { status: "PASS", exit: 0 },
+		verify: (r) => r.surface_coverage.some((s) => s.surface === "package*.tgz" && s.status === "SCANNED"),
+	},
+	{
+		id: "fail-must-appear-all-one-missing",
+		obligations: ["QSP-OB-03", "QSP-OB-27"],
+		description: "Default ALL positive control fails when one declared surface lacks the marker.",
+		build: () => extra({ "rss.xml": `<rss><description>${MARKERS.DESC}</description></rss>` }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.absentSanity.some((s) => s.startsWith("TITLE@")),
+	},
+	{
+		id: "pass-must-appear-any-justified",
+		obligations: ["QSP-OB-03", "QSP-OB-27"],
+		description: "Explicit ANY positive control with justification passes when one surface matches.",
+		build: () => extra({ "rss.xml": `<rss><description>${MARKERS.DESC}</description></rss>` }),
+		spec: () => spec({ must_appear: [{ marker: "TITLE", surfaces: ["index.html", "rss.xml"], match: "any", justification: "title is optional on the secondary feed fixture" }] }),
+		expected: { status: "PASS", exit: 0 },
+		verify: (r) => r.absentSanity.length === 0,
+	},
+	{
+		id: "incomplete-baseline-no-expectations",
+		obligations: ["QSP-OB-20", "QSP-OB-22"],
+		description: "Baseline mode without expected-defect assertions is INCOMPLETE, not PASS.",
+		build: fixture,
+		spec: () => spec({ expected_failures: [] }),
+		mode: "baseline",
+		expected: { status: "INCOMPLETE", exit: 2, reason: "baseline_without_expectations" },
+	},
+	{
+		id: "fail-baseline-additional-leak",
+		obligations: ["QSP-OB-01", "QSP-OB-22"],
+		description: "An unexpected additional leak in baseline mode is FAIL, never BASELINE.",
+		build: () => extra({
+			"index.html": `${MARKERS.TITLE} ${MARKERS.DESC} ${MARKERS.BODY}`,
+			"data/allPostMeta.json": JSON.stringify({ attachment: MARKERS.ATTACH }),
+		}),
+		spec: () => spec({ expected_failures: [{ marker: "BODY", surfaces: ["index.html"] }] }),
+		mode: "baseline",
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.expected.length === 1 && r.unexpected.length === 1,
+	},
+	{
+		id: "incomplete-baseline-all-surfaces",
+		obligations: ["QSP-OB-20", "QSP-OB-22"],
+		description: "Baseline expected failure must reproduce on every declared surface.",
+		build: () => extra({ "index.html": `${MARKERS.TITLE} ${MARKERS.DESC} ${MARKERS.BODY}` }),
+		spec: () => spec({ expected_failures: [{ marker: "BODY", surfaces: ["index.html", "rss.xml"] }] }),
+		mode: "baseline",
+		expected: { status: "INCOMPLETE", exit: 2, reason: "baseline_expected_missing" },
+		verify: (r) => r.expected_missing.length === 1,
+	},
+	{
+		id: "incomplete-spec-unknown-field",
+		obligations: ["QSP-OB-20", "QSP-OB-24"],
+		description: "Unknown spec fields are rejected fail-closed.",
+		build: fixture,
+		spec: () => spec({ unknown_rule: true }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "spec_invalid" },
+	},
+	{
+		id: "incomplete-spec-contradiction",
+		obligations: ["QSP-OB-20", "QSP-OB-24"],
+		description: "A marker cannot be both forbidden and allowed_public.",
+		build: fixture,
+		spec: () => spec({
+			forbidden: [...BASE_SPEC.forbidden, "TITLE"],
+			allowed_public: [{ marker: "TITLE", surfaces: ["index.html"] }],
+		}),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "spec_invalid" },
+	},
+	{
+		id: "incomplete-spec-field-vocabulary",
+		obligations: ["QSP-OB-20", "QSP-OB-24"],
+		description: "field_allowlist cannot reference an undeclared field.",
+		build: fixture,
+		spec: () => spec({ field_allowlist: [{ surface: "index.html", fields: ["bogus"] }] }),
+		expected: { status: "INCOMPLETE", exit: 2, reason: "spec_invalid" },
+	},
+	{
+		id: "pass-clean-current-policy",
+		obligations: ["QSP-OB-03", "QSP-OB-19", "QSP-OB-21"],
+		description: "Current-policy clean tree has no legacy protected route, title, URL or ciphertext container.",
+		build: fixture,
+		expected: { status: "PASS", exit: 0 },
+		verify: (r) => !r.coverage.scanned.some((p) => p.includes("protected") || p.includes("ciphertext")),
+	},
+	{
+		id: "fail-legacy-title",
+		obligations: ["QSP-OB-18", "QSP-OB-19"],
+		description: "Legacy protected title marker in public output fails.",
+		build: () => extra({ "posts/legacy/index.html": `${MARKERS.LEGACY_TITLE}` }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.unexpected.some((h) => h.marker === "LEGACY_TITLE"),
+	},
+	{
+		id: "fail-legacy-url",
+		obligations: ["QSP-OB-18"],
+		description: "Legacy protected URL marker in public JSON fails.",
+		build: () => extra({ "data/legacy.json": JSON.stringify({ url: MARKERS.LEGACY_URL }) }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.unexpected.some((h) => h.marker === "LEGACY_URL"),
+	},
+	{
+		id: "fail-legacy-description",
+		obligations: ["QSP-OB-18"],
+		description: "Legacy protected description marker in a feed fails.",
+		build: () => extra({ "rss.xml": `${MARKERS.TITLE} ${MARKERS.DESC} ${MARKERS.LEGACY_DESC}` }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.unexpected.some((h) => h.marker === "LEGACY_DESC"),
+	},
+	{
+		id: "fail-legacy-tags",
+		obligations: ["QSP-OB-18"],
+		description: "Legacy protected tags marker in public HTML fails.",
+		build: () => extra({ "index.html": `${MARKERS.TITLE} ${MARKERS.DESC} ${MARKERS.LEGACY_TAGS}` }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.unexpected.some((h) => h.marker === "LEGACY_TAGS"),
+	},
+	{
+		id: "fail-legacy-cover",
+		obligations: ["QSP-OB-18"],
+		description: "Legacy protected cover marker in public HTML fails.",
+		build: () => extra({ "index.html": `${MARKERS.TITLE} ${MARKERS.DESC} ${MARKERS.LEGACY_COVER}` }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.unexpected.some((h) => h.marker === "LEGACY_COVER"),
+	},
+	{
+		id: "fail-legacy-filename",
+		obligations: ["QSP-OB-18", "QSP-OB-19"],
+		description: "A legacy filename marker in a public path is a forbidden path.",
+		build: () => extra({ [`posts/${MARKERS.LEGACY_FILENAME}/index.html`]: MARKERS.TITLE }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.forbidden_present.some((p) => p.includes(MARKERS.LEGACY_FILENAME)),
+	},
+	{
+		id: "fail-legacy-manifest",
+		obligations: ["QSP-OB-18", "QSP-OB-19"],
+		description: "A legacy manifest filename in a public path is a forbidden path.",
+		build: () => extra({ [`gallery/${MARKERS.LEGACY_MANIFEST}.json`]: "{}" }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.forbidden_present.some((p) => p.includes(MARKERS.LEGACY_MANIFEST)),
+	},
+	{
+		id: "fail-legacy-asset",
+		obligations: ["QSP-OB-18", "QSP-OB-19"],
+		description: "A legacy asset filename in a public path is a forbidden path even when binary.",
+		build: () => extra({ [`assets/${MARKERS.LEGACY_ASSET}.png`]: Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]) }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.forbidden_present.some((p) => p.includes(MARKERS.LEGACY_ASSET)),
+	},
+	{
+		id: "pass-archive-binary-accounting",
+		obligations: ["QSP-OB-08", "QSP-OB-16", "QSP-OB-20"],
+		description: "Archive-contained binary is disclosed in NOT_VERIFIED and accounted separately.",
+		build: () => extra({ "package.tgz": makeTgz({ "protected/cover.png": Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(8)]) }) }),
+		expected: { status: "PASS", exit: 0 },
+		verify: (r) => r.coverage.accounting_ok && r.coverage.archive_entries.binary === 1 &&
+			r.not_verified.archive_binary_entries.count === 1,
+	},
+	{
+		id: "pass-clean-accounting",
+		obligations: ["QSP-OB-20", "QSP-OB-27"],
+		description: "Top-level dispositions are mutually exclusive and sum to total_files.",
+		build: fixture,
+		expected: { status: "PASS", exit: 0 },
+		verify: (r) => {
+			const sum = Object.values(r.coverage.dispositions).reduce((a, b) => a + b, 0);
+			return r.coverage.accounting_ok && sum === r.coverage.total_files && r.coverage.accounted_files === sum;
+		},
+	},
+	{
+		id: "fail-legacy-manifest-in-archive",
+		obligations: ["QSP-OB-16", "QSP-OB-18", "QSP-OB-19"],
+		description: "A legacy manifest filename inside a tarball entry is a forbidden path.",
+		build: () => extra({ "package.tgz": makeTgz({ [`gallery/${MARKERS.LEGACY_MANIFEST}.json`]: "{}" }) }),
+		expected: { status: "FAIL", exit: 1 },
+		verify: (r) => r.forbidden_present.some((p) => p.includes(MARKERS.LEGACY_MANIFEST)),
+	},
 ];
 
 export const scenarioById = new Map(scenarios.map((s) => [s.id, s]));
@@ -591,6 +1040,7 @@ export function fixtureSpecDigest() {
 		obligations: s.obligations,
 		description: s.description,
 		mode: s.mode,
+		options: s.options ?? null,
 		expected: s.expected,
 		spec: s.spec ? sha(JSON.stringify(s.spec())) : sha(JSON.stringify(BASE_SPEC)),
 		skip: Boolean(s.skip),

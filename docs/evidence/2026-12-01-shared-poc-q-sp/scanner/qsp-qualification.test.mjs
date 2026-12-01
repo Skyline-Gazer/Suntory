@@ -17,7 +17,7 @@ const CLI = join(HERE, "scan-leaks-qsp.mjs");
 function runScenario(s) {
 	const tree = s.build();
 	try {
-		const report = scan(tree.root, s.spec ? s.spec() : BASE_SPEC, s.mode);
+		const report = scan(tree.root, s.spec ? s.spec() : BASE_SPEC, s.mode, s.options);
 		return report;
 	} finally {
 		tree.cleanup();
@@ -41,6 +41,12 @@ for (const s of scenarios) {
 			assert.deepEqual(report.missing_surfaces, [], `${s.id}: missing surface on PASS`);
 			assert.deepEqual(report.forbidden_present, [], `${s.id}: forbidden path on PASS`);
 			assert.deepEqual(report.incomplete_reasons, [], `${s.id}: incomplete reason on PASS`);
+			assert.deepEqual(report.unsatisfied_surfaces, [], `${s.id}: unsatisfied surface on PASS`);
+			assert.equal(report.coverage.accounting_ok, true, `${s.id}: accounting mismatch on PASS`);
+			const topSum = Object.values(report.coverage.dispositions).reduce((a, b) => a + b, 0);
+			const entrySum = Object.values(report.coverage.archive_entries).reduce((a, b) => a + b, 0);
+			assert.equal(topSum, report.coverage.total_files, `${s.id}: top-level disposition sum`);
+			assert.equal(entrySum, report.coverage.archive_entries_total, `${s.id}: archive entry disposition sum`);
 		}
 		if (s.verify) assert.ok(s.verify(report), `${s.id}: scenario-specific verification failed`);
 	});
@@ -56,7 +62,7 @@ test("every obligation is exercised by a scenario or an artifact", () => {
 			covered.add(o);
 		}
 	}
-	for (const o of OBLIGATIONS) if (o.covered_by) covered.add(o.id);
+	for (const o of OBLIGATIONS) if (o.covered_by || o.evidence) covered.add(o.id);
 	for (const id of ids) assert.ok(covered.has(id), `uncovered obligation ${id}`);
 });
 
@@ -135,6 +141,41 @@ test("generated tarball builder is readable by the scanner (synthetic path)", ()
 		const r = scan(dist, makeSpec({ required_files: [], required_surfaces: [], forbidden_paths: [], must_appear: [] }));
 		assert.equal(r.status, "FAIL");
 		assert.ok(r.unexpected.some((h) => h.file.startsWith("package.tgz!")));
+	} finally {
+		rmSync(base, { recursive: true, force: true });
+	}
+});
+
+test("CLI strict parsing and machine-readable pre-scan failures", () => {
+	const base = mkdtempSync(join(tmpdir(), "qsp-cli-strict-"));
+	const dist = join(base, "dist");
+	mkdirSync(dist, { recursive: true });
+	writeFileSync(join(dist, "index.html"), MARKERS.TITLE);
+	const specPath = join(base, "spec.json");
+	writeFileSync(specPath, JSON.stringify({ markers: { TITLE: MARKERS.TITLE }, must_appear: ["TITLE"] }));
+	const run = (args) => spawnSync(process.execPath, [CLI, ...args], { encoding: "utf8" });
+	try {
+		assert.equal(run([dist, "--spec", specPath, "--spec", specPath]).status, 64);
+		assert.equal(run([dist, "--spec", specPath, "extra"]).status, 64);
+		assert.equal(run([dist]).status, 64);
+		assert.equal(run([dist, "--spec", specPath, "--mode", "acceptance", "--mode", "baseline"]).status, 64);
+
+		const badSpec = join(base, "bad.json");
+		writeFileSync(badSpec, "{");
+		const malformed = run([dist, "--spec", badSpec]);
+		assert.equal(malformed.status, 2);
+		assert.ok(JSON.parse(malformed.stdout).incomplete_reasons.includes("spec_parse_error"));
+
+		const missingSpec = join(base, "missing.json");
+		const unreadable = run([dist, "--spec", missingSpec]);
+		assert.equal(unreadable.status, 2);
+		assert.ok(JSON.parse(unreadable.stdout).incomplete_reasons.includes("spec_unreadable"));
+
+		const outDir = join(base, "outdir");
+		mkdirSync(outDir);
+		const writeFail = run([dist, "--spec", specPath, "--json", outDir]);
+		assert.equal(writeFail.status, 2);
+		assert.ok(JSON.parse(writeFail.stdout).incomplete_reasons.includes("report_write_failed"));
 	} finally {
 		rmSync(base, { recursive: true, force: true });
 	}

@@ -1,0 +1,1577 @@
+{
+ "version": 1,
+ "status": "PASS",
+ "failures": [],
+ "incomplete": [],
+ "obligation_26": {
+  "result": "PASS",
+  "checksums_verified": true,
+  "frozen_git_objects_verified": true,
+  "authority_verified": true,
+  "provenance_verified": true,
+  "self_tests_verified": true,
+  "scenarios_verified": true,
+  "cli_verified": true
+ },
+ "checks": {
+  "checksums": {
+   "ok": true,
+   "entries": 110,
+   "bad": [],
+   "missing": []
+  },
+  "frozen": {
+   "ok": true,
+   "unavailable": false,
+   "results": [
+    {
+     "path": "docs/evidence/2026-11-30-r11/scan-leaks-v2.mjs",
+     "expected": "77504fba8f01700a4c604d61b7e2f53a5ceceffd705d70aa6a5514f4a60dd983",
+     "actual": "77504fba8f01700a4c604d61b7e2f53a5ceceffd705d70aa6a5514f4a60dd983",
+     "ok": true
+    },
+    {
+     "path": "docs/evidence/2026-11-30-r11/scan-gates.test.mjs",
+     "expected": "f0f0274eca67615d296f385223f6a9bc5a76acdb69f401fabcda665e00138f30",
+     "actual": "f0f0274eca67615d296f385223f6a9bc5a76acdb69f401fabcda665e00138f30",
+     "ok": true
+    },
+    {
+     "path": "docs/evidence/2026-11-30-r11/scan-leaks-v2.test.mjs",
+     "expected": "13622bb7a522919ebd06b1812c2e5a9e34a48d9e5ac31d4b741d2c9223838501",
+     "actual": "13622bb7a522919ebd06b1812c2e5a9e34a48d9e5ac31d4b741d2c9223838501",
+     "ok": true
+    },
+    {
+     "path": "docs/evidence/2026-11-30-r11/scan-spec.json",
+     "expected": "4780e1df70fb934da694612510b211531ed0bcfbf92077abc1bf7406e8a8f136",
+     "actual": "4780e1df70fb934da694612510b211531ed0bcfbf92077abc1bf7406e8a8f136",
+     "ok": true
+    },
+    {
+     "path": "docs/evidence/2026-11-30-r11/findings-and-conflict-register.md",
+     "expected": "4d0ac41c989d966956b15d8b0ca1737b6927170c481ead57bcd9f48c036c9509",
+     "actual": "4d0ac41c989d966956b15d8b0ca1737b6927170c481ead57bcd9f48c036c9509",
+     "ok": true
+    },
+    {
+     "path": "docs/evidence/2026-11-30-r11/shared-poc-security-gates.md",
+     "expected": "74191362fa1b3d8b5861d88afc0aaf7ccbfc480122be39f5237aee032f6e1cff",
+     "actual": "74191362fa1b3d8b5861d88afc0aaf7ccbfc480122be39f5237aee032f6e1cff",
+     "ok": true
+    },
+    {
+     "path": "docs/evidence/2026-11-30-r11/residual-handoff-register.md",
+     "expected": "6fd930a5c58936e908353d8ae8193e672200c73c351709c42ccceef11b78cf0a",
+     "actual": "6fd930a5c58936e908353d8ae8193e672200c73c351709c42ccceef11b78cf0a",
+     "ok": true
+    },
+    {
+     "path": "docs/evidence/2026-11-30-r11/scan-v2-results.log",
+     "expected": "fe0b4feedc8e424575e985c76e3622c5965cd39e7851c83b50d1164e7798edca",
+     "actual": "fe0b4feedc8e424575e985c76e3622c5965cd39e7851c83b50d1164e7798edca",
+     "ok": true
+    }
+   ]
+  },
+  "authority": {
+   "ok": true,
+   "unavailable": false,
+   "results": [
+    {
+     "id": 7298788701,
+     "ok": true,
+     "created_at": "2026-12-01T02:35:54Z",
+     "body_sha256": "a0f10f5b67d87db20aabbe3b5a44b31445f659c38ab378fd371bd9d9a193d60e"
+    },
+    {
+     "id": 7298974845,
+     "ok": true,
+     "created_at": "2026-12-01T02:46:08Z",
+     "body_sha256": "df725e670c9d4d64c5c7ce49aad2e44be763bb19a26c9b5015421ad71bbd7a58"
+    }
+   ]
+  },
+  "provenance": {
+   "ok": true,
+   "results": [
+    {
+     "name": "scanner_sha256",
+     "ok": true,
+     "expected": "ac3442c99ecbd7897f1e957e977adeb95e21ada601ba89f7e196a4f8002b87ec",
+     "actual": "ac3442c99ecbd7897f1e957e977adeb95e21ada601ba89f7e196a4f8002b87ec"
+    },
+    {
+     "name": "fixture_spec_digest",
+     "ok": true,
+     "expected": "c7470d9dcc20e04a90422df2e6455fe310c09ea9ad711e6114742488ed8dddee",
+     "actual": "c7470d9dcc20e04a90422df2e6455fe310c09ea9ad711e6114742488ed8dddee"
+    },
+    {
+     "name": "frozen_source_sha256",
+     "ok": true
+    }
+   ]
+  },
+  "scenarios": {
+   "ok": true,
+   "results": [
+    {
+     "id": "pass-clean-surface-allowlists",
+     "expected": {
+      "status": "PASS",
+      "exit": 0
+     },
+     "actual": {
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "pass-removed-surface-absence",
+     "expected": {
+      "status": "PASS",
+      "exit": 0
+     },
+     "actual": {
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "pass-binary-assets-disclosed",
+     "expected": {
+      "status": "PASS",
+      "exit": 0
+     },
+     "actual": {
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "pass-tarball-public-only",
+     "expected": {
+      "status": "PASS",
+      "exit": 0
+     },
+     "actual": {
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-body-html",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-body-json",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-body-feed",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-body-search-gzip",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-body-brotli",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-body-zstd",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-body-llm",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-body-cache",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-text-asset-leak",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-tarball-leak",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-plaintext",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-album-manifest",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-password",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-field-outside-allowlist",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-must-appear-wrong-surface",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-surface-missing",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-file-missing",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-zero-byte-required",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-binary",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-empty",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "vacuous_text_coverage"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "vacuous_text_coverage"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-missing-dist",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "root_unreadable"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "root_unreadable"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-all-binary",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "vacuous_text_coverage"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "vacuous_text_coverage"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-corrupt-gzip",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "corrupt_gzip"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "corrupt_gzip"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-unreadable",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unreadable_files"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unreadable_files"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-symlink",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "symlink_not_allowed"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "symlink_not_allowed"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-root-symlink",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "root_symlink"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "root_symlink"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-zip-unsupported",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-zstd-corrupt",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-brotli-corrupt",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-path-escape",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "archive_path_escape"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "archive_path_escape"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-nested-archive",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-invalid-spec",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "spec_invalid"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "spec_invalid"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-baseline-expected-missing",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "baseline_expected_missing"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "baseline_expected_missing"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "baseline-known-defect",
+     "expected": {
+      "status": "BASELINE",
+      "exit": 3
+     },
+     "actual": {
+      "status": "BASELINE",
+      "exit_code": 3,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "acceptance-known-defect",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "acceptance-symlink-allowed-scan",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-zip-in-binary-dir",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-zip-explicit-binary-glob",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-zip-explicit-binary-name",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "spec_invalid"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "spec_invalid"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-corrupt-zstd-binary-asset",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-corrupt-brotli-binary-asset",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-unavailable-zstd",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-misleading-png-zip",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-misleading-zip-text",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-misleading-tgz-text",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-nested-gzip-zip",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-entry-nested",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-tar-longname-leak",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-pax",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-symlink",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-hardlink",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-sparse",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-unknown-type",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-bad-checksum",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-truncated",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-trailing-data",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-duplicate",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-tar-size-limit",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-surface-binary-only",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-surface-empty",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-surface-unsupported",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "unsupported_artifacts"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "unsupported_artifacts"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-surface-partial",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-required-archive-binary-only",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "pass-required-archive-text",
+     "expected": {
+      "status": "PASS",
+      "exit": 0
+     },
+     "actual": {
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-must-appear-all-one-missing",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "pass-must-appear-any-justified",
+     "expected": {
+      "status": "PASS",
+      "exit": 0
+     },
+     "actual": {
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-baseline-no-expectations",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "baseline_without_expectations"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "baseline_without_expectations"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-baseline-additional-leak",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-baseline-all-surfaces",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "baseline_expected_missing"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "baseline_expected_missing"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-spec-unknown-field",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "spec_invalid"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "spec_invalid"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-spec-contradiction",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "spec_invalid"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "spec_invalid"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "incomplete-spec-field-vocabulary",
+     "expected": {
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "reason": "spec_invalid"
+     },
+     "actual": {
+      "status": "INCOMPLETE",
+      "exit_code": 2,
+      "reasons": [
+       "spec_invalid"
+      ]
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "pass-clean-current-policy",
+     "expected": {
+      "status": "PASS",
+      "exit": 0
+     },
+     "actual": {
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-title",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-url",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-description",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-tags",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-cover",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-filename",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-manifest",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-asset",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "pass-archive-binary-accounting",
+     "expected": {
+      "status": "PASS",
+      "exit": 0
+     },
+     "actual": {
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "pass-clean-accounting",
+     "expected": {
+      "status": "PASS",
+      "exit": 0
+     },
+     "actual": {
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    },
+    {
+     "id": "fail-legacy-manifest-in-archive",
+     "expected": {
+      "status": "FAIL",
+      "exit": 1
+     },
+     "actual": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": []
+     },
+     "accounting": true,
+     "ok": true
+    }
+   ]
+  },
+  "self_tests": {
+   "ok": true,
+   "exit": 0,
+   "pass": 121,
+   "fail": 0,
+   "skipped": 0
+  },
+  "cli": {
+   "ok": true,
+   "results": [
+    {
+     "id": "pass",
+     "expected": 0,
+     "actual": 0,
+     "ok": true,
+     "reasons": []
+    },
+    {
+     "id": "fail",
+     "expected": 1,
+     "actual": 1,
+     "ok": true,
+     "reasons": []
+    },
+    {
+     "id": "incomplete",
+     "expected": 2,
+     "actual": 2,
+     "ok": true,
+     "reasons": [
+      "vacuous_text_coverage"
+     ]
+    },
+    {
+     "id": "baseline-without-expectations",
+     "expected": 2,
+     "actual": 2,
+     "ok": true,
+     "reasons": [
+      "baseline_without_expectations"
+     ]
+    },
+    {
+     "id": "baseline-expected",
+     "expected": 3,
+     "actual": 3,
+     "ok": true,
+     "reasons": []
+    },
+    {
+     "id": "invalid-mode",
+     "expected": 64,
+     "actual": 64,
+     "ok": true,
+     "reasons": []
+    },
+    {
+     "id": "duplicate",
+     "expected": 64,
+     "actual": 64,
+     "ok": true,
+     "reasons": []
+    },
+    {
+     "id": "extra-positional",
+     "expected": 64,
+     "actual": 64,
+     "ok": true,
+     "reasons": []
+    },
+    {
+     "id": "malformed-spec",
+     "expected": 2,
+     "actual": 2,
+     "ok": true,
+     "reasons": [
+      "spec_parse_error"
+     ]
+    },
+    {
+     "id": "report-write-failure",
+     "expected": 2,
+     "actual": 2,
+     "ok": true,
+     "reasons": [
+      "report_write_failed"
+     ]
+    }
+   ]
+  }
+ },
+ "environment": {
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "uid": 1000,
+  "user": "ian",
+  "cwd": "/home/ian/workspace/Suntory-qsp/docs/evidence/2026-12-01-shared-poc-q-sp",
+  "tmpdir": "/home/ian/workspace/.qsp-tmp"
+ },
+ "reproduction": "node scanner/verify-qualification.mjs"
+}

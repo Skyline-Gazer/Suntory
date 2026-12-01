@@ -1,68 +1,155 @@
 {
- "version": 4,
+ "version": 5,
  "mode": "acceptance",
- "dist": "/home/ian/workspace/.qsp-tmp/qsp-empty-co7Tmb/dist",
+ "dist": "/home/ian/workspace/.qsp-tmp/qsp-empty-6uTzmT/dist",
  "status": "INCOMPLETE",
  "exit_code": 2,
  "spec_errors": [],
  "coverage": {
   "total_files": 0,
   "text_scanned": 0,
+  "compressed_text_scanned": 0,
   "gzip_inflated_ok": 0,
-  "gzip_text_scanned": 0,
   "gzip_failed": [],
   "binary_skipped": {
    "count": 0,
    "by_ext": {}
   },
   "archives_scanned": [],
-  "archive_entries_scanned": 0,
-  "archive_binary_entries": 0,
+  "archive_entries_total": 0,
+  "archive_entries": {
+   "text": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "empty": 0,
+   "rejected": 0
+  },
+  "archive_binary": {
+   "count": 0,
+   "by_ext": {}
+  },
   "unsupported_artifacts": [],
   "archive_escape": [],
   "symlinks": [],
+  "symlinks_scanned": 0,
   "symlink_escape": [],
   "read_failed": [],
   "zero_byte_files": [],
   "scanned": [],
   "root_symlink": false,
   "root_readable": true,
-  "forbidden_paths_checked": 6,
-  "absence_controls": 6,
-  "accounted_files": 0
+  "forbidden_paths_checked": 9,
+  "absence_controls": 9,
+  "dispositions": {
+   "text": 0,
+   "compressed_text": 0,
+   "archive": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "compressed_failed": 0
+  },
+  "accounted_files": 0,
+  "accounting_ok": true
  },
  "surface_coverage": [
   {
    "surface": "index.html",
-   "matched": false
+   "matched": 0,
+   "scanned": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "MISSING"
   },
   {
    "surface": "rss.xml",
-   "matched": false
+   "matched": 0,
+   "scanned": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "MISSING"
   },
   {
    "surface": "atom.xml",
-   "matched": false
+   "matched": 0,
+   "scanned": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "MISSING"
   },
   {
    "surface": "llms.txt",
-   "matched": false
+   "matched": 0,
+   "scanned": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "MISSING"
   },
   {
    "surface": "llms-full.txt",
-   "matched": false
+   "matched": 0,
+   "scanned": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "MISSING"
   },
   {
    "surface": "pagefind/**",
-   "matched": false
+   "matched": 0,
+   "scanned": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "MISSING"
   },
   {
    "surface": "sitemap-0.xml",
-   "matched": false
+   "matched": 0,
+   "scanned": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "MISSING"
   },
   {
    "surface": "data/allPostMeta.json",
-   "matched": false
+   "matched": 0,
+   "scanned": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "MISSING"
   }
  ],
  "not_verified": {
@@ -70,11 +157,15 @@
    "count": 0,
    "by_ext": {}
   },
+  "archive_binary_entries": {
+   "count": 0,
+   "by_ext": {}
+  },
   "reasons": {
    "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
    "*.woff2": "Font bytes counted; no text surface"
   },
-  "note": "binary artifacts (incl. OG PNGs) are counted, never scanned; visual text in images stays NOT_VERIFIED"
+  "note": "binary artifacts (incl. OG PNGs and archive-contained binaries) are counted, never scanned; visual text in images stays NOT_VERIFIED"
  },
  "summary": {
   "hits": 0,
@@ -85,11 +176,13 @@
   "missing_required": 7,
   "required_not_scanned": 0,
   "missing_surfaces": 8,
+  "unsatisfied_surfaces": 8,
   "forbidden_present": 0,
   "field_violations": 0,
   "unsupported_artifacts": 0,
   "vacuous": true,
-  "spec_errors": 0
+  "spec_errors": 0,
+  "accounting_ok": true
  },
  "incomplete_reasons": [
   "vacuous_text_coverage"
@@ -121,6 +214,16 @@
   "pagefind/**",
   "sitemap-0.xml",
   "data/allPostMeta.json"
+ ],
+ "unsatisfied_surfaces": [
+  "index.html=MISSING",
+  "rss.xml=MISSING",
+  "atom.xml=MISSING",
+  "llms.txt=MISSING",
+  "llms-full.txt=MISSING",
+  "pagefind/**=MISSING",
+  "sitemap-0.xml=MISSING",
+  "data/allPostMeta.json=MISSING"
  ],
  "forbidden_present": []
 }

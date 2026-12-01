@@ -1,7 +1,7 @@
 {
- "version": 4,
+ "version": 5,
  "mode": "acceptance",
- "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-HYAt3l/dist",
+ "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-PDnlp7/dist",
  "status": "INCOMPLETE",
  "exit_code": 2,
  "spec_errors": [
@@ -10,19 +10,30 @@
  "coverage": {
   "total_files": 0,
   "text_scanned": 0,
+  "compressed_text_scanned": 0,
   "gzip_inflated_ok": 0,
-  "gzip_text_scanned": 0,
   "gzip_failed": [],
   "binary_skipped": {
    "count": 0,
    "by_ext": {}
   },
   "archives_scanned": [],
-  "archive_entries_scanned": 0,
-  "archive_binary_entries": 0,
+  "archive_entries_total": 0,
+  "archive_entries": {
+   "text": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "empty": 0,
+   "rejected": 0
+  },
+  "archive_binary": {
+   "count": 0,
+   "by_ext": {}
+  },
   "unsupported_artifacts": [],
   "archive_escape": [],
   "symlinks": [],
+  "symlinks_scanned": 0,
   "symlink_escape": [],
   "read_failed": [],
   "zero_byte_files": [],
@@ -31,7 +42,19 @@
   "root_readable": true,
   "forbidden_paths_checked": 0,
   "absence_controls": 0,
-  "accounted_files": 0
+  "dispositions": {
+   "text": 0,
+   "compressed_text": 0,
+   "archive": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "compressed_failed": 0
+  },
+  "accounted_files": 0,
+  "accounting_ok": true
  },
  "surface_coverage": [],
  "not_verified": {
@@ -39,8 +62,12 @@
    "count": 0,
    "by_ext": {}
   },
+  "archive_binary_entries": {
+   "count": 0,
+   "by_ext": {}
+  },
   "reasons": {},
-  "note": "binary artifacts (incl. OG PNGs) are counted, never scanned; visual text in images stays NOT_VERIFIED"
+  "note": "binary artifacts (incl. OG PNGs and archive-contained binaries) are counted, never scanned; visual text in images stays NOT_VERIFIED"
  },
  "summary": {
   "hits": 0,
@@ -51,11 +78,13 @@
   "missing_required": 0,
   "required_not_scanned": 0,
   "missing_surfaces": 0,
+  "unsatisfied_surfaces": 0,
   "forbidden_present": 0,
   "field_violations": 0,
   "unsupported_artifacts": 0,
   "vacuous": true,
-  "spec_errors": 1
+  "spec_errors": 1,
+  "accounting_ok": true
  },
  "incomplete_reasons": [
   "spec_invalid"
@@ -68,5 +97,6 @@
  "required_not_scanned": [],
  "expected_missing": [],
  "missing_surfaces": [],
+ "unsatisfied_surfaces": [],
  "forbidden_present": []
 }

@@ -1,0 +1,227 @@
+{
+ "version": 5,
+ "mode": "acceptance",
+ "dist": "/home/ian/workspace/.qsp-tmp/qsp-fixture-0ohz8u/dist",
+ "status": "INCOMPLETE",
+ "exit_code": 2,
+ "spec_errors": [],
+ "coverage": {
+  "total_files": 18,
+  "text_scanned": 14,
+  "compressed_text_scanned": 1,
+  "gzip_inflated_ok": 1,
+  "gzip_failed": [],
+  "binary_skipped": {
+   "count": 2,
+   "by_ext": {
+    ".png": 2,
+    ".png:declared": 2
+   }
+  },
+  "archives_scanned": [],
+  "archive_entries_total": 0,
+  "archive_entries": {
+   "text": 0,
+   "binary": 0,
+   "unsupported": 0,
+   "empty": 0,
+   "rejected": 0
+  },
+  "archive_binary": {
+   "count": 0,
+   "by_ext": {}
+  },
+  "unsupported_artifacts": [
+   {
+    "file": "bundle.tar",
+    "reason": "unreadable tar archive: PAX extended headers are unsupported"
+   }
+  ],
+  "archive_escape": [],
+  "symlinks": [],
+  "symlinks_scanned": 0,
+  "symlink_escape": [],
+  "read_failed": [],
+  "zero_byte_files": [],
+  "scanned": [
+   "404.html",
+   "_astro/app.js",
+   "atom/index.html",
+   "atom.xml",
+   "data/allPostMeta.json",
+   "index.html",
+   "llms-full.txt",
+   "llms.txt",
+   "pagefind/fragment/entry.pf_fragment",
+   "pagefind/pagefind-entry.json",
+   "posts/public/index.html",
+   "robots.txt",
+   "rss/index.html",
+   "rss.xml",
+   "sitemap-0.xml"
+  ],
+  "root_symlink": false,
+  "root_readable": true,
+  "forbidden_paths_checked": 9,
+  "absence_controls": 9,
+  "dispositions": {
+   "text": 14,
+   "compressed_text": 1,
+   "archive": 0,
+   "binary": 2,
+   "unsupported": 1,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "compressed_failed": 0
+  },
+  "accounted_files": 18,
+  "accounting_ok": true
+ },
+ "surface_coverage": [
+  {
+   "surface": "index.html",
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
+  },
+  {
+   "surface": "rss.xml",
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
+  },
+  {
+   "surface": "atom.xml",
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
+  },
+  {
+   "surface": "llms.txt",
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
+  },
+  {
+   "surface": "llms-full.txt",
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
+  },
+  {
+   "surface": "pagefind/**",
+   "matched": 2,
+   "scanned": 2,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
+  },
+  {
+   "surface": "sitemap-0.xml",
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
+  },
+  {
+   "surface": "data/allPostMeta.json",
+   "matched": 1,
+   "scanned": 1,
+   "binary": 0,
+   "unsupported": 0,
+   "unreadable": 0,
+   "empty": 0,
+   "rejected": 0,
+   "other": 0,
+   "status": "SCANNED"
+  }
+ ],
+ "not_verified": {
+  "binary_files_not_scanned": {
+   "count": 2,
+   "by_ext": {
+    ".png": 2,
+    ".png:declared": 2
+   }
+  },
+  "archive_binary_entries": {
+   "count": 0,
+   "by_ext": {}
+  },
+  "reasons": {
+   "*.png": "Raster bytes counted; visual text and embedded URLs are NOT_VERIFIED without OCR",
+   "*.woff2": "Font bytes counted; no text surface"
+  },
+  "note": "binary artifacts (incl. OG PNGs and archive-contained binaries) are counted, never scanned; visual text in images stays NOT_VERIFIED"
+ },
+ "summary": {
+  "hits": 23,
+  "expected_known_defect_hits": 0,
+  "unexpected_hits": 0,
+  "allowed_violations": 0,
+  "sanity_absent": 0,
+  "missing_required": 0,
+  "required_not_scanned": 0,
+  "missing_surfaces": 0,
+  "unsatisfied_surfaces": 0,
+  "forbidden_present": 0,
+  "field_violations": 0,
+  "unsupported_artifacts": 1,
+  "vacuous": false,
+  "spec_errors": 0,
+  "accounting_ok": true
+ },
+ "incomplete_reasons": [
+  "unsupported_artifacts"
+ ],
+ "expected": [],
+ "unexpected": [],
+ "violations": [],
+ "absentSanity": [],
+ "missing_required": [],
+ "required_not_scanned": [],
+ "expected_missing": [],
+ "missing_surfaces": [],
+ "unsatisfied_surfaces": [],
+ "forbidden_present": []
+}
