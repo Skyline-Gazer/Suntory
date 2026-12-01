@@ -1,0 +1,21 @@
+sentinel	polarity	surface	placement
+POC_SENTINEL_POS_HTML	positive	html	public body
+POC_SENTINEL_POS_FEED	positive	rss/atom	public description
+POC_SENTINEL_POS_SITEMAP	positive	sitemap	public tag term URL
+POC_SENTINEL_POS_PAGEFIND	positive	pagefind	public body
+POC_SENTINEL_POS_LLMS_TXT	positive	llms_txt	public description
+POC_SENTINEL_POS_LLMS_FULL	positive	llms_full	public body
+POC_SENTINEL_POS_MIRROR	positive	mirror	public body
+POC_SENTINEL_POS_JSONLD	positive	jsonld	public title
+POC_SENTINEL_POS_INDEX	positive	index_exports	public description
+POC_SENTINEL_POS_OG	positive	og	public title; OCR NOT_VERIFIED
+POC_SENTINEL_NEG_BODY	negative	all public surfaces	legacy protected body
+POC_SENTINEL_NEG_DESCRIPTION	negative	all public surfaces	legacy protected description
+POC_SENTINEL_NEG_TAG	negative	all public surfaces	legacy protected tag
+POC_SENTINEL_NEG_HINT	negative	all public surfaces	legacy password hint
+POC_SENTINEL_NEG_FILENAME	negative	all public surfaces	legacy protected filename
+POC_SENTINEL_NEG_GALLERY_MANIFEST	negative	all public surfaces	legacy gallery manifest
+POC_SENTINEL_NEG_GALLERY_COVER	negative	all public surfaces	legacy gallery cover
+POC_SENTINEL_NEG_ATTACHMENT	negative	all public surfaces	legacy protected asset
+POC_SENTINEL_NEG_CONFIG	negative	logs_cache	secret-literal diagnostic
+POC_SENTINEL_NEG_LOG	negative	logs_cache	legacy hint must not reach logs

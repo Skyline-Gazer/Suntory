@@ -1,0 +1,10 @@
+data_class	identifier	location	synthetic	description	real_data
+synthetic-input	ALL	fixtures/	YES	generated site content, config and assets; no real user content	NO
+synthetic-secret	POC_SECRET_*	sites/legacy-protected, sites/attach-protected, sites/diag-secret-literal	YES	synthetic secret-shaped strings; never valid credentials	NO
+synthetic-sentinel-positive	POC_SENTINEL_POS_*	sites/single-en, sites/multi-en-ja	YES	surface coverage markers; must appear on their surface	NO
+synthetic-sentinel-negative	POC_SENTINEL_NEG_*	sites/legacy-protected, sites/attach-protected	YES	protected leak markers; must not appear on public surfaces	NO
+synthetic-asset	SVG/PDF	fixtures/sites/*	YES	deterministic synthetic image and PDF bytes	NO
+synthetic-ciphertext	base64	sites/legacy-protected, sites/router-*	YES	deterministic non-plaintext blob; no decryption key exists	NO
+fixture-metadata	fixture.json	fixtures/sites/*	YES	build instant, locale and profile metadata	NO
+authority-copy	issue comments	authority/owner-comments/	NO	read-only copies of public Owner decision comments	NO
+authority-copy	TSV rows	authority/authority-rows.tsv	NO	read-only extracted rows from frozen research commits	NO

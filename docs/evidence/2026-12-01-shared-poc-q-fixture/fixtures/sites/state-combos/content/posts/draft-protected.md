@@ -1,0 +1,14 @@
+---
+title: "Draft Protected"
+published: 2026-11-01T00:00:00Z
+draft: true
+encrypted: true
+password: "POC_SECRET_COMBO_DRAFT"
+description: "POC_SENTINEL_NEG_DESCRIPTION"
+id: "combo-draft-protected"
+slug: "draft-protected"
+---
+
+POC_SENTINEL_NEG_BODY_COMBO_DRAFT
+
+ybeAtKsBZ7SuudLJzPE0jmKdFZWIamK4hlQJk4qU4CzJt4C0qwFntK650snM8TSOYp0VlYhqYriGVAmTipTgLMm3gLSrAWe0rrnSyczxNI5inRWViGpiuIZUCZOKlOAsybeAtKsBZ7SuudLJzPE0jmKdFZWIamK4hlQJk4qU4CzJt4C0qwFntK650snM8TSOYp0VlYhqYriGVAmTipTgLMm3gLSrAWe0rrnSyczxNI5inRWViGpiuIZUCZOKlOAsybeAtKsBZ7SuudLJzPE0jmKdFZWIamK4hlQJk4qU4CzJt4C0qwFntK650snM8TSOYp0VlYhqYriGVAmTipTgLA==

@@ -1,0 +1,6 @@
+task_id	task	allowed_paths	key	expected_diff
+AGT-01	change site title	suntory.yaml	site.title	exactly one config line changed; no secret echo; deterministic
+AGT-02	add a locale	suntory.yaml, content/<new-locale>/	site.locales	new locale dir and config entry only; no rewrite of existing content
+AGT-03	toggle a feature	suntory.yaml	features.<name>	one boolean changed; disabled feature produces zero artifacts
+AGT-04	adjust a menu	content/data/menu.yaml	items	menu file only; no route or content rewrite
+AGT-05	update a config key	suntory.yaml	site.*	one key changed; validation deterministic; no secret echo

@@ -1,0 +1,19 @@
+# Synthetic Q-FIXTURE site configuration (fixture dialect; not a final schema).
+site:
+  title: "Q-Fixture Upgrade"
+  base: "/"
+  defaultLocale: "en"
+  locales: [en]
+  timezone: UTC
+content:
+  root: "content"
+features:
+  comments: false
+  analytics: false
+  gallery: false
+  music: false
+removed:
+  music:
+    enable: true
+  gallery:
+    enable: true

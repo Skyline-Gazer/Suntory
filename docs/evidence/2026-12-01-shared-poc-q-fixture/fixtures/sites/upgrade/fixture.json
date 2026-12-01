@@ -1,0 +1,24 @@
+{
+  "base": "/",
+  "build_instant": "2026-12-01T00:00:00Z",
+  "default_locale": "en",
+  "expected_changed": [
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "expected_unchanged": [
+    "content",
+    "suntory.yaml",
+    "public",
+    "src"
+  ],
+  "fixture_id": "SITE-UPGRADE",
+  "locales": [
+    "en"
+  ],
+  "profile": "upgrade",
+  "removed_keys": [
+    "removed.music.enable",
+    "removed.gallery.enable"
+  ]
+}

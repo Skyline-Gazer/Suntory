@@ -1,0 +1,823 @@
+PASS	manifest.rows	rows=142
+PASS	manifest.unique_ids	duplicates=0
+PASS	outcomes.rows	rows=476
+PASS	outcomes.unique_ids	duplicates=0
+PASS	outcomes.known_fixtures	every outcome names a manifest fixture
+PASS	outcomes.non_site_coverage	missing=[]
+PASS	outcomes.authority_known	unknown=[]
+PASS	outcomes.status_vocabulary	APPROVED/CANDIDATE/CONFLICT only
+PASS	outcomes.expectation_vocabulary	declared expectation vocabulary only
+PASS	manifest.gate_known	unknown=[]
+PASS	gates.required_present	all Shared PoC gates listed
+PASS	manifest.path[SITE-SINGLE-EN]	sites/single-en
+PASS	manifest.path[SITE-MULTI-EN-JA]	sites/multi-en-ja
+PASS	manifest.path[SITE-MULTI-DEFAULT-JA]	sites/multi-default-ja
+PASS	manifest.path[SITE-BASE-BLOG]	sites/base-blog
+PASS	manifest.path[SITE-CJK-ZH-JA]	sites/cjk-zh-ja
+PASS	manifest.path[SITE-LEGACY-PROTECTED]	sites/legacy-protected
+PASS	manifest.path[SITE-ATTACH-OK]	sites/attach-ok
+PASS	manifest.path[SITE-ATTACH-TRAVERSAL]	sites/attach-traversal
+PASS	manifest.path[SITE-ATTACH-ABSOLUTE]	sites/attach-absolute
+PASS	manifest.path[SITE-ATTACH-ENCODED]	sites/attach-encoded
+PASS	manifest.path[SITE-ATTACH-SYMLINK-OUT]	sites/attach-symlink-out
+PASS	manifest.path[SITE-ATTACH-SYMLINK-IN]	sites/attach-symlink-in
+PASS	manifest.path[SITE-ATTACH-ROOT-SYMLINK]	sites/attach-root-symlink
+PASS	manifest.path[SITE-ATTACH-PROTECTED]	sites/attach-protected
+PASS	manifest.path[SITE-TRANS-V1]	sites/trans-v1
+PASS	manifest.path[SITE-TRANS-V2]	sites/trans-v2
+PASS	manifest.path[SITE-TRANS-V3]	sites/trans-v3
+PASS	manifest.path[SITE-UPGRADE]	sites/upgrade
+PASS	manifest.path[SITE-ROUTER-A]	sites/router-a
+PASS	manifest.path[SITE-ROUTER-B]	sites/router-b
+PASS	manifest.path[SITE-ROUTER-C]	sites/router-c
+PASS	manifest.path[SITE-ROUTER-D]	sites/router-d
+PASS	manifest.path[SITE-SCALE-300]	sites/scale-300
+PASS	manifest.path[SITE-AGENT-BASE]	sites/agent-base
+PASS	manifest.path[SITE-STATE-COMBOS]	sites/state-combos
+PASS	manifest.path[SITE-NEG-TAX-COLLISION]	sites/neg-tax-collision
+PASS	manifest.path[SITE-NEG-TAX-RESERVED]	sites/neg-tax-reserved
+PASS	manifest.path[SITE-TAX-EMPTY]	sites/tax-empty
+PASS	manifest.path[SITE-NEG-DUP-SLUG]	sites/neg-dup-slug
+PASS	manifest.path[SITE-NEG-DUP-ID]	sites/neg-dup-id
+PASS	manifest.path[SITE-NEG-RESERVED-SLUG]	sites/neg-reserved-slug
+PASS	manifest.path[SITE-NEG-CROSS-LOCALE-SLUG]	sites/neg-cross-locale-slug
+PASS	manifest.path[SITE-DIAG-UNKNOWN-CONFIG-KEY]	sites/diag-unknown-config-key
+PASS	manifest.path[SITE-DIAG-BAD-YAML]	sites/diag-bad-yaml
+PASS	manifest.path[SITE-DIAG-DEPRECATED-KEY]	sites/diag-deprecated-key
+PASS	manifest.path[SITE-DIAG-SECRET-LITERAL]	sites/diag-secret-literal
+PASS	manifest.path[SITE-DIAG-MISSING-ROOT]	sites/diag-missing-root
+PASS	manifest.path[SITE-DIAG-EMPTY-ROOT]	sites/diag-empty-root
+PASS	manifest.path[SITE-DIAG-DUPLICATE-LOCALE]	sites/diag-duplicate-locale
+PASS	manifest.path[SITE-DIAG-UPPERCASE-LOCALE]	sites/diag-uppercase-locale
+PASS	manifest.path[SITE-DIAG-INVALID-FRONTMATTER]	sites/diag-invalid-frontmatter
+PASS	manifest.path[SITE-DIAG-UNKNOWN-FRONTMATTER]	sites/diag-unknown-frontmatter
+PASS	manifest.path[SITE-DIAG-MISSING-SCHEMA]	sites/diag-missing-schema
+PASS	manifest.path[SITE-DIAG-UNREADABLE]	sites/diag-unreadable
+PASS	manifest.path[SITE-DIAG-BAD-CLI-ARGS]	sites/diag-bad-cli-args
+PASS	manifest.path[SITE-DIAG-SYMLINK-CONTENT]	sites/diag-symlink-content
+PASS	manifest.path[FX-LANG-SINGLE]	sites/single-en
+PASS	manifest.path[FX-LANG-MULTI-PREFIX]	sites/multi-en-ja
+PASS	manifest.path[FX-LANG-DEFAULT-JA]	sites/multi-default-ja
+PASS	manifest.path[FX-LANG-PARTIAL]	sites/multi-en-ja/content/en/posts/en-only.md
+PASS	manifest.path[FX-LANG-ORPHAN]	sites/multi-en-ja/content/ja/posts/ja-orphan.md
+PASS	manifest.path[FX-LANG-CROSS-SLUG]	sites/neg-cross-locale-slug
+PASS	manifest.path[FX-LANG-BASE]	sites/base-blog
+PASS	manifest.path[FX-CONTENT-SINGLE-FILE]	sites/single-en/content/posts/hello-world.md
+PASS	manifest.path[FX-CONTENT-PAGE-BUNDLE]	sites/single-en/content/posts/bundle-post
+PASS	manifest.path[FX-CONTENT-NESTED]	sites/single-en/content/posts/nested
+PASS	manifest.path[FX-ID-DECLARED-STABLE]	sites/multi-en-ja/content/en/posts/feed-declared.md
+PASS	manifest.path[FX-ID-SLUG-EDIT]	sites/trans-v2/content/posts/alpha.md
+PASS	manifest.path[FX-ID-FILE-MOVE]	sites/trans-v3/content/posts/epsilon.md
+PASS	manifest.path[FX-ID-DUP-DECLARED]	sites/neg-dup-id
+PASS	manifest.path[FX-ID-DUP-SLUG]	sites/neg-dup-slug
+PASS	manifest.path[FX-ID-RESERVED-SLUG]	sites/neg-reserved-slug
+PASS	manifest.path[FX-TAX-SHARED]	sites/multi-en-ja/content/data/taxonomies.yaml
+PASS	manifest.path[FX-TAX-JA-ONLY]	sites/multi-en-ja/content/data/taxonomies.yaml
+PASS	manifest.path[FX-TAX-FREE]	sites/multi-en-ja/content/en/posts/hello-world.md
+PASS	manifest.path[FX-TAX-COLLISION]	sites/neg-tax-collision
+PASS	manifest.path[FX-TAX-RESERVED]	sites/neg-tax-reserved
+PASS	manifest.path[FX-TAX-EMPTY]	sites/tax-empty
+PASS	manifest.path[FX-MARKDOWN-EXT]	sites/single-en/content/posts/markdown-extensions.md
+PASS	manifest.path[FX-CJK]	sites/cjk-zh-ja
+PASS	manifest.path[FX-CJK-XML]	sites/multi-en-ja/content/en/posts/xml-escape.md
+PASS	manifest.path[FX-STATE-PUBLIC]	sites/single-en/content/posts/hello-world.md
+PASS	manifest.path[FX-STATE-UNLISTED]	sites/single-en/content/posts/unlisted-post.md
+PASS	manifest.path[FX-STATE-NOINDEX]	sites/single-en/content/posts/noindex-post.md
+PASS	manifest.path[FX-STATE-PRIVATE]	sites/single-en/content/posts/private-post.md
+PASS	manifest.path[FX-STATE-DRAFT]	sites/single-en/content/posts/draft-post.md
+PASS	manifest.path[FX-STATE-SCHEDULED]	sites/single-en/content/posts/scheduled-post.md
+PASS	manifest.path[FX-STATE-EXPIRED]	sites/single-en/content/posts/expired-post.md
+PASS	manifest.path[FX-STATE-INVALID]	sites/diag-invalid-frontmatter
+PASS	manifest.path[FX-STATE-UNKNOWN]	sites/diag-unknown-frontmatter
+PASS	manifest.path[FX-STATE-DRAFT-PROTECTED]	sites/state-combos/content/posts/draft-protected.md
+PASS	manifest.path[FX-STATE-FUTURE-UNLISTED]	sites/state-combos/content/posts/future-unlisted.md
+PASS	manifest.path[FX-STATE-NOINDEX-PROTECTED]	sites/state-combos/content/posts/noindex-protected.md
+PASS	manifest.path[FX-STATE-PRIVATE-DRAFT]	sites/state-combos/content/posts/private-draft.md
+PASS	manifest.path[FX-STATE-EXPIRED-PROTECTED]	sites/state-combos/content/posts/expired-protected.md
+PASS	manifest.path[FX-STATE-INVALID-COMBO]	sites/state-combos/content/posts/invalid-combo.md
+PASS	manifest.path[FX-STATE-UNKNOWN-COMBO]	sites/state-combos/content/posts/unknown-combo.md
+PASS	manifest.path[FX-LEGACY-ARTICLE]	sites/legacy-protected/content/posts/legacy-encrypted.md
+PASS	manifest.path[FX-LEGACY-GALLERY]	sites/legacy-protected/content/albums/legacy-gallery
+PASS	manifest.path[FX-LEGACY-ATTACHMENT]	sites/legacy-protected/content/posts/legacy-attachment
+PASS	manifest.path[FX-ATTACH-OK]	sites/attach-ok/content/posts/ok
+PASS	manifest.path[FX-ATTACH-TRAVERSAL]	sites/attach-traversal
+PASS	manifest.path[FX-ATTACH-ABSOLUTE]	sites/attach-absolute
+PASS	manifest.path[FX-ATTACH-ENCODED]	sites/attach-encoded
+PASS	manifest.path[FX-ATTACH-SYMLINK-OUT]	sites/attach-symlink-out
+PASS	manifest.path[FX-ATTACH-SYMLINK-IN]	sites/attach-symlink-in
+PASS	manifest.path[FX-ATTACH-ROOT-SYMLINK]	sites/attach-root-symlink
+PASS	manifest.path[FX-ATTACH-PROTECTED]	sites/attach-protected
+PASS	manifest.path[FX-BASE-URLS]	sites/base-blog
+PASS	manifest.path[FX-FEED-STABLE-ID]	sites/multi-en-ja/content/en/posts/feed-declared.md
+PASS	manifest.path[FX-FEED-FALLBACK-ID]	sites/multi-en-ja/content/en/posts/feed-fallback.md
+PASS	manifest.path[FX-FEED-RENAME]	sites/trans-v2/content/posts/alpha.md
+PASS	manifest.path[FX-FEED-MOVE]	sites/trans-v3/content/posts/epsilon.md
+PASS	manifest.path[FX-FEED-COLLISION]	sites/neg-dup-id
+PASS	manifest.path[FX-TRANS-V1]	sites/trans-v1
+PASS	manifest.path[FX-TRANS-V2]	sites/trans-v2
+PASS	manifest.path[FX-TRANS-V3]	sites/trans-v3
+PASS	manifest.path[FX-DETERMINISM]	sites/multi-en-ja
+PASS	manifest.path[FX-CACHE-CORRUPT]	sites/multi-en-ja
+PASS	manifest.path[FX-INCREMENTAL-DEFAULT]	sites/multi-en-ja
+PASS	manifest.path[FX-CFG-UNKNOWN-KEY]	sites/diag-unknown-config-key/suntory.yaml
+PASS	manifest.path[FX-CFG-BAD-YAML]	sites/diag-bad-yaml/suntory.yaml
+PASS	manifest.path[FX-CFG-DEPRECATED-KEY]	sites/diag-deprecated-key/suntory.yaml
+PASS	manifest.path[FX-CFG-SECRET-LITERAL]	sites/diag-secret-literal/suntory.yaml
+PASS	manifest.path[FX-CFG-MISSING-ROOT]	sites/diag-missing-root
+PASS	manifest.path[FX-CFG-EMPTY-ROOT]	sites/diag-empty-root
+PASS	manifest.path[FX-CFG-DUP-LOCALE]	sites/diag-duplicate-locale/suntory.yaml
+PASS	manifest.path[FX-CFG-UPPER-LOCALE]	sites/diag-uppercase-locale/suntory.yaml
+PASS	manifest.path[FX-CFG-MISSING-SCHEMA]	sites/diag-missing-schema
+PASS	manifest.path[FX-CFG-UNREADABLE]	sites/diag-unreadable
+PASS	manifest.path[FX-CFG-BAD-ARGS]	sites/diag-bad-cli-args
+PASS	manifest.path[FX-CFG-SYMLINK-CONTENT]	sites/diag-symlink-content
+PASS	manifest.path[FX-SECRET-SYNTHETIC]	sites/legacy-protected
+PASS	manifest.path[FX-SENTINEL-SURFACES]	sites/single-en/content/posts/hello-world.md
+PASS	manifest.path[FX-SENTINEL-NEGATIVE]	sites/legacy-protected
+PASS	manifest.path[FX-UPGRADE-USER-DATA]	sites/upgrade
+PASS	manifest.path[FX-UPGRADE-REMOVED-KEY]	sites/upgrade/suntory.yaml
+PASS	manifest.path[FX-UPGRADE-ROLLBACK]	sites/upgrade
+PASS	manifest.path[FX-AGENT-BASE]	sites/agent-base
+PASS	manifest.path[FX-AGENT-TITLE]	sites/agent-base
+PASS	manifest.path[FX-AGENT-LOCALE]	sites/agent-base
+PASS	manifest.path[FX-AGENT-FEATURE]	sites/agent-base
+PASS	manifest.path[FX-AGENT-MENU]	sites/agent-base
+PASS	manifest.path[FX-AGENT-CONFIG]	sites/agent-base
+PASS	manifest.path[FX-MATRIX-AGENT-TASKS]	matrices/agent-tasks.tsv
+PASS	manifest.path[FX-MATRIX-SEARCH-QUERIES]	matrices/search-queries.tsv
+PASS	manifest.path[FX-MATRIX-SENTINELS]	matrices/surface-sentinels.tsv
+PASS	manifest.path[FX-SCALE-300]	sites/scale-300
+PASS	manifest.path[FX-ROUTER-A]	sites/router-a
+PASS	manifest.path[FX-ROUTER-B]	sites/router-b
+PASS	manifest.path[FX-ROUTER-C]	sites/router-c
+PASS	manifest.path[FX-ROUTER-D]	sites/router-d
+PASS	manifest.path_safe	bad=[]
+PASS	fixtures.no_undeclared	undeclared=[]
+PASS	state.surfaces[FX-STATE-PUBLIC]	surfaces=20
+PASS	state.surfaces[FX-STATE-UNLISTED]	surfaces=20
+PASS	state.surfaces[FX-STATE-NOINDEX]	surfaces=20
+PASS	state.surfaces[FX-STATE-PRIVATE]	surfaces=20
+PASS	state.surfaces[FX-STATE-DRAFT]	surfaces=20
+PASS	state.surfaces[FX-STATE-SCHEDULED]	surfaces=20
+PASS	state.surfaces[FX-STATE-EXPIRED]	surfaces=20
+PASS	state.surfaces[FX-STATE-INVALID]	surfaces=20
+PASS	state.surfaces[FX-STATE-UNKNOWN]	surfaces=20
+PASS	state.surfaces[FX-STATE-DRAFT-PROTECTED]	surfaces=20
+PASS	state.surfaces[FX-STATE-FUTURE-UNLISTED]	surfaces=20
+PASS	state.surfaces[FX-STATE-NOINDEX-PROTECTED]	surfaces=20
+PASS	state.surfaces[FX-STATE-PRIVATE-DRAFT]	surfaces=20
+PASS	state.surfaces[FX-STATE-EXPIRED-PROTECTED]	surfaces=20
+PASS	state.surfaces[FX-STATE-INVALID-COMBO]	surfaces=20
+PASS	state.surfaces[FX-STATE-UNKNOWN-COMBO]	surfaces=20
+PASS	authority.unique_refs	rows=108
+PASS	candidates.od05	ICR-OD-05 candidate scenarios
+PASS	candidates.od08	ICR-OD-08 candidate scenarios
+PASS	candidates.od10	ICR-OD-10 candidate scenarios
+PASS	site.config[single-en]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/single-en/suntory.yaml
+PASS	site.meta[single-en]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/single-en/fixture.json
+PASS	site.meta_id[single-en]	SITE-SINGLE-EN == SITE-SINGLE-EN
+PASS	site.build_instant[single-en]	2026-12-01T00:00:00Z
+PASS	site.config[multi-en-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-en-ja/suntory.yaml
+PASS	site.meta[multi-en-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-en-ja/fixture.json
+PASS	site.meta_id[multi-en-ja]	SITE-MULTI-EN-JA == SITE-MULTI-EN-JA
+PASS	site.build_instant[multi-en-ja]	2026-12-01T00:00:00Z
+PASS	site.config[multi-default-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-default-ja/suntory.yaml
+PASS	site.meta[multi-default-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-default-ja/fixture.json
+PASS	site.meta_id[multi-default-ja]	SITE-MULTI-DEFAULT-JA == SITE-MULTI-DEFAULT-JA
+PASS	site.build_instant[multi-default-ja]	2026-12-01T00:00:00Z
+PASS	site.config[base-blog]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/base-blog/suntory.yaml
+PASS	site.meta[base-blog]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/base-blog/fixture.json
+PASS	site.meta_id[base-blog]	SITE-BASE-BLOG == SITE-BASE-BLOG
+PASS	site.build_instant[base-blog]	2026-12-01T00:00:00Z
+PASS	site.config[cjk-zh-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/cjk-zh-ja/suntory.yaml
+PASS	site.meta[cjk-zh-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/cjk-zh-ja/fixture.json
+PASS	site.meta_id[cjk-zh-ja]	SITE-CJK-ZH-JA == SITE-CJK-ZH-JA
+PASS	site.build_instant[cjk-zh-ja]	2026-12-01T00:00:00Z
+PASS	site.config[legacy-protected]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/legacy-protected/suntory.yaml
+PASS	site.meta[legacy-protected]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/legacy-protected/fixture.json
+PASS	site.meta_id[legacy-protected]	SITE-LEGACY-PROTECTED == SITE-LEGACY-PROTECTED
+PASS	site.build_instant[legacy-protected]	2026-12-01T00:00:00Z
+PASS	site.config[attach-ok]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-ok/suntory.yaml
+PASS	site.meta[attach-ok]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-ok/fixture.json
+PASS	site.meta_id[attach-ok]	SITE-ATTACH-OK == SITE-ATTACH-OK
+PASS	site.build_instant[attach-ok]	2026-12-01T00:00:00Z
+PASS	site.config[attach-traversal]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-traversal/suntory.yaml
+PASS	site.meta[attach-traversal]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-traversal/fixture.json
+PASS	site.meta_id[attach-traversal]	SITE-ATTACH-TRAVERSAL == SITE-ATTACH-TRAVERSAL
+PASS	site.build_instant[attach-traversal]	2026-12-01T00:00:00Z
+PASS	site.config[attach-absolute]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-absolute/suntory.yaml
+PASS	site.meta[attach-absolute]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-absolute/fixture.json
+PASS	site.meta_id[attach-absolute]	SITE-ATTACH-ABSOLUTE == SITE-ATTACH-ABSOLUTE
+PASS	site.build_instant[attach-absolute]	2026-12-01T00:00:00Z
+PASS	site.config[attach-encoded]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-encoded/suntory.yaml
+PASS	site.meta[attach-encoded]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-encoded/fixture.json
+PASS	site.meta_id[attach-encoded]	SITE-ATTACH-ENCODED == SITE-ATTACH-ENCODED
+PASS	site.build_instant[attach-encoded]	2026-12-01T00:00:00Z
+PASS	site.config[attach-symlink-out]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-symlink-out/suntory.yaml
+PASS	site.meta[attach-symlink-out]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-symlink-out/fixture.json
+PASS	site.meta_id[attach-symlink-out]	SITE-ATTACH-SYMLINK-OUT == SITE-ATTACH-SYMLINK-OUT
+PASS	site.build_instant[attach-symlink-out]	2026-12-01T00:00:00Z
+PASS	site.config[attach-symlink-in]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-symlink-in/suntory.yaml
+PASS	site.meta[attach-symlink-in]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-symlink-in/fixture.json
+PASS	site.meta_id[attach-symlink-in]	SITE-ATTACH-SYMLINK-IN == SITE-ATTACH-SYMLINK-IN
+PASS	site.build_instant[attach-symlink-in]	2026-12-01T00:00:00Z
+PASS	site.config[attach-root-symlink]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-root-symlink/suntory.yaml
+PASS	site.meta[attach-root-symlink]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-root-symlink/fixture.json
+PASS	site.meta_id[attach-root-symlink]	SITE-ATTACH-ROOT-SYMLINK == SITE-ATTACH-ROOT-SYMLINK
+PASS	site.build_instant[attach-root-symlink]	2026-12-01T00:00:00Z
+PASS	site.config[attach-protected]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-protected/suntory.yaml
+PASS	site.meta[attach-protected]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-protected/fixture.json
+PASS	site.meta_id[attach-protected]	SITE-ATTACH-PROTECTED == SITE-ATTACH-PROTECTED
+PASS	site.build_instant[attach-protected]	2026-12-01T00:00:00Z
+PASS	site.config[trans-v1]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v1/suntory.yaml
+PASS	site.meta[trans-v1]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v1/fixture.json
+PASS	site.meta_id[trans-v1]	SITE-TRANS-V1 == SITE-TRANS-V1
+PASS	site.build_instant[trans-v1]	2026-12-01T00:00:00Z
+PASS	site.config[trans-v2]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v2/suntory.yaml
+PASS	site.meta[trans-v2]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v2/fixture.json
+PASS	site.meta_id[trans-v2]	SITE-TRANS-V2 == SITE-TRANS-V2
+PASS	site.build_instant[trans-v2]	2026-12-01T00:00:00Z
+PASS	site.config[trans-v3]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v3/suntory.yaml
+PASS	site.meta[trans-v3]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v3/fixture.json
+PASS	site.meta_id[trans-v3]	SITE-TRANS-V3 == SITE-TRANS-V3
+PASS	site.build_instant[trans-v3]	2026-12-01T00:00:00Z
+PASS	site.config[upgrade]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/upgrade/suntory.yaml
+PASS	site.meta[upgrade]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/upgrade/fixture.json
+PASS	site.meta_id[upgrade]	SITE-UPGRADE == SITE-UPGRADE
+PASS	site.build_instant[upgrade]	2026-12-01T00:00:00Z
+PASS	site.config[router-a]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-a/suntory.yaml
+PASS	site.meta[router-a]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-a/fixture.json
+PASS	site.meta_id[router-a]	SITE-ROUTER-A == SITE-ROUTER-A
+PASS	site.build_instant[router-a]	2026-12-01T00:00:00Z
+PASS	site.config[router-b]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-b/suntory.yaml
+PASS	site.meta[router-b]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-b/fixture.json
+PASS	site.meta_id[router-b]	SITE-ROUTER-B == SITE-ROUTER-B
+PASS	site.build_instant[router-b]	2026-12-01T00:00:00Z
+PASS	site.config[router-c]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-c/suntory.yaml
+PASS	site.meta[router-c]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-c/fixture.json
+PASS	site.meta_id[router-c]	SITE-ROUTER-C == SITE-ROUTER-C
+PASS	site.build_instant[router-c]	2026-12-01T00:00:00Z
+PASS	site.config[router-d]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-d/suntory.yaml
+PASS	site.meta[router-d]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-d/fixture.json
+PASS	site.meta_id[router-d]	SITE-ROUTER-D == SITE-ROUTER-D
+PASS	site.build_instant[router-d]	2026-12-01T00:00:00Z
+PASS	site.config[scale-300]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/scale-300/suntory.yaml
+PASS	site.meta[scale-300]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/scale-300/fixture.json
+PASS	site.meta_id[scale-300]	SITE-SCALE-300 == SITE-SCALE-300
+PASS	site.build_instant[scale-300]	2026-12-01T00:00:00Z
+PASS	site.config[agent-base]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/agent-base/suntory.yaml
+PASS	site.meta[agent-base]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/agent-base/fixture.json
+PASS	site.meta_id[agent-base]	SITE-AGENT-BASE == SITE-AGENT-BASE
+PASS	site.build_instant[agent-base]	2026-12-01T00:00:00Z
+PASS	site.config[state-combos]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/state-combos/suntory.yaml
+PASS	site.meta[state-combos]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/state-combos/fixture.json
+PASS	site.meta_id[state-combos]	SITE-STATE-COMBOS == SITE-STATE-COMBOS
+PASS	site.build_instant[state-combos]	2026-12-01T00:00:00Z
+PASS	site.config[neg-tax-collision]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-tax-collision/suntory.yaml
+PASS	site.meta[neg-tax-collision]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-tax-collision/fixture.json
+PASS	site.meta_id[neg-tax-collision]	SITE-NEG-TAX-COLLISION == SITE-NEG-TAX-COLLISION
+PASS	site.build_instant[neg-tax-collision]	2026-12-01T00:00:00Z
+PASS	site.config[neg-tax-reserved]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-tax-reserved/suntory.yaml
+PASS	site.meta[neg-tax-reserved]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-tax-reserved/fixture.json
+PASS	site.meta_id[neg-tax-reserved]	SITE-NEG-TAX-RESERVED == SITE-NEG-TAX-RESERVED
+PASS	site.build_instant[neg-tax-reserved]	2026-12-01T00:00:00Z
+PASS	site.config[tax-empty]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/tax-empty/suntory.yaml
+PASS	site.meta[tax-empty]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/tax-empty/fixture.json
+PASS	site.meta_id[tax-empty]	SITE-TAX-EMPTY == SITE-TAX-EMPTY
+PASS	site.build_instant[tax-empty]	2026-12-01T00:00:00Z
+PASS	site.config[neg-dup-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-dup-slug/suntory.yaml
+PASS	site.meta[neg-dup-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-dup-slug/fixture.json
+PASS	site.meta_id[neg-dup-slug]	SITE-NEG-DUP-SLUG == SITE-NEG-DUP-SLUG
+PASS	site.build_instant[neg-dup-slug]	2026-12-01T00:00:00Z
+PASS	site.config[neg-dup-id]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-dup-id/suntory.yaml
+PASS	site.meta[neg-dup-id]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-dup-id/fixture.json
+PASS	site.meta_id[neg-dup-id]	SITE-NEG-DUP-ID == SITE-NEG-DUP-ID
+PASS	site.build_instant[neg-dup-id]	2026-12-01T00:00:00Z
+PASS	site.config[neg-reserved-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-reserved-slug/suntory.yaml
+PASS	site.meta[neg-reserved-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-reserved-slug/fixture.json
+PASS	site.meta_id[neg-reserved-slug]	SITE-NEG-RESERVED-SLUG == SITE-NEG-RESERVED-SLUG
+PASS	site.build_instant[neg-reserved-slug]	2026-12-01T00:00:00Z
+PASS	site.config[neg-cross-locale-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-cross-locale-slug/suntory.yaml
+PASS	site.meta[neg-cross-locale-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-cross-locale-slug/fixture.json
+PASS	site.meta_id[neg-cross-locale-slug]	SITE-NEG-CROSS-LOCALE-SLUG == SITE-NEG-CROSS-LOCALE-SLUG
+PASS	site.build_instant[neg-cross-locale-slug]	2026-12-01T00:00:00Z
+PASS	site.config[diag-unknown-config-key]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-unknown-config-key/suntory.yaml
+PASS	site.meta[diag-unknown-config-key]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-unknown-config-key/fixture.json
+PASS	site.meta_id[diag-unknown-config-key]	SITE-DIAG-UNKNOWN-CONFIG-KEY == SITE-DIAG-UNKNOWN-CONFIG-KEY
+PASS	site.build_instant[diag-unknown-config-key]	2026-12-01T00:00:00Z
+PASS	site.config[diag-bad-yaml]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-bad-yaml/suntory.yaml
+PASS	site.meta[diag-bad-yaml]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-bad-yaml/fixture.json
+PASS	site.meta_id[diag-bad-yaml]	SITE-DIAG-BAD-YAML == SITE-DIAG-BAD-YAML
+PASS	site.build_instant[diag-bad-yaml]	2026-12-01T00:00:00Z
+PASS	site.config[diag-deprecated-key]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-deprecated-key/suntory.yaml
+PASS	site.meta[diag-deprecated-key]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-deprecated-key/fixture.json
+PASS	site.meta_id[diag-deprecated-key]	SITE-DIAG-DEPRECATED-KEY == SITE-DIAG-DEPRECATED-KEY
+PASS	site.build_instant[diag-deprecated-key]	2026-12-01T00:00:00Z
+PASS	site.config[diag-secret-literal]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-secret-literal/suntory.yaml
+PASS	site.meta[diag-secret-literal]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-secret-literal/fixture.json
+PASS	site.meta_id[diag-secret-literal]	SITE-DIAG-SECRET-LITERAL == SITE-DIAG-SECRET-LITERAL
+PASS	site.build_instant[diag-secret-literal]	2026-12-01T00:00:00Z
+PASS	site.config[diag-missing-root]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-missing-root/suntory.yaml
+PASS	site.meta[diag-missing-root]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-missing-root/fixture.json
+PASS	site.meta_id[diag-missing-root]	SITE-DIAG-MISSING-ROOT == SITE-DIAG-MISSING-ROOT
+PASS	site.build_instant[diag-missing-root]	2026-12-01T00:00:00Z
+PASS	site.config[diag-empty-root]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-empty-root/suntory.yaml
+PASS	site.meta[diag-empty-root]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-empty-root/fixture.json
+PASS	site.meta_id[diag-empty-root]	SITE-DIAG-EMPTY-ROOT == SITE-DIAG-EMPTY-ROOT
+PASS	site.build_instant[diag-empty-root]	2026-12-01T00:00:00Z
+PASS	site.config[diag-duplicate-locale]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-duplicate-locale/suntory.yaml
+PASS	site.meta[diag-duplicate-locale]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-duplicate-locale/fixture.json
+PASS	site.meta_id[diag-duplicate-locale]	SITE-DIAG-DUPLICATE-LOCALE == SITE-DIAG-DUPLICATE-LOCALE
+PASS	site.build_instant[diag-duplicate-locale]	2026-12-01T00:00:00Z
+PASS	site.config[diag-uppercase-locale]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-uppercase-locale/suntory.yaml
+PASS	site.meta[diag-uppercase-locale]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-uppercase-locale/fixture.json
+PASS	site.meta_id[diag-uppercase-locale]	SITE-DIAG-UPPERCASE-LOCALE == SITE-DIAG-UPPERCASE-LOCALE
+PASS	site.build_instant[diag-uppercase-locale]	2026-12-01T00:00:00Z
+PASS	site.config[diag-invalid-frontmatter]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-invalid-frontmatter/suntory.yaml
+PASS	site.meta[diag-invalid-frontmatter]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-invalid-frontmatter/fixture.json
+PASS	site.meta_id[diag-invalid-frontmatter]	SITE-DIAG-INVALID-FRONTMATTER == SITE-DIAG-INVALID-FRONTMATTER
+PASS	site.build_instant[diag-invalid-frontmatter]	2026-12-01T00:00:00Z
+PASS	site.config[diag-unknown-frontmatter]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-unknown-frontmatter/suntory.yaml
+PASS	site.meta[diag-unknown-frontmatter]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-unknown-frontmatter/fixture.json
+PASS	site.meta_id[diag-unknown-frontmatter]	SITE-DIAG-UNKNOWN-FRONTMATTER == SITE-DIAG-UNKNOWN-FRONTMATTER
+PASS	site.build_instant[diag-unknown-frontmatter]	2026-12-01T00:00:00Z
+PASS	site.config[diag-missing-schema]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-missing-schema/suntory.yaml
+PASS	site.meta[diag-missing-schema]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-missing-schema/fixture.json
+PASS	site.meta_id[diag-missing-schema]	SITE-DIAG-MISSING-SCHEMA == SITE-DIAG-MISSING-SCHEMA
+PASS	site.build_instant[diag-missing-schema]	2026-12-01T00:00:00Z
+PASS	site.config[diag-unreadable]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-unreadable/suntory.yaml
+PASS	site.meta[diag-unreadable]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-unreadable/fixture.json
+PASS	site.meta_id[diag-unreadable]	SITE-DIAG-UNREADABLE == SITE-DIAG-UNREADABLE
+PASS	site.build_instant[diag-unreadable]	2026-12-01T00:00:00Z
+PASS	site.config[diag-bad-cli-args]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-bad-cli-args/suntory.yaml
+PASS	site.meta[diag-bad-cli-args]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-bad-cli-args/fixture.json
+PASS	site.meta_id[diag-bad-cli-args]	SITE-DIAG-BAD-CLI-ARGS == SITE-DIAG-BAD-CLI-ARGS
+PASS	site.build_instant[diag-bad-cli-args]	2026-12-01T00:00:00Z
+PASS	site.config[diag-symlink-content]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-symlink-content/suntory.yaml
+PASS	site.meta[diag-symlink-content]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-symlink-content/fixture.json
+PASS	site.meta_id[diag-symlink-content]	SITE-DIAG-SYMLINK-CONTENT == SITE-DIAG-SYMLINK-CONTENT
+PASS	site.build_instant[diag-symlink-content]	2026-12-01T00:00:00Z
+PASS	site.config[single-en]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/single-en/suntory.yaml
+PASS	site.meta[single-en]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/single-en/fixture.json
+PASS	site.meta_id[single-en]	SITE-SINGLE-EN == SITE-SINGLE-EN
+PASS	site.build_instant[single-en]	2026-12-01T00:00:00Z
+PASS	site.config[multi-en-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-en-ja/suntory.yaml
+PASS	site.meta[multi-en-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-en-ja/fixture.json
+PASS	site.meta_id[multi-en-ja]	SITE-MULTI-EN-JA == SITE-MULTI-EN-JA
+PASS	site.build_instant[multi-en-ja]	2026-12-01T00:00:00Z
+PASS	site.config[multi-default-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-default-ja/suntory.yaml
+PASS	site.meta[multi-default-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-default-ja/fixture.json
+PASS	site.meta_id[multi-default-ja]	SITE-MULTI-DEFAULT-JA == SITE-MULTI-DEFAULT-JA
+PASS	site.build_instant[multi-default-ja]	2026-12-01T00:00:00Z
+PASS	site.config[neg-cross-locale-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-cross-locale-slug/suntory.yaml
+PASS	site.meta[neg-cross-locale-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-cross-locale-slug/fixture.json
+PASS	site.meta_id[neg-cross-locale-slug]	SITE-NEG-CROSS-LOCALE-SLUG == SITE-NEG-CROSS-LOCALE-SLUG
+PASS	site.build_instant[neg-cross-locale-slug]	2026-12-01T00:00:00Z
+PASS	site.config[base-blog]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/base-blog/suntory.yaml
+PASS	site.meta[base-blog]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/base-blog/fixture.json
+PASS	site.meta_id[base-blog]	SITE-BASE-BLOG == SITE-BASE-BLOG
+PASS	site.build_instant[base-blog]	2026-12-01T00:00:00Z
+PASS	site.config[neg-dup-id]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-dup-id/suntory.yaml
+PASS	site.meta[neg-dup-id]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-dup-id/fixture.json
+PASS	site.meta_id[neg-dup-id]	SITE-NEG-DUP-ID == SITE-NEG-DUP-ID
+PASS	site.build_instant[neg-dup-id]	2026-12-01T00:00:00Z
+PASS	site.config[neg-dup-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-dup-slug/suntory.yaml
+PASS	site.meta[neg-dup-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-dup-slug/fixture.json
+PASS	site.meta_id[neg-dup-slug]	SITE-NEG-DUP-SLUG == SITE-NEG-DUP-SLUG
+PASS	site.build_instant[neg-dup-slug]	2026-12-01T00:00:00Z
+PASS	site.config[neg-reserved-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-reserved-slug/suntory.yaml
+PASS	site.meta[neg-reserved-slug]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-reserved-slug/fixture.json
+PASS	site.meta_id[neg-reserved-slug]	SITE-NEG-RESERVED-SLUG == SITE-NEG-RESERVED-SLUG
+PASS	site.build_instant[neg-reserved-slug]	2026-12-01T00:00:00Z
+PASS	site.config[neg-tax-collision]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-tax-collision/suntory.yaml
+PASS	site.meta[neg-tax-collision]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-tax-collision/fixture.json
+PASS	site.meta_id[neg-tax-collision]	SITE-NEG-TAX-COLLISION == SITE-NEG-TAX-COLLISION
+PASS	site.build_instant[neg-tax-collision]	2026-12-01T00:00:00Z
+PASS	site.config[neg-tax-reserved]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-tax-reserved/suntory.yaml
+PASS	site.meta[neg-tax-reserved]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-tax-reserved/fixture.json
+PASS	site.meta_id[neg-tax-reserved]	SITE-NEG-TAX-RESERVED == SITE-NEG-TAX-RESERVED
+PASS	site.build_instant[neg-tax-reserved]	2026-12-01T00:00:00Z
+PASS	site.config[tax-empty]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/tax-empty/suntory.yaml
+PASS	site.meta[tax-empty]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/tax-empty/fixture.json
+PASS	site.meta_id[tax-empty]	SITE-TAX-EMPTY == SITE-TAX-EMPTY
+PASS	site.build_instant[tax-empty]	2026-12-01T00:00:00Z
+PASS	site.config[cjk-zh-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/cjk-zh-ja/suntory.yaml
+PASS	site.meta[cjk-zh-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/cjk-zh-ja/fixture.json
+PASS	site.meta_id[cjk-zh-ja]	SITE-CJK-ZH-JA == SITE-CJK-ZH-JA
+PASS	site.build_instant[cjk-zh-ja]	2026-12-01T00:00:00Z
+PASS	site.config[attach-traversal]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-traversal/suntory.yaml
+PASS	site.meta[attach-traversal]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-traversal/fixture.json
+PASS	site.meta_id[attach-traversal]	SITE-ATTACH-TRAVERSAL == SITE-ATTACH-TRAVERSAL
+PASS	site.build_instant[attach-traversal]	2026-12-01T00:00:00Z
+PASS	site.config[attach-absolute]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-absolute/suntory.yaml
+PASS	site.meta[attach-absolute]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-absolute/fixture.json
+PASS	site.meta_id[attach-absolute]	SITE-ATTACH-ABSOLUTE == SITE-ATTACH-ABSOLUTE
+PASS	site.build_instant[attach-absolute]	2026-12-01T00:00:00Z
+PASS	site.config[attach-encoded]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-encoded/suntory.yaml
+PASS	site.meta[attach-encoded]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-encoded/fixture.json
+PASS	site.meta_id[attach-encoded]	SITE-ATTACH-ENCODED == SITE-ATTACH-ENCODED
+PASS	site.build_instant[attach-encoded]	2026-12-01T00:00:00Z
+PASS	site.config[attach-symlink-out]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-symlink-out/suntory.yaml
+PASS	site.meta[attach-symlink-out]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-symlink-out/fixture.json
+PASS	site.meta_id[attach-symlink-out]	SITE-ATTACH-SYMLINK-OUT == SITE-ATTACH-SYMLINK-OUT
+PASS	site.build_instant[attach-symlink-out]	2026-12-01T00:00:00Z
+PASS	site.config[attach-symlink-in]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-symlink-in/suntory.yaml
+PASS	site.meta[attach-symlink-in]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-symlink-in/fixture.json
+PASS	site.meta_id[attach-symlink-in]	SITE-ATTACH-SYMLINK-IN == SITE-ATTACH-SYMLINK-IN
+PASS	site.build_instant[attach-symlink-in]	2026-12-01T00:00:00Z
+PASS	site.config[attach-root-symlink]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-root-symlink/suntory.yaml
+PASS	site.meta[attach-root-symlink]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-root-symlink/fixture.json
+PASS	site.meta_id[attach-root-symlink]	SITE-ATTACH-ROOT-SYMLINK == SITE-ATTACH-ROOT-SYMLINK
+PASS	site.build_instant[attach-root-symlink]	2026-12-01T00:00:00Z
+PASS	site.config[attach-protected]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-protected/suntory.yaml
+PASS	site.meta[attach-protected]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-protected/fixture.json
+PASS	site.meta_id[attach-protected]	SITE-ATTACH-PROTECTED == SITE-ATTACH-PROTECTED
+PASS	site.build_instant[attach-protected]	2026-12-01T00:00:00Z
+PASS	site.config[base-blog]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/base-blog/suntory.yaml
+PASS	site.meta[base-blog]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/base-blog/fixture.json
+PASS	site.meta_id[base-blog]	SITE-BASE-BLOG == SITE-BASE-BLOG
+PASS	site.build_instant[base-blog]	2026-12-01T00:00:00Z
+PASS	site.config[neg-dup-id]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-dup-id/suntory.yaml
+PASS	site.meta[neg-dup-id]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/neg-dup-id/fixture.json
+PASS	site.meta_id[neg-dup-id]	SITE-NEG-DUP-ID == SITE-NEG-DUP-ID
+PASS	site.build_instant[neg-dup-id]	2026-12-01T00:00:00Z
+PASS	site.config[trans-v1]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v1/suntory.yaml
+PASS	site.meta[trans-v1]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v1/fixture.json
+PASS	site.meta_id[trans-v1]	SITE-TRANS-V1 == SITE-TRANS-V1
+PASS	site.build_instant[trans-v1]	2026-12-01T00:00:00Z
+PASS	site.config[trans-v2]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v2/suntory.yaml
+PASS	site.meta[trans-v2]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v2/fixture.json
+PASS	site.meta_id[trans-v2]	SITE-TRANS-V2 == SITE-TRANS-V2
+PASS	site.build_instant[trans-v2]	2026-12-01T00:00:00Z
+PASS	site.config[trans-v3]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v3/suntory.yaml
+PASS	site.meta[trans-v3]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/trans-v3/fixture.json
+PASS	site.meta_id[trans-v3]	SITE-TRANS-V3 == SITE-TRANS-V3
+PASS	site.build_instant[trans-v3]	2026-12-01T00:00:00Z
+PASS	site.config[multi-en-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-en-ja/suntory.yaml
+PASS	site.meta[multi-en-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-en-ja/fixture.json
+PASS	site.meta_id[multi-en-ja]	SITE-MULTI-EN-JA == SITE-MULTI-EN-JA
+PASS	site.build_instant[multi-en-ja]	2026-12-01T00:00:00Z
+PASS	site.config[multi-en-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-en-ja/suntory.yaml
+PASS	site.meta[multi-en-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-en-ja/fixture.json
+PASS	site.meta_id[multi-en-ja]	SITE-MULTI-EN-JA == SITE-MULTI-EN-JA
+PASS	site.build_instant[multi-en-ja]	2026-12-01T00:00:00Z
+PASS	site.config[multi-en-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-en-ja/suntory.yaml
+PASS	site.meta[multi-en-ja]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/multi-en-ja/fixture.json
+PASS	site.meta_id[multi-en-ja]	SITE-MULTI-EN-JA == SITE-MULTI-EN-JA
+PASS	site.build_instant[multi-en-ja]	2026-12-01T00:00:00Z
+PASS	site.config[diag-missing-root]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-missing-root/suntory.yaml
+PASS	site.meta[diag-missing-root]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-missing-root/fixture.json
+PASS	site.meta_id[diag-missing-root]	SITE-DIAG-MISSING-ROOT == SITE-DIAG-MISSING-ROOT
+PASS	site.build_instant[diag-missing-root]	2026-12-01T00:00:00Z
+PASS	site.config[diag-empty-root]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-empty-root/suntory.yaml
+PASS	site.meta[diag-empty-root]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-empty-root/fixture.json
+PASS	site.meta_id[diag-empty-root]	SITE-DIAG-EMPTY-ROOT == SITE-DIAG-EMPTY-ROOT
+PASS	site.build_instant[diag-empty-root]	2026-12-01T00:00:00Z
+PASS	site.config[diag-missing-schema]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-missing-schema/suntory.yaml
+PASS	site.meta[diag-missing-schema]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-missing-schema/fixture.json
+PASS	site.meta_id[diag-missing-schema]	SITE-DIAG-MISSING-SCHEMA == SITE-DIAG-MISSING-SCHEMA
+PASS	site.build_instant[diag-missing-schema]	2026-12-01T00:00:00Z
+PASS	site.config[diag-unreadable]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-unreadable/suntory.yaml
+PASS	site.meta[diag-unreadable]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-unreadable/fixture.json
+PASS	site.meta_id[diag-unreadable]	SITE-DIAG-UNREADABLE == SITE-DIAG-UNREADABLE
+PASS	site.build_instant[diag-unreadable]	2026-12-01T00:00:00Z
+PASS	site.config[diag-bad-cli-args]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-bad-cli-args/suntory.yaml
+PASS	site.meta[diag-bad-cli-args]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-bad-cli-args/fixture.json
+PASS	site.meta_id[diag-bad-cli-args]	SITE-DIAG-BAD-CLI-ARGS == SITE-DIAG-BAD-CLI-ARGS
+PASS	site.build_instant[diag-bad-cli-args]	2026-12-01T00:00:00Z
+PASS	site.config[diag-symlink-content]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-symlink-content/suntory.yaml
+PASS	site.meta[diag-symlink-content]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/diag-symlink-content/fixture.json
+PASS	site.meta_id[diag-symlink-content]	SITE-DIAG-SYMLINK-CONTENT == SITE-DIAG-SYMLINK-CONTENT
+PASS	site.build_instant[diag-symlink-content]	2026-12-01T00:00:00Z
+PASS	site.config[legacy-protected]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/legacy-protected/suntory.yaml
+PASS	site.meta[legacy-protected]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/legacy-protected/fixture.json
+PASS	site.meta_id[legacy-protected]	SITE-LEGACY-PROTECTED == SITE-LEGACY-PROTECTED
+PASS	site.build_instant[legacy-protected]	2026-12-01T00:00:00Z
+PASS	site.config[legacy-protected]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/legacy-protected/suntory.yaml
+PASS	site.meta[legacy-protected]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/legacy-protected/fixture.json
+PASS	site.meta_id[legacy-protected]	SITE-LEGACY-PROTECTED == SITE-LEGACY-PROTECTED
+PASS	site.build_instant[legacy-protected]	2026-12-01T00:00:00Z
+PASS	site.config[upgrade]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/upgrade/suntory.yaml
+PASS	site.meta[upgrade]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/upgrade/fixture.json
+PASS	site.meta_id[upgrade]	SITE-UPGRADE == SITE-UPGRADE
+PASS	site.build_instant[upgrade]	2026-12-01T00:00:00Z
+PASS	site.config[upgrade]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/upgrade/suntory.yaml
+PASS	site.meta[upgrade]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/upgrade/fixture.json
+PASS	site.meta_id[upgrade]	SITE-UPGRADE == SITE-UPGRADE
+PASS	site.build_instant[upgrade]	2026-12-01T00:00:00Z
+PASS	site.config[agent-base]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/agent-base/suntory.yaml
+PASS	site.meta[agent-base]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/agent-base/fixture.json
+PASS	site.meta_id[agent-base]	SITE-AGENT-BASE == SITE-AGENT-BASE
+PASS	site.build_instant[agent-base]	2026-12-01T00:00:00Z
+PASS	site.config[scale-300]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/scale-300/suntory.yaml
+PASS	site.meta[scale-300]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/scale-300/fixture.json
+PASS	site.meta_id[scale-300]	SITE-SCALE-300 == SITE-SCALE-300
+PASS	site.build_instant[scale-300]	2026-12-01T00:00:00Z
+PASS	site.config[router-a]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-a/suntory.yaml
+PASS	site.meta[router-a]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-a/fixture.json
+PASS	site.meta_id[router-a]	SITE-ROUTER-A == SITE-ROUTER-A
+PASS	site.build_instant[router-a]	2026-12-01T00:00:00Z
+PASS	site.config[router-b]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-b/suntory.yaml
+PASS	site.meta[router-b]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-b/fixture.json
+PASS	site.meta_id[router-b]	SITE-ROUTER-B == SITE-ROUTER-B
+PASS	site.build_instant[router-b]	2026-12-01T00:00:00Z
+PASS	site.config[router-c]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-c/suntory.yaml
+PASS	site.meta[router-c]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-c/fixture.json
+PASS	site.meta_id[router-c]	SITE-ROUTER-C == SITE-ROUTER-C
+PASS	site.build_instant[router-c]	2026-12-01T00:00:00Z
+PASS	site.config[router-d]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-d/suntory.yaml
+PASS	site.meta[router-d]	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/router-d/fixture.json
+PASS	site.meta_id[router-d]	SITE-ROUTER-D == SITE-ROUTER-D
+PASS	site.build_instant[router-d]	2026-12-01T00:00:00Z
+PASS	single.no_locale_dirs	single-language layout has no locale directories
+PASS	single.public	public fixture present
+PASS	single.unlisted-post	unlisted: true
+PASS	single.noindex-post	noindex: true
+PASS	single.private-post	private: true
+PASS	single.draft-post	draft: true
+PASS	single.scheduled	future publication date
+PASS	single.expired	past expiry date
+PASS	single.bundle	page bundle with attachments
+PASS	single.nested_depth	depth >= 5 under content
+PASS	single.alias	alias stub fixture
+PASS	single.markdown_ext	callout, math and mermaid
+PASS	multi.locale_dirs	en and ja content roots
+PASS	multi.default_en	default en
+PASS	multi.locales	en + ja
+PASS	multi.default_ja	configurable default ja
+PASS	base.blog	/blog/ base
+PASS	multi.translation_pair	complete translation pair
+PASS	multi.partial	en-only has no fake ja counterpart
+PASS	multi.orphan	ja orphan has no fake en counterpart
+PASS	multi.cross_locale_slug	same slug in distinct pages across locales
+PASS	taxonomy.shared_labels	shared term with per-locale labels
+PASS	taxonomy.ja_only	ja-only term
+PASS	taxonomy.free_tag	unregistered free tag
+PASS	cjk.ja	ja CJK content
+PASS	cjk.zh	zh CJK content
+PASS	cjk.queries	queries=4
+PASS	cjk.isolation	per-locale isolation assertions
+PASS	cjk.xml_escape	script-like title fixture present
+PASS	taxonomy.collision	two terms share the ai slug
+PASS	taxonomy.reserved	reserved segment
+PASS	taxonomy.empty	empty term registry entry
+PASS	legacy.article_encrypted	legacy encrypted flag
+PASS	legacy.article_password	synthetic password
+PASS	legacy.article_sentinels	protected leak sentinels
+PASS	legacy.gallery_manifest	gallery manifest
+PASS	legacy.gallery_cover	gallery cover
+PASS	legacy.gallery_original	gallery original
+PASS	legacy.attachment	protected attachment
+PASS	legacy.protected_attachment	protected attachment fixture
+PASS	attach.ok_bundle	contained attachments
+PASS	attach.internal_symlink	internal symlink
+PASS	attach.traversal_text	parent traversal
+PASS	attach.absolute_text	absolute path
+PASS	attach.encoded_text	percent-encoded traversal
+PASS	attach.symlink_out_is_link	escaping symlink
+PASS	attach.symlink_out_inside_site	/home/ian/workspace/Suntory-q-fixture/docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/attach-symlink-out/outside.pdf
+PASS	attach.symlink_out_outside_content	target is outside content root
+PASS	attach.symlink_in	internal symlink resolves inside root
+PASS	attach.root_symlink	content root is a symlink
+PASS	attach.protected_bundle	protected attachment
+PASS	trans.v1_shape	alpha/beta/gamma
+PASS	trans.alpha_declared_id	declaredId stable across rename
+PASS	trans.alpha_rename	slug changed
+PASS	trans.v2_shape	gamma deleted, delta added
+PASS	trans.beta_unlisted	beta unlisted in v2
+PASS	trans.v3_shape	files=['beta.md', 'delta.md', 'epsilon.md']
+PASS	trans.beta_noindex	beta noindex
+PASS	trans.delta_private	delta private
+PASS	trans.epsilon_no_id	epsilon has no declaredId
+PASS	upgrade.unchanged_paths	user data paths
+PASS	upgrade.changed_paths	manifest/lockfile only
+PASS	upgrade.removed_keys	removed config keys present
+PASS	upgrade.file[content/posts/user-post.md]	content/posts/user-post.md
+PASS	upgrade.file[public/user-asset.svg]	public/user-asset.svg
+PASS	upgrade.file[src/site.css]	src/site.css
+PASS	upgrade.file[package.json]	package.json
+PASS	upgrade.file[pnpm-lock.yaml]	pnpm-lock.yaml
+PASS	router.meta[a]	variant metadata
+PASS	router.legacy[a]	legacy encrypted fixture present
+PASS	router.meta[b]	variant metadata
+PASS	router.legacy[b]	legacy encrypted fixture present
+PASS	router.meta[c]	variant metadata
+PASS	router.legacy[c]	legacy encrypted fixture present
+PASS	router.meta[d]	variant metadata
+PASS	router.legacy[d]	legacy encrypted fixture present
+PASS	router.identical_content	all four variants use identical content
+PASS	scale.en_300	count=300
+PASS	scale.ja_50	count=50
+PASS	scale.images	count=10
+PASS	scale.meta	declared counts
+PASS	combo.draft-protected	('draft: true', 'encrypted: true')
+PASS	combo.noindex-protected	('noindex: true', 'encrypted: true')
+PASS	combo.expired-protected	('expiresAt: 2026-06-01T00:00:00Z', 'encrypted: true')
+PASS	combo.future-unlisted	('published: 2027-03-01T00:00:00Z', 'unlisted: true')
+PASS	combo.private-draft	('private: true', 'draft: true')
+PASS	combo.invalid-combo	('published: not-a-date', 'private: true')
+PASS	combo.unknown-combo	('unknownFlag: true', 'private: true')
+PASS	diag.unknown_config_key	D-01
+PASS	diag.bad_yaml	D-11
+PASS	diag.deprecated_key	D-03
+PASS	diag.secret_literal	D-12
+PASS	diag.missing_root	D-04
+PASS	diag.empty_root	D-05
+PASS	diag.duplicate_locale	D-10
+PASS	diag.uppercase_locale	D-10
+PASS	diag.invalid_frontmatter	D-06
+PASS	diag.unknown_frontmatter	D-02
+PASS	diag.missing_schema	D-13
+PASS	diag.unreadable_provision	provision script present and executable
+PASS	diag.bad_args	exit 64
+PASS	diag.symlink_content	symlinked content entry
+PASS	sentinel.rows	rows=20
+PASS	sentinel.present[POC_SENTINEL_POS_HTML]	hits=5
+PASS	sentinel.public[POC_SENTINEL_POS_HTML]	locations=['sites/base-blog/content/en/posts/hello-world.md', 'sites/multi-default-ja/content/en/posts/hello-world.md', 'sites/multi-en-ja/content/en/posts/hello-world.md']
+PASS	sentinel.present[POC_SENTINEL_POS_FEED]	hits=4
+PASS	sentinel.public[POC_SENTINEL_POS_FEED]	locations=['sites/base-blog/content/en/posts/hello-world.md', 'sites/multi-default-ja/content/en/posts/hello-world.md', 'sites/multi-en-ja/content/en/posts/hello-world.md']
+PASS	sentinel.present[POC_SENTINEL_POS_SITEMAP]	hits=1
+PASS	sentinel.public[POC_SENTINEL_POS_SITEMAP]	locations=['sites/single-en/content/posts/hello-world.md']
+PASS	sentinel.present[POC_SENTINEL_POS_PAGEFIND]	hits=4
+PASS	sentinel.public[POC_SENTINEL_POS_PAGEFIND]	locations=['sites/base-blog/content/en/posts/hello-world.md', 'sites/multi-default-ja/content/en/posts/hello-world.md', 'sites/multi-en-ja/content/en/posts/hello-world.md']
+PASS	sentinel.present[POC_SENTINEL_POS_LLMS_TXT]	hits=4
+PASS	sentinel.public[POC_SENTINEL_POS_LLMS_TXT]	locations=['sites/base-blog/content/en/posts/hello-world.md', 'sites/multi-default-ja/content/en/posts/hello-world.md', 'sites/multi-en-ja/content/en/posts/hello-world.md']
+PASS	sentinel.present[POC_SENTINEL_POS_LLMS_FULL]	hits=4
+PASS	sentinel.public[POC_SENTINEL_POS_LLMS_FULL]	locations=['sites/base-blog/content/en/posts/hello-world.md', 'sites/multi-default-ja/content/en/posts/hello-world.md', 'sites/multi-en-ja/content/en/posts/hello-world.md']
+PASS	sentinel.present[POC_SENTINEL_POS_MIRROR]	hits=4
+PASS	sentinel.public[POC_SENTINEL_POS_MIRROR]	locations=['sites/base-blog/content/en/posts/hello-world.md', 'sites/multi-default-ja/content/en/posts/hello-world.md', 'sites/multi-en-ja/content/en/posts/hello-world.md']
+PASS	sentinel.present[POC_SENTINEL_POS_JSONLD]	hits=7
+PASS	sentinel.public[POC_SENTINEL_POS_JSONLD]	locations=['sites/base-blog/content/en/posts/hello-world.md', 'sites/base-blog/content/ja/posts/hello-world.md', 'sites/multi-default-ja/content/en/posts/hello-world.md']
+PASS	sentinel.present[POC_SENTINEL_POS_INDEX]	hits=7
+PASS	sentinel.public[POC_SENTINEL_POS_INDEX]	locations=['sites/base-blog/content/en/posts/hello-world.md', 'sites/base-blog/content/ja/posts/hello-world.md', 'sites/multi-default-ja/content/en/posts/hello-world.md']
+PASS	sentinel.present[POC_SENTINEL_POS_OG]	hits=1
+PASS	sentinel.public[POC_SENTINEL_POS_OG]	locations=['sites/single-en/content/posts/hello-world.md']
+PASS	sentinel.present[POC_SENTINEL_NEG_BODY]	hits=9
+PASS	sentinel.protected[POC_SENTINEL_NEG_BODY]	locations=['sites/legacy-protected/content/posts/legacy-encrypted-empty-desc.md', 'sites/legacy-protected/content/posts/legacy-encrypted.md', 'sites/router-a/content/en/posts/legacy-encrypted.md']
+PASS	sentinel.no_public_leak[POC_SENTINEL_NEG_BODY]	leaked=[]
+PASS	sentinel.present[POC_SENTINEL_NEG_DESCRIPTION]	hits=3
+PASS	sentinel.protected[POC_SENTINEL_NEG_DESCRIPTION]	locations=['sites/legacy-protected/content/posts/legacy-encrypted.md', 'sites/state-combos/content/posts/draft-protected.md', 'sites/state-combos/content/posts/noindex-protected.md']
+PASS	sentinel.no_public_leak[POC_SENTINEL_NEG_DESCRIPTION]	leaked=[]
+PASS	sentinel.present[POC_SENTINEL_NEG_TAG]	hits=1
+PASS	sentinel.protected[POC_SENTINEL_NEG_TAG]	locations=['sites/legacy-protected/content/posts/legacy-encrypted.md']
+PASS	sentinel.no_public_leak[POC_SENTINEL_NEG_TAG]	leaked=[]
+PASS	sentinel.present[POC_SENTINEL_NEG_HINT]	hits=1
+PASS	sentinel.protected[POC_SENTINEL_NEG_HINT]	locations=['sites/legacy-protected/content/posts/legacy-encrypted.md']
+PASS	sentinel.no_public_leak[POC_SENTINEL_NEG_HINT]	leaked=[]
+PASS	sentinel.present[POC_SENTINEL_NEG_FILENAME]	hits=1
+PASS	sentinel.protected[POC_SENTINEL_NEG_FILENAME]	locations=['sites/legacy-protected/content/posts/legacy-attachment/POC_SENTINEL_NEG_FILENAME.pdf']
+PASS	sentinel.no_public_leak[POC_SENTINEL_NEG_FILENAME]	leaked=[]
+PASS	sentinel.present[POC_SENTINEL_NEG_GALLERY_MANIFEST]	hits=1
+PASS	sentinel.protected[POC_SENTINEL_NEG_GALLERY_MANIFEST]	locations=['sites/legacy-protected/content/albums/legacy-gallery/urls.txt']
+PASS	sentinel.no_public_leak[POC_SENTINEL_NEG_GALLERY_MANIFEST]	leaked=[]
+PASS	sentinel.present[POC_SENTINEL_NEG_GALLERY_COVER]	hits=1
+PASS	sentinel.protected[POC_SENTINEL_NEG_GALLERY_COVER]	locations=['sites/legacy-protected/content/albums/legacy-gallery/cover.svg']
+PASS	sentinel.no_public_leak[POC_SENTINEL_NEG_GALLERY_COVER]	leaked=[]
+PASS	sentinel.present[POC_SENTINEL_NEG_ATTACHMENT]	hits=3
+PASS	sentinel.protected[POC_SENTINEL_NEG_ATTACHMENT]	locations=['sites/attach-protected/content/posts/protected/secret.pdf', 'sites/legacy-protected/content/albums/legacy-gallery/originals/protected.pdf', 'sites/legacy-protected/content/posts/legacy-attachment/POC_SENTINEL_NEG_FILENAME.pdf']
+PASS	sentinel.no_public_leak[POC_SENTINEL_NEG_ATTACHMENT]	leaked=[]
+PASS	sentinel.present[POC_SENTINEL_NEG_CONFIG]	hits=1
+PASS	sentinel.protected[POC_SENTINEL_NEG_CONFIG]	locations=['sites/diag-secret-literal/suntory.yaml']
+PASS	sentinel.no_public_leak[POC_SENTINEL_NEG_CONFIG]	leaked=[]
+PASS	sentinel.present[POC_SENTINEL_NEG_LOG]	hits=1
+PASS	sentinel.protected[POC_SENTINEL_NEG_LOG]	locations=['sites/legacy-protected/content/posts/legacy-encrypted.md']
+PASS	sentinel.no_public_leak[POC_SENTINEL_NEG_LOG]	leaked=[]
+PASS	secrets.no_real_patterns	offenders=[]
+PASS	secrets.synthetic_only	unexpected=[]
+PASS	symlinks.no_absolute_targets	absolute=[]
+PASS	symlinks.within_site_root	escaping=[]
+PASS	provenance.rows	rows=9
+PASS	provenance.real_data_never	no real credentials or private content
+PASS	provenance.synthetic_inputs	all fixture data synthetic
+PASS	tree.digest	417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b
+PASS	tree.file_count	files: 616
+PASS	tree.symlink_count	symlinks: 5
+PASS	sums.coverage	missing=[] extra=[]
+PASS	sums.verify	mismatch=[]
+PASS	authority.rows	rows=108
+PASS	authority.row[AUTH-P4E-FIXTURE-INDEX]	SHARED_POC
+PASS	authority.row[AUTH-P4E-EDGE-E010]	E010
+PASS	authority.row[AUTH-P4E-EDGE-E023]	E023
+PASS	authority.row[AUTH-P4E-EDGE-E102]	E102
+PASS	authority.row[AUTH-P4E-EDGE-E138]	E138
+PASS	authority.row[AUTH-P4E-EDGE-E144]	E144
+PASS	authority.row[AUTH-SHARED-POC-Q-FIXTURE]	Q-FIXTURE
+PASS	authority.row[AUTH-SHARED-POC-Q-PKG]	Q-PKG
+PASS	authority.row[AUTH-SHARED-POC-SP-01]	SP-01
+PASS	authority.row[AUTH-SHARED-POC-SP-02]	SP-02
+PASS	authority.row[AUTH-SHARED-POC-SP-03]	SP-03
+PASS	authority.row[AUTH-SHARED-POC-SP-04]	SP-04
+PASS	authority.row[AUTH-SHARED-POC-SP-05]	SP-05
+PASS	authority.row[AUTH-SHARED-POC-SP-06]	SP-06
+PASS	authority.row[AUTH-SHARED-POC-SP-07-BASE]	SP-07-BASE
+PASS	authority.row[AUTH-SHARED-POC-SP-08]	SP-08
+PASS	authority.row[AUTH-SHARED-POC-SP-09]	SP-09
+PASS	authority.row[AUTH-SHARED-POC-SP-10]	SP-10
+PASS	authority.row[AUTH-SHARED-POC-SP-11]	SP-11
+PASS	authority.row[AUTH-SHARED-POC-SP-12]	SP-12
+PASS	authority.row[AUTH-OWNER-D-03]	D-03
+PASS	authority.row[AUTH-OWNER-D-10]	D-10
+PASS	authority.row[AUTH-OWNER-D-12]	D-12
+PASS	authority.row[AUTH-OWNER-D-15]	D-15
+PASS	authority.row[AUTH-OWNER-D-16]	D-16
+PASS	authority.row[AUTH-OWNER-D-17]	D-17
+PASS	authority.row[AUTH-OWNER-D-18]	D-18
+PASS	authority.row[AUTH-OWNER-D-19]	D-19
+PASS	authority.row[AUTH-OWNER-D-20]	D-20
+PASS	authority.row[AUTH-FEATURE-F34]	F-34
+PASS	authority.row[AUTH-FEATURE-F50]	F-50
+PASS	authority.row[AUTH-FEATURE-F60]	F-60
+PASS	authority.row[AUTH-FEATURE-F61]	F-61
+PASS	authority.row[AUTH-FEATURE-F62]	F-62
+PASS	authority.row[AUTH-FEATURE-F63]	F-63
+PASS	authority.row[AUTH-FEATURE-F70]	F-70
+PASS	authority.row[AUTH-ICR-PUB-public]	public
+PASS	authority.row[AUTH-ICR-PUB-public_unlisted]	public_unlisted
+PASS	authority.row[AUTH-ICR-PUB-public_noindex]	public_noindex
+PASS	authority.row[AUTH-ICR-PUB-private]	private
+PASS	authority.row[AUTH-ICR-PUB-draft]	draft
+PASS	authority.row[AUTH-ICR-PUB-scheduled]	scheduled
+PASS	authority.row[AUTH-ICR-PUB-expired]	expired
+PASS	authority.row[AUTH-ICR-PUB-invalid]	invalid
+PASS	authority.row[AUTH-ICR-PUB-unknown]	unknown
+PASS	authority.row[AUTH-ICR-PUB-future_unlisted]	future_unlisted
+PASS	authority.row[AUTH-ICR-PUB-deleted_renamed]	deleted_renamed
+PASS	authority.row[AUTH-ICR-IDENTITY-declaredId]	declaredId
+PASS	authority.row[AUTH-ICR-IDENTITY-contentKey]	contentKey
+PASS	authority.row[AUTH-ICR-IDENTITY-storageId]	storageId
+PASS	authority.row[AUTH-ICR-IDENTITY-urlSlug]	urlSlug
+PASS	authority.row[AUTH-ICR-IDENTITY-translationId]	translationId
+PASS	authority.row[AUTH-ICR-IDENTITY-guid]	guid
+PASS	authority.row[AUTH-ICR-IDENTITY-rename_slug]	rename_slug
+PASS	authority.row[AUTH-ICR-IDENTITY-rename_file]	rename_file
+PASS	authority.row[AUTH-ICR-IDENTITY-locale_collision]	locale_collision
+PASS	authority.row[AUTH-ICR-IDENTITY-cross_locale_same_slug]	cross_locale_same_slug
+PASS	authority.row[AUTH-ICR-DIAG-D-01]	D-01
+PASS	authority.row[AUTH-ICR-DIAG-D-02]	D-02
+PASS	authority.row[AUTH-ICR-DIAG-D-03]	D-03
+PASS	authority.row[AUTH-ICR-DIAG-D-04]	D-04
+PASS	authority.row[AUTH-ICR-DIAG-D-05]	D-05
+PASS	authority.row[AUTH-ICR-DIAG-D-06]	D-06
+PASS	authority.row[AUTH-ICR-DIAG-D-07]	D-07
+PASS	authority.row[AUTH-ICR-DIAG-D-08]	D-08
+PASS	authority.row[AUTH-ICR-DIAG-D-09]	D-09
+PASS	authority.row[AUTH-ICR-DIAG-D-10]	D-10
+PASS	authority.row[AUTH-ICR-DIAG-D-11]	D-11
+PASS	authority.row[AUTH-ICR-DIAG-D-12]	D-12
+PASS	authority.row[AUTH-ICR-DIAG-D-13]	D-13
+PASS	authority.row[AUTH-ICR-DIAG-D-14]	D-14
+PASS	authority.row[AUTH-ICR-DIAG-D-15]	D-15
+PASS	authority.row[AUTH-ICR-OD-02]	ICR-OD-02
+PASS	authority.row[AUTH-ICR-OD-03]	ICR-OD-03
+PASS	authority.row[AUTH-ICR-OD-04]	ICR-OD-04
+PASS	authority.row[AUTH-ICR-OD-05]	ICR-OD-05
+PASS	authority.row[AUTH-ICR-OD-06]	ICR-OD-06
+PASS	authority.row[AUTH-ICR-OD-07]	ICR-OD-07
+PASS	authority.row[AUTH-ICR-OD-08]	ICR-OD-08
+PASS	authority.row[AUTH-ICR-OD-09]	ICR-OD-09
+PASS	authority.row[AUTH-ICR-OD-10]	ICR-OD-10
+PASS	authority.row[AUTH-ICR-OD-11]	ICR-OD-11
+PASS	authority.row[AUTH-ICR-OD-12]	ICR-OD-12
+PASS	authority.row[AUTH-ICR-OD-13]	ICR-OD-13
+PASS	authority.row[AUTH-ICR-OD-16]	ICR-OD-16
+PASS	authority.row[AUTH-ICR-OD-17]	ICR-OD-17
+PASS	authority.section[AUTH-PROTOCOL-4.2]	4.2 Content fixtures
+PASS	authority.section[AUTH-PROTOCOL-4.3]	4.3 Taxonomy
+PASS	authority.section[AUTH-PROTOCOL-5.1]	5.1 Prerequisites
+PASS	authority.section[AUTH-PROTOCOL-5.2]	5.2 Scanner qualification
+PASS	authority.section[AUTH-PROTOCOL-6-SP-02]	SP-02 —
+PASS	authority.section[AUTH-PROTOCOL-6-SP-07]	SP-07 —
+PASS	authority.section[AUTH-PROTOCOL-6-SP-08]	SP-08 —
+PASS	authority.section[AUTH-PROTOCOL-6-SP-12]	SP-12 —
+PASS	authority.comment[AUTH-OD-A-7297642050]	7297642050
+PASS	authority.comment[AUTH-OD-A-SUP-7297679354]	7297679354
+PASS	authority.comment[AUTH-OD-B-7297747807]	7297747807
+PASS	authority.comment[AUTH-OD-C-OD03]	7298057393
+PASS	authority.comment[AUTH-OD-C-ICR-OD-09]	7298057393
+PASS	authority.comment[AUTH-OD-C-OD07]	7298057393
+PASS	authority.comment[AUTH-OD-D-7298373514]	7298373514
+PASS	authority.comment[AUTH-OD-E-LEGACY]	7298788701
+PASS	authority.comment[AUTH-OD-E-ICR-OD-11]	7298788701
+PASS	authority.comment[AUTH-AUTH-7298974845]	7298974845
+PASS	authority.marker[AUTH-ICR-OD-05-OPEN]	open-decision
+PASS	authority.marker[AUTH-ICR-OD-08-OPEN]	open-decision
+PASS	authority.marker[AUTH-ICR-OD-10-OPEN]	open-decision
+PASS	authority.marker[AUTH-PRODUCT-BASELINE]	commit
+PASS	authority.git_readback	unverified=[]
+PASS	authority.verified_count	verified=108/108
+PASS	authority.comment_source[7297642050]	7297642050
+PASS	authority.comment_source[7297679354]	7297679354
+PASS	authority.comment_source[7297747807]	7297747807
+PASS	authority.comment_source[7298057393]	7298057393
+PASS	authority.comment_source[7298373514]	7298373514
+PASS	authority.comment_source[7298788701]	7298788701
+PASS	authority.comment_source[7298974845]	7298974845
+PASS	regen.generator_exit	
+PASS	regen.tree_identical	417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b == 417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b
+PASS	regen.file[fixture-manifest.tsv]	fixture-manifest.tsv
+PASS	regen.file[expected-outcomes.tsv]	expected-outcomes.tsv
+PASS	regen.file[gate-coverage.tsv]	gate-coverage.tsv
+PASS	regen.file[provenance.tsv]	provenance.tsv
+PASS	regen.file[TREE-SHA256]	TREE-SHA256
+PASS	regen.authority_rows	authority/authority-rows.tsv
+RESULT	PASS	822/822

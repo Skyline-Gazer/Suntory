@@ -1,0 +1,17 @@
+gate	readiness	requirement	authority_ref	status
+Q-FIXTURE	READY	fixture tree frozen, tree SHA recorded, generator idempotent	AUTH-SHARED-POC-Q-FIXTURE	APPROVED
+Q-PKG	MISSING	C0/C1/C2/C3 not built; fixture inputs ready	AUTH-SHARED-POC-Q-PKG	BLOCKED
+Q-SP	MISSING	offline scanner qualification not executed; dirty-dist fixtures out of scope	AUTH-ICR-OD-11	BLOCKED
+SP-01	INPUTS_READY	single-en, multi-en-ja, upgrade trees	AUTH-SHARED-POC-SP-01	APPROVED
+SP-02	INPUTS_READY	content, identity, attachments, legacy and diagnostics	AUTH-SHARED-POC-SP-02	APPROVED
+SP-03	INPUTS_READY	single, multi, default-ja, translation and CJK sets	AUTH-SHARED-POC-SP-03	APPROVED
+SP-04	INPUTS_READY	taxonomy, alias, base, identity and transitions	AUTH-SHARED-POC-SP-04	APPROVED
+SP-05	INPUTS_READY	states, base, multi-locale and feed identity	AUTH-SHARED-POC-SP-05	APPROVED
+SP-06	INPUTS_READY	states, locales, base and transitions	AUTH-SHARED-POC-SP-06	APPROVED
+SP-07-BASE	INPUTS_READY	scale-300, transitions and determinism; incremental is candidate	AUTH-SHARED-POC-SP-07-BASE	APPROVED
+SP-07-INCR	CANDIDATE_ONLY	ICR-OD-08 open; incremental scenarios are candidate	AUTH-ICR-OD-08-OPEN	CANDIDATE
+SP-08	INPUTS_READY	upgrade/rollback tree and removed-key diagnostic	AUTH-SHARED-POC-SP-08	APPROVED
+SP-09	INPUTS_READY	four router variants on identical content; router choice candidate	AUTH-SHARED-POC-SP-09	CANDIDATE
+SP-10	INPUTS_READY	legacy, sentinels, attachments and transitions; Q-SP missing	AUTH-SHARED-POC-SP-10	APPROVED
+SP-11	INPUTS_READY	full multi-locale set; budgets are not fixtures	AUTH-SHARED-POC-SP-11	APPROVED
+SP-12	INPUTS_READY	config/schema diagnostics and illegal CLI args	AUTH-SHARED-POC-SP-12	APPROVED
