@@ -1,0 +1,47 @@
+{
+  "task_id": "THEB-10",
+  "gate": "SP-06",
+  "issue_id": "01a230a7-73ef-7130-a887-e586b4d2ee5d",
+  "branch": "sp-06-poc",
+  "product_baseline": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "evidence_commit": "63e9bb1a7c5a87add40ca322b20effd38277189b",
+  "remote": "https://github.com/Skyline-Gazer/Suntory",
+  "remote_ref": "refs/heads/sp-06-poc",
+  "remote_readback_command": "git ls-remote origin refs/heads/sp-06-poc",
+  "remote_readback_sha": "63e9bb1a7c5a87add40ca322b20effd38277189b",
+  "candidate": {
+    "artifact": "suntory-theme-0.0.0-poc.5.tgz",
+    "sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+    "bytes": 17827
+  },
+  "fixture": {
+    "ref": "research/shared-poc-q-fixture@0e108359228e834b7d15c85ad58161da1c86f6dd",
+    "tree_digest": "3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5",
+    "sums_sha256": "cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2"
+  },
+  "qpkg": "research/shared-poc-candidates@921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+  "qsp": {
+    "ref": "research/shared-poc-q-sp@8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68",
+    "scanner_sha256": "8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984",
+    "consumed": false,
+    "reason": "SP-06 security_gate_refs RH-19, security_acceptance_binding NONE"
+  },
+  "result": {
+    "sp_06_gate": "FAIL",
+    "binding_rows": 65,
+    "binding_pass": 0,
+    "binding_fail": 3,
+    "binding_not_verified": 61,
+    "binding_conflict_history": 1,
+    "diagnostic_pass": 55,
+    "diagnostic_fail": 8,
+    "diagnostic_conflict": 1,
+    "execution_inputs_pass": 12,
+    "execution_inputs_fail": 0,
+    "negative_controls_detected": 6,
+    "verdict_owner": "independent reviewer (SP-06-ACCEPTED)"
+  },
+  "frozen_inputs_modified": false,
+  "scope_violation": false,
+  "notes": "Delivery is evidence and a branch only. This execution does not accept the gate; acceptance belongs to the Suntory Reviewer."
+}
