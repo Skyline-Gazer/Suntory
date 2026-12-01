@@ -1,0 +1,21 @@
+{
+  "task": "THEB-19",
+  "gate": "SP-12",
+  "branch": "sp-12-evid",
+  "product_baseline": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "evidence_commit": "1c48d7779027faa104819332a75e41eeb8aa5645",
+  "remote": "https://github.com/Skyline-Gazer/Suntory",
+  "remote_sha_verified": "1c48d7779027faa104819332a75e41eeb8aa5645",
+  "candidate": {
+    "name": "suntory-theme-0.0.0-poc.5.tgz",
+    "sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+    "bytes": 17827
+  },
+  "verdict": "SP-12-GATE=FAIL",
+  "security_subgate": "FAIL",
+  "sec_fix_regression_passed": false,
+  "outcomes": { "binding_pass": 207, "binding_fail": 3, "candidate_probe": 5, "rows": 215 },
+  "assertions": { "pass": 292, "fail": 6, "not_verified": 8, "rows": 306 },
+  "failed_outcomes": ["OUT-0431", "OUT-0439", "OUT-0387"],
+  "not_executed_on_artifact": ["SEC-R11-04", "SEC-R11-02", "G-P11-31b"]
+}
