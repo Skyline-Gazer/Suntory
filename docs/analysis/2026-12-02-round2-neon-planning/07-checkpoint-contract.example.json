@@ -1,0 +1,50 @@
+{
+  "schema_version": "suntory.checkpoint/v1",
+  "task_id": "THEB-XX",
+  "multica_issue_uuid": "<uuid>",
+  "wp_id": "B2-W4-SP04",
+  "authority_refs": [
+    "GH #15 C64",
+    "task-dispatch@<sha>"
+  ],
+  "baseline_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+  "branch": "r2/sp-04-poc",
+  "worktree_relpath": "workdir/Suntory",
+  "last_verified_checkpoint": {
+    "stage": "site_builds_complete",
+    "timestamp_utc": "2026-12-03T02:10:00Z",
+    "commit_sha": "<40-char-sha>",
+    "pushed_to_origin": true
+  },
+  "changes": {
+    "committed_shas": [
+      "<sha1>"
+    ],
+    "uncommitted_files": [],
+    "uncommitted_patch_path": null,
+    "uncommitted_patch_sha256": null
+  },
+  "acceptance_checks": {
+    "completed": [
+      {
+        "id": "frozen-input-digests",
+        "result": "PASS",
+        "evidence_path": "evidence/r2-sp-04/logs/00-frozen.log"
+      }
+    ],
+    "outstanding": [
+      "outcome-assertions-17",
+      "negative-controls-5",
+      "sha256sums-generate"
+    ]
+  },
+  "known_blockers": [],
+  "evidence_paths": [
+    "evidence/r2-sp-04/logs/00-frozen.log"
+  ],
+  "runtime_hygiene": {
+    "scratch_dir": "scratch/sp-04",
+    "tracked_child_pids": []
+  },
+  "exact_next_safe_action": "Verify HEAD==<commit_sha>, clear scratch/sp-04, run toolchain outcomes+controls stage, commit evidence, push r2/sp-04-poc."
+}

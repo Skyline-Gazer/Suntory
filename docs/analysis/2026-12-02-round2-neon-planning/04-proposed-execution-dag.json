@@ -1,0 +1,1093 @@
+{
+  "schema_version": "suntory.b2-p1.execution-dag/v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "authorization_mode": "PLANNING_ONLY",
+  "generated_at_utc": "2026-12-02T01:45:00Z",
+  "planner": {
+    "agent_name": "Suntory Independent Planner",
+    "agent_id": "91354953-96f5-42ef-a9fd-67b33e7bdfa7",
+    "configured_model": "gemini-4-neon-xhigh",
+    "runtime": "Antigravity (DevBox)",
+    "runtime_id": "7a1bfb0e-7b91-4753-a877-7c93a58b851d",
+    "multica_issue": "THEB-26",
+    "multica_task_id": "01a23462-23d4-72dc-991f-6b419306ef33"
+  },
+  "verified_baselines": {
+    "repository": "https://github.com/Skyline-Gazer/Suntory",
+    "main_sha": "9df2a1a2ebe895c277ea267434476acff7758fd6",
+    "dev_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+    "audit_and_analysis_sha": "2d3be761df75c10dbc72c2dbb0c8573941d47c70",
+    "q_fixture_sha": "0e108359228e834b7d15c85ad58161da1c86f6dd",
+    "q_fixture_sha256sums_digest": "cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2",
+    "q_pkg_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+    "c1_poc5_sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+    "c2_poc6_sha256": "8ad22bc68619eb711fdd3243d5391d3ada1857dcf7b29423b998ba6b3470ad38",
+    "q_sp_v7_sha": "8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68",
+    "q_sp_fixture_spec_file_sha256": "9d8975bfc47800093de6003bef91f66e60926d728d230b35324c7a270105008f",
+    "q_sp_fixture_spec_payload_digest": "68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a",
+    "round1_closeout_branch": "agent/suntory-integrator/ee03c2d3c327",
+    "round1_closeout_sha": "9897f5a4645d01e748044de08f8b19358e5582c7"
+  },
+  "owner_decisions_snapshot": {
+    "ICR-OD-05": { "choice": "A", "disposition": "ACCEPTED", "authority": "GH #15 C64 + ICR_25" },
+    "ICR-OD-10": { "choice": "B", "disposition": "EXPERIMENT_AUTHORIZED_FINAL_OPEN", "authority": "GH #15 C64 + ICR_25" },
+    "Candidate_Remediation": { "choice": "A", "disposition": "AUTHORIZED_CONDITIONAL_ON_P1_AND_BOOTSTRAP", "authority": "GH #15 C64" },
+    "G-P11-42": { "choice": "A", "disposition": "ACCEPTED_RETAIN_AND_REPAIR", "authority": "GH #15 C64 + P2 security-gate-applicability" },
+    "Performance_Budget": { "choice": "A", "disposition": "RESEARCH_AUTHORIZED_THRESHOLDS_NOT_FROZEN", "authority": "GH #15 C64" },
+    "ICR-OD-08": { "choice": null, "disposition": "OPEN", "authority": "GH #15 C64 + E060" }
+  },
+  "waves": [
+    {
+      "wave": "W0",
+      "name": "Governance Errata, Shared Toolchain, Perf Baselines & Platform Qualification",
+      "parallel_safe": true,
+      "release_gate": "Owner approval of P1 Plan, unresolved contract decisions (candidate lineage, feed URN grammar), and Round 2 Bootstrap authorization",
+      "work_packages": ["B2-W0-ERRATA", "B2-W0-TOOLCHAIN", "B2-W0-PERF-BASE", "B2-W0-GM-POC", "B2-W0-FAULT-POC"]
+    },
+    {
+      "wave": "W1",
+      "name": "Disjoint Candidate Source Remediation (Zero-Overlap Worktrees)",
+      "parallel_safe": true,
+      "release_gate": "B2-W0-ERRATA accepted (pins candidate source lineage and feed URN grammar)",
+      "work_packages": ["B2-W1-CONFIG-DIAG-SEC", "B2-W1-TAX-ID-LEGACY", "B2-W1-ATTACH-CONTAIN", "B2-W1-SURFACES-FEEDS-INDEX", "B2-W1-PAGEFIND"]
+    },
+    {
+      "wave": "W2",
+      "name": "Isolated Candidate Integration Wiring & Packaging Hygiene",
+      "parallel_safe": false,
+      "release_gate": "All 5 W1 work packages independently reviewed PASS",
+      "work_packages": ["B2-W2-CANDIDATE-INTEGRATE"]
+    },
+    {
+      "wave": "W3",
+      "name": "Q-PKG Qualification of poc.7/poc.8 & Owner Artifact Freeze",
+      "parallel_safe": false,
+      "release_gate": "B2-W2-CANDIDATE-INTEGRATE reviewed PASS; Owner freeze required before W4",
+      "work_packages": ["B2-W3-QPKG-QUAL"]
+    },
+    {
+      "wave": "W4",
+      "name": "Parallel-First Full Shared PoC Gate Re-Execution + Isolated 4-Router Comparison",
+      "parallel_safe": true,
+      "release_gate": "Owner freeze of poc.7/poc.8 (B2-W3-QPKG-QUAL) + B2-W0-TOOLCHAIN qualified; NO global SP-01 Canary barrier",
+      "work_packages": [
+        "B2-W4-SP01", "B2-W4-SP02", "B2-W4-SP03", "B2-W4-SP04",
+        "B2-W4-SP05", "B2-W4-SP06", "B2-W4-SP07-BASE", "B2-W4-SP08",
+        "B2-W4-SP09-BASE", "B2-W4-SP10", "B2-W4-SP11", "B2-W4-SP12",
+        "B2-W4-C3-ROUTERS"
+      ]
+    },
+    {
+      "wave": "W5",
+      "name": "Gated Downstream Experiments & Owner Decision Briefs",
+      "parallel_safe": true,
+      "release_gate": "Per-node hard gate satisfaction (SP-07-BASE GATE_PASS for SP-07-INCR; C3-ROUTERS EVIDENCE_PASS for OD10-BRIEF; SP11+C3 for PERF-PROPOSAL)",
+      "work_packages": ["B2-W5-SP07-INCR", "B2-W5-OD10-BRIEF", "B2-W5-PERF-PROPOSAL"]
+    },
+    {
+      "wave": "W6",
+      "name": "Post-Decision Final Gates & ICR-OD-08 Brief",
+      "parallel_safe": true,
+      "release_gate": "Corresponding Owner rulings verified on GitHub #15",
+      "work_packages": ["B2-W6-OD08-BRIEF", "B2-W6-SP09-FINAL", "B2-W6-SP11-BUDGET-GATE"]
+    },
+    {
+      "wave": "W7",
+      "name": "Decoupled Evidence Consolidation & Final Overall PoC Acceptance",
+      "parallel_safe": false,
+      "release_gate": "B2-W7-CONSOLIDATE fires on terminal evidence (never deadlocks); B2-W7-FINAL-ACCEPT fires only on all-GATE_PASS + all-OD decided",
+      "work_packages": ["B2-W7-CONSOLIDATE", "B2-W7-FINAL-ACCEPT"]
+    }
+  ],
+  "critical_paths": [
+    {
+      "id": "CP-1-PRIMARY",
+      "description": "Primary critical path through SP-07-BASE -> SP-07-INCR -> ICR-OD-08",
+      "nodes": ["B2-W0-ERRATA", "B2-W1-TAX-ID-LEGACY", "B2-W2-CANDIDATE-INTEGRATE", "B2-W3-QPKG-QUAL", "B2-W4-SP07-BASE", "B2-W5-SP07-INCR", "B2-W6-OD08-BRIEF", "B2-W7-FINAL-ACCEPT"]
+    },
+    {
+      "id": "CP-2-ROUTER",
+      "description": "Secondary critical path through 4-router comparison -> ICR-OD-10 final ruling -> SP-09-FINAL",
+      "nodes": ["B2-W0-ERRATA", "B2-W1-SURFACES-FEEDS-INDEX", "B2-W2-CANDIDATE-INTEGRATE", "B2-W3-QPKG-QUAL", "B2-W4-C3-ROUTERS", "B2-W5-OD10-BRIEF", "B2-W6-SP09-FINAL", "B2-W7-FINAL-ACCEPT"]
+    },
+    {
+      "id": "CP-3-PERF-BUDGET",
+      "description": "Tertiary path through benchmark research -> Owner numerical budget freeze -> SP-11 budget adjudication",
+      "nodes": ["B2-W0-ERRATA", "B2-W1-PAGEFIND", "B2-W2-CANDIDATE-INTEGRATE", "B2-W3-QPKG-QUAL", "B2-W4-C3-ROUTERS", "B2-W5-PERF-PROPOSAL", "B2-W6-SP11-BUDGET-GATE", "B2-W7-FINAL-ACCEPT"]
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "B2-W0-ERRATA",
+      "wave": "W0",
+      "track": "governance",
+      "engineering_objective": "Publish versioned Round 2 Frozen Contract Pack and non-overwriting authority errata (Q-SP dual-digest clarification, shared-poc-protocol.md §6 citation resolution, ICR-OD-10 A/B/C/D->(a)-(d) experimental binding freeze, resolved Feed URN grammar, and explicit poc.7 candidate source lineage).",
+      "github_issue_and_authority_refs": ["GH #15 C55/C57/C58/C64", "GH #28 MC-09/MC-11", "audit-and-analysis@2d3be761", "Q-FIXTURE@0e108359", "Q-SP@8559fc22"],
+      "input_baseline_sha": "2d3be761df75c10dbc72c2dbb0c8573941d47c70",
+      "prerequisites": [
+        { "target": "OWNER_P1_APPROVAL_AND_CONTRACT_RULINGS", "type": "hard", "condition": "Owner approves P1 plan, candidate source lineage, and Feed URN grammar on GH #15" }
+      ],
+      "allowed_modification_scope": ["task-dispatch branch: dispatch/<utc-ts>/PROJECT.md, errata/, router-binding.json, contract-manifest.json"],
+      "forbidden_modification_scope": ["main", "dev", "audit-and-analysis", "research/*", "poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.[1-6].tgz", "existing Round 1 evidence branches"],
+      "expected_artifacts": ["Frozen Contract Pack directory on task-dispatch branch", "SHA256SUMS", "machine-readable router-binding.json", "versioned errata TSV"],
+      "acceptance_criteria": [
+        "Every cited digest independently recomputed against remote git blobs with zero mismatches",
+        "Both Q-SP fixture-spec digests explicitly labeled (spec_payload_digest=68eee1ec... and file_sha256=9d8975bf...)",
+        "A/B/C/D -> (a)/(b)/(c)/(d) binding unambiguous and machine-readable",
+        "Zero mutations to frozen research branches or product branches"
+      ],
+      "negative_tests": [
+        "Digest verification fails closed (exit != 0) when a single byte of any pinned blob is mutated",
+        "Missing referenced authority section triggers explicit FAIL rather than silent fallback"
+      ],
+      "evidence_requirements": ["dispatch commit SHA + remote ls-remote readback", "digest verification log", "SHA256SUMS"],
+      "recommended_executor_capability": "Suntory Integrator (OMP/GLM baseline) or Planner-assisted synthesis (Antigravity/Neon) — deterministic docs/verification task",
+      "independent_reviewer_requirements": "Independent cross-provider review verifying every blob hash and confirming zero protected/frozen branch mutation",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after errata generation and prior to dispatch branch push; stateless resume from branch tip"
+    },
+    {
+      "id": "B2-W0-TOOLCHAIN",
+      "wave": "W0",
+      "track": "infrastructure",
+      "engineering_objective": "Audit Round 1's 94 harness scripts (16,441 lines across 13 branches) and extract a minimal, pinned, self-tested shared PoC verification library (frozen digest check, packed npm/pnpm consumer runner, PID-tracked bounded server runner eliminating MC-07 pgrep self-match, unified OUT-0488 migration-message assertion fixing SP-08 vs SP-12 divergence, RC-11 non-legacy mirror probe for OUT-0360/SP-07 state surfaces, and deterministic TSV/SHA256SUMS generator).",
+      "github_issue_and_authority_refs": ["GH #28 MC-07/MC-16", "GH #29 ST-CS-10/13 (C3)", "GH #15 C64"],
+      "input_baseline_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+      "prerequisites": [
+        { "target": "OWNER_P1_APPROVAL_AND_CONTRACT_RULINGS", "type": "hard", "condition": "Owner authorizes Round 2 Bootstrap toolchain qualification" },
+        { "target": "B2-W0-ERRATA", "type": "informational", "condition": "Align digest schema names with versioned errata" }
+      ],
+      "allowed_modification_scope": ["isolated branch chore/r2-poc-toolchain: poc/shared-poc/toolchain/**", "docs/analysis/r2-harness-inventory.tsv"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/theme/**", "poc/shared-poc/artifacts/**", "all Round 1 sp-*-poc/evid branches"],
+      "expected_artifacts": ["poc/shared-poc/toolchain/ (lib + self-tests)", "harness reuse inventory TSV (REUSE_AS_IS/EXTRACT_COMMON/KEEP_TASK_SPECIFIC/RETIRE_WITH_PROVENANCE)", "self-test & parity verification logs"],
+      "acceptance_criteria": [
+        "100% self-test PASS covering positive, negative, and failure-propagation cases",
+        "Unified OUT-0488 assertion fails on C1 poc.5 (reproducing SP-08 FAIL, rejecting SP-12 weak exit-code-only PASS)",
+        "PID-tracked server helper never uses unanchored pgrep and cleans up child process tree cleanly",
+        "RC-11 mirror probe preserves OUT-0266 legacy fail-closed negative control while observing non-legacy downstream surfaces",
+        "Toolchain is strictly outside suntory-theme npm tarball files whitelist"
+      ],
+      "negative_tests": [
+        "Mutated C1 byte triggers non-zero exit before consumer build",
+        "Missing mandatory assertion row fails aggregation (never silent PASS)",
+        "Injected non-naming CONFIG_UNKNOWN_KEY fails OUT-0488 negative control",
+        "Simulated orphan background child process is detected and terminated by exact PID/PGID"
+      ],
+      "evidence_requirements": ["commit SHA + remote readback", "self-test stdout/exit logs", "parity comparison against Round 1 SP-01/SP-05/SP-08 outputs on immutable poc.5", "SHA256SUMS"],
+      "recommended_executor_capability": "High-reliability coding Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer re-running full self-test suite and negative controls in clean scratch",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after inventory TSV, after library implementation, and after self-test parity run"
+    },
+    {
+      "id": "B2-W0-PERF-BASE",
+      "wave": "W0",
+      "track": "research",
+      "engineering_objective": "Design reproducible benchmark methodology and collect baseline build/output/runtime measurements for Firefly (dev@f3f1c085), Hugo baseline, Astro Minimal, and immutable C1 (poc.5) on matched content/environment with explicit comparability disclaimers (Owner Decision Performance Budget = A, Phase 1).",
+      "github_issue_and_authority_refs": ["GH #15 C64 (Decision 5)", "GH #29 ST-CS-09", "SP-11 THEB-18"],
+      "input_baseline_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+      "prerequisites": [
+        { "target": "OWNER_P1_APPROVAL_AND_CONTRACT_RULINGS", "type": "hard", "condition": "Owner authorizes Round 2 execution" },
+        { "target": "B2-W0-ERRATA", "type": "informational", "condition": "Reference pinned contract pack" }
+      ],
+      "allowed_modification_scope": ["isolated branch research/r2-perf-benchmark: evidence/r2-perf-benchmark/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/theme/**", "frozen research branches"],
+      "expected_artifacts": ["benchmark methodology doc", "reproducible benchmark scripts", "baseline metrics TSV/JSON (Firefly, Hugo, Astro Minimal, C1 poc.5)", "expanded OUT-0399 runtime network probe harness"],
+      "acceptance_criteria": [
+        "Matched synthetic corpus (including scale-300 non-free-tag-compatible baseline plus exact comparability notes)",
+        "Captures cold/warm build wall clock, peak RSS, total dist bytes, HTML/JS/CSS bytes, and headless Chromium lab CWV + external network request count (OUT-0399)",
+        "Explicitly marks numerical thresholds NOT_FROZEN (no unilateral budget adjudication)"
+      ],
+      "negative_tests": [
+        "Injected external script/font request is caught by OUT-0399 runtime network probe",
+        "Corrupted timing run or failed build aborts benchmark aggregation (non-zero exit)"
+      ],
+      "evidence_requirements": ["commit SHA + remote readback", "raw benchmark logs & machine specs", "SHA256SUMS"],
+      "recommended_executor_capability": "Coding Executor with Playwright/browser tooling on DevBox (Claude Code + DeepSeek Flash or Cursor Composer 2.5)",
+      "independent_reviewer_requirements": "Independent Reviewer reproducing at least 1 baseline benchmark run and negative probe check",
+      "recovery_checkpoint_requirements": "Checkpoint JSON per target baseline (Firefly/Hugo/Astro Minimal/C1) so partial benchmark runs resume cleanly"
+    },
+    {
+      "id": "B2-W0-GM-POC",
+      "wave": "W0",
+      "track": "platform-qualification",
+      "engineering_objective": "Execute Q-GM GitHub–Multica governance integration sandbox PoC on one dedicated approved test issue (read-only Project #19 schema check, stable metadata mapping, PR link + CI snapshot verification, bounded gh CLI writeback, replay/non-Owner negative controls).",
+      "github_issue_and_authority_refs": ["GH #28 MC-18 (C15)", "GH #15 C64"],
+      "input_baseline_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+      "prerequisites": [
+        { "target": "OWNER_P1_APPROVAL_AND_CONTRACT_RULINGS", "type": "hard", "condition": "Owner approves dedicated sandbox GitHub issue & Project #19 test scope" }
+      ],
+      "allowed_modification_scope": ["One Owner-designated sandbox GitHub issue + one Multica sandbox issue + evidence branch evidence/r2-q-gm-poc"],
+      "forbidden_modification_scope": ["GH #1..#29", "Project #19 production items", "main", "dev", "existing Multica agents/workflows"],
+      "expected_artifacts": ["Q-GM verification report", "tested CLI command transcript", "negative-control logs", "rollback/disable runbook"],
+      "acceptance_criteria": [
+        "Verifies GitHub issue <-> Project item <-> Multica issue UUID <-> PR <-> SHA traceability round-trip",
+        "Verifies PR auto-complete OFF prevents premature Done",
+        "Verifies idempotent writeback under duplicate trigger replay"
+      ],
+      "negative_tests": [
+        "Non-Owner GitHub comment is rejected and triggers no transition",
+        "Duplicate webhook/sync replay creates zero duplicate Multica issues",
+        "Simulated gh API failure preserves local reconciliation queue without corrupting status"
+      ],
+      "evidence_requirements": ["sanitized CLI/API logs", "sandbox issue links", "commit SHA on evidence branch"],
+      "recommended_executor_capability": "Suntory Integrator (OMP/GLM) or Antigravity/Neon",
+      "independent_reviewer_requirements": "Independent Reviewer verifying zero mutation to GH #1..#29 or production Project #19 items",
+      "recovery_checkpoint_requirements": "Checkpoint JSON recording sandbox issue IDs before/after each negative test"
+    },
+    {
+      "id": "B2-W0-FAULT-POC",
+      "wave": "W0",
+      "track": "platform-qualification",
+      "engineering_objective": "Execute isolated synthetic fault-injection PoC validating the model-independent checkpoint contract, task.failed wakeup routing, worktree uncommitted-change preservation, fixed workflow-handler conflict handling, and duplicate-writer prevention without depleting real paid quotas.",
+      "github_issue_and_authority_refs": ["GH #28 MC-17 (C8/C9)", "GH #15 C64"],
+      "input_baseline_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+      "prerequisites": [
+        { "target": "OWNER_P1_APPROVAL_AND_CONTRACT_RULINGS", "type": "hard", "condition": "Owner approves sandbox Multica issue and isolated test agent/route" }
+      ],
+      "allowed_modification_scope": ["One sandbox Multica issue + disposable branch sandbox/r2-fault-injection-poc + evidence/r2-fault-poc/**"],
+      "forbidden_modification_scope": ["main", "dev", "existing Round 1 tasks", "paid quota exhaustion", "production agent configs"],
+      "expected_artifacts": ["Fault-injection test report", "sample valid checkpoint JSON artifacts", "verified task.failed wakeup trace", "recovery runbook"],
+      "acceptance_criteria": [
+        "All 5 synthetic fault scenarios (mid-task cancel/crash, simulated quota error exit, reviewer unavailability, uncommitted dirty worktree recovery, all-routes-exhausted BLOCKED_QUOTA) pass",
+        "Replacement Executor resumes solely from checkpoint JSON + git branch/patch without original model transcript",
+        "Zero duplicate writers, zero lost committed/uncommitted checkpointed work, preserved reviewer independence"
+      ],
+      "negative_tests": [
+        "Deterministic product test FAIL is NOT misclassified as quota failover",
+        "Stale wakeup firing while a replacement run is active is rejected/coalesced without spawning duplicate writer",
+        "Corrupted/missing checkpoint JSON fails closed to manual recovery instead of guessing"
+      ],
+      "evidence_requirements": ["Multica run IDs & timeline JSON", "wakeup event logs", "git worktree state snapshots", "SHA256SUMS"],
+      "recommended_executor_capability": "Paired test: primary free-tier Executor + distinct recovery Executor across runtimes",
+      "independent_reviewer_requirements": "Independent Reviewer verifying run timelines, no paid quota spend, and zero protected ref changes",
+      "recovery_checkpoint_requirements": "Self-validating: every synthetic injection step writes and verifies the v1 checkpoint schema"
+    },
+    {
+      "id": "B2-W1-CONFIG-DIAG-SEC",
+      "wave": "W1",
+      "track": "candidate-remediation",
+      "engineering_objective": "Repair config diagnostics (G-P11-42 OUT-0488 removed-key migration diagnostic naming removed keys; OUT-0431 deprecated-key WARN + build succeeds; OUT-0439 missing-schema exit 2 + 'run astro sync'), implement devPrivatePreview opt-in (OUT-0387, default off, prod fail-closed), add taxonomy config slug collision & reserved-segment checks (OUT-0348, OUT-0349), and add RH-33/G-P11-30 server-only config client-import boundary module.",
+      "github_issue_and_authority_refs": ["GH #5", "GH #7", "GH #16", "GH #19", "GH #22", "GH #15 C64 (G-P11-42 A)", "RC-08/RC-09/SP-04/SP-12"],
+      "input_baseline_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+      "prerequisites": [
+        { "target": "B2-W0-ERRATA", "type": "hard", "condition": "Confirmed candidate source lineage & pinned contract pack" }
+      ],
+      "allowed_modification_scope": [
+        "isolated worktree branch fix/r2-wp-config-diag-sec:",
+        "poc/shared-poc/theme/src/config.js",
+        "poc/shared-poc/theme/src/config.d.ts",
+        "poc/shared-poc/theme/bin/cli.mjs",
+        "poc/shared-poc/theme/src/server-boundary.js (new)",
+        "poc/shared-poc/c2/overrides/src/config.js",
+        "poc/shared-poc/c2/overrides/src/config.d.ts",
+        "poc/shared-poc/scripts/config-diag-selftest.mjs (new)"
+      ],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/theme/src/taxonomy.js", "src/content-tree.js", "src/identity.js", "src/publication.js", "src/paths.js", "src/respond.js", "src/views/**", "index.js", "package.json", "frozen tarballs"],
+      "expected_artifacts": ["Committed changes on fix/r2-wp-config-diag-sec", "config-diag-selftest.mjs passing report", "RH-33 client-import guard module"],
+      "acceptance_criteria": [
+        "OUT-0488: removed.music.enable / removed.gallery.enable fail closed with migration diagnostic explicitly naming the removed key",
+        "OUT-0431: known deprecated keys emit structured WARN with replacement and exit 0",
+        "OUT-0439: missing generated schema emits actionable 'run astro sync' diagnostic and exits 2",
+        "OUT-0387: devPrivatePreview defaults false; explicit opt-in exposes private preview in dev only, never in prod",
+        "OUT-0348/OUT-0349: same-locale term slug collision and reserved term segment fail closed naming colliding terms/segments",
+        "RH-33/G-P11-30: client bundle import of suntory-theme/config fails with explicit boundary error naming import & boundary"
+      ],
+      "negative_tests": [
+        "devPrivatePreview=true during production build still excludes private content (fail-closed)",
+        "Unknown non-deprecated/non-removed key still fails closed with value redaction",
+        "Secret env var injected in test never leaks into publicProjection output (G-P11-31b)"
+      ],
+      "evidence_requirements": ["commit SHA + remote readback", "self-test stdout + exit codes", "git diff --stat confirming exclusive file ownership"],
+      "recommended_executor_capability": "High-reliability coding Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer checking exclusive file boundaries and re-executing self-tests",
+      "recovery_checkpoint_requirements": "Checkpoint JSON before/after each sub-requirement (G-P11-42, OUT-0431/0439, OUT-0387, OUT-0348/0349, RH-33)"
+    },
+    {
+      "id": "B2-W1-TAX-ID-LEGACY",
+      "wave": "W1",
+      "track": "candidate-remediation",
+      "engineering_objective": "Implement ICR-OD-06(a) optional taxonomy registry with implicit free-tag fallback (RC-01), fatal duplicate declaredId & per-locale feed-ID collision checks naming both source paths (RC-03), full reserved-segment list in OUT-0344 diagnostic, fix content-tree.js:92 double-locale urlId bug on non-default locales, and implement OD-02/05 per-entry legacy gallery quarantine WARN (OUT-0361) while preserving fail-closed rejection on legacy encrypted entries (OUT-0266).",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C37/C39/C40/C42/C64", "GH #16", "RC-01/RC-03/RC-04(OUT-0361)"],
+      "input_baseline_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+      "prerequisites": [
+        { "target": "B2-W0-ERRATA", "type": "hard", "condition": "Confirmed candidate source lineage & Feed URN grammar" }
+      ],
+      "allowed_modification_scope": [
+        "isolated worktree branch fix/r2-wp-tax-id-legacy:",
+        "poc/shared-poc/theme/src/taxonomy.js",
+        "poc/shared-poc/theme/src/content-tree.js",
+        "poc/shared-poc/theme/src/identity.js",
+        "poc/shared-poc/theme/src/collections.js",
+        "poc/shared-poc/theme/src/collections.d.ts",
+        "poc/shared-poc/theme/src/legacy.js",
+        "poc/shared-poc/scripts/tax-id-legacy-selftest.mjs (new)"
+      ],
+      "forbidden_modification_scope": ["main", "dev", "src/config.js", "src/publication.js", "src/paths.js", "src/respond.js", "src/views/**", "index.js", "package.json", "frozen tarballs"],
+      "expected_artifacts": ["Committed changes on fix/r2-wp-tax-id-legacy", "tax-id-legacy-selftest.mjs passing report"],
+      "acceptance_criteria": [
+        "OUT-0347: unregistered free tags fall back deterministically to implicit term (slugified id, raw/normalized label) without TAXONOMY_UNKNOWN_TERM error",
+        "OUT-0342 & OUT-0414: duplicate declaredId and per-locale feedId collision fail closed naming both source file paths",
+        "OUT-0344: reserved slug diagnostic includes the full reserved segment list and enforces check on non-default locales too",
+        "content-tree.js urlIdFrom no longer doubles locale prefix (ja/ja/...) when frontmatter slug is omitted",
+        "OUT-0361: legacy gallery manifest/cover/metadata quarantined per-entry with actionable WARN while legacy encrypted entries still fail closed (OUT-0266)"
+      ],
+      "negative_tests": [
+        "Non-string/empty tag entries still fail closed",
+        "Legacy password/encrypted/:::encrypt entry still fails closed with LEGACY_ENCRYPTED_FAIL_CLOSED",
+        "Non-default locale reserved slug (e.g., ja/admin.md) is rejected",
+        "Two files with identical declaredId in same locale fail with both paths named"
+      ],
+      "evidence_requirements": ["commit SHA + remote readback", "self-test logs", "git diff --stat verifying exclusive file ownership"],
+      "recommended_executor_capability": "High-reliability coding Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer verifying ICR-OD-06(a), ICR-OD-09 feed-ID continuity, and OD-02/05 fail-closed invariants",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after taxonomy fallback, after identity/collision checks, and after legacy quarantine self-tests"
+    },
+    {
+      "id": "B2-W1-ATTACH-CONTAIN",
+      "wave": "W1",
+      "track": "candidate-remediation",
+      "engineering_objective": "Implement Owner-approved ICR-OD-05 Option A: build-copy eligible Page Bundle attachments to /posts/<id>/<file> with strict lexical+realpath containment, protected/private/draft/legacy exclusion, traversal/absolute/percent-encoded local escape rejection (OUT-0369/0371/0373), output collision & stale-output cleanup, and contract-compliant contained internal symlink handling (OUT-0368/0377) without allowing escape symlinks (OUT-0378).",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C64 (ICR-OD-05 = A)", "GH #22", "SP-02-EVID@d62fbe56", "SP-10-EVID@617e11b9", "RC-04"],
+      "input_baseline_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+      "prerequisites": [
+        { "target": "B2-W0-ERRATA", "type": "hard", "condition": "Confirmed candidate source lineage & pinned contract pack" }
+      ],
+      "allowed_modification_scope": [
+        "isolated worktree branch fix/r2-wp-attach-contain:",
+        "poc/shared-poc/theme/src/attachments.js (new)",
+        "poc/shared-poc/scripts/attachments-selftest.mjs (new)"
+      ],
+      "forbidden_modification_scope": ["main", "dev", "all existing theme src/*.js files (wired in W2)", "index.js", "package.json", "frozen tarballs"],
+      "expected_artifacts": ["Self-contained src/attachments.js (validate + publish + stale cleanup API)", "attachments-selftest.mjs passing all positive/negative/symlink/collision cases"],
+      "acceptance_criteria": [
+        "Eligible leaf-bundle attachments copy deterministically to dist/posts/<id>/<file> (and locale-prefixed equivalents)",
+        "OUT-0369/0371/0373: parent traversal (../), absolute (/etc/passwd), and percent-encoded (..%2F) local attachment references fail closed before build output",
+        "Private, draft, scheduled, expired, and legacy-protected entries copy zero attachment bytes",
+        "Contained internal symlink within bundle/content root resolves safely without double-counting (OUT-0368/0377) while escaping/root symlinks fail closed (OUT-0378)",
+        "Output path collisions and stale previously-copied attachment artifacts are detected/cleaned"
+      ],
+      "negative_tests": [
+        "Double-encoded %252e%252e%252f and backslash traversal fail closed",
+        "Symlink pointing outside bundle/content root fails closed with zero bytes copied",
+        "Protected/private bundle attachment produces 0 bytes in dist even if referenced",
+        "Two attachments targeting the same destination path fail closed with collision error"
+      ],
+      "evidence_requirements": ["commit SHA + remote readback", "self-test output covering all 4 negative vectors", "git diff --stat"],
+      "recommended_executor_capability": "Security-strong coding Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider security Reviewer re-running traversal, symlink-escape, and protected-exclusion negative controls",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after validator API, after build-copy API, and after security self-tests"
+    },
+    {
+      "id": "B2-W1-SURFACES-FEEDS-INDEX",
+      "wave": "W1",
+      "track": "candidate-remediation",
+      "engineering_objective": "Fix public surface eligibility and missing contract surfaces: suppress JSON-LD on noindex/unlisted pages (OUT-0039/0059), emit OpenGraph og:* meta tags (OUT-0018/0038/0058), strip ::: directive containers from Markdown mirrors, prevent empty tag page generation (OUT-0350) by filtering tag routes on publication.list, align RSS/Atom feed identity & sentinel projection (OUT-0389/0408/0409/0476/0477), add canonical public index_exports projection (ICR-OD-07: OUT-0020/0040/0060/0484), and add deterministic related-posts projection (OUT-0010).",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C40 (OD-C: OD-03/ICR-OD-07/ICR-OD-09)/C64", "RC-05/RC-10 + SP-10 missing surfaces"],
+      "input_baseline_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+      "prerequisites": [
+        { "target": "B2-W0-ERRATA", "type": "hard", "condition": "Resolved Feed URN grammar (OUT-0389/0408 vs ICR-OD-09) and candidate source lineage" }
+      ],
+      "allowed_modification_scope": [
+        "isolated worktree branch fix/r2-wp-surfaces-feeds-index:",
+        "poc/shared-poc/theme/src/publication.js",
+        "poc/shared-poc/theme/src/paths.js",
+        "poc/shared-poc/theme/src/respond.js",
+        "poc/shared-poc/theme/src/data.js",
+        "poc/shared-poc/theme/src/views/**",
+        "poc/shared-poc/theme/src/routes/default/index-export.json.js (new)",
+        "poc/shared-poc/theme/src/routes/locale/[locale]/index-export.json.js (new)",
+        "poc/shared-poc/c2/overrides/src/respond.js",
+        "poc/shared-poc/scripts/surfaces-selftest.mjs (new)"
+      ],
+      "forbidden_modification_scope": ["main", "dev", "src/config.js", "src/content-tree.js", "src/taxonomy.js", "src/identity.js", "index.js", "package.json", "frozen tarballs"],
+      "expected_artifacts": ["Committed surface/feed/index fixes on fix/r2-wp-surfaces-feeds-index", "surfaces-selftest.mjs passing report"],
+      "acceptance_criteria": [
+        "OUT-0039/0059: noindex and unlisted HTML pages emit ZERO application/ld+json script blocks",
+        "OUT-0018/0038/0058: HTML pages emit og:title, og:description, og:type, og:url metadata",
+        "Markdown mirror strips ::: container wrappers while keeping clean prose",
+        "OUT-0350: terms with zero publication.list-eligible posts produce NO /tags/<slug>/ page",
+        "OUT-0389/0408/0409/0476/0477: RSS & Atom conform to resolved ICR-OD-09 URN grammar with isPermaLink=false and pass sentinel projection",
+        "OUT-0020/0040/0060/0484: canonical public index_exports endpoint excludes private/draft/scheduled/expired/unlisted/noindex/raw internal fields",
+        "OUT-0010: deterministic related-posts section renders on public posts and excludes non-discoverable posts"
+      ],
+      "negative_tests": [
+        "Private/draft/scheduled/expired post never appears in index_exports, related, rss, atom, llms, or mirror",
+        "Unlisted/noindex post never appears in related or index_exports and emits no JSON-LD",
+        "OUT-0049 historical conflict marker preserved untouched in frozen contracts"
+      ],
+      "evidence_requirements": ["commit SHA + remote readback", "self-test output", "git diff --stat confirming exclusive file ownership"],
+      "recommended_executor_capability": "Coding Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer checking zero leakage into index_exports/related/feeds/OG/JSON-LD",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after views/OG/JSON-LD, after feeds/mirror, and after index_exports/related"
+    },
+    {
+      "id": "B2-W1-PAGEFIND",
+      "wave": "W1",
+      "track": "candidate-remediation",
+      "engineering_objective": "Implement multilingual/CJK Pagefind search indexing hook module for suntory-theme candidate (RC-02: OUT-0398, OUT-0354, OUT-0496, OUT-0014, OUT-0479) honoring publication.search eligibility (excluding private/draft/noindex/unlisted via data-pagefind-ignore).",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C40/C41/C64", "RC-02"],
+      "input_baseline_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+      "prerequisites": [
+        { "target": "B2-W0-ERRATA", "type": "hard", "condition": "Confirmed candidate source lineage" }
+      ],
+      "allowed_modification_scope": [
+        "isolated worktree branch fix/r2-wp-pagefind:",
+        "poc/shared-poc/theme/src/search-pagefind.js (new)",
+        "poc/shared-poc/scripts/pagefind-selftest.mjs (new)"
+      ],
+      "forbidden_modification_scope": ["main", "dev", "all existing theme src/*.js files", "index.js", "package.json", "frozen tarballs"],
+      "expected_artifacts": ["Self-contained src/search-pagefind.js astro:build:done helper", "pagefind-selftest.mjs verifying en/zh/ja indexing and exclusion"],
+      "acceptance_criteria": [
+        "Produces dist/_pagefind (or configured Pagefind bundle) deterministically during astro build",
+        "CJK (zh/ja) and Latin tokens are indexed and queryable via Pagefind Node API",
+        "Pages marked data-pagefind-ignore (noindex/unlisted) produce zero hits in generated index",
+        "Works identically under npm and pnpm consumer installations without postinstall scripts"
+      ],
+      "negative_tests": [
+        "Missing pagefind binary/API fails closed (non-zero build exit, never silent empty search)",
+        "Injected noindex/unlisted page with sentinel token produces 0 Pagefind index matches"
+      ],
+      "evidence_requirements": ["commit SHA + remote readback", "Pagefind CJK query & negative-exclusion logs", "git diff --stat"],
+      "recommended_executor_capability": "Coding Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent Reviewer running CJK + negative-exclusion test on clean scratch",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after module creation and after npm/pnpm CJK verification"
+    },
+    {
+      "id": "B2-W2-CANDIDATE-INTEGRATE",
+      "wave": "W2",
+      "track": "candidate-integration",
+      "engineering_objective": "Integrate all 5 independently reviewed W1 branches on isolated branch poc/r2-candidate-poc7, wire index.js hooks (attachments, Pagefind, RH-33 Vite client-import guard, index_exports routes), remediate G-P11-40 (tarball files whitelist & README.md) and SEC-R11-12 (remove publishConfig.access=public), reconcile AUTH-08 candidate-surface security regressions (E103/E109/E232), and create non-destructive build scripts for 0.0.0-poc.7 and 0.0.0-poc.8.",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C58/C64", "GH #18", "GH #22", "RC-06/G-P11-40/SEC-R11-12"],
+      "input_baseline_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+      "prerequisites": [
+        { "target": "B2-W1-CONFIG-DIAG-SEC", "type": "hard", "condition": "Independent review PASS" },
+        { "target": "B2-W1-TAX-ID-LEGACY", "type": "hard", "condition": "Independent review PASS" },
+        { "target": "B2-W1-ATTACH-CONTAIN", "type": "hard", "condition": "Independent review PASS" },
+        { "target": "B2-W1-SURFACES-FEEDS-INDEX", "type": "hard", "condition": "Independent review PASS" },
+        { "target": "B2-W1-PAGEFIND", "type": "hard", "condition": "Independent review PASS" }
+      ],
+      "allowed_modification_scope": [
+        "isolated integration branch poc/r2-candidate-poc7:",
+        "poc/shared-poc/theme/index.js",
+        "poc/shared-poc/theme/index.d.ts",
+        "poc/shared-poc/theme/package.json",
+        "poc/shared-poc/theme/README.md (new)",
+        "poc/shared-poc/c2/overrides/package.json",
+        "poc/shared-poc/scripts/build-qpkg-poc7.sh (new)",
+        "poc/shared-poc/scripts/build-qpkg-poc8.sh (new)",
+        "poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.7.tgz (new)",
+        "poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.8.tgz (new)"
+      ],
+      "forbidden_modification_scope": [
+        "main", "dev", "audit-and-analysis", "research/shared-poc-candidates (original frozen ref)",
+        "poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.[1-6].tgz"
+      ],
+      "expected_artifacts": [
+        "suntory-theme-0.0.0-poc.7.tgz + provenance-poc7.json",
+        "suntory-theme-0.0.0-poc.8.tgz + provenance-poc8.json + overlay-diff-poc8.tsv",
+        "AUTH-08 candidate-surface applicability & regression report"
+      ],
+      "acceptance_criteria": [
+        "All 5 W1 commits merged cleanly with zero unreviewed ad-hoc edits",
+        "G-P11-40: npm pack file set matches files whitelist 1:1 including README.md, zero lifecycle scripts",
+        "SEC-R11-12: publishConfig removed, private:true retained",
+        "poc.5 (6d45afad...) and poc.6 (8ad22bc6...) preserved byte-identical",
+        "poc.7 vs poc.8 overlay diff contains ONLY declared upgrade-test files",
+        "RH-33 Vite plugin rejects client import of suntory-theme/config with explicit boundary diagnostic"
+      ],
+      "negative_tests": [
+        "Adding undeclared file to C2 overlay fails build-qpkg-poc8.sh (exit 2)",
+        "Dirty theme tree fails build-qpkg-poc7.sh (exit 2)",
+        "Client import of suntory-theme/config fails consumer build with named boundary error"
+      ],
+      "evidence_requirements": ["integration commit SHA + remote readback", "tarball SHA-256 & byte lengths", "npm/pnpm smoke install logs", "SHA256SUMS"],
+      "recommended_executor_capability": "Suntory Integrator or Senior Coding Executor (Antigravity/Neon or Claude Code + DeepSeek Flash)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer verifying merge integrity, untouched poc.5/poc.6 digests, and tarball contents",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after W1 merge, after wiring self-test, and after poc.7/poc.8 packing"
+    },
+    {
+      "id": "B2-W3-QPKG-QUAL",
+      "wave": "W3",
+      "track": "qualification",
+      "engineering_objective": "Execute full Q-PKG qualification suite on suntory-theme-0.0.0-poc.7.tgz and 0.0.0-poc.8.tgz (installed parity, npm+pnpm parity, upgrade/rollback smoke, security boundary check, provenance verification) and submit for separate Owner Freeze before Wave 4 formal Gate runs.",
+      "github_issue_and_authority_refs": ["GH #15 C57/C64", "GH #18", "GH #22", "GH #24"],
+      "input_baseline_sha": "B2-W2-CANDIDATE-INTEGRATE:accepted_sha",
+      "prerequisites": [
+        { "target": "B2-W2-CANDIDATE-INTEGRATE", "type": "hard", "condition": "Independent review PASS" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Qualified shared toolchain available" }
+      ],
+      "allowed_modification_scope": ["isolated branch qualification/r2-qpkg-poc7: docs/evidence/r2-qpkg-poc7/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/theme/**", "poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.[1-8].tgz (read-only)"],
+      "expected_artifacts": ["Q-PKG v2 qualification report", "installed-parity & npm/pnpm lockfile hashes", "Owner Freeze Request summary for GH #15"],
+      "acceptance_criteria": [
+        "100% Q-PKG qualification assertions PASS on both npm and pnpm consumers",
+        "Zero mutations to poc.5/poc.6/poc.7/poc.8 tarballs",
+        "Explicit Owner Freeze approval recorded on GH #15 before any W4 gate launches"
+      ],
+      "negative_tests": [
+        "Tarball single-byte tamper detected and fails qualification",
+        "Installed-vs-tarball parity mismatch fails closed"
+      ],
+      "evidence_requirements": ["qualification branch SHA + remote readback", "Owner Freeze comment URL on GH #15", "SHA256SUMS"],
+      "recommended_executor_capability": "Coding Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent Reviewer re-hashing tarballs and re-running parity/negative checks; STOP for Owner Freeze",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after npm qualification, after pnpm qualification, and at Owner Freeze handoff"
+    },
+    {
+      "id": "B2-W4-SP01",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute 100% of SP-01 binding obligations (install, packaging, distribution boundary, G-P11-40, SEC-R11-12, OUT-0398) on frozen poc.7 using qualified shared toolchain — decoupled from global Canary blocking.",
+      "github_issue_and_authority_refs": ["GH #15", "GH #18", "GH #22", "shared-poc-register SP-01"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7 recorded on GH #15" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain qualified" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-01-poc: evidence/r2-sp-01/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-01-poc branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-01/ full evidence pack + outcome-coverage.tsv + gate-verdicts.tsv + SHA256SUMS"],
+      "acceptance_criteria": ["All SP-01 binding rows re-evaluated on poc.7 (no Round 1 PASS inheritance)", "G-P11-40, SEC-R11-12, OUT-0398 PASS; OUT-0399 explicitly handled per runtime probe/NOT_VERIFIED rule", "100% negative controls DETECTED"],
+      "negative_tests": ["Tampered poc.7 byte rejected", "Missing _pagefind flips OUT-0398 to FAIL", "Re-injected publishConfig:public flips SEC-R11-12 to FAIL"],
+      "evidence_requirements": ["branch SHA + remote readback", "SHA256SUMS verified", "typed gate_verdict vs evidence_accepted recorded"],
+      "recommended_executor_capability": "Parallel Executor lane (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer reproducing checks from frozen refs in fresh scratch",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after consumer install, after outcome checks, and before git push"
+    },
+    {
+      "id": "B2-W4-SP02",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute 100% of SP-02 binding obligations (124+ rows including Content Model, Schema, declaredId collision OUT-0342, and Owner-approved ICR-OD-05 Option A attachment containment OUT-0368/0369/0371/0373) on frozen poc.7.",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C64 (ICR-OD-05 = A)", "GH #16", "shared-poc-register SP-02"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain qualified" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-02-poc: evidence/r2-sp-02/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-02-evid branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-02/ full evidence pack + ICR-OD-05 Option A probe & containment verification + SHA256SUMS"],
+      "acceptance_criteria": ["All 124 SP-02 binding rows re-evaluated on poc.7 (including previously-PASS rows)", "ICR-OD-05 Option A verified end-to-end", "OUT-0342/0368/0369/0371/0373 PASS", "All negative controls DETECTED"],
+      "negative_tests": ["Path traversal, absolute path, percent-encoded escape, and escaping symlink all rejected with 0 bytes copied outside target namespace"],
+      "evidence_requirements": ["branch SHA + remote readback", "SHA256SUMS", "separate evidence_accepted & gate_verdict fields"],
+      "recommended_executor_capability": "Parallel Executor lane (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer re-running attachment containment & negative controls in fresh scratch",
+      "recovery_checkpoint_requirements": "Checkpoint JSON per fixture batch and before push"
+    },
+    {
+      "id": "B2-W4-SP03",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute 100% of SP-03 binding obligations (i18n, locale prefixing, translation identity, CJK Pagefind search) on frozen poc.7.",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C39/C64", "shared-poc-register SP-03"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain qualified" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-03-poc: evidence/r2-sp-03/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-03-poc branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-03/ full evidence pack + CJK search probe + SHA256SUMS"],
+      "acceptance_criteria": ["All 4 previously-unbuildable sites build cleanly on poc.7", "All 13 SP-03 binding rows (including 7 previously cascaded NOT_VERIFIED) re-executed and evaluated", "OUT-0354/0496 Pagefind CJK PASS"],
+      "negative_tests": ["Duplicate locale & uppercase locale still fail closed", "Missing CJK search hit fails negative control"],
+      "evidence_requirements": ["branch SHA + remote readback", "SHA256SUMS", "typed verdicts"],
+      "recommended_executor_capability": "Parallel Executor lane (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer reproducing builds and CJK search checks",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after site builds and after outcome assertions"
+    },
+    {
+      "id": "B2-W4-SP04",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute 100% of SP-04 binding obligations (17 rows: Routing, Taxonomy implicit fallback OUT-0347, declaredId/slug/term collisions OUT-0342/0348, reserved segments OUT-0344/0349, empty term OUT-0350, continuity EXE-005..007) on frozen poc.7.",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C39/C64", "GH #17", "shared-poc-register SP-04"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain qualified" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-04-poc: evidence/r2-sp-04/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-04-poc branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-04/ full evidence pack + 17/17 outcome-coverage.tsv + EXE-005..007 + SHA256SUMS"],
+      "acceptance_criteria": ["17/17 binding rows re-executed on poc.7 (zero NOT_VERIFIED, zero PARTIAL)", "EXE-005/006/007 PASS", "5/5 negative controls DETECTED"],
+      "negative_tests": ["Duplicate declaredId, term slug collision, reserved post/term slug, and tamper controls all DETECTED"],
+      "evidence_requirements": ["branch SHA + remote readback", "SHA256SUMS", "typed verdicts"],
+      "recommended_executor_capability": "Parallel Executor lane (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer reproducing all 17 rows & 5 negative controls",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after site builds, after negative fixtures, and before push"
+    },
+    {
+      "id": "B2-W4-SP05",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute 100% of SP-05 binding obligations (169 frozen rows including 153 previously cascaded NOT_VERIFIED, RSS/Atom stable identity OUT-0389/0408/0409, feed collision OUT-0414, sitemap/hreflang/SEO) on frozen poc.7.",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C40/C64", "shared-poc-register SP-05"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain qualified" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-05-poc: evidence/r2-sp-05/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-05-poc branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-05/ full evidence pack + 169-row outcome-coverage.tsv + 10/10 controls + SHA256SUMS"],
+      "acceptance_criteria": ["All 167 binding rows re-executed row-by-row on poc.7 (no automatic PASS from build success)", "OUT-0049 conflict-history preserved as CONFLICT_HISTORY", "10/10 negative controls DETECTED"],
+      "negative_tests": ["Per-locale duplicate feed ID fails closed", "Private/noindex post injected into feed/sitemap triggers negative control"],
+      "evidence_requirements": ["branch SHA + remote readback", "SHA256SUMS", "typed verdicts"],
+      "recommended_executor_capability": "Parallel Executor lane (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer reproducing binding checks and negative controls",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after consumer builds and after 169-row evaluation"
+    },
+    {
+      "id": "B2-W4-SP06",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute 100% of SP-06 binding obligations (65 rows including 61 previously cascaded NOT_VERIFIED: llms.txt, llms-full.txt, Markdown mirror without ::: containers, OG/JSON-LD, Pagefind, and RC-11 non-legacy mirror probe for OUT-0360) on frozen poc.7.",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C40/C64", "shared-poc-register SP-06", "RC-10/RC-11"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain + RC-11 mirror probe qualified" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-06-poc: evidence/r2-sp-06/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-06-poc branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-06/ full evidence pack + accurate gate-verdicts.tsv counts + SHA256SUMS"],
+      "acceptance_criteria": ["All binding rows re-executed on poc.7", "Diagnostic count accounting matches actual TSV rows exactly (fixing Round 1 55-vs-58 ledger drift)", "OUT-0049 conflict preserved", "OUT-0266 fail-closed preserved alongside RC-11 mirror probe"],
+      "negative_tests": ["Legacy encrypted post still fails closed", "Raw :::note in mirror triggers negative control"],
+      "evidence_requirements": ["branch SHA + remote readback", "SHA256SUMS", "typed verdicts"],
+      "recommended_executor_capability": "Parallel Executor lane (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer verifying byte-identical rerun and ledger count parity",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after consumer builds and after mirror/diagnostic checks"
+    },
+    {
+      "id": "B2-W4-SP07-BASE",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute 100% of SP-07-BASE binding obligations (50 binding rows including 36 previously cascaded NOT_VERIFIED, OUT-0498 scale-300 build & determinism L1/L2/L3, RC-11 non-legacy mirror probe for 16 state surfaces; preserve OUT-0425/0426 as CANDIDATE pending ICR-OD-08) on frozen poc.7.",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C64", "shared-poc-register SP-07-BASE", "E060"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain + RC-11 mirror probe qualified" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-07-base-poc: evidence/r2-sp-07-base/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-07-poc branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-07-base/ full evidence pack + scale-300 determinism hashes + SHA256SUMS"],
+      "acceptance_criteria": ["All 50 binding rows re-executed on poc.7", "OUT-0498 scale-300 builds cleanly and passes determinism", "OUT-0425/0426 remain CANDIDATE (no premature ICR-OD-08 adjudication)", "Explicit GATE_ACCEPTANCE = PASS required to unlock B2-W5-SP07-INCR (E060)"],
+      "negative_tests": ["Modified input invalidates dist manifest hash", "Legacy encrypted fixture still fails closed"],
+      "evidence_requirements": ["branch SHA + remote readback", "SHA256SUMS", "explicit gate_verdict=PASS property required before W5"],
+      "recommended_executor_capability": "Parallel Executor lane (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer reproducing repeat builds and determinism hashes in fresh scratch",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after base builds, after scale-300 repeat builds, and before push"
+    },
+    {
+      "id": "B2-W4-SP08",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute SP-08 Upgrade/Rollback (poc.7 -> poc.8 -> poc.7) on both npm and pnpm consumers and re-adjudicate release-blocking G-P11-42 including OUT-0488 removed-key migration diagnostic (Owner Decision G-P11-42 = A).",
+      "github_issue_and_authority_refs": ["GH #19", "GH #15 C64 (G-P11-42 = A)", "shared-poc-register SP-08"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_and_poc8_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of both poc.7 and poc.8 (poc.8 gates SP-08 ONLY)" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain with strict OUT-0488 naming assertion" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-08-poc: evidence/r2-sp-08/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-08-poc branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-08/ full npm+pnpm upgrade/rollback & G-P11-42 evidence + SHA256SUMS"],
+      "acceptance_criteria": ["OUT-0486/0487/0488/0489 all PASS on both npm and pnpm", "OUT-0488 explicitly verifies removed key names appear in migration error", "User files/config hashes byte-identical across poc.7->poc.8->poc.7", "force-backup scope explicitly tracked per AUTH-07 deferral / CLI scope"],
+      "negative_tests": ["5/5 negative controls (tampered user file, non-naming unknown key error, extra mutated file outside manifest/lockfile, etc.) DETECTED"],
+      "evidence_requirements": ["branch SHA + remote readback", "npm and pnpm full logs (Reviewer must verify BOTH npm and pnpm without frozen-lockfile env error!)", "SHA256SUMS"],
+      "recommended_executor_capability": "Parallel Executor lane (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer verifying BOTH npm and pnpm rounds cleanly (fixing Round 1 Reviewer pnpm scratch lockfile issue)",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after npm round and after pnpm round"
+    },
+    {
+      "id": "B2-W4-SP09-BASE",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute SP-09 minimum retained frontend navigation evidence on frozen poc.7 (including previously-unbuildable C-04 fixture now unblocked by RC-01 fix), explicitly keeping final SP-09-GATE parked until Owner selects final router under ICR-OD-10.",
+      "github_issue_and_authority_refs": ["GH #5", "GH #15 C64", "shared-poc-register SP-09 (C3 not min prereq)"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain qualified" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-09-base: evidence/r2-sp-09-base/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-09-evid branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-09-base/ Playwright nav-probe results + C-04 build evidence + SHA256SUMS"],
+      "acceptance_criteria": ["C-04 fixture builds cleanly on poc.7", "All 42 SP-09 assertions re-evaluated on poc.7; C1/poc.7 MPA baseline deltas recorded honestly without forging router behavior", "4 CANDIDATE_PROBE rows handed off cleanly to B2-W4-C3-ROUTERS"],
+      "negative_tests": ["Detector controls verify missing focus/scroll/theme controls fail accurately"],
+      "evidence_requirements": ["branch SHA + remote readback", "Playwright logs & screenshots", "SHA256SUMS"],
+      "recommended_executor_capability": "Executor with Playwright headless browsers on DevBox",
+      "independent_reviewer_requirements": "Independent Reviewer checking C-04 build & browser probe parity (EVIDENCE_ACCEPTANCE only; SP-09-GATE awaits ICR-OD-10)",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after site build and after Playwright probe suite"
+    },
+    {
+      "id": "B2-W4-SP10",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute 100% of SP-10 Security & Privacy obligations (all 318 binding rows including ICR-OD-05 Option A attachment containment, legacy gallery quarantine OUT-0361, devPrivatePreview OUT-0387, Pagefind, OG, JSON-LD, index_exports, related, RSS/Atom sentinels) AND re-evaluate SP-10-SECURITY subgate with Q-SP v7 + AUTH-08 candidate-surface regressions on frozen poc.7.",
+      "github_issue_and_authority_refs": ["GH #5", "GH #7", "GH #15 C64 (ICR-OD-05 = A)", "GH #22", "shared-poc-register SP-10"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain qualified" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-10-poc: evidence/r2-sp-10/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-10-evid branch", "frozen inputs", "Q-SP v7 frozen scanner"],
+      "expected_artifacts": ["evidence/r2-sp-10/ full 324-row matrix + Q-SP v7 scan reports + AUTH-08 candidate regression evidence + SHA256SUMS"],
+      "acceptance_criteria": [
+        "All 318 binding rows re-evaluated on poc.7 (zero Round 1 PASS inheritance)",
+        "Q-SP v7 scan PASS with 0 forbidden/secret leaks across all required text surfaces",
+        "ICR-OD-05 Option A containment, OUT-0361, OUT-0387, index_exports, related, OG, JSON-LD, RSS/Atom sentinels verified",
+        "SP-10-SECURITY subgate explicitly adjudicated against poc.7 artifact (never inherited from dev source)"
+      ],
+      "negative_tests": ["6+ negative controls including injected secret caught by Q-SP v7, traversal/encoded/absolute escape rejected, protected entry leak caught"],
+      "evidence_requirements": ["branch SHA + remote readback", "Q-SP v7 raw JSON outputs", "SHA256SUMS", "typed gate_verdict & security_subgate_verdict"],
+      "recommended_executor_capability": "Security-strong Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider security Reviewer (candidate: Codex + GPT-6.2 Sol High or OMP/GLM) re-running Q-SP v7 and negative controls",
+      "recovery_checkpoint_requirements": "Checkpoint JSON per fixture batch (37 fixtures) + pre-QSP + post-QSP"
+    },
+    {
+      "id": "B2-W4-SP11",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute 100% of SP-11 Performance & Accessibility binding obligations (OUT-0394..0399, OUT-0498 scale-300, RH-01, RH-28 cross-browser axe-core fixing/checking landmark-unique) on frozen poc.7, recording measurements for B2-W5-PERF-PROPOSAL while keeping numerical threshold comparisons NOT_VERIFIED until Owner budget freeze.",
+      "github_issue_and_authority_refs": ["GH #7", "GH #15 C64 (Perf Budget A)", "shared-poc-register SP-11"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain qualified" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-11-poc: evidence/r2-sp-11/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-11-poc branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-11/ binding outcomes + scale-300 measurements + Chromium/Firefox/WebKit axe-core + OUT-0399 runtime probe + SHA256SUMS"],
+      "acceptance_criteria": ["OUT-0398 (Pagefind) and OUT-0498 (scale-300 binding build) PASS on poc.7", "RH-01 PASS; RH-28 axe-core run on Chromium/Firefox/WebKit (disclosing axe!=WCAG)", "Numerical threshold adjudication remains NOT_VERIFIED until Owner freezes budgets"],
+      "negative_tests": ["7/7 negative controls including missing-alt axe detection, disabled-feature asset injection, and external network request probe"],
+      "evidence_requirements": ["branch SHA + remote readback", "raw metrics JSON feeding B2-W5-PERF-PROPOSAL", "SHA256SUMS", "Reviewer comment MUST be top-level or indexed unambiguously"],
+      "recommended_executor_capability": "Executor with Playwright + axe-core on DevBox",
+      "independent_reviewer_requirements": "Independent Reviewer with Playwright/axe-core installed so NC5 is also independently reproduced (closing Round 1 NC5 Reviewer skip!)",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after binding builds, after scale-300, and after cross-browser axe-core"
+    },
+    {
+      "id": "B2-W4-SP12",
+      "wave": "W4",
+      "track": "poc-gate",
+      "engineering_objective": "Re-execute 100% of SP-12 Diagnostics, Negative Controls & Security Subgate (215 rows: OUT-0431, OUT-0439, OUT-0387, unified strict OUT-0488, Q-SP v7, RH-33/G-P11-30 client-import rejection, G-P11-31a/b, AUTH-08 candidate regressions) on frozen poc.7.",
+      "github_issue_and_authority_refs": ["GH #7", "GH #15 C64", "GH #16", "GH #22", "shared-poc-register SP-12"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Owner Freeze of poc.7" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared toolchain with strict OUT-0488 check" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-12-poc: evidence/r2-sp-12/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "Round 1 sp-12-evid branch", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-12/ 215-row matrix + security subgate report + Q-SP v7 verification + SHA256SUMS"],
+      "acceptance_criteria": ["210/210 binding rows PASS including OUT-0431, OUT-0439, OUT-0387, strict OUT-0488", "RH-33/G-P11-30 client import of suntory-theme/config fails naming import & boundary", "SP-12-SECURITY-ACCEPTED explicitly adjudicated on poc.7"],
+      "negative_tests": ["All diagnostic & security negative controls DETECTED; candidate probes remain CANDIDATE_PROBE (never counted as acceptance)"],
+      "evidence_requirements": ["branch SHA + remote readback", "SHA256SUMS", "typed gate_verdict & security_subgate_verdict"],
+      "recommended_executor_capability": "Security-strong Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer (candidate: Codex + GPT-6.2 Sol High or OMP/GLM) reproducing RH-33 and Q-SP v7 checks",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after diagnostics batch, after RH-33/G-P11-31 probes, and after Q-SP v7"
+    },
+    {
+      "id": "B2-W4-C3-ROUTERS",
+      "wave": "W4",
+      "track": "router-experiment",
+      "engineering_objective": "Execute Owner-authorized ICR-OD-10 Option B: build four isolated experimental router variants atop frozen poc.7 using the frozen A/B/C/D -> (a)-(d) binding from B2-W0-ERRATA ((a) Swup+guards, (b) Astro ClientRouter+adapter, (c) Pure MPA, (d) MPA+native cross-doc View Transitions) and run identical controlled browser/lifecycle/state/scroll/focus/a11y/i18n/no-JS/resource-cost comparisons.",
+      "github_issue_and_authority_refs": ["GH #15 C64 (ICR-OD-10 = B)", "GH #29 ST-CS-11", "C3 THEB-20@22059b07"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W0-ERRATA", "type": "hard", "condition": "Frozen A/B/C/D -> (a)-(d) experimental binding" },
+        { "target": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Frozen poc.7 common content/surface baseline" },
+        { "target": "B2-W0-TOOLCHAIN", "type": "hard", "condition": "Shared browser/measurement harness helpers" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/c3-four-routers: poc/shared-poc/router-variants/{a-swup,b-client-router,c-mpa,d-mpa-vt}/**", "evidence/r2-c3-routers/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/theme/** (never mutate poc.7 core!)", "Round 1 c3-router-compare branch"],
+      "expected_artifacts": ["4 distinguishable router overlay builds (distinct output tree hashes)", "Controlled 4-way comparison matrix TSV/MD", "Playwright Chromium/Firefox/WebKit traces & resource telemetry", "SHA256SUMS"],
+      "acceptance_criteria": [
+        "All 4 router variants consume identical frozen poc.7 content/fixtures and produce provably distinct client/router outputs",
+        "Measures navigation transitions, lifecycle/listener leak across 8+ cycles, scroll/focus restoration, theme/state persistence, no-JS fallback, i18n switching, a11y, JS payload bytes, CWV, and Firefox VT compatibility",
+        "No router adoption or SPEC decision claimed (ICR-OD-10 final selection stays OPEN)"
+      ],
+      "negative_tests": [
+        "Identical dist trees across variants fail the experiment (preventing Round 1 C3 identical-output non-comparison!)",
+        "Private/unlisted links are never prefetched by Swup or ClientRouter",
+        "Listener growth check catches injected duplicate event listener"
+      ],
+      "evidence_requirements": ["branch SHA + remote readback", "per-variant dist hashes proving distinguishability", "cross-browser logs", "SHA256SUMS"],
+      "recommended_executor_capability": "Frontend/Playwright-strong Executor (Cursor Composer 2.5 Standard or Claude Code + DeepSeek Flash)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer verifying identical content corpus, distinct router mechanics, and unbiased metrics",
+      "recovery_checkpoint_requirements": "Checkpoint JSON per router variant (A/B/C/D) and after cross-browser comparison"
+    },
+    {
+      "id": "B2-W5-SP07-INCR",
+      "wave": "W5",
+      "track": "poc-experiment",
+      "engineering_objective": "Execute AUTH-05 independent incremental build feasibility experiment on frozen poc.7 (E060 strictly enforced: starts ONLY after B2-W4-SP07-BASE achieves actual GATE_ACCEPTANCE = PASS).",
+      "github_issue_and_authority_refs": ["GH #15 C43/C64", "E059/E060/E061/E062/E089/E090", "THEB-12"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W4-SP07-BASE", "type": "hard", "condition": "Actual GATE_ACCEPTANCE = PASS (verified gate_verdict == PASS, never merely status == done; E060 non-bypassable)" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-07-incr: evidence/r2-sp-07-incr/**"],
+      "forbidden_modification_scope": ["main", "dev", "poc/shared-poc/**", "frozen inputs"],
+      "expected_artifacts": ["evidence/r2-sp-07-incr/ L1/L2/L3 cache-key & incremental correctness/performance evidence + OUT-0425/0426 observations + SHA256SUMS"],
+      "acceptance_criteria": ["Measures L1/L2/L3 invalidation correctness, stale artifact cleanup, and build speedup vs full rebuild on scale-300", "Does NOT preemptively declare incremental build policy (ICR-OD-08 stays OPEN)"],
+      "negative_tests": ["Stale cross-page tag/archive/feed dependency mutation is detected if cache key misses transitive dependency"],
+      "evidence_requirements": ["branch SHA + remote readback", "determinism diff between incremental and clean full build", "SHA256SUMS"],
+      "recommended_executor_capability": "Coding Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer verifying clean-vs-incremental byte parity and E060 prerequisite SHA",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after full baseline, after incremental probes, and before push"
+    },
+    {
+      "id": "B2-W5-OD10-BRIEF",
+      "wave": "W5",
+      "track": "decision-brief",
+      "engineering_objective": "Synthesize independently reviewed B2-W4-C3-ROUTERS evidence into an Owner Decision Brief for final ICR-OD-10 router selection and post checkpoint to GH #15.",
+      "github_issue_and_authority_refs": ["GH #15 C64 (ICR-OD-10 = B)", "ICR_25 ICR-OD-10"],
+      "input_baseline_sha": "B2-W4-C3-ROUTERS:accepted_sha",
+      "prerequisites": [
+        { "target": "B2-W4-C3-ROUTERS", "type": "hard", "condition": "EVIDENCE_ACCEPTANCE = PASS with 4 distinguishable router implementations verified" }
+      ],
+      "allowed_modification_scope": ["Multica decision brief comment + GH #15 checkpoint comment (Owner-authorized writeback)"],
+      "forbidden_modification_scope": ["Product branches", "unilateral ICR-OD-10 adjudication"],
+      "expected_artifacts": ["ICR-OD-10 Final Owner Decision Brief with 4-way comparative table & tradeoffs"],
+      "acceptance_criteria": ["Cites accepted C3-v2 SHA and per-variant metrics accurately", "Uses continuous/re-armable Owner verification workflow (fixing Round 1 MC-05 once-wakeup flaw)", "Leaves ICR-OD-10 OPEN until explicit Owner ruling on GH #15"],
+      "negative_tests": ["Non-ruling Owner question comment does NOT close brief or consume wakeup permanently"],
+      "evidence_requirements": ["accepted C3-v2 SHA", "GH #15 brief URL"],
+      "recommended_executor_capability": "Suntory Independent Planner (Antigravity/Neon) or Suntory Integrator (OMP/GLM)",
+      "independent_reviewer_requirements": "Owner review & explicit ruling on GH #15",
+      "recovery_checkpoint_requirements": "Stateless synthesis from accepted C3-v2 git branch"
+    },
+    {
+      "id": "B2-W5-PERF-PROPOSAL",
+      "wave": "W5",
+      "track": "decision-brief",
+      "engineering_objective": "Combine B2-W0-PERF-BASE (Firefly, Hugo, Astro Minimal, C1), B2-W4-SP11 (poc.7), and B2-W4-C3-ROUTERS (4 routers) measurements into a quantified Performance Budget proposal for Owner approval and freeze (Performance Budget Decision = A).",
+      "github_issue_and_authority_refs": ["GH #15 C64 (Decision 5)", "SP-11", "RC-13"],
+      "input_baseline_sha": "B2-W0-PERF-BASE:accepted_sha",
+      "prerequisites": [
+        { "target": "B2-W0-PERF-BASE", "type": "hard", "condition": "Baseline benchmarks accepted" },
+        { "target": "B2-W4-SP11", "type": "hard", "condition": "poc.7 SP-11 measurements accepted" },
+        { "target": "B2-W4-C3-ROUTERS", "type": "hard", "condition": "4-router resource/runtime telemetry accepted" }
+      ],
+      "allowed_modification_scope": ["isolated branch research/r2-perf-benchmark: docs/analysis/r2-performance-budget-proposal.md"],
+      "forbidden_modification_scope": ["main", "dev", "weakening approved feature/security/i18n/SEO/GEO obligations"],
+      "expected_artifacts": ["Comparative benchmark report (Firefly/Hugo/Astro Minimal/C1/poc.7/4 routers)", "Proposed numerical budget table + measurement protocol for Owner freeze"],
+      "acceptance_criteria": ["Explicit functional comparability disclosures included", "Zero trade-offs weakening security/i18n/SEO/GEO obligations", "Thresholds marked PROPOSED until Owner freeze on GH #15"],
+      "negative_tests": ["Missing metric from any target recorded as UNKNOWN/NOT_VERIFIED rather than interpolated"],
+      "evidence_requirements": ["commit SHA + remote readback", "all input SHAs cited", "GH #15 proposal checkpoint"],
+      "recommended_executor_capability": "Suntory Independent Planner (Antigravity/Neon) for comparative synthesis",
+      "independent_reviewer_requirements": "Independent Reviewer checking arithmetic, input SHAs, and comparability honesty; Owner freezes thresholds",
+      "recovery_checkpoint_requirements": "Checkpoint JSON referencing all 3 upstream evidence SHAs"
+    },
+    {
+      "id": "B2-W6-OD08-BRIEF",
+      "wave": "W6",
+      "track": "decision-brief",
+      "engineering_objective": "Synthesize independently reviewed B2-W5-SP07-INCR evidence into an Owner Decision Brief for ICR-OD-08 (incremental build default & --force removal) and request Owner ruling on GH #15.",
+      "github_issue_and_authority_refs": ["GH #15 C64", "ICR_25 ICR-OD-08", "E091"],
+      "input_baseline_sha": "B2-W5-SP07-INCR:accepted_sha",
+      "prerequisites": [
+        { "target": "B2-W5-SP07-INCR", "type": "hard", "condition": "EVIDENCE_ACCEPTANCE = PASS" }
+      ],
+      "allowed_modification_scope": ["Multica decision brief comment + GH #15 checkpoint comment"],
+      "forbidden_modification_scope": ["Product branches", "unilateral ICR-OD-08 adjudication"],
+      "expected_artifacts": ["ICR-OD-08 Owner Decision Brief covering options (a)/(b)/(c) with measured SP-07-INCR evidence"],
+      "acceptance_criteria": ["Preserves E060 rule that SP-07-BASE never depends on ICR-OD-08", "Uses re-armable Owner verification workflow", "Leaves ICR-OD-08 OPEN until verified Owner comment on GH #15"],
+      "negative_tests": ["Clarifying question comment does not close brief"],
+      "evidence_requirements": ["accepted SP-07-INCR SHA", "GH #15 brief URL"],
+      "recommended_executor_capability": "Suntory Integrator (OMP/GLM) or Planner (Antigravity/Neon)",
+      "independent_reviewer_requirements": "Owner review & explicit ruling on GH #15",
+      "recovery_checkpoint_requirements": "Stateless synthesis from accepted SP-07-INCR git branch"
+    },
+    {
+      "id": "B2-W6-SP09-FINAL",
+      "wave": "W6",
+      "track": "final-gate",
+      "engineering_objective": "Execute final SP-09 Gate Acceptance against the Owner-selected ICR-OD-10 router scheme (if Owner selects a non-MPA router, executes after bounded candidate integration of chosen router into poc.9 / verified build).",
+      "github_issue_and_authority_refs": ["GH #15 C64", "E178", "shared-poc-register SP-09"],
+      "input_baseline_sha": "OWNER_ICR_OD_10_SELECTED_CANDIDATE_SHA",
+      "prerequisites": [
+        { "target": "B2-W5-OD10-BRIEF", "type": "hard", "condition": "Owner final ICR-OD-10 ruling verified on GH #15" },
+        { "target": "B2-W4-SP09-BASE", "type": "hard", "condition": "Minimum SP-09 evidence accepted" },
+        { "target": "B2-W4-C3-ROUTERS", "type": "conditional", "condition": "If Owner selects (a)/(b)/(d), chosen router overlay must be integrated and qualified first" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-09-final: evidence/r2-sp-09-final/**"],
+      "forbidden_modification_scope": ["main", "dev", "silently relaxing A-03..B-04 assertions without Owner contract ruling"],
+      "expected_artifacts": ["evidence/r2-sp-09-final/ full SP-09 gate verdict + SHA256SUMS"],
+      "acceptance_criteria": ["All 42 SP-09 assertions re-evaluated against chosen router contract", "Zero silent assertion relaxation"],
+      "negative_tests": ["Broken focus/scroll/no-JS control flips verdict to FAIL"],
+      "evidence_requirements": ["branch SHA + remote readback", "Owner ICR-OD-10 GH #15 URL", "SHA256SUMS"],
+      "recommended_executor_capability": "Playwright-capable Executor (Claude Code + DeepSeek Flash or Cursor Composer 2.5 Standard)",
+      "independent_reviewer_requirements": "Independent cross-provider Reviewer re-running full SP-09 browser suite",
+      "recovery_checkpoint_requirements": "Checkpoint JSON after build and after browser suite"
+    },
+    {
+      "id": "B2-W6-SP11-BUDGET-GATE",
+      "wave": "W6",
+      "track": "final-gate",
+      "engineering_objective": "Adjudicate SP-11 numerical performance thresholds once Owner freezes budgets from B2-W5-PERF-PROPOSAL (or record explicit Owner 'measure-only' waiver).",
+      "github_issue_and_authority_refs": ["GH #15 C64 (Decision 5)", "shared-poc-register SP-11"],
+      "input_baseline_sha": "B2-W4-SP11:accepted_sha",
+      "prerequisites": [
+        { "target": "B2-W5-PERF-PROPOSAL", "type": "conditional", "condition": "Owner freezes numerical performance budgets (or explicit measure-only ruling) on GH #15" },
+        { "target": "B2-W4-SP11", "type": "hard", "condition": "SP-11 binding measurements accepted on target candidate" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/sp-11-budget-gate: evidence/r2-sp-11-budget-gate/**"],
+      "forbidden_modification_scope": ["main", "dev", "modifying frozen SP-11 raw measurements"],
+      "expected_artifacts": ["Threshold adjudication TSV comparing measured values against Owner-frozen budgets + SHA256SUMS"],
+      "acceptance_criteria": ["Every frozen threshold evaluated deterministically PASS/FAIL with zero silent waivers"],
+      "negative_tests": ["Synthetic budget violation triggers FAIL"],
+      "evidence_requirements": ["branch SHA + remote readback", "Owner budget-freeze GH #15 URL"],
+      "recommended_executor_capability": "Suntory Integrator or Coding Executor",
+      "independent_reviewer_requirements": "Independent Reviewer verifying numeric comparisons against frozen Owner table",
+      "recovery_checkpoint_requirements": "Stateless adjudication from frozen inputs"
+    },
+    {
+      "id": "B2-W7-CONSOLIDATE",
+      "wave": "W7",
+      "track": "consolidation",
+      "engineering_objective": "Non-deadlocking Terminal Evidence Consolidation: aggregates all Round 2 executed tasks as soon as every active Wave 4–6 task reaches ANY terminal evidence state (evidence_accepted=true, regardless of gate_verdict=PASS or FAIL), eliminating Round 1 MC-04 deadlock.",
+      "github_issue_and_authority_refs": ["GH #28 MC-04 (C13/C14)", "GH #15 C60/C64"],
+      "input_baseline_sha": "B2-W3-QPKG-QUAL:owner_frozen_poc7_sha",
+      "prerequisites": [
+        { "target": "B2-W4-SP01", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP02", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP03", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP04", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP05", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP06", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP07-BASE", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP08", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP09-BASE", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP10", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP11", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-SP12", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W4-C3-ROUTERS", "type": "hard", "condition": "terminal evidence_accepted=true (PASS or FAIL)" },
+        { "target": "B2-W5-SP07-INCR", "type": "conditional", "condition": "if SP-07-BASE passed and INCR ran" },
+        { "target": "B2-W6-SP09-FINAL", "type": "conditional", "condition": "if ICR-OD-10 decided and SP-09-FINAL ran" },
+        { "target": "B2-W6-SP11-BUDGET-GATE", "type": "conditional", "condition": "if Perf Budget frozen and gate ran" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/closeout-consolidation: docs/analysis/r2-consolidation/**"],
+      "forbidden_modification_scope": ["main", "dev", "historical Round 1 reports", "promoting EVIDENCE_ACCEPTANCE to GATE_ACCEPTANCE"],
+      "expected_artifacts": ["Round 2 Consolidated Evidence Matrix (separating execution_status, evidence_accepted, gate_verdict)", "Root Cause Delta Register", "Telemetry & Case Study #28/#29 metrics"],
+      "acceptance_criteria": [
+        "Every comment thread expanded (never --roots-only without thread expansion, eliminating Round 1 THEB-18 miss!)",
+        "Exact arithmetic parity across status counts, run counts, and token usage",
+        "Zero conflation of EVIDENCE_ACCEPTANCE with GATE_ACCEPTANCE"
+      ],
+      "negative_tests": [
+        "Presence of any gate_verdict=FAIL blocks B2-W7-FINAL-ACCEPT while still permitting B2-W7-CONSOLIDATE to report cleanly"
+      ],
+      "evidence_requirements": ["commit SHA + remote readback", "remote ls-remote of all Round 2 branches", "GH #15 & #28 summary checkpoints"],
+      "recommended_executor_capability": "Suntory Independent Planner (Antigravity/Neon) or Suntory Integrator (OMP/GLM)",
+      "independent_reviewer_requirements": "Cross-provider independent Reviewer (strictly DIFFERENT provider/model from Consolidator — fixing Round 1 THEB-25 GLM-reviews-GLM blindspot!)",
+      "recovery_checkpoint_requirements": "Stateless aggregation reproducible from git branches + Multica CLI JSON"
+    },
+    {
+      "id": "B2-W7-FINAL-ACCEPT",
+      "wave": "W7",
+      "track": "acceptance-gate",
+      "engineering_objective": "Final Confirm & Combine — Overall Shared PoC Acceptance Gate: verifies ALL required SP Gates (SP-01..SP-12 incl. security subgates & G-P11-42) have independent GATE_ACCEPTANCE = PASS AND all 25/25 product Owner Decisions (incl. ICR-OD-05/08/10) are adjudicated on GH #15.",
+      "github_issue_and_authority_refs": ["GH #15", "E112..E134/E145", "THEB-24"],
+      "input_baseline_sha": "B2-W7-CONSOLIDATE:accepted_sha",
+      "prerequisites": [
+        { "target": "B2-W7-CONSOLIDATE", "type": "hard", "condition": "Consolidated matrix independently reviewed PASS" },
+        { "target": "B2-W6-OD08-BRIEF", "type": "hard", "condition": "Owner ICR-OD-08 ruling verified on GH #15" },
+        { "target": "B2-W6-SP09-FINAL", "type": "hard", "condition": "SP-09 GATE_ACCEPTANCE = PASS" },
+        { "target": "B2-W6-SP11-BUDGET-GATE", "type": "hard", "condition": "SP-11 Budget Gate PASS or explicit Owner waiver" }
+      ],
+      "allowed_modification_scope": ["isolated branch r2/final-poc-acceptance: docs/analysis/r2-final-acceptance/**"],
+      "forbidden_modification_scope": ["main", "dev", "merging to protected branches", "authorizing SPEC Freeze/Gate B/PLAN/Release"],
+      "expected_artifacts": ["Overall Shared PoC Acceptance Dossier for Owner sign-off"],
+      "acceptance_criteria": [
+        "100% of required SP Gates have independent GATE_ACCEPTANCE = PASS on the SAME frozen candidate lineage",
+        "Zero open blocking security subgates (SP-10-SECURITY, SP-12-SECURITY, G-P11-42)",
+        "All 25/25 original product ODs adjudicated on GH #15",
+        "Explicitly states SPEC Freeze, Gate B, PLAN, and Release still require separate Owner authorization"
+      ],
+      "negative_tests": [
+        "Any single gate with evidence_accepted=true but gate_verdict=FAIL forces Overall PoC Acceptance to FAIL/BLOCKED"
+      ],
+      "evidence_requirements": ["commit SHA + remote readback", "complete SHA ledger", "GH #15 final acceptance dossier"],
+      "recommended_executor_capability": "Suntory Integrator + Independent Cross-Provider Audit (Codex/GPT-6.2 Sol High or Antigravity/Neon)",
+      "independent_reviewer_requirements": "Independent cross-provider final audit + explicit Owner approval on GH #15",
+      "recovery_checkpoint_requirements": "Stateless audit over accepted W4–W7 SHAs"
+    }
+  ],
+  "edges": [
+    { "from": "B2-W0-ERRATA", "to": "B2-W0-TOOLCHAIN", "type": "informational", "reason": "Align errata digest labels with toolchain verifier" },
+    { "from": "B2-W0-ERRATA", "to": "B2-W0-PERF-BASE", "type": "informational", "reason": "Align benchmark corpus with pinned contract pack" },
+    { "from": "B2-W0-ERRATA", "to": "B2-W1-CONFIG-DIAG-SEC", "type": "hard", "reason": "Pins candidate source lineage & contract errata" },
+    { "from": "B2-W0-ERRATA", "to": "B2-W1-TAX-ID-LEGACY", "type": "hard", "reason": "Pins candidate source lineage & Feed URN grammar" },
+    { "from": "B2-W0-ERRATA", "to": "B2-W1-ATTACH-CONTAIN", "type": "hard", "reason": "Pins candidate source lineage & ICR-OD-05 Option A spec" },
+    { "from": "B2-W0-ERRATA", "to": "B2-W1-SURFACES-FEEDS-INDEX", "type": "hard", "reason": "Pins Feed URN grammar (OUT-0389/0408 vs ICR-OD-09) & lineage" },
+    { "from": "B2-W0-ERRATA", "to": "B2-W1-PAGEFIND", "type": "hard", "reason": "Pins candidate source lineage" },
+    { "from": "B2-W0-ERRATA", "to": "B2-W4-C3-ROUTERS", "type": "hard", "reason": "Freezes A/B/C/D -> (a)-(d) experimental router binding" },
+    { "from": "B2-W1-CONFIG-DIAG-SEC", "to": "B2-W2-CANDIDATE-INTEGRATE", "type": "hard", "reason": "Merge reviewed config/diag/security changes" },
+    { "from": "B2-W1-TAX-ID-LEGACY", "to": "B2-W2-CANDIDATE-INTEGRATE", "type": "hard", "reason": "Merge reviewed taxonomy/identity/legacy changes" },
+    { "from": "B2-W1-ATTACH-CONTAIN", "to": "B2-W2-CANDIDATE-INTEGRATE", "type": "hard", "reason": "Wire attachments module into index.js & content-tree" },
+    { "from": "B2-W1-SURFACES-FEEDS-INDEX", "to": "B2-W2-CANDIDATE-INTEGRATE", "type": "hard", "reason": "Merge reviewed surfaces/feeds/index_exports/related" },
+    { "from": "B2-W1-PAGEFIND", "to": "B2-W2-CANDIDATE-INTEGRATE", "type": "hard", "reason": "Wire Pagefind search hook into index.js" },
+    { "from": "B2-W2-CANDIDATE-INTEGRATE", "to": "B2-W3-QPKG-QUAL", "type": "hard", "reason": "Qualify packed poc.7 & poc.8 tarballs" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W3-QPKG-QUAL", "type": "hard", "condition": "Qualified digest/parity helpers used in Q-PKG" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP01", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP02", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP03", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP04", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP05", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP06", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP07-BASE", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP08", "type": "hard", "reason": "Owner-frozen poc.7 and poc.8 required (poc.8 gates SP-08 only)" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP09-BASE", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP10", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP11", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-SP12", "type": "hard", "reason": "Owner-frozen poc.7 required" },
+    { "from": "B2-W3-QPKG-QUAL", "to": "B2-W4-C3-ROUTERS", "type": "hard", "reason": "Frozen poc.7 provides shared content/surface base for 4 isolated router variants" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP01", "type": "hard", "reason": "Shared deterministic test toolchain" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP02", "type": "hard", "reason": "Shared deterministic test toolchain" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP03", "type": "hard", "reason": "Shared deterministic test toolchain" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP04", "type": "hard", "reason": "Shared deterministic test toolchain" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP05", "type": "hard", "reason": "Shared deterministic test toolchain" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP06", "type": "hard", "reason": "Shared toolchain + RC-11 mirror probe" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP07-BASE", "type": "hard", "reason": "Shared toolchain + RC-11 mirror probe" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP08", "type": "hard", "reason": "Shared toolchain + strict OUT-0488 check" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP09-BASE", "type": "hard", "reason": "Shared toolchain" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP10", "type": "hard", "reason": "Shared toolchain" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP11", "type": "hard", "reason": "Shared toolchain" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-SP12", "type": "hard", "reason": "Shared toolchain + strict OUT-0488 check" },
+    { "from": "B2-W0-TOOLCHAIN", "to": "B2-W4-C3-ROUTERS", "type": "hard", "reason": "Shared browser/probe helpers" },
+    { "from": "B2-W4-SP07-BASE", "to": "B2-W5-SP07-INCR", "type": "hard", "reason": "E060 non-bypassable: requires actual SP-07-BASE GATE_ACCEPTANCE=PASS" },
+    { "from": "B2-W4-C3-ROUTERS", "to": "B2-W5-OD10-BRIEF", "type": "hard", "reason": "Requires verified 4-router comparative evidence" },
+    { "from": "B2-W0-PERF-BASE", "to": "B2-W5-PERF-PROPOSAL", "type": "hard", "reason": "Baseline measurements (Firefly/Hugo/Astro Minimal/C1)" },
+    { "from": "B2-W4-SP11", "to": "B2-W5-PERF-PROPOSAL", "type": "hard", "reason": "poc.7 scale-300 & runtime metrics" },
+    { "from": "B2-W4-C3-ROUTERS", "to": "B2-W5-PERF-PROPOSAL", "type": "hard", "reason": "4-router runtime & resource metrics" },
+    { "from": "B2-W5-SP07-INCR", "to": "B2-W6-OD08-BRIEF", "type": "hard", "reason": "E091: ICR-OD-08 brief requires accepted SP-07-INCR evidence" },
+    { "from": "B2-W5-OD10-BRIEF", "to": "B2-W6-SP09-FINAL", "type": "hard", "reason": "E178: requires Owner final ICR-OD-10 ruling on GH #15" },
+    { "from": "B2-W4-SP09-BASE", "to": "B2-W6-SP09-FINAL", "type": "hard", "reason": "Minimum SP-09 baseline evidence" },
+    { "from": "B2-W4-C3-ROUTERS", "to": "B2-W6-SP09-FINAL", "type": "conditional", "reason": "If Owner selects (a)/(b)/(d), chosen router overlay feeds SP-09-FINAL" },
+    { "from": "B2-W5-PERF-PROPOSAL", "to": "B2-W6-SP11-BUDGET-GATE", "type": "conditional", "reason": "Requires Owner freeze of numerical thresholds on GH #15" },
+    { "from": "B2-W4-SP11", "to": "B2-W6-SP11-BUDGET-GATE", "type": "hard", "reason": "Measured poc.7 SP-11 values" },
+    { "from": "B2-W4-SP01", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP02", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP03", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP04", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP05", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP06", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP07-BASE", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP08", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP09-BASE", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP10", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP11", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-SP12", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W4-C3-ROUTERS", "to": "B2-W7-CONSOLIDATE", "type": "hard", "reason": "Terminal evidence aggregation (PASS or FAIL)" },
+    { "from": "B2-W5-SP07-INCR", "to": "B2-W7-CONSOLIDATE", "type": "conditional", "reason": "Included when executed" },
+    { "from": "B2-W6-SP09-FINAL", "to": "B2-W7-CONSOLIDATE", "type": "conditional", "reason": "Included when executed" },
+    { "from": "B2-W6-SP11-BUDGET-GATE", "to": "B2-W7-CONSOLIDATE", "type": "conditional", "reason": "Included when executed" },
+    { "from": "B2-W7-CONSOLIDATE", "to": "B2-W7-FINAL-ACCEPT", "type": "hard", "reason": "Consolidated evidence matrix reviewed PASS" },
+    { "from": "B2-W6-OD08-BRIEF", "to": "B2-W7-FINAL-ACCEPT", "type": "hard", "reason": "All 25/25 product ODs adjudicated (incl. ICR-OD-08)" },
+    { "from": "B2-W6-SP09-FINAL", "to": "B2-W7-FINAL-ACCEPT", "type": "hard", "reason": "SP-09 GATE_ACCEPTANCE = PASS" },
+    { "from": "B2-W6-SP11-BUDGET-GATE", "to": "B2-W7-FINAL-ACCEPT", "type": "hard", "reason": "SP-11 Budget Gate PASS or Owner waiver" }
+  ]
+}
