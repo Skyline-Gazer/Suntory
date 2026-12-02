@@ -1,0 +1,36 @@
+# PREP-02 installed capability audit — evidence-only, no inference
+# Generated 2026-12-02 on the DevBox runtime by the OMP/free-GLM Integrator route.
+# Values in "evidence" column are verbatim readbacks from installed CLI help, model
+# catalog, config readback or Multica CLI. No model inference was invoked.
+# Classification: VERIFIED | CONFIRMED_BY_OWNER | UNVERIFIED | REQUIRES_RUNTIME_TEST | UNAVAILABLE
+capability	evidence_class	harness	version	evidence
+installed_version	VERIFIED	omp	19.4.0	`omp --version` -> omp/19.4.0
+installed_version	VERIFIED	codex	0.172.0	`codex --version` -> codex-cli 0.172.0
+installed_version	VERIFIED	multica	0.13.0	`multica --version` -> 0.13.0 (commit 35b54a374, built 2026-11-25)
+role_model_flags	VERIFIED	omp	19.4.0	--model / --smol / --slow / --plan / --preset; env PI_SMOL_MODEL, PI_SLOW_MODEL, PI_PLAN_MODEL
+thinking_levels	VERIFIED	omp	19.4.0	--thinking=<off|minimal|low|medium|high|xhigh|max|auto>
+prewalk_control	VERIFIED	omp	19.4.0	--prewalk / --no-prewalk / --prewalk-into; config prewalk.enabled=false, prewalk.auto=off, prewalk.from=@default, prewalk.into=@smol
+plan_yolo_flag	VERIFIED	omp	19.4.0	--plan-yolo / --plan-yolo-into exist; explicitly NOT an approval boundary (MC-19 rule) - forbidden for handoff arms
+noninteractive_mode	VERIFIED	omp	19.4.0	-p/--print; --mode text|json|rpc|acp|rpc-ui; --print-thoughts
+session_resume	VERIFIED	omp	19.4.0	-c/--continue; -r/--resume=<id-prefix|path|picker>; --restore (interrupted turn + running subagents)
+session_storage	VERIFIED	omp	19.4.0	--session-dir=<dir>; --no-session (ephemeral)
+profile_isolation	VERIFIED	omp	19.4.0	--profile isolates auth, sessions, settings, caches (benchmark arms can use dedicated profiles)
+config_overlay	VERIFIED	omp	19.4.0	--config=<overlay.yml> repeatable per run; `omp config list|get|set` readback; global settings untouched
+tool_restriction	VERIFIED	omp	19.4.0	--no-tools with --tools allowlist; --no-skills --no-rules --no-extensions --no-context-files
+resource_limits	VERIFIED	omp	19.4.0	--max-time=<duration>; --max-cost=<usd> (metering stop, print exits 3); --warn-cost
+session_pack_unpack	VERIFIED_HELP_ONLY	omp	19.4.0	`omp session pack|unpack|moved|lease`; actual pack/resume roundtrip REQUIRES_RUNTIME_TEST
+session_fork_semantics	VERIFIED_HELP_ONLY	omp	19.4.0	`omp session moved <file> --to <machine>` marks stale; resuming stale copy forks it; behavior REQUIRES_RUNTIME_TEST
+model_catalog_sol	VERIFIED	omp	19.4.0	magpie provider slugs: codex/gpt-6.2-sol (500K ctx, 128K out, thinking low..max); codex/gpt-6.1-sol (500K); codex/gpt-6-sol (272K); codex/gpt-5.6-sol (272K)
+model_catalog_astra	VERIFIED	omp	19.4.0	magpie provider slugs: codex/gpt-6.2-astra (272K, 128K out, thinking low..max); codex/gpt-6-astra (272K)
+free_routes_catalog	VERIFIED	omp	19.4.0	magpie group/*: free-deepseek (1M, low/high/max), free-glm (131K, high/max), free-qwen, free-hy4; deepseek/deepseek-flash (1M)
+quota_pool_identity	CONFIRMED_BY_OWNER	omp+codex	-	Astra and Sol share ONE ChatGPT Plus quota pool; OMP and Codex CLI use the same subscription/account. Owner-confirmed 2026-12-02; NOT re-verified per MC-19 rule.
+usage_visibility	VERIFIED	omp	19.4.0	`omp usage --redact` -> "No usage data. Stored credentials are for providers without a usage endpoint." Subscription quota/allowance NOT readable via OMP usage endpoint -> quota before/after = UNKNOWN per arm
+oauth_route_selection	UNVERIFIED	omp	19.4.0	Effective ChatGPT Plus OAuth route for magpie codex/* slugs not observable without an inference call; classified REQUIRES_RUNTIME_TEST
+effort_acceptance	UNVERIFIED	omp	19.4.0	Whether codex/* slugs accept xhigh/max thinking under subscription route not verifiable without inference; REQUIRES_RUNTIME_TEST
+fallback_global_state	VERIFIED	omp	19.4.0	retry.modelFallback=true; retry.fallbackOn=any; retry.usageAwareFallback=false; retry.usageReservePct=10 -> broad fallback is a benchmark attribution risk; isolated overlay with fallback disabled REQUIRED for pure arms
+codex_exec_noninteractive	VERIFIED_HELP_ONLY	codex	0.172.0	`codex exec` with resume/fork subcommands; `-c key=value` config overrides; actual invocation untested
+multica_omp_adapter_passthrough	UNVERIFIED	multica	0.13.0	Cannot verify from CLI alone whether the Multica OMP adapter forwards --model/--thinking/--config/--session-dir/--resume; do not infer native support from OMP CLI support (MC-19 rule); REQUIRES_RUNTIME_TEST
+multica_session_resume	UNVERIFIED	multica	0.13.0	Native same-session handoff (resume + model switch) unproven at 0.13.0; same-session arm falls back to direct OMP sandbox mechanism if unsupported
+multica_usage_telemetry	VERIFIED_KNOWN_GAP	multica	0.13.0	`multica runtime usage <id>` returned [] after full Antigravity usage recorded on THEB-26 (observed #28 comment 7332625940); run-level `multica issue usage` is the usable telemetry source; per-provider token accounting equivalence UNKNOWN
+multica_agent_models	VERIFIED	multica	0.13.0	Executor=group/free-deepseek[1m]; Reviewer/Integrator=magpie/group/free-glm; Independent Planner=gemini-4-neon-xhigh
+aux_model_disable	VERIFIED	omp	19.4.0	--no-judge and --no-spotlight restrict auxiliary calls to active provider; combined with fallback-disabled overlay benchmark arms avoid auxiliary model calls; full absence of aux calls REQUIRES_RUNTIME_TEST via telemetry

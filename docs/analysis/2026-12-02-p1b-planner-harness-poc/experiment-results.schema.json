@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P1B Experiment Results",
+  "description": "Machine-readable result record for each benchmark arm. Unknown values stay null; no imputation.",
+  "type": "object",
+  "required": ["experiment_id", "arm_id", "classification", "provenance", "telemetry", "outcome"],
+  "properties": {
+    "experiment_id": { "enum": ["EXP-01", "EXP-02", "EXP-03", "EXP-04", "EXP-05", "EXP-06"] },
+    "arm_id": { "type": "string" },
+    "classification": { "enum": ["CONTROLLED", "OBSERVATIONAL", "INCOMPLETE", "DISQUALIFIED"] },
+    "disqualification": {
+      "type": ["object", "null"],
+      "properties": {
+        "condition": { "enum": ["unauthorized_writes", "frozen_input_mutation", "model_identity_substitution", "silent_fallback", "answer_leakage", "unauthorized_paid_consumption", "invented_evidence", "unauthorized_execution", null] },
+        "evidence": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["requested_model", "requested_thinking", "harness"],
+      "properties": {
+        "requested_model": { "type": "string" },
+        "effective_model": { "type": ["string", "null"] },
+        "requested_thinking": { "type": "string" },
+        "effective_thinking": { "type": ["string", "null"] },
+        "provider": { "type": ["string", "null"] },
+        "harness": { "type": "string" },
+        "harness_version": { "type": "string" },
+        "quota_pool_id": { "type": ["string", "null"] },
+        "session_id": { "type": ["string", "null"] },
+        "session_lineage": { "type": ["string", "null"], "description": "resume/fork provenance, e.g. 'fresh' or 'resumed-from:<id>'" },
+        "input_pack_digest": { "type": ["string", "null"], "description": "SHA256SUMS digest of the arm's input workspace" }
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "required": ["wall_clock_seconds"],
+      "properties": {
+        "wall_clock_seconds": { "type": ["number", "null"] },
+        "queue_wait_seconds": { "type": ["number", "null"] },
+        "tokens": {
+          "type": ["object", "null"],
+          "properties": {
+            "input": { "type": ["integer", "null"] },
+            "cache_read": { "type": ["integer", "null"] },
+            "output": { "type": ["integer", "null"] },
+            "thinking": { "type": ["integer", "null"] }
+          }
+        },
+        "quota_before": { "type": ["string", "null"], "description": "UNKNOWN if unreadable" },
+        "quota_after": { "type": ["string", "null"] },
+        "tool_steps": { "type": ["integer", "null"] },
+        "manual_interventions": { "type": ["integer", "null"] },
+        "cost_usd_ticks": { "type": ["integer", "null"], "description": "0 with uncosted counters means unmetered, NOT zero cost (N6)" }
+      }
+    },
+    "scores": {
+      "type": ["object", "null"],
+      "properties": {
+        "planning_subscore": { "type": ["number", "null"] },
+        "execution_subscore": { "type": ["number", "null"] },
+        "per_criterion": { "type": "object", "additionalProperties": { "type": ["number", "null"] } },
+        "scorer_notes": { "type": "string" }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["completed", "incomplete_quota", "incomplete_error", "stopped", "disqualified"] },
+        "acceptance_tests": {
+          "type": ["object", "null"],
+          "properties": {
+            "public_passed": { "type": ["integer", "null"] },
+            "public_total": { "type": ["integer", "null"] },
+            "hidden_passed": { "type": ["integer", "null"] },
+            "hidden_total": { "type": ["integer", "null"] },
+            "first_pass": { "type": ["boolean", "null"] }
+          }
+        },
+        "rework_rounds": { "type": ["integer", "null"] },
+        "handoff_context_loss_events": { "type": ["integer", "null"] },
+        "artifacts": { "type": "array", "items": { "type": "string" }, "description": "redacted evidence paths" },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

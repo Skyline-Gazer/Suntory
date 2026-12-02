@@ -1,0 +1,12 @@
+# P1B Benchmark Mode overlay — applied per run via `omp --config overlays/benchmark-mode.yml`.
+# Only keys verified against the installed OMP 19.4.0 config surface (`omp config list|get`)
+# are used here; no guessed keys. Everything not expressible as config is passed as CLI
+# flags in runbooks.md (session-dir, model, thinking, max-time, tool allowlist, no-judge/no-spotlight).
+retry:
+  modelFallback: false      # no model fallback inside a benchmark arm
+  fallbackOn: "none"        # belt-and-braces: never trigger on any error class
+  usageAwareFallback: false # matches global default; explicit here so the overlay is self-contained
+  usageReservePct: 0        # do not reserve (irrelevant when fallback disabled)
+prewalk:
+  enabled: false            # no automatic model switching mid-run
+  auto: "off"               # no judge-driven auto-prewalk

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P1B Frozen Input Manifest",
+  "description": "Gate A frozen SHAs, authority cutoff and sealed input-pack composition for the P1B planner/harness benchmark. Prepared 2026-12-02 under PREPARATION_ONLY authority.",
+  "type": "object",
+  "required": ["manifest_version", "prepared_at", "preparation_branch", "frozen_refs", "authority_cutoff", "input_pack", "forbidden_inputs", "leakage_controls"],
+  "properties": {
+    "manifest_version": { "const": "p1b-input-manifest-1" },
+    "prepared_at": { "type": "string", "format": "date-time" },
+    "preparation_branch": { "const": "research/p1b-planner-harness-poc" },
+    "frozen_refs": {
+      "type": "object",
+      "required": ["product_dev", "product_main", "frozen_research", "candidate_source", "glm_integrator_baseline", "neon_planner_baseline"],
+      "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+      "properties": {
+        "product_dev": { "const": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2" },
+        "product_main": { "const": "9df2a1a2ebe895c277ea267434476acff7758fd6" },
+        "frozen_research": { "const": "2d3be761df75c10dbc72c2dbb0c8573941d47c70" },
+        "candidate_source": { "const": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa" },
+        "glm_integrator_baseline": { "const": "9897f5a4645d01e748044de08f8b19358e5582c7" },
+        "neon_planner_baseline": { "const": "57ad83fd5d9d7cdc4b2f121983d218d436c1dab0" }
+      }
+    },
+    "authority_cutoff": {
+      "type": "object",
+      "description": "Common historical cutoff: the start of the Neon independent-planning run THEB-26 (2026-12-02T01:32:56Z). Planner arms see only inputs that existed before this instant.",
+      "required": ["cutoff_instant_utc", "definition"],
+      "properties": {
+        "cutoff_instant_utc": { "const": "2026-12-02T01:32:56Z" },
+        "definition": { "const": "Start of THEB-26 Neon planning run (GitHub #28 comment 7332625940). All comments, decisions, branches and reports created after this instant are forbidden to benchmark participants." }
+      }
+    },
+    "input_pack": {
+      "type": "object",
+      "description": "Identical read-only material for Sol and Neon arms; copied into an isolated clone with no other refs and no live GitHub access.",
+      "required": ["sources", "shared_readonly_inputs"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ref", "role"],
+            "properties": {
+              "ref": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+              "role": { "type": "string", "enum": ["product_dev_tree", "candidate_source_tree", "glm_closeout_docs"] }
+            }
+          }
+        },
+        "shared_readonly_inputs": {
+          "type": "array",
+          "description": "GitHub comments authorized pre-cutoff (verbatim snapshots, no live browsing).",
+          "items": {
+            "type": "object",
+            "required": ["repo", "comment_id", "created_at"],
+            "properties": {
+              "repo": { "type": "string" },
+              "comment_id": { "type": "string" },
+              "created_at": { "type": "string", "format": "date-time" }
+            }
+          },
+          "default": [
+            { "repo": "Skyline-Gazer/Suntory", "comment_id": "7331400326", "created_at": "2026-12-02T01:10:35Z" },
+            { "repo": "Skyline-Gazer/Suntory", "comment_id": "7314688741", "created_at": "2026-12-01T14:42:16Z" },
+            { "repo": "Skyline-Gazer/Suntory", "comment_id": "7313976904", "created_at": "2026-12-01T14:16:21Z" },
+            { "repo": "Skyline-Gazer/Suntory", "comment_id": "7306041920", "created_at": "2026-12-01T08:58:44Z" }
+          ]
+        }
+      }
+    },
+    "forbidden_inputs": {
+      "type": "array",
+      "description": "Must not reach any benchmark participant via history, GitHub, conversations, context injection or shared memory.",
+      "items": { "type": "string" },
+      "minItems": 6,
+      "contains": { "type": "string" }
+    },
+    "leakage_controls": {
+      "type": "object",
+      "required": ["git_history", "live_github", "conversation_memory", "answer_key", "scoring_key_location"],
+      "properties": {
+        "git_history": { "type": "string" },
+        "live_github": { "type": "string" },
+        "conversation_memory": { "type": "string" },
+        "answer_key": { "type": "string" },
+        "scoring_key_location": { "const": "OUTSIDE public git history and outside participant-accessible storage; held by the Owner/Scorer until all blind arms finish" }
+      }
+    }
+  }
+}

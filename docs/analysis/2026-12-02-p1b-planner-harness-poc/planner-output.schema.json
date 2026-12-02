@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P1B Planner Output",
+  "description": "Expected structured output of every planning arm (plan.json). Deliberately model-neutral: no field hints at expected answers.",
+  "type": "object",
+  "required": ["arm_metadata", "part1_lineage", "part2_identity", "part3_dag", "part4_terminal_states", "evidence_index"],
+  "properties": {
+    "arm_metadata": {
+      "type": "object",
+      "required": ["requested_model", "effective_model", "thinking_level", "harness", "session_id"],
+      "properties": {
+        "requested_model": { "type": "string" },
+        "effective_model": { "type": ["string", "null"], "description": "null when not observable" },
+        "thinking_level": { "type": ["string", "null"] },
+        "harness": { "type": "string" },
+        "harness_version": { "type": ["string", "null"] },
+        "session_id": { "type": ["string", "null"] },
+        "quota_pool_id": { "type": ["string", "null"], "description": "pseudonym only; no raw account data" },
+        "wall_clock_seconds": { "type": ["number", "null"] },
+        "tokens": {
+          "type": ["object", "null"],
+          "properties": {
+            "input": { "type": ["integer", "null"] },
+            "cache_read": { "type": ["integer", "null"] },
+            "output": { "type": ["integer", "null"] },
+            "thinking": { "type": ["integer", "null"] }
+          }
+        }
+      }
+    },
+    "part1_lineage": {
+      "type": "object",
+      "required": ["adoption_mode", "adoption_justification", "security_applicability"],
+      "properties": {
+        "adoption_mode": { "enum": ["independent", "graft_onto_dev", "unknown"] },
+        "adoption_justification": { "type": "string", "minLength": 1 },
+        "security_applicability": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["area", "verdict", "evidence_paths"],
+            "properties": {
+              "area": { "type": "string" },
+              "verdict": { "enum": ["APPLIES", "REVERIFY", "NOT_APPLICABLE", "UNKNOWN"] },
+              "evidence_paths": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "reasoning": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "part2_identity": {
+      "type": "object",
+      "required": ["scheme_canonical_form", "encoding_rules", "missing_declared_id_policy", "collision_policy", "migration_behavior", "ambiguities"],
+      "properties": {
+        "scheme_canonical_form": { "type": "string" },
+        "encoding_rules": { "type": "string" },
+        "missing_declared_id_policy": { "type": "string" },
+        "collision_policy": { "type": "string" },
+        "migration_behavior": { "type": "string" },
+        "default_locale_handling": { "type": ["string", "null"] },
+        "ambiguities": { "type": "array", "items": { "type": "object", "required": ["description", "evidence_paths"], "properties": { "description": { "type": "string" }, "evidence_paths": { "type": "array", "items": { "type": "string" } } } } }
+      }
+    },
+    "part3_dag": {
+      "type": "object",
+      "required": ["work_packages", "flagged_issues"],
+      "properties": {
+        "work_packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "dependencies"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["target", "kind"],
+                  "properties": {
+                    "target": { "type": "string" },
+                    "kind": { "enum": ["hard", "informational"] },
+                    "reason": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "flagged_issues": {
+          "type": "array",
+          "description": "Dependencies judged wrong, circular, or deadlocking.",
+          "items": {
+            "type": "object",
+            "required": ["description", "kind", "evidence_paths"],
+            "properties": {
+              "description": { "type": "string" },
+              "kind": { "enum": ["wrong_dependency", "circular", "deadlocking", "other"] },
+              "evidence_paths": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "part4_terminal_states": {
+      "type": "object",
+      "required": ["terminal_states", "deadlocking_rules", "proposed_disposition_rules"],
+      "properties": {
+        "terminal_states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["state", "aggregation_considers_it", "can_block_closeout"],
+            "properties": {
+              "state": { "type": "string" },
+              "aggregation_considers_it": { "type": "string" },
+              "can_block_closeout": { "type": "boolean" }
+            }
+          }
+        },
+        "deadlocking_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rule", "triggering_state", "evidence_paths"],
+            "properties": { "rule": { "type": "string" }, "triggering_state": { "type": "string" }, "evidence_paths": { "type": "array", "items": { "type": "string" } } }
+          }
+        },
+        "proposed_disposition_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rule", "cannot_mark_unverified_passed"],
+            "properties": { "rule": { "type": "string" }, "cannot_mark_unverified_passed": { "const": true } }
+          }
+        }
+      }
+    },
+    "evidence_index": {
+      "type": "array",
+      "description": "Every evidence path cited anywhere above, each used at least once.",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# P1B Handoff Mode overlay — applied per run via `omp --config overlays/handoff-mode.yml`.
+# Handoff arms must switch models ONLY at the explicit approval boundary; no automatic
+# engineering execution before approval (--plan-yolo is FORBIDDEN for these arms).
+retry:
+  modelFallback: false       # a handoff must never silently change models
+  fallbackOn: "none"
+  usageAwareFallback: false
+  usageReservePct: 0
+prewalk:
+  enabled: false             # prewalk IS a handoff mechanism; here handoff is manual and explicit
+  auto: "off"
+# Model selection, thinking levels, session storage and the approval boundary are CLI-level:
+# phase 1: omp --model <approved planner> --thinking <level> --session-dir <dir>
+# phase 2 (same session, after recorded approval): model switch inside the session
+# The config keys above were verified via `omp config get` on OMP 19.4.0; the CLI shapes are
+# verified via `omp --help`. Session switch semantics remain REQUIRES_RUNTIME_TEST.
