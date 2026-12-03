@@ -1,0 +1,116 @@
+[
+  {
+    "at": "2026-12-03T01:46:14.284Z",
+    "type": "e1.interrupted",
+    "branch": "attempt/b2-w0-fault-poc/e1-1f27bd93",
+    "head": "530d98ed4a1d46c3b95166e57e620d19c9afe24a",
+    "dirty_files": 2
+  },
+  {
+    "at": "2026-12-03T01:46:14.532Z",
+    "type": "e2.resumed",
+    "branch": "attempt/b2-w0-fault-poc/e2-1f27bd93",
+    "commit": "4b1c3eca665aabd2209c5a8723809b35d62c41e8",
+    "pid": 3852339
+  },
+  {
+    "at": "2026-12-03T01:46:14.571Z",
+    "type": "promoter.active_fence_set",
+    "epoch": 2,
+    "lease": "lease-b2-w0-fault-poc-e2-1f27bd93"
+  },
+  {
+    "at": "2026-12-03T01:46:14.685Z",
+    "type": "promoter.promoted_e2",
+    "decision": "PROMOTED",
+    "push_ok": true,
+    "canonical_head": "4b1c3eca665aabd2209c5a8723809b35d62c41e8"
+  },
+  {
+    "at": "2026-12-03T01:46:14.948Z",
+    "type": "s6.stale_writer_rejected",
+    "gate": "STALE_EPOCH_REJECTED",
+    "server": "remote: STALE_EPOCH_REJECTED (server pre-receive)        \nTo <external-scratch>/origin.git\n ! [remote rejected] 530d98ed4a1d46c3b95166e57e620d19c9afe24a -> evidence/r2-fault-poc (pre-receive hook declined)\nerror: failed to push some refs to '<external-scratch>/origin.git'",
+    "canonical": "4b1c3eca665aabd2209c5a8723809b35d62c41e8"
+  },
+  {
+    "at": "2026-12-03T01:46:14.966Z",
+    "type": "s7.hygiene_rejected",
+    "reasons": [
+      "CHECKPOINT_SECRET_OR_LOCAL_PATH_DETECTED"
+    ],
+    "findings": {
+      "ok": false,
+      "secret_findings": [
+        {
+          "pattern": "github_token",
+          "match_length": 40,
+          "offset": 3010
+        },
+        {
+          "pattern": "openai_key",
+          "match_length": 35,
+          "offset": 3055
+        }
+      ],
+      "local_path_findings": [
+        {
+          "pattern": "posix_home_path",
+          "match_length": 22,
+          "offset": 2525
+        }
+      ],
+      "checked_patterns": [
+        "github_token",
+        "openai_key",
+        "aws_access_key",
+        "private_key_block",
+        "generic_credential_assignment",
+        "posix_home_path",
+        "windows_user_path"
+      ]
+    }
+  },
+  {
+    "at": "2026-12-03T01:46:15.023Z",
+    "type": "s2.product_fail",
+    "exitCode": 1,
+    "classification": "PRODUCT_TEST_FAIL"
+  },
+  {
+    "at": "2026-12-03T01:46:15.025Z",
+    "type": "s5.exhausted",
+    "events": 9,
+    "disposition": {
+      "execution_disposition": "TERMINAL_BLOCKED",
+      "evidence_acceptance": "UNAVAILABLE",
+      "product_gate_verdict": "NOT_VERIFIED",
+      "recovery_state": "EXHAUSTED",
+      "not_run_reason_code": null
+    }
+  },
+  {
+    "at": "2026-12-03T01:46:18.473Z",
+    "type": "s3.handler_avoidance",
+    "v1": {
+      "id": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+      "type": "agent"
+    },
+    "v2": [
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none"
+    ],
+    "runs": 1
+  },
+  {
+    "at": "2026-12-03T01:46:23.553Z",
+    "type": "s4.dirty_worktree_preserved",
+    "artifact": true,
+    "edit": true
+  }
+]

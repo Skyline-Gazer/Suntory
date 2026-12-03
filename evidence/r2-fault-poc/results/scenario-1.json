@@ -1,0 +1,97 @@
+{
+  "scenario": "S1",
+  "title": "mid-task interrupt + cross-process checkpoint resume (zero transcript)",
+  "status": "PASS",
+  "assertions": [
+    {
+      "id": "replacement_executor_started_as_distinct_process",
+      "expected": "different pid from harness",
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "writes_only_to_isolated_e2_attempt_branch",
+      "expected": "attempt/b2-w0-fault-poc/e2-1f27bd93",
+      "actual": "attempt/b2-w0-fault-poc/e2-1f27bd93",
+      "pass": true
+    },
+    {
+      "id": "resumes_from_checkpoint_json_only",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "no_transcript_read",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "no_prior_worktree_read",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "committed_checkpoint_is_schema_v2_valid",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "epoch_advanced_monotonically_to_2",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "superseded_epochs_is_[1]",
+      "expected": "[1]",
+      "actual": "[1]",
+      "pass": true
+    },
+    {
+      "id": "prior_attempt_branch_preserved_on_origin",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "unrecovered_local_work_flagged_not_deleted",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "e1_dirty_edit_preserved",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "evidence": {
+    "branch": "attempt/b2-w0-fault-poc/e2-1f27bd93",
+    "e1_head": "530d98ed4a1d46c3b95166e57e620d19c9afe24a",
+    "e2_commit": "4b1c3eca665aabd2209c5a8723809b35d62c41e8",
+    "read_sources": [
+      {
+        "source": "git-object",
+        "ref": "origin/attempt/b2-w0-fault-poc/e1-1f27bd93",
+        "path": "evidence/b2-w0-fault-poc/.checkpoint.json",
+        "bytes": 2307
+      },
+      {
+        "source": "git-tree",
+        "ref": "origin/attempt/b2-w0-fault-poc/e1-1f27bd93",
+        "entries": 3
+      }
+    ],
+    "checkpoint_validation": {
+      "ok": true,
+      "errors": []
+    },
+    "resume_log": "resumed_from_commit=530d98ed4a1d46c3b95166e57e620d19c9afe24a\nprior_fence_epoch=1\nprior_lease_id=lease-b2-w0-fault-poc-e1-1f27bd93\nprior_stage=mid_task_interrupted\nread_sources=git-object,git-tree\ntranscript_read=false\nprior_worktree_read=false"
+  },
+  "finished_at": "2026-12-03T01:46:14.571Z"
+}

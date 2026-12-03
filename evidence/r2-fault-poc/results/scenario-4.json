@@ -1,0 +1,51 @@
+{
+  "scenario": "S4",
+  "title": "same-host dirty worktree preservation (checkout-keeps-work-v1)",
+  "status": "PASS",
+  "assertions": [
+    {
+      "id": "initial_checkout_succeeded",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "second_checkout_kept_existing_checkout",
+      "expected": "Kept the existing checkout",
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "nothing_reset_cleaned_or_switched",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "untracked_artifact_preserved",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "modified_tracked_file_preserved",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "dirty_status_identical_before_after",
+      "expected": "M README.md\n?? UNRECOVERED_LOCAL_ARTIFACT.txt",
+      "actual": "M README.md\n?? UNRECOVERED_LOCAL_ARTIFACT.txt",
+      "pass": true
+    }
+  ],
+  "evidence": {
+    "second_checkout_message": "<external-scratch>/checkout-preserve-1796262378474/Suntory\n\nKept the existing checkout of https://github.com/Skyline-Gazer/Suntory at <external-scratch>/checkout-preserve-1796262378474/Suntory (branch: agent/suntory-executor/a5491f27bd93-1796262381, this task's branch; 2 uncommitted files, 0 unpushed commits): nothing was reset, cleaned, or switched; only remote refs were fetched.\nTo discard its uncommitted changes and untracked files and start over on a new branch from the latest default branch (or --ref), re-run with --fresh; commits stay on the old branch, but push any you still need first.",
+    "status_before": "M README.md\n?? UNRECOVERED_LOCAL_ARTIFACT.txt",
+    "status_after": "M README.md\n?? UNRECOVERED_LOCAL_ARTIFACT.txt",
+    "artifact_present": true,
+    "modified_file_present": true
+  },
+  "finished_at": "2026-12-03T01:46:23.553Z"
+}

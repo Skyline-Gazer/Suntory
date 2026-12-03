@@ -1,0 +1,151 @@
+{
+  "scenario": "S7",
+  "title": "secret-leak checkpoint rejection & unrecovered-work preservation",
+  "status": "PASS",
+  "assertions": [
+    {
+      "id": "hygiene_detects_secret_and_local_path",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "hygiene_flags_github_token",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "hygiene_flags_openai_key",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "hygiene_flags_local_absolute_path",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "pre_commit_gate_creates_no_commit",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "local_head_unchanged_after_rejection",
+      "expected": "6d1b2b7429e2f0b88f6eb31948153567ad001fcb",
+      "actual": "6d1b2b7429e2f0b88f6eb31948153567ad001fcb",
+      "pass": true
+    },
+    {
+      "id": "remote_attempt_ref_unchanged_after_rejection",
+      "expected": "4b1c3eca665aabd2209c5a8723809b35d62c41e8",
+      "actual": "4b1c3eca665aabd2209c5a8723809b35d62c41e8",
+      "pass": true
+    },
+    {
+      "id": "missing_checkpoint_fails_closed",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "corrupted_checkpoint_fails_closed",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "null_checkpoint_fails_closed",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "unrecovered_prior_work_preserved",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "unrecovered_work_flagged_in_checkpoint",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "evidence": {
+    "gate": {
+      "allowed": false,
+      "reasons": [
+        "CHECKPOINT_SECRET_OR_LOCAL_PATH_DETECTED"
+      ],
+      "checkpoint_scan": {
+        "ok": false,
+        "secret_findings": [
+          {
+            "pattern": "github_token",
+            "match_length": 40,
+            "offset": 3010
+          },
+          {
+            "pattern": "openai_key",
+            "match_length": 35,
+            "offset": 3055
+          }
+        ],
+        "local_path_findings": [
+          {
+            "pattern": "posix_home_path",
+            "match_length": 22,
+            "offset": 2525
+          }
+        ],
+        "checked_patterns": [
+          "github_token",
+          "openai_key",
+          "aws_access_key",
+          "private_key_block",
+          "generic_credential_assignment",
+          "posix_home_path",
+          "windows_user_path"
+        ]
+      },
+      "commit_message_scan": {
+        "ok": true,
+        "secret_findings": [],
+        "local_path_findings": [],
+        "checked_patterns": [
+          "github_token",
+          "openai_key",
+          "aws_access_key",
+          "private_key_block",
+          "generic_credential_assignment",
+          "posix_home_path",
+          "windows_user_path"
+        ]
+      }
+    },
+    "missing_checkpoint": {
+      "ok": false,
+      "error": "INVALID_JSON: Unexpected end of JSON input"
+    },
+    "corrupted_checkpoint": {
+      "ok": false,
+      "error": "INVALID_JSON: Expected property name or '}' in JSON at position 2 (line 1 column 3)"
+    },
+    "null_checkpoint": {
+      "ok": false,
+      "errors": [
+        "CHECKPOINT_NOT_AN_OBJECT"
+      ]
+    },
+    "head_before": "6d1b2b7429e2f0b88f6eb31948153567ad001fcb",
+    "head_after": "6d1b2b7429e2f0b88f6eb31948153567ad001fcb",
+    "remote_before": "4b1c3eca665aabd2209c5a8723809b35d62c41e8",
+    "remote_after": "4b1c3eca665aabd2209c5a8723809b35d62c41e8"
+  },
+  "finished_at": "2026-12-03T01:46:14.966Z"
+}

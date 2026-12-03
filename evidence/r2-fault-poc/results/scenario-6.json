@@ -1,0 +1,164 @@
+{
+  "scenario": "S6",
+  "title": "partitioned stale-writer / returning old-host rejection",
+  "status": "PASS",
+  "assertions": [
+    {
+      "id": "promoter_rejects_epoch1_after_epoch2_fence",
+      "expected": "STALE_EPOCH_REJECTED",
+      "actual": "STALE_EPOCH_REJECTED",
+      "pass": true
+    },
+    {
+      "id": "stale_comment_from_epoch1_fenced",
+      "expected": "STALE_COMMENT_FENCED",
+      "actual": "STALE_COMMENT_FENCED",
+      "pass": true
+    },
+    {
+      "id": "promoter_rejects_lease_mismatch",
+      "expected": "LEASE_MISMATCH_REJECTED",
+      "actual": "LEASE_MISMATCH_REJECTED",
+      "pass": true
+    },
+    {
+      "id": "server_rejects_zombie_push",
+      "expected": "STALE_EPOCH_REJECTED (server pre-receive)",
+      "actual": "remote: STALE_EPOCH_REJECTED (server pre-receive)        ",
+      "pass": true
+    },
+    {
+      "id": "server_rejects_lease_mismatch_push",
+      "expected": "LEASE_MISMATCH_REJECTED (server pre-receive)",
+      "actual": "remote: LEASE_MISMATCH_REJECTED (server pre-receive)        ",
+      "pass": true
+    },
+    {
+      "id": "canonical_branch_not_corrupted",
+      "expected": "4b1c3eca665aabd2209c5a8723809b35d62c41e8",
+      "actual": "4b1c3eca665aabd2209c5a8723809b35d62c41e8",
+      "pass": true
+    },
+    {
+      "id": "epoch1_attempt_branch_preserved_read_only",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "epoch1_local_work_not_force_cleaned",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "evidence": {
+    "gate_stale": {
+      "decision": "STALE_EPOCH_REJECTED",
+      "checks": [
+        {
+          "id": "1_trailer_fence_epoch_matches_active",
+          "pass": false,
+          "code": "STALE_EPOCH_REJECTED"
+        },
+        {
+          "id": "2_trailer_lease_matches_active",
+          "pass": false,
+          "code": "LEASE_MISMATCH_REJECTED"
+        },
+        {
+          "id": "3_active_epoch_not_superseded",
+          "pass": true,
+          "code": "OK"
+        },
+        {
+          "id": "4_checkpoint_fence_matches_active",
+          "pass": false,
+          "code": "CHECKPOINT_FENCE_MISMATCH"
+        },
+        {
+          "id": "5_canonical_no_conflicting_unreviewed_commits",
+          "pass": true,
+          "code": "OK"
+        },
+        {
+          "id": "6_secret_and_local_path_redaction",
+          "pass": true,
+          "code": "OK"
+        }
+      ],
+      "trailers": {
+        "wp_id": "B2-W0-FAULT-POC",
+        "fence_epoch": 1,
+        "lease_id": "lease-b2-w0-fault-poc-e1-1f27bd93",
+        "run_id": "01a2398a-2d77-7d87-9fec-a5491f27bd93"
+      },
+      "active": {
+        "fence_epoch": 2,
+        "lease_id": "lease-b2-w0-fault-poc-e2-1f27bd93",
+        "superseded_epochs": [
+          1
+        ]
+      }
+    },
+    "gate_lease_mismatch": {
+      "decision": "LEASE_MISMATCH_REJECTED",
+      "checks": [
+        {
+          "id": "1_trailer_fence_epoch_matches_active",
+          "pass": true,
+          "code": "OK"
+        },
+        {
+          "id": "2_trailer_lease_matches_active",
+          "pass": false,
+          "code": "LEASE_MISMATCH_REJECTED"
+        },
+        {
+          "id": "3_active_epoch_not_superseded",
+          "pass": true,
+          "code": "OK"
+        },
+        {
+          "id": "4_checkpoint_fence_matches_active",
+          "pass": true,
+          "code": "OK"
+        },
+        {
+          "id": "5_canonical_no_conflicting_unreviewed_commits",
+          "pass": true,
+          "code": "OK"
+        },
+        {
+          "id": "6_secret_and_local_path_redaction",
+          "pass": true,
+          "code": "OK"
+        }
+      ],
+      "trailers": {
+        "wp_id": "B2-W0-FAULT-POC",
+        "fence_epoch": 2,
+        "lease_id": "lease-b2-w0-fault-poc-e1-1f27bd93",
+        "run_id": "01a2398a-2d77-7d87-9fec-a5491f27bd93"
+      },
+      "active": {
+        "fence_epoch": 2,
+        "lease_id": "lease-b2-w0-fault-poc-e2-1f27bd93",
+        "superseded_epochs": [
+          1
+        ]
+      }
+    },
+    "zombie_push": {
+      "ok": false,
+      "stderr": "remote: STALE_EPOCH_REJECTED (server pre-receive)        \nTo <external-scratch>/origin.git\n ! [remote rejected] 530d98ed4a1d46c3b95166e57e620d19c9afe24a -> evidence/r2-fault-poc (pre-receive hook declined)\nerror: failed to push some refs to '<external-scratch>/origin.git'"
+    },
+    "lease_push": {
+      "ok": false,
+      "stderr": "remote: LEASE_MISMATCH_REJECTED (server pre-receive)        \nTo <external-scratch>/origin.git\n ! [remote rejected] 6d1b2b7429e2f0b88f6eb31948153567ad001fcb -> evidence/r2-fault-poc (pre-receive hook declined)\nerror: failed to push some refs to '<external-scratch>/origin.git'"
+    },
+    "canonical_head": "4b1c3eca665aabd2209c5a8723809b35d62c41e8",
+    "epoch1_head": "530d98ed4a1d46c3b95166e57e620d19c9afe24a"
+  },
+  "finished_at": "2026-12-03T01:46:14.948Z"
+}
