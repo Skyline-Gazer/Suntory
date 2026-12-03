@@ -23,8 +23,8 @@
     "recovery_state": "CHECKPOINTED"
   },
   "last_verified_checkpoint": {
-    "stage": "lockfix-remediation-r2-selftest",
-    "commit_sha": "41d048369455aa840fcf07d26978d91135f70d32",
+    "stage": "lockfix-remediation-r3-selftest",
+    "commit_sha": "24501d51700877ab34ee8f102deae2e320c2aa04",
     "pushed_to_origin": false,
     "commit_trailers_verified": true
   },
@@ -34,5 +34,5 @@
     "secret_redaction_verified": true,
     "contains_local_absolute_paths": false
   },
-  "exact_next_safe_action": "REMEDIATION_REVIEW_READY: flock kernel lock (D1/D2), strict epoch (R1), hygiene reject (R2); 33/33 selftests on PR #40 — await N5 independent re-verification."
+  "exact_next_safe_action": "REMEDIATION_REVIEW_READY: R3 flock retry on live holder/would-block (D1); prior R2 D2/R1/R2 intact; 33/33 selftests on PR #40 — await N5 substitute reviewer (Owner-designated)."
 }
