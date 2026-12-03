@@ -1,0 +1,170 @@
+{
+  "wp_id": "B2-W0-GM-POC",
+  "active_fence_epoch": 2,
+  "active_lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+  "max_recovery_attempts": 2,
+  "events": [
+    {
+      "at": "2026-12-03T03:04:41.464Z",
+      "event": "mint",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issues": {
+          "github": "Skyline-Gazer/Suntory#33",
+          "project19_item": "PVTI_lADOEwGMMc4BtsUAzhN9f4Y",
+          "multica_blk08": "THEB-35",
+          "multica_recovery": "THEB-36"
+        }
+      }
+    },
+    {
+      "at": "2026-12-03T03:04:41.518Z",
+      "event": "pre_N1",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue_ids": [
+          "THEB-30",
+          "THEB-35",
+          "THEB-36"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:22.150Z",
+      "event": "post_N1",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "rejections": [
+          "not_registered",
+          "wrong_issue",
+          "gh_unavailable_enqueued"
+        ],
+        "positive": "ALLOWED digest-verified",
+        "sandbox_issue_ids": [
+          "THEB-30",
+          "THEB-35",
+          "THEB-36"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:22.210Z",
+      "event": "pre_N5",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue": "THEB-35"
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:36.607Z",
+      "event": "post_N5",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "rejections": [
+          "missing_evidence",
+          "evidence_PENDING",
+          "BLOCKED_QUOTA_out_of_domain",
+          "invalid_sha256"
+        ],
+        "positive": "ALLOWED full-valid-set",
+        "sandbox_issue": "THEB-35"
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:36.666Z",
+      "event": "pre_N2",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue_ids": [
+          "THEB-30",
+          "THEB-35",
+          "THEB-36"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:49.819Z",
+      "event": "pre_N2_sync_replay_run1",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue": "THEB-35",
+        "gh_issue_id": 6758899002
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:55.240Z",
+      "event": "pre_N2_sync_replay_run2",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue": "THEB-35",
+        "gh_issue_id": 6758899002
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:59.003Z",
+      "event": "post_N2",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "converged": "ready_for_consolidation=true exit0",
+        "violation_exit": 2,
+        "sync_replays": [
+          "created1_dedup0",
+          "created0_dedup0"
+        ],
+        "sandbox_issue_ids": [
+          "THEB-30",
+          "THEB-35",
+          "THEB-36"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T03:06:39.409Z",
+      "event": "pre_N2_sync_replay_run1",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue": "THEB-35",
+        "gh_issue_id": 6758899002
+      }
+    },
+    {
+      "at": "2026-12-03T03:06:44.076Z",
+      "event": "pre_N2_sync_replay_run2",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue": "THEB-35",
+        "gh_issue_id": 6758899002
+      }
+    },
+    {
+      "at": "2026-12-03T03:06:49.200Z",
+      "event": "post_N2",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "converged": "ready_for_consolidation=true exit0",
+        "violation_exit": 2,
+        "sync_replays": [
+          "run1_created1_verified_unique",
+          "run2_created0_verified_unique"
+        ],
+        "sandbox_issue_ids": [
+          "THEB-30",
+          "THEB-35",
+          "THEB-36"
+        ]
+      }
+    }
+  ]
+}

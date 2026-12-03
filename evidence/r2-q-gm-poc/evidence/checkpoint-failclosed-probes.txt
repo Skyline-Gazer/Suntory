@@ -1,0 +1,16 @@
+{"decision":"REJECTED","reason":"stale_writer_lease","input_lease_id":"lease-WRONG","active_lease_id":"lease-b2-w0-gm-poc-e2-6b2c7789"}
+exit=2
+{"decision":"REJECTED","reason":"stale_writer_epoch","input_epoch":1,"active_fence_epoch":2}
+exit=2
+{"decision":"REJECTED","reason":"future_epoch_not_minted","input_epoch":3,"active_fence_epoch":2}
+exit=2
+{"decision":"REJECTED","reason":"invalid_fence_epoch","got":"abc"}
+exit=2
+{"decision":"REJECTED","reason":"payload_contains_secret_pattern","at":"$.note"}
+exit=2
+{"decision":"REJECTED","reason":"payload_contains_absolute_path","at":"$.log"}
+exit=2
+{"decision":"ACCEPTED","fence_epoch":2,"lease_id":"lease-b2-w0-gm-poc-e2-6b2c7789","event":"no_lease_probe","events":13}
+exit=0
+{"decision":"REJECTED","reason":"missing_lease_id","note":"every writer must carry an explicit lease; init without lease is forbidden (fail closed)"}
+exit=0
