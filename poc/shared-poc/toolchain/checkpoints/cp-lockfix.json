@@ -1,0 +1,38 @@
+{
+  "schema_version": "suntory.checkpoint/v2",
+  "task_id": "THEB-38",
+  "multica_issue_uuid": "01a23ac7-2a57-72c2-8b39-47f4490dca01",
+  "wp_id": "B2-W0-LOCKFIX",
+  "authorization_level": "L2",
+  "authority_refs": ["GH #15 7370783688", "THEB-38 B2-W0-LOCKFIX"],
+  "baseline_sha": "b4051d4187d93da254e41ed3fe0d7a85c9a9a6e2",
+  "fencing": {
+    "fence_epoch": 1,
+    "lease_id": "lease-lockfix-4638fdc9",
+    "owner_run_id": "01a23ac7-2a57-72c2-8b39-47f4490dca01",
+    "canonical_target_branch": "chore/r2-poc-toolchain",
+    "attempt_branch": "attempt/b2-w0-lockfix/e1764753812-4638fdc9",
+    "superseded_epochs": [],
+    "recovery_attempt_count": 0,
+    "max_recovery_attempts": 2
+  },
+  "disposition": {
+    "execution_disposition": "RUNNING",
+    "evidence_acceptance": "NOT_SUBMITTED",
+    "product_gate_verdict": "PENDING",
+    "recovery_state": "CHECKPOINTED"
+  },
+  "last_verified_checkpoint": {
+    "stage": "lockfix-selftest",
+    "commit_sha": "0000000000000000000000000000000000000000",
+    "pushed_to_origin": false,
+    "commit_trailers_verified": false
+  },
+  "runtime_hygiene": {
+    "scratch_relpath": "poc/shared-poc/toolchain/scratch",
+    "tracked_child_pids": [],
+    "secret_redaction_verified": true,
+    "contains_local_absolute_paths": false
+  },
+  "exact_next_safe_action": "Selftest green; push attempt branch; open PR; await TIER_2_CRITICAL review."
+}

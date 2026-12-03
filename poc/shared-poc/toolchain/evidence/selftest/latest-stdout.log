@@ -5,6 +5,11 @@ PASS requireMandatoryRows blocks FAIL rows
 PASS feed urn + atom entry-level id
 PASS N7 promoter PASS + full negative cases
 PASS checkpoint schema strict
+PASS checkpoint lock concurrent mint exactly one winner
+PASS checkpoint lock stale lease rejected without mutating state
+PASS checkpoint lock non-owner release does not drop live lock
+PASS checkpoint lock stale pid takeover after owner death
+PASS checkpoint lock mint failure leaves prior state bytes intact
 PASS bounded server start/stop without pgrep -f
 PASS orphan child PID/PGID cleanup
 PASS Q-FIXTURE legacy strip (RC-11)
@@ -16,4 +21,4 @@ PASS tarball boundary on real poc.5
 PASS packed npm and pnpm consumer install
 PASS Round 1 SP-01/05/08 parity
 PASS deterministic user inventory
-SUMMARY passed=18 failed=0
+SUMMARY passed=23 failed=0

@@ -1,13 +1,21 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { requireMandatoryRows } from "../lib/assertions.mjs";
 import { BoundedServerRun, spawnTrackedOrphan } from "../lib/bounded-server.mjs";
-import { validateToolchainCheckpoint } from "../lib/checkpoint.mjs";
+import {
+  acquireCheckpointLock,
+  checkpointLockDir,
+  isPidAlive,
+  mintCoordinatorState,
+  readLockOwnerPid,
+  releaseCheckpointLock,
+  validateToolchainCheckpoint,
+} from "../lib/checkpoint.mjs";
 import { runPackedConsumer, POC5_C1_SHA256 } from "../lib/consumer-runner.mjs";
 import { userInventory, verifyFrozenDigest, verifyQspDualDigestLabels } from "../lib/digest.mjs";
 import { assertFeedIdentity, extractAtomId, extractRssGuid } from "../lib/feed-assert.mjs";
@@ -217,6 +225,125 @@ async function main() {
     const badRun = sampleCp({ fencing: { ...sampleCp().fencing, owner_run_id: "01a2398a-50bb-78e7-bcb5-cf6c7555e6f2" } });
     assert.equal(validateToolchainCheckpoint(badRun).ok, false);
     assert.ok(validateToolchainCheckpoint(sampleCp()).ok);
+  });
+
+  await test("checkpoint lock concurrent mint exactly one winner", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-lock-race-"));
+    const statePath = path.join(dir, "coord.json");
+    const worker = path.join(ROOT, "scripts/checkpoint-lock-race.mjs");
+    const envBase = { ...process.env, CP_STATE: statePath, CP_LEASE: "lease-lockfix-race", CP_EPOCH: "1" };
+    const runWorker = () =>
+      new Promise((resolve) => {
+        const child = spawn(process.execPath, [worker], { env: envBase, stdio: ["ignore", "pipe", "pipe"] });
+        let out = "";
+        child.stdout?.on("data", (c) => {
+          out += c;
+        });
+        child.stderr?.on("data", (c) => {
+          out += c;
+        });
+        child.on("close", (code) => resolve({ code, out }));
+      });
+    const parse = (payload) => {
+      try {
+        return JSON.parse(payload.out.trim().split("\n").pop());
+      } catch {
+        return { decision: "PARSE_FAIL", raw: payload.out, code: payload.code };
+      }
+    };
+    const [pa, pb] = await Promise.all([runWorker(), runWorker()]);
+    const ra = parse(pa);
+    const rb = parse(pb);
+    const accepted = [ra, rb].filter((r) => r.decision === "ACCEPTED");
+    assert.equal(accepted.length, 1, JSON.stringify({ ra, rb, pa, pb }));
+    assert.ok(fs.existsSync(statePath));
+  });
+
+  await test("checkpoint lock stale lease rejected without mutating state", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-stale-lease-"));
+    const statePath = path.join(dir, "coord.json");
+    const initial = mintCoordinatorState({
+      statePath,
+      fenceEpoch: 1,
+      leaseId: "lease-active",
+      wpId: "B2-W0-LOCKFIX",
+    });
+    assert.equal(initial.decision, "ACCEPTED");
+    const before = fs.readFileSync(statePath, "utf8");
+    const stale = mintCoordinatorState({
+      statePath,
+      fenceEpoch: 2,
+      leaseId: "lease-wrong",
+      wpId: "B2-W0-LOCKFIX",
+    });
+    assert.equal(stale.reason, "stale_lease_rejected");
+    assert.equal(fs.readFileSync(statePath, "utf8"), before);
+  });
+
+  await test("checkpoint lock non-owner release does not drop live lock", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-release-"));
+    const statePath = path.join(dir, "coord.json");
+    const mod = path.join(ROOT, "lib/checkpoint.mjs");
+    const holder = spawn(
+      process.execPath,
+      [
+        "-e",
+        `import { acquireCheckpointLock } from ${JSON.stringify(mod)}; const r=acquireCheckpointLock(process.env.S); if(!r.ok)process.exit(4); setInterval(()=>{},1e9);`,
+      ],
+      { env: { ...process.env, S: statePath }, detached: true, stdio: "ignore" },
+    );
+    holder.unref();
+    await new Promise((r) => setTimeout(r, 100));
+    const rel = releaseCheckpointLock(statePath);
+    assert.equal(rel.released, false);
+    assert.equal(rel.reason, "not_lock_owner");
+    assert.ok(fs.existsSync(checkpointLockDir(statePath)));
+    try {
+      process.kill(holder.pid, "SIGTERM");
+    } catch {
+      /* */
+    }
+    await new Promise((r) => setTimeout(r, 100));
+    releaseCheckpointLock(statePath);
+  });
+
+  await test("checkpoint lock stale pid takeover after owner death", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-takeover-"));
+    const statePath = path.join(dir, "coord.json");
+    const mod = path.join(ROOT, "lib/checkpoint.mjs");
+    const child = spawnSync(
+      process.execPath,
+      [
+        "-e",
+        `import { acquireCheckpointLock } from ${JSON.stringify(mod)}; const r=acquireCheckpointLock(process.env.S); process.exit(r.ok?0:5);`,
+      ],
+      { env: { ...process.env, S: statePath },
+        encoding: "utf8",
+      },
+    );
+    assert.equal(child.status, 0);
+    await new Promise((r) => setTimeout(r, 50));
+    const deadPid = readLockOwnerPid(checkpointLockDir(statePath));
+    assert.ok(deadPid);
+    assert.equal(isPidAlive(deadPid), false);
+    const next = acquireCheckpointLock(statePath);
+    assert.equal(next.ok, true);
+    releaseCheckpointLock(statePath);
+  });
+
+  await test("checkpoint lock mint failure leaves prior state bytes intact", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-mint-fail-"));
+    const statePath = path.join(dir, "coord.json");
+    fs.writeFileSync(statePath, '{"active_lease_id":"lease-a","marker":1}\n');
+    const before = fs.readFileSync(statePath);
+    const bad = mintCoordinatorState({
+      statePath,
+      fenceEpoch: Number.NaN,
+      leaseId: "lease-a",
+      wpId: "B2-W0-LOCKFIX",
+    });
+    assert.equal(bad.decision, "REJECTED");
+    assert.deepEqual(fs.readFileSync(statePath), before);
   });
 
   await test("bounded server start/stop without pgrep -f", async () => {
