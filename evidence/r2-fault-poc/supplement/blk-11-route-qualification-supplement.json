@@ -1,0 +1,68 @@
+{
+  "generated_at_utc": "2026-12-03T04:47:00Z",
+  "supersedes_note": "Supplements results/blk-11-route-qualification.json without rewriting the accepted candidate. The earlier Cursor CLI 'default/auto' observation is a client-side default; terminal run usage is authoritative for the effective routed model.",
+  "policy": "BLK-06=B subscription-first; zero incremental API/overage spend; no automatic paid escalation.",
+  "paid_escalation_authorized": false,
+  "real_paid_spend": 0,
+  "candidates": [
+    {
+      "candidate": "Cursor Composer 2.5 Standard",
+      "multica_agent": {
+        "id": "a7d6fa15-d62a-4c41-9715-2887bb17df42",
+        "name": "Suntory Composer Executor",
+        "model_string": "composer-2.5"
+      },
+      "multica_runtime": {
+        "id": "95bd2f41-6ff5-4e7e-b6ff-ce51b0d92ee9",
+        "name": "Cursor (DevBox)",
+        "provider": "cursor",
+        "status": "online"
+      },
+      "live_qualification_run": {
+        "run_id": "01a23a36-a786-7c54-a137-6d9692c270bb",
+        "sandbox_issue": "THEB-37",
+        "status": "completed",
+        "terminal_usage": {
+          "provider": "cursor",
+          "model": "composer-2.5",
+          "input_tokens": 29922,
+          "cache_read_tokens": 514880,
+          "cache_write_tokens": 0,
+          "output_tokens": 8414
+        }
+      },
+      "effective_model_provenance": "VERIFIED_TERMINAL_USAGE",
+      "zero_overage": "CONFIRMED_DISABLED_BY_OWNER_CONSOLE",
+      "zero_overage_source": "GH #15 comment 7367463777 item 4: On-Demand Spending Disabled; Monthly Limit Disabled",
+      "quota_pool": "CURSOR_MODELS_POOL",
+      "quota_pool_source": "GH #15 comment 7367463777 item 4: Cursor Models pool 1% used; Other Models 0%",
+      "billing_class": "INCLUDED_SUBSCRIPTION_ALLOWANCE",
+      "disposition": "QUALIFIED_CONFIRMED",
+      "dispatch_authorized": true,
+      "not_claimed": [
+        "itemized historical charge records",
+        "exact Composer-only quota",
+        "exact per-model cost",
+        "conversion of unpriced Multica counters to cost"
+      ]
+    },
+    {
+      "candidate": "Codex GPT-6.2 Sol",
+      "multica_agent": null,
+      "multica_runtime": {
+        "id": "6e31b58b-c213-4020-84bb-350204b85165",
+        "name": "Codex (DevBox)",
+        "provider": "codex",
+        "status": "online"
+      },
+      "effective_model_provenance": "UNVERIFIED",
+      "zero_overage": "UNKNOWN",
+      "quota_pool": "UNKNOWN",
+      "disposition": "LOCKED_UNVERIFIED",
+      "dispatch_authorized": false,
+      "note": "No Multica agent is bound to the Codex runtime and no gpt-6.2-sol model is configured; unchanged from the original qualification."
+    }
+  ],
+  "verdict": "COMPOSER_QUALIFIED_CONFIRMED_CODEX_STILL_LOCKED",
+  "telemetry_rule": "cost_usd_ticks==0 with uncosted_* counters is UNPRICED_IN_MULTICA (COST_UNKNOWN), never $0.00 economic cost."
+}

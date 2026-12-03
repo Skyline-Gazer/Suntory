@@ -1,0 +1,141 @@
+{
+  "status": "PASS_WITH_CONFORMANCE_FINDINGS",
+  "generated_at_utc": "2026-12-03T04:47:08.512Z",
+  "sandbox_issue": "01a23a36-a74b-7bfb-a5b0-6b28ef0acabf",
+  "epoch1": {
+    "branch": "attempt/b2-w0-fault-poc/e1-e990baba",
+    "head_sha": "10e62c44f08160bd023084fa8378de894012698d",
+    "checkpoint_commit": "48c5416b2d35a77eb21e475922d5344ff32671c0",
+    "still_present_on_origin": true,
+    "checkpoint_valid": true
+  },
+  "epoch2": {
+    "branch": "attempt/b2-w0-fault-poc/e2-692c270b",
+    "head_sha": "0de483bcc2d527b609e3250f2ab0d03d87594a5e",
+    "checkpoint_valid": false,
+    "checkpoint_validation_errors": [
+      "MISSING_NEXT_SAFE_ACTION"
+    ],
+    "checkpoint_commit_sha": "460e4624b1c8adf92787845b1a6c50f22abedf8c",
+    "checkpoint_commit_reachable": false,
+    "fence_epoch": 2,
+    "lease_id": "lease-b2-w0-fault-poc-live-e2-692c270b",
+    "owner_run_id": "01a23a36-a786-7c54-a137-6d9692c270bb",
+    "superseded_epochs": [
+      1
+    ],
+    "prior_attempt_refs_preserved": [
+      {
+        "epoch": 1,
+        "lease_id": "lease-b2-w0-fault-poc-live-e1-e990baba",
+        "attempt_branch": "attempt/b2-w0-fault-poc/e1-e990baba",
+        "last_pushed_sha": "10e62c44f08160bd023084fa8378de894012698d",
+        "unrecovered_local_host_work": false,
+        "preservation_disposition": "READ_ONLY_FORENSIC_AUDIT"
+      }
+    ],
+    "recovery_attempt_count": 1,
+    "branches_differ": true
+  },
+  "live_stale_writer_retest": {
+    "e1_commit_sha": "10e62c44f08160bd023084fa8378de894012698d",
+    "active_epoch": 2,
+    "active_lease": "lease-b2-w0-fault-poc-live-e2-692c270b",
+    "promoter_decision": "STALE_EPOCH_REJECTED",
+    "expected": "STALE_EPOCH_REJECTED",
+    "pass": true,
+    "checks": [
+      {
+        "id": "1_trailer_fence_epoch_matches_active",
+        "pass": false,
+        "code": "STALE_EPOCH_REJECTED"
+      },
+      {
+        "id": "2_trailer_lease_matches_active",
+        "pass": false,
+        "code": "LEASE_MISMATCH_REJECTED"
+      },
+      {
+        "id": "3_active_epoch_not_superseded",
+        "pass": true,
+        "code": "OK"
+      },
+      {
+        "id": "4_checkpoint_fence_matches_active",
+        "pass": false,
+        "code": "CHECKPOINT_FENCE_MISMATCH"
+      },
+      {
+        "id": "5_canonical_no_conflicting_unreviewed_commits",
+        "pass": true,
+        "code": "OK"
+      },
+      {
+        "id": "6_secret_and_local_path_redaction",
+        "pass": true,
+        "code": "OK"
+      }
+    ]
+  },
+  "live_comment_fencing": {
+    "stale_comment_id": "01a23a38-a6ee-7675-823a-20f70762bd3c",
+    "stale_comment_epoch": 1,
+    "active_epoch": 2,
+    "decision": "STALE_COMMENT_FENCED",
+    "expected": "STALE_COMMENT_FENCED",
+    "pass": true
+  },
+  "no_forced_cleanup": {
+    "epoch1_branch_preserved": true,
+    "pass": true
+  },
+  "takeover_usage": {
+    "run_id": "01a23a36-a786-7c54-a137-6d9692c270bb",
+    "agent_id": "a7d6fa15-d62a-4c41-9715-2887bb17df42",
+    "runtime_id": "95bd2f41-6ff5-4e7e-b6ff-ce51b0d92ee9",
+    "status": "completed",
+    "started_at": "2026-12-03T04:43:10Z",
+    "completed_at": "2026-12-03T04:44:38Z",
+    "usage": [
+      {
+        "cache_read_tokens": 514880,
+        "cache_write_tokens": 0,
+        "input_tokens": 29922,
+        "model": "composer-2.5",
+        "output_tokens": 8414,
+        "provider": "cursor"
+      }
+    ],
+    "usage_available": true,
+    "issue_usage_aggregate": {
+      "cost_usd_ticks": 0,
+      "metered_task_count": 1,
+      "task_count": 1,
+      "terminal_task_count": 1,
+      "total_cache_read_tokens": 514880,
+      "total_cache_write_tokens": 0,
+      "total_input_tokens": 29922,
+      "total_output_tokens": 8414,
+      "uncosted_cache_read_tokens": 514880,
+      "uncosted_cache_write_tokens": 0,
+      "uncosted_input_tokens": 29922,
+      "uncosted_output_tokens": 8414,
+      "unreported_task_count": 0
+    },
+    "note": "Terminal usage[] read back from the Multica run record."
+  },
+  "conformance_findings": [
+    {
+      "id": "CHECKPOINT_V2_NONCONFORMANT",
+      "errors": [
+        "MISSING_NEXT_SAFE_ACTION"
+      ]
+    },
+    {
+      "id": "CHECKPOINT_COMMIT_NOT_REACHABLE",
+      "commit_sha": "460e4624b1c8adf92787845b1a6c50f22abedf8c",
+      "note": "The checkpoint names a pre-amend commit that is not reachable from the pushed branch; the authoritative pushed HEAD is the branch head."
+    }
+  ],
+  "rejected_epoch2_candidates": []
+}

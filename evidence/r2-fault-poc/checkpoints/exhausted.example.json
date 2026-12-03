@@ -1,0 +1,73 @@
+{
+  "schema_version": "suntory.checkpoint/v2",
+  "task_id": "THEB-31",
+  "multica_issue_uuid": "01a2398a-2d4f-7254-8ac2-fbeefd0774e4",
+  "wp_id": "B2-W0-FAULT-POC",
+  "authorization_level": "L1",
+  "authority_refs": [
+    "GH #15 C64 (7331400326)",
+    "GH #15 C66 (7332868258: N7)",
+    "GH #15 comment 7350373665 (L1 W0 sandbox authorization)"
+  ],
+  "candidate_identity": {
+    "candidate_label": "sandbox-recovery-only",
+    "tarball_path": null,
+    "tarball_sha256": null,
+    "source_commit_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2"
+  },
+  "baseline_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "fencing": {
+    "fence_epoch": 3,
+    "lease_id": "lease-b2-w0-fault-poc-e3-1f27bd93",
+    "owner_run_id": "01a2398a-2d77-7d87-9fec-a5491f27bd93",
+    "attempt_branch": "attempt/b2-w0-fault-poc/e3-1f27bd93",
+    "canonical_target_branch": "evidence/r2-fault-poc",
+    "promoted_by_single_promoter": false,
+    "superseded_epochs": [
+      1,
+      2
+    ],
+    "prior_attempt_refs_preserved": [],
+    "recovery_attempt_count": 2,
+    "max_recovery_attempts": 2
+  },
+  "disposition": {
+    "execution_disposition": "TERMINAL_BLOCKED",
+    "evidence_acceptance": "UNAVAILABLE",
+    "product_gate_verdict": "NOT_VERIFIED",
+    "recovery_state": "EXHAUSTED",
+    "not_run_reason_code": null
+  },
+  "last_verified_checkpoint": {
+    "stage": "all_routes_exhausted",
+    "timestamp_utc": "2026-12-03T01:46:15.024Z",
+    "commit_sha": "530d98ed4a1d46c3b95166e57e620d19c9afe24a",
+    "pushed_to_origin": true,
+    "commit_trailers_verified": true
+  },
+  "changes": {
+    "committed_shas": [],
+    "uncommitted_files": [],
+    "uncommitted_patch_relpath": null,
+    "uncommitted_patch_sha256": null
+  },
+  "acceptance_checks": {
+    "completed": [],
+    "outstanding": [
+      "promoter-gate",
+      "stale-writer-rejection",
+      "hygiene-gate"
+    ]
+  },
+  "known_blockers": [],
+  "evidence_paths": [
+    "evidence/b2-w0-fault-poc/.checkpoint.json"
+  ],
+  "runtime_hygiene": {
+    "scratch_relpath": "scratch/b2-w0-fault-poc",
+    "tracked_child_pids": [],
+    "secret_redaction_verified": true,
+    "contains_local_absolute_paths": false
+  },
+  "exact_next_safe_action": "Verify HEAD on the attempt branch, then hand the pushed commit to the Single Authorized Promoter."
+}
