@@ -207,9 +207,17 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     const preRead = readLockRecord(lockFile);
     if (preRead.kind === "held") {
+      if (attempt + 1 < maxAttempts) {
+        busyWait(retryDelayMs);
+        continue;
+      }
       return { ok: false, reason: "lock_held_by_live_writer" };
     }
     if (preRead.kind === "ok" && isPidAlive(preRead.pid)) {
+      if (attempt + 1 < maxAttempts) {
+        busyWait(retryDelayMs);
+        continue;
+      }
       return { ok: false, reason: "lock_held_by_live_writer", owner_pid: preRead.pid };
     }
 
@@ -224,10 +232,6 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
       const fl = tryFlockExclusive(fd);
       if (!fl.ok) {
         fs.closeSync(fd);
-        const owner = readLockRecord(lockFile);
-        if (owner.kind === "ok" && isPidAlive(owner.pid)) {
-          return { ok: false, reason: "lock_held_by_live_writer", owner_pid: owner.pid };
-        }
         if (attempt + 1 < maxAttempts) busyWait(retryDelayMs);
         continue;
       }
