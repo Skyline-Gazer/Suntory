@@ -25,7 +25,9 @@
     "attempt_branch": "attempt/b2-w0-errata/e2-0076a2d5",
     "canonical_target_branch": "task-dispatch",
     "promoted_by_single_promoter": false,
-    "superseded_epochs": [1],
+    "superseded_epochs": [
+      1
+    ],
     "prior_attempt_refs_preserved": [
       {
         "epoch": 1,
@@ -48,26 +50,56 @@
   },
   "last_verified_checkpoint": {
     "stage": "epoch2_errata_generated_pre_push",
-    "timestamp_utc": "RECORD_AT_COMMIT_TIME",
-    "commit_sha": "RECORD_AT_COMMIT_TIME",
+    "timestamp_utc": "2026-12-03T03:21:15Z",
+    "commit_sha": "accc7e7ae1073cd5f640091f88d039d667ff207f",
     "pushed_to_origin": false,
-    "commit_trailers_verified": false
+    "commit_trailers_verified": true
   },
   "changes": {
-    "committed_shas": [],
+    "committed_shas": [
+      "accc7e7ae1073cd5f640091f88d039d667ff207f"
+    ],
     "uncommitted_files": [],
     "uncommitted_patch_relpath": null,
     "uncommitted_patch_sha256": null
   },
   "acceptance_checks": {
     "completed": [
-      { "id": "all-pinned-digests-recomputed", "result": "PASS", "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/digest-verification.log" },
-      { "id": "all-frozen-refs-compared-to-pinned-shas", "result": "PASS", "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/digest-verification.log" },
-      { "id": "mc11-authority-real-verification", "result": "PASS", "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/digest-verification.log" },
-      { "id": "negative-mutation-fail-closed", "result": "PASS", "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log" },
-      { "id": "negative-frozen-ref-fail-closed", "result": "PASS", "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log" },
-      { "id": "negative-missing-authority-fail-closed", "result": "PASS", "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log" },
-      { "id": "feed-urn-fail-closed-matrix", "result": "PASS", "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log" }
+      {
+        "id": "all-pinned-digests-recomputed",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/digest-verification.log"
+      },
+      {
+        "id": "all-frozen-refs-compared-to-pinned-shas",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/digest-verification.log"
+      },
+      {
+        "id": "mc11-authority-real-verification",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/digest-verification.log"
+      },
+      {
+        "id": "negative-mutation-fail-closed",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log"
+      },
+      {
+        "id": "negative-frozen-ref-fail-closed",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log"
+      },
+      {
+        "id": "negative-missing-authority-fail-closed",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log"
+      },
+      {
+        "id": "feed-urn-fail-closed-matrix",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log"
+      }
     ],
     "outstanding": [
       "dispatch-branch-push-ls-remote-readback",
