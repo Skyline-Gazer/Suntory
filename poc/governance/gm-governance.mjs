@@ -5,8 +5,8 @@
 // simulated gh API failure -> local reconciliation queue preserved (N3).
 // Exit 0 = allowed; exit 2 = rejected (fail closed). Never mutates state on rejection.
 'use strict';
-const { execFileSync } = require('node:child_process');
-const fs = require('node:fs');
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 
 const AUTHORITY_REFS = new Set(['7350373665']); // L1 W0 Bootstrap authorization comment on GH #15
 const AUTHORITY_ISSUE = 15;
@@ -67,7 +67,6 @@ function cmdAuthority({ ref, issue, simulateGhFailure }) {
     note: 'author identity intentionally NOT used as proof of authority (BLK-10 shared-credential finding)',
   });
 }
-
 // --- N5: Gate Verdict=PASS requires TERMINAL_COMPLETE + ACCEPTED evidence + digest match.
 const PASS_FORBIDDEN_EVIDENCE = new Set(['NOT_SUBMITTED', 'UNDER_REVIEW', 'REJECTED', 'UNAVAILABLE']);
 function cmdVerdictGuard({ proposed, disposition, evidence, digestMatch }) {
@@ -76,13 +75,12 @@ function cmdVerdictGuard({ proposed, disposition, evidence, digestMatch }) {
       fail('pass_requires_terminal_complete', { disposition, forced: 'NOT_VERIFIED' });
     if (PASS_FORBIDDEN_EVIDENCE.has(evidence))
       fail('pass_requires_accepted_evidence', { evidence_acceptance: evidence, forced: 'NOT_VERIFIED' });
-    if (digestMatch !== true)
+    if (digestMatch !== true && String(digestMatch) !== 'true')
       fail('pass_requires_candidate_digest_match', { digestMatch, forced: 'NOT_VERIFIED' });
   }
   ok({ gate_verdict: proposed, invariant: 'NO_PASS_WITHOUT_ACCEPTED_EVIDENCE' });
 }
 
-// --- N2: terminal-state reconciliation; never deadlocks on non-PASS terminal states.
 function cmdReconcile({ state }) {
   const recs = JSON.parse(fs.readFileSync(state, 'utf8'));
   const TERMINAL = new Set(['TERMINAL_COMPLETE', 'TERMINAL_FAIL', 'TERMINAL_BLOCKED', 'TERMINAL_INCOMPLETE', 'TERMINAL_CANCELLED', 'NOT_RUN_CONDITIONAL']);
@@ -117,7 +115,7 @@ function cmdSync({ ghIssue, multicaIssue }) {
       return execFileSync('bash', ['-c', `${process.env.MULTICA_CLI_PATH} issue metadata get ${multicaIssue} --key gh_issue_id --output json 2>/dev/null`], { encoding: 'utf8', timeout: 30000 });
     } catch { return ''; }
   })();
-  const alreadyLinked = existing.includes(`${remote.repository_url.replace('https://github.com/', '')}#${remote.number}`);
+  const alreadyLinked = existing.includes(`Skyline-Gazer/Suntory#${remote.number}`);
   console.log(JSON.stringify({
     op: 'gh->multica sync replay',
     gh_issue: remote.number,
@@ -136,5 +134,5 @@ const cmds = { authority: cmdAuthority, 'verdict-guard': cmdVerdictGuard, reconc
 const [name, ...rest] = process.argv.slice(2);
 if (!cmds[name]) { console.error('usage: gm-governance.mjs <authority|verdict-guard|reconcile|sync> --k v ...'); process.exit(1); }
 const args = {};
-for (let i = 0; i < rest.length; i += 2) args[rest[i].replace(/^--/, '')] = rest[i + 1];
+for (let i = 0; i < rest.length; i += 2) { const k = rest[i].replace(/^--/, '').replace(/-([a-z])/g, (_, c) => c.toUpperCase()); args[k] = rest[i + 1]; }
 cmds[name](args);

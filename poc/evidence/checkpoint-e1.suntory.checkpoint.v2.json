@@ -1,0 +1,197 @@
+{
+  "schema_version": "suntory.checkpoint/v2",
+  "task_id": "THEB-30",
+  "multica_issue_uuid": "01a2398a-2704-748c-8499-43eb0c41983c",
+  "wp_id": "B2-W0-GM-POC",
+  "authorization_level": "L1",
+  "authority_refs": [
+    "GH #15 comment 7350373665 (GATE-AUTH-L1-W0-SANDBOX)",
+    "planning baseline 84e06ad5cce7da3546ef87e1f64fccbf1e654ebe node B2-W0-GM-POC"
+  ],
+  "sandbox_issues": {
+    "github_issue": "Skyline-Gazer/Suntory#33",
+    "github_project19_item": "PVTI_lADOEwGMMc4BtsUAzhN9f4Y",
+    "multica_blk08_property_sandbox": "THEB-35 (01a239a7-bb63-74fe-a139-132cc6d6649c)",
+    "multica_recovery_sandbox": "THEB-36 (01a239a7-f626-7433-af2f-413b05b03de6)"
+  },
+  "baseline_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "fencing": {
+    "fence_epoch": 1,
+    "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+    "owner_run_id": "theb-30-6a979c221e9f",
+    "attempt_branch": "attempt/b2-w0-gm-poc/e1796263426-6a979c22",
+    "canonical_target_branch": "evidence/r2-q-gm-poc",
+    "promoted_by_single_promoter": true,
+    "superseded_epochs": [],
+    "recovery_attempt_count": 1
+  },
+  "disposition": "COMPLETE_SANDBOX_POC",
+  "changes": [
+    "BLK-07 rulesets 28622822/28622826/28622828/28622917 deployed active with bypass_actors:[]",
+    "sandbox issues created",
+    "5 negative controls + stale-writer rejection executed"
+  ],
+  "evidence_paths": [
+    "poc/evidence/"
+  ],
+  "exact_next_safe_action": "Reviewer N5 independent verification (distinct model family required); no L2 action",
+  "known_blockers": [
+    "BLK-08 native Multica property definitions blocked: workspace-admin permission required (exact commands in report)"
+  ],
+  "event_log": [
+    {
+      "at": "2026-12-03T02:15:05.443Z",
+      "event": "pre_N1",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:19.986Z",
+      "event": "pre_N2_replay_run1",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:20.919Z",
+      "event": "post_N2_replay_run1",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:20.979Z",
+      "event": "pre_N2_replay_run2",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:21.898Z",
+      "event": "post_N2_replay_run2",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:39.845Z",
+      "event": "pre_N2_replay_run1",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:39.967Z",
+      "event": "post_N2_replay_run1",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:40.023Z",
+      "event": "pre_N2_replay_run2",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:40.177Z",
+      "event": "post_N2_replay_run2",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:55.144Z",
+      "event": "pre_N2_replay_run1",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:59.612Z",
+      "event": "post_N2_replay_run1",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:15:59.683Z",
+      "event": "pre_N2_replay_run2",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:16:02.552Z",
+      "event": "post_N2_replay_run2",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:16:40.775Z",
+      "event": "pre_N2_replay_run1",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:16:43.863Z",
+      "event": "post_N2_replay_run1",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:16:43.972Z",
+      "event": "pre_N2_replay_run2",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:16:46.817Z",
+      "event": "post_N2_replay_run2",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:17:07.004Z",
+      "event": "pre_N3",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:17:23.518Z",
+      "event": "pre_N5",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:17:25.580Z",
+      "event": "post_N5",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:18:37.486Z",
+      "event": "post_N1",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    },
+    {
+      "at": "2026-12-03T02:19:18.276Z",
+      "event": "pre_report",
+      "fence_epoch": 1,
+      "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+      "payload": {}
+    }
+  ]
+}

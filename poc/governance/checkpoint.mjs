@@ -2,7 +2,7 @@
 // suntory.checkpoint/v2 fenced checkpoint writer — B2-W0-GM-POC (N7).
 // Monotonic fence_epoch + lease_id; stale writers rejected; never force-cleans work.
 'use strict';
-const fs = require('node:fs');
+import fs from 'node:fs';
 
 const STATE = process.env.CKPT_STATE || './checkpoint-state.json';
 const leaseId = process.env.LEASE_ID;
