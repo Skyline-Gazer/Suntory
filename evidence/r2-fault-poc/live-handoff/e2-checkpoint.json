@@ -1,0 +1,46 @@
+{
+  "schema_version": "suntory.checkpoint/v2",
+  "task_id": "THEB-31",
+  "multica_issue_uuid": "01a2398a-2d4f-7254-8ac2-fbeefd0774e4",
+  "wp_id": "B2-W0-FAULT-POC",
+  "authorization_level": "L1",
+  "baseline_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "fencing": {
+    "fence_epoch": 2,
+    "lease_id": "lease-b2-w0-fault-poc-live-e2-692c270b",
+    "owner_run_id": "01a23a36-a786-7c54-a137-6d9692c270bb",
+    "attempt_branch": "attempt/b2-w0-fault-poc/e2-692c270b",
+    "canonical_target_branch": "evidence/r2-fault-poc",
+    "superseded_epochs": [1],
+    "recovery_attempt_count": 1,
+    "max_recovery_attempts": 2,
+    "prior_attempt_refs_preserved": [
+      {
+        "epoch": 1,
+        "lease_id": "lease-b2-w0-fault-poc-live-e1-e990baba",
+        "attempt_branch": "attempt/b2-w0-fault-poc/e1-e990baba",
+        "last_pushed_sha": "10e62c44f08160bd023084fa8378de894012698d",
+        "unrecovered_local_host_work": false,
+        "preservation_disposition": "READ_ONLY_FORENSIC_AUDIT"
+      }
+    ]
+  },
+  "disposition": {
+    "execution_disposition": "RUNNING",
+    "evidence_acceptance": "NOT_SUBMITTED",
+    "product_gate_verdict": "PENDING",
+    "recovery_state": "RECOVERING",
+    "not_run_reason_code": null
+  },
+  "last_verified_checkpoint": {
+    "stage": "live_cross_runtime_takeover_complete",
+    "timestamp_utc": "2026-12-03T04:50:00Z",
+    "commit_sha": "460e4624b1c8adf92787845b1a6c50f22abedf8c",
+    "pushed_to_origin": true,
+    "commit_trailers_verified": true
+  },
+  "runtime_hygiene": {
+    "secret_redaction_verified": true,
+    "contains_local_absolute_paths": false
+  }
+}
