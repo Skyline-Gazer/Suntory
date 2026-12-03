@@ -45,7 +45,7 @@ for (const branch of [...new Set(listBranches())].sort()) {
     .filter((f) => f.includes("/harness/") || f.endsWith("/harness/run.sh") || f.includes("harness/"));
   for (const f of files) {
     const content = execFileSync("git", ["-C", REPO, "show", `${ref}:${f}`], { encoding: "utf8" });
-    const lines = content.split("\n").length;
+    const lines = content.split("\n").length - (content.endsWith("\n") ? 1 : 0);
     totalLines += lines;
     totalFiles += 1;
     const { disposition, rationale } = classify(f, content);

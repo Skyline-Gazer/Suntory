@@ -7,13 +7,13 @@
   "authority_refs": ["GH #15 C66 (7332868258)", "B2-W0-TOOLCHAIN@02-corrected-execution-dag.json"],
   "baseline_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
   "fencing": {
-    "fence_epoch": 2,
-    "lease_id": "aed6e11d4300",
-    "owner_run_id": "01a239d5-ff13-7863-8331-4e952ad262cc",
+    "fence_epoch": 3,
+    "lease_id": "lease-e3-e3defeda6de4",
+    "owner_run_id": "01a239e3-93a0-7928-979c-e3defeda6de4",
     "canonical_target_branch": "chore/r2-poc-toolchain",
-    "attempt_branch": "attempt/b2-w0-toolchain/e2-aed6e11d",
-    "superseded_epochs": [1],
-    "recovery_attempt_count": 0,
+    "attempt_branch": "attempt/b2-w0-toolchain/e3-e3defeda",
+    "superseded_epochs": [1, 2],
+    "recovery_attempt_count": 2,
     "max_recovery_attempts": 2
   },
   "disposition": {
@@ -24,7 +24,7 @@
   },
   "last_verified_checkpoint": {
     "stage": "selftest-parity",
-    "commit_sha": "7ba4379b1ae2ad4df64d96e8ab90d23f9e97bc9e",
+    "commit_sha": "c2b08e7d7a4f732e3dac0d42362174a622e851a4",
     "pushed_to_origin": false,
     "commit_trailers_verified": true
   },
@@ -34,5 +34,5 @@
     "secret_redaction_verified": true,
     "contains_local_absolute_paths": false
   },
-  "exact_next_safe_action": "Push epoch-2 branch; open PR to chore/r2-poc-toolchain; await TIER_2 review."
+  "exact_next_safe_action": "Push attempt/b2-w0-toolchain/e3-e3defeda; open PR to chore/r2-poc-toolchain; await TIER_2 review."
 }

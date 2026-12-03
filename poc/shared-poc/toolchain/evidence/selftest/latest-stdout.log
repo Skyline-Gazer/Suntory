@@ -3,14 +3,17 @@ PASS OUT-0488 undefined exits fail closed
 PASS OUT-0488 rejects weak exit-only
 PASS requireMandatoryRows blocks FAIL rows
 PASS feed urn + atom entry-level id
-PASS N7 promoter PASS + 6 negative cases
+PASS N7 promoter PASS + full negative cases
 PASS checkpoint schema strict
 PASS bounded server start/stop without pgrep -f
 PASS orphan child PID/PGID cleanup
+PASS Q-FIXTURE legacy strip (RC-11)
+PASS feed path fail-closed for missing ja feed
 PASS RC-11 legacy fail-closed + non-legacy mirror
+PASS C1 mutated byte fails digest gate before consumer
 PASS digest + sha256sums + q-sp labels
 PASS tarball boundary on real poc.5
-PASS packed npm consumer digest gate
+PASS packed npm and pnpm consumer install
 PASS Round 1 SP-01/05/08 parity
 PASS deterministic user inventory
-SUMMARY passed=15 failed=0
+SUMMARY passed=18 failed=0

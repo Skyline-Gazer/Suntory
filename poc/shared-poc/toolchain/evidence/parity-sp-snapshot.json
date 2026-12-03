@@ -1,17 +1,40 @@
 {
-  "poc5_c1_sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
-  "epoch": 2,
-  "executed_by": "scripts/run-parity.mjs",
-  "round1_refs": {
-    "SP-01": "origin/sp-01-poc:frozen C1 digest",
-    "SP-05": "origin/sp-05-poc:frozen-rows + feed-migration-diag",
-    "SP-08": "origin/sp-08-poc:outcomes/npm.tsv OUT-0488 FAIL"
-  },
-  "results": {
-    "SP-01-frozen-c1-digest": "PASS",
-    "SP-05-feed-grammar": "PASS",
-    "SP-05-legacy-namespace-reject": "PASS",
-    "SP-08-OUT-0488": "FAIL (expected, strict naming)"
-  },
-  "harness_inventory": { "branches": 13, "files": 94, "lines_scanned": 16535 }
+  "ok": true,
+  "results": [
+    {
+      "id": "SP-01-frozen-c1-digest",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "observed": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+        "expected": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2"
+      }
+    },
+    {
+      "id": "SP-08-OUT-0488",
+      "ok": true,
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "detail": "build fails closed but diagnostic does not name all removed keys [removed.music.enable,removed.gallery.enable]"
+    },
+    {
+      "id": "SP-05-OUT-0389-legacy-parity",
+      "ok": true,
+      "observedGuid": "urn:suntory:post:feed-legacy-guid:en",
+      "legacyFeed": {
+        "ok": false,
+        "code": "LEGACY_URN_NAMESPACE",
+        "observed": "urn:suntory:post:feed-legacy-guid:en",
+        "expected": "urn:post:feed-legacy-guid:en"
+      }
+    },
+    {
+      "id": "SP-05-feed-default-locale-pass",
+      "ok": true
+    },
+    {
+      "id": "SP-05-feed-non-default-locale-pass",
+      "ok": true
+    }
+  ]
 }

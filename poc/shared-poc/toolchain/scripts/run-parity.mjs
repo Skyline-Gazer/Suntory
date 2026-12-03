@@ -42,32 +42,49 @@ export function runParityChecks() {
     detail: out488.detail,
   });
 
-  const sp05Frozen = gitShow("origin/sp-05-poc:evidence/sp-05/frozen-rows/expected-outcomes-SP-05.tsv")
-    .split("\n")
-    .find((l) => l.startsWith("OUT-0408"));
-  const sp05Diag = gitShow("origin/sp-05-poc:evidence/sp-05/outcomes/feed-migration-diag.tsv")
+  const sp05Row389 = gitShow("origin/sp-05-poc:evidence/sp-05/outcomes/feed-migration-diag.tsv")
     .split("\n")
     .find((l) => l.startsWith("OUT-0389"));
-  results.push({
-    id: "SP-05-feed-grammar",
-    ok: sp05Frozen?.includes("urn:post:<declaredId>") === true && sp05Diag?.includes("expected=urn:post:feed-legacy-guid") === true,
-    detail: { sp05Frozen, sp05Diag },
-  });
-
+  const observedGuid = /guid=(\S+)/.exec(sp05Row389 ?? "")?.[1];
   const scratch = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "scratch");
   fs.mkdirSync(scratch, { recursive: true });
-  const tmp = fs.mkdtempSync(path.join(scratch, "parity-"));
+  const legacyDir = fs.mkdtempSync(path.join(scratch, "parity-legacy-"));
   fs.writeFileSync(
-    path.join(tmp, "rss.xml"),
-    `<rss><channel><item><guid isPermaLink="false">urn:suntory:post:feed-stable-en:en</guid></item></channel></rss>`,
+    path.join(legacyDir, "rss.xml"),
+    `<rss><channel><item><guid isPermaLink="false">${observedGuid ?? "urn:suntory:post:feed-legacy-guid:en"}</guid></item></channel></rss>`,
   );
-  const feed = assertFeedIdentity({ distDir: tmp, declaredId: "feed-stable-en", locale: "en" });
-  results.push({
-    id: "SP-05-legacy-namespace-reject",
-    ok: feed.ok === false && feed.code === "LEGACY_URN_NAMESPACE",
-    feed,
+  const legacyFeed = assertFeedIdentity({
+    distDir: legacyDir,
+    declaredId: "feed-legacy-guid",
+    locale: "en",
   });
-  fs.rmSync(tmp, { recursive: true, force: true });
+  results.push({
+    id: "SP-05-OUT-0389-legacy-parity",
+    ok: legacyFeed.ok === false && legacyFeed.code === "LEGACY_URN_NAMESPACE",
+    observedGuid,
+    legacyFeed,
+  });
+
+  const okDir = fs.mkdtempSync(path.join(scratch, "parity-ok-"));
+  fs.mkdirSync(path.join(okDir, "ja"), { recursive: true });
+  fs.writeFileSync(
+    path.join(okDir, "rss.xml"),
+    '<rss><channel><item><guid isPermaLink="false">urn:post:feed-stable-en:en</guid></item></channel></rss>',
+  );
+  fs.writeFileSync(
+    path.join(okDir, "ja", "rss.xml"),
+    '<rss><channel><item><guid isPermaLink="false">urn:post:hello-world:ja</guid></item></channel></rss>',
+  );
+  results.push({
+    id: "SP-05-feed-default-locale-pass",
+    ok: assertFeedIdentity({ distDir: okDir, declaredId: "feed-stable-en", locale: "en" }).ok === true,
+  });
+  results.push({
+    id: "SP-05-feed-non-default-locale-pass",
+    ok: assertFeedIdentity({ distDir: okDir, declaredId: "hello-world", locale: "ja", defaultLocale: "en" }).ok === true,
+  });
+  fs.rmSync(legacyDir, { recursive: true, force: true });
+  fs.rmSync(okDir, { recursive: true, force: true });
 
   const allOk = results.every((r) => r.ok);
   return { ok: allOk, results };

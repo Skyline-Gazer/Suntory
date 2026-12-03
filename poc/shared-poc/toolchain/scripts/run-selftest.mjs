@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -31,7 +32,9 @@ import { runParityChecks } from "./run-parity.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(ROOT, "../../..");
 
-const OWNER_RUN_ID = process.env.SUNTORY_RUN_ID ?? "01a239d5-ff13-7863-8331-4e952ad262cc";
+const OWNER_RUN_ID = process.env.SUNTORY_RUN_ID ?? "01a239e3-93a0-7928-979c-e3defeda6de4";
+const LEASE_ID = process.env.SUNTORY_LEASE_ID ?? "lease-e3-e3defeda6de4";
+const FENCE_EPOCH = Number(process.env.SUNTORY_FENCE_EPOCH ?? 3);
 const lines = [];
 let passed = 0;
 let failed = 0;
@@ -62,13 +65,13 @@ function sampleCp(overrides = {}) {
     authority_refs: ["GH #15 C66 (7332868258)", "B2-W0-TOOLCHAIN DAG"],
     baseline_sha: "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
     fencing: {
-      fence_epoch: 2,
-      lease_id: "aed6e11d4300",
+      fence_epoch: FENCE_EPOCH,
+      lease_id: LEASE_ID,
       owner_run_id: OWNER_RUN_ID,
       canonical_target_branch: "chore/r2-poc-toolchain",
-      attempt_branch: "attempt/b2-w0-toolchain/e2-aed6e11d",
-      superseded_epochs: [1],
-      recovery_attempt_count: 0,
+      attempt_branch: "attempt/b2-w0-toolchain/e3-e3defeda",
+      superseded_epochs: [1, 2],
+      recovery_attempt_count: 2,
       max_recovery_attempts: 2,
     },
     disposition: {
@@ -143,66 +146,69 @@ async function main() {
     assert.ok(collision.errors.length > 0);
   });
 
-  await test("N7 promoter PASS + 6 negative cases", async () => {
+  await test("N7 promoter PASS + full negative cases", async () => {
     const cp = sampleCp();
     const text = JSON.stringify(cp);
     const goodMsg = [
       "chore: checkpoint",
       "Suntory-WP-ID: B2-W0-TOOLCHAIN",
-      "Suntory-Fence-Epoch: 2",
-      "Suntory-Lease-ID: aed6e11d4300",
+      `Suntory-Fence-Epoch: ${FENCE_EPOCH}`,
+      `Suntory-Lease-ID: ${LEASE_ID}`,
       `Suntory-Run-ID: ${OWNER_RUN_ID}`,
     ].join("\n");
-    assert.equal(
-      verifyN7Promotion({
-        checkpointText: text,
-        commitMessage: goodMsg,
-        checkpoint: cp,
-        activeEpoch: 2,
-        activeLease: "aed6e11d4300",
-        activeWpId: "B2-W0-TOOLCHAIN",
-        activeRunId: OWNER_RUN_ID,
-      }).decision,
-      "PROMOTED",
-    );
-    const badSecret = verifyN7Promotion({
+    const base = {
       checkpointText: text,
-      commitMessage: `${goodMsg}\nghp_abcdefghijklmnopqrstuvwxyz123456`,
       checkpoint: cp,
-      activeEpoch: 2,
-      activeLease: "aed6e11d4300",
+      activeEpoch: FENCE_EPOCH,
+      activeLease: LEASE_ID,
       activeWpId: "B2-W0-TOOLCHAIN",
       activeRunId: OWNER_RUN_ID,
-    });
-    assert.equal(badSecret.decision, "HYGIENE_REJECTED");
+    };
+    assert.equal(verifyN7Promotion({ ...base, commitMessage: goodMsg }).decision, "PROMOTED");
     assert.equal(
-      verifyN7Promotion({
-        checkpointText: text,
-        commitMessage: goodMsg.replace("Fence-Epoch: 2", "Fence-Epoch: 1"),
-        checkpoint: cp,
-        activeEpoch: 2,
-        activeLease: "aed6e11d4300",
-        activeWpId: "B2-W0-TOOLCHAIN",
-        activeRunId: OWNER_RUN_ID,
-      }).decision,
+      verifyN7Promotion({ ...base, commitMessage: `${goodMsg}\nghp_abcdefghijklmnopqrstuvwxyz123456` }).decision,
+      "HYGIENE_REJECTED",
+    );
+    assert.equal(
+      verifyN7Promotion({ ...base, commitMessage: goodMsg.replace(`Fence-Epoch: ${FENCE_EPOCH}`, "Fence-Epoch: 2") })
+        .decision,
       "STALE_EPOCH_REJECTED",
     );
     assert.equal(
-      verifyN7Promotion({
-        checkpointText: text,
-        commitMessage: goodMsg.replace("aed6e11d4300", "wrong-lease"),
-        checkpoint: cp,
-        activeEpoch: 2,
-        activeLease: "aed6e11d4300",
-        activeWpId: "B2-W0-TOOLCHAIN",
-        activeRunId: OWNER_RUN_ID,
-      }).decision,
+      verifyN7Promotion({ ...base, commitMessage: goodMsg.replace(LEASE_ID, "wrong-lease") }).decision,
       "LEASE_MISMATCH_REJECTED",
     );
-    assert.equal(parseTrailers("Suntory-Fence-Epoch: 2abc").fence_epoch, null);
-    const gate = preCommitGate({ checkpointText: text, commitMessage: goodMsg });
-    assert.equal(gate.allowed, true);
-    assert.ok(redactText("token ghp_abcdefghijklmnopqrstuvwxyz123456").includes("[REDACTED"));
+    assert.equal(
+      verifyN7Promotion({ ...base, commitMessage: goodMsg.replace("B2-W0-TOOLCHAIN", "OTHER-WP") }).decision,
+      "WP_ID_MISMATCH",
+    );
+    assert.equal(
+      verifyN7Promotion({ ...base, commitMessage: goodMsg.replace(OWNER_RUN_ID, "00000000-0000-0000-0000-000000000001") })
+        .decision,
+      "RUN_ID_MISMATCH",
+    );
+  const cpBadFence = sampleCp({ fencing: { ...sampleCp().fencing, fence_epoch: 2 } });
+  assert.equal(
+    verifyN7Promotion({
+      ...base,
+      commitMessage: goodMsg,
+      checkpoint: cpBadFence,
+      checkpointText: JSON.stringify(cpBadFence),
+    }).decision,
+    "CHECKPOINT_FENCE_MISMATCH",
+  );
+    assert.equal(
+      verifyN7Promotion({
+        ...base,
+        commitMessage: goodMsg,
+        canonical: { headSha: "abc", expectedOldSha: "def" },
+      }).decision,
+      "CANONICAL_CONFLICT_REJECTED",
+    );
+    const secretCp = JSON.stringify({ ...cp, note: "ghp_abcdefghijklmnopqrstuvwxyz123456" });
+    assert.equal(validateToolchainCheckpoint(JSON.parse(secretCp)).ok, false);
+    assert.equal(parseTrailers("Suntory-Fence-Epoch: 3abc").fence_epoch, null);
+    assert.equal(buildUrn("a:b", "en").code, 3);
   });
 
   await test("checkpoint schema strict", async () => {
@@ -236,6 +242,39 @@ async function main() {
     assert.equal(orphan.isAlive(), false);
   });
 
+  await test("Q-FIXTURE legacy strip (RC-11)", async () => {
+    const paths = [
+      "docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/state-combos/content/posts/expired-protected.md",
+      "docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/state-combos/content/posts/draft-protected.md",
+      "docs/evidence/2026-12-01-shared-poc-q-fixture/fixtures/sites/legacy-protected/content/posts/legacy-encrypted.md",
+    ];
+    for (const p of paths) {
+      const raw = execFileSync("git", ["-C", REPO, "show", `origin/research/shared-poc-q-fixture:${p}`], {
+        encoding: "utf8",
+      });
+      const derived = deriveNonLegacyMirrorFixture(raw);
+      assert.equal(derived.nonLegacy, true, p);
+      assert.equal(/\bencrypted:\s*true/.test(derived.content), false, p);
+    }
+    const emptyDist = fs.mkdtempSync(path.join(outDir, "empty-dist-"));
+    assert.equal(evaluateRc11({
+      legacyBuild: { exitCode: 1, log: "[LEGACY_ENCRYPTED_FAIL_CLOSED]" },
+      nonLegacyBuild: { exitCode: 0, log: "" },
+      distDir: emptyDist,
+    }).rc11, "NON_LEGACY_BUILD_OR_MIRROR_FAILED");
+  });
+
+  await test("feed path fail-closed for missing ja feed", async () => {
+    const dist = fs.mkdtempSync(path.join(outDir, "feed-"));
+    fs.writeFileSync(
+      path.join(dist, "rss.xml"),
+      '<rss><channel><item><guid isPermaLink="false">urn:post:x:en</guid></item></channel></rss>',
+    );
+    const r = assertFeedIdentity({ distDir: dist, declaredId: "x", locale: "ja", defaultLocale: "en" });
+    assert.equal(r.ok, false);
+    assert.equal(r.code, "MISSING_FEED");
+  });
+
   await test("RC-11 legacy fail-closed + non-legacy mirror", async () => {
     const legacy = evaluateOut0266({
       buildExit: 1,
@@ -255,6 +294,18 @@ async function main() {
     });
     assert.equal(rc.rc11, "NON_LEGACY_MIRROR_OK");
     assert.equal(observeMirrorSurfaces(dist, { slug: "expired-protected" }).out0360Observed, true);
+  });
+
+  await test("C1 mutated byte fails digest gate before consumer", async () => {
+    const tgz = path.join(REPO, "poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.5.tgz");
+    const work = fs.mkdtempSync(path.join(outDir, "mut-"));
+    const bad = path.join(work, "bad.tgz");
+    const bytes = fs.readFileSync(tgz);
+    bytes[64] ^= 0xff;
+    fs.writeFileSync(bad, bytes);
+    const r = runPackedConsumer({ workDir: path.join(work, "w"), tarballPath: bad, manager: "npm" });
+    assert.equal(r.ok, false);
+    assert.equal(r.stage, "digest_gate");
   });
 
   await test("digest + sha256sums + q-sp labels", async () => {
@@ -277,11 +328,12 @@ async function main() {
     assert.ok(verifyThemeWhitelist(tgz).ok);
   });
 
-  await test("packed npm consumer digest gate", async () => {
+  await test("packed npm and pnpm consumer install", async () => {
     const tgz = path.join(REPO, "poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.5.tgz");
-    const work = fs.mkdtempSync(path.join(outDir, "consumer-"));
-    const ok = runPackedConsumer({ workDir: work, tarballPath: tgz, manager: "npm" });
-    assert.equal(ok.ok, true);
+    const npmWork = fs.mkdtempSync(path.join(outDir, "consumer-npm-"));
+    const pnpmWork = fs.mkdtempSync(path.join(outDir, "consumer-pnpm-"));
+    assert.equal(runPackedConsumer({ workDir: npmWork, tarballPath: tgz, manager: "npm" }).ok, true);
+    assert.equal(runPackedConsumer({ workDir: pnpmWork, tarballPath: tgz, manager: "pnpm" }).ok, true);
   });
 
   await test("Round 1 SP-01/05/08 parity", async () => {

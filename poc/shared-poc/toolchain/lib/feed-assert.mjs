@@ -31,22 +31,31 @@ export function extractAtomId(xml, { entryIndex = 0 } = {}) {
   return m ? m[1].trim() : null;
 }
 
-export function resolveFeedPath(distDir, locale, format) {
+export function resolveFeedPath(distDir, locale, format, { defaultLocale = "en" } = {}) {
   const base = path.resolve(distDir);
   const name = format === "atom" ? "atom.xml" : "rss.xml";
-  if (locale && locale !== "en") {
-    const locPath = path.join(base, locale, name);
-    if (fs.existsSync(locPath)) return locPath;
+  const loc = locale ?? defaultLocale;
+  if (loc === defaultLocale) {
+    const rootPath = path.join(base, name);
+    return fs.existsSync(rootPath) ? rootPath : null;
   }
-  return path.join(base, name);
+  const locPath = path.join(base, loc, name);
+  return fs.existsSync(locPath) ? locPath : null;
 }
 
 /** Assert BLK-02=A URN in feed artifact; reject legacy suntory: namespace. */
-export function assertFeedIdentity({ distDir, declaredId, locale, format = "rss", itemIndex = 0 }) {
+export function assertFeedIdentity({
+  distDir,
+  declaredId,
+  locale,
+  format = "rss",
+  itemIndex = 0,
+  defaultLocale = "en",
+}) {
   const expected = buildUrn(declaredId, locale);
   if (expected.error) return { ok: false, code: expected.code, error: expected.error };
-  const file = resolveFeedPath(distDir, locale, format);
-  if (!fs.existsSync(file)) return { ok: false, code: "MISSING_FEED", file };
+  const file = resolveFeedPath(distDir, locale, format, { defaultLocale });
+  if (!file) return { ok: false, code: "MISSING_FEED", locale, defaultLocale, distDir };
   const xml = fs.readFileSync(file, "utf8");
   let observed;
   if (format === "atom") {
