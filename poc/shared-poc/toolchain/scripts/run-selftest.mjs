@@ -232,6 +232,148 @@ async function main() {
     assert.ok(validateToolchainCheckpoint(sampleCp()).ok);
   });
 
+  await test("checkpoint lock D1 stale recovery allows only one flock holder", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-lock-d1-"));
+    const statePath = path.join(dir, "coord.json");
+    const lockFile = checkpointLockPath(statePath);
+    fs.writeFileSync(
+      lockFile,
+      JSON.stringify({
+        schema: "suntory.checkpoint-lock/v1",
+        pid: 999_999,
+        token: "stale-token",
+        acquired_at: new Date(0).toISOString(),
+      }),
+    );
+    assert.equal(isPidAlive(999_999), false);
+    const ready = path.join(dir, "ready.txt");
+    const go = path.join(dir, "go.txt");
+    const held = path.join(dir, "held.txt");
+    const worker = path.join(ROOT, "scripts/checkpoint-lock-d1.mjs");
+    const run = () =>
+      new Promise((resolve) => {
+        const child = spawn(process.execPath, [worker], {
+          env: {
+            ...process.env,
+            CP_STATE: statePath,
+            CP_READY_FILE: ready,
+            CP_GO_FILE: go,
+            CP_HELD_FILE: held,
+            CP_HOLD_MS: "900",
+          },
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+        let out = "";
+        child.stdout?.on("data", (c) => {
+          out += c;
+        });
+        child.on("close", (code) => resolve({ code, out }));
+      });
+    const p1 = run();
+    const p2 = run();
+    const start = Date.now();
+    while (!fs.existsSync(ready) || fs.readFileSync(ready, "utf8").trim().split("\n").filter(Boolean).length < 2) {
+      if (Date.now() - start > 5000) break;
+      await new Promise((r) => setTimeout(r, 15));
+    }
+    fs.writeFileSync(go, "1\n");
+    await new Promise((r) => setTimeout(r, 120));
+    let heldCount = 0;
+    if (fs.existsSync(held)) {
+      heldCount = fs.readFileSync(held, "utf8").trim().split("\n").filter(Boolean).length;
+    }
+    const liveOwner = readLockRecord(lockFile);
+    assert.equal(heldCount, 1, `expected single holder, got ${heldCount}`);
+    assert.equal(liveOwner.kind, "ok");
+    assert.equal(isPidAlive(liveOwner.pid), true);
+    const [a, b] = await Promise.all([p1, p2]);
+    assert.equal([a.code, b.code].filter((c) => c === 0).length, 2, JSON.stringify({ a, b }));
+  });
+
+  await test("checkpoint lock D2 slow init under flock not stolen past grace", async () => {
+    resetCheckpointLockTestHooks();
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-lock-d2-"));
+    const statePath = path.join(dir, "coord.json");
+    const slow = path.join(ROOT, "scripts/checkpoint-lock-d2.mjs");
+    const slowReady = path.join(dir, "slow-ready.txt");
+    const holder = spawn(process.execPath, [slow], {
+      env: {
+        ...process.env,
+        CP_STATE: statePath,
+        CP_SLOW_MS: String(CHECKPOINT_LOCK_INIT_GRACE_MS + 200),
+        CP_READY_FILE: slowReady,
+      },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    const slowStart = Date.now();
+    while (!fs.existsSync(slowReady)) {
+      if (Date.now() - slowStart > 5000) break;
+      await new Promise((r) => setTimeout(r, 15));
+    }
+    assert.ok(fs.existsSync(slowReady));
+    const intruder = acquireCheckpointLock(statePath);
+    assert.equal(intruder.ok, false);
+    assert.ok(
+      intruder.reason === "lock_held_by_live_writer" || intruder.reason === "lock_contended",
+      JSON.stringify(intruder),
+    );
+    const err = await new Promise((resolve) => {
+      holder.on("close", (code) => resolve(code));
+    });
+    assert.equal(err, 0);
+    resetCheckpointLockTestHooks();
+  });
+
+  await test("checkpoint lock R1 malformed stored epoch rejected", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-r1-"));
+    const statePath = path.join(dir, "coord.json");
+    fs.writeFileSync(
+      statePath,
+      JSON.stringify({ active_lease_id: "lease-a", active_fence_epoch: "3abc", marker: 1 }, null, 2),
+    );
+    const r = mintCoordinatorState({
+      statePath,
+      fenceEpoch: 4,
+      leaseId: "lease-b",
+      requiredLease: "lease-a",
+      wpId: "B2-W0-LOCKFIX",
+    });
+    assert.equal(r.reason, "invalid_stored_fence_epoch");
+    const r2 = mintCoordinatorState({
+      statePath,
+      fenceEpoch: "4abc",
+      leaseId: "lease-b",
+      requiredLease: "lease-a",
+      wpId: "B2-W0-LOCKFIX",
+    });
+    assert.equal(r2.reason, "invalid_fence_epoch");
+  });
+
+  await test("checkpoint lock R2 governance reject output is hygiene-safe", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-r2-"));
+    const statePath = path.join(dir, "gm-state.json");
+    const gov = path.resolve(REPO, "evidence/r2-q-gm-poc/governance/checkpoint.mjs");
+    const payload = JSON.stringify({ api_key: "ghp_abcdefghijklmnopqrstuvwxyz123456" });
+    const run = spawnSync(
+      process.execPath,
+      [gov, "mint", payload],
+      {
+        env: {
+          ...process.env,
+          CKPT_STATE: statePath,
+          LEASE_ID: "lease-r2-test",
+          FENCE_EPOCH: "1",
+          WP_ID: "B2-W0-GM-POC",
+        },
+        encoding: "utf8",
+      },
+    );
+    const out = `${run.stdout || ""}${run.stderr || ""}`;
+    assert.match(out, /payload_contains_secret_pattern/);
+    assert.equal(/\bghp_[A-Za-z0-9]{20,}\b/.test(out), false);
+    assert.equal(/api_key/.test(out), false);
+  });
+
   await test("checkpoint lock concurrent mint exactly one winner", async () => {
     const dir = fs.mkdtempSync(path.join(outDir, "cp-lock-race-"));
     const statePath = path.join(dir, "coord.json");
@@ -279,7 +421,10 @@ async function main() {
     const rejected = [ra, rb].filter((r) => r.decision === "REJECTED");
     assert.equal(accepted.length, 1, JSON.stringify({ ra, rb, pa, pb }));
     assert.equal(rejected.length, 1);
-    assert.ok(rejected[0].reason === "already_minted" || rejected[0].reason === "lock_contended");
+    assert.ok(
+      ["already_minted", "lock_contended", "stale_lease_rejected"].includes(rejected[0].reason),
+      JSON.stringify(rejected[0]),
+    );
     assert.ok(fs.existsSync(statePath));
   });
 
@@ -345,7 +490,7 @@ async function main() {
       },
     );
     assert.equal(child.status, 0);
-    await new Promise((r) => setTimeout(r, CHECKPOINT_LOCK_INIT_GRACE_MS + 50));
+    await new Promise((r) => setTimeout(r, 80));
     const lockFile = checkpointLockPath(statePath);
     const deadPid = readLockOwnerPid(lockFile);
     assert.ok(deadPid);

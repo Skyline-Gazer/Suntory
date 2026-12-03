@@ -2,6 +2,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { scanText } from "./hygiene.mjs";
+import { flockUnlockExclusive, tryFlockExclusive } from "./posix-flock.mjs";
+import { parseStrictPositiveInt } from "./strict-int.mjs";
 
 export const CHECKPOINT_SCHEMA = "suntory.checkpoint/v2";
 
@@ -87,21 +89,23 @@ export const validateLockfixCheckpoint = makeCheckpointValidator({
 });
 
 const LOCK_SCHEMA = "suntory.checkpoint-lock/v1";
+/** @deprecated grace-based unlink no longer used for lock correctness (flock holds during init). */
 export const CHECKPOINT_LOCK_INIT_GRACE_MS = 750;
-const INIT_GRACE_MS = CHECKPOINT_LOCK_INIT_GRACE_MS;
 const heldLocks = new Map();
-const lockTestHooks = { pidAlive: null, renameFail: false };
+const lockTestHooks = { pidAlive: null, renameFail: false, afterFlockAcquired: null };
 
 /** @internal selftest fault injection only */
 export function setCheckpointLockTestHooks(hooks = {}) {
   if (hooks.pidAlive !== undefined) lockTestHooks.pidAlive = hooks.pidAlive;
   if (hooks.renameFail !== undefined) lockTestHooks.renameFail = Boolean(hooks.renameFail);
+  if (hooks.afterFlockAcquired !== undefined) lockTestHooks.afterFlockAcquired = hooks.afterFlockAcquired;
 }
 
 /** @internal */
 export function resetCheckpointLockTestHooks() {
   lockTestHooks.pidAlive = null;
   lockTestHooks.renameFail = false;
+  lockTestHooks.afterFlockAcquired = null;
 }
 
 /** PID alive probe (MC-07): signal 0; EPERM is fail-closed alive — same family as bounded-server semantics. */
@@ -153,59 +157,34 @@ function busyWait(ms) {
   }
 }
 
-function tryCreateLockExclusive(lockFile, token) {
+function writeLockRecord(fd, lockFile, token) {
   const self = process.pid;
-  let fd;
-  try {
-    fd = fs.openSync(lockFile, "wx");
-  } catch (e) {
-    if (e?.code === "EEXIST") return { ok: false, exists: true };
-    throw e;
-  }
   const payload = JSON.stringify({
     schema: LOCK_SCHEMA,
     pid: self,
     token,
     acquired_at: new Date().toISOString(),
   });
-  try {
-    fs.writeFileSync(fd, payload);
-    if (typeof fs.fsyncSync === "function") fs.fsyncSync(fd);
-  } finally {
-    fs.closeSync(fd);
-  }
+  fs.ftruncateSync(fd, 0);
+  fs.writeSync(fd, payload);
+  if (typeof fs.fsyncSync === "function") fs.fsyncSync(fd);
   const verify = readLockRecord(lockFile);
   if (verify.kind !== "ok" || verify.pid !== self || verify.token !== token) {
-    try {
-      fs.unlinkSync(lockFile);
-    } catch {
-      /* */
-    }
-    return { ok: false, exists: true };
+    return false;
   }
-  return { ok: true, lockFile, token };
+  return true;
 }
 
-function tryRemoveStaleLockFile(lockFile, { expectedPid = null } = {}) {
+/** Best-effort stale lock file cleanup (maintenance only; correctness is flock). */
+export function tryRemoveStaleLockFileMaintenance(lockFile) {
   const cur = readLockRecord(lockFile);
   if (cur.kind === "held") return { ok: false, reason: "lock_held_by_live_writer" };
-  if (cur.kind === "ok") {
-    if (isPidAlive(cur.pid)) return { ok: false, reason: "lock_held_by_live_writer", owner_pid: cur.pid };
-    if (expectedPid != null && cur.pid !== expectedPid) return { ok: false, reason: "lock_contended" };
-    try {
-      fs.unlinkSync(lockFile);
-      return { ok: true };
-    } catch (e) {
-      if (e?.code === "ENOENT") return { ok: false, reason: "lock_contended" };
-      return { ok: false, reason: "lock_unstealable" };
-    }
+  if (cur.kind === "ok" && isPidAlive(cur.pid)) {
+    return { ok: false, reason: "lock_held_by_live_writer", owner_pid: cur.pid };
   }
   try {
-    const stat = fs.statSync(lockFile);
-    const age = Date.now() - stat.mtimeMs;
-    if (age < INIT_GRACE_MS) return { ok: false, reason: "lock_contended" };
     fs.unlinkSync(lockFile);
-    return { ok: true, incomplete: true };
+    return { ok: true };
   } catch (e) {
     if (e?.code === "ENOENT") return { ok: false, reason: "lock_contended" };
     if (e?.code === "EPERM") return { ok: false, reason: "lock_held_by_live_writer" };
@@ -214,7 +193,8 @@ function tryRemoveStaleLockFile(lockFile, { expectedPid = null } = {}) {
 }
 
 /**
- * Acquire `${statePath}.lock` (exclusive file + token). One hold per process per state path.
+ * Acquire `${statePath}.lock` (O_CREAT|O_RDWR + flock LOCK_EX|LOCK_NB + token record).
+ * One hold per process per state path; kernel releases flock on process death.
  * @returns {{ ok: true, lockFile: string, token: string } | { ok: false, reason: string, owner_pid?: number }}
  */
 export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayMs = 25 } = {}) {
@@ -223,33 +203,61 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
   }
   const lockFile = checkpointLockPath(statePath);
   const token = crypto.randomUUID();
-  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    const created = tryCreateLockExclusive(lockFile, token);
-    if (created.ok) {
-      heldLocks.set(statePath, { token, lockFile });
-      return { ok: true, lockFile, token };
-    }
 
-    const current = readLockRecord(lockFile);
-    if (current.kind === "held") {
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    const preRead = readLockRecord(lockFile);
+    if (preRead.kind === "held") {
       return { ok: false, reason: "lock_held_by_live_writer" };
     }
-    if (current.kind === "ok" && isPidAlive(current.pid)) {
-      return { ok: false, reason: "lock_held_by_live_writer", owner_pid: current.pid };
+    if (preRead.kind === "ok" && isPidAlive(preRead.pid)) {
+      return { ok: false, reason: "lock_held_by_live_writer", owner_pid: preRead.pid };
     }
 
-    const removed = tryRemoveStaleLockFile(lockFile, {
-      expectedPid: current.kind === "ok" ? current.pid : null,
-    });
-    if (removed.ok) {
-      const reclaimed = tryCreateLockExclusive(lockFile, token);
-      if (reclaimed.ok) {
-        heldLocks.set(statePath, { token, lockFile });
-        return { ok: true, lockFile, token };
+    let fd;
+    try {
+      fd = fs.openSync(lockFile, "a+");
+    } catch (e) {
+      return { ok: false, reason: "lock_acquire_error", detail: e?.message ?? String(e) };
+    }
+
+    try {
+      const fl = tryFlockExclusive(fd);
+      if (!fl.ok) {
+        fs.closeSync(fd);
+        const owner = readLockRecord(lockFile);
+        if (owner.kind === "ok" && isPidAlive(owner.pid)) {
+          return { ok: false, reason: "lock_held_by_live_writer", owner_pid: owner.pid };
+        }
+        if (attempt + 1 < maxAttempts) busyWait(retryDelayMs);
+        continue;
       }
-    }
 
-    if (attempt + 1 < maxAttempts) busyWait(retryDelayMs);
+      if (typeof lockTestHooks.afterFlockAcquired === "function") {
+        lockTestHooks.afterFlockAcquired();
+      }
+
+      if (!writeLockRecord(fd, lockFile, token)) {
+        flockUnlockExclusive(fd);
+        fs.closeSync(fd);
+        if (attempt + 1 < maxAttempts) busyWait(retryDelayMs);
+        continue;
+      }
+
+      heldLocks.set(statePath, { token, lockFile, fd });
+      return { ok: true, lockFile, token };
+    } catch (e) {
+      try {
+        flockUnlockExclusive(fd);
+      } catch {
+        /* */
+      }
+      try {
+        fs.closeSync(fd);
+      } catch {
+        /* */
+      }
+      throw e;
+    }
   }
   return { ok: false, reason: "lock_contended" };
 }
@@ -262,13 +270,29 @@ export function releaseCheckpointLock(statePath, { token } = {}) {
     return { released: false, reason: "not_lock_owner" };
   }
   const lockFile = held.lockFile;
+  if (held.fd == null) {
+    heldLocks.delete(statePath);
+    return { released: false, reason: "no_lock_held_in_process" };
+  }
   const cur = readLockRecord(lockFile);
   if (cur.kind !== "ok" || cur.token !== held.token || cur.pid !== process.pid) {
+    try {
+      flockUnlockExclusive(held.fd);
+      fs.closeSync(held.fd);
+    } catch {
+      /* */
+    }
     heldLocks.delete(statePath);
     return { released: false, reason: "not_lock_owner", owner_pid: cur.kind === "ok" ? cur.pid : null };
   }
   try {
-    fs.unlinkSync(lockFile);
+    flockUnlockExclusive(held.fd);
+    fs.closeSync(held.fd);
+    try {
+      fs.unlinkSync(lockFile);
+    } catch {
+      /* */
+    }
     heldLocks.delete(statePath);
     return { released: true };
   } catch {
@@ -322,15 +346,18 @@ export function mintCoordinatorState({
     const st = priorBytes ? JSON.parse(priorBytes.toString("utf8")) : null;
     const activeLease = st?.active_lease_id;
     const required = requiredLease ?? leaseId;
+    const epochIn = parseStrictPositiveInt(fenceEpoch);
+    const activeEpochStored = st ? parseStrictPositiveInt(st.active_fence_epoch) : null;
 
     if (st && activeLease && activeLease !== required) {
       mintResult = { decision: "REJECTED", reason: "stale_lease_rejected", active_lease_id: activeLease };
-    } else if (!Number.isInteger(fenceEpoch) || fenceEpoch < 1) {
+    } else if (epochIn == null) {
       mintResult = { decision: "REJECTED", reason: "invalid_fence_epoch" };
+    } else if (st && activeEpochStored == null) {
+      mintResult = { decision: "REJECTED", reason: "invalid_stored_fence_epoch" };
     } else if (st) {
-      const activeEpoch = st.active_fence_epoch;
-      if (Number.isInteger(activeEpoch) && fenceEpoch <= activeEpoch) {
-        mintResult = { decision: "REJECTED", reason: "already_minted", active_fence_epoch: activeEpoch };
+      if (epochIn <= activeEpochStored) {
+        mintResult = { decision: "REJECTED", reason: "already_minted", active_fence_epoch: activeEpochStored };
       } else if (leaseId === activeLease) {
         mintResult = { decision: "REJECTED", reason: "mint_requires_new_lease", active_lease_id: activeLease };
       }
@@ -339,12 +366,12 @@ export function mintCoordinatorState({
     if (!mintResult) {
       const next = {
         wp_id: wpId,
-        active_fence_epoch: fenceEpoch,
+        active_fence_epoch: epochIn,
         active_lease_id: leaseId,
         minted_at: new Date().toISOString(),
         events: [
           ...(st?.events ?? []),
-          { at: new Date().toISOString(), event: "mint", fence_epoch: fenceEpoch, lease_id: leaseId },
+          { at: new Date().toISOString(), event: "mint", fence_epoch: epochIn, lease_id: leaseId },
         ],
       };
       atomicWriteText(statePath, `${JSON.stringify(next, null, 2)}\n`);

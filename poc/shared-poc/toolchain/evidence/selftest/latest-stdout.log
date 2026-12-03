@@ -5,6 +5,10 @@ PASS requireMandatoryRows blocks FAIL rows
 PASS feed urn + atom entry-level id
 PASS N7 promoter PASS + full negative cases
 PASS checkpoint schema strict
+PASS checkpoint lock D1 stale recovery allows only one flock holder
+PASS checkpoint lock D2 slow init under flock not stolen past grace
+PASS checkpoint lock R1 malformed stored epoch rejected
+PASS checkpoint lock R2 governance reject output is hygiene-safe
 PASS checkpoint lock concurrent mint exactly one winner
 PASS checkpoint lock stale lease rejected without mutating state
 PASS checkpoint lock non-owner release does not drop live lock
@@ -27,4 +31,6 @@ PASS tarball boundary on real poc.5
 PASS packed npm and pnpm consumer install
 PASS Round 1 SP-01/05/08 parity
 PASS deterministic user inventory
-SUMMARY passed=29 failed=0
+
+SUMMARY passed=33 failed=0
+LOG /home/ian/multica_workspaces/thebe-vz32-d203e0b371a2/theb-38-4638fdc90ac3/workdir/Suntory/poc/shared-poc/toolchain/scratch/selftest-runs/run-mo5Mux/selftest.log
