@@ -1,0 +1,70 @@
+# B2-W0-ERRATA negative tests (epoch 2, real mutations, zero mocks) — 2026-12-03T03:16:29Z
+
+## T0 unknown mode is rejected with usage (exit 2), never a silent fail-closed simulation
+unknown mode --completely-made-up-flag
+usage: verify-digests.mjs [--negative-mutation | --negative-frozen-ref | --negative-missing-authority]
+exit=2 (2 expected)
+
+## T1 single-byte mutation fail-closed (real byte flip, comparator detection required)
+OK   neg:mutation-detection/candidates.c1_poc5_tgz :: mutated aed1d0950a4eb2bde82534d42b281e4ed19ccd1aa47b84178f53ddc7deb5ecda != pinned 6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 -> comparator detected the mutation
+FAIL blob/candidates.c1_poc5_tgz :: mutated blob treated as mismatch -> fail closed
+SUMMARY: 106 ok, 1 failed (negative mode --negative-mutation: detected failure expected, exit 1)
+exit=1 (1 expected: detected failure)
+
+## T2 frozen-ref expected-SHA mutation fail-closed (real ls-remote comparison)
+FAIL frozen_ref/research/shared-poc-q-fixture :: 0e108559228e834b7d15c85ad58161da1c86f6dd
+OK   neg:frozen-ref-detection :: mutated expected 0e108559228e834b7d15c85ad58161da1c86f6dd != remote head -> ls-remote comparison detected the drift
+FAIL frozen_ref/simulated-mutation :: negative simulation: detected failure -> verifier exits 1
+SUMMARY: 107 ok, 1 failed (negative mode --negative-frozen-ref: detected failure expected, exit 1)
+exit=1 (1 expected: detected failure)
+
+## T3 missing referenced authority section fails explicitly (pinned §6 source removed from manifest copy)
+    recordA(false, "protocol_section6/source", `missing pinned protocol blob ${pin.ref}:${pin.path} -> explicit FAIL`);
+exit=1 (1 expected: detected failure)
+
+## T4 Feed URN fail-closed matrix (28 cases)
+OK   valid default-locale URN (build) (exit 0)
+OK   valid non-default locale (build) (exit 0)
+OK   raw uppercase locale zh-CN normalized zh-cn (build) (exit 0)
+OK   valid pct-encoded declaredId (build) (exit 0)
+OK   valid script locale zh-hans (build) (exit 0)
+OK   raw lowercase pct a%3ab normalized to a%3AB (build) (exit 0)
+OK   missing declaredId fails closed (build) (exit 2)
+OK   empty declaredId fails closed (build) (exit 2)
+OK   whitespace declaredId fails closed (build) (exit 2)
+OK   unescaped colon in declaredId fails (build) (exit 3)
+OK   bad pct encoding fails (build) (exit 3)
+OK   forbidden char in declaredId fails (build) (exit 3)
+OK   empty locale fails (build) (exit 4)
+OK   non-canonical locale fails (build) (exit 4)
+OK   strict: valid emitted URN passes (exit 0)
+OK   strict: emitted uppercase locale rejected (no coercion) (exit 4)
+OK   strict: lowercase pct rejected (must be uppercase) (exit 3)
+OK   strict: uppercase pct passes (exit 0)
+OK   strict: missing locale segment fails (exit 1)
+OK   strict: extra separator fails (exit 1)
+OK   strict: empty declaredId segment fails grammar (exit 1)
+OK   no contentKey fallback identity is produced (exit 2)
+OK   collision: pct-case variants a%3Ab vs a%3ab (exit 5)
+OK   collision: hello vs %68ello (decoded identical) (exit 5)
+OK   collision: same declaredId same locale (exit 5)
+OK   no collision across locales (exit 0)
+OK   no collision when only one entry (exit 0)
+OK   rename/move invariance (URN independent of path/slug)
+selftest exit=0 (0 expected)
+
+## T5 direct URN validator exit codes
+valid exit=0 (0 expected)
+OK urn:post:ok-post:en
+missing declaredId exit=1 (1 expected: grammar)
+FAIL urn_not_matching_grammar
+unescaped colon exit=1 (1 expected: grammar)
+FAIL urn_not_matching_grammar
+emitted non-canonical locale exit=4 (4 expected)
+FAIL locale_not_canonical_lowercase
+
+## T6 --entryfile exit code = highest fail-closed code
+OK urn:post:a%3Ab:en
+FAIL urn_collision exit=5 posts/a.md, posts/b.md
+FAIL missing_declaredId exit=2 posts/d.md
+entryfile exit=5 (5 expected: collision dominates)
