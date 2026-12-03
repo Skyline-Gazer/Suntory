@@ -23,8 +23,8 @@
     "recovery_state": "CHECKPOINTED"
   },
   "last_verified_checkpoint": {
-    "stage": "lockfix-remediation-selftest",
-    "commit_sha": "5055ec61f8ccf927071876e4d360f9e705e800f5",
+    "stage": "lockfix-remediation-r2-selftest",
+    "commit_sha": "41d048369455aa840fcf07d26978d91135f70d32",
     "pushed_to_origin": false,
     "commit_trailers_verified": true
   },
@@ -34,5 +34,5 @@
     "secret_redaction_verified": true,
     "contains_local_absolute_paths": false
   },
-  "exact_next_safe_action": "Remediation complete; await independent Sol Reviewer re-verification on PR #40."
+  "exact_next_safe_action": "REMEDIATION_REVIEW_READY: flock kernel lock (D1/D2), strict epoch (R1), hygiene reject (R2); 33/33 selftests on PR #40 — await N5 independent re-verification."
 }
