@@ -8,12 +8,24 @@
     "on_demand_spending": "Disabled",
     "monthly_limit": "Disabled"
   },
-  "interpretation": "Zero-overage prevention configuration confirmed by Owner-supplied console evidence; pooled Cursor allowance observed at 1% used. Composer runs on the Cursor Models pool, distinct from the free-route gateway pools.",
+  "pool_interpretation": {
+    "cursor_models_pool": "Combined Composer / Cursor Grok pool, not a Composer-only pool.",
+    "observed_consumption": "The Pro $20/mo subscription allowance was consumed from the combined Cursor Models pool (1% observed at the time of the Owner screenshot); it was not itemized per model.",
+    "other_models_pool": "0% observed; no evidence of spend outside the included subscription allowance."
+  },
+  "standard_vs_fast_basis": {
+    "source": "THEB-34 accepted COMPOSER_QUALIFIED_CONFIRMED readback",
+    "model": "composer-2.5",
+    "service_tier": "",
+    "note": "Composer 2.5 Standard (not Fast) rests on the accepted THEB-34 model readback, not on this console screenshot."
+  },
+  "wording_precision": "Zero incremental overage spend is configured (On-Demand Spending Disabled; Monthly Limit Disabled), and the Pro $20/mo subscription allowance was consumed from the combined Cursor Models pool. Historical charges are not separately itemized, and the economic cost of the runs remains COST_UNKNOWN.",
   "not_claimed": [
     "itemized historical charge records",
     "exact Composer-only quota",
     "exact per-model cost",
-    "conversion of unpriced Multica counters to cost"
+    "conversion of unpriced Multica counters to cost",
+    "that no subscription allowance was consumed"
   ],
   "policy": "BLK-06=B subscription-first; no incremental API/overage spend; no automatic paid escalation.",
   "telemetry_rule": "cost_usd_ticks==0 with uncosted_* counters is COST_UNKNOWN, never $0.00 economic cost."

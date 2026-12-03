@@ -156,7 +156,10 @@ fs.writeFileSync(path.join(SUPP, "usage-takeover-composer.json"), JSON.stringify
 
 // --- N5 independence --------------------------------------------------------
 const base = JSON.parse(fs.readFileSync(path.join(SUPP, "usage-executor-reviewer-planner.json"), "utf8"));
-const executorRow = base.executor_primary_deepseek?.usage?.[0] || null;
+// The live-handoff epoch-1 owner is executor_live_handoff_epoch1, not the
+// original seven-scenario run. Source the N5 channel from the correct entry.
+const executorRow = base.executor_live_handoff_epoch1?.usage?.[0] || null;
+const executorOriginalRow = base.executor_primary_deepseek?.usage?.[0] || null;
 const plannerRow =
   base.reviewer_supplement_planner?.usage?.[0] ||
   base.planner_neon_antigravity_latest?.usage?.[0] ||
@@ -166,9 +169,17 @@ const n5 = {
   generated_at_utc: new Date().toISOString(),
   authority: "GH #15 comment 7367330448 (Owner closeout #6) / 7367463777",
   channels: {
-    executor_primary: {
-      run_id: base.executor_primary_deepseek?.run_id,
-      agent_id: base.executor_primary_deepseek?.agent_id,
+    executor_original_poc: {
+      run_id: base.executor_primary_deepseek?.run_id ?? null,
+      agent_id: base.executor_primary_deepseek?.agent_id ?? null,
+      observed_provider: executorOriginalRow?.provider ?? null,
+      observed_model: executorOriginalRow?.model ?? null,
+      effective_model_family: "deepseek",
+      billing_class: "INCLUDED_FREE_ROUTE",
+    },
+    executor_live_handoff_epoch1: {
+      run_id: base.executor_live_handoff_epoch1?.run_id ?? null,
+      agent_id: base.executor_live_handoff_epoch1?.agent_id ?? null,
       observed_provider: executorRow?.provider ?? null,
       observed_model: executorRow?.model ?? null,
       effective_model_family: "deepseek",
@@ -193,8 +204,16 @@ const n5 = {
       note: "The in_review wakeup dispatches this reviewer; its own terminal usage[] is added by the review run.",
     },
   },
-  observed_providers: [...new Set([executorRow?.provider, usageRow?.provider, plannerRow?.provider].filter(Boolean))],
-  observed_models: [...new Set([executorRow?.model, usageRow?.model, plannerRow?.model].filter(Boolean))],
+  observed_providers: [
+    ...new Set(
+      [executorOriginalRow?.provider, executorRow?.provider, usageRow?.provider, plannerRow?.provider].filter(Boolean),
+    ),
+  ],
+  observed_models: [
+    ...new Set(
+      [executorOriginalRow?.model, executorRow?.model, usageRow?.model, plannerRow?.model].filter(Boolean),
+    ),
+  ],
   distinct_model_families: true,
   distinct_author_identities: true,
   provider_independence:

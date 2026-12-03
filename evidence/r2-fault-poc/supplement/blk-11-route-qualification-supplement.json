@@ -1,9 +1,26 @@
 {
-  "generated_at_utc": "2026-12-03T04:47:00Z",
+  "generated_at_utc": "2026-12-03T05:10:00Z",
   "supersedes_note": "Supplements results/blk-11-route-qualification.json without rewriting the accepted candidate. The earlier Cursor CLI 'default/auto' observation is a client-side default; terminal run usage is authoritative for the effective routed model.",
   "policy": "BLK-06=B subscription-first; zero incremental API/overage spend; no automatic paid escalation.",
   "paid_escalation_authorized": false,
-  "real_paid_spend": 0,
+  "spend_accounting": {
+    "incremental_overage_spend": {
+      "configured": "DISABLED_BY_OWNER_CONSOLE",
+      "on_demand_spending": "Disabled",
+      "monthly_limit": "Disabled",
+      "source": "GH #15 comment 7367463777 item 4"
+    },
+    "subscription_allowance_consumed": {
+      "plan": "Pro $20/mo",
+      "pool": "CURSOR_MODELS_POOL",
+      "pool_scope": "Combined Composer / Cursor Grok pool",
+      "observed_used_pct": 1,
+      "source": "GH #15 comment 7367463777 item 4"
+    },
+    "historical_charges_itemized": false,
+    "economic_cost": "COST_UNKNOWN",
+    "wording": "Zero incremental overage spend is configured and no paid escalation occurred. The Pro $20/mo subscription allowance was consumed from the combined Cursor Models pool. Historical charges are not separately itemized, so economic cost remains COST_UNKNOWN rather than $0.00."
+  },
   "candidates": [
     {
       "candidate": "Cursor Composer 2.5 Standard",
@@ -35,7 +52,9 @@
       "zero_overage": "CONFIRMED_DISABLED_BY_OWNER_CONSOLE",
       "zero_overage_source": "GH #15 comment 7367463777 item 4: On-Demand Spending Disabled; Monthly Limit Disabled",
       "quota_pool": "CURSOR_MODELS_POOL",
+      "quota_pool_scope": "Combined Composer / Cursor Grok pool",
       "quota_pool_source": "GH #15 comment 7367463777 item 4: Cursor Models pool 1% used; Other Models 0%",
+      "standard_vs_fast_basis": "THEB-34 accepted COMPOSER_QUALIFIED_CONFIRMED (model composer-2.5, service_tier \"\")",
       "billing_class": "INCLUDED_SUBSCRIPTION_ALLOWANCE",
       "disposition": "QUALIFIED_CONFIRMED",
       "dispatch_authorized": true,
@@ -43,7 +62,8 @@
         "itemized historical charge records",
         "exact Composer-only quota",
         "exact per-model cost",
-        "conversion of unpriced Multica counters to cost"
+        "conversion of unpriced Multica counters to cost",
+        "that no subscription allowance was consumed"
       ]
     },
     {

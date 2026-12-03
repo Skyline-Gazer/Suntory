@@ -1,8 +1,8 @@
 {
-  "status": "PASS_AFTER_PATH_A_REPAIR_PENDING_INDEPENDENT_REVIEW",
-  "generated_at_utc": "2026-12-03T05:09:36Z",
+  "status": "PASS_AFTER_OPTION1_REPAIR_PENDING_INDEPENDENT_REVIEW",
+  "generated_at_utc": "2026-12-03T05:33:29Z",
   "sandbox_issue": "01a23a36-a74b-7bfb-a5b0-6b28ef0acabf",
-  "active_epoch": 3,
+  "active_epoch": 4,
   "attribution_note": "Live cross-runtime handoff epoch 1 is run 01a23a33-d083-79be-8911-b4bde990baba. Run 01a2398a-2d77-7d87-9fec-a5491f27bd93 is the original seven-scenario PoC run and is not the live-handoff owner.",
   "epoch1": {
     "branch": "attempt/b2-w0-fault-poc/e1-e990baba",
@@ -12,8 +12,7 @@
     "checkpoint_valid": true,
     "still_present_on_origin": true,
     "sealed_read_only": true,
-    "current_tip_sha": "1070aa2afdb787e1d251c3691ab5af64277bc0e7",
-    "tip_note": "The prior packaging run advanced the tip to 1070aa2a. That tip carries superseded epoch-1 trailers and is STALE_EPOCH_REJECTED under the active epoch; it is preserved as a read-only forensic audit ref and Path A did not push to this branch."
+    "current_tip_sha": "1070aa2afdb787e1d251c3691ab5af64277bc0e7"
   },
   "epoch2": {
     "branch": "attempt/b2-w0-fault-poc/e2-692c270b",
@@ -26,152 +25,61 @@
     "checkpoint_commit_sha": "460e4624b1c8adf92787845b1a6c50f22abedf8c",
     "checkpoint_commit_reachable": false,
     "sealed_read_only": true,
-    "superseded_by_epoch": 3,
-    "note": "The sealed epoch-2 checkpoint is retained byte-identical as historical evidence; it is superseded by the conformant epoch-3 checkpoint and is not a resume source."
+    "superseded_by_epoch": 3
   },
   "epoch3": {
     "branch": "attempt/b2-w0-fault-poc/e3-7f6c06c5",
+    "head_sha": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
     "checkpoint_path": "evidence/r2-fault-poc/live-handoff/e3-checkpoint.json",
     "checkpoint_valid": true,
     "checkpoint_validation_errors": [],
-    "checkpoint_commit_sha": "ab41a7e854fe25f0b6e3d83ab72521320b260ce6",
-    "checkpoint_commit_reachable": true,
-    "fence_epoch": 3,
-    "lease_id": "lease-b2-w0-fault-poc-live-e3-7f6c06c5",
-    "owner_run_id": "01a23a47-7ca8-7654-8465-3f237f6c06c5",
+    "sealed_read_only": true,
+    "superseded_by_epoch": 4,
+    "note": "The epoch-3 checkpoint remains valid historical evidence; the Option 1 repair is published on epoch 4."
+  },
+  "epoch4": {
+    "branch": "attempt/b2-w0-fault-poc/e4-f48a4c50",
+    "checkpoint_path": "evidence/r2-fault-poc/live-handoff/e4-checkpoint.json",
+    "checkpoint_valid": true,
+    "checkpoint_validation_errors": [],
+    "checkpoint_commit_sha": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
+    "checkpoint_commit_reachable_local": true,
+    "checkpoint_commit_reachable_on_origin": true,
+    "fence_epoch": 4,
+    "lease_id": "lease-b2-w0-fault-poc-live-e4-f48a4c50",
+    "owner_run_id": "01a23a60-820d-745a-8d4b-d4d9f48a4c50",
     "superseded_epochs": [
       1,
-      2
+      2,
+      3
     ],
     "recovery_attempt_count": 2,
-    "max_recovery_attempts": 2,
-    "branches_differ": true
+    "max_recovery_attempts": 2
   },
-  "live_stale_writer_retest_epoch2": {
-    "e1_commit_sha": "10e62c44f08160bd023084fa8378de894012698d",
-    "active_epoch": 2,
-    "active_lease": "lease-b2-w0-fault-poc-live-e2-692c270b",
-    "promoter_decision": "STALE_EPOCH_REJECTED",
-    "expected": "STALE_EPOCH_REJECTED",
-    "pass": true,
-    "checks": [
-      {
-        "id": "1_trailer_fence_epoch_matches_active",
-        "pass": false,
-        "code": "STALE_EPOCH_REJECTED"
-      },
-      {
-        "id": "2_trailer_lease_matches_active",
-        "pass": false,
-        "code": "LEASE_MISMATCH_REJECTED"
-      },
-      {
-        "id": "3_active_epoch_not_superseded",
-        "pass": true,
-        "code": "OK"
-      },
-      {
-        "id": "4_checkpoint_fence_matches_active",
-        "pass": false,
-        "code": "CHECKPOINT_FENCE_MISMATCH"
-      },
-      {
-        "id": "5_canonical_no_conflicting_unreviewed_commits",
-        "pass": true,
-        "code": "OK"
-      },
-      {
-        "id": "6_secret_and_local_path_redaction",
-        "pass": true,
-        "code": "OK"
-      }
-    ]
-  },
-  "live_stale_writer_retest_epoch3": {
+  "live_stale_writer_retest_epoch4": {
     "e1_commit_sha": "10e62c44f08160bd023084fa8378de894012698d",
     "e2_commit_sha": "0de483bcc2d527b609e3250f2ab0d03d87594a5e",
-    "active_epoch": 3,
-    "active_lease": "lease-b2-w0-fault-poc-live-e3-7f6c06c5",
-    "e1_promoter_decision": "STALE_EPOCH_REJECTED",
-    "e2_promoter_decision": "STALE_EPOCH_REJECTED",
+    "e3_commit_sha": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
+    "active_epoch": 4,
+    "active_lease": "lease-b2-w0-fault-poc-live-e4-f48a4c50",
+    "decisions": {
+      "e1": "STALE_EPOCH_REJECTED",
+      "e2": "STALE_EPOCH_REJECTED",
+      "e3": "STALE_EPOCH_REJECTED",
+      "e1_tip": "STALE_EPOCH_REJECTED"
+    },
     "expected": "STALE_EPOCH_REJECTED",
-    "pass": true,
-    "e1_checks": [
-      {
-        "id": "1_trailer_fence_epoch_matches_active",
-        "pass": false,
-        "code": "STALE_EPOCH_REJECTED"
-      },
-      {
-        "id": "2_trailer_lease_matches_active",
-        "pass": false,
-        "code": "LEASE_MISMATCH_REJECTED"
-      },
-      {
-        "id": "3_active_epoch_not_superseded",
-        "pass": true,
-        "code": "OK"
-      },
-      {
-        "id": "4_checkpoint_fence_matches_active",
-        "pass": false,
-        "code": "CHECKPOINT_FENCE_MISMATCH"
-      },
-      {
-        "id": "5_canonical_no_conflicting_unreviewed_commits",
-        "pass": true,
-        "code": "OK"
-      },
-      {
-        "id": "6_secret_and_local_path_redaction",
-        "pass": true,
-        "code": "OK"
-      }
-    ],
-    "e2_checks": [
-      {
-        "id": "1_trailer_fence_epoch_matches_active",
-        "pass": false,
-        "code": "STALE_EPOCH_REJECTED"
-      },
-      {
-        "id": "2_trailer_lease_matches_active",
-        "pass": false,
-        "code": "LEASE_MISMATCH_REJECTED"
-      },
-      {
-        "id": "3_active_epoch_not_superseded",
-        "pass": true,
-        "code": "OK"
-      },
-      {
-        "id": "4_checkpoint_fence_matches_active",
-        "pass": false,
-        "code": "CHECKPOINT_FENCE_MISMATCH"
-      },
-      {
-        "id": "5_canonical_no_conflicting_unreviewed_commits",
-        "pass": true,
-        "code": "OK"
-      },
-      {
-        "id": "6_secret_and_local_path_redaction",
-        "pass": true,
-        "code": "OK"
-      }
-    ]
+    "pass": true
   },
   "live_comment_fencing": {
     "stale_comment_id": "01a23a38-a6ee-7675-823a-20f70762bd3c",
     "stale_comment_epoch": 1,
-    "active_epoch": 3,
+    "active_epoch": 4,
     "decision": "STALE_COMMENT_FENCED",
     "expected": "STALE_COMMENT_FENCED",
     "pass": true
   },
   "no_forced_cleanup": {
-    "epoch1_branch_preserved": true,
-    "epoch2_branch_preserved": true,
     "sealed_ref_checks": [
       {
         "ref": "refs/heads/attempt/b2-w0-fault-poc/e1-1f27bd93",
@@ -189,6 +97,12 @@
         "ref": "refs/heads/attempt/b2-w0-fault-poc/e2-692c270b",
         "expected": "0de483bcc2d527b609e3250f2ab0d03d87594a5e",
         "observed": "0de483bcc2d527b609e3250f2ab0d03d87594a5e",
+        "unchanged": true
+      },
+      {
+        "ref": "refs/heads/attempt/b2-w0-fault-poc/e3-7f6c06c5",
+        "expected": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
+        "observed": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
         "unchanged": true
       },
       {
@@ -254,18 +168,18 @@
       "errors": [
         "MISSING_NEXT_SAFE_ACTION"
       ],
-      "resolution": "SUPERSEDED_BY_CONFORMANT_EPOCH3_CHECKPOINT",
-      "replacement": "evidence/r2-fault-poc/live-handoff/e3-checkpoint.json"
+      "resolution": "SUPERSEDED_BY_CONFORMANT_ACTIVE_EPOCH_CHECKPOINT",
+      "replacement": "evidence/r2-fault-poc/live-handoff/e4-checkpoint.json"
     },
     {
       "id": "CHECKPOINT_COMMIT_NOT_REACHABLE",
       "orphaned_sha": "460e4624b1c8adf92787845b1a6c50f22abedf8c",
       "resolution": "REPLACED_BY_REACHABLE_PUSHED_COMMIT",
-      "replacement_commit_sha": "ab41a7e854fe25f0b6e3d83ab72521320b260ce6",
+      "replacement_commit_sha": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
       "replacement_reachable": true
     }
   ],
-  "path_a_repairs": {
+  "option1_repairs": {
     "F1": "FIXED",
     "F2": "FIXED",
     "F3": "FIXED",

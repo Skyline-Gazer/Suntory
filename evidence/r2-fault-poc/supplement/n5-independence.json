@@ -1,14 +1,25 @@
 {
-  "generated_at_utc": "2026-12-03T04:47:08.511Z",
-  "authority": "GH #15 comment 7367330448 (Owner closeout #6) / 7367463777",
+  "generated_at_utc": "2026-12-03T05:10:00Z",
+  "authority": "GH #15 comment 7367330448 (Owner closeout #6) / 7367463777; THEB-31 comment 01a23a47-37e5-7812-9f72-2d094a6ba8a2 (Path A F4)",
+  "attribution_note": "Live cross-runtime handoff epoch 1 is run 01a23a33-d083-79be-8911-b4bde990baba. The original seven-scenario PoC run 01a2398a-2d77-7d87-9fec-a5491f27bd93 is listed separately and is not the live-handoff owner.",
   "channels": {
-    "executor_primary": {
+    "executor_original_poc": {
       "run_id": "01a2398a-2d77-7d87-9fec-a5491f27bd93",
       "agent_id": "36e9ad7e-5af6-4f7d-a157-23e337445990",
       "observed_provider": "claude",
       "observed_model": "group/free-deepseek[1m]",
       "effective_model_family": "deepseek",
-      "billing_class": "INCLUDED_FREE_ROUTE"
+      "billing_class": "INCLUDED_FREE_ROUTE",
+      "role": "original seven-scenario PoC primary executor"
+    },
+    "executor_live_handoff_epoch1": {
+      "run_id": "01a23a33-d083-79be-8911-b4bde990baba",
+      "agent_id": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+      "observed_provider": "claude",
+      "observed_model": "group/free-deepseek[1m]",
+      "effective_model_family": "deepseek",
+      "billing_class": "INCLUDED_FREE_ROUTE",
+      "role": "live cross-runtime handoff epoch 1 owner"
     },
     "executor_takeover": {
       "run_id": "01a23a36-a786-7c54-a137-6d9692c270bb",
@@ -17,31 +28,53 @@
       "observed_provider": "cursor",
       "observed_model": "composer-2.5",
       "effective_model_family": "composer",
-      "billing_class": "INCLUDED_SUBSCRIPTION_ALLOWANCE"
+      "billing_class": "INCLUDED_SUBSCRIPTION_ALLOWANCE",
+      "role": "replacement executor epoch 2"
+    },
+    "reviewer_tier2_original": {
+      "run_id": "01a23996-d4dd-7913-a0fd-9ecf5ec867e4",
+      "agent_id": "f2729214-1790-4373-b753-7ea7a0cc9a92",
+      "observed_provider": "omp",
+      "observed_model": "group/free-glm",
+      "effective_model_family": "glm",
+      "billing_class": "INCLUDED_FREE_ROUTE",
+      "role": "original Tier-2 reviewer"
     },
     "reviewer_supplement": {
+      "run_id": "01a23a3b-ac02-7006-bbe9-7b66e6cf305a",
       "agent_id": "91354953-96f5-42ef-a9fd-67b33e7bdfa7",
       "agent_name": "Suntory Independent Planner",
-      "prior_run_id": "01a23728-8a14-708b-a883-fd82b3531f92",
+      "runtime_id": "7a1bfb0e-7b91-4753-a877-7c93a58b851d",
       "observed_provider": "antigravity",
       "observed_model": "gemini-4-neon-xhigh",
       "effective_model_family": "gemini-neon",
-      "note": "The in_review wakeup dispatches this reviewer; its own terminal usage[] will be added by the review run."
+      "billing_class": "INCLUDED_SUBSCRIPTION_ALLOWANCE",
+      "role": "supplement reviewer (terminal usage now available)"
     }
   },
   "observed_providers": [
     "claude",
     "cursor",
+    "omp",
     "antigravity"
   ],
   "observed_models": [
     "group/free-deepseek[1m]",
     "composer-2.5",
+    "group/free-glm",
     "gemini-4-neon-xhigh"
+  ],
+  "executor_families": [
+    "deepseek",
+    "composer"
+  ],
+  "reviewer_families": [
+    "gemini-neon"
   ],
   "distinct_model_families": true,
   "distinct_author_identities": true,
-  "provider_independence": "DISTINCT_ROUTING_PROVIDERS_OBSERVED (claude / cursor / antigravity); free-gateway upstream aliases remain GATEWAY_ALIAS_UNVERIFIED",
+  "provider_independence": "DISTINCT_ROUTING_PROVIDERS_OBSERVED (claude / cursor / omp / antigravity); the free-gateway upstream aliases for claude and omp remain GATEWAY_ALIAS_UNVERIFIED, while cursor and antigravity are directly observed subscription providers.",
+  "scope_boundary": "The original seven-scenario package (d6e06019) retains the residual GATEWAY_ALIAS_UNVERIFIED independence caveat from its Tier-2 review. The supplement lane is independently reviewed by antigravity/gemini-4-neon-xhigh against the claude/deepseek and cursor/composer executors.",
   "independent_evidence_path_required": true,
   "verdict": "N5_EVIDENCE_SUPPLEMENTED_REVIEW_REQUIRED",
   "telemetry_rule": "cost_usd_ticks==0 with uncosted_* counters is COST_UNKNOWN, never $0.00 economic cost."

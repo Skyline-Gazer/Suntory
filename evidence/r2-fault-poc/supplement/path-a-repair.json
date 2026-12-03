@@ -1,34 +1,36 @@
 {
   "schema": "suntory.path-a-repair/v1",
-  "generated_at_utc": "2026-12-03T05:09:36Z",
+  "repair_track": "OPTION_1_NARROW_F4_F5_AND_VALIDATORS",
+  "generated_at_utc": "2026-12-03T05:33:29Z",
   "authority": {
     "issue": "THEB-31",
     "issue_uuid": "01a2398a-2d4f-7254-8ac2-fbeefd0774e4",
-    "comment_id": "01a23a47-37e5-7812-9f72-2d094a6ba8a2",
+    "comment_id": "01a23a60-4358-7017-89ea-36974a8cf959",
+    "review_comment_id": "01a23a5d-6f1f-7e1d-b456-a2f53c5297eb",
     "owner_closeout_refs": [
       "GH #15 7367330448",
       "GH #15 7367463777"
     ],
-    "wakeup_id": "01a23a47-78b7-7420-8045-e16738db8d97"
+    "wakeup_id": "01a23a60-7e38-75c0-811b-96965090fe4c"
   },
   "wp_id": "B2-W0-FAULT-POC",
-  "run_id": "01a23a47-7ca8-7654-8465-3f237f6c06c5",
-  "active_epoch": 3,
-  "lease_id": "lease-b2-w0-fault-poc-live-e3-7f6c06c5",
-  "attempt_branch": "attempt/b2-w0-fault-poc/e3-7f6c06c5",
-  "base_import_commit": "ab41a7e854fe25f0b6e3d83ab72521320b260ce6",
-  "base_import_reachable": true,
-  "checkpoint_path": "evidence/r2-fault-poc/live-handoff/e3-checkpoint.json",
+  "run_id": "01a23a60-820d-745a-8d4b-d4d9f48a4c50",
+  "active_epoch": 4,
+  "lease_id": "lease-b2-w0-fault-poc-live-e4-f48a4c50",
+  "attempt_branch": "attempt/b2-w0-fault-poc/e4-f48a4c50",
+  "base_commit": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
+  "base_commit_reachable_local": true,
+  "base_commit_reachable_on_origin": true,
+  "base_ref": "origin/attempt/b2-w0-fault-poc/e3-7f6c06c5",
+  "checkpoint_path": "evidence/r2-fault-poc/live-handoff/e4-checkpoint.json",
   "checkpoint_validation": {
     "ok": true,
     "errors": []
   },
-  "checkpoint_commit_sha": "ab41a7e854fe25f0b6e3d83ab72521320b260ce6",
-  "checkpoint_commit_reachable": true,
-  "two_commit_pattern": {
-    "description": "The import commit C1 was pushed to origin before this repair commit. The epoch-3 checkpoint names C1, a reachable ancestor of the repair commit. No --amend was used and no orphan SHA is referenced.",
-    "first_commit": "ab41a7e854fe25f0b6e3d83ab72521320b260ce6",
-    "repair_commit": "the commit carrying this file (see branch head)"
+  "checkpoint_commit_sha": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
+  "non_amend_child_commit": {
+    "parent": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
+    "description": "The Option 1 repair is a non-amending child of the pushed epoch-3 head. The epoch-4 checkpoint names the parent, which stays reachable."
   },
   "sealed_branches": {
     "policy": "READ_ONLY_FORENSIC_AUDIT",
@@ -52,6 +54,12 @@
         "unchanged": true
       },
       {
+        "ref": "refs/heads/attempt/b2-w0-fault-poc/e3-7f6c06c5",
+        "expected": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
+        "observed": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
+        "unchanged": true
+      },
+      {
         "ref": "refs/heads/dev",
         "expected": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
         "observed": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
@@ -70,7 +78,7 @@
         "unchanged": true
       }
     ],
-    "mutated_by_path_a": false
+    "mutated_by_option1": false
   },
   "promoter_gate": {
     "precommit_simulation": {
@@ -109,12 +117,12 @@
       ],
       "trailers": {
         "wp_id": "B2-W0-FAULT-POC",
-        "fence_epoch": 3,
-        "lease_id": "lease-b2-w0-fault-poc-live-e3-7f6c06c5",
-        "run_id": "01a23a47-7ca8-7654-8465-3f237f6c06c5"
+        "fence_epoch": 4,
+        "lease_id": "lease-b2-w0-fault-poc-live-e4-f48a4c50",
+        "run_id": "01a23a60-820d-745a-8d4b-d4d9f48a4c50"
       }
     },
-    "post_push_measurement": "Measured on the actual pushed repair commit by lib/validate-path-a.mjs; the result is attached as path-a-repair-verified.json and reported in the THEB-31 delivery comment."
+    "post_push_measurement": "Measured on the actual pushed epoch-4 commit by lib/validate-path-a.mjs; the result is attached as path-a-repair-verified.json and reported in the THEB-31 delivery comment."
   },
   "hygiene": {
     "allowed": true,
@@ -125,39 +133,84 @@
   "repairs": {
     "F1": {
       "code": "CHECKPOINT_V2_NONCONFORMANT",
-      "sealed_ref": "0de483bcc2d527b609e3250f2ab0d03d87594a5e:evidence/r2-fault-poc/live-handoff/e2-checkpoint.json",
-      "sealed_validation_errors": [
-        "MISSING_NEXT_SAFE_ACTION"
-      ],
-      "repair": "Conformant epoch-3 checkpoint plus strict fail-closed selector.",
-      "replacement_checkpoint": "evidence/r2-fault-poc/live-handoff/e3-checkpoint.json",
-      "replacement_validation": {
+      "repair": "The active epoch-4 checkpoint is conformant and the strict selector rejects the sealed non-conformant epoch-2 checkpoint.",
+      "active_checkpoint": "evidence/r2-fault-poc/live-handoff/e4-checkpoint.json",
+      "active_validation": {
         "ok": true,
         "errors": []
       },
-      "collector_policy": "lib/checkpoint-select.mjs rejects any validateCheckpoint().ok !== true; no conformance-finding bypass.",
+      "strict_selector_active": {
+        "accepted": true,
+        "reason": "CONFORMANT_ACTIVE_EPOCH_CHECKPOINT"
+      },
+      "strict_selector_sealed_e2_epoch4": {
+        "accepted": false,
+        "reason": "CHECKPOINT_V2_NONCONFORMANT:EXPECTED_EPOCH_MISMATCH,MISSING_NEXT_SAFE_ACTION"
+      },
+      "strict_selector_sealed_e2_epoch2": {
+        "accepted": false,
+        "reason": "CHECKPOINT_V2_NONCONFORMANT:MISSING_NEXT_SAFE_ACTION"
+      },
+      "checks": [
+        {
+          "id": "active_checkpoint_valid",
+          "pass": true,
+          "detail": "epoch-4 checkpoint validates"
+        },
+        {
+          "id": "active_checkpoint_selected",
+          "pass": true,
+          "detail": "strict selector accepts the epoch-4 checkpoint"
+        },
+        {
+          "id": "sealed_e2_rejected_under_epoch4",
+          "pass": true,
+          "detail": "sealed e2 checkpoint rejected under epoch 4"
+        },
+        {
+          "id": "sealed_e2_rejected_under_epoch2",
+          "pass": true,
+          "detail": "sealed e2 checkpoint rejected under epoch 2"
+        }
+      ],
       "status": "FIXED"
     },
     "F2": {
       "code": "CHECKPOINT_COMMIT_NOT_REACHABLE",
-      "orphaned_sha": "460e4624b1c8adf92787845b1a6c50f22abedf8c",
-      "orphaned_reachable": false,
-      "repair": "The epoch-3 checkpoint names the pushed import commit, which is a reachable ancestor of the epoch-3 branch.",
-      "checkpoint_commit_sha": "ab41a7e854fe25f0b6e3d83ab72521320b260ce6",
-      "checkpoint_commit_reachable": true,
+      "repair": "The epoch-4 checkpoint names the pushed epoch-3 head, a reachable ancestor of the epoch-4 branch.",
+      "base_commit": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c",
+      "base_reachable_local": true,
+      "base_reachable_on_origin": true,
+      "base_ref": "origin/attempt/b2-w0-fault-poc/e3-7f6c06c5",
       "amend_used": false,
-      "pushed_to_origin_claim": true,
+      "checks": [
+        {
+          "id": "base_reachable_local",
+          "pass": true,
+          "detail": "base commit is an ancestor of HEAD"
+        },
+        {
+          "id": "base_reachable_origin",
+          "pass": true,
+          "detail": "base commit is an ancestor of the pushed base ref"
+        }
+      ],
       "status": "FIXED"
     },
     "F3": {
       "code": "SUPERSEDED_EPOCH1_BRANCH_MUTATED_AND_STALE_PROMOTER_TRAILERS",
-      "repair": "Path A pushes only to the active epoch-3 branch. Sealed epoch-1 and epoch-2 branches are read-only and were not mutated by this repair.",
+      "repair": "Option 1 pushes only to the active epoch-4 branch. The sealed epoch-1, epoch-2, and epoch-3 branches are read-only.",
       "sealed_branch_tips": {
         "attempt/b2-w0-fault-poc/e1-e990baba": "1070aa2afdb787e1d251c3691ab5af64277bc0e7",
-        "attempt/b2-w0-fault-poc/e2-692c270b": "0de483bcc2d527b609e3250f2ab0d03d87594a5e"
+        "attempt/b2-w0-fault-poc/e2-692c270b": "0de483bcc2d527b609e3250f2ab0d03d87594a5e",
+        "attempt/b2-w0-fault-poc/e3-7f6c06c5": "3927fd04ac35e3e4122c5eaa1c944ad749b55d0c"
       },
-      "e1_tip_promoter_decision_against_epoch3": "STALE_EPOCH_REJECTED",
-      "supplement_manifest_scope": "evidence/r2-fault-poc/supplement/**",
+      "stale_gate_decisions": {
+        "e1_commit": "STALE_EPOCH_REJECTED",
+        "e2_commit": "STALE_EPOCH_REJECTED",
+        "e3_commit": "STALE_EPOCH_REJECTED",
+        "e1_tip": "STALE_EPOCH_REJECTED"
+      },
       "top_level_accepted_manifest": {
         "manifest": "SHA256SUMS",
         "entries": 28,
@@ -200,33 +253,179 @@
         ],
         "trailers": {
           "wp_id": "B2-W0-FAULT-POC",
-          "fence_epoch": 3,
-          "lease_id": "lease-b2-w0-fault-poc-live-e3-7f6c06c5",
-          "run_id": "01a23a47-7ca8-7654-8465-3f237f6c06c5"
+          "fence_epoch": 4,
+          "lease_id": "lease-b2-w0-fault-poc-live-e4-f48a4c50",
+          "run_id": "01a23a60-820d-745a-8d4b-d4d9f48a4c50"
         }
       },
+      "checks": [
+        {
+          "id": "sealed_refs_unchanged",
+          "pass": true,
+          "detail": "protected and sealed refs unchanged"
+        },
+        {
+          "id": "accepted_manifest_ok",
+          "pass": true,
+          "detail": "accepted top-level manifest verifies"
+        },
+        {
+          "id": "repair_commit_promoted",
+          "pass": true,
+          "detail": "pre-commit gate simulation is PROMOTED"
+        },
+        {
+          "id": "stale_commits_rejected",
+          "pass": true,
+          "detail": "all prior-epoch commits are STALE_EPOCH_REJECTED under epoch 4"
+        }
+      ],
       "status": "FIXED"
     },
     "F4": {
       "code": "EPOCH1_RUN_ID_MISATTRIBUTION_AND_MISSING_THEB31_ISSUE_USAGE",
-      "repair": "Corrected attribution and completed the usage bundle.",
+      "repair": "Committed the corrected n5-independence.json, README.md, usage bundle, and collector run attribution.",
       "live_handoff_epoch1_run_id": "01a23a33-d083-79be-8911-b4bde990baba",
       "original_poc_run_id": "01a2398a-2d77-7d87-9fec-a5491f27bd93",
       "supplement_reviewer_run_id": "01a23a3b-ac02-7006-bbe9-7b66e6cf305a",
-      "usage_bundle": "supplement/usage-executor-reviewer-planner.json",
-      "theb31_issue_usage_included": true,
+      "files": [
+        "supplement/n5-independence.json",
+        "supplement/README.md",
+        "supplement/usage-executor-reviewer-planner.json",
+        "lib/live-handoff-collect.mjs"
+      ],
+      "content_checks": [
+        {
+          "id": "n5_live_handoff_run",
+          "pass": true,
+          "detail": "n5 names the live-handoff epoch-1 run"
+        },
+        {
+          "id": "n5_review_run",
+          "pass": true,
+          "detail": "n5 names the completed supplement review run"
+        },
+        {
+          "id": "n5_live_handoff_channel",
+          "pass": true,
+          "detail": "n5 has a dedicated live-handoff channel"
+        },
+        {
+          "id": "readme_live_handoff_run",
+          "pass": true,
+          "detail": "README attributes the live-handoff run"
+        },
+        {
+          "id": "readme_review_run",
+          "pass": true,
+          "detail": "README lists the supplement review run"
+        },
+        {
+          "id": "readme_e3_e4_checkpoint",
+          "pass": true,
+          "detail": "README references the replacement checkpoint"
+        },
+        {
+          "id": "readme_path_a_record",
+          "pass": true,
+          "detail": "README references the repair record"
+        },
+        {
+          "id": "usage_live_handoff_run",
+          "pass": true,
+          "detail": "usage bundle includes the live-handoff run"
+        },
+        {
+          "id": "usage_review_run",
+          "pass": true,
+          "detail": "usage bundle includes the review run"
+        },
+        {
+          "id": "usage_theb31_aggregate",
+          "pass": true,
+          "detail": "usage bundle includes the THEB-31 aggregate"
+        },
+        {
+          "id": "collector_reads_live_handoff",
+          "pass": true,
+          "detail": "collector reads executor_live_handoff_epoch1"
+        },
+        {
+          "id": "collector_no_primary_misattribution",
+          "pass": true,
+          "detail": "collector no longer sources the N5 executor row from the original PoC run"
+        },
+        {
+          "id": "collector_review_run",
+          "pass": true,
+          "detail": "collector reads the supplement review run id"
+        }
+      ],
       "status": "FIXED"
     },
     "F5": {
       "code": "BLK11_REAL_PAID_SPEND_WORDING",
-      "repair": "Replaced real_paid_spend:0 with zero-overage configuration, combined Cursor Models pool consumption, and COST_UNKNOWN.",
+      "repair": "Committed the corrected blk-11 and blk-06 wording.",
       "files": [
         "supplement/blk-11-route-qualification-supplement.json",
         "supplement/blk-06-owner-console-evidence.json"
       ],
+      "content_checks": [
+        {
+          "id": "blk11_no_real_paid_spend",
+          "pass": true,
+          "detail": "blk-11 no longer contains real_paid_spend: 0"
+        },
+        {
+          "id": "blk11_cost_unknown",
+          "pass": true,
+          "detail": "blk-11 states COST_UNKNOWN"
+        },
+        {
+          "id": "blk11_pool",
+          "pass": true,
+          "detail": "blk-11 names the Cursor Models pool"
+        },
+        {
+          "id": "blk11_allowance_consumed",
+          "pass": true,
+          "detail": "blk-11 states the subscription allowance was consumed"
+        },
+        {
+          "id": "blk11_charges_not_itemized",
+          "pass": true,
+          "detail": "blk-11 states historical charges are not itemized"
+        },
+        {
+          "id": "blk06_combined_pool",
+          "pass": true,
+          "detail": "blk-06 names the combined Composer / Cursor Grok pool"
+        },
+        {
+          "id": "blk06_theb34",
+          "pass": true,
+          "detail": "blk-06 cites the THEB-34 Standard readback"
+        },
+        {
+          "id": "blk06_cost_unknown",
+          "pass": true,
+          "detail": "blk-06 keeps economic cost COST_UNKNOWN"
+        }
+      ],
       "status": "FIXED"
     }
   },
+  "spend_accounting": {
+    "incremental_overage_spend_configured": "DISABLED_BY_OWNER_CONSOLE",
+    "on_demand_spending": "Disabled",
+    "monthly_limit": "Disabled",
+    "subscription_allowance_consumed": true,
+    "subscription_pool": "CURSOR_MODELS_POOL (combined Composer / Cursor Grok)",
+    "historical_charges_itemized": false,
+    "economic_cost": "COST_UNKNOWN",
+    "wording": "Zero incremental overage spend is configured (On-Demand Spending Disabled; Monthly Limit Disabled), and the Pro $20/mo subscription allowance was consumed by the Composer takeover run from the combined Cursor Models pool. Historical charges are not separately itemized, so economic cost remains COST_UNKNOWN rather than $0.00."
+  },
+  "paid_escalation_events": 0,
   "no_experiment_rerun": {
     "seven_scenarios_rerun": false,
     "accepted_package_commit": "d6e0601979561279efe1bcdff33ba44333b54ea6",
@@ -263,10 +462,15 @@
     ],
     "original_tier2_pass_unchanged": true
   },
-  "real_paid_quota_consumed": false,
-  "paid_escalation_events": 0,
+  "reviewer_verified_items": {
+    "reviewer_run_id": "01a23a50-adf4-7495-ae30-85fcdf7ca8c3",
+    "F1": "PASS",
+    "F2": "PASS",
+    "F3": "PASS",
+    "note": "F1-F3 were independently verified PASS by the Planner; Option 1 does not re-litigate them."
+  },
   "remaining_blockers": [
-    "Independent Planner re-review of only the F1-F5 Path A repairs",
+    "Independent Planner re-review of the Option 1 F4/F5 and validator repairs",
     "The original seven-scenario package retains its own GATEWAY_ALIAS_UNVERIFIED N5 caveat; this repair does not retroactively clear it"
   ]
 }
