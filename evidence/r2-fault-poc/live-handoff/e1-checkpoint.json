@@ -1,0 +1,77 @@
+{
+  "schema_version": "suntory.checkpoint/v2",
+  "task_id": "THEB-31",
+  "multica_issue_uuid": "01a2398a-2d4f-7254-8ac2-fbeefd0774e4",
+  "wp_id": "B2-W0-FAULT-POC",
+  "authorization_level": "L1",
+  "authority_refs": [
+    "GH #15 comment 7350373665 (L1 W0 sandbox authorization)",
+    "GH #15 comment 7367330448 (W0 post-exhaustion disposition / bounded L1)",
+    "GH #15 comment 7367463777 (Owner supplemental decisions + Cursor console evidence)"
+  ],
+  "candidate_identity": {
+    "candidate_label": "sandbox-recovery-only",
+    "tarball_path": null,
+    "tarball_sha256": null,
+    "source_commit_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2"
+  },
+  "baseline_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "fencing": {
+    "fence_epoch": 1,
+    "lease_id": "lease-b2-w0-fault-poc-live-e1-e990baba",
+    "owner_run_id": "01a23a33-d083-79be-8911-b4bde990baba",
+    "attempt_branch": "attempt/b2-w0-fault-poc/e1-e990baba",
+    "canonical_target_branch": "evidence/r2-fault-poc",
+    "promoted_by_single_promoter": false,
+    "superseded_epochs": [],
+    "prior_attempt_refs_preserved": [],
+    "recovery_attempt_count": 0,
+    "max_recovery_attempts": 2
+  },
+  "disposition": {
+    "execution_disposition": "RUNNING",
+    "evidence_acceptance": "NOT_SUBMITTED",
+    "product_gate_verdict": "PENDING",
+    "recovery_state": "CHECKPOINTED",
+    "not_run_reason_code": null
+  },
+  "last_verified_checkpoint": {
+    "stage": "live_handoff_epoch1_ready",
+    "timestamp_utc": "2026-12-03T04:45:00Z",
+    "commit_sha": "",
+    "pushed_to_origin": false,
+    "commit_trailers_verified": false
+  },
+  "changes": {
+    "committed_shas": [],
+    "uncommitted_files": [],
+    "uncommitted_patch_relpath": null,
+    "uncommitted_patch_sha256": null
+  },
+  "acceptance_checks": {
+    "completed": [
+      {
+        "id": "live-handoff-epoch1-checkpoint",
+        "result": "PASS",
+        "evidence_path": "evidence/r2-fault-poc/live-handoff/e1-task.log"
+      }
+    ],
+    "outstanding": [
+      "live-cross-runtime-takeover",
+      "stale-writer-live-retest",
+      "n5-usage-readback",
+      "blk06-evidence-filing"
+    ]
+  },
+  "known_blockers": [],
+  "evidence_paths": [
+    "evidence/r2-fault-poc/live-handoff/e1-task.log"
+  ],
+  "runtime_hygiene": {
+    "scratch_relpath": "scratch/live-handoff",
+    "tracked_child_pids": [],
+    "secret_redaction_verified": true,
+    "contains_local_absolute_paths": false
+  },
+  "exact_next_safe_action": "Dispatch the replacement Composer Executor on the recovery sandbox issue to resume from this pushed checkpoint commit and write only to attempt/b2-w0-fault-poc/e2-<its_run_short>."
+}
