@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-12-03T04:47:08.511Z",
+  "authority": "GH #15 comment 7367330448 (Owner closeout #6) / 7367463777",
+  "channels": {
+    "executor_primary": {
+      "run_id": "01a2398a-2d77-7d87-9fec-a5491f27bd93",
+      "agent_id": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+      "observed_provider": "claude",
+      "observed_model": "group/free-deepseek[1m]",
+      "effective_model_family": "deepseek",
+      "billing_class": "INCLUDED_FREE_ROUTE"
+    },
+    "executor_takeover": {
+      "run_id": "01a23a36-a786-7c54-a137-6d9692c270bb",
+      "agent_id": "a7d6fa15-d62a-4c41-9715-2887bb17df42",
+      "runtime_id": "95bd2f41-6ff5-4e7e-b6ff-ce51b0d92ee9",
+      "observed_provider": "cursor",
+      "observed_model": "composer-2.5",
+      "effective_model_family": "composer",
+      "billing_class": "INCLUDED_SUBSCRIPTION_ALLOWANCE"
+    },
+    "reviewer_supplement": {
+      "agent_id": "91354953-96f5-42ef-a9fd-67b33e7bdfa7",
+      "agent_name": "Suntory Independent Planner",
+      "prior_run_id": "01a23728-8a14-708b-a883-fd82b3531f92",
+      "observed_provider": "antigravity",
+      "observed_model": "gemini-4-neon-xhigh",
+      "effective_model_family": "gemini-neon",
+      "note": "The in_review wakeup dispatches this reviewer; its own terminal usage[] will be added by the review run."
+    }
+  },
+  "observed_providers": [
+    "claude",
+    "cursor",
+    "antigravity"
+  ],
+  "observed_models": [
+    "group/free-deepseek[1m]",
+    "composer-2.5",
+    "gemini-4-neon-xhigh"
+  ],
+  "distinct_model_families": true,
+  "distinct_author_identities": true,
+  "provider_independence": "DISTINCT_ROUTING_PROVIDERS_OBSERVED (claude / cursor / antigravity); free-gateway upstream aliases remain GATEWAY_ALIAS_UNVERIFIED",
+  "independent_evidence_path_required": true,
+  "verdict": "N5_EVIDENCE_SUPPLEMENTED_REVIEW_REQUIRED",
+  "telemetry_rule": "cost_usd_ticks==0 with uncosted_* counters is COST_UNKNOWN, never $0.00 economic cost."
+}

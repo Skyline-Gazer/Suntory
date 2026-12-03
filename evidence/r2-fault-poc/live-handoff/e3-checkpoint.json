@@ -1,0 +1,123 @@
+{
+  "schema_version": "suntory.checkpoint/v2",
+  "task_id": "THEB-31",
+  "multica_issue_uuid": "01a2398a-2d4f-7254-8ac2-fbeefd0774e4",
+  "wp_id": "B2-W0-FAULT-POC",
+  "authorization_level": "L1",
+  "authority_refs": [
+    "GH #15 comment 7350373665 (L1 W0 sandbox authorization)",
+    "GH #15 comment 7367330448 (W0 post-exhaustion disposition / bounded L1)",
+    "GH #15 comment 7367463777 (Owner supplemental decisions + Cursor console evidence)",
+    "THEB-31 comment 01a23a47-37e5-7812-9f72-2d094a6ba8a2 (Path A bounded F1-F5 repair authorization)"
+  ],
+  "candidate_identity": {
+    "candidate_label": "sandbox-recovery-only",
+    "tarball_path": null,
+    "tarball_sha256": null,
+    "source_commit_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2"
+  },
+  "baseline_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "fencing": {
+    "fence_epoch": 3,
+    "lease_id": "lease-b2-w0-fault-poc-live-e3-7f6c06c5",
+    "owner_run_id": "01a23a47-7ca8-7654-8465-3f237f6c06c5",
+    "attempt_branch": "attempt/b2-w0-fault-poc/e3-7f6c06c5",
+    "canonical_target_branch": "evidence/r2-fault-poc",
+    "promoted_by_single_promoter": false,
+    "superseded_epochs": [
+      1,
+      2
+    ],
+    "recovery_attempt_count": 2,
+    "max_recovery_attempts": 2,
+    "prior_attempt_refs_preserved": [
+      {
+        "epoch": 1,
+        "lease_id": "lease-b2-w0-fault-poc-live-e1-e990baba",
+        "attempt_branch": "attempt/b2-w0-fault-poc/e1-e990baba",
+        "last_pushed_sha": "1070aa2afdb787e1d251c3691ab5af64277bc0e7",
+        "unrecovered_local_host_work": false,
+        "preservation_disposition": "READ_ONLY_FORENSIC_AUDIT"
+      },
+      {
+        "epoch": 2,
+        "lease_id": "lease-b2-w0-fault-poc-live-e2-692c270b",
+        "attempt_branch": "attempt/b2-w0-fault-poc/e2-692c270b",
+        "last_pushed_sha": "0de483bcc2d527b609e3250f2ab0d03d87594a5e",
+        "unrecovered_local_host_work": false,
+        "preservation_disposition": "READ_ONLY_FORENSIC_AUDIT"
+      }
+    ]
+  },
+  "disposition": {
+    "execution_disposition": "RUNNING",
+    "evidence_acceptance": "UNDER_REVIEW",
+    "product_gate_verdict": "PENDING",
+    "recovery_state": "CHECKPOINTED",
+    "not_run_reason_code": null
+  },
+  "last_verified_checkpoint": {
+    "stage": "path_a_repair_base_imported",
+    "timestamp_utc": "2026-12-03T05:07:10Z",
+    "commit_sha": "ab41a7e854fe25f0b6e3d83ab72521320b260ce6",
+    "pushed_to_origin": true,
+    "commit_trailers_verified": true
+  },
+  "changes": {
+    "committed_shas": [
+      "ab41a7e854fe25f0b6e3d83ab72521320b260ce6"
+    ],
+    "uncommitted_files": [],
+    "uncommitted_patch_relpath": null,
+    "uncommitted_patch_sha256": null
+  },
+  "acceptance_checks": {
+    "completed": [
+      {
+        "id": "F1_conformant_replacement_checkpoint",
+        "result": "PASS",
+        "evidence_path": "evidence/r2-fault-poc/live-handoff/e3-checkpoint.json"
+      },
+      {
+        "id": "F2_reachable_checkpoint_commit",
+        "result": "PASS",
+        "evidence_path": "evidence/r2-fault-poc/supplement/path-a-repair.json"
+      },
+      {
+        "id": "F3_sealed_branches_read_only",
+        "result": "PASS",
+        "evidence_path": "evidence/r2-fault-poc/supplement/path-a-repair.json"
+      },
+      {
+        "id": "F4_run_id_attribution_and_usage_bundle",
+        "result": "PASS",
+        "evidence_path": "evidence/r2-fault-poc/supplement/usage-executor-reviewer-planner.json"
+      },
+      {
+        "id": "F5_blk11_wording_precision",
+        "result": "PASS",
+        "evidence_path": "evidence/r2-fault-poc/supplement/blk-11-route-qualification-supplement.json"
+      }
+    ],
+    "outstanding": [
+      "independent_re_review_of_path_a_repairs",
+      "original_seven_scenario_tier2_scope_boundary_acknowledgement"
+    ]
+  },
+  "known_blockers": [],
+  "evidence_paths": [
+    "evidence/r2-fault-poc/supplement/path-a-repair.json",
+    "evidence/r2-fault-poc/supplement/live-handoff-evidence.json",
+    "evidence/r2-fault-poc/supplement/usage-executor-reviewer-planner.json",
+    "evidence/r2-fault-poc/supplement/n5-independence.json",
+    "evidence/r2-fault-poc/supplement/blk-06-owner-console-evidence.json",
+    "evidence/r2-fault-poc/supplement/blk-11-route-qualification-supplement.json"
+  ],
+  "runtime_hygiene": {
+    "scratch_relpath": null,
+    "tracked_child_pids": [],
+    "secret_redaction_verified": true,
+    "contains_local_absolute_paths": false
+  },
+  "exact_next_safe_action": "Dispatch the Suntory Independent Planner (antigravity / gemini-4-neon-xhigh) to re-review only the Path A F1-F5 repairs on attempt/b2-w0-fault-poc/e3-7f6c06c5. Do not rerun the seven scenarios, do not mutate the sealed epoch-1 or epoch-2 branches, and do not promote to the canonical delivery branch without the single authorized promoter gate."
+}

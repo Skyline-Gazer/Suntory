@@ -1,12 +1,16 @@
 #!/usr/bin/env node
-// Collect and verify the live DeepSeek -> Composer cross-runtime handoff.
-// Run after the Composer replacement run reaches a terminal state.
+// Collect and verify the live cross-runtime handoff for the ACTIVE fence epoch.
+// Run after the replacement run reaches a terminal state.
 //
 // It verifies against real origin refs, not the delivery report:
-//   - the epoch-2 branch and its suntory.checkpoint/v2 checkpoint;
+//   - the active-epoch branch and its suntory.checkpoint/v2 checkpoint;
 //   - the live promoter gate rejects the real epoch-1 commit (STALE_EPOCH_REJECTED);
 //   - the epoch-1 branch is preserved (no forced cleanup);
 //   - per-run terminal usage[] for the takeover channel.
+//
+// Path A F1: checkpoint selection is fail-closed. A checkpoint that does not
+// fully validate (validateCheckpoint().ok !== true) is rejected, never accepted
+// with a "conformance finding" side channel.
 
 import { execFileSync, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
@@ -14,7 +18,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { parseCheckpoint, validateCheckpoint } from "./checkpoint.mjs";
+import { parseCheckpoint } from "./checkpoint.mjs";
+import { selectCheckpoint } from "./checkpoint-select.mjs";
 import { fenceComment, promoterGate } from "./promoter.mjs";
 import { scanText } from "./hygiene.mjs";
 
@@ -28,7 +33,10 @@ const COMPOSER_RUN = process.env.COMPOSER_RUN_ID || "01a23a36-a786-7c54-a137-6d9
 const E1_BRANCH = "attempt/b2-w0-fault-poc/e1-e990baba";
 const E1_HEAD = "10e62c44f08160bd023084fa8378de894012698d";
 const E1_CHECKPOINT_PATH = "evidence/r2-fault-poc/live-handoff/e1-checkpoint.json";
-const E2_CHECKPOINT_PATH = "evidence/r2-fault-poc/live-handoff/e2-checkpoint.json";
+const ACTIVE_EPOCH = Number(process.env.ACTIVE_EPOCH || 2);
+const ACTIVE_CHECKPOINT_PATH =
+  process.env.ACTIVE_CHECKPOINT_PATH ||
+  `evidence/r2-fault-poc/live-handoff/e${ACTIVE_EPOCH}-checkpoint.json`;
 const STALE_COMMENT_ID = process.env.STALE_COMMENT_ID || null;
 const STALE_COMMENT_EPOCH = Number(process.env.STALE_COMMENT_EPOCH || 1);
 
@@ -48,8 +56,8 @@ function cliJson(args) {
 fs.mkdirSync(SUPP, { recursive: true });
 git(["fetch", "--quiet", "origin", `+refs/heads/${E1_BRANCH}:refs/remotes/origin/${E1_BRANCH}`]);
 
-// --- discover the epoch-2 branch -------------------------------------------
-const ls = git(["ls-remote", "--heads", "origin", "attempt/b2-w0-fault-poc/e2-*"]);
+// --- discover the active-epoch branch --------------------------------------
+const ls = git(["ls-remote", "--heads", "origin", `attempt/b2-w0-fault-poc/e${ACTIVE_EPOCH}-*`]);
 const candidates = ls
   .split("\n")
   .filter(Boolean)
@@ -58,74 +66,69 @@ const candidates = ls
     return { sha, branch: ref.replace("refs/heads/", "") };
   });
 
-let e2 = null;
+let active = null;
 const rejected = [];
 for (const c of candidates) {
   git(["fetch", "--quiet", "origin", `+refs/heads/${c.branch}:refs/remotes/origin/${c.branch}`]);
-  const r = tryGit(["show", `origin/${c.branch}:${E2_CHECKPOINT_PATH}`]);
+  const r = tryGit(["show", `origin/${c.branch}:${ACTIVE_CHECKPOINT_PATH}`]);
   if (!r.ok) {
-    rejected.push({ branch: c.branch, sha: c.sha, reason: "NO_E2_CHECKPOINT" });
+    rejected.push({ branch: c.branch, sha: c.sha, reason: "NO_ACTIVE_EPOCH_CHECKPOINT" });
     continue;
   }
-  const parsed = parseCheckpoint(r.stdout);
-  if (!parsed.ok) {
-    rejected.push({ branch: c.branch, sha: c.sha, reason: parsed.error });
+  const sel = selectCheckpoint({ text: r.stdout, activeEpoch: ACTIVE_EPOCH });
+  if (!sel.accepted) {
+    // Fail closed. No relaxed acceptance on fencing identity alone.
+    rejected.push({ branch: c.branch, sha: c.sha, reason: sel.reason });
     continue;
   }
-  const v = validateCheckpoint(parsed.value, { epoch: 2 });
-  // Accept on the essential fencing identity, not on full conformance: a
-  // replacement checkpoint that is structurally incomplete must still be
-  // recorded (with its conformance errors) rather than silently discarded.
-  if (parsed.value?.fencing?.fence_epoch !== 2 || !parsed.value?.fencing?.lease_id) {
-    rejected.push({ branch: c.branch, sha: c.sha, reason: `NOT_EPOCH2_FENCED:${v.errors.join(",")}` });
-    continue;
-  }
-  e2 = { ...c, text: r.stdout, checkpoint: parsed.value, validation: v };
+  active = { ...c, text: r.stdout, checkpoint: sel.checkpoint, validation: sel.validation };
   break;
 }
-if (!e2) {
+if (!active) {
   fs.writeFileSync(
     path.join(SUPP, "live-handoff-evidence.json"),
-    JSON.stringify({ status: "FAIL", reason: "NO_VALID_EPOCH2_BRANCH", candidates, rejected }, null, 2) + "\n",
+    JSON.stringify(
+      { status: "FAIL", reason: "NO_CONFORMANT_ACTIVE_EPOCH_BRANCH", active_epoch: ACTIVE_EPOCH, candidates, rejected },
+      null,
+      2,
+    ) + "\n",
   );
-  console.error("no valid epoch-2 branch found");
+  console.error("no conformant active-epoch branch found");
   process.exit(3);
 }
 
-// --- real epoch-1 commit + live promoter gate -------------------------------
+// --- real epoch-1 commit + live promoter gate ------------------------------
 const e1Text = git(["show", `${E1_HEAD}:${E1_CHECKPOINT_PATH}`]);
 const e1 = parseCheckpoint(e1Text);
 const e1Message = git(["log", "-1", "--format=%B", E1_HEAD]);
-const activeLease = e2.checkpoint.fencing.lease_id;
+const activeLease = active.checkpoint.fencing.lease_id;
+const supersededEpochs = Array.from({ length: Math.max(0, ACTIVE_EPOCH - 1) }, (_, i) => i + 1);
 
 const gate = promoterGate({
   commit: { sha: E1_HEAD, message: e1Message },
   checkpoint: e1.value,
-  activeEpoch: 2,
+  activeEpoch: ACTIVE_EPOCH,
   activeLease,
-  supersededEpochs: [1],
+  supersededEpochs,
   hygiene: scanText(e1Text),
   canonical: { headSha: null, expectedOldSha: null },
 });
-const commentFence = fenceComment({ commentEpoch: STALE_COMMENT_EPOCH, activeEpoch: 2 });
+const commentFence = fenceComment({ commentEpoch: STALE_COMMENT_EPOCH, activeEpoch: ACTIVE_EPOCH });
 
 // --- preservation / isolation ----------------------------------------------
 const e1StillExists = tryGit(["rev-parse", "--verify", `refs/remotes/origin/${E1_BRANCH}`]).ok;
-const e2Differs = e2.branch !== E1_BRANCH && e2.sha !== E1_HEAD;
+const activeDiffers = active.branch !== E1_BRANCH && active.sha !== E1_HEAD;
 
-const cpCommit = e2.checkpoint?.last_verified_checkpoint?.commit_sha ?? null;
+const cpCommit = active.checkpoint?.last_verified_checkpoint?.commit_sha ?? null;
 const cpCommitReachable = cpCommit
-  ? spawnSync("git", ["merge-base", "--is-ancestor", cpCommit, `origin/${e2.branch}`], { cwd: REPO }).status === 0
+  ? spawnSync("git", ["merge-base", "--is-ancestor", cpCommit, `origin/${active.branch}`], { cwd: REPO }).status === 0
   : false;
 const conformanceFindings = [];
-if (!e2.validation.ok) {
-  conformanceFindings.push({ id: "CHECKPOINT_V2_NONCONFORMANT", errors: e2.validation.errors });
-}
-if (cpCommit && !cpCommitReachable) {
+if (!cpCommitReachable) {
   conformanceFindings.push({
     id: "CHECKPOINT_COMMIT_NOT_REACHABLE",
     commit_sha: cpCommit,
-    note: "The checkpoint names a pre-amend commit that is not reachable from the pushed branch; the authoritative pushed HEAD is the branch head.",
+    note: "The checkpoint names a commit that is not reachable from the pushed branch.",
   });
 }
 
@@ -154,7 +157,11 @@ fs.writeFileSync(path.join(SUPP, "usage-takeover-composer.json"), JSON.stringify
 // --- N5 independence --------------------------------------------------------
 const base = JSON.parse(fs.readFileSync(path.join(SUPP, "usage-executor-reviewer-planner.json"), "utf8"));
 const executorRow = base.executor_primary_deepseek?.usage?.[0] || null;
-const plannerRow = base.planner_neon_antigravity_latest?.usage?.[0] || base.planner_neon_antigravity?.usage?.[0] || null;
+const plannerRow =
+  base.reviewer_supplement_planner?.usage?.[0] ||
+  base.planner_neon_antigravity_latest?.usage?.[0] ||
+  base.planner_neon_antigravity?.usage?.[0] ||
+  null;
 const n5 = {
   generated_at_utc: new Date().toISOString(),
   authority: "GH #15 comment 7367330448 (Owner closeout #6) / 7367463777",
@@ -179,11 +186,11 @@ const n5 = {
     reviewer_supplement: {
       agent_id: "91354953-96f5-42ef-a9fd-67b33e7bdfa7",
       agent_name: "Suntory Independent Planner",
-      prior_run_id: base.planner_neon_antigravity_latest?.run_id ?? base.planner_neon_antigravity?.run_id ?? null,
+      prior_run_id: base.reviewer_supplement_planner?.run_id ?? null,
       observed_provider: plannerRow?.provider ?? null,
       observed_model: plannerRow?.model ?? null,
       effective_model_family: "gemini-neon",
-      note: "The in_review wakeup dispatches this reviewer; its own terminal usage[] will be added by the review run.",
+      note: "The in_review wakeup dispatches this reviewer; its own terminal usage[] is added by the review run.",
     },
   },
   observed_providers: [...new Set([executorRow?.provider, usageRow?.provider, plannerRow?.provider].filter(Boolean))],
@@ -200,9 +207,10 @@ fs.writeFileSync(path.join(SUPP, "n5-independence.json"), JSON.stringify(n5, nul
 
 // --- evidence bundle --------------------------------------------------------
 const evidence = {
-  status: conformanceFindings.length ? "PASS_WITH_CONFORMANCE_FINDINGS" : "PASS",
+  status: conformanceFindings.length ? "FAIL" : "PASS",
   generated_at_utc: new Date().toISOString(),
   sandbox_issue: SANDBOX_ISSUE,
+  active_epoch: ACTIVE_EPOCH,
   epoch1: {
     branch: E1_BRANCH,
     head_sha: E1_HEAD,
@@ -210,24 +218,24 @@ const evidence = {
     still_present_on_origin: e1StillExists,
     checkpoint_valid: e1.ok,
   },
-  epoch2: {
-    branch: e2.branch,
-    head_sha: e2.sha,
-    checkpoint_valid: e2.validation.ok,
-    checkpoint_validation_errors: e2.validation.errors,
+  active_epoch_checkpoint: {
+    branch: active.branch,
+    head_sha: active.sha,
+    checkpoint_valid: active.validation.ok,
+    checkpoint_validation_errors: active.validation.errors,
     checkpoint_commit_sha: cpCommit,
     checkpoint_commit_reachable: cpCommitReachable,
-    fence_epoch: e2.checkpoint.fencing.fence_epoch,
-    lease_id: e2.checkpoint.fencing.lease_id,
-    owner_run_id: e2.checkpoint.fencing.owner_run_id,
-    superseded_epochs: e2.checkpoint.fencing.superseded_epochs,
-    prior_attempt_refs_preserved: e2.checkpoint.fencing.prior_attempt_refs_preserved,
-    recovery_attempt_count: e2.checkpoint.fencing.recovery_attempt_count,
-    branches_differ: e2Differs,
+    fence_epoch: active.checkpoint.fencing.fence_epoch,
+    lease_id: active.checkpoint.fencing.lease_id,
+    owner_run_id: active.checkpoint.fencing.owner_run_id,
+    superseded_epochs: active.checkpoint.fencing.superseded_epochs,
+    prior_attempt_refs_preserved: active.checkpoint.fencing.prior_attempt_refs_preserved,
+    recovery_attempt_count: active.checkpoint.fencing.recovery_attempt_count,
+    branches_differ: activeDiffers,
   },
   live_stale_writer_retest: {
     e1_commit_sha: E1_HEAD,
-    active_epoch: 2,
+    active_epoch: ACTIVE_EPOCH,
     active_lease: activeLease,
     promoter_decision: gate.decision,
     expected: "STALE_EPOCH_REJECTED",
@@ -237,7 +245,7 @@ const evidence = {
   live_comment_fencing: {
     stale_comment_id: STALE_COMMENT_ID,
     stale_comment_epoch: STALE_COMMENT_EPOCH,
-    active_epoch: 2,
+    active_epoch: ACTIVE_EPOCH,
     decision: commentFence.decision,
     expected: "STALE_COMMENT_FENCED",
     pass: commentFence.decision === "STALE_COMMENT_FENCED",
@@ -248,7 +256,7 @@ const evidence = {
   },
   takeover_usage: takeoverUsage,
   conformance_findings: conformanceFindings,
-  rejected_epoch2_candidates: rejected,
+  rejected_active_epoch_candidates: rejected,
 };
 fs.writeFileSync(path.join(SUPP, "live-handoff-evidence.json"), JSON.stringify(evidence, null, 2) + "\n");
 
@@ -265,8 +273,8 @@ console.log(
   JSON.stringify(
     {
       status: evidence.status,
-      epoch2_branch: e2.branch,
-      epoch2_sha: e2.sha,
+      active_epoch_branch: active.branch,
+      active_epoch_sha: active.sha,
       promoter_decision: gate.decision,
       comment_decision: commentFence.decision,
       e1_preserved: e1StillExists,

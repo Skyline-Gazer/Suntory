@@ -1,0 +1,20 @@
+{
+  "source": "GH #15 comment 7367463777 item 4 (Owner-supplied Cursor Spending dashboard screenshot)",
+  "owner_console_evidence": {
+    "plan": "Pro $20/mo",
+    "next_reset": "Jan 2",
+    "cursor_models_pool_used_pct": 1,
+    "other_models_used_pct": 0,
+    "on_demand_spending": "Disabled",
+    "monthly_limit": "Disabled"
+  },
+  "interpretation": "Zero-overage prevention configuration confirmed by Owner-supplied console evidence; pooled Cursor allowance observed at 1% used. Composer runs on the Cursor Models pool, distinct from the free-route gateway pools.",
+  "not_claimed": [
+    "itemized historical charge records",
+    "exact Composer-only quota",
+    "exact per-model cost",
+    "conversion of unpriced Multica counters to cost"
+  ],
+  "policy": "BLK-06=B subscription-first; no incremental API/overage spend; no automatic paid escalation.",
+  "telemetry_rule": "cost_usd_ticks==0 with uncosted_* counters is COST_UNKNOWN, never $0.00 economic cost."
+}

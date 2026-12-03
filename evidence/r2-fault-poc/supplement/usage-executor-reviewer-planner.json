@@ -1,0 +1,169 @@
+{
+  "generated_at_utc": "2026-12-03T05:10:00Z",
+  "authority": "THEB-31 comment 01a23a47-37e5-7812-9f72-2d094a6ba8a2 (Path A F4: correct run attribution and complete the usage bundle)",
+  "attribution_note": "The live cross-runtime handoff epoch 1 is run 01a23a33-d083-79be-8911-b4bde990baba. Run 01a2398a-2d77-7d87-9fec-a5491f27bd93 is the original seven-scenario PoC run on attempt/b2-w0-fault-poc/e1-1f27bd93 @ d6e06019 and is not the live-handoff run.",
+  "executor_primary_deepseek": {
+    "run_id": "01a2398a-2d77-7d87-9fec-a5491f27bd93",
+    "agent_id": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+    "runtime_id": "44724503-40ef-4270-b9d1-f5cdd44a9fce",
+    "status": "completed",
+    "started_at": "2026-12-03T01:34:47Z",
+    "completed_at": "2026-12-03T01:49:10Z",
+    "usage": [
+      {
+        "cache_read_tokens": 8373248,
+        "cache_write_tokens": 0,
+        "input_tokens": 193482,
+        "model": "group/free-deepseek[1m]",
+        "output_tokens": 74379,
+        "provider": "claude"
+      }
+    ],
+    "issue": "THEB-31",
+    "role": "original seven-scenario PoC primary executor (epoch 1 of the original PoC, branch attempt/b2-w0-fault-poc/e1-1f27bd93)"
+  },
+  "executor_live_handoff_epoch1": {
+    "run_id": "01a23a33-d083-79be-8911-b4bde990baba",
+    "agent_id": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+    "runtime_id": "44724503-40ef-4270-b9d1-f5cdd44a9fce",
+    "status": "completed",
+    "started_at": "2026-12-03T04:40:04Z",
+    "completed_at": "2026-12-03T04:49:03Z",
+    "usage": [
+      {
+        "cache_read_tokens": 9391104,
+        "cache_write_tokens": 0,
+        "input_tokens": 385248,
+        "model": "group/free-deepseek[1m]",
+        "output_tokens": 49870,
+        "provider": "claude"
+      }
+    ],
+    "issue": "THEB-31",
+    "role": "live cross-runtime handoff epoch 1 owner (attempt/b2-w0-fault-poc/e1-e990baba @ 10e62c44)"
+  },
+  "executor_takeover_composer": {
+    "run_id": "01a23a36-a786-7c54-a137-6d9692c270bb",
+    "agent_id": "a7d6fa15-d62a-4c41-9715-2887bb17df42",
+    "runtime_id": "95bd2f41-6ff5-4e7e-b6ff-ce51b0d92ee9",
+    "status": "completed",
+    "started_at": "2026-12-03T04:43:10Z",
+    "completed_at": "2026-12-03T04:44:38Z",
+    "usage": [
+      {
+        "cache_read_tokens": 514880,
+        "cache_write_tokens": 0,
+        "input_tokens": 29922,
+        "model": "composer-2.5",
+        "output_tokens": 8414,
+        "provider": "cursor"
+      }
+    ],
+    "issue": "THEB-37",
+    "role": "replacement executor epoch 2 (attempt/b2-w0-fault-poc/e2-692c270b @ 0de483bc)"
+  },
+  "reviewer_tier2_glm": {
+    "run_id": "01a23996-d4dd-7913-a0fd-9ecf5ec867e4",
+    "agent_id": "f2729214-1790-4373-b753-7ea7a0cc9a92",
+    "runtime_id": "d27bf805-9c5d-4cf2-9abf-89b5324446f1",
+    "status": "completed",
+    "started_at": "2026-12-03T01:48:36Z",
+    "completed_at": "2026-12-03T01:53:31Z",
+    "usage": [
+      {
+        "cache_read_tokens": 1864640,
+        "cache_write_tokens": 0,
+        "input_tokens": 95398,
+        "model": "group/free-glm",
+        "output_tokens": 9390,
+        "provider": "omp"
+      }
+    ],
+    "issue": "THEB-31",
+    "role": "original Tier-2 reviewer of the seven-scenario package"
+  },
+  "reviewer_supplement_planner": {
+    "run_id": "01a23a3b-ac02-7006-bbe9-7b66e6cf305a",
+    "agent_id": "91354953-96f5-42ef-a9fd-67b33e7bdfa7",
+    "runtime_id": "7a1bfb0e-7b91-4753-a877-7c93a58b851d",
+    "status": "completed",
+    "started_at": "2026-12-03T04:48:39Z",
+    "completed_at": "2026-12-03T04:59:33Z",
+    "usage": [
+      {
+        "cache_read_tokens": 2017788,
+        "cache_write_tokens": 0,
+        "input_tokens": 218414,
+        "model": "gemini-4-neon-xhigh",
+        "output_tokens": 49791,
+        "provider": "antigravity"
+      }
+    ],
+    "issue": "THEB-31",
+    "role": "supplement reviewer that returned FAIL (F1-F4) and dispatched Path A"
+  },
+  "planner_neon_antigravity_latest": {
+    "run_id": "01a23728-8a14-708b-a883-fd82b3531f92",
+    "agent_id": "91354953-96f5-42ef-a9fd-67b33e7bdfa7",
+    "runtime_id": "7a1bfb0e-7b91-4753-a877-7c93a58b851d",
+    "status": "completed",
+    "started_at": "2026-12-02T14:28:55Z",
+    "completed_at": "2026-12-02T14:52:59Z",
+    "usage": [
+      {
+        "cache_read_tokens": 7111283,
+        "cache_write_tokens": 0,
+        "input_tokens": 327779,
+        "model": "gemini-4-neon-xhigh",
+        "output_tokens": 141740,
+        "provider": "antigravity"
+      }
+    ],
+    "issue": "THEB-26",
+    "role": "Independent Planner prior terminal run (same reviewer lane)"
+  },
+  "theb31_issue_usage_aggregate": {
+    "fetched_at_utc": "2026-12-03T05:05:00Z",
+    "source": "multica issue usage 01a2398a-2d4f-7254-8ac2-fbeefd0774e4 --output json",
+    "terminal_runs_included": [
+      "01a2398a-2d77-7d87-9fec-a5491f27bd93",
+      "01a23996-d4dd-7913-a0fd-9ecf5ec867e4",
+      "01a23a33-d083-79be-8911-b4bde990baba",
+      "01a23a3b-ac02-7006-bbe9-7b66e6cf305a"
+    ],
+    "cost_usd_ticks": 0,
+    "metered_task_count": 4,
+    "task_count": 4,
+    "terminal_task_count": 4,
+    "total_cache_read_tokens": 21646780,
+    "total_cache_write_tokens": 0,
+    "total_input_tokens": 892542,
+    "total_output_tokens": 183430,
+    "uncosted_cache_read_tokens": 21646780,
+    "uncosted_cache_write_tokens": 0,
+    "uncosted_input_tokens": 892542,
+    "uncosted_output_tokens": 183430,
+    "unreported_task_count": 0
+  },
+  "theb37_issue_usage_aggregate": {
+    "fetched_at_utc": "2026-12-03T04:47:00Z",
+    "source": "multica issue usage 01a23a36-a74b-7bfb-a5b0-6b28ef0acabf --output json",
+    "terminal_runs_included": [
+      "01a23a36-a786-7c54-a137-6d9692c270bb"
+    ],
+    "cost_usd_ticks": 0,
+    "metered_task_count": 1,
+    "task_count": 1,
+    "terminal_task_count": 1,
+    "total_cache_read_tokens": 514880,
+    "total_cache_write_tokens": 0,
+    "total_input_tokens": 29922,
+    "total_output_tokens": 8414,
+    "uncosted_cache_read_tokens": 514880,
+    "uncosted_cache_write_tokens": 0,
+    "uncosted_input_tokens": 29922,
+    "uncosted_output_tokens": 8414,
+    "unreported_task_count": 0
+  },
+  "telemetry_semantics": "Multica cost_usd_ticks==0 with uncosted_* counters is UNPRICED_IN_MULTICA (COST_UNKNOWN), never $0.00 economic cost."
+}
