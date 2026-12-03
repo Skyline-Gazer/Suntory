@@ -1,0 +1,22 @@
+{"decision":"ACCEPTED","fence_epoch":3,"lease_id":"lease-b2-w0-gm-poc-e3-0132bcc4","event":"stale_lease_probe","events":40}
+exit=0
+{"decision":"REJECTED","reason":"stale_writer_epoch","input_epoch":1,"active_fence_epoch":3}
+exit=2
+{"decision":"REJECTED","reason":"future_epoch_not_minted","input_epoch":4,"active_fence_epoch":3}
+exit=2
+{"decision":"REJECTED","reason":"invalid_fence_epoch","got":"abc"}
+exit=2
+{"decision":"REJECTED","reason":"payload_contains_secret_pattern","at":"$.note"}
+exit=2
+{"decision":"REJECTED","reason":"invalid_payload_json"}
+exit=2
+{"decision":"REJECTED","reason":"payload_contains_absolute_path","at":"$.log"}
+exit=2
+{"decision":"REJECTED","reason":"missing_lease_id","note":"every writer must carry an explicit lease; init without lease is forbidden (fail closed)"}
+exit=2
+{"decision":"REJECTED","reason":"missing_ckpt_state_env","note":"CKPT_STATE is required — the writer never assumes a default path so it cannot overwrite a committed state file (Devin PR #37 BUG #4)"}
+exit=2
+{"decision":"REJECTED","reason":"stale_writer_lease","input_lease_id":"lease-WRONG-lease-b2-w0-gm-poc-e3","active_lease_id":"lease-b2-w0-gm-poc-e3-0132bcc4"}
+exit=2
+{"decision":"REJECTED","reason":"payload_contains_secret_pattern","at":"$.token_x"}
+exit=2

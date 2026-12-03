@@ -1,0 +1,302 @@
+{
+  "schema_version": "suntory.checkpoint/v2",
+  "task_id": "THEB-30",
+  "multica_issue_uuid": "01a2398a-2704-748c-8499-43eb0c41983c",
+  "wp_id": "B2-W0-GM-POC",
+  "authorization_level": "L1",
+  "authority_refs": [
+    "GH #15 comment 7350373665 (GATE-AUTH-L1-W0-SANDBOX)",
+    "GH #15 comment 7350373665 body sha256: 61b481d923a8e619348d862a418c3b0cd7d43e12963e1e038904ae5d0701efe1",
+    "planning baseline 84e06ad5cce7da3546ef87e1f64fccbf1e654ebe node B2-W0-GM-POC",
+    "Epoch-2 dispatch comment 01a239d0-322c-7089-895a-9c7d6df9a037 on THEB-30"
+  ],
+  "baseline_sha": "1fd7b3d688cec936ea6bc131313a715bcdc2415c",
+  "candidate_identity": {
+    "candidate_label": "none (platform-qualification PoC)",
+    "tarball_path": null,
+    "tarball_sha256": null,
+    "source_commit_sha": null
+  },
+  "disposition": {
+    "execution_disposition": "TERMINAL_COMPLETE",
+    "evidence_acceptance": "UNDER_REVIEW",
+    "product_gate_verdict": "NOT_VERIFIED",
+    "recovery_state": "NONE",
+    "candidate_identity": {
+      "candidate_label": "none",
+      "tarball_sha256": null,
+      "source_commit_sha": null
+    }
+  },
+  "acceptance_checks": [
+    {
+      "check": "BLK-07 rulesets deployed + gh api readback",
+      "result": "PASS",
+      "evidence": "rulesets/readback-summary.json"
+    },
+    {
+      "check": "L3b nested attempt protection live (F1)",
+      "result": "PASS",
+      "evidence": "negcontrols-e2/n4-probe-l3b-delete.txt + rules/branches readback"
+    },
+    {
+      "check": "N4 destructive negative tests on disposable protected probe refs, true exit codes",
+      "result": "PASS",
+      "evidence": "negcontrols-e2/"
+    },
+    {
+      "check": "N1 non-authority comment rejected, no transition",
+      "result": "PASS",
+      "evidence": "n1/ logs (checkpoint event log)"
+    },
+    {
+      "check": "N2 sync replay zero duplicates (live-verified)",
+      "result": "PASS",
+      "evidence": "n2-sync-replay-run1/2.json"
+    },
+    {
+      "check": "N2 terminal reconciliation non-deadlocking convergence",
+      "result": "PASS",
+      "evidence": "n2-converged-result.json (exit 0) + n2-violation-result.json (exit 2)"
+    },
+    {
+      "check": "N3 real gh failure enqueued fail-closed",
+      "result": "PASS",
+      "evidence": "n3-queue-e2.json"
+    },
+    {
+      "check": "N5 PASS-without-evidence rejected (allowlist)",
+      "result": "PASS",
+      "evidence": "checkpoint event log pre/post_N5"
+    },
+    {
+      "check": "N7 checkpoint fencing fail-closed (7 probes)",
+      "result": "PASS",
+      "evidence": "checkpoint-failclosed-probes.txt"
+    },
+    {
+      "check": "BLK-08 native structured properties (5x multica property create)",
+      "result": "UNVERIFIED",
+      "evidence": "F6: workspace owner/admin permission required — pending Owner"
+    },
+    {
+      "check": "Gate Verdict NOT_APPLICABLE option",
+      "result": "UNVERIFIED",
+      "evidence": "F6/S21: Owner ruling pending"
+    }
+  ],
+  "runtime_hygiene": {
+    "worktree_isolated": true,
+    "attempt_branch": "attempt/b2-w0-gm-poc/e2-6b2c7789",
+    "canonical_branch_untouched": true,
+    "secret_redaction": "shared-credential identity redacted; hygiene gate rejects secrets/abs-paths pre-write",
+    "biome_clean": true
+  },
+  "last_verified_checkpoint": {
+    "event": "post_N2",
+    "at_index": 12
+  },
+  "fencing": {
+    "fence_epoch": 2,
+    "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+    "owner_run_id": "01a239d0-6b2c-7789-8011-edad83e0f39a",
+    "attempt_branch": "attempt/b2-w0-gm-poc/e2-6b2c7789",
+    "canonical_target_branch": "evidence/r2-q-gm-poc",
+    "promoted_by_single_promoter": false,
+    "promotion_mode": "PR open, awaiting Tier 2 review PASS + bot triage before merge (F2 discipline)",
+    "superseded_epochs": [
+      1
+    ],
+    "prior_attempt_refs_preserved": [
+      {
+        "epoch": 1,
+        "lease_id": "lease-b2-w0-gm-poc-e1-6a979c22",
+        "attempt_branch": "attempt/b2-w0-gm-poc/e1796263426-6a979c22",
+        "last_pushed_sha": "2a036bc17fd5d1db0e0f066a3c71c9f311f2b803",
+        "unrecovered_local_host_work": false,
+        "preservation_disposition": "READ_ONLY_FORENSIC_AUDIT"
+      }
+    ],
+    "recovery_attempt_count": 2,
+    "max_recovery_attempts": 2
+  },
+  "sandbox_issues": {
+    "github_issue": "Skyline-Gazer/Suntory#33",
+    "github_project19_item": "PVTI_lADOEwGMMc4BtsUAzhN9f4Y",
+    "multica_blk08_property_sandbox": "THEB-35 (01a239a7-bb63-74fe-a139-132cc6d6649c)",
+    "multica_recovery_sandbox": "THEB-36 (01a239a7-f626-7433-af2f-413b05b03de6)"
+  },
+  "evidence_paths": [
+    "evidence/r2-q-gm-poc/evidence/",
+    "evidence/r2-q-gm-poc/governance/"
+  ],
+  "exact_next_safe_action": "Tier 2 clean-scratch re-review of this PR; no L2 action; Owner BLK-08 property creation + S21 approval-count ruling pending",
+  "known_blockers": [
+    "F6 BLK-08 native property definitions (workspace admin action)",
+    "S21 L1 approval count ruling (Owner)"
+  ],
+  "event_log": [
+    {
+      "at": "2026-12-03T03:04:41.464Z",
+      "event": "mint",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issues": {
+          "github": "Skyline-Gazer/Suntory#33",
+          "project19_item": "PVTI_lADOEwGMMc4BtsUAzhN9f4Y",
+          "multica_blk08": "THEB-35",
+          "multica_recovery": "THEB-36"
+        }
+      }
+    },
+    {
+      "at": "2026-12-03T03:04:41.518Z",
+      "event": "pre_N1",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue_ids": [
+          "THEB-30",
+          "THEB-35",
+          "THEB-36"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:22.150Z",
+      "event": "post_N1",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "rejections": [
+          "not_registered",
+          "wrong_issue",
+          "gh_unavailable_enqueued"
+        ],
+        "positive": "ALLOWED digest-verified",
+        "sandbox_issue_ids": [
+          "THEB-30",
+          "THEB-35",
+          "THEB-36"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:22.210Z",
+      "event": "pre_N5",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue": "THEB-35"
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:36.607Z",
+      "event": "post_N5",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "rejections": [
+          "missing_evidence",
+          "evidence_PENDING",
+          "BLOCKED_QUOTA_out_of_domain",
+          "invalid_sha256"
+        ],
+        "positive": "ALLOWED full-valid-set",
+        "sandbox_issue": "THEB-35"
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:36.666Z",
+      "event": "pre_N2",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue_ids": [
+          "THEB-30",
+          "THEB-35",
+          "THEB-36"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:49.819Z",
+      "event": "pre_N2_sync_replay_run1",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue": "THEB-35",
+        "gh_issue_id": 6758899002
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:55.240Z",
+      "event": "pre_N2_sync_replay_run2",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue": "THEB-35",
+        "gh_issue_id": 6758899002
+      }
+    },
+    {
+      "at": "2026-12-03T03:05:59.003Z",
+      "event": "post_N2",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "converged": "ready_for_consolidation=true exit0",
+        "violation_exit": 2,
+        "sync_replays": [
+          "created1_dedup0",
+          "created0_dedup0"
+        ],
+        "sandbox_issue_ids": [
+          "THEB-30",
+          "THEB-35",
+          "THEB-36"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T03:06:39.409Z",
+      "event": "pre_N2_sync_replay_run1",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue": "THEB-35",
+        "gh_issue_id": 6758899002
+      }
+    },
+    {
+      "at": "2026-12-03T03:06:44.076Z",
+      "event": "pre_N2_sync_replay_run2",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "sandbox_issue": "THEB-35",
+        "gh_issue_id": 6758899002
+      }
+    },
+    {
+      "at": "2026-12-03T03:06:49.200Z",
+      "event": "post_N2",
+      "fence_epoch": 2,
+      "lease_id": "lease-b2-w0-gm-poc-e2-6b2c7789",
+      "payload": {
+        "converged": "ready_for_consolidation=true exit0",
+        "violation_exit": 2,
+        "sync_replays": [
+          "run1_created1_verified_unique",
+          "run2_created0_verified_unique"
+        ],
+        "sandbox_issue_ids": [
+          "THEB-30",
+          "THEB-35",
+          "THEB-36"
+        ]
+      }
+    }
+  ]
+}
