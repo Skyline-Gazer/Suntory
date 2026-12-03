@@ -1,0 +1,32 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "" } = Astro.props;
+const siteTitle = "Synthetic Benchmark Baseline";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === siteTitle ? title : `${title} · ${siteTitle}`}</title>
+    <meta name="description" content={description} />
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0 auto; max-width: 46rem; padding: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6; }
+      header, footer { padding: 1rem 0; }
+      article { margin-bottom: 2rem; }
+      pre { overflow-x: auto; padding: 1rem; background: #f4f4f4; }
+      table { border-collapse: collapse; }
+      th, td { border: 1px solid #ccc; padding: 0.25rem 0.5rem; }
+      blockquote { border-left: 3px solid #999; margin-left: 0; padding-left: 1rem; }
+    </style>
+  </head>
+  <body>
+    <header><a href="/">{siteTitle}</a></header>
+    <main><slot /></main>
+    <footer>Astro Minimal baseline · synthetic corpus</footer>
+  </body>
+</html>

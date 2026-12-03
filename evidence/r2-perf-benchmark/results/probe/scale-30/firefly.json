@@ -1,0 +1,71 @@
+{
+  "probe": "OUT-0399-runtime-network",
+  "label": "firefly",
+  "injected_external_assets": false,
+  "base_url": "http://127.0.0.1:35351",
+  "browser": {
+    "version": "159.0.8154.6"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "measured_at_utc": "2026-12-03T02:23:11.623Z",
+      "wall_ms": 2122,
+      "lcp_ms": 352,
+      "cls": 0.0039,
+      "fcp_ms": 200,
+      "ttfb_ms": 15.3,
+      "tbt_ms": 19,
+      "long_task_count": 1,
+      "layout_shift_count": 7,
+      "dom_content_loaded_ms": 533,
+      "load_ms": 562,
+      "resource_count": 70,
+      "resource_encoded_bytes": 7990198,
+      "resource_transfer_bytes": 8011198,
+      "request_count": 71,
+      "external_request_count": 0,
+      "external_requests": [],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failed_responses": [
+        {
+          "url": "http://127.0.0.1:35351/assets/music/cover/109951169585655912.webp",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "path": "/posts/post-029/",
+      "measured_at_utc": "2026-12-03T02:23:13.726Z",
+      "wall_ms": 2054,
+      "lcp_ms": 304,
+      "cls": 0.0002,
+      "fcp_ms": 136,
+      "ttfb_ms": 3.9,
+      "tbt_ms": 30,
+      "long_task_count": 2,
+      "layout_shift_count": 1,
+      "dom_content_loaded_ms": 488,
+      "load_ms": 492,
+      "resource_count": 74,
+      "resource_encoded_bytes": 8151841,
+      "resource_transfer_bytes": 8174041,
+      "request_count": 75,
+      "external_request_count": 0,
+      "external_requests": [],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failed_responses": [
+        {
+          "url": "http://127.0.0.1:35351/assets/music/cover/109951169585655912.webp",
+          "status": 404
+        }
+      ]
+    }
+  ],
+  "total_external_request_count": 0,
+  "external_requests": []
+}

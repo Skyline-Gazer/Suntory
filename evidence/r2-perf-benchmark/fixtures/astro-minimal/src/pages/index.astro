@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
+);
+const pageSize = 10;
+const pageCount = Math.max(1, Math.ceil(posts.length / pageSize));
+const page = posts.slice(0, pageSize);
+---
+<Base title="Synthetic Benchmark Baseline" description="Synthetic benchmark corpus">
+  <h1>Synthetic Benchmark Baseline</h1>
+  {page.map((post) => (
+    <article>
+      <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
+      <p><time datetime={post.data.published.toISOString().slice(0, 10)}>{post.data.published.toISOString().slice(0, 10)}</time></p>
+      <p>{post.data.description}</p>
+    </article>
+  ))}
+  <nav class="pagination">
+    {pageCount > 1 && <span>page 1 of {pageCount}</span>}
+  </nav>
+</Base>

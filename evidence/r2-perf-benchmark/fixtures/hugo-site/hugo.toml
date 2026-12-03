@@ -1,0 +1,14 @@
+baseURL = "https://benchmark.example.com/"
+languageCode = "en-us"
+title = "Synthetic Benchmark Baseline"
+disableKinds = ["sitemap", "robotsTXT", "404"]
+paginate = 10
+
+[markup]
+  [markup.highlight]
+    noClasses = true
+  [markup.goldmark.renderer]
+    unsafe = false
+
+[taxonomies]
+  tag = "tags"

@@ -1,0 +1,28 @@
+
+Command '/usr/bin/chromium-browser' requires the chromium snap to be installed.
+Please install it with:
+
+snap install chromium
+
+[prepare] content scale=300 written for 4 targets
+firefly-scale300-cold: exit=0 wall=166188ms rss=5370.7MB dist=139840875
+firefly-scale300-warm: exit=0 wall=160601ms rss=5330.8MB dist=139840876
+firefly: pages=2 external=0
+hugo-scale300-cold: exit=0 wall=312ms rss=87MB dist=2872918
+hugo-scale300-warm: exit=0 wall=386ms rss=86.7MB dist=2872918
+hugo: pages=2 external=0
+astro-minimal-scale300-cold: exit=0 wall=3795ms rss=542.4MB dist=1402290
+astro-minimal-scale300-warm: exit=0 wall=3109ms rss=503.3MB dist=1402290
+astro-minimal: pages=2 external=0
+c1-poc5-scale300-cold: exit=0 wall=47712ms rss=863.2MB dist=2427577
+c1-poc5-scale300-warm: exit=0 wall=46690ms rss=757.7MB dist=2427577
+c1-poc5: pages=2 external=0
+aggregation COMPLETE: 8 runs -> results/metrics.json, results/metrics.tsv
+PASS out0399-clean-dist-zero-external: {"exit":0,"external":0}
+PASS out0399-injected-external-script-and-font-detected: {"exit":0,"external":2,"caughtScript":true,"caughtFont":true,"urls":["https://cdn.invalid.example/out0399-tracker.js","https://fonts.invalid.example/x.woff2"]}
+PASS aggregate-clean-matrix-succeeds: {"exit":0}
+PASS aggregate-corrupted-timing-aborts-nonzero: {"exit":1,"stderr":["  - scale-300/hugo-scale300-warm.json: marked corrupted","  - scale-300/hugo-scale300-warm.json: time_elapsed_sec=null","  - scale-300/hugo-scale300-warm.json: max_rss_kb=null"]}
+PASS aggregate-failed-build-aborts-nonzero: {"exit":1}
+PASS aggregate-missing-run-aborts-nonzero: {"exit":1}
+negative tests: ALL_DETECTED
+[run-all] done

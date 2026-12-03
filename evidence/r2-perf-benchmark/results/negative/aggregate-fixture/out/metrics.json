@@ -1,0 +1,58 @@
+{
+  "schema": "suntory.perf-baseline/v1",
+  "status": "COMPLETE",
+  "generated_at_utc": "2026-12-03T02:24:33.295Z",
+  "baseline_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "c1_candidate": {
+    "label": "poc.5",
+    "tarball_sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+    "source_ref": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa"
+  },
+  "thresholds_status": "NOT_FROZEN",
+  "budget_adjudication": "NONE — measurements only; no numerical threshold is frozen or recommended",
+  "owner_decision": "Performance_Budget=A (research authorization only)",
+  "rows": [
+    {
+      "target": "hugo",
+      "target_label": "fixture",
+      "scale": 300,
+      "mode": "cold",
+      "build_wall_ms": 1200,
+      "build_wall_sec": 1.2,
+      "peak_rss_mb": 97.7,
+      "dist_total_bytes": 1000,
+      "dist_total_mib": 0,
+      "html_bytes": 500,
+      "js_bytes": 0,
+      "css_bytes": 100,
+      "other_bytes": 400,
+      "file_count": 10,
+      "html_files": 2,
+      "warm_over_cold": null,
+      "warm_saving_pct": null,
+      "exit_code": 0,
+      "log": "fixture"
+    },
+    {
+      "target": "hugo",
+      "target_label": "fixture",
+      "scale": 300,
+      "mode": "warm",
+      "build_wall_ms": 900,
+      "build_wall_sec": 0.9,
+      "peak_rss_mb": 97.7,
+      "dist_total_bytes": 1000,
+      "dist_total_mib": 0,
+      "html_bytes": 500,
+      "js_bytes": 0,
+      "css_bytes": 100,
+      "other_bytes": 400,
+      "file_count": 10,
+      "html_files": 2,
+      "warm_over_cold": 0.75,
+      "warm_saving_pct": 25,
+      "exit_code": 0,
+      "log": "fixture"
+    }
+  ]
+}

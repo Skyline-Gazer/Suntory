@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const byTag = new Map();
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      if (!byTag.has(tag)) byTag.set(tag, []);
+      byTag.get(tag).push(post);
+    }
+  }
+  return [...byTag.entries()].map(([tag, entries]) => ({ params: { tag }, props: { tag, entries } }));
+}
+
+const { tag, entries } = Astro.props;
+---
+<Base title={`Tag: ${tag}`} description={`Posts tagged ${tag}`}>
+  <h1>Tag: {tag}</h1>
+  {entries.map((post) => (
+    <article>
+      <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
+      <p>{post.data.description}</p>
+    </article>
+  ))}
+</Base>

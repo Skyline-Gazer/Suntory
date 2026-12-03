@@ -1,0 +1,68 @@
+{
+  "schema": "suntory.perf-negative-tests/v1",
+  "generated_at_utc": "2026-12-03T02:24:25.435Z",
+  "tests": [
+    {
+      "name": "out0399-clean-dist-zero-external",
+      "result": "PASS",
+      "pass": true,
+      "detail": {
+        "exit": 0,
+        "external": 0
+      }
+    },
+    {
+      "name": "out0399-injected-external-script-and-font-detected",
+      "result": "DETECTED",
+      "pass": true,
+      "detail": {
+        "exit": 0,
+        "external": 2,
+        "caughtScript": true,
+        "caughtFont": true,
+        "urls": [
+          "https://cdn.invalid.example/out0399-tracker.js",
+          "https://fonts.invalid.example/x.woff2"
+        ]
+      }
+    },
+    {
+      "name": "aggregate-clean-matrix-succeeds",
+      "result": "PASS",
+      "pass": true,
+      "detail": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "aggregate-corrupted-timing-aborts-nonzero",
+      "result": "DETECTED",
+      "pass": true,
+      "detail": {
+        "exit": 1,
+        "stderr": [
+          "  - scale-300/hugo-scale300-warm.json: marked corrupted",
+          "  - scale-300/hugo-scale300-warm.json: time_elapsed_sec=null",
+          "  - scale-300/hugo-scale300-warm.json: max_rss_kb=null"
+        ]
+      }
+    },
+    {
+      "name": "aggregate-failed-build-aborts-nonzero",
+      "result": "DETECTED",
+      "pass": true,
+      "detail": {
+        "exit": 1
+      }
+    },
+    {
+      "name": "aggregate-missing-run-aborts-nonzero",
+      "result": "DETECTED",
+      "pass": true,
+      "detail": {
+        "exit": 1
+      }
+    }
+  ],
+  "status": "ALL_PASS"
+}

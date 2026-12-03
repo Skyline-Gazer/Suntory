@@ -1,0 +1,35 @@
+{
+  "created_at_utc": "2026-12-03T02:09:35.004Z",
+  "targets": {
+    "firefly": {
+      "label": "Firefly (Suntory dev@f3f1c085)",
+      "build": "pnpm build",
+      "dist": "dist",
+      "content": "src/content/posts",
+      "dir": "scratch/targets/firefly"
+    },
+    "hugo": {
+      "label": "Hugo 0.140.2 (minimal hand-written layout)",
+      "build": "hugo --minify (HUGO_BIN)",
+      "dist": "public",
+      "content": "content/posts",
+      "dir": "scratch/targets/hugo"
+    },
+    "astro-minimal": {
+      "label": "Astro Minimal (hand-written minimal blog)",
+      "build": "./node_modules/.bin/astro build",
+      "dist": "dist",
+      "content": "src/content/posts",
+      "dir": "scratch/targets/astro-minimal"
+    },
+    "c1-poc5": {
+      "label": "Immutable C1 (suntory-theme 0.0.0-poc.5)",
+      "build": "./node_modules/.bin/astro build",
+      "dist": "dist",
+      "content": "content/posts",
+      "dir": "scratch/targets/c1-poc5"
+    }
+  },
+  "c1_tarball_sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+  "c1_source_ref": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa"
+}

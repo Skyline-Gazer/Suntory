@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Benchmark Post 023 · Synthetic Benchmark Baseline</title><meta name="description" content="Synthetic benchmark post 023 used for the Suntory Round 2 performance baseline."><style>:root{color-scheme:light dark}body{max-width:46rem;margin:0 auto;padding:1.5rem;font-family:system-ui,sans-serif;line-height:1.6}header[data-astro-cid-hkbrpulz],footer[data-astro-cid-hkbrpulz]{padding:1rem 0}article[data-astro-cid-hkbrpulz]{margin-bottom:2rem}pre[data-astro-cid-hkbrpulz]{background:#f4f4f4;padding:1rem;overflow-x:auto}table[data-astro-cid-hkbrpulz]{border-collapse:collapse}th[data-astro-cid-hkbrpulz],td[data-astro-cid-hkbrpulz]{border:1px solid #ccc;padding:.25rem .5rem}blockquote[data-astro-cid-hkbrpulz]{border-left:3px solid #999;margin-left:0;padding-left:1rem}
+</style></head><body data-astro-cid-hkbrpulz><header data-astro-cid-hkbrpulz><a href="/" data-astro-cid-hkbrpulz>Synthetic Benchmark Baseline</a></header><main data-astro-cid-hkbrpulz><article><h1>Benchmark Post 023</h1><p><time datetime="2020-01-24">2020-01-24</time></p><ul class="tags"><li><a href="/tags/research/">research</a></li><li><a href="/tags/markdown/">markdown</a></li></ul><p>Synthetic benchmark post 023 for the Suntory Round 2 performance baseline. This paragraph is
+deliberately long enough to exercise paragraph shaping, hyphenation and line breaking without
+depending on any external asset.</p>
+<h2 id="overview">Overview</h2>
+<p>The corpus is generated deterministically so every target renders the same words, headings,
+lists and code fences. Differences in output therefore come from the generator or theme, not
+from content volume drift. Post 023 keeps a stable unique token so pages are not deduplicated.</p>
+<h3 id="details">Details</h3>
+<p>A second-level discussion with inline <code>code</code>, a <a href="https://example.com/post/023">link</a>, and
+<strong>bold</strong> plus <em>emphasis</em> runs. The body intentionally avoids images so the measurement is not
+confounded by per-target image optimisation pipelines; that limitation is disclosed in the
+methodology document.</p>
+<ul>
+<li>first bullet for post 023</li>
+<li>second bullet with <code>inline code</code></li>
+<li>third bullet with a <a href="/about/">relative link</a></li>
+</ul>
+<ol>
+<li>ordered step one</li>
+<li>ordered step two</li>
+<li>ordered step three</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>value</th>
+<th>unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>posts</td>
+<td>023</td>
+<td>count</td>
+</tr>
+<tr>
+<td>body</td>
+<td>synthetic</td>
+<td>kind</td>
+</tr>
+<tr>
+<td>tags</td>
+<td>fixed</td>
+<td>set</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>A blockquote used to exercise block-level rendering. It carries no external references.</p>
+</blockquote>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">export</span><span style="color:#F97583"> function</span><span style="color:#B392F0"> post023</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">input</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> doubled</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> input </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 2</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">  return</span><span style="color:#E1E4E8"> { id: </span><span style="color:#79B8FF">23</span><span style="color:#E1E4E8">, doubled, ok: doubled </span><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8"> };</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="closing">Closing</h2>
+<p>Final paragraph for post 023. It exists so the rendered document has a predictable trailing
+block and a stable word count across every target under test.</p>
+</article></main><footer data-astro-cid-hkbrpulz>Astro Minimal baseline · synthetic corpus</footer></body></html>

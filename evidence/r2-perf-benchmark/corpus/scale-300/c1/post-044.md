@@ -1,0 +1,53 @@
+---
+title: "Benchmark Post 044"
+published: "2020-02-14"
+declaredId: "post-044"
+description: "Synthetic benchmark post 044 used for the Suntory Round 2 performance baseline."
+tags:
+  - markdown
+  - research
+---
+Synthetic benchmark post 044 for the Suntory Round 2 performance baseline. This paragraph is
+deliberately long enough to exercise paragraph shaping, hyphenation and line breaking without
+depending on any external asset.
+
+## Overview
+
+The corpus is generated deterministically so every target renders the same words, headings,
+lists and code fences. Differences in output therefore come from the generator or theme, not
+from content volume drift. Post 044 keeps a stable unique token so pages are not deduplicated.
+
+### Details
+
+A second-level discussion with inline `code`, a [link](https://example.com/post/044), and
+**bold** plus *emphasis* runs. The body intentionally avoids images so the measurement is not
+confounded by per-target image optimisation pipelines; that limitation is disclosed in the
+methodology document.
+
+- first bullet for post 044
+- second bullet with `inline code`
+- third bullet with a [relative link](/about/)
+
+1. ordered step one
+2. ordered step two
+3. ordered step three
+
+| metric | value | unit |
+| --- | --- | --- |
+| posts | 044 | count |
+| body | synthetic | kind |
+| tags | fixed | set |
+
+> A blockquote used to exercise block-level rendering. It carries no external references.
+
+```js
+export function post044(input) {
+  const doubled = input * 2;
+  return { id: 44, doubled, ok: doubled > 0 };
+}
+```
+
+## Closing
+
+Final paragraph for post 044. It exists so the rendered document has a predictable trailing
+block and a stable word count across every target under test.
