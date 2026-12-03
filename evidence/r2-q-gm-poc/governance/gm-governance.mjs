@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Q-GM governance validator v2 — B2-W0-GM-POC Epoch 2 (thin deterministic, on-demand; no daemon).
-// F3/F4 remediation: allowlist evidence gate, Gate Verdict domain check, tarball_sha256 validation,
-// nonzero exit on violations, real gh/Multica-failure enqueue (no synthetic flags), comment integrity
-// check, real Multica dedup verification, no shell interpolation (execFileSync arg arrays).
-// Exit codes: 0 = allowed/pass, 2 = rejected (fail closed), 1 = usage/input error. No state mutation on rejection.
+// Q-GM governance validator v3 — B2-W0-GM-POC Epoch 3 (final bounded recovery attempt).
+// F3/F4 remediation: mandatory digest pinning on registered authority refs; PASS requires a valid
+// target_frozen_digest equal to tarball_sha256; recovery_state domain; non-empty input; LIVE_ISSUES
+// folds live Multica statuses into open_non_terminal_count; non-PASS verdict domain checks; sync
+// dedup verified via real issue list/comment list reads; no shell interpolation.
+// Exit codes: 0 = allowed/pass, 2 = rejected (fail closed), 1 = usage/input error.
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -38,8 +39,6 @@ function enqueueAndFail(op, error, reason) {
 	);
 	process.exit(2);
 }
-
-// N3 — real gh failure -> durable local reconciliation queue entry, fail closed, no state mutation.
 function ghWithQueue(args) {
 	try {
 		return GH(args);
@@ -51,11 +50,24 @@ function ghWithQueue(args) {
 		);
 	}
 }
-// Real Multica CLI failure -> same durable queue (C16).
 function mcWithQueue(args) {
+	// transient "Could not reach the Multica server" failures are retried once before fail-closed enqueue
 	try {
 		return MC(args);
 	} catch (e) {
+		if (
+			/reach the Multica server|ECONNRESET|ETIMEDOUT/i.test(String(e.message))
+		) {
+			try {
+				return MC(args);
+			} catch (e2) {
+				enqueueAndFail(
+					JSON.stringify([process.env.MULTICA_CLI_PATH, ...args]),
+					e2,
+					"multica_cli_unavailable",
+				);
+			}
+		}
 		enqueueAndFail(
 			JSON.stringify([process.env.MULTICA_CLI_PATH, ...args]),
 			e,
@@ -72,15 +84,28 @@ function ok(obj) {
 }
 
 const AUTHORITY_REFS = new Set(["7350373665"]); // L1 W0 Bootstrap authorization comment (GH #15)
-const _AUTHORITY_ISSUE = 15;
 const SHA256_RE = /^[0-9a-f]{64}$/;
 
-// N1 — a transition may only cite a pre-registered authority comment ref on the declared issue,
-// whose CURRENT body digest matches the pinned digest (edit/revocation detection, C24).
+// N1 — a transition may only cite a pre-registered authority comment ref on the declared issue.
+// F4: --expected-digest is MANDATORY and unconditionally enforced for registered refs: under BLK-10
+// (Owner authority comments and shared DevBox agent credentials resolve to the same GitHub login),
+// an unpinned ref must never yield ALLOWED (digest_verified: false is not a pass).
 function cmdAuthority({ ref, issue, expectedDigest }) {
 	if (!ref || !issue)
 		fail("missing_required_args", { required: ["--ref", "--issue"] });
 	if (!/^\d+$/.test(String(ref))) fail("invalid_ref", { ref: String(ref) });
+	if (!AUTHORITY_REFS.has(String(ref)))
+		fail("authority_ref_not_registered", {
+			ref: String(ref),
+			registered: [...AUTHORITY_REFS],
+			note: "sandbox/GH#33 comments are never authority refs; Owner emergency bypass is GitHub-UI-only per contract",
+		});
+	if (!expectedDigest)
+		fail("missing_expected_digest", {
+			note: "registered authority refs MUST pin the current body sha256 (BLK-10 shared identity)",
+		});
+	if (!SHA256_RE.test(String(expectedDigest)))
+		fail("invalid_expected_digest_format");
 	const comment = JSON.parse(
 		ghWithQueue([`repos/Skyline-Gazer/Suntory/issues/comments/${ref}`]),
 	);
@@ -89,34 +114,42 @@ function cmdAuthority({ ref, issue, expectedDigest }) {
 			declared_issue: Number(issue),
 			comment_issue_url: comment.issue_url,
 		});
-	if (!AUTHORITY_REFS.has(String(ref)))
-		fail("authority_ref_not_registered", {
-			ref: String(ref),
-			registered: [...AUTHORITY_REFS],
-			note: "sandbox/GH#33 comments are never authority refs; Owner emergency bypass is GitHub-UI-only per contract",
-		});
 	const digest = crypto.createHash("sha256").update(comment.body).digest("hex");
-	if (expectedDigest) {
-		if (!SHA256_RE.test(String(expectedDigest)))
-			fail("invalid_expected_digest_format");
-		if (digest !== String(expectedDigest))
-			fail("authority_comment_modified", {
-				current_digest: digest,
-				note: "L1 comment edited/revoked — treat authorization as invalid until re-pinned",
-			});
-	}
+	if (digest !== String(expectedDigest))
+		fail("authority_comment_modified", {
+			current_digest: digest,
+			note: "L1 comment edited/revoked — treat authorization as invalid until re-pinned",
+		});
 	ok({
 		authority_ref: String(ref),
 		verified_on_issue: Number(issue),
 		comment_digest: digest,
-		digest_verified: Boolean(expectedDigest),
+		digest_verified: true,
 		author_login: "<redacted-shared-identity>",
 		note: "author identity intentionally NOT used as proof of authority (BLK-10 shared-credential finding)",
 	});
 }
 
-// F3 — allowlist gate: PASS requires TERMINAL_COMPLETE AND evidence === 'ACCEPTED' AND digest match.
-const GATE_VERDICTS = new Set(["PENDING", "PASS", "FAIL", "NOT_VERIFIED"]); // NOT_APPLICABLE pending Owner decision (F6)
+// F3 — allowlist gate. PASS requires TERMINAL_COMPLETE AND evidence === 'ACCEPTED' AND digest match
+// AND a valid tarball_sha256; ALL verdicts validate the disposition/evidence domains.
+const GATE_VERDICTS = new Set(["PENDING", "PASS", "FAIL", "NOT_VERIFIED"]); // NOT_APPLICABLE pending Owner ruling (F6)
+const DISPOSITIONS = new Set([
+	"PENDING",
+	"RUNNING",
+	"TERMINAL_COMPLETE",
+	"TERMINAL_FAIL",
+	"TERMINAL_BLOCKED",
+	"TERMINAL_INCOMPLETE",
+	"TERMINAL_CANCELLED",
+	"NOT_RUN_CONDITIONAL",
+]);
+const EVIDENCE_STATES = new Set([
+	"NOT_SUBMITTED",
+	"UNDER_REVIEW",
+	"ACCEPTED",
+	"REJECTED",
+	"UNAVAILABLE",
+]);
 function cmdVerdictGuard({
 	proposed,
 	disposition,
@@ -130,6 +163,16 @@ function cmdVerdictGuard({
 			allowed: [...GATE_VERDICTS],
 			note: "NOT_APPLICABLE pending Owner ruling (review F6); BLOCKED_QUOTA prohibited inside Gate Verdict (Recovery State carries exhaustion)",
 		});
+	if (!disposition || !DISPOSITIONS.has(disposition))
+		fail("disposition_out_of_domain", {
+			disposition: disposition ?? null,
+			allowed: [...DISPOSITIONS],
+		});
+	if (!evidence || !EVIDENCE_STATES.has(evidence))
+		fail("evidence_acceptance_out_of_domain", {
+			evidence_acceptance: evidence ?? null,
+			allowed: [...EVIDENCE_STATES],
+		});
 	if (proposed === "PASS") {
 		if (disposition !== "TERMINAL_COMPLETE")
 			fail("pass_requires_terminal_complete", {
@@ -138,8 +181,7 @@ function cmdVerdictGuard({
 			});
 		if (evidence !== "ACCEPTED")
 			fail("pass_requires_accepted_evidence", {
-				evidence_acceptance: evidence ?? null,
-				required: "ACCEPTED (allowlist)",
+				evidence_acceptance: evidence,
 				forced: "NOT_VERIFIED",
 			});
 		if (String(digestMatch) !== "true")
@@ -174,14 +216,14 @@ const REASONS = new Set([
 	"CONDITION_FALSE",
 	"SCOPE_CANCELLED",
 ]);
-const EVIDENCE_STATES = new Set([
-	"NOT_SUBMITTED",
-	"UNDER_REVIEW",
-	"ACCEPTED",
-	"REJECTED",
-	"UNAVAILABLE",
+const RECOVERY_STATES = new Set([
+	"NONE",
+	"CHECKPOINTED",
+	"RECOVERING",
+	"EXHAUSTED",
 ]);
-const VERDICTS5 = new Set(["PENDING", "PASS", "FAIL", "NOT_VERIFIED"]);
+// Multica status -> terminal mapping for LIVE_ISSUES folding (workflow terminal statuses)
+const LIVE_TERMINAL = new Set(["done", "cancelled"]);
 
 function validateRecord(r) {
 	const v = [];
@@ -212,6 +254,12 @@ function validateRecord(r) {
 			reason: "gate_verdict_out_of_domain",
 			value: r.product_gate_verdict ?? null,
 		});
+	if (!RECOVERY_STATES.has(r.recovery_state))
+		v.push({
+			wp: r.wp_id,
+			reason: "recovery_state_out_of_domain",
+			value: r.recovery_state ?? null,
+		});
 	if (r.product_gate_verdict === "PASS") {
 		if (
 			r.execution_disposition !== "TERMINAL_COMPLETE" ||
@@ -223,21 +271,34 @@ function validateRecord(r) {
 				correction: "NOT_VERIFIED",
 			});
 		const sha = r.candidate_identity?.tarball_sha256;
+		const frozen = r.target_frozen_digest;
+		// F3: PASS REQUIRES a valid target_frozen_digest that EQUALS tarball_sha256 — omission is a violation
 		if (!sha || !SHA256_RE.test(String(sha)))
 			v.push({ wp: r.wp_id, reason: "pass_missing_or_invalid_tarball_sha256" });
-		else if (r.target_frozen_digest && sha !== r.target_frozen_digest)
+		else if (!frozen || !SHA256_RE.test(String(frozen)))
+			v.push({
+				wp: r.wp_id,
+				reason: "pass_missing_or_invalid_target_frozen_digest",
+				correction: "NOT_VERIFIED",
+			});
+		else if (sha !== frozen)
 			v.push({ wp: r.wp_id, reason: "candidate_digest_mismatch" });
 	}
 	return v;
 }
+const VERDICTS5 = new Set(["PENDING", "PASS", "FAIL", "NOT_VERIFIED"]);
 
-// N2 — terminal-state reconciliation over the five orthogonal dimensions; violations exit nonzero.
 function cmdReconcile({ state, expectedWps }) {
 	if (!state) fail("missing_required_args", { required: ["--state"] });
-	const recs = JSON.parse(fs.readFileSync(state, "utf8"));
+	const raw = fs.readFileSync(state, "utf8");
+	const recs = JSON.parse(raw);
+	// F3: reject empty input — an empty state must never look consolidation-ready
+	if (!Array.isArray(recs) || recs.length === 0)
+		fail("empty_state_rejected", {
+			note: "reconcile of an empty record set is fail-closed",
+		});
 	const violations = recs.flatMap(validateRecord);
 	if (expectedWps) {
-		// C20: a missing work package must NOT look complete.
 		const have = new Set(recs.map((r) => r.wp_id));
 		for (const w of String(expectedWps).split(","))
 			if (!have.has(w.trim()))
@@ -268,32 +329,40 @@ function cmdReconcile({ state, expectedWps }) {
 		note: "TERMINAL_FAIL/BLOCKED/INCOMPLETE/CANCELLED/NOT_RUN_CONDITIONAL never block consolidation (convergence does not require PASS)",
 	};
 	if (process.env.LIVE_ISSUES) {
+		// F3: live Multica statuses fold into readiness BEFORE it is computed
 		const out = [];
+		let live_open = 0;
 		for (const u of process.env.LIVE_ISSUES.split(",")) {
-			out.push(
-				JSON.parse(mcWithQueue(["issue", "get", u.trim(), "--output", "json"])),
+			const i = JSON.parse(
+				mcWithQueue(["issue", "get", u.trim(), "--output", "json"]),
 			);
+			out.push({
+				identifier: i.identifier,
+				status: i.status,
+				uuid: i.id,
+				terminal: LIVE_TERMINAL.has(String(i.status)),
+			});
+			if (!LIVE_TERMINAL.has(String(i.status))) live_open += 1;
 		}
-		result.live_multica_issues = out.map((i) => ({
-			identifier: i.identifier,
-			status: i.status,
-			uuid: i.id,
-		}));
+		result.live_multica_issues = out;
+		result.live_open_non_terminal_count = live_open;
+		result.open_non_terminal_count_total = open_non_terminal_count + live_open;
+		result.ready_for_consolidation =
+			result.open_non_terminal_count_total === 0 && violations.length === 0;
 	}
 	console.log(JSON.stringify(result));
 	if (violations.length > 0) process.exit(2);
 	process.exit(0);
 }
 
-// N2 replay — idempotent gh->Multica LINK upsert keyed on the numeric GitHub issue id; real CLI,
-// no shell interpolation; duplicate absence verified by re-reading Multica state (C9/C15/C18).
+// N2 replay — idempotent gh->Multica LINK upsert keyed on the numeric GitHub issue id; duplicate
+// absence verified via REAL reads: metadata uniqueness + workspace issue list + comment-list count.
 function cmdSync({ ghIssue, multicaIssue }) {
 	if (!/^\d+$/.test(String(ghIssue))) fail("invalid_gh_issue");
 	if (!/^[\w-]+$/.test(String(multicaIssue))) fail("invalid_multica_issue");
 	const remote = JSON.parse(
 		ghWithQueue([`repos/Skyline-Gazer/Suntory/issues/${ghIssue}`]),
 	);
-	// C13: distinguish "key absent" from a real CLI failure — a real failure fails closed (enqueued).
 	let metadataBefore = "";
 	try {
 		metadataBefore = MC([
@@ -320,6 +389,29 @@ function cmdSync({ ghIssue, multicaIssue }) {
 				"multica_cli_unavailable",
 			);
 	}
+	// issue list JSON may be an array (old CLI) or {issues, total, ...} (current) — count either shape
+	function numberCount(listJson) {
+		if (Array.isArray(listJson)) return listJson.length;
+		if (listJson && typeof listJson.total === "number") return listJson.total;
+		return null;
+	}
+	// real duplicate baselines BEFORE the write
+	const issueListBefore = JSON.parse(
+		mcWithQueue(["issue", "list", "--output", "json"]),
+	);
+	const listCountBefore = numberCount(issueListBefore);
+	const commentsBefore = mcWithQueue([
+		"issue",
+		"comment",
+		"list",
+		String(multicaIssue),
+		"--roots-only",
+		"--summary",
+		"--compact",
+		"--output",
+		"json",
+	]);
+	const commentsCountBefore = JSON.parse(commentsBefore).length;
 	const expected = `Skyline-Gazer/Suntory#${remote.number} (gh_issue_id=${remote.id})`;
 	const alreadyLinked = metadataBefore.includes(`gh_issue_id=${remote.id}`);
 	if (!alreadyLinked) {
@@ -334,7 +426,6 @@ function cmdSync({ ghIssue, multicaIssue }) {
 			expected,
 		]);
 	}
-	// real dedup verification: re-read metadata and count gh_issue_id key occurrences
 	const metadataAfter = mcWithQueue([
 		"issue",
 		"metadata",
@@ -342,7 +433,8 @@ function cmdSync({ ghIssue, multicaIssue }) {
 		String(multicaIssue),
 	]);
 	const ghKeyCount = (metadataAfter.match(/^gh_issue_id\b/gm) || []).length;
-	const childCount = JSON.parse(
+	// F4: children JSON is an object {stages, total, unstaged} — read .total
+	const children = JSON.parse(
 		mcWithQueue([
 			"issue",
 			"children",
@@ -350,10 +442,33 @@ function cmdSync({ ghIssue, multicaIssue }) {
 			"--output",
 			"json",
 		]),
+	);
+	const childCount = Number.isFinite(Number(children?.total))
+		? Number(children?.total)
+		: null;
+	const issueListAfter = JSON.parse(
+		mcWithQueue(["issue", "list", "--output", "json"]),
+	);
+	const listCountAfter = numberCount(issueListAfter);
+	const commentsCountAfter = JSON.parse(
+		mcWithQueue([
+			"issue",
+			"comment",
+			"list",
+			String(multicaIssue),
+			"--roots-only",
+			"--summary",
+			"--compact",
+			"--output",
+			"json",
+		]),
 	).length;
+	const noDuplicateIssues = listCountBefore === listCountAfter;
+	const noDuplicateComments = commentsCountBefore === commentsCountAfter;
 	console.log(
 		JSON.stringify({
 			op: "gh->multica link upsert replay",
+			validator_version: "e3.1",
 			gh_issue: remote.number,
 			gh_issue_id: remote.id,
 			multica_issue: String(multicaIssue),
@@ -363,13 +478,22 @@ function cmdSync({ ghIssue, multicaIssue }) {
 				gh_issue_id_key_occurrences: ghKeyCount,
 				metadata_key_unique: ghKeyCount === 1,
 				child_count: childCount,
+				children_shape: Array.isArray(children) ? "array" : typeof children,
+				issue_list_count_before: listCountBefore,
+				issue_list_count_after: listCountAfter,
+				comment_roots_before: commentsCountBefore,
+				comment_roots_after: commentsCountAfter,
+				no_duplicate_issues_created: noDuplicateIssues,
+				no_duplicate_comments_created: noDuplicateComments,
 			},
-			duplicates_created: ghKeyCount === 1 ? 0 : -1, // -1 signals a real duplicate; verified live, not hardcoded
+			duplicates_created:
+				noDuplicateIssues && noDuplicateComments && ghKeyCount === 1 ? 0 : -1,
 			idempotency_key: `gh_issue_id=${remote.id}`,
-			note: "upserts the issue LINK (metadata), never creates Multica issues; residual: cross-issue uniqueness is not natively enforceable (C14), checked on the target issue here",
+			note: "upserts the issue LINK (metadata), never creates Multica issues; residual: cross-issue metadata uniqueness is not natively enforceable (S14), checked on the target issue here",
 		}),
 	);
-	if (ghKeyCount !== 1) process.exit(2);
+	if (ghKeyCount !== 1 || !noDuplicateIssues || !noDuplicateComments)
+		process.exit(2);
 }
 
 const cmds = {

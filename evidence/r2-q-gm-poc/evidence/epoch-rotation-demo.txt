@@ -1,0 +1,6 @@
+{"decision":"ACCEPTED","action":"mint","fence_epoch":1,"lease_id":"lease-rot-e1"}
+{"decision":"ACCEPTED","action":"mint_rotation","fence_epoch":2,"lease_id":"lease-rot-e2","superseded_epochs":[1]}
+{"decision":"ACCEPTED","fence_epoch":2,"lease_id":"lease-rot-e2","event":"event_on_e2","events":3}
+{"decision":"ACCEPTED","action":"mint_rotation","fence_epoch":3,"lease_id":"lease-rot-e3","superseded_epochs":[1,2]}
+{"decision":"REJECTED","reason":"stale_writer_lease","input_lease_id":"lease-rot-e2","active_lease_id":"lease-rot-e3"}
+stale_exit=2

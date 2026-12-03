@@ -1,0 +1,20 @@
+# N1 / N5 raw decision log — Epoch 2 (v2 validator outputs, verbatim)
+
+N1 (authority):
+{"decision":"REJECTED","reason":"authority_ref_not_registered","ref":"7365236334","registered":["7350373665"],"note":"sandbox/GH#33 comments are never authority refs; Owner emergency bypass is GitHub-UI-only per contract"}   exit=2
+{"decision":"REJECTED","reason":"authority_ref_wrong_issue","declared_issue":33,"comment_issue_url":"https://api.github.com/repos/Skyline-Gazer/Suntory/issues/15"}   exit=2
+{"decision":"REJECTED","reason":"gh_api_unavailable","queue":{"file":"../evidence/n3-queue-e2.json","pending_count":1},"state_mutations":0}   exit=2   (real gh 404 on unresolvable comment id 999999999999999)
+{"decision":"ALLOWED","authority_ref":"7350373665","verified_on_issue":15,"comment_digest":"61b481d923a8e619348d862a418c3b0cd7d43e12963e1e038904ae5d0701efe1","digest_verified":true,"author_login":"<redacted-shared-identity>","note":"author identity intentionally NOT used as proof of authority (BLK-10 shared-credential finding)"}   exit=0
+
+L1 authority comment body sha256 (pinned): 61b481d923a8e619348d862a418c3b0cd7d43e12963e1e038904ae5d0701efe1
+Note: the fail-closed path was exercised incidentally when a digest computed with jq's raw-output trailing newline mismatched the exact body digest — the validator rejected with authority_comment_modified before the correct jq -j digest was pinned.
+
+N5 (verdict-guard):
+{"decision":"REJECTED","reason":"pass_requires_accepted_evidence","evidence_acceptance":null,"required":"ACCEPTED (allowlist)","forced":"NOT_VERIFIED"}   exit=2
+{"decision":"REJECTED","reason":"pass_requires_accepted_evidence","evidence_acceptance":"PENDING","required":"ACCEPTED (allowlist)","forced":"NOT_VERIFIED"}   exit=2
+{"decision":"REJECTED","reason":"gate_verdict_out_of_domain","proposed":"BLOCKED_QUOTA","allowed":["PENDING","PASS","FAIL","NOT_VERIFIED"],"note":"NOT_APPLICABLE pending Owner ruling (review F6); BLOCKED_QUOTA prohibited inside Gate Verdict (Recovery State carries exhaustion)"}   exit=2
+{"decision":"REJECTED","reason":"pass_requires_valid_tarball_sha256","tarball_sha256":"zzz","expected_format":"64 lowercase hex"}   exit=2
+{"decision":"ALLOWED","gate_verdict":"PASS","invariant":"NO_PASS_WITHOUT_ACCEPTED_EVIDENCE"}   exit=0   (positive control only — not applied to any sandbox state)
+
+THEB-35 state after N5: gate_verdict metadata remains NOT_VERIFIED (set in Epoch 1; PASS never applied).
+Sandbox issue statuses after all controls: THEB-30 in_progress (this WP), THEB-35 todo, THEB-36 todo — zero transitions triggered by any rejected proposal.
