@@ -9,6 +9,7 @@ import path from "node:path";
 
 const SECRET_PATTERNS = [
 	/ghp_[A-Za-z0-9]/,
+	/gho_[A-Za-z0-9]/,
 	/github_pat_[A-Za-z0-9]/,
 	/sk-[A-Za-z0-9]{8,}/,
 	/gsk_[A-Za-z0-9]/,
@@ -19,7 +20,7 @@ const SECRET_PATTERNS = [
 	/token=[A-Za-z0-9._-]{16,}/,
 	/^\{\{(SECRET|TOKEN)_[a-z0-9]+\}\}$/,
 ];
-const ABS_PATH = /(^|["\s:])\/(?:home|root|Users|tmp|var|etc|opt|proc)\//;
+const ABS_PATH = /\/(?:home|root|Users|tmp|var|etc|opt|proc)\//; // any /home/ etc. occurrence (fail-closed bias; URLs may false-positive and need rephrasing)
 
 function reject(reason, extra = {}) {
 	console.log(JSON.stringify({ decision: "REJECTED", reason, ...extra }));
@@ -62,6 +63,8 @@ const scan = (node, at) => {
 			for (const p of SECRET_PATTERNS)
 				if (p.test(k))
 					reject("payload_key_contains_secret_pattern", { at: `${at}.${k}` });
+			if (ABS_PATH.test(k))
+				reject("payload_key_contains_absolute_path", { at: `${at}.${k}` });
 			scan(v, `${at}.${k}`);
 		}
 	}
@@ -215,7 +218,11 @@ if (event === "mint") {
 
 // strict numeric + exact (epoch, lease) matching — a writer MUST match the ACTIVE (epoch, lease) pair;
 // future epochs require an explicit coordinator mint (C3).
-const epoch = Number(process.env.FENCE_EPOCH ?? st.active_fence_epoch);
+if (process.env.FENCE_EPOCH === undefined)
+	reject("missing_fence_epoch_env", {
+		note: "FENCE_EPOCH must be passed explicitly on every write; no implicit default to the active epoch",
+	});
+const epoch = Number(process.env.FENCE_EPOCH);
 if (!Number.isInteger(epoch))
 	reject("invalid_fence_epoch", { got: String(process.env.FENCE_EPOCH) });
 if (epoch !== st.active_fence_epoch)

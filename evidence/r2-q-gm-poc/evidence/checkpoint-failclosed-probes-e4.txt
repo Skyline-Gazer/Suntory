@@ -1,0 +1,23 @@
+== Epoch 4 probe suite — all failures must be REJECTED with true exit=2 ==
+{"decision":"REJECTED","reason":"stale_writer_lease","input_lease_id":"lease-WRONG-epoch4","active_lease_id":"lease-b2-w0-gm-poc-e4-251278c5"}
+exit=2
+{"decision":"REJECTED","reason":"stale_writer_epoch","input_epoch":1,"active_fence_epoch":4}
+exit=2
+{"decision":"REJECTED","reason":"future_epoch_not_minted","input_epoch":5,"active_fence_epoch":4}
+exit=2
+{"decision":"REJECTED","reason":"invalid_fence_epoch","got":"abc"}
+exit=2
+{"decision":"REJECTED","reason":"payload_contains_secret_pattern","at":"$.note"}
+exit=2
+{"decision":"REJECTED","reason":"payload_contains_secret_pattern","at":"$.token_x"}
+exit=2
+{"decision":"REJECTED","reason":"payload_contains_absolute_path","at":"$.log"}
+exit=2
+{"decision":"REJECTED","reason":"payload_key_contains_absolute_path","at":"$../home/ian/evil"}
+exit=2
+{"decision":"REJECTED","reason":"missing_lease_id","note":"every writer must carry an explicit lease; init without lease is forbidden (fail closed)"}
+exit=2
+{"decision":"REJECTED","reason":"missing_ckpt_state_env","note":"CKPT_STATE is required — the writer never assumes a default path so it cannot overwrite a committed state file (Devin PR #37 BUG #4)"}
+exit=2
+{"decision":"REJECTED","reason":"missing_fence_epoch_env","note":"FENCE_EPOCH must be passed explicitly on every write; no implicit default to the active epoch"}
+exit=2

@@ -1,7 +1,7 @@
 {
 	"wp_id": "B2-W0-GM-POC",
-	"active_fence_epoch": 3,
-	"active_lease_id": "lease-b2-w0-gm-poc-e3-0132bcc4",
+	"active_fence_epoch": 4,
+	"active_lease_id": "lease-b2-w0-gm-poc-e4-251278c5",
 	"max_recovery_attempts": 2,
 	"events": [
 		{
@@ -428,7 +428,20 @@
 			"payload": {
 				"note": "sync replay evidence regenerated and python-verified on disk"
 			}
+		},
+		{
+			"at": "2026-12-03T04:42:33.027Z",
+			"event": "mint",
+			"fence_epoch": 4,
+			"lease_id": "lease-b2-w0-gm-poc-e4-251278c5",
+			"payload": {
+				"rotated_from": {
+					"epoch": 3,
+					"lease_id": "lease-b2-w0-gm-poc-e3-0132bcc4",
+					"superseded_at": "2026-12-03T04:42:33.027Z"
+				}
+			}
 		}
 	],
-	"superseded_epochs": [2]
+	"superseded_epochs": [2, 3]
 }

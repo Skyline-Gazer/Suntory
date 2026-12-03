@@ -70,10 +70,10 @@ multica property archive --name "Gate Verdict"   # archive (values preserved), o
 Re-apply the committed ruleset bodies from `evidence/r2-q-gm-poc/rulesets/`:
 
 ```bash
-gh api -X PUT repos/Skyline-Gazer/Suntory/rulesets/28622917 --input evidence/r2-q-gm-poc/rulesets/layer1-product-protected.json
-gh api -X PUT repos/Skyline-Gazer/Suntory/rulesets/28622822 --input evidence/r2-q-gm-poc/rulesets/layer2-frozen-refs-v2.json
-gh api -X PUT repos/Skyline-Gazer/Suntory/rulesets/28622826 --input evidence/r2-q-gm-poc/rulesets/layer3a-r2-canonical.json
-gh api -X PUT repos/Skyline-Gazer/Suntory/rulesets/28622828 --input evidence/r2-q-gm-poc/rulesets/layer3b-attempt-writable-v2.json
+gh api -X PUT repos/Skyline-Gazer/Suntory/rulesets/28622917 --input evidence/r2-q-gm-poc/evidence/rulesets/layer1-product-protected.json
+gh api -X PUT repos/Skyline-Gazer/Suntory/rulesets/28622822 --input evidence/r2-q-gm-poc/evidence/rulesets/layer2-frozen-refs.json
+gh api -X PUT repos/Skyline-Gazer/Suntory/rulesets/28622826 --input evidence/r2-q-gm-poc/evidence/rulesets/layer3a-r2-canonical.json
+gh api -X PUT repos/Skyline-Gazer/Suntory/rulesets/28622828 --input evidence/r2-q-gm-poc/evidence/rulesets/layer3b-attempt-writable.json
 ```
 
 Authority: any rollback of governance state above L1 sandbox scope requires explicit Owner authorization (GH comment) before execution.

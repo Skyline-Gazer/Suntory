@@ -132,7 +132,13 @@ function cmdAuthority({ ref, issue, expectedDigest }) {
 
 // F3 — allowlist gate. PASS requires TERMINAL_COMPLETE AND evidence === 'ACCEPTED' AND digest match
 // AND a valid tarball_sha256; ALL verdicts validate the disposition/evidence domains.
-const GATE_VERDICTS = new Set(["PENDING", "PASS", "FAIL", "NOT_VERIFIED"]); // NOT_APPLICABLE pending Owner ruling (F6)
+const GATE_VERDICTS = new Set([
+	"PENDING",
+	"PASS",
+	"FAIL",
+	"NOT_VERIFIED",
+	"NOT_APPLICABLE",
+]); // NOT_APPLICABLE added per Owner ruling (GH #15 comment 7367463777): only for gates that genuinely do not apply; never a substitute for FAIL/NOT_VERIFIED; BLOCKED_QUOTA still prohibited
 const DISPOSITIONS = new Set([
 	"PENDING",
 	"RUNNING",
@@ -161,7 +167,7 @@ function cmdVerdictGuard({
 		fail("gate_verdict_out_of_domain", {
 			proposed,
 			allowed: [...GATE_VERDICTS],
-			note: "NOT_APPLICABLE pending Owner ruling (review F6); BLOCKED_QUOTA prohibited inside Gate Verdict (Recovery State carries exhaustion)",
+			note: "NOT_APPLICABLE added per Owner ruling (GH #15 comment 7367463777) — only for gates that genuinely do not apply, never a substitute for FAIL/NOT_VERIFIED; BLOCKED_QUOTA prohibited (Recovery State carries exhaustion)",
 		});
 	if (!disposition || !DISPOSITIONS.has(disposition))
 		fail("disposition_out_of_domain", {
@@ -223,7 +229,7 @@ const RECOVERY_STATES = new Set([
 	"EXHAUSTED",
 ]);
 // Multica status -> terminal mapping for LIVE_ISSUES folding (workflow terminal statuses)
-const LIVE_TERMINAL = new Set(["done", "cancelled"]);
+const LIVE_TERMINAL = new Set(["done", "cancelled", "blocked"]); // §3.2 anti-deadlock: blocked upstream issues are consolidation-terminal
 
 function validateRecord(r) {
 	const v = [];
@@ -260,6 +266,15 @@ function validateRecord(r) {
 			reason: "recovery_state_out_of_domain",
 			value: r.recovery_state ?? null,
 		});
+	if (
+		r.execution_disposition === "TERMINAL_BLOCKED" &&
+		r.recovery_state !== "EXHAUSTED"
+	)
+		v.push({
+			wp: r.wp_id,
+			reason: "terminal_blocked_requires_exhausted_recovery",
+			value: r.recovery_state ?? null,
+		});
 	if (r.product_gate_verdict === "PASS") {
 		if (
 			r.execution_disposition !== "TERMINAL_COMPLETE" ||
@@ -286,7 +301,13 @@ function validateRecord(r) {
 	}
 	return v;
 }
-const VERDICTS5 = new Set(["PENDING", "PASS", "FAIL", "NOT_VERIFIED"]);
+const VERDICTS5 = new Set([
+	"PENDING",
+	"PASS",
+	"FAIL",
+	"NOT_VERIFIED",
+	"NOT_APPLICABLE",
+]);
 
 function cmdReconcile({ state, expectedWps }) {
 	if (!state) fail("missing_required_args", { required: ["--state"] });
@@ -298,6 +319,22 @@ function cmdReconcile({ state, expectedWps }) {
 			note: "reconcile of an empty record set is fail-closed",
 		});
 	const violations = recs.flatMap(validateRecord);
+	{
+		const seen = new Set();
+		for (const r of recs) {
+			if (!r.wp_id)
+				violations.push({ wp: null, reason: "record_missing_wp_id" });
+			else if (seen.has(r.wp_id))
+				violations.push({ wp: r.wp_id, reason: "duplicate_wp_id" });
+			else seen.add(r.wp_id);
+		}
+	}
+	if (!expectedWps || !String(expectedWps).trim())
+		violations.push({
+			wp: null,
+			reason: "expected_wp_list_required",
+			note: "a non-empty --expected-wps list is mandatory so incomplete state cannot look complete",
+		});
 	if (expectedWps) {
 		const have = new Set(recs.map((r) => r.wp_id));
 		for (const w of String(expectedWps).split(","))
@@ -413,7 +450,10 @@ function cmdSync({ ghIssue, multicaIssue }) {
 	]);
 	const commentsCountBefore = JSON.parse(commentsBefore).length;
 	const expected = `Skyline-Gazer/Suntory#${remote.number} (gh_issue_id=${remote.id})`;
-	const alreadyLinked = metadataBefore.includes(`gh_issue_id=${remote.id}`);
+	// S9: exact numeric comparison of the STORED id — substring/prefix matches must not count as linked
+	const storedIdMatch = metadataBefore.match(/gh_issue_id=(\d+)/);
+	const alreadyLinked =
+		storedIdMatch !== null && Number(storedIdMatch[1]) === remote.id;
 	if (!alreadyLinked) {
 		mcWithQueue([
 			"issue",
@@ -473,7 +513,7 @@ function cmdSync({ ghIssue, multicaIssue }) {
 			gh_issue_id: remote.id,
 			multica_issue: String(multicaIssue),
 			created: alreadyLinked ? 0 : 1,
-			updated: 1,
+			updated: alreadyLinked ? 0 : 1,
 			verified: {
 				gh_issue_id_key_occurrences: ghKeyCount,
 				metadata_key_unique: ghKeyCount === 1,
@@ -492,8 +532,18 @@ function cmdSync({ ghIssue, multicaIssue }) {
 			note: "upserts the issue LINK (metadata), never creates Multica issues; residual: cross-issue metadata uniqueness is not natively enforceable (S14), checked on the target issue here",
 		}),
 	);
-	if (ghKeyCount !== 1 || !noDuplicateIssues || !noDuplicateComments)
+	if (ghKeyCount !== 1 || !noDuplicateIssues || !noDuplicateComments) {
+		// S15: report accurately whether the metadata mutation already happened before this rejection
+		console.error(
+			JSON.stringify({
+				decision: "REJECTED",
+				reason: "post_set_verification_failed",
+				state_mutations: alreadyLinked ? 0 : 1,
+				note: "metadata write already applied; recovery must account for it",
+			}),
+		);
 		process.exit(2);
+	}
 }
 
 const cmds = {

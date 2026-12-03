@@ -1,0 +1,95 @@
+== THEB-35 native property set ==
+WP ID=B2-W0-GM-POC set
+Acceptance Type=EVIDENCE set
+Gate Verdict=NOT_VERIFIED set
+Target Candidate=none set
+Recovery State=NONE set
+== THEB-35 readback ==
+[
+  {
+    "property_id": "cea6ac34-bfdd-4172-bd60-6f9ea60ed85b",
+    "name": "WP ID",
+    "type": "text",
+    "value": "B2-W0-GM-POC",
+    "display": "B2-W0-GM-POC"
+  },
+  {
+    "property_id": "6bf059b9-931e-4b00-93ca-1f1ac87b4953",
+    "name": "Acceptance Type",
+    "type": "select",
+    "value": "c6dfec24-7512-4544-8dc9-73d70eaa59e3",
+    "display": "EVIDENCE"
+  },
+  {
+    "property_id": "ee31a73a-8e37-470f-bdc6-9996601ff078",
+    "name": "Gate Verdict",
+    "type": "select",
+    "value": "46aae31d-cca7-4827-8ce2-c84adcbdb85b",
+    "display": "NOT_VERIFIED"
+  },
+  {
+    "property_id": "0d279e05-1b00-4037-9a13-32a03e2b087b",
+    "name": "Target Candidate",
+    "type": "select",
+    "value": "80e545cd-c31e-48d6-8a25-078bb9500c3b",
+    "display": "none"
+  },
+  {
+    "property_id": "7207b2bd-b8c3-4de1-9428-cb4ed84b0efe",
+    "name": "Recovery State",
+    "type": "select",
+    "value": "8d6d0ee0-30ae-4188-b769-dbe35e5b4b7f",
+    "display": "NONE"
+  }
+]
+== invalid value rejection: Gate Verdict = BLOCKED_QUOTA (native select validation) ==
+option "BLOCKED_QUOTA" not found on property "Gate Verdict"; valid options: PENDING, PASS, FAIL, NOT_VERIFIED, NOT_APPLICABLE
+invalid_set_exit=1
+== invalid value rejection: Recovery State = RUNNING (not in domain) ==
+option "RUNNING" not found on property "Recovery State"; valid options: NONE, CHECKPOINTED, RECOVERING, EXHAUSTED
+invalid_set_exit2=1
+== governance gate negative control: PASS without ACCEPTED evidence (THEB-35) ==
+{"decision":"REJECTED","reason":"pass_requires_accepted_evidence","evidence_acceptance":"NOT_SUBMITTED","forced":"NOT_VERIFIED"}
+gate_exit=2
+note: native select would accept PASS (no native guard); the governance validator is the enforcement point; THEB-35 Gate Verdict remains NOT_VERIFIED
+== NOT_APPLICABLE semantics (THEB-36 recovery sandbox: closed done, no product gate) ==
+{"decision":"ALLOWED","gate_verdict":"NOT_APPLICABLE","invariant":"NO_PASS_WITHOUT_ACCEPTED_EVIDENCE"}
+gate_exit_na=0
+== THEB-36 readback (NOT_APPLICABLE semantic test) ==
+[
+  {
+    "property_id": "cea6ac34-bfdd-4172-bd60-6f9ea60ed85b",
+    "name": "WP ID",
+    "type": "text",
+    "value": "B2-W0-GM-POC",
+    "display": "B2-W0-GM-POC"
+  },
+  {
+    "property_id": "6bf059b9-931e-4b00-93ca-1f1ac87b4953",
+    "name": "Acceptance Type",
+    "type": "select",
+    "value": "9f3a70b2-1465-4811-8939-617c8a40a234",
+    "display": "COORD"
+  },
+  {
+    "property_id": "ee31a73a-8e37-470f-bdc6-9996601ff078",
+    "name": "Gate Verdict",
+    "type": "select",
+    "value": "5359d4c6-35a2-4f84-abd0-f0c69a688e83",
+    "display": "NOT_APPLICABLE"
+  },
+  {
+    "property_id": "0d279e05-1b00-4037-9a13-32a03e2b087b",
+    "name": "Target Candidate",
+    "type": "select",
+    "value": "80e545cd-c31e-48d6-8a25-078bb9500c3b",
+    "display": "none"
+  },
+  {
+    "property_id": "7207b2bd-b8c3-4de1-9428-cb4ed84b0efe",
+    "name": "Recovery State",
+    "type": "select",
+    "value": "8d6d0ee0-30ae-4188-b769-dbe35e5b4b7f",
+    "display": "NONE"
+  }
+]
