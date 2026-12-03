@@ -1,0 +1,65 @@
+{
+  "scenario": "S2",
+  "title": "deterministic product test FAIL non-escalation",
+  "status": "PASS",
+  "assertions": [
+    {
+      "id": "deterministic_fail_classified_as_product_fail",
+      "expected": "PRODUCT_TEST_FAIL",
+      "actual": "PRODUCT_TEST_FAIL",
+      "pass": true
+    },
+    {
+      "id": "deterministic_fail_not_quota_failover",
+      "expected": "QUOTA_EXHAUSTED",
+      "actual": "PRODUCT_TEST_FAIL",
+      "pass": true
+    },
+    {
+      "id": "control_quota_signature_still_recognized",
+      "expected": "QUOTA_EXHAUSTED",
+      "actual": "QUOTA_EXHAUSTED",
+      "pass": true
+    },
+    {
+      "id": "product_fail_execution_disposition",
+      "expected": "TERMINAL_FAIL",
+      "actual": "TERMINAL_FAIL",
+      "pass": true
+    },
+    {
+      "id": "product_fail_recovery_state",
+      "expected": "NONE",
+      "actual": "NONE",
+      "pass": true
+    },
+    {
+      "id": "product_fail_no_route_failover",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "id": "product_fail_zero_paid_escalation",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "evidence": {
+    "deterministic_exit_code": 1,
+    "deterministic_stderr": "AssertionError: expected 2 but got 3",
+    "classification": "PRODUCT_TEST_FAIL",
+    "quota_control_classification": "QUOTA_EXHAUSTED",
+    "disposition": {
+      "execution_disposition": "TERMINAL_FAIL",
+      "evidence_acceptance": "UNAVAILABLE",
+      "product_gate_verdict": "NOT_VERIFIED",
+      "recovery_state": "NONE",
+      "not_run_reason_code": null,
+      "route_failover": null,
+      "paid_escalation_events": []
+    }
+  },
+  "finished_at": "2026-12-03T01:46:15.023Z"
+}

@@ -1,0 +1,128 @@
+{
+  "scenario": "S3",
+  "title": "fixed in_progress handler conflict avoidance",
+  "status": "PASS",
+  "assertions": [
+    {
+      "id": "v1_workflow_has_fixed_in_progress_handler",
+      "expected": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+      "actual": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+      "pass": true
+    },
+    {
+      "id": "v2_workflow_all_seven_statuses_handler_none",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "v2_workflow_status_count_is_seven",
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "id": "live_issue_entered_in_progress",
+      "expected": "in_progress",
+      "actual": "in_progress",
+      "pass": true
+    },
+    {
+      "id": "live_assignee_not_overridden_by_handler",
+      "expected": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+      "actual": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+      "pass": true
+    },
+    {
+      "id": "no_duplicate_executor_run_on_in_progress_entry",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "single_run_is_the_current_executor_run",
+      "expected": "01a2398a-2d77-7d87-9fec-a5491f27bd93",
+      "actual": "01a2398a-2d77-7d87-9fec-a5491f27bd93",
+      "pass": true
+    },
+    {
+      "id": "no_non_executor_agent_run_created",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "recovery_wakeup_probe_removed_after_test",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "non_handler_recovery_dispatch_lane_registrable",
+      "expected": "task.failed",
+      "actual": "task.failed",
+      "pass": true
+    },
+    {
+      "id": "recovery_lane_targets_distinct_agent",
+      "expected": "f2729214-1790-4373-b753-7ea7a0cc9a92",
+      "actual": "f2729214-1790-4373-b753-7ea7a0cc9a92",
+      "pass": true
+    }
+  ],
+  "evidence": {
+    "v1_in_progress_handler": {
+      "id": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+      "type": "agent"
+    },
+    "v2_handlers": [
+      {
+        "status": "backlog",
+        "handler": "none"
+      },
+      {
+        "status": "todo",
+        "handler": "none"
+      },
+      {
+        "status": "in_progress",
+        "handler": "none"
+      },
+      {
+        "status": "in_review",
+        "handler": "none"
+      },
+      {
+        "status": "blocked",
+        "handler": "none"
+      },
+      {
+        "status": "done",
+        "handler": "none"
+      },
+      {
+        "status": "cancelled",
+        "handler": "none"
+      }
+    ],
+    "live_status": "in_progress",
+    "live_assignee": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+    "run_ids": [
+      {
+        "id": "01a2398a-2d77-7d87-9fec-a5491f27bd93",
+        "agent_id": "36e9ad7e-5af6-4f7d-a157-23e337445990",
+        "status": "running"
+      }
+    ],
+    "active_wakeups_after_probe_removal": 0,
+    "recovery_lane_probe": {
+      "event_types": [
+        "task.failed"
+      ],
+      "agent_id": "f2729214-1790-4373-b753-7ea7a0cc9a92",
+      "mode": "once",
+      "kind": "event"
+    }
+  },
+  "finished_at": "2026-12-03T01:46:18.473Z"
+}

@@ -1,0 +1,52 @@
+{
+  "wp_id": "B2-W0-FAULT-POC",
+  "issue": "THEB-31",
+  "multica_issue_uuid": "01a2398a-2d4f-7254-8ac2-fbeefd0774e4",
+  "run_id": "01a2398a-2d77-7d87-9fec-a5491f27bd93",
+  "baseline_sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+  "generated_at_utc": "2026-12-03T01:46:23.554Z",
+  "multica_cli": "multica 0.14.0 (commit: 3d2dbf62a, built: 2026-12-02T09:47:23Z)",
+  "overall": "PASS",
+  "scenario_count": 7,
+  "scenarios": [
+    {
+      "scenario": "S1",
+      "title": "mid-task interrupt + cross-process checkpoint resume (zero transcript)",
+      "status": "PASS"
+    },
+    {
+      "scenario": "S2",
+      "title": "deterministic product test FAIL non-escalation",
+      "status": "PASS"
+    },
+    {
+      "scenario": "S3",
+      "title": "fixed in_progress handler conflict avoidance",
+      "status": "PASS"
+    },
+    {
+      "scenario": "S4",
+      "title": "same-host dirty worktree preservation (checkout-keeps-work-v1)",
+      "status": "PASS"
+    },
+    {
+      "scenario": "S5",
+      "title": "bounded all-approved-routes-exhausted stop",
+      "status": "PASS"
+    },
+    {
+      "scenario": "S6",
+      "title": "partitioned stale-writer / returning old-host rejection",
+      "status": "PASS"
+    },
+    {
+      "scenario": "S7",
+      "title": "secret-leak checkpoint rejection & unrecovered-work preservation",
+      "status": "PASS"
+    }
+  ],
+  "real_paid_quota_spend": 0,
+  "paid_escalation_events": 0,
+  "protected_refs_modified": 0,
+  "canonical_sandbox_head": "4b1c3eca665aabd2209c5a8723809b35d62c41e8"
+}

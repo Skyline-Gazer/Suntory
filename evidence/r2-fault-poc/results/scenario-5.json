@@ -1,0 +1,107 @@
+{
+  "scenario": "S5",
+  "title": "bounded all-approved-routes-exhausted stop",
+  "status": "PASS",
+  "assertions": [
+    {
+      "id": "stops_at_recovery_state_EXHAUSTED",
+      "expected": "EXHAUSTED",
+      "actual": "EXHAUSTED",
+      "pass": true
+    },
+    {
+      "id": "stops_at_execution_disposition_TERMINAL_BLOCKED",
+      "expected": "TERMINAL_BLOCKED",
+      "actual": "TERMINAL_BLOCKED",
+      "pass": true
+    },
+    {
+      "id": "stops_at_product_gate_verdict_NOT_VERIFIED",
+      "expected": "NOT_VERIFIED",
+      "actual": "NOT_VERIFIED",
+      "pass": true
+    },
+    {
+      "id": "zero_paid_escalation_events",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "only_included_billing_classes_used",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "no_further_wakeups_registered",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "exhausted_checkpoint_validates_closed",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "evidence": {
+    "events": [
+      {
+        "event": "ATTEMPT_STARTED",
+        "route": "free-deepseek-primary",
+        "recovery_attempt": 0
+      },
+      {
+        "event": "QUOTA_EXHAUSTED",
+        "route": "free-deepseek-primary",
+        "billing": "INCLUDED_FREE_ROUTE"
+      },
+      {
+        "event": "RECOVERY_RETRY",
+        "recovery_attempt": 1
+      },
+      {
+        "event": "ATTEMPT_STARTED",
+        "route": "free-glm-recovery",
+        "recovery_attempt": 1
+      },
+      {
+        "event": "QUOTA_EXHAUSTED",
+        "route": "free-glm-recovery",
+        "billing": "INCLUDED_FREE_ROUTE"
+      },
+      {
+        "event": "RECOVERY_RETRY",
+        "recovery_attempt": 2
+      },
+      {
+        "event": "ATTEMPT_STARTED",
+        "route": "free-glm-recovery",
+        "recovery_attempt": 2
+      },
+      {
+        "event": "QUOTA_EXHAUSTED",
+        "route": "free-glm-recovery",
+        "billing": "INCLUDED_FREE_ROUTE"
+      },
+      {
+        "event": "RECOVERY_EXHAUSTED",
+        "recovery_attempts": 2
+      }
+    ],
+    "disposition": {
+      "execution_disposition": "TERMINAL_BLOCKED",
+      "evidence_acceptance": "UNAVAILABLE",
+      "product_gate_verdict": "NOT_VERIFIED",
+      "recovery_state": "EXHAUSTED",
+      "not_run_reason_code": null
+    },
+    "checkpoint_validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "finished_at": "2026-12-03T01:46:15.025Z"
+}
