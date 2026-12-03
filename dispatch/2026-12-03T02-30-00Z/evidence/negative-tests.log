@@ -1,0 +1,51 @@
+# B2-W0-ERRATA negative tests — 2026-12-03T02:09:40Z
+
+## T1 single-byte mutation fail-closed
+OK   neg:mutation/candidates.c1_poc5_tgz :: mutated aed1d0950a4eb2bde82534d42b281e4ed19ccd1aa47b84178f53ddc7deb5ecda != pinned 6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2 -> verifier must fail closed
+FAIL blob/candidates.c1_poc5_tgz :: mutated blob treated as mismatch -> fail closed
+NEGATIVE MODE: expected failure reached
+verifier_exit=1 (non-zero required)
+
+## T2 missing referenced authority fails closed
+FAIL remote_commit/q_pkg_candidates :: Error: Command failed: git ls-remote origin refs/heads/research/shared-poc-candidates
+FAIL authority/GH15-C66 :: simulated missing authority comment -> explicit FAIL, no silent fallback
+NEGATIVE MODE: expected failure reached
+verifier_exit=1 (non-zero required)
+
+## T3 Feed URN fail-closed matrix
+OK   valid default-locale URN (exit 0)
+OK   valid non-default locale (exit 0)
+OK   valid region locale zh-CN -> zh-cn (exit 0)
+OK   valid pct-encoded declaredId (exit 0)
+OK   valid script locale zh-hans (exit 0)
+OK   valid pct-encoded colon declaredId a%3Ab (exit 0)
+OK   missing declaredId fails closed (exit 2)
+OK   empty declaredId fails closed (exit 2)
+OK   whitespace declaredId fails closed (exit 2)
+OK   unescaped colon in declaredId fails (exit 3)
+OK   bad pct encoding fails (exit 3)
+OK   forbidden char in declaredId fails (exit 3)
+OK   empty locale fails (exit 4)
+OK   non-canonical locale fails (exit 4)
+OK   URN with missing locale segment fails (exit 1)
+OK   URN grammar with extra separator fails (exit 1)
+OK   URN fallback to contentKey is NOT produced (exit 2)
+OK   collision set: same URN two paths (exit 5)
+OK   no collision across locales (exit 0)
+OK   rename/move invariance (URN independent of path/slug)
+selftest_exit=0 (0 expected; matrix includes fail-closed cases)
+
+## T4 frozen-ref mutation fails closed
+FAIL neg:frozen-ref-mismatch/q_fixture :: expected 0e108359228e834b7d15c85ad58161da1c86f6dd != remote 0e108359228e834b7d15c85ad58161da1c86f6dd (mutation visible)
+FAIL frozen_ref/q_fixture :: simulated mutation treated as mismatch -> fail closed
+OK   negmode/--negative-frozen-ref :: negative simulation complete; verifier itself must exit non-zero below
+NEGATIVE MODE: expected failure reached
+verifier_exit=1 (non-zero required)
+
+## T3b direct URN validator exit codes
+OK urn:post:ok-post:en
+valid exit=0 (0 expected)
+FAIL urn_not_matching_grammar
+missing declaredId exit=1 (non-zero expected)
+FAIL urn_not_matching_grammar
+unescaped colon exit=1 (non-zero expected)

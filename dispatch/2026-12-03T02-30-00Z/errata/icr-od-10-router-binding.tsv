@@ -1,0 +1,5 @@
+variant	mechanism	router	consumer_fixture	notes_adoption_status
+A	(a)	Swup+guards	C-ROUTER-A	experimental build atop frozen poc.7; never adopted directly; identical fixtures; identical dist tree across variants = experiment FAIL
+B	(b)	Astro ClientRouter+adapter	C-ROUTER-B	experimental; private/unlisted links never prefetched by ClientRouter
+C	(c)	Pure MPA	C-ROUTER-PURE	experimental; if Owner ruling selects (c) with zero candidate mutation, W6B resolves NOT_RUN_CONDITIONAL/CANDIDATE_DIGEST_UNCHANGED_FROM_POC7
+D	(d)	MPA+native cross-doc View Transitions	C-ROUTER-VT	experimental; reduced-motion handling recorded per shared-poc-protocol.md §6 SP-09

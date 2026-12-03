@@ -1,0 +1,81 @@
+{
+  "schema_version": "suntory.checkpoint/v2",
+  "task_id": "THEB-29",
+  "multica_issue_uuid": "01a2398a-0231-7c90-b358-c29fd6e87959",
+  "wp_id": "B2-W0-ERRATA",
+  "authorization_level": "L1",
+  "authority_refs": [
+    "GH #15 C64 (7331400326)",
+    "GH #15 C66 (7332868258, BLK-01=A/BLK-02=A/N1-N7)",
+    "GH #15 L1 W0 bootstrap (7350373665)",
+    "GH #28 issue body (MC-09/MC-11)",
+    "research/round2-neon-planning-closeout@84e06ad5cce7da3546ef87e1f64fccbf1e654ebe"
+  ],
+  "candidate_identity": {
+    "candidate_label": "governance-contract-only",
+    "tarball_path": null,
+    "tarball_sha256": null,
+    "source_commit_sha": null
+  },
+  "baseline_sha": "2d3be761df75c10dbc72c2dbb0c8573941d47c70",
+  "fencing": {
+    "fence_epoch": 1,
+    "lease_id": "lease-b2-w0-errata-e1-0076a2d5",
+    "owner_run_id": "theb-29-0076a2d5bd1d",
+    "attempt_branch": "attempt/b2-w0-errata/e1764728000-0076a2d5",
+    "canonical_target_branch": "task-dispatch",
+    "promoted_by_single_promoter": false,
+    "superseded_epochs": [],
+    "prior_attempt_refs_preserved": [],
+    "recovery_attempt_count": 0,
+    "max_recovery_attempts": 2
+  },
+  "disposition": {
+    "execution_disposition": "CHECKPOINTED",
+    "evidence_acceptance": "NOT_SUBMITTED",
+    "product_gate_verdict": "PENDING",
+    "recovery_state": "CHECKPOINTED",
+    "not_run_reason_code": null
+  },
+  "last_verified_checkpoint": {
+    "stage": "errata_generated_pre_push",
+    "timestamp_utc": "2026-12-03T02:30:00Z",
+    "commit_sha": null,
+    "pushed_to_origin": false,
+    "commit_trailers_verified": true
+  },
+  "changes": {
+    "committed_shas": [],
+    "uncommitted_files": [],
+    "uncommitted_patch_relpath": null,
+    "uncommitted_patch_sha256": null
+  },
+  "acceptance_checks": {
+    "completed": [
+      { "id": "all-pinned-digests-recomputed", "result": "PASS", "evidence_path": "dispatch/2026-12-03T02-30-00Z/evidence/digest-verification.log" },
+      { "id": "negative-mutation-fail-closed", "result": "PASS", "evidence_path": "dispatch/2026-12-03T02-30-00Z/evidence/negative-tests.log" },
+      { "id": "negative-missing-authority-fail-closed", "result": "PASS", "evidence_path": "dispatch/2026-12-03T02-30-00Z/evidence/negative-tests.log" },
+      { "id": "feed-urn-fail-closed-matrix", "result": "PASS", "evidence_path": "dispatch/2026-12-03T02-30-00Z/evidence/negative-tests.log" },
+      { "id": "negative-frozen-ref-fail-closed", "result": "PASS", "evidence_path": "dispatch/2026-12-03T02-30-00Z/evidence/negative-tests.log" }
+    ],
+    "outstanding": [
+      "dispatch-branch-push-ls-remote-readback",
+      "tier2-independent-review-distinct-model-family"
+    ]
+  },
+  "known_blockers": [
+    "TIER_2_CRITICAL independent review outstanding: executor (Integrator, free-glm) not qualified per N5; Independent Planner (gemini-4-neon-xhigh) must re-run full verification in clean scratch"
+  ],
+  "evidence_paths": [
+    "dispatch/2026-12-03T02-30-00Z/evidence/digest-verification.log",
+    "dispatch/2026-12-03T02-30-00Z/evidence/negative-tests.log",
+    "dispatch/2026-12-03T02-30-00Z/SHA256SUMS"
+  ],
+  "runtime_hygiene": {
+    "scratch_relpath": null,
+    "tracked_child_pids": [],
+    "secret_redaction_verified": true,
+    "contains_local_absolute_paths": false
+  },
+  "exact_next_safe_action": "Verify HEAD trailers Suntory-Fence-Epoch==1 and Suntory-Lease-Id==lease-b2-w0-errata-e1-0076a2d5 on attempt/b2-w0-errata/e1764728000-0076a2d5, push attempt branch, record ls-remote readback SHA, hand evidence to Tier 2 independent reviewer (distinct model family) — no promotion to task-dispatch without that review."
+}
