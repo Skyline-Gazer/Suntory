@@ -1,91 +1,95 @@
 branch	path	lines	disposition	rationale
-sp-01-poc	evidence/sp-01/harness/check-outcomes.mjs	105	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+c3-router-compare	evidence/2026-12-01-c3-router-comparison/harness/README.md	25	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
+c3-router-compare	evidence/2026-12-01-c3-router-comparison/harness/map_fixture_config.mjs	26	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
+c3-router-compare	evidence/2026-12-01-c3-router-comparison/harness/normalize_frontmatter.mjs	32	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
+c3-router-compare	evidence/2026-12-01-c3-router-comparison/harness/reproduce.sh	79	KEEP_TASK_SPECIFIC	C3 router comparison one-off harness
+sp-01-poc	evidence/sp-01/harness/check-outcomes.mjs	105	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-01-poc	evidence/sp-01/harness/check-tarball.mjs	119	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-01-poc	evidence/sp-01/harness/lib.sh	52	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-01-poc	evidence/sp-01/harness/lib.sh	52	REUSE_AS_IS	Frozen lib.sh assertion primitives
 sp-01-poc	evidence/sp-01/harness/map-fixture.mjs	260	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-01-poc	evidence/sp-01/harness/report.mjs	96	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-01-poc	evidence/sp-01/harness/run.sh	389	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-01-poc	evidence/sp-01/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-01-poc	evidence/sp-01/harness/report.mjs	96	EXTRACT_COMMON	Shared outcome/digest primitive
+sp-01-poc	evidence/sp-01/harness/run.sh	389	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
+sp-01-poc	evidence/sp-01/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-02-evid	evidence/sp-02/harness/adapter.mjs	331	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-02-evid	evidence/sp-02/harness/agent-edit.mjs	24	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-02-evid	evidence/sp-02/harness/check-surfaces.mjs	110	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-02-evid	evidence/sp-02/harness/lib.sh	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-02-evid	evidence/sp-02/harness/run.sh	431	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-02-evid	evidence/sp-02/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-03-poc	evidence/sp-03/harness/check-outcomes.mjs	237	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-02-evid	evidence/sp-02/harness/lib.sh	50	REUSE_AS_IS	Frozen lib.sh assertion primitives
+sp-02-evid	evidence/sp-02/harness/run.sh	431	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
+sp-02-evid	evidence/sp-02/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
+sp-03-poc	evidence/sp-03/harness/check-outcomes.mjs	237	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-03-poc	evidence/sp-03/harness/identity-probe.mjs	44	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-03-poc	evidence/sp-03/harness/lib.sh	52	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-03-poc	evidence/sp-03/harness/lib.sh	52	REUSE_AS_IS	Frozen lib.sh assertion primitives
 sp-03-poc	evidence/sp-03/harness/map-fixture.mjs	325	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-03-poc	evidence/sp-03/harness/run.sh	386	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-03-poc	evidence/sp-03/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-04-poc	evidence/sp-04/harness/check-outcomes.mjs	256	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-03-poc	evidence/sp-03/harness/run.sh	386	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
+sp-03-poc	evidence/sp-03/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
+sp-04-poc	evidence/sp-04/harness/check-outcomes.mjs	256	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-04-poc	evidence/sp-04/harness/continuity.mjs	76	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-04-poc	evidence/sp-04/harness/identity-probe.mjs	58	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-04-poc	evidence/sp-04/harness/lib.sh	53	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-04-poc	evidence/sp-04/harness/lib.sh	53	REUSE_AS_IS	Frozen lib.sh assertion primitives
 sp-04-poc	evidence/sp-04/harness/map-fixture.mjs	341	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-04-poc	evidence/sp-04/harness/report.mjs	81	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-04-poc	evidence/sp-04/harness/report.mjs	81	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-04-poc	evidence/sp-04/harness/route-inventory.mjs	107	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-04-poc	evidence/sp-04/harness/run.sh	588	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-04-poc	evidence/sp-04/harness/run.sh	588	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-04-poc	evidence/sp-04/harness/taxonomy-probe.mjs	31	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-04-poc	evidence/sp-04/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-05-poc	evidence/sp-05/harness/aggregate.mjs	152	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-05-poc	evidence/sp-05/harness/check-outcomes.mjs	521	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-04-poc	evidence/sp-04/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
+sp-05-poc	evidence/sp-05/harness/aggregate.mjs	152	EXTRACT_COMMON	Shared outcome/digest primitive
+sp-05-poc	evidence/sp-05/harness/check-outcomes.mjs	521	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-05-poc	evidence/sp-05/harness/controls.mjs	79	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-05-poc	evidence/sp-05/harness/detect.mjs	170	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-05-poc	evidence/sp-05/harness/lib.sh	52	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-05-poc	evidence/sp-05/harness/lib.sh	52	REUSE_AS_IS	Frozen lib.sh assertion primitives
 sp-05-poc	evidence/sp-05/harness/map-fixture.mjs	339	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-05-poc	evidence/sp-05/harness/run.sh	401	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-05-poc	evidence/sp-05/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-05-poc	evidence/sp-05/harness/run.sh	401	RETIRE_WITH_PROVENANCE	MC-07 unanchored pgrep; superseded by toolchain bounded-server
+sp-05-poc	evidence/sp-05/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-06-poc	evidence/sp-06/harness/check-execution-inputs.mjs	134	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-06-poc	evidence/sp-06/harness/check-outcomes.mjs	261	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-06-poc	evidence/sp-06/harness/lib.sh	52	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-06-poc	evidence/sp-06/harness/check-outcomes.mjs	261	EXTRACT_COMMON	Shared outcome/digest primitive
+sp-06-poc	evidence/sp-06/harness/lib.sh	52	REUSE_AS_IS	Frozen lib.sh assertion primitives
 sp-06-poc	evidence/sp-06/harness/map-fixture.mjs	325	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-06-poc	evidence/sp-06/harness/run.sh	492	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-06-poc	evidence/sp-06/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-07-poc	evidence/sp-07/harness/check-outcomes.mjs	281	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-06-poc	evidence/sp-06/harness/run.sh	492	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
+sp-06-poc	evidence/sp-06/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
+sp-07-poc	evidence/sp-07/harness/check-outcomes.mjs	281	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-07-poc	evidence/sp-07/harness/compare-manifests.mjs	51	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-07-poc	evidence/sp-07/harness/continuity.mjs	76	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-07-poc	evidence/sp-07/harness/dist-manifest.mjs	63	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-07-poc	evidence/sp-07/harness/lib.sh	53	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-07-poc	evidence/sp-07/harness/lib.sh	53	REUSE_AS_IS	Frozen lib.sh assertion primitives
 sp-07-poc	evidence/sp-07/harness/map-fixture.mjs	361	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-07-poc	evidence/sp-07/harness/report.mjs	96	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-07-poc	evidence/sp-07/harness/report.mjs	96	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-07-poc	evidence/sp-07/harness/route-inventory.mjs	107	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-07-poc	evidence/sp-07/harness/run.sh	797	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-07-poc	evidence/sp-07/harness/run.sh	797	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-07-poc	evidence/sp-07/harness/strip-tags.mjs	46	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-07-poc	evidence/sp-07/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-07-poc	evidence/sp-07/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-07-poc	evidence/sp-07/harness/write-prune.mjs	32	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-08-poc	evidence/sp-08/harness/check-outcomes.mjs	94	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-08-poc	evidence/sp-08/harness/lib.sh	58	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-08-poc	evidence/sp-08/harness/check-outcomes.mjs	94	EXTRACT_COMMON	Shared outcome/digest primitive
+sp-08-poc	evidence/sp-08/harness/lib.sh	58	REUSE_AS_IS	Frozen lib.sh assertion primitives
 sp-08-poc	evidence/sp-08/harness/map-upgrade-fixture.mjs	247	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-08-poc	evidence/sp-08/harness/report.mjs	96	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-08-poc	evidence/sp-08/harness/run.sh	508	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-08-poc	evidence/sp-08/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-08-poc	evidence/sp-08/harness/report.mjs	96	EXTRACT_COMMON	Shared outcome/digest primitive
+sp-08-poc	evidence/sp-08/harness/run.sh	508	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
+sp-08-poc	evidence/sp-08/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-09-evid	evidence/sp-09/harness/detector-controls.mjs	55	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-09-evid	evidence/sp-09/harness/fixture-adapter.mjs	331	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-09-evid	evidence/sp-09/harness/locale-layout.mjs	45	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-09-evid	evidence/sp-09/harness/nav-probe.mjs	384	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-09-evid	evidence/sp-09/harness/plans/fixture.json	28	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-09-evid	evidence/sp-09/harness/plans/scaffold.json	28	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-09-evid	evidence/sp-09/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-09-evid	evidence/sp-09/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-10-evid	evidence/sp-10/harness/adapter.mjs	351	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-10-evid	evidence/sp-10/harness/check-surfaces.mjs	283	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-10-evid	evidence/sp-10/harness/lib.sh	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-10-evid	evidence/sp-10/harness/run.sh	732	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-10-evid	evidence/sp-10/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-10-evid	evidence/sp-10/harness/lib.sh	50	REUSE_AS_IS	Frozen lib.sh assertion primitives
+sp-10-evid	evidence/sp-10/harness/run.sh	732	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
+sp-10-evid	evidence/sp-10/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-11-poc	evidence/sp-11/harness/a11y-probe.mjs	172	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-11-poc	evidence/sp-11/harness/check-outcomes.mjs	105	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-11-poc	evidence/sp-11/harness/check-outcomes.mjs	105	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-11-poc	evidence/sp-11/harness/dist-stats.mjs	93	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-11-poc	evidence/sp-11/harness/lib.sh	52	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-11-poc	evidence/sp-11/harness/lib.sh	52	REUSE_AS_IS	Frozen lib.sh assertion primitives
 sp-11-poc	evidence/sp-11/harness/map-fixture.mjs	361	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-11-poc	evidence/sp-11/harness/report.mjs	80	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-11-poc	evidence/sp-11/harness/run.sh	493	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-11-poc	evidence/sp-11/harness/report.mjs	80	EXTRACT_COMMON	Shared outcome/digest primitive
+sp-11-poc	evidence/sp-11/harness/run.sh	493	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-11-poc	evidence/sp-11/harness/strip-tags.mjs	46	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-11-poc	evidence/sp-11/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-11-poc	evidence/sp-11/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive
 sp-12-evid	evidence/sp-12/harness/adapter.mjs	322	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-12-evid	evidence/sp-12/harness/agent-edit.mjs	24	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-12-evid	evidence/sp-12/harness/check-surfaces.mjs	172	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-12-evid	evidence/sp-12/harness/dev-probe.mjs	114	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-12-evid	evidence/sp-12/harness/lib.sh	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
-sp-12-evid	evidence/sp-12/harness/run.sh	766	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-12-evid	evidence/sp-12/harness/lib.sh	50	REUSE_AS_IS	Frozen lib.sh assertion primitives
+sp-12-evid	evidence/sp-12/harness/run.sh	766	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
 sp-12-evid	evidence/sp-12/harness/scan-spec.mjs	90	KEEP_TASK_SPECIFIC	Task-specific fixture mapping
-sp-12-evid	evidence/sp-12/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared assertion/digest/outcome primitive
+sp-12-evid	evidence/sp-12/harness/tree-digest.mjs	50	EXTRACT_COMMON	Shared outcome/digest primitive

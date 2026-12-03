@@ -2,8 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
+export const QSP_SPEC_PAYLOAD_DIGEST = "68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a";
+export const QSP_FIXTURE_SPEC_FILE_SHA256 = "9d8975bfc47800093de6003bef91f66e60926d728d230b35324c7a270105008f";
+
 export function sha256File(filePath) {
   return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
+}
+
+export function sha256Text(text) {
+  return crypto.createHash("sha256").update(text, "utf8").digest("hex");
 }
 
 /** Fail-closed frozen digest gate — must pass before any consumer build/install. */
@@ -18,63 +25,33 @@ export function verifyFrozenDigest(filePath, expectedSha256) {
   return { ok: true, observed, expected: expectedSha256 };
 }
 
-/** Deterministic file inventory (content, public, src + suntory.config.yaml). */
+export function verifyQspDualDigestLabels({ specPayloadDigest, fileSha256 }) {
+  const errors = [];
+  if (specPayloadDigest !== QSP_SPEC_PAYLOAD_DIGEST) errors.push("SPEC_PAYLOAD_DIGEST_MISMATCH");
+  if (fileSha256 !== QSP_FIXTURE_SPEC_FILE_SHA256) errors.push("FILE_SHA256_MISMATCH");
+  return { ok: errors.length === 0, errors };
+}
+
 export function userInventory(dir) {
   const root = path.resolve(dir);
   const files = [];
-  for (const sub of ["content", "public", "src"]) {
-    const base = path.join(root, sub);
-    if (!fs.existsSync(base)) continue;
-    const walk = (d) => {
+  const walk = (baseSub) => {
+    const base = path.join(root, baseSub);
+    if (!fs.existsSync(base)) return;
+    const walkInner = (d) => {
       for (const name of fs.readdirSync(d).sort()) {
         const abs = path.join(d, name);
         const st = fs.lstatSync(abs);
-        if (st.isDirectory()) walk(abs);
+        if (st.isDirectory()) walkInner(abs);
         else if (st.isFile()) files.push(path.relative(root, abs).split(path.sep).join("/"));
       }
     };
-    walk(base);
-  }
+    walkInner(base);
+  };
+  walk("content");
+  walk("public");
+  walk("src");
   if (fs.existsSync(path.join(root, "suntory.config.yaml"))) files.push("suntory.config.yaml");
   files.sort();
-  const lines = files.map((rel) => `${sha256File(path.join(root, rel))}  ${rel}`);
-  return lines.join("\n") + (lines.length ? "\n" : "");
-}
-
-export function treeDigestFixtureRoot(fixtureRoot) {
-  const BASE = path.join(fixtureRoot, "fixtures");
-  if (!fs.existsSync(BASE)) throw new Error(`fixtures root missing: ${BASE}`);
-  const sha256FileLocal = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
-  const entries = [];
-  const walk = (dir) => {
-    for (const name of fs.readdirSync(dir).sort()) {
-      const abs = path.join(dir, name);
-      const st = fs.lstatSync(abs);
-      if (st.isSymbolicLink()) {
-        const type = fs.statSync(abs).isDirectory() ? "dir" : "file";
-        entries.push([
-          path.relative(BASE, abs).split(path.sep).join("/"),
-          `link:${type}:${fs.readlinkSync(abs)}`,
-          0,
-        ]);
-      } else if (st.isDirectory()) walk(abs);
-      else if (st.isFile()) {
-        entries.push([path.relative(BASE, abs).split(path.sep).join("/"), sha256FileLocal(abs), st.size]);
-      }
-    }
-  };
-  walk(BASE);
-  const parts = (rel) => rel.split("/");
-  entries.sort((a, b) => {
-    const pa = parts(a[0]);
-    const pb = parts(b[0]);
-    for (let n = 0; n < Math.min(pa.length, pb.length); n += 1) {
-      if (pa[n] < pb[n]) return -1;
-      if (pa[n] > pb[n]) return 1;
-    }
-    return pa.length - pb.length;
-  });
-  const digest = crypto.createHash("sha256");
-  for (const [rel, value, size] of entries) digest.update(`${rel}\t${value}\t${size}\n`);
-  return digest.digest("hex");
+  return `${files.map((rel) => `${sha256File(path.join(root, rel))}  ${rel}`).join("\n")}\n`;
 }

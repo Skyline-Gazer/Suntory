@@ -20,16 +20,17 @@ export function createAssertionWriter(stream) {
   };
 }
 
-/** Aggregate mandatory rows — missing ids fail closed (never silent PASS). */
+/**
+ * Mandatory rows must be PASS — FAIL/NOT_VERIFIED/INCOMPLETE never satisfy the allowlist.
+ */
 export function requireMandatoryRows(tsvText, mandatoryIds) {
-  const seen = new Set();
+  const passed = new Set();
   for (const line of tsvText.split("\n")) {
     if (!line.trim() || line.startsWith("status")) continue;
     const [status, id] = line.split("\t");
-    if (mandatoryIds.includes(id)) seen.add(id);
-    if (status === "PASS" && mandatoryIds.includes(id)) seen.add(id);
+    if (mandatoryIds.includes(id) && status === "PASS") passed.add(id);
   }
-  const missing = mandatoryIds.filter((id) => !seen.has(id));
+  const missing = mandatoryIds.filter((id) => !passed.has(id));
   return { ok: missing.length === 0, missing };
 }
 

@@ -1,0 +1,38 @@
+{
+  "schema_version": "suntory.checkpoint/v2",
+  "task_id": "THEB-32",
+  "multica_issue_uuid": "01a2398a-50bb-78e7-bcb5-cf6c7555e6f2",
+  "wp_id": "B2-W0-TOOLCHAIN",
+  "authorization_level": "L1",
+  "authority_refs": ["GH #15 C66 (7332868258)", "B2-W0-TOOLCHAIN@02-corrected-execution-dag.json"],
+  "baseline_sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+  "fencing": {
+    "fence_epoch": 2,
+    "lease_id": "aed6e11d4300",
+    "owner_run_id": "01a239d5-ff13-7863-8331-4e952ad262cc",
+    "canonical_target_branch": "chore/r2-poc-toolchain",
+    "attempt_branch": "attempt/b2-w0-toolchain/e2-aed6e11d",
+    "superseded_epochs": [1],
+    "recovery_attempt_count": 0,
+    "max_recovery_attempts": 2
+  },
+  "disposition": {
+    "execution_disposition": "RUNNING",
+    "evidence_acceptance": "NOT_SUBMITTED",
+    "product_gate_verdict": "PENDING",
+    "recovery_state": "CHECKPOINTED"
+  },
+  "last_verified_checkpoint": {
+    "stage": "library-implementation",
+    "commit_sha": "0000000000000000000000000000000000000000",
+    "pushed_to_origin": false,
+    "commit_trailers_verified": false
+  },
+  "runtime_hygiene": {
+    "scratch_relpath": "poc/shared-poc/toolchain/scratch",
+    "tracked_child_pids": [],
+    "secret_redaction_verified": true,
+    "contains_local_absolute_paths": false
+  },
+  "exact_next_safe_action": "Run parity + self-test; regenerate SHA256SUMS; push epoch-2 branch."
+}
