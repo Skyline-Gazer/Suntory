@@ -5,11 +5,11 @@
   "wp_id": "B2-W0-LOCKFIX",
   "authorization_level": "L2",
   "authority_refs": ["GH #15 7370783688", "THEB-38 B2-W0-LOCKFIX"],
-  "baseline_sha": "b4051d4187d93da254e41ed3fe0d7a85c9a9a6e2",
+  "baseline_sha": "b4051d41c3127701be5951ced9cf8dfd6b215897",
   "fencing": {
-    "fence_epoch": 1,
+    "fence_epoch": 1764753812,
     "lease_id": "lease-lockfix-4638fdc9",
-    "owner_run_id": "01a23ac7-2a57-72c2-8b39-47f4490dca01",
+    "owner_run_id": "01a23ac7-2a9f-7634-b401-4638fdc90ac3",
     "canonical_target_branch": "chore/r2-poc-toolchain",
     "attempt_branch": "attempt/b2-w0-lockfix/e1764753812-4638fdc9",
     "superseded_epochs": [],
@@ -23,10 +23,10 @@
     "recovery_state": "CHECKPOINTED"
   },
   "last_verified_checkpoint": {
-    "stage": "lockfix-selftest",
-    "commit_sha": "e097bcb2961ee4e36857dbc36a3ec079f57d61bc",
+    "stage": "lockfix-remediation-selftest",
+    "commit_sha": "0000000000000000000000000000000000000000",
     "pushed_to_origin": false,
-    "commit_trailers_verified": true
+    "commit_trailers_verified": false
   },
   "runtime_hygiene": {
     "scratch_relpath": "poc/shared-poc/toolchain/scratch",
@@ -34,5 +34,5 @@
     "secret_redaction_verified": true,
     "contains_local_absolute_paths": false
   },
-  "exact_next_safe_action": "Selftest green; push attempt branch; open PR; await TIER_2_CRITICAL review."
+  "exact_next_safe_action": "Remediation complete; await independent Sol Reviewer re-verification on PR #40."
 }
