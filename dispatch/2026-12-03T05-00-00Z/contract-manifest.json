@@ -1,0 +1,135 @@
+{
+  "schema": "suntory.contract.pack/v1",
+  "work_package": "B2-W0-ERRATA",
+  "wave": "W0",
+  "track": "governance",
+  "authorization_level": "L1",
+  "authorization": {
+    "owner_comment": "GH #15 comment 7350373665",
+    "state": "L1_W0_BOOTSTRAP_AUTHORIZED",
+    "l2": "LOCKED"
+  },
+  "planning_baseline": "84e06ad5cce7da3546ef87e1f64fccbf1e654ebe",
+  "dag_node": "B2-W0-ERRATA",
+  "dag_schema": "suntory.b2-p1a.execution-dag/v2",
+  "authority_refs": [
+    { "id": "GH15-C64", "issue": 15, "comment": 7331400326, "author_login": "markd3ng", "expect_marker": "Round 1 Owner Decision Consolidation", "role": "Round 1 Owner Decision Consolidation & Conditional Round 2 Authorization" },
+    { "id": "GH15-C55_DELIVERY", "issue": 15, "comment": 7332625189, "author_login": "markd3ng", "expect_marker": "Durable Evidence", "role": "B2-P1 Neon Planning Durable Evidence Delivery Checkpoint" },
+    { "id": "GH15-C66", "issue": 15, "comment": 7332868258, "author_login": "markd3ng", "expect_marker": "BLK-01 | A — Independent Candidate Lineage", "role": "B2-P1 Owner Decision Consolidation BLK-01=A BLK-02=A BLK-06=B BLK-07=A BLK-08=A + N1-N7" },
+    { "id": "GH15-L1-W0", "issue": 15, "comment": 7350373665, "author_login": "markd3ng", "expect_marker": "L1_W0_BOOTSTRAP_AUTHORIZED", "role": "Owner Acceptance P1_FINAL_PASS / Planning Freeze / L1 W0 Bootstrap Authorization; L2 LOCKED" },
+    { "id": "GH15-BLK08-NA", "issue": 15, "comment": 7367463777, "author_login": "markd3ng", "expect_marker": "BLK-08 Gate Verdict domain", "role": "Owner supplemental decision #1 (E-R2-007): BLK-08 Gate Verdict domain gains NOT_APPLICABLE via versioned non-overwriting erratum" },
+    { "id": "GH28-BODY", "issue": 28, "comment": null, "expect_marker": "MC-11", "role": "Case Study MC-09 (long-prompt drift -> Frozen Contract Pack with stable IDs) and MC-11 (contract reference integrity: execution-input-contract.tsv 25 rows cite shared-poc-protocol.md §6)" },
+    { "id": "ICR-OD-10", "issue": 15, "comment": 7331400326, "author_login": "markd3ng", "expect_marker": "Round 1 Owner Decision Consolidation", "role": "Option B: 4 isolated router experiments; final selection OPEN; A/B/C/D -> (a)-(d) binding frozen by B2-W0-ERRATA" }
+  ],
+  "pinned_commits": {
+    "main": "9df2a1a2ebe895c277ea267434476acff7758fd6",
+    "dev": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2",
+    "planning_closeout": "84e06ad5cce7da3546ef87e1f64fccbf1e654ebe",
+    "original_neon_planning": "57ad83fd5d9d7cdc4b2f121983d218d436c1dab0",
+    "round1_closeout": "9897f5a4645d01e748044de08f8b19358e5582c7",
+    "p1_final_review": "77b11a8db45173be9d31dae809e2a964a1655717",
+    "c3_router_compare": "22059b079ed6f215a950013c6938cb2c0e3eece0",
+    "audit_and_analysis": "2d3be761df75c10dbc72c2dbb0c8573941d47c70",
+    "q_fixture": "0e108359228e834b7d15c85ad58161da1c86f6dd",
+    "q_fixture_freeze_target": "59b2b3a4f21391c9b34e72a5930f7995d5ade12f",
+    "q_pkg_candidates": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa",
+    "q_sp": "8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68",
+    "integrated_cross_review": "40b52ec33e75250cd5418921227ac16cc5849ec1",
+    "dev_auth08_commit_dddd2943": "dddd2943147443731f09282a608b3de83ae614e7",
+    "dev_auth08_commit_aa254f15": "aa254f15a35772024fbf2f794a3e4a3ec9d31a0a",
+    "dev_auth08_commit_24a3dc74": "24a3dc74efbef33209d1d2d1ba2e86e80ad29700",
+    "dev_auth08_commit_552b4f23": "552b4f234005972b656623e213de709985432ce0"
+  },
+  "dev_ancestor_commits": [
+    { "name": "dddd2943", "sha": "dddd2943147443731f09282a608b3de83ae614e7" },
+    { "name": "aa254f15", "sha": "aa254f15a35772024fbf2f794a3e4a3ec9d31a0a" },
+    { "name": "24a3dc74", "sha": "24a3dc74efbef33209d1d2d1ba2e86e80ad29700" },
+    { "name": "552b4f23", "sha": "552b4f234005972b656623e213de709985432ce0" }
+  ],
+  "pinned_blobs": {
+    "closeout.dag": { "ref": "planning_closeout", "path": "docs/analysis/2026-12-02-round2-neon-planning-closeout/02-corrected-execution-dag.json", "sha256": "bfd20a9622c65d1f259ffdf71dd8d2ec9464b910d4f33e7108f76ac59e7f50cb" },
+    "closeout.wp_spec": { "ref": "planning_closeout", "path": "docs/analysis/2026-12-02-round2-neon-planning-closeout/03-corrected-work-package-specifications.md", "sha256": "514d232832c8e585578e9e1ff735da7ab132087b3fc9bbf037e146d144e41027" },
+    "closeout.disposition_matrix": { "ref": "planning_closeout", "path": "docs/analysis/2026-12-02-round2-neon-planning-closeout/01-n1-n7-disposition-matrix.md", "sha256": "369453dcb187a7c2a0c64c50f8bcb605024e9b782cedd574212cbe0ffb71e83c" },
+    "closeout.authorization_matrix": { "ref": "planning_closeout", "path": "docs/analysis/2026-12-02-round2-neon-planning-closeout/04-authorization-and-release-matrix.md", "sha256": "b62235ca078804d5df9202e2c63ec9a5da6ea7207077f144b70e91d46a507d59" },
+    "closeout.governance": { "ref": "planning_closeout", "path": "docs/analysis/2026-12-02-round2-neon-planning-closeout/05-governance-and-recovery-contracts.md", "sha256": "c9209b69079f9300f528ce7bc9d683b4384ea2a3b0fe396d198d207366269681" },
+    "closeout.checkpoint_example": { "ref": "planning_closeout", "path": "docs/analysis/2026-12-02-round2-neon-planning-closeout/05-checkpoint-contract-v2.example.json", "sha256": "129cf06f84501130a33d61a42fc2ea234f773c37a6894d392791195326c9f57d" },
+    "closeout.validation_results": { "ref": "planning_closeout", "path": "docs/analysis/2026-12-02-round2-neon-planning-closeout/06-validation-results.json", "sha256": "5d381c43497e46039438437878c5d8b55bd97b0f6fcd7a095b5faecfa3581f67" },
+    "candidates.identity_js": { "ref": "q_pkg_candidates", "path": "poc/shared-poc/theme/src/identity.js", "sha256": "feac12a70ac3f64ebedab7c410ae8f9838d0d489e840de67d7cefec196476dfb" },
+    "icr.protocol_section6": { "ref": "integrated_cross_review", "path": "docs/evidence/2026-11-30-integrated-cross-review/shared-poc-protocol.md", "sha256": "ccfa5cd67cbde7fa6406c623aae6b16090393d0abdd15917d3bc738c225d3813" },
+    "icr.identity_model": { "ref": "integrated_cross_review", "path": "docs/evidence/2026-11-30-integrated-cross-review/identity-model.tsv", "sha256": "461b106b599d9847acf79117085012853ee0f510b4a38bf816584ece403d42fa" },
+    "candidates.auth08_boundary": { "ref": "q_pkg_candidates", "path": "docs/evidence/2026-12-01-shared-poc-candidates/security/auth08-boundary.md", "sha256": "35522c22566c385ea5d64d5d39f389dc90f3c012e4220fa8b276fee539839dcd" },
+    "candidates.c1_poc5_tgz": { "ref": "q_pkg_candidates", "path": "poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.5.tgz", "sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2" },
+    "candidates.c2_poc6_tgz": { "ref": "q_pkg_candidates", "path": "poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.6.tgz", "sha256": "8ad22bc68619eb711fdd3243d5391d3ada1857dcf7b29423b998ba6b3470ad38" },
+    "q_fixture.SHA256SUMS": { "ref": "q_fixture", "path": "docs/evidence/2026-12-01-shared-poc-q-fixture/SHA256SUMS", "sha256": "cc7b6dcfcbe2acc1c94c82343fa9960b375dd74dbcddf3377a772e0a321761b2" },
+    "q_fixture.FROZEN_BASELINE": { "ref": "q_fixture", "path": "docs/evidence/2026-12-01-shared-poc-q-fixture/FROZEN-BASELINE.json", "sha256": "fdc9217b2a0d57f9e1898fdc67603191cb0189733eb6b27d6b2b7ebacf6d131e" },
+    "q_fixture.execution_input_contract": { "ref": "q_fixture", "path": "docs/evidence/2026-12-01-shared-poc-q-fixture/execution-input-contract.tsv", "sha256": "3a7c3401d9274f59a857d9baa4b6028387084c0ac564caef702660a985a4cd2d" },
+    "q_fixture.fixture_manifest": { "ref": "q_fixture_freeze_target", "path": "docs/evidence/2026-12-01-shared-poc-q-fixture/fixture-manifest.tsv", "sha256": "a7ef3abc03dd17d174c23f3de8e6fe55e1ba11f3352cd20afeff1c38d22df892" },
+    "q_fixture.expected_outcomes": { "ref": "q_fixture_freeze_target", "path": "docs/evidence/2026-12-01-shared-poc-q-fixture/expected-outcomes.tsv", "sha256": "cd90c7c06eb0450a080b2afb01af197209c25af15e3fa7d4a042c10d6665d5e9" },
+    "q_fixture.surface_contract": { "ref": "q_fixture_freeze_target", "path": "docs/evidence/2026-12-01-shared-poc-q-fixture/surface-contract.tsv", "sha256": "393fab3717a0b13b0190a2c2cf3e1c26a2268c32f65baf04ef90599d53f2d235" },
+    "q_fixture.gate_outcome_coverage": { "ref": "q_fixture_freeze_target", "path": "docs/evidence/2026-12-01-shared-poc-q-fixture/gate-outcome-coverage.tsv", "sha256": "76f0dc4671aacc1a6c04a9c8d78a6fe410c04ca620fdac520eb0016f6897662c" },
+    "q_sp.fixture_spec_file": { "ref": "q_sp", "path": "docs/evidence/2026-12-01-shared-poc-q-sp/fixtures/fixture-spec.json", "sha256": "9d8975bfc47800093de6003bef91f66e60926d728d230b35324c7a270105008f" },
+    "q_sp.scanner_v7": { "ref": "q_sp", "path": "docs/evidence/2026-12-01-shared-poc-q-sp/scanner/scan-leaks-qsp.mjs", "sha256": "8a0c9a07062c36a1b74b1a2a394f3bd64f109a8dcede39de113b58d880592984" }
+  },
+  "pinned_computed_digests": {
+    "q_sp.fixture_spec_payload": {
+      "sha256": "68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a",
+      "method": "scanner/scenarios.mjs fixtureSpecDigest() — sha256 over JSON material of all 104 scenarios (id, obligations, description, mode, options, expected, spec-sha, skip); spec payloads hashed per scenario",
+      "recompute": "node scripts/recompute-qsp-payload.mjs"
+    },
+    "q_fixture.fixture_tree": {
+      "sha256": "3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5",
+      "method": "regenerate fixtures via docs/evidence/2026-12-01-shared-poc-q-fixture/generate_fixtures.py@q_fixture, then sha256 over sorted lines 'rel\\tsha256\\tsize\\n' (validator tree_inventory/tree_digest algorithm, symlinks as link: entries)",
+      "recompute": "node scripts/recompute-qfixture-tree.mjs"
+    }
+  },
+  "frozen_refs": [
+    { "ref": "main", "sha": "9df2a1a2ebe895c277ea267434476acff7758fd6" },
+    { "ref": "dev", "sha": "f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2" },
+    { "ref": "audit-and-analysis", "sha": "2d3be761df75c10dbc72c2dbb0c8573941d47c70" },
+    { "ref": "research/shared-poc-q-fixture", "sha": "0e108359228e834b7d15c85ad58161da1c86f6dd" },
+    { "ref": "research/shared-poc-q-sp", "sha": "8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68" },
+    { "ref": "research/shared-poc-candidates", "sha": "921d3ec18709e9ecc53c74bd5ee7469ee08a3baa" },
+    { "ref": "research/round2-neon-planning", "sha": "57ad83fd5d9d7cdc4b2f121983d218d436c1dab0" },
+    { "ref": "research/round2-neon-planning-closeout", "sha": "84e06ad5cce7da3546ef87e1f64fccbf1e654ebe" },
+    { "ref": "research/integrated-cross-review", "sha": "40b52ec33e75250cd5418921227ac16cc5849ec1" },
+    { "ref": "c3-router-compare", "sha": "22059b079ed6f215a950013c6938cb2c0e3eece0" },
+    { "ref": "agent/suntory-integrator/ee03c2d3c327", "sha": "9897f5a4645d01e748044de08f8b19358e5582c7" },
+    { "ref": "review/round2-p1-final", "sha": "77b11a8db45173be9d31dae809e2a964a1655717" },
+    { "ref": "sp-01-poc", "sha": "bcd6066f997cfcd536900c279cc9edf9f5084850" },
+    { "ref": "sp-02-evid", "sha": "d62fbe56667a24cf5086c9e3c9f30421d097507c" },
+    { "ref": "sp-03-poc", "sha": "8cbd769ec2fbb7d1b9c8a312045e496137f75836" },
+    { "ref": "sp-04-poc", "sha": "081c1fde36344a03b0e3f5e31c126d0663967d0c" },
+    { "ref": "sp-05-poc", "sha": "6660a60d288fe89b2ec1ebdf12fd8386ad634a8e" },
+    { "ref": "sp-06-poc", "sha": "cd4274d3c23e0b9090b15fa96f852d27022c6648" },
+    { "ref": "sp-07-poc", "sha": "bb7a87fdd2b0e59d5f323426258f1f64944250dd" },
+    { "ref": "sp-08-poc", "sha": "5ae8b41dd3e84d8ed16ca3e4ead61c6364737fd4" },
+    { "ref": "sp-09-evid", "sha": "788f6bfb63c1601e474ae126ce49ab63b8eac2a1" },
+    { "ref": "sp-10-evid", "sha": "617e11b9ea485899320930f1862e50d875ef626b" },
+    { "ref": "sp-11-poc", "sha": "91351b7df0b14dace48f9448ef3e0deb88f1e5cb" },
+    { "ref": "sp-12-evid", "sha": "647a8ae461fe360ffd14b965dd8c60ba346a3fd4" }
+  ],
+  "protocol_section6_gates": ["SP-01", "SP-02", "SP-03", "SP-04", "SP-05", "SP-06", "SP-07", "SP-08", "SP-09", "SP-10", "SP-11", "SP-12"],
+  "execution_input_contract": {
+    "blob": "q_fixture.execution_input_contract",
+    "expected_rows": 25,
+    "authority_column": "authority_ref",
+    "must_cite": "shared-poc-protocol.md §6"
+  },
+  "gate_verdict_domain": {
+    "erratum": "E-R2-007",
+    "frozen_dag_state_model": ["PENDING", "PASS", "FAIL", "NOT_VERIFIED", "NOT_APPLICABLE"],
+    "governance_3_1_product_gate_verdict": ["PENDING", "PASS", "FAIL", "NOT_VERIFIED", "NOT_APPLICABLE"],
+    "governance_2_2_multica_select_before_erratum": ["PENDING", "PASS", "FAIL", "NOT_VERIFIED"],
+    "erratum_extends_2_2_with": ["NOT_APPLICABLE"],
+    "prohibited": ["BLOCKED_QUOTA"]
+  },
+  "negative_tests": [
+    "single-byte mutation of a pinned blob is detected by the real comparator and fails closed (exit 1): node scripts/verify-digests.mjs --negative-mutation",
+    "frozen-ref expected-SHA mutation is detected by real ls-remote comparison and fails closed (exit 1): node scripts/verify-digests.mjs --negative-frozen-ref",
+    "removal of the pinned protocol §6 source blob makes MC-11 authority verification fail explicitly (exit 1): node scripts/verify-digests.mjs --negative-missing-authority",
+    "stripping '## 6. Gate definitions' from the pinned protocol content fails the §6 parse explicitly (exit 1): node scripts/verify-digests.mjs --negative-strip-section6",
+    "missing declaredId or unescaped ':' inside declaredId fails Feed URN validation with documented exit codes: node scripts/validate-feed-urn.mjs --selftest"
+  ],
+  "owned_paths": ["dispatch/**"],
+  "secret_redaction": "No secret, token, credential or absolute local path is recorded in this pack; checkpoint JSON is secret-redacted per suntory.checkpoint/v2."
+}

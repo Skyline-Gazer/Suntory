@@ -1,0 +1,31 @@
+{
+  "schema": "suntory.contract.router-binding/v1",
+  "work_package": "B2-W0-ERRATA",
+  "erratum_id": "E-R2-005",
+  "authority": {
+    "owner_decision": "ICR-OD-10 = B — 4 Isolated Router Experiments",
+    "disposition": "EXPERIMENT_AUTHORIZED / FINAL_OPEN",
+    "authority_refs": ["GH15-C64 (7331400326)", "GH15-C66 (7332868258, N3)", "GH15-L1-W0 (7350373665)"],
+    "planning_baseline": "84e06ad5cce7da3546ef87e1f64fccbf1e654ebe",
+    "dag_node": "B2-W4-C3-ROUTERS",
+    "dag_pin_sha256": "bfd20a9622c65d1f259ffdf71dd8d2ec9464b910d4f33e7108f76ac59e7f50cb"
+  },
+  "binding": [
+    { "variant": "A", "mechanism": "(a)", "router": "Swup+guards" },
+    { "variant": "B", "mechanism": "(b)", "router": "Astro ClientRouter+adapter" },
+    { "variant": "C", "mechanism": "(c)", "router": "Pure MPA" },
+    { "variant": "D", "mechanism": "(d)", "router": "MPA+native cross-doc View Transitions" }
+  ],
+  "consumer_fixtures": "C-ROUTER-A/B/C/D (identical content, encrypted page, taxonomy, language switch) per shared-poc-protocol.md §6 SP-09",
+  "protocol_section": "shared-poc-protocol.md §6 SP-09",
+  "protocol_pin_sha256": "ccfa5cd67cbde7fa6406c623aae6b16090393d0abdd15917d3bc738c225d3813",
+  "constraints": [
+    "Four distinguishable isolated experimental builds atop frozen poc.7; identical dist trees across variants fail the experiment",
+    "No router adoption into the candidate or product; W4 overlays are never adopted product",
+    "Final router selection remains OPEN — Owner ruling at GATE-OWNER-ICR-OD-10-RULING (L4) after B2-W5-OD10-BRIEF",
+    "If the ruling requires a candidate change (poc.9), W6B qualification + Owner digest freeze + zero-inheritance binding regression applies (N3); if Pure MPA (c) requires zero candidate mutation, W6B resolves NOT_RUN_CONDITIONAL/CANDIDATE_DIGEST_UNCHANGED_FROM_POC7",
+    "Missing variant is NOT_VERIFIED, never PASS (shared-poc-protocol.md §6 SP-09 negative)",
+    "Private/unlisted links are never prefetched by Swup or ClientRouter"
+  ],
+  "final_selection": "OPEN_BY_DESIGN"
+}

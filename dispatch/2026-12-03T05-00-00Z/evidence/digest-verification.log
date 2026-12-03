@@ -1,0 +1,113 @@
+# B2-W0-ERRATA digest verification (epoch 3) — 2026-12-03T04:52:12Z
+# single 'git ls-remote --heads origin' call feeds all ref comparisons; pinned-SHA equality for all 24 frozen refs;
+# cat-file blob recompute for all 22 pinned blobs; dev-ancestry AUTH-08 checks; real MC-11 authority verification
+OK   remote_commit/main :: main
+OK   remote_commit/dev :: dev
+OK   remote_commit/planning_closeout :: research/round2-neon-planning-closeout
+OK   remote_commit/original_neon_planning :: research/round2-neon-planning
+OK   remote_commit/round1_closeout :: agent/suntory-integrator/ee03c2d3c327
+OK   remote_commit/p1_final_review :: review/round2-p1-final
+OK   remote_commit/c3_router_compare :: c3-router-compare
+OK   remote_commit/audit_and_analysis :: audit-and-analysis
+OK   remote_commit/q_fixture :: research/shared-poc-q-fixture
+OK   remote_commit/q_pkg_candidates :: research/shared-poc-candidates
+OK   remote_commit/q_sp :: research/shared-poc-q-sp
+OK   remote_commit/integrated_cross_review :: research/integrated-cross-review
+OK   frozen_ref/main :: 9df2a1a2ebe895c277ea267434476acff7758fd6
+OK   frozen_ref/dev :: f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2
+OK   frozen_ref/audit-and-analysis :: 2d3be761df75c10dbc72c2dbb0c8573941d47c70
+OK   frozen_ref/research/shared-poc-q-fixture :: 0e108359228e834b7d15c85ad58161da1c86f6dd
+OK   frozen_ref/research/shared-poc-q-sp :: 8559fc22cf8ec11a7b1b998a280b37d9c8e5ee68
+OK   frozen_ref/research/shared-poc-candidates :: 921d3ec18709e9ecc53c74bd5ee7469ee08a3baa
+OK   frozen_ref/research/round2-neon-planning :: 57ad83fd5d9d7cdc4b2f121983d218d436c1dab0
+OK   frozen_ref/research/round2-neon-planning-closeout :: 84e06ad5cce7da3546ef87e1f64fccbf1e654ebe
+OK   frozen_ref/research/integrated-cross-review :: 40b52ec33e75250cd5418921227ac16cc5849ec1
+OK   frozen_ref/c3-router-compare :: 22059b079ed6f215a950013c6938cb2c0e3eece0
+OK   frozen_ref/agent/suntory-integrator/ee03c2d3c327 :: 9897f5a4645d01e748044de08f8b19358e5582c7
+OK   frozen_ref/review/round2-p1-final :: 77b11a8db45173be9d31dae809e2a964a1655717
+OK   frozen_ref/sp-01-poc :: bcd6066f997cfcd536900c279cc9edf9f5084850
+OK   frozen_ref/sp-02-evid :: d62fbe56667a24cf5086c9e3c9f30421d097507c
+OK   frozen_ref/sp-03-poc :: 8cbd769ec2fbb7d1b9c8a312045e496137f75836
+OK   frozen_ref/sp-04-poc :: 081c1fde36344a03b0e3f5e31c126d0663967d0c
+OK   frozen_ref/sp-05-poc :: 6660a60d288fe89b2ec1ebdf12fd8386ad634a8e
+OK   frozen_ref/sp-06-poc :: cd4274d3c23e0b9090b15fa96f852d27022c6648
+OK   frozen_ref/sp-07-poc :: bb7a87fdd2b0e59d5f323426258f1f64944250dd
+OK   frozen_ref/sp-08-poc :: 5ae8b41dd3e84d8ed16ca3e4ead61c6364737fd4
+OK   frozen_ref/sp-09-evid :: 788f6bfb63c1601e474ae126ce49ab63b8eac2a1
+OK   frozen_ref/sp-10-evid :: 617e11b9ea485899320930f1862e50d875ef626b
+OK   frozen_ref/sp-11-poc :: 91351b7df0b14dace48f9448ef3e0deb88f1e5cb
+OK   frozen_ref/sp-12-evid :: 647a8ae461fe360ffd14b965dd8c60ba346a3fd4
+OK   blob/closeout.dag :: planning_closeout:docs/analysis/2026-12-02-round2-neon-planning-closeout/02-corrected-execution-dag.json
+OK   blob/closeout.wp_spec :: planning_closeout:docs/analysis/2026-12-02-round2-neon-planning-closeout/03-corrected-work-package-specifications.md
+OK   blob/closeout.disposition_matrix :: planning_closeout:docs/analysis/2026-12-02-round2-neon-planning-closeout/01-n1-n7-disposition-matrix.md
+OK   blob/closeout.authorization_matrix :: planning_closeout:docs/analysis/2026-12-02-round2-neon-planning-closeout/04-authorization-and-release-matrix.md
+OK   blob/closeout.governance :: planning_closeout:docs/analysis/2026-12-02-round2-neon-planning-closeout/05-governance-and-recovery-contracts.md
+OK   blob/closeout.checkpoint_example :: planning_closeout:docs/analysis/2026-12-02-round2-neon-planning-closeout/05-checkpoint-contract-v2.example.json
+OK   blob/closeout.validation_results :: planning_closeout:docs/analysis/2026-12-02-round2-neon-planning-closeout/06-validation-results.json
+OK   blob/candidates.identity_js :: q_pkg_candidates:poc/shared-poc/theme/src/identity.js
+OK   blob/icr.protocol_section6 :: integrated_cross_review:docs/evidence/2026-11-30-integrated-cross-review/shared-poc-protocol.md
+OK   blob/icr.identity_model :: integrated_cross_review:docs/evidence/2026-11-30-integrated-cross-review/identity-model.tsv
+OK   blob/candidates.auth08_boundary :: q_pkg_candidates:docs/evidence/2026-12-01-shared-poc-candidates/security/auth08-boundary.md
+OK   blob/candidates.c1_poc5_tgz :: q_pkg_candidates:poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.5.tgz
+OK   blob/candidates.c2_poc6_tgz :: q_pkg_candidates:poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.6.tgz
+OK   blob/q_fixture.SHA256SUMS :: q_fixture:docs/evidence/2026-12-01-shared-poc-q-fixture/SHA256SUMS
+OK   blob/q_fixture.FROZEN_BASELINE :: q_fixture:docs/evidence/2026-12-01-shared-poc-q-fixture/FROZEN-BASELINE.json
+OK   blob/q_fixture.execution_input_contract :: q_fixture:docs/evidence/2026-12-01-shared-poc-q-fixture/execution-input-contract.tsv
+OK   blob/q_fixture.fixture_manifest :: q_fixture_freeze_target:docs/evidence/2026-12-01-shared-poc-q-fixture/fixture-manifest.tsv
+OK   blob/q_fixture.expected_outcomes :: q_fixture_freeze_target:docs/evidence/2026-12-01-shared-poc-q-fixture/expected-outcomes.tsv
+OK   blob/q_fixture.surface_contract :: q_fixture_freeze_target:docs/evidence/2026-12-01-shared-poc-q-fixture/surface-contract.tsv
+OK   blob/q_fixture.gate_outcome_coverage :: q_fixture_freeze_target:docs/evidence/2026-12-01-shared-poc-q-fixture/gate-outcome-coverage.tsv
+OK   blob/q_sp.fixture_spec_file :: q_sp:docs/evidence/2026-12-01-shared-poc-q-sp/fixtures/fixture-spec.json
+OK   blob/q_sp.scanner_v7 :: q_sp:docs/evidence/2026-12-01-shared-poc-q-sp/scanner/scan-leaks-qsp.mjs
+OK   dev_ancestor/dddd2943 :: ancestor of dev@f3f1c085
+OK   dev_ancestor/aa254f15 :: ancestor of dev@f3f1c085
+OK   dev_ancestor/24a3dc74 :: ancestor of dev@f3f1c085
+OK   dev_ancestor/552b4f23 :: ancestor of dev@f3f1c085
+OK   authority/GH15-C64 :: comment 7331400326 by markd3ng contains marker
+OK   authority/GH15-C55_DELIVERY :: comment 7332625189 by markd3ng contains marker
+OK   authority/GH15-C66 :: comment 7332868258 by markd3ng contains marker
+OK   authority/GH15-L1-W0 :: comment 7350373665 by markd3ng contains marker
+OK   authority/GH15-BLK08-NA :: comment 7367463777 by markd3ng contains marker
+OK   authority/GH28-BODY :: GH #28 body contains "MC-11"
+OK   authority/ICR-OD-10 :: comment 7331400326 by markd3ng contains marker
+OK   protocol_section6/SP-01 :: gate definition present
+OK   protocol_section6/SP-02 :: gate definition present
+OK   protocol_section6/SP-03 :: gate definition present
+OK   protocol_section6/SP-04 :: gate definition present
+OK   protocol_section6/SP-05 :: gate definition present
+OK   protocol_section6/SP-06 :: gate definition present
+OK   protocol_section6/SP-07 :: gate definition present
+OK   protocol_section6/SP-08 :: gate definition present
+OK   protocol_section6/SP-09 :: gate definition present
+OK   protocol_section6/SP-10 :: gate definition present
+OK   protocol_section6/SP-11 :: gate definition present
+OK   protocol_section6/SP-12 :: gate definition present
+OK   execution_input/rows :: 25 data rows (expected 25)
+OK   execution_input/citation/EXE-001 :: SP-02 -> AUTH-PROTOCOL-6-SP-02 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-02
+OK   execution_input/citation/EXE-002 :: SP-02 -> AUTH-PROTOCOL-6-SP-02 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-02
+OK   execution_input/citation/EXE-003 :: SP-02 -> AUTH-PROTOCOL-6-SP-02 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-02
+OK   execution_input/citation/EXE-004 :: SP-02 -> AUTH-PROTOCOL-6-SP-02 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-02
+OK   execution_input/citation/EXE-005 :: SP-04 -> AUTH-SHARED-POC-SP-04 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-04
+OK   execution_input/citation/EXE-006 :: SP-04 -> AUTH-SHARED-POC-SP-04 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-04
+OK   execution_input/citation/EXE-007 :: SP-04 -> AUTH-SHARED-POC-SP-04 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-04
+OK   execution_input/citation/EXE-008 :: SP-06 -> AUTH-SHARED-POC-SP-06 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-06
+OK   execution_input/citation/EXE-009 :: SP-06 -> AUTH-SHARED-POC-SP-06 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-06
+OK   execution_input/citation/EXE-010 :: SP-06 -> AUTH-SHARED-POC-SP-06 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-06
+OK   execution_input/citation/EXE-011 :: SP-06 -> AUTH-SHARED-POC-SP-06 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-06
+OK   execution_input/citation/EXE-012 :: SP-06 -> AUTH-SHARED-POC-SP-06 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-06
+OK   execution_input/citation/EXE-013 :: SP-07-INCR -> AUTH-PROTOCOL-6-SP-07 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07
+OK   execution_input/citation/EXE-014 :: SP-07-INCR -> AUTH-PROTOCOL-6-SP-07 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07
+OK   execution_input/citation/EXE-015 :: SP-07-INCR -> AUTH-PROTOCOL-6-SP-07 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07
+OK   execution_input/citation/EXE-016 :: SP-07-INCR -> AUTH-PROTOCOL-6-SP-07 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07
+OK   execution_input/citation/EXE-017 :: SP-07-INCR -> AUTH-PROTOCOL-6-SP-07 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07
+OK   execution_input/citation/EXE-018 :: SP-07-INCR -> AUTH-ICR-OD-08-OPEN | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-07
+OK   execution_input/citation/EXE-019 :: SP-09 -> AUTH-SHARED-POC-SP-09 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-09
+OK   execution_input/citation/EXE-020 :: SP-09 -> AUTH-SHARED-POC-SP-09 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-09
+OK   execution_input/citation/EXE-021 :: SP-09 -> AUTH-SHARED-POC-SP-09 | gate-coverage@6a946077; shared-poc-protocol.md §6 SP-09
+OK   execution_input/citation/EXE-022 :: SP-09 -> AUTH-ICR-OD-10-OPEN | shared-poc-protocol.md §6 SP-09
+OK   execution_input/citation/EXE-023 :: SP-09 -> AUTH-ICR-OD-10-OPEN | shared-poc-protocol.md §6 SP-09
+OK   execution_input/citation/EXE-024 :: SP-09 -> AUTH-ICR-OD-10-OPEN | shared-poc-protocol.md §6 SP-09
+OK   execution_input/citation/EXE-025 :: SP-09 -> AUTH-ICR-OD-10-OPEN | shared-poc-protocol.md §6 SP-09
+OK   computed/q_sp.fixture_spec_payload :: 68eee1ecb9569a981e1283e19dab4d0f06b330072a25130226de4414b8aeb45a
+OK   computed/q_fixture.fixture_tree :: 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+SUMMARY: 109 ok, 0 failed

@@ -1,0 +1,133 @@
+{
+  "schema_version": "suntory.checkpoint/v2",
+  "task_id": "THEB-29",
+  "multica_issue_uuid": "01a2398a-0231-7c90-b358-c29fd6e87959",
+  "wp_id": "B2-W0-ERRATA",
+  "authorization_level": "L1",
+  "authority_refs": [
+    "GH #15 C64 (7331400326)",
+    "GH #15 C66 (7332868258, BLK-01=A/BLK-02=A/N1-N7)",
+    "GH #15 L1 W0 bootstrap (7350373665)",
+    "GH #28 issue body (MC-09/MC-11)",
+    "research/round2-neon-planning-closeout@84e06ad5cce7da3546ef87e1f64fccbf1e654ebe"
+  ],
+  "candidate_identity": {
+    "candidate_label": "governance-contract-only",
+    "tarball_path": null,
+    "tarball_sha256": null,
+    "source_commit_sha": null
+  },
+  "baseline_sha": "2d3be761df75c10dbc72c2dbb0c8573941d47c70",
+  "fencing": {
+    "fence_epoch": 3,
+    "lease_id": "lease-b2-w0-errata-e3-0076a2d5",
+    "owner_run_id": "01a23a32-83fa-754a-999c-85d0b9a9cf87",
+    "attempt_branch": "attempt/b2-w0-errata/e3-0076a2d5",
+    "canonical_target_branch": "task-dispatch",
+    "promoted_by_single_promoter": false,
+    "superseded_epochs": [
+      1,
+      2
+    ],
+    "prior_attempt_refs_preserved": [
+      {
+        "epoch": 1,
+        "lease_id": "lease-b2-w0-errata-e1-0076a2d5",
+        "attempt_branch": "attempt/b2-w0-errata/e1764728000-0076a2d5",
+        "last_pushed_sha": "053d38e64f6a2bd1c81090d54894de9df632543e",
+        "unrecovered_local_host_work": false,
+        "preservation_disposition": "READ_ONLY_FORENSIC_AUDIT"
+      },
+      {
+        "epoch": 2,
+        "lease_id": "lease-b2-w0-errata-e2-0076a2d5",
+        "attempt_branch": "attempt/b2-w0-errata/e2-0076a2d5",
+        "last_pushed_sha": "4567aafd017b04486660c00b1ebef1cf8a25fc17",
+        "unrecovered_local_host_work": false,
+        "preservation_disposition": "READ_ONLY_FORENSIC_AUDIT"
+      }
+    ],
+    "recovery_attempt_count": 2,
+    "max_recovery_attempts": 2
+  },
+  "disposition": {
+    "execution_disposition": "CHECKPOINTED",
+    "evidence_acceptance": "NOT_SUBMITTED",
+    "product_gate_verdict": "PENDING",
+    "recovery_state": "CHECKPOINTED",
+    "not_run_reason_code": null
+  },
+  "last_verified_checkpoint": {
+    "stage": "epoch3_errata_generated_pre_push",
+    "timestamp_utc": "2026-12-03T03:21:15Z",
+    "commit_sha": null,
+    "pushed_to_origin": false,
+    "commit_trailers_verified": false
+  },
+  "changes": {
+    "committed_shas": [
+      "accc7e7ae1073cd5f640091f88d039d667ff207f"
+    ],
+    "uncommitted_files": [],
+    "uncommitted_patch_relpath": null,
+    "uncommitted_patch_sha256": null
+  },
+  "acceptance_checks": {
+    "completed": [
+      {
+        "id": "all-pinned-digests-recomputed",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/digest-verification.log"
+      },
+      {
+        "id": "all-frozen-refs-compared-to-pinned-shas",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/digest-verification.log"
+      },
+      {
+        "id": "mc11-authority-real-verification",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/digest-verification.log"
+      },
+      {
+        "id": "negative-mutation-fail-closed",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log"
+      },
+      {
+        "id": "negative-frozen-ref-fail-closed",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log"
+      },
+      {
+        "id": "negative-missing-authority-fail-closed",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log"
+      },
+      {
+        "id": "feed-urn-fail-closed-matrix",
+        "result": "PASS",
+        "evidence_path": "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log"
+      }
+    ],
+    "outstanding": [
+      "dispatch-branch-push-ls-remote-readback",
+      "tier2-independent-review-distinct-model-family"
+    ]
+  },
+  "known_blockers": [
+    "TIER_2_CRITICAL independent review outstanding: executor (Suntory Integrator, free-glm) not qualified per N5; Independent Planner (gemini-4-neon-xhigh) holds Owner-granted status-transition authority (PASS->done, FAIL->blocked) and must re-run full verification in clean scratch; epoch 3 is the final N7 recovery attempt"
+  ],
+  "evidence_paths": [
+    "dispatch/2026-12-03T03-05-00Z/evidence/digest-verification.log",
+    "dispatch/2026-12-03T03-05-00Z/evidence/negative-tests.log",
+    "dispatch/2026-12-03T03-05-00Z/SHA256SUMS"
+  ],
+  "runtime_hygiene": {
+    "scratch_relpath": null,
+    "tracked_child_pids": [],
+    "secret_redaction_verified": true,
+    "contains_local_absolute_paths": false
+  },
+  "exact_next_safe_action": "Verify HEAD trailers Suntory-WP-ID/Suntory-Fence-Epoch==3/Suntory-Lease-ID==lease-b2-w0-errata-e3-0076a2d5/Suntory-Run-ID on attempt/b2-w0-errata/e3-0076a2d5, push attempt branch, record ls-remote readback SHA, hand evidence to Tier 2 independent reviewer (distinct model family) — no promotion to task-dispatch without that review; a FAIL exhausts the N7 recovery budget."
+}
