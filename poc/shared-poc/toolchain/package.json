@@ -1,0 +1,14 @@
+{
+  "name": "@suntory/shared-poc-toolchain",
+  "version": "0.0.0-r2-w0",
+  "private": true,
+  "type": "module",
+  "description": "Round 2 W0 shared PoC verification library (B2-W0-TOOLCHAIN)",
+  "exports": {
+    "./*": "./lib/*.mjs"
+  },
+  "scripts": {
+    "selftest": "node scripts/run-selftest.mjs",
+    "inventory": "node scripts/build-harness-inventory.mjs"
+  }
+}

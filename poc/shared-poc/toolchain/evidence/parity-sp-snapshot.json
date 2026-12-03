@@ -1,0 +1,15 @@
+{
+  "poc5_c1_sha256": "6d45afad72dee58f449fad84fabc8132da195056165160652cc9ff42eae5c4d2",
+  "round1_refs": {
+    "SP-01": "origin/sp-01-poc",
+    "SP-05": "origin/sp-05-poc",
+    "SP-08": "origin/sp-08-poc"
+  },
+  "parity_notes": {
+    "SP-01": "verifyFrozenDigest matches SP-01 check-tarball frozen digest gate on poc.5 C1",
+    "SP-05": "assertFeedIdentity + buildUrn enforce BLK-02=A urn:post:<id>:<locale> (replaces legacy urn:suntory:post)",
+    "SP-08": "evaluateOut0488 reproduces SP-08 check-outcomes.mjs OUT-0488 FAIL when diagnostics omit removed key name"
+  },
+  "harness_inventory_rows": 90,
+  "harness_inventory_lines_scanned": 16373
+}

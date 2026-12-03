@@ -1,0 +1,21 @@
+PASS OUT-0488 strict fails without naming removed key (SP-08 parity)
+PASS OUT-0488 rejects SP-12 weak exit-only PASS
+PASS OUT-0488 strict PASS when key named
+PASS BLK-02 feed URN default and ja locale
+PASS feed assert rejects legacy suntory namespace
+PASS frozen C1 digest gate blocks mutated byte before consumer
+PASS mandatory assertion rows fail closed
+PASS hygiene redacts secrets in checkpoint JSON
+PASS checkpoint validator + N7 promoter gate
+PASS RC-11 preserves OUT-0266 and probes non-legacy mirror
+PASS bounded server uses pgid not unanchored pgrep
+FAIL MC-07: bounded server never uses unanchored pgrep: Expected values to be strictly equal:
+
+true !== false
+
+PASS toolchain outside theme npm files whitelist
+PASS SHA256SUMS roundtrip
+PASS deterministic user inventory
+PASS CONFIG_UNKNOWN_KEY negative control for OUT-0488
+
+SUMMARY passed=15 failed=1
