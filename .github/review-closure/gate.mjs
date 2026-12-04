@@ -34,7 +34,7 @@ function isPositive(review,bot,pr){
  if(bot.name==="Devin")return devinPositive(review,pr);
  // A formal approval is positive only as to the review submission; unknown
  // standalone comments and historical non-approval bodies are checked separately.
- return review.state==="APPROVED";
+ return review.state==="APPROVED" && !String(review.body??"").trim();
 }
 export function evaluate(s){
  const blockers=[];
@@ -53,10 +53,10 @@ export function evaluate(s){
  }
  const allComments=[...s.issueComments,...s.threads.flatMap(t=>Array.isArray(t.comments)?t.comments:[])];
  for(const c of allComments){
-  if(/(?:@sourcery-ai\s+(?:resolve|dismiss)\b|@coderabbitai\s+resolve\b)/i.test(String(c.body??""))) add("MASS_RESOLUTION_COMMAND",String(c.id??""));
+  if(!botPolicy.some(b=>identity(c.actor,b)) && /(?:@sourcery-ai\s+(?:resolve|dismiss)\b|@coderabbitai\s+resolve\b)/i.test(String(c.body??""))) add("MASS_RESOLUTION_COMMAND",String(c.id??""));
  }
  for(const t of s.threads){
-   if(!t.complete||!Array.isArray(t.comments)||!t.comments.length){add("THREAD_EVIDENCE_INCOMPLETE",String(t.id));continue;}
+   if(!t.complete||!Array.isArray(t.comments)||!t.comments.length||t.comments.some(c=>!c.actor)){add("THREAD_EVIDENCE_INCOMPLETE",String(t.id));continue;}
    if(t.resolved!==true)add("UNRESOLVED_THREAD",String(t.id));
    const root=t.comments[0];
    const bot=botPolicy.find(b=>identity(root.actor,b));

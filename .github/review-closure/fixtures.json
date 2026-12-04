@@ -2017,5 +2017,88 @@
       "issueComments": []
     },
     "expected": "INVALID_PR_SCOPE"
+  },
+  {
+    "name": "approval with unclassified freeform findings is not closure",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "Approved, but please fix the following untracked issue",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "BOT_LATEST_REVIEW_NOT_POSITIVE"
   }
 ]
