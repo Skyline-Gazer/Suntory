@@ -4,27 +4,30 @@
   "multica_issue_uuid": "01a23ac7-2a57-72c2-8b39-47f4490dca01",
   "wp_id": "B2-W0-LOCKFIX",
   "authorization_level": "L2",
-  "authority_refs": ["GH #15 7370783688", "THEB-38 B2-W0-LOCKFIX"],
+  "authority_refs": [
+    "GH #15 7370783688",
+    "THEB-38 B2-W0-LOCKFIX"
+  ],
   "baseline_sha": "b4051d41c3127701be5951ced9cf8dfd6b215897",
   "fencing": {
     "fence_epoch": 1764753812,
-    "lease_id": "lease-lockfix-4638fdc9",
-    "owner_run_id": "01a23ac7-2a9f-7634-b401-4638fdc90ac3",
+    "lease_id": "lease-lockfix-3d77361e",
+    "owner_run_id": "01a23e57-93df-7a70-b02b-3d77361ea4b9",
     "canonical_target_branch": "chore/r2-poc-toolchain",
     "attempt_branch": "attempt/b2-w0-lockfix/e1764753812-4638fdc9",
     "superseded_epochs": [],
-    "recovery_attempt_count": 0,
+    "recovery_attempt_count": 1,
     "max_recovery_attempts": 2
   },
   "disposition": {
     "execution_disposition": "RUNNING",
-    "evidence_acceptance": "NOT_SUBMITTED",
+    "evidence_acceptance": "UNDER_REVIEW",
     "product_gate_verdict": "PENDING",
     "recovery_state": "CHECKPOINTED"
   },
   "last_verified_checkpoint": {
-    "stage": "lockfix-remediation-r3-selftest",
-    "commit_sha": "24501d51700877ab34ee8f102deae2e320c2aa04",
+    "stage": "lockfix-remediation-r4-closeout-selftest",
+    "commit_sha": "b97b54fe8f0f36f3aeeb56cc0fde3a2563886309",
     "pushed_to_origin": false,
     "commit_trailers_verified": true
   },
@@ -34,5 +37,5 @@
     "secret_redaction_verified": true,
     "contains_local_absolute_paths": false
   },
-  "exact_next_safe_action": "REMEDIATION_REVIEW_READY: R3 flock retry on live holder/would-block (D1); prior R2 D2/R1/R2 intact; 33/33 selftests on PR #40 — await N5 substitute reviewer (Owner-designated)."
+  "exact_next_safe_action": "REMEDIATION_REVIEW_READY: R4 closeout (persistent-inode flock, strict safe-int, reproducible manifest, 3-contender/SIGKILL controls) 36/36 selftest on PR #40 \u2014 await qualified reviewer terminal wakeup per GH #15 7396117463."
 }
