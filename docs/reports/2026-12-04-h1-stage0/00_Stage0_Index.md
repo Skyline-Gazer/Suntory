@@ -17,7 +17,7 @@
 | [05_LOCKFIX_Archive_Plan.md](05_LOCKFIX_Archive_Plan.md) | 旧路线证据保全、归档建议，不执行 |
 | [06_Host_and_W0_Reconciliation.md](06_Host_and_W0_Reconciliation.md) | 宿主机只读检查及历史账实核销 |
 
-PR #46 修复头 [a121c8b8](https://github.com/Skyline-Gazer/Suntory/commit/a121c8b88b533312022b352a734121c2dcb3d906)；案例移至根目录 case-studies，产品文档索引恢复原样。串行派发约束、术语、规范唯一来源四条旧线程已由 Bot 解决。第五条全仓库链接检查由 [CI Node 22 job](https://github.com/Skyline-Gazer/Suntory/actions/runs/47314502072/job/144977944648) 实际运行：测试合并提交 a16b8394cc8ec8341849431775a2ec124e7b5b15，候选头 a121c8b8 与 dev f3f1c085，输出 Link check passed: 32 Markdown files. 已回帖证据，独立线程最终状态须再读回，不自行签收。未合并。无本地 checkout；环境 DNS 不通且 pnpm 不存在，使用已有 CI 而非伪造本地通过。
+PR #46 修复头 [a121c8b8](https://github.com/Skyline-Gazer/Suntory/commit/a121c8b88b533312022b352a734121c2dcb3d906)；案例移至根目录 case-studies，产品文档索引恢复原样。串行派发约束、术语、规范唯一来源四条旧线程已由 Bot 解决。第五条全仓库链接检查由 [CI Node 22 job](https://github.com/Skyline-Gazer/Suntory/actions/runs/47314502072/job/144977944648) 实际运行：测试合并提交 a16b8394cc8ec8341849431775a2ec124e7b5b15，候选头 a121c8b8 与 dev f3f1c085，输出 Link check passed: 32 Markdown files. 已回帖证据，独立线程最终状态须再读回，不自行签收。未合并。二次复审发现审批权限、既有规范与案例索引的表述问题，已追加修正 [51493452](https://github.com/Skyline-Gazer/Suntory/commit/51493452b1c2b46e46928f0816e3f7112349c4cb)；最新头必须重新接受 CI 和 Bot 复审，不能沿用前一头的通过结果。无本地 checkout；环境 DNS 不通且 pnpm 不存在，使用已有 CI 而非伪造本地通过。
 
 ## 后续授权顺序
 
