@@ -407,23 +407,24 @@ async function main() {
         return { decision: "PARSE_FAIL", raw: payload.out, code: payload.code };
       }
     };
-    const children = [runWorker(), runWorker()];
+    const children = [runWorker(), runWorker(), runWorker()];
     const start = Date.now();
-    while (!fs.existsSync(ready) || fs.readFileSync(ready, "utf8").trim().split("\n").filter(Boolean).length < 2) {
+    while (!fs.existsSync(ready) || fs.readFileSync(ready, "utf8").trim().split("\n").filter(Boolean).length < 3) {
       if (Date.now() - start > 5000) break;
       await new Promise((r) => setTimeout(r, 20));
     }
     fs.writeFileSync(go, "1\n");
-    const [pa, pb] = await Promise.all(children);
+    const [pa, pb, pc] = await Promise.all(children);
     const ra = parse(pa);
     const rb = parse(pb);
-    const accepted = [ra, rb].filter((r) => r.decision === "ACCEPTED");
-    const rejected = [ra, rb].filter((r) => r.decision === "REJECTED");
-    assert.equal(accepted.length, 1, JSON.stringify({ ra, rb, pa, pb }));
-    assert.equal(rejected.length, 1);
+    const rc = parse(pc);
+    const accepted = [ra, rb, rc].filter((r) => r.decision === "ACCEPTED");
+    const rejected = [ra, rb, rc].filter((r) => r.decision === "REJECTED");
+    assert.equal(accepted.length, 1, JSON.stringify({ ra, rb, rc, pa, pb, pc }));
+    assert.equal(rejected.length, 2);
     assert.ok(
-      ["already_minted", "lock_contended", "stale_lease_rejected"].includes(rejected[0].reason),
-      JSON.stringify(rejected[0]),
+      rejected.every((r) => ["already_minted", "lock_contended", "stale_lease_rejected"].includes(r.reason)),
+      JSON.stringify(rejected),
     );
     assert.ok(fs.existsSync(statePath));
   });
@@ -501,31 +502,124 @@ async function main() {
     releaseCheckpointLock(statePath, { token: next.token });
   });
 
-  await test("checkpoint lock EPERM treated as live holder", async () => {
-    resetCheckpointLockTestHooks();
-    const dir = fs.mkdtempSync(path.join(outDir, "cp-eperm-"));
+  await test("checkpoint lock PID-reused stale record is non-authoritative on unlocked inode", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-pidreuse-"));
     const statePath = path.join(dir, "coord.json");
     const lockFile = checkpointLockPath(statePath);
+    // Record claims our own (live) pid but no one holds flock — flock decides, record is diagnostic.
     fs.writeFileSync(
       lockFile,
-      JSON.stringify({ schema: "suntory.checkpoint-lock/v1", pid: 424242, token: "tok-eperm", acquired_at: new Date().toISOString() }),
+      JSON.stringify({ schema: "suntory.checkpoint-lock/v1", pid: process.pid, token: "tok-stale", acquired_at: new Date().toISOString() }),
     );
-    setCheckpointLockTestHooks({
-      pidAlive: (pid) => {
-        if (pid === 424242) return true;
-        try {
-          process.kill(pid, 0);
-          return true;
-        } catch (e) {
-          if (e?.code === "EPERM") return true;
-          return false;
-        }
-      },
+    const got = acquireCheckpointLock(statePath);
+    assert.equal(got.ok, true);
+    assert.equal(readLockRecord(lockFile).token, got.token);
+    releaseCheckpointLock(statePath, { token: got.token });
+    const raw = JSON.parse(fs.readFileSync(lockFile, "utf8"));
+    assert.equal(raw.released, true);
+    assert.equal(raw.pid, undefined);
+  });
+
+  await test("checkpoint lock SIGKILL recovery takes over persistent inode", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-sigkill-"));
+    const statePath = path.join(dir, "coord.json");
+    const lockFile = checkpointLockPath(statePath);
+    const mod = path.join(ROOT, "lib/checkpoint.mjs");
+    const holder = spawn(
+      process.execPath,
+      [
+        "-e",
+        `import { acquireCheckpointLock } from ${JSON.stringify(mod)}; const r=acquireCheckpointLock(process.env.S); if(!r.ok)process.exit(4); fs.writeFileSync(process.env.H, String(process.pid)); setInterval(()=>{},1e9);`,
+      ],
+      { env: { ...process.env, S: statePath, H: path.join(dir, "held.txt") }, detached: true, stdio: "ignore" },
+    );
+    holder.unref();
+    const start = Date.now();
+    while (!fs.existsSync(path.join(dir, "held.txt"))) {
+      if (Date.now() - start > 5000) break;
+      await new Promise((r) => setTimeout(r, 15));
+    }
+    assert.ok(fs.existsSync(path.join(dir, "held.txt")));
+    const inoBefore = fs.statSync(lockFile).ino;
+    process.kill(holder.pid, "SIGKILL");
+    await new Promise((r) => setTimeout(r, 200));
+    const next = acquireCheckpointLock(statePath, { maxAttempts: 40 });
+    assert.equal(next.ok, true);
+    assert.equal(fs.statSync(lockFile).ino, inoBefore, "lock inode replaced after SIGKILL recovery");
+    assert.equal(readLockRecord(lockFile).token, next.token);
+    releaseCheckpointLock(statePath, { token: next.token });
+  });
+  await test("checkpoint lock 3-contender deterministic schedule: single holder, stable inode", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-3cont-"));
+    const statePath = path.join(dir, "coord.json");
+    const lockFile = checkpointLockPath(statePath);
+    const ready = path.join(dir, "ready.txt");
+    const result = path.join(dir, "result.txt");
+    const worker = path.join(ROOT, "scripts/checkpoint-lock-3contender.mjs");
+    const env = { ...process.env, CP_STATE: statePath, CP_READY_FILE: ready, CP_RESULT_FILE: result, CP_GO_ROOT: dir };
+    const children = [0, 1, 2].map(() => {
+      const child = spawn(process.execPath, [worker], { env, stdio: ["ignore", "pipe", "pipe"] });
+      let out = "";
+      child.stdout?.on("data", (c) => {
+        out += c;
+      });
+      child.stderr?.on("data", (c) => {
+        out += c;
+      });
+      const done = new Promise((res) => child.on("close", (code) => res({ code, out })));
+      return { done };
     });
-    const blocked = acquireCheckpointLock(statePath);
-    assert.equal(blocked.ok, false);
-    assert.equal(blocked.reason, "lock_held_by_live_writer");
-    resetCheckpointLockTestHooks();
+    const waitFor = async (pred, ms = 20000) => {
+      const start = Date.now();
+      for (;;) {
+        const lines = fs.existsSync(result) ? fs.readFileSync(result, "utf8").split("\n").filter(Boolean) : [];
+        if (pred(lines)) return lines;
+        if (Date.now() - start > ms) throw new Error(`timeout waiting result: ${fs.existsSync(result) ? fs.readFileSync(result, "utf8") : "none"}`);
+        await new Promise((r) => setTimeout(r, 15));
+      }
+    };
+    const start = Date.now();
+    while (!fs.existsSync(ready) || fs.readFileSync(ready, "utf8").trim().split("\n").filter(Boolean).length < 3) {
+      if (Date.now() - start > 8000) break;
+      await new Promise((r) => setTimeout(r, 15));
+    }
+    // Barrier 1: release all three; exactly one exclusive holder.
+    fs.writeFileSync(path.join(dir, "go.1"), "1\n");
+    const phaseA = await waitFor((lines) => lines.filter((l) => l.startsWith("A ")).length === 3);
+    const aOk = phaseA.filter((l) => /^A ok/.test(l));
+    assert.equal(aOk.length, 1, JSON.stringify(phaseA));
+    assert.ok(fs.existsSync(lockFile));
+    const ino1 = fs.statSync(lockFile).ino;
+    // Barrier 2: winner releases; lock path persists with cleared owner metadata.
+    fs.writeFileSync(path.join(dir, "go.2"), "1\n");
+    await waitFor((lines) => lines.some((l) => l.startsWith("A release true")));
+    assert.equal(fs.statSync(lockFile).ino, ino1, "lock path replaced on release");
+    const rawAfterRelease = JSON.parse(fs.readFileSync(lockFile, "utf8"));
+    assert.equal(rawAfterRelease.released, true);
+    assert.equal(rawAfterRelease.pid, undefined);
+    // Barrier 3: all three attempt successor acquisition; still exactly one holder.
+    fs.writeFileSync(path.join(dir, "go.3"), "1\n");
+    const phaseB = await waitFor((lines) => lines.filter((l) => l.startsWith("B ")).length === 3);
+    assert.equal(phaseB.filter((l) => /^B ok/.test(l)).length, 1, JSON.stringify(phaseB));
+    assert.equal(fs.statSync(lockFile).ino, ino1, "lock path replaced during re-acquire");
+    fs.writeFileSync(path.join(dir, "go.4"), "1\n");
+    const settled = await Promise.all(children.map((c) => c.done));
+    assert.equal(settled.filter((s) => s.code === 0).length, 3, JSON.stringify(settled));
+  });
+  await test("toolchain SHA256SUMS lists only git-tracked files", async () => {
+    const sums = fs.readFileSync(path.join(ROOT, "evidence/SHA256SUMS"), "utf8");
+    const tracked = new Set(
+      execFileSync("git", ["-C", REPO, "ls-files", "poc/shared-poc/toolchain"], { encoding: "utf8" })
+        .trim()
+        .split("\n"),
+    );
+    for (const line of sums.split("\n")) {
+      if (!line.trim()) continue;
+      const rel = line.split(/\s{2}/)[1].replace(/^\.\//, "");
+      if (rel.startsWith("../../../")) continue;
+      const repoPath = `poc/shared-poc/toolchain/${rel}`;
+      assert.ok(tracked.has(repoPath), `manifest lists untracked/ignored file: ${rel}`);
+    }
   });
 
   await test("checkpoint lock same-process double acquire rejected", async () => {
@@ -567,9 +661,12 @@ async function main() {
     resetCheckpointLockTestHooks();
     assert.equal(bad.decision, "REJECTED");
     assert.equal(bad.reason, "mint_failed");
+    assert.ok(String(bad.detail).includes("rename_injected"), "hook must fire at the real rename boundary, after temp bytes are written");
     assert.deepEqual(fs.readFileSync(statePath), before);
     const tmpLeft = fs.readdirSync(dir).some((f) => f.includes(".tmp."));
     assert.equal(tmpLeft, false);
+    const lockRaw = JSON.parse(fs.readFileSync(checkpointLockPath(statePath), "utf8"));
+    assert.equal(lockRaw.released, true, "no leaked lock after injected rename failure");
   });
 
   await test("checkpoint lock mint failure leaves prior state bytes intact", async () => {
@@ -610,7 +707,10 @@ async function main() {
     const parsed = JSON.parse(line);
     assert.equal(parsed.decision, "ACCEPTED");
     assert.ok(fs.existsSync(statePath));
-    assert.equal(fs.existsSync(checkpointLockPath(statePath)), false);
+    assert.equal(fs.existsSync(checkpointLockPath(statePath)), true);
+    const lockRaw = JSON.parse(fs.readFileSync(checkpointLockPath(statePath), "utf8"));
+    assert.equal(lockRaw.released, true);
+    assert.equal(lockRaw.pid, undefined);
   });
 
   await test("lockfix checkpoint schema valid", async () => {

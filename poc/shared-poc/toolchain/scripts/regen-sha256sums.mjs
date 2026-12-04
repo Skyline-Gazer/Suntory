@@ -8,9 +8,13 @@ import { generateSha256Sums, verifySha256Sums } from "../lib/sha256sums.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(ROOT, "../../..");
 const exclude = new Set(["scratch", "node_modules"]);
+// package-lock.json is git-ignored (repo-wide): a pristine checkout cannot reproduce it,
+// so reproducible input scope must never list it. Dependency install/test evidence stays separate.
+const excludeBasename = new Set(["package-lock.json"]);
 const include = (rel) => {
   const parts = rel.split("/");
   if (parts.some((p) => exclude.has(p))) return false;
+  if (parts.some((p) => excludeBasename.has(p))) return false;
   if (rel === "evidence/SHA256SUMS") return false;
   return true;
 };

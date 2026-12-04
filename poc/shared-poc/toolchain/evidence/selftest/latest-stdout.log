@@ -13,7 +13,10 @@ PASS checkpoint lock concurrent mint exactly one winner
 PASS checkpoint lock stale lease rejected without mutating state
 PASS checkpoint lock non-owner release does not drop live lock
 PASS checkpoint lock stale pid takeover after owner death
-PASS checkpoint lock EPERM treated as live holder
+PASS checkpoint lock PID-reused stale record is non-authoritative on unlocked inode
+PASS checkpoint lock SIGKILL recovery takes over persistent inode
+PASS checkpoint lock 3-contender deterministic schedule: single holder, stable inode
+PASS toolchain SHA256SUMS lists only git-tracked files
 PASS checkpoint lock same-process double acquire rejected
 PASS checkpoint lock missing lease rejected before write
 PASS checkpoint lock rename failure rolls back state bytes
@@ -31,4 +34,4 @@ PASS tarball boundary on real poc.5
 PASS packed npm and pnpm consumer install
 PASS Round 1 SP-01/05/08 parity
 PASS deterministic user inventory
-SUMMARY passed=33 failed=0
+SUMMARY passed=36 failed=0

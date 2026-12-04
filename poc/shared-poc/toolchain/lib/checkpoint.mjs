@@ -92,26 +92,23 @@ const LOCK_SCHEMA = "suntory.checkpoint-lock/v1";
 /** @deprecated grace-based unlink no longer used for lock correctness (flock holds during init). */
 export const CHECKPOINT_LOCK_INIT_GRACE_MS = 750;
 const heldLocks = new Map();
-const lockTestHooks = { pidAlive: null, renameFail: false, afterFlockAcquired: null };
+const lockTestHooks = { renameFail: false, afterFlockAcquired: null };
 
 /** @internal selftest fault injection only */
 export function setCheckpointLockTestHooks(hooks = {}) {
-  if (hooks.pidAlive !== undefined) lockTestHooks.pidAlive = hooks.pidAlive;
   if (hooks.renameFail !== undefined) lockTestHooks.renameFail = Boolean(hooks.renameFail);
   if (hooks.afterFlockAcquired !== undefined) lockTestHooks.afterFlockAcquired = hooks.afterFlockAcquired;
 }
 
 /** @internal */
 export function resetCheckpointLockTestHooks() {
-  lockTestHooks.pidAlive = null;
   lockTestHooks.renameFail = false;
   lockTestHooks.afterFlockAcquired = null;
 }
 
 /** PID alive probe (MC-07): signal 0; EPERM is fail-closed alive — same family as bounded-server semantics. */
 export function isPidAlive(pid) {
-  if (typeof lockTestHooks.pidAlive === "function") return lockTestHooks.pidAlive(pid);
-  if (!Number.isInteger(pid) || pid <= 0) return false;
+  if (!Number.isSafeInteger(pid) || pid <= 0) return false;
   try {
     process.kill(pid, 0);
     return true;
@@ -125,10 +122,6 @@ export function checkpointLockPath(statePath) {
   return `${statePath}.lock`;
 }
 
-/** @deprecated directory-era helper — lock is a single file at this path */
-export function checkpointLockDir(statePath) {
-  return checkpointLockPath(statePath);
-}
 
 export function readLockRecord(lockFile) {
   try {
@@ -175,22 +168,6 @@ function writeLockRecord(fd, lockFile, token) {
   return true;
 }
 
-/** Best-effort stale lock file cleanup (maintenance only; correctness is flock). */
-export function tryRemoveStaleLockFileMaintenance(lockFile) {
-  const cur = readLockRecord(lockFile);
-  if (cur.kind === "held") return { ok: false, reason: "lock_held_by_live_writer" };
-  if (cur.kind === "ok" && isPidAlive(cur.pid)) {
-    return { ok: false, reason: "lock_held_by_live_writer", owner_pid: cur.pid };
-  }
-  try {
-    fs.unlinkSync(lockFile);
-    return { ok: true };
-  } catch (e) {
-    if (e?.code === "ENOENT") return { ok: false, reason: "lock_contended" };
-    if (e?.code === "EPERM") return { ok: false, reason: "lock_held_by_live_writer" };
-    return { ok: false, reason: "lock_unstealable" };
-  }
-}
 
 /**
  * Acquire `${statePath}.lock` (O_CREAT|O_RDWR + flock LOCK_EX|LOCK_NB + token record).
@@ -204,23 +181,9 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
   const lockFile = checkpointLockPath(statePath);
   const token = crypto.randomUUID();
 
+  // Kernel flock is the sole authority: the persisted record is diagnostic only, never
+  // gatekeeping (a stale or PID-reused record must not block an actually unlocked inode).
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    const preRead = readLockRecord(lockFile);
-    if (preRead.kind === "held") {
-      if (attempt + 1 < maxAttempts) {
-        busyWait(retryDelayMs);
-        continue;
-      }
-      return { ok: false, reason: "lock_held_by_live_writer" };
-    }
-    if (preRead.kind === "ok" && isPidAlive(preRead.pid)) {
-      if (attempt + 1 < maxAttempts) {
-        busyWait(retryDelayMs);
-        continue;
-      }
-      return { ok: false, reason: "lock_held_by_live_writer", owner_pid: preRead.pid };
-    }
-
     let fd;
     try {
       fd = fs.openSync(lockFile, "a+");
@@ -266,7 +229,11 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
   return { ok: false, reason: "lock_contended" };
 }
 
-/** Release only when this acquisition token still owns the lock file. */
+/**
+ * Release only when this acquisition token still owns the lock file. The lock path is
+ * persistent: owner metadata is cleared while the flock is still held, then the flock is
+ * dropped — the file is never unlinked, so one path always maps to one inode.
+ */
 export function releaseCheckpointLock(statePath, { token } = {}) {
   const held = heldLocks.get(statePath);
   if (!held) return { released: false, reason: "no_lock_held_in_process" };
@@ -290,25 +257,23 @@ export function releaseCheckpointLock(statePath, { token } = {}) {
     return { released: false, reason: "not_lock_owner", owner_pid: cur.kind === "ok" ? cur.pid : null };
   }
   try {
+    fs.ftruncateSync(held.fd, 0);
+    fs.writeSync(held.fd, JSON.stringify({ schema: LOCK_SCHEMA, released: true, released_at: new Date().toISOString() }));
+    if (typeof fs.fsyncSync === "function") fs.fsyncSync(held.fd);
     flockUnlockExclusive(held.fd);
     fs.closeSync(held.fd);
-    try {
-      fs.unlinkSync(lockFile);
-    } catch {
-      /* */
-    }
     heldLocks.delete(statePath);
     return { released: true };
-  } catch {
-    return { released: false, reason: "release_failed", owner_pid: cur.pid };
+  } catch (e) {
+    return { released: false, reason: "release_failed", owner_pid: cur.pid, detail: e?.message ?? String(e) };
   }
 }
 
 export function atomicWriteText(file, data) {
-  if (lockTestHooks.renameFail) throw new Error("rename_injected");
   const tmp = `${file}.tmp.${process.pid}.${crypto.randomBytes(8).toString("hex")}`;
   try {
     fs.writeFileSync(tmp, data, { flag: "wx" });
+    if (lockTestHooks.renameFail) throw new Error("rename_injected");
     fs.renameSync(tmp, file);
   } catch (e) {
     try {
