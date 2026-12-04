@@ -633,6 +633,71 @@ async function main() {
     releaseCheckpointLock(statePath, { token: first.token });
   });
 
+  await test("checkpoint lock release requires acquisition token", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-token-req-"));
+    const statePath = path.join(dir, "coord.json");
+    const got = acquireCheckpointLock(statePath);
+    assert.equal(got.ok, true);
+    const missing = releaseCheckpointLock(statePath);
+    assert.equal(missing.released, false);
+    assert.equal(missing.reason, "missing_release_token");
+    const wrong = releaseCheckpointLock(statePath, { token: "not-the-token" });
+    assert.equal(wrong.released, false);
+    assert.equal(wrong.reason, "not_lock_owner");
+    const ok = releaseCheckpointLock(statePath, { token: got.token });
+    assert.equal(ok.released, true);
+  });
+
+  await test("checkpoint lock release metadata ENOSPC still frees flock for next writer", async () => {
+    resetCheckpointLockTestHooks();
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-rel-enospc-"));
+    const statePath = path.join(dir, "coord.json");
+    setCheckpointLockTestHooks({ releaseMetadataFail: true });
+    const minted = mintCoordinatorState({
+      statePath,
+      fenceEpoch: 1,
+      leaseId: "lease-enospc-a",
+      wpId: "B2-W0-LOCKFIX",
+    });
+    resetCheckpointLockTestHooks();
+    assert.equal(minted.decision, "ACCEPTED");
+    assert.equal(minted.release?.released, true);
+    assert.equal(minted.release?.metadata_cleared, false);
+    const next = acquireCheckpointLock(statePath);
+    assert.equal(next.ok, true);
+    releaseCheckpointLock(statePath, { token: next.token });
+  });
+
+  await test("checkpoint lock and state files stay mode 0600 under umask 022", async () => {
+    const prior = process.umask(0o022);
+    try {
+      const dir = fs.mkdtempSync(path.join(outDir, "cp-mode-"));
+      const statePath = path.join(dir, "coord.json");
+      const lockFile = checkpointLockPath(statePath);
+      const got = acquireCheckpointLock(statePath);
+      assert.equal(got.ok, true);
+      assert.equal(fs.statSync(lockFile).mode & 0o777, 0o600);
+      releaseCheckpointLock(statePath, { token: got.token });
+      mintCoordinatorState({
+        statePath,
+        fenceEpoch: 1,
+        leaseId: "lease-mode-a",
+        wpId: "B2-W0-LOCKFIX",
+      });
+      assert.equal(fs.statSync(statePath).mode & 0o777, 0o600);
+      mintCoordinatorState({
+        statePath,
+        fenceEpoch: 2,
+        leaseId: "lease-mode-b",
+        requiredLease: "lease-mode-a",
+        wpId: "B2-W0-LOCKFIX",
+      });
+      assert.equal(fs.statSync(statePath).mode & 0o777, 0o600);
+    } finally {
+      process.umask(prior);
+    }
+  });
+
   await test("checkpoint lock missing lease rejected before write", async () => {
     const dir = fs.mkdtempSync(path.join(outDir, "cp-no-lease-"));
     const statePath = path.join(dir, "coord.json");

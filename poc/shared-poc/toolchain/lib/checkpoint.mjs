@@ -92,18 +92,23 @@ const LOCK_SCHEMA = "suntory.checkpoint-lock/v1";
 /** @deprecated grace-based unlink no longer used for lock correctness (flock holds during init). */
 export const CHECKPOINT_LOCK_INIT_GRACE_MS = 750;
 const heldLocks = new Map();
-const lockTestHooks = { renameFail: false, afterFlockAcquired: null };
+const LOCK_FILE_MODE = 0o600;
+const STATE_FILE_MODE = 0o600;
+
+const lockTestHooks = { renameFail: false, afterFlockAcquired: null, releaseMetadataFail: false };
 
 /** @internal selftest fault injection only */
 export function setCheckpointLockTestHooks(hooks = {}) {
   if (hooks.renameFail !== undefined) lockTestHooks.renameFail = Boolean(hooks.renameFail);
   if (hooks.afterFlockAcquired !== undefined) lockTestHooks.afterFlockAcquired = hooks.afterFlockAcquired;
+  if (hooks.releaseMetadataFail !== undefined) lockTestHooks.releaseMetadataFail = Boolean(hooks.releaseMetadataFail);
 }
 
 /** @internal */
 export function resetCheckpointLockTestHooks() {
   lockTestHooks.renameFail = false;
   lockTestHooks.afterFlockAcquired = null;
+  lockTestHooks.releaseMetadataFail = false;
 }
 
 /** PID alive probe (MC-07): signal 0; EPERM is fail-closed alive — same family as bounded-server semantics. */
@@ -186,7 +191,12 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     let fd;
     try {
-      fd = fs.openSync(lockFile, "a+");
+      fd = fs.openSync(lockFile, "a+", LOCK_FILE_MODE);
+      try {
+        fs.fchmodSync(fd, LOCK_FILE_MODE);
+      } catch {
+        /* best-effort tight mode */
+      }
     } catch (e) {
       return { ok: false, reason: "lock_acquire_error", detail: e?.message ?? String(e) };
     }
@@ -210,7 +220,7 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
         continue;
       }
 
-      heldLocks.set(statePath, { token, lockFile, fd });
+      heldLocks.set(statePath, { token, lockFile, fd, statePath });
       return { ok: true, lockFile, token };
     } catch (e) {
       try {
@@ -234,10 +244,36 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
  * persistent: owner metadata is cleared while the flock is still held, then the flock is
  * dropped — the file is never unlinked, so one path always maps to one inode.
  */
+function finalizeLockRelease(held) {
+  let unlockError = null;
+  try {
+    flockUnlockExclusive(held.fd);
+  } catch (e) {
+    unlockError = e;
+  }
+  try {
+    fs.closeSync(held.fd);
+  } catch (e) {
+    if (!unlockError) unlockError = e;
+  }
+  heldLocks.delete(held.statePath);
+  if (unlockError) {
+    return {
+      released: false,
+      reason: "release_failed",
+      detail: unlockError?.message ?? String(unlockError),
+    };
+  }
+  return { released: true };
+}
+
 export function releaseCheckpointLock(statePath, { token } = {}) {
   const held = heldLocks.get(statePath);
   if (!held) return { released: false, reason: "no_lock_held_in_process" };
-  if (token != null && held.token !== token) {
+  if (typeof token !== "string" || !token) {
+    return { released: false, reason: "missing_release_token" };
+  }
+  if (held.token !== token) {
     return { released: false, reason: "not_lock_owner" };
   }
   const lockFile = held.lockFile;
@@ -247,34 +283,57 @@ export function releaseCheckpointLock(statePath, { token } = {}) {
   }
   const cur = readLockRecord(lockFile);
   if (cur.kind !== "ok" || cur.token !== held.token || cur.pid !== process.pid) {
-    try {
-      flockUnlockExclusive(held.fd);
-      fs.closeSync(held.fd);
-    } catch {
-      /* */
-    }
-    heldLocks.delete(statePath);
-    return { released: false, reason: "not_lock_owner", owner_pid: cur.kind === "ok" ? cur.pid : null };
+    const fin = finalizeLockRelease({ ...held, statePath });
+    return {
+      ...fin,
+      released: false,
+      reason: "not_lock_owner",
+      owner_pid: cur.kind === "ok" ? cur.pid : null,
+    };
   }
+
+  let metadataError = null;
   try {
+    if (lockTestHooks.releaseMetadataFail) {
+      const err = new Error("enospc_injected");
+      err.code = "ENOSPC";
+      throw err;
+    }
     fs.ftruncateSync(held.fd, 0);
-    fs.writeSync(held.fd, JSON.stringify({ schema: LOCK_SCHEMA, released: true, released_at: new Date().toISOString() }));
+    fs.writeSync(
+      held.fd,
+      JSON.stringify({ schema: LOCK_SCHEMA, released: true, released_at: new Date().toISOString() }),
+    );
     if (typeof fs.fsyncSync === "function") fs.fsyncSync(held.fd);
-    flockUnlockExclusive(held.fd);
-    fs.closeSync(held.fd);
-    heldLocks.delete(statePath);
-    return { released: true };
   } catch (e) {
-    return { released: false, reason: "release_failed", owner_pid: cur.pid, detail: e?.message ?? String(e) };
+    metadataError = e;
   }
+
+  const fin = finalizeLockRelease({ ...held, statePath });
+  if (!fin.released) return { ...fin, owner_pid: cur.pid };
+  if (metadataError) {
+    return {
+      released: true,
+      metadata_cleared: false,
+      metadata_error: metadataError?.code ?? "metadata_write_failed",
+      detail: metadataError?.message ?? String(metadataError),
+    };
+  }
+  return { released: true, metadata_cleared: true };
 }
 
 export function atomicWriteText(file, data) {
   const tmp = `${file}.tmp.${process.pid}.${crypto.randomBytes(8).toString("hex")}`;
+  let targetMode = STATE_FILE_MODE;
+  if (fs.existsSync(file)) {
+    targetMode = fs.statSync(file).mode & 0o777;
+    if (targetMode > STATE_FILE_MODE) targetMode = STATE_FILE_MODE;
+  }
   try {
-    fs.writeFileSync(tmp, data, { flag: "wx" });
+    fs.writeFileSync(tmp, data, { flag: "wx", mode: targetMode });
     if (lockTestHooks.renameFail) throw new Error("rename_injected");
     fs.renameSync(tmp, file);
+    fs.chmodSync(file, targetMode);
   } catch (e) {
     try {
       fs.unlinkSync(tmp);
@@ -368,5 +427,9 @@ export function mintCoordinatorState({
     };
   }
   if (mintResult.decision !== "ACCEPTED") return mintResult;
-  return { ...mintResult, lock_released: true };
+  return {
+    ...mintResult,
+    lock_released: true,
+    release: releaseResult,
+  };
 }

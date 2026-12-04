@@ -18,6 +18,9 @@ PASS checkpoint lock SIGKILL recovery takes over persistent inode
 PASS checkpoint lock 3-contender deterministic schedule: single holder, stable inode
 PASS toolchain SHA256SUMS lists only git-tracked files
 PASS checkpoint lock same-process double acquire rejected
+PASS checkpoint lock release requires acquisition token
+PASS checkpoint lock release metadata ENOSPC still frees flock for next writer
+PASS checkpoint lock and state files stay mode 0600 under umask 022
 PASS checkpoint lock missing lease rejected before write
 PASS checkpoint lock rename failure rolls back state bytes
 PASS checkpoint lock mint failure leaves prior state bytes intact
@@ -34,4 +37,4 @@ PASS tarball boundary on real poc.5
 PASS packed npm and pnpm consumer install
 PASS Round 1 SP-01/05/08 parity
 PASS deterministic user inventory
-SUMMARY passed=36 failed=0
+SUMMARY passed=39 failed=0
