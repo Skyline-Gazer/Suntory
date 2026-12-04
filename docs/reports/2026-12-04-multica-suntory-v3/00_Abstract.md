@@ -49,5 +49,6 @@ V3 改为合同驱动的 Lane Delivery：Steward、Builder、Reviewer 为核心�
 | [14_Benchmark_and_Metrics.md](14_Benchmark_and_Metrics.md) | 真实数据、费用不确定性、后期题库 |
 | [15_Review_and_References.md](15_Review_and_References.md) | 权威索引、审查清单、开放问题与证据等级 |
 | [16_Evidence_Index.md](16_Evidence_Index.md) | 原始 Issue 评论的时间线索引（不复制敏感原始日志） |
+| [17_PR_Review_Operations.md](17_PR_Review_Operations.md) | PR Review Steward 新扩展提案（待裁决） |
 
 每册独立阅读，交叉引用不构成新 Gate。历史批准与当前状态冲突时，以更新的明确 Owner 记录和当前实际证据为准。报告新增文档不改变产品或部署权限。原始冻结合同仍在 [#15](https://github.com/Skyline-Gazer/Suntory/issues/15)；V3 权威索引见 [Final Baseline](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7403355720)。报告不包含账户私有库存、令牌、服务器路径或未经脱敏的运行日志。
