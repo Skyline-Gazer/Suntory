@@ -15,7 +15,7 @@ flowchart LR
 
 ## 1. 部署与密钥
 
-使用仓库 README 的 Cloudflare deploy button（部署到自己的 Cloudflare account/repo），或 Node.js 22+：clone adapter、npm install/test/build/test:runtime/test:mcp-runtime，按 README 验证 lockfile 与 live qualification；Wrangler login / secret put 后 npm run deploy。已有部署更新实际 connected repo，不重建 Worker 或覆盖密钥。四个必需 secret：
+**部署安全限制（PR #44 审查补充，未修复适配器代码）：** 适配器固定 commit `b48e560ac921f37d2a62cac0ef287bd4a34e34ff` 的 README 将 committed dependency lockfile 列为未完成，Git tree 未见锁文件。因此现有 deploy button / mutable main / npm install 仅作历史或无真实凭据的开发说明，不作为可信生产部署流程。新部署或更新前，先在适配器独立仓库审查并固定不可变源码 commit，生成并审核、提交 lockfile，验证依赖来源及 integrity；在干净环境用 `npm ci` 强制锁文件，运行 package.json 中的 test/build/test:runtime/test:mcp-runtime，确认实际部署对应已审查 SHA 与构建产物。只有这些前置满足后才允许配置真实 secret 和发布；缺锁文件、完整性或来源不明则停止。现有部署不重建或覆盖密钥；本报告不授权新部署。四个必需 secret：
 
 | Name | Purpose |
 |---|---|
@@ -28,11 +28,23 @@ flowchart LR
 
 ## 2. REST / MCP
 
+以下示例仅适用于已核验的固定 HTTPS Worker origin 与私下读取的 64 hex bearer；关闭 shell tracing，不导出 token 给子进程。通过 shell builtin 与 stdin 提供 curl 配置，不在 curl argv 中展开 bearer。不能防御同一用户或已受控宿主机；不要在共享或不可信环境使用。
+
 ```sh
-# GATEWAY_URL and MCP_ACCESS_TOKEN set privately
-curl -fsS -H "Authorization: Bearer $MCP_ACCESS_TOKEN" "$GATEWAY_URL/api/v1/projects"
-curl -fsS -H "Authorization: Bearer $MCP_ACCESS_TOKEN" "$GATEWAY_URL/api/v1/issues?limit=20&fields=id,identifier,title,status"
-curl -fsS -H "Authorization: Bearer $MCP_ACCESS_TOKEN" "$GATEWAY_URL/api/v1/diagnostics?probe=upstream"
+set +x
+# GATEWAY_URL is the verified fixed HTTPS origin.
+# Read MCP_ACCESS_TOKEN privately into a non-exported shell variable.
+gateway_get() {
+  case "$MCP_ACCESS_TOKEN" in
+    ''|*[!0123456789abcdefABCDEF]*) return 2 ;;
+  esac
+  [ "${#MCP_ACCESS_TOKEN}" -eq 64 ] || return 2
+  printf 'header = "Authorization: Bearer %s"\n' "$MCP_ACCESS_TOKEN" |
+    (unset MCP_ACCESS_TOKEN; curl -q --config - --proto '=https' -fsS "$GATEWAY_URL$1")
+}
+gateway_get '/api/v1/projects'
+gateway_get '/api/v1/issues?limit=20&fields=id,identifier,title,status'
+gateway_get '/api/v1/diagnostics?probe=upstream'
 ```
 
 | GET route | MCP tool / purpose |
@@ -52,8 +64,11 @@ curl -fsS -H "Authorization: Bearer $MCP_ACCESS_TOKEN" "$GATEWAY_URL/api/v1/diag
 REST 默认 compact JSON；MCP legacy default full、某 OAuth client compact status；显式指定 view=compact/full、format=json/md/txt/tsv、delivery=inline/reference、compact allowlisted fields。full 与 fields 互斥；snapshot compact only；limit/offset 的上游分页完整性未认证。长评论用 full，不用截断摘要判 PASS。
 
 ```sh
-ref=$(curl -fsS -H "Authorization: Bearer $MCP_ACCESS_TOKEN" "$GATEWAY_URL/api/v1/issues?view=full&format=md&delivery=reference" | jq -er '.resource.url')
-curl -fsS -H "Authorization: Bearer $MCP_ACCESS_TOKEN" "$GATEWAY_URL$ref"
+ref=$(gateway_get '/api/v1/issues?view=full&format=md&delivery=reference' | jq -er '.resource.url') || exit 1
+case "$ref" in
+  /*) gateway_get "$ref" ;;
+  *) exit 1 ;;
+esac
 ```
 reference issuance 不获取 upstream 数据，15 分钟签名、需同一 bearer、redeem 重跑查询，内容为新读而非持久快照，scope/credential 改变失效。文档中的 txt/TSV/Markdown 是显示格式，不是 lossless interchange；全量读取仍消耗上下文。未实测 token 节约比例。
 
@@ -70,7 +85,7 @@ Streamable HTTP。ENABLE_MCP=false 可关闭兼容 endpoint；其他客户端需
 - Auth0 dedicated API Identifier 精确为 Worker HTTPS origin + /mcp/oauth，RS256，scope multica:read；user delegated access per-app grant，client credentials denied。建议短 access token TTL（runbook 900s），offline/rotation 视需求与资格。
 - Tenant resource compatibility profile 允许 RFC8707 resource，静态 Native/public client（本次 tested flow），Auth Code + PKCE S256、token endpoint auth none；不用公开 client secret。Native UI 可能隐藏字段，不凭空断言界面位置。DCR/CIMD 对该静态方案不需要；不影响其他应用。
 - Auth0 创建/选定应用登录用户，确保 database connection enabled；真实 callback 使用 ChatGPT 显示 URI 或 OAuth redirect_uri，不使用猜测或 wildcard。
-- Worker ENABLE_OAUTH=true（完成配置后）、OAUTH_RESOURCE 精确 URL、OAUTH_ISSUER issuer discovery（尾斜杠精确）、OAUTH_JWKS_URL 同 HTTPS origin、OAUTH_SUBJECT exact user_id secret。Gateway 校验 issuer/audience/signature/subject/time/read scope，未独立 pin client ID，故 Auth0 grant 重要。
+- Worker ENABLE_OAUTH=true（完成配置后）、OAUTH_RESOURCE 精确 URL、OAUTH_ISSUER issuer discovery（尾斜杠精确）、OAUTH_JWKS_URL 同 HTTPS origin、OAUTH_SUBJECT exact user_id secret。Gateway 校验 issuer/audience/signature/subject/time/read scope，但固定源码 src/oauth.js 实读确认未限制发起授权的客户端身份。**OPEN_SECURITY_FINDING：** 其他获同一用户及 API scope 授权的客户端可能被接受；subject/audience 不能替代 client allowlist。此限制未修复、未实测攻击或现有 tenant grant。不得扩展到其他客户端/多租户；在独立 Multica-MCP 安全修复中按实际 issuer token claim 语义验证允许的 client ID/authorized party（缺失/不匹配拒绝），对允许/不允许 client、同 subject/audience/scope 做正负测试；此前不得宣称具备客户端级隔离或完成新 OAuth 部署资格。现有连接须由 Owner 审查实际 Auth0 grants、令牌与暴露范围，必要时暂停/撤销，不由本报告擅自修改。
 - ChatGPT 添加 /mcp/oauth，OAuth static client ID/public，授权登录、选择插件。验证 discovery /.well-known/oauth-protected-resource/mcp/oauth；未认证 POST 应 401 + challenge。401/403 分别检查 audience/issuer/JWKS/subject/expiry 和 scope。实际 refresh/revocation 行为须另测，JWT 可能至过期有效。
 
 官方参照：[OpenAI connection requirements](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)、[Cloudflare deployment](https://developers.cloudflare.com/workers/platform/deploy-buttons/)、[MCP specification](https://modelcontextprotocol.io/)、[Auth0 docs](https://auth0.com/docs)。真实 client/tenant/credential 不纳入公开报告。

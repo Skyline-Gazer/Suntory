@@ -1,5 +1,7 @@
 # 08 — V3 Lane-based Engineering Delivery
 
+**TEMPORARY REVIEW TRANSFER / NOT CURRENT PRODUCT DOCUMENTATION / DO NOT MERGE INTO DEV.** 本报告分支仅用于中转审核，不是 docs/README.md 所定义的权威当前行为文档，不应纳入正式索引；如需持久归档，另由 Owner 裁决非权威归档位置及公开披露范围。
+
 **APPROVED DESIGN / HOLD / NOT DEPLOYED.** [Final Baseline](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7403355720)、[OD-06 authorization](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7403354825)。目标是减少交接、错误依赖与自证返工，确保真实产品交付。以下为逻辑设计，不是 Multica 已实现的数据结构或强一致性承诺。
 
 ## 平面与角色

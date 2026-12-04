@@ -10,7 +10,7 @@
 | B Native Deployment | 隔离 project/squad/agent/role binding、runtime capability/resource/permission manifest、one route、rollback | actual IDs、available models/capacity/eligible independent routes；不修改 V2 共享配置 |
 | C Quality Engineering | independently authored executable Acceptance Deck、baseline negatives、Architect N7 authority design | exact R6 head、real CLI expected outcomes、pin/test ownership、失败证据；只读准备 |
 
-可安全并行，不增加新的 W0、三轮审批或无关资格。C 在 A/B 同时读证据，不启动产品 writer；只在相关 skill/authority/deck/route ready 后开始。一个 accountable coordinator；真实模型额度与独立性不足明确 blocker。
+可安全并行，不增加新的 W0、三轮审批或无关资格。Owner 明确 resume 后，A/B/C 准备阶段可并行开始；C 的只读准备负责创建并独立验证 deck 与 N7 authority design、基线反例（不修改产品或旧候选），不以自己尚未产出的 deck/authority 作为启动前提。C 准备可使用已授权且合格的人员/路线；若资格不足，仅保留可合法开展的只读分析，不签署独立验收。产品实现阶段（Lane A/B）才要求相关 skill、已验证独立 authority/旧路径撤销、deck 与 N5 route 全部 ready；未满足则不派发 writer。一个 accountable coordinator；真实模型额度与独立性不足明确 blocker。Abstract v1.2 的 Git-first 替代路径仍是待裁决建议，不自动改变下文已批准方案。
 
 ## 2. OD-06 C：解决 exhausted N7
 

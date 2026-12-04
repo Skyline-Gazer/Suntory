@@ -52,7 +52,7 @@ flowchart TD
 | STALE / OUTDATED | 核验当前 head 是否仍受影响；outdated UI 不代表已修 |
 | UNKNOWN / WAITING | 未证实或资源不足，当前 hard scope 不允许 PASS |
 
-在 G2/G3 以实际全量分页读取所有 conversation/inline review/summary/threads 和 CI；状态或 review bot 完成不是完整证明。新 commit 使受影响旧裁决失效。Reviewer 核验后由有权限角色更新 thread；不允许为了“全绿”批量 Resolve、隐藏/删除 comments 或未经授权合并。若 bot 未运行、review unavailable 或超时，明确状态，按已批准 PR 合同处理，不创设无限等待。只对需要的 PR/HEAD 唤醒；duplicate/own-comment filter、one route、actual run receipts；如果平台没有原子去重，不能声称 exactly once。
+在 G2/G3 以实际全量分页读取所有 conversation/inline review/summary/threads 和 CI；状态或 review bot 完成不是完整证明。新 commit 或新建/编辑/撤销 review、comment/thread 状态变化、CI 结果变化均使受影响的 merge-readiness 失效，即使 HEAD 不变。建议 G4 晋升前由指定 promoter 重新完整核对 exact head/base、最新 reviews/threads/conversation、required checks 及有效阻塞项；存在新发现或无法读回则退回 triage，禁止晋升。最终核对与晋升之间仍有 TOCTOU 窗口：仅当实际保护规则/可信合并机制可以强制相关 required checks 与 review 条件时才宣称该部分原子保护；普通 ref CAS 只约束目标 ref，不约束评论。不能证明截止/强制语义时不得声称彻底消除竞态，按现有合同 fail closed 并提交 Owner 裁决；晋升后发现迟到的有效阻塞项立即停止下游释放，按已有安全处置权限处理，不假定自动回滚。本段是待裁决扩展，不改变现有冻结授权。Reviewer 核验后由有权限角色更新 thread；不允许为了“全绿”批量 Resolve、隐藏/删除 comments 或未经授权合并。若 bot 未运行、review unavailable 或超时，明确状态，按已批准 PR 合同处理，不创设无限等待。只对需要的 PR/HEAD 唤醒；duplicate/own-comment filter、one route、actual run receipts；如果平台没有原子去重，不能声称 exactly once。
 
 ## 5. 与 pstack / PyBot 的结合及最小验证
 

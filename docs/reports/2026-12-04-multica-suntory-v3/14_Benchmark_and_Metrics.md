@@ -5,7 +5,7 @@
 ## 已记录运行数据
 
 | 观察 | 口径 | Input | Output | Cache read | 解释 |
-|---|---|---:|---:|---:|---:|---|
+|---|---|---:|---:|---:|---|
 | Wave A THEB-3..24 | 22 issues / 29 runs | 6,972,192 | 1,668,255 | 315,350,400 | 历史 case-study CLI 聚合，零产品 Gate PASS |
 | 全 pre-B2 THEB-2..25 | 35 runs | 7,566,011 | 1,731,406 | 326,712,576 | 含 smoke/closeout，不与上一行相加 |
 | Neon THEB-26 Run1 | 22m51s，启动延迟1s | 482,260 | 126,195 | 5,441,511 | 实际 Antigravity usage；runtime usage 返回空 |
