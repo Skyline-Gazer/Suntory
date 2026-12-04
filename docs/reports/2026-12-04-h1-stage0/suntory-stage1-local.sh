@@ -76,7 +76,10 @@ update_role() {
   jq -e --arg s "$desired" '.instructions==$s' <<< "$after" >/dev/null || fail "Role write readback mismatch: $name"
   # Check other fields were preserved; do not print credentials or full args.
   fields='{model,runtime_id,runtime_mode,thinking_level,max_concurrent_tasks,custom_args,service_tier,permission_mode}'
-  [[ $(jq -Sc "$fields" <<< "$before") == $(jq -Sc "$fields" <<< "$after") ]] || fail "Unexpected role config change: $name"
+  if ! jq -en --argjson a "$(jq -c "$fields" <<< "$before")" --argjson b "$(jq -c "$fields" <<< "$after")" '$a == $b' >/dev/null; then
+    jq -n --argjson a "$(jq -c "$fields" <<< "$before")" --argjson b "$(jq -c "$fields" <<< "$after")" '[$a|keys[] as $k|select($a[$k]!=$b[$k])|$k]'
+    fail "Unexpected role config change: $name"
+  fi
   multica agent skills list "$id" --output json | jq -e 'type=="array" and ([.[]|select(.name=="suntory-handoff-guard" and .enabled==true)]|length)==1 and ([.[]|select(.name=="suntory-tdd-and-agents-rules" and .enabled==true)]|length)==1' >/dev/null || fail "Skill binding mismatch: $name"
   printf 'ROLE_READBACK_PASS: %s\n' "$name"
 }
