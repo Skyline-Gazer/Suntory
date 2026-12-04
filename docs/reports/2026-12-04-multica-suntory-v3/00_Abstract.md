@@ -5,6 +5,12 @@
 **状态：** 已批准并冻结治理目标、架构基线与有限接管边界；实现可行性尚未验证；执行 HOLD。本文档集不是实施完成证明。  
 **审核状态：** Request Changes（Challenge 1–7）→ 修订待复审；并非外部审计通过。
 
+## 三分钟审核结论
+
+Suntory 是单一 Astro/npm 主题包，五个真实产品工作包因 PoC 工具链锁修复而未启动。37 次 Run 跨约 20h15m，0 个 LOCKFIX 验收，R4/R5/R6 无稳定收敛；历史 W0 Owner 验收与看板未收口并存。V3 的价值尚未证明，新增角色或 Skill 不足以改变结果。
+
+当前优先挑战的是共享可变 checkpoint 的必要性：保留 N7 安全性质，评估 Git-first 不可变快照或人工单写者是否能等价替代自研锁。V3 真正增量必须是独立预期、受保护验证入口、权限隔离与准确 SHA 晋升门禁的可执行负控。N5 Tier-2 复审路线亦无新合格证据；R6 agy 六次同类失败，Sol 历史窄授权及未验证归因不可当作新试点资格。执行 HOLD 不变；替代方案及预算待裁决。若安全等价或独立资格无法证明，不启动写入；若唯一获准试点失败，不自动立项 V4。
+
 ## 摘要：产品、阻塞与为何仍考虑 V3
 
 Suntory 是从 Astro 主题 Firefly 重建的独立产品，目标是内容优先、站点自有内容/配置/媒体、可升级回滚的单一 npm 主题包。W0 是开发工具链、性能基准及恢复机制等工程准备；W1 是首批真正产品实现（配置/诊断、分类与标识、公开内容与 Feed、Pagefind 搜索索引、附件安全）；W2/W3 负责集成和后续验收。W0 的历史证据包已获 Owner 验收，但看板未完整收口（父单 todo、两个 sandbox 未结束）；启动产品开发的 L2 授权附带一项尚未通过的硬前置：并发检查点修复（LOCKFIX，THEB-38）。
@@ -76,7 +82,7 @@ V3 采用合同驱动 Lane Delivery：Steward 负责准入、例外与状态协�
 | LOCKFIX 耗时 | 历史返回最早 Run start 12-03 15:21:02，最后 Run completion 12-04 11:35:49，跨度 20h14m47s；至 14:27 快照约 23h06m；非累计 CPU/Agent 执行时长，亦非完整项目工期 |
 | LOCKFIX 消耗 | 37 terminal runs（29 completed / 7 failed / 1 cancelled），30 metered，7 unreported；input 3,964,139 / output 274,371 / cache-read 46,934,317；费用 UNKNOWN，不能把缓存读取等同于计费 input |
 | LOCKFIX 净产出 | 0 个已验收 LOCKFIX 交付、0 个 LOCKFIX PR 合入 dev；#40 被替代，#43 未合入且技术验收失败；已有候选代码、回归及失败证据，不等于零研究产出；W1 未开始，cost per accepted LOCKFIX 未定义 |
-| N5 | R6 Neon/agy 第六次启动失败；Sol R5/R6 technical FAIL，route attribution UNVERIFIED；新 WP 无已验证 Tier-2 路线，关键写入禁止 |
+| N5 | R6 Neon/agy 第六次启动失败；Sol R5/R6 对候选给出技术 FAIL，route attribution UNVERIFIED；新 WP 无已验证 Tier-2 路线，关键写入禁止 |
 | V3 | 三核心角色、混合质量体系、Lane 准入/交接、原生角色 Skill 注入、资源原则及单一有界后继方案已批准（OD-01 B、OD-02–04 C、OD-05 原则、OD-06 C）；未部署、未创建后继 WP、未发布新 Run |
 | 执行权威 | [Owner HOLD](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7403354825)；下一步须明确恢复，本文仅文档交付 |
 
@@ -96,12 +102,24 @@ V3 采用合同驱动 Lane Delivery：Steward 负责准入、例外与状态协�
 
 V2 当前证据不支持作为长期默认流程；V3 是有边界、可失败、可退出的设计假设，并非已经证明优于人工交付的方案。本轮建议优先裁决是否保留共享可变锁实现，而不是默认执行下一轮修锁；另需独立 N5 路线资格及 W0 看板差异核对。第三方应重点挑战：锁机制的必要性、独立 N7 权威是否实际可强制，R6 反例是否能被独立且真实的门禁捕获，原生交接是否可靠，投入能否换来真实产品增量。不得把运行次数、流程完成、局部测试、工具调用或模型评分当成有效交付。执行仍 HOLD。
 
+## 审核权威摘录（供无法直接读取 GitHub Issue 的审核者）
+
+以下是已回读 Issue 原文的短摘录，非完整 Issue 导出；完整记录仍以 GitHub 为准。
+
+| 权威 | 原文摘录 |
+|---|---|
+| [#15 / 7370783688](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7370783688) | “W0_ACCEPTED / L2_W1_W3_CONDITIONALLY_AUTHORIZED / W4_W7_LOCKED” |
+| [#15 / 7403354825](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7403354825) | “HOLD — AUTHORIZED DESIGN, EXECUTION NOT RELEASED until the Owner's next instruction.”；“If grant or revocation cannot be enforced, stop before writing.” |
+| [#42 / 7403355720](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7403355720) | “No execution released.”；“individual route availability and binding not yet verified” |
+
+冻结规划原件：[执行 DAG JSON](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/84e06ad5cce7da3546ef87e1f64fccbf1e654ebe/docs/analysis/2026-12-02-round2-neon-planning-closeout/02-corrected-execution-dag.json)；[N5/N7 治理合同](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/84e06ad5cce7da3546ef87e1f64fccbf1e654ebe/docs/analysis/2026-12-02-round2-neon-planning-closeout/05-governance-and-recovery-contracts.md)。规划原始 JSON 是 planning-only 历史快照，后续授权以 #15 明确记录为准。
+
 ## 推荐阅读路径
 
 以下分册链接为固定 SHA 的 GitHub Raw 内容（分册在本次修订中未改动）。
 
 - **快速技术审核：** 00 → [06](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/06_LOCKFIX_Forensics.md) → [09](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/09_Quality_Architecture.md) → [13](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/13_Cutover_and_Implementation.md)：问题、负例、强制机制与退出边界。
-- **架构/可行性核查：** [08](08_V3_Architecture.md) → [10](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/10_Role_Skills.md) → [11](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/11_Multica_Native_Deployment.md) → [14](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/14_Benchmark_and_Metrics.md)；追查来源用 [15](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/15_Review_and_References.md)、[16](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/16_Evidence_Index.md)。
+- **架构/可行性核查：** [08](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/08_V3_Architecture.md) → [10](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/10_Role_Skills.md) → [11](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/11_Multica_Native_Deployment.md) → [14](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/14_Benchmark_and_Metrics.md)；追查来源用 [15](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/15_Review_and_References.md)、[16](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/16_Evidence_Index.md)。
 - **背景/扩展按需阅读：** 01–05、07、12；17 是独立待裁决扩展，不属于冻结基线，不阻塞当前试点。
 
 ## 分册目录
@@ -115,7 +133,7 @@ V2 当前证据不支持作为长期默认流程；V3 是有边界、可失败�
 | [05_Suntory_Case_Study.md](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/05_Suntory_Case_Study.md) | 产品与架构案例 |
 | [06_LOCKFIX_Forensics.md](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/06_LOCKFIX_Forensics.md) | R1–R6 证据、失败、agy 与 N7 |
 | [07_Prior_Art.md](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/07_Prior_Art.md) | PyBot、Legion、pstack 原理与取舍 |
-| [08_V3_Architecture.md](08_V3_Architecture.md) | V3 角色、平面、Lane、调度与恢复 |
+| [08_V3_Architecture.md](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/08_V3_Architecture.md) | V3 角色、平面、Lane、调度与恢复 |
 | [09_Quality_Architecture.md](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/09_Quality_Architecture.md) | Quality Contract、Deck、Verification、专业 Reviewer |
 | [10_Role_Skills.md](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/10_Role_Skills.md) | pstack 逐角色 Trim、依赖、绑定及实际使用证据 |
 | [11_Multica_Native_Deployment.md](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/cabd2ac61b4e393a6165fe582e6ff1f30abc2d60/docs/reports/2026-12-04-multica-suntory-v3/11_Multica_Native_Deployment.md) | 官方文档、安装能力映射、操作方式及资源配置 |
