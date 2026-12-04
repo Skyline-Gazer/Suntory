@@ -1,0 +1,83 @@
+name: R2 candidate verification
+
+on:
+  pull_request:
+    branches:
+      - ci/r2-candidate-verification-base
+      - fix/r2-wp-tax-id-legacy
+      - fix/r2-wp-pagefind
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    name: R2 candidate tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Verify candidate lineage and changed paths
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 921d3ec18709e9ecc53c74bd5ee7469ee08a3baa "$BASE_SHA"
+          git merge-base --is-ancestor 921d3ec18709e9ecc53c74bd5ee7469ee08a3baa "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD^1)" = "$BASE_SHA"
+          test "$(git rev-parse HEAD^2)" = "$CANDIDATE_SHA"
+          printf 'base=%s\nhead=%s\nmerge=%s\n' "$BASE_SHA" "$CANDIDATE_SHA" "$(git rev-parse HEAD)"
+          case "$GITHUB_BASE_REF" in
+            ci/r2-candidate-verification-base)
+              allowed=(.github/workflows/r2-candidate-verification.yml) ;;
+            fix/r2-wp-tax-id-legacy)
+              allowed=(poc/shared-poc/theme/src/taxonomy.js poc/shared-poc/theme/src/content-tree.js poc/shared-poc/theme/src/identity.js poc/shared-poc/theme/src/collections.js poc/shared-poc/theme/src/collections.d.ts poc/shared-poc/theme/src/legacy.js poc/shared-poc/scripts/tax-id-legacy-selftest.mjs) ;;
+            fix/r2-wp-pagefind)
+              allowed=(poc/shared-poc/theme/src/search-pagefind.js poc/shared-poc/scripts/pagefind-selftest.mjs) ;;
+            *) echo "Unrecognized target" >&2; exit 1 ;;
+          esac
+          git diff --name-only --no-renames -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/r2-changed-paths"
+          test -s "$RUNNER_TEMP/r2-changed-paths"
+          while IFS= read -r -d '' path; do
+            matched=false
+            for permitted in "${allowed[@]}"; do
+              if [[ "$path" == "$permitted" ]]; then matched=true; break; fi
+            done
+            if [[ "$matched" != true ]]; then
+              printf 'Out of scope: %q\n' "$path" >&2
+              exit 1
+            fi
+          done < "$RUNNER_TEMP/r2-changed-paths"
+      - name: Run candidate regression and required work-package tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Existing baseline tests import the theme by package name.
+          # Use a disposable directory outside the root site, without root dependencies.
+          export TMPDIR="$RUNNER_TEMP"
+          work="$(mktemp -d "$RUNNER_TEMP/r2-candidate.XXXXXX")"
+          cp -R poc/shared-poc/. "$work/"
+          mkdir -p "$work/node_modules"
+          ln -s "$work/theme" "$work/node_modules/suntory-theme"
+          cd "$work"
+          node scripts/time-selftest.mjs
+          node scripts/publication-selftest.mjs
+          case "$GITHUB_BASE_REF" in
+            ci/r2-candidate-verification-base)
+              echo "Baseline smoke only; W1 acceptance NOT_VERIFIED" ;;
+            fix/r2-wp-tax-id-legacy)
+              test -s scripts/tax-id-legacy-selftest.mjs
+              node scripts/tax-id-legacy-selftest.mjs ;;
+            fix/r2-wp-pagefind)
+              test -s scripts/pagefind-selftest.mjs
+              node scripts/pagefind-selftest.mjs ;;
+            *) exit 1 ;;
+          esac
