@@ -1,6 +1,6 @@
 # CI
 
-`.github/workflows/` 四个工作流（上游继承；本仓库仅调整 `build.yml` / `biome.yml` 的触发分支）：
+`.github/workflows/` 五个工作流（上游继承；本仓库仅调整 `build.yml` / `biome.yml` 的触发分支）：
 
 ## 工作流矩阵
 
@@ -9,6 +9,9 @@
 | `build.yml` | push / PR → `main` / `dev` | Node 22/24 矩阵；`pnpm astro check`；Node 22 任务跑 `pnpm check:links`、`pnpm astro build`、`pnpm test:code-groups`（Playwright） |
 | `biome.yml` | push / PR → `main` / `dev` | `biome ci ./src` 与 `biome ci ./scripts` 分两步只读检查（biomejs action，SHA 锁定 v2.7.1） |
 | `deploy.yml` | push → `master` + 手动 | GitHub Pages 部署；仓库守卫 `github.repository == 'CuteLeaf/Firefly'` 使其在本仓库恒为跳过 |
+
+| `review-closure-qualification.yml` | PR → `dev` / `main` | 隔离 fixture 测试；不发布合并状态 |
+| `review-closure-observation.yml` | 受保护基线 PR target、PR 评论及手动触发 | 仅检出受保护 dev 的只读影子观察；不授权合并 |
 
 ## 触发状态
 
@@ -24,4 +27,4 @@
 
 ## Review Closure 资格验证
 
-新增 `review-closure-qualification.yml`：PR → `dev` / `main` 或手动触发，只读收集审查证据并运行 Node 内置测试，不写入合并状态，也不授权合并。安全合同及尚未满足的生产门禁见 [Review Closure 资格候选](../.github/review-closure/README.md)。
+新增 `review-closure-qualification.yml`：PR → `dev` / `main`，运行 Node 内置测试。独立 `review-closure-observation.yml` 在可信基线上只读收集审查证据，输出仅供参考，不写入合并状态，也不授权合并；审查和检查变更的完整可信触发仍待资格验证。安全合同及尚未满足的生产门禁见 [Review Closure 资格候选](../.github/review-closure/README.md)。

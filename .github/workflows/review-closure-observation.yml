@@ -1,0 +1,41 @@
+name: Review closure trusted observation (shadow)
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: PR number to inspect
+        required: true
+        type: string
+  pull_request_target:
+    branches: [dev, main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  issue_comment:
+    types: [created, edited, deleted]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  checks: read
+  statuses: read
+jobs:
+  observe:
+    if: >-
+      github.repository == 'Skyline-Gazer/Suntory' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev') ||
+       github.event_name == 'pull_request_target' ||
+       (github.event_name == 'issue_comment' && github.event.issue.pull_request))
+    name: Trusted shadow observation (not a merge gate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/dev
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - run: node .github/review-closure/observe.mjs "$PR_NUMBER"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}

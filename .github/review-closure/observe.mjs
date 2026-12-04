@@ -32,13 +32,13 @@ async function pages(path, field) {
 }
 function actor(u) {
   if (!u || !Number.isSafeInteger(Number(u.id)) || typeof u.login !== "string") return null;
-  return { login:u.login,id:Number(u.id) };
+  return { login:u.login,id:Number(u.id),type:u.type??null };
 }
 function graphResolver(u) {
   if (!u) return null;
   const id=Number(u.databaseId);
   const bot=botPolicy.find(b=>b.id===id && (u.login===b.login || u.login===b.login.replace("[bot]","")));
-  return bot ? {login:bot.login,id} : actor({login:u.login,id});
+  return bot ? {login:bot.login,id,type:"Bot"} : actor({login:u.login,id});
 }
 async function threadList(n, inline) {
   const byNode = new Map(inline.map(c=>[c.node_id,c]));
@@ -80,8 +80,9 @@ async function collect(n) {
   const {data:p}=await api(r+"/pulls/"+n);
   const pr=normalizePR(p);
   if(pr.repository!==repository || !/^[a-f0-9]{40}$/.test(pr.headSha??"")) throw new Error("Unexpected PR scope");
-  const [rawChecks,rawStatuses,rawReviews,rawIssue,inline]=await Promise.all([
+  const [rawChecks,rawSuites,rawStatuses,rawReviews,rawIssue,inline]=await Promise.all([
     pages(r+"/commits/"+pr.headSha+"/check-runs?filter=all","check_runs"),
+    pages(r+"/commits/"+pr.headSha+"/check-suites","check_suites"),
     pages(r+"/commits/"+pr.headSha+"/statuses"),
     pages(r+"/pulls/"+n+"/reviews"),
     pages(r+"/issues/"+n+"/comments"),
@@ -92,8 +93,9 @@ async function collect(n) {
   if(JSON.stringify(pr)!==JSON.stringify(normalizePR(end)))throw new Error("PR changed during collection");
   if ([...rawStatuses.map(x=>x.creator),...rawReviews.map(x=>x.user),...rawIssue.map(x=>x.user)].some(u=>!actor(u))) throw new Error("Missing API actor");
   return {pr,complete:true,stable:true,
-    checks:ordered(rawChecks.map(c=>({id:c.id,context:c.name,app:c.app?.id,sha:c.head_sha,result:c.conclusion,status:c.status}))),
-    statuses:ordered(rawStatuses.map(c=>({id:c.id,context:c.context,actor:actor(c.creator),sha:pr.headSha,result:c.state}))),
+    checks:ordered(rawChecks.filter(c=>botPolicy.some(b=>b.context===c.name)).map(c=>({id:c.id,context:c.name,app:c.app?.id,sha:c.head_sha,result:c.conclusion,status:c.status,suiteId:c.check_suite?.id}))),
+    suites:ordered(rawSuites.filter(c=>botPolicy.some(b=>b.app!==null&&b.app===c.app?.id)).map(c=>({id:c.id,app:c.app?.id,sha:c.head_sha,result:c.conclusion,status:c.status}))),
+    statuses:ordered(rawStatuses.filter(c=>botPolicy.some(b=>b.context===c.context)).map(c=>({id:c.id,context:c.context,actor:actor(c.creator),sha:pr.headSha,result:c.state}))),
     reviews:ordered(rawReviews.map(c=>({id:c.id,actor:actor(c.user),state:c.state,body:c.body,sha:c.commit_id}))),
     issueComments:ordered(rawIssue.map(c=>({id:c.id,actor:actor(c.user),body:c.body}))),
     threads:ordered(threads)};
@@ -108,6 +110,6 @@ async function main(){
   const result=evaluate(second);
   // Read-only shadow mode. No commit status, check-run or thread mutations.
   // A green observation job only certifies that a report was generated.
-  console.log(JSON.stringify({mode:"SHADOW_ONLY",...result},null,2));
+  console.log(JSON.stringify({mode:"SHADOW_ONLY",observedAt:new Date().toISOString(),mergeAuthorization:false,...result},null,2));
 }
 main().catch(error=>{console.error(JSON.stringify({mode:"SHADOW_ONLY",verdict:"BLOCKED",error:String(error.message)}));process.exitCode=1;});

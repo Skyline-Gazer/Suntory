@@ -34,7 +34,7 @@ function isPositive(review,bot,pr){
  if(bot.name==="Devin")return devinPositive(review,pr);
  // A formal approval is positive only as to the review submission; unknown
  // standalone comments and historical non-approval bodies are checked separately.
- return review.state==="APPROVED" && !String(review.body??"").trim();
+ return review.state==="APPROVED" && (!String(review.body??"").trim() || (bot.name==="Sourcery" && String(review.body).trim()==="### Sourcery assessment\n\n**Approved.**"));
 }
 export function evaluate(s){
  const blockers=[];
@@ -51,9 +51,14 @@ export function evaluate(s){
  if(s.complete!==true||s.stable!==true||!["checks","statuses","reviews","threads","issueComments"].every(k=>Array.isArray(s[k]))){
    add("INCOMPLETE_OR_CHANGED_EVIDENCE");return {...result,verdict:"BLOCKED"};
  }
+ const unknownBot = a => (a?.type==="Bot" || /\[bot\]$/i.test(a?.login??"")) && !botPolicy.some(b=>identity(a,b));
+ for(const r of s.reviews)if(unknownBot(r.actor))add("UNKNOWN_BOT_REVIEW",String(r.id));
+ for(const c of s.issueComments)if(unknownBot(c.actor))add("UNKNOWN_BOT_COMMENT",String(c.id));
  const allComments=[...s.issueComments,...s.threads.flatMap(t=>Array.isArray(t.comments)?t.comments:[])];
  for(const c of allComments){
-  if(!botPolicy.some(b=>identity(c.actor,b)) && /(?:@sourcery-ai\s+(?:resolve|dismiss)\b|@coderabbitai\s+resolve\b)/i.test(String(c.body??""))) add("MASS_RESOLUTION_COMMAND",String(c.id??""));
+  const body=String(c.body??"");
+  if(!botPolicy.some(b=>identity(c.actor,b)) && (/@sourcery-ai\s+(?:resolve|dismiss)\b/i.test(body) || /^@coderabbitai\s+resolve$/i.test(body.trim()))) add("MASS_RESOLUTION_COMMAND",String(c.id??""));
+  if(unknownBot(c.actor))add("UNKNOWN_BOT_EVIDENCE",String(c.id));
  }
  for(const t of s.threads){
    if(!t.complete||!Array.isArray(t.comments)||!t.comments.length||t.comments.some(c=>!c.actor)){add("THREAD_EVIDENCE_INCOMPLETE",String(t.id));continue;}
@@ -71,6 +76,12 @@ export function evaluate(s){
      :s.checks.filter(c=>c.context===bot.context&&c.app===bot.app&&c.sha===p.headSha);
    const latest=observations.slice().sort((a,b)=>Number(b.id)-Number(a.id))[0];
    if(!latest||latest.result!=="success"||(bot.app!==null&&latest.status!=="completed"))add("BOT_CHECK_NOT_SUCCESS",bot.name);
+   if(bot.app!==null){
+     const suites=Array.isArray(s.suites)?s.suites.filter(c=>c.app===bot.app&&c.sha===p.headSha):[];
+     const newest=suites.slice().sort((a,b)=>Number(b.id)-Number(a.id))[0];
+     const associated=suites.find(c=>c.id===latest?.suiteId);
+     if(!newest||!associated||newest.id!==associated.id||newest.status!=="completed"||newest.result!=="success")add("BOT_SUITE_NOT_SUCCESS",bot.name);
+   }
    const reviews=s.reviews.filter(r=>identity(r.actor,bot)).slice().sort((a,b)=>Number(b.id)-Number(a.id));
    const last=reviews[0];
    if(!last||last.sha!==p.headSha||!isPositive(last,bot,p.number))add("BOT_LATEST_REVIEW_NOT_POSITIVE",bot.name);
