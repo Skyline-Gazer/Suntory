@@ -27,10 +27,10 @@
     "recovery_state": "CHECKPOINTED"
   },
   "last_verified_checkpoint": {
-    "stage": "lockfix-remediation-r5-selftest",
-    "commit_sha": "1c03b259865873c46d51e4c9f1963b333233bea3",
+    "stage": "lockfix-remediation-r6-mechanism-closeout",
+    "commit_sha": "0000000000000000000000000000000000000000",
     "pushed_to_origin": false,
-    "commit_trailers_verified": true
+    "commit_trailers_verified": false
   },
   "runtime_hygiene": {
     "scratch_relpath": "poc/shared-poc/toolchain/scratch",
@@ -38,5 +38,5 @@
     "secret_redaction_verified": true,
     "contains_local_absolute_paths": false
   },
-  "exact_next_safe_action": "REMEDIATION_REVIEW_READY: R5 bounded closeout (release ENOSPC, mandatory token, restrictive modes, frozen epoch-3 attempt) — await Integrator Sol N5 dispatch per GH #15 7397381738."
+  "exact_next_safe_action": "REMEDIATION_REVIEW_READY: R6 mechanism closeout (atomic rename-last, N7 actual branch bind, flock errno, symlink/mode/lease guards) — await Integrator Neon dispatch per GH #15 7397936694; Composer does not dispatch review."
 }

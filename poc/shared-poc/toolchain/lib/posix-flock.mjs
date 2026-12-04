@@ -23,6 +23,11 @@ export function tryFlockExclusive(fd) {
   return { ok: false, wouldBlock: errno === 11 || errno === 35, errno };
 }
 
+/** @returns {{ ok: true } | { ok: false, errno: number }} */
 export function flockUnlockExclusive(fd) {
-  flockCall()(fd, LOCK_UN);
+  const flock = flockCall();
+  const r = flock(fd, LOCK_UN);
+  if (r === 0) return { ok: true };
+  const errno = koffi.errno();
+  return { ok: false, errno };
 }

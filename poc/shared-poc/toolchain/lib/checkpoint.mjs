@@ -95,13 +95,19 @@ const heldLocks = new Map();
 const LOCK_FILE_MODE = 0o600;
 const STATE_FILE_MODE = 0o600;
 
-const lockTestHooks = { renameFail: false, afterFlockAcquired: null, releaseMetadataFail: false };
+const lockTestHooks = {
+  renameFail: false,
+  afterFlockAcquired: null,
+  releaseMetadataFail: false,
+  parentFsyncFail: false,
+};
 
 /** @internal selftest fault injection only */
 export function setCheckpointLockTestHooks(hooks = {}) {
   if (hooks.renameFail !== undefined) lockTestHooks.renameFail = Boolean(hooks.renameFail);
   if (hooks.afterFlockAcquired !== undefined) lockTestHooks.afterFlockAcquired = hooks.afterFlockAcquired;
   if (hooks.releaseMetadataFail !== undefined) lockTestHooks.releaseMetadataFail = Boolean(hooks.releaseMetadataFail);
+  if (hooks.parentFsyncFail !== undefined) lockTestHooks.parentFsyncFail = Boolean(hooks.parentFsyncFail);
 }
 
 /** @internal */
@@ -109,6 +115,46 @@ export function resetCheckpointLockTestHooks() {
   lockTestHooks.renameFail = false;
   lockTestHooks.afterFlockAcquired = null;
   lockTestHooks.releaseMetadataFail = false;
+  lockTestHooks.parentFsyncFail = false;
+}
+
+/** Reject symlink lock/state aliases within the supported path boundary. */
+export function assertCheckpointRealPaths(statePath) {
+  const lockFile = checkpointLockPath(statePath);
+  for (const p of [statePath, lockFile]) {
+    try {
+      const st = fs.lstatSync(p);
+      if (st.isSymbolicLink()) {
+        return { ok: false, reason: "symlink_path_rejected", path: p };
+      }
+    } catch (e) {
+      if (e?.code !== "ENOENT") {
+        return { ok: false, reason: "path_lstat_error", detail: e?.message ?? String(e) };
+      }
+    }
+  }
+  return { ok: true };
+}
+
+function fsyncFileBestEffort(filePath) {
+  if (typeof fs.fsyncSync !== "function") return;
+  const fd = fs.openSync(filePath, "r");
+  try {
+    fs.fsyncSync(fd);
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function fsyncParentDirBestEffort(filePath) {
+  if (typeof fs.fsyncSync !== "function") return;
+  const dir = path.dirname(filePath);
+  const fd = fs.openSync(dir, "r");
+  try {
+    fs.fsyncSync(fd);
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 /** PID alive probe (MC-07): signal 0; EPERM is fail-closed alive — same family as bounded-server semantics. */
@@ -183,6 +229,8 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
   if (heldLocks.has(statePath)) {
     return { ok: false, reason: "lock_already_held_in_process" };
   }
+  const pathOk = assertCheckpointRealPaths(statePath);
+  if (!pathOk.ok) return { ok: false, reason: pathOk.reason, detail: pathOk.path ?? pathOk.detail };
   const lockFile = checkpointLockPath(statePath);
   const token = crypto.randomUUID();
 
@@ -205,6 +253,9 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
       const fl = tryFlockExclusive(fd);
       if (!fl.ok) {
         fs.closeSync(fd);
+        if (!fl.wouldBlock) {
+          return { ok: false, reason: "lock_acquire_error", errno: fl.errno };
+        }
         if (attempt + 1 < maxAttempts) busyWait(retryDelayMs);
         continue;
       }
@@ -246,10 +297,9 @@ export function acquireCheckpointLock(statePath, { maxAttempts = 24, retryDelayM
  */
 function finalizeLockRelease(held) {
   let unlockError = null;
-  try {
-    flockUnlockExclusive(held.fd);
-  } catch (e) {
-    unlockError = e;
+  const unlock = flockUnlockExclusive(held.fd);
+  if (!unlock.ok) {
+    unlockError = Object.assign(new Error(`flock_unlock_failed errno=${unlock.errno}`), { errno: unlock.errno });
   }
   try {
     fs.closeSync(held.fd);
@@ -262,6 +312,7 @@ function finalizeLockRelease(held) {
       released: false,
       reason: "release_failed",
       detail: unlockError?.message ?? String(unlockError),
+      errno: unlockError?.errno,
     };
   }
   return { released: true };
@@ -322,23 +373,44 @@ export function releaseCheckpointLock(statePath, { token } = {}) {
   return { released: true, metadata_cleared: true };
 }
 
+/**
+ * Atomic text commit: restrictive mode on temp, fsync temp, rename (last visible change), fsync parent.
+ * @returns {{ committed: true, durability: "synced" | "unknown", durability_error?: string }}
+ */
 export function atomicWriteText(file, data) {
-  const tmp = `${file}.tmp.${process.pid}.${crypto.randomBytes(8).toString("hex")}`;
-  let targetMode = STATE_FILE_MODE;
-  if (fs.existsSync(file)) {
-    targetMode = fs.statSync(file).mode & 0o777;
-    if (targetMode > STATE_FILE_MODE) targetMode = STATE_FILE_MODE;
+  const pathOk = assertCheckpointRealPaths(file);
+  if (!pathOk.ok) {
+    const err = new Error(pathOk.reason);
+    err.code = pathOk.reason;
+    throw err;
   }
+  const tmp = `${file}.tmp.${process.pid}.${crypto.randomBytes(8).toString("hex")}`;
+  // Always restrictive owner-only on commit (legacy 0444/0440 must not survive replacement).
+  const targetMode = STATE_FILE_MODE;
+  let committed = false;
   try {
     fs.writeFileSync(tmp, data, { flag: "wx", mode: targetMode });
+    fs.chmodSync(tmp, targetMode);
+    fsyncFileBestEffort(tmp);
     if (lockTestHooks.renameFail) throw new Error("rename_injected");
     fs.renameSync(tmp, file);
-    fs.chmodSync(file, targetMode);
-  } catch (e) {
+    committed = true;
+    if (lockTestHooks.parentFsyncFail) {
+      return { committed: true, durability: "unknown", durability_error: "parent_fsync_injected" };
+    }
     try {
-      fs.unlinkSync(tmp);
-    } catch {
-      /* */
+      fsyncParentDirBestEffort(file);
+      return { committed: true, durability: "synced" };
+    } catch (e) {
+      return { committed: true, durability: "unknown", durability_error: e?.message ?? String(e) };
+    }
+  } catch (e) {
+    if (!committed) {
+      try {
+        fs.unlinkSync(tmp);
+      } catch {
+        /* */
+      }
     }
     throw e;
   }
@@ -356,6 +428,10 @@ export function mintCoordinatorState({
 }) {
   if (typeof leaseId !== "string" || !leaseId.trim()) {
     return { decision: "REJECTED", reason: "missing_lease_id" };
+  }
+  const pathOk = assertCheckpointRealPaths(statePath);
+  if (!pathOk.ok) {
+    return { decision: "REJECTED", reason: pathOk.reason, detail: pathOk.path ?? pathOk.detail };
   }
 
   let lock;
@@ -377,7 +453,9 @@ export function mintCoordinatorState({
     const epochIn = parseStrictPositiveInt(fenceEpoch);
     const activeEpochStored = st ? parseStrictPositiveInt(st.active_fence_epoch) : null;
 
-    if (st && activeLease && activeLease !== required) {
+    if (st && (!activeLease || typeof activeLease !== "string" || !activeLease.trim())) {
+      mintResult = { decision: "REJECTED", reason: "missing_active_lease" };
+    } else if (st && activeLease && activeLease !== required) {
       mintResult = { decision: "REJECTED", reason: "stale_lease_rejected", active_lease_id: activeLease };
     } else if (epochIn == null) {
       mintResult = { decision: "REJECTED", reason: "invalid_fence_epoch" };
@@ -402,18 +480,30 @@ export function mintCoordinatorState({
           { at: new Date().toISOString(), event: "mint", fence_epoch: epochIn, lease_id: leaseId },
         ],
       };
-      atomicWriteText(statePath, `${JSON.stringify(next, null, 2)}\n`);
-      mintResult = { decision: "ACCEPTED", state: next };
+      const writeOutcome = atomicWriteText(statePath, `${JSON.stringify(next, null, 2)}\n`);
+      mintResult = { decision: "ACCEPTED", state: next, write: writeOutcome };
     }
   } catch (e) {
-    if (priorBytes != null) {
+    if (priorBytes != null && !fs.existsSync(statePath)) {
       try {
         atomicWriteText(statePath, priorBytes.toString("utf8"));
       } catch {
-        /* best-effort rollback */
+        /* best-effort rollback only when commit did not land */
+      }
+    } else if (priorBytes != null) {
+      const cur = fs.readFileSync(statePath);
+      if (!cur.equals(priorBytes)) {
+        mintResult = {
+          decision: "ACCEPTED",
+          reason: "committed_despite_error",
+          detail: e?.message ?? String(e),
+          write: { committed: true, durability: "unknown" },
+        };
       }
     }
-    mintResult = { decision: "REJECTED", reason: "mint_failed", detail: e?.message ?? String(e) };
+    if (!mintResult) {
+      mintResult = { decision: "REJECTED", reason: "mint_failed", detail: e?.message ?? String(e) };
+    }
   }
 
   const releaseResult = releaseCheckpointLock(statePath, { token: lock.token });

@@ -9,6 +9,7 @@ import { requireMandatoryRows } from "../lib/assertions.mjs";
 import { BoundedServerRun, spawnTrackedOrphan } from "../lib/bounded-server.mjs";
 import {
   acquireCheckpointLock,
+  assertCheckpointRealPaths,
   CHECKPOINT_LOCK_INIT_GRACE_MS,
   checkpointLockPath,
   isPidAlive,
@@ -21,6 +22,7 @@ import {
   validateLockfixCheckpoint,
   validateToolchainCheckpoint,
 } from "../lib/checkpoint.mjs";
+import { flockUnlockExclusive } from "../lib/posix-flock.mjs";
 import { runPackedConsumer, POC5_C1_SHA256 } from "../lib/consumer-runner.mjs";
 import { userInventory, verifyFrozenDigest, verifyQspDualDigestLabels } from "../lib/digest.mjs";
 import { assertFeedIdentity, extractAtomId, extractRssGuid } from "../lib/feed-assert.mjs";
@@ -217,6 +219,36 @@ async function main() {
         canonical: { headSha: "abc", expectedOldSha: "def" },
       }).decision,
       "CANONICAL_CONFLICT_REJECTED",
+    );
+    const actualAttempt = cp.fencing.attempt_branch;
+    const actualCanonical = cp.fencing.canonical_target_branch;
+    const cpWrongAttempt = sampleCp({
+      fencing: { ...cp.fencing, attempt_branch: "attempt/b2-w0-lockfix/e3-deadbeef" },
+    });
+    assert.equal(
+      verifyN7Promotion({
+        ...base,
+        commitMessage: goodMsg,
+        checkpoint: cpWrongAttempt,
+        checkpointText: JSON.stringify(cpWrongAttempt),
+        actualAttemptBranch: actualAttempt,
+        actualCanonicalBranch: actualCanonical,
+      }).decision,
+      "ATTEMPT_BRANCH_MISMATCH_REJECTED",
+    );
+    const cpWrongCanonical = sampleCp({
+      fencing: { ...cp.fencing, canonical_target_branch: "main" },
+    });
+    assert.equal(
+      verifyN7Promotion({
+        ...base,
+        commitMessage: goodMsg,
+        checkpoint: cpWrongCanonical,
+        checkpointText: JSON.stringify(cpWrongCanonical),
+        actualAttemptBranch: actualAttempt,
+        actualCanonicalBranch: actualCanonical,
+      }).decision,
+      "CANONICAL_BRANCH_MISMATCH_REJECTED",
     );
     const secretCp = JSON.stringify({ ...cp, note: "ghp_abcdefghijklmnopqrstuvwxyz123456" });
     assert.equal(validateToolchainCheckpoint(JSON.parse(secretCp)).ok, false);
@@ -454,16 +486,22 @@ async function main() {
     const dir = fs.mkdtempSync(path.join(outDir, "cp-release-"));
     const statePath = path.join(dir, "coord.json");
     const mod = path.join(ROOT, "lib/checkpoint.mjs");
+    const heldMarker = path.join(dir, "holder-ready.txt");
     const holder = spawn(
       process.execPath,
       [
         "-e",
-        `import { acquireCheckpointLock } from ${JSON.stringify(mod)}; const r=acquireCheckpointLock(process.env.S); if(!r.ok)process.exit(4); setInterval(()=>{},1e9);`,
+        `import fs from "node:fs"; import { acquireCheckpointLock } from ${JSON.stringify(mod)}; const r=acquireCheckpointLock(process.env.S); if(!r.ok)process.exit(4); fs.writeFileSync(process.env.H, "1"); setInterval(()=>{},1e9);`,
       ],
-      { env: { ...process.env, S: statePath }, detached: true, stdio: "ignore" },
+      { env: { ...process.env, S: statePath, H: heldMarker }, detached: true, stdio: "ignore" },
     );
     holder.unref();
-    await new Promise((r) => setTimeout(r, 100));
+    const waitStart = Date.now();
+    while (!fs.existsSync(heldMarker)) {
+      if (Date.now() - waitStart > 5000) break;
+      await new Promise((r) => setTimeout(r, 15));
+    }
+    assert.ok(fs.existsSync(heldMarker), "holder readiness handshake");
     const rel = releaseCheckpointLock(statePath);
     assert.equal(rel.released, false);
     assert.ok(rel.reason === "no_lock_held_in_process" || rel.reason === "not_lock_owner");
@@ -747,6 +785,71 @@ async function main() {
     });
     assert.equal(bad.decision, "REJECTED");
     assert.deepEqual(fs.readFileSync(statePath), before);
+  });
+
+  await test("R6 symlink lock/state paths rejected", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-symlink-"));
+    const realState = path.join(dir, "real.json");
+    const linkState = path.join(dir, "link.json");
+    fs.symlinkSync(realState, linkState);
+    const r = assertCheckpointRealPaths(linkState);
+    assert.equal(r.ok, false);
+    assert.equal(r.reason, "symlink_path_rejected");
+    assert.equal(acquireCheckpointLock(linkState).ok, false);
+  });
+
+  await test("R6 legacy 0444 state replaced stays mode 0600", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-legacy-mode-"));
+    const statePath = path.join(dir, "coord.json");
+    fs.writeFileSync(statePath, '{"active_lease_id":"lease-a","active_fence_epoch":1}\n', { mode: 0o444 });
+    const r = mintCoordinatorState({
+      statePath,
+      fenceEpoch: 2,
+      leaseId: "lease-b",
+      requiredLease: "lease-a",
+      wpId: "B2-W0-LOCKFIX",
+    });
+    assert.equal(r.decision, "ACCEPTED");
+    assert.equal(fs.statSync(statePath).mode & 0o777, 0o600);
+  });
+
+  await test("R6 missing active lease blocks rotation on existing state", async () => {
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-no-active-lease-"));
+    const statePath = path.join(dir, "coord.json");
+    fs.writeFileSync(statePath, '{"active_fence_epoch":1,"events":[]}\n');
+    const r = mintCoordinatorState({
+      statePath,
+      fenceEpoch: 2,
+      leaseId: "lease-b",
+      wpId: "B2-W0-LOCKFIX",
+    });
+    assert.equal(r.decision, "REJECTED");
+    assert.equal(r.reason, "missing_active_lease");
+  });
+
+  await test("R6 atomic write durability unknown still reports committed mint", async () => {
+    resetCheckpointLockTestHooks();
+    const dir = fs.mkdtempSync(path.join(outDir, "cp-dur-unk-"));
+    const statePath = path.join(dir, "coord.json");
+    setCheckpointLockTestHooks({ parentFsyncFail: true });
+    const r = mintCoordinatorState({
+      statePath,
+      fenceEpoch: 1,
+      leaseId: "lease-dur-a",
+      wpId: "B2-W0-LOCKFIX",
+    });
+    resetCheckpointLockTestHooks();
+    assert.equal(r.decision, "ACCEPTED");
+    assert.equal(r.write?.committed, true);
+    assert.equal(r.write?.durability, "unknown");
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8"));
+    assert.equal(parsed.active_fence_epoch, 1);
+  });
+
+  await test("R6 flock unlock propagates native errno", async () => {
+    const r = flockUnlockExclusive(-1);
+    assert.equal(r.ok, false);
+    assert.ok(typeof r.errno === "number");
   });
 
   await test("gm-poc governance writer uses hardened lock", async () => {

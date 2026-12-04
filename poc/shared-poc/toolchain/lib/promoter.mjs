@@ -26,6 +26,8 @@ export function promoterGate({
   supersededEpochs,
   hygiene,
   canonical,
+  actualAttemptBranch,
+  actualCanonicalBranch,
 }) {
   const checks = [];
   const add = (id, pass, code) => checks.push({ id, pass, code: pass ? "OK" : code });
@@ -55,6 +57,20 @@ export function promoterGate({
     hygiene?.allowed === true,
     "HYGIENE_REJECTED",
   );
+  if (typeof actualAttemptBranch === "string" && actualAttemptBranch.length > 0) {
+    add(
+      "9_checkpoint_attempt_branch_matches_actual",
+      checkpoint?.fencing?.attempt_branch === actualAttemptBranch,
+      "ATTEMPT_BRANCH_MISMATCH_REJECTED",
+    );
+  }
+  if (typeof actualCanonicalBranch === "string" && actualCanonicalBranch.length > 0) {
+    add(
+      "10_checkpoint_canonical_branch_matches_actual",
+      checkpoint?.fencing?.canonical_target_branch === actualCanonicalBranch,
+      "CANONICAL_BRANCH_MISMATCH_REJECTED",
+    );
+  }
 
   const failed = checks.find((c) => !c.pass);
   return { decision: failed ? failed.code : "PROMOTED", checks, trailers };
@@ -69,6 +85,8 @@ export function verifyN7Promotion({
   activeWpId,
   activeRunId,
   canonical,
+  actualAttemptBranch,
+  actualCanonicalBranch,
 }) {
   const gate = preCommitGate({ checkpointText, commitMessage });
   const hygiene = { allowed: gate.allowed, checkpoint_scan: gate.checkpoint_scan, commit_message_scan: gate.commit_message_scan };
@@ -82,5 +100,7 @@ export function verifyN7Promotion({
     supersededEpochs: checkpoint?.fencing?.superseded_epochs ?? [],
     hygiene,
     canonical: canonical ?? { headSha: null, expectedOldSha: null },
+    actualAttemptBranch,
+    actualCanonicalBranch,
   });
 }

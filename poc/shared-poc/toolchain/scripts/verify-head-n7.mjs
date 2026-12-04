@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { verifyN7Promotion } from "../lib/promoter.mjs";
-import { validateToolchainCheckpoint } from "../lib/checkpoint.mjs";
+import { validateLockfixCheckpoint, validateToolchainCheckpoint } from "../lib/checkpoint.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(ROOT, "../../..");
@@ -14,24 +14,38 @@ const LEASE_ID = process.env.SUNTORY_LEASE_ID ?? "lease-e3-e3defeda6de4";
 const FENCE_EPOCH = Number(process.env.SUNTORY_FENCE_EPOCH ?? 3);
 
 const commitMessage = execFileSync("git", ["-C", REPO, "log", "-1", "--format=%B"], { encoding: "utf8" });
-const cpPath = path.join(ROOT, "checkpoints/cp-selftest.json");
+const actualAttemptBranch = execFileSync("git", ["-C", REPO, "rev-parse", "--abbrev-ref", "HEAD"], {
+  encoding: "utf8",
+}).trim();
+const actualCanonicalBranch = process.env.SUNTORY_CANONICAL_BRANCH ?? "chore/r2-poc-toolchain";
+const cpRel = process.env.SUNTORY_CHECKPOINT_PATH ?? "checkpoints/cp-selftest.json";
+const cpPath = path.join(ROOT, cpRel);
 const checkpoint = JSON.parse(fs.readFileSync(cpPath, "utf8"));
 const checkpointText = JSON.stringify(checkpoint);
 
-const cpOk = validateToolchainCheckpoint(checkpoint);
+const validate =
+  checkpoint.wp_id === "B2-W0-LOCKFIX" ? validateLockfixCheckpoint : validateToolchainCheckpoint;
+const cpOk = validate(checkpoint);
 if (!cpOk.ok) {
   console.error("CHECKPOINT_INVALID", cpOk.errors);
   process.exit(1);
 }
 
+const activeEpoch = Number(process.env.SUNTORY_FENCE_EPOCH ?? checkpoint.fencing?.fence_epoch);
+const activeLease = process.env.SUNTORY_LEASE_ID ?? checkpoint.fencing?.lease_id;
+const activeWpId = checkpoint.wp_id;
+const activeRunId = process.env.SUNTORY_RUN_ID ?? checkpoint.fencing?.owner_run_id;
+
 const promo = verifyN7Promotion({
   checkpointText,
   commitMessage,
   checkpoint,
-  activeEpoch: FENCE_EPOCH,
-  activeLease: LEASE_ID,
-  activeWpId: "B2-W0-TOOLCHAIN",
-  activeRunId: OWNER_RUN_ID,
+  activeEpoch,
+  activeLease,
+  activeWpId,
+  activeRunId,
+  actualAttemptBranch,
+  actualCanonicalBranch,
 });
 
 console.log(JSON.stringify({ decision: promo.decision, checks: promo.checks }, null, 2));

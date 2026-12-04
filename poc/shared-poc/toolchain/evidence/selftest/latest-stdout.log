@@ -24,6 +24,11 @@ PASS checkpoint lock and state files stay mode 0600 under umask 022
 PASS checkpoint lock missing lease rejected before write
 PASS checkpoint lock rename failure rolls back state bytes
 PASS checkpoint lock mint failure leaves prior state bytes intact
+PASS R6 symlink lock/state paths rejected
+PASS R6 legacy 0444 state replaced stays mode 0600
+PASS R6 missing active lease blocks rotation on existing state
+PASS R6 atomic write durability unknown still reports committed mint
+PASS R6 flock unlock propagates native errno
 PASS gm-poc governance writer uses hardened lock
 PASS lockfix checkpoint schema valid
 PASS bounded server start/stop without pgrep -f
@@ -37,4 +42,4 @@ PASS tarball boundary on real poc.5
 PASS packed npm and pnpm consumer install
 PASS Round 1 SP-01/05/08 parity
 PASS deterministic user inventory
-SUMMARY passed=39 failed=0
+SUMMARY passed=44 failed=0
