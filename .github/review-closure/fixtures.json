@@ -1,0 +1,2021 @@
+[
+  {
+    "name": "positive: verified current-head approvals and no findings",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "REVIEW_EVIDENCE_PASS"
+  },
+  {
+    "name": "skipped check",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "skipped",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "BOT_CHECK_NOT_SUCCESS"
+  },
+  {
+    "name": "neutral check",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "neutral",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "BOT_CHECK_NOT_SUCCESS"
+  },
+  {
+    "name": "pending newest rerun",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 99,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": null,
+          "status": "in_progress"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "BOT_CHECK_NOT_SUCCESS"
+  },
+  {
+    "name": "wrong app",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 1,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "BOT_CHECK_NOT_SUCCESS"
+  },
+  {
+    "name": "forged Devin identity",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 1
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "BOT_CHECK_NOT_SUCCESS"
+  },
+  {
+    "name": "stale review",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "BOT_LATEST_REVIEW_NOT_POSITIVE"
+  },
+  {
+    "name": "dismissed review",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "DISMISSED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "BOT_LATEST_REVIEW_NOT_POSITIVE"
+  },
+  {
+    "name": "Devin positive prefix with new finding",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->\nBug still open",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "BOT_LATEST_REVIEW_NOT_POSITIVE"
+  },
+  {
+    "name": "unresolved thread",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [
+        {
+          "id": "T",
+          "complete": true,
+          "resolved": false,
+          "comments": [
+            {
+              "id": "C",
+              "actor": {
+                "login": "coderabbitai[bot]",
+                "id": 136622811
+              }
+            }
+          ]
+        }
+      ],
+      "issueComments": []
+    },
+    "expected": "UNRESOLVED_THREAD"
+  },
+  {
+    "name": "author self-resolve",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [
+        {
+          "id": "T",
+          "complete": true,
+          "resolved": true,
+          "resolvedBy": {
+            "login": "author",
+            "id": 5
+          },
+          "comments": [
+            {
+              "id": "C",
+              "actor": {
+                "login": "coderabbitai[bot]",
+                "id": 136622811
+              }
+            }
+          ]
+        }
+      ],
+      "issueComments": []
+    },
+    "expected": "BOT_THREAD_NOT_BOT_CONFIRMED"
+  },
+  {
+    "name": "bot-resolved thread and current review",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [
+        {
+          "id": "T",
+          "complete": true,
+          "resolved": true,
+          "resolvedBy": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "comments": [
+            {
+              "id": "C",
+              "actor": {
+                "login": "coderabbitai[bot]",
+                "id": 136622811
+              }
+            }
+          ]
+        }
+      ],
+      "issueComments": []
+    },
+    "expected": "REVIEW_EVIDENCE_PASS"
+  },
+  {
+    "name": "outdated thread not resolved",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [
+        {
+          "id": "T",
+          "complete": true,
+          "resolved": false,
+          "outdated": true,
+          "comments": [
+            {
+              "actor": {
+                "login": "sourcery-ai[bot]",
+                "id": 58596630
+              }
+            }
+          ]
+        }
+      ],
+      "issueComments": []
+    },
+    "expected": "UNRESOLVED_THREAD"
+  },
+  {
+    "name": "mass-resolve command",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": [
+        {
+          "id": 7,
+          "actor": {
+            "login": "author",
+            "id": 5
+          },
+          "body": "@sourcery-ai resolve"
+        }
+      ]
+    },
+    "expected": "MASS_RESOLUTION_COMMAND"
+  },
+  {
+    "name": "unclassified standalone bot comment",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": [
+        {
+          "id": 7,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "body": "Finding outside review thread"
+        }
+      ]
+    },
+    "expected": "UNCLASSIFIED_BOT_COMMENT"
+  },
+  {
+    "name": "unclassified historical review",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 0,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "CHANGES_REQUESTED",
+          "body": "non-inline finding",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "UNCLASSIFIED_REVIEW_BODY"
+  },
+  {
+    "name": "missing pagination",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": false,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "INCOMPLETE_OR_CHANGED_EVIDENCE"
+  },
+  {
+    "name": "changed snapshot",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": false,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "INCOMPLETE_OR_CHANGED_EVIDENCE"
+  },
+  {
+    "name": "incomplete thread",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [
+        {
+          "id": "T",
+          "complete": false,
+          "comments": []
+        }
+      ],
+      "issueComments": []
+    },
+    "expected": "THREAD_EVIDENCE_INCOMPLETE"
+  },
+  {
+    "name": "wrong main source",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "main",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "MAIN_REQUIRES_SAME_REPO_DEV"
+  },
+  {
+    "name": "fork named dev",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "dev",
+        "headRepository": "fork/Suntory",
+        "baseRef": "main",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "MAIN_REQUIRES_SAME_REPO_DEV"
+  },
+  {
+    "name": "same repo dev to main",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "dev",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "main",
+        "state": "open",
+        "draft": false
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "REVIEW_EVIDENCE_PASS"
+  },
+  {
+    "name": "draft",
+    "snapshot": {
+      "pr": {
+        "repository": "Skyline-Gazer/Suntory",
+        "number": 42,
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headRef": "feature/example",
+        "headRepository": "Skyline-Gazer/Suntory",
+        "baseRef": "dev",
+        "state": "open",
+        "draft": true
+      },
+      "complete": true,
+      "stable": true,
+      "checks": [
+        {
+          "id": 1,
+          "context": "CodeRabbit",
+          "app": 347564,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        },
+        {
+          "id": 2,
+          "context": "Sourcery review",
+          "app": 48477,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success",
+          "status": "completed"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 3,
+          "context": "Devin Review",
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "result": "success"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "actor": {
+            "login": "coderabbitai[bot]",
+            "id": 136622811
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 2,
+          "actor": {
+            "login": "sourcery-ai[bot]",
+            "id": 58596630
+          },
+          "state": "APPROVED",
+          "body": "",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": 3,
+          "actor": {
+            "login": "devin-ai-integration[bot]",
+            "id": 158243242
+          },
+          "state": "COMMENTED",
+          "body": "## ✅ Devin Review: No Issues Found\n\nDevin Review analyzed this PR and found no bugs or issues to report.\n\n<!-- devin-review-badge-begin -->\n<a href=\"https://app.devin.ai/review/skyline-gazer/suntory/pull/42\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->\n\n<!-- devin-review-summary -->",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "threads": [],
+      "issueComments": []
+    },
+    "expected": "INVALID_PR_SCOPE"
+  }
+]
