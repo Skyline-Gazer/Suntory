@@ -1,0 +1,21 @@
+# Centralized reclaimable engineering scratch policy (D1)
+version = 1
+
+[storage]
+centralized_tmp_root = "~/workspace/tmp"
+required_fstype = "ext4"
+same_device_as_home = true
+
+[storage.exclusions]
+# Never place these inside wipeable ~/workspace/tmp:
+forbidden_classes = [
+  "persistent_package_stores",
+  "credentials_and_tokens",
+  "unique_unpushed_git_objects",
+  "required_evidence_bundles",
+]
+
+[multica]
+workspaces_root = "~/multica_workspaces"
+require_tmpdir_env = "~/workspace/tmp"
+auto_whole_dir_delete = false  # D3: forbidden when Native GC mutex is unproven

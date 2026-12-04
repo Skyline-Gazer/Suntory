@@ -1,0 +1,29 @@
+# DevBox shared-environment policy.
+#
+# Read by devbox-install and devbox-clean.  Native package managers are the
+# default for every project; Bun GVS is opt-in per project and only while the
+# recorded lockfile fingerprint still matches.
+version = 1
+
+[install]
+default_backend = "native"
+# Serialises bun installs so parallel agents cannot corrupt the shared store.
+store_lock = "~/.bun/install/cache/.devbox-install.lock"
+space_warn_pct = 85
+space_refuse_pct = 95
+
+[install.projects."Skyline-Gazer/folixel"]
+# Local development backend only.  Production CI keeps `npm ci`.
+gvs = "enabled"
+lockfile = "package-lock.json"
+# Exactly the two paths folixel resolves from its own root without declaring
+# them as dependencies.  Both are proven load-bearing; nothing else is hoisted.
+public_hoist_pattern = ["tailwindcss", "@vitejs/plugin-react"]
+
+[clean]
+roots = ["~/workspace"]
+agent_worktree_roots = ["~/.gemini/antigravity-cli/worktrees"]
+# Ignored artifacts above this size are reported, never removed silently.
+ignored_artifact_warn_bytes = 52428800
+# Refuse to touch a worktree younger than this (seconds) - a build may be starting.
+min_idle_seconds = 600

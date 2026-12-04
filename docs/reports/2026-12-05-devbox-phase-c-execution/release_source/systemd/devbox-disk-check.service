@@ -1,0 +1,9 @@
+[Unit]
+Description=DevBox disk & tmpfs usrquota pressure probe (report/alert only, never deletes)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/devbox-disk-check
+SuccessExitStatus=0 10 11 12
+StandardOutput=journal
+StandardError=journal

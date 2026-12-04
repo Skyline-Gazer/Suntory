@@ -1,0 +1,35 @@
+{
+  "name": "devbox-shared-env-v2",
+  "phase": "PHASE_C_AUTHORIZED_COMPONENT_DEPLOYMENT",
+  "baseline_report_sha": "68c5eaac6fe71dae61f7f446d1da641dafde2e3f",
+  "phase_a_baseline_sha": "79c7ee64b7f9b18495896f1a2a15f49f6a741829",
+  "qualified_host_toolchain": {
+    "node": "v24.22.3",
+    "node_abi": "137",
+    "npm": "11.19.1",
+    "bun": "1.4.4",
+    "pnpm_tested_versions": [
+      "10.34.9",
+      "11.28.2",
+      "12.23.0"
+    ],
+    "multica": "0.14.1 (49e38a0be)"
+  },
+  "suntory_package_manager_reconciliation": {
+    "fixed_github_baseline_origin_main": "pnpm@12.23.0",
+    "fixed_github_baseline_engines_node": ">=22.23.4",
+    "local_working_tree_head_923da07e": "pnpm@11.28.2",
+    "local_working_tree_engines_node": ">=26.13.0"
+  },
+  "authorization_lock": "HOST_DEPLOY_AND_CLEANUP_LOCKED",
+  "dispatch_sha": "91bda59bab30bebb73d6d6d10531775df573d37d",
+  "phase_b_delivery_sha": "9da7dda0ee0ba1ae57eda5e10ec5ef9ed4fe4ef2",
+  "phase_b_v4_source_sha": "c6056cad7f6ce655531820b87f99db75a7539b5a",
+  "authorization_scope": {
+    "C1_disk_check": "AUTHORIZED_LIMITED_DEPLOYMENT",
+    "C2_install": "AUTHORIZED_LIMITED_EXPLICIT_ENTRYPOINT_NO_REINSTALL",
+    "C3_clean": "AUTHORIZED_NON_DESTRUCTIVE_DRY_RUN_GUARD_ONLY",
+    "C5_multica_staging": "ISOLATED_ZERO_PAID_USAGE_NON_GATING",
+    "C6_lifecycle": "DEFERRED_LOCKED"
+  }
+}
