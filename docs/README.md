@@ -1,6 +1,6 @@
 # 工程文档索引
 
-本目录是 Suntory 的权威工程文档：每个主题一个文件，产品与工程规范描述当前代码库的真实行为；案例研究单独标明历史证据、设计讨论与未验证结论。上游遗留的 `code-groups.md` 与 `README.ja.md` / `README.ko.md` / `README.zh-TW.md` 原样保留。
+本目录是 Suntory 的权威工程文档：每个主题一个文件，只描述当前代码库的真实行为。上游遗留的 `code-groups.md` 与 `README.ja.md` / `README.ko.md` / `README.zh-TW.md` 原样保留。
 
 | 文档 | 主题 |
 | --- | --- |
@@ -14,7 +14,6 @@
 | [`ci.md`](ci.md) | CI：工作流矩阵、当前触发状态、测试 |
 | [`asset-provenance.md`](asset-provenance.md) | 资产来源与许可：第三方库、字体、演示素材的核对结果与分发闸门 |
 | [`code-groups.md`](code-groups.md) | 代码块分组语法专项（上游遗留） |
-| [`case-studies/n7-requirement-driven-architecture.md`](case-studies/n7-requirement-driven-architecture.md) | 工程案例：任务级故障隔离、需求前提审查、术语精确性与 TDD |
 
 入口：根目录 [`AGENTS.md`](../AGENTS.md)（按任务类型选文档）、[`CLAUDE.md`](../CLAUDE.md)（速览）、[`README.md`](../README.md)（产品介绍）。
 
