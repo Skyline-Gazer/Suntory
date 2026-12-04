@@ -13,6 +13,8 @@ flowchart LR
 
 原生 CLI/API 已够用的 client 优先直连；网关为 MCP 兼容、独立 downstream token、project scoping、短响应与引用交付。Worker 使用独立 upstream PAT，不将 OAuth token 转发 upstream。不负责 scheduler、模型调用、写入、状态事件订阅。
 
+**范围裁决（2026-12-04）：** OAuth 客户端隔离与可复现部署加固已转入 [Multica-MCP #4 — DEFERRED / TODO](https://github.com/Skyline-Gazer/Multica-MCP/issues/4)。属于独立适配器项目，不是 Suntory V3 本轮审核、试点或产品交付的新硬前置。风险仍开放，以下限制只约束适配器自身的部署与资格，不授权修改现有连接。
+
 ## 1. 部署与密钥
 
 **部署安全限制（PR #44 审查补充，未修复适配器代码）：** 适配器固定 commit `b48e560ac921f37d2a62cac0ef287bd4a34e34ff` 的 README 将 committed dependency lockfile 列为未完成，Git tree 未见锁文件。因此现有 deploy button / mutable main / npm install 仅作历史或无真实凭据的开发说明，不作为可信生产部署流程。新部署或更新前，先在适配器独立仓库审查并固定不可变源码 commit，生成并审核、提交 lockfile，验证依赖来源及 integrity；在干净环境用 `npm ci` 强制锁文件，运行 package.json 中的 test/build/test:runtime/test:mcp-runtime，确认实际部署对应已审查 SHA 与构建产物。只有这些前置满足后才允许配置真实 secret 和发布；缺锁文件、完整性或来源不明则停止。现有部署不重建或覆盖密钥；本报告不授权新部署。四个必需 secret：
