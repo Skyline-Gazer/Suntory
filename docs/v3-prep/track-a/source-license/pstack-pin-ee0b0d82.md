@@ -9,7 +9,7 @@
 | Root license | MIT — `pstack/LICENSE` blob `6b5400237fdf6545be0b8fae370d6f2fcff8fb25` |
 | Copyright | Copyright 2026 Lauren Tan（LICENSE 原文） |
 
-**Closure 规则**：凡 Trim/Adapt 进 Suntory V3 角色包的文件，须在本表或子表有 `blob_sha` + `license` 行；无闭合的行标 **PENDING**，不得标“全量完成”。
+**Closure 规则**：凡 Trim/Adapt 进 Suntory V3 角色包的文件，须在本表或子表有 `blob_sha` + `license` 行；无闭合的行标 **PENDING**，不得标“全量完成”。**禁止 wholesale** 导入 pin 全树；PENDING / 未选入行不得进入 import 范围（见下表「未选入」类别）。
 
 ## 根与元数据（已闭合）
 

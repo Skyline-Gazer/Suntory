@@ -12,4 +12,14 @@
 | pstack 源/许可清单 | [`source-license/pstack-pin-ee0b0d82.md`](source-license/pstack-pin-ee0b0d82.md) |
 | 交付校验和 | [`SHA256SUMS`](SHA256SUMS) |
 
+## 校验（manifest cwd）
+
+`SHA256SUMS` 内路径相对于 **本目录** `docs/v3-prep/track-a/`。须在 manifest 所在目录执行（fail-closed）：
+
+```bash
+cd docs/v3-prep/track-a && set -o pipefail && sha256sum -c SHA256SUMS
+```
+
+勿在仓库根目录直接 `sha256sum -c docs/v3-prep/track-a/SHA256SUMS`（会按根路径解析相对项而报缺失）。
+
 设计背景（只读，报告分支 `docs/multica-suntory-v3-review-2026-12-04`）：[10_Role_Skills](https://github.com/Skyline-Gazer/Suntory/blob/docs/multica-suntory-v3-review-2026-12-04/docs/reports/2026-12-04-multica-suntory-v3/10_Role_Skills.md)、[06_LOCKFIX_Forensics](https://github.com/Skyline-Gazer/Suntory/blob/docs/multica-suntory-v3-review-2026-12-04/docs/reports/2026-12-04-multica-suntory-v3/06_LOCKFIX_Forensics.md)。

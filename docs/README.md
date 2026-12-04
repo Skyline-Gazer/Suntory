@@ -13,6 +13,7 @@
 | [`conventions.md`](conventions.md) | 约定：代码风格、命名、滚动性能、提交规范 |
 | [`ci.md`](ci.md) | CI：工作流矩阵、当前触发状态、测试 |
 | [`asset-provenance.md`](asset-provenance.md) | 资产来源与许可：第三方库、字体、演示素材的核对结果与分发闸门 |
+| [`v3-prep/track-a/README.md`](v3-prep/track-a/README.md) | V3 准备轨 A（THEB-46）：verify-lockfix 技能、Lane 治理、pstack 源/许可清单 |
 | [`code-groups.md`](code-groups.md) | 代码块分组语法专项（上游遗留） |
 
 入口：根目录 [`AGENTS.md`](../AGENTS.md)（按任务类型选文档）、[`CLAUDE.md`](../CLAUDE.md)（速览）、[`README.md`](../README.md)（产品介绍）。

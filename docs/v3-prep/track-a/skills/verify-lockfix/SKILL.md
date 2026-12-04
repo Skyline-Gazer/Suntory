@@ -10,7 +10,7 @@ description: Builder 角色 — LOCKFIX checkpoint/flock/N7 有界修复与可�
 ## 启动前读回
 
 1. GH #15 / THEB-38 最新 authority comment；OPEN PR [#40](https://github.com/Skyline-Gazer/Suntory/pull/40) / [#43](https://github.com/Skyline-Gazer/Suntory/pull/43) exact HEAD。
-2. `cp-lockfix.json`：`fence_epoch`、`lease_id`、`owner_run_id`、`attempt_branch`、`baseline_sha`。
+2. `cp-lockfix.json`：`fence_epoch`、`lease_id`、`owner_run_id`、`attempt_branch`、`baseline_sha`、**`canonical_target_branch`**、**fix pin SHA**（须与 authority 元组一致，不得自洽裁剪）。
 3. [`lane-governance.md`](../../governance/lane-governance.md) — Lane 边界与 test-first。
 
 ## 锁竞争时序清单
@@ -56,22 +56,35 @@ description: Builder 角色 — LOCKFIX checkpoint/flock/N7 有界修复与可�
 
 ## 禁止项
 
+全 Lane scratch / Run-ID / wholesale 等禁令以 [`lane-governance.md` §禁止项（全 Lane）](../../governance/lane-governance.md#禁止项全-lane) 为单一来源；本技能不重复维护。
+
 - 在交付评论或 commit message 中自称 **`REVIEW_PASS`** / 未授权的 **`PROMOTED`**。
 - 硬编码 “FIXED” 文案代替 selftest/log 证据。
-- 写入与 checkpoint 无关的 scratch（拼写错目录、绝对路径进 state）。
-- 用 issue id 填充 `Run-ID` trailer。
 
 ## N7 checkpoint / trailer 证据
 
+**前置**：`poc/shared-poc/toolchain` 仅存在于 LOCKFIX **attempt branch** checkout（如 PR #40 / #43 的 exact HEAD），`dev` 或本 Track A 文档分支 alone 无此树。先 `git fetch` + checkout attempt ref，再跑下列命令。
+
 ```bash
-cd poc/shared-poc/toolchain
-node scripts/run-selftest.mjs    # 期望全绿；保留 evidence/selftest/latest-stdout.log
-node scripts/run-parity.mjs
-node scripts/regen-sha256sums.mjs && sha256sum -c evidence/SHA256SUMS
-node scripts/verify-head-n7.mjs   # 在独立 checkout 的 exact HEAD 上跑
+set -euo pipefail
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+TOOLCHAIN_ROOT="${REPO_ROOT}/poc/shared-poc/toolchain"
+test -d "${TOOLCHAIN_ROOT}/scripts" || {
+  echo "toolchain missing: checkout LOCKFIX attempt branch (PR #40/#43 exact HEAD) first" >&2
+  exit 1
+}
+cd "${TOOLCHAIN_ROOT}"
+
+# selftest：stdout 入库前须 hygiene（脱敏绝对路径、token/secret 样模式）；无法安全移除则不得写入 evidence。
+node scripts/run-selftest.mjs &&
+node scripts/run-parity.mjs &&
+sha256sum -c evidence/SHA256SUMS &&
+node scripts/verify-head-n7.mjs
 ```
 
-Commit trailers 示例键：`Suntory-WP-ID`、`Fence-Epoch`、`Lease-ID`、`Run-ID`（**Multica run UUID**）。`verifyN7Promotion` 负例须覆盖 wrong lease、wrong epoch、wrong WP、wrong run、wrong attempt branch。
+已提交 `evidence/SHA256SUMS` **先** pristine verify（上式）；仅在有意的证据变更后单独跑 `node scripts/regen-sha256sums.mjs` 并再次提交 manifest，**禁止**在 verify 前 regen 掩盖篡改。
+
+Commit trailers 示例键：`Suntory-WP-ID`、`Fence-Epoch`、`Lease-ID`、`Run-ID`（**Multica run UUID**）。`verifyN7Promotion` 负例须覆盖 wrong lease、wrong epoch、wrong WP、wrong run、wrong attempt branch、**mismatched `canonical_target_branch`**、**mismatched fix pin SHA**。
 
 ## 交付
 

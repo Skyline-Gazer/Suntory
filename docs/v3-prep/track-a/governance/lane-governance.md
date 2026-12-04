@@ -16,7 +16,7 @@
 
 1. **G0 Ready**：读 frozen checkpoint / authority comment；确认 attempt branch、lease、owner run、baseline SHA。
 2. **Deck**：增补或跑通确定性夹具（`checkpoint-lock-d1.mjs`、`checkpoint-lock-d2.mjs`、`checkpoint-lock-3contender.mjs`、rename 边界注入）**再**改 `checkpoint.mjs`。
-3. **G1 In Progress**：`node poc/shared-poc/toolchain/scripts/run-selftest.mjs` + `run-parity.mjs`；pristine `SHA256SUMS` verify；记录 **Multica run UUID** commit trailers。
+3. **G1 In Progress**（须在含 `poc/shared-poc/toolchain` 的 LOCKFIX attempt branch checkout 上）：`set -euo pipefail` 后 `node poc/shared-poc/toolchain/scripts/run-selftest.mjs && node poc/shared-poc/toolchain/scripts/run-parity.mjs && sha256sum -c poc/shared-poc/toolchain/evidence/SHA256SUMS`（**不**在 verify 前 `regen-sha256sums`）；selftest stdout 脱敏后才可归档；记录 **Multica run UUID** commit trailers。
 4. **G2 In Review**：独立 exact-head review；bot triage（见下）；Executor **不得**自称 `REVIEW_PASS`。
 5. **G3/G4**：单 authorized promoter + 经 Owner 的 acceptance；不得用 issue 关闭代替 gate PASS。
 
