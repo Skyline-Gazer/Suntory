@@ -6,6 +6,9 @@ on:
       - ci/r2-candidate-verification-base
       - fix/r2-wp-tax-id-legacy
       - fix/r2-wp-pagefind
+      - fix/r2-wp-config-diag-sec
+      - fix/r2-wp-surfaces-feeds-index
+      - fix/r2-wp-attach-contain
 
 permissions:
   contents: read
@@ -42,6 +45,12 @@ jobs:
               allowed=(poc/shared-poc/theme/src/taxonomy.js poc/shared-poc/theme/src/content-tree.js poc/shared-poc/theme/src/identity.js poc/shared-poc/theme/src/collections.js poc/shared-poc/theme/src/collections.d.ts poc/shared-poc/theme/src/legacy.js poc/shared-poc/scripts/tax-id-legacy-selftest.mjs) ;;
             fix/r2-wp-pagefind)
               allowed=(poc/shared-poc/theme/src/search-pagefind.js poc/shared-poc/scripts/pagefind-selftest.mjs) ;;
+            fix/r2-wp-config-diag-sec)
+              allowed=(poc/shared-poc/theme/src/config.js poc/shared-poc/theme/src/config.d.ts poc/shared-poc/theme/bin/cli.mjs poc/shared-poc/theme/src/server-boundary.js poc/shared-poc/c2/overrides/src/config.js poc/shared-poc/c2/overrides/src/config.d.ts poc/shared-poc/scripts/config-diag-selftest.mjs) ;;
+            fix/r2-wp-surfaces-feeds-index)
+              allowed=(poc/shared-poc/theme/src/publication.js poc/shared-poc/theme/src/paths.js poc/shared-poc/theme/src/respond.js poc/shared-poc/theme/src/data.js poc/shared-poc/theme/src/views/** poc/shared-poc/theme/src/routes/default/index-export.json.js poc/shared-poc/theme/src/routes/locale/[locale]/index-export.json.js poc/shared-poc/c2/overrides/src/respond.js poc/shared-poc/scripts/surfaces-selftest.mjs) ;;
+            fix/r2-wp-attach-contain)
+              allowed=(poc/shared-poc/theme/src/attachments.js poc/shared-poc/scripts/attachments-selftest.mjs) ;;
             *) echo "Unrecognized target" >&2; exit 1 ;;
           esac
           git diff --name-only --no-renames -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/r2-changed-paths"
@@ -49,7 +58,9 @@ jobs:
           while IFS= read -r -d '' path; do
             matched=false
             for permitted in "${allowed[@]}"; do
-              if [[ "$path" == "$permitted" ]]; then matched=true; break; fi
+              if [[ "$permitted" == *"/**" ]]; then
+              if [[ "$path" == "${permitted%/**}"/* ]]; then matched=true; break; fi
+            elif [[ "$path" == "$permitted" ]]; then matched=true; break; fi
             done
             if [[ "$matched" != true ]]; then
               printf 'Out of scope: %q\n' "$path" >&2
@@ -79,5 +90,14 @@ jobs:
             fix/r2-wp-pagefind)
               test -s scripts/pagefind-selftest.mjs
               node scripts/pagefind-selftest.mjs ;;
+            fix/r2-wp-config-diag-sec)
+              test -s scripts/config-diag-selftest.mjs
+              node scripts/config-diag-selftest.mjs ;;
+            fix/r2-wp-surfaces-feeds-index)
+              test -s scripts/surfaces-selftest.mjs
+              node scripts/surfaces-selftest.mjs ;;
+            fix/r2-wp-attach-contain)
+              test -s scripts/attachments-selftest.mjs
+              node scripts/attachments-selftest.mjs ;;
             *) exit 1 ;;
           esac
