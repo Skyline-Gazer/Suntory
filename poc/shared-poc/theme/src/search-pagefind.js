@@ -457,13 +457,13 @@ async function assertSafeToReplaceOutput(outputReal) {
 	}
 }
 
-async function recordPublishedManifest(outputReal) {
+async function writeStagedPublishedManifest(stageDir) {
 	if (selftestManifestPrepFailEnabled()) {
 		throw new PagefindHookError("PAGEFIND_INDEX_FAILED", "injected ownership manifest preparation failure (W1 self-test)");
 	}
-	const paths = (await walkRelativeFiles(outputReal)).filter((relative) => relative !== PUBLISHED_MANIFEST_FILENAME);
+	const paths = await walkRelativeFiles(stageDir);
 	await writeFile(
-		path.join(outputReal, PUBLISHED_MANIFEST_FILENAME),
+		path.join(stageDir, PUBLISHED_MANIFEST_FILENAME),
 		`${JSON.stringify({ version: 1, paths }, null, 2)}\n`,
 		"utf8",
 	);
@@ -621,10 +621,10 @@ export async function runPagefind(rawOptions = {}) {
 			);
 		}
 
+		await writeStagedPublishedManifest(stageDir);
 		await assertSafeToReplaceOutput(outputReal);
 		await publishBundle(stageDir, outputReal, siteReal, options.logger);
 		stageDir = null; // the staged tree is now the published bundle
-		await recordPublishedManifest(outputReal);
 
 		const entryFile = path.join(outputReal, "pagefind-entry.json");
 		options.logger?.info?.(
