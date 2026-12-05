@@ -412,6 +412,28 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 	await writeSyntheticSite(declaredSite);
 	checkError(pm, "dependency.declared_not_installed.rejected", await hookError(declaredConsumer, declaredSite), "PAGEFIND_MISSING");
 
+	const parentWithCopy = await mkdtemp(path.join(privateRoot, `${pm}-parent-copy-`));
+	await writeFile(
+		path.join(parentWithCopy, "package.json"),
+		`${JSON.stringify({ name: "parent-with-pagefind-copy", private: true, type: "module" }, null, 2)}\n`,
+		"utf8",
+	);
+	const parentInstall = runPackageManager(pm, parentWithCopy);
+	checkTrue(pm, "dependency.parent_copy.install_succeeded", parentInstall.ok, parentInstall.ok ? "" : `exit ${parentInstall.status}`);
+	const orphanConsumer = await makeConsumerRoot(parentWithCopy, `${pm}-orphan-copy`, {
+		name: "orphan-declared-consumer",
+		private: true,
+		type: "module",
+		dependencies: { pagefind: PAGEFIND_VERSION },
+	});
+	const orphanSite = path.join(orphanConsumer, "dist");
+	await writeSyntheticSite(orphanSite);
+	const orphanError = await hookError(orphanConsumer, orphanSite);
+	checkError(pm, "dependency.unrelated_parent_copy.rejected", orphanError, "PAGEFIND_MISSING");
+	const parentMarker = path.join(parentWithCopy, "node_modules", "pagefind", "imported.marker");
+	checkTrue(pm, "dependency.unrelated_parent_copy.parent_unused", !existsSync(parentMarker));
+	checkTrue(pm, "dependency.unrelated_parent_copy.no_output", !existsSync(path.join(orphanSite, "_pagefind")));
+
 	// B3 — empty index measured from the generated index.
 	const ignoredSite = path.join(consumerDir, "dist-all-ignored");
 	await writeSyntheticSite(ignoredSite, { eligible: [], ignored: IGNORED_PAGES });
@@ -451,6 +473,44 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 	);
 	await rm(lockPath, { force: true });
 	checkTrue(pm, "publish.no_scratch_residue", (await scratchEntries(siteDir)).length === 0, (await scratchEntries(siteDir)).join(","));
+
+	const retrySite = path.join(consumerDir, "dist-retry");
+	await writeSyntheticSite(retrySite, { eligible: [["index.html", "en", "RETRYTOKEN page"]], ignored: [] });
+	await invokeHook(consumerDir, retrySite);
+	const retryOutput = path.join(retrySite, "_pagefind");
+	const retryDigestBefore = await digestTree(retryOutput);
+	const retrySentinel = await readFile(path.join(retrySite, "index.html"), "utf8");
+	process.env.SUNTORY_PAGEFIND_W1_TEST_ABORT_WRITE = "1";
+	const abortError = await hookError(consumerDir, retrySite);
+	delete process.env.SUNTORY_PAGEFIND_W1_TEST_ABORT_WRITE;
+	checkError(pm, "publish.abort_write.fails_closed", abortError, "PAGEFIND_INDEX_FAILED");
+	checkTrue(
+		pm,
+		"publish.abort_write.previous_index_unchanged",
+		JSON.stringify(await digestTree(retryOutput)) === JSON.stringify(retryDigestBefore),
+	);
+	checkTrue(pm, "publish.abort_write.site_sentinel_intact", (await readFile(path.join(retrySite, "index.html"), "utf8")) === retrySentinel);
+	checkTrue(pm, "publish.abort_write.no_scratch_residue", (await scratchEntries(retrySite)).length === 0, (await scratchEntries(retrySite)).join(","));
+	await invokeHook(consumerDir, retrySite);
+	checkTrue(pm, "publish.abort_write.retry_succeeds", existsSync(path.join(retryOutput, "pagefind-entry.json")));
+
+	const stageIoSite = path.join(consumerDir, "dist-stage-io");
+	await writeSyntheticSite(stageIoSite, { eligible: [["index.html", "en", "STAGEIOTOKEN page"]], ignored: [] });
+	await invokeHook(consumerDir, stageIoSite);
+	const stageIoOutput = path.join(stageIoSite, "_pagefind");
+	const stageIoDigestBefore = await digestTree(stageIoOutput);
+	process.env.SUNTORY_PAGEFIND_W1_TEST_STAGE_IO_ERROR = "1";
+	const stageIoError = await hookError(consumerDir, stageIoSite);
+	delete process.env.SUNTORY_PAGEFIND_W1_TEST_STAGE_IO_ERROR;
+	checkError(pm, "publish.stage_io_error.fails_closed", stageIoError, "PAGEFIND_INDEX_FAILED");
+	checkTrue(
+		pm,
+		"publish.stage_io_error.previous_index_unchanged",
+		JSON.stringify(await digestTree(stageIoOutput)) === JSON.stringify(stageIoDigestBefore),
+	);
+	checkTrue(pm, "publish.stage_io_error.no_scratch_residue", (await scratchEntries(stageIoSite)).length === 0, (await scratchEntries(stageIoSite)).join(","));
+	await invokeHook(consumerDir, stageIoSite);
+	checkTrue(pm, "publish.stage_io_error.retry_succeeds", existsSync(path.join(stageIoOutput, "pagefind-entry.json")));
 
 	// B5 — mandatory ignore markers survive custom exclude selectors.
 	const customSite = path.join(consumerDir, "dist-custom-selectors");
@@ -513,6 +573,38 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 			checkTrue(pm, "containment.absolute_outside.not_created", !existsSync(path.join(privateRoot, `outside-${pm}`)));
 		}
 	}
+
+	const bundleAssetSite = path.join(consumerDir, "dist-bundle-extra-asset");
+	await writeSyntheticSite(bundleAssetSite, { eligible: [["index.html", "en", "BUNDLEASSET page"]], ignored: [] });
+	await invokeHook(consumerDir, bundleAssetSite);
+	const bundleOutput = path.join(bundleAssetSite, "_pagefind");
+	const bundleDigestBefore = await digestTree(bundleOutput);
+	const extraAsset = path.join(bundleOutput, "extra-asset.dat");
+	await writeFile(extraAsset, "EXTRA-SENTINEL", "utf8");
+	const bundleSentinel = await readFile(path.join(bundleAssetSite, "index.html"), "utf8");
+	const bundleAssetError = await hookError(consumerDir, bundleAssetSite);
+	checkError(pm, "containment.existing_bundle_extra_asset.rejected", bundleAssetError, "PAGEFIND_OUTPUT_UNSAFE");
+	checkTrue(
+		pm,
+		"containment.existing_bundle_extra_asset.index_unchanged",
+		JSON.stringify(await digestTree(bundleOutput)) === JSON.stringify(bundleDigestBefore),
+	);
+	checkTrue(pm, "containment.existing_bundle_extra_asset.extra_preserved", (await fileContent(extraAsset)) === "EXTRA-SENTINEL");
+	checkTrue(pm, "containment.existing_bundle_extra_asset.site_sentinel_intact", (await readFile(path.join(bundleAssetSite, "index.html"), "utf8")) === bundleSentinel);
+	checkTrue(pm, "containment.existing_bundle_extra_asset.no_scratch", (await scratchEntries(bundleAssetSite)).length === 0, (await scratchEntries(bundleAssetSite)).join(","));
+
+	const fakeBundleSite = path.join(consumerDir, "dist-fake-bundle");
+	await writeSyntheticSite(fakeBundleSite, { eligible: [["index.html", "en", "FAKEBUNDLE page"]], ignored: [] });
+	const fakeOutput = path.join(fakeBundleSite, "_pagefind");
+	await mkdir(fakeOutput, { recursive: true });
+	await writeFile(
+		path.join(fakeOutput, "pagefind-entry.json"),
+		`${JSON.stringify({ version: "1.6.0", languages: { en: { page_count: 1 } } }, null, 2)}\n`,
+		"utf8",
+	);
+	await writeFile(path.join(fakeOutput, "orphan-only.dat"), "ORPHAN-SENTINEL", "utf8");
+	checkError(pm, "containment.fake_bundle_with_orphan.rejected", await hookError(consumerDir, fakeBundleSite), "PAGEFIND_OUTPUT_UNSAFE");
+	checkTrue(pm, "containment.fake_bundle_with_orphan.orphan_preserved", (await fileContent(path.join(fakeOutput, "orphan-only.dat"))) === "ORPHAN-SENTINEL");
 
 	// Ancestor containment is last: a defective hook would delete the consumer
 	// project, so no later assertion should depend on it.
