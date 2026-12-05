@@ -1,15 +1,22 @@
-== generate ==
-fixtures: 621 entries
-tree:     417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b
-fixtures declared: 142
-outcomes declared: 476
-authority refs:    108
-== validate ==
-PASS: 822/822 checks
-tree: 417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b
+== preflight + verify committed tree (read-only) ==
+PASS: 1204/1204 checks, failed=0, incomplete=0
+tree: 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+== negative self-tests (disposable copies) ==
+PASS	modified_fixture	FAIL baseline.tree: 85d032c821bd31e0c90720dc40aecd21cb006b69f6d06799cd04ddd52d7e7b7f == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+PASS	missing_fixture	FAIL baseline.tree: bc91a8c8017a4ec8f2565247fcf6576374eec01b7fdced2a590682033c7be9c7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+PASS	unexpected_fixture	FAIL baseline.tree: 47813a3c8e7216a14481e58b6ee17efabd0e61f1157249b7f27e6e0dee30de6e == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+PASS	changed_symlink	FAIL baseline.tree: 7b7fae7cfd31247934b71743925a467e476b23342defe7986f4b0cc391a233d7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+PASS	modified_outcomes	FAIL outcomes.rows: 503 == 502
+PASS	modified_manifest	FAIL manifest.rows: 162 == 161
+PASS	checksum_drift	FAIL baseline.sums: 1ab3d909178f031ee431f3b9f47e9a2d82ddc6d7c05bf133ccffa23077f80c01
+PASS	silent_repair	FAIL baseline.tree: 85d032c821bd31e0c90720dc40aecd21cb006b69f6d06799cd04ddd52d7e7b7f == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+PASS	baseline_tamper	FAIL baseline.tree: 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5 == 00003caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
+RESULT	PASS	9/9
 == checksums ==
 README.md: OK
+SYMLINKS.tsv: OK
 TREE-SHA256: OK
+author_fixtures.sh: OK
 authority/authority-rows.tsv: OK
 authority/owner-comments/7297642050.md: OK
 authority/owner-comments/7297679354.md: OK
@@ -36,7 +43,6 @@ fixtures/sites/attach-encoded/content/posts/encoded/index.md: OK
 fixtures/sites/attach-encoded/fixture.json: OK
 fixtures/sites/attach-encoded/outside.pdf: OK
 fixtures/sites/attach-encoded/suntory.yaml: OK
-fixtures/sites/attach-ok/content/posts/ok/alias.pdf: OK
 fixtures/sites/attach-ok/content/posts/ok/diagram.svg: OK
 fixtures/sites/attach-ok/content/posts/ok/index.md: OK
 fixtures/sites/attach-ok/content/posts/ok/notes.pdf: OK
@@ -49,12 +55,10 @@ fixtures/sites/attach-protected/suntory.yaml: OK
 fixtures/sites/attach-root-symlink/fixture.json: OK
 fixtures/sites/attach-root-symlink/real-content/posts/hello.md: OK
 fixtures/sites/attach-root-symlink/suntory.yaml: OK
-fixtures/sites/attach-symlink-in/content/posts/symlink-in/alias.pdf: OK
 fixtures/sites/attach-symlink-in/content/posts/symlink-in/index.md: OK
 fixtures/sites/attach-symlink-in/content/posts/symlink-in/real.pdf: OK
 fixtures/sites/attach-symlink-in/fixture.json: OK
 fixtures/sites/attach-symlink-in/suntory.yaml: OK
-fixtures/sites/attach-symlink-out/content/posts/symlink-out/escape.pdf: OK
 fixtures/sites/attach-symlink-out/content/posts/symlink-out/index.md: OK
 fixtures/sites/attach-symlink-out/fixture.json: OK
 fixtures/sites/attach-symlink-out/outside.pdf: OK
@@ -88,6 +92,9 @@ fixtures/sites/cjk-zh-ja/content/ja/posts/cjk-ja.md: OK
 fixtures/sites/cjk-zh-ja/content/zh/posts/cjk-zh.md: OK
 fixtures/sites/cjk-zh-ja/fixture.json: OK
 fixtures/sites/cjk-zh-ja/suntory.yaml: OK
+fixtures/sites/custom-content-root/fixture.json: OK
+fixtures/sites/custom-content-root/site-content/posts/custom-root.md: OK
+fixtures/sites/custom-content-root/suntory.yaml: OK
 fixtures/sites/diag-bad-cli-args/fixture.json: OK
 fixtures/sites/diag-bad-cli-args/suntory.yaml: OK
 fixtures/sites/diag-bad-yaml/content/posts/diag-post.md: OK
@@ -114,7 +121,6 @@ fixtures/sites/diag-missing-schema/suntory.yaml: OK
 fixtures/sites/diag-secret-literal/content/posts/diag-post.md: OK
 fixtures/sites/diag-secret-literal/fixture.json: OK
 fixtures/sites/diag-secret-literal/suntory.yaml: OK
-fixtures/sites/diag-symlink-content/content/posts/link.md: OK
 fixtures/sites/diag-symlink-content/content/real.md: OK
 fixtures/sites/diag-symlink-content/fixture.json: OK
 fixtures/sites/diag-symlink-content/suntory.yaml: OK
@@ -130,6 +136,10 @@ fixtures/sites/diag-unreadable/suntory.yaml: OK
 fixtures/sites/diag-uppercase-locale/content/posts/diag-post.md: OK
 fixtures/sites/diag-uppercase-locale/fixture.json: OK
 fixtures/sites/diag-uppercase-locale/suntory.yaml: OK
+fixtures/sites/feed-migration/content/en/posts/legacy-guid.md: OK
+fixtures/sites/feed-migration/fixture.json: OK
+fixtures/sites/feed-migration/legacy/rss.xml: OK
+fixtures/sites/feed-migration/suntory.yaml: OK
 fixtures/sites/legacy-protected/content/albums/legacy-gallery/cover.svg: OK
 fixtures/sites/legacy-protected/content/albums/legacy-gallery/metadata.json: OK
 fixtures/sites/legacy-protected/content/albums/legacy-gallery/originals/protected.pdf: OK
@@ -203,6 +213,18 @@ fixtures/sites/neg-tax-reserved/content/data/taxonomies.yaml: OK
 fixtures/sites/neg-tax-reserved/content/posts/tax.md: OK
 fixtures/sites/neg-tax-reserved/fixture.json: OK
 fixtures/sites/neg-tax-reserved/suntory.yaml: OK
+fixtures/sites/optional-off/content/posts/public.md: OK
+fixtures/sites/optional-off/fixture.json: OK
+fixtures/sites/optional-off/suntory.yaml: OK
+fixtures/sites/private-preview-default/content/posts/private-preview.md: OK
+fixtures/sites/private-preview-default/fixture.json: OK
+fixtures/sites/private-preview-default/suntory.yaml: OK
+fixtures/sites/private-preview-optin/content/posts/private-preview.md: OK
+fixtures/sites/private-preview-optin/fixture.json: OK
+fixtures/sites/private-preview-optin/suntory.yaml: OK
+fixtures/sites/removed-features/content/posts/public.md: OK
+fixtures/sites/removed-features/fixture.json: OK
+fixtures/sites/removed-features/suntory.yaml: OK
 fixtures/sites/router-a/content/data/taxonomies.yaml: OK
 fixtures/sites/router-a/content/en/posts/hello.md: OK
 fixtures/sites/router-a/content/en/posts/legacy-encrypted.md: OK
@@ -590,6 +612,7 @@ fixtures/sites/scale-300/public/img/i09.svg: OK
 fixtures/sites/scale-300/public/img/i10.svg: OK
 fixtures/sites/scale-300/suntory.yaml: OK
 fixtures/sites/single-en/content/data/taxonomies.yaml: OK
+fixtures/sites/single-en/content/pages/about.md: OK
 fixtures/sites/single-en/content/posts/aliased.md: OK
 fixtures/sites/single-en/content/posts/bundle-post/cover.svg: OK
 fixtures/sites/single-en/content/posts/bundle-post/diagram.svg: OK
@@ -620,6 +643,12 @@ fixtures/sites/tax-empty/content/data/taxonomies.yaml: OK
 fixtures/sites/tax-empty/content/posts/tax.md: OK
 fixtures/sites/tax-empty/fixture.json: OK
 fixtures/sites/tax-empty/suntory.yaml: OK
+fixtures/sites/timezone-tokyo/content/posts/bare-date.md: OK
+fixtures/sites/timezone-tokyo/content/posts/expiry-expired.md: OK
+fixtures/sites/timezone-tokyo/content/posts/expiry-not-expired.md: OK
+fixtures/sites/timezone-tokyo/content/posts/explicit-utc.md: OK
+fixtures/sites/timezone-tokyo/fixture.json: OK
+fixtures/sites/timezone-tokyo/suntory.yaml: OK
 fixtures/sites/trans-v1/content/posts/alpha.md: OK
 fixtures/sites/trans-v1/content/posts/beta.md: OK
 fixtures/sites/trans-v1/content/posts/gamma.md: OK
@@ -644,7 +673,11 @@ fixtures/sites/upgrade/src/site.css: OK
 fixtures/sites/upgrade/suntory.yaml: OK
 gate-coverage.tsv: OK
 generate_fixtures.py: OK
+negative-self-tests.tsv: OK
 provenance.tsv: OK
 provision_unreadable.sh: OK
 reproduce.sh: OK
+scope-coverage.tsv: OK
+self_test_negative.py: OK
+surface-contract.tsv: OK
 validate_fixtures.py: OK
