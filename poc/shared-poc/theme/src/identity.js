@@ -3,6 +3,10 @@
 import path from "node:path";
 import { slugify } from "./slug.js";
 
+const PCT = /^[0-9a-f]{2}$/i;
+const NSS_SAFE = /^[A-Za-z0-9._~!$&%'()*+,;=@-]+$/;
+const LOCALE = /^[a-z]{2,8}(-[a-z]{4})?(-[a-z]{2}|-[0-9]{3})?(-[a-z0-9]{1,8})*$/;
+
 function relativeToContent(filePath, config, kind) {
   const root = path.resolve(config.root, config.content[kind]);
   return path.relative(root, filePath).replaceAll("\\", "/");
@@ -44,13 +48,102 @@ function contentKeyOf(storageId, locale, config) {
   return locale === config.locales.default ? storageId : storageId.slice(locale.length + 1);
 }
 
+/** Decode percent-sequences to canonical bytes string for collision detection (E-R2-002 §2.5). */
+export function decodePctNormalized(declaredId) {
+  let out = "";
+  for (let i = 0; i < declaredId.length; i++) {
+    if (declaredId[i] === "%" && i + 2 < declaredId.length) {
+      const pair = declaredId.slice(i + 1, i + 3);
+      if (PCT.test(pair)) {
+        out += String.fromCharCode(Number.parseInt(pair, 16));
+        i += 2;
+        continue;
+      }
+    }
+    out += declaredId[i];
+  }
+  return out;
+}
+
+function canonicalizePctHexUpper(declaredId) {
+  let out = "";
+  for (let i = 0; i < declaredId.length; i++) {
+    if (declaredId[i] === "%" && i + 2 < declaredId.length) {
+      const pair = declaredId.slice(i + 1, i + 3);
+      if (PCT.test(pair)) {
+        out += `%${pair.toUpperCase()}`;
+        i += 2;
+        continue;
+      }
+    }
+    out += declaredId[i];
+  }
+  return out;
+}
+
+export function canonicalLocale(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return { error: "empty_locale", code: 4 };
+  const norm = raw.trim().toLowerCase();
+  if (!LOCALE.test(norm)) return { error: "locale_not_canonical_bcp47_lowercase", code: 4, raw };
+  return { normalized: norm };
+}
+
+export function normalizeDeclaredId(declaredIdRaw) {
+  if (declaredIdRaw === undefined || declaredIdRaw === null || String(declaredIdRaw).trim() === "") {
+    return { error: "missing_declaredId", code: 2 };
+  }
+  const declaredId = canonicalizePctHexUpper(String(declaredIdRaw).trim());
+  if (declaredId.includes(":")) return { error: "unescaped_colon_in_declaredId", code: 3 };
+  if (declaredId.includes("%")) {
+    for (let i = 0; i < declaredId.length; i++) {
+      if (declaredId[i] === "%") {
+        const pair = declaredId.slice(i + 1, i + 3);
+        if (pair.length !== 2 || !PCT.test(pair)) return { error: "invalid_pct_encoding_in_declaredId", code: 3 };
+        i += 2;
+      }
+    }
+  }
+  if (!NSS_SAFE.test(declaredId)) {
+    return { error: "declaredId_contains_forbidden_unencoded_chars", code: 3 };
+  }
+  return { declaredId, decoded: decodePctNormalized(declaredId) };
+}
+
+export function buildFeedUrn(declaredIdRaw, localeRaw) {
+  const id = normalizeDeclaredId(declaredIdRaw);
+  if (id.error) return id;
+  const loc = canonicalLocale(localeRaw);
+  if (loc.error) return loc;
+  return { urn: `urn:post:${id.declaredId}:${loc.normalized}`, declaredId: id.declaredId, locale: loc.normalized, decoded: id.decoded };
+}
+
+export function explicitDeclaredId(data) {
+  if (!data || typeof data !== "object") return undefined;
+  if (data.declaredId !== undefined && data.declaredId !== null && String(data.declaredId).trim() !== "") {
+    return data.declaredId;
+  }
+  if (data.id !== undefined && data.id !== null && String(data.id).trim() !== "") {
+    return data.id;
+  }
+  return undefined;
+}
+
 export function identityOf(entry, config) {
   const { storageId, urlSlug } = splitId(entry.id);
   const locale = localeOfStorageId(storageId, config);
   const contentKey = contentKeyOf(storageId, locale, config);
-  const declaredId = entry.data.declaredId;
+  const declaredId = explicitDeclaredId(entry.data);
   const translationId = entry.data.translationKey ?? declaredId ?? contentKey;
-  const feedId = `urn:suntory:post:${declaredId ?? contentKey}:${locale}`;
+  let feedId;
+  if (declaredId !== undefined) {
+    const built = buildFeedUrn(declaredId, locale);
+    if (built.error) {
+      throw new Error(
+        `[FEED_URN_INVALID] declaredId=${String(declaredId)} locale=${locale} reason=${built.error} fix=use RFC 8141-safe id and canonical BCP-47 locale`,
+      );
+    }
+    feedId = built.urn;
+  }
   return {
     locale,
     storageId,
@@ -67,5 +160,5 @@ export function pageIdentityOf(entry, config) {
   const { storageId, urlSlug } = splitId(entry.id);
   const locale = localeOfStorageId(storageId, config);
   const contentKey = contentKeyOf(storageId, locale, config);
-  return { locale, storageId, contentKey, declaredId: entry.data.declaredId, urlSlug };
+  return { locale, storageId, contentKey, declaredId: explicitDeclaredId(entry.data), urlSlug };
 }

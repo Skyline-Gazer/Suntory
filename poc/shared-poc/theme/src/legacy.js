@@ -12,3 +12,16 @@ export function legacyMarker(data, body) {
 export function legacyError(path, marker) {
   return `[LEGACY_ENCRYPTED_FAIL_CLOSED] path=${path} expected=no legacy protected/encrypted content actual=${marker} fix=reject or quarantine the entry; no decrypt, downgrade or publication is performed`;
 }
+
+const LEGACY_GALLERY_FILES = new Set(["urls.txt", "metadata.json", "cover.svg", "cover.jpg", "cover.png"]);
+
+export function legacyGalleryWarn(albumDir) {
+  return `[LEGACY_GALLERY_QUARANTINE] path=${albumDir} expected=no legacy album manifest actual=legacy gallery tree fix=remove or migrate the album; per-entry WARN only — content is not published`;
+}
+
+export function isLegacyGalleryDirectory(dirPath, entries) {
+  const names = new Set(entries);
+  return names.has("urls.txt") && names.has("metadata.json");
+}
+
+export { LEGACY_GALLERY_FILES };

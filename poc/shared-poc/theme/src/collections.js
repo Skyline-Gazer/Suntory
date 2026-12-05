@@ -28,33 +28,45 @@ export function makeGenerateId({ locales, defaultLocale }) {
 
 export function postSchema() {
   return ({ image }) =>
-    z.strictObject({
-      title: z.string().min(1),
-      published: z.string(),
-      updated: z.string().optional(),
-      expiresAt: z.string().optional(),
-      draft: z.boolean().default(false),
-      private: z.boolean().default(false),
-      unlisted: z.boolean().default(false),
-      noindex: z.boolean().default(false),
-      declaredId: z.string().optional(),
-      slug: z.string().optional(),
-      translationKey: z.string().optional(),
-      tags: z.array(z.string()).default([]),
-      description: z.string().default(""),
-      image: image().optional(),
-    });
+    z
+      .strictObject({
+        title: z.string().min(1),
+        published: z.string(),
+        updated: z.string().optional(),
+        expiresAt: z.string().optional(),
+        draft: z.boolean().default(false),
+        private: z.boolean().default(false),
+        unlisted: z.boolean().default(false),
+        noindex: z.boolean().default(false),
+        id: z.string().optional(),
+        declaredId: z.string().optional(),
+        slug: z.string().optional(),
+        translationKey: z.string().optional(),
+        tags: z.array(z.string()).default([]),
+        description: z.string().default(""),
+        image: image().optional(),
+      })
+      .transform((data) => ({
+        ...data,
+        declaredId: data.declaredId ?? data.id,
+      }));
 }
 
 export function pageSchema() {
-  return z.strictObject({
-    title: z.string().min(1),
-    description: z.string().default(""),
-    updated: z.string().optional(),
-    slug: z.string().optional(),
-    declaredId: z.string().optional(),
-    noindex: z.boolean().default(false),
-  });
+  return z
+    .strictObject({
+      title: z.string().min(1),
+      description: z.string().default(""),
+      updated: z.string().optional(),
+      slug: z.string().optional(),
+      id: z.string().optional(),
+      declaredId: z.string().optional(),
+      noindex: z.boolean().default(false),
+    })
+    .transform((data) => ({
+      ...data,
+      declaredId: data.declaredId ?? data.id,
+    }));
 }
 
 export function postsCollection({ contentDir = "./content/posts", locales = ["en"], defaultLocale = "en" } = {}) {

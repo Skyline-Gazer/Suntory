@@ -1,15 +1,30 @@
 // Taxonomy identity is the term id; label and slug are per-locale presentation.
+// RC-01: unregistered string tags resolve to a deterministic implicit term.
+import { slugify } from "./slug.js";
+
+export function implicitTerm(rawTag) {
+  const trimmed = String(rawTag).trim();
+  const id = slugify(trimmed);
+  if (!id) {
+    throw new Error(`[TAXONOMY_INVALID_TAG] tag=${String(rawTag)} expected=non-blank string fix=use tags: [term-id]`);
+  }
+  return { id, slug: id, label: trimmed };
+}
+
 export function termFor(config, termId, locale) {
   const term = config.taxonomies.tags[termId];
-  if (!term) {
-    throw new Error(`[TAXONOMY_UNKNOWN_TERM] term=${termId} expected=registered tag term fix=add the term to taxonomies.tags in suntory.config.yaml`);
+  if (term) {
+    const fallback = config.locales.default;
+    return {
+      id: termId,
+      slug: term.slug[locale] ?? term.slug[fallback] ?? termId,
+      label: term.label[locale] ?? term.label[fallback] ?? termId,
+    };
   }
-  const fallback = config.locales.default;
-  return {
-    id: termId,
-    slug: term.slug[locale] ?? term.slug[fallback] ?? termId,
-    label: term.label[locale] ?? term.label[fallback] ?? termId,
-  };
+  if (typeof termId !== "string" || !termId.trim()) {
+    throw new Error(`[TAXONOMY_INVALID_TAG] tag=${String(termId)} expected=non-blank string fix=use tags: [term-id]`);
+  }
+  return implicitTerm(termId);
 }
 
 export function termIdsOf(entry) {
