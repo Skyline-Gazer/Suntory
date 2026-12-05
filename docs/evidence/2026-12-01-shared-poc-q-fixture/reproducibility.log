@@ -1,24 +1,29 @@
 == preflight + verify committed tree (read-only) ==
-PASS: 1255/1255 checks, failed=0, incomplete=0
+PASS: 1283/1283 checks, failed=0, incomplete=0
 tree: 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 == negative self-tests (disposable copies) ==
 PASS	modified_fixture	FAIL baseline.tree: 85d032c821bd31e0c90720dc40aecd21cb006b69f6d06799cd04ddd52d7e7b7f == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 PASS	missing_fixture	FAIL baseline.tree: bc91a8c8017a4ec8f2565247fcf6576374eec01b7fdced2a590682033c7be9c7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 PASS	unexpected_fixture	FAIL baseline.tree: 47813a3c8e7216a14481e58b6ee17efabd0e61f1157249b7f27e6e0dee30de6e == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 PASS	changed_symlink	FAIL baseline.tree: 7b7fae7cfd31247934b71743925a467e476b23342defe7986f4b0cc391a233d7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
-PASS	modified_outcomes	FAIL outcomes.rows: 503 == 502
-PASS	modified_manifest	FAIL manifest.rows: 162 == 161
-PASS	checksum_drift	FAIL baseline.sums: 85b1a604350a91b6cbf7a6db792e8b53bc56756d13d7f33922065dba6275c59c
+PASS	modified_outcomes	FAIL freeze.file[expected-outcomes.tsv]: expected-outcomes.tsv
+PASS	modified_manifest	FAIL freeze.file[fixture-manifest.tsv]: fixture-manifest.tsv
+PASS	checksum_drift	FAIL baseline.sums: 290889551bf1a971d079e18c59c158357aa448aa8870abe2a7cc72c474d04f60
 PASS	silent_repair	FAIL baseline.tree: 85d032c821bd31e0c90720dc40aecd21cb006b69f6d06799cd04ddd52d7e7b7f == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 PASS	baseline_tamper	FAIL baseline.tree: 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5 == 00003caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 PASS	symlink_flattened	INCOMPLETE symlink.environment: flattened symlink checkout; qualification INCOMPLETE (1 paths)
 PASS	symlink_target_changed	FAIL baseline.tree: 7b7fae7cfd31247934b71743925a467e476b23342defe7986f4b0cc391a233d7 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 PASS	missing_control	FAIL control.load: mandatory control file missing or malformed
 PASS	malformed_control	FAIL control.load: mandatory control file missing or malformed
-PASS	missing_gate_assignment	FAIL gate_outcome.exact: missing=1 extra=0
+PASS	missing_gate_assignment	FAIL freeze.file[gate-outcome-coverage.tsv]: gate-outcome-coverage.tsv
 PASS	candidate_as_mandatory	FAIL gates.required_exact[SP-01]: missing=[] extra=['FX-ROUTER-A']
-PASS	duplicate_contract_key	FAIL surface_contract.unique_fixtures: duplicates=1
-RESULT	PASS	16/16
+PASS	duplicate_contract_key	FAIL freeze.file[surface-contract.tsv]: surface-contract.tsv
+PASS	missing_checksum	FAIL baseline.sums: missing
+PASS	missing_execution_input	FAIL execution_input.rows: rows=24
+PASS	incr_empty	FAIL execution_input.rows: rows=19
+PASS	sp09_vacuous	FAIL execution_input.rows: rows=23
+PASS	candidate_as_execution_acceptance	FAIL execution_input.sp09: retained=3 routers=3
+RESULT	PASS	21/21
 == checksums ==
 README.md: OK
 SYMLINKS.tsv: OK
@@ -33,6 +38,7 @@ authority/owner-comments/7298373514.md: OK
 authority/owner-comments/7298788701.md: OK
 authority/owner-comments/7298974845.md: OK
 authority/owner-comments/SOURCE.tsv: OK
+execution-input-contract.tsv: OK
 expected-outcomes.tsv: OK
 fixture-manifest.tsv: OK
 fixture-spec.md: OK
