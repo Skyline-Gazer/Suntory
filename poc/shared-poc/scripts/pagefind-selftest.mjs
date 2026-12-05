@@ -351,6 +351,45 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 	checkTrue(pm, "index.deterministic", JSON.stringify(firstDigest) === JSON.stringify(secondDigest));
 	checkTrue(pm, "site.pages_intact_after_publish", (await readFile(path.join(siteDir, "private/index.html"), "utf8")) === sentinelBefore);
 
+	const reindexSite = path.join(consumerDir, "dist-content-reindex");
+	await writeSyntheticSite(reindexSite, { eligible: [["index.html", "en", "REINDEXTOK_ALPHA body"]], ignored: [] });
+	const reindexOutput = path.join(reindexSite, "_pagefind");
+	const reindexFirst = await invokeHook(consumerDir, reindexSite);
+	check(pm, "reindex.first_count", reindexFirst?.pageCount, 1);
+	let reindexQuery = await createQuerier(reindexOutput, reindexSite);
+	checkTrue(
+		pm,
+		"reindex.first_term.hits",
+		hits(await reindexQuery("en", "REINDEXTOK_ALPHA"), "/index") ||
+			hits(await reindexQuery("en", "REINDEXTOK_ALPHA"), "/index.html"),
+	);
+	await writeHtmlPage(reindexSite, "index.html", "en", "REINDEXTOK_BETA body", false);
+	const reindexBetaError = await hookError(consumerDir, reindexSite);
+	checkTrue(pm, "reindex.after_edit.succeeds", reindexBetaError === null, reindexBetaError?.code ?? "ok");
+	if (reindexBetaError === null) {
+		reindexQuery = await createQuerier(reindexOutput, reindexSite);
+		checkTrue(
+			pm,
+			"reindex.after_edit.new_term.hits",
+			hits(await reindexQuery("en", "REINDEXTOK_BETA"), "/index") ||
+				hits(await reindexQuery("en", "REINDEXTOK_BETA"), "/index.html"),
+		);
+		check(pm, "reindex.after_edit.old_term_absent", (await reindexQuery("en", "REINDEXTOK_ALPHA")).length, 0);
+		await writeHtmlPage(reindexSite, "index.html", "en", "REINDEXTOK_GAMMA body", false);
+		const reindexGammaError = await hookError(consumerDir, reindexSite);
+		checkTrue(pm, "reindex.second_edit.succeeds", reindexGammaError === null, reindexGammaError?.code ?? "ok");
+		if (reindexGammaError === null) {
+			reindexQuery = await createQuerier(reindexOutput, reindexSite);
+			checkTrue(
+				pm,
+				"reindex.second_edit.new_term.hits",
+				hits(await reindexQuery("en", "REINDEXTOK_GAMMA"), "/index") ||
+					hits(await reindexQuery("en", "REINDEXTOK_GAMMA"), "/index.html"),
+			);
+			check(pm, "reindex.second_edit.prior_term_absent", (await reindexQuery("en", "REINDEXTOK_BETA")).length, 0);
+		}
+	}
+
 	const query = await createQuerier(outputDir, siteDir);
 	const en = await query("en", "apples");
 	checkTrue(pm, "query.en.apples.hits_en", hits(en, "/en"));
@@ -433,6 +472,125 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 	const parentMarker = path.join(parentWithCopy, "node_modules", "pagefind", "imported.marker");
 	checkTrue(pm, "dependency.unrelated_parent_copy.parent_unused", !existsSync(parentMarker));
 	checkTrue(pm, "dependency.unrelated_parent_copy.no_output", !existsSync(path.join(orphanSite, "_pagefind")));
+
+	if (pm === "npm") {
+		const braceRoot = await mkdtemp(path.join(privateRoot, "npm-brace-ws-"));
+		await writeFile(
+			path.join(braceRoot, "package.json"),
+			`${JSON.stringify({ name: "brace-ws-root", private: true, workspaces: ["{apps,packages}/*"] }, null, 2)}\n`,
+			"utf8",
+		);
+		const braceMember = path.join(braceRoot, "apps", "site");
+		await mkdir(braceMember, { recursive: true });
+		await writeFile(
+			path.join(braceMember, "package.json"),
+			`${JSON.stringify({ name: "brace-site", private: true, type: "module", dependencies: { pagefind: PAGEFIND_VERSION } }, null, 2)}\n`,
+			"utf8",
+		);
+		const braceInstall = spawnSync("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--loglevel=error"], {
+			cwd: braceRoot,
+			encoding: "utf8",
+			env: process.env,
+			timeout: 180_000,
+		});
+		checkTrue(pm, "workspace.npm_brace.install_succeeded", braceInstall.status === 0, `exit ${braceInstall.status}`);
+		const braceSite = path.join(braceMember, "dist");
+		await writeSyntheticSite(braceSite, { eligible: [["index.html", "en", "BRACEWS token"]], ignored: [] });
+		const braceHookError = await hookError(braceMember, braceSite);
+		checkTrue(
+			pm,
+			"workspace.npm_brace.index_published",
+			braceHookError === null && existsSync(path.join(braceSite, "_pagefind", "pagefind-entry.json")),
+			braceHookError?.code ?? "",
+		);
+
+		const nonMemberRoot = await mkdtemp(path.join(privateRoot, "npm-nonmember-ws-"));
+		await writeFile(
+			path.join(nonMemberRoot, "package.json"),
+			`${JSON.stringify({ name: "nonmember-ws-root", private: true, workspaces: ["packages/*"] }, null, 2)}\n`,
+			"utf8",
+		);
+		const nonMember = path.join(nonMemberRoot, "apps", "site");
+		await mkdir(nonMember, { recursive: true });
+		await writeFile(
+			path.join(nonMember, "package.json"),
+			`${JSON.stringify({ name: "nonmember-site", private: true, type: "module", dependencies: { pagefind: PAGEFIND_VERSION } }, null, 2)}\n`,
+			"utf8",
+		);
+		await spawnSync("npm", ["install", `pagefind@${PAGEFIND_VERSION}`, "--ignore-scripts", "--no-audit", "--no-fund", "--loglevel=error"], {
+			cwd: nonMemberRoot,
+			encoding: "utf8",
+			env: process.env,
+			timeout: 180_000,
+		});
+		const nonMemberSite = path.join(nonMember, "dist");
+		await writeSyntheticSite(nonMemberSite, { eligible: [["index.html", "en", "NONMEMBER token"]], ignored: [] });
+		checkError(pm, "workspace.npm_nonmember.rejected", await hookError(nonMember, nonMemberSite), "PAGEFIND_MISSING");
+	}
+
+	if (pm === "pnpm") {
+		const inlineRoot = await mkdtemp(path.join(privateRoot, "pnpm-inline-ws-"));
+		await writeFile(path.join(inlineRoot, ".npmrc"), "node-linker=hoisted\n", "utf8");
+		await writeFile(path.join(inlineRoot, "pnpm-workspace.yaml"), 'packages: ["apps/*"]\n', "utf8");
+		await writeFile(
+			path.join(inlineRoot, "package.json"),
+			`${JSON.stringify({ name: "inline-ws-root", private: true }, null, 2)}\n`,
+			"utf8",
+		);
+		const inlineMember = path.join(inlineRoot, "apps", "site");
+		await mkdir(inlineMember, { recursive: true });
+		await writeFile(
+			path.join(inlineMember, "package.json"),
+			`${JSON.stringify({ name: "inline-site", private: true, type: "module", dependencies: { pagefind: PAGEFIND_VERSION } }, null, 2)}\n`,
+			"utf8",
+		);
+		const resolved = resolvePackageManager("pnpm");
+		const inlineInstall = resolved
+			? spawnSync(resolved.command, [...resolved.prefix, "install", "--ignore-scripts", "--reporter=silent"], {
+					cwd: inlineRoot,
+					encoding: "utf8",
+					env: process.env,
+					timeout: 180_000,
+				})
+			: { status: 1 };
+		checkTrue(pm, "workspace.pnpm_inline.install_succeeded", inlineInstall.status === 0, `exit ${inlineInstall.status}`);
+		const inlineSite = path.join(inlineMember, "dist");
+		await writeSyntheticSite(inlineSite, { eligible: [["index.html", "en", "INLINEWS token"]], ignored: [] });
+		const inlineHookError = await hookError(inlineMember, inlineSite);
+		checkTrue(
+			pm,
+			"workspace.pnpm_inline.index_published",
+			inlineHookError === null && existsSync(path.join(inlineSite, "_pagefind", "pagefind-entry.json")),
+			inlineHookError?.code ?? "",
+		);
+
+		const blockRoot = await mkdtemp(path.join(privateRoot, "pnpm-block-ws-"));
+		await writeFile(path.join(blockRoot, ".npmrc"), "node-linker=hoisted\n", "utf8");
+		await writeFile(path.join(blockRoot, "pnpm-workspace.yaml"), "packages:\n  - 'packages/*'\n", "utf8");
+		await writeFile(
+			path.join(blockRoot, "package.json"),
+			`${JSON.stringify({ name: "block-ws-root", private: true }, null, 2)}\n`,
+			"utf8",
+		);
+		const blockMember = path.join(blockRoot, "apps", "site");
+		await mkdir(blockMember, { recursive: true });
+		await writeFile(
+			path.join(blockMember, "package.json"),
+			`${JSON.stringify({ name: "block-site", private: true, type: "module", dependencies: { pagefind: PAGEFIND_VERSION } }, null, 2)}\n`,
+			"utf8",
+		);
+		if (resolved) {
+			spawnSync(resolved.command, [...resolved.prefix, "install", `pagefind@${PAGEFIND_VERSION}`, "-w", "--ignore-scripts", "--reporter=silent"], {
+				cwd: blockRoot,
+				encoding: "utf8",
+				env: process.env,
+				timeout: 180_000,
+			});
+		}
+		const blockSite = path.join(blockMember, "dist");
+		await writeSyntheticSite(blockSite, { eligible: [["index.html", "en", "BLOCKWS token"]], ignored: [] });
+		checkError(pm, "workspace.pnpm_nonmember.rejected", await hookError(blockMember, blockSite), "PAGEFIND_MISSING");
+	}
 
 	// B3 — empty index measured from the generated index.
 	const ignoredSite = path.join(consumerDir, "dist-all-ignored");
