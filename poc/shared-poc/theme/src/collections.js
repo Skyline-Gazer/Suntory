@@ -48,7 +48,8 @@ export function postSchema() {
       })
       .transform((data) => ({
         ...data,
-        declaredId: data.declaredId ?? data.id,
+        // Internal declaredId derives only from explicit frontmatter id (E-R2-002).
+        declaredId: data.id,
       }));
 }
 
@@ -65,7 +66,8 @@ export function pageSchema() {
     })
     .transform((data) => ({
       ...data,
-      declaredId: data.declaredId ?? data.id,
+      // Internal declaredId derives only from explicit frontmatter id (E-R2-002).
+      declaredId: data.id,
     }));
 }
 

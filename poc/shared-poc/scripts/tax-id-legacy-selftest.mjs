@@ -11,31 +11,59 @@ const themeDir = path.join(pocRoot, "theme");
 function provisionThemeYaml() {
 	const manifest = JSON.parse(fs.readFileSync(path.join(themeDir, "package.json"), "utf8"));
 	const yamlSpec = manifest.dependencies?.yaml;
-	if (!yamlSpec) {
-		console.error("FAIL harness missing yaml dependency in theme/package.json");
+	if (!yamlSpec || !/^\d+\.\d+\.\d+$/.test(yamlSpec)) {
+		console.error("FAIL harness yaml dependency must be an exact version in theme/package.json", yamlSpec);
 		process.exit(2);
 	}
-	const want = yamlSpec.replace(/^[^\d]*/, "");
 	const yamlPkg = path.join(themeDir, "node_modules", "yaml", "package.json");
 	let have = fs.existsSync(yamlPkg) ? JSON.parse(fs.readFileSync(yamlPkg, "utf8")).version : null;
-	if (have !== want) {
-		execSync(`npm install --omit=dev --ignore-scripts --no-package-lock --no-save yaml@${yamlSpec}`, {
-			cwd: themeDir,
-			stdio: "pipe",
-		});
+	if (have !== yamlSpec) {
+		const installRoot = fs.mkdtempSync(path.join(os.tmpdir(), "tax-id-yaml-"));
+		let failure = null;
+		try {
+			fs.writeFileSync(
+				path.join(installRoot, "package.json"),
+				JSON.stringify({ name: "tax-id-yaml-provision", version: "0.0.0", private: true }),
+			);
+			// Isolated install: official registry, exact version, no lifecycle scripts,
+			// no peer/ancestor resolution and no lockfile. yaml 2.x has no runtime deps.
+			execSync(
+				`npm install --omit=dev --ignore-scripts --no-package-lock --no-save --no-audit --no-fund --registry=https://registry.npmjs.org/ yaml@${yamlSpec}`,
+				{ cwd: installRoot, stdio: "pipe" },
+			);
+			const installed = JSON.parse(fs.readFileSync(path.join(installRoot, "node_modules", "yaml", "package.json"), "utf8"));
+			if (installed.version !== yamlSpec) {
+				throw new Error(`version mismatch want=${yamlSpec} have=${installed.version}`);
+			}
+			if (Object.keys(installed.dependencies ?? {}).length > 0) {
+				throw new Error(`unexpected runtime dependencies ${JSON.stringify(installed.dependencies)}`);
+			}
+			const dest = path.join(themeDir, "node_modules", "yaml");
+			fs.rmSync(dest, { recursive: true, force: true });
+			fs.mkdirSync(path.dirname(dest), { recursive: true });
+			fs.cpSync(path.join(installRoot, "node_modules", "yaml"), dest, { recursive: true });
+		} catch (error) {
+			failure = error;
+		} finally {
+			fs.rmSync(installRoot, { recursive: true, force: true });
+		}
+		if (failure) {
+			console.error("FAIL harness yaml provisioning failed", failure.message);
+			process.exit(2);
+		}
 		have = JSON.parse(fs.readFileSync(yamlPkg, "utf8")).version;
 	}
-	if (have !== want) {
-		console.error("FAIL harness yaml version mismatch", { want, have });
+	if (have !== yamlSpec) {
+		console.error("FAIL harness yaml version mismatch", { want: yamlSpec, have });
 		process.exit(2);
 	}
-	console.log("PASS harness yaml provisioned", want);
+	console.log("PASS harness yaml provisioned", yamlSpec, "from registry.npmjs.org only");
 }
 
 provisionThemeYaml();
 
 const { assertContentTree } = await import("../theme/src/content-tree.js");
-const { buildFeedUrn, canonicalLocale, decodePctNormalized, feedEligibleData, identityOf } = await import(
+const { buildFeedUrn, canonicalLocale, decodePctNormalized, diagSafe, feedEligibleData, identityOf } = await import(
 	"suntory-theme/identity",
 );
 const { termFor } = await import("suntory-theme/taxonomy");
@@ -45,7 +73,12 @@ const config = {
 	site: { timeZone: "UTC" },
 	locales: { default: "en", supported: ["en", "ja"] },
 	content: { root: "content", posts: "content/posts", pages: "content/pages" },
-	taxonomies: { tags: { poc: { label: { en: "PoC" }, slug: { en: "poc" } } } },
+	taxonomies: {
+		tags: {
+			poc: { label: { en: "PoC" }, slug: { en: "poc" } },
+			registry: { label: { en: "Registry term" }, slug: { en: "shared" } },
+		},
+	},
 	buildInstant: "2020-02-01T00:00:00Z",
 	build: { instant: "2020-01-01" },
 };
@@ -76,18 +109,56 @@ else pass("missing id");
 if (buildFeedUrn("bad:id", "en").error !== "unescaped_colon_in_declaredId") failCase("colon id", buildFeedUrn("bad:id", "en"));
 else pass("colon id");
 assertEq("decode collision key", decodePctNormalized("a%3Ab"), decodePctNormalized("a%3ab"));
-if (!canonicalLocale("en-a").error) failCase("malformed locale en-a", canonicalLocale("en-a"));
-else pass("malformed locale en-a rejected");
 
+// BCP-47 well-formedness (review finding 3): reject malformed regions/extensions,
+// accept valid extensions; lowercase only after structural validation.
+for (const bad of ["en-a", "en-u-a", "en-12", "en--US", "en-", "en_US", "12-en", "e"]) {
+	if (!canonicalLocale(bad).error) failCase(`malformed locale ${bad} rejected`, canonicalLocale(bad));
+	else pass(`malformed locale ${bad} rejected`);
+}
+assertEq("locale region lowercases", buildFeedUrn("x", "zh-CN").urn, "urn:post:x:zh-cn");
+assertEq("valid BCP-47 extension accepted", buildFeedUrn("x", "en-US-u-ca-gregory").urn, "urn:post:x:en-us-u-ca-gregory");
+assertEq("private-use locale accepted", canonicalLocale("en-x-private").normalized, "en-x-private");
+
+// Review finding 4: surrounding whitespace is invalid input, not silently rewritten;
+// an all-whitespace value is still the missing-id case.
+if (buildFeedUrn(" hello ", "en").code !== 3) failCase("padded id rejected", buildFeedUrn(" hello ", "en"));
+else pass("padded id rejected");
+if (buildFeedUrn("hello\n", "en").code !== 3) failCase("trailing newline id rejected", buildFeedUrn("hello\n", "en"));
+else pass("trailing newline id rejected");
+if (buildFeedUrn("   ", "en").error !== "missing_declaredId") failCase("blank id is missing", buildFeedUrn("   ", "en"));
+else pass("blank id is missing");
+
+// Review finding 1: feed identity comes from explicit frontmatter id only.
+// A legacy declaredId must neither satisfy the explicit-id requirement nor win over id.
+const identityCfg = { locales: { default: "en", supported: ["en", "ja"] }, site: { timeZone: "UTC" }, buildInstant: "2020-02-01T00:00:00Z" };
 const entry = {
 	id: "hello::hello",
-	data: { declaredId: "stable", published: "2020-01-01" },
+	data: { id: "stable", published: "2020-01-01" },
 };
-const id = identityOf(entry, { locales: { default: "en", supported: ["en", "ja"] }, site: { timeZone: "UTC" }, buildInstant: "2020-02-01T00:00:00Z" });
+const id = identityOf(entry, identityCfg);
 assertEq("identity feedId grammar", id.feedId, "urn:post:stable:en");
+assertEq(
+	"explicit id wins over legacy declaredId",
+	identityOf({ id: "hello::hello", data: { id: "explicit", declaredId: "legacy", published: "2020-01-01" } }, identityCfg).feedId,
+	"urn:post:explicit:en",
+);
+assertEq(
+	"legacy declaredId is not an explicit id",
+	identityOf({ id: "hello::hello", data: { declaredId: "legacy", published: "2020-01-01" } }, identityCfg).declaredId,
+	undefined,
+);
+assertEq(
+	"legacy declaredId produces no feed urn",
+	identityOf({ id: "hello::hello", data: { declaredId: "legacy", published: "2020-01-01" } }, identityCfg).feedId,
+	undefined,
+);
+
+// Control-character-safe diagnostics (residual risk from thread 4810311929).
+assertEq("diagSafe escapes C1 and line separators", diagSafe("a\u0085b\u2028c\u2029d"), "a?b?c?d");
 
 const draftBad = identityOf(
-	{ id: "draft::draft", data: { declaredId: "bad:id", draft: true, published: "2020-01-01" } },
+	{ id: "draft::draft", data: { id: "bad:id", draft: true, published: "2020-01-01" } },
 	{ locales: { default: "en", supported: ["en", "ja"] }, site: { timeZone: "UTC" }, buildInstant: "2020-02-01T00:00:00Z" },
 );
 if (draftBad.feedId !== undefined) failCase("draft invalid id non-throw", draftBad);
@@ -214,6 +285,125 @@ try {
 fs.unlinkSync(path.join(scratch, "content/posts/tag-collide-a.md"));
 fs.unlinkSync(path.join(scratch, "content/posts/tag-collide-b.md"));
 
+// Review finding 2: collision detection must match actual term identity and routing.
+// (a) An exact repeated tag is one term, not a collision.
+writePost(
+	"dup-tag.md",
+	`---
+title: Duplicate tag
+published: "2020-01-02"
+id: dup-tag
+tags: [repeat-me, repeat-me]
+---
+body
+`,
+);
+try {
+	assertContentTree({ root: scratch, config: scratchConfig });
+	pass("repeated identical tag deduped");
+} catch (error) {
+	failCase("repeated identical tag deduped", error.message);
+}
+fs.unlinkSync(path.join(scratch, "content/posts/dup-tag.md"));
+
+// (b) The same slug in different locales routes to different tag pages.
+writePost(
+	"locale-tag-en.md",
+	`---
+title: EN locale tag
+published: "2020-01-02"
+id: locale-tag-en
+tags: [Hello]
+---
+body
+`,
+);
+writePost(
+	"ja/locale-tag-ja.md",
+	`---
+title: JA locale tag
+published: "2020-01-02"
+id: locale-tag-ja
+tags: [hello]
+---
+body
+`,
+);
+try {
+	assertContentTree({ root: scratch, config: scratchConfig });
+	pass("same tag slug across locales allowed");
+} catch (error) {
+	failCase("same tag slug across locales allowed", error.message);
+}
+fs.unlinkSync(path.join(scratch, "content/posts/locale-tag-en.md"));
+fs.unlinkSync(path.join(scratch, "content/posts/ja/locale-tag-ja.md"));
+
+// (c) A registered term and a free tag resolving to the same locale route collide.
+writePost(
+	"registered-tag.md",
+	`---
+title: Registered tag
+published: "2020-01-02"
+id: registered-tag
+tags: [registry]
+---
+body
+`,
+);
+writePost(
+	"implicit-shared-tag.md",
+	`---
+title: Implicit shared tag
+published: "2020-01-02"
+id: implicit-shared-tag
+tags: [Shared]
+---
+body
+`,
+);
+try {
+	assertContentTree({ root: scratch, config: scratchConfig });
+	failCase("registered and implicit same slug should fail");
+} catch (error) {
+	if (!String(error.message).includes("TAXONOMY_IMPLICIT_TAG_COLLISION")) {
+		failCase("registered/implicit collision diagnostic", error.message);
+	} else pass("registered and implicit tag route collision");
+}
+fs.unlinkSync(path.join(scratch, "content/posts/registered-tag.md"));
+fs.unlinkSync(path.join(scratch, "content/posts/implicit-shared-tag.md"));
+
+// (d) Reusing one free tag across posts in one locale is not a collision.
+writePost(
+	"shared-tag-a.md",
+	`---
+title: Shared free tag A
+published: "2020-01-02"
+id: shared-tag-a
+tags: [same-free-tag]
+---
+body
+`,
+);
+writePost(
+	"shared-tag-b.md",
+	`---
+title: Shared free tag B
+published: "2020-01-02"
+id: shared-tag-b
+tags: [same-free-tag]
+---
+body
+`,
+);
+try {
+	assertContentTree({ root: scratch, config: scratchConfig });
+	pass("same free tag reused across posts allowed");
+} catch (error) {
+	failCase("same free tag reused across posts allowed", error.message);
+}
+fs.unlinkSync(path.join(scratch, "content/posts/shared-tag-a.md"));
+fs.unlinkSync(path.join(scratch, "content/posts/shared-tag-b.md"));
+
 writePost(
 	"feed-b.md",
 	`---
@@ -281,6 +471,47 @@ try {
 	if (!message.includes("FEED_DECLARED_ID_MISSING")) failCase("missing id diagnostic", message);
 	else pass("missing feed id fail-closed (consumer-like scratch)");
 }
+
+for (const rel of ["no-id.md", "consumer-cjk.md", "ja/solo.md"]) fs.unlinkSync(path.join(scratch, "content/posts", rel));
+
+// Review finding 1: a legacy declaredId alone must not satisfy the explicit-id requirement.
+writePost(
+	"legacy-only.md",
+	`---
+title: Legacy only
+published: "2020-01-02"
+declaredId: legacy
+---
+body
+`,
+);
+try {
+	assertContentTree({ root: scratch, config: scratchConfig });
+	failCase("legacy declaredId alone should fail closed");
+} catch (error) {
+	if (!String(error.message).includes("FEED_DECLARED_ID_MISSING")) failCase("legacy declaredId fail-closed diagnostic", error.message);
+	else pass("legacy declaredId alone fails closed");
+}
+fs.unlinkSync(path.join(scratch, "content/posts/legacy-only.md"));
+
+writePost(
+	"both-ids.md",
+	`---
+title: Both ids
+published: "2020-01-02"
+id: explicit
+declaredId: legacy
+---
+body
+`,
+);
+try {
+	assertContentTree({ root: scratch, config: scratchConfig });
+	pass("explicit id accepted alongside legacy field");
+} catch (error) {
+	failCase("explicit id accepted alongside legacy field", error.message);
+}
+fs.unlinkSync(path.join(scratch, "content/posts/both-ids.md"));
 
 const legacyFixture = path.join(pocRoot, "fixtures/legacy");
 try {

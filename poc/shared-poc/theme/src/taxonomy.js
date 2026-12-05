@@ -23,8 +23,8 @@ export function termFor(config, termId, locale) {
     const fallback = config.locales.default;
     return {
       id: termId,
-      slug: term.slug[locale] ?? term.slug[fallback] ?? termId,
-      label: term.label[locale] ?? term.label[fallback] ?? termId,
+      slug: term.slug?.[locale] ?? term.slug?.[fallback] ?? termId,
+      label: term.label?.[locale] ?? term.label?.[fallback] ?? termId,
     };
   }
   if (typeof termId !== "string" || !termId.trim()) {

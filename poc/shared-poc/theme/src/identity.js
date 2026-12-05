@@ -6,7 +6,38 @@ import { slugify } from "./slug.js";
 
 const PCT = /^[0-9a-f]{2}$/i;
 const NSS_SAFE = /^[A-Za-z0-9._~!$&%'()*+,;=@-]+$/;
-const LOCALE_TAG = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/;
+const ALPHA = /^[A-Za-z]+$/;
+const SINGLETON = /^[0-9A-WY-Za-wy-z]$/;
+
+// Well-formed BCP-47 language tag (RFC 5646 §2.1), case-insensitive.
+// Covers language, extlang, script, region, variant, extension and private-use.
+function isWellFormedLocaleTag(tag) {
+  const parts = tag.split("-");
+  if (parts.length === 0 || parts.some((part) => part.length === 0)) return false;
+  let i = 0;
+  const language = parts[i];
+  if (!ALPHA.test(language) || language.length < 2 || language.length > 8) return false;
+  i += 1;
+  if (language.length <= 3) {
+    for (let extlang = 0; extlang < 3 && i < parts.length && /^[A-Za-z]{3}$/.test(parts[i]); extlang += 1) i += 1;
+  }
+  if (i < parts.length && /^[A-Za-z]{4}$/.test(parts[i])) i += 1;
+  if (i < parts.length && (/^[A-Za-z]{2}$/.test(parts[i]) || /^[0-9]{3}$/.test(parts[i]))) i += 1;
+  while (i < parts.length && (/^[A-Za-z0-9]{5,8}$/.test(parts[i]) || /^[0-9][A-Za-z0-9]{3}$/.test(parts[i]))) i += 1;
+  while (i < parts.length && SINGLETON.test(parts[i])) {
+    i += 1;
+    const start = i;
+    while (i < parts.length && /^[A-Za-z0-9]{2,8}$/.test(parts[i])) i += 1;
+    if (i === start) return false;
+  }
+  if (i < parts.length && /^[xX]$/.test(parts[i])) {
+    i += 1;
+    const start = i;
+    while (i < parts.length && /^[A-Za-z0-9]{1,8}$/.test(parts[i])) i += 1;
+    if (i === start) return false;
+  }
+  return i === parts.length;
+}
 
 function relativeToContent(filePath, config, kind) {
   const root = path.resolve(config.root, config.content[kind]);
@@ -14,7 +45,7 @@ function relativeToContent(filePath, config, kind) {
 }
 
 export function diagSafe(value) {
-  return String(value).replace(/[\u0000-\u001f\u007f]/g, "?");
+  return String(value).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, "?");
 }
 
 export function localeFromFile(filePath, config, kind = "posts") {
@@ -89,15 +120,18 @@ function canonicalizePctHexUpper(declaredId) {
 export function canonicalLocale(raw) {
   if (typeof raw !== "string" || !raw.trim()) return { error: "empty_locale", code: 4 };
   const norm = raw.trim().toLowerCase();
-  if (!LOCALE_TAG.test(norm)) return { error: "locale_not_canonical_bcp47_lowercase", code: 4, raw };
+  if (!isWellFormedLocaleTag(norm)) return { error: "locale_not_canonical_bcp47_lowercase", code: 4, raw };
   return { normalized: norm };
 }
 
 export function normalizeDeclaredId(declaredIdRaw) {
-  if (declaredIdRaw === undefined || declaredIdRaw === null || String(declaredIdRaw).trim() === "") {
+  if (declaredIdRaw === undefined || declaredIdRaw === null) {
     return { error: "missing_declaredId", code: 2 };
   }
-  const declaredId = canonicalizePctHexUpper(String(declaredIdRaw).trim());
+  const raw = String(declaredIdRaw);
+  if (raw.trim() === "") return { error: "missing_declaredId", code: 2 };
+  if (raw !== raw.trim()) return { error: "declaredId_has_surrounding_whitespace", code: 3 };
+  const declaredId = canonicalizePctHexUpper(raw);
   if (declaredId.includes(":")) return { error: "unescaped_colon_in_declaredId", code: 3 };
   if (declaredId.includes("%")) {
     for (let i = 0; i < declaredId.length; i++) {
@@ -122,11 +156,10 @@ export function buildFeedUrn(declaredIdRaw, localeRaw) {
   return { urn: `urn:post:${id.declaredId}:${loc.normalized}`, declaredId: id.declaredId, locale: loc.normalized, decoded: id.decoded };
 }
 
+// The only external identity field is explicit frontmatter `id` (E-R2-002 §1-2).
+// A legacy `declaredId` field must never satisfy or override it.
 export function explicitDeclaredId(data) {
   if (!data || typeof data !== "object") return undefined;
-  if (Object.hasOwn(data, "declaredId") && data.declaredId !== null && String(data.declaredId).trim() !== "") {
-    return data.declaredId;
-  }
   if (Object.hasOwn(data, "id") && data.id !== null && String(data.id).trim() !== "") {
     return data.id;
   }

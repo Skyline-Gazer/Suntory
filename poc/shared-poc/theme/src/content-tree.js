@@ -5,6 +5,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { parseInstant } from "./dates.js";
 import { slugify } from "./slug.js";
+import { termFor } from "./taxonomy.js";
 import { buildFeedUrn, diagSafe, explicitDeclaredId, feedEligibleData } from "./identity.js";
 import { isLegacyGalleryDirectory, legacyError, legacyGalleryWarn, legacyMarker } from "./legacy.js";
 
@@ -107,33 +108,33 @@ function urlRouteKey(relative, data, config) {
   return `${locale}/${slug}`;
 }
 
-function registeredTag(config, termId) {
-  const tags = config.taxonomies?.tags;
-  return tags && Object.prototype.hasOwnProperty.call(tags, termId);
-}
-
-function checkTagSlugs(data, relative, config, errors, implicitSlugOwners) {
+// Collision detection follows actual routing (paths.js): tag identity is the
+// frontmatter term string, and routes are keyed by locale + final term slug.
+// Exact repeats collapse to one term; distinct terms sharing a locale slug collide.
+function checkTagSlugs(data, relative, locale, config, errors, slugOwners) {
   if (!Array.isArray(data.tags)) return;
-  const seenInPost = new Set();
+  const seenTerms = new Set();
   for (const raw of data.tags) {
     if (typeof raw !== "string" || !raw.trim()) continue;
-    if (registeredTag(config, raw)) continue;
-    const trimmed = raw.trim();
-    const slug = slugify(trimmed);
-    if (seenInPost.has(slug)) {
+    if (seenTerms.has(raw)) continue;
+    seenTerms.add(raw);
+    let term;
+    try {
+      term = termFor(config, raw, locale);
+    } catch {
       errors.push(
-        `[TAXONOMY_IMPLICIT_TAG_COLLISION] path=${diagSafe(relative)} slug=${diagSafe(slug)} expected=distinct implicit tags actual=duplicate slug in one post fix=use distinct tags or register a taxonomy term`,
+        `[TAXONOMY_INVALID_TAG] path=${diagSafe(relative)} term=${diagSafe(raw)} expected=non-blank slugifiable string tag fix=use tags: [term-id]`,
       );
       continue;
     }
-    seenInPost.add(slug);
-    const prior = implicitSlugOwners.get(slug);
-    if (prior && prior.raw !== trimmed) {
+    const key = `${locale}/${term.slug}`;
+    const prior = slugOwners.get(key);
+    if (prior && prior.term !== raw) {
       errors.push(
-        `[TAXONOMY_IMPLICIT_TAG_COLLISION] slug=${diagSafe(slug)} paths=${diagSafe(prior.path)},${diagSafe(relative)} tags=${diagSafe(prior.raw)},${diagSafe(trimmed)} fix=use distinct tags or register a taxonomy term`,
+        `[TAXONOMY_IMPLICIT_TAG_COLLISION] locale=${diagSafe(locale)} slug=${diagSafe(term.slug)} paths=${diagSafe(prior.path)},${diagSafe(relative)} tags=${diagSafe(prior.term)},${diagSafe(raw)} fix=use distinct tags or register a taxonomy term`,
       );
     } else if (!prior) {
-      implicitSlugOwners.set(slug, { raw: trimmed, path: relative });
+      slugOwners.set(key, { term: raw, path: relative });
     }
   }
 }
@@ -189,7 +190,7 @@ export function assertContentTree({ root, config }) {
   const urlRoutes = new Map();
   const storageIds = new Map();
   const feedKeys = new Map();
-  const implicitSlugOwners = new Map();
+  const tagSlugOwners = new Map();
   for (const file of files) {
     const relative = path.relative(root, file).replaceAll("\\", "/");
     let text;
@@ -216,6 +217,9 @@ export function assertContentTree({ root, config }) {
 
     checkDates(data, relative, config, errors);
 
+    const relativeToPosts = path.relative(postsRoot, file).replaceAll("\\", "/");
+    const locale = localeFromRelative(relativeToPosts, config);
+
     if (data.tags !== undefined && !Array.isArray(data.tags)) {
       errors.push(`[CONTENT_TAGS] path=${relative} field=tags expected=array of registered term ids actual=${typeof data.tags} fix=use tags: [term-id]`);
     } else {
@@ -224,10 +228,9 @@ export function assertContentTree({ root, config }) {
           errors.push(`[TAXONOMY_INVALID_TAG] path=${diagSafe(relative)} term=${diagSafe(termId)} expected=non-blank string tag fix=use tags: [term-id]`);
         }
       }
-      checkTagSlugs(data, relative, config, errors, implicitSlugOwners);
+      checkTagSlugs(data, relative, locale, config, errors, tagSlugOwners);
     }
 
-    const relativeToPosts = path.relative(postsRoot, file).replaceAll("\\", "/");
     const urlId = urlIdFrom(relativeToPosts, data, config);
     const routeKey = urlRouteKey(relativeToPosts, data, config);
     const storageId = storageIdFromRelative(relativeToPosts, config);
@@ -238,7 +241,6 @@ export function assertContentTree({ root, config }) {
       );
     }
 
-    const locale = localeFromRelative(relativeToPosts, config);
     const declaredId = explicitDeclaredId(data);
     if (feedEligibleData(data, config)) {
       if (declaredId === undefined) {
