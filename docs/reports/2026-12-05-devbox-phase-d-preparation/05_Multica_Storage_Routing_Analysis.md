@@ -1,5 +1,7 @@
 # Multica storage routing at 0.14.1
 
+Status: REVIEW · Created/Updated: 2026-12-05 · [Baselines and task](00_Project.md)
+
 Live Go build metadata and fetched source both identify `49e38a0be816eccb2da9fe466aeda74e791cc410`. Current production startup has no configured roots or temp overrides in the inspected process environment, and no workspaces_root in the profile JSON. This explains default private task temps and daemon-created Warm directories on /tmp. Two persisted overlay-write errors corroborate the production consequence. Heavy development files also accumulated in separate evidence/fixture roots and a tmpfs pnpm store. Per-object generators are unverified.
 
 | Setting or write | Exact-version behavior and activation |

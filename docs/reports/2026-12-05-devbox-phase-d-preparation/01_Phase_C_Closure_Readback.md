@@ -1,5 +1,7 @@
 # Phase C closure readback
 
+Status: REVIEW · Created/Updated: 2026-12-05 · [Baselines and task](00_Project.md)
+
 **D0_CHECKPOINT_RECOVERY_PASS** for the deployed bytes and live checkpoint. On 2026-12-05 at 04:43 UTC, the remote Phase C review ref resolved to evidence commit `7ccd7107c47c6e54da42736905b88cf6fde2816e`. Its manifest verified all 35 deployed source files against the installed release identified as V6 `6fed38bcc626925ab3c058d08645807fc9b3e8b5`. The original V6 Git object was unavailable in the local product repo. This is byte verification through the Phase C evidence snapshot and historical independent approval. The baseline backup hash manifest passed 11/11. Phase C previously rehearsed restoring the old wrappers and C1 user units atomically while preserving both release trees. No restore or qualification rerun took place here.
 
 | Installed file | SHA-256, matches C4 |

@@ -1,5 +1,7 @@
 # Package A — historical capacity recovery
 
+Status: REVIEW · Created/Updated: 2026-12-05 · [Baselines and task](00_Project.md)
+
 **Execution blocked.** The A1 observation is not a cleanup authorization and the approved Phase C entry point has no mutating implementation. No alternate deletion command is proposed. A later maintenance implementation must be independently qualified and explicitly authorized for the exact manifest. Until then the exact executable command is:
 
 ```sh

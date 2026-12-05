@@ -1,5 +1,7 @@
 # Cleanup batch manifests
 
+Status: REVIEW · Created/Updated: 2026-12-05 · [Baselines and task](00_Project.md)
+
 **Zero execution-eligible manifests.** The only current Dry Run result is a protected observation and the first review queue entry. At 04:43:30 UTC the qualified `devbox-clean tmp-clean --dry-run` returned exit 0 and `EVIDENCE_ONLY_EXECUTION_DISABLED`. Private plan `plan-f9391949d25e` SHA-256 `f52ebae47f89163f2751a8615e92b7dc059a16ff826d35c4fb23e117377182b6`. Its reported 1,310,208 B is different from allocated-block accounting.
 
 | Queue | Candidate observation | Gross estimate | Authorized or verified recovery |

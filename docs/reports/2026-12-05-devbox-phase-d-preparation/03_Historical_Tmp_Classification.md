@@ -1,5 +1,7 @@
 # Historical /tmp classification
 
+Status: REVIEW · Created/Updated: 2026-12-05 · [Baselines and task](00_Project.md)
+
 04:45 UTC sampled 4,326 top-level objects from lstat and cross-checked current registered Suntory worktrees. Retain all rows. Private metadata inventory SHA-256 `402ba8b278f44abec779dadd73942dfbdacea3cc329e6fab5302d13d5cdb7abd`. It contains names, device/inode, UID, mode, link count and mtime. Only the aggregate and digest are published.
 
 | Class | Inventory and treatment |

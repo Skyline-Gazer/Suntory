@@ -1,5 +1,7 @@
 # Owner decision register
 
+Status: REVIEW · Created/Updated: 2026-12-05 · [Baselines and task](00_Project.md)
+
 Existing read-only authority remains sufficient for evidence, exact-version analysis and zero-paid isolated tests. No renewed permission is needed for those activities.
 
 | Decision | Scope and gate |

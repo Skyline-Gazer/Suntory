@@ -1,5 +1,7 @@
 # Safety review
 
+Status: REVIEW · Created/Updated: 2026-12-05 · [Baselines and task](00_Project.md)
+
 Independent model review remains pending because no independently approved zero-paid model mechanism was available. Deterministic checks include comparing current release and backup bytes, source/daemon revision matching, direct quota query, Clean plan hash, bounded same-device tree inspection and same-UID process observations. An observation does not clear a target.
 
 | Failure mode | Disposition |

@@ -1,5 +1,7 @@
 # Current storage baseline
 
+Status: REVIEW · Created/Updated: 2026-12-05 · [Baselines and task](00_Project.md)
+
 **D1_STORAGE_BASELINE_VERIFIED** for filesystem and kernel quota. Process associations are observational and incomplete.
 
 2026-12-05 04:43:12 UTC, verified V6 `query_usrquota` (kernel `quotactl_fd`) and `statvfs_usage`, without a write probe. At 04:42 UTC the managed sandbox had failed at startup with actual EDQUOT creating its synthetic /tmp mount target. Read-only host inspection ran through approved escalation.
