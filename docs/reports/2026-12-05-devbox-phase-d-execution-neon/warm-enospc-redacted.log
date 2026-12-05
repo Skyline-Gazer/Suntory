@@ -1,0 +1,12 @@
+Redacted exact-source Warm fixture output
+Fixture filesystem: namespace-local tmpfs, 1048576 bytes. Prefill: 1044480 bytes.
+Test exit: 1 (expected ENOSPC). Source and retained raw hashes are in evidence-index.tsv.
+
+    warm_pool_test.go:438: Execute(task-c1): write warm claude task env overlay: write temp task env overlay: write /fault/multica-claude-warm-<id>/.task-env-<id>.tmp: no space left on device
+--- FAIL: TestClaudeWarmPoolReuseStreamingAndTokenIsolation (0.01s)
+FAIL
+
+7     openat(AT_FDCWD, "/fault/multica-claude-warm-<id>/.task-env-<id>.tmp", O_RDWR|O_CREAT|O_EXCL|O_CLOEXEC, 0600) = 5
+7     write(5, <fixture-overlay>, 76) = -1 ENOSPC (No space left on device)
+7     unlinkat(AT_FDCWD, "/fault/multica-claude-warm-<id>", AT_REMOVEDIR) = -1 ENOTEMPTY (Directory not empty)
+7     unlinkat(5, "multica-claude-warm-<id>", AT_REMOVEDIR) = 0
