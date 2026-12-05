@@ -191,13 +191,35 @@ async function digestTree(dir) {
 
 // --- consumer + install -----------------------------------------------------
 
+function commandWorks(command, args) {
+	const result = spawnSync(command, args, { encoding: "utf8", env: process.env, timeout: 180_000 });
+	return result.status === 0;
+}
+
+function resolvePackageManager(pm) {
+	if (commandWorks(pm, ["--version"])) return { command: pm, prefix: [] };
+	// GitHub-hosted runners do not always expose pnpm on PATH; Node ships corepack.
+	if (pm === "pnpm" && commandWorks("corepack", ["--version"]) && commandWorks("corepack", ["pnpm", "--version"])) {
+		return { command: "corepack", prefix: ["pnpm"] };
+	}
+	return null;
+}
+
 function runPackageManager(pm, cwd) {
-	const command = pm === "npm" ? "npm" : "pnpm";
+	const resolved = resolvePackageManager(pm);
+	if (!resolved) {
+		return { ok: false, status: null, stdout: "", stderr: `${pm} is not available` };
+	}
 	const args =
 		pm === "npm"
 			? ["install", `pagefind@${PAGEFIND_VERSION}`, "--ignore-scripts", "--no-audit", "--no-fund", "--loglevel=error"]
 			: ["add", `pagefind@${PAGEFIND_VERSION}`, "--ignore-scripts", "--reporter=silent"];
-	const result = spawnSync(command, args, { cwd, encoding: "utf8", env: process.env });
+	const result = spawnSync(resolved.command, [...resolved.prefix, ...args], {
+		cwd,
+		encoding: "utf8",
+		env: process.env,
+		timeout: 180_000,
+	});
 	return {
 		ok: result.status === 0,
 		status: result.status,
