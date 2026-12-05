@@ -7,6 +7,8 @@ PASS	check	baseline.keys	missing=[]
 PASS	check	baseline.review_target_commit	e30b30711a6634ff5f2c48b2e96fa0334cd1c78a
 PASS	check	baseline.review_target_tree	417e253aabc9027d34a1278730f640571c67bfeaf9e61a88b309ff1c6ddb457b
 PASS	check	baseline.review_target_sums	cb3afb6856be13915b47915f2fa8bb1a1ade4237a9597a5ab9d8206dcd684d45
+PASS	check	baseline.clean_worktree	
+PASS	check	baseline.tracked	FROZEN-BASELINE.json is committed
 PASS	check	baseline.tree	3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5 == 3caa8c1ea7cd2733b6b6f803d7659ffc4b1170bba1edb1123432c7bd6db26af5
 PASS	check	baseline.sums	12f4d90012bd4fbda75f8e33ff42e0508a1f246d7e508877e9d84f2273366249
 PASS	check	manifest.rows	161 == 161
@@ -1251,4 +1253,4 @@ PASS	check	regen.file[site-expansion.tsv]	site-expansion.tsv
 PASS	check	regen.file[SHA256SUMS]	SHA256SUMS
 PASS	check	regen.file[FROZEN-BASELINE.json]	FROZEN-BASELINE.json
 PASS	check	regen.authority_rows	authority/authority-rows.tsv
-RESULT	PASS	1253/1253	failed=0 incomplete=0
+RESULT	PASS	1255/1255	failed=0 incomplete=0
