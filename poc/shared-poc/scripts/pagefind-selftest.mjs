@@ -352,41 +352,26 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 	checkTrue(pm, "site.pages_intact_after_publish", (await readFile(path.join(siteDir, "private/index.html"), "utf8")) === sentinelBefore);
 
 	const reindexSite = path.join(consumerDir, "dist-content-reindex");
-	await writeSyntheticSite(reindexSite, { eligible: [["index.html", "en", "REINDEXTOK_ALPHA body"]], ignored: [] });
+	await writeSyntheticSite(reindexSite, { eligible: [["index.html", "en", "REINDEXALPHA marker"]], ignored: [] });
 	const reindexOutput = path.join(reindexSite, "_pagefind");
 	const reindexFirst = await invokeHook(consumerDir, reindexSite);
 	check(pm, "reindex.first_count", reindexFirst?.pageCount, 1);
 	let reindexQuery = await createQuerier(reindexOutput, reindexSite);
-	checkTrue(
-		pm,
-		"reindex.first_term.hits",
-		hits(await reindexQuery("en", "REINDEXTOK_ALPHA"), "/index") ||
-			hits(await reindexQuery("en", "REINDEXTOK_ALPHA"), "/index.html"),
-	);
-	await writeHtmlPage(reindexSite, "index.html", "en", "REINDEXTOK_BETA body", false);
+	check(pm, "reindex.first_term.hits", (await reindexQuery("en", "REINDEXALPHA")).length, 1);
+	await writeHtmlPage(reindexSite, "index.html", "en", "REINDEXBETA marker", false);
 	const reindexBetaError = await hookError(consumerDir, reindexSite);
 	checkTrue(pm, "reindex.after_edit.succeeds", reindexBetaError === null, reindexBetaError?.code ?? "ok");
 	if (reindexBetaError === null) {
 		reindexQuery = await createQuerier(reindexOutput, reindexSite);
-		checkTrue(
-			pm,
-			"reindex.after_edit.new_term.hits",
-			hits(await reindexQuery("en", "REINDEXTOK_BETA"), "/index") ||
-				hits(await reindexQuery("en", "REINDEXTOK_BETA"), "/index.html"),
-		);
-		check(pm, "reindex.after_edit.old_term_absent", (await reindexQuery("en", "REINDEXTOK_ALPHA")).length, 0);
-		await writeHtmlPage(reindexSite, "index.html", "en", "REINDEXTOK_GAMMA body", false);
+		check(pm, "reindex.after_edit.new_term.hits", (await reindexQuery("en", "REINDEXBETA")).length, 1);
+		check(pm, "reindex.after_edit.old_term_absent", (await reindexQuery("en", "REINDEXALPHA")).length, 0);
+		await writeHtmlPage(reindexSite, "index.html", "en", "REINDEXGAMMA marker", false);
 		const reindexGammaError = await hookError(consumerDir, reindexSite);
 		checkTrue(pm, "reindex.second_edit.succeeds", reindexGammaError === null, reindexGammaError?.code ?? "ok");
 		if (reindexGammaError === null) {
 			reindexQuery = await createQuerier(reindexOutput, reindexSite);
-			checkTrue(
-				pm,
-				"reindex.second_edit.new_term.hits",
-				hits(await reindexQuery("en", "REINDEXTOK_GAMMA"), "/index") ||
-					hits(await reindexQuery("en", "REINDEXTOK_GAMMA"), "/index.html"),
-			);
-			check(pm, "reindex.second_edit.prior_term_absent", (await reindexQuery("en", "REINDEXTOK_BETA")).length, 0);
+			check(pm, "reindex.second_edit.new_term.hits", (await reindexQuery("en", "REINDEXGAMMA")).length, 1);
+			check(pm, "reindex.second_edit.prior_term_absent", (await reindexQuery("en", "REINDEXBETA")).length, 0);
 		}
 	}
 

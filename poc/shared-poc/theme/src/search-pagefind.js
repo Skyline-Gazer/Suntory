@@ -38,6 +38,7 @@ export const DEFAULT_PAGEFIND_PACKAGE = "pagefind";
 const LOCK_FILENAME = ".pagefind-hook.lock";
 const STAGE_PREFIX = ".pagefind-stage-";
 const PREVIOUS_PREFIX = ".pagefind-old-";
+const PUBLISHED_MANIFEST_FILENAME = ".pagefind-published-manifest.json";
 const DECLARATION_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
 const PAGEFIND_SERVICE_TIMEOUT_MS = Number(process.env.SUNTORY_PAGEFIND_SERVICE_TIMEOUT_MS) || 120_000;
 
@@ -157,16 +158,30 @@ function workspacePackagePatterns(manifest) {
 	return [];
 }
 
+function expandNpmWorkspacePattern(pattern) {
+	const brace = pattern.match(/^\{([^}]+)\}(.+)$/);
+	if (!brace) return [pattern];
+	return brace[1].split(",").map((part) => `${part.trim()}${brace[2]}`);
+}
+
+function expandWorkspacePatterns(patterns) {
+	return patterns.flatMap((pattern) => expandNpmWorkspacePattern(pattern));
+}
+
 async function readPnpmWorkspacePatterns(workspaceRoot) {
 	const file = path.join(workspaceRoot, "pnpm-workspace.yaml");
 	if (!existsSync(file)) return null;
 	const text = await readFile(file, "utf8");
 	const patterns = [];
+	const inline = text.match(/^\s*packages:\s*\[([^\]]+)\]/m);
+	if (inline) {
+		for (const match of inline[1].matchAll(/['"]([^'"]+)['"]/g)) patterns.push(match[1]);
+	}
 	for (const line of text.split("\n")) {
 		const match = line.match(/^\s*-\s*(?:['"]([^'"]+)['"]|(\S+))\s*$/);
 		if (match) patterns.push(match[1] ?? match[2]);
 	}
-	return patterns.length > 0 ? patterns : null;
+	return patterns.length > 0 ? [...new Set(patterns)] : null;
 }
 
 function matchesWorkspacePattern(relativePosix, pattern) {
@@ -187,7 +202,9 @@ function isWorkspacePackage(packageDir, workspaceRoot, patterns) {
 	const relative = path.relative(workspaceRoot, packageDir);
 	if (relative.startsWith("..") || path.isAbsolute(relative)) return false;
 	const posix = relative.split(path.sep).join("/");
-	return patterns.some((pattern) => matchesWorkspacePattern(posix, pattern) || posix === pattern.replace(/\/$/, ""));
+	return expandWorkspacePatterns(patterns).some(
+		(pattern) => matchesWorkspacePattern(posix, pattern) || posix === pattern.replace(/\/$/, ""),
+	);
 }
 
 async function findWorkspaceHoistedPackage(ownerRoot, packageName) {
@@ -397,16 +414,52 @@ async function walkRelativeFiles(dir, base = dir, acc = []) {
 	return acc.sort();
 }
 
-async function assertSafeToReplaceOutput(outputReal, stagedRelativePaths) {
+async function loadPublishedManifestPaths(outputReal) {
+	const manifestPath = path.join(outputReal, PUBLISHED_MANIFEST_FILENAME);
+	if (!existsSync(manifestPath)) return null;
+	try {
+		const parsed = JSON.parse(await readFile(manifestPath, "utf8"));
+		if (parsed?.version !== 1 || !Array.isArray(parsed.paths)) return undefined;
+		return new Set(parsed.paths.map(String));
+	} catch {
+		return undefined;
+	}
+}
+
+async function assertSafeToReplaceOutput(outputReal) {
 	if (!existsSync(outputReal)) return;
-	const stagedSet = new Set(stagedRelativePaths);
-	for (const relative of await walkRelativeFiles(outputReal)) {
-		if (!stagedSet.has(relative)) {
+	const existing = await walkRelativeFiles(outputReal);
+	if (existing.length === 0) return;
+
+	const manifestPaths = await loadPublishedManifestPaths(outputReal);
+	if (manifestPaths === undefined) {
+		rejectUnsafe(
+			`output directory ${outputReal} has an invalid ${PUBLISHED_MANIFEST_FILENAME}; refusing to replace unverified content`,
+		);
+	}
+	if (manifestPaths === null) {
+		rejectUnsafe(
+			`output directory ${outputReal} has no verified ${PUBLISHED_MANIFEST_FILENAME} from a prior hook publication; refusing to replace unverified content`,
+		);
+	}
+
+	for (const relative of existing) {
+		if (relative === PUBLISHED_MANIFEST_FILENAME) continue;
+		if (!manifestPaths.has(relative)) {
 			rejectUnsafe(
-				`output directory ${outputReal} contains ${relative} outside the staged Pagefind bundle; refusing to replace unrelated content`,
+				`output directory ${outputReal} contains ${relative} outside the verified published bundle manifest; refusing to replace unrelated content`,
 			);
 		}
 	}
+}
+
+async function recordPublishedManifest(outputReal) {
+	const paths = (await walkRelativeFiles(outputReal)).filter((relative) => relative !== PUBLISHED_MANIFEST_FILENAME);
+	await writeFile(
+		path.join(outputReal, PUBLISHED_MANIFEST_FILENAME),
+		`${JSON.stringify({ version: 1, paths }, null, 2)}\n`,
+		"utf8",
+	);
 }
 
 function withPagefindTimeout(promise, label, timeoutMs = PAGEFIND_SERVICE_TIMEOUT_MS) {
@@ -561,9 +614,10 @@ export async function runPagefind(rawOptions = {}) {
 			);
 		}
 
-		await assertSafeToReplaceOutput(outputReal, stagedRelativePaths);
+		await assertSafeToReplaceOutput(outputReal);
 		await publishBundle(stageDir, outputReal, siteReal, options.logger);
 		stageDir = null; // the staged tree is now the published bundle
+		await recordPublishedManifest(outputReal);
 
 		const entryFile = path.join(outputReal, "pagefind-entry.json");
 		options.logger?.info?.(
