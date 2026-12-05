@@ -5,7 +5,9 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { parseInstant } from "./dates.js";
 import { slugify } from "./slug.js";
-import { legacyError, legacyMarker } from "./legacy.js";
+import { termFor } from "./taxonomy.js";
+import { buildFeedUrn, diagSafe, explicitDeclaredId, feedEligibleData } from "./identity.js";
+import { isLegacyGalleryDirectory, legacyError, legacyGalleryWarn, legacyMarker } from "./legacy.js";
 
 const RESERVED = new Set([
   "admin",
@@ -20,6 +22,8 @@ const RESERVED = new Set([
   "llms.txt",
   "llms-full.txt",
 ]);
+
+const RESERVED_LIST = [...RESERVED].sort().join(",");
 
 
 function frontmatterOf(text) {
@@ -89,8 +93,63 @@ function storageIdFromRelative(relative, config) {
 function urlIdFrom(relative, data, config) {
   const locale = localeFromRelative(relative, config);
   const storageId = storageIdFromRelative(relative, config);
-  const slug = data.slug ? String(data.slug) : storageId;
+  const contentKey =
+    locale === config.locales.default ? storageId : storageId.startsWith(`${locale}/`) ? storageId.slice(locale.length + 1) : storageId;
+  const slug = data.slug ? String(data.slug) : contentKey;
   return locale === config.locales.default ? slug : `${locale}/${slug}`;
+}
+
+function urlRouteKey(relative, data, config) {
+  const locale = localeFromRelative(relative, config);
+  const storageId = storageIdFromRelative(relative, config);
+  const contentKey =
+    locale === config.locales.default ? storageId : storageId.startsWith(`${locale}/`) ? storageId.slice(locale.length + 1) : storageId;
+  const slug = data.slug ? String(data.slug) : contentKey;
+  return `${locale}/${slug}`;
+}
+
+// Collision detection follows actual routing (paths.js): tag identity is the
+// frontmatter term string, and routes are keyed by locale + final term slug.
+// Exact repeats collapse to one term; distinct terms sharing a locale slug collide.
+function checkTagSlugs(data, relative, locale, config, errors, slugOwners) {
+  if (!Array.isArray(data.tags)) return;
+  const seenTerms = new Set();
+  for (const raw of data.tags) {
+    if (typeof raw !== "string" || !raw.trim()) continue;
+    if (seenTerms.has(raw)) continue;
+    seenTerms.add(raw);
+    let term;
+    try {
+      term = termFor(config, raw, locale);
+    } catch {
+      errors.push(
+        `[TAXONOMY_INVALID_TAG] path=${diagSafe(relative)} term=${diagSafe(raw)} expected=non-blank slugifiable string tag fix=use tags: [term-id]`,
+      );
+      continue;
+    }
+    const key = `${locale}/${term.slug}`;
+    const prior = slugOwners.get(key);
+    if (prior && prior.term !== raw) {
+      errors.push(
+        `[TAXONOMY_IMPLICIT_TAG_COLLISION] locale=${diagSafe(locale)} slug=${diagSafe(term.slug)} paths=${diagSafe(prior.path)},${diagSafe(relative)} tags=${diagSafe(prior.term)},${diagSafe(raw)} fix=use distinct tags or register a taxonomy term`,
+      );
+    } else if (!prior) {
+      slugOwners.set(key, { term: raw, path: relative });
+    }
+  }
+}
+
+function scanLegacyAlbums(root, warnings) {
+  const albumsRoot = path.resolve(root, "content/albums");
+  if (!fs.existsSync(albumsRoot)) return;
+  for (const name of fs.readdirSync(albumsRoot, { withFileTypes: true })) {
+    if (!name.isDirectory()) continue;
+    const albumDir = path.join(albumsRoot, name.name);
+    const entries = fs.readdirSync(albumDir);
+    if (isLegacyGalleryDirectory(albumDir, entries)) {
+      warnings.push(legacyGalleryWarn(path.relative(root, albumDir).replaceAll("\\", "/")));
+    }
+  }
 }
 
 function checkDates(data, relative, config, errors, { requirePublished = true } = {}) {
@@ -126,8 +185,12 @@ export function assertContentTree({ root, config }) {
     warnings.push(`[CONTENT_EMPTY_ROOT] path=${config.content.posts} expected=content files actual=empty fix=add content or explicitly configure an empty site`);
   }
 
-  const urlIds = new Map();
+  scanLegacyAlbums(root, warnings);
+
+  const urlRoutes = new Map();
   const storageIds = new Map();
+  const feedKeys = new Map();
+  const tagSlugOwners = new Map();
   for (const file of files) {
     const relative = path.relative(root, file).replaceAll("\\", "/");
     let text;
@@ -154,27 +217,60 @@ export function assertContentTree({ root, config }) {
 
     checkDates(data, relative, config, errors);
 
+    const relativeToPosts = path.relative(postsRoot, file).replaceAll("\\", "/");
+    const locale = localeFromRelative(relativeToPosts, config);
+
     if (data.tags !== undefined && !Array.isArray(data.tags)) {
       errors.push(`[CONTENT_TAGS] path=${relative} field=tags expected=array of registered term ids actual=${typeof data.tags} fix=use tags: [term-id]`);
     } else {
       for (const termId of data.tags ?? []) {
-        if (typeof termId !== "string" || !Object.hasOwn(config.taxonomies.tags, termId)) {
-          errors.push(`[TAXONOMY_UNKNOWN_TERM] path=${relative} term=${String(termId)} expected=registered tag term fix=add the term to taxonomies.tags`);
+        if (typeof termId !== "string" || !termId.trim()) {
+          errors.push(`[TAXONOMY_INVALID_TAG] path=${diagSafe(relative)} term=${diagSafe(termId)} expected=non-blank string tag fix=use tags: [term-id]`);
+        }
+      }
+      checkTagSlugs(data, relative, locale, config, errors, tagSlugOwners);
+    }
+
+    const urlId = urlIdFrom(relativeToPosts, data, config);
+    const routeKey = urlRouteKey(relativeToPosts, data, config);
+    const storageId = storageIdFromRelative(relativeToPosts, config);
+    const reservedSegment = urlId.split("/").find((segment) => RESERVED.has(segment));
+    if (reservedSegment) {
+      errors.push(
+        `[CONTENT_RESERVED_SLUG] path=${relative} expected=non-reserved slug actual=${urlId} fix=rename the file or frontmatter slug; reserved=${RESERVED_LIST}`,
+      );
+    }
+
+    const declaredId = explicitDeclaredId(data);
+    if (feedEligibleData(data, config)) {
+      if (declaredId === undefined) {
+        errors.push(
+          `[FEED_DECLARED_ID_MISSING] path=${diagSafe(relative)} expected=explicit frontmatter id for feed entries actual=absent fix=add id: to the post frontmatter (OUT-0342)`,
+        );
+      } else {
+        const built = buildFeedUrn(declaredId, locale);
+        if (built.error) {
+          errors.push(
+            `[FEED_URN_INVALID] path=${diagSafe(relative)} declaredId=${diagSafe(declaredId)} locale=${diagSafe(locale)} reason=${built.error} code=${built.code} fix=use RFC 8141-safe id and canonical BCP-47 locale`,
+          );
+        } else {
+          const key = `${built.decoded}:${built.locale}`;
+          if (feedKeys.has(key)) {
+            errors.push(
+              `[FEED_URN_COLLISION] urn=${built.urn} paths=${diagSafe(feedKeys.get(key))},${diagSafe(relative)} fix=make feed identities unique per locale (OUT-0414)`,
+            );
+          } else {
+            feedKeys.set(key, relative);
+          }
         }
       }
     }
-
-    const relativeToPosts = path.relative(postsRoot, file).replaceAll("\\", "/");
-    const urlId = urlIdFrom(relativeToPosts, data, config);
-    const storageId = storageIdFromRelative(relativeToPosts, config);
-    const first = urlId.split("/")[0];
-    if (RESERVED.has(first)) {
-      errors.push(`[CONTENT_RESERVED_SLUG] path=${relative} expected=non-reserved slug actual=${urlId} fix=rename the file or frontmatter slug`);
-    }
-    if (urlIds.has(urlId)) {
-      errors.push(`[CONTENT_DUPLICATE_ID] id=${urlId} paths=${urlIds.get(urlId)},${relative} fix=make URL ids unique; duplicates must never be resolved silently`);
+    if (urlRoutes.has(routeKey)) {
+      errors.push(
+        `[CONTENT_DUPLICATE_ID] route=${diagSafe(routeKey)} id=${diagSafe(urlId)} paths=${diagSafe(urlRoutes.get(routeKey))},${diagSafe(relative)} fix=make route ids unique; duplicates must never be resolved silently`,
+      );
     } else {
-      urlIds.set(urlId, relative);
+      urlRoutes.set(routeKey, relative);
     }
     if (storageIds.has(storageId)) {
       errors.push(`[CONTENT_DUPLICATE_STORAGE_ID] storageId=${storageId} paths=${storageIds.get(storageId)},${relative} fix=make storage paths unique`);
@@ -225,5 +321,5 @@ export function assertContentTree({ root, config }) {
     error.diagnostics = errors;
     throw error;
   }
-  return { files: files.length, ids: urlIds.size, warnings };
+  return { files: files.length, ids: urlRoutes.size, warnings };
 }
