@@ -1,5 +1,6 @@
 import config from "suntory-theme:public";
 import { forSurface, loadPages, loadPosts, sortPosts, translationsOf } from "./data.js";
+import { indexExportForLocale, stripMarkdownDirectives, uniformFeedUrn } from "./publication.js";
 import { formatRfc822, parseInstant } from "./dates.js";
 import { absolute, archivePath, localePrefix, pagePath, postPath, tagPath } from "./paths.js";
 import { termFor, termIdsOf } from "./taxonomy.js";
@@ -8,6 +9,7 @@ import { esc } from "./xml.js";
 const XML = { "Content-Type": "application/xml; charset=utf-8" };
 const TEXT = { "Content-Type": "text/plain; charset=utf-8" };
 const MARKDOWN = { "Content-Type": "text/markdown; charset=utf-8" };
+const JSON = { "Content-Type": "application/json; charset=utf-8" };
 
 function instant(value, { endOfDay = false } = {}) {
   return parseInstant(value, { timeZone: config.site.timeZone, endOfDay });
@@ -81,7 +83,7 @@ function rss(locale, posts) {
       (item) => `    <item>
       <title>${esc(item.entry.data.title)}</title>
       <link>${esc(absolute(postPath(item)))}</link>
-      <guid isPermaLink="false">${esc(item.identity.feedId)}</guid>
+      <guid isPermaLink="false">${esc(uniformFeedUrn(item.identity))}</guid>
       <pubDate>${esc(formatRfc822(postDate(item)))}</pubDate>
       <description>${esc(item.entry.data.description)}</description>
     </item>`,
@@ -110,7 +112,7 @@ function atom(locale, posts) {
       (item) => `  <entry>
     <title>${esc(item.entry.data.title)}</title>
     <link href="${esc(absolute(postPath(item)))}"/>
-    <id>${esc(item.identity.feedId)}</id>
+    <id>${esc(uniformFeedUrn(item.identity))}</id>
     <updated>${esc(lastModified(item).toISOString())}</updated>
     <published>${esc(postDate(item).toISOString())}</published>
     <summary>${esc(item.entry.data.description)}</summary>
@@ -168,10 +170,14 @@ export async function respond(kind, locale, params = {}) {
       return llms(resolvedLocale, posts);
     case "llms-full":
       return llmsFull(resolvedLocale, posts);
+    case "index-export": {
+      const records = indexExportForLocale(posts, resolvedLocale, config, (item) => absolute(postPath(item)));
+      return new Response(JSON.stringify(records), { headers: JSON });
+    }
     case "mirror": {
       const item = posts.find((candidate) => candidate.identity.locale === resolvedLocale && candidate.identity.urlSlug === params.slug);
       if (!item) throw new Error(`[MIRROR_NOT_FOUND] locale=${resolvedLocale} slug=${params.slug} fix=use a mirror-eligible post slug`);
-      return new Response(item.entry.body ?? "", { headers: MARKDOWN });
+      return new Response(stripMarkdownDirectives(item.entry.body ?? ""), { headers: MARKDOWN });
     }
     default:
       throw new Error(`[SURFACE_UNKNOWN] surface=${kind} fix=use a declared public surface`);

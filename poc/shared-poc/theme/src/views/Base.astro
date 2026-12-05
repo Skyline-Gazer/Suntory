@@ -10,6 +10,7 @@ const {
   alternates = [],
   robots = "index,follow",
   jsonLd = null,
+  ogType = "website",
 } = Astro.props;
 ---
 <!doctype html>
@@ -20,6 +21,10 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
     <link rel="canonical" href={canonical} />
     {alternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
