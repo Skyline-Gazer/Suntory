@@ -44,6 +44,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MODULE_PATH = path.resolve(HERE, "../theme/src/search-pagefind.js");
 const PAGEFIND_VERSION = "1.6.0";
 const LOCK_NAME = ".pagefind-hook.lock";
+const PUBLISHED_MANIFEST_FILENAME = ".pagefind-published-manifest.json";
 
 const argv = process.argv.slice(2);
 const optionValue = (name) => {
@@ -341,6 +342,7 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 	const sentinelBefore = await readFile(path.join(siteDir, "private/index.html"), "utf8");
 	const firstRun = await invokeHook(consumerDir, siteDir);
 	checkTrue(pm, "hook.output_entry_present", existsSync(path.join(outputDir, "pagefind-entry.json")));
+	checkTrue(pm, "publish.manifest_present_with_bundle", existsSync(path.join(outputDir, PUBLISHED_MANIFEST_FILENAME)));
 	check(pm, "index.eligible_count_accurate", firstRun?.pageCount, ELIGIBLE_PAGES.length);
 	const firstDigest = await digestTree(outputDir);
 
@@ -654,6 +656,34 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 	checkTrue(pm, "publish.stage_io_error.no_scratch_residue", (await scratchEntries(stageIoSite)).length === 0, (await scratchEntries(stageIoSite)).join(","));
 	await invokeHook(consumerDir, stageIoSite);
 	checkTrue(pm, "publish.stage_io_error.retry_succeeds", existsSync(path.join(stageIoOutput, "pagefind-entry.json")));
+
+	// R3 — ownership manifest must not be stranded after a failed republication.
+	const manifestSite = path.join(consumerDir, "dist-manifest-repub");
+	await writeSyntheticSite(manifestSite, { eligible: [["index.html", "en", "MANIFESTREPUB alpha"]], ignored: [] });
+	const manifestOutput = path.join(manifestSite, "_pagefind");
+	const manifestFile = path.join(manifestOutput, PUBLISHED_MANIFEST_FILENAME);
+	await invokeHook(consumerDir, manifestSite);
+	checkTrue(pm, "publish.manifest_repub.initial_bundle", existsSync(path.join(manifestOutput, "pagefind-entry.json")));
+	await writeHtmlPage(manifestSite, "index.html", "en", "MANIFESTREPUB beta", false);
+	const manifestDigestBefore = await digestTree(manifestOutput);
+	const manifestSentinel = await readFile(path.join(manifestSite, "index.html"), "utf8");
+	process.env.SUNTORY_PAGEFIND_W1_TEST_MANIFEST_PREP_FAIL = "1";
+	const manifestPrepError = await hookError(consumerDir, manifestSite);
+	delete process.env.SUNTORY_PAGEFIND_W1_TEST_MANIFEST_PREP_FAIL;
+	checkError(pm, "publish.manifest_prep_fail.fails_closed", manifestPrepError, "PAGEFIND_INDEX_FAILED");
+	checkTrue(
+		pm,
+		"publish.manifest_prep_fail.bundle_unchanged",
+		JSON.stringify(await digestTree(manifestOutput)) === JSON.stringify(manifestDigestBefore),
+	);
+	checkTrue(pm, "publish.manifest_prep_fail.manifest_retained", existsSync(manifestFile));
+	checkTrue(pm, "publish.manifest_prep_fail.site_sentinel_intact", (await readFile(path.join(manifestSite, "index.html"), "utf8")) === manifestSentinel);
+	checkTrue(pm, "publish.manifest_prep_fail.no_scratch_residue", (await scratchEntries(manifestSite)).length === 0, (await scratchEntries(manifestSite)).join(","));
+	const manifestRetryError = await hookError(consumerDir, manifestSite);
+	checkTrue(pm, "publish.manifest_prep_fail.retry_succeeds", manifestRetryError === null, manifestRetryError?.code ?? "ok");
+	if (manifestRetryError === null) {
+		checkTrue(pm, "publish.manifest_prep_fail.retry_manifest_present", existsSync(manifestFile));
+	}
 
 	// B5 — mandatory ignore markers survive custom exclude selectors.
 	const customSite = path.join(consumerDir, "dist-custom-selectors");

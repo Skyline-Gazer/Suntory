@@ -50,6 +50,10 @@ function selftestStageIoErrorEnabled() {
 	return process.env.SUNTORY_PAGEFIND_W1_TEST_STAGE_IO_ERROR === "1";
 }
 
+function selftestManifestPrepFailEnabled() {
+	return process.env.SUNTORY_PAGEFIND_W1_TEST_MANIFEST_PREP_FAIL === "1";
+}
+
 const MODULE_PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const KNOWN_OPTIONS = new Set([
@@ -454,6 +458,9 @@ async function assertSafeToReplaceOutput(outputReal) {
 }
 
 async function recordPublishedManifest(outputReal) {
+	if (selftestManifestPrepFailEnabled()) {
+		throw new PagefindHookError("PAGEFIND_INDEX_FAILED", "injected ownership manifest preparation failure (W1 self-test)");
+	}
 	const paths = (await walkRelativeFiles(outputReal)).filter((relative) => relative !== PUBLISHED_MANIFEST_FILENAME);
 	await writeFile(
 		path.join(outputReal, PUBLISHED_MANIFEST_FILENAME),
