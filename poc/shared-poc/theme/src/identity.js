@@ -1,15 +1,20 @@
 // Identity model: the internal id is storageId::urlSlug.
 // storageId is path-derived and locale-qualified; urlSlug is presentation only.
 import path from "node:path";
+import { parseInstant } from "./dates.js";
 import { slugify } from "./slug.js";
 
 const PCT = /^[0-9a-f]{2}$/i;
 const NSS_SAFE = /^[A-Za-z0-9._~!$&%'()*+,;=@-]+$/;
-const LOCALE = /^[a-z]{2,8}(-[a-z]{4})?(-[a-z]{2}|-[0-9]{3})?(-[a-z0-9]{1,8})*$/;
+const LOCALE_TAG = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/;
 
 function relativeToContent(filePath, config, kind) {
   const root = path.resolve(config.root, config.content[kind]);
   return path.relative(root, filePath).replaceAll("\\", "/");
+}
+
+export function diagSafe(value) {
+  return String(value).replace(/[\u0000-\u001f\u007f]/g, "?");
 }
 
 export function localeFromFile(filePath, config, kind = "posts") {
@@ -84,7 +89,7 @@ function canonicalizePctHexUpper(declaredId) {
 export function canonicalLocale(raw) {
   if (typeof raw !== "string" || !raw.trim()) return { error: "empty_locale", code: 4 };
   const norm = raw.trim().toLowerCase();
-  if (!LOCALE.test(norm)) return { error: "locale_not_canonical_bcp47_lowercase", code: 4, raw };
+  if (!LOCALE_TAG.test(norm)) return { error: "locale_not_canonical_bcp47_lowercase", code: 4, raw };
   return { normalized: norm };
 }
 
@@ -119,13 +124,42 @@ export function buildFeedUrn(declaredIdRaw, localeRaw) {
 
 export function explicitDeclaredId(data) {
   if (!data || typeof data !== "object") return undefined;
-  if (data.declaredId !== undefined && data.declaredId !== null && String(data.declaredId).trim() !== "") {
+  if (Object.hasOwn(data, "declaredId") && data.declaredId !== null && String(data.declaredId).trim() !== "") {
     return data.declaredId;
   }
-  if (data.id !== undefined && data.id !== null && String(data.id).trim() !== "") {
+  if (Object.hasOwn(data, "id") && data.id !== null && String(data.id).trim() !== "") {
     return data.id;
   }
   return undefined;
+}
+
+export function resolveBuildInstantForEligibility(config) {
+  if (config.buildInstant) return config.buildInstant;
+  if (config.build?.instant) {
+    try {
+      return parseInstant(config.build.instant, { timeZone: config.site?.timeZone ?? "UTC" }).toISOString();
+    } catch {
+      return String(config.build.instant);
+    }
+  }
+  return new Date().toISOString();
+}
+
+export function feedEligibleData(data, config) {
+  if (data.draft === true || data.private === true || data.unlisted === true || data.noindex === true) return false;
+  if (data.published === undefined) return false;
+  const now = new Date(resolveBuildInstantForEligibility(config));
+  try {
+    const published = parseInstant(data.published, { timeZone: config.site?.timeZone ?? "UTC" });
+    if (now < published) return false;
+    if (data.expiresAt) {
+      const expires = parseInstant(data.expiresAt, { timeZone: config.site?.timeZone ?? "UTC", endOfDay: true });
+      if (now >= expires) return false;
+    }
+  } catch {
+    return false;
+  }
+  return true;
 }
 
 export function identityOf(entry, config) {
@@ -135,11 +169,11 @@ export function identityOf(entry, config) {
   const declaredId = explicitDeclaredId(entry.data);
   const translationId = entry.data.translationKey ?? declaredId ?? contentKey;
   let feedId;
-  if (declaredId !== undefined) {
+  if (declaredId !== undefined && feedEligibleData(entry.data, config)) {
     const built = buildFeedUrn(declaredId, locale);
     if (built.error) {
       throw new Error(
-        `[FEED_URN_INVALID] declaredId=${String(declaredId)} locale=${locale} reason=${built.error} fix=use RFC 8141-safe id and canonical BCP-47 locale`,
+        `[FEED_URN_INVALID] declaredId=${diagSafe(declaredId)} locale=${diagSafe(locale)} reason=${built.error} fix=use RFC 8141-safe id and canonical BCP-47 locale`,
       );
     }
     feedId = built.urn;

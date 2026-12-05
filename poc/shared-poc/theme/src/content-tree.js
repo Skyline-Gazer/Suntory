@@ -5,7 +5,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { parseInstant } from "./dates.js";
 import { slugify } from "./slug.js";
-import { buildFeedUrn, explicitDeclaredId } from "./identity.js";
+import { buildFeedUrn, diagSafe, explicitDeclaredId, feedEligibleData } from "./identity.js";
 import { isLegacyGalleryDirectory, legacyError, legacyGalleryWarn, legacyMarker } from "./legacy.js";
 
 const RESERVED = new Set([
@@ -98,26 +98,44 @@ function urlIdFrom(relative, data, config) {
   return locale === config.locales.default ? slug : `${locale}/${slug}`;
 }
 
-function buildInstantOf(config) {
-  if (config.build?.instant) return config.build.instant;
-  return new Date().toISOString();
+function urlRouteKey(relative, data, config) {
+  const locale = localeFromRelative(relative, config);
+  const storageId = storageIdFromRelative(relative, config);
+  const contentKey =
+    locale === config.locales.default ? storageId : storageId.startsWith(`${locale}/`) ? storageId.slice(locale.length + 1) : storageId;
+  const slug = data.slug ? String(data.slug) : contentKey;
+  return `${locale}/${slug}`;
 }
 
-function feedEligible(data, config) {
-  if (data.draft === true || data.private === true || data.unlisted === true || data.noindex === true) return false;
-  if (data.published === undefined) return false;
-  const now = new Date(buildInstantOf(config));
-  try {
-    const published = parseInstant(data.published, { timeZone: config.site.timeZone });
-    if (now < published) return false;
-    if (data.expiresAt) {
-      const expires = parseInstant(data.expiresAt, { timeZone: config.site.timeZone, endOfDay: true });
-      if (now >= expires) return false;
+function registeredTag(config, termId) {
+  const tags = config.taxonomies?.tags;
+  return tags && Object.prototype.hasOwnProperty.call(tags, termId);
+}
+
+function checkTagSlugs(data, relative, config, errors, implicitSlugOwners) {
+  if (!Array.isArray(data.tags)) return;
+  const seenInPost = new Set();
+  for (const raw of data.tags) {
+    if (typeof raw !== "string" || !raw.trim()) continue;
+    if (registeredTag(config, raw)) continue;
+    const trimmed = raw.trim();
+    const slug = slugify(trimmed);
+    if (seenInPost.has(slug)) {
+      errors.push(
+        `[TAXONOMY_IMPLICIT_TAG_COLLISION] path=${diagSafe(relative)} slug=${diagSafe(slug)} expected=distinct implicit tags actual=duplicate slug in one post fix=use distinct tags or register a taxonomy term`,
+      );
+      continue;
     }
-  } catch {
-    return false;
+    seenInPost.add(slug);
+    const prior = implicitSlugOwners.get(slug);
+    if (prior && prior.raw !== trimmed) {
+      errors.push(
+        `[TAXONOMY_IMPLICIT_TAG_COLLISION] slug=${diagSafe(slug)} paths=${diagSafe(prior.path)},${diagSafe(relative)} tags=${diagSafe(prior.raw)},${diagSafe(trimmed)} fix=use distinct tags or register a taxonomy term`,
+      );
+    } else if (!prior) {
+      implicitSlugOwners.set(slug, { raw: trimmed, path: relative });
+    }
   }
-  return true;
 }
 
 function scanLegacyAlbums(root, warnings) {
@@ -168,9 +186,10 @@ export function assertContentTree({ root, config }) {
 
   scanLegacyAlbums(root, warnings);
 
-  const urlIds = new Map();
+  const urlRoutes = new Map();
   const storageIds = new Map();
   const feedKeys = new Map();
+  const implicitSlugOwners = new Map();
   for (const file of files) {
     const relative = path.relative(root, file).replaceAll("\\", "/");
     let text;
@@ -202,13 +221,15 @@ export function assertContentTree({ root, config }) {
     } else {
       for (const termId of data.tags ?? []) {
         if (typeof termId !== "string" || !termId.trim()) {
-          errors.push(`[TAXONOMY_INVALID_TAG] path=${relative} term=${String(termId)} expected=non-blank string tag fix=use tags: [term-id]`);
+          errors.push(`[TAXONOMY_INVALID_TAG] path=${diagSafe(relative)} term=${diagSafe(termId)} expected=non-blank string tag fix=use tags: [term-id]`);
         }
       }
+      checkTagSlugs(data, relative, config, errors, implicitSlugOwners);
     }
 
     const relativeToPosts = path.relative(postsRoot, file).replaceAll("\\", "/");
     const urlId = urlIdFrom(relativeToPosts, data, config);
+    const routeKey = urlRouteKey(relativeToPosts, data, config);
     const storageId = storageIdFromRelative(relativeToPosts, config);
     const reservedSegment = urlId.split("/").find((segment) => RESERVED.has(segment));
     if (reservedSegment) {
@@ -219,22 +240,22 @@ export function assertContentTree({ root, config }) {
 
     const locale = localeFromRelative(relativeToPosts, config);
     const declaredId = explicitDeclaredId(data);
-    if (feedEligible(data, config)) {
+    if (feedEligibleData(data, config)) {
       if (declaredId === undefined) {
         errors.push(
-          `[FEED_DECLARED_ID_MISSING] path=${relative} expected=explicit frontmatter id for feed entries actual=absent fix=add id: to the post frontmatter (OUT-0342)`,
+          `[FEED_DECLARED_ID_MISSING] path=${diagSafe(relative)} expected=explicit frontmatter id for feed entries actual=absent fix=add id: to the post frontmatter (OUT-0342)`,
         );
       } else {
         const built = buildFeedUrn(declaredId, locale);
         if (built.error) {
           errors.push(
-            `[FEED_URN_INVALID] path=${relative} declaredId=${String(declaredId)} locale=${locale} reason=${built.error} code=${built.code} fix=use RFC 8141-safe id and canonical BCP-47 locale`,
+            `[FEED_URN_INVALID] path=${diagSafe(relative)} declaredId=${diagSafe(declaredId)} locale=${diagSafe(locale)} reason=${built.error} code=${built.code} fix=use RFC 8141-safe id and canonical BCP-47 locale`,
           );
         } else {
           const key = `${built.decoded}:${built.locale}`;
           if (feedKeys.has(key)) {
             errors.push(
-              `[FEED_URN_COLLISION] urn=${built.urn} paths=${feedKeys.get(key)},${relative} fix=make feed identities unique per locale (OUT-0414)`,
+              `[FEED_URN_COLLISION] urn=${built.urn} paths=${diagSafe(feedKeys.get(key))},${diagSafe(relative)} fix=make feed identities unique per locale (OUT-0414)`,
             );
           } else {
             feedKeys.set(key, relative);
@@ -242,10 +263,12 @@ export function assertContentTree({ root, config }) {
         }
       }
     }
-    if (urlIds.has(urlId)) {
-      errors.push(`[CONTENT_DUPLICATE_ID] id=${urlId} paths=${urlIds.get(urlId)},${relative} fix=make URL ids unique; duplicates must never be resolved silently`);
+    if (urlRoutes.has(routeKey)) {
+      errors.push(
+        `[CONTENT_DUPLICATE_ID] route=${diagSafe(routeKey)} id=${diagSafe(urlId)} paths=${diagSafe(urlRoutes.get(routeKey))},${diagSafe(relative)} fix=make route ids unique; duplicates must never be resolved silently`,
+      );
     } else {
-      urlIds.set(urlId, relative);
+      urlRoutes.set(routeKey, relative);
     }
     if (storageIds.has(storageId)) {
       errors.push(`[CONTENT_DUPLICATE_STORAGE_ID] storageId=${storageId} paths=${storageIds.get(storageId)},${relative} fix=make storage paths unique`);
@@ -296,5 +319,5 @@ export function assertContentTree({ root, config }) {
     error.diagnostics = errors;
     throw error;
   }
-  return { files: files.length, ids: urlIds.size, warnings };
+  return { files: files.length, ids: urlRoutes.size, warnings };
 }

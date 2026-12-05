@@ -11,8 +11,14 @@ export function implicitTerm(rawTag) {
   return { id, slug: id, label: trimmed };
 }
 
+function registeredTerm(config, termId) {
+  const tags = config.taxonomies?.tags;
+  if (!tags || !Object.prototype.hasOwnProperty.call(tags, termId)) return null;
+  return tags[termId];
+}
+
 export function termFor(config, termId, locale) {
-  const term = config.taxonomies.tags[termId];
+  const term = registeredTerm(config, termId);
   if (term) {
     const fallback = config.locales.default;
     return {
