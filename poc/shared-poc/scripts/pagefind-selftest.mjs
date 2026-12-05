@@ -1,19 +1,29 @@
 #!/usr/bin/env node
 // W1 self-test for B2-W1-PAGEFIND (RC-02 multilingual/CJK Pagefind index hook).
 //
-// The test installs the declared Pagefind test dependency into isolated temporary
-// npm and pnpm consumer directories (no lifecycle scripts), runs the module's
-// real astro:build:done hook over synthetic static output, then loads the
-// generated Pagefind bundle in Node and issues real queries.
+// Installs the declared Pagefind test dependency into isolated temporary npm and
+// pnpm consumer projects (no lifecycle scripts), runs the real astro:build:done
+// hook over synthetic static output, and loads the generated Pagefind bundle in
+// Node to issue real queries.
 //
-// It proves, per package manager:
-//   - the hook writes a Pagefind bundle under the build output;
-//   - English, Chinese and Japanese tokens are indexed and queryable;
-//   - pages carrying data-pagefind-ignore (private/draft/noindex/unlisted
-//     representatives) produce zero hits and never appear in public results;
-//   - identical input produces byte-identical index output;
-//   - a consumer without Pagefind fails closed (non-zero, no silent empty index);
-//   - an empty site fails closed instead of shipping an empty index.
+// Covered contract:
+//   - English/Chinese/Japanese tokens are indexed and queryable.
+//   - data-pagefind-ignore pages (private/draft/noindex/unlisted) produce zero
+//     hits, including when custom excludeSelectors are configured.
+//   - Output containment: the bundle destination must be a strict descendant of
+//     the build directory; site dir, ancestors, traversal, absolute paths,
+//     symlink aliases and directories holding unrelated content are rejected
+//     before any destructive action.
+//   - Dependency ownership: Pagefind is loaded only when the consumer project
+//     (or the theme package) declares it; an undeclared ancestor copy is never
+//     imported. Declared pnpm symlinks/workspaces keep working.
+//   - Empty index: eligibility is measured from the generated index, not from
+//     the scanned HTML count. An all-ignored site fails closed and publishes
+//     nothing; mixed sites report the eligible count.
+//   - Safe publication: the new bundle is staged and validated before it
+//     replaces the previous one; failures preserve the previous index and leave
+//     no half-published bundle or scratch residue. Concurrent writers are
+//     rejected through an exclusive lock.
 //
 // Usage:
 //   node poc/shared-poc/scripts/pagefind-selftest.mjs [--pm npm|pnpm|both]
@@ -25,7 +35,7 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { lstat, mkdir, mkdtemp, open, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -33,6 +43,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MODULE_PATH = path.resolve(HERE, "../theme/src/search-pagefind.js");
 const PAGEFIND_VERSION = "1.6.0";
+const LOCK_NAME = ".pagefind-hook.lock";
 
 const argv = process.argv.slice(2);
 const optionValue = (name) => {
@@ -67,37 +78,53 @@ if (typeof pagefindIntegration !== "function" || typeof PagefindHookError !== "f
 
 // --- synthetic static output -------------------------------------------------
 
-// [relative HTML path, <html lang>, visible text, ignored?]
-const SITE_PAGES = [
-	["index.html", "en", "HomePage public alpha apples", false],
-	["en/index.html", "en", "English apples harvest", false],
-	["zh/index.html", "zh", "中文 苹果 橙子", false],
-	["ja/index.html", "ja", "日本語 りんご オレンジ", false],
-	["control/index.html", "en", "CONTROLTOKEN control page", false],
-	["private/index.html", "en", "SENTINEL_PRIVATE private body", true],
-	["draft/index.html", "en", "SENTINEL_DRAFT draft body", true],
-	["noindex/index.html", "en", "SENTINEL_NOINDEX noindex body", true],
-	["unlisted/index.html", "en", "SENTINEL_UNLISTED unlisted body", true],
+// [relative HTML path, <html lang>, visible text]
+const ELIGIBLE_PAGES = [
+	["index.html", "en", "HomePage public alpha apples"],
+	["en/index.html", "en", "English apples harvest"],
+	["zh/index.html", "zh", "中文 苹果 橙子"],
+	["ja/index.html", "ja", "日本語 りんご オレンジ"],
+	["control/index.html", "en", "CONTROLTOKEN control page"],
+];
+
+// [relative HTML path, <html lang>, visible text] — every page is ignored.
+const IGNORED_PAGES = [
+	["private/index.html", "en", "SENTINEL_PRIVATE private body"],
+	["draft/index.html", "en", "SENTINEL_DRAFT draft body"],
+	["noindex/index.html", "en", "SENTINEL_NOINDEX noindex body"],
+	["unlisted/index.html", "en", "SENTINEL_UNLISTED unlisted body"],
 ];
 
 const HIDDEN_PREFIXES = ["/private", "/draft", "/noindex", "/unlisted"];
 
-async function writeSyntheticSite(distDir, pages = SITE_PAGES) {
-	for (const [relative, lang, text, ignored] of pages) {
-		const file = path.join(distDir, relative);
-		await mkdir(path.dirname(file), { recursive: true });
-		const bodyAttributes = ignored ? " data-pagefind-ignore" : "";
-		const html = [
-			"<!doctype html>",
-			`<html lang="${lang}">`,
-			`<body${bodyAttributes}>`,
-			`<h1>${text}</h1>`,
-			`<p>${text}</p>`,
-			"</body>",
-			"</html>",
-			"",
-		].join("\n");
-		await writeFile(file, html, "utf8");
+async function writeHtmlPage(distDir, relative, lang, text, ignored) {
+	const file = path.join(distDir, relative);
+	await mkdir(path.dirname(file), { recursive: true });
+	const bodyAttributes = ignored ? " data-pagefind-ignore" : "";
+	const html = [
+		"<!doctype html>",
+		`<html lang="${lang}">`,
+		`<body${bodyAttributes}>`,
+		`<h1>${text}</h1>`,
+		`<p>${text}</p>`,
+		"</body>",
+		"</html>",
+		"",
+	].join("\n");
+	await writeFile(file, html, "utf8");
+}
+
+async function writeSyntheticSite(distDir, { eligible = ELIGIBLE_PAGES, ignored = IGNORED_PAGES } = {}) {
+	await mkdir(distDir, { recursive: true });
+	for (const [relative, lang, text] of eligible) await writeHtmlPage(distDir, relative, lang, text, false);
+	for (const [relative, lang, text] of ignored) await writeHtmlPage(distDir, relative, lang, text, true);
+}
+
+async function clearHtmlFiles(dir) {
+	for (const entry of await readdir(dir, { withFileTypes: true })) {
+		const absolute = path.join(dir, entry.name);
+		if (entry.isDirectory()) await clearHtmlFiles(absolute);
+		else if (entry.name.endsWith(".html")) await rm(absolute, { force: true });
 	}
 }
 
@@ -228,27 +255,32 @@ function runPackageManager(pm, cwd) {
 	};
 }
 
-async function makeConsumerRoot(privateRoot, pm) {
+async function makeConsumerRoot(privateRoot, pm, manifest = { name: `pagefind-w1-${pm}-consumer`, private: true, type: "module" }) {
 	const dir = await mkdtemp(path.join(privateRoot, `${pm}-consumer-`));
-	await writeFile(
-		path.join(dir, "package.json"),
-		`${JSON.stringify({ name: `pagefind-w1-${pm}-consumer`, private: true, type: "module" }, null, 2)}\n`,
-		"utf8",
-	);
+	await writeFile(path.join(dir, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 	return dir;
 }
 
 const silentLogger = { info() {}, warn() {}, error() {} };
 
-async function invokeHook(consumerDir, siteDir) {
-	const integration = pagefindIntegration({});
+async function invokeHook(consumerDir, siteDir, options = {}) {
+	const integration = pagefindIntegration(options);
 	await integration.hooks["astro:config:done"]({
 		config: { root: pathToFileURL(`${consumerDir}${path.sep}`) },
 	});
-	await integration.hooks["astro:build:done"]({
+	return await integration.hooks["astro:build:done"]({
 		dir: pathToFileURL(`${siteDir}${path.sep}`),
 		logger: silentLogger,
 	});
+}
+
+async function hookError(consumerDir, siteDir, options) {
+	try {
+		await invokeHook(consumerDir, siteDir, options);
+		return null;
+	} catch (error) {
+		return error;
+	}
 }
 
 // --- assertions -------------------------------------------------------------
@@ -263,10 +295,31 @@ function check(pm, name, actual, expected) {
 function checkTrue(pm, name, value, detail = "") {
 	record(pm, name, true, detail ? `${Boolean(value)} (${detail})` : Boolean(value), Boolean(value));
 }
+function checkError(pm, name, error, expectedCode) {
+	check(pm, name, error?.code ?? "NO_ERROR", expectedCode);
+}
+
+async function fileContent(file) {
+	try {
+		return await readFile(file, "utf8");
+	} catch {
+		return null;
+	}
+}
+
+async function scratchEntries(dir) {
+	if (!existsSync(dir)) return [];
+	return (await readdir(dir)).filter(
+		(name) => name === LOCK_NAME || name.startsWith(".pagefind-stage-") || name.startsWith(".pagefind-old-"),
+	);
+}
+
+// --- suite ------------------------------------------------------------------
 
 async function runSuiteForPackageManager(pm, privateRoot) {
 	const consumerDir = await makeConsumerRoot(privateRoot, pm);
 	const siteDir = path.join(consumerDir, "dist");
+	const outputDir = path.join(siteDir, "_pagefind");
 
 	const install = runPackageManager(pm, consumerDir);
 	checkTrue(pm, "install.succeeded", install.ok, install.ok ? "" : `exit ${install.status}`);
@@ -278,12 +331,17 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 		check(pm, "install.version", manifest.version, PAGEFIND_VERSION);
 		checkTrue(pm, "install.no_postinstall_script", !manifest.scripts?.postinstall);
 	}
+	if (pm === "pnpm") {
+		const linkPath = path.join(consumerDir, "node_modules", "pagefind");
+		const stats = existsSync(linkPath) ? await lstat(linkPath) : null;
+		checkTrue(pm, "install.pnpm_declared_symlink_accepted", stats?.isSymbolicLink() === true);
+	}
 
 	await writeSyntheticSite(siteDir);
-	const outputDir = path.join(siteDir, "_pagefind");
-
-	await invokeHook(consumerDir, siteDir);
+	const sentinelBefore = await readFile(path.join(siteDir, "private/index.html"), "utf8");
+	const firstRun = await invokeHook(consumerDir, siteDir);
 	checkTrue(pm, "hook.output_entry_present", existsSync(path.join(outputDir, "pagefind-entry.json")));
+	check(pm, "index.eligible_count_accurate", firstRun?.pageCount, ELIGIBLE_PAGES.length);
 	const firstDigest = await digestTree(outputDir);
 
 	// Determinism: rerun the hook over the same input, including the previously
@@ -291,9 +349,9 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 	await invokeHook(consumerDir, siteDir);
 	const secondDigest = await digestTree(outputDir);
 	checkTrue(pm, "index.deterministic", JSON.stringify(firstDigest) === JSON.stringify(secondDigest));
+	checkTrue(pm, "site.pages_intact_after_publish", (await readFile(path.join(siteDir, "private/index.html"), "utf8")) === sentinelBefore);
 
 	const query = await createQuerier(outputDir, siteDir);
-
 	const en = await query("en", "apples");
 	checkTrue(pm, "query.en.apples.hits_en", hits(en, "/en"));
 	checkTrue(pm, "query.en.control.hits_control", hits(await query("en", "CONTROLTOKEN"), "/control"));
@@ -308,34 +366,160 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 	]) {
 		check(pm, `exclude.${name}.zero_hits`, (await query("en", term)).length, 0);
 	}
-
 	const leaked = en.filter((url) => HIDDEN_PREFIXES.some((prefix) => url.startsWith(prefix)));
 	checkTrue(pm, "exclude.hidden_absent_from_public_results", leaked.length === 0, leaked.join(","));
 
-	// Fail closed: consumer without Pagefind must not produce an index.
+	// B2 — dependency ownership.
 	const missingConsumer = await makeConsumerRoot(privateRoot, `${pm}-missing`);
 	const missingSite = path.join(missingConsumer, "dist");
 	await writeSyntheticSite(missingSite);
-	let missingError = null;
-	try {
-		await invokeHook(missingConsumer, missingSite);
-	} catch (error) {
-		missingError = error;
-	}
-	check(pm, "failclosed.missing_pagefind.code", missingError?.code ?? "NO_ERROR", "PAGEFIND_MISSING");
+	const missingError = await hookError(missingConsumer, missingSite);
+	checkError(pm, "failclosed.missing_pagefind.code", missingError, "PAGEFIND_MISSING");
 	checkTrue(pm, "failclosed.missing_pagefind.no_output", !existsSync(path.join(missingSite, "_pagefind")));
 
-	// Fail closed: an empty site must not ship a silent empty index.
+	const fakeWorkspace = await mkdtemp(path.join(privateRoot, `${pm}-fake-ws-`));
+	const fakePackage = path.join(fakeWorkspace, "node_modules", "pagefind");
+	await mkdir(fakePackage, { recursive: true });
+	const marker = path.join(fakeWorkspace, "imported.marker");
+	await writeFile(
+		path.join(fakePackage, "package.json"),
+		`${JSON.stringify({ name: "pagefind", version: "9.9.9", type: "module", main: "./index.js" }, null, 2)}\n`,
+		"utf8",
+	);
+	await writeFile(
+		path.join(fakePackage, "index.js"),
+		`import { writeFileSync } from "node:fs";\nwriteFileSync(${JSON.stringify(marker)}, "imported");\nthrow new Error("undeclared ancestor must not be imported");\n`,
+		"utf8",
+	);
+	const undeclaredConsumer = await makeConsumerRoot(fakeWorkspace, `${pm}-undeclared`, {
+		name: "undeclared-consumer",
+		private: true,
+		type: "module",
+	});
+	const undeclaredSite = path.join(undeclaredConsumer, "dist");
+	await writeSyntheticSite(undeclaredSite);
+	const undeclaredError = await hookError(undeclaredConsumer, undeclaredSite);
+	checkError(pm, "dependency.undeclared_ancestor.rejected", undeclaredError, "PAGEFIND_MISSING");
+	checkTrue(pm, "dependency.undeclared_ancestor.not_imported", !existsSync(marker));
+
+	const declaredConsumer = await makeConsumerRoot(privateRoot, `${pm}-declared`, {
+		name: "declared-not-installed",
+		private: true,
+		type: "module",
+		dependencies: { pagefind: PAGEFIND_VERSION },
+	});
+	const declaredSite = path.join(declaredConsumer, "dist");
+	await writeSyntheticSite(declaredSite);
+	checkError(pm, "dependency.declared_not_installed.rejected", await hookError(declaredConsumer, declaredSite), "PAGEFIND_MISSING");
+
+	// B3 — empty index measured from the generated index.
+	const ignoredSite = path.join(consumerDir, "dist-all-ignored");
+	await writeSyntheticSite(ignoredSite, { eligible: [], ignored: IGNORED_PAGES });
+	const ignoredError = await hookError(consumerDir, ignoredSite);
+	checkError(pm, "empty.all_ignored.fails_closed", ignoredError, "PAGEFIND_EMPTY");
+	checkTrue(pm, "empty.all_ignored.no_output", !existsSync(path.join(ignoredSite, "_pagefind")));
+
 	const emptySite = path.join(consumerDir, "dist-empty");
 	await mkdir(emptySite, { recursive: true });
-	let emptyError = null;
-	try {
-		await invokeHook(consumerDir, emptySite);
-	} catch (error) {
-		emptyError = error;
-	}
-	check(pm, "failclosed.empty_site.code", emptyError?.code ?? "NO_ERROR", "PAGEFIND_EMPTY");
+	const emptyError = await hookError(consumerDir, emptySite);
+	checkError(pm, "failclosed.empty_site.code", emptyError, "PAGEFIND_EMPTY");
 	checkTrue(pm, "failclosed.empty_site.no_output", !existsSync(path.join(emptySite, "_pagefind")));
+
+	const preserveSite = path.join(consumerDir, "dist-preserve");
+	await writeSyntheticSite(preserveSite, { eligible: ELIGIBLE_PAGES, ignored: [] });
+	await invokeHook(consumerDir, preserveSite);
+	const preserveDigest = await digestTree(path.join(preserveSite, "_pagefind"));
+	await clearHtmlFiles(preserveSite);
+	await writeSyntheticSite(preserveSite, { eligible: [], ignored: IGNORED_PAGES });
+	checkError(pm, "empty.all_ignored.previous_index_preserved", await hookError(consumerDir, preserveSite), "PAGEFIND_EMPTY");
+	checkTrue(
+		pm,
+		"empty.all_ignored.previous_index_unchanged",
+		JSON.stringify(await digestTree(path.join(preserveSite, "_pagefind"))) === JSON.stringify(preserveDigest),
+	);
+
+	// B4 — safe publication.
+	const lockPath = path.join(siteDir, LOCK_NAME);
+	const lockHandle = await open(lockPath, "wx");
+	await lockHandle.close();
+	const lockError = await hookError(consumerDir, siteDir);
+	checkError(pm, "publish.concurrent_writer.rejected", lockError, "PAGEFIND_CONCURRENT");
+	checkTrue(
+		pm,
+		"publish.concurrent_writer.previous_index_unchanged",
+		JSON.stringify(await digestTree(outputDir)) === JSON.stringify(secondDigest),
+	);
+	await rm(lockPath, { force: true });
+	checkTrue(pm, "publish.no_scratch_residue", (await scratchEntries(siteDir)).length === 0, (await scratchEntries(siteDir)).join(","));
+
+	// B5 — mandatory ignore markers survive custom exclude selectors.
+	const customSite = path.join(consumerDir, "dist-custom-selectors");
+	await mkdir(path.join(customSite, "public"), { recursive: true });
+	await writeFile(
+		path.join(customSite, "public/index.html"),
+		'<!doctype html><html lang="en"><body><nav class="nav">NAVTOKEN navigation</nav><p>PUBLICCUSTOM body</p></body></html>\n',
+		"utf8",
+	);
+	await writeHtmlPage(customSite, "hidden/index.html", "en", "SENTINEL_CUSTOM hidden", true);
+	await invokeHook(consumerDir, customSite, { excludeSelectors: [".nav"] });
+	const customQuery = await createQuerier(path.join(customSite, "_pagefind"), customSite);
+	checkTrue(pm, "exclude.custom_selectors.public_hit", hits(await customQuery("en", "PUBLICCUSTOM"), "/public"));
+	check(pm, "exclude.custom_selectors.custom_selector_excluded", (await customQuery("en", "NAVTOKEN")).length, 0);
+	check(pm, "exclude.custom_selectors.ignore_marker_excluded", (await customQuery("en", "SENTINEL_CUSTOM")).length, 0);
+
+	// B1 — output containment. Every case must be rejected before any write.
+	const containmentCases = [
+		["dot", { outputSubdir: "." }, "PAGEFIND_OUTPUT_UNSAFE"],
+		["traversal", { outputSubdir: "../escape" }, "PAGEFIND_OPTIONS"],
+		["nested_traversal", { outputSubdir: "a/../../b" }, "PAGEFIND_OPTIONS"],
+		["absolute_outside", { outputDir: path.join(privateRoot, `outside-${pm}`) }, "PAGEFIND_OUTPUT_UNSAFE"],
+		["site_dir", { outputDir: null }, "PAGEFIND_OUTPUT_UNSAFE"],
+		["symlink_alias", { outputSubdir: "link" }, "PAGEFIND_OUTPUT_UNSAFE"],
+		["unrelated_content", { outputSubdir: "occupied" }, "PAGEFIND_OUTPUT_UNSAFE"],
+	];
+	for (const [name, rawOptions] of containmentCases) {
+		const caseSite = path.join(consumerDir, `dist-containment-${name}`);
+		await writeSyntheticSite(caseSite, { eligible: [["index.html", "en", "SITEB1SENTINEL page"]], ignored: [] });
+		const sentinelFile = path.join(caseSite, "index.html");
+		const sentinelContent = await readFile(sentinelFile, "utf8");
+		await writeFile(path.join(caseSite, "asset.txt"), "ASSET-SENTINEL", "utf8");
+		const outsideDir = path.join(consumerDir, `outside-${name}`);
+		if (name === "symlink_alias") {
+			await mkdir(outsideDir, { recursive: true });
+			await writeFile(path.join(outsideDir, "keep.txt"), "OUTSIDE-SENTINEL", "utf8");
+			await symlink(outsideDir, path.join(caseSite, "link"));
+		}
+		if (name === "unrelated_content") {
+			await mkdir(path.join(caseSite, "occupied"), { recursive: true });
+			await writeFile(path.join(caseSite, "occupied", "keep.txt"), "OCCUPIED-SENTINEL", "utf8");
+		}
+		const options = name === "site_dir" ? { outputDir: caseSite } : rawOptions;
+		const error = await hookError(consumerDir, caseSite, options);
+		checkError(pm, `containment.${name}.rejected`, error, containmentCases.find(([n]) => n === name)[2]);
+		checkTrue(pm, `containment.${name}.site_sentinel_intact`, (await fileContent(sentinelFile)) === sentinelContent);
+		checkTrue(pm, `containment.${name}.asset_intact`, existsSync(path.join(caseSite, "asset.txt")));
+		if (name === "symlink_alias") {
+			checkTrue(pm, "containment.symlink_alias.outside_intact", existsSync(path.join(outsideDir, "keep.txt")));
+			checkTrue(
+				pm,
+				"containment.symlink_alias.outside_no_index",
+				!existsSync(path.join(outsideDir, "pagefind-entry.json")),
+			);
+		}
+		if (name === "unrelated_content") {
+			checkTrue(pm, "containment.unrelated_content.keep_intact", existsSync(path.join(caseSite, "occupied", "keep.txt")));
+		}
+		if (name === "absolute_outside") {
+			checkTrue(pm, "containment.absolute_outside.not_created", !existsSync(path.join(privateRoot, `outside-${pm}`)));
+		}
+	}
+
+	// Ancestor containment is last: a defective hook would delete the consumer
+	// project, so no later assertion should depend on it.
+	const ancestorSite = path.join(consumerDir, "dist-containment-ancestor");
+	await writeSyntheticSite(ancestorSite, { eligible: [["index.html", "en", "ANCESTORSENTINEL page"]], ignored: [] });
+	const ancestorError = await hookError(consumerDir, ancestorSite, { outputDir: consumerDir });
+	checkError(pm, "containment.ancestor.rejected", ancestorError, "PAGEFIND_OUTPUT_UNSAFE");
 
 	return { consumerDir, digest: firstDigest };
 }

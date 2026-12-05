@@ -4,24 +4,43 @@
 // not change routes, page markup or any other surface contract. Publication
 // eligibility is expressed by the `data-pagefind-ignore` attribute that the
 // theme puts on private/draft/noindex/unlisted pages; Pagefind excludes those
-// elements from the generated index.
+// elements from the generated index. The marker is always kept in the selector
+// list, even when a caller supplies additional `excludeSelectors`.
 //
-// Dependency boundary: Pagefind is resolved from the *consumer project root*
-// (the Astro project that installs this theme), never from this module's own
-// location. A consumer that has not declared Pagefind therefore fails closed
-// instead of silently resolving an unrelated copy higher up the tree.
+// Dependency boundary: Pagefind is resolved only when the consumer project (or
+// this theme package) actually declares it. The resolution then follows normal
+// Node/workspace lookup from that declaring root, so a declared pnpm symlink or
+// workspace install keeps working, while an unrelated ancestor copy is never
+// imported on behalf of a project that did not ask for it.
+//
+// Output boundary: the bundle must be a strict descendant of the build
+// directory. The build directory itself, its ancestors, traversal/absolute
+// paths, symlink aliases and directories holding unrelated content are rejected
+// before any write. Publication is staged and validated first; only a complete,
+// non-empty bundle replaces the previous one, and a failed build leaves the
+// previous bundle untouched. Concurrent publishers are rejected through an
+// exclusive lock file. This is directory-entry replacement via `rename` on one
+// filesystem, not a transactional multi-file guarantee.
 //
 // W1 verifies the hook against synthetic static output. Declaring Pagefind in
 // the theme package and wiring the hook into `index.js` belongs to W2.
 
+import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
-import { readFile, rm } from "node:fs/promises";
+import { lstat, mkdir, open, readFile, readdir, realpath, rename, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const DEFAULT_OUTPUT_SUBDIR = "_pagefind";
 export const DEFAULT_EXCLUDE_SELECTORS = ["[data-pagefind-ignore]"];
 export const DEFAULT_PAGEFIND_PACKAGE = "pagefind";
+
+const LOCK_FILENAME = ".pagefind-hook.lock";
+const STAGE_PREFIX = ".pagefind-stage-";
+const PREVIOUS_PREFIX = ".pagefind-old-";
+const DECLARATION_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
+
+const MODULE_PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const KNOWN_OPTIONS = new Set([
 	"dir",
@@ -31,7 +50,6 @@ const KNOWN_OPTIONS = new Set([
 	"excludeSelectors",
 	"rootSelector",
 	"forceLanguage",
-	"allowEmpty",
 	"logger",
 	"packageName",
 ]);
@@ -71,10 +89,12 @@ function normalizeOptions(rawOptions) {
 		throw new PagefindHookError("PAGEFIND_OPTIONS", "outputSubdir must not escape the build directory");
 	}
 
-	const excludeSelectors = rawOptions.excludeSelectors ?? DEFAULT_EXCLUDE_SELECTORS;
-	if (!Array.isArray(excludeSelectors) || !excludeSelectors.every((item) => typeof item === "string" && item.length > 0)) {
+	const requestedSelectors = rawOptions.excludeSelectors ?? [];
+	if (!Array.isArray(requestedSelectors) || !requestedSelectors.every((item) => typeof item === "string" && item.length > 0)) {
 		throw new PagefindHookError("PAGEFIND_OPTIONS", "excludeSelectors must be an array of non-empty strings");
 	}
+	// The privacy marker is mandatory; callers may only add selectors.
+	const excludeSelectors = [...new Set([...DEFAULT_EXCLUDE_SELECTORS, ...requestedSelectors])];
 
 	const packageName = rawOptions.packageName ?? DEFAULT_PAGEFIND_PACKAGE;
 	if (typeof packageName !== "string" || packageName.length === 0) {
@@ -86,17 +106,39 @@ function normalizeOptions(rawOptions) {
 		root: rawOptions.root ?? process.cwd(),
 		outputDir: rawOptions.outputDir,
 		outputSubdir,
-		excludeSelectors: [...excludeSelectors],
+		excludeSelectors,
 		rootSelector: rawOptions.rootSelector,
 		forceLanguage: rawOptions.forceLanguage,
-		allowEmpty: rawOptions.allowEmpty === true,
 		logger: rawOptions.logger,
 		packageName,
 	};
 }
 
-function findPackageDirectory(root, packageName) {
-	let current = path.resolve(root);
+// --- dependency ownership ---------------------------------------------------
+
+async function readManifest(directory) {
+	try {
+		return JSON.parse(await readFile(path.join(directory, "package.json"), "utf8"));
+	} catch {
+		return null;
+	}
+}
+
+function declaresDependency(manifest, packageName) {
+	if (!manifest || typeof manifest !== "object") return false;
+	return DECLARATION_FIELDS.some(
+		(field) =>
+			manifest[field] !== null &&
+			typeof manifest[field] === "object" &&
+			Object.prototype.hasOwnProperty.call(manifest[field], packageName),
+	);
+}
+
+// Normal Node resolution from a root that has already declared the dependency.
+// This intentionally preserves pnpm direct-dependency symlinks and workspace
+// hoisting; the declaration above is what authorises the lookup.
+function findPackageDirectory(ownerRoot, packageName) {
+	let current = path.resolve(ownerRoot);
 	for (;;) {
 		const candidate = path.join(current, "node_modules", packageName);
 		if (existsSync(path.join(candidate, "package.json"))) return candidate;
@@ -120,19 +162,197 @@ function selectEntrypoint(manifest) {
 }
 
 async function resolvePagefindEntry(root, packageName) {
-	const packageDir = findPackageDirectory(root, packageName);
-	if (!packageDir) {
-		throw new PagefindHookError(
-			"PAGEFIND_MISSING",
-			`Pagefind is not installed for the consumer project at ${root}; declare "${packageName}" in that project's dependencies`,
-		);
+	const owners = [path.resolve(root)];
+	if (MODULE_PACKAGE_ROOT !== owners[0]) owners.push(MODULE_PACKAGE_ROOT);
+
+	for (const owner of owners) {
+		const ownerManifest = await readManifest(owner);
+		if (!declaresDependency(ownerManifest, packageName)) continue;
+
+		const packageDir = findPackageDirectory(owner, packageName);
+		if (!packageDir) {
+			throw new PagefindHookError(
+				"PAGEFIND_MISSING",
+				`"${packageName}" is declared by ${path.join(owner, "package.json")} but is not installed; run that project's install command`,
+			);
+		}
+		const manifest = await readManifest(packageDir);
+		if (!manifest || manifest.name !== packageName) {
+			throw new PagefindHookError(
+				"PAGEFIND_MISSING",
+				`resolved ${packageDir} is not the declared "${packageName}" package`,
+			);
+		}
+		const entrypoint = path.resolve(packageDir, selectEntrypoint(manifest));
+		if (!existsSync(entrypoint)) {
+			throw new PagefindHookError("PAGEFIND_MISSING", `Pagefind entrypoint is missing: ${entrypoint}`);
+		}
+		return pathToFileURL(entrypoint).href;
 	}
-	const manifest = JSON.parse(await readFile(path.join(packageDir, "package.json"), "utf8"));
-	const entrypoint = path.resolve(packageDir, selectEntrypoint(manifest));
-	if (!existsSync(entrypoint)) {
-		throw new PagefindHookError("PAGEFIND_MISSING", `Pagefind entrypoint is missing: ${entrypoint}`);
+
+	throw new PagefindHookError(
+		"PAGEFIND_MISSING",
+		`"${packageName}" is not declared by the consumer project at ${root} or by the theme package at ${MODULE_PACKAGE_ROOT}; add it to the consumer's dependencies instead of relying on an unrelated ancestor copy`,
+	);
+}
+
+// --- output containment -----------------------------------------------------
+
+function rejectUnsafe(message) {
+	throw new PagefindHookError("PAGEFIND_OUTPUT_UNSAFE", message);
+}
+
+async function assertNoSymlinkComponents(siteReal, relative) {
+	let current = siteReal;
+	for (const part of relative.split(path.sep).filter(Boolean)) {
+		current = path.join(current, part);
+		try {
+			const stats = await lstat(current);
+			if (stats.isSymbolicLink()) {
+				rejectUnsafe(`output destination ${current} is a symbolic link; refusing to follow it`);
+			}
+		} catch (error) {
+			if (error?.code === "ENOENT") return; // the rest does not exist yet
+			throw error;
+		}
 	}
-	return pathToFileURL(entrypoint).href;
+}
+
+async function realpathOrNearest(target) {
+	let current = path.resolve(target);
+	const tail = [];
+	while (!existsSync(current)) {
+		const parent = path.dirname(current);
+		if (parent === current) break;
+		tail.unshift(path.basename(current));
+		current = parent;
+	}
+	const real = await realpath(current);
+	return tail.length > 0 ? path.join(real, ...tail) : real;
+}
+
+async function resolveOutputLocation(siteDir, options) {
+	let siteReal;
+	try {
+		siteReal = await realpath(siteDir);
+	} catch (cause) {
+		throw new PagefindHookError("PAGEFIND_OUTPUT_UNSAFE", `build directory ${siteDir} does not exist`, { cause });
+	}
+
+	const requested =
+		options.outputDir !== undefined
+			? toFilesystemPath(options.outputDir, "outputDir")
+			: path.join(siteDir, options.outputSubdir);
+	const relative = path.relative(siteDir, requested);
+	if (relative === "" || relative.startsWith("..") || path.isAbsolute(relative)) {
+		rejectUnsafe(`output destination ${requested} must be a strict descendant of the build directory ${siteDir}`);
+	}
+
+	await assertNoSymlinkComponents(siteReal, relative);
+	const expectedReal = path.join(siteReal, relative);
+	const outputReal = await realpathOrNearest(requested);
+	if (outputReal !== expectedReal) {
+		rejectUnsafe(`output destination ${requested} resolves through an alias to ${outputReal}; refusing to publish outside ${siteReal}`);
+	}
+
+	if (existsSync(outputReal)) {
+		const stats = await lstat(outputReal);
+		if (!stats.isDirectory()) {
+			rejectUnsafe(`output destination ${outputReal} exists and is not a directory`);
+		}
+		const entries = await readdir(outputReal);
+		if (entries.length > 0 && !existsSync(path.join(outputReal, "pagefind-entry.json"))) {
+			rejectUnsafe(`output destination ${outputReal} contains unrelated content; refusing to replace it`);
+		}
+	}
+
+	return { siteReal, outputReal };
+}
+
+// --- publication ------------------------------------------------------------
+
+async function acquireLock(siteReal) {
+	const lockPath = path.join(siteReal, LOCK_FILENAME);
+	let handle;
+	try {
+		handle = await open(lockPath, "wx");
+	} catch (error) {
+		if (error?.code === "EEXIST") {
+			throw new PagefindHookError(
+				"PAGEFIND_CONCURRENT",
+				`another Pagefind build is publishing into ${siteReal}; refusing to race on the same output`,
+			);
+		}
+		throw new PagefindHookError("PAGEFIND_PUBLISH_FAILED", `could not create ${lockPath}: ${error?.message ?? error}`, {
+			cause: error,
+		});
+	}
+	try {
+		await handle.writeFile(`${process.pid}\n`, "utf8");
+		await handle.close();
+		return lockPath;
+	} catch (error) {
+		try {
+			await handle.close();
+		} catch {
+			// already closed
+		}
+		try {
+			await rm(lockPath, { force: true });
+		} catch {
+			// best effort
+		}
+		throw new PagefindHookError("PAGEFIND_PUBLISH_FAILED", `could not initialise ${lockPath}: ${error?.message ?? error}`, {
+			cause: error,
+		});
+	}
+}
+
+async function countIndexedPages(entryFile) {
+	const entry = JSON.parse(await readFile(entryFile, "utf8"));
+	let total = 0;
+	for (const language of Object.values(entry?.languages ?? {})) {
+		const count = Number(language?.page_count);
+		if (Number.isFinite(count)) total += count;
+	}
+	return total;
+}
+
+async function publishBundle(stageDir, outputReal, siteReal, logger) {
+	try {
+		await mkdir(path.dirname(outputReal), { recursive: true });
+	} catch (cause) {
+		throw new PagefindHookError("PAGEFIND_PUBLISH_FAILED", `could not create the output parent for ${outputReal}`, { cause });
+	}
+
+	const previous = existsSync(outputReal) ? path.join(siteReal, `${PREVIOUS_PREFIX}${randomUUID()}`) : null;
+	if (previous) await rename(outputReal, previous);
+	try {
+		await rename(stageDir, outputReal);
+	} catch (cause) {
+		if (previous) {
+			try {
+				await rename(previous, outputReal);
+			} catch (restoreError) {
+				throw new PagefindHookError(
+					"PAGEFIND_PUBLISH_FAILED",
+					`could not publish ${outputReal}; the previous bundle is retained at ${previous} (restore failed: ${restoreError?.message ?? restoreError})`,
+					{ cause },
+				);
+			}
+		}
+		throw new PagefindHookError("PAGEFIND_PUBLISH_FAILED", `could not publish ${outputReal}; the previous bundle was restored`, {
+			cause,
+		});
+	}
+
+	if (previous) {
+		try {
+			await rm(previous, { recursive: true, force: true });
+		} catch (error) {
+			logger?.warn?.(`Pagefind: published a new index but could not remove the previous bundle ${previous}: ${error?.message ?? error}`);
+		}
+	}
 }
 
 /**
@@ -141,29 +361,30 @@ async function resolvePagefindEntry(root, packageName) {
  * @param {object} rawOptions
  * @param {string|URL} rawOptions.dir static build output directory
  * @param {string|URL} [rawOptions.root] consumer project root used to resolve Pagefind
- * @param {string|URL} [rawOptions.outputDir] explicit bundle directory
+ * @param {string|URL} [rawOptions.outputDir] explicit bundle directory (must stay inside `dir`)
  * @param {string} [rawOptions.outputSubdir="_pagefind"] bundle directory relative to `dir`
- * @param {string[]} [rawOptions.excludeSelectors] selectors Pagefind must ignore
- * @param {boolean} [rawOptions.allowEmpty=false] permit a zero-page index
- * @returns {Promise<{outputDir: string, pageCount: number}>}
+ * @param {string[]} [rawOptions.excludeSelectors] extra selectors Pagefind must ignore
+ * @returns {Promise<{outputDir: string, pageCount: number, entryFile: string}>}
  */
 export async function runPagefind(rawOptions = {}) {
 	const options = normalizeOptions(rawOptions);
 	const siteDir = toFilesystemPath(options.dir, "dir");
 	const root = toFilesystemPath(options.root, "root");
-	const outputDir = options.outputDir
-		? toFilesystemPath(options.outputDir, "outputDir")
-		: path.join(siteDir, options.outputSubdir);
-	const entryUrl = await resolvePagefindEntry(root, options.packageName);
+	const { siteReal, outputReal } = await resolveOutputLocation(siteDir, options);
+	const lockPath = await acquireLock(siteReal);
 
-	let pagefind;
+	let stageDir = null;
+	let pagefind = null;
 	try {
-		pagefind = await import(entryUrl);
-	} catch (cause) {
-		throw new PagefindHookError("PAGEFIND_UNAVAILABLE", `Pagefind could not be loaded: ${cause?.message ?? cause}`, { cause });
-	}
+		const entryUrl = await resolvePagefindEntry(root, options.packageName);
+		try {
+			pagefind = await import(entryUrl);
+		} catch (cause) {
+			throw new PagefindHookError("PAGEFIND_UNAVAILABLE", `Pagefind could not be loaded: ${cause?.message ?? cause}`, {
+				cause,
+			});
+		}
 
-	try {
 		const created = await pagefind.createIndex({
 			excludeSelectors: options.excludeSelectors,
 			...(options.rootSelector ? { rootSelector: options.rootSelector } : {}),
@@ -179,33 +400,59 @@ export async function runPagefind(rawOptions = {}) {
 		if (indexed?.errors?.length) {
 			throw new PagefindHookError("PAGEFIND_INDEX_FAILED", `Pagefind could not index ${siteDir}: ${indexed.errors.join("; ")}`);
 		}
-		const pageCount = Number(indexed?.page_count) || 0;
-		if (pageCount === 0 && !options.allowEmpty) {
-			throw new PagefindHookError("PAGEFIND_EMPTY", `Pagefind found no HTML pages under ${siteDir}; refusing to write an empty search index`);
-		}
 
-		await rm(outputDir, { recursive: true, force: true });
-		const written = await index.writeFiles({ outputPath: outputDir });
+		// Stage inside the build directory so publication can use one atomic
+		// directory-entry rename on the same filesystem.
+		stageDir = path.join(siteReal, `${STAGE_PREFIX}${randomUUID()}`);
+		await mkdir(stageDir, { recursive: true });
+		const written = await index.writeFiles({ outputPath: stageDir });
 		if (written?.errors?.length) {
-			throw new PagefindHookError("PAGEFIND_INDEX_FAILED", `Pagefind could not write ${outputDir}: ${written.errors.join("; ")}`);
+			throw new PagefindHookError("PAGEFIND_INDEX_FAILED", `Pagefind could not write the staged index: ${written.errors.join("; ")}`);
 		}
 
-		const entryFile = path.join(outputDir, "pagefind-entry.json");
-		if (!existsSync(entryFile)) {
-			throw new PagefindHookError("PAGEFIND_OUTPUT_MISSING", `Pagefind did not write ${entryFile}`);
+		const stagedEntry = path.join(stageDir, "pagefind-entry.json");
+		if (!existsSync(stagedEntry)) {
+			throw new PagefindHookError("PAGEFIND_OUTPUT_MISSING", `Pagefind did not write ${stagedEntry}`);
+		}
+		const pageCount = await countIndexedPages(stagedEntry);
+		if (pageCount === 0) {
+			throw new PagefindHookError(
+				"PAGEFIND_EMPTY",
+				`Pagefind indexed no eligible pages under ${siteDir} (${Number(indexed?.page_count) || 0} HTML files scanned); refusing to publish an empty search index`,
+			);
 		}
 
-		options.logger?.info?.(`Pagefind: indexed ${pageCount} pages into ${path.relative(siteDir, outputDir) || "."}`);
-		return { outputDir, pageCount, entryFile };
+		await publishBundle(stageDir, outputReal, siteReal, options.logger);
+		stageDir = null; // the staged tree is now the published bundle
+
+		const entryFile = path.join(outputReal, "pagefind-entry.json");
+		options.logger?.info?.(
+			`Pagefind: indexed ${pageCount} eligible pages into ${path.relative(siteReal, outputReal) || "."}`,
+		);
+		return { outputDir: outputReal, pageCount, entryFile };
 	} catch (error) {
 		if (error instanceof PagefindHookError) throw error;
 		throw new PagefindHookError("PAGEFIND_INDEX_FAILED", `Pagefind indexing failed: ${error?.message ?? error}`, { cause: error });
 	} finally {
+		if (stageDir) {
+			try {
+				await rm(stageDir, { recursive: true, force: true });
+			} catch {
+				// only our own staging directory
+			}
+		}
+		if (pagefind) {
+			try {
+				await pagefind.close();
+			} catch {
+				// Closing the shared Pagefind service is best effort; a failure here
+				// must not mask the indexing result.
+			}
+		}
 		try {
-			await pagefind.close();
+			await rm(lockPath, { force: true });
 		} catch {
-			// Closing the shared Pagefind service is best effort; a failure here
-			// must not mask the indexing result.
+			// only the lock this call created
 		}
 	}
 }
@@ -227,7 +474,7 @@ export default function suntoryPagefind(rawOptions = {}) {
 				if (projectRoot === undefined) projectRoot = toFilesystemPath(config.root, "config.root");
 			},
 			"astro:build:done": async ({ dir, logger }) => {
-				await runPagefind({
+				return await runPagefind({
 					...rawOptions,
 					dir,
 					root: projectRoot ?? rawOptions.root,
