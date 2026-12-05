@@ -578,16 +578,16 @@ async function runSuiteForPackageManager(pm, privateRoot) {
 	await writeSyntheticSite(bundleAssetSite, { eligible: [["index.html", "en", "BUNDLEASSET page"]], ignored: [] });
 	await invokeHook(consumerDir, bundleAssetSite);
 	const bundleOutput = path.join(bundleAssetSite, "_pagefind");
-	const bundleDigestBefore = await digestTree(bundleOutput);
 	const extraAsset = path.join(bundleOutput, "extra-asset.dat");
 	await writeFile(extraAsset, "EXTRA-SENTINEL", "utf8");
+	const bundleDigestWithExtra = await digestTree(bundleOutput);
 	const bundleSentinel = await readFile(path.join(bundleAssetSite, "index.html"), "utf8");
 	const bundleAssetError = await hookError(consumerDir, bundleAssetSite);
 	checkError(pm, "containment.existing_bundle_extra_asset.rejected", bundleAssetError, "PAGEFIND_OUTPUT_UNSAFE");
 	checkTrue(
 		pm,
 		"containment.existing_bundle_extra_asset.index_unchanged",
-		JSON.stringify(await digestTree(bundleOutput)) === JSON.stringify(bundleDigestBefore),
+		JSON.stringify(await digestTree(bundleOutput)) === JSON.stringify(bundleDigestWithExtra),
 	);
 	checkTrue(pm, "containment.existing_bundle_extra_asset.extra_preserved", (await fileContent(extraAsset)) === "EXTRA-SENTINEL");
 	checkTrue(pm, "containment.existing_bundle_extra_asset.site_sentinel_intact", (await readFile(path.join(bundleAssetSite, "index.html"), "utf8")) === bundleSentinel);

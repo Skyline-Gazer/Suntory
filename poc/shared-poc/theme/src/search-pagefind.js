@@ -27,7 +27,7 @@
 
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
-import { lstat, mkdir, open, readFile, readdir, realpath, rename, rm } from "node:fs/promises";
+import { lstat, mkdir, open, readFile, readdir, realpath, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -39,6 +39,15 @@ const LOCK_FILENAME = ".pagefind-hook.lock";
 const STAGE_PREFIX = ".pagefind-stage-";
 const PREVIOUS_PREFIX = ".pagefind-old-";
 const DECLARATION_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
+const PAGEFIND_SERVICE_TIMEOUT_MS = Number(process.env.SUNTORY_PAGEFIND_SERVICE_TIMEOUT_MS) || 120_000;
+
+function selftestAbortWriteEnabled() {
+	return process.env.SUNTORY_PAGEFIND_W1_TEST_ABORT_WRITE === "1";
+}
+
+function selftestStageIoErrorEnabled() {
+	return process.env.SUNTORY_PAGEFIND_W1_TEST_STAGE_IO_ERROR === "1";
+}
 
 const MODULE_PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -134,18 +143,79 @@ function declaresDependency(manifest, packageName) {
 	);
 }
 
-// Normal Node resolution from a root that has already declared the dependency.
-// This intentionally preserves pnpm direct-dependency symlinks and workspace
-// hoisting; the declaration above is what authorises the lookup.
-function findPackageDirectory(ownerRoot, packageName) {
-	let current = path.resolve(ownerRoot);
+function directPackageDirectory(ownerRoot, packageName) {
+	const candidate = path.join(path.resolve(ownerRoot), "node_modules", packageName);
+	return existsSync(path.join(candidate, "package.json")) ? candidate : null;
+}
+
+function workspacePackagePatterns(manifest) {
+	const workspaces = manifest?.workspaces;
+	if (Array.isArray(workspaces)) return workspaces;
+	if (workspaces && typeof workspaces === "object" && Array.isArray(workspaces.packages)) {
+		return workspaces.packages;
+	}
+	return [];
+}
+
+async function readPnpmWorkspacePatterns(workspaceRoot) {
+	const file = path.join(workspaceRoot, "pnpm-workspace.yaml");
+	if (!existsSync(file)) return null;
+	const text = await readFile(file, "utf8");
+	const patterns = [];
+	for (const line of text.split("\n")) {
+		const match = line.match(/^\s*-\s*(?:['"]([^'"]+)['"]|(\S+))\s*$/);
+		if (match) patterns.push(match[1] ?? match[2]);
+	}
+	return patterns.length > 0 ? patterns : null;
+}
+
+function matchesWorkspacePattern(relativePosix, pattern) {
+	const regex = new RegExp(
+		`^${pattern
+			.split("/")
+			.map((segment) => {
+				if (segment === "**") return ".*";
+				if (segment.includes("*")) return segment.replace(/\*/g, "[^/]+");
+				return segment.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+			})
+			.join("\\/")}$`,
+	);
+	return regex.test(relativePosix);
+}
+
+function isWorkspacePackage(packageDir, workspaceRoot, patterns) {
+	const relative = path.relative(workspaceRoot, packageDir);
+	if (relative.startsWith("..") || path.isAbsolute(relative)) return false;
+	const posix = relative.split(path.sep).join("/");
+	return patterns.some((pattern) => matchesWorkspacePattern(posix, pattern) || posix === pattern.replace(/\/$/, ""));
+}
+
+async function findWorkspaceHoistedPackage(ownerRoot, packageName) {
+	const owner = path.resolve(ownerRoot);
+	const direct = directPackageDirectory(owner, packageName);
+	if (direct) return direct;
+
+	let current = owner;
 	for (;;) {
-		const candidate = path.join(current, "node_modules", packageName);
-		if (existsSync(path.join(candidate, "package.json"))) return candidate;
+		const pnpmPatterns = await readPnpmWorkspacePatterns(current);
+		if (pnpmPatterns && isWorkspacePackage(owner, current, pnpmPatterns)) {
+			const hoisted = directPackageDirectory(current, packageName);
+			if (hoisted) return hoisted;
+		}
+
+		const manifest = await readManifest(current);
+		const npmPatterns = workspacePackagePatterns(manifest);
+		if (npmPatterns.length > 0 && (current === owner || isWorkspacePackage(owner, current, npmPatterns))) {
+			const hoisted = directPackageDirectory(current, packageName);
+			if (hoisted) return hoisted;
+		}
+
 		const parent = path.dirname(current);
-		if (parent === current) return null;
+		if (parent === current) break;
 		current = parent;
 	}
+
+	return null;
 }
 
 function selectEntrypoint(manifest) {
@@ -169,7 +239,7 @@ async function resolvePagefindEntry(root, packageName) {
 		const ownerManifest = await readManifest(owner);
 		if (!declaresDependency(ownerManifest, packageName)) continue;
 
-		const packageDir = findPackageDirectory(owner, packageName);
+		const packageDir = await findWorkspaceHoistedPackage(owner, packageName);
 		if (!packageDir) {
 			throw new PagefindHookError(
 				"PAGEFIND_MISSING",
@@ -318,6 +388,78 @@ async function countIndexedPages(entryFile) {
 	return total;
 }
 
+async function walkRelativeFiles(dir, base = dir, acc = []) {
+	for (const entry of await readdir(dir, { withFileTypes: true })) {
+		const absolute = path.join(dir, entry.name);
+		if (entry.isDirectory()) await walkRelativeFiles(absolute, base, acc);
+		else acc.push(path.relative(base, absolute).split(path.sep).join("/"));
+	}
+	return acc.sort();
+}
+
+async function assertSafeToReplaceOutput(outputReal, stagedRelativePaths) {
+	if (!existsSync(outputReal)) return;
+	const stagedSet = new Set(stagedRelativePaths);
+	for (const relative of await walkRelativeFiles(outputReal)) {
+		if (!stagedSet.has(relative)) {
+			rejectUnsafe(
+				`output directory ${outputReal} contains ${relative} outside the staged Pagefind bundle; refusing to replace unrelated content`,
+			);
+		}
+	}
+}
+
+function withPagefindTimeout(promise, label, timeoutMs = PAGEFIND_SERVICE_TIMEOUT_MS) {
+	return new Promise((resolve, reject) => {
+		const timer = setTimeout(() => {
+			reject(new PagefindHookError("PAGEFIND_INDEX_FAILED", `${label} timed out after ${timeoutMs}ms`));
+		}, timeoutMs);
+		promise.then(
+			(value) => {
+				clearTimeout(timer);
+				resolve(value);
+			},
+			(error) => {
+				clearTimeout(timer);
+				reject(error);
+			},
+		);
+	});
+}
+
+async function writeStagedBundleFromIndex(index, stageDir, pagefindService) {
+	const abortWrite = selftestAbortWriteEnabled();
+	if (abortWrite && pagefindService) {
+		await pagefindService.close();
+	}
+	const filesResult = await withPagefindTimeout(
+		index.getFiles(),
+		"Pagefind getFiles",
+		abortWrite ? 5_000 : PAGEFIND_SERVICE_TIMEOUT_MS,
+	);
+	if (filesResult?.errors?.length) {
+		throw new PagefindHookError("PAGEFIND_INDEX_FAILED", `Pagefind could not read staged files: ${filesResult.errors.join("; ")}`);
+	}
+	const files = filesResult?.files;
+	if (!Array.isArray(files) || files.length === 0) {
+		throw new PagefindHookError("PAGEFIND_INDEX_FAILED", "Pagefind returned no staged files");
+	}
+
+	for (const file of files) {
+		if (typeof file?.path !== "string" || file.path.length === 0) {
+			throw new PagefindHookError("PAGEFIND_INDEX_FAILED", "Pagefind returned a staged file without a path");
+		}
+		if (selftestStageIoErrorEnabled()) {
+			throw new PagefindHookError("PAGEFIND_INDEX_FAILED", "injected stage write failure (W1 self-test)");
+		}
+		const target = path.join(stageDir, ...file.path.split("/"));
+		await mkdir(path.dirname(target), { recursive: true });
+		await writeFile(target, file.content);
+	}
+
+	return await walkRelativeFiles(stageDir);
+}
+
 async function publishBundle(stageDir, outputReal, siteReal, logger) {
 	try {
 		await mkdir(path.dirname(outputReal), { recursive: true });
@@ -405,10 +547,7 @@ export async function runPagefind(rawOptions = {}) {
 		// directory-entry rename on the same filesystem.
 		stageDir = path.join(siteReal, `${STAGE_PREFIX}${randomUUID()}`);
 		await mkdir(stageDir, { recursive: true });
-		const written = await index.writeFiles({ outputPath: stageDir });
-		if (written?.errors?.length) {
-			throw new PagefindHookError("PAGEFIND_INDEX_FAILED", `Pagefind could not write the staged index: ${written.errors.join("; ")}`);
-		}
+		const stagedRelativePaths = await writeStagedBundleFromIndex(index, stageDir, pagefind);
 
 		const stagedEntry = path.join(stageDir, "pagefind-entry.json");
 		if (!existsSync(stagedEntry)) {
@@ -422,6 +561,7 @@ export async function runPagefind(rawOptions = {}) {
 			);
 		}
 
+		await assertSafeToReplaceOutput(outputReal, stagedRelativePaths);
 		await publishBundle(stageDir, outputReal, siteReal, options.logger);
 		stageDir = null; // the staged tree is now the published bundle
 
