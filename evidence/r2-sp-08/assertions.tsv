@@ -1,0 +1,10 @@
+id	status	detail
+sp08-tarball-hashes-and-overlay-diff	PASS	poc.7=361ea113b984(49050B) poc.8=daf31914c4e5(49226B) overlay=4 files
+sp08-npm-poc7-initial-build	PASS	npm poc.7 build exit=0 dist_files=37 user_files=17 byte-identical
+sp08-npm-OUT-0486-upgrade-poc7-to-poc8	PASS	npm upgraded to 0.0.0-poc.8, feeds.limit warned (-> feeds.maxItems), build exit=0, 17 user files byte-identical
+sp08-npm-OUT-0487-OUT-0489-rollback-poc8-to-poc7	PASS	npm rolled back to 0.0.0-poc.7, dist/ 100% byte-identical (37 files), 17 user files byte-identical
+sp08-pnpm-poc7-initial-build	PASS	pnpm poc.7 build exit=0 dist_files=37 user_files=17 byte-identical
+sp08-pnpm-OUT-0486-upgrade-poc7-to-poc8	PASS	pnpm upgraded to 0.0.0-poc.8, feeds.limit warned (-> feeds.maxItems), build exit=0, 17 user files byte-identical
+sp08-pnpm-OUT-0487-OUT-0489-rollback-poc8-to-poc7	PASS	pnpm rolled back to 0.0.0-poc.7, dist/ 100% byte-identical (37 files), 17 user files byte-identical
+sp08-npm-vs-pnpm-dist-parity	PASS	npm and pnpm dist/ 100% byte-identical (37 files)
+sp08-OUT-0488-G-P11-42-removed-keys-named-poc7-and-poc8	PASS	poc.7 & poc.8 CLI+build fail closed with CONFIG_REMOVED_KEY naming both removed.music.enable and removed.gallery.enable
