@@ -422,14 +422,6 @@ export function validateAttachments({ entries, contentRoot, config, maxFileBytes
       }
 
       const outputRelative = `${OUTPUT_PREFIX}/${urlId}/${relative}`;
-      if (seenRealpaths.has(sourceReal)) {
-        const record = { urlId, path: outputRelative, sourcePath: sourceReal, reference };
-        entryDeduplicated.push(record);
-        deduplicated.push(record);
-        continue;
-      }
-      seenRealpaths.set(sourceReal, outputRelative);
-
       const record = { urlId, path: outputRelative, sourcePath: sourceReal, reference };
       const outputKey = outputRelative.toLowerCase();
       const existing = outputMap.get(outputKey);
@@ -446,6 +438,12 @@ export function validateAttachments({ entries, contentRoot, config, maxFileBytes
         deduplicated.push(record);
         continue;
       }
+      if (seenRealpaths.has(sourceReal)) {
+        entryDeduplicated.push(record);
+        deduplicated.push(record);
+        continue;
+      }
+      seenRealpaths.set(sourceReal, outputRelative);
       outputMap.set(outputKey, record);
       entryFiles.push(record);
       files.push(record);
@@ -798,6 +796,13 @@ function underAnyPrefix(relative, prefixes) {
 // --- manifest ---------------------------------------------------------------
 
 function resolveManifestPath(customPath, outputRootReal) {
+  if (customPath && path.sep === "/" && String(customPath).includes("\\")) {
+    throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", {
+      path: String(customPath),
+      expected: "POSIX manifest path without backslashes",
+      actual: "contains backslash",
+    });
+  }
   const candidate = customPath
     ? path.isAbsolute(customPath)
       ? path.resolve(customPath)
@@ -806,7 +811,7 @@ function resolveManifestPath(customPath, outputRootReal) {
   if (!isWithin(outputRootReal, candidate) || candidate === outputRootReal) {
     throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: candidate, expected: "manifest inside the output root", actual: "outside" });
   }
-  const relative = path.relative(outputRootReal, candidate).replaceAll("\\", "/");
+  const relative = path.relative(outputRootReal, candidate).split(path.sep).join("/");
   return { absolute: candidate, relative };
 }
 
@@ -907,7 +912,7 @@ function writeManifest(manifestInfo, outputRootReal, items) {
 
 // --- publication ------------------------------------------------------------
 
-function selectRemovableStale(staleItems, outputRootReal) {
+function selectRemovableStale(staleItems, outputRootReal, { failOnMismatchUrlIds = null } = {}) {
   const removable = [];
   for (const item of staleItems) {
     const absolute = containedOutputPath(outputRootReal, item.path);
@@ -929,6 +934,13 @@ function selectRemovableStale(staleItems, outputRootReal) {
     // ensuring private/removed posts never leave hard-linked files exposed.
     if (meta.size === item.size && meta.sha256 === item.sha256) {
       removable.push({ item, absolute });
+    } else if (failOnMismatchUrlIds && failOnMismatchUrlIds.has(item.urlId)) {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_CONFLICT", {
+        path: item.path,
+        expected: `unmodified managed attachment (sha256=${item.sha256}, size=${item.size}) before private/ineligible transition`,
+        actual: `modified on-disk file (sha256=${meta.sha256}, size=${meta.size}) would remain exposed`,
+        fix: "remove or reconcile the modified file in outputRoot before publishing the private/ineligible transition",
+      });
     }
   }
   return removable;
@@ -964,7 +976,7 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
   );
 
   assertContainedAncestors(outputRootReal, manifestInfo.relative, { createDirs: true });
-  const lockDir = path.dirname(manifestInfo.absolute);
+  const lockDir = outputRootReal;
 
   return withOutputLock(lockDir, lockTimeoutMs, () => {
     const prior = readManifest(manifestInfo, outputRootReal);
@@ -1007,7 +1019,8 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
 
     // Verify stale ownership FIRST so destination preflight evaluates the tree
     // as it will look after verified removable stale files are cleared.
-    const removableStale = selectRemovableStale(stale, outputRootReal);
+    const ineligibleUrlIds = new Set(plan.entries.filter((entry) => !entry.eligible).map((entry) => entry.urlId));
+    const removableStale = selectRemovableStale(stale, outputRootReal, { failOnMismatchUrlIds: ineligibleUrlIds });
     const removableAbsSet = new Set(removableStale.map((entry) => entry.absolute));
     const removableStaleByLower = new Map(removableStale.map((entry) => [entry.item.path.toLowerCase(), entry]));
 
@@ -1172,6 +1185,7 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
           } catch {}
         }
       }
+      let restoreFailed = false;
       for (const entry of staged) {
         if (entry.tempPath) {
           try {
@@ -1181,7 +1195,9 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
         if (entry.backupPath) {
           try {
             fs.renameSync(entry.backupPath, entry.destination);
-          } catch {}
+          } catch {
+            restoreFailed = true;
+          }
         }
       }
       for (const dir of [...createdDirs].reverse()) {
@@ -1193,16 +1209,22 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
         try {
           if (dir.backupPath) fs.renameSync(dir.backupPath, dir.originalPath);
           else fs.mkdirSync(dir.originalPath);
-        } catch {}
+        } catch {
+          restoreFailed = true;
+        }
       }
       for (const rem of [...removedBackups].reverse()) {
         try {
           fs.renameSync(rem.backupPath, rem.originalPath);
+        } catch {
+          restoreFailed = true;
+        }
+      }
+      if (!restoreFailed) {
+        try {
+          fs.rmSync(txDir, { recursive: true, force: true });
         } catch {}
       }
-      try {
-        fs.rmSync(txDir, { recursive: true, force: true });
-      } catch {}
       throw error;
     }
   });
@@ -1217,7 +1239,7 @@ export function cleanupStaleAttachments({ outputRoot, expected = [], managedPref
   const outputRootReal = resolveAndValidateOutputRoot(outputRoot, { create: false });
   const manifestInfo = resolveManifestPath(manifestPath, outputRootReal);
   assertContainedAncestors(outputRootReal, manifestInfo.relative, { createDirs: true });
-  const lockDir = path.dirname(manifestInfo.absolute);
+  const lockDir = outputRootReal;
 
   return withOutputLock(lockDir, lockTimeoutMs, () => {
     const expectedSet = new Set(expected);
