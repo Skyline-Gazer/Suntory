@@ -772,6 +772,79 @@ try {
     check("regression.rename_preserves_dir_ino", statAfter.ino, statBefore.ino);
     check("regression.rename_new_bytes", read(output, "posts/perms/new.pdf"), "NEW_PDF");
   }
+
+  // --- regression: flat non-bundle posts do not poison bundle containment ---
+  {
+    const output = freshOutput("flat-posts");
+    const flatDraftFile = path.join(postsRoot, "wip-draft.md");
+    fs.writeFileSync(flatDraftFile, "---\ntitle: wip\n---\n");
+    const flatDraft = {
+      urlId: "wip-draft",
+      file: flatDraftFile,
+      data: { published: "2020-01-01", draft: true },
+      body: "",
+    };
+    const flatNoteFile = path.join(postsRoot, "flat-note.md");
+    fs.writeFileSync(flatNoteFile, "---\ntitle: note\n---\n");
+    fs.writeFileSync(path.join(postsRoot, "stray-root-file.txt"), "DO_NOT_PUBLISH");
+    const flatNote = {
+      urlId: "flat-note",
+      file: flatNoteFile,
+      data: { published: "2020-01-01" },
+      body: "",
+    };
+    const leafPost = entry("leaf-ok", "leaf-ok", { files: { "photo.png": "LEAF_PNG" }, attachments: ["photo.png"] });
+
+    const res = runPublish("flat-posts", [flatDraft, flatNote, leafPost], output);
+    check("regression.flat_draft.does_not_block_leaf", read(output, "posts/leaf-ok/photo.png"), "LEAF_PNG");
+    checkTrue("regression.flat_eligible.no_sibling_scan", !exists(output, "posts/flat-note/stray-root-file.txt"));
+    check("regression.flat_posts.copied_count", res.copied.length, 1);
+
+    // Clean up stray root file so later tests are unaffected
+    fs.rmSync(path.join(postsRoot, "stray-root-file.txt"), { force: true });
+    fs.rmSync(flatDraftFile, { force: true });
+    fs.rmSync(flatNoteFile, { force: true });
+  }
+
+  // --- regression: case-insensitive Index.md recognized as protected bundle ---
+  {
+    const upperDir = path.join(postsRoot, "upper-protected");
+    fs.mkdirSync(upperDir, { recursive: true });
+    fs.writeFileSync(path.join(upperDir, "Index.md"), "---\ntitle: secret\nprivate: true\n---\n");
+    fs.writeFileSync(path.join(upperDir, "secret.png"), "UPPER_SECRET");
+    const pubDir = bundle("pub-link-upper", {});
+    fs.symlinkSync(path.join(upperDir, "secret.png"), path.join(pubDir, "leak.png"));
+    const pubPost = {
+      urlId: "pub-link-upper",
+      file: path.join(pubDir, "index.md"),
+      data: { published: "2020-01-01" },
+      body: "",
+      attachments: ["leak.png"],
+    };
+    checkError(
+      "regression.upper_index_md_protected",
+      () => validateAttachments({ entries: [pubPost], contentRoot, config }),
+      "ATTACHMENT_PROTECTED_TARGET",
+    );
+  }
+
+  // --- regression: FIFO at stale path fails closed without hanging ----------
+  if (process.platform !== "win32") {
+    const output = freshOutput("stale-fifo");
+    const post = entry("fifo-post", "fifo-post", { files: { "a.png": "A" }, attachments: ["a.png"] });
+    runPublish("fifo-init", [post], output);
+    const target = path.join(output, "posts", "fifo-post", "a.png");
+    fs.unlinkSync(target);
+    const mk = spawnSync("mkfifo", [target], { encoding: "utf8" });
+    if (mk.status === 0) {
+      checkError(
+        "regression.stale_fifo.fails_closed",
+        () => cleanupStaleAttachments({ outputRoot: output, expected: [] }),
+        "ATTACHMENT_OUTPUT_ESCAPE",
+      );
+      fs.unlinkSync(target);
+    }
+  }
 } finally {
   if (!keepTemp) fs.rmSync(root, { recursive: true, force: true });
   else console.error(`KEEP_TEMP ${root}`);
