@@ -18,13 +18,12 @@
 //     value never leaks into the public projection (G-P11-31b).
 //
 // Harness note: the R2 candidate CI copies `poc/shared-poc` into a dependency-free workspace.
-// Like the sibling tax-id-legacy self-test, this harness provisions the theme's exact `yaml`
-// dependency. `astro/zod` is a peer-only type/runtime re-export of `zod`; when Astro itself is
-// not installed the harness provisions `zod` plus a minimal `astro` export shim so the same
-// `import { z } from "astro/zod"` code path runs without installing the framework.
+// This harness first reuses already-installed `yaml` / `astro` / `zod` from ancestor
+// `node_modules` (offline-safe in a repo checkout). Only when absent (clean CI copy) does it
+// provision the theme's exact `yaml` and `zod` dependencies (preferring `pnpm` when available,
+// falling back to `npm`) and wire Astro 7's exact `astro/zod` re-export of `zod/v4`.
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { createRequire } from "node:module";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -122,6 +121,35 @@ function evaluateOut0488({
   };
 }
 
+function findInstalledPackage(startDir, name) {
+  const dirs = [];
+  if (process.env.SUNTORY_HARNESS_NODE_MODULES) {
+    dirs.push(process.env.SUNTORY_HARNESS_NODE_MODULES);
+  }
+  let cursor = path.resolve(startDir);
+  while (true) {
+    dirs.push(path.join(cursor, "node_modules"));
+    const parent = path.dirname(cursor);
+    if (parent === cursor) break;
+    cursor = parent;
+  }
+  for (const nmDir of dirs) {
+    const pkgDir = path.join(nmDir, name);
+    const pkgJson = path.join(pkgDir, "package.json");
+    if (fs.existsSync(pkgJson)) {
+      const manifest = JSON.parse(fs.readFileSync(pkgJson, "utf8"));
+      return { dir: pkgDir, manifest };
+    }
+  }
+  return null;
+}
+
+function hasPnpm() {
+  const cmd = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
+  const probe = spawnSync(cmd, ["--version"], { stdio: "ignore" });
+  return probe.status === 0;
+}
+
 function provisionPackage(name, spec, targetDir) {
   const installRoot = fs.mkdtempSync(path.join(TMP_BASE, `cfgdiag-${name}-`));
   try {
@@ -129,31 +157,54 @@ function provisionPackage(name, spec, targetDir) {
       path.join(installRoot, "package.json"),
       JSON.stringify({ name: `cfgdiag-${name}-provision`, version: "0.0.0", private: true }),
     );
-    execFileSync(
-      process.platform === "win32" ? "npm.cmd" : "npm",
-      [
-        "install",
-        "--omit=dev",
-        "--ignore-scripts",
-        "--no-package-lock",
-        "--no-save",
-        "--no-audit",
-        "--no-fund",
-        "--registry=https://registry.npmjs.org/",
-        `${name}@${spec}`,
-      ],
-      { cwd: installRoot, stdio: "pipe" },
-    );
-    const installed = JSON.parse(
-      fs.readFileSync(path.join(installRoot, "node_modules", name, "package.json"), "utf8"),
-    );
+    if (hasPnpm()) {
+      execFileSync(
+        process.platform === "win32" ? "pnpm.cmd" : "pnpm",
+        [
+          "add",
+          "--prod",
+          "--ignore-scripts",
+          "--no-lockfile",
+          "--config.node-linker=hoisted",
+          "--registry=https://registry.npmjs.org/",
+          `${name}@${spec}`,
+        ],
+        { cwd: installRoot, stdio: "pipe" },
+      );
+    } else {
+      execFileSync(
+        process.platform === "win32" ? "npm.cmd" : "npm",
+        [
+          "install",
+          "--omit=dev",
+          "--ignore-scripts",
+          "--no-package-lock",
+          "--no-save",
+          "--no-audit",
+          "--no-fund",
+          "--registry=https://registry.npmjs.org/",
+          `${name}@${spec}`,
+        ],
+        { cwd: installRoot, stdio: "pipe" },
+      );
+    }
+    const sourceDir = fs.realpathSync(path.join(installRoot, "node_modules", name));
+    const installed = JSON.parse(fs.readFileSync(path.join(sourceDir, "package.json"), "utf8"));
     fs.rmSync(targetDir, { recursive: true, force: true });
     fs.mkdirSync(path.dirname(targetDir), { recursive: true });
-    fs.cpSync(path.join(installRoot, "node_modules", name), targetDir, { recursive: true });
+    fs.cpSync(sourceDir, targetDir, { recursive: true, dereference: true });
     return installed.version;
   } finally {
     fs.rmSync(installRoot, { recursive: true, force: true });
   }
+}
+
+function copyPackageIfDifferent(sourceDir, targetDir) {
+  const realSource = fs.realpathSync(sourceDir);
+  if (fs.existsSync(targetDir) && fs.realpathSync(targetDir) === realSource) return;
+  fs.rmSync(targetDir, { recursive: true, force: true });
+  fs.mkdirSync(path.dirname(targetDir), { recursive: true });
+  fs.cpSync(realSource, targetDir, { recursive: true, dereference: true });
 }
 
 function ensureHarnessDeps() {
@@ -164,52 +215,56 @@ function ensureHarnessDeps() {
   if (!yamlSpec || !/^\d+\.\d+\.\d+$/.test(yamlSpec)) {
     throw new Error(`harness yaml dependency must be an exact version, got ${yamlSpec}`);
   }
-  const yamlPkg = path.join(nodeModules, "yaml", "package.json");
-  const haveYaml = fs.existsSync(yamlPkg)
-    ? JSON.parse(fs.readFileSync(yamlPkg, "utf8")).version
-    : null;
-  if (haveYaml !== yamlSpec) {
-    provisionPackage("yaml", yamlSpec, path.join(nodeModules, "yaml"));
+  const existingYaml = findInstalledPackage(THEME_DIR, "yaml");
+  const targetYaml = path.join(nodeModules, "yaml");
+  if (existingYaml && existingYaml.manifest.version === yamlSpec) {
+    copyPackageIfDifferent(existingYaml.dir, targetYaml);
+  } else {
+    provisionPackage("yaml", yamlSpec, targetYaml);
   }
 
-  // astro/zod is a peer re-export of zod; provision zod + a minimal astro export shim only
-  // when the real Astro package is not resolvable from the theme.
-  const requireFromTheme = createRequire(path.join(THEME_DIR, "package.json"));
-  let astroZodResolvable = true;
-  try {
-    requireFromTheme.resolve("astro/zod");
-  } catch {
-    astroZodResolvable = false;
-  }
-  if (!astroZodResolvable) {
+  // IMPORTANT: Check via filesystem only (never createRequire().resolve() before writing
+  // package.json) so Node 24's internal packageJsonCache is not poisoned with a negative entry.
+  const localAstro = findInstalledPackage(THEME_DIR, "astro");
+  const hasRealLocalAstro =
+    localAstro &&
+    localAstro.dir === path.join(nodeModules, "astro") &&
+    Boolean(localAstro.manifest.exports?.["./zod"]);
+
+  let astroZodSource = "real";
+  if (!hasRealLocalAstro) {
+    astroZodSource = "zod-v4";
     const zodSpec = "4.6.7"; // matches astro@7.4.13 dependencies.zod (^4.6.7)
-    const zodPkg = path.join(nodeModules, "zod", "package.json");
-    const haveZod = fs.existsSync(zodPkg)
-      ? JSON.parse(fs.readFileSync(zodPkg, "utf8")).version
-      : null;
-    if (haveZod !== zodSpec) {
-      provisionPackage("zod", zodSpec, path.join(nodeModules, "zod"));
+    const targetZod = path.join(nodeModules, "zod");
+    const existingZod = findInstalledPackage(THEME_DIR, "zod");
+    if (existingZod && existingZod.manifest.version?.startsWith("4.")) {
+      copyPackageIfDifferent(existingZod.dir, targetZod);
+    } else {
+      provisionPackage("zod", zodSpec, targetZod);
     }
     const astroDir = path.join(nodeModules, "astro");
-    fs.mkdirSync(astroDir, { recursive: true });
+    const astroDistDir = path.join(astroDir, "dist");
+    fs.mkdirSync(astroDistDir, { recursive: true });
     fs.writeFileSync(
       path.join(astroDir, "package.json"),
       JSON.stringify(
         {
           name: "astro",
-          version: "7.4.13-harness-shim",
+          version: "7.4.13-harness-zod",
           type: "module",
-          exports: { "./zod": "./zod.js" },
+          exports: { "./zod": "./dist/zod.js" },
         },
         null,
         2,
       ),
     );
-    fs.writeFileSync(path.join(astroDir, "zod.js"), 'export * from "zod";\n');
+    // Exact re-export surface of astro@7.4.13/dist/zod.js
+    fs.writeFileSync(
+      path.join(astroDistDir, "zod.js"),
+      'import * as mod from "zod/v4";\nexport * from "zod/v4";\nexport { mod as z };\nexport default mod;\n',
+    );
   }
-  log(
-    `PASS harness-deps yaml=${yamlSpec} astro/zod=${astroZodResolvable ? "real" : "zod-shim"}`,
-  );
+  log(`PASS harness-deps yaml=${yamlSpec} astro/zod=${astroZodSource}`);
 }
 
 function loadC2Config() {
