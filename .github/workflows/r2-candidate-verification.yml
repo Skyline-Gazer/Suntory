@@ -111,6 +111,7 @@ jobs:
             assert_allowed poc/shared-poc/theme/src/attachments.js
             assert_allowed poc/shared-poc/scripts/attachments-selftest.mjs
             assert_rejected poc/shared-poc/theme/index.js
+            assert_rejected poc/shared-poc/theme/index.d.ts
             assert_rejected poc/shared-poc/theme/src/content-tree.js
             assert_rejected poc/shared-poc/c2/DIFFERENCES.md
             assert_rejected poc/shared-poc/theme/src/config.js
@@ -119,15 +120,18 @@ jobs:
             assert_allowed poc/shared-poc/theme/src/identity.js
             assert_allowed poc/shared-poc/scripts/tax-id-legacy-selftest.mjs
             assert_rejected poc/shared-poc/theme/index.js
+            assert_rejected poc/shared-poc/c2/DIFFERENCES.md
             assert_rejected poc/shared-poc/theme/src/views/Post.astro
             load_scope fix/r2-wp-pagefind
             assert_allowed poc/shared-poc/theme/src/search-pagefind.js
             assert_allowed poc/shared-poc/scripts/pagefind-selftest.mjs
             assert_rejected poc/shared-poc/theme/index.js
+            assert_rejected poc/shared-poc/c2/DIFFERENCES.md
             assert_rejected poc/shared-poc/theme/src/identity.js
             load_scope ci/r2-candidate-verification-base
             assert_allowed .github/workflows/r2-candidate-verification.yml
             assert_rejected poc/shared-poc/theme/index.js
+            assert_rejected poc/shared-poc/c2/DIFFERENCES.md
             assert_rejected poc/shared-poc/theme/src/config.js
             if load_scope fix/r2-wp-unknown; then echo "Unknown target accepted" >&2; exit 1; fi
             echo "All scope-gate positive and negative controls passed"
