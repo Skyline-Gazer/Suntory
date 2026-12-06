@@ -1,6 +1,6 @@
 import config from "suntory-theme:public";
 import { forSurface, loadPages, loadPosts, sortPosts, translationsOf } from "./data.js";
-import { indexExportForLocale, stripMarkdownDirectives, uniformFeedUrn } from "./publication.js";
+import { indexExportForLocale, stripMarkdownDirectives } from "./publication.js";
 import { formatRfc822, parseInstant } from "./dates.js";
 import { absolute, archivePath, localePrefix, pagePath, postPath, tagPath } from "./paths.js";
 import { termFor, termIdsOf } from "./taxonomy.js";
@@ -83,7 +83,7 @@ function rss(locale, posts) {
       (item) => `    <item>
       <title>${esc(item.entry.data.title)}</title>
       <link>${esc(absolute(postPath(item)))}</link>
-      <guid isPermaLink="false">${esc(uniformFeedUrn(item.identity))}</guid>
+      <guid isPermaLink="false">${esc(item.identity.feedId)}</guid>
       <pubDate>${esc(formatRfc822(postDate(item)))}</pubDate>
       <description>${esc(item.entry.data.description)}</description>
     </item>`,
@@ -112,7 +112,7 @@ function atom(locale, posts) {
       (item) => `  <entry>
     <title>${esc(item.entry.data.title)}</title>
     <link href="${esc(absolute(postPath(item)))}"/>
-    <id>${esc(uniformFeedUrn(item.identity))}</id>
+    <id>${esc(item.identity.feedId)}</id>
     <updated>${esc(lastModified(item).toISOString())}</updated>
     <published>${esc(postDate(item).toISOString())}</published>
     <summary>${esc(item.entry.data.description)}</summary>

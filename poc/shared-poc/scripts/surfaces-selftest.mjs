@@ -4,14 +4,20 @@ import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import {
+import { identityOf } from "suntory-theme/identity";
+import * as publication from "suntory-theme/publication";
+
+const {
   indexExportForLocale,
   listEligibleTermIds,
   publicationOf,
   relatedPostsFor,
   stripMarkdownDirectives,
-  uniformFeedUrn,
-} from "suntory-theme/publication";
+} = publication;
+
+const identityConfig = {
+  locales: { default: "en", supported: ["en", "ja"] },
+};
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const evidenceDir = (() => {
@@ -76,22 +82,38 @@ assert(
   "",
 );
 
-// BLK-02=A uniform urn:post feed projection.
+// THEB-40 held: feeds must consume frozen identity.feedId — no URN grammar in publication.js.
 assert(
-  "OUT-0389-feed-urn-default",
-  uniformFeedUrn({ declaredId: "stable-identity", contentKey: "hello", locale: "en" }) ===
-    "urn:post:stable-identity:en",
-  "",
+  "THEB-40-no-uniformFeedUrn-export",
+  publication.uniformFeedUrn === undefined,
+  publication.uniformFeedUrn ? "uniformFeedUrn still exported" : "",
+);
+const frozenIdentity = identityOf(
+  { id: "posts/stable::stable", data: { declaredId: "stable-identity", published: "2020-01-01" } },
+  identityConfig,
 );
 assert(
-  "OUT-0476-feed-urn-locale",
-  uniformFeedUrn({ contentKey: "hello", locale: "ja" }) === "urn:post:hello:ja",
-  "",
+  "THEB-40-frozen-feedId-en",
+  frozenIdentity.feedId === "urn:suntory:post:stable-identity:en",
+  frozenIdentity.feedId,
+);
+const localeIdentity = identityOf(
+  { id: "ja/hello::hello", data: { published: "2020-01-01" } },
+  identityConfig,
+);
+assert(
+  "THEB-40-frozen-feedId-ja",
+  localeIdentity.feedId === "urn:suntory:post:hello:ja",
+  localeIdentity.feedId,
 );
 
 // Mirror directive stripping.
 const stripped = stripMarkdownDirectives("::: tip\nInner prose\n:::\n\nTrailing");
-assert("mirror-strip-container", stripped.includes("Inner prose") && !stripped.includes(":::"), stripped);
+assert(
+  "mirror-strip-container",
+  stripped.includes("Inner prose") && !stripped.includes(":::"),
+  stripped.includes("Inner prose") ? "stripped" : "missing-inner",
+);
 
 // OUT-0350: empty tag routes — only list-eligible posts contribute tag ids.
 const posts = [

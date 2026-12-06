@@ -45,12 +45,6 @@ export function project(items, surface) {
   return items.filter((item) => item.publication[surface]);
 }
 
-/** BLK-02=A uniform feed URN projected at emit time (identity.js feedId remains frozen). */
-export function uniformFeedUrn(identity) {
-  const declared = identity.declaredId ?? identity.contentKey;
-  return `urn:post:${declared}:${identity.locale}`;
-}
-
 /** Strip ::: markdown directive containers from mirror output while keeping inner prose. */
 export function stripMarkdownDirectives(markdown) {
   let body = markdown ?? "";
