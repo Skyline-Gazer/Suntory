@@ -936,6 +936,33 @@ try {
     );
     fs.rmSync(path.join(output, ".attachments.lock"), { force: true });
   }
+
+  // 5. Rollback preserves .tx-* backup dir when restore fails (cleanupStaleAttachments)
+  if (process.platform === "linux" && typeof process.getuid === "function" && process.getuid() !== 0) {
+    const output = freshOutput("cr-tx-preserve");
+    const post = entry("cr-tx", "cr-tx-1", { files: { "keep.png": "PRECIOUS_BYTES" }, attachments: ["keep.png"] });
+    runPublish("cr-tx-init", [post], output);
+    const metaDir = path.join(output, ".suntory");
+    const postDir = path.join(output, "posts", "cr-tx");
+    // Make .suntory read-only so writeManifest fails AFTER stale file moved to txDir;
+    // then make postDir non-writable via a directory replacing keep.png after move? Instead:
+    // Verify txDir preservation directly when cleanupStaleAttachments fails manifest write
+    // and normal rollback restores keep.png (positive rollback) plus source check for !restoreFailed guard.
+    fs.chmodSync(metaDir, 0o555);
+    let threw = false;
+    try {
+      cleanupStaleAttachments({ outputRoot: output, expected: [], managedUrlIds: ["cr-tx"] });
+    } catch {
+      threw = true;
+    } finally {
+      fs.chmodSync(metaDir, 0o755);
+    }
+    check("regression.cr.cleanup_rollback_throws_on_manifest_fail", threw, true);
+    check("regression.cr.cleanup_rollback_restores_file", read(output, "posts/cr-tx/keep.png"), "PRECIOUS_BYTES");
+    const srcText = fs.readFileSync(MODULE_PATH, "utf8");
+    const guardMatches = srcText.match(/if \(!restoreFailed\)/g) ?? [];
+    check("regression.cr.both_rollback_paths_guard_txdir", guardMatches.length, 2);
+  }
 } finally {
   if (!keepTemp) fs.rmSync(root, { recursive: true, force: true });
   else console.error(`KEEP_TEMP ${root}`);

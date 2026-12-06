@@ -975,10 +975,10 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
     "manifest/attachment",
   );
 
-  assertContainedAncestors(outputRootReal, manifestInfo.relative, { createDirs: true });
   const lockDir = outputRootReal;
 
   return withOutputLock(lockDir, lockTimeoutMs, () => {
+    assertContainedAncestors(outputRootReal, manifestInfo.relative, { createDirs: true });
     const prior = readManifest(manifestInfo, outputRootReal);
     const priorByPath = new Map(prior.map((item) => [item.path, item]));
     const expected = new Set(plan.files.map((file) => file.path));
@@ -1238,10 +1238,10 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
 export function cleanupStaleAttachments({ outputRoot, expected = [], managedPrefixes = [`${OUTPUT_PREFIX}/`], managedUrlIds, manifestPath, lockTimeoutMs }) {
   const outputRootReal = resolveAndValidateOutputRoot(outputRoot, { create: false });
   const manifestInfo = resolveManifestPath(manifestPath, outputRootReal);
-  assertContainedAncestors(outputRootReal, manifestInfo.relative, { createDirs: true });
   const lockDir = outputRootReal;
 
   return withOutputLock(lockDir, lockTimeoutMs, () => {
+    assertContainedAncestors(outputRootReal, manifestInfo.relative, { createDirs: true });
     const expectedSet = new Set(expected);
     const prior = readManifest(manifestInfo, outputRootReal);
 
@@ -1283,14 +1283,19 @@ export function cleanupStaleAttachments({ outputRoot, expected = [], managedPref
       const removed = removedBackups.map((rem) => rem.item.path).sort(compareCodeUnits);
       return { removed };
     } catch (error) {
+      let restoreFailed = false;
       for (const rem of [...removedBackups].reverse()) {
         try {
           fs.renameSync(rem.backupPath, rem.originalPath);
+        } catch {
+          restoreFailed = true;
+        }
+      }
+      if (!restoreFailed) {
+        try {
+          fs.rmSync(txDir, { recursive: true, force: true });
         } catch {}
       }
-      try {
-        fs.rmSync(txDir, { recursive: true, force: true });
-      } catch {}
       throw error;
     }
   });
