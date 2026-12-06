@@ -16,6 +16,7 @@ const DEFAULT_ROUTES = [
   ["/llms.txt", "default/llms.txt.js"],
   ["/llms-full.txt", "default/llms-full.txt.js"],
   ["/posts/[...slug].md", "default/posts/[...slug].md.js"],
+  ["/index-export.json", "default/index-export.json.js"],
 ];
 
 const LOCALE_ROUTES = [
@@ -26,6 +27,7 @@ const LOCALE_ROUTES = [
   ["/[locale]/llms.txt", "locale/[locale]/llms.txt.js"],
   ["/[locale]/llms-full.txt", "locale/[locale]/llms-full.txt.js"],
   ["/[locale]/posts/[...slug].md", "locale/[locale]/posts/[...slug].md.js"],
+  ["/[locale]/index-export.json", "locale/[locale]/index-export.json.js"],
 ];
 
 export default function suntoryTheme(rawOptions = {}) {

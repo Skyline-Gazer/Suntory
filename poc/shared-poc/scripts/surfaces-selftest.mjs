@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // W1 self-test for B2-W1-SURFACES-FEEDS-INDEX (public surfaces on disposable poc.7 lineage).
 import { createHash, randomBytes } from "node:crypto";
+import { existsSync } from "node:fs";
 import { cp, mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import path from "node:path";
@@ -288,6 +289,12 @@ registerHooks({
   resolve(specifier, context, nextResolve) {
     if (specifier === "suntory-theme:public") return { url: "virtual:suntory-theme-public", shortCircuit: true };
     if (specifier === "astro:content") return { url: "virtual:astro-content", shortCircuit: true };
+    if (context.parentURL?.endsWith("/theme/index.js") && specifier === "./src/config.js") {
+      return { url: "virtual:suntory-theme-config-stub", shortCircuit: true };
+    }
+    if (context.parentURL?.endsWith("/theme/index.js") && specifier === "./src/content-tree.js") {
+      return { url: "virtual:suntory-theme-tree-stub", shortCircuit: true };
+    }
     return nextResolve(specifier, context);
   },
   load(url, context, nextLoad) {
@@ -301,9 +308,61 @@ registerHooks({
         shortCircuit: true,
       };
     }
+    if (url === "virtual:suntory-theme-config-stub") {
+      return {
+        format: "module",
+        source: `
+          export class ConfigError extends Error {}
+          export function loadSiteConfig() { return { deprecations: [] }; }
+          export function publicProjection() { return globalThis.__SUNTORY_SELFTEST_CONFIG__; }
+          export function redact(v) { return typeof v; }
+        `,
+        shortCircuit: true,
+      };
+    }
+    if (url === "virtual:suntory-theme-tree-stub") {
+      return {
+        format: "module",
+        source: `export function assertContentTree() { return { files: 0, ids: 0, warnings: [] }; }`,
+        shortCircuit: true,
+      };
+    }
     return nextLoad(url, context);
   },
 });
+
+// Verify suntoryTheme() injects both default and locale index-export routes.
+const { default: suntoryTheme } = await import(pathToFileURL(path.join(POC_ROOT, "theme/index.js")).href);
+const injectedRoutes = [];
+suntoryTheme().hooks["astro:config:setup"]({
+  config: { site: "https://example.test", base: "/", root: pathToFileURL(path.join(POC_ROOT, "consumer/")) },
+  command: "build",
+  injectRoute: (routeSpec) => injectedRoutes.push(routeSpec),
+  updateConfig: () => {},
+  logger: { info: () => {}, warn: () => {} },
+});
+const defaultIndexRoute = injectedRoutes.find((r) => r.pattern === "/index-export.json");
+const localeIndexRoute = injectedRoutes.find((r) => r.pattern === "/[locale]/index-export.json");
+assert(
+  "route-inject-index-export-default",
+  Boolean(
+    defaultIndexRoute &&
+      defaultIndexRoute.prerender === true &&
+      defaultIndexRoute.entrypoint.replaceAll("\\", "/").endsWith("/src/routes/default/index-export.json.js") &&
+      existsSync(defaultIndexRoute.entrypoint),
+  ),
+  defaultIndexRoute?.entrypoint ?? "missing",
+);
+assert(
+  "route-inject-index-export-locale",
+  Boolean(
+    localeIndexRoute &&
+      localeIndexRoute.prerender === true &&
+      localeIndexRoute.entrypoint.replaceAll("\\", "/").endsWith("/src/routes/locale/[locale]/index-export.json.js") &&
+      existsSync(localeIndexRoute.entrypoint),
+  ),
+  localeIndexRoute?.entrypoint ?? "missing",
+);
 
 const { respond: respondC1 } = await import(pathToFileURL(path.join(POC_ROOT, "theme/src/respond.js")).href);
 const c1IndexRes = await respondC1("index-export", "en");
