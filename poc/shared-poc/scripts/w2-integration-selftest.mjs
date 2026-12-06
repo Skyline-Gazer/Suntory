@@ -102,6 +102,10 @@ await check("G-P11-40-SEC-R11-12-c2-override-package-json", () => {
   assert.equal(pkg.version, "0.0.0-poc.8");
   assert.equal(pkg.private, true);
   assert.equal("publishConfig" in pkg, false, "publishConfig must be absent in C2 overlay");
+  const lifecycle = Object.keys(pkg.scripts ?? {}).filter((k) =>
+    ["preinstall", "install", "postinstall", "prepare", "prepack", "postpack"].includes(k),
+  );
+  assert.deepEqual(lifecycle, [], "C2 overlay must have zero lifecycle scripts");
   return "poc.8 overlay manifest compliant";
 });
 
@@ -112,6 +116,7 @@ await check("W2-index-options-validation", () => {
   assert.throws(() => suntoryTheme({ unknownOpt: "SECRET" }), (e) => e.code === "CONFIG_UNKNOWN_KEY" && !e.message.includes("SECRET"));
   assert.throws(() => suntoryTheme({ attachments: "bad" }), (e) => e.code === "CONFIG_TYPE");
   assert.throws(() => suntoryTheme({ pagefind: 123 }), (e) => e.code === "CONFIG_TYPE");
+  assert.throws(() => suntoryTheme({ pagefind: { enabled: "false" } }), (e) => e.code === "CONFIG_TYPE");
   return "unknown/invalid options fail closed";
 });
 
@@ -194,6 +199,73 @@ await check("W2-index-attachments-traversal-fails-closed-at-setup", () => {
   } finally {
     fs.rmSync(site, { recursive: true, force: true });
   }
+});
+
+await check("W2-index-attachments-non-array-fails-closed", () => {
+  const site = makeTempSite("attach-nonarray");
+  try {
+    const bundle = path.join(site, "content/posts/bad-attach");
+    fs.mkdirSync(bundle, { recursive: true });
+    fs.writeFileSync(
+      path.join(bundle, "index.md"),
+      '---\ntitle: "BadAttach"\nid: "bad-attach"\npublished: "2025-01-01"\nattachments: "photo.png"\n---\nBody\n',
+    );
+    fs.writeFileSync(path.join(bundle, "photo.png"), "BYTES");
+    const integration = suntoryTheme();
+    assert.throws(
+      () =>
+        integration.hooks["astro:config:setup"]({
+          config: { site: "https://w2.example.test/", base: "/", root: pathToFileURL(`${site}/`) },
+          command: "build",
+          injectRoute() {},
+          updateConfig() {},
+          logger: { info() {}, warn() {} },
+        }),
+      (err) => err.code === "ATTACHMENT_REFERENCES",
+    );
+    return "non-array frontmatter attachments rejected with ATTACHMENT_REFERENCES";
+  } finally {
+    fs.rmSync(site, { recursive: true, force: true });
+  }
+});
+
+await check("W2-collections-postSchema-accepts-attachments-and-views-emit-pagefind-ignore", async () => {
+  const collectionsSrc = fs.readFileSync(path.join(themeDir, "src/collections.js"), "utf8");
+  assert.match(collectionsSrc, /attachments\s*:\s*z\.array\(z\.string\(\)\)\.optional\(\)/, "postSchema must allow optional string[] attachments");
+  const baseAstro = fs.readFileSync(path.join(themeDir, "src/views/Base.astro"), "utf8");
+  const postAstro = fs.readFileSync(path.join(themeDir, "src/views/Post.astro"), "utf8");
+  const pageAstro = fs.readFileSync(path.join(themeDir, "src/views/Page.astro"), "utf8");
+  assert.match(baseAstro, /data-pagefind-ignore/, "Base.astro must support data-pagefind-ignore on <body>");
+  assert.match(postAstro, /pagefindIgnore=\{publication\.search !== true\}/, "Post.astro must pass pagefindIgnore for search-ineligible posts");
+  assert.match(pageAstro, /pagefindIgnore=\{entry\.data\.noindex === true\}/, "Page.astro must pass pagefindIgnore for noindex pages");
+
+  const { assertContentTree } = await import(pathToFileURL(path.join(themeDir, "src/content-tree.js")).href);
+  const site = makeTempSite("reserved-index-export");
+  try {
+    fs.writeFileSync(
+      path.join(site, "content/pages/ie.md"),
+      '---\ntitle: "IE"\nslug: "index-export.json"\n---\nBody\n',
+    );
+    assert.throws(
+      () =>
+        assertContentTree({
+          root: site,
+          config: {
+            root: site,
+            site: { timeZone: "UTC" },
+            locales: { default: "en", supported: ["en"] },
+            content: { root: "content", posts: "content/posts", pages: "content/pages" },
+            taxonomies: { tags: {} },
+            build: { instant: "2026-01-01T00:00:00Z" },
+            isProd: true,
+          },
+        }),
+      /CONTENT_RESERVED_SLUG/,
+    );
+  } finally {
+    fs.rmSync(site, { recursive: true, force: true });
+  }
+  return "postSchema attachments, data-pagefind-ignore views, and index-export.json reserved slug verified";
 });
 
 await check("W2-index-pagefind-opt-in-fails-closed-when-undeclared", async () => {
