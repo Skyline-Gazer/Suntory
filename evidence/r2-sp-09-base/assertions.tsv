@@ -1,0 +1,14 @@
+id	status	detail
+sp09-base-tarball-frozen-poc7	PASS	suntory-theme-0.0.0-poc.7.tgz sha256=361ea113b984089f810def63c69e30d498d5f793d1212a28bfc9c7684d18aef4 (49050B) from origin/qualification/r2-qpkg-poc7@45aa07481ea0df21d04dd5ea98ef17d13d396f09
+sp09-base-consumer-build	PASS	astro@7.4.13 built 37 dist files (18 HTML pages) in 2.09s; index.html sha256=4a708e53833f5a27cd28d77a5787e3ef312ed762b9e8b94428e51c73f0e6ad38
+sp09-base-mpa-navigation-links	PASS	74 internal <a> links audited across 18 HTML pages; 0 broken links; headless Chromium clicks verified
+sp09-base-canonical-urls	PASS	18/18 HTML pages emit absolute <link rel="canonical"> matching https://poc.example.com/...
+sp09-base-locale-switching	PASS	Bidirectional hreflang alternates verified: /posts/hello/ (lang=en) <-> /ja/posts/hello/ (lang=ja) + x-default; / <-> /ja/
+sp09-base-archive-pagination	PASS	/archive/ -> /archive/page/2/ (Archive 2 / 2) -> Previous /archive/ verified in Chromium; /ja/archive/ renders cleanly
+sp09-base-tag-routes-c04	PASS	All 5 C-04 taxonomy tag routes (/tags/ai/, /tags/poc/, /tags/cjk/, /ja/tags/ai/, /ja/tags/ja-only/) return HTTP 200 with localized headings and canonicals
+sp09-base-zero-client-router-js	PASS	0 JS bundles, 0 CSS bundles, 0 non-JSON-LD <script> tags, 0 Chromium script network requests, 0 page errors
+sp09-base-mpa-full-reload-delta	PASS	Full document reload confirmed (window.__MPA_MARKER cleared on click); browser native back/forward works; no SPA behavior forged
+sp09-router-persistent-shell-lifecycle	CANDIDATE_PROBE	Deferred to W5 ICR-OD-10 brief (requires C3 four-router decision; MPA baseline has no persistent DOM shell across navigations)
+sp09-router-client-transition-and-reduced-motion	CANDIDATE_PROBE	Deferred to W5 ICR-OD-10 brief (requires C3 four-router decision; MPA baseline ships 0 client transition scripts/CSS)
+sp09-router-scroll-and-history-restoration	CANDIDATE_PROBE	Deferred to W5 ICR-OD-10 brief (requires C3 four-router decision; MPA baseline relies solely on browser-native history/scroll)
+sp09-router-a11y-focus-and-route-announcement	CANDIDATE_PROBE	Deferred to W5 ICR-OD-10 brief (requires C3 four-router decision; MPA baseline relies on browser-native full-page load focus reset)
