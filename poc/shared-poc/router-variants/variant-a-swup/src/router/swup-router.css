@@ -1,0 +1,33 @@
+main {
+  transition: opacity 160ms ease;
+}
+
+html.is-animating main {
+  opacity: 0;
+}
+
+html.router-reduced-motion main,
+html.router-reduced-motion.is-animating main {
+  transition: none !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  html.is-animating main {
+    transition: none !important;
+    opacity: 1 !important;
+  }
+}
+
+.sr-only-router-announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
