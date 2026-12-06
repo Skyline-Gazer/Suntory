@@ -3,23 +3,19 @@
 // Contract: ICR-OD-05 Option A. Eligible leaf-bundle attachments are copied to
 // `posts/<urlId>/<file>` (locale prefixes live inside `urlId`). Every reference
 // passes a lexical check and a realpath containment check before any output is
-// written. Private/draft/scheduled/expired/legacy entries copy zero bytes.
-// Contained symlinks inside the content root are allowed and deduplicated by
-// realpath; escaping symlinks and symlinked bundle roots fail closed. Output
-// collisions fail closed. A manifest records exactly which files this module
-// wrote so stale artifacts can be removed without touching unrelated build
-// output such as the rendered `index.html`.
+// written. Private/draft/scheduled/expired/legacy entries copy zero bytes, and
+// symlinks into protected/ineligible bundles fail closed. Contained symlinks
+// inside the content root (outside ineligible bundles) are allowed and
+// deduplicated by realpath; escaping symlinks and symlinked bundle roots fail
+// closed. Exact, case-only, ancestor/descendant, manifest, and unmanaged-output
+// collisions fail closed. Publication is serialized per output root via an
+// exclusive lockfile and executes transactionally with rollback on failure.
 //
 // Dependency boundary: Node built-ins plus the candidate's own `publication.js`
 // and `legacy.js`. No Astro virtual module, no npm dependency, so the module can
 // be exercised in plain Node and wired into `index.js` by W2.
-//
-// Concurrency boundary: the lstat/realpath checks are not atomic against a
-// concurrent process swapping an ancestor for a symlink. Callers own the build
-// tree; this module never writes outside `outputRoot` and never follows an
-// output symlink.
 
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { legacyMarker } from "./legacy.js";
@@ -31,6 +27,17 @@ export const DEFAULT_MANIFEST_RELATIVE = ".suntory/attachments-manifest.json";
 
 const MAX_DECODE_PASSES = 3;
 const MARKDOWN_EXTENSION = /\.(md|mdx|markdown)$/i;
+const BUNDLE_INDEX_FILES = ["index.md", "index.mdx", "index.markdown"];
+const SHA256_HEX = /^[0-9a-f]{64}$/;
+const CHUNK_SIZE = 64 * 1024;
+const O_NOFOLLOW = fs.constants.O_NOFOLLOW ?? 0;
+const DEFAULT_LOCK_TIMEOUT_MS = 5000;
+const LOCK_POLL_MS = 15;
+const SLEEP_BUFFER = new Int32Array(new SharedArrayBuffer(4));
+
+function compareCodeUnits(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
 
 function formatAttachmentError(code, detail) {
   const parts = [`[${code}]`];
@@ -124,6 +131,58 @@ function assertSafeUrlId(urlId) {
   return urlId;
 }
 
+function properAncestorPrefixes(posixPath) {
+  const segments = posixPath.split("/");
+  const prefixes = [];
+  for (let index = 1; index < segments.length; index += 1) {
+    prefixes.push(segments.slice(0, index).join("/"));
+  }
+  return prefixes;
+}
+
+function assertNoPathHierarchyCollision(paths, candidatePath, label = "attachment destination") {
+  const lowerSet = new Set(paths.map((item) => item.toLowerCase()));
+  const checkOne = (value) => {
+    const lower = value.toLowerCase();
+    for (const prefix of properAncestorPrefixes(lower)) {
+      if (lowerSet.has(prefix)) {
+        throw new AttachmentError("ATTACHMENT_COLLISION", {
+          path: value,
+          expected: `non-overlapping ${label} paths`,
+          actual: `${prefix} is an ancestor of ${value}`,
+          fix: "make attachment and manifest paths non-overlapping (no file/directory or case-only collisions)",
+        });
+      }
+    }
+  };
+
+  if (candidatePath !== undefined) {
+    const candidateLower = candidatePath.toLowerCase();
+    if (lowerSet.has(candidateLower)) {
+      throw new AttachmentError("ATTACHMENT_COLLISION", {
+        path: candidatePath,
+        expected: `unique ${label} path`,
+        actual: `collides with ${candidatePath}`,
+        fix: "choose a manifest path that does not collide with any attachment destination",
+      });
+    }
+    checkOne(candidatePath);
+    for (const existing of paths) {
+      if (existing.toLowerCase().startsWith(`${candidateLower}/`)) {
+        throw new AttachmentError("ATTACHMENT_COLLISION", {
+          path: candidatePath,
+          expected: `non-overlapping ${label} path`,
+          actual: `${candidatePath} is an ancestor of ${existing}`,
+          fix: "choose a manifest path that does not overlap any attachment destination",
+        });
+      }
+    }
+    return;
+  }
+
+  for (const item of paths) checkOne(item);
+}
+
 // --- eligibility ------------------------------------------------------------
 
 function eligibilityOf(entry, config) {
@@ -136,6 +195,14 @@ function eligibilityOf(entry, config) {
   if (publication.expired) return { eligible: false, reason: "expired" };
   if (publication.html !== true) return { eligible: false, reason: "ineligible" };
   return { eligible: true, reason: null };
+}
+
+function hasBundleMarkdown(directory) {
+  for (const name of BUNDLE_INDEX_FILES) {
+    const stat = lstatOrNull(path.join(directory, name));
+    if (stat && (stat.isFile() || stat.isSymbolicLink())) return true;
+  }
+  return false;
 }
 
 // --- reference discovery ----------------------------------------------------
@@ -151,7 +218,7 @@ function attachmentReferencesOf(entry, bundleDir) {
     .readdirSync(bundleDir, { withFileTypes: true })
     .filter((dirent) => !dirent.isDirectory() && !MARKDOWN_EXTENSION.test(dirent.name))
     .map((dirent) => dirent.name)
-    .sort();
+    .sort(compareCodeUnits);
 }
 
 // --- validation -------------------------------------------------------------
@@ -164,14 +231,60 @@ function resolveBundleDir(entry, contentRoot) {
   return path.dirname(file);
 }
 
+function assertNotProtectedTarget(sourceReal, bundleReal, contentRootReal, eligibleBundleReals, ineligibleBundleReals, referencePath) {
+  for (const protectedDir of ineligibleBundleReals) {
+    if (isWithin(protectedDir, sourceReal)) {
+      throw new AttachmentError("ATTACHMENT_PROTECTED_TARGET", {
+        path: referencePath,
+        expected: "attachment outside ineligible or protected bundles",
+        actual: sourceReal,
+        fix: "do not reference or symlink assets belonging to private, draft, scheduled, expired, or legacy-protected bundles",
+      });
+    }
+  }
+
+  let current = path.dirname(sourceReal);
+  while (current !== contentRootReal && isWithin(contentRootReal, current)) {
+    if (current === bundleReal) break;
+    if (ineligibleBundleReals.has(current)) {
+      throw new AttachmentError("ATTACHMENT_PROTECTED_TARGET", {
+        path: referencePath,
+        expected: "attachment outside ineligible or protected bundles",
+        actual: sourceReal,
+      });
+    }
+    if (!eligibleBundleReals.has(current) && hasBundleMarkdown(current)) {
+      throw new AttachmentError("ATTACHMENT_PROTECTED_TARGET", {
+        path: referencePath,
+        expected: "attachment outside unverified or protected bundles",
+        actual: sourceReal,
+        fix: "place shared assets outside bundle directories or in an eligible published bundle",
+      });
+    }
+    const parent = path.dirname(current);
+    if (parent === current) break;
+    current = parent;
+  }
+}
+
+function validateMaxFileBytes(maxFileBytes) {
+  if (maxFileBytes === undefined) return Number.POSITIVE_INFINITY;
+  if (maxFileBytes === Number.POSITIVE_INFINITY) return Number.POSITIVE_INFINITY;
+  if (typeof maxFileBytes !== "number" || !Number.isInteger(maxFileBytes) || maxFileBytes < 0) {
+    throw new AttachmentError("ATTACHMENT_CONFIG", { expected: "non-negative integer maxFileBytes", actual: String(maxFileBytes) });
+  }
+  return maxFileBytes;
+}
+
 /**
  * Validate entries and produce a deterministic copy plan without writing.
  * Throws AttachmentError on the first fail-closed violation.
  */
-export function validateAttachments({ entries, contentRoot, config }) {
+export function validateAttachments({ entries, contentRoot, config, maxFileBytes }) {
   if (!Array.isArray(entries)) throw new AttachmentError("ATTACHMENT_ENTRIES", { expected: "array of content entries", actual: typeof entries });
   if (typeof contentRoot !== "string" || contentRoot.length === 0) throw new AttachmentError("ATTACHMENT_CONTENT_ROOT", { expected: "content root path", actual: "absent" });
   if (config === null || typeof config !== "object") throw new AttachmentError("ATTACHMENT_CONFIG", { expected: "publication config", actual: typeof config });
+  const byteLimit = validateMaxFileBytes(maxFileBytes);
 
   const contentRootResolved = path.resolve(contentRoot);
   const contentRootStat = lstatOrNull(contentRootResolved);
@@ -184,16 +297,26 @@ export function validateAttachments({ entries, contentRoot, config }) {
   }
   const contentRootReal = fs.realpathSync(contentRootResolved);
 
-  const planEntries = [];
-  const files = [];
-  const deduplicated = [];
-  const outputMap = new Map();
+  const sortedEntries = [...entries].sort((a, b) => compareCodeUnits(String(a.urlId), String(b.urlId)));
+  const preparedEntries = [];
+  const eligibleBundleReals = new Set();
+  const ineligibleBundleReals = new Set();
 
-  for (const entry of [...entries].sort((a, b) => String(a.urlId).localeCompare(String(b.urlId)))) {
+  // Pass 1: classify eligibility and collect bundle realpaths so cross-bundle
+  // symlink checks know every ineligible/protected bundle up front.
+  for (const entry of sortedEntries) {
     const urlId = assertSafeUrlId(entry.urlId);
     const eligibility = eligibilityOf(entry, config);
     if (!eligibility.eligible) {
-      planEntries.push({ urlId, eligible: false, reason: eligibility.reason, files: [], deduplicated: [] });
+      if (typeof entry.file === "string" && entry.file.length > 0) {
+        const maybeDir = resolveBundleDir(entry, contentRootResolved);
+        const maybeStat = lstatOrNull(maybeDir);
+        if (maybeStat && maybeStat.isDirectory() && !maybeStat.isSymbolicLink()) {
+          const maybeReal = fs.realpathSync(maybeDir);
+          if (isWithin(contentRootReal, maybeReal)) ineligibleBundleReals.add(maybeReal);
+        }
+      }
+      preparedEntries.push({ entry, urlId, eligibility, bundleDir: null, bundleReal: null });
       continue;
     }
 
@@ -206,6 +329,21 @@ export function validateAttachments({ entries, contentRoot, config }) {
     const bundleReal = fs.realpathSync(bundleDir);
     if (!isWithin(contentRootReal, bundleReal)) {
       throw new AttachmentError("ATTACHMENT_BUNDLE_ESCAPE", { path: entry.urlId, expected: "bundle inside the content root", actual: bundleReal });
+    }
+    eligibleBundleReals.add(bundleReal);
+    preparedEntries.push({ entry, urlId, eligibility, bundleDir, bundleReal });
+  }
+
+  const planEntries = [];
+  const files = [];
+  const deduplicated = [];
+  const outputMap = new Map();
+
+  // Pass 2: validate attachment references, symlink containment, and collisions.
+  for (const { entry, urlId, eligibility, bundleDir, bundleReal } of preparedEntries) {
+    if (!eligibility.eligible) {
+      planEntries.push({ urlId, eligible: false, reason: eligibility.reason, files: [], deduplicated: [] });
+      continue;
     }
 
     const entryFiles = [];
@@ -233,9 +371,19 @@ export function validateAttachments({ entries, contentRoot, config }) {
       if (!isWithin(contentRootReal, sourceReal)) {
         throw new AttachmentError("ATTACHMENT_SYMLINK_ESCAPE", { path: `${urlId}/${reference}`, expected: "realpath inside the content root", actual: sourceReal });
       }
+      assertNotProtectedTarget(sourceReal, bundleReal, contentRootReal, eligibleBundleReals, ineligibleBundleReals, `${urlId}/${reference}`);
+
       const sourceStat = fs.statSync(sourceReal);
       if (!sourceStat.isFile()) {
         throw new AttachmentError("ATTACHMENT_NOT_FILE", { path: `${urlId}/${reference}`, expected: "regular file", actual: sourceStat.isDirectory() ? "directory" : "not a regular file" });
+      }
+      if (sourceStat.size > byteLimit) {
+        throw new AttachmentError("ATTACHMENT_TOO_LARGE", {
+          path: `${urlId}/${reference}`,
+          expected: `at most ${byteLimit} bytes`,
+          actual: `${sourceStat.size} bytes`,
+          fix: "reduce the attachment size or raise maxFileBytes",
+        });
       }
 
       const outputRelative = `${OUTPUT_PREFIX}/${urlId}/${relative}`;
@@ -248,21 +396,22 @@ export function validateAttachments({ entries, contentRoot, config }) {
       seenRealpaths.set(sourceReal, outputRelative);
 
       const record = { urlId, path: outputRelative, sourcePath: sourceReal, reference };
-      const existing = outputMap.get(outputRelative);
+      const outputKey = outputRelative.toLowerCase();
+      const existing = outputMap.get(outputKey);
       if (existing) {
-        if (existing.sourcePath !== sourceReal) {
+        if (existing.sourcePath !== sourceReal || existing.path !== outputRelative) {
           throw new AttachmentError("ATTACHMENT_COLLISION", {
             path: outputRelative,
-            expected: `single source for ${outputRelative}`,
-            actual: `${existing.sourcePath} and ${sourceReal}`,
-            fix: "make attachment destination paths unique across entries",
+            expected: `unique case-insensitive destination for ${outputRelative}`,
+            actual: `${existing.path} (${existing.sourcePath}) and ${outputRelative} (${sourceReal})`,
+            fix: "make attachment destination paths unique across entries (including case-only differences)",
           });
         }
         entryDeduplicated.push(record);
         deduplicated.push(record);
         continue;
       }
-      outputMap.set(outputRelative, record);
+      outputMap.set(outputKey, record);
       entryFiles.push(record);
       files.push(record);
     }
@@ -270,12 +419,76 @@ export function validateAttachments({ entries, contentRoot, config }) {
     planEntries.push({ urlId, eligible: true, reason: null, files: entryFiles, deduplicated: entryDeduplicated });
   }
 
-  files.sort((a, b) => a.path.localeCompare(b.path));
-  deduplicated.sort((a, b) => a.path.localeCompare(b.path));
+  assertNoPathHierarchyCollision(files.map((file) => file.path));
+
+  files.sort((a, b) => compareCodeUnits(a.path, b.path));
+  deduplicated.sort((a, b) => compareCodeUnits(a.path, b.path));
   return { entries: planEntries, files, deduplicated, contentRoot: contentRootReal };
 }
 
-// --- output containment -----------------------------------------------------
+// --- output containment & safe I/O ------------------------------------------
+
+function resolveAndValidateOutputRoot(outputRoot, { create = false } = {}) {
+  if (typeof outputRoot !== "string" || outputRoot.length === 0) {
+    throw new AttachmentError("ATTACHMENT_OUTPUT_ROOT", { expected: "output root path", actual: "absent" });
+  }
+  const resolved = path.resolve(outputRoot);
+  const existing = lstatOrNull(resolved);
+  if (existing) {
+    if (existing.isSymbolicLink() || !existing.isDirectory()) {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", {
+        path: outputRoot,
+        expected: "real output root directory",
+        actual: existing.isSymbolicLink() ? "symlink" : "not a directory",
+      });
+    }
+    return fs.realpathSync(resolved);
+  }
+  if (!create) {
+    throw new AttachmentError("ATTACHMENT_OUTPUT_ROOT", { path: outputRoot, expected: "existing output root directory", actual: "absent" });
+  }
+
+  const missingSegments = [];
+  let ancestor = resolved;
+  while (true) {
+    const stat = lstatOrNull(ancestor);
+    if (stat) {
+      if (stat.isSymbolicLink() || !stat.isDirectory()) {
+        throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", {
+          path: outputRoot,
+          expected: "real ancestor directory",
+          actual: stat.isSymbolicLink() ? `symlink at ${ancestor}` : `not a directory at ${ancestor}`,
+        });
+      }
+      break;
+    }
+    const parent = path.dirname(ancestor);
+    if (parent === ancestor) {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_ROOT", { path: outputRoot, expected: "valid output root path", actual: "no existing ancestor" });
+    }
+    missingSegments.unshift(path.basename(ancestor));
+    ancestor = parent;
+  }
+
+  let current = ancestor;
+  for (const segment of missingSegments) {
+    current = path.join(current, segment);
+    try {
+      fs.mkdirSync(current);
+    } catch (error) {
+      if (error?.code !== "EEXIST") throw error;
+    }
+    const stat = lstatOrNull(current);
+    if (!stat || stat.isSymbolicLink() || !stat.isDirectory()) {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", {
+        path: outputRoot,
+        expected: "real output directory",
+        actual: stat?.isSymbolicLink() ? `symlink at ${current}` : "not a directory",
+      });
+    }
+  }
+  return fs.realpathSync(resolved);
+}
 
 function containedOutputPath(outputRootReal, relative) {
   const safety = isSafeAttachmentReference(relative);
@@ -289,23 +502,53 @@ function containedOutputPath(outputRootReal, relative) {
   return absolute;
 }
 
-function ensureContainedDirectory(outputRootReal, directory) {
-  let current = directory;
-  while (true) {
-    const stat = lstatOrNull(current);
-    if (stat) {
-      if (stat.isSymbolicLink()) throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: directory, expected: "real output directory", actual: `symlink at ${current}` });
-      const real = fs.realpathSync(current);
-      if (!isWithin(outputRootReal, real)) throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: directory, expected: "inside the output root", actual: real });
-      break;
+/**
+ * Walk every ancestor component of `relativePosix` under `outputRootReal` and
+ * verify each existing component is a real directory (not a symlink or file)
+ * contained inside `outputRootReal`. When `createDirs` is true, missing
+ * directory segments are created one by one and recorded in `createdDirs`.
+ * Returns true if all ancestor directories exist after the check.
+ */
+function assertContainedAncestors(outputRootReal, relativePosix, { createDirs = false, createdDirs = null } = {}) {
+  const segments = relativePosix.split("/").filter((segment) => segment !== "" && segment !== ".");
+  let current = outputRootReal;
+  for (let index = 0; index < segments.length - 1; index += 1) {
+    const segment = segments[index];
+    if (segment === "..") {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: relativePosix, expected: "contained relative path", actual: "traversal" });
     }
-    const parent = path.dirname(current);
-    if (parent === current) throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: directory, expected: "descendant of the output root", actual: "no existing ancestor" });
-    current = parent;
+    current = path.join(current, segment);
+    let stat = lstatOrNull(current);
+    if (!stat) {
+      if (!createDirs) return false;
+      try {
+        fs.mkdirSync(current);
+        if (createdDirs) createdDirs.push(current);
+      } catch (error) {
+        if (error?.code !== "EEXIST") throw error;
+      }
+      stat = lstatOrNull(current);
+    }
+    if (!stat || stat.isSymbolicLink()) {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", {
+        path: relativePosix,
+        expected: "real output directory",
+        actual: stat?.isSymbolicLink() ? `symlink at ${current}` : "absent",
+      });
+    }
+    if (!stat.isDirectory()) {
+      throw new AttachmentError("ATTACHMENT_COLLISION", {
+        path: relativePosix,
+        expected: "directory ancestor",
+        actual: `non-directory at ${current}`,
+      });
+    }
+    const real = fs.realpathSync(current);
+    if (!isWithin(outputRootReal, real)) {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: relativePosix, expected: "inside the output root", actual: real });
+    }
   }
-  fs.mkdirSync(directory, { recursive: true });
-  const realAfter = fs.realpathSync(directory);
-  if (!isWithin(outputRootReal, realAfter)) throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: directory, expected: "inside the output root", actual: realAfter });
+  return true;
 }
 
 function pruneEmptyDirectories(outputRootReal, startDirectory) {
@@ -313,6 +556,10 @@ function pruneEmptyDirectories(outputRootReal, startDirectory) {
   let current = startDirectory;
   while (current !== postsRoot && isWithin(postsRoot, current)) {
     try {
+      const stat = lstatOrNull(current);
+      if (!stat || stat.isSymbolicLink() || !stat.isDirectory()) return;
+      const real = fs.realpathSync(current);
+      if (!isWithin(postsRoot, real) || real === postsRoot) return;
       if (fs.readdirSync(current).length > 0) return;
       fs.rmdirSync(current);
     } catch {
@@ -322,13 +569,155 @@ function pruneEmptyDirectories(outputRootReal, startDirectory) {
   }
 }
 
-function removeOutputFile(outputRootReal, relative) {
-  const absolute = containedOutputPath(outputRootReal, relative);
-  const stat = lstatOrNull(absolute);
-  if (!stat) return;
-  if (stat.isDirectory()) throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: relative, expected: "file or symlink", actual: "directory" });
-  fs.unlinkSync(absolute);
-  pruneEmptyDirectories(outputRootReal, path.dirname(absolute));
+function writeAllSync(fd, buffer) {
+  let offset = 0;
+  while (offset < buffer.length) {
+    const written = fs.writeSync(fd, buffer, offset, buffer.length - offset);
+    if (written <= 0) throw new Error("short write");
+    offset += written;
+  }
+}
+
+function hashExistingRegularFile(filePath) {
+  const fd = fs.openSync(filePath, fs.constants.O_RDONLY | O_NOFOLLOW);
+  try {
+    const stat = fs.fstatSync(fd);
+    if (!stat.isFile()) {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: filePath, expected: "regular file", actual: "not a regular file" });
+    }
+    const hash = createHash("sha256");
+    const buffer = Buffer.allocUnsafe(CHUNK_SIZE);
+    let size = 0;
+    while (true) {
+      const bytesRead = fs.readSync(fd, buffer, 0, CHUNK_SIZE, null);
+      if (bytesRead === 0) break;
+      hash.update(bytesRead === CHUNK_SIZE ? buffer : buffer.subarray(0, bytesRead));
+      size += bytesRead;
+    }
+    return { sha256: hash.digest("hex"), size, nlink: stat.nlink };
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function stageCopyToTemp(sourceReal, targetDir, byteLimit, referencePath) {
+  const srcFd = fs.openSync(sourceReal, fs.constants.O_RDONLY | O_NOFOLLOW);
+  let dstFd = null;
+  const tempPath = path.join(targetDir, `.suntory-tmp-${process.pid}-${randomBytes(12).toString("hex")}`);
+  try {
+    const srcStat = fs.fstatSync(srcFd);
+    if (!srcStat.isFile()) {
+      throw new AttachmentError("ATTACHMENT_NOT_FILE", { path: referencePath, expected: "regular file", actual: "not a regular file" });
+    }
+    if (srcStat.size > byteLimit) {
+      throw new AttachmentError("ATTACHMENT_TOO_LARGE", { path: referencePath, expected: `at most ${byteLimit} bytes`, actual: `${srcStat.size} bytes` });
+    }
+    dstFd = fs.openSync(tempPath, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | O_NOFOLLOW, 0o644);
+    const hash = createHash("sha256");
+    const buffer = Buffer.allocUnsafe(CHUNK_SIZE);
+    let totalBytes = 0;
+    while (true) {
+      const bytesRead = fs.readSync(srcFd, buffer, 0, CHUNK_SIZE, null);
+      if (bytesRead === 0) break;
+      totalBytes += bytesRead;
+      if (totalBytes > byteLimit) {
+        throw new AttachmentError("ATTACHMENT_TOO_LARGE", { path: referencePath, expected: `at most ${byteLimit} bytes`, actual: `exceeded ${byteLimit} bytes` });
+      }
+      const slice = bytesRead === CHUNK_SIZE ? buffer : buffer.subarray(0, bytesRead);
+      hash.update(slice);
+      writeAllSync(dstFd, slice);
+    }
+    fs.closeSync(dstFd);
+    dstFd = null;
+    return { tempPath, sha256: hash.digest("hex"), size: totalBytes };
+  } catch (error) {
+    if (dstFd !== null) {
+      try {
+        fs.closeSync(dstFd);
+      } catch {}
+    }
+    try {
+      fs.unlinkSync(tempPath);
+    } catch {}
+    throw error;
+  } finally {
+    fs.closeSync(srcFd);
+  }
+}
+
+function writeAtomicNoFollow(targetPath, body) {
+  const directory = path.dirname(targetPath);
+  const tempPath = path.join(directory, `.suntory-manifest-${process.pid}-${randomBytes(12).toString("hex")}.tmp`);
+  let fd = null;
+  try {
+    fd = fs.openSync(tempPath, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | O_NOFOLLOW, 0o644);
+    writeAllSync(fd, Buffer.from(body, "utf8"));
+    fs.closeSync(fd);
+    fd = null;
+    const existing = lstatOrNull(targetPath);
+    if (existing && (existing.isSymbolicLink() || existing.isDirectory())) {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", {
+        path: targetPath,
+        expected: "absent or regular manifest file",
+        actual: existing.isSymbolicLink() ? "symlink" : "directory",
+      });
+    }
+    fs.renameSync(tempPath, targetPath);
+  } catch (error) {
+    if (fd !== null) {
+      try {
+        fs.closeSync(fd);
+      } catch {}
+    }
+    try {
+      fs.unlinkSync(tempPath);
+    } catch {}
+    throw error;
+  }
+}
+
+function withOutputLock(lockDir, timeoutMs, fn) {
+  const limit = timeoutMs === undefined ? DEFAULT_LOCK_TIMEOUT_MS : timeoutMs;
+  const lockPath = path.join(lockDir, ".attachments.lock");
+  const deadline = Date.now() + Math.max(0, limit);
+  let acquired = false;
+
+  while (true) {
+    try {
+      const fd = fs.openSync(lockPath, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | O_NOFOLLOW, 0o600);
+      try {
+        writeAllSync(fd, Buffer.from(`${process.pid}\n${Date.now()}\n`, "utf8"));
+      } finally {
+        fs.closeSync(fd);
+      }
+      acquired = true;
+      break;
+    } catch (error) {
+      if (error?.code === "EEXIST") {
+        if (Date.now() >= deadline) {
+          throw new AttachmentError("ATTACHMENT_LOCK_TIMEOUT", {
+            path: lockPath,
+            expected: "exclusive publication lock",
+            actual: "lock held by another process",
+            fix: "wait for the concurrent build to finish or remove a stale lockfile",
+          });
+        }
+        Atomics.wait(SLEEP_BUFFER, 0, 0, LOCK_POLL_MS);
+        continue;
+      }
+      throw error;
+    }
+  }
+
+  try {
+    return fn();
+  } finally {
+    if (acquired) {
+      try {
+        fs.unlinkSync(lockPath);
+      } catch {}
+    }
+  }
 }
 
 function underAnyPrefix(relative, prefixes) {
@@ -346,37 +735,87 @@ function resolveManifestPath(customPath, outputRootReal) {
   if (!isWithin(outputRootReal, candidate) || candidate === outputRootReal) {
     throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: candidate, expected: "manifest inside the output root", actual: "outside" });
   }
-  return candidate;
+  const relative = path.relative(outputRootReal, candidate).replaceAll("\\", "/");
+  return { absolute: candidate, relative };
 }
 
-function readManifest(manifestPath, outputRootReal) {
-  const stat = lstatOrNull(manifestPath);
+function readManifest(manifestInfo, outputRootReal) {
+  const ancestorsExist = assertContainedAncestors(outputRootReal, manifestInfo.relative, { createDirs: false });
+  if (!ancestorsExist) return [];
+
+  const stat = lstatOrNull(manifestInfo.absolute);
   if (!stat) return [];
   if (stat.isSymbolicLink() || !stat.isFile()) {
-    throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestPath, expected: "regular manifest file", actual: stat.isSymbolicLink() ? "symlink" : "not a file" });
+    throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", {
+      path: manifestInfo.absolute,
+      expected: "regular manifest file",
+      actual: stat.isSymbolicLink() ? "symlink" : "not a file",
+    });
   }
+
+  let raw;
+  const fd = fs.openSync(manifestInfo.absolute, fs.constants.O_RDONLY | O_NOFOLLOW);
+  try {
+    const fstat = fs.fstatSync(fd);
+    if (!fstat.isFile()) {
+      throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestInfo.absolute, expected: "regular manifest file", actual: "not a file" });
+    }
+    raw = fs.readFileSync(fd, "utf8");
+  } finally {
+    fs.closeSync(fd);
+  }
+
   let parsed;
   try {
-    parsed = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    parsed = JSON.parse(raw);
   } catch {
-    throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestPath, expected: "valid JSON manifest", actual: "unparseable" });
+    throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestInfo.absolute, expected: "valid JSON manifest", actual: "unparseable" });
   }
   if (parsed === null || typeof parsed !== "object" || parsed.version !== MANIFEST_VERSION || !Array.isArray(parsed.files)) {
-    throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestPath, expected: `version ${MANIFEST_VERSION} manifest with files[]`, actual: "unexpected shape" });
+    throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestInfo.absolute, expected: `version ${MANIFEST_VERSION} manifest with files[]`, actual: "unexpected shape" });
   }
+
   const items = [];
+  const seenLower = new Set();
   for (const item of parsed.files) {
     if (item === null || typeof item !== "object" || typeof item.path !== "string") {
-      throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestPath, expected: "manifest entries with a string path", actual: "malformed entry" });
+      throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestInfo.absolute, expected: "manifest entries with a string path", actual: "malformed entry" });
     }
     const safety = isSafeAttachmentReference(item.path);
     if (!safety.ok || !safety.normalized.startsWith(`${OUTPUT_PREFIX}/`)) {
       throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: item.path, expected: `manifest path under ${OUTPUT_PREFIX}/`, actual: safety.ok ? "outside the managed prefix" : safety.code });
     }
+    if (typeof item.sha256 !== "string" || !SHA256_HEX.test(item.sha256)) {
+      throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestInfo.absolute, expected: "64-char hex sha256 digest", actual: String(item.sha256) });
+    }
+    if (!Number.isInteger(item.size) || item.size < 0) {
+      throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestInfo.absolute, expected: "non-negative integer size", actual: String(item.size) });
+    }
+    if (typeof item.urlId !== "string" || item.urlId.length === 0) {
+      throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestInfo.absolute, expected: "non-empty owning urlId", actual: String(item.urlId) });
+    }
+    try {
+      assertSafeUrlId(item.urlId);
+    } catch {
+      throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestInfo.absolute, expected: "valid owning urlId", actual: item.urlId });
+    }
+    if (!safety.normalized.startsWith(`${OUTPUT_PREFIX}/${item.urlId}/`)) {
+      throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", {
+        path: manifestInfo.absolute,
+        expected: `manifest path under ${OUTPUT_PREFIX}/${item.urlId}/`,
+        actual: safety.normalized,
+      });
+    }
+    const lower = safety.normalized.toLowerCase();
+    if (seenLower.has(lower)) {
+      throw new AttachmentError("ATTACHMENT_MANIFEST_CORRUPT", { path: manifestInfo.absolute, expected: "unique manifest paths", actual: safety.normalized });
+    }
+    seenLower.add(lower);
     items.push({
       path: safety.normalized,
-      sha256: typeof item.sha256 === "string" ? item.sha256 : "",
-      size: Number.isInteger(item.size) ? item.size : 0,
+      urlId: item.urlId,
+      sha256: item.sha256,
+      size: item.size,
     });
   }
   return items;
@@ -386,94 +825,319 @@ function mergeManifest(kept, current) {
   const byPath = new Map();
   for (const item of kept) byPath.set(item.path, item);
   for (const item of current) byPath.set(item.path, item);
-  return [...byPath.values()].sort((a, b) => a.path.localeCompare(b.path));
+  return [...byPath.values()].sort((a, b) => compareCodeUnits(a.path, b.path));
 }
 
-function writeManifest(manifestPath, items) {
-  const directory = path.dirname(manifestPath);
-  fs.mkdirSync(directory, { recursive: true });
+function writeManifest(manifestInfo, outputRootReal, items) {
+  assertContainedAncestors(outputRootReal, manifestInfo.relative, { createDirs: true });
   const body = `${JSON.stringify({ version: MANIFEST_VERSION, files: items }, null, 2)}\n`;
-  const temporary = `${manifestPath}.tmp-${process.pid}-${Date.now()}`;
-  fs.writeFileSync(temporary, body);
-  fs.renameSync(temporary, manifestPath);
+  writeAtomicNoFollow(manifestInfo.absolute, body);
 }
 
 // --- publication ------------------------------------------------------------
 
+function selectRemovableStale(staleItems, outputRootReal) {
+  const removable = [];
+  for (const item of staleItems) {
+    const absolute = containedOutputPath(outputRootReal, item.path);
+    const ancestorsExist = assertContainedAncestors(outputRootReal, item.path, { createDirs: false });
+    if (!ancestorsExist) continue;
+    const existing = lstatOrNull(absolute);
+    if (!existing) continue;
+    if (existing.isSymbolicLink() || existing.isDirectory()) {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", {
+        path: item.path,
+        expected: "regular managed file",
+        actual: existing.isSymbolicLink() ? "symlink" : "directory",
+      });
+    }
+    const meta = hashExistingRegularFile(absolute);
+    // Only unlink if the file on disk still matches what this module wrote and
+    // is not hard-linked elsewhere. Externally replaced outputs are preserved.
+    if (meta.nlink === 1 && meta.size === item.size && meta.sha256 === item.sha256) {
+      removable.push({ item, absolute });
+    }
+  }
+  return removable;
+}
+
 /**
  * Copy the validated plan into `outputRoot`, then remove stale artifacts that
- * this module previously wrote under the same post prefixes. Returns the exact
- * copied/removed paths plus the plan so callers can log deterministic evidence.
+ * this module previously wrote.
+ *
+ * Publication modes:
+ * - `mode: "full"` (default): `entries` represents the full set of posts for
+ *   `outputRoot`; any prior manifest item not in the current plan (including
+ *   removed or renamed posts) is treated as stale.
+ * - `mode: "partial"`: stale cleanup is scoped strictly to exact `urlId`
+ *   matches present in `entries`, preserving omitted posts (including nested
+ *   child posts) and their manifest records.
  */
-export function publishAttachments({ entries, contentRoot, outputRoot, config, manifestPath }) {
-  if (typeof outputRoot !== "string" || outputRoot.length === 0) {
-    throw new AttachmentError("ATTACHMENT_OUTPUT_ROOT", { expected: "output root path", actual: "absent" });
+export function publishAttachments({ entries, contentRoot, outputRoot, config, manifestPath, mode = "full", maxFileBytes, lockTimeoutMs }) {
+  if (mode !== "full" && mode !== "partial") {
+    throw new AttachmentError("ATTACHMENT_MODE", { expected: '"full" or "partial"', actual: String(mode) });
   }
-  const plan = validateAttachments({ entries, contentRoot, config });
+  const byteLimit = validateMaxFileBytes(maxFileBytes);
+  const plan = validateAttachments({ entries, contentRoot, config, maxFileBytes: byteLimit });
 
-  fs.mkdirSync(outputRoot, { recursive: true });
-  const outputRootReal = fs.realpathSync(path.resolve(outputRoot));
-  const resolvedManifest = resolveManifestPath(manifestPath, outputRootReal);
+  const outputRootReal = resolveAndValidateOutputRoot(outputRoot, { create: true });
+  const manifestInfo = resolveManifestPath(manifestPath, outputRootReal);
 
-  const expected = new Set(plan.files.map((file) => file.path));
-  const managedPrefixes = plan.entries.map((entry) => `${OUTPUT_PREFIX}/${entry.urlId}/`);
-  const prior = readManifest(resolvedManifest, outputRootReal);
-  const stale = prior.filter((item) => !expected.has(item.path) && underAnyPrefix(item.path, managedPrefixes));
+  // Reject any manifestPath colliding with a planned attachment destination.
+  assertNoPathHierarchyCollision(
+    plan.files.map((file) => file.path),
+    manifestInfo.relative,
+    "manifest/attachment",
+  );
 
-  const removed = [];
-  for (const item of stale) {
-    removeOutputFile(outputRootReal, item.path);
-    removed.push(item.path);
-  }
-  removed.sort();
+  assertContainedAncestors(outputRootReal, manifestInfo.relative, { createDirs: true });
+  const lockDir = path.dirname(manifestInfo.absolute);
 
-  const copied = [];
-  for (const file of plan.files) {
-    const destination = containedOutputPath(outputRootReal, file.path);
-    ensureContainedDirectory(outputRootReal, path.dirname(destination));
-    const existing = lstatOrNull(destination);
-    if (existing && (existing.isSymbolicLink() || existing.isDirectory())) {
-      throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: file.path, expected: "absent or regular output file", actual: existing.isSymbolicLink() ? "symlink" : "directory" });
+  return withOutputLock(lockDir, lockTimeoutMs, () => {
+    const prior = readManifest(manifestInfo, outputRootReal);
+    const priorByPath = new Map(prior.map((item) => [item.path, item]));
+    const expected = new Set(plan.files.map((file) => file.path));
+
+    let stale;
+    if (mode === "full") {
+      stale = prior.filter((item) => !expected.has(item.path));
+    } else {
+      const managedUrlIds = new Set(plan.entries.map((entry) => entry.urlId));
+      stale = prior.filter((item) => !expected.has(item.path) && managedUrlIds.has(item.urlId));
     }
-    fs.copyFileSync(file.sourcePath, destination);
-    const body = fs.readFileSync(destination);
-    copied.push({ path: file.path, sha256: cryptoHash(body), size: body.length });
-  }
 
-  const stalePaths = new Set(stale.map((item) => item.path));
-  const kept = prior.filter((item) => !stalePaths.has(item.path));
-  ensureContainedDirectory(outputRootReal, path.dirname(resolvedManifest));
-  writeManifest(resolvedManifest, mergeManifest(kept, copied));
+    const stalePaths = new Set(stale.map((item) => item.path));
+    const kept = prior.filter((item) => !stalePaths.has(item.path) && !expected.has(item.path));
 
-  return { copied, removed, deduplicated: plan.deduplicated, entries: plan.entries, files: plan.files };
+    if (mode === "partial" && kept.length > 0) {
+      const combinedPaths = [...kept.map((item) => item.path), ...plan.files.map((file) => file.path)];
+      const lowerSeen = new Set();
+      for (const p of combinedPaths) {
+        const lower = p.toLowerCase();
+        if (lowerSeen.has(lower)) {
+          throw new AttachmentError("ATTACHMENT_COLLISION", {
+            path: p,
+            expected: "non-colliding path with existing published attachments",
+            actual: p,
+          });
+        }
+        lowerSeen.add(lower);
+      }
+      assertNoPathHierarchyCollision(combinedPaths);
+    }
+
+    // Preflight all planned destinations before mutating anything.
+    const plannedDestinations = [];
+    for (const file of plan.files) {
+      const destination = containedOutputPath(outputRootReal, file.path);
+      const ancestorsExist = assertContainedAncestors(outputRootReal, file.path, { createDirs: false });
+      let ownedExisting = false;
+      if (ancestorsExist) {
+        const existing = lstatOrNull(destination);
+        if (existing) {
+          if (existing.isSymbolicLink()) {
+            throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: file.path, expected: "absent or owned regular file", actual: "symlink" });
+          }
+          if (!existing.isFile()) {
+            throw new AttachmentError("ATTACHMENT_COLLISION", { path: file.path, expected: "absent or owned regular file", actual: existing.isDirectory() ? "directory" : "non-file" });
+          }
+          const priorItem = priorByPath.get(file.path);
+          if (!priorItem) {
+            throw new AttachmentError("ATTACHMENT_COLLISION", {
+              path: file.path,
+              expected: "absent or attachment-owned destination",
+              actual: "existing unmanaged file",
+              fix: "remove the conflicting output or rename the attachment; rendered pages are never overwritten",
+            });
+          }
+          const meta = hashExistingRegularFile(destination);
+          if (meta.nlink > 1) {
+            throw new AttachmentError("ATTACHMENT_COLLISION", {
+              path: file.path,
+              expected: "exclusively owned file (nlink=1)",
+              actual: `hard-linked file (nlink=${meta.nlink})`,
+            });
+          }
+          if (meta.size !== priorItem.size || meta.sha256 !== priorItem.sha256) {
+            throw new AttachmentError("ATTACHMENT_COLLISION", {
+              path: file.path,
+              expected: "unchanged attachment-owned file",
+              actual: "file modified outside attachment publisher",
+              fix: "do not overwrite files replaced by another build step",
+            });
+          }
+          ownedExisting = true;
+        }
+      }
+      plannedDestinations.push({ file, destination, ownedExisting });
+    }
+
+    // Preflight stale files and verify ownership before removal.
+    const removableStale = selectRemovableStale(stale, outputRootReal);
+
+    // Transactional staging + commit with rollback on failure.
+    const txDir = path.join(lockDir, `.tx-${process.pid}-${randomBytes(8).toString("hex")}`);
+    fs.mkdirSync(txDir, { mode: 0o700 });
+    const createdDirs = [];
+    const staged = [];
+    const removedBackups = [];
+    const placed = [];
+    let backupSeq = 0;
+
+    try {
+      // Phase 1: stage all new files into unique no-follow temp files.
+      for (const { file, destination, ownedExisting } of plannedDestinations) {
+        assertContainedAncestors(outputRootReal, file.path, { createDirs: true, createdDirs });
+        const stagedFile = stageCopyToTemp(file.sourcePath, path.dirname(destination), byteLimit, file.path);
+        staged.push({
+          file,
+          destination,
+          ownedExisting,
+          tempPath: stagedFile.tempPath,
+          record: { path: file.path, urlId: file.urlId, sha256: stagedFile.sha256, size: stagedFile.size },
+          backupPath: null,
+        });
+      }
+
+      // Phase 2: move removable stale files to txDir backup.
+      for (const { item, absolute } of removableStale) {
+        const backupPath = path.join(txDir, `stale-${backupSeq++}`);
+        fs.renameSync(absolute, backupPath);
+        removedBackups.push({ item, originalPath: absolute, backupPath });
+      }
+
+      // Phase 3: backup replaced owned destinations, then atomically place new files.
+      for (const entry of staged) {
+        if (entry.ownedExisting && lstatOrNull(entry.destination)) {
+          const backupPath = path.join(txDir, `replace-${backupSeq++}`);
+          fs.renameSync(entry.destination, backupPath);
+          entry.backupPath = backupPath;
+        }
+        assertContainedAncestors(outputRootReal, entry.file.path, { createDirs: false });
+        fs.renameSync(entry.tempPath, entry.destination);
+        entry.tempPath = null;
+        placed.push(entry);
+      }
+
+      // Phase 4: commit manifest atomically.
+      const copied = staged.map((entry) => entry.record);
+      writeManifest(manifestInfo, outputRootReal, mergeManifest(kept, copied));
+
+      // Post-commit cleanup (best effort).
+      try {
+        fs.rmSync(txDir, { recursive: true, force: true });
+      } catch {}
+      for (const rem of removedBackups) {
+        pruneEmptyDirectories(outputRootReal, path.dirname(rem.originalPath));
+      }
+
+      const removed = removedBackups.map((rem) => rem.item.path).sort(compareCodeUnits);
+      return { copied, removed, deduplicated: plan.deduplicated, entries: plan.entries, files: plan.files };
+    } catch (error) {
+      // Rollback in reverse order so prior output and manifest remain intact.
+      for (const entry of [...placed].reverse()) {
+        try {
+          fs.unlinkSync(entry.destination);
+        } catch {}
+        if (entry.backupPath) {
+          try {
+            fs.renameSync(entry.backupPath, entry.destination);
+            entry.backupPath = null;
+          } catch {}
+        }
+      }
+      for (const entry of staged) {
+        if (entry.tempPath) {
+          try {
+            fs.unlinkSync(entry.tempPath);
+          } catch {}
+        }
+        if (entry.backupPath) {
+          try {
+            fs.renameSync(entry.backupPath, entry.destination);
+          } catch {}
+        }
+      }
+      for (const rem of [...removedBackups].reverse()) {
+        try {
+          fs.renameSync(rem.backupPath, rem.originalPath);
+        } catch {}
+      }
+      try {
+        fs.rmSync(txDir, { recursive: true, force: true });
+      } catch {}
+      for (const dir of [...createdDirs].reverse()) {
+        try {
+          if (fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
+        } catch {}
+      }
+      throw error;
+    }
+  });
 }
 
 /**
  * Remove previously copied artifacts that are no longer expected, restricted to
- * the supplied managed prefixes. Unrelated build output is never touched.
+ * the supplied `managedUrlIds` (exact owner match) or `managedPrefixes`.
+ * Unrelated or externally modified build output is never touched.
  */
-export function cleanupStaleAttachments({ outputRoot, expected = [], managedPrefixes = [`${OUTPUT_PREFIX}/`], manifestPath }) {
-  if (typeof outputRoot !== "string" || outputRoot.length === 0) {
-    throw new AttachmentError("ATTACHMENT_OUTPUT_ROOT", { expected: "output root path", actual: "absent" });
-  }
-  const outputRootReal = fs.realpathSync(path.resolve(outputRoot));
-  const resolvedManifest = resolveManifestPath(manifestPath, outputRootReal);
-  const expectedSet = new Set(expected);
-  const prior = readManifest(resolvedManifest, outputRootReal);
-  const stale = prior.filter((item) => !expectedSet.has(item.path) && underAnyPrefix(item.path, managedPrefixes));
+export function cleanupStaleAttachments({ outputRoot, expected = [], managedPrefixes = [`${OUTPUT_PREFIX}/`], managedUrlIds, manifestPath, lockTimeoutMs }) {
+  const outputRootReal = resolveAndValidateOutputRoot(outputRoot, { create: false });
+  const manifestInfo = resolveManifestPath(manifestPath, outputRootReal);
+  assertContainedAncestors(outputRootReal, manifestInfo.relative, { createDirs: true });
+  const lockDir = path.dirname(manifestInfo.absolute);
 
-  const removed = [];
-  for (const item of stale) {
-    removeOutputFile(outputRootReal, item.path);
-    removed.push(item.path);
-  }
-  removed.sort();
+  return withOutputLock(lockDir, lockTimeoutMs, () => {
+    const expectedSet = new Set(expected);
+    const prior = readManifest(manifestInfo, outputRootReal);
 
-  const stalePaths = new Set(stale.map((item) => item.path));
-  writeManifest(resolvedManifest, prior.filter((item) => !stalePaths.has(item.path)));
-  return { removed };
-}
+    let stale;
+    if (Array.isArray(managedUrlIds)) {
+      const ownerSet = new Set(managedUrlIds);
+      stale = prior.filter((item) => !expectedSet.has(item.path) && ownerSet.has(item.urlId));
+    } else {
+      stale = prior.filter((item) => !expectedSet.has(item.path) && underAnyPrefix(item.path, managedPrefixes));
+    }
 
-function cryptoHash(body) {
-  return createHash("sha256").update(body).digest("hex");
+    const removableStale = selectRemovableStale(stale, outputRootReal);
+    const txDir = path.join(lockDir, `.tx-${process.pid}-${randomBytes(8).toString("hex")}`);
+    fs.mkdirSync(txDir, { mode: 0o700 });
+    const removedBackups = [];
+    let backupSeq = 0;
+
+    try {
+      for (const { item, absolute } of removableStale) {
+        const backupPath = path.join(txDir, `stale-${backupSeq++}`);
+        fs.renameSync(absolute, backupPath);
+        removedBackups.push({ item, originalPath: absolute, backupPath });
+      }
+
+      const stalePaths = new Set(stale.map((item) => item.path));
+      writeManifest(
+        manifestInfo,
+        outputRootReal,
+        prior.filter((item) => !stalePaths.has(item.path)),
+      );
+
+      try {
+        fs.rmSync(txDir, { recursive: true, force: true });
+      } catch {}
+      for (const rem of removedBackups) {
+        pruneEmptyDirectories(outputRootReal, path.dirname(rem.originalPath));
+      }
+
+      const removed = removedBackups.map((rem) => rem.item.path).sort(compareCodeUnits);
+      return { removed };
+    } catch (error) {
+      for (const rem of [...removedBackups].reverse()) {
+        try {
+          fs.renameSync(rem.backupPath, rem.originalPath);
+        } catch {}
+      }
+      try {
+        fs.rmSync(txDir, { recursive: true, force: true });
+      } catch {}
+      throw error;
+    }
+  });
 }
