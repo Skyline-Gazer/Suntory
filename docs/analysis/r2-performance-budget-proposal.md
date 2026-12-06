@@ -84,17 +84,18 @@ Each dimension proposes three calibrated options:
 ### Dimension 3: Client JS & CSS Payload Budgets (Cross-Referenced to `ICR-OD-10`)
 
 - **Baseline**: `0 B` non-Pagefind JS (`0` files, `0` executable `<script>` tags), `0 B` CSS (`0` files) on pure MPA `poc.7`.
-- **Cross-Reference (`ICR-OD-10`)**: Final client-side JS payload depends directly on the router architecture adjudicated in **`ICR-OD-10`** (`r2/c3-four-routers` + `r2/brief-od10`). Under Suntory's **zero-extra-burden** rule, disabling optional routers/widgets must always return the initial route to `0 B` non-Pagefind JS. Pagefind assets are lazy-loaded on search interaction and budgeted under Dimension 5, never in the initial-route critical JS budget.
-- **CSS Scope**: `poc.7` emits `0 B` CSS because the PoC shell is intentionally unstyled; W6 gates the `0 B` PoC invariant, while L5 introduces the M3E token + layout stylesheet budget.
+- **Cross-Reference (`ICR-OD-10`)**: Final client-side JS and router-transition CSS payloads depend directly on the router architecture adjudicated in **`ICR-OD-10`** (`r2/c3-four-routers` @ `d72befbf`, `r2/brief-od10`). Under Suntory's **zero-extra-burden** rule, disabling optional routers/widgets must always return the initial route to `0 B` non-Pagefind JS and `0 B` PoC CSS. Pagefind assets are lazy-loaded on search interaction and budgeted under Dimension 5, never in the initial-route critical JS budget.
+- **CSS Scope**: Pure MPA `poc.7` emits `0 B` CSS because the PoC shell is intentionally unstyled; non-MPA router variants in `origin/r2/c3-four-routers:evidence/r2-c3-routers/metrics.json` emit minimal router-transition CSS (`270 B` gz Swup, `274 B` gz Astro VT, `198 B` gz Hybrid VT; `0 B` Pure MPA). Separating the Pure MPA `0 B` invariant from a dedicated Router-Enabled CSS delta ensures `poc.9` is gated accurately when a non-MPA router is selected, while L5 introduces the M3E token + layout stylesheet budget.
 
 | Metric | Measured Baseline | Option A (Strict) | Option B (Balanced — Recommended) | Option C (Permissive) |
 |---|---:|---:|---:|---:|
-| **Pure MPA** initial non-Pagefind JS | `0 B` (`0` exec tags) | **`0 B`** (hard invariant) | **`0 B`** (hard invariant) | `<= 2 KB` gz |
-| **Router-Enabled** JS delta *(per `ICR-OD-10`)* | *(pending `ICR-OD-10`)* | `<= 10 KB` gz (router core) | **`<= 15 KB` gz** (router + transitions) | `<= 30 KB` gz |
-| **W6 PoC** emitted CSS | `0 B` | **`0 B`** (PoC invariant) | **`0 B`** (PoC invariant) | `<= 5 KB` gz |
+| **Pure MPA** initial non-Pagefind JS | `0 B` (`0` exec tags) | **`0 B`** (hard invariant) | **`0 B`** (hard invariant) | **`0 B`** (hard invariant) |
+| **Router-Enabled** JS delta *(per `ICR-OD-10`)* | `0 B` MPA; `4.91–7.64 KB` gz (C3) | `<= 10 KB` gz (router core) | **`<= 15 KB` gz** (router + transitions) | `<= 30 KB` gz |
+| **Pure MPA W6 PoC** emitted CSS | `0 B` | **`0 B`** (hard invariant) | **`0 B`** (hard invariant) | **`0 B`** (hard invariant) |
+| **Router-Enabled** CSS delta *(per `ICR-OD-10`)* | `0 B` MPA; `198–274 B` gz (C3) | `<= 0.5 KB` gz | **`<= 1.0 KB` gz** | `<= 2.0 KB` gz |
 | **L5 Product** critical CSS (M3E UI) | *(pending L5)* | `<= 20 KB` gz | **`<= 35 KB` gz** | `<= 60 KB` gz |
 
-> **Binding Coupling with `ICR-OD-10`**: If `ICR-OD-10` selects a pure MPA or CSS-only View Transitions path, the Router-Enabled JS delta collapses to `0 B`. If `ICR-OD-10` selects a JS router (e.g., Astro `<ClientRouter />` or Swup), the adjudicated `ICR-OD-10` variant's measured bundle size must satisfy the selected Option's Router-Enabled JS ceiling in W6 `poc.9` / `r2/sp-11-budget-gate`.
+> **Binding Coupling with `ICR-OD-10`**: If `ICR-OD-10` selects pure MPA, both Router-Enabled JS and CSS deltas collapse to `0 B`. If `ICR-OD-10` selects a CSS View Transitions or JS router (e.g., Hybrid VT, Astro `<ClientRouter />`, or Swup), the adjudicated `ICR-OD-10` variant's measured JS and CSS deltas (`origin/r2/c3-four-routers:evidence/r2-c3-routers/metrics.json`: JS `0 B` / `4,905 B` / `7,635 B` gz; CSS `198 B` / `274 B` / `270 B` gz) must satisfy the selected Option's Router-Enabled ceilings in W6 `poc.9` / `r2/sp-11-budget-gate`.
 
 ### Dimension 4: HTML Page Size Budgets (Uncompressed Emitted `.html`)
 
@@ -125,18 +126,18 @@ Each dimension proposes three calibrated options:
 
 ### Dimension 6: Accessibility Gate Criteria (`RH-28`)
 
-- **Baseline**: `0` violations across `361` HTML pages (`18` standard + `343` scale-300) on all 14 core structural checks; `3` observed minimal-PoC gaps in `Base.astro`:
+- **Baseline**: `0` violations across `361` HTML pages (`18` standard + `343` scale-300) on all 14 core structural checks; `3` observed minimal-PoC gaps in `poc/shared-poc/theme/src/views/Base.astro`:
   1. Missing skip-to-main link (`href="#main..."`) — `0 / 361` pages.
   2. Missing `<nav aria-label="...">` — `0 / 361` pages.
   3. Missing `<footer>` landmark — `0 / 361` pages.
 - **Mandatory `RH-28` Governance Clause (Applies to ALL Options)**:
-  > Automated static HTML/DOM semantic verification (and automated Playwright/axe-core checks in L5) constitutes a **mandatory zero-violation floor**, **not** full WCAG 2.1/2.2 conformance. Manual WCAG 2.1/2.2 AA verification (keyboard navigation, focus-order restoration across route transitions, screen-reader announcement, visual contrast, and `prefers-reduced-motion`) remains a required release sign-off gate before L5 production shipment.
+  > Automated static HTML/DOM semantic verification (and automated Playwright/axe-core checks in L5) constitutes a **mandatory zero-violation floor** across all impact levels (matching `rules/a11y.md`), **not** full WCAG 2.1/2.2 conformance. Manual WCAG 2.1/2.2 AA verification (keyboard navigation, focus-order restoration across route transitions, screen-reader announcement, visual contrast, and `prefers-reduced-motion`) remains a required release sign-off gate before L5 production shipment.
 
 | Criterion | Option A (Strict) | Option B (Balanced — Recommended) | Option C (Permissive) |
 |---|---|---|---|
-| Core automated structural checks (14 checks) | `0` violations (blocking in W6 & L5) | **`0` violations (blocking in W6 & L5)** | `0` violations (blocking in L5; warn in W6) |
-| 3 minimal-PoC gaps (`skip-link`, `nav[aria-label]`, `footer`) | Blocking in W6 (requires `Base.astro` patch in `poc.9`) | **Documented PoC waiver in W6; hard blocking gate in L5 product** | Tracked as L5 backlog items (non-blocking until L5 RC) |
-| L5 automated axe-core (`tests/site/a11y.spec.ts`) | `0` critical/serious/moderate violations | **`0` critical/serious violations** | `0` critical violations |
+| Core automated structural checks (14 checks) | **`0` violations** (blocking in W6 & L5) | **`0` violations** (blocking in W6 & L5) | **`0` violations** (blocking in W6 & L5) |
+| 3 minimal-PoC gaps (`skip-link`, `nav[aria-label]`, `footer`) | Blocking in W6 (requires `poc/shared-poc/theme/src/views/Base.astro` patch in `poc.9`) | **Documented PoC waiver in W6; hard blocking gate in L5 product** | Documented PoC waiver in W6; tracked as L5 backlog (blocking before L5 RC/GA) |
+| L5 automated axe-core (L5 product-branch test suite `tests/site/a11y.spec.ts`) | **`0` violations** (all impact levels, per `rules/a11y.md`) | **`0` violations** (all impact levels, per `rules/a11y.md`) | **`0` violations** (all impact levels, per `rules/a11y.md`) |
 | `RH-28` Manual WCAG 2.1/2.2 AA Audit | Mandatory prior to L5 GA | **Mandatory prior to L5 GA** | Mandatory prior to L5 GA |
 
 ---
@@ -148,10 +149,10 @@ Each dimension proposes three calibrated options:
 | **1** | Std Build (Pure MPA / +Pagefind / `runPagefind`) | `4.41 s` / `4.09 s` / `95 ms` | `<= 6.5 s` / `<= 7.0 s` / `<= 250 ms` | **`<= 8.0 s` / `<= 9.0 s` / `<= 400 ms`** | `<= 12.0 s` / `<= 13.0 s` / `<= 750 ms` |
 | **2** | Scale-300 Build (W6 PoC MPA / +PF / `runPagefind` / L5 target) | `111.5–112.7 s` / `111.8 s` / `391 ms` / *(n/a)* | `<= 140 s` / `<= 145 s` / `<= 750 ms` / `<= 20 s` | **`<= 165 s` / `<= 170 s` / `<= 1,000 ms` / `<= 30 s`** | `<= 210 s` / `<= 215 s` / `<= 2,000 ms` / `<= 60 s` |
 | **2b** | Scale-300 Determinism | `0 / 657` diffs, `0` leaks | `0` diffs, `0` leaks | **`0` diffs, `0` leaks** | `0` diffs, `0` leaks |
-| **3** | Client Payload (Pure MPA JS / Router JS `ICR-OD-10` / L5 CSS) | `0 B` / *(pending)* / `0 B` | `0 B` / `<= 10 KB` gz / `<= 20 KB` gz | **`0 B` / `<= 15 KB` gz / `<= 35 KB` gz** | `<= 2 KB` gz / `<= 30 KB` gz / `<= 60 KB` gz |
+| **3** | Client Payload (Pure MPA JS/CSS; Router JS/CSS `ICR-OD-10`; L5 CSS) | `0 B`/`0 B`; C3 `0–7.64 KB`/`0–274 B` gz; *(L5)* | `0 B`/`0 B`; `<= 10 KB`/`<= 0.5 KB` gz; `<= 20 KB` gz | **`0 B`/`0 B`; `<= 15 KB`/`<= 1.0 KB` gz; `<= 35 KB` gz** | `0 B`/`0 B`; `<= 30 KB`/`<= 2.0 KB` gz; `<= 60 KB` gz |
 | **4** | HTML Size (W6 Std med/max; Scale-300 med/p95/max) | `1.17`/`1.76 KB`; `3.28`/`3.44`/`19.29 KB` | `1.75`/`2.50 KB`; `4.50`/`5.00`/`25.00 KB` | **`2.50`/`4.00 KB`; `6.00`/`7.50`/`32.00 KB`** | `4.00`/`8.00 KB`; `10.0`/`12.0`/`50.0 KB` |
 | **5** | Pagefind Bundle (Std / Scale-300) | `645.29 KB` / `865.20 KB` | `<= 750 KB` / `<= 1,050 KB` | **`<= 850 KB` / `<= 1,250 KB`** | `<= 1,100 KB` / `<= 1,750 KB` |
-| **6** | Accessibility (`RH-28`) | `0` core violations; `3` PoC gaps | `0` violations + fix 3 PoC gaps in W6 + manual WCAG | **`0` violations + waive 3 PoC gaps in W6, block in L5 + manual WCAG** | `0` L5 violations + backlog 3 gaps + manual WCAG |
+| **6** | Accessibility (`RH-28`) | `0` core violations; `3` PoC gaps | `0` core & L5 axe violations + fix 3 PoC gaps in W6 + manual WCAG | **`0` core & L5 axe violations + waive 3 PoC gaps in W6, block in L5 + manual WCAG** | `0` core & L5 axe violations + waive 3 PoC gaps in W6, L5 backlog (block RC/GA) + manual WCAG |
 
 ---
 
@@ -159,7 +160,7 @@ Each dimension proposes three calibrated options:
 
 **Recommended Choice**: **Adopt Option B (Balanced / CI-Resilient Ceilings)** in full.
 
-1. **Why Option B over Option A**: Shared CI runners (`ubuntu-latest`) routinely exhibit `15–35%` wall-clock variance on single-core-bound Vite/Astro builds; Option A's `1.24x` scale-300 ceiling (`140 s` over `112.7 s`) risks flaky gate failures without any code regression. Option B (`165 s` W6 ceiling, `30 s` L5 target) absorbs runner noise while still failing immediately on algorithmic regressions, and avoids forcing non-router markup churn (`Base.astro` landmarks) into the frozen PoC before L5.
+1. **Why Option B over Option A**: Shared CI runners (`ubuntu-latest`) routinely exhibit `15–35%` wall-clock variance on single-core-bound Vite/Astro builds; Option A's `1.24x` scale-300 ceiling (`140 s` over `112.7 s`) risks flaky gate failures without any code regression. Option B (`165 s` W6 ceiling, `30 s` L5 target) absorbs runner noise while still failing immediately on algorithmic regressions, and avoids forcing non-router markup churn (`poc/shared-poc/theme/src/views/Base.astro` landmarks) into the frozen PoC before L5.
 2. **Why Option B over Option C**: Option C's `2.5x–3.0x` ceilings are too loose to catch unintended JS leakage, Pagefind misconfiguration, or duplicate collection hydration during W6 `poc.9` router integration.
 3. **Downstream W6 Verification Contract (`r2/sp-11-budget-gate`)**:
    - Once the Owner records the adjudicated Option (A, B, C, or per-row overrides), `B2-W6-SP11-BUDGET-GATE` will encode the approved thresholds as machine-checked assertions against `evidence/r2-sp-11-budget-gate/metrics.json`, verify `ICR-OD-10` router payload compliance, and carry forward the `RH-28` disclosure and the 3 L5 landmark/skip-link closure obligations.
