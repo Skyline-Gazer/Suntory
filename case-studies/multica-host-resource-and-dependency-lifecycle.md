@@ -2,13 +2,13 @@
 
 - Case ID: MC-STORAGE-01（专题标识，关联主台账 #28；不占用未核验的 MC 数字编号）
 - 事件日期：2026-12-04，SGT (UTC+8)
-- 状态：直接故障根因 CONFIRMED；工程责任归属 PARTIALLY_CONFIRMED；永久修复及复验 OPEN
+- 状态：宿主 `/tmp` 配额耗尽 CONFIRMED；任务级直接因果归因 PROBABLE（未独立核验失败 overlay 路径、运行时 UID 与挂载点一致性）；工程责任归属 PARTIALLY_CONFIRMED；永久修复及复验 OPEN
 - 范围：Suntory × Multica × DevBox；跨项目工程环境治理，不是 Suntory 产品规范或实施授权。
 - 关联：[Multica Case Study #28](https://github.com/Skyline-Gazer/Suntory/issues/28)、[原生工作区与 GC #47](https://github.com/Skyline-Gazer/Suntory/issues/47)、[编排可靠性 #42](https://github.com/Skyline-Gazer/Suntory/issues/42)、[主线 #15](https://github.com/Skyline-Gazer/Suntory/issues/15)、[Benchmark #31](https://github.com/Skyline-Gazer/Suntory/issues/31)。
 
 ## 1. Abstract / 问题价值
 
-多 Agent 编排不能只管理模型额度、任务 DAG、Git 工作区及 review gate；还必须管理真实宿主资源和跨任务存储生命周期。此次 Stage 2 中，Composer 路径完成连续性验证，但 DeepSeek 路径在 Claude warm runtime 写入环境覆盖文件时遭遇 EDQUOT，尚未执行任何工程任务。Multica 将其标记为 provider_quota_limit。由于两路均需合格才能独立复审，宿主机单点资源故障阻断首批 W1 产品 Coding。已有共享安装、清理和磁盘检查工具并未阻止该故障。案例价值在于区分能力存在、实际采用、有效治理以及系统错误语义，而非主张更换包管理器或扩大磁盘。
+多 Agent 编排不能只管理模型额度、任务 DAG（有向无环图，Directed Acyclic Graph）、Git 工作区及 review gate；还必须管理真实宿主资源和跨任务存储生命周期。此次 Stage 2 中，Composer 路径完成连续性验证，但 DeepSeek 路径在 Claude warm runtime 写入环境覆盖文件时遭遇 EDQUOT，尚未执行任何工程任务。Multica 将其标记为 provider_quota_limit。由于两路均需合格才能独立复审，宿主机单点资源故障阻断首批 W1 产品 Coding。已有共享安装、清理和磁盘检查工具并未阻止该故障。案例价值在于区分能力存在、实际采用、有效治理以及系统错误语义，而非主张更换包管理器或扩大磁盘。
 
 ## 2. 时间线与证据来源
 
@@ -41,7 +41,7 @@ Ubuntu 26.04.1 LTS，kernel 7.0.0-44-generic（Owner 实机自报），/tmp=tmpf
 | RAM / swap | 31 GiB RAM，22 GiB available；8 GiB swap 已用，不能据此单独推断实时换页压力 |
 | Daemon | TMPDIR 未显式设置（所读进程环境）；不证明各子进程 TMPDIR 或挂载相同 |
 
-直接根因 CONFIRMED：用户 tmpfs block quota 耗尽，不是根磁盘耗尽，不是已证实模型额度耗尽。宿主用户配额用尽与实测 EDQUOT 相互印证；不是通过重启或修改限额推断。
+宿主状况 CONFIRMED：实测当前用户在 `/tmp`（tmpfs）上的 block quota 耗尽并触发 `EDQUOT`（`errno 122`），而非根磁盘耗尽，也不是已证实的模型额度耗尽。任务级因果边界：THEB-52 在同一故障窗口内写入 warm task env overlay 时同样报 `disk quota exceeded`，高度指向同一用户 `/tmp` 配额域，但现有只读记录未独立核验该 overlay 写入路径、运行时 UID 与挂载点是否与实测 `/tmp` 配额域完全一致，因此将任务级直接因果归因限定为高度可能（PROBABLE）而非已完全证实。
 
 ## 4. 膨胀来源（观察与归因边界）
 
@@ -70,7 +70,7 @@ Owner 此前要求 Bun 共享环境，当前实机确认已有 devbox-install、
 - devbox-install：184 字节 POSIX shell wrapper；help 为 init/status/doctor/install/verify，声明保持项目原生包管理器默认后端；默认 ~/.config/devbox-env/config.toml。
 - devbox-clean：182 字节 wrapper；help 为 scan/report/dry-run/apply/verify/tmp-scan/prune/tmp-clean；能力存在，不等于定时或安全回收已生效。
 - devbox-disk-check：187 字节 wrapper；23:00:51 报 level=OK root=75% used avail=29.9 GiB；同一故障窗口未提供 quota 状态。不是证明源码只检查 root，需读真实实现。
-- Shell：Bun 1.4.4、pnpm 10.34.9、npm 11.19.1；pnpm store path 为 Home 下 store/v10；npm cache 为 ~/.npm、install-strategy=hoisted、prefer-offline=false；pnpm 显式 store-dir/import-method/GVS/virtual-store-dir 查询 undefined；BUN_INSTALL/BUN_INSTALL_CACHE_DIR/TMPDIR 未设置。
+- Shell：Bun 1.4.4、pnpm 10.34.9、npm 11.19.1；pnpm store path 为 Home 下 store/v10；npm cache 为 ~/.npm、install-strategy=hoisted、prefer-offline=false；pnpm 显式 store-dir/import-method/GVS（全局虚拟存储，Global Virtual Store）/virtual-store-dir 查询 undefined；BUN_INSTALL/BUN_INSTALL_CACHE_DIR/TMPDIR 未设置。
 - .modules.yaml 实际为 JSON 风格，原先 grep 未命中；不能据此判断未采用共享。下一步解析真实 storeDir、virtualStoreDir、packageManager 等字段。
 - [Suntory AGENTS.md](https://github.com/Skyline-Gazer/Suntory/blob/2c8c9160/AGENTS.md) 与 [package.json](https://github.com/Skyline-Gazer/Suntory/blob/2c8c9160/package.json) 明确 pnpm 原生要求及 preinstall only-allow pnpm；Stage 2 合同又规定 Pagefind 的 npm/pnpm 消费者验证。宿主工具版本不能替代项目锁文件及版本约束。
 
