@@ -6,7 +6,7 @@ import { parse as parseYaml } from "yaml";
 import { parseInstant } from "./dates.js";
 import { slugify } from "./slug.js";
 import { termFor } from "./taxonomy.js";
-import { buildFeedUrn, diagSafe, explicitDeclaredId, feedEligibleData } from "./identity.js";
+import { buildFeedUrn, diagSafe, explicitDeclaredId, feedEligibleData, htmlEligibleData } from "./identity.js";
 import { isLegacyGalleryDirectory, legacyError, legacyGalleryWarn, legacyMarker } from "./legacy.js";
 
 const RESERVED = new Set([
@@ -74,7 +74,7 @@ function walk(root, dir, errors) {
 }
 
 function localeFromRelative(relative, config) {
-  const first = relative.split("/")[0];
+  const first = slugify(relative.split("/")[0]);
   return config.locales.supported.includes(first) && first !== config.locales.default ? first : config.locales.default;
 }
 
@@ -82,8 +82,9 @@ function storageIdFromRelative(relative, config) {
   const locale = localeFromRelative(relative, config);
   const withoutExt = relative.replace(/\.(md|mdx|markdown)$/i, "");
   const segments = withoutExt.split("/").filter((segment) => segment !== "index");
+  const firstNorm = segments.length > 0 ? slugify(segments[0]) : "";
   const scoped =
-    segments.length > 1 && config.locales.supported.includes(segments[0]) && segments[0] !== config.locales.default
+    segments.length > 1 && config.locales.supported.includes(firstNorm) && firstNorm !== config.locales.default
       ? segments.slice(1)
       : segments;
   const base = scoped.map(slugify).filter(Boolean).join("/");
@@ -110,9 +111,11 @@ function urlRouteKey(relative, data, config) {
 
 // Collision detection follows actual routing (paths.js): tag identity is the
 // frontmatter term string, and routes are keyed by locale + final term slug.
-// Exact repeats collapse to one term; distinct terms sharing a locale slug collide.
+// Exact repeats collapse to one term; distinct terms sharing a locale slug collide
+// only among posts eligible to emit HTML in the current build mode.
 function checkTagSlugs(data, relative, locale, config, errors, slugOwners) {
   if (!Array.isArray(data.tags)) return;
+  const trackCollisions = htmlEligibleData(data, config);
   const seenTerms = new Set();
   for (const raw of data.tags) {
     if (typeof raw !== "string" || !raw.trim()) continue;
@@ -127,6 +130,7 @@ function checkTagSlugs(data, relative, locale, config, errors, slugOwners) {
       );
       continue;
     }
+    if (!trackCollisions) continue;
     const key = `${locale}/${term.slug}`;
     const prior = slugOwners.get(key);
     if (prior && prior.term !== raw) {

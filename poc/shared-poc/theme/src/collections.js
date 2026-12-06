@@ -6,7 +6,7 @@ import { z } from "astro/zod";
 import { slugify } from "./slug.js";
 
 function localeOfEntry(entry, { locales, defaultLocale }) {
-  const first = entry.replaceAll("\\", "/").split("/")[0];
+  const first = slugify(entry.replaceAll("\\", "/").split("/")[0]);
   return locales.includes(first) && first !== defaultLocale ? first : defaultLocale;
 }
 
@@ -15,7 +15,8 @@ export function makeGenerateId({ locales, defaultLocale }) {
     const locale = localeOfEntry(entry, { locales, defaultLocale });
     const withoutExt = entry.replace(/\.(md|mdx|markdown)$/i, "");
     const segments = withoutExt.split("/").filter((segment) => segment !== "index");
-    const scoped = segments.length > 1 && locales.includes(segments[0]) && segments[0] !== defaultLocale ? segments.slice(1) : segments;
+    const firstNorm = segments.length > 0 ? slugify(segments[0]) : "";
+    const scoped = segments.length > 1 && locales.includes(firstNorm) && firstNorm !== defaultLocale ? segments.slice(1) : segments;
     const storageBase = scoped.map(slugify).filter(Boolean).join("/");
     if (!storageBase) {
       throw new Error(`[CONTENT_EMPTY_SLUG] entry=${entry} fix=rename the file or set a frontmatter slug`);

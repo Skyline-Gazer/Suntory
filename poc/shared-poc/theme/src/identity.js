@@ -5,13 +5,44 @@ import { parseInstant } from "./dates.js";
 import { slugify } from "./slug.js";
 
 const PCT = /^[0-9a-f]{2}$/i;
-const NSS_SAFE = /^[A-Za-z0-9._~!$&%'()*+,;=@-]+$/;
+const NSS_SAFE = /^[A-Za-z0-9._~!$&%'()*+,;=@/-]+$/;
 const ALPHA = /^[A-Za-z]+$/;
 const SINGLETON = /^[0-9A-WY-Za-wy-z]$/;
 
+// RFC 5646 §2.1 grandfathered tags (irregular + regular), lowercased.
+const GRANDFATHERED_TAGS = new Set([
+  "en-gb-oed",
+  "i-ami",
+  "i-bnn",
+  "i-default",
+  "i-enochian",
+  "i-hak",
+  "i-klingon",
+  "i-lux",
+  "i-mingo",
+  "i-navajo",
+  "i-pwn",
+  "i-tao",
+  "i-tay",
+  "i-tsu",
+  "sgn-be-fr",
+  "sgn-be-nl",
+  "sgn-ch-de",
+  "art-lojban",
+  "cel-gaulish",
+  "no-bok",
+  "no-nyn",
+  "zh-guoyu",
+  "zh-hakka",
+  "zh-min",
+  "zh-min-nan",
+  "zh-xiang",
+]);
+
 // Well-formed BCP-47 language tag (RFC 5646 §2.1), case-insensitive.
-// Covers language, extlang, script, region, variant, extension and private-use.
+// Covers grandfathered tags plus language, extlang, script, region, variant, extension and private-use.
 function isWellFormedLocaleTag(tag) {
+  if (GRANDFATHERED_TAGS.has(tag.toLowerCase())) return true;
   const parts = tag.split("-");
   if (parts.length === 0 || parts.some((part) => part.length === 0)) return false;
   let i = 0;
@@ -50,7 +81,7 @@ export function diagSafe(value) {
 
 export function localeFromFile(filePath, config, kind = "posts") {
   const relative = relativeToContent(filePath, config, kind);
-  const first = relative.split("/")[0];
+  const first = slugify(relative.split("/")[0]);
   return config.locales.supported.includes(first) && first !== config.locales.default ? first : config.locales.default;
 }
 
@@ -59,8 +90,9 @@ export function storageIdFromFile(filePath, config, kind = "posts") {
   const locale = localeFromFile(filePath, config, kind);
   const withoutExt = relative.replace(/\.(md|mdx|markdown)$/i, "");
   const segments = withoutExt.split("/").filter((segment) => segment !== "index");
+  const firstNorm = segments.length > 0 ? slugify(segments[0]) : "";
   const scoped =
-    segments.length > 1 && config.locales.supported.includes(segments[0]) && segments[0] !== config.locales.default
+    segments.length > 1 && config.locales.supported.includes(firstNorm) && firstNorm !== config.locales.default
       ? segments.slice(1)
       : segments;
   const base = scoped.map(slugify).filter(Boolean).join("/");
@@ -178,6 +210,25 @@ export function resolveBuildInstantForEligibility(config) {
   return new Date().toISOString();
 }
 
+export function htmlEligibleData(data, config) {
+  if (!data || typeof data !== "object") return false;
+  if (data.draft === true) return false;
+  if (data.private === true && config.preview?.private !== true) return false;
+  if (data.published === undefined) return false;
+  const now = new Date(resolveBuildInstantForEligibility(config));
+  try {
+    const published = parseInstant(data.published, { timeZone: config.site?.timeZone ?? "UTC" });
+    if (now < published) return false;
+    if (data.expiresAt) {
+      const expires = parseInstant(data.expiresAt, { timeZone: config.site?.timeZone ?? "UTC", endOfDay: true });
+      if (now >= expires) return false;
+    }
+  } catch {
+    return false;
+  }
+  return true;
+}
+
 export function feedEligibleData(data, config) {
   if (data.draft === true || data.private === true || data.unlisted === true || data.noindex === true) return false;
   if (data.published === undefined) return false;
@@ -193,6 +244,34 @@ export function feedEligibleData(data, config) {
     return false;
   }
   return true;
+}
+
+export function assertFeedIdentitiesUnique(entries, config) {
+  const feedKeys = new Map();
+  for (const entry of entries) {
+    if (!feedEligibleData(entry.data, config)) continue;
+    const { storageId } = splitId(entry.id);
+    const locale = localeOfStorageId(storageId, config);
+    const declaredId = explicitDeclaredId(entry.data);
+    if (declaredId === undefined) {
+      throw new Error(
+        `[FEED_DECLARED_ID_MISSING] storageId=${diagSafe(storageId)} expected=explicit frontmatter id for feed entries actual=absent fix=add id: to the post frontmatter (OUT-0342)`,
+      );
+    }
+    const built = buildFeedUrn(declaredId, locale);
+    if (built.error) {
+      throw new Error(
+        `[FEED_URN_INVALID] storageId=${diagSafe(storageId)} declaredId=${diagSafe(declaredId)} locale=${diagSafe(locale)} reason=${built.error} fix=use RFC 8141-safe id and canonical BCP-47 locale`,
+      );
+    }
+    const key = `${built.decoded}:${built.locale}`;
+    if (feedKeys.has(key)) {
+      throw new Error(
+        `[FEED_URN_COLLISION] urn=${built.urn} entries=${diagSafe(feedKeys.get(key))},${diagSafe(storageId)} fix=make feed identities unique per locale (OUT-0414)`,
+      );
+    }
+    feedKeys.set(key, storageId);
+  }
 }
 
 export function identityOf(entry, config) {
