@@ -11,6 +11,7 @@ export interface SiteConfig {
   feeds: { maxItems: number };
   taxonomies: { tags: Record<string, TaxonomyTerm> };
   build: { instant?: string };
+  devPrivatePreview: boolean;
   root: string;
   configFile: string;
   buildInstant: string;

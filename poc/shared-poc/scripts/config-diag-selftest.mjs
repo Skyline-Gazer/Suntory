@@ -1,0 +1,584 @@
+#!/usr/bin/env node
+// W1 self-test for B2-W1-CONFIG-DIAG-SEC (G-P11-42 config diagnostics + security defaults).
+//
+// Covered contract (frozen spec, 03-corrected-work-package-specifications.md):
+//   - OUT-0488 removed keys `removed.music.enable` / `removed.gallery.enable` fail closed
+//     with a migration diagnostic that explicitly names every removed key (strict assertion,
+//     exit-code-only PASS is rejected).
+//   - OUT-0431 known deprecated keys emit a structured WARN naming the replacement and exit 0.
+//   - OUT-0439 a missing Astro-derived schema makes `suntory-theme validate` exit 2 with an
+//     actionable "run astro sync" diagnostic.
+//   - OUT-0387 devPrivatePreview defaults false; explicit opt-in exposes private preview in
+//     dev only and is fail-closed in production.
+//   - OUT-0348/OUT-0349 same-locale term slug collisions and reserved term segments fail
+//     closed naming the colliding terms/segments.
+//   - RH-33 / G-P11-30 a client bundle import of `suntory-theme/config` fails with an explicit
+//     boundary error naming the import and the boundary.
+//   - Negative controls: unknown keys stay fail-closed with value redaction; a secret env
+//     value never leaks into the public projection (G-P11-31b).
+//
+// Harness note: the R2 candidate CI copies `poc/shared-poc` into a dependency-free workspace.
+// Like the sibling tax-id-legacy self-test, this harness provisions the theme's exact `yaml`
+// dependency. `astro/zod` is a peer-only type/runtime re-export of `zod`; when Astro itself is
+// not installed the harness provisions `zod` plus a minimal `astro` export shim so the same
+// `import { z } from "astro/zod"` code path runs without installing the framework.
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const POC_ROOT = path.resolve(HERE, "..");
+const THEME_DIR = path.join(POC_ROOT, "theme");
+const CLI = path.join(THEME_DIR, "bin", "cli.mjs");
+const TMP_BASE = process.env.TMPDIR || os.tmpdir();
+
+const results = [];
+let failed = 0;
+
+function log(line) {
+  console.log(line);
+}
+
+async function check(id, fn) {
+  try {
+    const detail = await fn();
+    results.push({ id, verdict: "PASS", detail: detail ?? "" });
+    log(`PASS ${id} ${detail ?? ""}`.trimEnd());
+  } catch (error) {
+    const message = String(error?.message ?? error).split("\n")[0];
+    results.push({ id, verdict: "FAIL", detail: message });
+    failed += 1;
+    log(`FAIL ${id} ${message}`);
+  }
+}
+
+function tempRoot(prefix = "cfgdiag-") {
+  return fs.mkdtempSync(path.join(TMP_BASE, prefix));
+}
+
+function writeConfig(root, text) {
+  fs.writeFileSync(path.join(root, "suntory.config.yaml"), text);
+}
+
+function baseConfig(extra = "") {
+  return `site:\n  title: "Config Diagnostics"\n  timeZone: UTC\nlocales:\n  default: en\n  supported: [en]\n${extra}`;
+}
+
+function validSiteRoot() {
+  const root = tempRoot("cfgdiag-site-");
+  writeConfig(
+    root,
+    baseConfig(`content:\n  root: content\n  posts: content/posts\n  pages: content/pages\n`),
+  );
+  fs.mkdirSync(path.join(root, "content", "posts"), { recursive: true });
+  fs.writeFileSync(
+    path.join(root, "content", "posts", "post.md"),
+    '---\ntitle: "Post"\npublished: 2026-11-01T00:00:00Z\nslug: "post"\n---\n\nBody.\n',
+  );
+  return root;
+}
+
+function runCli(args) {
+  const result = spawnSync(process.execPath, [CLI, ...args], { encoding: "utf8" });
+  return {
+    status: typeof result.status === "number" ? result.status : 1,
+    stdout: result.stdout ?? "",
+    stderr: result.stderr ?? "",
+  };
+}
+
+// Strict OUT-0488 evaluator, mirroring the promoted W0 toolchain assertion
+// (poc/shared-poc/toolchain/lib/out-0488.mjs @ chore/r2-poc-toolchain): a build that only
+// exits non-zero is NOT a PASS; every removed key must be named in both C1 and C2 diagnostics.
+function evaluateOut0488({
+  removedKeys,
+  removedBuildExitC1,
+  removedBuildExitC2,
+  diagnosticC1,
+  diagnosticC2,
+}) {
+  const keys = (removedKeys ?? []).map((s) => String(s).trim()).filter(Boolean);
+  const exit1 = Number(removedBuildExitC1);
+  const exit2 = Number(removedBuildExitC2);
+  const failsClosed = Number.isFinite(exit1) && Number.isFinite(exit2) && exit1 !== 0 && exit2 !== 0;
+  const namesAllKeys =
+    keys.length > 0 &&
+    keys.every((k) => (diagnosticC1 ?? "").includes(k) && (diagnosticC2 ?? "").includes(k));
+  const weakExitOnlyPass = failsClosed && !namesAllKeys;
+  return {
+    outcomeId: "OUT-0488",
+    verdict: failsClosed && namesAllKeys ? "PASS" : "FAIL",
+    weakExitOnlyPassRejected: weakExitOnlyPass,
+    detail:
+      failsClosed && !namesAllKeys
+        ? `fails closed but diagnostic does not name all removed keys [${keys.join(",")}]`
+        : failsClosed
+          ? "fails closed and names all removed keys"
+          : "removed key did not fail the build (or exit codes missing)",
+  };
+}
+
+function provisionPackage(name, spec, targetDir) {
+  const installRoot = fs.mkdtempSync(path.join(TMP_BASE, `cfgdiag-${name}-`));
+  try {
+    fs.writeFileSync(
+      path.join(installRoot, "package.json"),
+      JSON.stringify({ name: `cfgdiag-${name}-provision`, version: "0.0.0", private: true }),
+    );
+    execFileSync(
+      process.platform === "win32" ? "npm.cmd" : "npm",
+      [
+        "install",
+        "--omit=dev",
+        "--ignore-scripts",
+        "--no-package-lock",
+        "--no-save",
+        "--no-audit",
+        "--no-fund",
+        "--registry=https://registry.npmjs.org/",
+        `${name}@${spec}`,
+      ],
+      { cwd: installRoot, stdio: "pipe" },
+    );
+    const installed = JSON.parse(
+      fs.readFileSync(path.join(installRoot, "node_modules", name, "package.json"), "utf8"),
+    );
+    fs.rmSync(targetDir, { recursive: true, force: true });
+    fs.mkdirSync(path.dirname(targetDir), { recursive: true });
+    fs.cpSync(path.join(installRoot, "node_modules", name), targetDir, { recursive: true });
+    return installed.version;
+  } finally {
+    fs.rmSync(installRoot, { recursive: true, force: true });
+  }
+}
+
+function ensureHarnessDeps() {
+  const manifest = JSON.parse(fs.readFileSync(path.join(THEME_DIR, "package.json"), "utf8"));
+  const nodeModules = path.join(THEME_DIR, "node_modules");
+
+  const yamlSpec = manifest.dependencies?.yaml;
+  if (!yamlSpec || !/^\d+\.\d+\.\d+$/.test(yamlSpec)) {
+    throw new Error(`harness yaml dependency must be an exact version, got ${yamlSpec}`);
+  }
+  const yamlPkg = path.join(nodeModules, "yaml", "package.json");
+  const haveYaml = fs.existsSync(yamlPkg)
+    ? JSON.parse(fs.readFileSync(yamlPkg, "utf8")).version
+    : null;
+  if (haveYaml !== yamlSpec) {
+    provisionPackage("yaml", yamlSpec, path.join(nodeModules, "yaml"));
+  }
+
+  // astro/zod is a peer re-export of zod; provision zod + a minimal astro export shim only
+  // when the real Astro package is not resolvable from the theme.
+  const requireFromTheme = createRequire(path.join(THEME_DIR, "package.json"));
+  let astroZodResolvable = true;
+  try {
+    requireFromTheme.resolve("astro/zod");
+  } catch {
+    astroZodResolvable = false;
+  }
+  if (!astroZodResolvable) {
+    const zodSpec = "4.6.7"; // matches astro@7.4.13 dependencies.zod (^4.6.7)
+    const zodPkg = path.join(nodeModules, "zod", "package.json");
+    const haveZod = fs.existsSync(zodPkg)
+      ? JSON.parse(fs.readFileSync(zodPkg, "utf8")).version
+      : null;
+    if (haveZod !== zodSpec) {
+      provisionPackage("zod", zodSpec, path.join(nodeModules, "zod"));
+    }
+    const astroDir = path.join(nodeModules, "astro");
+    fs.mkdirSync(astroDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(astroDir, "package.json"),
+      JSON.stringify(
+        {
+          name: "astro",
+          version: "7.4.13-harness-shim",
+          type: "module",
+          exports: { "./zod": "./zod.js" },
+        },
+        null,
+        2,
+      ),
+    );
+    fs.writeFileSync(path.join(astroDir, "zod.js"), 'export * from "zod";\n');
+  }
+  log(
+    `PASS harness-deps yaml=${yamlSpec} astro/zod=${astroZodResolvable ? "real" : "zod-shim"}`,
+  );
+}
+
+function loadC2Config() {
+  const dir = tempRoot("cfgdiag-c2-");
+  fs.cpSync(THEME_DIR, dir, { recursive: true });
+  fs.copyFileSync(
+    path.join(POC_ROOT, "c2", "overrides", "src", "config.js"),
+    path.join(dir, "src", "config.js"),
+  );
+  fs.copyFileSync(
+    path.join(POC_ROOT, "c2", "overrides", "src", "config.d.ts"),
+    path.join(dir, "src", "config.d.ts"),
+  );
+  return import(pathToFileURL(path.join(dir, "src", "config.js")).href);
+}
+
+function diagnosticOf(fn) {
+  try {
+    fn();
+    return { threw: false, message: "" };
+  } catch (error) {
+    return { threw: true, message: String(error?.message ?? error) };
+  }
+}
+
+async function main() {
+  ensureHarnessDeps();
+  const config = await import("suntory-theme/config");
+  const { loadSiteConfig, publicProjection, ConfigError } = config;
+
+  // ------------------------------------------------------------------ OUT-0488
+  await check("OUT-0488-removed-music", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig("removed:\n  music:\n    enable: true\n"));
+    assert.throws(
+      () => loadSiteConfig({ root }),
+      (error) =>
+        error instanceof ConfigError &&
+        error.code === "CONFIG_REMOVED_KEY" &&
+        error.message.includes("removed.music.enable"),
+    );
+    return "CONFIG_REMOVED_KEY names removed.music.enable";
+  });
+
+  await check("OUT-0488-removed-gallery", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig("removed:\n  gallery:\n    enable: true\n"));
+    assert.throws(
+      () => loadSiteConfig({ root }),
+      (error) =>
+        error instanceof ConfigError &&
+        error.code === "CONFIG_REMOVED_KEY" &&
+        error.message.includes("removed.gallery.enable"),
+    );
+    return "CONFIG_REMOVED_KEY names removed.gallery.enable";
+  });
+
+  await check("OUT-0488-strict-names-all-keys", async () => {
+    const root = tempRoot();
+    writeConfig(
+      root,
+      baseConfig("removed:\n  music:\n    enable: true\n  gallery:\n    enable: true\n"),
+    );
+    const c1 = diagnosticOf(() => loadSiteConfig({ root }));
+    const c2 = await loadC2Config();
+    const c2Diag = diagnosticOf(() => c2.loadSiteConfig({ root }));
+    const verdict = evaluateOut0488({
+      removedKeys: ["removed.music.enable", "removed.gallery.enable"],
+      removedBuildExitC1: c1.threw ? 2 : 0,
+      removedBuildExitC2: c2Diag.threw ? 2 : 0,
+      diagnosticC1: c1.message,
+      diagnosticC2: c2Diag.message,
+    });
+    assert.equal(verdict.verdict, "PASS", verdict.detail);
+    assert.equal(verdict.weakExitOnlyPassRejected, false);
+    return "C1+C2 fail closed and name both removed keys";
+  });
+
+  await check("OUT-0488-weak-exit-only-rejected", () => {
+    const verdict = evaluateOut0488({
+      removedKeys: ["removed.music.enable"],
+      removedBuildExitC1: 2,
+      removedBuildExitC2: 2,
+      diagnosticC1: "exit 2",
+      diagnosticC2: "exit 2",
+    });
+    assert.equal(verdict.verdict, "FAIL");
+    assert.equal(verdict.weakExitOnlyPassRejected, true);
+    return "exit-code-only PASS is rejected by the strict assertion";
+  });
+
+  // ------------------------------------------------------------------ OUT-0431
+  await check("OUT-0431-deprecated-legacyComments", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig("legacyComments: true\n"));
+    const loaded = loadSiteConfig({ root });
+    const joined = (loaded.deprecations ?? []).join("\n");
+    assert.match(
+      joined,
+      /\[CONFIG_DEPRECATED_KEY\].*path=legacyComments replacement=features\.comments/,
+    );
+    return "structured WARN names legacyComments -> features.comments";
+  });
+
+  await check("OUT-0431-deprecated-pageSize-alias", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig("pageSize: 7\n"));
+    const loaded = loadSiteConfig({ root });
+    assert.equal(loaded.archive.pageSize, 7);
+    assert.match((loaded.deprecations ?? []).join("\n"), /path=pageSize replacement=archive\.pageSize/);
+    return "deprecated pageSize alias applied as archive.pageSize with WARN";
+  });
+
+  await check("OUT-0431-cli-deprecated-exit0", () => {
+    const root = validSiteRoot();
+    fs.appendFileSync(path.join(root, "suntory.config.yaml"), "legacyComments: true\n");
+    fs.mkdirSync(path.join(root, ".astro"), { recursive: true });
+    fs.writeFileSync(path.join(root, ".astro", "content.d.ts"), "export {};\n");
+    const run = runCli(["validate", "--root", root]);
+    assert.equal(run.status, 0, `expected exit 0, got ${run.status}: ${run.stderr}`);
+    assert.match(run.stderr, /CONFIG_DEPRECATED_KEY/);
+    return "CLI warns and exits 0";
+  });
+
+  // ------------------------------------------------------------------ OUT-0439
+  await check("OUT-0439-missing-schema-exit2", () => {
+    const root = validSiteRoot();
+    const run = runCli(["validate", "--root", root]);
+    assert.equal(run.status, 2, `expected exit 2, got ${run.status}`);
+    assert.match(run.stderr, /run astro sync/);
+    return "exit 2 with 'run astro sync'";
+  });
+
+  await check("OUT-0439-schema-present-exit0", () => {
+    const root = validSiteRoot();
+    fs.mkdirSync(path.join(root, ".astro"), { recursive: true });
+    fs.writeFileSync(path.join(root, ".astro", "content.d.ts"), "export {};\n");
+    const run = runCli(["validate", "--root", root]);
+    assert.equal(run.status, 0, `expected exit 0, got ${run.status}: ${run.stderr}`);
+    return "generated schema present -> exit 0";
+  });
+
+  // ------------------------------------------------------------------ OUT-0387
+  await check("OUT-0387-default-off", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig());
+    const loaded = loadSiteConfig({ root });
+    assert.equal(loaded.devPrivatePreview, false);
+    const projection = publicProjection(loaded, {
+      site: "https://example.test/",
+      base: "/",
+      isProd: false,
+    });
+    assert.deepEqual(projection.preview, { private: false });
+    return "defaults false in dev";
+  });
+
+  await check("OUT-0387-optin-dev", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig("devPrivatePreview: true\n"));
+    const loaded = loadSiteConfig({ root });
+    const projection = publicProjection(loaded, {
+      site: "https://example.test/",
+      base: "/",
+      isProd: false,
+    });
+    assert.deepEqual(projection.preview, { private: true });
+    return "opt-in exposes private preview in dev";
+  });
+
+  await check("OUT-0387-prod-fail-closed", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig("devPrivatePreview: true\n"));
+    const loaded = loadSiteConfig({ root });
+    const projection = publicProjection(loaded, {
+      site: "https://example.test/",
+      base: "/",
+      isProd: true,
+    });
+    assert.deepEqual(projection.preview, { private: false });
+    return "opt-in still fail-closed in production";
+  });
+
+  // ------------------------------------------------------------------ OUT-0348/0349
+  await check("OUT-0348-term-slug-collision", () => {
+    const root = tempRoot();
+    writeConfig(
+      root,
+      baseConfig(
+        "taxonomies:\n  tags:\n    ai:\n      slug: { en: ai }\n    ai-copy:\n      slug: { en: ai }\n",
+      ),
+    );
+    assert.throws(
+      () => loadSiteConfig({ root }),
+      (error) =>
+        error instanceof ConfigError &&
+        error.code === "CONFIG_TERM_SLUG_COLLISION" &&
+        error.message.includes("ai") &&
+        error.message.includes("ai-copy"),
+    );
+    return "same-locale slug collision names both terms";
+  });
+
+  await check("OUT-0349-term-reserved-segment", () => {
+    const root = tempRoot();
+    writeConfig(
+      root,
+      baseConfig("taxonomies:\n  tags:\n    reserved:\n      slug: { en: tags }\n"),
+    );
+    assert.throws(
+      () => loadSiteConfig({ root }),
+      (error) =>
+        error instanceof ConfigError &&
+        error.code === "CONFIG_TERM_RESERVED" &&
+        error.message.includes("reserved") &&
+        error.message.includes("tags"),
+    );
+    return "reserved term segment fails closed naming term and segment";
+  });
+
+  // ------------------------------------------------------------------ RH-33
+  await check("RH-33-client-import-boundary", async () => {
+    const boundary = await import(
+      pathToFileURL(path.join(THEME_DIR, "src", "server-boundary.js")).href
+    );
+    const plugin = boundary.suntoryConfigServerBoundary();
+    assert.throws(
+      () => plugin.resolveId("suntory-theme/config", "src/pages/index.astro", { ssr: false }),
+      (error) =>
+        error.code === "CONFIG_CLIENT_IMPORT_BOUNDARY" &&
+        error.message.includes("suntory-theme/config") &&
+        error.message.includes("server-only-config"),
+    );
+    return "client import names import and boundary";
+  });
+
+  await check("RH-33-ssr-import-allowed", async () => {
+    const boundary = await import(
+      pathToFileURL(path.join(THEME_DIR, "src", "server-boundary.js")).href
+    );
+    const plugin = boundary.suntoryConfigServerBoundary();
+    assert.equal(
+      plugin.resolveId("suntory-theme/config", "src/pages/index.astro", { ssr: true }),
+      null,
+    );
+    return "server-side import passes the boundary";
+  });
+
+  // ------------------------------------------------------------------ negative controls
+  await check("NEG-unknown-key-redacted", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig('unknownKey: "SUPER_SECRET_VALUE"\n'));
+    assert.throws(
+      () => loadSiteConfig({ root }),
+      (error) =>
+        error instanceof ConfigError &&
+        error.code === "CONFIG_UNKNOWN_KEY" &&
+        !error.message.includes("SUPER_SECRET_VALUE"),
+    );
+    return "unknown key fails closed without echoing the value";
+  });
+
+  await check("G-P11-31b-secret-env-not-projected", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig());
+    const secret = "SECRET_ENV_VALUE_9f3c";
+    const loaded = loadSiteConfig({ root, env: { ...process.env, SUNTORY_SECRET_TOKEN: secret } });
+    const projection = publicProjection(loaded, {
+      site: "https://example.test/",
+      base: "/",
+      isProd: true,
+    });
+    assert.equal(JSON.stringify(projection).includes(secret), false);
+    return "secret env value never reaches publicProjection";
+  });
+
+  // ------------------------------------------------------------------ C2 override parity
+  await check("PARITY-C2-removed-key", async () => {
+    const c2 = await loadC2Config();
+    const root = tempRoot();
+    writeConfig(root, baseConfig("removed:\n  music:\n    enable: true\n"));
+    assert.throws(
+      () => c2.loadSiteConfig({ root }),
+      (error) =>
+        error.code === "CONFIG_REMOVED_KEY" && error.message.includes("removed.music.enable"),
+    );
+    return "C2 override fails closed naming the removed key";
+  });
+
+  await check("PARITY-C2-deprecated-key", async () => {
+    const c2 = await loadC2Config();
+    const root = tempRoot();
+    writeConfig(root, baseConfig("legacyComments: true\n"));
+    const loaded = c2.loadSiteConfig({ root });
+    assert.match(
+      (loaded.deprecations ?? []).join("\n"),
+      /\[CONFIG_DEPRECATED_KEY\].*path=legacyComments replacement=features\.comments/,
+    );
+    return "C2 override warns with the replacement";
+  });
+
+  await check("PARITY-C2-prod-fail-closed", async () => {
+    const c2 = await loadC2Config();
+    const root = tempRoot();
+    writeConfig(root, baseConfig("devPrivatePreview: true\n"));
+    const loaded = c2.loadSiteConfig({ root });
+    const projection = c2.publicProjection(loaded, {
+      site: "https://example.test/",
+      base: "/",
+      isProd: true,
+    });
+    assert.deepEqual(projection.preview, { private: false });
+    return "C2 override keeps private preview fail-closed in production";
+  });
+
+  await check("PARITY-C2-tax-collision", async () => {
+    const c2 = await loadC2Config();
+    const root = tempRoot();
+    writeConfig(
+      root,
+      baseConfig(
+        "taxonomies:\n  tags:\n    ai:\n      slug: { en: ai }\n    ai-copy:\n      slug: { en: ai }\n",
+      ),
+    );
+    assert.throws(
+      () => c2.loadSiteConfig({ root }),
+      (error) =>
+        error.code === "CONFIG_TERM_SLUG_COLLISION" &&
+        error.message.includes("ai") &&
+        error.message.includes("ai-copy"),
+    );
+    return "C2 override rejects the same-locale collision";
+  });
+
+  await check("PARITY-C2-tax-reserved", async () => {
+    const c2 = await loadC2Config();
+    const root = tempRoot();
+    writeConfig(
+      root,
+      baseConfig("taxonomies:\n  tags:\n    reserved:\n      slug: { en: tags }\n"),
+    );
+    assert.throws(
+      () => c2.loadSiteConfig({ root }),
+      (error) =>
+        error.code === "CONFIG_TERM_RESERVED" &&
+        error.message.includes("reserved") &&
+        error.message.includes("tags"),
+    );
+    return "C2 override rejects the reserved segment";
+  });
+
+  const reportIndex = process.argv.indexOf("--report");
+  if (reportIndex !== -1) {
+    const reportPath = process.argv[reportIndex + 1];
+    const tsv = results
+      .slice()
+      .sort((a, b) => a.id.localeCompare(b.id))
+      .map((row) => `${row.id}\t${row.verdict}\t${row.detail.replaceAll("\t", " ")}`)
+      .join("\n");
+    fs.writeFileSync(reportPath, `${tsv}\n`);
+    log(`REPORT ${reportPath}`);
+  }
+
+  const passed = results.length - failed;
+  log(`SUMMARY ${passed}/${results.length} passed, ${failed} failed`);
+  process.exit(failed === 0 ? 0 : 1);
+}
+
+main().catch((error) => {
+  console.error(`FATAL ${String(error?.stack ?? error)}`);
+  process.exit(1);
+});
