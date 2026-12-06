@@ -884,6 +884,57 @@ try {
     checkError("regression.case_hardlink.rejected", () => runPublish("chl-rename", [post2], output), "ATTACHMENT_COLLISION");
     check("regression.case_hardlink.unmanaged_intact", read(output, "posts/chl/Photo.png"), "ORIG");
   }
+
+  // --- TDD RED: CodeRabbit findings on PR #59 (attachments.js) --------------
+  // 1. Same-entry case-only spelling difference on symlink/hardlink to same realpath must raise ATTACHMENT_COLLISION
+  if (process.platform === "linux") {
+    const post = entry("cr-case-dedup", "cr-cd-1", { files: { "Photo.png": "SAME" }, attachments: ["Photo.png", "photo.png"] });
+    fs.linkSync(path.join(post.bundleDir, "Photo.png"), path.join(post.bundleDir, "photo.png"));
+    checkError(
+      "regression.cr.case_only_same_realpath_collision",
+      () => validateAttachments({ entries: [post], contentRoot: path.join(root, "content"), config }),
+      "ATTACHMENT_COLLISION",
+    );
+  }
+
+  // 2. Backslash in custom manifestPath on POSIX must be rejected (matches POSIX ancestor walk)
+  if (path.sep === "/") {
+    const output = freshOutput("cr-backslash-manifest");
+    const post = entry("cr-bs", "cr-bs-1", { files: { "a.png": "A" }, attachments: ["a.png"] });
+    checkError(
+      "regression.cr.posix_backslash_manifest_rejected",
+      () => runPublish("cr-bs", [post], output, { manifestPath: path.join(output, "a\\b", "manifest.json") }),
+      "ATTACHMENT_OUTPUT_ESCAPE",
+    );
+  }
+
+  // 3. Private transition must fail closed (ATTACHMENT_OUTPUT_CONFLICT) if previously published bytes were modified on disk
+  {
+    const output = freshOutput("cr-private-modified");
+    const pubPost = entry("cr-pm", "cr-pm-1", { files: { "secret.png": "ORIG_BYTES" }, attachments: ["secret.png"] });
+    runPublish("cr-pm-pub", [pubPost], output);
+    fs.writeFileSync(path.join(output, "posts", "cr-pm", "secret.png"), "MODIFIED_BYTES");
+    const privPost = entry("cr-pm", "cr-pm-1", { private: true, files: { "secret.png": "ORIG_BYTES" }, attachments: ["secret.png"] });
+    checkError(
+      "regression.cr.private_transition_modified_file_fails_closed",
+      () => runPublish("cr-pm-priv", [privPost], output),
+      "ATTACHMENT_OUTPUT_CONFLICT",
+    );
+  }
+
+  // 4. Output lock must be anchored at outputRoot regardless of manifestPath
+  {
+    const output = freshOutput("cr-root-lock");
+    const post = entry("cr-rl", "cr-rl-1", { files: { "a.png": "A" }, attachments: ["a.png"] });
+    // Pre-create lock at outputRoot/.attachments.lock to verify custom manifestPath still contends on outputRoot lock
+    fs.writeFileSync(path.join(output, ".attachments.lock"), JSON.stringify({ pid: process.pid, ts: Date.now() }));
+    checkError(
+      "regression.cr.lock_scoped_to_output_root",
+      () => runPublish("cr-rl", [post], output, { manifestPath: path.join(output, "custom-meta", "manifest.json"), lockTimeoutMs: 50 }),
+      "ATTACHMENT_LOCK_TIMEOUT",
+    );
+    fs.rmSync(path.join(output, ".attachments.lock"), { force: true });
+  }
 } finally {
   if (!keepTemp) fs.rmSync(root, { recursive: true, force: true });
   else console.error(`KEEP_TEMP ${root}`);
