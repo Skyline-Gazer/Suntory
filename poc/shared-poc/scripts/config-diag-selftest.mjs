@@ -121,12 +121,30 @@ function evaluateOut0488({
   };
 }
 
-function findInstalledPackage(startDir, name) {
-  const dirs = [];
-  if (process.env.SUNTORY_HARNESS_NODE_MODULES) {
-    dirs.push(process.env.SUNTORY_HARNESS_NODE_MODULES);
+const HARNESS_ASTRO_SHIM_VERSION = "7.4.13-harness-zod";
+
+function readPackageManifest(pkgDir) {
+  const pkgJson = path.join(pkgDir, "package.json");
+  if (!fs.existsSync(pkgJson)) return null;
+  return JSON.parse(fs.readFileSync(pkgJson, "utf8"));
+}
+
+function pathEntryExists(targetPath) {
+  try {
+    fs.lstatSync(targetPath);
+    return true;
+  } catch {
+    return false;
   }
-  let cursor = path.resolve(startDir);
+}
+
+function findInstalledPackage(startDir, name) {
+  const resolvedStart = path.resolve(startDir);
+  const dirs = [path.join(resolvedStart, "node_modules")];
+  if (process.env.SUNTORY_HARNESS_NODE_MODULES) {
+    dirs.push(path.resolve(process.env.SUNTORY_HARNESS_NODE_MODULES));
+  }
+  let cursor = path.dirname(resolvedStart);
   while (true) {
     dirs.push(path.join(cursor, "node_modules"));
     const parent = path.dirname(cursor);
@@ -135,11 +153,8 @@ function findInstalledPackage(startDir, name) {
   }
   for (const nmDir of dirs) {
     const pkgDir = path.join(nmDir, name);
-    const pkgJson = path.join(pkgDir, "package.json");
-    if (fs.existsSync(pkgJson)) {
-      const manifest = JSON.parse(fs.readFileSync(pkgJson, "utf8"));
-      return { dir: pkgDir, manifest };
-    }
+    const manifest = readPackageManifest(pkgDir);
+    if (manifest) return { dir: pkgDir, manifest };
   }
   return null;
 }
@@ -207,15 +222,15 @@ function copyPackageIfDifferent(sourceDir, targetDir) {
   fs.cpSync(realSource, targetDir, { recursive: true, dereference: true });
 }
 
-function ensureHarnessDeps() {
-  const manifest = JSON.parse(fs.readFileSync(path.join(THEME_DIR, "package.json"), "utf8"));
-  const nodeModules = path.join(THEME_DIR, "node_modules");
+function ensureHarnessDeps(themeDir = THEME_DIR, { silent = false } = {}) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(themeDir, "package.json"), "utf8"));
+  const nodeModules = path.join(themeDir, "node_modules");
 
   const yamlSpec = manifest.dependencies?.yaml;
   if (!yamlSpec || !/^\d+\.\d+\.\d+$/.test(yamlSpec)) {
     throw new Error(`harness yaml dependency must be an exact version, got ${yamlSpec}`);
   }
-  const existingYaml = findInstalledPackage(THEME_DIR, "yaml");
+  const existingYaml = findInstalledPackage(themeDir, "yaml");
   const targetYaml = path.join(nodeModules, "yaml");
   if (existingYaml && existingYaml.manifest.version === yamlSpec) {
     copyPackageIfDifferent(existingYaml.dir, targetYaml);
@@ -223,48 +238,56 @@ function ensureHarnessDeps() {
     provisionPackage("yaml", yamlSpec, targetYaml);
   }
 
-  // IMPORTANT: Check via filesystem only (never createRequire().resolve() before writing
-  // package.json) so Node 24's internal packageJsonCache is not poisoned with a negative entry.
-  const localAstro = findInstalledPackage(THEME_DIR, "astro");
-  const hasRealLocalAstro =
-    localAstro &&
-    localAstro.dir === path.join(nodeModules, "astro") &&
-    Boolean(localAstro.manifest.exports?.["./zod"]);
+  // IMPORTANT: Inspect theme-local node_modules/astro directly via filesystem only (never
+  // createRequire().resolve() before writing package.json, so Node 24's packageJsonCache is
+  // not poisoned, and never overwrite an existing real Astro package or symlink).
+  const astroDir = path.join(nodeModules, "astro");
+  const localAstroEntryExists = pathEntryExists(astroDir);
+  const localAstroManifest = localAstroEntryExists ? readPackageManifest(astroDir) : null;
+  const isExistingHarnessShim = localAstroManifest?.version === HARNESS_ASTRO_SHIM_VERSION;
 
   let astroZodSource = "real";
-  if (!hasRealLocalAstro) {
+  if (localAstroEntryExists && !isExistingHarnessShim) {
+    if (!localAstroManifest?.exports?.["./zod"]) {
+      throw new Error(
+        `installed astro at ${astroDir} does not export ./zod; refusing to overwrite`,
+      );
+    }
+  } else {
     astroZodSource = "zod-v4";
     const zodSpec = "4.6.7"; // matches astro@7.4.13 dependencies.zod (^4.6.7)
     const targetZod = path.join(nodeModules, "zod");
-    const existingZod = findInstalledPackage(THEME_DIR, "zod");
+    const existingZod = findInstalledPackage(themeDir, "zod");
     if (existingZod && existingZod.manifest.version?.startsWith("4.")) {
       copyPackageIfDifferent(existingZod.dir, targetZod);
     } else {
       provisionPackage("zod", zodSpec, targetZod);
     }
-    const astroDir = path.join(nodeModules, "astro");
-    const astroDistDir = path.join(astroDir, "dist");
-    fs.mkdirSync(astroDistDir, { recursive: true });
-    fs.writeFileSync(
-      path.join(astroDir, "package.json"),
-      JSON.stringify(
-        {
-          name: "astro",
-          version: "7.4.13-harness-zod",
-          type: "module",
-          exports: { "./zod": "./dist/zod.js" },
-        },
-        null,
-        2,
-      ),
-    );
-    // Exact re-export surface of astro@7.4.13/dist/zod.js
-    fs.writeFileSync(
-      path.join(astroDistDir, "zod.js"),
-      'import * as mod from "zod/v4";\nexport * from "zod/v4";\nexport { mod as z };\nexport default mod;\n',
-    );
+    if (!localAstroEntryExists) {
+      const astroDistDir = path.join(astroDir, "dist");
+      fs.mkdirSync(astroDistDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(astroDir, "package.json"),
+        JSON.stringify(
+          {
+            name: "astro",
+            version: HARNESS_ASTRO_SHIM_VERSION,
+            type: "module",
+            exports: { "./zod": "./dist/zod.js" },
+          },
+          null,
+          2,
+        ),
+      );
+      // Exact re-export surface of astro@7.4.13/dist/zod.js
+      fs.writeFileSync(
+        path.join(astroDistDir, "zod.js"),
+        'import * as mod from "zod/v4";\nexport * from "zod/v4";\nexport { mod as z };\nexport default mod;\n',
+      );
+    }
   }
-  log(`PASS harness-deps yaml=${yamlSpec} astro/zod=${astroZodSource}`);
+  if (!silent) log(`PASS harness-deps yaml=${yamlSpec} astro/zod=${astroZodSource}`);
+  return { yamlSpec, astroZodSource };
 }
 
 function loadC2Config() {
@@ -795,6 +818,51 @@ async function main() {
       (error) => error.code === "CONFIG_TERM_RESERVED" && error.message.includes("admin"),
     );
     return "C2 override rejects fallback slug collisions and reserved term IDs";
+  });
+
+  await check("HARNESS-preserves-installed-astro", () => {
+    const fakeTheme = tempRoot("cfgdiag-fake-theme-");
+    const overrideNm = tempRoot("cfgdiag-override-nm-");
+    fs.writeFileSync(
+      path.join(fakeTheme, "package.json"),
+      JSON.stringify({ name: "suntory-theme", version: "0.0.0-test", dependencies: { yaml: "2.9.1" } }),
+    );
+    fs.mkdirSync(path.join(fakeTheme, "node_modules", "yaml"), { recursive: true });
+    fs.writeFileSync(
+      path.join(fakeTheme, "node_modules", "yaml", "package.json"),
+      JSON.stringify({ name: "yaml", version: "2.9.1" }),
+    );
+    const realAstroManifest = {
+      name: "astro",
+      version: "7.4.13",
+      type: "module",
+      exports: { ".": "./dist/index.js", "./zod": "./dist/zod.js" },
+    };
+    fs.mkdirSync(path.join(fakeTheme, "node_modules", "astro"), { recursive: true });
+    fs.writeFileSync(
+      path.join(fakeTheme, "node_modules", "astro", "package.json"),
+      JSON.stringify(realAstroManifest, null, 2),
+    );
+    fs.mkdirSync(path.join(overrideNm, "astro"), { recursive: true });
+    fs.writeFileSync(
+      path.join(overrideNm, "astro", "package.json"),
+      JSON.stringify(realAstroManifest, null, 2),
+    );
+    const prior = process.env.SUNTORY_HARNESS_NODE_MODULES;
+    process.env.SUNTORY_HARNESS_NODE_MODULES = overrideNm;
+    try {
+      const info = ensureHarnessDeps(fakeTheme, { silent: true });
+      assert.equal(info.astroZodSource, "real");
+      const after = JSON.parse(
+        fs.readFileSync(path.join(fakeTheme, "node_modules", "astro", "package.json"), "utf8"),
+      );
+      assert.equal(after.version, "7.4.13");
+      assert.equal(after.exports["."], "./dist/index.js");
+    } finally {
+      if (prior === undefined) delete process.env.SUNTORY_HARNESS_NODE_MODULES;
+      else process.env.SUNTORY_HARNESS_NODE_MODULES = prior;
+    }
+    return "theme-local installed Astro is never overwritten even when override dir also has Astro";
   });
 
   const reportIndex = process.argv.indexOf("--report");
