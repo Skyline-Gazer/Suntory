@@ -8,3 +8,5 @@ Four isolated experimental router variants built atop identical frozen `suntory-
 - `variant-d-hybrid/` — MPA + CSS `@view-transition { navigation: auto; }` cross-document View Transitions (zero client router JS)
 
 None of these variants modify `poc/shared-poc/theme/**` or the frozen tarball.
+
+> **PoC Isolation Note (`astro:build:done` vs `astro dev`)**: Because `poc.7` theme views (`Base.astro`) are frozen and must not be modified in this experiment, `variant-a-swup`, `variant-b-astro-vt`, and `variant-d-hybrid` inject their `<link rel="stylesheet">` / `<head>` tags / `data-astro-transition-persist` attribute via an `astro:build:done` post-processing hook (respecting `config.base`). That hook runs on `astro build` (static output) and does **not** run during `astro dev`. If any router architecture is adopted in production under `ICR-OD-10`, those tags and attributes move directly into `Base.astro` so both `astro dev` and `astro build` work identically.

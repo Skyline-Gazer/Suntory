@@ -1,10 +1,10 @@
 id	status	detail
 c3-tarball-frozen-poc7	PASS	suntory-theme-0.0.0-poc.7.tgz sha256=361ea113b984089f810def63c69e30d498d5f793d1212a28bfc9c7684d18aef4 (49050B) from origin/qualification/r2-qpkg-poc7@45aa07481ea0df21d04dd5ea98ef17d13d396f09
-c3-four-variants-build-clean	PASS	All 4 variants built with astro@7.4.13 atop identical frozen poc.7.tgz and consumer fixtures (39/39/37/38 dist files)
-c3-distinct-built-outputs	PASS	4/4 distinct dist/index.html SHA-256 digests: A=8925fbcc1885, B=ff8b9f451dc7, C=4a708e53833f, D=b3efd64c6cae
-c3-variant-a-swup-10-cycles	PASS	Swup soft-swap SPA: 10/10 cycles, 10/10 shell preserved, 22630B raw (7633B gz) JS, 453B CSS, peakListeners=1, domDelta=0, history=PASS, 0 errors
-c3-variant-b-astro-vt-10-cycles	PASS	Astro ClientRouter soft-swap SPA: 10/10 cycles, 10/10 shell preserved, 14379B raw (4905B gz) JS, 263B CSS, peakListeners=1, domDelta=+1 (one-time astro-route-announcer), history=PASS, 0 errors
-c3-variant-c-mpa-10-cycles	PASS	Pure MPA baseline: 10/10 full reloads, 0B JS, 0B CSS, 0 script requests, immune to client listener leaks, history=PASS, 0 errors
-c3-variant-d-hybrid-10-cycles	PASS	MPA + CSS @view-transition: 10/10 cross-document MPA transitions, 0B JS, 397B raw (198B gz) CSS, @view-transition + prefers-reduced-motion CSS verified, history=PASS, 0 errors
-c3-reduced-motion-all-variants	PASS	All 4 variants verified under Chromium prefers-reduced-motion: reduce (transitionDuration=0s; Variant D disables @view-transition via media query)
-c3-locale-and-history-parity	PASS	All 4 variants preserve en/ja html[lang] and browser Back/Forward (/posts/hello/ <-> /) with 0 console/page errors
+c3-four-variants-build-clean	PASS	All 4 variants built with astro@7.4.13 atop identical frozen poc.7.tgz and consumer fixtures (39/39/37/38 dist files); config.base respected in A/B/D
+c3-distinct-built-outputs	PASS	4/4 distinct dist/index.html SHA-256 digests: A=ac2ae0050dd5, B=34a06a9f475c, C=4a708e53833f, D=b3efd64c6cae
+c3-variant-a-swup-10-cycles	PASS	Swup soft-swap SPA (animationSelector=main, 160ms transition): 10/10 cycles, 10/10 shell preserved, 22612B raw (7635B gz) JS, 562B CSS, avg=319.81ms, peakListeners=1, domDelta=0, headMetadataSynced=false (stale without @swup/head-plugin), srOnly=true, 0 errors
+c3-variant-b-astro-vt-10-cycles	PASS	Astro ClientRouter soft-swap SPA: 10/10 cycles, 10/10 shell preserved, 14379B raw (4905B gz) JS, 498B CSS, avg=378.07ms, peakListeners=1, domDelta=+1 (one-time .astro-route-announcer), headMetadataSynced=true, assertive liveRegion="Suntory Shared PoC" (srOnly=true), 0 errors
+c3-variant-c-mpa-10-cycles	PASS	Pure MPA baseline: 10/10 full reloads, 0B JS, 0B CSS, avg=72.46ms, 0 script requests, leak-immune by construction, headMetadataSynced=true, 0 errors
+c3-variant-d-hybrid-10-cycles	PASS	MPA + CSS @view-transition: 10/10 cross-document MPA transitions, 0B JS, 397B raw (198B gz) CSS, avg=333.97ms, headMetadataSynced=true, @view-transition + prefers-reduced-motion CSS verified, 0 errors
+c3-reduced-motion-all-variants	PASS	Variants A/B/D runtime stylesheets verified to contain prefers-reduced-motion: reduce rules; Variant A main transition drops 0.16s -> 0s; Variant D disables @view-transition via media query
+c3-locale-head-scroll-and-history	PASS	All 4 variants pass en/ja html[lang], forward scroll reset (600px -> 0px), and Back/Forward history; head metadata freshness and scroll-restoration deltas honestly recorded

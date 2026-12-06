@@ -1,5 +1,4 @@
 import Swup from "swup";
-import "./swup-router.css";
 
 const STATE_KEY = "__SUNTORY_SWUP_STATE__";
 
@@ -53,7 +52,7 @@ if (typeof window !== "undefined" && !window[STATE_KEY]) {
 
   const swup = new Swup({
     containers: ["main"],
-    animationSelector: '[class*="transition-"]',
+    animationSelector: "main",
     animateHistoryBrowsing: !reducedMotionQuery.matches,
   });
 

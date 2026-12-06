@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-06T14:30:27.549Z",
+  "generatedAtUtc": "2026-12-06T14:47:08.558Z",
   "tarball": {
     "name": "suntory-theme-0.0.0-poc.7.tgz",
     "sha256": "361ea113b984089f810def63c69e30d498d5f793d1212a28bfc9c7684d18aef4",
@@ -11,30 +11,30 @@
     "variant-a-swup": {
       "variant": "variant-a-swup",
       "distFileCount": 39,
-      "indexHtmlSha256": "8925fbcc1885e09854c261d4e5643ae1e1d1538be33cdfe2cb52a6589f75ea12",
+      "indexHtmlSha256": "ac2ae0050dd5757f2e44fceb5b2f860f957e63a3c82e311be258ea999486b4fc",
       "jsBundles": {
         "count": 1,
-        "rawBytes": 22630,
-        "gzipBytes": 7633,
+        "rawBytes": 22612,
+        "gzipBytes": 7635,
         "files": [
           {
-            "path": "_astro/page.Ct8IY_d8.js",
-            "rawBytes": 22630,
-            "gzipBytes": 7633,
-            "sha256": "efe6afd3cdb8791afc240d6f78a515e0752caa9a7646d1823cf8df98fd9de420"
+            "path": "_astro/page.Br8JjjcH.js",
+            "rawBytes": 22612,
+            "gzipBytes": 7635,
+            "sha256": "895fb43949446059f6ec86e11cfa7fe51bf813292ff7e0cddb00f69850c0cbd9"
           }
         ]
       },
       "cssBundles": {
         "count": 1,
-        "rawBytes": 453,
-        "gzipBytes": 239,
+        "rawBytes": 562,
+        "gzipBytes": 270,
         "files": [
           {
-            "path": "_astro/page.CrXBBiFz.css",
-            "rawBytes": 453,
-            "gzipBytes": 239,
-            "sha256": "c0657b0a8ae37efa89295b78a942880692ebbbfdec6667ddff5cb74e41240c73"
+            "path": "swup-router.css",
+            "rawBytes": 562,
+            "gzipBytes": 270,
+            "sha256": "0d2c8f269ca3ef5d790cefe43ac6b3001f0bf5bbdc7bd463b5e894a9bb6f9181"
           }
         ]
       },
@@ -43,18 +43,18 @@
       ],
       "sourceStats": {
         "fileCount": 4,
-        "loc": 152
+        "loc": 182
       },
       "runtime": {
         "cyclesCompleted": 10,
         "navigationMode": "soft-swap-spa",
         "markerSurvived": true,
-        "avgCycleMs": 87.4,
-        "p95CycleMs": 146.07,
-        "initialDomNodes": 35,
-        "finalDomNodes": 35,
+        "avgCycleMs": 319.81,
+        "p95CycleMs": 331.57,
+        "initialDomNodes": 36,
+        "finalDomNodes": 36,
         "domNodeDeltaAfter10Cycles": 0,
-        "scriptRequestsCount": 3,
+        "scriptRequestsCount": 4,
         "pageErrorsCount": 0,
         "consoleErrorsCount": 0,
         "routerMetrics": {
@@ -79,36 +79,54 @@
           ],
           "reducedMotionActive": false
         },
+        "headMetadata": {
+          "canonicalOnPostAfterNav": "https://poc.example.com/",
+          "expectedCanonicalOnPost": "https://poc.example.com/posts/hello/",
+          "headMetadataSynced": false
+        },
         "a11y": {
           "activeElementTagAfterNav": "main",
-          "liveRegionText": "Suntory Shared PoC",
+          "liveRegion": {
+            "present": true,
+            "mode": "polite",
+            "text": "Suntory Shared PoC",
+            "srOnlyVisuallyHidden": true
+          },
           "enLang": "en",
           "jaLang": "ja"
         },
-        "history": {
-          "backPath": "/posts/hello/",
-          "forwardPath": "/",
+        "historyAndScroll": {
+          "scrollYBeforeClick": 600,
+          "scrollYAfterForward": 0,
+          "scrollResetOnForward": true,
+          "backPath": "/archive/",
+          "scrollYAfterBack": 0,
+          "reForwardPath": "/posts/identity-one/",
           "historyOk": true
         },
         "reducedMotionCheck": {
+          "defaultMotionMainTransitionDuration": "0.16s",
           "mediaMatches": true,
-          "mainTransitionDuration": "0s",
-          "hasReducedMotionCssRule": false,
-          "hasCrossDocViewTransitionRule": false
+          "reducedMotionMainTransitionDuration": "0s",
+          "runtimeStylesheetHasReducedMotionRule": true,
+          "runtimeStylesheetHasCrossDocViewTransition": false,
+          "bundledCssHasReducedMotionRule": true,
+          "bundledCssHasCrossDocViewTransition": false,
+          "bundledCssDisablesViewTransitionOnReduce": false
         }
       }
     },
     "variant-b-astro-vt": {
       "variant": "variant-b-astro-vt",
       "distFileCount": 39,
-      "indexHtmlSha256": "ff8b9f451dc73a578e789746180ae06ffe1aa87aa22789d1d06715a3f06e7f5e",
+      "indexHtmlSha256": "34a06a9f475cf6e494feec915c9e23759d708696d172b79f9f567850976abd68",
       "jsBundles": {
         "count": 1,
         "rawBytes": 14379,
         "gzipBytes": 4905,
         "files": [
           {
-            "path": "_astro/page.L1vs63qk.js",
+            "path": "_astro/page.DgBSuV3R.js",
             "rawBytes": 14379,
             "gzipBytes": 4905,
             "sha256": "20e92801bed54ba8a135e8e4844276f33703f43cc8a793eca922b442320e6af4"
@@ -117,32 +135,32 @@
       },
       "cssBundles": {
         "count": 1,
-        "rawBytes": 263,
-        "gzipBytes": 154,
+        "rawBytes": 498,
+        "gzipBytes": 274,
         "files": [
           {
-            "path": "_astro/page.aF2C0SWD.css",
-            "rawBytes": 263,
-            "gzipBytes": 154,
-            "sha256": "b1199a25d048c3b2f3160ae2b3043e32f130e0484d34026af4ce4f2c3b4b77b3"
+            "path": "astro-vt.css",
+            "rawBytes": 498,
+            "gzipBytes": 274,
+            "sha256": "fa264c77ad0a0996da0f4c15980581518ce35caa7891d7d8a7a9a6153c1a940a"
           }
         ]
       },
       "extraDependencies": [],
       "sourceStats": {
         "fileCount": 4,
-        "loc": 153
+        "loc": 179
       },
       "runtime": {
         "cyclesCompleted": 10,
         "navigationMode": "soft-swap-spa",
         "markerSurvived": true,
-        "avgCycleMs": 385.5,
-        "p95CycleMs": 432.45,
-        "initialDomNodes": 36,
-        "finalDomNodes": 37,
+        "avgCycleMs": 378.07,
+        "p95CycleMs": 416.59,
+        "initialDomNodes": 37,
+        "finalDomNodes": 38,
         "domNodeDeltaAfter10Cycles": 1,
-        "scriptRequestsCount": 3,
+        "scriptRequestsCount": 4,
         "pageErrorsCount": 0,
         "consoleErrorsCount": 0,
         "routerMetrics": {
@@ -167,22 +185,40 @@
           ],
           "reducedMotionActive": false
         },
+        "headMetadata": {
+          "canonicalOnPostAfterNav": "https://poc.example.com/posts/hello/",
+          "expectedCanonicalOnPost": "https://poc.example.com/posts/hello/",
+          "headMetadataSynced": true
+        },
         "a11y": {
           "activeElementTagAfterNav": "main",
-          "liveRegionText": null,
+          "liveRegion": {
+            "present": true,
+            "mode": "assertive",
+            "text": "Suntory Shared PoC",
+            "srOnlyVisuallyHidden": true
+          },
           "enLang": "en",
           "jaLang": "ja"
         },
-        "history": {
-          "backPath": "/posts/hello/",
-          "forwardPath": "/",
+        "historyAndScroll": {
+          "scrollYBeforeClick": 600,
+          "scrollYAfterForward": 0,
+          "scrollResetOnForward": true,
+          "backPath": "/archive/",
+          "scrollYAfterBack": 0,
+          "reForwardPath": "/posts/identity-one/",
           "historyOk": true
         },
         "reducedMotionCheck": {
+          "defaultMotionMainTransitionDuration": "0s",
           "mediaMatches": true,
-          "mainTransitionDuration": "0s",
-          "hasReducedMotionCssRule": false,
-          "hasCrossDocViewTransitionRule": false
+          "reducedMotionMainTransitionDuration": "0s",
+          "runtimeStylesheetHasReducedMotionRule": true,
+          "runtimeStylesheetHasCrossDocViewTransition": false,
+          "bundledCssHasReducedMotionRule": true,
+          "bundledCssHasCrossDocViewTransition": false,
+          "bundledCssDisablesViewTransitionOnReduce": false
         }
       }
     },
@@ -211,8 +247,8 @@
         "cyclesCompleted": 10,
         "navigationMode": "full-reload-mpa",
         "markerSurvived": false,
-        "avgCycleMs": 83.86,
-        "p95CycleMs": 98.52,
+        "avgCycleMs": 72.46,
+        "p95CycleMs": 88.36,
         "initialDomNodes": 33,
         "finalDomNodes": 33,
         "domNodeDeltaAfter10Cycles": 0,
@@ -220,22 +256,40 @@
         "pageErrorsCount": 0,
         "consoleErrorsCount": 0,
         "routerMetrics": null,
+        "headMetadata": {
+          "canonicalOnPostAfterNav": "https://poc.example.com/posts/hello/",
+          "expectedCanonicalOnPost": "https://poc.example.com/posts/hello/",
+          "headMetadataSynced": true
+        },
         "a11y": {
           "activeElementTagAfterNav": "body",
-          "liveRegionText": null,
+          "liveRegion": {
+            "present": false,
+            "mode": null,
+            "text": null,
+            "srOnlyVisuallyHidden": null
+          },
           "enLang": "en",
           "jaLang": "ja"
         },
-        "history": {
-          "backPath": "/posts/hello/",
-          "forwardPath": "/",
+        "historyAndScroll": {
+          "scrollYBeforeClick": 600,
+          "scrollYAfterForward": 0,
+          "scrollResetOnForward": true,
+          "backPath": "/archive/",
+          "scrollYAfterBack": 0,
+          "reForwardPath": "/posts/identity-one/",
           "historyOk": true
         },
         "reducedMotionCheck": {
+          "defaultMotionMainTransitionDuration": "0s",
           "mediaMatches": true,
-          "mainTransitionDuration": "0s",
-          "hasReducedMotionCssRule": false,
-          "hasCrossDocViewTransitionRule": false
+          "reducedMotionMainTransitionDuration": "0s",
+          "runtimeStylesheetHasReducedMotionRule": false,
+          "runtimeStylesheetHasCrossDocViewTransition": false,
+          "bundledCssHasReducedMotionRule": false,
+          "bundledCssHasCrossDocViewTransition": false,
+          "bundledCssDisablesViewTransitionOnReduce": false
         }
       }
     },
@@ -265,14 +319,14 @@
       "extraDependencies": [],
       "sourceStats": {
         "fileCount": 3,
-        "loc": 73
+        "loc": 83
       },
       "runtime": {
         "cyclesCompleted": 10,
         "navigationMode": "cross-document-mpa-vt",
         "markerSurvived": false,
-        "avgCycleMs": 354.63,
-        "p95CycleMs": 405.87,
+        "avgCycleMs": 333.97,
+        "p95CycleMs": 378.11,
         "initialDomNodes": 34,
         "finalDomNodes": 34,
         "domNodeDeltaAfter10Cycles": 0,
@@ -280,22 +334,40 @@
         "pageErrorsCount": 0,
         "consoleErrorsCount": 0,
         "routerMetrics": null,
+        "headMetadata": {
+          "canonicalOnPostAfterNav": "https://poc.example.com/posts/hello/",
+          "expectedCanonicalOnPost": "https://poc.example.com/posts/hello/",
+          "headMetadataSynced": true
+        },
         "a11y": {
           "activeElementTagAfterNav": "body",
-          "liveRegionText": null,
+          "liveRegion": {
+            "present": false,
+            "mode": null,
+            "text": null,
+            "srOnlyVisuallyHidden": null
+          },
           "enLang": "en",
           "jaLang": "ja"
         },
-        "history": {
-          "backPath": "/posts/hello/",
-          "forwardPath": "/",
+        "historyAndScroll": {
+          "scrollYBeforeClick": 600,
+          "scrollYAfterForward": 0,
+          "scrollResetOnForward": true,
+          "backPath": "/archive/",
+          "scrollYAfterBack": 0,
+          "reForwardPath": "/posts/identity-one/",
           "historyOk": true
         },
         "reducedMotionCheck": {
+          "defaultMotionMainTransitionDuration": "0s",
           "mediaMatches": true,
-          "mainTransitionDuration": "0s",
-          "hasReducedMotionCssRule": true,
-          "hasCrossDocViewTransitionRule": true
+          "reducedMotionMainTransitionDuration": "0s",
+          "runtimeStylesheetHasReducedMotionRule": true,
+          "runtimeStylesheetHasCrossDocViewTransition": true,
+          "bundledCssHasReducedMotionRule": true,
+          "bundledCssHasCrossDocViewTransition": true,
+          "bundledCssDisablesViewTransitionOnReduce": true
         }
       }
     }

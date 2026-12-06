@@ -1,5 +1,4 @@
 import { supportsViewTransitions, navigate } from "astro:transitions/client";
-import "./astro-vt.css";
 
 const STATE_KEY = "__SUNTORY_ASTRO_VT_STATE__";
 
