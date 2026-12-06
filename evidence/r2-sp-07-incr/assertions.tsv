@@ -1,0 +1,12 @@
+id	status	detail
+sp07-incr-tarball-provenance	PASS	suntory-theme-0.0.0-poc.7.tgz sha256=361ea113b984089f810def63c69e30d498d5f793d1212a28bfc9c7684d18aef4 bytes=49050 origin/qualification/r2-qpkg-poc7@45aa07481ea0df21d04dd5ea98ef17d13d396f09
+sp07-incr-scale300-fixture	PASS	300 multilingual posts (200 en + 100 ja, 100 translation pairs, 1 page), E-R2-002 explicit id, SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z
+sp07-incr-cold-base	PASS	wallMs=8370 files=652 bytes=1290637 dataStore=0B->540285B manifest=9b666c274b959a8cd8abbb818497336b1ab7575ff4b60b0f4e7e434dbd6e08be
+sp07-incr-warm-noop-timing	PASS	wallMs=6998 speedup=1.20x (-1372ms, -16.4%) preserving .astro/ and node_modules/.astro/data-store.json (540285B)
+sp07-incr-warm-noop-parity	PASS	0/652 byte diffs vs cold_base; manifestSha256 identical
+sp07-incr-warm-body-edit-surfaces	PASS	post-001.md body sentinel propagated to posts/post-001/index.html, posts/post-001.md, llms-full.txt (3/652 files changed)
+sp07-incr-warm-body-edit-parity	PASS	warm=7123ms vs cold=7531ms (1.06x); 0/652 byte diffs vs cold_body_edit (0 stale cache bugs)
+sp07-incr-warm-meta-edit-surfaces	PASS	post-002.md title+tag(cjk) propagated to post HTML, archive, index, tags/ai, tags/cjk, rss.xml, atom.xml, llms.txt, llms-full.txt, index-export.json, sitemap.xml, +99 related posts (109/652 files changed)
+sp07-incr-warm-meta-edit-parity	PASS	warm=7132ms vs cold=7687ms (1.08x); 0/652 byte diffs vs cold_meta_edit (0 stale cache bugs)
+sp07-incr-stale-cache-bugs	PASS	0 stale cache bugs across all 3 warm rebuild scenarios
+GATE_ACCEPTANCE	PASS	SP-07-INCR empirical incremental build & parity evidence verified against frozen poc.7.tgz; inputs ready for ICR-OD-08 brief
