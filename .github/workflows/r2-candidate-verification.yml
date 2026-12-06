@@ -174,9 +174,11 @@ jobs:
           test -s "$RUNNER_TEMP/r2-changed-paths"
           if is_baseline_propagation_eligible "$GITHUB_BASE_REF" "$HEAD_REF" "$HEAD_REPO" "$BASE_REPO" "$RUNNER_TEMP/r2-changed-paths" \
             && git merge-base --is-ancestor "$BASE_SHA" "$CANDIDATE_SHA" \
-            && git merge-base --is-ancestor "$CANDIDATE_SHA" "refs/remotes/origin/ci/r2-candidate-verification-base"; then
+            && test "$CANDIDATE_SHA" = "$(git rev-parse refs/remotes/origin/ci/r2-candidate-verification-base)"; then
+            # Requires exact current tip of ci/r2-candidate-verification-base (Owner-merged),
+            # workflow-only diff, and protected target PR merge under Ruleset 28763463.
             echo "baseline_propagation=true" >> "$GITHUB_OUTPUT"
-            echo "Verified PR-mediated CI baseline propagation from ci/r2-candidate-verification-base"
+            echo "Verified PR-mediated CI baseline propagation from exact ci/r2-candidate-verification-base tip"
           else
             echo "baseline_propagation=false" >> "$GITHUB_OUTPUT"
             load_scope "$GITHUB_BASE_REF"
