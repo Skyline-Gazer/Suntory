@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import { identityOf, pageIdentityOf } from "./identity.js";
+import { assertFeedIdentitiesUnique, identityOf, pageIdentityOf } from "./identity.js";
 import {
   indexExportForLocale,
   listEligibleTermIds,
@@ -19,6 +19,7 @@ function assertNotLegacy(entry) {
 export async function loadPosts(config) {
   const entries = await getCollection("posts");
   for (const entry of entries) assertNotLegacy(entry);
+  assertFeedIdentitiesUnique(entries, config);
   return entries.map((entry) => ({
     entry,
     identity: identityOf(entry, config),
