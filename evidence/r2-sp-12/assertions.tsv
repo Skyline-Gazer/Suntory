@@ -1,0 +1,8 @@
+id	status	detail
+sp12-OUT-0439-missing-schema-exit2-and-sync-recovers	PASS	missing schema exits 2 with CONFIG_SCHEMA_MISSING + 'run astro sync'; after astro sync validate exits 0
+sp12-OUT-0431-deprecated-key-warn-exit-0	PASS	CLI validate exits 0 with CONFIG_DEPRECATED_KEY warnings; astro build exits 0
+sp12-OUT-0387-devPrivatePreview-default-off-and-prod-fail-closed	PASS	default false, dev opt-in true, prod build fail-closed (private post absent)
+sp12-OUT-0488-strict-removed-keys-and-negative-control	PASS	CLI exit=2 & build fail-closed with CONFIG_REMOVED_KEY naming both removed keys; exit-code-only negative control rejected
+sp12-RH-33-G-P11-30-client-import-server-only-config-fails-closed	PASS	real astro build on installed poc.7.tgz failed closed with CONFIG_CLIENT_IMPORT_BOUNDARY naming suntory-theme/config and server-only-config
+sp12-negative-controls-unknown-key-redaction-and-env-secret	PASS	unknown key exits 2 (CONFIG_UNKNOWN_KEY) with secret value redacted from diagnostics
+SP-12-SECURITY-ACCEPTED	PASS	SP-12-SECURITY-ACCEPTED: OUT-0431, OUT-0439, OUT-0387, strict OUT-0488, RH-33/G-P11-30, and negative controls all verified PASS on installed poc.7.tgz
