@@ -1,0 +1,63 @@
+{
+  "workPackage": "B2-W4-SP07-BASE",
+  "targetBranch": "r2/sp-07-base-poc",
+  "executedAt": "2026-12-06T14:30:49.764Z",
+  "nodeVersion": "v24.22.3",
+  "dependencies": {
+    "suntory-theme": "0.0.0-poc.7",
+    "astro": "7.4.13",
+    "pagefind": "1.6.0"
+  },
+  "tarball": {
+    "name": "suntory-theme-0.0.0-poc.7.tgz",
+    "sha256": "361ea113b984089f810def63c69e30d498d5f793d1212a28bfc9c7684d18aef4",
+    "bytes": 49050,
+    "sourceRef": "origin/qualification/r2-qpkg-poc7@45aa07481ea0df21d04dd5ea98ef17d13d396f09"
+  },
+  "buildInstant": "2026-01-01T00:00:00Z",
+  "fixture": {
+    "id": "OUT-0498-scale-300",
+    "frontmatterContract": "E-R2-002-explicit-id",
+    "totalPosts": 300,
+    "enPosts": 200,
+    "jaPosts": 100,
+    "translationPairs": 100,
+    "pages": 1,
+    "archivePageSize": 10,
+    "feedsLimit": 20
+  },
+  "cleanBuilds": {
+    "run1": {
+      "wallMs": 112721,
+      "fileCount": 657,
+      "totalBytes": 1753625,
+      "manifestSha256": "8e942de478f54f2b4f588553783778d741c25c017821c448e6b50dc0f17158cf"
+    },
+    "run2": {
+      "wallMs": 111529,
+      "fileCount": 657,
+      "totalBytes": 1753625,
+      "manifestSha256": "8e942de478f54f2b4f588553783778d741c25c017821c448e6b50dc0f17158cf"
+    }
+  },
+  "determinism": {
+    "l1PathSetEqual": true,
+    "l2SemanticEqual": true,
+    "l3ByteIdentical": true,
+    "l3DiffCount": 0,
+    "clockLeakCount": 0
+  },
+  "outputByExtension": {
+    ".html": { "count": 343, "bytes": 1151514 },
+    ".md": { "count": 300, "bytes": 144117 },
+    ".txt": { "count": 5, "bytes": 232244 },
+    ".xml": { "count": 6, "bytes": 142014 },
+    ".json": { "count": 3, "bytes": 83736 }
+  },
+  "deferredOutcomes": {
+    "OUT-0425": "CANDIDATE",
+    "OUT-0426": "CANDIDATE",
+    "note": "No premature ICR-OD-08 adjudication; SP-07-INCR follows in W5"
+  },
+  "gateAcceptance": "PASS"
+}
