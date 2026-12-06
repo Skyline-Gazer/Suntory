@@ -1,13 +1,16 @@
 ---
 import config from "suntory-theme:public";
 import { render } from "astro:content";
-import { loadPosts, translationsOf } from "../data.js";
-import { absolute, postPath } from "../paths.js";
+import { loadPosts, relatedPostsFor, translationsOf } from "../data.js";
+import { absolute, href, postPath } from "../paths.js";
 import Base from "./Base.astro";
+import { t } from "./i18n.js";
 
 const { item } = Astro.props;
 const { entry, identity, publication } = item;
 const all = await loadPosts(config);
+const related = relatedPostsFor(item, all, config);
+const showJsonLd = publication.list === true;
 const translations = translationsOf(item, all).filter((candidate) => candidate.publication.html === true);
 const alternates = translations.map((candidate) => ({
   hreflang: candidate.identity.locale,
@@ -24,7 +27,9 @@ const { Content } = await render(entry);
   canonical={absolute(postPath(item))}
   alternates={alternates}
   robots={publication.robots}
-  jsonLd={{
+  ogType="article"
+  pagefindIgnore={publication.search !== true}
+  jsonLd={showJsonLd ? {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: entry.data.title,
@@ -32,11 +37,21 @@ const { Content } = await render(entry);
     ...(entry.data.updated ? { dateModified: entry.data.updated } : {}),
     inLanguage: identity.locale,
     url: absolute(postPath(item)),
-  }}
+  } : null}
 >
   <article>
     <h1>{entry.data.title}</h1>
     <p>{entry.data.published}</p>
     <Content />
   </article>
+  {related.length > 0 && (
+    <section>
+      <h2>{t(identity.locale, "relatedPosts")}</h2>
+      <ul>
+        {related.map((candidate) => (
+          <li><a href={href(postPath(candidate))}>{candidate.entry.data.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>

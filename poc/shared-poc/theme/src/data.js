@@ -1,8 +1,15 @@
 import { getCollection } from "astro:content";
-import { identityOf, pageIdentityOf } from "./identity.js";
-import { publicationOf } from "./publication.js";
+import { assertFeedIdentitiesUnique, identityOf, pageIdentityOf } from "./identity.js";
+import {
+  indexExportForLocale,
+  listEligibleTermIds,
+  publicationOf,
+  relatedPostsFor,
+} from "./publication.js";
 import { parseInstant } from "./dates.js";
 import { legacyError, legacyMarker } from "./legacy.js";
+
+export { indexExportForLocale, listEligibleTermIds, relatedPostsFor };
 
 function assertNotLegacy(entry) {
   const marker = legacyMarker(entry.data, entry.body);
@@ -12,6 +19,7 @@ function assertNotLegacy(entry) {
 export async function loadPosts(config) {
   const entries = await getCollection("posts");
   for (const entry of entries) assertNotLegacy(entry);
+  assertFeedIdentitiesUnique(entries, config);
   return entries.map((entry) => ({
     entry,
     identity: identityOf(entry, config),
@@ -48,3 +56,4 @@ export function sortPosts(items, config) {
 export function translationsOf(item, items) {
   return items.filter((candidate) => candidate.identity.translationId === item.identity.translationId);
 }
+

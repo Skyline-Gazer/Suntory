@@ -13,6 +13,7 @@ const { Content } = await render(entry);
   locale={identity.locale}
   canonical={absolute(pagePath(item))}
   robots={publication.robots}
+  pagefindIgnore={entry.data.noindex === true}
 >
   <article>
     <h1>{entry.data.title}</h1>

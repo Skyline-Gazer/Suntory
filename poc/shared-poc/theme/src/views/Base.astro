@@ -10,6 +10,8 @@ const {
   alternates = [],
   robots = "index,follow",
   jsonLd = null,
+  ogType = "website",
+  pagefindIgnore = false,
 } = Astro.props;
 ---
 <!doctype html>
@@ -20,6 +22,10 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
     <link rel="canonical" href={canonical} />
     {alternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
@@ -28,7 +34,7 @@ const {
     <link rel="alternate" type="application/atom+xml" title={`${config.site.title} Atom`} href={absolute(`${localePrefix(locale)}/atom.xml`)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
-  <body>
+  <body data-pagefind-ignore={pagefindIgnore ? "" : undefined}>
     <header>
       <a href={href(`${localePrefix(locale)}/`)}>{config.site.title}</a>
       <nav>
