@@ -845,6 +845,45 @@ try {
       fs.unlinkSync(target);
     }
   }
+
+  // --- regression: unlistable directory fails closed as protected -----------
+  if (process.platform !== "win32" && typeof process.getuid === "function" && process.getuid() !== 0) {
+    const execOnlyDir = path.join(postsRoot, "exec-only-secret");
+    fs.mkdirSync(execOnlyDir, { recursive: true });
+    fs.writeFileSync(path.join(execOnlyDir, "index.md"), "---\ntitle: hidden\nprivate: true\n---\n");
+    fs.writeFileSync(path.join(execOnlyDir, "secret.png"), "EXEC_ONLY_SECRET");
+    const pubDir = bundle("pub-link-execonly", {});
+    fs.symlinkSync(path.join(execOnlyDir, "secret.png"), path.join(pubDir, "leak.png"));
+    const pubPost = {
+      urlId: "pub-link-execonly",
+      file: path.join(pubDir, "index.md"),
+      data: { published: "2020-01-01" },
+      body: "",
+      attachments: ["leak.png"],
+    };
+    fs.chmodSync(execOnlyDir, 0o111);
+    try {
+      checkError(
+        "regression.unlistable_dir_protected",
+        () => validateAttachments({ entries: [pubPost], contentRoot, config }),
+        "ATTACHMENT_PROTECTED_TARGET",
+      );
+    } finally {
+      fs.chmodSync(execOnlyDir, 0o755);
+    }
+  }
+
+  // --- regression: case-only hard link on case-sensitive FS is rejected -----
+  if (process.platform === "linux") {
+    const output = freshOutput("case-hardlink");
+    const post1 = entry("chl", "chl-1", { files: { "photo.png": "ORIG" }, attachments: ["photo.png"] });
+    runPublish("chl-init", [post1], output);
+    // Create an unmanaged hard link differing only by case
+    fs.linkSync(path.join(output, "posts", "chl", "photo.png"), path.join(output, "posts", "chl", "Photo.png"));
+    const post2 = entry("chl", "chl-2", { files: { "Photo.png": "REPLACED" }, attachments: ["Photo.png"] });
+    checkError("regression.case_hardlink.rejected", () => runPublish("chl-rename", [post2], output), "ATTACHMENT_COLLISION");
+    check("regression.case_hardlink.unmanaged_intact", read(output, "posts/chl/Photo.png"), "ORIG");
+  }
 } finally {
   if (!keepTemp) fs.rmSync(root, { recursive: true, force: true });
   else console.error(`KEEP_TEMP ${root}`);

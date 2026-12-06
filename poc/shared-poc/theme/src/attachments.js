@@ -209,7 +209,9 @@ function hasBundleMarkdown(directory) {
   try {
     entries = fs.readdirSync(directory, { withFileTypes: true });
   } catch {
-    return false;
+    // Fail closed: if an unverified directory cannot be listed, we cannot prove
+    // it is not a protected bundle.
+    return true;
   }
   for (const dirent of entries) {
     if (BUNDLE_INDEX_SET.has(dirent.name.toLowerCase()) && (dirent.isFile() || dirent.isSymbolicLink())) {
@@ -1036,8 +1038,16 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
             const priorItem = priorByPath.get(file.path);
             const caseStale = !priorItem ? removableStaleByLower.get(file.path.toLowerCase()) : null;
             const caseStaleStat = caseStale ? lstatOrNull(caseStale.absolute) : null;
+            // Require nlink === 1 on both stats: on a case-insensitive volume
+            // both names resolve to the single directory entry (nlink === 1),
+            // whereas two hard links differing by case on a case-sensitive
+            // volume have nlink >= 2 and must be rejected as a collision.
             const isSameCaseInsensitiveStale =
-              Boolean(caseStaleStat) && existing.dev === caseStaleStat.dev && existing.ino === caseStaleStat.ino;
+              Boolean(caseStaleStat) &&
+              existing.nlink === 1 &&
+              caseStaleStat.nlink === 1 &&
+              existing.dev === caseStaleStat.dev &&
+              existing.ino === caseStaleStat.ino;
 
             if (isSameCaseInsensitiveStale) {
               // On case-insensitive filesystems, a case-only rename resolves to
