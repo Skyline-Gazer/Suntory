@@ -63,8 +63,14 @@ jobs:
           BASE_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          git merge-base --is-ancestor 921d3ec18709e9ecc53c74bd5ee7469ee08a3baa "$BASE_SHA"
-          git merge-base --is-ancestor 921d3ec18709e9ecc53c74bd5ee7469ee08a3baa "$CANDIDATE_SHA"
+          if [[ "$GITHUB_BASE_REF" == "research/r2-perf-proposal" ]]; then
+            # B2-W5-PERF-PROPOSAL combines W0 perf baseline (9df2a1a2 lineage) with W4 evidence
+            git merge-base --is-ancestor 9df2a1a2ebe895c277ea267434476acff7758fd6 "$BASE_SHA"
+            git merge-base --is-ancestor 9df2a1a2ebe895c277ea267434476acff7758fd6 "$CANDIDATE_SHA"
+          else
+            git merge-base --is-ancestor 921d3ec18709e9ecc53c74bd5ee7469ee08a3baa "$BASE_SHA"
+            git merge-base --is-ancestor 921d3ec18709e9ecc53c74bd5ee7469ee08a3baa "$CANDIDATE_SHA"
+          fi
           test "$(git rev-parse HEAD^1)" = "$BASE_SHA"
           test "$(git rev-parse HEAD^2)" = "$CANDIDATE_SHA"
           printf 'base=%s\nhead=%s\nmerge=%s\n' "$BASE_SHA" "$CANDIDATE_SHA" "$(git rev-parse HEAD)"
@@ -114,7 +120,7 @@ jobs:
               r2/final-poc-acceptance) dir_prefixes=(docs/analysis/r2-final-acceptance) ;;
               poc/r2-candidate-poc9)
                 dir_prefixes=(poc/shared-poc/router-integration-poc9)
-                allowed=(poc/shared-poc/scripts/build-qpkg-poc9.sh poc/shared-poc/scripts/build-qpkg-poc10.sh poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.9.tgz poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.10.tgz poc/shared-poc/artifacts/provenance-poc9.json poc/shared-poc/artifacts/provenance-poc10.json poc/shared-poc/artifacts/SHA256SUMS) ;;
+                allowed=(poc/shared-poc/scripts/build-qpkg-poc9.sh poc/shared-poc/scripts/build-qpkg-poc10.sh poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.9.tgz poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.10.tgz poc/shared-poc/artifacts/provenance-poc9.json poc/shared-poc/artifacts/provenance-poc10.json poc/shared-poc/artifacts/overlay-diff-poc10.tsv poc/shared-poc/artifacts/SHA256SUMS) ;;
               qualification/r2-qpkg-poc9) dir_prefixes=(docs/evidence/r2-qpkg-poc9) ;;
               r2/poc9-binding-regression) dir_prefixes=(evidence/r2-poc9-regression) ;;
               *) echo "Unrecognized target" >&2; return 1 ;;
@@ -253,6 +259,11 @@ jobs:
             assert_allowed docs/analysis/r2-final-acceptance/dossier.md
             assert_rejected docs/analysis/r2-consolidation/summary.md
             assert_rejected .github/workflows/r2-candidate-verification.yml
+            load_scope poc/r2-candidate-poc9
+            assert_allowed poc/shared-poc/artifacts/overlay-diff-poc10.tsv
+            assert_allowed poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.9.tgz
+            assert_rejected poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.7.tgz
+            assert_rejected .github/workflows/r2-candidate-verification.yml
             if load_scope fix/r2-wp-unknown; then echo "Unknown target accepted" >&2; exit 1; fi
             printf '.github/workflows/r2-candidate-verification.yml\0' > "$fixture/only-wf"
             printf '.github/workflows/r2-candidate-verification.yml\0poc/shared-poc/theme/src/config.js\0' > "$fixture/wf-plus-code"
@@ -293,6 +304,11 @@ jobs:
           BASELINE_PROPAGATION: ${{ steps.verify.outputs.baseline_propagation }}
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_BASE_REF" == "research/r2-perf-proposal" ]]; then
+            test -s "$GITHUB_WORKSPACE/docs/analysis/r2-performance-budget-proposal.md"
+            echo "Verified research/r2-perf-proposal evidence deliverable (non-PoC lineage)"
+            exit 0
+          fi
           # Existing baseline tests import the theme by package name.
           # Use a disposable directory outside the root site, without root dependencies.
           export TMPDIR="$RUNNER_TEMP"
@@ -330,19 +346,45 @@ jobs:
               test -s artifacts/suntory-theme-0.0.0-poc.8.tgz
               test -s artifacts/provenance-poc7.json
               test -s artifacts/provenance-poc8.json
+              test -s artifacts/SHA256SUMS
               test -s theme/README.md
+              tar -tzf artifacts/suntory-theme-0.0.0-poc.7.tgz >/dev/null
+              tar -tzf artifacts/suntory-theme-0.0.0-poc.8.tgz >/dev/null
+              (cd artifacts && sha256sum -c SHA256SUMS)
+              test -s scripts/w2-integration-selftest.mjs
               node scripts/tax-id-legacy-selftest.mjs
               node scripts/pagefind-selftest.mjs
               node scripts/surfaces-selftest.mjs
               node scripts/attachments-selftest.mjs
               node scripts/config-diag-selftest.mjs
-              if [[ -s scripts/w2-integration-selftest.mjs ]]; then
-                node scripts/w2-integration-selftest.mjs
-              fi ;;
+              node scripts/w2-integration-selftest.mjs ;;
             qualification/r2-qpkg-poc7)
               test -s "$GITHUB_WORKSPACE/docs/evidence/r2-qpkg-poc7/SHA256SUMS"
-              test -s "$GITHUB_WORKSPACE/docs/evidence/r2-qpkg-poc7/qualification-report.md" ;;
-            r2/sp-01-poc|r2/sp-02-poc|r2/sp-03-poc|r2/sp-04-poc|r2/sp-05-poc|r2/sp-06-poc|r2/sp-07-base-poc|r2/sp-08-poc|r2/sp-09-base|r2/sp-10-poc|r2/sp-11-poc|r2/sp-12-poc|r2/c3-four-routers|r2/sp-07-incr|r2/brief-od10|research/r2-perf-proposal|r2/brief-od08|r2/sp-09-final|r2/sp-11-budget-gate|r2/closeout-consolidation|r2/final-poc-acceptance|poc/r2-candidate-poc9|qualification/r2-qpkg-poc9|r2/poc9-binding-regression)
-              echo "Verified OD-47 target lineage, scope, and baseline regression for $GITHUB_BASE_REF" ;;
+              test -s "$GITHUB_WORKSPACE/docs/evidence/r2-qpkg-poc7/qualification-report.md"
+              (cd "$GITHUB_WORKSPACE/docs/evidence/r2-qpkg-poc7" && sha256sum -c SHA256SUMS) ;;
+            poc/r2-candidate-poc9)
+              test -s artifacts/suntory-theme-0.0.0-poc.9.tgz
+              test -s artifacts/suntory-theme-0.0.0-poc.10.tgz
+              test -s artifacts/provenance-poc9.json
+              test -s artifacts/provenance-poc10.json
+              test -s artifacts/overlay-diff-poc10.tsv
+              test -s artifacts/SHA256SUMS
+              tar -tzf artifacts/suntory-theme-0.0.0-poc.9.tgz >/dev/null
+              tar -tzf artifacts/suntory-theme-0.0.0-poc.10.tgz >/dev/null
+              (cd artifacts && sha256sum -c SHA256SUMS) ;;
+            qualification/r2-qpkg-poc9)
+              test -s "$GITHUB_WORKSPACE/docs/evidence/r2-qpkg-poc9/SHA256SUMS"
+              test -s "$GITHUB_WORKSPACE/docs/evidence/r2-qpkg-poc9/qualification-report.md"
+              (cd "$GITHUB_WORKSPACE/docs/evidence/r2-qpkg-poc9" && sha256sum -c SHA256SUMS) ;;
+            research/r2-perf-proposal)
+              test -s "$GITHUB_WORKSPACE/docs/analysis/r2-performance-budget-proposal.md" ;;
+            r2/sp-01-poc|r2/sp-02-poc|r2/sp-03-poc|r2/sp-04-poc|r2/sp-05-poc|r2/sp-06-poc|r2/sp-07-base-poc|r2/sp-08-poc|r2/sp-09-base|r2/sp-10-poc|r2/sp-11-poc|r2/sp-12-poc|r2/c3-four-routers|r2/sp-07-incr|r2/brief-od10|r2/brief-od08|r2/sp-09-final|r2/sp-11-budget-gate|r2/closeout-consolidation|r2/final-poc-acceptance|r2/poc9-binding-regression)
+              # Verify at least one non-empty deliverable exists under the target's owned directory
+              found_evidence=0
+              while IFS= read -r -d '' changed_file; do
+                if [[ -s "$GITHUB_WORKSPACE/$changed_file" ]]; then found_evidence=1; fi
+              done < "$RUNNER_TEMP/r2-changed-paths"
+              test "$found_evidence" -eq 1
+              echo "Verified OD-47 target lineage, scope, baseline regression, and non-empty deliverable for $GITHUB_BASE_REF" ;;
             *) exit 1 ;;
           esac
