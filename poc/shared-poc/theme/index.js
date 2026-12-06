@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ConfigError, loadSiteConfig, publicProjection, redact } from "./src/config.js";
 import { assertContentTree } from "./src/content-tree.js";
+import { suntoryConfigServerBoundary } from "./src/server-boundary.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const route = (...parts) => path.join(here, "src/routes", ...parts);
@@ -68,6 +69,7 @@ export default function suntoryTheme(rawOptions = {}) {
         updateConfig({
           vite: {
             plugins: [
+              suntoryConfigServerBoundary(),
               {
                 name: "suntory-theme:public",
                 resolveId(id) {
