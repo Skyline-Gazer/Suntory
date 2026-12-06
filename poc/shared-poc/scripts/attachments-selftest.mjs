@@ -21,6 +21,7 @@
 // Exit codes: 0 all assertions pass; 1 assertion failure; 2 module missing
 // (TDD Red baseline) or harness failure.
 
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -155,8 +156,8 @@ function digestOf(outputRoot, relative) {
   digests.push({ file: relative, sha256: sha256(fs.readFileSync(outPath(outputRoot, relative))) });
 }
 
-function runPublish(name, entries, outputRoot) {
-  return publishAttachments({ entries, contentRoot, outputRoot, config });
+function runPublish(name, entries, outputRoot, extra = {}) {
+  return publishAttachments({ entries, contentRoot, outputRoot, config, ...extra });
 }
 
 try {
@@ -365,6 +366,334 @@ try {
   check("predicate.safe", isSafeAttachmentReference("docs/a.pdf").ok, true);
   check("predicate.traversal", isSafeAttachmentReference("../x").code, "ATTACHMENT_TRAVERSAL");
   check("predicate.absolute", isSafeAttachmentReference("/x").code, "ATTACHMENT_ABSOLUTE");
+
+  // --- regression: existing unmanaged output (rendered index.html) ----------
+  {
+    const output = freshOutput("unmanaged-overwrite");
+    fs.mkdirSync(path.join(output, "posts", "hello"), { recursive: true });
+    fs.writeFileSync(path.join(output, "posts", "hello", "index.html"), "<html>rendered-post</html>");
+    const post = entry("hello", "hello-idx", {
+      files: { "index.html": "<html>hijacked</html>" },
+      attachments: ["index.html"],
+    });
+    checkError("regression.overwrite_rendered_html", () => runPublish("unmanaged-overwrite", [post], output), "ATTACHMENT_COLLISION");
+    check("regression.overwrite_rendered_html.preserved", read(output, "posts/hello/index.html"), "<html>rendered-post</html>");
+  }
+
+  // --- regression: owned attachment updates, but externally replaced one does not
+  {
+    const output = freshOutput("owned-vs-replaced");
+    const post = entry("owned", "owned", { files: { "a.png": "V1" }, attachments: ["a.png"] });
+    runPublish("owned-v1", [post], output);
+    check("regression.owned.v1", read(output, "posts/owned/a.png"), "V1");
+
+    // Updating an attachment we still own succeeds.
+    fs.writeFileSync(path.join(postsRoot, "owned", "a.png"), "V2");
+    runPublish("owned-v2", [post], output);
+    check("regression.owned.v2", read(output, "posts/owned/a.png"), "V2");
+
+    // If another build step replaces the file, publish rejects overwrite and stale cleanup preserves it.
+    fs.writeFileSync(path.join(output, "posts", "owned", "a.png"), "EXTERNAL_BUILD_OUTPUT");
+    fs.writeFileSync(path.join(postsRoot, "owned", "a.png"), "V3");
+    checkError("regression.externally_replaced.no_overwrite", () => runPublish("owned-v3", [post], output), "ATTACHMENT_COLLISION");
+    check("regression.externally_replaced.intact_after_overwrite", read(output, "posts/owned/a.png"), "EXTERNAL_BUILD_OUTPUT");
+
+    const emptyPost = { ...post, attachments: [] };
+    const staleRes = runPublish("owned-stale", [emptyPost], output);
+    check("regression.externally_replaced.preserved_on_stale", read(output, "posts/owned/a.png"), "EXTERNAL_BUILD_OUTPUT");
+    check("regression.externally_replaced.not_in_removed", staleRes.removed.length, 0);
+  }
+
+  // --- regression: file vs directory ancestor/descendant collision ----------
+  {
+    const output = freshOutput("dir-collision");
+    const parent = entry("guide", "guide-parent", { files: { maps: "FILE_BYTES" }, attachments: ["maps"] });
+    const child = entry("guide/maps", "guide-child", { files: { "city.pdf": "PDF_BYTES" }, attachments: ["city.pdf"] });
+    checkError("regression.dir_collision.validate", () => validateAttachments({ entries: [parent, child], contentRoot, config }), "ATTACHMENT_COLLISION");
+    checkError("regression.dir_collision.publish", () => runPublish("dir-collision", [parent, child], output), "ATTACHMENT_COLLISION");
+    checkTrue("regression.dir_collision.no_partial_file", !exists(output, "posts/guide/maps"));
+    checkTrue("regression.dir_collision.no_manifest", !exists(output, ".suntory/attachments-manifest.json"));
+  }
+
+  // --- regression: case-only destination collision --------------------------
+  {
+    const post = entry("case-post", "case-post", {
+      files: { "Photo.png": "UPPER", "photo.png": "LOWER" },
+      attachments: ["Photo.png", "photo.png"],
+    });
+    checkError("regression.case_collision.exact", () => validateAttachments({ entries: [post], contentRoot, config }), "ATTACHMENT_COLLISION");
+
+    const parent = entry("case-guide", "case-guide-p", { files: { Maps: "FILE" }, attachments: ["Maps"] });
+    const child = entry("case-guide/maps", "case-guide-c", { files: { "city.pdf": "PDF" }, attachments: ["city.pdf"] });
+    checkError("regression.case_collision.ancestor", () => validateAttachments({ entries: [parent, child], contentRoot, config }), "ATTACHMENT_COLLISION");
+  }
+
+  // --- regression: symlink into protected/ineligible bundle -----------------
+  {
+    const protectedCases = [
+      ["private", { private: true }, ""],
+      ["draft", { draft: true }, ""],
+      ["scheduled", { published: "2026-07-01" }, ""],
+      ["expired", { published: "2020-01-01", expiresAt: "2021-01-01" }, ""],
+      ["legacy", { password: "secret" }, ""],
+    ];
+    for (const [label, data, body] of protectedCases) {
+      const protectedPost = entry(`prot-${label}`, `prot-${label}`, {
+        files: { "secret.png": `SECRET_${label}` },
+        attachments: ["secret.png"],
+        data,
+        body,
+      });
+      const pubDir = bundle(`pub-link-${label}`, {});
+      fs.symlinkSync(path.join(postsRoot, `prot-${label}`, "secret.png"), path.join(pubDir, "leak.png"));
+      const pubPost = {
+        urlId: `pub-link-${label}`,
+        file: path.join(pubDir, "index.md"),
+        data: { published: "2020-01-01" },
+        body: "",
+        attachments: ["leak.png"],
+      };
+      const output = freshOutput(`symlink-protected-${label}`);
+      checkError(
+        `regression.symlink_protected.${label}`,
+        () => runPublish(`symlink-protected-${label}`, [protectedPost, pubPost], output),
+        "ATTACHMENT_PROTECTED_TARGET",
+      );
+      checkTrue(`regression.symlink_protected.${label}.zero_bytes`, !exists(output, `posts/pub-link-${label}/leak.png`));
+      if (label === "private") {
+        // Even if the protected bundle is omitted from entries, symlinking into an unlisted bundle is rejected.
+        checkError(
+          "regression.symlink_protected.unlisted_bundle",
+          () => runPublish("symlink-protected-unlisted", [pubPost], output),
+          "ATTACHMENT_PROTECTED_TARGET",
+        );
+      }
+    }
+  }
+
+  // --- regression: hardlink output escape (unmanaged and previously owned) --
+  {
+    const output = freshOutput("hardlink-escape");
+    const outsideFile = path.join(root, "outside-hardlink-target.txt");
+    fs.writeFileSync(outsideFile, "OUTSIDE_ORIGINAL");
+    const post = entry("hl", "hl", { files: { "a.png": "NEW_BYTES" }, attachments: ["a.png"] });
+    fs.mkdirSync(path.join(output, "posts", "hl"), { recursive: true });
+    fs.linkSync(outsideFile, path.join(output, "posts", "hl", "a.png"));
+    checkError("regression.hardlink_escape.rejected", () => runPublish("hardlink-escape", [post], output), "ATTACHMENT_COLLISION");
+    check("regression.hardlink_escape.outside_intact", fs.readFileSync(outsideFile, "utf8"), "OUTSIDE_ORIGINAL");
+  }
+  {
+    const output = freshOutput("hardlink-owned");
+    const post = entry("hl-owned", "hl-owned", { files: { "a.png": "V1" }, attachments: ["a.png"] });
+    runPublish("hl-owned-v1", [post], output);
+    const outsideLink = path.join(root, "outside-hardlink-to-owned.txt");
+    fs.linkSync(path.join(output, "posts", "hl-owned", "a.png"), outsideLink);
+    fs.writeFileSync(path.join(postsRoot, "hl-owned", "a.png"), "V2");
+    checkError("regression.hardlink_owned.rejected", () => runPublish("hl-owned-v2", [post], output), "ATTACHMENT_COLLISION");
+    check("regression.hardlink_owned.outside_intact", fs.readFileSync(outsideLink, "utf8"), "V1");
+  }
+
+  // --- regression: symlinked outputRoot itself ------------------------------
+  {
+    const realOut = freshOutput("real-out-target");
+    const symOut = path.join(root, "dist", "sym-out-root");
+    fs.symlinkSync(realOut, symOut, "dir");
+    const post = entry("symout", "symout", { files: { "a.png": "A" }, attachments: ["a.png"] });
+    checkError("regression.symlink_output_root", () => runPublish("symout", [post], symOut), "ATTACHMENT_OUTPUT_ESCAPE");
+  }
+
+  // --- regression: symlinked ancestor during cleanup & manifest write -------
+  {
+    const output = freshOutput("symlink-ancestor-cleanup");
+    const outsideDir = path.join(root, "outside-cleanup-dir");
+    fs.mkdirSync(outsideDir, { recursive: true });
+    const victim = path.join(outsideDir, "victim.png");
+    fs.writeFileSync(victim, "DO_NOT_DELETE");
+
+    const post = entry("anc", "anc", { files: { "victim.png": "DO_NOT_DELETE" }, attachments: ["victim.png"] });
+    runPublish("anc-init", [post], output);
+
+    // Replace posts/anc with a symlink to outsideDir
+    fs.rmSync(path.join(output, "posts", "anc"), { recursive: true, force: true });
+    fs.symlinkSync(outsideDir, path.join(output, "posts", "anc"), "dir");
+
+    checkError(
+      "regression.cleanup_symlink_ancestor.rejected",
+      () => cleanupStaleAttachments({ outputRoot: output, expected: [] }),
+      "ATTACHMENT_OUTPUT_ESCAPE",
+    );
+    check("regression.cleanup_symlink_ancestor.victim_intact", fs.readFileSync(victim, "utf8"), "DO_NOT_DELETE");
+  }
+  {
+    const output = freshOutput("symlink-manifest-parent");
+    const outsideDir = path.join(root, "outside-manifest-dir");
+    fs.mkdirSync(outsideDir, { recursive: true });
+    fs.symlinkSync(outsideDir, path.join(output, "sym-meta"), "dir");
+    checkError(
+      "regression.cleanup_manifest_symlink_parent",
+      () => cleanupStaleAttachments({ outputRoot: output, expected: [], manifestPath: path.join(output, "sym-meta", "manifest.json") }),
+      "ATTACHMENT_OUTPUT_ESCAPE",
+    );
+    checkTrue("regression.cleanup_manifest_symlink_parent.no_outside_file", !fs.existsSync(path.join(outsideDir, "manifest.json")));
+  }
+
+  // --- regression: tampered manifest cannot delete unrelated output ---------
+  {
+    const output = freshOutput("tampered-manifest");
+    fs.mkdirSync(path.join(output, "posts", "tm"), { recursive: true });
+    fs.writeFileSync(path.join(output, "posts", "tm", "index.html"), "<html>keep-me</html>");
+    const manifestPath = path.join(output, ".suntory", "attachments-manifest.json");
+    fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
+    // Invalid sha256 -> corrupt
+    fs.writeFileSync(manifestPath, JSON.stringify({ version: 1, files: [{ path: "posts/tm/index.html", urlId: "tm", sha256: "not-a-hash", size: 20 }] }));
+    checkError(
+      "regression.tampered_manifest.invalid_hash",
+      () => cleanupStaleAttachments({ outputRoot: output, expected: [], manifestPath }),
+      "ATTACHMENT_MANIFEST_CORRUPT",
+    );
+    // Valid-format but mismatched sha256 -> file preserved
+    fs.writeFileSync(manifestPath, JSON.stringify({ version: 1, files: [{ path: "posts/tm/index.html", urlId: "tm", sha256: "0".repeat(64), size: 20 }] }));
+    const res = cleanupStaleAttachments({ outputRoot: output, expected: [], manifestPath });
+    check("regression.tampered_manifest.index_preserved", read(output, "posts/tm/index.html"), "<html>keep-me</html>");
+    check("regression.tampered_manifest.not_removed", res.removed.length, 0);
+  }
+
+  // --- regression: full mode cleans removed posts; partial preserves children
+  {
+    const output = freshOutput("full-vs-partial");
+    const parent = entry("guide", "fvp-guide", { files: { "hero.png": "HERO1" }, attachments: ["hero.png"] });
+    const child = entry("guide/maps", "fvp-maps", { files: { "city.pdf": "CITY" }, attachments: ["city.pdf"] });
+    runPublish("fvp-init", [parent, child], output);
+    checkTrue("regression.fvp.init_parent", exists(output, "posts/guide/hero.png"));
+    checkTrue("regression.fvp.init_child", exists(output, "posts/guide/maps/city.pdf"));
+
+    // Partial mode: republishing only `guide` removes `guide`'s old attachment but preserves `guide/maps/city.pdf`
+    fs.writeFileSync(path.join(postsRoot, "fvp-guide", "hero2.png"), "HERO2");
+    const parentV2 = { ...parent, attachments: ["hero2.png"] };
+    const partialRes = runPublish("fvp-partial", [parentV2], output, { mode: "partial" });
+    checkTrue("regression.partial.parent_old_removed", !exists(output, "posts/guide/hero.png"));
+    check("regression.partial.parent_new_present", read(output, "posts/guide/hero2.png"), "HERO2");
+    check("regression.partial.child_preserved", read(output, "posts/guide/maps/city.pdf"), "CITY");
+    check("regression.partial.removed_only_parent", partialRes.removed.join(","), "posts/guide/hero.png");
+
+    // Verify child is still tracked in manifest after partial publish
+    const manifestAfterPartial = JSON.parse(read(output, ".suntory/attachments-manifest.json"));
+    checkTrue(
+      "regression.partial.child_in_manifest",
+      manifestAfterPartial.files.some((f) => f.path === "posts/guide/maps/city.pdf" && f.urlId === "guide/maps"),
+    );
+
+    // Full mode (default): republishing only `[parentV2]` removes omitted `guide/maps/city.pdf`
+    const fullRes = runPublish("fvp-full", [parentV2], output);
+    checkTrue("regression.full.removed_post_cleaned", !exists(output, "posts/guide/maps/city.pdf"));
+    check("regression.full.removed_list", fullRes.removed.join(","), "posts/guide/maps/city.pdf");
+  }
+
+  // --- regression: custom manifestPath colliding with attachment ------------
+  {
+    const output = freshOutput("manifest-collision");
+    const post = entry("mc", "mc", { files: { "a.png": "IMG" }, attachments: ["a.png"] });
+    checkError(
+      "regression.manifest_collision.exact",
+      () => runPublish("manifest-collision", [post], output, { manifestPath: path.join(output, "posts", "mc", "a.png") }),
+      "ATTACHMENT_COLLISION",
+    );
+    checkTrue("regression.manifest_collision.zero_bytes", !exists(output, "posts/mc/a.png"));
+  }
+
+  // --- regression: transactional rollback on mid-publish failure ------------
+  {
+    const output = freshOutput("tx-rollback");
+    const postV1 = entry("tx", "tx", { files: { "old.png": "OLD_DATA" }, attachments: ["old.png"] });
+    runPublish("tx-v1", [postV1], output);
+    const manifestBefore = read(output, ".suntory/attachments-manifest.json");
+
+    // Add a small file and a file that exceeds maxFileBytes -> fails before commit
+    fs.writeFileSync(path.join(postsRoot, "tx", "a-ok.png"), "OK");
+    fs.writeFileSync(path.join(postsRoot, "tx", "z-big.png"), "X".repeat(200));
+    const postV2 = { ...postV1, attachments: ["a-ok.png", "z-big.png"] };
+    checkError("regression.tx_rollback.too_large", () => runPublish("tx-v2", [postV2], output, { maxFileBytes: 50 }), "ATTACHMENT_TOO_LARGE");
+    check("regression.tx_rollback.old_restored", read(output, "posts/tx/old.png"), "OLD_DATA");
+    checkTrue("regression.tx_rollback.new_not_leaked", !exists(output, "posts/tx/a-ok.png"));
+    check("regression.tx_rollback.manifest_unchanged", sha256(read(output, ".suntory/attachments-manifest.json")), sha256(manifestBefore));
+
+    // Mid-staging failure (chmod 0o000 on 2nd file so validation passes but staging fails)
+    if (typeof process.getuid === "function" && process.getuid() !== 0) {
+      const unreadable = path.join(postsRoot, "tx", "z-unreadable.png");
+      fs.writeFileSync(unreadable, "NO_READ");
+      fs.chmodSync(unreadable, 0o000);
+      try {
+        const postV3 = { ...postV1, attachments: ["a-ok.png", "z-unreadable.png"] };
+        checkError("regression.tx_rollback.mid_staging_eacces", () => runPublish("tx-v3", [postV3], output), "EACCES");
+        check("regression.tx_rollback.mid_staging_old_intact", read(output, "posts/tx/old.png"), "OLD_DATA");
+        checkTrue("regression.tx_rollback.mid_staging_new_absent", !exists(output, "posts/tx/a-ok.png"));
+        check("regression.tx_rollback.mid_staging_manifest_intact", sha256(read(output, ".suntory/attachments-manifest.json")), sha256(manifestBefore));
+      } finally {
+        fs.chmodSync(unreadable, 0o644);
+      }
+    }
+  }
+
+  // --- regression: locale-independent code-unit sorting ---------------------
+  {
+    const output = freshOutput("sort-order");
+    const post2 = entry("sort2", "sort2", {
+      files: { "b-1.png": "b", "A-1.png": "A", "a-2.png": "a" },
+      attachments: ["b-1.png", "a-2.png", "A-1.png"],
+    });
+    const res = runPublish("sort-order", [post2], output);
+    // In UTF-16 code-unit order, 'A' (65) < 'a' (97) < 'b' (98)
+    check("regression.code_unit_order", res.copied.map((f) => f.path).join(","), "posts/sort2/A-1.png,posts/sort2/a-2.png,posts/sort2/b-1.png");
+  }
+
+  // --- regression: streaming hash on multi-chunk file -----------------------
+  {
+    const output = freshOutput("streaming-hash");
+    const payload = Buffer.alloc(200 * 1024, 0x5a);
+    const post = entry("big", "big", { files: { "blob.bin": payload }, attachments: ["blob.bin"] });
+    const res = runPublish("streaming-hash", [post], output);
+    check("regression.streaming_hash.sha256", res.copied[0].sha256, sha256(payload));
+    check("regression.streaming_hash.size", res.copied[0].size, payload.length);
+  }
+
+  // --- regression: concurrent partial publications preserve both entries ----
+  {
+    const output = freshOutput("concurrent");
+    const alpha = entry("alpha", "conc-alpha", { files: { "a.png": "ALPHA" }, attachments: ["a.png"] });
+    const beta = entry("beta", "conc-beta", { files: { "b.png": "BETA" }, attachments: ["b.png"] });
+    const workerScript = `
+      import { publishAttachments } from ${JSON.stringify(pathToFileURL(MODULE_PATH).href)};
+      const payload = JSON.parse(process.argv[1]);
+      publishAttachments({ ...payload, mode: "partial" });
+    `;
+    const p1 = JSON.stringify({ entries: [alpha], contentRoot, outputRoot: output, config });
+    const p2 = JSON.stringify({ entries: [beta], contentRoot, outputRoot: output, config });
+    // Launch both in parallel via node -e in a subshell so they contend on the same outputRoot
+    const runner = spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `
+        import { spawn } from "node:child_process";
+        const script = ${JSON.stringify(workerScript)};
+        const run = (arg) => new Promise((resolve, reject) => {
+          const child = spawn(process.execPath, ["--input-type=module", "-e", script, arg], { stdio: "pipe" });
+          let err = "";
+          child.stderr.on("data", (d) => { err += d; });
+          child.on("exit", (code) => code === 0 ? resolve() : reject(new Error(err || "exit " + code)));
+        });
+        await Promise.all([run(${JSON.stringify(p1)}), run(${JSON.stringify(p2)})]);
+        `,
+      ],
+      { encoding: "utf8" },
+    );
+    check("regression.concurrent.exit_zero", runner.status, 0);
+    checkTrue("regression.concurrent.alpha_exists", exists(output, "posts/alpha/a.png"));
+    checkTrue("regression.concurrent.beta_exists", exists(output, "posts/beta/b.png"));
+    const concManifest = JSON.parse(read(output, ".suntory/attachments-manifest.json"));
+    check("regression.concurrent.manifest_count", concManifest.files.length, 2);
+  }
 } finally {
   if (!keepTemp) fs.rmSync(root, { recursive: true, force: true });
   else console.error(`KEEP_TEMP ${root}`);
