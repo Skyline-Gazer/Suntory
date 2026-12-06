@@ -49,10 +49,10 @@ jobs:
               fix/r2-wp-pagefind)
                 allowed=(poc/shared-poc/theme/src/search-pagefind.js poc/shared-poc/scripts/pagefind-selftest.mjs) ;;
               fix/r2-wp-config-diag-sec)
-                allowed=(poc/shared-poc/theme/src/config.js poc/shared-poc/theme/src/config.d.ts poc/shared-poc/theme/bin/cli.mjs poc/shared-poc/theme/src/server-boundary.js poc/shared-poc/c2/overrides/src/config.js poc/shared-poc/c2/overrides/src/config.d.ts poc/shared-poc/scripts/config-diag-selftest.mjs) ;;
+                allowed=(poc/shared-poc/theme/index.js poc/shared-poc/theme/src/config.js poc/shared-poc/theme/src/config.d.ts poc/shared-poc/theme/bin/cli.mjs poc/shared-poc/theme/src/server-boundary.js poc/shared-poc/c2/DIFFERENCES.md poc/shared-poc/c2/overrides/src/config.js poc/shared-poc/c2/overrides/src/config.d.ts poc/shared-poc/scripts/config-diag-selftest.mjs) ;;
               fix/r2-wp-surfaces-feeds-index)
                 view_prefix="poc/shared-poc/theme/src/views"
-                allowed=(poc/shared-poc/theme/src/publication.js poc/shared-poc/theme/src/paths.js poc/shared-poc/theme/src/respond.js poc/shared-poc/theme/src/data.js poc/shared-poc/theme/src/routes/default/index-export.json.js "poc/shared-poc/theme/src/routes/locale/[locale]/index-export.json.js" poc/shared-poc/c2/overrides/src/respond.js poc/shared-poc/scripts/surfaces-selftest.mjs) ;;
+                allowed=(poc/shared-poc/theme/index.js poc/shared-poc/theme/src/publication.js poc/shared-poc/theme/src/paths.js poc/shared-poc/theme/src/respond.js poc/shared-poc/theme/src/data.js poc/shared-poc/theme/src/routes/default/index-export.json.js "poc/shared-poc/theme/src/routes/locale/[locale]/index-export.json.js" poc/shared-poc/c2/overrides/src/respond.js poc/shared-poc/scripts/surfaces-selftest.mjs) ;;
               fix/r2-wp-attach-contain)
                 allowed=(poc/shared-poc/theme/src/attachments.js poc/shared-poc/scripts/attachments-selftest.mjs) ;;
               *) echo "Unrecognized target" >&2; return 1 ;;
@@ -91,31 +91,43 @@ jobs:
             assert_allowed poc/shared-poc/theme/src/views/Deleted.astro
             assert_allowed poc/shared-poc/theme/src/views/partials/Deleted.astro
             assert_allowed "poc/shared-poc/theme/src/routes/locale/[locale]/index-export.json.js"
+            assert_allowed poc/shared-poc/theme/index.js
             assert_allowed poc/shared-poc/scripts/surfaces-selftest.mjs
             assert_rejected poc/shared-poc/theme/src/routes/locale/l/index-export.json.js
             assert_rejected poc/shared-poc/theme/src/views-other/Post.astro
             assert_rejected poc/shared-poc/theme/src/views
             assert_rejected poc/shared-poc/theme/src/identity.js
+            assert_rejected poc/shared-poc/theme/index.d.ts
+            assert_rejected poc/shared-poc/c2/DIFFERENCES.md
             load_scope fix/r2-wp-config-diag-sec
+            assert_allowed poc/shared-poc/theme/index.js
+            assert_allowed poc/shared-poc/c2/DIFFERENCES.md
             assert_allowed poc/shared-poc/theme/src/config.js
             assert_allowed poc/shared-poc/scripts/config-diag-selftest.mjs
             assert_rejected poc/shared-poc/theme/src/views/Post.astro
             assert_rejected poc/shared-poc/theme/src/attachments.js
+            assert_rejected poc/shared-poc/theme/index.d.ts
             load_scope fix/r2-wp-attach-contain
             assert_allowed poc/shared-poc/theme/src/attachments.js
             assert_allowed poc/shared-poc/scripts/attachments-selftest.mjs
+            assert_rejected poc/shared-poc/theme/index.js
+            assert_rejected poc/shared-poc/theme/src/content-tree.js
+            assert_rejected poc/shared-poc/c2/DIFFERENCES.md
             assert_rejected poc/shared-poc/theme/src/config.js
             assert_rejected poc/shared-poc/theme/src/views/Post.astro
             load_scope fix/r2-wp-tax-id-legacy
             assert_allowed poc/shared-poc/theme/src/identity.js
             assert_allowed poc/shared-poc/scripts/tax-id-legacy-selftest.mjs
+            assert_rejected poc/shared-poc/theme/index.js
             assert_rejected poc/shared-poc/theme/src/views/Post.astro
             load_scope fix/r2-wp-pagefind
             assert_allowed poc/shared-poc/theme/src/search-pagefind.js
             assert_allowed poc/shared-poc/scripts/pagefind-selftest.mjs
+            assert_rejected poc/shared-poc/theme/index.js
             assert_rejected poc/shared-poc/theme/src/identity.js
             load_scope ci/r2-candidate-verification-base
             assert_allowed .github/workflows/r2-candidate-verification.yml
+            assert_rejected poc/shared-poc/theme/index.js
             assert_rejected poc/shared-poc/theme/src/config.js
             if load_scope fix/r2-wp-unknown; then echo "Unknown target accepted" >&2; exit 1; fi
             echo "All scope-gate positive and negative controls passed"
