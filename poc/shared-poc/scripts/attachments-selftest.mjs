@@ -889,11 +889,11 @@ try {
   // 1. Same-entry case-only spelling difference on symlink/hardlink to same realpath must raise ATTACHMENT_COLLISION
   if (process.platform === "linux") {
     const post = entry("cr-case-dedup", "cr-cd-1", { files: { "Photo.png": "SAME" }, attachments: ["Photo.png", "photo.png"] });
-    const bundleDir = path.dirname(post.filePath);
+    const bundleDir = path.join(postsRoot, "cr-cd-1");
     fs.linkSync(path.join(bundleDir, "Photo.png"), path.join(bundleDir, "photo.png"));
     checkError(
       "regression.cr.case_only_same_realpath_collision",
-      () => validateAttachments({ entries: [post], contentRoot: path.join(root, "content"), config }),
+      () => validateAttachments({ entries: [post], contentRoot, config }),
       "ATTACHMENT_COLLISION",
     );
   }
@@ -915,7 +915,7 @@ try {
     const pubPost = entry("cr-pm", "cr-pm-1", { files: { "secret.png": "ORIG_BYTES" }, attachments: ["secret.png"] });
     runPublish("cr-pm-pub", [pubPost], output);
     fs.writeFileSync(path.join(output, "posts", "cr-pm", "secret.png"), "MODIFIED_BYTES");
-    const privPost = entry("cr-pm", "cr-pm-1", { private: true, files: { "secret.png": "ORIG_BYTES" }, attachments: ["secret.png"] });
+    const privPost = entry("cr-pm", "cr-pm-1", { data: { private: true }, files: { "secret.png": "ORIG_BYTES" }, attachments: ["secret.png"] });
     checkError(
       "regression.cr.private_transition_modified_file_fails_closed",
       () => runPublish("cr-pm-priv", [privPost], output),
