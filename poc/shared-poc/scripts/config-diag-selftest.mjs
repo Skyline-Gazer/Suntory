@@ -246,7 +246,7 @@ function ensureHarnessDeps(themeDir = THEME_DIR, { silent = false } = {}) {
   const localAstroEntryExists = pathEntryExists(astroDir);
   const localAstroManifest = localAstroEntryExists ? readPackageManifest(astroDir) : null;
   const isExistingHarnessShim = localAstroManifest?.version === HARNESS_ASTRO_SHIM_VERSION;
-  const ancestorRealAstro = findRealAstro(themeDir);
+  const ancestorRealAstro = findRealAstro(themeDir, { includeEnvOverride: false });
 
   let astroZodSource = "real";
   if (localAstroEntryExists && !isExistingHarnessShim) {
@@ -295,10 +295,10 @@ function ensureHarnessDeps(themeDir = THEME_DIR, { silent = false } = {}) {
   return { yamlSpec, astroZodSource };
 }
 
-function findRealAstro(startDir) {
+function findRealAstro(startDir, { includeEnvOverride = true } = {}) {
   const resolvedStart = path.resolve(startDir);
   const dirs = [path.join(resolvedStart, "node_modules")];
-  if (process.env.SUNTORY_HARNESS_NODE_MODULES) {
+  if (includeEnvOverride && process.env.SUNTORY_HARNESS_NODE_MODULES) {
     dirs.push(path.resolve(process.env.SUNTORY_HARNESS_NODE_MODULES));
   }
   let cursor = path.dirname(resolvedStart);
@@ -451,6 +451,14 @@ function prepareConsumerSite() {
 function loadC2Config() {
   const dir = tempRoot("cfgdiag-c2-");
   fs.cpSync(THEME_DIR, dir, { recursive: true });
+  const c2Astro = path.join(dir, "node_modules", "astro");
+  if (!pathEntryExists(c2Astro)) {
+    const realAstro = findRealAstro(THEME_DIR);
+    if (realAstro) {
+      fs.mkdirSync(path.join(dir, "node_modules"), { recursive: true });
+      fs.symlinkSync(realAstro.dir, c2Astro, "dir");
+    }
+  }
   fs.copyFileSync(
     path.join(POC_ROOT, "c2", "overrides", "src", "config.js"),
     path.join(dir, "src", "config.js"),
@@ -603,6 +611,13 @@ async function main() {
       assert.equal(loaded2.feeds[feedKey], 20, `${label} zero feedLimit must keep default 20`);
       assert.equal(loaded2.deprecations.length, 2, `${label} must still emit 2 deprecation warnings`);
 
+      const rootOver = tempRoot();
+      writeConfig(rootOver, baseConfig("pageSize: 101\nfeedLimit: 500\n"));
+      const loadedOver = loader({ root: rootOver });
+      assert.equal(loadedOver.archive.pageSize, 10, `${label} pageSize > 100 must keep default 10`);
+      assert.equal(loadedOver.feeds[feedKey], 20, `${label} feedLimit > 100 must keep default 20`);
+      assert.equal(loadedOver.deprecations.length, 2, `${label} must still emit 2 deprecation warnings`);
+
       const root3 = tempRoot();
       writeConfig(
         root3,
@@ -730,8 +745,8 @@ async function main() {
   });
 
   await check("OUT-0387-integration-and-publication-disabled-state", async () => {
-    const { default: suntoryTheme } = await import("suntory-theme");
-    const { publicationOf } = await import("suntory-theme/publication");
+    const { default: suntoryTheme } = await importThemeModule("suntory-theme", "index.js");
+    const { publicationOf } = await importThemeModule("suntory-theme/publication", "src/publication.js");
     const privateEntry = {
       data: { published: "2026-11-01T00:00:00Z", private: true },
     };
@@ -978,7 +993,7 @@ async function main() {
   });
 
   await check("RH-33-integration-registers-vite-boundary", async () => {
-    const { default: suntoryTheme } = await import("suntory-theme");
+    const { default: suntoryTheme } = await importThemeModule("suntory-theme", "index.js");
     const root = validSiteRoot();
     const plugins = [];
     suntoryTheme().hooks["astro:config:setup"]({
@@ -1056,7 +1071,8 @@ async function main() {
     // 2. Negative controls: canonical and ?raw client imports fail closed in real astro build
     for (const [label, spec] of [
       ["canonical", "suntory-theme/config"],
-      ["query-raw", "suntory-theme/src/config.js?raw"],
+      ["exported-query-raw", "suntory-theme/config?raw"],
+      ["internal-query-raw", "suntory-theme/src/config.js?raw"],
     ]) {
       const neg = prepareConsumerSite();
       try {
@@ -1181,15 +1197,16 @@ async function main() {
     writeConfig(
       root,
       baseConfig(
-        "taxonomies:\n  tags:\n    ai:\n      slug: { en: ai }\n    ai-copy:\n      slug: { en: ai }\n",
+        "taxonomies:\n  tags:\n    alpha-topic:\n      slug: { en: shared-slug }\n    beta-topic:\n      slug: { en: shared-slug }\n",
       ),
     );
     assert.throws(
       () => c2.loadSiteConfig({ root }),
       (error) =>
         error.code === "CONFIG_TERM_SLUG_COLLISION" &&
-        error.message.includes("ai") &&
-        error.message.includes("ai-copy"),
+        error.message.includes("alpha-topic") &&
+        error.message.includes("beta-topic") &&
+        error.message.includes("shared-slug"),
     );
     return "C2 override rejects the same-locale collision";
   });
@@ -1199,13 +1216,13 @@ async function main() {
     const root = tempRoot();
     writeConfig(
       root,
-      baseConfig("taxonomies:\n  tags:\n    reserved:\n      slug: { en: tags }\n"),
+      baseConfig("taxonomies:\n  tags:\n    topic-one:\n      slug: { en: tags }\n"),
     );
     assert.throws(
       () => c2.loadSiteConfig({ root }),
       (error) =>
         error.code === "CONFIG_TERM_RESERVED" &&
-        error.message.includes("reserved") &&
+        error.message.includes("topic-one") &&
         error.message.includes("tags"),
     );
     return "C2 override rejects the reserved segment";

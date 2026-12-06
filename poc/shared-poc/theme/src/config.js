@@ -152,7 +152,7 @@ function assertNoRemovedKeys(raw, file) {
 function isValidDeprecatedAliasValue(entry, value) {
   if (value === null || value === undefined) return false;
   if (entry.label === "pageSize" || entry.label === "feedLimit") {
-    return typeof value === "number" && Number.isInteger(value) && value >= 1;
+    return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 100;
   }
   return true;
 }
