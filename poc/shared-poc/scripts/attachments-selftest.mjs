@@ -694,6 +694,66 @@ try {
     const concManifest = JSON.parse(read(output, ".suntory/attachments-manifest.json"));
     check("regression.concurrent.manifest_count", concManifest.files.length, 2);
   }
+
+  // --- regression: partial publish cannot steal omitted post's exact path ---
+  {
+    const output = freshOutput("partial-steal");
+    const child = entry("guide/maps", "psteal-child", { files: { "city.pdf": "CHILD_PDF" }, attachments: ["city.pdf"] });
+    runPublish("psteal-init", [child], output);
+    const parent = entry("guide", "psteal-parent", { files: { "maps/city.pdf": "HIJACKED_PDF" }, attachments: ["maps/city.pdf"] });
+    checkError(
+      "regression.partial_steal.rejected",
+      () => runPublish("psteal-attack", [parent], output, { mode: "partial" }),
+      "ATTACHMENT_COLLISION",
+    );
+    check("regression.partial_steal.bytes_intact", read(output, "posts/guide/maps/city.pdf"), "CHILD_PDF");
+    const manifestAfter = JSON.parse(read(output, ".suntory/attachments-manifest.json"));
+    checkTrue(
+      "regression.partial_steal.owner_intact",
+      manifestAfter.files.length === 1 && manifestAfter.files[0].urlId === "guide/maps",
+    );
+  }
+
+  // --- regression: attachment reorganization (file <-> directory) -----------
+  {
+    const output = freshOutput("reorg");
+    const asFile = entry("reorg", "reorg-file", { files: { maps: "MAPS_FILE" }, attachments: ["maps"] });
+    runPublish("reorg-1", [asFile], output);
+    check("regression.reorg.init_file", read(output, "posts/reorg/maps"), "MAPS_FILE");
+
+    // Direction A: file `maps` -> directory `maps/city.pdf`
+    const asDir = entry("reorg", "reorg-dir", { files: { "maps/city.pdf": "CITY_PDF" }, attachments: ["maps/city.pdf"] });
+    const resA = runPublish("reorg-2", [asDir], output);
+    check("regression.reorg.file_to_dir.new", read(output, "posts/reorg/maps/city.pdf"), "CITY_PDF");
+    check("regression.reorg.file_to_dir.removed", resA.removed.join(","), "posts/reorg/maps");
+
+    // Direction B: directory `maps/city.pdf` -> file `maps`
+    const resB = runPublish("reorg-3", [asFile], output);
+    check("regression.reorg.dir_to_file.new", read(output, "posts/reorg/maps"), "MAPS_FILE");
+    check("regression.reorg.dir_to_file.removed", resB.removed.join(","), "posts/reorg/maps/city.pdf");
+
+    // Direction B negative: directory also contains unmanaged file -> must fail closed
+    runPublish("reorg-4", [asDir], output);
+    fs.writeFileSync(path.join(output, "posts", "reorg", "maps", "index.html"), "<html>unmanaged</html>");
+    checkError("regression.reorg.unmanaged_dir_blocked", () => runPublish("reorg-5", [asFile], output), "ATTACHMENT_COLLISION");
+    check("regression.reorg.unmanaged_dir_index_intact", read(output, "posts/reorg/maps/index.html"), "<html>unmanaged</html>");
+    check("regression.reorg.unmanaged_dir_stale_intact", read(output, "posts/reorg/maps/city.pdf"), "CITY_PDF");
+  }
+
+  // --- regression: private post removes hard-linked stale attachment --------
+  {
+    const output = freshOutput("private-hardlink");
+    const post = entry("priv-hl", "priv-hl", { files: { "secret.png": "SECRET_BYTES" }, attachments: ["secret.png"] });
+    runPublish("priv-hl-1", [post], output);
+    const outsideLink = path.join(root, "outside-priv-hl.png");
+    fs.linkSync(path.join(output, "posts", "priv-hl", "secret.png"), outsideLink);
+
+    const privatePost = { ...post, data: { ...post.data, private: true } };
+    const res = runPublish("priv-hl-2", [privatePost], output);
+    checkTrue("regression.private_hardlink.public_removed", !exists(output, "posts/priv-hl/secret.png"));
+    check("regression.private_hardlink.reported_removed", res.removed.join(","), "posts/priv-hl/secret.png");
+    check("regression.private_hardlink.outside_intact", fs.readFileSync(outsideLink, "utf8"), "SECRET_BYTES");
+  }
 } finally {
   if (!keepTemp) fs.rmSync(root, { recursive: true, force: true });
   else console.error(`KEEP_TEMP ${root}`);

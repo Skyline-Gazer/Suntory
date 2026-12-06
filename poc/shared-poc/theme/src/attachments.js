@@ -509,7 +509,7 @@ function containedOutputPath(outputRootReal, relative) {
  * directory segments are created one by one and recorded in `createdDirs`.
  * Returns true if all ancestor directories exist after the check.
  */
-function assertContainedAncestors(outputRootReal, relativePosix, { createDirs = false, createdDirs = null } = {}) {
+function assertContainedAncestors(outputRootReal, relativePosix, { createDirs = false, createdDirs = null, removableFileSet = null } = {}) {
   const segments = relativePosix.split("/").filter((segment) => segment !== "" && segment !== ".");
   let current = outputRootReal;
   for (let index = 0; index < segments.length - 1; index += 1) {
@@ -537,6 +537,9 @@ function assertContainedAncestors(outputRootReal, relativePosix, { createDirs = 
       });
     }
     if (!stat.isDirectory()) {
+      if (!createDirs && removableFileSet && stat.isFile() && removableFileSet.has(current)) {
+        return false;
+      }
       throw new AttachmentError("ATTACHMENT_COLLISION", {
         path: relativePosix,
         expected: "directory ancestor",
@@ -551,7 +554,7 @@ function assertContainedAncestors(outputRootReal, relativePosix, { createDirs = 
   return true;
 }
 
-function pruneEmptyDirectories(outputRootReal, startDirectory) {
+function pruneEmptyDirectories(outputRootReal, startDirectory, prunedDirs = null) {
   const postsRoot = path.join(outputRootReal, OUTPUT_PREFIX);
   let current = startDirectory;
   while (current !== postsRoot && isWithin(postsRoot, current)) {
@@ -562,11 +565,37 @@ function pruneEmptyDirectories(outputRootReal, startDirectory) {
       if (!isWithin(postsRoot, real) || real === postsRoot) return;
       if (fs.readdirSync(current).length > 0) return;
       fs.rmdirSync(current);
+      if (prunedDirs) prunedDirs.push(current);
     } catch {
       return;
     }
     current = path.dirname(current);
   }
+}
+
+function isDirectoryEmptiedByRemovals(dirAbs, removableAbsSet, outputRootReal) {
+  const realDir = fs.realpathSync(dirAbs);
+  if (!isWithin(outputRootReal, realDir)) {
+    throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: dirAbs, expected: "directory inside output root", actual: realDir });
+  }
+  const entries = fs.readdirSync(dirAbs, { withFileTypes: true });
+  let removedCount = 0;
+  for (const dirent of entries) {
+    const childAbs = path.join(dirAbs, dirent.name);
+    if (dirent.isSymbolicLink()) {
+      throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: childAbs, expected: "real file or directory", actual: "symlink" });
+    }
+    if (dirent.isDirectory()) {
+      const sub = isDirectoryEmptiedByRemovals(childAbs, removableAbsSet, outputRootReal);
+      if (!sub.emptied || sub.removedCount === 0) return { emptied: false, removedCount: 0 };
+      removedCount += sub.removedCount;
+    } else if (!removableAbsSet.has(childAbs)) {
+      return { emptied: false, removedCount: 0 };
+    } else {
+      removedCount += 1;
+    }
+  }
+  return { emptied: removedCount > 0, removedCount };
 }
 
 function writeAllSync(fd, buffer) {
@@ -852,9 +881,11 @@ function selectRemovableStale(staleItems, outputRootReal) {
       });
     }
     const meta = hashExistingRegularFile(absolute);
-    // Only unlink if the file on disk still matches what this module wrote and
-    // is not hard-linked elsewhere. Externally replaced outputs are preserved.
-    if (meta.nlink === 1 && meta.size === item.size && meta.sha256 === item.sha256) {
+    // Unlink/rename only removes this directory entry and never mutates any
+    // other hard link's inode contents. Requiring exact size + sha256 match
+    // proves this entry still holds our recorded attachment bytes while
+    // ensuring private/removed posts never leave hard-linked files exposed.
+    if (meta.size === item.size && meta.sha256 === item.sha256) {
       removable.push({ item, absolute });
     }
   }
@@ -899,38 +930,49 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
     const expected = new Set(plan.files.map((file) => file.path));
 
     let stale;
+    let kept;
+    const managedUrlIds = mode === "partial" ? new Set(plan.entries.map((entry) => entry.urlId)) : null;
+
     if (mode === "full") {
       stale = prior.filter((item) => !expected.has(item.path));
+      const stalePaths = new Set(stale.map((item) => item.path));
+      kept = prior.filter((item) => !stalePaths.has(item.path) && !expected.has(item.path));
     } else {
-      const managedUrlIds = new Set(plan.entries.map((entry) => entry.urlId));
+      // Reserve all manifest paths belonging to owners omitted from this
+      // partial publish, even if `expected` contains the exact same path.
+      const omittedPrior = prior.filter((item) => !managedUrlIds.has(item.urlId));
       stale = prior.filter((item) => !expected.has(item.path) && managedUrlIds.has(item.urlId));
-    }
+      kept = omittedPrior;
 
-    const stalePaths = new Set(stale.map((item) => item.path));
-    const kept = prior.filter((item) => !stalePaths.has(item.path) && !expected.has(item.path));
-
-    if (mode === "partial" && kept.length > 0) {
-      const combinedPaths = [...kept.map((item) => item.path), ...plan.files.map((file) => file.path)];
-      const lowerSeen = new Set();
-      for (const p of combinedPaths) {
-        const lower = p.toLowerCase();
-        if (lowerSeen.has(lower)) {
-          throw new AttachmentError("ATTACHMENT_COLLISION", {
-            path: p,
-            expected: "non-colliding path with existing published attachments",
-            actual: p,
-          });
+      if (omittedPrior.length > 0) {
+        const combinedPaths = [...omittedPrior.map((item) => item.path), ...plan.files.map((file) => file.path)];
+        const lowerSeen = new Set();
+        for (const p of combinedPaths) {
+          const lower = p.toLowerCase();
+          if (lowerSeen.has(lower)) {
+            throw new AttachmentError("ATTACHMENT_COLLISION", {
+              path: p,
+              expected: "non-colliding path with omitted posts' attachments",
+              actual: p,
+              fix: "do not overwrite or reassign attachments owned by posts omitted from a partial publish",
+            });
+          }
+          lowerSeen.add(lower);
         }
-        lowerSeen.add(lower);
+        assertNoPathHierarchyCollision(combinedPaths);
       }
-      assertNoPathHierarchyCollision(combinedPaths);
     }
+
+    // Verify stale ownership FIRST so destination preflight evaluates the tree
+    // as it will look after verified removable stale files are cleared.
+    const removableStale = selectRemovableStale(stale, outputRootReal);
+    const removableAbsSet = new Set(removableStale.map((entry) => entry.absolute));
 
     // Preflight all planned destinations before mutating anything.
     const plannedDestinations = [];
     for (const file of plan.files) {
       const destination = containedOutputPath(outputRootReal, file.path);
-      const ancestorsExist = assertContainedAncestors(outputRootReal, file.path, { createDirs: false });
+      const ancestorsExist = assertContainedAncestors(outputRootReal, file.path, { createDirs: false, removableFileSet: removableAbsSet });
       let ownedExisting = false;
       if (ancestorsExist) {
         const existing = lstatOrNull(destination);
@@ -938,57 +980,65 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
           if (existing.isSymbolicLink()) {
             throw new AttachmentError("ATTACHMENT_OUTPUT_ESCAPE", { path: file.path, expected: "absent or owned regular file", actual: "symlink" });
           }
-          if (!existing.isFile()) {
-            throw new AttachmentError("ATTACHMENT_COLLISION", { path: file.path, expected: "absent or owned regular file", actual: existing.isDirectory() ? "directory" : "non-file" });
+          if (existing.isDirectory()) {
+            const checkDir = isDirectoryEmptiedByRemovals(destination, removableAbsSet, outputRootReal);
+            if (!checkDir.emptied) {
+              throw new AttachmentError("ATTACHMENT_COLLISION", {
+                path: file.path,
+                expected: "absent or owned regular file",
+                actual: "directory containing unmanaged or retained files",
+              });
+            }
+          } else if (!existing.isFile()) {
+            throw new AttachmentError("ATTACHMENT_COLLISION", { path: file.path, expected: "absent or owned regular file", actual: "non-file" });
+          } else {
+            const priorItem = priorByPath.get(file.path);
+            if (!priorItem || (managedUrlIds && !managedUrlIds.has(priorItem.urlId))) {
+              throw new AttachmentError("ATTACHMENT_COLLISION", {
+                path: file.path,
+                expected: "absent or attachment-owned destination",
+                actual: priorItem ? `owned by omitted post ${priorItem.urlId}` : "existing unmanaged file",
+                fix: "remove the conflicting output or rename the attachment; rendered pages and omitted posts are never overwritten",
+              });
+            }
+            const meta = hashExistingRegularFile(destination);
+            if (meta.nlink > 1) {
+              throw new AttachmentError("ATTACHMENT_COLLISION", {
+                path: file.path,
+                expected: "exclusively owned file (nlink=1)",
+                actual: `hard-linked file (nlink=${meta.nlink})`,
+              });
+            }
+            if (meta.size !== priorItem.size || meta.sha256 !== priorItem.sha256) {
+              throw new AttachmentError("ATTACHMENT_COLLISION", {
+                path: file.path,
+                expected: "unchanged attachment-owned file",
+                actual: "file modified outside attachment publisher",
+                fix: "do not overwrite files replaced by another build step",
+              });
+            }
+            ownedExisting = true;
           }
-          const priorItem = priorByPath.get(file.path);
-          if (!priorItem) {
-            throw new AttachmentError("ATTACHMENT_COLLISION", {
-              path: file.path,
-              expected: "absent or attachment-owned destination",
-              actual: "existing unmanaged file",
-              fix: "remove the conflicting output or rename the attachment; rendered pages are never overwritten",
-            });
-          }
-          const meta = hashExistingRegularFile(destination);
-          if (meta.nlink > 1) {
-            throw new AttachmentError("ATTACHMENT_COLLISION", {
-              path: file.path,
-              expected: "exclusively owned file (nlink=1)",
-              actual: `hard-linked file (nlink=${meta.nlink})`,
-            });
-          }
-          if (meta.size !== priorItem.size || meta.sha256 !== priorItem.sha256) {
-            throw new AttachmentError("ATTACHMENT_COLLISION", {
-              path: file.path,
-              expected: "unchanged attachment-owned file",
-              actual: "file modified outside attachment publisher",
-              fix: "do not overwrite files replaced by another build step",
-            });
-          }
-          ownedExisting = true;
         }
       }
       plannedDestinations.push({ file, destination, ownedExisting });
     }
 
-    // Preflight stale files and verify ownership before removal.
-    const removableStale = selectRemovableStale(stale, outputRootReal);
-
     // Transactional staging + commit with rollback on failure.
     const txDir = path.join(lockDir, `.tx-${process.pid}-${randomBytes(8).toString("hex")}`);
     fs.mkdirSync(txDir, { mode: 0o700 });
     const createdDirs = [];
+    const prunedDirs = [];
     const staged = [];
     const removedBackups = [];
     const placed = [];
     let backupSeq = 0;
 
     try {
-      // Phase 1: stage all new files into unique no-follow temp files.
+      // Phase 1: stage all new files into txDir without requiring the final
+      // destination directory layout yet (allows file <-> directory reorg).
       for (const { file, destination, ownedExisting } of plannedDestinations) {
-        assertContainedAncestors(outputRootReal, file.path, { createDirs: true, createdDirs });
-        const stagedFile = stageCopyToTemp(file.sourcePath, path.dirname(destination), byteLimit, file.path);
+        const stagedFile = stageCopyToTemp(file.sourcePath, txDir, byteLimit, file.path);
         staged.push({
           file,
           destination,
@@ -999,21 +1049,26 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
         });
       }
 
-      // Phase 2: move removable stale files to txDir backup.
+      // Phase 2: move removable stale files to txDir backup and prune
+      // directories emptied by those removals so reorganized paths can install.
       for (const { item, absolute } of removableStale) {
         const backupPath = path.join(txDir, `stale-${backupSeq++}`);
         fs.renameSync(absolute, backupPath);
         removedBackups.push({ item, originalPath: absolute, backupPath });
       }
+      for (const rem of removedBackups) {
+        pruneEmptyDirectories(outputRootReal, path.dirname(rem.originalPath), prunedDirs);
+      }
 
-      // Phase 3: backup replaced owned destinations, then atomically place new files.
+      // Phase 3: create needed destination dirs, back up replaced owned files,
+      // and atomically rename staged files into place.
       for (const entry of staged) {
+        assertContainedAncestors(outputRootReal, entry.file.path, { createDirs: true, createdDirs });
         if (entry.ownedExisting && lstatOrNull(entry.destination)) {
           const backupPath = path.join(txDir, `replace-${backupSeq++}`);
           fs.renameSync(entry.destination, backupPath);
           entry.backupPath = backupPath;
         }
-        assertContainedAncestors(outputRootReal, entry.file.path, { createDirs: false });
         fs.renameSync(entry.tempPath, entry.destination);
         entry.tempPath = null;
         placed.push(entry);
@@ -1027,14 +1082,12 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
       try {
         fs.rmSync(txDir, { recursive: true, force: true });
       } catch {}
-      for (const rem of removedBackups) {
-        pruneEmptyDirectories(outputRootReal, path.dirname(rem.originalPath));
-      }
 
       const removed = removedBackups.map((rem) => rem.item.path).sort(compareCodeUnits);
       return { copied, removed, deduplicated: plan.deduplicated, entries: plan.entries, files: plan.files };
     } catch (error) {
-      // Rollback in reverse order so prior output and manifest remain intact.
+      // Rollback in reverse order so prior output, directories, and manifest
+      // remain intact.
       for (const entry of [...placed].reverse()) {
         try {
           fs.unlinkSync(entry.destination);
@@ -1058,6 +1111,16 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
           } catch {}
         }
       }
+      for (const dir of [...createdDirs].reverse()) {
+        try {
+          if (fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
+        } catch {}
+      }
+      for (const dir of [...prunedDirs].reverse()) {
+        try {
+          fs.mkdirSync(dir);
+        } catch {}
+      }
       for (const rem of [...removedBackups].reverse()) {
         try {
           fs.renameSync(rem.backupPath, rem.originalPath);
@@ -1066,11 +1129,6 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
       try {
         fs.rmSync(txDir, { recursive: true, force: true });
       } catch {}
-      for (const dir of [...createdDirs].reverse()) {
-        try {
-          if (fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
-        } catch {}
-      }
       throw error;
     }
   });
