@@ -27,10 +27,14 @@ jobs:
         with:
           node-version: '24'
       - name: Verify candidate lineage and changed paths
+        id: verify
         shell: bash
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           git merge-base --is-ancestor 921d3ec18709e9ecc53c74bd5ee7469ee08a3baa "$BASE_SHA"
@@ -72,6 +76,21 @@ jobs:
           assert_rejected() {
             if path_allowed "$1"; then printf 'Expected rejected: %q\n' "$1" >&2; return 1; fi
           }
+          is_baseline_propagation_eligible() {
+            local base_ref="$1" head_ref="$2" head_repo="$3" base_repo="$4" paths_file="$5"
+            case "$base_ref" in
+              fix/r2-wp-config-diag-sec|fix/r2-wp-surfaces-feeds-index) ;;
+              *) return 1 ;;
+            esac
+            [[ "$head_ref" == "ci/r2-candidate-verification-base" ]] || return 1
+            [[ -n "$head_repo" && "$head_repo" == "$base_repo" ]] || return 1
+            local count=0 p=""
+            while IFS= read -r -d '' p; do
+              count=$((count + 1))
+              [[ "$p" == ".github/workflows/r2-candidate-verification.yml" ]] || return 1
+            done < "$paths_file"
+            [[ "$count" -eq 1 ]]
+          }
           # Run these controls on every PR, including CI-only baseline PRs.
           # Existing paths deliberately exercise Bash pathname expansion; deleted
           # paths deliberately do not exist. The actual gate uses the same functions.
@@ -99,6 +118,7 @@ jobs:
             assert_rejected poc/shared-poc/theme/src/identity.js
             assert_rejected poc/shared-poc/theme/index.d.ts
             assert_rejected poc/shared-poc/c2/DIFFERENCES.md
+            assert_rejected .github/workflows/r2-candidate-verification.yml
             load_scope fix/r2-wp-config-diag-sec
             assert_allowed poc/shared-poc/theme/index.js
             assert_allowed poc/shared-poc/c2/DIFFERENCES.md
@@ -107,6 +127,7 @@ jobs:
             assert_rejected poc/shared-poc/theme/src/views/Post.astro
             assert_rejected poc/shared-poc/theme/src/attachments.js
             assert_rejected poc/shared-poc/theme/index.d.ts
+            assert_rejected .github/workflows/r2-candidate-verification.yml
             load_scope fix/r2-wp-attach-contain
             assert_allowed poc/shared-poc/theme/src/attachments.js
             assert_allowed poc/shared-poc/scripts/attachments-selftest.mjs
@@ -116,6 +137,7 @@ jobs:
             assert_rejected poc/shared-poc/c2/DIFFERENCES.md
             assert_rejected poc/shared-poc/theme/src/config.js
             assert_rejected poc/shared-poc/theme/src/views/Post.astro
+            assert_rejected .github/workflows/r2-candidate-verification.yml
             load_scope fix/r2-wp-tax-id-legacy
             assert_allowed poc/shared-poc/theme/src/identity.js
             assert_allowed poc/shared-poc/scripts/tax-id-legacy-selftest.mjs
@@ -134,19 +156,41 @@ jobs:
             assert_rejected poc/shared-poc/c2/DIFFERENCES.md
             assert_rejected poc/shared-poc/theme/src/config.js
             if load_scope fix/r2-wp-unknown; then echo "Unknown target accepted" >&2; exit 1; fi
+            printf '.github/workflows/r2-candidate-verification.yml\0' > "$fixture/only-wf"
+            printf '.github/workflows/r2-candidate-verification.yml\0poc/shared-poc/theme/src/config.js\0' > "$fixture/wf-plus-code"
+            : > "$fixture/empty"
+            is_baseline_propagation_eligible fix/r2-wp-config-diag-sec ci/r2-candidate-verification-base o/r o/r "$fixture/only-wf"
+            is_baseline_propagation_eligible fix/r2-wp-surfaces-feeds-index ci/r2-candidate-verification-base o/r o/r "$fixture/only-wf"
+            if is_baseline_propagation_eligible fix/r2-wp-tax-id-legacy ci/r2-candidate-verification-base o/r o/r "$fixture/only-wf"; then echo "Held tax-id accepted propagation" >&2; exit 1; fi
+            if is_baseline_propagation_eligible fix/r2-wp-attach-contain ci/r2-candidate-verification-base o/r o/r "$fixture/only-wf"; then echo "Attach target accepted propagation" >&2; exit 1; fi
+            if is_baseline_propagation_eligible fix/r2-wp-pagefind ci/r2-candidate-verification-base o/r o/r "$fixture/only-wf"; then echo "Pagefind target accepted propagation" >&2; exit 1; fi
+            if is_baseline_propagation_eligible fix/r2-wp-config-diag-sec attempt/b2-w1-config-diag-sec/e1 o/r o/r "$fixture/only-wf"; then echo "Candidate branch accepted propagation" >&2; exit 1; fi
+            if is_baseline_propagation_eligible fix/r2-wp-config-diag-sec ci/r2-candidate-verification-base fork/r o/r "$fixture/only-wf"; then echo "Fork accepted propagation" >&2; exit 1; fi
+            if is_baseline_propagation_eligible fix/r2-wp-config-diag-sec ci/r2-candidate-verification-base o/r o/r "$fixture/wf-plus-code"; then echo "Product file accepted in propagation" >&2; exit 1; fi
+            if is_baseline_propagation_eligible fix/r2-wp-config-diag-sec ci/r2-candidate-verification-base o/r o/r "$fixture/empty"; then echo "Empty diff accepted in propagation" >&2; exit 1; fi
             echo "All scope-gate positive and negative controls passed"
           )
-          load_scope "$GITHUB_BASE_REF"
           git diff --name-only --no-renames -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/r2-changed-paths"
           test -s "$RUNNER_TEMP/r2-changed-paths"
-          while IFS= read -r -d '' path; do
-            if ! path_allowed "$path"; then
-              printf 'Out of scope: %q\n' "$path" >&2
-              exit 1
-            fi
-          done < "$RUNNER_TEMP/r2-changed-paths"
+          if is_baseline_propagation_eligible "$GITHUB_BASE_REF" "$HEAD_REF" "$HEAD_REPO" "$BASE_REPO" "$RUNNER_TEMP/r2-changed-paths" \
+            && git merge-base --is-ancestor "$BASE_SHA" "$CANDIDATE_SHA" \
+            && git merge-base --is-ancestor "$CANDIDATE_SHA" "refs/remotes/origin/ci/r2-candidate-verification-base"; then
+            echo "baseline_propagation=true" >> "$GITHUB_OUTPUT"
+            echo "Verified PR-mediated CI baseline propagation from ci/r2-candidate-verification-base"
+          else
+            echo "baseline_propagation=false" >> "$GITHUB_OUTPUT"
+            load_scope "$GITHUB_BASE_REF"
+            while IFS= read -r -d '' path; do
+              if ! path_allowed "$path"; then
+                printf 'Out of scope: %q\n' "$path" >&2
+                exit 1
+              fi
+            done < "$RUNNER_TEMP/r2-changed-paths"
+          fi
       - name: Run candidate regression and required work-package tests
         shell: bash
+        env:
+          BASELINE_PROPAGATION: ${{ steps.verify.outputs.baseline_propagation }}
         run: |
           set -euo pipefail
           # Existing baseline tests import the theme by package name.
@@ -159,6 +203,10 @@ jobs:
           cd "$work"
           node scripts/time-selftest.mjs
           node scripts/publication-selftest.mjs
+          if [[ "$BASELINE_PROPAGATION" == "true" ]]; then
+            echo "Baseline propagation smoke only; W1 candidate acceptance NOT_VERIFIED"
+            exit 0
+          fi
           case "$GITHUB_BASE_REF" in
             ci/r2-candidate-verification-base)
               echo "Baseline smoke only; W1 acceptance NOT_VERIFIED" ;;
