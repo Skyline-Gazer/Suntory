@@ -86,28 +86,28 @@ assert(
   "",
 );
 
-// THEB-40 held: feeds must consume frozen identity.feedId — no URN grammar in publication.js.
+// E-R2-002 v1.1 (THEB-40 accepted): feeds consume identity.feedId (`urn:post:<id>:<locale>`).
 assert(
   "THEB-40-no-uniformFeedUrn-export",
   publication.uniformFeedUrn === undefined,
   publication.uniformFeedUrn ? "uniformFeedUrn still exported" : "",
 );
 const frozenIdentity = identityOf(
-  { id: "posts/stable::stable", data: { declaredId: "stable-identity", published: "2020-01-01" } },
+  { id: "posts/stable::stable", data: { id: "stable-identity", published: "2020-01-01" } },
   identityConfig,
 );
 assert(
   "THEB-40-frozen-feedId-en",
-  frozenIdentity.feedId === "urn:suntory:post:stable-identity:en",
+  frozenIdentity.feedId === "urn:post:stable-identity:en",
   frozenIdentity.feedId,
 );
 const localeIdentity = identityOf(
-  { id: "ja/hello::hello", data: { published: "2020-01-01" } },
+  { id: "ja/hello::hello", data: { id: "hello", published: "2020-01-01" } },
   identityConfig,
 );
 assert(
   "THEB-40-frozen-feedId-ja",
-  localeIdentity.feedId === "urn:suntory:post:hello:ja",
+  localeIdentity.feedId === "urn:post:hello:ja",
   localeIdentity.feedId,
 );
 
@@ -258,7 +258,7 @@ const virtualPosts = [
       title: "Hello",
       description: "Desc",
       published: "2020-01-02",
-      declaredId: "hello",
+      id: "hello",
       tags: ["ai"],
       draft: false,
       private: false,
@@ -276,7 +276,7 @@ const virtualPosts = [
       tags: ["ai"],
       draft: false,
       private: false,
-      unlisted: false,
+      unlisted: true,
       noindex: false,
     },
   },
@@ -389,8 +389,8 @@ const c1RssText = await (await respondC1("rss", "en")).text();
 const c1AtomText = await (await respondC1("atom", "en")).text();
 assert(
   "respond-c1-feeds-frozen-urn",
-  c1RssText.includes("<guid isPermaLink=\"false\">urn:suntory:post:hello:en</guid>") &&
-    c1AtomText.includes("<id>urn:suntory:post:hello:en</id>"),
+  c1RssText.includes("<guid isPermaLink=\"false\">urn:post:hello:en</guid>") &&
+    c1AtomText.includes("<id>urn:post:hello:en</id>"),
   "",
 );
 
@@ -409,7 +409,7 @@ try {
     c2IndexRes.headers.get("content-type") === "application/json; charset=utf-8" &&
       c2IndexJson.length === 1 &&
       c2IndexJson[0].declaredId === "hello" &&
-      c2RssText.includes("<guid isPermaLink=\"false\">urn:suntory:post:hello:en</guid>"),
+      c2RssText.includes("<guid isPermaLink=\"false\">urn:post:hello:en</guid>"),
     JSON.stringify(c2IndexJson),
   );
 } finally {

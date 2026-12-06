@@ -77,7 +77,7 @@ function validSiteRoot() {
   fs.mkdirSync(path.join(root, "content", "posts"), { recursive: true });
   fs.writeFileSync(
     path.join(root, "content", "posts", "post.md"),
-    '---\ntitle: "Post"\npublished: 2026-11-01T00:00:00Z\nslug: "post"\n---\n\nBody.\n',
+    '---\ntitle: "Post"\nid: "post"\npublished: 2026-11-01T00:00:00Z\nslug: "post"\n---\n\nBody.\n',
   );
   return root;
 }
@@ -397,6 +397,23 @@ function prepareConsumerSite() {
       return base !== "node_modules" && base !== "dist" && base !== ".astro";
     },
   });
+  // Reconcile temp consumer copy to E-R2-002 v1.1 explicit frontmatter `id`
+  const explicitIds = {
+    "cjk.md": "cjk",
+    "hello.md": "hello",
+    "identity.md": "stable-identity",
+    "ja/hello.md": "hello",
+    "ja/solo.md": "ja-solo",
+  };
+  for (const [rel, idVal] of Object.entries(explicitIds)) {
+    const p = path.join(siteDir, "content", "posts", rel);
+    if (fs.existsSync(p)) {
+      const raw = fs.readFileSync(p, "utf8");
+      if (!/^id:/m.test(raw)) {
+        fs.writeFileSync(p, raw.replace(/^---\r?\n/, `---\nid: ${idVal}\n`));
+      }
+    }
+  }
   const nmDir = path.join(siteDir, "node_modules");
   fs.mkdirSync(nmDir, { recursive: true });
 
