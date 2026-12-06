@@ -1,0 +1,11 @@
+id	status	detail
+sp11-tarball-provenance	PASS	suntory-theme-0.0.0-poc.7.tgz sha256=361ea113b984089f810def63c69e30d498d5f793d1212a28bfc9c7684d18aef4 bytes=49050 origin/qualification/r2-qpkg-poc7@45aa07481ea0df21d04dd5ea98ef17d13d396f09
+sp11-build-std-pure-mpa	MEASURED	wallMs=4410 files=37 bytes=34461 html=18(23904B) nonPagefindJs=0(0B) css=0(0B)
+sp11-build-std-pagefind-out0398	PASS	wallMs=4092 isolatedPagefindMs=95 files=70 bytes=679746 pagefindFiles=33(645285B) indexed=16(en=10,ja=6) ignored=2
+sp11-build-scale300-pure-mpa-out0498	MEASURED	run1WallMs=112721 run2WallMs=111529 files=657 bytes=1753625 html=343(1151514B) nonPagefindJs=0(0B) css=0(0B)
+sp11-build-scale300-pagefind-rh01	PASS	wallMs=111792 isolatedPagefindMs=391 files=1024 bytes=2618821 pagefindFiles=367(865196B) indexed=343(en=226,ja=117)
+sp11-zero-client-js-pure-mpa	PASS	0 non-Pagefind .js/.mjs files and 0 executable <script> tags across 361 HTML pages (18 std + 343 scale300); JSON-LD data blocks: 7 std / 302 scale300
+sp11-a11y-core-semantics	PASS	361/361 HTML pages have doctype, locale-matched html[lang], charset, viewport, non-empty title, header, nav, single main, single h1, 0 heading skips, 0 imgs missing alt
+sp11-a11y-poc-gaps-observed	INFO	Minimal PoC Base.astro omits skip-to-main link, nav[aria-label], and footer landmark (0/361 pages); documented for product UI
+sp11-rh28-wcag-disclosure	DISCLOSED	RH-28: automated static HTML/DOM semantic checks do not constitute full WCAG 2.1/2.2 conformance
+BUDGET_ADJUDICATION	NOT_YET_ADJUDICATED	Numerical performance budget thresholds deferred to W5 B2-W5-PERF-PROPOSAL and W6 r2/sp-11-budget-gate

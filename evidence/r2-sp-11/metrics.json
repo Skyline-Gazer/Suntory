@@ -1,0 +1,154 @@
+{
+  "workPackage": "B2-W4-SP11",
+  "targetBranch": "r2/sp-11-poc",
+  "executedAt": "2026-12-06T14:30:49.764Z",
+  "nodeVersion": "v24.22.3",
+  "dependencies": {
+    "suntory-theme": "0.0.0-poc.7",
+    "astro": "7.4.13",
+    "pagefind": "1.6.0"
+  },
+  "tarball": {
+    "name": "suntory-theme-0.0.0-poc.7.tgz",
+    "sha256": "361ea113b984089f810def63c69e30d498d5f793d1212a28bfc9c7684d18aef4",
+    "bytes": 49050,
+    "sourceRef": "origin/qualification/r2-qpkg-poc7@45aa07481ea0df21d04dd5ea98ef17d13d396f09"
+  },
+  "buildInstant": "2026-01-01T00:00:00Z",
+  "standardConsumer": {
+    "reconciledFrontmatterContract": "E-R2-002-explicit-id",
+    "pureMpa": {
+      "wallMs": 4410,
+      "fileCount": 37,
+      "totalBytes": 34461,
+      "manifestSha256": "edb6d6643ad98d0cd804ebaaeaf388ea9b8043fa9ec4125ad7b30edf2d0db758",
+      "htmlStats": {
+        "count": 18,
+        "totalBytes": 23904,
+        "minBytes": 1045,
+        "medianBytes": 1165,
+        "meanBytes": 1328,
+        "p95Bytes": 1706,
+        "maxBytes": 1764
+      },
+      "nonPagefindJsFiles": 0,
+      "nonPagefindJsBytes": 0,
+      "cssFiles": 0,
+      "cssBytes": 0,
+      "byExt": {
+        ".html": { "count": 18, "bytes": 23904 },
+        ".xml": { "count": 6, "bytes": 7684 },
+        ".txt": { "count": 5, "bytes": 1453 },
+        ".json": { "count": 3, "bytes": 1042 },
+        ".md": { "count": 5, "bytes": 378 }
+      }
+    },
+    "withPagefind": {
+      "wallMs": 4092,
+      "isolatedRunPagefindMs": 95,
+      "fileCount": 70,
+      "totalBytes": 679746,
+      "pagefindFiles": 33,
+      "pagefindBytes": 645285,
+      "pagefindVersion": "1.6.0",
+      "indexedPages": { "total": 16, "en": 10, "ja": 6 },
+      "excludedByDataPagefindIgnore": 2
+    },
+    "a11yStaticAudit": {
+      "totalHtml": 18,
+      "missingDoctype": 0,
+      "missingHtmlLang": 0,
+      "wrongLocaleLang": 0,
+      "missingTitle": 0,
+      "missingCharset": 0,
+      "missingViewport": 0,
+      "missingMain": 0,
+      "multipleMain": 0,
+      "missingHeader": 0,
+      "missingNav": 0,
+      "navWithAriaLabel": 0,
+      "pagesWithFooter": 0,
+      "pagesWithSkipLink": 0,
+      "missingH1": 0,
+      "multipleH1": 0,
+      "headingSkips": 0,
+      "imgWithoutAlt": 0,
+      "execScriptTagCount": 0,
+      "jsonLdScriptTagCount": 7,
+      "pagefindIgnoreCount": 2
+    }
+  },
+  "scale300Consumer": {
+    "fixture": {
+      "id": "OUT-0498-scale-300",
+      "totalPosts": 300,
+      "enPosts": 200,
+      "jaPosts": 100,
+      "translationPairs": 100,
+      "pages": 1
+    },
+    "pureMpa": {
+      "run1WallMs": 112721,
+      "run2WallMs": 111529,
+      "fileCount": 657,
+      "totalBytes": 1753625,
+      "manifestSha256": "8e942de478f54f2b4f588553783778d741c25c017821c448e6b50dc0f17158cf",
+      "htmlStats": {
+        "count": 343,
+        "totalBytes": 1151514,
+        "minBytes": 1165,
+        "medianBytes": 3277,
+        "meanBytes": 3357,
+        "p95Bytes": 3441,
+        "maxBytes": 19290
+      },
+      "nonPagefindJsFiles": 0,
+      "nonPagefindJsBytes": 0,
+      "cssFiles": 0,
+      "cssBytes": 0,
+      "byExt": {
+        ".html": { "count": 343, "bytes": 1151514 },
+        ".txt": { "count": 5, "bytes": 232244 },
+        ".md": { "count": 300, "bytes": 144117 },
+        ".xml": { "count": 6, "bytes": 142014 },
+        ".json": { "count": 3, "bytes": 83736 }
+      }
+    },
+    "withPagefind": {
+      "wallMs": 111792,
+      "isolatedRunPagefindMs": 391,
+      "fileCount": 1024,
+      "totalBytes": 2618821,
+      "pagefindFiles": 367,
+      "pagefindBytes": 865196,
+      "pagefindVersion": "1.6.0",
+      "indexedPages": { "total": 343, "en": 226, "ja": 117 },
+      "excludedByDataPagefindIgnore": 0
+    },
+    "a11yStaticAudit": {
+      "totalHtml": 343,
+      "missingDoctype": 0,
+      "missingHtmlLang": 0,
+      "wrongLocaleLang": 0,
+      "missingTitle": 0,
+      "missingCharset": 0,
+      "missingViewport": 0,
+      "missingMain": 0,
+      "multipleMain": 0,
+      "missingHeader": 0,
+      "missingNav": 0,
+      "navWithAriaLabel": 0,
+      "pagesWithFooter": 0,
+      "pagesWithSkipLink": 0,
+      "missingH1": 0,
+      "multipleH1": 0,
+      "headingSkips": 0,
+      "imgWithoutAlt": 0,
+      "execScriptTagCount": 0,
+      "jsonLdScriptTagCount": 302,
+      "pagefindIgnoreCount": 0
+    }
+  },
+  "rh28Disclosure": "Automated static HTML/DOM semantic checks do not constitute full WCAG 2.1/2.2 conformance.",
+  "budgetAdjudication": "NOT_YET_ADJUDICATED"
+}
