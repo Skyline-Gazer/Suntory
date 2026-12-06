@@ -1,0 +1,85 @@
+name: R2 W1 5-WP combined validation
+
+on:
+  push:
+    branches:
+      - ci/r2-w1-combined-validation-5wp
+
+permissions:
+  contents: read
+
+jobs:
+  combined-5wp:
+    name: W1 5-WP combined validation (#56+#58+#59+#60+#55)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Verify exact 5-WP lineage and zero product edits
+        shell: bash
+        run: |
+          set -euo pipefail
+          for sha in \
+            9c045933d0131941df155c20c784cc20d1496ec5 \
+            236ff9fa27820e7506f28fd619bbee032e258913 \
+            89dab57b1d5e60328f1cf703bf78b200be38aeb7 \
+            ac6a01c2b7bec63017e7da135e0929d3666b5ed8 \
+            d7446b930d4e7cd87af965689f0c3515b09f07d8 \
+            ec90a43ea4ca90086bcdf0d4e424f57dfe7010a6; do
+            git merge-base --is-ancestor "$sha" HEAD
+          done
+          changed="$(git diff --name-only ec90a43ea4ca90086bcdf0d4e424f57dfe7010a6 HEAD)"
+          test "$changed" = ".github/workflows/r2-w1-combined-validation-5wp.yml"
+          idx_hash="$(sha256sum poc/shared-poc/theme/index.js | awk '{print $1}')"
+          test "$idx_hash" = "858a45438d6b1d7b5203fb5bbdf2a13fef9d61140013ffb1e1df974e7fdedd95"
+          printf 'validation_head=%s\nfive_wp_merge=%s\ntheme_index_sha256=%s\n' \
+            "$(git rev-parse HEAD)" "ec90a43ea4ca90086bcdf0d4e424f57dfe7010a6" "$idx_hash"
+
+      - name: Run all baseline and all 5 W1 product selftests on combined tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TMPDIR="$RUNNER_TEMP"
+          work="$(mktemp -d "$RUNNER_TEMP/r2-5wp-tests.XXXXXX")"
+          cp -R poc/shared-poc/. "$work/"
+          mkdir -p "$work/node_modules"
+          ln -s "$work/theme" "$work/node_modules/suntory-theme"
+          cd "$work"
+
+          echo "=== time-selftest ==="
+          node scripts/time-selftest.mjs
+          echo "=== publication-selftest ==="
+          node scripts/publication-selftest.mjs
+          echo "=== tax-id-legacy-selftest (PR #55 / THEB-40) ==="
+          node scripts/tax-id-legacy-selftest.mjs
+          echo "=== pagefind-selftest (PR #56 / THEB-42) ==="
+          node scripts/pagefind-selftest.mjs
+          echo "=== surfaces-selftest (PR #58 / THEB-41) ==="
+          node scripts/surfaces-selftest.mjs
+          echo "=== attachments-selftest (PR #59 / THEB-43) ==="
+          node scripts/attachments-selftest.mjs
+          echo "=== config-diag-selftest (PR #60 / THEB-39, incl. OD-12 & real RH-33 ?raw client build) ==="
+          # Update consumer posts in disposable copy to include explicit id: per PR #55 OUT-0342
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            for (const rel of ["hello.md","identity.md","cjk.md","ja/hello.md","ja/solo.md"]) {
+              const p = path.join("consumer/content/posts", rel);
+              let s = fs.readFileSync(p, "utf8");
+              if (!/\nid: /.test(s)) {
+                const m = s.match(/\ndeclaredId:\s*([^\n]+)/);
+                const idVal = m ? m[1].trim() : rel.replace(/\.md$/, "").replace(/\//g, "-");
+                s = s.replace(/^---\n/, `---\nid: ${idVal}\n`);
+                fs.writeFileSync(p, s);
+              }
+            }
+          '
+          node scripts/config-diag-selftest.mjs
