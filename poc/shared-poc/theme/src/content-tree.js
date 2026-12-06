@@ -311,6 +311,12 @@ export function assertContentTree({ root, config }) {
       checkDates(data, relative, config, errors, { requirePublished: false });
       const relativeToPages = path.relative(pagesRoot, file).replaceAll("\\", "/");
       const id = urlIdFrom(relativeToPages, data, config);
+      const pageLocale = localeFromRelative(relativeToPages, config);
+      const pageRoute = pageLocale === config.locales.default ? id : id.startsWith(`${pageLocale}/`) ? id.slice(pageLocale.length + 1) : id;
+      const firstSegment = pageRoute.split("/")[0]?.toLowerCase() ?? "";
+      if (RESERVED.has(firstSegment)) {
+        errors.push(`[CONTENT_RESERVED_SLUG] path=${diagSafe(relative)} segment=${diagSafe(firstSegment)} reserved=${RESERVED_LIST} fix=choose a non-reserved page slug`);
+      }
       if (pageIds.has(id)) {
         errors.push(`[CONTENT_DUPLICATE_ID] id=${id} paths=${pageIds.get(id)},${relative} fix=make page ids unique`);
       } else {
