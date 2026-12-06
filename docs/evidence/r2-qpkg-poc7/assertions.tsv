@@ -1,0 +1,9 @@
+id	status	detail
+qpkg-tarball-hashes-and-provenance	PASS	poc.7=361ea113b984 (49050B) poc.8=daf31914c4e5 (49226B)
+qpkg-npm-install-and-parity-poc7	PASS	46 files verified byte-identical; lockfile captured
+qpkg-npm-build-check-cli-and-surfaces-poc7	PASS	37 dist files verified
+qpkg-npm-upgrade-poc7-to-poc8-and-rollback	PASS	poc.7 -> poc.8 -> poc.7 upgrade/rollback clean, user data preserved
+qpkg-npm-rh33-client-import-rejected	PASS	client import of suntory-theme/config rejected with named RH-33 boundary error
+qpkg-pnpm-install-parity-build-upgrade-rollback	PASS	npm/pnpm dist/ 100% byte-identical (37 files); upgrade/rollback PASS
+qpkg-negative-single-byte-tarball-tamper	PASS	single-byte tarball tamper detected (digest mismatch)
+qpkg-negative-installed-parity-mismatch	PASS	parity mismatch caught: sha256 mismatch on index.js
