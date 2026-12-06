@@ -21,6 +21,7 @@ const RESERVED = new Set([
   "atom.xml",
   "llms.txt",
   "llms-full.txt",
+  "index-export.json",
 ]);
 
 const RESERVED_LIST = [...RESERVED].sort().join(",");

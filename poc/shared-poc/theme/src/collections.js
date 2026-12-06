@@ -45,6 +45,7 @@ export function postSchema() {
         translationKey: z.string().optional(),
         tags: z.array(z.string()).default([]),
         description: z.string().default(""),
+        attachments: z.array(z.string()).optional(),
         image: image().optional(),
       })
       .transform((data) => ({

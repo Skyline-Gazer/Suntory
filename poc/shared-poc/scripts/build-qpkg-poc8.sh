@@ -43,6 +43,12 @@ if ("publishConfig" in pkg) {
   console.error("ERROR: SEC-R11-12 forbids publishConfig in disposable candidate");
   process.exit(2);
 }
+const forbidden = ["preinstall", "install", "postinstall", "prepare", "prepack", "postpack"];
+const foundLifecycle = Object.keys(pkg.scripts ?? {}).filter((k) => forbidden.includes(k));
+if (foundLifecycle.length > 0) {
+  console.error(`ERROR: G-P11-40 forbids lifecycle scripts: ${foundLifecycle.join(", ")}`);
+  process.exit(2);
+}
 NODE
 
 VERSION="$(node -p "require('./package.json').version")"

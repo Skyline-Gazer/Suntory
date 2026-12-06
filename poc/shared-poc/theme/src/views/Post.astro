@@ -28,6 +28,7 @@ const { Content } = await render(entry);
   alternates={alternates}
   robots={publication.robots}
   ogType="article"
+  pagefindIgnore={publication.search !== true}
   jsonLd={showJsonLd ? {
     "@context": "https://schema.org",
     "@type": "BlogPosting",

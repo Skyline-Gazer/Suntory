@@ -79,7 +79,16 @@ function parsePagefindOption(raw) {
     });
   }
   const { enabled = true, ...options } = raw;
-  return { enabled: Boolean(enabled), options };
+  if (typeof enabled !== "boolean") {
+    throw new ConfigError("CONFIG_TYPE", {
+      file: "astro.config.mjs",
+      path: "suntoryTheme.pagefind.enabled",
+      expected: "boolean",
+      receivedType: redact(enabled),
+      fix: "pass a boolean for suntoryTheme.pagefind.enabled",
+    });
+  }
+  return { enabled, options };
 }
 
 function parseFrontmatterAndBody(text) {
@@ -126,7 +135,7 @@ function collectPostEntriesForAttachments(root, siteConfig) {
           file: relFromContent,
           data,
           body,
-          ...(Array.isArray(data.attachments) ? { attachments: data.attachments } : {}),
+          ...(data.attachments !== undefined ? { attachments: data.attachments } : {}),
         });
       }
     }

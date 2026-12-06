@@ -11,6 +11,7 @@ const {
   robots = "index,follow",
   jsonLd = null,
   ogType = "website",
+  pagefindIgnore = false,
 } = Astro.props;
 ---
 <!doctype html>
@@ -33,7 +34,7 @@ const {
     <link rel="alternate" type="application/atom+xml" title={`${config.site.title} Atom`} href={absolute(`${localePrefix(locale)}/atom.xml`)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
-  <body>
+  <body data-pagefind-ignore={pagefindIgnore ? "" : undefined}>
     <header>
       <a href={href(`${localePrefix(locale)}/`)}>{config.site.title}</a>
       <nav>
