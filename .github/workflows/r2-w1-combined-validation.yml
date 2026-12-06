@@ -158,7 +158,7 @@ jobs:
           // 1. REAL POSITIVE ASTRO BUILD (combined #60 + #58 + #59 + server import)
           // ================================================================
           const posDir = copyConsumer("positive");
-          const astroBin = path.join(posDir, "node_modules", "astro", "astro.js");
+          const astroBin = path.join(posDir, "node_modules", "astro", "bin", "astro.mjs");
 
           // Add real server-side import probe of suntory-theme/config (must succeed in SSR/build).
           fs.writeFileSync(
@@ -282,7 +282,7 @@ jobs:
           // 2. SEPARATE EXPECTED-NEGATIVE CLIENT-GRAPH BUILD
           // ================================================================
           const negDir = copyConsumer("negative-client");
-          const negAstroBin = path.join(negDir, "node_modules", "astro", "astro.js");
+          const negAstroBin = path.join(negDir, "node_modules", "astro", "bin", "astro.mjs");
           fs.writeFileSync(
             path.join(negDir, "src", "pages", "client-boundary-probe.astro"),
             [
