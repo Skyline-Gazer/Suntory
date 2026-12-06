@@ -754,6 +754,24 @@ try {
     check("regression.private_hardlink.reported_removed", res.removed.join(","), "posts/priv-hl/secret.png");
     check("regression.private_hardlink.outside_intact", fs.readFileSync(outsideLink, "utf8"), "SECRET_BYTES");
   }
+
+  // --- regression: renaming only attachment preserves directory permissions -
+  if (process.platform !== "win32") {
+    const output = freshOutput("dir-perms");
+    const post = entry("perms", "perms", { files: { "old.pdf": "OLD_PDF" }, attachments: ["old.pdf"] });
+    runPublish("perms-1", [post], output);
+    const postDir = path.join(output, "posts", "perms");
+    fs.chmodSync(postDir, 0o775);
+    const statBefore = fs.statSync(postDir);
+
+    fs.writeFileSync(path.join(postsRoot, "perms", "new.pdf"), "NEW_PDF");
+    const renamed = { ...post, attachments: ["new.pdf"] };
+    runPublish("perms-2", [renamed], output);
+    const statAfter = fs.statSync(postDir);
+    check("regression.rename_preserves_dir_mode", statAfter.mode & 0o777, 0o775);
+    check("regression.rename_preserves_dir_ino", statAfter.ino, statBefore.ino);
+    check("regression.rename_new_bytes", read(output, "posts/perms/new.pdf"), "NEW_PDF");
+  }
 } finally {
   if (!keepTemp) fs.rmSync(root, { recursive: true, force: true });
   else console.error(`KEEP_TEMP ${root}`);

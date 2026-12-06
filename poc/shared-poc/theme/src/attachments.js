@@ -554,18 +554,25 @@ function assertContainedAncestors(outputRootReal, relativePosix, { createDirs = 
   return true;
 }
 
-function pruneEmptyDirectories(outputRootReal, startDirectory, prunedDirs = null) {
+function pruneEmptyDirectories(outputRootReal, startDirectory, prunedDirs = null, stopDirs = null, txDir = null) {
   const postsRoot = path.join(outputRootReal, OUTPUT_PREFIX);
   let current = startDirectory;
   while (current !== postsRoot && isWithin(postsRoot, current)) {
+    if (stopDirs && stopDirs.has(current)) return;
     try {
       const stat = lstatOrNull(current);
       if (!stat || stat.isSymbolicLink() || !stat.isDirectory()) return;
       const real = fs.realpathSync(current);
       if (!isWithin(postsRoot, real) || real === postsRoot) return;
       if (fs.readdirSync(current).length > 0) return;
-      fs.rmdirSync(current);
-      if (prunedDirs) prunedDirs.push(current);
+      if (txDir && prunedDirs) {
+        const backupPath = path.join(txDir, `dir-${prunedDirs.length}`);
+        fs.renameSync(current, backupPath);
+        prunedDirs.push({ originalPath: current, backupPath });
+      } else {
+        fs.rmdirSync(current);
+        if (prunedDirs) prunedDirs.push({ originalPath: current, backupPath: null });
+      }
     } catch {
       return;
     }
@@ -1049,15 +1056,25 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
         });
       }
 
-      // Phase 2: move removable stale files to txDir backup and prune
-      // directories emptied by those removals so reorganized paths can install.
+      // Phase 2: move removable stale files to txDir backup and prune only
+      // directories emptied by those removals that are not required as
+      // ancestors of planned attachments (preserving directory permissions).
+      const requiredAncestorDirs = new Set();
+      const postsRoot = path.join(outputRootReal, OUTPUT_PREFIX);
+      for (const { destination } of plannedDestinations) {
+        let ancestor = path.dirname(destination);
+        while (ancestor !== postsRoot && isWithin(postsRoot, ancestor)) {
+          requiredAncestorDirs.add(ancestor);
+          ancestor = path.dirname(ancestor);
+        }
+      }
       for (const { item, absolute } of removableStale) {
         const backupPath = path.join(txDir, `stale-${backupSeq++}`);
         fs.renameSync(absolute, backupPath);
         removedBackups.push({ item, originalPath: absolute, backupPath });
       }
       for (const rem of removedBackups) {
-        pruneEmptyDirectories(outputRootReal, path.dirname(rem.originalPath), prunedDirs);
+        pruneEmptyDirectories(outputRootReal, path.dirname(rem.originalPath), prunedDirs, requiredAncestorDirs, txDir);
       }
 
       // Phase 3: create needed destination dirs, back up replaced owned files,
@@ -1118,7 +1135,8 @@ export function publishAttachments({ entries, contentRoot, outputRoot, config, m
       }
       for (const dir of [...prunedDirs].reverse()) {
         try {
-          fs.mkdirSync(dir);
+          if (dir.backupPath) fs.renameSync(dir.backupPath, dir.originalPath);
+          else fs.mkdirSync(dir.originalPath);
         } catch {}
       }
       for (const rem of [...removedBackups].reverse()) {
