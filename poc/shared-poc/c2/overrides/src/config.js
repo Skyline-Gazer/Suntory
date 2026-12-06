@@ -160,13 +160,21 @@ function assertNoRemovedKeys(raw, file) {
   throw error;
 }
 
+function isValidDeprecatedAliasValue(entry, value) {
+  if (value === null || value === undefined) return false;
+  if (entry.label === "pageSize" || entry.label === "feedLimit") {
+    return typeof value === "number" && Number.isInteger(value) && value >= 1;
+  }
+  return true;
+}
+
 // OUT-0431: known deprecated keys are accepted with a structured warning and never fail.
 function extractDeprecations(raw, file) {
   const deprecations = [];
   for (const entry of DEPRECATED_KEYS) {
     if (!hasPath(raw, entry.path)) continue;
     const value = getPath(raw, entry.path);
-    if (entry.apply && value !== null && value !== undefined) {
+    if (entry.apply && isValidDeprecatedAliasValue(entry, value)) {
       const replacement = entry.replacement.split(".");
       const skipBecause = entry.skipIfPresent?.some((other) => hasPath(raw, other)) ?? false;
       if (!skipBecause && !hasPath(raw, replacement)) setPath(raw, replacement, value);

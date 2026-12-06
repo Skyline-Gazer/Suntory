@@ -15,7 +15,8 @@ const CONFIG_SPECIFIERS = new Set([
 
 export function isConfigSpecifier(id) {
   if (typeof id !== "string") return false;
-  return CONFIG_SPECIFIERS.has(id);
+  const bare = id.split(/[?#]/, 1)[0];
+  return CONFIG_SPECIFIERS.has(bare);
 }
 
 export function configClientBoundaryError(id, importer) {
