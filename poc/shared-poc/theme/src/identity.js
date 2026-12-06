@@ -46,6 +46,14 @@ function isWellFormedLocaleTag(tag) {
   const parts = tag.split("-");
   if (parts.length === 0 || parts.some((part) => part.length === 0)) return false;
   let i = 0;
+  // Private-use-only tag (RFC 5646 §2.1: "x" 1*("-" 1*8alphanum))
+  if (/^[xX]$/.test(parts[0])) {
+    if (parts.length < 2) return false;
+    for (let j = 1; j < parts.length; j += 1) {
+      if (!/^[A-Za-z0-9]{1,8}$/.test(parts[j])) return false;
+    }
+    return true;
+  }
   const language = parts[i];
   if (!ALPHA.test(language) || language.length < 2 || language.length > 8) return false;
   i += 1;
@@ -54,8 +62,18 @@ function isWellFormedLocaleTag(tag) {
   }
   if (i < parts.length && /^[A-Za-z]{4}$/.test(parts[i])) i += 1;
   if (i < parts.length && (/^[A-Za-z]{2}$/.test(parts[i]) || /^[0-9]{3}$/.test(parts[i]))) i += 1;
-  while (i < parts.length && (/^[A-Za-z0-9]{5,8}$/.test(parts[i]) || /^[0-9][A-Za-z0-9]{3}$/.test(parts[i]))) i += 1;
+  const seenVariants = new Set();
+  while (i < parts.length && (/^[A-Za-z0-9]{5,8}$/.test(parts[i]) || /^[0-9][A-Za-z0-9]{3}$/.test(parts[i]))) {
+    const v = parts[i].toLowerCase();
+    if (seenVariants.has(v)) return false;
+    seenVariants.add(v);
+    i += 1;
+  }
+  const seenSingletons = new Set();
   while (i < parts.length && SINGLETON.test(parts[i])) {
+    const s = parts[i].toLowerCase();
+    if (seenSingletons.has(s)) return false;
+    seenSingletons.add(s);
     i += 1;
     const start = i;
     while (i < parts.length && /^[A-Za-z0-9]{2,8}$/.test(parts[i])) i += 1;
