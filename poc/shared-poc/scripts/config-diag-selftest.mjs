@@ -23,8 +23,9 @@
 // provision the theme's exact `yaml` and `zod` dependencies (preferring `pnpm` when available,
 // falling back to `npm`) and wire Astro 7's exact `astro/zod` re-export of `zod/v4`.
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -290,6 +291,143 @@ function ensureHarnessDeps(themeDir = THEME_DIR, { silent = false } = {}) {
   return { yamlSpec, astroZodSource };
 }
 
+function findRealAstro(startDir) {
+  const resolvedStart = path.resolve(startDir);
+  const dirs = [path.join(resolvedStart, "node_modules")];
+  if (process.env.SUNTORY_HARNESS_NODE_MODULES) {
+    dirs.push(path.resolve(process.env.SUNTORY_HARNESS_NODE_MODULES));
+  }
+  let cursor = path.dirname(resolvedStart);
+  while (true) {
+    dirs.push(path.join(cursor, "node_modules"));
+    const parent = path.dirname(cursor);
+    if (parent === cursor) break;
+    cursor = parent;
+  }
+  for (const nmDir of dirs) {
+    const pkgDir = path.join(nmDir, "astro");
+    const manifest = readPackageManifest(pkgDir);
+    if (
+      manifest &&
+      manifest.version !== HARNESS_ASTRO_SHIM_VERSION &&
+      fs.existsSync(path.join(pkgDir, "bin", "astro.mjs"))
+    ) {
+      return { dir: pkgDir, manifest };
+    }
+  }
+  return null;
+}
+
+function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.unref();
+    server.on("error", reject);
+    server.listen(0, "127.0.0.1", () => {
+      const address = server.address();
+      const port = typeof address === "object" && address ? address.port : 0;
+      server.close(() => resolve(port));
+    });
+  });
+}
+
+async function waitForServer(url, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
+  let lastError;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(url);
+      if (response.status > 0) return response;
+    } catch (error) {
+      lastError = error;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  throw new Error(`preview server at ${url} did not respond within ${timeoutMs}ms: ${lastError}`);
+}
+
+async function stopChild(child) {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return;
+  await new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      try {
+        child.kill("SIGKILL");
+      } catch {}
+      resolve();
+    }, 3000);
+    child.once("exit", () => {
+      clearTimeout(timer);
+      resolve();
+    });
+    try {
+      child.kill("SIGTERM");
+    } catch {
+      clearTimeout(timer);
+      resolve();
+    }
+  });
+}
+
+function prepareConsumerSite() {
+  const siteDir = tempRoot("cfgdiag-astro-site-");
+  fs.cpSync(path.join(POC_ROOT, "consumer"), siteDir, {
+    recursive: true,
+    filter: (src) => {
+      const base = path.basename(src);
+      return base !== "node_modules" && base !== "dist" && base !== ".astro";
+    },
+  });
+  const nmDir = path.join(siteDir, "node_modules");
+  fs.mkdirSync(nmDir, { recursive: true });
+
+  const realAstro = findRealAstro(THEME_DIR);
+  if (realAstro) {
+    fs.symlinkSync(fs.realpathSync(realAstro.dir), path.join(nmDir, "astro"), "dir");
+  } else if (hasPnpm()) {
+    execFileSync(
+      process.platform === "win32" ? "pnpm.cmd" : "pnpm",
+      [
+        "install",
+        "--prod",
+        "--ignore-scripts",
+        "--no-lockfile",
+        "--config.node-linker=hoisted",
+        "--registry=https://registry.npmjs.org/",
+      ],
+      { cwd: siteDir, stdio: "pipe" },
+    );
+  } else {
+    execFileSync(
+      process.platform === "win32" ? "npm.cmd" : "npm",
+      [
+        "install",
+        "--omit=dev",
+        "--ignore-scripts",
+        "--no-package-lock",
+        "--no-audit",
+        "--no-fund",
+        "--registry=https://registry.npmjs.org/",
+      ],
+      { cwd: siteDir, stdio: "pipe" },
+    );
+  }
+
+  // Copy theme without its node_modules so it resolves astro/* from siteDir/node_modules/astro
+  // (real Astro 7.4.13) and yaml from its own node_modules/yaml.
+  const themeCopyDir = path.join(nmDir, "suntory-theme");
+  fs.cpSync(THEME_DIR, themeCopyDir, {
+    recursive: true,
+    filter: (src) => path.basename(src) !== "node_modules",
+  });
+  const themeYamlSrc = path.join(THEME_DIR, "node_modules", "yaml");
+  const themeYamlDst = path.join(themeCopyDir, "node_modules", "yaml");
+  fs.mkdirSync(path.dirname(themeYamlDst), { recursive: true });
+  fs.cpSync(themeYamlSrc, themeYamlDst, { recursive: true, dereference: true });
+
+  const astroBin = path.join(nmDir, "astro", "bin", "astro.mjs");
+  return { siteDir, astroBin };
+}
+
 function loadC2Config() {
   const dir = tempRoot("cfgdiag-c2-");
   fs.cpSync(THEME_DIR, dir, { recursive: true });
@@ -547,6 +685,79 @@ async function main() {
     assert.equal(pubDevOn.feed, false);
     assert.equal(pubDevOn.sitemap, false);
     return "integration + publicationOf enforce disabled/prod fail-closed and dev opt-in";
+  });
+
+  await check("OUT-0387-real-astro-build-and-preview-disabled-state", async () => {
+    const { siteDir, astroBin } = prepareConsumerSite();
+    const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: "1", SUNTORY_BUILD_INSTANT: "2026-12-01T00:00:00Z" };
+    let previewChild = null;
+    try {
+      // 1. Default disabled state (devPrivatePreview omitted): build must exclude private post.
+      const buildDisabled = spawnSync(process.execPath, [astroBin, "build"], {
+        cwd: siteDir,
+        env,
+        encoding: "utf8",
+      });
+      assert.equal(
+        buildDisabled.status,
+        0,
+        `astro build (disabled) failed: ${buildDisabled.stderr || buildDisabled.stdout}`,
+      );
+      const distDir = path.join(siteDir, "dist");
+      assert.equal(fs.existsSync(path.join(distDir, "posts", "hello", "index.html")), true);
+      assert.equal(fs.existsSync(path.join(distDir, "posts", "private", "index.html")), false);
+      for (const rel of ["index.html", "rss.xml", "atom.xml", "llms.txt"]) {
+        const filePath = path.join(distDir, rel);
+        if (!fs.existsSync(filePath)) continue;
+        const body = fs.readFileSync(filePath, "utf8");
+        assert.equal(body.includes("/posts/private"), false, `${rel} leaked /posts/private`);
+        assert.equal(body.includes("Private Post"), false, `${rel} leaked private post title`);
+        assert.equal(body.includes("Private body must not be published"), false, `${rel} leaked private body`);
+      }
+
+      // 2. Serve disabled-state dist/ via real `astro preview` and verify HTTP 200 vs 404.
+      const port = await getFreePort();
+      previewChild = spawn(
+        process.execPath,
+        [astroBin, "preview", "--host", "127.0.0.1", "--port", String(port)],
+        { cwd: siteDir, env, stdio: "pipe" },
+      );
+      const baseUrl = `http://127.0.0.1:${port}`;
+      const homeRes = await waitForServer(`${baseUrl}/`);
+      assert.equal(homeRes.status, 200);
+      const homeHtml = await homeRes.text();
+      assert.equal(homeHtml.includes("/posts/private"), false);
+      assert.equal(homeHtml.includes("Private Post"), false);
+
+      const helloRes = await fetch(`${baseUrl}/posts/hello/`);
+      assert.equal(helloRes.status, 200);
+      const helloHtml = await helloRes.text();
+      assert.match(helloHtml, /Hello Shared PoC/);
+
+      const privateRes = await fetch(`${baseUrl}/posts/private/`);
+      assert.equal(privateRes.status, 404);
+      await stopChild(previewChild);
+      previewChild = null;
+
+      // 3. Production fail-closed even when devPrivatePreview: true is set in config.
+      fs.appendFileSync(path.join(siteDir, "suntory.config.yaml"), "\ndevPrivatePreview: true\n");
+      const buildProdOptIn = spawnSync(process.execPath, [astroBin, "build"], {
+        cwd: siteDir,
+        env,
+        encoding: "utf8",
+      });
+      assert.equal(
+        buildProdOptIn.status,
+        0,
+        `astro build (prod opt-in) failed: ${buildProdOptIn.stderr || buildProdOptIn.stdout}`,
+      );
+      assert.equal(fs.existsSync(path.join(distDir, "posts", "hello", "index.html")), true);
+      assert.equal(fs.existsSync(path.join(distDir, "posts", "private", "index.html")), false);
+      return "real astro build + astro preview verified disabled state (200 public, 404 private, zero leaks) and prod fail-closed";
+    } finally {
+      await stopChild(previewChild);
+      fs.rmSync(siteDir, { recursive: true, force: true });
+    }
   });
 
   // ------------------------------------------------------------------ OUT-0348/0349
