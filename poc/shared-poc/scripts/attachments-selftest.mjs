@@ -886,11 +886,11 @@ try {
   }
 
   // --- TDD RED: CodeRabbit findings on PR #59 (attachments.js) --------------
-  // 1. Same-entry case-only spelling difference on symlink/hardlink to same realpath must raise ATTACHMENT_COLLISION
+  // 1. Same-entry case-only spelling difference on symlink to same realpath must raise ATTACHMENT_COLLISION
   if (process.platform === "linux") {
     const post = entry("cr-case-dedup", "cr-cd-1", { files: { "Photo.png": "SAME" }, attachments: ["Photo.png", "photo.png"] });
     const bundleDir = path.join(postsRoot, "cr-cd-1");
-    fs.linkSync(path.join(bundleDir, "Photo.png"), path.join(bundleDir, "photo.png"));
+    fs.symlinkSync(path.join(bundleDir, "Photo.png"), path.join(bundleDir, "photo.png"));
     checkError(
       "regression.cr.case_only_same_realpath_collision",
       () => validateAttachments({ entries: [post], contentRoot, config }),
@@ -939,29 +939,61 @@ try {
 
   // 5. Rollback preserves .tx-* backup dir when restore fails (cleanupStaleAttachments)
   if (process.platform === "linux" && typeof process.getuid === "function" && process.getuid() !== 0) {
-    const output = freshOutput("cr-tx-preserve");
-    const post = entry("cr-tx", "cr-tx-1", { files: { "keep.png": "PRECIOUS_BYTES" }, attachments: ["keep.png"] });
-    runPublish("cr-tx-init", [post], output);
-    const metaDir = path.join(output, ".suntory");
-    const postDir = path.join(output, "posts", "cr-tx");
-    // Make .suntory read-only so writeManifest fails AFTER stale file moved to txDir;
-    // then make postDir non-writable via a directory replacing keep.png after move? Instead:
-    // Verify txDir preservation directly when cleanupStaleAttachments fails manifest write
-    // and normal rollback restores keep.png (positive rollback) plus source check for !restoreFailed guard.
-    fs.chmodSync(metaDir, 0o555);
-    let threw = false;
+    // 5a. Successful rollback restores file and cleans up .tx-*
+    const outputOk = freshOutput("cr-tx-restore-ok");
+    const postOk = entry("cr-tx-ok", "cr-tx-ok-1", { files: { "keep.png": "PRECIOUS_BYTES" }, attachments: ["keep.png"] });
+    runPublish("cr-tx-ok-init", [postOk], outputOk);
+    const metaDirOk = path.join(outputOk, ".suntory");
+    fs.chmodSync(metaDirOk, 0o555);
+    let threwOk = false;
     try {
-      cleanupStaleAttachments({ outputRoot: output, expected: [], managedUrlIds: ["cr-tx"] });
+      cleanupStaleAttachments({ outputRoot: outputOk, expected: [], managedUrlIds: ["cr-tx-ok"] });
     } catch {
-      threw = true;
+      threwOk = true;
     } finally {
-      fs.chmodSync(metaDir, 0o755);
+      fs.chmodSync(metaDirOk, 0o755);
     }
-    check("regression.cr.cleanup_rollback_throws_on_manifest_fail", threw, true);
-    check("regression.cr.cleanup_rollback_restores_file", read(output, "posts/cr-tx/keep.png"), "PRECIOUS_BYTES");
-    const srcText = fs.readFileSync(MODULE_PATH, "utf8");
-    const guardMatches = srcText.match(/if \(!restoreFailed\)/g) ?? [];
-    check("regression.cr.both_rollback_paths_guard_txdir", guardMatches.length, 2);
+    check("regression.cr.cleanup_rollback_throws_on_manifest_fail", threwOk, true);
+    check("regression.cr.cleanup_rollback_restores_file", read(outputOk, "posts/cr-tx-ok/keep.png"), "PRECIOUS_BYTES");
+    check(
+      "regression.cr.cleanup_rollback_removes_txdir_on_success",
+      fs.readdirSync(outputOk).filter((name) => name.startsWith(".tx-")).length,
+      0,
+    );
+
+    // 5b. Failed rollback preserves .tx-* backup directory and its backed-up payload
+    const outputFail = freshOutput("cr-tx-preserve");
+    const postFail = entry("cr-tx-fail", "cr-tx-fail-1", { files: { "keep.png": "PRECIOUS_BYTES" }, attachments: ["keep.png"] });
+    runPublish("cr-tx-fail-init", [postFail], outputFail);
+    const metaDirFail = path.join(outputFail, ".suntory");
+    const keepRealPath = fs.realpathSync(path.join(outputFail, "posts", "cr-tx-fail", "keep.png"));
+    const origRenameSync = fs.renameSync;
+    fs.chmodSync(metaDirFail, 0o555);
+    fs.renameSync = (src, dst) => {
+      if (String(dst) === keepRealPath) {
+        const err = new Error("simulated restore failure");
+        err.code = "EACCES";
+        throw err;
+      }
+      return origRenameSync(src, dst);
+    };
+    let threwFail = false;
+    try {
+      cleanupStaleAttachments({ outputRoot: outputFail, expected: [], managedUrlIds: ["cr-tx-fail"] });
+    } catch {
+      threwFail = true;
+    } finally {
+      fs.renameSync = origRenameSync;
+      fs.chmodSync(metaDirFail, 0o755);
+    }
+    const survivingTxDirs = fs.readdirSync(outputFail).filter((name) => name.startsWith(".tx-"));
+    const preservedPayload =
+      survivingTxDirs.length === 1
+        ? fs.readFileSync(path.join(outputFail, survivingTxDirs[0], "stale-0"), "utf8")
+        : "";
+    check("regression.cr.cleanup_restore_fail_throws", threwFail, true);
+    check("regression.cr.cleanup_restore_fail_preserves_txdir", survivingTxDirs.length, 1);
+    check("regression.cr.cleanup_restore_fail_preserves_bytes", preservedPayload, "PRECIOUS_BYTES");
   }
 } finally {
   if (!keepTemp) fs.rmSync(root, { recursive: true, force: true });
