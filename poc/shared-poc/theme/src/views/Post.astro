@@ -4,6 +4,7 @@ import { render } from "astro:content";
 import { loadPosts, relatedPostsFor, translationsOf } from "../data.js";
 import { absolute, href, postPath } from "../paths.js";
 import Base from "./Base.astro";
+import { t } from "./i18n.js";
 
 const { item } = Astro.props;
 const { entry, identity, publication } = item;
@@ -44,7 +45,7 @@ const { Content } = await render(entry);
   </article>
   {related.length > 0 && (
     <section>
-      <h2>Related</h2>
+      <h2>{t(identity.locale, "relatedPosts")}</h2>
       <ul>
         {related.map((candidate) => (
           <li><a href={href(postPath(candidate))}>{candidate.entry.data.title}</a></li>
