@@ -20,8 +20,8 @@
 | Assertion ID | Status | Detail |
 |---|---|---|
 | `sp03-tarball-integrity` | **PASS** | poc.7.tgz verified sha256=361ea113b984 size=49050B |
-| `sp03-default-locale-unprefixed-routes` | **PASS** | all 14 default-locale (en) unprefixed routes verified with lang="en" |
-| `sp03-nondefault-locale-prefixed-routes` | **PASS** | all 12 non-default-locale (ja) prefixed routes verified with lang="ja" |
+| `sp03-default-locale-unprefixed-routes` | **PASS** | 12 default-locale (en) unprefixed HTML pages verified with lang="en" (10 public + 2 data-pagefind-ignore) + 9 unprefixed non-HTML endpoints/mirrors (21 en routes total; 37 non-Pagefind dist files incl. 14 ja routes, health.txt, and .suntory-attachments-manifest.json) |
+| `sp03-nondefault-locale-prefixed-routes` | **PASS** | 6 non-default-locale (ja) /ja/-prefixed HTML pages verified with lang="ja" (all 6 public) + 8 /ja/-prefixed non-HTML endpoints/mirrors (14 ja routes total; 18 HTML pages across en+ja) |
 | `sp03-hreflang-translation-identity` | **PASS** | reciprocal hreflang (en, ja, x-default) verified on paired posts & sitemaps; solo ja post omits en/x-default |
 | `sp03-out-0354-cjk-pagefind-index` | **PASS** | pagefind@1.6.0 built _pagefind en(pages=10) & ja(pages=6), fragments=16 |
 | `sp03-out-0496-cjk-pagefind-content` | **PASS** | pagefind@1.6.0 CJK verified: total_pages=18, en=10, ja=6, artifacts=32 |
