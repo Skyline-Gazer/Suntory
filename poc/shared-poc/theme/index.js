@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ConfigError, loadSiteConfig, publicProjection, redact } from "./src/config.js";
 import { assertContentTree } from "./src/content-tree.js";
+import { suntoryConfigServerBoundary } from "./src/server-boundary.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const route = (...parts) => path.join(here, "src/routes", ...parts);
@@ -16,6 +17,7 @@ const DEFAULT_ROUTES = [
   ["/llms.txt", "default/llms.txt.js"],
   ["/llms-full.txt", "default/llms-full.txt.js"],
   ["/posts/[...slug].md", "default/posts/[...slug].md.js"],
+  ["/index-export.json", "default/index-export.json.js"],
 ];
 
 const LOCALE_ROUTES = [
@@ -26,6 +28,7 @@ const LOCALE_ROUTES = [
   ["/[locale]/llms.txt", "locale/[locale]/llms.txt.js"],
   ["/[locale]/llms-full.txt", "locale/[locale]/llms-full.txt.js"],
   ["/[locale]/posts/[...slug].md", "locale/[locale]/posts/[...slug].md.js"],
+  ["/[locale]/index-export.json", "locale/[locale]/index-export.json.js"],
 ];
 
 export default function suntoryTheme(rawOptions = {}) {
@@ -66,6 +69,7 @@ export default function suntoryTheme(rawOptions = {}) {
         updateConfig({
           vite: {
             plugins: [
+              suntoryConfigServerBoundary(),
               {
                 name: "suntory-theme:public",
                 resolveId(id) {
