@@ -1,0 +1,12 @@
+id	status	detail
+sp01-tarball-integrity	PASS	poc.7.tgz verified sha256=361ea113b984 size=49050B
+sp01-g-p11-40-package-boundary	PASS	files=46, README.md present, lifecycleScripts=0, disallowed=0
+sp01-sec-r11-12-disposable-guard	PASS	private=true, publishConfig=absent, exports=11, peer=astro@^7.4.13
+sp01-cold-npm-install-cli-build	PASS	cold npm install + cli --version/validate + astro check + build PASS (dist=37 files, _pagefind=0 when off)
+sp01-out-0398-pagefind-optin	PASS	pagefind@1.6.0 opt-in build PASS: subdir=_pagefind, languages=[en,ja], version=1.6.0
+sp01-out-0399-explicit-handling	PASS	CONFIG_SITE_REQUIRED enforced; pagefind:{enabled:false} succeeds with zero burden without pagefind peer
+sp01-neg-unknown-integration-option	PASS	CONFIG_UNKNOWN_KEY thrown and secret value redacted
+sp01-neg-unexported-subpath	PASS	Node ESM blocked suntory-theme/src/xml.js with ERR_PACKAGE_PATH_NOT_EXPORTED
+sp01-neg-pagefind-missing-peer	PASS	pagefind:true without pagefind installed failed closed (undeclared consumer dependency), zero partial output
+sp01-neg-rh33-client-config-import	PASS	Vite client bundle import of suntory-theme/config rejected with RH-33 server-only boundary error
+sp01-neg-escaping-config-file	PASS	escaping/missing configFile ../outside.yaml rejected fail-closed (CONFIG_MISSING)
