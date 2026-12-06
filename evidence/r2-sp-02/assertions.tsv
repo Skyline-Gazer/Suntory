@@ -1,0 +1,13 @@
+id	status	detail
+sp02-tarball-integrity	PASS	poc.7.tgz verified sha256=361ea113b984 size=49050B
+sp02-post-schema-contract	PASS	postSchema accepts explicit attachments & maps declaredId=id; strictObject rejects unknown keys
+sp02-out-0342-explicit-id-required	PASS	unreconciled consumer (missing id / legacy declaredId) rejected with FEED_DECLARED_ID_MISSING (OUT-0342)
+sp02-out-0342-id-collision	PASS	same-locale duplicate id: hello rejected with FEED_URN_COLLISION (cross-locale en+ja hello allowed in baseline)
+sp02-icr-od-05-leaf-bundle-publish	PASS	leaf bundle attachments chart.svg & photo.png published byte-identically to dist/posts/bundle-demo/
+sp02-out-0368-private-draft-attachment-containment	PASS	private and draft leaf-bundle attachments excluded from dist/ in production build (OUT-0368)
+sp02-neg-out-0369-parent-traversal	PASS	parent traversal ../outside.txt rejected fail-closed (OUT-0369)
+sp02-neg-out-0371-absolute-path	PASS	absolute attachment path /etc/hosts rejected fail-closed (OUT-0371)
+sp02-neg-out-0373-percent-encoded-traversal	PASS	percent-encoded traversal %2e%2e/outside.txt rejected fail-closed (OUT-0373)
+sp02-neg-escaping-symlink	PASS	escaping symlink inside leaf bundle rejected fail-closed
+sp02-neg-non-bundle-attachment	PASS	non-leaf-bundle post declaring attachments rejected fail-closed (ICR-OD-05 Option A)
+sp02-neg-missing-attachment-file	PASS	missing referenced attachment ./does-not-exist.png rejected fail-closed
