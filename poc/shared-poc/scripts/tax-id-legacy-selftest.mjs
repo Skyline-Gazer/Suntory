@@ -102,6 +102,9 @@ assertEq("locale lowercases", buildFeedUrn("x", "en-US").urn, "urn:post:x:en-us"
 assertEq("pct hex uppercases on build", buildFeedUrn("a%3ab", "en").urn, "urn:post:a%3Ab:en");
 assertEq("pct-encoded slash allowed", buildFeedUrn("repo%2Fpost", "en").urn, "urn:post:repo%2Fpost:en");
 assertEq("RFC 8141 raw slash allowed", buildFeedUrn("repo/post-1", "en").urn, "urn:post:repo/post-1:en");
+if (buildFeedUrn("/leading", "en").error !== "declaredId_contains_forbidden_unencoded_chars") {
+	failCase("RFC 8141 leading raw slash rejected", buildFeedUrn("/leading", "en"));
+} else pass("RFC 8141 leading raw slash rejected");
 assertEq("raw slash and pct-encoded slash collide on decode", decodePctNormalized("repo/post-1"), decodePctNormalized("repo%2Fpost-1"));
 if (buildFeedUrn("bad id", "en").error !== "declaredId_contains_forbidden_unencoded_chars") {
 	failCase("unencoded space rejected by RFC 8141 NSS", buildFeedUrn("bad id", "en"));
@@ -603,6 +606,24 @@ try {
 		},
 	});
 	pass("draft free tag colliding with published registered tag does not block production build");
+	try {
+		assertContentTree({
+			root: draftTagDir,
+			config: {
+				...config,
+				isProd: false,
+				root: draftTagDir,
+				content: { root: "content", posts: "content/posts", pages: "content/pages" },
+			},
+		});
+		failCase("draft free tag collision in dev mode should fail", "unexpected pass");
+	} catch (devErr) {
+		if (!String(devErr.message).includes("TAXONOMY_IMPLICIT_TAG_COLLISION")) {
+			failCase("draft free tag collision in dev mode diagnostic", devErr.message);
+		} else {
+			pass("draft free tag collision caught in dev mode (isProd: false)");
+		}
+	}
 } catch (error) {
 	failCase("draft free tag should not block production build", error.message);
 } finally {

@@ -5,7 +5,7 @@ import { parseInstant } from "./dates.js";
 import { slugify } from "./slug.js";
 
 const PCT = /^[0-9a-f]{2}$/i;
-const NSS_SAFE = /^[A-Za-z0-9._~!$&%'()*+,;=@/-]+$/;
+const NSS_SAFE = /^(?![/])[A-Za-z0-9._~!$&%'()*+,;=@/-]+$/;
 const ALPHA = /^[A-Za-z]+$/;
 const SINGLETON = /^[0-9A-WY-Za-wy-z]$/;
 
@@ -212,8 +212,9 @@ export function resolveBuildInstantForEligibility(config) {
 
 export function htmlEligibleData(data, config) {
   if (!data || typeof data !== "object") return false;
-  if (data.draft === true) return false;
   if (data.private === true && config.preview?.private !== true) return false;
+  if (config.isProd === false) return true;
+  if (data.draft === true) return false;
   if (data.published === undefined) return false;
   const now = new Date(resolveBuildInstantForEligibility(config));
   try {
