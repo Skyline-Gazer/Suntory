@@ -1,0 +1,324 @@
+name: R2 W1 combined candidate validation
+
+on:
+  push:
+    branches:
+      - ci/r2-w1-combined-validation
+
+permissions:
+  contents: read
+
+jobs:
+  combined-validation:
+    name: W1 combined validation (#60 + #58 + #59)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Verify exact reviewed candidate lineage and zero product edits
+        shell: bash
+        run: |
+          set -euo pipefail
+          PR60_BASE="e274a025650962a03d78423af4bcd3b7ef3d8ebe"
+          PR60_HEAD="bad53094d28b15419d64c181a04b5b9b33c6ca7c"
+          PR58_BASE="d4f782d804890c2fa2b675ac2066e75d04b7a8d0"
+          PR58_HEAD="783886795f76cff02815f9e7023b79fe6a33cb25"
+          PR59_BASE="8af1f05946f68362280e31d079a8048fbef71211"
+          PR59_HEAD="89dab57b1d5e60328f1cf703bf78b200be38aeb7"
+          COMBINED_PRODUCT_MERGE="71064a9f52cb4d1fac381555e737c18bfe406062"
+
+          for sha in "$PR60_BASE" "$PR60_HEAD" "$PR58_BASE" "$PR58_HEAD" "$PR59_BASE" "$PR59_HEAD" "$COMBINED_PRODUCT_MERGE"; do
+            git merge-base --is-ancestor "$sha" HEAD
+          done
+
+          # Confirm zero edits to product/test files after the exact 3-way merge commit.
+          changed="$(git diff --name-only "$COMBINED_PRODUCT_MERGE" HEAD)"
+          test "$changed" = ".github/workflows/r2-w1-combined-validation.yml"
+
+          # Confirm merged theme/index.js hash matches QA-verified hash.
+          idx_hash="$(sha256sum poc/shared-poc/theme/index.js | awk '{print $1}')"
+          test "$idx_hash" = "858a45438d6b1d7b5203fb5bbdf2a13fef9d61140013ffb1e1df974e7fdedd95"
+
+          # Confirm THEB-40 / PR #55 remains excluded.
+          test ! -e poc/shared-poc/scripts/tax-id-legacy-selftest.mjs
+
+          printf 'validation_head=%s\ncombined_product_merge=%s\ntheme_index_sha256=%s\n' \
+            "$(git rev-parse HEAD)" "$COMBINED_PRODUCT_MERGE" "$idx_hash"
+
+      - name: Run baseline and all three W1 product selftests on combined tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TMPDIR="$RUNNER_TEMP"
+          work="$(mktemp -d "$RUNNER_TEMP/r2-w1-combined.XXXXXX")"
+          cp -R poc/shared-poc/. "$work/"
+          mkdir -p "$work/node_modules"
+          ln -s "$work/theme" "$work/node_modules/suntory-theme"
+          cd "$work"
+
+          echo "=== time-selftest ==="
+          node scripts/time-selftest.mjs
+          echo "=== publication-selftest ==="
+          node scripts/publication-selftest.mjs
+          echo "=== config-diag-selftest (PR #60 / THEB-39) ==="
+          node scripts/config-diag-selftest.mjs
+          echo "=== surfaces-selftest (PR #58 / THEB-41) ==="
+          node scripts/surfaces-selftest.mjs
+          echo "=== attachments-selftest (PR #59 / THEB-43) ==="
+          node scripts/attachments-selftest.mjs
+
+      - name: Real positive Astro build, rendered assertions, server import, disabled preview 404, and negative client-boundary build
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TMPDIR="$RUNNER_TEMP"
+          work="$(mktemp -d "$RUNNER_TEMP/r2-w1-astro.XXXXXX")"
+          cp -R poc/shared-poc/. "$work/"
+
+          # Install theme + consumer runtime dependencies in disposable copy.
+          npm --prefix "$work/theme" install --no-audit --no-fund --silent
+          npm --prefix "$work/consumer" install --no-audit --no-fund --silent
+          rm -rf "$work/consumer/node_modules/suntory-theme"
+          ln -s "$work/theme" "$work/consumer/node_modules/suntory-theme"
+
+          cat > "$work/combined-astro-check.mjs" <<'EOF'
+          import assert from "node:assert/strict";
+          import { spawn, spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import net from "node:net";
+          import path from "node:path";
+
+          const workDir = process.cwd();
+          const consumerSrc = path.join(workDir, "consumer");
+          const env = {
+            ...process.env,
+            ASTRO_TELEMETRY_DISABLED: "1",
+            SUNTORY_BUILD_INSTANT: "2026-12-01T00:00:00Z",
+          };
+
+          function copyConsumer(label) {
+            const dir = fs.mkdtempSync(path.join(workDir, `site-${label}-`));
+            fs.cpSync(consumerSrc, dir, { recursive: true, verbatimSymlinks: true });
+            return dir;
+          }
+
+          function getFreePort() {
+            return new Promise((resolve, reject) => {
+              const server = net.createServer();
+              server.on("error", reject);
+              server.listen(0, "127.0.0.1", () => {
+                const { port } = server.address();
+                server.close(() => resolve(port));
+              });
+            });
+          }
+
+          async function waitForServer(url, timeoutMs = 15000) {
+            const deadline = Date.now() + timeoutMs;
+            while (Date.now() < deadline) {
+              try {
+                return await fetch(url);
+              } catch {
+                await new Promise((r) => setTimeout(r, 150));
+              }
+            }
+            throw new Error(`Timed out waiting for ${url}`);
+          }
+
+          async function stopChild(child) {
+            if (!child || child.exitCode !== null) return;
+            child.kill("SIGTERM");
+            await new Promise((resolve) => {
+              const t = setTimeout(() => {
+                if (child.exitCode === null) child.kill("SIGKILL");
+                resolve();
+              }, 3000);
+              child.once("exit", () => {
+                clearTimeout(t);
+                resolve();
+              });
+            });
+          }
+
+          let passed = 0;
+          function ok(name, detail) {
+            passed += 1;
+            console.log(`PASS [${passed}] ${name}: ${detail}`);
+          }
+
+          // ================================================================
+          // 1. REAL POSITIVE ASTRO BUILD (combined #60 + #58 + #59 + server import)
+          // ================================================================
+          const posDir = copyConsumer("positive");
+          const astroBin = path.join(posDir, "node_modules", "astro", "astro.js");
+
+          // Add real server-side import probe of suntory-theme/config (must succeed in SSR/build).
+          fs.writeFileSync(
+            path.join(posDir, "src", "pages", "server-config-probe.txt.ts"),
+            [
+              'import { loadSiteConfig } from "suntory-theme/config";',
+              "export function GET() {",
+              '  const cfg = loadSiteConfig({ root: process.cwd() });',
+              '  return new Response(`server-ok:${cfg.site.title}\\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });',
+              "}",
+            ].join("\n"),
+          );
+
+          const posBuild = spawnSync(process.execPath, [astroBin, "build"], {
+            cwd: posDir,
+            env,
+            encoding: "utf8",
+          });
+          assert.equal(
+            posBuild.status,
+            0,
+            `Positive astro build failed:\nSTDOUT:\n${posBuild.stdout}\nSTDERR:\n${posBuild.stderr}`,
+          );
+          ok("positive-astro-build", "real astro build exited 0 on combined tree");
+
+          const dist = path.join(posDir, "dist");
+
+          // Server import output check
+          const serverProbe = fs.readFileSync(path.join(dist, "server-config-probe.txt"), "utf8");
+          assert.match(serverProbe, /^server-ok:Suntory Shared PoC/);
+          ok("server-import-success", `suntory-theme/config allowed in server build (${serverProbe.trim()})`);
+
+          // Default index-export.json
+          const enIndexPath = path.join(dist, "index-export.json");
+          assert.equal(fs.existsSync(enIndexPath), true, "dist/index-export.json missing");
+          const enIndex = JSON.parse(fs.readFileSync(enIndexPath, "utf8"));
+          assert.equal(Array.isArray(enIndex), true, "dist/index-export.json must be a JSON array");
+          const enIds = enIndex.map((item) => item.declaredId);
+          assert.deepEqual(enIds, ["stable-identity", "hello"]);
+          ok("default-index-export", `dist/index-export.json declaredIds=${JSON.stringify(enIds)}`);
+
+          // Localized ja/index-export.json
+          const jaIndexPath = path.join(dist, "ja", "index-export.json");
+          assert.equal(fs.existsSync(jaIndexPath), true, "dist/ja/index-export.json missing");
+          const jaIndex = JSON.parse(fs.readFileSync(jaIndexPath, "utf8"));
+          assert.equal(Array.isArray(jaIndex), true, "dist/ja/index-export.json must be a JSON array");
+          const jaIds = jaIndex.map((item) => item.declaredId);
+          assert.deepEqual(jaIds, ["hello"]);
+          ok("localized-index-export", `dist/ja/index-export.json declaredIds=${JSON.stringify(jaIds)}`);
+
+          // JSON-LD present on public post, suppressed on noindex & unlisted posts
+          const helloHtml = fs.readFileSync(path.join(dist, "posts", "hello", "index.html"), "utf8");
+          const noindexHtml = fs.readFileSync(path.join(dist, "posts", "noindex", "index.html"), "utf8");
+          const unlistedHtml = fs.readFileSync(path.join(dist, "posts", "unlisted", "index.html"), "utf8");
+          assert.match(helloHtml, /<script type="application\/ld\+json">.*BlogPosting.*<\/script>/s);
+          assert.equal(noindexHtml.includes("application/ld+json"), false, "noindex post leaked JSON-LD");
+          assert.equal(unlistedHtml.includes("application/ld+json"), false, "unlisted post leaked JSON-LD");
+          ok("json-ld-suppression", "BlogPosting JSON-LD present on public post; absent on noindex and unlisted");
+
+          // OG tags on rendered HTML
+          for (const prop of ['property="og:title"', 'property="og:description"', 'property="og:type" content="article"', 'property="og:url"']) {
+            assert.equal(helloHtml.includes(prop), true, `Missing ${prop} on hello post`);
+          }
+          const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+          for (const prop of ['property="og:title"', 'property="og:description"', 'property="og:type" content="website"', 'property="og:url"']) {
+            assert.equal(homeHtml.includes(prop), true, `Missing ${prop} on home page`);
+          }
+          ok("og-tags-rendered", "og:title, og:description, og:type, og:url verified on article and website pages");
+
+          // Empty tag route absence
+          assert.equal(
+            fs.existsSync(path.join(dist, "tags", "ja-only", "index.html")),
+            false,
+            "Empty en tag route /tags/ja-only/ should not exist",
+          );
+          assert.equal(
+            fs.existsSync(path.join(dist, "ja", "tags", "ja-only", "index.html")),
+            true,
+            "Populated ja tag route /ja/tags/ja-only/ should exist",
+          );
+          ok("empty-tag-absence", "/tags/ja-only/ absent in en; /ja/tags/ja-only/ present in ja");
+
+          // Disabled-preview 404 via real astro preview
+          assert.equal(
+            fs.existsSync(path.join(dist, "posts", "private", "index.html")),
+            false,
+            "Private post must not be emitted in dist/",
+          );
+          const port = await getFreePort();
+          const preview = spawn(
+            process.execPath,
+            [astroBin, "preview", "--host", "127.0.0.1", "--port", String(port)],
+            { cwd: posDir, env, stdio: "pipe" },
+          );
+          try {
+            const baseUrl = `http://127.0.0.1:${port}`;
+            const homeRes = await waitForServer(`${baseUrl}/`);
+            assert.equal(homeRes.status, 200);
+            const servedHome = await homeRes.text();
+            assert.equal(servedHome.includes("/posts/private"), false);
+
+            const helloRes = await fetch(`${baseUrl}/posts/hello/`);
+            assert.equal(helloRes.status, 200);
+
+            const enExportRes = await fetch(`${baseUrl}/index-export.json`);
+            assert.equal(enExportRes.status, 200);
+            assert.deepEqual((await enExportRes.json()).map((i) => i.declaredId), ["stable-identity", "hello"]);
+
+            const jaExportRes = await fetch(`${baseUrl}/ja/index-export.json`);
+            assert.equal(jaExportRes.status, 200);
+            assert.deepEqual((await jaExportRes.json()).map((i) => i.declaredId), ["hello"]);
+
+            const privateRes = await fetch(`${baseUrl}/posts/private/`);
+            assert.equal(privateRes.status, 404);
+            ok("disabled-preview-404", "real astro preview returned 200 for public/exports and 404 for /posts/private/");
+          } finally {
+            await stopChild(preview);
+          }
+
+          // ================================================================
+          // 2. SEPARATE EXPECTED-NEGATIVE CLIENT-GRAPH BUILD
+          // ================================================================
+          const negDir = copyConsumer("negative-client");
+          const negAstroBin = path.join(negDir, "node_modules", "astro", "astro.js");
+          fs.writeFileSync(
+            path.join(negDir, "src", "pages", "client-boundary-probe.astro"),
+            [
+              "---",
+              "---",
+              "<html><body>",
+              "  <h1>Client boundary probe</h1>",
+              "  <script>",
+              '    import { loadSiteConfig } from "suntory-theme/config";',
+              "    console.log(typeof loadSiteConfig);",
+              "  </script>",
+              "</body></html>",
+            ].join("\n"),
+          );
+
+          const negBuild = spawnSync(process.execPath, [negAstroBin, "build"], {
+            cwd: negDir,
+            env,
+            encoding: "utf8",
+          });
+          const negOut = `${negBuild.stdout}\n${negBuild.stderr}`;
+          assert.notEqual(
+            negBuild.status,
+            0,
+            `Expected negative client-import build to FAIL, but it exited 0!\n${negOut}`,
+          );
+          assert.match(negOut, /CONFIG_CLIENT_IMPORT_BOUNDARY/);
+          assert.match(negOut, /boundary=server-only-config/);
+          assert.match(negOut, /import=suntory-theme\/config/);
+          ok(
+            "negative-client-boundary-build",
+            `real client import of suntory-theme/config rejected with exit=${negBuild.status} and CONFIG_CLIENT_IMPORT_BOUNDARY`,
+          );
+
+          console.log(`COMBINED_ASTRO_VALIDATION_SUMMARY ${passed}/${passed} passed`);
+          EOF
+
+          cd "$work"
+          node "$work/combined-astro-check.mjs"
