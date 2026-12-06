@@ -1,8 +1,13 @@
 #!/usr/bin/env node
 // Installed-package diagnostics CLI. Exit codes: 0 clean, 2 validation error, 64 bad args, 1 unexpected.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { ConfigError, loadSiteConfig } from "../src/config.js";
 import { assertContentTree } from "../src/content-tree.js";
+
+// OUT-0439: the validator needs the Astro-derived content schema. `astro sync` writes it;
+// validating without it would silently accept untyped content, so fail with an actionable hint.
+const GENERATED_SCHEMA = ".astro/content.d.ts";
 
 const USAGE = `Usage: suntory-theme validate [--root DIR] [--config FILE] [--json]
        suntory-theme --version`;
@@ -54,9 +59,20 @@ try {
     process.exit(0);
   }
   const config = loadSiteConfig({ root: options.root, configFile: options.configFile, env: process.env });
+  if (!existsSync(path.resolve(options.root, GENERATED_SCHEMA))) {
+    throw new ConfigError("CONFIG_SCHEMA_MISSING", {
+      file: GENERATED_SCHEMA,
+      path: "(generated schema)",
+      expected: "generated content schema",
+      receivedType: "absent",
+      fix: "run astro sync",
+    });
+  }
   const result = assertContentTree({ root: options.root, config });
-  if (options.json) console.log(JSON.stringify({ ok: true, files: result.files, ids: result.ids, warnings: result.warnings }));
-  else console.log(`ok: ${result.files} files, ${result.ids} ids${result.warnings.length ? `, ${result.warnings.length} warnings` : ""}`);
+  const warnings = [...(config.deprecations ?? []), ...result.warnings];
+  for (const deprecation of config.deprecations ?? []) console.error(deprecation);
+  if (options.json) console.log(JSON.stringify({ ok: true, files: result.files, ids: result.ids, warnings }));
+  else console.log(`ok: ${result.files} files, ${result.ids} ids${warnings.length ? `, ${warnings.length} warnings` : ""}`);
   process.exit(0);
 } catch (error) {
   const exitCode = error.exitCode ?? (error instanceof ConfigError || error.diagnostics ? 2 : 1);

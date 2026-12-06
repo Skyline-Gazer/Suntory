@@ -11,9 +11,11 @@ export interface SiteConfig {
   feeds: { limit: number };
   taxonomies: { tags: Record<string, TaxonomyTerm> };
   build: { instant?: string };
+  devPrivatePreview: boolean;
   root: string;
   configFile: string;
   buildInstant: string;
+  deprecations: string[];
 }
 
 export declare class ConfigError extends Error {
