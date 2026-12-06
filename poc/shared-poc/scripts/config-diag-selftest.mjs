@@ -246,6 +246,7 @@ function ensureHarnessDeps(themeDir = THEME_DIR, { silent = false } = {}) {
   const localAstroEntryExists = pathEntryExists(astroDir);
   const localAstroManifest = localAstroEntryExists ? readPackageManifest(astroDir) : null;
   const isExistingHarnessShim = localAstroManifest?.version === HARNESS_ASTRO_SHIM_VERSION;
+  const ancestorRealAstro = findRealAstro(themeDir);
 
   let astroZodSource = "real";
   if (localAstroEntryExists && !isExistingHarnessShim) {
@@ -254,6 +255,9 @@ function ensureHarnessDeps(themeDir = THEME_DIR, { silent = false } = {}) {
         `installed astro at ${astroDir} does not export ./zod; refusing to overwrite`,
       );
     }
+  } else if (ancestorRealAstro && !localAstroEntryExists && ancestorRealAstro.manifest?.exports?.["./zod"]) {
+    // Reuse ancestor real Astro without writing a ./zod-only shim into the checkout.
+    astroZodSource = "real-ancestor";
   } else {
     astroZodSource = "zod-v4";
     const zodSpec = "4.6.7"; // matches astro@7.4.13 dependencies.zod (^4.6.7)
@@ -331,14 +335,30 @@ function getFreePort() {
   });
 }
 
-async function waitForServer(url, timeoutMs = 15000) {
+async function waitForServer(url, { timeoutMs = 15000, child = null, expectBodySubstring = null } = {}) {
   const deadline = Date.now() + timeoutMs;
   let lastError;
   while (Date.now() < deadline) {
+    if (child && (child.exitCode !== null || child.signalCode !== null)) {
+      throw new Error(
+        `preview child exited early (code=${child.exitCode}, signal=${child.signalCode}) before ${url} was ready`,
+      );
+    }
     try {
       const response = await fetch(url);
-      if (response.status > 0) return response;
+      if (response.status > 0) {
+        if (expectBodySubstring) {
+          const text = await response.clone().text();
+          if (!text.includes(expectBodySubstring)) {
+            throw new Error(
+              `foreign response on ${url}: expected marker ${JSON.stringify(expectBodySubstring)}`,
+            );
+          }
+        }
+        return response;
+      }
     } catch (error) {
+      if (String(error?.message ?? "").startsWith("foreign response on")) throw error;
       lastError = error;
     }
     await new Promise((resolve) => setTimeout(resolve, 150));
@@ -451,9 +471,20 @@ function diagnosticOf(fn) {
   }
 }
 
+async function importThemeModule(subpath, fallbackRel) {
+  try {
+    return await import(subpath);
+  } catch (error) {
+    if (error?.code === "ERR_MODULE_NOT_FOUND") {
+      return await import(pathToFileURL(path.join(THEME_DIR, fallbackRel)).href);
+    }
+    throw error;
+  }
+}
+
 async function main() {
   ensureHarnessDeps();
-  const config = await import("suntory-theme/config");
+  const config = await importThemeModule("suntory-theme/config", "src/config.js");
   const { loadSiteConfig, publicProjection, ConfigError } = config;
 
   // ------------------------------------------------------------------ OUT-0488
@@ -515,6 +546,70 @@ async function main() {
     assert.equal(verdict.verdict, "FAIL");
     assert.equal(verdict.weakExitOnlyPassRejected, true);
     return "exit-code-only PASS is rejected by the strict assertion";
+  });
+
+  await check("OUT-0488-real-cli-and-astro-build-removed-keys", async () => {
+    const { siteDir, astroBin } = prepareConsumerSite();
+    const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: "1", SUNTORY_BUILD_INSTANT: "2026-12-01T00:00:00Z" };
+    try {
+      fs.appendFileSync(
+        path.join(siteDir, "suntory.config.yaml"),
+        "\nremoved:\n  music:\n    enable: true\n  gallery:\n    enable: true\n",
+      );
+      const cliRun = spawnSync(
+        process.execPath,
+        [path.join(THEME_DIR, "bin", "cli.mjs"), "validate"],
+        { cwd: siteDir, env, encoding: "utf8" },
+      );
+      const cliOut = `${cliRun.stdout}\n${cliRun.stderr}`;
+      assert.notEqual(cliRun.status, 0, "CLI validate must fail closed on removed keys");
+      assert.match(cliOut, /CONFIG_REMOVED_KEY/);
+      assert.match(cliOut, /removed\.music\.enable/);
+      assert.match(cliOut, /removed\.gallery\.enable/);
+
+      const buildRun = spawnSync(process.execPath, [astroBin, "build"], {
+        cwd: siteDir,
+        env,
+        encoding: "utf8",
+      });
+      const buildOut = `${buildRun.stdout}\n${buildRun.stderr}`;
+      assert.notEqual(buildRun.status, 0, "astro build must fail closed on removed keys");
+      assert.match(buildOut, /CONFIG_REMOVED_KEY/);
+      assert.match(buildOut, /removed\.music\.enable/);
+      assert.match(buildOut, /removed\.gallery\.enable/);
+      return "real CLI validate and real astro build fail closed naming both removed keys";
+    } finally {
+      fs.rmSync(siteDir, { recursive: true, force: true });
+    }
+  });
+
+  await check("OUT-0431-deprecated-invalid-values-keep-defaults", async () => {
+    const c2 = await loadC2Config();
+    for (const [label, loader] of [
+      ["C1", loadSiteConfig],
+      ["C2", c2.loadSiteConfig],
+    ]) {
+      const root1 = tempRoot();
+      writeConfig(root1, baseConfig('pageSize: ""\nfeedLimit: false\n'));
+      const loaded1 = loader({ root: root1 });
+      assert.equal(loaded1.archive.pageSize, 10, `${label} empty pageSize must keep default 10`);
+      assert.equal(loaded1.feeds.maxItems, 20, `${label} boolean feedLimit must keep default 20`);
+      assert.equal(loaded1.deprecations.length, 2, `${label} must still emit 2 deprecation warnings`);
+
+      const root2 = tempRoot();
+      writeConfig(root2, baseConfig("pageSize: -5\nfeedLimit: 0\n"));
+      const loaded2 = loader({ root: root2 });
+      assert.equal(loaded2.archive.pageSize, 10, `${label} negative pageSize must keep default 10`);
+      assert.equal(loaded2.feeds.maxItems, 20, `${label} zero feedLimit must keep default 20`);
+      assert.equal(loaded2.deprecations.length, 2, `${label} must still emit 2 deprecation warnings`);
+
+      const root3 = tempRoot();
+      writeConfig(root3, baseConfig("archive:\n  pageSize: 7\npageSize: 99\nfeeds:\n  maxItems: 12\nfeedLimit: 88\n"));
+      const loaded3 = loader({ root: root3 });
+      assert.equal(loaded3.archive.pageSize, 7, `${label} explicit archive.pageSize must win over deprecated pageSize`);
+      assert.equal(loaded3.feeds.maxItems, 12, `${label} explicit feeds.maxItems must win over deprecated feedLimit`);
+    }
+    return "C1+C2 ignore invalid/out-of-range deprecated aliases, keep defaults, emit warnings, and honor explicit canonical keys";
   });
 
   // ------------------------------------------------------------------ OUT-0431
@@ -723,7 +818,10 @@ async function main() {
         { cwd: siteDir, env, stdio: "pipe" },
       );
       const baseUrl = `http://127.0.0.1:${port}`;
-      const homeRes = await waitForServer(`${baseUrl}/`);
+      const homeRes = await waitForServer(`${baseUrl}/`, {
+        child: previewChild,
+        expectBodySubstring: "Suntory Shared PoC",
+      });
       assert.equal(homeRes.status, 200);
       const homeHtml = await homeRes.text();
       assert.equal(homeHtml.includes("/posts/private"), false);
@@ -766,7 +864,7 @@ async function main() {
     writeConfig(
       root,
       baseConfig(
-        "taxonomies:\n  tags:\n    ai:\n      slug: { en: ai }\n    ai-copy:\n      slug: { en: ai }\n",
+        "taxonomies:\n  tags:\n    alpha-topic:\n      slug: { en: shared-slug }\n    beta-topic:\n      slug: { en: shared-slug }\n",
       ),
     );
     assert.throws(
@@ -774,27 +872,28 @@ async function main() {
       (error) =>
         error instanceof ConfigError &&
         error.code === "CONFIG_TERM_SLUG_COLLISION" &&
-        error.message.includes("ai") &&
-        error.message.includes("ai-copy"),
+        error.message.includes("alpha-topic") &&
+        error.message.includes("beta-topic") &&
+        error.message.includes("shared-slug"),
     );
-    return "same-locale slug collision names both terms";
+    return "same-locale slug collision names both distinct owners and shared slug";
   });
 
   await check("OUT-0349-term-reserved-segment", () => {
     const root = tempRoot();
     writeConfig(
       root,
-      baseConfig("taxonomies:\n  tags:\n    reserved:\n      slug: { en: tags }\n"),
+      baseConfig("taxonomies:\n  tags:\n    topic-one:\n      slug: { en: tags }\n"),
     );
     assert.throws(
       () => loadSiteConfig({ root }),
       (error) =>
         error instanceof ConfigError &&
         error.code === "CONFIG_TERM_RESERVED" &&
-        error.message.includes("reserved") &&
+        error.message.includes("topic-one") &&
         error.message.includes("tags"),
     );
-    return "reserved term segment fails closed naming term and segment";
+    return "reserved term segment fails closed naming distinct term and reserved segment";
   });
 
   await check("OUT-0348-term-slug-fallback-collision", () => {
@@ -902,6 +1001,80 @@ async function main() {
       null,
     );
     return "astro:config:setup registers suntory-theme:server-only-config in vite.plugins";
+  });
+
+  await check("RH-33-query-bearing-client-import-rejected", async () => {
+    const boundary = await import(
+      pathToFileURL(path.join(THEME_DIR, "src", "server-boundary.js")).href
+    );
+    const plugin = boundary.suntoryConfigServerBoundary();
+    for (const spec of [
+      "suntory-theme/config?raw",
+      "suntory-theme/src/config.js?raw",
+      "suntory-theme/src/config?url",
+      "suntory-theme/config#fragment",
+    ]) {
+      assert.throws(
+        () => plugin.resolveId(spec, "src/pages/index.astro", { ssr: false }),
+        (error) =>
+          error.code === "CONFIG_CLIENT_IMPORT_BOUNDARY" &&
+          error.message.includes("server-only-config"),
+        `expected query/hash-bearing client import ${spec} to be rejected`,
+      );
+      assert.equal(
+        plugin.resolveId(spec, "src/pages/index.astro", { ssr: true }),
+        null,
+        `expected server-side import ${spec} to pass`,
+      );
+    }
+    return "query/hash-bearing client imports of config module fail closed";
+  });
+
+  await check("RH-33-real-astro-client-build-boundary", async () => {
+    const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: "1", SUNTORY_BUILD_INSTANT: "2026-12-01T00:00:00Z" };
+    // 1. Positive control: server-only import succeeds in real astro build
+    const pos = prepareConsumerSite();
+    try {
+      fs.writeFileSync(
+        path.join(pos.siteDir, "src", "pages", "server-probe.txt.ts"),
+        'import { loadSiteConfig } from "suntory-theme/config";\nexport function GET() { const c = loadSiteConfig({ root: process.cwd() }); return new Response(`ok:${c.site.title}`); }\n',
+      );
+      const posBuild = spawnSync(process.execPath, [pos.astroBin, "build"], {
+        cwd: pos.siteDir,
+        env,
+        encoding: "utf8",
+      });
+      assert.equal(posBuild.status, 0, `server-only import build failed: ${posBuild.stderr || posBuild.stdout}`);
+      assert.match(fs.readFileSync(path.join(pos.siteDir, "dist", "server-probe.txt"), "utf8"), /^ok:Suntory Shared PoC/);
+    } finally {
+      fs.rmSync(pos.siteDir, { recursive: true, force: true });
+    }
+
+    // 2. Negative controls: canonical and ?raw client imports fail closed in real astro build
+    for (const [label, spec] of [
+      ["canonical", "suntory-theme/config"],
+      ["query-raw", "suntory-theme/src/config.js?raw"],
+    ]) {
+      const neg = prepareConsumerSite();
+      try {
+        fs.writeFileSync(
+          path.join(neg.siteDir, "src", "pages", "client-probe.astro"),
+          `---\n---\n<html><body><script>import cfg from ${JSON.stringify(spec)}; console.log(cfg);</script></body></html>\n`,
+        );
+        const negBuild = spawnSync(process.execPath, [neg.astroBin, "build"], {
+          cwd: neg.siteDir,
+          env,
+          encoding: "utf8",
+        });
+        const out = `${negBuild.stdout}\n${negBuild.stderr}`;
+        assert.notEqual(negBuild.status, 0, `${label} client import (${spec}) must fail astro build`);
+        assert.match(out, /CONFIG_CLIENT_IMPORT_BOUNDARY/, `${label} missing CONFIG_CLIENT_IMPORT_BOUNDARY`);
+        assert.match(out, /boundary=server-only-config/, `${label} missing boundary=server-only-config`);
+      } finally {
+        fs.rmSync(neg.siteDir, { recursive: true, force: true });
+      }
+    }
+    return "real astro build verified server-only positive control and canonical + ?raw client-boundary rejection";
   });
 
   // ------------------------------------------------------------------ negative controls
