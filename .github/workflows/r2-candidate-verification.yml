@@ -38,31 +38,93 @@ jobs:
           test "$(git rev-parse HEAD^1)" = "$BASE_SHA"
           test "$(git rev-parse HEAD^2)" = "$CANDIDATE_SHA"
           printf 'base=%s\nhead=%s\nmerge=%s\n' "$BASE_SHA" "$CANDIDATE_SHA" "$(git rev-parse HEAD)"
-          case "$GITHUB_BASE_REF" in
-            ci/r2-candidate-verification-base)
-              allowed=(.github/workflows/r2-candidate-verification.yml) ;;
-            fix/r2-wp-tax-id-legacy)
-              allowed=(poc/shared-poc/theme/src/taxonomy.js poc/shared-poc/theme/src/content-tree.js poc/shared-poc/theme/src/identity.js poc/shared-poc/theme/src/collections.js poc/shared-poc/theme/src/collections.d.ts poc/shared-poc/theme/src/legacy.js poc/shared-poc/scripts/tax-id-legacy-selftest.mjs) ;;
-            fix/r2-wp-pagefind)
-              allowed=(poc/shared-poc/theme/src/search-pagefind.js poc/shared-poc/scripts/pagefind-selftest.mjs) ;;
-            fix/r2-wp-config-diag-sec)
-              allowed=(poc/shared-poc/theme/src/config.js poc/shared-poc/theme/src/config.d.ts poc/shared-poc/theme/bin/cli.mjs poc/shared-poc/theme/src/server-boundary.js poc/shared-poc/c2/overrides/src/config.js poc/shared-poc/c2/overrides/src/config.d.ts poc/shared-poc/scripts/config-diag-selftest.mjs) ;;
-            fix/r2-wp-surfaces-feeds-index)
-              allowed=(poc/shared-poc/theme/src/publication.js poc/shared-poc/theme/src/paths.js poc/shared-poc/theme/src/respond.js poc/shared-poc/theme/src/data.js poc/shared-poc/theme/src/views/** poc/shared-poc/theme/src/routes/default/index-export.json.js poc/shared-poc/theme/src/routes/locale/[locale]/index-export.json.js poc/shared-poc/c2/overrides/src/respond.js poc/shared-poc/scripts/surfaces-selftest.mjs) ;;
-            fix/r2-wp-attach-contain)
-              allowed=(poc/shared-poc/theme/src/attachments.js poc/shared-poc/scripts/attachments-selftest.mjs) ;;
-            *) echo "Unrecognized target" >&2; exit 1 ;;
-          esac
+          load_scope() {
+            allowed=()
+            view_prefix=""
+            case "$1" in
+              ci/r2-candidate-verification-base)
+                allowed=(.github/workflows/r2-candidate-verification.yml) ;;
+              fix/r2-wp-tax-id-legacy)
+                allowed=(poc/shared-poc/theme/src/taxonomy.js poc/shared-poc/theme/src/content-tree.js poc/shared-poc/theme/src/identity.js poc/shared-poc/theme/src/collections.js poc/shared-poc/theme/src/collections.d.ts poc/shared-poc/theme/src/legacy.js poc/shared-poc/scripts/tax-id-legacy-selftest.mjs) ;;
+              fix/r2-wp-pagefind)
+                allowed=(poc/shared-poc/theme/src/search-pagefind.js poc/shared-poc/scripts/pagefind-selftest.mjs) ;;
+              fix/r2-wp-config-diag-sec)
+                allowed=(poc/shared-poc/theme/src/config.js poc/shared-poc/theme/src/config.d.ts poc/shared-poc/theme/bin/cli.mjs poc/shared-poc/theme/src/server-boundary.js poc/shared-poc/c2/overrides/src/config.js poc/shared-poc/c2/overrides/src/config.d.ts poc/shared-poc/scripts/config-diag-selftest.mjs) ;;
+              fix/r2-wp-surfaces-feeds-index)
+                view_prefix="poc/shared-poc/theme/src/views"
+                allowed=(poc/shared-poc/theme/src/publication.js poc/shared-poc/theme/src/paths.js poc/shared-poc/theme/src/respond.js poc/shared-poc/theme/src/data.js poc/shared-poc/theme/src/routes/default/index-export.json.js "poc/shared-poc/theme/src/routes/locale/[locale]/index-export.json.js" poc/shared-poc/c2/overrides/src/respond.js poc/shared-poc/scripts/surfaces-selftest.mjs) ;;
+              fix/r2-wp-attach-contain)
+                allowed=(poc/shared-poc/theme/src/attachments.js poc/shared-poc/scripts/attachments-selftest.mjs) ;;
+              *) echo "Unrecognized target" >&2; return 1 ;;
+            esac
+          }
+          path_allowed() {
+            local path="$1" permitted
+            for permitted in "${allowed[@]}"; do
+              if [[ "$path" == "$permitted" ]]; then return 0; fi
+            done
+            if [[ -n "$view_prefix" && "$path" == "$view_prefix/"?* ]]; then return 0; fi
+            return 1
+          }
+          assert_allowed() {
+            if ! path_allowed "$1"; then printf 'Expected allowed: %q\n' "$1" >&2; return 1; fi
+          }
+          assert_rejected() {
+            if path_allowed "$1"; then printf 'Expected rejected: %q\n' "$1" >&2; return 1; fi
+          }
+          # Run these controls on every PR, including CI-only baseline PRs.
+          # Existing paths deliberately exercise Bash pathname expansion; deleted
+          # paths deliberately do not exist. The actual gate uses the same functions.
+          (
+            fixture="$(mktemp -d "$RUNNER_TEMP/r2-scope.XXXXXX")"
+            cd "$fixture"
+            mkdir -p poc/shared-poc/theme/src/views/partials \
+              "poc/shared-poc/theme/src/routes/locale/[locale]" \
+              poc/shared-poc/theme/src/routes/locale/l
+            touch poc/shared-poc/theme/src/views/Post.astro \
+              poc/shared-poc/theme/src/views/partials/RelatedPosts.astro \
+              "poc/shared-poc/theme/src/routes/locale/[locale]/index-export.json.js" \
+              poc/shared-poc/theme/src/routes/locale/l/index-export.json.js
+            load_scope fix/r2-wp-surfaces-feeds-index
+            assert_allowed poc/shared-poc/theme/src/views/Post.astro
+            assert_allowed poc/shared-poc/theme/src/views/partials/RelatedPosts.astro
+            assert_allowed poc/shared-poc/theme/src/views/Deleted.astro
+            assert_allowed poc/shared-poc/theme/src/views/partials/Deleted.astro
+            assert_allowed "poc/shared-poc/theme/src/routes/locale/[locale]/index-export.json.js"
+            assert_allowed poc/shared-poc/scripts/surfaces-selftest.mjs
+            assert_rejected poc/shared-poc/theme/src/routes/locale/l/index-export.json.js
+            assert_rejected poc/shared-poc/theme/src/views-other/Post.astro
+            assert_rejected poc/shared-poc/theme/src/views
+            assert_rejected poc/shared-poc/theme/src/identity.js
+            load_scope fix/r2-wp-config-diag-sec
+            assert_allowed poc/shared-poc/theme/src/config.js
+            assert_allowed poc/shared-poc/scripts/config-diag-selftest.mjs
+            assert_rejected poc/shared-poc/theme/src/views/Post.astro
+            assert_rejected poc/shared-poc/theme/src/attachments.js
+            load_scope fix/r2-wp-attach-contain
+            assert_allowed poc/shared-poc/theme/src/attachments.js
+            assert_allowed poc/shared-poc/scripts/attachments-selftest.mjs
+            assert_rejected poc/shared-poc/theme/src/config.js
+            assert_rejected poc/shared-poc/theme/src/views/Post.astro
+            load_scope fix/r2-wp-tax-id-legacy
+            assert_allowed poc/shared-poc/theme/src/identity.js
+            assert_allowed poc/shared-poc/scripts/tax-id-legacy-selftest.mjs
+            assert_rejected poc/shared-poc/theme/src/views/Post.astro
+            load_scope fix/r2-wp-pagefind
+            assert_allowed poc/shared-poc/theme/src/search-pagefind.js
+            assert_allowed poc/shared-poc/scripts/pagefind-selftest.mjs
+            assert_rejected poc/shared-poc/theme/src/identity.js
+            load_scope ci/r2-candidate-verification-base
+            assert_allowed .github/workflows/r2-candidate-verification.yml
+            assert_rejected poc/shared-poc/theme/src/config.js
+            if load_scope fix/r2-wp-unknown; then echo "Unknown target accepted" >&2; exit 1; fi
+            echo "All scope-gate positive and negative controls passed"
+          )
+          load_scope "$GITHUB_BASE_REF"
           git diff --name-only --no-renames -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/r2-changed-paths"
           test -s "$RUNNER_TEMP/r2-changed-paths"
           while IFS= read -r -d '' path; do
-            matched=false
-            for permitted in "${allowed[@]}"; do
-              if [[ "$permitted" == *"/**" ]]; then
-              if [[ "$path" == "${permitted%/**}"/* ]]; then matched=true; break; fi
-            elif [[ "$path" == "$permitted" ]]; then matched=true; break; fi
-            done
-            if [[ "$matched" != true ]]; then
+            if ! path_allowed "$path"; then
               printf 'Out of scope: %q\n' "$path" >&2
               exit 1
             fi
