@@ -1,0 +1,156 @@
+{
+  "workPackage": "B2-W5-SP07-INCR",
+  "targetBranch": "r2/sp-07-incr",
+  "executedAt": "2026-12-06T14:52:31.000Z",
+  "nodeVersion": "v24.22.3",
+  "dependencies": {
+    "suntory-theme": "0.0.0-poc.7",
+    "astro": "7.4.13"
+  },
+  "tarball": {
+    "name": "suntory-theme-0.0.0-poc.7.tgz",
+    "sha256": "361ea113b984089f810def63c69e30d498d5f793d1212a28bfc9c7684d18aef4",
+    "bytes": 49050,
+    "sourceRef": "origin/qualification/r2-qpkg-poc7@45aa07481ea0df21d04dd5ea98ef17d13d396f09"
+  },
+  "baselineRef": {
+    "workPackage": "B2-W4-SP07-BASE",
+    "branch": "origin/r2/sp-07-base-poc",
+    "commit": "7def0058649c60c23dfeb89c0d790a8943ffff93",
+    "cleanRun1WallMs": 112721,
+    "cleanRun2WallMs": 111529,
+    "fileCount": 657,
+    "l3DiffCount": 0
+  },
+  "buildInstant": "2026-01-01T00:00:00Z",
+  "fixture": {
+    "id": "OUT-0498-scale-300-incr",
+    "frontmatterContract": "E-R2-002-explicit-id",
+    "totalPosts": 300,
+    "enPosts": 200,
+    "jaPosts": 100,
+    "translationPairs": 100,
+    "pages": 1,
+    "archivePageSize": 10,
+    "feedsLimit": 20,
+    "dataStorePath": "node_modules/.astro/data-store.json"
+  },
+  "scenarios": {
+    "cold_base": {
+      "clean": true,
+      "wallMs": 8370,
+      "fileCount": 652,
+      "totalBytes": 1290637,
+      "manifestSha256": "9b666c274b959a8cd8abbb818497336b1ab7575ff4b60b0f4e7e434dbd6e08be",
+      "dataStoreBytesBefore": 0,
+      "dataStoreBytesAfter": 540285
+    },
+    "warm_noop": {
+      "clean": false,
+      "wallMs": 6998,
+      "speedupVsColdBase": 1.196,
+      "deltaMsVsColdBase": -1372,
+      "fileCount": 652,
+      "totalBytes": 1290637,
+      "manifestSha256": "9b666c274b959a8cd8abbb818497336b1ab7575ff4b60b0f4e7e434dbd6e08be",
+      "dataStoreBytesBefore": 540285,
+      "dataStoreBytesAfter": 540285,
+      "diffsVsColdBase": 0
+    },
+    "warm_body_edit": {
+      "clean": false,
+      "mutatedFile": "content/posts/post-001.md",
+      "wallMs": 7123,
+      "speedupVsPairedCold": 1.057,
+      "deltaMsVsPairedCold": -408,
+      "speedupVsColdBase": 1.175,
+      "fileCount": 652,
+      "totalBytes": 1290832,
+      "manifestSha256": "d503eae495aa7c94def3f0d8bc4679ac4bd3fe2eb9444a69c800ee0afa258602",
+      "dataStoreBytesBefore": 540285,
+      "dataStoreBytesAfter": 540430,
+      "changedFilesVsColdBase": 3,
+      "changedPaths": [
+        "llms-full.txt",
+        "posts/post-001.md",
+        "posts/post-001/index.html"
+      ],
+      "diffsVsColdBodyEdit": 0
+    },
+    "cold_body_edit": {
+      "clean": true,
+      "wallMs": 7531,
+      "fileCount": 652,
+      "totalBytes": 1290832,
+      "manifestSha256": "d503eae495aa7c94def3f0d8bc4679ac4bd3fe2eb9444a69c800ee0afa258602",
+      "dataStoreBytesBefore": 0,
+      "dataStoreBytesAfter": 540430
+    },
+    "warm_meta_edit": {
+      "clean": false,
+      "mutatedFile": "content/posts/post-002.md",
+      "wallMs": 7132,
+      "speedupVsPairedCold": 1.078,
+      "deltaMsVsPairedCold": -555,
+      "speedupVsColdBase": 1.174,
+      "fileCount": 652,
+      "totalBytes": 1293910,
+      "manifestSha256": "b8cf83d3470a019d6b797a8e4d7caed362f6c6b75c76f3317c769edac083a3c0",
+      "dataStoreBytesBefore": 540430,
+      "dataStoreBytesAfter": 540480,
+      "changedFilesVsColdBodyEdit": 109,
+      "changedDirectAndIndexSurfaces": [
+        "archive/index.html",
+        "atom.xml",
+        "index-export.json",
+        "index.html",
+        "llms-full.txt",
+        "llms.txt",
+        "posts/post-002/index.html",
+        "rss.xml",
+        "tags/ai/index.html",
+        "tags/cjk/index.html"
+      ],
+      "changedRelatedSiblingPostsCount": 99,
+      "diffsVsColdMetaEdit": 0
+    },
+    "cold_meta_edit": {
+      "clean": true,
+      "wallMs": 7687,
+      "fileCount": 652,
+      "totalBytes": 1293910,
+      "manifestSha256": "b8cf83d3470a019d6b797a8e4d7caed362f6c6b75c76f3317c769edac083a3c0",
+      "dataStoreBytesBefore": 0,
+      "dataStoreBytesAfter": 540480
+    }
+  },
+  "outputByExtension": {
+    ".html": { "count": 339, "bytes": 905169 },
+    ".md": { "count": 300, "bytes": 58800 },
+    ".xml": { "count": 6, "bytes": 137342 },
+    ".txt": { "count": 4, "bytes": 118090 },
+    ".json": { "count": 3, "bytes": 71236 }
+  },
+  "surfaceChecks": {
+    "bodyEdit": {
+      "postHtmlContainsSentinel": true,
+      "postMirrorContainsSentinel": true,
+      "llmsFullContainsSentinel": true
+    },
+    "metaEdit": {
+      "postHtmlContainsTitle": true,
+      "postHtmlUpdatedRelated": true,
+      "archiveContainsTitle": true,
+      "tagCjkContainsTitle": true,
+      "tagCjkContainsPost002Link": true,
+      "rssContainsTitle": true,
+      "atomContainsTitle": true,
+      "sitemapContainsPost002": true,
+      "sitemapContainsTagCjk": true,
+      "indexExportContainsTitle": true,
+      "indexExportPost002TitleMatch": true
+    }
+  },
+  "staleCacheBugCount": 0,
+  "gateAcceptance": "PASS"
+}
