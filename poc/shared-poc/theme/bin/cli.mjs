@@ -58,6 +58,7 @@ try {
     console.log(USAGE);
     process.exit(0);
   }
+  const config = loadSiteConfig({ root: options.root, configFile: options.configFile, env: process.env });
   if (!existsSync(path.resolve(options.root, GENERATED_SCHEMA))) {
     throw new ConfigError("CONFIG_SCHEMA_MISSING", {
       file: GENERATED_SCHEMA,
@@ -67,7 +68,6 @@ try {
       fix: "run astro sync",
     });
   }
-  const config = loadSiteConfig({ root: options.root, configFile: options.configFile, env: process.env });
   const result = assertContentTree({ root: options.root, config });
   const warnings = [...(config.deprecations ?? []), ...result.warnings];
   for (const deprecation of config.deprecations ?? []) console.error(deprecation);

@@ -41,7 +41,7 @@ const REMOVED_KEYS = [
 
 // Known deprecated keys (OUT-0431). They emit a structured WARN and never fail the build.
 const DEPRECATED_KEYS = [
-  { path: ["legacyComments"], label: "legacyComments", replacement: "features.comments", apply: false },
+  { path: ["legacyComments"], label: "legacyComments", replacement: null, apply: false },
   { path: ["pageSize"], label: "pageSize", replacement: "archive.pageSize", apply: true },
   { path: ["feedLimit"], label: "feedLimit", replacement: "feeds.limit", apply: true },
 ];
@@ -155,13 +155,15 @@ function extractDeprecations(raw, file) {
   for (const entry of DEPRECATED_KEYS) {
     if (!hasPath(raw, entry.path)) continue;
     const value = getPath(raw, entry.path);
-    if (entry.apply) {
+    if (entry.apply && value !== null && value !== undefined) {
       const replacement = entry.replacement.split(".");
       if (!hasPath(raw, replacement)) setPath(raw, replacement, value);
     }
     deletePath(raw, entry.path);
     deprecations.push(
-      `[CONFIG_DEPRECATED_KEY] file=${file} path=${entry.label} replacement=${entry.replacement} fix=rename ${entry.label} to ${entry.replacement}; the deprecated alias is accepted with a warning`,
+      entry.replacement
+        ? `[CONFIG_DEPRECATED_KEY] file=${file} path=${entry.label} replacement=${entry.replacement} fix=rename ${entry.label} to ${entry.replacement}; the deprecated alias is accepted with a warning`
+        : `[CONFIG_DEPRECATED_KEY] file=${file} path=${entry.label} replacement=none fix=remove ${entry.label}; the deprecated setting is ignored and accepted with a warning`,
     );
   }
   return deprecations;
@@ -268,7 +270,7 @@ export function loadSiteConfig({ root = process.cwd(), configFile = "suntory.con
 
   const slugOwners = new Map();
   for (const [termId, term] of Object.entries(config.taxonomies.tags)) {
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(termId)) {
+    if (!SLUG.test(termId)) {
       throw new ConfigError("CONFIG_TERM_ID", { file: configFile, path: `taxonomies.tags.${termId}`, expected: "lowercase kebab-case id", receivedType: "string", fix: "rename the term id" });
     }
     for (const [locale, slug] of Object.entries(term.slug)) {
@@ -278,26 +280,36 @@ export function loadSiteConfig({ root = process.cwd(), configFile = "suntory.con
       if (!SLUG.test(slug)) {
         throw new ConfigError("CONFIG_TERM_SLUG", { file: configFile, path: `taxonomies.tags.${termId}.slug.${locale}`, expected: "lowercase URL slug", receivedType: "string", fix: "use lowercase kebab-case" });
       }
-      if (RESERVED_TERM_SEGMENTS.has(slug)) {
+    }
+    for (const locale of config.locales.supported) {
+      const hasLocaleSlug = Object.hasOwn(term.slug, locale);
+      const hasDefaultSlug = Object.hasOwn(term.slug, config.locales.default);
+      const effectiveSlug = term.slug[locale] ?? term.slug[config.locales.default] ?? termId;
+      const slugPath = hasLocaleSlug
+        ? `taxonomies.tags.${termId}.slug.${locale}`
+        : hasDefaultSlug
+          ? `taxonomies.tags.${termId}.slug.${config.locales.default}`
+          : `taxonomies.tags.${termId}`;
+      if (RESERVED_TERM_SEGMENTS.has(effectiveSlug)) {
         throw new ConfigError("CONFIG_TERM_RESERVED", {
           file: configFile,
-          path: `taxonomies.tags.${termId}.slug.${locale}`,
+          path: slugPath,
           expected: "non-reserved route segment",
           receivedType: "string",
-          fix: `rename the ${termId} slug; ${slug} is a reserved route segment`,
-          detail: `term=${termId} segment=${slug}`,
+          fix: `rename the ${termId} slug; ${effectiveSlug} is a reserved route segment`,
+          detail: `term=${termId} segment=${effectiveSlug} locale=${locale}`,
         });
       }
-      const ownerKey = `${locale}\u0000${slug}`;
+      const ownerKey = `${locale}\u0000${effectiveSlug}`;
       const owner = slugOwners.get(ownerKey);
       if (owner !== undefined && owner !== termId) {
         throw new ConfigError("CONFIG_TERM_SLUG_COLLISION", {
           file: configFile,
-          path: `taxonomies.tags.${termId}.slug.${locale}`,
+          path: slugPath,
           expected: "unique slug per locale",
           receivedType: "string",
-          fix: `rename the slug for ${owner} or ${termId}; colliding terms [${owner},${termId}] share slug ${slug} in locale ${locale}`,
-          detail: `colliding terms [${owner},${termId}] slug=${slug} locale=${locale}`,
+          fix: `rename the slug for ${owner} or ${termId}; colliding terms [${owner},${termId}] share slug ${effectiveSlug} in locale ${locale}`,
+          detail: `colliding terms [${owner},${termId}] slug=${effectiveSlug} locale=${locale}`,
         });
       }
       slugOwners.set(ownerKey, termId);

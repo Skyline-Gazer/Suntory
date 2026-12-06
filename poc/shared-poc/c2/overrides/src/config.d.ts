@@ -15,7 +15,7 @@ export interface SiteConfig {
   root: string;
   configFile: string;
   buildInstant: string;
-  deprecations?: string[];
+  deprecations: string[];
 }
 
 export declare class ConfigError extends Error {
