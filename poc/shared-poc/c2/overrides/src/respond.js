@@ -9,7 +9,7 @@ import { esc } from "./xml.js";
 const XML = { "Content-Type": "application/xml; charset=utf-8" };
 const TEXT = { "Content-Type": "text/plain; charset=utf-8" };
 const MARKDOWN = { "Content-Type": "text/markdown; charset=utf-8" };
-const JSON = { "Content-Type": "application/json; charset=utf-8" };
+const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
 
 function instant(value, { endOfDay = false } = {}) {
   return parseInstant(value, { timeZone: config.site.timeZone, endOfDay });
@@ -172,7 +172,7 @@ export async function respond(kind, locale, params = {}) {
       return llmsFull(resolvedLocale, posts);
     case "index-export": {
       const records = indexExportForLocale(posts, resolvedLocale, config, (item) => absolute(postPath(item)));
-      return new Response(JSON.stringify(records), { headers: JSON });
+      return new Response(JSON.stringify(records), { headers: JSON_HEADERS });
     }
     case "mirror": {
       const item = posts.find((candidate) => candidate.identity.locale === resolvedLocale && candidate.identity.urlSlug === params.slug);
