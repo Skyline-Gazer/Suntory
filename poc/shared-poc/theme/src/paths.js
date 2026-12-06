@@ -1,6 +1,7 @@
 import config from "suntory-theme:public";
 import { loadPages, loadPosts, sortPosts } from "./data.js";
-import { termFor, termIdsOf } from "./taxonomy.js";
+import { listEligibleTermIds } from "./publication.js";
+import { termFor } from "./taxonomy.js";
 
 export function localePrefix(locale) {
   return locale === config.locales.default ? "" : `/${locale}`;
@@ -56,12 +57,7 @@ export async function htmlPaths(mode) {
       paths.push({ params: paramsFor(mode, locale, `posts/${item.identity.urlSlug}`), props: { kind: "post", item } });
     }
 
-    const termIds = new Set();
-    for (const item of posts) {
-      if (item.identity.locale !== locale || item.publication.html !== true) continue;
-      for (const termId of termIdsOf(item.entry)) termIds.add(termId);
-    }
-    for (const termId of [...termIds].sort()) {
+    for (const termId of listEligibleTermIds(posts, locale)) {
       const term = termFor(config, termId, locale);
       paths.push({ params: paramsFor(mode, locale, `tags/${term.slug}`), props: { kind: "tag", locale, termId } });
     }
@@ -93,6 +89,11 @@ export async function endpointPaths(mode, kind) {
           params: mode === "default" ? { slug: item.identity.urlSlug } : { locale, slug: item.identity.urlSlug },
         })),
     );
+  }
+  if (kind === "index-export") {
+    return localesFor(mode).map((locale) => ({
+      params: mode === "default" ? {} : { locale },
+    }));
   }
   return localesFor(mode).map((locale) => ({
     params: mode === "default" ? {} : { locale },
