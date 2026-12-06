@@ -362,11 +362,10 @@ async function main() {
     writeConfig(root, baseConfig("legacyComments: true\n"));
     const loaded = loadSiteConfig({ root });
     const joined = (loaded.deprecations ?? []).join("\n");
-    assert.match(
-      joined,
-      /\[CONFIG_DEPRECATED_KEY\].*path=legacyComments replacement=features\.comments/,
-    );
-    return "structured WARN names legacyComments -> features.comments";
+    assert.match(joined, /\[CONFIG_DEPRECATED_KEY\].*path=legacyComments replacement=none/);
+    assert.match(joined, /remove legacyComments/);
+    assert.equal(joined.includes("features.comments"), false);
+    return "structured WARN advises removing ignored legacyComments";
   });
 
   await check("OUT-0431-deprecated-pageSize-alias", () => {
@@ -376,6 +375,18 @@ async function main() {
     assert.equal(loaded.archive.pageSize, 7);
     assert.match((loaded.deprecations ?? []).join("\n"), /path=pageSize replacement=archive\.pageSize/);
     return "deprecated pageSize alias applied as archive.pageSize with WARN";
+  });
+
+  await check("OUT-0431-blank-legacy-aliases-use-defaults", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig("pageSize:\nfeedLimit:\n"));
+    const loaded = loadSiteConfig({ root });
+    assert.equal(loaded.archive.pageSize, 10);
+    assert.equal(loaded.feeds.limit, 20);
+    const joined = (loaded.deprecations ?? []).join("\n");
+    assert.match(joined, /path=pageSize replacement=archive\.pageSize/);
+    assert.match(joined, /path=feedLimit replacement=feeds\.limit/);
+    return "blank pageSize/feedLimit warn and keep numeric defaults";
   });
 
   await check("OUT-0431-cli-deprecated-exit0", () => {
@@ -396,6 +407,17 @@ async function main() {
     assert.equal(run.status, 2, `expected exit 2, got ${run.status}`);
     assert.match(run.stderr, /run astro sync/);
     return "exit 2 with 'run astro sync'";
+  });
+
+  await check("OUT-0439-config-error-precedes-missing-schema", () => {
+    const root = validSiteRoot();
+    fs.appendFileSync(path.join(root, "suntory.config.yaml"), "removed:\n  music:\n    enable: true\n");
+    const run = runCli(["validate", "--root", root]);
+    assert.equal(run.status, 2, `expected exit 2, got ${run.status}`);
+    assert.match(run.stderr, /CONFIG_REMOVED_KEY/);
+    assert.match(run.stderr, /removed\.music\.enable/);
+    assert.equal(run.stderr.includes("CONFIG_SCHEMA_MISSING"), false);
+    return "fresh checkout config error is reported before missing-schema hint";
   });
 
   await check("OUT-0439-schema-present-exit0", () => {
@@ -448,6 +470,62 @@ async function main() {
     return "opt-in still fail-closed in production";
   });
 
+  await check("OUT-0387-integration-and-publication-disabled-state", async () => {
+    const { default: suntoryTheme } = await import("suntory-theme");
+    const { publicationOf } = await import("suntory-theme/publication");
+    const privateEntry = {
+      data: { published: "2026-11-01T00:00:00Z", private: true },
+    };
+    const runSetup = (root, command) => {
+      let emitted;
+      const integration = suntoryTheme();
+      integration.hooks["astro:config:setup"]({
+        config: { site: "https://example.test/", base: "/", root: pathToFileURL(`${root}/`) },
+        command,
+        injectRoute() {},
+        updateConfig(update) {
+          for (const plugin of update?.vite?.plugins ?? []) {
+            if (plugin.name === "suntory-theme:public") {
+              const code = plugin.load("\0suntory-theme:public");
+              emitted = JSON.parse(code.replace(/^export default /, "").replace(/;$/, ""));
+            }
+          }
+        },
+        logger: { info() {}, warn() {} },
+      });
+      return emitted;
+    };
+    const rootOff = validSiteRoot();
+    const devOff = runSetup(rootOff, "dev");
+    assert.deepEqual(devOff.preview, { private: false });
+    const pubDevOff = publicationOf(privateEntry, devOff);
+    assert.equal(pubDevOff.html, false);
+    assert.equal(pubDevOff.list, false);
+    assert.equal(pubDevOff.feed, false);
+    assert.equal(pubDevOff.sitemap, false);
+
+    const rootOn = validSiteRoot();
+    fs.appendFileSync(path.join(rootOn, "suntory.config.yaml"), "devPrivatePreview: true\n");
+    for (const command of ["build", "preview"]) {
+      const prodProj = runSetup(rootOn, command);
+      assert.deepEqual(prodProj.preview, { private: false });
+      const pubProd = publicationOf(privateEntry, prodProj);
+      assert.equal(pubProd.html, false);
+      assert.equal(pubProd.list, false);
+      assert.equal(pubProd.feed, false);
+      assert.equal(pubProd.sitemap, false);
+      assert.equal(pubProd.search, false);
+    }
+    const devOn = runSetup(rootOn, "dev");
+    assert.deepEqual(devOn.preview, { private: true });
+    const pubDevOn = publicationOf(privateEntry, devOn);
+    assert.equal(pubDevOn.html, true);
+    assert.equal(pubDevOn.list, false);
+    assert.equal(pubDevOn.feed, false);
+    assert.equal(pubDevOn.sitemap, false);
+    return "integration + publicationOf enforce disabled/prod fail-closed and dev opt-in";
+  });
+
   // ------------------------------------------------------------------ OUT-0348/0349
   await check("OUT-0348-term-slug-collision", () => {
     const root = tempRoot();
@@ -483,6 +561,56 @@ async function main() {
         error.message.includes("tags"),
     );
     return "reserved term segment fails closed naming term and segment";
+  });
+
+  await check("OUT-0348-term-slug-fallback-collision", () => {
+    const root = tempRoot();
+    writeConfig(
+      root,
+      baseConfig(
+        "taxonomies:\n  tags:\n    machine-learning:\n      slug: { en: ai }\n    ai: {}\n",
+      ),
+    );
+    assert.throws(
+      () => loadSiteConfig({ root }),
+      (error) =>
+        error instanceof ConfigError &&
+        error.code === "CONFIG_TERM_SLUG_COLLISION" &&
+        error.message.includes("machine-learning") &&
+        error.message.includes("ai"),
+    );
+    return "term-ID fallback collision fails closed naming both terms";
+  });
+
+  await check("OUT-0348-term-slug-default-locale-fallback-collision", () => {
+    const root = tempRoot();
+    writeConfig(
+      root,
+      `site:\n  title: "Config Diagnostics"\n  timeZone: UTC\nlocales:\n  default: en\n  supported: [en, ja]\ntaxonomies:\n  tags:\n    alpha:\n      slug: { en: shared }\n    beta:\n      slug: { en: beta, ja: shared }\n`,
+    );
+    assert.throws(
+      () => loadSiteConfig({ root }),
+      (error) =>
+        error instanceof ConfigError &&
+        error.code === "CONFIG_TERM_SLUG_COLLISION" &&
+        error.message.includes("alpha") &&
+        error.message.includes("beta") &&
+        error.message.includes("ja"),
+    );
+    return "default-locale fallback collision in secondary locale fails closed";
+  });
+
+  await check("OUT-0349-term-id-fallback-reserved", () => {
+    const root = tempRoot();
+    writeConfig(root, baseConfig("taxonomies:\n  tags:\n    admin: {}\n"));
+    assert.throws(
+      () => loadSiteConfig({ root }),
+      (error) =>
+        error instanceof ConfigError &&
+        error.code === "CONFIG_TERM_RESERVED" &&
+        error.message.includes("admin"),
+    );
+    return "reserved term-ID fallback fails closed naming term";
   });
 
   // ------------------------------------------------------------------ RH-33
@@ -531,14 +659,21 @@ async function main() {
     const root = tempRoot();
     writeConfig(root, baseConfig());
     const secret = "SECRET_ENV_VALUE_9f3c";
-    const loaded = loadSiteConfig({ root, env: { ...process.env, SUNTORY_SECRET_TOKEN: secret } });
-    const projection = publicProjection(loaded, {
-      site: "https://example.test/",
-      base: "/",
-      isProd: true,
-    });
-    assert.equal(JSON.stringify(projection).includes(secret), false);
-    return "secret env value never reaches publicProjection";
+    const prior = process.env.SUNTORY_SECRET_TOKEN;
+    process.env.SUNTORY_SECRET_TOKEN = secret;
+    try {
+      const loaded = loadSiteConfig({ root });
+      const projection = publicProjection(loaded, {
+        site: "https://example.test/",
+        base: "/",
+        isProd: true,
+      });
+      assert.equal(JSON.stringify(projection).includes(secret), false);
+    } finally {
+      if (prior === undefined) delete process.env.SUNTORY_SECRET_TOKEN;
+      else process.env.SUNTORY_SECRET_TOKEN = prior;
+    }
+    return "process.env secret value never reaches publicProjection";
   });
 
   // ------------------------------------------------------------------ C2 override parity
@@ -559,11 +694,32 @@ async function main() {
     const root = tempRoot();
     writeConfig(root, baseConfig("legacyComments: true\n"));
     const loaded = c2.loadSiteConfig({ root });
-    assert.match(
-      (loaded.deprecations ?? []).join("\n"),
-      /\[CONFIG_DEPRECATED_KEY\].*path=legacyComments replacement=features\.comments/,
-    );
-    return "C2 override warns with the replacement";
+    const joined = (loaded.deprecations ?? []).join("\n");
+    assert.match(joined, /\[CONFIG_DEPRECATED_KEY\].*path=legacyComments replacement=none/);
+    assert.equal(joined.includes("features.comments"), false);
+    return "C2 override warns to remove ignored legacyComments";
+  });
+
+  await check("PARITY-C2-feedLimit-single-warning", async () => {
+    const c2 = await loadC2Config();
+    const root = tempRoot();
+    writeConfig(root, baseConfig("feedLimit: 15\n"));
+    const loaded = c2.loadSiteConfig({ root });
+    assert.equal(loaded.feeds.maxItems, 15);
+    assert.equal(loaded.deprecations.length, 1);
+    assert.match(loaded.deprecations[0], /path=feedLimit replacement=feeds\.maxItems/);
+    return "C2 feedLimit maps directly to feeds.maxItems with one canonical warning";
+  });
+
+  await check("PARITY-C2-blank-legacy-aliases", async () => {
+    const c2 = await loadC2Config();
+    const root = tempRoot();
+    writeConfig(root, baseConfig("pageSize:\nfeedLimit:\n"));
+    const loaded = c2.loadSiteConfig({ root });
+    assert.equal(loaded.archive.pageSize, 10);
+    assert.equal(loaded.feeds.maxItems, 20);
+    assert.equal(loaded.deprecations.length, 2);
+    return "C2 blank pageSize/feedLimit warn and keep defaults";
   });
 
   await check("PARITY-C2-prod-fail-closed", async () => {
@@ -614,6 +770,31 @@ async function main() {
         error.message.includes("tags"),
     );
     return "C2 override rejects the reserved segment";
+  });
+
+  await check("PARITY-C2-tax-fallback-collision-and-reserved", async () => {
+    const c2 = await loadC2Config();
+    const root1 = tempRoot();
+    writeConfig(
+      root1,
+      baseConfig(
+        "taxonomies:\n  tags:\n    machine-learning:\n      slug: { en: ai }\n    ai: {}\n",
+      ),
+    );
+    assert.throws(
+      () => c2.loadSiteConfig({ root: root1 }),
+      (error) =>
+        error.code === "CONFIG_TERM_SLUG_COLLISION" &&
+        error.message.includes("machine-learning") &&
+        error.message.includes("ai"),
+    );
+    const root2 = tempRoot();
+    writeConfig(root2, baseConfig("taxonomies:\n  tags:\n    admin: {}\n"));
+    assert.throws(
+      () => c2.loadSiteConfig({ root: root2 }),
+      (error) => error.code === "CONFIG_TERM_RESERVED" && error.message.includes("admin"),
+    );
+    return "C2 override rejects fallback slug collisions and reserved term IDs";
   });
 
   const reportIndex = process.argv.indexOf("--report");
