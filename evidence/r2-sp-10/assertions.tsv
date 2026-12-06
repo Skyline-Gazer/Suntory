@@ -1,0 +1,7 @@
+id	status	detail
+sp10-build-with-restricted-and-legacy-gallery-quarantine	PASS	astro build exit=0 with OUT-0361 LEGACY_GALLERY_QUARANTINE warning
+sp10-qsp-v7-secret-leak-scan-all-built-surfaces	PASS	scanned 39/40 built files (html/xml/txt/md/json/_pagefind); 0 leaks across 8 canaries; 0 restricted routes
+sp10-icr-od-05-option-a-eligible-copied-private-draft-zero-bytes	PASS	eligible posts/hero-bundle/photo.png copied; private & draft bundles copied 0 bytes
+sp10-icr-od-05-traversal-encoded-symlink-escape-rejected	PASS	traversal, percent-encoded escape, absolute path, escaping symlink (CONTENT_SYMLINK + ATTACHMENT_SYMLINK_ESCAPE), and symlinked root (ATTACHMENT_SYMLINK_ROOT) all rejected fail-closed with 0 bytes written
+sp10-OUT-0361-legacy-password-and-encrypt-fail-closed	PASS	legacy password metadata and :::encrypt body both fail closed with LEGACY_ENCRYPTED_FAIL_CLOSED
+sp10-OUT-0387-devPrivatePreview-default-off-and-prod-fail-closed	PASS	devPrivatePreview defaults false; opt-in active in dev only; prod astro build fails closed with 0 private leaks
