@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
   candidate:
@@ -31,7 +30,6 @@ jobs:
         id: verify
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
           HEAD_REF: ${{ github.head_ref }}
@@ -78,9 +76,14 @@ jobs:
           assert_rejected() {
             if path_allowed "$1"; then printf 'Expected rejected: %q\n' "$1" >&2; return 1; fi
           }
-          # Authorized by Owner Decision OD-09 / OD-16 / OD-17 (Issue #15 #7451707179, #7452503948).
+          # Authorized by Owner Decision OD-09 / OD-16 / OD-17 (Issue #15 #7451707179, #7452503948)
+          # and personal-project governance simplification (Issue #15 #7452810245).
           # Relies on active Ruleset 28852022 ("Suntory Verified - R2 CI Baseline") protecting
-          # ci/r2-candidate-verification-base (PR + 1 approval + last-push approval + bypass_actors=[]).
+          # ci/r2-candidate-verification-base (PR + R2 candidate tests + bypass_actors=[]).
+          # Residual risk (explicitly accepted under single-owner personal-repo model):
+          # GitHub Actions pull_request workflows execute from the PR merge commit and are not
+          # an untrusted-contributor tamper-proof boundary; Owner merge control and canonical
+          # baseline freeze during propagation are the authoritative safeguards.
           is_baseline_propagation_eligible() {
             local base_ref="$1" head_ref="$2" head_repo="$3" base_repo="$4" paths_file="$5"
             case "$base_ref" in
@@ -177,23 +180,13 @@ jobs:
           )
           git diff --name-only --no-renames -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/r2-changed-paths"
           test -s "$RUNNER_TEMP/r2-changed-paths"
-          verify_approved_live_baseline_tip() {
-            local candidate_sha="$1"
-            local live_tip pr_num approvals
-            live_tip="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/ci/r2-candidate-verification-base" --jq '.object.sha')"
-            [[ -n "$live_tip" && "$candidate_sha" == "$live_tip" ]] || return 1
-            pr_num="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${candidate_sha}/pulls" --jq '[.[] | select(.base.ref == "ci/r2-candidate-verification-base" and .merged_at != null and .merge_commit_sha == "'"$candidate_sha"'")][0].number // empty')"
-            [[ -n "$pr_num" ]] || return 1
-            approvals="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${pr_num}/reviews" --jq '[.[] | select(.state == "APPROVED")] | length')"
-            [[ "${approvals:-0}" -ge 1 ]]
-          }
           if is_baseline_propagation_eligible "$GITHUB_BASE_REF" "$HEAD_REF" "$HEAD_REPO" "$BASE_REPO" "$RUNNER_TEMP/r2-changed-paths" \
             && git merge-base --is-ancestor "$BASE_SHA" "$CANDIDATE_SHA" \
-            && verify_approved_live_baseline_tip "$CANDIDATE_SHA"; then
-            # Requires live exact tip of ci/r2-candidate-verification-base (protected by Ruleset 28852022),
-            # merged via an APPROVED PR, workflow-only diff, and protected target PR merge under Ruleset 28763463.
+            && test "$CANDIDATE_SHA" = "$(git rev-parse refs/remotes/origin/ci/r2-candidate-verification-base)"; then
+            # Pure local-git check (no API pagination/retry surface): exact canonical tip match,
+            # fast-forward ancestry, workflow-only diff, protected by Rulesets 28852022 & 28763463.
             echo "baseline_propagation=true" >> "$GITHUB_OUTPUT"
-            echo "Verified PR-mediated CI baseline propagation from live approved ci/r2-candidate-verification-base tip"
+            echo "Verified PR-mediated CI baseline propagation from ci/r2-candidate-verification-base tip"
           else
             echo "baseline_propagation=false" >> "$GITHUB_OUTPUT"
             load_scope "$GITHUB_BASE_REF"
