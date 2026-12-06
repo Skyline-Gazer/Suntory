@@ -1,0 +1,16 @@
+id	status	detail
+sp05-tarball-integrity	PASS	poc.7.tgz verified sha256=361ea113b984 size=49050B
+sp05-out-0389-rss-atom-urn-identity	PASS	en(3) & ja(2) feed items emit E-R2-002 urn:post:<id>:<locale> in RSS <guid isPermaLink="false"> and Atom <id>
+sp05-out-0408-slug-rename-stability	PASS	slug rename identity-one -> identity-two updated <link> while keeping RSS <guid> and Atom <id> = urn:post:stable-identity:en (OUT-0408)
+sp05-out-0409-locale-scoped-isolation	PASS	en and ja feeds strictly isolated with locale-suffixed URNs (OUT-0409)
+sp05-out-0049-conflict-history-preserved	PASS	E-R2-002 v1.1 (THEB-40) resolution of OUT-0049 verified: explicit id only, legacy declaredId ignored, URN replaces URL GUID
+sp05-neg-01-missing-explicit-id	PASS	feed-eligible post without id: rejected with FEED_DECLARED_ID_MISSING
+sp05-neg-02-legacy-declaredId-rejected	PASS	legacy declaredId: without explicit id: rejected with FEED_DECLARED_ID_MISSING
+sp05-neg-03-whitespace-only-id	PASS	whitespace-only id rejected with FEED_DECLARED_ID_MISSING
+sp05-neg-04-surrounding-whitespace-id	PASS	surrounding whitespace in id rejected with FEED_URN_INVALID (declaredId_has_surrounding_whitespace)
+sp05-neg-05-unescaped-colon-id	PASS	unescaped colon in id rejected with FEED_URN_INVALID (unescaped_colon_in_declaredId)
+sp05-neg-06-invalid-percent-encoding	PASS	invalid percent encoding bad%2Gid rejected with FEED_URN_INVALID (invalid_pct_encoding_in_declaredId)
+sp05-neg-07-forbidden-chars-in-id	PASS	forbidden unencoded chars (' ', '?') in id rejected with FEED_URN_INVALID
+sp05-neg-08-same-locale-exact-collision	PASS	same-locale exact id collision rejected with FEED_URN_COLLISION (OUT-0414)
+sp05-neg-09-pct-equivalence-collision	PASS	percent-encoding equivalence collision (item%2Fone vs item%2fone) rejected with FEED_URN_COLLISION (OUT-0414)
+sp05-neg-10-nonpublic-excluded-from-feeds	PASS	all 6 non-public states (draft/private/unlisted/noindex/scheduled/expired) absent from en+ja RSS and Atom feeds
