@@ -63,7 +63,7 @@ function provisionThemeYaml() {
 provisionThemeYaml();
 
 const { assertContentTree } = await import("../theme/src/content-tree.js");
-const { buildFeedUrn, canonicalLocale, decodePctNormalized, diagSafe, feedEligibleData, identityOf } = await import(
+const { assertFeedIdentitiesUnique, buildFeedUrn, canonicalLocale, decodePctNormalized, diagSafe, feedEligibleData, identityOf } = await import(
 	"suntory-theme/identity",
 );
 const { termFor } = await import("suntory-theme/taxonomy");
@@ -101,9 +101,11 @@ assertEq("feed urn non-default locale", buildFeedUrn("hello", "ja").urn, "urn:po
 assertEq("locale lowercases", buildFeedUrn("x", "en-US").urn, "urn:post:x:en-us");
 assertEq("pct hex uppercases on build", buildFeedUrn("a%3ab", "en").urn, "urn:post:a%3Ab:en");
 assertEq("pct-encoded slash allowed", buildFeedUrn("repo%2Fpost", "en").urn, "urn:post:repo%2Fpost:en");
-if (buildFeedUrn("repo/post", "en").error !== "declaredId_contains_forbidden_unencoded_chars") {
-	failCase("raw slash rejected by E-R2-002 NSS", buildFeedUrn("repo/post", "en"));
-} else pass("raw slash rejected by E-R2-002 NSS");
+assertEq("RFC 8141 raw slash allowed", buildFeedUrn("repo/post-1", "en").urn, "urn:post:repo/post-1:en");
+assertEq("raw slash and pct-encoded slash collide on decode", decodePctNormalized("repo/post-1"), decodePctNormalized("repo%2Fpost-1"));
+if (buildFeedUrn("bad id", "en").error !== "declaredId_contains_forbidden_unencoded_chars") {
+	failCase("unencoded space rejected by RFC 8141 NSS", buildFeedUrn("bad id", "en"));
+} else pass("unencoded space rejected by RFC 8141 NSS");
 if (buildFeedUrn("", "en").error !== "missing_declaredId") failCase("missing id", buildFeedUrn("", "en"));
 else pass("missing id");
 if (buildFeedUrn("bad:id", "en").error !== "unescaped_colon_in_declaredId") failCase("colon id", buildFeedUrn("bad:id", "en"));
@@ -118,6 +120,39 @@ for (const bad of ["en-a", "en-u-a", "en-12", "en--US", "en-", "en_US", "12-en",
 }
 assertEq("locale region lowercases", buildFeedUrn("x", "zh-CN").urn, "urn:post:x:zh-cn");
 assertEq("valid BCP-47 extension accepted", buildFeedUrn("x", "en-US-u-ca-gregory").urn, "urn:post:x:en-us-u-ca-gregory");
+for (const gf of ["en-gb-oed", "EN-GB-OED", "sgn-be-fr", "i-klingon", "zh-hakka"]) {
+	assertEq(`grandfathered BCP-47 locale ${gf} accepted`, buildFeedUrn("hello", gf).urn, `urn:post:hello:${gf.toLowerCase()}`);
+}
+
+// Snapshot-level feed identity collision check (prevents post-setup edit bypass)
+if (typeof assertFeedIdentitiesUnique !== "function") {
+	failCase("assertFeedIdentitiesUnique exported", typeof assertFeedIdentitiesUnique);
+} else {
+	try {
+		assertFeedIdentitiesUnique(
+			[
+				{ id: "a::a", data: { id: "repo/post-1", published: "2020-01-01" } },
+				{ id: "b::b", data: { id: "repo%2Fpost-1", published: "2020-01-02" } },
+			],
+			config,
+		);
+		failCase("snapshot feed collision rejected", "expected throw");
+	} catch (error) {
+		if (!String(error.message).includes("FEED_URN_COLLISION")) {
+			failCase("snapshot feed collision code", error.message);
+		} else {
+			pass("snapshot feed collision rejected with FEED_URN_COLLISION");
+		}
+	}
+	assertFeedIdentitiesUnique(
+		[
+			{ id: "a::a", data: { id: "repo/post-1", published: "2020-01-01" } },
+			{ id: "ja/a::a", data: { id: "repo/post-1", published: "2020-01-02" } },
+		],
+		config,
+	);
+	pass("snapshot feed uniqueness allows same id across distinct locales");
+}
 assertEq("private-use locale accepted", canonicalLocale("en-x-private").normalized, "en-x-private");
 
 // Review finding 4: surrounding whitespace is invalid input, not silently rewritten;
@@ -545,6 +580,67 @@ try {
 	const message = String(error.message);
 	if (!message.includes("CONTENT_RESERVED_SLUG") || !message.includes("reserved=")) failCase("reserved diagnostic", message);
 	else pass("reserved slug full list");
+}
+
+// Finding 3: draft/unpublished free tag sharing slug with published registered tag must NOT block production build
+const draftTagDir = fs.mkdtempSync(path.join(os.tmpdir(), "tax-draft-tag-"));
+try {
+	fs.mkdirSync(path.join(draftTagDir, "content/posts"), { recursive: true });
+	fs.writeFileSync(
+		path.join(draftTagDir, "content/posts/pub.md"),
+		'---\ntitle: Pub\npublished: "2020-01-01"\nid: pub-1\ntags: [poc]\n---\nbody\n',
+	);
+	fs.writeFileSync(
+		path.join(draftTagDir, "content/posts/draft.md"),
+		'---\ntitle: Draft\npublished: "2020-01-02"\ndraft: true\ntags: [PoC]\n---\nbody\n',
+	);
+	assertContentTree({
+		root: draftTagDir,
+		config: {
+			...config,
+			root: draftTagDir,
+			content: { root: "content", posts: "content/posts", pages: "content/pages" },
+		},
+	});
+	pass("draft free tag colliding with published registered tag does not block production build");
+} catch (error) {
+	failCase("draft free tag should not block production build", error.message);
+} finally {
+	fs.rmSync(draftTagDir, { recursive: true, force: true });
+}
+
+// Finding 4: normalized locale folders (JA/ vs ja/) must derive the same locale and catch tag collisions
+const normLocaleDir = fs.mkdtempSync(path.join(os.tmpdir(), "tax-norm-locale-"));
+try {
+	fs.mkdirSync(path.join(normLocaleDir, "content/posts/JA"), { recursive: true });
+	fs.mkdirSync(path.join(normLocaleDir, "content/posts/ja"), { recursive: true });
+	fs.writeFileSync(
+		path.join(normLocaleDir, "content/posts/JA/guide.md"),
+		'---\ntitle: Guide\npublished: "2020-01-01"\nid: g-1\ntags: [Hello]\n---\nbody\n',
+	);
+	fs.writeFileSync(
+		path.join(normLocaleDir, "content/posts/ja/events.md"),
+		'---\ntitle: Events\npublished: "2020-01-02"\nid: e-1\ntags: [hello]\n---\nbody\n',
+	);
+	try {
+		assertContentTree({
+			root: normLocaleDir,
+			config: {
+				...config,
+				root: normLocaleDir,
+				content: { root: "content", posts: "content/posts", pages: "content/pages" },
+			},
+		});
+		failCase("normalized JA/ vs ja/ tag collision should fail", "unexpected pass");
+	} catch (error) {
+		if (!String(error.message).includes("TAXONOMY_IMPLICIT_TAG_COLLISION") || !String(error.message).includes("locale=ja")) {
+			failCase("normalized JA/ vs ja/ tag collision diagnostic", error.message);
+		} else {
+			pass("normalized JA/ vs ja/ locale folder tag collision caught in locale=ja");
+		}
+	}
+} finally {
+	fs.rmSync(normLocaleDir, { recursive: true, force: true });
 }
 
 process.exit(fail ? 1 : 0);
