@@ -64,9 +64,9 @@ provisionThemeYaml();
 
 const { assertContentTree } = await import("../theme/src/content-tree.js");
 const { assertFeedIdentitiesUnique, buildFeedUrn, canonicalLocale, decodePctNormalized, diagSafe, feedEligibleData, identityOf } = await import(
-	"suntory-theme/identity",
+	"../theme/src/identity.js",
 );
-const { termFor } = await import("suntory-theme/taxonomy");
+const { termFor } = await import("../theme/src/taxonomy.js");
 
 const config = {
 	root: pocRoot,
@@ -663,5 +663,11 @@ try {
 } finally {
 	fs.rmSync(normLocaleDir, { recursive: true, force: true });
 }
+
+// --- CodeRabbit BCP-47 edge cases (RFC 5646 §2.1 & §2.2.9) ---
+assertEq("private-use-only BCP-47 tag x-private accepted", canonicalLocale("x-private").normalized, "x-private");
+assertEq("private-use-only BCP-47 feed URN", buildFeedUrn("hello", "x-private").urn, "urn:post:hello:x-private");
+assertEq("repeated variant subtag sl-rozaj-rozaj rejected", canonicalLocale("sl-rozaj-rozaj").code, 4);
+assertEq("repeated extension singleton en-a-foo-a-bar rejected", canonicalLocale("en-a-foo-a-bar").code, 4);
 
 process.exit(fail ? 1 : 0);
