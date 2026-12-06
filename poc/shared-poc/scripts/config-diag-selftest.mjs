@@ -585,29 +585,32 @@ async function main() {
 
   await check("OUT-0431-deprecated-invalid-values-keep-defaults", async () => {
     const c2 = await loadC2Config();
-    for (const [label, loader] of [
-      ["C1", loadSiteConfig],
-      ["C2", c2.loadSiteConfig],
+    for (const [label, loader, feedKey] of [
+      ["C1", loadSiteConfig, "limit"],
+      ["C2", c2.loadSiteConfig, "maxItems"],
     ]) {
       const root1 = tempRoot();
       writeConfig(root1, baseConfig('pageSize: ""\nfeedLimit: false\n'));
       const loaded1 = loader({ root: root1 });
       assert.equal(loaded1.archive.pageSize, 10, `${label} empty pageSize must keep default 10`);
-      assert.equal(loaded1.feeds.maxItems, 20, `${label} boolean feedLimit must keep default 20`);
+      assert.equal(loaded1.feeds[feedKey], 20, `${label} boolean feedLimit must keep default 20`);
       assert.equal(loaded1.deprecations.length, 2, `${label} must still emit 2 deprecation warnings`);
 
       const root2 = tempRoot();
       writeConfig(root2, baseConfig("pageSize: -5\nfeedLimit: 0\n"));
       const loaded2 = loader({ root: root2 });
       assert.equal(loaded2.archive.pageSize, 10, `${label} negative pageSize must keep default 10`);
-      assert.equal(loaded2.feeds.maxItems, 20, `${label} zero feedLimit must keep default 20`);
+      assert.equal(loaded2.feeds[feedKey], 20, `${label} zero feedLimit must keep default 20`);
       assert.equal(loaded2.deprecations.length, 2, `${label} must still emit 2 deprecation warnings`);
 
       const root3 = tempRoot();
-      writeConfig(root3, baseConfig("archive:\n  pageSize: 7\npageSize: 99\nfeeds:\n  maxItems: 12\nfeedLimit: 88\n"));
+      writeConfig(
+        root3,
+        baseConfig(`archive:\n  pageSize: 7\npageSize: 99\nfeeds:\n  ${feedKey}: 12\nfeedLimit: 88\n`),
+      );
       const loaded3 = loader({ root: root3 });
       assert.equal(loaded3.archive.pageSize, 7, `${label} explicit archive.pageSize must win over deprecated pageSize`);
-      assert.equal(loaded3.feeds.maxItems, 12, `${label} explicit feeds.maxItems must win over deprecated feedLimit`);
+      assert.equal(loaded3.feeds[feedKey], 12, `${label} explicit feeds.${feedKey} must win over deprecated feedLimit`);
     }
     return "C1+C2 ignore invalid/out-of-range deprecated aliases, keep defaults, emit warnings, and honor explicit canonical keys";
   });
