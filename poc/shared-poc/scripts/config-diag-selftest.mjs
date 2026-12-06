@@ -875,6 +875,35 @@ async function main() {
     return "server-side import passes the boundary";
   });
 
+  await check("RH-33-integration-registers-vite-boundary", async () => {
+    const { default: suntoryTheme } = await import("suntory-theme");
+    const root = validSiteRoot();
+    const plugins = [];
+    suntoryTheme().hooks["astro:config:setup"]({
+      config: { site: "https://example.test/", base: "/", root: pathToFileURL(`${root}/`) },
+      command: "build",
+      injectRoute() {},
+      updateConfig(update) {
+        plugins.push(...(update?.vite?.plugins ?? []));
+      },
+      logger: { info() {}, warn() {} },
+    });
+    const guard = plugins.find((plugin) => plugin?.name === "suntory-theme:server-only-config");
+    assert.ok(guard, "expected suntory-theme:server-only-config Vite plugin to be registered");
+    assert.throws(
+      () => guard.resolveId("suntory-theme/config", "src/client/widget.js", { ssr: false }),
+      (error) =>
+        error.code === "CONFIG_CLIENT_IMPORT_BOUNDARY" &&
+        error.message.includes("suntory-theme/config") &&
+        error.message.includes("server-only-config"),
+    );
+    assert.equal(
+      guard.resolveId("suntory-theme/config", "src/pages/index.astro", { ssr: true }),
+      null,
+    );
+    return "astro:config:setup registers suntory-theme:server-only-config in vite.plugins";
+  });
+
   // ------------------------------------------------------------------ negative controls
   await check("NEG-unknown-key-redacted", () => {
     const root = tempRoot();
