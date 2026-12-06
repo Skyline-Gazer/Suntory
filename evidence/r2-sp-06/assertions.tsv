@@ -1,0 +1,11 @@
+id	status	detail
+sp06-tarball-poc7-provenance	PASS	poc.7.tgz sha256=361ea113b984 bytes=49050 version=0.0.0-poc.7
+sp06-consumer-build-exit-0	PASS	astro build exit=0 dist_files=39
+sp06-llms-txt-en-and-ja	PASS	llms.txt(581B) ja/llms.txt(306B) public-only
+sp06-llms-full-txt-en-and-ja	PASS	llms-full.txt(621B) ja/llms-full.txt(202B) public-only
+sp06-markdown-mirror-strips-containers-preserves-prose-and-fences	PASS	::: containers & leaf directives stripped; inner prose, ::1, fenced code preserved; restricted mirrors absent
+sp06-og-and-jsonld-public-post	PASS	public post emits og:title/description/type=article/url and BlogPosting JSON-LD
+sp06-jsonld-suppressed-on-noindex-and-unlisted	PASS	noindex & unlisted HTML exist with noindex robots meta and zero application/ld+json
+sp06-index-export-json-default-and-locale	PASS	en=4 records [cjk,directives-demo,hello,stable-identity]; ja=2 records [hello,ja-solo]
+sp06-OUT-0049-conflict-history-and-uniform-feed-urn	PASS	RSS/Atom emit urn:post:<id>:<locale>; uniformFeedUrn removed; missing id fails closed (FEED_DECLARED_ID_MISSING)
+sp06-OUT-0266-fail-closed-reserved-and-duplicate	PASS	reserved slug (CONTENT_RESERVED_SLUG) and duplicate route (CONTENT_DUPLICATE_ID) fail closed
