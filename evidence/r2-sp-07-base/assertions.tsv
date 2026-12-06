@@ -1,0 +1,11 @@
+id	status	detail
+sp07-base-tarball-provenance	PASS	suntory-theme-0.0.0-poc.7.tgz sha256=361ea113b984089f810def63c69e30d498d5f793d1212a28bfc9c7684d18aef4 bytes=49050 origin/qualification/r2-qpkg-poc7@45aa07481ea0df21d04dd5ea98ef17d13d396f09
+sp07-base-scale300-fixture-out0498	PASS	300 multilingual posts (200 en + 100 ja, 100 translation pairs, 1 page), E-R2-002 explicit id frontmatter
+sp07-base-clean-build-run1	PASS	wallMs=112721 files=657 bytes=1753625 SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z
+sp07-base-clean-build-run2	PASS	wallMs=111529 files=657 bytes=1753625 SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z
+sp07-base-determinism-l1-pathset	PASS	657/657 sorted relative paths identical across Run 1 and Run 2
+sp07-base-determinism-l2-semantic-clock	PASS	0 wall-clock date leaks across HTML/XML/JSON/TXT/MD under SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z
+sp07-base-determinism-l3-byte-for-byte	PASS	657/657 files byte-identical (0 diffs); manifestSha256=8e942de478f54f2b4f588553783778d741c25c017821c448e6b50dc0f17158cf
+OUT-0425	CANDIDATE	Incremental rebuild contract deferred to W5 SP-07-INCR; no premature ICR-OD-08 adjudication
+OUT-0426	CANDIDATE	Incremental determinism/invalidation contract deferred to W5 SP-07-INCR; no premature ICR-OD-08 adjudication
+GATE_ACCEPTANCE	PASS	SP-07-BASE binding rows passed (L1/L2/L3 determinism verified on OUT-0498 scale-300 against frozen poc.7.tgz)
