@@ -4,7 +4,7 @@ Use existing GitHub Issue/Project/PR and delivery evidence where possible. These
 
 ## Project Progress Report
 - Snapshot UTC/SGT and actual source/readback times; last-known data labelled.
-- Released packages N; accepted among N (`ACCEPTED_PENDING_CLOSEOUT` / `DONE`); not accepted (`IN_PROGRESS` / `IN_REVIEW` / `BLOCKED` / `HOLD`); `CANCELLED` / `SUPERSEDED` separately; `DRAFT` / held / unreleased separately. Define denominator consistently, avoid duplicate statuses and unsupported completion percentages.
+- Released packages N; accepted among N (`ACCEPTED_PENDING_CLOSEOUT` / `DONE`); released but not accepted (including a WP placed on `HOLD` after release); released `CANCELLED` / `SUPERSEDED` separately; unreleased work separately, including pre-release `HOLD`, with unreleased cancellations reported separately. Define denominator consistently, avoid duplicate statuses and unsupported completion percentages.
 - New accepted deliverables since prior report (WP, actual SHA/artifact, CI/QA/merge evidence).
 - Critical dependency frontier; active WP, accountable Harness, actual run vs Issue status, PR/head/base, outstanding gates, next action.
 - Material risks/issues/changes/resource pressure/config drift, impact and owner; only genuine Owner decisions.

@@ -7,7 +7,7 @@
 按 **`SK-02`** 仅构建三份核心 Role Skills（General Contractor、Contractor、Independent Supervisor），多名合格 Agent 可复用同一角色 Skill，不新增常驻专家或监控角色。按 **`SK-04` / `SK-05`**：角色 Skill 是可重复使用的方法和执行清单，不是强制安全控制；优先 Multica native per-agent Workspace Skills 与 Harness 原生注入，不默认自建分发器/适配器；使用经复核的固定内容版本和 digest 防止未授权刷新漂移；把硬边界和任务入口放在常驻 Agent Instructions，具体流程放 Skill，GitHub/权限/实际证据负责强制执行。参见 [Skills](https://multica.ai/docs/skills)、[providers](https://multica.ai/docs/providers)。
 
 - **渐进式上下文披露（`SK-03` Progressive Disclosure）**：常规工作包执行默认仅加载对应角色的简洁 Role Skill + Git 固定的 WP 合同（Tier 1 紧凑合同或 Tier 2 正式合同）+ 现行仓库规则（`AGENTS.md` / `rules/quality.md` / `rules/safety.md`），以引用代替复制治理规则，不要求每次工作包加载全部 14 章治理规范；仅在遇到例外、CR、跨包冲突或需要查阅细则时按需引用完整规范章节。无论上下文加载策略如何，所有硬性安全、质量与授权约束始终生效。
-- 共享引用现行 AGENTS.md、quality/safety rules、已批准 V3 文档及 WP 合同固定版本；不重复复制冲突的要求。
+- 规则来源随工作范围固定在合同中。产品工作以章 00 §2、§4 的 `dev` 基线为例（`4b9519372c18311b7a09ed38feff980aeff5d714` 的 `AGENTS.md`、`rules/quality.md`、`rules/safety.md`、`docs/README.md`）；实际发包须读回适用 `dev` 版本并登记完整 SHA 和路径。过程文档采用 `audit-and-analysis@2d3be761df75c10dbc72c2dbb0c8573941d47c70` 的范围基线、章 00 §2 所列 `main:rules/project-rules.md` §13（本轮记录为 `923da07e4b897c3b0040c3647809bf9b6f302f09`，使用时记录完整适用 SHA 和路径）及 #42 的固定授权记录。已批准的 V3 文档、模板与 WP 合同均以确切 Git 版本引用；无法确认规则来源时先核实。
 - **三态独立核验（`SK-05`）**：必须明确调用相关 Skill 的 trigger；实际 Runtime 可能自行选择是否加载。严格区分 `BOUND`（实际绑定至 Agent ID）、`DELIVERED`（实际 Run 接收到正确版本）与 `APPLIED`（执行中存在实际使用证据）三态（当前均为运行态 `NOT_VERIFIED`，本轮不制作、绑定或激活实机 Skill）；文件存在或未验证不等于合规使用。
 - 不预设固定模型 slug、预算、内层 worker 数量。区分 Multica 外层选择 Harness/合约责任人与 Harness 内层自行分配模型；适用 QA 能力及权限是独立验收条件，而非默认限制分包内部。
 - 方案只给出 Skill 候选内容合同，实际可导入包、路径、运行配置与绑定按章 11 经复审后制作/验证；本章不是可直接运行的配置。
@@ -22,8 +22,8 @@
 1. 把目标拆为独立可验收 WP，定义 scope/排除、接口/依赖、验收 oracle 和资源/权限。
 2. 与独立 QA 批量复核 DoR 合同部分；满足实际释放条件后以单协调人串行登记/发包，确认实际 run。
 3. 不干预内层 PLAN、workers、普通 CI/review repair。只协调真正跨包、合同、资源、安全或恢复例外。
-4. 核验独立 QA、实际准入、适用授权、实际合并/交付和后验结果；按证据释放依赖。
-5. 收敛 Issue/Project/Multica，安全 archive/cleanup，输出真实 delta progress/closeout receipt。
+4. 核验独立 QA、实际准入、适用授权、实际合并/交付和后验结果；仅按冻结合同的就绪条件释放 accepted-input 依赖。完整 DoD 依赖继续阻塞，直到执行步骤 5 后取得 G5b 实际读回回执。
+5. 收敛 Issue/Project/Multica，安全 archive/cleanup，输出真实 delta progress/closeout receipt。先通过 G5a，再依法执行终态转换并取得 G5b 实际读回；之后才可评估并释放满足条件的完整 DoD 依赖。
 
 **结果：** 固定合同链接、WP binding、DoR/dispatch、真实风险/变更、验收/收敛和报告证据。**禁止：** 细粒度派发、自己批准 scope/spend/merge、重复启动、把 QA 或 CI 未证实标 PASS、由 GC 作为独立 QA 自审自己实施的成果。
 

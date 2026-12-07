@@ -47,7 +47,7 @@ G5a 验证允许关闭的业务/证据/安全与转换前状态健全性条件�
 
 C 汇报真实里程碑：开工、可恢复 checkpoint/实质成果、提交 QA、真实阻塞、返工结论、terminal；不用每条内部指令/commit/Review Comment 通知 GC。按 `OD-V3-04` 与 `NW-04`，长工作包的 liveness 优先用现有 GitHub/Multica 事实按需查看，不设 24/7 报告 SLA、强制心跳、常驻监控服务或常驻报告 agent。
 
-GC 项目报告（按 Owner 请求、约定 cadence、重大风险/决策或真实交付变化）：固定 snapshot 时刻/来源；已发包（报告范围内实际已释放 WP 总数，含已取消的历史释放）、已接受（含待收尾与已 Done 拆分）、尚未接受的已释放活跃/阻塞/待验收、已释放后取消/替代、未释放/held 分列；不得重复计数，未释放的取消另列。若采用排除取消的净交付分母，必须同时给出总释放数、取消数和口径；不能把已取消计成已交付，不能以 Agent 自报百分比代替需求证据；关键依赖路径和下一可交付成果；每个活跃/阻塞 WP 的 owner、actual run vs status、PR/head/base、CI/QA/merge、关键失败原因/下一动作、真正 Owner decision；风险/资源/配置变化与清理欠账、与上次相比的 delta。未知数据标 NOT_VERIFIED/last-known，不虚构 ETA。长篇日报不是生产任务。
+GC 项目报告（按 Owner 请求、约定 cadence、重大风险/决策或真实交付变化）：固定 snapshot 时刻/来源；已发包（报告范围内实际已释放 WP 总数，含已取消的历史释放）、已接受（含待收尾与已 Done 拆分）、尚未接受的已释放活跃/阻塞/待验收（含释放后进入 `HOLD`）、已释放后取消/替代、未释放（含释放前 `HOLD`）分列；不得重复计数，未释放的取消另列。若采用排除取消的净交付分母，必须同时给出总释放数、取消数和口径；不能把已取消计成已交付，不能以 Agent 自报百分比代替需求证据；关键依赖路径和下一可交付成果；每个活跃/阻塞 WP 的 owner、actual run vs status、PR/head/base、CI/QA/merge、关键失败原因/下一动作、真正 Owner decision；风险/资源/配置变化与清理欠账、与上次相比的 delta。未知数据标 NOT_VERIFIED/last-known，不虚构 ETA。长篇日报不是生产任务。
 
 ## 5. Closeout receipt
 
