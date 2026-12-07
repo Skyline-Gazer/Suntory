@@ -1,0 +1,11 @@
+id	status	detail
+sp09-final-tarball-identity	PASS	suntory-theme-0.0.0-poc.9.tgz sha256=896ed2d009e50f25c33ca9bdc7b755914387d0804d1331c17ac9912d93fd8410 (49225 B) verified immutable
+sp09-final-static-build-css-vt-zero-js	PASS	37 dist files (18 HTML); 18/18 emit @view-transition + reduced-motion guard; built CSS=293B raw / 152B gz (<=1024B budget); 0 B router JS; 0 executable <script> tags
+sp09-final-dev-build-parity	PASS	astro dev served 5/5 routes HTTP 200 with @view-transition + reduced-motion CSS (style_source=inline); 100% dev/build parity
+sp09-final-subpath-base-blog	PASS	base="/blog" built 18 HTML pages; 74 internal links all prefixed with /blog/; 18/18 canonicals prefixed; 18/18 @view-transition CSS inline; 0 broken root-absolute stylesheets
+sp09-final-chromium-view-transition-cssom	PASS	@view-transition { navigation: auto; } active in document.styleSheets across all 10 visited routes in Chromium 159.0.8154.6
+sp09-final-chromium-9-nav-cycles-metadata-sync	PASS	9 navigation cycles verified (avg 73.97ms, max 146.8ms — non-CWV cycle duration); 100% <head> sync (canonical, og:url, robots, hreflang, JSON-LD); 0 console/page errors; 0 script requests
+sp09-final-chromium-history-scroll-a11y	PASS	Back/Forward (/ja/ <-> /ja/archive/) verified; forward scroll reset 600px -> 0px; landmarks (<header>,<nav>,<main>,<h1>) & keyboard Tab focus verified
+sp09-final-spa-persistent-shell	N/A_BY_DESIGN	Per ICR-OD-10 = D (CSS-only cross-document @view-transition), window.swup=undefined and window.__MPA_MARKER cleared on navigation; no persistent SPA DOM/JS shell by design (binding/security gates NOT waived)
+sp09-final-chromium-reduced-motion	PASS	prefers-reduced-motion: reduce matched & @view-transition { navigation: none; } verified across 5 routes; 0 animation/console/page errors; 0 script requests
+sp09-final-progressive-pure-mpa-fallback	PASS	Simulated unsupported browser (@view-transition stripped + JS disabled): 8 routes, canonicals, link clicks, and Back/Forward history work identically with 0 JS dependency
