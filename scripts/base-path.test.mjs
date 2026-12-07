@@ -27,24 +27,31 @@ function withBaseUrl(base, fn) {
 	}
 }
 
-function runAstroBuild(baseUrl) {
+function runAstroBuild(baseUrl, context) {
+	const output = mkdtempSync(path.join(repoRoot, "node_modules", ".suntory-base-path-"));
+	context.after(() => rmSync(output, { recursive: true, force: true }));
 	const env = { ...process.env };
 	if (baseUrl === undefined) {
 		delete env.BASE_URL;
 	} else {
 		env.BASE_URL = baseUrl;
 	}
-	const result = spawnSync("pnpm", ["exec", "astro", "build", "--force"], {
-		cwd: repoRoot,
-		env,
-		encoding: "utf-8",
-		shell: process.platform === "win32",
-	});
+	const result = spawnSync(
+		"pnpm",
+		["exec", "astro", "build", "--force", "--outDir", output],
+		{
+			cwd: repoRoot,
+			env,
+			encoding: "utf-8",
+			shell: process.platform === "win32",
+		},
+	);
 	assert.equal(
 		result.status,
 		0,
 		`astro build failed for BASE_URL=${baseUrl ?? "(unset)"}:\n${result.stdout}\n${result.stderr}`,
 	);
+	return output;
 }
 
 test("url-utils: joinUrl, url(), external passthrough, canonical URLs, and isArticleDetailPage", () => {
@@ -177,25 +184,22 @@ test("feed-utils retains sanitize-html (SD-02)", () => {
 	assert.match(feedUtilsSource, /sanitizeHtml\(/);
 });
 
-test("built artifacts under BASE_URL=/ allow /_astro/ and emit root-prefixed discovery/feed URLs", () => {
-	runAstroBuild("/");
+test("built artifacts under BASE_URL=/ allow /_astro/ and emit root-prefixed discovery/feed URLs", (context) => {
+	const output = runAstroBuild("/", context);
 
-	const robots = readFileSync(
-		path.join(repoRoot, "dist", "robots.txt"),
-		"utf-8",
-	);
+	const robots = readFileSync(path.join(output, "robots.txt"), "utf-8");
 	assert.doesNotMatch(robots, /Disallow:\s*\/_astro\//);
 	assert.match(robots, /^Disallow:\s*\/archive\/\?tag=/m);
 	assert.match(robots, /^Sitemap:\s*https?:\/\/[^/\s]+\/sitemap-index\.xml$/m);
 
-	const rss = readFileSync(path.join(repoRoot, "dist", "rss.xml"), "utf-8");
+	const rss = readFileSync(path.join(output, "rss.xml"), "utf-8");
 	assert.match(rss, /<channel>[\s\S]*?<link>https?:\/\/[^/<\s]+\/<\/link>/);
 	assert.match(
 		rss,
 		/<item>[\s\S]*?<link>https?:\/\/[^/<\s]+\/posts\/[^<\s]+<\/link>/,
 	);
 
-	const atom = readFileSync(path.join(repoRoot, "dist", "atom.xml"), "utf-8");
+	const atom = readFileSync(path.join(output, "atom.xml"), "utf-8");
 	assert.match(atom, /<id>https?:\/\/[^/<\s]+\/<\/id>/);
 	assert.match(
 		atom,
@@ -206,10 +210,7 @@ test("built artifacts under BASE_URL=/ allow /_astro/ and emit root-prefixed dis
 		/<entry>[\s\S]*?<link rel="alternate" href="https?:\/\/[^/<\s]+\/posts\/[^"\s]+"\/>/,
 	);
 
-	const indexHtml = readFileSync(
-		path.join(repoRoot, "dist", "index.html"),
-		"utf-8",
-	);
+	const indexHtml = readFileSync(path.join(output, "index.html"), "utf-8");
 	assert.match(
 		indexHtml,
 		/<link[^>]+rel="alternate"[^>]+type="application\/rss\+xml"[^>]+href="https?:\/\/[^/"\s]+\/rss\.xml"/,
@@ -220,13 +221,10 @@ test("built artifacts under BASE_URL=/ allow /_astro/ and emit root-prefixed dis
 	);
 });
 
-test("built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discovery/feed/sitemap URLs with /blog/", () => {
-	runAstroBuild("/blog/");
+test("built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discovery/feed/sitemap URLs with /blog/", (context) => {
+	const output = runAstroBuild("/blog/", context);
 
-	const robots = readFileSync(
-		path.join(repoRoot, "dist", "robots.txt"),
-		"utf-8",
-	);
+	const robots = readFileSync(path.join(output, "robots.txt"), "utf-8");
 	assert.doesNotMatch(robots, /Disallow:\s*.*\/_astro\//);
 	assert.match(robots, /^Disallow:\s*\/blog\/archive\/\?tag=/m);
 	assert.match(robots, /^Disallow:\s*\/blog\/archive\/\?category=/m);
@@ -236,7 +234,7 @@ test("built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discov
 		/^Sitemap:\s*https?:\/\/[^/\s]+\/blog\/sitemap-index\.xml$/m,
 	);
 
-	const rss = readFileSync(path.join(repoRoot, "dist", "rss.xml"), "utf-8");
+	const rss = readFileSync(path.join(output, "rss.xml"), "utf-8");
 	assert.match(
 		rss,
 		/<channel>[\s\S]*?<link>https?:\/\/[^/<\s]+\/blog\/<\/link>/,
@@ -253,7 +251,7 @@ test("built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discov
 		);
 	}
 
-	const atom = readFileSync(path.join(repoRoot, "dist", "atom.xml"), "utf-8");
+	const atom = readFileSync(path.join(output, "atom.xml"), "utf-8");
 	assert.match(atom, /<id>https?:\/\/[^/<\s]+\/blog\/<\/id>/);
 	assert.match(
 		atom,
@@ -278,10 +276,7 @@ test("built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discov
 		);
 	}
 
-	const indexHtml = readFileSync(
-		path.join(repoRoot, "dist", "index.html"),
-		"utf-8",
-	);
+	const indexHtml = readFileSync(path.join(output, "index.html"), "utf-8");
 	assert.match(
 		indexHtml,
 		/<link[^>]+rel="alternate"[^>]+type="application\/rss\+xml"[^>]+href="https?:\/\/[^/"\s]+\/blog\/rss\.xml"/,
@@ -291,15 +286,12 @@ test("built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discov
 		/<link[^>]+rel="alternate"[^>]+type="application\/atom\+xml"[^>]+href="https?:\/\/[^/"\s]+\/blog\/atom\.xml"/,
 	);
 
-	const rssHtml = readFileSync(
-		path.join(repoRoot, "dist", "rss", "index.html"),
-		"utf-8",
-	);
+	const rssHtml = readFileSync(path.join(output, "rss", "index.html"), "utf-8");
 	assert.match(rssHtml, /data-url="https?:\/\/[^/"\s]+\/blog\/rss\.xml"/);
 	assert.match(rssHtml, /href="\/blog\/posts\/[^"]+"/);
 
 	const atomHtml = readFileSync(
-		path.join(repoRoot, "dist", "atom", "index.html"),
+		path.join(output, "atom", "index.html"),
 		"utf-8",
 	);
 	assert.match(atomHtml, /data-url="https?:\/\/[^/"\s]+\/blog\/atom\.xml"/);
