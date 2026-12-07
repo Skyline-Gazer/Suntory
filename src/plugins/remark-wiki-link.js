@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { slug } from "github-slugger";
 import matter from "gray-matter";
 import { getApiUrlList, processCoverImageSync } from "../utils/image-utils";
+import { joinUrl } from "../utils/url-utils";
 
 const POSTS_DIR = fileURLToPath(new URL("../content/posts/", import.meta.url));
 const MARKDOWN_EXTENSION = /\.(?:md|mdx|markdown)$/i;
@@ -55,7 +56,11 @@ function createPostUrl(contentPath) {
 		.map((segment) => encodeURIComponent(segment))
 		.join("/");
 
-	return `/posts/${encodedPath ? `${encodedPath}/` : ""}`;
+	return joinUrl(
+		"",
+		process.env.BASE_URL || "/",
+		`/posts/${encodedPath ? `${encodedPath}/` : ""}`,
+	);
 }
 
 /**
