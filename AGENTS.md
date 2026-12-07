@@ -32,6 +32,18 @@ These requirements apply to every human or agent acting on this project, includi
 
 Use the least ceremony that satisfies these rules: one issue or task contract can carry the requirement, scope, dependencies, test plan and evidence. For the architectural rationale and historical case, see [historical recovery-architecture case study](case-studies/n7-requirement-driven-architecture.md) (outside the current-product documentation scope; not a source of mandatory rules).
 
+## Proportionality and anti-over-engineering (mandatory)
+
+Suntory is a single-maintainer Astro blog/theme, not an enterprise platform. Deliver the smallest complete solution that satisfies the approved SPEC, acceptance criteria, security, licensing, and maintenance needs.
+
+- Prefer existing native features, standard tooling, built-in capabilities, existing code and tests, and simple local solutions. Do not build custom infrastructure or introduce dependencies, services, abstractions, frameworks, orchestration layers, or speculative extensibility without a demonstrated requirement that the simpler option cannot satisfy.
+- Do not turn implementation details into new product requirements. Defaults, demo content and placeholders are utilities, not separate design projects. For example, a locally generated plain-color placeholder is sufficient when only a legally safe default image is required.
+- Keep planning, documentation, coordination, evidence and approval proportional to risk. Reuse one issue/PR and existing evidence where sufficient; no redundant reports, templates, research phases, test frameworks, review loops, approval gates or permanent monitoring for routine work. Do not repeatedly request authorization already granted.
+- Executors own their implementation plan, tools and internal execution within the assigned scope. Fix verified defects with the smallest correct change under existing authority; coordinate shared write paths and escalate only material SPEC changes, genuine risks or decisions outside delegated authority. Continue unrelated eligible work.
+- A reviewer must reject unnecessary complexity and test or governance work that does not trace to a real requirement or failure mode. When alternatives exist, prefer the simplest one that meets the same acceptance criteria. Explain material trade-offs briefly in the existing task record, not a separate mandatory document.
+
+This rule does not waive TDD for behavior changes, applicable independent verification, security/licensing, existing required checks, write-scope coordination, or protected-operation authorization. Do not add a new gate solely to enforce this rule.
+
 ## Project Structure & Module Organization
 
 Main source code lives in `src/`: routes in `src/pages`, layouts in `src/layouts`, reusable UI in `src/components` (domains: `analytics/`, `comment/`, `common/`, `controls/`, `features/`, `layout/`, `misc/`, `pages/`, `widget/`), styles in `src/styles`, content in `src/content`, helpers in `src/utils`, Markdown/HTML plugins in `src/plugins`, workers in `src/workers`, site configuration in `src/config` with matching type definitions in `src/types`. Static files belong in `public`, source-managed images in `src/assets`, build-time automation in `scripts`. Prefer imports from `@/config` and the path aliases defined in `tsconfig.json` (`@components/*`, `@assets/*`, `@constants/*`, `@utils/*`, `@i18n/*`, `@layouts/*`, `@/*`).
