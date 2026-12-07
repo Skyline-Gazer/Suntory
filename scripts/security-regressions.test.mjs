@@ -640,7 +640,7 @@ test("SEC-R11-04: new-post quotes YAML title/slug and blocks URL-encoded travers
 		const percentResult = run([percentName]);
 		assert.equal(percentResult.status, 0, percentResult.stderr);
 		assert.equal(
-			matter(readFileSync(path.join(posts, percentName + ".md"), "utf8")).data
+			matter(readFileSync(path.join(posts, `${percentName}.md`), "utf8")).data
 				.slug,
 			percentName,
 		);
@@ -696,7 +696,9 @@ test("SEC-R11-05b: Calendar renders titles as text and preserves post ID segment
 		path.join(repoRoot, "src", "components", "widget", "Calendar.astro"),
 		"utf8",
 	);
-	const renderer = source.match(/^  function renderPostList\([\s\S]+?^  }$/m);
+	const renderer = source.match(
+		/^ {2}function renderPostList\([\s\S]+?^ {2}}$/m,
+	);
 	assert.ok(renderer, "expected the Calendar list renderer");
 
 	const makeElement = () => ({

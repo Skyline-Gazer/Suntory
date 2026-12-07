@@ -28,7 +28,9 @@ function withBaseUrl(base, fn) {
 }
 
 function runAstroBuild(baseUrl, context) {
-	const output = mkdtempSync(path.join(repoRoot, "node_modules", ".suntory-base-path-"));
+	const output = mkdtempSync(
+		path.join(repoRoot, "node_modules", ".suntory-base-path-"),
+	);
 	context.after(() => rmSync(output, { recursive: true, force: true }));
 	const env = { ...process.env };
 	if (baseUrl === undefined) {
