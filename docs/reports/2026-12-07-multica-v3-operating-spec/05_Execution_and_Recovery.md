@@ -2,7 +2,7 @@
 
 ## 1. 工作包交付循环
 
-1. GC 读当前授权（含独立复核 Owner HOLD 权威记录）与 DoR；确认唯一写入所有权、实际 run/queue、依赖和精确基线。将动态分配与读回记录写入外部追加式派发回执（不修改已冻结 SPEC/ACCEPTANCE 文件）后，从唯一已核验的入口启动一次 C；确认实际 Run ID 或明确未启动。
+1. GC 读当前授权（含独立复核 Owner HOLD 权威记录）与 DoR；确认唯一写入所有权、实际 run/queue、依赖和精确基线。将动态分配与读回记录写入外部追加式派发回执（不修改已冻结 SPEC/ACCEPTANCE 文件）后，从唯一已核验的入口启动一次 C；确认实际 Run ID 或明确未启动。**若启动回执丢失或 Run ID 暂未可见，严禁盲目重试**：GC 须在观察窗口后重新读回 active/queued runs、timeline 与当前 assignment 收敛确认；仅在证实未启动且仍具单一协调人所有权时执行一次有界重试；若仍无法确认是否已启动，必须将受影响 WP 标为 `BLOCKED` / `NOT_VERIFIED` 以防重复执行。
 2. C 接收唯一 contract pointer + WP-ID + 授权 + baseline/target + dependency receipts + working directory/ownership。自查合同、环境和写权限后编制内部 PLAN；普通 PLAN 不需要额外外部审批。
 3. C 自主安排内部人员/模型、TDD、实现、回归、PR、CI、Bot remediation、QC；在原授权范围内连续修复，不等 GC 重新发包。内部写入冲突由 C 自行管理。使用现有候选 PR/branch，禁止为了清空 Review 历史换 PR。只有明确授权才切换。
 4. C 提交 G1/G2 所需实际证据和候选 checkpoint，声明代码写入停止并保存可恢复 Session/worktree，转交独立 QA。若仍有真实 bot/CI 修复，原则上留在 in_progress；可并行的 QA 仅对固定快照，不表示已交付。

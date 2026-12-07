@@ -7,7 +7,7 @@
 | 能力 | 官方文档 | 设计采用 / 必须现场确认 |
 | --- | --- | --- |
 | Workflow status handoff | [Workflows](https://multica.ai/docs/workflows) | 原生状态进入时可启动 handler；Run 结束不会自己推进状态；创建 issue 可能触发对应 handler；跨项目共享 Workflow 修改会波及使用者。V3 使用独立配置，Backlog/Todo 不设无条件启动。 |
-| Issue status | [Issues](https://multica.ai/docs/issues) | 文档描述 run 失败且无其他运行/重试时可能回 Todo；所有关联 PR 合并可自动改状态。核验安装版本实际行为，不依赖状态标签作判定。 |
+| Issue status | [Issues](https://multica.ai/docs/issues) | 文档描述 run 失败且无其他运行/重试时可能回 Todo；所有关联 PR 合并可自动改状态。核验安装版本实际行为，不依赖状态标签作判定；因 `todo` 无自动处理程序，部署时必须核验可靠的失败通知或 GC 恢复移交信号，防止失败任务静默闲置。 |
 | GitHub read integration | [GitHub integration](https://multica.ai/docs/github-integration) | 原生读取授权 repo 的 PR/CI，按 issue identifier 关联；不写 GitHub。部署时核对关联和 PR-merge status setting，不能假定能写 Projects。 |
 | Skills | [Skills](https://multica.ai/docs/skills) / [providers](https://multica.ai/docs/providers) | Skill 按 agent 绑定，更新作用于后续 Run；源更新可覆盖本地裁剪；按 Harness 原生目录注入，实际使用需证据。 |
 | OpenCode/AGY/其他 Harness | [providers](https://multica.ai/docs/providers) / [OpenCode Agents](https://opencode.ai/docs/agents/) | 官网列出 opencode 和 agy 等 runtime 与 session resumption；不能据此证明当前非交互式调用等待内部 workers、实际 session 无损恢复、模型访问或权限配置正确。 |
@@ -24,7 +24,7 @@
 | 状态 | Handler 设计 | 进出条件 |
 | --- | --- | --- |
 | backlog | 无 handoff | 合同草案/未释放；不会因建 Issue 自动开始 |
-| todo | 无自动 agent handoff | G0 释放就绪或恢复等待；仅 GC 合法显式释放 |
+| todo | 无自动 agent handoff | G0 释放就绪或失败后恢复等待；仅 GC 合法显式释放。若 Run 失败退回 `todo`，须通过已核验的原生失败通知/事件交由 GC 触发恢复，且重启前必须重新确认零 active/queued runs |
 | in_progress | 默认无固定 contractor handler；使用单一已验证 assignment/transition 启动路径 | GC 已序列化登记特定 C、owner 和合同；C 内部完整循环；不重复 assignment + mention + status start |
 | in_review | 优先原生独立 QA handoff（能证明固定 handler 的适用性时）；否则由 GC 执行一次明确独立 QA assignment | G1/G2 可供验收的候选 receipt、固定 head、无冲突 writer；不会随 bot 中间反馈重复触发 |
 | blocked | 无自动 retry/handler | 明确外部原因；GC 解决并安全释放 |
