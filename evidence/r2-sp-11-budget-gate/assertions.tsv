@@ -1,0 +1,25 @@
+id	status	detail
+sp11-gate-tarball-provenance	PASS	suntory-theme-0.0.0-poc.9.tgz sha256=896ed2d009e50f25c33ca9bdc7b755914387d0804d1331c17ac9912d93fd8410 bytes=49225 ref=origin/r2/sp-11-budget-gate@3214be0fcd7aa41e45fd066c8ee174c625e1d622
+sp11-gate-env-methodology	PASS	runner=local-devbox-linux-x64 cpu=Intel_Xeon_Silver_4110_8vCPU ram=31GiB os=Linux-7.0.0-44-generic node=v24.22.3 npm=11.19.1 astro=7.4.13 pagefind=1.6.0 instant=2026-01-01T00:00:00Z cold_builds=true no_measure_only_waivers=true
+sp11-gate-std-build-mpa-vt	PASS	measured=3009ms (3.01s) <= ceiling=8000ms (8.0s); loadavg=2.08->2.07; files=37 bytes=40014
+sp11-gate-std-build-pagefind	PASS	measured=2817ms (2.82s) <= ceiling=9000ms (9.0s); loadavg=2.07->2.07; files=70 bytes=685299
+sp11-gate-std-isolated-runPagefind	PASS	measured=85ms <= ceiling=400ms; indexed=16(en=10,ja=6) ignored=2
+sp11-gate-std-pagefind-index	PASS	measured=645285B (645.29KB, 33 files) <= ceiling=850000B (850KB)
+sp11-gate-std-html-median	PASS	measured=1549B (1.55KB) <= ceiling=2500B (2.50KB); count=18
+sp11-gate-std-html-max	PASS	measured=2072B (2.07KB) <= ceiling=4000B (4.00KB); count=18
+sp11-gate-scale300-build-run1	PASS	measured=111671ms (111.67s) <= ceiling=165000ms (165s); loadavg=2.07->2.80; files=652 bytes=1455242
+sp11-gate-scale300-build-run2	PASS	measured=108955ms (108.96s) <= ceiling=165000ms (165s); loadavg=2.80->3.13; files=652 bytes=1455242
+sp11-gate-scale300-build-pagefind	PASS	measured=110131ms (110.13s) <= ceiling=170000ms (170s); loadavg=3.13->3.09; files=1011 bytes=2250803
+sp11-gate-scale300-isolated-runPagefind	PASS	measured=285ms <= ceiling=1000ms; indexed=339(en=225,ja=114) ignored=0
+sp11-gate-scale300-pagefind-index	PASS	measured=795561B (795.56KB, 359 files) <= ceiling=1250000B (1250KB)
+sp11-gate-pagefind-marginal-growth	PASS	measured=465B/page (0.47KB/page) <= ceiling=1500B/page (1.5KB/page)
+sp11-gate-scale300-determinism-l1-l2-l3	PASS	L1_path_diffs=0 L2_clock_leaks=0 L3_byte_diffs=0/652 manifestSha256=e45691f0a10780ef73c398f7b33ca80aefca76d1fc96529361a8bb5868560032
+sp11-gate-scale300-html-median	PASS	measured=2957B (2.96KB) <= ceiling=6000B (6.00KB); count=339
+sp11-gate-scale300-html-p95	PASS	measured=3141B (3.14KB) <= ceiling=7500B (7.50KB); count=339
+sp11-gate-scale300-html-max	PASS	measured=13198B (13.20KB) <= ceiling=32000B (32.00KB); count=339
+sp11-gate-router-js-zero-bytes	PASS	nonPagefindJsFiles=0 nonPagefindJsBytes=0 execScriptTags=0 across 357 HTML pages (18 std + 339 scale300); JSON-LD non-exec blocks=7 std / 302 scale300
+sp11-gate-router-css-delta-gz	PASS	emitted_inline_css=293B_raw/152B_gz (Base.astro source=456B_raw/179B_gz) <= ceiling=1000B_gz (1.0KB_gz); @view-transition+reduced-motion present on 357/357 HTML pages
+sp11-gate-a11y-core-14-checks	PASS	0 violations across 357/357 HTML pages (18 std + 339 scale300) on all 14 core structural a11y checks
+sp11-gate-a11y-poc-gaps-l5-blockers	WAIVED_W6_BLOCK_L5	3 minimal-PoC Base.astro gaps (skip-link, nav[aria-label], <footer>) observed at 0/357 pages: waived for W6 PoC per Option B; HARD L5 PRODUCT BLOCKERS
+sp11-gate-rh28-wcag-disclosure	DISCLOSED	RH-28: automated static HTML/DOM semantic verification does not establish full WCAG 2.1/2.2 conformance; manual WCAG 2.1/2.2 AA audit mandatory prior to L5 GA
+BUDGET_ADJUDICATION	PASS	All 19 frozen Performance_Budget=B + ICR-OD-10=D numerical ceilings and RH-28 core checks satisfied against suntory-theme-0.0.0-poc.9.tgz
