@@ -669,6 +669,11 @@ test("SEC-R11-05a: serializeJsonLd prevents </script> breakout and about.astro u
 		"serializeJsonLd must be exported from src/utils/schema-utils.ts",
 	);
 
+	assert.throws(() => schemaUtils.serializeJsonLd(undefined), {
+		name: "TypeError",
+		message: "JSON-LD data must be JSON serializable",
+	});
+
 	const payload = {
 		"@type": "Person",
 		name: '</script><script>alert("xss")</script><!-- -->',

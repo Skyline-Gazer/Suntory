@@ -6,7 +6,11 @@ import { getSearchUrl, url } from "./url-utils";
  * `</script>`、`<!--`、`-->` 或行分隔符导致脚本块逃逸或语法破坏。
  */
 export function serializeJsonLd(data: unknown): string {
-	return JSON.stringify(data)
+	const json = JSON.stringify(data);
+	if (json === undefined) {
+		throw new TypeError("JSON-LD data must be JSON serializable");
+	}
+	return json
 		.replace(/</g, "\\u003c")
 		.replace(/>/g, "\\u003e")
 		.replace(/&/g, "\\u0026")
