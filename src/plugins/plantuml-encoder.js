@@ -129,14 +129,38 @@ export function injectTheme(source, themeName) {
 }
 
 /**
+ * 判断给定地址是否为外部/远程 URL（含 http(s):、协议相对 // 或其他网络协议）。
+ *
+ * @param {unknown} value 待检测地址
+ * @returns {boolean}
+ */
+export function isRemotePlantUMLUrl(value) {
+	if (typeof value !== "string") {
+		return false;
+	}
+	const trimmed = value.trim();
+	if (!trimmed) {
+		return false;
+	}
+	return /^(?:https?:|\/\/|[a-z][a-z0-9+.-]+:\/\/)/i.test(trimmed);
+}
+
+/**
  * 拼接 PlantUML 服务器地址与编码串生成可直接访问的 SVG URL。
  * 自动去除 `server` 尾部的斜杠，避免出现 `//svg/`。
  *
- * @param {string} server PlantUML 服务器根地址，例如 `https://www.plantuml.com/plantuml`
+ * @param {string} server PlantUML 服务根地址（禁止外部远程服务 URL）
  * @param {string} encoded 经 {@link encodePlantUML} 产生的编码串
  * @returns {string} 形如 `<server>/svg/<encoded>` 的完整 URL
  */
 export function buildUrl(server, encoded) {
+	if (isRemotePlantUMLUrl(server)) {
+		const err = new Error(
+			`PLANTUML_EXTERNAL_SERVICE_FORBIDDEN: External PlantUML rendering service is forbidden (${server.trim()}).`,
+		);
+		err.code = "PLANTUML_EXTERNAL_SERVICE_FORBIDDEN";
+		throw err;
+	}
 	if (typeof server !== "string" || !server.trim()) {
 		throw new TypeError("buildUrl expects a non-empty server string");
 	}

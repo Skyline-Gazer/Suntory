@@ -1,0 +1,206 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import { plantumlConfig } from "../src/config/plantumlConfig.ts";
+import { rehypePlantuml } from "../src/plugins/rehype-plantuml.mjs";
+import { remarkPlantuml } from "../src/plugins/remark-plantuml.js";
+
+const repoRoot = path.resolve(import.meta.dirname, "..");
+const distRoot = path.join(repoRoot, "dist");
+
+function walkFiles(dir) {
+	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+		const full = path.join(dir, entry.name);
+		if (entry.isSymbolicLink()) return [];
+		return entry.isDirectory() ? walkFiles(full) : [full];
+	});
+}
+
+function makePlantumlTree() {
+	return {
+		type: "root",
+		children: [
+			{
+				type: "code",
+				lang: "plantuml",
+				value: "@startuml\nAlice -> Bob: Hello\n@enduml",
+			},
+		],
+	};
+}
+
+function runRemarkPlantuml(options) {
+	const transformer = remarkPlantuml(options);
+	const tree = makePlantumlTree();
+	transformer(tree);
+	return tree;
+}
+
+test("F-40 default config is disabled with empty server", () => {
+	assert.equal(plantumlConfig.enable, false);
+	assert.equal(plantumlConfig.server, "");
+});
+
+test("F-40 disabled mode leaves plantuml fenced code blocks untouched", () => {
+	const defaultTree = runRemarkPlantuml(undefined);
+	assert.equal(defaultTree.children[0].type, "code");
+	assert.equal(defaultTree.children[0].lang, "plantuml");
+	assert.equal(defaultTree.children[0].data, undefined);
+
+	const explicitOffTree = runRemarkPlantuml({ enable: false, server: "" });
+	assert.equal(explicitOffTree.children[0].type, "code");
+	assert.equal(explicitOffTree.children[0].lang, "plantuml");
+	assert.equal(explicitOffTree.children[0].data, undefined);
+});
+
+test("F-40 rejects any remote PlantUML service URL with PLANTUML_EXTERNAL_SERVICE_FORBIDDEN", () => {
+	const remoteUrls = [
+		"https://www.plantuml.com/plantuml",
+		"http://www.plantuml.com/plantuml",
+		"https://example.com/plantuml",
+		"http://localhost:8080/plantuml",
+		"//www.plantuml.com/plantuml",
+		"  HTTPS://WWW.PLANTUML.COM/plantuml  ",
+		"http:www.plantuml.com/plantuml",
+	];
+
+	for (const server of remoteUrls) {
+		assert.throws(
+			() => runRemarkPlantuml({ enable: true, server }),
+			/PLANTUML_EXTERNAL_SERVICE_FORBIDDEN/,
+			`expected PLANTUML_EXTERNAL_SERVICE_FORBIDDEN for server: ${server}`,
+		);
+	}
+});
+
+test("F-40 enabled without local renderer fails closed with PLANTUML_LOCAL_RENDERER_UNAVAILABLE", () => {
+	for (const options of [
+		{ enable: true, server: "" },
+		{ enable: true, server: "   " },
+		{ enable: true },
+	]) {
+		assert.throws(
+			() => runRemarkPlantuml(options),
+			/PLANTUML_LOCAL_RENDERER_UNAVAILABLE/,
+			`expected PLANTUML_LOCAL_RENDERER_UNAVAILABLE for options: ${JSON.stringify(options)}`,
+		);
+	}
+});
+
+test("F-40 rehypePlantuml stays no-op when disabled and fails closed on plantuml-container nodes", () => {
+	const cleanTree = {
+		type: "root",
+		children: [{ type: "element", tagName: "p", properties: {}, children: [] }],
+	};
+	rehypePlantuml()(cleanTree);
+	assert.equal(cleanTree.children.length, 1);
+
+	const remoteTree = {
+		type: "root",
+		children: [
+			{
+				type: "element",
+				tagName: "div",
+				properties: {
+					className: ["plantuml-container"],
+					"data-plantuml-light": "https://www.plantuml.com/plantuml/svg/abc",
+				},
+				children: [],
+			},
+		],
+	};
+	assert.throws(
+		() => rehypePlantuml()(remoteTree),
+		/PLANTUML_EXTERNAL_SERVICE_FORBIDDEN/,
+	);
+
+	const localTree = {
+		type: "root",
+		children: [
+			{
+				type: "element",
+				tagName: "div",
+				properties: {
+					className: ["plantuml-container"],
+					"data-plantuml-light": "/local/svg/abc",
+				},
+				children: [],
+			},
+		],
+	};
+	assert.throws(
+		() => rehypePlantuml()(localTree),
+		/PLANTUML_LOCAL_RENDERER_UNAVAILABLE/,
+	);
+});
+
+test("F-40 built dist/ emits zero plantuml.com URLs, zero .plantuml-container DOM, zero theme-switch scripts, and highlights plantuml via Expressive Code", () => {
+	assert.equal(
+		existsSync(distRoot),
+		true,
+		"dist/ directory must exist; run `pnpm build` before verifying built output",
+	);
+
+	const siteRoot = existsSync(path.join(distRoot, "client"))
+		? path.join(distRoot, "client")
+		: distRoot;
+
+	const textExtensions = new Set([
+		".html",
+		".js",
+		".mjs",
+		".cjs",
+		".css",
+		".xml",
+		".json",
+		".txt",
+		".svg",
+	]);
+	const matches = [];
+	for (const file of walkFiles(distRoot)) {
+		if (!textExtensions.has(path.extname(file).toLowerCase())) {
+			continue;
+		}
+		const content = readFileSync(file, "utf8");
+		if (/plantuml\.com/i.test(content)) {
+			matches.push(path.relative(repoRoot, file));
+		}
+	}
+	assert.deepEqual(
+		matches,
+		[],
+		`expected 0 plantuml.com URLs in dist/, found in: ${matches.join(", ")}`,
+	);
+
+	const postHtmlPath = path.join(
+		siteRoot,
+		"posts",
+		"markdown-plantuml",
+		"index.html",
+	);
+	assert.equal(
+		existsSync(postHtmlPath),
+		true,
+		`expected built post at ${path.relative(repoRoot, postHtmlPath)}`,
+	);
+
+	const postHtml = readFileSync(postHtmlPath, "utf8");
+	assert.equal(
+		/plantuml-container|plantuml-diagram-container|plantuml-image|data-plantuml-/i.test(
+			postHtml,
+		),
+		false,
+		"expected 0 PlantUML container/image DOM markers when PlantUML is disabled",
+	);
+	assert.equal(
+		/plantumlThemeInit|plantuml-theme-switch/i.test(postHtml),
+		false,
+		"expected 0 plantuml-theme-switch inline scripts when PlantUML is disabled",
+	);
+	assert.equal(
+		postHtml.includes("expressive-code") && postHtml.includes("@startuml"),
+		true,
+		"expected ```plantuml fenced blocks to render cleanly via Expressive Code",
+	);
+});

@@ -3,25 +3,24 @@ import type { PlantUMLConfig } from "../types/plantumlConfig";
 /**
  * PlantUML 图表渲染配置
  *
- * 用于控制 markdown 文章中 `plantuml` 代码块到 PlantUML 服务器 SVG 图片的
- * 构建时编码与客户端渲染行为。支持明暗双主题与自建 PlantUML 服务器。
+ * 默认关闭（`enable: false`），`plantuml` 代码块由 Expressive Code 以普通代码高亮渲染，
+ * 不产生任何外部网络请求、额外 DOM 或客户端脚本。
  *
- * @see https://plantuml.com/zh/theme
- * @see https://plantuml.com/zh/server
+ * 禁止使用任何外部 PlantUML 渲染服务（例如 `http(s)://` 或协议相对 `//` 远程地址）；
+ * 启用远程地址将触发 `PLANTUML_EXTERNAL_SERVICE_FORBIDDEN`。
+ * 本地渲染器支持延后至后续阶段，当前启用将触发 `PLANTUML_LOCAL_RENDERER_UNAVAILABLE`。
  */
 export const plantumlConfig: PlantUMLConfig = {
 	/**
 	 * 是否启用 PlantUML 渲染能力。
-	 * 关闭时 `plantuml` 代码块退化为普通代码高亮，由 Expressive Code 处理。
+	 * 默认关闭；关闭时 `plantuml` 代码块退化为普通代码高亮，由 Expressive Code 处理。
 	 */
-	enable: true,
+	enable: false,
 
 	/**
-	 * PlantUML 服务器地址（不含尾部斜杠也可，会自动归一化）。
-	 * 默认使用官方公共服务器；敏感内容请部署自建服务器（例如
-	 * `plantuml/plantuml-server` Docker 镜像），并把此字段替换为自建地址。
+	 * PlantUML 服务地址（必须留空；禁止配置任何外部远程渲染服务 URL）。
 	 */
-	server: "https://www.plantuml.com/plantuml",
+	server: "",
 
 	/**
 	 * 亮色模式下注入到 PlantUML 源码的主题名（对应 `!theme <name>`）。
