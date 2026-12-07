@@ -1,0 +1,97 @@
+{
+  "executedAtUtc": "2026-12-07T02:14:24.916Z",
+  "nodeVersion": "v24.22.3",
+  "tarball": {
+    "file": "suntory-theme-0.0.0-poc.10.tgz",
+    "sha256": "ae88f8e804b39ca39f93473d1bfc8d49623f26ce7f7fbaeaf54da92d66c1288e",
+    "bytes": 49383
+  },
+  "checks": {
+    "install": {
+      "version": "0.0.0-poc.10",
+      "cliVersion": "0.0.0-poc.10"
+    },
+    "qspOff": {
+      "distFiles": 40,
+      "leaks": 0,
+      "heroAttachmentPublished": true,
+      "privateDraftBytes": 0
+    },
+    "qspOn": {
+      "distFiles": 74,
+      "pagefindFiles": 34,
+      "leaks": 0,
+      "languages": {
+        "en": {
+          "hash": "en_69cad2b326",
+          "wasm": "en",
+          "page_count": 11
+        },
+        "ja": {
+          "hash": "ja_ed29a0194c",
+          "wasm": null,
+          "page_count": 6
+        }
+      }
+    },
+    "attachmentNegatives": {
+      "tested": 4,
+      "rejected": 4
+    },
+    "rh33": {
+      "serverPositive": "ok:Suntory Shared PoC:10",
+      "clientNegativesRejected": [
+        "suntory-theme/config",
+        "suntory-theme/config?raw"
+      ]
+    },
+    "out0387AndOut0361": {
+      "prodPrivateBlocked": true,
+      "legacyEncryptedBlocked": true
+    }
+  },
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "verdict": "PASS"
+  },
+  "commands": [
+    {
+      "id": "poc10-sec-01-digest-and-install",
+      "command": "sha256sum poc.10.tgz && npm install poc.10.tgz astro@7.4.13 pagefind@1.6.0",
+      "exitCode": 0,
+      "durationMs": 9372
+    },
+    {
+      "id": "poc10-sec-02-qsp-v7-leak-scan-and-attach-pagefind-off",
+      "command": "SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z npm run build (pagefind OFF) + Q-SP v7 scan",
+      "exitCode": 0,
+      "durationMs": 3449
+    },
+    {
+      "id": "poc10-sec-03-qsp-v7-leak-scan-pagefind-on",
+      "command": "SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z npm run build (pagefind ON) + Q-SP v7 scan",
+      "exitCode": 0,
+      "durationMs": 3158
+    },
+    {
+      "id": "poc10-sec-04-attachment-containment-negative-controls",
+      "command": "astro build negative probes (traversal, absolute, %2e%2e, symlink escape) on poc.10.tgz",
+      "exitCode": 0,
+      "durationMs": 4187
+    },
+    {
+      "id": "poc10-sec-05-rh33-server-boundary-positive-and-negative",
+      "command": "astro build RH-33 positive (server-only) + negative (client canonical & ?raw) on poc.10.tgz",
+      "exitCode": 0,
+      "durationMs": 7755
+    },
+    {
+      "id": "poc10-sec-06-out0387-out0361-and-feeds-limit-alias",
+      "command": "astro build with devPrivatePreview:true + legacy encrypted post on poc.10.tgz",
+      "exitCode": 0,
+      "durationMs": 3981
+    }
+  ]
+}
