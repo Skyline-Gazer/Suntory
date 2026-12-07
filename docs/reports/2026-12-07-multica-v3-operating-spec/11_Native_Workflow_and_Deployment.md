@@ -29,7 +29,7 @@
 | in_review | 优先原生独立 QA handoff（能证明固定 handler 的适用性时）；否则由 GC 执行一次明确独立 QA assignment | G1/G2 可供验收的候选 receipt、固定 head、无冲突 writer；不会随 bot 中间反馈重复触发 |
 | blocked | 无自动 retry/handler | 明确外部原因；GC 解决并安全释放 |
 | closeout（若需且支持） | 可选 GC 一次终态 handoff；否则用安全无启动状态加 closeout 标记/既有受控事件 | QA ACCEPT 后核验 G4/G5；不自动标 Done |
-| done/closed | 无自动 agent handoff | G5/DoD 或授权取消处置；不从 Run 或 PR merge 自动推断 |
+| done/closed | 无自动 agent handoff | G5a 允许的终态转换后 G5b 实际回读确认，或授权取消处置；不从 Run 或 PR merge 自动推断 |
 
 重要：若平台某版本只能固定 in_progress handler、不能动态返回原 C，**不配置固定错误接管者**；采用 GC 从已登记 owner 单次受控派发，确认当前 assignment/run 后恢复同一 WP。QA 拒收不能在 send-back 自动触发与显式 assignment 同时启用。选择一个可验证机制并记录，不能两套都跑。若没有安全的 closeout 事件，复用合法的总包操作/业主报告入口收敛，不引入常驻轮询 Agent。状态可少、工程事实不能少。
 
