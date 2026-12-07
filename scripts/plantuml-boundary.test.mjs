@@ -218,9 +218,18 @@ test("F-40 built dist/ emits zero plantuml.com URLs, zero .plantuml-container DO
 		false,
 		"expected 0 plantuml-theme-switch inline scripts when PlantUML is disabled",
 	);
-	assert.equal(
-		postHtml.includes("expressive-code") && postHtml.includes("@startuml"),
-		true,
-		"expected ```plantuml fenced blocks to render cleanly via Expressive Code",
+	const block = postHtml.match(
+		/<pre data-language="plantuml">([\s\S]*?)<\/pre>/,
+	)?.[1];
+	assert.ok(block?.includes("@startuml"), "missing PlantUML source");
+	const tokenColors = new Set(
+		Array.from(
+			block.matchAll(/<span style="--0:([^;"]+)/g),
+			([, color]) => color,
+		),
+	);
+	assert.ok(
+		tokenColors.size > 1,
+		"PlantUML source uses the plain-text fallback",
 	);
 });
