@@ -29,7 +29,7 @@
 | in_review | 优先原生独立 QA handoff（能证明固定 handler 的适用性时）；否则由 GC 执行一次明确独立 QA assignment | G1/G2 可供验收的候选 receipt、固定 head、无冲突 writer；不会随 bot 中间反馈重复触发 |
 | blocked | 无自动 retry/handler | 明确外部原因；GC 解决并安全释放 |
 | closeout（若需且支持） | 可选 GC 一次终态 handoff；否则用安全无启动状态加 closeout 标记/既有受控事件 | QA ACCEPT 后核验 G4/G5；不自动标 Done |
-| done/closed | 无自动 agent handoff | G5a 允许的终态转换后 G5b 实际回读确认，或获授权且满足章 07 §3 前置核验的取消/替代处置；不从 Run 或 PR merge 自动推断 |
+| done/closed | 无自动 agent handoff | G5a 允许的终态转换后 G5b 实际回读确认，或获授权且满足章 07 §4 前置核验的取消/替代处置；不从 Run 或 PR merge 自动推断 |
 
 重要：若平台某版本只能固定 in_progress handler、不能动态返回原 C，**不配置固定错误接管者**；采用 GC 从已登记 owner 单次受控派发，确认当前 assignment/run 后恢复同一 WP。QA 拒收不能在 send-back 自动触发与显式 assignment 同时启用。选择一个可验证机制并记录，不能两套都跑。若没有安全的 closeout 事件，复用合法的总包操作/业主报告入口收敛，不引入常驻轮询 Agent。状态可少、工程事实不能少。
 
@@ -64,7 +64,7 @@ Batch III 只读预检时须逐项核验并标注能力归属：`NATIVE_VERIFIED
 ## 6. 三层回滚与停止条件（`RB-01`）
 
 误启动/双 writer、失去独立 QA 或 oracle 控制、权限/质量门漂移、实际状态错误、资源超权：立即停止受影响发包/写入，保存 checkpoint/证据，按现有授权隔离。按 **`RB-01`** 区分三类回滚，**绝不因编排或配置故障自动回滚已合法接受的产品成果**：
-1. **Skill 回滚**：仅恢复受影响 Agent 的已验证旧版 Skill 版本/digest 与绑定并读回确认。
+1. **Skill 回滚**：仅恢复受影响 Agent 的已验证旧版 Skill 版本/digest 与绑定并读回确认。若原 Run 已加载被撤回的 Skill，保全其 checkpoint 并核验旧 writer 已停止或隔离；不得续接该原 Session。仅在现有授权下用单一启动路径开启新 Run，读回恢复版本的实际注入后方可继续写入。
 2. **配置/工作流回滚**：只有在确认旧/新 writer 静默与回滚权限后，撤销 V3 专属绑定/设置、恢复记录的旧 workflow/状态及角色配置并实际读回；不强删 shared skills/仓库、不修改正在执行的旧任务。
 3. **产品回退**：仅针对产品自身缺陷按常规产品 CR/修复或经批准产品回退执行。
 

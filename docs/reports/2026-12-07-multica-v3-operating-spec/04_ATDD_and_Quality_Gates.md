@@ -46,7 +46,7 @@ G2/G3 可在候选证据充分时并行，G4 要求两者均满足。G4 的许�
 
 单项 AC 使用 PASS / FAIL / NOT_VERIFIED / N/A；N/A 仅在冻结合同允许的适用性有证据时使用，不是跳过失败。UNKNOWN 映射 NOT_VERIFIED 并说明。强制且适用的 AC 非 PASS 则不能验收。QA 总裁决 ACCEPT / REJECT / BLOCKED / CHANGE_REQUIRED；ACCEPT 仅是独立候选验收，不是 Owner 许可、Merge、发布或 Done。
 
-DoD = 合同符合 + 适用 G0–G5 + 实际交付 + 必要 Closeout。G5a 是允许提交关闭/Done 转换的前置判定，不能要求 Issue/Project/Multica 已 Done 才允许写入 Done；G5b 是转换后的真实回读与最终裁决。G5a 通过不等于 G5/DoD 通过；部分终态同步成功时保留真实各系统状态，逻辑 disposition 仍为 ACCEPTED_PENDING_CLOSEOUT，待补齐实际必需收敛后宣告 DONE。下游启动是依赖满足后的独立效果：若其硬边要求上游完整 DoD，先完成 G5b，再释放下游；不得反过来要求下游实际开始才批准上游关闭。已取消/被替代不是 PASS，不计入已验收。合同变更、新 head/base、依赖、有效 workflow/fixture/工具链漂移均需影响分析，旧结果只能在有明确不受影响证据和适用规则允许时复用；强制 exact-head CI 必须在最终候选有效。合并时用 expected head 或等效服务端约束，复核实际合并 commit/产物及必要集成测试。禁止只以 GitHub mergeable=true 推断 merge admission，也禁止将运行结束、合并或 status 标签当作 DoD。
+DoD = 合同符合 + 适用 G0–G5 + 实际交付 + 必要 Closeout。G5a 是允许提交关闭/Done 转换的前置判定，不能要求 Issue/Project/Multica 已 Done 才允许写入 Done；G5b 是转换后的真实回读与最终裁决。G5a 通过不等于 G5/DoD 通过；部分终态同步成功时保留真实各系统状态，逻辑 disposition 仍为 ACCEPTED_PENDING_CLOSEOUT，待补齐实际必需收敛后宣告 DONE。下游启动是依赖满足后的独立效果：若其硬边要求上游完整 DoD，先完成 G5b，再释放下游；不得反过来要求下游实际开始才批准上游关闭。已取消/被替代不是 PASS，不计入已验收。合同变更、新 head/base、依赖、有效 workflow/fixture/工具链漂移均需影响分析，旧结果只能在有明确不受影响证据和适用规则允许时复用；强制 exact-head CI 必须在最终候选有效。合并时须使用已验证的机制，在执行边界约束 G4 准入所绑定的 expected head 与 expected base，或提供等效服务端保护。base 漂移须重新执行影响分析并复核 G4 后才可合并；无法验证双版本约束时保持阻塞。合并后复核实际合并 commit/产物及必要集成测试。禁止只以 GitHub mergeable=true 推断 merge admission，也禁止将运行结束、合并或 status 标签当作 DoD。
 
 ## 6. 独立监督回执
 

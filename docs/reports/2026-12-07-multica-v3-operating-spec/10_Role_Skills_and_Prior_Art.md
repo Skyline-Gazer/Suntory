@@ -36,7 +36,7 @@
 **执行：**
 1. 自己制定 PLAN、测试策略、内部工作分配；无需外层批准普通实现计划。
 2. 强制行为变化 TDD Red–Green–Refactor，真实 CI、完整 scope 与测试覆盖。内层子任务数、模型及分工自主；控制共享写入和宿主安全。
-3. 在同一 WP/PR 内持续修复有效 CI/bot/QC findings，保留原验收 oracle 与历史，新增必要回归。
+3. 在同一 WP/PR 内持续修复有效 CI/bot/QC findings，保留原验收 oracle 与历史，新增必要回归。必须执行章 05 §1 的 Owner HOLD/授权读回：恢复执行、开始新的返工迭代、推送或交接前读取权威记录；已知 HOLD 时停止受影响动作，按 OD-V3-05 保留检查点之间的有限残余风险。
 4. 提交可恢复 exact candidate、PR/CI/criteria mapping，提供独立 QA 需要的证据；实际停止冲突写入。QA 退回按原合同自主修复；未授权 scope 走 CR。
 5. 按章 07 保留 checkpoint/evidence 并安全释放自身资源。
 
