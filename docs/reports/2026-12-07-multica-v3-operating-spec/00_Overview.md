@@ -34,7 +34,7 @@
 | 11_Native_Workflow_and_Deployment.md | 原生映射、实际配置、上线与回滚 |
 | 12_L5_Adoption_Plan.md | 真实工作包接入、执行顺序 |
 | 13_Review_and_Traceability.md | 十六项标准映射、复审及裁决 |
-| templates/ | 可直接复制的合同、验收、计划与证据模板 |
+| templates/ | SPEC、ACCEPTANCE、PLAN、EVIDENCE、Configuration Manifest、Project Records 六份模板 |
 
 阅读章 02–04 后再检查工作流；以 13 的追溯及反例检查作独立复审。文件位于同一 Git 提交时，使用该提交的 Raw URL 或本目录相对路径，禁止混用滚动分支中的不同版本。最终审核应以 PR 当前提交为准。
 
