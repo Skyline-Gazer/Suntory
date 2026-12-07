@@ -34,17 +34,15 @@ The name must stay inside src/content/posts (no "..", absolute paths or backslas
 function hasEncodedTraversal(input) {
 	let current = input;
 	for (let i = 0; i < 3; i++) {
-		let decoded;
-		try {
-			decoded = decodeURIComponent(current);
-		} catch {
-			return true;
-		}
+		// Decode ASCII path syntax independently of literal percent signs and Unicode.
+		const decoded = current.replace(/%([0-7][0-9a-f])/gi, (_, hex) =>
+			String.fromCharCode(Number.parseInt(hex, 16)),
+		);
 		if (decoded === current) break;
 		if (!isSafeRelativePath(decoded)) return true;
 		current = decoded;
 	}
-	return /%(?:2e|2f|5c|00)/i.test(current);
+	return /%(?:25|2e|2f|5c|00)/i.test(current);
 }
 
 if (!isSafeRelativePath(rawName) || hasEncodedTraversal(rawName)) {

@@ -15,6 +15,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import { runInNewContext } from "node:vm";
 import matter from "gray-matter";
 import { renderTocItemHTML } from "../src/utils/toc-shared.ts";
 import { downloadCover, prepareCoverOutput } from "./generate-vndb-covers.ts";
@@ -633,6 +634,16 @@ test("SEC-R11-04: new-post quotes YAML title/slug and blocks URL-encoded travers
 		assert.match(raw, /^---\ntitle: "hello: world"\n/);
 		const parsed = matter(raw);
 		assert.equal(parsed.data.title, yamlPayload);
+		assert.equal(parsed.data.slug, yamlPayload);
+
+		const percentName = "100% complete";
+		const percentResult = run([percentName]);
+		assert.equal(percentResult.status, 0, percentResult.stderr);
+		assert.equal(
+			matter(readFileSync(path.join(posts, percentName + ".md"), "utf8")).data
+				.slug,
+			percentName,
+		);
 		assert.equal(parsed.data.draft, false);
 
 		// Multi-line YAML injection payload must not inject frontmatter keys
@@ -680,26 +691,49 @@ test("SEC-R11-05a: serializeJsonLd prevents </script> breakout and about.astro u
 	assert.doesNotMatch(aboutSource, /JSON\.stringify\s*\(\s*jsonLd\s*\)/);
 });
 
-test("SEC-R11-05b: Calendar.astro does not inject unescaped post.title or post.id into innerHTML", () => {
-	const calendarSource = readFileSync(
+test("SEC-R11-05b: Calendar renders titles as text and preserves post ID segments", () => {
+	const source = readFileSync(
 		path.join(repoRoot, "src", "components", "widget", "Calendar.astro"),
 		"utf8",
 	);
-	assert.doesNotMatch(
-		calendarSource,
-		/\$\{\s*post\.title\s*\}/,
-		"Calendar.astro must not interpolate unescaped post.title into HTML strings",
-	);
-	assert.doesNotMatch(
-		calendarSource,
-		/href="\$\{postUrlPrefix\}\$\{post\.id\}\/"/,
-		"Calendar.astro must not interpolate unescaped post.id into innerHTML href",
-	);
-	assert.match(
-		calendarSource,
-		/\.textContent\s*=/,
-		"Calendar.astro should render post titles safely via textContent or escaping",
-	);
+	const renderer = source.match(/^  function renderPostList\([\s\S]+?^  }$/m);
+	assert.ok(renderer, "expected the Calendar list renderer");
+
+	const makeElement = () => ({
+		children: [],
+		append(...nodes) {
+			this.children.push(...nodes);
+		},
+		appendChild(node) {
+			this.children.push(node);
+		},
+		set innerHTML(_) {
+			assert.fail("Post list must render titles without an HTML sink");
+		},
+	});
+	const target = {
+		replaceChildren(node) {
+			this.fragment = node;
+		},
+	};
+	const post = {
+		id: "series/part?#",
+		title: "Title <b>literal</b>",
+		published: "2026-01-01",
+	};
+	runInNewContext(`${renderer[0]}\nrenderPostList(target, [post]);`, {
+		document: {
+			createDocumentFragment: makeElement,
+			createElement: makeElement,
+		},
+		postUrlPrefix: "/blog/posts/",
+		target,
+		post,
+	});
+
+	const [link] = target.fragment.children;
+	assert.equal(link.href, "/blog/posts/series/part%3F%23/");
+	assert.equal(link.children[0].textContent, post.title);
 });
 
 test("SEC-R11-05c: renderTocItemHTML escapes text/attrs and rejects javascript: hrefs", () => {
