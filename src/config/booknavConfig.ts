@@ -11,13 +11,13 @@ export const booknavPageConfig: BooknavPageConfig = {
 	// favicon 自动获取配置
 	favicon: {
 		// 书签未填写 icon 时，是否自动获取目标站点的 favicon 图标
-		enabled: true,
+		enabled: false,
 
 		// favicon 接口地址，{domain} 为占位符，会被替换成目标站点域名
 		// 更换接口只需保证地址里含有 {domain}，例如：
 		//   https://a.favicon.im/{domain}
 		//   https://favicon.im/{domain}
-		api: "https://a.favicon.im/{domain}",
+		api: "",
 	},
 };
 
@@ -128,28 +128,6 @@ export const booknavConfig: BooknavGroup[] = [
 				url: "https://carbon.now.sh",
 				desc: "把代码片段生成漂亮的图片",
 				weight: 8,
-			},
-		],
-	},
-	{
-		id: "resources",
-		name: "资源",
-		icon: "material-symbols:auto-stories-outline-rounded",
-		desc: "文档、教程与阅读",
-		weight: 70,
-		items: [
-			{
-				title: "Firefly Docs",
-				url: "https://docs-firefly.cuteleaf.cn",
-				desc: "Firefly 主题模板文档",
-				icon: "https://docs-firefly.cuteleaf.cn/logo.png",
-				weight: 10,
-			},
-			{
-				title: "夏夜流萤",
-				url: "https://blog.cuteleaf.cn",
-				desc: "飞萤之火自无梦的长夜亮起",
-				weight: 9,
 			},
 		],
 	},

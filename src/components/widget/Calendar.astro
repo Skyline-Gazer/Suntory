@@ -130,6 +130,39 @@ const postUrlPrefix = url("/posts/");
   let allPostsData = [];
   let availableYears = [];
 
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function renderPostList(postsList, posts) {
+    const fragment = document.createDocumentFragment();
+    posts.forEach(post => {
+      const date = new Date(post.published);
+      const dateStr = `${date.getMonth() + 1}-${date.getDate()}`;
+      const link = document.createElement('a');
+      const postPath = String(post.id ?? '').split('/').map(encodeURIComponent).join('/');
+      link.href = `${postUrlPrefix}${postPath}/`;
+      link.className = 'flex justify-between items-center text-sm text-neutral-700 dark:text-neutral-300 hover:text-(--primary) dark:hover:text-(--primary) transition-colors px-2 py-1 rounded-sm hover:bg-(--btn-plain-bg-hover)';
+
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'truncate';
+      titleSpan.textContent = String(post.title ?? '');
+
+      const dateSpan = document.createElement('span');
+      dateSpan.className = 'text-xs text-neutral-500 dark:text-neutral-400 ml-2 whitespace-nowrap';
+      dateSpan.textContent = dateStr;
+
+      link.append(titleSpan, dateSpan);
+      fragment.appendChild(link);
+    });
+    postsList.replaceChildren(fragment);
+  }
+
   async function fetchData() {
     try {
       // 使用缓存避免 swup 导航时重复请求
@@ -205,7 +238,7 @@ const postUrlPrefix = url("/posts/");
           .replace('{month}', month + 1)
           .replace('{week}', week + 1)
           .replace('{count}', count);
-        cellsHtml += `<div class="heatmap-cell rounded-sm" style="${bgStyle}" data-tooltip="${tooltip}" data-month="${month}"></div>`;
+        cellsHtml += `<div class="heatmap-cell rounded-sm" style="${bgStyle}" data-tooltip="${escapeHtml(tooltip)}" data-month="${month}"></div>`;
       }
     }
     gridEl.innerHTML = cellsHtml;
@@ -422,7 +455,7 @@ const postUrlPrefix = url("/posts/");
       
       const dotHtml = hasPost ? '<span class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-(--primary)"></span>' : '';
       
-      return `<div class="${classes.join(' ')}" data-month="${index}">${name}${dotHtml}</div>`;
+      return `<div class="${classes.join(' ')}" data-month="${index}">${escapeHtml(name)}${dotHtml}</div>`;
     }).join('');
 
     container.querySelectorAll('[data-month]').forEach(el => {
@@ -471,15 +504,7 @@ const postUrlPrefix = url("/posts/");
     }
     
     if (postsList) {
-      postsList.innerHTML = currentMonthPosts.map(post => {
-        const date = new Date(post.published);
-        const dateStr = `${date.getMonth() + 1}-${date.getDate()}`;
-        return `
-        <a href="${postUrlPrefix}${post.id}/" class="flex justify-between items-center text-sm text-neutral-700 dark:text-neutral-300 hover:text-(--primary) dark:hover:text-(--primary) transition-colors px-2 py-1 rounded-sm hover:bg-(--btn-plain-bg-hover)">
-          <span class="truncate">${post.title}</span>
-          <span class="text-xs text-neutral-500 dark:text-neutral-400 ml-2 whitespace-nowrap">${dateStr}</span>
-        </a>
-      `}).join('');
+      renderPostList(postsList, currentMonthPosts);
       
       // 显示/隐藏分割线
       if (divider) {
@@ -531,15 +556,7 @@ const postUrlPrefix = url("/posts/");
           }
 
           // 渲染文章列表
-          postsList.innerHTML = posts.map(post => {
-            const date = new Date(post.published);
-            const dateStr = `${date.getMonth() + 1}-${date.getDate()}`;
-            return `
-            <a href="${postUrlPrefix}${post.id}/" class="flex justify-between items-center text-sm text-neutral-700 dark:text-neutral-300 hover:text-(--primary) dark:hover:text-(--primary) transition-colors px-2 py-1 rounded-sm hover:bg-(--btn-plain-bg-hover)">
-              <span class="truncate">${post.title}</span>
-              <span class="text-xs text-neutral-500 dark:text-neutral-400 ml-2 whitespace-nowrap">${dateStr}</span>
-            </a>
-          `}).join('');
+          renderPostList(postsList, posts);
           
           // 显示分割线
           if (divider) {

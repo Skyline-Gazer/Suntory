@@ -9,6 +9,10 @@ import { siteConfig } from "@/config/siteConfig";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import { removeFileExtension } from "@/utils/url-utils";
+import {
+	isSafeRelativePath,
+	resolveWorkspacePath,
+} from "../../../scripts/lib/safe-path";
 
 export const prerender = true;
 
@@ -163,6 +167,23 @@ const warnAndFallback = (imagePath: string, detail: string): ArrayBuffer => {
 	return getTransparentPngArrayBuffer();
 };
 
+export function resolveLocalImagePath(
+	imagePath: string,
+	workspaceRoot: string = process.cwd(),
+): string | null {
+	const normalized = imagePath.replace(/^(?:\.\/|\/)+/, "");
+	if (!isSafeRelativePath(normalized)) {
+		return null;
+	}
+	for (const rootDir of ["src", "public"]) {
+		const candidate = resolveWorkspacePath(workspaceRoot, rootDir, normalized);
+		if (candidate && fs.existsSync(candidate)) {
+			return candidate;
+		}
+	}
+	return null;
+}
+
 // Helper to load avatar/favicon with caching
 const loadImageAsArrayBuffer = async (
 	imagePath: string,
@@ -170,22 +191,17 @@ const loadImageAsArrayBuffer = async (
 	try {
 		let buffer: Buffer;
 
-		if (imagePath.startsWith("http")) {
+		if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
 			const res = await fetch(imagePath);
 			if (!res.ok) throw new Error(`Fetch failed with status ${res.status}`);
 			buffer = Buffer.from(await res.arrayBuffer());
 		} else {
-			const normalized = imagePath.replace(/^\.\//, "");
-
-			// Try resolving the file in order: src/ -> public/ -> path as-is
-			const candidatePaths = [`./src/${normalized}`, `./public/${normalized}`];
-
-			const foundPath = candidatePaths.find((p) => fs.existsSync(p));
+			const foundPath = resolveLocalImagePath(imagePath);
 
 			if (!foundPath) {
 				return warnAndFallback(
 					imagePath,
-					`Tried paths: ${candidatePaths.join(", ")}`,
+					"Path rejected or not found inside src/ or public/",
 				);
 			}
 
