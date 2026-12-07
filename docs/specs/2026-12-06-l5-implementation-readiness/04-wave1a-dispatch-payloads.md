@@ -1,12 +1,12 @@
 # Wave 1A Dispatch Payloads, Ready/Blocked Matrix & Multica / Project #19 Mapping
 
-> **Status**: `PROVISIONAL — NOT FROZEN / NOT RELEASED` (Workstream I · `OD-45`, Owner Dispatch `7469491946` §B–§C) — **DO NOT DISPATCH CODING AGENTS OR CREATE MULTICA TASKS YET.**
+> **Status**: **`FROZEN (SPEC_FREEZE / Gate B & PLAN_FREEZE) — WAVE 1A CODING RELEASED`** (Owner Forward Release Authorization `2026-12-07` — **`L5-WP-01, 02, 03, 04, 06` RELEASED FOR IMMEDIATE DISPATCH**; **`L5-WP-05` HELD** for Issue `#6` compliant replacement assets).
 > **Exact Product Baseline**: `Skyline-Gazer/Suntory` `origin/dev` @ `4b9519372c18311b7a09ed38feff980aeff5d714`.
-> **Pinned Final Shared PoC Candidate (`BLK-01=A` off `921d3ec1`, zero graft)**: Source `683cbbcf3e72bf9db7cbfbae3e6c0006c1219c0e`; `poc.9.tgz` (`896ed2d009e50f25c33ca9bdc7b755914387d0804d1331c17ac9912d93fd8410`, `49,225 B`); `poc.10.tgz` (`ae88f8e804b39ca39f93473d1bfc8d49623f26ce7f7fbaeaf54da92d66c1288e`, `49,383 B`).
-> **Honest Gate State**:
-> 1. **W7 Execution Complete**: `PR #95` merged at `b1fc9b1e6e83f200249837110aee4c56c1c839f1` (head `9354b3b0b9d83b8e89b621b4e7fe7f76aed87d4d`); Owner accepted Track A technical qualification & Track C reconciliation (`7469491946`).
-> 2. **Track A `poc.10` Security Evidence & Review Closure (`PR #96`)**: **PENDING**.
-> 3. **Owner Overall Shared PoC Acceptance & L5 Coding Release (`GATE-OWNER-OVERALL-POC-ACCEPTANCE` -> `SPEC_FREEZE` / `Gate B` / `PLAN_FREEZE` / `GATE-AUTH-L5`)**: **STILL LOCKED**. (`AUTH-07`, `main` release, `npm publish`, production deployment, unauthorized deletion, and incremental paid escalation remain LOCKED.)
+> **Pinned Final Shared PoC Candidate (`BLK-01=A` off `921d3ec18709e9ecc53c74bd5ee7469ee08a3baa`, zero graft)**: Source `683cbbcf3e72bf9db7cbfbae3e6c0006c1219c0e`; `poc.9.tgz` (`896ed2d009e50f25c33ca9bdc7b755914387d0804d1331c17ac9912d93fd8410`, `49,225 B`); `poc.10.tgz` (`ae88f8e804b39ca39f93473d1bfc8d49623f26ce7f7fbaeaf54da92d66c1288e`, `49,383 B`).
+> **Gate State**:
+> 1. **W7 Execution Complete**: `PR #95` merged at `b1fc9b1e6e83f200249837110aee4c56c1c839f1`.
+> 2. **Track A `poc.10` Security Evidence & Review Closure (`PR #96`)**: **COMPLETE & MERGED** at `d7e71698342ea4754492f0ed736bb3b939f478ea` (6/6 direct `poc.10` checks PASS, Cloud CI `47735427590`, Sourcery SUCCESS, Devin SUCCESS, Independent QA `6e901d0f` PASS).
+> 3. **Owner Overall Shared PoC Acceptance, `SPEC_FREEZE` / Gate B, `PLAN_FREEZE`, & Wave 1A Release (`GATE-AUTH-L5`)**: **APPROVED & EXECUTED** (`OD-REM-01..07` approved per SPEC §(c); `L5-WP-01, 02, 03, 04, 06` released immediately; `L5-WP-05` held for Issue `#6` assets; product PR merges follow existing authorization rules; V3 not a prerequisite; `AUTH-07`, `main` release, `npm publish`, production deployment, unauthorized deletion, and paid escalation remain **LOCKED**).
 
 ---
 
@@ -251,7 +251,7 @@ Per Owner Dispatch `7469491946` §C:
   - `pnpm astro check`
   - `pnpm build`
   - `pnpm exec playwright test`
-- **Negative Controls**: All 7 existing `CodeGroupManager.spec.ts` assertions remain green with zero relaxed timeouts; zero mocked Pagefind hits; `pnpm exec biome ci ./src ./scripts` reports 0 warnings.
+- **Negative Controls**: All 8 existing `CodeGroupManager.spec.ts` assertions remain green with zero relaxed timeouts; zero mocked Pagefind hits; `pnpm exec biome ci ./src ./scripts` reports 0 warnings.
 - **Paired `Firefly-Docs` (`#9`) Requirements**: None required (`Paired Docs: N/A — internal CI/Playwright test harness`).
 - **Independent Review Criteria**: Non-author reviewer inspects cloud CI logs proving a single production build executed `CodeGroupManager.spec.ts`, `CoreJourneys.spec.ts`, `Accessibility.spec.ts`, and `DisabledBurden.spec.ts` with 0 skips and 0 flakes.
 - **Stop Criteria**: Shared guardrails §3 + stop if any Wave 1A test depends on Wave 1B trims or Stage-2 DOM landmarks not yet on `origin/dev`.

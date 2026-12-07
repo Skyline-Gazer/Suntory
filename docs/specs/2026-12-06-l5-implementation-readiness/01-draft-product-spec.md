@@ -1,15 +1,15 @@
 # L5 Draft Product SPEC — Suntory (`suntory-theme`)
 
-> **Status**: `PROVISIONAL — NOT FROZEN / NOT RELEASED` (`DRAFT_FOR_L5_FREEZE`, Workstream I · `OD-45`) — **Level L5 remains LOCKED** (`SPEC_FREEZE` / `Gate B`, `PLAN_FREEZE`, `GATE-AUTH-L5`, `dev`/`main` implementation, candidate graft, `AUTH-07`, `npm publish`, and production deployment require separate Owner sign-off on GH `#15`).
+> **Status**: **`FROZEN (SPEC_FREEZE / Gate B) — WAVE 1A CODING RELEASED`** (Owner Forward Release Authorization `2026-12-07`, approving `OD-REM-01..07` per §(c) and conditionally releasing `GATE-OWNER-OVERALL-POC-ACCEPTANCE` & `OD-REM-08` / `GATE-AUTH-L5` upon quality-gate completion). Product PR merges on `dev` still follow existing authorization rules; V3 is NOT a prerequisite for product coding; `AUTH-07`, `main` release, `npm publish`, production deployment, unauthorized deletion, and incremental paid escalation remain **LOCKED**.
 > **Target Code Baseline**: `Skyline-Gazer/Suntory` `origin/dev` @ `4b9519372c18311b7a09ed38feff980aeff5d714` (Firefly `master` `5de25c40` + `968208c` + `1f57a0d` + `dev` maintenance/security PRs through `#65`).
-> **Pinned Final Shared PoC Candidate (`BLK-01=A` off `921d3ec1`, zero graft)**:
+> **Pinned Final Shared PoC Candidate (`BLK-01=A` off `921d3ec18709e9ecc53c74bd5ee7469ee08a3baa`, zero graft)**:
 > - Candidate Source: `683cbbcf3e72bf9db7cbfbae3e6c0006c1219c0e`
 > - `poc.9.tgz`: SHA-256 `896ed2d009e50f25c33ca9bdc7b755914387d0804d1331c17ac9912d93fd8410` (`49,225 B`)
 > - `poc.10.tgz`: SHA-256 `ae88f8e804b39ca39f93473d1bfc8d49623f26ce7f7fbaeaf54da92d66c1288e` (`49,383 B`)
-> **Honest Gate State (3 Distinct Gates)**:
-> 1. **W7 Execution Complete**: `PR #95` merged at `b1fc9b1e6e83f200249837110aee4c56c1c839f1` (head `9354b3b0b9d83b8e89b621b4e7fe7f76aed87d4d`); Owner accepted Track A technical qualification & Track C reconciliation (`7469491946`) — no further broad Shared PoC/research phase.
-> 2. **Track A `poc.10` Security Evidence & Review Closure (`PR #96`)**: **PENDING** — targeted Q-SP v7 leak, attachment containment, and RH-33 server-boundary positive/negative checks bound to immutable `poc.10.tgz` + dossier/index/SHA256SUMS + CodeRabbit/Sourcery/Devin review reconciliation.
-> 3. **Owner Overall Shared PoC Acceptance & L5 Coding Release (`GATE-OWNER-OVERALL-POC-ACCEPTANCE` -> `SPEC_FREEZE`/`Gate B`/`PLAN_FREEZE`/`GATE-AUTH-L5`)**: **STILL LOCKED** — separate Owner sign-off required on GH `#15` before any coding agent dispatch or `dev`/`main` modification.
+> **Gate State (All Pre-Coding Gates Satisfied)**:
+> 1. **W7 Execution Complete**: `PR #95` merged at `b1fc9b1e6e83f200249837110aee4c56c1c839f1` (head `9354b3b0b9d83b8e89b621b4e7fe7f76aed87d4d`).
+> 2. **Track A `poc.10` Security Evidence & Review Closure (`PR #96`)**: **COMPLETE & MERGED** at `d7e71698342ea4754492f0ed736bb3b939f478ea` (head `2c934741763597f0fc0740f625fe16befd42d4df`; 6/6 direct `poc.10` security checks PASS, Cloud CI `47735427590` SUCCESS, Sourcery SUCCESS with 4/4 PR #96 & 2/2 PR #95 threads resolved, Devin Review SUCCESS, Independent QA `6e901d0f` PASS).
+> 3. **Owner Overall Shared PoC Acceptance, `SPEC_FREEZE` / Gate B, `PLAN_FREEZE`, & Wave 1A Release (`GATE-AUTH-L5`)**: **APPROVED & EXECUTED** (`OD-REM-01..07` approved per §(c); `L5-WP-01, 02, 03, 04, 06` released immediately; `L5-WP-05` held for Issue `#6` compliant replacement assets).
 > **Authority Inputs**: `audit-and-analysis` @ `2d3be761df75c10dbc72c2dbb0c8573941d47c70`; frozen planning baseline @ `84e06ad5cce7da3546ef87e1f64fccbf1e654ebe`; `E-R2-002 v1.1` (`cf174c97ae0db7abcedd78614b83e21db93fe8da`); GH `#15` Owner rulings (`OD-A..OD-E`, `C64`/`7331400326`, `C66`/`7332868258`, `OD-30..47`/`7456489450`, **L4 Ruling `D/B/C` @ `7468573713`**, **L5 Forward Dispatch @ `7469491946`**); PR `#83` (`fa471637`), PR `#86`, PR `#89`–`#95` (`b1fc9b1e`); GH `#3` (`7273847004`), `#4`, `#5`, `#6`, `#7`, `#8`, `#9`, `#16`–`#24`, `#53`.
 
 ---
