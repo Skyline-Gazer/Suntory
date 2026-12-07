@@ -1,7 +1,8 @@
-# TEMPLATE ONLY. Schema draft for review, NOT an executable CI configuration.
+# TEMPLATE ONLY. Pre-freeze normative schema draft for review, NOT an executable CI configuration.
+# Optional for Tier 1 lightweight WPs (which may embed REQ/AC in a single Git-pinned compact Markdown contract).
 # Fill actual contract facts and remove placeholders before freezing.
-# Immutable source and digest are pinned by the external release receipt.
-schema_version: "v3-review-0.2"
+# Immutable source, digest, and independent contract review receipt are pinned OUTSIDE this file by the external release receipt.
+schema_version: "v3-rev1-0.3"
 wp_id: null
 contract_version: null
 status: "DRAFT"
@@ -32,6 +33,5 @@ criteria:
     failure_meaning: null
 # Include positive, negative, boundary, transition, integration and nonfunctional cases as applicable.
 # No fake defaults, no inferred numeric thresholds, no self-authorized N/A.
-# Independent contract review receipt is separate from candidate-author evidence.
-contract_review_receipt: null
+# Do NOT embed post-freeze contract_review_receipt inside this file; record it externally referencing this file's immutable Git SHA.
 

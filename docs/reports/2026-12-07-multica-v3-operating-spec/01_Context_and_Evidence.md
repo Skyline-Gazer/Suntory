@@ -18,11 +18,11 @@ V3 不认定 Multica 无法使用，也不认定某个 Harness 必然更快；�
 | 单业主治理摩擦 | [#28 记录](https://github.com/Skyline-Gazer/Suntory/issues/28#issuecomment-7452944331)：个人仓库若机械要求独立人类审批可能形成结构性阻塞。遵守实际已接受的个人仓库 review policy，不新增不可能的人工审批。 |
 | Standalone AGY 直接交付 | [独立执行授权](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7450162227)；[L3 冻结回执](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7458891698) 记录 W1–W3 验收与产物冻结。回执是该阶段的历史记录，不是本方案重新验证全部候选。没有受控对照实验，不声称 AGY 的定量性能优势。 |
 
-## 3. 当前切入点（编制时观测，不是持续状态）
+## 3. 当前切入点（分时点观测，不是持续状态）
 
-- #15 [L4 D/B/C 选择](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468573713) 已记录：CSS 跨文档过渡 Hybrid MPA、Option B 性能预算、内容哈希与 Astro 原生缓存 Option C。W6B–W7 条件执行释放，不是 L5 代码开发授权。
-- [PR #67](https://github.com/Skyline-Gazer/Suntory/pull/67) 回读 OPEN、未合并，HEAD `5feae6226471bae6907d1dbb60d10dcbf9475a31`，base audit-and-analysis。三个文档已经给出 11 个首阶段工作包、现有功能矩阵及初步计划，但仍需按最新授权完成 SPEC/PLAN/依赖核对。不存在 V3 自动解锁。
-- [历史 V3 报告 PR #44](https://github.com/Skyline-Gazer/Suntory/pull/44) 回读 CLOSED 且 merged=false，不能假定其内容已进入 dev；保留其历史证据和讨论，使用本次新的审查包，不覆盖旧记录。
+- **初稿编制时观测（2026-12-07 早期快照）**：#15 [L4 D/B/C 选择](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468573713) 记录 CSS 跨文档过渡 Hybrid MPA、Option B 性能预算、内容哈希与 Astro 原生缓存 Option C，条件释放 W6B–W7；[PR #67](https://github.com/Skyline-Gazer/Suntory/pull/67) 当时回读 OPEN、HEAD `5feae6226471bae6907d1dbb60d10dcbf9475a31`，base `audit-and-analysis`。
+- **Round 1 修订时实时回读（2026-12-07）**：#15 已记录 [W6B `poc.9`/`poc.10` 精确摘要冻结](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468943277)、[L4 最终交接档案](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469344324) 与 [Owner 接受 Track A/C 及 L5 前置准备派发](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469491946)；PR #67 已推进至 HEAD `933271a1a919db6ac15d5c76bd6c20f246774a4a`（base `audit-and-analysis` `2d3be761df75c10dbc72c2dbb0c8573941d47c70`，仍为 OPEN 未合并）。L4 技术验收与 L5 准备不等于未决合规收尾完成，更不构成 L5 冻结或代码开发释放；不存在 V3 自动解锁。
+- [历史 V3 报告 PR #44](https://github.com/Skyline-Gazer/Suntory/pull/44) 回读 CLOSED 且 `merged=false`；[原始 V3 候选 PR #91](https://github.com/Skyline-Gazer/Suntory/pull/91)（base `dev`，HEAD `1f4f1cee9a8385e7618f4386e72c0ba9571170d6`）因独立复审指出目标分支边界冲突（F-01）由 `audit-and-analysis` 新 PR 替代，保留历史证据与两次独立复审记录。
 
 ## 4. 采用与不采用
 

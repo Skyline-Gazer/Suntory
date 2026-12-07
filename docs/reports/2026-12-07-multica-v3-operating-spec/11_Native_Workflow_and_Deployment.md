@@ -45,11 +45,11 @@
 
 ## 4. 实施顺序（获批后执行；不是新增 W0）
 
-A. **只读当前状态。** 在授权 DevBox 读取 `multica version`、`multica daemon status`、适用 `multica ... --help`、已选 Harness version/model list、当前项目 workflow/agent/skills/PR auto-done/wakeup/assignment semantics、GitHub Project 字段和权限、active/queued runs 与 Git refs。不得盲用示例命令或泄露 secrets。实际 CLI 路径以 installed help 为准。
+A. **只读当前状态。** 在另行获授权的部署准备阶段，于授权 DevBox 读取当前安装版本与 CLI 帮助（例如示意命令 `multica version`、`multica daemon status`、`multica ... --help` 均为示意且当前运行态 `NOT_VERIFIED`，须以实机 `multica --help` 实际输出为准）、已选 Harness version/model list、当前项目 workflow/agent/skills/PR auto-done/wakeup/assignment semantics、GitHub Project 字段与自动化权限、active/queued runs 与 Git refs。不得盲用示意命令、虚构未验证参数或泄露 secrets；本轮修订不执行任何运行时读取或配置变更。
 
 B. **构建受控资产。** 通过独立 docs/skills/必要配置 PR 保存经过复审的合同模板、三角色 Skill package（引用统一规则）、最小配置 manifest；如需要改 CI/Rulesets/权限，单列精确差异及授权，不能顺带弱化门。
 
-C. **隔离配置。** 使用可独立回滚的 V3 workflow/agent/skills 范围；如现有 workflow 被共享，按原生能力复制而非就地改。记录原项目/角色/绑定/状态自动化、实际 ID 和 revision，禁用/改设提前 Done 的逻辑只在授权范围内。如果只能全 workspace 修改且影响现有工作，不执行，保留可用安全替代路径。
+C. **隔离配置。** 使用可独立回滚的 V3 workflow/agent/skills 范围；如现有 workflow 被共享，按原生能力复制而非就地改。记录原项目/角色/绑定/状态自动化、实际 ID 和 revision；若需禁用或重配与 G5/DoD 冲突的 GitHub Project / PR 自动状态规则，须作为另行授权的未来部署动作执行（本轮不改动现网自动化）。如果只能全 workspace 修改且影响现有工作，不执行，保留可用安全替代路径。
 
 D. **真实 WP 接入。** 在适用 L5 产品 release 与 V3 deployment 授权均存在时，选择第一个真实可发包且 scope/依赖独立的 WP，登记一次 launch 并读回 actual run；把 skill bound/delivered/applied、handoff/返工/验收/closeout 等证据嵌入其实际交付。没有单独 synthetic benchmark 或额外启动阶段；如果平台不能在安全条件下执行，精准报告，仅影响该路线。
 

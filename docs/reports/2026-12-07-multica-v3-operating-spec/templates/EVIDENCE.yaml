@@ -1,6 +1,7 @@
 # TEMPLATE ONLY — actual evidence values required. Null means NOT_VERIFIED, not PASS.
+# Optional for Tier 1 lightweight WPs (which use concise native Issue/PR/QA/closeout receipts with actor/role/timestamp/revision/evidence).
 # Schema draft, not an executable validation tool or an authorization.
-schema_version: "v3-review-0.2"
+schema_version: "v3-rev1-0.3"
 wp_id: null
 contract:
   version: null
@@ -47,22 +48,22 @@ independent_qa:
   candidate_head_sha: null
   candidate_base_sha: null
   verdict: null # ACCEPT, REJECT, BLOCKED, CHANGE_REQUIRED, only from independent receipt
-gates: # Each entry has actual evidence and verifier; no automatic inference.
-  G0: {verdict: "NOT_VERIFIED", evidence: []}
-  G1: {verdict: "NOT_VERIFIED", evidence: []}
-  G2: {verdict: "NOT_VERIFIED", evidence: []}
-  G3: {verdict: "NOT_VERIFIED", evidence: []}
-  G4: {verdict: "NOT_VERIFIED", evidence: []}
-  G5: {verdict: "NOT_VERIFIED", evidence: []} # final aggregate only after both steps
-  G5a_precloseout: {verdict: "NOT_VERIFIED", evidence: []}
-  G5b_terminal_readback: {verdict: "NOT_VERIFIED", evidence: []}
+gates: # Each entry records actual verdict, verifier, timestamp and evidence; no automatic inference or author self-approval.
+  G0: {verdict: "NOT_VERIFIED", verifier: null, verified_at: null, evidence: []}
+  G1: {verdict: "NOT_VERIFIED", verifier: null, verified_at: null, evidence: []}
+  G2: {verdict: "NOT_VERIFIED", verifier: null, verified_at: null, evidence: []}
+  G3: {verdict: "NOT_VERIFIED", verifier: null, verified_at: null, evidence: []}
+  G4: {verdict: "NOT_VERIFIED", verifier: null, verified_at: null, evidence: []}
+  G5: {verdict: "NOT_VERIFIED", verifier: null, verified_at: null, evidence: []} # final aggregate only after both G5a and G5b
+  G5a_precloseout: {verdict: "NOT_VERIFIED", verifier: null, verified_at: null, evidence: []} # CL-01..04, CL-06 + pre-transition sanity
+  G5b_terminal_readback: {verdict: "NOT_VERIFIED", verifier: null, verified_at: null, evidence: []} # CL-05 actual terminal readback + dependency readiness
 delivery:
   authorization_ref: null
   actual_admission_receipt: null
   actual_merge_or_delivery_receipt: null
   accepted_revision: null
   integrated_or_release_evidence: []
-  disposition: null # accepted_pending_closeout / done / cancelled / superseded / other actual disposition
+  disposition: null # ACCEPTED_PENDING_CLOSEOUT / DONE / CANCELLED / SUPERSEDED (canonical uppercase logical enum)
 controls:
   risk_changes: []
   resource_exceptions: []

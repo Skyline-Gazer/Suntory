@@ -4,7 +4,7 @@
 
 | 类别 | 权威来源 | 实施核验 |
 | --- | --- | --- |
-| 合同及验收 | 受控 Git SPEC/ATDD | exact commit、fixture/oracle、dependency receipts |
+| 合同及验收 | 受控 Git SPEC/ATDD（冻结前规范内容，不含发包后动态回执） | exact commit、fixture/oracle、外部追加式发布/评审/dependency receipts |
 | 代码/构建/依赖 | Git、Lockfile、工具链及产物 | base/head/accepted SHA、必要版本与摘要 |
 | 质量及安全控制 | CI/Ruleset/权限 | 实际 required check、workflow source/branch、有效规则与准入 |
 | 运行与组织 | Multica、Harness、Skills | 实际 agent/runtime/model route、配置/Skill revision、加载/use receipt、权限 |

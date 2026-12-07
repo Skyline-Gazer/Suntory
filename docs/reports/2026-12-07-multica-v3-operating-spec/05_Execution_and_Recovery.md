@@ -2,7 +2,7 @@
 
 ## 1. 工作包交付循环
 
-1. GC 读当前授权与 DoR；确认唯一写入所有权、实际 run/queue、依赖和精确基线。将分配记录持久化后，从唯一已核验的入口启动一次 C；确认实际 Run ID 或明确未启动。
+1. GC 读当前授权（含独立复核 Owner HOLD 权威记录）与 DoR；确认唯一写入所有权、实际 run/queue、依赖和精确基线。将动态分配与读回记录写入外部追加式派发回执（不修改已冻结 SPEC/ACCEPTANCE 文件）后，从唯一已核验的入口启动一次 C；确认实际 Run ID 或明确未启动。
 2. C 接收唯一 contract pointer + WP-ID + 授权 + baseline/target + dependency receipts + working directory/ownership。自查合同、环境和写权限后编制内部 PLAN；普通 PLAN 不需要额外外部审批。
 3. C 自主安排内部人员/模型、TDD、实现、回归、PR、CI、Bot remediation、QC；在原授权范围内连续修复，不等 GC 重新发包。内部写入冲突由 C 自行管理。使用现有候选 PR/branch，禁止为了清空 Review 历史换 PR。只有明确授权才切换。
 4. C 提交 G1/G2 所需实际证据和候选 checkpoint，声明代码写入停止并保存可恢复 Session/worktree，转交独立 QA。若仍有真实 bot/CI 修复，原则上留在 in_progress；可并行的 QA 仅对固定快照，不表示已交付。
@@ -30,7 +30,7 @@
 ## 4. 接管与恢复安全
 
 - 停止/隔离旧 writer 是接管必要条件；核对 active/queued runs、实际进程/worktree/branch、remote head、未提交内容和锁。单次空 active_task 不能证明旧运行不再写入；有未知情况时只停受影响范围。严禁 force push、覆盖未保存成果或假定取消后一定无写入。
-- 依据现行 AGENTS.md，改派需 Owner 授权或明确已有委托；保留旧候选、审查与有效测试，记录新 writer、基线、scope、恢复点和授权。C 内部自行换 subagent 不属于外部承包者改派。
+- 依据现行 AGENTS.md，跨 Harness 外部改派需 Owner 授权或另行显式批准的有界委托。作为 OD-V3-02 批准的设计选项（**仅批准设计，不激活任何实际 Roster、供应商切换、额外支出或改派权限**），未来若存在单独批准的 Owner Fallback Roster 与委托记录（逐角色明确 Harness、真实独立额度池、资质、写权限/范围、成本包络、触发条件、有效期/撤销条件），GC 可在同时满足以下条件时执行单次串行改派：(a) 存在已证实的外部供应商额度耗尽、故障或授权恢复条件；(b) 已完成远端 checkpoint 并保全既有候选、审查与有效测试；(c) 已核验旧 writer 静默或可强制隔离（单靠空 `active_task` 不足），且无冲突活跃 Run；(d) 目标 Harness 属于真正独立的可用额度池（禁止同耗尽池 fallback）且维持独立 QA 角色隔离；(e) 绑定同一 WP、同一冻结合同 SHA 与当前 checkpoint，并回读实际新 assignment/Run ID。若静默性、资质、额度、权限不明或无合格路线，必须阻塞受影响 WP 并升级 Owner，不影响其他独立包。C 内部自行切换允许的模型/Subagent 不属于外部承包者改派。
 - QA 与 C 不共享候选写权限；QA 用不可变快照/只读访问与独立工具权限。真实可写 shell 或 MCP 若不能隔离，明确风险并采取受控外部 QA 路线。技能指令本身不是权限控制。
 - 上游阻塞只暂停有真实硬依赖的工作，其他 WP 继续；可复验的独立证据保留。无需每次重新通知 Owner 才能继续已授权工作。
 

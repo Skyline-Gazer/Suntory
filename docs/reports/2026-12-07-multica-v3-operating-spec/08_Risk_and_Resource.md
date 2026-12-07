@@ -12,7 +12,7 @@ Risk 是尚未发生但可能影响交付的事件；Issue 是已观察到的问
 | 安全、不可逆、重大成本或合同变更 | GC + QA，Owner/授权者决策 | 隔离、证据、明确授权 |
 | 风险验收 | QA 核验、授权者决策 | 记录残余风险，不替代强制质量门 |
 
-风险记录最少字段：RISK-ID，affected WP/contract revision/dependency，cause-event-impact 描述、实际证据/假设、发生可能性与影响（定性及理由）、trigger、owner、mitigation、contingency、residual exposure、decision authority、review event、status。没有统计基础不编造概率或风险得分。常规 bug 用现有 PR/工作包记录，不制造重复风险事项。
+风险记录按实际风险分级：常规 Tier 1 工作包仅在出现实质风险时以简洁条目记录风险、责任人与缓解措施，**不强制维护 13 字段完整风险台账**；重大跨包、安全、宿主或 Tier 2 发布风险记录最少字段：RISK-ID，affected WP/contract revision/dependency，cause-event-impact 描述、实际证据/假设、发生可能性与影响（定性及理由）、trigger、owner、mitigation、contingency、residual exposure、decision authority、review event、status。没有统计基础不编造概率或风险得分。常规 bug 用现有 PR/工作包记录，不制造重复风险事项。
 
 在 DoR、重大变化、真实事故/阻塞、QA、release 和 Progress Report 检查影响与变化。可信的泄露/数据破坏/未授权发布写入、将突破批准的成本预算、丢失有效恢复点或不兼容的冻结接口，须在已有权限内停止受影响操作、保护证据并升级；未受影响包继续。普通可恢复失败由 C 自行处理。风险接受是显式授权的残余风险处置，不是 FAIL/UNKNOWN 自动变 PASS。
 
@@ -22,7 +22,7 @@ Risk 是尚未发生但可能影响交付的事件；Issue 是已观察到的问
 
 DoR 的资源信息：实际可用 Runtime/账户授权、已批准的订阅与额外付费预算（如明确有）、目标工作目录/容量约束、访问权限、共享资源/锁和已批准的期限；以当前记录为准。未知数据记 NOT_VERIFIED，不能自行设置阈值、声称额度充足或零成本。
 
-C 可在预算和合同内自主选择可用模型及 worker；同一 provider/订阅池不能作为独立 quota fallback。不可无授权产生额外付费或越过平台安全限制。若资源不足，保存远端 checkpoint、按章 07 安全释放自身可再生资源、选择真实合格的可用路线或暂停受影响包；涉及跨包共享资源或承包者改派则由 GC 按实际授权协调。不能以强制重复启动或规避 provider refusal 恢复。
+C 可在预算和合同内自主选择可用模型及 worker；同一 provider/订阅池不能作为独立 quota fallback。不可无授权产生额外付费或越过平台安全限制。若资源不足，保存远端 checkpoint、按章 07 安全释放自身可再生资源、选择真实合格的可用路线或暂停受影响包；涉及跨包共享资源或跨 Harness 外部改派则由 GC 按现行 AGENTS.md 授权（或未来另行批准的 OD-V3-02 有界 Fallback Roster，见章 05 §4；本方案不激活任何实际 Roster 或额外支出）协调。不能以强制重复启动或规避 provider refusal 恢复。
 
 ## 3. 宿主资源及观察
 

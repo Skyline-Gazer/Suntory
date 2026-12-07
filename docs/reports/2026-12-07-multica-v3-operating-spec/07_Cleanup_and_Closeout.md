@@ -21,19 +21,21 @@ GC 按授权、真实 ref 与依赖逐项判定 KEEP / ARCHIVE_THEN_RETIRE / HOL
 
 ## 4. 必要 vs 可延期收尾
 
-必要项：成果/恢复证据持久化，已接受交付真实可追溯，写入所有权与关键锁/资源安全释放，相关状态及依赖一致，适用审查记录齐全。缺必要项，则 ACCEPTED_PENDING_CLOSEOUT 或 BLOCKED，禁止假 DONE，相关资源/依赖按合同约束不得错误释放。G5a 在实际交付、证据和必要安全收尾满足后准许终态收敛，不预要求终态标签已写入；G5b 检查实际关闭/状态回读。下游依赖释放按章 04/06 的条件执行，不将未来下游 Run 作为上游 G5b 必要证据。
+必要项分为**转换前（G5a）**与**转换后（G5b）**两阶段，避免循环等待：
+- **G5a（转换前必要条件）**：成果/恢复证据持久化（`CL-01`），写入所有权、关键锁与工作目录静默安全（`CL-02`），授权清理边界核验无误删（`CL-03`），适用归档/退休逐 ref 核验（`CL-04`），未完成可延期项清晰归属（`CL-06`），以及转换前状态健全性（无冲突活跃 Run/未结 PR、无未决 Owner HOLD）。G5a **绝不**要求 Issue 已关闭、Project 已 Done、Multica 已 done 或下游 Run 已启动。缺 G5a 必要项时，维持 `ACCEPTED_PENDING_CLOSEOUT` 或 `BLOCKED`，禁止假 `DONE`。
+- **G5b（转换后终态回读）**：在 G5a 通过且获授权执行终态转换后，实测回读适用已配置对象的终态对齐（`CL-05`）并执行下游依赖就绪评估。部分终态同步失败时保留真实事实与 `ACCEPTED_PENDING_CLOSEOUT` / `pending_reconciliation`，仅安全重试缺失转换，不反复重开/重关。下游依赖释放按章 04/06 条件执行（accepted-input 依赖按合同验收条件释放，完整 DoD 依赖仅在 G5b 后释放），不将未来下游 Run 作为上游 G5b 必要证据。
 
-非必要 housekeeping：例如保留一处已安全隔离且不影响其他工作的历史 worktree 等，须登记 owner、理由、授权与处置，不阻塞无关可交付 WP。取消/替代包使用单独处置回执，不伪装接受。可延期不等于授权删除。
+非必要 housekeeping：例如保留一处已安全隔离且不影响其他工作的历史 worktree 等，须登记 owner、理由、授权与处置，不阻塞无关可交付 WP。取消/替代包使用单独处置回执（`CANCELLED` / `SUPERSEDED`），不伪装接受。可延期不等于授权删除。
 
 ## 5. Closeout verification matrix
 
-| ID | 检查 | 证据 |
-| --- | --- | --- |
-| CL-01 | 成果、合同、验收、产物/回退点已保存 | exact SHA/digest + URL |
-| CL-02 | 无冲突 writer、需释放的锁/工作目录安全 | run/lease/ref/cleanliness readback |
-| CL-03 | 清理权限与实际范围明确，未删除未推送/共享/证据 | per-item disposition |
-| CL-04 | 归档与退休适用时逐 ref 验证 | tip、保护、可达、actual result |
-| CL-05 | Issue/Project/task/PR 对齐及相关依赖真实状态 | 章 06 reconciliation receipt |
-| CL-06 | 未完成收尾分类、owner、影响明确 | exceptions/debt |
+| ID | 所属阶段 | 检查 | 证据 |
+| --- | --- | --- | --- |
+| CL-01 | G5a（转换前） | 成果、合同、验收、产物/回退点已保存 | exact SHA/digest + URL |
+| CL-02 | G5a（转换前） | 无冲突 writer、需释放的锁/工作目录静默安全、转换前状态健全 | run/lease/ref/cleanliness readback |
+| CL-03 | G5a（转换前） | 清理权限与实际范围明确，未删除未推送/共享/证据 | per-item disposition |
+| CL-04 | G5a（转换前，适用时） | 归档与退休适用时逐 ref 验证 | tip、保护、可达、actual result |
+| CL-05 | G5b（转换后回读） | 适用已配置 Issue/Project/task/PR 终态对齐及依赖就绪评估 | 章 06 reconciliation receipt |
+| CL-06 | G5a（转换前） | 未完成可延期收尾分类、owner、影响明确 | exceptions/debt |
 
-无适用归档时 CL-04 可按合同证据记 N/A；不能把未执行必要清理记 PASS。GC 在 G5 汇总实际回执，QA 核对必要证据。
+无适用归档时 `CL-04` 可按合同证据记 `N/A`；可选未配置的 Project 视图字段不阻塞 `CL-05` / DoD；不能把未执行必要清理记 `PASS`。GC 在 G5a/G5b 分阶段汇总实际回执，QA 核对必要证据。

@@ -1,10 +1,11 @@
 # WP-<stable-id> — <observable deliverable>
 
-> TEMPLATE ONLY / NOT_RELEASED. Replace placeholders with authorized facts. A template is not a contract, CI result or launch instruction. See ../03_SPEC_and_Work_Package.md and ../04_ATDD_and_Quality_Gates.md.
+> TEMPLATE ONLY / NOT_RELEASED. Pre-freeze normative contract draft ONLY. Replace placeholders with authorized facts before freezing. Do NOT insert post-freeze runtime readbacks, assignment receipts, or contract review receipts into this file (those belong in external append-only release/dispatch records pinning this file's immutable Git SHA). See ../03_SPEC_and_Work_Package.md and ../04_ATDD_and_Quality_Gates.md.
 
 ## Identity and authority
 - WP ID:
 - Contract version:
+- Delivery tier (`Tier 1` lightweight default / `Tier 2` formal, with risk rationale):
 - Source product requirements / approved decisions (exact revision and IDs):
 - GitHub Issue / project binding:
 - Applicable repository AGENTS.md, quality and safety policy revisions:
@@ -12,7 +13,7 @@
 - Candidate delivery type (PR, artifact, document, etc.) / target:
 - Release authority and any merge/freeze/publish/cleanup restrictions:
 
-The release receipt outside this file pins the immutable contract revision and acceptance source; do not include a self-referential commit SHA.
+The external append-only release/dispatch receipt outside this file pins this file's immutable contract revision and acceptance source; do not include a self-referential commit SHA or post-freeze runtime fields.
 
 ## Objective
 State externally observable result; non-goals.
@@ -25,7 +26,7 @@ State externally observable result; non-goals.
 - Consumer/interface constraints:
 
 ## Scope / ownership
-Allowed repositories, write paths, generated files/tests/docs, public interfaces, accountable Harness assigned at release; shared-write and semantic dependency disposition; explicit exclusions. Any additional scope requires applicable authorization.
+Allowed repositories, write paths, generated files/tests/docs, public interfaces, planned contractor eligibility/constraints (do NOT record runtime assigned Harness/Agent ID here — record actual assignment in the external release/dispatch receipt); shared-write and semantic dependency disposition; explicit exclusions. Any additional scope requires applicable authorization.
 
 ## Requirements
 | REQ-ID | Normative requirement (MUST/MUST NOT) | Source | AC-ID(s) |
@@ -46,5 +47,5 @@ Approved cost/entitlements and host/resource constraints, privileges, task owner
 ## Risk, exception, change
 Material risks/triggers, recovery/retention, known exceptions and CR route. Stop only affected scope for real ambiguity, missing dependency, loss of ownership, security or authority.
 
-## DoR receipt (completed by accountable GC and independent QA)
-DOR-01..07 from chapter 03; link actual evidence and verdict for every applicable item, independent contract adequacy, exact release authority, current dependency/ownership/run check and assignment receipt. DRAFT / CONTRACT_READY / RELEASE_READY must not be conflated. Unknown is NOT_VERIFIED; no release if mandatory item missing. No ordinary implementation PLAN approval gate.
+## External DoR & release receipt pointer (recorded OUTSIDE this frozen file)
+Do NOT mutate this frozen contract to add post-freeze evidence. Record `DOR-01..07` verdicts, independent contract adequacy review receipt, exact release authority, Owner HOLD verification, live dependency/ownership/run readbacks, actual assigned Harness/Agent ID, and launch receipt in an external append-only release/dispatch record referencing this file's immutable Git SHA and path. `DRAFT` / `CONTRACT_READY` / `RELEASE_READY` must not be conflated. Unknown is `NOT_VERIFIED`; no release if any mandatory item is missing. No ordinary implementation PLAN approval gate.

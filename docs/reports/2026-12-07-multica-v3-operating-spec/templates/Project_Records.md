@@ -1,10 +1,10 @@
 # Project record templates (review draft)
 
-Use existing GitHub Issue/Project/PR and delivery evidence where possible. These are compact field sets, not mandatory extra files, tasks, dashboards or new services.
+Use existing GitHub Issue/Project/PR and delivery evidence where possible. These are compact field sets, not mandatory extra files, tasks, dashboards or new services. For Tier 1 lightweight WPs, concise native Issue/PR comments carrying actor, role, verification timestamp, immutable Git contract SHA/path, exact candidate SHA and evidence URLs satisfy receipt requirements without separate YAML files. Preserve prior receipts by append-only practice (GitHub comments are editable, so never use an unpinned Issue body as the frozen SPEC/AC).
 
 ## Project Progress Report
 - Snapshot UTC/SGT and actual source/readback times; last-known data labelled.
-- Released packages N; accepted among N (accepted pending closeout / Done); not accepted (active/review/blocked); cancelled separately; draft/held/unreleased separately. Define denominator consistently, avoid duplicate statuses and unsupported completion percentages.
+- Released packages N; accepted among N (`ACCEPTED_PENDING_CLOSEOUT` / `DONE`); not accepted (`IN_PROGRESS` / `IN_REVIEW` / `BLOCKED` / `HOLD`); `CANCELLED` / `SUPERSEDED` separately; `DRAFT` / held / unreleased separately. Define denominator consistently, avoid duplicate statuses and unsupported completion percentages.
 - New accepted deliverables since prior report (WP, actual SHA/artifact, CI/QA/merge evidence).
 - Critical dependency frontier; active WP, accountable Harness, actual run vs Issue status, PR/head/base, outstanding gates, next action.
 - Material risks/issues/changes/resource pressure/config drift, impact and owner; only genuine Owner decisions.
@@ -24,4 +24,4 @@ Actual reviewer identity/route, independence/qualification, timestamp; exact con
 Release ID/type/target; approved scope, accepted WP revisions, excluded items, integrated SHA and artifact digests/provenance; REL-01..06 applicable actual evidence, risk/rollback/migration/docs, actual authority, actual merge/freeze/publish/deploy and smoke result. Distinguish candidate acceptance and release acceptance.
 
 ## Cleanup / reconciliation receipt
-WP-ID and stable Issue/Project/task/PR IDs; accepted SHA/digest or actual cancellation; G5a precloseout / G5b actual terminal readback; CL-01..06; durable recovery/evidence, writer/lock readback, resources kept/released; per-ref authorization, exact tip, archive protection/reachability and actual result if applicable; before/after statuses and run IDs, dependency release evidence; remaining debt/owner/impact. Never prefill PASS or close a package from PR merge alone.
+WP-ID and stable Issue/Project/task/PR IDs; accepted SHA/digest or actual `CANCELLED`/`SUPERSEDED` disposition; G5a pre-transition (`CL-01..04`, `CL-06`, pre-transition sanity, Owner HOLD recheck — never requiring terminal `DONE` beforehand) vs G5b actual terminal readback (`CL-05`, applicable configured objects only — optional unconfigured Project fields do not block DoD); durable recovery/evidence, writer/lock readback, resources kept/released; per-ref authorization, exact tip, archive protection/reachability and actual result if applicable; before/after statuses, pre-write re-read / post-write readback and residual TOCTOU / `pending_reconciliation` notes if any; verifier/role/timestamp; dependency release evidence (never requiring future downstream Run); remaining debt/owner/impact. Never prefill `PASS` or close a package from PR merge alone.

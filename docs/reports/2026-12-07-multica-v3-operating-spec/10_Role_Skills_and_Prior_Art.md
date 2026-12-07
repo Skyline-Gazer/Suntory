@@ -4,8 +4,9 @@
 
 角色 Skill 是可重复使用的方法和执行清单，不是强制安全控制。优先 Multica native per-agent Workspace Skills：独立 package 内的 SKILL.md 可附 references/templates，实际绑定到 agent ID，不仅绑定抽象角色；使用经复核的固定内容版本和 digest，防止自动 upstream refresh 覆盖裁剪。把硬边界和任务入口放在常驻 Agent Instructions，具体流程放 Skill，GitHub/权限/实际证据负责强制执行。参见 [Skills](https://multica.ai/docs/skills)、[providers](https://multica.ai/docs/providers)。
 
+- **渐进式上下文披露（Progressive Disclosure）**：常规工作包执行默认仅加载对应角色的简洁 Role Skill + Git 固定的 WP 合同（Tier 1 紧凑合同或 Tier 2 正式合同）+ 现行仓库规则（`AGENTS.md` / `rules/quality.md` / `rules/safety.md`），不要求每次工作包加载全部 14 章治理规范；仅在遇到例外、CR、跨包冲突或需要查阅细则时按需引用完整规范章节。无论上下文加载策略如何，所有硬性安全、质量与授权约束始终生效。
 - 共享引用现行 AGENTS.md、quality/safety rules、已批准 V3 文档及 WP 合同固定版本；不重复复制冲突的要求。
-- 必须明确调用相关 Skill 的 trigger；实际 Runtime 可能自行选择是否加载。验证 binding、delivery、use 三者分别成立；文件存在/Not verified 不是实际使用。
+- 必须明确调用相关 Skill 的 trigger；实际 Runtime 可能自行选择是否加载。验证 binding、delivery、use 三者分别成立（当前均为运行态 `NOT_VERIFIED`，本轮不实施或激活 Skill）；文件存在/Not verified 不是实际使用。
 - 不预设固定模型 slug、预算、内层 worker 数量。区分 Multica 外层选择 Harness/合约责任人与 Harness 内层自行分配模型；适用 QA 能力及权限是独立验收条件，而非默认限制分包内部。
 - 方案只给出 Skill 候选内容合同，实际可导入包、路径、运行配置与绑定按章 11 经复审后制作/验证；本章不是可直接运行的配置。
 

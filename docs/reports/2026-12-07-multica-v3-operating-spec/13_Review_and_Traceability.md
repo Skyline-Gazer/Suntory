@@ -55,8 +55,16 @@
 | RV-26 | 发现同一个外部 blocker 多次 | 有证据的 bounded recovery 或明确阻塞，不增加细粒度协调 |
 | RV-27 | 报告只有自报 90% 或旧状态 | 不接受数字；准确统计/证据/unknown |
 | RV-28 | 设计要求弱化现有 AGENTS.md | 拒绝；单独合法修订与授权才可能生效 |
-| RV-29 | G5 要求已 Done，而 Done 要求 G5 完成 | G5a 前置核验→合法关闭→G5b 终态回读，消除循环；不预要求下游启动 |
-| RV-30 | Issue 关闭成功、Project/Multica 同步失败 | 保留真实部分状态，逻辑待收尾，安全重试缺失转换 |
+| RV-29 | G5 要求已 Done，而 Done 要求 G5 完成 | G5a 转换前核验（`CL-01..04`/`CL-06` + 转换前健全性）→ 合法关闭 → G5b 终态回读（`CL-05`），消除循环；不预要求下游 Run 启动 |
+| RV-30 | Issue 关闭成功、Project/Multica 同步失败 | 保留真实部分状态与 `ACCEPTED_PENDING_CLOSEOUT` / `pending_reconciliation`，写前重读 + 安全重试缺失转换，不重开/重关 |
+| RV-31 | 冻结 SPEC/ACCEPTANCE 内嵌发包回执或评审回执 | 违反合同不可变性并造成 SHA 自引用；动态/评审/派发回执必须外置至追加式外部记录（章 03/04、模板 `SPEC.md`/`ACCEPTANCE.yaml`） |
+| RV-32 | 并发 Owner HOLD 或 Project 自动化在 GC 读回与写入之间变更状态 | Owner HOLD 独立于可写进度字段且具否决权；GC 单协调人串行 + 写前重读中止漂移 + 写后读回标 `pending_reconciliation`，诚实记录非原子 API 残余 TOCTOU 风险（章 02/06） |
+| RV-33 | 可编辑 GitHub Issue 正文直接作为唯一冻结 SPEC/AC 并被修改 | 禁止以未固定 SHA 的可编辑 Issue 正文替代冻结 SPEC/AC；Tier 1 仍须绑定不可变 Git commit + 路径/章节，实质变更走 CR 与新 SHA（章 03 §5） |
+| RV-34 | 将高风险/多 PR/安全敏感工作误判为 Tier 1 以跳过正式验证 | 分层基于真实风险与依赖而非 WP 编号或 PR 数；GC 不得单方面降级高风险包或豁免强制谓词，争议须升级（章 03 §5） |
+| RV-35 | 将基于 `dev` 的研发文档 PR 直接改 base 至孤立分支 `audit-and-analysis` | 无共同祖先（`NO_COMMON_ANCESTOR`），禁止强行改 base 或合入无关历史；必须基于 `audit-and-analysis` 新建分支移植纯文档文件（章 00/12） |
+| RV-36 | 未配置或可选 GitHub Project 视图字段缺失导致阻塞 DoD | GitHub Project 为可选/最小必要镜像视图；未配置的可选字段不阻塞 `CL-05`/DoD，仅批准政策明确要求的字段须核验收敛（章 06/07） |
+
+*(注：同池额度耗尽对应 `RV-18`，下游 Run 非上游关闭前置对应 `RV-29`，未验证运行态对应 `RV-23`，均已保持原编号不重排。)*
 
 复审须检查每条反例是否有清晰的跨章判定路径，必要时提出有效反例补充。此处是文档一致性验证，不要求另建运行任务模拟上述反例。实际 runtime/CI/权限验证嵌入真实合格交付。
 
@@ -69,8 +77,9 @@
 | 现行 AGENTS 与安全规则 | 保留单协调人串行发包、旧 writer 隔离、改派需要实际授权；无自动 merge/delete | 未更改规则 |
 | native 能力 | 回读公开官方 Workflow/Issues/Skills/providers/GitHub integration/CLI 与 OpenCode agent docs | 安装版本/真实权限、动态回原 C、无副作用转换未现场验证 |
 | L5 权威 | 回读 #67 固定 HEAD 三份草案及 #15 最新 D/B/C；不将草案/旧 provisional 视为冻结 | 实际最新产品执行和最终 readiness 应由其授权负责人继续 |
-| 完整收尾 | 交叉复核发现 G5/Done 循环风险，已改为 G5a 前置核验与 G5b 后置回读；明确 downstream release 不倒置；accepted vs done、必要/可延期 cleanup 分离 | 自动化/Project 实际字段未现场验证 |
-| 文档/模板 | 初稿固定 SHA 8a50aea4 全量 20/20 文件远端回读，16/16 标准及初始 28/28 反例编号已核对；本轮修订新增 2 条收尾反例，最终 SHA 仍需实际复验 | 本文不预写未来 CI PASS 或 independent review PASS |
+| 完整收尾 | Round 1 已同步修正章 07 L24 与 `CL-01..06` 的 G5a/G5b 分界（F-03），明确 `CL-01..04`/`CL-06` 属 G5a、`CL-05` 属 G5b；明确可选 Project 字段不阻塞 DoD 及 Owner HOLD 独立权威（F-05） | 自动化/Project 实际字段未现场验证 |
+| 渐进形式化与回退 | Round 1 已落实 OD-V3-01（Tier 1 轻量默认 / Tier 2 正式交付、延期双检出 CI oracle）与 OD-V3-02（有界跨 Harness Fallback 设计选项，未激活任何实际 Roster）；已移除冻结模板中的运行时回执字段（F-02）并补齐 `EVIDENCE.yaml` `verifier`/`verified_at`（F-06） | 实际 Roster/部署/Skill 绑定均未激活，运行态 `NOT_VERIFIED` |
+| 文档/模板与分支迁移 | Round 1 已将精确 20 文件从 `1f4f1cee` 移植至 `audit-and-analysis`（基线 `2d3be761`），补齐 `RV-31..36` 与 3 个真实 WP 走查，统一大写处置枚举（F-10），刷新 `#67`/`#15` 实时回读（F-08）并标注 CLI 示意命令（F-09） | 本文不预写未来 CI PASS 或 independent review PASS；须由独立非作者 QA 实测复核 |
 
 **作者的检查不等于独立复审。** 不预填任何独立 PASS；实际 PR CI 和 bot review 结果以最终 SHA 实时回读为准。没有部署/上线证明。公开文档核验不等于代码级审计或当前运行验证。
 
@@ -89,9 +98,9 @@
 
 ## 5. 尚需批准/现场确定的参数
 
-A. 设计整体及其与 AGENTS.md 的优先/修订关系；任何新增委托（承包者接管、合并、清理、配置）必须显式记录，当前不扩权。  
-B. 实际 native Workflow/Project 映射、角色绑定、权限/可用路线、可信验收来源和现有 CI 实施方式；以现场回读选择最小方案。  
-C. 具体资源 envelope、报告 cadence、保留期限及自动化范围：沿用已批准实际政策；未知不自行填写。  
-D. V3 部署、真实 L5 释放和发布：独立于本次设计复审；当前 #15 继续控制。
+A. 设计冻结及分支/规则边界：设计复审通过后需 Owner 显式批准设计冻结；本方案存于 `audit-and-analysis`，任何晋升为 `dev` 权威规则或新增委托（含 OD-V3-02 实际 Fallback Roster 与额度/权限授权、合并、清理、配置）均须另行显式批准，当前全部 LOCKED。  
+B. 实际 native Workflow/Project 映射、角色绑定、权限/可用路线、可信验收来源和现有 CI 实施方式：以另行授权后的现场回读选择最小方案（本轮不执行部署或运行时修改）。  
+C. 具体资源 envelope、报告 cadence、保留期限及自动化重配范围：沿用已批准实际政策；未知不自行填写。  
+D. V3 部署、实际 Fallback Roster 激活、真实 L5 SPEC 冻结/释放和发布：独立于本次设计复审；当前 #15 继续控制。
 
 设计文档评审通过仅表示方案可实施，不是产品 PASS、部署 PASS 或授权上线。

@@ -21,7 +21,8 @@ GC = General Contractor；C = Contractor；QA = Independent Supervisor（独立�
 2. GC 可以在明确委托内拆包、检查依赖、登记所有权、一次发包、组织独立验收、修复跟踪偏差。仓库写权限不等于业主权限；GC 不能自行批准新增需求、预算、豁免验收或合并。
 3. C 可直接制定和修改 PLAN、增加测试、选择实现和内部工作者、修复有效 Review Findings、在既定权限内执行 CI/PR 和包内清理。不需要对每条测试失败、每次提交或局部实现调整重新请示。
 4. QA 可要求按现有合同补足证据和修正缺陷；不得提出未授权新功能作为拒收条件，不能修改被验收产品或代替分包完成实现。实际 QA 需独立作者身份/上下文、适合任务的能力和独立证据。不同模型不是独立性的充分条件；共享同一作者 Session 内的 subagent review 是内部 QC。
-5. 对共享写入范围，依据 [AGENTS.md](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/4b9519372c18311b7a09ed38feff980aeff5d714/AGENTS.md) 由一名被授权的协调人串行完成冲突检查、持久化分配和启动。旧写入方未确认停止或可靠隔离，不得切换承包者。当前规则对换人需要 Owner 授权，除非已有明确委托覆盖该操作；V3 不默认扩大该委托。
+5. 对共享写入范围，依据 [AGENTS.md](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/4b9519372c18311b7a09ed38feff980aeff5d714/AGENTS.md) 由一名被授权的协调人串行完成冲突检查、持久化分配和启动。旧写入方未确认停止或可靠隔离，不得切换承包者。当前规则对跨 Harness 外部改派需要 Owner 授权；作为 OD-V3-02 批准的设计选项，未来仅当存在另行显式批准的 Owner 委托记录与受控 Fallback Roster（逐角色列明 Harness、真实独立额度池、资质、权限/写范围、成本包络、触发条件及有效期/撤销条件）时，GC 方可在该边界内执行有界跨 Harness 改派（详见章 05 §4）。本设计批准不激活任何实际 Roster、供应商切换、额外支出或改派权限；未获实际授权前继续沿用现行 AGENTS.md。
+6. Owner HOLD / 释放 / 授权记录独立于普通可写进度字段；GC 任何状态同步都不得覆盖或绕过 Owner 权威指令，执行发包、释放、改派或合并准入前必须独立复核当前 Owner 权威记录，不可读时 fail closed。
 
 ## 3. 决策分类
 

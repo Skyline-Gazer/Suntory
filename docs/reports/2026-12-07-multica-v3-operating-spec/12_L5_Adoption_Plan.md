@@ -2,14 +2,16 @@
 
 ## 1. 现有产品权威和状态
 
-源文件使用实际回读的 PR #67 HEAD（编制时 OPEN，未合并；内容明确草案）：
+源文件按实际回读时点分层记录（历史快照保留，不以旧快照覆盖新状态）：
 
-- [L5 Product SPEC (Raw)](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/5feae6226471bae6907d1dbb60d10dcbf9475a31/docs/specs/2026-12-06-l5-implementation-readiness/01-draft-product-spec.md)
-- [L5 Implementation PLAN (Raw)](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/5feae6226471bae6907d1dbb60d10dcbf9475a31/docs/specs/2026-12-06-l5-implementation-readiness/02-draft-implementation-plan.md)
-- [First-Stage Coding Packages (Raw)](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/5feae6226471bae6907d1dbb60d10dcbf9475a31/docs/specs/2026-12-06-l5-implementation-readiness/03-first-stage-coding-packages.md)
-- [OD-41..47](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7456489450)；[最新 L4 D/B/C 与执行澄清](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468573713)。
+- **Round 1 修订时实时回读（PR #67 OPEN、未合并，HEAD `933271a1a919db6ac15d5c76bd6c20f246774a4a`，base `audit-and-analysis` `2d3be761df75c10dbc72c2dbb0c8573941d47c70`）**：
+  - [L5 Product SPEC (Raw @ 933271a1)](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/933271a1a919db6ac15d5c76bd6c20f246774a4a/docs/specs/2026-12-06-l5-implementation-readiness/01-draft-product-spec.md)
+  - [L5 Implementation PLAN (Raw @ 933271a1)](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/933271a1a919db6ac15d5c76bd6c20f246774a4a/docs/specs/2026-12-06-l5-implementation-readiness/02-draft-implementation-plan.md)
+  - [First-Stage Coding Packages (Raw @ 933271a1)](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/933271a1a919db6ac15d5c76bd6c20f246774a4a/docs/specs/2026-12-06-l5-implementation-readiness/03-first-stage-coding-packages.md)
+- **初稿编制历史快照**：PR #67 `5feae6226471bae6907d1dbb60d10dcbf9475a31`（现已被 `fb3cbd179` 与 `933271a1a` 更新）。
+- **#15 权威决策与进展回读**：[OD-41..47](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7456489450)；[L4 D/B/C 选择](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468573713)；[W6B `poc.9`/`poc.10` 精确摘要冻结](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468943277)；[L4 最终交接档案](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469344324)；[Owner 接受 Track A/C 与 L5 前置准备派发](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469491946)。
 
-**现有 L5 文档不是已冻结合同。** 原始草案含 provisional router/cache/budget 描述，最新 Owner 已选择 D/B/C，实际 W6B–W7 仍按其授权执行；OD-45 只允许 L5 readiness revision。总体 Shared PoC Owner acceptance、L5 SPEC_FREEZE/Gate B/PLAN acceptance、AUTH-07 和实际 dev 产品执行/发布仍需各自适用授权；资产 #6、F-55 待决/依赖必须按最新有效记录核验。不能让 V3 讨论或设计 PR 提前打开任何 gate。#67 的实际 review 需依据最新 head 全量处置，不用本方案取代其产品合同审查。
+**现有 L5 文档不是已冻结合同。** L4 W6B/W7 技术完成、`poc.9`/`poc.10` 精确摘要冻结及 #15 最新 L5 前置准备派发，与未决合规收尾（如资产 #6、F-55 及最终收口项）、L5 SPEC_FREEZE/Gate B/PLAN acceptance、AUTH-07 及实际 `dev` 代码开发/发布授权相互独立。不能让 V3 讨论、修订 PR 或 L4 技术完成提前打开任何 L5 门禁或宣称总体 gate PASS。#67 的实际 review 需依据最新 head 全量处置，不用本方案取代其产品合同审查。
 
 ## 2. 接入方式：复用 11 个真实 WP，不制造实验任务
 
@@ -26,16 +28,22 @@
 
 不假定表中候选已可执行。实际重读最新 PR #67、#15、dev、其他运行、配套 docs 仓库、真实路径和验收要求，更新现有工作包合同与追溯表；只补 V3 必要字段/缺陷，禁止为 V3 重新规划已批准功能。原 WP 数量和路径可能随合法修订改变；不得用历史 “50 disjoint paths” 代替重新核验。若共享文档/生成文件/CI 未在 allowlist，先处理所有权和合法 scope，不隐式扩权。
 
-## 3. 真实发包样例（WP02，未释放）
+## 3. 代表性工作包走查（文档级设计验证，未释放、未派发）
 
-从原 WP02 提取既有 F-40、TRIM-TODO-01、路径、接口、负向控制及配套文档，不另造需求。冻结后 SPEC 引用实际 contract SHA；C 自主 PLAN。ATDD 需独立验证适用真实 build/默认禁用输出、现行合同禁止外部渲染、启用非法远端配置的规定结果、Mermaid/KaTeX/Expressive Code 非回归，以及实际 doc parity。具体 fixture、断言、错误码、构建/CI 命令和路径必须来自最终批准合同，模板中的例子不是授权。监理按真实构建产物和 cloud CI 验收，保留已有 unit tests/TDD 证据。若 WP02 不具备前提，选其他实际合法 WP；没有符合条件的 WP 则报告真实 gate，不启动人为任务。
+按真实风险分级验证三类代表性 L5 工作包的最小充分交付路径（均不构成提前释放）：
+
+1. **常规单 PR 包 — `L5-WP-02`（PlantUML 默认关闭/禁止外部服务，默认 Tier 1）**：直接引用冻结后 `audit-and-analysis` 上固定 SHA 的 WP02 章节作不可变合同，绑定 1 个规范 Issue 与 1 个 Multica task、1 个 PR；C 自主完成 PLAN、云端 TDD Red→Green、构建验证与 bot 收口；独立 QA 核验 diff、云端 CI 与 `dist/` 产物并留评回执；GC 完成授权合并与收尾，**无需单独创建 `ACCEPTANCE.yaml` / `EVIDENCE.yaml` / 外部 `PLAN.md`**。若 WP02 不具备前提，选其他实际合法 WP；无合格包则报告真实 gate，不启动人为任务。
+2. **跨包共享写依赖 — `L5-WP-05`（#6 资产来源）+ `L5-WP-07`（Gallery 裁剪，Tier 1 + 串行写控制）**：两者共享 `src/constants/lqips.json` 与 `docs/asset-provenance.md`；GC 在 G0 强制串行化所有权并以前包真实已接受 SHA 为后包基线，拒绝“先并行再 rebase”；各自沿用轻量合同与原生 PR/CI/QA 证据，通过 G5a→终态转换→G5b 避免关闭循环。
+3. **高风险架构/集成发布 — `L5-WP-11`（`suntory-theme` 打包、Router D、增量 C、性能预算 B，Tier 2 正式交付）**：仅在 `L5-WP-01..10`、W6B/W7 决策及 L5 stage gate 满足后释放；拆分为有序 Stage-2 子 PR（非自动关闭关联），按需启用多 PR 追踪、`REL-01..06` 发布计划、不可变产物摘要（SHA-256/bytes/SRI）与 `#24` 清洁消费者 `npm`/`pnpm` 独立 QA 验收。
+
+具体 fixture、断言、错误码、构建/CI 命令和路径必须来自最终批准合同，本节走查不是执行授权。
 
 ## 4. 实施批次与输出
 
 | 批次 | 内容 | 结果/验收 |
 | --- | --- | --- |
 | I：设计复审 | 固定候选 SHA 逐章、跨章、原生文档、AGENTS/授权及 L5 parity 复核 | 全部 blocking findings 修复；Owner 确认设计范围，不等于部署授权 |
-| II：工程资产 | 冻结经批准 SPEC，实际模板和三个 Skill package；独立最小治理改动 PR，验证 docs/links/必要 CI 和 bot closure | 真实 files/revisions/digests、review evidence；不改在途产品 |
+| II：工程资产 | 在纯文档分支 `audit-and-analysis` 上冻结经批准 V3 规范，准备最小模板与三个 Skill package；若涉及将条款晋升至 `dev` 权威产品规则或改 CI/Rulesets/权限，须另立独立授权 PR，严禁将过程性规范合入 `dev:docs/` | 真实 files/revisions/digests、review evidence；不改在途产品 |
 | III：配置与接入 | 章 11 只读现状、隔离配置、回滚 manifest，复用现有 L5 合同、验收与依赖 | 实际 native mapping/权限/绑定/触发条件可用；产品及 V3 释放授权 |
 | IV：实际施工 | 直接释放真实 WP（并行仅在已验证的无冲突和资源范围），同一分包完成 TDD/QC/PR | 合格实际候选、独立 QA、适用实际授权交付、状态和收尾 |
 | V：持续交付 | 扩展到后续真实 WP；风险和变更按既有机制 | accepted increments、真实 report、收敛证据；不以另开 Benchmark 作为前提 |
