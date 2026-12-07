@@ -23,6 +23,27 @@
 
 每项有章节及验收证据定义，不表示已实现或所有 runtime 能力已验证。新资产作为同一治理方案评审，未授权不自动生效。
 
+### 1.1 全部 34 项收敛决策 + `OD-V3-01`–`OD-V3-05` 追溯表
+
+| 决策组 | ID | 落地章节 | 关联既有 V3/RV | 验证方式 |
+| --- | --- | --- | --- | --- |
+| 先前 OD | `OD-V3-01` / `02` / `03` / `04` / `05` | 00, 02, 03, 05, 06, 08, 11 | V3-01,04,10,12,13,14 / RV-16,18,32,34 | 规范审查 + 独立 QA + 未来 Batch III/IV 实证 |
+| Round 1 (9) | `WP-01` / `WP-02` / `WP-03` | 03, 04, 12 | V3-01,02,04 / RV-01,05,33,34 | 合同粒度/分层/自治条款审查 + 走查 |
+| Round 1 (9) | `DOA-01` / `DOA-02` | 02, 04, 05, 06 | V3-04,05,06 / RV-10,13,28,32 | A0–A3 独立域与阶段预授权边界核验 |
+| Round 1 (9) | `DEF-01` / `DEF-02` | 05, 08 | V3-12,13,14 / RV-18,26 | E0–E4 升级分级与局部阻塞/等待核验 |
+| Round 1 (9) | `CR-01` / `CR-02` | 02, 03, 04, 09 | V3-06,15 / RV-06,11,12 | 缺陷 vs 规范变更及 oracle 保护核验 |
+| Round 2 (11) | `SK-01` / `SK-02` / `SK-03` / `SK-04` / `SK-05` | 00, 10, 11, 12 | V3-11,15 / RV-23,28 | 六层职责/三角色 Skill/渐进披露/三态核验（运行态 `NOT_VERIFIED`） |
+| Round 2 (11) | `PA-01` | 10 | V3-11 / RV-01 | pstack/PyBot/Legion 选择性适配与许可检查 |
+| Round 2 (11) | `NW-01` / `NW-02` / `NW-03` / `NW-04` | 05, 06, 11, 12 | V3-10,12 / RV-14,16,23,29,30,36 | 原生最小工作流/单一启动/GitHub 读集成/无常驻服务 |
+| Round 2 (11) | `IM-01` | 00, 11, 12 | V3-16 / RV-24 | 真实 WP 验证，无合成 Benchmark/W0 |
+| Final (14) | `PF-01` / `PF-02` | 00, 03, 08, 12 | V3-01,02,13,14 / RV-34 | Suntory Profile 与风险分级默认轻量 |
+| Final (14) | `TR-01` / `TR-02` | 00, 03, 04, templates | V3-04,05,07 / RV-29,31 | 保留 14 章/6 模板与 G0–G5b 逻辑谓词 |
+| Final (14) | `MG-01` / `MG-02` | 00, 01, 12 | V3-16 / RV-24 | 按包渐进采纳，保护 `#15` 在途产品工作 |
+| Final (14) | `IM-02` | 11, 12 | V3-12,16 | 五批次候选实施 PLAN 完整性与锁定边界 |
+| Final (14) | `AC-01` / `AC-02` | 08, 12 | V3-01..16 / RV-01..36 | 14 项运行观察复用既有标准 + 无指标服务/无虚构节省 |
+| Final (14) | `RB-01` | 07, 09, 11, 12 | V3-08,12,15,16 | Skill / 配置 / 产品三层独立回滚边界 |
+| Final (14) | `FN-01` / `FN-02` / `FN-03` / `FN-04` | 00, 01, 04, 09, 12, 13 | V3-03,05,15,16 / RV-09,13,35 | 基线 `d9065ee1` 历史区分、纯文档 Vercel N/A 边界与 Ruleset `28763418` 准入选项 |
+
 ## 2. 独立复审的反例矩阵（设计检查，不是新 Benchmark）
 
 | RV-ID | 反例 | 设计必须给出的正确结果 |
@@ -42,7 +63,7 @@
 | RV-13 | GitHub mergeable=true 或 QA ACCEPT | 不是实际 merge/DoD/授权 |
 | RV-14 | 多 PR 之一合并、Project auto-Done | 不关闭整体 WP，纠正状态 |
 | RV-15 | failed run 但已有完整 accepted artifact | 核验并收尾，不重作 |
-| RV-16 | 重放同一事件或行政 comment | 不重复启动；实际触发/owner/runs 回读 |
+| RV-16 | 重放同一事件、行政 comment、模糊启动回执或失败回退 `todo` | 不重复启动；单一启动路径，模糊启动须先核查 active/queued runs 与所有权后再决定是否一次有界重试，不确定则阻塞；失败回退 `todo` 依托原生事件或 GC 按需对账恢复并在重启前确认零活跃 Run（`NW-02`/`OD-V3-04`） |
 | RV-17 | 旧 writer 不确定但 active_task 为空 | 不改派，核验实际隔离/授权 |
 | RV-18 | 共享订阅额度用完 | 不声称同池 fallback；checkpoint、安全恢复 |
 | RV-19 | archive tag 未证实受保护/dirty worktree | 保留原 ref，不删除；必要授权 |
@@ -58,7 +79,7 @@
 | RV-29 | G5 要求已 Done，而 Done 要求 G5 完成 | G5a 转换前核验（`CL-01..04`/`CL-06` + 转换前健全性）→ 合法关闭 → G5b 终态回读（`CL-05`），消除循环；不预要求下游 Run 启动 |
 | RV-30 | Issue 关闭成功、Project/Multica 同步失败 | 保留真实部分状态与 `ACCEPTED_PENDING_CLOSEOUT` / `pending_reconciliation`，写前重读 + 安全重试缺失转换，不重开/重关 |
 | RV-31 | 冻结 SPEC/ACCEPTANCE 内嵌发包回执或评审回执 | 违反合同不可变性并造成 SHA 自引用；动态/评审/派发回执必须外置至追加式外部记录（章 03/04、模板 `SPEC.md`/`ACCEPTANCE.yaml`） |
-| RV-32 | 并发 Owner HOLD 或 Project 自动化在 GC 读回与写入之间变更状态 | Owner HOLD 独立于可写进度字段且具否决权；GC 单协调人串行 + 写前重读中止漂移 + 写后读回标 `pending_reconciliation`，诚实记录非原子 API 残余 TOCTOU 风险（章 02/06） |
+| RV-32 | 并发 Owner HOLD 或 Project 自动化在 GC 读回与写入之间变更状态 | Owner HOLD 独立于可写进度字段且具否决权；常规可逆动作按 `OD-V3-05` 写前重读中止漂移并接受有限非原子残余风险，已知 HOLD 立即停止未来动作并安全收敛；合并/发布/远端删除/跨 Harness 改派等高影响或不可逆操作须在执行边界保留可核验否决控制，否则 fail closed 交由 Owner 显式执行（章 02/06） |
 | RV-33 | 可编辑 GitHub Issue 正文直接作为唯一冻结 SPEC/AC 并被修改 | 禁止以未固定 SHA 的可编辑 Issue 正文替代冻结 SPEC/AC；Tier 1 仍须绑定不可变 Git commit + 路径/章节，实质变更走 CR 与新 SHA（章 03 §5） |
 | RV-34 | 将高风险/多 PR/安全敏感工作误判为 Tier 1 以跳过正式验证 | 分层基于真实风险与依赖而非 WP 编号或 PR 数；GC 不得单方面降级高风险包或豁免强制谓词，争议须升级（章 03 §5） |
 | RV-35 | 将基于 `dev` 的研发文档 PR 直接改 base 至孤立分支 `audit-and-analysis` | 无共同祖先（`NO_COMMON_ANCESTOR`），禁止强行改 base 或合入无关历史；必须基于 `audit-and-analysis` 新建分支移植纯文档文件（章 00/12） |
@@ -79,7 +100,7 @@
 | L5 权威 | 回读 #67 固定 HEAD 三份草案及 #15 最新 D/B/C；不将草案/旧 provisional 视为冻结 | 实际最新产品执行和最终 readiness 应由其授权负责人继续 |
 | 完整收尾 | Round 1 已同步修正章 07 L24 与 `CL-01..06` 的 G5a/G5b 分界（F-03），明确 `CL-01..04`/`CL-06` 属 G5a、`CL-05` 属 G5b；明确可选 Project 字段不阻塞 DoD 及 Owner HOLD 独立权威（F-05） | 自动化/Project 实际字段未现场验证 |
 | 渐进形式化与回退 | Round 1 已落实 OD-V3-01（Tier 1 轻量默认 / Tier 2 正式交付、延期双检出 CI oracle）与 OD-V3-02（有界跨 Harness Fallback 设计选项，未激活任何实际 Roster）；已移除冻结模板中的运行时回执字段（F-02）并补齐 `EVIDENCE.yaml` `verifier`/`verified_at`（F-06） | 实际 Roster/部署/Skill 绑定均未激活，运行态 `NOT_VERIFIED` |
-| 文档/模板与分支迁移 | Round 1 已将精确 20 文件从 `1f4f1cee` 移植至 `audit-and-analysis`（基线 `2d3be761`），补齐 `RV-31..36` 与 3 个真实 WP 走查，统一大写处置枚举（F-10），刷新 `#67`/`#15` 实时回读（F-08）并标注 CLI 示意命令（F-09） | 本文不预写未来 CI PASS 或 independent review PASS；须由独立非作者 QA 实测复核 |
+| 最终收敛（v1.0） | 以经独立非作者 Codex QA 设计级 PASS 的 Round 1 基线 `d9065ee139bac767d210e2c7c15a6cde7bf48e88` 为起点（保留其历史 `DESIGN_REVISION_BLOCKED` 外部 PR 证据记录，不继承为最终验收），整合全部 34 项决策与 `OD-V3-01..05`，刷新 `#15 #7474209721` 与 PR `#67 @ 75e2350a` 独立产品现状，补充五批次实施 PLAN、`AC-01`/`AC-02`/`RB-01`/`FN-03`/`FN-04` 与 Ruleset `28763418` 准入比较 | 最终精确 head 仍须独立非作者 QA、适用 Bot 收口、Vercel N/A 独立核验；所有运行态与部署配置保持 `NOT_VERIFIED` |
 
 **作者的检查不等于独立复审。** 不预填任何独立 PASS；实际 PR CI 和 bot review 结果以最终 SHA 实时回读为准。没有部署/上线证明。公开文档核验不等于代码级审计或当前运行验证。
 

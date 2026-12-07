@@ -6,7 +6,7 @@ Suntory 是以 Astro 为基础的博客产品工程。仓库现行代码、冻�
 
 V3 不认定 Multica 无法使用，也不认定某个 Harness 必然更快；只改变外层管理粒度：Multica 的基本交付单位是完整 Work Package（WP）。内部执行交给 Harness。
 
-## 2. 可追溯的历史证据
+## 2. 可追溯的历史证据（参考资料，非每包必载上下文）
 
 | 事件 | 证据与设计结论 |
 | --- | --- |
@@ -20,9 +20,9 @@ V3 不认定 Multica 无法使用，也不认定某个 Harness 必然更快；�
 
 ## 3. 当前切入点（分时点观测，不是持续状态）
 
-- **初稿编制时观测（2026-12-07 早期快照）**：#15 [L4 D/B/C 选择](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468573713) 记录 CSS 跨文档过渡 Hybrid MPA、Option B 性能预算、内容哈希与 Astro 原生缓存 Option C，条件释放 W6B–W7；[PR #67](https://github.com/Skyline-Gazer/Suntory/pull/67) 当时回读 OPEN、HEAD `5feae6226471bae6907d1dbb60d10dcbf9475a31`，base `audit-and-analysis`。
-- **Round 1 修订时实时回读（2026-12-07）**：#15 已记录 [W6B `poc.9`/`poc.10` 精确摘要冻结](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468943277)、[L4 最终交接档案](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469344324) 与 [Owner 接受 Track A/C 及 L5 前置准备派发](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469491946)；PR #67 已由早期快照 `5feae622` 与中间修订 `933271a1a` 推进至最新 HEAD `d6dbb08156b546dc8aef58283135bbb07de11dca`（base `audit-and-analysis` `2d3be761df75c10dbc72c2dbb0c8573941d47c70`，仍为 OPEN 未合并，现将 Stage-2 拆分为 `L5-WP-11A`、`L5-WP-11B` 与 `L5-WP-11C` 共 13 个工作包）。L4 技术验收与 L5 准备不等于未决合规收尾完成，更不构成 L5 冻结或代码开发释放；不存在 V3 自动解锁。
-- [历史 V3 报告 PR #44](https://github.com/Skyline-Gazer/Suntory/pull/44) 回读 CLOSED 且 `merged=false`；[原始 V3 候选 PR #91](https://github.com/Skyline-Gazer/Suntory/pull/91)（base `dev`，HEAD `1f4f1cee9a8385e7618f4386e72c0ba9571170d6`）因独立复审指出目标分支边界冲突（F-01）由 `audit-and-analysis` 新 PR 替代，保留历史证据与两次独立复审记录。
+- **最终收敛时实时回读（2026-12-07）**：`#15` 独立产品授权已推进至 [#7474209721](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7474209721)：已记录 Overall Shared PoC Acceptance、`SPEC_FREEZE / Gate B` 与 `PLAN_FREEZE`（绑定 [PR #67](https://github.com/Skyline-Gazer/Suntory/pull/67) HEAD `75e2350a23ff10fd765d4845882fe490d080a7d6`，base `audit-and-analysis` `2d3be761df75c10dbc72c2dbb0c8573941d47c70`），并记录 Wave 1A 编码释放（派发 `L5-WP-01/02/03/04/06`，`L5-WP-05` 因 `#6` 资产保持 HELD；注意派发记录本身不等于实际活跃 Run 证明）。PR `#67` 仍 OPEN 未合并（因 Ruleset `28763418` 限制 ref 更新返回 HTTP 405）。V3 不是 `#15` 产品开发的先决条件，绝不阻断、重复或重释已独立授权的 L5 工作。
+- **历史快照保留**：早先观测包括 `#15` [L4 D/B/C #7468573713](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468573713)、[W6B `poc.9`/`poc.10` 冻结 #7468943277](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468943277)、[L4 交接 #7469344324](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469344324)、[L5 准备 #7469491946](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469491946)，以及 PR `#67` 历次草案快照 `5feae622`、`933271a1a`、`d6dbb081`。
+- [历史 V3 报告 PR #44](https://github.com/Skyline-Gazer/Suntory/pull/44) 回读 CLOSED 且 `merged=false`；[原始 V3 候选 PR #91](https://github.com/Skyline-Gazer/Suntory/pull/91)（base `dev`，HEAD `1f4f1cee9a8385e7618f4386e72c0ba9571170d6`）由 `audit-and-analysis` 上的 [PR #97](https://github.com/Skyline-Gazer/Suntory/pull/97) 替代；Round 1 基线 `d9065ee139bac767d210e2c7c15a6cde7bf48e88` 已通过独立非作者设计级 QA（`FN-01` / `FN-02`），本轮在其上完成最终收敛。
 
 ## 4. 采用与不采用
 

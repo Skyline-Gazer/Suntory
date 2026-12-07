@@ -40,8 +40,13 @@ Release Plan：
 | REL-05 | 实际目标、准入及授权明确；不得直接 push main 或绕过规则 |
 | REL-06 | 实际发布后目标/版本/产物与 smoke 验收、收尾回执完整 |
 
-Suntory 产品默认 dev 开发、main 仅 PR 交付；Round 2 特定 canonical candidate refs 按明确授权例外。PoC digest freeze 及 L1–L5/Wave gates 以 #15 真实授权为准，本章不改任何旧冻结摘要或授权。需要 freeze/publish/promote 时绑定经过验收的真实不可变产物，不以重新构建但未重验的产物替换；目标或摘要变更触发适用重验。
+Suntory 产品默认 `dev` 开发、`main` 仅 PR 交付；Round 2 特定 canonical candidate refs 按明确授权例外。PoC digest freeze 及 L1–L5/Wave gates 以 `#15` 真实授权为准，本章不改任何旧冻结摘要或授权。按 **`FN-03` / `FN-04`**：必须严格区分**设计验收、PR 证据、仓库分支准入与实际运行验收**四者；受 Ruleset `28763418`（Frozen Research Refs，ACTIVE，`bypass_actors` 为空，覆盖 `audit-and-analysis`）保护的引用不可假定管理员可绕过，任何归档位置选择或受保护 ref 更新均需另行显式 Owner 授权（比较方案见章 12 §5），不得擅自修改 Ruleset 或尝试合并受保护分支。需要 freeze/publish/promote 时绑定经过验收的真实不可变产物，不以重新构建但未重验的产物替换；目标或摘要变更触发适用重验。
 
-## 5. 发布失败与回退
+## 5. 三层回退边界（`RB-01`）与发布失败处置
 
-按批准的 rollback/recovery 计划保护 accepted baseline、证据和回退点；确认当前真实目标，限制影响范围，先处理可逆措施。不可逆迁移、数据删除或跨边界动作不得擅自执行。恢复后核验实际结果，不将 release 失败自动宣称所有已验收组件失效；需要新缺陷 WP/CR 时建立关联，保留历史事实。状态、依赖和清理按章 06–07 收敛。没有新的 Release Manager 或额外 release stage 默认启动。
+必须严格区分三类回退，优先隔离受影响范围与安全恢复，**禁止因编排或配置问题自动回退已合法接受的产品成果**：
+- **Skill 回退**：恢复已记录的旧版 Skill 内容/digest 与 Agent 绑定，不影响在途产品代码或已接受交付。
+- **配置/工作流回退**：在确认旧/新 writer 静默与回滚权限后，隔离受影响 V3 工作流/配置并恢复已验证的旧配置快照（见章 11 §6），不强删共享资源。
+- **产品回退/修复**：产品本身缺陷走常规产品 CR、修复 PR 或经批准的产品回退方案；不可逆迁移、数据删除或跨边界动作不得擅自执行。
+
+恢复后核验实际结果，不将 release 失败自动宣称所有已验收组件失效；需要新缺陷 WP/CR 时建立关联，保留历史事实。状态、依赖和清理按章 06–07 收敛。没有新的 Release Manager 或额外 release stage 默认启动。

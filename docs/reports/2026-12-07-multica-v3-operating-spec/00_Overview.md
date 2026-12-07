@@ -1,8 +1,8 @@
 # Suntory × Multica V3 — 方案复审入口
 
-**版本：v0.3-rev1 / 2026-12-07（SGT）**
+**版本：v1.0-final-consolidation / 2026-12-07（SGT）**
 
-**状态：DESIGN_REVISION_CANDIDATE（Round 1）；尚未冻结、合并、部署或授权迁移。**
+**状态：FINAL_CONSOLIDATION_CANDIDATE / ARCHITECTURE_DISCUSSION_COMPLETE；尚未冻结、合并、部署或授权迁移。**
 
 ## 1. Briefing
 
@@ -12,10 +12,11 @@
 
 ## 2. 本次交付边界
 
-- 本目录是待复审的工程管理方案，存放于纯文档分支 `audit-and-analysis`（独立孤立文档历史，与 `dev` 无共同祖先），不是 `dev:docs/` 下的现行产品行为文档、执行 Dispatch 或 V3 上线授权。历史 V2/V3 文档及原始 PR #91（`1f4f1cee9a8385e7618f4386e72c0ba9571170d6`）保留。任何将本方案条款晋升为产品分支权威规则的操作均需另行显式授权。当前产品执行继续按 Issue #15 最新有效授权；L5 单独遵守其冻结、Gate B、PLAN、AUTH-07 等条件。
-- 源仓库 `dev` 基线（编制及复审读取）：`4b9519372c18311b7a09ed38feff980aeff5d714`；`audit-and-analysis` 迁移基线：`2d3be761df75c10dbc72c2dbb0c8573941d47c70`。本方案不改产品代码、CI、Ruleset、Multica、DevBox、GitHub Project 或现有任务。
+- 本目录是经全部 34 项设计收敛决策整合后的最终候选工程管理方案，存放于纯文档分支 `audit-and-analysis`（独立孤立文档历史，与 `dev` 无共同祖先，受 Ruleset `28763418` 保护且 `bypass_actors` 为空），不是 `dev:docs/` 下的现行产品行为文档、执行 Dispatch 或 V3 上线授权。历史 V2/V3 文档、原始 PR #91（`1f4f1cee9a8385e7618f4386e72c0ba9571170d6`）与 Round 1 基线 `d9065ee139bac767d210e2c7c15a6cde7bf48e88` 均保留。任何将本方案条款晋升为产品分支权威规则的操作均需另行显式授权。当前 `#15` 产品授权完全独立于 V3，本方案不授予、不撤销、不阻断亦不重释已独立授权的 L5 产品工作。
+- **Suntory 项目画像与适度性原则（`PF-01` / `PF-02` / `OD-V3-03` / `OD-V3-04` / `TR-01` / `TR-02`）**：Suntory 是开源 Blog Theme 项目，采用 best-effort 可用性、严格适用工程质量、原生优先的最小充分管理。**明确拒绝**：高可用（HA）、备用 GC、24/7 SLA、常驻轮询/监控、额外外部调度器、独立状态数据库、合成资格验证（W0/Benchmark）与强制自动跨 Harness 故障切换；阶段性中断与额度等待均可接受，进度汇报以原生里程碑与按需读回为准。保留现有 14 章与 6 份模板结构，裁减的是默认强制执行负担而非文件数量。
+- 源仓库 `dev` 基线：`4b9519372c18311b7a09ed38feff980aeff5d714`；`audit-and-analysis` 基线：`2d3be761df75c10dbc72c2dbb0c8573941d47c70`。本方案不改产品代码、CI、Ruleset、Multica、DevBox、GitHub Project 或现有任务。
 - 分支规则优先顺序：`dev` 产品代码与产品文档以 `dev:AGENTS.md`、`dev:rules/quality.md`、`dev:rules/safety.md` 及 `dev:docs/README.md` 为准；研发过程文档与证据存放边界以 `audit-and-analysis` 分支实践及 `main:rules/project-rules.md` §13 为参考。各章的 MUST/MUST NOT 是拟议 V3 合同规范，须整体批准才生效；现行规则与产品授权优先，不得以本方案自动扩权或修改现有规则。
-- 采用四层分离（治理规范、角色 Skill、Multica 原生工作流、工作包执行）与风险驱动渐进形式化（Tier 1 轻量默认 / Tier 2 正式交付），详见章 03 与章 10；不新建 Benchmark、W0 或独立资格验证阶段；未确定的平台能力明确标记 NOT_VERIFIED，不以猜测填充配置。
+- 采用四层分离（治理规范、角色 Skill、Multica 原生工作流、工作包执行）、六层指令/合同职责模型（`SK-01`）与风险驱动渐进形式化（Tier 1 轻量默认 / Tier 2 正式交付），详见章 03 与章 10；未确定的平台能力明确标记 `NOT_VERIFIED`，不以猜测填充配置。
 
 ## 3. 阅读及复审顺序
 
@@ -44,7 +45,7 @@
 - [现行 dev AGENTS.md](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/4b9519372c18311b7a09ed38feff980aeff5d714/AGENTS.md) 与 [dev 产品文档边界](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/4b9519372c18311b7a09ed38feff980aeff5d714/docs/README.md)
 - [质量规则](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/4b9519372c18311b7a09ed38feff980aeff5d714/rules/quality.md) 与 [安全规则](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/4b9519372c18311b7a09ed38feff980aeff5d714/rules/safety.md)
 - [产品授权 #15](https://github.com/Skyline-Gazer/Suntory/issues/15)；[V3 规划 #42](https://github.com/Skyline-Gazer/Suntory/issues/42)；[Multica 案例 #28](https://github.com/Skyline-Gazer/Suntory/issues/28)
-- [V3 组织原则](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7459036131)；[SDD+ATDD+TDD](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7459121756)；[集成草案](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7468638005)；[Round 1 修订授权 #7469577756](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7469577756)
+- [V3 组织原则](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7459036131)；[SDD+ATDD+TDD](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7459121756)；[Round 1 授权 #7469577756](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7469577756)；[OD-V3-03–05 #7471676224](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7471676224)；[9 项决策 #7473425446](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7473425446)；[11 项决策 #7473895897](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7473895897)；[最终收敛 Dispatch #7474503573](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7474503573) 与 [澄清 #7474643061](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7474643061)；[最新 #15 执行记录 #7474209721](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7474209721)
 
 ## 5. 复审结论约定
 
