@@ -15,7 +15,7 @@ DevBox 历史资源事件见章 01。已批准环境约束是大型临时工程/
 
 ## 3. 项目级分支及工作记录收敛
 
-GC 按授权、真实 ref 与依赖逐项判定 KEEP / ARCHIVE_THEN_RETIRE / HOLD。活动 PR 的 source/base、canonical 依赖、冻结产物来源、release/rollback anchors、未知/dirty worktree 或未推送工作不得退休。Archive 记录原 ref、完整 tip SHA、不可变 archive ref/摘要、相关 PR/Issue/WP、保留目的和实际保护。删除前重新核对 tip 无漂移、已归档可达、下游不再依赖原 ref、旧 writer 已停、授权明确；保护策略的控制验证使用专用 disposable probe，仅在批准范围内测试，禁止删除真实 archive tag 作为探针。若不能证明保护或可达性，保留原 ref。任何临时规则例外须独立授权、最小范围、恢复并实际回读；不得用广域 bypass 清理。每项操作记录结果并读回真实状态，不以旧分支计数推断已执行。
+GC 按授权、真实 ref 与依赖逐项判定 KEEP / ARCHIVE_THEN_RETIRE / HOLD。活动 PR 的 source/base、canonical 依赖、冻结产物来源、release/rollback anchors、未知/dirty worktree 或未推送工作不得退休。Archive 记录原 ref、完整 tip SHA、不可变 archive ref/摘要、相关 PR/Issue/WP、保留目的和实际保护。删除前必须确认旧 writer 已静默/隔离，重新核对 tip 无漂移、已归档可达、下游不再依赖原 ref、授权明确，并在平台支持时使用期望旧 OID 校验删除（若删除前 tip 漂移或存在并发写入风险则中止并重新归档，防止新提交不可达）；保护策略的控制验证使用专用 disposable probe，仅在批准范围内测试，禁止删除真实 archive tag 作为探针。若不能证明保护或可达性，保留原 ref。任何临时规则例外须独立授权、最小范围、恢复并实际回读；不得用广域 bypass 清理。每项操作记录结果并读回真实状态，不以旧分支计数推断已执行。
 
 对 GitHub Issue、Projects、Multica 和依赖的收敛按章 06；不能因行政同步触发新 Run。历史记录/证据保留策略由适用授权与工程需求决定；本方案不发明保留周期或自动删除计划。
 

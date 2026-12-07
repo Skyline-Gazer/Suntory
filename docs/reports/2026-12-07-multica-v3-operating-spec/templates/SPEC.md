@@ -21,7 +21,7 @@ State externally observable result; non-goals.
 ## Inputs and baseline
 - Repository and exact source/base SHA:
 - Approved fixture and toolchain/environment:
-- Hard dependencies (WP, required acceptance condition, actual accepted revision/digest; pending if not yet released):
+- Hard dependencies (normative WP ID, required acceptance condition, interface/artifact constraints — do NOT record observed runtime accepted revision/digest here; record actual accepted revision/digest in the external `DOR-03` release receipt):
 - Soft dependencies and permitted isolation:
 - Consumer/interface constraints:
 

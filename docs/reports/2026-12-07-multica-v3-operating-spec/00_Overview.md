@@ -1,6 +1,7 @@
 # Suntory × Multica V3 — 方案复审入口
 
-**版本：v0.3-rev1 / 2026-12-07（SGT）**  
+**版本：v0.3-rev1 / 2026-12-07（SGT）**
+
 **状态：DESIGN_REVISION_CANDIDATE（Round 1）；尚未冻结、合并、部署或授权迁移。**
 
 ## 1. Briefing

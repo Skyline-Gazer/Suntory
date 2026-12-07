@@ -92,15 +92,15 @@
 - 现行 Owner 授权、单 writer、实际 bot 评论闭环、cloud CI、真实产品/安全/资源/变更/收尾是否无越权。
 - GitHub Issue/Project/Multica 原生映射、自动 Done/意外 start、幂等/并发、恢复和回滚是否存在歧义或虚构功能。
 - L5 是否复用实际包且不提前解锁，#67 stale assumptions/共享文件风险是否有明确处理；是否存在无必要的 benchmark/qualification/额外工具。
-- 模板字段及术语是否匹配正文，必要内容是否可实际填写，是否有自证验收或无关行政阻塞。检查 RV-01..30 并指出未覆盖反例。
+- 模板字段及术语是否匹配正文，必要内容是否可实际填写，是否有自证验收或无关行政阻塞。检查 RV-01..36 并指出未覆盖反例。
 
 输出每章 verdict（ACCEPT / REJECT / NOT_VERIFIED）、finding ID、severity（BLOCKING / MAJOR / MINOR）、文件及行、冲突条款/原始证据、实际影响、最小修订建议、需 Owner 裁决事项；汇总 traceability 16/16、反例判定及总体裁决。阻塞/重大未解决项不能 PASS。不要在无证据时为了同意作者而通过。若明确合同/授权冲突，提出精确修订而非另设计一套体系。提交独立 review report 至 V3 #42 或本 PR（由独立 Reviewer 实际身份记录，不冒用）。原作者按意见修订文档后重新绑定 review SHA；不合并本 PR 或部署，除非实际 Owner 授权。
 
 ## 5. 尚需批准/现场确定的参数
 
-A. 设计冻结及分支/规则边界：设计复审通过后需 Owner 显式批准设计冻结；本方案存于 `audit-and-analysis`，任何晋升为 `dev` 权威规则或新增委托（含 OD-V3-02 实际 Fallback Roster 与额度/权限授权、合并、清理、配置）均须另行显式批准，当前全部 LOCKED。  
-B. 实际 native Workflow/Project 映射、角色绑定、权限/可用路线、可信验收来源和现有 CI 实施方式：以另行授权后的现场回读选择最小方案（本轮不执行部署或运行时修改）。  
-C. 具体资源 envelope、报告 cadence、保留期限及自动化重配范围：沿用已批准实际政策；未知不自行填写。  
-D. V3 部署、实际 Fallback Roster 激活、真实 L5 SPEC 冻结/释放和发布：独立于本次设计复审；当前 #15 继续控制。
+- A. 设计冻结及分支/规则边界：设计复审通过后需 Owner 显式批准设计冻结；本方案存于 `audit-and-analysis`，任何晋升为 `dev` 权威规则或新增委托（含 OD-V3-02 实际 Fallback Roster 与额度/权限授权、合并、清理、配置）均须另行显式批准，当前全部 LOCKED。
+- B. 实际 native Workflow/Project 映射、角色绑定、权限/可用路线、可信验收来源和现有 CI 实施方式：以另行授权后的现场回读选择最小方案（本轮不执行部署或运行时修改）。
+- C. 具体资源 envelope、报告 cadence、保留期限及自动化重配范围：沿用已批准实际政策；未知不自行填写。
+- D. V3 部署、实际 Fallback Roster 激活、真实 L5 SPEC 冻结/释放和发布：独立于本次设计复审；当前 #15 继续控制。
 
 设计文档评审通过仅表示方案可实施，不是产品 PASS、部署 PASS 或授权上线。

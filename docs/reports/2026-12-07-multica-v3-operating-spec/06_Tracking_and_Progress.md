@@ -11,13 +11,13 @@
 | Multica | 承包者/Run/执行状态与异常 | 独立定义验收 |
 | QA/Owner receipt | 独立验收、授权及残余风险处置 | 冒充实际合并 |
 
-WP-ID 稳定。通常一 WP → 一正式 Issue、一 Project item 引用该 Issue、一已释放 Multica task、一或多个合同规定的 PR。Epic/Case Study/Incident/Research/TODO 是独立记录类型，不能自动分派为产品 WP；未释放 draft 无需运行 task。使用真实 Issue number、Project item ID、Multica task UUID、PR number、contract SHA 做映射；标题、分支名、PR 自动链接不能作为唯一身份。
+WP-ID 稳定。通常一 WP → 一正式 Issue、一可选/适用 Project item 引用该 Issue、一已释放 Multica task、一或多个合同规定的 PR。Epic/Case Study/Incident/Research/TODO 是独立记录类型，不能自动分派为产品 WP；未释放 draft 无需运行 task。使用真实 Issue number、Project item ID（如适用）、Multica task UUID、PR number、contract SHA 做映射；标题、分支名、PR 自动链接不能作为唯一身份。
 
 ## 2. 逻辑状态映射
 
 | 逻辑状态 | GitHub Issue | GitHub Project | Multica（建议映射） | 触发条件 |
 | --- | --- | --- | --- | --- |
-| DRAFT/BACKLOG | Open | Backlog | 无 task 或 backlog | 起草 |
+| DRAFT | Open | Backlog | 无 task 或 backlog | 起草 |
 | READY | Open | Todo/Ready | todo，无无条件启动 | G0 contract+release ready |
 | IN_PROGRESS | Open | In Progress | in_progress | 已合法分派，实际执行单独记录 |
 | IN_REVIEW | Open | In Review | in_review | 候选证据可供独立 QA |
@@ -34,9 +34,9 @@ WP-ID 稳定。通常一 WP → 一正式 Issue、一 Project item 引用该 Iss
 
 条件原子写入仅在目标平台实际支持时使用；已核实 GitHub REST Issues 与 GraphQL Projects V2 对任意状态/字段变更不提供原子 CAS，Multica 原子 CAS 为 `NOT_VERIFIED`。对允许执行的非原子写入，GC 必须遵循：(1) 部署前核查并识别冲突自动化（禁用或重配自动化属于未来另行授权的部署操作，不在本轮修订中执行）；(2) 写入前立即重新读回当前 Issue/Project/task/run/PR 状态及 Owner 权威记录，如检测到漂移或 `HOLD` 则中止并重评估；(3) 仅执行最小缺失转换，记录对象 ID、预期旧状态、执行结果；(4) 写入后强制读回实际状态，如出现意外差值则标记 `pending_reconciliation` 并核查。必须诚实说明残余 TOCTOU 风险：写前重读只能缩窄、不能消除并发竞态，写后读回亦不能证明未覆盖并发事件；若无法确保安全转换则不执行写入，亦不引入新分布式锁服务。
 
-G5a 验证允许关闭的业务/证据/安全与转换前状态健全性条件（不预要求 Issue/Project/Multica 已 Done 或未来下游 Run 已开始），然后按授权提交终态转换；G5b 读回实际终态（`CL-05`）并确认适用已配置对象一致及依赖就绪评估。若中途出现部分终态成功（如 Issue 已关闭而 Project 或 Multica 未同步），保留真实各系统状态，逻辑处置保持 `ACCEPTED_PENDING_CLOSEOUT` / `pending_reconciliation`，安全重试缺失转换，不反复关闭/重开已正确对象或误触发新运行。硬依赖若要求 accepted-input，仅在合同规定验收后释放；若要求完整 DoD，须先完成 G5b，绝不以未来下游 Run 或其成功作为上游关闭前置。
+G5a 验证允许关闭的业务/证据/安全与转换前状态健全性条件（不预要求 Issue/Project/Multica 已 Done 或未来下游 Run 已开始），然后按授权提交终态转换；G5b 读回实际终态（`CL-05`）并确认适用已配置对象一致及依赖就绪评估。若中途出现部分终态成功（如 Issue 已关闭而 Project 或 Multica 未同步），保留真实各系统状态，逻辑处置保持 `ACCEPTED_PENDING_CLOSEOUT` / `pending_reconciliation`，安全重试缺失转换，不反复关闭/重开已正确对象或误触发新运行；下游依赖判定必须以明确的 G5b DoD 完成回执（或合同规定的 accepted-input 验收回执）为准，不得仅凭原始 Issue 关闭事件释放下游。硬依赖若要求 accepted-input，仅在合同规定验收后释放；若要求完整 DoD，须先完成 G5b，绝不以未来下游 Run 或其成功作为上游关闭前置。
 
-- 多 PR 工作包的 PR 用非关闭式关联直至实际 DoD；不能由任一合并自动关闭 Issue。终态关闭操作以 G5a 的已验证条件和适用授权为依据，G5b 回读后才确认完整 DoD。GitHub Projects 的 built-in automations 可由事件更新 Status，也可能在同步状态时改变 Issue。参见 [GitHub 官方说明](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations)。部署前核验已有规则，避免双向循环、自动 Done 或自动归档隐藏未完成工作。
+- **所有工作包（含单 PR 与多 PR）**的 PR 在 G5a 通过并获授权执行终态转换前，一律使用非关闭式关联（禁止 `Closes #N` 自动关闭），防止合并瞬间绕过 G5a 提前关闭 Issue。终态关闭操作以 G5a 的已验证条件和适用授权为依据，G5b 回读后才确认完整 DoD。GitHub Projects 的 built-in automations 可由事件更新 Status，也可能在同步状态时改变 Issue。参见 [GitHub 官方说明](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations)。部署前核验已有规则，避免双向循环、自动 Done 或自动归档隐藏未完成工作。
 - Multica 的 GitHub integration 文档说明读取关联 PR 与状态，不推送/评论/写 GitHub；不能假定它自动更新 GitHub Projects。若需要写入，核验授权的 GitHub API/CLI/连接能力；没有写能力则如实保留待收敛。
 - 不以行政 Comment 当默认同步渠道，不假定 no-start、无 mention 或 status change 后一定无 run。历史意外启动见章 01；实际核验已配置 workflow、queue、wakeup、active run、timeline。出现未授权启动应停止冲突写入、记录并在合法权限内纠正，不重复启动。
 - 当 Project/Issue、Multica、PR 有冲突：merged 但未 Done 先验全合同；Done 无必要 evidence 则标异常并纠正；failed Run 但成果已独立接受不重作；误关闭核验并修复；重复 item/task 按稳定身份和实际所有权收敛，保留历史；未接受/取消不能释放硬依赖。
@@ -51,4 +51,4 @@ GC 项目报告（按 Owner 请求、约定 cadence、重大风险/决策或真�
 
 ## 5. Closeout receipt
 
-WP-ID、Issue/Project/task/PR ID、contract revision、实际 accepted SHA/产物 digest、CI/QA/authority、最终 disposition、各系统状态与时间、实际依赖释放/接收方 Run readback、保留/归档资源和剩余欠账。报告本身不构成授权或派发。详细清理约束见章 07。
+WP-ID、Issue/Project（如适用）/task/PR ID、contract revision、实际 accepted SHA/产物 digest、CI/QA/authority、最终 disposition、各系统状态与时间、依赖就绪判定（实际下游 Run 如后续发生则作为独立后置记录，非上游 Closeout 前置）、保留/归档资源和剩余欠账。报告本身不构成授权或派发。详细清理约束见章 07。
