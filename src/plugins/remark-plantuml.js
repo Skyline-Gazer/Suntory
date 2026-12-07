@@ -19,7 +19,7 @@ const DEFAULT_OPTIONS = {
 /**
  * PlantUML remark 插件（L5 默认关闭 + fail-closed 边界）：
  * - 默认 `enable: false` 时不做任何节点改写，` ```plantuml ` 代码块交由 Expressive Code 正常高亮。
- * - `enable: true` 且配置了任何外部远程 URL（`http(s):`、协议相对 `//` 等）时，
+ * - 配置了任何外部远程 URL（`http(s):`、协议相对 `//` 等）时，
  *   立即抛出 `PLANTUML_EXTERNAL_SERVICE_FORBIDDEN`。
  * - `enable: true` 且无本地渲染器时（OD-REM-05 Option A），
  *   立即抛出 `PLANTUML_LOCAL_RENDERER_UNAVAILABLE`。
@@ -30,14 +30,14 @@ const DEFAULT_OPTIONS = {
 export function remarkPlantuml(options = {}) {
 	const config = { ...DEFAULT_OPTIONS, ...options };
 
+	if (isRemotePlantUMLUrl(config.server)) {
+		const err = new Error(
+			"PLANTUML_EXTERNAL_SERVICE_FORBIDDEN: External PlantUML rendering service is forbidden.",
+		);
+		err.code = "PLANTUML_EXTERNAL_SERVICE_FORBIDDEN";
+		throw err;
+	}
 	if (config.enable) {
-		if (isRemotePlantUMLUrl(config.server)) {
-			const err = new Error(
-				`PLANTUML_EXTERNAL_SERVICE_FORBIDDEN: External PlantUML rendering service is forbidden (${String(config.server).trim()}).`,
-			);
-			err.code = "PLANTUML_EXTERNAL_SERVICE_FORBIDDEN";
-			throw err;
-		}
 		const err = new Error(
 			"PLANTUML_LOCAL_RENDERER_UNAVAILABLE: PlantUML rendering is enabled, but no local PlantUML renderer is available in L5 (OD-REM-05 Option A). Set plantumlConfig.enable = false.",
 		);

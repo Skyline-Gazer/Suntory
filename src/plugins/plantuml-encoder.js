@@ -138,11 +138,11 @@ export function isRemotePlantUMLUrl(value) {
 	if (typeof value !== "string") {
 		return false;
 	}
-	const trimmed = value.trim();
+	const trimmed = value.trim().replace(/[\t\n\r]/g, "");
 	if (!trimmed) {
 		return false;
 	}
-	return /^(?:https?:|\/\/|[a-z][a-z0-9+.-]+:\/\/)/i.test(trimmed);
+	return /^(?:[a-z][a-z0-9+.-]*:|[/\\]{2})/i.test(trimmed);
 }
 
 /**
@@ -156,7 +156,7 @@ export function isRemotePlantUMLUrl(value) {
 export function buildUrl(server, encoded) {
 	if (isRemotePlantUMLUrl(server)) {
 		const err = new Error(
-			`PLANTUML_EXTERNAL_SERVICE_FORBIDDEN: External PlantUML rendering service is forbidden (${server.trim()}).`,
+			"PLANTUML_EXTERNAL_SERVICE_FORBIDDEN: External PlantUML rendering service is forbidden.",
 		);
 		err.code = "PLANTUML_EXTERNAL_SERVICE_FORBIDDEN";
 		throw err;
