@@ -1,0 +1,41 @@
+# REVIEW TEMPLATE. No actual installed values. Do not import into Multica as configuration.
+schema_version: "v3-review-0.2"
+deployment_authority: null
+baseline:
+  multica_version: null
+  runtime_versions: []
+  project_id: null
+  previous_workflow_id: null
+  previous_effective_configuration_receipt: null
+  existing_active_and_queued_run_receipt: null
+v3:
+  project_id: null
+  workflow_id: null
+  effective_revision_or_receipt: null
+  statuses: [] # actual status ID/category, handler, completion, send-back, trigger verification
+  one_launch_path: null
+  rejection_return_path: null
+  closeout_path: null
+  pr_merge_status_setting_and_scope: null
+  github_project:
+    id: null
+    field_option_ids: []
+    automation_readback: null
+    authorized_write_route: null
+  roles: [] # GC/C/QA actual agent ID, Harness/runtime, effective permissions, skill version/digest and binding
+  acceptance_source_and_ci: null
+  scope_and_writer_control: null
+  resource_envelope_ref: null
+verification:
+  skill_bound_delivered_applied_receipts: []
+  actual_dispatch_and_run_receipts: []
+  actual_transition_and_no_duplicate_evidence: []
+  actual_independent_qa_and_delivery_receipt: null
+  status_reconciliation_receipt: null
+rollback:
+  original_state_receipt: null
+  authorized_reversal_steps_ref: null
+  stop_and_writer_quiescence_requirements: null
+  restore_readback: null
+# Do not store secrets, model credentials, or fabricated field IDs/commands.
+
