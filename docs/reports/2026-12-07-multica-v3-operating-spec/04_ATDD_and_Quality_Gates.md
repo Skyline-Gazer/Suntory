@@ -2,7 +2,7 @@
 
 ## 1. 验收不是分包自测
 
-ATDD 在发包前确定验收实例、输入、独立预期及验证方法；TDD 在实施中驱动 Red → Green → Refactor。现行 AGENTS.md 对行为变化强制 TDD，适用新/变更测试须在变更前基线因预期行为缺失而失败，之后通过；记录精确 revision 和实际输出。不能把依赖未安装、语法错误、错误配置或人为破坏旧测试当成有效 Red。非代码/文档任务执行真实适用检查，不伪造 Red。
+ATDD 在发包前确定验收实例、输入、独立预期及验证方法；TDD 在实施中驱动 Red → Green → Refactor。现行 AGENTS.md 对行为变化强制 TDD，适用新/变更测试须在变更前基线因预期行为缺失而失败，之后通过；记录精确 revision 和实际输出。不能把依赖未安装、语法错误、错误配置或人为破坏旧测试当成有效 Red。当前 Suntory 的 #15 产品授权要求新行为变化在云端 CI 保留真实、按时间顺序的 RED→GREEN 证据；本地执行可辅助诊断，不能取代该权威证据。非代码/文档任务执行真实适用检查，不伪造 Red。
 
 | 测试层 | 所有权 | 验证目标 |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ ATDD 在发包前确定验收实例、输入、独立预期及验证方法；TDD
 | G2 Automated | 精确候选的适用 cloud CI、真实验收面、现行 bot 实质性审查及问题处置全部满足 | C 修复，外部不可用标 BLOCKED/NOT_VERIFIED |
 | G3 QA | 独立监理按原合同逐项核对真实成果、覆盖率、负向/集成及残余风险，独立回执绑定合同/候选及适用基线 | REJECT 回原 C；BLOCKED 处理外部条件；CHANGE_REQUIRED 走 CR |
 | G4 Admission | 适用 G2/G3 等全部满足；实时真实合并准入、审批及授权，验证精确 head/base，合并不得 bypass；非 PR 交付核验对应授权交付条件 | 等待必要授权或修复准入，不能直接标 DONE |
-| G5 Acceptance & Closeout | 实际授权交付/合并后集成结果按合同核验；产物/验收版本、必要收尾、安全资源释放和状态收敛证据完整 | 已接受成果和待收尾分开记录；不把行政失败重作 Coding |
+| G5 Acceptance & Closeout | G5a：实际授权交付及适用集成结果、保全证据、必要安全/资源收尾满足；G5b：依据 G5a 及授权执行终态收敛并验证实际结果 | 已接受成果和待收尾分开记录；部分同步失败仅补缺失操作，不重作 Coding |
 
 G2/G3 可在候选证据充分时并行，G4 要求两者均满足。G4 的许可/准入不是实际执行。G5 只验证适用的交付结果：文档、研究或产物交付不强制创造产品 PR 或部署；项目集成/发布另见章 09。上游依赖可按合同规定的已接受输入释放，但不能在相关写入/安全/证据前置条件不满足时释放；不因无关可延期清理债务阻塞。不可在未知状态下“乐观释放”。
 
@@ -43,7 +43,7 @@ G2/G3 可在候选证据充分时并行，G4 要求两者均满足。G4 的许�
 
 单项 AC 使用 PASS / FAIL / NOT_VERIFIED / N/A；N/A 仅在冻结合同允许的适用性有证据时使用，不是跳过失败。UNKNOWN 映射 NOT_VERIFIED 并说明。强制且适用的 AC 非 PASS 则不能验收。QA 总裁决 ACCEPT / REJECT / BLOCKED / CHANGE_REQUIRED；ACCEPT 仅是独立候选验收，不是 Owner 许可、Merge、发布或 Done。
 
-DoD = 合同符合 + 适用 G0–G5 + 实际交付 + 必要 Closeout。已取消/被替代不是 PASS，不计入已验收。合同变更、新 head/base、依赖、有效 workflow/fixture/工具链漂移均需影响分析，旧结果只能在有明确不受影响证据和适用规则允许时复用；强制 exact-head CI 必须在最终候选有效。合并时用 expected head 或等效服务端约束，复核实际合并 commit/产物及必要集成测试。禁止只以 GitHub mergeable=true 推断 merge admission，也禁止将运行结束、合并或 status 标签当作 DoD。
+DoD = 合同符合 + 适用 G0–G5 + 实际交付 + 必要 Closeout。G5a 是允许提交关闭/Done 转换的前置判定，不能要求 Issue/Project/Multica 已 Done 才允许写入 Done；G5b 是转换后的真实回读与最终裁决。G5a 通过不等于 G5/DoD 通过；部分终态同步成功时保留真实各系统状态，逻辑 disposition 仍为 ACCEPTED_PENDING_CLOSEOUT，待补齐实际必需收敛后宣告 DONE。下游启动是依赖满足后的独立效果：若其硬边要求上游完整 DoD，先完成 G5b，再释放下游；不得反过来要求下游实际开始才批准上游关闭。已取消/被替代不是 PASS，不计入已验收。合同变更、新 head/base、依赖、有效 workflow/fixture/工具链漂移均需影响分析，旧结果只能在有明确不受影响证据和适用规则允许时复用；强制 exact-head CI 必须在最终候选有效。合并时用 expected head 或等效服务端约束，复核实际合并 commit/产物及必要集成测试。禁止只以 GitHub mergeable=true 推断 merge admission，也禁止将运行结束、合并或 status 标签当作 DoD。
 
 ## 6. 独立监督回执
 
