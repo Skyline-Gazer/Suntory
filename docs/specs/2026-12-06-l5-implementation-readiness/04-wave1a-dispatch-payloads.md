@@ -212,6 +212,7 @@ Per Owner Dispatch `7469491946` §C:
   - `docs/asset-provenance.md`
   - `src/constants/lqips.json` *(regenerated via `pnpm lqips`)*
   - *(new)* `scripts/check-asset-provenance.mjs`
+  - *(new)* `.github/workflows/asset-provenance.yml`
 - **Explicit Exclusions**: Do NOT touch `public/assets/images/effects/sakura.png` (`L5-WP-09`) or `public/gallery/**` (`L5-WP-07`); do NOT rewrite git history; do NOT introduce unlicensed assets.
 - **TDD Cloud `RED -> GREEN` Steps**:
   1. Write `scripts/check-asset-provenance.mjs` walking the **checked-out candidate tree** (`public/` and `src/assets/` — NEVER `git ls-tree origin/HEAD`) and validating every binary asset against `docs/asset-provenance.md`. Confirm **RED** while `d1..d6.avif`, `m1..m6.avif`, or `avatar.avif` remain unverified (`保留但许可未核实`).
