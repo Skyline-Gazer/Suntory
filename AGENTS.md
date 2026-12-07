@@ -32,6 +32,8 @@ These requirements apply to every human or agent acting on this project, includi
 
 Use the least ceremony that satisfies these rules: one issue or task contract can carry the requirement, scope, dependencies, test plan and evidence. For the architectural rationale and historical case, see [historical recovery-architecture case study](case-studies/n7-requirement-driven-architecture.md) (outside the current-product documentation scope; not a source of mandatory rules).
 
+Automated reviewers provide advisory evidence. Provider availability, skipped reviews and bot approval are not standalone acceptance gates. Give substantive findings an evidence-backed disposition and preserve structural thread resolution, independent non-author QA, required CI and repository protections.
+
 ## Proportionality and anti-over-engineering (mandatory)
 
 Suntory is a single-maintainer Astro blog/theme, not an enterprise platform. Deliver the smallest complete solution that satisfies the approved SPEC, acceptance criteria, security, licensing, and maintenance needs.
