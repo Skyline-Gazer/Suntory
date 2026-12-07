@@ -60,7 +60,9 @@ test.describe("baseline disabled-burden contract (F-44 & F-71)", () => {
 						const id = script.getAttribute("id") ?? "";
 						return (
 							id === "LA_COLLECT" ||
-							/googletagmanager\.com|clarity\.ms|umami\.is|51\.la/i.test(src)
+							/googletagmanager\.com|google-analytics\.com|clarity\.ms|umami\.is|51\.la/i.test(
+								src,
+							)
 						);
 					}).length,
 			);
@@ -85,6 +87,7 @@ test.describe("baseline disabled-burden contract (F-44 & F-71)", () => {
 			if (/googletagmanager\.com|cdn\.jsdelivr\.net\/npm\/twikoo/i.test(url)) {
 				return route.fulfill({
 					status: 200,
+					headers: { "access-control-allow-origin": "*" },
 					contentType: "application/javascript",
 					body: "/* synthetic detector probe */",
 				});

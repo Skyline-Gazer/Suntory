@@ -132,29 +132,39 @@ test.describe("accessibility baseline", () => {
 		await page.goto("/");
 		await waitForThemeAndAnimations(page);
 
-		const focusedTags: string[] = [];
-		for (let i = 0; i < 6; i += 1) {
+		const schemeSwitch = page.getByRole("button", { name: "Light/Dark Mode" });
+		await expect(schemeSwitch).toHaveAccessibleName("Light/Dark Mode");
+		await expect(page.locator("#search-input-desktop")).toHaveAccessibleName(
+			/\S/,
+		);
+
+		const visited = new Set();
+		for (let step = 0; step < 32; step++) {
 			await page.keyboard.press("Tab");
-			const tag = await page.evaluate(() => {
-				const el = document.activeElement;
-				if (!el || el === document.body) return "BODY";
-				return `${el.tagName}:${el.id || el.getAttribute("aria-label") || el.textContent?.trim().slice(0, 20) || ""}`;
-			});
-			focusedTags.push(tag);
+			const focused = await page.locator(":focus").elementHandle();
+			const repeated = await page.evaluate((element) => {
+				const seen = (Reflect.get(window, "__e2eFocusOrder") ??
+					[]) as Element[];
+				if (seen.includes(element)) return true;
+				seen.push(element);
+				Reflect.set(window, "__e2eFocusOrder", seen);
+				return false;
+			}, focused);
+			expect(repeated, "focus must not cycle before the theme control").toBe(
+				false,
+			);
+			visited.add(await focused.getAttribute("id"));
+			if (visited.has("scheme-switch")) break;
 		}
-
-		expect(focusedTags.some((item) => item !== "BODY")).toBe(true);
-		expect(new Set(focusedTags).size).toBeGreaterThan(2);
-
-		// Scheme switch is keyboard reachable and operable
-		const schemeSwitch = page.locator("#scheme-switch");
-		await schemeSwitch.focus();
 		await expect(schemeSwitch).toBeFocused();
 		await page.keyboard.press("Enter");
 		await expect(page.locator("#theme-mode-panel")).not.toHaveClass(
 			/float-panel-closed/,
 		);
 		await page.keyboard.press("Escape");
+		await expect(schemeSwitch).toBeFocused();
+		await page.keyboard.press("Tab");
+		await expect(schemeSwitch).not.toBeFocused();
 	});
 
 	test("mobile 390x844 viewport avoids horizontal overflow and exposes accessible menu toggle", async ({
