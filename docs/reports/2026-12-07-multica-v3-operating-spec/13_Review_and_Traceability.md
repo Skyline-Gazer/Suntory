@@ -64,7 +64,7 @@
 | `RB-01` | Final (14) | 07 §4, 09 §5, 11 §6, 12 §5.3 | V3-08,12,15,16 | Skill / 配置 / 产品三层独立回滚核验 |
 | `FN-01` | Final (14) | 00 §2, 01 §3, 13 §3 | V3-15 / RV-12 | 基线 `d9065ee1` 一次收敛与精确 head 收口核验 |
 | `FN-02` | Final (14) | 01 §3, 13 §3 | V3-05 / RV-12 | 保留历史 Round 1 设计 PASS 与外部 BLOCKED 区分 |
-| `FN-03` | Final (14) | 04 §3, 09 §4 | V3-03 / RV-09 | 纯文档 Vercel N/A 适用性与不豁免 Bot 核验 |
+| `FN-03` | Final (14) | 04 §3, 09 §4 | V3-03 / RV-09 | 纯文档 Vercel N/A 适用性与 OD-F02 证据处置 |
 | `FN-04` | Final (14) | 00 §2, 09 §4, 12 §5.4 | V3-15,16 / RV-13,19,35 | Ruleset `28763418` 保护与 `#97`/`#67` 归档选项核验 |
 
 ## 2. 独立复审的反例矩阵（设计检查，不是新 Benchmark）
@@ -123,7 +123,7 @@
 | L5 权威 | 回读 #67 固定 HEAD 三份草案及 #15 最新 D/B/C；不将草案/旧 provisional 视为冻结 | 实际最新产品执行和最终 readiness 应由其授权负责人继续 |
 | 完整收尾 | Round 1 已同步修正章 07 L24 与 `CL-01..06` 的 G5a/G5b 分界（F-03），明确 `CL-01..04`/`CL-06` 属 G5a、`CL-05` 属 G5b；明确可选 Project 字段不阻塞 DoD 及 Owner HOLD 独立权威（F-05） | 自动化/Project 实际字段未现场验证 |
 | 渐进形式化与回退 | Round 1 已落实 OD-V3-01（Tier 1 轻量默认 / Tier 2 正式交付、延期双检出 CI oracle）与 OD-V3-02（有界跨 Harness Fallback 设计选项，未激活任何实际 Roster）；已移除冻结模板中的运行时回执字段（F-02）并补齐 `EVIDENCE.yaml` `verifier`/`verified_at`（F-06） | 实际 Roster/部署/Skill 绑定均未激活，运行态 `NOT_VERIFIED` |
-| 最终收敛（v1.0） | 以经独立非作者 Codex QA 设计级 PASS 的 Round 1 基线 `d9065ee139bac767d210e2c7c15a6cde7bf48e88` 为起点（保留其历史 `DESIGN_REVISION_BLOCKED` 外部 PR 证据记录，不继承为最终验收），整合全部 34 项决策与 `OD-V3-01..05`，刷新 `#15 #7474209721` 与 PR `#67 @ 75e2350a` 独立产品现状，补充五批次实施 PLAN、`AC-01`/`AC-02`/`RB-01`/`FN-03`/`FN-04` 与 Ruleset `28763418` 准入比较 | 最终精确 head 仍须独立非作者 QA、适用 Bot 收口、Vercel N/A 独立核验；所有运行态与部署配置保持 `NOT_VERIFIED` |
+| 最终收敛（v1.0） | 以经独立非作者 Codex QA 设计级 PASS 的 Round 1 基线 `d9065ee139bac767d210e2c7c15a6cde7bf48e88` 为起点（保留其历史 `DESIGN_REVISION_BLOCKED` 外部 PR 证据记录，不继承为最终验收），整合全部 34 项决策与 `OD-V3-01..05`，刷新 `#15 #7474209721` 与 PR `#67 @ 75e2350a` 独立产品现状，补充五批次实施 PLAN、`AC-01`/`AC-02`/`RB-01`/`FN-03`/`FN-04` 与 Ruleset `28763418` 准入比较 | 最终精确 head 仍须独立非作者 QA、按 OD-F02 处置实际发现与适用结构性收口、Vercel N/A 独立核验；所有运行态与部署配置保持 `NOT_VERIFIED` |
 
 **作者的检查不等于独立复审。** 不预填任何独立 PASS；实际 PR CI 和 bot review 结果以最终 SHA 实时回读为准。没有部署/上线证明。公开文档核验不等于代码级审计或当前运行验证。
 

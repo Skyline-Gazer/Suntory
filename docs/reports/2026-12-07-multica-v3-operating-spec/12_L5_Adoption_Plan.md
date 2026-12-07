@@ -1,6 +1,6 @@
 # 12 — Suntory L5 真实工作包接入与五批次实施计划（PLAN Candidate）
 
-> **性质说明**：本章是正式候选 Implementation PLAN（与章 11 原生映射及 `templates/Configuration_Manifest.yaml` 交叉引用），**不是已生效的部署脚本、执行释放或 L5 产品授权**。所有未来批次均须另行显式授权方可启动。
+> **性质说明**：本章是正式候选 Implementation PLAN（与章 11 原生映射及 `templates/Configuration_Manifest.yaml` 交叉引用），**不是已生效的部署脚本、执行释放或 L5 产品授权**。[OD-F01–07](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7485691698) 与[澄清](https://github.com/Skyline-Gazer/Suntory/issues/42#issuecomment-7486002587)规定按批次的条件实施授权。满足实际前置门禁后继续，重大范围变化仍须授权。
 
 ## 1. V3 规范、冻结产品合同与独立执行授权
 
@@ -45,20 +45,20 @@
 
 ## 4. 五批次正式实施计划（`IM-01` / `IM-02` — 候选 PLAN，未授权执行）
 
-不新增额外研究、W0 资格阶段或合成 Benchmark；每个未来批次须满足前置门禁与显式授权方可启动，严禁覆盖或干扰在途产品工作（`MG-01` / `MG-02`）：
+不新增额外研究、W0 资格阶段或合成 Benchmark；各批次按 OD-F05 的已授权范围及实际前置门禁启动，严禁覆盖或干扰在途产品工作（`MG-01` / `MG-02`）：
 
 | 批次 | 目标与前置依赖 | 范围/排除与责任角色 | 机制与交付物（位置） | 授权与可观察验收证据 | 暂停/回滚条件与在途影响 |
 | --- | --- | --- | --- | --- | --- |
-| **Batch I：最终 SPEC 收敛与独立复审** | 整合全部 34 项决策与 PLAN，完成精确 head 独立 QA 与适用 Bot 收口；依赖 `#42` 最终收敛 Dispatch | 仅改 `audit-and-analysis` 源分支既有 20 文件；**排除**冻结、合并、部署、产品改动；责任：文档作者 + 独立非作者 QA | 纯文档修订 + GitHub PR `#97` + 独立 QA 回执与 `#42` 交接 | 本轮 Dispatch 仅授权候选准备与复审；验收：34/34 决策追溯、零设计阻塞/重大缺陷、适用 Bot/检查处置、Ruleset `28763418` 读回 | 发现实质设计缺陷则 `REVISION_REQUIRED`；外部 Bot/检查未闭环标 `BLOCKED`；对在途 `#15` 零影响；**下一步释放**：Owner 显式设计冻结与归档路径决策 |
-| **Batch II：工程资产制作** *(未来独立授权)* | Batch I 后须 Owner 冻结与批准归档和资产路线 | 准备三份 Role Skill 与三份 Agent Instructions；写范围和独立角色见 §4.1 | 仅 §4.1 七条路径，现有冻结模板按 SHA 引用 | 验收精确 SHA、路径、摘要、来源与独立 QA；Owner 按适用规则准入 | 冲突或越权即暂停；保留既有版本并按 §4.1 回滚；对产品无影响 |
-| **Batch III：原生预检与隔离配置** *(未来独立授权)* | 实机只读核验 Multica/Harness/DevBox/GitHub 现状并建立可回滚隔离配置；依赖 Batch II 验收 | 只读实机版本/`--help`/状态 ID/触发语义/权限/共享 workflow 影响/ext4 路由，填写 `Configuration_Manifest.yaml` 能力矩阵（`NATIVE_VERIFIED`/`NATIVE_UNVERIFIED`/`SKILL_CONTROLLED`/`MANUAL`/`DEFERRED`）；**排除**改动活跃旧任务或全局共享配置；责任：GC + 独立复核 | 原生能力优先，不可用项采用安全人工替代（不建新服务）；变更前保存旧配置与回滚快照 | 须 Owner 另行授权 Batch III；验收：旧配置快照、隔离绑定读回、无自动提前 Done 冲突、未知项仍标 `NOT_VERIFIED` | 若仅支持全局破坏性修改或触发语义不安全则 fail closed 保留人工路线；回滚按 `RB-01` 恢复旧配置；对在途任务零干扰；**下一步释放**：Owner 授权 V3 部署 **AND** 存在独立授权且无冲突的产品 WP |
-| **Batch IV：首个合格真实 WP 接入** *(未来部署 + 产品双授权)* | 在真实合格 WP 上完成端到端运行验证；依赖 Batch III 通过 + 实际无冲突已授权 WP（不绑死历史特定 WP） | 选取未在途、范围与依赖清晰的单个真实 WP；**排除**抢占已在途 Wave 1A 任务、合成 Benchmark 或额外 W0；责任：GC 派发 + C 自治 + 独立 QA | 单一已验证启动路径 + Skill `BOUND`/`DELIVERED`/`APPLIED` 实证 + 原生 PR/CI/Bot/QA + `G5a`/`G5b` 收尾 | 须 V3 部署授权与该 WP 独立产品授权同时具备；验收：见 §5 运行验收映射（映射既有 `V3-01..16` / `RV-01..36`）；无合格 WP 时保持待命不阻断产品 | 误启动/双 writer/失独立 QA 立即隔离并按 `RB-01` 回退 Skill/配置（不回退已接受产品）；**下一步释放**：Batch IV 实证验收与 Owner 扩围授权 |
-| **Batch V：后续渐进扩围** *(未来授权)* | 按证据逐步扩展到后续合格真实 WP；依赖 Batch IV 实证与已验证的共享触发安全性 | 复用原有任务/合同，按包逐步接入；**排除**批量重写历史任务、新建指标/监控服务；责任：GC + C + 独立 QA | 既有 Issue/PR/Progress/Case Study `#28` 增量记录 | 须 Owner 授权扩围；验收：持续满足 `AC-01` 运行验收与 `AC-02` 效率观察 | 异常仅隔离受影响路线；已接受产品按常规产品 CR/修复处理 |
+| **Batch I：最终 SPEC 收敛与独立复审** | 以已接受的 Commit 10 为基线，补齐 OD-F02 规范并完成精确 head 独立 delta QA | 仅 #97 既有 20 路径；文档作者与独立非作者 QA 分离 | 精确候选、Raw 索引、独立回执与耐久归档指针 | OD-F03/04 条件授权：无实质缺陷、适用门禁通过后冻结并按 §5.4 选项 A 分别留存 #97/#67 | 实质缺陷或必要证据缺失阻塞相应范围；提供商状态按 OD-F02；完成冻结留存才进入 Batch II |
+| **Batch II：工程资产制作** *(OD-F05 条件授权)* | Batch I 后须 Owner 冻结与批准归档和资产路线 | 准备三份 Role Skill 与三份 Agent Instructions；写范围和独立角色见 §4.1 | 仅 §4.1 七条路径，现有冻结模板按 SHA 引用 | 验收精确 SHA、路径、摘要、来源与独立 QA；Owner 按适用规则准入 | 冲突或越权即暂停；保留既有版本并按 §4.1 回滚；对产品无影响 |
+| **Batch III：原生预检与隔离配置** *(OD-F05 条件授权)* | 实机只读核验 Multica/Harness/DevBox/GitHub 现状并建立可回滚隔离配置；依赖 Batch II 验收 | 只读实机版本/`--help`/状态 ID/触发语义/权限/共享 workflow 影响/ext4 路由，填写 `Configuration_Manifest.yaml` 能力矩阵（`NATIVE_VERIFIED`/`NATIVE_UNVERIFIED`/`SKILL_CONTROLLED`/`MANUAL`/`DEFERRED`）；**排除**改动活跃旧任务或全局共享配置；责任：GC + 独立复核 | 原生能力优先，不可用项采用安全人工替代（不建新服务）；变更前保存旧配置与回滚快照 | OD-F05 在 Batch II 验收后生效；验收：旧配置快照、隔离绑定读回、无自动提前 Done 冲突、未知项仍标 `NOT_VERIFIED` | 若仅支持全局破坏性修改或触发语义不安全则 fail closed 保留人工路线；回滚按 `RB-01` 恢复旧配置；对在途任务零干扰；**下一步释放**：按 OD-F05 的隔离部署授权 **AND** 存在独立授权且无冲突的产品 WP |
+| **Batch IV：首个合格真实 WP 接入** *(未来部署 + 产品双授权)* | 在真实合格 WP 上完成端到端运行验证；依赖 Batch III 通过 + 实际无冲突已授权 WP（不绑死历史特定 WP） | 选取未在途、范围与依赖清晰的单个真实 WP；**排除**抢占已在途 Wave 1A 任务、合成 Benchmark 或额外 W0；责任：GC 派发 + C 自治 + 独立 QA | 单一已验证启动路径 + Skill `BOUND`/`DELIVERED`/`APPLIED` 实证 + 原生 PR/CI/Bot/QA + `G5a`/`G5b` 收尾 | 须 V3 部署授权与该 WP 独立产品授权同时具备；验收：见 §5 运行验收映射（映射既有 `V3-01..16` / `RV-01..36`）；无合格 WP 时保持待命不阻断产品 | 误启动/双 writer/失独立 QA 立即隔离并按 `RB-01` 回退 Skill/配置（不回退已接受产品）；**下一步释放**：Batch IV 实证验收、共享触发安全验证与 #15 独立授权 |
+| **Batch V：后续渐进扩围** *(未来授权)* | 按证据逐步扩展到后续合格真实 WP；依赖 Batch IV 实证与已验证的共享触发安全性 | 复用原有任务/合同，按包逐步接入；**排除**批量重写历史任务、新建指标/监控服务；责任：GC + C + 独立 QA | 既有 Issue/PR/Progress/Case Study `#28` 增量记录 | OD-F05 条件授权与 #15 独立产品授权均须满足；验收：持续满足 `AC-01` 运行验收与 `AC-02` 效率观察 | 异常仅隔离受影响路线；已接受产品按常规产品 CR/修复处理 |
 
 ### 4.1 Batch II 资产来源与准入（提案）
 
-- **基线与目标**：在 `Skyline-Gazer/Suntory` 另行授权的 `refs/heads/governance/multica-v3` 保存资产源。首版仅提交下列七条路径，拟采用独立 assets-only 根树，避免从纯文档提交继承过程文档树或从产品分支继承产品代码。内容来源为 Owner 最终批准冻结并持久保留的 #97 **完整 Git SHA**，由未来授权记录填入，未冻结候选无需替换为假定 SHA。README 以该 SHA/路径引用六份已有冻结模板及适用规则，无模板复制。
-- **治理边界**：`rules/project-rules.md` §13 将 SPEC、PLAN、验证和长期证据留在 `audit-and-analysis` 工作流。该资产 ref 仅保存可审查的资产源和引用/摘要清单；保持 #97 / #67 各自的冻结提交与 §5.4 归档路径独立。未来创建前只读复查该 ref 的覆盖规则、准入和可达性；若专用长期分支不获准，保留 §5.4 选项 A 的 #97 冻结归档，另向 Owner 提案使用独立、仅存资产源的 `Skyline-Gazer/Suntory-Multica-Governance`，同一七路径与独立准入条件。两条路线均须事先显式批准。
+- **基线与目标**：在 `Skyline-Gazer/Suntory` OD-F05 条件授权的 `refs/heads/governance/multica-v3` 保存资产源。首版仅提交下列七条路径，拟采用独立 assets-only 根树，避免从纯文档提交继承过程文档树或从产品分支继承产品代码。内容来源为 Owner 最终批准冻结并持久保留的 #97 **完整 Git SHA**，由未来授权记录填入，未冻结候选无需替换为假定 SHA。README 以该 SHA/路径引用六份已有冻结模板及适用规则，无模板复制。
+- **治理边界**：`rules/project-rules.md` §13 将 SPEC、PLAN、验证和长期证据留在 `audit-and-analysis` 工作流。该资产 ref 仅保存可审查的资产源和引用/摘要清单；保持 #97 / #67 各自的冻结提交与 §5.4 归档路径独立。未来创建前只读复查该 ref 的覆盖规则、准入和可达性；若专用长期分支不获准，保留 §5.4 选项 A 的 #97 冻结归档，另向 Owner 提案使用独立、仅存资产源的 `Skyline-Gazer/Suntory-Multica-Governance`，同一七路径与独立准入条件。现有授权覆盖首选路线；备选路线须另行批准。
 - **七条路径**：
   - `multica-v3/skills/general-contractor/SKILL.md`
   - `multica-v3/skills/contractor/SKILL.md`
@@ -67,7 +67,7 @@
   - `multica-v3/instructions/contractor.md`
   - `multica-v3/instructions/supervisor.md`
   - `multica-v3/README.md`
-- **作者、验收与准入**：指定唯一资产作者，仅可在候选 PR 源分支更新该七路径。独立非作者 QA 只读核验不同角色、固定来源、模板引用与摘要，按实际候选 SHA 留回执。Owner 另行批准目标 ref 初始化、适用门禁后的受控准入及后续使用；变更 Ruleset、CI、产品和实机配置不属 Batch II。
+- **作者、验收与准入**：指定唯一资产作者，仅可在候选 PR 源分支更新该七路径。独立非作者 QA 只读核验不同角色、固定来源、模板引用与摘要，按实际候选 SHA 留回执。按 OD-F05 在验证目标保护、适用门禁及独立 QA 后初始化目标 ref 并受控准入，后续使用须满足相应批次门禁；变更 Ruleset、CI、产品和实机配置不属 Batch II。
 - **版本及回滚**：用资产 commit SHA 和逐文件 SHA-256 标识版本。README 记录六个资产文件的摘要；外部准入回执记录完整 commit 与包含 README 的七文件摘要，避免自引用。变更后在新 SHA 重算并复审。未准入即停止候选；已准入则由 Owner 经同等审查恢复上一批准 SHA/digest 的消费指针或提交常规回退 PR，保留已验版本可达。实机绑定回退另依 §5.3 的独立授权。
 
 ## 5. 运行验收（`AC-01`）、效率观察（`AC-02`）、回滚（`RB-01`）与归档准入选项（`FN-04`）
@@ -80,7 +80,7 @@
 3. Skill `BOUND`/`DELIVERED`/`APPLIED`（`V3-11`/`SK-05`）→ 绑定读回、Run 注入与执行使用证据（GC/QA）
 4. 无重复 Run/双 writer（`V3-12`/`RV-16`/`RV-17`）→ Run 列表与单一启动读回，加章 05 §4 适用的进程、worktree 所有权或隔离实测证据；缺少旧 writer 静默或隔离证据时，双 writer 排除保持 `NOT_VERIFIED`（GC/QA）
 5. 适用云端 TDD Red→Green（`V3-03`/`RV-08`）→ 按时间顺序的精确 revision 云端 CI 日志（QA）
-6. 实质性 PR Bot 收口（`V3-03`/`RV-09`）→ 精确 head 线程与实质处置证据（QA）
+6. 实际自动评审发现处置（`V3-03`/`RV-09`、OD-F02）→ 实质处置、适用线程收口及实际提供商状态（QA）
 7. 独立非作者精确候选 QA（`V3-03`/`V3-05`/`RV-10`/`RV-12`）→ 独立身份 QA 回执（QA/GC）
 8. 无冗余 Owner 常规审批（`V3-04`/`DOA-02`）→ 仅在保留决策点触发 Owner 介入（GC）
 9. 安全等待/恢复或真实阻塞（`V3-12`/`RV-18`/`RV-26`）→ 中断/额度等待或静态隔离证据（GC/QA）
@@ -102,8 +102,8 @@
 
 ### 5.4 仓库准入与归档选项比较（`FN-04` — 同时覆盖 PR `#97` 与 PR `#67`，本轮不执行任何变更）
 
-当前 Ruleset `28763418`（`Suntory Verified - Frozen Research Refs`）为 `ACTIVE`，覆盖 `refs/heads/audit-and-analysis`，启用 `update`/`non_fast_forward`/`deletion` 限制且 **`bypass_actors: []`（为空）**，PR `#67` 合并尝试已返回 HTTP 405；**不得假定仓库管理员可在当前 Ruleset 下直接合并，亦不得将孤立的固定 SHA 单独等同于持久化保留引用保证**。未来须由 Owner 另行显式二选一授权：
+当前 Ruleset `28763418`（`Suntory Verified - Frozen Research Refs`）为 `ACTIVE`，覆盖 `refs/heads/audit-and-analysis`，启用 `update`/`non_fast_forward`/`deletion` 限制且 **`bypass_actors: []`（为空）**，PR `#67` 合并尝试已返回 HTTP 405；**不得假定仓库管理员可在当前 Ruleset 下直接合并，亦不得将孤立的固定 SHA 单独等同于持久化保留引用保证**。选项比较如下，OD-F04 已选择 A：
 - **选项 A（保留冻结 `audit-and-analysis` + 另行授权归档路径）**：保持 `audit-and-analysis` 与 Ruleset `28763418` 原样不变，将经批准的最终 SHA（如 `#97` 与 `#67`）通过另行授权的专用治理分支/归档 tag 持久固定引用。优点：零改动现有冻结研究保护、无 Ruleset 放宽风险、可达性由受控 ref 保证、回滚只需切换治理指针；代价：治理档案与旧 `audit-and-analysis` 分离，需在入口文档注明新权威指针。
 - **选项 B（另行显式授权受控更新 `audit-and-analysis`）**：在 Owner 单独审批并记录临时最小范围规则调整与事后恢复回读的前提下，将已通过全部门禁的 `#97`/`#67` 合入 `audit-and-analysis` 后立即恢复严格锁定。优点：保持单一文档分支连续性；代价：涉及受保护 Ruleset 变更窗口，必须严格执行独立授权、操作审计与恢复验证。
 
-**设计验收 ≠ 合并许可**：上述选项仅供 Owner 决策，本轮不执行合并、建 tag 或修改 Ruleset。
+**设计验收 ≠ 合并许可**：OD-F04 已选择选项 A。仅在核实实际保护与可达性后分别耐久留存最终冻结 V3 与已冻结 #67；禁止合并至冻结基线、变更 Ruleset 或改写历史。

@@ -45,7 +45,7 @@
 
 ## 4. 实施顺序（获批后执行；不是新增 W0）
 
-A. **Batch I · 最终 SPEC 收敛与独立复审。** 按章 12 §4 完成文档候选与精确 SHA 复审。进入 Batch II 前须取得 Owner 的设计冻结、归档路线批准及独立实施授权。
+A. **Batch I · 最终 SPEC 收敛与独立复审。** 按章 12 §4 完成文档候选与精确 SHA 复审。按章 12 的 OD-F03–05 执行条件授权；进入 Batch II 前必须完成实际冻结与耐久留存。
 
 B. **Batch II · 构建受控资产。** 依据章 12 §4.1 的冻结来源，仅在获授权的候选 PR 中制作七条路径所列三份 Role Skill、三份 Agent Instructions 与 README。README 以冻结 SHA 和路径引用已有模板，并记录资产摘要。能力清单和实机配置属于 Batch III。由独立非作者 QA 核验精确资产 SHA、路径、来源与摘要，完成适用准入后才可申请 Batch III。
 
