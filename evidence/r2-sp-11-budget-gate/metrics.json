@@ -1,0 +1,540 @@
+{
+  "workPackage": "B2-W6-SP11-BUDGET-GATE",
+  "targetBranch": "r2/sp-11-budget-gate",
+  "executedAt": "2026-12-07T01:37:22.763Z",
+  "budgetSpec": {
+    "option": "B",
+    "proposalPr": "PR #83 @ fa4716372dbdd7a44fa3428177d77025f21fb69f",
+    "ownerRuling": "#15#issuecomment-7468573713",
+    "routerDecision": "ICR-OD-10 = D (MPA + CSS @view-transition, mandatory 0 B router JS)",
+    "unitConvention": "Decimal KB (1,000 B)"
+  },
+  "environment": {
+    "runnerClass": "local-devbox-linux-x64",
+    "cpuModel": "Intel(R) Xeon(R) Silver 4110 CPU @ 2.10GHz",
+    "cpuCores": 8,
+    "totalRamBytes": 33649463296,
+    "freeRamBytes": 19309142016,
+    "osPlatform": "linux",
+    "osRelease": "7.0.0-44-generic",
+    "arch": "x64",
+    "nodeVersion": "v24.22.3",
+    "npmVersion": "11.19.1"
+  },
+  "dependencies": {
+    "suntory-theme": "0.0.0-poc.9",
+    "astro": "7.4.13",
+    "pagefind": "1.6.0"
+  },
+  "tarball": {
+    "name": "suntory-theme-0.0.0-poc.9.tgz",
+    "sha256": "896ed2d009e50f25c33ca9bdc7b755914387d0804d1331c17ac9912d93fd8410",
+    "bytes": 49225,
+    "sourceRef": "origin/r2/sp-11-budget-gate@3214be0fcd7aa41e45fd066c8ee174c625e1d622"
+  },
+  "buildInstant": "2026-01-01T00:00:00Z",
+  "methodology": {
+    "coldBuildDiscipline": ".astro/ and dist/ removed before every build invocation",
+    "isolatedWorkspace": "/tmp/sp11-budget-gate-poc9",
+    "noMeasureOnlyWaivers": true
+  },
+  "routerCssSource": {
+    "baseAstroStyleRawBytes": 456,
+    "baseAstroStyleGzBytes": 179
+  },
+  "standardConsumer": {
+    "reconciledFrontmatterContract": "E-R2-002-explicit-id",
+    "mpaCssVt": {
+      "wallMs": 3009,
+      "loadBefore": [
+        2.08,
+        1.48,
+        1.42
+      ],
+      "loadAfter": [
+        2.07,
+        1.49,
+        1.42
+      ],
+      "fileCount": 37,
+      "totalBytes": 40014,
+      "manifestSha256": "a06a4daf485efbd9910c40629f3ed8b5c7dcfb6c9a986c498ef9034e91b81b5a",
+      "htmlStats": {
+        "count": 18,
+        "totalBytes": 29448,
+        "minBytes": 1353,
+        "medianBytes": 1549,
+        "meanBytes": 1636,
+        "p95Bytes": 2072,
+        "maxBytes": 2072
+      },
+      "nonPagefindJsFiles": 0,
+      "nonPagefindJsBytes": 0,
+      "cssFiles": 0,
+      "cssBytes": 0,
+      "cssGzBytes": 0,
+      "inlineCssUniqueCount": 1,
+      "inlineCssRawBytes": 293,
+      "inlineCssGzBytes": 152,
+      "effectiveRouterCssRawBytes": 293,
+      "effectiveRouterCssGzBytes": 152,
+      "pagesWithViewTransition": 18,
+      "pagesWithReducedMotionVT": 18,
+      "pagefindFiles": 0,
+      "pagefindBytes": 0,
+      "pagefindJsFiles": 0,
+      "pagefindJsBytes": 0,
+      "pagefindCssFiles": 0,
+      "pagefindCssBytes": 0,
+      "byExt": {
+        ".json": {
+          "count": 3,
+          "bytes": 1045
+        },
+        ".html": {
+          "count": 18,
+          "bytes": 29448
+        },
+        ".xml": {
+          "count": 6,
+          "bytes": 7690
+        },
+        ".txt": {
+          "count": 5,
+          "bytes": 1453
+        },
+        ".md": {
+          "count": 5,
+          "bytes": 378
+        }
+      },
+      "a11y": {
+        "totalHtml": 18,
+        "missingDoctype": 0,
+        "missingHtmlLang": 0,
+        "wrongLocaleLang": 0,
+        "missingTitle": 0,
+        "missingCharset": 0,
+        "missingViewport": 0,
+        "missingMain": 0,
+        "multipleMain": 0,
+        "missingHeader": 0,
+        "missingNav": 0,
+        "navWithAriaLabel": 0,
+        "pagesWithFooter": 0,
+        "pagesWithSkipLink": 0,
+        "missingH1": 0,
+        "multipleH1": 0,
+        "headingSkips": 0,
+        "imgWithoutAlt": 0,
+        "execScriptTagCount": 0,
+        "jsonLdScriptTagCount": 7,
+        "pagefindIgnoreCount": 2
+      }
+    },
+    "withPagefind": {
+      "wallMs": 2817,
+      "loadBefore": [
+        2.07,
+        1.49,
+        1.42
+      ],
+      "loadAfter": [
+        2.07,
+        1.49,
+        1.42
+      ],
+      "isolatedRunPagefindMs": 85,
+      "isolatedRunPagefindLoadBefore": [
+        2.07,
+        1.49,
+        1.42
+      ],
+      "isolatedRunPagefindLoadAfter": [
+        2.07,
+        1.49,
+        1.42
+      ],
+      "fileCount": 70,
+      "totalBytes": 685299,
+      "pagefindFiles": 33,
+      "pagefindBytes": 645285,
+      "pagefindJsFiles": 6,
+      "pagefindJsBytes": 459854,
+      "pagefindCssFiles": 3,
+      "pagefindCssBytes": 63899,
+      "pagefindVersion": "1.6.0",
+      "indexedPages": {
+        "total": 16,
+        "en": 10,
+        "ja": 6
+      },
+      "excludedByDataPagefindIgnore": 2
+    }
+  },
+  "scale300Consumer": {
+    "fixture": {
+      "id": "OUT-0498-scale-300",
+      "reconciledFrontmatterContract": "E-R2-002-explicit-id",
+      "totalPosts": 300,
+      "enPosts": 200,
+      "jaPosts": 100,
+      "translationPairs": 100,
+      "pages": 1,
+      "archivePageSize": 10,
+      "feedsLimit": 20
+    },
+    "mpaCssVt": {
+      "run1": {
+        "wallMs": 111671,
+        "loadBefore": [
+          2.07,
+          1.49,
+          1.42
+        ],
+        "loadAfter": [
+          2.8,
+          1.99,
+          1.62
+        ],
+        "fileCount": 652,
+        "totalBytes": 1455242,
+        "manifestSha256": "e45691f0a10780ef73c398f7b33ca80aefca76d1fc96529361a8bb5868560032"
+      },
+      "run2": {
+        "wallMs": 108955,
+        "loadBefore": [
+          2.8,
+          1.99,
+          1.62
+        ],
+        "loadAfter": [
+          3.13,
+          2.36,
+          1.79
+        ],
+        "fileCount": 652,
+        "totalBytes": 1455242,
+        "manifestSha256": "e45691f0a10780ef73c398f7b33ca80aefca76d1fc96529361a8bb5868560032"
+      },
+      "fileCount": 652,
+      "totalBytes": 1455242,
+      "manifestSha256": "e45691f0a10780ef73c398f7b33ca80aefca76d1fc96529361a8bb5868560032",
+      "htmlStats": {
+        "count": 339,
+        "totalBytes": 1020295,
+        "minBytes": 1456,
+        "medianBytes": 2957,
+        "meanBytes": 3010,
+        "p95Bytes": 3141,
+        "maxBytes": 13198
+      },
+      "nonPagefindJsFiles": 0,
+      "nonPagefindJsBytes": 0,
+      "cssFiles": 0,
+      "cssBytes": 0,
+      "cssGzBytes": 0,
+      "inlineCssUniqueCount": 1,
+      "inlineCssRawBytes": 293,
+      "inlineCssGzBytes": 152,
+      "effectiveRouterCssRawBytes": 293,
+      "effectiveRouterCssGzBytes": 152,
+      "pagesWithViewTransition": 339,
+      "pagesWithReducedMotionVT": 339,
+      "pagefindFiles": 0,
+      "pagefindBytes": 0,
+      "pagefindJsFiles": 0,
+      "pagefindJsBytes": 0,
+      "pagefindCssFiles": 0,
+      "pagefindCssBytes": 0,
+      "byExt": {
+        ".json": {
+          "count": 3,
+          "bytes": 70736
+        },
+        ".html": {
+          "count": 339,
+          "bytes": 1020295
+        },
+        ".xml": {
+          "count": 6,
+          "bytes": 138687
+        },
+        ".txt": {
+          "count": 4,
+          "bytes": 144724
+        },
+        ".md": {
+          "count": 300,
+          "bytes": 80800
+        }
+      },
+      "a11y": {
+        "totalHtml": 339,
+        "missingDoctype": 0,
+        "missingHtmlLang": 0,
+        "wrongLocaleLang": 0,
+        "missingTitle": 0,
+        "missingCharset": 0,
+        "missingViewport": 0,
+        "missingMain": 0,
+        "multipleMain": 0,
+        "missingHeader": 0,
+        "missingNav": 0,
+        "navWithAriaLabel": 0,
+        "pagesWithFooter": 0,
+        "pagesWithSkipLink": 0,
+        "missingH1": 0,
+        "multipleH1": 0,
+        "headingSkips": 0,
+        "imgWithoutAlt": 0,
+        "execScriptTagCount": 0,
+        "jsonLdScriptTagCount": 302,
+        "pagefindIgnoreCount": 0
+      }
+    },
+    "determinism": {
+      "l1PathDiffCount": 0,
+      "l2ClockLeakCount": 0,
+      "l3ByteDiffCount": 0,
+      "manifestMatch": true
+    },
+    "withPagefind": {
+      "wallMs": 110131,
+      "loadBefore": [
+        3.13,
+        2.36,
+        1.79
+      ],
+      "loadAfter": [
+        3.09,
+        2.77,
+        2.02
+      ],
+      "isolatedRunPagefindMs": 285,
+      "isolatedRunPagefindLoadBefore": [
+        3.09,
+        2.77,
+        2.02
+      ],
+      "isolatedRunPagefindLoadAfter": [
+        3.09,
+        2.77,
+        2.02
+      ],
+      "fileCount": 1011,
+      "totalBytes": 2250803,
+      "pagefindFiles": 359,
+      "pagefindBytes": 795561,
+      "pagefindJsFiles": 6,
+      "pagefindJsBytes": 459854,
+      "pagefindCssFiles": 3,
+      "pagefindCssBytes": 63899,
+      "pagefindVersion": "1.6.0",
+      "indexedPages": {
+        "total": 339,
+        "en": 225,
+        "ja": 114
+      },
+      "excludedByDataPagefindIgnore": 0,
+      "marginalBytesPerIndexedPage": 465
+    }
+  },
+  "accessibilityGate": {
+    "rh28Disclosure": "Automated static HTML/DOM semantic verification constitutes a mandatory zero-violation floor only and does NOT establish full WCAG 2.1/2.2 conformance. Manual WCAG 2.1/2.2 AA verification (keyboard navigation, focus-order restoration across route transitions, screen-reader announcement, visual contrast, and prefers-reduced-motion) remains mandatory prior to L5 GA.",
+    "coreChecksCount": 14,
+    "totalHtmlPagesInspected": 357,
+    "coreViolationsTotal": 0,
+    "minimalPocGapsL5Blockers": [
+      {
+        "gap": "skip-to-main link (href=\"#main...\")",
+        "observedPresent": 0,
+        "totalPages": 357,
+        "w6Status": "WAIVED_PER_OPTION_B_POC",
+        "l5Status": "HARD_L5_PRODUCT_BLOCKER"
+      },
+      {
+        "gap": "nav[aria-label]",
+        "observedPresent": 0,
+        "totalPages": 357,
+        "w6Status": "WAIVED_PER_OPTION_B_POC",
+        "l5Status": "HARD_L5_PRODUCT_BLOCKER"
+      },
+      {
+        "gap": "<footer> landmark",
+        "observedPresent": 0,
+        "totalPages": 357,
+        "w6Status": "WAIVED_PER_OPTION_B_POC",
+        "l5Status": "HARD_L5_PRODUCT_BLOCKER"
+      }
+    ]
+  },
+  "l5ProductTargets": {
+    "scale300BuildTimeSec": 30,
+    "criticalCssGzKb": 35,
+    "postHtmlMedianKb": 50,
+    "postHtmlMaxKb": 150,
+    "a11yAxeViolations": 0,
+    "a11yPocGapsClosed": [
+      "skip-link",
+      "nav[aria-label]",
+      "<footer>"
+    ],
+    "manualWcag2122AA": "MANDATORY_PRE_GA"
+  },
+  "ceilingChecks": [
+    {
+      "id": "std-build-mpa-vt",
+      "metric": "Standard MPA+CSS-VT build time",
+      "measured": 3009,
+      "ceiling": 8000,
+      "unit": "ms",
+      "pass": true
+    },
+    {
+      "id": "std-build-pagefind",
+      "metric": "Standard +Pagefind build time",
+      "measured": 2817,
+      "ceiling": 9000,
+      "unit": "ms",
+      "pass": true
+    },
+    {
+      "id": "std-isolated-runPagefind",
+      "metric": "Standard isolated runPagefind",
+      "measured": 85,
+      "ceiling": 400,
+      "unit": "ms",
+      "pass": true
+    },
+    {
+      "id": "std-pagefind-index-bytes",
+      "metric": "Standard Pagefind index bundle",
+      "measured": 645285,
+      "ceiling": 850000,
+      "unit": "B",
+      "pass": true
+    },
+    {
+      "id": "std-html-median-bytes",
+      "metric": "Standard HTML median size",
+      "measured": 1549,
+      "ceiling": 2500,
+      "unit": "B",
+      "pass": true
+    },
+    {
+      "id": "std-html-max-bytes",
+      "metric": "Standard HTML max size",
+      "measured": 2072,
+      "ceiling": 4000,
+      "unit": "B",
+      "pass": true
+    },
+    {
+      "id": "scale300-build-run1",
+      "metric": "Scale-300 clean cold Run 1",
+      "measured": 111671,
+      "ceiling": 165000,
+      "unit": "ms",
+      "pass": true
+    },
+    {
+      "id": "scale300-build-run2",
+      "metric": "Scale-300 clean cold Run 2",
+      "measured": 108955,
+      "ceiling": 165000,
+      "unit": "ms",
+      "pass": true
+    },
+    {
+      "id": "scale300-build-pagefind",
+      "metric": "Scale-300 +Pagefind build time",
+      "measured": 110131,
+      "ceiling": 170000,
+      "unit": "ms",
+      "pass": true
+    },
+    {
+      "id": "scale300-isolated-runPagefind",
+      "metric": "Scale-300 isolated runPagefind",
+      "measured": 285,
+      "ceiling": 1000,
+      "unit": "ms",
+      "pass": true
+    },
+    {
+      "id": "scale300-pagefind-index-bytes",
+      "metric": "Scale-300 Pagefind index bundle",
+      "measured": 795561,
+      "ceiling": 1250000,
+      "unit": "B",
+      "pass": true
+    },
+    {
+      "id": "pagefind-marginal-growth",
+      "metric": "Pagefind marginal growth per page",
+      "measured": 465,
+      "ceiling": 1500,
+      "unit": "B/page",
+      "pass": true
+    },
+    {
+      "id": "scale300-determinism-l1-l2-l3",
+      "metric": "Scale-300 L1/L2/L3 diffs & clock leaks",
+      "measured": 0,
+      "ceiling": 0,
+      "unit": "diffs",
+      "pass": true
+    },
+    {
+      "id": "scale300-html-median-bytes",
+      "metric": "Scale-300 HTML median size",
+      "measured": 2957,
+      "ceiling": 6000,
+      "unit": "B",
+      "pass": true
+    },
+    {
+      "id": "scale300-html-p95-bytes",
+      "metric": "Scale-300 HTML p95 size",
+      "measured": 3141,
+      "ceiling": 7500,
+      "unit": "B",
+      "pass": true
+    },
+    {
+      "id": "scale300-html-max-bytes",
+      "metric": "Scale-300 HTML max size",
+      "measured": 13198,
+      "ceiling": 32000,
+      "unit": "B",
+      "pass": true
+    },
+    {
+      "id": "router-js-zero-bytes",
+      "metric": "Mandatory 0 B router JS (files + exec <script>)",
+      "measured": 0,
+      "ceiling": 0,
+      "unit": "B/tags",
+      "pass": true
+    },
+    {
+      "id": "router-css-delta-gz",
+      "metric": "Router CSS delta gzip (Base.astro / emitted)",
+      "measured": 152,
+      "ceiling": 1000,
+      "unit": "B gz",
+      "pass": true
+    },
+    {
+      "id": "a11y-core-14-checks",
+      "metric": "RH-28 14 core structural a11y checks (std + scale-300)",
+      "measured": 0,
+      "ceiling": 0,
+      "unit": "violations",
+      "pass": true
+    }
+  ],
+  "budgetAdjudication": "PASS"
+}
