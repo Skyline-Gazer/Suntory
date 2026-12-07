@@ -7,7 +7,7 @@
 - **Candidate Lineage Root (`BLK-01=A`)**: `research/shared-poc-candidates@921d3ec18709e9ecc53c74bd5ee7469ee08a3baa` (zero `dev`/`main` graft)
 - **Explicit Governance State**:
   - `execution_disposition`: **`TERMINAL_COMPLETE`**
-  - `evidence_acceptance`: **`ACCEPTED`** (100% cloud CI `R2 candidate tests` PASS + Track A `poc.10` direct security closure + substantive bot review closure + independent non-author `pro` QA `PASS`)
+  - `evidence_acceptance`: **`ACCEPTED_FOR_PR89_TO_PR94_WITH_TRACK_A_POC10_CLOSURE`** *(PRs #89–#94: 100% cloud CI `R2 candidate tests` PASS + substantive bot review closure + independent non-author `pro` QA `PASS`; Track A PR #96 adds direct `poc.10.tgz` empirical security verification closing PR #95's Sourcery findings, with PR #96's own CI/QA/bot checks verified on PR #96 prior to merge)*
   - `gate_verdict`: **`READY_FOR_OWNER_OVERALL_SHARED_POC_ACCEPTANCE`** *(Owner Overall Shared PoC Acceptance is **NOT** claimed in advance; execution stops here awaiting final Owner sign-off.)*
 
 ---
@@ -58,7 +58,13 @@
 - **Q-SP v7 Leak Scan (`SP-10` on `poc.9.tgz` & `poc.10.tgz`)**: `0` secret/private/draft/expired/scheduled canary leaks across all built text surfaces (`html`, `xml`, `txt`, `md`, `json`, `_pagefind` when enabled; `_pagefind` absent when disabled). On `poc.10.tgz`: `40` dist files (Pagefind OFF, `0` leaks across 7 canaries) and `74` dist files including `34` `_pagefind/*` files (Pagefind ON, `0` leaks across 7 canaries).
 - **`ICR-OD-05` Option A Containment (`SP-02` & `SP-10` on `poc.9.tgz` & `poc.10.tgz`)**: Eligible leaf-bundle assets (`posts/hero-bundle/photo.png`) published byte-identically; private/draft bundles copy `0` bytes; 4/4 negative controls (traversal `../`, absolute `/etc/passwd`, percent-encoded `%2e%2e/`, and symlink escape) rejected fail-closed on both `poc.9.tgz` and `poc.10.tgz`.
 - **`RH-33` / `G-P11-30` Server Boundary (`SP-12`, `Q-PKG`, & Track A on `poc.9.tgz` & `poc.10.tgz`)**: Server-side `loadSiteConfig` succeeds (`ok:Suntory Shared PoC:10` on `poc.10.tgz`); client `<script>` imports of both `suntory-theme/config` and `suntory-theme/config?raw` fail real `astro build` closed with `CONFIG_CLIENT_IMPORT_BOUNDARY` / `server-only-config`.
-- **Legacy Quarantine & Preview Defaults (`OUT-0361`, `OUT-0387`, `OUT-0488`)**: Legacy encrypted/gallery markers fail closed; `devPrivatePreview` defaults `false` and is fail-closed in production on both `poc.9.tgz` and `poc.10.tgz`; `G-P11-42` strict `OUT-0488` names removed keys (`feeds.limit`) on both `poc.9` and `poc.10` (PR #90 Q-PKG).
+- **Legacy Quarantine, Preview Defaults & Upgrade Config Compatibility (`OUT-0361`, `OUT-0387`, `OUT-0488`, `feeds.limit`)**:
+  - Legacy encrypted markers (`password`, `encrypted`, `cipher`, `:::encrypt`) fail closed (`[LEGACY_ENCRYPTED_FAIL_CLOSED]`) on both `poc.9.tgz` and `poc.10.tgz`.
+  - Legacy gallery directory trees (`urls.txt` + `metadata.json`) emit per-entry `WARN` (`[LEGACY_GALLERY_QUARANTINE]`) and are NOT published (`0 B` in `dist/`) on both `poc.9.tgz` and `poc.10.tgz`.
+  - `devPrivatePreview` defaults to `false` when omitted and is fail-closed in production builds (`OUT-0387`) on both `poc.9.tgz` and `poc.10.tgz`.
+  - `OUT-0488` (`REMOVED_KEYS`: `removed.music.enable`, `removed.gallery.enable`) fails closed naming the removed key on both `poc.9.tgz` and `poc.10.tgz`.
+  - `feeds.limit` is the active canonical key on `poc.9.tgz` and is preserved on `poc.10.tgz` as a deprecated alias mapped to `feeds.maxItems` emitting `[CONFIG_DEPRECATED_KEY]` (warning only, verified in `poc10-sec-06`).
+- **Execution Scope Disclosure**: `r2/final-poc-acceptance` Cloud CI (`R2 candidate tests`) enforces the `docs/analysis/r2-final-acceptance/**` allowlist, validates non-empty artifacts, and runs theme selftests (`time-selftest.mjs`, `publication-selftest.mjs`); the direct `poc.10.tgz` consumer security builds and negative probes ran locally in a clean temporary workspace against immutable Git blob `05fa436e7d84cb8545b39398828b3be6693d6491` (`ae88f8e8...`).
 - **Security Subgate Verdict**: **`SP-12-SECURITY-ACCEPTED`** (empirically verified on both `poc.9.tgz` and `poc.10.tgz`, zero inherited PASS).
 
 ---
