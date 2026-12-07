@@ -55,8 +55,10 @@
 | RV-26 | 发现同一个外部 blocker 多次 | 有证据的 bounded recovery 或明确阻塞，不增加细粒度协调 |
 | RV-27 | 报告只有自报 90% 或旧状态 | 不接受数字；准确统计/证据/unknown |
 | RV-28 | 设计要求弱化现有 AGENTS.md | 拒绝；单独合法修订与授权才可能生效 |
+| RV-29 | G5 要求已 Done，而 Done 要求 G5 完成 | G5a 前置核验→合法关闭→G5b 终态回读，消除循环；不预要求下游启动 |
+| RV-30 | Issue 关闭成功、Project/Multica 同步失败 | 保留真实部分状态，逻辑待收尾，安全重试缺失转换 |
 
-复审须检查每条反例是否有清晰的跨章判定路径，必要时提出有效反例补充。此处是文档一致性验证，不要求另建运行任务模拟 28 项。实际 runtime/CI/权限验证嵌入真实合格交付。
+复审须检查每条反例是否有清晰的跨章判定路径，必要时提出有效反例补充。此处是文档一致性验证，不要求另建运行任务模拟上述反例。实际 runtime/CI/权限验证嵌入真实合格交付。
 
 ## 3. 编制者复核与已发现的修正
 
@@ -67,8 +69,8 @@
 | 现行 AGENTS 与安全规则 | 保留单协调人串行发包、旧 writer 隔离、改派需要实际授权；无自动 merge/delete | 未更改规则 |
 | native 能力 | 回读公开官方 Workflow/Issues/Skills/providers/GitHub integration/CLI 与 OpenCode agent docs | 安装版本/真实权限、动态回原 C、无副作用转换未现场验证 |
 | L5 权威 | 回读 #67 固定 HEAD 三份草案及 #15 最新 D/B/C；不将草案/旧 provisional 视为冻结 | 实际最新产品执行和最终 readiness 应由其授权负责人继续 |
-| 完整收尾 | G5 明确 accepted vs done，真实收敛、必要与非必要 cleanup | 自动化/Project 实际字段未现场验证 |
-| 文档/模板 | 需对最终提交执行实际远端文件/readback、路径与链接及云 CI 检查 | 本文不预写未来 CI PASS 或 independent review PASS |
+| 完整收尾 | 交叉复核发现 G5/Done 循环风险，已改为 G5a 前置核验与 G5b 后置回读；明确 downstream release 不倒置；accepted vs done、必要/可延期 cleanup 分离 | 自动化/Project 实际字段未现场验证 |
+| 文档/模板 | 初稿固定 SHA 8a50aea4 全量 20/20 文件远端回读，16/16 标准及初始 28/28 反例编号已核对；本轮修订新增 2 条收尾反例，最终 SHA 仍需实际复验 | 本文不预写未来 CI PASS 或 independent review PASS |
 
 **作者的检查不等于独立复审。** 不预填任何独立 PASS；实际 PR CI 和 bot review 结果以最终 SHA 实时回读为准。没有部署/上线证明。公开文档核验不等于代码级审计或当前运行验证。
 
@@ -81,7 +83,7 @@
 - 现行 Owner 授权、单 writer、实际 bot 评论闭环、cloud CI、真实产品/安全/资源/变更/收尾是否无越权。
 - GitHub Issue/Project/Multica 原生映射、自动 Done/意外 start、幂等/并发、恢复和回滚是否存在歧义或虚构功能。
 - L5 是否复用实际包且不提前解锁，#67 stale assumptions/共享文件风险是否有明确处理；是否存在无必要的 benchmark/qualification/额外工具。
-- 模板字段及术语是否匹配正文，必要内容是否可实际填写，是否有自证验收或无关行政阻塞。检查 RV-01..28 并指出未覆盖反例。
+- 模板字段及术语是否匹配正文，必要内容是否可实际填写，是否有自证验收或无关行政阻塞。检查 RV-01..30 并指出未覆盖反例。
 
 输出每章 verdict（ACCEPT / REJECT / NOT_VERIFIED）、finding ID、severity（BLOCKING / MAJOR / MINOR）、文件及行、冲突条款/原始证据、实际影响、最小修订建议、需 Owner 裁决事项；汇总 traceability 16/16、反例判定及总体裁决。阻塞/重大未解决项不能 PASS。不要在无证据时为了同意作者而通过。若明确合同/授权冲突，提出精确修订而非另设计一套体系。提交独立 review report 至 V3 #42 或本 PR（由独立 Reviewer 实际身份记录，不冒用）。原作者按意见修订文档后重新绑定 review SHA；不合并本 PR 或部署，除非实际 Owner 授权。
 
