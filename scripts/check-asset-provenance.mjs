@@ -5,12 +5,28 @@ import { join, resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const ledger = readFileSync(join(root, "docs/asset-provenance.md"), "utf8");
 const entries = new Map();
-const pendingRemoval = new Set([
-	"public/gallery/encrypted-test/urls.txt",
-	"public/gallery/firefly-2026/1.avif",
-	"public/gallery/firefly-2026/cover.avif",
-	"public/gallery/firefly-2026/urls.txt",
-	"public/assets/images/effects/sakura.png",
+// Only these inherited bytes may remain until their assigned removal.
+const pendingRemoval = new Map([
+	[
+		"public/assets/images/effects/sakura.png",
+		"427f7a363b07e17ab7900d38d315c2bb2e4e66f8239f837c72de4321931117d9",
+	],
+	[
+		"public/gallery/encrypted-test/urls.txt",
+		"4d1155dd7bdf49a14272b5abe831df74f78f5676579c6dc2adc28fb2eb2b779d",
+	],
+	[
+		"public/gallery/firefly-2026/1.avif",
+		"2cc0dbc9ce375cb12436e9a2aea91d61c192482751652eef04c2ad5af1d4309c",
+	],
+	[
+		"public/gallery/firefly-2026/cover.avif",
+		"24784cc8f85560671be3585dbd4fc3fab2f7a4a0dd96ad4558b626bf17cba8a4",
+	],
+	[
+		"public/gallery/firefly-2026/urls.txt",
+		"4d1155dd7bdf49a14272b5abe831df74f78f5676579c6dc2adc28fb2eb2b779d",
+	],
 ]);
 const modes = [
 	...ledger.matchAll(/^Asset audit mode: (pending-removal|strict)$/gm),
@@ -72,7 +88,7 @@ function auditDirectory(directory) {
 		if (
 			mode === "pending-removal" &&
 			record.status === "pending-removal" &&
-			pendingRemoval.has(path)
+			pendingRemoval.get(path) === digest
 		) {
 			console.log(`Pending removal: ${path}`);
 		} else if (
