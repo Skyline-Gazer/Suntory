@@ -1,0 +1,82 @@
+# TEMPLATE ONLY — actual evidence values required. Null means NOT_VERIFIED, not PASS.
+# Schema draft, not an executable validation tool or an authorization.
+schema_version: "v3-review-0.2"
+wp_id: null
+contract:
+  version: null
+  revision: null
+  spec_path: null
+  acceptance_path: null
+  authority_ref: null
+tracking:
+  github_issue: null
+  github_project_item_id: null
+  multica_task_id: null
+  # Null may be legitimate for an unreleased or non-Multica package; record applicability.
+  applicability_note: null
+ownership:
+  accountable_harness: null
+  agent_id: null
+  assignment_receipt: null
+  actual_run_ids: []
+  session_id_if_available: null
+  checkpoint_ref: null
+  writer_quiescence_receipt: null
+candidate:
+  repository: null
+  target_ref: null
+  base_sha: null
+  head_sha: null
+  pr_ids: []
+  artifacts: [] # exact revision/digest/byte length/provenance/URL as applicable
+  dependency_receipts: []
+verification:
+  tdd_receipts: [] # applicable chronological pre-change RED, GREEN, exact revisions and cloud evidence
+  criteria_results:
+    - id: "AC-001"
+      verdict: "NOT_VERIFIED" # PASS, FAIL, NOT_VERIFIED, N/A with contract applicability evidence
+      evidence: []
+      applicability_rationale: null
+  ci_runs: [] # exact candidate/relevant base/workflow/job/run/conclusion/actual test evidence
+  bot_review_dispositions: [] # actual threads/findings, latest applicable head, evidence and substantive closure
+  internal_qc_receipt: null
+# Independent QA receipt MUST be produced by the actual independent reviewer, not filled as author self-approval.
+independent_qa:
+  receipt_url: null
+  contract_revision: null
+  candidate_head_sha: null
+  candidate_base_sha: null
+  verdict: null # ACCEPT, REJECT, BLOCKED, CHANGE_REQUIRED, only from independent receipt
+gates: # Each entry has actual evidence and verifier; no automatic inference.
+  G0: {verdict: "NOT_VERIFIED", evidence: []}
+  G1: {verdict: "NOT_VERIFIED", evidence: []}
+  G2: {verdict: "NOT_VERIFIED", evidence: []}
+  G3: {verdict: "NOT_VERIFIED", evidence: []}
+  G4: {verdict: "NOT_VERIFIED", evidence: []}
+  G5: {verdict: "NOT_VERIFIED", evidence: []}
+delivery:
+  authorization_ref: null
+  actual_admission_receipt: null
+  actual_merge_or_delivery_receipt: null
+  accepted_revision: null
+  integrated_or_release_evidence: []
+  disposition: null # accepted_pending_closeout / done / cancelled / superseded / other actual disposition
+controls:
+  risk_changes: []
+  resource_exceptions: []
+  config_revision_and_drift: []
+  approved_change_requests: []
+closeout:
+  checkpoint_and_evidence_preserved: null
+  resources_released: []
+  retained_resources_and_reason: []
+  authorized_ref_retirement_receipts: []
+  mandatory_closeout_verdict: "NOT_VERIFIED"
+  optional_debt_and_owner: []
+reconciliation:
+  object_state_readback: [] # actual object IDs, states, timestamps, safe transition evidence
+  downstream_dependency_receipts: []
+  unexpected_run_or_pending_sync: []
+milestones: [] # actual claim/meaningful checkpoint/handoff/true blocker/terminal evidence
+last_observed_at: null
+
