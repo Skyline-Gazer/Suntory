@@ -1,0 +1,246 @@
+{
+  "executed_at_utc": "2026-12-07T01:35:54.835Z",
+  "work_package": "B2-W6-SP09-FINAL",
+  "ruling": "ICR-OD-10 = D (GH #15#issuecomment-7468573713)",
+  "tarball": {
+    "file": "suntory-theme-0.0.0-poc.9.tgz",
+    "sha256": "896ed2d009e50f25c33ca9bdc7b755914387d0804d1331c17ac9912d93fd8410",
+    "bytes": 49225
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "astro": "7.4.13",
+    "chromium_version": "159.0.8154.6"
+  },
+  "static_build": {
+    "dist_file_count": 37,
+    "html_page_count": 18,
+    "js_bundle_count": 0,
+    "router_js_bytes": 0,
+    "executable_script_tags": 0,
+    "pages_with_view_transition_css": 18,
+    "pages_with_reduced_motion_guard": 18,
+    "built_css_raw_bytes": 293,
+    "built_css_gzip_bytes": 152,
+    "source_base_astro_css_raw_bytes": 456,
+    "source_base_astro_css_gzip_bytes": 179,
+    "dist_index_html_sha256": "d095ce664bc368efc94bc5b2f6aba077d0db28a429b51c63bf7220c654fc2ae2"
+  },
+  "dev_parity": {
+    "port": 4391,
+    "routes_checked": 5,
+    "all_200_with_vt_and_rm": true,
+    "routes": [
+      {
+        "route": "/",
+        "status": 200,
+        "has_view_transition": true,
+        "has_reduced_motion": true,
+        "style_source": "inline"
+      },
+      {
+        "route": "/posts/hello/",
+        "status": 200,
+        "has_view_transition": true,
+        "has_reduced_motion": true,
+        "style_source": "inline"
+      },
+      {
+        "route": "/ja/posts/hello/",
+        "status": 200,
+        "has_view_transition": true,
+        "has_reduced_motion": true,
+        "style_source": "inline"
+      },
+      {
+        "route": "/archive/",
+        "status": 200,
+        "has_view_transition": true,
+        "has_reduced_motion": true,
+        "style_source": "inline"
+      },
+      {
+        "route": "/about/",
+        "status": 200,
+        "has_view_transition": true,
+        "has_reduced_motion": true,
+        "style_source": "inline"
+      }
+    ]
+  },
+  "subpath_build": {
+    "base": "/blog",
+    "dist_file_count": 37,
+    "html_page_count": 18,
+    "pages_with_view_transition_css": 18,
+    "internal_links_audited": 74,
+    "broken_root_links": 0,
+    "broken_root_stylesheets": 0,
+    "canonicals_prefixed_with_base": 18
+  },
+  "browser_supported": {
+    "navigation_cycles_completed": 9,
+    "note_cwv_non_conflation": "navigation_cycle_duration_ms_non_cwv measures local HTTP MPA navigation/transition cycle wall-clock time only; it is NOT a Core Web Vitals (LCP/INP/CLS) metric.",
+    "avg_navigation_cycle_duration_ms_non_cwv": 73.97,
+    "max_navigation_cycle_duration_ms_non_cwv": 146.8,
+    "console_error_count": 0,
+    "page_error_count": 0,
+    "script_network_request_count": 0,
+    "view_transition_cssom_active_all_routes": true,
+    "head_metadata_100pct_synced": true,
+    "history_back_forward_verified": true,
+    "scroll_reset_600px_to_0px": {
+      "before_px": 600,
+      "after_px": 0
+    },
+    "a11y_landmarks_and_keyboard_tab_verified": {
+      "first_tab_focus": {
+        "tag": "A",
+        "href": "/"
+      }
+    },
+    "cycles": [
+      {
+        "cycle": 1,
+        "from": "/",
+        "to": "/posts/hello/",
+        "method": "link_click",
+        "navigation_cycle_duration_ms_non_cwv": 146.8,
+        "lang": "en",
+        "canonical_synced": true,
+        "hreflang_count": 3,
+        "json_ld_valid": true,
+        "view_transition_cssom_active": true,
+        "active_element_after_nav": "BODY"
+      },
+      {
+        "cycle": 2,
+        "from": "/posts/hello/",
+        "to": "/ja/posts/hello/",
+        "method": "direct_navigation",
+        "navigation_cycle_duration_ms_non_cwv": 67.03,
+        "lang": "ja",
+        "canonical_synced": true,
+        "hreflang_count": 3,
+        "json_ld_valid": true,
+        "view_transition_cssom_active": true,
+        "active_element_after_nav": "BODY"
+      },
+      {
+        "cycle": 3,
+        "from": "/ja/posts/hello/",
+        "to": "/archive/",
+        "method": "direct_navigation",
+        "navigation_cycle_duration_ms_non_cwv": 46.6,
+        "lang": "en",
+        "canonical_synced": true,
+        "hreflang_count": 0,
+        "json_ld_valid": null,
+        "view_transition_cssom_active": true,
+        "active_element_after_nav": "BODY"
+      },
+      {
+        "cycle": 4,
+        "from": "/archive/",
+        "to": "/archive/page/2/",
+        "method": "link_click",
+        "navigation_cycle_duration_ms_non_cwv": 102.39,
+        "lang": "en",
+        "canonical_synced": true,
+        "hreflang_count": 0,
+        "json_ld_valid": null,
+        "view_transition_cssom_active": true,
+        "active_element_after_nav": "BODY"
+      },
+      {
+        "cycle": 5,
+        "from": "/archive/page/2/",
+        "to": "/tags/ai/",
+        "method": "direct_navigation",
+        "navigation_cycle_duration_ms_non_cwv": 58.59,
+        "lang": "en",
+        "canonical_synced": true,
+        "hreflang_count": 0,
+        "json_ld_valid": null,
+        "view_transition_cssom_active": true,
+        "active_element_after_nav": "BODY"
+      },
+      {
+        "cycle": 6,
+        "from": "/tags/ai/",
+        "to": "/about/",
+        "method": "direct_navigation",
+        "navigation_cycle_duration_ms_non_cwv": 41.2,
+        "lang": "en",
+        "canonical_synced": true,
+        "hreflang_count": 0,
+        "json_ld_valid": null,
+        "view_transition_cssom_active": true,
+        "active_element_after_nav": "BODY"
+      },
+      {
+        "cycle": 7,
+        "from": "/about/",
+        "to": "/",
+        "method": "link_click",
+        "navigation_cycle_duration_ms_non_cwv": 81.25,
+        "lang": "en",
+        "canonical_synced": true,
+        "hreflang_count": 2,
+        "json_ld_valid": true,
+        "view_transition_cssom_active": true,
+        "active_element_after_nav": "BODY"
+      },
+      {
+        "cycle": 8,
+        "from": "/",
+        "to": "/ja/",
+        "method": "direct_navigation",
+        "navigation_cycle_duration_ms_non_cwv": 49.06,
+        "lang": "ja",
+        "canonical_synced": true,
+        "hreflang_count": 2,
+        "json_ld_valid": true,
+        "view_transition_cssom_active": true,
+        "active_element_after_nav": "BODY"
+      },
+      {
+        "cycle": 9,
+        "from": "/ja/",
+        "to": "/ja/archive/",
+        "method": "link_click",
+        "navigation_cycle_duration_ms_non_cwv": 72.85,
+        "lang": "ja",
+        "canonical_synced": true,
+        "hreflang_count": 0,
+        "json_ld_valid": null,
+        "view_transition_cssom_active": true,
+        "active_element_after_nav": "BODY"
+      }
+    ]
+  },
+  "browser_reduced_motion": {
+    "prefers_reduced_motion_matched": true,
+    "view_transition_navigation_none_rule_verified": true,
+    "routes_verified": 5,
+    "console_error_count": 0,
+    "page_error_count": 0,
+    "script_network_request_count": 0
+  },
+  "browser_mpa_fallback": {
+    "view_transition_css_stripped": true,
+    "javascript_disabled": true,
+    "routes_verified": 8,
+    "canonicals_verified": true,
+    "history_back_forward_verified": true,
+    "link_click_navigation_verified": true
+  },
+  "spa_persistent_shell_na_by_design": {
+    "status": "N/A_BY_DESIGN",
+    "ruling": "ICR-OD-10 = D (CSS-only cross-document @view-transition; no JS router)",
+    "window_swup_present": false,
+    "mpa_marker_cleared_across_navigation": true,
+    "waived_binding_or_security_gates": false
+  },
+  "gate_verdict": "PASS"
+}
