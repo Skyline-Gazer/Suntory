@@ -1,0 +1,114 @@
+{
+  "executedAtUtc": "2026-12-07T02:23:34.414Z",
+  "nodeVersion": "v24.22.3",
+  "tarball": {
+    "file": "suntory-theme-0.0.0-poc.10.tgz",
+    "sha256": "ae88f8e804b39ca39f93473d1bfc8d49623f26ce7f7fbaeaf54da92d66c1288e",
+    "bytes": 49383
+  },
+  "checks": {
+    "install": {
+      "version": "0.0.0-poc.10",
+      "cliVersion": "0.0.0-poc.10"
+    },
+    "qspOff": {
+      "distFiles": 40,
+      "leaks": 0,
+      "heroAttachmentPublished": true,
+      "privateDraftBytes": 0
+    },
+    "qspOn": {
+      "distFiles": 74,
+      "pagefindFiles": 34,
+      "leaks": 0,
+      "languages": {
+        "en": {
+          "hash": "en_69cad2b326",
+          "wasm": "en",
+          "page_count": 11
+        },
+        "ja": {
+          "hash": "ja_ed29a0194c",
+          "wasm": null,
+          "page_count": 6
+        }
+      }
+    },
+    "attachmentNegatives": {
+      "tested": 4,
+      "rejected": 4,
+      "diagnostics": [
+        "traversal=ATTACHMENT_TRAVERSAL",
+        "absolute=ATTACHMENT_ABSOLUTE",
+        "pct-encoded=ATTACHMENT_ENCODED",
+        "symlink=CONTENT_SYMLINK"
+      ]
+    },
+    "rh33": {
+      "serverPositive": "ok:Suntory Shared PoC:10",
+      "clientNegativesRejected": [
+        "canonical=CONFIG_CLIENT_IMPORT_BOUNDARY",
+        "query-raw=CONFIG_CLIENT_IMPORT_BOUNDARY"
+      ]
+    },
+    "quarantinePreviewAndCompat": {
+      "devPrivatePreviewDefault": false,
+      "prodPrivateBlocked": true,
+      "legacyEncryptedDiagnostic": "LEGACY_ENCRYPTED_FAIL_CLOSED",
+      "legacyGalleryDiagnostic": "LEGACY_GALLERY_QUARANTINE",
+      "legacyGalleryPublished": false,
+      "feedsLimitAliasDiagnostic": "CONFIG_DEPRECATED_KEY",
+      "out0488RemovedKeyRejected": "removed.music.enable"
+    }
+  },
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "verdict": "PASS"
+  },
+  "commands": [
+    {
+      "id": "poc10-sec-01-digest-and-install",
+      "command": "sha256sum poc/shared-poc/artifacts/suntory-theme-0.0.0-poc.10.tgz && npm install --no-audit --no-fund <poc.10.tgz> astro@7.4.13 pagefind@1.6.0 && ./node_modules/.bin/suntory-theme --version",
+      "exitCode": 0,
+      "durationMs": 9392,
+      "keyOutput": "ae88f8e804b39ca39f93473d1bfc8d49623f26ce7f7fbaeaf54da92d66c1288e  suntory-theme-0.0.0-poc.10.tgz; cli=0.0.0-poc.10"
+    },
+    {
+      "id": "poc10-sec-02-qsp-v7-leak-scan-and-attach-pagefind-off",
+      "command": "SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z ASTRO_TELEMETRY_DISABLED=1 npm run build",
+      "exitCode": 0,
+      "durationMs": 3540,
+      "keyOutput": "40 dist files, 0 leaks across 7 canaries, hero attachment ok, private/draft 0B, _pagefind absent"
+    },
+    {
+      "id": "poc10-sec-03-qsp-v7-leak-scan-pagefind-on",
+      "command": "SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z ASTRO_TELEMETRY_DISABLED=1 npm run build # astro.config.mjs pagefind:true",
+      "exitCode": 0,
+      "durationMs": 3249,
+      "keyOutput": "74 dist files (34 _pagefind), 0 leaks across 7 canaries"
+    },
+    {
+      "id": "poc10-sec-04-attachment-containment-negative-controls",
+      "command": "SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z npm run build # x4 negative fixtures: ../outside.png, /etc/passwd, %2e%2e/outside.png, symlink",
+      "exitCode": 0,
+      "durationMs": 4187,
+      "keyOutput": "traversal=ATTACHMENT_TRAVERSAL; absolute=ATTACHMENT_ABSOLUTE; pct-encoded=ATTACHMENT_ENCODED; symlink=CONTENT_SYMLINK"
+    },
+    {
+      "id": "poc10-sec-05-rh33-server-boundary-positive-and-negative",
+      "command": "SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z npm run build # server-probe.txt.ts + bad-client.astro (canonical & ?raw)",
+      "exitCode": 0,
+      "durationMs": 8116,
+      "keyOutput": "pos=ok:Suntory Shared PoC:10; canonical=CONFIG_CLIENT_IMPORT_BOUNDARY; query-raw=CONFIG_CLIENT_IMPORT_BOUNDARY"
+    },
+    {
+      "id": "poc10-sec-06-quarantine-preview-and-config-compat",
+      "command": "node -e loadSiteConfig(default) && npm run build # devPrivatePreview:true, encrypted, gallery, feeds.limit, removed.music.enable",
+      "exitCode": 0,
+      "durationMs": 11481,
+      "keyOutput": "default=false; OUT-0387=blocked; LEGACY_ENCRYPTED_FAIL_CLOSED; LEGACY_GALLERY_QUARANTINE; CONFIG_DEPRECATED_KEY(feeds.limit); OUT-0488(removed.music.enable)"
+    }
+  ]
+}

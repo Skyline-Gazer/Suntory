@@ -1,0 +1,7 @@
+id	status	detail
+poc10-sec-01-digest-and-install	PASS	poc.10=ae88f8e804b3 (49383B) installed cleanly
+poc10-sec-02-qsp-v7-leak-scan-and-attach-pagefind-off	PASS	40 dist files, 0 leaks across 7 canaries, hero attachment ok, private/draft 0B, _pagefind absent
+poc10-sec-03-qsp-v7-leak-scan-pagefind-on	PASS	74 dist files (34 _pagefind), 0 leaks across 7 canaries
+poc10-sec-04-attachment-containment-negative-controls	PASS	4/4 attachment escape negatives rejected fail-closed on poc.10 (traversal=ATTACHMENT_TRAVERSAL, absolute=ATTACHMENT_ABSOLUTE, pct-encoded=ATTACHMENT_ENCODED, symlink=CONTENT_SYMLINK)
+poc10-sec-05-rh33-server-boundary-positive-and-negative	PASS	server positive=ok:Suntory Shared PoC:10; client canonical & ?raw rejected (canonical=CONFIG_CLIENT_IMPORT_BOUNDARY, query-raw=CONFIG_CLIENT_IMPORT_BOUNDARY)
+poc10-sec-06-quarantine-preview-and-config-compat	PASS	devPrivatePreview default=false & prod fail-closed; LEGACY_ENCRYPTED_FAIL_CLOSED; LEGACY_GALLERY_QUARANTINE WARN (0B published); feeds.limit CONFIG_DEPRECATED_KEY; OUT-0488 removed.music.enable fail-closed

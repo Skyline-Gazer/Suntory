@@ -1,13 +1,28 @@
 # Final Shared PoC Acceptance Dossier (`B2-W7-FINAL-ACCEPT`)
 
-- **Generated at (UTC)**: `2026-12-07T01:55:00Z`
+- **Generated at (UTC)**: `2026-12-07T02:15:00Z` *(Track A `poc.10` security closure update; supersedes `2026-12-07T01:55:00Z`)*
 - **Authoritative Owner L4 Authorization**: `https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468573713` (`ICR-OD-10 = D`, `Performance_Budget = B` with mandatory `0 B` router JS, `ICR-OD-08 = C`)
+- **Authoritative Owner Track A / Track B Resume Authorization**: `https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469491946` *(records Owner technical acceptance of Shared PoC `poc.9`/`poc.10` and authorizes targeted `poc.10` security evidence & review-bot closure before final overall sign-off)*
 - **Delegated Final Exact-Digest Freeze (`OD-44`)**: `https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468943277`
 - **Candidate Lineage Root (`BLK-01=A`)**: `research/shared-poc-candidates@921d3ec18709e9ecc53c74bd5ee7469ee08a3baa` (zero `dev`/`main` graft)
 - **Explicit Governance State**:
   - `execution_disposition`: **`TERMINAL_COMPLETE`**
-  - `evidence_acceptance`: **`ACCEPTED`** (100% cloud CI `R2 candidate tests` PASS + substantive bot review closure + independent non-author `pro` QA `PASS`)
-  - `gate_verdict`: **`READY_FOR_OWNER_OVERALL_SHARED_POC_ACCEPTANCE`** *(Owner Overall Shared PoC Acceptance is **NOT** claimed in advance; execution stops here awaiting actual Owner sign-off.)*
+  - `evidence_acceptance`: **`ACCEPTED_FOR_PR89_TO_PR94_WITH_TRACK_A_POC10_CLOSURE`** *(PRs #89–#94: 100% cloud CI `R2 candidate tests` PASS + substantive bot review closure + independent non-author `pro` QA `PASS`; Track A PR #96 adds direct `poc.10.tgz` empirical security verification closing PR #95's Sourcery findings, with PR #96's own CI/QA/bot checks verified on PR #96 prior to merge)*
+  - `gate_verdict`: **`READY_FOR_OWNER_OVERALL_SHARED_POC_ACCEPTANCE`** *(Owner Overall Shared PoC Acceptance is **NOT** claimed in advance; execution stops here awaiting final Owner sign-off.)*
+
+---
+
+## 0. Evidence Directory Index (`docs/analysis/r2-final-acceptance/`)
+
+> **Allowlist Note (Closes PR #95 Sourcery thread `PRRT_kwDOWACT587Abjvu`)**: `r2/final-poc-acceptance` enforces a strict CI path allowlist (`docs/analysis/r2-final-acceptance/**` only). Root `docs/README.md` is intentionally outside this branch's write scope; this index serves as the canonical directory manifest for `docs/analysis/r2-final-acceptance/`.
+
+| File | Purpose |
+|---|---|
+| `final-shared-poc-acceptance-dossier.md` | Authoritative Final Shared PoC Acceptance Dossier (`poc.9` & `poc.10`) |
+| `poc10-security-verification.md` | Direct empirical security verification report on immutable `poc.10.tgz` (6/6 PASS, closes PR #95 Sourcery `PRRT_kwDOWACT587Abjvq`) |
+| `poc10-security-assertions.tsv` | Machine-readable assertion ledger for `poc.10.tgz` security checks |
+| `poc10-security-metrics.json` | Machine-readable metrics, timings, and command exit codes for `poc.10.tgz` |
+| `SHA256SUMS` | SHA-256 integrity manifest covering all evidence files in this directory |
 
 ---
 
@@ -36,13 +51,21 @@
 
 ---
 
-## 3. Zero Open Blocking Security Gates
+## 3. Zero Open Blocking Security Gates (Verified Directly on Both `poc.9.tgz` & `poc.10.tgz`)
 
-- **Q-SP v7 Leak Scan (`SP-10` on `poc.9.tgz`)**: `0` secret/private/draft/expired/scheduled leaks across all built text surfaces (`html`, `xml`, `txt`, `md`, `json`, `_pagefind` when enabled; `_pagefind` absent when disabled).
-- **`ICR-OD-05` Option A Containment (`SP-02` & `SP-10` on `poc.9.tgz`)**: Eligible leaf-bundle assets published byte-identically; private/draft bundles copy `0` bytes; traversal, absolute path, percent-encoded escape, and symlink escape rejected fail-closed.
-- **`RH-33` / `G-P11-30` Server Boundary (`SP-12` & `Q-PKG` on `poc.9.tgz`)**: Client `<script>` import of `suntory-theme/config` fails real `astro build` closed with `CONFIG_CLIENT_IMPORT_BOUNDARY` naming `suntory-theme/config` and `server-only-config`.
-- **Legacy Quarantine & Preview Defaults (`OUT-0361`, `OUT-0387`, `OUT-0488`)**: Legacy encrypted/gallery markers fail closed; `devPrivatePreview` defaults `false` and is fail-closed in production; `G-P11-42` strict `OUT-0488` names removed keys on both `poc.9` and `poc.10`.
-- **Security Subgate Verdict**: **`SP-12-SECURITY-ACCEPTED`**.
+> **Track A Direct `poc.10` Security Closure (Closes PR #95 Sourcery thread `PRRT_kwDOWACT587Abjvq`)**: Because `poc.10.tgz` (`ae88f8e804b39ca39f93473d1bfc8d49623f26ce7f7fbaeaf54da92d66c1288e`, `49,383 B`) overlays `src/config.js` and `src/respond.js`, all applicable security controls were executed directly against immutable `poc.10.tgz` with zero inherited PASS (`poc10-security-verification.md`: **6/6 PASS**, `0` failures).
+
+- **Q-SP v7 Leak Scan (`SP-10` on `poc.9.tgz` & `poc.10.tgz`)**: `0` secret/private/draft/expired/scheduled canary leaks across all built text surfaces (`html`, `xml`, `txt`, `md`, `json`, `_pagefind` when enabled; `_pagefind` absent when disabled). On `poc.10.tgz`: `40` dist files (Pagefind OFF, `0` leaks across 7 canaries) and `74` dist files including `34` `_pagefind/*` files (Pagefind ON, `0` leaks across 7 canaries).
+- **`ICR-OD-05` Option A Containment (`SP-02` & `SP-10` on `poc.9.tgz` & `poc.10.tgz`)**: Eligible leaf-bundle assets (`posts/hero-bundle/photo.png`) published byte-identically; private/draft bundles copy `0` bytes; 4/4 negative controls (traversal `../`, absolute `/etc/passwd`, percent-encoded `%2e%2e/`, and symlink escape) rejected fail-closed on both `poc.9.tgz` and `poc.10.tgz`.
+- **`RH-33` / `G-P11-30` Server Boundary (`SP-12`, `Q-PKG`, & Track A on `poc.9.tgz` & `poc.10.tgz`)**: Server-side `loadSiteConfig` succeeds (`ok:Suntory Shared PoC:10` on `poc.10.tgz`); client `<script>` imports of both `suntory-theme/config` and `suntory-theme/config?raw` fail real `astro build` closed with `CONFIG_CLIENT_IMPORT_BOUNDARY` / `server-only-config`.
+- **Legacy Quarantine, Preview Defaults & Upgrade Config Compatibility (`OUT-0361`, `OUT-0387`, `OUT-0488`, `feeds.limit`)**:
+  - Legacy encrypted markers (`password`, `encrypted`, `cipher`, `:::encrypt`) fail closed (`[LEGACY_ENCRYPTED_FAIL_CLOSED]`) on both `poc.9.tgz` and `poc.10.tgz`.
+  - Legacy gallery directory trees (`urls.txt` + `metadata.json`) emit per-entry `WARN` (`[LEGACY_GALLERY_QUARANTINE]`) and are NOT published (`0 B` in `dist/`) on both `poc.9.tgz` and `poc.10.tgz`.
+  - `devPrivatePreview` defaults to `false` when omitted and is fail-closed in production builds (`OUT-0387`) on both `poc.9.tgz` and `poc.10.tgz`.
+  - `OUT-0488` (`REMOVED_KEYS`: `removed.music.enable`, `removed.gallery.enable`) fails closed naming the removed key on both `poc.9.tgz` and `poc.10.tgz`.
+  - `feeds.limit` is the active canonical key on `poc.9.tgz` and is preserved on `poc.10.tgz` as a deprecated alias mapped to `feeds.maxItems` emitting `[CONFIG_DEPRECATED_KEY]` (warning only, verified in `poc10-sec-06`).
+- **Execution Scope Disclosure**: `r2/final-poc-acceptance` Cloud CI (`R2 candidate tests`) enforces the `docs/analysis/r2-final-acceptance/**` allowlist, validates non-empty artifacts, and runs theme selftests (`time-selftest.mjs`, `publication-selftest.mjs`); the direct `poc.10.tgz` consumer security builds and negative probes ran locally in a clean temporary workspace against immutable Git blob `05fa436e7d84cb8545b39398828b3be6693d6491` (`ae88f8e8...`).
+- **Security Subgate Verdict**: **`SP-12-SECURITY-ACCEPTED`** (empirically verified on both `poc.9.tgz` and `poc.10.tgz`, zero inherited PASS).
 
 ---
 
@@ -50,8 +73,8 @@
 
 - **Merged R2 Delivery Ledger**:
   - Pre-L4 accepted WPs (`W1` 5 + `W2` 1 + `W3` 1 + `W4` 13 + `W5` 3 + `W6 OD08-BRIEF` 1 + `W7 CONSOLIDATE` #87): **25 merged WPs**
-  - L4 Conditional W6B / Final W6 / Final W7 WPs (`#89` W6B integrate + `#90` W6B Q-PKG + `#92` SP09-FINAL + `#93` W6B regression + `#94` SP11-BUDGET-GATE + `#95` W7 final acceptance): **6 WPs** (**31 merged R2 WPs** upon `#95` merge)
-  - CI Infrastructure PR (`#66`, `ci/r2-candidate-verification-base`, OD-47): **1 CI PR** (**32 merged R2 PRs total** upon `#95` merge)
+  - L4 Conditional W6B / Final W6 / Final W7 WPs (`#89` W6B integrate + `#90` W6B Q-PKG + `#92` SP09-FINAL + `#93` W6B regression + `#94` SP11-BUDGET-GATE + `#95` W7 final acceptance + Track A `poc.10` security closure follow-up PR): **6 WPs** (+ 1 Track A evidence-closure follow-up PR; **31 merged R2 WPs** total)
+  - CI Infrastructure PR (`#66`, `ci/r2-candidate-verification-base`, OD-47): **1 CI PR** (**32 merged R2 WP+CI PRs**, plus Track A closure follow-up PR)
 - **Separate 25 Original Product Owner Decisions Ledger (`25/25 ADJUDICATED`)**:
   - `OD-01..OD-08` (`8/8` adjudicated) + `ICR-OD-01..ICR-OD-17` (`17/17` adjudicated, with final L4 rulings `ICR-OD-10 = D`, `Performance_Budget = B` + mandatory `0 B` router JS, and `ICR-OD-08 = C` recorded at `#15#issuecomment-7468573713`).
 
