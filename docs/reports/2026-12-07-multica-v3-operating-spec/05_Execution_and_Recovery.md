@@ -4,7 +4,7 @@
 
 1. GC 读当前授权（含独立复核 Owner HOLD 权威记录）与 DoR；确认唯一写入所有权、实际 run/queue、依赖和精确基线。将动态分配与读回记录写入外部追加式派发回执（不修改已冻结 SPEC/ACCEPTANCE 文件）后，从唯一已核验的入口启动一次 C；确认实际 Run ID 或明确未启动。**若启动回执丢失或 Run ID 暂未可见，严禁盲目重试**：GC 须在观察窗口后重新读回 active/queued runs、timeline 与当前 assignment 收敛确认；仅在证实未启动且仍具单一协调人所有权时执行一次有界重试；若仍无法确认是否已启动，必须将受影响 WP 标为 `BLOCKED` / `NOT_VERIFIED` 以防重复执行。
 2. C 接收唯一 contract pointer + WP-ID + 授权 + baseline/target + dependency receipts + working directory/ownership。自查合同、环境和写权限后编制内部 PLAN；普通 PLAN 不需要额外外部审批。
-3. C 自主安排内部人员/模型、TDD、实现、回归、PR、CI、Bot remediation、QC；在原授权范围内连续修复，不等 GC 重新发包。内部写入冲突由 C 自行管理。使用现有候选 PR/branch，禁止为了清空 Review 历史换 PR。只有明确授权才切换。
+3. C 自主安排内部人员/模型、TDD、实现、回归、PR、CI、Bot remediation、QC；在原授权范围内连续修复，不等 GC 重新发包。内部写入冲突由 C 自行管理。C 在恢复执行、开始新的返工迭代、推送或交接前重新读回现有 Owner HOLD/授权记录；已知 HOLD 时立即停止受影响的后续动作并保存可恢复证据。检查点之间按章 02 §2 的 OD-V3-05 处理有限残余风险。使用现有候选 PR/branch，禁止为了清空 Review 历史换 PR。只有明确授权才切换。
 4. C 提交 G1/G2 所需实际证据和候选 checkpoint，声明代码写入停止并保存可恢复 Session/worktree，转交独立 QA。若仍有真实 bot/CI 修复，原则上留在 in_progress；可并行的 QA 仅对固定快照，不表示已交付。
 5. QA 以章 04 验收。REJECT 附 criterion-bound 缺陷清单，原 WP 原分包恢复上下文，C 自主迭代；不新增缺陷级 Multica Task，不要求业主逐项批准。若旧 Session 无法恢复，从 durable checkpoint 续作并报告，不声称无损复用。
 6. QA ACCEPT 后 GC 验证全部准入及实际授权，完成适用 G4/G5、收敛、收尾。下一可用 WP 按依赖真实释放，无需等待全项目报告。
