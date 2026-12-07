@@ -6,13 +6,13 @@
 
 `#15` 产品授权完全独立于 V3，已推进至以下实际状态（保留历史快照，不重冻、不阻断、不重复、不重释）：
 
-- **最新独立产品记录（[#15#issuecomment-7474209721](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7474209721)）**：
+- **最新独立产品记录（[#15#issuecomment-7474209721](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7474209721)、[#7474831807](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7474831807)、[#7476243723](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7476243723)、[#7476323335](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7476323335)）**：
   - `GATE-OWNER-OVERALL-POC-ACCEPTANCE`（Overall Shared PoC Acceptance）已记录完成（`poc.9.tgz` / `poc.10.tgz`，PR `#95` + Track A PR `#96`）。
   - `SPEC_FREEZE / Gate B` 与 `PLAN_FREEZE` 已记录锁定于 [PR #67](https://github.com/Skyline-Gazer/Suntory/pull/67) HEAD `75e2350a23ff10fd765d4845882fe490d080a7d6`（base `audit-and-analysis` `2d3be761df75c10dbc72c2dbb0c8573941d47c70`；PR `#67` 仍 OPEN 未合并，因 Ruleset `28763418` 限制 ref 更新返回 HTTP 405 且 `bypass_actors` 为空——不得假定管理员可绕过）：
     - [L5 Product SPEC (Raw @ 75e2350a)](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/75e2350a23ff10fd765d4845882fe490d080a7d6/docs/specs/2026-12-06-l5-implementation-readiness/01-draft-product-spec.md)
     - [L5 Implementation PLAN (Raw @ 75e2350a)](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/75e2350a23ff10fd765d4845882fe490d080a7d6/docs/specs/2026-12-06-l5-implementation-readiness/02-draft-implementation-plan.md)
     - [First-Stage Coding Packages (Raw @ 75e2350a)](https://raw.githubusercontent.com/Skyline-Gazer/Suntory/75e2350a23ff10fd765d4845882fe490d080a7d6/docs/specs/2026-12-06-l5-implementation-readiness/03-first-stage-coding-packages.md)
-  - `Wave 1A Coding Release`（`GATE-AUTH-L5`）已记录派发 5 个互不重叠工作包（`L5-WP-01/02/03/04/06`），`L5-WP-05` 因 `#6` 合规替换资产保持 `HELD`；**派发记录本身不等于实际活跃 Run 证明**，实际在途 Run/PR 须实时读回确认。
+  - `Wave 1A` 与 `Wave 1B` 条件推进：`#7474831807` 已记录 5 个 Wave 1A 产品 PR（`L5-WP-01/02/03/04/06`）指向 `dev`；`#7476243723` 与 `#7476323335` 已记录 Owner 授权 Wave 1A 并行收口、独立复审与集成验证、全部门禁通过后有条件合入 `dev` 以及 Wave 1A 验收后有条件释放 Wave 1B 编码；`L5-WP-05` 仍待 `#6` 资产最终选择。**派发/授权记录本身不等于实际活跃 Run 证明**，实际在途 Run/PR 须实时读回确认。
 - **历史快照保留**：PR `#67` 早期快照 `5feae622`、`933271a1a`、`d6dbb081`；`#15` 历史决策 [OD-41..47 #7456489450](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7456489450)、[L4 D/B/C #7468573713](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468573713)、[W6B 冻结 #7468943277](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7468943277)、[L4 交接 #7469344324](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469344324)、[L5 准备 #7469491946](https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-7469491946)。
 
 **产品与 V3 边界（`MG-01` / `MG-02`）**：V3 采纳取决于 V3 自身后续部署授权 **AND** 实际合格、无在途冲突的产品工作包；产品进度不以 V3 验收为前提。禁止因 V3 取消、重复、重冻或抢占 `#15` 正在执行的工作包；已运行的任务、既有合同与合法交付保持原授权不变，不强制大爆炸迁移。
@@ -49,7 +49,7 @@
 | 批次 | 目标与前置依赖 | 范围/排除与责任角色 | 机制与交付物（位置） | 授权与可观察验收证据 | 暂停/回滚条件与在途影响 |
 | --- | --- | --- | --- | --- | --- |
 | **Batch I：最终 SPEC 收敛与独立复审** | 整合全部 34 项决策与 PLAN，完成精确 head 独立 QA 与适用 Bot 收口；依赖 `#42` 最终收敛 Dispatch | 仅改 `audit-and-analysis` 源分支既有 20 文件；**排除**冻结、合并、部署、产品改动；责任：文档作者 + 独立非作者 QA | 纯文档修订 + GitHub PR `#97` + 独立 QA 回执与 `#42` 交接 | 本轮 Dispatch 仅授权候选准备与复审；验收：34/34 决策追溯、零设计阻塞/重大缺陷、适用 Bot/检查处置、Ruleset `28763418` 读回 | 发现实质设计缺陷则 `REVISION_REQUIRED`；外部 Bot/检查未闭环标 `BLOCKED`；对在途 `#15` 零影响；**下一步释放**：Owner 显式设计冻结与归档路径决策 |
-| **Batch II：工程资产制作** *(未来独立授权)* | 产出可复核的三份 Role Skill 包、三类 Agent Instructions 与精简模板；依赖 Batch I Owner 设计冻结 | 仅建资产与文档 PR（`audit-and-analysis` 或独立资产位置）；**排除**向 `dev:docs/` 写入过程报告、直接改 CI/Ruleset/实机 Skill；责任：GC/资产作者 + 独立 QA | Git 版本化 Skill 包（含 SHA-256 摘要、引用现行规则不复制）+ 模板清单；若涉及 `dev` 规则/CI 变更须另立独立授权 PR | 须 Owner 另行授权 Batch II 实施；验收：资产路径/摘要可复核、无规则冲突、无实机未授权写入 | 发现冲突或越权立即中止并回退资产 PR；对在途产品零影响；**下一步释放**：Owner 授权 Batch III 预检与隔离配置 |
+| **Batch II：工程资产制作** *(未来独立授权)* | 产出可复核的三份 Role Skill 包、三类 Agent Instructions 与精简模板；依赖 Batch I Owner 设计冻结与归档路径批准 | 目标仓库/分支：`Skyline-Gazer/Suntory` 另行授权的治理/资产分支（受控路径如 `docs/reports/2026-12-07-multica-v3-operating-spec/` 配套资产目录或专用治理 ref，**严禁写入 `dev:docs/`**）；写权限分离：资产作者（仅资产分支 PR 写权限）≠ 独立非作者 QA（只读复核）≠ Owner（批准与准入）；**排除**直接改 CI/Ruleset/实机 Skill | Git 版本化三份 Skill 包（`gc`/`contractor`/`supervisor` `SKILL.md` + SHA-256 摘要，引用现行规则不复制）+ 三类 Agent Instructions + 模板清单；若涉及 `dev` 规则/CI 变更须另立独立授权 PR | 须 Owner 另行授权 Batch II 实施；验收：精确资产仓库/分支/路径/摘要可复核、无规则冲突、独立 QA 复核通过、无实机未授权写入 | 发现冲突或越权立即中止并回退资产 PR；对在途产品零影响；**下一步释放**：Owner 授权 Batch III 预检与隔离配置 |
 | **Batch III：原生预检与隔离配置** *(未来独立授权)* | 实机只读核验 Multica/Harness/DevBox/GitHub 现状并建立可回滚隔离配置；依赖 Batch II 验收 | 只读实机版本/`--help`/状态 ID/触发语义/权限/共享 workflow 影响/ext4 路由，填写 `Configuration_Manifest.yaml` 能力矩阵（`NATIVE_VERIFIED`/`NATIVE_UNVERIFIED`/`SKILL_CONTROLLED`/`MANUAL`/`DEFERRED`）；**排除**改动活跃旧任务或全局共享配置；责任：GC + 独立复核 | 原生能力优先，不可用项采用安全人工替代（不建新服务）；变更前保存旧配置与回滚快照 | 须 Owner 另行授权 Batch III；验收：旧配置快照、隔离绑定读回、无自动提前 Done 冲突、未知项仍标 `NOT_VERIFIED` | 若仅支持全局破坏性修改或触发语义不安全则 fail closed 保留人工路线；回滚按 `RB-01` 恢复旧配置；对在途任务零干扰；**下一步释放**：Owner 授权 V3 部署 **AND** 存在独立授权且无冲突的产品 WP |
 | **Batch IV：首个合格真实 WP 接入** *(未来部署 + 产品双授权)* | 在真实合格 WP 上完成端到端运行验证；依赖 Batch III 通过 + 实际无冲突已授权 WP（不绑死历史特定 WP） | 选取未在途、范围与依赖清晰的单个真实 WP；**排除**抢占已在途 Wave 1A 任务、合成 Benchmark 或额外 W0；责任：GC 派发 + C 自治 + 独立 QA | 单一已验证启动路径 + Skill `BOUND`/`DELIVERED`/`APPLIED` 实证 + 原生 PR/CI/Bot/QA + `G5a`/`G5b` 收尾 | 须 V3 部署授权与该 WP 独立产品授权同时具备；验收：见 §5 运行验收映射（映射既有 `V3-01..16` / `RV-01..36`）；无合格 WP 时保持待命不阻断产品 | 误启动/双 writer/失独立 QA 立即隔离并按 `RB-01` 回退 Skill/配置（不回退已接受产品）；**下一步释放**：Batch IV 实证验收与 Owner 扩围授权 |
 | **Batch V：后续渐进扩围** *(未来授权)* | 按证据逐步扩展到后续合格真实 WP；依赖 Batch IV 实证与已验证的共享触发安全性 | 复用原有任务/合同，按包逐步接入；**排除**批量重写历史任务、新建指标/监控服务；责任：GC + C + 独立 QA | 既有 Issue/PR/Progress/Case Study `#28` 增量记录 | 须 Owner 授权扩围；验收：持续满足 `AC-01` 运行验收与 `AC-02` 效率观察 | 异常仅隔离受影响路线；已接受产品按常规产品 CR/修复处理 |
@@ -60,7 +60,7 @@
 
 14 项运行观察直接映射至既有标准（若真实交付中未发生中断、拒收或模糊启动，**不得伪造实证 PASS 或向生产注入故障**，改用设计/静态/隔离证据并如实标注剩余 `NOT_VERIFIED` 及是否阻塞安全采纳；必要安全谓词始终 fail closed）：
 1. 单一可追责 WP（`V3-02`/`RV-01`）→ 派发与写范围回执（GC/QA）
-2. 自主 PLAN/修复无外层微管理（`V3-01`/`RV-05`）→ PR 历史与无冗余外部派发记录（QA）
+2. 自主 PLAN/修复无外层微管理（`V3-02`/`V3-03`/`RV-05`）→ PR 历史与无冗余外部派发记录（QA）
 3. Skill `BOUND`/`DELIVERED`/`APPLIED`（`V3-11`/`SK-05`）→ 绑定读回、Run 注入与执行使用证据（GC/QA）
 4. 无重复 Run/双 writer（`V3-12`/`RV-16`/`RV-17`）→ Run 列表与单一启动读回（GC/QA）
 5. 适用云端 TDD Red→Green（`V3-03`/`RV-08`）→ 按时间顺序的精确 revision 云端 CI 日志（QA）
@@ -71,8 +71,8 @@
 10. 真实进度汇报（`V3-09`/`RV-27`）→ 快照口径与无虚构百分比（GC）
 11. 安全清理与宿主配额保护（`V3-08`/`V3-14`/`RV-19`）→ `CL-01..06` 回执与 ext4/store 核验（GC/QA）
 12. Issue/PR/Multica/可选 Project 收敛（`V3-10`/`RV-29`/`RV-30`/`RV-36`）→ `G5a`/`G5b` 读回（GC/QA）
-13. 对在途产品零未授权干扰（`MG-02`/`RV-24`）→ `#15` 在途分支与任务未受影响核验（GC）
-14. 无多余基础设施（`NW-04`/`PF-01`）→ 无新建常驻监控/调度/指标服务（QA）
+13. 对在途产品零未授权干扰（`V3-02`/`V3-15`/`RV-17`/`RV-28`/`MG-02`）→ `#15` 在途分支与任务未受影响核验（GC）
+14. 无多余基础设施（`V3-12`/`V3-15`/`RV-23`/`RV-26`/`NW-04`/`PF-01`）→ 无新建常驻监控/调度/指标服务（QA）
 
 ### 5.2 管理效率观察（`AC-02`）
 
