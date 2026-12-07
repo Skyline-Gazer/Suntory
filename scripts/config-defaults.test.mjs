@@ -2,21 +2,19 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { analyticsConfig } from "../src/config/analyticsConfig.ts";
-import { announcementConfig } from "../src/config/announcementConfig.ts";
-import { backgroundWallpaper } from "../src/config/backgroundWallpaper.ts";
 import {
+	analyticsConfig,
+	announcementConfig,
+	backgroundWallpaper,
 	booknavConfig,
 	booknavPageConfig,
-} from "../src/config/booknavConfig.ts";
-import { commentConfig } from "../src/config/commentConfig.ts";
-import { coverImageConfig } from "../src/config/coverImageConfig.ts";
-import {
-	friendsConfig,
+	commentConfig,
+	coverImageConfig,
 	friendsPageConfig,
 	getEnabledFriends,
-} from "../src/config/friendsConfig.ts";
-import { sponsorConfig } from "../src/config/sponsorConfig.ts";
+	sponsorConfig,
+} from "@/config";
+import { friendsConfig } from "@/config/friendsConfig";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
 
@@ -31,7 +29,12 @@ const scopedConfigFiles = [
 	"src/config/coverImageConfig.ts",
 ];
 
-const forbiddenDemoDomains = ["bed.twoleaf.cn", "weavatar.com"];
+const forbiddenDemoDomains = [
+	"bed.twoleaf.cn",
+	"weavatar.com",
+	"docs-firefly.cuteleaf.cn",
+	"blog.cuteleaf.cn",
+];
 
 test("L5-WP-03: backgroundWallpaper optional effects and video player are default-OFF while static F-23 wallpaper remains valid local config", () => {
 	assert.ok(
@@ -82,6 +85,7 @@ test("L5-WP-03: backgroundWallpaper optional effects and video player are defaul
 });
 
 test("L5-WP-03: sponsorConfig, booknavPageConfig, announcementConfig, and coverImageConfig are default-OFF and neutral", () => {
+	assert.equal(sponsorConfig.usage, "");
 	assert.equal(sponsorConfig.showButtonInPost, false);
 	assert.equal(sponsorConfig.showSponsorsList, false);
 	assert.equal(sponsorConfig.showComment, false);
@@ -120,6 +124,20 @@ test("L5-WP-03: analyticsConfig, commentConfig, and friendsConfig enforce zero-b
 
 	assert.equal(commentConfig.type, "none");
 
+	assert.equal(commentConfig.twikoo?.envId, "");
+	assert.equal(commentConfig.twikoo?.jsUrl, "");
+	assert.equal(commentConfig.twikoo?.visitorCount, false);
+	assert.equal(commentConfig.waline?.serverURL, "");
+	assert.equal(commentConfig.waline?.visitorCount, false);
+	assert.deepEqual(commentConfig.waline?.emoji, []);
+	assert.equal(commentConfig.artalk?.server, "");
+	assert.equal(commentConfig.artalk?.visitorCount, false);
+	assert.equal(commentConfig.giscus?.repo, "");
+	assert.equal(commentConfig.giscus?.repoId, "");
+	assert.equal(commentConfig.giscus?.categoryId, "");
+	assert.equal(commentConfig.disqus?.shortname, "");
+
+	assert.equal(friendsPageConfig.showCustomContent, false);
 	assert.equal(friendsPageConfig.showComment, false);
 	assert.equal(typeof getEnabledFriends, "function");
 	assert.ok(Array.isArray(friendsConfig));
