@@ -499,14 +499,14 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
       rel="alternate"
       type="application/rss+xml"
       title={profileConfig.name}
-      href={`${Astro.site}rss.xml`}
+      href={Astro.site ? new URL(url("/rss.xml"), Astro.site).href : url("/rss.xml")}
     />
 
     <link
       rel="alternate"
       type="application/atom+xml"
       title={profileConfig.name}
-      href={`${Astro.site}atom.xml`}
+      href={Astro.site ? new URL(url("/atom.xml"), Astro.site).href : url("/atom.xml")}
     />
 
     <!-- Font Setup (Astro Font API) -->

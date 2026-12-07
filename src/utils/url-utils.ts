@@ -15,10 +15,23 @@ export function pathsEqual(path1: string, path2: string): boolean {
 	return normalizedPath1 === normalizedPath2;
 }
 
+function getBaseUrl(): string {
+	try {
+		if (import.meta.env.BASE_URL) {
+			return import.meta.env.BASE_URL;
+		}
+	} catch {
+		// Fallback for direct Node/tsx test execution where import.meta.env is undefined
+	}
+	return (
+		(typeof process !== "undefined" ? process.env.BASE_URL : undefined) || "/"
+	);
+}
+
 /**
  * 智能拼接URL，正确处理网络URL和本地路径
  */
-function joinUrl(...parts: string[]): string {
+export function joinUrl(...parts: string[]): string {
 	// 如果第一个部分是网络URL，直接返回拼接后的结果（不处理协议头的//）
 	if (
 		parts[0]?.startsWith("http://") ||
@@ -77,7 +90,12 @@ export function getSearchUrl(query: string): string {
 // 自我 canonical。分页（/2/）、文章页等无查询串的路径保持原样。
 export function getCanonicalUrl(urlObj: URL): string {
 	const pathname = urlObj.pathname;
-	if (pathname === "/archive/" || pathname === "/search/") {
+	if (
+		pathname === "/archive/" ||
+		pathname === "/search/" ||
+		pathname === url("/archive/") ||
+		pathname === url("/search/")
+	) {
 		return new URL(pathname, urlObj.origin).toString();
 	}
 	return urlObj.toString();
@@ -94,7 +112,7 @@ export function url(path: string): string {
 	}
 
 	// 只有本地相对路径才添加BASE_URL
-	return joinUrl("", import.meta.env.BASE_URL, path);
+	return joinUrl("", getBaseUrl(), path);
 }
 
 // 内容详情页路径模式：文章(/posts/、/post/) 与 项目详情(/projects/<slug>/)
