@@ -1,0 +1,37 @@
+# TEMPLATE ONLY. Schema draft for review, NOT an executable CI configuration.
+# Fill actual contract facts and remove placeholders before freezing.
+# Immutable source and digest are pinned by the external release receipt.
+schema_version: "v3-review-0.2"
+wp_id: null
+contract_version: null
+status: "DRAFT"
+# Normative criteria. Each applicable MUST/MUST NOT requirement has >=1 AC.
+criteria:
+  - id: "AC-001"
+    requirement_ids: ["REQ-001"]
+    required: true
+    applicability:
+      condition: null
+      evidence_for_not_applicable: null
+    fixture:
+      source_revision: null
+      path_or_artifact: null
+      digest_if_required: null
+      preconditions: []
+    verification:
+      type: null # integration, unit, static, formal, manual, etc.
+      surface: null # actual observable behavior/artifact
+      environment: null # required authoritative cloud CI or applicable evidence source
+      toolchain: null
+      operation: null
+      trusted_test_source: null # pinned approved revision/path; no mutable candidate-only oracle
+    expected:
+      oracle: null
+      assertions: []
+    evidence_required: [] # e.g. exact-head CI URL, actual output artifact, independent evidence
+    failure_meaning: null
+# Include positive, negative, boundary, transition, integration and nonfunctional cases as applicable.
+# No fake defaults, no inferred numeric thresholds, no self-authorized N/A.
+# Independent contract review receipt is separate from candidate-author evidence.
+contract_review_receipt: null
+

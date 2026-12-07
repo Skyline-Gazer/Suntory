@@ -1,0 +1,70 @@
+# 10 — 三角色 Skills 与既有研究的取舍
+
+## 1. 注入方式
+
+角色 Skill 是可重复使用的方法和执行清单，不是强制安全控制。优先 Multica native per-agent Workspace Skills：独立 package 内的 SKILL.md 可附 references/templates，实际绑定到 agent ID，不仅绑定抽象角色；使用经复核的固定内容版本和 digest，防止自动 upstream refresh 覆盖裁剪。把硬边界和任务入口放在常驻 Agent Instructions，具体流程放 Skill，GitHub/权限/实际证据负责强制执行。参见 [Skills](https://multica.ai/docs/skills)、[providers](https://multica.ai/docs/providers)。
+
+- 共享引用现行 AGENTS.md、quality/safety rules、已批准 V3 文档及 WP 合同固定版本；不重复复制冲突的要求。
+- 必须明确调用相关 Skill 的 trigger；实际 Runtime 可能自行选择是否加载。验证 binding、delivery、use 三者分别成立；文件存在/Not verified 不是实际使用。
+- 不预设固定模型 slug、预算、内层 worker 数量。区分 Multica 外层选择 Harness/合约责任人与 Harness 内层自行分配模型；适用 QA 能力及权限是独立验收条件，而非默认限制分包内部。
+- 方案只给出 Skill 候选内容合同，实际可导入包、路径、运行配置与绑定按章 11 经复审后制作/验证；本章不是可直接运行的配置。
+
+## 2. General Contractor Skill — 候选内容
+
+**trigger:** 收到授权的产品目标；合同编制/发包；实际 milestone/exception、progress、release、closeout。
+
+**前置：** 核验最新适用 authority、产品 SPEC、基线、已有 Issue/Project/task/PR、active/queued run、所有权、依赖证据；必要实际版本和资源可用性。
+
+**执行：**
+1. 把目标拆为独立可验收 WP，定义 scope/排除、接口/依赖、验收 oracle 和资源/权限。
+2. 与独立 QA 批量复核 DoR 合同部分；满足实际释放条件后以单协调人串行登记/发包，确认实际 run。
+3. 不干预内层 PLAN、workers、普通 CI/review repair。只协调真正跨包、合同、资源、安全或恢复例外。
+4. 核验独立 QA、实际准入、适用授权、实际合并/交付和后验结果；按证据释放依赖。
+5. 收敛 Issue/Project/Multica，安全 archive/cleanup，输出真实 delta progress/closeout receipt。
+
+**结果：** 固定合同链接、WP binding、DoR/dispatch、真实风险/变更、验收/收敛和报告证据。**禁止：** 细粒度派发、自己批准 scope/spend/merge、重复启动、把 QA 或 CI 未证实标 PASS、由 GC 作为独立 QA 自审自己实施的成果。
+
+## 3. Contractor Skill — 候选内容
+
+**trigger:** 已获合法释放的完整 WP；收到同一 WP 的 QA 拒收或获授权恢复。
+
+**前置：** 读固定 SPEC/ATDD、实际授权及基线/target、依赖、writer ownership、现有 Session/PR/checkpoint、适用 CI。发现实质矛盾仅阻塞受影响范围并明确报告。
+
+**执行：**
+1. 自己制定 PLAN、测试策略、内部工作分配；无需外层批准普通实现计划。
+2. 强制行为变化 TDD Red–Green–Refactor，真实 CI、完整 scope 与测试覆盖。内层子任务数、模型及分工自主；控制共享写入和宿主安全。
+3. 在同一 WP/PR 内持续修复有效 CI/bot/QC findings，保留原验收 oracle 与历史，新增必要回归。
+4. 提交可恢复 exact candidate、PR/CI/criteria mapping，提供独立 QA 需要的证据；实际停止冲突写入。QA 退回按原合同自主修复；未授权 scope 走 CR。
+5. 按章 07 保留 checkpoint/evidence 并安全释放自身资源。
+
+**结果：** PLAN（可变）、候选代码/测试/产物、EVIDENCE、实际 checkpoint/清理回执。**禁止：** 降低验收标准、变更强制门/权限、擅自合并、冒充 QA、重复 PR 掩盖 findings、损坏其他工作或未经授权付费。
+
+## 4. Independent Supervisor Skill — 候选内容
+
+**trigger:** 待释放 SPEC/ATDD adequacy，或精确候选提交验收，或适用集成/release 验收。
+
+**前置：** 读冻结合同、权威授权、实际候选基线/head、CI/Review/evidence，确认独立性和适当能力、只读/隔离权限。
+
+**执行：**
+1. 合同前审查歧义、scope/依赖、需求追溯、oracle、正负/集成/风险覆盖、验收环境；不用审普通 PLAN。
+2. 独立比较实际 diff/行为与原 SPEC；核验 TDD、可信验收源和云端 CI 真执行、bot 实质性意见及范围；适用时使用独立可复验负向/集成证据或可证静态分析。
+3. 每项 AC 判定 PASS/FAIL/NOT_VERIFIED/N/A（有适用性证据）。总裁决 ACCEPT/REJECT/BLOCKED/CHANGE_REQUIRED；发现绑定 REQ/AC/现行规则及证据，不规定实现方式，不增加未授权需求。
+4. head/base/contract 等漂移后重验受影响证据；核验必要实际交付、风险、配置、release/closeout。
+
+**结果：** 独立 QA 回执、criterion-bound findings、残余和明确复验范围。**禁止：** 修改受验产品、作者自审、以 CI green/bot silence 代替 QA、批准降低门或自行合并。QA 内部 worker 自主组织；最终结论由独立监理负责。
+
+## 5. pstack / PyBot / Legion 的取舍
+
+历史研究来源 [pstack fixed snapshot](https://github.com/cursor/plugins/tree/ee0b0d82edfc0b352f78943a4703b7866d0f98e6/pstack)、[PyBot](https://github.com/huggingface/pybot)、[Legion](https://github.com/huggingface/legion)；此前 [#42 规划](https://github.com/Skyline-Gazer/Suntory/issues/42) 和 [#28 研究](https://github.com/Skyline-Gazer/Suntory/issues/28#issuecomment-7380791889) 为历史输入。此方案不是重新审计其全部源码，亦未复制其代码/Skill。
+
+| 方法 | 取舍及放置 |
+| --- | --- |
+| pstack 需求/可验证单元、blast radius | Adapt → GC SPEC/依赖、QA 范围覆盖 |
+| pstack TDD、bug-fix、verify-product、opening-a-pr | Adapt → C 自主交付/QC |
+| pstack interrogation、review invalidation | Adapt → QA，接受可证静态发现，不以不能动态复现排除有效风险 |
+| pstack session pickup、checkpoint、pause safely | Adapt → C 恢复、GC 接管证据 |
+| PyBot/Legion lane ownership、leader exception、依赖前沿 | Adapt → GC 工作包级协调、真实收敛 |
+| 外部 inner-task scheduler、固定角色模型、mandatory panel、常驻 polling、全自动 shipping | Defer/Not default；会增加复杂度或越过现行授权 |
+| synthetic qualification suite / arena | Deferred；只有实际问题需要且另获授权时才考虑 |
+
+实际提取任何第三方 Skill 内容前，需检查准确源 revision、许可证/归属及依赖，不能自动导入或覆盖。此章已定义原生方法合同，进一步 Trim 只为真实缺口，不能因此拖延产品。
