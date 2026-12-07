@@ -1,0 +1,10 @@
+id	status	detail
+qpkg9-tarball-hashes-and-provenance	PASS	poc.9=896ed2d009e5 (49225B) poc.10=ae88f8e804b3 (49383B)
+qpkg9-npm-install-and-parity-poc9	PASS	46 files verified byte-identical; lockfile captured
+qpkg9-npm-build-check-cli-css-vt-and-zero-router-js	PASS	37 dist files; 0 B router JS; CSS=293B raw / 152B gz
+qpkg9-astro-dev-build-parity-view-transition	PASS	astro dev serves Base.astro @view-transition CSS (dev/build parity confirmed)
+qpkg9-npm-upgrade-poc9-to-poc10-and-rollback	PASS	poc.9 -> poc.10 -> poc.9 clean; user data & dist/ byte-identical
+qpkg9-npm-rh33-client-import-rejected	PASS	RH-33 client import rejected on installed poc.9
+qpkg9-pnpm-install-parity-build-upgrade-rollback	PASS	npm/pnpm dist/ 100% byte-identical (37 files); upgrade/rollback PASS
+qpkg9-negative-single-byte-tarball-tamper	PASS	single-byte poc.9.tgz tamper detected
+qpkg9-negative-installed-parity-mismatch	PASS	parity mismatch caught: sha256 mismatch on src/views/Base.astro
