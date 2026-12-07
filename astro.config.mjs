@@ -42,6 +42,7 @@ import {
 	plantumlConfig,
 	siteConfig,
 } from "./src/config";
+import { normalizeBaseUrl } from "./scripts/site-root.ts";
 import I18nKey from "./src/i18n/i18nKey";
 import { i18n } from "./src/i18n/translation";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
@@ -56,6 +57,7 @@ import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkImageGrid } from "./src/plugins/remark-image-grid.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
+import plantumlGrammar from "./src/plugins/plantuml-grammar.mjs";
 import { remarkPlantuml } from "./src/plugins/remark-plantuml.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { remarkWikiLink } from "./src/plugins/remark-wiki-link.js";
@@ -73,6 +75,14 @@ const ENCRYPTED_TAG =
 
 function toRelativePath(pathname) {
 	return decodeURIComponent(pathname).replace(/^\/+|\/+$/g, "");
+}
+
+const basePath = normalizeBaseUrl(process.env.BASE_URL);
+
+function sitemapRoute(pathname) {
+	return basePath !== "/" && pathname.startsWith(basePath)
+		? pathname.slice(basePath.length - 1)
+		: pathname;
 }
 
 function hideEncryptedFromSitemap() {
@@ -108,7 +118,6 @@ function hideEncryptedFromSitemap() {
 				};
 				walk(outDir);
 
-				const sitePrefix = toRelativePath(new URL(siteConfig.site_url).pathname);
 				for (const file of readdirSync(outDir)) {
 					if (!/^sitemap-.*\.xml$/.test(file)) continue;
 					const xmlPath = join(outDir, file);
@@ -116,10 +125,7 @@ function hideEncryptedFromSitemap() {
 					const next = xml.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
 						const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
 						if (!loc) return block;
-						let page = toRelativePath(new URL(loc).pathname);
-						if (sitePrefix && page.startsWith(`${sitePrefix}/`)) {
-							page = page.slice(sitePrefix.length + 1);
-						}
+						const page = toRelativePath(sitemapRoute(new URL(loc).pathname));
 						return protectedPaths.has(page) ? "" : block;
 					});
 					if (next !== xml) writeFileSync(xmlPath, next);
@@ -139,7 +145,7 @@ const adapter = process.env.CF_WORKERS
 export default defineConfig({
 	site: siteConfig.site_url,
 
-	base: process.env.BASE_URL || "/",
+	base: basePath,
 	trailingSlash: "always",
 
 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
@@ -230,6 +236,7 @@ export default defineConfig({
 			},
 		}),
 		expressiveCode({
+			shiki: { langs: [plantumlGrammar] },
 			themes: [expressiveCodeConfig.darkTheme, expressiveCodeConfig.lightTheme],
 			useDarkModeMediaQuery: false,
 			themeCssSelector: (theme) => `[data-theme='${theme.name}']`,
@@ -308,7 +315,7 @@ export default defineConfig({
 			filter: (page) => {
 				// 根据页面开关配置过滤sitemap
 				const url = new URL(page);
-				const pathname = url.pathname;
+				const pathname = sitemapRoute(url.pathname);
 				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) {
 					return false;
 				}

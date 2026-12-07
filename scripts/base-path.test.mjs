@@ -186,8 +186,36 @@ test("feed-utils retains sanitize-html (SD-02)", () => {
 	assert.match(feedUtilsSource, /sanitizeHtml\(/);
 });
 
+function assertRetainedSurfaces(output, base) {
+	const sitemap = readFileSync(path.join(output, "sitemap-0.xml"), "utf8");
+	assert.ok(sitemap.includes(`${base}posts/code-examples/`));
+	assert.doesNotMatch(
+		sitemap,
+		/\/(?:posts\/encrypted-demo|gallery\/encrypted-test|dynamic\/comments)\//,
+	);
+
+	const wiki = readFileSync(
+		path.join(output, "posts/guide/firefly-wiki-link/index.html"),
+		"utf8",
+	);
+	assert.ok(wiki.includes(`href="${base}posts/code-examples/#`));
+
+	const llms = readFileSync(path.join(output, "llms.txt"), "utf8");
+	assert.ok(llms.includes(`${base}posts/code-examples/)`));
+	if (base !== "/") assert.ok(!llms.includes(`${base}${base.slice(1)}posts/`));
+
+	const article = readFileSync(
+		path.join(output, "posts/code-examples/index.html"),
+		"utf8",
+	);
+	const image = article.match(
+		/<meta property="og:image" content="([^"]+)"/,
+	)?.[1];
+	assert.equal(new URL(image).pathname, `${base}og/code-examples.png`);
+}
 test("built artifacts under BASE_URL=/ allow /_astro/ and emit root-prefixed discovery/feed URLs", (context) => {
 	const output = runAstroBuild("/", context);
+	assertRetainedSurfaces(output, "/");
 
 	const robots = readFileSync(path.join(output, "robots.txt"), "utf-8");
 	assert.doesNotMatch(robots, /Disallow:\s*\/_astro\//);
@@ -225,6 +253,7 @@ test("built artifacts under BASE_URL=/ allow /_astro/ and emit root-prefixed dis
 
 test("built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discovery/feed/sitemap URLs with /blog/", (context) => {
 	const output = runAstroBuild("/blog/", context);
+	assertRetainedSurfaces(output, "/blog/");
 
 	const robots = readFileSync(path.join(output, "robots.txt"), "utf-8");
 	assert.doesNotMatch(robots, /Disallow:\s*.*\/_astro\//);
