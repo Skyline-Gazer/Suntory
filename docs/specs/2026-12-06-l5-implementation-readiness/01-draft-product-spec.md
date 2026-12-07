@@ -1,8 +1,8 @@
 # L5 Draft Product SPEC — Suntory (`suntory-theme`)
 
-> **Status**: `DRAFT_FOR_L5_FREEZE` (Workstream I · `OD-45`) — **Level L5 remains LOCKED** (`SPEC Freeze`, `Gate B`, `PLAN Freeze`, `AUTH-07`, `dev`/`main` implementation & release require separate Owner sign-off on GH `#15` after Round 2 W4–W7/W6B Shared PoC Acceptance).
+> **Status**: `PROVISIONAL — NOT FROZEN / NOT RELEASED` (`DRAFT_FOR_L5_FREEZE`, Workstream I · `OD-45`) — **Level L5 remains LOCKED** (`SPEC Freeze`, `Gate B`, `PLAN Freeze`, `AUTH-07`, `dev`/`main` implementation, candidate graft, and release/publish/deploy require separate Owner sign-off on GH `#15` after Round 2 W6B–W7 Shared PoC Acceptance).
 > **Target Code Baseline**: `Skyline-Gazer/Suntory` `origin/dev` @ `4b9519372c18311b7a09ed38feff980aeff5d714` (Firefly `master` `5de25c40` + `968208c` + `1f57a0d` + `dev` maintenance/security PRs through `#65`).
-> **Authority Inputs**: `audit-and-analysis` @ `2d3be761df75c10dbc72c2dbb0c8573941d47c70`; Round 2 closeout DAG @ `84e06ad5`; GH `#15` Owner rulings (`OD-A..OD-E`, `C64`/`7331400326`, `C66`/`7332868258`, `OD-30..47`/`7456489450`); GH `#3` (`7273847004`), `#4`, `#5`, `#6`, `#7`, `#8`, `#9`, `#16`–`#24`, `#53`.
+> **Authority Inputs**: `audit-and-analysis` @ `2d3be761df75c10dbc72c2dbb0c8573941d47c70`; frozen planning baseline @ `84e06ad5cce7da3546ef87e1f64fccbf1e654ebe`; `E-R2-002 v1.1` (`cf174c97ae0db7abcedd78614b83e21db93fe8da`); GH `#15` Owner rulings (`OD-A..OD-E`, `C64`/`7331400326`, `C66`/`7332868258`, `OD-30..47`/`7456489450`, **L4 Ruling `D/B/C` @ `7468573713`**); PR `#83` (`fa471637`) & PR `#86`; GH `#3` (`7273847004`), `#4`, `#5`, `#6`, `#7`, `#8`, `#9`, `#16`–`#24`, `#53`.
 
 ---
 
@@ -10,15 +10,15 @@
 
 ### a.1 Product Scope Matrix (82 Frozen Rows: `58 KEEP / 15 OPTIONAL / 8 REMOVE / 1 DOC_ONLY`)
 
-All 82 baseline features from `final-feature-scope.tsv` are adjudicated (`0 DEFER / 0 UNDECIDED` at feature scope), incorporating all 20 Owner Deltas (`D-01..D-20`). Features marked `KEEP` or `OPTIONAL` retain full product obligations unless explicitly scoped as configurable defaults below.
+All 82 baseline features from `final-feature-scope.tsv` are adjudicated (`0 DEFER / 0 UNDECIDED` at feature scope), incorporating all 20 Owner Deltas (`D-01..D-20`) aligned 1:1 with `docs/evidence/2026-11-30-scope-closeout-p4-a/final-owner-delta.tsv`. Features marked `KEEP` or `OPTIONAL` retain full product obligations unless explicitly scoped as configurable defaults below.
 
 #### Summary Counts & 20 Owner Deltas (`D-01..D-20`)
 
-| Disposition | Count | Feature IDs | Owner Deltas Reconciled (`Proposal -> Owner Final`) |
+| Disposition | Count | Feature IDs | Owner Deltas Reconciled (`final-owner-delta.tsv`: `Delta: Feature (Proposal -> Owner Final)`) |
 | --- | ---: | --- | --- |
-| **`KEEP`** | **58** | `F-01..F-04, F-07..F-16, F-18, F-21..F-23, F-27..F-33, F-35, F-36, F-38, F-39, F-41..F-47, F-49, F-51, F-53, F-54, F-56..F-58, F-64, F-65, F-67..F-69, F-72, F-74..F-82` | `F-22` (`REMOVE->KEEP` configurable), `F-23` (`OPTIONAL->KEEP`), `F-39` (`OPTIONAL->KEEP`), `F-41` (`OPTIONAL->KEEP`), `F-44` (`OPTIONAL->KEEP`, provider default `"none"`), `F-49` (`OPTIONAL->KEEP`), `F-51` (`OPTIONAL->KEEP`), `F-53` (`REMOVE->KEEP`), `F-54` (`REMOVE->KEEP`), `F-56` (`REMOVE->KEEP`), `F-57` (`REMOVE->KEEP`), `F-65` (`OPTIONAL->KEEP`, article lightbox protected), `F-82` (`DEFER->KEEP`, derived public index view) |
-| **`OPTIONAL`** | **15** | `F-05, F-06, F-17, F-19, F-20, F-24..F-26, F-37, F-40, F-52, F-55, F-59, F-66, F-71` | `F-40` (`REMOVE->OPTIONAL`, local-only renderer; external service **FORBIDDEN**), `F-55` (`REMOVE->OPTIONAL`, default OFF, `SEC-R11-02` gate, config vs content shape `OPEN`) |
-| **`REMOVE`** | **8** | `F-34, F-48, F-50, F-60, F-61, F-62, F-63, F-70` | `F-34` (`KEEP->REMOVE`, fail-closed legacy), `F-60` (`OPTIONAL->REMOVE`, sakura-exclusive only), `F-61` (`OPTIONAL->REMOVE`), `F-62` (`OPTIONAL->REMOVE`), `F-63` (`OPTIONAL->REMOVE`) |
+| **`KEEP`** | **58** | `F-01..F-04, F-07..F-16, F-18, F-21..F-23, F-27..F-33, F-35, F-36, F-38, F-39, F-41..F-47, F-49, F-51, F-53, F-54, F-56..F-58, F-64, F-65, F-67..F-69, F-72, F-74..F-82` | `D-01`: `F-22` (`REMOVE->KEEP` configurable), `D-02`: `F-23` (`OPTIONAL->KEEP`), `D-04`: `F-39` (`OPTIONAL->KEEP`), `D-06`: `F-41` (`OPTIONAL->KEEP`), `D-07`: `F-44` (`OPTIONAL->KEEP`, provider default `"none"`), `D-08`: `F-49` (`OPTIONAL->KEEP`), `D-09`: `F-51` (`OPTIONAL->KEEP`), `D-10`: `F-53` (`REMOVE->KEEP`), `D-11`: `F-54` (`REMOVE->KEEP`), `D-13`: `F-56` (`REMOVE->KEEP`), `D-14`: `F-57` (`REMOVE->KEEP`), `D-19`: `F-65` (`OPTIONAL->KEEP`, article lightbox protected), `D-20`: `F-82` (`DEFER->KEEP`, derived public index view) |
+| **`OPTIONAL`** | **15** | `F-05, F-06, F-17, F-19, F-20, F-24..F-26, F-37, F-40, F-52, F-55, F-59, F-66, F-71` | `D-05`: `F-40` (`REMOVE->OPTIONAL`, local-only renderer; external service **FORBIDDEN**), `D-12`: `F-55` (`REMOVE->OPTIONAL`, default OFF, `SEC-R11-02` gate, config vs content shape `OPEN`) |
+| **`REMOVE`** | **8** | `F-34, F-48, F-50, F-60, F-61, F-62, F-63, F-70` | `D-03`: `F-34` (`KEEP->REMOVE`, fail-closed legacy), `D-15`: `F-60` (`OPTIONAL->REMOVE`, sakura-exclusive only), `D-16`: `F-61` (`OPTIONAL->REMOVE`), `D-17`: `F-62` (`OPTIONAL->REMOVE`), `D-18`: `F-63` (`OPTIONAL->REMOVE`) |
 | **`DOC_ONLY`** | **1** | `F-73` | Excluded from the 81 testable product rows; retained as mandatory consumer upgrade/migration docs contract |
 
 #### Complete 82-Row Feature Specification Disposition
@@ -46,72 +46,74 @@ All 82 baseline features from `final-feature-scope.tsv` are adjudicated (`0 DEFE
 | `F-19` | Site info / stats widget | `OPTIONAL` | `SITE_CONFIG`, default `enable: false`; isolate from post HTML/cache key (`TRIM-TODO-03`, `NEG-OPT-F-19`) |
 | `F-20` | Calendar heatmap widget | `OPTIONAL` | `SITE_CONFIG`, default `enable: false`; consumes public `F-82` projection only when enabled (`NEG-OPT-F-20`) |
 | `F-21` | Article TOC widget | `KEEP` | Build-time + dynamic heading sync with strict HTML escaping (`SEC-R11-05c`) |
-| `F-22` | Advertisement widget | `KEEP` | Retained capability (`D-02`), default `enable: false` with empty non-upstream asset/link fields |
-| `F-23` | Wallpaper modes & sources | `KEEP` | Retained capability (`D-03`); image/banner provenance gated (`#6`) |
+| `F-22` | Advertisement widget | `KEEP` | Retained capability (`D-01`), default `enable: false` with empty non-upstream asset/link fields |
+| `F-23` | Wallpaper modes & sources | `KEEP` | Retained capability (`D-02`); image/banner provenance gated (`#6`) |
 | `F-24` | Wallpaper carousel & transitions | `OPTIONAL` | `SITE_CONFIG`, default `enable: false`, depends on `F-23`, honors `prefers-reduced-motion` (`NEG-OPT-F-24`) |
 | `F-25` | Wave/gradient/banner variants | `OPTIONAL` | `SITE_CONFIG`, sub-effects default `enable: false`, preserves core banner & `prefers-reduced-motion` (`TRIM-TODO-04`) |
 | `F-26` | Fullscreen & layout switch | `OPTIONAL` | `SITE_CONFIG`, default `enable: false`, depends on `F-05` (`NEG-OPT-F-26`) |
-| `F-27` | Footer | `KEEP` | Structural footer & MIT/upstream attribution (`F-80`) |
+| `F-27` | Footer | `KEEP` | Structural footer & MIT/upstream attribution (`F-80`); required `<footer>` landmark (`RH-28`) |
 | `F-28` | 404 page | `KEEP` | Canonical `/404/` page + true 404 for disabled optional/removed routes (`#17` base-aware) |
-| `F-29` | Page transitions & router lifecycle | `KEEP` | Capability required; exact navigation engine `[PROVISIONAL]` pending `ICR-OD-10` |
-| `F-30` | Post list layout & metadata | `KEEP` | List/grid cards, dates, tags/category chips, excerpt controls |
+| `F-29` | Page transitions & router lifecycle | `KEEP` | **Hybrid MPA + CSS `@view-transition`** (`ICR-OD-10 = D`, `7468573713`): **0 B router JS**, `<= 1.0 KB` gz router CSS delta, no client router deps, Pure MPA progressive fallback, `prefers-reduced-motion` opt-out, no persistent DOM/JS shell requirement |
+| `F-30` | Post list layout & metadata | `KEEP` | List/grid cards, dates, tags/category chips, excerpt controls; exclude `draft`/`private`/`unlisted` |
 | `F-31` | Pagination | `KEEP` | Configurable `postsPerPage`, zero bogus toggle state (`#741`) |
 | `F-32` | Reading time / related / prev-next | `KEEP` | Determinism required (`related` set tracked in build cache keys, `SP-07`) |
 | `F-33` | Cover images & random cover | `KEEP` | Leaf-bundle relative & remote covers + OG input; strict asset diagnostics (`#16`) |
-| `F-34` | Article encryption | **`REMOVE`** | Remove `password`/`passwordHint` encryption & decrypt UI; fail closed on legacy inputs (`P2-NEW-OD-01`, `SEC-R11-01/03/14b/14c`) |
+| `F-34` | Article encryption | **`REMOVE`** | Remove `password`/`passwordHint` encryption & decrypt UI (`D-03`); fail closed on legacy inputs (`P2-NEW-OD-01`, `SEC-R11-01/03/14b/14c`) |
 | `F-35` | Share & SharePoster | `KEEP` | Core share retained; poster sub-feature configurable/lazy (`no external leak`) |
 | `F-36` | OG image generation | `KEEP` | Local Takumi/Sharp PNG generation; path-contained local font/image reads (`SEC-R11-10a`), never emit for `draft`/`private` |
 | `F-37` | Immersive reading | `OPTIONAL` | `PAGE_CONFIG`, default `enable: false`; zero JS/CSS classes when disabled (`NEG-OPT-F-37`) |
 | `F-38` | Code block enhancement | `KEEP` | `astro-expressive-code` + code groups + a11y (`CodeGroupManager.spec.ts`) |
-| `F-39` | Mermaid diagrams | `KEEP` | Retained capability (`D-05`), self-contained hast/build rendering without unguarded raw HTML (`SEC-R11-T2`) |
-| `F-40` | PlantUML diagrams | `OPTIONAL` | `CONTENT_DRIVEN`, default `enable: false`; **LOCAL renderer only; external rendering service FORBIDDEN** (`TRIM-TODO-01`) |
-| `F-41` | KaTeX math rendering | `KEEP` | Retained capability (`D-07`), on-demand loading |
+| `F-39` | Mermaid diagrams | `KEEP` | Retained capability (`D-04`), self-contained hast/build rendering without unguarded raw HTML (`SEC-R11-T2`) |
+| `F-40` | PlantUML diagrams | `OPTIONAL` | `CONTENT_DRIVEN` (`D-05`), default `enable: false`; **LOCAL renderer only; external rendering service FORBIDDEN** (`TRIM-TODO-01`) |
+| `F-41` | KaTeX math rendering | `KEEP` | Retained capability (`D-06`), on-demand loading |
 | `F-42` | Markdown extensions | `KEEP` | Admonitions, tabs, steps, cards, image grids, directives, wiki-links; manifest-governed |
 | `F-43` | Article license block | `KEEP` | Per-post and default license attribution |
-| `F-44` | Comment system | `KEEP` | Retained (`D-08`); provider default `"none"` produces **0 network requests, 0 DOM, 0 scripts** |
+| `F-44` | Comment system | `KEEP` | Retained (`D-07`); provider default `"none"` produces **0 network requests, 0 DOM, 0 scripts** |
 | `F-45` | Post routing & permalink rules | `KEEP` | `ICR-OD-17` identity + `ICR-OD-02` locale prefixing; URL stability & redirects (`#20`) |
-| `F-46` | Archive page | `KEEP` | Static time-ordered archive; query-param tag/category filtering retired (`ICR-OD-06`, `TRIM-TODO-07`) |
-| `F-47` | Categories / Tags / Series routes | `KEEP` | Static `/categories/`, `/tags/`, `/series/` routes + optional `data/taxonomies.yaml` (`ICR-OD-06`) |
+| `F-46` | Archive page | `KEEP` | Static time-ordered archive; query-param tag/category filtering retired (`ICR-OD-06`, `TRIM-TODO-07`); exclude `draft`/`private`/`unlisted` |
+| `F-47` | Categories / Tags / Series routes | `KEEP` | Static `/categories/`, `/tags/`, `/series/` routes + optional `data/taxonomies.yaml` (`ICR-OD-06`); exclude `draft`/`private`/`unlisted` |
 | `F-48` | Dynamics / Memos | **`REMOVE`** | Remove `/dynamic/**`, `Dynamic*` widgets/pages, `dynamic` collection, `memos-adapter.ts`, `marked` (`SD-01`, `SEC-R11-06`) |
-| `F-49` | Friends page | `KEEP` | Retained (`D-09`); static links data, zero upstream personal links in clean starter |
-| `F-50` | Standalone / encrypted gallery | **`REMOVE`** | Remove `/gallery/**`, `galleryConfig`, `public/gallery/**`, `AlbumCard`/`PhotoCard` (`SEC-R11-13/15`, `P2-NEW-OD-02`); protect `F-65` & `sharp` (`SD-03/05`) |
-| `F-51` | Projects page | `KEEP` | Retained (`D-10`); collection/data-driven static project showcase |
-| `F-52` | Bookmark navigation | `OPTIONAL` | `PAGE_CONFIG`, default `enable: false`; zero routes/assets when disabled (`TRIM-TODO-05`, `NEG-OPT-F-52`) |
-| `F-53` | Bilibili collection | `KEEP` | Retained (`D-11`); scrub demo `uid`, fail closed on remote error (`#744`, `TRIM-TODO-02`) |
-| `F-54` | Bangumi collection | `KEEP` | Retained (`D-12`); scrub demo `userId`, harden remote adapter (`#744`, `TRIM-TODO-02`) |
-| `F-55` | VNDB collection | `OPTIONAL` | `OPEN_UNAPPROVED_SHAPE` (`P2-NEW-OD-04`), default OFF; **`SEC-R11-02` workspace path containment mandatory before enable** |
-| `F-56` | MyAnimeList collection | `KEEP` | Retained (`D-14`); remove hardcoded `clientId` (`SEC-R11-08d`), secrets via env only (`OD-01`) |
-| `F-57` | Guestbook page | `KEEP` | Retained (`D-15`); honors `F-44` comment provider default `"none"` |
+| `F-49` | Friends page | `KEEP` | Retained (`D-08`); static links data, zero upstream personal links in clean starter |
+| `F-50` | Standalone / encrypted gallery | **`REMOVE`** | Remove `/gallery/**`, `galleryConfig`, `public/gallery/**`, `AlbumCard`/`PhotoCard` (`SEC-R11-13/15`, `P2-NEW-OD-02`); **enforce fail-closed build-time guard preventing consumer `public/gallery/**` copy to `dist/`**; protect `F-65` & `sharp` (`SD-03/05`) |
+| `F-51` | Projects page | `KEEP` | Retained (`D-09`); collection/data-driven static project showcase |
+| `F-52` | Bookmark navigation | `OPTIONAL` | `PAGE_CONFIG`, default `enable: false`; zero routes/assets when disabled, returning true 404 (`TRIM-TODO-05`, `NEG-OPT-F-52`) |
+| `F-53` | Bilibili collection | `KEEP` | Retained (`D-10`); scrub demo `uid`, fail closed on remote error (`#744`, `TRIM-TODO-02`) |
+| `F-54` | Bangumi collection | `KEEP` | Retained (`D-11`); scrub demo `userId`, harden remote adapter (`#744`, `TRIM-TODO-02`) |
+| `F-55` | VNDB collection | `OPTIONAL` | `OPEN_UNAPPROVED_SHAPE` (`D-12`, `P2-NEW-OD-04`), default OFF (true 404 when disabled); **`SEC-R11-02` workspace path containment mandatory before enable** |
+| `F-56` | MyAnimeList collection | `KEEP` | Retained (`D-13`); remove hardcoded `clientId` (`SEC-R11-08d`), secrets via env only (`OD-01`) |
+| `F-57` | Guestbook page | `KEEP` | Retained (`D-14`); honors `F-44` comment provider default `"none"` |
 | `F-58` | About page | `KEEP` | Static author bio page driven by `content/` spec/page with escaped JSON-LD (`SEC-R11-05a`) |
-| `F-59` | Sponsor page | `OPTIONAL` | `PAGE_CONFIG`, default `enable: false`; zero upstream payment handles/QR codes (`TRIM-TODO-06`, `NEG-OPT-F-59`) |
-| `F-60` | Sakura effect | **`REMOVE`** | Delete sakura-exclusive component/worker/types/`sakura.png`/`sakuraSwitchable` (`D-16`); keep `F-25`, `F-66`, `prefers-reduced-motion` |
-| `F-61` | Live2D widget | **`REMOVE`** | Delete `Live2DWidget`, `l2d-widget` dep (`SD-04`), `pioConfig` live2d keys (`D-17`), retain MIT attribution |
-| `F-62` | Spine widget | **`REMOVE`** | Delete `SpineModel`, `PioMessageBox`, `pioConfig`, `scripts/prune-pio-assets.ts` (`D-18`), retain provenance record |
-| `F-63` | Music player | **`REMOVE`** | Delete `MusicManager`/`MusicPlayer*`/`FloatingLyrics`/`musicConfig`/Meting integration (`D-19`); `SEC-R11-07` remains on `F-71` |
+| `F-59` | Sponsor page | `OPTIONAL` | `PAGE_CONFIG`, default `enable: false`; true 404 when disabled, zero upstream payment handles/QR codes (`TRIM-TODO-06`, `NEG-OPT-F-59`) |
+| `F-60` | Sakura effect | **`REMOVE`** | Delete sakura-exclusive component/worker/types/`sakura.png`/`sakuraSwitchable` (`D-15`); keep `F-25`, `F-66`, `prefers-reduced-motion` |
+| `F-61` | Live2D widget | **`REMOVE`** | Delete `Live2DWidget`, `l2d-widget` dep (`SD-04`), `pioConfig` live2d keys (`D-16`), retain MIT attribution |
+| `F-62` | Spine widget | **`REMOVE`** | Delete `SpineModel`, `PioMessageBox`, `pioConfig`, `scripts/prune-pio-assets.ts` (`D-17`), retain provenance record |
+| `F-63` | Music player | **`REMOVE`** | Delete `MusicManager`/`MusicPlayer*`/`FloatingLyrics`/`musicConfig`/Meting integration (`D-18`); `SEC-R11-07` remains on `F-71` |
 | `F-64` | Image optimization & no-referrer | `KEEP` | Sharp/Astro asset pipeline (`SD-03`) + explicit `noReferrerDomains` |
-| `F-65` | Image lightbox (Fancybox) | `KEEP` | Retained (`D-20`, `SD-05`) for article/project images; protected from `F-50` gallery trim |
+| `F-65` | Image lightbox (Fancybox) | `KEEP` | Retained (`D-19`, `SD-05`) for article/project images; protected from `F-50` gallery trim |
 | `F-66` | Entrance / interaction animations | `OPTIONAL` | `SITE_CONFIG`, default `enable: false`; honors `prefers-reduced-motion` when enabled (`NEG-OPT-F-66`) |
-| `F-67` | Multilingual RSS / Atom feeds | `KEEP` | Full/summary modes, `sanitize-html` (`SD-02`), locale-scoped feeds, **Option B** Feed URN (`ICR-OD-09` + `BLK-02=A`) |
-| `F-68` | Sitemap & `robots.txt` | `KEEP` | Predicate-based exclusion (`OD-03`/`ICR-OD-16`); stop blocking `/_astro/` (`OD-08`), base-aware URLs (`#17`) |
-| `F-69` | `llms.txt` / LLM exports | `KEEP` | Full-corpus locale-scoped `llms.txt`, `llms-full.txt`, and per-page `/posts/...md` mirrors (R7) |
+| `F-67` | Multilingual RSS / Atom feeds | `KEEP` | Full/summary modes, `sanitize-html` (`SD-02`), locale-scoped feeds, base-aware URLs (`#17`), **Option B** Feed URN `urn:post:<declaredId>:<locale>` (`ICR-OD-09` + `BLK-02=A` + `E-R2-002 v1.1`) |
+| `F-68` | Sitemap & `robots.txt` | `KEEP` | Predicate-based exclusion (`OD-03`/`ICR-OD-16`, excluding `draft`/`private`/`noindex`/`unlisted`); stop blocking `/_astro/` (`OD-08`), base-aware URLs (`#17`) |
+| `F-69` | `llms.txt` / LLM exports | `KEEP` | Full-corpus locale-scoped `llms.txt`, `llms-full.txt`, and per-page `/posts/...md` mirrors (R7); exclude `draft`/`private`/`noindex`/`unlisted` |
 | `F-70` | `/api/dynamic.json` API | **`REMOVE`** | Remove endpoint coupled to `F-48` (`SEC-R11-06`); protect `F-82` `/api/allPostMeta.json` |
 | `F-71` | Third-party analytics | `OPTIONAL` | `PROVIDER_CONFIG` (GA/Clarity/Umami/51LA), default OFF (empty IDs = 0 requests/scripts); SRI/pinning (`SEC-R11-07`) required when external |
 | `F-72` | Deployment & platform adaptation | `KEEP` | Static default + optional platform adapters; base-path parametrization (`#17`) |
 | `F-73` | Upgrade & migration guide | `DOC_ONLY` | Consumer contract (`#9`, `#19`, `#20`, `DOCS-06`) — excluded from 81 product count |
-| `F-74` | Build toolchain & scripts | `KEEP` | Static build pipeline; determinism baseline mandatory; `--force`/incremental policy `[PROVISIONAL]` (`ICR-OD-08`) |
-| `F-75` | CI workflows | `KEEP` | Biome + Astro check + type-check + build + security + links + Playwright E2E (`#53`) + manifest checks |
-| `F-76` | Component & E2E tests | `KEEP` | Preserve `CodeGroupManager.spec.ts`; migrate `EncryptedSurfaces.spec.ts` to non-encrypt/fail-closed suite; expand `#53` coverage |
+| `F-74` | Build toolchain & scripts | `KEEP` | **Option C Hybrid Build & Cache** (`ICR-OD-08 = C`, `7468573713`, `OUT-0425`/`0426`): complete-input content-hash pre-check + CI caching of `node_modules/.astro/` & `.astro/` + native full static build on input changes; reject custom selective route graph; determinism baseline mandatory |
+| `F-75` | CI workflows | `KEEP` | Biome + Astro check + type-check + build + security + links + candidate-tree asset provenance audit + Playwright E2E (`#53`) + `Performance_Budget` (`B`) + manifest checks |
+| `F-76` | Component & E2E tests | `KEEP` | Preserve `CodeGroupManager.spec.ts`; migrate `EncryptedSurfaces.spec.ts` to fail-closed `PublicationSurfaces.spec.ts`; expand `#53` coverage; SPA-only router assertions `N/A_BY_DESIGN` once `ICR-OD-10 = D` lands |
 | `F-77` | Config types & public projection | `KEEP` | `suntory.config.yaml` schema + Node load + default-deny `suntory-theme:public` (`OD-01`, `ICR-OD-01`) |
 | `F-78` | Icon system | `KEEP` | Build-time tree-shaken SVG icon sets via `@iconify-json/*`; zero client Iconify fetches |
 | `F-79` | First-paint flash guard | `KEEP` | Inline pre-paint theme/hue initialization + reduced-motion safety |
 | `F-80` | License & upstream attribution | `KEEP` | MIT license + Fuwari/Firefly upstream notice + `#6` `asset-provenance.md` distribution gate |
 | `F-81` | Doc-link check (`check:links`) | `KEEP` | Read-only repository link/anchor verifier + test fixtures |
-| `F-82` | `/api/allPostMeta.json` | `KEEP` | Retained (`D-01`) as derived public projection of canonical content index (`ICR-OD-07`), never leaks `draft`/`private`/`password` |
+| `F-82` | `/api/allPostMeta.json` | `KEEP` | Retained (`D-20`) as derived public projection of canonical content index (`ICR-OD-07`), never leaks `draft`/`private`/`noindex`/`unlisted`/`password` |
 
 ### a.2 Mandatory Zero-Burden, Security & Shared Dependency Contracts
 
-1. **Zero-Extra-Burden Optional Contract (`P2-NEW-OD-04`, `NEG-OPT-F-*`)**: All 15 `OPTIONAL` features MUST default OFF (`enable: false` / `pages.<k>: false` / blank IDs). In disabled state, production builds MUST emit **0 external HTTP requests**, **0 incremental third-party DOM/scripts**, **0 `localStorage` keys** (`F-06`/`F-26`), and **0 reachable static HTML routes** (returning 404, not `<meta refresh>` redirects). Both disabled and enabled states require explicit tests.
-2. **Legacy Fail-Closed Removal Security (`P2-NEW-OD-01/02/03/05`, `SEC-R11-*`)**: Feature removal NEVER closes security findings by omission. `SEC-R11-01/03/06/13/14b/14c/15` close ONLY after code/route deletion AND passing negative regression fixtures proving legacy `password`/`encrypted` posts and `public/gallery/**` albums **fail closed** (build-error reject or quarantine — zero auto-decrypt, zero auto-public, zero silent field drop, zero tarball inclusion).
+1. **Zero-Extra-Burden Optional Contract (`P2-NEW-OD-04`, `NEG-OPT-F-*`)**: All 15 `OPTIONAL` features MUST default OFF (`enable: false` / `pages.<k>: false` / blank IDs). In disabled state, production builds MUST emit **0 external HTTP requests**, **0 incremental third-party DOM/scripts**, **0 `localStorage` keys** (`F-06`/`F-26`), and **0 reachable static HTML routes** (returning true HTTP 404 with zero emitted HTML files, never `<meta refresh>` redirects). Both disabled and enabled states require explicit tests.
+2. **Legacy Fail-Closed Removal Security (`P2-NEW-OD-01/02/03/05`, `SEC-R11-*`)**: Feature removal NEVER closes security findings by omission. `SEC-R11-01/03/06/13/14b/14c/15` close ONLY after code/route deletion AND passing negative regression fixtures proving:
+   - Legacy `password:` / `encrypted:` posts **fail closed** (build-error reject or non-public `_quarantine` move — zero auto-decrypt, zero auto-public, zero silent field drop, zero tarball inclusion), and any quarantine scanner MUST reject symlinked directories/files and enforce `realpath` containment inside the configured content root before inspecting or moving any file;
+   - Consumer `public/gallery/**` directories/files **fail closed** via a build-time precheck/integration guard executed **before** Astro copies `public/` to `dist/`, guaranteeing 0 bytes of `public/gallery/**` ever enter `dist/gallery/**` or npm tarballs.
 3. **Shared Resource Protections (`SD-01..SD-05`)**:
    - `SD-01` (`marked`): Retire with `F-48` Memos removal (verify zero remaining importers).
    - `SD-02` (`sanitize-html`): Retain strictly for `src/utils/feed-utils.ts` HTML sanitization.
@@ -119,44 +121,58 @@ All 82 baseline features from `final-feature-scope.tsv` are adjudicated (`0 DEFE
    - `SD-04` (`l2d-widget`): Retire with `F-61` Live2D removal.
    - `SD-05` (`@fancyapps/ui` / `FancyboxManager.astro`): Retain for article/project lightbox (`F-65 KEEP`).
 
-### a.3 Approved Architecture Contracts (`OD-A..OD-E`, `C64`/`C66`, `#16`–`#24`, `#53`, `#6`, `#9`)
+### a.3 Approved Architecture & Finalized L4 Contracts (`OD-A..OD-E`, `C64`/`C66`, `7468573713`, `#16`–`#24`, `#53`, `#6`, `#9`)
 
-- **Content Root, Schemas & Identity (`OD-A`: `ICR-OD-12/13/17/04`)**: Site-owned top-level `content/` root (configurable; missing root errors unless `allowEmptyContent`, empty root warns). Leaf Page Bundles (`<dir>/index.md`) and single-file `.md`/`.mdx` supported without depth limit. Config validated via TS -> JSON Schema (`ICR-OD-01` YAML 1.2); content validated via strict Zod schemas (unknown keys and duplicate IDs/routes FAIL; deprecated aliases WARN). Six-tuple identity: `storageId = <locale>:<contentKey>`, optional `declaredId`, URL-only `slug`, `translationId`, `guid`, `cacheKey`.
-- **Attachments (`ICR-OD-05` Option A ACCEPTED in `7331400326`)**: Eligible Leaf Page Bundle attachments build-copied to `/posts/<id>/<file>` with lexical + `realpath` containment, collision detection, stale output cleanup, 0 bytes copied for `draft`/`private`/legacy protected posts, and fail-closed rejection of traversal/absolute/percent-encoded/symlink escapes.
+- **Content Root, Schemas & Identity (`OD-A`: `ICR-OD-12/13/17/04`, `E-R2-002 v1.1`)**: Site-owned top-level `content/` root (configurable; missing root errors unless `allowEmptyContent`, empty root warns). Leaf Page Bundles (`<dir>/index.md`) and single-file `.md`/`.mdx` supported without depth limit. Config validated via TS -> JSON Schema (`ICR-OD-01` YAML 1.2); content validated via strict Zod schemas (unknown keys and duplicate IDs/routes FAIL; deprecated aliases WARN). Six-tuple identity: `storageId = <locale>:<contentKey>`, explicit frontmatter `id` (`declaredId`), URL-only `slug`, `translationId`, `guid`, `cacheKey`.
+  - **Strict `E-R2-002 v1.1` Feed Identity Contract (`BLK-02=A`)**: Explicit frontmatter `id` (`declaredId`) is **REQUIRED for all feed-eligible posts** (posts eligible for RSS/Atom feeds); omitting `declaredId` on a feed-eligible post fails closed during content validation (`OUT-0342` family, exit 2) with an actionable migration diagnostic — NEVER silently falling back to `contentKey`, `slug`, URL, or path. Non-feed surfaces (standalone pages, `draft`/`private`/`noindex`/`unlisted` entries, diagnostic fixtures) have no feed URN obligation.
+  - **Per-Locale Decoded Uniqueness (`E-R2-002 v1.1` §2.5 & §5)**: Content validation MUST reject any two entries in the same canonical lowercase BCP-47 locale whose **percent-decoded** `(declaredId, locale)` keys collide (including pct-encoding variants such as `a%3Ab` vs `a%3ab` or `hello` vs `%68ello`; `OUT-0342`/`OUT-0414` family, exit 5, naming both source paths). Sharing `declaredId` across *different* locales is legal.
+- **Attachments (`ICR-OD-05` Option A ACCEPTED in `7331400326`)**: Eligible Leaf Page Bundle attachments are build-copied to a **locale-qualified stable destination** keyed by canonical `(locale, stableId)` (e.g., `/posts/<locale>/<id>/<file>`, or locale-prefixed `/<locale>/posts/<id>/<file>` for non-default locales and `/posts/<id>/<file>` for `defaultLocale`) so distinct localized bundles sharing an `id` and attachment filename NEVER collide, while same-locale collisions fail closed. Enforces lexical + `realpath` containment, stale output cleanup, 0 bytes copied for `draft`/`private`/legacy protected posts, and fail-closed rejection of traversal/absolute/percent-encoded/symlink escapes.
 - **Multilingual & Taxonomies (`OD-B`: `ICR-OD-02/06`)**: Per-locale content directories; configured `defaultLocale` unprefixed, non-default `/<locale>/` (starter fallback `en`, zero hard-coded `en`/`zh` routes, zero cross-locale body/fallback substitution [`C-07`]). Optional `data/taxonomies.yaml` registry + implicit fallback with shared cross-locale term slugs and static `/categories/` & `/tags/` routes (retiring archive query filtering).
-- **Visibility, Feeds, Discovery & Determinism (`OD-C`: `OD-03/07/08`, `ICR-OD-03/07/09/16`, `BLK-02=A`)**: Single eligibility predicate separates `draft`, `private` (never built in prod, never dev-previewed unless explicit `devPrivatePreview: true`), `noindex` (excluded from sitemap, RSS/Atom, `llms*`, `allPostMeta`, Pagefind), and `unlisted`. `timeZone` defaults `"UTC"` with bare-date end-of-day semantics (`ICR-OD-03`). Feeds emit locale-qualified URNs `urn:post:<declaredId>:<locale>` (`isPermaLink="false"`, BCP-47 lowercase, RFC 8141 unambiguous encoding, fail on missing `declaredId` without silent fallback, `BLK-02=A`). Full-corpus `llms.txt`, `llms-full.txt`, and per-page `.md` mirrors (`R7`). `robots.txt` MUST NOT disallow `/_astro/` and MUST be `BASE_URL`-aware (`OD-08`).
+- **Visibility, Feeds, Discovery & Determinism (`OD-C`: `OD-03/07/08`, `ICR-OD-03/07/09/16`, `BLK-02=A`, `E-R2-002 v1.1`)**: Single canonical visibility predicate separates:
+  - `draft: true` / `private: true`: **0 built HTML routes** in prod (never dev-previewed unless explicit `devPrivatePreview: true`), **0** entries in listings, `allPostMeta.json`, RSS/Atom feeds, sitemap, `llms*`, Pagefind, or OG;
+  - `noindex: true`: HTML route built with `<meta name="robots" content="noindex, noarchive">`, **excluded** from sitemap, RSS/Atom feeds, `llms*`, `allPostMeta.json`, and Pagefind (`data-pagefind-ignore`);
+  - `unlisted: true`: Direct HTML route `/posts/<slug>/` built so direct links work, **excluded from ALL public discovery & listing surfaces** — post lists/pagination, `/archive/`, `/categories/`, `/tags/`, `/series/`, `/api/allPostMeta.json` (`F-82`), RSS/Atom feeds (`F-67`), sitemap (`F-68`), `llms.txt`/`llms-full.txt` (`F-69`), and Pagefind (`F-13`, `data-pagefind-ignore`).
+  - `timeZone` defaults `"UTC"` with bare-date end-of-day semantics (`ICR-OD-03`). Feeds emit uniform locale-qualified URNs `urn:post:<declaredId>:<locale>` (`isPermaLink="false"`, BCP-47 lowercase, RFC 8141 canonical uppercase pct-encoding, no default-locale exception). Full-corpus `llms.txt`, `llms-full.txt`, and per-page `.md` mirrors (`R7`). `robots.txt` MUST NOT disallow `/_astro/` and MUST be `BASE_URL`-aware (`OD-08`), alongside base-aware `rss.xml`, `atom.xml`, and `Layout.astro` `<link rel="alternate">` discovery URLs (`#17`).
+- **Finalized L4 Runtime Navigation (`ICR-OD-10 = D`, `7468573713`)**: **Hybrid MPA + CSS cross-document `@view-transition`** (`navigation: auto`): **0 B router JS**, router CSS delta `<= 1.0 KB` gzip, zero client router dependencies (retiring Swup in Stage 2), progressive Pure MPA fallback on unsupported browsers, `prefers-reduced-motion` opt-out, and no persistent DOM/JS shell requirement. All navigation invariants (history, scroll, focus, theme replay, metadata, a11y) remain binding; SPA-only assertions (e.g. `window.swup`) become `N/A_BY_DESIGN` with evidence upon Stage-2 router cutover.
+- **Finalized L4 Performance & Accessibility Budgets (`Performance_Budget = B`, `7468573713` + PR `#83` @ `fa471637`)**:
+  - **Router & Client Payload Invariants**: **0 B router JS** (hard invariant; does not prohibit unrelated approved product JS), **router CSS delta `<= 1.0 KB` gzip**, L5 product critical CSS **`<= 35 KB` gzip**.
+  - **Build & Bundle Ceilings (W6 PoC Gate vs L5 Product Target)**:
+    - Standard consumer (W6): pure MPA `<= 8.0 s`, with Pagefind `<= 9.0 s`, isolated `runPagefind <= 400 ms`, HTML median `<= 2.50 KB` / max `<= 4.00 KB`, Pagefind bundle `<= 850 KB`.
+    - Scale-300 consumer (W6): pure MPA `<= 165 s`, with Pagefind `<= 170 s`, isolated `runPagefind <= 1,000 ms`, HTML median `<= 6.00 KB` / p95 `<= 7.50 KB` / max `<= 32.00 KB`, Pagefind bundle `<= 1,250 KB`, marginal `<= 1.5 KB/page`, `0 / 657` L1/L2/L3 determinism diffs, `0` clock leaks.
+    - L5 Product targets: scale-300 clean build **`<= 30 s`**, post HTML median `<= 50 KB` / max `<= 150 KB`, critical CSS `<= 35 KB` gzip.
+  - **Accessibility (`RH-28`)**: Zero automated violations across all impact levels; no measure-only waiver; the three documented PoC gaps (skip-to-main link, `<nav aria-label>`, `<footer>` landmark) are **hard L5 blockers**; manual WCAG 2.1/2.2 AA verification mandatory before GA. Pin runner class, fixture, toolchain, cold/warm methodology, and report contention.
+- **Finalized L4 Build & Caching Policy (`ICR-OD-08 = C`, `7468573713` + PR `#86`)**: **Content-hash pre-check + both Astro native cache paths (`node_modules/.astro/` and `.astro/`) + native full static build on input changes** (`OUT-0425`/`OUT-0426`); custom selective route graph is **rejected**. Fingerprint MUST cover all output-affecting inputs (content, assets, theme package digest/source, templates/config, lockfiles/toolchain, build flags, relevant env, and time-dependent publishing) with zero secrets in evidence. Skip build ONLY on verified complete fingerprint + matching prior artifact/deployment manifest; otherwise fall back to Option A full native build. Optional deploy-layer diff must remove stale files and preserve visibility/security.
 - **Config Secret Boundary & Qualified Scanner (`OD-E`: `OD-01`, `ICR-OD-11`, `#22`)**: Remove any importable server-config virtual module; read `suntory.config.yaml` in Node integration; expose ONLY default-deny `suntory-theme:public` projection to templates/client; enforce `scripts/lib/env-boundary.ts` (`PUBLIC_*` + builtins only) and `config-module-boundary.ts` fail-closed scanners; user secrets strictly via environment/`astro:env`; retain qualified `Q-SP` security regression gate (`SEC-R11-16`). Retained escaping/containment defects (`SEC-R11-04`, `05a`, `05b`, `05c`, `08d`, `08e`, `10a`, `10b`) MUST be resolved and regression-tested.
 - **Single Package & Consumer Contracts (`#5`, `#16`–`#24`)**: Clean single `suntory-theme` package boundaries (zero theme reads via `process.cwd()`, strict npm `files` whitelist, package runtime/peer-dependency manifest check); `#16` clear content diagnostics; `#17` full subpath `BASE_URL` parametrization; `#18` `npm` and `pnpm` parity (drop `only-allow pnpm` lock-in); `#19`/`#20` non-destructive upgrades preserving site `content/`/`suntory.config.yaml`/`public/` + `OUT-0488` removed-key diagnostics + Firefly/Hugo field/redirect migration docs; `#21` compatibility matrix (`Node >=22.23.4`, Node 22/24 CI, Astro 7); `#23` thin starter + optional `npx suntory-theme init`; `#24` clean-consumer §A–§J acceptance.
-- **CI/E2E, Asset Licensing & Paired Docs (`#53`, `#6`, `#9`)**: Single build reused for Playwright E2E keeping `CodeGroupManager.spec.ts`, replacing legacy `EncryptedSurfaces.spec.ts` with fail-closed `PublicationSurfaces.spec.ts` + core journeys + a11y + disabled-zero-burden specs (`#53`); resolve/replace all unverified demo assets in `docs/asset-provenance.md` before packaging/distribution (`#6`); maintain paired PRs in `Skyline-Gazer/Firefly-Docs` across all supported locales (`DOCS-01..08`, `B1`–`B4`, `E7`–`E9`, `#9`).
+- **CI/E2E, Asset Licensing & Paired Docs (`#53`, `#6`, `#9`)**: Single build reused for Playwright E2E keeping `CodeGroupManager.spec.ts`, replacing legacy `EncryptedSurfaces.spec.ts` with fail-closed `PublicationSurfaces.spec.ts` + core journeys + a11y + disabled-zero-burden specs (`#53`); resolve/replace all unverified demo assets in `docs/asset-provenance.md` and enforce checked-out candidate-tree provenance audit in CI before packaging/distribution (`#6`); maintain paired PRs in `Skyline-Gazer/Firefly-Docs` across all supported locales (`DOCS-01..08`, `B1`–`B4`, `E7`–`E9`, `#9`).
 
 ---
 
 ## (b) Candidate-Dependent Provisional Requirements `[PROVISIONAL]`
 
-> These requirements depend on Round 2 execution (`W2` `B2-W2-CANDIDATE-INTEGRATE`, `W3` `B2-W3-QPKG-QUAL`, `W4` `B2-W4-SP01..12` + `B2-W4-C3-ROUTERS`, `W5`, `W6`, optional `W6B poc.9`, `W7`) and CANNOT be finalized on `dev` until the corresponding Round 2 gate and GH `#15` Owner ruling pass.
+> Although `ICR-OD-10 = D`, `Performance_Budget = B`, and `ICR-OD-08 = C` are now **Owner-decided** (`7468573713`), their final Shared PoC execution (`W6B` CSS-only `poc.9/poc.10` router integrate -> `Q-PKG` -> delegated exact-digest freeze -> applicable binding regressions + `SP-09-FINAL` + `SP-11-BUDGET-GATE` -> `W7-FINAL-ACCEPT`) is still pending. Therefore, this SPEC remains **`PROVISIONAL — NOT FROZEN / NOT RELEASED`** until W7 completes and Owner grants separate Overall Shared PoC Acceptance + `GATE-AUTH-L5`.
 
-| Provisional ID | Upstream Dependency | Dependent Spec Area | Provisional Constraint Until Ruled |
+| Provisional ID | Upstream Dependency | Dependent Spec Area | Provisional Constraint Until W7 & `GATE-AUTH-L5` |
 | --- | --- | --- | --- |
-| **`PROV-01`** | `W4 B2-W4-C3-ROUTERS` -> `W5 B2-W5-OD10-BRIEF` -> `GATE-OWNER-ICR-OD-10-RULING` -> conditional `W6B poc.9` | Runtime Navigation & Client Lifecycle (`ICR-OD-10`, `F-29`) | Exact choice among **(a) Swup + guards**, **(b) Astro `ClientRouter` + adapter**, **(c) pure MPA**, or **(d) MPA + cross-doc ViewTransitions** is open. All lifecycle scripts, `Layout.astro`, `layout-init.ts`, and E2E navigation assertions (`CodeGroupManager.spec.ts` `window.swup` check) remain `PROVISIONAL`; invariants (no listener leaks, scroll/theme replay, `prefers-reduced-motion`) hold under every option. |
-| **`PROV-02`** | `W4 B2-W4-SP07-BASE` `PASS` -> `W5 B2-W5-SP07-INCR` (`E060`) -> `W6 B2-W6-OD08-BRIEF` -> `GATE-OWNER-ICR-OD-08-RULING` | Incremental Build Default & `--force` Removal (`ICR-OD-08`, `F-74`) | `origin/dev` runs `astro build --force`. Whether `--force` is removed for `dev`/default builds and whether incremental cache ships default-off or opt-in stays `PROVISIONAL`. Build determinism (`SP-07-BASE`) is mandatory regardless. |
-| **`PROV-03`** | `W0 PERF-BASE` + `W4 SP-11` + `W4 C3-ROUTERS` -> `W5 B2-W5-PERF-PROPOSAL` -> `GATE-OWNER-PERF-BUDGET-FREEZE` -> `W6 B2-W6-SP11-BUDGET-GATE` | Numerical Performance & Payload Budgets (`Performance_Budget`, `SP-11`) | Exact numeric ceilings (cold/warm build time, peak RSS, total `dist` bytes, JS/CSS/HTML payload, headless lab CWV) are `NOT_FROZEN`. CI measurement without hard numeric rejection is ready; hard fail thresholds stay `PROVISIONAL`. |
-| **`PROV-04`** | `W1 PRs #55/#56/#58/#59/#60` -> `W2 B2-W2-CANDIDATE-INTEGRATE` (`poc.7`/`poc.8`) -> `W3 B2-W3-QPKG-QUAL` -> `W7 B2-W7-FINAL-ACCEPT` | `suntory-theme` Integration Internals (`#5`, `BLK-01`, `W1–W3`) | Exact `suntory-theme` module/export layout and CLI mechanics in `dev` MUST port the W3/W7-qualified candidate pattern (never unverified `poc.5`/`poc.6`). |
+| **`PROV-01`** | `W6B` CSS-only `poc.9/poc.10` integrate -> `Q-PKG` -> `W7-FINAL-ACCEPT` | `ICR-OD-10 = D` Hybrid MPA + CSS `@view-transition` Integration Detail (`F-29`) | Decision is FINAL (`D`: `0 B` router JS, `<= 1.0 KB` gz CSS delta), but exact `Base.astro` CSS integration, dev/build parity, supported/unsupported browser verification, and retirement of `window.swup` hooks in `dev` (`L5-WP-11`) wait on W6B/W7 verified digest evidence. |
+| **`PROV-02`** | `W6B` / `W7` final verification + `GATE-AUTH-L5` | `ICR-OD-08 = C` Fingerprint & Cache Harness Implementation (`F-74`) | Policy is FINAL (`C`: complete-input content-hash pre-check + `node_modules/.astro/` & `.astro/` cache + native full static build), but exact L5 `dev` CI/build script wiring (`L5-WP-11`) waits on L5 release. |
+| **`PROV-03`** | `W6B` -> `B2-W6-SP11-BUDGET-GATE` -> `W7-FINAL-ACCEPT` | `Performance_Budget = B` Enforcement Harness (`SP-11`) | Option B ceilings + `0 B` router JS + `<= 1.0 KB` gz router CSS delta + 3 L5 a11y blockers are FROZEN; exact W6B gate proof on the final frozen digest and L5 CI enforcement script (`L5-WP-11`) wait on W6B/W7 & L5 release. |
+| **`PROV-04`** | `W6B` `Q-PKG` -> delegated exact-digest freeze -> `W7-FINAL-ACCEPT` | `suntory-theme` Integration Internals (`#5`, `BLK-01=A`) | Exact `suntory-theme` module/export layout and CLI mechanics in `dev` MUST port the W6B/W7-qualified candidate pattern cleanly (never grafting `poc/*` commits onto `dev`/`main`). |
 
 ---
 
 ## (c) Outstanding Owner Decisions
 
-1. **`ICR-OD-10` (Runtime Navigation Engine)**: Select Swup vs `ClientRouter` vs pure MPA vs MPA+VT after `B2-W5-OD10-BRIEF`.
-2. **`ICR-OD-08` (Incremental Build & `--force`)**: Approve default-off vs opt-in incremental build and removal of `astro build --force` after `B2-W6-OD08-BRIEF`.
-3. **Numerical `Performance_Budget`**: Freeze numeric thresholds (or issue explicit measure-only ruling) after `B2-W5-PERF-PROPOSAL`.
-4. **Optional Activation Shape & Research Follow-ups (`P2-NEW-OD-04`, `TRIM-TODO-01..07`)**:
-   - `F-55` VNDB activation morphology (`SITE_CONFIG` vs `CONTENT_DRIVEN`; default OFF & `SEC-R11-02` gate already locked);
+*(Note: `ICR-OD-10 = D`, `Performance_Budget = B`, and `ICR-OD-08 = C` were finalized in GH `#15` comment `7468573713` and moved to §(a) above.)*
+
+1. **Optional Activation Shape & Research Follow-ups (`P2-NEW-OD-04`, `TRIM-TODO-01..07`)**:
+   - **`F-55` VNDB activation morphology** (`D-12`): decide `SITE_CONFIG` vs `CONTENT_DRIVEN` (default OFF & `SEC-R11-02` workspace path containment gate are already locked);
    - `TRIM-TODO-01` (`F-40` PlantUML local renderer cost vs deferred delivery; external service stays forbidden);
    - `TRIM-TODO-02` (`F-53/54/55/56` unified Media Collection adapter & cache contract);
    - `TRIM-TODO-03..07` (`F-19` Footer stats migration, `F-25` banner sub-effect pruning, `F-52` Booknav layout, `F-59` Sponsor layout, `F-46` Archive style) + fine policies (`F-35` SharePoster default, `F-47` `series` optionality, `F-58` `about` content migration).
-5. **Asset Provenance Disposition (`#6` & `P2-NEW-OD-03`)**: Approve replacement assets or verified licenses for `src/assets/images/DesktopWallpaper/d1..d6.avif`, `MobileWallpaper/m1..m6.avif`, and `avatar.avif` prior to packaging/public release.
-6. **Legacy Fail-Closed Diagnostic UX (`P2-NEW-OD-01/02`)**: Confirm hard build error vs non-public `_quarantine` move for author-retained legacy `password:` markdown files and legacy `public/gallery/` directories during consumer upgrade.
-7. **L4 Acceptance & Level L5 Release (`GATE-OWNER-OVERALL-POC-ACCEPTANCE` -> `GATE-AUTH-L5`)**: Separate GH `#15` Owner sign-offs unlocking L5 SPEC Freeze (`Gate B`), PLAN Freeze, `dev` implementation PRs, and `#8` Release.
+2. **Asset Provenance Disposition (`#6` & `P2-NEW-OD-03`)**: Approve replacement CC0/MIT/self-authored neutral assets or verified licenses for `src/assets/images/DesktopWallpaper/d1..d6.avif`, `MobileWallpaper/m1..m6.avif`, and `avatar.avif` prior to packaging/public release.
+3. **Legacy Fail-Closed Diagnostic UX (`P2-NEW-OD-01/02`)**: Confirm hard build error vs non-public `_quarantine` move for author-retained legacy `password:` markdown files and legacy consumer `public/gallery/**` directories during upgrade.
+4. **L4 Acceptance & Level L5 Release (`GATE-OWNER-OVERALL-POC-ACCEPTANCE` -> `GATE-AUTH-L5`)**: Separate GH `#15` Owner sign-offs after W6B–W7 evidence exists — unlocking L5 SPEC Freeze (`Gate B`), PLAN Freeze, `dev` implementation PRs, and `#8` Release.
 
 ---
 
@@ -177,9 +193,10 @@ All 82 baseline features from `final-feature-scope.tsv` are adjudicated (`0 DEFE
 ## (e) Explicit Exclusions
 
 The following are **explicitly out of scope** for L5 and MUST NOT be built, bundled, or re-introduced:
-1. Client-side encryption, password gates, ciphertext rendering, `sessionStorage` password caching, or auto-decrypt/auto-public downgrades of legacy encrypted posts/albums (`F-34`, `F-50`).
+1. Client-side encryption, password gates, ciphertext rendering, `sessionStorage` password caching, or auto-decrypt/auto-public downgrades of legacy encrypted posts/albums (`F-34`, `F-50`), or unguarded copying of consumer `public/gallery/**` files into `dist/`.
 2. Memos / dynamic microblogging pages, `/api/dynamic.json`, `marked` Memos runtime HTML injection (`F-48`, `F-70`), Sakura particle workers (`F-60`), Live2D (`F-61`), Spine mascots (`F-62`), and Music Player / Meting (`F-63`).
 3. External PlantUML server rendering (`https://www.plantuml.com/plantuml` or third-party PlantUML APIs) (`F-40`), default external font/analytics/CDN network calls (`F-08`, `F-71`), and silent `zh_CN` cross-locale fallback substitution (`C-07`).
-4. Any custom CMS, database, ORM, mandatory SSR server runtime for core reading, arbitrary Astro/Svelte component-file shadow override APIs, or custom virtual filesystem (`suntory-theme` single package uses YAML config + `content/` + `public/` + clean slots/layouts).
-5. Any importable server-config virtual module exposing secrets to Vite client graphs (`OD-01`), or mandatory wrapper CLI required for everyday `astro dev`/`build`/`preview` (`ICR-OD-14`).
-6. Direct grafting of PoC/candidate commits (`poc/shared-poc/*`) onto `dev`/`main` (`BLK-01`), direct mutation of `research/` reference trees, or premature `npm publish` / Pages deployment prior to `#6`, `#9`, `#24`, and `#53` sign-off (`#8`).
+4. Any client-side JS router / persistent SPA shell dependency (`ICR-OD-10 = D` mandates **0 B router JS**), or any custom selective-route incremental build graph (`ICR-OD-08 = C` rejects Option B).
+5. Any custom CMS, database, ORM, mandatory SSR server runtime for core reading, arbitrary Astro/Svelte component-file shadow override APIs, or custom virtual filesystem (`suntory-theme` single package uses YAML config + `content/` + `public/` + clean slots/layouts).
+6. Any importable server-config virtual module exposing secrets to Vite client graphs (`OD-01`), or mandatory wrapper CLI required for everyday `astro dev`/`build`/`preview` (`ICR-OD-14`).
+7. Direct grafting of PoC/candidate commits (`poc/shared-poc/*`, `poc.9/poc.10`) onto `dev`/`main` (`BLK-01=A`), direct mutation of `research/` reference trees, or premature `npm publish` / Pages deployment prior to `#6`, `#9`, `#24`, and `#53` sign-off (`#8`).
