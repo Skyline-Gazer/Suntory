@@ -31,7 +31,23 @@ The name must stay inside src/content/posts (no "..", absolute paths or backslas
 	process.exit(1);
 }
 
-if (!isSafeRelativePath(rawName)) {
+function hasEncodedTraversal(input) {
+	let current = input;
+	for (let i = 0; i < 3; i++) {
+		let decoded;
+		try {
+			decoded = decodeURIComponent(current);
+		} catch {
+			return true;
+		}
+		if (decoded === current) break;
+		if (!isSafeRelativePath(decoded)) return true;
+		current = decoded;
+	}
+	return /%(?:2e|2f|5c|00)/i.test(current);
+}
+
+if (!isSafeRelativePath(rawName) || hasEncodedTraversal(rawName)) {
 	console.error(`Error: Invalid filename "${rawName}"
 Usage: pnpm new-post <name>
 The name must stay inside src/content/posts (no "..", absolute paths or backslashes).`);
@@ -106,7 +122,7 @@ if (!fs.existsSync(dirPath)) {
 }
 
 const content = `---
-title: ${args[0]}
+title: ${JSON.stringify(args[0])}
 published: ${getDate()}
 description: ''
 image: ''
@@ -114,7 +130,7 @@ tags: []
 category: ''
 draft: false
 lang: ''
-slug: ${slug}
+slug: ${JSON.stringify(slug)}
 ---
 `;
 
