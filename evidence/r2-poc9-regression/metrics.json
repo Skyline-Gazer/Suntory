@@ -1,0 +1,151 @@
+{
+  "workPackage": "B2-W6B-REGRESSION-GATES",
+  "targetBranch": "r2/poc9-binding-regression",
+  "sourceQualificationRef": "origin/qualification/r2-qpkg-poc9@3214be0fcd7aa41e45fd066c8ee174c625e1d622",
+  "inheritedPassCount": 0,
+  "toolchain": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "pnpm": "11.28.2",
+    "astro": "7.4.13",
+    "pagefind": "1.6.0"
+  },
+  "summary": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "verdict": "PASS",
+    "securityVerdict": "SP-12-SECURITY-ACCEPTED"
+  },
+  "spCounts": {
+    "SP-01": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "SP-02": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "SP-03": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "SP-04": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "SP-05": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "SP-06": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "SP-07": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "SP-08": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "SP-10": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "SP-12": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    }
+  },
+  "metrics": {
+    "tarballs": {
+      "poc9": {
+        "sha256": "896ed2d009e50f25c33ca9bdc7b755914387d0804d1331c17ac9912d93fd8410",
+        "bytes": 49225
+      },
+      "poc10": {
+        "sha256": "ae88f8e804b39ca39f93473d1bfc8d49623f26ce7f7fbaeaf54da92d66c1288e",
+        "bytes": 49383
+      }
+    },
+    "sp01": {
+      "poc9Files": 46,
+      "poc10Files": 46,
+      "deps": [
+        "yaml"
+      ],
+      "pagefindOffZeroBurden": true,
+      "pagefindOnGenerated": true
+    },
+    "sp02": {
+      "pubAttachmentPublished": true,
+      "privateZeroBytes": true,
+      "draftZeroBytes": true
+    },
+    "sp03": {
+      "htmlPages": 18,
+      "indexedPages": 16,
+      "enPages": 10,
+      "jaPages": 6,
+      "ignoredPages": 2
+    },
+    "sp04": {
+      "freeTagGenerated": true,
+      "emptyTagExcluded": true
+    },
+    "sp05": {
+      "urnVerified": true,
+      "feedCollisionFailClosed": true
+    },
+    "sp06": {
+      "directivesStripped": true,
+      "indexExportEn": 3,
+      "indexExportJa": 2
+    },
+    "sp07": {
+      "distFiles": 37,
+      "cleanDetDiffs": 0,
+      "warmUnchangedDiffs": 0,
+      "warmMutatedDiffs": 0
+    },
+    "sp08": {
+      "npm": {
+        "upVer": "0.0.0-poc.10",
+        "rbVer": "0.0.0-poc.9",
+        "distDiffs": 0,
+        "userDiffs": 0
+      },
+      "pnpm": {
+        "upVer": "0.0.0-poc.10",
+        "rbVer": "0.0.0-poc.9",
+        "distDiffs": 0,
+        "userDiffs": 0
+      }
+    },
+    "sp10": {
+      "pfOnLeaks": 0,
+      "pfOffLeaks": 0,
+      "devPrivateProdLeaks": 0
+    },
+    "sp12": {
+      "out0431Pass": true,
+      "out0439Pass": true,
+      "out0387Pass": true,
+      "out0488Pass": true,
+      "rh33Rejected": true,
+      "verdict": "SP-12-SECURITY-ACCEPTED"
+    }
+  }
+}
