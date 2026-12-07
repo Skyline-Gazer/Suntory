@@ -70,11 +70,27 @@ Per Owner L4 ruling **`ICR-OD-10 = D`** (`GH #15#issuecomment-7468573713`), Sunt
 
 - **Empirical evidence**: In headless Chromium, `typeof window.swup === "undefined"` on every route, and `window.__MPA_MARKER = "initial-home-marker"` set on `/` was `null` after navigating to `/posts/hello/`, confirming full document loads with browser-native cross-document view transitions.
 - **Classification**: SPA-only persistent-shell assertions (`window.swup`, persistent DOM/JS shell retained across navigations) are explicitly recorded as **`N/A_BY_DESIGN`** (`sp09-final-spa-persistent-shell`).
-- **No gate waivers**: General binding, packaging, accessibility, metadata, subpath, and security gates remain strictly enforced and passed (`9/9` executable checks `PASS`).
+- **No gate waivers**: The `9/9` executable SP-09-FINAL checks passed and directly verified navigation, `@view-transition` CSSOM, `astro dev`/`astro build` parity, subpath `/blog` routing, `<head>` metadata synchronization, reduced-motion behavior, Progressive Pure MPA fallback, and the SP-09 focus/landmark accessibility subset (`<header>`, `<nav>`, `<main>`, single `<h1>`, `BODY` focus reset, and initial keyboard `Tab` progression — not full WCAG/axe conformance). General binding (`r2/poc9-binding-regression`), Q-PKG packaging (`docs/evidence/r2-qpkg-poc9`), full accessibility/performance-budget (`r2/sp-11-budget-gate`), and security (`SP-10`/`SP-12`) gates remain **not waived** and are enforced by their dedicated `poc.9` gates.
 
 ---
 
-## 4. Evidence Bundle
+## 4. Executed Verification Commands & Exit Statuses
+
+All verification commands were executed in isolated `/tmp/b2-w6-sp09-final` (without modifying `/home/ian/workspace/Suntory` or `poc/shared-poc/**`) and exited with status `0`:
+
+| # | Command | Scope Verified | Exit Status |
+|---|---|---|---|
+| 1 | `sha256sum suntory-theme-0.0.0-poc.9.tgz && stat -c '%s %n' suntory-theme-0.0.0-poc.9.tgz` | Immutable tarball SHA-256 (`896ed2d0...`) & size (`49225` B) | `0` |
+| 2 | `npm install --no-audit --no-fund ../suntory-theme-0.0.0-poc.9.tgz` | Clean consumer install of `suntory-theme-0.0.0-poc.9.tgz` + `astro@7.4.13` | `0` |
+| 3 | `npm run build` (after E-R2-002 OUT-0342 `id:` reconciliation on the 5 feed posts) | Root static build (`37` dist files, `18` HTML pages, `293 B` raw / `152 B` gz CSS, `0 B` router JS) | `0` |
+| 4 | `npx astro dev --host 127.0.0.1 --port 4391` + HTTP probes (`/`, `/posts/hello/`, `/ja/posts/hello/`, `/archive/`, `/about/`) | Live `astro dev` HTTP `200` + inline `@view-transition` & reduced-motion parity (`5/5` routes) | `0` |
+| 5 | `npx astro build --config astro.subpath.config.mjs` (`base: "/blog"`, `outDir: "./dist-subpath"`) | Subpath build (`18` HTML pages, `74/74` `/blog/`-prefixed links, `18/18` canonicals, `0` broken root stylesheets) | `0` |
+| 6 | `node /tmp/b2-w6-sp09-final/verify-sp09-final.mjs` (Playwright Chromium `159.0.8154.6`) | `9` supported navigation cycles, CSSOM `@view-transition`, `<head>` sync, Back/Forward, `600px -> 0px` scroll reset, landmarks/Tab focus, reduced-motion mode (`5` routes), Pure MPA fallback (`8` routes, JS disabled + `@view-transition` stripped), and SPA persistent-shell `N/A_BY_DESIGN` check | `0` |
+| 7 | `cd evidence/r2-sp-09-final && sha256sum -c SHA256SUMS` | Evidence bundle integrity (`assertions.tsv`, `metrics.json`, `report.md` -> `3/3 OK`) | `0` |
+
+---
+
+## 5. Evidence Bundle
 
 | File | Description |
 |---|---|
