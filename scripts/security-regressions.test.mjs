@@ -729,7 +729,7 @@ test("SEC-R11-05b: Calendar renders titles as text and preserves post ID segment
 		},
 	};
 	const post = {
-		id: "series/part?#",
+		id: "series/c++?#",
 		title: "Title <b>literal</b>",
 		published: "2026-01-01",
 	};
@@ -744,7 +744,7 @@ test("SEC-R11-05b: Calendar renders titles as text and preserves post ID segment
 	});
 
 	const [link] = target.fragment.children;
-	assert.equal(link.href, "/blog/posts/series/part%3F%23/");
+	assert.equal(link.href, "/blog/posts/series/c++%3F%23/");
 	assert.equal(link.children[0].textContent, post.title);
 });
 
