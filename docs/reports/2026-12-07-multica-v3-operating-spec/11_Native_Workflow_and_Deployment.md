@@ -47,13 +47,13 @@
 
 A. **Batch I · 最终 SPEC 收敛与独立复审。** 按章 12 §4 完成文档候选与精确 SHA 复审。按章 12 的 OD-F03–05 执行条件授权；进入 Batch II 前必须完成实际冻结与耐久留存。
 
-B. **Batch II · 构建受控资产。** 依据章 12 §4.1 的冻结来源，仅在获授权的候选 PR 中制作七条路径所列三份 Role Skill、三份 Agent Instructions 与 README。README 以冻结 SHA 和路径引用已有模板，并记录资产摘要。能力清单和实机配置属于 Batch III。由独立非作者 QA 核验精确资产 SHA、路径、来源与摘要，完成适用准入后才可申请 Batch III。
+B. **Batch II · 构建受控资产。** 依据章 12 §4.1 的冻结来源，仅在获授权的候选 PR 中制作七条路径所列三份 Role Skill、三份 Agent Instructions 与 README。README 以冻结 SHA 和路径引用已有模板，并记录资产摘要。能力清单和实机配置属于 Batch III。由独立非作者 QA 核验精确资产 SHA、路径、来源与摘要，完成适用准入和 Batch II 验收后，按 OD-F05 的现有条件授权进入 Batch III。
 
-C. **Batch III · 原生预检与隔离配置。** 先完成只读预检与 §5 能力清单：在 Batch II 验收及 Owner 另行授权后，于授权 DevBox 读取当前安装版本与 CLI 帮助（例如示意命令 `multica version`、`multica daemon status`、`multica ... --help` 均为示意且当前运行态 `NOT_VERIFIED`，须以实机 `multica --help` 实际输出为准）、已选 Harness version/model list、当前项目 workflow/agent/skills/PR auto-done/wakeup/assignment semantics、GitHub Project 字段与自动化权限、active/queued runs 与 Git refs。不得盲用示意命令、虚构未验证参数或泄露 secrets；本轮修订不执行任何运行时读取或配置变更。记录旧配置和回滚快照后，在 Batch III 授权范围内隔离配置。使用可独立回滚的 V3 workflow/agent/skills 范围；如现有 workflow 被共享，按原生能力复制而非就地改。记录原项目/角色/绑定/状态自动化、实际 ID 和 revision；若需禁用或重配与 G5/DoD 冲突的 GitHub Project / PR 自动状态规则，须作为另行授权的未来部署动作执行（本轮不改动现网自动化）。如果只能全 workspace 修改且影响现有工作，不执行，保留可用安全替代路径。
+C. **Batch III · 原生预检与隔离配置。** 先完成只读预检与 §5 能力清单：在 Batch II 验收后按 OD-F05 的已授权范围，于授权 DevBox 读取当前安装版本与 CLI 帮助（例如示意命令 `multica version`、`multica daemon status`、`multica ... --help` 均为示意且当前运行态 `NOT_VERIFIED`，须以实机 `multica --help` 实际输出为准）、已选 Harness version/model list、当前项目 workflow/agent/skills/PR auto-done/wakeup/assignment semantics、GitHub Project 字段与自动化权限、active/queued runs 与 Git refs。不得盲用示意命令、虚构未验证参数或泄露 secrets；本轮修订不执行任何运行时读取或配置变更。记录旧配置和回滚快照后，在 Batch III 授权范围内隔离配置。使用可独立回滚的 V3 workflow/agent/skills 范围；如现有 workflow 被共享，按原生能力复制而非就地改。记录原项目/角色/绑定/状态自动化、实际 ID 和 revision；若需禁用或重配与 G5/DoD 冲突的 GitHub Project / PR 自动状态规则，须作为另行授权的未来部署动作执行（本轮不改动现网自动化）。如果只能全 workspace 修改且影响现有工作，不执行，保留可用安全替代路径。
 
 D. **Batch IV · 真实 WP 接入。** 在适用 L5 产品 release 与 V3 deployment 授权均存在时，选择第一个真实可发包且 scope/依赖独立的 WP，登记一次 launch 并读回 actual run；把 skill bound/delivered/applied、handoff/返工/验收/closeout 等证据嵌入其实际交付。没有单独 synthetic benchmark 或额外启动阶段；如果平台不能在安全条件下执行，精准报告，仅影响该路线。
 
-E. **Batch V · 交付并扩大。** 先依据现行产品 gate 验收真实成果，确保 no duplicate writes/starts、实际 QA/merge/closeout 和真实项目状态一致；对剩余包按独立性和批准资源释放。不是固定 N 个 canary；可以并行释放实际满足条件的包，但未经验证的共享状态/触发语义不用于多包。V3 运行故障不重启全部产品规划。
+E. **Batch V · 交付并扩大。** 先依据现行产品 gate 验收真实成果，确保 no duplicate writes/starts、实际 QA/merge/closeout 和真实项目状态一致；对剩余包按独立性和批准资源释放。不是固定 N 个 canary；可以在共享触发安全已验证后按 OD-F05 和独立 #15 产品授权逐个接入合格 WP；既有独立产品路线可按自身授权并行继续。V3 运行故障不重启全部产品规划。
 
 ## 5. 实际配置清单与能力矩阵（待填，非伪配置）
 
