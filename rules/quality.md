@@ -12,7 +12,7 @@
 | 生成常量（lqips / github-cards / icons） | 对应生成命令 + `pnpm build` |
 | 配置开关（含关闭态行为） | `pnpm build` + 用 `pnpm preview` 核对关闭态（无残留请求/布局） |
 | 构建链 / 部署 / 裁剪脚本 | `pnpm build` 全链 + 检查 `dist/` 裁剪结果 |
-| UI / 交互 | `pnpm dev` 或 `pnpm preview` 截图，直接加载与客户端导航（Swup）两条路径都要验证 |
+| UI / 交互 | `pnpm dev` 或 `pnpm preview` 截图，直接加载与实际站内导航两条路径都要验证（按当前路由架构及原始行为契约） |
 | 滚动联动代码 | 移动端视口实测（见 [`../docs/conventions.md`](../docs/conventions.md) 滚动性能约束） |
 | 文档变更 | 路径/命令核对（文档里引用的文件必须存在、命令必须在 `package.json` 中）+ `pnpm check:links` |
 
@@ -25,6 +25,15 @@
 - CI 已生效：`build.yml` / `biome.yml` 在 push 与 PR 到 `main` 时自动运行（issue #7 收口），本地矩阵仍是提交前门禁。
 
 - CodeRabbit、Sourcery、Devin 提供参考意见。提供方缺席、跳过或未批准不单独阻止验收。实质性发现必须有证据支持的处置，并继续满足独立复核、必需 CI 和分支保护；dev 的未结讨论本身不阻塞验收，main 保留讨论结案要求。
+
+
+## WP 专属质量门与保真验收（强制）
+
+遵循 [AGENTS.md](../AGENTS.md) 的 Mandatory WP-to-quality-gate traceability and product fidelity。以下是既有 DoD / 独立复核的执行要求，不新增独立审批门或 GitHub required check。
+
+每个 WP 在现有任务记录中维护双向追踪：原始需求/行为及固定版本 → Owner 裁决（如有）→ WP → 可观察验收条件 → 质量门 → 具体测试/检查及预期结果 → 精确版本的实际证据。每个适用条件必须有验证，每个门必须能追溯到 WP/条件；共用 CI 可复用，但不得以通用 GREEN 替代专项验收。独立复核须检查覆盖完整性、负向控制、变更前后行为及实际合并树。未验证、跳过和无证据不得记为 PASS。
+
+UI/交互：在原始固定产品基线与候选版本上，对实际受影响的桌面/移动端路由、状态、导航及动画进行对照；按需提供截图、关键帧/录屏、行为断言，验证 fallback、reduced motion 及跨页状态。仅静态截图不足以证明动态行为。实现替换不构成产品变更授权；删除、弱化或 N/A 原断言须逐项证明 Owner 授权或等效替代覆盖。未授权实质回归阻塞受影响验收；非阻塞发现按既有阶段政策处置。
 
 ## Pre-Alpha 阶段质量与证据（OD-ALPHA-01..07）
 
