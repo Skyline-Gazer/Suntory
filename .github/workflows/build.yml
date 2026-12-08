@@ -40,6 +40,10 @@ jobs:
       - name: Run Astro Check
         run: pnpm astro check
 
+      - name: Run standalone type-check
+        if: matrix.node == 22
+        run: pnpm type-check
+
       - name: Check documentation links
         if: matrix.node == 22
         run: pnpm check:links
@@ -62,6 +66,11 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Record checked-out revision and tree
+        run: git log -1 --format='commit=%H parents=%P tree=%T'
 
       - name: Setup pnpm
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
@@ -71,13 +80,57 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run Astro Build
-        run: pnpm astro build
+      - name: Run Production Build
+        env:
+          BASE_URL: /
+        run: |
+          rm -rf -- dist
+          pnpm build
 
-      - name: Install Chromium for code group tests
+      - name: Install Chromium for Playwright E2E tests
         if: matrix.node == 22
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Test code groups in the production build
+      - name: Run Playwright E2E, a11y, and disabled-burden suite
         if: matrix.node == 22
-        run: pnpm test:code-groups
+        run: pnpm exec playwright test
+
+      - name: Run frozen package checks when applicable
+        if: matrix.node == 22
+        env:
+          L5_BASELINE: 4b9519372c18311b7a09ed38feff980aeff5d714
+        shell: bash
+        run: |
+          git cat-file -e "${L5_BASELINE}^{commit}"
+
+          run_package_tests() {
+            local package="$1" test_file="$2"
+            shift 2
+            if [[ ! -f "$test_file" ]]; then
+              if git diff --quiet "$L5_BASELINE" HEAD -- "$@"; then
+                echo "$package: NOT APPLICABLE; package implementation is absent"
+                return 0
+              fi
+              echo "::error::$package changed the product tree but $test_file is missing"
+              return 1
+            fi
+            echo "+ node --import tsx --test $test_file"
+            node --import tsx --test "$test_file"
+          }
+
+          run_package_tests WP-02 scripts/plantuml-boundary.test.mjs \
+            src/config/plantumlConfig.ts src/plugins/remark-plantuml.js src/plugins/rehype-plantuml.mjs
+          run_package_tests WP-03 scripts/config-defaults.test.mjs \
+            src/config/announcementConfig.ts src/config/backgroundWallpaper.ts src/config/booknavConfig.ts \
+            src/config/sponsorConfig.ts src/config/commentConfig.ts src/config/analyticsConfig.ts \
+            src/config/friendsConfig.ts src/config/coverImageConfig.ts
+          run_package_tests WP-04 scripts/base-path.test.mjs \
+            scripts/site-root.ts scripts/run-pagefind.ts src/pages/robots.txt.ts src/utils/url-utils.ts
+
+          if [[ -f scripts/base-path.test.mjs ]]; then
+            echo "+ BASE_URL=/blog/ pnpm build"
+            rm -rf -- dist
+            BASE_URL=/blog/ pnpm build
+          else
+            echo "WP-04 subpath build: NOT APPLICABLE; package implementation is absent"
+          fi

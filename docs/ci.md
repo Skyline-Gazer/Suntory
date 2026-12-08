@@ -6,8 +6,8 @@
 
 | 工作流 | 触发 | 内容 |
 | --- | --- | --- |
-| `build.yml` | push / PR → `main` | Node 22/24 矩阵；`pnpm astro check`；Node 22 任务跑 `pnpm check:links`、`pnpm astro build`、`pnpm test:code-groups`（Playwright） |
-| `biome.yml` | push / PR → `main` | `biome ci ./src` 与 `biome ci ./scripts` 分两步只读检查（biomejs action，SHA 锁定 v2.7.1） |
+| `build.yml` | push / PR → `main` 或 `dev` | Node 22/24 矩阵；`pnpm astro check`；Node 22 任务跑 类型检查、文档链接检查、安全回归、生产构建后的 Playwright 全套件，以及适用的 L5 包测试与子路径构建 |
+| `biome.yml` | push / PR → `main` 或 `dev` | `biome ci ./src` 与 `biome ci ./scripts` 分两步只读检查（biomejs action，SHA 锁定 v2.7.1） |
 | `deploy.yml` | push → `master` + 手动 | GitHub Pages 部署；仓库守卫 `github.repository == 'CuteLeaf/Firefly'` 使其在本仓库恒为跳过 |
 
 ## 触发状态
@@ -20,4 +20,5 @@
 
 - 测试套件：`pnpm test:code-groups`（Playwright，服务生产构建于端口 4336，需先 `pnpm exec playwright install chromium`）；`pnpm test:links`（Node 内置 test runner，覆盖链接检查器的回归用例）。
 - `src/components/features/CodeGroupManager.spec.ts` 由 Playwright 套件消费。
-- 本地跑 build.yml 等价验证：`pnpm astro check && pnpm check:links && pnpm astro build && pnpm test:code-groups`（`test:code-groups` 在 CI 中仅 Node 22 作业执行）。
+- Node 22 的 Playwright 套件复用根路径生产构建，覆盖代码块、加密页面、阅读流程、可访问性和禁用状态。阅读流程通过页面实际链接导航，负向测试移除归档链接后必须检测到缺失。
+- L5 包对应的 Node 测试在根路径 Playwright 完成后依次执行，避免子路径测试覆盖预览所用的 `dist/`。单包候选缺少尚未集成的实现时记录不适用，检测到包实现变更但缺少测试文件时 CI 失败。WP-04 存在时，另行清空输出并运行 `BASE_URL=/blog/ pnpm build`。
