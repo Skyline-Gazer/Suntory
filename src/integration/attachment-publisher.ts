@@ -123,6 +123,16 @@ function stripInlineComment(value: string): string {
  * (Devin review finding, PR #117 round 2: trusting truthiness of bare YAML
  * scalars would over-block public posts on any truthy string; guessing them
  * public would leak protected attachments — both wrong).
+ *
+ * Known limitation, fail-safe by direction (Devin review finding, PR #117
+ * round 4): this reader sees the raw spelling, not the resolved YAML value,
+ * so aliases (`private: *off` → false) and explicit tags (`!!bool false`)
+ * coerce to `undefined` and classify the bundle as protected. The
+ * consequence is MISSING attachments on a public post — never leaked
+ * attachments on a private one, which is the invariant that matters.
+ * Resolving aliases/tags requires real YAML parsing in the publisher (the
+ * frontmatter reader is deliberately dependency-free); that is registered
+ * with the frontmatter-parser work rather than expanded mid-review.
  */
 function asSchemaBoolean(value: string | undefined): boolean | undefined {
 	if (value === undefined) return undefined;
