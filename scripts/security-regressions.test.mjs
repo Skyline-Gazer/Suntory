@@ -184,6 +184,37 @@ test("SEC-R11-04/D2/D3/D6: new-post is contained, exclusive and non-destructive"
 // E-R2-002 v1.1 scaffold gate (Devin review finding, PR #112): a freshly
 // scaffolded post must carry a feed-valid explicit `id` so it builds through
 // the production identity gate unchanged (no FEED_DECLARED_ID_MISSING).
+// Devin round-2 finding, PR #112: two leaf bundles whose stems share the last
+// segment (e.g. tutorials/setup/index + tutorials/deploy/index) must scaffold
+// distinct ids, or the per-locale feed uniqueness gate rejects the build.
+test("new-post scaffold derives path-distinct ids for nested bundles", () => {
+	const root = tempRoot("scaffold-distinct");
+	const posts = path.join(root, "src", "content", "posts");
+	try {
+		mkdirSync(posts, { recursive: true });
+		const run = (name) =>
+			spawnSync(process.execPath, [cli, name], { cwd: root, encoding: "utf8" });
+		const first = run("tutorials/setup/index");
+		const second = run("tutorials/deploy/index");
+		assert.equal(first.status, 0, first.stderr);
+		assert.equal(second.status, 0, second.stderr);
+		const idOf = (file) =>
+			matter(readFileSync(path.join(posts, file), "utf8")).data.id;
+		const a = idOf(path.join("tutorials", "setup", "index.md"));
+		const b = idOf(path.join("tutorials", "deploy", "index.md"));
+		assert.notEqual(a, b);
+		assert.match(a, /setup/);
+		assert.match(b, /deploy/);
+		// Both must survive the production identity gate together.
+		for (const id of [a, b]) {
+			const identity = buildFeedUrn(id, "en");
+			assert.ok(identity.ok, `id rejected: ${identity?.error}`);
+		}
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
 test("new-post scaffold emits a feed-valid explicit id (E-R2-002 v1.1)", () => {
 	const root = tempRoot("scaffold-identity");
 	const posts = path.join(root, "src", "content", "posts");

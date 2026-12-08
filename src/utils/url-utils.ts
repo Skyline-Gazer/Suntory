@@ -1,6 +1,3 @@
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-
 /**
  * 移除文件扩展名（.md, .mdx, .markdown）
  * 用于将 Astro v5 Content Layer API 的 id 转换为 URL 友好的 slug
@@ -52,19 +49,20 @@ export function getPostUrlBySlug(slug: string): string {
 	return url(`/posts/${slugWithoutExt}/`);
 }
 
-export function getTagUrl(tag: string): string {
-	if (!tag) return url("/archive/");
-	return url(`/archive/?tag=${encodeURIComponent(tag.trim())}`);
+/**
+ * Tag/category link destinations. ICR-OD-06 (L5-WP-11A, TRIM-TODO-07):
+ * query-param taxonomy filtering on /archive/ is retired — the archive is a
+ * pure chronological index — so every taxonomy link routes to the static
+ * per-taxonomy index at /tags/ or /categories/. The `tag`/`category`
+ * arguments are kept for signature stability (WP-04 interface boundary);
+ * they no longer select a query filter.
+ */
+export function getTagUrl(_tag: string): string {
+	return url("/tags/");
 }
 
-export function getCategoryUrl(category: string | null): string {
-	if (
-		!category ||
-		category.trim() === "" ||
-		category.trim().toLowerCase() === i18n(I18nKey.uncategorized).toLowerCase()
-	)
-		return url("/archive/?uncategorized=true");
-	return url(`/archive/?category=${encodeURIComponent(category.trim())}`);
+export function getCategoryUrl(_category: string | null): string {
+	return url("/categories/");
 }
 
 export function getDir(path: string): string {

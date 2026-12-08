@@ -121,12 +121,14 @@ if (!fs.existsSync(dirPath)) {
 
 // Stable feed identity (E-R2-002 v1.1, Devin review finding, PR #112): every
 // scaffolded post carries an explicit frontmatter `id` so a fresh scaffold
-// builds through the feed gate unchanged. Derived from the filename stem's
-// last segment, URL-safe; unique per build unless two posts share a name.
+// builds through the feed gate unchanged. Derived from the FULL filename stem
+// (all path segments joined), so two leaf bundles like tutorials/setup/index
+// and tutorials/deploy/index scaffold distinct ids — only the bare last
+// segment would collide (Devin round-2 finding, PR #112).
 const postId =
 	stem
 		.split("/")
-		.at(-1)
+		.join("--")
 		.toLowerCase()
 		.replace(/[^a-z0-9_-]/g, "-")
 		.replace(/-+/g, "-")

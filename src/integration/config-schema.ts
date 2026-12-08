@@ -189,12 +189,17 @@ export function parseSuntoryConfig(
 	let parsed: unknown;
 	try {
 		parsed = parseYaml(raw);
-	} catch (error) {
+	} catch {
+		// Parser error text is never interpolated into the diagnostic
+		// (CodeRabbit review finding, PR #112): an injected parser can embed
+		// configuration values in its error message; the yaml library reports
+		// positions, but the injected contract makes no guarantee. The caught
+		// error is intentionally discarded — its text may echo document values.
 		throw new ConfigError("CONFIG_SCHEMA", {
 			file,
 			expected: "parseable YAML 1.2 document",
 			receivedType: "parse error",
-			fix: `fix the YAML syntax: ${error instanceof Error ? error.message : String(error)}`,
+			fix: "fix the YAML syntax (position details withheld; parser errors may echo document values)",
 		});
 	}
 	if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
@@ -277,8 +282,18 @@ function setPath(
 	let cursor = object;
 	for (let index = 0; index < segments.length - 1; index += 1) {
 		const next = cursor[segments[index]];
-		if (next === null || typeof next !== "object" || Array.isArray(next)) {
+		if (next === undefined) {
+			// Create the parent only when it is absent (Devin review finding,
+			// PR #112 round 2): an existing non-mapping parent (`archive: false`)
+			// must stay intact so strict validation rejects it — migrating an
+			// alias into it would silently mask the invalid section.
 			cursor[segments[index]] = {};
+		} else if (
+			next === null ||
+			typeof next !== "object" ||
+			Array.isArray(next)
+		) {
+			return;
 		}
 		cursor = cursor[segments[index]] as Record<string, unknown>;
 	}
