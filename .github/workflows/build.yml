@@ -82,7 +82,7 @@ jobs:
 
       - name: Restore dual Astro caches (ICR-OD-08=C)
         if: matrix.node == 22
-        uses: actions/cache@0057852bfaa89a5674568b5e3be0d02c8553a287 # v4.3.0
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           # Astro 7 native caches: the Content Layer data store
           # (node_modules/.astro/) and generated types/sync metadata (.astro/).
