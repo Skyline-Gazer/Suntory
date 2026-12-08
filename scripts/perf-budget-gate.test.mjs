@@ -15,6 +15,7 @@ import { evaluateBudget, PERFORMANCE_BUDGET } from "./perf-budget-gate.mjs";
 function cleanMeasurements(overrides = {}) {
 	return {
 		criticalCssGzBytes: 35_000,
+		criticalCssMeasured: true,
 		routerJsBytes: 0,
 		routerCssDeltaGzBytes: 500,
 		routerCssDeltaMeasured: true,
@@ -193,6 +194,22 @@ test("unmeasured router CSS delta fails closed (no silent zero)", () => {
 	);
 	assert.ok(
 		verdict.failures.some((failure) => failure.includes("not found in dist")),
+	);
+});
+
+test("dist with no stylesheet references fails closed (no silent zero CSS)", () => {
+	// Sourcery review finding, PR #117: zero <link rel=stylesheet> refs is
+	// missing render-blocking CSS data, not a 0-byte budget win.
+	const verdict = failureVerdict(
+		cleanMeasurements({
+			criticalCssGzBytes: 0,
+			criticalCssMeasured: false,
+		}),
+	);
+	assert.ok(
+		verdict.failures.some((failure) =>
+			failure.includes("no stylesheet references found in dist"),
+		),
 	);
 });
 

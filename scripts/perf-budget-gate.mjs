@@ -136,6 +136,12 @@ export function measureDist(distRoot) {
 		if (!existsSync(file)) continue;
 		criticalCssGzBytes += gzipSize(readFileSync(file));
 	}
+	// Fail closed (Sourcery review finding, PR #117): a dist that references
+	// no stylesheet at all is missing render-blocking CSS data, not a
+	// zero-byte budget win — every shipped page loads at least its layout
+	// styles, so an empty reference set means the measurement saw no pages
+	// or unparseable HTML.
+	const criticalCssMeasured = cssRefs.size > 0;
 
 	// Post HTML sizes (raw bytes; mirrors the proposal's uncompressed basis).
 	const postRoot = path.join(distPath, "posts");
@@ -148,6 +154,9 @@ export function measureDist(distRoot) {
 	return {
 		routerJsBytes,
 		criticalCssGzBytes,
+		// Fail-closed signal: no stylesheet references at all means missing
+		// render-blocking CSS data, not a 0-byte budget win.
+		criticalCssMeasured,
 		routerCssDeltaGzBytes,
 		// Fail-closed signal (Sourcery review finding, PR #117): a dist with
 		// no discoverable router rules and no marker block records an
@@ -292,6 +301,11 @@ export function evaluateBudget(measurements, context = {}) {
 	if (measurements.routerCssDeltaMeasured === false) {
 		failures.push(
 			"routerCssDeltaGzBytes: router rules not found in dist (unmeasured — gate fails closed)",
+		);
+	}
+	if (measurements.criticalCssMeasured === false) {
+		failures.push(
+			"criticalCssGzBytes: no stylesheet references found in dist (unmeasured — gate fails closed)",
 		);
 	}
 	if (typeof measurements.postHtmlPostCount === "number") {
