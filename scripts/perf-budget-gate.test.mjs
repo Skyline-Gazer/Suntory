@@ -191,7 +191,11 @@ test("empty-output failure is never registrable even under its key", () => {
 			],
 		},
 	);
-	assert.equal(verdict.pass, false, "empty output must fail despite registration");
+	assert.equal(
+		verdict.pass,
+		false,
+		"empty output must fail despite registration",
+	);
 	assert.ok(
 		verdict.failures.some((failure) => failure.includes("empty output")),
 	);
