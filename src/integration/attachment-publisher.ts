@@ -115,17 +115,41 @@ function stripInlineComment(value: string): string {
 }
 
 /**
+ * Coerce a frontmatter value the way the schema's `z.boolean()` coercion
+ * does, per YAML 1.2 §10 plain-scalar resolution: `true`/`True`/`TRUE` are
+ * true, `false`/`False`/`FALSE` are false, everything else is not a boolean.
+ * A reader-supplied key like `private: yes` resolves to the *string* "yes",
+ * which the schema rejects — fail closed instead of guessing it true
+ * (Devin review finding, PR #117 round 2: trusting truthiness of bare YAML
+ * scalars would over-block public posts on any truthy string; guessing them
+ * public would leak protected attachments — both wrong).
+ */
+function asSchemaBoolean(value: string | undefined): boolean | undefined {
+	if (value === undefined) return undefined;
+	if (["true", "True", "TRUE"].includes(value)) return true;
+	if (["false", "False", "FALSE"].includes(value)) return false;
+	return undefined;
+}
+
+/**
  * Visibility for attachment publication mirrors the direct-URL contract, not
  * the discovery contract: `draft`/`private` posts never render, so their
  * attachments copy 0 bytes; `noindex`/`unlisted` posts render at their
  * direct URL (Sourcery review finding, PR #117 — suppressing their
- * attachments would 404 media the rendered page references). Unparsable
- * frontmatter never publishes.
+ * attachments would 404 media the rendered page references). A privacy key
+ * that is present but does not coerce to a boolean (`private: yes` — the
+ * schema's z.boolean() would reject it) classifies the bundle as protected:
+ * the publisher never invents visibility from a truthy string (Devin review
+ * finding, PR #117 round 2). Unparsable frontmatter never publishes.
  */
 function isProtectedPost(fields: Record<string, string> | null): boolean {
 	if (!fields) return true; // unparsable frontmatter: never publish
 	for (const key of ["draft", "private"]) {
-		if (fields[key]?.toLowerCase() === "true") return true;
+		const raw = fields[key];
+		if (raw === undefined) continue;
+		const coerced = asSchemaBoolean(raw);
+		if (coerced === true) return true;
+		if (coerced === undefined) return true; // invalid boolean: fail closed
 	}
 	return false;
 }

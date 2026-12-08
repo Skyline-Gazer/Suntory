@@ -246,13 +246,21 @@ jobs:
           # find from inside their own tree, so paths are directly comparable
           # (a comm over the two raw listings would compare `./x` against
           # `dist/x` and report every file as a diff). LC_ALL=C keeps the
-          # collation byte-order, which diff/comm require; counting only the
-          # `<` side yields exactly the number of files that differ or are
-          # missing in one tree.
+          # collation byte-order, which diff requires. Exit-code honesty
+          # (Devin review finding, PR #117): the workflow shell runs with
+          # `-e -o pipefail`, where `diff` exits 1 on differences and `grep`
+          # exits 1 on zero matches — both are *expected* outcomes here, not
+          # errors. awk counts without ever exiting nonzero, and the diff
+          # status is captured explicitly: 1 = differences counted, anything
+          # >1 (unreadable tree, xargs failure) aborts the step for real.
+          diff_status=0
           determinism_diffs=$(diff \
             <(cd dist-determinism-probe && find . -name "*.html" -type f | LC_ALL=C sort | xargs sha256sum) \
             <(cd dist && find . -name "*.html" -type f | LC_ALL=C sort | xargs sha256sum) \
-            | grep -c "^<")
+            | awk '/^</{ n += 1 } END { print n + 0 }') || diff_status=$?
+          if [ "$diff_status" -gt 1 ]; then
+            echo "determinism inventory failed (diff exit $diff_status)"; exit 1
+          fi
           clock_leaks=$(grep -l "lastBuildDate" dist/rss.xml 2>/dev/null | wc -l)
           rm -rf dist-determinism-probe
           printf '{"scale300BuildWallMs": %s, "demoBuildWallMs": %s, "fixtureScale": 16, "determinismDiffCount": %s, "clockLeakCount": %s, "runnerClass": "%s", "toolchain": {"node": "%s"}}\n' \

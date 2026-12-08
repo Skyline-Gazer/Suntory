@@ -401,6 +401,29 @@ test("app source edit (pages/layouts/components) invalidates the fingerprint", (
 	}
 });
 
+test("an env var the caller did not declare cannot invalidate the fingerprint", () => {
+	const root = tempRoot("env-independence");
+	try {
+		seedTree(root);
+		// Devin review finding, PR #117 round 2: the consumer owns the env
+		// contract (relevantEnv lists the vars the workflow exports), so a
+		// variable outside that contract — even one the CI runner sets —
+		// must not change the hash, or two runs of one commit could never
+		// match and the pre-check could never skip.
+		process.env.SUNTORY_FP_PROBE_UNDECLARED = "one";
+		const a = fingerprint(root);
+		process.env.SUNTORY_FP_PROBE_UNDECLARED = "two";
+		const b = fingerprint(root);
+		assert.equal(a.hash, b.hash, "undeclared env must not affect the hash");
+		// ...while a declared variable still does
+		const c = fingerprint(root, { relevantEnv: { SITE_MODE: "preview" } });
+		assert.notEqual(c.hash, a.hash, "declared env changes must invalidate");
+	} finally {
+		delete process.env.SUNTORY_FP_PROBE_UNDECLARED;
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
 test("app source hashing skips src/integration (no double count with theme digest)", () => {
 	const root = tempRoot("appsrc-dedupe");
 	try {

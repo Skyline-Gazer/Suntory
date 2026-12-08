@@ -562,6 +562,62 @@ test("inline YAML comments on protected flags do not leak attachments", () => {
 	}
 });
 
+test("privacy flags coerce exactly like the schema's z.boolean()", () => {
+	const { root, dist } = publisherTree("coercion");
+	try {
+		// YAML 1.2 §10: `True`/`TRUE` are true; `false` is false; a bare
+		// truthy *string* like `yes` is not a boolean — the schema rejects
+		// it, so the build fails before attachments matter, and guessing
+		// `yes` public would leak the bundle (Devin review finding, PR #117
+		// round 2). Both protected keys are exercised.
+		writeBundle(
+			root,
+			"true-upper",
+			"id: true-upper\ntitle: t\npublished: 2026-01-01\nprivate: True",
+			[["a.png", "A"]],
+		);
+		writeBundle(
+			root,
+			"all-caps",
+			"id: all-caps\ntitle: t\npublished: 2026-01-01\ndraft: TRUE",
+			[["b.png", "B"]],
+		);
+		writeBundle(
+			root,
+			"explicit-false",
+			"id: explicit-false\ntitle: t\npublished: 2026-01-01\nprivate: false",
+			[["c.png", "C"]],
+		);
+		writeBundle(
+			root,
+			"bare-yes-string",
+			"id: bare-yes-string\ntitle: t\npublished: 2026-01-01\nprivate: yes",
+			[["d.png", "D"]],
+		);
+		let threw = null;
+		try {
+			publishBundleAttachments({
+				contentRoot: path.join(root, "src", "content", "posts"),
+				distDir: dist,
+				defaultLocale: "en",
+			});
+		} catch (error) {
+			threw = error;
+		}
+		// the publisher runs plan-only to completion: the `yes` bundle classifies
+		// as protected (0 bytes) instead of leaking; nothing throws
+		assert.equal(threw, null, "publication must not throw on a public tree");
+		assert.ok(!existsSync(path.join(dist, "posts", "bare-yes-string")));
+		// exact booleans keep working, in both directions
+		assert.ok(existsSync(path.join(dist, "posts", "explicit-false", "c.png")));
+		assert.ok(!existsSync(path.join(dist, "posts", "true-upper")));
+		assert.ok(!existsSync(path.join(dist, "posts", "all-caps")));
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
+	}
+});
+
 test("locale-qualified destinations isolate same-id bundles per locale", () => {
 	const { root, dist } = publisherTree("locale");
 	try {
