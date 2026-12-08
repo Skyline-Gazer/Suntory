@@ -16,6 +16,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
+import { publishBundleAttachments } from "./attachment-publisher";
 import {
 	ConfigError,
 	type ParsedSuntoryConfig,
@@ -170,6 +171,33 @@ export default function suntoryTheme(
 				});
 				logger.info(
 					`suntory-theme: config validated (${siteConfig.locales.supported.length} locales), server-only boundary active`,
+				);
+			},
+			"astro:build:done": ({ dir, logger }) => {
+				// ICR-OD-05=A build wiring (deferred from L5-WP-11A to keep the
+				// 11A || 11B write scopes disjoint): plan and publish Leaf Page
+				// Bundle attachments to `posts/<qualifiedId>/<reference>` under
+				// dist. Planning is pure (planBundleAttachments) and fail-closed;
+				// the publisher copies only planned files.
+				const rootOverride = process.env.SUNTORY_CONTENT_ROOT;
+				const contentRoot = rootOverride
+					? path.resolve(rootOverride)
+					: path.resolve(fileURLToPath(dir), "..", "src/content/posts");
+				const distDir = fileURLToPath(dir);
+				const { config: resolved, deprecations: ignoredDeprecations } =
+					readConfigFile(
+						path.resolve(fileURLToPath(dir), ".."),
+						configFile,
+						parseYaml ?? defaultYamlParse(fileURLToPath(import.meta.url)),
+					);
+				void ignoredDeprecations;
+				const result = publishBundleAttachments({
+					contentRoot,
+					distDir,
+					defaultLocale: resolved.locales.default,
+				});
+				logger.info(
+					`suntory-theme: attachments published=${result.published.length} deduplicated=${result.deduplicated.length} bundles=${result.bundles}`,
 				);
 			},
 		},

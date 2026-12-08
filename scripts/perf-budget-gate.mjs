@@ -1,0 +1,313 @@
+#!/usr/bin/env node
+// L5-WP-11C — Performance_Budget = B product telemetry & gate (ICR-OD-08=C).
+//
+// Two modes:
+//
+//   1. Library (imported by scripts/perf-budget-gate.test.mjs): the frozen
+//      ceiling table (`PERFORMANCE_BUDGET`) and the pure verdict function
+//      `evaluateBudget(measurements, context?)`.
+//
+//   2. CLI (`node scripts/perf-budget-gate.mjs [--dist dist]
+//      [--manifest build-manifest.json]`): measures a completed production
+//      build in `dist/` and exits non-zero when any frozen Performance_Budget
+//      = B ceiling is exceeded. Timing (scale-300 wall clock) and determinism
+//      come from the build-manifest.json produced by the CI build step — the
+//      gate validates, it does not rebuild.
+//
+// Frozen ceilings (Owner-adjudicated Option B, L5 product targets):
+//   - 0 B router JS (ICR-OD-10 = D invariant)
+//   - <= 1.0 KB gz router CSS delta (the @view-transition block)
+//   - <= 35 KB gz critical CSS (stylesheets referenced from initial HTML)
+//   - <= 30 s scale-300 build wall clock (L5 product target, post-memoization)
+//   - <= 50 KB / 150 KB raw post HTML median / max
+//   - determinism diff count 0, clock-leak count 0 (SP-07 discipline)
+//
+// Exit codes: 0 = all ceilings hold; 1 = RED (regression or missing
+// measurement); 2 = usage error. Secrets never appear in the emitted JSON.
+
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { gzipSync } from "node:zlib";
+
+/** Frozen Performance_Budget = B ceilings (byte ceilings in decimal KB). */
+export const PERFORMANCE_BUDGET = {
+	name: "B",
+	routerJsBytes: 0,
+	routerCssDeltaGzBytes: 1024,
+	criticalCssGzBytes: 35_000,
+	scale300BuildWallMs: 30_000,
+	postHtmlMedianRawBytes: 50_000,
+	postHtmlMaxRawBytes: 150_000,
+	determinismDiffCount: 0,
+	clockLeakCount: 0,
+};
+
+const ROUTER_BLOCK_BEGIN = "/* @view-transition router css: begin";
+const ROUTER_BLOCK_END = "/* @view-transition router css: end */";
+const ROUTER_JS_PATTERNS = [
+	/@swup\//,
+	/(["'])swup\1/,
+	/(["'])(swup|@swup\/[\w-]+)\.(m?js|mjs)\1/,
+];
+
+/**
+ * Redact secret-shaped strings from a JSON-serializable value (negative
+ * control: evidence must never carry credentials).
+ */
+function redactSecrets(value) {
+	const SECRET_LIKE =
+		/(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|(?:Bearer\s)[A-Za-z0-9._-]{20,})/g;
+	const walk = (node) => {
+		if (typeof node === "string")
+			return node.replace(SECRET_LIKE, "[REDACTED]");
+		if (Array.isArray(node)) return node.map(walk);
+		if (node && typeof node === "object") {
+			return Object.fromEntries(
+				Object.entries(node).map(([k, v]) => [k, walk(v)]),
+			);
+		}
+		return node;
+	};
+	return walk(value);
+}
+
+function gzipSize(buffer) {
+	return gzipSync(buffer).length;
+}
+
+function collectFiles(dir, filter) {
+	const found = [];
+	if (!existsSync(dir)) return found;
+	const walk = (current) => {
+		for (const dirent of readdirSync(current, { withFileTypes: true })) {
+			const full = path.join(current, dirent.name);
+			if (dirent.isDirectory()) walk(full);
+			else if (!filter || filter(full)) found.push(full);
+		}
+	};
+	walk(dir);
+	return found;
+}
+
+function median(sortedValues) {
+	const n = sortedValues.length;
+	if (n === 0) return 0;
+	return n % 2 === 1
+		? sortedValues[(n - 1) / 2]
+		: (sortedValues[n / 2 - 1] + sortedValues[n / 2]) / 2;
+}
+
+/** Measure the static output artifacts of a completed build in distRoot. */
+export function measureDist(distRoot) {
+	const distPath = path.resolve(distRoot);
+	if (!existsSync(distPath)) {
+		throw new Error(`dist directory not found: ${distPath}`);
+	}
+
+	// Router JS invariant: scan every shipped bundle for router specifiers.
+	const jsFiles = collectFiles(path.join(distPath, "_astro"), (f) =>
+		f.endsWith(".js"),
+	);
+	let routerJsBytes = 0;
+	for (const file of jsFiles) {
+		const content = readFileSync(file, "utf8");
+		if (ROUTER_JS_PATTERNS.some((pattern) => pattern.test(content))) {
+			routerJsBytes += statSync(file).size;
+		}
+	}
+
+	// Critical CSS: stylesheets referenced from initial page HTML. The union
+	// across pages is the render-blocking set (Astro chunks per-layout).
+	const cssRefs = new Set();
+	for (const page of collectFiles(distPath, (f) => f.endsWith(".html"))) {
+		const html = readFileSync(page, "utf8");
+		for (const match of html.matchAll(
+			/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"|<link[^>]+href="([^"]+\.css)"[^>]*>/g,
+		)) {
+			cssRefs.add(match[1] ?? match[2]);
+		}
+	}
+	let criticalCssGzBytes = 0;
+	const routerCssDeltaGzBytes = measureRouterCssDelta(distPath);
+	for (const ref of cssRefs) {
+		const file = path.join(distPath, ref);
+		if (!existsSync(file)) continue;
+		criticalCssGzBytes += gzipSize(readFileSync(file));
+	}
+
+	// Post HTML sizes (raw bytes; mirrors the proposal's uncompressed basis).
+	const postRoot = path.join(distPath, "posts");
+	const postSizes = collectFiles(postRoot, (f) => f.endsWith("index.html"))
+		.map((file) => statSync(file).size)
+		.sort((a, b) => a - b);
+	const postHtmlMedianRawBytes = median(postSizes);
+	const postHtmlMaxRawBytes = postSizes.at(-1) ?? 0;
+
+	return {
+		routerJsBytes,
+		criticalCssGzBytes,
+		routerCssDeltaGzBytes,
+		postHtmlMedianRawBytes,
+		postHtmlMaxRawBytes,
+		postCount: postSizes.length,
+	};
+}
+
+/** Router CSS delta: gz size of the delimited @view-transition block. */
+export function measureRouterCssDelta(distPath) {
+	for (const file of collectFiles(path.join(distPath, "_astro"), (f) =>
+		f.endsWith(".css"),
+	)) {
+		const content = readFileSync(file, "utf8");
+		const begin = content.indexOf(ROUTER_BLOCK_BEGIN);
+		if (begin === -1) continue;
+		const end = content.indexOf(ROUTER_BLOCK_END, begin);
+		if (end === -1) continue;
+		return gzipSize(
+			Buffer.from(content.slice(begin, end + ROUTER_BLOCK_END.length)),
+		);
+	}
+	return 0;
+}
+
+/**
+ * Pure verdict: compare measurements against the frozen ceilings. Missing
+ * dimensions fail closed — a gate that silently passes on absent data would
+ * relax the budget without a decision.
+ *
+ * Determinism / clock-leak handling: the counts are gate inputs in strict
+ * mode (non-zero -> RED, exercised by the TDD suite). The CLI defaults to
+ * telemetry mode (`strictDeterminism: false`) because current `dev` ships two
+ * registered non-determinism sources OUTSIDE the WP-11C write scope — the SSR
+ * banner subtitle random (`src/utils/banner-visibility-utils.ts:59`,
+ * WP-03/10 scope) and the RSS wall-clock `lastBuildDate`
+ * (`src/pages/rss.xml.ts:46`, WP-11A scope). The gate surfaces their counts
+ * as telemetry so an 11A-scope fix flips CI to strict without touching 11C.
+ */
+export function evaluateBudget(measurements, context = {}) {
+	const strictDeterminism = context.strictDeterminism !== false;
+	const failures = [];
+	const requireNumber = (key, ceiling) => {
+		const value = measurements[key];
+		if (typeof value !== "number" || !Number.isFinite(value)) {
+			failures.push(
+				`${key}: measurement missing or non-numeric (gate fails closed)`,
+			);
+			return;
+		}
+		if (value > ceiling) {
+			failures.push(
+				`${key}: ${value} exceeds Performance_Budget=B ceiling ${ceiling}`,
+			);
+		}
+	};
+	requireNumber("criticalCssGzBytes", PERFORMANCE_BUDGET.criticalCssGzBytes);
+	requireNumber("routerJsBytes", PERFORMANCE_BUDGET.routerJsBytes);
+	requireNumber(
+		"routerCssDeltaGzBytes",
+		PERFORMANCE_BUDGET.routerCssDeltaGzBytes,
+	);
+	requireNumber("scale300BuildWallMs", PERFORMANCE_BUDGET.scale300BuildWallMs);
+	requireNumber(
+		"postHtmlMedianRawBytes",
+		PERFORMANCE_BUDGET.postHtmlMedianRawBytes,
+	);
+	requireNumber("postHtmlMaxRawBytes", PERFORMANCE_BUDGET.postHtmlMaxRawBytes);
+	requireNumber(
+		"determinismDiffCount",
+		PERFORMANCE_BUDGET.determinismDiffCount,
+	);
+	requireNumber("clockLeakCount", PERFORMANCE_BUDGET.clockLeakCount);
+	if (!strictDeterminism) {
+		// Telemetry mode: determinism/clock-leak counts are reported, and only
+		// a MISSING measurement still fails closed. Non-zero values stay in
+		// the verdict (visible telemetry) without failing the build.
+		const telemetryKeys = ["determinismDiffCount", "clockLeakCount"];
+		const telemetryFailures = failures.filter((failure) =>
+			telemetryKeys.some((key) => failure.startsWith(`${key}:`)),
+		);
+		for (const failure of telemetryFailures) {
+			if (!failure.includes("missing or non-numeric")) {
+				const index = failures.indexOf(failure);
+				failures.splice(index, 1);
+			}
+		}
+	}
+
+	const verdict = {
+		budget: PERFORMANCE_BUDGET.name,
+		strictDeterminism,
+		pass: failures.length === 0,
+		failures,
+		telemetry: {
+			determinismDiffCount: measurements.determinismDiffCount ?? null,
+			clockLeakCount: measurements.clockLeakCount ?? null,
+		},
+		measurements: { ...measurements },
+		context: {
+			runnerClass: context.runnerClass ?? "unrecorded",
+			toolchain: context.toolchain ?? {},
+			...context.labels,
+		},
+	};
+	return redactSecrets(verdict);
+}
+
+function readManifest(manifestPath) {
+	if (!manifestPath) return {};
+	if (!existsSync(manifestPath)) return {};
+	try {
+		return JSON.parse(readFileSync(manifestPath, "utf8"));
+	} catch {
+		return {};
+	}
+}
+
+function isMain() {
+	try {
+		return (
+			process.argv[1] &&
+			path.resolve(process.argv[1]) ===
+				path.resolve(new URL(import.meta.url).pathname)
+		);
+	} catch {
+		return false;
+	}
+}
+
+if (isMain()) {
+	const args = process.argv.slice(2);
+	const flagOf = (name) => {
+		const index = args.indexOf(name);
+		return index >= 0 ? args[index + 1] : undefined;
+	};
+	const distRoot = flagOf("--dist") ?? "dist";
+	const manifestPath = flagOf("--manifest");
+	const manifest = readManifest(manifestPath);
+	// Exit semantics: by default the CLI enforces every ceiling (exit 1 on any
+	// failure). `--telemetry` emits the same verdict JSON but always exits 0 —
+	// used while registered baseline debts (see docs/performance-baseline.md)
+	// are still open, so the counts stay visible in CI without blocking every
+	// dev PR. `--strict-determinism` additionally makes the determinism rows
+	// hard failures in enforcement mode.
+	const telemetryOnly = args.includes("--telemetry");
+
+	const distMeasurements = measureDist(distRoot);
+	const verdict = evaluateBudget(
+		{
+			...distMeasurements,
+			scale300BuildWallMs: manifest.scale300BuildWallMs,
+			determinismDiffCount: manifest.determinismDiffCount,
+			clockLeakCount: manifest.clockLeakCount,
+		},
+		{
+			runnerClass: manifest.runnerClass,
+			toolchain: manifest.toolchain,
+			strictDeterminism: args.includes("--strict-determinism"),
+			labels: { distRoot, postCount: distMeasurements.postCount },
+		},
+	);
+	process.stdout.write(`${JSON.stringify(verdict, null, 2)}\n`);
+	process.exit(telemetryOnly || verdict.pass ? 0 : 1);
+}

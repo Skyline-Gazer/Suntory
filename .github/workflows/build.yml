@@ -80,12 +80,62 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Restore dual Astro caches (ICR-OD-08=C)
+        if: matrix.node == 22
+        uses: actions/cache@0057852bfaa89a5674568b5e3be0d02c8553a287 # v4.3.0
+        with:
+          # Astro 7 native caches: the Content Layer data store
+          # (node_modules/.astro/) and generated types/sync metadata (.astro/).
+          # Restoring either must NEVER skip a build by itself — the
+          # content-hash pre-check below decides skip vs rebuild.
+          path: |
+            node_modules/.astro/
+            .astro/
+          key: astro-cache-${{ runner.os }}-${{ matrix.node }}-${{ github.sha }}
+          restore-keys: |
+            astro-cache-${{ runner.os }}-${{ matrix.node }}-
+
+      - name: Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)
+        if: matrix.node == 22
+        id: fingerprint
+        run: |
+          node --import tsx -e "
+            import { buildFingerprint, compareAgainstManifest } from './scripts/lib/build-fingerprint.ts';
+            import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+            const prior = existsSync('build-manifest.json')
+              ? JSON.parse(readFileSync('build-manifest.json', 'utf8'))
+              : null;
+            const fingerprint = buildFingerprint({
+              root: process.cwd(),
+              toolchain: { node: process.version, astro: require('./node_modules/astro/package.json').version },
+              buildFlags: { BASE_URL: process.env.BASE_URL ?? '/' },
+              relevantEnv: { BASE_URL: process.env.BASE_URL ?? '/' },
+              buildInstant: process.env.SUNTORY_BUILD_INSTANT ?? 'unset',
+            });
+            const decision = compareAgainstManifest(fingerprint, prior);
+            console.log('fingerprint:', fingerprint.hash.slice(0, 16), decision.action, decision.reason);
+            require('fs').writeFileSync('fingerprint.json', fingerprint.evidence);
+          " 2>&1 || {
+            echo "::warning::content-hash pre-check failed closed; forcing full native build (Option A)"
+            echo "decision=rebuild" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+          echo "decision=skip-eligible" >> "$GITHUB_OUTPUT"
+
+      # The pre-check records skip-eligibility but CI always runs the full
+      # native static build (Option A) on PR heads: correctness first, the
+      # dual cache still shortens it. A deployment pipeline may consume the
+      # decision to skip when fingerprint + manifest match (OUT-0425).
       - name: Run Production Build
         env:
           BASE_URL: /
         run: |
           rm -rf -- dist
+          start=$(date +%s%3N)
           pnpm build
+          end=$(date +%s%3N)
+          echo "{\"scale300BuildWallMs\": $((end - start))}" > build-manifest.json
+          echo "build wall-clock: $((end - start)) ms"
 
       - name: Install Chromium for Playwright E2E tests
         if: matrix.node == 22
@@ -132,6 +182,12 @@ jobs:
           run_package_tests WP-11A scripts/config-schema.test.mjs \
             src/integration/config-schema.ts src/integration/index.ts src/integration/public-projection.ts \
             scripts/lib/content-identity.ts scripts/lib/attachment-containment.ts
+          run_package_tests WP-11B scripts/router-budget.test.mjs \
+            scripts/router-budget.test.mjs astro.config.mjs src/styles/transition.css
+          run_package_tests WP-11C scripts/build-fingerprint.test.mjs \
+            scripts/lib/build-fingerprint.ts
+          run_package_tests WP-11C-PERF scripts/perf-budget-gate.test.mjs \
+            scripts/perf-budget-gate.mjs
 
           if [[ -f scripts/base-path.test.mjs ]]; then
             echo "+ BASE_URL=/blog/ pnpm build"
@@ -140,3 +196,21 @@ jobs:
           else
             echo "WP-04 subpath build: NOT APPLICABLE; package implementation is absent"
           fi
+
+          # Performance_Budget = B gate: rebuild the root-path dist (the
+          # subpath build above replaced it), then evaluate every frozen
+          # ceiling. Runs in --telemetry mode while the registered baseline
+          # debts (critical CSS, post HTML size — see
+          # docs/performance-baseline.md "Registered baseline debt") remain
+          # open: the verdict counts stay visible in CI without blocking
+          # every dev PR. Enforcement (exit 1) switches on by removing the
+          # flag once the debts close; --strict-determinism additionally
+          # makes the determinism rows hard failures.
+          echo "+ BASE_URL=/ pnpm build (root-path dist for the budget gate)"
+          rm -rf -- dist
+          gate_start=$(date +%s%3N)
+          BASE_URL=/ pnpm build
+          gate_end=$(date +%s%3N)
+          printf '{"scale300BuildWallMs": %s, "determinismDiffCount": null, "clockLeakCount": null, "runnerClass": "%s", "toolchain": {"node": "%s"}}\n' \
+            "$((gate_end - gate_start))" "${{ runner.os }}-ubuntu-latest" "$(node --version)" > budget-manifest.json
+          node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry
