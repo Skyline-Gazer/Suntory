@@ -1,7 +1,7 @@
 ---
 title: Markdown PlantUML 图表
 published: 1970-01-01
-description: 用于验证 Firefly 中 PlantUML 插件渲染、主题切换与交互能力的示例文章。
+description: 用 Markdown 代码块展示 PlantUML 源码示例。
 tags: [PlantUML, Firefly, Markdown]
 category: 文章示例
 slug: markdown-plantuml
@@ -19,7 +19,7 @@ PlantUML 是一种使用纯文本描述图表的工具。你只需要写一段�
 - 修改图只需要改文本，适合频繁迭代
 - 能和 Markdown 无缝结合，保持文档统一
 
-在 Firefly 中，`plantuml` 代码块会在构建阶段编码并生成服务器 SVG 地址，页面端再根据亮暗主题自动切换图源，并支持缩放、拖拽和全屏交互。
+在默认配置下，PlantUML 远程渲染功能处于关闭状态（`plantumlConfig.enable = false`），`plantuml` 代码块会由 Expressive Code 以普通语法高亮形式展示，不会向外部 PlantUML 服务器发起任何请求。
 
 如果你想快速上手，可以记住这个最小模板：
 
