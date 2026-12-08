@@ -45,8 +45,12 @@ test.describe("core reader journeys", () => {
 		// filtering on /archive/ is retired, so taxonomy links target the
 		// static /tags/ and /categories/ indexes instead of /archive/?category=.
 		await navigateInApp(page, "/categories/");
-		expect(await page.locator("main .category-item, main .card-base").count()).toBeGreaterThan(0);
-		expect(await page.locator('main a[href^="/categories/"]').count()).toBeGreaterThan(0);
+		expect(
+			await page.locator("main .category-item, main .card-base").count(),
+		).toBeGreaterThan(0);
+		expect(
+			await page.locator('main a[href^="/categories/"]').count(),
+		).toBeGreaterThan(0);
 
 		await navigateInApp(page, "/about/");
 		await expect(page.locator("main h1").first()).toBeVisible();
