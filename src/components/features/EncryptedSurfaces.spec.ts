@@ -7,15 +7,24 @@ const DESCRIPTION = "这是一篇密码保护的示例文章，用于演示文�
 const PLACEHOLDER = "此内容已被密码保护";
 
 test.describe("encrypted content surfaces", () => {
-	test("sitemap omits protected pages but keeps public ones", async ({
+	test("sitemap omits protected pages and carries no gallery URLs", async ({
 		request,
 	}) => {
 		const response = await request.get("/sitemap-0.xml");
 		expect(response.ok()).toBe(true);
 		const xml = await response.text();
 		expect(xml).not.toContain(`/posts/${SLUG}/`);
-		expect(xml).not.toContain(`/gallery/${PROTECTED_ALBUM}/`);
-		expect(xml).toContain("/gallery/firefly-2026/");
+		// F-50：相册产品已在 WP-07 移除，sitemap 不应残留任何 /gallery/ 路径
+		expect(xml).not.toContain("/gallery/");
+	});
+
+	test("gallery routes return true 404 after F-50 removal", async ({
+		request,
+	}) => {
+		for (const path of ["/gallery/", `/gallery/${PROTECTED_ALBUM}/`]) {
+			const response = await request.get(path);
+			expect(response.status(), path).toBe(404);
+		}
 	});
 
 	test("feeds, llms.txt and post metadata carry no protected description", async ({

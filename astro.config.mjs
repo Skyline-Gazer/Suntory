@@ -37,12 +37,12 @@ import {
 	expressiveCodeConfig,
 	fontConfig,
 	fontsList,
-	galleryConfig,
 	mermaidConfig,
 	plantumlConfig,
 	siteConfig,
 } from "./src/config";
 import { normalizeBaseUrl } from "./scripts/site-root.ts";
+import { legacyGalleryGuard } from "./scripts/lib/legacy-gallery-guard.ts";
 import I18nKey from "./src/i18n/i18nKey";
 import { i18n } from "./src/i18n/translation";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
@@ -67,9 +67,10 @@ if (process.env.NODE_ENV === "development") {
 	setMaxListeners(20);
 }
 
-// 密码保护页（加密文章/受保护相册）不进 sitemap：配置期读不到 frontmatter.password，
+// 密码保护页（加密文章）不进 sitemap：配置期读不到 frontmatter.password，
 // 但加密容器会渲染 data-encrypted + data-slug，构建完成后据此从 sitemap-*.xml 移除条目，
-// 与页面自身的 noindex 保持一致（issue #3）。
+// 与页面自身的 noindex 保持一致（issue #3）。相册（F-50）已于 WP-07 移除，
+// 不再产生受保护相册路径；consumer 遗留 public/gallery/** 由 legacyGalleryGuard 拦截。
 const ENCRYPTED_TAG =
 	/<[a-z][^>]*\bdata-encrypted="[^"]*"[^>]*\bdata-slug="[^"]*"[^>]*>|<[a-z][^>]*\bdata-slug="[^"]*"[^>]*\bdata-encrypted="[^"]*"[^>]*>/i;
 
@@ -91,11 +92,7 @@ function hideEncryptedFromSitemap() {
 		hooks: {
 			"astro:build:done": ({ dir }) => {
 				const outDir = fileURLToPath(dir);
-				const protectedPaths = new Set(
-					galleryConfig.albums
-						.filter((album) => album.password)
-						.map((album) => toRelativePath(`/gallery/${album.id}`)),
-				);
+				const protectedPaths = new Set();
 				const walk = (current) => {
 					for (const entry of readdirSync(current, { withFileTypes: true })) {
 						const child = join(current, entry.name);
@@ -319,9 +316,6 @@ export default defineConfig({
 				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) {
 					return false;
 				}
-				if (pathname.startsWith("/gallery/") && !siteConfig.pages.gallery) {
-					return false;
-				}
 				if (pathname === "/friends/" && !siteConfig.pages.friends) {
 					return false;
 				}
@@ -358,6 +352,7 @@ export default defineConfig({
 				return true;
 			},
 		}),
+		legacyGalleryGuard(),
 		hideEncryptedFromSitemap(),
 		mdx(),
 	],
