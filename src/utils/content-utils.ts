@@ -2,6 +2,12 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils";
+import { siteConfig } from "@/config";
+import { validateFeedIdentity } from "@/content.config";
+import {
+	ContentIdentityError,
+	canonicalLocale,
+} from "../../scripts/lib/content-identity";
 
 // Canonical public discovery predicate (OD-03 / ICR-OD-16, L5-WP-10):
 // draft/private are never public; unlisted is direct-URL-only (200) but
@@ -62,6 +68,78 @@ export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
 	const sorted = await getRawSortedPosts();
 	assignNeighbors(sorted);
 	return sorted;
+}
+
+/** Site language from config, normalized to canonical lowercase BCP-47. */
+function canonicalSiteLocale(): string {
+	const built = canonicalLocale(siteConfig.lang);
+	return built.ok ? built.normalized : "en";
+}
+
+/**
+ * Resolve a post's canonical feed locale: the post's frontmatter `lang` when
+ * present and well-formed, otherwise the site language. Canonical lowercase
+ * BCP-47 (E-R2-002 v1.1 §3).
+ */
+export function canonicalPostLocale(
+	post: CollectionEntry<"posts">,
+	siteLocale: string,
+): string {
+	const raw = post.data.lang;
+	if (typeof raw === "string" && raw.trim() !== "") {
+		const built = canonicalLocale(raw);
+		// Fail closed: a nonblank malformed `lang` must never silently inherit
+		// the site locale — that would mint a wrong locale-qualified URN and
+		// could mask a per-locale collision (Devin review finding, PR #112).
+		if (!built.ok) {
+			throw new ContentIdentityError(
+				built.error,
+				built.code,
+				`[FEED_LOCALE_INVALID] source=${post.filePath ?? post.id} lang=${String(raw)} reason=${built.error} fix=use a canonical BCP-47 language tag (e.g. zh-CN, en) or omit the key to inherit the site locale (OUT-0342, E-R2-002 v1.1)`,
+				[post.filePath ?? post.id],
+			);
+		}
+		return built.normalized;
+	}
+	return siteLocale;
+}
+
+/**
+ * E-R2-002 v1.1 feed identity gate (BLK-02=A). Feed-eligible posts must carry
+ * an explicit frontmatter `id`; missing/invalid ids fail closed at build
+ * (exit 2/3/4 family) with an actionable diagnostic — never a fallback to
+ * contentKey, slug, URL, or path identity. Returns the uniform
+ * locale-qualified URN `urn:post:<declaredId>:<locale>` per post, and asserts
+ * per-locale percent-decoded uniqueness (exit 5 family, naming both source
+ * paths).
+ */
+export async function getFeedIdentitiesForPosts(
+	posts: CollectionEntry<"posts">[],
+): Promise<Map<CollectionEntry<"posts">, string>> {
+	const siteLocale = canonicalSiteLocale();
+	const seen = new Map<string, { urn: string; sourcePath: string }>();
+	const urns = new Map<CollectionEntry<"posts">, string>();
+	for (const post of posts) {
+		const locale = canonicalPostLocale(post, siteLocale);
+		const sourcePath = post.filePath ?? post.id;
+		const identity = validateFeedIdentity(post.data.id, locale, sourcePath);
+		// Collision key uses the percent-DECODED declaredId (E-R2-002 §5), so
+		// `a%3Ab` vs `a%3ab` and `hello` vs `%68ello` collide; the encoded
+		// spelling is only kept for URN output (Devin review finding, PR #112).
+		const key = `${identity.decoded}\u0000${identity.locale}`;
+		const prior = seen.get(key);
+		if (prior !== undefined) {
+			throw new ContentIdentityError(
+				"unescaped_colon_in_declaredId",
+				5,
+				`[FEED_URN_COLLISION] urn=${identity.urn} entries=${prior.sourcePath}, ${sourcePath} fix=make feed identities unique per locale; both source paths are named (OUT-0414, E-R2-002 v1.1 exit 5)`,
+				[prior.sourcePath, sourcePath],
+			);
+		}
+		seen.set(key, { urn: identity.urn, sourcePath });
+		urns.set(post, identity.urn);
+	}
+	return urns;
 }
 
 /**

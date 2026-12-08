@@ -41,10 +41,15 @@ test.describe("core reader journeys", () => {
 		await navigateInApp(page, "/tags/");
 		expect(await page.locator("main .tag-item").count()).toBeGreaterThan(0);
 
-		// Tags -> Categories
+		// Tags -> Categories. ICR-OD-06 (L5-WP-11A): query-param taxonomy
+		// filtering on /archive/ is retired, so taxonomy links target the
+		// static /tags/ and /categories/ indexes instead of /archive/?category=.
 		await navigateInApp(page, "/categories/");
 		expect(
-			await page.locator('main a[href*="/archive/?category="]').count(),
+			await page.locator("main .category-item, main .card-base").count(),
+		).toBeGreaterThan(0);
+		expect(
+			await page.locator('main a[href^="/categories/"]').count(),
 		).toBeGreaterThan(0);
 
 		await navigateInApp(page, "/about/");

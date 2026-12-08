@@ -15,6 +15,11 @@ export type FeedEntry = {
 	title: string;
 	/** BASE_URL 感知的相对路径，如 "/posts/foo/" */
 	link: string;
+	/**
+	 * E-R2-002 v1.1 (BLK-02=A): uniform locale-qualified feed identity
+	 * `urn:post:<declaredId>:<locale>` (isPermaLink=false in RSS, <id> in Atom).
+	 */
+	feedUrn: string;
 	published: Date;
 	updated: Date;
 	description: string;
@@ -89,9 +94,13 @@ export function toAbsoluteUrl(site: URL, path: string): string {
  */
 export async function renderFeedEntries(
 	posts: CollectionEntry<"posts">[],
-	opts: { includeContent?: boolean } = {},
+	opts: {
+		includeContent?: boolean;
+		/** Mandatory: derive via getFeedIdentitiesForPosts (E-R2-002 v1.1). */
+		feedUrns: Map<CollectionEntry<"posts">, string>;
+	},
 ): Promise<FeedEntry[]> {
-	const { includeContent = true } = opts;
+	const { includeContent = true, feedUrns } = opts;
 	const renderers = await loadRenderers([
 		getMDXRenderer(),
 		getSvelteRenderer(),
@@ -100,11 +109,21 @@ export async function renderFeedEntries(
 	const entries: FeedEntry[] = [];
 	for (const post of posts) {
 		const link = url(`/posts/${post.id}/`);
+		// E-R2-002 v1.1: the feed gate in content-utils has already validated
+		// declaredId/locale and asserted per-locale uniqueness for every post
+		// passed here; the URN map is mandatory for feed emission.
+		const feedUrn = feedUrns?.get(post);
+		if (feedUrn === undefined) {
+			throw new Error(
+				`[FEED_URN_MISSING] post=${post.id} fix=derive feed URNs via getFeedIdentitiesForPosts before renderFeedEntries (E-R2-002 v1.1)`,
+			);
+		}
 		const updated = post.data.updated ?? post.data.published;
 		const base: Omit<FeedEntry, "content" | "isPasswordProtected"> = {
 			post,
 			title: post.data.title,
 			link,
+			feedUrn,
 			published: post.data.published,
 			updated,
 			description: post.data.description || "",
@@ -167,7 +186,7 @@ export function buildAtomFeed(opts: {
 				? `\n      <content type="html">${cdataWrapped(e.content)}</content>`
 				: "";
 			return `    <entry>
-      <id>${escapeXml(entryUrl)}</id>
+      <id>${escapeXml(e.feedUrn)}</id>
       <title type="text">${escapeXml(e.title)}</title>
       <published>${e.published.toISOString()}</published>
       <updated>${e.updated.toISOString()}</updated>

@@ -6,5 +6,8 @@ import MainGridLayout from "@layouts/MainGridLayout.astro";
 ---
 
 <MainGridLayout title={i18n(I18nKey.archive)}>
-  <ArchivePanel />
+  {/* ICR-OD-06 (L5-WP-11A): the archive is a pure chronological index;
+      query-param taxonomy filtering (?tag=/?category=/?uncategorized) is
+      retired — static taxonomies live at /categories/ and /tags/. */}
+  <ArchivePanel enableTaxonomyFilter={false} />
 </MainGridLayout>

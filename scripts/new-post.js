@@ -119,6 +119,21 @@ if (!fs.existsSync(dirPath)) {
 	fs.mkdirSync(dirPath, { recursive: true });
 }
 
+// Stable feed identity (E-R2-002 v1.1, Devin review finding, PR #112): every
+// scaffolded post carries an explicit frontmatter `id` so a fresh scaffold
+// builds through the feed gate unchanged. Derived from the FULL filename stem
+// (all path segments joined), so two leaf bundles like tutorials/setup/index
+// and tutorials/deploy/index scaffold distinct ids — only the bare last
+// segment would collide (Devin round-2 finding, PR #112).
+const postId =
+	stem
+		.split("/")
+		.join("--")
+		.toLowerCase()
+		.replace(/[^a-z0-9_-]/g, "-")
+		.replace(/-+/g, "-")
+		.replace(/^-|-$/g, "") || "post";
+
 const content = `---
 title: ${JSON.stringify(args[0])}
 published: ${getDate()}
@@ -128,6 +143,7 @@ tags: []
 category: ''
 draft: false
 lang: ''
+id: ${JSON.stringify(postId)}
 slug: ${JSON.stringify(slug)}
 ---
 `;

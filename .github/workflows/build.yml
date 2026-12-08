@@ -129,6 +129,9 @@ jobs:
           run_package_tests WP-10 scripts/quarantine-safety.test.mjs \
             scripts/quarantine-bad-posts.mjs src/content.config.ts src/utils/crypto-utils.ts \
             src/components/features/EncryptedPost.astro src/components/features/EncryptedContent.astro
+          run_package_tests WP-11A scripts/config-schema.test.mjs \
+            src/integration/config-schema.ts src/integration/index.ts src/integration/public-projection.ts \
+            scripts/lib/content-identity.ts scripts/lib/attachment-containment.ts
 
           if [[ -f scripts/base-path.test.mjs ]]; then
             echo "+ BASE_URL=/blog/ pnpm build"

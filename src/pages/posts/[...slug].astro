@@ -61,6 +61,8 @@ export async function getStaticPaths() {
 	// previews (including unlisted routes) keep post navigation — without it
 	// nextSlug/prevSlug stay undefined and the nav buttons lose their titles
 	// (Devin review finding, PR #111).
+	// L5-WP-11A (R7): src/pages/posts/[...slug].md.ts mirrors this exact
+	// route set, so every HTML route has a matching /posts/<slug>.md mirror.
 	const blogEntries = await getSortedPostsForRoutes();
 	return blogEntries.map((entry) => {
 		// 将 id 转换为 slug（移除扩展名）以匹配路由参数

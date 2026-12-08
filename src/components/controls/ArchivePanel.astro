@@ -6,6 +6,14 @@ import { getSortedPostsList } from "@/utils/content-utils";
 import { isDateOnly } from "@/utils/date-utils";
 import { getPostUrlBySlug, url } from "@/utils/url-utils";
 
+// ICR-OD-06 (L5-WP-11A): query-param taxonomy filtering (?tag=/?category=/
+// ?uncategorized) is retired — static taxonomies live at /categories/ and
+// /tags/. The panel keeps the prop so the archive route opts in explicitly.
+interface Props {
+	enableTaxonomyFilter?: boolean;
+}
+const { enableTaxonomyFilter = false } = Astro.props as Props;
+
 // 归档列表：全量按年分组，服务端渲染。筛选（?tag=/?category=/?uncategorized）
 // 与年份折叠由客户端脚本处理——数据本身在构建期已全部就绪。
 const sortedPostsList = await getSortedPostsList();
@@ -185,7 +193,7 @@ const foldOnFilter = collapseAllButFirst;
   }
 </style>
 
-<script is:inline define:vars={{ i18nStrings, tagsBaseUrl, categoriesBaseUrl }}>
+<script is:inline define:vars={{ i18nStrings, tagsBaseUrl, categoriesBaseUrl, enableTaxonomyFilter }}>
   class ArchivePanel extends HTMLElement {
     constructor() {
       super();
@@ -196,7 +204,12 @@ const foldOnFilter = collapseAllButFirst;
     }
 
     init() {
-      const params = new URLSearchParams(window.location.search);
+      // ICR-OD-06 (L5-WP-11A): query-param taxonomy filtering is retired.
+      // Query strings on /archive/ no longer filter the list; static
+      // taxonomies live at /categories/ and /tags/.
+      const params = enableTaxonomyFilter
+        ? new URLSearchParams(window.location.search)
+        : new URLSearchParams();
       const tags = params.has("tag") ? params.getAll("tag") : [];
       const categories = params.has("category") ? params.getAll("category") : [];
       const uncategorized = params.get("uncategorized");
