@@ -3,8 +3,6 @@ import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
 import { getContainerRenderer as getSvelteRenderer } from "@astrojs/svelte/container-renderer";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
 import { url } from "@utils/url-utils";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import sanitizeHtml from "sanitize-html";
@@ -22,7 +20,6 @@ export type FeedEntry = {
 	description: string;
 	/** 已 sanitize 的 HTML 正文，或加密文章提示文案 */
 	content: string;
-	isPasswordProtected: boolean;
 };
 
 /**
@@ -112,19 +109,9 @@ export async function renderFeedEntries(
 			updated,
 			description: post.data.description || "",
 		};
-		if (post.data.password) {
-			entries.push({
-				...base,
-				// 正文已是占位文案，摘要同样不外泄：RSS/Atom 只保留标题与日期
-				description: "",
-				content: includeContent ? i18n(I18nKey.passwordProtectedRss) : "",
-				isPasswordProtected: true,
-			});
-			continue;
-		}
 		// 摘要模式跳过正文渲染，仅保留描述，避免昂贵的 AstroContainer 开销
 		if (!includeContent) {
-			entries.push({ ...base, content: "", isPasswordProtected: false });
+			entries.push({ ...base, content: "" });
 			continue;
 		}
 		const { Content } = await render(post);
@@ -137,7 +124,6 @@ export async function renderFeedEntries(
 					allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
 				}),
 			),
-			isPasswordProtected: false,
 		});
 	}
 	return entries;

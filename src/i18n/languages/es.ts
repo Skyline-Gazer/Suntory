@@ -343,7 +343,6 @@ export const es: Translation = {
 	[Key.noSeries]: "Aún no hay series",
 
 	// Encrypted
-	[Key.postEncrypted]: "Esta entrada está cifrada",
 
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "Modo de fondo",
@@ -470,15 +469,6 @@ export const es: Translation = {
 	[Key.searchAlbums]: "Buscar álbumes...",
 
 	// Password Protection
-	[Key.passwordProtected]: "Protegido con contraseña",
-	[Key.passwordProtectedDesc]:
-		"Este contenido está protegido con contraseña. Introdúcela para verlo.",
-	[Key.passwordHint]: "Pista",
-	[Key.passwordPlaceholder]: "Introduce la contraseña",
-	[Key.passwordSubmit]: "Desbloquear",
-	[Key.passwordError]: "Contraseña incorrecta. Inténtalo de nuevo.",
-	[Key.passwordProtectedRss]:
-		"Este artículo está cifrado. Visita el sitio web para verlo.",
 
 	// Background video player
 	[Key.videoPlay]: "Reproducir vídeo de fondo",

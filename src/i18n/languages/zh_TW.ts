@@ -334,7 +334,6 @@ export const zh_TW: Translation = {
 	[Key.noSeries]: "暫無系列",
 
 	// 加密
-	[Key.postEncrypted]: "本文已加密",
 
 	// 壁紙模式
 	[Key.wallpaperMode]: "壁紙模式",
@@ -460,13 +459,6 @@ export const zh_TW: Translation = {
 	[Key.searchAlbums]: "搜尋相簿...",
 
 	// 密碼保護
-	[Key.passwordProtected]: "密碼保護",
-	[Key.passwordProtectedDesc]: "此內容已被密碼保護，請輸入密碼查看。",
-	[Key.passwordHint]: "提示",
-	[Key.passwordPlaceholder]: "請輸入密碼",
-	[Key.passwordSubmit]: "解鎖",
-	[Key.passwordError]: "密碼錯誤，請重試。",
-	[Key.passwordProtectedRss]: "本文已加密保護，請訪問網站查看。",
 
 	// 背景影片播放器
 	[Key.videoPlay]: "播放背景影片",

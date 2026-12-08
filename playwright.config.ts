@@ -7,7 +7,7 @@ export default defineConfig({
 	testDir: "src/components/features",
 	testMatch: [
 		"CodeGroupManager.spec.ts",
-		"EncryptedSurfaces.spec.ts",
+		"PublicationSurfaces.spec.ts",
 		"CoreJourneys.spec.ts",
 		"Accessibility.spec.ts",
 		"DisabledBurden.spec.ts",

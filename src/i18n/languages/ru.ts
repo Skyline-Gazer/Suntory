@@ -343,7 +343,6 @@ export const ru: Translation = {
 	[Key.noSeries]: "Пока нет серий",
 
 	// Зашифровано
-	[Key.postEncrypted]: "Эта статья зашифрована",
 
 	// Режим обоев
 	[Key.wallpaperMode]: "Режим обоев",
@@ -470,15 +469,6 @@ export const ru: Translation = {
 	[Key.searchAlbums]: "Поиск альбомов...",
 
 	// Защита паролем
-	[Key.passwordProtected]: "Защищено паролем",
-	[Key.passwordProtectedDesc]:
-		"Этот контент защищён паролем. Пожалуйста, введите пароль для просмотра.",
-	[Key.passwordHint]: "Подсказка",
-	[Key.passwordPlaceholder]: "Введите пароль",
-	[Key.passwordSubmit]: "Разблокировать",
-	[Key.passwordError]: "Неверный пароль, попробуйте снова.",
-	[Key.passwordProtectedRss]:
-		"Эта статья зашифрована. Пожалуйста, посетите сайт для просмотра.",
 
 	// Фоновый видеоплеер
 	[Key.videoPlay]: "Воспроизвести фоновое видео",

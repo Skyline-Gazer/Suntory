@@ -324,7 +324,6 @@ enum I18nKey {
 	noSeries = "noSeries",
 
 	// 加密
-	postEncrypted = "postEncrypted",
 
 	// 壁纸模式
 	wallpaperMode = "wallpaperMode",
@@ -448,13 +447,6 @@ enum I18nKey {
 	searchAlbums = "searchAlbums",
 
 	// 密码保护
-	passwordProtected = "passwordProtected",
-	passwordProtectedDesc = "passwordProtectedDesc",
-	passwordHint = "passwordHint",
-	passwordPlaceholder = "passwordPlaceholder",
-	passwordSubmit = "passwordSubmit",
-	passwordError = "passwordError",
-	passwordProtectedRss = "passwordProtectedRss",
 
 	// 背景视频播放器
 	videoPlay = "videoPlay",

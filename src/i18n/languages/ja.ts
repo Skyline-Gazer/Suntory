@@ -339,7 +339,6 @@ export const ja: Translation = {
 	[Key.noSeries]: "シリーズはありません",
 
 	// 暗号化
-	[Key.postEncrypted]: "この記事は暗号化されています",
 
 	// 壁紙モード
 	[Key.wallpaperMode]: "壁紙モード",
@@ -466,15 +465,6 @@ export const ja: Translation = {
 	[Key.searchAlbums]: "アルバムを検索...",
 
 	// パスワード保護
-	[Key.passwordProtected]: "パスワード保護",
-	[Key.passwordProtectedDesc]:
-		"このコンテンツはパスワードで保護されています。表示するにはパスワードを入力してください。",
-	[Key.passwordHint]: "ヒント",
-	[Key.passwordPlaceholder]: "パスワードを入力",
-	[Key.passwordSubmit]: "ロック解除",
-	[Key.passwordError]: "パスワードが間違っています。もう一度お試しください。",
-	[Key.passwordProtectedRss]:
-		"この記事は暗号化されています。ウェブサイトにアクセスしてご覧ください。",
 
 	// 背景動画プレイヤー
 	[Key.videoPlay]: "背景動画を再生",

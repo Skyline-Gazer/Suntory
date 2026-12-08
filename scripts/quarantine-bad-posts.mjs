@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { resolveWithinRoot } from "./lib/safe-path.ts";
 
 const POSTS_DIR = "src/content/posts";
 const QUARANTINE_DIR = "src/content/_quarantine";
@@ -48,12 +49,52 @@ function stripCode(md) {
 }
 
 function walk(dir) {
-	return fs.readdirSync(dir).flatMap((f) => {
-		const p = path.join(dir, f);
-		if (fs.statSync(p).isDirectory()) return walk(p);
-		// 收全部 .md / .mdx（顶层文件 + 子目录里的 index.md 都算）
-		return /\.mdx?$/.test(f) ? [p] : [];
+	// L5-WP-10 (P2-NEW-OD-01): symlink-safe traversal. lstatSync never follows
+	// symlinks; directory symlinks are reported and skipped, never descended.
+	return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+		const p = path.join(dir, entry.name);
+		if (entry.isSymbolicLink()) {
+			console.warn(`⚠️ Skipped symlink (content not followed): ${p}`);
+			return [];
+		}
+		if (entry.isDirectory()) return walk(p);
+		return /\.mdx?$/.test(entry.name) ? [p] : [];
 	});
+}
+
+// Legacy encryption keys (F-34 removal): fail closed and quarantine cleanly.
+function hasLegacyEncryption(data) {
+	return "password" in data || "passwordHint" in data || "encrypted" in data;
+}
+
+// Contained rename: refuses to move any file whose canonical path escapes
+// POSTS_DIR, and refuses symlinked sources (checked before inspecting).
+function quarantineFile(file) {
+	const contained = resolveWithinRoot(
+		POSTS_DIR,
+		path.relative(POSTS_DIR, file),
+	);
+	if (!contained) {
+		console.error(
+			`🚫 FAIL-CLOSED: refusing to inspect/move path outside posts root or through a symlink: ${file}`,
+		);
+		return false;
+	}
+	const target = path.resolve(QUARANTINE_DIR, path.relative(POSTS_DIR, file));
+	const containedTarget = resolveWithinRoot(
+		QUARANTINE_DIR,
+		path.relative(QUARANTINE_DIR, target),
+	);
+	if (!containedTarget) {
+		console.error(
+			`🚫 FAIL-CLOSED: quarantine target escapes quarantine root: ${target}`,
+		);
+		return false;
+	}
+	fs.mkdirSync(path.dirname(containedTarget), { recursive: true });
+	fs.renameSync(contained, containedTarget);
+	console.log(`🚫 Quarantined: ${contained} -> ${containedTarget}`);
+	return true;
 }
 
 function hasMissingImage(file) {
@@ -101,18 +142,32 @@ function hasMissingImage(file) {
 function main() {
 	const files = walk(POSTS_DIR);
 	let moved = 0;
-
 	for (const file of files) {
-		if (hasMissingImage(file)) {
-			// Windows 正反斜杠不一致，直接 replace 会失效、文件其实没挪走；用 relative + join
-			const target = path.resolve(
-				QUARANTINE_DIR,
-				path.relative(POSTS_DIR, file),
+		const contained = resolveWithinRoot(
+			POSTS_DIR,
+			path.relative(POSTS_DIR, file),
+		);
+		if (!contained) {
+			console.error(
+				`🚫 FAIL-CLOSED: refusing to inspect path outside posts root or through a symlink: ${file}`,
 			);
-			fs.mkdirSync(path.dirname(target), { recursive: true });
-			fs.renameSync(file, target);
-			console.log(`🚫 Quarantined: ${file}`);
-			moved++;
+			continue;
+		}
+		let data;
+		try {
+			data = matter(fs.readFileSync(contained, "utf8")).data;
+		} catch {
+			// hasMissingImage will re-parse and quarantine with its own diagnostic
+		}
+		if (data && hasLegacyEncryption(data)) {
+			if (quarantineFile(contained)) {
+				legacyEncrypted++;
+				moved++;
+			}
+			continue;
+		}
+		if (hasMissingImage(contained)) {
+			if (quarantineFile(contained)) moved++;
 		}
 	}
 

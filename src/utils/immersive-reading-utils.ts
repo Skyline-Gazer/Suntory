@@ -236,21 +236,6 @@ export function initImmersiveReading(): void {
 		window.addEventListener("keydown", (e) => {
 			if (e.key === "Escape") exitImmersiveReading();
 		});
-
-		// 密码解密后重建沉浸目录
-		document.addEventListener("password:decrypted", () => {
-			setTimeout(() => {
-				if (!IR.isImmersive) return;
-				IR.manager?.cleanup();
-				IR.manager = new TOCManager({
-					contentId: "immersive-toc-content",
-					indicatorId: "immersive-toc-indicator",
-					maxLevel: 3,
-					scrollOffset: 80,
-				});
-				IR.manager.attach();
-			}, 200);
-		});
 	}
 }
 

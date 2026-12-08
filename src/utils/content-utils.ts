@@ -3,10 +3,24 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils";
 
+// Canonical public discovery predicate (OD-03 / ICR-OD-16, L5-WP-10):
+// draft/private are never public; unlisted is direct-URL-only (200) but
+// excluded from every listing, feed, taxonomy, and index surface.
+// noindex still appears in on-site listings (it renders normally) but is
+// excluded from sitemap/feeds/llms/allPostMeta via the surfaces that
+// consume their own filters — see astro.config.mjs, feed-utils, llms.txt.
+export function isPubliclyListed(
+	data: { draft?: boolean; private?: boolean; unlisted?: boolean },
+	isProd: boolean,
+): boolean {
+	if (!isProd) return true;
+	return data.draft !== true && data.private !== true && data.unlisted !== true;
+}
+
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {
 	const allBlogPosts = await getCollection("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isPubliclyListed(data, import.meta.env.PROD);
 	});
 
 	const sorted = allBlogPosts.sort((a, b) => {
@@ -61,7 +75,7 @@ export async function getSortedProjects(): Promise<
 	CollectionEntry<"projects">[]
 > {
 	const allProjects = await getCollection("projects", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isPubliclyListed(data, import.meta.env.PROD);
 	});
 
 	return allProjects.sort((a, b) => {
@@ -158,7 +172,7 @@ export type Tag = {
 
 export async function getTagList(): Promise<Tag[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isPubliclyListed(data, import.meta.env.PROD);
 	});
 
 	const countMap: { [key: string]: number } = {};
@@ -185,7 +199,7 @@ export type Category = {
 
 export async function getCategoryList(): Promise<Category[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isPubliclyListed(data, import.meta.env.PROD);
 	});
 	const count: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
@@ -261,13 +275,11 @@ export async function getRelatedPosts(
 	maxCount = 5,
 ): Promise<PostForList[]> {
 	const allPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isPubliclyListed(data, import.meta.env.PROD);
 	});
 
 	// 排除自身和加密文章
-	const candidates = allPosts.filter(
-		(p) => p.id !== currentPost.id && !p.data.password,
-	);
+	const candidates = allPosts.filter((p) => p.id !== currentPost.id);
 
 	const currentTags = new Set(currentPost.data.tags || []);
 	const currentTokens = tokenizeTitle(currentPost.data.title);

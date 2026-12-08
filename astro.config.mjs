@@ -67,11 +67,17 @@ if (process.env.NODE_ENV === "development") {
 }
 
 // 密码保护页（加密文章）不进 sitemap：配置期读不到 frontmatter.password，
-// 但加密容器会渲染 data-encrypted + data-slug，构建完成后据此从 sitemap-*.xml 移除条目，
-// 与页面自身的 noindex 保持一致（issue #3）。相册（F-50）已于 WP-07 移除，
-// 不再产生受保护相册路径；consumer 遗留 public/gallery/** 由 legacyGalleryGuard 拦截。
-const ENCRYPTED_TAG =
-	/<[a-z][^>]*\bdata-encrypted="[^"]*"[^>]*\bdata-slug="[^"]*"[^>]*>|<[a-z][^>]*\bdata-slug="[^"]*"[^>]*\bdata-encrypted="[^"]*"[^>]*>/i;
+// Canonical visibility sitemap filter (L5-WP-10, OD-03/ICR-OD-16): posts flagged
+// draft/private/noindex/unlisted are excluded from sitemap-*.xml at build:done,
+// replacing the old data-encrypted regex scraper (F-34 encryption removed).
+function isHiddenFromSitemap(post) {
+	return (
+		post.data.draft === true ||
+		post.data.private === true ||
+		post.data.noindex === true ||
+		post.data.unlisted === true
+	);
+}
 
 function toRelativePath(pathname) {
 	return decodeURIComponent(pathname).replace(/^\/+|\/+$/g, "");
@@ -85,51 +91,51 @@ function sitemapRoute(pathname) {
 		: pathname;
 }
 
-function hideEncryptedFromSitemap() {
-	return {
-		name: "hide-encrypted-from-sitemap",
-		hooks: {
-			"astro:build:done": ({ dir }) => {
-				const outDir = fileURLToPath(dir);
-				const protectedPaths = new Set();
-				const walk = (current) => {
-					for (const entry of readdirSync(current, { withFileTypes: true })) {
-						const child = join(current, entry.name);
-						if (entry.isDirectory()) {
-							walk(child);
-							continue;
-						}
-						if (
-							entry.name.endsWith(".html") &&
-							ENCRYPTED_TAG.test(readFileSync(child, "utf-8"))
-						) {
-							const dirs = relative(outDir, child).split(sep).slice(0, -1);
-							const page =
-								entry.name === "index.html"
-									? dirs.join("/")
-									: [...dirs, entry.name.replace(/\.html$/, "")].join("/");
-							protectedPaths.add(toRelativePath(page));
-						}
-					}
-				};
-				walk(outDir);
-
-				for (const file of readdirSync(outDir)) {
-					if (!/^sitemap-.*\.xml$/.test(file)) continue;
-					const xmlPath = join(outDir, file);
-					const xml = readFileSync(xmlPath, "utf-8");
-					const next = xml.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
-						const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
-						if (!loc) return block;
-						const page = toRelativePath(sitemapRoute(new URL(loc).pathname));
-						return protectedPaths.has(page) ? "" : block;
-					});
-					if (next !== xml) writeFileSync(xmlPath, next);
+// Slugs of posts excluded from the sitemap by the canonical visibility
+// predicate (draft/private/noindex/unlisted). Computed at config-load time
+// by scanning frontmatter from the posts directory directly — the Astro
+// content store is not available at config scope, and a regex scraper over
+// built HTML (the old F-34-era approach) is neither canonical nor needed.
+const hiddenSitemapSlugs = (() => {
+	const postsDir = fileURLToPath(new URL("./src/content/posts", import.meta.url));
+	const hidden = new Set();
+	const scan = (dir) => {
+		for (const entry of readdirSync(dir, { withFileTypes: true })) {
+			if (entry.isSymbolicLink()) continue;
+			const child = join(dir, entry.name);
+			if (entry.isDirectory()) {
+				scan(child);
+				continue;
+			}
+			if (!/\.mdx?$/.test(entry.name)) continue;
+			try {
+				const raw = readFileSync(child, "utf-8");
+				const fm = /^---\n([\s\S]*?)\n---/.exec(raw)?.[1] ?? "";
+				const flag = (key) =>
+					new RegExp(`^${key}\\s*:\\s*true\\s*$`, "m").test(fm);
+				if (
+					flag("draft") ||
+					flag("private") ||
+					flag("noindex") ||
+					flag("unlisted")
+				) {
+					// index.md names the directory route; note endsWith would false-
+					// match files like "wp10-fixture-noindex.md" (…noindex.md), so
+					// compare against the exact basename instead.
+					const slug =
+						entry.name === "index.md" || entry.name === "index.mdx"
+							? relative(postsDir, dir)
+							: relative(postsDir, child).replace(/\.mdx?$/, "");
+					if (slug) hidden.add(slug.replaceAll("\\", "/"));
 				}
-			},
-		},
+			} catch {
+				// unreadable files fail closed later via the content schema
+			}
+		}
 	};
-}
+	scan(postsDir);
+	return hidden;
+})();
 
 const adapter = process.env.CF_WORKERS
 	? cloudflare({
@@ -312,6 +318,13 @@ export default defineConfig({
 				// 根据页面开关配置过滤sitemap
 				const url = new URL(page);
 				const pathname = sitemapRoute(url.pathname);
+				// Canonical visibility (L5-WP-10, OD-03/ICR-OD-16): posts flagged
+				// draft/private/noindex/unlisted are excluded from sitemap-*.xml.
+				// The set is computed once at config load from the content store.
+				if (pathname.startsWith("/posts/")) {
+					const slug = pathname.replace(/^\/posts\//, "").replace(/\/$/, "");
+					if (hiddenSitemapSlugs.has(slug)) return false;
+				}
 				if (pathname === "/friends/" && !siteConfig.pages.friends) {
 					return false;
 				}
@@ -340,7 +353,6 @@ export default defineConfig({
 			},
 		}),
 		legacyGalleryGuard(),
-		hideEncryptedFromSitemap(),
 		mdx(),
 	],
 	markdown: {
