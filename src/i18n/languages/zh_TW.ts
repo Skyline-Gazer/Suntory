@@ -473,4 +473,7 @@ export const zh_TW: Translation = {
 	[Key.exitImmersiveReading]: "退出沉浸閱讀",
 	[Key.tocExpand]: "展開目錄",
 	[Key.tocCollapse]: "摺疊目錄",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "跳轉至正文",
+	siteNav: "站點導覽",
 };

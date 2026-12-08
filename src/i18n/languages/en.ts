@@ -482,4 +482,7 @@ export const en: Translation = {
 	[Key.exitImmersiveReading]: "Exit Immersive Reading",
 	[Key.tocExpand]: "Expand directory",
 	[Key.tocCollapse]: "Collapse directory",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "Skip to main content",
+	siteNav: "Site",
 };

@@ -9,6 +9,8 @@ import FontSetup from "@components/features/FontSetup.astro";
 import GithubCardManager from "@components/features/GithubCardManager.astro";
 import WavesEffect from "@components/features/WavesEffect.astro";
 import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import BrowserChrome from "@/components/layout/BrowserChrome.astro";
 
 import {
@@ -528,7 +530,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
       href="#swup-container"
       class="skip-to-main sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:rounded-lg focus:bg-(--card-bg) focus:px-4 focus:py-2 focus:font-bold focus:text-(--primary) focus:shadow-lg"
     >
-      Skip to main content
+      {i18n(I18nKey.skipToMain)}
     </a>
     <!-- 首帧前按运行时壁纸模式翻转卡片透明类（布局已由 data-wallpaper-mode 属性规则接管） -->
     <script is:inline>

@@ -479,4 +479,7 @@ export const ko: Translation = {
 	[Key.exitImmersiveReading]: "몰입형 읽기 종료",
 	[Key.tocExpand]: "목차 펼치기",
 	[Key.tocCollapse]: "목차 접기",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "본문으로 건너뛰기",
+	siteNav: "사이트 탐색",
 };

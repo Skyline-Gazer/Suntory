@@ -471,4 +471,7 @@ export const zh_CN: Translation = {
 	[Key.exitImmersiveReading]: "退出沉浸阅读",
 	[Key.tocExpand]: "展开目录",
 	[Key.tocCollapse]: "折叠目录",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "跳转到正文",
+	siteNav: "站点导航",
 };

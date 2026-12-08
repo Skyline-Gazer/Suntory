@@ -284,7 +284,7 @@ export function initThemeListener(): void {
 /**
  * 同步首页标题显示（hidden 类）：首页 + banner/fullscreen 模式显示标题，其余情况隐藏。
  * SSR 按 config 默认模式渲染 hidden（默认 overlay/none 时带 hidden），而模式可运行时切换、
- * 页面也会经 Swup 切换（body.is-home 变化），因此需要按当前 mode + 是否首页重新计算。
+ * 页面导航为整页加载（Pure MPA），脚本随页面重新执行，按当前 mode + 是否首页重新计算。
  * 标题开关（user-hidden 类）独立控制，不受影响。
  */
 export function syncBannerHomeTextVisibility(): void {

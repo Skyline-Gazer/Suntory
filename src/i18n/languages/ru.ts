@@ -483,4 +483,7 @@ export const ru: Translation = {
 	[Key.exitImmersiveReading]: "Выйти из режима чтения",
 	[Key.tocExpand]: "Развернуть оглавление",
 	[Key.tocCollapse]: "Свернуть оглавление",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "Перейти к содержимому",
+	siteNav: "Навигация сайта",
 };

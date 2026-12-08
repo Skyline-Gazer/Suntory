@@ -1,4 +1,6 @@
 ---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import { Icon } from "astro-icon/components";
 import { siteConfig } from "@/config";
 import type { NavBarLink } from "@/types/config";
@@ -24,7 +26,8 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
                 <Icon name="material-symbols:close-rounded" class="text-[1.5rem]" />
             </button>
         </header>
-        <nav class="mobile-menu-list">
+        <!-- RH-28: named nav landmark for the mobile menu (desktop <nav> is hidden below lg) -->
+        <nav aria-label={i18n(I18nKey.siteNav)} class="mobile-menu-list">
             {processedLinks.map((link, index) => (
                 <div class="mobile-menu-item-root">
                     {link.children && link.children.length > 0 ? (
