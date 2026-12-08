@@ -15,6 +15,9 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import { runInNewContext } from "node:vm";
+import matter from "gray-matter";
+import { renderTocItemHTML } from "../src/utils/toc-shared.ts";
 import { downloadCover, prepareCoverOutput } from "./generate-vndb-covers.ts";
 import { inspectConfig, inspectProject } from "./lib/config-module-boundary.ts";
 import { scanEnvAccess } from "./lib/env-boundary.ts";
@@ -162,7 +165,7 @@ test("SEC-R11-04/D2/D3/D6: new-post is contained, exclusive and non-destructive"
 		assert.equal(existsSync(created), true);
 		assert.match(
 			readFileSync(created, "utf8"),
-			/^---\ntitle: 2024\/nested-post/,
+			/^---\ntitle: "2024\/nested-post"/,
 		);
 
 		const collision = run(["2024/nested-post"]);
@@ -252,7 +255,7 @@ test("SEC-R11-04/D3: concurrent creation keeps exactly one post", async () => {
 			/already exists/i,
 		);
 		const created = path.join(posts, "race-post.md");
-		assert.match(readFileSync(created, "utf8"), /^---\ntitle: race-post/);
+		assert.match(readFileSync(created, "utf8"), /^---\ntitle: "race-post"/);
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}
@@ -592,5 +595,382 @@ test("SEC-R11-02/D7: VNDB E2E keeps writes inside an owned workspace", async () 
 	} finally {
 		await new Promise((resolve) => server.close(resolve));
 		rmSync(parent, { recursive: true, force: true });
+	}
+});
+
+test("SEC-R11-04: new-post quotes YAML title/slug and blocks URL-encoded traversal", () => {
+	const root = tempRoot("new-post-yaml-enc");
+	const posts = path.join(root, "src", "content", "posts");
+	const contentDir = path.join(root, "src", "content");
+	const run = (args) =>
+		spawnSync(process.execPath, [cli, ...args], {
+			cwd: root,
+			encoding: "utf8",
+		});
+	try {
+		mkdirSync(posts, { recursive: true });
+		const sentinel = path.join(contentDir, "SENTINEL.md");
+		writeFileSync(sentinel, "USER-SENTINEL\n");
+
+		// URL-encoded traversal variants must be blocked
+		for (const payload of [
+			"..%2fSENTINEL",
+			"%2e%2e%2fSENTINEL",
+			"%2e%2e/SENTINEL",
+			"..%5cSENTINEL",
+			"%252e%252e%252fSENTINEL",
+		]) {
+			const res = run([payload]);
+			assert.notEqual(res.status, 0, `accepted encoded traversal: ${payload}`);
+			assert.equal(readFileSync(sentinel, "utf8"), "USER-SENTINEL\n");
+		}
+
+		// YAML injection payload in title must be safely quoted as a plain string
+		const yamlPayload = "hello: world";
+		const res = run([yamlPayload]);
+		assert.equal(res.status, 0, res.stderr);
+		const created = path.join(posts, `${yamlPayload}.md`);
+		const raw = readFileSync(created, "utf8");
+		assert.match(raw, /^---\ntitle: "hello: world"\n/);
+		const parsed = matter(raw);
+		assert.equal(parsed.data.title, yamlPayload);
+		assert.equal(parsed.data.slug, yamlPayload);
+
+		const percentName = "100% complete";
+		const percentResult = run([percentName]);
+		assert.equal(percentResult.status, 0, percentResult.stderr);
+		assert.equal(
+			matter(readFileSync(path.join(posts, `${percentName}.md`), "utf8")).data
+				.slug,
+			percentName,
+		);
+		assert.equal(parsed.data.draft, false);
+
+		// Multi-line YAML injection payload must not inject frontmatter keys
+		if (process.platform !== "win32") {
+			const multilinePayload = "post-name\ndraft: true";
+			const res2 = run([multilinePayload]);
+			assert.equal(res2.status, 0, res2.stderr);
+			const created2 = path.join(posts, `${multilinePayload}.md`);
+			const parsed2 = matter(readFileSync(created2, "utf8"));
+			assert.equal(parsed2.data.title, multilinePayload);
+			assert.equal(parsed2.data.draft, false);
+		}
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("SEC-R11-05a: serializeJsonLd prevents </script> breakout and about.astro uses it", async () => {
+	const schemaUtils = await import("../src/utils/schema-utils.ts");
+	assert.equal(
+		typeof schemaUtils.serializeJsonLd,
+		"function",
+		"serializeJsonLd must be exported from src/utils/schema-utils.ts",
+	);
+
+	assert.throws(() => schemaUtils.serializeJsonLd(undefined), {
+		name: "TypeError",
+		message: "JSON-LD data must be JSON serializable",
+	});
+
+	const payload = {
+		"@type": "Person",
+		name: '</script><script>alert("xss")</script><!-- -->',
+		bio: "a & b \u2028 \u2029",
+	};
+	const serialized = schemaUtils.serializeJsonLd(payload);
+	assert.equal(serialized.includes("</script>"), false);
+	assert.equal(serialized.includes("<"), false);
+	assert.equal(serialized.includes(">"), false);
+	assert.equal(serialized.includes("&"), false);
+	assert.equal(serialized.includes("\u2028"), false);
+	assert.equal(serialized.includes("\u2029"), false);
+	assert.deepEqual(JSON.parse(serialized), payload);
+
+	const aboutSource = readFileSync(
+		path.join(repoRoot, "src", "pages", "about.astro"),
+		"utf8",
+	);
+	assert.match(aboutSource, /serializeJsonLd\s*\(\s*jsonLd\s*\)/);
+	assert.doesNotMatch(aboutSource, /JSON\.stringify\s*\(\s*jsonLd\s*\)/);
+	const articleSource = readFileSync(
+		path.join(repoRoot, "src", "pages", "posts", "[...slug].astro"),
+		"utf8",
+	);
+	assert.match(articleSource, /set:html=\{serializeJsonLd\(jsonLd\)\}/);
+});
+
+test("SEC-R11-05b: Calendar renders titles as text and preserves post ID segments", () => {
+	const source = readFileSync(
+		path.join(repoRoot, "src", "components", "widget", "Calendar.astro"),
+		"utf8",
+	);
+	const renderer = source.match(
+		/^ {2}function renderPostList\([\s\S]+?^ {2}}$/m,
+	);
+	assert.ok(renderer, "expected the Calendar list renderer");
+
+	const makeElement = () => ({
+		children: [],
+		append(...nodes) {
+			this.children.push(...nodes);
+		},
+		appendChild(node) {
+			this.children.push(node);
+		},
+		set innerHTML(_) {
+			assert.fail("Post list must render titles without an HTML sink");
+		},
+	});
+	const target = {
+		replaceChildren(node) {
+			this.fragment = node;
+		},
+	};
+	const post = {
+		id: "series/c++?#",
+		title: "Title <b>literal</b>",
+		published: "2026-01-01",
+	};
+	runInNewContext(`${renderer[0]}\nrenderPostList(target, [post]);`, {
+		document: {
+			createDocumentFragment: makeElement,
+			createElement: makeElement,
+		},
+		postUrlPrefix: "/blog/posts/",
+		target,
+		post,
+	});
+
+	const [link] = target.fragment.children;
+	assert.equal(link.href, "/blog/posts/series/c++%3F%23/");
+	assert.equal(link.children[0].textContent, post.title);
+});
+
+test("SEC-R11-05c: renderTocItemHTML escapes text/attrs and rejects javascript: hrefs", () => {
+	const xssHtml = renderTocItemHTML({
+		headingId: 'sec" onclick="alert(1)',
+		href: "javascript:alert(1)",
+		depthLevel: 0,
+		badgeKind: "index",
+		badgeIndex: 1,
+		text: '<img src=x onerror="alert(1)"> & "quote"',
+		labelPrimary: true,
+	});
+	assert.equal(xssHtml.includes("javascript:"), false);
+	assert.equal(xssHtml.includes("<img"), false);
+	assert.equal(xssHtml.includes('onclick="alert(1)"'), false);
+	assert.match(xssHtml, /href="#"/);
+	assert.match(xssHtml, /&lt;img src=x onerror=&quot;alert\(1\)&quot;&gt;/);
+	assert.match(xssHtml, /data-heading-id="sec&quot; onclick=&quot;alert\(1\)"/);
+
+	const safeHtml = renderTocItemHTML({
+		headingId: "intro-1",
+		href: "#intro-1",
+		depthLevel: 1,
+		badgeKind: "dot",
+		text: "Introduction",
+		labelPrimary: true,
+	});
+	assert.match(safeHtml, /href="#intro-1"/);
+	assert.match(safeHtml, /data-heading-id="intro-1"/);
+	assert.match(safeHtml, />Introduction</);
+});
+
+test("SEC-R11-08e: .gitignore ignores .env.* variants while keeping .env.example unignored", () => {
+	const checkIgnore = (relPath) =>
+		spawnSync("git", ["check-ignore", "--no-index", relPath], {
+			cwd: repoRoot,
+			encoding: "utf8",
+		});
+
+	for (const envFile of [
+		".env",
+		".env.local",
+		".env.staging",
+		".env.production",
+		".env.development.local",
+	]) {
+		const res = checkIgnore(envFile);
+		assert.equal(
+			res.status,
+			0,
+			`${envFile} must be ignored by .gitignore (stdout=${res.stdout}, stderr=${res.stderr})`,
+		);
+	}
+
+	const exampleRes = checkIgnore(".env.example");
+	assert.notEqual(
+		exampleRes.status,
+		0,
+		".env.example must NOT be ignored by .gitignore",
+	);
+});
+
+test("SEC-R11-10a: og/[...slug].ts enforces src/public path containment and rejects symlinks", async () => {
+	const ogPath = path.join(repoRoot, "src", "pages", "og", "[...slug].ts");
+	const ogSource = readFileSync(ogPath, "utf8");
+	assert.match(
+		ogSource,
+		/resolveWorkspacePath/,
+		"og/[...slug].ts must use resolveWorkspacePath from scripts/lib/safe-path",
+	);
+	assert.match(
+		ogSource,
+		/isSafeRelativePath/,
+		"og/[...slug].ts must validate imagePath with isSafeRelativePath",
+	);
+	assert.doesNotMatch(
+		ogSource,
+		/`\.\/src\/\$\{normalized\}`/,
+		"og/[...slug].ts must not construct raw uncontained ./src/ paths",
+	);
+
+	// Execute the real resolveLocalImagePath exported from og/[...slug].ts
+	// against real temp dirs, traversal payloads, and symlinks outside src/public.
+	const { build } = await import("esbuild");
+	const built = await build({
+		entryPoints: [ogPath],
+		bundle: true,
+		format: "esm",
+		platform: "node",
+		write: false,
+		external: ["node:*"],
+		plugins: [
+			{
+				name: "stub-astro",
+				setup(b) {
+					b.onResolve(
+						{ filter: /^(astro:content|@\/|takumi-js|sharp)/ },
+						(args) => ({
+							path: args.path,
+							namespace: "stub",
+						}),
+					);
+					b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({
+						contents:
+							"export const getCollection = async () => []; export const ImageResponse = class {}; export const profileConfig = {}; export const siteConfig = {}; export const i18n = (k) => String(k); export const removeFileExtension = (s) => s; export default {};",
+						loader: "js",
+					}));
+				},
+			},
+		],
+	});
+	const modUrl = `data:text/javascript;base64,${Buffer.from(built.outputFiles[0].text).toString("base64")}`;
+	const ogMod = await import(modUrl);
+	assert.equal(typeof ogMod.resolveLocalImagePath, "function");
+
+	const workspace = tempRoot("og-containment");
+	const outside = tempRoot("og-outside");
+	try {
+		const srcAssets = path.join(workspace, "src", "assets");
+		const publicFavicon = path.join(workspace, "public", "favicon");
+		mkdirSync(srcAssets, { recursive: true });
+		mkdirSync(publicFavicon, { recursive: true });
+		const validSrc = path.join(srcAssets, "avatar.png");
+		const validPublic = path.join(publicFavicon, "icon.png");
+		const secretFile = path.join(outside, "secret.png");
+		writeFileSync(validSrc, "PNG");
+		writeFileSync(validPublic, "PNG");
+		writeFileSync(secretFile, "SECRET");
+
+		assert.equal(
+			ogMod.resolveLocalImagePath("assets/avatar.png", workspace),
+			validSrc,
+		);
+		assert.equal(
+			ogMod.resolveLocalImagePath("/favicon/icon.png", workspace),
+			validPublic,
+		);
+		for (const bad of [
+			"../secret.png",
+			"/../../etc/passwd",
+			"assets/../../secret.png",
+			"C:\\Windows\\system.ini",
+			"assets/a\0b.png",
+		]) {
+			assert.equal(
+				ogMod.resolveLocalImagePath(bad, workspace),
+				null,
+				`og resolver accepted unsafe path: ${bad}`,
+			);
+		}
+		if (canSymlink) {
+			symlinkSync(secretFile, path.join(srcAssets, "escape-src.png"));
+			symlinkSync(secretFile, path.join(publicFavicon, "escape-pub.png"));
+			assert.equal(
+				ogMod.resolveLocalImagePath("assets/escape-src.png", workspace),
+				null,
+				"og resolver accepted symlink escaping src/",
+			);
+			assert.equal(
+				ogMod.resolveLocalImagePath("/favicon/escape-pub.png", workspace),
+				null,
+				"og resolver accepted symlink escaping public/",
+			);
+		}
+	} finally {
+		rmSync(workspace, { recursive: true, force: true });
+		rmSync(outside, { recursive: true, force: true });
+	}
+});
+
+test("SEC-R11-10b: subset-fonts.ts resolves font paths strictly inside public/ and rejects traversal/symlinks", async () => {
+	const subsetSource = readFileSync(
+		path.join(repoRoot, "scripts", "subset-fonts.ts"),
+		"utf8",
+	);
+	assert.match(
+		subsetSource,
+		/resolveWorkspacePath/,
+		"subset-fonts.ts must use resolveWorkspacePath from scripts/lib/safe-path",
+	);
+	assert.match(
+		subsetSource,
+		/export function resolveFontPath/,
+		"subset-fonts.ts must export resolveFontPath for containment verification",
+	);
+
+	const subsetMod = await import("./subset-fonts.ts");
+	const workspace = tempRoot("subset-fonts");
+	const outside = tempRoot("subset-fonts-outside");
+	try {
+		const fontsDir = path.join(workspace, "public", "assets", "fonts");
+		mkdirSync(fontsDir, { recursive: true });
+		const validFont = path.join(fontsDir, "demo.woff2");
+		writeFileSync(validFont, "FAKEFONT");
+		const secretFile = path.join(outside, "secret.woff2");
+		writeFileSync(secretFile, "SECRET");
+
+		assert.equal(
+			subsetMod.resolveFontPath("/assets/fonts/demo.woff2", workspace),
+			validFont,
+		);
+		for (const bad of [
+			"/../secret.woff2",
+			"../../etc/passwd",
+			"/assets/fonts/../../../secret.woff2",
+			"C:\\Windows\\font.ttf",
+			"/assets/fonts/a\0b.woff2",
+		]) {
+			assert.equal(
+				subsetMod.resolveFontPath(bad, workspace),
+				null,
+				`accepted unsafe font path: ${bad}`,
+			);
+		}
+
+		if (canSymlink) {
+			symlinkSync(secretFile, path.join(fontsDir, "escape.woff2"));
+			assert.equal(
+				subsetMod.resolveFontPath("/assets/fonts/escape.woff2", workspace),
+				null,
+				"accepted symlinked font escaping public/",
+			);
+		}
+	} finally {
+		rmSync(workspace, { recursive: true, force: true });
+		rmSync(outside, { recursive: true, force: true });
 	}
 });
