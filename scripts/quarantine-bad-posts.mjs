@@ -161,7 +161,6 @@ function main() {
 		}
 		if (data && hasLegacyEncryption(data)) {
 			if (quarantineFile(contained)) {
-				legacyEncrypted++;
 				moved++;
 			}
 			continue;
