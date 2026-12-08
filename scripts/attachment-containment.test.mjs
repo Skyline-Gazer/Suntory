@@ -15,6 +15,7 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
+	readFileSync,
 	rmSync,
 	symlinkSync,
 	writeFileSync,
@@ -22,6 +23,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import { publishBundleAttachments } from "../src/integration/attachment-publisher.ts";
 import {
 	AttachmentError,
 	isSafeAttachmentReference,
@@ -422,5 +424,209 @@ test("NFC-equivalent destination names collide (normalization-insensitive FS)", 
 		assert.equal(result.code, "ATTACHMENT_COLLISION");
 	} finally {
 		rmSync(root, { recursive: true, force: true });
+	}
+});
+// ---------------------------------------------------------------------------
+// publishBundleAttachments (L5-WP-11C build wiring, Sourcery review PR #117):
+// enumeration, visibility mirroring, route-slug destinations, and the
+// filesystem copy contract.
+// ---------------------------------------------------------------------------
+
+function publisherTree(label) {
+	const root = mkdtempSync(path.join(tmpdir(), `suntory-pub-${label}-`));
+	const dist = mkdtempSync(path.join(tmpdir(), `suntory-dist-${label}-`));
+	return { root, dist };
+}
+
+function writeBundle(root, bundlePath, frontmatter, files = []) {
+	const dir = path.join(root, "src", "content", "posts", bundlePath);
+	mkdirSync(dir, { recursive: true });
+	writeFileSync(path.join(dir, "index.md"), `---\n${frontmatter}\n---\nbody\n`);
+	for (const [name, content] of files) {
+		const target = path.join(dir, name);
+		mkdirSync(path.dirname(target), { recursive: true });
+		writeFileSync(target, content);
+	}
+}
+
+test("published attachments land under the ROUTE slug, not the feed id", () => {
+	const { root, dist } = publisherTree("route-slug");
+	try {
+		// declared slug differs from the feed id: route is /posts/guide/,
+		// feed identity is usage-guide (the PR #117 finding).
+		writeBundle(
+			root,
+			"guide",
+			"id: usage-guide\nslug: guide\ntitle: t\npublished: 2026-01-01",
+			[["photo.png", "PNGDATA"]],
+		);
+		const result = publishBundleAttachments({
+			contentRoot: path.join(root, "src", "content", "posts"),
+			distDir: dist,
+			defaultLocale: "en",
+		});
+		assert.ok(
+			existsSync(path.join(dist, "posts", "guide", "photo.png")),
+			"destination must follow the route slug",
+		);
+		assert.ok(
+			!existsSync(path.join(dist, "posts", "usage-guide")),
+			"the feed id must not mint a destination",
+		);
+		assert.deepEqual(
+			result.published.map((p) => p.destination),
+			["posts/guide/photo.png"],
+		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
+	}
+});
+
+test("noindex/unlisted bundles publish attachments (direct-URL contract)", () => {
+	const { root, dist } = publisherTree("noindex");
+	try {
+		writeBundle(
+			root,
+			"flagged",
+			"id: flagged\ntitle: t\npublished: 2026-01-01\nnoindex: true",
+			[["media.png", "MEDIA"]],
+		);
+		const result = publishBundleAttachments({
+			contentRoot: path.join(root, "src", "content", "posts"),
+			distDir: dist,
+			defaultLocale: "en",
+		});
+		assert.ok(
+			existsSync(path.join(dist, "posts", "flagged", "media.png")),
+			"noindex posts render at their direct URL, so attachments ship",
+		);
+		assert.equal(result.published.length, 1);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
+	}
+});
+
+test("draft/private bundles copy 0 bytes", () => {
+	const { root, dist } = publisherTree("protected");
+	try {
+		writeBundle(
+			root,
+			"drafty",
+			"id: drafty\ntitle: t\npublished: 2026-01-01\ndraft: true",
+			[["secret.png", "SECRET"]],
+		);
+		writeBundle(
+			root,
+			"privy",
+			"id: privy\ntitle: t\npublished: 2026-01-01\nprivate: true",
+			[["secret2.png", "SECRET2"]],
+		);
+		const result = publishBundleAttachments({
+			contentRoot: path.join(root, "src", "content", "posts"),
+			distDir: dist,
+			defaultLocale: "en",
+		});
+		assert.equal(result.published.length, 0);
+		assert.ok(!existsSync(path.join(dist, "posts", "drafty")));
+		assert.ok(!existsSync(path.join(dist, "posts", "privy")));
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
+	}
+});
+
+test("inline YAML comments on protected flags do not leak attachments", () => {
+	const { root, dist } = publisherTree("inline-comment");
+	try {
+		// `private: true # rotated 2026` is a valid YAML boolean with an
+		// inline comment; a naive value parser would read "true # rotated
+		// 2026" and classify the post as public (PR #117 finding).
+		writeBundle(
+			root,
+			"commented",
+			"id: commented\ntitle: t\npublished: 2026-01-01\nprivate: true # rotated 2026",
+			[["leak.png", "SHOULD-NOT-SHIP"]],
+		);
+		const result = publishBundleAttachments({
+			contentRoot: path.join(root, "src", "content", "posts"),
+			distDir: dist,
+			defaultLocale: "en",
+		});
+		assert.equal(result.published.length, 0);
+		assert.ok(!existsSync(path.join(dist, "posts", "commented")));
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
+	}
+});
+
+test("locale-qualified destinations isolate same-id bundles per locale", () => {
+	const { root, dist } = publisherTree("locale");
+	try {
+		writeBundle(
+			root,
+			"my-bundle",
+			"id: my-bundle\ntitle: t\npublished: 2026-01-01\nlang: zh-CN",
+			[["photo.png", "ZH"]],
+		);
+		writeBundle(
+			root,
+			"en/my-bundle",
+			"id: my-bundle\ntitle: t\npublished: 2026-01-01\nlang: en",
+			[["photo.png", "EN"]],
+		);
+		const result = publishBundleAttachments({
+			contentRoot: path.join(root, "src", "content", "posts"),
+			distDir: dist,
+			defaultLocale: "en",
+		});
+		const zh = readFileSync(
+			path.join(dist, "posts", "zh-cn", "my-bundle", "photo.png"),
+			"utf8",
+		);
+		// Uniform locale qualification (E-R2-002 v1.1 §3): the default
+		// locale qualifies like any other, so the same-id bundles never
+		// share a destination even when filenames collide.
+		const en = readFileSync(
+			path.join(dist, "posts", "en", "my-bundle", "photo.png"),
+			"utf8",
+		);
+		assert.equal(zh, "ZH");
+		assert.equal(en, "EN");
+		assert.equal(result.published.length, 2);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
+	}
+});
+
+test("attachment never overwrites generated output (index.html)", () => {
+	const { root, dist } = publisherTree("collision");
+	try {
+		writeBundle(root, "page", "id: page\ntitle: t\npublished: 2026-01-01", [
+			["index.html", "ATTACKER-BYTES"],
+		]);
+		// Simulate the generated post page already present in dist.
+		mkdirSync(path.join(dist, "posts", "page"), { recursive: true });
+		writeFileSync(path.join(dist, "posts", "page", "index.html"), "RENDERED");
+		assert.throws(
+			() =>
+				publishBundleAttachments({
+					contentRoot: path.join(root, "src", "content", "posts"),
+					distDir: dist,
+					defaultLocale: "en",
+				}),
+			/ATTACHMENT_OUTPUT_COLLISION/,
+		);
+		assert.equal(
+			readFileSync(path.join(dist, "posts", "page", "index.html"), "utf8"),
+			"RENDERED",
+			"the rendered page must survive",
+		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
 	}
 });

@@ -178,6 +178,16 @@ export type BuildFingerprintInput = {
 	extraConfigFiles?: string[];
 	/** Content directory relative to root (default `content/posts`). */
 	contentDir?: string;
+	/**
+	 * Application source directories whose contents affect rendered output
+	 * (pages, layouts, components, styles, plugins, utils). The CI caller
+	 * passes `src` so an edit to any shipped source invalidates the
+	 * fingerprint (Devin/Sourcery review findings, PR #117: the About page's
+	 * spec collection, route templates and styles were previously unhashed).
+	 * Optional in synthetic fixtures; a configured dir that exists is hashed
+	 * with the same content rules (markdown + assets through symlinks).
+	 */
+	appSourceDirs?: string[];
 };
 
 export type BuildFingerprint = {
@@ -236,6 +246,22 @@ export function buildFingerprint(
 		const full = path.join(root, dir);
 		if (!statSync(full, { throwIfNoEntry: false })) return [];
 		return collectTree(full, dir, null);
+	});
+
+	// 3b. Application source: pages, layouts, components, styles, plugins,
+	// utils — every shipped source outside src/integration that affects
+	// rendered output (review finding, PR #117). Optional in synthetic
+	// fixtures; hashed like content with all files included.
+	const appDirs = input.appSourceDirs ?? [];
+	const appFiles = appDirs.flatMap((dir) => {
+		const full = path.join(root, dir);
+		if (!statSync(full, { throwIfNoEntry: false })) return [];
+		// src/integration is already covered by the theme digest; skip it
+		// here so no file is double-counted.
+		return collectTree(full, dir, null).filter(
+			(entry) =>
+				!themeDirs.some((themeDir) => entry.path.startsWith(`${themeDir}/`)),
+		);
 	});
 	let pkg: { name?: string; version?: string };
 	try {
@@ -335,6 +361,11 @@ export function buildFingerprint(
 			hash: hashFiles(themeFiles),
 			packageDigest: sha256(`${pkg.name ?? ""}@${pkg.version ?? ""}`),
 		},
+		appSource: {
+			dirs: appDirs,
+			fileCount: appFiles.length,
+			hash: hashFiles(appFiles),
+		},
 		templates: {
 			files: templateFiles.map((e) => `${e.path}:${e.sha256}`),
 			hash: hashFiles(templateFiles),
@@ -361,7 +392,7 @@ export function buildFingerprint(
 			publishInstant: typeof input.buildInstant === "string",
 			complete: true,
 		},
-		entries: [...contentOnly, ...assetOnly, ...themeFiles],
+		entries: [...contentOnly, ...assetOnly, ...themeFiles, ...appFiles],
 		evidence: evidenceJson,
 	};
 }

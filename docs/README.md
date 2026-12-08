@@ -12,6 +12,7 @@
 | [`deployment.md`](deployment.md) | 部署：构建管线、Vercel / Cloudflare Workers / GitHub Pages |
 | [`conventions.md`](conventions.md) | 约定：代码风格、命名、滚动性能、提交规范 |
 | [`ci.md`](ci.md) | CI：工作流矩阵、当前触发状态、测试 |
+| [`performance-baseline.md`](performance-baseline.md) | 性能基线：`Performance_Budget=B` 冻结上限、测量方法、注册的基线债务、WCAG AA pre-GA 清单 |
 | [`asset-provenance.md`](asset-provenance.md) | 资产来源与许可：第三方库、字体、演示素材的核对结果与分发闸门 |
 | [`code-groups.md`](code-groups.md) | 代码块分组语法专项（上游遗留） |
 

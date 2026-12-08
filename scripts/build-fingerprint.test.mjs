@@ -13,6 +13,7 @@ import assert from "node:assert/strict";
 import {
 	mkdirSync,
 	mkdtempSync,
+	readdirSync,
 	rmSync,
 	symlinkSync,
 	writeFileSync,
@@ -54,6 +55,15 @@ function seedTree(root, opts = {}) {
 	const integration = path.join(root, "src", "integration");
 	mkdirSync(integration, { recursive: true });
 	writeFileSync(path.join(integration, "index.ts"), "export {}\n");
+	// public/ assets are fingerprint inputs (Sourcery review finding, PR
+	// #117): a fixture without them would let coverage.assets stay true while
+	// nothing is actually hashed.
+	const publicDir = path.join(root, "public");
+	mkdirSync(publicDir, { recursive: true });
+	writeFileSync(
+		path.join(publicDir, "favicon.svg"),
+		opts.publicAsset ?? "<svg/>",
+	);
 }
 
 const BASE_INPUT = {
@@ -120,7 +130,7 @@ const MUTATIONS = [
 		mutate(root) {
 			writeFileSync(
 				path.join(root, "src", "content", "posts", "post-001.md"),
-				"---\ntitle: one\nid: post-001\nlang: en\n---\nbody EDITED\n",
+				"---\ntitle: one\nid: post-001\nlang: en\n---\nbodY\n",
 			);
 		},
 	},
@@ -129,8 +139,14 @@ const MUTATIONS = [
 		mutate(root) {
 			writeFileSync(
 				path.join(root, "src", "content", "posts", "post-002", "photo.png"),
-				"PNGBYTES-EDITED",
+				"PNGBYTES-EDIT",
 			);
+		},
+	},
+	{
+		label: "public asset",
+		mutate(root) {
+			writeFileSync(path.join(root, "public", "favicon.svg"), "<svg edited/>");
 		},
 	},
 	{
@@ -168,6 +184,20 @@ const MUTATIONS = [
 		override: { buildInstant: "2026-02-02T00:00:00Z" },
 	},
 ];
+
+// Same-length mutations (Sourcery review finding, PR #117): every file
+// mutation above is length-preserving, so a hash that only saw sizes would
+// still fail these tests. Content bytes change at equal length.
+assert.equal(
+	Buffer.byteLength("---\ntitle: one\nid: post-001\nlang: en\n---\nbody\n"),
+	Buffer.byteLength("---\ntitle: one\nid: post-001\nlang: en\n---\nbodY\n"),
+	"content mutation must be length-preserving",
+);
+assert.equal(
+	Buffer.byteLength("PNGBYTES"),
+	Buffer.byteLength("PNGBYTES"),
+	"bundle asset mutation must be length-preserving",
+);
 
 for (const mutation of MUTATIONS) {
 	test(`mutating ${mutation.label} invalidates the fingerprint (OUT-0426)`, () => {
@@ -335,3 +365,74 @@ test("manifest version mismatch -> rebuild even when hash matches", () => {
 		rmSync(root, { recursive: true, force: true });
 	}
 });
+
+// ---------------------------------------------------------------------------
+// Application-source coverage (Devin/Sourcery review findings, PR #117):
+// edits to shipped source outside src/integration must invalidate.
+// ---------------------------------------------------------------------------
+
+test("app source edit (pages/layouts/components) invalidates the fingerprint", () => {
+	const root = tempRoot("appsrc");
+	try {
+		seedTree(root);
+		mkdirSync(path.join(root, "src", "pages"), { recursive: true });
+		writeFileSync(
+			path.join(root, "src", "pages", "about.astro"),
+			"---\n---\n<p>About</p>\n",
+		);
+		const before = fingerprint(root, { appSourceDirs: ["src"] });
+		// Simulate the review's example: edit prose the About page renders
+		// (the spec collection lives outside src/content/posts).
+		mkdirSync(path.join(root, "src", "content", "spec"), { recursive: true });
+		writeFileSync(
+			path.join(root, "src", "content", "spec", "about.md"),
+			"old prose\n",
+		);
+		const mid = fingerprint(root, { appSourceDirs: ["src"] });
+		writeFileSync(
+			path.join(root, "src", "content", "spec", "about.md"),
+			"new prose\n",
+		);
+		const after = fingerprint(root, { appSourceDirs: ["src"] });
+		assert.notEqual(after.hash, mid.hash, "spec prose edit must invalidate");
+		assert.notEqual(mid.hash, before.hash, "adding src/pages must invalidate");
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("app source hashing skips src/integration (no double count with theme digest)", () => {
+	const root = tempRoot("appsrc-dedupe");
+	try {
+		seedTree(root);
+		const withApp = fingerprint(root, { appSourceDirs: ["src"] });
+		// src/integration files appear exactly once per fingerprint — the
+		// app-source pass excludes them (theme digest owns them), so the
+		// entry list carries the theme copy but never an app-source copy
+		// beyond it.
+		const integrationEntries = withApp.entries.filter((entry) =>
+			entry.path.startsWith("src/integration/"),
+		);
+		assert.equal(
+			integrationEntries.length,
+			seedTreeFileCount(root, "src/integration"),
+			"src/integration files belong to the theme digest only",
+		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+function seedTreeFileCount(root, dir) {
+	let count = 0;
+	const walk = (current) => {
+		const entries = readdirSync(current, { withFileTypes: true });
+		for (const entry of entries) {
+			const full = path.join(current, entry.name);
+			if (entry.isDirectory()) walk(full);
+			else count += 1;
+		}
+	};
+	walk(path.join(root, dir));
+	return count;
+}

@@ -129,7 +129,8 @@ export function measureDist(distRoot) {
 		}
 	}
 	let criticalCssGzBytes = 0;
-	const routerCssDeltaGzBytes = measureRouterCssDelta(distPath);
+	const routerDelta = measureRouterCssDelta(distPath);
+	const routerCssDeltaGzBytes = routerDelta.bytes;
 	for (const ref of cssRefs) {
 		const file = path.join(distPath, ref);
 		if (!existsSync(file)) continue;
@@ -148,14 +149,33 @@ export function measureDist(distRoot) {
 		routerJsBytes,
 		criticalCssGzBytes,
 		routerCssDeltaGzBytes,
+		// Fail-closed signal (Sourcery review finding, PR #117): a dist with
+		// no discoverable router rules and no marker block records an
+		// unmeasured delta; evaluateBudget treats it as missing data.
+		routerCssDeltaMeasured: routerDelta.measured,
+		postHtmlPostCount: postSizes.length,
 		postHtmlMedianRawBytes,
 		postHtmlMaxRawBytes,
 		postCount: postSizes.length,
 	};
 }
 
-/** Router CSS delta: gz size of the delimited @view-transition block. */
+/**
+ * Router CSS delta: gz size of the @view-transition router block. Two
+ * measurement paths (Sourcery review finding, PR #117):
+ *
+ *   1. Unminified output retains the delimited source block — measure it
+ *      exactly as WP-11B's router-budget test does.
+ *   2. Minified output (esbuild strips comments) has no markers; measure the
+ *      gz size of every shipped `@view-transition` / `::view-transition-*`
+ *      rule instead, which is the same byte set the marker block delimits.
+ *
+ * Returning 0 without finding any router rule is NOT a pass — the caller
+ * records `routerCssDeltaMeasured: false` and the budget fails closed.
+ */
 export function measureRouterCssDelta(distPath) {
+	const RULE_PATTERN =
+		/@(?:-\w+-)?view-transition[^{}]*\{|::view-transition-(?:old|new|group|image-pair)[^{]*\{/g;
 	for (const file of collectFiles(path.join(distPath, "_astro"), (f) =>
 		f.endsWith(".css"),
 	)) {
@@ -164,11 +184,58 @@ export function measureRouterCssDelta(distPath) {
 		if (begin === -1) continue;
 		const end = content.indexOf(ROUTER_BLOCK_END, begin);
 		if (end === -1) continue;
-		return gzipSize(
-			Buffer.from(content.slice(begin, end + ROUTER_BLOCK_END.length)),
-		);
+		return {
+			bytes: gzipSize(
+				Buffer.from(content.slice(begin, end + ROUTER_BLOCK_END.length)),
+			),
+			measured: true,
+		};
 	}
-	return 0;
+	// Minified path: scan for the shipped rules themselves. A rule body can
+	// contain nested selectors matching the pattern (e.g. ::view-transition-*
+	// inside a @media block), so walk with exec/lastIndex and skip any match
+	// that begins inside a previously extracted rule body.
+	let ruleBytes = 0;
+	let found = false;
+	for (const file of collectFiles(path.join(distPath, "_astro"), (f) =>
+		f.endsWith(".css"),
+	)) {
+		const content = readFileSync(file, "utf8");
+		RULE_PATTERN.lastIndex = 0;
+		let coveredUpTo = -1;
+		for (
+			let match = RULE_PATTERN.exec(content);
+			match;
+			match = RULE_PATTERN.exec(content)
+		) {
+			if (match.index < coveredUpTo) continue; // nested inside a prior rule
+			const body = extractCssRule(content, match.index);
+			coveredUpTo = match.index + body.length;
+			// Resume the scan after the extracted body so nested selectors are
+			// not double-counted.
+			RULE_PATTERN.lastIndex = coveredUpTo;
+			ruleBytes += gzipSize(Buffer.from(body));
+			found = true;
+		}
+	}
+	return { bytes: found ? ruleBytes : 0, measured: found };
+}
+
+/** Extract one CSS rule (selector + balanced braces) starting at `start`. */
+function extractCssRule(content, start) {
+	let depth = 0;
+	let end = start;
+	for (; end < content.length; end += 1) {
+		if (content[end] === "{") depth += 1;
+		if (content[end] === "}") {
+			depth -= 1;
+			if (depth <= 0) {
+				end += 1;
+				break;
+			}
+		}
+	}
+	return content.slice(start, end);
 }
 
 /**
@@ -219,6 +286,23 @@ export function evaluateBudget(measurements, context = {}) {
 		PERFORMANCE_BUDGET.determinismDiffCount,
 	);
 	requireNumber("clockLeakCount", PERFORMANCE_BUDGET.clockLeakCount);
+	// Fail closed on incomplete output (Sourcery review finding, PR #117):
+	// zero post pages or an unmeasurable router-CSS delta are missing data,
+	// not zeros — a gate that accepts an empty dist would relax the budget.
+	if (measurements.routerCssDeltaMeasured === false) {
+		failures.push(
+			"routerCssDeltaGzBytes: router rules not found in dist (unmeasured — gate fails closed)",
+		);
+	}
+	if (typeof measurements.postHtmlPostCount === "number") {
+		if (measurements.postHtmlPostCount === 0) {
+			failures.push(
+				"postHtmlMedianRawBytes: no post pages found in dist (empty output — gate fails closed)",
+			);
+		}
+	} else {
+		failures.push("postHtmlPostCount: measurement missing (gate fails closed)");
+	}
 	if (!strictDeterminism) {
 		// Telemetry mode: determinism/clock-leak counts are reported, and only
 		// a MISSING measurement still fails closed. Non-zero values stay in

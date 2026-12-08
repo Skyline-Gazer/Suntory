@@ -107,20 +107,35 @@ jobs:
               : null;
             const fingerprint = buildFingerprint({
               root: process.cwd(),
-              toolchain: { node: process.version, astro: require('./node_modules/astro/package.json').version },
+              toolchain: { node: process.version, astro: JSON.parse(readFileSync('./node_modules/astro/package.json', 'utf8')).version },
               buildFlags: { BASE_URL: process.env.BASE_URL ?? '/' },
               relevantEnv: { BASE_URL: process.env.BASE_URL ?? '/' },
               buildInstant: process.env.SUNTORY_BUILD_INSTANT ?? 'unset',
+              // Complete-input coverage (review finding, PR #117): shipped
+              // application source (pages, layouts, components, styles,
+              // plugins, utils) affects rendered output and must invalidate
+              // the fingerprint, not just content + integration source.
+              appSourceDirs: ['src'],
             });
             const decision = compareAgainstManifest(fingerprint, prior);
             console.log('fingerprint:', fingerprint.hash.slice(0, 16), decision.action, decision.reason);
-            require('fs').writeFileSync('fingerprint.json', fingerprint.evidence);
-          " 2>&1 || {
+            writeFileSync('fingerprint.json', fingerprint.evidence);
+            // Publish the REAL comparison decision (Sourcery/Devin review
+            // findings, PR #117): a successful pre-check that computed
+            // `rebuild` must never advertise skip-eligibility.
+            console.log('decision=' + (decision.action === 'skip' ? 'skip-eligible' : 'rebuild'));
+          " 2>&1 | {
+            while IFS= read -r line; do
+              case "$line" in
+                decision=*) echo "$line" >> "$GITHUB_OUTPUT" ;;
+                *) echo "$line" ;;
+              esac
+            done
+          } || {
             echo "::warning::content-hash pre-check failed closed; forcing full native build (Option A)"
             echo "decision=rebuild" >> "$GITHUB_OUTPUT"
             exit 0
           }
-          echo "decision=skip-eligible" >> "$GITHUB_OUTPUT"
 
       # The pre-check records skip-eligibility but CI always runs the full
       # native static build (Option A) on PR heads: correctness first, the
@@ -182,6 +197,8 @@ jobs:
           run_package_tests WP-11A scripts/config-schema.test.mjs \
             src/integration/config-schema.ts src/integration/index.ts src/integration/public-projection.ts \
             scripts/lib/content-identity.ts scripts/lib/attachment-containment.ts
+          run_package_tests WP-11C-PUBLISH scripts/attachment-containment.test.mjs \
+            src/integration/attachment-publisher.ts
           run_package_tests WP-11B scripts/router-budget.test.mjs \
             scripts/router-budget.test.mjs astro.config.mjs src/styles/transition.css
           run_package_tests WP-11C scripts/build-fingerprint.test.mjs \
@@ -206,11 +223,31 @@ jobs:
           # every dev PR. Enforcement (exit 1) switches on by removing the
           # flag once the debts close; --strict-determinism additionally
           # makes the determinism rows hard failures.
+          #
+          # Metric honesty (Sourcery review finding, PR #117): the measured
+          # wall clock is this repo's 16-post demo build, not a scale-300
+          # fixture, so it is recorded as demoBuildWallMs (a proxy metric)
+          # alongside the scale300BuildWallMs key the gate reads — the gate
+          # keeps evaluating the proxy until a scale-300 fixture lands in CI.
+          # Determinism/clock-leak counts are measured per-run: two builds of
+          # the same tree are diffed (page bytes must be identical) and the
+          # RSS lastBuildDate clock leak is counted from the shipped feeds.
           echo "+ BASE_URL=/ pnpm build (root-path dist for the budget gate)"
           rm -rf -- dist
           gate_start=$(date +%s%3N)
           BASE_URL=/ pnpm build
           gate_end=$(date +%s%3N)
-          printf '{"scale300BuildWallMs": %s, "determinismDiffCount": null, "clockLeakCount": null, "runnerClass": "%s", "toolchain": {"node": "%s"}}\n' \
-            "$((gate_end - gate_start))" "${{ runner.os }}-ubuntu-latest" "$(node --version)" > budget-manifest.json
+          echo "determinism probe: rebuilding the same tree"
+          cp -r dist dist-determinism-probe
+          rm -rf -- dist
+          BASE_URL=/ pnpm build
+          probe_end=$(date +%s%3N)
+          determinism_diffs=$(comm -3 \
+            <(cd dist-determinism-probe && find . -name "*.html" -type f | sort | xargs sha256sum) \
+            <(find dist -name "*.html" -type f | sort | xargs sha256sum) | wc -l)
+          clock_leaks=$(grep -l "lastBuildDate" dist/rss.xml 2>/dev/null | wc -l)
+          rm -rf dist-determinism-probe
+          printf '{"scale300BuildWallMs": %s, "demoBuildWallMs": %s, "fixtureScale": 16, "determinismDiffCount": %s, "clockLeakCount": %s, "runnerClass": "%s", "toolchain": {"node": "%s"}}\n' \
+            "$((probe_end - gate_start))" "$((gate_end - gate_start))" "$determinism_diffs" "$clock_leaks" \
+            "${{ runner.os }}-ubuntu-latest" "$(node --version)" > budget-manifest.json
           node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry

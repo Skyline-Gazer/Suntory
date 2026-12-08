@@ -17,6 +17,8 @@ function cleanMeasurements(overrides = {}) {
 		criticalCssGzBytes: 35_000,
 		routerJsBytes: 0,
 		routerCssDeltaGzBytes: 500,
+		routerCssDeltaMeasured: true,
+		postHtmlPostCount: 16,
 		scale300BuildWallMs: 29_000,
 		postHtmlMedianRawBytes: 45_000,
 		postHtmlMaxRawBytes: 120_000,
@@ -147,4 +149,62 @@ test("verdict records the toolchain and runner class when supplied", () => {
 	});
 	assert.equal(verdict.context.runnerClass, "ubuntu-latest-4vcpu");
 	assert.equal(verdict.context.toolchain.astro, "7.4.14");
+});
+
+// ---------------------------------------------------------------------------
+// Fail-closed completeness (Sourcery review findings, PR #117)
+// ---------------------------------------------------------------------------
+
+test("empty dist (zero post pages) fails closed instead of passing as zero", () => {
+	const verdict = failureVerdict(
+		cleanMeasurements({ postHtmlPostCount: 0, postCount: 0 }),
+	);
+	assert.ok(
+		verdict.failures.some((failure) => failure.includes("no post pages")),
+	);
+});
+
+test("unmeasured router CSS delta fails closed (no silent zero)", () => {
+	const verdict = failureVerdict(
+		cleanMeasurements({
+			routerCssDeltaGzBytes: 0,
+			routerCssDeltaMeasured: false,
+		}),
+	);
+	assert.ok(
+		verdict.failures.some((failure) => failure.includes("not found in dist")),
+	);
+});
+
+test("missing postHtmlPostCount fails closed", () => {
+	const measurements = cleanMeasurements();
+	delete measurements.postHtmlPostCount;
+	const verdict = evaluateBudget(measurements);
+	assert.equal(verdict.pass, false);
+	assert.ok(
+		verdict.failures.some((failure) => failure.includes("postHtmlPostCount")),
+	);
+});
+
+test("minified router CSS rules are measured without marker comments", async () => {
+	const { measureRouterCssDelta } = await import("./perf-budget-gate.mjs");
+	const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import(
+		"node:fs"
+	);
+	const { tmpdir } = await import("node:os");
+	const path = await import("node:path");
+	const root = mkdtempSync(path.join(tmpdir(), "suntory-gate-minified-"));
+	try {
+		mkdirSync(path.join(root, "_astro"), { recursive: true });
+		// esbuild-minified transition.css: comments stripped, rules intact.
+		writeFileSync(
+			path.join(root, "_astro", "MainGridLayout.css"),
+			"body{margin:0}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}",
+		);
+		const delta = measureRouterCssDelta(root);
+		assert.equal(delta.measured, true);
+		assert.ok(delta.bytes > 0, "minified router rules must be measured");
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
 });
