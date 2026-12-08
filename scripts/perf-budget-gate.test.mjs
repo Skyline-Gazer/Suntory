@@ -105,13 +105,11 @@ test("telemetry mode reports non-zero determinism/clock-leak without failing", (
 	assert.equal(verdict.strictDeterminism, false);
 });
 
-test("telemetry cannot mask a size-ceiling failure (exit-honesty contract)", () => {
-	// Sourcery review finding, PR #117: `--telemetry` suspends only the
-	// determinism/clock rows. A verdict failing a size ceiling must carry
-	// that failure in telemetry mode too, so the CLI's suspension check
-	// (`telemetrySuspensions.length === failures.length`) sees a
-	// non-suspended failure and exits 1. This pins the evaluateBudget half
-	// of that contract: a size failure survives into telemetry verdicts.
+test("unregistered size-ceiling failure survives every mode (exit-honesty)", () => {
+	// Sourcery review finding, PR #117: only failures matching the caller's
+	// registeredDebts keys are exempted — and the pure API (no context)
+	// exempts nothing. A size failure with no registration must fail in
+	// every mode and carry an empty registeredDebts block.
 	const verdict = evaluateBudget(
 		cleanMeasurements({
 			determinismDiffCount: 30,
@@ -120,9 +118,56 @@ test("telemetry cannot mask a size-ceiling failure (exit-honesty contract)", () 
 		}),
 		{ strictDeterminism: false },
 	);
-	assert.equal(verdict.pass, false, "size failure must fail in telemetry mode");
+	assert.equal(verdict.pass, false, "unregistered size failure must fail");
+	assert.deepEqual(verdict.registeredDebts, []);
 	assert.equal(verdict.failures.length, 1);
 	assert.match(verdict.failures[0], /criticalCssGzBytes/);
+});
+
+test("registered debts are exempted but stay visible in the verdict", () => {
+	// CI's contract (docs/performance-baseline.md "Registered baseline
+	// debt"): the three open size debts keep CI green while their fixes
+	// live in other packages' scopes — reported in verdict.registeredDebts,
+	// never silent, and unregistered failures still fail.
+	const verdict = evaluateBudget(
+		cleanMeasurements({
+			determinismDiffCount: 30,
+			clockLeakCount: 1,
+			criticalCssGzBytes: 58_549,
+			postHtmlMedianRawBytes: 257_243.5,
+		}),
+		{
+			strictDeterminism: false,
+			registeredDebts: ["criticalCssGzBytes"],
+		},
+	);
+	assert.equal(verdict.pass, false, "postHtml is not registered — still fails");
+	assert.equal(verdict.registeredDebts.length, 1);
+	assert.match(verdict.registeredDebts[0], /criticalCssGzBytes/);
+	assert.equal(verdict.failures.length, 1);
+	assert.match(verdict.failures[0], /postHtmlMedianRawBytes/);
+});
+
+test("missing data is never registrable", () => {
+	// Registered debt exemptions apply only to ceiling-exceeded failures;
+	// missing measurements and unmeasured dists always fail closed.
+	const verdict = evaluateBudget(
+		(() => {
+			const m = cleanMeasurements();
+			delete m.criticalCssGzBytes;
+			return m;
+		})(),
+		{
+			strictDeterminism: false,
+			registeredDebts: ["criticalCssGzBytes"],
+		},
+	);
+	assert.equal(verdict.pass, false);
+	assert.ok(
+		verdict.failures.some((failure) => failure.includes("missing")),
+		"the missing measurement must fail despite its key being registered",
+	);
+	assert.deepEqual(verdict.registeredDebts, []);
 });
 
 test("telemetry mode still fails closed on missing determinism data", () => {
