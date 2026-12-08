@@ -80,12 +80,90 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Restore dual Astro caches (ICR-OD-08=C)
+        if: matrix.node == 22
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          # Astro 7 native caches: the Content Layer data store
+          # (node_modules/.astro/) and generated types/sync metadata (.astro/).
+          # Restoring either must NEVER skip a build by itself — the
+          # content-hash pre-check below decides skip vs rebuild.
+          path: |
+            node_modules/.astro/
+            .astro/
+          key: astro-cache-${{ runner.os }}-${{ matrix.node }}-${{ github.sha }}
+          restore-keys: |
+            astro-cache-${{ runner.os }}-${{ matrix.node }}-
+
+      - name: Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)
+        if: matrix.node == 22
+        id: fingerprint
+        run: |
+          node --import tsx -e "
+            import { buildFingerprint, compareAgainstManifest } from './scripts/lib/build-fingerprint.ts';
+            import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+            const prior = existsSync('build-manifest.json')
+              ? JSON.parse(readFileSync('build-manifest.json', 'utf8'))
+              : null;
+            const fingerprint = buildFingerprint({
+              root: process.cwd(),
+              toolchain: { node: process.version, astro: JSON.parse(readFileSync('./node_modules/astro/package.json', 'utf8')).version },
+              buildFlags: { BASE_URL: process.env.BASE_URL ?? '/' },
+              relevantEnv: { BASE_URL: process.env.BASE_URL ?? '/' },
+              buildInstant: process.env.SUNTORY_BUILD_INSTANT ?? 'unset',
+              // Complete-input coverage (review finding, PR #117): shipped
+              // application source (pages, layouts, components, styles,
+              // plugins, utils) affects rendered output and must invalidate
+              // the fingerprint, not just content + integration source.
+              appSourceDirs: ['src'],
+            });
+            const decision = compareAgainstManifest(fingerprint, prior);
+            console.log('fingerprint:', fingerprint.hash.slice(0, 16), decision.action, decision.reason);
+            writeFileSync('fingerprint.json', fingerprint.evidence);
+            // Publish the REAL comparison decision (Sourcery/Devin review
+            // findings, PR #117): a successful pre-check that computed
+            // `rebuild` must never advertise skip-eligibility.
+            console.log('decision=' + (decision.action === 'skip' ? 'skip-eligible' : 'rebuild'));
+            // Export the instant the fingerprint actually hashed (Sourcery
+            // review finding, PR #117): when SUNTORY_BUILD_INSTANT is unset
+            // the fingerprint hashes the constant 'unset' while the build
+            // renders wall-clock stamps — two runs of one commit then share
+            // a hash despite differing rendered timestamps, so a skip could
+            // reuse output whose feed stamps differ. The consumer that skips
+            // must export this value and pass it as SUNTORY_BUILD_INSTANT to
+            // the build it skips, making the hashed instant the rendered one.
+            console.log('effective_build_instant=' + (process.env.SUNTORY_BUILD_INSTANT ?? 'unset'));
+          " 2>&1 | {
+            while IFS= read -r line; do
+              case "$line" in
+                decision=*|effective_build_instant=*) echo "$line" >> "$GITHUB_OUTPUT" ;;
+                *) echo "$line" ;;
+              esac
+            done
+          } || {
+            echo "::warning::content-hash pre-check failed closed; forcing full native build (Option A)"
+            echo "decision=rebuild" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+
+      # The pre-check records skip-eligibility but CI always runs the full
+      # native static build (Option A) on PR heads: correctness first, the
+      # dual cache still shortens it. A deployment pipeline may consume the
+      # decision to skip when fingerprint + manifest match (OUT-0425) — and
+      # when it does, it must forward `steps.fingerprint.outputs
+      # .effective_build_instant` as SUNTORY_BUILD_INSTANT to the build it
+      # skips (see the pre-check step), so the hashed instant is the
+      # rendered one.
       - name: Run Production Build
         env:
           BASE_URL: /
         run: |
           rm -rf -- dist
+          start=$(date +%s%3N)
           pnpm build
+          end=$(date +%s%3N)
+          echo "{\"scale300BuildWallMs\": $((end - start))}" > build-manifest.json
+          echo "build wall-clock: $((end - start)) ms"
 
       - name: Install Chromium for Playwright E2E tests
         if: matrix.node == 22
@@ -132,6 +210,14 @@ jobs:
           run_package_tests WP-11A scripts/config-schema.test.mjs \
             src/integration/config-schema.ts src/integration/index.ts src/integration/public-projection.ts \
             scripts/lib/content-identity.ts scripts/lib/attachment-containment.ts
+          run_package_tests WP-11C-PUBLISH scripts/attachment-containment.test.mjs \
+            src/integration/attachment-publisher.ts
+          run_package_tests WP-11B scripts/router-budget.test.mjs \
+            scripts/router-budget.test.mjs astro.config.mjs src/styles/transition.css
+          run_package_tests WP-11C scripts/build-fingerprint.test.mjs \
+            scripts/lib/build-fingerprint.ts
+          run_package_tests WP-11C-PERF scripts/perf-budget-gate.test.mjs \
+            scripts/perf-budget-gate.mjs
 
           if [[ -f scripts/base-path.test.mjs ]]; then
             echo "+ BASE_URL=/blog/ pnpm build"
@@ -140,3 +226,63 @@ jobs:
           else
             echo "WP-04 subpath build: NOT APPLICABLE; package implementation is absent"
           fi
+
+          # Performance_Budget = B gate: rebuild the root-path dist (the
+          # subpath build above replaced it), then evaluate every frozen
+          # ceiling. Runs in --telemetry mode while the registered baseline
+          # debts (critical CSS, post HTML size — see
+          # docs/performance-baseline.md "Registered baseline debt") remain
+          # open: the verdict counts stay visible in CI without blocking
+          # every dev PR. Enforcement (exit 1) switches on by removing the
+          # flag once the debts close; --strict-determinism additionally
+          # makes the determinism rows hard failures.
+          #
+          # Metric honesty (Sourcery review finding, PR #117): the measured
+          # wall clock is this repo's 16-post demo build, not a scale-300
+          # fixture, so it is recorded as demoBuildWallMs (a proxy metric)
+          # alongside the scale300BuildWallMs key the gate reads — the gate
+          # keeps evaluating the proxy until a scale-300 fixture lands in CI.
+          # Determinism/clock-leak counts are measured per-run: two builds of
+          # the same tree are diffed (page bytes must be identical) and the
+          # RSS lastBuildDate clock leak is counted from the shipped feeds.
+          echo "+ BASE_URL=/ pnpm build (root-path dist for the budget gate)"
+          rm -rf -- dist
+          gate_start=$(date +%s%3N)
+          BASE_URL=/ pnpm build
+          gate_end=$(date +%s%3N)
+          echo "determinism probe: rebuilding the same tree"
+          cp -r dist dist-determinism-probe
+          rm -rf -- dist
+          BASE_URL=/ pnpm build
+          probe_end=$(date +%s%3N)          # Per-file diff over "sha256  ./relative-path" lines: both sides run
+          # find from inside their own tree, so paths are directly comparable
+          # (a comm over the two raw listings would compare `./x` against
+          # `dist/x` and report every file as a diff). LC_ALL=C keeps the
+          # collation byte-order, which diff requires. Exit-code honesty
+          # (Devin review finding, PR #117): the workflow shell runs with
+          # `-e -o pipefail`, where `diff` exits 1 on differences and `grep`
+          # exits 1 on zero matches — both are *expected* outcomes here, not
+          # errors. awk counts without ever exiting nonzero, and the diff
+          # status is captured explicitly: 1 = differences counted, anything
+          # >1 (unreadable tree, xargs failure) aborts the step for real.
+          diff_status=0
+          determinism_diffs=$(diff \
+            <(cd dist-determinism-probe && find . -name "*.html" -type f | LC_ALL=C sort | xargs sha256sum) \
+            <(cd dist && find . -name "*.html" -type f | LC_ALL=C sort | xargs sha256sum) \
+            | awk '/^</{ n += 1 } END { print n + 0 }') || diff_status=$?
+          if [ "$diff_status" -gt 1 ]; then
+            echo "determinism inventory failed (diff exit $diff_status)"; exit 1
+          fi
+          clock_leaks=$(grep -l "lastBuildDate" dist/rss.xml 2>/dev/null | wc -l)
+          rm -rf dist-determinism-probe
+          # scale300BuildWallMs proxy: ONE demo build (gate_end - gate_start),
+          # not the probe span — gate_start→probe_end covers TWO builds (the
+          # root-path build plus the determinism probe's rebuild), which
+          # double-counted the wall clock and failed the 30 s ceiling on an
+          # 18 s build (CI run 48138889698: 37172 ms reported). The probe
+          # rebuild's own duration is recorded separately as
+          # determinismProbeWallMs for the baseline record.
+          printf '{"scale300BuildWallMs": %s, "demoBuildWallMs": %s, "determinismProbeWallMs": %s, "fixtureScale": 16, "determinismDiffCount": %s, "clockLeakCount": %s, "runnerClass": "%s", "toolchain": {"node": "%s"}}\n' \
+            "$((gate_end - gate_start))" "$((gate_end - gate_start))" "$((probe_end - gate_end))" "$determinism_diffs" "$clock_leaks" \
+            "${{ runner.os }}-ubuntu-latest" "$(node --version)" > budget-manifest.json
+          node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry

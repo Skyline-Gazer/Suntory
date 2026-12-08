@@ -33,6 +33,7 @@ import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
 import { legacyGalleryGuard } from "./scripts/lib/legacy-gallery-guard.ts";
 import { normalizeBaseUrl } from "./scripts/site-root.ts";
+import suntoryTheme from "./src/integration/index";
 import {
 	commentConfig,
 	expressiveCodeConfig,
@@ -202,6 +203,25 @@ export default defineConfig({
 	},
 
 	integrations: [
+		// suntory-theme integration (ICR-OD-05=A attachment publication wiring,
+		// L5-WP-11C): publishes leaf-bundle attachments to
+		// posts/<qualifiedId>/<reference> at astro:build:done, and enforces
+		// the site YAML schema when a consumer carries suntory.config.yaml.
+		// This repo keeps its site config in src/config/*.ts and has no
+		// suntory.config.yaml, so a resolver shim synthesizes the minimal
+		// schema-valid config from src/config (title + site lang); a consumer
+		// with a real YAML file passes its own parser instead.
+		suntoryTheme({
+			parseYaml: () => {
+				// siteConfig.lang is SITE_LANG form (zh_CN); the schema wants a
+				// lowercase BCP-47 tag (zh-cn).
+				const lang = String(siteConfig.lang).toLowerCase().replaceAll("_", "-");
+				return {
+					site: { title: siteConfig.title },
+					locales: { default: lang, supported: [lang] },
+				};
+			},
+		}),
 		icon({
 			include: {
 				"material-symbols": ["*"],

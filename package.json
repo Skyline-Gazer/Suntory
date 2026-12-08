@@ -11,7 +11,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "check": "astro check",
-    "build": "npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build --force && npx tsx scripts/prune-disabled-routes.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts",
+    "build": "npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build && npx tsx scripts/prune-disabled-routes.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts",
     "preview": "astro preview",
     "astro": "astro",
     "type-check": "tsc --noEmit --isolatedDeclarations",
@@ -91,7 +91,8 @@
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "unist-util-visit": "^5.2.0",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.170.0",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@astrojs/ts-plugin": "^1.11.0",
@@ -108,5 +109,11 @@
     "postcss-nesting": "^14.0.3",
     "rehype-callouts": "^2.2.0",
     "subset-font": "^2.9.0"
+  },
+  "exports": {
+    "./config": "./src/integration/config-schema.ts",
+    "./config/public": "./src/integration/public-projection.ts",
+    "./integration": "./src/integration/index.ts",
+    "./package.json": "./package.json"
   }
 }

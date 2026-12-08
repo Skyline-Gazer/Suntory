@@ -16,6 +16,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
+import { publishBundleAttachments } from "./attachment-publisher";
 import {
 	ConfigError,
 	type ParsedSuntoryConfig,
@@ -55,7 +56,21 @@ function readConfigFile(
 	configFile: string,
 	parseYaml: (text: string) => unknown,
 ): ParsedSuntoryConfig {
-	const raw = readFileSync(`${root}/${configFile}`, "utf8");
+	let raw: string;
+	try {
+		raw = readFileSync(`${root}/${configFile}`, "utf8");
+	} catch (error) {
+		const code = (error as NodeJS.ErrnoException).code;
+		if (code === "ENOENT") {
+			// No site YAML config in this tree: treat as absent, not corrupt.
+			// The astro.config.mjs wiring injects a resolver that synthesizes
+			// the minimal schema-valid config from src/config (review finding,
+			// PR #117 — the integration must register without a YAML file).
+			raw = "";
+		} else {
+			throw error;
+		}
+	}
 	return parseSuntoryConfig(raw, parseYaml, configFile);
 }
 
@@ -70,6 +85,10 @@ function readConfigFile(
 export default function suntoryTheme(
 	rawOptions: SuntoryThemeOptions = {},
 ): AstroIntegration {
+	// Project root captured by astro:config:setup, consumed by
+	// astro:build:done (the output dir's parent is not the project root when
+	// a custom outDir is configured). Scoped per suntoryTheme() call.
+	let buildContextRoot: string | undefined;
 	if (
 		rawOptions === null ||
 		typeof rawOptions !== "object" ||
@@ -129,6 +148,12 @@ export default function suntoryTheme(
 					});
 				}
 				const root = fileURLToPath(config.root);
+				// Captured at config time and reused by astro:build:done: the
+				// project root is the Astro root, NOT the output directory's
+				// parent — a custom `outDir` (e.g. `build/site`) would otherwise
+				// point content discovery and config loading at the wrong tree
+				// (Sourcery review finding, PR #117).
+				buildContextRoot = root;
 				const isProd = command === "build" || command === "preview";
 				const parse =
 					parseYaml ?? defaultYamlParse(fileURLToPath(import.meta.url));
@@ -172,22 +197,55 @@ export default function suntoryTheme(
 					`suntory-theme: config validated (${siteConfig.locales.supported.length} locales), server-only boundary active`,
 				);
 			},
+			"astro:build:done": ({ dir, logger }) => {
+				// ICR-OD-05=A build wiring (deferred from L5-WP-11A to keep the
+				// 11A || 11B write scopes disjoint): plan and publish Leaf Page
+				// Bundle attachments to `posts/<qualifiedId>/<reference>` under
+				// dist. Planning is pure (planBundleAttachments) and fail-closed;
+				// the publisher copies only planned files.
+				const contextRoot =
+					buildContextRoot ?? path.resolve(fileURLToPath(dir), "..");
+				const rootOverride = process.env.SUNTORY_CONTENT_ROOT;
+				const contentRoot = rootOverride
+					? path.resolve(rootOverride)
+					: path.resolve(contextRoot, "src/content/posts");
+				const distDir = fileURLToPath(dir);
+				const { config: resolved, deprecations: ignoredDeprecations } =
+					readConfigFile(
+						contextRoot,
+						configFile,
+						parseYaml ?? defaultYamlParse(fileURLToPath(import.meta.url)),
+					);
+				void ignoredDeprecations;
+				const result = publishBundleAttachments({
+					contentRoot,
+					distDir,
+					defaultLocale: resolved.locales.default,
+				});
+				logger.info(
+					`suntory-theme: attachments published=${result.published.length} deduplicated=${result.deduplicated.length} bundles=${result.bundles}`,
+				);
+			},
 		},
 	};
 }
 
 /**
- * Default YAML parser resolution. The `yaml` package is not a root
- * dependency, so it is resolved from the hoisted pnpm store relative to this
- * module; when unavailable (plain Node test processes inject their own
- * parser), the hook requires an injected parser and fails closed.
+ * Default YAML parser resolution. `yaml` is a direct dependency of this
+ * package, so normal Node package resolution applies first (works for
+ * consumers installing the exported integration under standard pnpm/npm —
+ * Sourcery review finding, PR #117); the hoisted-store candidate remains as
+ * a fallback for this repository's own build, and when both are unavailable
+ * (plain Node test processes inject their own parser) the hook requires an
+ * injected parser and fails closed.
  */
 function defaultYamlParse(moduleUrl: string): (text: string) => unknown {
 	const here = path.dirname(moduleUrl);
+	const requireFromHere = createRequire(`${here}/__proxy__.js`);
 	const candidates = [
+		"yaml",
 		`${here}/../../node_modules/.pnpm/node_modules/yaml/dist/index.js`,
 	];
-	const requireFromHere = createRequire(`${here}/__proxy__.js`);
 	for (const candidate of candidates) {
 		try {
 			const yaml = requireFromHere(candidate) as {
