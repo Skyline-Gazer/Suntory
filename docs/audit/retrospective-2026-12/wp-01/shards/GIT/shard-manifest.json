@@ -1,0 +1,113 @@
+{
+  "assigned_ids": {
+    "commits": 3309,
+    "refs": 269
+  },
+  "audit_gate": "REA-G01",
+  "audit_wp": "REA-WP-01",
+  "completed_ids": {
+    "commits": 3309,
+    "refs": 269
+  },
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "evidence_items": 3578,
+  "exceptions": [],
+  "frozen_baseline": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "inputs": [
+    {
+      "bytes": 776290,
+      "path": "evidence/git-canonical/commits.tsv",
+      "sha256": "b3d3a0dc86029d18986fac4e4fe8ac4e4f118c38a78628e7e195b2462b22b70c"
+    },
+    {
+      "bytes": 158347,
+      "path": "evidence/git-canonical/commit-stats.tsv",
+      "sha256": "6172ff6366ac3988fe3ba42c5ac14ae6c47bd31383d9c141c4e5eb1b1b0a52da"
+    },
+    {
+      "bytes": 1556056,
+      "path": "evidence/git-canonical/paths-suntory-window.tsv",
+      "sha256": "202ac56cae88d970da6515cd539cbb234f77a7d0bba9c117a816042b20da688e"
+    },
+    {
+      "bytes": 1569009,
+      "path": "evidence/git-canonical/paths-post-import-window.tsv",
+      "sha256": "5721c1863ba4de450118bab588d6345be58becb3e7ab53aac468b03211992f54"
+    },
+    {
+      "bytes": 22583,
+      "path": "evidence/git-canonical/refs.tsv",
+      "sha256": "f0a8f890acf5a7b54fb1e5a7005fdafb6a2a93521ef2d49226f291c5554b3a4e"
+    },
+    {
+      "bytes": 25955685,
+      "path": "evidence/git-canonical/ref-commit-pairs.tsv",
+      "sha256": "b7a72ce2ef203f027eec29d425a6bd307a453e5a9a6fd22e57e20f5c4bdc7663"
+    },
+    {
+      "bytes": 166,
+      "path": "evidence/git-canonical/markers.tsv",
+      "sha256": "273cd9c1c0fe4011fd9eee49d14839a234d92fe0d9d2847eca612e7dd397d83a"
+    },
+    {
+      "bytes": 139,
+      "path": "evidence/git-canonical/counts.txt",
+      "sha256": "8636df0acd82f6f622596744c8e774c8bd9601e1a9375e369267cdc988b7fd7c"
+    },
+    {
+      "bytes": 10955,
+      "path": "dispatch/expected-ids/canonical-refs.txt",
+      "sha256": "a2dd0c329bffd70c528bed8ae6048603d4e6f7ffe4a12236cfd78e9a5b0bed89"
+    },
+    {
+      "bytes": 3329,
+      "path": "dispatch/expected-ids/origin-tag-names.txt",
+      "sha256": "ce9e86162db08127af686319413344eb92709ae8037add80232675fd6277c8f9"
+    },
+    {
+      "bytes": 56,
+      "path": "dispatch/expected-ids/local-only-tags.txt",
+      "sha256": "9548db410aec6902c4b81797866c2e8c432a1c6257a495eea5c76667d1e9cfca"
+    }
+  ],
+  "lineage_primary_counts": {
+    "archive-v3": 2,
+    "docs": 163,
+    "orphan-legacy": 1265,
+    "product": 1879
+  },
+  "outputs": [
+    {
+      "bytes": 1094718,
+      "path": "shards/GIT/shard-matrix.tsv",
+      "sha256": "a8f0ee30fb4cf345a1f6ee856aa4470f34e2bb205d5dd0e3b8bced55cfdfb7aa"
+    },
+    {
+      "bytes": 25783,
+      "path": "shards/GIT/refs-matrix.tsv",
+      "sha256": "bd964063bd469af464e7972a8f48236ef028c7a51abbf3649b12d3b6b71963b0"
+    },
+    {
+      "bytes": 23163,
+      "path": "shards/GIT/expected-commits.txt",
+      "sha256": "1c6244d60655cfec9d74c75080c2e13be33ffb41e66fe405e9a1276b91b9aa4e"
+    },
+    {
+      "bytes": 1883,
+      "path": "shards/GIT/expected-refs.txt",
+      "sha256": "0e96ef25d8fe39ed211d80b9e2535f4c446ad14e72de062822a4a2b4781cdc7e"
+    },
+    {
+      "bytes": 2383433,
+      "path": "shards/GIT/shard-evidence.jsonl",
+      "sha256": "3b372a26842e71b8360029f8dc8f4f895c8ac7e407bf5dd3c1212603d5c6eaa2"
+    },
+    {
+      "bytes": 454,
+      "path": "shards/GIT/shard-summary.json",
+      "sha256": "2f408077c740b3fa8a5ad92165a1716f5e75117bca3ad4c8b58272d790421588"
+    }
+  ],
+  "owner": "principal",
+  "shard_id": "WP01-GIT"
+}

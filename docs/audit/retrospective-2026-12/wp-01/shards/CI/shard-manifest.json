@@ -1,0 +1,155 @@
+{
+  "assigned_ids": 326,
+  "audit_gate": "REA-G01",
+  "baseline": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "completed": 326,
+  "counts": {
+    "by_conclusion": {
+      "(none)": 1,
+      "cancelled": 4,
+      "failure": 20,
+      "startup_failure": 1,
+      "success": 300
+    },
+    "by_event": {
+      "dynamic": 17,
+      "pull_request": 253,
+      "push": 56
+    },
+    "by_verdict": {
+      "FAIL": 20,
+      "UNVERIFIED": 6,
+      "VERIFIED_STATIC": 300
+    },
+    "by_workflow": {
+      "Asset provenance": 33,
+      "Build and Check": 88,
+      "Code quality": 88,
+      "R2 W1 5-WP combined validation": 1,
+      "R2 W1 combined candidate validation": 2,
+      "R2 candidate verification": 89,
+      "Review closure qualification (shadow)": 6,
+      "Shirone CI": 2,
+      "github_actions in /. - Update #1761355021": 1,
+      "npm_and_yarn in / for @astrojs/cloudflare, @astrojs/rss, @astrojs/sitemap, @iconify-json/simple-icons, astro, sharp, svelte, @biomejs/biome, @playwright/test - Update #1760385584": 1,
+      "npm_and_yarn in / for @iconify-json/simple-icons, sharp, svelte, @biomejs/biome - Update #1750251104": 1,
+      "npm_and_yarn in / for @iconify-json/simple-icons, sharp, svelte, @biomejs/biome - Update #1753491766": 1,
+      "npm_and_yarn in / for @iconify-json/simple-icons, sharp, svelte, @biomejs/biome - Update #1757045151": 1,
+      "npm_and_yarn in / for @iconify-json/simple-icons, svelte, @biomejs/biome - Update #1745514101": 1,
+      "npm_and_yarn in / for marked, wrangler - Update #1745514109": 1,
+      "npm_and_yarn in / for marked, wrangler - Update #1750244025": 1,
+      "npm_and_yarn in / for marked, wrangler - Update #1753480234": 1,
+      "npm_and_yarn in / for marked, wrangler - Update #1757045167": 1,
+      "npm_and_yarn in /. - Update #1736862444": 1,
+      "npm_and_yarn in /. - Update #1741140980": 1,
+      "npm_and_yarn in /. - Update #1745513986": 1,
+      "npm_and_yarn in /. - Update #1750052099": 1,
+      "npm_and_yarn in /. - Update #1753425275": 1,
+      "npm_and_yarn in /. - Update #1757045080": 1,
+      "npm_and_yarn in /. - Update #1766937553": 1
+    }
+  },
+  "coverage": {
+    "denominator": 326,
+    "numerator": 326,
+    "unverified_for_missing_anchor": 0
+  },
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "exceptions": [
+    "No job logs or check-run details are present in the frozen snapshot; failure root causes are not independently verified.",
+    "Run 48087446927 was in_progress with no conclusion at snapshot and is UNVERIFIED.",
+    "Tested SHA 8a092dce5776dc3d618b59b5629c49fb9f20966e (runs 46496243516, 46496243535) exists in the git object database but is not reachable from any canonical ref at the snapshot; it is retained as orphan evidence.",
+    "Three runs created at 2026-12-08T14:56:38Z were updated after the cutoff but are in scope by the created_at rule."
+  ],
+  "generator": {
+    "bytes": 22576,
+    "path": "shards/CI/generate_ci_shard.py",
+    "sha256": "14a34f354d4eb9223a91b52c13153b06983afc76691df426e6c75395de28b1a7"
+  },
+  "generator_command": "python3 -I /home/ian/workspace/rea/Suntory-rea-audit/docs/audit/retrospective-2026-12/wp-01/shards/CI/generate_ci_shard.py",
+  "input_files": [
+    {
+      "bytes": 83857,
+      "path": "evidence/normalized/ci-runs.tsv",
+      "sha256": "804d2fd84e627de096f7f3c73877fec0cb954fdd500f318c049fbf4f846c5213"
+    },
+    {
+      "bytes": 152098,
+      "path": "dispatch/expected-ids/ci-runs.raw.jsonl",
+      "sha256": "a85171c18e930092678713b5b2adbf9e944b80296180019ee181917c412e6679"
+    },
+    {
+      "bytes": 776290,
+      "path": "evidence/git-canonical/commits.tsv",
+      "sha256": "7df7eea06c1a07aecddcf322e16d3a884c30c0df859f6311a3f28057dbcb450e"
+    },
+    {
+      "bytes": 1989376,
+      "path": "dispatch/expected-ids/pulls.raw.json",
+      "sha256": "f6fbfe25e26a5a7105f32ab3dfc0e6aa12d693fbcb2ac30a621ef089e559b5e3"
+    }
+  ],
+  "non_canonical_sha_runs": [
+    {
+      "conclusion": "success",
+      "head_branch": "dependabot-npm_and_yarn-minor-updates-5b37b18255",
+      "head_sha": "8a092dce5776dc3d618b59b5629c49fb9f20966e",
+      "run_id": "46496243516"
+    },
+    {
+      "conclusion": "success",
+      "head_branch": "dependabot-npm_and_yarn-minor-updates-5b37b18255",
+      "head_sha": "8a092dce5776dc3d618b59b5629c49fb9f20966e",
+      "run_id": "46496243535"
+    }
+  ],
+  "non_success_run_ids": [
+    "46264206804",
+    "47287528967",
+    "47288445750",
+    "47288983918",
+    "47328629980",
+    "47408358937",
+    "47505090795",
+    "47598761492",
+    "47628256763",
+    "47637319686",
+    "47637320345",
+    "47637570936",
+    "47643530660",
+    "47644916179",
+    "47645112493",
+    "47645220021",
+    "47656719207",
+    "47657132765",
+    "47658412591",
+    "47658648704",
+    "47728188057",
+    "47850338532",
+    "47900495413",
+    "48031239194",
+    "48086599243",
+    "48087446927"
+  ],
+  "output_files": [
+    {
+      "bytes": 76068,
+      "path": "shards/CI/shard-matrix.tsv",
+      "sha256": "c79de637aa1b9d06b5f28f44c2e53a96f358ddffa98cf5066825c2b3ec00e40f"
+    },
+    {
+      "bytes": 513057,
+      "path": "shards/CI/shard-evidence.jsonl",
+      "sha256": "0b740e5e6e962496cf8cfac315c6b4a77ee123fac4d1f7acc75e88c8a2ec5c91"
+    },
+    {
+      "bytes": 12885,
+      "path": "shards/CI/shard-report.md",
+      "sha256": "b45f0002fdd88693250de27304f1b56a850b4fb844980e076b73b0d0114befc7"
+    }
+  ],
+  "post_cutoff_run_ids": [],
+  "shard_id": "WP01-CI",
+  "source_repository": "Skyline-Gazer/Suntory",
+  "wp": "REA-WP-01"
+}

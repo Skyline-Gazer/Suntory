@@ -1,0 +1,486 @@
+{
+  "shard_id": "PR",
+  "wp": "REA-WP-01",
+  "audit_gate": "REA-G01",
+  "source_repository": "Skyline-Gazer/Suntory",
+  "baseline": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "generated_by": "build_pr_shard.py",
+  "generated_for_cutoff": "2026-12-08T14:56:40Z",
+  "assigned_ids": {
+    "PR": 87,
+    "PRR": 601,
+    "PRC": 1155,
+    "total": 1843
+  },
+  "completed": {
+    "PR": 87,
+    "PRR": 601,
+    "PRC": 1155,
+    "total": 1843
+  },
+  "verdict_counts": {
+    "UNVERIFIED": 22,
+    "VERIFIED_STATIC": 1821
+  },
+  "kind_counts": {
+    "PR": 87,
+    "PRC": 1155,
+    "PRR": 601
+  },
+  "lineage_counts": {
+    "ci-only": 87,
+    "dependency-bot": 6,
+    "docs": 131,
+    "other": 1,
+    "product": 554,
+    "research-candidate": 1064
+  },
+  "merge_in_product_lineage_counts": {
+    "NO": 1057,
+    "UNVERIFIED": 491,
+    "YES": 295
+  },
+  "inputs": [
+    {
+      "path": "dispatch/expected-ids/pulls.raw.json",
+      "sha256": "f6fbfe25e26a5a7105f32ab3dfc0e6aa12d693fbcb2ac30a621ef089e559b5e3"
+    },
+    {
+      "path": "dispatch/expected-ids/pr-reviews.raw.json",
+      "sha256": "7886d59afb38b3b74e3d7fc13e9b5e37336d49601fc8df6417a46b767686f1ee"
+    },
+    {
+      "path": "dispatch/expected-ids/pr-review-comments.raw.json",
+      "sha256": "72f1e6282b7c7affbc7420b71f150231a7d699da8a2d9cda3d51fb5a022eca89"
+    },
+    {
+      "path": "dispatch/expected-ids/origin-ls-remote.raw.txt",
+      "sha256": "0ed2c20bfeaf2d61d6276b6ad5105de18d0f91e02520a9a961bcb938fa43e178"
+    },
+    {
+      "path": "evidence/normalized/prs.tsv",
+      "sha256": "deddb3122bb5185e17d178546f395c8e6433b2a43f387f69e0b897fef3a8fb21"
+    },
+    {
+      "path": "evidence/normalized/pr-reviews.tsv",
+      "sha256": "4a6979993cc33f50d4f4f557ff402d9c2a37359a00e1319dd769201f1e21c248"
+    },
+    {
+      "path": "evidence/normalized/pr-review-comments.tsv",
+      "sha256": "70b588c1839d83e0d5fb6473e975cccebbc9495552d67d03db8ae3ede2ecd1f3"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "shards/PR/shard-matrix.tsv",
+      "sha256": "f630d1284779e0bbbf6bd10a8a67161ed164d5885ad3d31434e11ec732fee18e"
+    },
+    {
+      "path": "shards/PR/shard-evidence.jsonl",
+      "sha256": "908f0fc441f4f5db3c9520d150dc3c385635fbcb14d58023e080df4e6544021a"
+    },
+    {
+      "path": "shards/PR/shard-report.md",
+      "sha256": "fbd6d28a4161e458f1c9f34c92304459c226a683695c8ef7470f8f54ce1e0259"
+    }
+  ],
+  "manifest_path": "shards/PR/shard-manifest.json",
+  "manifest_self_digest_note": "shard-manifest.json is self-referential; its digest is omitted from outputs and is re-verified by the principal.",
+  "exceptions": {
+    "legacy_lineage": [
+      {
+        "pr": 10,
+        "root": "02b0a653142e6c04d63434ed57939fb504cda913",
+        "reason": "legacy markd3ng cross-lineage PR ref"
+      }
+    ],
+    "open_prs": [
+      88,
+      112,
+      113,
+      116
+    ],
+    "missing_head_refs": [
+      {
+        "pr": 10,
+        "head_ref": "dependabot-npm_and_yarn-patch-updates-f3186f5456",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 11,
+        "head_ref": "docs/agent-doc-system",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 12,
+        "head_ref": "fix/ci-main-triggers",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 13,
+        "head_ref": "fix/encrypted-metadata",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 14,
+        "head_ref": "chore/asset-provenance",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 25,
+        "head_ref": "dependabot-npm_and_yarn-patch-updates-dee04df81a",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 26,
+        "head_ref": "dependabot-npm_and_yarn-minor-updates-5b37b18255",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 30,
+        "head_ref": "dependabot-npm_and_yarn-patch-updates-83a1336445",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 34,
+        "head_ref": "attempt/b2-w0-gm-poc/e1796263426-6a979c22",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 35,
+        "head_ref": "attempt/b2-w0-toolchain/e1764729031-aed6e11d",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 36,
+        "head_ref": "attempt/b2-w0-toolchain/e2-aed6e11d",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 37,
+        "head_ref": "attempt/b2-w0-gm-poc/e2-6b2c7789",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 38,
+        "head_ref": "attempt/b2-w0-toolchain/e3-e3defeda",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 39,
+        "head_ref": "attempt/b2-w0-gm-poc/e4-251278c5",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 40,
+        "head_ref": "attempt/b2-w0-lockfix/e1764753812-4638fdc9",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 43,
+        "head_ref": "attempt/b2-w0-lockfix/e3-fd832237",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 45,
+        "head_ref": "agent/suntory-composer-executor/7eb93aa03864",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 46,
+        "head_ref": "docs/requirements-tdd-fault-isolation-2026-12-04",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 48,
+        "head_ref": "ci/r2-candidate-verification-2026-12-04",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 51,
+        "head_ref": "docs/case-multica-host-resource-lifecycle-20261204",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 52,
+        "head_ref": "ci/review-closure-gate",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 54,
+        "head_ref": "dependabot-npm_and_yarn-patch-updates-12cff0159a",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 57,
+        "head_ref": "ci/r2-candidate-verification-2026-12-06",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 61,
+        "head_ref": "ci/r2-scope-amendment-w1-theme-index",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 62,
+        "head_ref": "ci/r2-baseline-propagation-gate",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 65,
+        "head_ref": "dependabot-npm_and_yarn-patch-updates-91b4f57a3c",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 98,
+        "head_ref": "feat/l5-wp-03-optional-config-defaults",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 99,
+        "head_ref": "feat/l5-wp-02-plantuml-default-off",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 100,
+        "head_ref": "feat/l5-wp-01-security-hardening",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 101,
+        "head_ref": "feat/l5-wp-04-base-path-and-robots",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 102,
+        "head_ref": "feat/l5-wp-06-playwright-e2e-harness",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 103,
+        "head_ref": "docs/l5-proportionality",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 104,
+        "head_ref": "feat/l5-wp-05-placeholder-provenance",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 108,
+        "head_ref": "feat/l5-wp-07-gallery-removal",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 109,
+        "head_ref": "feat/l5-wp-08-dynamic-memos-removal",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 110,
+        "head_ref": "feat/l5-wp-09-decorative-removal",
+        "pull_head_ref_present": true
+      },
+      {
+        "pr": 111,
+        "head_ref": "feat/l5-wp-10-encryption-removal",
+        "pull_head_ref_present": true
+      }
+    ],
+    "merges_not_in_product_lineage": [
+      34,
+      37,
+      38,
+      39,
+      48,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      89,
+      90,
+      92,
+      93,
+      94,
+      95,
+      96
+    ],
+    "post_cutoff_activity": [
+      {
+        "pr": 112,
+        "updated_at": "2026-12-08T14:58:20Z",
+        "kind": "updated_at>cutoff"
+      },
+      {
+        "pr": 116,
+        "updated_at": "2026-12-08T14:58:37Z",
+        "kind": "updated_at>cutoff"
+      },
+      {
+        "pr": 112,
+        "kind": "review",
+        "id": "6243161083",
+        "time": "2026-12-08T14:58:20Z"
+      },
+      {
+        "pr": 116,
+        "kind": "review",
+        "id": "6243163391",
+        "time": "2026-12-08T14:58:27Z"
+      },
+      {
+        "pr": 112,
+        "kind": "review_comment",
+        "id": "4842713508",
+        "time": "2026-12-08T14:58:20Z"
+      },
+      {
+        "pr": 116,
+        "kind": "review_comment",
+        "id": "4842715037",
+        "time": "2026-12-08T14:58:27Z"
+      }
+    ],
+    "absent_merge_commit_sha": [
+      {
+        "pr": 10,
+        "merge_commit_sha": "e924efb174212db4d1a3984bc73d50cb66322f92"
+      },
+      {
+        "pr": 25,
+        "merge_commit_sha": "8f6b4f7a285cde256fb41d7d98a68fe06cb1b570"
+      },
+      {
+        "pr": 30,
+        "merge_commit_sha": "983b01aecad08e988d9569c3ab2cf5b3ac60ccd5"
+      },
+      {
+        "pr": 35,
+        "merge_commit_sha": "e30749aad0590c1cf008ce26eda658540be40921"
+      },
+      {
+        "pr": 36,
+        "merge_commit_sha": "35b713479337f6faea96753383f229a9b9e03efd"
+      },
+      {
+        "pr": 40,
+        "merge_commit_sha": "6cc7db15f40409f9576a140c27cecf58ab7cd5f7"
+      },
+      {
+        "pr": 43,
+        "merge_commit_sha": "49799adcbc9df7af317b24764ff4c6422b230cc9"
+      },
+      {
+        "pr": 44,
+        "merge_commit_sha": "cff1d9b1bdcfb92d133213df0d45c9a4ecba393e"
+      },
+      {
+        "pr": 45,
+        "merge_commit_sha": "76378451cf40dcc4762e52b3dfc5a889208b1647"
+      },
+      {
+        "pr": 49,
+        "merge_commit_sha": "1fbf96a9bc5eb8d0ad1c23a264f76fe2077a1d66"
+      },
+      {
+        "pr": 50,
+        "merge_commit_sha": "c8a9cee89ee85cf72daa643132fb4502adba8bbc"
+      },
+      {
+        "pr": 52,
+        "merge_commit_sha": "a91f9f3cedbdb73bcd1369a1c980e1c98bfde3fb"
+      },
+      {
+        "pr": 54,
+        "merge_commit_sha": null
+      },
+      {
+        "pr": 88,
+        "merge_commit_sha": "53e850045124a53d5e1f760ed5ec935790b43a13"
+      },
+      {
+        "pr": 91,
+        "merge_commit_sha": "e9322ddbd15804431b9af6bbf65c0481b77eae6c"
+      },
+      {
+        "pr": 97,
+        "merge_commit_sha": "140c0cbeedb36174a7f51e88b1e657cabaea3da4"
+      },
+      {
+        "pr": 105,
+        "merge_commit_sha": "17bd08d0d8a3a6fe0724df1525e74732e2d85317"
+      },
+      {
+        "pr": 106,
+        "merge_commit_sha": "99931de11c03a73fab8e237db3a1eea01fd6bf43"
+      },
+      {
+        "pr": 107,
+        "merge_commit_sha": "39bb7a0a57c87a736836532ec603b3b91dd3c8ba"
+      },
+      {
+        "pr": 112,
+        "merge_commit_sha": "9b89cd0a48df56eeb43672ceb536d1f91d0952cc"
+      },
+      {
+        "pr": 113,
+        "merge_commit_sha": "ff87ccd51eff9d93495ef048a87122bbc72186e5"
+      },
+      {
+        "pr": 116,
+        "merge_commit_sha": "558e671b362b80ecfa602fdf94b5c7283a1593f8"
+      }
+    ],
+    "git_post_cutoff_merges_absent_from_snapshot": [
+      {
+        "pr": 112,
+        "merge_commit_sha": "c005c5bd5e574bf84d28cebd297f06da072f0a55",
+        "committed_at": "2026-12-08T23:10:51+08:00",
+        "note": "post-cutoff merge on live origin/dev; frozen API snapshot says open"
+      },
+      {
+        "pr": 113,
+        "merge_commit_sha": "e0e7868ee4dde2021a8fdd8922b96e06302ea591",
+        "committed_at": "2026-12-08T23:11:13+08:00",
+        "note": "post-cutoff merge on live origin/dev; frozen API snapshot says open"
+      }
+    ]
+  },
+  "limitations": [
+    "merge_commit_sha object existence and ancestry verified against live read-only git at /home/ian/workspace/Suntory; frozen product refs are HEAD/dev=B and main=9df2a1a2 (ancestor of B).",
+    "Live origin/dev advanced after the cutoff; post-cutoff merges of #112/#113 are flagged and are not used as baseline verdicts.",
+    "37 source head branches are absent from the frozen origin refs; every PR head SHA remains resolvable via refs/pull/<n>/head and as a commit object.",
+    "authority_ref is a deterministic heuristic over title/body; full candidate refs are not expanded in the matrix.",
+    "PRR/PRC rows inherit parent PR lineage, authority, merge SHA and merge-lineage status.",
+    "PR conversation comments (issue comments on PRs) are out of this shard's assigned ID set."
+  ]
+}

@@ -1,0 +1,100 @@
+[
+{
+  "name": "cat-file-B-commit",
+  "command": "git cat-file -e 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd^{commit}",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}
+,
+{
+  "name": "cat-file-B-type",
+  "command": "git cat-file -t 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "commit\n",
+  "stderr": ""
+}
+,
+{
+  "name": "rev-parse-HEAD",
+  "command": "git rev-parse HEAD",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd\n",
+  "stderr": ""
+}
+,
+{
+  "name": "rev-parse-B-tree",
+  "command": "git rev-parse 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd^{tree}",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "9a91e06e1928f55a2088b42f379e4abb22a133a6\n",
+  "stderr": ""
+}
+,
+{
+  "name": "diff-stat-B-HEAD",
+  "command": "git diff --stat 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd HEAD",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}
+,
+{
+  "name": "diff-name-status-B-HEAD",
+  "command": "git diff --name-status 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd HEAD",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}
+,
+{
+  "name": "diff-exit-code-B-HEAD",
+  "command": "git diff --exit-code 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd HEAD",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}
+,
+{
+  "name": "diff-exit-code",
+  "command": "git diff --exit-code",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}
+,
+{
+  "name": "diff-cached-exit-code",
+  "command": "git diff --cached --exit-code",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}
+,
+{
+  "name": "status-porcelain",
+  "command": "git status --porcelain=v1 --untracked-files=all",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "?? docs/audit/retrospective-2026-12/wp-01/dispatch/freeze.json\n?? docs/audit/retrospective-2026-12/wp-01/dispatch/isolation-before-audit.json\n?? docs/audit/retrospective-2026-12/wp-01/dispatch/isolation-before-source.json\n?? docs/audit/retrospective-2026-12/wp-01/dispatch/isolation-before-source.md\n?? docs/audit/retrospective-2026-12/wp-01/scripts/isolation-check.sh\n",
+  "stderr": ""
+}
+,
+{
+  "name": "clean-ndx-report-only",
+  "command": "git clean -ndx",
+  "cwd": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "exit_code": 0,
+  "stdout": "Would remove docs/audit/\n",
+  "stderr": ""
+}
+]

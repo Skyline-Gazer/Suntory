@@ -1,0 +1,80 @@
+{
+  "shard_id": "WP01-ISSUE",
+  "wp": "REA-WP-01",
+  "audit_gate": "REA-G01",
+  "baseline": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "cutoff": "2026-12-08T14:56:40Z",
+  "source_repository": "Skyline-Gazer/Suntory",
+  "assigned_ids": {
+    "ISS": 29,
+    "ISC": 571,
+    "total": 600
+  },
+  "completed": {
+    "ISS": 29,
+    "ISC": 571,
+    "evidence_items": 600,
+    "total": 600
+  },
+  "inputs": [
+    {
+      "path": "dispatch/expected-ids/issues-all.raw.json.gz",
+      "sha256": "2dd3fe139b2bf1e9b6103eead3e2f3016c9a4309134df6b771088e8b2bc03129",
+      "bytes": 271120
+    },
+    {
+      "path": "dispatch/expected-ids/issue-comments.raw.json.gz",
+      "sha256": "2603bda4819bb2b5d2b534462fd9915d48d4a86a5ef85cc7a42a82dd27a5d487",
+      "bytes": 1208433
+    },
+    {
+      "path": "evidence/normalized/issues.tsv",
+      "sha256": "1bb3dea15f751f9994b7859de60f4ba2756756e864664056081614ff2cf262f5",
+      "bytes": 5563
+    },
+    {
+      "path": "evidence/normalized/issue-comments.tsv",
+      "sha256": "5ef81014cbeb331c750cf52f88419197184afcfb1f75f7202ff59f5ac32920f0",
+      "bytes": 131935
+    }
+  ],
+  "outputs": [
+    {
+      "path": "shards/ISSUE/shard-matrix.tsv",
+      "sha256": "dbc8ac8b60ccecc842487b15a491c335a4a11fe0c076f624f64748f2fb33f617",
+      "bytes": 114258
+    },
+    {
+      "path": "shards/ISSUE/shard-evidence.jsonl",
+      "sha256": "51caa1f092ac600fc1350f6af5adcd16a65701f2a9d08408a558e4d021120af7",
+      "bytes": 519544
+    },
+    {
+      "path": "shards/ISSUE/shard-report.md",
+      "sha256": "da1fa1480d85aec3123aee8752a8c1f084a1f49ec184b4f277bdceb6598aa978",
+      "bytes": 32701
+    },
+    {
+      "path": "shards/ISSUE/analysis-summary.json",
+      "sha256": "8c3a3ef16323a313886b9c5deb495b9d01bb3c3334f8a668d2fd4d8ad21c7411",
+      "bytes": 58976
+    },
+    {
+      "path": "shards/ISSUE/build_shard.py",
+      "sha256": "4f92f62b7eb803900b091d4195dec9fafd2b49e7bf40edb28244771f8533557e",
+      "bytes": 40666
+    }
+  ],
+  "exceptions": [
+    {
+      "type": "ERRATA_ID_NOT_IN_ISSUE15_THREAD",
+      "ids": [
+        "E5",
+        "E7"
+      ],
+      "detail": "not referenced in the issue #15 thread; E7 is defined in issue #3"
+    }
+  ],
+  "generated_by": "shards/ISSUE/build_shard.py",
+  "command": "python3 shards/ISSUE/build_shard.py"
+}

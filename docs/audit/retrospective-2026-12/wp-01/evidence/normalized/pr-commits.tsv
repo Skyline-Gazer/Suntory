@@ -1,0 +1,390 @@
+pr	sha	subject
+10	ec4c2a3e5f6b15c98f3344de563c90c6e3df2ad7	chore(deps): bump the patch-updates group with 4 updates
+11	295b36950c8dc77cc0abf11351c5f74cc4c2fe2e	docs: build Suntory agent documentation system
+11	31df58d14e9c6ecfe409ae31ec9c3fba4bd19e4f	docs: fix review findings and factual errors
+12	ccacd1fc6446ec5769af8d70423ef6753e2da566	fix(ci): run build and biome on main and add a real doc link check
+13	a3538a78050680459d8c89be67028e259ce0fc2c	fix(security): keep encrypted content out of sitemap and derived metadata (#3)
+14	5794122a195aba72a647ea9bbca8f44f0abd22e0	chore(assets): remove unlicensed third-party assets and record provenance (#6)
+25	1a381c76abe9b5b9b3664f2e4a9b62dcf7b48ad5	chore(deps): bump the patch-updates group with 3 updates
+26	ce9c5f831ab76308296b7feba259b5ca20d9887e	chore(deps): bump the minor-updates group across 1 directory with 2 updates
+27	dddd2943147443731f09282a608b3de83ae614e7	fix(security): contain script writes and block accidental publish
+27	aa254f15a35772024fbf2f794a3e4a3ec9d31a0a	fix(security): harden AUTH-08 containment and verification
+27	24a3dc74efbef33209d1d2d1ba2e86e80ad29700	fix(security): anchor containment to workspace and close AST false passes
+27	552b4f234005972b656623e213de709985432ce0	fix(security): validate cover output before mkdir and drop env prefilter
+30	1fb04312d776714cc13c7c9f255a225fc87fa25b	chore(deps): bump the patch-updates group across 1 directory with 4 updates
+34	b88dec1b009d453fbc738bfac92763d39f4a0e88	chore(gm-poc): seed governance scripts + BLK-07 evidence (checkpoint e1)
+34	2a036bc17fd5d1db0e0f066a3c71c9f311f2b803	evidence(gm-poc): BLK-07/08/10 negative controls, checkpoint v2, legacy audit (e1 complete)
+35	e1a1182dc5f8faba9a0aa87e408b22d481f30253	feat(poc): add B2-W0 shared PoC verification toolchain
+36	e1a1182dc5f8faba9a0aa87e408b22d481f30253	feat(poc): add B2-W0 shared PoC verification toolchain
+36	7ba4379b1ae2ad4df64d96e8ab90d23f9e97bc9e	fix(poc): B2-W0-TOOLCHAIN epoch-2 — remediate Tier-2 F1–F8
+36	85a331109d85f7efe57c5b42b9c8b6b3d452c0fd	chore(poc): epoch-2 checkpoints, SHA256SUMS, selftest evidence
+36	c2b08e7d7a4f732e3dac0d42362174a622e851a4	fix(poc): correct SHA256SUMS paths for toolchain verification
+37	94c97e2015205879c574ba50c7080787e4a10e58	evidence(gm-poc): Epoch 2 rework — F1 ruleset fixes, v2 governance/checkpoint validators, F7 deliverables
+38	e1a1182dc5f8faba9a0aa87e408b22d481f30253	feat(poc): add B2-W0 shared PoC verification toolchain
+38	7ba4379b1ae2ad4df64d96e8ab90d23f9e97bc9e	fix(poc): B2-W0-TOOLCHAIN epoch-2 — remediate Tier-2 F1–F8
+38	85a331109d85f7efe57c5b42b9c8b6b3d452c0fd	chore(poc): epoch-2 checkpoints, SHA256SUMS, selftest evidence
+38	c2b08e7d7a4f732e3dac0d42362174a622e851a4	fix(poc): correct SHA256SUMS paths for toolchain verification
+38	b4051d41c3127701be5951ced9cf8dfd6b215897	fix(toolchain): epoch-3 recovery for R1–R4 (N7, RC-11, feed, parity)
+39	94c97e2015205879c574ba50c7080787e4a10e58	evidence(gm-poc): Epoch 2 rework — F1 ruleset fixes, v2 governance/checkpoint validators, F7 deliverables
+39	d46d40e303e63383184d11fca07335c8c27ef3c2	evidence(gm-poc): Epoch 3 final bounded recovery — F3/F4/F5/F7 cleared (fence_epoch=3)
+39	3a1b7ea194d7fa55b3c54438a4482a3179361d7d	evidence(gm-poc): Epoch 4 owner-authorized directed repair — R1-R3 + BLK-08 sandbox qualification (fence_epoch=4)
+39	e6188087af5bf95f294a6ccd221dc3773e4d024a	evidence(gm-poc): e4 addendum — delivery PR#39 record + final checkpoint + SHA256SUMS refresh
+40	e097bcb2961ee4e36857dbc36a3ec079f57d61bc	fix(toolchain): harden checkpoint lock acquire/release (B2-W0-LOCKFIX)
+40	f60cb8a42ac44a91f98b9c1ca31a91a603b1dbfb	chore(toolchain): pin cp-lockfix checkpoint SHA after N7 verify
+40	5055ec61f8ccf927071876e4d360f9e705e800f5	fix(toolchain): remediate checkpoint lock P1/P2 (B2-W0-LOCKFIX)
+40	67a34d44a781f9e23b85c0882b3b941d992e96cd	chore(toolchain): pin lockfix checkpoint after remediation N7 verify
+40	41d048369455aa840fcf07d26978d91135f70d32	fix(toolchain): flock checkpoint lock remediation R2 (D1/D2/R1/R2)
+40	fb05f12ce28c4661c95e63141d2dc40faa75cf5b	chore(toolchain): pin lockfix R2 checkpoint after N7 verify
+40	24501d51700877ab34ee8f102deae2e320c2aa04	fix(toolchain): checkpoint lock flock retry remediation R3 (D1)
+40	cc0afa415cb601651456ecf09b9debca670c503c	chore(toolchain): pin lockfix R3 checkpoint after N7 verify
+40	b97b54fe8f0f36f3aeeb56cc0fde3a2563886309	fix(toolchain): stable-inode persistent flock + strict safe-integer epochs (R4 closeout)
+40	63eae7b9c194954cf1fdb9c8dbd96f979c722399	chore(toolchain): pin lockfix R4 closeout checkpoint after selftest
+43	e097bcb2961ee4e36857dbc36a3ec079f57d61bc	fix(toolchain): harden checkpoint lock acquire/release (B2-W0-LOCKFIX)
+43	f60cb8a42ac44a91f98b9c1ca31a91a603b1dbfb	chore(toolchain): pin cp-lockfix checkpoint SHA after N7 verify
+43	5055ec61f8ccf927071876e4d360f9e705e800f5	fix(toolchain): remediate checkpoint lock P1/P2 (B2-W0-LOCKFIX)
+43	67a34d44a781f9e23b85c0882b3b941d992e96cd	chore(toolchain): pin lockfix checkpoint after remediation N7 verify
+43	41d048369455aa840fcf07d26978d91135f70d32	fix(toolchain): flock checkpoint lock remediation R2 (D1/D2/R1/R2)
+43	fb05f12ce28c4661c95e63141d2dc40faa75cf5b	chore(toolchain): pin lockfix R2 checkpoint after N7 verify
+43	24501d51700877ab34ee8f102deae2e320c2aa04	fix(toolchain): checkpoint lock flock retry remediation R3 (D1)
+43	cc0afa415cb601651456ecf09b9debca670c503c	chore(toolchain): pin lockfix R3 checkpoint after N7 verify
+43	b97b54fe8f0f36f3aeeb56cc0fde3a2563886309	fix(toolchain): stable-inode persistent flock + strict safe-integer epochs (R4 closeout)
+43	63eae7b9c194954cf1fdb9c8dbd96f979c722399	chore(toolchain): pin lockfix R4 closeout checkpoint after selftest
+43	1c03b259865873c46d51e4c9f1963b333233bea3	fix(toolchain): R5 LOCKFIX closeout (release, token, modes)
+43	1095dcbda8ed830a75efba24f1122649161fd0d9	chore(toolchain): pin lockfix R5 checkpoint after N7 verify
+43	1f1aded398acdfc12ea11c0750f289d1c8818937	fix(toolchain): R6 LOCKFIX mechanism closeout (atomic write, N7 branches, flock errno)
+43	e7a9214283765071cc8de18b829abb8fed3678b2	chore(toolchain): pin lockfix R6 checkpoint after N7 verify
+44	6b9cce66227847b446b8e6cc1e6d39b33c692e73	docs(review): add 00_Abstract.md
+44	f41851cacb1350d6ce75302771d5e3d1b41193c4	docs(review): add 01_Suntory_Product.md
+44	9584887f83e920761ebea4f258eaf9e5885b6eae	docs(review): add 02_Multica_Use_Cases.md
+44	bc5a3b290e23d3cd26731eae67bce060870cd3c2	docs(review): add 03_Execution_History.md
+44	5b83072293f683a6f64e61bb33dfedbaf57438c8	docs(review): add 04_Multica_Case_Study.md
+44	ff4894e7e992a41925fe38bcc50083cfca6cc0e1	docs(review): add 05_Suntory_Case_Study.md
+44	9c06592c750638d5a57b7ba192b9f2a68da34603	docs(review): add 06_LOCKFIX_Forensics.md
+44	447a1696d3ff219511827882514162848708c6f6	docs(review): add 07_Prior_Art.md
+44	9f3fe00eb015de0e657339b97f1f7a974ce2e664	docs(review): add 08_V3_Architecture.md
+44	8e2e12b8be1fa346e5bed974c5675a203429459c	docs(review): add 09_Quality_Architecture.md
+44	350e6c16b3be5aeb0295b94d1a4d56e66a14a95f	docs(review): add 10_Role_Skills.md
+44	2ff8de24d3d908177efd68e9c4dd227e4d429353	docs(review): add 11_Multica_Native_Deployment.md
+44	cd51a78a36953462aeb78b384154ea87f83f5fbc	docs(review): add 12_Multica_MCP.md
+44	d0ed80a0ac6e980763e9ed8839b91eccabdee63c	docs(review): add 13_Cutover_and_Implementation.md
+44	587fe7d04d54714a26b39f7f10fded2dc544d204	docs(review): add 14_Benchmark_and_Metrics.md
+44	a9ae45e5b6b82b11e0845e1e0f522e26b1ee7229	docs(review): add 15_Review_and_References.md
+44	ee741f2cc562bbd12000bfabea30ea1d529ebce1	docs(review): add 17_PR_Review_Operations.md
+44	9629a140221e5d7c37ff47d3a80d3c1bc1e6a2d3	docs(review): index original case and decision evidence
+44	1eee52aa0706c3e039ec9dbbe5942ee3c5266564	docs(review): index PR review operations proposal
+44	5a93087189797046f1a9f6da592c60769925662c	docs(review): propose bounded PR feedback escalation policy
+44	cabd2ac61b4e393a6165fe582e6ff1f30abc2d60	docs(review): address Abstract P0 challenges and expose pilot exit criteria
+44	369a2730a704354e1bf2fb27197dfc1bbfb8c8fe	docs(review): reconcile W0 and challenge lock necessity, N5 and enforceable gates
+44	0530e8d84f114ddb25254c0bd8f81236a780b86d	docs(review): add short audit entry and raw authority references
+44	e00d72512d3fc453d6894393b633c379bd9b9a85	docs(review): address Sourcery runbook, cutover, review race and table findings
+44	600afde6ff0915ba71055ec14bddca31d1e7df70	docs(review): clarify temporary report scope and refresh immutable raw references
+44	3b9ade52431a3510961431548707d63eb8dbe20a	docs(review): defer adapter security findings to Multica-MCP issue 4
+44	8f95d757d6271292afeab2e67255ecbb0f8675cf	docs(review): record Owner scope decision for deferred MCP hardening
+45	df2d8eea3f338c7dd46215e8fce672ef29653487	docs(v3-prep): Track A role skills, governance, and pstack license manifest
+45	d583a88d2aff7a3bbc664f4d16d26753d2a97236	fix(docs): remediate THEB-46 Track A Sourcery findings (8/8)
+46	5ba6536b2575ad63642ae9fc0573751914fd08b8	docs: require precise task contracts and TDD; record N7 architecture lesson
+46	a121c8b88b533312022b352a734121c2dcb3d906	docs: address review findings on dispatch, authority and case study
+46	51493452b1c2b46e46928f0816e3f7112349c4cb	docs: clarify approval authority and index historical case separately
+48	270f08ed3400cc43c933d5f68f109a81e797f418	ci: add isolated R2 candidate regression and path checks
+49	7e7226d24940ba74327ddcb7a8aabf3d3c52c094	test(ci): synthetic negative control for THEB-40; never merge
+50	ca283956024f4592995e0d83d2ef30b0c98ebb8e	test(ci): synthetic positive control for THEB-42; never merge
+51	24d1f04a7ef9e64f0eca37000715d4e1b0664eca	docs(case-study): record Multica host quota and dependency lifecycle incident
+51	e69f0326feace06cc73eee63aa5f2732e63ee5b2	docs(case-studies): address Sourcery review findings on host lifecycle study
+51	52ea1842f831ce3e185b61b2055c58888e9e8f67	Merge branch 'dev' into docs/case-multica-host-resource-lifecycle-20261204
+52	3db4a57c0e67bf23037a068d354618d65e668fde	test(ci): freeze review closure evidence cases
+52	aaf724db3bda20735b2f5560a3797f028ad96e5b	feat(ci): evaluate bot review evidence fail closed
+52	17e7b2e1a603f8e3b748284b79622339f22ff222	ci: collect real review evidence in read-only qualification workflow
+52	f799629cadc61a74d24293654d7e6b1838472669	fix(ci): address first review round and isolate trusted observation
+54	c95256eabfe7b79a258dc2ccb57ed1ae87b273b3	chore(deps): bump the patch-updates group across 1 directory with 9 updates
+55	0efb75a7b04f727fbe1be9210e266ce9950bad0e	feat(poc): implement W1 taxonomy, feed URN, and legacy checks
+55	8b52dcc9e75c42ead381e34cd6fb11eaabb6aa00	fix(poc): W1-REPAIR-R1 CI harness and review thread fixes
+55	a34fbaf7668a8a6ac478f0829665ef620498e334	fix(poc): W1 escalation — feed id source, tag routing, BCP-47, whitespace
+55	00b41a7ead45f5ba65761ef12cc7b420fd860f2f	test(tax-id-legacy): add RED regression tests for 5 review findings (TDD)
+55	70d1a02d77cf3b5cb973f84b0895b5c313b2c1a9	fix(tax-id-legacy): remediate slash IDs, grandfathered BCP-47, draft tags, normalized locales, and snapshot feed uniqueness (GREEN)
+55	d7446b930d4e7cd87af965689f0c3515b09f07d8	fix(tax-id-legacy): reject RFC 8141 leading slash and honor isProd=false in htmlEligibleData
+55	47daae77fda97ddbc77994932c7632a8a4bb3c5b	test(tax-id-legacy): TDD RED for BCP-47 private-use and duplicate subtags + standalone imports
+55	691efb012a13e97107a2df883dc4949877b72f80	fix(tax-id-legacy): accept private-use BCP-47 tags and reject duplicate variants/singletons
+56	915d76c6c51ab299da6d347ed223840773474e8b	test(pagefind): add W1 npm/pnpm acceptance self-test
+56	90132a8bbac62bbe6facd2a935421ff5ce720b39	feat(pagefind): add multilingual/CJK Pagefind build hook
+56	a2ea7b86f034c04252220650c5eb6e4343d8679f	test(pagefind): fall back to corepack when pnpm is absent from PATH
+56	25a4c26892ce85ff4481b733a7639c92ab495e34	fix(pagefind): contain output, gate dependency, count eligibility, publish safely
+56	d7dd0df408ce9f9cf44284a28bbfd143014ec427	test(pagefind): red — RCA B1/B2/B4 regression negatives for repair R1
+56	ab9277c8f1d3db754cf16e802a802f77c0ab0d58	fix(pagefind): B1/B2/B4 escalation repair — ownership, workspace resolve, bounded staging
+56	69f690e7002a6559c08aaa1966cdd475d9b9fd09	test(pagefind): red — R2 reindex manifest, npm brace, pnpm inline workspace
+56	54c9eed5aa20135ea90343be95c49c8cc70fab67	fix(pagefind): R2 — published manifest ownership, workspace brace/inline
+56	70770a17f7812a3c01ef767d213374456469d683	test(pagefind-w1): R3 manifest prep failure must preserve prior bundle
+56	607011d142cd695d28fb9663677334819b1bb815	fix(pagefind-w1): write ownership manifest in staged bundle before publish
+57	3fe5a138217836b142170938f5e08041aed407ab	ci: extend R2 candidate verification to remaining W1 canonical targets
+57	44ace1ddee74563360ee3867e4f3a9cd2e077cab	fix(ci): enforce literal W1 path scopes with admission regression controls
+58	d9f275dc226528830b1bb21c36666992a12fc7cd	fix(surfaces-w1): public surfaces, feeds URN projection, and index export
+58	7710e96457255a27a065916c5bcdfc0d2f8d1453	fix(surfaces-w1): isolate held THEB-40 feed URN (OD-04 Lane B)
+58	9827d9c022492eae5562d629508d68027921ddb7	fix(surfaces-w1): avoid shadowing global JSON in theme and C2 respond modules
+58	3290ed2b9f245662dd6deab833119ab36fe7b11d	fix(surfaces-w1): harden directive stripping, index-export identity, and related-post selection
+58	b09d5d40cd3b5503f453217b04905329484c48b7	fix(surfaces-w1): localize Post related heading and harden surfaces selftest
+58	d95e742339b18c6b2dd8866f5baf9d4bb2442d1c	Merge remote-tracking branch 'origin/fix/r2-wp-surfaces-feeds-index' into attempt/b2-w1-surfaces-feeds-index/e1796487686-39013a54
+58	783886795f76cff02815f9e7023b79fe6a33cb25	fix(surfaces-w1): register index-export routes in theme integration and verify injection
+59	247101bc511a7dbe3fd5dba3af480be68f660969	feat(theme): add page-bundle attachment containment (B2-W1-ATTACH-CONTAIN)
+59	f88bd074d4dae2a59a6e53449114d1b486782a12	fix(attachments): harden containment, ownership, locking, and transactional publish
+59	cb3111ab392254e1c22104f1a5bd1c66265128b8	test(attachments): add regression coverage for PR #59 review findings
+59	411096cd69b299b01932659dc83027d38a3d009e	fix(attachments): reserve omitted partial owners, allow stale reorg, and unlink stale hardlinks
+59	089f7f0503c16570ae4b8c3bf05c08661a76ef31	fix(attachments): preserve required ancestor directories and metadata during stale pruning
+59	76bf28c0640aa8ca132c9d9a86abcde9b21214a2	fix(attachments): isolate flat posts from bundle tracking and harden non-regular file/lock/case-rename handling
+59	89dab57b1d5e60328f1cf703bf78b200be38aeb7	fix(attachments): fail closed on unlistable bundle dirs and require nlink=1 for case-only renames
+59	acaa7c9b5aafdd38b7b04b2a898184e81fcb2db0	test(attachments): add TDD RED regressions for CodeRabbit findings
+59	b2db2ae72322fc7c8f52bd0e3afc87180add7862	fix(attachments): remediate CodeRabbit case-collision, POSIX backslash, private-transition conflict, root lock, and rollback backup preservation (GREEN)
+59	9485a3e585c50b14270a4082add75b1221bfba05	test(attachments): use path.dirname(post.filePath) in case-collision regression
+59	7032e84428aa57d9b12393094555f986d9b80780	test(attachments): fix postsRoot bundleDir and data.private in CodeRabbit regressions
+59	957ba6fac71ed5ef3282def4f0d4206325a6390c	fix(attachments): guard txDir deletion in cleanupStaleAttachments and move manifest dir creation under lock
+59	7f7e5efd5c4490b549277d69dd4b56c6a6946db1	test(attach-contain): strengthen symlink collision and rollback-failure behavioral tests
+60	f882e87bc91b68f8bd4ef2e493888eda85e8b8a2	fix(config): name removed keys, warn deprecated keys, fail closed on preview/taxonomy
+60	4e7a99532a909d7a3c7b5076e475796fc543fe67	fix(test): avoid Node 24 astro/zod cache poisoning and prefer local/pnpm deps
+60	851363c2f2966ce0af5a841649222d1c278de6c5	fix(config): validate effective taxonomy slugs, blank legacy aliases, and CLI/C2 diagnostics
+60	d28e51bfbc802a8579f2e56e79e0d7b45c186829	test(config): cover fallback taxonomy slugs, blank aliases, CLI ordering, env projection, and preview integration
+60	c54bc3581bdf784fca9f7ed8e5697af467710056	fix(test): preserve theme-local installed Astro when override dir is set
+60	7651d21ba4f942181d9a8518b6b4d9075e145725	test(config): verify devPrivatePreview disabled state with real astro build and preview
+60	de6f3c6b277301216750883a098b425da16a801f	Merge remote-tracking branch 'origin/fix/r2-wp-config-diag-sec' into attempt/b2-w1-config-diag-sec/e1796523408-a268f7c43777
+60	bad53094d28b15419d64c181a04b5b9b33c6ca7c	fix(config): register Vite server-only config boundary and sync C2 migration docs
+60	d6dee93a4c436e073aa3bcf0f653138fe9b47497	test(config-diag): add RED regression tests for CodeRabbit findings (TDD)
+60	77d2cc2b3a442ab8d5727f8175ec910a2cad96ba	fix(config-diag): validate deprecated numeric aliases and block query-bearing config imports (GREEN)
+60	bba8b8bd3e37db5e4bd3010791d0a0e34eea2fd0	test(config-diag): assert C1 feeds.limit vs C2 feeds.maxItems in alias regression
+60	ac6a01c2b7bec63017e7da135e0929d3666b5ed8	fix(config-diag): enforce <=100 alias upper bound, load-hook boundary, and full selftest fallback
+61	0a2a29576e6bc1399210037627666973f2c227bb	ci(r2): admit literal theme/index.js and c2/DIFFERENCES.md for W1 39/41 per OD-02/OD-03
+61	2fed45e765695a7f979bc2e86f1738e542c4be2d	ci(r2): add remaining negative scope controls for DIFFERENCES.md and index.d.ts
+62	3c76f927bd38a44b3d5ae5e10f27355c71e70431	ci(r2): allow PR-mediated baseline propagation from ci/r2-candidate-verification-base to W1 39/41
+62	7d5bfc8ff493bc53d1fc9cc1ca9583b31736cc6e	ci(r2): require exact ci/r2-candidate-verification-base tip for baseline propagation
+62	96078a9b6279a28754a93fc5b6f81aadb412099c	ci(r2): verify live baseline tip and approved merged PR for propagation
+62	af948d03b0e441d17b88384f96bde0704f097793	ci(r2): simplify baseline propagation to pure local-git checks per personal-repo governance
+63	0a2a29576e6bc1399210037627666973f2c227bb	ci(r2): admit literal theme/index.js and c2/DIFFERENCES.md for W1 39/41 per OD-02/OD-03
+63	2fed45e765695a7f979bc2e86f1738e542c4be2d	ci(r2): add remaining negative scope controls for DIFFERENCES.md and index.d.ts
+63	6c3a226f15d6cb9665475be5f5aca64bb48aec36	ci: admit scoped W1 integration changes (#61)
+63	3c76f927bd38a44b3d5ae5e10f27355c71e70431	ci(r2): allow PR-mediated baseline propagation from ci/r2-candidate-verification-base to W1 39/41
+63	7d5bfc8ff493bc53d1fc9cc1ca9583b31736cc6e	ci(r2): require exact ci/r2-candidate-verification-base tip for baseline propagation
+63	96078a9b6279a28754a93fc5b6f81aadb412099c	ci(r2): verify live baseline tip and approved merged PR for propagation
+63	af948d03b0e441d17b88384f96bde0704f097793	ci(r2): simplify baseline propagation to pure local-git checks per personal-repo governance
+63	80de0353c2d4659960cb4647007fbb16b64f9760	Merge pull request #62 from Skyline-Gazer/ci/r2-baseline-propagation-gate
+64	0a2a29576e6bc1399210037627666973f2c227bb	ci(r2): admit literal theme/index.js and c2/DIFFERENCES.md for W1 39/41 per OD-02/OD-03
+64	2fed45e765695a7f979bc2e86f1738e542c4be2d	ci(r2): add remaining negative scope controls for DIFFERENCES.md and index.d.ts
+64	6c3a226f15d6cb9665475be5f5aca64bb48aec36	ci: admit scoped W1 integration changes (#61)
+64	3c76f927bd38a44b3d5ae5e10f27355c71e70431	ci(r2): allow PR-mediated baseline propagation from ci/r2-candidate-verification-base to W1 39/41
+64	7d5bfc8ff493bc53d1fc9cc1ca9583b31736cc6e	ci(r2): require exact ci/r2-candidate-verification-base tip for baseline propagation
+64	96078a9b6279a28754a93fc5b6f81aadb412099c	ci(r2): verify live baseline tip and approved merged PR for propagation
+64	af948d03b0e441d17b88384f96bde0704f097793	ci(r2): simplify baseline propagation to pure local-git checks per personal-repo governance
+64	80de0353c2d4659960cb4647007fbb16b64f9760	Merge pull request #62 from Skyline-Gazer/ci/r2-baseline-propagation-gate
+65	1a0e9d88758785f57c286b9231cd664c5a6b8148	chore(deps): bump the patch-updates group across 1 directory with 9 updates
+65	2fc4c442726e3e36e315e68640973a29a1d9decf	Merge branch 'dev' into dependabot-npm_and_yarn-patch-updates-91b4f57a3c
+66	5d54480442d1c35f7f7f431490c44714bcb1f37d	ci(r2): extend candidate verification admission to W2-W7 and W6B targets (OD-47)
+66	b08c137d2d719f3d7073322babb9703c9b875b37	ci(r2): address Devin & Sourcery findings on W2-W7 admission (OD-47)
+67	5feae6226471bae6907d1dbb60d10dcbf9475a31	docs(spec): add L5 implementation readiness dossier (OD-45)
+67	fb3cbd17960b223053cd0fe1ae3f65681794412f	docs(spec): resolve PR #67 review findings and align L5 readiness dossier with L4 D/B/C rulings (OD-45)
+67	933271a1a919db6ac15d5c76bd6c20f246774a4a	docs(spec): stage Accessibility.spec.ts landmarks/tokens and add navbar.css to L5-WP-09 (OD-45)
+67	d6dbb08156b546dc8aef58283135bbb07de11dca	docs(spec): finalize PR #67 L5 SPEC/PLAN, decompose WP-11A/B/C, and add Wave 1A dispatch payloads
+67	285233481ccf18f98cee4d7ff76a6973a0870149	docs(l5): record SPEC_FREEZE, PLAN_FREEZE & Wave 1A release under Owner authorization
+67	75e2350a23ff10fd765d4845882fe490d080a7d6	docs(l5): resolve all 4 CodeRabbit findings on PR #67 before SPEC_FREEZE merge
+68	0efb75a7b04f727fbe1be9210e266ce9950bad0e	feat(poc): implement W1 taxonomy, feed URN, and legacy checks
+68	915d76c6c51ab299da6d347ed223840773474e8b	test(pagefind): add W1 npm/pnpm acceptance self-test
+68	90132a8bbac62bbe6facd2a935421ff5ce720b39	feat(pagefind): add multilingual/CJK Pagefind build hook
+68	a2ea7b86f034c04252220650c5eb6e4343d8679f	test(pagefind): fall back to corepack when pnpm is absent from PATH
+68	8b52dcc9e75c42ead381e34cd6fb11eaabb6aa00	fix(poc): W1-REPAIR-R1 CI harness and review thread fixes
+68	25a4c26892ce85ff4481b733a7639c92ab495e34	fix(pagefind): contain output, gate dependency, count eligibility, publish safely
+68	a34fbaf7668a8a6ac478f0829665ef620498e334	fix(poc): W1 escalation — feed id source, tag routing, BCP-47, whitespace
+68	d7dd0df408ce9f9cf44284a28bbfd143014ec427	test(pagefind): red — RCA B1/B2/B4 regression negatives for repair R1
+68	ab9277c8f1d3db754cf16e802a802f77c0ab0d58	fix(pagefind): B1/B2/B4 escalation repair — ownership, workspace resolve, bounded staging
+68	69f690e7002a6559c08aaa1966cdd475d9b9fd09	test(pagefind): red — R2 reindex manifest, npm brace, pnpm inline workspace
+68	54c9eed5aa20135ea90343be95c49c8cc70fab67	fix(pagefind): R2 — published manifest ownership, workspace brace/inline
+68	70770a17f7812a3c01ef767d213374456469d683	test(pagefind-w1): R3 manifest prep failure must preserve prior bundle
+68	607011d142cd695d28fb9663677334819b1bb815	fix(pagefind-w1): write ownership manifest in staged bundle before publish
+68	9c045933d0131941df155c20c784cc20d1496ec5	Merge PR #56: THEB-42 W1 Pagefind accepted candidate
+68	d9f275dc226528830b1bb21c36666992a12fc7cd	fix(surfaces-w1): public surfaces, feeds URN projection, and index export
+68	7710e96457255a27a065916c5bcdfc0d2f8d1453	fix(surfaces-w1): isolate held THEB-40 feed URN (OD-04 Lane B)
+68	247101bc511a7dbe3fd5dba3af480be68f660969	feat(theme): add page-bundle attachment containment (B2-W1-ATTACH-CONTAIN)
+68	f882e87bc91b68f8bd4ef2e493888eda85e8b8a2	fix(config): name removed keys, warn deprecated keys, fail closed on preview/taxonomy
+68	4e7a99532a909d7a3c7b5076e475796fc543fe67	fix(test): avoid Node 24 astro/zod cache poisoning and prefer local/pnpm deps
+68	9827d9c022492eae5562d629508d68027921ddb7	fix(surfaces-w1): avoid shadowing global JSON in theme and C2 respond modules
+68	3290ed2b9f245662dd6deab833119ab36fe7b11d	fix(surfaces-w1): harden directive stripping, index-export identity, and related-post selection
+68	b09d5d40cd3b5503f453217b04905329484c48b7	fix(surfaces-w1): localize Post related heading and harden surfaces selftest
+68	851363c2f2966ce0af5a841649222d1c278de6c5	fix(config): validate effective taxonomy slugs, blank legacy aliases, and CLI/C2 diagnostics
+68	d28e51bfbc802a8579f2e56e79e0d7b45c186829	test(config): cover fallback taxonomy slugs, blank aliases, CLI ordering, env projection, and preview integration
+68	f88bd074d4dae2a59a6e53449114d1b486782a12	fix(attachments): harden containment, ownership, locking, and transactional publish
+68	cb3111ab392254e1c22104f1a5bd1c66265128b8	test(attachments): add regression coverage for PR #59 review findings
+68	c54bc3581bdf784fca9f7ed8e5697af467710056	fix(test): preserve theme-local installed Astro when override dir is set
+68	411096cd69b299b01932659dc83027d38a3d009e	fix(attachments): reserve omitted partial owners, allow stale reorg, and unlink stale hardlinks
+68	089f7f0503c16570ae4b8c3bf05c08661a76ef31	fix(attachments): preserve required ancestor directories and metadata during stale pruning
+68	76bf28c0640aa8ca132c9d9a86abcde9b21214a2	fix(attachments): isolate flat posts from bundle tracking and harden non-regular file/lock/case-rename handling
+68	89dab57b1d5e60328f1cf703bf78b200be38aeb7	fix(attachments): fail closed on unlistable bundle dirs and require nlink=1 for case-only renames
+68	7651d21ba4f942181d9a8518b6b4d9075e145725	test(config): verify devPrivatePreview disabled state with real astro build and preview
+68	e274a025650962a03d78423af4bcd3b7ef3d8ebe	Merge pull request #63 from Skyline-Gazer/ci/r2-candidate-verification-base
+68	d4f782d804890c2fa2b675ac2066e75d04b7a8d0	Merge pull request #64 from Skyline-Gazer/ci/r2-candidate-verification-base
+68	de6f3c6b277301216750883a098b425da16a801f	Merge remote-tracking branch 'origin/fix/r2-wp-config-diag-sec' into attempt/b2-w1-config-diag-sec/e1796523408-a268f7c43777
+68	d95e742339b18c6b2dd8866f5baf9d4bb2442d1c	Merge remote-tracking branch 'origin/fix/r2-wp-surfaces-feeds-index' into attempt/b2-w1-surfaces-feeds-index/e1796487686-39013a54
+68	783886795f76cff02815f9e7023b79fe6a33cb25	fix(surfaces-w1): register index-export routes in theme integration and verify injection
+68	bad53094d28b15419d64c181a04b5b9b33c6ca7c	fix(config): register Vite server-only config boundary and sync C2 migration docs
+68	d6dee93a4c436e073aa3bcf0f653138fe9b47497	test(config-diag): add RED regression tests for CodeRabbit findings (TDD)
+68	00b41a7ead45f5ba65761ef12cc7b420fd860f2f	test(tax-id-legacy): add RED regression tests for 5 review findings (TDD)
+68	77d2cc2b3a442ab8d5727f8175ec910a2cad96ba	fix(config-diag): validate deprecated numeric aliases and block query-bearing config imports (GREEN)
+68	70d1a02d77cf3b5cb973f84b0895b5c313b2c1a9	fix(tax-id-legacy): remediate slash IDs, grandfathered BCP-47, draft tags, normalized locales, and snapshot feed uniqueness (GREEN)
+68	bba8b8bd3e37db5e4bd3010791d0a0e34eea2fd0	test(config-diag): assert C1 feeds.limit vs C2 feeds.maxItems in alias regression
+68	236ff9fa27820e7506f28fd619bbee032e258913	Merge pull request #58 from Skyline-Gazer/attempt/b2-w1-surfaces-feeds-index/e1796487686-39013a54
+68	d7446b930d4e7cd87af965689f0c3515b09f07d8	fix(tax-id-legacy): reject RFC 8141 leading slash and honor isProd=false in htmlEligibleData
+68	ac6a01c2b7bec63017e7da135e0929d3666b5ed8	fix(config-diag): enforce <=100 alias upper bound, load-hook boundary, and full selftest fallback
+68	acaa7c9b5aafdd38b7b04b2a898184e81fcb2db0	test(attachments): add TDD RED regressions for CodeRabbit findings
+68	b2db2ae72322fc7c8f52bd0e3afc87180add7862	fix(attachments): remediate CodeRabbit case-collision, POSIX backslash, private-transition conflict, root lock, and rollback backup preservation (GREEN)
+68	9485a3e585c50b14270a4082add75b1221bfba05	test(attachments): use path.dirname(post.filePath) in case-collision regression
+68	7032e84428aa57d9b12393094555f986d9b80780	test(attachments): fix postsRoot bundleDir and data.private in CodeRabbit regressions
+68	957ba6fac71ed5ef3282def4f0d4206325a6390c	fix(attachments): guard txDir deletion in cleanupStaleAttachments and move manifest dir creation under lock
+68	7f7e5efd5c4490b549277d69dd4b56c6a6946db1	test(attach-contain): strengthen symlink collision and rollback-failure behavioral tests
+68	96a3b1f099ff97ec00aee275c40deaf5592922a9	Merge pull request #59 from Skyline-Gazer/attempt/b2-w1-attach-contain/e1796523410-f24af123
+68	f1407d947867e902ff1085fcbff8cd2c3324ce76	Merge pull request #60 from Skyline-Gazer/attempt/b2-w1-config-diag-sec/e1796523408-a268f7c43777
+68	47daae77fda97ddbc77994932c7632a8a4bb3c5b	test(tax-id-legacy): TDD RED for BCP-47 private-use and duplicate subtags + standalone imports
+68	691efb012a13e97107a2df883dc4949877b72f80	fix(tax-id-legacy): accept private-use BCP-47 tags and reject duplicate variants/singletons
+68	3d5d38d75da27d1837b2d5b3691fc8cf6b4138ef	Merge pull request #55 from Skyline-Gazer/agent/suntory-composer-executor/2c3e9beb7a24
+68	2a5e21e3c047eb2334c5c0d4a36fd00365ddea71	Merge remote-tracking branches 'origin/fix/r2-wp-pagefind', 'origin/fix/r2-wp-surfaces-feeds-index', 'origin/fix/r2-wp-attach-contain', 'origin/fix/r2-wp-config-diag-sec' and 'origin/fix/r2-wp-tax-id-legacy' into attempt/b2-w2-candidate-integrate/e1-poc7
+68	0e2b959be8452809088f68f844136ff71d650470	test(w2): TDD RED integration suite and E-R2-002 selftest reconciliation
+68	c3374d1e06a02c2f0afff1d5f133f96df87a7c48	feat(poc7): wire W2 hooks, G-P11-40/SEC-R11-12 manifest, and poc.7/poc.8 pack scripts
+68	d668d6d0308931ac6ab1090db906e35496c3d01e	chore(poc7): pack immutable suntory-theme 0.0.0-poc.7 & 0.0.0-poc.8 tarballs and provenance
+68	172a6407e22ef977e48cd13a34966e17e6add7ec	test(poc7): TDD RED for QA/bot findings (pagefind-ignore, postSchema attachments, options, reserved slug)
+68	3a75cd56ce4ed99c918d7c2bbafa13c928e02ff0	fix(poc7): emit data-pagefind-ignore on ineligible views, allow postSchema attachments, harden options & reserved slugs
+68	dc5869573cafc8ee7abd0150c24fe9e2771333cf	chore(poc7): repack immutable 0.0.0-poc.7 & 0.0.0-poc.8 tarballs after QA remediation
+68	21626cc1631965b7fcefe85bfd6902ba2c1bfc7d	fix(poc7): enforce RESERVED slug check on standalone pages in content-tree.js
+68	456e92a991409386cdf2d6f21d99390ac049e2ee	chore(poc7): repack immutable 0.0.0-poc.7 & 0.0.0-poc.8 after standalone page reserved-slug fix
+69	3cf81e2c90886ad048fc638fe5f1b1aaa228f57b	docs(qpkg): B2-W3-QPKG-QUAL formal qualification evidence for poc.7 & poc.8
+70	17e4177a909332f9f3dcbfce6fc5551cf550d64e	docs(r2): add B2-W4-SP09-BASE MPA navigation baseline evidence for poc.7
+71	5802056cca8cd097b02020d3412e6853002f9656	feat(r2): add B2-W4-C3-ROUTERS four-router variants and comparison evidence for poc.7
+71	52ddf8a2c821ef75d0c9d3d7f55fbda862a16dbd	fix(r2): address C3-ROUTERS QA findings (animationSelector, sr-only, head/scroll/reduced-motion, config.base)
+72	85dac9fc50712b2bc1dcff1fdad19861a96c2995	docs(evidence): B2-W4-SP06 verification evidence for poc.7
+73	818e0cbf266b05588645570dc462818feb0cc8ea	docs(evidence): B2-W4-SP08 verification evidence for poc.7
+74	d26ce8222c2434c7edc4e70be6357153d12322b4	docs(evidence): B2-W4-SP10 verification evidence for poc.7
+75	405d2ad4dcb0087085f3c195eca03ee7f6e31029	docs(evidence): B2-W4-SP12 verification evidence for poc.7
+76	6f20f8334be253fbd9e34e3c868a210805a08bbf	docs(evidence): B2-W4-SP01 packaging & distribution boundary verification (poc.7.tgz)
+77	7b0c66e5049bf5173f034e81293bca753e8fd131	docs(evidence): B2-W4-SP02 content model, schema & attachment containment verification (poc.7.tgz)
+78	31cffab96224127f6893eb3f8d7ddc026d4f1584	docs(evidence): B2-W4-SP03 i18n, hreflang & CJK Pagefind search verification (poc.7.tgz)
+78	2523aabf1ce7d7d65f41835e361fcfe6a072d453	docs(evidence): reconcile SP03 HTML vs non-HTML route counts and refresh SHA256SUMS
+79	f13d76aad64c6202fc8a53e010f710bea99bf3c2	docs(evidence): B2-W4-SP04 routing, taxonomy, collisions & reserved segments verification (poc.7.tgz)
+80	c373513739dcc9f9886c4846f101b5bb3b89a19d	docs(evidence): B2-W4-SP05 RSS/Atom stable URN identity & feed collisions verification (poc.7.tgz)
+81	59f423557dce6626d70d803d5713929f74ef217e	docs(evidence): record W4 SP-07-BASE scale-300 determinism evidence against poc.7
+82	032268a1aea9563f929fd399365aed15dd32a348	docs(evidence): record W4 SP-11 perf, payload, pagefind and a11y evidence against poc.7
+83	046d9aeefb169126b4295045b4b888a8876e5a79	docs(perf): propose R2 performance budgets from W4 SP-11 and SP-07-BASE evidence
+83	2160e92ec699e5d8d3e0cba5af8c4c7816be2ebd	docs(perf): align Pure MPA invariants, C3 router CSS delta, and RH-28 a11y floor
+84	624b70124760e6df0ac40f72ae11f061cbd90866	docs(r2): author ICR-OD-10 owner decision brief (B2-W5-OD10-BRIEF)
+85	91746ca69bfacbb3ea78b7a58fa142eb6a760ac6	docs(evidence): record W5 SP-07-INCR scale-300 incremental rebuild evidence against poc.7
+86	76c784c43f218085e34c9715898f3f76216e608b	docs(analysis): add ICR-OD-08 incremental build & caching owner decision brief
+87	30efa8d1ece28ae689f8ab0e8b29282c20a0b465	docs(r2): B2-W7-CONSOLIDATE Shared PoC consolidation dossier & L4 Owner decision handoff
+88	82a05b905094dd0916c6500ab944403839dc41e0	chore(deps): bump biomejs/setup-biome
+89	667745e8ae443ce7f78222001ce5e1fbb11b4633	test(poc9): TDD RED selftest for W6B CSS-only @view-transition integration (ICR-OD-10=D)
+89	683cbbcf3e72bf9db7cbfbae3e6c0006c1219c0e	feat(poc9): add CSS-only @view-transition Base.astro overlay and poc.9/poc.10 pack scripts (ICR-OD-10=D)
+89	4718623628c5286ada6ac77b9ff387b8df91a2d1	chore(poc9): pack immutable 0.0.0-poc.9 & 0.0.0-poc.10 tarballs and provenance
+90	d399b2cbb6e08095ff0e3e938600fed74b462fb2	docs(qpkg9): B2-W6B-QPKG-QUAL formal qualification evidence for poc.9 & poc.10 (ICR-OD-10=D)
+91	3b312a31f1b1c581bec82a3e67beb096e7e019b2	docs(v3): add 00_Overview
+91	bef09a6252c10f8926a0b131faf756775326144e	docs(v3): add 01_Context_and_Evidence
+91	7ca79dae02110fafd7c8569d3ac1d7750c8f3baf	docs(v3): add 02_Operating_Model_and_Authority
+91	6e77e4361b48b9e90f2a0288e7e6458ccfc65adf	docs(v3): add 03_SPEC_and_Work_Package
+91	2779bf598c4160683c0066d393693e9010236e60	docs(v3): add 04_ATDD_and_Quality_Gates
+91	75e0065a2da3fd6710b59706a8638fc57e1726ba	docs(v3): add 05_Execution_and_Recovery
+91	15a3596aa124cac914badb4c6a971f96efac420a	docs(v3): add 06_Tracking_and_Progress
+91	5deb49cfbcaf2a502b3fd5e33655e827663b40fb	docs(v3): add 07_Cleanup_and_Closeout
+91	6711d54c34fde378ddec2419942e07f9ec2615f0	docs(v3): add 08_Risk_and_Resource
+91	0eece00b99869421548d90ea7115382ce5f6ca48	docs(v3): add 09_Configuration_and_Release
+91	b14f6d6311b8e48ba7912192559d3405ce7bac5a	docs(v3): add 10_Role_Skills_and_Prior_Art
+91	ec4984e8c9e7ce77e2f54ae90b0ce81524191cff	docs(v3): add 11_Native_Workflow_and_Deployment
+91	ce1244ac50693820758d0496b06e2b6cf35ace4d	docs(v3): add 12_L5_Adoption_Plan
+91	9ff48fe23e8ee8b435152f0f21ced120b4dd2ba3	docs(v3): add 13_Review_and_Traceability
+91	cc9f7548cc5ee0fd3b043af15a2319750be622cd	docs(v3): add review template SPEC.md
+91	e4cb37a8c419d98e7347e85007c587342aefc014	docs(v3): add review template ACCEPTANCE.yaml
+91	067ecb09d591cf79c6fcb0244a30f9755b77ae3d	docs(v3): add review template PLAN.md
+91	e55a9b74838bfaad16007fe31efa8c74ffd0c025	docs(v3): add review template EVIDENCE.yaml
+91	d734e8e798e7f82cdeab4875450d6bcc37a3f551	docs(v3): add review template Configuration_Manifest.yaml
+91	8a50aea4d946957e295a583837dc7b9296742fdb	docs(v3): add review template Project_Records.md
+91	ca3a6395217949941f34166e60e72a9bf8223cea	docs(v3): reconcile acceptance and closeout semantics in 00_Overview.md
+91	9ac6044a7087ec92d74e4bbbd0af66f95683b0dc	docs(v3): reconcile acceptance and closeout semantics in 04_ATDD_and_Quality_Gates.md
+91	97e1ce55cca641200666e3065e315b6c07fcb839	docs(v3): reconcile acceptance and closeout semantics in 06_Tracking_and_Progress.md
+91	7f119b08b64353a68da74dd36ea45e7c4ec17422	docs(v3): reconcile acceptance and closeout semantics in 07_Cleanup_and_Closeout.md
+91	a935a6ad5b0f43a6fa8a013d56c823eddce3b9e3	docs(v3): reconcile acceptance and closeout semantics in 11_Native_Workflow_and_Deployment.md
+91	a4fd0ff90f7dab7610e02a4db5940cb50bd66f14	docs(v3): reconcile acceptance and closeout semantics in 13_Review_and_Traceability.md
+91	5776cfb9412d83a5e2759134e9a22144e2109e23	docs(v3): reconcile acceptance and closeout semantics in templates/EVIDENCE.yaml
+91	1f4f1cee9a8385e7618f4386e72c0ba9571170d6	docs(v3): reconcile acceptance and closeout semantics in templates/Project_Records.md
+92	3543fb592c3cb8a8999b1adc19900ad0eaaa8d43	docs(sp09): B2-W6-SP09-FINAL verification evidence for poc.9 (ICR-OD-10=D)
+92	d80dc66205277a5a4f864cd5bbc53f28d9f36ba7	docs(sp09): narrow gate scope statement and record executed verification commands
+93	fdd05ea119388267d795cd181b5fba8e8a32c497	test(r2): B2-W6B-REGRESSION-GATES empirical binding regression evidence for poc.9/poc.10
+94	1a9c26db2da71868eeb28003719ebadfdfb3ebbe	docs(budget): B2-W6-SP11-BUDGET-GATE adjudication PASS for poc.9 (Option B + ICR-OD-10=D)
+95	9354b3b0b9d83b8e89b621b4e7fe7f76aed87d4d	docs(r2): B2-W7-FINAL-ACCEPT consolidated final Shared PoC acceptance dossier (poc.9/poc.10)
+96	7ed3ccd6a5486a655e402e23b22e160f94366f71	docs(r2-final-acceptance): close PR #95 Sourcery findings with direct poc.10 security verification
+96	2c934741763597f0fc0740f625fe16befd42d4df	docs(r2-final-acceptance): resolve QA & Sourcery findings on poc.10 security evidence
+97	8e27cbf526b92551246501b6f47e0e67c2b81413	docs(v3): port exact 20-file V3 operating spec corpus from 1f4f1cee to audit-and-analysis
+97	526369e0d086deb4d57128de6a4b1191bb6fd2f1	docs(v3): apply Round 1 design revisions (F-01..F-10, R-01, OD-V3-01/02)
+97	8ba72a5d4da79f7552d9739518e1b658e97534ce	docs(v3): close Codex QA-01..05 and substantive Sourcery review findings
+97	d9065ee139bac767d210e2c7c15a6cde7bf48e88	docs(v3): close remaining Codex QA Major/Minor findings (HOLD fail-closed, launch/failure recovery, YAML EOF)
+97	70f2782b9f9d230fc1a6d421ee6da6bc85190d02	docs(v3): final design consolidation v1.0 integrating all 34 decisions and 5-batch PLAN
+97	0567670d399a8cf0fa5239cdba514fffe8fc7426	docs(v3): close Codex QA #4 findings (#15 Wave 1A/1B freshness, Batch II ownership, §5.1 & Ch.13 39-row traceability)
+97	d004862c3ecf3cb79dbcd737ac25df6b5341508f	docs(v3): close final consolidation QA findings
+97	961a18d9ec502f62276b08bad352e233d49d73a3	docs(v3): align asset preparation and preflight sequencing
+97	d3a66d9c41d4e58076a3cb7d548bf8d3a0cddc84	docs(v3): clarify execution authority and closeout evidence
+97	746623e2ada27d941035485f6c20c7722a1a6772	docs(v3): align merge and runtime continuation controls
+97	8fa3e7aa5ed89b2f913f05ee395aabe18587a70d	docs(v3): align quality gates with approved dispatch
+97	1ee43d40cd27648040aba3d13f90ee4945ce91a4	docs(v3): reconcile implementation continuation gates
+98	d00f27b5f0828bceac2b07d3b83be52b123f6004	feat(config): enforce default-OFF zero-burden optional configs and scrub demo URLs
+98	49b3cea607ba66568d2c0a99fd17606519e9d90a	fix(config): remove default friend and sponsor demo content
+99	687dde3c664cdff29ef29a11877a2421e94a03cc	feat(plantuml): default F-40 PlantUML OFF and enforce fail-closed external service ban
+99	9dade2ada5068e828e98be7b041a0928b07dd6f2	fix(plantuml): reject external renderer configuration without leaking endpoints
+99	7c633c11bacb4d764a350bdb7f32997bf39ccdcb	test(plantuml): detect plain-text highlighting fallback
+99	80155b5e4178bf0d25dbb0f9a66c0fff007ce01e	fix(markdown): highlight PlantUML source with a local grammar
+100	a7026e3cdc325560dd8a5acd04bd549e9de534d5	fix(security): harden L5-WP-01 escaping, YAML quoting, .env ignore and path containment
+100	a90764fe3cf0c335ef61da498e6f0d2df1780d74	fix(security): preserve valid post filenames and calendar links
+100	3eb2d67c79df66e2b98541be535d1b81231dd42a	style(tests): satisfy security regression lint checks
+100	57301cdbac4cb5713aa00337e7936726fdf72830	fix(security): reject non-serializable JSON-LD input explicitly
+100	1b2a9646df480835465af728ffffd5507c21862f	fix(security): safely serialize article JSON-LD
+100	983507ee210f6d4ad33303c72b208325aa8d1067	fix(calendar): preserve plus signs in article paths
+101	5c9bb8eb183bef7ad253e56d2bbbf9dc945ff956	feat(routing): parameterize BASE_URL subpath deployment and allow /_astro/ in robots.txt
+101	4bbd1541ae9df1520274b32545678d1062ff0e57	test(routing): isolate base-path build output and document robots hosting
+101	d8f67a0945290ab3605b767a874aaced7d667563	style(tests): format isolated base-path build helper
+101	8ac044489b90fccea366e53a82941ef5fa88b2a8	fix(routing): honor deployment base on retained discovery surfaces
+102	78d89a4dfa5481666ab926a89434b289e33de0e2	test(ci): expand #53 Playwright E2E, a11y and baseline disabled-burden harness
+102	c3ae9854c13ac4a63c9af4fbb46828c97b5bf739	test(ci): qualify frozen package tests and exercise real product navigation
+103	9d415a0e4f5e12b3febbc01a3fdd79b2f8892441	docs(agents): require proportionate implementation
+103	717c34f719f191ee2f9615d643c39ade17c2b60d	docs(quality): make automated review advisory
+103	882f52511d668893f54b17a4b114063ac2d69e16	docs: activate OD-ALPHA pre-alpha delivery policy
+104	22a978ec21aa85808ea2fb6949479f6142f0328f	fix(assets): replace default images with audited solid-color placeholders
+104	377d098d648051e1a758266845a774d3a003b327	style(assets): sort provenance audit imports
+104	ad4d1b7c6d0fef792e89929cd91fbfb31ad1a5de	fix(assets): limit pending removal exceptions to inherited bytes
+105	d00f27b5f0828bceac2b07d3b83be52b123f6004	feat(config): enforce default-OFF zero-burden optional configs and scrub demo URLs
+105	687dde3c664cdff29ef29a11877a2421e94a03cc	feat(plantuml): default F-40 PlantUML OFF and enforce fail-closed external service ban
+105	a7026e3cdc325560dd8a5acd04bd549e9de534d5	fix(security): harden L5-WP-01 escaping, YAML quoting, .env ignore and path containment
+105	5c9bb8eb183bef7ad253e56d2bbbf9dc945ff956	feat(routing): parameterize BASE_URL subpath deployment and allow /_astro/ in robots.txt
+105	78d89a4dfa5481666ab926a89434b289e33de0e2	test(ci): expand #53 Playwright E2E, a11y and baseline disabled-burden harness
+105	49b3cea607ba66568d2c0a99fd17606519e9d90a	fix(config): remove default friend and sponsor demo content
+105	9dade2ada5068e828e98be7b041a0928b07dd6f2	fix(plantuml): reject external renderer configuration without leaking endpoints
+105	a90764fe3cf0c335ef61da498e6f0d2df1780d74	fix(security): preserve valid post filenames and calendar links
+105	c3ae9854c13ac4a63c9af4fbb46828c97b5bf739	test(ci): qualify frozen package tests and exercise real product navigation
+105	4bbd1541ae9df1520274b32545678d1062ff0e57	test(routing): isolate base-path build output and document robots hosting
+105	92a465b1cdf0714450739f2758b5e90335ffcb77	test(l5): combine five Wave 1A local recovery candidates
+105	3eb2d67c79df66e2b98541be535d1b81231dd42a	style(tests): satisfy security regression lint checks
+105	d8f67a0945290ab3605b767a874aaced7d667563	style(tests): format isolated base-path build helper
+105	9e4b34aeb5cbc84d0a48449245fbb68c0ceb76c4	test(l5): include Wave 1A quality corrections
+105	7c633c11bacb4d764a350bdb7f32997bf39ccdcb	test(plantuml): detect plain-text highlighting fallback
+105	57301cdbac4cb5713aa00337e7936726fdf72830	fix(security): reject non-serializable JSON-LD input explicitly
+105	587ea4d94efdb87f3d79dc889fd15dc133275347	test(l5): combine current Wave 1A remediation candidates
+105	1b2a9646df480835465af728ffffd5507c21862f	fix(security): safely serialize article JSON-LD
+105	80155b5e4178bf0d25dbb0f9a66c0fff007ce01e	fix(markdown): highlight PlantUML source with a local grammar
+105	8ac044489b90fccea366e53a82941ef5fa88b2a8	fix(routing): honor deployment base on retained discovery surfaces
+105	32ea7a06e9f61577c7a472d2e7789fc42db505f5	test(l5): combine five remediated Wave 1A candidates
+105	983507ee210f6d4ad33303c72b208325aa8d1067	fix(calendar): preserve plus signs in article paths
+105	7b2c18a0a3b582356f225bf5ff44cad032225905	test(l5): requalify Wave 1A with Calendar compatibility fix
+105	bed0a1b80fa4b8753de319f788371aa0aafddb99	test(l5): qualify Wave 1A against accepted WP-05 baseline
+106	c8baeb77eb010cae595a2c76c949a6b686c1f252	docs(v3): record quota interruption coordinator handoff
+107	9a2b95db9515d9140bd615d832ccbe8436ec9fa4	docs(product): record L5 coordinator handoff after quota interruption
+108	9ad34075f37b739c4a767dc1e7315e1f40604124	feat(l5-wp07): remove gallery feature (F-50) with fail-closed legacy guard
+109	911067cbc9b75f78335e1ab8e1402285f30dc0a9	refactor(trim): remove F-48 dynamic/memos and F-70 /api/dynamic.json
+110	466f38410b7ccd25eaf42accac5d17c3b370cd01	refactor(trim): remove sakura/mascots/music, return 404 for disabled routes, and activate full DisabledBurden E2E
+110	08c3b31ec7d08b72df0753f4a06b4c5480ae2967	fix(l5-wp09): revert advertisement widgets to default-off and fix vacuous DisabledBurden selectors
+111	5afa59dd797a6171ba78e5751266a3653e5b08e1	refactor(trim)!: remove F-34 article encryption with symlink-safe quarantine and canonical visibility predicates
+111	958f6244725b8f3aa7e57236079fc5ddc6023d30	fix(trim): drop dangling legacyEncrypted counter in quarantine script
+111	ab1d26dedca9fdf755fdcc30513066075331fda8	fix(trim): address Sourcery findings — YAML-parsed sitemap scan, wiki-link visibility guard, evidence-preserving quarantine
+111	854c442ec28a9a2a6ddcd295b020cfc949436241	fix(trim): address Devin review findings — route-neighbor parity, dev private leak, malformed-frontmatter quarantine
+112	e1c075a4a22c77b71d88fca8fdb1b468d8ed685f	feat(content): enforce E-R2-002 v1.1 feed identity, ICR-OD-05 locale-qualified attachments, and unified exports (L5-WP-11A)
+112	f10a72bcb45e471cdb3695fa8ba372532ce15f33	fix(content): address WP-11A review findings — feed identity hardening, attachment plan recursion, config deprecation ordering
+112	22bbcc63b419e7e8a6a901f526f3848f4cbf7310	fix(content): WP-11A review round 2 — taxonomy link destinations, config alias masking, scaffold id collisions
+112	1074a325ae742b412137e3a5cced7254790ec1ed	style(core-journeys): biome formatting on taxonomy assertion block
+113	6ecae987605230bcc12d10793137c74df967db9a	feat(router)!: cut over to CSS @view-transition (0 B router JS), retire Swup, and close RH-28 a11y landmarks
+113	3f9aea9e52c88fad49c3f420c9a434fa1282f98c	test(a11y): activate hard RH-28 assertions in Accessibility.spec.ts (frozen TDD case 2)
+113	178d7a7869f2d07a1cd02a13f6f61ada59a4f588	fix(router): address Devin/Sourcery review findings on WP-11B
+114	f7f9063699a6aa3ea9bc7a2435590f1befe7ec16	docs: require WP-specific quality gates and product fidelity
+114	2673d1429aabe8daad3e94688dcf33d910c461bc	docs: bind quality verification to each work package
+116	ee98b72ffd3554732df13992022111997f9327ab	docs: enforce one-to-one WP acceptance gate contracts

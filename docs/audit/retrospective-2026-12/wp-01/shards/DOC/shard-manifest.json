@@ -1,0 +1,161 @@
+{
+  "assigned_ids": 3276,
+  "audit_gate": "REA-G01",
+  "availability_counts": {
+    "CANONICAL_NON_B": 3249,
+    "PRESENT_AT_B": 27
+  },
+  "baseline": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "baseline_tree": "9a91e06e1928f55a2088b42f379e4abb22a133a6",
+  "class_counts": {
+    "analysis": 120,
+    "audit": 3,
+    "case-study": 2,
+    "evidence": 2807,
+    "plan": 1,
+    "product-doc": 58,
+    "receipt": 52,
+    "report": 226,
+    "spec": 7
+  },
+  "completed": 3276,
+  "cutoff": "2026-12-08T14:56:40Z",
+  "denominator": 3276,
+  "distinct_refs": 62,
+  "exceptions": [
+    {
+      "category": "local-only-tags",
+      "detail": "KIRARI lineage local tags v0.1.0..v0.5.1 are absent from origin and excluded from the canonical denominator; not deleted.",
+      "exception_id": "EXC-01",
+      "status": "EXCLUDED_RECONCILED",
+      "subject": "v0.1.0,v0.2.1,v0.3.0,v0.3.1,v0.4.0,v0.4.1,v0.5.0,v0.5.1"
+    },
+    {
+      "category": "orphan-root",
+      "detail": "Orphan PR #10 root (2023-10-18, legacy markd3ng); reachable via refs/remotes/origin/pr/10 only; not an ancestor of B; its root commit has an empty tree (0 files).",
+      "exception_id": "EXC-02",
+      "status": "FLAGGED",
+      "subject": "02b0a653142e6c04d63434ed57939fb504cda913"
+    },
+    {
+      "category": "orphan-root",
+      "detail": "Orphan multica-v3 assets root (2026-12-07); reachable via refs/tags/archive/multica-v3-assets-4ba2e893 and archive/multica-v3-assets-6afe7e42; not an ancestor of B.",
+      "exception_id": "EXC-03",
+      "status": "FLAGGED",
+      "subject": "4ba2e8931788e97baf6d94635ea211f507941b77"
+    },
+    {
+      "category": "docs-lineage-refs",
+      "detail": "6 canonical refs descend from docs root 7a847bec (separate history, non-product).",
+      "exception_id": "EXC-04",
+      "status": "FLAGGED",
+      "subject": "refs/remotes/origin/audit-and-analysis,refs/remotes/origin/docs/suntory-product-handoff-20261208,refs/remotes/origin/docs/v3-design-revision-2026-12-07,refs/remotes/origin/docs/v3-handoff-20261208,refs/tags/archive/dispatch/devbox-phase-d-recovery-routing-2026-12-05,refs/tags/archive/review/devbox-phase-d-execution-neon-2026-12-05"
+    },
+    {
+      "category": "research-lineage-refs",
+      "detail": "17 canonical refs carry research/shared-PoC lineage (descendants of docs root, non-product).",
+      "exception_id": "EXC-05",
+      "status": "FLAGGED",
+      "subject": "refs/remotes/origin/research/shared-poc-q-fixture,refs/remotes/origin/research/shared-poc-q-sp,refs/tags/archive/recovery/tmp-cleanup-20261205-qfix-clean,refs/tags/archive/recovery/tmp-cleanup-20261205-qfix-clean2,refs/tags/archive/recovery/tmp-cleanup-20261205-qfix-clean3,refs/tags/archive/research/integrated-cross-review,refs/tags/archive/research/r01,refs/tags/archive/research/r02,refs/tags/archive/research/r03,refs/tags/archive/research/r04,refs/tags/archive/research/r05,refs/tags/archive/research/r06,refs/tags/archive/research/r07,refs/tags/archive/research/r08,refs/tags/archive/research/r09,refs/tags/archive/research/r10,refs/tags/archive/research/r11"
+    },
+    {
+      "category": "other-lineage-refs",
+      "detail": "Non-product, non-docs lineage refs (tmp merge lineage) present in canonical scope.",
+      "exception_id": "EXC-06",
+      "status": "FLAGGED",
+      "subject": "refs/tags/archive/recovery/tmp-cleanup-20261205-7f79f46f"
+    },
+    {
+      "category": "source-locator-availability",
+      "detail": "All named source locators were found and verified.",
+      "exception_id": "EXC-08",
+      "status": "NONE_UNAVAILABLE",
+      "subject": "NONE"
+    },
+    {
+      "category": "baseline-ref-observation",
+      "detail": "Frozen baseline commit B=5e14fcfa is an ancestor of the current origin/dev tip e0e7868e; 9 commits exist after B. B commit and tree 9a91e06e match the frozen plan; those post-B commits are outside B and not used as baseline verdicts.",
+      "exception_id": "EXC-09",
+      "status": "FLAGGED",
+      "subject": "refs/remotes/origin/dev"
+    },
+    {
+      "category": "ref-absent-locally",
+      "detail": "Canonical refs present in dispatch/expected-ids/refs-snapshot.txt but absent from the local clone; resolved to their snapshotted commits for object verification.",
+      "exception_id": "EXC-10",
+      "status": "RESOLVED_VIA_SNAPSHOT",
+      "subject": "refs/remotes/origin/feat/l5-wp-11a-content-feed-identity,refs/remotes/origin/feat/l5-wp-11b-view-transition-router"
+    }
+  ],
+  "input_files": [
+    {
+      "path": "evidence/artifacts/doc-artifacts.tsv",
+      "sha256": "da9dd472545d2edb2506c76057cab9799a97d8be3496dc65934376c0ee908bb3"
+    },
+    {
+      "path": "evidence/artifacts/all-paths-union.txt",
+      "sha256": "2aca035fe95b6bbac1418f740437dec25205ab1c9e6490b99e61f4a9b9abc470"
+    },
+    {
+      "path": "dispatch/expected-ids/canonical-refs.txt",
+      "sha256": "a2dd0c329bffd70c528bed8ae6048603d4e6f7ffe4a12236cfd78e9a5b0bed89"
+    },
+    {
+      "path": "dispatch/expected-ids/origin-tag-names.txt",
+      "sha256": "ce9e86162db08127af686319413344eb92709ae8037add80232675fd6277c8f9"
+    },
+    {
+      "path": "dispatch/expected-ids/local-only-tags.txt",
+      "sha256": "9548db410aec6902c4b81797866c2e8c432a1c6257a495eea5c76667d1e9cfca"
+    },
+    {
+      "path": "dispatch/expected-ids/refs-snapshot.txt",
+      "sha256": "519685094a5f5142a93561c7168f3ab158be4246fc82590a613797b783704ab0"
+    }
+  ],
+  "lineage_counts": {
+    "DOCS": 612,
+    "ORPHAN": 28,
+    "PRODUCT": 640,
+    "RESEARCH": 2015
+  },
+  "multi_blob_paths": 51,
+  "output_files": [
+    {
+      "path": "doc-paths.tsv",
+      "sha256": "9fa1eadec3de81a0efc807ee897f54c60c362b44492f1cc003dac30464efe472"
+    },
+    {
+      "path": "shard-matrix.tsv",
+      "sha256": "7716b945269237b6e662a97f722fa9d3a1b32122ab1e4ddebd77bce1f7315070"
+    },
+    {
+      "path": "source-locators.tsv",
+      "sha256": "91cf3ba19d6bb18b7dfb16218ded997e4cb04a57dc766225d151fb57a7c8fe79"
+    },
+    {
+      "path": "exceptions.tsv",
+      "sha256": "44f1ac7c5a7928825141abe5fb83625c3683410dc4e450dcfd7e2cb605d1b39a"
+    },
+    {
+      "path": "shard-evidence.jsonl",
+      "sha256": "b9b6e8b2482db374606f45b4af050e694267b79f708411560d0b199c90aa18fd"
+    },
+    {
+      "path": "shard-report.md",
+      "sha256": "a4e8fe1da75b6915f32d9fbaa97fe0e948592a64a76816783c8a7b4016a320e3"
+    },
+    {
+      "path": "build-doc-shard.py",
+      "sha256": "ccedc53c28ec9cdc68acd50b7c135df5ee519ca17f96190df83c91dd2b394bc6"
+    }
+  ],
+  "shard_id": "WP01-DOC",
+  "source_locators_found": 20,
+  "source_locators_total": 20,
+  "source_repository": "Skyline-Gazer/Suntory",
+  "verdict_counts": {
+    "VERIFIED_STATIC": 3276
+  },
+  "wp": "REA-WP-01"
+}

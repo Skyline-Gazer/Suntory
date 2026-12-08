@@ -1,0 +1,36 @@
+{
+  "audit_wp": "REA-WP-01",
+  "audit_gate": "REA-G01",
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4 — CBE + P2 Clarifications",
+  "source_repository": "https://github.com/Skyline-Gazer/Suntory",
+  "frozen_baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "frozen_baseline_tree": "9a91e06e1928f55a2088b42f379e4abb22a133a6",
+  "frozen_baseline_subject": "Merge pull request #114 from Skyline-Gazer/docs/wp-quality-traceability-audit",
+  "frozen_baseline_committer_utc": "2026-12-08T14:06:09Z",
+  "frozen_baseline_ref": "refs/remotes/origin/dev",
+  "frozen_cutoff_utc": "2026-12-08T14:56:40Z",
+  "cutoff_basis": "First UTC capture in the admitted WP-01 contractor session, taken before any inventory collection. Canonical repository pushedAt=2026-12-08T14:56:31Z. Records with event/commit time after this instant are post-cutoff delta evidence, not baseline verdict inputs.",
+  "audit_output_branch": "audit/rea-2026-12",
+  "audit_output_branch_base": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "audit_output_directory": "docs/audit/retrospective-2026-12/",
+  "source_worktree": "/home/ian/workspace/rea/rea-wp-01-source",
+  "audit_worktree": "/home/ian/workspace/rea/Suntory-rea-audit",
+  "ancestry_checks": {
+    "B_is_commit_object": true,
+    "B_is_tip_of_origin_dev": true,
+    "9df2a1a2_ancestor_of_B": true,
+    "5de25c40_ancestor_of_B": true,
+    "upstream_import_chain": [
+      "5de25c40cf3778451107dd2508e869536dac27ad",
+      "968208c5e7fc3410e78f7cdb18b7ceab8bf08790",
+      "1f57a0dd51198ecd75f535cd498bffd26c8cf476",
+      "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771",
+      "9df2a1a2ebe895c277ea267434476acff7758fd6"
+    ]
+  },
+  "notes": [
+    "The repository working copy at /home/ian/workspace/Suntory is on the unrelated legacy-markd3ng lineage; it is NOT the audit baseline. All audit commands target the isolated worktrees above.",
+    "Baseline B is the tip of refs/remotes/origin/dev and descends from the corrected Suntory baseline 9df2a1a2, which descends from the Firefly upstream import 5de25c40 through baseline corrections 968208c and 1f57a0d."
+  ]
+}
