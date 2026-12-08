@@ -39,3 +39,9 @@ scripts/generate-github-card-data.ts   # GitHub 卡片数据缓存
 | `CF_WORKERS` | 构建期 | 切换 Cloudflare Workers 适配器 |
 | `PUBLIC_DISPLAY_SETTINGS` | 构建期 | 覆盖显示设置面板开关（JSON） |
 | 平台部署密钥 | 平台侧 | 不进仓库；见 [`../rules/safety.md`](../rules/safety.md) |
+
+## 子路径部署
+
+默认在站点根目录构建。部署到子路径时，使用 `BASE_URL=/blog/ pnpm build` 并将输出挂载到 `/blog/`。RSS、Atom 和站点地图发现链接会包含 base path。
+
+搜索爬虫读取主机根目录的 `/robots.txt`。`/blog/robots.txt` 无法替代该文件。若站点由其他应用管理根目录，请在根目录策略中添加子站点的 Sitemap 地址和需要的 `/blog/` 规则。保留 CSS、JS 等构建资源的爬取权限。
