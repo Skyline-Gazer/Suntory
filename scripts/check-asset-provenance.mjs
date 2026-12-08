@@ -6,12 +6,7 @@ const root = resolve(import.meta.dirname, "..");
 const ledger = readFileSync(join(root, "docs/asset-provenance.md"), "utf8");
 const entries = new Map();
 // Only these inherited bytes may remain until their assigned removal.
-const pendingRemoval = new Map([
-	[
-		"public/assets/images/effects/sakura.png",
-		"427f7a363b07e17ab7900d38d315c2bb2e4e66f8239f837c72de4321931117d9",
-	],
-]);
+const pendingRemoval = new Map([]);
 const modes = [
 	...ledger.matchAll(/^Asset audit mode: (pending-removal|strict)$/gm),
 ];

@@ -112,3 +112,98 @@ test.describe("baseline disabled-burden contract (F-44 & F-71)", () => {
 		expect(detected[1]).toContain("twikoo");
 	});
 });
+
+test.describe("full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09)", () => {
+	test("post-trim default build carries zero decorative feature output", async ({
+		page,
+	}) => {
+		const requests = attachRequestCollector(page);
+
+		for (const route of ["/", "/posts/code-examples/", "/about/"]) {
+			const response = await page.goto(route, { waitUntil: "networkidle" });
+			expect(response?.ok(), route).toBe(true);
+
+			// F-60: no Sakura canvas / effect remnants
+			await expect(page.locator("canvas#canvas_sakura"), route).toHaveCount(0);
+
+			// F-61: no Live2D container
+			await expect(page.locator("#l2d-widget-container"), route).toHaveCount(0);
+
+			// F-62: no Spine model container
+			await expect(page.locator("#spine-model-container"), route).toHaveCount(
+				0,
+			);
+
+			// F-63: no music player switch, nav panel, or audio elements
+			await expect(page.locator("#music-player-switch"), route).toHaveCount(0);
+			await expect(page.locator("#music-nav-panel"), route).toHaveCount(0);
+			await expect(page.locator("audio"), route).toHaveCount(0);
+
+			// Optional widgets default OFF (announcement / stats / calendar).
+			// Real DOM anchors: WidgetLayout renders <widget-layout data-id={id}>,
+			// Calendar/SiteStats also carry #calendar-widget / site-stats container ids.
+			await expect(
+				page.locator('widget-layout[data-id="announcement"]'),
+				route,
+			).toHaveCount(0);
+			await expect(page.locator("#site-stats"), route).toHaveCount(0);
+			await expect(page.locator("#calendar-widget"), route).toHaveCount(0);
+
+			// Immersive reading controls default OFF (F-26/D-04 kept optional entry,
+			// post.immersiveReading.enable=false hides the entry-point button).
+			await expect(page.locator("#immersive-reading-btn"), route).toHaveCount(
+				0,
+			);
+		}
+
+		// F-60..63: removed decorative features must issue zero requests.
+		// Scope note (P2-NEW-OD-04): the zero-external-request mandate applies to
+		// OPTIONAL/removed features in their disabled state. KEEP features with
+		// legitimate runtime fetches (e.g. F-51 project GitHub cards over
+		// api.github.com) are exempt and covered by their own contracts.
+		const removedFeatureRequests = requests.filter((url) =>
+			/meting|kuwo|kugou|netease|plantuml|sakura|live2d|spine-player|l2d/i.test(
+				url,
+			),
+		);
+		expect(
+			removedFeatureRequests,
+			`Removed decorative features must make zero requests, got: ${removedFeatureRequests.join(", ")}`,
+		).toEqual([]);
+	});
+
+	test("scrubbed demo credentials never appear in served pages (SEC-R11-08d)", async ({
+		page,
+	}) => {
+		for (const route of ["/", "/posts/code-examples/", "/about/"]) {
+			const response = await page.goto(route, { waitUntil: "load" });
+			expect(response?.ok(), route).toBe(true);
+			const html = (await response?.text()) ?? "";
+			expect(html, route).not.toContain("0ef34371450f9c6c809deaadec6aa8f3");
+		}
+	});
+
+	test("zero localStorage panel writes on load", async ({ page }) => {
+		const panelWrites: string[] = [];
+		await page.addInitScript(() => {
+			const original = window.localStorage.setItem.bind(window.localStorage);
+			window.localStorage.setItem = (key: string, value: string) => {
+				(panelWrites as string[]).push(key);
+				original(key, value);
+			};
+		});
+		await page.goto("/", { waitUntil: "networkidle" });
+		expect(panelWrites, "localStorage keys written on load").toEqual([]);
+	});
+});
+
+test.describe("disabled optional routes return true 404 (F-52/F-55/F-59)", () => {
+	for (const route of ["/booknav/", "/sponsor/", "/vndb/"]) {
+		test(`disabled route ${route} is not emitted (true 404)`, async ({
+			page,
+		}) => {
+			const response = await page.goto(route, { waitUntil: "load" });
+			expect(response?.status(), route).toBe(404);
+		});
+	}
+});

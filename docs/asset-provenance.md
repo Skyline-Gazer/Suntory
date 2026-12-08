@@ -14,12 +14,13 @@
 | 上游个人收款码、广告图与联盟链接 | 不属于可再分发的许可素材 | **已移除** |
 | Spine 运行时（`spine-player`）与演示模型 | Spine Runtimes License，商业使用需 Esoteric Software 授权；模型已在 `1f57a0d` 移除 | **已移除** |
 | 演示相册 | **来源与许可未核实**（上游 demo 素材） | **已移除**：WP-07（F-50）删除相册产品与 `public/gallery/**` 素材 |
-| 樱花效果图 | **来源与许可未核实**（上游 demo 素材） | 保留为演示默认图；WP-09 将移除（见「分发闸门」） |
+| 樱花效果图 | **来源与许可未核实**（上游 demo 素材） | **已移除**：WP-09（F-60）删除 `public/assets/images/effects/sakura.png` |
 
 ## 已移除
 
 | 路径 | 原因 | 说明 |
 | --- | --- | --- |
+| `public/assets/images/effects/sakura.png` | **来源与许可未核实**（上游 demo 素材） | WP-09（F-60）删除，随 SakuraEffect/worker 一起移除 |
 | `public/pio/static/spine-player.min.js`、`.min.css`（约 280 KiB） | Spine Runtimes License：商业使用需向 Esoteric Software 取得授权，不能随 MIT 主题分发 | 看板娘模型本就已在 `1f57a0d` 移除，运行时无可用配套资源 |
 | `public/pio/README.md` | 该文件教用户放入上述运行时 | 使用说明改由 [`features.md`](features.md) §看板娘 描述 |
 | `public/assets/images/sponsor/alipay.png`、`wechat.png` | 上游维护者的个人收款码 | 不是可再分发的许可素材，也与本仓库维护者无关 |
@@ -34,7 +35,6 @@
 
 | 路径 | 体量 | 来源 |
 | --- | --- | --- |
-| `public/assets/images/effects/sakura.png` | 44 KiB | 上游樱花效果图 |
 
 「上游也用这些图」不等于有再分发许可。因此：这些文件可以留在本仓库用于本地演示与视觉回归，但 **npm 打包、对外站点部署、任何形式的分发包在发布前必须替换为自有/已授权素材**，或取得明确授权并在此登记。替换属于产品范围决策（默认视觉会变），已作为范围问题上报 #6。
 
@@ -60,7 +60,7 @@ pnpm build                # 构建后确认 dist/ 不含已移除资产
 
 ## 候选树逐文件清单
 
-Asset audit mode: pending-removal
+Asset audit mode: strict
 
 WP-07 移除演示相册及对应清单条目；WP-09 移除樱花效果和对应条目，同时把上方模式切换为 `strict`。严格模式拒绝所有待移除项。
 
@@ -72,7 +72,6 @@ WP-07 移除演示相册及对应清单条目；WP-09 移除樱花效果和对�
 | `public/assets/css/highlight-github-dark.min.css` | `9f208d022102b1d0c7aebfecd8e42ca7997d5de636649d2b31ea63093d809019` | BSD-3-Clause | highlight.js v11.9.0，版权声明见 JS 文件头 |
 | `public/assets/css/twikoo-custom.css` | `e4c4ae248442e09f4127fa26356f4d7b8cdd13b3c3df2203a0094b72829007bc` | self-authored | 自有样式或演示数据，见上述记录 |
 | `public/assets/fonts/GreatVibes-Regular-2.otf` | `8ce032f679bca53a32a4b6127d51d6be4a769bce4a83896560f025df68584fa1` | OFL-1.1 | Great Vibes，Google Fonts 字体来源 |
-| `public/assets/images/effects/sakura.png` | `427f7a363b07e17ab7900d38d315c2bb2e4e66f8239f837c72de4321931117d9` | pending-removal | 上游演示素材，按 WP-07 / WP-09 移除 |
 | `public/assets/js/highlight.min.js` | `837a6fa5b0c736b52bbde2b2b6190f305da3fc9ed41681db5321507057b5c846` | BSD-3-Clause | highlight.js v11.9.0，版权声明见 JS 文件头 |
 | `public/assets/js/marked.min.js` | `723e4d4e830e66af087de937ae40d6859a52dbc74ddb9857366a771451713433` | MIT | marked v16.2.1，版权声明见文件头 |
 | `public/favicon/favicon-dark-128.png` | `78c59162b90582c9e298176dc035225983a645a731065deb1a6a08c0d9afead1` | MIT | 上游 Firefly 自有主题素材，见上述记录 |
