@@ -510,13 +510,6 @@ export const es: Translation = {
 	[Key.codeCollapsibleCollapsed]: "Bloque de código contraído",
 
 	// Gallery Page
-	[Key.gallery]: "Galería",
-	[Key.galleryDescription]: "Capturando los momentos bonitos de la vida",
-	[Key.galleryPhotos]: "fotos",
-	[Key.galleryAlbums]: "álbumes",
-	[Key.galleryNoAlbums]: "Aún no hay álbumes",
-	[Key.galleryBackToAlbums]: "Volver a los álbumes",
-	[Key.galleryEnterAlbum]: "Abrir álbum",
 	[Key.searchAlbums]: "Buscar álbumes...",
 
 	// Password Protection

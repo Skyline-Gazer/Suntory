@@ -13,7 +13,8 @@
 | 主题 logo / favicon | 上游 Firefly 自身资产，随 MIT 主体提供 | 保留 |
 | 上游个人收款码、广告图与联盟链接 | 不属于可再分发的许可素材 | **已移除** |
 | Spine 运行时（`spine-player`）与演示模型 | Spine Runtimes License，商业使用需 Esoteric Software 授权；模型已在 `1f57a0d` 移除 | **已移除** |
-| 演示相册、樱花效果图 | **来源与许可未核实**（上游 demo 素材） | 保留为演示默认图；**对外分发前必须替换或取得授权**（见「分发闸门」） |
+| 演示相册 | **来源与许可未核实**（上游 demo 素材） | **已移除**：WP-07（F-50）删除相册产品与 `public/gallery/**` 素材 |
+| 樱花效果图 | **来源与许可未核实**（上游 demo 素材） | 保留为演示默认图；WP-09 将移除（见「分发闸门」） |
 
 ## 已移除
 
@@ -25,6 +26,7 @@
 | `public/assets/images/ad/ad1.webp` | 上游广告图（指向第三方联盟链接） | 同上 |
 | `sponsorConfig` 的 ko-fi / 爱发电链接 | 指向上游维护者个人账号 | 置空并默认关闭，启用前填自己的 |
 | `public/pio/models`、`public/assets/music` | 未授权第三方模型与音频 | 基线提交 `1f57a0d` 已移除 |
+| `public/gallery/**`（`firefly-2026/*`、`encrypted-test/*`，含各 `urls.txt`） | 上游演示相册，来源与再分发许可未核实 | WP-07（F-50）移除相册产品；consumer 遗留同路径内容由 `legacyGalleryGuard()` fail-closed 拦截 |
 
 上述文件仍存在于 `git` 历史中，**不做历史改写**；隔离手段是它们不再进入构建产物、也不进入分发包。
 
@@ -32,7 +34,6 @@
 
 | 路径 | 体量 | 来源 |
 | --- | --- | --- |
-| `public/gallery/firefly-2026/*`（含 `cover.avif`）与 `urls.txt` | ~300 KiB | 上游演示相册，图片托管在 `ax1x.com` |
 | `public/assets/images/effects/sakura.png` | 44 KiB | 上游樱花效果图 |
 
 「上游也用这些图」不等于有再分发许可。因此：这些文件可以留在本仓库用于本地演示与视觉回归，但 **npm 打包、对外站点部署、任何形式的分发包在发布前必须替换为自有/已授权素材**，或取得明确授权并在此登记。替换属于产品范围决策（默认视觉会变），已作为范围问题上报 #6。
@@ -86,10 +87,6 @@ WP-07 移除演示相册及对应清单条目；WP-09 移除樱花效果和对�
 | `public/favicon/firefly-180.png` | `ba0e5f593c757743ee6adc50c9729a9f4f9f2dea09cc001220a0154f2613e980` | MIT | 上游 Firefly 自有主题素材，见上述记录 |
 | `public/favicon/firefly-192.png` | `f7a782838c54e3002d85cb63b09c1b339eea232c761e5b52368aeaf602f31f4e` | MIT | 上游 Firefly 自有主题素材，见上述记录 |
 | `public/favicon/firefly-32.png` | `b1d6d8421ae831093ec6c4ec781f2baba96030548cf28edaca0f1f954e5b74da` | MIT | 上游 Firefly 自有主题素材，见上述记录 |
-| `public/gallery/encrypted-test/urls.txt` | `4d1155dd7bdf49a14272b5abe831df74f78f5676579c6dc2adc28fb2eb2b779d` | pending-removal | 上游演示素材，按 WP-07 / WP-09 移除 |
-| `public/gallery/firefly-2026/1.avif` | `2cc0dbc9ce375cb12436e9a2aea91d61c192482751652eef04c2ad5af1d4309c` | pending-removal | 上游演示素材，按 WP-07 / WP-09 移除 |
-| `public/gallery/firefly-2026/cover.avif` | `24784cc8f85560671be3585dbd4fc3fab2f7a4a0dd96ad4558b626bf17cba8a4` | pending-removal | 上游演示素材，按 WP-07 / WP-09 移除 |
-| `public/gallery/firefly-2026/urls.txt` | `4d1155dd7bdf49a14272b5abe831df74f78f5676579c6dc2adc28fb2eb2b779d` | pending-removal | 上游演示素材，按 WP-07 / WP-09 移除 |
 | `src/assets/images/DesktopWallpaper/d1.avif` | `7e16681f464059dd652038a2f77c4e2b314820e68395afb803a3616e42ee2b20` | local-solid-color | 本地纯色，无第三方输入，2416×1376 |
 | `src/assets/images/DesktopWallpaper/d2.avif` | `47b6e87e5ba4f9d1db69cb79ee9e7ebc72e911c6a71badc1216cc0b20e49dc35` | local-solid-color | 本地纯色，无第三方输入，2688×1536 |
 | `src/assets/images/DesktopWallpaper/d3.avif` | `47b6e87e5ba4f9d1db69cb79ee9e7ebc72e911c6a71badc1216cc0b20e49dc35` | local-solid-color | 本地纯色，无第三方输入，2688×1536 |
