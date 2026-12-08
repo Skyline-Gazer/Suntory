@@ -104,6 +104,26 @@ test("telemetry mode reports non-zero determinism/clock-leak without failing", (
 	assert.equal(verdict.strictDeterminism, false);
 });
 
+test("telemetry cannot mask a size-ceiling failure (exit-honesty contract)", () => {
+	// Sourcery review finding, PR #117: `--telemetry` suspends only the
+	// determinism/clock rows. A verdict failing a size ceiling must carry
+	// that failure in telemetry mode too, so the CLI's suspension check
+	// (`telemetrySuspensions.length === failures.length`) sees a
+	// non-suspended failure and exits 1. This pins the evaluateBudget half
+	// of that contract: a size failure survives into telemetry verdicts.
+	const verdict = evaluateBudget(
+		cleanMeasurements({
+			determinismDiffCount: 30,
+			clockLeakCount: 1,
+			criticalCssGzBytes: 58_549,
+		}),
+		{ strictDeterminism: false },
+	);
+	assert.equal(verdict.pass, false, "size failure must fail in telemetry mode");
+	assert.equal(verdict.failures.length, 1);
+	assert.match(verdict.failures[0], /criticalCssGzBytes/);
+});
+
 test("telemetry mode still fails closed on missing determinism data", () => {
 	const measurements = cleanMeasurements();
 	delete measurements.determinismDiffCount;

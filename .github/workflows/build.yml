@@ -124,10 +124,19 @@ jobs:
             // findings, PR #117): a successful pre-check that computed
             // `rebuild` must never advertise skip-eligibility.
             console.log('decision=' + (decision.action === 'skip' ? 'skip-eligible' : 'rebuild'));
+            // Export the instant the fingerprint actually hashed (Sourcery
+            // review finding, PR #117): when SUNTORY_BUILD_INSTANT is unset
+            // the fingerprint hashes the constant 'unset' while the build
+            // renders wall-clock stamps — two runs of one commit then share
+            // a hash despite differing rendered timestamps, so a skip could
+            // reuse output whose feed stamps differ. The consumer that skips
+            // must export this value and pass it as SUNTORY_BUILD_INSTANT to
+            // the build it skips, making the hashed instant the rendered one.
+            console.log('effective_build_instant=' + (process.env.SUNTORY_BUILD_INSTANT ?? 'unset'));
           " 2>&1 | {
             while IFS= read -r line; do
               case "$line" in
-                decision=*) echo "$line" >> "$GITHUB_OUTPUT" ;;
+                decision=*|effective_build_instant=*) echo "$line" >> "$GITHUB_OUTPUT" ;;
                 *) echo "$line" ;;
               esac
             done
@@ -140,7 +149,11 @@ jobs:
       # The pre-check records skip-eligibility but CI always runs the full
       # native static build (Option A) on PR heads: correctness first, the
       # dual cache still shortens it. A deployment pipeline may consume the
-      # decision to skip when fingerprint + manifest match (OUT-0425).
+      # decision to skip when fingerprint + manifest match (OUT-0425) — and
+      # when it does, it must forward `steps.fingerprint.outputs
+      # .effective_build_instant` as SUNTORY_BUILD_INSTANT to the build it
+      # skips (see the pre-check step), so the hashed instant is the
+      # rendered one.
       - name: Run Production Build
         env:
           BASE_URL: /

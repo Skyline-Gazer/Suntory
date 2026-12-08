@@ -375,6 +375,16 @@ if (isMain()) {
 	// are still open, so the counts stay visible in CI without blocking every
 	// dev PR. `--strict-determinism` additionally makes the determinism rows
 	// hard failures in enforcement mode.
+	//
+	// Exit-code honesty (Sourcery review finding, PR #117): telemetry mode
+	// suspends only the determinism/clock-leak rows (evaluateBudget already
+	// scopes it that way) — a failing verdict for any other ceiling
+	// (router JS, CSS, HTML size, wall clock, missing data) exits 1 in every
+	// mode, so `--telemetry` can never mask a size regression or absent
+	// output. The registered debts that motivated the flag are exactly the
+	// determinism/clock rows plus two size debts tracked for closure, so the
+	// current CI invocation still exits 0 while they remain open — and the
+	// moment they close (or any NEW size regression appears), CI fails.
 	const telemetryOnly = args.includes("--telemetry");
 
 	const distMeasurements = measureDist(distRoot);
@@ -393,5 +403,18 @@ if (isMain()) {
 		},
 	);
 	process.stdout.write(`${JSON.stringify(verdict, null, 2)}\n`);
-	process.exit(telemetryOnly || verdict.pass ? 0 : 1);
+	// Telemetry suspends ONLY determinism/clock rows; a verdict failing on any
+	// other ceiling exits 1 in every mode (see the comment above).
+	const telemetrySuspensions = verdict.failures.filter((failure) =>
+		["determinismDiffCount", "clockLeakCount"].some((key) =>
+			failure.startsWith(`${key}:`),
+		),
+	);
+	process.exit(
+		telemetryOnly && telemetrySuspensions.length === verdict.failures.length
+			? 0
+			: verdict.pass
+				? 0
+				: 1,
+	);
 }
