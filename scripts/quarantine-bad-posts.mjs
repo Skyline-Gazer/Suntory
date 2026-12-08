@@ -125,7 +125,10 @@ function hasMissingImage(file) {
 	try {
 		({ data, content } = matter(raw));
 	} catch (err) {
-		// 某篇 frontmatter 写崩了（比如重复键）就隔离并告警，别让整轮跟着死
+		// Malformed frontmatter — unreachable from main() (it quarantines on
+		// its own parse failure), but keep the guard for direct callers: a
+		// cached failed parse can return empty data instead of throwing on
+		// the second attempt (gray-matter engine cache).
 		console.warn(
 			`⚠️ frontmatter parse failed, quarantining: ${file}\n   ${err.message}`,
 		);
@@ -182,7 +185,17 @@ function main() {
 				// A concurrent instance already moved this file — treat as handled.
 				continue;
 			}
-			// hasMissingImage will re-parse and quarantine with its own diagnostic
+			// Malformed frontmatter (Devin review finding, PR #111): quarantine
+			// here, fail-closed. Delegating to hasMissingImage's re-parse does
+			// NOT work — gray-matter caches the failed engine result, so the
+			// second parse returns empty data instead of throwing, and a
+			// malformed post with no missing images would stay in place and
+			// keep breaking the build with no diagnostic.
+			console.warn(
+				`⚠️ frontmatter parse failed, quarantining: ${contained}\n   ${err.message}`,
+			);
+			if (quarantineFile(contained)) moved++;
+			continue;
 		}
 		if (data && hasLegacyEncryption(data)) {
 			if (quarantineFile(contained)) {

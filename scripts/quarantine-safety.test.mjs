@@ -258,6 +258,48 @@ test("quarantine refuses to overwrite existing quarantine copies (evidence prese
 	rmSync(root, { recursive: true, force: true });
 });
 
+test("malformed frontmatter post is quarantined, not silently skipped", () => {
+	// Devin review finding (PR #111): a post whose frontmatter fails YAML
+	// parsing must not escape quarantine because main()'s own parse throws.
+	// main() falls through to hasMissingImage(), which re-parses and returns
+	// true on parse failure — this test pins that fail-closed path.
+	const { root, postsDir, quarantineDir } = makeScenario("malformed");
+
+	writeFileSync(
+		path.join(postsDir, "broken.md"),
+		[
+			"---",
+			"title: broken",
+			"published: 2026-01-01",
+			"tags: [unclosed",
+			'description: "unterminated string',
+			"---",
+			"",
+			"body",
+			"",
+		].join("\n"),
+	);
+	writeFileSync(
+		path.join(postsDir, "normal.md"),
+		"---\ntitle: normal\npublished: 2026-01-01\n---\n\nnormal\n",
+	);
+
+	const stdout = runQuarantine(root);
+
+	assert.equal(
+		existsSync(path.join(postsDir, "broken.md")),
+		false,
+		"malformed post must be moved out of posts root",
+	);
+	assert.match(
+		readdirSync(quarantineDir, { recursive: true }).join("\n"),
+		/broken\.md/,
+	);
+	assert.equal(existsSync(path.join(postsDir, "normal.md")), true);
+	assert.match(stdout, /frontmatter parse failed, quarantining/);
+	rmSync(root, { recursive: true, force: true });
+});
+
 test("in-root legacy password post is quarantined cleanly (fail-closed diagnostics)", () => {
 	const { root, postsDir, quarantineDir } = makeScenario("in-root-legacy");
 

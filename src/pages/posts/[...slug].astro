@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Comment from "@components/comment/index.astro";
 import Markdown from "@components/common/Markdown.astro";
 import KatexManager from "@components/features/KatexManager.astro";
@@ -11,7 +11,7 @@ import "@/styles/banner-post.css";
 import {
 	getRelatedPosts,
 	getSeriesPosts,
-	getSortedPosts,
+	getSortedPostsForRoutes,
 } from "@utils/content-utils";
 import {
 	getCategoryUrl,
@@ -53,16 +53,15 @@ const showSponsorButton =
 const showPostActionCard = siteConfig.post.share || showSponsorButton;
 
 export async function getStaticPaths() {
-	// Canonical visibility (OD-03/ICR-OD-16): draft/private never emit routes
-	// in production; unlisted still emits (direct URL renders 200) but is
-	// excluded from every listing/feed/index upstream. In dev the draft gate
-	// opens (same rule as isPubliclyListed) so listings' draft links resolve
-	// instead of 404ing.
-	const blogEntries = await getCollection("posts", ({ data }) => {
-		if (data.private === true) return false;
-		if (data.draft === true) return !import.meta.env.PROD;
-		return true;
-	});
+	// Canonical visibility (OD-03/ICR-OD-16): private never emits routes;
+	// drafts emit in dev only so listings' draft links resolve instead of
+	// 404ing; unlisted still emits (direct URL renders 200) but is excluded
+	// from every listing/feed/index upstream. getSortedPostsForRoutes also
+	// assigns prev/next neighbors exactly like getSortedPosts, so direct
+	// previews (including unlisted routes) keep post navigation — without it
+	// nextSlug/prevSlug stay undefined and the nav buttons lose their titles
+	// (Devin review finding, PR #111).
+	const blogEntries = await getSortedPostsForRoutes();
 	return blogEntries.map((entry) => {
 		// 将 id 转换为 slug（移除扩展名）以匹配路由参数
 		const slug = removeFileExtension(entry.id);
