@@ -4,9 +4,17 @@ import "@/styles/markdown-extend.styl";
 
 interface Props {
 	class: string;
+	// Canonical visibility (L5-WP-10, OD-03/ICR-OD-16): noindex/unlisted posts
+	// render at their direct URL but stay out of Pagefind's search index.
+	ignorePagefind?: boolean;
 }
 const className = Astro.props.class;
+const ignorePagefind = Astro.props.ignorePagefind === true;
 ---
-<div data-pagefind-body class={`prose dark:prose-invert prose-base max-w-none! custom-md ${className}`}>
+<div
+	data-pagefind-body={!ignorePagefind ? true : undefined}
+	data-pagefind-ignore={ignorePagefind ? "all" : undefined}
+	class={`prose dark:prose-invert prose-base max-w-none! custom-md ${className}`}
+>
     <slot/>
 </div>

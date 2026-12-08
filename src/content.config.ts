@@ -19,8 +19,9 @@ type PostData = {
 	licenseName: string;
 	licenseUrl: string;
 	comment: boolean;
-	password: string;
-	passwordHint: string;
+	private: boolean;
+	noindex: boolean;
+	unlisted: boolean;
 	series: string;
 	seriesOrder?: number;
 	prevTitle: string;
@@ -55,33 +56,56 @@ type ContentCollection<T> = CollectionConfig<
 
 const postsCollection: ContentCollection<PostData> = defineCollection({
 	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
-	schema: z.object({
-		title: z.string(),
-		published: z.date(),
-		updated: z.date().optional(),
-		draft: z.boolean().optional().default(false),
-		description: z.string().optional().default(""),
-		image: z.string().optional().default(""),
-		tags: z.array(z.string()).optional().default([]),
-		category: z.string().optional().nullable().default(""),
-		lang: z.string().optional().default(""),
-		pinned: z.boolean().optional().default(false),
-		author: z.string().optional().default(""),
-		sourceLink: z.string().optional().default(""),
-		licenseName: z.string().optional().default(""),
-		licenseUrl: z.string().optional().default(""),
-		comment: z.boolean().optional().default(true),
-		password: z.string().optional().default(""),
-		passwordHint: z.string().optional().default(""),
-		series: z.string().optional().default(""),
-		seriesOrder: z.number().optional(),
+	schema: z
+		.object({
+			title: z.string(),
+			published: z.date(),
+			updated: z.date().optional(),
+			draft: z.boolean().optional().default(false),
+			description: z.string().optional().default(""),
+			image: z.string().optional().default(""),
+			tags: z.array(z.string()).optional().default([]),
+			category: z.string().optional().nullable().default(""),
+			lang: z.string().optional().default(""),
+			pinned: z.boolean().optional().default(false),
+			author: z.string().optional().default(""),
+			sourceLink: z.string().optional().default(""),
+			licenseName: z.string().optional().default(""),
+			licenseUrl: z.string().optional().default(""),
+			comment: z.boolean().optional().default(true),
+			// Canonical publication flags (OD-03 / ICR-OD-16, L5-WP-10):
+			// draft/private = never published anywhere; noindex = render but keep out of
+			// sitemap/feeds/listings; unlisted = direct URL renders but stays out of all
+			// listings/feeds/indexes. Fail closed on legacy encryption keys below.
+			private: z.boolean().optional().default(false),
+			noindex: z.boolean().optional().default(false),
+			unlisted: z.boolean().optional().default(false),
+			series: z.string().optional().default(""),
+			seriesOrder: z.number().optional(),
 
-		/* For internal use */
-		prevTitle: z.string().default(""),
-		prevSlug: z.string().default(""),
-		nextTitle: z.string().default(""),
-		nextSlug: z.string().default(""),
-	}),
+			/* For internal use */
+			prevTitle: z.string().default(""),
+			prevSlug: z.string().default(""),
+			nextTitle: z.string().default(""),
+			nextSlug: z.string().default(""),
+		})
+		// Keep unknown keys so the fail-closed check below can see legacy fields
+		// (z.object's default strip mode would silently drop them first).
+		.passthrough()
+		// P2-NEW-OD-01 / SEC-R11-01 (L5-WP-10): legacy encryption keys fail closed.
+		// Never silently stripped, auto-decrypted, or auto-published — the build
+		// aborts with the offending file's route so the author can migrate.
+		.superRefine((data, ctx) => {
+			for (const key of ["password", "passwordHint", "encrypted"]) {
+				if (key in data) {
+					ctx.addIssue({
+						code: z.ZodIssueCode.custom,
+						path: [key],
+						message: `LEGACY_ENCRYPTION_FORBIDDEN: frontmatter key "${key}" is no longer supported (F-34 removal, L5-WP-10). Remove the key and publish the content plainly, or move the file to src/content/_quarantine/`,
+					});
+				}
+			}
+		}),
 });
 
 const specCollection: ContentCollection<Record<string, never>> =

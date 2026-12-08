@@ -340,7 +340,6 @@ export const ko: Translation = {
 	[Key.noSeries]: "시리즈가 없습니다",
 
 	// Encrypted
-	[Key.postEncrypted]: "이 게시글은 암호화되어 있습니다",
 
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "배경화면 모드",
@@ -466,15 +465,6 @@ export const ko: Translation = {
 	[Key.searchAlbums]: "앨범 검색...",
 
 	// Password Protection
-	[Key.passwordProtected]: "비밀번호로 보호됨",
-	[Key.passwordProtectedDesc]:
-		"이 콘텐츠는 비밀번호로 보호되어 있습니다. 보려면 비밀번호를 입력하세요.",
-	[Key.passwordHint]: "힌트",
-	[Key.passwordPlaceholder]: "비밀번호 입력",
-	[Key.passwordSubmit]: "잠금 해제",
-	[Key.passwordError]: "비밀번호가 올바르지 않습니다. 다시 시도해 주세요.",
-	[Key.passwordProtectedRss]:
-		"이 글은 암호화되어 있습니다. 웹사이트에서 확인해 주세요.",
 
 	// Background video player
 	[Key.videoPlay]: "배경 영상 재생",

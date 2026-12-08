@@ -3,28 +3,41 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils";
 
-// // Retrieve posts and sort them by publication date
-async function getRawSortedPosts() {
-	const allBlogPosts = await getCollection("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
-
-	const sorted = allBlogPosts.sort((a, b) => {
-		// 首先按置顶状态排序，置顶文章在前
-		if (a.data.pinned && !b.data.pinned) return -1;
-		if (!a.data.pinned && b.data.pinned) return 1;
-
-		// 如果置顶状态相同，则按发布日期排序
-		const dateA = new Date(a.data.published);
-		const dateB = new Date(b.data.published);
-		return dateA > dateB ? -1 : 1;
-	});
-	return sorted;
+// Canonical public discovery predicate (OD-03 / ICR-OD-16, L5-WP-10):
+// draft/private are never public; unlisted is direct-URL-only (200) but
+// excluded from every listing, feed, taxonomy, and index surface.
+// noindex still appears in on-site listings (it renders normally) but is
+// excluded from sitemap/feeds/llms/allPostMeta via the surfaces that
+// consume their own filters — see astro.config.mjs, feed-utils, llms.txt.
+export function isPubliclyListed(
+	data: { draft?: boolean; private?: boolean; unlisted?: boolean },
+	isProd: boolean,
+): boolean {
+	// private is never listed anywhere — including the dev server — so private
+	// metadata cannot leak through dev-only preview endpoints such as
+	// /api/allPostMeta.json (Devin review finding, PR #111), and private cards
+	// can't appear in dev listings pointing at routes that never exist.
+	if (data.private === true) return false;
+	if (!isProd) return true;
+	return data.draft !== true && data.unlisted !== true;
 }
 
-export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
-	const sorted = await getRawSortedPosts();
+// 置顶优先，再按发布日期降序
+function sortPinnedThenPublished(
+	a: CollectionEntry<"posts">,
+	b: CollectionEntry<"posts">,
+): number {
+	// 首先按置顶状态排序，置顶文章在前
+	if (a.data.pinned && !b.data.pinned) return -1;
+	if (!a.data.pinned && b.data.pinned) return 1;
 
+	// 如果置顶状态相同，则按发布日期排序
+	const dateA = new Date(a.data.published);
+	const dateB = new Date(b.data.published);
+	return dateA > dateB ? -1 : 1;
+}
+
+function assignNeighbors(sorted: CollectionEntry<"posts">[]) {
 	for (let i = 1; i < sorted.length; i++) {
 		sorted[i].data.nextSlug = sorted[i - 1].id;
 		sorted[i].data.nextTitle = sorted[i - 1].data.title;
@@ -33,7 +46,43 @@ export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
 		sorted[i].data.prevSlug = sorted[i + 1].id;
 		sorted[i].data.prevTitle = sorted[i + 1].data.title;
 	}
+}
 
+// // Retrieve posts and sort them by publication date
+async function getRawSortedPosts() {
+	const allBlogPosts = await getCollection("posts", ({ data }) => {
+		return isPubliclyListed(data, import.meta.env.PROD);
+	});
+
+	const sorted = allBlogPosts.sort(sortPinnedThenPublished);
+	return sorted;
+}
+
+export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
+	const sorted = await getRawSortedPosts();
+	assignNeighbors(sorted);
+	return sorted;
+}
+
+/**
+ * Posts eligible to emit direct routes for [...slug].getStaticPaths
+ * (L5-WP-10, OD-03/ICR-OD-16): private never emits; drafts emit in dev only
+ * (authoring preview, same gate isPubliclyListed opens); unlisted emits —
+ * its contract is direct-URL 200 with zero listing presence. Neighbors are
+ * assigned exactly like getSortedPosts so post navigation (prev/next) works
+ * on direct previews too — getStaticPaths must not use getSortedPosts since
+ * its prod filter would drop unlisted routes (Devin review finding, PR #111).
+ */
+export async function getSortedPostsForRoutes(): Promise<
+	CollectionEntry<"posts">[]
+> {
+	const blogEntries = await getCollection("posts", ({ data }) => {
+		if (data.private === true) return false;
+		if (data.draft === true) return !import.meta.env.PROD;
+		return true;
+	});
+	const sorted = blogEntries.sort(sortPinnedThenPublished);
+	assignNeighbors(sorted);
 	return sorted;
 }
 export type PostForList = {
@@ -61,7 +110,7 @@ export async function getSortedProjects(): Promise<
 	CollectionEntry<"projects">[]
 > {
 	const allProjects = await getCollection("projects", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isPubliclyListed(data, import.meta.env.PROD);
 	});
 
 	return allProjects.sort((a, b) => {
@@ -158,7 +207,7 @@ export type Tag = {
 
 export async function getTagList(): Promise<Tag[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isPubliclyListed(data, import.meta.env.PROD);
 	});
 
 	const countMap: { [key: string]: number } = {};
@@ -185,7 +234,7 @@ export type Category = {
 
 export async function getCategoryList(): Promise<Category[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isPubliclyListed(data, import.meta.env.PROD);
 	});
 	const count: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
@@ -261,13 +310,11 @@ export async function getRelatedPosts(
 	maxCount = 5,
 ): Promise<PostForList[]> {
 	const allPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isPubliclyListed(data, import.meta.env.PROD);
 	});
 
 	// 排除自身和加密文章
-	const candidates = allPosts.filter(
-		(p) => p.id !== currentPost.id && !p.data.password,
-	);
+	const candidates = allPosts.filter((p) => p.id !== currentPost.id);
 
 	const currentTags = new Set(currentPost.data.tags || []);
 	const currentTokens = tokenizeTitle(currentPost.data.title);

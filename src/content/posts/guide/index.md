@@ -49,8 +49,11 @@ draft: false
 | `draft`       | 如果这篇文章仍是草稿，则不会显示。                                                                                                                                                                  |
 | `comment`     | 是否启用此文章的评论功能。默认为 `true`。                                                                                                                                                           |
 | `slug`        | 自定义文章 URL 路径。如果不设置，将使用文件名作为 URL。                                                                                                                                              |
-| `password`    | 文章密码。设置后文章内容将被 AES-256-GCM 加密，访客需输入密码才能查看。                                                                                                                              |
-| `passwordHint`| 密码提示。显示在密码输入框上方，帮助访客回忆密码，也可以不加。                                                                                                                                                    |
+| `private`     | 设为 `true` 后文章完全不发布（无路由、无列表、无订阅源）。                                                                                                                                          |
+| `unlisted`    | 设为 `true` 后文章仅可通过直链访问（HTTP 200），不出现在任何列表、归档、分类、标签、系列、订阅源、`llms.txt`、`allPostMeta.json` 与 sitemap 中。                                                    |
+| `noindex`     | 设为 `true` 后文章正常渲染并出现在站内列表，但带 `noindex, noarchive` robots 标记，且从 sitemap、RSS、Atom、`llms.txt`、`allPostMeta.json` 与 Pagefind 搜索索引中排除。                              |
+
+> 文章加密功能已移除（F-34）：frontmatter 中的 `password` / `passwordHint` / `encrypted` 键会使构建以 `LEGACY_ENCRYPTION_FORBIDDEN` 失败关闭，不会被自动解密或发布。请移除这些键后正常发布，或将文件移至 `src/content/_quarantine/`。
 
 ## 文章文件的放置位置
 

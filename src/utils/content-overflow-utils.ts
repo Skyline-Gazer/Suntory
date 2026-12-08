@@ -67,7 +67,4 @@ export function registerContentOverflowListeners(): void {
 		"astro:page-load",
 		scheduleContentOverflowEnhancements,
 	);
-	document.addEventListener("password:decrypted", () => {
-		setTimeout(scheduleContentOverflowEnhancements, 200);
-	});
 }

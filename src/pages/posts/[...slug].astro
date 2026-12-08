@@ -2,7 +2,6 @@
 import { render } from "astro:content";
 import Comment from "@components/comment/index.astro";
 import Markdown from "@components/common/Markdown.astro";
-import EncryptedPost from "@components/features/EncryptedPost.astro";
 import KatexManager from "@components/features/KatexManager.astro";
 import License from "@components/misc/License.astro";
 import I18nKey from "@i18n/i18nKey";
@@ -12,7 +11,7 @@ import "@/styles/banner-post.css";
 import {
 	getRelatedPosts,
 	getSeriesPosts,
-	getSortedPosts,
+	getSortedPostsForRoutes,
 } from "@utils/content-utils";
 import {
 	getCategoryUrl,
@@ -54,7 +53,15 @@ const showSponsorButton =
 const showPostActionCard = siteConfig.post.share || showSponsorButton;
 
 export async function getStaticPaths() {
-	const blogEntries = await getSortedPosts();
+	// Canonical visibility (OD-03/ICR-OD-16): private never emits routes;
+	// drafts emit in dev only so listings' draft links resolve instead of
+	// 404ing; unlisted still emits (direct URL renders 200) but is excluded
+	// from every listing/feed/index upstream. getSortedPostsForRoutes also
+	// assigns prev/next neighbors exactly like getSortedPosts, so direct
+	// previews (including unlisted routes) keep post navigation — without it
+	// nextSlug/prevSlug stay undefined and the nav buttons lose their titles
+	// (Devin review finding, PR #111).
+	const blogEntries = await getSortedPostsForRoutes();
 	return blogEntries.map((entry) => {
 		// 将 id 转换为 slug（移除扩展名）以匹配路由参数
 		const slug = removeFileExtension(entry.id);
@@ -70,11 +77,12 @@ const { Content, headings } = await render(entry);
 
 const { remarkPluginFrontmatter } = await render(entry);
 
-// 受保护文章的摘要属于加密正文的一部分：head / JSON-LD / 横幅 / 分享图统一换成提示语，
-// 与 feed、sitemap、OG、llms 的屏蔽保持一致（issue #3）。
-const publicDescription = entry.data.password
-	? i18n(I18nKey.passwordProtectedDesc)
-	: entry.data.description || entry.data.title;
+// Canonical visibility (OD-03/ICR-OD-16): noindex/unlisted posts render at their
+// direct URL but stay out of Pagefind's search index (data-pagefind-ignore=all).
+const isNoindexOrUnlisted =
+	entry.data.noindex === true || entry.data.unlisted === true;
+
+const publicDescription = entry.data.description || entry.data.title;
 
 const bannerPostMeta = {
 	title: entry.data.title,
@@ -219,7 +227,6 @@ const seriesData = await getSeriesPosts(entry);
   ogImageHeight={coverImage?.height}
   ogImageAlt={entry.data.title}
   headings={headings}
-  encrypted={!!entry.data.password}
   bannerPostMeta={bannerPostMeta}
 >
   <!-- KaTeX 按需加载 - 仅在文章页面 -->
@@ -237,8 +244,10 @@ const seriesData = await getSeriesPosts(entry);
   {entry.data.tags.map((tag) => (
     <meta slot="head" property="article:tag" content={tag.trim()} />
   ))}
-  {/* 加密/密码保护文章：内容不可被爬取，标注 noindex, noarchive */}
-  {entry.data.password && (
+  {/* Canonical visibility (OD-03/ICR-OD-16): noindex keeps search engines out
+      while the page still renders for direct links; unlisted renders but is
+      excluded from all listings/feeds/indexes upstream. */}
+  {(entry.data.noindex || entry.data.private || entry.data.draft) && (
     <meta slot="head" name="robots" content="noindex, noarchive" />
   )}
 
@@ -285,16 +294,10 @@ const seriesData = await getSeriesPosts(entry);
                   {" " + i18n(remarkPluginFrontmatter.minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}
                 </span>
               </div>
-              {entry.data.password && (
-                <div class="flex items-center gap-1 whitespace-nowrap">
-                  <Icon name="material-symbols:lock-outline" class="text-base" />
-                  <span>{i18n(I18nKey.postEncrypted)}</span>
-                </div>
-              )}
             </div>
             <div class="absolute inset-x-0 bottom-0 px-6 md:px-9 pt-10 pb-3 bg-gradient-to-t from-black/80 via-black/45 to-transparent">
               <div
-                data-pagefind-body
+                data-pagefind-body={!isNoindexOrUnlisted ? true : undefined}
                 data-pagefind-weight="10"
                 data-pagefind-meta="title"
                 class="mb-2 text-xl md:text-2xl font-bold leading-tight text-white"
@@ -350,18 +353,6 @@ const seriesData = await getSeriesPosts(entry);
                 }
               </div>
             </div>
-            {entry.data.password && (
-              <div class="flex flex-row items-center">
-                <div
-                  class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
-                >
-                  <Icon name="material-symbols:lock-outline" />
-                </div>
-                <div class="text-sm">
-                  {i18n(I18nKey.postEncrypted)}
-                </div>
-              </div>
-            )}
           </div>
         )
       }
@@ -371,7 +362,7 @@ const seriesData = await getSeriesPosts(entry);
         !usePostCoverOverlay && (
           <div class="relative onload-animation">
             <div
-              data-pagefind-body
+              data-pagefind-body={!isNoindexOrUnlisted ? true : undefined}
               data-pagefind-weight="10"
               data-pagefind-meta="title"
               class="transition w-full block font-bold mb-3
@@ -434,99 +425,11 @@ const seriesData = await getSeriesPosts(entry);
         )
       }
 
-      {entry.data.password ? (
-        <EncryptedPost password={entry.data.password} slug={entry.id} hint={entry.data.passwordHint}>
-          <Markdown class="mb-6 markdown-content onload-animation">
-            <Content />
-          </Markdown>
-
-          {/* 打赏按钮 & 分享按钮 */}
-          {
-            showPostActionCard && (
-              <div class="mb-6 rounded-xl onload-animation">
-                <div class="p-6 bg-(--license-block-bg) rounded-xl">
-                  <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="flex items-center gap-3 flex-1">
-                      <div class="h-12 w-12 rounded-lg bg-(--primary) flex items-center justify-center text-white dark:text-black/70 shrink-0">
-                        <Icon
-                          name={sponsorConfig.showButtonInPost &&
-                          siteConfig.pages.sponsor
-                            ? "material-symbols:favorite"
-                            : "material-symbols:share"}
-                          class="text-2xl"
-                        />
-                      </div>
-                      <div>
-                        <h3 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100 mb-1">
-                          {
-                            sponsorConfig.showButtonInPost && siteConfig.pages.sponsor
-                              ? i18n(I18nKey.sponsorButton)
-                              : i18n(I18nKey.shareOnSocial)
-                          }
-                        </h3>
-                        <p class="text-sm text-neutral-600 dark:text-neutral-400">
-                          {
-                            sponsorConfig.showButtonInPost && siteConfig.pages.sponsor
-                              ? i18n(I18nKey.sponsorButtonText)
-                              : i18n(I18nKey.shareOnSocialDescription)
-                          }
-                        </p>
-                      </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                      {
-                        siteConfig.post.share && (
-                          <SharePoster
-                            client:load
-                            title={entry.data.title}
-                            author={entry.data.author || profileConfig.name}
-                            description={publicDescription}
-                            pubDate={formatDateToYYYYMMDD(entry.data.published)}
-                            coverImage={posterCoverUrl}
-                            coverImageSelector={posterCoverSelector}
-                            url={Astro.url.href}
-                            siteTitle={siteConfig.title}
-                            avatar={posterAvatarUrl}
-                            avatarSelector={posterAvatarSelector}
-                          />
-                        )
-                      }
-                      {
-                        showSponsorButton && (
-                          <a
-                            href={url("/sponsor/")}
-                            class="inline-flex items-center gap-2 px-6 py-3 bg-(--primary) text-white dark:text-black/70 rounded-lg font-medium hover:bg-(--primary)/80 hover:scale-105 active:scale-95 transition-all whitespace-nowrap"
-                          >
-                            <span>{i18n(I18nKey.sponsor)}</span>
-                            <Icon name="fa7-solid:arrow-right" class="text-sm" />
-                          </a>
-                        )
-                      }
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )
-          }
-
-          {
-            licenseConfig.enable && (
-              <License
-                title={entry.data.title}
-                id={entry.id}
-                pubDate={entry.data.published}
-                author={entry.data.author}
-                sourceLink={entry.data.sourceLink}
-                licenseName={entry.data.licenseName}
-                licenseUrl={entry.data.licenseUrl}
-                class="mb-6 rounded-xl license-container onload-animation"
-              />
-            )
-          }
-        </EncryptedPost>
-      ) : (
         <>
-          <Markdown class="mb-6 markdown-content onload-animation">
+          <Markdown
+            class="mb-6 markdown-content onload-animation"
+            ignorePagefind={isNoindexOrUnlisted}
+          >
             <Content />
           </Markdown>
 
@@ -614,8 +517,7 @@ const seriesData = await getSeriesPosts(entry);
             )
           }
         </>
-      )}
-    </div>
+      </div>
   </div>
 
   <!-- 上次编辑时间 -->
@@ -737,5 +639,5 @@ const seriesData = await getSeriesPosts(entry);
   }
 
   <!-- 评论 -->
-  {entry.data.comment && !entry.data.password && <Comment post={entry} />}
+  {entry.data.comment && <Comment post={entry} />}
 </MainGridLayout>

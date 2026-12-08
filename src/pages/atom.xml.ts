@@ -8,7 +8,10 @@ export const prerender = true;
 
 export async function GET(context: APIContext): Promise<Response> {
 	const includeContent = (siteConfig.feed?.contentMode ?? "full") === "full";
-	const blog = await getSortedPosts();
+	// Canonical visibility (L5-WP-10): noindex posts stay out of feeds too.
+	const blog = (await getSortedPosts()).filter(
+		(post) => post.data.noindex !== true,
+	);
 	const entries = await renderFeedEntries(blog, { includeContent });
 	const site = context.site ?? new URL(siteConfig.site_url);
 	const xml = buildAtomFeed({
