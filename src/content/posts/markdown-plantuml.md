@@ -1,4 +1,5 @@
 ---
+id: markdown-plantuml
 title: Markdown PlantUML 图表
 published: 1970-01-01
 description: 用 Markdown 代码块展示 PlantUML 源码示例。

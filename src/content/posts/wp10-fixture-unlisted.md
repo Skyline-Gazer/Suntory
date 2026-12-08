@@ -1,4 +1,5 @@
 ---
+id: wp10-fixture-unlisted
 title: WP10 Fixture Unlisted Post
 published: 2020-01-03
 tags: [wp10-fixture]

@@ -6,6 +6,9 @@ import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { getTagList } from "@/utils/content-utils";
 import { getTagUrl } from "@/utils/url-utils";
 
+// Canonical visibility (L5-WP-10/11A): getTagList applies the single
+// canonical predicate via getCollection — draft/private/unlisted posts never
+// reach this static taxonomy index.
 const tags = await getTagList();
 
 // Top 10 标签排行

@@ -2,8 +2,10 @@ import { getSortedPosts } from "@/utils/content-utils";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 
 export async function GET(): Promise<Response> {
-	// Canonical visibility (L5-WP-10, OD-03/ICR-OD-16): noindex posts render at
-	// their direct URL but stay out of the discovery index JSON too.
+	// Canonical visibility (L5-WP-10/11A): getSortedPosts applies the single
+	// canonical predicate (private excluded everywhere; draft/unlisted in
+	// prod); noindex posts render at their direct URL but stay out of the
+	// discovery index JSON too.
 	const posts = (await getSortedPosts()).filter(
 		(post) => post.data.noindex !== true,
 	);

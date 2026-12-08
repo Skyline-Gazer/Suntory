@@ -1,4 +1,5 @@
 ---
+id: wp10-fixture-noindex
 title: WP10 Fixture Noindex Post
 published: 2020-01-02
 tags: [wp10-fixture]

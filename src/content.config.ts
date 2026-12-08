@@ -2,6 +2,10 @@ import { defineCollection } from "astro:content";
 import type { CollectionConfig } from "astro/content/config";
 import { glob } from "astro/loaders";
 import { type ZodType, z } from "astro/zod";
+import {
+	buildFeedUrn,
+	ContentIdentityError,
+} from "../scripts/lib/content-identity";
 
 type PostData = {
 	title: string;
@@ -22,6 +26,8 @@ type PostData = {
 	private: boolean;
 	noindex: boolean;
 	unlisted: boolean;
+	/** E-R2-002 v1.1: explicit stable identity used for feed URNs. */
+	id?: string;
 	series: string;
 	seriesOrder?: number;
 	prevTitle: string;
@@ -82,6 +88,11 @@ const postsCollection: ContentCollection<PostData> = defineCollection({
 			unlisted: z.boolean().optional().default(false),
 			series: z.string().optional().default(""),
 			seriesOrder: z.number().optional(),
+			// E-R2-002 v1.1 (BLK-02=A): explicit stable identity. Optional at the
+			// schema level so draft/quarantine posts still parse; feed-eligible
+			// entries are required to carry one by the build-time uniqueness
+			// assertion below (exit 2 family — never a slug/path fallback).
+			id: z.string().optional(),
 
 			/* For internal use */
 			prevTitle: z.string().default(""),
@@ -148,3 +159,29 @@ export const collections: {
 	spec: specCollection,
 	projects: projectsCollection,
 };
+
+/**
+ * E-R2-002 v1.1 per-entry declaredId validation (BLK-02=A). Exported for the
+ * build-time feed gate in content-utils: every feed-eligible post must carry
+ * an explicit frontmatter `id` that survives the RFC 8141 declaredId grammar
+ * and the canonical-locale check. Missing ids fail closed (exit 2 family)
+ * with an actionable diagnostic — identity never falls back to contentKey,
+ * slug, URL, or path.
+ */
+export function validateFeedIdentity(
+	declaredId: unknown,
+	locale: unknown,
+	sourcePath: string,
+): { urn: string; declaredId: string; locale: string } {
+	const built = buildFeedUrn(declaredId, locale);
+	if (!built.ok) {
+		const missing = built.error === "missing_declaredId";
+		throw new ContentIdentityError(
+			built.error,
+			built.code,
+			`[FEED_${missing ? "DECLARED_ID_MISSING" : "URN_INVALID"}] source=${sourcePath} declaredId=${missing ? "(absent)" : String(declaredId)} locale=${String(locale)} reason=${built.error} fix=${missing ? 'add a stable "id:" frontmatter key to the post; identity never falls back to contentKey, slug, URL, or path (OUT-0342, E-R2-002 v1.1 exit 2)' : "use an RFC 8141-safe id (pct-encode any character outside A-Za-z0-9._~!$&'()*+,;=@-) and a canonical BCP-47 locale (OUT-0342, E-R2-002 v1.1 exit 3/4)"}`,
+			[sourcePath],
+		);
+	}
+	return { urn: built.urn, declaredId: built.declaredId, locale: built.locale };
+}

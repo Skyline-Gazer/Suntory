@@ -1,5 +1,8 @@
 import rss, { type RSSFeedItem } from "@astrojs/rss";
-import { getSortedPosts } from "@utils/content-utils";
+import {
+	getFeedIdentitiesForPosts,
+	getSortedPosts,
+} from "@utils/content-utils";
 import { formatDateI18nWithTime } from "@utils/date-utils";
 import { renderFeedEntries } from "@utils/feed-utils";
 import { url } from "@utils/url-utils";
@@ -15,7 +18,11 @@ export async function GET(context: APIContext): Promise<Response> {
 	const blog = (await getSortedPosts()).filter(
 		(post) => post.data.noindex !== true,
 	);
-	const entries = await renderFeedEntries(blog, { includeContent });
+	// E-R2-002 v1.1 (BLK-02=A): validate declaredId/locale and per-locale
+	// uniqueness; missing ids fail closed at build with an actionable
+	// diagnostic. Uniform locale-qualified URNs `urn:post:<id>:<locale>`.
+	const feedUrns = await getFeedIdentitiesForPosts(blog);
+	const entries = await renderFeedEntries(blog, { includeContent, feedUrns });
 	const siteOrigin = context.site ?? new URL(siteConfig.site_url);
 	const feedSite = new URL(url("/"), siteOrigin);
 	const feedItems: RSSFeedItem[] = entries.map((entry) => ({
@@ -23,6 +30,8 @@ export async function GET(context: APIContext): Promise<Response> {
 		pubDate: entry.published,
 		description: entry.description,
 		link: entry.link,
+		// Uniform locale-qualified URN identity; isPermaLink=false.
+		customData: `<guid isPermaLink="false">${entry.feedUrn}</guid>`,
 		...(includeContent ? { content: entry.content } : {}),
 	}));
 	return rss({

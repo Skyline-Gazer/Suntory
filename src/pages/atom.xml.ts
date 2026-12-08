@@ -1,4 +1,7 @@
-import { getSortedPosts } from "@utils/content-utils";
+import {
+	getFeedIdentitiesForPosts,
+	getSortedPosts,
+} from "@utils/content-utils";
 import { buildAtomFeed, renderFeedEntries } from "@utils/feed-utils";
 import type { APIContext } from "astro";
 import { profileConfig, siteConfig } from "@/config";
@@ -12,7 +15,10 @@ export async function GET(context: APIContext): Promise<Response> {
 	const blog = (await getSortedPosts()).filter(
 		(post) => post.data.noindex !== true,
 	);
-	const entries = await renderFeedEntries(blog, { includeContent });
+	// E-R2-002 v1.1 (BLK-02=A): uniform locale-qualified URNs; missing ids
+	// fail closed at build with an actionable diagnostic.
+	const feedUrns = await getFeedIdentitiesForPosts(blog);
+	const entries = await renderFeedEntries(blog, { includeContent, feedUrns });
 	const site = context.site ?? new URL(siteConfig.site_url);
 	const xml = buildAtomFeed({
 		site,

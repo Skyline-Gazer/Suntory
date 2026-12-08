@@ -5,6 +5,9 @@ import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { getCategoryList } from "@/utils/content-utils";
 
+// Canonical visibility (L5-WP-10/11A): getCategoryList applies the single
+// canonical predicate via getCollection — draft/private/unlisted posts never
+// reach this static taxonomy index.
 const categories = await getCategoryList();
 const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
 ---
