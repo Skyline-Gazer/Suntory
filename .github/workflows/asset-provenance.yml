@@ -1,0 +1,37 @@
+name: Asset provenance
+
+on:
+  pull_request:
+    branches: [main, dev]
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout candidate tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.0.1
+        with:
+          node-version: 24
+      - name: Verify checked-out asset provenance
+        run: |
+          git log -1 --format='commit=%H parents=%P tree=%T'
+          node scripts/check-asset-provenance.mjs
+      - name: Reject an unrecorded, untracked asset
+        shell: bash
+        run: |
+          probe=$(mktemp --suffix=.png public/provenance-negative.XXXXXXXX)
+          trap 'rm -f -- "$probe"' EXIT
+          printf '\211PNG\r\n\032\n' > "$probe"
+          if output=$(node scripts/check-asset-provenance.mjs 2>&1); then
+            echo "::error::Unrecorded asset passed provenance audit"
+            exit 1
+          fi
+          echo "$output"
+          grep -Fx "Missing provenance entry: $probe" <<< "$output"
