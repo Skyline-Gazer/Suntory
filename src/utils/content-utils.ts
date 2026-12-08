@@ -3,8 +3,11 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils";
 import { siteConfig } from "@/config";
-import { canonicalLocale } from "../../scripts/lib/content-identity";
-import { validateFeedIdentity } from "../content.config";
+import { validateFeedIdentity } from "@/content.config";
+import {
+	ContentIdentityError,
+	canonicalLocale,
+} from "../../scripts/lib/content-identity";
 
 // Canonical public discovery predicate (OD-03 / ICR-OD-16, L5-WP-10):
 // draft/private are never public; unlisted is direct-URL-only (200) but
@@ -85,7 +88,18 @@ export function canonicalPostLocale(
 	const raw = post.data.lang;
 	if (typeof raw === "string" && raw.trim() !== "") {
 		const built = canonicalLocale(raw);
-		if (built.ok) return built.normalized;
+		// Fail closed: a nonblank malformed `lang` must never silently inherit
+		// the site locale — that would mint a wrong locale-qualified URN and
+		// could mask a per-locale collision (Devin review finding, PR #112).
+		if (!built.ok) {
+			throw new ContentIdentityError(
+				built.error,
+				built.code,
+				`[FEED_LOCALE_INVALID] source=${post.filePath ?? post.id} lang=${String(raw)} reason=${built.error} fix=use a canonical BCP-47 language tag (e.g. zh-CN, en) or omit the key to inherit the site locale (OUT-0342, E-R2-002 v1.1)`,
+				[post.filePath ?? post.id],
+			);
+		}
+		return built.normalized;
 	}
 	return siteLocale;
 }
@@ -109,11 +123,17 @@ export async function getFeedIdentitiesForPosts(
 		const locale = canonicalPostLocale(post, siteLocale);
 		const sourcePath = post.filePath ?? post.id;
 		const identity = validateFeedIdentity(post.data.id, locale, sourcePath);
-		const key = `${identity.declaredId}\u0000${identity.locale}`;
+		// Collision key uses the percent-DECODED declaredId (E-R2-002 §5), so
+		// `a%3Ab` vs `a%3ab` and `hello` vs `%68ello` collide; the encoded
+		// spelling is only kept for URN output (Devin review finding, PR #112).
+		const key = `${identity.decoded}\u0000${identity.locale}`;
 		const prior = seen.get(key);
 		if (prior !== undefined) {
-			throw new Error(
+			throw new ContentIdentityError(
+				"unescaped_colon_in_declaredId",
+				5,
 				`[FEED_URN_COLLISION] urn=${identity.urn} entries=${prior.sourcePath}, ${sourcePath} fix=make feed identities unique per locale; both source paths are named (OUT-0414, E-R2-002 v1.1 exit 5)`,
+				[prior.sourcePath, sourcePath],
 			);
 		}
 		seen.set(key, { urn: identity.urn, sourcePath });

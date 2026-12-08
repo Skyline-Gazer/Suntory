@@ -1,5 +1,5 @@
 import { getSortedPosts } from "@utils/content-utils";
-import { url } from "@utils/url-utils";
+import { removeFileExtension, url } from "@utils/url-utils";
 import type { APIRoute } from "astro";
 import { siteConfig } from "@/config";
 
@@ -20,7 +20,7 @@ export const GET: APIRoute = async ({ site }) => {
 	);
 
 	const sections = posts.map((post) => {
-		const link = abs(`/posts/${post.id}/`);
+		const link = abs(`/posts/${removeFileExtension(post.id)}/`);
 		const description = post.data.description || "";
 		const body = (post.body ?? "").replace(/\r\n/g, "\n").trimEnd();
 		const heading = description

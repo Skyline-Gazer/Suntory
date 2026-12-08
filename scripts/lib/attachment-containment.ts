@@ -260,13 +260,31 @@ export function planBundleAttachments(opts: {
 			);
 		}
 
-		const bundleEntries = readdirSync(bundleDir, { withFileTypes: true })
-			.filter(
-				(dirent) =>
-					!dirent.isDirectory() && !MARKDOWN_EXTENSION.test(dirent.name),
-			)
-			.map((dirent) => dirent.name)
-			.sort(compareCodeUnits);
+		// Recursive enumeration (Sourcery review finding, PR #112): nested
+		// bundle subdirectories are part of the bundle; their files are planned
+		// with their bundle-relative path preserved through
+		// isSafeAttachmentReference (`posts/<qualifiedId>/<sub/dir/file>`).
+		// Top-level bundle markdown entries (index.md / index.mdx / …) are the
+		// post source itself; markdown at any depth is content, not an
+		// attachment, and is never published.
+		const bundleEntries: string[] = [];
+		const walkBundle = (dirReal: string): void => {
+			const dirents = readdirSync(dirReal, { withFileTypes: true }).sort(
+				(a, b) => compareCodeUnits(a.name, b.name),
+			);
+			for (const dirent of dirents) {
+				if (MARKDOWN_EXTENSION.test(dirent.name)) continue;
+				if (dirent.isDirectory()) {
+					walkBundle(path.resolve(dirReal, dirent.name));
+					continue;
+				}
+				bundleEntries.push(
+					path.relative(bundleReal, path.resolve(dirReal, dirent.name)),
+				);
+			}
+		};
+		walkBundle(bundleReal);
+		bundleEntries.sort(compareCodeUnits);
 
 		for (const reference of bundleEntries) {
 			const safety = isSafeAttachmentReference(reference);
@@ -320,7 +338,28 @@ export function planBundleAttachments(opts: {
 			}
 
 			const destination = `posts/${qualifiedId}/${safety.normalized}`;
-			const outputKey = destination.toLowerCase();
+			// NFC-normalize before the case-insensitive collision key (Sourcery
+			// review finding, PR #112): canonically equivalent names (composed vs
+			// decomposed accents) and case variants must land on the same key on
+			// normalization-insensitive filesystems.
+			const outputKey = destination.normalize("NFC").toLowerCase();
+			// File-vs-directory destinations (CodeRabbit review finding, PR #112):
+			// `posts/<id>/photo.png` (file) and `posts/<id>/photo.png/x` (directory
+			// prefix) cannot coexist in a static output tree; any planned
+			// destination that is a strict prefix of another (at a `/` boundary)
+			// collides with it and fails closed.
+			for (const [priorKey, prior] of outputMap) {
+				const isDirFileCollision =
+					priorKey.startsWith(`${outputKey}/`) ||
+					outputKey.startsWith(`${priorKey}/`);
+				if (isDirFileCollision && prior.destination !== destination) {
+					throw new AttachmentError(
+						"ATTACHMENT_COLLISION",
+						`[ATTACHMENT_COLLISION] destination=${destination} conflicts=${prior.destination} expected=one output entry per destination actual=file and directory destinations collide fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)`,
+						[prior.sourceReal, sourceReal],
+					);
+				}
+			}
 			const existing = outputMap.get(outputKey);
 			if (existing) {
 				if (

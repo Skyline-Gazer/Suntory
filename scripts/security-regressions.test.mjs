@@ -20,6 +20,7 @@ import matter from "gray-matter";
 import { renderTocItemHTML } from "../src/utils/toc-shared.ts";
 import { downloadCover, prepareCoverOutput } from "./generate-vndb-covers.ts";
 import { inspectConfig, inspectProject } from "./lib/config-module-boundary.ts";
+import { buildFeedUrn, canonicalLocale } from "./lib/content-identity.ts";
 import { scanEnvAccess } from "./lib/env-boundary.ts";
 import {
 	isSafeRelativePath,
@@ -175,6 +176,38 @@ test("SEC-R11-04/D2/D3/D6: new-post is contained, exclusive and non-destructive"
 
 		assert.equal(readFileSync(userDraft, "utf8"), "USER-DRAFT\n");
 		assert.deepEqual(readdirSync(realPostsRoot).sort(), realBefore);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+// E-R2-002 v1.1 scaffold gate (Devin review finding, PR #112): a freshly
+// scaffolded post must carry a feed-valid explicit `id` so it builds through
+// the production identity gate unchanged (no FEED_DECLARED_ID_MISSING).
+test("new-post scaffold emits a feed-valid explicit id (E-R2-002 v1.1)", () => {
+	const root = tempRoot("scaffold-identity");
+	const posts = path.join(root, "src", "content", "posts");
+	try {
+		mkdirSync(posts, { recursive: true });
+		const run = spawnSync(process.execPath, [cli, "2024/hello-world"], {
+			cwd: root,
+			encoding: "utf8",
+		});
+		assert.equal(run.status, 0, run.stderr);
+		const created = path.join(posts, "2024", "hello-world.md");
+		assert.equal(existsSync(created), true);
+		const data = matter(readFileSync(created, "utf8")).data;
+		assert.equal(typeof data.id, "string");
+		assert.match(data.id, /^[a-z0-9][a-z0-9_-]*$/);
+		// The scaffolded identity must survive the production gate unchanged.
+		const localeResult = canonicalLocale(data.lang || "en");
+		assert.ok(
+			localeResult.ok,
+			`scaffold lang rejected: ${localeResult?.error}`,
+		);
+		const identity = buildFeedUrn(data.id, localeResult.normalized);
+		assert.ok(identity.ok, `scaffold id rejected: ${identity?.error}`);
+		assert.match(identity.urn, /^urn:post:[a-z0-9_-]+:en$/);
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}

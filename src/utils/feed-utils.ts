@@ -96,8 +96,9 @@ export async function renderFeedEntries(
 	posts: CollectionEntry<"posts">[],
 	opts: {
 		includeContent?: boolean;
-		feedUrns?: Map<CollectionEntry<"posts">, string>;
-	} = {},
+		/** Mandatory: derive via getFeedIdentitiesForPosts (E-R2-002 v1.1). */
+		feedUrns: Map<CollectionEntry<"posts">, string>;
+	},
 ): Promise<FeedEntry[]> {
 	const { includeContent = true, feedUrns } = opts;
 	const renderers = await loadRenderers([

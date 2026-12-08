@@ -172,7 +172,7 @@ export function validateFeedIdentity(
 	declaredId: unknown,
 	locale: unknown,
 	sourcePath: string,
-): { urn: string; declaredId: string; locale: string } {
+): { urn: string; declaredId: string; locale: string; decoded: string } {
 	const built = buildFeedUrn(declaredId, locale);
 	if (!built.ok) {
 		const missing = built.error === "missing_declaredId";
@@ -183,5 +183,10 @@ export function validateFeedIdentity(
 			[sourcePath],
 		);
 	}
-	return { urn: built.urn, declaredId: built.declaredId, locale: built.locale };
+	return {
+		urn: built.urn,
+		declaredId: built.declaredId,
+		locale: built.locale,
+		decoded: built.decoded,
+	};
 }

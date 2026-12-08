@@ -5,20 +5,25 @@ import type { APIRoute, GetStaticPaths } from "astro";
 export const prerender = true;
 
 /**
- * R7 per-page `.md` mirrors (L5-WP-11A): every publicly routed post emits a
- * raw-markdown mirror at `/posts/<slug>.md` for LLM ingestion.
+ * R7 per-page `.md` mirrors (L5-WP-11A): every publicly routed, indexable
+ * post emits a raw-markdown mirror at `/posts/<slug>.md` for LLM ingestion.
  *
  * Route set mirrors src/pages/posts/[...slug].astro via getSortedPostsForRoutes
- * (the canonical route-eligibility predicate): private never emits; drafts
- * emit in dev only; unlisted emits (direct-URL contract) — so mirror routes
- * and HTML routes always agree 1:1.
+ * (the canonical route-eligibility predicate) minus `noindex` posts (Devin +
+ * CodeRabbit review findings, PR #112): a static `.md` file carries no
+ * response headers, so the HTML page's robots meta cannot protect it — the
+ * only fail-closed policy for mirrors is not to emit them at all. private
+ * never emits; drafts emit in dev only; unlisted emits (direct-URL contract)
+ * — so remaining mirror routes and HTML routes agree 1:1.
  *
  * A trailing-slash-free `.md` file is emitted alongside the `/posts/<slug>/`
  * HTML directory; static hosts that cannot serve extensionless paths still
  * resolve the mirror.
  */
 export const getStaticPaths: GetStaticPaths = async () => {
-	const blogEntries = await getSortedPostsForRoutes();
+	const blogEntries = (await getSortedPostsForRoutes()).filter(
+		(entry) => entry.data.noindex !== true,
+	);
 	return blogEntries.map((entry) => ({
 		// Route pattern is /posts/[...slug].md, so the param carries the bare
 		// slug: dist/posts/<slug>.md lands next to the /posts/<slug>/ HTML

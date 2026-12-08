@@ -177,7 +177,8 @@ export type ParsedSuntoryConfig = {
 /**
  * Parse and validate the site-owned YAML 1.2 configuration. The raw YAML is
  * parsed by the injected parser; all validation happens on the parsed object
- * so the module stays parser-agnostic. Unknown keys fail closed; values in
+ * so the module stays parser-agnostic. Deprecated keys are migrated before
+ * strict validation; unknown non-deprecated keys fail closed; values in
  * diagnostics are redacted.
  */
 export function parseSuntoryConfig(
@@ -205,15 +206,22 @@ export function parseSuntoryConfig(
 			fix: "the configuration root must be a YAML mapping",
 		});
 	}
+	// Deprecated-key migration runs BEFORE strict validation (Devin/Sourcery
+	// review findings, PR #112): `pageSize`/`feedLimit`/`legacyComments` are
+	// unknown to the strict schema, so unmigrated they abort setup with
+	// CONFIG_UNKNOWN_KEY instead of warning. extractDeprecations mutates the
+	// parsed object in place (translated aliases applied, removed keys
+	// deleted), so the schema then sees only canonical keys; invalid canonical
+	// sections still fail strict validation below.
+	const deprecations = extractDeprecations(
+		parsed as Record<string, unknown>,
+		file,
+	);
 	const result = suntoryConfigSchema.safeParse(parsed);
 	if (!result.success) {
 		const diagnostics = zodDiagnostics(result.error, file);
 		throw diagnostics[0];
 	}
-	const deprecations = extractDeprecations(
-		parsed as Record<string, unknown>,
-		file,
-	);
 	return { config: result.data, deprecations };
 }
 

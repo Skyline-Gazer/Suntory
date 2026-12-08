@@ -280,12 +280,38 @@ test("symlinked bundle directory roots fail closed", () => {
 test("missing attachment files fail closed (dangling reference)", () => {
 	const root = tempRoot("missing");
 	try {
+		// A dangling symlink inside the bundle reaches the ATTACHMENT_MISSING
+		// path: lstat sees the entry but realpath cannot resolve it (Sourcery
+		// review finding, PR #112 — the previous fixture built an empty bundle
+		// and only asserted the vacuous 0-file plan).
+		makeBundle(root, ".", "dangling", {});
+		symlinkSync(
+			path.join(root, "dangling", "never-committed.bin"),
+			path.join(root, "dangling", "ghost.bin"),
+		);
+		const result = failureOf(() =>
+			planBundleAttachments({
+				entries: [entry(root, ".", "dangling", "dangling", {})],
+				contentRoot: root,
+			}),
+		);
+		assert.equal(result.code, "ATTACHMENT_MISSING");
+		assert.match(result.message, /ghost\.bin/);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("empty bundle directories plan zero files (vacuous-case guard)", () => {
+	const root = tempRoot("empty-bundle");
+	try {
 		makeBundle(root, ".", "empty-bundle", {});
 		const plan = planBundleAttachments({
 			entries: [entry(root, ".", "empty-bundle", "empty-bundle", {})],
 			contentRoot: root,
 		});
 		assert.equal(plan.files.length, 0);
+		assert.equal(plan.deduplicated.length, 0);
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}
@@ -311,6 +337,89 @@ test("plan is deterministic across runs", () => {
 			first.files.map((f) => f.destination),
 			["posts/post/a.bin", "posts/post/b.bin"],
 		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+// Regression coverage for PR #112 review findings (Sourcery:266,
+// Sourcery Unicode collision, CodeRabbit file-vs-directory collision):
+
+test("nested bundle subdirectories are enumerated with relative paths preserved", () => {
+	const root = tempRoot("nested");
+	try {
+		makeBundle(root, ".", "post", {
+			"assets/img/deep/photo.png": "IMG",
+			"docs/readme.txt": "DOC",
+		});
+		const plan = planBundleAttachments({
+			entries: [entry(root, ".", "post", "post", {})],
+			contentRoot: root,
+		});
+		assert.deepEqual(plan.files.map((f) => f.destination).sort(), [
+			"posts/post/assets/img/deep/photo.png",
+			"posts/post/docs/readme.txt",
+		]);
+		assert.deepEqual(plan.files.map((f) => f.reference).sort(), [
+			"assets/img/deep/photo.png",
+			"docs/readme.txt",
+		]);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("nested markdown at any depth is never planned as an attachment", () => {
+	const root = tempRoot("nested-md");
+	try {
+		makeBundle(root, ".", "post", { "notes/appendix.md": "# appendix" });
+		const plan = planBundleAttachments({
+			entries: [entry(root, ".", "post", "post", {})],
+			contentRoot: root,
+		});
+		assert.equal(plan.files.length, 0);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("file-versus-directory destination collisions fail closed", () => {
+	const root = tempRoot("file-dir");
+	try {
+		makeBundle(root, ".", "first", { "photo.png": "A" });
+		makeBundle(root, ".", "second", { "photo.png/meta.txt": "B" });
+		const result = failureOf(() =>
+			planBundleAttachments({
+				entries: [
+					entry(root, ".", "first", "dup-id", {}),
+					entry(root, ".", "second", "dup-id", {}),
+				],
+				contentRoot: root,
+			}),
+		);
+		assert.equal(result.code, "ATTACHMENT_COLLISION");
+		assert.match(result.message, /conflicts=/);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("NFC-equivalent destination names collide (normalization-insensitive FS)", () => {
+	const root = tempRoot("nfc");
+	try {
+		// Composed é vs decomposed e + combining accent.
+		makeBundle(root, ".", "first", { "café.png": "A" });
+		makeBundle(root, ".", "second", { "café.png": "B" });
+		const result = failureOf(() =>
+			planBundleAttachments({
+				entries: [
+					entry(root, ".", "first", "dup-id", {}),
+					entry(root, ".", "second", "dup-id", {}),
+				],
+				contentRoot: root,
+			}),
+		);
+		assert.equal(result.code, "ATTACHMENT_COLLISION");
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}
