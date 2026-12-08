@@ -86,6 +86,19 @@ function toPostId(meta) {
 	return declaredSlug || toContentPath(meta.filePath);
 }
 
+/**
+ * Canonical visibility guard (L5-WP-10, OD-03/ICR-OD-16): private/draft posts
+ * must never render anywhere; unlisted links stay plain-text (no card/meta
+ * leak), while noindex posts render normally. This plugin reads raw
+ * frontmatter outside the content store, so the check duplicates the schema's
+ * defaults here (undefined = false).
+ */
+function isHiddenMeta(meta) {
+	if (!meta) return false;
+	const d = meta.data ?? {};
+	return d.draft === true || d.private === true;
+}
+
 function readMetaFile(filePath) {
 	let stats;
 	try {
@@ -377,6 +390,11 @@ function createWikiLinkCard(parsed, context) {
 	if (!meta) {
 		return null;
 	}
+	// Canonical visibility (L5-WP-10): private/draft targets render no card at
+	// all; unlisted targets render a plain link without metadata (title only).
+	if (isHiddenMeta(meta)) {
+		return null;
+	}
 
 	const resolvedPath = toPostId(meta);
 	const title =
@@ -457,6 +475,12 @@ function createWikiLink(value) {
 	}
 
 	const meta = parsed.contentPath ? readPostMeta(parsed.contentPath) : null;
+	// Canonical visibility (L5-WP-10): private/draft targets must not resolve
+	// into navigable links (they emit no routes); unlisted stays linkable —
+	// the direct URL is allowed to be discovered through explicit references.
+	if (isHiddenMeta(meta)) {
+		return null;
+	}
 	const title =
 		typeof meta?.data.title === "string" && meta.data.title
 			? meta.data.title

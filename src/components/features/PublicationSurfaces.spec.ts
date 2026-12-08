@@ -16,6 +16,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { expect, test } from "@playwright/test";
 
 const FIXTURE_SLUGS = {
@@ -35,20 +36,6 @@ function readDist(relPath: string): string | null {
 	return readFileSync(target, "utf8");
 }
 
-function findDistFile(startDir: string, name: string): string | null {
-	if (!existsSync(startDir)) return null;
-	for (const entry of readdirSync(startDir, { withFileTypes: true })) {
-		const child = path.join(startDir, entry.name);
-		if (entry.isDirectory()) {
-			const found = findDistFile(child, name);
-			if (found) return found;
-		} else if (entry.name === name) {
-			return child;
-		}
-	}
-	return null;
-}
-
 function distSitemapContents(): string {
 	// Slug entries live in sitemap-0.xml; the index only references it.
 	const parts: string[] = [];
@@ -60,15 +47,18 @@ function distSitemapContents(): string {
 }
 
 async function collectFeedAndIndexBodies(): Promise<string[]> {
-	const bodies: string[] = [];
-	const rss = readDist("rss.xml");
-	const atom = readDist("atom.xml");
-	const llms = readDist("llms.txt");
-	const allPostMeta = readDist("api/allPostMeta.json");
-	for (const body of [rss, atom, llms, allPostMeta]) {
-		if (body) bodies.push(body);
+	// Every feed/index surface must exist — a missing file would silently
+	// shrink the checked surface, so absence is a hard failure.
+	const surfaces: Array<[string, string | null]> = [
+		["rss.xml", readDist("rss.xml")],
+		["atom.xml", readDist("atom.xml")],
+		["llms.txt", readDist("llms.txt")],
+		["api/allPostMeta.json", readDist("api/allPostMeta.json")],
+	];
+	for (const [name, body] of surfaces) {
+		expect(body, `${name} must exist in dist`).not.toBeNull();
 	}
-	return bodies;
+	return surfaces.map(([_, body]) => body as string);
 }
 
 test.describe("canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)", () => {
@@ -95,17 +85,9 @@ test.describe("canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)", 
 			expect(body).not.toContain(slug);
 		}
 
-		// 0 Pagefind records
-		const pagefindRecord =
-			findDistFile(path.join(distRoot, "pagefind"), `${slug}.gz`) ??
-			findDistFile(path.join(distRoot, "pagefind"), "pagefind-entry.json");
-		if (pagefindRecord?.endsWith("pagefind-entry.json")) {
-			expect(readFileSync(pagefindRecord, "utf8")).not.toContain(slug);
-		}
-		expect(
-			findDistFile(path.join(distRoot, "pagefind"), "fragment/*.gz") ??
-				(await listPagefindFragments()).join("\n"),
-		).not.toContain(slug);
+		// 0 Pagefind records: the decoded index/fragment content must not
+		// reference the fixture (decoded, because records are gzip streams).
+		expect(await pagefindDecodedContent()).not.toContain(slug);
 	});
 
 	test("noindex fixture renders with robots meta but is absent from sitemap/RSS/Atom/llms/allPostMeta/Pagefind", async ({
@@ -165,25 +147,26 @@ test.describe("canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)", 
 		).toBe(true);
 
 		// Zero Pagefind.
-		expect((await listPagefindFragments()).join("\n")).not.toContain(slug);
+		expect(await pagefindDecodedContent()).not.toContain(slug);
 
-		// Absent from on-site listings: home, archive, category, tag pages.
-		for (const listingRoute of ["/", "/archive/"]) {
-			await page.goto(listingRoute);
+		// Absent from on-site listings: home, archive, series, category, tag.
+		for (const listingRoute of ["/", "/archive/", "/series/"]) {
+			const resp = await page.goto(listingRoute);
+			expect(resp?.ok(), listingRoute).toBe(true);
 			const content = await page.content();
 			expect(content, `listing ${listingRoute}`).not.toContain(slug);
 			expect(content, `listing ${listingRoute} title`).not.toContain(
 				"WP10 Fixture Unlisted Post",
 			);
 		}
-		// Category fixture page.
-		await page.goto("/categories/fixtures/");
-		const categoryContent = await page.content();
-		expect(categoryContent).not.toContain(slug);
+		// Category-filtered archive (the actual taxonomy URL convention).
+		const categoryResp = await page.goto("/archive/?category=fixtures");
+		expect(categoryResp?.ok()).toBe(true);
+		expect(await page.content()).not.toContain(slug);
 		// Tag fixture page.
-		await page.goto("/archive/?tag=wp10-fixture");
-		const tagContent = await page.content();
-		expect(tagContent).not.toContain(slug);
+		const tagResp = await page.goto("/archive/?tag=wp10-fixture");
+		expect(tagResp?.ok()).toBe(true);
+		expect(await page.content()).not.toContain(slug);
 	});
 
 	test("legacy encrypted-demo route returns 404 (negative control)", async ({
@@ -218,16 +201,62 @@ test.describe("canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)", 
 		// Present in OG (OG routes are dist/og/<slug>.png).
 		expect(existsSync(path.join(distRoot, "og", `${slug}.png`))).toBe(true);
 
-		// Present in Pagefind.
-		expect((await listPagefindFragments()).join("\n").length).toBeGreaterThan(
-			0,
-		);
+		// Present in Pagefind: the control post's URL must appear in the decoded
+		// content of the index/fragment records (not just their file names).
+		expect(await pagefindDecodedContent()).toContain(slug);
+		expect((await listPagefindFragments()).length).toBeGreaterThan(0);
 
 		// Listed on archive.
 		await page.goto("/archive/");
 		expect(await page.content()).toContain(slug);
 	});
 });
+
+function gunzipAll(raw: Buffer): string {
+	// Pagefind .pf_fragment/.pf_index files are single whole-file gzip
+	// members; inflate leniently and fall back to a scan of any embedded
+	// members for other pagefind versions.
+	try {
+		return zlib.gunzipSync(raw).toString("utf8");
+	} catch {
+		const out: string[] = [];
+		let cursor = 0;
+		while (true) {
+			cursor = raw.indexOf(Buffer.from([0x1f, 0x8b]), cursor);
+			if (cursor < 0) break;
+			try {
+				const inflator = zlib.inflateSync(raw.subarray(cursor), {
+					finishFlush: zlib.constants.Z_SYNC_FLUSH,
+				});
+				out.push(inflator.toString("utf8"));
+			} catch {
+				// not a complete stream at this offset; move on
+			}
+			cursor += 2;
+		}
+		return out.join("\n");
+	}
+}
+
+async function pagefindDecodedContent(): Promise<string> {
+	const pagefindDir = path.join(distRoot, "pagefind");
+	const parts: string[] = [];
+	const walk = (dir: string) => {
+		if (!existsSync(dir)) return;
+		for (const entry of readdirSync(dir, { withFileTypes: true })) {
+			const child = path.join(dir, entry.name);
+			if (entry.isDirectory()) walk(child);
+			else if (/\.(pf_fragment|pf_index|pf_meta)$/.test(entry.name)) {
+				parts.push(gunzipAll(readFileSync(child)));
+				parts.push(entry.name);
+			} else if (entry.name.endsWith(".json")) {
+				parts.push(readFileSync(child, "utf8"));
+			}
+		}
+	};
+	walk(pagefindDir);
+	return parts.join("\n");
+}
 
 async function listPagefindFragments(): Promise<string[]> {
 	const pagefindDir = path.join(distRoot, "pagefind");

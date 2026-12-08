@@ -30,7 +30,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { resolveWithinRoot } from "./lib/safe-path.ts";
 
 const repoRoot = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const canSymlink = process.platform !== "win32";
@@ -190,26 +189,72 @@ test("walk() skips file symlinks whose target escapes the posts root", {
 });
 
 test("quarantineFile() refuses to move a path that escapes the posts root", () => {
-	// Direct containment probe: an absolute path outside POSTS_DIR must be
-	// refused by resolveWithinRoot before any filesystem mutation. Exercise the
-	// script's quarantine decision logic in-process via the module's own
-	// resolveWithinRoot contract rather than a spawned run.
-	const { root, postsDir } = makeScenario("escape-refusal");
+	// Exercise the script's actual quarantine path, not just the helper: plant
+	// a pre-existing quarantine copy so the escape attempt would overwrite
+	// evidence if containment were bypassed, then drive the real script.
+	const { root, postsDir, quarantineDir } = makeScenario("escape-refusal");
 
-	const externalFile = path.join(root, "outside", "evil.md");
-	mkdirSync(path.dirname(externalFile), { recursive: true });
-	writeLegacyPost(path.dirname(externalFile), "evil.md");
+	const externalDir = path.join(root, "outside");
+	mkdirSync(externalDir, { recursive: true });
+	const externalFile = writeLegacyPost(externalDir, "evil.md");
 
-	// resolveWithinRoot is the containment boundary the script relies on.
-	// Simulate what quarantineFile would be handed for a traversal attempt.
-	const escapeAttempt = resolveWithinRoot(
-		postsDir,
-		path.join("..", "outside", "evil.md"),
-	);
-	assert.equal(escapeAttempt, null, "traversal escape must be refused");
-	const escapeAttempt2 = resolveWithinRoot(postsDir, externalFile);
-	assert.equal(escapeAttempt2, null, "absolute path must be refused");
+	// An in-root symlink to the external file: containment-aware walk() skips
+	// it; if containment were ever bypassed, the move would copy/mutate data
+	// outside the posts root.
+	symlinkSync(externalFile, path.join(postsDir, "escape-attempt.md"));
+
+	// Pre-existing quarantine evidence that must never be overwritten.
+	mkdirSync(path.join(quarantineDir), { recursive: true });
+	writeFileSync(path.join(quarantineDir, "existing.md"), "prior evidence");
+
+	const stdout = runQuarantine(root);
+
 	assert.equal(existsSync(externalFile), true, "external file must survive");
+	assert.equal(
+		readFileSync(externalFile, "utf8").includes("password:"),
+		true,
+		"external content must be unmodified",
+	);
+	// Prior quarantine evidence untouched (no overwrite path executed).
+	assert.equal(
+		readFileSync(path.join(quarantineDir, "existing.md"), "utf8"),
+		"prior evidence",
+		"prior evidence must survive",
+	);
+	assert.equal(
+		existsSync(path.join(quarantineDir, "escape-attempt.md")),
+		false,
+		"symlinked external file must not be quarantined",
+	);
+	assert.match(stdout, /Skipped symlink|FAIL-CLOSED/);
+	rmSync(root, { recursive: true, force: true });
+});
+
+test("quarantine refuses to overwrite existing quarantine copies (evidence preservation)", () => {
+	const { root, postsDir, quarantineDir } = makeScenario("no-overwrite");
+
+	// Legacy post inside posts root + pre-existing same-name quarantine copy.
+	writeLegacyPost(postsDir);
+	mkdirSync(quarantineDir, { recursive: true });
+	writeFileSync(
+		path.join(quarantineDir, "secret-post.md"),
+		"---\ntitle: prior run\n---\n",
+	);
+
+	const stdout = runQuarantine(root);
+
+	// The source stays in place (refused), the old copy is intact.
+	assert.equal(
+		existsSync(path.join(postsDir, "secret-post.md")),
+		true,
+		"source must remain when quarantine refuses to overwrite",
+	);
+	assert.equal(
+		readFileSync(path.join(quarantineDir, "secret-post.md"), "utf8"),
+		"---\ntitle: prior run\n---\n",
+		"prior evidence must not be replaced",
+	);
+	assert.match(stdout, /refusing to overwrite evidence/);
 	rmSync(root, { recursive: true, force: true });
 });
 

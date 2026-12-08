@@ -7,7 +7,11 @@ import { Icon } from "astro-icon/components";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 
-const posts = await getSortedPosts();
+// Canonical visibility (L5-WP-10): noindex posts stay out of feed previews
+// too, matching the XML endpoints' filter.
+const posts = (await getSortedPosts()).filter(
+	(post) => post.data.noindex !== true,
+);
 const recentPosts = posts.slice(0, 6);
 const atomUrl = Astro.site
 	? new URL(url("/atom.xml"), Astro.site).href

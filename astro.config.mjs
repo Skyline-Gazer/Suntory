@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import cloudflare from "@astrojs/cloudflare";
+import matter from "gray-matter";
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
@@ -92,10 +93,12 @@ function sitemapRoute(pathname) {
 }
 
 // Slugs of posts excluded from the sitemap by the canonical visibility
-// predicate (draft/private/noindex/unlisted). Computed at config-load time
-// by scanning frontmatter from the posts directory directly — the Astro
-// content store is not available at config scope, and a regex scraper over
-// built HTML (the old F-34-era approach) is neither canonical nor needed.
+// predicate (draft/private/noindex/unlisted). Computed once at config-load
+// time by parsing frontmatter with gray-matter (the same YAML semantics the
+// content loader uses — CRLF files, inline comments and quoted booleans all
+// parse identically) from the posts directory directly — the Astro content
+// store is not available at config scope, and a regex scraper over built HTML
+// (the old F-34-era approach) is neither canonical nor needed.
 const hiddenSitemapSlugs = (() => {
 	const postsDir = fileURLToPath(new URL("./src/content/posts", import.meta.url));
 	const hidden = new Set();
@@ -110,20 +113,23 @@ const hiddenSitemapSlugs = (() => {
 			if (!/\.mdx?$/.test(entry.name)) continue;
 			try {
 				const raw = readFileSync(child, "utf-8");
-				const fm = /^---\n([\s\S]*?)\n---/.exec(raw)?.[1] ?? "";
-				const flag = (key) =>
-					new RegExp(`^${key}\\s*:\\s*true\\s*$`, "m").test(fm);
+				const data = matter(raw).data ?? {};
 				if (
-					flag("draft") ||
-					flag("private") ||
-					flag("noindex") ||
-					flag("unlisted")
+					data.draft === true ||
+					data.private === true ||
+					data.noindex === true ||
+					data.unlisted === true
 				) {
-					// index.md names the directory route; note endsWith would false-
-					// match files like "wp10-fixture-noindex.md" (…noindex.md), so
-					// compare against the exact basename instead.
-					const slug =
-						entry.name === "index.md" || entry.name === "index.mdx"
+					// Route ids follow the content loader: the declared `slug`
+					// frontmatter wins over the file path (see toPostId in
+					// remark-wiki-link.js). index.md names the directory route —
+					// compare the exact basename, since endsWith("index.md")
+					// false-matches files like "wp10-fixture-noindex.md".
+					const declaredSlug =
+						typeof data.slug === "string" ? data.slug.trim() : "";
+					const slug = declaredSlug
+						? declaredSlug
+						: entry.name === "index.md" || entry.name === "index.mdx"
 							? relative(postsDir, dir)
 							: relative(postsDir, child).replace(/\.mdx?$/, "");
 					if (slug) hidden.add(slug.replaceAll("\\", "/"));
@@ -322,7 +328,10 @@ export default defineConfig({
 				// draft/private/noindex/unlisted are excluded from sitemap-*.xml.
 				// The set is computed once at config load from the content store.
 				if (pathname.startsWith("/posts/")) {
-					const slug = pathname.replace(/^\/posts\//, "").replace(/\/$/, "");
+					// Sitemap URLs are percent-encoded; hiddenSitemapSlugs holds raw
+					// filesystem slugs, so decode before comparing (toRelativePath
+					// also strips trailing slashes from the route).
+					const slug = toRelativePath(pathname).replace(/^posts\//, "").replace(/\/$/, "");
 					if (hiddenSitemapSlugs.has(slug)) return false;
 				}
 				if (pathname === "/friends/" && !siteConfig.pages.friends) {

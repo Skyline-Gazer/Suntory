@@ -69,6 +69,12 @@ function hasLegacyEncryption(data) {
 
 // Contained rename: refuses to move any file whose canonical path escapes
 // POSTS_DIR, and refuses symlinked sources (checked before inspecting).
+// Never overwrites an existing quarantine copy — evidence from a previous run
+// must survive; a colliding move is a loud fail-closed refusal instead.
+// TOCTOU note: containment is re-verified on realpath, but guarding against a
+// concurrent ancestor swap would require O_NOFOLLOW open handles; this script
+// is the only writer of both trees (caller-owned serialization, see
+// scripts/lib/safe-path.ts).
 function quarantineFile(file) {
 	const contained = resolveWithinRoot(
 		POSTS_DIR,
@@ -91,6 +97,12 @@ function quarantineFile(file) {
 		);
 		return false;
 	}
+	if (fs.existsSync(containedTarget)) {
+		console.error(
+			`🚫 FAIL-CLOSED: quarantine copy already exists, refusing to overwrite evidence: ${containedTarget}`,
+		);
+		return false;
+	}
 	fs.mkdirSync(path.dirname(containedTarget), { recursive: true });
 	fs.renameSync(contained, containedTarget);
 	console.log(`🚫 Quarantined: ${contained} -> ${containedTarget}`);
@@ -98,7 +110,16 @@ function quarantineFile(file) {
 }
 
 function hasMissingImage(file) {
-	const raw = fs.readFileSync(file, "utf8");
+	let raw;
+	try {
+		raw = fs.readFileSync(file, "utf8");
+	} catch (err) {
+		if (err?.code === "ENOENT") {
+			// A concurrent instance already moved this file — treat as handled.
+			return false;
+		}
+		throw err;
+	}
 	let data;
 	let content;
 	try {
@@ -156,7 +177,11 @@ function main() {
 		let data;
 		try {
 			data = matter(fs.readFileSync(contained, "utf8")).data;
-		} catch {
+		} catch (err) {
+			if (err?.code === "ENOENT") {
+				// A concurrent instance already moved this file — treat as handled.
+				continue;
+			}
 			// hasMissingImage will re-parse and quarantine with its own diagnostic
 		}
 		if (data && hasLegacyEncryption(data)) {

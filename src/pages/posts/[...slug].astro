@@ -53,13 +53,15 @@ const showSponsorButton =
 const showPostActionCard = siteConfig.post.share || showSponsorButton;
 
 export async function getStaticPaths() {
-	// Canonical visibility (OD-03/ICR-OD-16): draft/private never emit routes;
-	// unlisted still emits (direct URL renders 200) but is excluded from every
-	// listing/feed/index upstream via the same predicate in content-utils.
-	// NOTE: getSortedPosts() applies the listing predicate, which drops
-	// unlisted — route emission needs the direct-URL-visible superset.
+	// Canonical visibility (OD-03/ICR-OD-16): draft/private never emit routes
+	// in production; unlisted still emits (direct URL renders 200) but is
+	// excluded from every listing/feed/index upstream. In dev the draft gate
+	// opens (same rule as isPubliclyListed) so listings' draft links resolve
+	// instead of 404ing.
 	const blogEntries = await getCollection("posts", ({ data }) => {
-		return data.draft !== true && data.private !== true;
+		if (data.private === true) return false;
+		if (data.draft === true) return !import.meta.env.PROD;
+		return true;
 	});
 	return blogEntries.map((entry) => {
 		// 将 id 转换为 slug（移除扩展名）以匹配路由参数
