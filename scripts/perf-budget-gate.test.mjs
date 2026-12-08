@@ -170,6 +170,34 @@ test("missing data is never registrable", () => {
 	assert.deepEqual(verdict.registeredDebts, []);
 });
 
+test("empty-output failure is never registrable even under its key", () => {
+	// Devin review finding, PR #117: postHtmlPostCount: 0 emits a failure
+	// keyed `postHtmlMedianRawBytes` — the CLI registers that key, so a
+	// blanket key match would let a dist with zero post pages pass. Only
+	// ceiling-exceeded failures are registrable; completeness failures
+	// always block.
+	const verdict = evaluateBudget(
+		cleanMeasurements({
+			postHtmlPostCount: 0,
+			postHtmlMedianRawBytes: 0,
+			postHtmlMaxRawBytes: 0,
+		}),
+		{
+			strictDeterminism: false,
+			registeredDebts: [
+				"criticalCssGzBytes",
+				"postHtmlMedianRawBytes",
+				"postHtmlMaxRawBytes",
+			],
+		},
+	);
+	assert.equal(verdict.pass, false, "empty output must fail despite registration");
+	assert.ok(
+		verdict.failures.some((failure) => failure.includes("empty output")),
+	);
+	assert.deepEqual(verdict.registeredDebts, []);
+});
+
 test("telemetry mode still fails closed on missing determinism data", () => {
 	const measurements = cleanMeasurements();
 	delete measurements.determinismDiffCount;

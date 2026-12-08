@@ -346,10 +346,21 @@ export function evaluateBudget(measurements, context = {}) {
 	// the telemetry suspension, and only when a non-missing-data failure
 	// (missing data is never registrable). The verdict keeps an explicit
 	// `registeredDebts` block so the exemption is auditable, not invisible.
+	// Registered debts: exempt ONLY plain ceiling-exceeded failures, never
+	// completeness/fail-closed ones. Ceiling failures match exactly
+	// "<key>: <value> exceeds Performance_Budget=B ceiling <ceiling>";
+	// missing-data, unmeasured-dist, and empty-output failures phrase
+	// differently and must keep failing even when their key is registered
+	// (Devin review finding, PR #117: `postHtmlPostCount: 0` emits a
+	// `postHtmlMedianRawBytes:` failure that a blanket key match would
+	// wrongly exempt).
+	const isCeilingExceeded = (failure) =>
+		/^([A-Za-z][A-Za-z0-9]*): .+ exceeds Performance_Budget=B ceiling /.test(
+			failure,
+		);
 	const isRegistered = (failure) =>
 		registeredDebts.size > 0 &&
-		!failure.includes("missing") &&
-		!failure.includes("unmeasured") &&
+		isCeilingExceeded(failure) &&
 		registeredDebts.has(failure.split(":")[0]);
 	const registered = failures.filter(isRegistered);
 	for (const failure of registered) {
