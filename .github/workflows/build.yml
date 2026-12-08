@@ -254,8 +254,7 @@ jobs:
           cp -r dist dist-determinism-probe
           rm -rf -- dist
           BASE_URL=/ pnpm build
-          probe_end=$(date +%s%3N)
-          # Per-file diff over "sha256  ./relative-path" lines: both sides run
+          probe_end=$(date +%s%3N)          # Per-file diff over "sha256  ./relative-path" lines: both sides run
           # find from inside their own tree, so paths are directly comparable
           # (a comm over the two raw listings would compare `./x` against
           # `dist/x` and report every file as a diff). LC_ALL=C keeps the
@@ -276,7 +275,14 @@ jobs:
           fi
           clock_leaks=$(grep -l "lastBuildDate" dist/rss.xml 2>/dev/null | wc -l)
           rm -rf dist-determinism-probe
-          printf '{"scale300BuildWallMs": %s, "demoBuildWallMs": %s, "fixtureScale": 16, "determinismDiffCount": %s, "clockLeakCount": %s, "runnerClass": "%s", "toolchain": {"node": "%s"}}\n' \
-            "$((probe_end - gate_start))" "$((gate_end - gate_start))" "$determinism_diffs" "$clock_leaks" \
+          # scale300BuildWallMs proxy: ONE demo build (gate_end - gate_start),
+          # not the probe span — gate_start→probe_end covers TWO builds (the
+          # root-path build plus the determinism probe's rebuild), which
+          # double-counted the wall clock and failed the 30 s ceiling on an
+          # 18 s build (CI run 48138889698: 37172 ms reported). The probe
+          # rebuild's own duration is recorded separately as
+          # determinismProbeWallMs for the baseline record.
+          printf '{"scale300BuildWallMs": %s, "demoBuildWallMs": %s, "determinismProbeWallMs": %s, "fixtureScale": 16, "determinismDiffCount": %s, "clockLeakCount": %s, "runnerClass": "%s", "toolchain": {"node": "%s"}}\n' \
+            "$((gate_end - gate_start))" "$((gate_end - gate_start))" "$((probe_end - gate_end))" "$determinism_diffs" "$clock_leaks" \
             "${{ runner.os }}-ubuntu-latest" "$(node --version)" > budget-manifest.json
           node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry
