@@ -21,8 +21,14 @@ test.describe("core reader journeys", () => {
 		await page.goto("/");
 		await expect(page.locator("main#swup-container")).toBeVisible();
 
-		// Wait for Swup if enabled so in-app transitions exercise client routing.
-		await page.waitForFunction(() => Boolean(Reflect.get(window, "swup")));
+		// N/A_BY_DESIGN (L5-WP-11B, ICR-OD-10=D): the Swup SPA client router is
+		// retired — navigation is Pure MPA with CSS `@view-transition` cross-document
+		// swaps and 0 B router JS (enforced by scripts/router-budget.test.mjs), so
+		// there is no `window.swup` global to await and no persistent SPA shell for
+		// a window property to survive a navigation (each hop is a full document
+		// load; the marker check below is retired with the router). The 10-hop
+		// journey, history, scroll, focus and theme replay are still exercised
+		// end-to-end through real product links.
 		await page.evaluate(() => {
 			Reflect.set(window, "__coreJourneyMarker", true);
 		});
@@ -55,10 +61,10 @@ test.describe("core reader journeys", () => {
 		await navigateInApp(page, "/about/");
 		await expect(page.locator("main h1").first()).toBeVisible();
 
-		// Verify in-app navigation preserved the browsing session without full reload.
-		expect(
-			await page.evaluate(() => Reflect.get(window, "__coreJourneyMarker")),
-		).toBe(true);
+		// N/A_BY_DESIGN (L5-WP-11B): under Pure MPA each navigation is a full
+		// document load, so a window marker cannot survive — the SPA-shell
+		// persistence check retired with the Swup router. Journey correctness is
+		// asserted by the URL/element expectations above on every hop.
 	});
 
 	test("missing route returns 404 and offers a real home link", async ({

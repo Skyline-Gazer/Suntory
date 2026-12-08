@@ -455,6 +455,10 @@ enum I18nKey {
 	videoNext = "videoNext",
 	videoLoadError = "videoLoadError",
 
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain = "skipToMain",
+	siteNav = "siteNav",
+
 	// 沉浸阅读 (immersive reading)
 	immersiveReading = "immersiveReading",
 	enterImmersiveReading = "enterImmersiveReading",

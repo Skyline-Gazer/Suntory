@@ -9,6 +9,8 @@ import FontSetup from "@components/features/FontSetup.astro";
 import GithubCardManager from "@components/features/GithubCardManager.astro";
 import WavesEffect from "@components/features/WavesEffect.astro";
 import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import BrowserChrome from "@/components/layout/BrowserChrome.astro";
 
 import {
@@ -71,8 +73,8 @@ let {
 } = Astro.props;
 
 // apply a class to the body element to decide the height of the banner, only used for initial page load
-// Swup can update the body for each page visit, but it's after the page transition, causing a delay for banner height change
-// so use Swup hooks instead to change the height immediately when a link is clicked
+// (with the CSS @view-transition router each navigation is a full document load,
+// so SSR-rendered classes are always fresh)
 const isHomePageCheck = isHomePage(Astro.url.pathname);
 
 // defines global css variables
@@ -443,7 +445,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
       );
 
       // 初始化期间禁用 content-panel/wrapper 过渡，避免加载时布局/变量变化产生内容移动动画；
-      // load 后移除（仅首次设置，swup 切页重跑脚本时不再重复）。布局已由 CSS 接管，无需 rAF 校正
+      // load 后移除（仅首次设置）。布局已由 CSS 接管，无需 rAF 校正
       if (!window.__fireflyLayoutTransitionGuard) {
         window.__fireflyLayoutTransitionGuard = true;
         document.documentElement.setAttribute("data-layout-init", "");
@@ -522,6 +524,14 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     ]}
   >
     <BrowserChrome />
+    <!-- RH-28: skip-to-main link (keyboard-focusable first tab stop, jumps to the
+         <main id="swup-container"> landmark rendered by MainGridLayout) -->
+    <a
+      href="#swup-container"
+      class="skip-to-main sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:rounded-lg focus:bg-(--card-bg) focus:px-4 focus:py-2 focus:font-bold focus:text-(--primary) focus:shadow-lg"
+    >
+      {i18n(I18nKey.skipToMain)}
+    </a>
     <!-- 首帧前按运行时壁纸模式翻转卡片透明类（布局已由 data-wallpaper-mode 属性规则接管） -->
     <script is:inline>
       (function () {

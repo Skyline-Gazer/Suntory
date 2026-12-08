@@ -479,4 +479,7 @@ export const ja: Translation = {
 	[Key.exitImmersiveReading]: "没入型リーディングを終了する",
 	[Key.tocExpand]: "目錄を開く",
 	[Key.tocCollapse]: "目錄をたたむ",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "本文へスキップ",
+	siteNav: "サイトナビゲーション",
 };

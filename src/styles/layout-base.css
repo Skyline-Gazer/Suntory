@@ -168,6 +168,11 @@
 }
 
 @layer utilities {
+  /* RH-28 (L5-WP-11B): skip-link target must land below the fixed header */
+  main#swup-container {
+    scroll-margin-top: 5.5rem;
+  }
+
   /* 侧边栏 sticky：#main-grid transform 已删除，无需 --banner-height-extend 补偿；sticky-navbar 统一 5.5rem */
   body.sticky-navbar #left-sidebar-sticky,
   body.sticky-navbar #right-sidebar-sticky {

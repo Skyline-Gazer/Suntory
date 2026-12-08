@@ -71,7 +71,7 @@ Main source code lives in `src/`: routes in `src/pages`, layouts in `src/layouts
 
 ## Build, Test, and Development Commands
 
-Use `pnpm`; the `preinstall` script enforces it. Dependencies must resolve from the official npm registry.
+Use `pnpm` (pinned via `packageManager`; the `only-allow` preinstall hook was removed in L5-WP-11B per #18). Dependencies must resolve from the official npm registry.
 
 - `pnpm dev` or `pnpm start`: run the local Astro dev server (port 4321).
 - `pnpm check`: run Astro diagnostics.

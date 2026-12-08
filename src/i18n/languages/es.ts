@@ -483,4 +483,7 @@ export const es: Translation = {
 	[Key.exitImmersiveReading]: "Salir de la lectura inmersiva",
 	[Key.tocExpand]: "Desplegar índice",
 	[Key.tocCollapse]: "Contraer índice",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "Saltar al contenido principal",
+	siteNav: "Navegación del sitio",
 };

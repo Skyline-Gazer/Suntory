@@ -1,7 +1,7 @@
 import { url } from "@/utils/url-utils";
 /**
  * 导航工具函数
- * 提供统一的页面导航功能，支持 Swup 无刷新跳转
+ * 提供统一的页面导航功能（Pure MPA：直接整页跳转）
  */
 
 /**
@@ -41,29 +41,12 @@ export function navigateToPage(
 		return;
 	}
 
-	// 检查 Swup 是否可用
-	if (typeof window !== "undefined" && window.swup) {
-		try {
-			// 使用 Swup 进行无刷新跳转
-			if (options?.replace) {
-				window.swup.navigate(url, { history: false });
-			} else {
-				window.swup.navigate(url);
-			}
-		} catch (error) {
-			console.error("Swup navigation failed:", error);
-			// 降级到普通跳转
-			fallbackNavigation(url, options);
-		}
-	} else {
-		// Swup 不可用时的降级处理
-		fallbackNavigation(url, options);
-	}
+	// Pure MPA（ICR-OD-10=D）：Swup 已移除，导航即整页跳转
+	fallbackNavigation(url, options);
 }
 
 /**
- * 降级导航函数
- * 当 Swup 不可用时使用普通的页面跳转
+ * 整页跳转（Pure MPA 下这是唯一导航路径）
  */
 function fallbackNavigation(
 	url: string,
@@ -76,64 +59,6 @@ function fallbackNavigation(
 		window.location.replace(url);
 	} else {
 		window.location.href = url;
-	}
-}
-
-/**
- * 检查 Swup 是否已准备就绪
- */
-export function isSwupReady(): boolean {
-	return typeof window !== "undefined" && !!window.swup;
-}
-
-/**
- * 等待 Swup 准备就绪
- * @param timeout 超时时间（毫秒）
- */
-export function waitForSwup(timeout = 5000): Promise<boolean> {
-	return new Promise((resolve) => {
-		if (isSwupReady()) {
-			resolve(true);
-			return;
-		}
-
-		let timeoutId: NodeJS.Timeout;
-
-		const checkSwup = () => {
-			if (isSwupReady()) {
-				clearTimeout(timeoutId);
-				document.removeEventListener("swup:enable", checkSwup);
-				resolve(true);
-			}
-		};
-
-		// 监听 Swup 启用事件
-		document.addEventListener("swup:enable", checkSwup);
-
-		// 设置超时
-		timeoutId = setTimeout(() => {
-			document.removeEventListener("swup:enable", checkSwup);
-			resolve(false);
-		}, timeout);
-	});
-}
-
-/**
- * 预加载页面
- * @param url 要预加载的页面URL
- */
-export function preloadPage(url: string): void {
-	if (!url || typeof url !== "string") {
-		return;
-	}
-
-	// 如果 Swup 可用，使用其预加载功能
-	if (isSwupReady() && window.swup.preload) {
-		try {
-			window.swup.preload(url);
-		} catch (error) {
-			console.warn("Failed to preload page:", error);
-		}
 	}
 }
 

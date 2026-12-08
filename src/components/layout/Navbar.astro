@@ -1,6 +1,8 @@
 ---
 import { Picture } from "astro:assets";
 import * as path from "node:path";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import type { ImageMetadata } from "astro";
 import { Icon } from "astro-icon/components";
 import DisplaySettings from "@/components/controls/DisplaySettingsIntegrated.svelte";
@@ -11,8 +13,6 @@ import {
 	displaySettingsConfig,
 	siteConfig,
 } from "@/config";
-import I18nKey from "@/i18n/i18nKey";
-import { i18n } from "@/i18n/translation";
 import type { NavBarLink } from "@/types/config";
 import { getFallbackFormat, getImageFormats } from "@/utils/image-utils";
 import { isHomePage } from "@/utils/layout-utils";
@@ -187,7 +187,8 @@ const logoVariants = await Promise.all(
                     {navbarTitle}
                 </div>
             </a>
-            <div class:list={[
+            <!-- RH-28: <nav aria-label> landmark wrapping the site navigation links -->
+            <nav aria-label={i18n(I18nKey.siteNav)} class:list={[
                 "hidden lg:flex items-center space-x-1 col-start-2",
                 isNavbarMenuCentered
                     ? "justify-center"
@@ -196,7 +197,7 @@ const logoVariants = await Promise.all(
                 {links.map((l) => {
                     return <DropdownMenu link={l} />;
                 })}
-            </div>
+            </nav>
             <div class="flex col-start-3 justify-self-end">
                 <!--<SearchPanel client:load>-->
                 <Search
@@ -283,18 +284,12 @@ function loadButtonScript() {
             var mode = ce.detail && ce.detail.mode;
             bgPlayerBtn!.style.display = mode === "none" ? "none" : "";
         });
-        // Swup 导航时同步播放按钮状态（BackgroundPlayer 可能被重建，也可能持久存在）
+        // 壁纸/页面加载后同步播放按钮状态（Pure MPA 下整页加载即覆盖所有导航场景）
         function syncBgPlayerBtn() {
             var playing = document.documentElement.hasAttribute("data-bg-video-playing");
             toggleBgPlayerIcon(playing);
         }
-        if (window.swup && window.swup.hooks) {
-            window.swup.hooks.on("content:replace", syncBgPlayerBtn);
-        } else {
-            document.addEventListener("swup:enable", function () {
-                window.swup.hooks.on("content:replace", syncBgPlayerBtn);
-            });
-        }
+        syncBgPlayerBtn();
     }
 
     let themeSwitchBtn = document.getElementById("scheme-switch");
@@ -408,7 +403,7 @@ if (document.readyState === 'loading') {
 
 {
     import.meta.env.PROD && (
-        <script is:inline data-swup-ignore-script define:vars={{ scriptUrl: url('/pagefind/pagefind.js') }}>
+        <script is:inline define:vars={{ scriptUrl: url('/pagefind/pagefind.js') }}>
             {/* 你的 loadPagefind 函数的完整内容放在这里 */}
             async function loadPagefind() {
                 try {

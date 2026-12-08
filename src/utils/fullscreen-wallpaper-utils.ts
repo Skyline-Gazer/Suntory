@@ -35,7 +35,7 @@ export function updateFullscreenTitleParallax(): void {
 	const html = document.documentElement;
 	const overlay = document.getElementById("banner-overlay-container");
 	if (!overlay) return;
-	// 非全屏或页面过渡中：复位（让 transition-swup-fade 的 CSS 生效）
+	// 非全屏或页面过渡中：复位
 	if (
 		html.getAttribute("data-wallpaper-mode") !== "fullscreen" ||
 		!isHeroFullscreenLayout() ||
