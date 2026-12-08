@@ -99,6 +99,13 @@ test.describe("accessibility baseline", () => {
 		await expect(page.locator("footer.site-footer")).toHaveCount(1);
 		await expect(page.locator("footer.site-footer")).toBeVisible();
 
+		// RH-28 hard L5 assertions (L5-WP-11B, ICR-OD-10=D):
+		// skip-to-main link + <nav aria-label="Site"> landmark + <footer> landmark,
+		// desktop 1280x800.
+		await expect(page.locator("a.skip-to-main")).toHaveCount(1);
+		await expect(page.locator("nav[aria-label='Site']")).toHaveCount(1);
+		await expect(page.locator("nav[aria-label='Site']")).toBeVisible();
+
 		const h1Text = await page.locator("h1").first().textContent();
 		expect(h1Text?.trim().length).toBeGreaterThan(0);
 
@@ -123,6 +130,35 @@ test.describe("accessibility baseline", () => {
 				`Expected WCAG AA (>= 4.5) body contrast in ${dark ? "dark" : "light"} mode`,
 			).toBeGreaterThanOrEqual(4.5);
 		}
+	});
+
+	test("RH-28: skip-to-main link is the first Tab stop and jumps to <main>", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await page.goto("/posts/code-examples/");
+		await waitForThemeAndAnimations(page);
+
+		const skipLink = page.locator("a.skip-to-main");
+		await expect(skipLink).toHaveCount(1);
+
+		// First Tab stop is the skip link; it is sr-only until focused, then visible.
+		await page.keyboard.press("Tab");
+		await expect(skipLink).toBeFocused();
+		await expect(skipLink).toBeVisible();
+
+		// Activating it scrolls the <main id="swup-container"> landmark into view —
+		// the standard skip-link behavior (programmatic focus targets require
+		// tabindex; a fragment navigation target only needs to be reachable).
+		await skipLink.focus();
+		await page.keyboard.press("Enter");
+		await page.waitForFunction(() => {
+			const main = document.getElementById("swup-container");
+			if (!main) return false;
+			const rect = main.getBoundingClientRect();
+			return rect.top >= 0 && rect.top < window.innerHeight;
+		});
+		await expect(page.locator("main#swup-container")).toBeInViewport();
 	});
 
 	test("keyboard Tab navigation moves focus across navbar controls without trapping", async ({
@@ -181,6 +217,11 @@ test.describe("accessibility baseline", () => {
 
 		await expect(page.locator("main#swup-container")).toBeVisible();
 		await expect(page.locator("footer.site-footer")).toBeVisible();
+
+		// RH-28 hard L5 assertions at mobile 390x844: skip-to-main link and
+		// <footer> landmark visible/consistent across viewports.
+		await expect(page.locator("a.skip-to-main")).toHaveCount(1);
+		await expect(page.locator("footer.site-footer")).toHaveCount(1);
 
 		const menuBtn = page.locator("#nav-menu-switch");
 		await expect(menuBtn).toBeVisible();
