@@ -31,20 +31,17 @@ export async function navigateInApp(page: Page, href: string): Promise<void> {
 	if (!(await link.count())) {
 		throw new Error(`Missing product link to ${targetPath}`);
 	}
+	// L5-WP-11B (ICR-OD-10=D): Pure MPA + CSS `@view-transition` with 0 B router
+	// JS — every in-app navigation is a full document load, so there is no
+	// persistent shell element to poll for detachment (the former
+	// `window.swup`-gated `isConnected` check retired with the router). The
+	// `<main id="swup-container">` landmark is re-asserted fresh after the load.
 	const main = page.locator("main#swup-container");
-	const previousMain = await main.elementHandle();
-	const usesSwup = await page.evaluate(() =>
-		Boolean(Reflect.get(window, "swup")),
-	);
 	await link.click();
 
 	await expect(page).toHaveURL(new RegExp(`${escapeRegExp(targetPath)}$`));
-	if (usesSwup) {
-		await expect
-			.poll(() => previousMain.evaluate((element) => element.isConnected))
-			.toBe(false);
-	}
 	await expect(main).toBeVisible();
+	await page.waitForLoadState("load");
 	await page.waitForFunction(() => {
 		const nodes = Array.from(document.querySelectorAll(".onload-animation"));
 		return nodes

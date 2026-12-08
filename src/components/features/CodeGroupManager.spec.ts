@@ -77,7 +77,7 @@ test("fence labels resolve emoji and npm2yarn generates four highlighted command
 	).toHaveCount(1);
 });
 
-test("sync and local persistence survive reload and Swup navigation", async ({
+test("sync and local persistence survive reload and in-app navigation", async ({
 	page,
 }) => {
 	await page.goto(article);
@@ -93,7 +93,11 @@ test("sync and local persistence survive reload and Swup navigation", async ({
 		await expect(
 			group.getByRole("tab", { name: "pnpm", exact: true }),
 		).toHaveAttribute("aria-selected", "true");
-	await page.waitForFunction(() => Boolean(Reflect.get(window, "swup")));
+	// N/A_BY_DESIGN (L5-WP-11B, ICR-OD-10=D): the `window.swup` global is
+	// retired with the Swup SPA router — navigation is Pure MPA with CSS
+	// `@view-transition` cross-document swaps and 0 B router JS (enforced by
+	// scripts/router-budget.test.mjs). Code-group tab sync is exercised across
+	// two full document loads (reload + real-link navigations) below instead.
 	await page.evaluate(() => {
 		Reflect.set(window, "__codeGroupNavigation", true);
 		const link = document.createElement("a");
@@ -114,9 +118,10 @@ test("sync and local persistence survive reload and Swup navigation", async ({
 	});
 	await page.locator("#code-group-return").click();
 	await expect(page).toHaveURL(/\/posts\/code-examples\/$/);
-	expect(
-		await page.evaluate(() => Reflect.get(window, "__codeGroupNavigation")),
-	).toBe(true);
+	// N/A_BY_DESIGN (L5-WP-11B): the `__codeGroupNavigation` window-marker
+	// survival check was SPA-shell-specific; under Pure MPA each navigation is a
+	// full document load, so no window property can persist across links. Tab
+	// state durability is covered by the localStorage-backed assertions below.
 	for (const group of await groups.all())
 		await expect(
 			group.getByRole("tab", { name: "pnpm", exact: true }),

@@ -1,16 +1,14 @@
 import { setMaxListeners } from "node:events";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import cloudflare from "@astrojs/cloudflare";
-import matter from "gray-matter";
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
 import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-sections";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
-import swup from "@swup/astro";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 import expressiveCode from "astro-expressive-code";
@@ -18,6 +16,7 @@ import icon from "astro-icon";
 import { pluginLanguageLogo } from "ec-lang-logo"; /* Language Logo */
 import { pluginCollapsible } from "expressive-code-collapsible"; /* Collapsible */
 import { pluginLanguageBadge } from "expressive-code-language-badge"; /* Language Badge */
+import matter from "gray-matter";
 import "katex/dist/contrib/mhchem.mjs"; // 加载 mhchem 扩展
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeCallouts from "rehype-callouts";
@@ -32,6 +31,8 @@ import remarkAdmonitionToBlockquoteCallout from "remark-admonition-to-blockquote
 import remarkDirective from "remark-directive"; /* Handle directives */
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
+import { legacyGalleryGuard } from "./scripts/lib/legacy-gallery-guard.ts";
+import { normalizeBaseUrl } from "./scripts/site-root.ts";
 import {
 	commentConfig,
 	expressiveCodeConfig,
@@ -41,10 +42,9 @@ import {
 	plantumlConfig,
 	siteConfig,
 } from "./src/config";
-import { normalizeBaseUrl } from "./scripts/site-root.ts";
-import { legacyGalleryGuard } from "./scripts/lib/legacy-gallery-guard.ts";
 import I18nKey from "./src/i18n/i18nKey";
 import { i18n } from "./src/i18n/translation";
+import plantumlGrammar from "./src/plugins/plantuml-grammar.mjs";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { rehypeDiagramPanZoom } from "./src/plugins/rehype-diagram-panzoom.mjs";
 import rehypeEmailProtection from "./src/plugins/rehype-email-protection.mjs";
@@ -57,7 +57,6 @@ import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkImageGrid } from "./src/plugins/remark-image-grid.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
-import plantumlGrammar from "./src/plugins/plantuml-grammar.mjs";
 import { remarkPlantuml } from "./src/plugins/remark-plantuml.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { remarkWikiLink } from "./src/plugins/remark-wiki-link.js";
@@ -100,7 +99,9 @@ function sitemapRoute(pathname) {
 // store is not available at config scope, and a regex scraper over built HTML
 // (the old F-34-era approach) is neither canonical nor needed.
 const hiddenSitemapSlugs = (() => {
-	const postsDir = fileURLToPath(new URL("./src/content/posts", import.meta.url));
+	const postsDir = fileURLToPath(
+		new URL("./src/content/posts", import.meta.url),
+	);
 	const hidden = new Set();
 	const scan = (dir) => {
 		for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -201,37 +202,6 @@ export default defineConfig({
 	},
 
 	integrations: [
-		swup({
-			theme: false,
-			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
-			// the default value `transition-` cause transition delay
-			// when the Tailwind class `transition-all` is used
-			containers: [
-				"#banner-overlay-container",
-				"#banner-dim-container",
-				"#swup-container",
-				"#left-sidebar-dynamic",
-				"#right-sidebar-dynamic",
-				"#floating-toc-wrapper",
-			],
-			smoothScrolling: false,
-			cache: true,
-			preload: {
-				hover: true,
-				visible: true,
-			},
-			accessibility: true,
-			updateHead: true,
-			updateBodyClass: false,
-			globalInstance: true,
-			// 滚动相关配置优化
-			resolveUrl: (url) => url,
-			animateHistoryBrowsing: false,
-			skipPopStateHandling: (event) => {
-				// 跳过锚点链接的处理，让浏览器原生处理
-				return event.state?.url?.includes("#");
-			},
-		}),
 		icon({
 			include: {
 				"material-symbols": ["*"],
@@ -331,7 +301,9 @@ export default defineConfig({
 					// Sitemap URLs are percent-encoded; hiddenSitemapSlugs holds raw
 					// filesystem slugs, so decode before comparing (toRelativePath
 					// also strips trailing slashes from the route).
-					const slug = toRelativePath(pathname).replace(/^posts\//, "").replace(/\/$/, "");
+					const slug = toRelativePath(pathname)
+						.replace(/^posts\//, "")
+						.replace(/\/$/, "");
 					if (hiddenSitemapSlugs.has(slug)) return false;
 				}
 				if (pathname === "/friends/" && !siteConfig.pages.friends) {
