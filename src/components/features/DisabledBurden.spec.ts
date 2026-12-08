@@ -139,13 +139,21 @@ test.describe("full disabled-burden acceptance (F-60..63 & optional defaults, L5
 			await expect(page.locator("#music-nav-panel"), route).toHaveCount(0);
 			await expect(page.locator("audio"), route).toHaveCount(0);
 
-			// Optional widgets default OFF (announcement / stats / calendar)
-			for (const widget of ["announcement", "stats", "calendar"]) {
-				await expect(
-					page.locator(`[data-widget="${widget}"]`),
-					route,
-				).toHaveCount(0);
-			}
+			// Optional widgets default OFF (announcement / stats / calendar).
+			// Real DOM anchors: WidgetLayout renders <widget-layout data-id={id}>,
+			// Calendar/SiteStats also carry #calendar-widget / site-stats container ids.
+			await expect(
+				page.locator('widget-layout[data-id="announcement"]'),
+				route,
+			).toHaveCount(0);
+			await expect(page.locator("#site-stats"), route).toHaveCount(0);
+			await expect(page.locator("#calendar-widget"), route).toHaveCount(0);
+
+			// Immersive reading controls default OFF (F-26/D-04 kept optional entry,
+			// post.immersiveReading.enable=false hides the entry-point button).
+			await expect(page.locator("#immersive-reading-btn"), route).toHaveCount(
+				0,
+			);
 		}
 
 		// F-60..63: removed decorative features must issue zero requests.
@@ -162,6 +170,17 @@ test.describe("full disabled-burden acceptance (F-60..63 & optional defaults, L5
 			removedFeatureRequests,
 			`Removed decorative features must make zero requests, got: ${removedFeatureRequests.join(", ")}`,
 		).toEqual([]);
+	});
+
+	test("scrubbed demo credentials never appear in served pages (SEC-R11-08d)", async ({
+		page,
+	}) => {
+		for (const route of ["/", "/posts/code-examples/", "/about/"]) {
+			const response = await page.goto(route, { waitUntil: "load" });
+			expect(response?.ok(), route).toBe(true);
+			const html = (await response?.text()) ?? "";
+			expect(html, route).not.toContain("0ef34371450f9c6c809deaadec6aa8f3");
+		}
 	});
 
 	test("zero localStorage panel writes on load", async ({ page }) => {

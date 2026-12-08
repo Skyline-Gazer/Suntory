@@ -6,11 +6,10 @@
 // has no emitted file, so removing the emitted directory is what turns the old
 // `Astro.redirect("/404/")` (HTTP 200 + meta refresh) into a true 404.
 //
-// The route files (booknav.astro / sponsor.astro / vndb.astro) still carry the
-// build-time guard: when the page is disabled they throw ROUTE_DISABLED_404,
-// which Astro records for that route; this script then prunes any partial
-// output the build may have produced for disabled routes, guaranteeing
-// `dist/<route>/` never ships when `siteConfig.pages.<k>` is false.
+// The route files (booknav.astro / sponsor.astro / vndb.astro) return a no-op
+// response when their page toggle is false; this script then prunes any output
+// the build produced for disabled routes, guaranteeing `dist/<route>/` never
+// ships when `siteConfig.pages.<k>` is false.
 //
 // Fail-closed posture: an unknown or partially-pruned state is an error, never
 // a silent pass.
