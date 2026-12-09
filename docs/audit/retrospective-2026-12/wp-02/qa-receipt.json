@@ -1,0 +1,498 @@
+{
+  "receipt_version": "1.0",
+  "receipt_type": "independent_qa_verdict",
+  "audit_wp": "REA-WP-02",
+  "audit_gate": "REA-G02",
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4 (CBE, P2 clarifications)",
+  "attempt": 1,
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "verdict_basis": "Independent verification confirms producer commit scope (69 wp-02-only paths), manifest/evidence top-level digests, 82/82 ID coverage with deterministic shard merge, accepted G01 receipt consumption, and reproduced isolated Firefly build (exit 0, 40 HTML, Pagefind). Limitations remain: manifest lists incorrect SHA-256/byte counts for 14 committed TSV artifacts, OD-04 line-range gaps on 58/82 rows, weak validate_handoff negative coverage, missing manifest output_commit field, shared non-shard-exclusive Firefly test tree, static-only dispositions with runtime/browser criteria deferred per G08/G09 partition, and F-34 REMOVE-row evidence contradicting pinned-source encryption artifacts.",
+  "gate_decision": {
+    "result": "PASS_WITH_LIMITATIONS",
+    "downstream_dispatch": "REA-WP-03 may be admitted per REA-OD-01 after GC checks; affected product/runtime criteria and F-34 baseline anchor quality remain UNVERIFIED or require WP-08/09/WP-05 follow-up, not a STOP on audit-process integrity.",
+    "next_action": "Route static/runtime product fidelity gaps and F-34 anchor repair to appropriate implementation or Audit-07 WPs; consider producer manifest digest correction before WP-10 consolidation; consume this receipt SHA with producer commit 13ce9ed3.",
+    "producer_repairs_by_qa": "none — only this receipt was authored"
+  },
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "producer_commit_sha": "13ce9ed3bb1cd499c839628f47bd0dd9ddd973ad",
+    "producer_parent_commit": "07b8187de7ffe9e6496e56f7f4bb037b445e45c1",
+    "base_commit": "821baea5a207978f01a7cb683a2cbe908ddf6f06",
+    "manifest_sha256": "e89e299b01a312ffcc9987f0784fd6ebfba084b68dad2c4d951cd1d98fbab52d",
+    "evidence_sha256": "a0da6039ed457bdf583cda2de98813278e095bb74c2368a4af53fbac0af76ed0",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "baseline_tree": "9a91e06e1928f55a2088b42f379e4abb22a133a6",
+    "cutoff_utc": "2026-12-08T14:56:40Z",
+    "original_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+    "upstream_g01_receipt_sha256": "9e025b2d8c316632d9cab14ec1a39be416a78852ac2e51b958c144dc84c1793c"
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-OD-01)",
+    "principal_session_id": "orca_session_id:3dff3030-b15d-4e8d-b8a2-6374f0422cb0",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "model_verification": {
+      "effective_model_confirmed": "composer-2.5",
+      "auto_or_substitute_used": false,
+      "orca_worker_record": "cursor/composer-2.5",
+      "orca_dispatch_id": "ctx_40e7bc00b2e4",
+      "orca_session_id": "orca_session_id:3dff3030-b15d-4e8d-b8a2-6374f0422cb0",
+      "cursor_agent_version": "2026.12.04-3564be9",
+      "command": "Orca dispatch binding cursor/composer-2.5; cursor-agent --version",
+      "observed_at_utc": "2026-12-09T07:55:00Z",
+      "result": "Dispatch pins composer-2.5; CLI version is harness not model; no substitute declared."
+    },
+    "host": "DevBox",
+    "os_user": "ian",
+    "git_identity": "r2-client <r2-client@noreply.local>",
+    "platform": "linux x86_64",
+    "subagent_count": 0,
+    "qa_worktree": "/home/ian/workspace/rea/rea-wp-02-qa",
+    "scratch": "/home/ian/workspace/rea/rea-wp-02-scratch/qa-cursor"
+  },
+  "independence": {
+    "producer_principal_session": "orca_session_id:e9866d8d-54d1-4aca-a927-f07567cd031a",
+    "producer_subagent_sessions": "not exhaustively re-derived; shard manifests record same producer principal for all 11 shards",
+    "qa_principal_session": "orca_session_id:3dff3030-b15d-4e8d-b8a2-6374f0422cb0",
+    "overlap": "none",
+    "statement": "QA principal session differs from producer principal; QA used zero subagents."
+  },
+  "authority": {
+    "basis": "Owner-issued REA-WP-02 independent QA dispatch (REA-G02) Orca ctx_40e7bc00b2e4; governing contract Issue #115 Rev 4",
+    "verified_from_repo": [
+      "Detached HEAD 13ce9ed3 on audit/rea-2026-12",
+      "docs/audit/retrospective-2026-12/wp-01/attempt-02/qa-receipt-v2.json at base 821baea5",
+      "Pinned Firefly tree 5de25c40 at /home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly"
+    ]
+  },
+  "producer_artifact_verification": {
+    "ancestry": "verified B→821baea5→07b8187de→13ce9ed3; remote origin/audit/rea-2026-12 equals 13ce9ed3",
+    "parent": "07b8187de7ffe9e6496e56f7f4bb037b445e45c1",
+    "diff_scope": "69 paths added under docs/audit/retrospective-2026-12/wp-02/ only between 821baea5 and 13ce9ed3",
+    "two_commit_handoff": "07b8187de included scripts/__pycache__/wp02_config.cpython-314.pyc; 13ce9ed3 removed pycache and added scripts/.gitignore; no other handoff artifact mutations",
+    "digest_chain": {
+      "manifest_json_self_sha256": "e89e299b01a312ffcc9987f0784fd6ebfba084b68dad2c4d951cd1d98fbab52d",
+      "evidence_jsonl_sha256": "a0da6039ed457bdf583cda2de98813278e095bb74c2368a4af53fbac0af76ed0",
+      "manifest_artifact_entries_total": 41,
+      "manifest_artifact_entries_matching_committed_blobs": 27,
+      "manifest_artifact_digest_mismatches": [
+        {
+          "path": "matrices/01-feature-register.tsv",
+          "committed_sha256": "02941c338ae39cad05bf0a1890dd587f5607096de75022c680eef482a2de1735",
+          "manifest_sha256": "2291621a63666ee2f030c0f60a9fd0af4c10256af420a1c70693f550faff095b",
+          "committed_bytes": 10798,
+          "manifest_bytes": 10881
+        },
+        {
+          "path": "matrices/02-baseline-anchors.tsv",
+          "committed_sha256": "7cc446103b052f8cfebe3889e474216ea1251b58f81332b8be5c742bf04ba8e8",
+          "manifest_sha256": "cc4d2fb7f64cbd118fc1a11fbe11c4385c75c8b5f3d273ca4f49436126a948ff",
+          "committed_bytes": 15328,
+          "manifest_bytes": 15460
+        },
+        {
+          "path": "matrices/04-coverage.tsv",
+          "committed_sha256": "305f57ca0ab098847294a07181079b8e9a66eeffa16bec51f2446e2d0b6756bb",
+          "manifest_sha256": "f03c00bbb3a93ac79bea01626631b8cf6b09acf0412aed42742852a4b14edcc4",
+          "committed_bytes": 85,
+          "manifest_bytes": 90
+        },
+        {
+          "path": "shards/SHARD-CONTENT/shard-matrix.tsv",
+          "committed_sha256": "000ccb3cdac4fa02790c41d4614ea1f02357cb0808bd1f4af9f177808e6939c7",
+          "manifest_sha256": "6319bd4250432460bbb50922ab93bed94c2f823d1d1498d8669135305f1ffcae",
+          "committed_bytes": 653,
+          "manifest_bytes": 660
+        },
+        {
+          "path": "shards/SHARD-ENG/shard-matrix.tsv",
+          "committed_sha256": "b1d7a6b9aec0f65ad95b19eb87bee4a9e89e32a77c48012087a7deae3f8b6224",
+          "manifest_sha256": "c2e40a04d3c57c1b94492a7d9cef0b1af0b08e05f21bec970ae1aa160ceac0b4",
+          "committed_bytes": 851,
+          "manifest_bytes": 861
+        },
+        {
+          "path": "shards/SHARD-EXTERNAL/shard-matrix.tsv",
+          "committed_sha256": "dc63d919724b73dd16cbd51e9e1cea7559c222592f7453e3c97641f02463e5d7",
+          "manifest_sha256": "c8b7ccb28a094c05136c661f6f0df6bb4d0c3ce0c422b14f09b5ef17fbe87eb8",
+          "committed_bytes": 669,
+          "manifest_bytes": 676
+        },
+        {
+          "path": "shards/SHARD-MEDIA/shard-matrix.tsv",
+          "committed_sha256": "3658ccd97252df0f87313f4a91aa563864b10541cf624d7a4dcc1f4fa6c47a55",
+          "manifest_sha256": "09b10deadfec7d35ef6c2bcd4ad2ccfd42da01f872ee00b2cd5caa9a0bd1fdf1",
+          "committed_bytes": 650,
+          "manifest_bytes": 657
+        },
+        {
+          "path": "shards/SHARD-MOTION/shard-matrix.tsv",
+          "committed_sha256": "6a6c771845539604d5ef0d768021f8e5b0e3dbdde22049be4b81606c4512709c",
+          "manifest_sha256": "e4caa403d89f95d39c973cec4bac0ab5d0d82a5bd588ef667aed443b81f4100e",
+          "committed_bytes": 464,
+          "manifest_bytes": 469
+        },
+        {
+          "path": "shards/SHARD-NAV/shard-matrix.tsv",
+          "committed_sha256": "f42851ebd34bf3ae42d811b43b8ce30dff4ed806a5829dce57fe3210b748e86f",
+          "manifest_sha256": "eef694705811ea6a7be028f21391813f223024f009dd1a6b928a2b21097a1d05",
+          "committed_bytes": 601,
+          "manifest_bytes": 608
+        },
+        {
+          "path": "shards/SHARD-PAGES/shard-matrix.tsv",
+          "committed_sha256": "b8b977a726ff96c0bbd32ae33a1f6d8e689d08f55df9de0e4c94a036036e716f",
+          "manifest_sha256": "fa5c8a0f728051536328087e4bdd2b3d0b4d05707010d5c7e48cbd8560c40f95",
+          "committed_bytes": 1417,
+          "manifest_bytes": 1433
+        },
+        {
+          "path": "shards/SHARD-PERSONAL/shard-matrix.tsv",
+          "committed_sha256": "fa1a076131d5187222b3d5fda74f5f16a83c89903d928c3e1c68429cff160954",
+          "manifest_sha256": "60a991107821f9cb8cec91280e3b7f460da48615158fcf949e04923eae5e5f1f",
+          "committed_bytes": 867,
+          "manifest_bytes": 876
+        },
+        {
+          "path": "shards/SHARD-SECURITY/shard-matrix.tsv",
+          "committed_sha256": "02fd0018470a8d455274b31ad2047433f75ace98438fe594be59afe5e2bb5d07",
+          "manifest_sha256": "fcfd8e77d305d3bb66c6b48132ac2f8e467c551cfb608e0cbe7f1869d486099b",
+          "committed_bytes": 196,
+          "manifest_bytes": 198
+        },
+        {
+          "path": "shards/SHARD-SEO/shard-matrix.tsv",
+          "committed_sha256": "5462071ee05152f4439924daf9a659fe6c3e9a1ecce105414aa6910e9bbb5f4a",
+          "manifest_sha256": "a06c4ce2ad0048bc72368a27623ed37a053ce8fc63287139c9953071e4f59a86",
+          "committed_bytes": 517,
+          "manifest_bytes": 523
+        },
+        {
+          "path": "shards/SHARD-THEME/shard-matrix.tsv",
+          "committed_sha256": "dc50ba1bfbcc0c1d2cdf9964b1cd8075a755829e3b8346a31482a49cc2291a2b",
+          "manifest_sha256": "3081151edad7d810e59ef116e9e76670e51a37215594b490e43c9962ace73f19",
+          "committed_bytes": 1537,
+          "manifest_bytes": 1554
+        }
+      ]
+    },
+    "validator_scratch_copy": {
+      "command": "python3 docs/audit/retrospective-2026-12/wp-02/scripts/validate_handoff.py (scratch copy)",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "failures": 0
+      }
+    },
+    "validator_negative_controls": [
+      {
+        "tamper": "register/evidence row count",
+        "exit_code": 1,
+        "rejected": true
+      },
+      {
+        "tamper": "duplicated evidence_id",
+        "exit_code": 1,
+        "rejected": true
+      },
+      {
+        "tamper": "truncated shard-evidence.jsonl only",
+        "exit_code": 0,
+        "rejected": false,
+        "note": "validate_handoff does not re-merge shards"
+      },
+      {
+        "tamper": "manifest artifact sha256 field",
+        "exit_code": 0,
+        "rejected": false,
+        "note": "validator does not verify manifest digests"
+      }
+    ]
+  },
+  "verification_checks": [
+    {
+      "check_id": "A-admission",
+      "area": "admission",
+      "method": "git ancestry and diff",
+      "command": "git merge-base --is-ancestor; git diff --name-status 821baea5 13ce9ed3",
+      "result": "B and 821baea5 are ancestors; 69 wp-02 adds only; worktree clean at tip; origin tip 13ce9ed3",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "B-digests-top",
+      "area": "digests",
+      "method": "sha256sum",
+      "command": "sha256sum manifest.json evidence.jsonl; rehash all manifest artifacts vs git show 13ce9ed3",
+      "result": "manifest=e89e299b01a312ffcc9987f0784fd6ebfba084b68dad2c4d951cd1d98fbab52d; evidence=a0da6039ed457bdf583cda2de98813278e095bb74c2368a4af53fbac0af76ed0; 27/41 manifest artifact entries match committed blobs; 14 TSV mismatches (CRLF-size drift)",
+      "verdict": "LIMITATION"
+    },
+    {
+      "check_id": "B-manifest-claims",
+      "area": "digests",
+      "method": "field compare",
+      "command": "inspect manifest.json coverage and upstream fields",
+      "result": "coverage 82/82 VERIFIED_STATIC x82; shard_ids x11; shard_manifests_digest verified; upstream_g01 receipt/manifest SHA match; original_firefly_sha and baseline_B/cutoff match contract; output_commit field absent",
+      "verdict": "LIMITATION"
+    },
+    {
+      "check_id": "C-od04-schema",
+      "area": "evidence",
+      "method": "python parse",
+      "command": "parse evidence.jsonl required fields and line_range counts",
+      "result": "82 unique evidence_id; source_repository CuteLeaf/Firefly; commit_sha 5de25c40; 58/82 line_range empty; 24/82 non-empty line_range",
+      "verdict": "FAIL_OD04_PARTIAL"
+    },
+    {
+      "check_id": "C-spot-firefly",
+      "area": "evidence",
+      "method": "spot-check pinned tree",
+      "command": "12 rows across 11 shards + line_range row against /rea-wp-02-test-firefly",
+      "result": "11/12 path/line checks PASS; F-34 row uses path src with observed no_match while crypto-utils.ts and EncryptedContent.astro exist",
+      "verdict": "LIMITATION"
+    },
+    {
+      "check_id": "D-audit01-runtime",
+      "area": "contract",
+      "method": "contract read + report.md",
+      "command": "compare Audit-01 and REA-G02 postcondition vs producer static-only + single build",
+      "result": "Producer supplies isolated build + static anchors for 82 IDs; browser/OPTIONAL enabled-disabled runtime matrices deferred to REA-WP-08/09 per Issue#115 section 5 bounded workload G08/G09 partition; F-66 dynamic matrix explicitly deferred to REA-WP-09",
+      "verdict": "LIMITATION"
+    },
+    {
+      "check_id": "E-dispositions",
+      "area": "dispositions",
+      "method": "TSV+JSONL counts",
+      "command": "count owner_decision and disposition fields",
+      "result": "Register 58 KEEP, 15 OPTIONAL, 8 REMOVE, 1 DOC_ONLY; evidence 14 BASELINE_PRESENT_OPTIONAL + 1 BASELINE_STATIC_CONTRACT (F-66 OPTIONAL) reconciles 15 OPTIONAL; 8 REMOVE; 1 DOC_ONLY",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "F-delta-register",
+      "area": "delta",
+      "method": "read delta-register.jsonl",
+      "command": "cat delta-register.jsonl",
+      "result": "WP02-DELTA-0001 CLOSED_NO_ADDITIONS with empty affected_ids; no substantive discovered-behavior IDs recorded",
+      "verdict": "LIMITATION"
+    },
+    {
+      "check_id": "G-shards-od10",
+      "area": "shards",
+      "method": "independent merge script",
+      "command": "load 11 shard-evidence.jsonl merge compare to evidence.jsonl; verify shard_manifests_digest",
+      "result": "82 shard rows, 0 duplicate evidence_id, byte-equal sorted merge, shard_manifests_digest matches manifest; shard manifests include assigned/completed IDs and contributor session",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "H-validator",
+      "area": "validator",
+      "method": "run validate_handoff.py + negatives",
+      "command": "scratch copies with tampering",
+      "result": "positive exit 0; rowcount/register mismatch exit 1; dup evidence_id exit 1; shard-only and manifest digest tamper not detected",
+      "verdict": "LIMITATION"
+    },
+    {
+      "check_id": "I-isolation",
+      "area": "isolation",
+      "method": "read runtime-facts + paths",
+      "command": "inspect firefly_test_tree path vs dispatch scratch names",
+      "result": "Producer build used shared /rea-wp-02-scratch/rea-wp-02-test-firefly (clean read-only at QA verification); not rea-wp-02-scratch/contractor-cursor; QA reproduction used exclusive qa-cursor/firefly-build copy; no evidence of shared writable browser state in handoff artifacts",
+      "verdict": "LIMITATION"
+    },
+    {
+      "check_id": "J-independence",
+      "area": "independence",
+      "method": "session compare",
+      "command": "manifest producer_session vs QA dispatch session id",
+      "result": "producer orca_session_id:e9866d8d-54d1-4aca-a927-f07567cd031a != QA orca_session_id:3dff3030-b15d-4e8d-b8a2-6374f0422cb0",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "K-model",
+      "area": "model",
+      "method": "dispatch binding + cursor-agent --version",
+      "command": "cursor-agent --version; Orca dispatch cursor/composer-2.5",
+      "result": "cursor-agent 2026.12.04-3564be9; model composer-2.5 bound by dispatch not directly observable in CLI",
+      "verdict": "PASS_WITH_LIMITATION"
+    },
+    {
+      "check_id": "L-build",
+      "area": "runtime",
+      "method": "isolated scratch rebuild",
+      "command": "cp -a test-firefly to qa-cursor/firefly-build; devbox-install install; pnpm build",
+      "result": "node v24.22.3; pnpm 12.23.0; build exit 0; 40 HTML; dist/pagefind present",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "env-disk",
+      "area": "environment",
+      "method": "devbox-disk-check",
+      "command": "devbox-disk-check --json --no-notify",
+      "result": "root 85.53% WARN; /tmp quota 96.29% CRITICAL; TMPDIR set to qa-cursor scratch",
+      "verdict": "PASS"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "WP02-QA-F-001",
+      "severity": "major",
+      "contract_clause": "REA-OD-08 immutable handoff manifest artifact digests",
+      "affected_ids": [],
+      "statement": "manifest.json lists incorrect SHA-256 and byte counts for 14 committed TSV paths (matrices and shard-matrix files); committed blobs are internally consistent but embedded digest chain is wrong.",
+      "evidence": [
+        {
+          "path": "matrices/01-feature-register.tsv",
+          "committed_sha256": "02941c338ae39cad05bf0a1890dd587f5607096de75022c680eef482a2de1735",
+          "manifest_sha256": "2291621a63666ee2f030c0f60a9fd0af4c10256af420a1c70693f550faff095b",
+          "committed_bytes": 10798,
+          "manifest_bytes": 10881
+        },
+        {
+          "path": "matrices/02-baseline-anchors.tsv",
+          "committed_sha256": "7cc446103b052f8cfebe3889e474216ea1251b58f81332b8be5c742bf04ba8e8",
+          "manifest_sha256": "cc4d2fb7f64cbd118fc1a11fbe11c4385c75c8b5f3d273ca4f49436126a948ff",
+          "committed_bytes": 15328,
+          "manifest_bytes": 15460
+        },
+        {
+          "path": "matrices/04-coverage.tsv",
+          "committed_sha256": "305f57ca0ab098847294a07181079b8e9a66eeffa16bec51f2446e2d0b6756bb",
+          "manifest_sha256": "f03c00bbb3a93ac79bea01626631b8cf6b09acf0412aed42742852a4b14edcc4",
+          "committed_bytes": 85,
+          "manifest_bytes": 90
+        }
+      ],
+      "proposed_repair_wp": "REA-WP-10 or targeted producer correction before consolidation"
+    },
+    {
+      "finding_id": "WP02-QA-F-002",
+      "severity": "major",
+      "contract_clause": "REA-OD-08 output commit reference",
+      "affected_ids": [],
+      "statement": "manifest.json omits required output_commit reference to producer handoff commit.",
+      "evidence": {
+        "manifest_fields": [
+          "artifacts",
+          "audit_gate",
+          "audit_wp",
+          "baseline_B",
+          "contract",
+          "coverage",
+          "cutoff_utc",
+          "open_blockers",
+          "original_firefly_sha",
+          "producer_session",
+          "qa_receipt_path",
+          "shard_ids",
+          "shard_manifests_digest",
+          "upstream_g01_manifest_sha256",
+          "upstream_g01_receipt_sha256"
+        ]
+      },
+      "proposed_repair_wp": "producer manifest correction (out of QA scope)"
+    },
+    {
+      "finding_id": "WP02-QA-F-003",
+      "severity": "major",
+      "contract_clause": "REA-OD-04 path and exact line range for source claims",
+      "affected_ids": [
+        "F-01..F-82 subset 58"
+      ],
+      "statement": "58 of 82 evidence rows carry empty line_range while still claiming VERIFIED_STATIC source-static disposition.",
+      "evidence": {
+        "empty_line_range_count": 58,
+        "sample": "EV-WP02-CONTENT-0001"
+      },
+      "proposed_repair_wp": "none (recorded limitation; WP-08/09 runtime may still be required)"
+    },
+    {
+      "finding_id": "WP02-QA-F-004",
+      "severity": "medium",
+      "contract_clause": "Audit-05-style negative controls (validator scope)",
+      "affected_ids": [],
+      "statement": "validate_handoff.py does not verify manifest digest fields or shard merge integrity; truncated shard-evidence and corrupted manifest digest exit 0.",
+      "evidence": {
+        "validator_negative_controls": "shard and manifest tamper not rejected"
+      },
+      "proposed_repair_wp": "REA-WP-10 validator hardening (advisory)"
+    },
+    {
+      "finding_id": "WP02-QA-F-005",
+      "severity": "major",
+      "contract_clause": "Audit-01 REMOVE baseline presence / OD-04 observed vs verdict",
+      "affected_ids": [
+        "F-34"
+      ],
+      "statement": "EV-WP02-SECURITY-0061 records observed no_match and disposition notes claim baseline presence, but pinned Firefly contains src/utils/crypto-utils.ts and src/components/features/EncryptedContent.astro; matrices/02-baseline-anchors.tsv is internally inconsistent for F-34 probes.",
+      "evidence": {
+        "paths_present": [
+          "src/utils/crypto-utils.ts",
+          "src/components/features/EncryptedContent.astro"
+        ],
+        "evidence_observed": "no_match"
+      },
+      "proposed_repair_wp": "REA-WP-05 or targeted WP-02 delta addendum"
+    },
+    {
+      "finding_id": "WP02-QA-F-006",
+      "severity": "minor",
+      "contract_clause": "REA-OD-03 mechanical isolation / OD-10 runtime shard directories",
+      "affected_ids": [],
+      "statement": "Producer recorded builds against shared rea-wp-02-test-firefly rather than per-shard rea-wp-02-test-<shard_id> trees; tree was clean at QA verification but isolation attestation is weaker than OD-10 literal naming.",
+      "evidence": {
+        "firefly_test_tree": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly"
+      },
+      "proposed_repair_wp": "none"
+    }
+  ],
+  "non_pass_dispositions": {
+    "producer_verdict_counts": {
+      "VERIFIED_STATIC": 82
+    },
+    "qa_audit_process": [
+      {
+        "category": "MANIFEST_DIGEST_MISMATCH",
+        "count": 14,
+        "note": "committed blobs verified separately"
+      },
+      {
+        "category": "OD04_LINE_RANGE_GAP",
+        "count": 58,
+        "note": "empty line_range on source-static rows"
+      }
+    ],
+    "product_criteria_runtime": {
+      "status": "UNVERIFIED",
+      "count": 82,
+      "reason": "All rows source-static; browser/OPTIONAL enabled-disabled and F-66 dynamic equivalence deferred to REA-WP-08/09 per contract partition"
+    },
+    "contradicted_static_rows": [
+      {
+        "requirement_id": "F-34",
+        "evidence_id": "EV-WP02-SECURITY-0061",
+        "producer_verdict": "VERIFIED_STATIC",
+        "qa_assessment": "anchor contradiction vs pinned source"
+      }
+    ]
+  },
+  "coverage_assessment": {
+    "denominator": 82,
+    "dispositioned_in_handoff": 82,
+    "coverage_gaps": 0,
+    "independently_confirmed": {
+      "id_set_register_equals_evidence": true,
+      "shard_merge_equals_evidence": true,
+      "firefly_build_reproduced": true,
+      "g01_receipt_sha256": true
+    },
+    "gaps": "Runtime/browser observable baseline contracts not independently verified in this QA session; manifest digest metadata wrong for 14 TSV files"
+  },
+  "limitations": [
+    "No live GitHub API refetch of Issue #115 beyond repository copies.",
+    "Product runtime/browser behavior for KEEP/OPTIONAL features not exercised in QA session (partitioned to REA-WP-08/09).",
+    "validate_handoff.py positive path only; negative coverage incomplete.",
+    "Model identity relies on Orca dispatch binding; cursor-agent --version is not model proof.",
+    "Discovered-behavior search evidenced only by empty delta register, not independently re-executed exhaustive discovery."
+  ],
+  "statement": "REA-G02 independent QA accepts the WP-02 producer handoff as a complete static Audit-01 inventory with reproduced toolchain build, under PASS_WITH_LIMITATIONS. Audit-process digest metadata defects and OD-04 anchoring gaps do not obliterate shard/evidence integrity at commit 13ce9ed3 but must remain visible for WP-10 and downstream runtime gates. No producer artifacts, product code, SPEC, CI, baseline B, or cutoff were modified by QA; only this receipt is added."
+}
