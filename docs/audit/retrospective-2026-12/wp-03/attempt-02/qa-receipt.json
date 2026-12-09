@@ -1,0 +1,191 @@
+{
+  "receipt_version": "1.0",
+  "receipt_type": "independent_qa_verdict",
+  "audit_wp": "REA-WP-03",
+  "audit_gate": "REA-G03",
+  "attempt": 2,
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4 (CBE, P2 clarifications)",
+  "verdict": "FAIL",
+  "verdict_basis": "Independent QA re-verified 303/303 stable-ID coverage, handoff digests at producer K, merged evidence integrity, mechanical validator GREEN at K, 17/17 negative controls, and substantive spot-checks including ICR-OD-10 effective D at Issue #15 comment 7468573713. Two recoverable audit-process integrity defects block G03 admission: all six shard-manifest.json files and shards/subagent-execution.json record shard-matrix.tsv SHA-256 digests that do not match the committed blobs at producer K (shard-evidence.jsonl digests match; top-level manifest.json artifact inventory for shard-matrix.tsv matches K). validation/tdd-capture.txt omits raw GREEN validate_handoff stdout though validation.json records pass.",
+  "gate_decision": {
+    "result": "REMEDIATION_REQUIRED",
+    "downstream_dispatch": "REA-OD-02 fail-closed: do not admit REA-WP-04 or consume G03 until producer remediation and independent re-QA.",
+    "next_action": "Producer refresh shard-manifest output_digests and subagent-execution output_digest_sha256 for every shard-matrix.tsv to match K blobs; regenerate or append honest GREEN lines to validation/tdd-capture.txt; re-run merge/validate/controls; new handoff pair and fresh independent QA.",
+    "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json authored"
+  },
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "g03_base_commit": "62f8e318e3831bc37795073829d5b6193f72c145",
+    "producer_output_commit": "1b06473ad98fc0ec018de4d174228bbbfff9da4d",
+    "handoff_tip_commit": "ce016765618fe56e9a83858c087cb3bec6f9297d",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "manifest_sha256": "205fa9133bc3a29edd0b00306e8b717b5b99c35d423d1860a0d7fa5860565d49",
+    "evidence_sha256": "bc0ec87650e0eafccd04f0070b7501fc951083db2e3c18f0950cde990fcb562f",
+    "attempt01_producer_commit": "afd0fb1c7a8671cbc25a240691c5a6313b8e44f7",
+    "attempt01_tip_commit": "7b2e7ad59d1972f3036634a1a7a09eca9e73f7ba"
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-OD-01)",
+    "principal_session_id": "orca_session_id:e66bb42f-d51a-41fc-af8c-9b2d7fd1e250",
+    "task_id": "task_c5e4375c8efe",
+    "dispatch_id": "ctx_61f335322ab2",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "model_verification": {
+      "command": "cursor-agent --version; Orca dispatch harness cursor model composer-2.5",
+      "result": "cursor-agent 2026.12.04-3564be9; dispatch preamble pins composer-2.5 (no substitution)"
+    },
+    "qa_worktree": "/home/ian/workspace/rea/rea-wp-03-qa",
+    "scratch": "/home/ian/workspace/rea/rea-wp-03-qa-scratch",
+    "subagents_used": 0
+  },
+  "independence": {
+    "producer_principal_session_id": "orca_session_id:97dc68b2-258d-41a3-bf0f-a804d74daa05",
+    "producer_subagent_ids": [
+      "66e0c0c6-a624-4050-ade8-17aae70eb552",
+      "b8638ce1-fa17-4e15-b219-91b91c7b714a",
+      "77fbd8ba-94a3-4ae1-8c24-c6937176aaa7",
+      "1af40905-67b7-4d47-9f85-ae43a9132c5e",
+      "6efb92a2-e948-40fd-808d-0199bf2831b5",
+      "f4b098fb-b722-41cf-8ceb-18f832e90e9b"
+    ],
+    "overlap": "none",
+    "statement": "This session is orca_session_id:e66bb42f-d51a-41fc-af8c-9b2d7fd1e250 and is not the producing principal or any listed producer subagent."
+  },
+  "coverage_counts": {
+    "expected_stable_ids": 303,
+    "evidence_rows": 303,
+    "unique_stable_ids": 303,
+    "unique_evidence_ids": 303,
+    "verification_status": {
+      "VERIFIED": 93,
+      "UNVERIFIED": 210,
+      "CONTRADICTED": 0
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "F-I-001",
+      "severity": "BLOCKING",
+      "classification": "recoverable",
+      "area": "parallel_execution_shard_digests",
+      "summary": "shard-matrix.tsv digests recorded in shard-manifest.json and subagent-execution.json disagree with git blobs at producer K for all six shards; evidence.jsonl digests agree.",
+      "evidence": "At K, e.g. SHARD-RP shard-matrix.tsv actual d9ce3c50c76025a196f7c5744dead21ea90b458deaa98346ff2629f9c8cda438 vs recorded 6e13b9bb275e7cb6d716893eb0a4dff926f14a93ad95633c5390b2c2cce698f6 (same pattern SHARD-P2-GATE, SHARD-P2-RES, SHARD-AUTH, SHARD-SPOC, SHARD-HANDOFF). Top-level manifest.json artifact sha256 entries for shard-matrix.tsv match K blobs.",
+      "remediation": "Recompute and commit corrected output_digests in each shard-manifest.json and output_digest_sha256 in subagent-execution.json after any matrix regeneration; independent QA re-verify."
+    },
+    {
+      "finding_id": "F-H-001",
+      "severity": "BLOCKING",
+      "classification": "recoverable",
+      "area": "tdd_capture",
+      "summary": "validation/tdd-capture.txt ends with an empty GREEN captured stdout section; validation.json contains the pass result instead.",
+      "evidence": "tdd-capture.txt lines 33–35 blank after GREEN header; independent run validate_handoff.py --git-commit K exits ok failures 0.",
+      "remediation": "Append raw GREEN command output to tdd-capture.txt (or versioned capture file) without weakening assertions."
+    },
+    {
+      "finding_id": "F-G-001",
+      "severity": "LOW",
+      "classification": "recoverable",
+      "area": "validator_coverage_gap",
+      "summary": "validate_handoff.py does not implement advertised-class checks for write_scope, shard-manifest output digest reconciliation, or explicit dangling cross-artifact references.",
+      "evidence": "scripts/validate_handoff.py inspection; QA verified write scope manually via git diff 62f8e318e..L.",
+      "remediation": "Optional hardening in a future attempt; not sole blocker if shard digest and TDD capture are fixed."
+    }
+  ],
+  "verification_checks": [
+    {
+      "check_id": "A-chain-scope",
+      "area": "chain_and_scope",
+      "command": "git rev-parse HEAD; git rev-parse HEAD^; git merge-base --is-ancestor K HEAD; git diff --name-only 62f8e318e..L outside wp-03",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "HEAD=ce0167656; parent=1b06473ad; only docs/audit/retrospective-2026-12/wp-03/ changed from G03 base; wp-01/wp-02 receipts unchanged; ff chain 14d9f629e..L (0 merges)"
+    },
+    {
+      "check_id": "B-digests",
+      "area": "digests",
+      "command": "python recompute manifest artifacts at L; handoff manifest/evidence sha at K",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "39/39 manifest artifacts at L match declared sha256; handoff-commit.json manifest_sha256 and evidence_sha256 match K blobs"
+    },
+    {
+      "check_id": "C-coverage",
+      "area": "coverage",
+      "command": "merge_shards.py --check-only; registers/expected-ids.json reconciliation",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "303 disjoint shard union; denominators reconcile per manifest; merge output matches evidence.jsonl"
+    },
+    {
+      "check_id": "D-evidence-substance",
+      "area": "evidence_rows",
+      "command": "python full-scan 303 rows paths anchors notes",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "0 template R claims; 0 UNVERIFIED without notes; 0 VERIFIED without anchor; anchor checks align with validator at K"
+    },
+    {
+      "check_id": "E-authority",
+      "area": "effective_authority",
+      "command": "ICR-OD-10 row vs api-issue-comments.jsonl comment 7468573713",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "ICR-OD-10 VERIFIED effective D; notes mark historical B superseded; BLK-04 ledger row correctly UNVERIFIED pre-ruling planning state"
+    },
+    {
+      "check_id": "F-findings",
+      "area": "manifest_consistency",
+      "command": "manifest open_findings vs row dispositions sample",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "open_findings populated; counts match evidence aggregates; no silent all-VERIFIED"
+    },
+    {
+      "check_id": "G-validator",
+      "area": "validator",
+      "command": "validate_handoff.py --root attempt-02 --git-commit 1b06473ad; run_controls.py with TMPDIR scratch",
+      "exit_code": 0,
+      "result": "PASS_WITH_GAP",
+      "detail": "Positive 0 failures; 17/17 controls fired; validator lacks write_scope/shard-manifest digest checks (F-G-001)"
+    },
+    {
+      "check_id": "H-tdd",
+      "area": "tdd",
+      "command": "validate_handoff on Attempt-01 @ 7b2e7ad; read tdd-capture.txt",
+      "exit_code": 0,
+      "result": "FAIL",
+      "detail": "RED 38 failures on Attempt-01 as intended; tdd-capture GREEN stdout missing (F-H-001)"
+    },
+    {
+      "check_id": "I-parallel",
+      "area": "subagent_execution",
+      "command": "subagent-execution.json vs K blob digests; Cursor transcript paths",
+      "exit_code": 1,
+      "result": "FAIL",
+      "detail": "Six subagent IDs resolve under ~/.cursor/.../rea-wp-03-audit/.../subagents/; command_overlap_with verified; shard-matrix digest mismatch (F-I-001)"
+    },
+    {
+      "check_id": "J-write-discipline",
+      "area": "write_discipline",
+      "command": "git status --porcelain before commit",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "QA writes only qa-receipt.json; no deps installed; detached at L clean before receipt"
+    },
+    {
+      "check_id": "K-spot-check",
+      "area": "substantive",
+      "command": "20-ID anchor spot-check R/P/P2/SPOC/OD/ICR/BLK/N",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "No VERIFIED row failed independent anchor replay in sampled set"
+    }
+  ],
+  "subagent_store_verification": {
+    "command": "test -f ~/.cursor/projects/home-ian-workspace-rea-rea-wp-03-audit/agent-transcripts/170f8251-9d64-4c6a-828b-dcd176aaae57/subagents/<id>.jsonl",
+    "result": "six producer subagent transcript files present for recorded UUIDs"
+  },
+  "only_receipt_authored": "Independent QA modified only docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json in this commit."
+}
