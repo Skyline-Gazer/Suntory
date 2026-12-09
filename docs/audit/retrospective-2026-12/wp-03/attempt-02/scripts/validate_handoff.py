@@ -28,7 +28,7 @@ from attempt02_config import (  # noqa: E402
 	RESEARCH_BRIEF_SHA,
 	ROUND2_CLOSEOUT_SHA,
 )
-from git_anchor import path_exists_at, quote_in_range  # noqa: E402
+from git_anchor import JSONL_RANGE_RE, path_exists_at, quote_in_jsonl_range, quote_in_range  # noqa: E402
 
 LINE_RANGE_RE = re.compile(r"^(\d+-\d+|jsonl-\d+-\d+)$")
 COMMIT_REF_RE = re.compile(r"(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])")
@@ -230,12 +230,19 @@ def validate(root: str, git_commit: str | None) -> dict:
 		path = row.get("evidence_path") or ""
 		lr = row.get("evidence_line_range") or ""
 		quote = row.get("evidence_anchor_quote") or ""
-		if commit and commit != "frozen-wp01-cutoff" and lr and re.match(r"^\d+-\d+$", lr):
-			try:
-				if quote and not quote_in_range(commit, path, lr, quote):
+		if not commit or not lr or not quote:
+			continue
+		try:
+			if re.match(r"^\d+-\d+$", lr):
+				if not quote_in_range(commit, path, lr, quote):
 					bad_anchor.append(row["stable_id"])
-			except (subprocess.CalledProcessError, OSError):
-				bad_anchor.append(row["stable_id"])
+			elif JSONL_RANGE_RE.match(lr):
+				if not path.endswith(".jsonl"):
+					bad_anchor.append(row["stable_id"])
+				elif not quote_in_jsonl_range(commit, path, lr, quote):
+					bad_anchor.append(row["stable_id"])
+		except (subprocess.CalledProcessError, OSError, FileNotFoundError):
+			bad_anchor.append(row["stable_id"])
 	if bad_anchor:
 		fail(res, "anchor_quote_in_range", f"{len(bad_anchor)} rows e.g. {bad_anchor[0]}")
 	else:

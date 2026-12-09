@@ -2,11 +2,15 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import os
 import re
 import subprocess
 from typing import Optional
 
 from attempt02_config import REPO_ROOT
+
+JSONL_RANGE_RE = re.compile(r"^jsonl-(\d+)-(\d+)$")
 
 
 def git_cat(commit: str, path: str) -> bytes:
@@ -35,6 +39,30 @@ def sha256_blob_at(commit: str, path: str) -> Optional[str]:
 
 def lines_at(commit: str, path: str) -> list[str]:
 	return git_cat(commit, path).decode("utf-8", errors="replace").splitlines()
+
+
+def file_text_at(commit: str, path: str) -> str:
+	"""Raw UTF-8 text for a repo path at a git commit or frozen-wp01-cutoff."""
+	if commit == "frozen-wp01-cutoff":
+		full = os.path.join(REPO_ROOT, path)
+		return open(full, encoding="utf-8").read()
+	return git_cat(commit, path).decode("utf-8", errors="replace")
+
+
+def jsonl_records(commit: str, path: str) -> list[str]:
+	"""Non-empty physical lines of a JSONL file (one JSON value per line)."""
+	return [line for line in file_text_at(commit, path).splitlines() if line.strip()]
+
+
+def jsonl_record_search_text(line: str) -> str:
+	try:
+		obj = json.loads(line)
+	except json.JSONDecodeError:
+		return line
+	body = obj.get("body")
+	if isinstance(body, str):
+		return body
+	return line
 
 
 def line_range_for_substring(
@@ -66,11 +94,37 @@ def quote_in_range(commit: str, path: str, line_range: str, quote: str) -> bool:
 	if not m:
 		return False
 	a, b = int(m.group(1)), int(m.group(2))
-	lines = lines_at(commit, path)
+	if commit == "frozen-wp01-cutoff":
+		lines = file_text_at(commit, path).splitlines()
+	else:
+		lines = lines_at(commit, path)
+	if a < 1 or b > len(lines) or a > b:
+		return False
 	slice_text = "\n".join(lines[a - 1 : b])
+	return _quote_in_text(slice_text, quote)
+
+
+def _quote_in_text(slice_text: str, quote: str) -> bool:
 	return quote[: min(60, len(quote))] in slice_text or re.sub(r"\s+", " ", quote)[:60] in re.sub(
 		r"\s+", " ", slice_text
 	)
+
+
+def quote_in_jsonl_range(commit: str, path: str, line_range: str, quote: str) -> bool:
+	"""jsonl-N-M: 1-based inclusive JSONL record numbers; anchor must appear in those records."""
+	if not quote or not line_range:
+		return False
+	m = JSONL_RANGE_RE.match(line_range)
+	if not m:
+		return False
+	if not path.endswith(".jsonl"):
+		return False
+	a, b = int(m.group(1)), int(m.group(2))
+	records = jsonl_records(commit, path)
+	if a < 1 or b > len(records) or a > b:
+		return False
+	parts = [jsonl_record_search_text(records[i - 1]) for i in range(a, b + 1)]
+	return _quote_in_text("\n".join(parts), quote)
 
 
 def tsv_row_anchor(commit: str, path: str, key_col: str, key_val: str) -> tuple[int, str, dict[str, str]]:

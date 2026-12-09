@@ -240,6 +240,20 @@ def main() -> int:
 
 	results.append(run_one("nc_anchor_quote_in_range", bad_anchor_quote, "anchor_quote_in_range"))
 
+	def bad_anchor_quote_jsonl(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		for row in rows:
+			if row.get("evidence_line_range", "").startswith("jsonl-"):
+				row["evidence_anchor_quote"] = "___JSONL_QUOTE_NOT_IN_RECORD___"
+				break
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(
+		run_one("nc_anchor_quote_in_range_jsonl", bad_anchor_quote_jsonl, "anchor_quote_in_range"),
+	)
+
 	def shard_drop(rroot: str) -> None:
 		sp = os.path.join(rroot, "shards", "SHARD-RP", "shard-evidence.jsonl")
 		lines = open(sp, encoding="utf-8").readlines()
