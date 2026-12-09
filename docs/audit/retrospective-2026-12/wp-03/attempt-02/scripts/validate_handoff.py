@@ -34,7 +34,6 @@ COMMIT_REF_RE = re.compile(r"(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])")
 VALIDATION_ARTIFACT_REL = (
 	"validation/tdd-capture.txt",
 	"validation.json",
-	"validation/controls-results.json",
 )
 COMMIT_REF_ALLOWLIST = frozenset(
 	{
