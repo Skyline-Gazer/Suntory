@@ -91,6 +91,20 @@ def load_jsonl_from_git(rev: str, rel: str, repo: str) -> list[dict]:
 	return [json.loads(l) for l in data.decode("utf-8").splitlines() if l.strip()]
 
 
+def list_artifact_rels_from_walk(handoff_root: str) -> list[str]:
+	rels: list[str] = []
+	for root, dirs, files in os.walk(handoff_root):
+		dirs[:] = [d for d in dirs if d not in SKIP_DIR_NAMES]
+		for name in files:
+			if name in EXCLUDE or name.endswith(".pyc"):
+				continue
+			abs_p = os.path.join(root, name)
+			rel = os.path.relpath(abs_p, handoff_root).replace("\\", "/")
+			rels.append(rel)
+	rels.sort()
+	return rels
+
+
 def main() -> int:
 	import argparse
 
@@ -106,48 +120,82 @@ def main() -> int:
 		help="Optional tree object (from git write-tree) when manifest.json is not committed yet",
 	)
 	ap.add_argument("--repo-root", default=os.path.abspath(os.path.join(WP02_ROOT, "..", "..", "..", "..", "..")))
+	ap.add_argument(
+		"--handoff-root",
+		default=WP02_ROOT,
+		help="Attempt-04 handoff directory (negative-control scratch copies)",
+	)
+	ap.add_argument(
+		"--working-tree",
+		action="store_true",
+		help="Hash artifact bytes from handoff-root files (negative controls only; not for publication)",
+	)
 	args = ap.parse_args()
 
+	handoff_root = os.path.abspath(args.handoff_root)
 	rev = args.git_tree or args.git_commit
-	if not rev:
+	if args.working_tree:
+		artifact_rels = list_artifact_rels_from_walk(handoff_root)
+		artifacts = []
+		for rel in artifact_rels:
+			abs_p = os.path.join(handoff_root, rel)
+			if not os.path.isfile(abs_p):
+				raise SystemExit(f"artifact file missing: {rel}")
+			artifacts.append({"path": rel, "sha256": sha_file(abs_p), "bytes": os.path.getsize(abs_p)})
+		shard_ids = sorted(
+			{
+				rel.split("/")[1]
+				for rel in artifact_rels
+				if rel.startswith("shards/") and rel.endswith("/shard-manifest.json")
+			}
+		)
+		shard_blob_parts = [open(os.path.join(handoff_root, f"shards/{sid}/shard-manifest.json"), "rb").read() for sid in shard_ids]
+		ev = [
+			r
+			for r in load_jsonl(os.path.join(handoff_root, "evidence.jsonl"))
+			if str(r.get("requirement_id", "")).startswith("F-")
+		]
+		fix_count = len(load_jsonl(os.path.join(handoff_root, "fixtures/fixture-register.jsonl")))
+	elif rev:
+		artifacts = []
+		for rel in list_artifact_rels_from_git(rev, args.repo_root):
+			got = blob_sha_from_git(rev, rel, args.repo_root)
+			if got is None:
+				raise SystemExit(f"git blob missing for {rel} at {rev}")
+			digest, nbytes = got
+			artifacts.append({"path": rel, "sha256": digest, "bytes": nbytes})
+
+		shard_ids = sorted(
+			{
+				rel.split("/")[1]
+				for rel in list_artifact_rels_from_git(rev, args.repo_root)
+				if rel.startswith("shards/") and rel.endswith("/shard-manifest.json")
+			}
+		)
+		shard_blob_parts = []
+		for sid in shard_ids:
+			data = blob_bytes_from_rev(rev, f"shards/{sid}/shard-manifest.json", args.repo_root)
+			if data is None:
+				raise SystemExit(f"shard manifest blob missing for {sid}")
+			shard_blob_parts.append(data)
+
+		ev = [
+			r
+			for r in load_jsonl_from_git(rev, "evidence.jsonl", args.repo_root)
+			if str(r.get("requirement_id", "")).startswith("F-")
+		]
+		fix_count = len(load_jsonl_from_git(rev, "fixtures/fixture-register.jsonl", args.repo_root))
+	else:
 		print(
 			json.dumps(
-				{"error": "missing --git-commit", "hint": "Pass producer commit SHA to hash committed LF blobs, not working tree"},
+				{"error": "missing --git-commit or --working-tree", "hint": "Publication requires --git-commit"},
 				sort_keys=True,
 			),
 			file=sys.stderr,
 		)
 		return 2
 
-	artifacts = []
-	for rel in list_artifact_rels_from_git(rev, args.repo_root):
-		got = blob_sha_from_git(rev, rel, args.repo_root)
-		if got is None:
-			raise SystemExit(f"git blob missing for {rel} at {rev}")
-		digest, nbytes = got
-		artifacts.append({"path": rel, "sha256": digest, "bytes": nbytes})
-
-	shard_ids = sorted(
-		{
-			rel.split("/")[1]
-			for rel in list_artifact_rels_from_git(rev, args.repo_root)
-			if rel.startswith("shards/") and rel.endswith("/shard-manifest.json")
-		}
-	)
-	shard_blob_parts: list[bytes] = []
-	for sid in shard_ids:
-		data = blob_bytes_from_rev(rev, f"shards/{sid}/shard-manifest.json", args.repo_root)
-		if data is None:
-			raise SystemExit(f"shard manifest blob missing for {sid}")
-		shard_blob_parts.append(data)
-
-	ev = [
-		r
-		for r in load_jsonl_from_git(rev, "evidence.jsonl", args.repo_root)
-		if str(r.get("requirement_id", "")).startswith("F-")
-	]
 	verdicts = Counter(r.get("verdict", "") for r in ev)
-	fix_count = len(load_jsonl_from_git(rev, "fixtures/fixture-register.jsonl", args.repo_root))
 
 	manifest = {
 		"audit_wp": "REA-WP-02",
@@ -181,7 +229,7 @@ def main() -> int:
 		"qa_receipt_path": "docs/audit/retrospective-2026-12/wp-02/qa-receipt.json",
 		"open_blockers": [],
 	}
-	json.dump(manifest, open(os.path.join(WP02_ROOT, "manifest.json"), "w"), indent=2, sort_keys=True)
+	json.dump(manifest, open(os.path.join(handoff_root, "manifest.json"), "w"), indent=2, sort_keys=True)
 	print(json.dumps({"artifacts": len(artifacts), "coverage": manifest["coverage"]}, sort_keys=True))
 	return 0
 

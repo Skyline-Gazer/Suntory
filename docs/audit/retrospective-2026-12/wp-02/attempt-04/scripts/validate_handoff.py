@@ -138,6 +138,19 @@ def validate(root: str, *, git_commit: str | None, repo_root: str | None) -> dic
 	if "output_commit" in manifest:
 		fail(RESULT, "manifest_no_embedded_commit", "manifest must not embed output_commit")
 
+	ev_path = os.path.join(root, "evidence.jsonl")
+	ev_all = load_jsonl(ev_path) if os.path.isfile(ev_path) else []
+	ev = [r for r in ev_all if str(r.get("requirement_id", "")).startswith("F-")]
+
+	fix_reg = os.path.join(root, "fixtures/fixture-register.jsonl")
+	if not os.path.isfile(fix_reg) or not load_jsonl(fix_reg):
+		fail(RESULT, "fixtures_missing", fix_reg)
+	else:
+		ok(RESULT, "fixtures_present")
+
+	validate_fixture_coverage(RESULT, root)
+	validate_evidence_fixtures(RESULT, root, ev)
+
 	for art in manifest.get("artifacts", []):
 		rel = art["path"]
 		if git_commit and repo_root:
@@ -159,9 +172,6 @@ def validate(root: str, *, git_commit: str | None, repo_root: str | None) -> dic
 		if art.get("bytes") != got_bytes:
 			fail(RESULT, "manifest_bytes", f"{rel} bytes mismatch")
 
-	ev_path = os.path.join(root, "evidence.jsonl")
-	ev_all = load_jsonl(ev_path) if os.path.isfile(ev_path) else []
-	ev = [r for r in ev_all if str(r.get("requirement_id", "")).startswith("F-")]
 	eids = {r["evidence_id"] for r in ev_all}
 
 	if len(ev) != FEATURE_COUNT:
@@ -202,15 +212,6 @@ def validate(root: str, *, git_commit: str | None, repo_root: str | None) -> dic
 			ok(RESULT, "observable_contracts_count")
 	else:
 		fail(RESULT, "observable_contracts_missing", obs_contract)
-
-	fix_reg = os.path.join(root, "fixtures/fixture-register.jsonl")
-	if not os.path.isfile(fix_reg) or not load_jsonl(fix_reg):
-		fail(RESULT, "fixtures_missing", fix_reg)
-	else:
-		ok(RESULT, "fixtures_present")
-
-	validate_fixture_coverage(RESULT, root)
-	validate_evidence_fixtures(RESULT, root, ev)
 
 	anchors_path = os.path.join(root, "matrices/02-baseline-anchors.tsv")
 	anchor_rows = list(csv.DictReader(open(anchors_path, encoding="utf-8"), delimiter="\t"))
@@ -291,7 +292,13 @@ def main() -> int:
 	RESULT = validate(args.root, git_commit=args.git_commit, repo_root=args.repo_root if args.git_commit else None)
 	if args.write_validation:
 		json.dump(RESULT, open(os.path.join(args.root, "validation.json"), "w"), indent=2, sort_keys=True)
-	print(json.dumps({"ok": RESULT["ok"], "failures": len(RESULT["failures"])}, sort_keys=True))
+	failure_checks = sorted({f["check"] for f in RESULT["failures"]})
+	print(
+		json.dumps(
+			{"ok": RESULT["ok"], "failures": len(RESULT["failures"]), "failure_checks": failure_checks},
+			sort_keys=True,
+		)
+	)
 	return 0 if RESULT["ok"] else 1
 
 
