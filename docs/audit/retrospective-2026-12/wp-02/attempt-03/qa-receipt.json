@@ -75,9 +75,30 @@
   },
   "producer_commit_authority": {
     "handoff_commit_json_authoritative_A": "bb7a22b034e92d939cb68e0f25807a53ec3af02d",
-    "producer_prose_artifacts_commit_52943f9c7": "52943f9c7b8e6f925de13a2e8e5f0a2e0f9f2e3c0",
+    "producer_prose_artifacts_commit_52943f9c7": "52943f9c73911986e5b60680efaefcd03990d9cf",
     "materiality": "Immaterial for digest chain: linear history f91312fbd→52943f9c7→…→bb7a22b03→b46cb2219; producer_output_commit in handoff-commit.json matches git parent of B and manifest/evidence digests at A."
   },
+  "corrections": [
+    {
+      "correction_id": "QA-RECEIPT-A03-ERRATUM-01",
+      "classification": "metadata_only",
+      "prior_receipt_commit": "badb2b37b596f62ff03e9541458c5ffda316e78d",
+      "field_path": "producer_commit_authority.producer_prose_artifacts_commit_52943f9c7",
+      "erroneous_value": "52943f9c7b8e6f925de13a2e8e5f0a2e0f9f2e3c0",
+      "corrected_value": "52943f9c73911986e5b60680efaefcd03990d9cf",
+      "unchanged": [
+        "verdict",
+        "findings",
+        "checks",
+        "manifest_sha256",
+        "evidence_sha256",
+        "artifact_commit",
+        "producer_output_commit"
+      ],
+      "statement": "Erratum: producer prose artifacts commit SHA was a non-repository placeholder; corrected to git rev-parse 52943f9c7. No change to G02 verdict or producer handoff digests.",
+      "recorded_at_utc": "2026-12-09T08:58:30Z"
+    }
+  ],
   "findings": [
     {
       "finding_id": "QA-FIND-A03-FIXTURE-01",
