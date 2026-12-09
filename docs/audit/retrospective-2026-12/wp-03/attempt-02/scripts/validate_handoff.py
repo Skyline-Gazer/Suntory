@@ -11,10 +11,58 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from attempt02_config import ATTEMPT02_ROOT, GIT_PREFIX, REPO_ROOT  # noqa: E402
+from attempt02_config import (  # noqa: E402
+	ATTEMPT01_PRODUCER,
+	ATTEMPT01_TIP,
+	ATTEMPT02_ROOT,
+	G03_BASE_COMMIT,
+	GIT_PREFIX,
+	REPO_ROOT,
+)
 from git_anchor import path_exists_at, quote_in_range  # noqa: E402
 
 LINE_RANGE_RE = re.compile(r"^(\d+-\d+|jsonl-\d+-\d+)$")
+COMMIT_REF_RE = re.compile(r"(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])")
+VALIDATION_ARTIFACT_REL = (
+	"validation/tdd-capture.txt",
+	"validation.json",
+	"validation/controls-results.json",
+)
+COMMIT_REF_ALLOWLIST = frozenset(
+	{
+		ATTEMPT01_TIP,
+		ATTEMPT01_PRODUCER,
+		G03_BASE_COMMIT,
+	},
+)
+
+
+def resolve_commit_ref(ref: str) -> str | None:
+	try:
+		return subprocess.check_output(
+			["git", "rev-parse", "--verify", f"{ref}^{{commit}}"],
+			cwd=REPO_ROOT,
+			text=True,
+			stderr=subprocess.DEVNULL,
+		).strip()
+	except subprocess.CalledProcessError:
+		return None
+
+
+def commit_ref_allowed(full: str, producer: str) -> bool:
+	if full == producer:
+		return True
+	if full in COMMIT_REF_ALLOWLIST:
+		return True
+	return (
+		subprocess.run(
+			["git", "merge-base", "--is-ancestor", full, producer],
+			cwd=REPO_ROOT,
+			stdout=subprocess.DEVNULL,
+			stderr=subprocess.DEVNULL,
+		).returncode
+		== 0
+	)
 
 
 def fail(res: dict, check: str, msg: str) -> None:
@@ -263,6 +311,29 @@ def validate(root: str, git_commit: str | None) -> dict:
 			fail(res, "artifact_digest_committed_blob", ";".join(mismatch[:5]))
 		else:
 			ok(res, "artifact_digest_committed_blob", f"{len(manifest.get('artifacts', []))} artifacts")
+
+		unreachable: list[str] = []
+		seen_refs: set[str] = set()
+		for rel in VALIDATION_ARTIFACT_REL:
+			tree = f"{GIT_PREFIX}/{rel}"
+			blob = git_blob_bytes(git_commit, tree)
+			if blob is None:
+				continue
+			text = blob.decode("utf-8", errors="replace")
+			for match in COMMIT_REF_RE.finditer(text):
+				ref = match.group(0)
+				if ref in seen_refs:
+					continue
+				seen_refs.add(ref)
+				full = resolve_commit_ref(ref)
+				if full is None:
+					continue
+				if not commit_ref_allowed(full, git_commit):
+					unreachable.append(f"{rel}:{ref}")
+		if unreachable:
+			fail(res, "validation_artifact_commit_refs_reachable", ";".join(unreachable[:8]))
+		else:
+			ok(res, "validation_artifact_commit_refs_reachable", f"refs={len(seen_refs)}")
 
 	res["exit_ok"] = len(res["failures"]) == 0
 	return res

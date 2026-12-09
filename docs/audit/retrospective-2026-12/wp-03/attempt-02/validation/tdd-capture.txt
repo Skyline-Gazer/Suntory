@@ -15,31 +15,17 @@ Command:
     --root <copy of attempt-02 without registers/expected-ids.json>
 (expects FileNotFoundError on expected-ids.json)
 
-=== GREEN: validate_handoff against producer (see handoff-commit.json producer_output_commit) ===
-Run against the producer commit named in handoff-commit.json (field producer_output_commit).
+=== GREEN: validate_handoff.py --git-commit <producer_output_commit from handoff-commit.json> ===
 Command:
   python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/validate_handoff.py \
     --git-commit <producer_output_commit from handoff-commit.json>
-(captured output appears in validation.json after G2 publish run)
-
-=== Negative controls (17); each fires named check ===
-Run against the same producer commit named in handoff-commit.json (field producer_output_commit).
-Command:
-  python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_controls.py
-(captured summary in validation/run-controls-last.txt; per-control rows in validation/controls-results.json after G2)
-
-=== Positive control ===
-Same as GREEN: full validate_handoff.py --git-commit <producer_output_commit from handoff-commit.json> must exit ok with zero failures.
-
-=== GREEN: validate_handoff.py --git-commit a3034038669d49b7cbbc5a71e1de12eb4350f4d4 ===
-Command:
-  python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/validate_handoff.py --git-commit a3034038669d49b7cbbc5a71e1de12eb4350f4d4
 === GREEN captured stdout (validate @ producer) ===
 {
   "ok": true,
   "failures": 0
 }
-=== GREEN: run_controls.py @ producer a3034038669d49b7cbbc5a71e1de12eb4350f4d4 ===
+
+=== GREEN: run_controls.py @ <producer_output_commit from handoff-commit.json> ===
 Command:
   python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_controls.py
 === GREEN captured stdout (controls summary) ===
@@ -48,3 +34,11 @@ Command:
   "fired_expected": 22,
   "producer_commit_ref": "handoff-commit.json field producer_output_commit"
 }
+
+=== Negative controls (22); each must fire named check ===
+Command:
+  python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_controls.py
+(see validation/controls-results.json at producer)
+
+=== Positive control ===
+Same as GREEN: full validate_handoff.py --git-commit <producer_output_commit from handoff-commit.json> must exit ok with zero failures.

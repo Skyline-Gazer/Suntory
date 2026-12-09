@@ -94,9 +94,9 @@ def main() -> int:
 	lines.append(diag.strip())
 
 	lines.append("")
-	lines.append(f"=== GREEN: validate_handoff.py --git-commit {producer} ===")
+	lines.append("=== GREEN: validate_handoff.py --git-commit <producer_output_commit from handoff-commit.json> ===")
 	lines.append("Command:")
-	lines.append(f"  python3 {SCRIPT} --git-commit {producer}")
+	lines.append(f"  python3 {SCRIPT} --git-commit <producer_output_commit from handoff-commit.json>")
 	green_rc, green = run(
 		[
 			sys.executable,
@@ -112,7 +112,7 @@ def main() -> int:
 	lines.append(f"exit_code: {green_rc}")
 
 	lines.append("")
-	lines.append(f"=== GREEN: run_controls.py @ producer {producer} ===")
+	lines.append("=== GREEN: run_controls.py @ <producer_output_commit from handoff-commit.json> ===")
 	lines.append("Command:")
 	lines.append(f"  python3 {RUN_CONTROLS}")
 	nc_rc, nc_out = run([sys.executable, RUN_CONTROLS])
@@ -127,7 +127,7 @@ def main() -> int:
 		lines.append(json.dumps(json.load(open(results_path, encoding="utf-8")), indent=2))
 
 	lines.append("")
-	lines.append(f"=== Positive control: full validate_handoff @ producer {producer} ===")
+	lines.append("=== Positive control: full validate_handoff @ <producer_output_commit from handoff-commit.json> ===")
 	green_detail = json.load(open(os.path.join(scratch, "green.json"), encoding="utf-8"))
 	lines.append(
 		json.dumps(

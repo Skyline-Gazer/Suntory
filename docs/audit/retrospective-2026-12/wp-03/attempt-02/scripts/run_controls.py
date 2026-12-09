@@ -302,6 +302,21 @@ def main() -> int:
 		run_one("nc_shard_matrix_evidence_id_dangling", bad_matrix_dangling, "shard_matrix_evidence_id_dangling"),
 	)
 
+	def bad_validation_commit_ref(rroot: str) -> None:
+		p = os.path.join(rroot, "validation", "tdd-capture.txt")
+		open(p, "a", encoding="utf-8").write(
+			"\n# nc: unreachable ref a3034038669d49b7cbbc5a71e1de12eb4350f4d4\n",
+		)
+
+	results.append(
+		run_one(
+			"nc_validation_artifact_commit_refs_reachable",
+			bad_validation_commit_ref,
+			"validation_artifact_commit_refs_reachable",
+			git_commit=producer,
+		),
+	)
+
 	out_path = os.path.join(ATTEMPT02_ROOT, "validation", "controls-results.json")
 	os.makedirs(os.path.dirname(out_path), exist_ok=True)
 	with open(out_path, "w", encoding="utf-8") as f:
