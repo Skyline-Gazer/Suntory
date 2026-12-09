@@ -46,11 +46,9 @@ def utc_now() -> str:
 
 
 def sha_file(path: str) -> str:
-	h = hashlib.sha256()
-	with open(path, "rb") as f:
-		for chunk in iter(lambda: f.read(1 << 20), b""):
-			h.update(chunk)
-	return h.hexdigest()
+	"""SHA-256 over LF-normalized bytes (matches git blob digest at commit)."""
+	data = open(path, "rb").read().replace(b"\r\n", b"\n")
+	return hashlib.sha256(data).hexdigest()
 
 
 def next_ev(shard: str) -> str:

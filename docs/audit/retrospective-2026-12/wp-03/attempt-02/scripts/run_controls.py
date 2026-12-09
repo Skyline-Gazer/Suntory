@@ -237,6 +237,71 @@ def main() -> int:
 		),
 	)
 
+	def bad_shard_matrix_digest(rroot: str) -> None:
+		sm = json.load(open(os.path.join(rroot, "shards", "SHARD-RP", "shard-manifest.json"), encoding="utf-8"))
+		sm["output_digests"]["shard-matrix.tsv"] = "0" * 64
+		json.dump(sm, open(os.path.join(rroot, "shards", "SHARD-RP", "shard-manifest.json"), "w"), indent=2)
+		open(os.path.join(rroot, "shards", "SHARD-RP", "shard-manifest.json"), "a").write("\n")
+
+	results.append(
+		run_one(
+			"nc_shard_manifest_output_digest_committed_blob",
+			bad_shard_matrix_digest,
+			"shard_manifest_output_digest_committed_blob",
+			git_commit=producer,
+		),
+	)
+
+	def bad_shard_manifest_local(rroot: str) -> None:
+		sm_path = os.path.join(rroot, "shards", "SHARD-RP", "shard-manifest.json")
+		sm = json.load(open(sm_path, encoding="utf-8"))
+		sm["output_digests"]["shard-evidence.jsonl"] = "0" * 64
+		json.dump(sm, open(sm_path, "w"), indent=2)
+		open(sm_path, "a").write("\n")
+
+	results.append(
+		run_one("nc_shard_manifest_output_digest", bad_shard_manifest_local, "shard_manifest_output_digest"),
+	)
+
+	def bad_subagent_reconcile(rroot: str) -> None:
+		sae_path = os.path.join(rroot, "shards", "subagent-execution.json")
+		sae = json.load(open(sae_path, encoding="utf-8"))
+		for ex in sae["executions"]:
+			if ex.get("shard_id") == "SHARD-RP":
+				ex["output_digest_sha256"]["shard-matrix.tsv"] = "0" * 64
+		json.dump(sae, open(sae_path, "w"), indent=2)
+		open(sae_path, "a").write("\n")
+
+	results.append(
+		run_one(
+			"nc_subagent_execution_digest_reconciliation",
+			bad_subagent_reconcile,
+			"subagent_execution_digest_reconciliation",
+		),
+	)
+
+	def bad_write_scope(rroot: str) -> None:
+		sae_path = os.path.join(rroot, "shards", "subagent-execution.json")
+		sae = json.load(open(sae_path, encoding="utf-8"))
+		sae["executions"][0]["output_paths"].append("docs/out-of-scope.txt")
+		json.dump(sae, open(sae_path, "w"), indent=2)
+		open(sae_path, "a").write("\n")
+
+	results.append(run_one("nc_subagent_write_scope", bad_write_scope, "subagent_write_scope"))
+
+	def bad_matrix_dangling(rroot: str) -> None:
+		mp = os.path.join(rroot, "shards", "SHARD-RP", "shard-matrix.tsv")
+		lines = open(mp, encoding="utf-8").readlines()
+		if len(lines) > 1:
+			parts = lines[1].rstrip("\n").split("\t")
+			parts[-1] = "EV-WP03A02-NOT-REAL-0000"
+			lines[1] = "\t".join(parts) + "\n"
+			open(mp, "w", encoding="utf-8").writelines(lines)
+
+	results.append(
+		run_one("nc_shard_matrix_evidence_id_dangling", bad_matrix_dangling, "shard_matrix_evidence_id_dangling"),
+	)
+
 	out_path = os.path.join(ATTEMPT02_ROOT, "validation", "controls-results.json")
 	os.makedirs(os.path.dirname(out_path), exist_ok=True)
 	with open(out_path, "w", encoding="utf-8") as f:

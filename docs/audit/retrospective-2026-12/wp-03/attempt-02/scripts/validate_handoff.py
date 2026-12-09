@@ -162,6 +162,91 @@ def validate(root: str, git_commit: str | None) -> dict:
 			fail(res, "shard_merge_consistency", sid)
 	ok(res, "shard_merge_consistency")
 
+	# Shard manifest output digests vs files on disk (LF-normalized)
+	shard_digest_bad: list[str] = []
+	matrix_dangling: list[str] = []
+	for sid in sorted(d for d in os.listdir(shards_dir) if d.startswith("SHARD-")):
+		sm_path = os.path.join(shards_dir, sid, "shard-manifest.json")
+		if not os.path.isfile(sm_path):
+			shard_digest_bad.append(f"{sid}:missing-manifest")
+			continue
+		sm = json.load(open(sm_path, encoding="utf-8"))
+		for fname, recorded in (sm.get("output_digests") or {}).items():
+			fpath = os.path.join(shards_dir, sid, fname)
+			if not os.path.isfile(fpath):
+				shard_digest_bad.append(f"{sid}:{fname}:missing")
+				continue
+			computed = sha256_bytes(open(fpath, "rb").read())
+			if computed != recorded:
+				shard_digest_bad.append(f"{sid}:{fname}")
+		matrix_path = os.path.join(shards_dir, sid, "shard-matrix.tsv")
+		ev_path = os.path.join(shards_dir, sid, "shard-evidence.jsonl")
+		if os.path.isfile(matrix_path) and os.path.isfile(ev_path):
+			import csv
+
+			ev_ids = {json.loads(l)["evidence_id"] for l in open(ev_path, encoding="utf-8") if l.strip()}
+			for row in csv.DictReader(open(matrix_path, encoding="utf-8"), delimiter="\t"):
+				eid = row.get("evidence_id") or ""
+				if eid and eid not in ev_ids:
+					matrix_dangling.append(f"{sid}:{eid}")
+					break
+	if shard_digest_bad:
+		fail(res, "shard_manifest_output_digest", ";".join(shard_digest_bad[:6]))
+	else:
+		ok(res, "shard_manifest_output_digest", "6 shards")
+	if matrix_dangling:
+		fail(res, "shard_matrix_evidence_id_dangling", ";".join(matrix_dangling[:5]))
+	else:
+		ok(res, "shard_matrix_evidence_id_dangling", "6 shards")
+
+	sae_path = os.path.join(shards_dir, "subagent-execution.json")
+	if os.path.isfile(sae_path):
+		sae = json.load(open(sae_path, encoding="utf-8"))
+		scope_bad: list[str] = []
+		reconcile_bad: list[str] = []
+		prefix_attempt = "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/"
+		for ex in sae.get("executions", []):
+			sid = ex.get("shard_id", "")
+			allowed = f"{prefix_attempt}{sid}/"
+			for op in ex.get("output_paths", []):
+				if not op.startswith(allowed):
+					scope_bad.append(f"{sid}:{op}")
+			sm = json.load(open(os.path.join(shards_dir, sid, "shard-manifest.json"), encoding="utf-8"))
+			sm_dig = sm.get("output_digests") or {}
+			ex_dig = ex.get("output_digest_sha256") or {}
+			for key, val in ex_dig.items():
+				if sm_dig.get(key) != val:
+					reconcile_bad.append(f"{sid}:{key}:subagent-vs-manifest")
+		if scope_bad:
+			fail(res, "subagent_write_scope", ";".join(scope_bad[:5]))
+		else:
+			ok(res, "subagent_write_scope", str(len(sae.get("executions", []))))
+		if reconcile_bad:
+			fail(res, "subagent_execution_digest_reconciliation", ";".join(reconcile_bad[:5]))
+		else:
+			ok(res, "subagent_execution_digest_reconciliation", str(len(sae.get("executions", []))))
+	else:
+		fail(res, "subagent_write_scope", "missing subagent-execution.json")
+		fail(res, "subagent_execution_digest_reconciliation", "missing subagent-execution.json")
+
+	if git_commit:
+		prefix = GIT_PREFIX + "/"
+		shard_blob_bad: list[str] = []
+		for sid in sorted(d for d in os.listdir(shards_dir) if d.startswith("SHARD-")):
+			sm = json.load(open(os.path.join(shards_dir, sid, "shard-manifest.json"), encoding="utf-8"))
+			for fname, recorded in (sm.get("output_digests") or {}).items():
+				tree = f"{prefix}/shards/{sid}/{fname}"
+				blob = git_blob_bytes(git_commit, tree)
+				if blob is None:
+					shard_blob_bad.append(f"missing:{tree}")
+					continue
+				if sha256_bytes(blob) != recorded:
+					shard_blob_bad.append(f"{sid}/{fname}")
+		if shard_blob_bad:
+			fail(res, "shard_manifest_output_digest_committed_blob", ";".join(shard_blob_bad[:6]))
+		else:
+			ok(res, "shard_manifest_output_digest_committed_blob", "6 shards")
+
 	if git_commit:
 		prefix = GIT_PREFIX + "/"
 		mismatch = []

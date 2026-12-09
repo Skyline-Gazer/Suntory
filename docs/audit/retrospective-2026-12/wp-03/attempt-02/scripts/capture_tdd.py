@@ -94,8 +94,10 @@ def main() -> int:
 	lines.append(diag.strip())
 
 	lines.append("")
-	lines.append(f"=== GREEN: Attempt-02 producer @ {producer} ===")
-	_, green = run(
+	lines.append(f"=== GREEN: validate_handoff.py --git-commit {producer} ===")
+	lines.append("Command:")
+	lines.append(f"  python3 {SCRIPT} --git-commit {producer}")
+	green_rc, green = run(
 		[
 			sys.executable,
 			SCRIPT,
@@ -105,17 +107,22 @@ def main() -> int:
 			os.path.join(scratch, "green.json"),
 		],
 	)
+	lines.append("=== GREEN captured stdout (validate @ producer) ===")
 	lines.append(green.strip())
+	lines.append(f"exit_code: {green_rc}")
 
 	lines.append("")
-	lines.append("=== Negative controls (17); each must fire named check ===")
+	lines.append(f"=== GREEN: run_controls.py @ producer {producer} ===")
+	lines.append("Command:")
+	lines.append(f"  python3 {RUN_CONTROLS}")
+	nc_rc, nc_out = run([sys.executable, RUN_CONTROLS])
+	lines.append("=== GREEN captured stdout (controls summary) ===")
+	lines.append(nc_out.strip())
+	lines.append(f"exit_code: {nc_rc}")
+
+	lines.append("")
+	lines.append("=== Negative controls; each must fire named check ===")
 	results_path = os.path.join(ATTEMPT02_ROOT, "validation", "controls-results.json")
-	nc_log = os.path.join(ATTEMPT02_ROOT, "validation", "run-controls-last.txt")
-	if os.path.isfile(nc_log):
-		lines.append(open(nc_log, encoding="utf-8").read().strip())
-	else:
-		rc, nc = run([sys.executable, RUN_CONTROLS])
-		lines.append(nc.strip())
 	if os.path.isfile(results_path):
 		lines.append(json.dumps(json.load(open(results_path, encoding="utf-8")), indent=2))
 
