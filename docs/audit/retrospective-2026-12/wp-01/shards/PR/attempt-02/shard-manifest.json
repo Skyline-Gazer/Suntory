@@ -1,0 +1,42 @@
+{
+  "assigned_ids": 1843,
+  "attempt": 2,
+  "attempt02_inventory_refs": [],
+  "attempt02_outputs": {},
+  "audit_gate": "REA-G01",
+  "audit_wp": "REA-WP-01",
+  "completed_ids": 1843,
+  "contributor_identity": {
+    "attempt01_reuse": "Attempt-01 shard outputs reused by immutable path/digest; see reused_attempt01.",
+    "correction_producer_session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+    "original_producer_principal_session_id": "b000f893-6d2c-4aac-ac14-c2348f9153b2",
+    "prior_independent_qa_session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c"
+  },
+  "note": "Producer does not claim acceptance; independent QA reserved at attempt-02/qa-receipt.json",
+  "owner_identity": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+  "owner_role": "correction producer (principal execution session)",
+  "reused_attempt01": {
+    "build_pr_shard.py": {
+      "bytes": 36406,
+      "sha256": "4a92fe0a99d2e44e63aeb9b8c4017127df7c5191a402cf8f560e25256ce33bf2"
+    },
+    "shard-evidence.jsonl": {
+      "bytes": 1759470,
+      "sha256": "908f0fc441f4f5db3c9520d150dc3c385635fbcb14d58023e080df4e6544021a"
+    },
+    "shard-manifest.json": {
+      "bytes": 12848,
+      "sha256": "54991e1336a5cb61b1e6edbefe9d9b64effab2f2faaef68caad0fd812d7609e9"
+    },
+    "shard-matrix.tsv": {
+      "bytes": 433461,
+      "sha256": "f630d1284779e0bbbf6bd10a8a67161ed164d5885ad3d31434e11ec732fee18e"
+    },
+    "shard-report.md": {
+      "bytes": 6892,
+      "sha256": "fbd6d28a4161e458f1c9f34c92304459c226a683695c8ef7470f8f54ce1e0259"
+    }
+  },
+  "shard_id": "WP01-PR",
+  "status": "PRODUCER_VALIDATED_PENDING_INDEPENDENT_QA"
+}

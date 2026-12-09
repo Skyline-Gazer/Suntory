@@ -1,0 +1,77 @@
+{
+  "audit_wp": "REA-WP-01",
+  "audit_gate": "REA-G01",
+  "attempt": 2,
+  "purpose": "Identity, authority and independence reconciliation for the targeted REA-WP-01 correction under the existing REA-G01 contract.",
+  "authorization": {
+    "basis": "Owner-issued 'REA-WP-01 Repair Round 1' dispatch received in this session. The dispatch states that execution occurs under the existing REA-G01 contract (Issue #115, Revision 4) and requires explicit Owner authorization plus GC confirmation of exclusive audit write scope.",
+    "owner_authorization": "Established by the Owner-issued repair dispatch in this session.",
+    "gc_write_scope_confirmation": "Asserted by the dispatch; no separate repository artifact independently confirms it.",
+    "independent_repository_evidence": false,
+    "effect": "Recorded as an authority note. It does not block the authorized, non-conflicting correction work, and it is not evidence of G01 acceptance.",
+    "downstream_admission": "Independent QA and GC must re-verify authority and write scope; this producer claims no acceptance."
+  },
+  "original_producer": {
+    "producer_commit": "6082759e0e5c680321aa3146c476b96cbdb5c692",
+    "git_author_identity": "r2-client",
+    "recorded_principal_identity_in_attempt01": "principal-execution-session",
+    "recorded_identity_is_placeholder": true,
+    "placeholder_treated_as_proof": false,
+    "recovered_principal_session_id": "b000f893-6d2c-4aac-ac14-c2348f9153b2",
+    "recovery_source": "Local Claude Code transcript /home/ian/.claude/projects/-home-ian-workspace-Suntory/b000f893-6d2c-4aac-ac14-c2348f9153b2.jsonl; its first user message is the REA-WP-01 Contractor dispatch ('# Suntory — Execute REA-WP-01 ... You are the Contractor ...').",
+    "recovery_evidence": "Transcript event span 2026-12-08T14:56:11.509Z..2026-12-09T01:34:26.697Z; the producer commit time 2026-12-08T15:23:14Z falls inside it, and the transcript begins at the cutoff capture instant.",
+    "recovery_confidence": "high",
+    "producing_subagent_sessions": [
+      "a00fd4fbc936cf1a3",
+      "a665a43cf9224c86a",
+      "a7bee858d6ef3f3a4",
+      "a45ad9080901c12e5"
+    ]
+  },
+  "prior_independent_qa": {
+    "session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+    "receipt_commit": "9baa855fe91c43e63eb67f9993ad9f1733d3f963",
+    "receipt_path": "docs/audit/retrospective-2026-12/wp-01/qa-receipt.json",
+    "verdict": "FAIL"
+  },
+  "correction_producer": {
+    "role": "correction producer (principal execution session)",
+    "session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+    "same_session_as_prior_qa": true,
+    "disclosure": "The correction runs as a continuation of the session that produced the prior independent QA FAIL receipt. This is permitted for a producer role but means this session cannot serve as the next independent QA.",
+    "write_scope": [
+      "docs/audit/retrospective-2026-12/wp-01/attempt-02/",
+      "docs/audit/retrospective-2026-12/wp-01/shards/<shard_id>/attempt-02/"
+    ],
+    "subagents_used": 0
+  },
+  "independence": {
+    "next_qa_must_be_independent_of": [
+      "b000f893-6d2c-4aac-ac14-c2348f9153b2",
+      "a00fd4fbc936cf1a3",
+      "a665a43cf9224c86a",
+      "a7bee858d6ef3f3a4",
+      "a45ad9080901c12e5",
+      "8f95c2ba-61bb-4afb-a717-a4d620540f5c"
+    ],
+    "prior_qa_independent_of_original_producer": true,
+    "prior_qa_independent_of_correction_producer": false,
+    "prior_qa_independence_basis": "Prior QA session 8f95c2ba is distinct from the recovered original producer principal b000f893 and from all four recorded producing subagent sessions.",
+    "next_qa_requirement": "A fresh session with no participation by any identity listed above, including this correction session.",
+    "producer_claims_of_independence": "None. The producer does not claim reviewer independence or G01 acceptance."
+  },
+  "active_writers": {
+    "audit_worktree": "/home/ian/workspace/rea/rea-wp-01-correction",
+    "audit_worktree_writer": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+    "source_worktree": "/home/ian/workspace/rea/rea-wp-01-source",
+    "source_worktree_state": "detached at baseline B, read-only; verified clean before and after correction",
+    "other_writers_observed": false,
+    "remote_branch_writer": "Only the principal creates the correction commit; fast-forward push only."
+  },
+  "preserved_artifacts": {
+    "original_producer_commit_preserved": true,
+    "failed_qa_receipt_preserved": true,
+    "attempt01_artifacts_modified": false,
+    "attempt02_qa_receipt_created_by_producer": false
+  }
+}

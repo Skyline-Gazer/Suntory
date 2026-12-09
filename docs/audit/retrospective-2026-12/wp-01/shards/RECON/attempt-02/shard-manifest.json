@@ -1,0 +1,46 @@
+{
+  "assigned_ids": 0,
+  "attempt": 2,
+  "attempt02_inventory_refs": [
+    "matrices/coverage.tsv",
+    "matrices/denominators.json",
+    "matrices/non-pass-reconciliation.tsv"
+  ],
+  "attempt02_outputs": {},
+  "audit_gate": "REA-G01",
+  "audit_wp": "REA-WP-01",
+  "completed_ids": 0,
+  "contributes_to": [
+    "coverage",
+    "validation",
+    "non_pass_reconciliation",
+    "identity"
+  ],
+  "contributor_identity": {
+    "attempt01_reuse": "Attempt-01 shard outputs reused by immutable path/digest; see reused_attempt01.",
+    "correction_producer_session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+    "original_producer_principal_session_id": "b000f893-6d2c-4aac-ac14-c2348f9153b2",
+    "prior_independent_qa_session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c"
+  },
+  "coordination_shard": true,
+  "note": "RECON is a first-class coordination shard with no assigned criterion IDs; it represents coverage, validation and identity reconciliation and is counted separately from the six criterion-bearing shards.",
+  "owner_identity": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+  "owner_role": "correction producer (principal execution session)",
+  "represented_shards": 7,
+  "reused_attempt01": {
+    "coverage.tsv": {
+      "bytes": 307,
+      "sha256": "7f4e81177ba4f043dd5de0dde8ed14e8cf0da431233ef66a3472a24836fab0f3"
+    },
+    "reconciliation.md": {
+      "bytes": 5874,
+      "sha256": "87c7e26a8be4ad720414ccc1bec512a392ce07436b909e5a113c02f0a7e7f9e9"
+    },
+    "validation.json": {
+      "bytes": 1806,
+      "sha256": "5999ab3406f0431a505b631b756108285cdc40ad7ed163bb3430351a079a855c"
+    }
+  },
+  "shard_id": "WP01-RECON",
+  "status": "PRODUCER_VALIDATED_PENDING_INDEPENDENT_QA"
+}

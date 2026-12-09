@@ -1,0 +1,50 @@
+stable_id	native_id	stage_or_wave	track	objective
+WP-R2-B2-W0-ERRATA	B2-W0-ERRATA	W0	governance	Publish versioned Round 2 Frozen Contract Pack and non-overwriting authority errata implementing accepted BLK-01=A (independent disposable poc.7 lineage from re
+WP-R2-B2-W0-TOOLCHAIN	B2-W0-TOOLCHAIN	W0	infrastructure	Audit Round 1's 94 harness scripts (16,441 lines across 13 branches) and extract a minimal, pinned, self-tested shared PoC verification library (frozen digest v
+WP-R2-B2-W0-PERF-BASE	B2-W0-PERF-BASE	W0	research	Design reproducible benchmark methodology and collect baseline build/output/runtime measurements for Firefly (dev@f3f1c085), Hugo baseline, Astro Minimal, and i
+WP-R2-B2-W0-GM-POC	B2-W0-GM-POC	W0	platform-qualification	Execute Q-GM GitHub–Multica governance sandbox PoC implementing BLK-07=A (layered repository protection verification against empirically verified CI contexts qu
+WP-R2-B2-W0-FAULT-POC	B2-W0-FAULT-POC	W0	platform-qualification	Execute isolated 7-scenario synthetic fault-injection PoC on a single sandbox Multica issue validating N7 fenced recovery ownership (monotonic fence_epoch + lea
+WP-R2-B2-W1-CONFIG-DIAG-SEC	B2-W1-CONFIG-DIAG-SEC	W1	candidate-remediation	Repair config diagnostics (G-P11-42 OUT-0488 removed-key migration diagnostic naming removed keys; OUT-0431 deprecated-key WARN + build succeeds; OUT-0439 missi
+WP-R2-B2-W1-TAX-ID-LEGACY	B2-W1-TAX-ID-LEGACY	W1	candidate-remediation	Implement ICR-OD-06(a) optional taxonomy registry with implicit free-tag fallback (RC-01), BLK-02=A uniform locale-qualified feed identity normalization/collisi
+WP-R2-B2-W1-ATTACH-CONTAIN	B2-W1-ATTACH-CONTAIN	W1	candidate-remediation	Implement Owner-approved ICR-OD-05 Option A: build-copy eligible Page Bundle attachments to /posts/<id>/<file> with strict lexical+realpath containment, protect
+WP-R2-B2-W1-SURFACES-FEEDS-INDEX	B2-W1-SURFACES-FEEDS-INDEX	W1	candidate-remediation	Fix public surface eligibility and missing contract surfaces on disposable poc.7 lineage (BLK-01=A): suppress JSON-LD on noindex/unlisted pages (OUT-0039/0059),
+WP-R2-B2-W1-PAGEFIND	B2-W1-PAGEFIND	W1	candidate-remediation	Implement multilingual/CJK Pagefind search indexing hook module for suntory-theme candidate (RC-02: OUT-0398, OUT-0354, OUT-0496, OUT-0014, OUT-0479) honoring p
+WP-R2-B2-W2-CANDIDATE-INTEGRATE	B2-W2-CANDIDATE-INTEGRATE	W2	candidate-integration	Integrate all 5 independently reviewed W1 promoted branches on disposable candidate lineage poc/r2-candidate-poc7 branched strictly from research/shared-poc-can
+WP-R2-B2-W3-QPKG-QUAL	B2-W3-QPKG-QUAL	W3	qualification	Execute full Q-PKG qualification suite on suntory-theme-0.0.0-poc.7.tgz and 0.0.0-poc.8.tgz (installed parity, npm+pnpm parity, upgrade/rollback smoke, security
+WP-R2-B2-W4-SP01	B2-W4-SP01	W4	poc-gate	Re-execute 100% of SP-01 binding obligations (install, packaging, distribution boundary, G-P11-40, SEC-R11-12, OUT-0398) on frozen poc.7 using qualified shared 
+WP-R2-B2-W4-SP02	B2-W4-SP02	W4	poc-gate	Re-execute 100% of SP-02 binding obligations (124+ rows including Content Model, Schema, declaredId collision OUT-0342, and Owner-approved ICR-OD-05 Option A at
+WP-R2-B2-W4-SP03	B2-W4-SP03	W4	poc-gate	Re-execute 100% of SP-03 binding obligations (i18n, locale prefixing, translation identity, CJK Pagefind search) on frozen poc.7.
+WP-R2-B2-W4-SP04	B2-W4-SP04	W4	poc-gate	Re-execute 100% of SP-04 binding obligations (17 rows: Routing, Taxonomy implicit fallback OUT-0347, declaredId/slug/term collisions OUT-0342/0348, reserved seg
+WP-R2-B2-W4-SP05	B2-W4-SP05	W4	poc-gate	Re-execute 100% of SP-05 binding obligations (169 frozen rows including 153 previously cascaded NOT_VERIFIED, RSS/Atom stable identity OUT-0389/0408/0409, feed 
+WP-R2-B2-W4-SP06	B2-W4-SP06	W4	poc-gate	Re-execute 100% of SP-06 binding obligations (65 rows including 61 previously cascaded NOT_VERIFIED: llms.txt, llms-full.txt, Markdown mirror without ::: contai
+WP-R2-B2-W4-SP07-BASE	B2-W4-SP07-BASE	W4	poc-gate	Re-execute 100% of SP-07-BASE binding obligations (50 binding rows including 36 previously cascaded NOT_VERIFIED, OUT-0498 scale-300 build & determinism L1/L2/L
+WP-R2-B2-W4-SP08	B2-W4-SP08	W4	poc-gate	Re-execute SP-08 Upgrade/Rollback (poc.7 -> poc.8 -> poc.7) on both npm and pnpm consumers and re-adjudicate release-blocking G-P11-42 including OUT-0488 remove
+WP-R2-B2-W4-SP09-BASE	B2-W4-SP09-BASE	W4	poc-gate	Re-execute SP-09 minimum retained frontend navigation evidence on frozen poc.7 (including previously-unbuildable C-04 fixture now unblocked by RC-01 fix), expli
+WP-R2-B2-W4-SP10	B2-W4-SP10	W4	poc-gate	Re-execute 100% of SP-10 Security & Privacy obligations (all 318 binding rows including ICR-OD-05 Option A attachment containment, legacy gallery quarantine OUT
+WP-R2-B2-W4-SP11	B2-W4-SP11	W4	poc-gate	Re-execute 100% of SP-11 Performance & Accessibility binding obligations (OUT-0394..0399, OUT-0498 scale-300, RH-01, RH-28 cross-browser axe-core fixing/checkin
+WP-R2-B2-W4-SP12	B2-W4-SP12	W4	poc-gate	Re-execute 100% of SP-12 Diagnostics, Negative Controls & Security Subgate (215 rows: OUT-0431, OUT-0439, OUT-0387, unified strict OUT-0488, Q-SP v7, RH-33/G-P1
+WP-R2-B2-W4-C3-ROUTERS	B2-W4-C3-ROUTERS	W4	router-experiment	Execute Owner-authorized ICR-OD-10 Option B: build four isolated experimental router variants atop frozen poc.7 using the frozen A/B/C/D -> (a)-(d) binding from
+WP-R2-B2-W5-SP07-INCR	B2-W5-SP07-INCR	W5	poc-experiment	Execute AUTH-05 independent incremental build feasibility experiment on frozen poc.7 (E060 strictly enforced: starts ONLY after B2-W4-SP07-BASE achieves actual 
+WP-R2-B2-W5-OD10-BRIEF	B2-W5-OD10-BRIEF	W5	decision-brief	Synthesize independently reviewed B2-W4-C3-ROUTERS evidence into an Owner Decision Brief for final ICR-OD-10 router selection and post checkpoint to GH #15.
+WP-R2-B2-W5-PERF-PROPOSAL	B2-W5-PERF-PROPOSAL	W5	decision-brief	Combine B2-W0-PERF-BASE (Firefly, Hugo, Astro Minimal, C1), B2-W4-SP11 (poc.7), and B2-W4-C3-ROUTERS (4 routers) measurements into a quantified Performance Budg
+WP-R2-B2-W6-OD08-BRIEF	B2-W6-OD08-BRIEF	W6	decision-brief	Synthesize independently reviewed B2-W5-SP07-INCR evidence into an Owner Decision Brief for ICR-OD-08 (incremental build default & --force removal) and request 
+WP-R2-B2-W6-SP09-FINAL	B2-W6-SP09-FINAL	W6	final-gate	Execute final SP-09 Gate Acceptance against the exact Owner-selected ICR-OD-10 router architecture and final Owner-frozen candidate digest (frozen poc.7 if Pure
+WP-R2-B2-W6-SP11-BUDGET-GATE	B2-W6-SP11-BUDGET-GATE	W6	final-gate	Adjudicate SP-11 numerical performance thresholds once Owner freezes budgets via GATE-OWNER-PERF-BUDGET-FREEZE (or records explicit Owner measure-only waiver), 
+WP-R2-B2-W7-CONSOLIDATE	B2-W7-CONSOLIDATE	W7	consolidation	Non-deadlocking Terminal Evidence Consolidation (N2): triggers as soon as every scheduled W4 task reaches ANY terminal execution_disposition (TERMINAL_COMPLETE,
+WP-R2-B2-W7-FINAL-ACCEPT	B2-W7-FINAL-ACCEPT	W7	acceptance-gate	Final Confirm & Combine — Overall Shared PoC Acceptance Gate (N2 + N3 + N5): verifies ALL required SP Gates (SP-01..SP-12 incl. SP-10-SECURITY, SP-12-SECURITY, 
+WP-R2-B2-W6B-ROUTER-INTEGRATE	B2-W6B-ROUTER-INTEGRATE	W6B	conditional-candidate-evolution	Conditional N3 Router Candidate Integration: triggered ONLY IF GATE-OWNER-ICR-OD-10-RULING selects a router architecture requiring a candidate artifact change f
+WP-R2-B2-W6B-QPKG-QUAL	B2-W6B-QPKG-QUAL	W6B	conditional-qualification	Conditional N3 Q-PKG Qualification of poc.9/poc.10: independently qualifies suntory-theme-0.0.0-poc.9.tgz (and poc.10 upgrade pair) on npm and pnpm consumers (i
+WP-R2-B2-W6B-REGRESSION-GATES	B2-W6B-REGRESSION-GATES	W6B	conditional-binding-regression	Conditional N3 Zero-Inheritance Binding Regression Suite on Owner-frozen poc.9 (and poc.10): invalidates all prior poc.7 PASS verdicts for final acceptance when
+WP-L5-L5-WP-01	L5-WP-01	L5	l5	
+WP-L5-L5-WP-02	L5-WP-02	L5	l5	
+WP-L5-L5-WP-03	L5-WP-03	L5	l5	
+WP-L5-L5-WP-04	L5-WP-04	L5	l5	
+WP-L5-L5-WP-05	L5-WP-05	L5	l5	
+WP-L5-L5-WP-06	L5-WP-06	L5	l5	
+WP-L5-L5-WP-07	L5-WP-07	L5	l5	
+WP-L5-L5-WP-08	L5-WP-08	L5	l5	
+WP-L5-L5-WP-09	L5-WP-09	L5	l5	
+WP-L5-L5-WP-10	L5-WP-10	L5	l5	
+WP-L5-L5-WP-11A	L5-WP-11A	L5	l5	
+WP-L5-L5-WP-11B	L5-WP-11B	L5	l5	
+WP-L5-L5-WP-11C	L5-WP-11C	L5	l5	

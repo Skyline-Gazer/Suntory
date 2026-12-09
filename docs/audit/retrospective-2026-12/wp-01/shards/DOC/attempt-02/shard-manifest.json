@@ -1,0 +1,54 @@
+{
+  "assigned_ids": 3276,
+  "attempt": 2,
+  "attempt02_inventory_refs": [],
+  "attempt02_outputs": {},
+  "audit_gate": "REA-G01",
+  "audit_wp": "REA-WP-01",
+  "completed_ids": 3276,
+  "contributor_identity": {
+    "attempt01_reuse": "Attempt-01 shard outputs reused by immutable path/digest; see reused_attempt01.",
+    "correction_producer_session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+    "original_producer_principal_session_id": "b000f893-6d2c-4aac-ac14-c2348f9153b2",
+    "prior_independent_qa_session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c"
+  },
+  "note": "Producer does not claim acceptance; independent QA reserved at attempt-02/qa-receipt.json",
+  "owner_identity": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+  "owner_role": "correction producer (principal execution session)",
+  "reused_attempt01": {
+    "build-doc-shard.py": {
+      "bytes": 48589,
+      "sha256": "ccedc53c28ec9cdc68acd50b7c135df5ee519ca17f96190df83c91dd2b394bc6"
+    },
+    "doc-paths.tsv": {
+      "bytes": 704567,
+      "sha256": "9fa1eadec3de81a0efc807ee897f54c60c362b44492f1cc003dac30464efe472"
+    },
+    "exceptions.tsv": {
+      "bytes": 2878,
+      "sha256": "44f1ac7c5a7928825141abe5fb83625c3683410dc4e450dcfd7e2cb605d1b39a"
+    },
+    "shard-evidence.jsonl": {
+      "bytes": 3042551,
+      "sha256": "b9b6e8b2482db374606f45b4af050e694267b79f708411560d0b199c90aa18fd"
+    },
+    "shard-manifest.json": {
+      "bytes": 6678,
+      "sha256": "0b1eefd4e7c14cb53c74f4d415bfb3e2a41321b0695d00865b6b8c3f2007b3b4"
+    },
+    "shard-matrix.tsv": {
+      "bytes": 804239,
+      "sha256": "7716b945269237b6e662a97f722fa9d3a1b32122ab1e4ddebd77bce1f7315070"
+    },
+    "shard-report.md": {
+      "bytes": 6060,
+      "sha256": "a4e8fe1da75b6915f32d9fbaa97fe0e948592a64a76816783c8a7b4016a320e3"
+    },
+    "source-locators.tsv": {
+      "bytes": 5521,
+      "sha256": "91cf3ba19d6bb18b7dfb16218ded997e4cb04a57dc766225d151fb57a7c8fe79"
+    }
+  },
+  "shard_id": "WP01-DOC",
+  "status": "PRODUCER_VALIDATED_PENDING_INDEPENDENT_QA"
+}

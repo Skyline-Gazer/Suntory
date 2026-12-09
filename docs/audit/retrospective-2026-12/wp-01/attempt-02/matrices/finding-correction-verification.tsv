@@ -1,0 +1,8 @@
+finding_id	finding	correction	verification_artifact	verification_result
+QA-F01	Validator/merge integrity	corrected validate_effective.py + merge_effective.py; real dangling/schema/duplicate/digest/exit checks	negative-controls/results.json; transcript.txt	See negative controls: original validators accept NC1-NC6; corrected reject with non-zero exit; valid input passes
+QA-F02	394 PR conversation comments	PCC-* stable IDs + EV-WP01-PRCONV-* evidence; 394/394 with raw anchors and API crosscheck	attempt-02/evidence.jsonl; shards/PR/attempt-02/pr-conversation-comments.jsonl	denominators.json: PR_conversation_comments 394/394; CUTOFF-0001 substantiates
+QA-F03	Non-PASS reconciliation	57-row reconciliation matrix; original verdicts preserved	matrices/non-pass-reconciliation.tsv	57/57 reconciled; dispositions separated; no PASS conversion
+QA-F04	RECON representation	RECON shard manifest + coverage + exceptions + contributor identity	shards/RECON/attempt-02/shard-manifest.json; matrices/coverage.tsv	7 shard records now consistent
+QA-F05	Denominator semantics	computed denominators: assigned 10017, completed 10017, auxiliary 29, process evidence separated	matrices/denominators.json	recomputed from records; no hardcoded total
+QA-F06	Missing inventories	WP/gate/edge/decision/test/active-writer/external/change-path/merge/rename/revert inventories	attempt-02/inventories/*	inventory-summary.json counts; inventory evidence items
+QA-F07	Cutoff reconstruction	API cross-check of frozen snapshot; event-window check; PR merge timing; external refs limitation	attempt-02/cutoff/reconstruction.md; raw/api-*	CUTOFF-0001..0004

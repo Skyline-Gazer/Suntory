@@ -1,0 +1,62 @@
+{
+  "assigned_ids": 3578,
+  "attempt": 2,
+  "attempt02_inventory_refs": [
+    "inventories/change-paths-summary.tsv",
+    "inventories/unique-paths.txt",
+    "inventories/deleted-paths.tsv",
+    "inventories/renamed-changes.tsv",
+    "inventories/reverted-commits.tsv",
+    "inventories/merge-parent-diffs.tsv",
+    "inventories/active-writers-commits.tsv"
+  ],
+  "attempt02_outputs": {},
+  "audit_gate": "REA-G01",
+  "audit_wp": "REA-WP-01",
+  "completed_ids": 3578,
+  "contributor_identity": {
+    "attempt01_reuse": "Attempt-01 shard outputs reused by immutable path/digest; see reused_attempt01.",
+    "correction_producer_session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+    "original_producer_principal_session_id": "b000f893-6d2c-4aac-ac14-c2348f9153b2",
+    "prior_independent_qa_session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c"
+  },
+  "note": "Producer does not claim acceptance; independent QA reserved at attempt-02/qa-receipt.json",
+  "owner_identity": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+  "owner_role": "correction producer (principal execution session)",
+  "reused_attempt01": {
+    "expected-commits.txt": {
+      "bytes": 23163,
+      "sha256": "1c6244d60655cfec9d74c75080c2e13be33ffb41e66fe405e9a1276b91b9aa4e"
+    },
+    "expected-refs.txt": {
+      "bytes": 1883,
+      "sha256": "0e96ef25d8fe39ed211d80b9e2535f4c446ad14e72de062822a4a2b4781cdc7e"
+    },
+    "refs-matrix.tsv": {
+      "bytes": 25783,
+      "sha256": "bd964063bd469af464e7972a8f48236ef028c7a51abbf3649b12d3b6b71963b0"
+    },
+    "shard-evidence.jsonl": {
+      "bytes": 2383433,
+      "sha256": "3b372a26842e71b8360029f8dc8f4f895c8ac7e407bf5dd3c1212603d5c6eaa2"
+    },
+    "shard-manifest.json": {
+      "bytes": 3460,
+      "sha256": "9c082af1c90b01a47a2c34b2557c44a000135ac22825cec67feb48f1f68565de"
+    },
+    "shard-matrix.tsv": {
+      "bytes": 1094718,
+      "sha256": "a8f0ee30fb4cf345a1f6ee856aa4470f34e2bb205d5dd0e3b8bced55cfdfb7aa"
+    },
+    "shard-report.md": {
+      "bytes": 3497,
+      "sha256": "50f13f62bb29b99d2173d7251a51f0d211e1a33d3d95efd68b301017c6bd16dc"
+    },
+    "shard-summary.json": {
+      "bytes": 454,
+      "sha256": "2f408077c740b3fa8a5ad92165a1716f5e75117bca3ad4c8b58272d790421588"
+    }
+  },
+  "shard_id": "WP01-GIT",
+  "status": "PRODUCER_VALIDATED_PENDING_INDEPENDENT_QA"
+}

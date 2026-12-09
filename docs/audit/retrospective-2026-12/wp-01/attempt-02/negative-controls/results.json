@@ -1,0 +1,1306 @@
+{
+  "controls": [
+    {
+      "control_id": "VALID",
+      "corrected_outcome": "CORRECTED_ACCEPTS_VALID",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 0,
+        "failures": [],
+        "ok": true,
+        "stderr_tail": "",
+        "summary": {
+          "assigned_total": 10017,
+          "attempt01_rows": 9652,
+          "attempt02_rows": 412,
+          "auxiliary": 29,
+          "completed_total": 10017,
+          "effective_evidence_rows": 10064,
+          "failures": 0,
+          "non_pass_reconciled": 57
+        }
+      },
+      "defect_tested": "baseline: valid, complete effective inputs",
+      "mutations": [],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 326,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 1843
+        },
+        "exit": 0,
+        "schema_problems": 0,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 1843,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 326,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_ACCEPTS_VALID",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 0,
+        "shards": [
+          {
+            "completed": 3309,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3309,
+            "ok": true,
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": 269,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 269,
+            "ok": true,
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": 1843,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 1843,
+            "ok": true,
+            "shard": "PR"
+          },
+          {
+            "completed": 600,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 600,
+            "ok": true,
+            "shard": "ISSUE"
+          },
+          {
+            "completed": 326,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 326,
+            "ok": true,
+            "shard": "CI"
+          },
+          {
+            "completed": 3276,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3276,
+            "ok": true,
+            "shard": "DOC"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "control_id": "NC1",
+      "corrected_outcome": "CORRECTED_REJECTED",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 1,
+        "failures": [
+          "required_attempt01_artifacts: ['shards/PR/shard-matrix.tsv']"
+        ],
+        "ok": false,
+        "stderr_tail": "",
+        "summary": {
+          "early_exit": "required_artifacts",
+          "failures": 1
+        }
+      },
+      "defect_tested": "missing-shard acceptance (PR shard-matrix removed)",
+      "mutations": [
+        "f"
+      ],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 326,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 1843
+        },
+        "exit": 0,
+        "schema_problems": 0,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 1843,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 326,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_DEFECT_CONFIRMED",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 0,
+        "shards": [
+          {
+            "completed": 3309,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3309,
+            "ok": true,
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": 269,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 269,
+            "ok": true,
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": 600,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 600,
+            "ok": true,
+            "shard": "ISSUE"
+          },
+          {
+            "completed": 326,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 326,
+            "ok": true,
+            "shard": "CI"
+          },
+          {
+            "completed": 3276,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3276,
+            "ok": true,
+            "shard": "DOC"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "control_id": "NC2",
+      "corrected_outcome": "CORRECTED_REJECTED",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 1,
+        "failures": [
+          "evidence_id_unique: duplicates=1 sample=['EV-WP01-PRCONV-0001']",
+          "denominator_consistency: recomputed assigned=10017 completed=10017 aux=29 rows=10065; mismatches=['effective_rows', 'disposition_counts']"
+        ],
+        "ok": false,
+        "stderr_tail": "",
+        "summary": {
+          "assigned_total": 10017,
+          "attempt01_rows": 9652,
+          "attempt02_rows": 413,
+          "auxiliary": 29,
+          "completed_total": 10017,
+          "effective_evidence_rows": 10065,
+          "failures": 2,
+          "non_pass_reconciled": 57
+        }
+      },
+      "defect_tested": "duplicate evidence IDs not rejected",
+      "mutations": [
+        "f",
+        "f"
+      ],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 327,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 1843
+        },
+        "exit": 0,
+        "schema_problems": 1,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 1843,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 327,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_DEFECT_CONFIRMED",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 0,
+        "shards": [
+          {
+            "completed": 3309,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3309,
+            "ok": true,
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": 269,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 269,
+            "ok": true,
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": 1843,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 1843,
+            "ok": true,
+            "shard": "PR"
+          },
+          {
+            "completed": 600,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 600,
+            "ok": true,
+            "shard": "ISSUE"
+          },
+          {
+            "completed": 326,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 326,
+            "ok": true,
+            "shard": "CI"
+          },
+          {
+            "completed": 3276,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3276,
+            "ok": true,
+            "shard": "DOC"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "control_id": "NC3",
+      "corrected_outcome": "CORRECTED_REJECTED",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 1,
+        "failures": [
+          "matrix_to_evidence: dangling=1 sample=[('CI', 'EV-WP01-CI-BOGUS')]"
+        ],
+        "ok": false,
+        "stderr_tail": "",
+        "summary": {
+          "assigned_total": 10017,
+          "attempt01_rows": 9652,
+          "attempt02_rows": 412,
+          "auxiliary": 29,
+          "completed_total": 10017,
+          "effective_evidence_rows": 10064,
+          "failures": 1,
+          "non_pass_reconciled": 57
+        }
+      },
+      "defect_tested": "tautological dangling check (CI shard-evidence emptied; corrected: bogus matrix ref)",
+      "mutations": [
+        "f",
+        "f"
+      ],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 0,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 1843
+        },
+        "exit": 0,
+        "schema_problems": 0,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 1843,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 0,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_DEFECT_CONFIRMED",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 0,
+        "shards": [
+          {
+            "completed": 3309,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3309,
+            "ok": true,
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": 269,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 269,
+            "ok": true,
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": 1843,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 1843,
+            "ok": true,
+            "shard": "PR"
+          },
+          {
+            "completed": 600,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 600,
+            "ok": true,
+            "shard": "ISSUE"
+          },
+          {
+            "completed": 326,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 326,
+            "ok": true,
+            "shard": "CI"
+          },
+          {
+            "completed": 3276,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3276,
+            "ok": true,
+            "shard": "DOC"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "control_id": "NC4",
+      "corrected_outcome": "CORRECTED_REJECTED",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 1,
+        "failures": [
+          "matrix_to_evidence: dangling=1 sample=[('CI', 'EV-WP01-CI-BOGUS')]"
+        ],
+        "ok": false,
+        "stderr_tail": "",
+        "summary": {
+          "assigned_total": 10017,
+          "attempt01_rows": 9652,
+          "attempt02_rows": 412,
+          "auxiliary": 29,
+          "completed_total": 10017,
+          "effective_evidence_rows": 10064,
+          "failures": 1,
+          "non_pass_reconciled": 57
+        }
+      },
+      "defect_tested": "matrix->evidence reference not resolved (bogus CI evidence_id)",
+      "mutations": [
+        "f"
+      ],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 326,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 1843
+        },
+        "exit": 0,
+        "schema_problems": 0,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 1843,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 326,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_DEFECT_CONFIRMED",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 0,
+        "shards": [
+          {
+            "completed": 3309,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3309,
+            "ok": true,
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": 269,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 269,
+            "ok": true,
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": 1843,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 1843,
+            "ok": true,
+            "shard": "PR"
+          },
+          {
+            "completed": 600,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 600,
+            "ok": true,
+            "shard": "ISSUE"
+          },
+          {
+            "completed": 326,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 326,
+            "ok": true,
+            "shard": "CI"
+          },
+          {
+            "completed": 3276,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3276,
+            "ok": true,
+            "shard": "DOC"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "control_id": "NC5",
+      "corrected_outcome": "CORRECTED_REJECTED",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 1,
+        "failures": [
+          "schema: problems=1 sample=[('EV-WP01-PRCONV-0001', 'missing:raw_source_sha256')]"
+        ],
+        "ok": false,
+        "stderr_tail": "",
+        "summary": {
+          "assigned_total": 10017,
+          "attempt01_rows": 9652,
+          "attempt02_rows": 412,
+          "auxiliary": 29,
+          "completed_total": 10017,
+          "effective_evidence_rows": 10064,
+          "failures": 1,
+          "non_pass_reconciled": 57
+        }
+      },
+      "defect_tested": "schema deficit does not fail merge; validation exit hardcoded 0",
+      "mutations": [
+        "f",
+        "f"
+      ],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 326,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 1843
+        },
+        "exit": 0,
+        "schema_problems": 1,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 1843,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 326,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_DEFECT_CONFIRMED",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 0,
+        "shards": [
+          {
+            "completed": 3309,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3309,
+            "ok": true,
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": 269,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 269,
+            "ok": true,
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": 1843,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 1843,
+            "ok": true,
+            "shard": "PR"
+          },
+          {
+            "completed": 600,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 600,
+            "ok": true,
+            "shard": "ISSUE"
+          },
+          {
+            "completed": 326,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 326,
+            "ok": true,
+            "shard": "CI"
+          },
+          {
+            "completed": 3276,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3276,
+            "ok": true,
+            "shard": "DOC"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "control_id": "NC6",
+      "corrected_outcome": "CORRECTED_REJECTED",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 1,
+        "failures": [
+          "PRCOMMENT: expected=394 got=0 missing=394 extra=0",
+          "denominator_consistency: recomputed assigned=10017 completed=9623 aux=29 rows=9670; mismatches=['completed_total', 'effective_rows', 'disposition_counts', 'gaps']"
+        ],
+        "ok": false,
+        "stderr_tail": "",
+        "summary": {
+          "assigned_total": 10017,
+          "attempt01_rows": 9652,
+          "attempt02_rows": 18,
+          "auxiliary": 29,
+          "completed_total": 9623,
+          "effective_evidence_rows": 9670,
+          "failures": 2,
+          "non_pass_reconciled": 57
+        }
+      },
+      "defect_tested": "zero-evidence shard marked accepted (PR shard-evidence removed; corrected: PCC rows dropped)",
+      "mutations": [
+        "f",
+        "f"
+      ],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 326,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 0
+        },
+        "exit": 0,
+        "schema_problems": 0,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 0,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 326,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_DEFECT_CONFIRMED",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 1,
+        "shards": [],
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/home/ian/workspace/rea/rea-wp-01-nc/NC6/scripts/validate_shards.py\", line 84, in <module>\n    pr_ev = evidence_ids(os.path.join(SH, \"PR\", \"shard-evidence.jsonl\"))\n  File \"/home/ian/workspace/rea/rea-wp-01-nc/NC6/scripts/validate_shards.py\", line 36, in evidence_ids\n    with open(path, encoding=\"utf-8\") as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: './shards/PR/shard-evidence.jsonl'"
+      }
+    },
+    {
+      "control_id": "CTRL-MISSING-ID",
+      "corrected_outcome": "CORRECTED_REJECTED",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 1,
+        "failures": [
+          "CI: expected=326 got=325 missing=1 extra=0",
+          "denominator_consistency: recomputed assigned=10017 completed=10016 aux=29 rows=10064; mismatches=['completed_total', 'gaps']"
+        ],
+        "ok": false,
+        "stderr_tail": "",
+        "summary": {
+          "assigned_total": 10017,
+          "attempt01_rows": 9652,
+          "attempt02_rows": 412,
+          "auxiliary": 29,
+          "completed_total": 10016,
+          "effective_evidence_rows": 10064,
+          "failures": 2,
+          "non_pass_reconciled": 57
+        }
+      },
+      "defect_tested": "one expected assigned ID missing from a matrix",
+      "mutations": [
+        "f"
+      ],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 326,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 1843
+        },
+        "exit": 0,
+        "schema_problems": 0,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 1843,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 326,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_REJECTED",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 1,
+        "shards": [
+          {
+            "completed": 3309,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3309,
+            "ok": true,
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": 269,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 269,
+            "ok": true,
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": 1843,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 1843,
+            "ok": true,
+            "shard": "PR"
+          },
+          {
+            "completed": 600,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 600,
+            "ok": true,
+            "shard": "ISSUE"
+          },
+          {
+            "completed": 325,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 326,
+            "ok": false,
+            "shard": "CI"
+          },
+          {
+            "completed": 3276,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3276,
+            "ok": true,
+            "shard": "DOC"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "control_id": "CTRL-CONFLICTING-ID",
+      "corrected_outcome": "CORRECTED_REJECTED",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 1,
+        "failures": [
+          "unique_wp_ids: rows=50 duplicates=1 ['WP-R2-B2-W0-ERRATA']",
+          "anchors: bad=1 sample=[('EV-WP01-INV-0007', 'sha_mismatch:attempt-02/inventories/wp-inventory.tsv')]"
+        ],
+        "ok": false,
+        "stderr_tail": "",
+        "summary": {
+          "assigned_total": 10017,
+          "attempt01_rows": 9652,
+          "attempt02_rows": 412,
+          "auxiliary": 29,
+          "completed_total": 10017,
+          "effective_evidence_rows": 10064,
+          "failures": 2,
+          "non_pass_reconciled": 57
+        }
+      },
+      "defect_tested": "duplicate canonical stable_id within an inventory",
+      "mutations": [
+        "f"
+      ],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 326,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 1843
+        },
+        "exit": 0,
+        "schema_problems": 0,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 1843,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 326,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_NOT_APPLICABLE",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 0,
+        "shards": [
+          {
+            "completed": 3309,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3309,
+            "ok": true,
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": 269,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 269,
+            "ok": true,
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": 1843,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 1843,
+            "ok": true,
+            "shard": "PR"
+          },
+          {
+            "completed": 600,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 600,
+            "ok": true,
+            "shard": "ISSUE"
+          },
+          {
+            "completed": 326,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 326,
+            "ok": true,
+            "shard": "CI"
+          },
+          {
+            "completed": 3276,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3276,
+            "ok": true,
+            "shard": "DOC"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "control_id": "CTRL-INVALID-SCHEMA",
+      "corrected_outcome": "CORRECTED_REJECTED",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 1,
+        "failures": [
+          "schema: problems=1 sample=[('EV-WP01-PRCONV-0001', 'bad_verdict:PASS')]",
+          "denominator_consistency: recomputed assigned=10017 completed=10017 aux=29 rows=10064; mismatches=['disposition_counts']"
+        ],
+        "ok": false,
+        "stderr_tail": "",
+        "summary": {
+          "assigned_total": 10017,
+          "attempt01_rows": 9652,
+          "attempt02_rows": 412,
+          "auxiliary": 29,
+          "completed_total": 10017,
+          "effective_evidence_rows": 10064,
+          "failures": 2,
+          "non_pass_reconciled": 57
+        }
+      },
+      "defect_tested": "verdict outside the OD-04 allowed values",
+      "mutations": [
+        "f"
+      ],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 326,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 1843
+        },
+        "exit": 0,
+        "schema_problems": 0,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 1843,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 326,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_NOT_APPLICABLE",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 0,
+        "shards": [
+          {
+            "completed": 3309,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3309,
+            "ok": true,
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": 269,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 269,
+            "ok": true,
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": 1843,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 1843,
+            "ok": true,
+            "shard": "PR"
+          },
+          {
+            "completed": 600,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 600,
+            "ok": true,
+            "shard": "ISSUE"
+          },
+          {
+            "completed": 326,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 326,
+            "ok": true,
+            "shard": "CI"
+          },
+          {
+            "completed": 3276,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3276,
+            "ok": true,
+            "shard": "DOC"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "control_id": "CTRL-DIGEST-MISMATCH",
+      "corrected_outcome": "CORRECTED_REJECTED",
+      "corrected_validator": {
+        "command": "python3 attempt-02/scripts/validate_effective.py .",
+        "exit": 1,
+        "failures": [
+          "anchors: bad=1 sample=[('EV-WP01-INV-0011', 'sha_mismatch:attempt-02/inventories/test-inventory.tsv')]"
+        ],
+        "ok": false,
+        "stderr_tail": "",
+        "summary": {
+          "assigned_total": 10017,
+          "attempt01_rows": 9652,
+          "attempt02_rows": 412,
+          "auxiliary": 29,
+          "completed_total": 10017,
+          "effective_evidence_rows": 10064,
+          "failures": 1,
+          "non_pass_reconciled": 57
+        }
+      },
+      "defect_tested": "raw anchor content no longer matches its recorded digest",
+      "mutations": [
+        "f"
+      ],
+      "original_merge": {
+        "command": "python3 scripts/merge_wp01.py .",
+        "evidence_items_by_shard": {
+          "CI": 326,
+          "DOC": 3305,
+          "GIT": 3578,
+          "ISSUE": 600,
+          "PR": 1843
+        },
+        "exit": 0,
+        "schema_problems": 0,
+        "shard_statuses": [
+          {
+            "evidence_items": 3578,
+            "shard_id": "WP01-GIT",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 1843,
+            "shard_id": "WP01-PR",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 600,
+            "shard_id": "WP01-ISSUE",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 326,
+            "shard_id": "WP01-CI",
+            "status": "accepted"
+          },
+          {
+            "evidence_items": 3305,
+            "shard_id": "WP01-DOC",
+            "status": "accepted"
+          }
+        ],
+        "validation_exit_code": 0
+      },
+      "original_outcome": "ORIGINAL_NOT_APPLICABLE",
+      "original_validator": {
+        "command": "python3 scripts/validate_shards.py .",
+        "exit": 0,
+        "shards": [
+          {
+            "completed": 3309,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3309,
+            "ok": true,
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": 269,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 269,
+            "ok": true,
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": 1843,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 1843,
+            "ok": true,
+            "shard": "PR"
+          },
+          {
+            "completed": 600,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 600,
+            "ok": true,
+            "shard": "ISSUE"
+          },
+          {
+            "completed": 326,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 326,
+            "ok": true,
+            "shard": "CI"
+          },
+          {
+            "completed": 3276,
+            "dangling_evidence": 0,
+            "duplicate_evidence_ids": null,
+            "expected": 3276,
+            "ok": true,
+            "shard": "DOC"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    }
+  ],
+  "note": "Disposable copies under /tmp; repository worktree untouched.",
+  "summary": {
+    "baseline_valid_accepted": true,
+    "controls": 11,
+    "corrected_rejections": 10,
+    "original_defects_confirmed": 6
+  }
+}

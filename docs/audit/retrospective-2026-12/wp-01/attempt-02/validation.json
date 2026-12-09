@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "check": "required_attempt01_artifacts",
+      "message": "[]",
+      "ok": true
+    },
+    {
+      "check": "required_attempt02_artifacts",
+      "message": "[]",
+      "ok": true
+    },
+    {
+      "check": "required_shards",
+      "message": "[]",
+      "ok": true
+    },
+    {
+      "check": "shard_manifests",
+      "message": "[]",
+      "ok": true
+    },
+    {
+      "check": "GIT-commits",
+      "message": "expected=3309 got=3309 missing=0 extra=0",
+      "ok": true
+    },
+    {
+      "check": "GIT-refs",
+      "message": "expected=269 got=269 missing=0 extra=0",
+      "ok": true
+    },
+    {
+      "check": "PR",
+      "message": "expected=1843 got=1843 missing=0 extra=0",
+      "ok": true
+    },
+    {
+      "check": "ISSUE",
+      "message": "expected=600 got=600 missing=0 extra=0",
+      "ok": true
+    },
+    {
+      "check": "CI",
+      "message": "expected=326 got=326 missing=0 extra=0",
+      "ok": true
+    },
+    {
+      "check": "DOC",
+      "message": "expected=3276 got=3276 missing=0 extra=0",
+      "ok": true
+    },
+    {
+      "check": "PRCOMMENT",
+      "message": "expected=394 got=394 missing=0 extra=0",
+      "ok": true
+    },
+    {
+      "check": "matrix_to_evidence",
+      "message": "dangling=0 sample=[]",
+      "ok": true
+    },
+    {
+      "check": "evidence_id_unique",
+      "message": "duplicates=0 sample=[]",
+      "ok": true
+    },
+    {
+      "check": "unique_wp_ids",
+      "message": "rows=49 duplicates=0 []",
+      "ok": true
+    },
+    {
+      "check": "unique_gate_ids",
+      "message": "rows=12 duplicates=0 []",
+      "ok": true
+    },
+    {
+      "check": "unique_edge_ids",
+      "message": "rows=106 duplicates=0 []",
+      "ok": true
+    },
+    {
+      "check": "unique_decision_ids",
+      "message": "rows=393 duplicates=0 []",
+      "ok": true
+    },
+    {
+      "check": "unique_test_ids",
+      "message": "rows=273 duplicates=0 []",
+      "ok": true
+    },
+    {
+      "check": "schema",
+      "message": "problems=0 sample=[]",
+      "ok": true
+    },
+    {
+      "check": "anchors",
+      "message": "bad=0 sample=[]",
+      "ok": true
+    },
+    {
+      "check": "non_pass_preservation",
+      "message": "original=57 reconciled=57 missing=0 extra=0 unpreserved=0 verdict_changed=0",
+      "ok": true
+    },
+    {
+      "check": "denominator_consistency",
+      "message": "recomputed assigned=10017 completed=10017 aux=29 rows=10064; mismatches=[]",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "ok": true,
+  "summary": {
+    "assigned_total": 10017,
+    "attempt01_rows": 9652,
+    "attempt02_rows": 412,
+    "auxiliary": 29,
+    "completed_total": 10017,
+    "effective_evidence_rows": 10064,
+    "failures": 0,
+    "non_pass_reconciled": 57
+  }
+}
