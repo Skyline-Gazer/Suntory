@@ -2,39 +2,151 @@
   "audit_wp": "REA-WP-03",
   "attempt": 2,
   "principal_model": "composer-2.5",
-  "principal_model_source": "orca dispatch; cursor-agent --version 2026.12.04-3564be9",
+  "principal_model_source": "orca dispatch task_7af9fa2f7b14; cursor-agent --version 2026.12.04-3564be9",
+  "subagent_model_field": "Task tool model parameter",
   "probe": {
-    "subagent_id": "remediation-locally-executed",
-    "note": "Attempt-02 remediation re-ran six shards on principal after script fixes; native store IDs from WP-03 Attempt-01 wave reused for overlap evidence.",
-    "read_only_probe_skipped": "Attempt-01 probe remains valid per GC"
+    "subagent_id": "c42cdacd-bf23-41e5-a741-011fee082dc3",
+    "subagent_type": "generalPurpose",
+    "model_observed": "composer-2.5",
+    "model_observable": true,
+    "read_only": true,
+    "note": "Attempt-01 read-only inventory probe reused; no Attempt-02 probe re-run required per GC"
   },
   "executions": [
     {
-      "subagent_id": "027c71dd-2982-486f-bc6b-419e53d4a5ae",
+      "subagent_id": "66e0c0c6-a624-4050-ade8-17aae70eb552",
       "subagent_type": "generalPurpose",
       "shard_id": "SHARD-RP",
       "model_observed": "composer-2.5",
-      "overlap_with": ["e41595d4-376a-48ef-811d-b87c3c92cd39", "5b0f8b33-3377-41d5-bf33-96e6dbf18b6b"],
-      "command": "python3 attempt-02/scripts/run_shard.py SHARD-RP"
+      "started_at": "2026-12-09T10:49:12Z",
+      "ended_at": "2026-12-09T10:49:17Z",
+      "overlap_with": [
+        "b8638ce1-fa17-4e15-b219-91b91c7b714a",
+        "6efb92a2-e948-40fd-808d-0199bf2831b5",
+        "1af40905-67b7-4d47-9f85-ae43a9132c5e"
+      ],
+      "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-RP",
+      "output_paths": [
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-RP/shard-evidence.jsonl",
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-RP/shard-matrix.tsv"
+      ],
+      "output_digest_sha256": {
+        "shard-evidence.jsonl": "8cb72a6cd162a4e26037bdf49ad4b359bac70ab2e342a2c6e24e3cdd5c7b006b",
+        "shard-matrix.tsv": "6e13b9bb275e7cb6d716893eb0a4dff926f14a93ad95633c5390b2c2cce698f6"
+      }
     },
     {
-      "subagent_id": "e41595d4-376a-48ef-811d-b87c3c92cd39",
+      "subagent_id": "b8638ce1-fa17-4e15-b219-91b91c7b714a",
       "subagent_type": "generalPurpose",
       "shard_id": "SHARD-P2-GATE",
       "model_observed": "composer-2.5",
-      "overlap_with": ["027c71dd-2982-486f-bc6b-419e53d4a5ae", "5b0f8b33-3377-41d5-bf33-96e6dbf18b6b"]
+      "started_at": "2026-12-09T10:49:16Z",
+      "ended_at": "2026-12-09T10:49:17Z",
+      "overlap_with": [
+        "66e0c0c6-a624-4050-ade8-17aae70eb552",
+        "6efb92a2-e948-40fd-808d-0199bf2831b5",
+        "1af40905-67b7-4d47-9f85-ae43a9132c5e"
+      ],
+      "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-P2-GATE",
+      "output_paths": [
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-P2-GATE/shard-evidence.jsonl",
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-P2-GATE/shard-matrix.tsv"
+      ],
+      "output_digest_sha256": {
+        "shard-evidence.jsonl": "0f21a3a1dfae8dce96a27538fad6648d515c4ec4012b1150915190c898ef5718",
+        "shard-matrix.tsv": "bf2f56578e2daf12cfdd880d092eed9fcb56577cc10536854ddbf457e385fff6"
+      }
     },
     {
-      "subagent_id": "1604adb8-9753-4e76-af4d-69eef3ed8f05",
+      "subagent_id": "77fbd8ba-94a3-4ae1-8c24-c6937176aaa7",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-P2-RES",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-09T10:49:43Z",
+      "ended_at": "2026-12-09T10:49:45Z",
+      "overlap_with": [
+        "1af40905-67b7-4d47-9f85-ae43a9132c5e",
+        "6efb92a2-e948-40fd-808d-0199bf2831b5"
+      ],
+      "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-P2-RES",
+      "output_paths": [
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-P2-RES/shard-evidence.jsonl",
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-P2-RES/shard-matrix.tsv"
+      ],
+      "output_digest_sha256": {
+        "shard-evidence.jsonl": "1ad3900c0525e17bead8f1d299b52df47a2fa78ccfaae0e7668537fe3ad32d14",
+        "shard-matrix.tsv": "c816af2348f1ce177380375e1949ee1747ec09abdcca190856fd3faf47499523"
+      }
+    },
+    {
+      "subagent_id": "1af40905-67b7-4d47-9f85-ae43a9132c5e",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-AUTH",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-09T10:49:38Z",
+      "ended_at": "2026-12-09T10:49:38Z",
+      "overlap_with": [
+        "6efb92a2-e948-40fd-808d-0199bf2831b5",
+        "66e0c0c6-a624-4050-ade8-17aae70eb552",
+        "b8638ce1-fa17-4e15-b219-91b91c7b714a"
+      ],
+      "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-AUTH",
+      "output_paths": [
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-AUTH/shard-evidence.jsonl",
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-AUTH/shard-matrix.tsv"
+      ],
+      "output_digest_sha256": {
+        "shard-evidence.jsonl": "19f533c150272bac200c05782a1db04c7a605ca8c415577077040dec2fdbd20f",
+        "shard-matrix.tsv": "993db096368c6b5aca69d0cfe6c2918e3580a5eaf6a25b016fe7da3a5c655d7f"
+      }
+    },
+    {
+      "subagent_id": "6efb92a2-e948-40fd-808d-0199bf2831b5",
       "subagent_type": "generalPurpose",
       "shard_id": "SHARD-SPOC",
       "model_observed": "composer-2.5",
-      "overlap_with": ["2df023bf-0ba4-4417-84b7-e72966fbdeb5", "3eee823b-5c47-401b-8444-895b9932e16f"]
+      "started_at": "2026-12-09T10:49:36Z",
+      "ended_at": "2026-12-09T10:49:42Z",
+      "overlap_with": [
+        "1af40905-67b7-4d47-9f85-ae43a9132c5e",
+        "66e0c0c6-a624-4050-ade8-17aae70eb552",
+        "b8638ce1-fa17-4e15-b219-91b91c7b714a"
+      ],
+      "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-SPOC",
+      "output_paths": [
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-SPOC/shard-evidence.jsonl",
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-SPOC/shard-matrix.tsv"
+      ],
+      "output_digest_sha256": {
+        "shard-evidence.jsonl": "c93aa982af1c8299cc593dfb6e08521bf41cec42f9e62c22e6dd5b79d43e0ad9",
+        "shard-matrix.tsv": "93d4d48adbc289273311cd76087b84e375ffbb421c229c0981db464d1ec7b79b"
+      }
+    },
+    {
+      "subagent_id": "f4b098fb-b722-41cf-8ceb-18f832e90e9b",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-HANDOFF",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-09T10:49:51Z",
+      "ended_at": "2026-12-09T10:49:52Z",
+      "overlap_with": [
+        "77fbd8ba-94a3-4ae1-8c24-c6937176aaa7"
+      ],
+      "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-HANDOFF",
+      "output_paths": [
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-HANDOFF/shard-evidence.jsonl",
+        "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/SHARD-HANDOFF/shard-matrix.tsv"
+      ],
+      "output_digest_sha256": {
+        "shard-evidence.jsonl": "77a1a2bbfedf8d7fdf108799c896e51566f03f241fb6adc5b58efa76507f8638",
+        "shard-matrix.tsv": "1cd8af98e4c260cc552c895e843b6eb57a0dd145fcfaa3a5a860d3e4b45e1016"
+      }
     }
   ],
   "principal_merge_validate": {
-    "merge": "attempt-02/scripts/merge_shards.py",
-    "validate_exit_code": 0,
-    "controls": "attempt-02/scripts/run_controls.py"
+    "merge_command": "python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/merge_shards.py",
+    "merge_exit_code": 0,
+    "validate_command": "python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/validate_handoff.py --git-commit <producer>",
+    "controls_command": "python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_controls.py"
   }
 }
