@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "case": "untampered",
+      "exit_code": 0,
+      "result": {
+        "failures": 0,
+        "ok": true
+      }
+    },
+    {
+      "case": "tamper_manifest_digest",
+      "exit_code": 1,
+      "result": {
+        "failures": 1,
+        "ok": false
+      }
+    },
+    {
+      "case": "truncate_shard_evidence",
+      "exit_code": 1,
+      "result": {
+        "ok": false,
+        "parse_error": ""
+      }
+    },
+    {
+      "case": "duplicate_evidence_id",
+      "exit_code": 1,
+      "result": {
+        "failures": 3,
+        "ok": false
+      }
+    },
+    {
+      "case": "missing_artifact",
+      "exit_code": 1,
+      "result": {
+        "failures": 1,
+        "ok": false
+      }
+    },
+    {
+      "case": "coverage_mismatch",
+      "exit_code": 1,
+      "result": {
+        "failures": 1,
+        "ok": false
+      }
+    },
+    {
+      "case": "delta_dangling_evidence_id",
+      "exit_code": 1,
+      "result": {
+        "failures": 3,
+        "ok": false
+      }
+    },
+    {
+      "case": "observed_line_count_only",
+      "exit_code": 1,
+      "result": {
+        "failures": 3,
+        "ok": false
+      }
+    }
+  ],
+  "negative_controls_nonzero": true,
+  "results_digest": "f28d10ad167cce58cd39151577a9ebf083f766d15a11f08935b8ea403f33a1d6",
+  "untampered_exit_0": true
+}

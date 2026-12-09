@@ -1,0 +1,93 @@
+{
+  "timestamp": "2026-12-09T16:45:57+0800",
+  "level": "CRITICAL",
+  "root": {
+    "ok": true,
+    "path": "/home/ian",
+    "total_bytes": 126493868032,
+    "used_bytes": 109066899456,
+    "avail_bytes": 16765980672,
+    "used_pct": 86.68,
+    "inodes_total": 7864320,
+    "inodes_used": 2966309,
+    "inodes_avail": 4898011,
+    "inodes_pct": 37.72,
+    "quota": {
+      "supported": false,
+      "quota_status": "NOT_APPLICABLE",
+      "reason": "MOUNT_NO_USRQUOTA",
+      "quota_pct": null,
+      "block_quota_pct": null,
+      "inode_quota_pct": null
+    },
+    "quota_status": "NOT_APPLICABLE",
+    "quota_pct": null,
+    "write_probe": {
+      "writable": true,
+      "status": "OK",
+      "errno": 0,
+      "errno_kind": "NONE",
+      "cleanup_ok": true,
+      "cleanup_error": ""
+    },
+    "write_probe_status": "OK",
+    "status": "THRESHOLD_WARN",
+    "level": "WARN"
+  },
+  "tmp": {
+    "ok": true,
+    "path": "/tmp",
+    "total_bytes": 16824733696,
+    "used_bytes": 12962181120,
+    "avail_bytes": 3862552576,
+    "used_pct": 77.04,
+    "inodes_total": 1048576,
+    "inodes_used": 722008,
+    "inodes_avail": 326568,
+    "inodes_pct": 68.86,
+    "quota": {
+      "supported": true,
+      "quota_status": "MEASURED",
+      "reason": "OK",
+      "curspace_bytes": 12962181120,
+      "bhardlimit_bytes": 13459786752,
+      "bsoftlimit_bytes": 13459786752,
+      "curinodes": 721975,
+      "ihardlimit": 0,
+      "isoftlimit": 0,
+      "block_quota_pct": 96.3,
+      "inode_quota_pct": 0.0,
+      "quota_pct": 96.3
+    },
+    "quota_status": "MEASURED",
+    "quota_pct": 96.3,
+    "write_probe": {
+      "writable": true,
+      "status": "OK",
+      "errno": 0,
+      "errno_kind": "NONE",
+      "cleanup_ok": true,
+      "cleanup_error": ""
+    },
+    "write_probe_status": "OK",
+    "status": "THRESHOLD_QUOTA_CRITICAL",
+    "level": "CRITICAL"
+  },
+  "notify": true,
+  "alert_min_interval_sec": 1800,
+  "log_retention": {
+    "disk_log_bytes": 213581,
+    "soft_cap_bytes": 10485760,
+    "exceeds_soft_cap": false,
+    "policy": "ADVISORY_ONLY_NO_AUTO_DELETE"
+  },
+  "alert": {
+    "event": "ALERT_SUPPRESSED_DEDUPE",
+    "previous_level": "CRITICAL",
+    "channels": [
+      "journal"
+    ],
+    "notify_result": "SKIPPED",
+    "state_write_error": null
+  }
+}
