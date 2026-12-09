@@ -35,6 +35,8 @@ WP01_ISSUE_COMMENTS = os.path.join(
 	REPO_ROOT,
 	"docs/audit/retrospective-2026-12/wp-01/attempt-02/raw/api-issue-comments.jsonl",
 )
+WP01_ISSUE_COMMENTS_REL = "docs/audit/retrospective-2026-12/wp-01/attempt-02/raw/api-issue-comments.jsonl"
+FROZEN_WP01_HANDOFF_COMMIT = "c6065984489456d3901028f0a256385adc7509c7"
 
 GIT_PREFIX = "docs/audit/retrospective-2026-12/wp-03/attempt-02"
 ORCA_SESSION = "orca_session_id:97dc68b2-258d-41a3-bf0f-a804d74daa05"

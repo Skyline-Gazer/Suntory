@@ -28,7 +28,18 @@ from attempt02_config import (  # noqa: E402
 	RESEARCH_BRIEF_SHA,
 	ROUND2_CLOSEOUT_SHA,
 )
-from git_anchor import JSONL_RANGE_RE, path_exists_at, quote_in_jsonl_range, quote_in_range  # noqa: E402
+from attempt02_config import FROZEN_WP01_HANDOFF_COMMIT  # noqa: E402
+from git_anchor import (  # noqa: E402
+	GITHUB_COMMENT_URL_RE,
+	JSONL_RANGE_RE,
+	claim_quote_in_jsonl_range,
+	frozen_wp01_bytes_at_validation,
+	frozen_wp01_pin_bytes,
+	html_url_for_jsonl_range,
+	path_exists_at,
+	quote_in_jsonl_range,
+	quote_in_range,
+)
 
 LINE_RANGE_RE = re.compile(r"^(\d+-\d+|jsonl-\d+-\d+)$")
 COMMIT_REF_RE = re.compile(r"(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])")
@@ -213,10 +224,15 @@ def validate(root: str, git_commit: str | None) -> dict:
 			path_ok = False
 			continue
 		if commit == "frozen-wp01-cutoff":
-			full = os.path.join(REPO_ROOT, path)
-			if not os.path.isfile(full):
-				fail(res, "source_path_resolves", f"{row['stable_id']}: missing {path}")
-				path_ok = False
+			if git_commit:
+				if not path_exists_at(commit, path, at_git=git_commit):
+					fail(res, "source_path_resolves", f"{row['stable_id']}: missing {git_commit}:{path}")
+					path_ok = False
+			else:
+				full = os.path.join(REPO_ROOT, path)
+				if not os.path.isfile(full):
+					fail(res, "source_path_resolves", f"{row['stable_id']}: missing {path}")
+					path_ok = False
 		elif commit:
 			if not path_exists_at(commit, path):
 				fail(res, "source_path_resolves", f"{row['stable_id']}: {commit}:{path}")
@@ -234,12 +250,12 @@ def validate(root: str, git_commit: str | None) -> dict:
 			continue
 		try:
 			if re.match(r"^\d+-\d+$", lr):
-				if not quote_in_range(commit, path, lr, quote):
+				if not quote_in_range(commit, path, lr, quote, at_git=git_commit):
 					bad_anchor.append(row["stable_id"])
 			elif JSONL_RANGE_RE.match(lr):
 				if not path.endswith(".jsonl"):
 					bad_anchor.append(row["stable_id"])
-				elif not quote_in_jsonl_range(commit, path, lr, quote):
+				elif not quote_in_jsonl_range(commit, path, lr, quote, at_git=git_commit):
 					bad_anchor.append(row["stable_id"])
 		except (subprocess.CalledProcessError, OSError, FileNotFoundError):
 			bad_anchor.append(row["stable_id"])
@@ -247,6 +263,63 @@ def validate(root: str, git_commit: str | None) -> dict:
 		fail(res, "anchor_quote_in_range", f"{len(bad_anchor)} rows e.g. {bad_anchor[0]}")
 	else:
 		ok(res, "anchor_quote_in_range")
+
+	bad_source_ref: list[str] = []
+	for row in rows:
+		lr = row.get("evidence_line_range") or ""
+		if not JSONL_RANGE_RE.match(lr):
+			continue
+		commit = row.get("evidence_commit_sha") or ""
+		path = row.get("evidence_path") or ""
+		ref = row.get("source_ref") or ""
+		expected = html_url_for_jsonl_range(commit, path, lr, at_git=git_commit)
+		if expected is None or not GITHUB_COMMENT_URL_RE.match(ref) or ref != expected:
+			bad_source_ref.append(row["stable_id"])
+	if bad_source_ref:
+		fail(res, "source_ref_matches_record", f"{len(bad_source_ref)} rows e.g. {bad_source_ref[0]}")
+	else:
+		ok(res, "source_ref_matches_record")
+
+	if git_commit:
+		frozen_paths = {
+			row.get("evidence_path")
+			for row in rows
+			if row.get("evidence_commit_sha") == "frozen-wp01-cutoff" and row.get("evidence_path")
+		}
+		frozen_bad: list[str] = []
+		for fpath in sorted(frozen_paths):
+			try:
+				pin = frozen_wp01_pin_bytes(fpath)
+				at_val = frozen_wp01_bytes_at_validation(fpath, git_commit)
+			except (subprocess.CalledProcessError, OSError):
+				frozen_bad.append(fpath)
+				continue
+			if sha256_bytes(at_val) != sha256_bytes(pin):
+				frozen_bad.append(fpath)
+		if frozen_bad:
+			fail(res, "frozen_wp01_blob_unchanged", ";".join(frozen_bad[:3]))
+		else:
+			ok(res, "frozen_wp01_blob_unchanged", f"pin={FROZEN_WP01_HANDOFF_COMMIT[:7]} paths={len(frozen_paths)}")
+	else:
+		ok(res, "frozen_wp01_blob_unchanged", "skipped without --git-commit")
+
+	bad_claim: list[str] = []
+	for row in rows:
+		lr = row.get("evidence_line_range") or ""
+		if not JSONL_RANGE_RE.match(lr):
+			continue
+		commit = row.get("evidence_commit_sha") or ""
+		path = row.get("evidence_path") or ""
+		cq = row.get("claim_quote") or ""
+		if not cq:
+			bad_claim.append(row["stable_id"])
+			continue
+		if not claim_quote_in_jsonl_range(commit, path, lr, cq, at_git=git_commit):
+			bad_claim.append(row["stable_id"])
+	if bad_claim:
+		fail(res, "claim_quote_in_range", f"{len(bad_claim)} rows e.g. {bad_claim[0]}")
+	else:
+		ok(res, "claim_quote_in_range")
 
 	# Shard merge
 	shards_dir = os.path.join(root, "shards")

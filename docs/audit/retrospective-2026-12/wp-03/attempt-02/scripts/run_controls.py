@@ -31,6 +31,7 @@ def run_one(
 		res = validate(root, git_commit)
 	finally:
 		os.environ.pop("WP03_IN_NEGATIVE_CONTROL", None)
+		os.environ.pop("WP03_NC_FROZEN_WP01_MUTATED", None)
 	fired = [f for f in res["failures"] if f["check"] == expect_check]
 	if fired and stable_detail is not None:
 		detail = stable_detail() if callable(stable_detail) else stable_detail
@@ -380,6 +381,42 @@ def main() -> int:
 			git_commit=producer,
 		),
 	)
+
+	def bad_source_ref(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		for row in rows:
+			if row.get("evidence_line_range", "").startswith("jsonl-"):
+				row["source_ref"] = "https://github.com/Skyline-Gazer/Suntory/issues/15#issuecomment-9999999999"
+				break
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(run_one("nc_source_ref_matches_record", bad_source_ref, "source_ref_matches_record"))
+
+	def bad_frozen_wp01(rroot: str) -> None:
+		os.environ["WP03_NC_FROZEN_WP01_MUTATED"] = "1"
+
+	results.append(
+		run_one(
+			"nc_frozen_wp01_blob_unchanged",
+			bad_frozen_wp01,
+			"frozen_wp01_blob_unchanged",
+			git_commit=producer,
+		),
+	)
+
+	def bad_claim_quote_jsonl(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		for row in rows:
+			if row.get("evidence_line_range", "").startswith("jsonl-"):
+				row["claim_quote"] = "___CLAIM_NOT_IN_JSONL_RECORD_BODY___"
+				break
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(run_one("nc_claim_quote_in_range", bad_claim_quote_jsonl, "claim_quote_in_range"))
 
 	out_path = os.path.join(ATTEMPT02_ROOT, "validation", "controls-results.json")
 	os.makedirs(os.path.dirname(out_path), exist_ok=True)
