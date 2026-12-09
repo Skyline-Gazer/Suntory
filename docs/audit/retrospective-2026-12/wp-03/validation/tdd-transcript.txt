@@ -1,0 +1,18 @@
+REA-WP-03 validate_handoff.py — TDD transcript (R6)
+
+RED (pre-handoff, base 62f8e318, no evidence.jsonl):
+  $ python3 docs/audit/retrospective-2026-12/wp-03/scripts/validate_handoff.py
+  FileNotFoundError: registers/expected-ids.json (expected)
+
+GREEN (after merge_shards.py, same tree):
+  $ python3 docs/audit/retrospective-2026-12/wp-03/scripts/validate_handoff.py --json-out validation.json
+  {"ok": true, "failures": 0}
+
+NEGATIVE (scratch copy — coverage_exact must fail):
+  $ mkdir -p /home/ian/workspace/rea/rea-wp-03-scratch/wp03-ncopy/docs/audit/retrospective-2026-12/wp-03
+  $ cp -a docs/audit/retrospective-2026-12/wp-03/registers docs/audit/retrospective-2026-12/wp-03/evidence.jsonl /home/ian/workspace/rea/rea-wp-03-scratch/wp03-ncopy/docs/audit/retrospective-2026-12/wp-03/
+  $ head -n 1 .../evidence.jsonl >> /tmp/removed (remove one row from copy)
+  $ python3 validate_handoff.py --root .../wp03-ncopy
+  {"ok": false, "failures": 1} check=coverage_exact
+
+Classification: validate_handoff.py — DEMONSTRATED_TDD

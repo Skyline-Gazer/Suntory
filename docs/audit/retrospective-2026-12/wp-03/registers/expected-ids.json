@@ -1,0 +1,798 @@
+{
+  "audit_wp": "REA-WP-03",
+  "register_version": "1.0.0",
+  "denominators": {
+    "R": 11,
+    "P": 12,
+    "G-P11": 40,
+    "P2-RESIDUAL": 112,
+    "P2-POC-MAP": 16,
+    "P2-OD-ICR-REGISTER": 25,
+    "SP-CANONICAL": 12,
+    "SP-REGISTER": 16,
+    "Q": 3,
+    "C": 3,
+    "ICR-OD": 17,
+    "RH": 33,
+    "SEC-R11": 12,
+    "N": 7,
+    "BLK": 15,
+    "TOTAL_COVERAGE_ROWS": 303
+  },
+  "shards": {
+    "SHARD-RP": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "P0",
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11"
+    ],
+    "SHARD-P2-GATE": [
+      "G-P11-01",
+      "G-P11-02",
+      "G-P11-10",
+      "G-P11-11",
+      "G-P11-12",
+      "G-P11-13",
+      "G-P11-14",
+      "G-P11-15",
+      "G-P11-16",
+      "G-P11-17",
+      "G-P11-18",
+      "G-P11-19",
+      "G-P11-20",
+      "G-P11-21",
+      "G-P11-22",
+      "G-P11-23",
+      "G-P11-24",
+      "G-P11-25",
+      "G-P11-30",
+      "G-P11-31",
+      "G-P11-32",
+      "G-P11-33",
+      "G-P11-40",
+      "G-P11-41",
+      "G-P11-42",
+      "G-P11-43",
+      "G-P11-44",
+      "G-P11-45",
+      "G-P11-50",
+      "G-P11-51",
+      "G-P11-52",
+      "G-P11-53",
+      "G-P11-60",
+      "G-P11-61",
+      "G-P11-62",
+      "G-P11-63",
+      "G-P11-64",
+      "G-P11-65",
+      "G-P11-66a",
+      "G-P11-66b",
+      "P2-POC-MAP-Q-FIXTURE",
+      "P2-POC-MAP-Q-PKG",
+      "P2-POC-MAP-Q-SP",
+      "P2-POC-MAP-SP-01",
+      "P2-POC-MAP-SP-02",
+      "P2-POC-MAP-SP-03",
+      "P2-POC-MAP-SP-04",
+      "P2-POC-MAP-SP-05",
+      "P2-POC-MAP-SP-06",
+      "P2-POC-MAP-SP-07-BASE",
+      "P2-POC-MAP-SP-07-INCR",
+      "P2-POC-MAP-SP-08",
+      "P2-POC-MAP-SP-09",
+      "P2-POC-MAP-SP-10",
+      "P2-POC-MAP-SP-11",
+      "P2-POC-MAP-SP-12"
+    ],
+    "SHARD-P2-RES": [
+      "P2-RES-0001",
+      "P2-RES-0002",
+      "P2-RES-0003",
+      "P2-RES-0004",
+      "P2-RES-0005",
+      "P2-RES-0006",
+      "P2-RES-0007",
+      "P2-RES-0008",
+      "P2-RES-0009",
+      "P2-RES-0010",
+      "P2-RES-0011",
+      "P2-RES-0012",
+      "P2-RES-0013",
+      "P2-RES-0014",
+      "P2-RES-0015",
+      "P2-RES-0016",
+      "P2-RES-0017",
+      "P2-RES-0018",
+      "P2-RES-0019",
+      "P2-RES-0020",
+      "P2-RES-0021",
+      "P2-RES-0022",
+      "P2-RES-0023",
+      "P2-RES-0024",
+      "P2-RES-0025",
+      "P2-RES-0026",
+      "P2-RES-0027",
+      "P2-RES-0028",
+      "P2-RES-0029",
+      "P2-RES-0030",
+      "P2-RES-0031",
+      "P2-RES-0032",
+      "P2-RES-0033",
+      "P2-RES-0034",
+      "P2-RES-0035",
+      "P2-RES-0036",
+      "P2-RES-0037",
+      "P2-RES-0038",
+      "P2-RES-0039",
+      "P2-RES-0040",
+      "P2-RES-0041",
+      "P2-RES-0042",
+      "P2-RES-0043",
+      "P2-RES-0044",
+      "P2-RES-0045",
+      "P2-RES-0046",
+      "P2-RES-0047",
+      "P2-RES-0048",
+      "P2-RES-0049",
+      "P2-RES-0050",
+      "P2-RES-0051",
+      "P2-RES-0052",
+      "P2-RES-0053",
+      "P2-RES-0054",
+      "P2-RES-0055",
+      "P2-RES-0056",
+      "P2-RES-0057",
+      "P2-RES-0058",
+      "P2-RES-0059",
+      "P2-RES-0060",
+      "P2-RES-0061",
+      "P2-RES-0062",
+      "P2-RES-0063",
+      "P2-RES-0064",
+      "P2-RES-0065",
+      "P2-RES-0066",
+      "P2-RES-0067",
+      "P2-RES-0068",
+      "P2-RES-0069",
+      "P2-RES-0070",
+      "P2-RES-0071",
+      "P2-RES-0072",
+      "P2-RES-0073",
+      "P2-RES-0074",
+      "P2-RES-0075",
+      "P2-RES-0076",
+      "P2-RES-0077",
+      "P2-RES-0078",
+      "P2-RES-0079",
+      "P2-RES-0080",
+      "P2-RES-0081",
+      "P2-RES-0082",
+      "P2-RES-0083",
+      "P2-RES-0084",
+      "P2-RES-0085",
+      "P2-RES-0086",
+      "P2-RES-0087",
+      "P2-RES-0088",
+      "P2-RES-0089",
+      "P2-RES-0090",
+      "P2-RES-0091",
+      "P2-RES-0092",
+      "P2-RES-0093",
+      "P2-RES-0094",
+      "P2-RES-0095",
+      "P2-RES-0096",
+      "P2-RES-0097",
+      "P2-RES-0098",
+      "P2-RES-0099",
+      "P2-RES-0100",
+      "P2-RES-0101",
+      "P2-RES-0102",
+      "P2-RES-0103",
+      "P2-RES-0104",
+      "P2-RES-0105",
+      "P2-RES-0106",
+      "P2-RES-0107",
+      "P2-RES-0108",
+      "P2-RES-0109",
+      "P2-RES-0110",
+      "P2-RES-0111",
+      "P2-RES-0112"
+    ],
+    "SHARD-SPOC": [
+      "C1",
+      "C2",
+      "C3",
+      "Q-FIXTURE",
+      "Q-PKG",
+      "Q-SP",
+      "SP-01",
+      "SP-02",
+      "SP-03",
+      "SP-04",
+      "SP-05",
+      "SP-06",
+      "SP-07",
+      "SP-07-BASE",
+      "SP-07-INCR",
+      "SP-08",
+      "SP-09",
+      "SP-10",
+      "SP-11",
+      "SP-12"
+    ],
+    "SHARD-AUTH": [
+      "OD-01",
+      "OD-02",
+      "OD-03",
+      "OD-04",
+      "OD-05",
+      "OD-06",
+      "OD-07",
+      "OD-08",
+      "ICR-OD-01",
+      "ICR-OD-02",
+      "ICR-OD-03",
+      "ICR-OD-04",
+      "ICR-OD-05",
+      "ICR-OD-06",
+      "ICR-OD-07",
+      "ICR-OD-08",
+      "ICR-OD-09",
+      "ICR-OD-10",
+      "ICR-OD-11",
+      "ICR-OD-12",
+      "ICR-OD-13",
+      "ICR-OD-14",
+      "ICR-OD-15",
+      "ICR-OD-16",
+      "ICR-OD-17"
+    ],
+    "SHARD-HANDOFF": [
+      "RH-01",
+      "RH-02",
+      "RH-03",
+      "RH-04",
+      "RH-05",
+      "RH-06",
+      "RH-07",
+      "RH-08",
+      "RH-09",
+      "RH-10",
+      "RH-11",
+      "RH-12",
+      "RH-13",
+      "RH-14",
+      "RH-15",
+      "RH-16",
+      "RH-17",
+      "RH-18",
+      "RH-19",
+      "RH-20",
+      "RH-21",
+      "RH-22",
+      "RH-23",
+      "RH-24",
+      "RH-25",
+      "RH-26",
+      "RH-27",
+      "RH-28",
+      "RH-29",
+      "RH-30",
+      "RH-31",
+      "RH-32",
+      "RH-33",
+      "SEC-R11-01",
+      "SEC-R11-02",
+      "SEC-R11-03",
+      "SEC-R11-04",
+      "SEC-R11-06",
+      "SEC-R11-07",
+      "SEC-R11-08",
+      "SEC-R11-11",
+      "SEC-R11-12",
+      "SEC-R11-13",
+      "SEC-R11-15",
+      "SEC-R11-16",
+      "N1",
+      "N2",
+      "N3",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "BLK-01",
+      "BLK-02",
+      "BLK-03",
+      "BLK-04",
+      "BLK-05",
+      "BLK-06",
+      "BLK-07",
+      "BLK-08",
+      "BLK-09a",
+      "BLK-09b",
+      "BLK-10",
+      "BLK-11",
+      "BLK-12",
+      "BLK-13",
+      "BLK-14"
+    ]
+  },
+  "input_digests": {
+    "wp01_decision_inventory_sha256": "705d5e2b4078a5cafefd727b47a005bf7cfaaf6edfd48e275d2492a13eb1fb8e",
+    "p2_security_gate_blob": "7c116d115603663cb837497597c6662f6ea0f195",
+    "p2_residual_handoff_blob": "972f9ea2dc7557e0b4d6b0cc7b9ee1afc549049b",
+    "p2_shared_poc_mapping_blob": "3412e6d2ca00a3e539e0c7d0764bfd49c1c0550e",
+    "p2_icr_decision_blob": "92b309ba7b74ae7b11e8101597f5b4581a91200c",
+    "p4_shared_poc_register_blob": "d4c42199b2be09f4dd9aa38de641a9fed2160b1c",
+    "round2_blk_ledger_blob": "874e107b7c7edc0b472423205aa3f81cc54138f2"
+  },
+  "p2_residual_row_map": {
+    "P2-RES-0001": {
+      "residual_id": "RH-01",
+      "source_row": 2
+    },
+    "P2-RES-0002": {
+      "residual_id": "RH-02",
+      "source_row": 3
+    },
+    "P2-RES-0003": {
+      "residual_id": "RH-03",
+      "source_row": 4
+    },
+    "P2-RES-0004": {
+      "residual_id": "RH-04",
+      "source_row": 5
+    },
+    "P2-RES-0005": {
+      "residual_id": "RH-05",
+      "source_row": 6
+    },
+    "P2-RES-0006": {
+      "residual_id": "RH-06",
+      "source_row": 7
+    },
+    "P2-RES-0007": {
+      "residual_id": "RH-07",
+      "source_row": 8
+    },
+    "P2-RES-0008": {
+      "residual_id": "RH-08",
+      "source_row": 9
+    },
+    "P2-RES-0009": {
+      "residual_id": "RH-09",
+      "source_row": 10
+    },
+    "P2-RES-0010": {
+      "residual_id": "RH-10",
+      "source_row": 11
+    },
+    "P2-RES-0011": {
+      "residual_id": "RH-11",
+      "source_row": 12
+    },
+    "P2-RES-0012": {
+      "residual_id": "RH-12",
+      "source_row": 13
+    },
+    "P2-RES-0013": {
+      "residual_id": "RH-13",
+      "source_row": 14
+    },
+    "P2-RES-0014": {
+      "residual_id": "RH-14",
+      "source_row": 15
+    },
+    "P2-RES-0015": {
+      "residual_id": "RH-15",
+      "source_row": 16
+    },
+    "P2-RES-0016": {
+      "residual_id": "RH-16",
+      "source_row": 17
+    },
+    "P2-RES-0017": {
+      "residual_id": "RH-17",
+      "source_row": 18
+    },
+    "P2-RES-0018": {
+      "residual_id": "RH-18",
+      "source_row": 19
+    },
+    "P2-RES-0019": {
+      "residual_id": "RH-19",
+      "source_row": 20
+    },
+    "P2-RES-0020": {
+      "residual_id": "RH-20",
+      "source_row": 21
+    },
+    "P2-RES-0021": {
+      "residual_id": "RH-21",
+      "source_row": 22
+    },
+    "P2-RES-0022": {
+      "residual_id": "RH-22",
+      "source_row": 23
+    },
+    "P2-RES-0023": {
+      "residual_id": "RH-23",
+      "source_row": 24
+    },
+    "P2-RES-0024": {
+      "residual_id": "RH-24",
+      "source_row": 25
+    },
+    "P2-RES-0025": {
+      "residual_id": "RH-25",
+      "source_row": 26
+    },
+    "P2-RES-0026": {
+      "residual_id": "RH-26",
+      "source_row": 27
+    },
+    "P2-RES-0027": {
+      "residual_id": "RH-27",
+      "source_row": 28
+    },
+    "P2-RES-0028": {
+      "residual_id": "RH-28",
+      "source_row": 29
+    },
+    "P2-RES-0029": {
+      "residual_id": "RH-29",
+      "source_row": 30
+    },
+    "P2-RES-0030": {
+      "residual_id": "RH-30",
+      "source_row": 31
+    },
+    "P2-RES-0031": {
+      "residual_id": "RH-31",
+      "source_row": 32
+    },
+    "P2-RES-0032": {
+      "residual_id": "RH-32",
+      "source_row": 33
+    },
+    "P2-RES-0033": {
+      "residual_id": "RH-33",
+      "source_row": 34
+    },
+    "P2-RES-0034": {
+      "residual_id": "RH-33.5",
+      "source_row": 35
+    },
+    "P2-RES-0035": {
+      "residual_id": "SEC-R11-01",
+      "source_row": 36
+    },
+    "P2-RES-0036": {
+      "residual_id": "SEC-R11-02",
+      "source_row": 37
+    },
+    "P2-RES-0037": {
+      "residual_id": "SEC-R11-03",
+      "source_row": 38
+    },
+    "P2-RES-0038": {
+      "residual_id": "SEC-R11-04",
+      "source_row": 39
+    },
+    "P2-RES-0039": {
+      "residual_id": "SEC-R11-05a",
+      "source_row": 40
+    },
+    "P2-RES-0040": {
+      "residual_id": "SEC-R11-05b",
+      "source_row": 41
+    },
+    "P2-RES-0041": {
+      "residual_id": "SEC-R11-05c",
+      "source_row": 42
+    },
+    "P2-RES-0042": {
+      "residual_id": "SEC-R11-06",
+      "source_row": 43
+    },
+    "P2-RES-0043": {
+      "residual_id": "SEC-R11-07",
+      "source_row": 44
+    },
+    "P2-RES-0044": {
+      "residual_id": "SEC-R11-08",
+      "source_row": 45
+    },
+    "P2-RES-0045": {
+      "residual_id": "SEC-R11-08b",
+      "source_row": 46
+    },
+    "P2-RES-0046": {
+      "residual_id": "SEC-R11-08c",
+      "source_row": 47
+    },
+    "P2-RES-0047": {
+      "residual_id": "SEC-R11-08d",
+      "source_row": 48
+    },
+    "P2-RES-0048": {
+      "residual_id": "SEC-R11-08e",
+      "source_row": 49
+    },
+    "P2-RES-0049": {
+      "residual_id": "SEC-R11-10a",
+      "source_row": 50
+    },
+    "P2-RES-0050": {
+      "residual_id": "SEC-R11-10b",
+      "source_row": 51
+    },
+    "P2-RES-0051": {
+      "residual_id": "SEC-R11-10c",
+      "source_row": 52
+    },
+    "P2-RES-0052": {
+      "residual_id": "SEC-R11-10d",
+      "source_row": 53
+    },
+    "P2-RES-0053": {
+      "residual_id": "SEC-R11-10e",
+      "source_row": 54
+    },
+    "P2-RES-0054": {
+      "residual_id": "SEC-R11-11",
+      "source_row": 55
+    },
+    "P2-RES-0055": {
+      "residual_id": "SEC-R11-11b",
+      "source_row": 56
+    },
+    "P2-RES-0056": {
+      "residual_id": "SEC-R11-11c",
+      "source_row": 57
+    },
+    "P2-RES-0057": {
+      "residual_id": "SEC-R11-12",
+      "source_row": 58
+    },
+    "P2-RES-0058": {
+      "residual_id": "SEC-R11-12b",
+      "source_row": 59
+    },
+    "P2-RES-0059": {
+      "residual_id": "SEC-R11-12c",
+      "source_row": 60
+    },
+    "P2-RES-0060": {
+      "residual_id": "SEC-R11-12d",
+      "source_row": 61
+    },
+    "P2-RES-0061": {
+      "residual_id": "SEC-R11-13",
+      "source_row": 62
+    },
+    "P2-RES-0062": {
+      "residual_id": "SEC-R11-14",
+      "source_row": 63
+    },
+    "P2-RES-0063": {
+      "residual_id": "SEC-R11-14b",
+      "source_row": 64
+    },
+    "P2-RES-0064": {
+      "residual_id": "SEC-R11-14c",
+      "source_row": 65
+    },
+    "P2-RES-0065": {
+      "residual_id": "SEC-R11-14d",
+      "source_row": 66
+    },
+    "P2-RES-0066": {
+      "residual_id": "SEC-R11-15",
+      "source_row": 67
+    },
+    "P2-RES-0067": {
+      "residual_id": "SEC-R11-16",
+      "source_row": 68
+    },
+    "P2-RES-0068": {
+      "residual_id": "SEC-R11-T1",
+      "source_row": 69
+    },
+    "P2-RES-0069": {
+      "residual_id": "SEC-R11-T2",
+      "source_row": 70
+    },
+    "P2-RES-0070": {
+      "residual_id": "C-01",
+      "source_row": 71
+    },
+    "P2-RES-0071": {
+      "residual_id": "C-02",
+      "source_row": 72
+    },
+    "P2-RES-0072": {
+      "residual_id": "C-03",
+      "source_row": 73
+    },
+    "P2-RES-0073": {
+      "residual_id": "C-04",
+      "source_row": 74
+    },
+    "P2-RES-0074": {
+      "residual_id": "C-05",
+      "source_row": 75
+    },
+    "P2-RES-0075": {
+      "residual_id": "C-06",
+      "source_row": 76
+    },
+    "P2-RES-0076": {
+      "residual_id": "C-07",
+      "source_row": 77
+    },
+    "P2-RES-0077": {
+      "residual_id": "C-08",
+      "source_row": 78
+    },
+    "P2-RES-0078": {
+      "residual_id": "OD-01",
+      "source_row": 79
+    },
+    "P2-RES-0079": {
+      "residual_id": "OD-02",
+      "source_row": 80
+    },
+    "P2-RES-0080": {
+      "residual_id": "OD-03",
+      "source_row": 81
+    },
+    "P2-RES-0081": {
+      "residual_id": "OD-04",
+      "source_row": 82
+    },
+    "P2-RES-0082": {
+      "residual_id": "OD-05",
+      "source_row": 83
+    },
+    "P2-RES-0083": {
+      "residual_id": "OD-06",
+      "source_row": 84
+    },
+    "P2-RES-0084": {
+      "residual_id": "OD-07",
+      "source_row": 85
+    },
+    "P2-RES-0085": {
+      "residual_id": "OD-08",
+      "source_row": 86
+    },
+    "P2-RES-0086": {
+      "residual_id": "E1",
+      "source_row": 87
+    },
+    "P2-RES-0087": {
+      "residual_id": "E2",
+      "source_row": 88
+    },
+    "P2-RES-0088": {
+      "residual_id": "E3",
+      "source_row": 89
+    },
+    "P2-RES-0089": {
+      "residual_id": "E4",
+      "source_row": 90
+    },
+    "P2-RES-0090": {
+      "residual_id": "E5",
+      "source_row": 91
+    },
+    "P2-RES-0091": {
+      "residual_id": "E6",
+      "source_row": 92
+    },
+    "P2-RES-0092": {
+      "residual_id": "E7",
+      "source_row": 93
+    },
+    "P2-RES-0093": {
+      "residual_id": "E8",
+      "source_row": 94
+    },
+    "P2-RES-0094": {
+      "residual_id": "E9",
+      "source_row": 95
+    },
+    "P2-RES-0095": {
+      "residual_id": "B1",
+      "source_row": 96
+    },
+    "P2-RES-0096": {
+      "residual_id": "B2",
+      "source_row": 97
+    },
+    "P2-RES-0097": {
+      "residual_id": "B3",
+      "source_row": 98
+    },
+    "P2-RES-0098": {
+      "residual_id": "B4",
+      "source_row": 99
+    },
+    "P2-RES-0099": {
+      "residual_id": "B5",
+      "source_row": 100
+    },
+    "P2-RES-0100": {
+      "residual_id": "B6",
+      "source_row": 101
+    },
+    "P2-RES-0101": {
+      "residual_id": "B7",
+      "source_row": 102
+    },
+    "P2-RES-0102": {
+      "residual_id": "B8",
+      "source_row": 103
+    },
+    "P2-RES-0103": {
+      "residual_id": "G3-U1",
+      "source_row": 104
+    },
+    "P2-RES-0104": {
+      "residual_id": "G3-U2",
+      "source_row": 105
+    },
+    "P2-RES-0105": {
+      "residual_id": "G3-U3",
+      "source_row": 106
+    },
+    "P2-RES-0106": {
+      "residual_id": "G3-U4",
+      "source_row": 107
+    },
+    "P2-RES-0107": {
+      "residual_id": "G3-U5",
+      "source_row": 108
+    },
+    "P2-RES-0108": {
+      "residual_id": "G3-U6",
+      "source_row": 109
+    },
+    "P2-RES-0109": {
+      "residual_id": "G3-U7",
+      "source_row": 110
+    },
+    "P2-RES-0110": {
+      "residual_id": "G3-U8",
+      "source_row": 111
+    },
+    "P2-RES-0111": {
+      "residual_id": "G3-U9",
+      "source_row": 112
+    },
+    "P2-RES-0112": {
+      "residual_id": "G3-U10",
+      "source_row": 113
+    }
+  }
+}
