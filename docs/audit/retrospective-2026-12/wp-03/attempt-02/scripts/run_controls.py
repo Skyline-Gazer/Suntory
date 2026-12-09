@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Negative controls for validate_handoff checks (Attempt-02)."""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(__file__))
+from attempt02_config import ATTEMPT02_ROOT, REPO_ROOT  # noqa: E402
+from validate_handoff import validate  # noqa: E402
+
+
+def run_one(
+	name: str,
+	mutate,
+	expect_check: str,
+	git_commit: str | None = None,
+) -> dict:
+	tmp = tempfile.mkdtemp(prefix="wp03-nc-")
+	root = os.path.join(tmp, "attempt-02")
+	shutil.copytree(ATTEMPT02_ROOT, root)
+	mutate(root)
+	res = validate(root, git_commit)
+	fired = [f for f in res["failures"] if f["check"] == expect_check]
+	return {
+		"control": name,
+		"expect_check": expect_check,
+		"fired": bool(fired),
+		"detail": fired[0]["message"] if fired else [f["message"] for f in res["failures"][:3]],
+	}
+
+
+def producer_commit_for_controls() -> str:
+	"""Attempt-02 producer commit whose blobs back digest checks (HEAD when atop prior handoff pair)."""
+	prefix = "docs/audit/retrospective-2026-12/wp-03/attempt-02"
+	head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True).strip()
+	subject = subprocess.check_output(
+		["git", "log", "-1", "--format=%s", head],
+		cwd=REPO_ROOT,
+		text=True,
+	)
+	if "handoff-commit" in subject:
+		return subprocess.check_output(["git", "rev-parse", f"{head}^"], cwd=REPO_ROOT, text=True).strip()
+
+	handoff_tip = subprocess.check_output(
+		["git", "log", "-1", "--format=%H", "--", f"{prefix}/handoff-commit.json"],
+		cwd=REPO_ROOT,
+		text=True,
+	).strip()
+	if handoff_tip:
+		prior_producer = subprocess.check_output(
+			["git", "rev-parse", f"{handoff_tip}^"],
+			cwd=REPO_ROOT,
+			text=True,
+		).strip()
+		if (
+			subprocess.run(
+				["git", "merge-base", "--is-ancestor", prior_producer, head],
+				cwd=REPO_ROOT,
+			).returncode == 0
+			and head != handoff_tip
+		):
+			touches = subprocess.check_output(
+				["git", "diff-tree", "--no-commit-id", "--name-only", "-r", head],
+				cwd=REPO_ROOT,
+				text=True,
+			)
+			if touches.strip().startswith(prefix):
+				return head
+		return prior_producer
+	return head
+
+
+def main() -> int:
+	producer = producer_commit_for_controls()
+	results: list[dict] = []
+
+	def drop_row(rroot: str) -> None:
+		lines = open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8").readlines()
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			f.writelines(lines[1:])
+
+	results.append(run_one("nc_coverage_exact_drop_row", drop_row, "coverage_exact"))
+
+	def dup_sid(rroot: str) -> None:
+		lines = open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8").readlines()
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			f.writelines(lines)
+			f.write(lines[0])
+
+	results.append(run_one("nc_duplicate_stable_id", dup_sid, "duplicate_stable_id"))
+
+	def dup_eid(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		rows[1]["evidence_id"] = rows[0]["evidence_id"]
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(run_one("nc_duplicate_evidence_id", dup_eid, "duplicate_evidence_id"))
+
+	def rm_manifest(rroot: str) -> None:
+		os.remove(os.path.join(rroot, "manifest.json"))
+
+	results.append(run_one("nc_manifest_present", rm_manifest, "manifest_present"))
+
+	def clear_findings(rroot: str) -> None:
+		m = json.load(open(os.path.join(rroot, "manifest.json"), encoding="utf-8"))
+		m["open_findings"] = []
+		json.dump(m, open(os.path.join(rroot, "manifest.json"), "w"), indent=2)
+		open(os.path.join(rroot, "manifest.json"), "a").write("\n")
+
+	results.append(run_one("nc_manifest_open_findings", clear_findings, "manifest_open_findings"))
+
+	def rm_vcounts(rroot: str) -> None:
+		m = json.load(open(os.path.join(rroot, "manifest.json"), encoding="utf-8"))
+		del m["verification_status_counts"]
+		json.dump(m, open(os.path.join(rroot, "manifest.json"), "w"), indent=2)
+		open(os.path.join(rroot, "manifest.json"), "a").write("\n")
+
+	results.append(
+		run_one("nc_manifest_verification_status_counts", rm_vcounts, "manifest_verification_status_counts"),
+	)
+
+	def rm_blockers(rroot: str) -> None:
+		m = json.load(open(os.path.join(rroot, "manifest.json"), encoding="utf-8"))
+		del m["blockers"]
+		json.dump(m, open(os.path.join(rroot, "manifest.json"), "w"), indent=2)
+		open(os.path.join(rroot, "manifest.json"), "a").write("\n")
+
+	results.append(run_one("nc_manifest_blockers", rm_blockers, "manifest_blockers"))
+
+	def shrink_inventory(rroot: str) -> None:
+		m = json.load(open(os.path.join(rroot, "manifest.json"), encoding="utf-8"))
+		m["artifacts"] = m["artifacts"][:5]
+		json.dump(m, open(os.path.join(rroot, "manifest.json"), "w"), indent=2)
+		open(os.path.join(rroot, "manifest.json"), "a").write("\n")
+
+	results.append(run_one("nc_manifest_artifact_inventory", shrink_inventory, "manifest_artifact_inventory"))
+
+	def template_claim(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		rows[0]["claim_quote"] = "Research brief defines scope for R1-X"
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(run_one("nc_claim_quote_template_r", template_claim, "claim_quote_template_r"))
+
+	def many_short_claims(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		for i in range(50):
+			rows[i]["claim_quote"] = "x"
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(run_one("nc_claim_quote_min_length", many_short_claims, "claim_quote_min_length"))
+
+	def all_verified(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		for row in rows:
+			row["verification_status"] = "VERIFIED"
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(run_one("nc_verification_not_all_verified", all_verified, "verification_not_all_verified"))
+
+	def bad_path(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		for row in rows:
+			if row.get("evidence_commit_sha") not in ("", "frozen-wp01-cutoff"):
+				row["evidence_path"] = "docs/analysis/DOES_NOT_EXIST_AT_PIN.md"
+				break
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(run_one("nc_source_path_resolves", bad_path, "source_path_resolves"))
+
+	def bad_line_empty(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		rows[0]["evidence_line_range"] = ""
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(run_one("nc_evidence_line_range_present", bad_line_empty, "evidence_line_range_present"))
+
+	def bad_line_label(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		rows[0]["evidence_line_range"] = "brief-section"
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(run_one("nc_evidence_line_range_numeric", bad_line_label, "evidence_line_range_numeric"))
+
+	def bad_anchor_quote(rroot: str) -> None:
+		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+		for row in rows:
+			if row.get("evidence_commit_sha") and row.get("evidence_line_range", "").startswith(tuple("0123456789")):
+				row["evidence_anchor_quote"] = "___QUOTE_NOT_IN_SOURCE___"
+				break
+		with open(os.path.join(rroot, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for row in rows:
+				f.write(json.dumps(row) + "\n")
+
+	results.append(run_one("nc_anchor_quote_in_range", bad_anchor_quote, "anchor_quote_in_range"))
+
+	def shard_drop(rroot: str) -> None:
+		sp = os.path.join(rroot, "shards", "SHARD-RP", "shard-evidence.jsonl")
+		lines = open(sp, encoding="utf-8").readlines()
+		with open(sp, "w", encoding="utf-8") as f:
+			f.writelines(lines[1:])
+
+	results.append(run_one("nc_shard_merge_consistency", shard_drop, "shard_merge_consistency"))
+
+	def bad_manifest_digest(rroot: str) -> None:
+		m = json.load(open(os.path.join(rroot, "manifest.json"), encoding="utf-8"))
+		if m.get("artifacts"):
+			m["artifacts"][0]["sha256"] = "0" * 64
+		json.dump(m, open(os.path.join(rroot, "manifest.json"), "w"), indent=2)
+		open(os.path.join(rroot, "manifest.json"), "a").write("\n")
+
+	results.append(
+		run_one(
+			"nc_artifact_digest_committed_blob",
+			bad_manifest_digest,
+			"artifact_digest_committed_blob",
+			git_commit=producer,
+		),
+	)
+
+	out_path = os.path.join(ATTEMPT02_ROOT, "validation", "controls-results.json")
+	os.makedirs(os.path.dirname(out_path), exist_ok=True)
+	with open(out_path, "w", encoding="utf-8") as f:
+		json.dump(results, f, indent=2)
+		f.write("\n")
+	ok_count = sum(1 for r in results if r["fired"])
+	print(json.dumps({"controls": len(results), "fired_expected": ok_count, "producer_commit": producer}, indent=2))
+	return 0 if ok_count == len(results) else 1
+
+
+if __name__ == "__main__":
+	raise SystemExit(main())

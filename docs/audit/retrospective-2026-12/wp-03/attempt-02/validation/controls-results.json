@@ -1,0 +1,104 @@
+[
+  {
+    "control": "nc_coverage_exact_drop_row",
+    "expect_check": "coverage_exact",
+    "fired": true,
+    "detail": "missing=1"
+  },
+  {
+    "control": "nc_duplicate_stable_id",
+    "expect_check": "duplicate_stable_id",
+    "fired": true,
+    "detail": "BLK-01"
+  },
+  {
+    "control": "nc_duplicate_evidence_id",
+    "expect_check": "duplicate_evidence_id",
+    "fired": true,
+    "detail": "EV-WP03A02-HANDOFF-0053"
+  },
+  {
+    "control": "nc_manifest_present",
+    "expect_check": "manifest_present",
+    "fired": true,
+    "detail": "missing"
+  },
+  {
+    "control": "nc_manifest_open_findings",
+    "expect_check": "manifest_open_findings",
+    "fired": true,
+    "detail": "empty"
+  },
+  {
+    "control": "nc_manifest_verification_status_counts",
+    "expect_check": "manifest_verification_status_counts",
+    "fired": true,
+    "detail": "missing"
+  },
+  {
+    "control": "nc_manifest_blockers",
+    "expect_check": "manifest_blockers",
+    "fired": true,
+    "detail": "missing"
+  },
+  {
+    "control": "nc_manifest_artifact_inventory",
+    "expect_check": "manifest_artifact_inventory",
+    "fired": true,
+    "detail": "only 5 artifacts"
+  },
+  {
+    "control": "nc_claim_quote_template_r",
+    "expect_check": "claim_quote_template_r",
+    "fired": true,
+    "detail": "1"
+  },
+  {
+    "control": "nc_claim_quote_min_length",
+    "expect_check": "claim_quote_min_length",
+    "fired": true,
+    "detail": "78 short e.g. BLK-01"
+  },
+  {
+    "control": "nc_verification_not_all_verified",
+    "expect_check": "verification_not_all_verified",
+    "fired": true,
+    "detail": "303/303 VERIFIED is unsupported"
+  },
+  {
+    "control": "nc_source_path_resolves",
+    "expect_check": "source_path_resolves",
+    "fired": true,
+    "detail": "BLK-01: 84e06ad5cce7da3546ef87e1f64fccbf1e654ebe:docs/analysis/DOES_NOT_EXIST_AT_PIN.md"
+  },
+  {
+    "control": "nc_evidence_line_range_present",
+    "expect_check": "evidence_line_range_present",
+    "fired": true,
+    "detail": "1 rows e.g. BLK-01"
+  },
+  {
+    "control": "nc_evidence_line_range_numeric",
+    "expect_check": "evidence_line_range_numeric",
+    "fired": true,
+    "detail": "1 rows"
+  },
+  {
+    "control": "nc_anchor_quote_in_range",
+    "expect_check": "anchor_quote_in_range",
+    "fired": true,
+    "detail": "1 rows e.g. BLK-01"
+  },
+  {
+    "control": "nc_shard_merge_consistency",
+    "expect_check": "shard_merge_consistency",
+    "fired": true,
+    "detail": "SHARD-RP"
+  },
+  {
+    "control": "nc_artifact_digest_committed_blob",
+    "expect_check": "artifact_digest_committed_blob",
+    "fired": true,
+    "detail": "evidence.jsonl;validation/controls-results.json"
+  }
+]

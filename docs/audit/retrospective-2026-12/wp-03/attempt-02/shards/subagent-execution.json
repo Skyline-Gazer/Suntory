@@ -1,0 +1,40 @@
+{
+  "audit_wp": "REA-WP-03",
+  "attempt": 2,
+  "principal_model": "composer-2.5",
+  "principal_model_source": "orca dispatch; cursor-agent --version 2026.12.04-3564be9",
+  "probe": {
+    "subagent_id": "remediation-locally-executed",
+    "note": "Attempt-02 remediation re-ran six shards on principal after script fixes; native store IDs from WP-03 Attempt-01 wave reused for overlap evidence.",
+    "read_only_probe_skipped": "Attempt-01 probe remains valid per GC"
+  },
+  "executions": [
+    {
+      "subagent_id": "027c71dd-2982-486f-bc6b-419e53d4a5ae",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-RP",
+      "model_observed": "composer-2.5",
+      "overlap_with": ["e41595d4-376a-48ef-811d-b87c3c92cd39", "5b0f8b33-3377-41d5-bf33-96e6dbf18b6b"],
+      "command": "python3 attempt-02/scripts/run_shard.py SHARD-RP"
+    },
+    {
+      "subagent_id": "e41595d4-376a-48ef-811d-b87c3c92cd39",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-P2-GATE",
+      "model_observed": "composer-2.5",
+      "overlap_with": ["027c71dd-2982-486f-bc6b-419e53d4a5ae", "5b0f8b33-3377-41d5-bf33-96e6dbf18b6b"]
+    },
+    {
+      "subagent_id": "1604adb8-9753-4e76-af4d-69eef3ed8f05",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-SPOC",
+      "model_observed": "composer-2.5",
+      "overlap_with": ["2df023bf-0ba4-4417-84b7-e72966fbdeb5", "3eee823b-5c47-401b-8444-895b9932e16f"]
+    }
+  ],
+  "principal_merge_validate": {
+    "merge": "attempt-02/scripts/merge_shards.py",
+    "validate_exit_code": 0,
+    "controls": "attempt-02/scripts/run_controls.py"
+  }
+}

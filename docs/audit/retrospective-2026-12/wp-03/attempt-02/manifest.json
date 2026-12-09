@@ -1,0 +1,2236 @@
+{
+  "audit_wp": "REA-WP-03",
+  "audit_gate": "REA-G03",
+  "attempt": 2,
+  "manifest_version": "2.0.0",
+  "artifact_self_exclusion": "manifest.json excluded; run scripts/refresh_manifest_digests.py --staged after git add (or --git-commit after producer commit) so digests match committed blobs.",
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "baseline_tree": "9a91e06e1928f55a2088b42f379e4abb22a133a6",
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "g03_base_commit": "62f8e318e3831bc37795073829d5b6193f72c145",
+  "attempt01_producer_commit": "afd0fb1c7a8671cbc25a240691c5a6313b8e44f7",
+  "upstream_manifest_digests": {
+    "G01": "df343d944b37d7bb3b42322c3efd22fff85e16cfd2afc5350d1f0ecb309fe598",
+    "G02": "8eefa7ea6001725096da25adcfe86dfb55cb41c6260f1c0211924496436b41f5"
+  },
+  "upstream_producer_commits": {
+    "G02": "84c2da120f4d99e2f43a620a73aab4758b87cf89"
+  },
+  "denominators": {
+    "R": 11,
+    "P": 12,
+    "G-P11": 40,
+    "P2-RESIDUAL": 112,
+    "P2-POC-MAP": 16,
+    "P2-OD-ICR-REGISTER": 25,
+    "SP-REGISTER-UNION": 20,
+    "RH": 33,
+    "SEC-R11": 12,
+    "N": 7,
+    "BLK": 15,
+    "TOTAL_COVERAGE_ROWS": 303
+  },
+  "denominator_arithmetic": {
+    "unique_coverage_rows": 303,
+    "family_metrics_sum": 334,
+    "overlaps": [
+      {
+        "id_sets": [
+          "SP-CANONICAL(12)",
+          "SP-REGISTER(16)"
+        ],
+        "shared": "SP-01..SP-12 appear in both inventory metrics; merged shard uses union gate_id set (20 unique including Q-* and SP-07 variants).",
+        "shard_sp_count": 20
+      },
+      {
+        "id_sets": [
+          "ICR-OD inventory(17)",
+          "P2-OD-ICR-REGISTER(25)"
+        ],
+        "shared": "ICR-OD-01..17 are included in the 25-row P2 icr-decision-applicability.tsv; AUTH shard keys equal register decision_id values (25)."
+      }
+    ],
+    "equation": "303 = |SHARD-RP|+|SHARD-P2-GATE|+|SHARD-P2-RES|+|SHARD-SPOC|+|SHARD-AUTH|+|SHARD-HANDOFF| (disjoint union)"
+  },
+  "coverage": {
+    "completed_stable_ids": 303,
+    "expected_stable_ids": 303
+  },
+  "verification_status_counts": {
+    "UNVERIFIED": 210,
+    "VERIFIED": 93
+  },
+  "disposition_counts": {
+    "UNVERIFIED-OD": 6,
+    "UNVERIFIED-P2-REGISTER": 39,
+    "OPEN-ICR": 13,
+    "NO_FINDING": 77,
+    "OPEN-RESIDUAL": 143,
+    "UNVERIFIED-PLANNING": 7,
+    "OPEN-BLK": 6,
+    "UNVERIFIED-PROMPT": 12
+  },
+  "open_findings": [
+    {
+      "stable_id": "OD-01",
+      "disposition": "UNVERIFIED-OD",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "OD-02",
+      "disposition": "UNVERIFIED-OD",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "OD-03",
+      "disposition": "UNVERIFIED-OD",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "OD-04",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "OD-05",
+      "disposition": "UNVERIFIED-OD",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "OD-06",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "OD-07",
+      "disposition": "UNVERIFIED-OD",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "OD-08",
+      "disposition": "UNVERIFIED-OD",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-01",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-02",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-03",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-04",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-05",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-06",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-07",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-08",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-09",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-11",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-12",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-13",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-14",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-15",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-16",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "ICR-OD-17",
+      "disposition": "OPEN-ICR",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-01",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-02",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-03",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-04",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-05",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-06",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-07",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-08",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-09",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-10",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-11",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-12",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-13",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-14",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-15",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-16",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-17",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-18",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-19",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-20",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-21",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-22",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-23",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-24",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-25",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-26",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-27",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-28",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-29",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-30",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-31",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-32",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "RH-33",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-01",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-02",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-03",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-04",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-06",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-07",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-08",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-11",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-12",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-13",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-15",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "SEC-R11-16",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "N1",
+      "disposition": "UNVERIFIED-PLANNING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "N2",
+      "disposition": "UNVERIFIED-PLANNING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "N3",
+      "disposition": "UNVERIFIED-PLANNING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "N4",
+      "disposition": "UNVERIFIED-PLANNING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "N5",
+      "disposition": "UNVERIFIED-PLANNING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "N6",
+      "disposition": "UNVERIFIED-PLANNING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "N7",
+      "disposition": "UNVERIFIED-PLANNING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-01",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-02",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-03",
+      "disposition": "OPEN-BLK",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-04",
+      "disposition": "OPEN-BLK",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-05",
+      "disposition": "OPEN-BLK",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-06",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-07",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-08",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-09a",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-09b",
+      "disposition": "OPEN-BLK",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-10",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-11",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-12",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-13",
+      "disposition": "OPEN-BLK",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "BLK-14",
+      "disposition": "OPEN-BLK",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "G-P11-50",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-Q-FIXTURE",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-Q-PKG",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-Q-SP",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-01",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-02",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-03",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-04",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-05",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-06",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-07-BASE",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-07-INCR",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-08",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-09",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-10",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-11",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-POC-MAP-SP-12",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0001",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0002",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0003",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0004",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0005",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0006",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0007",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0008",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0009",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0010",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0011",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0012",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0013",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0014",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0015",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0016",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0017",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0018",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0019",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0020",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0021",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0022",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0023",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0024",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0025",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0026",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0027",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0028",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0029",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0030",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0031",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0032",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0033",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0034",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0035",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0036",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0037",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0038",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0039",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0040",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0041",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0042",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0043",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0044",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0045",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0046",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0047",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0048",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0049",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0050",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0051",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0052",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0053",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0054",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0055",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0056",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0057",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0058",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0059",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0060",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0061",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0062",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0063",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0064",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0065",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0066",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0067",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0068",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0069",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0070",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0071",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0072",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0073",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0074",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0075",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0076",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0077",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0078",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0079",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0080",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0081",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0082",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0083",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0084",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0085",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0086",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0087",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0088",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0089",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0090",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0091",
+      "disposition": "NO_FINDING",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0092",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0093",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0094",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0095",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0096",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0097",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0098",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0099",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0100",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0101",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0102",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0103",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0104",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0105",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0106",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0107",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0108",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0109",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0110",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0111",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2-RES-0112",
+      "disposition": "OPEN-RESIDUAL",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P0",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P1",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P2",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P3",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P4",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P5",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P6",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P7",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P8",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P9",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P10",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "P11",
+      "disposition": "UNVERIFIED-PROMPT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "stable_id": "Q-FIXTURE",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "Q-PKG",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "Q-SP",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-01",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-02",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-03",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-04",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-05",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-06",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-07",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-07-BASE",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-07-INCR",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-08",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-09",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-10",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-11",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "stable_id": "SP-12",
+      "disposition": "UNVERIFIED-P2-REGISTER",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "GC-REMEDIATION",
+      "status": "ADDRESSED_IN_ATTEMPT02",
+      "note": "Attempt-01 defects GC-VER-01..10 remediated in this tree."
+    }
+  ],
+  "shards": [
+    {
+      "shard_id": "SHARD-AUTH",
+      "attempt": 2,
+      "completed_at": "2026-12-09T10:05:17Z",
+      "assigned_ids": [
+        "OD-01",
+        "OD-02",
+        "OD-03",
+        "OD-04",
+        "OD-05",
+        "OD-06",
+        "OD-07",
+        "OD-08",
+        "ICR-OD-01",
+        "ICR-OD-02",
+        "ICR-OD-03",
+        "ICR-OD-04",
+        "ICR-OD-05",
+        "ICR-OD-06",
+        "ICR-OD-07",
+        "ICR-OD-08",
+        "ICR-OD-09",
+        "ICR-OD-10",
+        "ICR-OD-11",
+        "ICR-OD-12",
+        "ICR-OD-13",
+        "ICR-OD-14",
+        "ICR-OD-15",
+        "ICR-OD-16",
+        "ICR-OD-17"
+      ],
+      "completed_ids": [
+        "OD-01",
+        "OD-02",
+        "OD-03",
+        "OD-04",
+        "OD-05",
+        "OD-06",
+        "OD-07",
+        "OD-08",
+        "ICR-OD-01",
+        "ICR-OD-02",
+        "ICR-OD-03",
+        "ICR-OD-04",
+        "ICR-OD-05",
+        "ICR-OD-06",
+        "ICR-OD-07",
+        "ICR-OD-08",
+        "ICR-OD-09",
+        "ICR-OD-10",
+        "ICR-OD-11",
+        "ICR-OD-12",
+        "ICR-OD-13",
+        "ICR-OD-14",
+        "ICR-OD-15",
+        "ICR-OD-16",
+        "ICR-OD-17"
+      ],
+      "verification_counts": {
+        "UNVERIFIED": 19,
+        "VERIFIED": 6
+      },
+      "output_digests": {
+        "shard-evidence.jsonl": "6bf63f709d28393d58ec445997e37816d903f420f095e25547e7d255f92fef22",
+        "shard-matrix.tsv": "993db096368c6b5aca69d0cfe6c2918e3580a5eaf6a25b016fe7da3a5c655d7f"
+      }
+    },
+    {
+      "shard_id": "SHARD-HANDOFF",
+      "attempt": 2,
+      "completed_at": "2026-12-09T10:05:18Z",
+      "assigned_ids": [
+        "RH-01",
+        "RH-02",
+        "RH-03",
+        "RH-04",
+        "RH-05",
+        "RH-06",
+        "RH-07",
+        "RH-08",
+        "RH-09",
+        "RH-10",
+        "RH-11",
+        "RH-12",
+        "RH-13",
+        "RH-14",
+        "RH-15",
+        "RH-16",
+        "RH-17",
+        "RH-18",
+        "RH-19",
+        "RH-20",
+        "RH-21",
+        "RH-22",
+        "RH-23",
+        "RH-24",
+        "RH-25",
+        "RH-26",
+        "RH-27",
+        "RH-28",
+        "RH-29",
+        "RH-30",
+        "RH-31",
+        "RH-32",
+        "RH-33",
+        "SEC-R11-01",
+        "SEC-R11-02",
+        "SEC-R11-03",
+        "SEC-R11-04",
+        "SEC-R11-06",
+        "SEC-R11-07",
+        "SEC-R11-08",
+        "SEC-R11-11",
+        "SEC-R11-12",
+        "SEC-R11-13",
+        "SEC-R11-15",
+        "SEC-R11-16",
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N6",
+        "N7",
+        "BLK-01",
+        "BLK-02",
+        "BLK-03",
+        "BLK-04",
+        "BLK-05",
+        "BLK-06",
+        "BLK-07",
+        "BLK-08",
+        "BLK-09a",
+        "BLK-09b",
+        "BLK-10",
+        "BLK-11",
+        "BLK-12",
+        "BLK-13",
+        "BLK-14"
+      ],
+      "completed_ids": [
+        "RH-01",
+        "RH-02",
+        "RH-03",
+        "RH-04",
+        "RH-05",
+        "RH-06",
+        "RH-07",
+        "RH-08",
+        "RH-09",
+        "RH-10",
+        "RH-11",
+        "RH-12",
+        "RH-13",
+        "RH-14",
+        "RH-15",
+        "RH-16",
+        "RH-17",
+        "RH-18",
+        "RH-19",
+        "RH-20",
+        "RH-21",
+        "RH-22",
+        "RH-23",
+        "RH-24",
+        "RH-25",
+        "RH-26",
+        "RH-27",
+        "RH-28",
+        "RH-29",
+        "RH-30",
+        "RH-31",
+        "RH-32",
+        "RH-33",
+        "SEC-R11-01",
+        "SEC-R11-02",
+        "SEC-R11-03",
+        "SEC-R11-04",
+        "SEC-R11-06",
+        "SEC-R11-07",
+        "SEC-R11-08",
+        "SEC-R11-11",
+        "SEC-R11-12",
+        "SEC-R11-13",
+        "SEC-R11-15",
+        "SEC-R11-16",
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N6",
+        "N7",
+        "BLK-01",
+        "BLK-02",
+        "BLK-03",
+        "BLK-04",
+        "BLK-05",
+        "BLK-06",
+        "BLK-07",
+        "BLK-08",
+        "BLK-09a",
+        "BLK-09b",
+        "BLK-10",
+        "BLK-11",
+        "BLK-12",
+        "BLK-13",
+        "BLK-14"
+      ],
+      "verification_counts": {
+        "UNVERIFIED": 67
+      },
+      "output_digests": {
+        "shard-evidence.jsonl": "a55d1fb80efa42af9fbfc594341cd5762435aa7ebcd33ee481a8a7ea5cda34c0",
+        "shard-matrix.tsv": "1cd8af98e4c260cc552c895e843b6eb57a0dd145fcfaa3a5a860d3e4b45e1016"
+      }
+    },
+    {
+      "shard_id": "SHARD-P2-GATE",
+      "attempt": 2,
+      "completed_at": "2026-12-09T10:06:25Z",
+      "assigned_ids": [
+        "G-P11-01",
+        "G-P11-02",
+        "G-P11-10",
+        "G-P11-11",
+        "G-P11-12",
+        "G-P11-13",
+        "G-P11-14",
+        "G-P11-15",
+        "G-P11-16",
+        "G-P11-17",
+        "G-P11-18",
+        "G-P11-19",
+        "G-P11-20",
+        "G-P11-21",
+        "G-P11-22",
+        "G-P11-23",
+        "G-P11-24",
+        "G-P11-25",
+        "G-P11-30",
+        "G-P11-31",
+        "G-P11-32",
+        "G-P11-33",
+        "G-P11-40",
+        "G-P11-41",
+        "G-P11-42",
+        "G-P11-43",
+        "G-P11-44",
+        "G-P11-45",
+        "G-P11-50",
+        "G-P11-51",
+        "G-P11-52",
+        "G-P11-53",
+        "G-P11-60",
+        "G-P11-61",
+        "G-P11-62",
+        "G-P11-63",
+        "G-P11-64",
+        "G-P11-65",
+        "G-P11-66a",
+        "G-P11-66b",
+        "P2-POC-MAP-Q-FIXTURE",
+        "P2-POC-MAP-Q-PKG",
+        "P2-POC-MAP-Q-SP",
+        "P2-POC-MAP-SP-01",
+        "P2-POC-MAP-SP-02",
+        "P2-POC-MAP-SP-03",
+        "P2-POC-MAP-SP-04",
+        "P2-POC-MAP-SP-05",
+        "P2-POC-MAP-SP-06",
+        "P2-POC-MAP-SP-07-BASE",
+        "P2-POC-MAP-SP-07-INCR",
+        "P2-POC-MAP-SP-08",
+        "P2-POC-MAP-SP-09",
+        "P2-POC-MAP-SP-10",
+        "P2-POC-MAP-SP-11",
+        "P2-POC-MAP-SP-12"
+      ],
+      "completed_ids": [
+        "G-P11-01",
+        "G-P11-02",
+        "G-P11-10",
+        "G-P11-11",
+        "G-P11-12",
+        "G-P11-13",
+        "G-P11-14",
+        "G-P11-15",
+        "G-P11-16",
+        "G-P11-17",
+        "G-P11-18",
+        "G-P11-19",
+        "G-P11-20",
+        "G-P11-21",
+        "G-P11-22",
+        "G-P11-23",
+        "G-P11-24",
+        "G-P11-25",
+        "G-P11-30",
+        "G-P11-31",
+        "G-P11-32",
+        "G-P11-33",
+        "G-P11-40",
+        "G-P11-41",
+        "G-P11-42",
+        "G-P11-43",
+        "G-P11-44",
+        "G-P11-45",
+        "G-P11-50",
+        "G-P11-51",
+        "G-P11-52",
+        "G-P11-53",
+        "G-P11-60",
+        "G-P11-61",
+        "G-P11-62",
+        "G-P11-63",
+        "G-P11-64",
+        "G-P11-65",
+        "G-P11-66a",
+        "G-P11-66b",
+        "P2-POC-MAP-Q-FIXTURE",
+        "P2-POC-MAP-Q-PKG",
+        "P2-POC-MAP-Q-SP",
+        "P2-POC-MAP-SP-01",
+        "P2-POC-MAP-SP-02",
+        "P2-POC-MAP-SP-03",
+        "P2-POC-MAP-SP-04",
+        "P2-POC-MAP-SP-05",
+        "P2-POC-MAP-SP-06",
+        "P2-POC-MAP-SP-07-BASE",
+        "P2-POC-MAP-SP-07-INCR",
+        "P2-POC-MAP-SP-08",
+        "P2-POC-MAP-SP-09",
+        "P2-POC-MAP-SP-10",
+        "P2-POC-MAP-SP-11",
+        "P2-POC-MAP-SP-12"
+      ],
+      "verification_counts": {
+        "VERIFIED": 56
+      },
+      "output_digests": {
+        "shard-evidence.jsonl": "19e1a29b17fb4321456ba5f72cb985b1f32da8e5c23ebd2ba2d85018a1d6642b",
+        "shard-matrix.tsv": "bf2f56578e2daf12cfdd880d092eed9fcb56577cc10536854ddbf457e385fff6"
+      }
+    },
+    {
+      "shard_id": "SHARD-P2-RES",
+      "attempt": 2,
+      "completed_at": "2026-12-09T10:06:10Z",
+      "assigned_ids": [
+        "P2-RES-0001",
+        "P2-RES-0002",
+        "P2-RES-0003",
+        "P2-RES-0004",
+        "P2-RES-0005",
+        "P2-RES-0006",
+        "P2-RES-0007",
+        "P2-RES-0008",
+        "P2-RES-0009",
+        "P2-RES-0010",
+        "P2-RES-0011",
+        "P2-RES-0012",
+        "P2-RES-0013",
+        "P2-RES-0014",
+        "P2-RES-0015",
+        "P2-RES-0016",
+        "P2-RES-0017",
+        "P2-RES-0018",
+        "P2-RES-0019",
+        "P2-RES-0020",
+        "P2-RES-0021",
+        "P2-RES-0022",
+        "P2-RES-0023",
+        "P2-RES-0024",
+        "P2-RES-0025",
+        "P2-RES-0026",
+        "P2-RES-0027",
+        "P2-RES-0028",
+        "P2-RES-0029",
+        "P2-RES-0030",
+        "P2-RES-0031",
+        "P2-RES-0032",
+        "P2-RES-0033",
+        "P2-RES-0034",
+        "P2-RES-0035",
+        "P2-RES-0036",
+        "P2-RES-0037",
+        "P2-RES-0038",
+        "P2-RES-0039",
+        "P2-RES-0040",
+        "P2-RES-0041",
+        "P2-RES-0042",
+        "P2-RES-0043",
+        "P2-RES-0044",
+        "P2-RES-0045",
+        "P2-RES-0046",
+        "P2-RES-0047",
+        "P2-RES-0048",
+        "P2-RES-0049",
+        "P2-RES-0050",
+        "P2-RES-0051",
+        "P2-RES-0052",
+        "P2-RES-0053",
+        "P2-RES-0054",
+        "P2-RES-0055",
+        "P2-RES-0056",
+        "P2-RES-0057",
+        "P2-RES-0058",
+        "P2-RES-0059",
+        "P2-RES-0060",
+        "P2-RES-0061",
+        "P2-RES-0062",
+        "P2-RES-0063",
+        "P2-RES-0064",
+        "P2-RES-0065",
+        "P2-RES-0066",
+        "P2-RES-0067",
+        "P2-RES-0068",
+        "P2-RES-0069",
+        "P2-RES-0070",
+        "P2-RES-0071",
+        "P2-RES-0072",
+        "P2-RES-0073",
+        "P2-RES-0074",
+        "P2-RES-0075",
+        "P2-RES-0076",
+        "P2-RES-0077",
+        "P2-RES-0078",
+        "P2-RES-0079",
+        "P2-RES-0080",
+        "P2-RES-0081",
+        "P2-RES-0082",
+        "P2-RES-0083",
+        "P2-RES-0084",
+        "P2-RES-0085",
+        "P2-RES-0086",
+        "P2-RES-0087",
+        "P2-RES-0088",
+        "P2-RES-0089",
+        "P2-RES-0090",
+        "P2-RES-0091",
+        "P2-RES-0092",
+        "P2-RES-0093",
+        "P2-RES-0094",
+        "P2-RES-0095",
+        "P2-RES-0096",
+        "P2-RES-0097",
+        "P2-RES-0098",
+        "P2-RES-0099",
+        "P2-RES-0100",
+        "P2-RES-0101",
+        "P2-RES-0102",
+        "P2-RES-0103",
+        "P2-RES-0104",
+        "P2-RES-0105",
+        "P2-RES-0106",
+        "P2-RES-0107",
+        "P2-RES-0108",
+        "P2-RES-0109",
+        "P2-RES-0110",
+        "P2-RES-0111",
+        "P2-RES-0112"
+      ],
+      "completed_ids": [
+        "P2-RES-0001",
+        "P2-RES-0002",
+        "P2-RES-0003",
+        "P2-RES-0004",
+        "P2-RES-0005",
+        "P2-RES-0006",
+        "P2-RES-0007",
+        "P2-RES-0008",
+        "P2-RES-0009",
+        "P2-RES-0010",
+        "P2-RES-0011",
+        "P2-RES-0012",
+        "P2-RES-0013",
+        "P2-RES-0014",
+        "P2-RES-0015",
+        "P2-RES-0016",
+        "P2-RES-0017",
+        "P2-RES-0018",
+        "P2-RES-0019",
+        "P2-RES-0020",
+        "P2-RES-0021",
+        "P2-RES-0022",
+        "P2-RES-0023",
+        "P2-RES-0024",
+        "P2-RES-0025",
+        "P2-RES-0026",
+        "P2-RES-0027",
+        "P2-RES-0028",
+        "P2-RES-0029",
+        "P2-RES-0030",
+        "P2-RES-0031",
+        "P2-RES-0032",
+        "P2-RES-0033",
+        "P2-RES-0034",
+        "P2-RES-0035",
+        "P2-RES-0036",
+        "P2-RES-0037",
+        "P2-RES-0038",
+        "P2-RES-0039",
+        "P2-RES-0040",
+        "P2-RES-0041",
+        "P2-RES-0042",
+        "P2-RES-0043",
+        "P2-RES-0044",
+        "P2-RES-0045",
+        "P2-RES-0046",
+        "P2-RES-0047",
+        "P2-RES-0048",
+        "P2-RES-0049",
+        "P2-RES-0050",
+        "P2-RES-0051",
+        "P2-RES-0052",
+        "P2-RES-0053",
+        "P2-RES-0054",
+        "P2-RES-0055",
+        "P2-RES-0056",
+        "P2-RES-0057",
+        "P2-RES-0058",
+        "P2-RES-0059",
+        "P2-RES-0060",
+        "P2-RES-0061",
+        "P2-RES-0062",
+        "P2-RES-0063",
+        "P2-RES-0064",
+        "P2-RES-0065",
+        "P2-RES-0066",
+        "P2-RES-0067",
+        "P2-RES-0068",
+        "P2-RES-0069",
+        "P2-RES-0070",
+        "P2-RES-0071",
+        "P2-RES-0072",
+        "P2-RES-0073",
+        "P2-RES-0074",
+        "P2-RES-0075",
+        "P2-RES-0076",
+        "P2-RES-0077",
+        "P2-RES-0078",
+        "P2-RES-0079",
+        "P2-RES-0080",
+        "P2-RES-0081",
+        "P2-RES-0082",
+        "P2-RES-0083",
+        "P2-RES-0084",
+        "P2-RES-0085",
+        "P2-RES-0086",
+        "P2-RES-0087",
+        "P2-RES-0088",
+        "P2-RES-0089",
+        "P2-RES-0090",
+        "P2-RES-0091",
+        "P2-RES-0092",
+        "P2-RES-0093",
+        "P2-RES-0094",
+        "P2-RES-0095",
+        "P2-RES-0096",
+        "P2-RES-0097",
+        "P2-RES-0098",
+        "P2-RES-0099",
+        "P2-RES-0100",
+        "P2-RES-0101",
+        "P2-RES-0102",
+        "P2-RES-0103",
+        "P2-RES-0104",
+        "P2-RES-0105",
+        "P2-RES-0106",
+        "P2-RES-0107",
+        "P2-RES-0108",
+        "P2-RES-0109",
+        "P2-RES-0110",
+        "P2-RES-0111",
+        "P2-RES-0112"
+      ],
+      "verification_counts": {
+        "UNVERIFIED": 112
+      },
+      "output_digests": {
+        "shard-evidence.jsonl": "da5d04ebd063499a06a75eda1b0e7b4b002003c1c0fb2c9c122af4b40cbfe90b",
+        "shard-matrix.tsv": "c816af2348f1ce177380375e1949ee1747ec09abdcca190856fd3faf47499523"
+      }
+    },
+    {
+      "shard_id": "SHARD-RP",
+      "attempt": 2,
+      "completed_at": "2026-12-09T10:05:19Z",
+      "assigned_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10",
+        "P11"
+      ],
+      "completed_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10",
+        "P11"
+      ],
+      "verification_counts": {
+        "VERIFIED": 11,
+        "UNVERIFIED": 12
+      },
+      "output_digests": {
+        "shard-evidence.jsonl": "4bf073e901283a6c13bd0e90c37979d61783a812cffbac59f3f302e327cd5809",
+        "shard-matrix.tsv": "6e13b9bb275e7cb6d716893eb0a4dff926f14a93ad95633c5390b2c2cce698f6"
+      }
+    },
+    {
+      "shard_id": "SHARD-SPOC",
+      "attempt": 2,
+      "completed_at": "2026-12-09T10:06:25Z",
+      "assigned_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "Q-FIXTURE",
+        "Q-PKG",
+        "Q-SP",
+        "SP-01",
+        "SP-02",
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06",
+        "SP-07",
+        "SP-07-BASE",
+        "SP-07-INCR",
+        "SP-08",
+        "SP-09",
+        "SP-10",
+        "SP-11",
+        "SP-12"
+      ],
+      "completed_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "Q-FIXTURE",
+        "Q-PKG",
+        "Q-SP",
+        "SP-01",
+        "SP-02",
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06",
+        "SP-07",
+        "SP-07-BASE",
+        "SP-07-INCR",
+        "SP-08",
+        "SP-09",
+        "SP-10",
+        "SP-11",
+        "SP-12"
+      ],
+      "verification_counts": {
+        "VERIFIED": 20
+      },
+      "output_digests": {
+        "shard-evidence.jsonl": "f0f5d779d32648b1b3500857ee6648f51b7ee907353d1aea2f895325800d4d56",
+        "shard-matrix.tsv": "93d4d48adbc289273311cd76087b84e375ffbb421c229c0981db464d1ec7b79b"
+      }
+    }
+  ],
+  "principal": {
+    "session_id": "orca_session_id:97dc68b2-258d-41a3-bf0f-a804d74daa05",
+    "model": "composer-2.5"
+  },
+  "artifacts": [
+    {
+      "path": "evidence.jsonl",
+      "bytes": 414667,
+      "sha256": "3cd1035f8ed4694e06fd482590a761f18efe05a66f1e244cf2e202624445a6a1"
+    },
+    {
+      "path": "matrices/coverage.tsv",
+      "bytes": 317,
+      "sha256": "232f7a882d223ed6f9c2e88b884751293a9d338a40e0e4a76bc2a1789f3d2363"
+    },
+    {
+      "path": "matrices/verification-status.tsv",
+      "bytes": 10410,
+      "sha256": "fe9004bd453380335355ff52f383c5cf0b630bf441722d12c5fc1772c65f1554"
+    },
+    {
+      "path": "registers/expected-ids.json",
+      "bytes": 16747,
+      "sha256": "0e61501bd5da80e40eb5a6dbcb0320c2da61a63f32031946be7253f66a3bafc7"
+    },
+    {
+      "path": "report.md",
+      "bytes": 2613,
+      "sha256": "1f71a5c3b9fe67475368fb51d766943af566c483b09a872328364266a19046ab"
+    },
+    {
+      "path": "scripts/.gitignore",
+      "bytes": 19,
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "path": "scripts/attempt02_config.py",
+      "bytes": 1781,
+      "sha256": "6acc001fb1d447c2f4fb741e57239c74bd5019c5b8caed40c347002f0b9d0cdf"
+    },
+    {
+      "path": "scripts/build_register.py",
+      "bytes": 6731,
+      "sha256": "c9ec5b7d80aa15f68e1be2f2bc795f6351f9094a5f11f33a3030dddd293bb911"
+    },
+    {
+      "path": "scripts/capture_tdd.py",
+      "bytes": 4069,
+      "sha256": "9c27a07f7a22a3f6108717ddb9e1c14c0556b814e7872539d89bf2c30ed3a887"
+    },
+    {
+      "path": "scripts/git_anchor.py",
+      "bytes": 2891,
+      "sha256": "0dbb1b7f16b9caf38f90098d4a614e4e43fd099d7b57ab42e941e1004ffeee5d"
+    },
+    {
+      "path": "scripts/merge_shards.py",
+      "bytes": 5459,
+      "sha256": "1f572838282a394491d365733382ac9a8905c1a5be919f4bd92fac67b5af3ac9"
+    },
+    {
+      "path": "scripts/refresh_manifest_digests.py",
+      "bytes": 1835,
+      "sha256": "67fe77b15501dc98558c5f9812f86385d7d7e43e1f0a9260fdea7d8c1a5f1a75"
+    },
+    {
+      "path": "scripts/run_controls.py",
+      "bytes": 9700,
+      "sha256": "73e3e2786393fb95c65b36215382c62d317eff6ee2a81248b87c3e3e4f6655fb"
+    },
+    {
+      "path": "scripts/run_shard.py",
+      "bytes": 23348,
+      "sha256": "d4af14a181572473821d4edb85bee8eccda18868d40f29430ef4b81894ebebf6"
+    },
+    {
+      "path": "scripts/validate_handoff.py",
+      "bytes": 7029,
+      "sha256": "0c93b9cb6bb2516ec5ef7a5f0e02179ad9296772598998314e8b37370191e368"
+    },
+    {
+      "path": "scripts/write_handoff_commit.py",
+      "bytes": 1502,
+      "sha256": "95a5feefae308cd61ed6fd80a11357dae106769c7cc37978aed2de7448afd5a3"
+    },
+    {
+      "path": "shards/SHARD-AUTH/shard-evidence.jsonl",
+      "bytes": 36062,
+      "sha256": "6bf63f709d28393d58ec445997e37816d903f420f095e25547e7d255f92fef22"
+    },
+    {
+      "path": "shards/SHARD-AUTH/shard-manifest.json",
+      "bytes": 1210,
+      "sha256": "b991478bb09ccec66222d6d64697b3c15e81ef1f73f90b5ed87263f4c766d55b"
+    },
+    {
+      "path": "shards/SHARD-AUTH/shard-matrix.tsv",
+      "bytes": 4441,
+      "sha256": "727501beeed63f047bf586f679a7713af0a91a65d5f0d57a8fefe47f7f48a249"
+    },
+    {
+      "path": "shards/SHARD-HANDOFF/shard-evidence.jsonl",
+      "bytes": 81939,
+      "sha256": "a55d1fb80efa42af9fbfc594341cd5762435aa7ebcd33ee481a8a7ea5cda34c0"
+    },
+    {
+      "path": "shards/SHARD-HANDOFF/shard-manifest.json",
+      "bytes": 2262,
+      "sha256": "f198b455d7f71956fef181b86b419bbc0b25508c08f950b2011d911a93872c12"
+    },
+    {
+      "path": "shards/SHARD-HANDOFF/shard-matrix.tsv",
+      "bytes": 11724,
+      "sha256": "f6f2ceb40c77d7f7d3c101a99589f6402477414b939454c0958e567ec70cfd1c"
+    },
+    {
+      "path": "shards/SHARD-P2-GATE/shard-evidence.jsonl",
+      "bytes": 79609,
+      "sha256": "19e1a29b17fb4321456ba5f72cb985b1f32da8e5c23ebd2ba2d85018a1d6642b"
+    },
+    {
+      "path": "shards/SHARD-P2-GATE/shard-manifest.json",
+      "bytes": 2484,
+      "sha256": "139e8d777c87ab4627192ed1bea9f4a715648e6b8b4ef0f1474db672ebd70947"
+    },
+    {
+      "path": "shards/SHARD-P2-GATE/shard-matrix.tsv",
+      "bytes": 10175,
+      "sha256": "84b38b8ac38a64c9d13ec328446fece76c20f3a86ab17d15e5431c70626682f0"
+    },
+    {
+      "path": "shards/SHARD-P2-RES/shard-evidence.jsonl",
+      "bytes": 145344,
+      "sha256": "da5d04ebd063499a06a75eda1b0e7b4b002003c1c0fb2c9c122af4b40cbfe90b"
+    },
+    {
+      "path": "shards/SHARD-P2-RES/shard-manifest.json",
+      "bytes": 4664,
+      "sha256": "20d1ee733d229da0523596ebe868e5790c8fab1cdff0090efae040a569a9db00"
+    },
+    {
+      "path": "shards/SHARD-P2-RES/shard-matrix.tsv",
+      "bytes": 19230,
+      "sha256": "5cf52007bc01558b7c610eb2718ba9b2ab980d8169e65f9d7bbf060df99bd3ff"
+    },
+    {
+      "path": "shards/SHARD-RP/shard-evidence.jsonl",
+      "bytes": 41894,
+      "sha256": "4bf073e901283a6c13bd0e90c37979d61783a812cffbac59f3f302e327cd5809"
+    },
+    {
+      "path": "shards/SHARD-RP/shard-manifest.json",
+      "bytes": 891,
+      "sha256": "308ffc378aae486c69053f53ef97b50c9e3c1624df42e661fd3559160f7a1311"
+    },
+    {
+      "path": "shards/SHARD-RP/shard-matrix.tsv",
+      "bytes": 3851,
+      "sha256": "d9ce3c50c76025a196f7c5744dead21ea90b458deaa98346ff2629f9c8cda438"
+    },
+    {
+      "path": "shards/SHARD-SPOC/shard-evidence.jsonl",
+      "bytes": 29819,
+      "sha256": "f0f5d779d32648b1b3500857ee6648f51b7ee907353d1aea2f895325800d4d56"
+    },
+    {
+      "path": "shards/SHARD-SPOC/shard-manifest.json",
+      "bytes": 931,
+      "sha256": "91caaa69a4019afa3c1c6ed2c1b49a1e1c73c230fcc0916f1f6b977e6bd5aa6c"
+    },
+    {
+      "path": "shards/SHARD-SPOC/shard-matrix.tsv",
+      "bytes": 3578,
+      "sha256": "6d4eb4cb3689390ffcff87707273a5020afc9c882c136c71d350615f5d96b0b5"
+    },
+    {
+      "path": "shards/shard-plan.json",
+      "bytes": 2992,
+      "sha256": "d3d5eecc3dc824c86b436af01abc8caa3a78df91f7a8bbe201dc7a6d56f14576"
+    },
+    {
+      "path": "shards/subagent-execution.json",
+      "bytes": 1604,
+      "sha256": "f9845bb4943c6e4dacbe37b20f6e519de0b49412c18c9322675dd81ac2974caf"
+    },
+    {
+      "path": "validation/controls-results.json",
+      "bytes": 2659,
+      "sha256": "63e764e9aaf1c8bf22ba38d7322f1dd5271f4cb4ae26e9d5333f5803239dad61"
+    },
+    {
+      "path": "validation/run-controls-last.txt",
+      "bytes": 110,
+      "sha256": "98a377dcc734ed8da326fe965a16da0eb113b4773b276760afa7ed9abaf88527"
+    },
+    {
+      "path": "validation/tdd-capture.txt",
+      "bytes": 467,
+      "sha256": "14492a28c7208e9f14c46af47f387e881429b424e5f64f6ccaa293c99f2c5579"
+    }
+  ],
+  "git_prefix": "docs/audit/retrospective-2026-12/wp-03/attempt-02",
+  "output_commit_ref": "handoff-commit.json in child commit D"
+}

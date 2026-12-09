@@ -1,0 +1,88 @@
+{
+  "audit_wp": "REA-WP-03",
+  "plan_version": "2.0.0",
+  "frozen_at": "2026-12-09T00:00:00Z",
+  "base_commit": "62f8e318e3831bc37795073829d5b6193f72c145",
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "register_source": "docs/audit/retrospective-2026-12/wp-03/attempt-02/registers/expected-ids.json",
+  "denominator_families": {
+    "R": 11,
+    "P": 12,
+    "G-P11": 40,
+    "P2-RESIDUAL": 112,
+    "P2-POC-MAP": 16,
+    "P2-OD-ICR-REGISTER": 25,
+    "SP-CANONICAL": 12,
+    "SP-REGISTER": 16,
+    "Q": 3,
+    "C": 3,
+    "ICR-OD": 17,
+    "RH": 33,
+    "SEC-R11": 12,
+    "N": 7,
+    "BLK": 15,
+    "TOTAL_COVERAGE_ROWS": 303
+  },
+  "shards": [
+    {
+      "shard_id": "SHARD-RP",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-03/shards/SHARD-RP/",
+      "expected_id_count": 23
+    },
+    {
+      "shard_id": "SHARD-P2-GATE",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-03/shards/SHARD-P2-GATE/",
+      "expected_id_count": 56
+    },
+    {
+      "shard_id": "SHARD-P2-RES",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-03/shards/SHARD-P2-RES/",
+      "expected_id_count": 112
+    },
+    {
+      "shard_id": "SHARD-SPOC",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-03/shards/SHARD-SPOC/",
+      "expected_id_count": 20
+    },
+    {
+      "shard_id": "SHARD-AUTH",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-03/shards/SHARD-AUTH/",
+      "expected_id_count": 25
+    },
+    {
+      "shard_id": "SHARD-HANDOFF",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-03/shards/SHARD-HANDOFF/",
+      "expected_id_count": 67
+    }
+  ],
+  "checkpoint_plan": {
+    "order": [
+      "freeze shard-plan.json and expected-ids.json",
+      "probe Task tool (read-only)",
+      "run shards SHARD-RP, SHARD-P2-GATE, SHARD-P2-RES concurrently",
+      "run shards SHARD-SPOC, SHARD-AUTH, SHARD-HANDOFF concurrently",
+      "merge_shards.py then validate_handoff.py",
+      "producer commits A and B, push audit/rea-2026-12"
+    ],
+    "resume": "Re-run missing shard via run_shard.py; re-merge; do not mutate accepted shard dirs in place \u2014 version new attempt directory if retry required."
+  },
+  "reconciliation_procedure": {
+    "merge_script": "docs/audit/retrospective-2026-12/wp-03/scripts/merge_shards.py",
+    "validate_script": "docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/validate_handoff.py",
+    "rules": [
+      "stable sort by stable_id",
+      "reject duplicate stable_id across shards",
+      "exact expected set equality from expected-ids.json",
+      "preserve UNVERIFIED/FAIL rows without silent drop"
+    ]
+  },
+  "input_digests_ref": "registers/expected-ids.json input_digests block",
+  "attempt": 2
+}
