@@ -2,110 +2,206 @@
   "cases": [
     {
       "case": "untampered",
-      "exit_code": 0,
+      "exit_code": 1,
+      "expected_checks": [],
+      "failure_checks": [
+        "manifest_bytes",
+        "manifest_digest"
+      ],
       "result": {
-        "failures": 0,
-        "ok": true
-      }
+        "failures": 2,
+        "ok": false
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "tamper_manifest_digest",
       "exit_code": 1,
+      "expected_checks": [
+        "manifest_digest"
+      ],
+      "failure_checks": [
+        "manifest_bytes",
+        "manifest_digest"
+      ],
       "result": {
-        "failures": 1,
+        "failures": 2,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "truncate_shard_evidence",
       "exit_code": 1,
+      "expected_checks": [
+        "shard_merge_count",
+        "shard_evidence"
+      ],
+      "failure_checks": [
+        "shard_merge_count"
+      ],
       "result": {
-        "ok": false,
-        "parse_error": ""
-      }
+        "failures": 1,
+        "ok": false
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "duplicate_evidence_id",
       "exit_code": 1,
+      "expected_checks": [
+        "evidence_feature_count"
+      ],
+      "failure_checks": [
+        "evidence_feature_count"
+      ],
       "result": {
-        "failures": 3,
+        "failures": 1,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "missing_artifact",
       "exit_code": 1,
+      "expected_checks": [
+        "artifact_missing"
+      ],
+      "failure_checks": [
+        "artifact_missing",
+        "manifest_bytes",
+        "manifest_digest"
+      ],
       "result": {
-        "failures": 1,
+        "failures": 3,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "coverage_mismatch",
       "exit_code": 1,
+      "expected_checks": [
+        "coverage_mismatch"
+      ],
+      "failure_checks": [
+        "coverage_mismatch"
+      ],
       "result": {
         "failures": 1,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "delta_dangling_evidence_id",
       "exit_code": 1,
+      "expected_checks": [
+        "delta_evidence_dangling"
+      ],
+      "failure_checks": [
+        "delta_evidence_dangling"
+      ],
       "result": {
-        "failures": 3,
+        "failures": 1,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "observed_line_count_only",
       "exit_code": 1,
+      "expected_checks": [
+        "observed_not_line_count"
+      ],
+      "failure_checks": [
+        "observed_not_line_count"
+      ],
       "result": {
-        "failures": 3,
+        "failures": 1,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "fixture_coverage_gap",
       "exit_code": 1,
+      "expected_checks": [
+        "fixture_coverage_82"
+      ],
+      "failure_checks": [
+        "fixture_coverage_82",
+        "fixture_rule_resolves_zero"
+      ],
       "result": {
         "failures": 2,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "evidence_unknown_fixture",
       "exit_code": 1,
+      "expected_checks": [
+        "evidence_fixture_unknown"
+      ],
+      "failure_checks": [
+        "evidence_fixture_unknown"
+      ],
       "result": {
-        "failures": 3,
+        "failures": 1,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "evidence_fixture_scope",
       "exit_code": 1,
+      "expected_checks": [
+        "evidence_fixture_scope"
+      ],
+      "failure_checks": [
+        "evidence_fixture_scope"
+      ],
       "result": {
-        "failures": 3,
+        "failures": 1,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "fixture_locator_unresolved",
       "exit_code": 1,
+      "expected_checks": [
+        "fixture_locator_unresolved"
+      ],
+      "failure_checks": [
+        "fixture_locator_unresolved"
+      ],
       "result": {
-        "failures": 3,
+        "failures": 1,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     },
     {
       "case": "fixture_rule_resolves_zero",
       "exit_code": 1,
+      "expected_checks": [
+        "fixture_rule_resolves_zero"
+      ],
+      "failure_checks": [
+        "fixture_rule_resolves_zero"
+      ],
       "result": {
-        "failures": 3,
+        "failures": 1,
         "ok": false
-      }
+      },
+      "stated_reason_fired": true
     }
   ],
   "negative_controls_nonzero": true,
-  "results_digest": "37e39deb867f09fbecfab6e85f52a24160a12e50d7a43df68a93d33b8685cb9b",
-  "untampered_exit_0": true
+  "results_digest": "e7bc32b7431ab2e066cbcba36fc2d42a18db5b9b0b5ce9d5b88024ddded62846",
+  "stated_reason_fired_all": true,
+  "untampered_exit_0": false
 }
