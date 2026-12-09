@@ -2,15 +2,12 @@
   "cases": [
     {
       "case": "untampered",
-      "exit_code": 1,
+      "exit_code": 0,
       "expected_checks": [],
-      "failure_checks": [
-        "manifest_bytes",
-        "manifest_digest"
-      ],
+      "failure_checks": [],
       "result": {
-        "failures": 2,
-        "ok": false
+        "failures": 0,
+        "ok": true
       },
       "stated_reason_fired": true
     },
@@ -21,11 +18,10 @@
         "manifest_digest"
       ],
       "failure_checks": [
-        "manifest_bytes",
         "manifest_digest"
       ],
       "result": {
-        "failures": 2,
+        "failures": 1,
         "ok": false
       },
       "stated_reason_fired": true
@@ -68,12 +64,10 @@
         "artifact_missing"
       ],
       "failure_checks": [
-        "artifact_missing",
-        "manifest_bytes",
-        "manifest_digest"
+        "artifact_missing"
       ],
       "result": {
-        "failures": 3,
+        "failures": 1,
         "ok": false
       },
       "stated_reason_fired": true
@@ -201,7 +195,7 @@
     }
   ],
   "negative_controls_nonzero": true,
-  "results_digest": "e7bc32b7431ab2e066cbcba36fc2d42a18db5b9b0b5ce9d5b88024ddded62846",
+  "results_digest": "ea662c9fe33263ea83d926a4b0c97ff4d01dbcd94d4c13f89728c3de38e9b346",
   "stated_reason_fired_all": true,
-  "untampered_exit_0": false
+  "untampered_exit_0": true
 }

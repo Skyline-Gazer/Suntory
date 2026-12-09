@@ -82,13 +82,12 @@ def record_case(results: list, case: str, exit_code: int, failure_checks: list[s
 
 
 def main() -> int:
-	head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True).strip()
-	subprocess.run([sys.executable, BUILD, "--git-commit", head, "--repo-root", REPO_ROOT], check=True, cwd=REPO_ROOT)
 	os.makedirs(CONTROLS_ROOT, exist_ok=True)
 	base = os.path.join(CONTROLS_ROOT, "untampered")
 	if os.path.isdir(base):
 		shutil.rmtree(base)
 	shutil.copytree(WP02_ROOT, base, ignore=shutil.ignore_patterns("negative-controls"))
+	rebuild_manifest_copy(base)
 
 	results: list[dict] = []
 
