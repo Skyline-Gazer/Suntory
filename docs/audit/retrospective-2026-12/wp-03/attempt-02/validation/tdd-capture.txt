@@ -18,10 +18,10 @@ failure_checks: ["register_expected_ids_present"]
 === GREEN: validate_handoff.py --git-commit <producer_output_commit from handoff-commit.json> ===
 === GREEN captured stdout (validate @ producer) ===
 {
-  "ok": true,
-  "failures": 0
+  "ok": false,
+  "failures": 2
 }
-exit_code: 0
+exit_code: 1
 
 === GREEN: run_controls.py @ producer ===
 === GREEN captured stdout (controls summary) ===
@@ -34,10 +34,10 @@ exit_code: 0
 
 === Negative controls; each must fire named check ===
 controls_results_entries: 24
-controls_results_sha256: 7870cf636f9cd7de57ea1d3d59e54f1c0c22ef2a2f196428679b6e2b0f7233d6
+controls_results_sha256: b2921a7955f40031962d02d3ac251b99223a53f78100fd4d8bb3a8006b30c178
 
 === Positive control: full validate_handoff @ <producer_output_commit from handoff-commit.json> ===
 {
-  "ok": true,
-  "failures": 0
+  "ok": false,
+  "failures": 2
 }

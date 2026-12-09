@@ -431,7 +431,6 @@ def validate(root: str, git_commit: str | None) -> dict:
 			tmp_out = os.path.join(scratch_cap, "tdd-capture.regen.txt")
 			env = {
 				**os.environ,
-				"WP03_SKIP_CONTROLS_IN_CAPTURE": "1",
 				"WP03_SKIP_TDD_GUARD": "1",
 			}
 			proc = subprocess.run(

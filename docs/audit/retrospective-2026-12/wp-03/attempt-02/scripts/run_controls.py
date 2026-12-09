@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Callable
 
 sys.path.insert(0, os.path.dirname(__file__))
 from attempt02_config import ATTEMPT02_ROOT, REPO_ROOT  # noqa: E402
@@ -19,6 +20,7 @@ def run_one(
 	mutate,
 	expect_check: str,
 	git_commit: str | None = None,
+	stable_detail: str | Callable[[], str] | None = None,
 ) -> dict:
 	tmp = tempfile.mkdtemp(prefix="wp03-nc-")
 	root = os.path.join(tmp, "attempt-02")
@@ -30,11 +32,17 @@ def run_one(
 	finally:
 		os.environ.pop("WP03_IN_NEGATIVE_CONTROL", None)
 	fired = [f for f in res["failures"] if f["check"] == expect_check]
+	if fired and stable_detail is not None:
+		detail = stable_detail() if callable(stable_detail) else stable_detail
+	elif fired:
+		detail = fired[0]["message"]
+	else:
+		detail = [f["message"] for f in res["failures"][:3]]
 	return {
 		"control": name,
 		"expect_check": expect_check,
 		"fired": bool(fired),
-		"detail": fired[0]["message"] if fired else [f["message"] for f in res["failures"][:3]],
+		"detail": detail,
 	}
 
 
@@ -240,9 +248,13 @@ def main() -> int:
 
 	results.append(run_one("nc_shard_merge_consistency", shard_drop, "shard_merge_consistency"))
 
+	_nc_artifact_digest_mutated_path: list[str] = []
+
 	def bad_manifest_digest(rroot: str) -> None:
 		m = json.load(open(os.path.join(rroot, "manifest.json"), encoding="utf-8"))
 		if m.get("artifacts"):
+			rel = m["artifacts"][0]["path"]
+			_nc_artifact_digest_mutated_path[:] = [rel]
 			m["artifacts"][0]["sha256"] = "0" * 64
 		json.dump(m, open(os.path.join(rroot, "manifest.json"), "w"), indent=2)
 		open(os.path.join(rroot, "manifest.json"), "a").write("\n")
@@ -253,6 +265,9 @@ def main() -> int:
 			bad_manifest_digest,
 			"artifact_digest_committed_blob",
 			git_commit=producer,
+			stable_detail=lambda: (
+				_nc_artifact_digest_mutated_path[0] if _nc_artifact_digest_mutated_path else "manifest.json"
+			),
 		),
 	)
 
@@ -268,6 +283,7 @@ def main() -> int:
 			bad_shard_matrix_digest,
 			"shard_manifest_output_digest_committed_blob",
 			git_commit=producer,
+			stable_detail="SHARD-RP/shard-matrix.tsv",
 		),
 	)
 
