@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "case": "untampered",
+      "exit_code": 0,
+      "result": {
+        "failures": 0,
+        "ok": true
+      }
+    },
+    {
+      "case": "tamper_manifest_digest",
+      "exit_code": 1,
+      "result": {
+        "failures": 1,
+        "ok": false
+      }
+    },
+    {
+      "case": "truncate_shard_evidence",
+      "exit_code": 1,
+      "result": {
+        "ok": false,
+        "parse_error": ""
+      }
+    },
+    {
+      "case": "duplicate_evidence_id",
+      "exit_code": 1,
+      "result": {
+        "failures": 3,
+        "ok": false
+      }
+    },
+    {
+      "case": "missing_artifact",
+      "exit_code": 1,
+      "result": {
+        "failures": 1,
+        "ok": false
+      }
+    },
+    {
+      "case": "coverage_mismatch",
+      "exit_code": 1,
+      "result": {
+        "failures": 1,
+        "ok": false
+      }
+    },
+    {
+      "case": "delta_dangling_evidence_id",
+      "exit_code": 1,
+      "result": {
+        "failures": 3,
+        "ok": false
+      }
+    },
+    {
+      "case": "observed_line_count_only",
+      "exit_code": 1,
+      "result": {
+        "failures": 3,
+        "ok": false
+      }
+    },
+    {
+      "case": "fixture_coverage_gap",
+      "exit_code": 1,
+      "result": {
+        "failures": 2,
+        "ok": false
+      }
+    },
+    {
+      "case": "evidence_unknown_fixture",
+      "exit_code": 1,
+      "result": {
+        "failures": 3,
+        "ok": false
+      }
+    },
+    {
+      "case": "evidence_fixture_scope",
+      "exit_code": 1,
+      "result": {
+        "failures": 3,
+        "ok": false
+      }
+    },
+    {
+      "case": "fixture_locator_unresolved",
+      "exit_code": 1,
+      "result": {
+        "failures": 3,
+        "ok": false
+      }
+    },
+    {
+      "case": "fixture_rule_resolves_zero",
+      "exit_code": 1,
+      "result": {
+        "failures": 3,
+        "ok": false
+      }
+    }
+  ],
+  "negative_controls_nonzero": true,
+  "results_digest": "37e39deb867f09fbecfab6e85f52a24160a12e50d7a43df68a93d33b8685cb9b",
+  "untampered_exit_0": true
+}
