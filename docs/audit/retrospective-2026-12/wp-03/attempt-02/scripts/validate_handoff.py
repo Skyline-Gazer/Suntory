@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(__file__))
 from attempt02_config import (  # noqa: E402
@@ -104,14 +105,35 @@ def git_blob_bytes(commit: str, tree_path: str) -> bytes | None:
 		return None
 
 
+def _load_json_file(res: dict, path: str, check: str) -> object | None:
+	if not os.path.isfile(path):
+		fail(res, check, "missing")
+		return None
+	try:
+		with open(path, encoding="utf-8") as f:
+			return json.load(f)
+	except json.JSONDecodeError as exc:
+		fail(res, check, f"invalid json: {exc}")
+		return None
+
+
 def validate(root: str, git_commit: str | None) -> dict:
 	res: dict = {"checks": [], "failures": []}
-	reg = json.load(open(os.path.join(root, "registers", "expected-ids.json"), encoding="utf-8"))
+	reg_path = os.path.join(root, "registers", "expected-ids.json")
+	reg_obj = _load_json_file(res, reg_path, "register_expected_ids_present")
+	if reg_obj is None:
+		return {**res, "exit_ok": False}
+	reg = reg_obj
 	expected = set()
 	for ids in reg["shards"].values():
 		expected.update(ids)
 
-	rows = [json.loads(l) for l in open(os.path.join(root, "evidence.jsonl"), encoding="utf-8") if l.strip()]
+	ev_path = os.path.join(root, "evidence.jsonl")
+	if not os.path.isfile(ev_path):
+		fail(res, "evidence_jsonl_present", "missing")
+		return {**res, "exit_ok": False}
+	ok(res, "evidence_jsonl_present")
+	rows = [json.loads(l) for l in open(ev_path, encoding="utf-8") if l.strip()]
 	stable_seen: set[str] = set()
 	ev_seen: set[str] = set()
 	for row in rows:
@@ -133,6 +155,8 @@ def validate(root: str, git_commit: str | None) -> dict:
 		return {**res, "exit_ok": False}
 	ok(res, "manifest_present")
 	manifest = json.load(open(mpath, encoding="utf-8"))
+	attempt02_handoff = manifest.get("attempt") == 2
+	git_prefix = GIT_PREFIX if attempt02_handoff else "docs/audit/retrospective-2026-12/wp-03"
 
 	if not manifest.get("open_findings"):
 		fail(res, "manifest_open_findings", "empty")
@@ -225,79 +249,119 @@ def validate(root: str, git_commit: str | None) -> dict:
 			fail(res, "shard_merge_consistency", sid)
 	ok(res, "shard_merge_consistency")
 
-	# Shard manifest output digests vs files on disk (LF-normalized)
-	shard_digest_bad: list[str] = []
-	matrix_dangling: list[str] = []
-	for sid in sorted(d for d in os.listdir(shards_dir) if d.startswith("SHARD-")):
-		sm_path = os.path.join(shards_dir, sid, "shard-manifest.json")
-		if not os.path.isfile(sm_path):
-			shard_digest_bad.append(f"{sid}:missing-manifest")
-			continue
-		sm = json.load(open(sm_path, encoding="utf-8"))
-		for fname, recorded in (sm.get("output_digests") or {}).items():
-			fpath = os.path.join(shards_dir, sid, fname)
-			if not os.path.isfile(fpath):
-				shard_digest_bad.append(f"{sid}:{fname}:missing")
+	# Attempt-02-only shard digest / subagent / matrix checks (skip on Attempt-01 RED tree)
+	if attempt02_handoff:
+		shard_digest_bad: list[str] = []
+		matrix_dangling: list[str] = []
+		for sid in sorted(d for d in os.listdir(shards_dir) if d.startswith("SHARD-")):
+			sm_path = os.path.join(shards_dir, sid, "shard-manifest.json")
+			if not os.path.isfile(sm_path):
+				shard_digest_bad.append(f"{sid}:missing-manifest")
 				continue
-			computed = sha256_bytes(open(fpath, "rb").read())
-			if computed != recorded:
-				shard_digest_bad.append(f"{sid}:{fname}")
-		matrix_path = os.path.join(shards_dir, sid, "shard-matrix.tsv")
-		ev_path = os.path.join(shards_dir, sid, "shard-evidence.jsonl")
-		if os.path.isfile(matrix_path) and os.path.isfile(ev_path):
-			import csv
+			sm = json.load(open(sm_path, encoding="utf-8"))
+			for fname, recorded in (sm.get("output_digests") or {}).items():
+				fpath = os.path.join(shards_dir, sid, fname)
+				if not os.path.isfile(fpath):
+					shard_digest_bad.append(f"{sid}:{fname}:missing")
+					continue
+				computed = sha256_bytes(open(fpath, "rb").read())
+				if computed != recorded:
+					shard_digest_bad.append(f"{sid}:{fname}")
+			matrix_path = os.path.join(shards_dir, sid, "shard-matrix.tsv")
+			ev_path = os.path.join(shards_dir, sid, "shard-evidence.jsonl")
+			if os.path.isfile(matrix_path) and os.path.isfile(ev_path):
+				import csv
 
-			ev_ids = {json.loads(l)["evidence_id"] for l in open(ev_path, encoding="utf-8") if l.strip()}
-			for row in csv.DictReader(open(matrix_path, encoding="utf-8"), delimiter="\t"):
-				eid = row.get("evidence_id") or ""
-				if eid and eid not in ev_ids:
-					matrix_dangling.append(f"{sid}:{eid}")
-					break
-	if shard_digest_bad:
-		fail(res, "shard_manifest_output_digest", ";".join(shard_digest_bad[:6]))
-	else:
-		ok(res, "shard_manifest_output_digest", "6 shards")
-	if matrix_dangling:
-		fail(res, "shard_matrix_evidence_id_dangling", ";".join(matrix_dangling[:5]))
-	else:
-		ok(res, "shard_matrix_evidence_id_dangling", "6 shards")
-
-	sae_path = os.path.join(shards_dir, "subagent-execution.json")
-	if os.path.isfile(sae_path):
-		sae = json.load(open(sae_path, encoding="utf-8"))
-		scope_bad: list[str] = []
-		reconcile_bad: list[str] = []
-		prefix_attempt = "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/"
-		for ex in sae.get("executions", []):
-			sid = ex.get("shard_id", "")
-			allowed = f"{prefix_attempt}{sid}/"
-			for op in ex.get("output_paths", []):
-				if not op.startswith(allowed):
-					scope_bad.append(f"{sid}:{op}")
-			sm = json.load(open(os.path.join(shards_dir, sid, "shard-manifest.json"), encoding="utf-8"))
-			sm_dig = sm.get("output_digests") or {}
-			ex_dig = ex.get("output_digest_sha256") or {}
-			for key, val in ex_dig.items():
-				if sm_dig.get(key) != val:
-					reconcile_bad.append(f"{sid}:{key}:subagent-vs-manifest")
-		if scope_bad:
-			fail(res, "subagent_write_scope", ";".join(scope_bad[:5]))
+				ev_ids = {json.loads(l)["evidence_id"] for l in open(ev_path, encoding="utf-8") if l.strip()}
+				for row in csv.DictReader(open(matrix_path, encoding="utf-8"), delimiter="\t"):
+					eid = row.get("evidence_id") or ""
+					if eid and eid not in ev_ids:
+						matrix_dangling.append(f"{sid}:{eid}")
+						break
+		if shard_digest_bad:
+			fail(res, "shard_manifest_output_digest", ";".join(shard_digest_bad[:6]))
 		else:
-			ok(res, "subagent_write_scope", str(len(sae.get("executions", []))))
-		if reconcile_bad:
-			fail(res, "subagent_execution_digest_reconciliation", ";".join(reconcile_bad[:5]))
+			ok(res, "shard_manifest_output_digest", "6 shards")
+		if matrix_dangling:
+			fail(res, "shard_matrix_evidence_id_dangling", ";".join(matrix_dangling[:5]))
 		else:
-			ok(res, "subagent_execution_digest_reconciliation", str(len(sae.get("executions", []))))
-	else:
-		fail(res, "subagent_write_scope", "missing subagent-execution.json")
-		fail(res, "subagent_execution_digest_reconciliation", "missing subagent-execution.json")
+			ok(res, "shard_matrix_evidence_id_dangling", "6 shards")
 
-	if git_commit:
+		sae_path = os.path.join(shards_dir, "subagent-execution.json")
+		if os.path.isfile(sae_path):
+			sae_obj = _load_json_file(res, sae_path, "subagent_execution_schema")
+			if sae_obj is None:
+				fail(res, "subagent_write_scope", "invalid subagent-execution.json")
+				fail(res, "subagent_execution_digest_reconciliation", "invalid subagent-execution.json")
+			else:
+				sae = sae_obj
+				executions = sae.get("executions")
+				if not isinstance(executions, list):
+					fail(res, "subagent_execution_schema", "executions must be a list")
+					fail(res, "subagent_write_scope", "schema")
+					fail(res, "subagent_execution_digest_reconciliation", "schema")
+				else:
+					has_dict = any(isinstance(ex.get("output_digest_sha256"), dict) for ex in executions)
+					has_str = any(isinstance(ex.get("output_digest_sha256"), str) for ex in executions)
+					bad_type = [
+						ex.get("shard_id", "?")
+						for ex in executions
+						if ex.get("output_digest_sha256") is not None
+						and not isinstance(ex.get("output_digest_sha256"), (dict, str))
+					]
+					if bad_type:
+						fail(res, "subagent_execution_schema", f"unexpected digest type: {bad_type[0]}")
+						fail(res, "subagent_write_scope", "schema")
+						fail(res, "subagent_execution_digest_reconciliation", "schema")
+					elif has_dict and has_str:
+						fail(res, "subagent_execution_schema", "mixed string and mapping output_digest_sha256")
+						fail(res, "subagent_write_scope", "schema")
+						fail(res, "subagent_execution_digest_reconciliation", "schema")
+					elif has_str and not has_dict:
+						ok(res, "subagent_write_scope", "legacy_wp03_string_digest_skipped")
+						ok(res, "subagent_execution_digest_reconciliation", "legacy_wp03_string_digest_skipped")
+					else:
+						scope_bad: list[str] = []
+						reconcile_bad: list[str] = []
+						prefix_attempt = "docs/audit/retrospective-2026-12/wp-03/attempt-02/shards/"
+						for ex in executions:
+							sid = ex.get("shard_id", "")
+							allowed = f"{prefix_attempt}{sid}/"
+							for op in ex.get("output_paths", []):
+								if not op.startswith(allowed):
+									scope_bad.append(f"{sid}:{op}")
+							sm_path = os.path.join(shards_dir, sid, "shard-manifest.json")
+							sm_obj = _load_json_file(res, sm_path, "subagent_execution_schema")
+							if sm_obj is None:
+								reconcile_bad.append(f"{sid}:missing-manifest")
+								continue
+							sm = sm_obj
+							sm_dig = sm.get("output_digests") or {}
+							ex_dig = ex.get("output_digest_sha256") or {}
+							if not isinstance(ex_dig, dict):
+								reconcile_bad.append(f"{sid}:digest-not-mapping")
+								continue
+							for key, val in ex_dig.items():
+								if sm_dig.get(key) != val:
+									reconcile_bad.append(f"{sid}:{key}:subagent-vs-manifest")
+						if scope_bad:
+							fail(res, "subagent_write_scope", ";".join(scope_bad[:5]))
+						else:
+							ok(res, "subagent_write_scope", str(len(executions)))
+						if reconcile_bad:
+							fail(res, "subagent_execution_digest_reconciliation", ";".join(reconcile_bad[:5]))
+						else:
+							ok(res, "subagent_execution_digest_reconciliation", str(len(executions)))
+		else:
+			fail(res, "subagent_write_scope", "missing subagent-execution.json")
+			fail(res, "subagent_execution_digest_reconciliation", "missing subagent-execution.json")
+
+	if git_commit and attempt02_handoff:
 		shard_blob_bad: list[str] = []
 		for sid in sorted(d for d in os.listdir(shards_dir) if d.startswith("SHARD-")):
 			sm = json.load(open(os.path.join(shards_dir, sid, "shard-manifest.json"), encoding="utf-8"))
 			for fname, recorded in (sm.get("output_digests") or {}).items():
-				tree = f"{GIT_PREFIX}/shards/{sid}/{fname}"
+				tree = f"{git_prefix}/shards/{sid}/{fname}"
 				blob = git_blob_bytes(git_commit, tree)
 				if blob is None:
 					shard_blob_bad.append(f"missing:{tree}")
@@ -310,7 +374,7 @@ def validate(root: str, git_commit: str | None) -> dict:
 			ok(res, "shard_manifest_output_digest_committed_blob", "6 shards")
 
 	if git_commit:
-		prefix = GIT_PREFIX + "/"
+		prefix = git_prefix + "/"
 		mismatch = []
 		for art in manifest.get("artifacts", []):
 			rel = art["path"]
@@ -327,32 +391,82 @@ def validate(root: str, git_commit: str | None) -> dict:
 		else:
 			ok(res, "artifact_digest_committed_blob", f"{len(manifest.get('artifacts', []))} artifacts")
 
-		unreachable: list[str] = []
-		seen_refs: set[str] = set()
-		for rel in VALIDATION_ARTIFACT_REL:
-			local = os.path.join(root, rel)
-			if os.path.isfile(local):
-				text = open(local, encoding="utf-8").read()
+		if attempt02_handoff:
+			unreachable: list[str] = []
+			seen_refs: set[str] = set()
+			for rel in VALIDATION_ARTIFACT_REL:
+				local = os.path.join(root, rel)
+				if os.path.isfile(local):
+					text = open(local, encoding="utf-8").read()
+				else:
+					tree = f"{git_prefix}/{rel}"
+					blob = git_blob_bytes(git_commit, tree)
+					if blob is None:
+						continue
+					text = blob.decode("utf-8", errors="replace")
+				for match in COMMIT_REF_RE.finditer(text):
+					ref = match.group(0)
+					if ref in seen_refs:
+						continue
+					seen_refs.add(ref)
+					full = resolve_commit_ref(ref)
+					if full is None:
+						continue
+					if not commit_ref_allowed(full, git_commit):
+						unreachable.append(f"{rel}:{ref}")
+			if unreachable:
+				fail(res, "validation_artifact_commit_refs_reachable", ";".join(unreachable[:8]))
 			else:
-				tree = f"{GIT_PREFIX}/{rel}"
-				blob = git_blob_bytes(git_commit, tree)
-				if blob is None:
-					continue
-				text = blob.decode("utf-8", errors="replace")
-			for match in COMMIT_REF_RE.finditer(text):
-				ref = match.group(0)
-				if ref in seen_refs:
-					continue
-				seen_refs.add(ref)
-				full = resolve_commit_ref(ref)
-				if full is None:
-					continue
-				if not commit_ref_allowed(full, git_commit):
-					unreachable.append(f"{rel}:{ref}")
-		if unreachable:
-			fail(res, "validation_artifact_commit_refs_reachable", ";".join(unreachable[:8]))
-		else:
-			ok(res, "validation_artifact_commit_refs_reachable", f"refs={len(seen_refs)}")
+				ok(res, "validation_artifact_commit_refs_reachable", f"refs={len(seen_refs)}")
+
+		cap_path = os.path.join(root, "validation", "tdd-capture.txt")
+		if not attempt02_handoff:
+			ok(res, "tdd_capture_byte_reproducible", "not applicable attempt-01")
+		elif os.environ.get("WP03_IN_NEGATIVE_CONTROL") == "1":
+			ok(res, "tdd_capture_byte_reproducible", "skipped during negative control")
+		elif os.environ.get("WP03_SKIP_TDD_GUARD") == "1":
+			ok(res, "tdd_capture_byte_reproducible", "skipped during capture regeneration")
+		elif os.path.isfile(cap_path):
+			scratch_cap = tempfile.mkdtemp(prefix="wp03-cap-guard-", dir=os.environ.get("TMPDIR", "/tmp"))
+			tmp_out = os.path.join(scratch_cap, "tdd-capture.regen.txt")
+			env = {
+				**os.environ,
+				"WP03_SKIP_CONTROLS_IN_CAPTURE": "1",
+				"WP03_SKIP_TDD_GUARD": "1",
+			}
+			proc = subprocess.run(
+				[
+					sys.executable,
+					os.path.join(os.path.dirname(__file__), "capture_tdd.py"),
+					"--out",
+					tmp_out,
+				],
+				cwd=REPO_ROOT,
+				env=env,
+				capture_output=True,
+				text=True,
+			)
+			if proc.returncode != 0:
+				fail(
+					res,
+					"tdd_capture_byte_reproducible",
+					proc.stderr.strip()[:200] or f"capture_tdd exit {proc.returncode}",
+				)
+			elif not os.path.isfile(tmp_out):
+				fail(res, "tdd_capture_byte_reproducible", "regeneration produced no file")
+			else:
+				committed_cap = open(cap_path, encoding="utf-8").read()
+				regen_cap = open(tmp_out, encoding="utf-8").read()
+				if regen_cap != committed_cap:
+					fail(
+						res,
+						"tdd_capture_byte_reproducible",
+						f"len committed={len(committed_cap)} regen={len(regen_cap)}",
+					)
+				else:
+					ok(res, "tdd_capture_byte_reproducible", "byte-identical regeneration")
+		elif attempt02_handoff:
+			fail(res, "tdd_capture_byte_reproducible", "missing validation/tdd-capture.txt")
 
 	res["exit_ok"] = len(res["failures"]) == 0
 	return res

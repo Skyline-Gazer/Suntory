@@ -24,7 +24,11 @@ def run_one(
 	root = os.path.join(tmp, "attempt-02")
 	shutil.copytree(ATTEMPT02_ROOT, root)
 	mutate(root)
-	res = validate(root, git_commit)
+	os.environ["WP03_IN_NEGATIVE_CONTROL"] = "1"
+	try:
+		res = validate(root, git_commit)
+	finally:
+		os.environ.pop("WP03_IN_NEGATIVE_CONTROL", None)
 	fired = [f for f in res["failures"] if f["check"] == expect_check]
 	return {
 		"control": name,
@@ -45,6 +49,16 @@ def producer_commit_for_controls() -> str:
 	)
 	if "handoff-commit" in subject:
 		return subprocess.check_output(["git", "rev-parse", f"{head}^"], cwd=REPO_ROOT, text=True).strip()
+	if "qa-receipt" in subject or "QA receipt" in subject:
+		parent = subprocess.check_output(["git", "rev-parse", f"{head}^"], cwd=REPO_ROOT, text=True).strip()
+		parent_subject = subprocess.check_output(
+			["git", "log", "-1", "--format=%s", parent],
+			cwd=REPO_ROOT,
+			text=True,
+		)
+		if "handoff-commit" in parent_subject:
+			return subprocess.check_output(["git", "rev-parse", f"{parent}^"], cwd=REPO_ROOT, text=True).strip()
+		return parent
 
 	handoff_tip = subprocess.check_output(
 		["git", "log", "-1", "--format=%H", "--", f"{prefix}/handoff-commit.json"],
@@ -69,7 +83,12 @@ def producer_commit_for_controls() -> str:
 				cwd=REPO_ROOT,
 				text=True,
 			)
-			if touches.strip().startswith(prefix):
+			meaningful = [
+				line
+				for line in touches.splitlines()
+				if line.startswith(prefix) and not line.endswith("qa-receipt.json")
+			]
+			if meaningful:
 				return head
 		return prior_producer
 	return head
@@ -261,6 +280,21 @@ def main() -> int:
 
 	results.append(
 		run_one("nc_shard_manifest_output_digest", bad_shard_manifest_local, "shard_manifest_output_digest"),
+	)
+
+	def bad_subagent_schema(rroot: str) -> None:
+		sae_path = os.path.join(rroot, "shards", "subagent-execution.json")
+		sae = json.load(open(sae_path, encoding="utf-8"))
+		sae["executions"][0]["output_digest_sha256"] = "a" * 64
+		json.dump(sae, open(sae_path, "w"), indent=2)
+		open(sae_path, "a").write("\n")
+
+	results.append(
+		run_one(
+			"nc_subagent_execution_schema",
+			bad_subagent_schema,
+			"subagent_execution_schema",
+		),
 	)
 
 	def bad_subagent_reconcile(rroot: str) -> None:
