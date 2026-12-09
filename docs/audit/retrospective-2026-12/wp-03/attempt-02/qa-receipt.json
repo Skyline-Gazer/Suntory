@@ -1,36 +1,40 @@
 {
-  "receipt_version": "2.0",
+  "receipt_version": "3.0",
   "receipt_type": "independent_qa_verdict",
   "audit_wp": "REA-WP-03",
   "audit_gate": "REA-G03",
   "attempt": 2,
+  "qa_round": 3,
   "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
   "contract_revision": "REA Revision 4",
   "verdict": "FAIL",
-  "verdict_basis": "Second independent QA re-ran the full mechanical gate (303/303 coverage, digest chain at producer Q, merge parity, validator GREEN at Q, 23/23 negative controls, substantive spot-checks including ICR-OD-10 effective D). Prior round recoverable defects (shard-matrix digest drift, missing GREEN stdout) are remediated at Q. One new recoverable audit-process defect blocks admission: validation/tdd-capture.txt RED cannot be reproduced with the committed validator — Attempt-01 run crashes (AttributeError on legacy subagent-execution output_digest_sha256 string schema) instead of emitting the recorded named-check failures; transcript layout also does not match scripts/capture_tdd.py output.",
+  "verdict_basis": "Remediation 10 satisfies mechanical integrity (digest chain, merge, reproducible capture_tdd.py transcript, honest RED with 38 named checks, GREEN at producer U2, 24/24 negative controls). Independent full scan found three stable IDs (C1, C2, C3) marked VERIFIED while evidence_path/evidence_line_range cannot contain evidence_anchor_quote, and row notes state tarball existence is UNVERIFIED at audit level—material evidence-integrity defect under REA-OD-02 recoverable class (c); PASS_WITH_LIMITATIONS forbidden.",
   "gate_decision": {
     "result": "REMEDIATION_REQUIRED",
-    "downstream_dispatch": "REA-OD-02 fail-closed: do not admit REA-WP-04 on G03 until TDD RED is honestly captured and re-verified.",
-    "next_action": "Harden validate_handoff.py RED path for Attempt-01 subagent-execution schema (or archive Attempt-01 without that file for RED), rerun capture_tdd.py, commit raw transcript with exit codes and json-out failure_checks; new handoff pair and fresh independent QA.",
+    "downstream_dispatch": "REA-OD-02 fail-closed: do not admit REA-WP-04 on G03 until C1–C3 rows are corrected or reclassified with anchors validated and validator extended for jsonl-* ranges if retained.",
+    "next_action": "Fix EV-WP03A02-SPOC-0001/0002/0003 evidence_path and line ranges (or set verification_status UNVERIFIED with reason); extend validate_handoff anchor_quote_in_range for jsonl-*; refresh manifest if needed; new handoff pair and fresh independent QA.",
     "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json authored"
   },
   "immutable_inputs": {
     "branch": "audit/rea-2026-12",
     "g03_base_commit": "62f8e318e3831bc37795073829d5b6193f72c145",
-    "producer_output_commit": "7e67360f0b714c3e28102f0496e9dec790651e86",
-    "handoff_tip_commit": "9e868446d95025e66f97e881e22112cc23012b5a",
+    "producer_output_commit": "d518b1e8631ef31e55725e0c9559e6b2a9ceb248",
+    "handoff_tip_commit": "8075ff68fdd75482ff48cf72f2938560fc19fb7a",
     "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-    "manifest_sha256": "3f1992518c3c1072ffc7e0c9b9196708c66a34171707676a4628ddaba7e3a773",
+    "manifest_sha256": "7c0dc80c7685f68dd919b72f939e13a60a860ce546f05333cd97455ae84312be",
     "evidence_sha256": "bc0ec87650e0eafccd04f0070b7501fc951083db2e3c18f0950cde990fcb562f",
     "attempt01_producer_commit": "afd0fb1c7a8671cbc25a240691c5a6313b8e44f7",
     "attempt01_tip_commit": "7b2e7ad59d1972f3036634a1a7a09eca9e73f7ba",
-    "prior_qa_receipt_commit": "f99f5603e3c104d25ea87af320ef4fc859f2aeb4"
+    "prior_qa_receipt_commits": [
+      "f99f5603e3c104d25ea87af320ef4fc859f2aeb4",
+      "16271a6d7baf164df8a7120ec0b8b81d2a154dc7"
+    ]
   },
   "reviewer": {
     "role": "independent QA principal (REA-OD-01)",
-    "principal_session_id": "orca_session_id:1b547775-c06b-456e-bc2b-6de181a9026e",
-    "task_id": "task_dd9f05d06846",
-    "dispatch_id": "ctx_2f5674335d94",
+    "principal_session_id": "orca_session_id:7ff7a6cf-6bf6-49ad-9f12-0fbe70750bde",
+    "task_id": "task_f8a41416474f",
+    "dispatch_id": "ctx_3112df54e933",
     "harness": "cursor",
     "model_id": "composer-2.5",
     "model_verification": {
@@ -38,8 +42,8 @@
       "exit_code": 0,
       "result": "cursor-agent 2026.12.04-3564be9; dispatch preamble pins composer-2.5 (no substitution)"
     },
-    "qa_worktree": "/home/ian/workspace/rea/rea-wp-03-qa2",
-    "scratch": "/home/ian/workspace/rea/rea-wp-03-qa2-scratch",
+    "qa_worktree": "/home/ian/workspace/rea/rea-wp-03-qa3",
+    "scratch": "/home/ian/workspace/rea/rea-wp-03-qa3-scratch",
     "subagents_used": 0
   },
   "independence": {
@@ -53,7 +57,7 @@
       "f4b098fb-b722-41cf-8ceb-18f832e90e9b"
     ],
     "overlap": "none",
-    "statement": "This session is orca_session_id:1b547775-c06b-456e-bc2b-6de181a9026e and is not the producing principal or any listed producer subagent."
+    "statement": "This session is orca_session_id:7ff7a6cf-6bf6-49ad-9f12-0fbe70750bde and is not the producing principal or any listed producer subagent."
   },
   "coverage_counts": {
     "expected_stable_ids": 303,
@@ -68,30 +72,39 @@
   },
   "findings": [
     {
-      "finding_id": "F-H-002",
+      "finding_id": "F-K-001",
       "severity": "BLOCKING",
       "classification": "recoverable",
-      "area": "tdd_red_transcript",
-      "summary": "Committed validation/tdd-capture.txt RED is not reproducible with validate_handoff.py at Q on Attempt-01 @ 7b2e7ad59d.",
-      "evidence": "Independent rerun: python3 validate_handoff.py --root <git archive wp-03 @ B> --git-commit 7b2e7ad59d exits 1 with AttributeError at validate_handoff.py:280 (output_digest_sha256 is str in Attempt-01 subagent-execution.json, dict expected). No --json-out emitted. Committed capture shows prose Command blocks and header 'validate_handoff on Attempt-01' whereas capture_tdd.py writes 'validator on Attempt-01' and failure_entries line without Command stanza for RED.",
-      "remediation": "Fix validator RED path or RED fixture; regenerate tdd-capture.txt via capture_tdd.py with captured stderr; independent re-QA."
+      "area": "substantive_evidence_C1_C2_C3",
+      "summary": "C1, C2, C3 are VERIFIED but cited anchors are absent from evidence_path at evidence_line_range.",
+      "evidence": "Independent quote_in_range on git blobs @ evidence_commit_sha: shared-poc-register.tsv lines jsonl-22/10/40 do not contain anchors (e.g. C1 anchor is markdown [vc] reference). Row notes state 'immutable tarball existence UNVERIFIED at audit level' while verification_status is VERIFIED.",
+      "remediation": "Correct path/range/status for C1–C3 or reclassify UNVERIFIED; re-run validator and independent QA."
+    },
+    {
+      "finding_id": "F-G-001",
+      "severity": "MAJOR",
+      "classification": "recoverable",
+      "area": "validator_gap",
+      "summary": "validate_handoff.py anchor_quote_in_range skips jsonl-* line ranges.",
+      "evidence": "validate_handoff.py:233 only matches ^\\d+-\\d+$; jsonl-694 (ICR-OD-10) and jsonl-* on TSV paths bypass mechanical anchor enforcement, masking F-K-001.",
+      "remediation": "Extend anchor check to jsonl-* and frozen-wp01-cutoff paths in producer validator."
     },
     {
       "finding_id": "F-PRIOR-RESOLVED-001",
       "severity": "INFO",
       "classification": "invalid",
-      "area": "prior_qa_f99f5603e",
-      "summary": "First QA round shard-matrix digest mismatch at producer K is remediated.",
-      "evidence": "At Q, all six shard-manifest.json output_digests for shard-matrix.tsv and shard-evidence.jsonl match git show Q:<path> LF-normalized SHA-256; subagent-execution output_digest_sha256 matches shard manifests.",
+      "area": "remediation_10_tdd",
+      "summary": "Round-2 RED AttributeError and non-reproducible capture remediated at U2/V.",
+      "evidence": "python3 scripts/capture_tdd.py at V byte-matches committed validation/tdd-capture.txt and controls-results.json; independent RED on Attempt-01 @ 7b2e7ad yields 38 failures including artifact_digest_committed_blob, not schema crash.",
       "remediation": "none"
     },
     {
       "finding_id": "F-PRIOR-RESOLVED-002",
       "severity": "INFO",
       "classification": "invalid",
-      "area": "prior_qa_f99f5603e",
-      "summary": "First QA round missing GREEN validate stdout is remediated in tdd-capture.txt at Q.",
-      "evidence": "validation/tdd-capture.txt includes captured stdout {\"ok\": true, \"failures\": 0} for validate_handoff.py --git-commit Q.",
+      "area": "remediation_09_digests",
+      "summary": "Shard-matrix digest drift from round 1 remediated.",
+      "evidence": "All manifest artifacts and six shard output_digests match git show V:<path> SHA-256; handoff-commit.json manifest_sha256 and evidence_sha256 match git show U2 blobs.",
       "remediation": "none"
     }
   ],
@@ -99,98 +112,98 @@
     {
       "id": "A",
       "name": "chain_and_scope",
-      "command": "git rev-parse HEAD; git rev-parse HEAD^; git show HEAD:.../handoff-commit.json",
+      "command": "git rev-parse HEAD; git rev-parse HEAD^; git merge-base --is-ancestor {prior tips} HEAD; git diff --name-only 62f8e318..8075ff68f",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "HEAD=R=9e868446d; parent=Q=7e67360f; handoff at R names Q; diff 62f8e318..R only under docs/audit/retrospective-2026-12/wp-03/; origin/audit/rea-2026-12 reflog fast-forward 2e100277c -> 9e868446d; wp-03 root unchanged since 62f8e318."
+      "detail": "HEAD=V=8075ff68f; parent=U2=d518b1e8; handoff-commit.json names U2; ancestors 9e868446d,16271a6d7,464ca06d8; diff only under docs/audit/retrospective-2026-12/wp-03/; origin/audit/rea-2026-12=8075ff68f; reflog fast-forward only."
     },
     {
       "id": "B",
       "name": "digests_committed_blobs",
-      "command": "python3 digest recompute vs manifest.json artifacts and shard manifests at git show Q:",
+      "command": "python3 recompute SHA-256 git show V: and U2: vs manifest/shard-manifest/handoff-commit.json",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "39/39 manifest artifacts at Q match; six shard output_digests match Q blobs; handoff-commit.json at R manifest_sha256 and evidence_sha256 match Q blobs."
+      "detail": "0/39 manifest artifact digest mismatches; 0/12 shard output digest mismatches; handoff manifest_sha256 and evidence_sha256 match U2 blobs."
     },
     {
       "id": "C",
       "name": "coverage_reconciliation",
-      "command": "registers/expected-ids.json vs evidence.jsonl; merge_shards parity",
+      "command": "python3 merge_shards.py --check; registers/expected-ids.json shards union",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "303 expected IDs; zero duplicates; shard union equals expected; sorted merged shards equal committed evidence.jsonl; manifest denominators reconcile 303 with documented overlaps."
+      "detail": "303 rows; 303 unique stable and evidence IDs; shard union equals expected-ids; merge_shards parity with committed evidence.jsonl; manifest denominator arithmetic documents overlaps to 303."
     },
     {
       "id": "D",
       "name": "evidence_substance_full_scan",
-      "command": "python3 303-row anchor/path/template scan",
-      "exit_code": 0,
-      "result": "PASS",
-      "detail": "Zero template R quotes; all paths resolve; all numeric/jsonl anchors verified in range for 303 rows."
+      "command": "python3 303-row path resolve + quote_in_range all VERIFIED",
+      "exit_code": 1,
+      "result": "FAIL",
+      "detail": "4/93 VERIFIED rows fail independent quote_in_range (C1,C2,C3 wrong TSV+jsonl pairing; ICR-OD-10 passes manual jsonl-694 check)."
     },
     {
       "id": "E",
       "name": "effective_authority",
-      "command": "gh api issues/comments/7468573713; wp-01 frozen jsonl line 694",
+      "command": "wp-01 api-issue-comments.jsonl line 694; evidence row ICR-OD-10",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "ICR-OD-10 VERIFIED effective D at #15 comment 7468573713; notes mark historical B superseded."
+      "detail": "ICR-OD-10 anchor matches comment id 7468573713; notes: effective D, historical B superseded."
     },
     {
       "id": "F",
       "name": "findings_limitations",
-      "command": "manifest open_findings vs evidence rows",
+      "command": "manifest open_findings vs evidence disposition counts",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "249 open_findings entries match non-NO_FINDING rows; blockers documented; no all-VERIFIED silent pass."
+      "detail": "open_findings and blockers consistent with non-NO_FINDING rows; UNVERIFIED majority documented; no silent all-VERIFIED."
     },
     {
       "id": "G",
       "name": "validator_controls",
-      "command": "validate_handoff.py --git-commit Q in scratch; run_controls.py",
+      "command": "validate_handoff.py --git-commit U2 and V from repo; run_controls.py; scratch archive + REPO_ROOT patch",
       "exit_code": 0,
-      "result": "PASS",
-      "detail": "Validator exit 0 at Q with zero failures; 23/23 controls fired_expected; no advertised-but-unimplemented checks found vs validate_handoff.py."
+      "result": "PASS_WITH_FINDING",
+      "detail": "validate_handoff at U2 exit 0 failures 0; at V exit 0 failures 0; run_controls 24/24 fired; scratch without REPO_ROOT override fails (attempt02_config derives wrong repo); negative controls require writable repo validation/ path. Validator gap F-G-001 noted."
     },
     {
       "id": "H",
       "name": "tdd_section_14",
-      "command": "validate_handoff.py RED on Attempt-01 @ B vs validation/tdd-capture.txt",
-      "exit_code": 1,
-      "result": "FAIL",
-      "detail": "RED independent rerun crashes; committed RED transcript not reproducible (see F-H-002). GREEN and controls sections match independent runs."
+      "command": "python3 scripts/capture_tdd.py; cmp validation/tdd-capture.txt; cmp controls-results.json; RED validate on archived wp-03 @ 7b2e7ad",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "capture_tdd.py output byte-identical to committed files; RED exit 1 with 38 named failure_checks; GREEN ok true at producer; controls sha256 b2921a7955f40031962d02d3ac251b99223a53f78100fd4d8bb3a8006b30c178."
     },
     {
       "id": "I",
       "name": "parallel_execution",
-      "command": "Cursor store transcript lookup; command_overlap recompute",
+      "command": "find ~/.cursor/projects -name '<subagent_id>.jsonl'; subagent-execution.json digests",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "All six subagent IDs resolve under home/ian/.cursor/projects/home-ian-workspace-rea-rea-wp-03-audit/agent-transcripts/.../subagents/; command_overlap_with matches interval math."
+      "detail": "All six subagent UUIDs resolve under home-ian-workspace-rea-rea-wp-03-audit agent-transcripts; output_digest_sha256 matches shard-manifest at V; concurrency_basis documented batch dispatch."
     },
     {
       "id": "J",
       "name": "write_discipline",
-      "command": "git status --porcelain; git diff 62f8e318..R path allowlist",
+      "command": "git status --porcelain; git diff 62f8e318..V path allowlist",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "Pre-receipt tree clean; no product/SPEC edits in scope; QA writes only this receipt."
+      "detail": "No dependency installs; pre-receipt tree clean after read-only commands; QA commit scope qa-receipt.json only."
     },
     {
       "id": "K",
       "name": "substantive_reconciliation",
-      "command": "22 VERIFIED row spot-check quote_in_range / frozen jsonl",
-      "exit_code": 0,
-      "result": "PASS",
-      "detail": "22/22 spot-checked VERIFIED anchors supported by cited sources; no false VERIFIED found in sample."
+      "command": "24-row spot-check VERIFIED anchors (R,P,G-P11,RH,N,BLK,ICR-OD-10,SP)",
+      "exit_code": 1,
+      "result": "FAIL",
+      "detail": "21/24 pass; C1,C2,C3 falsely VERIFIED vs cited sources (F-K-001)."
     },
     {
       "id": "L",
       "name": "verdict_od_02",
-      "command": "classification of findings",
-      "exit_code": 0,
+      "command": "classify findings recoverable vs unavailable",
+      "exit_code": 1,
       "result": "FAIL",
-      "detail": "One recoverable audit-process defect (F-H-002) forbids PASS / PASS_WITH_LIMITATIONS."
+      "detail": "Recoverable defect F-K-001 blocks PASS and PASS_WITH_LIMITATIONS."
     },
     {
       "id": "M",
@@ -199,20 +212,14 @@
       "exit_code": 0,
       "result": "PASS",
       "detail": "This file."
-    },
-    {
-      "id": "N",
-      "name": "report",
-      "command": "orca worker_done summary",
-      "exit_code": 0,
-      "result": "PASS",
-      "detail": "Verdict FAIL communicated to coordinator."
     }
   ],
   "only_receipt_written": true,
   "prior_round_remediation_verified": {
-    "shard_matrix_digests_at_Q": "PASS",
-    "tdd_green_stdout_at_Q": "PASS",
-    "controls_count_23": "PASS"
+    "tdd_capture_reproducible_at_V": "PASS",
+    "tdd_red_honest_38_failures": "PASS",
+    "validator_green_at_U2": "PASS",
+    "controls_24_of_24": "PASS",
+    "digest_chain_at_U2_V": "PASS"
   }
 }
