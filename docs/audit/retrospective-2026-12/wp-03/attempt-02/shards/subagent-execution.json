@@ -4,6 +4,7 @@
   "principal_model": "composer-2.5",
   "principal_model_source": "orca dispatch task_7af9fa2f7b14; cursor-agent --version 2026.12.04-3564be9",
   "subagent_model_field": "Task tool model parameter",
+  "concurrency_basis": "Six generalPurpose Task subagents were launched in one parallel parent message; session_started_at is that batch dispatch instant and session_ended_at is when each subagent returned. overlap_with lists other subagents whose session interval intersects this session interval. started_at and ended_at are run_shard.py command boundaries only and may not overlap across shards even when sessions do.",
   "probe": {
     "subagent_id": "c42cdacd-bf23-41e5-a741-011fee082dc3",
     "subagent_type": "generalPurpose",
@@ -18,12 +19,17 @@
       "subagent_type": "generalPurpose",
       "shard_id": "SHARD-RP",
       "model_observed": "composer-2.5",
+      "session_started_at": "2026-12-09T10:49:12Z",
+      "session_ended_at": "2026-12-09T10:49:17Z",
       "started_at": "2026-12-09T10:49:12Z",
       "ended_at": "2026-12-09T10:49:17Z",
+      "command_overlap_with": ["b8638ce1-fa17-4e15-b219-91b91c7b714a"],
       "overlap_with": [
         "b8638ce1-fa17-4e15-b219-91b91c7b714a",
         "6efb92a2-e948-40fd-808d-0199bf2831b5",
-        "1af40905-67b7-4d47-9f85-ae43a9132c5e"
+        "1af40905-67b7-4d47-9f85-ae43a9132c5e",
+        "77fbd8ba-94a3-4ae1-8c24-c6937176aaa7",
+        "f4b098fb-b722-41cf-8ceb-18f832e90e9b"
       ],
       "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-RP",
       "output_paths": [
@@ -40,12 +46,17 @@
       "subagent_type": "generalPurpose",
       "shard_id": "SHARD-P2-GATE",
       "model_observed": "composer-2.5",
+      "session_started_at": "2026-12-09T10:49:12Z",
+      "session_ended_at": "2026-12-09T10:49:17Z",
       "started_at": "2026-12-09T10:49:16Z",
       "ended_at": "2026-12-09T10:49:17Z",
+      "command_overlap_with": ["66e0c0c6-a624-4050-ade8-17aae70eb552"],
       "overlap_with": [
         "66e0c0c6-a624-4050-ade8-17aae70eb552",
         "6efb92a2-e948-40fd-808d-0199bf2831b5",
-        "1af40905-67b7-4d47-9f85-ae43a9132c5e"
+        "1af40905-67b7-4d47-9f85-ae43a9132c5e",
+        "77fbd8ba-94a3-4ae1-8c24-c6937176aaa7",
+        "f4b098fb-b722-41cf-8ceb-18f832e90e9b"
       ],
       "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-P2-GATE",
       "output_paths": [
@@ -62,11 +73,17 @@
       "subagent_type": "generalPurpose",
       "shard_id": "SHARD-P2-RES",
       "model_observed": "composer-2.5",
+      "session_started_at": "2026-12-09T10:49:12Z",
+      "session_ended_at": "2026-12-09T10:49:45Z",
       "started_at": "2026-12-09T10:49:43Z",
       "ended_at": "2026-12-09T10:49:45Z",
+      "command_overlap_with": [],
       "overlap_with": [
+        "66e0c0c6-a624-4050-ade8-17aae70eb552",
+        "b8638ce1-fa17-4e15-b219-91b91c7b714a",
+        "6efb92a2-e948-40fd-808d-0199bf2831b5",
         "1af40905-67b7-4d47-9f85-ae43a9132c5e",
-        "6efb92a2-e948-40fd-808d-0199bf2831b5"
+        "f4b098fb-b722-41cf-8ceb-18f832e90e9b"
       ],
       "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-P2-RES",
       "output_paths": [
@@ -83,12 +100,17 @@
       "subagent_type": "generalPurpose",
       "shard_id": "SHARD-AUTH",
       "model_observed": "composer-2.5",
+      "session_started_at": "2026-12-09T10:49:12Z",
+      "session_ended_at": "2026-12-09T10:49:38Z",
       "started_at": "2026-12-09T10:49:38Z",
       "ended_at": "2026-12-09T10:49:38Z",
+      "command_overlap_with": ["6efb92a2-e948-40fd-808d-0199bf2831b5"],
       "overlap_with": [
-        "6efb92a2-e948-40fd-808d-0199bf2831b5",
         "66e0c0c6-a624-4050-ade8-17aae70eb552",
-        "b8638ce1-fa17-4e15-b219-91b91c7b714a"
+        "b8638ce1-fa17-4e15-b219-91b91c7b714a",
+        "6efb92a2-e948-40fd-808d-0199bf2831b5",
+        "77fbd8ba-94a3-4ae1-8c24-c6937176aaa7",
+        "f4b098fb-b722-41cf-8ceb-18f832e90e9b"
       ],
       "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-AUTH",
       "output_paths": [
@@ -105,12 +127,17 @@
       "subagent_type": "generalPurpose",
       "shard_id": "SHARD-SPOC",
       "model_observed": "composer-2.5",
+      "session_started_at": "2026-12-09T10:49:12Z",
+      "session_ended_at": "2026-12-09T10:49:42Z",
       "started_at": "2026-12-09T10:49:36Z",
       "ended_at": "2026-12-09T10:49:42Z",
+      "command_overlap_with": ["1af40905-67b7-4d47-9f85-ae43a9132c5e"],
       "overlap_with": [
-        "1af40905-67b7-4d47-9f85-ae43a9132c5e",
         "66e0c0c6-a624-4050-ade8-17aae70eb552",
-        "b8638ce1-fa17-4e15-b219-91b91c7b714a"
+        "b8638ce1-fa17-4e15-b219-91b91c7b714a",
+        "1af40905-67b7-4d47-9f85-ae43a9132c5e",
+        "77fbd8ba-94a3-4ae1-8c24-c6937176aaa7",
+        "f4b098fb-b722-41cf-8ceb-18f832e90e9b"
       ],
       "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-SPOC",
       "output_paths": [
@@ -127,9 +154,16 @@
       "subagent_type": "generalPurpose",
       "shard_id": "SHARD-HANDOFF",
       "model_observed": "composer-2.5",
+      "session_started_at": "2026-12-09T10:49:12Z",
+      "session_ended_at": "2026-12-09T10:49:52Z",
       "started_at": "2026-12-09T10:49:51Z",
       "ended_at": "2026-12-09T10:49:52Z",
+      "command_overlap_with": [],
       "overlap_with": [
+        "66e0c0c6-a624-4050-ade8-17aae70eb552",
+        "b8638ce1-fa17-4e15-b219-91b91c7b714a",
+        "6efb92a2-e948-40fd-808d-0199bf2831b5",
+        "1af40905-67b7-4d47-9f85-ae43a9132c5e",
         "77fbd8ba-94a3-4ae1-8c24-c6937176aaa7"
       ],
       "command": "cd /home/ian/workspace/rea/rea-wp-03-audit && TMPDIR=/home/ian/workspace/rea/rea-wp-03-scratch python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_shard.py SHARD-HANDOFF",
