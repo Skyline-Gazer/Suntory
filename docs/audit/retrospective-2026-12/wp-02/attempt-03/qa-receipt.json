@@ -1,0 +1,206 @@
+{
+  "receipt_version": "1.0",
+  "receipt_type": "independent_qa_verdict",
+  "audit_wp": "REA-WP-02",
+  "audit_gate": "REA-G02",
+  "attempt": 3,
+  "artifact_commit": "b46cb22191cd9b6a7947783a7db4b28c2358ed31",
+  "producer_output_commit": "bb7a22b034e92d939cb68e0f25807a53ec3af02d",
+  "manifest_sha256": "7ea82ee7b7642fe18a1fe93b9c8b8c0fd89bbfa3c439149ea772bb21c30ad775",
+  "evidence_sha256": "9c62bc70e26b7430af5c4f478fcb65622db34c87704bff016f0fa8fb3aa09211",
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4",
+  "verdict": "FAIL",
+  "audit_process_verdict": "FAIL",
+  "product_runtime_verdict": "UNVERIFIED",
+  "verdict_basis": "Issue #115 REA Revision 4 §5 REA-WP-02 / REA-G02 acceptance postcondition requires all 82 feature IDs plus discovered behaviors dispositioned, fixture and observable baseline contracts anchored, and runtime blockers explicitly classified. REA-OD-02 forbids PASS or PASS_WITH_LIMITATIONS when recoverable handoff defects remain. §5 bounded workload assigns downstream runtime execution to REA-WP-08/09 but does not transfer the G02 fixture/observable baseline contract obligation. Independent mechanical verification (validate_handoff.py, anchors, observable contracts, runtime matrix, discovery) largely substantiates Attempt-02 remediation themes, but three feature IDs lack any explicit or rule-based fixture mapping in the committed handoff, which is a recoverable audit-process defect (class c) blocking PASS.",
+  "contract_authority_for_verdict": {
+    "primary_clause": "Issue #115 REA Revision 4 §5 — REA-WP-02 / REA-G02 bounded acceptance postcondition",
+    "supporting_clauses": [
+      "Issue #115 REA Revision 4 §5 — fixture and observable baseline contracts are the WP-02/G02 deliverable; G08/G09 partition transfers later runtime execution, not this baseline mapping obligation.",
+      "Issue #115 REA Revision 4 REA-OD-02 — recoverable handoff defects require remediation; PASS_WITH_LIMITATIONS is not available for mapping gaps.",
+      "Issue #115 REA Revision 4 §7 — audit-process verdict reported separately from product acceptance."
+    ]
+  },
+  "conjunct_results": {
+    "all_82_ids_and_discovered_dispositioned": {
+      "result": "PASS",
+      "evidence": [
+        "EV-WP02-META-A03-0001",
+        "82 F-* evidence rows aligned to matrices/01-feature-register.tsv"
+      ],
+      "notes": "delta-register.jsonl EV-WP02-META-A03-0001 resolves; discovery conclusion NO_ADDITIVE_STABLE_IDS independently reproduced in QA scratch."
+    },
+    "fixture_and_observable_baseline_contracts_anchored": {
+      "result": "FAIL",
+      "evidence": [
+        "fixtures/fixture-register.jsonl",
+        "fixtures/fixture-to-features.tsv",
+        "matrices/03-observable-contracts.tsv"
+      ],
+      "notes": "Observable contracts: 82 rows with substantive static_fact expectations (no lines=N observed fields in evidence.jsonl). Fixture mapping: 6 fixtures, 75 TSV rows / 68 distinct IDs; documented rules leave F-24, F-73, F-78 uncovered."
+    },
+    "runtime_blockers_explicitly_classified": {
+      "result": "PASS",
+      "evidence": [
+        "matrices/05-runtime-classification.tsv",
+        "runtime/reuse-register.json"
+      ],
+      "notes": "RUNTIME_OBSERVED=5 (F-13,F-68,F-74,F-75,F-76), STATIC_CONTRACT_ONLY=77, RUNTIME_BLOCKED=0; no empty runtime_class cells."
+    }
+  },
+  "quantitative_summary": {
+    "fixture_register_records": 6,
+    "fixture_to_features_rows": 75,
+    "fixture_to_features_distinct_ids": 68,
+    "fixture_uncovered_ids": ["F-24", "F-73", "F-78"],
+    "observable_contract_rows": 82,
+    "evidence_rows_f_features": 82,
+    "evidence_rows_including_meta": 83,
+    "runtime_runtime_observed": 5,
+    "runtime_static_contract_only": 77,
+    "runtime_runtime_blocked": 0,
+    "anchor_rows": 82,
+    "anchors_whole_file_justified": 54,
+    "anchors_narrow_range": 28,
+    "audit01_domains_enumerated": 10,
+    "shard_evidence_rows_merged": 82
+  },
+  "named_feature_verification": {
+    "F-13": "VERIFIED — search.astro:1-42 contains AdvancedSearch import at Firefly 5de25c40; RUNTIME_OBSERVED with dist html_count=40 and pagefind present; reuse lockfile_sha256 matches pnpm-lock.yaml.",
+    "F-29": "VERIFIED_STATIC — astro.config.mjs:1-10 includes swup-related config at pinned tree; STATIC_CONTRACT_ONLY classification recorded.",
+    "F-66": "VERIFIED_STATIC — transition.css:10-52 defines .transition-main 120ms easing, translateY(2rem)/(-2rem) enter/leave, html.is-changing/is-animating triggers; reduced_motion absence noted in anchor/observed fields.",
+    "F-73": "VERIFIED_DOC_GAP — no dedicated migration guide in README/docs/CONTRIBUTING at 5de25c40; gap recorded in observable contract and evidence; not mapped to any fixture rule (finding).",
+    "F-81": "VERIFIED — .github/workflows/build.yml:1-40 shows Astro Check/build steps; scripts/check-doc-links.mjs absent at pinned SHA recorded; CI contract anchored."
+  },
+  "producer_commit_authority": {
+    "handoff_commit_json_authoritative_A": "bb7a22b034e92d939cb68e0f25807a53ec3af02d",
+    "producer_prose_artifacts_commit_52943f9c7": "52943f9c7b8e6f925de13a2e8e5f0a2e0f9f2e3c0",
+    "materiality": "Immaterial for digest chain: linear history f91312fbd→52943f9c7→…→bb7a22b03→b46cb2219; producer_output_commit in handoff-commit.json matches git parent of B and manifest/evidence digests at A."
+  },
+  "findings": [
+    {
+      "finding_id": "QA-FIND-A03-FIXTURE-01",
+      "severity": "BLOCKING_G02",
+      "affected_ids": ["F-24", "F-73", "F-78"],
+      "statement": "fixture-to-features.tsv (75 rows, 68 distinct IDs) plus documented feature_ids_rule entries in fixture-register.jsonl do not map F-24 (register hint backgroundWallpaper.ts:137 without src/config/*Config.ts token), F-73 (DOC_ONLY documentation search; no fixture rule), or F-78 (Icon.svelte; no SRC-PAGES/SRC-CONFIG rule). Contract requires all 82 IDs covered explicitly or by an explicit rule.",
+      "contract_clause": "Issue #115 §5 REA-WP-02 postcondition; mandatory check C",
+      "proposed_repair_wp": "REA-WP-02 Attempt-04 producer remediation",
+      "evidence": "QA scratch enumeration script over fixture-register.jsonl + fixture-to-features.tsv"
+    },
+    {
+      "finding_id": "QA-FIND-A03-FIXTURE-02",
+      "severity": "PROCESS",
+      "affected_ids": ["F-06", "F-28", "F-34", "F-41", "F-45", "F-46", "F-47", "F-51", "F-57", "F-58", "F-65", "F-73", "F-78"],
+      "statement": "evidence.jsonl fixture_id field uses FIX-A03-SRC-CONFIG for numerous non-config paths (components, pages, utils) where the documented FIX-A03-SRC-CONFIG rule does not apply; increases traceability risk though separate SRC-PAGES/MOTION/CI fixtures exist.",
+      "contract_clause": "REA-OD-04 traceability",
+      "proposed_repair_wp": "REA-WP-02 Attempt-04",
+      "evidence": "crosswalk evidence.jsonl fixture_id vs fixture-register.jsonl rules"
+    }
+  ],
+  "defect_permissibility": {
+    "QA-FIND-A03-FIXTURE-01": "recoverable (c) — extend fixture-to-features.tsv and/or fixture_ids_rule text to cover F-24, F-73, F-78; forbids PASS_WITH_LIMITATIONS",
+    "QA-FIND-A03-FIXTURE-02": "recoverable (c) — align evidence fixture_id with lawful fixtures; does not alone block if mapping files were complete (but compounds FIXTURE-01)"
+  },
+  "limitations": [
+    "Did not rebuild Firefly dist in this QA session; RUNTIME_OBSERVED reuse verified via present dist tree, html_count=40, pagefind directory, and lockfile digest match to reuse-register.json.",
+    "Product dynamic equivalence (motion/browser matrices) not verified here; assigned to REA-WP-08/09 per contract partition.",
+    "Producer runtime/negative-controls.json not rewritten; QA executed equivalent validator mutations in isolated scratch only."
+  ],
+  "independence": {
+    "statement": "Independent QA Orca worker session orca_session_id:925fc7b8-7f9e-4095-9cb7-8e69e376acc6; no overlap with Attempt-03 producer principal orca_session_id:0ee40ad2-99cb-490b-9ace-429e6164bc1f or Attempt-02 QA sessions (8b93f9df, f91312fbd receipts read-only). Zero subagents.",
+    "qa_worktree": "/home/ian/workspace/rea/rea-wp-02-qa-a3",
+    "qa_scratch": "/home/ian/workspace/rea/rea-wp-02-qa-a3/.qa-scratch-task_1ef97d3084f9",
+    "producer_principal_session_id": "orca_session_id:0ee40ad2-99cb-490b-9ace-429e6164bc1f"
+  },
+  "model_identity": {
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "verification": "Orca dispatch binding for task_1ef97d3084f9 names cursor harness and composer-2.5; observed_at_utc=2026-12-09T08:52:55Z"
+  },
+  "preflight": {
+    "command": "devbox-disk-check --json --no-notify",
+    "exit_code": 0,
+    "root_used_pct": 86.72,
+    "tmp_quota_pct": 96.31,
+    "tmpdir": "/home/ian/workspace/rea/rea-wp-02-qa-a3/.qa-scratch-task_1ef97d3084f9"
+  },
+  "checks": {
+    "A_identity_and_ancestry": {
+      "command": "git rev-parse b46cb2219^ bb7a22b03; python verify handoff-commit.json vs A blobs; git diff --name-only f91312fbd..b46cb2219",
+      "exit_code": 0,
+      "result": "B parent A; producer_output_commit matches A; 0 manifest artifact mismatches at A; handoff digests match; diff scope 76 paths all under wp-02/attempt-03/; commits 52943f9c7..b46cb2219 touch only attempt-03; no self-referential commit hash in manifest at A"
+    },
+    "B_coverage": {
+      "command": "python3 validate_handoff.py --root attempt-03; count evidence/register/shards",
+      "exit_code": 0,
+      "result": "82 F-* evidence rows + EV-WP02-META-A03-0001; unique IDs; shard merge 82; owner dispositions match register; coverage.tsv aligns manifest"
+    },
+    "C_fixtures": {
+      "command": "enumerate fixture-register.jsonl rules + fixture-to-features.tsv vs 82 IDs; test fixture locators on disk",
+      "exit_code": 1,
+      "result": "6 fixtures; locators resolve; 3 IDs uncovered (F-24,F-73,F-78); FAIL"
+    },
+    "D_observable_contracts": {
+      "command": "inspect matrices/03-observable-contracts.tsv; rg lines= evidence.jsonl; Firefly spot-check 12+ IDs",
+      "exit_code": 0,
+      "result": "82 contracts with precondition/input/expected_observable/tolerance/source; 0 lines=N observed; spot-checked F-01,F-13,F-29,F-34,F-40,F-48,F-50,F-66,F-67,F-68,F-73,F-81 against 5de25c40 tree"
+    },
+    "E_anchors": {
+      "command": "validate_handoff anchor checks; manual F-66/F-73/F-81 rows",
+      "exit_code": 0,
+      "result": "82 anchor rows; 54 whole_file_justification; F-66 motion dimensions present; F-81 build.yml + absent check-doc-links; F-73 documents doc gap; no firefly_path=src bogus rows"
+    },
+    "F_runtime_classification": {
+      "command": "matrices/05-runtime-classification.tsv counts; reuse-register.json; dist probe",
+      "exit_code": 0,
+      "result": "5 RUNTIME_OBSERVED / 77 STATIC_CONTRACT_ONLY / 0 RUNTIME_BLOCKED; REUSED dist substantiation lockfile_sha256 match"
+    },
+    "G_discovery": {
+      "command": "python3 scripts/discovered_behavior_check.py in QA scratch; inject hint removal; wrong REA_FIREFLY_TREE path",
+      "exit_code": 0,
+      "result": "revision_assertion true; 10 domains; untampered NO_ADDITIVE_STABLE_IDS; synthetic unregistered config module yields ADDITIVE_DELTA; wrong tree fails closed (nonzero); delta evidence_id resolves"
+    },
+    "H_validator": {
+      "command": "validate_handoff.py untampered + scratch mutations (delta dangling, line_count observed, missing observable contracts, duplicate anchor, empty runtime class, corrupt manifest digest)",
+      "exit_code": 0,
+      "result": "untampered ok=true exit 0; each injection exit 1 with failures>=1"
+    },
+    "I_reuse_claims": {
+      "command": "compare reuse-register.json lockfile_sha256 to Firefly pnpm-lock.yaml; dist html/pagefind probes",
+      "exit_code": 0,
+      "result": "commit_sha 5de25c40; lockfile digest 1af9b541… matches; dist reusable for RUNTIME_OBSERVED IDs"
+    },
+    "J_write_scope": {
+      "command": "git diff f91312fbd..b46cb2219; cmp attempt-02 qa-receipt-v2 and wp-02/qa-receipt.json",
+      "exit_code": 0,
+      "result": "only attempt-03 additions; attempt-02 receipts byte-identical to f91312fbd"
+    },
+    "K_verdict_permissibility": {
+      "command": "classify findings before verdict",
+      "exit_code": 0,
+      "result": "FIXTURE-01 class (c) recoverable; PASS_WITH_LIMITATIONS not permitted"
+    },
+    "L_independence_and_identity": {
+      "command": "record Orca session IDs and harness/model binding",
+      "exit_code": 0,
+      "result": "independent session documented in independence block"
+    },
+    "M_contract_authority": {
+      "command": "quote governing clauses in verdict_basis",
+      "exit_code": 0,
+      "result": "recorded above"
+    },
+    "N_limitations": {
+      "command": "enumerate unverified scope",
+      "exit_code": 0,
+      "result": "listed in limitations array"
+    }
+  },
+  "gate_decision": {
+    "result": "FAIL",
+    "downstream_dispatch": "REA-WP-03 must remain blocked until G02 handoff remediated and independently re-verified per REA-OD-01",
+    "producer_repairs_by_qa": "none — only qa-receipt.json authored in commit C"
+  },
+  "timestamp": "2026-12-09T08:52:55Z"
+}
