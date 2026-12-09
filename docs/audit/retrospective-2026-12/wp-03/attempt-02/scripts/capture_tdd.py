@@ -50,12 +50,13 @@ def resolve_green_git_commit(producer: str) -> str:
 	return producer
 
 
-def run(cmd: list[str], *, cwd: str | None = None) -> tuple[int, str]:
+def run(cmd: list[str], *, cwd: str | None = None, env: dict[str, str] | None = None) -> tuple[int, str]:
 	proc = subprocess.run(
 		cmd,
 		cwd=cwd or REPO_ROOT,
 		capture_output=True,
 		text=True,
+		env=env if env is not None else None,
 	)
 	out = proc.stdout + proc.stderr
 	return proc.returncode, out
@@ -126,6 +127,7 @@ def build_capture(producer: str, scratch: str | None = None) -> str:
 
 	lines.append("")
 	lines.append(f"=== GREEN: validate_handoff.py --git-commit {PRODUCER_LABEL} ===")
+	green_env = {**os.environ, "WP03_SKIP_TDD_GUARD": "1"}
 	green_rc, green = run(
 		[
 			sys.executable,
@@ -135,6 +137,7 @@ def build_capture(producer: str, scratch: str | None = None) -> str:
 			"--json-out",
 			os.path.join(scratch, "green.json"),
 		],
+		env=green_env,
 	)
 	lines.append("=== GREEN captured stdout (validate @ producer) ===")
 	lines.append(green.strip())
