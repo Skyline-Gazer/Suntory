@@ -230,12 +230,11 @@ def validate(root: str, git_commit: str | None) -> dict:
 		fail(res, "subagent_execution_digest_reconciliation", "missing subagent-execution.json")
 
 	if git_commit:
-		prefix = GIT_PREFIX + "/"
 		shard_blob_bad: list[str] = []
 		for sid in sorted(d for d in os.listdir(shards_dir) if d.startswith("SHARD-")):
 			sm = json.load(open(os.path.join(shards_dir, sid, "shard-manifest.json"), encoding="utf-8"))
 			for fname, recorded in (sm.get("output_digests") or {}).items():
-				tree = f"{prefix}/shards/{sid}/{fname}"
+				tree = f"{GIT_PREFIX}/shards/{sid}/{fname}"
 				blob = git_blob_bytes(git_commit, tree)
 				if blob is None:
 					shard_blob_bad.append(f"missing:{tree}")
