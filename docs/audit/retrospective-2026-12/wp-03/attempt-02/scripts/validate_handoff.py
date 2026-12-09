@@ -331,11 +331,15 @@ def validate(root: str, git_commit: str | None) -> dict:
 		unreachable: list[str] = []
 		seen_refs: set[str] = set()
 		for rel in VALIDATION_ARTIFACT_REL:
-			tree = f"{GIT_PREFIX}/{rel}"
-			blob = git_blob_bytes(git_commit, tree)
-			if blob is None:
-				continue
-			text = blob.decode("utf-8", errors="replace")
+			local = os.path.join(root, rel)
+			if os.path.isfile(local):
+				text = open(local, encoding="utf-8").read()
+			else:
+				tree = f"{GIT_PREFIX}/{rel}"
+				blob = git_blob_bytes(git_commit, tree)
+				if blob is None:
+					continue
+				text = blob.decode("utf-8", errors="replace")
 			for match in COMMIT_REF_RE.finditer(text):
 				ref = match.group(0)
 				if ref in seen_refs:

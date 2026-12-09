@@ -305,7 +305,7 @@ def main() -> int:
 	def bad_validation_commit_ref(rroot: str) -> None:
 		p = os.path.join(rroot, "validation", "tdd-capture.txt")
 		open(p, "a", encoding="utf-8").write(
-			"\n# nc: unreachable ref a3034038669d49b7cbbc5a71e1de12eb4350f4d4\n",
+			"\n# nc unreachable producer alias: 36eb2eee878d035341fa95431ec08ee3a905e5f4\n",
 		)
 
 	results.append(
