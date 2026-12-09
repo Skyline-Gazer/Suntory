@@ -1,8 +1,14 @@
 {
-  "receipt_version": "4.1",
+  "receipt_version": "4.2",
   "receipt_correction": {
     "supersedes_receipt_commit": "03d40809b7e9c6ded8db25c7f05f63bee31e3926",
-    "reason": "Round-4 receipt 03d40809b labeled F-H-001 and F-L3-001 as recoverable (c) while verdict was PASS_WITH_LIMITATIONS, contradicting check M's OD-02 rule that recoverable defects forbid that verdict. Reclassified both as hygiene observations outside G03 acceptance criteria (cosmetic capture separator; TMPDIR cleanup with no effect on evidence, coverage or byte-reproducibility). Verdict unchanged; findings and check L/M now agree."
+    "reason": "Round-4 receipt 03d40809b labeled F-H-001 and F-L3-001 as recoverable (c) while verdict was PASS_WITH_LIMITATIONS, contradicting check M's OD-02 rule that recoverable defects forbid that verdict. Reclassified both as hygiene observations outside G03 acceptance criteria (cosmetic capture separator; TMPDIR cleanup with no effect on evidence, coverage or byte-reproducibility). Verdict unchanged; findings and check L/M now agree.",
+    "amendments": [
+      {
+        "from_receipt_commit": "0c00b404e4debbb18fbcb7b4bec2702f8ce6a2d4",
+        "reason": "Check A detail wrongly stated all 79 diff paths were under wp-03/attempt-02/ only. Correct breakdown: 79 paths total, all under docs/audit/retrospective-2026-12/wp-03/ (satisfying the wp-03/ write-scope requirement); 45 under wp-03/attempt-02/ and 34 Attempt-01 paths under wp-03/ root (evidence.jsonl, manifest.json, report.md, handoff-commit.json, matrices/, registers/, scripts/, shards/). Verdict unchanged."
+      }
+    ]
   },
   "receipt_type": "independent_qa_verdict",
   "audit_wp": "REA-WP-03",
@@ -128,7 +134,7 @@
       "command": "git rev-parse HEAD; git rev-parse HEAD^; git merge-base --is-ancestor b45d7d97a7c328ffae2cbf6e3556ed2092a70de8 HEAD; git diff --name-only 62f8e318..12d50559 | grep -v '^docs/audit/retrospective-2026-12/wp-03/attempt-02/' | wc -l; git merge-base --is-ancestor {9e868446d,16271a6d7,464ca06d8,8075ff68f,cadafb9c2,ed8564360,5430a77fa,f99f5603e} HEAD; git reflog origin/audit/rea-2026-12 | head",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "HEAD=Z=12d50559e; parent=b45d7d97a; diff from G03 base touches only wp-03/attempt-02 (79 paths); prior tips ancestors; origin reflog fast-forward only."
+      "detail": "HEAD=Z=12d50559e; parent=b45d7d97a; diff 62f8e318..12d50559e is 79 paths, all under docs/audit/retrospective-2026-12/wp-03/ (zero outside wp-03/, satisfying scope): 45 under wp-03/attempt-02/ and 34 Attempt-01 paths under wp-03/ root (evidence.jsonl, manifest.json, report.md, handoff-commit.json, matrices/, registers/, scripts/, shards/); prior tips ancestors; origin reflog fast-forward only."
     },
     {
       "id": "B",
