@@ -27,7 +27,11 @@ def run_validator(root: str) -> int:
 
 
 def main() -> int:
-	subprocess.run([sys.executable, os.path.join(WP02_ROOT, "scripts", "build_manifest.py")], check=True)
+	head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=WP02_ROOT, text=True).strip()
+	subprocess.run(
+		[sys.executable, os.path.join(WP02_ROOT, "scripts", "build_manifest.py"), "--git-commit", head],
+		check=True,
+	)
 	os.makedirs(CONTROLS_ROOT, exist_ok=True)
 	base = os.path.join(CONTROLS_ROOT, "untampered")
 	if os.path.isdir(base):

@@ -23,6 +23,7 @@ from wp02_config import (
 
 EXCLUDE = {"manifest.json", "handoff-commit.json", "validation.json"}
 SKIP_DIR_NAMES = {"__pycache__", ".pytest_cache"}
+TREE_PREFIX = "docs/audit/retrospective-2026-12/wp-02/attempt-04"
 
 
 def sha_file(p: str) -> str:
@@ -37,52 +38,116 @@ def load_jsonl(p: str) -> list[dict]:
 	return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 
 
-def blob_sha_from_git(commit: str, rel: str, repo: str) -> tuple[str, int] | None:
-	tree_path = f"docs/audit/retrospective-2026-12/wp-02/attempt-04/{rel}"
+def tree_path_for_rel(rel: str) -> str:
+	return f"{TREE_PREFIX}/{rel}"
+
+
+def blob_bytes_from_rev(rev: str, rel: str, repo: str) -> bytes | None:
+	tree_path = tree_path_for_rel(rel)
 	try:
-		data = subprocess.check_output(["git", "show", f"{commit}:{tree_path}"], cwd=repo, stderr=subprocess.DEVNULL)
+		return subprocess.check_output(["git", "show", f"{rev}:{tree_path}"], cwd=repo, stderr=subprocess.DEVNULL)
 	except subprocess.CalledProcessError:
+		line = subprocess.check_output(["git", "ls-tree", rev, tree_path], cwd=repo, text=True).strip()
+		if not line:
+			return None
+		parts = line.split()
+		if len(parts) < 3 or parts[1] != "blob":
+			return None
+		return subprocess.check_output(["git", "cat-file", "-p", parts[2]], cwd=repo, stderr=subprocess.DEVNULL)
+
+
+def blob_sha_from_git(rev: str, rel: str, repo: str) -> tuple[str, int] | None:
+	data = blob_bytes_from_rev(rev, rel, repo)
+	if data is None:
 		return None
 	return hashlib.sha256(data).hexdigest(), len(data)
+
+
+def list_artifact_rels_from_git(rev: str, repo: str) -> list[str]:
+	out = subprocess.check_output(
+		["git", "ls-tree", "-r", "--name-only", rev, "--", TREE_PREFIX],
+		cwd=repo,
+		text=True,
+	)
+	prefix = f"{TREE_PREFIX}/"
+	rels: list[str] = []
+	for full in out.splitlines():
+		full = full.strip()
+		if not full.startswith(prefix):
+			continue
+		rel = full[len(prefix) :]
+		name = os.path.basename(rel)
+		if name in EXCLUDE or name.endswith(".pyc"):
+			continue
+		rels.append(rel.replace("\\", "/"))
+	rels.sort()
+	return rels
+
+
+def load_jsonl_from_git(rev: str, rel: str, repo: str) -> list[dict]:
+	data = blob_bytes_from_rev(rev, rel, repo)
+	if not data:
+		return []
+	return [json.loads(l) for l in data.decode("utf-8").splitlines() if l.strip()]
 
 
 def main() -> int:
 	import argparse
 
 	ap = argparse.ArgumentParser()
-	ap.add_argument("--git-commit", default=None)
+	ap.add_argument(
+		"--git-commit",
+		default=None,
+		help="Commit (or tree) whose git blobs define artifact paths and digests (OD-08 D1; required for publication)",
+	)
+	ap.add_argument(
+		"--git-tree",
+		default=None,
+		help="Optional tree object (from git write-tree) when manifest.json is not committed yet",
+	)
 	ap.add_argument("--repo-root", default=os.path.abspath(os.path.join(WP02_ROOT, "..", "..", "..", "..", "..")))
 	args = ap.parse_args()
 
+	rev = args.git_tree or args.git_commit
+	if not rev:
+		print(
+			json.dumps(
+				{"error": "missing --git-commit", "hint": "Pass producer commit SHA to hash committed LF blobs, not working tree"},
+				sort_keys=True,
+			),
+			file=sys.stderr,
+		)
+		return 2
+
 	artifacts = []
-	for root, dirs, files in os.walk(WP02_ROOT):
-		dirs[:] = [d for d in dirs if d not in SKIP_DIR_NAMES]
-		for name in files:
-			if name in EXCLUDE or name.endswith(".pyc"):
-				continue
-			abs_p = os.path.join(root, name)
-			rel = os.path.relpath(abs_p, WP02_ROOT).replace("\\", "/")
-			if args.git_commit:
-				got = blob_sha_from_git(args.git_commit, rel, args.repo_root)
-				if got is None:
-					raise SystemExit(f"git blob missing for {rel} at {args.git_commit}")
-				digest, nbytes = got
-			elif os.path.isfile(abs_p):
-				digest, nbytes = sha_file(abs_p), os.path.getsize(abs_p)
-			else:
-				continue
-			artifacts.append({"path": rel, "sha256": digest, "bytes": nbytes})
-	artifacts.sort(key=lambda x: x["path"])
+	for rel in list_artifact_rels_from_git(rev, args.repo_root):
+		got = blob_sha_from_git(rev, rel, args.repo_root)
+		if got is None:
+			raise SystemExit(f"git blob missing for {rel} at {rev}")
+		digest, nbytes = got
+		artifacts.append({"path": rel, "sha256": digest, "bytes": nbytes})
 
-	shards_root = os.path.join(WP02_ROOT, "shards")
-	shard_ids = sorted(d for d in os.listdir(shards_root) if os.path.isdir(os.path.join(shards_root, d)))
-	shard_manifests = [
-		json.load(open(os.path.join(shards_root, sid, "shard-manifest.json"), encoding="utf-8")) for sid in shard_ids
+	shard_ids = sorted(
+		{
+			rel.split("/")[1]
+			for rel in list_artifact_rels_from_git(rev, args.repo_root)
+			if rel.startswith("shards/") and rel.endswith("/shard-manifest.json")
+		}
+	)
+	shard_blob_parts: list[bytes] = []
+	for sid in shard_ids:
+		data = blob_bytes_from_rev(rev, f"shards/{sid}/shard-manifest.json", args.repo_root)
+		if data is None:
+			raise SystemExit(f"shard manifest blob missing for {sid}")
+		shard_blob_parts.append(data)
+
+	ev = [
+		r
+		for r in load_jsonl_from_git(rev, "evidence.jsonl", args.repo_root)
+		if str(r.get("requirement_id", "")).startswith("F-")
 	]
-
-	ev = [r for r in load_jsonl(os.path.join(WP02_ROOT, "evidence.jsonl")) if str(r.get("requirement_id", "")).startswith("F-")]
 	verdicts = Counter(r.get("verdict", "") for r in ev)
-	fix_count = len(load_jsonl(os.path.join(WP02_ROOT, "fixtures/fixture-register.jsonl")))
+	fix_count = len(load_jsonl_from_git(rev, "fixtures/fixture-register.jsonl", args.repo_root))
 
 	manifest = {
 		"audit_wp": "REA-WP-02",
@@ -103,7 +168,7 @@ def main() -> int:
 		"output_commit_ref": "handoff-commit.json",
 		"artifact_self_exclusion": "manifest.json is excluded from artifacts to avoid self-digest; producer commit recorded via handoff-commit.json in a child commit.",
 		"shard_ids": shard_ids,
-		"shard_manifests_digest": hashlib.sha256(json.dumps(shard_manifests, sort_keys=True).encode()).hexdigest(),
+		"shard_manifests_digest": hashlib.sha256(b"".join(shard_blob_parts)).hexdigest(),
 		"coverage": {
 			"feature_denominator": FEATURE_COUNT,
 			"features_dispositioned": len({r["requirement_id"] for r in ev}),

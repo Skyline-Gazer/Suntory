@@ -29,3 +29,9 @@ New mechanical checks and negative controls (each non-zero exit unless noted):
 ## Reuse table
 
 See `runtime/reuse-table.tsv` for per-artifact byte identity against Attempt-03 producer tree (`bb7a22b03` / `b46cb2219`). Matrices, anchors, contracts, shards (except `fixture_id` fields), and runtime reuse registers remain byte-identical unless listed `no` with R1–R3 rationale.
+
+## OD-08 D1 manifest realignment (A2)
+
+- **Defect:** Producer A `manifest.json` digests were computed from working-tree bytes (CRLF on some TSV paths); 17/78 entries disagreed with committed LF blobs at A.
+- **Fix:** `scripts/build_manifest.py` requires `--git-commit` and lists or hashes artifacts only via `git ls-tree` / `git show`; `scripts/verify_manifest_blobs.py` records 78/78 match at A2.
+- **Why `validate_handoff.py` passed on A:** Default mode hashes the working tree, so manifest and validator agreed while both disagreed with git objects (same Attempt-02 D1 class).
