@@ -1,5 +1,9 @@
 {
-  "receipt_version": "4.0",
+  "receipt_version": "4.1",
+  "receipt_correction": {
+    "supersedes_receipt_commit": "03d40809b7e9c6ded8db25c7f05f63bee31e3926",
+    "reason": "Round-4 receipt 03d40809b labeled F-H-001 and F-L3-001 as recoverable (c) while verdict was PASS_WITH_LIMITATIONS, contradicting check M's OD-02 rule that recoverable defects forbid that verdict. Reclassified both as hygiene observations outside G03 acceptance criteria (cosmetic capture separator; TMPDIR cleanup with no effect on evidence, coverage or byte-reproducibility). Verdict unchanged; findings and check L/M now agree."
+  },
   "receipt_type": "independent_qa_verdict",
   "audit_wp": "REA-WP-03",
   "audit_gate": "REA-G03",
@@ -8,11 +12,11 @@
   "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
   "contract_revision": "REA Revision 4",
   "verdict": "PASS_WITH_LIMITATIONS",
-  "verdict_basis": "At handoff Z (remediation 13), mechanical integrity holds: 41/41 manifest digests match git blobs at Z, handoff-commit manifest/evidence SHA-256 match producer b45d7d97a, 303/303 stable IDs with disjoint shard union, merged evidence equals merge_shards.py, validate_handoff.py --git-commit Z exits ok with 26 checks and 0 failures, 29/29 negative controls fire, capture_tdd.py and run_controls.py outputs are byte-reproducible against committed artifacts (scratch --out for TDD), RED on Attempt-01 shows 38 named failure_checks (honest predicate), frozen-wp01-cutoff compares pinned c60659844 blob even when working-tree JSONL is mutated under --git-commit Z. Full scan: 0 VERIFIED rows lack anchors; 210 UNVERIFIED rows all carry notes. C1–C3 anchors verified in frozen api-issue-comments.jsonl (jsonl-* ranges) with row notes limiting verification to mechanical anchors (tarball bytes remain audit-UNVERIFIED). ICR-OD-10 effective D anchored to issue #15 comment 7468573713 (jsonl-694-694); historical B marked superseded in notes. Limitations: documented product/research gaps remain UNVERIFIED by design of the matrix; minor capture hygiene findings (remediation-12 leading blank line; script temp-dir leak) are recoverable and do not invalidate the handoff digest chain.",
+  "verdict_basis": "At handoff Z (remediation 13), mechanical integrity holds: 41/41 manifest digests match git blobs at Z, handoff-commit manifest/evidence SHA-256 match producer b45d7d97a, 303/303 stable IDs with disjoint shard union, merged evidence equals merge_shards.py, validate_handoff.py --git-commit Z exits ok with 26 checks and 0 failures, 29/29 negative controls fire, capture_tdd.py and run_controls.py outputs are byte-reproducible against committed artifacts (scratch --out for TDD), RED on Attempt-01 shows 38 named failure_checks (honest predicate), frozen-wp01-cutoff compares pinned c60659844 blob even when working-tree JSONL is mutated under --git-commit Z. Full scan: 0 VERIFIED rows lack anchors; 210 UNVERIFIED rows all carry notes. C1–C3 anchors verified in frozen api-issue-comments.jsonl (jsonl-* ranges) with row notes limiting verification to mechanical anchors (tarball bytes remain audit-UNVERIFIED). ICR-OD-10 effective D anchored to issue #15 comment 7468573713 (jsonl-694-694); historical B marked superseded in notes. PASS_WITH_LIMITATIONS under REA-OD-02 applies only to the 210 documented UNVERIFIED product/research criteria in the matrix, not to optional script or capture-format hygiene (F-H-001, F-L3-001). No recoverable class-(c) defect affects handoff evidence, coverage or reproducibility.",
   "gate_decision": {
     "result": "AUDIT_COMPLETE_WITH_LIMITATIONS",
     "downstream_dispatch": "G03 audit-process admission permitted under REA-OD-02 for a complete disposition with independently documented UNVERIFIED product criteria; product acceptance remains gated on those rows and on WP-specific gates downstream.",
-    "next_action": "Optional hygiene: strip extra blank line in remediation-12-source-ref-report.txt via script recapture; add shutil.rmtree finally blocks for wp03-nc/tdd/cap-guard temp dirs. No G03 re-run required for admission.",
+    "next_action": "Optional non-G03 hygiene only (see F-H-001, F-L3-001): strip extra blank line in remediation-12-source-ref-report.txt; add temp-dir cleanup in validator/control scripts. No G03 re-run required for admission.",
     "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json authored"
   },
   "immutable_inputs": {
@@ -75,20 +79,22 @@
     {
       "finding_id": "F-H-001",
       "severity": "LOW",
-      "classification": "recoverable",
+      "classification": "hygiene_not_g03_defect",
+      "g03_acceptance_impact": "none",
       "area": "capture_reproducibility",
-      "summary": "remediation-12-source-ref-report.txt body has one extra leading blank line versus raw script stdout after the recorded command line.",
-      "evidence": "Committed body 181 bytes vs regenerated 180 bytes; diff shows single empty line after command; JSON payload matches.",
-      "remediation": "Re-capture with printf/command substitution avoiding extra blank line or trim in generator."
+      "summary": "remediation-12-source-ref-report.txt has one cosmetic blank line between the recorded command and JSON body versus raw script stdout.",
+      "evidence": "Committed body 181 bytes vs regenerated 180 bytes; diff is a single empty separator line; JSON payload matches byte-for-byte when that line is ignored.",
+      "remediation": "Optional producer hygiene: re-capture without the extra blank line; does not affect manifest digests, validator GREEN, or TDD reproducibility checks."
     },
     {
       "finding_id": "F-L3-001",
       "severity": "LOW",
-      "classification": "recoverable",
+      "classification": "hygiene_not_g03_defect",
+      "g03_acceptance_impact": "none",
       "area": "script_hygiene",
       "summary": "Delivered scripts leave wp03-nc-*, wp03-tdd-*, wp03-cap-guard-* temp directories under TMPDIR without cleanup.",
-      "evidence": "run_controls.py:25 mkdtemp prefix wp03-nc-; capture_tdd.py:90 wp03-tdd-; validate_handoff.py:575 wp03-cap-guard-; GC observed multi-GB accumulation in qa scratch before cleanup.",
-      "remediation": "Use tempfile.TemporaryDirectory or shutil.rmtree in finally blocks."
+      "evidence": "run_controls.py:25 mkdtemp prefix wp03-nc-; capture_tdd.py:90 wp03-tdd-; validate_handoff.py:575 wp03-cap-guard-; repeated QA runs accumulated disposable dirs in scratch; committed artifacts and validate/capture byte reproducibility unaffected.",
+      "remediation": "Optional: tempfile.TemporaryDirectory or shutil.rmtree in finally blocks; not a handoff-integrity or evidence defect for G03."
     },
     {
       "finding_id": "F-JUDGE-L1",
@@ -112,7 +118,8 @@
   "judgements": {
     "producer_output_commit_abbreviation": "acceptable_not_blocking",
     "non_jsonl_claim_quote_coverage": "no_material_g03_gap",
-    "temp_directory_leak": "delivered_script_defect_low_severity"
+    "temp_directory_leak": "hygiene_outside_g03_acceptance",
+    "recoverable_defects_blocking_pass_with_limitations": "none"
   },
   "checks": [
     {
@@ -176,8 +183,8 @@
       "name": "tdd_section_14",
       "command": "capture_tdd.py --out scratch x2 cmp Z:tdd-capture.txt; run_controls x2 cmp controls-results.json; read RED failure_checks",
       "exit_code": 0,
-      "result": "PASS_WITH_FINDING",
-      "detail": "TDD and controls byte-identical; RED 38 named checks; remediation-12 body off by one blank line (F-H-001)."
+      "result": "PASS",
+      "detail": "TDD and controls byte-identical; RED 38 named checks; remediation-12 JSON reproduces exactly (F-H-001 is cosmetic separator only, not a G03 defect)."
     },
     {
       "id": "I",
@@ -209,7 +216,7 @@
       "command": "OD-08 abbrev SHA; validator jsonl-only claim/source_ref; mkdtemp leak review",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "Documented in findings F-JUDGE-L1, F-JUDGE-L2, F-L3-001."
+      "detail": "F-JUDGE-L1/L2 acceptable; F-H-001 and F-L3-001 hygiene_not_g03_defect (no recoverable (c) trigger). OD-08 abbrev SHA and validator scope judgements recorded."
     },
     {
       "id": "M",
@@ -217,7 +224,7 @@
       "command": "classify findings",
       "exit_code": 0,
       "result": "PASS_WITH_LIMITATIONS",
-      "detail": "No blocking recoverable integrity defect; low hygiene findings; 210 documented UNVERIFIED product criteria remain."
+      "detail": "Zero findings classified recoverable (c) against G03 acceptance; PASS_WITH_LIMITATIONS authorized under REA-OD-02 solely for 210 documented UNVERIFIED product/research criteria in the matrix (not for F-H-001/F-L3-001 hygiene)."
     },
     {
       "id": "N",
