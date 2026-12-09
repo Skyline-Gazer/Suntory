@@ -1,0 +1,20 @@
+{
+  "audit_wp": "REA-WP-02",
+  "attempt": 2,
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "exclusive_scratch": "/home/ian/workspace/rea/rea-wp-02-scratch/attempt-02-contractor",
+  "tmpdir_policy": "TMPDIR/TMP/TEMP set to exclusive_scratch for contractor session; child processes inherit via export.",
+  "firefly_pinned_readonly": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+  "firefly_commit_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+  "per_shard_test_trees": "No Attempt-02 runtime rebuild executed; Attempt-01 isolated build at same pinned tree is reused as producer evidence.",
+  "attempt01_build_reuse": {
+    "reference": "docs/audit/retrospective-2026-12/wp-02/runtime/build-log-summary.json",
+    "producer_commit": "13ce9ed3bb1cd499c839628f47bd0dd9ddd973ad",
+    "build_observed": "pnpm build exit 0, dist_html_count 40, pagefind_exists true",
+    "tree_path": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly"
+  },
+  "attempt01_isolation_deviation": "Attempt-01 used rea-wp-02-scratch/rea-wp-02-test-firefly (not per-shard trees); Attempt-02 does not claim a new build.",
+  "source_readonly": "/home/ian/workspace/rea/rea-wp-02-source",
+  "audit_write_worktree": "/home/ian/workspace/rea/rea-wp-02-audit",
+  "disk_check_recorded": "devbox-disk-check 2026-12-09: root WARN ~86%; /tmp quota CRITICAL 96.29%"
+}

@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "case": "untampered",
+      "exit_code": 0,
+      "result": {
+        "failures": 0,
+        "ok": true
+      }
+    },
+    {
+      "case": "tamper_manifest_digest",
+      "exit_code": 1,
+      "result": {
+        "failures": 1,
+        "ok": false
+      }
+    },
+    {
+      "case": "truncate_shard_evidence",
+      "exit_code": 1,
+      "result": {
+        "ok": false,
+        "parse_error": ""
+      }
+    },
+    {
+      "case": "duplicate_evidence_id",
+      "exit_code": 1,
+      "result": {
+        "failures": 5,
+        "ok": false
+      }
+    },
+    {
+      "case": "missing_artifact",
+      "exit_code": 1,
+      "result": {
+        "failures": 1,
+        "ok": false
+      }
+    },
+    {
+      "case": "coverage_mismatch",
+      "exit_code": 1,
+      "result": {
+        "failures": 1,
+        "ok": false
+      }
+    }
+  ],
+  "negative_controls_nonzero": true,
+  "results_digest": "912b3be19fce5b78f1a192b7eecf303ea49e8e950071b412c4137ca590dd8b5a",
+  "untampered_exit_0": true
+}

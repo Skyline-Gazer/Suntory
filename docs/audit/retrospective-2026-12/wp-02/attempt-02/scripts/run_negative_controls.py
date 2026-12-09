@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Run validate_handoff negative controls in scratch (does not modify handoff)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from wp02_config import SCRATCH_ROOT, WP02_ROOT
+
+CONTROLS_ROOT = os.path.join(SCRATCH_ROOT, "negative-controls")
+SCRIPT = os.path.join(WP02_ROOT, "scripts", "validate_handoff.py")
+RESULTS = os.path.join(WP02_ROOT, "runtime", "negative-controls.json")
+
+
+def run_validator(root: str) -> int:
+	p = subprocess.run([sys.executable, SCRIPT, "--root", root], capture_output=True, text=True)
+	try:
+		payload = json.loads(p.stdout.strip().splitlines()[-1])
+	except Exception:
+		payload = {"ok": False, "parse_error": p.stdout[:500]}
+	return p.returncode, payload
+
+
+def main() -> int:
+	subprocess.run([sys.executable, os.path.join(WP02_ROOT, "scripts", "build_manifest.py")], check=True)
+	os.makedirs(CONTROLS_ROOT, exist_ok=True)
+	base = os.path.join(CONTROLS_ROOT, "untampered")
+	if os.path.isdir(base):
+		shutil.rmtree(base)
+	shutil.copytree(WP02_ROOT, base, ignore=shutil.ignore_patterns("negative-controls"))
+
+	results = []
+
+	code, payload = run_validator(base)
+	results.append({"case": "untampered", "exit_code": code, "result": payload})
+
+	def fresh_copy(name: str) -> str:
+		dst = os.path.join(CONTROLS_ROOT, name)
+		if os.path.isdir(dst):
+			shutil.rmtree(dst)
+		shutil.copytree(base, dst)
+		return dst
+
+	# tampered manifest digest
+	t1 = fresh_copy("tamper_manifest_digest")
+	m = json.load(open(os.path.join(t1, "manifest.json"), encoding="utf-8"))
+	if m["artifacts"]:
+		m["artifacts"][0]["sha256"] = "0" * 64
+	json.dump(m, open(os.path.join(t1, "manifest.json"), "w"), indent=2, sort_keys=True)
+	code, payload = run_validator(t1)
+	results.append({"case": "tamper_manifest_digest", "exit_code": code, "result": payload})
+
+	# truncated shard evidence
+	t2 = fresh_copy("truncate_shard")
+	shard = os.path.join(t2, "shards/SHARD-SECURITY/shard-evidence.jsonl")
+	data = open(shard, "rb").read()[:40]
+	open(shard, "wb").write(data)
+	code, payload = run_validator(t2)
+	results.append({"case": "truncate_shard_evidence", "exit_code": code, "result": payload})
+
+	# duplicate evidence_id
+	t3 = fresh_copy("dup_evidence_id")
+	lines = open(os.path.join(t3, "evidence.jsonl"), encoding="utf-8").read().splitlines()
+	dup = json.loads(lines[0])
+	lines.append(json.dumps(dup, ensure_ascii=False))
+	open(os.path.join(t3, "evidence.jsonl"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+	code, payload = run_validator(t3)
+	results.append({"case": "duplicate_evidence_id", "exit_code": code, "result": payload})
+
+	# missing artifact file
+	t4 = fresh_copy("missing_artifact")
+	os.remove(os.path.join(t4, "plan.md"))
+	code, payload = run_validator(t4)
+	results.append({"case": "missing_artifact", "exit_code": code, "result": payload})
+
+	# coverage mismatch
+	t5 = fresh_copy("coverage_mismatch")
+	m = json.load(open(os.path.join(t5, "manifest.json"), encoding="utf-8"))
+	m["coverage"]["evidence_rows"] = 81
+	json.dump(m, open(os.path.join(t5, "manifest.json"), "w"), indent=2, sort_keys=True)
+	code, payload = run_validator(t5)
+	results.append({"case": "coverage_mismatch", "exit_code": code, "result": payload})
+
+	summary = {
+		"untampered_exit_0": results[0]["exit_code"] == 0,
+		"negative_controls_nonzero": all(r["exit_code"] != 0 for r in results[1:]),
+		"cases": results,
+		"results_digest": hashlib.sha256(json.dumps(results, sort_keys=True).encode()).hexdigest(),
+	}
+	json.dump(summary, open(RESULTS, "w"), indent=2, sort_keys=True)
+	print(json.dumps({k: summary[k] for k in ("untampered_exit_0", "negative_controls_nonzero", "results_digest")}, sort_keys=True))
+	return 0 if summary["untampered_exit_0"] and summary["negative_controls_nonzero"] else 1
+
+
+if __name__ == "__main__":
+	raise SystemExit(main())
