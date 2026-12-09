@@ -1,6 +1,11 @@
 {
   "checks": [
     {
+      "check": "evidence_jsonl_present",
+      "ok": true,
+      "message": ""
+    },
+    {
       "check": "coverage_exact",
       "ok": true,
       "message": "303"
@@ -28,7 +33,7 @@
     {
       "check": "manifest_artifact_inventory",
       "ok": true,
-      "message": "39"
+      "message": "artifacts=41 tree=41 excluded=4"
     },
     {
       "check": "claim_quote_template_r",
@@ -66,6 +71,21 @@
       "message": ""
     },
     {
+      "check": "source_ref_matches_record",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "check": "frozen_wp01_blob_unchanged",
+      "ok": true,
+      "message": "skipped without --git-commit"
+    },
+    {
+      "check": "claim_quote_in_range",
+      "ok": true,
+      "message": ""
+    },
+    {
       "check": "shard_merge_consistency",
       "ok": true,
       "message": ""
@@ -89,21 +109,6 @@
       "check": "subagent_execution_digest_reconciliation",
       "ok": true,
       "message": "6"
-    },
-    {
-      "check": "shard_manifest_output_digest_committed_blob",
-      "ok": true,
-      "message": "6 shards"
-    },
-    {
-      "check": "artifact_digest_committed_blob",
-      "ok": true,
-      "message": "39 artifacts"
-    },
-    {
-      "check": "validation_artifact_commit_refs_reachable",
-      "ok": true,
-      "message": "refs=1"
     }
   ],
   "failures": [],

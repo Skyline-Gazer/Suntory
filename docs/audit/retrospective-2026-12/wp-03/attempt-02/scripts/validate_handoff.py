@@ -47,6 +47,13 @@ VALIDATION_ARTIFACT_REL = (
 	"validation/tdd-capture.txt",
 	"validation.json",
 )
+MANIFEST_INVENTORY_EXCLUSIONS: dict[str, str] = {
+	"manifest.json": "self; digest list cannot include own committed blob",
+	"handoff-commit.json": "binds producer_output_commit; cannot contain its own digest",
+	"qa-receipt.json": "authored by independent QA, not the producer",
+	"validation.json": "validator acceptance snapshot; not producer-generated evidence",
+}
+
 COMMIT_REF_ALLOWLIST = frozenset(
 	{
 		ATTEMPT01_TIP,
@@ -103,6 +110,48 @@ def ok(res: dict, check: str, msg: str = "") -> None:
 
 def sha256_bytes(data: bytes) -> str:
 	return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def handoff_prefix_dirty(git_prefix: str) -> bool:
+	for cmd in (
+		["git", "diff", "--quiet", "--", git_prefix],
+		["git", "diff", "--cached", "--quiet", "--", git_prefix],
+	):
+		if subprocess.run(cmd, cwd=REPO_ROOT).returncode != 0:
+			return True
+	untracked = subprocess.check_output(
+		["git", "ls-files", "--others", "--exclude-standard", "--", git_prefix],
+		cwd=REPO_ROOT,
+		text=True,
+	).strip()
+	return bool(untracked)
+
+
+def handoff_files_relative(root: str, git_prefix: str, git_commit: str | None) -> set[str]:
+	canonical = os.path.realpath(root) == os.path.realpath(ATTEMPT02_ROOT)
+	tree_commit = git_commit
+	if canonical and not tree_commit and not handoff_prefix_dirty(git_prefix):
+		tree_commit = subprocess.check_output(
+			["git", "rev-parse", "HEAD"],
+			cwd=REPO_ROOT,
+			text=True,
+		).strip()
+	if canonical and tree_commit and not handoff_prefix_dirty(git_prefix):
+		out = subprocess.check_output(
+			["git", "ls-tree", "-r", "--name-only", tree_commit, "--", git_prefix],
+			cwd=REPO_ROOT,
+			text=True,
+		)
+		prefix = f"{git_prefix}/"
+		return {line[len(prefix) :] for line in out.splitlines() if line.startswith(prefix)}
+	files: set[str] = set()
+	for dirpath, dirnames, filenames in os.walk(root):
+		dirnames[:] = [d for d in dirnames if d != "__pycache__"]
+		for fn in filenames:
+			full = os.path.join(dirpath, fn)
+			rel = os.path.relpath(full, root).replace("\\", "/")
+			files.add(rel)
+	return files
 
 
 def git_blob_bytes(commit: str, tree_path: str) -> bytes | None:
@@ -181,10 +230,26 @@ def validate(root: str, git_commit: str | None) -> dict:
 			ok(res, f"manifest_{key}")
 
 	art_paths = {a["path"] for a in manifest.get("artifacts", [])}
-	if len(art_paths) < 15:
-		fail(res, "manifest_artifact_inventory", f"only {len(art_paths)} artifacts")
+	excluded = set(MANIFEST_INVENTORY_EXCLUSIONS)
+	present = handoff_files_relative(root, git_prefix, git_commit)
+	inventory_expected = present - excluded
+	unlisted = sorted(inventory_expected - art_paths)
+	missing_listed = sorted(art_paths - present)
+	if unlisted or missing_listed or len(art_paths) < 15:
+		parts: list[str] = []
+		if len(art_paths) < 15:
+			parts.append(f"only {len(art_paths)} artifacts")
+		if unlisted:
+			parts.append(f"unlisted={unlisted[:5]}")
+		if missing_listed:
+			parts.append(f"missing_listed={missing_listed[:5]}")
+		fail(res, "manifest_artifact_inventory", ";".join(parts) or "inventory mismatch")
 	else:
-		ok(res, "manifest_artifact_inventory", str(len(art_paths)))
+		ok(
+			res,
+			"manifest_artifact_inventory",
+			f"artifacts={len(art_paths)} tree={len(inventory_expected)} excluded={len(excluded)}",
+		)
 
 	# Evidence row checks
 	template_r = sum(1 for r in rows if r.get("claim_quote", "").startswith("Research brief defines scope for R"))

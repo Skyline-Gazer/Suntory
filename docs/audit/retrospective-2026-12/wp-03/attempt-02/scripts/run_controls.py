@@ -170,6 +170,20 @@ def main() -> int:
 
 	results.append(run_one("nc_manifest_artifact_inventory", shrink_inventory, "manifest_artifact_inventory"))
 
+	def add_unlisted_file(rroot: str) -> None:
+		open(os.path.join(rroot, "validation", "nc-unlisted-artifact.txt"), "w", encoding="utf-8").write(
+			"negative-control unlisted artifact\n",
+		)
+
+	results.append(
+		run_one(
+			"nc_manifest_unlisted_handoff_file",
+			add_unlisted_file,
+			"manifest_artifact_inventory",
+			stable_detail="unlisted=validation/nc-unlisted-artifact.txt",
+		),
+	)
+
 	def template_claim(rroot: str) -> None:
 		rows = [json.loads(l) for l in open(os.path.join(rroot, "evidence.jsonl"), encoding="utf-8") if l.strip()]
 		rows[0]["claim_quote"] = "Research brief defines scope for R1-X"

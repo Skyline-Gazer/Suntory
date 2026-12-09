@@ -45,7 +45,13 @@
     "control": "nc_manifest_artifact_inventory",
     "expect_check": "manifest_artifact_inventory",
     "fired": true,
-    "detail": "only 5 artifacts"
+    "detail": "only 5 artifacts;unlisted=['scripts/.gitignore', 'scripts/attempt02_config.py', 'scripts/build_register.py', 'scripts/capture_tdd.py', 'scripts/git_anchor.py']"
+  },
+  {
+    "control": "nc_manifest_unlisted_handoff_file",
+    "expect_check": "manifest_artifact_inventory",
+    "fired": true,
+    "detail": "unlisted=validation/nc-unlisted-artifact.txt"
   },
   {
     "control": "nc_claim_quote_template_r",
