@@ -30,5 +30,21 @@ Command:
 
 === Positive control ===
 Same as GREEN: full validate_handoff.py --git-commit <producer_output_commit from handoff-commit.json> must exit ok with zero failures.
-=== GREEN captured stdout (validate @ producer_output_commit from handoff-commit.json) ===
 
+=== GREEN: validate_handoff.py --git-commit a3034038669d49b7cbbc5a71e1de12eb4350f4d4 ===
+Command:
+  python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/validate_handoff.py --git-commit a3034038669d49b7cbbc5a71e1de12eb4350f4d4
+=== GREEN captured stdout (validate @ producer) ===
+{
+  "ok": true,
+  "failures": 0
+}
+=== GREEN: run_controls.py @ producer a3034038669d49b7cbbc5a71e1de12eb4350f4d4 ===
+Command:
+  python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_controls.py
+=== GREEN captured stdout (controls summary) ===
+{
+  "controls": 22,
+  "fired_expected": 22,
+  "producer_commit_ref": "handoff-commit.json field producer_output_commit"
+}
