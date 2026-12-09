@@ -1,0 +1,302 @@
+{
+  "receipt_version": "1.0",
+  "receipt_type": "independent_qa_verdict",
+  "audit_wp": "REA-WP-01",
+  "audit_gate": "REA-G01",
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4 (CBE, P2 clarifications)",
+  "verdict": "FAIL",
+  "verdict_basis": "REA-OD-02 fail-closed. The audit-process acceptance gate is not satisfied: (1) an unresolved audit omission — 394 declared PR conversation comments have zero evidence/stable-ID disposition; (2) unresolved reconciliation of 57 non-PASS evidence rows at the WP-report/manifest level while report.md claims 'zero gaps' and manifest open_findings/blockers are empty; (3) integrity defects in the producer validator/merge proven by negative controls. These are unresolved audit omissions and integrity defects, not independently substantiated contract-permitted limitations (VERIFIED_UNAVAILABLE or OD-03 runtime blockers), so PASS_WITH_LIMITATIONS is not admissible.",
+  "gate_decision": {
+    "result": "FAIL",
+    "downstream_dispatch": "STOPPED",
+    "next_action": "Escalate to Owner under REA-OD-02 with affected IDs and impact; do not dispatch REA-WP-02 until a corrected WP-01 handoff passes independent QA.",
+    "producer_repairs_by_qa": "none — QA wrote only this receipt and did not modify producer artifacts or product code"
+  },
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "producer_commit_sha": "6082759e0e5c680321aa3146c476b96cbdb5c692",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "baseline_tree": "9a91e06e1928f55a2088b42f379e4abb22a133a6",
+    "cutoff_utc": "2026-12-08T14:56:40Z",
+    "manifest_sha256": "545415daab0498f155fbf46ca404c526ffe68dc5da49913af931aa33ac719fc3",
+    "evidence_jsonl_sha256": "2b619877ca616755425a0e71f6ca10f9f390f1150886c5a19183229bd22169f1"
+  },
+  "reviewer": {
+    "role": "independent QA supervisor (REA-OD-01/OD-10)",
+    "principal_session_id": "8f95c2ba-61bb-4afb-a717-a4d620540f5c",
+    "pid": 1914604,
+    "host": "DevBox",
+    "os_user": "ian",
+    "git_identity": "r2-client",
+    "platform": "Claude Code",
+    "subagents_used": 0,
+    "qa_worktree": "/home/ian/workspace/rea/qa-wp-01-audit (detached at producer commit)",
+    "disposable_test_copies": "/home/ian/workspace/rea/qa-scratch/{wp-01,rerun,nc1..nc6}"
+  },
+  "independence": {
+    "producer_principal_identity": "principal-execution-session",
+    "producer_subagent_sessions": [
+      "a00fd4fbc936cf1a3",
+      "a665a43cf9224c86a",
+      "a7bee858d6ef3f3a4",
+      "a45ad9080901c12e5"
+    ],
+    "overlap_with_producer": "none",
+    "statement": "QA principal session id 8f95c2ba-61bb-4afb-a717-a4d620540f5c is distinct from every recorded producing principal/subagent session. QA used no producing subagent, no shared writable worktree, and performed all verification itself. Reviewer independence verified against every producer session identity.",
+    "authorization": "Not established from repository-internal evidence; this receipt asserts QA execution under the Owner-directed Issue #115 dispatch, but QA could not independently confirm a separate Owner execution-authorization record beyond the Issue #115 body and the producer handoff comment (2026-12-09T00:57:37Z). Recorded as an authority note; not used to block the integrity verdict."
+  },
+  "producer_artifact_verification": {
+    "producer_commit_parent_equals_B": true,
+    "producer_commit_is_single_commit_on_B": true,
+    "remote_branch_tip_origin": "6082759e0e5c680321aa3146c476b96cbdb5c692",
+    "remote_branch_tip_canonical": "6082759e0e5c680321aa3146c476b96cbdb5c692",
+    "producer_diff": "129 files changed, 95964 insertions(+), 0 deletions; all paths under docs/audit/retrospective-2026-12/wp-01/; zero product/CI/Ruleset/SPEC changes",
+    "manifest_digest_matches_immutable_input": true,
+    "evidence_digest_matches_immutable_input": true,
+    "manifest_artifact_digest_chain": "76/76 artifacts match declared sha256 and byte counts; 0 mismatched; 0 missing",
+    "raw_snapshot_digest_chain": "25/25 raw snapshots match declared stored sha256; all gzip snapshots decompress to declared uncompressed sha256 and byte count",
+    "deterministic_reproduction": "Reran scripts/validate_shards.py then scripts/merge_wp01.py in a disposable copy; reproduced manifest.json sha256=545415... and evidence.jsonl sha256=2b619877... exactly"
+  },
+  "verification_checks": [
+    {
+      "check_id": "QA-CHK-01",
+      "area": "baseline and ancestry",
+      "method": "git cat-file -e B^{commit}; git rev-parse B^{tree}; git merge-base --is-ancestor for each link",
+      "result": "B exists; tree=9a91e06e1928f55a2088b42f379e4abb22a133a6; f456ab77, 5de25c40, 968208c, 1f57a0d, 9df2a1a2, 4b951937, a0babe4a all ancestors of B; B is parent of producer commit",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "QA-CHK-02",
+      "area": "OD-03 mechanical isolation — source",
+      "method": "Inspect /home/ian/workspace/rea/rea-wp-01-source; GIT_OPTIONAL_LOCKS=0 git status/diff; touch probe",
+      "result": "HEAD=5e14fcfa..., tree=9a91e06e...; clean (no tracked/untracked changes); diff vs B empty; directory mode dr-xr-xr-x; write probe failed with Permission denied (EACCES)",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "QA-CHK-03",
+      "area": "OD-03 mechanical isolation — audit worktree/scope",
+      "method": "Inspect producer audit worktree; git diff --name-status B..HEAD; git status; git clean -ndx (report only)",
+      "result": "HEAD=6082759e... on audit/rea-2026-12; diff B..HEAD contains only docs/audit/retrospective-2026-12/ paths; working tree/index clean; only an empty untracked directory evidence/raw/ reported (no data loss)",
+      "verdict": "PASS_WITH_NOTE"
+    },
+    {
+      "check_id": "QA-CHK-04",
+      "area": "digests",
+      "method": "sha256sum manifest.json/evidence.jsonl; verify every manifest artifact digest; verify every raw snapshot stored+uncompressed digest",
+      "result": "manifest=545415... (matches); evidence=2b619877... (matches); 76/76 artifacts valid; 25/25 raw snapshots valid",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "QA-CHK-05",
+      "area": "commit denominator",
+      "method": "git rev-list --count over the 204 pinned target SHAs",
+      "result": "3309 reachable commits (exact match to declared 3309)",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "QA-CHK-06",
+      "area": "lineage partition",
+      "method": "Count lineage column over all 3309 rows of shards/GIT/shard-matrix.tsv",
+      "result": "product=1879, orphan-legacy=1265, docs=163, archive-v3=2; sum=3309; four disjoint roots exist (f456ab77, 02b0a653, 7a847bec, 4ba2e893); B ancestors=1537",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "QA-CHK-07",
+      "area": "denominators reconstructed from raw API snapshots",
+      "method": "Parse pulls.raw.json.gz, pr-reviews, pr-review-comments, issues-all, issue-comments, ci-runs, branches, tags",
+      "result": "PRs=87 (65 merged/18 closed-unmerged/4 open); reviews=601; review comments=1155; issues=29 (+87 PR-as-issues=116); /issues/comments=965 (571 issue-thread + 394 PR conversation); CI runs=326; branches=93; tags=88 — all exact",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "QA-CHK-08",
+      "area": "evidence schema and internal consistency (independent of producer validator)",
+      "method": "Independent parse: required-field completeness, global evidence_id uniqueness, matrix->evidence reference resolution",
+      "result": "0 missing required fields across 9652 rows; 0 duplicate evidence_id; every matrix evidence_id resolves to shard evidence (GIT matrices carry no evidence_id column by design); verdict mix 9595 VERIFIED_STATIC / 28 UNVERIFIED / 20 FAIL / 9 NOT_APPLICABLE",
+      "verdict": "PASS for schema/uniqueness/reference integrity"
+    },
+    {
+      "check_id": "QA-CHK-09",
+      "area": "OD-07 post-cutoff exclusion",
+      "method": "grep post-cutoff merge commits c005c5bd and e0e7868e in expected-commits.txt and GIT shard-matrix.tsv",
+      "result": "0 hits in expected-commits and GIT matrix; appear only in delta evidence; PR #112/#113 classified OPEN at cutoff",
+      "verdict": "PASS"
+    }
+  ],
+  "negative_controls": [
+    {
+      "control_id": "NC1",
+      "defect_tested": "missing-shard acceptance",
+      "action": "Removed shards/PR/shard-matrix.tsv in a disposable copy; reran validate_shards.py",
+      "observed": "Validator emitted no PR result, reported all remaining shards ok, and exited 0",
+      "conclusion": "DEFECT CONFIRMED — a missing PR shard is silently accepted; completeness cannot be proved by this validator"
+    },
+    {
+      "control_id": "NC2",
+      "defect_tested": "duplicate evidence rejection",
+      "action": "Appended a duplicate evidence line to shards/CI/shard-evidence.jsonl; reran validator",
+      "observed": "CI reported ok=true, exit 0 (evid_dup not part of the ok predicate)",
+      "conclusion": "DEFECT CONFIRMED — duplicate evidence IDs are not rejected"
+    },
+    {
+      "control_id": "NC3",
+      "defect_tested": "dangling/linkage detection",
+      "action": "Truncated shards/CI/shard-evidence.jsonl to empty; reran validator",
+      "observed": "CI reported expected=326/completed=326/ok=true, exit 0",
+      "conclusion": "DEFECT CONFIRMED — validator never links matrix rows to evidence; 'dangling_evidence' is computed against the same set (tautological) and is always 0"
+    },
+    {
+      "control_id": "NC4",
+      "defect_tested": "matrix->evidence reference resolution",
+      "action": "Replaced a CI matrix evidence_id with EV-WP01-CI-BOGUS",
+      "observed": "CI reported ok=true, exit 0",
+      "conclusion": "DEFECT CONFIRMED — bogus matrix evidence references pass undetected"
+    },
+    {
+      "control_id": "NC5",
+      "defect_tested": "schema-deficit rejection at merge",
+      "action": "Removed raw_source_sha256 from a CI evidence row; reran merge_wp01.py",
+      "observed": "merge exit 0; problems=1 recorded; merge_receipt.validation_exit_code=0 (hardcoded) despite the problem",
+      "conclusion": "DEFECT CONFIRMED — schema problems do not fail the merge; validation exit status is hardcoded 0"
+    },
+    {
+      "control_id": "NC6",
+      "defect_tested": "missing-shard acceptance at merge",
+      "action": "Removed shards/PR/shard-evidence.jsonl entirely; reran merge_wp01.py",
+      "observed": "merge exit 0; manifest records WP01-PR evidence_items=0, status='accepted', assigned_ids=1843",
+      "conclusion": "DEFECT CONFIRMED — a zero-evidence shard is marked accepted"
+    }
+  ],
+  "independent_denominator_reconstruction": {
+    "note": "All producer endpoint totals reconcile exactly when recomputed from the raw API snapshots. The defects are in coverage disposition and validation tooling, not in the raw counts.",
+    "pull_requests": {"total": 87, "merged": 65, "closed_unmerged": 18, "open": 4},
+    "pr_reviews": 601,
+    "pr_review_comments": 1155,
+    "issues_non_pr": 29,
+    "issue_thread_comments": 571,
+    "pr_conversation_comments": 394,
+    "all_issue_comments": 965,
+    "ci_runs": 326,
+    "branches": 93,
+    "tags": 88,
+    "canonical_refs": 269,
+    "pinned_unique_targets": 204,
+    "canonical_commits_reachable": 3309,
+    "lineage": {"product": 1879, "orphan_legacy": 1265, "docs": 163, "archive_v3": 2}
+  },
+  "non_pass_dispositions": {
+    "evidence_total_rows": 9652,
+    "assigned_criterion_id_sum": 9623,
+    "auxiliary_unassigned_evidence": 29,
+    "auxiliary_breakdown": {"source_locators_LOC": 20, "exceptions_EXC": 9},
+    "fail": 20,
+    "unverified": 28,
+    "not_applicable": 9,
+    "reconciled_in_top_level_report": "PARTIAL — report.md mentions 22 non-merged PR rows; it does NOT surface the 20 CI FAIL, 6 CI UNVERIFIED, or 9 NOT_APPLICABLE rows, and manifest open_findings/blockers are empty while report.md claims 'zero gaps'"
+  },
+  "findings": [
+    {
+      "finding_id": "QA-F01",
+      "severity": "critical",
+      "category": "audit integrity / validator correctness",
+      "summary": "Producer validator and merge cannot detect the gaps they claim to machine-check.",
+      "evidence": "Negative controls NC1-NC6 above. validate_shards.py computes dangling against the same set (tautological), validates PR/ISSUE/DOC only if files exist, excludes duplicate-evidence counts from the ok predicate, and performs no schema checks. merge_wp01.py always exits 0, hardcodes validation_exit_code=0, and marks a zero-evidence shard 'accepted'.",
+      "impact": "The handoff claim 'coverage (machine-checked, zero gaps)' is not substantiated by the shipped tooling; independent QA had to re-derive correctness. Any real defect introduced by a producer shard would pass undetected."
+    },
+    {
+      "finding_id": "QA-F02",
+      "severity": "critical",
+      "category": "audit completeness / frozen denominator",
+      "summary": "394 declared PR conversation comments are counted in the denominator but dispositioned by zero stable IDs or evidence.",
+      "evidence": "dispatch/expected-ids/pr-issue-comments.raw.json.gz contains exactly 394 records (all issue comments on PRs); none of the 394 comment IDs intersect any evidence source_id or observed field (independent check: 0/394); no shard assigns PR conversation comment IDs (PR shard = 87 PRs + 601 reviews + 1155 review comments only; ISSUE shard = 29 issues + 571 issue-thread comments only).",
+      "impact": "41% of the 965 /issues/comments records (394/965) are an unreconciled part of Audit-00 'issues and comments' and of OD-05/06 'all ... comments'. This is an unresolved audit omission, not VERIFIED_UNAVAILABLE."
+    },
+    {
+      "finding_id": "QA-F03",
+      "severity": "high",
+      "category": "reconciliation of non-PASS dispositions",
+      "summary": "57 non-PASS evidence rows are not reconciled at the WP-report/manifest level.",
+      "evidence": "evidence.jsonl contains 20 FAIL, 28 UNVERIFIED, 9 NOT_APPLICABLE. report.md claims 'zero gaps' and manifest open_findings=[]/blockers=[]. report.md acknowledges only the 22 non-merged PR UNVERIFIED rows; the 20 CI FAIL, 6 CI UNVERIFIED, and 9 NOT_APPLICABLE rows are absent from the report's coverage/limitations narrative.",
+      "impact": "Violates G01 'reconcile every assigned ID and non-PASS disposition' and OD-04/OD-08 reporting of open findings/blockers. The 20 CI FAIL are historical CI failures (shard policy: conclusion=failure -> FAIL); they require explicit reconciliation, not silence."
+    },
+    {
+      "finding_id": "QA-F04",
+      "severity": "medium",
+      "category": "handoff consistency / OD-08, OD-10",
+      "summary": "Manifest records five shards; the plan/report describe six (RECON unrecorded).",
+      "evidence": "manifest.shards has 5 records (GIT, PR, ISSUE, CI, DOC); report.md section 6 and plan.md section 4 list six shards including WP01-RECON. shards/RECON/ has coverage.tsv, validation.json, reconciliation.md but no shard-manifest.json or shard-evidence.jsonl and is absent from SHARD_META/ORDER in merge_wp01.py.",
+      "impact": "Internal inconsistency in the immutable handoff; RECON's role and outputs are not represented in the manifest shard ledger."
+    },
+    {
+      "finding_id": "QA-F05",
+      "severity": "medium",
+      "category": "denominator labeling",
+      "summary": "Evidence count 9652 is presented as the coverage denominator '9652/9652/0 gaps', but the assigned-ID denominator is 9623.",
+      "evidence": "Assigned ID sum = 3309 + 269 + 1843 + 600 + 326 + 3276 = 9623. evidence.jsonl = 9652 = 9623 + 29 auxiliary items (20 LOC source locators + 9 EXC exception rows). The report's 'Evidence items 9652 expected/completed/0 gaps' conflates auxiliary evidence with assignment coverage.",
+      "impact": "Coverage arithmetic is mislabeled; the 0-gap statement is not a valid expected-vs-completed comparison."
+    },
+    {
+      "finding_id": "QA-F06",
+      "severity": "medium",
+      "category": "audit completeness / OD-05, OD-06, contract section 1",
+      "summary": "No frozen stable-ID sets/counts for WPs, gates, decisions and tests; no active-writer records; no external-repository evidence inventory.",
+      "evidence": "ISSUE matrix carries a per-issue requirement_or_decision_ids tag column (390 distinct tokens across R/P/OD/F/WP/G/SEC/RH/THEB/MC/N classes) but no deduplicated frozen inventory or counts. No test-ID inventory (0 'test_id'/'test ID' hits). No active-writer records (0 'active writer'/'active_writer' hits) despite contract section 1 requiring WP-01 to freeze active writers against the cutoff. Firefly-Docs/CuteLeaf/KIRARI appear only in prose (2-4 incidental mentions), not as inventoried external evidence.",
+      "impact": "OD-05/06 require WP-01 to inventory all WPs/gates/decisions/tests and relevant external evidence and freeze stable IDs and counts; this is not delivered as a frozen artifact."
+    },
+    {
+      "finding_id": "QA-F07",
+      "severity": "low",
+      "category": "as-of-cutoff labeling",
+      "summary": "The canonical ref snapshot is timestamped 2026-12-08T15:05:02Z, 8m22s after the frozen cutoff 2026-12-08T14:56:40Z, but is treated as the as-of-cutoff record.",
+      "evidence": "report.md/GIT shard-report cite capture at 2026-12-08T23:05 (15:05:02Z). Mitigation verified: pinned refs/heads/dev = B (5e14fcfa) and post-cutoff merge commits c005c5bd/e0e7868e are absent from expected-commits and the GIT matrix; the actual ref advance was observed at ~15:10-15:11Z, after the snapshot. No earlier ref snapshot exists to prove no other ref moved in the 14:56:40-15:05:02 window.",
+      "impact": "The as-of-cutoff ref state is materially consistent for the checked quantities but not provably exact for the 8m22s window; should be disclosed as a limitation rather than labeled exactly as cutoff."
+    }
+  ],
+  "affected_ids": {
+    "pr_conversation_comments": {
+      "count": 394,
+      "id_range_first_last": ["7254051525", "7520802392"],
+      "sorted_id_list_sha256": "1393bd818b8d4eb82fca4c7c75a601e2eb15a88013cab0f8bf4a715f9e9d749a",
+      "raw_source_file": "docs/audit/retrospective-2026-12/wp-01/dispatch/expected-ids/pr-issue-comments.raw.json.gz",
+      "raw_source_stored_sha256": "16dc217dd83fb5fd8681ad98376eb854470c793db77f85fb762fa7b6f30a5975",
+      "raw_source_uncompressed_sha256": "941c3951b306c56afa54d7814f16cd380c7e7e82a08b8d17aedc4204a2dc868d",
+      "disposition_in_evidence": "0 of 394"
+    },
+    "fail_ci_runs": ["CI-47328629980", "CI-47408358937", "CI-47505090795", "CI-47598761492", "CI-47628256763", "CI-47637319686", "CI-47637320345", "CI-47637570936", "CI-47643530660", "CI-47644916179", "CI-47645112493", "CI-47645220021", "CI-47656719207", "CI-47657132765", "CI-47658412591", "CI-47658648704", "CI-47728188057", "CI-47850338532", "CI-48031239194", "CI-48086599243"],
+    "unverified_ci_runs": ["CI-46264206804", "CI-47287528967", "CI-47288445750", "CI-47288983918", "CI-47900495413", "CI-48087446927"],
+    "unverified_prs": ["PR-10", "PR-105", "PR-106", "PR-107", "PR-112", "PR-113", "PR-116", "PR-25", "PR-30", "PR-35", "PR-36", "PR-40", "PR-43", "PR-44", "PR-45", "PR-49", "PR-50", "PR-52", "PR-54", "PR-88", "PR-91", "PR-97"],
+    "not_applicable_rows": ["EXC-01", "EXC-02", "EXC-03", "EXC-04", "EXC-05", "EXC-06", "EXC-08", "EXC-09", "EXC-10"],
+    "unassigned_auxiliary_evidence": {
+      "count": 29,
+      "source_locators_LOC": ["LOC-AUDIT-AND-ANALYSIS-PURITY", "LOC-DISPATCH-2026-12-03T02-30-00Z", "LOC-DISPATCH-2026-12-03T03-05-00Z", "LOC-DISPATCH-2026-12-03T05-00-00Z", "LOC-L5-SPEC-PLAN", "LOC-LOCAL-ONLY-KIRARI-TAGS", "LOC-ORPHAN-ROOT-02B0A653", "LOC-ORPHAN-ROOT-4BA2E893", "LOC-P2-CLOSEOUT-ANALYSIS", "LOC-P2-CLOSEOUT-EVIDENCE", "LOC-PERFORMANCE-PROPOSAL", "LOC-R1-R11-BRIEF", "LOC-RESEARCH-ARCHIVE-ANALYSIS", "LOC-RESEARCH-ARCHIVE-EVIDENCE", "LOC-ROUND2-PLANNING-CLOSEOUT", "LOC-SHARED-EFFECTIVE-DEPENDENCY-MODEL", "LOC-SHARED-POC-CANDIDATE-SOURCE", "LOC-SHARED-POC-Q-FIXTURE", "LOC-SHARED-POC-Q-SP", "LOC-SHARED-POC-REGISTER"],
+      "exceptions_EXC": ["EXC-01", "EXC-02", "EXC-03", "EXC-04", "EXC-05", "EXC-06", "EXC-08", "EXC-09", "EXC-10"]
+    }
+  },
+  "blockers": {
+    "gate": "REA-G01 FAIL",
+    "reason": "Unresolved audit omission (394 PR conversation comments undispositioned), unreconciled non-PASS dispositions, and validator/merge integrity defects; not contract-permitted limitations.",
+    "downstream": "REA-WP-02 dispatch is BLOCKED under REA-OD-02 until a corrected WP-01 handoff is produced and independently re-verified.",
+    "escalation": "Owner escalation required per REA-OD-02 with affected IDs, commands/results, and impact.",
+    "required_producer_corrections_for_readmission": [
+      "Inventory all 394 PR conversation comments as stable IDs with evidence, or obtain explicit Owner scope disposition.",
+      "Reconcile every non-PASS row (20 FAIL, 28 UNVERIFIED, 9 NOT_APPLICABLE) in report.md and manifest open_findings/blockers; remove the 'zero gaps' claim unless true.",
+      "Repair validators/merge: real matrix->evidence dangling check, mandatory presence of every shard, duplicate-ID rejection, schema validation, non-zero exit on failure, actual (not hardcoded) exit status, and no 'accepted' status for zero-evidence shards.",
+      "Record RECON as a shard in the manifest or reconcile the 5-vs-6 shard inconsistency.",
+      "Correct the evidence denominator labeling (9623 assigned + 29 auxiliary vs 9652).",
+      "Freeze WP/gate/decision/test stable-ID sets and counts, active-writer records, and external-repo evidence inventory per OD-05/06 and contract section 1 (or obtain Owner scope disposition).",
+      "Disclose the 8m22s post-cutoff ref-snapshot window as a limitation."
+    ],
+    "explicitly_not_done": [
+      "No producer artifact was modified, overwritten, or deleted.",
+      "No product code, SPEC/PLAN, baseline, cutoff, or additional gate was changed.",
+      "No downstream WP was dispatched or executed.",
+      "No force-push was performed."
+    ]
+  },
+  "limitations_of_this_qa": [
+    "QA did not retrieve CI job logs or artifacts; this receipt verifies only what the WP-01 inventory contains.",
+    "QA verified the raw snapshots as stored; it did not re-query the GitHub API to confirm the snapshots were not altered before storage (the stored/uncompressed digests are internally consistent).",
+    "Authority to execute could not be independently confirmed from repository-internal evidence beyond Issue #115 and the producer handoff comment; recorded as an authority note."
+  ],
+  "qa_session_observed_utc": "2026-12-09T01:12:46Z"
+}
