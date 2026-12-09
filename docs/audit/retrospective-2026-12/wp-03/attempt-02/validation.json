@@ -78,7 +78,7 @@
     {
       "check": "frozen_wp01_blob_unchanged",
       "ok": true,
-      "message": "skipped without --git-commit"
+      "message": "pin=c606598 paths=1"
     },
     {
       "check": "claim_quote_in_range",
@@ -109,6 +109,26 @@
       "check": "subagent_execution_digest_reconciliation",
       "ok": true,
       "message": "6"
+    },
+    {
+      "check": "shard_manifest_output_digest_committed_blob",
+      "ok": true,
+      "message": "6 shards"
+    },
+    {
+      "check": "artifact_digest_committed_blob",
+      "ok": true,
+      "message": "41 artifacts"
+    },
+    {
+      "check": "validation_artifact_commit_refs_reachable",
+      "ok": true,
+      "message": "refs=1"
+    },
+    {
+      "check": "tdd_capture_byte_reproducible",
+      "ok": true,
+      "message": "byte-identical regeneration"
     }
   ],
   "failures": [],

@@ -19,7 +19,7 @@ failure_checks: ["register_expected_ids_present"]
 === GREEN captured stdout (validate @ producer) ===
 {
   "ok": false,
-  "failures": 2
+  "failures": 1
 }
 exit_code: 1
 
@@ -34,10 +34,10 @@ exit_code: 0
 
 === Negative controls; each must fire named check ===
 controls_results_entries: 29
-controls_results_sha256: fcb7795a3bd8a31bc68314d562db23b837a517055450c0343790f2b071e03310
+controls_results_sha256: c0dad84a1ef0ce859d1a3e41b095ffb50fdb2e9b86f6e1df2f9b5fa304475731
 
 === Positive control: full validate_handoff @ <producer_output_commit from handoff-commit.json> ===
 {
   "ok": false,
-  "failures": 2
+  "failures": 1
 }
