@@ -1,49 +1,50 @@
 {
-  "receipt_version": "3.0",
+  "receipt_version": "4.0",
   "receipt_type": "independent_qa_verdict",
   "audit_wp": "REA-WP-03",
   "audit_gate": "REA-G03",
   "attempt": 2,
-  "qa_round": 3,
+  "qa_round": 4,
   "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
   "contract_revision": "REA Revision 4",
-  "verdict": "FAIL",
-  "verdict_basis": "Remediation 10 satisfies mechanical integrity (digest chain, merge, reproducible capture_tdd.py transcript, honest RED with 38 named checks, GREEN at producer U2, 24/24 negative controls). Independent full scan found three stable IDs (C1, C2, C3) marked VERIFIED while evidence_path/evidence_line_range cannot contain evidence_anchor_quote, and row notes state tarball existence is UNVERIFIED at audit level—material evidence-integrity defect under REA-OD-02 recoverable class (c); PASS_WITH_LIMITATIONS forbidden.",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "verdict_basis": "At handoff Z (remediation 13), mechanical integrity holds: 41/41 manifest digests match git blobs at Z, handoff-commit manifest/evidence SHA-256 match producer b45d7d97a, 303/303 stable IDs with disjoint shard union, merged evidence equals merge_shards.py, validate_handoff.py --git-commit Z exits ok with 26 checks and 0 failures, 29/29 negative controls fire, capture_tdd.py and run_controls.py outputs are byte-reproducible against committed artifacts (scratch --out for TDD), RED on Attempt-01 shows 38 named failure_checks (honest predicate), frozen-wp01-cutoff compares pinned c60659844 blob even when working-tree JSONL is mutated under --git-commit Z. Full scan: 0 VERIFIED rows lack anchors; 210 UNVERIFIED rows all carry notes. C1–C3 anchors verified in frozen api-issue-comments.jsonl (jsonl-* ranges) with row notes limiting verification to mechanical anchors (tarball bytes remain audit-UNVERIFIED). ICR-OD-10 effective D anchored to issue #15 comment 7468573713 (jsonl-694-694); historical B marked superseded in notes. Limitations: documented product/research gaps remain UNVERIFIED by design of the matrix; minor capture hygiene findings (remediation-12 leading blank line; script temp-dir leak) are recoverable and do not invalidate the handoff digest chain.",
   "gate_decision": {
-    "result": "REMEDIATION_REQUIRED",
-    "downstream_dispatch": "REA-OD-02 fail-closed: do not admit REA-WP-04 on G03 until C1–C3 rows are corrected or reclassified with anchors validated and validator extended for jsonl-* ranges if retained.",
-    "next_action": "Fix EV-WP03A02-SPOC-0001/0002/0003 evidence_path and line ranges (or set verification_status UNVERIFIED with reason); extend validate_handoff anchor_quote_in_range for jsonl-*; refresh manifest if needed; new handoff pair and fresh independent QA.",
+    "result": "AUDIT_COMPLETE_WITH_LIMITATIONS",
+    "downstream_dispatch": "G03 audit-process admission permitted under REA-OD-02 for a complete disposition with independently documented UNVERIFIED product criteria; product acceptance remains gated on those rows and on WP-specific gates downstream.",
+    "next_action": "Optional hygiene: strip extra blank line in remediation-12-source-ref-report.txt via script recapture; add shutil.rmtree finally blocks for wp03-nc/tdd/cap-guard temp dirs. No G03 re-run required for admission.",
     "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json authored"
   },
   "immutable_inputs": {
     "branch": "audit/rea-2026-12",
     "g03_base_commit": "62f8e318e3831bc37795073829d5b6193f72c145",
-    "producer_output_commit": "d518b1e8631ef31e55725e0c9559e6b2a9ceb248",
-    "handoff_tip_commit": "8075ff68fdd75482ff48cf72f2938560fc19fb7a",
+    "producer_output_commit": "b45d7d97a7c328ffae2cbf6e3556ed2092a70de8",
+    "handoff_tip_commit": "12d50559edc595941da39e9b6bbaf5b977e5db76",
     "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-    "manifest_sha256": "7c0dc80c7685f68dd919b72f939e13a60a860ce546f05333cd97455ae84312be",
-    "evidence_sha256": "bc0ec87650e0eafccd04f0070b7501fc951083db2e3c18f0950cde990fcb562f",
+    "manifest_sha256": "147db135f70856578ce5572510e8625ad96be9c13ea751d487fec73d1f4fc4e6",
+    "evidence_sha256": "749f3dff030c7e3441471b50f1fa7c76b67e8c19a52651aa347c192a24a4266c",
     "attempt01_producer_commit": "afd0fb1c7a8671cbc25a240691c5a6313b8e44f7",
     "attempt01_tip_commit": "7b2e7ad59d1972f3036634a1a7a09eca9e73f7ba",
     "prior_qa_receipt_commits": [
       "f99f5603e3c104d25ea87af320ef4fc859f2aeb4",
-      "16271a6d7baf164df8a7120ec0b8b81d2a154dc7"
+      "16271a6d7baf164df8a7120ec0b8b81d2a154dc7",
+      "5430a77fa8115a6fa0105df8a108d2afb0d65615"
     ]
   },
   "reviewer": {
     "role": "independent QA principal (REA-OD-01)",
-    "principal_session_id": "orca_session_id:7ff7a6cf-6bf6-49ad-9f12-0fbe70750bde",
-    "task_id": "task_f8a41416474f",
-    "dispatch_id": "ctx_3112df54e933",
+    "principal_session_id": "orca_session_id:2d5226f8-7a2d-4d18-aac8-c97e6b5bb5fc",
+    "task_id": "task_80d9a118b1e2",
+    "dispatch_id": "ctx_c49d9b32215f",
     "harness": "cursor",
     "model_id": "composer-2.5",
     "model_verification": {
-      "command": "cursor-agent --version; Orca dispatch harness cursor model composer-2.5",
+      "command": "cursor-agent --version",
       "exit_code": 0,
-      "result": "cursor-agent 2026.12.04-3564be9; dispatch preamble pins composer-2.5 (no substitution)"
+      "result": "2026.12.04-3564be9; Orca dispatch preamble pins harness cursor model composer-2.5 (no substitution)"
     },
-    "qa_worktree": "/home/ian/workspace/rea/rea-wp-03-qa3",
-    "scratch": "/home/ian/workspace/rea/rea-wp-03-qa3-scratch",
+    "qa_worktree": "/home/ian/workspace/rea/rea-wp-03-qa4",
+    "scratch": "/home/ian/workspace/rea/rea-wp-03-qa4-scratch",
     "subagents_used": 0
   },
   "independence": {
@@ -57,7 +58,7 @@
       "f4b098fb-b722-41cf-8ceb-18f832e90e9b"
     ],
     "overlap": "none",
-    "statement": "This session is orca_session_id:7ff7a6cf-6bf6-49ad-9f12-0fbe70750bde and is not the producing principal or any listed producer subagent."
+    "statement": "This session is orca_session_id:2d5226f8-7a2d-4d18-aac8-c97e6b5bb5fc and is not the producing principal or any listed producer subagent."
   },
   "coverage_counts": {
     "expected_stable_ids": 303,
@@ -72,154 +73,169 @@
   },
   "findings": [
     {
-      "finding_id": "F-K-001",
-      "severity": "BLOCKING",
+      "finding_id": "F-H-001",
+      "severity": "LOW",
       "classification": "recoverable",
-      "area": "substantive_evidence_C1_C2_C3",
-      "summary": "C1, C2, C3 are VERIFIED but cited anchors are absent from evidence_path at evidence_line_range.",
-      "evidence": "Independent quote_in_range on git blobs @ evidence_commit_sha: shared-poc-register.tsv lines jsonl-22/10/40 do not contain anchors (e.g. C1 anchor is markdown [vc] reference). Row notes state 'immutable tarball existence UNVERIFIED at audit level' while verification_status is VERIFIED.",
-      "remediation": "Correct path/range/status for C1–C3 or reclassify UNVERIFIED; re-run validator and independent QA."
+      "area": "capture_reproducibility",
+      "summary": "remediation-12-source-ref-report.txt body has one extra leading blank line versus raw script stdout after the recorded command line.",
+      "evidence": "Committed body 181 bytes vs regenerated 180 bytes; diff shows single empty line after command; JSON payload matches.",
+      "remediation": "Re-capture with printf/command substitution avoiding extra blank line or trim in generator."
     },
     {
-      "finding_id": "F-G-001",
-      "severity": "MAJOR",
+      "finding_id": "F-L3-001",
+      "severity": "LOW",
       "classification": "recoverable",
-      "area": "validator_gap",
-      "summary": "validate_handoff.py anchor_quote_in_range skips jsonl-* line ranges.",
-      "evidence": "validate_handoff.py:233 only matches ^\\d+-\\d+$; jsonl-694 (ICR-OD-10) and jsonl-* on TSV paths bypass mechanical anchor enforcement, masking F-K-001.",
-      "remediation": "Extend anchor check to jsonl-* and frozen-wp01-cutoff paths in producer validator."
+      "area": "script_hygiene",
+      "summary": "Delivered scripts leave wp03-nc-*, wp03-tdd-*, wp03-cap-guard-* temp directories under TMPDIR without cleanup.",
+      "evidence": "run_controls.py:25 mkdtemp prefix wp03-nc-; capture_tdd.py:90 wp03-tdd-; validate_handoff.py:575 wp03-cap-guard-; GC observed multi-GB accumulation in qa scratch before cleanup.",
+      "remediation": "Use tempfile.TemporaryDirectory or shutil.rmtree in finally blocks."
     },
     {
-      "finding_id": "F-PRIOR-RESOLVED-001",
+      "finding_id": "F-JUDGE-L1",
       "severity": "INFO",
-      "classification": "invalid",
-      "area": "remediation_10_tdd",
-      "summary": "Round-2 RED AttributeError and non-reproducible capture remediated at U2/V.",
-      "evidence": "python3 scripts/capture_tdd.py at V byte-matches committed validation/tdd-capture.txt and controls-results.json; independent RED on Attempt-01 @ 7b2e7ad yields 38 failures including artifact_digest_committed_blob, not schema crash.",
-      "remediation": "none"
+      "classification": "acceptable",
+      "area": "handoff_commit_format",
+      "summary": "handoff-commit.json producer_output_commit uses 9-character abbrev b45d7d97a instead of full SHA.",
+      "evidence": "git rev-list --all | grep ^b45d7d97a returns exactly one commit; Z parent equals full producer; scripts resolve via git rev-parse.",
+      "remediation": "None required; full SHA recommended in future handoffs for OD-08 literalism."
     },
     {
-      "finding_id": "F-PRIOR-RESOLVED-002",
+      "finding_id": "F-JUDGE-L2",
       "severity": "INFO",
-      "classification": "invalid",
-      "area": "remediation_09_digests",
-      "summary": "Shard-matrix digest drift from round 1 remediated.",
-      "evidence": "All manifest artifacts and six shard output_digests match git show V:<path> SHA-256; handoff-commit.json manifest_sha256 and evidence_sha256 match git show U2 blobs.",
-      "remediation": "none"
+      "classification": "acceptable",
+      "area": "validator_scope",
+      "summary": "claim_quote_in_range and source_ref_matches_record apply only to jsonl-* rows (16); other rows rely on source_path_resolves and anchor_quote_in_range.",
+      "evidence": "validate_handoff.py:332-387; 287 line-range rows use truncated claim_quote by design; independent 20-ID spot check: 0 anchor failures.",
+      "remediation": "Optional future: substring claim_quote check for VERIFIED line-range rows."
     }
   ],
+  "judgements": {
+    "producer_output_commit_abbreviation": "acceptable_not_blocking",
+    "non_jsonl_claim_quote_coverage": "no_material_g03_gap",
+    "temp_directory_leak": "delivered_script_defect_low_severity"
+  },
   "checks": [
     {
       "id": "A",
       "name": "chain_and_scope",
-      "command": "git rev-parse HEAD; git rev-parse HEAD^; git merge-base --is-ancestor {prior tips} HEAD; git diff --name-only 62f8e318..8075ff68f",
+      "command": "git rev-parse HEAD; git rev-parse HEAD^; git merge-base --is-ancestor b45d7d97a7c328ffae2cbf6e3556ed2092a70de8 HEAD; git diff --name-only 62f8e318..12d50559 | grep -v '^docs/audit/retrospective-2026-12/wp-03/attempt-02/' | wc -l; git merge-base --is-ancestor {9e868446d,16271a6d7,464ca06d8,8075ff68f,cadafb9c2,ed8564360,5430a77fa,f99f5603e} HEAD; git reflog origin/audit/rea-2026-12 | head",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "HEAD=V=8075ff68f; parent=U2=d518b1e8; handoff-commit.json names U2; ancestors 9e868446d,16271a6d7,464ca06d8; diff only under docs/audit/retrospective-2026-12/wp-03/; origin/audit/rea-2026-12=8075ff68f; reflog fast-forward only."
+      "detail": "HEAD=Z=12d50559e; parent=b45d7d97a; diff from G03 base touches only wp-03/attempt-02 (79 paths); prior tips ancestors; origin reflog fast-forward only."
     },
     {
       "id": "B",
       "name": "digests_committed_blobs",
-      "command": "python3 recompute SHA-256 git show V: and U2: vs manifest/shard-manifest/handoff-commit.json",
+      "command": "python3 QA script: sha256 git show Z:artifacts vs manifest.json; handoff @P; shard output_digests",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "0/39 manifest artifact digest mismatches; 0/12 shard output digest mismatches; handoff manifest_sha256 and evidence_sha256 match U2 blobs."
+      "detail": "0/41 manifest digest mismatches; manifest_sha256 and evidence_sha256 @P match handoff-commit.json; 6/6 shard output_digests match files."
     },
     {
       "id": "C",
       "name": "coverage_reconciliation",
-      "command": "python3 merge_shards.py --check; registers/expected-ids.json shards union",
+      "command": "python3 merge_shards.py --check; registers expected-ids shards union",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "303 rows; 303 unique stable and evidence IDs; shard union equals expected-ids; merge_shards parity with committed evidence.jsonl; manifest denominator arithmetic documents overlaps to 303."
+      "detail": "303 unique stable IDs; register shard union 303; merge_shards exit 0."
     },
     {
       "id": "D",
       "name": "evidence_substance_full_scan",
-      "command": "python3 303-row path resolve + quote_in_range all VERIFIED",
-      "exit_code": 1,
-      "result": "FAIL",
-      "detail": "4/93 VERIFIED rows fail independent quote_in_range (C1,C2,C3 wrong TSV+jsonl pairing; ICR-OD-10 passes manual jsonl-694 check)."
+      "command": "validate_handoff anchor/source_ref/claim jsonl checks @Z; independent VERIFIED anchor scan",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "anchor_quote_in_range ok all 303; jsonl source_ref and claim_quote ok for 16 jsonl rows; 0 VERIFIED without anchor; C1-C3 jsonl anchors verified."
     },
     {
       "id": "E",
       "name": "effective_authority",
-      "command": "wp-01 api-issue-comments.jsonl line 694; evidence row ICR-OD-10",
+      "command": "Independent read ICR-OD-10 row + jsonl-694 anchor; spot #15 comment 7468573713",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "ICR-OD-10 anchor matches comment id 7468573713; notes: effective D, historical B superseded."
+      "detail": "ICR-OD-10 VERIFIED with effective_vs_superseded=effective; notes state D effective, B superseded; source_ref matches frozen JSONL html_url."
     },
     {
       "id": "F",
       "name": "findings_limitations",
-      "command": "manifest open_findings vs evidence disposition counts",
+      "command": "python3: UNVERIFIED rows missing notes count; manifest open_findings sample",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "open_findings and blockers consistent with non-NO_FINDING rows; UNVERIFIED majority documented; no silent all-VERIFIED."
+      "detail": "210 UNVERIFIED all have notes; no VERIFIED without anchor; manifest open_findings consistent with UNVERIFIED dispositions."
     },
     {
       "id": "G",
-      "name": "validator_controls",
-      "command": "validate_handoff.py --git-commit U2 and V from repo; run_controls.py; scratch archive + REPO_ROOT patch",
+      "name": "validator_and_controls",
+      "command": "python3 validate_handoff.py --git-commit Z; run_controls.py (29 entries)",
       "exit_code": 0,
-      "result": "PASS_WITH_FINDING",
-      "detail": "validate_handoff at U2 exit 0 failures 0; at V exit 0 failures 0; run_controls 24/24 fired; scratch without REPO_ROOT override fails (attempt02_config derives wrong repo); negative controls require writable repo validation/ path. Validator gap F-G-001 noted."
+      "result": "PASS",
+      "detail": "Positive validate exit_ok true 26 checks; 29/29 controls fired; frozen sentinel test passed after WT JSONL append with --git-commit Z."
     },
     {
       "id": "H",
       "name": "tdd_section_14",
-      "command": "python3 scripts/capture_tdd.py; cmp validation/tdd-capture.txt; cmp controls-results.json; RED validate on archived wp-03 @ 7b2e7ad",
+      "command": "capture_tdd.py --out scratch x2 cmp Z:tdd-capture.txt; run_controls x2 cmp controls-results.json; read RED failure_checks",
       "exit_code": 0,
-      "result": "PASS",
-      "detail": "capture_tdd.py output byte-identical to committed files; RED exit 1 with 38 named failure_checks; GREEN ok true at producer; controls sha256 b2921a7955f40031962d02d3ac251b99223a53f78100fd4d8bb3a8006b30c178."
+      "result": "PASS_WITH_FINDING",
+      "detail": "TDD and controls byte-identical; RED 38 named checks; remediation-12 body off by one blank line (F-H-001)."
     },
     {
       "id": "I",
       "name": "parallel_execution",
-      "command": "find ~/.cursor/projects -name '<subagent_id>.jsonl'; subagent-execution.json digests",
+      "command": "find ~/.cursor/projects -name '<subagent_id>.jsonl' for 6 IDs",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "All six subagent UUIDs resolve under home-ian-workspace-rea-rea-wp-03-audit agent-transcripts; output_digest_sha256 matches shard-manifest at V; concurrency_basis documented batch dispatch."
+      "detail": "All six subagent UUIDs resolve under home-ian-workspace-rea-rea-wp-03-audit agent-transcripts; validator subagent_execution_digest_reconciliation ok."
     },
     {
       "id": "J",
       "name": "write_discipline",
-      "command": "git status --porcelain; git diff 62f8e318..V path allowlist",
+      "command": "git status --porcelain after verification runs",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "No dependency installs; pre-receipt tree clean after read-only commands; QA commit scope qa-receipt.json only."
+      "detail": "Clean tree before receipt commit; no installs; scope wp-03/attempt-02 audit only."
     },
     {
       "id": "K",
       "name": "substantive_reconciliation",
-      "command": "24-row spot-check VERIFIED anchors (R,P,G-P11,RH,N,BLK,ICR-OD-10,SP)",
-      "exit_code": 1,
-      "result": "FAIL",
-      "detail": "21/24 pass; C1,C2,C3 falsely VERIFIED vs cited sources (F-K-001)."
+      "command": "20-ID spot check R,P,G-P11,P2,ICR,OD,N,BLK,RH,SEC,C1-3,SP,Q",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "20/20 anchors present at cited revision; no VERIFIED row contradicted in sample; C1-C3 mechanical verification honest per row notes."
     },
     {
       "id": "L",
-      "name": "verdict_od_02",
-      "command": "classify findings recoverable vs unavailable",
-      "exit_code": 1,
-      "result": "FAIL",
-      "detail": "Recoverable defect F-K-001 blocks PASS and PASS_WITH_LIMITATIONS."
+      "name": "specific_judgements",
+      "command": "OD-08 abbrev SHA; validator jsonl-only claim/source_ref; mkdtemp leak review",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "Documented in findings F-JUDGE-L1, F-JUDGE-L2, F-L3-001."
     },
     {
       "id": "M",
+      "name": "verdict_od_02",
+      "command": "classify findings",
+      "exit_code": 0,
+      "result": "PASS_WITH_LIMITATIONS",
+      "detail": "No blocking recoverable integrity defect; low hygiene findings; 210 documented UNVERIFIED product criteria remain."
+    },
+    {
+      "id": "N",
       "name": "receipt",
       "command": "write qa-receipt.json only",
       "exit_code": 0,
       "result": "PASS",
-      "detail": "This file."
+      "detail": "This file only."
     }
   ],
-  "only_receipt_written": true,
-  "prior_round_remediation_verified": {
-    "tdd_capture_reproducible_at_V": "PASS",
-    "tdd_red_honest_38_failures": "PASS",
-    "validator_green_at_U2": "PASS",
-    "controls_24_of_24": "PASS",
-    "digest_chain_at_U2_V": "PASS"
-  }
+  "remediation_claims_verified": {
+    "capture_tdd_reproducible": "PASS",
+    "run_controls_reproducible": "PASS",
+    "red_attempt01_38_named_failures": "PASS",
+    "validator_green_at_Z": "PASS",
+    "jsonl_source_ref_all_16": "PASS",
+    "frozen_sentinel_uses_git_blob": "PASS",
+    "c1_c3_jsonl_anchors": "PASS"
+  },
+  "only_receipt_written": true
 }
