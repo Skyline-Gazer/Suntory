@@ -1,0 +1,271 @@
+{
+  "attempt": 2,
+  "audit_gate": "REA-G02",
+  "audit_wp": "REA-WP-02",
+  "authority": {
+    "basis": "Owner-issued REA-WP-02 Attempt-02 independent QA dispatch (REA-G02) Orca ctx_355fcd947e5d; governing contract Issue #115 Rev 4",
+    "verified_from_repo": [
+      "Detached HEAD 65c7cdbf on audit/rea-2026-12",
+      "docs/audit/retrospective-2026-12/wp-01/attempt-02/qa-receipt-v2.json at 821baea5",
+      "Pinned Firefly 5de25c40 at /home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly"
+    ]
+  },
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4 (CBE, P2 clarifications)",
+  "coverage_assessment": {
+    "audit01_compliance": "G02 postcondition met for static Audit-01 disposition and anchors; runtime observation owed to WP-08/09 is contractual partition not a handoff gap",
+    "coverage_gaps": 0,
+    "discovered_behavior": "CLOSED_NO_ADDITIONS supported by runtime/discovered-behavior-check.json",
+    "feature_denominator": 82,
+    "features_dispositioned": 82,
+    "optional_note": "15 OPTIONAL register rows include F-66 with shard disposition BASELINE_STATIC_CONTRACT",
+    "trim_matrix": {
+      "DOC_ONLY": 1,
+      "KEEP": 58,
+      "OPTIONAL": 15,
+      "REMOVE": 8
+    }
+  },
+  "findings": [],
+  "gate_decision": {
+    "downstream_dispatch": "REA-WP-03 may be admitted per REA-OD-01 after GC checks producer commit A, handoff tip B, and this receipt; STOP does not apply to audit-process integrity.",
+    "next_action": "Consume manifest/evidence digests at A; route runtime/browser product fidelity to REA-WP-08 and F-66 motion equivalence to REA-WP-09.",
+    "producer_repairs_by_qa": "none \u2014 only docs/audit/retrospective-2026-12/wp-02/attempt-02/qa-receipt.json authored",
+    "result": "PASS_WITH_LIMITATIONS"
+  },
+  "immutable_inputs": {
+    "attempt01_producer_commit": "13ce9ed3bb1cd499c839628f47bd0dd9ddd973ad",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "baseline_tree": "9a91e06e1928f55a2088b42f379e4abb22a133a6",
+    "branch": "audit/rea-2026-12",
+    "cutoff_utc": "2026-12-08T14:56:40Z",
+    "evidence_sha256_at_A": "5a5dc4db1668abff13d8b499c05fc6568b931bb9f66d3cf0ba34fe9cf4146a60",
+    "handoff_tip_B": "65c7cdbf3f8404fa7395ece87b5bbd41ac8410f0",
+    "manifest_sha256_at_A": "5ed774f1a12bbdddb02c8699d256c12e69d44bd09a8eacac32fc1d75c9fccb31",
+    "original_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+    "producer_commit_A": "93bdc60c474a7561e5bb220147fde3eeb5384a7c",
+    "rejected_qa_receipt_commit": "51d088fcc3dec8c87eda8b279c9058b78dfaa02e",
+    "rejected_qa_receipt_sha256": "068e0861dae7fabad20f4730df727217225bd912729076a69098647e31d5c95a",
+    "upstream_g01_receipt_sha256": "9e025b2d8c316632d9cab14ec1a39be416a78852ac2e51b958c144dc84c1793c"
+  },
+  "independence": {
+    "overlap": "none",
+    "producer_principal_session_id": "orca_session_id:d3028592-7670-422d-ad3a-34245e5c7eb9",
+    "qa_principal_session_id": "orca_session_id:3230efa1-6843-46c9-912e-11db33ec73b1",
+    "statement": "QA principal session differs from Attempt-02 producer principal; QA used zero subagents."
+  },
+  "limitations": [
+    "All 82 evidence rows are source-static VERIFIED_STATIC; product runtime/browser behavior remains UNVERIFIED until REA-WP-08/09.",
+    "Isolated Firefly build evidence reused from Attempt-01 (13ce9ed3); Attempt-02 does not claim build_rerun.",
+    "Attempt-02 producer isolation scratch differs from QA scratch path; shared read-only Firefly pin is consistent across sessions."
+  ],
+  "non_pass_dispositions": {
+    "evidence_verdict_counts": {
+      "VERIFIED_STATIC": 82
+    },
+    "product_runtime_criteria": "UNVERIFIED \u2014 assigned to REA-WP-08/09 per contract partition; not counted as G02 audit-process FAIL"
+  },
+  "producer_artifact_verification": {
+    "ancestry_chain": "65c7cdbf \u2192 93bdc60c (A) \u2192 51d088fc (rejected receipt) \u2192 13ce9ed3 \u2192 07b8187de \u2192 821baea5 (G01 receipt); B^ == A",
+    "attempt01_immutability": "wp-02/qa-receipt.json byte-identical at HEAD and 51d088fc; Attempt-01 producer tree at 13ce9ed3 not mutated by Attempt-02 producer commit",
+    "baseline_B_unchanged": "git rev-parse 5e14fcfa^{tree} == 9a91e06e1928f55a2088b42f379e4abb22a133a6",
+    "diff_51d088fc_to_B": "additions only under docs/audit/retrospective-2026-12/wp-02/attempt-02/",
+    "digest_chain": {
+      "artifact_mismatches": 0,
+      "evidence_rows": 82,
+      "manifest_artifact_entries": 76,
+      "self_referential_commit_shas_in_A_tree": 0
+    },
+    "handoff_commit_json": {
+      "evidence_sha256": "5a5dc4db1668abff13d8b499c05fc6568b931bb9f66d3cf0ba34fe9cf4146a60",
+      "manifest_sha256": "5ed774f1a12bbdddb02c8699d256c12e69d44bd09a8eacac32fc1d75c9fccb31",
+      "producer_output_commit": "93bdc60c474a7561e5bb220147fde3eeb5384a7c"
+    },
+    "negative_controls": {
+      "exit_codes_match_recorded": true,
+      "results_digest_note": "runtime/negative-controls.json results_digest differs on QA scratch rerun (truncate case stderr payload); exit codes match recorded cases",
+      "tamper_cases_exit_nonzero": true,
+      "untampered_exit_0": true
+    },
+    "remote_tip": "origin/audit/rea-2026-12 == 65c7cdbf3f8404fa7395ece87b5bbd41ac8410f0",
+    "validator": {
+      "checks_include": "manifest artifact digests vs git blobs, OD-04 schema, line_range nonempty, evidence_id uniqueness, register alignment, shard merge equality, coverage.tsv, delta register",
+      "positive_control_exit": 0,
+      "script": "docs/audit/retrospective-2026-12/wp-02/attempt-02/scripts/validate_handoff.py"
+    }
+  },
+  "receipt_type": "independent_qa_verdict",
+  "receipt_version": "2.0",
+  "reviewer": {
+    "git_identity": "r2-client <r2-client@noreply.local>",
+    "harness": "cursor",
+    "host": "DevBox",
+    "model_id": "composer-2.5",
+    "model_verification": {
+      "auto_or_substitute_used": false,
+      "command": "Orca dispatch binding cursor/composer-2.5; cursor-agent --version",
+      "cursor_agent_version": "2026.12.04-3564be9",
+      "effective_model_confirmed": "composer-2.5",
+      "observed_at_utc": "2026-12-09T08:14:47Z",
+      "orca_dispatch_id": "ctx_355fcd947e5d",
+      "orca_task_id": "task_52d48e0afbd9",
+      "orca_worker_record": "cursor/composer-2.5",
+      "result": "Dispatch pins composer-2.5; CLI version is harness not model proof; no substitute declared."
+    },
+    "os_user": "ian",
+    "platform": "linux x86_64",
+    "principal_session_id": "orca_session_id:3230efa1-6843-46c9-912e-11db33ec73b1",
+    "qa_worktree": "/home/ian/workspace/rea/rea-wp-02-qa-a2",
+    "role": "independent QA principal (REA-OD-01)",
+    "scratch": "/home/ian/workspace/rea/rea-wp-02-scratch/qa-attempt-02-cursor",
+    "subagent_count": 0
+  },
+  "statement": "Independent QA accepts Attempt-02 REA-WP-02 handoff for REA-G02 as PASS_WITH_LIMITATIONS. No producer artifacts, Attempt-01 handoff, rejected receipt, product code, SPEC/PLAN, CI, baseline B, or cutoff were modified by this session.",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "verdict_basis": "Independent verification of Attempt-02 producer commit 93bdc60c confirms remediation of Owner-rejected Attempt-01 recoverable defects (76/76 manifest artifact digests match committed blobs at A, 0/82 empty OD-04 line_range, F-34 re-anchored to crypto-utils.ts and EncryptedContent.astro in baseline-anchors.tsv, handoff-commit.json OD-08 output resolution, validate_handoff.py exit 0 with --git-commit, and six negative-control tamper cases exit non-zero). Audit-process integrity supports REA-G02 admission. Limitations are contractual: all 82 rows are VERIFIED_STATIC source-static dispositions; observable baseline runtime/browser equivalence for retained features (including F-66 motion) is explicitly partitioned to REA-WP-08/09 per Issue #115 WP matrix, not omitted audit work. Attempt-02 reuses verified Attempt-01 isolated Firefly build evidence without claiming a new build.",
+  "verdict_permissibility": {
+    "classification_summary": "No independently verified RECOVERABLE audit-process defects remain in Attempt-02 handoff relative to CES-REA-2026-12-09-01 rejection criteria.",
+    "defects": [],
+    "limitations_classified_as": [
+      {
+        "classification": "VERIFIED_UNAVAILABLE_FOR_G02_SCOPE",
+        "id": "LIM-RUNTIME-PARTITION",
+        "rationale": "Contract sections 5 (REA-WP-08/09 bounded workload) and Audit-07 motion partition assign browser/runtime matrices outside REA-G02; handoff documents BASELINE_STATIC_CONTRACT for F-66 and static anchors for all 82 IDs."
+      },
+      {
+        "classification": "VERIFIED_APPLICABLE_EVIDENCE_REUSE",
+        "id": "LIM-BUILD-REUSE",
+        "rationale": "Attempt-01 build-log-summary.json at producer 13ce9ed3 matches attestation claims (pnpm build exit 0, 40 HTML, Pagefind); QA did not judge reuse insufficient."
+      }
+    ],
+    "why_verdict_allowed": "REA-OD-02 permits PASS_WITH_LIMITATIONS when the only gaps are out-of-scope runtime product criteria (WP-08/09) and documented evidence reuse, not recoverable handoff integrity failures."
+  },
+  "verification_checks": [
+    {
+      "check_id": "A-admission-ancestry",
+      "command": "git rev-parse 65c7cdbf^ == 93bdc60c && merge-base --is-ancestor 821baea5 65c7cdbf",
+      "result_summary": "B parent A; G01 receipt ancestor",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "A-admission-scope",
+      "command": "git diff --name-status 51d088fc 65c7cdbf",
+      "result_summary": "Only wp-02/attempt-02/ additions",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "A-rejected-receipt",
+      "command": "cmp 51d088fc:wp-02/qa-receipt.json vs HEAD",
+      "result_summary": "SHA-256 068e0861\u2026 unchanged",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "B-manifest-digest",
+      "command": "git cat-file blob A:attempt-02/manifest.json | sha256sum",
+      "result_summary": "5ed774f1\u2026 matches dispatch",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "B-evidence-digest",
+      "command": "git cat-file blob A:attempt-02/evidence.jsonl | sha256sum",
+      "result_summary": "5a5dc4db\u2026 matches dispatch",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "B-artifact-76",
+      "command": "python verify all manifest artifacts at A",
+      "result_summary": "0 mismatches",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "B-shard-manifests-digest",
+      "command": "json.dumps(shard manifests sort_keys) sha256",
+      "result_summary": "592575b4\u2026 matches manifest",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "C-handoff-commit",
+      "command": "handoff-commit.json fields vs A/B parents",
+      "result_summary": "No self-ref SHAs in A tree",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "D-line-range-empty",
+      "command": "count empty line_range in evidence.jsonl",
+      "result_summary": "0/82",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "D-od04-spot-12",
+      "command": "12-row Firefly pin read vs observed",
+      "result_summary": "12/12 support anchors",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "D-f34-anchor",
+      "command": "EV-WP02-SECURITY-0061 + baseline-anchors F-34 paths",
+      "result_summary": "crypto-utils + EncryptedContent.astro",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "E-audit01-contract",
+      "command": "contract \u00a75 WP-02 vs WP-08/09 partition review",
+      "result_summary": "Runtime owed to WP-08/09; static G02 complete",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "F-trim-reconcile",
+      "command": "01-feature-register.tsv owner_decision counts",
+      "result_summary": "58/15/8/1",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "G-discovered-behavior",
+      "command": "runtime/discovered-behavior-check.json + delta CLOSED",
+      "result_summary": "Substantive method/scope/conclusion",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "H-shards-11",
+      "command": "validate_handoff shard_merge_equality",
+      "result_summary": "82 rows merged equal evidence.jsonl",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "I-validator-positive",
+      "command": "validate_handoff.py --git-commit A",
+      "result_summary": "exit 0 failures 0",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "I-validator-negative",
+      "command": "scratch tamper cases",
+      "result_summary": "exit codes match negative-controls.json",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "J-isolation",
+      "command": "attestation.json vs Firefly pin HEAD 5de25c40",
+      "result_summary": "build_rerun false; Attempt-01 reuse documented",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "K-independence",
+      "command": "producer vs QA orca session ids",
+      "result_summary": "d3028592 vs 3230efa1",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "L-model",
+      "command": "Orca cursor/composer-2.5 dispatch binding",
+      "result_summary": "composer-2.5; cursor-agent 2026.12.04-3564be9",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "M-build-evidence",
+      "command": "git show 13ce9ed3:wp-02/runtime/build-log-summary.json",
+      "result_summary": "exit 0, 40 HTML, pagefind true",
+      "verdict": "PASS"
+    }
+  ]
+}
