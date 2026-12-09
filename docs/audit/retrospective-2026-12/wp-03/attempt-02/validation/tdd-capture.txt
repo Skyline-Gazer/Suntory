@@ -1,24 +1,32 @@
 === RED: attempt-02 validate_handoff on Attempt-01 @ 7b2e7ad59d ===
+Command:
+  python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/validate_handoff.py \
+    --root <Attempt-01 tree at 7b2e7ad59d> \
+    --git-commit 7b2e7ad59d
 {
   "ok": false,
   "failures": 38
 }
+failure_checks: ["manifest_open_findings", "manifest_verification_status_counts", "manifest_blockers", "manifest_artifact_inventory", "claim_quote_template_r", "claim_quote_min_length", "verification_not_all_verified", "evidence_line_range_present", "evidence_line_range_numeric", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "source_path_resolves", "artifact_digest_committed_blob"]
 
-=== GREEN: Attempt-02 working tree (pre-commit) ===
-{
-  "ok": true,
-  "failures": 0
-}
+=== Diagnostic: missing registers/expected-ids.json (not primary RED) ===
+Command:
+  python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/validate_handoff.py \
+    --root <copy of attempt-02 without registers/expected-ids.json>
+(expects FileNotFoundError on expected-ids.json)
 
-=== Negative controls (17) ===
-{
-  "controls": 17,
-  "fired_expected": 17,
-  "producer_commit": "cae6e29291ad4033945772ea972afacc470f20fe"
-}
+=== GREEN: validate_handoff against producer (see handoff-commit.json producer_output_commit) ===
+Run against the producer commit named in handoff-commit.json (field producer_output_commit).
+Command:
+  python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/validate_handoff.py \
+    --git-commit <producer_output_commit from handoff-commit.json>
+(captured output appears in validation.json after G2 publish run)
 
-=== GREEN @ producer C 7699a04d4790cd3b535c972b8fa8a92ddc844b90 (--git-commit committed blobs) ===
-{
-  "ok": true,
-  "failures": 0
-}
+=== Negative controls (17); each fires named check ===
+Run against the same producer commit named in handoff-commit.json (field producer_output_commit).
+Command:
+  python3 docs/audit/retrospective-2026-12/wp-03/attempt-02/scripts/run_controls.py
+(captured summary in validation/run-controls-last.txt; per-control rows in validation/controls-results.json after G2)
+
+=== Positive control ===
+Same as GREEN: full validate_handoff.py --git-commit <producer_output_commit from handoff-commit.json> must exit ok with zero failures.

@@ -243,7 +243,16 @@ def main() -> int:
 		json.dump(results, f, indent=2)
 		f.write("\n")
 	ok_count = sum(1 for r in results if r["fired"])
-	print(json.dumps({"controls": len(results), "fired_expected": ok_count, "producer_commit": producer}, indent=2))
+	print(
+		json.dumps(
+			{
+				"controls": len(results),
+				"fired_expected": ok_count,
+				"producer_commit_ref": "handoff-commit.json field producer_output_commit",
+			},
+			indent=2,
+		),
+	)
 	return 0 if ok_count == len(results) else 1
 
 
