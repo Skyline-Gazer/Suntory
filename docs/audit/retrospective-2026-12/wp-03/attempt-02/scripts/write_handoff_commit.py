@@ -32,7 +32,7 @@ def main() -> int:
 		"manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
 		"evidence_sha256": hashlib.sha256(evidence_bytes).hexdigest(),
 		"g03_base_commit": G03_BASE_COMMIT,
-		"handoff_tip_note": "Handoff tip commit parent MUST equal producer_output_commit (producer E).",
+		"handoff_tip_note": "Handoff tip commit parent MUST equal producer_output_commit.",
 	}
 	out = __import__("os").path.join(ATTEMPT02_ROOT, "handoff-commit.json")
 	with open(out, "w", encoding="utf-8") as f:

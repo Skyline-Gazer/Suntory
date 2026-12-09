@@ -21,6 +21,7 @@ SCRIPT = os.path.join(ATTEMPT02_ROOT, "scripts", "validate_handoff.py")
 RUN_CONTROLS = os.path.join(ATTEMPT02_ROOT, "scripts", "run_controls.py")
 OUT = os.path.join(ATTEMPT02_ROOT, "validation", "tdd-capture.txt")
 A01_PREFIX = "docs/audit/retrospective-2026-12/wp-03"
+PRODUCER_LABEL = "<producer_output_commit from handoff-commit.json>"
 
 
 def resolve_green_git_commit(producer: str) -> str:
@@ -124,7 +125,7 @@ def build_capture(producer: str, scratch: str | None = None) -> str:
 	lines.append("failure_checks: " + json.dumps(diag_checks))
 
 	lines.append("")
-	lines.append(f"=== GREEN: validate_handoff.py --git-commit {producer} ===")
+	lines.append(f"=== GREEN: validate_handoff.py --git-commit {PRODUCER_LABEL} ===")
 	green_rc, green = run(
 		[
 			sys.executable,
@@ -169,7 +170,7 @@ def build_capture(producer: str, scratch: str | None = None) -> str:
 		lines.append(f"controls_results_sha256: {hashlib.sha256(cr_bytes).hexdigest()}")
 
 	lines.append("")
-	lines.append(f"=== Positive control: full validate_handoff @ {producer} ===")
+	lines.append(f"=== Positive control: full validate_handoff @ {PRODUCER_LABEL} ===")
 	green_detail = json.load(open(os.path.join(scratch, "green.json"), encoding="utf-8"))
 	lines.append(
 		json.dumps(

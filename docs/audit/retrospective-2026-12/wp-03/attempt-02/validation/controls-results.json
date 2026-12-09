@@ -99,7 +99,7 @@
     "control": "nc_artifact_digest_committed_blob",
     "expect_check": "artifact_digest_committed_blob",
     "fired": true,
-    "detail": "evidence.jsonl"
+    "detail": "evidence.jsonl;report.md;scripts/capture_tdd.py;scripts/run_controls.py;scripts/validate_handoff.py"
   },
   {
     "control": "nc_shard_manifest_output_digest_committed_blob",
@@ -112,6 +112,12 @@
     "expect_check": "shard_manifest_output_digest",
     "fired": true,
     "detail": "SHARD-RP:shard-evidence.jsonl"
+  },
+  {
+    "control": "nc_subagent_execution_schema",
+    "expect_check": "subagent_execution_schema",
+    "fired": true,
+    "detail": "mixed string and mapping output_digest_sha256"
   },
   {
     "control": "nc_subagent_execution_digest_reconciliation",
