@@ -68,8 +68,10 @@ def main() -> int:
 				if got is None:
 					raise SystemExit(f"git blob missing for {rel} at {args.git_commit}")
 				digest, nbytes = got
-			else:
+			elif os.path.isfile(abs_p):
 				digest, nbytes = sha_file(abs_p), os.path.getsize(abs_p)
+			else:
+				continue
 			artifacts.append({"path": rel, "sha256": digest, "bytes": nbytes})
 	artifacts.sort(key=lambda x: x["path"])
 
