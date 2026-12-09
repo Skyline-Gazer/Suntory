@@ -1,0 +1,194 @@
+feature_id	anchor_token	firefly_path	line_start	line_end	static_found	observed_summary	owner_decision	shard_id
+F-01	siteConfig.ts:43-66	src/config/siteConfig.ts	43	66	YES	"export const siteConfig: SiteConfig = { | 	// 站点标题 | 	title: ""Firefly"","	KEEP	SHARD-PAGES
+F-02	siteConfig.ts:68-74	src/config/siteConfig.ts	68	74	YES	"	// 主题色 | 	themeColor: { | 		// 主题色的默认色相，范围从 0 到 360。例如：红色：0，青色：200，蓝绿色：250，粉色：345"	KEEP	SHARD-THEME
+F-03	siteConfig.ts:76-87	src/config/siteConfig.ts	76	87	YES	"	// 页面整体宽度（单位：rem） | 	// 数值越大可以让页面内容区域更宽 | 	// 在使用单侧栏边栏时，建议调低一些宽度以获得更好的视觉效果。"	KEEP	SHARD-THEME
+F-04	siteConfig.ts:134-139	src/config/siteConfig.ts	134	139	YES	"	// 站点开始日期，用于统计运行天数 | 	siteStartDate: ""2025-01-01"", | "	KEEP	SHARD-PAGES
+F-05	displaySettingsConfig.ts:24-71	src/config/displaySettingsConfig.ts	24	71	YES	"		enable: false, |  | 		// ── 外观 (Appearance) ──────────────────────────────────"	OPTIONAL	SHARD-THEME
+F-06	DisplaySettingsIntegrated.svelte	src			YES	"src/components/layout/Navbar.astro
+src/types/sakura-worker.ts
+src/components/README.md"	OPTIONAL	SHARD-THEME
+F-06	Layout.astro	src/pages/rss.astro			YES	lines=160	OPTIONAL	SHARD-THEME
+F-07	siteConfig.ts:361	src/config/siteConfig.ts	361	361	YES	"	lang: SITE_LANG,"	KEEP	SHARD-NAV
+F-07	/i18n/	src			YES	"src/pages/rss.astro
+src/pages/categories/index.astro
+src/pages/atom.astro
+src/pages/guestbook.astro
+src/pages/dynamic/index.astro
+src/pages/booknav.astro
+src/pages/vndb.astro
+src/pages/myanimelist.astro
+src/pages/sponsor.astro
+src/pages/bilibili.astro
+src/pages/[...page].astro
+src/pages/about.astro
+"	KEEP	SHARD-NAV
+F-08	fontConfig.ts	src/config/fontConfig.ts			YES	lines=113	KEEP	SHARD-PAGES
+F-09	siteConfig.ts:89-132	src/config/siteConfig.ts	89	132	YES	"	// Favicon 配置 | 	// 如果启用了OpenGraph图片功能，数组中需要包含png格式的favicon图标 | 	favicon: ["	KEEP	SHARD-PAGES
+F-10	src/content.config.ts	src/content.config.ts			YES	lines=143	KEEP	SHARD-PAGES
+F-10	/content.config.ts	src			NO	route_not_in_dist	KEEP	SHARD-PAGES
+F-11	siteConfig.ts:103-132	src/config/siteConfig.ts	103	132	YES	"	navbar: { | 		// 导航栏Logo | 		// 支持三种类型："	KEEP	SHARD-THEME
+F-12	navBarConfig.ts	src/config/navBarConfig.ts			YES	lines=246	KEEP	SHARD-PAGES
+F-13	search.astro	src/pages/search.astro			YES	lines=42	KEEP	SHARD-NAV
+F-13	navBarSearchConfig	src			YES	"src/config/navBarConfig.ts
+src/config/index.ts"	KEEP	SHARD-NAV
+F-14	sidebarConfig.ts	src/config/sidebarConfig.ts			YES	lines=318	KEEP	SHARD-THEME
+F-15	sidebarConfig.ts:1-93	src/config/sidebarConfig.ts	1	93	YES	"import type { SidebarLayoutConfig } from ""../types/sidebarConfig""; |  | /**"	KEEP	SHARD-THEME
+F-16	profileConfig.ts	src/config/profileConfig.ts			YES	lines=49	KEEP	SHARD-THEME
+F-17	announcementConfig.ts	src/config/announcementConfig.ts			YES	lines=23	OPTIONAL	SHARD-THEME
+F-18	sidebarConfig.ts	src/config/sidebarConfig.ts			YES	lines=318	KEEP	SHARD-NAV
+F-19	sidebarConfig.ts	src/config/sidebarConfig.ts			YES	lines=318	OPTIONAL	SHARD-THEME
+F-20	sidebarConfig.ts	src/config/sidebarConfig.ts			YES	lines=318	OPTIONAL	SHARD-THEME
+F-21	sidebarConfig.ts	src/config/sidebarConfig.ts			YES	lines=318	KEEP	SHARD-NAV
+F-21	toc-shared.ts	src			NO	no_match	KEEP	SHARD-NAV
+F-22	sidebarConfig.ts:189	src/config/sidebarConfig.ts	189	189	YES	"				ad: {"	KEEP	SHARD-THEME
+F-22	Advertisement.astro	src			YES	"src/components/layout/SideBar.astro
+src/components/README.md"	KEEP	SHARD-THEME
+F-23	backgroundWallpaper.ts	src/config/backgroundWallpaper.ts			YES	lines=216	KEEP	SHARD-THEME
+F-24	backgroundWallpaper.ts:137	src/config/backgroundWallpaper.ts	137	137	YES	"			transitionEffect: ""zoom"","	OPTIONAL	SHARD-THEME
+F-25	backgroundWallpaper.ts	src/config/backgroundWallpaper.ts			YES	lines=216	OPTIONAL	SHARD-THEME
+F-26	displaySettingsConfig.ts	src/config/displaySettingsConfig.ts			YES	lines=72	OPTIONAL	SHARD-THEME
+F-27	siteConfig.ts	src/config/siteConfig.ts			YES	lines=365	KEEP	SHARD-PAGES
+F-28	src/pages/404.astro	src/pages/404.astro			YES	lines=74	KEEP	SHARD-PAGES
+F-28	404.astro	src/pages/404.astro			YES	lines=74	KEEP	SHARD-PAGES
+F-28	/pages/404.astro	src			NO	route_not_in_dist	KEEP	SHARD-PAGES
+F-29	astro.config.mjs	astro.config.mjs			YES	lines=396	KEEP	SHARD-MOTION
+F-29	Layout.astro	src/pages/rss.astro			YES	lines=160	KEEP	SHARD-MOTION
+F-29	/astro	src			YES	"src/config/friendsConfig.ts
+src/pages/[...page].astro
+src/utils/lqip-utils.ts
+src/components/layout/Footer.astro
+src/config/booknavConfig.ts
+src/layouts/Layout.astro
+src/components/common/ImageWrapper.astro
+src/components/firefly-mdx.ts
+src/content/posts/guide/index.md"	KEEP	SHARD-MOTION
+F-30	siteConfig.ts:160-217	src/config/siteConfig.ts	160	217	YES	"	// ── 文章列表布局配置 ────────────────────────────────── | 	postListLayout: { | 		// 默认布局模式：""list"" 列表模式（单列布局），""grid"" 网格模式（多列布局）"	KEEP	SHARD-PAGES
+F-31	siteConfig.ts:220-223	src/config/siteConfig.ts	220	223	YES	"	pagination: { | 		// 每页显示的文章数量 | 		postsPerPage: 10,"	KEEP	SHARD-PAGES
+F-32	siteConfig.ts:226-260	src/config/siteConfig.ts	226	260	YES	"	post: { | 		// 提醒框（Admonitions）配置，修改后需要重启开发服务器才能生效 | 		// 主题：'github' | 'obsidian' | 'vitepress' | 'docusaurus'，每个主题风格和语法不同，可根据喜好选择"	KEEP	SHARD-PAGES
+F-33	coverImageConfig.ts	src/config/coverImageConfig.ts			YES	lines=40	KEEP	SHARD-PAGES
+F-34	crypto-utils.ts	src			NO	no_match	REMOVE	SHARD-SECURITY
+F-34	EncryptedContent.astro	src/pages/gallery/[album].astro			YES	lines=182	REMOVE	SHARD-SECURITY
+F-35	siteConfig.ts:240	src/config/siteConfig.ts	240	240	YES	"		share: true,"	KEEP	SHARD-PERSONAL
+F-35	SharePoster.svelte	src			YES	"src/pages/posts/[...slug].astro
+src/components/README.md"	KEEP	SHARD-PERSONAL
+F-36	siteConfig.ts:248	src/config/siteConfig.ts	248	248	YES	"		generateOgImages: true,"	KEEP	SHARD-SEO
+F-36	og/[...slug].ts	src/pages/og/[...slug].ts			YES	lines=463	KEEP	SHARD-SEO
+F-37	siteConfig.ts:250-259	src/config/siteConfig.ts	250	259	YES	"		immersiveReading: { | 			// 总开关：false 则不显示按钮 | 			enable: true,"	OPTIONAL	SHARD-MOTION
+F-38	expressiveCodeConfig.ts	src/config/expressiveCodeConfig.ts			YES	lines=46	KEEP	SHARD-CONTENT
+F-39	mermaidConfig.ts	src/config/mermaidConfig.ts			YES	lines=23	KEEP	SHARD-CONTENT
+F-40	plantumlConfig.ts	src/config/plantumlConfig.ts			YES	lines=37	OPTIONAL	SHARD-CONTENT
+F-41	KatexManager.astro	src/pages/posts/[...slug].astro			YES	lines=734	KEEP	SHARD-CONTENT
+F-41	/rehype-katex	src			NO	route_not_in_dist	KEEP	SHARD-CONTENT
+F-42	astro.config.mjs	astro.config.mjs			YES	lines=396	KEEP	SHARD-CONTENT
+F-42	Steps.astro	src			YES	"src/components/README.md
+src/components/firefly-mdx.ts"	KEEP	SHARD-CONTENT
+F-43	licenseConfig.ts	src/config/licenseConfig.ts			YES	lines=24	KEEP	SHARD-CONTENT
+F-44	commentConfig.ts	src/config/commentConfig.ts			YES	lines=85	KEEP	SHARD-EXTERNAL
+F-45	posts/[...slug].astro	src/pages/posts/[...slug].astro			YES	lines=734	KEEP	SHARD-PAGES
+F-45	[...slug].astro	src			NO	no_match	KEEP	SHARD-PAGES
+F-46	archive.astro	src/pages/archive.astro			YES	lines=10	KEEP	SHARD-NAV
+F-47	/tags/series	src			NO	route_not_in_dist	KEEP	SHARD-NAV
+F-47	src/pages/categories/index.astro	src/pages/categories/index.astro			YES	lines=69	KEEP	SHARD-NAV
+F-47	src/pages/tags/index.astro	src/pages/tags/index.astro			YES	lines=96	KEEP	SHARD-NAV
+F-47	src/pages/series/index.astro	src/pages/series/index.astro			YES	lines=145	KEEP	SHARD-NAV
+F-48	dynamicConfig.ts	src/config/dynamicConfig.ts			YES	lines=39	REMOVE	SHARD-PERSONAL
+F-48	dynamic/index.astro	src/pages/dynamic/index.astro			YES	lines=88	REMOVE	SHARD-PERSONAL
+F-48	index.astro	src/pages/guestbook.astro			YES	lines=87	REMOVE	SHARD-PERSONAL
+F-48	/index.astro	src			YES	"src/pages/guestbook.astro
+src/pages/friends.astro
+src/pages/dynamic/comments.astro
+src/pages/posts/[...slug].astro
+src/pages/sponsor.astro"	REMOVE	SHARD-PERSONAL
+F-49	friendsConfig.ts	src/config/friendsConfig.ts			YES	lines=64	KEEP	SHARD-PERSONAL
+F-50	galleryConfig.ts	src/config/galleryConfig.ts			YES	lines=42	REMOVE	SHARD-MEDIA
+F-50	/*.astro	src			NO	route_not_in_dist	REMOVE	SHARD-MEDIA
+F-50	/gallery	dist/gallery/index.html			YES	dist_html_present	REMOVE	SHARD-MEDIA
+F-51	/*.astro	src			NO	route_not_in_dist	KEEP	SHARD-PERSONAL
+F-51	src/pages/projects/index.astro	src/pages/projects/index.astro			YES	lines=195	KEEP	SHARD-PERSONAL
+F-51	src/pages/projects/[slug].astro	src/pages/projects/[slug].astro			YES	lines=203	KEEP	SHARD-PERSONAL
+F-52	booknavConfig.ts	src/config/booknavConfig.ts			YES	lines=156	OPTIONAL	SHARD-PERSONAL
+F-53	siteConfig.ts:262-266	src/config/siteConfig.ts	262	266	YES	"	// ── Bilibili配置 ────────────────────────────────── | 	bilibili: { | 		// 你的 Bilibili 用户 UID"	KEEP	SHARD-EXTERNAL
+F-53	bilibili.astro	src/pages/bilibili.astro			YES	lines=117	KEEP	SHARD-EXTERNAL
+F-54	siteConfig.ts:268-290	src/config/siteConfig.ts	268	290	YES	"	// ── 番组计划bangumi配置 ────────────────────────────────── | 	bangumi: { | 		// Bangumi用户ID"	KEEP	SHARD-EXTERNAL
+F-55	siteConfig.ts:292-310	src/config/siteConfig.ts	292	310	YES	"	// ── VNDB配置 ────────────────────────────────── | 	vndb: { | 		// VNDB 用户 ID"	OPTIONAL	SHARD-EXTERNAL
+F-56	siteConfig.ts:312-326	src/config/siteConfig.ts	312	326	YES	"	// ── MyAnimeList配置 ────────────────────────────────── | 	mal: { | 		// MyAnimeList 用户名（列表需为公开状态，私密列表无法读取）"	KEEP	SHARD-EXTERNAL
+F-57	guestbook.astro	src/pages/guestbook.astro			YES	lines=87	KEEP	SHARD-PERSONAL
+F-58	about.astro	src/pages/about.astro			YES	lines=39	KEEP	SHARD-PAGES
+F-59	sponsorConfig.ts	src/config/sponsorConfig.ts			YES	lines=79	OPTIONAL	SHARD-PERSONAL
+F-60	effectsConfig.ts	src/config/effectsConfig.ts			YES	lines=55	REMOVE	SHARD-MEDIA
+F-61	pioConfig.ts	src/config/pioConfig.ts			YES	lines=185	REMOVE	SHARD-MEDIA
+F-62	pioConfig.ts:11	src/config/pioConfig.ts	11	11	YES	"		path: ""/pio/models/spine/firefly/1310.json"","	REMOVE	SHARD-MEDIA
+F-63	musicConfig.ts	src/config/musicConfig.ts			YES	lines=62	REMOVE	SHARD-MEDIA
+F-63	MusicManager.astro	src			YES	"src/layouts/Layout.astro
+src/components/README.md"	REMOVE	SHARD-MEDIA
+F-64	siteConfig.ts:328-350	src/config/siteConfig.ts	328	350	YES	"	// ── 图像优化配置 ────────────────────────────────── | 	// 图像优化压缩只保留avif或webp | 	// 响应式图像是为在不同设备上提高性能而调整的图像。这些图像可以调整大小以适应其容器，并且可以根据访问者的屏幕尺寸和分辨率以不同的大小提供。"	KEEP	SHARD-PAGES
+F-64	astro.config.mjs	astro.config.mjs			YES	lines=396	KEEP	SHARD-PAGES
+F-65	FancyboxManager.astro	src			YES	"src/layouts/Layout.astro
+src/components/README.md"	KEEP	SHARD-MEDIA
+F-65	/ui	src			YES	"src/components/pages/dynamic/dynamic-gallery.ts
+src/components/features/FancyboxManager.astro"	KEEP	SHARD-MEDIA
+F-66	transition.css	src			YES	src/styles/main.css	OPTIONAL	SHARD-MOTION
+F-66	astro.config.mjs	astro.config.mjs			YES	lines=396	OPTIONAL	SHARD-MOTION
+F-67	feed-utils.ts	src			NO	no_match	KEEP	SHARD-SEO
+F-67	rss.xml.ts	src/pages/rss.xml.ts			YES	lines=32	KEEP	SHARD-SEO
+F-67	atom.xml.ts	src/pages/atom.xml.ts			YES	lines=26	KEEP	SHARD-SEO
+F-68	astro.config.mjs:78-131	astro.config.mjs	78	131	YES	"	fonts: (() => { | 		// 禁用字体功能时直接返回空数组，跳过 Astro Font API 集成 | 		if (!fontConfig.enable) return [];"	KEEP	SHARD-SEO
+F-68	robots.txt.ts	src/pages/robots.txt.ts			YES	lines=21	KEEP	SHARD-SEO
+F-69	llms.txt.ts	src/pages/llms.txt.ts			YES	lines=133	KEEP	SHARD-SEO
+F-70	api/dynamic.json.ts	src/pages/api/dynamic.json.ts			YES	lines=43	REMOVE	SHARD-PERSONAL
+F-70	/dynamic.json.ts	src			NO	route_not_in_dist	REMOVE	SHARD-PERSONAL
+F-71	analyticsConfig.ts	src/config/analyticsConfig.ts			YES	lines=49	OPTIONAL	SHARD-EXTERNAL
+F-71	Layout.astro	src/pages/rss.astro			YES	lines=160	OPTIONAL	SHARD-EXTERNAL
+F-72	astro.config.mjs	astro.config.mjs			YES	lines=396	KEEP	SHARD-ENG
+F-72	deploy.yml	.github/workflows/deploy.yml			YES	lines=61	KEEP	SHARD-ENG
+F-73	无	src			YES	"src/plugins/rehype-diagram-panzoom.mjs
+src/plugins/plantuml-encoder.js
+src/plugins/rehype-figure.mjs
+src/plugins/rehype-image-referrerpolicy.mjs
+src/pages/booknav.astro
+src/content/dynamic/2026-07-15-161529.md
+src/pages/llms.txt.ts
+src/pages/friends.astro
+src/content/posts/encrypted-demo.md
+src/page"	DOC_ONLY	SHARD-ENG
+F-74	package.js	src			YES	"src/pages/atom.xml.ts
+src/pages/rss.xml.ts
+src/components/widget/SiteInfo.astro"	KEEP	SHARD-ENG
+F-74	astro.config.mjs	astro.config.mjs			YES	lines=396	KEEP	SHARD-ENG
+F-75	build.yml	.github/workflows/build.yml			YES	lines=75	KEEP	SHARD-ENG
+F-75	biome.yml	.github/workflows/biome.yml			YES	lines=18	KEEP	SHARD-ENG
+F-75	deploy.yml	.github/workflows/deploy.yml			YES	lines=61	KEEP	SHARD-ENG
+F-76	.spec.ts	src			NO	no_match	KEEP	SHARD-ENG
+F-76	playwright.config.ts	playwright.config.ts			YES	lines=22	KEEP	SHARD-ENG
+F-77	src/config/index.ts	src/config/index.ts			YES	lines=85	KEEP	SHARD-ENG
+F-77	types/config.ts	src/types/config.ts			YES	lines=65	KEEP	SHARD-ENG
+F-77	/config/index.ts	src			NO	route_not_in_dist	KEEP	SHARD-ENG
+F-77	/config.ts	src			YES	"src/constants/icon.ts
+src/components/controls/LightDarkSwitch.svelte"	KEEP	SHARD-ENG
+F-78	Icon.svelte	src			YES	"src/components/pages/AdvancedSearch.svelte
+src/components/misc/SharePoster.svelte
+src/components/README.md
+src/components/controls/LightDarkSwitch.svelte
+src/components/controls/DisplaySettingsIntegrated.svelte
+src/components/controls/Search.svelte"	KEEP	SHARD-ENG
+F-78	icons-data.js	src			YES	"src/components/common/Icon.svelte
+src/components/common/TimelineItem.astro
+src/components/misc/SharePoster.svelte"	KEEP	SHARD-ENG
+F-79	astro.config.mjs	astro.config.mjs			YES	lines=396	KEEP	SHARD-MOTION
+F-79	/styles	src			YES	"src/components/layout/DropdownMenu.astro
+src/components/layout/NavMenuPanel.astro
+src/pages/guestbook.astro
+src/pages/dynamic/index.astro
+src/pages/dynamic/comments.astro
+src/pages/booknav.astro
+src/pages/bangumi.astro
+src/pages/posts/[...slug].astro
+src/pages/vndb.astro
+src/pages/sponsor.astro
+src/"	KEEP	SHARD-MOTION
+F-80	deploy.yml	.github/workflows/deploy.yml			YES	lines=61	KEEP	SHARD-ENG
+F-81	scripts/check-doc-links.mjs	src			NO	no_match	KEEP	SHARD-ENG
+F-81	build.yml	.github/workflows/build.yml			YES	lines=75	KEEP	SHARD-ENG
+F-81	/check-doc-links.mjs	src			NO	route_not_in_dist	KEEP	SHARD-ENG
+F-82	api/allPostMeta.json.ts	src/pages/api/allPostMeta.json.ts			YES	lines=21	KEEP	SHARD-SEO
+F-82	/allPostMeta.json.ts	src			NO	route_not_in_dist	KEEP	SHARD-SEO
