@@ -18,18 +18,22 @@ VALIDATE = os.path.join(WP04_ROOT, "scripts", "validate_handoff.py")
 
 
 def run_validate(root: str, commit: str) -> dict:
-	out = os.path.join(root, "validation.json")
-	p = subprocess.run(
-		["python3", VALIDATE, "--root", root, "--git-commit", commit, "--json-out", out],
-		capture_output=True,
-		text=True,
-	)
+	fd, out = tempfile.mkstemp(suffix=".json")
+	os.close(fd)
 	try:
-		res = json.load(open(out, encoding="utf-8"))
-	except OSError:
-		res = {"ok": False, "failures": [{"check": "exec", "message": p.stderr[:400]}]}
-	res["_exit"] = p.returncode
-	return res
+		p = subprocess.run(
+			["python3", VALIDATE, "--root", root, "--git-commit", commit, "--json-out", out],
+			capture_output=True,
+			text=True,
+		)
+		try:
+			res = json.load(open(out, encoding="utf-8"))
+		except OSError:
+			res = {"ok": False, "failures": [{"check": "exec", "message": p.stderr[:400]}]}
+		res["_exit"] = p.returncode
+		return res
+	finally:
+		os.unlink(out)
 
 
 def failure_checks(res: dict) -> set[str]:

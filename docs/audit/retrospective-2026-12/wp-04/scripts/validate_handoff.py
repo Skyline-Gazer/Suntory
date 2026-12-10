@@ -266,10 +266,10 @@ def main() -> int:
 	parser = argparse.ArgumentParser()
 	parser.add_argument("--root", default=WP04_ROOT)
 	parser.add_argument("--git-commit", required=True)
-	parser.add_argument("--json-out")
+	parser.add_argument("--json-out", required=True, help="Write full validation JSON here (never defaults into the tree)")
 	args = parser.parse_args()
 	res = validate(args.root, args.git_commit)
-	out_path = args.json_out or os.path.join(args.root, "validation.json")
+	out_path = args.json_out
 	with open(out_path, "w", encoding="utf-8") as f:
 		json.dump(res, f, indent=2)
 		f.write("\n")

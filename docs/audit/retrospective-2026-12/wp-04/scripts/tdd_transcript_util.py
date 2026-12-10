@@ -26,10 +26,17 @@ def transcript_path(root: str | None = None) -> str:
 def run_validate_summary(
 	root: str, git_commit: str, json_out: str | None = None
 ) -> tuple[int, dict]:
-	cmd = ["python3", VALIDATE, "--root", root, "--git-commit", git_commit]
-	if json_out:
-		cmd.extend(["--json-out", json_out])
-	proc = subprocess.run(cmd, capture_output=True, text=True, cwd=REPO_ROOT)
+	own_tmp = False
+	if not json_out:
+		fd, json_out = tempfile.mkstemp(suffix=".json")
+		os.close(fd)
+		own_tmp = True
+	cmd = ["python3", VALIDATE, "--root", root, "--git-commit", git_commit, "--json-out", json_out]
+	try:
+		proc = subprocess.run(cmd, capture_output=True, text=True, cwd=REPO_ROOT)
+	finally:
+		if own_tmp:
+			os.unlink(json_out)
 	line = (proc.stdout or "").strip().splitlines()[-1] if proc.stdout else ""
 	try:
 		metrics = json.loads(line) if line.startswith("{") else {"ok": False, "failures": -1, "checks": -1}
