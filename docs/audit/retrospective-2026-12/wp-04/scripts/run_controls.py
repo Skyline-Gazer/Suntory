@@ -155,7 +155,14 @@ def main() -> int:
 			None,
 		)
 		if cf_target and "Negative Controls" in cf_target.get("evidence_anchor_quote", ""):
-			cf_target["evidence_anchor_quote"] = "  - **Single-Writer Scope**: exclusive writer on decoy path only"
+			wp_prefix = cf_target["stable_id"].rsplit(":", 1)[0]
+			write_scope = next(
+				(r for r in rows if r.get("stable_id") == f"{wp_prefix}:write_scope"),
+				None,
+			)
+			if write_scope:
+				cf_target["evidence_line_range"] = write_scope.get("evidence_line_range", "")
+				cf_target["evidence_anchor_quote"] = write_scope.get("evidence_anchor_quote", "")
 			with open(os.path.join(root, "evidence.jsonl"), "w", encoding="utf-8") as f:
 				for r in rows:
 					f.write(json.dumps(r, ensure_ascii=False) + "\n")
