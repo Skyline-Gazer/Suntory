@@ -109,3 +109,7 @@ Owner 明确拒绝临时提高 quota；后续方案优先修存储管理及生�
 ## 9. 后续材料
 
 继续将实机实现读回、目录责任映射、去重前后实际容量、原生 GC 证据与独立复审追加到 #28 / #47，Benchmark 数据引用 #31。原始终端报告在 Owner 对话中，公开文档只保留脱敏摘录，未将完整宿主日志、凭据、私有环境路径或完整进程环境上传。发表前须独立审核及 Owner 确认。
+
+## 10. 远程审计归档（2026-12-10）
+
+本案例的长期证据与 Multica V3 验证摘录应收束到 GitHub 上的 **`audit-and-analysis`** 归档分支（Master Index：`docs/MASTER-INDEX.md`），以固定 commit SHA 引用，不依赖本地 worktree、Agent session 或 `/tmp` 暂存作为唯一来源。大规模宿主/分支 Cleanup 前须满足该分支上的 Cleanup Readiness 清单（见归档分支 `docs/_meta/completeness-report.md`）。
