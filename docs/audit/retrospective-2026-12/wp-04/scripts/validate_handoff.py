@@ -278,6 +278,7 @@ def main() -> int:
 	parser.add_argument("--json-out", required=True, help="Write full validation JSON here (never defaults into the tree)")
 	args = parser.parse_args()
 	res = validate(args.root, args.git_commit)
+	res["checks"].sort(key=lambda r: (r.get("check") or "", r.get("message") or ""))
 	out_path = args.json_out
 	with open(out_path, "w", encoding="utf-8") as f:
 		json.dump(res, f, indent=2)

@@ -108,17 +108,33 @@ def transcript_matches_validator(root: str) -> bool:
 	if not green_commit:
 		return False
 
+	head_commit = (
+		subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"], stderr=subprocess.DEVNULL)
+		.decode()
+		.strip()
+	)
+	handoff_path = os.path.join(root, "handoff-commit.json")
+	if os.path.isfile(handoff_path):
+		expected = (json.load(open(handoff_path, encoding="utf-8")).get("producer_output_commit") or "").strip()
+		if not expected or green_commit != expected:
+			return False
+	elif green_commit != head_commit:
+		return False
+
 	live_red_exit, live_red = run_validate_summary(root, TDD_RED_BASELINE_COMMIT)
-	mat_root, mat_tmp = materialize_wp04_at_commit(green_commit)
+	fd, tmp_json = tempfile.mkstemp(suffix=".json")
+	os.close(fd)
 	try:
-		fd, tmp_json = tempfile.mkstemp(suffix=".json")
-		os.close(fd)
-		try:
-			live_green_exit, live_green = run_validate_summary(mat_root, green_commit, tmp_json)
-		finally:
-			os.unlink(tmp_json)
+		if not os.path.isfile(handoff_path) and green_commit == head_commit:
+			live_green_exit, live_green = run_validate_summary(root, green_commit, tmp_json)
+		else:
+			mat_root, mat_tmp = materialize_wp04_at_commit(green_commit)
+			try:
+				live_green_exit, live_green = run_validate_summary(mat_root, green_commit, tmp_json)
+			finally:
+				shutil.rmtree(mat_tmp, ignore_errors=True)
 	finally:
-		shutil.rmtree(mat_tmp, ignore_errors=True)
+		os.unlink(tmp_json)
 	if live_red_exit != red_exit or live_green_exit != green_exit:
 		return False
 	for key in ("ok", "failures", "checks"):
