@@ -1,0 +1,312 @@
+{
+  "receipt_version": "1.0.0",
+  "receipt_type": "independent_qa_verdict",
+  "audit_wp": "REA-WP-04",
+  "audit_gate": "REA-G04",
+  "qa_round": 1,
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "verdict_basis": "At handoff Z4 (remediation 03), mechanical integrity and audit-process completeness hold: P4 is the parent of Z4 with producer-to-tip diff limited to handoff-commit.json; 42/42 manifest digests match git blobs at Z4; handoff manifest and evidence SHA-256 match producer blobs; 659/659 stable IDs reconcile with registers/shards; merge_shards.py --check passes; independent full scan finds 0 anchor failures on 587 VERIFIED rows; validate_handoff.py --git-commit Z4 exits ok (16 checks, 0 failures); six negative controls fire intended predicates including handoff_producer_match tamper rejection; RED at Attempt-01 tree documents 33 manifest/handoff digest failures (checks handoff_producer_match, manifest_digest_blob, manifest_digest_match). All 36 Round 2 WPs, 9 gates, 106 edges, 13 L5 units, 42 successors and 12 cross-stage checks are dispositioned. Seventy-two UNVERIFIED rows are planning-anchor fields without line-range anchors, recorded in findings-register.jsonl (71 rows) plus one explicit G03-preservation cross row. No recoverable class-(c) defect affects handoff binding, coverage or reproducibility of the validator GREEN predicate.",
+  "gate_decision": {
+    "result": "AUDIT_COMPLETE_WITH_LIMITATIONS",
+    "downstream_dispatch": "G04 audit-process admission permitted under REA-OD-02 for exhaustive SPEC/PLAN traceability with 72 documented UNVERIFIED planning-anchor criteria; product acceptance remains gated on those rows and downstream WPs.",
+    "next_action": "Optional hygiene: refresh committed validation.json on future producer commits when handoff-commit.json is added (F-H-001); no G04 re-run required for admission.",
+    "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-04/qa-receipt.json authored"
+  },
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "g04_base_commit": "6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+    "producer_output_commit": "97d3ade5b3980b9e12bf2c590ccef19413d11ffb",
+    "handoff_tip_commit": "7a0a7560be148a82b6f50da75830e37572ba2f39",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "manifest_sha256": "0c6f1a5f21af1464ac5df11f082d7fb9d7d2360f2eb5652f9df389992eb25f50",
+    "evidence_sha256": "42f0405c766d7c4b1cb70c4a4c91400abd2debf2237facd5bb1f41fe896b8dba",
+    "prior_attempt_tips": [
+      "0b7ff7647eede0659a12a3320b1024bf98442c52",
+      "fb0d02c5beeaafcd62e71b81a82a046a62979ca5",
+      "732d73408f5d6bb6c3f070198b701460173b0a5b"
+    ]
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-OD-01)",
+    "principal_session_id": "orca_session_id:9b93b449-1df1-4278-982c-e67403117269",
+    "task_id": "task_eb93251a98cb",
+    "dispatch_id": "ctx_00d657cb3c2a",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "model_verification": {
+      "command": "cursor-agent --version",
+      "exit_code": 0,
+      "result": "2026.12.04-3564be9; Orca dispatch preamble pins harness cursor model composer-2.5 (no substitution)"
+    },
+    "qa_worktree": "/home/ian/workspace/rea/rea-wp-04-qa",
+    "scratch": "/home/ian/workspace/rea/rea-wp-04-qa-scratch",
+    "subagents_used": 0
+  },
+  "independence": {
+    "producer_principal_session_id": "orca_session_id:872d6dee-0836-4092-bdf9-3ae4cd91fe34",
+    "producer_subagent_ids": [
+      "46d0382e-b656-468b-81ef-ac1bcb7398a3",
+      "cf1e191f-b0b3-404a-9b3e-34b477e2144b",
+      "0d8b48bb-371b-46c9-bc49-0a4cfcb0673a",
+      "2f2d9e25-af72-4400-9f3d-1060a8ac5464",
+      "0069f519-b5c0-4d12-9705-f8f11be0f7f0",
+      "2cf8477f-f10f-40c1-b02e-20d3ef10c5d1"
+    ],
+    "overlap": "none",
+    "statement": "This session is orca_session_id:9b93b449-1df1-4278-982c-e67403117269 and is not the producing principal or any listed producer subagent."
+  },
+  "coverage_counts": {
+    "expected_stable_ids": 659,
+    "evidence_rows": 659,
+    "unique_stable_ids": 659,
+    "unique_evidence_ids": 659,
+    "verification_status": {
+      "VERIFIED": 587,
+      "UNVERIFIED": 72,
+      "CONTRADICTED": 0
+    },
+    "families": {
+      "R2-WP": 36,
+      "R2-WP-CF": 324,
+      "L5-WP": 13,
+      "L5-WP-CF": 117,
+      "GATE": 9,
+      "EDGE": 106,
+      "SUCC": 42,
+      "CROSS": 12
+    },
+    "gap_classes_in_report": {
+      "REQ_WITHOUT_WP": 0,
+      "GATE_WITHOUT_REQ": 0,
+      "WP_WITHOUT_REQ": 0,
+      "EDGE_DANGLING": 0,
+      "EDGE_CONTRADICTS_PLAN": 0,
+      "SUCCESSOR_WITHOUT_AUTHORITY": 26,
+      "SCOPE_OVERLAP": 0,
+      "SUPERSEDED_WITHOUT_RECORD": 0
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "FIND-WP04-L5-CF-independent_qa",
+      "severity": "LOW",
+      "classification": "VERIFIED_UNAVAILABLE",
+      "g04_acceptance_impact": "planning_anchor_only",
+      "summary": "12 L5 contract-field independent_qa rows lack line-range anchors in the L5 readiness spec.",
+      "evidence_ids": ["EV-WP04-L5-0010", "EV-WP04-L5-0020", "EV-WP04-L5-0030"],
+      "remediation": "Owner/PLAN clarification or future targeted delta with explicit anchors (producer register)."
+    },
+    {
+      "finding_id": "FIND-WP04-L5-CF-negative_controls",
+      "severity": "LOW",
+      "classification": "VERIFIED_UNAVAILABLE",
+      "g04_acceptance_impact": "planning_anchor_only",
+      "summary": "11 L5 negative_controls contract fields UNVERIFIED without anchors.",
+      "evidence_ids": ["EV-WP04-L5-0008", "EV-WP04-L5-0018", "EV-WP04-L5-0028"],
+      "remediation": "Owner/PLAN clarification (producer register)."
+    },
+    {
+      "finding_id": "FIND-WP04-L5-CF-wp_gate",
+      "severity": "LOW",
+      "classification": "VERIFIED_UNAVAILABLE",
+      "g04_acceptance_impact": "planning_anchor_only",
+      "summary": "13 L5 wp_gate contract fields UNVERIFIED without anchors.",
+      "evidence_ids": ["EV-WP04-L5-0007", "EV-WP04-L5-0017", "EV-WP04-L5-0027"],
+      "remediation": "Owner/PLAN clarification (producer register)."
+    },
+    {
+      "finding_id": "FIND-WP04-R2-CF-wp_gate",
+      "severity": "LOW",
+      "classification": "VERIFIED_UNAVAILABLE",
+      "g04_acceptance_impact": "planning_anchor_only",
+      "summary": "9 Round 2 wp_gate contract fields UNVERIFIED without anchors.",
+      "evidence_ids": ["EV-WP04-R2-WP-0107", "EV-WP04-R2-WP-0257"],
+      "remediation": "Owner/PLAN clarification (producer register)."
+    },
+    {
+      "finding_id": "FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY",
+      "severity": "MEDIUM",
+      "classification": "VERIFIED_UNAVAILABLE",
+      "g04_acceptance_impact": "successor_authority_gap",
+      "summary": "26 successor-delta rows dispositioned UNVERIFIED under SUCCESSOR_WITHOUT_AUTHORITY; not silently dropped.",
+      "evidence_ids": ["EV-WP04-SUCC-0042", "EV-WP04-SUCC-0012", "EV-WP04-SUCC-0015"],
+      "remediation": "REA-WP-07 historical evidence reconciliation (producer register)."
+    },
+    {
+      "finding_id": "F-CROSS-G03-001",
+      "severity": "INFO",
+      "classification": "acceptable",
+      "g04_acceptance_impact": "none",
+      "summary": "CROSS:G03-210-UNVERIFIED-PRESERVED is UNVERIFIED without finding_id but documents preservation intent via stable_id and matrix verdict.",
+      "evidence_ids": ["EV-WP04-CROSS-0011"],
+      "remediation": "Optional: link finding_id in a future hygiene commit; does not block G04."
+    },
+    {
+      "finding_id": "F-H-001",
+      "severity": "LOW",
+      "classification": "hygiene_not_g04_defect",
+      "g04_acceptance_impact": "none",
+      "summary": "Committed validation.json at Z4 predates handoff-commit.json (15 check records at P4 capture) while live GREEN at Z4 emits 16 checks including handoff_producer_match.",
+      "evidence_ids": [],
+      "remediation": "Optional producer refresh of validation.json on handoff commits; GREEN stdout predicate reproduces independently."
+    },
+    {
+      "finding_id": "F-JUDGE-L1",
+      "severity": "INFO",
+      "classification": "acceptable",
+      "g04_acceptance_impact": "none",
+      "summary": "History contains intermediate handoff commits (2ef399f52, 2f4e239e7, 732d73408) naming superseded producers; final Z4 binding uses full 40-char P4 SHA, digest locks, and exact P4..Z4 diff.",
+      "evidence_ids": [],
+      "remediation": "None required; intermediate commits are audit lineage, not the admission binding."
+    },
+    {
+      "finding_id": "F-JUDGE-L2",
+      "severity": "INFO",
+      "classification": "acceptable",
+      "g04_acceptance_impact": "none",
+      "summary": "handoff_producer_match binds producer..tip diff to handoff-commit.json only; it would not detect changes squashed into the producer commit or out-of-band receipt edits (receipt is outside manifest hash).",
+      "evidence_ids": [],
+      "remediation": "None for G04; QA receipt provides separate OD-08 binding."
+    },
+    {
+      "finding_id": "F-JUDGE-L3",
+      "severity": "INFO",
+      "classification": "acceptable",
+      "g04_acceptance_impact": "none",
+      "summary": "validate_handoff.py does not verify substantive contract_judgment text against spec beyond mechanical anchors; independent 12-WP spot sample found 0 contradictions.",
+      "evidence_ids": [],
+      "remediation": "None required for mechanical G04 gate."
+    }
+  ],
+  "judgements": {
+    "intermediate_handoff_history_od08": "final_Z4_binding_sufficient_not_a_blocking_finding",
+    "handoff_producer_match_strength": "appropriate_for_producer_tip_delta_plus_digest_locks",
+    "generated_artifact_reproducibility": "evidence_and_matrices_script_merged; report_md_minor_timestamp_drift_possible; validation_json_may_lag_handoff_commit",
+    "recoverable_defects_blocking_pass_with_limitations": "none"
+  },
+  "checks": [
+    {
+      "id": "A",
+      "name": "chain_and_scope",
+      "command": "git rev-parse HEAD HEAD^; git diff --name-only 6de9a1df2..Z4; git merge-base --is-ancestor {6de9a1df2,7e6b015f2,0b7ff7647,431450915,fb0d02c5b,ac6fd1963,2bbfebd41,732d73408,2ef399f52,2f4e239e7,97d3ade5b} HEAD; git diff --name-only 6de9a1df2..Z4 | grep wp-03",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "HEAD=Z4=7a0a7560b; parent=P4=97d3ade5b; diff 6de9a1df2..Z4 touches only docs/audit/retrospective-2026-12/wp-04/ (46 paths); all prior tips ancestors; 0 wp-03 paths; origin audit/rea-2026-12 reflog fast-forward pushes."
+    },
+    {
+      "id": "B",
+      "name": "digests_committed_blobs",
+      "command": "Independent python: blob_sha256 git show Z4:<path> vs manifest.json; handoff @P4 blobs; shard output_digests",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "0/42 manifest mismatches; manifest_sha256 and evidence_jsonl_sha256 match handoff-commit.json at Z4; 10/10 shard output digests match."
+    },
+    {
+      "id": "C",
+      "name": "coverage_reconciliation",
+      "command": "python3 merge_shards.py --check; freeze_denominators.py; expected-ids shard union vs evidence.jsonl",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "659 rows; denominators 36/9/106/13/42/12 match pinned DAG/spec; register shard union equals evidence stable_id set (0 missing/extra)."
+    },
+    {
+      "id": "D",
+      "name": "evidence_substance_full_scan",
+      "command": "Independent anchor replay for all 659 rows (verify_anchor, blob_exists, source_ref shape)",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "587 VERIFIED / 72 UNVERIFIED; 0 independent anchor failures; 0 VERIFIED without quote; families match contract."
+    },
+    {
+      "id": "E",
+      "name": "substantive_disposition",
+      "command": "12-WP sample (every 3rd R2 WP): CF fields + anchor replay; 13 L5-WP judgments; edge/gate VERIFIED counts",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "12/12 sample WPs have nine CF rows with VERIFIED anchors where marked; 13/13 L5 units contract_judgment satisfied; 9 gates and 106 edges VERIFIED with DAG anchors."
+    },
+    {
+      "id": "F",
+      "name": "bidirectional_mapping_gap_classes",
+      "command": "Report gap table vs evidence gap_class and findings-register SUCCESSOR_WITHOUT_AUTHORITY",
+      "exit_code": 0,
+      "result": "PASS_WITH_LIMITATIONS",
+      "detail": "Zero orphan REQ/GATE/EDGE classes; 26 SUCCESSOR_WITHOUT_AUTHORITY UNVERIFIED rows linked to FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY."
+    },
+    {
+      "id": "G",
+      "name": "findings_limitations",
+      "command": "Parse findings-register.jsonl vs 72 UNVERIFIED rows",
+      "exit_code": 0,
+      "result": "PASS_WITH_LIMITATIONS",
+      "detail": "5 producer findings cover 71/72 UNVERIFIED rows; CROSS:G03 row documented via stable_id/matrix (F-CROSS-G03-001)."
+    },
+    {
+      "id": "H",
+      "name": "validator_and_controls",
+      "command": "validate_handoff.py --git-commit Z4; run_controls.py --git-commit Z4; scratch tamper handoff producer/manifest_sha256",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "GREEN 16 checks 0 failures; controls all_pass 6/6; tamper producer or manifest_sha256 fails handoff_producer_match (exit 1)."
+    },
+    {
+      "id": "I",
+      "name": "tdd_section_14",
+      "command": "validate_handoff.py --git-commit 0b7ff7647 (RED); --git-commit Z4 (GREEN); read validation/tdd-transcript.txt classification",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "RED exit 1 failures 33 checks 48 (failure types: handoff_producer_match, manifest_digest_blob, manifest_digest_match); GREEN exit 0 failures 0 checks 16; classification NOT_VERIFIED_ORDER."
+    },
+    {
+      "id": "J",
+      "name": "parallel_execution_shard_contract",
+      "command": "Read subagent-execution.json; shard manifests; merge_shards.py --check",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "Five shards with recorded subagent ids/models/intervals; disjoint write paths under shards/<id>/; merge deterministic with 659 rows."
+    },
+    {
+      "id": "K",
+      "name": "write_discipline",
+      "command": "git status --porcelain before receipt; test ! -f qa-receipt.json at Z4",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "Clean tree at Z4 except this receipt commit; no qa-receipt.json on producer tip; no installs."
+    },
+    {
+      "id": "L",
+      "name": "specific_judgements",
+      "command": "Review intermediate handoff history; handoff_producer_match code; script ownership of artifacts",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "Recorded in findings F-JUDGE-L1/L2/L3 and F-H-001; no blocking history finding."
+    },
+    {
+      "id": "M",
+      "name": "verdict_od_02",
+      "command": "Classify findings recoverable vs VERIFIED_UNAVAILABLE",
+      "exit_code": 0,
+      "result": "PASS_WITH_LIMITATIONS",
+      "detail": "No recoverable (c) handoff/evidence defect; 72 UNVERIFIED planning/successor criteria are documented limitations only."
+    },
+    {
+      "id": "N",
+      "name": "receipt",
+      "command": "write qa-receipt.json only",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "This file only."
+    }
+  ],
+  "remediation_claims_verified": {
+    "validator_green_at_Z4": "PASS",
+    "controls_six_with_handoff_negative": "PASS",
+    "tamper_handoff_producer_and_manifest": "PASS",
+    "red_green_transcript_predicates": "PASS",
+    "full_anchor_replay_587_verified": "PASS",
+    "g03_paths_untouched": "PASS"
+  },
+  "only_receipt_written": true
+}
