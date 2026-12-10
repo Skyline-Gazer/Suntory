@@ -27,7 +27,7 @@ Issue #115 claimed 36/9/106/13 — parsed from pinned DAG/spec: **all match** (s
 | VERIFIED | 587 |
 | UNVERIFIED | 72 |
 
-**Remediation delta (P/Z → P2):** VERIFIED dropped from **512 → 587** net after removing non-literal anchors (many false VERIFIED rows became UNVERIFIED; additional rows gained honest VERIFIED spec anchors). UNVERIFIED **147 → 72**.
+**Remediation delta (P/Z → P2):** VERIFIED count **512 → 587** (net increase: false VERIFIED rows removed, then additional rows gained honest spec/DAG anchors under OD-04). UNVERIFIED **147 → 72**.
 
 Only rows with literal anchors in `evidence_path` at `source_commit` are `VERIFIED` (OD-04); 0/587 VERIFIED rows fail anchor replay at P2.
 
