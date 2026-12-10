@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Negative/positive controls for WP-06 validator."""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(__file__))
+from tdd_transcript_util import (  # noqa: E402
+	derive_tdd_classification,
+	parse_transcript_blocks,
+	transcript_matches_validator,
+	transcript_path,
+)
+from wp06_config import REPO_ROOT, WP06_ROOT
+
+SCRATCH = os.environ.get("TMPDIR", "/home/ian/workspace/tmp/scratch/audit-archive/wp06-principal")
+VALIDATE = os.path.join(WP06_ROOT, "scripts", "validate_handoff.py")
+
+
+def run_validate(root: str, commit: str) -> dict:
+	fd, out = tempfile.mkstemp(suffix=".json")
+	os.close(fd)
+	try:
+		subprocess.run(
+			["python3", VALIDATE, "--root", root, "--git-commit", commit, "--json-out", out],
+			capture_output=True,
+			text=True,
+		)
+		return json.load(open(out, encoding="utf-8"))
+	finally:
+		os.unlink(out)
+
+
+def failure_checks(res: dict) -> set[str]:
+	return {f["check"] for f in res.get("failures", [])}
+
+
+def copy_handoff(dest: str) -> None:
+	if os.path.isdir(dest):
+		shutil.rmtree(dest)
+	shutil.copytree(WP06_ROOT, dest, ignore=shutil.ignore_patterns("handoff-commit.json"))
+
+
+def main() -> int:
+	os.makedirs(SCRATCH, exist_ok=True)
+	producer = subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"]).decode().strip()
+	controls: list[dict] = []
+
+	pos = run_validate(WP06_ROOT, producer)
+	controls.append(
+		{
+			"control_id": "POS-validate-full-handoff",
+			"expected_check": "ok",
+			"observed_checks_failed": sorted(failure_checks(pos)),
+			"pass": pos.get("ok") is True,
+		}
+	)
+
+	tmp = tempfile.mkdtemp(prefix="wp06-ctl-", dir=SCRATCH)
+	try:
+		root = os.path.join(tmp, "wp06")
+		copy_handoff(root)
+		ev = os.path.join(root, "evidence.jsonl")
+		lines = open(ev, encoding="utf-8").readlines()
+		open(ev, "w", encoding="utf-8").writelines(lines[1:])
+		neg = run_validate(root, producer)
+		controls.append(
+			{
+				"control_id": "NEG-coverage_set_equality",
+				"expected_check": "coverage_set_equality",
+				"observed_checks_failed": sorted(failure_checks(neg)),
+				"pass": "coverage_set_equality" in failure_checks(neg),
+			}
+		)
+
+		copy_handoff(root)
+		manifest = json.load(open(os.path.join(root, "manifest.json"), encoding="utf-8"))
+		manifest["artifacts"].append(
+			{"path": "validation/never-committed.txt", "bytes": 0, "sha256": "0" * 64}
+		)
+		json.dump(manifest, open(os.path.join(root, "manifest.json"), "w"), indent=2)
+		neg_blob = run_validate(root, producer)
+		controls.append(
+			{
+				"control_id": "NEG-manifest_digest_blob",
+				"expected_check": "manifest_digest_blob",
+				"observed_checks_failed": sorted(failure_checks(neg_blob)),
+				"pass": "manifest_digest_blob" in failure_checks(neg_blob),
+			}
+		)
+
+		copy_handoff(root)
+		open(os.path.join(root, "scripts", "_unlisted_probe.txt"), "w").write("probe\n")
+		neg_tree = run_validate(root, producer)
+		controls.append(
+			{
+				"control_id": "NEG-manifest_tree_complete",
+				"expected_check": "manifest_tree_complete",
+				"observed_checks_failed": sorted(failure_checks(neg_tree)),
+				"pass": "manifest_tree_complete" in failure_checks(neg_tree),
+			}
+		)
+	finally:
+		shutil.rmtree(tmp, ignore_errors=True)
+
+	repro = transcript_matches_validator(WP06_ROOT)
+	text = open(transcript_path(), encoding="utf-8").read()
+	_, red_m, _, green_m = parse_transcript_blocks(text)
+	all_pass = all(c["pass"] for c in controls)
+	classification = derive_tdd_classification(
+		reproducible=repro,
+		red_metrics=red_m,
+		green_metrics=green_m,
+		controls_all_pass=all_pass,
+	)
+	out = {
+		"controls": controls,
+		"pass_count": sum(1 for c in controls if c["pass"]),
+		"tdd_classification": classification,
+		"tdd_transcript_reproducible": repro,
+	}
+	os.makedirs(os.path.join(WP06_ROOT, "validation"), exist_ok=True)
+	json.dump(out, open(os.path.join(WP06_ROOT, "validation", "controls-results.json"), "w"), indent=2)
+	print(json.dumps(out, indent=2))
+	return 0 if all_pass else 1
+
+
+if __name__ == "__main__":
+	raise SystemExit(main())
