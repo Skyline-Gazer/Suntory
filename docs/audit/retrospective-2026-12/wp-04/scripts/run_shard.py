@@ -170,10 +170,27 @@ def disposition_r2_shard(shard: str, assigned: list[str]) -> list[dict]:
 			lo, hi = ranges[wp_id]
 			needle = R2_FIELD_LABEL.get(field, "")
 			anchor = anchor_in_range(ROUND2_CLOSEOUT_SHA, R2_WP_SPEC_PATH, spec_lines, lo, hi, needle)
+			wp_gate_notes = ""
 			if field == "wp_gate":
 				anchor = anchor_in_range(
-					ROUND2_CLOSEOUT_SHA, R2_WP_SPEC_PATH, spec_lines, lo, hi, "GATE-AUTH"
+					ROUND2_CLOSEOUT_SHA,
+					R2_WP_SPEC_PATH,
+					spec_lines,
+					lo,
+					hi,
+					"**Prerequisites & dependency type**:",
 				)
+				if anchor.ok:
+					wp_gate_notes = (
+						"WP gate anchored to Prerequisites bullet naming admitting dependencies "
+						"(EVIDENCE/COORD packages may omit a dedicated GATE-AUTH line)."
+					)
+				else:
+					anchor = anchor_in_range(
+						ROUND2_CLOSEOUT_SHA, R2_WP_SPEC_PATH, spec_lines, lo, hi, "GATE-AUTH"
+					)
+					if anchor.ok:
+						wp_gate_notes = "WP gate anchored to GATE-AUTH prerequisite in frozen spec."
 			if field == "tdd" and not anchor.ok:
 				anchor = anchor_in_range(
 					ROUND2_CLOSEOUT_SHA,
@@ -187,7 +204,7 @@ def disposition_r2_shard(shard: str, assigned: list[str]) -> list[dict]:
 				notes = "R2 spec does not define explicit RED/GREEN TDD block; acceptance criteria quoted as closest planning test contract."
 			else:
 				judgment = "satisfied" if anchor.ok else "missing"
-				notes = ""
+				notes = wp_gate_notes if field == "wp_gate" else ""
 			rows.append(
 				emit(
 					shard,
@@ -321,15 +338,15 @@ def disposition_l5_shard(shard: str, assigned: list[str]) -> list[dict]:
 	pkg_lines = file_lines(L5_READINESS_SHA, L5_PACKAGES_PATH)
 	ranges = parse_section_ranges(pkg_lines, re.compile(r"^## `(L5-WP-[^`]+)`"))
 	field_labels = {
-		"requirements": "**Stable ID**",
-		"exclusions": "**Exclusions**",
-		"write_scope": "**Single-Writer Scope**",
-		"semantic_dependencies": "**Dependencies**",
+		"requirements": "**Stable ID**:",
+		"exclusions": "**Exclusions**:",
+		"write_scope": "**Single-Writer Scope**:",
+		"semantic_dependencies": "**Dependencies**:",
 		"acceptance_criteria": "**RED→GREEN",
-		"wp_gate": "**CONFIRMED_GATE**",
-		"negative_controls": "fail-closed",
+		"wp_gate": "CONFIRMED_GATE",
+		"negative_controls": "**Negative Controls**:",
 		"tdd": "**RED→GREEN",
-		"independent_qa": "independent",
+		"independent_qa": "**Independent QA Criteria**:",
 	}
 	rows: list[dict] = []
 	for stable_id in assigned:
@@ -441,6 +458,10 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 			)
 		elif stable_id == "SUCC:AUDIT-BRANCH-rea-2026-12":
 			commit, path, anchor, iref = anchor_issue_comment("audit/rea-2026-12")
+			auth_search = (
+				f"Searched Issue #115 comment export ({commit}:{path}) for audit branch successor "
+				f"(needle audit/rea-2026-12); no machine-verified dispatch authority comment located."
+			)
 			rows.append(
 				emit(
 					shard,
@@ -451,6 +472,7 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 					anchor,
 					"satisfied" if anchor.ok else "unverified",
 					"" if anchor.ok else "FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY",
+					auth_search if not anchor.ok else "",
 					source_ref=iref,
 				)
 			)
@@ -472,6 +494,11 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 		elif stable_id.startswith("SUCC:REA-"):
 			rid = stable_id.split(":", 1)[1]
 			commit, path, anchor, iref = anchor_issue_comment(rid)
+			auth_search = (
+				f"Searched Issue #115 comment export ({commit}:{path}) for successor id {rid!r}; "
+				f"DAG external gates and Round-2 closeout DAG at {ROUND2_CLOSEOUT_SHA}; "
+				"no matching Owner dispatch or governance comment establishing successor authority was found."
+			)
 			rows.append(
 				emit(
 					shard,
@@ -482,6 +509,7 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 					anchor,
 					"satisfied" if anchor.ok else "unverified",
 					"" if anchor.ok else "FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY",
+					auth_search if not anchor.ok else "",
 					source_ref=iref,
 				)
 			)

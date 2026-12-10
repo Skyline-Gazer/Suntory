@@ -181,17 +181,31 @@ def main() -> int:
 			return "medium"
 		return "low"
 
+	def finding_root_cause(fid: str, stable_ids: list[str]) -> str:
+		if "SUCCESSOR-WITHOUT-AUTHORITY" in fid:
+			notes = [by_stable[s].get("notes", "") for s in stable_ids if by_stable[s].get("notes")]
+			if notes:
+				return notes[0]
+			return (
+				"Successor delta row: searched Issue #115 comment export and frozen DAG; "
+				"no successor authority comment matched (SUCCESSOR_WITHOUT_AUTHORITY gap class, not evidence)."
+			)
+		if fid.startswith("FIND-WP04-L5-CF-") or fid.startswith("FIND-WP04-R2-CF-"):
+			return "Contract-field bullet not anchored at cited commit/path under OD-04."
+		return "Planning anchor or authority could not be verified at cited commit/path (OD-04)."
+
 	reg_path = os.path.join(WP04_ROOT, "registers", "findings-register.jsonl")
 	with open(reg_path, "w", encoding="utf-8") as f:
 		for fid in sorted(findings):
+			sids = sorted(findings[fid])
 			f.write(
 				json.dumps(
 					{
 						"finding_id": fid,
-						"stable_ids": sorted(findings[fid]),
-						"count": len(findings[fid]),
+						"stable_ids": sids,
+						"count": len(sids),
 						"severity": finding_severity(fid),
-						"root_cause": "Planning anchor or authority could not be verified at cited commit/path (OD-04).",
+						"root_cause": finding_root_cause(fid, sids),
 						"proposed_repair_wp": "REA-WP-07" if "SUCCESSOR" in fid or "B2-WAVE" in str(findings[fid]) else "Owner/PLAN clarification",
 						"evidence_ids": [by_stable[s]["evidence_id"] for s in findings[fid][:5]],
 					},

@@ -144,6 +144,34 @@ def main() -> int:
 
 		copy_handoff(root)
 		rows = [json.loads(l) for l in open(os.path.join(root, "evidence.jsonl")) if l.strip()]
+		cf_target = next(
+			(
+				r
+				for r in rows
+				if r.get("stable_id", "").endswith(":negative_controls")
+				and r.get("stable_id", "").startswith("L5-WP-CF:")
+				and r.get("verification_status") == "VERIFIED"
+			),
+			None,
+		)
+		if cf_target and "Negative Controls" in cf_target.get("evidence_anchor_quote", ""):
+			cf_target["evidence_anchor_quote"] = "  - **Single-Writer Scope**: exclusive writer on decoy path only"
+			with open(os.path.join(root, "evidence.jsonl"), "w", encoding="utf-8") as f:
+				for r in rows:
+					f.write(json.dumps(r, ensure_ascii=False) + "\n")
+			neg_cf = run_validate(root, producer)
+			obs_cf = failure_checks(neg_cf)
+			controls.append(
+				{
+					"control_id": "NEG-cf_field_label_match",
+					"expected_check": "cf_field_label_match",
+					"observed_checks_failed": sorted(obs_cf),
+					"pass": "cf_field_label_match" in obs_cf,
+				}
+			)
+
+		copy_handoff(root)
+		rows = [json.loads(l) for l in open(os.path.join(root, "evidence.jsonl")) if l.strip()]
 		target = next(r for r in rows if r.get("verification_status") == "VERIFIED" and r.get("evidence_path"))
 		target["evidence_anchor_quote"] = "THIS_QUOTE_DOES_NOT_EXIST_IN_FILE"
 		with open(os.path.join(root, "evidence.jsonl"), "w", encoding="utf-8") as f:

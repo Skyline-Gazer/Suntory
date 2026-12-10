@@ -61,11 +61,6 @@
       "message": "Independent QA verdict only"
     },
     {
-      "check": "manifest_exclusion_validation.json",
-      "ok": true,
-      "message": "validator output; listed in exclusions w"
-    },
-    {
       "check": "manifest_exclusion_handoff-commit.json",
       "ok": true,
       "message": "written only on Z/Z2 child commit"
@@ -74,11 +69,26 @@
       "check": "manifest_exclusion_manifest.json",
       "ok": true,
       "message": "manifest self-hash excluded per OD-08"
+    },
+    {
+      "check": "manifest_exclusion_validation.json",
+      "ok": true,
+      "message": "validator output; listed in exclusions w"
+    },
+    {
+      "check": "handoff_producer_match",
+      "ok": false,
+      "message": "producer deadbeefdeadbeefdeadbeefdeadbeefdeadbeef not ancestor of 7a0a7560be148a82b6f50da75830e37572ba2f39"
     }
   ],
-  "failures": [],
-  "ok": true,
-  "failure_count": 0,
+  "failures": [
+    {
+      "check": "handoff_producer_match",
+      "message": "producer deadbeefdeadbeefdeadbeefdeadbeefdeadbeef not ancestor of 7a0a7560be148a82b6f50da75830e37572ba2f39"
+    }
+  ],
+  "ok": false,
+  "failure_count": 1,
   "summary": {
     "verified": 587,
     "unverified": 72,

@@ -43,8 +43,8 @@
   "coverage": {
     "completed_stable_ids": 659,
     "expected_stable_ids": 659,
-    "unverified_rows": 72,
-    "prior_p_unverified": 72
+    "unverified_rows": 39,
+    "prior_p_unverified": 39
   },
   "shards": [
     {
@@ -334,7 +334,7 @@
     {
       "shard_id": "SHARD-L5",
       "audit_wp": "REA-WP-04",
-      "completed_at": "2026-12-10T02:01:29Z",
+      "completed_at": "2026-12-10T03:44:31Z",
       "assigned_ids": [
         "L5-WP:L5-WP-01",
         "L5-WP-CF:L5-WP-01:requirements",
@@ -600,52 +600,28 @@
         "L5-WP-CF:L5-WP-11C:independent_qa"
       ],
       "output_digests": {
-        "shard-evidence.jsonl": "6f02a9c8e2f5ff6ffd129b6cce467f5b529b0cb49958245bd733278d30c5f714",
-        "shard-matrix.tsv": "2cb9ed406d22dc4a2d7d4978fefb53d88dc3db196f779be9b52607fb4a6650cd"
+        "shard-evidence.jsonl": "a0d87043b69645019a33a09cf94b96a1352e653de1b71765edcb973bf5127258",
+        "shard-matrix.tsv": "57737be3424b0e18d4a56356fa911aaf1bdda5790fe4bc91d6220df8fc938b69"
       },
       "exceptions": [
         "L5-WP-CF:L5-WP-01:wp_gate",
-        "L5-WP-CF:L5-WP-01:negative_controls",
-        "L5-WP-CF:L5-WP-01:independent_qa",
         "L5-WP-CF:L5-WP-02:wp_gate",
-        "L5-WP-CF:L5-WP-02:negative_controls",
-        "L5-WP-CF:L5-WP-02:independent_qa",
         "L5-WP-CF:L5-WP-03:wp_gate",
-        "L5-WP-CF:L5-WP-03:negative_controls",
-        "L5-WP-CF:L5-WP-03:independent_qa",
         "L5-WP-CF:L5-WP-04:wp_gate",
-        "L5-WP-CF:L5-WP-04:negative_controls",
-        "L5-WP-CF:L5-WP-05:wp_gate",
-        "L5-WP-CF:L5-WP-05:negative_controls",
-        "L5-WP-CF:L5-WP-05:independent_qa",
         "L5-WP-CF:L5-WP-06:wp_gate",
-        "L5-WP-CF:L5-WP-06:negative_controls",
-        "L5-WP-CF:L5-WP-06:independent_qa",
         "L5-WP-CF:L5-WP-07:wp_gate",
-        "L5-WP-CF:L5-WP-07:independent_qa",
         "L5-WP-CF:L5-WP-08:wp_gate",
-        "L5-WP-CF:L5-WP-08:negative_controls",
-        "L5-WP-CF:L5-WP-08:independent_qa",
         "L5-WP-CF:L5-WP-09:wp_gate",
-        "L5-WP-CF:L5-WP-09:negative_controls",
-        "L5-WP-CF:L5-WP-09:independent_qa",
         "L5-WP-CF:L5-WP-10:wp_gate",
-        "L5-WP-CF:L5-WP-10:independent_qa",
         "L5-WP-CF:L5-WP-11A:wp_gate",
-        "L5-WP-CF:L5-WP-11A:negative_controls",
-        "L5-WP-CF:L5-WP-11A:independent_qa",
         "L5-WP-CF:L5-WP-11B:wp_gate",
-        "L5-WP-CF:L5-WP-11B:negative_controls",
-        "L5-WP-CF:L5-WP-11B:independent_qa",
-        "L5-WP-CF:L5-WP-11C:wp_gate",
-        "L5-WP-CF:L5-WP-11C:negative_controls",
-        "L5-WP-CF:L5-WP-11C:independent_qa"
+        "L5-WP-CF:L5-WP-11C:wp_gate"
       ]
     },
     {
       "shard_id": "SHARD-R2-WP",
       "audit_wp": "REA-WP-04",
-      "completed_at": "2026-12-10T02:01:16Z",
+      "completed_at": "2026-12-10T03:44:45Z",
       "assigned_ids": [
         "R2-WP:B2-W0-ERRATA",
         "R2-WP-CF:B2-W0-ERRATA:requirements",
@@ -1371,25 +1347,15 @@
         "R2-WP-CF:B2-W7-FINAL-ACCEPT:independent_qa"
       ],
       "output_digests": {
-        "shard-evidence.jsonl": "6428d4002e617c343b74e2569607cc7409d9b60d575b68bcf522e068ee67524b",
-        "shard-matrix.tsv": "b37b62284f723436046de8ff9d58c46c0aa29c4dfae31248180a898c1e1e76fb"
+        "shard-evidence.jsonl": "1e78e067dea5c7d67b828145cb2acf6f2487f93d3cada0debb18cfdf1e43f12a",
+        "shard-matrix.tsv": "c8f4ea5e9c94eedaa1f9756170db5a470aa036115058de060288ef87182eb312"
       },
-      "exceptions": [
-        "R2-WP-CF:B2-W2-CANDIDATE-INTEGRATE:wp_gate",
-        "R2-WP-CF:B2-W5-OD10-BRIEF:wp_gate",
-        "R2-WP-CF:B2-W5-PERF-PROPOSAL:wp_gate",
-        "R2-WP-CF:B2-W5-SP07-INCR:wp_gate",
-        "R2-WP-CF:B2-W6-OD08-BRIEF:wp_gate",
-        "R2-WP-CF:B2-W6-SP11-BUDGET-GATE:wp_gate",
-        "R2-WP-CF:B2-W6B-ROUTER-INTEGRATE:wp_gate",
-        "R2-WP-CF:B2-W7-CONSOLIDATE:wp_gate",
-        "R2-WP-CF:B2-W7-FINAL-ACCEPT:wp_gate"
-      ]
+      "exceptions": []
     },
     {
       "shard_id": "SHARD-SUCC",
       "audit_wp": "REA-WP-04",
-      "completed_at": "2026-12-10T02:03:33Z",
+      "completed_at": "2026-12-10T03:44:48Z",
       "assigned_ids": [
         "SUCC:REA-WP-01",
         "SUCC:REA-WP-02",
@@ -1479,7 +1445,7 @@
         "SUCC:ISSUE-115-REA-REVISION-4"
       ],
       "output_digests": {
-        "shard-evidence.jsonl": "ef2ee73555efd7b63f5e1bbd1d8c74941a876004d1947e659326df5b0809c540",
+        "shard-evidence.jsonl": "c02be9ab8611618a0c468787637653c25216e634f27a9db66bff6b013c67e9c1",
         "shard-matrix.tsv": "af176ceb93432d2367749826669760b6036f2069a3ea026f29036e76867938cf"
       },
       "exceptions": [
@@ -1519,12 +1485,12 @@
   "artifacts": [
     {
       "path": "evidence.jsonl",
-      "sha256": "42f0405c766d7c4b1cb70c4a4c91400abd2debf2237facd5bb1f41fe896b8dba",
-      "bytes": 830127
+      "sha256": "dc44c77044155d997d6fef4fef64ae520417aa5f95ded41043d5cab86b37f670",
+      "bytes": 853353
     },
     {
       "path": "matrices/coverage.tsv",
-      "sha256": "2472726834e9d1723b90fceac2dfa6a4c1e8bdd50b3ec67e0debac22600ffcae",
+      "sha256": "147010b7ab2ff9e8714063217aa12bae4c1a552b1f3dd8184553e0859e39f1de",
       "bytes": 188
     },
     {
@@ -1539,8 +1505,8 @@
     },
     {
       "path": "matrices/requirement-wp-gate-matrix.tsv",
-      "sha256": "0e3152affb60cc32a1d36f969e9e9f2fcfffdcc3acec3d1f4c2a1cd368bf7a10",
-      "bytes": 251990
+      "sha256": "6a7c40576b22a959ebbba993020ef49521cd8cb5addb5a63fed87c561186dfe8",
+      "bytes": 250971
     },
     {
       "path": "registers/delta-register.jsonl",
@@ -1554,8 +1520,8 @@
     },
     {
       "path": "registers/findings-register.jsonl",
-      "sha256": "534371c0bf9277ee8e3ba544ecaecdf19d9892ee770852b63a2411dacdc1bce6",
-      "bytes": 3870
+      "sha256": "da7c36da34f097d6969cc742734c4b789eabeca9f2663c17a22d1ecb2a20b615",
+      "bytes": 1804
     },
     {
       "path": "report.md",
@@ -1589,8 +1555,8 @@
     },
     {
       "path": "scripts/merge_shards.py",
-      "sha256": "bcf6070edd11b559a7e6943e8f768c4a12274ba9fc597ae094b3102da672a12e",
-      "bytes": 9473
+      "sha256": "884028e59aa14b2e36e3e0ead32ba2a925bbdc4489e7cbb62bc827620e750722",
+      "bytes": 10108
     },
     {
       "path": "scripts/refresh_manifest_digests.py",
@@ -1599,23 +1565,23 @@
     },
     {
       "path": "scripts/run_controls.py",
-      "sha256": "948ce701fd46604c59129b12af66b93ade8d2006e65af14c37081d8164e6b183",
-      "bytes": 5386
+      "sha256": "dbecc1a44594131067978b3277a87cd4a17cfd04fcf6ddb1195d761ea4e744b2",
+      "bytes": 6381
     },
     {
       "path": "scripts/run_shard.py",
-      "sha256": "96ccf910db8f449d919569e12e7b5c33d2fd91281c25b16177cde4497c1116de",
-      "bytes": 19371
+      "sha256": "3df1cad5ce75f8ef1d8a5449d0bfc4b90b8fc9dbd85e8ce18fdf4265447c1cfe",
+      "bytes": 20517
     },
     {
       "path": "scripts/validate_handoff.py",
-      "sha256": "aea9d0c6d0deb9bd157bf2e2d372ceddb0dbc2bb2046447d5319683d74cafd80",
-      "bytes": 8838
+      "sha256": "e182c817f297da8c225873582f209e4af82e12d4ec381d4b37dc35c7a7e0a477",
+      "bytes": 9586
     },
     {
       "path": "scripts/wp04_config.py",
-      "sha256": "8dc99e63e712d57f0da51b47b4847db8ec3ebcf98e0f3faedf2dcc80663c3b6e",
-      "bytes": 2406
+      "sha256": "3e65130497a5d8ba6a605f99d4fb04bacfcf4ffaa141c50cbd68cb521743d792",
+      "bytes": 3450
     },
     {
       "path": "scripts/write_handoff_commit.py",
@@ -1654,42 +1620,42 @@
     },
     {
       "path": "shards/SHARD-L5/shard-evidence.jsonl",
-      "sha256": "6f02a9c8e2f5ff6ffd129b6cce467f5b529b0cb49958245bd733278d30c5f714",
-      "bytes": 152397
+      "sha256": "a0d87043b69645019a33a09cf94b96a1352e653de1b71765edcb973bf5127258",
+      "bytes": 157194
     },
     {
       "path": "shards/SHARD-L5/shard-manifest.json",
-      "sha256": "8f0315943fa8d047dd891813c3e6fef2f3840318732ee85b644bebc8278852a5",
-      "bytes": 11454
+      "sha256": "4914ec274360dfb6e85040a76c0b1ccd930d71268e6ec03fbb33bc6dab1bf253",
+      "bytes": 10462
     },
     {
       "path": "shards/SHARD-L5/shard-matrix.tsv",
-      "sha256": "2cb9ed406d22dc4a2d7d4978fefb53d88dc3db196f779be9b52607fb4a6650cd",
-      "bytes": 17410
+      "sha256": "57737be3424b0e18d4a56356fa911aaf1bdda5790fe4bc91d6220df8fc938b69",
+      "bytes": 16616
     },
     {
       "path": "shards/SHARD-R2-WP/shard-evidence.jsonl",
-      "sha256": "6428d4002e617c343b74e2569607cc7409d9b60d575b68bcf522e068ee67524b",
-      "bytes": 481003
+      "sha256": "1e78e067dea5c7d67b828145cb2acf6f2487f93d3cada0debb18cfdf1e43f12a",
+      "bytes": 490250
     },
     {
       "path": "shards/SHARD-R2-WP/shard-manifest.json",
-      "sha256": "9972b9666a4beecbe1420b8d9e45866ce3e0f23534a555143054353ad043a4c5",
-      "bytes": 32782
+      "sha256": "7c422a6ee3b12cf426569f5f7be951bf27f2b1c72d2a1f68f935d3aca64c8768",
+      "bytes": 32384
     },
     {
       "path": "shards/SHARD-R2-WP/shard-matrix.tsv",
-      "sha256": "b37b62284f723436046de8ff9d58c46c0aa29c4dfae31248180a898c1e1e76fb",
-      "bytes": 53011
+      "sha256": "c8f4ea5e9c94eedaa1f9756170db5a470aa036115058de060288ef87182eb312",
+      "bytes": 52786
     },
     {
       "path": "shards/SHARD-SUCC/shard-evidence.jsonl",
-      "sha256": "ef2ee73555efd7b63f5e1bbd1d8c74941a876004d1947e659326df5b0809c540",
-      "bytes": 42435
+      "sha256": "c02be9ab8611618a0c468787637653c25216e634f27a9db66bff6b013c67e9c1",
+      "bytes": 51617
     },
     {
       "path": "shards/SHARD-SUCC/shard-manifest.json",
-      "sha256": "85729add694d1330325003f8ed2103b12f3103c35afb13f85be85d37a945591a",
+      "sha256": "caf8297d2ce2387fccd92c1d7e4bb332bc337bf85fec1425a32d3593ac25a360",
       "bytes": 2860
     },
     {

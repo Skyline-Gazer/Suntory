@@ -1,6 +1,6 @@
 # REA-WP-04 / REA-G04 — Audit-03 (remediation P2)
 
-Generated: 2026-12-10T02:03:33Z
+Generated: 2026-12-10T03:44:48Z
 
 ## Scope and method
 
@@ -24,12 +24,10 @@ Issue #115 claimed 36/9/106/13 — parsed from pinned DAG/spec: **all match** (s
 
 | Verdict | Count |
 | --- | ---: |
-| VERIFIED | 587 |
-| UNVERIFIED | 72 |
+| VERIFIED | 620 |
+| UNVERIFIED | 39 |
 
-**Remediation delta (P/Z → P2):** VERIFIED count **512 → 587** (net increase: false VERIFIED rows removed, then additional rows gained honest spec/DAG anchors under OD-04). UNVERIFIED **147 → 72**.
-
-Only rows with literal anchors in `evidence_path` at `source_commit` are `VERIFIED` (OD-04); 0/587 VERIFIED rows fail anchor replay at P2.
+Only rows with resolvable anchors and matching `source_ref`/`source_commit` are `VERIFIED` (OD-04).
 
 ## Gap classes (finding-linked)
 
@@ -87,7 +85,7 @@ Only rows with literal anchors in `evidence_path` at `source_commit` are `VERIFI
 
 ## Findings register
 
-`registers/findings-register.jsonl` contains **5** finding records with OD-09 fields: severity, root_cause, proposed_repair_wp, evidence_ids.
+`registers/findings-register.jsonl` contains **2** finding records with OD-09 fields: severity, root_cause, proposed_repair_wp, evidence_ids.
 
 ## Upstream preservation (R10)
 

@@ -60,4 +60,29 @@ CONTRACT_FIELDS = (
 
 L5_WP_IDS = tuple(f"L5-WP-{s}" for s in ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11A", "11B", "11C"))
 
+# Substrings required in VERIFIED *-CF:* anchor quotes (field-owned bullets, not write-scope drift).
+L5_CF_FIELD_ANCHOR_LABELS: dict[str, tuple[str, ...]] = {
+	"requirements": ("Stable ID",),
+	"exclusions": ("Exclusions",),
+	"write_scope": ("Single-Writer Scope",),
+	"semantic_dependencies": ("Dependencies",),
+	"acceptance_criteria": ("RED→GREEN", "TDD RED"),
+	"wp_gate": ("CONFIRMED_GATE",),
+	"negative_controls": ("Negative Controls",),
+	"independent_qa": ("Independent QA Criteria",),
+	"tdd": ("RED→GREEN", "TDD RED"),
+}
+
+R2_CF_FIELD_ANCHOR_LABELS: dict[str, tuple[str, ...]] = {
+	"requirements": ("Engineering objective",),
+	"exclusions": ("Forbidden modification scope",),
+	"write_scope": ("Exclusive `owned_paths`",),
+	"semantic_dependencies": ("Prerequisites & dependency type",),
+	"acceptance_criteria": ("Acceptance criteria",),
+	"wp_gate": ("Prerequisites & dependency type", "GATE-AUTH"),
+	"negative_controls": ("Negative tests",),
+	"independent_qa": ("Independent Reviewer requirements",),
+	"tdd": ("Acceptance criteria",),
+}
+
 SHARD_WRITE_ROOT = os.path.join(WP04_ROOT, "shards")

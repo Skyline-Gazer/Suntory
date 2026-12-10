@@ -20,6 +20,8 @@ from git_evidence import (  # noqa: E402
 )
 from wp04_config import (  # noqa: E402
 	DAG_PATH,
+	L5_CF_FIELD_ANCHOR_LABELS,
+	R2_CF_FIELD_ANCHOR_LABELS,
 	REPO_ROOT,
 	ROUND2_CLOSEOUT_SHA,
 	WP04_ROOT,
@@ -134,6 +136,29 @@ def validate(root: str, git_commit: str | None) -> dict:
 
 		if row["verification_status"] == "VERIFIED" and not quote:
 			fail(result, "verified_requires_quote", row["stable_id"])
+
+		if row["verification_status"] == "VERIFIED" and quote and ":CF:" in row["stable_id"]:
+			parts = row["stable_id"].split(":")
+			if len(parts) >= 3:
+				family = ":".join(parts[:2])
+				field = parts[2]
+				label_map = (
+					L5_CF_FIELD_ANCHOR_LABELS
+					if family == "L5-WP-CF"
+					else R2_CF_FIELD_ANCHOR_LABELS
+					if family == "R2-WP-CF"
+					else None
+				)
+				if label_map:
+					needles = label_map.get(field)
+					if needles and not any(n in quote for n in needles):
+						fail(
+							result,
+							"cf_field_label_match",
+							f"{row['stable_id']}: quote lacks field label {needles!r}",
+						)
+					elif needles:
+						ok(result, "cf_field_label_match", row["stable_id"])
 
 	merged_unverified = {r["stable_id"] for r in rows if r["verification_status"] == "UNVERIFIED"}
 	for sid in shard_unverified:
