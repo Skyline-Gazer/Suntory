@@ -1,0 +1,27 @@
+{
+  "CTRL:001": {
+    "mutation": "none (positive control on intact handoff)",
+    "expected_check": "coverage_set_equality",
+    "control_id": "POS-validate-full-handoff"
+  },
+  "CTRL:002": {
+    "mutation": "remove first evidence.jsonl row",
+    "expected_check": "coverage_set_equality",
+    "control_id": "NEG-coverage_set_equality"
+  },
+  "CTRL:003": {
+    "mutation": "append phantom manifest artifact entry",
+    "expected_check": "manifest_digest_blob",
+    "control_id": "NEG-manifest_digest_blob"
+  },
+  "CTRL:004": {
+    "mutation": "corrupt historical_verdict on first RUN row",
+    "expected_check": "verdict_derivation",
+    "control_id": "NEG-verdict_derivation"
+  },
+  "CTRL:005": {
+    "mutation": "wrong handoff producer_output_commit",
+    "expected_check": "handoff_digest_binding",
+    "control_id": "NEG-handoff_digest_binding"
+  }
+}
