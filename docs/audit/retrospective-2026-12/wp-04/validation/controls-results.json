@@ -7,10 +7,10 @@
       "pass": true
     },
     {
-      "control_id": "NEG-anchor_in_range-or-coverage",
-      "expected_check": "anchor_in_range",
+      "control_id": "NEG-preserve_shard_unverified",
+      "expected_check": "preserve_shard_unverified",
       "observed_checks_failed": [
-        "exec"
+        "preserve_shard_unverified"
       ],
       "pass": true
     },
@@ -18,19 +18,27 @@
       "control_id": "NEG-manifest_digest_match",
       "expected_check": "manifest_digest_match",
       "observed_checks_failed": [
-        "exec"
+        "manifest_digest_match"
       ],
-      "pass": false
+      "pass": true
     },
     {
       "control_id": "NEG-manifest_tree_complete",
       "expected_check": "manifest_tree_complete",
       "observed_checks_failed": [
-        "exec"
+        "manifest_tree_complete"
       ],
-      "pass": false
+      "pass": true
+    },
+    {
+      "control_id": "NEG-anchor_in_range",
+      "expected_check": "anchor_in_range",
+      "observed_checks_failed": [
+        "anchor_in_range"
+      ],
+      "pass": true
     }
   ],
-  "control_count": 4,
-  "all_pass": false
+  "control_count": 5,
+  "all_pass": true
 }

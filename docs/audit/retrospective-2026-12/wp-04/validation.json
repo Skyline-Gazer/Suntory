@@ -52,8 +52,18 @@
     },
     {
       "check": "manifest_tree_complete",
-      "ok": false,
-      "message": "unlisted=['scripts/_unlisted_probe.txt'] count=1"
+      "ok": true,
+      "message": "listed=42 total=42"
+    },
+    {
+      "check": "manifest_exclusion_qa-receipt.json",
+      "ok": true,
+      "message": "Independent QA verdict only"
+    },
+    {
+      "check": "manifest_exclusion_manifest.json",
+      "ok": true,
+      "message": "manifest self-hash excluded per OD-08"
     },
     {
       "check": "manifest_exclusion_handoff-commit.json",
@@ -66,24 +76,14 @@
       "message": "validator output; listed in exclusions w"
     },
     {
-      "check": "manifest_exclusion_qa-receipt.json",
+      "check": "handoff_stale_pending_z2",
       "ok": true,
-      "message": "Independent QA verdict only"
-    },
-    {
-      "check": "manifest_exclusion_manifest.json",
-      "ok": true,
-      "message": "manifest self-hash excluded per OD-08"
+      "message": "legacy handoff names 7e6b015f23f51a336141d18bbe7c0a15cfc2f879"
     }
   ],
-  "failures": [
-    {
-      "check": "manifest_tree_complete",
-      "message": "unlisted=['scripts/_unlisted_probe.txt'] count=1"
-    }
-  ],
-  "ok": false,
-  "failure_count": 1,
+  "failures": [],
+  "ok": true,
+  "failure_count": 0,
   "summary": {
     "verified": 587,
     "unverified": 72,

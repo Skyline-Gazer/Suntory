@@ -107,7 +107,8 @@ def main() -> int:
 
 		copy_handoff(root)
 		rows = [json.loads(l) for l in open(os.path.join(root, "evidence.jsonl")) if l.strip()]
-		rows[0]["evidence_anchor_quote"] = "THIS_QUOTE_DOES_NOT_EXIST_IN_FILE"
+		target = next(r for r in rows if r.get("verification_status") == "VERIFIED" and r.get("evidence_path"))
+		target["evidence_anchor_quote"] = "THIS_QUOTE_DOES_NOT_EXIST_IN_FILE"
 		with open(os.path.join(root, "evidence.jsonl"), "w", encoding="utf-8") as f:
 			for r in rows:
 				f.write(json.dumps(r) + "\n")
