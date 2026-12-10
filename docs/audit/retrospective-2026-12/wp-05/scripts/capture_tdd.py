@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from tdd_transcript_util import (  # noqa: E402
 	REL_ROOT,
 	TDD_RED_BASELINE_COMMIT,
+	capture_revision_from_transcript,
 	materialize_wp05_at_commit,
 	run_validate_summary,
 	transcript_matches_validator,
@@ -25,12 +26,14 @@ JSON_OUT_REL = "docs/audit/retrospective-2026-12/wp-05/validation.json"
 
 def main() -> int:
 	root = WP05_ROOT
-	path = transcript_path()
-	if os.path.isfile(path) and transcript_matches_validator(root):
-		print(open(path, encoding="utf-8").read())
-		return 0
-
 	producer = subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"]).decode().strip()
+	path = transcript_path()
+	if os.path.isfile(path):
+		text = open(path, encoding="utf-8").read()
+		rev = capture_revision_from_transcript(text)
+		if rev == producer and transcript_matches_validator(root):
+			print(text)
+			return 0
 	os.makedirs(os.path.join(root, "validation"), exist_ok=True)
 
 	mat_root, mat_tmp = materialize_wp05_at_commit(producer)
