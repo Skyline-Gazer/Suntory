@@ -11,12 +11,26 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from git_evidence import (  # noqa: E402
 	blob_source_ref,
+	file_lines,
+	git_blob_raw,
 	issue_source_ref,
+	normalise_crlf,
 	verify_anchor,
 	write_tsv_lf,
 )
 from inventory import TestCase, build_inventory  # noqa: E402
+from req_evidence import build_req_row  # noqa: E402
 from wp06_config import BASELINE_B, REPO_ROOT, WP06_ROOT  # noqa: E402
+
+
+def cat_file_ok(commit: str, path: str) -> bool:
+	return (
+		subprocess.run(
+			["git", "-C", REPO_ROOT, "cat-file", "-e", f"{commit}:{path}"],
+			capture_output=True,
+		).returncode
+		== 0
+	)
 
 
 def evidence_row(**kw) -> dict:
@@ -28,10 +42,33 @@ def evidence_row(**kw) -> dict:
 		"verification_type": "static",
 	}
 	base.update(kw)
+	if base.get("finding_id"):
+		base["verdict"] = "FINDING"
 	return base
 
 
-def case_evidence(tc: TestCase, seq: int) -> dict:
+def _gate_script_line(name: str) -> str:
+	for i, line in enumerate(file_lines(BASELINE_B, "package.json"), 1):
+		if f'"{name}"' in line:
+			return f"{i}-{i}"
+	return ""
+
+
+def _test_bodies(cases: list[TestCase]) -> dict[str, str]:
+	out: dict[str, str] = {}
+	for tc in cases:
+		if tc.path in out:
+			continue
+		if blob_exists := __import__("subprocess").run(
+			["git", "-C", REPO_ROOT, "cat-file", "-e", f"{tc.pin_sha}:{tc.path}"],
+			capture_output=True,
+		).returncode == 0:
+			if blob_exists:
+				out[tc.path] = normalise_crlf(git_blob_raw(tc.pin_sha, tc.path)).decode("utf-8")
+	return out
+
+
+def case_evidence(tc: TestCase, seq: int, shard: str) -> dict:
 	path = tc.path
 	lr = f"{tc.line}-{tc.line}"
 	quote = tc.name
@@ -39,20 +76,23 @@ def case_evidence(tc: TestCase, seq: int) -> dict:
 	hist = "REA_VERIFIED_PASS" if ok and tc.disposition == "ACTIVE" else "HISTORICAL_PASS_UNVERIFIED"
 	if tc.disposition == "DELETED":
 		hist = "HISTORICAL_PASS"
-	find = ""
-	if tc.disposition == "WEAKENED" or "not wired" in tc.invocation:
-		find = f"FIND-WP06-{tc.stable_id}"
+	find = f"FIND-WP06-{tc.stable_id}" if tc.disposition in ("WEAKENED", "DELETED") else ""
+	obs = f"name={tc.name}; disposition={tc.disposition}; invocation={tc.invocation}; anchor_ok={ok}"
+	if tc.disposition == "DELETED":
+		obs = (
+			f"absent at judgment_commit={BASELINE_B}; last_seen_commit={tc.pin_sha}; "
+			f"anchor_ok=False"
+		)
 	return evidence_row(
-		evidence_id=f"EV-WP06-{tc.shard}-{seq:05d}",
+		evidence_id=f"EV-WP06-{shard}-{seq:05d}",
 		stable_id=tc.stable_id,
-		source_commit=tc.pin_sha,
-		source_ref=blob_source_ref(tc.pin_sha, path) if path else issue_source_ref(),
-		evidence_path=path,
-		evidence_line_range=lr,
-		evidence_anchor_quote=quote,
-		expected="test case is present at pin SHA with literal name anchor",
-		observed=f"name={tc.name}; disposition={tc.disposition}; invocation={tc.invocation}; anchor_ok={ok}",
-		verdict="VERIFIED" if ok or tc.disposition == "DELETED" else "UNVERIFIED",
+		source_commit=tc.pin_sha if tc.disposition != "DELETED" else BASELINE_B,
+		source_ref=blob_source_ref(tc.pin_sha, path) if tc.disposition != "DELETED" else issue_source_ref(),
+		evidence_path=path if tc.disposition != "DELETED" else "",
+		evidence_line_range=lr if tc.disposition != "DELETED" else "",
+		evidence_anchor_quote=quote if tc.disposition != "DELETED" else path.split("/")[-1],
+		expected="test case disposition matches invocation wiring at B",
+		observed=obs,
 		verification_type="test-anchor",
 		disposition=tc.disposition,
 		invocation_path=tc.invocation,
@@ -69,6 +109,7 @@ def main() -> int:
 	reg = json.load(open(os.path.join(WP06_ROOT, "registers", "expected-ids.json"), encoding="utf-8"))
 	assigned = set(reg["shard_assignments"][args.shard_id])
 	inv = build_inventory()
+	bodies = _test_bodies(inv.cases)
 
 	by_id: dict[str, dict] = {}
 	for a in inv.artifacts:
@@ -96,27 +137,47 @@ def main() -> int:
 			raise SystemExit(f"missing inventory for {sid}")
 		kind = entry["kind"]
 		if kind == "CASE":
-			e = case_evidence(entry["case"], seq)
+			e = case_evidence(entry["case"], seq, args.shard_id)
 		elif kind == "ARTIFACT":
 			path = entry["path"]
 			pin = entry["pin_sha"]
-			ok = subprocess.run(
+			disp = entry["disposition"]
+			at_b = subprocess.run(
+				["git", "-C", REPO_ROOT, "cat-file", "-e", f"{BASELINE_B}:{path}"],
+				capture_output=True,
+			).returncode == 0
+			at_pin = subprocess.run(
 				["git", "-C", REPO_ROOT, "cat-file", "-e", f"{pin}:{path}"],
 				capture_output=True,
 			).returncode == 0
+			find = ""
+			if disp in ("WEAKENED", "DELETED"):
+				find = f"FIND-WP06-{sid}"
+			if disp == "DELETED":
+				observed = (
+					f"disposition=DELETED; absent at judgment_commit={BASELINE_B}; "
+					f"last_seen_commit={pin}; exists_at_last_seen={at_pin}"
+				)
+				ev_commit = BASELINE_B
+				ev_path = ""
+			else:
+				observed = f"disposition={disp}; present at B={at_b}; invocation per test-case rows"
+				ev_commit = BASELINE_B if at_b else pin
+				ev_path = path
 			e = evidence_row(
 				evidence_id=f"EV-WP06-{args.shard_id}-{seq:05d}",
 				stable_id=sid,
-				source_commit=pin,
-				source_ref=blob_source_ref(pin, path),
-				evidence_path=path,
+				source_commit=ev_commit,
+				source_ref=blob_source_ref(pin, path) if at_pin else issue_source_ref(),
+				evidence_path=ev_path,
 				evidence_line_range="",
 				evidence_anchor_quote=path.split("/")[-1],
-				expected="test artifact path resolves at pin or DELETED recorded",
-				observed=f"disposition={entry['disposition']}; exists_at_pin={ok}",
-				disposition=entry["disposition"],
-				invocation_path="",
-				historical_verdict="REA_VERIFIED_PASS" if entry["disposition"] == "ACTIVE" else "HISTORICAL_PASS",
+				expected="test artifact disposition matches presence at B and wiring",
+				observed=observed,
+				disposition=disp,
+				invocation_path=entry.get("invocation", ""),
+				historical_verdict="REA_VERIFIED_PASS" if disp == "ACTIVE" else "HISTORICAL_PASS",
+				finding_id=find,
 			)
 		elif kind == "CI":
 			path = entry["path"]
@@ -136,19 +197,26 @@ def main() -> int:
 				verification_type="ci-wiring",
 			)
 		elif kind == "GATE":
+			glr = _gate_script_line(entry["name"])
+			gquote = f'"{entry["name"]}"'
+			find = f"FIND-WP06-{sid}" if entry["disposition"] == "WEAKENED" else ""
+			ci_note = ""
+			if entry["name"] == "check:links":
+				ci_note = "; CI=build.yml:49 pnpm check:links"
 			e = evidence_row(
 				evidence_id=f"EV-WP06-{args.shard_id}-{seq:05d}",
 				stable_id=sid,
 				source_commit=BASELINE_B,
 				source_ref=blob_source_ref(BASELINE_B, "package.json"),
 				evidence_path="package.json",
-				evidence_line_range="",
-				evidence_anchor_quote=entry["name"],
+				evidence_line_range=glr,
+				evidence_anchor_quote=gquote,
 				expected="package script maps to a CI or local invocation path",
-				observed=f"cmd={entry['command']}; disposition={entry['disposition']}",
+				observed=f"cmd={entry['command']}; disposition={entry['disposition']}{ci_note}",
 				disposition=entry["disposition"],
 				invocation_path=entry["command"],
 				verification_type="gate-script",
+				finding_id=find,
 			)
 		elif kind == "MERGE":
 			finding = ""
@@ -172,31 +240,49 @@ def main() -> int:
 				finding_id=finding,
 			)
 		elif kind == "REQ":
-			disp = entry["disposition"]
+			extra = build_req_row(entry, inv.cases, bodies)
 			e = evidence_row(
 				evidence_id=f"EV-WP06-{args.shard_id}-{seq:05d}",
 				stable_id=sid,
-				source_commit=BASELINE_B,
-				source_ref=issue_source_ref(),
-				evidence_path=entry["req_id"],
-				evidence_line_range="",
-				evidence_anchor_quote=entry["req_id"],
+				source_commit=extra["source_commit"],
+				source_ref=extra["source_ref"],
+				evidence_path=extra["evidence_path"],
+				evidence_line_range=extra["evidence_line_range"],
+				evidence_anchor_quote=extra["evidence_anchor_quote"],
+				requirement_id=extra["requirement_id"],
 				expected="requirement maps to verifying test assertion or explicit gap class",
-				observed=f"source={entry['source']}; mapping={entry['mapping']}; disposition={disp}",
-				disposition=disp,
-				invocation_path=entry["mapping"],
+				observed=extra["observed"],
+				disposition=extra["disposition"],
+				invocation_path=extra.get("mapped_test_case", ""),
 				verification_type="req-assertion",
-				finding_id=f"FIND-WP06-{sid}" if disp == "ASSERTION_GAP" else "",
+				finding_id=extra["finding_id"],
 			)
 		else:
+			prod = (os.environ.get("WP06_PRODUCER_COMMIT") or "").strip()
+			if len(prod) != 40:
+				prod = (
+					subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"])
+					.decode()
+					.strip()
+				)
+			val_rel = "docs/audit/retrospective-2026-12/wp-06/scripts/validate_handoff.py"
+			local = os.path.join(WP06_ROOT, "scripts", "validate_handoff.py")
+			if os.path.isfile(local):
+				vlines = open(local, encoding="utf-8").read().replace("\r\n", "\n").split("\n")
+			elif cat_file_ok(prod, val_rel):
+				vlines = file_lines(prod, val_rel)
+			else:
+				vlines = []
+			vlr = "2-2" if len(vlines) >= 2 else "1-1"
+			vquote = vlines[1].strip()[:120] if len(vlines) >= 2 else "validate_handoff.py"
 			e = evidence_row(
 				evidence_id=f"EV-WP06-{args.shard_id}-{seq:05d}",
 				stable_id=sid,
-				source_commit=BASELINE_B,
-				source_ref=issue_source_ref(),
-				evidence_path="scripts/validate_handoff.py",
-				evidence_line_range="",
-				evidence_anchor_quote=entry["target"],
+				source_commit=prod,
+				source_ref=blob_source_ref(prod, val_rel),
+				evidence_path=val_rel,
+				evidence_line_range=vlr,
+				evidence_anchor_quote=vquote,
 				expected="negative control target registered",
 				observed=entry["target"],
 				disposition="ACTIVE",

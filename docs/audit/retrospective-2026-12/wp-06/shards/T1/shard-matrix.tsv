@@ -1,11 +1,11 @@
 stable_id	disposition	invocation_path	verdict	evidence_id
 ART:0003	ACTIVE		VERIFIED	EV-WP06-T1-00001
 ART:0008	ACTIVE		VERIFIED	EV-WP06-T1-00002
-TC:0006	ACTIVE	pnpm check:links / pnpm test:links (build.yml Node 22)	VERIFIED	EV-WP06-T1-00003
-TC:0007	ACTIVE	pnpm check:links / pnpm test:links (build.yml Node 22)	VERIFIED	EV-WP06-T1-00004
-TC:0008	ACTIVE	pnpm check:links / pnpm test:links (build.yml Node 22)	VERIFIED	EV-WP06-T1-00005
-TC:0009	ACTIVE	pnpm check:links / pnpm test:links (build.yml Node 22)	VERIFIED	EV-WP06-T1-00006
-TC:0010	ACTIVE	pnpm check:links / pnpm test:links (build.yml Node 22)	VERIFIED	EV-WP06-T1-00007
+TC:0006	WEAKENED	local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only)	FINDING	EV-WP06-T1-00003
+TC:0007	WEAKENED	local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only)	FINDING	EV-WP06-T1-00004
+TC:0008	WEAKENED	local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only)	FINDING	EV-WP06-T1-00005
+TC:0009	WEAKENED	local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only)	FINDING	EV-WP06-T1-00006
+TC:0010	WEAKENED	local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only)	FINDING	EV-WP06-T1-00007
 TC:0033	ACTIVE	pnpm test:security (build.yml Node 22)	VERIFIED	EV-WP06-T1-00008
 TC:0034	ACTIVE	pnpm test:security (build.yml Node 22)	VERIFIED	EV-WP06-T1-00009
 TC:0035	ACTIVE	pnpm test:security (build.yml Node 22)	VERIFIED	EV-WP06-T1-00010

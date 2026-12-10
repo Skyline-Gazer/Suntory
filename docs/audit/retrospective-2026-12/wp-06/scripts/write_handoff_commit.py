@@ -13,22 +13,31 @@ from wp06_config import REPO_ROOT, REL_PREFIX, WP06_ROOT  # noqa: E402
 
 def main() -> int:
 	if len(sys.argv) != 2:
-		print("usage: write_handoff_commit.py <producer_commit_sha>")
+		print("usage: write_handoff_commit.py <receipt_commit_sha>")
 		return 2
-	p = sys.argv[1]
-	ms = blob_sha256(p, REL_PREFIX + "manifest.json")
-	es = blob_sha256(p, REL_PREFIX + "evidence.jsonl")
+	receipt = sys.argv[1].strip()
+	if len(receipt) != 40:
+		raise SystemExit("receipt_commit must be a 40-char SHA")
+	ms = blob_sha256(receipt, REL_PREFIX + "manifest.json")
+	es = blob_sha256(receipt, REL_PREFIX + "evidence.jsonl")
 	if not ms or not es:
-		raise SystemExit("digest missing at producer commit")
+		raise SystemExit("digest missing at receipt commit")
+	if (
+		subprocess.run(
+			["git", "-C", REPO_ROOT, "cat-file", "-e", f"{receipt}^{{commit}}"],
+			capture_output=True,
+		).returncode
+		!= 0
+	):
+		raise SystemExit("receipt commit does not resolve")
 	payload = {
 		"audit_wp": "REA-WP-06",
 		"audit_gate": "REA-G06",
-		"producer_output_commit": p,
+		"producer_output_commit": receipt,
 		"manifest_sha256": ms,
 		"evidence_sha256": es,
 	}
 	json.dump(payload, open(f"{WP06_ROOT}/handoff-commit.json", "w"), indent=2)
-	subprocess.check_call(["git", "-C", REPO_ROOT, "merge-base", "--is-ancestor", p, "HEAD"])
 	print("handoff-commit.json written")
 	return 0
 

@@ -33,33 +33,33 @@
   },
   "coverage_total": 1214,
   "disposition_counts": {
-    "ACTIVE": 165,
+    "ACTIVE": 154,
+    "WEAKENED": 12,
     "DELETED": 4,
-    "WEAKENED": 1,
-    "ASSERTION_GAP": 842,
-    "N/A_BY_DESIGN": 134,
-    "MAPPED": 68
+    "ASSERTION_GAP": 530,
+    "MAPPED": 27,
+    "N/A_BY_DESIGN": 487
   },
   "artifacts": [
     {
       "path": "evidence.jsonl",
-      "bytes": 923929,
-      "sha256": "c2fc4484b27c6debf4e5acc08bdd85d4b488689b78a6596e8bd0094f7b70f1a1"
+      "bytes": 1256677,
+      "sha256": "a6d514a23a8d5f4fb637907b04fb8e2327cd3d7f9e18df34b5ffab69c7a3884b"
     },
     {
       "path": "matrices/requirement-assertion-matrix.tsv",
-      "bytes": 66538,
-      "sha256": "a160e92ba84c4dc6b9c914f757a580d1c607339bbc2647cc8d7f3cefce90b6d2"
+      "bytes": 168402,
+      "sha256": "20aaa1853eb20a848ef6ef28271a6b25ab5c01fdd38129379ba49a5f98bfbc08"
     },
     {
       "path": "matrices/test-surface-matrix.tsv",
-      "bytes": 71366,
-      "sha256": "e339ed5f1ada02fc5cfc04a62239a4506473f7c0ce3e8c8fe58d63996bc14dd9"
+      "bytes": 64699,
+      "sha256": "e0c2f2c66b3c723ec123a745693434a6fab62db2c83f2391227b84b2d2ffd66c"
     },
     {
       "path": "registers/dispositions.jsonl",
-      "bytes": 252,
-      "sha256": "77fa1859d4606295fe3cede759b64534c15c411b1cf4f0ed10f353c925ac97d4"
+      "bytes": 253,
+      "sha256": "6330050910f2708b54f49de4f0cdbf7ed775afe3e03ae648b0606c67134484b3"
     },
     {
       "path": "registers/expected-ids.json",
@@ -68,8 +68,8 @@
     },
     {
       "path": "report.md",
-      "bytes": 739,
-      "sha256": "4cf01b086444b464f7c9e5d60c41e944b9786f8e5af562a0cca7f0aff171b4ec"
+      "bytes": 13803,
+      "sha256": "6e0b859f5df8d707a887268bce0b36b41470f2d7623d1e0b1e1b998247a5c3d0"
     },
     {
       "path": "runtime-facts.json",
@@ -77,14 +77,19 @@
       "sha256": "79f5fcf53be66bd71f1a00ee72326be91ef5fd02aedbc2a4c607e5de880b5f7b"
     },
     {
+      "path": "scripts/.gitignore",
+      "bytes": 18,
+      "sha256": "d958025fe3928d9ec40a2cd0b56e873c5f3ad4ca45be3d104583964cbcff26cb"
+    },
+    {
       "path": "scripts/finish.py",
-      "bytes": 3077,
-      "sha256": "31a16e00ce876550ab63a5e3812d3b9adb910b9a06359b26e47ea235c2e96ec6"
+      "bytes": 5723,
+      "sha256": "9fd782f445442beb4bfe61f8abed2435db8dea4784fd1b4aed327008c1300ce3"
     },
     {
       "path": "scripts/freeze_denominators.py",
-      "bytes": 3079,
-      "sha256": "c196989733cd99fd0cde992225ed798906e170e719889a0ef0f807ef43e6fc03"
+      "bytes": 1447,
+      "sha256": "8348c79a665fc29e48d51fb879170e314c63ccf54610f72d7d7548d4d301e6ff"
     },
     {
       "path": "scripts/git_evidence.py",
@@ -93,23 +98,28 @@
     },
     {
       "path": "scripts/inventory.py",
-      "bytes": 11685,
-      "sha256": "bbad70e04f7bd5a68504402b60c2e32c9d69fe957285adee4fe39cae3cbaf943"
+      "bytes": 12743,
+      "sha256": "9985506faf3bdb2d05a43fcd49d10ced9d697a866ce75ed286321fea227adfed"
     },
     {
       "path": "scripts/merge_shards.py",
-      "bytes": 4896,
-      "sha256": "e6a38fe7b40d55d00e058ae8ad245f0ff592a776198341bfeeae5191a95ad959"
+      "bytes": 7637,
+      "sha256": "f2f00cf18e70fcb2da18ef71eda337a5c97a8640dfb55bd47c6a48c6df6a9c52"
+    },
+    {
+      "path": "scripts/req_evidence.py",
+      "bytes": 7194,
+      "sha256": "d63665199403fc597aa305d5fb96b9c227074bfe46b4962e072c6e61adc3fdce"
     },
     {
       "path": "scripts/run_controls.py",
-      "bytes": 4050,
-      "sha256": "1da33a69904bb89dd03c1d941ff92cb71f5b90d1b07e31d1cf9951ea19e8db62"
+      "bytes": 5167,
+      "sha256": "394673435a023f8910b40c5e6e546fc5ae72613bb79e749857e42844e59ee604"
     },
     {
       "path": "scripts/run_shard.py",
-      "bytes": 7992,
-      "sha256": "04e4ba3f5d075854a96c75d8d221613b6c6ec130ad4c63bda0fc333cae9eb3e0"
+      "bytes": 10934,
+      "sha256": "9108259ce7cdd7039673d3e475e2ecaadb3b419727b88dfe5e0d1d3f4aba364d"
     },
     {
       "path": "scripts/tdd_transcript_util.py",
@@ -118,18 +128,18 @@
     },
     {
       "path": "scripts/validate_handoff.py",
-      "bytes": 4235,
-      "sha256": "0f863ae3ee9537382629eca692cae534e25b8bf6490deb82a36cfe1d9d2f6419"
+      "bytes": 10370,
+      "sha256": "841bc20b62d83ab996274b7d503019e3c4149a7511a02894af81225dafc4766f"
     },
     {
       "path": "scripts/wp06_config.py",
-      "bytes": 2624,
-      "sha256": "361e163fb8027b4acd84a8602883497c6c6e90dd6e72ceb4ac6d5eccda691f72"
+      "bytes": 3230,
+      "sha256": "0c455ffef25ce3b8da93f1908a2ef05da02d716f057f31ff7f15009bb0a953f7"
     },
     {
       "path": "scripts/write_handoff_commit.py",
-      "bytes": 1065,
-      "sha256": "302c120216c40a863e136bb75b32dc8c7c0bbb569022c6b25d353004379bc63c"
+      "bytes": 1287,
+      "sha256": "c7b70a767c353ae94c078834d1128b72e899166a48cdb013a7bfdcf5d753b048"
     },
     {
       "path": "scripts/write_tdd_transcript.py",
@@ -138,8 +148,8 @@
     },
     {
       "path": "shards/T1/shard-evidence.jsonl",
-      "bytes": 31453,
-      "sha256": "b763e71cf229d1a7652842fe5151eb1a61e98adb1dc347b771d3a44d3c36fcad"
+      "bytes": 32162,
+      "sha256": "e112e48da302d7e962800442405b89b648e0b45fca39551aa528d14a3353077e"
     },
     {
       "path": "shards/T1/shard-manifest.json",
@@ -148,13 +158,13 @@
     },
     {
       "path": "shards/T1/shard-matrix.tsv",
-      "bytes": 2624,
-      "sha256": "4ffa87b8fc01bac0d9c41723036ee1ed3f0aa76e5afea8f86312401b0ceb5a63"
+      "bytes": 2919,
+      "sha256": "a70d2ed1914e99079e3294fb1c608918ad99a2ff45d0524505f91b8020b9dfa6"
     },
     {
       "path": "shards/T2/shard-evidence.jsonl",
-      "bytes": 25512,
-      "sha256": "a39fac333420accfcf7a069ac340bf040350bae27c63f4b7811ebccc07fffcde"
+      "bytes": 25632,
+      "sha256": "cb30683c2ffcbc034475cb13f48995d0451c8428e665ce3d95d9588c3bbeabc7"
     },
     {
       "path": "shards/T2/shard-manifest.json",
@@ -168,8 +178,8 @@
     },
     {
       "path": "shards/T3/shard-evidence.jsonl",
-      "bytes": 44462,
-      "sha256": "beaf7b7319cd6381a57fabae3b5a45c4d8a821895fe1466a8f82a974ba6bfbae"
+      "bytes": 44636,
+      "sha256": "6ecbd2253ce95acea75cfc9f707a60866d07e7c939cdd917da7fd46a80255787"
     },
     {
       "path": "shards/T3/shard-manifest.json",
@@ -178,13 +188,13 @@
     },
     {
       "path": "shards/T3/shard-matrix.tsv",
-      "bytes": 4100,
-      "sha256": "f64f8a6a9d133aa26cb5fd40ccc7705e328482b9e1515c516e56ecb1bb84d200"
+      "bytes": 4262,
+      "sha256": "bff193626a0abe09752a6b2e301e2bd1f7cf7a318f4100de81ce10fdf2f10459"
     },
     {
       "path": "shards/T4/shard-evidence.jsonl",
-      "bytes": 53280,
-      "sha256": "3a2408e0ea9c88ea7f2ce6c14ea7205daa85581151fbfdae0ab9663e167933e7"
+      "bytes": 53438,
+      "sha256": "4a7d9a8b10deb2d2b6d29115bd7c688be12ffc8626d616fb6eb69c22c37d4305"
     },
     {
       "path": "shards/T4/shard-manifest.json",
@@ -193,13 +203,13 @@
     },
     {
       "path": "shards/T4/shard-matrix.tsv",
-      "bytes": 4939,
-      "sha256": "4024bdcfa4b91f8bdd89c201facc8baeb449c7faf448bc0a24ba6ae2eddaf9ee"
+      "bytes": 4937,
+      "sha256": "e2aa23ef4193b33ab8edafcf4bc480db1c3148e6e4c5730922c53e1f0d5ea565"
     },
     {
       "path": "shards/T5/shard-evidence.jsonl",
-      "bytes": 769222,
-      "sha256": "3cd06917279a7c9916124305f64682b95ab7d40b7ffd430f5a0788aa7b0a9c9c"
+      "bytes": 1100809,
+      "sha256": "5ef810965da734fccb3c5f2ae1c018763f735bee836ebe339580f4e2c3870d88"
     },
     {
       "path": "shards/T5/shard-manifest.json",
@@ -208,38 +218,39 @@
     },
     {
       "path": "shards/T5/shard-matrix.tsv",
-      "bytes": 57935,
-      "sha256": "f19b3409ae8b33da13b36144b06bc6578dc2fdf7c5fb64690ff0ea33f3ebf8ca"
+      "bytes": 50813,
+      "sha256": "a09534d860ce0a42fb5491ba793f21a43890d926bfe61513b1f4820d4996a524"
     }
   ],
   "shard_merge_receipts": [
     {
       "shard_id": "T1",
       "row_count": 32,
-      "digest": "b763e71cf229d1a7652842fe5151eb1a61e98adb1dc347b771d3a44d3c36fcad"
+      "digest": "e112e48da302d7e962800442405b89b648e0b45fca39551aa528d14a3353077e"
     },
     {
       "shard_id": "T2",
       "row_count": 26,
-      "digest": "a39fac333420accfcf7a069ac340bf040350bae27c63f4b7811ebccc07fffcde"
+      "digest": "cb30683c2ffcbc034475cb13f48995d0451c8428e665ce3d95d9588c3bbeabc7"
     },
     {
       "shard_id": "T3",
       "row_count": 44,
-      "digest": "beaf7b7319cd6381a57fabae3b5a45c4d8a821895fe1466a8f82a974ba6bfbae"
+      "digest": "6ecbd2253ce95acea75cfc9f707a60866d07e7c939cdd917da7fd46a80255787"
     },
     {
       "shard_id": "T4",
       "row_count": 65,
-      "digest": "3a2408e0ea9c88ea7f2ce6c14ea7205daa85581151fbfdae0ab9663e167933e7"
+      "digest": "4a7d9a8b10deb2d2b6d29115bd7c688be12ffc8626d616fb6eb69c22c37d4305"
     },
     {
       "shard_id": "T5",
       "row_count": 1047,
-      "digest": "3cd06917279a7c9916124305f64682b95ab7d40b7ffd430f5a0788aa7b0a9c9c"
+      "digest": "5ef810965da734fccb3c5f2ae1c018763f735bee836ebe339580f4e2c3870d88"
     }
   ],
   "principal_session": "orca_session_id:5cff98f0-6e8f-4521-9b27-d14bb8ced1de",
   "principal_model": "composer-2.5",
-  "output_commit_ref": "handoff-commit.json"
+  "verdict_semantics": "verdict=FINDING when finding_id is set (criterion not satisfied or unwired); verdict=VERIFIED when the row's disposition is accurately recorded with no finding_id.",
+  "findings_count": 547
 }

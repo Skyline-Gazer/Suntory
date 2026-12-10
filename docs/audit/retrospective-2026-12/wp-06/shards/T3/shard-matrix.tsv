@@ -1,17 +1,17 @@
 stable_id	disposition	invocation_path	verdict	evidence_id
 ART:0001	ACTIVE		VERIFIED	EV-WP06-T3-00001
-ART:0005	ACTIVE		VERIFIED	EV-WP06-T3-00002
+ART:0005	WEAKENED		FINDING	EV-WP06-T3-00002
 ART:0009	ACTIVE		VERIFIED	EV-WP06-T3-00003
 ART:0010	ACTIVE		VERIFIED	EV-WP06-T3-00004
 ART:0011	ACTIVE		VERIFIED	EV-WP06-T3-00005
 ART:0012	ACTIVE		VERIFIED	EV-WP06-T3-00006
-ART:0013	DELETED		VERIFIED	EV-WP06-T3-00007
+ART:0013	DELETED		FINDING	EV-WP06-T3-00007
 ART:0014	ACTIVE		VERIFIED	EV-WP06-T3-00008
-TC:0015	ACTIVE	local/CI-adjacent; not wired in build.yml (WEAKENED)	VERIFIED	EV-WP06-T3-00009
-TC:0016	ACTIVE	local/CI-adjacent; not wired in build.yml (WEAKENED)	VERIFIED	EV-WP06-T3-00010
-TC:0017	ACTIVE	local/CI-adjacent; not wired in build.yml (WEAKENED)	VERIFIED	EV-WP06-T3-00011
-TC:0018	ACTIVE	local/CI-adjacent; not wired in build.yml (WEAKENED)	VERIFIED	EV-WP06-T3-00012
-TC:0019	ACTIVE	local/CI-adjacent; not wired in build.yml (WEAKENED)	VERIFIED	EV-WP06-T3-00013
+TC:0015	WEAKENED	local: node --import tsx --test scripts/legacy-gallery-guard.test.mjs; CI: none at B	FINDING	EV-WP06-T3-00009
+TC:0016	WEAKENED	local: node --import tsx --test scripts/legacy-gallery-guard.test.mjs; CI: none at B	FINDING	EV-WP06-T3-00010
+TC:0017	WEAKENED	local: node --import tsx --test scripts/legacy-gallery-guard.test.mjs; CI: none at B	FINDING	EV-WP06-T3-00011
+TC:0018	WEAKENED	local: node --import tsx --test scripts/legacy-gallery-guard.test.mjs; CI: none at B	FINDING	EV-WP06-T3-00012
+TC:0019	WEAKENED	local: node --import tsx --test scripts/legacy-gallery-guard.test.mjs; CI: none at B	FINDING	EV-WP06-T3-00013
 TC:0058	ACTIVE	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00014
 TC:0059	ACTIVE	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00015
 TC:0060	ACTIVE	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00016
@@ -35,9 +35,9 @@ TC:0077	ACTIVE	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VE
 TC:0078	ACTIVE	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00034
 TC:0079	ACTIVE	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00035
 TC:0080	ACTIVE	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00036
-TC:0081	DELETED	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00037
-TC:0082	DELETED	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00038
-TC:0083	DELETED	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00039
+TC:0081	DELETED	pnpm exec playwright test (build.yml Node 22 after pnpm build)	FINDING	EV-WP06-T3-00037
+TC:0082	DELETED	pnpm exec playwright test (build.yml Node 22 after pnpm build)	FINDING	EV-WP06-T3-00038
+TC:0083	DELETED	pnpm exec playwright test (build.yml Node 22 after pnpm build)	FINDING	EV-WP06-T3-00039
 TC:0084	ACTIVE	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00040
 TC:0085	ACTIVE	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00041
 TC:0086	ACTIVE	pnpm exec playwright test (build.yml Node 22 after pnpm build)	VERIFIED	EV-WP06-T3-00042

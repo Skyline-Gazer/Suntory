@@ -95,6 +95,21 @@ def main() -> int:
 		)
 
 		copy_handoff(root)
+		manifest_path = os.path.join(root, "manifest.json")
+		manifest = json.load(open(manifest_path, encoding="utf-8"))
+		manifest["output_commit_ref"] = producer
+		json.dump(manifest, open(manifest_path, "w"), indent=2)
+		neg_manifest_commit = run_validate(root, producer)
+		controls.append(
+			{
+				"control_id": "NEG-manifest_no_commit_fields",
+				"expected_check": "manifest_no_commit_fields",
+				"observed_checks_failed": sorted(failure_checks(neg_manifest_commit)),
+				"pass": "manifest_no_commit_fields" in failure_checks(neg_manifest_commit),
+			}
+		)
+
+		copy_handoff(root)
 		open(os.path.join(root, "scripts", "_unlisted_probe.txt"), "w").write("probe\n")
 		neg_tree = run_validate(root, producer)
 		controls.append(
@@ -105,6 +120,21 @@ def main() -> int:
 				"pass": "manifest_tree_complete" in failure_checks(neg_tree),
 			}
 		)
+
+		handoff = os.path.join(root, "handoff-commit.json")
+		if os.path.isfile(handoff):
+			h = json.load(open(handoff, encoding="utf-8"))
+			h["manifest_sha256"] = "0" * 64
+			json.dump(h, open(handoff, "w"), indent=2)
+			neg_handoff = run_validate(root, producer)
+			controls.append(
+				{
+					"control_id": "NEG-handoff_digest_binding",
+					"expected_check": "handoff_digest_binding",
+					"observed_checks_failed": sorted(failure_checks(neg_handoff)),
+					"pass": "handoff_digest_binding" in failure_checks(neg_handoff),
+				}
+			)
 	finally:
 		shutil.rmtree(tmp, ignore_errors=True)
 

@@ -25,6 +25,19 @@ G04_EVIDENCE_SHA256 = "06c84831935d8470b1cc64d6ba80fbb0d3f9e2e0b768480871edd0b26
 G05_MANIFEST_SHA256 = "763b84ca3841b4212e50768d99a735a6180e336d7a0864d8ccecbc4bc8436785"
 G05_EVIDENCE_SHA256 = "72a1bf7137fde3d9f947dffc52be4dd93a401fd3c8848af80a6a2529967d747e"
 
+G02_PRODUCER = "84c2da120f4d99e2f43a620a73aab4758b87cf89"
+G03_PRODUCER = "b45d7d97a7c328ffae2cbf6e3556ed2092a70de8"
+G04_PRODUCER = "67fe268ea7a8e56d4441db0a2ea15e88f3169e87"
+
+WP02_REGISTER = "docs/audit/retrospective-2026-12/wp-02/matrices/01-feature-register.tsv"
+WP03_EVIDENCE = "docs/audit/retrospective-2026-12/wp-03/evidence.jsonl"
+WP04_EVIDENCE = "docs/audit/retrospective-2026-12/wp-04/evidence.jsonl"
+
+VERDICT_SEMANTICS = (
+	"verdict=FINDING when finding_id is set (criterion not satisfied or unwired); "
+	"verdict=VERIFIED when the row's disposition is accurately recorded with no finding_id."
+)
+
 WP01_PRODUCT_COMMITS = os.path.join(
 	REPO_ROOT,
 	"docs/audit/retrospective-2026-12/wp-01/evidence/git-canonical/sets/product.txt",

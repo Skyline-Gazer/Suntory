@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from git_evidence import write_tsv_lf  # noqa: E402
 from wp06_config import (  # noqa: E402
+	VERDICT_SEMANTICS,
 	BASELINE_B,
 	BASELINE_TREE,
 	CUTOFF_UTC,
@@ -56,6 +57,7 @@ def main() -> int:
 		expected.update(fam["ids"])
 
 	all_ev: list[dict] = []
+	ordered_ev: list[dict] = []
 	all_matrix: list[list[str]] = []
 	findings = []
 	merge_receipts = []
@@ -64,6 +66,8 @@ def main() -> int:
 	for shard_id, ids in sorted(reg["shard_assignments"].items()):
 		sdir = os.path.join(WP06_ROOT, "shards", shard_id)
 		ev = load_jsonl(os.path.join(sdir, "shard-evidence.jsonl"))
+		ev_sorted = sorted(ev, key=lambda x: x["evidence_id"])
+		ordered_ev.extend(ev_sorted)
 		all_ev.extend(ev)
 		for line in open(os.path.join(sdir, "shard-matrix.tsv"), encoding="utf-8"):
 			if line.startswith("stable_id"):
@@ -96,8 +100,34 @@ def main() -> int:
 
 	ev_path = os.path.join(WP06_ROOT, "evidence.jsonl")
 	with open(ev_path, "w", encoding="utf-8") as f:
-		for e in sorted(all_ev, key=lambda x: x["stable_id"]):
+		for e in ordered_ev:
 			f.write(json.dumps(e, ensure_ascii=False) + "\n")
+
+	req_rows = [e for e in all_ev if e["stable_id"].startswith("RA:")]
+	write_tsv_lf(
+		os.path.join(WP06_ROOT, "matrices", "requirement-assertion-matrix.tsv"),
+		[
+			"stable_id",
+			"requirement_id",
+			"disposition",
+			"verdict",
+			"mapped_test_case",
+			"evidence_path",
+			"evidence_id",
+		],
+		[
+			[
+				e["stable_id"],
+				e.get("requirement_id", ""),
+				e.get("disposition", ""),
+				e.get("verdict", ""),
+				e.get("invocation_path", ""),
+				e.get("evidence_path", ""),
+				e["evidence_id"],
+			]
+			for e in sorted(req_rows, key=lambda x: x["stable_id"])
+		],
+	)
 
 	write_tsv_lf(
 		os.path.join(WP06_ROOT, "matrices", "test-surface-matrix.tsv"),
@@ -155,9 +185,65 @@ def main() -> int:
 		"shard_merge_receipts": merge_receipts,
 		"principal_session": ORCA_SESSION,
 		"principal_model": PRINCIPAL_MODEL,
-		"output_commit_ref": "handoff-commit.json",
+		"verdict_semantics": VERDICT_SEMANTICS,
+		"findings_count": len(findings),
 	}
 	json.dump(manifest, open(os.path.join(WP06_ROOT, "manifest.json"), "w"), indent=2)
+
+	findings_lines = []
+	for e in sorted(all_ev, key=lambda x: x["stable_id"]):
+		if e.get("finding_id"):
+			findings_lines.append(
+				f"| {e['finding_id']} | {e['stable_id']} | {e.get('disposition','')} | "
+				f"{e['evidence_id']} | unwired/deleted/gap | REA-WP-06 |"
+			)
+	report = f"""# REA-WP-06 — Audit-05 test contracts (remediation r1)
+
+## Coverage
+
+Total rows: {reg['total_coverage_rows']}
+
+| Family | Denominator |
+| --- | ---: |
+"""
+	for k, v in reg["denominator_families"].items():
+		report += f"| {k} | {v} |\n"
+	report += f"""
+## Disposition summary
+
+| Disposition | Count |
+| --- | ---: |
+"""
+	for k in sorted(dispositions):
+		report += f"| {k} | {dispositions[k]} |\n"
+	report += f"""
+## Verdict semantics
+
+{VERDICT_SEMANTICS}
+
+## Findings (OD-09 record only)
+
+| finding_id | stable_id | disposition | evidence_id | severity | proposed_repair |
+| --- | --- | --- | --- | --- | --- |
+"""
+	report += "\n".join(findings_lines[:120])
+	if len(findings_lines) > 120:
+		report += f"\n\n… and {len(findings_lines) - 120} additional finding rows; see evidence.jsonl.\n"
+	report += """
+### Named findings
+
+- **FIND-WP06-ART:0005 / TC:0015–0019** — `legacy-gallery-guard.test.mjs` exists at B but has no CI or package script invocation (WEAKENED).
+- **FIND-WP06-TC:0006–0010** — `check-doc-links.test.mjs` is only reachable via `pnpm test:links`; CI runs `check:links` script, not the test module (WEAKENED).
+- **FIND-WP06-ART:0013 / TC:0081–0083** — `EncryptedSurfaces.spec.ts` deleted before B; last seen at pinned historical commit.
+- **Merge-tree** — rows with `finding_id` where PR CI ran on `pull_request` head only (see MERGE:\\* evidence).
+
+## Limitations
+
+- G03/G04 receipt requirements without product-level assertions remain ASSERTION_GAP or N/A_BY_DESIGN; mapping uses literal test/receipt anchors only.
+- Historical CI success is HISTORICAL_PASS event evidence only (OD-07).
+- Independent QA owns gate verdict.
+"""
+	open(os.path.join(WP06_ROOT, "report.md"), "w", encoding="utf-8").write(report)
 	print(f"merged {len(all_ev)} evidence rows")
 	return 0
 

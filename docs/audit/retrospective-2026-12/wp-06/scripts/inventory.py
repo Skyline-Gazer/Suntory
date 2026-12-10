@@ -50,6 +50,9 @@ L5_LATE = {
 	"playwright.config.ts",
 }
 
+LEGACY_GALLERY = "scripts/legacy-gallery-guard.test.mjs"
+CHECK_LINKS_TEST = "scripts/check-doc-links.test.mjs"
+
 
 @dataclass
 class TestCase:
@@ -177,12 +180,17 @@ def _invocation_for_path(path: str) -> str:
 		return "pnpm exec playwright test (build.yml Node 22 after pnpm build)"
 	mapping = {
 		"scripts/security-regressions.test.mjs": "pnpm test:security (build.yml Node 22)",
-		"scripts/check-doc-links.test.mjs": "pnpm check:links / pnpm test:links (build.yml Node 22)",
+		"scripts/check-doc-links.test.mjs": (
+			"local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links "
+			"(check-doc-links.mjs script only)"
+		),
 		"scripts/plantuml-boundary.test.mjs": "build.yml run_package_tests WP-02",
 		"scripts/config-defaults.test.mjs": "build.yml run_package_tests WP-03",
 		"scripts/base-path.test.mjs": "build.yml run_package_tests WP-04 + BASE_URL=/blog/ build",
 		"scripts/quarantine-safety.test.mjs": "build.yml run_package_tests WP-10",
-		"scripts/legacy-gallery-guard.test.mjs": "local/CI-adjacent; not wired in build.yml (WEAKENED)",
+		"scripts/legacy-gallery-guard.test.mjs": (
+			"local: node --import tsx --test scripts/legacy-gallery-guard.test.mjs; CI: none at B"
+		),
 	}
 	return mapping.get(path, "package.json script or manual node --test")
 
@@ -240,14 +248,21 @@ def discover_gate_scripts() -> list[dict]:
 		scripts.append((m.group(1), m.group(2), m.start()))
 	rows: list[dict] = []
 	for i, (name, cmd, _pos) in enumerate(scripts, start=1):
-		wired = name in ("test:security", "test:links", "test:code-groups") or "playwright" in cmd
+		if name == "check:links":
+			disp = "ACTIVE"
+		elif name in ("test:security", "test:code-groups") or "playwright" in cmd:
+			disp = "ACTIVE"
+		elif name == "test:links":
+			disp = "WEAKENED"
+		else:
+			disp = "WEAKENED"
 		rows.append(
 			{
 				"stable_id": f"GATE:{i:03d}",
 				"path": "package.json",
 				"name": name,
 				"command": cmd,
-				"disposition": "ACTIVE" if wired else "WEAKENED",
+				"disposition": disp,
 				"shard": "T4",
 			}
 		)
@@ -399,11 +414,32 @@ def discover_controls() -> list[dict]:
 	]
 
 
+def _apply_disposition_overrides(inv: Inventory) -> None:
+	for art in inv.artifacts:
+		if art["path"] == LEGACY_GALLERY:
+			art["disposition"] = "WEAKENED"
+		if art["disposition"] == "DELETED":
+			art["judgment_commit"] = BASELINE_B
+			art["last_seen_commit"] = art["pin_sha"]
+	for tc in inv.cases:
+		if tc.path == LEGACY_GALLERY:
+			tc.disposition = "WEAKENED"
+			tc.invocation = (
+				"local: node --import tsx --test scripts/legacy-gallery-guard.test.mjs; CI: none at B"
+			)
+		if tc.path == CHECK_LINKS_TEST:
+			tc.disposition = "WEAKENED"
+		art = next((a for a in inv.artifacts if a["path"] == tc.path), None)
+		if art and art.get("disposition") == "DELETED":
+			tc.disposition = "DELETED"
+
+
 def build_inventory() -> Inventory:
 	commits = open(WP01_PRODUCT_COMMITS, encoding="utf-8").read().splitlines()
 	inv = Inventory()
 	inv.artifacts = discover_artifacts(commits)
 	inv.cases = discover_cases(inv.artifacts)
+	_apply_disposition_overrides(inv)
 	inv.ci_steps = discover_ci_steps()
 	inv.gate_scripts = discover_gate_scripts()
 	inv.merge_rows = discover_merge_rows()
