@@ -32,6 +32,7 @@ MANIFEST_EXCLUSIONS = {
 	"manifest.json",
 	"handoff-commit.json",
 	"qa-receipt.json",
+	"qa-receipt-v2.json",
 	"validation.json",
 }
 

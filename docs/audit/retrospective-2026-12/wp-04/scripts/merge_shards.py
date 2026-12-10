@@ -38,6 +38,7 @@ MANIFEST_EXCLUSIONS = {
 	"manifest.json": "manifest self-hash excluded per OD-08",
 	"handoff-commit.json": "written only on Z/Z2 child commit",
 	"qa-receipt.json": "Independent QA verdict only",
+	"qa-receipt-v2.json": "Independent QA verdict (supersedes prior receipt)",
 	"validation.json": "validator output; listed in exclusions with rationale",
 }
 

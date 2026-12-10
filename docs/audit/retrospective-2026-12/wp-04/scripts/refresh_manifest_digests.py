@@ -12,7 +12,13 @@ from git_evidence import blob_sha256  # noqa: E402
 from wp04_config import REPO_ROOT, WP04_ROOT  # noqa: E402
 
 REL_PREFIX = "docs/audit/retrospective-2026-12/wp-04/"
-EXCL = {"manifest.json", "handoff-commit.json", "qa-receipt.json", "validation.json"}
+EXCL = {
+	"manifest.json",
+	"handoff-commit.json",
+	"qa-receipt.json",
+	"qa-receipt-v2.json",
+	"validation.json",
+}
 
 
 def list_files() -> list[str]:
