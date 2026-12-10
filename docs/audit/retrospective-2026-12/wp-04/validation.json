@@ -2391,6 +2391,21 @@
       "message": "listed=49 total=49"
     },
     {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "validation/controls-results.json manifest=5ef4b2a39d0f blob=06a3252cd7a6"
+    },
+    {
+      "check": "manifest_exclusion_qa-receipt.json",
+      "ok": true,
+      "message": "Independent QA verdict only"
+    },
+    {
+      "check": "manifest_exclusion_manifest.json",
+      "ok": true,
+      "message": "manifest self-hash excluded per OD-08"
+    },
+    {
       "check": "manifest_exclusion_qa-receipt-v2.json",
       "ok": true,
       "message": "Independent QA verdict (supersedes prior"
@@ -2401,24 +2416,19 @@
       "message": "validator output; listed in exclusions w"
     },
     {
-      "check": "manifest_exclusion_manifest.json",
-      "ok": true,
-      "message": "manifest self-hash excluded per OD-08"
-    },
-    {
       "check": "manifest_exclusion_handoff-commit.json",
       "ok": true,
       "message": "written only on Z/Z2 child commit"
-    },
-    {
-      "check": "manifest_exclusion_qa-receipt.json",
-      "ok": true,
-      "message": "Independent QA verdict only"
     }
   ],
-  "failures": [],
-  "ok": true,
-  "failure_count": 0,
+  "failures": [
+    {
+      "check": "manifest_digest_match",
+      "message": "validation/controls-results.json manifest=5ef4b2a39d0f blob=06a3252cd7a6"
+    }
+  ],
+  "ok": false,
+  "failure_count": 1,
   "summary": {
     "verified": 658,
     "unverified": 1,
