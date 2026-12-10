@@ -106,6 +106,43 @@ def main() -> int:
 		)
 
 		copy_handoff(root)
+		src_handoff = os.path.join(WP04_ROOT, "handoff-commit.json")
+		dest_handoff = os.path.join(root, "handoff-commit.json")
+		if os.path.isfile(src_handoff):
+			shutil.copy2(src_handoff, dest_handoff)
+		else:
+			json.dump(
+				{
+					"handoff_version": "1.0.0",
+					"audit_wp": "REA-WP-04",
+					"audit_gate": "REA-G04",
+					"producer_output_commit": producer,
+					"manifest_sha256": "0" * 64,
+					"evidence_jsonl_sha256": "0" * 64,
+				},
+				open(dest_handoff, "w"),
+				indent=2,
+			)
+			open(dest_handoff, "a").write("\n")
+		h = json.load(open(dest_handoff, encoding="utf-8"))
+		h["producer_output_commit"] = "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+		h["manifest_sha256"] = "0" * 64
+		h["evidence_jsonl_sha256"] = "0" * 64
+		with open(dest_handoff, "w", encoding="utf-8") as f:
+			json.dump(h, f, indent=2)
+			f.write("\n")
+		neg5 = run_validate(root, producer)
+		obs5 = failure_checks(neg5)
+		controls.append(
+			{
+				"control_id": "NEG-handoff_producer_match",
+				"expected_check": "handoff_producer_match",
+				"observed_checks_failed": sorted(obs5),
+				"pass": "handoff_producer_match" in obs5,
+			}
+		)
+
+		copy_handoff(root)
 		rows = [json.loads(l) for l in open(os.path.join(root, "evidence.jsonl")) if l.strip()]
 		target = next(r for r in rows if r.get("verification_status") == "VERIFIED" and r.get("evidence_path"))
 		target["evidence_anchor_quote"] = "THIS_QUOTE_DOES_NOT_EXIST_IN_FILE"

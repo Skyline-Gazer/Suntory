@@ -169,14 +169,54 @@ def validate(root: str, git_commit: str | None) -> dict:
 	handoff_path = os.path.join(root, "handoff-commit.json")
 	if os.path.isfile(handoff_path):
 		h = json.load(open(handoff_path, encoding="utf-8"))
-		if h.get("producer_output_commit") == git_commit:
-			ok(result, "handoff_producer_match", git_commit)
+		producer_named = (h.get("producer_output_commit") or "").strip()
+		if not re.match(r"^[0-9a-f]{40}$", producer_named):
+			fail(result, "handoff_producer_match", f"invalid producer_output_commit: {producer_named!r}")
 		else:
-			ok(
-				result,
-				"handoff_stale_pending_z2",
-				f"legacy handoff names {h.get('producer_output_commit')}",
-			)
+			try:
+				subprocess.check_call(
+					["git", "-C", REPO_ROOT, "merge-base", "--is-ancestor", producer_named, git_commit],
+					stderr=subprocess.DEVNULL,
+					stdout=subprocess.DEVNULL,
+				)
+			except subprocess.CalledProcessError:
+				fail(result, "handoff_producer_match", f"producer {producer_named} not ancestor of {git_commit}")
+			else:
+				diff_names = (
+					subprocess.check_output(
+						["git", "-C", REPO_ROOT, "diff", "--name-only", f"{producer_named}..{git_commit}"],
+						stderr=subprocess.DEVNULL,
+					)
+					.decode()
+					.strip()
+					.splitlines()
+				)
+				expected_diff = {f"{REL_PREFIX}handoff-commit.json"}
+				if set(diff_names) != expected_diff:
+					fail(
+						result,
+						"handoff_producer_match",
+						f"diff {producer_named}..{git_commit}={diff_names!r} expected {sorted(expected_diff)}",
+					)
+				else:
+					manifest_blob = blob_sha256(git_commit, f"{REL_PREFIX}manifest.json")
+					evidence_blob = blob_sha256(git_commit, f"{REL_PREFIX}evidence.jsonl")
+					manifest_handoff = h.get("manifest_sha256") or ""
+					evidence_handoff = h.get("evidence_jsonl_sha256") or ""
+					if not manifest_blob or manifest_handoff != manifest_blob:
+						fail(
+							result,
+							"handoff_producer_match",
+							f"manifest_sha256 mismatch handoff={manifest_handoff[:12]} blob={manifest_blob[:12] if manifest_blob else None}",
+						)
+					elif not evidence_blob or evidence_handoff != evidence_blob:
+						fail(
+							result,
+							"handoff_producer_match",
+							f"evidence_jsonl_sha256 mismatch handoff={evidence_handoff[:12]} blob={evidence_blob[:12] if evidence_blob else None}",
+						)
+					else:
+						ok(result, "handoff_producer_match", producer_named)
 
 	result["ok"] = len(result["failures"]) == 0
 	result["failure_count"] = len(result["failures"])
