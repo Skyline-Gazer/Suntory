@@ -1,0 +1,318 @@
+{
+  "receipt_version": "6.0.0",
+  "receipt_type": "independent_qa_verdict",
+  "receipt_supersedes": {
+    "e9eff46f7a598ce63c5990b5ceb5f31a4e47d00c": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v5.json",
+    "ed04472f63f8089865bcf9ac13ff7e6bce38277b": "docs/audit/retrospective-2026-12/wp-04/qa-receipt.json",
+    "ffb49c6d650555f2eac7495d4d3e6178bcca2caf": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v2.json",
+    "e3be2139a35b9d0b9a8b436f2331363267fd1fe7": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v3.json",
+    "note": "Receipt-only correction of qa-receipt-v5 typographic fields; qa-receipt-v5 commit e9eff46f7 remains immutable in history. Round-3 verdict and checks A–M unchanged."
+  },
+  "audit_wp": "REA-WP-04",
+  "audit_gate": "REA-G04",
+  "qa_round": 3,
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "verdict_basis": "At Z8 (producer P8'=67fe268ea7a8e56d4441db0a2ea15e88f3169e87), round-3 scope verifies the P8' remediation that qa-receipt-v4 required: §14 transcript reproduces RED 32/515 and GREEN 484/484, capture_tdd.py is a fixed point, transcript_matches_validator fails on deliberate drift, and controls are 9/9 including NEG-tdd_transcript_current. validate_handoff.py at Z8 is unchanged vs 4211afd23; diff vs Z7 tightens handoff/manifest_tree_complete for RED materialisation without removing check names at P8'. Substantive evidence at P8' matches Z7 (manifest evidence_jsonl_sha256 06c84831935d8470b1cc64d6ba80fbb0d3f9e2e0b768480871edd0b2685b6ace); mechanical validate_handoff ok with 658 VERIFIED / 1 UNVERIFIED (CROSS:G03-210-UNVERIFIED-PRESERVED). No recoverable OD-04 class-(c) defect at Z8; PASS_WITH_LIMITATIONS applies only to inherited G03 upstream UNVERIFIED preservation, not audit-process FAIL.",
+  "gate_decision": {
+    "result": "AUDIT_COMPLETE_WITH_LIMITATIONS",
+    "g04_postcondition": "All 36 Round 2 WPs, 13 L5 units, 9 external gates, 106 DAG edges, 42 successor-delta rows and 12 cross-stage checks are dispositioned in evidence.jsonl with bidirectional mapping; 658 rows have resolvable anchors at source_commit. Postcondition met for WP-04 audit scope with one explicit cross-stage UNVERIFIED row (upstream G03 210 preservation).",
+    "downstream_dispatch": "G04 audit-process admission permitted under REA-OD-02; product acceptance not implied.",
+    "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-04/qa-receipt-v5.json authored"
+  },
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "g04_base_commit": "6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+    "producer_output_commit": "67fe268ea7a8e56d4441db0a2ea15e88f3169e87",
+    "handoff_tip_commit": "540ba9396c0c6dd2af5fd39a68948a5c55b23155",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "manifest_sha256": "25b7b3eaa314748192c34d3b664d6f87bc38082d8e4983c9bbe58dc1b759fdf9",
+    "evidence_sha256": "06c84831935d8470b1cc64d6ba80fbb0d3f9e2e0b768480871edd0b2685b6ace",
+    "prior_qa_receipt_commits": [
+      "ed04472f63f8089865bcf9ac13ff7e6bce38277b",
+      "ffb49c6d650555f2eac7495d4d3e6178bcca2caf",
+      "e3be2139a35b9d0b9a8b436f2331363267fd1fe7"
+    ],
+    "qa_v4_correction_in_history": "qa-receipt-v4 remains in ancestry; superseded for G04 admission by this receipt"
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-OD-01)",
+    "principal_session_id": "orca_session_id:36f9730a-e55c-40c2-bed0-59a2b3906c5d",
+    "task_id": "task_236d4ddb19b9",
+    "dispatch_id": "ctx_928d3c39f9a9",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "model_verification": {
+      "command": "cursor-agent --version",
+      "exit_code": 0,
+      "result": "2026.12.04-3564be9; Orca dispatch preamble harness cursor model composer-2.5"
+    },
+    "qa_worktree": "/home/ian/workspace/rea/rea-wp-04-qa3",
+    "scratch": "/home/ian/workspace/rea/rea-wp-04-qa3-scratch",
+    "subagents_used": 0
+  },
+  "independence": {
+    "producer_principal_session_id": "orca_session_id:872d6dee-0836-4092-bdf9-3ae4cd91fe34",
+    "prior_qa_principal_sessions": [
+      "orca_session_id:9b93b449-1df1-4278-982c-e67403117269",
+      "orca_session_id:083ead4d-6f70-4b0e-a5d9-b7aa4af2c0e2"
+    ],
+    "overlap": "none",
+    "statement": "Fresh principal QA session; not the producing principal or any producing subagent; not prior round-1/round-2 QA principal sessions."
+  },
+  "coverage_counts": {
+    "expected_stable_ids": 659,
+    "evidence_rows": 659,
+    "unique_stable_ids": 659,
+    "verification_status": {
+      "VERIFIED": 658,
+      "UNVERIFIED": 1,
+      "CONTRADICTED": 0
+    },
+    "denominators": {
+      "ROUND2_WP": 36,
+      "EXTERNAL_GATE": 9,
+      "DAG_EDGE": 106,
+      "L5_UNIT": 13,
+      "SUCCESSOR_DELTA": 42,
+      "CROSS_STAGE_CHECK": 12
+    },
+    "gap_classes_in_report": {
+      "SUCCESSOR_WITHOUT_AUTHORITY": 0,
+      "REQ_WITHOUT_WP": 0,
+      "GATE_WITHOUT_REQ": 0,
+      "WP_WITHOUT_REQ": 0,
+      "EDGE_DANGLING": 0,
+      "EDGE_CONTRADICTS_PLAN": 0,
+      "SCOPE_OVERLAP": 0,
+      "SUPERSEDED_WITHOUT_RECORD": 0
+    }
+  },
+  "tdd_round3_verification": {
+    "classification": "NOT_VERIFIED_ORDER",
+    "capture_revision": "4211afd23ae2f98cf4e781dfcc680d58f6fb3263",
+    "red_reproduced": {
+      "ok": false,
+      "failures": 32,
+      "checks": 515
+    },
+    "green_at_z8": {
+      "ok": true,
+      "failures": 0,
+      "checks": 484
+    },
+    "capture_tdd_fixed_point": true,
+    "matcher_rejects_stale_transcript": true,
+    "validate_handoff_unchanged_vs_4211afd23": true
+  },
+  "validator_z7_z8_check_parity": {
+    "git_commit_compared": "67fe268ea7a8e56d4441db0a2ea15e88f3169e87",
+    "check_tuples_removed_at_z8_script": 0,
+    "note": "Z7 script at P8' fails handoff_producer_match on disk handoff vs empty producer diff; Z8 script passes without dropping named checks — RED archive handoff exclusion, not assertion deletion."
+  },
+  "contract_field_sample_25": [
+    {
+      "stable_id": "L5-WP-CF:L5-WP-02:negative_controls",
+      "named_field": "negative_controls",
+      "quote_evidence_of": "Negative Controls bullet (L5 spec)"
+    },
+    {
+      "stable_id": "L5-WP-CF:L5-WP-04:independent_qa",
+      "named_field": "independent_qa",
+      "quote_evidence_of": "Independent QA Criteria bullet at line 140"
+    },
+    {
+      "stable_id": "L5-WP-CF:L5-WP-07:negative_controls",
+      "named_field": "negative_controls",
+      "quote_evidence_of": "Negative Controls bullet at line 208"
+    },
+    {
+      "stable_id": "L5-WP-CF:L5-WP-10:negative_controls",
+      "named_field": "negative_controls",
+      "quote_evidence_of": "Negative Controls bullet at line 274"
+    },
+    {
+      "stable_id": "L5-WP-CF:L5-WP-01:wp_gate",
+      "named_field": "wp_gate",
+      "quote_evidence_of": "Package matrix CONFIRMED status line"
+    },
+    {
+      "stable_id": "R2-WP-CF:B2-W2-CANDIDATE-INTEGRATE:wp_gate",
+      "named_field": "wp_gate",
+      "quote_evidence_of": "Prerequisites & dependency type bullet"
+    },
+    {
+      "stable_id": "R2-WP-CF:B2-W3-QPKG-QUAL:acceptance_criteria",
+      "named_field": "acceptance_criteria",
+      "quote_evidence_of": "Acceptance criteria bullet"
+    },
+    {
+      "stable_id": "R2-WP-CF:B2-W0-ERRATA:independent_qa",
+      "named_field": "independent_qa",
+      "quote_evidence_of": "Independent Reviewer requirements bullet"
+    },
+    {
+      "stable_id": "L5-WP-CF:L5-WP-05:write_scope",
+      "named_field": "write_scope",
+      "quote_evidence_of": "Single-Writer Scope bullet"
+    },
+    {
+      "stable_id": "L5-WP-CF:L5-WP-06:wp_gate",
+      "named_field": "wp_gate",
+      "quote_evidence_of": "Package matrix CONFIRMED line"
+    },
+    {
+      "stable_id": "L5-WP-CF:L5-WP-11C:tdd",
+      "named_field": "tdd",
+      "quote_evidence_of": "TDD RED→GREEN bullet"
+    },
+    {
+      "stable_id": "R2-WP-CF:B2-W4-SP09-BASE:independent_qa",
+      "named_field": "independent_qa",
+      "quote_evidence_of": "Independent Reviewer requirements bullet"
+    },
+    {
+      "stable_id": "R2-WP-CF:B2-W4-SP11:negative_controls",
+      "named_field": "negative_controls",
+      "quote_evidence_of": "Negative tests bullet"
+    },
+    {
+      "stable_id": "SUCC:REA-OD-05",
+      "named_field": "successor_authority",
+      "quote_evidence_of": "Issue #115 body line authorizing OD-05/06 joint paragraph"
+    },
+    {
+      "stable_id": "SUCC:REA-OD-06",
+      "named_field": "successor_authority",
+      "quote_evidence_of": "Same joint OD-05/06 paragraph; judged separately per contract"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-CROSS-G03-PRESERVE-001",
+      "severity": "INFO",
+      "classification": "VERIFIED_UNAVAILABLE_inherited_upstream",
+      "summary": "CROSS:G03-210-UNVERIFIED-PRESERVED remains UNVERIFIED by design.",
+      "evidence_ids": ["EV-WP04-CROSS-0011"],
+      "g04_acceptance_impact": "limits product acceptance only; does not block G04 audit-process admission"
+    }
+  ],
+  "checks": [
+    {
+      "id": "A",
+      "name": "chain_and_scope",
+      "command": "git rev-parse HEAD; git rev-parse HEAD^; git ls-remote origin audit/rea-2026-12; git merge-base --is-ancestor 6de9a1df2/ed04472f6/ffb49c6d6 HEAD; git diff --name-only 6de9a1df2..HEAD",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "HEAD=Z8=540ba9396; origin tip matches; parent P8'=67fe268ea7a8e56d4441db0a2ea15e88f3169e87; handoff-commit.json names P8' with matching digests; 6de9a1df2..HEAD touches only wp-04/; prior tips and QA receipts are ancestors."
+    },
+    {
+      "id": "B",
+      "name": "digests_committed_blobs",
+      "command": "python3 docs/audit/retrospective-2026-12/wp-04/scripts/refresh_manifest_digests.py --check",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "ok true, 49 artifacts; handoff manifest_sha256 and evidence_jsonl_sha256 match git show Z8: blobs."
+    },
+    {
+      "id": "C",
+      "name": "coverage_reconciliation",
+      "command": "python3 docs/audit/retrospective-2026-12/wp-04/scripts/merge_shards.py --check",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "659 rows; shard merge matches evidence.jsonl; manifest denominators 36/9/106/13/42/12."
+    },
+    {
+      "id": "D",
+      "name": "evidence_substance_full_scan",
+      "command": "python3 validate_handoff.py --git-commit 540ba9396c0c6dd2af5fd39a68948a5c55b23155 --json-out $TMPDIR/green.json",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "ok=true failures=0 checks=484; anchor_in_range and cf_field_label_match for all L5/R2 CF rows."
+    },
+    {
+      "id": "E",
+      "name": "substantive_disposition",
+      "command": "Independent read of 13 L5-WP:* unit rows + 12 ROUND2:* WP rows; CF sample cross-check at pinned commits",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "No judgment contradicted by quoted text on inspected units; P5–P7 remediation classes remain valid on unchanged evidence.jsonl."
+    },
+    {
+      "id": "F",
+      "name": "bidirectional_mapping_gap_classes",
+      "command": "report.md gap table vs evidence gap_class fields",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "SUCCESSOR_WITHOUT_AUTHORITY=0; FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY withdrawn; registers/findings-register.jsonl empty."
+    },
+    {
+      "id": "G",
+      "name": "findings_and_limitations",
+      "command": "wc -l registers/findings-register.jsonl; UNVERIFIED row review",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "Single UNVERIFIED CROSS:G03-210-UNVERIFIED-PRESERVED explained in report; no orphan finding IDs."
+    },
+    {
+      "id": "H",
+      "name": "successor_extraction",
+      "command": "python3 extract_issue_115_body.py; gz decompress byte compare",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "output_sha256 23498e58ebf1d433d53f6fab57382131582babf185589543db1dbad35df1bf32; body matches issue #115 gz text with only acceptable single trailing newline on md file."
+    },
+    {
+      "id": "I",
+      "name": "validator_and_controls",
+      "command": "TMPDIR=rea-wp-04-qa3-scratch python3 scripts/run_controls.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "control_count=9 all_pass=true; NEG-tdd_transcript_current detects patched transcript; cf_field_label map covers CONTRACT_FIELDS."
+    },
+    {
+      "id": "J",
+      "name": "tdd_section_14",
+      "command": "capture_tdd.py x2; RED git archive 4211afd23; GREEN at Z8; transcript_matches_validator",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "RED 32/515; GREEN 484/0; fixed point; stale transcript rejected; NOT_VERIFIED_ORDER."
+    },
+    {
+      "id": "K",
+      "name": "od10_shard_contract",
+      "command": "Read shards/subagent-execution.json and manifest shards[]",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "Five shards with disjoint IDs, recorded subagent UUIDs/models, merge --check ok."
+    },
+    {
+      "id": "L",
+      "name": "write_discipline",
+      "command": "git status --porcelain before receipt commit",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "No producer repairs; only QA receipt file committed."
+    },
+    {
+      "id": "M",
+      "name": "verdict_od_02",
+      "command": "Classify UNVERIFIED and round-3 defects",
+      "exit_code": 0,
+      "result": "PASS_WITH_LIMITATIONS",
+      "detail": "No recoverable class-(c) defect at Z8; inherited G03 UNVERIFIED only limitation."
+    },
+    {
+      "id": "N",
+      "name": "receipt_commit",
+      "command": "git add qa-receipt-v5.json only; commit; push; verify tip",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "qa-receipt-v5.json committed e9eff46f7a598ce63c5990b5ceb5f31a4e47d00c; git ls-remote origin audit/rea-2026-12 verified origin tip e9eff46f7a598ce63c5990b5ceb5f31a4e47d00c."
+    }
+  ],
+  "only_receipt_written": true,
+  "only_receipt_path": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json",
+  "dispatch_note_filename": "Task dispatch cited qa-receipt-v3.json; committed qa-receipt-v5.json per REA-OD-08 versioning because v3/v4 receipts already exist in ancestry."
+}
