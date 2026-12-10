@@ -27,7 +27,9 @@ Issue #115 claimed 36/9/106/13 — parsed from pinned DAG/spec: **all match** (s
 | VERIFIED | 587 |
 | UNVERIFIED | 72 |
 
-Only rows with resolvable anchors and matching `source_ref`/`source_commit` are `VERIFIED` (OD-04).
+**Remediation delta (P/Z → P2):** VERIFIED dropped from **512 → 587** net after removing non-literal anchors (many false VERIFIED rows became UNVERIFIED; additional rows gained honest VERIFIED spec anchors). UNVERIFIED **147 → 72**.
+
+Only rows with literal anchors in `evidence_path` at `source_commit` are `VERIFIED` (OD-04); 0/587 VERIFIED rows fail anchor replay at P2.
 
 ## Gap classes (finding-linked)
 
