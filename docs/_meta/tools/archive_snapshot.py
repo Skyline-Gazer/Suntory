@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Deterministic helper: given a WP/GATE id and source commit, refresh one manifest row
-and optional evidence stub under docs/_meta/snapshots/.
+Deterministic helper: given a WP/GATE id and source commit, record minimal evidence
+pointers in the manifest and a local snapshot ledger (SHA + path only; no blob copy).
 
 Second run with identical inputs must not change tracked files (idempotent).
 """
@@ -21,14 +21,6 @@ SNAPSHOTS = REPO_ROOT / "docs" / "_meta" / "snapshots"
 SHA_LEN = 40
 
 
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
 def git_show_bytes(sha: str, repo_path: str) -> bytes | None:
     r = subprocess.run(
         ["git", "show", f"{sha}:{repo_path}"],
@@ -42,8 +34,13 @@ def load_manifest() -> dict:
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
 
-def save_manifest(data: dict) -> None:
-    MANIFEST.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+def save_manifest(data: dict) -> bool:
+    new_body = json.dumps(data, indent=2, sort_keys=True) + "\n"
+    old_body = MANIFEST.read_text(encoding="utf-8") if MANIFEST.is_file() else ""
+    if new_body == old_body:
+        return False
+    MANIFEST.write_text(new_body, encoding="utf-8")
+    return True
 
 
 def find_entry(data: dict, entry_id: str) -> dict | None:
@@ -79,38 +76,37 @@ def main() -> int:
         print(f"ERROR: unknown entry id {args.id}", file=sys.stderr)
         return 1
 
-    if args.status:
-        row["status"] = args.status
-    row["source_commit"] = args.source_sha
-
     snap_dir = SNAPSHOTS / args.id.replace("/", "_")
     snap_dir.mkdir(parents=True, exist_ok=True)
-    manifest_path = snap_dir / "snapshot-manifest.json"
+    ledger_path = snap_dir / "snapshot-manifest.json"
     records: list[dict] = []
+    manifest_fields_touched = False
 
     for repo_path in args.evidence_path:
         raw = git_show_bytes(args.source_sha, repo_path)
         if raw is None:
             print(f"ERROR: cannot read {args.source_sha}:{repo_path}", file=sys.stderr)
             return 1
-        dest = snap_dir / repo_path.replace("/", "__")
-        if dest.exists() and dest.read_bytes() == raw:
-            digest = sha256_file(dest)
-        else:
-            dest.write_bytes(raw)
-            digest = sha256_file(dest)
         records.append(
             {
                 "source_sha": args.source_sha,
                 "source_path": repo_path,
-                "snapshot_relpath": str(dest.relative_to(REPO_ROOT)),
-                "sha256": digest,
+                "sha256": hashlib.sha256(raw).hexdigest(),
                 "bytes": len(raw),
             }
         )
         ref = row.setdefault("refs", {})
-        if "execution_evidence" not in ref or not ref["execution_evidence"].get("path"):
+        existing = ref.get("execution_evidence") or {}
+        if existing.get("sha") != args.source_sha or existing.get("path") != repo_path:
             ref["execution_evidence"] = {"sha": args.source_sha, "path": repo_path}
+            manifest_fields_touched = True
+
+    if args.status and row.get("status") != args.status:
+        row["status"] = args.status
+        manifest_fields_touched = True
+    if row.get("source_commit") != args.source_sha:
+        row["source_commit"] = args.source_sha
+        manifest_fields_touched = True
 
     snap_meta = {
         "entry_id": args.id,
@@ -118,13 +114,13 @@ def main() -> int:
         "artifacts": records,
     }
     new_body = json.dumps(snap_meta, indent=2, sort_keys=True) + "\n"
-    if manifest_path.exists() and manifest_path.read_text(encoding="utf-8") == new_body:
-        pass
-    else:
-        manifest_path.write_text(new_body, encoding="utf-8")
+    ledger_changed = not ledger_path.exists() or ledger_path.read_text(encoding="utf-8") != new_body
+    if ledger_changed:
+        ledger_path.write_text(new_body, encoding="utf-8")
 
-    save_manifest(data)
-    print(f"archive_snapshot: updated {args.id} ({len(records)} artifact(s))")
+    changed = manifest_fields_touched and save_manifest(data)
+    state = "updated" if changed or ledger_changed else "unchanged"
+    print(f"archive_snapshot: {state} {args.id} ({len(records)} artifact(s))")
     return 0
 
 
