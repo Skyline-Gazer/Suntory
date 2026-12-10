@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from tdd_transcript_util import (  # noqa: E402
+	capture_revision_from_transcript,
 	resolve_capture_producer,
 	transcript_matches_validator,
 	transcript_path,
@@ -18,8 +19,9 @@ from wp05_config import WP05_ROOT  # noqa: E402
 def main() -> int:
 	producer = resolve_capture_producer()
 	path = transcript_path()
-	if os.path.isfile(path) and transcript_matches_validator(WP05_ROOT):
-		print(open(path, encoding="utf-8").read())
+	text = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+	if text and capture_revision_from_transcript(text) == producer and transcript_matches_validator(WP05_ROOT):
+		print(text)
 		return 0
 	print(write_for_producer(producer))
 	return 0

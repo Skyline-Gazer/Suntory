@@ -126,6 +126,25 @@ def transcript_matches_validator(root: str) -> bool:
 	if not commit:
 		return False
 
+	head = subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"]).decode().strip()
+	if (
+		subprocess.run(
+			["git", "-C", REPO_ROOT, "merge-base", "--is-ancestor", commit, head],
+			capture_output=True,
+		).returncode
+		!= 0
+	):
+		return False
+	if commit != head:
+		diff = subprocess.run(
+			["git", "-C", REPO_ROOT, "diff", "--name-only", commit, head, "--", WP05_PREFIX],
+			capture_output=True,
+			text=True,
+			check=True,
+		).stdout.splitlines()
+		if diff != [f"{WP05_PREFIX}/handoff-commit.json"]:
+			return False
+
 	mat_root, mat_tmp = materialize_wp05_at_commit(commit)
 	try:
 		live_red_exit, live_red = run_validate_summary(mat_root, TDD_RED_BASELINE_COMMIT)

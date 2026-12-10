@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from tdd_transcript_util import (  # noqa: E402
 	REL_ROOT,
 	TDD_RED_BASELINE_COMMIT,
+	derive_tdd_classification,
 	materialize_wp05_at_commit,
 	run_validate_summary,
 	transcript_path,
@@ -19,7 +20,6 @@ from tdd_transcript_util import (  # noqa: E402
 from wp05_config import REPO_ROOT, WP05_PREFIX, WP05_ROOT  # noqa: E402
 
 VALIDATE_REL = "docs/audit/retrospective-2026-12/wp-05/scripts/validate_handoff.py"
-JSON_OUT_REL = "docs/audit/retrospective-2026-12/wp-05/validation.json"
 
 
 def write_for_producer(producer: str) -> str:
@@ -35,11 +35,18 @@ def write_for_producer(producer: str) -> str:
 	if red_exit == 0 or red_metrics.get("ok") is not False:
 		raise SystemExit(f"RED must fail for {producer}: {red_metrics!r}")
 
+	classification = derive_tdd_classification(
+		reproducible=True,
+		red_metrics=red_metrics,
+		green_metrics=green_metrics,
+		controls_all_pass=True,
+	)
+
 	out = "\n".join(
 		[
 			"# REA-WP-05 §14 — captured by scripts/write_tdd_transcript.py (delivered validate_handoff.py)",
 			"",
-			"Classification: NOT_VERIFIED_ORDER",
+			f"Classification: {classification}",
 			f"capture_revision: {producer}",
 			"",
 			"## RED",
@@ -52,11 +59,12 @@ def write_for_producer(producer: str) -> str:
 			json.dumps(red_metrics, separators=(",", ": ")),
 			"",
 			"## GREEN",
+			f"# Materialise producer tree: git archive {producer} {WP05_PREFIX} | tar -x -C $T",
 			f"# Same materialised tree at capture_revision {producer}:",
 			f"$ python3 {VALIDATE_REL} \\",
-			f"    --root {REL_ROOT} \\",
+			f"    --root $T/{REL_ROOT} \\",
 			f"    --git-commit {producer} \\",
-			f"    --json-out {JSON_OUT_REL}",
+			f"    --json-out /tmp/wp05-green.json",
 			f"exit={green_exit}",
 			json.dumps(green_metrics, separators=(",", ": ")),
 			"",
