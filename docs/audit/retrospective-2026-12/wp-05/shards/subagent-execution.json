@@ -1,0 +1,49 @@
+{
+  "audit_wp": "REA-WP-05",
+  "principal_model": "composer-2.5",
+  "principal_model_source": "runtime-facts.json / orca dispatch",
+  "subagent_model_field": "Task tool model parameter",
+  "probe": {
+    "subagent_id": "b0315322-41f1-4dd2-9f7a-94070ebd8540",
+    "subagent_type": "generalPurpose",
+    "model_observed": "composer-2.5",
+    "model_observable": true,
+    "started_at": "2026-12-10T15:28:00Z",
+    "ended_at": "2026-12-10T15:28:30Z",
+    "read_only": true,
+    "result": "PROBE_OK 08b55414c"
+  },
+  "executions": [
+    {
+      "subagent_id": "5bc0ef2c-f7b6-44dd-8f90-7ed863b936d9",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-COMMIT-A",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-10T15:33:00Z",
+      "overlap_with": ["98accf5b-b9a8-4fff-9fe6-b96552859849", "91b7f139-9b4d-4998-8723-07ecfc80d76d"],
+      "command": "python3 docs/audit/retrospective-2026-12/wp-05/scripts/run_shard.py SHARD-COMMIT-A",
+      "output_paths": ["docs/audit/retrospective-2026-12/wp-05/shards/SHARD-COMMIT-A/shard-evidence.jsonl"]
+    },
+    {
+      "subagent_id": "98accf5b-b9a8-4fff-9fe6-b96552859849",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-COMMIT-B",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-10T15:33:00Z",
+      "overlap_with": ["5bc0ef2c-f7b6-44dd-8f90-7ed863b936d9", "91b7f139-9b4d-4998-8723-07ecfc80d76d"],
+      "command": "python3 docs/audit/retrospective-2026-12/wp-05/scripts/run_shard.py SHARD-COMMIT-B",
+      "output_paths": ["docs/audit/retrospective-2026-12/wp-05/shards/SHARD-COMMIT-B/shard-evidence.jsonl"]
+    },
+    {
+      "subagent_id": "91b7f139-9b4d-4998-8723-07ecfc80d76d",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-COMMIT-C",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-10T15:33:00Z",
+      "overlap_with": ["5bc0ef2c-f7b6-44dd-8f90-7ed863b936d9", "98accf5b-b9a8-4fff-9fe6-b96552859849"],
+      "command": "python3 docs/audit/retrospective-2026-12/wp-05/scripts/run_shard.py SHARD-COMMIT-C",
+      "output_paths": ["docs/audit/retrospective-2026-12/wp-05/shards/SHARD-COMMIT-C/shard-evidence.jsonl"]
+    }
+  ],
+  "concurrency_evidence": "Wave1: COMMIT-A+B+C overlapping via Task; principal also executed PATH-A/B and SHARD-META locally in parallel shell batch before merge."
+}

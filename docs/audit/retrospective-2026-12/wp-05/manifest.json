@@ -1,0 +1,282 @@
+{
+  "audit_wp": "REA-WP-05",
+  "audit_gate": "REA-G05",
+  "version": "1.0.0",
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "baseline_tree": "9a91e06e1928f55a2088b42f379e4abb22a133a6",
+  "product_origin_sha": "9df2a1a2ebe895c277ea267434476acff7758fd6",
+  "audited_product_tip": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "base_commit": "08b55414c3e1e304eadeafe26cc0e1a23554c79b",
+  "upstream_manifest_digests": {
+    "G01": "df343d944b37d7bb3b42322c3efd22fff85e16cfd2afc5350d1f0ecb309fe598",
+    "G02": "8eefa7ea6001725096da25adcfe86dfb55cb41c6260f1c0211924496436b41f5",
+    "G03": "147db135f70856578ce5572510e8625ad96be9c13ea751d487fec73d1f4fc4e6",
+    "G04": "25b7b3eaa314748192c34d3b664d6f87bc38082d8e4983c9bbe58dc1b759fdf9"
+  },
+  "upstream_evidence_digests": {
+    "G01": "b57813528ac413e6ad9583d25ed7052cb56827ab58b74cc7e66effc533cbb5ca",
+    "G02": "e0da15cf3179197773e206f3df4d9dcfdadb80c0beadaa7bf0397ae87f1322a0",
+    "G03": "749f3dff030c7e3441471b50f1fa7c76b67e8c19a52651aa347c192a24a4266c",
+    "G04": "06c84831935d8470b1cc64d6ba80fbb0d3f9e2e0b768480871edd0b2685b6ace"
+  },
+  "upstream_preservation": {
+    "G03_UNVERIFIED_210": "preserved read-only; not reclassified",
+    "G04_CROSS_G03": "CROSS:G03-210-UNVERIFIED-PRESERVED preserved"
+  },
+  "coverage": {
+    "COMMIT": 3309,
+    "PATH": 9318,
+    "R2_WP_IMPL": 36,
+    "L5_WP_IMPL": 13,
+    "MERGE_PARENT_DIFF": 301,
+    "PRODUCT_PATH": 199,
+    "RENAMED": 310,
+    "REVERTED": 3,
+    "UNMERGED_CANDIDATE": 24,
+    "CUMULATIVE_EFFECT": 261
+  },
+  "coverage_total": 13774,
+  "artifacts": [
+    {
+      "path": "evidence.jsonl",
+      "bytes": 11052517,
+      "sha256": "f312cc1272275957f16c443b1da039eca5e8b701ab0a9ad0a903ecd555a2e271"
+    },
+    {
+      "path": "matrices/change-authority-matrix.tsv",
+      "bytes": 1545531,
+      "sha256": "2180387bd389ba3e3c1586934f5c1da9692b7ba70755c1c8f5e26e200030d243"
+    },
+    {
+      "path": "registers/authority-maps.json",
+      "bytes": 2104406,
+      "sha256": "745725ef8ed19dc7d27c606faa59b2b319e53e514d74ca3346ec32d33ea288ec"
+    },
+    {
+      "path": "registers/delta-register.jsonl",
+      "bytes": 174,
+      "sha256": "bb8c580801f3e89eafc7d44b4a67766c322cd2fed3c284b83a30df212c70fbb0"
+    },
+    {
+      "path": "registers/expected-ids.json",
+      "bytes": 1392335,
+      "sha256": "f7a03aa989db256e157a3c0dcb35fc98e57fca12b1049b4b9d5dea581b9b38ae"
+    },
+    {
+      "path": "registers/findings-register.jsonl",
+      "bytes": 331667,
+      "sha256": "f77e141818565cb97bce6b2326f262b45d769ecb4a5d19f3d678340caef8743a"
+    },
+    {
+      "path": "report.md",
+      "bytes": 2125,
+      "sha256": "73144bb3ebdd248b3d767420205962138125ddd7738cc1218afa5a88dc5d3546"
+    },
+    {
+      "path": "runtime-facts.json",
+      "bytes": 430,
+      "sha256": "cb98c82aa37a3003bd927c583701ffd81e2c580ad80cdce91ea8377d834b255b"
+    },
+    {
+      "path": "scripts/.gitignore",
+      "bytes": 18,
+      "sha256": "d958025fe3928d9ec40a2cd0b56e873c5f3ad4ca45be3d104583964cbcff26cb"
+    },
+    {
+      "path": "scripts/authority_maps.py",
+      "bytes": 4484,
+      "sha256": "9cedfc1b95d5e5f0ae659b3027f30d7c580965d04995ff921f7d6b335789c752"
+    },
+    {
+      "path": "scripts/freeze_denominators.py",
+      "bytes": 8505,
+      "sha256": "3cbfb9a5a922424709d02a060dd533b04db3c779b1066add4404e0e039756a02"
+    },
+    {
+      "path": "scripts/git_evidence.py",
+      "bytes": 2602,
+      "sha256": "76ddb478bc255280075475ddd36dd9689787c72ac5d08babc792b5653fd643c0"
+    },
+    {
+      "path": "scripts/merge_shards.py",
+      "bytes": 5044,
+      "sha256": "deefa959a4b050381e3c44953fa7d4cdfe59460611e58f4e2eacfab26afeea1c"
+    },
+    {
+      "path": "scripts/run_controls.py",
+      "bytes": 2443,
+      "sha256": "7fe3a4483b49aeb42a7a14c7b27637bf774d23fcb975c869e67ad886924c6781"
+    },
+    {
+      "path": "scripts/run_shard.py",
+      "bytes": 14415,
+      "sha256": "4743b5f8d8f48bce9125ccd87f8914cb7a625c5d0480496ed4b22bee05a20bad"
+    },
+    {
+      "path": "scripts/tdd_transcript_util.py",
+      "bytes": 1170,
+      "sha256": "369a398c377eb41801c1d511c18ff3d3785bd6663c56c49ffa40cd0d1f7ffc3b"
+    },
+    {
+      "path": "scripts/validate_handoff.py",
+      "bytes": 3677,
+      "sha256": "842a6d0919d5199d2aa143fae4d5dd0c52129e6a505b45408d5442e25556ea60"
+    },
+    {
+      "path": "scripts/wp05_config.py",
+      "bytes": 3498,
+      "sha256": "8b59c3cdaa29b7b77eea3cffca52fd9054d70674a2678cec26af5f0a130bb504"
+    },
+    {
+      "path": "scripts/write_handoff_commit.py",
+      "bytes": 1084,
+      "sha256": "33870d2f36d596d91081037fdbb307babecbb32dbabeed1146630f367c18c024"
+    },
+    {
+      "path": "shards/SHARD-COMMIT-A/shard-evidence.jsonl",
+      "bytes": 869121,
+      "sha256": "c500dcefb0b1d553d6f8ddc1960e6ed28441138de8082cfc37d14b56452cd66a"
+    },
+    {
+      "path": "shards/SHARD-COMMIT-A/shard-manifest.json",
+      "bytes": 16354,
+      "sha256": "ec1fce01a42741746a99495064f15a2c09f210f36a7bc571627a6f12ae9d7737"
+    },
+    {
+      "path": "shards/SHARD-COMMIT-A/shard-matrix.tsv",
+      "bytes": 124977,
+      "sha256": "de7f3c9083b8e2aa0b01430950af1bac34f4924ccc71f64141f5a5c72430ec64"
+    },
+    {
+      "path": "shards/SHARD-COMMIT-B/shard-evidence.jsonl",
+      "bytes": 870015,
+      "sha256": "79925d0f789f2d94f4a518c84b3f2edc8a5ca1ed75b5f97a43c01172ff15b5a2"
+    },
+    {
+      "path": "shards/SHARD-COMMIT-B/shard-manifest.json",
+      "bytes": 16354,
+      "sha256": "b91188465e26327c0ed64aa94d0c046c501aff137f8b0c6932a530d1a9350230"
+    },
+    {
+      "path": "shards/SHARD-COMMIT-B/shard-matrix.tsv",
+      "bytes": 123699,
+      "sha256": "893019a1227f33addb91ea27e3640bccf5e36a3c3584b0f8e384cd37a68d8300"
+    },
+    {
+      "path": "shards/SHARD-COMMIT-C/shard-evidence.jsonl",
+      "bytes": 871781,
+      "sha256": "27895f1b2a9eaaf677b32b6743d74103c329263ccfa9f257bfbfa5f2949cf2a3"
+    },
+    {
+      "path": "shards/SHARD-COMMIT-C/shard-manifest.json",
+      "bytes": 16354,
+      "sha256": "997bd630fab966f6ce1852de1a07c8b3656f67997bc52d964895b81df2f886db"
+    },
+    {
+      "path": "shards/SHARD-COMMIT-C/shard-matrix.tsv",
+      "bytes": 120122,
+      "sha256": "6739d45b962dcb649f1535b64a0dab96b3c866ad6c0316c54579bf2ba3f49fc3"
+    },
+    {
+      "path": "shards/SHARD-META/shard-evidence.jsonl",
+      "bytes": 915924,
+      "sha256": "d87d9bd9016a65789cbc49e56351bf88c7cfb0de7982c001485ff91d291a6db4"
+    },
+    {
+      "path": "shards/SHARD-META/shard-manifest.json",
+      "bytes": 25243,
+      "sha256": "4f9aea6fb17ac775bf4e63b91c80590c56012774e35b8b1c550abb169fdeaaaf"
+    },
+    {
+      "path": "shards/SHARD-META/shard-matrix.tsv",
+      "bytes": 115794,
+      "sha256": "93d69c5640183768232169fa80018ea8aa6363e251f30d555ed6661393f01053"
+    },
+    {
+      "path": "shards/SHARD-PATH-A/shard-evidence.jsonl",
+      "bytes": 3848627,
+      "sha256": "bc4ff921155eb06817474581cd4c4c88008cc730100fb0df9d2554664dfab312"
+    },
+    {
+      "path": "shards/SHARD-PATH-A/shard-manifest.json",
+      "bytes": 75454,
+      "sha256": "0981140b0d613ca8af3de4054ee8e49722bbf5777c9be21d7b9cce71d64c5204"
+    },
+    {
+      "path": "shards/SHARD-PATH-A/shard-matrix.tsv",
+      "bytes": 575996,
+      "sha256": "db4898fde780fa5d0d493e8380c9950157be4e77cb5a05c4397540c23a57c8a0"
+    },
+    {
+      "path": "shards/SHARD-PATH-B/shard-evidence.jsonl",
+      "bytes": 3677049,
+      "sha256": "97d1d83802501ab620cd63ec6f3d01880a8863eff37d1e3dcba20f392a0141a2"
+    },
+    {
+      "path": "shards/SHARD-PATH-B/shard-manifest.json",
+      "bytes": 75454,
+      "sha256": "c84230084cecaf2523e8fb5c133204fd45b561537cf02e2aea617d78f1cea414"
+    },
+    {
+      "path": "shards/SHARD-PATH-B/shard-matrix.tsv",
+      "bytes": 484645,
+      "sha256": "cdbd4165182ec1b6d782e31a72b83fd59a72815d40a7f0a674b0b5ccfae7985e"
+    },
+    {
+      "path": "shards/shard-plan.json",
+      "bytes": 3381,
+      "sha256": "3bb0e162226cee8ce06e524b3f80088833c2c046013dffe9d2b92ce34f4b6340"
+    },
+    {
+      "path": "shards/subagent-execution.json",
+      "bytes": 2348,
+      "sha256": "6f3a62e0bc446cde0047e376ad95af8a165b4fcad189d20de7b3e97ee19b8fc9"
+    },
+    {
+      "path": "validation/preflight-od03.txt",
+      "bytes": 419,
+      "sha256": "a9be5d337671b73f71e6c39435b9bd801e7bdf36b435f423da3fcbcdaeb6b0ba"
+    },
+    {
+      "path": "validation/tdd-transcript.txt",
+      "bytes": 816,
+      "sha256": "1d8ea50e0f81c88be3cd33d0ac8fe2167a35d5a18a8c1d666a5747820f24bda6"
+    }
+  ],
+  "shard_merge_receipts": [
+    {
+      "shard_id": "SHARD-COMMIT-A",
+      "row_count": 1103,
+      "digest": "c500dcefb0b1d553d6f8ddc1960e6ed28441138de8082cfc37d14b56452cd66a"
+    },
+    {
+      "shard_id": "SHARD-COMMIT-B",
+      "row_count": 1103,
+      "digest": "79925d0f789f2d94f4a518c84b3f2edc8a5ca1ed75b5f97a43c01172ff15b5a2"
+    },
+    {
+      "shard_id": "SHARD-COMMIT-C",
+      "row_count": 1103,
+      "digest": "27895f1b2a9eaaf677b32b6743d74103c329263ccfa9f257bfbfa5f2949cf2a3"
+    },
+    {
+      "shard_id": "SHARD-META",
+      "row_count": 1147,
+      "digest": "d87d9bd9016a65789cbc49e56351bf88c7cfb0de7982c001485ff91d291a6db4"
+    },
+    {
+      "shard_id": "SHARD-PATH-A",
+      "row_count": 4659,
+      "digest": "bc4ff921155eb06817474581cd4c4c88008cc730100fb0df9d2554664dfab312"
+    },
+    {
+      "shard_id": "SHARD-PATH-B",
+      "row_count": 4659,
+      "digest": "97d1d83802501ab620cd63ec6f3d01880a8863eff37d1e3dcba20f392a0141a2"
+    }
+  ],
+  "principal_session": "orca_session_id:132afa4f-6281-46ca-abc6-843c3b33acad",
+  "principal_model": "composer-2.5",
+  "output_commit_ref": "handoff-commit.json"
+}

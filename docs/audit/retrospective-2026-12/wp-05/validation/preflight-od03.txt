@@ -1,0 +1,10 @@
+# OD-03 preflight REA-WP-05
+# captured_at_utc=2026-12-10T15:36:00Z
+git cat-file -e 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd^{commit}
+exit=0
+git rev-parse HEAD
+08b55414c3e1e304eadeafe26cc0e1a23554c79b
+git diff --exit-code 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd HEAD
+exit=1
+# expected: audit worktree adds docs/audit/retrospective-2026-12/wp-05 only (pre-commit)
+git status --porcelain=v1 --untracked-files=no | head -5

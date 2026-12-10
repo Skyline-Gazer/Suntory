@@ -1,0 +1,110 @@
+{
+  "audit_wp": "REA-WP-05",
+  "plan_version": "1.0.0",
+  "frozen_at": "2026-12-10T15:33:12Z",
+  "base_commit": "08b55414c3e1e304eadeafe26cc0e1a23554c79b",
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "product_origin_sha": "9df2a1a2ebe895c277ea267434476acff7758fd6",
+  "audited_product_tip": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "register_source": "registers/expected-ids.json",
+  "denominator_families": {
+    "COMMIT": 3309,
+    "PATH": 9318,
+    "R2_WP_IMPL": 36,
+    "L5_WP_IMPL": 13,
+    "MERGE_PARENT_DIFF": 301,
+    "PRODUCT_PATH": 199,
+    "RENAMED": 310,
+    "REVERTED": 3,
+    "UNMERGED_CANDIDATE": 24,
+    "CUMULATIVE_EFFECT": 261
+  },
+  "total_coverage_rows": 13774,
+  "issue_claim_discrepancies": [],
+  "shards": [
+    {
+      "shard_id": "SHARD-COMMIT-A",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-05/shards/SHARD-COMMIT-A/",
+      "expected_id_count": 1103,
+      "expected_ids_sample": [
+        "C-0001",
+        "C-0002",
+        "C-0003"
+      ]
+    },
+    {
+      "shard_id": "SHARD-COMMIT-B",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-05/shards/SHARD-COMMIT-B/",
+      "expected_id_count": 1103,
+      "expected_ids_sample": [
+        "C-1104",
+        "C-1105",
+        "C-1106"
+      ]
+    },
+    {
+      "shard_id": "SHARD-COMMIT-C",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-05/shards/SHARD-COMMIT-C/",
+      "expected_id_count": 1103,
+      "expected_ids_sample": [
+        "C-2207",
+        "C-2208",
+        "C-2209"
+      ]
+    },
+    {
+      "shard_id": "SHARD-PATH-A",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-05/shards/SHARD-PATH-A/",
+      "expected_id_count": 4659,
+      "expected_ids_sample": [
+        "P-000001",
+        "P-000002",
+        "P-000003"
+      ]
+    },
+    {
+      "shard_id": "SHARD-PATH-B",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-05/shards/SHARD-PATH-B/",
+      "expected_id_count": 4659,
+      "expected_ids_sample": [
+        "P-004660",
+        "P-004661",
+        "P-004662"
+      ]
+    },
+    {
+      "shard_id": "SHARD-META",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-05/shards/SHARD-META/",
+      "expected_id_count": 1147,
+      "expected_ids_sample": [
+        "R2-IMPL:B2-W0-ERRATA",
+        "R2-IMPL:B2-W0-FAULT-POC",
+        "R2-IMPL:B2-W0-GM-POC",
+        "R2-IMPL:B2-W0-PERF-BASE",
+        "R2-IMPL:B2-W0-TOOLCHAIN"
+      ]
+    }
+  ],
+  "checkpoint_plan": {
+    "order": [
+      "freeze shard-plan.json and expected-ids.json (this script)",
+      "probe Task tool read-only",
+      "run SHARD-COMMIT-A,B,C and SHARD-PATH-A,B concurrently via Task",
+      "run SHARD-META",
+      "merge_shards.py then validate_handoff.py + run_controls.py",
+      "producer commit P; child commit Z with handoff-commit.json only"
+    ]
+  },
+  "reconciliation_procedure": {
+    "merge_script": "docs/audit/retrospective-2026-12/wp-05/scripts/merge_shards.py",
+    "validate_script": "docs/audit/retrospective-2026-12/wp-05/scripts/validate_handoff.py"
+  },
+  "input_digests_ref": "registers/expected-ids.json input_digests block"
+}
