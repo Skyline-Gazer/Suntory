@@ -1,0 +1,26 @@
+{
+  "controls": [
+    {
+      "control_id": "POS-validate_handoff-full-handoff",
+      "expected_check": "coverage_exact",
+      "expected_ok": true,
+      "observed_exit": 0,
+      "observed_ok": true,
+      "pass": true
+    },
+    {
+      "control_id": "NEG-validate_handoff-coverage_exact",
+      "expected_check": "coverage_exact",
+      "expected_ok": false,
+      "observed_exit": 1,
+      "observed_check": "coverage_exact",
+      "pass": true
+    },
+    {
+      "control_id": "POS-commit-read-isolation-note",
+      "expected": "validate accepts --git-commit for blob resolution checks",
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

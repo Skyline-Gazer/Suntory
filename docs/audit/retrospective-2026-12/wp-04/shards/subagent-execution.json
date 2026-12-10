@@ -1,0 +1,79 @@
+{
+  "audit_wp": "REA-WP-04",
+  "principal_model": "composer-2.5",
+  "principal_model_source": "orca dispatch; runtime-facts.json",
+  "subagent_model_field": "Task tool model parameter",
+  "probe": {
+    "subagent_id": "2cf8477f-f10f-40c1-b02e-20d3ef10c5d1",
+    "subagent_type": "generalPurpose",
+    "model_observed": "composer-2.5",
+    "model_observable": true,
+    "started_at": "2026-12-10T01:43:00Z",
+    "ended_at": "2026-12-10T01:43:45Z",
+    "read_only": true,
+    "result": "PROBE_OK 6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d"
+  },
+  "executions": [
+    {
+      "subagent_id": "46d0382e-b656-468b-81ef-ac1bcb7398a3",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-R2-WP",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-10T01:47:00Z",
+      "ended_at": "2026-12-10T01:48:30Z",
+      "overlap_with": ["cf1e191f-b0b3-404a-9b3e-34b477e2144b", "0d8b48bb-371b-46c9-bc49-0a4cfcb0673a"],
+      "command": "python3 docs/audit/retrospective-2026-12/wp-04/scripts/run_shard.py SHARD-R2-WP",
+      "output_paths": ["docs/audit/retrospective-2026-12/wp-04/shards/SHARD-R2-WP/shard-evidence.jsonl"],
+      "output_digest_sha256": "a2d5b9ebb48d81d5294a4c53531ff18805d32da82e550c5a3c123ae46b347c43"
+    },
+    {
+      "subagent_id": "cf1e191f-b0b3-404a-9b3e-34b477e2144b",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-DAG",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-10T01:47:00Z",
+      "ended_at": "2026-12-10T01:48:20Z",
+      "overlap_with": ["46d0382e-b656-468b-81ef-ac1bcb7398a3", "0d8b48bb-371b-46c9-bc49-0a4cfcb0673a"],
+      "command": "python3 docs/audit/retrospective-2026-12/wp-04/scripts/run_shard.py SHARD-DAG",
+      "output_paths": ["docs/audit/retrospective-2026-12/wp-04/shards/SHARD-DAG/shard-evidence.jsonl"],
+      "output_digest_sha256": "1f43b24217a0134532fcdc4f2f19ca82371abda7c836b65f3172e9a59b2ac545"
+    },
+    {
+      "subagent_id": "0d8b48bb-371b-46c9-bc49-0a4cfcb0673a",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-L5",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-10T01:47:00Z",
+      "ended_at": "2026-12-10T01:48:25Z",
+      "overlap_with": ["46d0382e-b656-468b-81ef-ac1bcb7398a3", "cf1e191f-b0b3-404a-9b3e-34b477e2144b"],
+      "command": "python3 docs/audit/retrospective-2026-12/wp-04/scripts/run_shard.py SHARD-L5",
+      "output_paths": ["docs/audit/retrospective-2026-12/wp-04/shards/SHARD-L5/shard-evidence.jsonl"],
+      "output_digest_sha256": "9ea265b6ef2e220c76c11239675ea0f2bf2664ee7cd1cf5d5e56c8fbfcd11c18"
+    },
+    {
+      "subagent_id": "2f2d9e25-af72-4400-9f3d-1060a8ac5464",
+      "subagent_type": "ci-investigator",
+      "shard_id": "SHARD-SUCC",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-10T01:49:00Z",
+      "ended_at": "2026-12-10T01:49:45Z",
+      "overlap_with": ["0069f519-b5c0-4d12-9705-f8f11be0f7f0"],
+      "command": "python3 docs/audit/retrospective-2026-12/wp-04/scripts/run_shard.py SHARD-SUCC",
+      "output_paths": ["docs/audit/retrospective-2026-12/wp-04/shards/SHARD-SUCC/shard-evidence.jsonl"],
+      "output_digest_sha256": "9c258b052b2d11ca4a01554ee8cd3dd5de2ad0746851e222e03f262cf7017367"
+    },
+    {
+      "subagent_id": "0069f519-b5c0-4d12-9705-f8f11be0f7f0",
+      "subagent_type": "generalPurpose",
+      "shard_id": "SHARD-CROSS",
+      "model_observed": "composer-2.5",
+      "started_at": "2026-12-10T01:49:00Z",
+      "ended_at": "2026-12-10T01:49:40Z",
+      "overlap_with": ["2f2d9e25-af72-4400-9f3d-1060a8ac5464"],
+      "command": "python3 docs/audit/retrospective-2026-12/wp-04/scripts/run_shard.py SHARD-CROSS",
+      "output_paths": ["docs/audit/retrospective-2026-12/wp-04/shards/SHARD-CROSS/shard-evidence.jsonl"],
+      "output_digest_sha256": "be98d25beb675536739ce13c64f6e4b891ea6bcd70c91e47e3feab13ee20be84"
+    }
+  ],
+  "concurrency_evidence": "Wave1: R2-WP+DAG+L5 overlapping 01:47Z; Wave2: SUCC+CROSS overlapping 01:49Z"
+}

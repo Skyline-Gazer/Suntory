@@ -1,0 +1,74 @@
+{
+  "audit_wp": "REA-WP-04",
+  "plan_version": "1.0.0",
+  "frozen_at": "2026-12-10T01:47:11Z",
+  "base_commit": "6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "register_source": "docs/audit/retrospective-2026-12/wp-04/registers/expected-ids.json",
+  "denominator_families": {
+    "ROUND2_WP": 36,
+    "EXTERNAL_GATE": 9,
+    "DAG_EDGE": 106,
+    "L5_UNIT": 13,
+    "SUCCESSOR_DELTA": 42,
+    "CROSS_STAGE_CHECK": 12,
+    "TOTAL_COVERAGE_ROWS": 659
+  },
+  "issue_claim_discrepancies": [],
+  "shards": [
+    {
+      "shard_id": "SHARD-R2-WP",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-04/shards/SHARD-R2-WP/",
+      "expected_id_count": 360
+    },
+    {
+      "shard_id": "SHARD-DAG",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-04/shards/SHARD-DAG/",
+      "expected_id_count": 115
+    },
+    {
+      "shard_id": "SHARD-L5",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-04/shards/SHARD-L5/",
+      "expected_id_count": 130
+    },
+    {
+      "shard_id": "SHARD-SUCC",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-04/shards/SHARD-SUCC/",
+      "expected_id_count": 42
+    },
+    {
+      "shard_id": "SHARD-CROSS",
+      "subagent_type": "generalPurpose",
+      "write_dir": "docs/audit/retrospective-2026-12/wp-04/shards/SHARD-CROSS/",
+      "expected_id_count": 12
+    }
+  ],
+  "checkpoint_plan": {
+    "order": [
+      "freeze shard-plan.json and expected-ids.json (this script)",
+      "probe Task tool read-only",
+      "run SHARD-R2-WP, SHARD-DAG, SHARD-L5 concurrently via Task",
+      "run SHARD-SUCC, SHARD-CROSS concurrently",
+      "merge_shards.py then validate_handoff.py + run_controls.py",
+      "producer commit P; child commit Z with handoff-commit.json only"
+    ],
+    "resume": "Re-run missing shard via run_shard.py; version new attempt dir if retry required."
+  },
+  "reconciliation_procedure": {
+    "merge_script": "docs/audit/retrospective-2026-12/wp-04/scripts/merge_shards.py",
+    "validate_script": "docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py",
+    "rules": [
+      "stable sort by stable_id",
+      "reject duplicate stable_id across shards",
+      "exact expected set equality from expected-ids.json",
+      "preserve UNVERIFIED/FAIL rows without silent drop",
+      "preserve G03 93 VERIFIED / 210 UNVERIFIED without reclassification"
+    ]
+  },
+  "input_digests_ref": "registers/expected-ids.json input_digests block"
+}

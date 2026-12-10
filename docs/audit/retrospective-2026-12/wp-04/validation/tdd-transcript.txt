@@ -1,0 +1,19 @@
+REA-WP-04 validate_handoff.py — TDD transcript (R7/§14)
+
+RED (base 6de9a1df2, registers present, no evidence.jsonl):
+  $ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py
+  {"ok": false, "failures": 1}
+  check=evidence_present
+
+GREEN (after merge_shards.py):
+  $ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py --json-out validation.json
+  {"ok": true, "failures": 0}
+  check=coverage_exact rows=659
+
+NEGATIVE (run_controls.py removes one evidence row in scratch copy):
+  $ python3 docs/audit/retrospective-2026-12/wp-04/scripts/run_controls.py
+  control NEG-validate_handoff-coverage_exact pass=true
+
+Classification: validate_handoff.py — DEMONSTRATED_TDD
+Classification: freeze_denominators.py — RETROSPECTIVE_REGRESSION (deterministic parse; no separate Red capture)
+Classification: merge_shards.py — RETROSPECTIVE_REGRESSION (merge failure modes covered by validate negative control)
