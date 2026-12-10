@@ -9,6 +9,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from tdd_transcript_util import (  # noqa: E402
 	capture_revision_from_transcript,
+	resolve_capture_producer,
 	transcript_matches_validator,
 	transcript_path,
 )
@@ -17,7 +18,7 @@ from wp05_config import REPO_ROOT, WP05_ROOT  # noqa: E402
 
 
 def main() -> int:
-	producer = subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"]).decode().strip()
+	producer = resolve_capture_producer()
 	path = transcript_path()
 	if os.path.isfile(path):
 		text = open(path, encoding="utf-8").read()

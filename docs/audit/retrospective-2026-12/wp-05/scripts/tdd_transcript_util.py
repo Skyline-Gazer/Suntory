@@ -76,6 +76,28 @@ def capture_revision_from_transcript(text: str) -> str | None:
 	return m.group(1) if m else None
 
 
+def resolve_capture_producer() -> str:
+	head = subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"]).decode().strip()
+	handoff = os.path.join(WP05_ROOT, "handoff-commit.json")
+	if os.path.isfile(handoff):
+		try:
+			named = json.loads(open(handoff, encoding="utf-8").read()).get("producer_output_commit")
+		except (OSError, json.JSONDecodeError):
+			named = None
+		if named and re.fullmatch(r"[0-9a-f]{40}", named):
+			if named == head:
+				return named
+			diff = subprocess.run(
+				["git", "-C", REPO_ROOT, "diff", "--name-only", named, head, "--", WP05_PREFIX],
+				capture_output=True,
+				text=True,
+				check=True,
+			).stdout.splitlines()
+			if diff == [f"{WP05_PREFIX}/handoff-commit.json"]:
+				return named
+	return head
+
+
 def materialize_wp05_at_commit(commit: str) -> tuple[str, str]:
 	tmp = tempfile.mkdtemp(prefix="wp05-tdd-")
 	proc = subprocess.run(
