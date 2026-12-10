@@ -39,6 +39,14 @@
       "pass": true
     },
     {
+      "control_id": "NEG-cf_field_label_match",
+      "expected_check": "cf_field_label_match",
+      "observed_checks_failed": [
+        "anchor_in_range"
+      ],
+      "pass": false
+    },
+    {
       "control_id": "NEG-anchor_in_range",
       "expected_check": "anchor_in_range",
       "observed_checks_failed": [
@@ -47,6 +55,6 @@
       "pass": true
     }
   ],
-  "control_count": 6,
-  "all_pass": true
+  "control_count": 7,
+  "all_pass": false
 }
