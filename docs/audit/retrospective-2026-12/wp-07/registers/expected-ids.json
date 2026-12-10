@@ -7,9 +7,9 @@
     "QA_RECEIPT": 31,
     "OWNER_ACCEPT": 109,
     "RERUN": 3,
-    "CONTROL": 0
+    "CONTROL": 3
   },
-  "total_coverage_rows": 1090,
+  "total_coverage_rows": 1093,
   "families_detail": {
     "RUN": {
       "count": 326,
@@ -1127,8 +1127,12 @@
       ]
     },
     "CONTROL": {
-      "count": 0,
-      "ids": []
+      "count": 3,
+      "ids": [
+        "CTRL:001",
+        "CTRL:002",
+        "CTRL:003"
+      ]
     }
   },
   "shard_assignments": {
@@ -2226,6 +2230,9 @@
       "QA:f982d82177ee"
     ],
     "E4": [
+      "CTRL:001",
+      "CTRL:002",
+      "CTRL:003",
       "RERUN:g06-qa-receipt-digest",
       "RERUN:gh-run-count",
       "RERUN:wp01-ci-digest"

@@ -6,8 +6,8 @@ historical_verdict records the workflow/receipt outcome on the tested tree only;
 
 ## Coverage
 
-- Total rows: **1090**
-- CONTROL: 0
+- Total rows: **1093**
+- CONTROL: 3
 - JOB: 621
 - OWNER_ACCEPT: 109
 - QA_RECEIPT: 31
@@ -18,12 +18,13 @@ historical_verdict records the workflow/receipt outcome on the tested tree only;
 
 - HISTORICAL_PASS: 470
 - HISTORICAL_PASS_CONTRADICTED: 41
-- HISTORICAL_PASS_UNVERIFIED: 579
+- HISTORICAL_PASS_UNVERIFIED: 582
 
 ## Present audit verdict distribution
 
 - REA_VERIFIED_PASS: 3
 - UNVERIFIED: 41
+- VERIFIED: 3
 - VERIFIED_STATIC: 1046
 
 ## Evidence type distribution
@@ -31,6 +32,7 @@ historical_verdict records the workflow/receipt outcome on the tested tree only;
 - ci: 947
 - independent_rerun: 3
 - owner_acceptance: 109
+- reported: 3
 - static: 31
 
 ## Targeted reruns
