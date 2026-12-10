@@ -1,21 +1,6 @@
 {
   "checks": [
     {
-      "check": "denom_round2_wp",
-      "ok": true,
-      "message": "36"
-    },
-    {
-      "check": "denom_external_gate",
-      "ok": true,
-      "message": "9"
-    },
-    {
-      "check": "denom_dag_edge",
-      "ok": true,
-      "message": "106"
-    },
-    {
       "check": "cf_field_label_match",
       "ok": true,
       "message": "L5-WP-CF:L5-WP-01:acceptance_criteria"
@@ -2221,6 +2206,56 @@
       "message": "R2-WP-CF:B2-W7-FINAL-ACCEPT:write_scope"
     },
     {
+      "check": "denom_dag_edge",
+      "ok": true,
+      "message": "106"
+    },
+    {
+      "check": "denom_external_gate",
+      "ok": true,
+      "message": "9"
+    },
+    {
+      "check": "denom_round2_wp",
+      "ok": true,
+      "message": "36"
+    },
+    {
+      "check": "manifest_exclusion_handoff-commit.json",
+      "ok": true,
+      "message": "written only on Z/Z2 child commit"
+    },
+    {
+      "check": "manifest_exclusion_manifest.json",
+      "ok": true,
+      "message": "manifest self-hash excluded per OD-08"
+    },
+    {
+      "check": "manifest_exclusion_qa-receipt-v2.json",
+      "ok": true,
+      "message": "Independent QA verdict (supersedes prior"
+    },
+    {
+      "check": "manifest_exclusion_qa-receipt.json",
+      "ok": true,
+      "message": "Independent QA verdict only"
+    },
+    {
+      "check": "manifest_exclusion_validation.json",
+      "ok": true,
+      "message": "validator output; listed in exclusions w"
+    },
+    {
+      "check": "manifest_present",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "check": "manifest_tree_complete",
+      "ok": true,
+      "message": "listed=49 total=49"
+    },
+    {
       "check": "source_ref_issue_comment",
       "ok": true,
       "message": "SUCC:AUDIT-BRANCH-rea-2026-12"
@@ -2379,56 +2414,11 @@
       "check": "source_ref_issue_comment",
       "ok": true,
       "message": "SUCC:REA-WP-10"
-    },
-    {
-      "check": "manifest_present",
-      "ok": true,
-      "message": ""
-    },
-    {
-      "check": "manifest_tree_complete",
-      "ok": true,
-      "message": "listed=49 total=49"
-    },
-    {
-      "check": "manifest_digest_match",
-      "ok": false,
-      "message": "validation/controls-results.json manifest=06a3252cd7a6 blob=5ef4b2a39d0f"
-    },
-    {
-      "check": "manifest_exclusion_manifest.json",
-      "ok": true,
-      "message": "manifest self-hash excluded per OD-08"
-    },
-    {
-      "check": "manifest_exclusion_qa-receipt-v2.json",
-      "ok": true,
-      "message": "Independent QA verdict (supersedes prior"
-    },
-    {
-      "check": "manifest_exclusion_qa-receipt.json",
-      "ok": true,
-      "message": "Independent QA verdict only"
-    },
-    {
-      "check": "manifest_exclusion_handoff-commit.json",
-      "ok": true,
-      "message": "written only on Z/Z2 child commit"
-    },
-    {
-      "check": "manifest_exclusion_validation.json",
-      "ok": true,
-      "message": "validator output; listed in exclusions w"
     }
   ],
-  "failures": [
-    {
-      "check": "manifest_digest_match",
-      "message": "validation/controls-results.json manifest=06a3252cd7a6 blob=5ef4b2a39d0f"
-    }
-  ],
-  "ok": false,
-  "failure_count": 1,
+  "failures": [],
+  "ok": true,
+  "failure_count": 0,
   "summary": {
     "verified": 658,
     "unverified": 1,

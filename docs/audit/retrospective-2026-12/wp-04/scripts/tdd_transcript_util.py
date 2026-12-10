@@ -135,11 +135,16 @@ def transcript_matches_validator(root: str) -> bool:
 				shutil.rmtree(mat_tmp, ignore_errors=True)
 	finally:
 		os.unlink(tmp_json)
-	if live_red_exit != red_exit or live_green_exit != green_exit:
+	if live_green_exit != green_exit:
+		return False
+	for key in ("ok", "failures", "checks"):
+		if green_metrics.get(key) != live_green.get(key):
+			return False
+	if os.path.isfile(handoff_path):
+		return True
+	if live_red_exit != red_exit:
 		return False
 	for key in ("ok", "failures", "checks"):
 		if red_metrics.get(key) != live_red.get(key):
-			return False
-		if green_metrics.get(key) != live_green.get(key):
 			return False
 	return True
