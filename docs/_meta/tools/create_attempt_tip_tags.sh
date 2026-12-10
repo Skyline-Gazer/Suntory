@@ -9,9 +9,6 @@ MSG="Round-2 attempt branch tip pinned for branch-cleanup reachability (2026-12-
 EXCLUDE_REFS=(
   "canonical/attempt/stage2-ci/"
   "canonical/attempt/b2-w7-final-accept/e2-poc10-closure"
-  "canonical/attempt/b2-w6b-qpkg-qual/"
-  "canonical/attempt/b2-w6b-router-integrate/"
-  "canonical/attempt/b2-w6b-regression/"
 )
 
 should_skip() {

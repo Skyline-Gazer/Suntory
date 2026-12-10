@@ -15,7 +15,7 @@ REA_PRODUCER: dict[str, tuple[str, str]] = {
     ),
     "REA-WP-02": (
         "84c2da120f4d99e2f43a620a73aab4758b87cf89",
-        "docs/audit/retrospective-2026-12/wp-02/attempt-04/report.md",
+        "docs/audit/retrospective-2026-12/wp-02/attempt-04/scripts/run_negative_controls.py",
     ),
     "REA-WP-03": (
         "afd0fb1c7a8671cbc25a240691c5a6313b8e44f7",
@@ -23,7 +23,7 @@ REA_PRODUCER: dict[str, tuple[str, str]] = {
     ),
     "REA-WP-04": (
         "755104205d3363afc6d3f5b2560d7990378b9471",
-        "docs/audit/retrospective-2026-12/wp-04/report.md",
+        "docs/audit/retrospective-2026-12/wp-04/validation.json",
     ),
 }
 
@@ -83,9 +83,15 @@ R2_IMPL_SHA: dict[str, str] = {
     "B2-W6B-REGRESSION-GATES": "fdd05ea119388267d795cd181b5fba8e8a32c497",
 }
 
+def _attempt_tag_slug(native_id: str) -> str:
+    slug = native_id.lower().replace("_", "-")
+    if native_id == "B2-W6B-REGRESSION-GATES":
+        slug = "b2-w6b-regression"
+    return f"archive/attempt/{slug}/tip-2026-12-10"
+
+
 R2_ATTEMPT_TAG: dict[str, str] = {
-    nid: f"archive/attempt/{nid.lower().replace('_', '-')}/tip-2026-12-10"
-    for nid in R2_IMPL_SHA
+    nid: _attempt_tag_slug(nid) for nid in R2_IMPL_SHA
 }
 
 REA_AUDIT_NA = "REA audit work package; producer output is audit documentation on audit/rea-2026-12, not product code on dev."

@@ -10,6 +10,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 
 
+def commit_changed_paths(sha: str) -> set[str]:
+    return set(paths_at_commit(sha))
+
+
 def paths_at_commit(sha: str) -> list[str]:
     for args in (
         ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "-m", "--first-parent", sha],
