@@ -54,7 +54,11 @@ def load_jsonl(path: str) -> list[dict]:
 def list_handoff_files() -> list[str]:
 	out: list[str] = []
 	for dirpath, _, filenames in os.walk(WP04_ROOT):
+		if "/__pycache__" in dirpath.replace("\\", "/"):
+			continue
 		for name in filenames:
+			if name.endswith(".pyc"):
+				continue
 			full = os.path.join(dirpath, name)
 			rel = os.path.relpath(full, WP04_ROOT).replace("\\", "/")
 			out.append(rel)

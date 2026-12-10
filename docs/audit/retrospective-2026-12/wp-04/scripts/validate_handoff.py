@@ -46,7 +46,11 @@ def ok(result: dict, check: str, msg: str = "") -> None:
 def list_files(root: str) -> list[str]:
 	out: list[str] = []
 	for dirpath, _, names in os.walk(root):
+		if "/__pycache__" in dirpath.replace("\\", "/"):
+			continue
 		for name in names:
+			if name.endswith(".pyc"):
+				continue
 			rel = os.path.relpath(os.path.join(dirpath, name), root).replace("\\", "/")
 			out.append(rel)
 	return sorted(out)
