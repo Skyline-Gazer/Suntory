@@ -87,6 +87,8 @@ R2_CF_FIELD_ANCHOR_LABELS: dict[str, tuple[str, ...]] = {
 
 SHARD_WRITE_ROOT = os.path.join(WP04_ROOT, "shards")
 
+TDD_RED_BASELINE_COMMIT = "0b7ff7647eede0659a12a3320b1024bf98442c52"
+
 ISSUE_115_GZ_PATH = "docs/audit/retrospective-2026-12/wp-01/dispatch/expected-ids/issues-all.raw.json.gz"
 ISSUE_115_GZ_SHA256 = "2dd3fe139b2bf1e9b6103eead3e2f3016c9a4309134df6b771088e8b2bc03129"
 ISSUE_115_BODY_PATH = "docs/audit/retrospective-2026-12/wp-04/raw/issue-115-body.md"

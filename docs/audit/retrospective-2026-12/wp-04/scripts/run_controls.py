@@ -10,6 +10,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(__file__))
+from tdd_transcript_util import parse_transcript_blocks, transcript_matches_validator, transcript_path  # noqa: E402
 from wp04_config import REPO_ROOT, WP04_ROOT
 
 SCRATCH = os.environ.get("TMPDIR", "/home/ian/workspace/rea/rea-wp-04-scratch")
@@ -56,6 +57,14 @@ def main() -> int:
 			"expected_check": "ok",
 			"observed_checks_failed": sorted(failure_checks(pos)),
 			"pass": pos.get("ok") is True,
+		}
+	)
+	controls.append(
+		{
+			"control_id": "POS-tdd-transcript-reproducible",
+			"expected_check": "tdd_transcript_reproducible",
+			"observed_checks_failed": [] if transcript_matches_validator(WP04_ROOT) else ["tdd_transcript_reproducible"],
+			"pass": transcript_matches_validator(WP04_ROOT),
 		}
 	)
 
@@ -192,6 +201,39 @@ def main() -> int:
 				"expected_check": "anchor_in_range",
 				"observed_checks_failed": sorted(obs4),
 				"pass": "anchor_in_range" in obs4,
+			}
+		)
+
+		copy_handoff(root)
+		tpath = transcript_path(root)
+		text = open(tpath, encoding="utf-8").read()
+		red_exit, red_metrics, green_exit, green_metrics = parse_transcript_blocks(text)
+		if green_metrics:
+			green_metrics["checks"] = int(green_metrics.get("checks", 0)) + 1
+			lines = text.splitlines()
+			out_lines: list[str] = []
+			in_green = False
+			for line in lines:
+				if line.startswith("## GREEN"):
+					in_green = True
+					out_lines.append(line)
+					continue
+				if in_green and line.startswith("{") and "checks" in line:
+					out_lines.append(json.dumps(green_metrics, separators=(",", ": ")))
+					in_green = False
+					continue
+				if line.startswith("## ") and not line.startswith("## GREEN"):
+					in_green = False
+				out_lines.append(line)
+			with open(tpath, "w", encoding="utf-8", newline="\n") as f:
+				f.write("\n".join(out_lines) + "\n")
+		neg_tdd = not transcript_matches_validator(root)
+		controls.append(
+			{
+				"control_id": "NEG-tdd_transcript_current",
+				"expected_check": "tdd_transcript_reproducible",
+				"observed_checks_failed": [] if neg_tdd else ["tdd_transcript_reproducible"],
+				"pass": neg_tdd,
 			}
 		)
 	finally:

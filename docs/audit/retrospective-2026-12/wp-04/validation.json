@@ -2388,17 +2388,152 @@
     {
       "check": "manifest_tree_complete",
       "ok": true,
-      "message": "listed=45 total=45"
+      "message": "listed=47 total=47"
     },
     {
-      "check": "manifest_exclusion_handoff-commit.json",
-      "ok": true,
-      "message": "written only on Z/Z2 child commit"
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "evidence.jsonl manifest=06c84831935d blob=910044a54c07"
     },
     {
-      "check": "manifest_exclusion_qa-receipt-v2.json",
-      "ok": true,
-      "message": "Independent QA verdict (supersedes prior"
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "matrices/coverage.tsv manifest=4008f954d2d0 blob=00f35a05773c"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "matrices/dag-edges.tsv manifest=2f510dbf67bd blob=7cfe3988a39f"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "matrices/requirement-wp-gate-matrix.tsv manifest=786925225609 blob=9de3c86439ef"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "registers/findings-register.jsonl manifest=e3b0c44298fc blob=af5feb342d70"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "report.md manifest=85815fef423e blob=8467111c5b28"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "scripts/.gitignore manifest=9c4cef71aa50 blob=d958025fe392"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "scripts/merge_shards.py manifest=a82d1534df19 blob=ce4de4590d11"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "scripts/run_controls.py manifest=dfb590d556fe blob=3ab1006feb23"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "scripts/run_shard.py manifest=bdd8db5a151e blob=d1119ad6e5f3"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "scripts/validate_handoff.py manifest=1bba6e788838 blob=b5b1a52e9b2d"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "scripts/wp04_config.py manifest=c3bf485a4e78 blob=8dc99e63e712"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-CROSS/shard-evidence.jsonl manifest=1612efa8d407 blob=be98d25beb67"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-CROSS/shard-manifest.json manifest=46381973740a blob=cdc049099f8b"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-CROSS/shard-matrix.tsv manifest=e3ccb70e847a blob=5c9c320880f2"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-DAG/shard-evidence.jsonl manifest=c38bfec235ed blob=1f43b24217a0"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-DAG/shard-manifest.json manifest=4008cbe0885b blob=77cdd7ccf41f"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-DAG/shard-matrix.tsv manifest=f7f3a1304dc7 blob=c4d9b2adecc7"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-L5/shard-evidence.jsonl manifest=5a4b973440c9 blob=9ea265b6ef2e"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-L5/shard-manifest.json manifest=8fb38540a526 blob=17211aaf4523"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-L5/shard-matrix.tsv manifest=eb91755c8623 blob=ce28abda1529"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-R2-WP/shard-evidence.jsonl manifest=1e78e067dea5 blob=a2d5b9ebb48d"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-R2-WP/shard-manifest.json manifest=7c422a6ee3b1 blob=2b36e6d36e2b"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-R2-WP/shard-matrix.tsv manifest=c8f4ea5e9c94 blob=fa4a9f82a0da"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-SUCC/shard-evidence.jsonl manifest=524bcc36d03d blob=9c258b052b2d"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-SUCC/shard-manifest.json manifest=a65828aed01a blob=01ce12ce1051"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "shards/SHARD-SUCC/shard-matrix.tsv manifest=3616fb042d33 blob=e52cbdd16bea"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "validation/controls-results.json manifest=06a3252cd7a6 blob=4453c66b5d36"
+    },
+    {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "validation/tdd-transcript.txt manifest=faea96c86304 blob=1dd142aafe86"
     },
     {
       "check": "manifest_exclusion_qa-receipt.json",
@@ -2414,11 +2549,138 @@
       "check": "manifest_exclusion_manifest.json",
       "ok": true,
       "message": "manifest self-hash excluded per OD-08"
+    },
+    {
+      "check": "manifest_exclusion_handoff-commit.json",
+      "ok": true,
+      "message": "written only on Z/Z2 child commit"
+    },
+    {
+      "check": "manifest_exclusion_qa-receipt-v2.json",
+      "ok": true,
+      "message": "Independent QA verdict (supersedes prior"
     }
   ],
-  "failures": [],
-  "ok": true,
-  "failure_count": 0,
+  "failures": [
+    {
+      "check": "manifest_digest_match",
+      "message": "evidence.jsonl manifest=06c84831935d blob=910044a54c07"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "matrices/coverage.tsv manifest=4008f954d2d0 blob=00f35a05773c"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "matrices/dag-edges.tsv manifest=2f510dbf67bd blob=7cfe3988a39f"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "matrices/requirement-wp-gate-matrix.tsv manifest=786925225609 blob=9de3c86439ef"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "registers/findings-register.jsonl manifest=e3b0c44298fc blob=af5feb342d70"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "report.md manifest=85815fef423e blob=8467111c5b28"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "scripts/.gitignore manifest=9c4cef71aa50 blob=d958025fe392"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "scripts/merge_shards.py manifest=a82d1534df19 blob=ce4de4590d11"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "scripts/run_controls.py manifest=dfb590d556fe blob=3ab1006feb23"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "scripts/run_shard.py manifest=bdd8db5a151e blob=d1119ad6e5f3"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "scripts/validate_handoff.py manifest=1bba6e788838 blob=b5b1a52e9b2d"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "scripts/wp04_config.py manifest=c3bf485a4e78 blob=8dc99e63e712"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-CROSS/shard-evidence.jsonl manifest=1612efa8d407 blob=be98d25beb67"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-CROSS/shard-manifest.json manifest=46381973740a blob=cdc049099f8b"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-CROSS/shard-matrix.tsv manifest=e3ccb70e847a blob=5c9c320880f2"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-DAG/shard-evidence.jsonl manifest=c38bfec235ed blob=1f43b24217a0"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-DAG/shard-manifest.json manifest=4008cbe0885b blob=77cdd7ccf41f"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-DAG/shard-matrix.tsv manifest=f7f3a1304dc7 blob=c4d9b2adecc7"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-L5/shard-evidence.jsonl manifest=5a4b973440c9 blob=9ea265b6ef2e"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-L5/shard-manifest.json manifest=8fb38540a526 blob=17211aaf4523"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-L5/shard-matrix.tsv manifest=eb91755c8623 blob=ce28abda1529"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-R2-WP/shard-evidence.jsonl manifest=1e78e067dea5 blob=a2d5b9ebb48d"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-R2-WP/shard-manifest.json manifest=7c422a6ee3b1 blob=2b36e6d36e2b"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-R2-WP/shard-matrix.tsv manifest=c8f4ea5e9c94 blob=fa4a9f82a0da"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-SUCC/shard-evidence.jsonl manifest=524bcc36d03d blob=9c258b052b2d"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-SUCC/shard-manifest.json manifest=a65828aed01a blob=01ce12ce1051"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "shards/SHARD-SUCC/shard-matrix.tsv manifest=3616fb042d33 blob=e52cbdd16bea"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "validation/controls-results.json manifest=06a3252cd7a6 blob=4453c66b5d36"
+    },
+    {
+      "check": "manifest_digest_match",
+      "message": "validation/tdd-transcript.txt manifest=faea96c86304 blob=1dd142aafe86"
+    }
+  ],
+  "ok": false,
+  "failure_count": 29,
   "summary": {
     "verified": 658,
     "unverified": 1,

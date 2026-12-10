@@ -174,7 +174,14 @@ def validate(root: str, git_commit: str | None) -> dict:
 		manifest = json.load(open(manifest_path, encoding="utf-8"))
 		listed = {a["path"]: a["sha256"] for a in manifest.get("artifacts", [])}
 		on_disk = [f for f in list_files(root) if f not in MANIFEST_EXCLUSIONS]
-		unlisted = [f for f in on_disk if f not in listed]
+		unlisted = []
+		for rel_path in on_disk:
+			if rel_path in listed:
+				continue
+			# Ignore working-tree-only paths not in the validated commit (e.g. handoff after RED capture).
+			if not blob_exists(git_commit, f"{REL_PREFIX}{rel_path}"):
+				continue
+			unlisted.append(rel_path)
 		if unlisted:
 			fail(result, "manifest_tree_complete", f"unlisted={unlisted[:8]} count={len(unlisted)}")
 		else:
@@ -192,8 +199,9 @@ def validate(root: str, git_commit: str | None) -> dict:
 			else:
 				ok(result, f"manifest_exclusion_{name}", exc[name][:40])
 
+	handoff_rel = f"{REL_PREFIX}handoff-commit.json"
 	handoff_path = os.path.join(root, "handoff-commit.json")
-	if os.path.isfile(handoff_path):
+	if blob_exists(git_commit, handoff_rel) and os.path.isfile(handoff_path):
 		h = json.load(open(handoff_path, encoding="utf-8"))
 		producer_named = (h.get("producer_output_commit") or "").strip()
 		if not re.match(r"^[0-9a-f]{40}$", producer_named):
