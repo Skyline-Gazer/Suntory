@@ -1,0 +1,16 @@
+# REA-WP-06 §14 — captured by scripts/write_tdd_transcript.py
+
+Classification: DEMONSTRATED_TDD
+red_demonstrates: validator refuses an absent handoff at the G05 base; not a mapping regression
+capture_revision: 64396491a83b5e7f18951dcfc9923f87f4bc2754
+
+## RED
+# git archive 64396491a83b5e7f18951dcfc9923f87f4bc2754 docs/audit/retrospective-2026-12/wp-06 | tar -x -C $T
+$ python3 docs/audit/retrospective-2026-12/wp-06/scripts/validate_handoff.py --root $T/docs/audit/retrospective-2026-12/wp-06 --git-commit da78453a970b5dea1ff2a2a86372cd6463910616 --json-out /tmp/wp06-red.json
+exit=1
+{"ok": false,"failures": 37,"checks": 49}
+
+## GREEN
+$ python3 docs/audit/retrospective-2026-12/wp-06/scripts/validate_handoff.py --root $T/docs/audit/retrospective-2026-12/wp-06 --git-commit 64396491a83b5e7f18951dcfc9923f87f4bc2754 --json-out /tmp/wp06-green.json
+exit=0
+{"ok": true,"failures": 0,"checks": 13}

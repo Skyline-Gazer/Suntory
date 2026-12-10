@@ -1,0 +1,71 @@
+{
+  "controls": [
+    {
+      "control_id": "POS-validate-full-handoff",
+      "expected_check": "ok",
+      "observed_checks_failed": [],
+      "pass": true
+    },
+    {
+      "control_id": "NEG-coverage_set_equality",
+      "expected_check": "coverage_set_equality",
+      "observed_checks_failed": [
+        "coverage_set_equality",
+        "evidence_shard_concat_order"
+      ],
+      "pass": true
+    },
+    {
+      "control_id": "NEG-manifest_digest_blob",
+      "expected_check": "manifest_digest_blob",
+      "observed_checks_failed": [
+        "manifest_digest_blob"
+      ],
+      "pass": true
+    },
+    {
+      "control_id": "NEG-manifest_no_commit_fields",
+      "expected_check": "manifest_no_commit_fields",
+      "observed_checks_failed": [
+        "manifest_no_commit_fields"
+      ],
+      "pass": true
+    },
+    {
+      "control_id": "NEG-manifest_tree_complete",
+      "expected_check": "manifest_tree_complete",
+      "observed_checks_failed": [
+        "manifest_tree_complete"
+      ],
+      "pass": true
+    },
+    {
+      "control_id": "NEG-evidence_anchor_literal",
+      "expected_check": "evidence_anchor_literal",
+      "observed_checks_failed": [
+        "evidence_anchor_literal"
+      ],
+      "pass": true
+    },
+    {
+      "control_id": "NEG-invocation_literal",
+      "expected_check": "invocation_literal",
+      "observed_checks_failed": [
+        "invocation_literal"
+      ],
+      "pass": true
+    },
+    {
+      "control_id": "NEG-source_commit_reachable",
+      "expected_check": "source_commit_reachable",
+      "observed_checks_failed": [
+        "source_commit_reachable"
+      ],
+      "pass": true
+    }
+  ],
+  "pass_count": 8,
+  "tdd_classification": "DEMONSTRATED_TDD",
+  "red_demonstrates": "validator refuses an absent handoff at the G05 base; not a mapping regression",
+  "tdd_transcript_reproducible": true
+}
