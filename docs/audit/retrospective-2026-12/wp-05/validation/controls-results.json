@@ -3,17 +3,14 @@
     {
       "control_id": "POS-validate-full-handoff",
       "expected_check": "ok",
-      "observed_checks_failed": [
-        "manifest_digest_match"
-      ],
-      "pass": false
+      "observed_checks_failed": [],
+      "pass": true
     },
     {
       "control_id": "NEG-coverage_set_equality",
       "expected_check": "coverage_set_equality",
       "observed_checks_failed": [
-        "coverage_set_equality",
-        "manifest_digest_match"
+        "coverage_set_equality"
       ],
       "pass": true
     },
@@ -22,7 +19,6 @@
       "expected_check": "manifest_digest_blob",
       "observed_checks_failed": [
         "manifest_digest_blob",
-        "manifest_digest_match",
         "manifest_entry_missing_file"
       ],
       "pass": true
@@ -31,7 +27,6 @@
       "control_id": "NEG-manifest_tree_complete",
       "expected_check": "manifest_tree_complete",
       "observed_checks_failed": [
-        "manifest_digest_match",
         "manifest_tree_complete"
       ],
       "pass": true
@@ -43,7 +38,7 @@
       "pass": true
     }
   ],
-  "pass_count": 4,
-  "tdd_classification": "NOT_VERIFIED_ORDER",
+  "pass_count": 5,
+  "tdd_classification": "DEMONSTRATED_TDD",
   "tdd_transcript_reproducible": true
 }
