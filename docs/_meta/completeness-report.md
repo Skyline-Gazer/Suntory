@@ -12,7 +12,7 @@ Generated as part of centralized audit archive activation (2026-12-10).
 | L5 product stage | 13 packages + 1 SPEC row | L5 gate rows in inventory | SPEC `ACCEPTED`; coding `IN_PROGRESS` / `NOT_STARTED` per row |
 | REA retrospective | 10 | G01–G10 | WP-01–03 `ACCEPTED`; WP-04 `IN_PROGRESS`; WP-05–10 `NOT_STARTED` |
 | **Manifest entries total** | **77** | (included above) | |
-| **File catalog paths** | **561** | — | Maps pre-existing `docs/**` on archive branch |
+| **File catalog paths** | **565** (`manifest.file_catalog`) | — | Maps `docs/**` on archive branch; count from manifest |
 
 ## REA traceability reuse
 
@@ -62,6 +62,20 @@ REA-WP-03 acceptance retains **210** rows with `verification_status=UNVERIFIED` 
 | No sole local-only required evidence | **Partial** — REA WP-04 still in flight; local worktrees may hold drafts **not** cited as sole evidence |
 | Branches pending deletion scanned | **Not executed** — requires separate cleanup operator checklist |
 | Remote suffices for independent audit | **Yes** for indexed scopes; gaps explicitly listed above |
+
+## Implementation field remediation (2026-12-10)
+
+| `implementation.disposition` | Count |
+| --- | ---: |
+| `REAL` | 51 |
+| `NOT_APPLICABLE` | 23 |
+| `EVIDENCE_MISSING` | 3 |
+
+`REAL` rows use merge commits / attempt-branch tips / REA producer commits (not `docs/architecture.md`).
+
+## Roadmap
+
+Created [`docs/ROADMAP.md`](../ROADMAP.md) on `audit-and-analysis` (phases → WPs → gates with Master Index linkage). No `ROADMAP` file existed on `dev` or archive before this remediation.
 
 ## Remote auditability
 

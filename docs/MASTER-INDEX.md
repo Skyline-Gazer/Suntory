@@ -10,7 +10,7 @@ Pinned cross-branch commits (immutable citations):
 | Label | SHA | Role |
 | --- | --- | --- |
 | Archive baseline | `393c750da609847d5c7702b9426d40ce5e923615` | Pre-index research snapshot |
-| REA audit tip | `1fd95159a843aecc544b3715a3eebe79f57b01ca` | `audit/rea-2026-12` evidence (read-only citation) |
+| REA audit tip | `1fd95159a843aecc544b3715a3eebe79f57b01ca` | `audit/rea-2026-12` evidence; mirrored by tag `archive/rea-2026-12/tip-2026-12-10` |
 | Product `dev` tip | `c8b3c13495d969da621df49d4135c0ec080cb7b3` | Implementation / docs on product branch |
 
 Round-2 WP inventory (36 rows), external gate inventory (9), and gate-edge inventory (106 edges) are **not re-derived here**; they are cited from:
@@ -27,7 +27,7 @@ Each manifest entry `refs` block provides eight pointers:
 | --- | --- |
 | `requirements_design` | Requirements / research / design source |
 | `spec_plan` | SPEC + PLAN |
-| `implementation` | Product implementation anchor on `dev` |
+| `implementation` | Product or PoC commit (+ path) or explicit `disposition` (`REAL` / `NOT_APPLICABLE` / `EVIDENCE_MISSING`) — never placeholder docs |
 | `acceptance_contract` | Acceptance contract / quality gate definition |
 | `execution_evidence` | Execution / test / PoC evidence |
 | `independent_qa` | Independent QA ruling |
@@ -67,7 +67,7 @@ L5 coding packages (`WP-L5-L5-WP-01` … `WP-L5-L5-WP-11C`): see manifest rows; 
 
 ## Archived file catalog
 
-`docs/_meta/manifest.json` → `file_catalog` lists **561** `docs/**` paths on this branch with introducing commit SHA and `sha256` digest (baseline-era tree plus `_meta` tooling).
+`docs/_meta/manifest.json` → `file_catalog` lists **`len(file_catalog)`** paths (currently **565** (see `verify_index.py` / `manifest.file_catalog`)) under `docs/**` with introducing commit SHA and `sha256` digest. Roadmap: [`docs/ROADMAP.md`](ROADMAP.md).
 
 ## Validation
 
