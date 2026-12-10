@@ -1,0 +1,274 @@
+{
+  "receipt_version": "2.0.0",
+  "receipt_type": "independent_qa_verdict",
+  "receipt_supersedes": {
+    "9d7dc1bb1eed84798690cde79870b6c071c30715": "docs/audit/retrospective-2026-12/wp-05/qa-receipt.json",
+    "note": "v1 incorrectly stated five L5-IMPL merge SHAs were absent from the git object database; they are GitHub PR merge commits retrievable by SHA fetch. v2 corrects check D, finding FIND-QA-L5-MERGE-OBJECT-MISSING, sample E for L5-WP-02, and verdict_basis. All other accepted check results unchanged from v1."
+  },
+  "audit_wp": "REA-WP-05",
+  "audit_gate": "REA-G05",
+  "qa_round": 1,
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "verdict_basis": "At handoff tip Z (fc6327f35c855b1c963fe9a9736815856eb9a44a) round-4 audit-process remediation remains valid (validator/controls/transcript fixed points, 13,774/13,774 coverage, ten-row disposition correction vs round-2). PASS_WITH_LIMITATIONS still applies for inherited G03/G04 upstream preservation (not re-derived in WP-05 rows), authority heuristics stated in report.md, and §14 TDD where RED is empty-handoff refusal at G04 base rather than mapping-regression evidence—not because L5 merge SHAs lack git objects (v1 error corrected in v2).",
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "g05_base_commit": "08b55414c3e1e304eadeafe26cc0e1a23554c79b",
+    "producer_output_commit": "7ecfff5b695d18b9e0086d7b3674d07cbd2c7c59",
+    "handoff_tip_commit": "fc6327f35c855b1c963fe9a9736815856eb9a44a",
+    "producer_intermediate_commit": "8649e614844d364059378326f8c7bf3c116be50b",
+    "tdd_capture_revision": "92ccf40a60dae2331d9927ba7c30c83199a60a5b",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "manifest_sha256": "763b84ca3841b4212e50768d99a735a6180e336d7a0864d8ccecbc4bc8436785",
+    "evidence_sha256": "72a1bf7137fde3d9f947dffc52be4dd93a401fd3c8848af80a6a2529967d747e",
+    "qa_receipt_v1_commit": "9d7dc1bb1eed84798690cde79870b6c071c30715"
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-OD-01)",
+    "principal_session_id": "orca_session_id:7b710161-9546-4134-894b-e70e8f92724b",
+    "task_id": "task_43739e1322e8",
+    "dispatch_id": "ctx_c0b8367359bf",
+    "prior_task_id": "task_ee5a8e2835e0",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "qa_worktree": "/home/ian/orca/workspaces/Suntory/rea-wp05-qa-1",
+    "subagents_used": 0
+  },
+  "independence": {
+    "overlap": "none",
+    "statement": "Fresh principal QA session; not the producing principal or any producing subagent.",
+    "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json authored (v1 remains in history)"
+  },
+  "l5_pr_merge_ref_verification": {
+    "commands": [
+      "git fetch origin cff1d9b1bdcfb92d133213df0d45c9a4ecba393e",
+      "git fetch origin e30749aad0590c1cf008ce26eda658540be40921",
+      "git fetch origin 8f6b4f7a285cde256fb41d7d98a68fe06cb1b570",
+      "git fetch origin 9b89cd0a48df56eeb43672ceb536d1f91d0952cc",
+      "git fetch origin ff87ccd51eff9d93495ef048a87122bbc72186e5",
+      "git cat-file -e <sha>^{commit} && git log -1 --format='%H %s' <sha> (each)"
+    ],
+    "observed_after_fetch": [
+      "cff1d9b1bdcfb92d133213df0d45c9a4ecba393e Merge 8f95d757d6271292afeab2e67255ecbb0f8675cf into f3f1c08587d93da254e41ed3fe0d7a85c9a9a6e2 (L5-IMPL:L5-WP-02 / PR 44)",
+      "e30749aad0590c1cf008ce26eda658540be40921 Merge e1a1182dc5f8faba9a0aa87e408b22d481f30253 into 921d3ec18709e9ecc53c74bd5ee7469ee08a3baa (L5-IMPL:L5-WP-03 / PR 35)",
+      "8f6b4f7a285cde256fb41d7d98a68fe06cb1b570 Merge 1a381c76abe9b5b9b3664f2e4a9b62dcf7b48ad5 into 9df2a1a2ebe895c277ea267434476acff7758fd6 (L5-IMPL:L5-WP-04 / PR 25)",
+      "9b89cd0a48df56eeb43672ceb536d1f91d0952cc Merge 1074a325ae742b412137e3a5cced7254790ec1ed into 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd (L5-IMPL:L5-WP-11A / PR 112)",
+      "ff87ccd51eff9d93495ef048a87122bbc72186e5 Merge 178d7a7869f2d07a1cd02a13f6f61ada59a4f588 into a0babe4ad812cf56bb3e6237aa152c8657ec91c1 (L5-IMPL:L5-WP-11B / PR 113)"
+    ],
+    "branch_reachability": "None of the five SHAs are ancestors of fc6327f35 (merge-base --is-ancestor → exit 1); they are detached PR merge refs, not missing objects.",
+    "v1_error": "v1 used git cat-file without fetching PR merge commits; absence in a default clone was misread as non-existence."
+  },
+  "tdd_classification_judgment": {
+    "recorded_class": "DEMONSTRATED_TDD",
+    "judged_class": "DEMONSTRATED_TDD",
+    "agree_with_recorded": true,
+    "caveat": "Mechanically satisfies derive_tdd_classification (reproducible RED ok=false with failures≥1, GREEN ok=true, controls pass). Semantically the RED block validates manifest_digest_blob failures because the WP-05 audit tree does not exist at G04 base 08b55414c; it does not demonstrate a mapping-order regression test. Accept the label for audit-process admission but treat RED as empty-handoff refusal, not mapping TDD."
+  },
+  "checks": {
+    "A_chain_and_scope": {
+      "result": "PASS",
+      "commands": [
+        "git ls-remote origin refs/heads/audit/rea-2026-12",
+        "git merge-base --is-ancestor 08b55414c3e1e304eadeafe26cc0e1a23554c79b fc6327f35c855b1c963fe9a9736815856eb9a44a",
+        "git show fc6327f35c855b1c963fe9a9736815856eb9a44a^..fc6327f35c855b1c963fe9a9736815856eb9a44a --stat",
+        "git diff 08b55414c3e1e304eadeafe26cc0e1a23554c79b..fc6327f35c855b1c963fe9a9736815856eb9a44a --name-only"
+      ],
+      "evidence": "Origin tip is fc6327f35. Z^..Z touches handoff-commit.json only. Diff from G04 base is confined to docs/audit/retrospective-2026-12/wp-05/. handoff-commit.json names producer 7ecfff5b695d18b9e0086d7b3674d07cbd2c7c59; manifest_sha256 and evidence_sha256 match committed blobs at Z."
+    },
+    "B_digests_committed_blobs": {
+      "result": "PASS",
+      "commands": [
+        "python3 (recompute sha256 of all 43 manifest artifacts via git show Z:path)",
+        "python3 (shard-manifest digest verification for six shards)"
+      ],
+      "evidence": "43/43 manifest artifacts match manifest.json at Z. Six shard manifests verify (SHARD-COMMIT-A/B/C, SHARD-META, SHARD-PATH-A/B); row counts 1103+1103+1103+1147+4659+4659=13774."
+    },
+    "C_coverage_reconciliation": {
+      "result": "PASS",
+      "commands": [
+        "python3 (coverage_total and expected-ids set equality)",
+        "git show 2428621c7:.../manifest.json and git show fc6327f35:.../manifest.json (coverage_total, CUMULATIVE_EFFECT)"
+      ],
+      "evidence": "coverage_total=13774; family denominators sum to 13774; CUMULATIVE_EFFECT=261 unchanged vs 2428621c7 and Z. evidence.jsonl has 13774 unique stable_id and evidence_id; equals registers/expected-ids.json. Sorted six-shard concatenation equals evidence.jsonl."
+    },
+    "D_evidence_substance_scan": {
+      "result": "PASS",
+      "commands": [
+        "python3 (unique source_commit cat-file batch; 13774-row type-aware scan)",
+        "git fetch origin <five L5 merge SHAs> then git cat-file -e and git log -1 (see l5_pr_merge_ref_verification)",
+        "git_evidence.verify_anchor where evidence_line_range set"
+      ],
+      "evidence": "3314 unique source_commit values. Five L5-IMPL rows cite GitHub PR merge commits (cff1d9b1, e30749aa, 8f6b4f7a, 9b89cd0a, ff87ccd5); after git fetch origin <sha> each object resolves with expected 'Merge … into …' subject. They are not branch-reachable from audit tip Z without SHA fetch, but are real retrievable objects—not values that resolve to nothing. MERGE:* rows use symbolic evidence_path; cumulative rows use authority strings in observed. No line-range anchor failures in spot checks. Ten disposition moves vs 2428621c7 only (see finding_disposition_round2)."
+    },
+    "E_substantive_disposition_sample": {
+      "result": "PASS",
+      "commands": [
+        "Manual review of 20 sampled stable_id rows in evidence.jsonl"
+      ],
+      "samples": [
+        {
+          "stable_id": "C-0424",
+          "judgment": "FINDING/NON_WP_EDIT appropriate: product commit message with no WP authority."
+        },
+        {
+          "stable_id": "R2-IMPL:B2-W0-TOOLCHAIN",
+          "judgment": "FINDING appropriate: no attempt merge ref; diff n/a in observed."
+        },
+        {
+          "stable_id": "L5-IMPL:L5-WP-02",
+          "judgment": "VERIFIED: pr=44 merge SHA cff1d9b1 is a real GitHub PR merge commit (fetchable by SHA); anchors prs.tsv row; not an ancestor of Z but existence confirmed."
+        },
+        {
+          "stable_id": "UNMERGED:POST-CUTOFF-PR-112",
+          "judgment": "VERIFIED with UNMERGED_CANDIDATE_IN_HISTORY; separate from product at B — consistent with report."
+        },
+        {
+          "stable_id": "CUMUL:000008",
+          "judgment": "FINDING/CUMULATIVE_CONFLICT: competing authorities NON_WP_EDIT vs not-stated on path absent at B."
+        },
+        {
+          "stable_id": "P-000125",
+          "judgment": "FINDING/CHANGE_WITHOUT_AUTHORITY: path absent at B with not-stated authority (round-3 correction)."
+        },
+        {
+          "stable_id": "C-2763",
+          "judgment": "FINDING/CHANGE_WITHOUT_AUTHORITY: orphan legacy with not-stated authority (round-3 correction)."
+        },
+        {
+          "stable_id": "MERGE:C-0158",
+          "judgment": "VERIFIED: merge-parent inventory row present."
+        },
+        {
+          "stable_id": "PROD:0059",
+          "judgment": "VERIFIED: git-diff status line tied to origin..B product diff."
+        },
+        {
+          "stable_id": "L5-IMPL:L5-WP-11C",
+          "judgment": "FINDING/AUTHORITY_WITHOUT_CHANGE: no merged PR at B."
+        },
+        {
+          "stable_id": "REVERT:C-0254",
+          "judgment": "VERIFIED revert record linked to C-0254 message."
+        },
+        {
+          "stable_id": "C-1945",
+          "judgment": "FINDING for product revert without authority — appropriate."
+        },
+        {
+          "stable_id": "R2-IMPL:B2-W7-FINAL-ACCEPT",
+          "judgment": "VERIFIED with attempt branch ref and diff stats in observed."
+        },
+        {
+          "stable_id": "C-3300",
+          "judgment": "VERIFIED product commit mapped to WP-11A authority."
+        },
+        {
+          "stable_id": "UNMERGED:PR-112",
+          "judgment": "VERIFIED candidate inventory; complements POST-CUTOFF row."
+        },
+        {
+          "stable_id": "CUMUL:000100",
+          "judgment": "FINDING cumulative conflict across WP authorities — appropriate."
+        },
+        {
+          "stable_id": "R2-IMPL:B2-W4-SP01",
+          "judgment": "VERIFIED with attempt branch and diff line count."
+        },
+        {
+          "stable_id": "L5-IMPL:L5-WP-01",
+          "judgment": "FINDING/AUTHORITY_WITHOUT_CHANGE for pr=54 with empty merge."
+        },
+        {
+          "stable_id": "C-2431",
+          "judgment": "VERIFIED orphan revert under HISTORICAL_ORPHAN_LINEAGE."
+        },
+        {
+          "stable_id": "P-000001",
+          "judgment": "VERIFIED path inventory with evidence at B."
+        }
+      ]
+    },
+    "F_bidirectional_mapping_gap_classes": {
+      "result": "PASS",
+      "commands": [
+        "python3 Counter on gap_class and verdict in evidence.jsonl",
+        "grep registers/findings-register.jsonl"
+      ],
+      "evidence": "Populated gap_class counts: CHANGE_WITHOUT_AUTHORITY 1768, CUMULATIVE_CONFLICT 522, UNMERGED_CANDIDATE_IN_HISTORY 24, AUTHORITY_WITHOUT_CHANGE 10, NON_WP_EDIT 159. forward_mapping/backward_mapping present on sampled rows. Findings register aligns with FINDING verdict rows."
+    },
+    "G_section14_tdd": {
+      "result": "PASS_WITH_LIMITATIONS",
+      "commands": [
+        "git archive 92ccf40a60dae2331d9927ba7c30c83199a60a5b docs/audit/retrospective-2026-12/wp-05 | tar -x; python3 validate_handoff.py --root $T --git-commit 08b55414c… (RED) and --git-commit 92ccf40a… (GREEN) using delivered-repo script",
+        "python3 scripts/run_controls.py",
+        "python3 tdd_transcript_util.transcript_matches_validator",
+        "scratch: sed transcript failures 43→42 → matcher false; pin dd7229a2… (not ancestor of Z) → matcher false"
+      ],
+      "evidence": "RED reproduces {\"ok\":false,\"failures\":43,\"checks\":46} exit=1; GREEN {\"ok\":true,\"failures\":0,\"checks\":4} exit=0 when validate_handoff.py from Z repo is used with materialised --root (git blob reads use REPO_ROOT). capture_revision 92ccf40a is ancestor of Z. Re-running validate_handoff.py and run_controls.py at Z leaves validation.json and validation/controls-results.json byte-identical; tdd_transcript_reproducible true; pass_count 5/5. validate_handoff.py and run_controls.py unchanged vs 4b73e6533. Literal transcript command that invokes materialised copy of validate_handoff.py would break REPO_ROOT — matcher uses correct pattern."
+    },
+    "H_upstream_preservation": {
+      "result": "PASS",
+      "commands": [
+        "read manifest.json upstream_manifest_digests / upstream_preservation",
+        "read wp-04 evidence CROSS:G03-210-UNVERIFIED-PRESERVED (read-only compare)"
+      ],
+      "evidence": "manifest pins G01–G04 digests and states G03_UNVERIFIED_210 preserved read-only and G04_CROSS_G03 preserved. WP-05 does not reclassify upstream rows; report.md restates G03 93/210/0 and G04 658/1 limitation. No edits to wp-01..wp-04 producer artifacts in Z scope."
+    }
+  },
+  "finding_disposition_round2": {
+    "result": "PASS",
+    "commands": [
+      "python3 diff evidence.jsonl verdict/gap_class 2428621c7 vs fc6327f35"
+    ],
+    "evidence": "Exactly ten rows changed VERIFIED→FINDING with gap_class CHANGE_WITHOUT_AUTHORITY: C-2763, C-2837, C-2917, C-3017, C-3031, C-3096, C-3101, C-3110, C-3305, P-000125; authority not-stated (not-stated). No other verdict/gap changes vs 2428621c7. evidence.jsonl identical vs 4b73e6533 except handoff-adjacent files."
+  },
+  "fail_open_controls": {
+    "commands": [
+      "scratch: append bogus manifest artifact → validate_handoff",
+      "scratch: delete report.md → validate_handoff"
+    ],
+    "bogus_checks_fired": [
+      "manifest_digest_blob",
+      "manifest_entry_missing_file"
+    ],
+    "delete_checks_fired": [
+      "manifest_entry_missing_file"
+    ]
+  },
+  "findings": [
+    {
+      "id": "FIND-QA-L5-PR-MERGE-REACHABILITY",
+      "severity": "scope_note",
+      "summary": "Five L5-IMPL source_commit values are GitHub pull-request merge commits (Merge <head> into <base>). They are real git objects retrievable via git fetch origin <sha> but are not ancestors of audit branch tip Z; verifiers must fetch by SHA. This is a reachability/note for reproduction, not a defect in WP-05 dispositions.",
+      "evidence_command": "l5_pr_merge_ref_verification.commands in this receipt"
+    },
+    {
+      "id": "FIND-QA-TDD-RED-SEMANTICS",
+      "severity": "limitation",
+      "summary": "§14 RED block is fail-closed on missing audit tree at G04 base, not a mapping correctness regression.",
+      "evidence_command": "validate_handoff.py --git-commit 08b55414c on materialised capture tree → 43× manifest_digest_blob missing blob"
+    }
+  ],
+  "superseded_findings": [
+    {
+      "id": "FIND-QA-L5-MERGE-OBJECT-MISSING",
+      "receipt": "qa-receipt.json (v1)",
+      "reason": "Factually wrong: objects exist as PR merge refs after SHA fetch."
+    }
+  ],
+  "limitations": [
+    "Inherited G03 210 UNVERIFIED product criteria preserved by reference (G04 CROSS row), not re-proven in WP-05 evidence.",
+    "G01/G02/G04 receipt limitations accepted as frozen upstream inputs per manifest.",
+    "Authority heuristics for orphan lineage and NON_WP_EDIT commits as stated in report.md.",
+    "Post-cutoff PRs #112/#113 tracked both as UNMERGED inventory and L5-IMPL merge refs (merge SHAs exist but are not on product history at baseline B)."
+  ],
+  "not_verified": [],
+  "producer_script_parity": {
+    "commands": [
+      "git diff 4b73e6533..fc6327f35 -- wp-05/scripts/validate_handoff.py wp-05/scripts/run_controls.py"
+    ],
+    "result": "No diff; check names unchanged since round 3."
+  },
+  "verdict_unchanged_rationale": "PASS_WITH_LIMITATIONS remains: removing v1's erroneous L5 object-missing claim does not upgrade to PASS because inherited G03/G04 preservation, authority heuristics, and §14 RED semantic limitation still bound audit admission."
+}
