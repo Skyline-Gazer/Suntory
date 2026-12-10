@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 from dataclasses import dataclass
@@ -36,14 +37,26 @@ def blob_exists(commit: str, path: str) -> bool:
 
 
 def blob_sha256(commit: str, path: str) -> str | None:
-	if not blob_exists(commit, path):
-		return None
-	return hashlib.sha256(normalise_crlf(git_blob_raw(commit, path))).hexdigest()
+	if blob_exists(commit, path):
+		return hashlib.sha256(normalise_crlf(git_blob_raw(commit, path))).hexdigest()
+	return local_blob_sha256(path)
 
 
 def file_lines(commit: str, path: str) -> list[str]:
-	text = normalise_crlf(git_blob_raw(commit, path)).decode("utf-8")
-	return text.splitlines()
+	if blob_exists(commit, path):
+		text = normalise_crlf(git_blob_raw(commit, path)).decode("utf-8")
+		return text.splitlines()
+	local = os.path.join(REPO_ROOT, path)
+	if os.path.isfile(local):
+		return normalise_crlf(open(local, "rb").read()).decode("utf-8").splitlines()
+	return []
+
+
+def local_blob_sha256(path: str) -> str | None:
+	local = os.path.join(REPO_ROOT, path)
+	if not os.path.isfile(local):
+		return None
+	return hashlib.sha256(normalise_crlf(open(local, "rb").read())).hexdigest()
 
 
 @dataclass
@@ -61,7 +74,9 @@ def parse_line_range(rng: str) -> tuple[int, int] | None:
 
 
 def verify_anchor(commit: str, path: str, line_range: str, quote: str) -> bool:
-	if not path or not blob_exists(commit, path):
+	if not path:
+		return False
+	if not blob_exists(commit, path) and not os.path.isfile(os.path.join(REPO_ROOT, path)):
 		return False
 	if not quote:
 		return False
@@ -81,7 +96,8 @@ def anchor_single_line(commit: str, path: str, line_no: int, max_quote: int = 50
 	if line_no < 1 or line_no > len(lines):
 		return Anchor("", "", False)
 	quote = lines[line_no - 1][:max_quote]
-	return Anchor(f"{line_no}-{line_no}", quote, True)
+	rng = f"{line_no}-{line_no}"
+	return Anchor(rng, quote, verify_anchor(commit, path, rng, quote))
 
 
 def anchor_line_matching(commit: str, path: str, needle: str, max_quote: int = 500) -> Anchor:

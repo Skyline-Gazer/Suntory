@@ -44,8 +44,8 @@
   "coverage": {
     "completed_stable_ids": 659,
     "expected_stable_ids": 659,
-    "unverified_rows": 27,
-    "prior_p_unverified": 27
+    "unverified_rows": 1,
+    "prior_p_unverified": 1
   },
   "shards": [
     {
@@ -1343,7 +1343,7 @@
     {
       "shard_id": "SHARD-SUCC",
       "audit_wp": "REA-WP-04",
-      "completed_at": "2026-12-10T04:10:37Z",
+      "completed_at": "2026-12-10T04:20:51Z",
       "assigned_ids": [
         "SUCC:REA-WP-01",
         "SUCC:REA-WP-02",
@@ -1433,37 +1433,10 @@
         "SUCC:ISSUE-115-REA-REVISION-4"
       ],
       "output_digests": {
-        "shard-evidence.jsonl": "a073e9c36d32bd76ae382ea7ced210bbaa5cb265582fe40eec05ffad602a17c9",
-        "shard-matrix.tsv": "e52252b0c48769fa8c19bdba0ebf64ac582b2c1692da54f3f6fbf0aa3b6966cb"
+        "shard-evidence.jsonl": "524bcc36d03dec24799c7bce994d7e7954807f146d9ed55ea0f844958b1e58b3",
+        "shard-matrix.tsv": "3616fb042d33245d91c84ef7185c1ee8e81c276a5e4b539d04142924f353f544"
       },
-      "exceptions": [
-        "SUCC:REA-WP-03",
-        "SUCC:REA-WP-04",
-        "SUCC:REA-WP-05",
-        "SUCC:REA-WP-06",
-        "SUCC:REA-WP-07",
-        "SUCC:REA-WP-08",
-        "SUCC:REA-WP-09",
-        "SUCC:REA-WP-10",
-        "SUCC:REA-G02",
-        "SUCC:REA-G03",
-        "SUCC:REA-G04",
-        "SUCC:REA-G05",
-        "SUCC:REA-G06",
-        "SUCC:REA-G07",
-        "SUCC:REA-G08",
-        "SUCC:REA-G09",
-        "SUCC:REA-G10",
-        "SUCC:REA-OD-01",
-        "SUCC:REA-OD-03",
-        "SUCC:REA-OD-04",
-        "SUCC:REA-OD-05",
-        "SUCC:REA-OD-06",
-        "SUCC:REA-OD-07",
-        "SUCC:REA-OD-09",
-        "SUCC:REA-OD-10",
-        "SUCC:ISSUE-115-REA-REVISION-4"
-      ]
+      "exceptions": []
     }
   ],
   "principal": {
@@ -1473,13 +1446,13 @@
   "artifacts": [
     {
       "path": "evidence.jsonl",
-      "sha256": "f3a853fce4f187516874c8fa9f0c4b31cfbd07d551009664e55cb2099642ffa6",
-      "bytes": 858879
+      "sha256": "3cf259fa7d29565a155873f18bfc841352a6d3b09f457291adfbfdba395ddde8",
+      "bytes": 865841
     },
     {
       "path": "matrices/coverage.tsv",
-      "sha256": "354a2b234de73adfe3349b72adae932f5b923d606ee6a8e41d6d9d5dd3b8e95d",
-      "bytes": 188
+      "sha256": "4008f954d2d0eefac5662a3b3255b4aec05497da7df166ba879c074cd435f8fd",
+      "bytes": 187
     },
     {
       "path": "matrices/dag-edges.tsv",
@@ -1493,8 +1466,18 @@
     },
     {
       "path": "matrices/requirement-wp-gate-matrix.tsv",
-      "sha256": "d1a7d4aa4a45109b19913b49df1955fc92563d713e65d2b9d740a3c4f20d9202",
-      "bytes": 250674
+      "sha256": "3846feab595e7efe451fdac3505085edeb86f1d67c511782011afc032e57cd46",
+      "bytes": 249114
+    },
+    {
+      "path": "raw/issue-115-body.md",
+      "sha256": "23498e58ebf1d433d53f6fab57382131582babf185589543db1dbad35df1bf32",
+      "bytes": 41783
+    },
+    {
+      "path": "raw/issue-115-extraction.json",
+      "sha256": "dc239c9d7fcd6a879cd67f7ff71a6e748db05ae64af29665209c6af1af34a63c",
+      "bytes": 656
     },
     {
       "path": "registers/delta-register.jsonl",
@@ -1508,13 +1491,13 @@
     },
     {
       "path": "registers/findings-register.jsonl",
-      "sha256": "06ec4b76ec05374e35252945971903ecfdb6edbed91bbd8c486d5924324b6de4",
-      "bytes": 1116
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
     },
     {
       "path": "report.md",
-      "sha256": "92baebf0cef04c14c2731bf5f4b715456cb46d197393707359b6041c5bab4800",
-      "bytes": 3764
+      "sha256": "60278f20f7a3326a95ee20f04bb3a0a853a612b964a4f2cfc8dd73c587186987",
+      "bytes": 3762
     },
     {
       "path": "runtime-facts.json",
@@ -1532,14 +1515,19 @@
       "bytes": 4349
     },
     {
+      "path": "scripts/extract_issue_115_body.py",
+      "sha256": "1ecc25ab11c7da2b416456188ae7670cb18a06d937a79a0a65f9a67824d40189",
+      "bytes": 1958
+    },
+    {
       "path": "scripts/freeze_denominators.py",
       "sha256": "a04f5f018b6a428f9410857f03b534a50068415226c08c3ab934d316784a2a95",
       "bytes": 7802
     },
     {
       "path": "scripts/git_evidence.py",
-      "sha256": "c8457ac7b87a18d4e20dd7490e9afe10ebcd221cdfb945a188592c4ab74b36da",
-      "bytes": 3635
+      "sha256": "2652c0fe2f7b91378709c7e6956193d4785dafc38ec1070509954c32494caa2e",
+      "bytes": 4177
     },
     {
       "path": "scripts/merge_shards.py",
@@ -1558,8 +1546,8 @@
     },
     {
       "path": "scripts/run_shard.py",
-      "sha256": "d8c0a2a33b94da0bb720533b6987763185c3b64858f65afbe996a2f61a25352b",
-      "bytes": 22928
+      "sha256": "bdd8db5a151eb728ea8241e17e05838aa82c9d454a760d808f3857ab789d509d",
+      "bytes": 23143
     },
     {
       "path": "scripts/validate_handoff.py",
@@ -1568,8 +1556,8 @@
     },
     {
       "path": "scripts/wp04_config.py",
-      "sha256": "05f9670d4a8d43dfa098c95feb6a98463c92b7f8abf80982b5128b390191854f",
-      "bytes": 3467
+      "sha256": "05145dff8ef57641b74ed293dbb4e446908fc4ca7f6d9bb54d1631ad8e1c8d9b",
+      "bytes": 6648
     },
     {
       "path": "scripts/write_handoff_commit.py",
@@ -1638,18 +1626,18 @@
     },
     {
       "path": "shards/SHARD-SUCC/shard-evidence.jsonl",
-      "sha256": "a073e9c36d32bd76ae382ea7ced210bbaa5cb265582fe40eec05ffad602a17c9",
-      "bytes": 51988
+      "sha256": "17c0a2d9c063498588cee1bc887813abc3afdf5fa7c2607dd63315903991c82e",
+      "bytes": 58950
     },
     {
       "path": "shards/SHARD-SUCC/shard-manifest.json",
-      "sha256": "273ce09192c4009c7c52b59efd79fd9e7c65b54419050473260d7ea2f3af2acb",
-      "bytes": 2860
+      "sha256": "cf86bb70a6393f8f671c23af3414fa8108a3108301845b72ac2f3fbdd3e6a951",
+      "bytes": 2289
     },
     {
       "path": "shards/SHARD-SUCC/shard-matrix.tsv",
-      "sha256": "e52252b0c48769fa8c19bdba0ebf64ac582b2c1692da54f3f6fbf0aa3b6966cb",
-      "bytes": 4603
+      "sha256": "3616fb042d33245d91c84ef7185c1ee8e81c276a5e4b539d04142924f353f544",
+      "bytes": 3511
     },
     {
       "path": "shards/shard-plan.json",
@@ -1683,8 +1671,8 @@
     }
   ],
   "artifact_count": {
-    "listed": 42,
-    "on_disk_excluding_exclusions": 42
+    "listed": 45,
+    "on_disk_excluding_exclusions": 45
   },
   "output_commit_ref": "handoff-commit.json on Z2 child commit"
 }

@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 
@@ -16,6 +17,7 @@ from git_evidence import (  # noqa: E402
 	Anchor,
 	anchor_line_matching,
 	anchor_multiline_search,
+	anchor_single_line,
 	blob_sha256,
 	blob_source_ref,
 	file_lines,
@@ -29,6 +31,9 @@ from wp04_config import (  # noqa: E402
 	DAG_PATH,
 	G01_PRODUCER,
 	G03_PRODUCER,
+	ISSUE_115_BODY_PATH,
+	ISSUE_115_GZ_PATH,
+	ISSUE_115_GZ_SHA256,
 	L5_DISPATCH_PATH,
 	L5_PACKAGES_PATH,
 	L5_READINESS_SHA,
@@ -37,6 +42,7 @@ from wp04_config import (  # noqa: E402
 	R2_WP_SPEC_PATH,
 	REPO_ROOT,
 	ROUND2_CLOSEOUT_SHA,
+	SUCC_ISSUE_115_BODY_AUTHORITY,
 	WP01_INVENTORY,
 	WP04_ROOT,
 )
@@ -499,9 +505,40 @@ def anchor_issue_comment(needle: str) -> tuple[str, str, Anchor, str]:
 	return commit, path, Anchor("", "", False), issue_source_ref(115)
 
 
+def emit_issue_115_body_succ(
+	shard: str,
+	stable_id: str,
+	line_no: int,
+	judgment: str,
+	claim: str,
+) -> dict:
+	commit = subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"]).decode().strip()
+	anchor = anchor_single_line(commit, ISSUE_115_BODY_PATH, line_no)
+	note = (
+		f"Quoted text is the pinned Issue #115 body snapshot at {commit} ({ISSUE_115_BODY_PATH}); "
+		f"materialized from {ISSUE_115_GZ_PATH} sha256 {ISSUE_115_GZ_SHA256}."
+	)
+	return emit(
+		shard,
+		stable_id,
+		claim,
+		commit,
+		ISSUE_115_BODY_PATH,
+		anchor,
+		judgment,
+		"",
+		note,
+		source_ref=issue_source_ref(115),
+	)
+
+
 def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 	rows: list[dict] = []
 	for stable_id in assigned:
+		if stable_id in SUCC_ISSUE_115_BODY_AUTHORITY:
+			line_no, judgment, claim = SUCC_ISSUE_115_BODY_AUTHORITY[stable_id]
+			rows.append(emit_issue_115_body_succ(shard, stable_id, line_no, judgment, claim))
+			continue
 		if stable_id == "SUCC:L5-WAVE1A-DISPATCH":
 			anchor = anchor_line_matching(L5_READINESS_SHA, L5_DISPATCH_PATH, "L5-WP-01")
 			rows.append(
@@ -527,27 +564,6 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 					shard,
 					stable_id,
 					"Audit branch successor traced via Issue #15 / dispatch comments",
-					commit,
-					path,
-					anchor,
-					"satisfied" if anchor.ok else "unverified",
-					"" if anchor.ok else "FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY",
-					auth_search if not anchor.ok else "",
-					source_ref=iref,
-				)
-			)
-		elif stable_id == "SUCC:ISSUE-115-REA-REVISION-4":
-			commit, path, anchor, iref = anchor_issue_comment("REA Revision 4")
-			auth_search = (
-				f"Searched Issue #115 comment export ({commit}:{path}) for 'REA Revision 4' successor contract; "
-				f"Round-2 closeout DAG at {ROUND2_CLOSEOUT_SHA}; "
-				"no matching Owner dispatch or governance comment establishing Issue #115 Revision 4 authority was found."
-			)
-			rows.append(
-				emit(
-					shard,
-					stable_id,
-					"Issue #115 REA Revision 4 contract authority",
 					commit,
 					path,
 					anchor,

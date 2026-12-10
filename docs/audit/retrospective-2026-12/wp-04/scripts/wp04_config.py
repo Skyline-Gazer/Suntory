@@ -86,3 +86,41 @@ R2_CF_FIELD_ANCHOR_LABELS: dict[str, tuple[str, ...]] = {
 }
 
 SHARD_WRITE_ROOT = os.path.join(WP04_ROOT, "shards")
+
+ISSUE_115_GZ_PATH = "docs/audit/retrospective-2026-12/wp-01/dispatch/expected-ids/issues-all.raw.json.gz"
+ISSUE_115_GZ_SHA256 = "2dd3fe139b2bf1e9b6103eead3e2f3016c9a4309134df6b771088e8b2bc03129"
+ISSUE_115_BODY_PATH = "docs/audit/retrospective-2026-12/wp-04/raw/issue-115-body.md"
+
+# (line_no, contract_judgment, claim_quote) for Issue #115 body successors (pinned snapshot).
+SUCC_ISSUE_115_BODY_AUTHORITY: dict[str, tuple[int, str, str]] = {
+	"SUCC:ISSUE-115-REA-REVISION-4": (
+		1,
+		"satisfied",
+		"Issue #115 title line charters the Owner-directed REA Revision 4 audit plan",
+	),
+	"SUCC:REA-G02": (78, "satisfied", "Matrix row authorizes REA-G02 / Audit-01 original Firefly baseline gate"),
+	"SUCC:REA-G03": (79, "satisfied", "Matrix row authorizes REA-G03 / Audit-02 research and architecture provenance"),
+	"SUCC:REA-WP-03": (79, "satisfied", "Matrix row assigns REA-WP-03 to REA-G03 Audit-02 scope"),
+	"SUCC:REA-G04": (80, "satisfied", "Matrix row authorizes REA-G04 / Audit-03 traceability gate"),
+	"SUCC:REA-WP-04": (80, "satisfied", "Matrix row assigns REA-WP-04 to REA-G04 Audit-03 scope"),
+	"SUCC:REA-G05": (81, "satisfied", "Matrix row authorizes REA-G05 / Audit-04 implementation mapping gate"),
+	"SUCC:REA-WP-05": (81, "satisfied", "Matrix row assigns REA-WP-05 to REA-G05 Audit-04 scope"),
+	"SUCC:REA-G06": (82, "satisfied", "Matrix row authorizes REA-G06 / Audit-05 test contracts gate"),
+	"SUCC:REA-WP-06": (82, "satisfied", "Matrix row assigns REA-WP-06 to REA-G06 Audit-05 scope"),
+	"SUCC:REA-G07": (83, "satisfied", "Matrix row authorizes REA-G07 / Audit-06 CI/QA forensics gate"),
+	"SUCC:REA-WP-07": (83, "satisfied", "Matrix row assigns REA-WP-07 to REA-G07 Audit-06 scope"),
+	"SUCC:REA-G08": (84, "satisfied", "Matrix row authorizes REA-G08 / Audit-07 general retained functionality gate"),
+	"SUCC:REA-WP-08": (84, "satisfied", "Matrix row assigns REA-WP-08 to REA-G08 Audit-07 scope"),
+	"SUCC:REA-G09": (85, "satisfied", "Matrix row authorizes REA-G09 / Audit-07 motion-specific F-66 gate"),
+	"SUCC:REA-WP-09": (85, "satisfied", "Matrix row assigns REA-WP-09 to REA-G09 Audit-07 motion scope"),
+	"SUCC:REA-G10": (86, "satisfied", "Matrix row authorizes REA-G10 / Audit-08 consolidation gate"),
+	"SUCC:REA-WP-10": (86, "satisfied", "Matrix row assigns REA-WP-10 to REA-G10 Audit-08 scope"),
+	"SUCC:REA-OD-01": (94, "satisfied", "OD-01 paragraph authorizes session isolation and sequential admission"),
+	"SUCC:REA-OD-03": (98, "satisfied", "OD-03 paragraph authorizes mechanical isolation at baseline B"),
+	"SUCC:REA-OD-04": (100, "satisfied", "OD-04 paragraph authorizes machine-verifiable evidence_id discipline"),
+	"SUCC:REA-OD-05": (102, "satisfied", "OD-05/06 paragraph authorizes frozen denominator and traceability"),
+	"SUCC:REA-OD-06": (102, "satisfied", "OD-05/06 joint paragraph authorizes REA-OD-06 (no separate line in body)"),
+	"SUCC:REA-OD-07": (104, "satisfied", "OD-07 paragraph authorizes no inherited PASS / historical verdict separation"),
+	"SUCC:REA-OD-09": (108, "satisfied", "OD-09 paragraph authorizes audit versus remediation recording"),
+	"SUCC:REA-OD-10": (110, "satisfied", "OD-10 paragraph authorizes subagent shard contract"),
+}
