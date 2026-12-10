@@ -43,7 +43,7 @@ def write_for_producer(producer: str) -> str:
 			f"capture_revision: {producer}",
 			"",
 			"## RED",
-			f"# Materialise producer tree: git -C {REPO_ROOT} archive {producer} {WP05_PREFIX} | tar -x -C $T",
+			f"# Materialise producer tree: git archive {producer} {WP05_PREFIX} | tar -x -C $T",
 			f"$ python3 {VALIDATE_REL} \\",
 			f"    --root $T/{REL_ROOT} \\",
 			f"    --git-commit {TDD_RED_BASELINE_COMMIT} \\",
