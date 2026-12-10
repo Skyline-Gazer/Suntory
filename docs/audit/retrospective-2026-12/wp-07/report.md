@@ -6,8 +6,8 @@ historical_verdict records the workflow/receipt outcome on the tested tree only;
 
 ## Coverage
 
-- Total rows: **1177**
-- CONTROL: 0
+- Total rows: **1182**
+- CONTROL: 5
 - JOB: 621
 - OWNER_COMMENT: 208
 - PRODUCER_OUTPUT: 9
@@ -20,16 +20,18 @@ historical_verdict records the workflow/receipt outcome on the tested tree only;
 - HISTORICAL_FAIL: 41
 - HISTORICAL_NOT_RUN: 13
 - HISTORICAL_PASS: 833
-- HISTORICAL_PASS_UNVERIFIED: 290
+- HISTORICAL_PASS_UNVERIFIED: 295
 
 ## Present audit verdict distribution
 
 - UNVERIFIED: 54
+- VERIFIED: 5
 - VERIFIED_STATIC: 1123
 
 ## Evidence type distribution
 
 - ci: 947
+- control: 5
 - owner_acceptance: 208
 - static: 22
 

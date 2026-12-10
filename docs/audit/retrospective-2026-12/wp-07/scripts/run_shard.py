@@ -189,6 +189,7 @@ def control_row(stable: str) -> dict:
 		"audit_gate": "REA-G07",
 		"source_repository": SOURCE_REPO,
 		"verification_type": "control-registry",
+		"evidence_type": "control",
 		"source_commit": anchor,
 		"expected": f"check {spec.get('expected_check')} fires under mutation {spec.get('mutation')}",
 		"observed": json.dumps(

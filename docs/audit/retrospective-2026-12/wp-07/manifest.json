@@ -31,19 +31,24 @@
     "PRODUCER_OUTPUT": 9,
     "OWNER_COMMENT": 208,
     "STATIC_VERIFY": 3,
-    "CONTROL": 0
+    "CONTROL": 5
   },
-  "coverage_total": 1177,
+  "coverage_total": 1182,
   "artifacts": [
     {
       "path": "evidence.jsonl",
-      "bytes": 1994706,
-      "sha256": "ce278655587e0f64c3cf56d3f19964f9a0aaa6c8052a5a422d78a99cd8ea4e44"
+      "bytes": 1998835,
+      "sha256": "ba4830261d90dcf27c87db2368bfe2afb1e2dda283755c847386de51edd5b098"
     },
     {
       "path": "matrices/evidence-surface-matrix.tsv",
-      "bytes": 116701,
-      "sha256": "f382b195aec016f2927f8ab05ebd469ca7c88c7ad2634bb380a24021d079e04e"
+      "bytes": 117101,
+      "sha256": "212d3791775953877c3be5e785754846527583f8f00c1d2cc2d95355293199c6"
+    },
+    {
+      "path": "registers/control-anchor.json",
+      "bytes": 63,
+      "sha256": "09d05d38e317c97b5d1a1d583d013bee8270a47c1bc757cdea3e99669f0267fe"
     },
     {
       "path": "registers/control-specs.json",
@@ -51,14 +56,19 @@
       "sha256": "7589eeec50dc1a4435c4b0df7ffc8e9abdaca9ab2c4a4118604931d4e41232c2"
     },
     {
+      "path": "registers/delta-register.jsonl",
+      "bytes": 170,
+      "sha256": "300a70b7b301d4786e8ef071b074b2bbc04249c4852fac1402d7054a3b18a2cc"
+    },
+    {
       "path": "registers/expected-ids.json",
-      "bytes": 63178,
-      "sha256": "1229226ae7a3ad86d480ba93aad474814cd99dcc340583a642a565a21fa034f4"
+      "bytes": 63414,
+      "sha256": "4c0fc9b71b920b3443763724f3824887ac935aaa2b6328944cfa76c0a7a8c3cf"
     },
     {
       "path": "registers/frozen-expected-ids.json",
-      "bytes": 63374,
-      "sha256": "81e0c2ae1ad1772ddf35f1b199e841b66e8962328158d07f0b3e4c10b95a4ead"
+      "bytes": 63414,
+      "sha256": "4c0fc9b71b920b3443763724f3824887ac935aaa2b6328944cfa76c0a7a8c3cf"
     },
     {
       "path": "registers/raw/artifacts/46249125641.json",
@@ -4987,8 +4997,8 @@
     },
     {
       "path": "report.md",
-      "bytes": 1461,
-      "sha256": "7e8beced977f4fafa794beca8dd73dcd3d2715459481fff3e44d5adc0fd1fffa"
+      "bytes": 1488,
+      "sha256": "03a129593ca684fdee2ed68ec5c660fd14c8cb22def54f65fb0bece4bbbba6d5"
     },
     {
       "path": "runtime-facts.json",
@@ -5027,8 +5037,8 @@
     },
     {
       "path": "scripts/merge_shards.py",
-      "bytes": 8422,
-      "sha256": "320ab343898fe2dfa66a6b19b84b5dc44c89a804d6741e0e9ce8fe1b311996ac"
+      "bytes": 8466,
+      "sha256": "dc38334ce41ff3f672e239d190e4ddd1371a633f3e375b34a85a28cfdbfe4293"
     },
     {
       "path": "scripts/owner_classify.py",
@@ -5057,8 +5067,8 @@
     },
     {
       "path": "scripts/run_shard.py",
-      "bytes": 8283,
-      "sha256": "4b756f1d9f51b4f449d879a27deb6d265f6997c789789050f080e67d0d368df9"
+      "bytes": 8313,
+      "sha256": "511cab663f60c6a37f36f491a1317c7308f31ec4db216e50172f396b8a165649"
     },
     {
       "path": "scripts/validate_handoff.py",
@@ -5099,8 +5109,8 @@
     },
     {
       "shard_id": "E4",
-      "evidence_sha256": "4bd44111b9430f1c734433173e88976774c772b208d6aeb3789b194917c7f223",
-      "row_count": 3
+      "evidence_sha256": "830aac385c87f18a8afc164a311da631199efb3fd76e7ebdaa694fd1051942e9",
+      "row_count": 8
     }
   ],
   "findings": [

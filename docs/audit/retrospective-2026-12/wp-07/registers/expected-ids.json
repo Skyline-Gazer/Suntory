@@ -10,9 +10,9 @@
     "PRODUCER_OUTPUT": 9,
     "OWNER_COMMENT": 208,
     "STATIC_VERIFY": 3,
-    "CONTROL": 0
+    "CONTROL": 5
   },
-  "total_coverage_rows": 1177,
+  "total_coverage_rows": 1182,
   "families_detail": {
     "RUN": {
       "count": 326,
@@ -1222,8 +1222,14 @@
       ]
     },
     "CONTROL": {
-      "count": 0,
-      "ids": []
+      "count": 5,
+      "ids": [
+        "CTRL:001",
+        "CTRL:002",
+        "CTRL:003",
+        "CTRL:004",
+        "CTRL:005"
+      ]
     }
   },
   "shard_assignments": {
@@ -2408,6 +2414,11 @@
       "QA:b138eab2973d"
     ],
     "E4": [
+      "CTRL:001",
+      "CTRL:002",
+      "CTRL:003",
+      "CTRL:004",
+      "CTRL:005",
       "STATIC:g06-qa-receipt-digest",
       "STATIC:gh-run-count",
       "STATIC:wp01-ci-digest"

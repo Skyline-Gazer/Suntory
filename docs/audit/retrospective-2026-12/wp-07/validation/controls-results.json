@@ -1,0 +1,58 @@
+{
+  "at_commit": "4c8023a7cd47410e61f9b81810da9666db08be6e",
+  "controls": [
+    {
+      "control_id": "POS-validate-full-handoff",
+      "expected_check": "ok",
+      "mutation": "none",
+      "pass": false,
+      "observed_checks_failed": [
+        "manifest_digest_blob_commit"
+      ],
+      "failure_output_sha256": "c71c05927669ddafecd1d24c803bb31c878fb946436306501fa564bdb9f9fb7c"
+    },
+    {
+      "control_id": "NEG-coverage_set_equality",
+      "expected_check": "coverage_set_equality",
+      "mutation": "drop first evidence row",
+      "pass": true,
+      "observed_checks_failed": [
+        "coverage_set_equality",
+        "manifest_digest_blob_commit"
+      ],
+      "failure_output_sha256": "cd951f80b0d0b95be8f429c662ac46c405859ce085500a4cccc4b4023a67c10c"
+    },
+    {
+      "control_id": "NEG-manifest_digest_blob",
+      "expected_check": "manifest_digest_blob_commit",
+      "mutation": "phantom manifest artifact",
+      "pass": true,
+      "observed_checks_failed": [
+        "manifest_digest_blob_commit"
+      ],
+      "failure_output_sha256": "8c76b6f7a9db4300e29fd11cda0a015d11cfb815c81a024d9a0d1f6fc05f93d6"
+    },
+    {
+      "control_id": "NEG-verdict_derivation",
+      "expected_check": "verdict_derivation",
+      "mutation": "corrupt RUN historical_verdict",
+      "pass": false,
+      "observed_checks_failed": [
+        "manifest_digest_blob_commit"
+      ],
+      "failure_output_sha256": "c71c05927669ddafecd1d24c803bb31c878fb946436306501fa564bdb9f9fb7c"
+    },
+    {
+      "control_id": "NEG-handoff_digest_binding",
+      "expected_check": "handoff_digest_binding",
+      "mutation": "bogus handoff producer commit",
+      "pass": true,
+      "observed_checks_failed": [
+        "handoff_digest_binding",
+        "manifest_digest_blob_commit"
+      ],
+      "failure_output_sha256": "ca11b55758a652cd177df4ced5e5f3f742cb7a24a675e3af34c63504c1f33ea0"
+    }
+  ],
+  "pass_count": 3
+}
