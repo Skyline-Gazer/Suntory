@@ -1,7 +1,7 @@
 # REA-WP-04 §14 — captured by scripts/capture_tdd.py (delivered validate_handoff.py)
 
 Classification: NOT_VERIFIED_ORDER
-capture_revision: 13fae615024fb9d1f0687e06a8547121a1d17d75
+capture_revision: 03b83f6c2c2b3ee2bd3e74692f9403b68bf51633
 
 ## RED
 $ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py \
@@ -11,10 +11,10 @@ exit=1
 {"ok": false,"failures": 29,"checks": 512}
 
 ## GREEN
-# Executed at producer commit 13fae615024fb9d1f0687e06a8547121a1d17d75 (git rev-parse HEAD at capture).
+# Executed at producer commit 03b83f6c2c2b3ee2bd3e74692f9403b68bf51633 (git rev-parse HEAD at capture).
 $ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py \
     --root docs/audit/retrospective-2026-12/wp-04 \
-    --git-commit 13fae615024fb9d1f0687e06a8547121a1d17d75 \
+    --git-commit 03b83f6c2c2b3ee2bd3e74692f9403b68bf51633 \
     --json-out docs/audit/retrospective-2026-12/wp-04/validation.json
 exit=0
 {"ok": true,"failures": 0,"checks": 483}
