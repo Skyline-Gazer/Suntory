@@ -1,10 +1,10 @@
 # REA-WP-05 §14 — captured by scripts/write_tdd_transcript.py (delivered validate_handoff.py)
 
 Classification: DEMONSTRATED_TDD
-capture_revision: 8008f211aa411967f078689bbb59b42bc1b34c0c
+capture_revision: f8b3ec3ad647e5ccf1e4d216c2b825732da00241
 
 ## RED
-# Materialise producer tree: git archive 8008f211aa411967f078689bbb59b42bc1b34c0c docs/audit/retrospective-2026-12/wp-05 | tar -x -C $T
+# Materialise producer tree: git archive f8b3ec3ad647e5ccf1e4d216c2b825732da00241 docs/audit/retrospective-2026-12/wp-05 | tar -x -C $T
 $ python3 docs/audit/retrospective-2026-12/wp-05/scripts/validate_handoff.py \
     --root $T/docs/audit/retrospective-2026-12/wp-05 \
     --git-commit 08b55414c3e1e304eadeafe26cc0e1a23554c79b \
@@ -13,11 +13,11 @@ exit=1
 {"ok": false,"failures": 43,"checks": 46}
 
 ## GREEN
-# Materialise producer tree: git archive 8008f211aa411967f078689bbb59b42bc1b34c0c docs/audit/retrospective-2026-12/wp-05 | tar -x -C $T
-# Same materialised tree at capture_revision 8008f211aa411967f078689bbb59b42bc1b34c0c:
+# Materialise producer tree: git archive f8b3ec3ad647e5ccf1e4d216c2b825732da00241 docs/audit/retrospective-2026-12/wp-05 | tar -x -C $T
+# Same materialised tree at capture_revision f8b3ec3ad647e5ccf1e4d216c2b825732da00241:
 $ python3 docs/audit/retrospective-2026-12/wp-05/scripts/validate_handoff.py \
     --root $T/docs/audit/retrospective-2026-12/wp-05 \
-    --git-commit 8008f211aa411967f078689bbb59b42bc1b34c0c \
+    --git-commit f8b3ec3ad647e5ccf1e4d216c2b825732da00241 \
     --json-out /tmp/wp05-green.json
 exit=0
 {"ok": true,"failures": 0,"checks": 4}
