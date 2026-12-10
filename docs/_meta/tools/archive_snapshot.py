@@ -85,7 +85,7 @@ def main() -> int:
 
     snap_dir = SNAPSHOTS / args.id.replace("/", "_")
     snap_dir.mkdir(parents=True, exist_ok=True)
-  manifest_path = snap_dir / "snapshot-manifest.json"
+    manifest_path = snap_dir / "snapshot-manifest.json"
     records: list[dict] = []
 
     for repo_path in args.evidence_path:
