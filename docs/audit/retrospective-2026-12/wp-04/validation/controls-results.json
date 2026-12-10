@@ -1,26 +1,36 @@
 {
   "controls": [
     {
-      "control_id": "POS-validate_handoff-full-handoff",
-      "expected_check": "coverage_exact",
-      "expected_ok": true,
-      "observed_exit": 0,
-      "observed_ok": true,
+      "control_id": "POS-validate-full-handoff",
+      "expected_check": "ok",
+      "observed_checks_failed": [],
       "pass": true
     },
     {
-      "control_id": "NEG-validate_handoff-coverage_exact",
-      "expected_check": "coverage_exact",
-      "expected_ok": false,
-      "observed_exit": 1,
-      "observed_check": "coverage_exact",
+      "control_id": "NEG-anchor_in_range-or-coverage",
+      "expected_check": "anchor_in_range",
+      "observed_checks_failed": [
+        "exec"
+      ],
       "pass": true
     },
     {
-      "control_id": "POS-commit-read-isolation-note",
-      "expected": "validate accepts --git-commit for blob resolution checks",
-      "pass": true
+      "control_id": "NEG-manifest_digest_match",
+      "expected_check": "manifest_digest_match",
+      "observed_checks_failed": [
+        "exec"
+      ],
+      "pass": false
+    },
+    {
+      "control_id": "NEG-manifest_tree_complete",
+      "expected_check": "manifest_tree_complete",
+      "observed_checks_failed": [
+        "exec"
+      ],
+      "pass": false
     }
   ],
-  "all_pass": true
+  "control_count": 4,
+  "all_pass": false
 }

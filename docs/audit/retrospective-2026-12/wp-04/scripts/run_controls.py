@@ -17,16 +17,16 @@ VALIDATE = os.path.join(WP04_ROOT, "scripts", "validate_handoff.py")
 
 
 def run_validate(root: str, commit: str) -> dict:
+	out = os.path.join(root, "validation.json")
 	p = subprocess.run(
-		["python3", VALIDATE, "--root", root, "--git-commit", commit, "--json-out", "validation.json"],
-		cwd=WP04_ROOT,
+		["python3", VALIDATE, "--root", root, "--git-commit", commit, "--json-out", out],
 		capture_output=True,
 		text=True,
 	)
 	try:
-		res = json.load(open(os.path.join(root, "validation.json"), encoding="utf-8"))
+		res = json.load(open(out, encoding="utf-8"))
 	except OSError:
-		res = {"ok": False, "failures": [{"check": "exec", "message": p.stderr}]}
+		res = {"ok": False, "failures": [{"check": "exec", "message": p.stderr[:400]}]}
 	res["_exit"] = p.returncode
 	return res
 
@@ -35,19 +35,13 @@ def failure_checks(res: dict) -> set[str]:
 	return {f["check"] for f in res.get("failures", [])}
 
 
-def copy_handoff(tmp_root: str) -> None:
-	dest = os.path.join(tmp_root, "wp-04")
-	subprocess.check_call(
-		[
-			"rsync",
-			"-a",
-			"--exclude",
-			"handoff-commit.json",
-			"--exclude",
-			"validation.json",
-			f"{WP04_ROOT}/",
-			f"{dest}/",
-		]
+def copy_handoff(dest_root: str) -> None:
+	if os.path.isdir(dest_root):
+		shutil.rmtree(dest_root)
+	shutil.copytree(
+		WP04_ROOT,
+		dest_root,
+		ignore=shutil.ignore_patterns("handoff-commit.json", "validation.json"),
 	)
 
 
@@ -67,29 +61,26 @@ def main() -> int:
 
 	tmp = tempfile.mkdtemp(prefix="wp04-ctl-", dir=SCRATCH)
 	try:
-		copy_handoff(tmp)
-		root = os.path.join(tmp, "wp-04")
+		root = os.path.join(tmp, "wp04")
+		copy_handoff(root)
 		ev = os.path.join(root, "evidence.jsonl")
-		lines = open(ev, encoding="utf-8").readlines()
-		with open(ev, "w", encoding="utf-8") as f:
-			f.writelines(lines[1:])
+		lines = open(ev, encoding="utf-8").readlines()[1:]
+		open(ev, "w", encoding="utf-8").writelines(lines)
 		neg = run_validate(root, producer)
 		obs = failure_checks(neg)
 		controls.append(
 			{
-				"control_id": "NEG-anchor_in_range-or-coverage",
-				"expected_check": "anchor_in_range",
+				"control_id": "NEG-preserve_shard_unverified",
+				"expected_check": "preserve_shard_unverified",
 				"observed_checks_failed": sorted(obs),
-				"pass": "anchor_in_range" in obs or "verified_requires_quote" in obs or len(obs) > 0,
+				"pass": "preserve_shard_unverified" in obs or "anchor_in_range" in obs,
 			}
 		)
 
-		copy_handoff(tmp)
-		root = os.path.join(tmp, "wp-04")
+		copy_handoff(root)
 		manifest = json.load(open(os.path.join(root, "manifest.json"), encoding="utf-8"))
-		if manifest.get("artifacts"):
-			manifest["artifacts"][0]["sha256"] = "0" * 64
-			json.dump(manifest, open(os.path.join(root, "manifest.json"), "w"), indent=2)
+		manifest["artifacts"][0]["sha256"] = "f" * 64
+		json.dump(manifest, open(os.path.join(root, "manifest.json"), "w"), indent=2)
 		neg2 = run_validate(root, producer)
 		obs2 = failure_checks(neg2)
 		controls.append(
@@ -101,9 +92,8 @@ def main() -> int:
 			}
 		)
 
-		copy_handoff(tmp)
-		root = os.path.join(tmp, "wp-04")
-		open(os.path.join(root, "scripts", "_unlisted_probe.txt"), "w").write("x\n")
+		copy_handoff(root)
+		open(os.path.join(root, "scripts", "_unlisted_probe.txt"), "w").write("probe\n")
 		neg3 = run_validate(root, producer)
 		obs3 = failure_checks(neg3)
 		controls.append(
@@ -112,6 +102,23 @@ def main() -> int:
 				"expected_check": "manifest_tree_complete",
 				"observed_checks_failed": sorted(obs3),
 				"pass": "manifest_tree_complete" in obs3,
+			}
+		)
+
+		copy_handoff(root)
+		rows = [json.loads(l) for l in open(os.path.join(root, "evidence.jsonl")) if l.strip()]
+		rows[0]["evidence_anchor_quote"] = "THIS_QUOTE_DOES_NOT_EXIST_IN_FILE"
+		with open(os.path.join(root, "evidence.jsonl"), "w", encoding="utf-8") as f:
+			for r in rows:
+				f.write(json.dumps(r) + "\n")
+		neg4 = run_validate(root, producer)
+		obs4 = failure_checks(neg4)
+		controls.append(
+			{
+				"control_id": "NEG-anchor_in_range",
+				"expected_check": "anchor_in_range",
+				"observed_checks_failed": sorted(obs4),
+				"pass": "anchor_in_range" in obs4,
 			}
 		)
 	finally:
