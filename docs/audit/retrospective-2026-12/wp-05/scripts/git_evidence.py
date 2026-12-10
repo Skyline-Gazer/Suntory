@@ -45,6 +45,13 @@ def blob_sha256(commit: str, path: str) -> str | None:
 	return None
 
 
+def committed_blob_sha256(commit: str, path: str) -> str | None:
+	"""Digest from git object only (no working-tree fallback)."""
+	if not blob_exists(commit, path):
+		return None
+	return hashlib.sha256(normalise_crlf(git_blob_raw(commit, path))).hexdigest()
+
+
 def file_lines(commit: str, path: str) -> list[str]:
 	if blob_exists(commit, path):
 		text = normalise_crlf(git_blob_raw(commit, path)).decode("utf-8")

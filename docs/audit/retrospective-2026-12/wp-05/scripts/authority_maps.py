@@ -27,6 +27,27 @@ def _git(*args: str) -> str:
 	return subprocess.check_output(["git", "-C", REPO_ROOT, *args], stderr=subprocess.DEVNULL).decode()
 
 
+def authority_label_from_notes(notes: str) -> str | None:
+	"""Parse authority=… from PR notes, including balanced parentheses."""
+	marker = "authority="
+	idx = notes.find(marker)
+	if idx < 0:
+		return None
+	rest = notes[idx + len(marker) :]
+	buf: list[str] = []
+	depth = 0
+	for ch in rest:
+		if ch == "(":
+			depth += 1
+		elif ch == ")":
+			depth -= 1
+		elif ch in ";," and depth == 0:
+			break
+		buf.append(ch)
+	label = "".join(buf).strip()
+	return label or None
+
+
 def pr_authority_from_notes() -> dict[str, str]:
 	"""merge_commit_sha -> authority label."""
 	out: dict[str, str] = {}
@@ -36,9 +57,9 @@ def pr_authority_from_notes() -> dict[str, str]:
 		e = json.loads(line)
 		sha = e.get("commit_sha") or ""
 		notes = e.get("notes") or ""
-		m = re.search(r"authority=([^;,\)]+)", notes)
-		if sha and m:
-			out[sha] = m.group(1).strip()
+		label = authority_label_from_notes(notes)
+		if sha and label:
+			out[sha] = label
 	return out
 
 

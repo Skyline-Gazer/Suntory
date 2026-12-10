@@ -1,17 +1,23 @@
-# WP-05 validate_handoff.py TDD transcript
-# classification: DEMONSTRATED_TDD
+# REA-WP-05 §14 — captured by scripts/capture_tdd.py (delivered validate_handoff.py)
 
-### RED — missing evidence.jsonl (pre-green tree)
-$ rm docs/audit/retrospective-2026-12/wp-05/evidence.jsonl
-$ python3 docs/audit/retrospective-2026-12/wp-05/scripts/validate_handoff.py --root docs/audit/retrospective-2026-12/wp-05 --git-commit 08b55414c3e1e304eadeafe26cc0e1a23554c79b
-fail 1
-expected_check=evidence_jsonl_present
+Classification: NOT_VERIFIED_ORDER
+capture_revision: 10476d579d5f35b6940a32e90b507a0c11e8adfa
 
-### GREEN — full merge at producer commit P (re-run after producer commit)
-$ python3 docs/audit/retrospective-2026-12/wp-05/scripts/merge_shards.py
-$ python3 docs/audit/retrospective-2026-12/wp-05/scripts/validate_handoff.py --root docs/audit/retrospective-2026-12/wp-05 --git-commit 45e908d299e83955b7b5d00337f51392e6b6d0f5
+## RED
+# Materialise producer tree: git -C /home/ian/workspace/rea/rea-wp-05-audit archive 10476d579d5f35b6940a32e90b507a0c11e8adfa docs/audit/retrospective-2026-12/wp-05 | tar -x -C $T
+# Validate that tree with baseline commit (no wp-05 blobs at baseline):
+$ python3 docs/audit/retrospective-2026-12/wp-05/scripts/validate_handoff.py \
+    --root $T/docs/audit/retrospective-2026-12/wp-05 \
+    --git-commit 08b55414c3e1e304eadeafe26cc0e1a23554c79b \
+    --json-out /tmp/wp05-red.json
+exit=1
+{"ok": false,"failures": 41,"checks": 44}
+
+## GREEN
+# Same materialised tree at capture_revision 10476d579d5f35b6940a32e90b507a0c11e8adfa:
+$ python3 docs/audit/retrospective-2026-12/wp-05/scripts/validate_handoff.py \
+    --root docs/audit/retrospective-2026-12/wp-05 \
+    --git-commit 10476d579d5f35b6940a32e90b507a0c11e8adfa \
+    --json-out docs/audit/retrospective-2026-12/wp-05/validation.json
 exit=0
-
-### REFACTOR — controls
-$ python3 docs/audit/retrospective-2026-12/wp-05/scripts/run_controls.py
-exit=0
+{"ok": true,"failures": 0,"checks": 4}

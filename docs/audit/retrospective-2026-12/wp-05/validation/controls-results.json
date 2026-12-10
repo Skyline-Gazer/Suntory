@@ -13,9 +13,32 @@
         "coverage_set_equality"
       ],
       "pass": true
+    },
+    {
+      "control_id": "NEG-manifest_digest_blob",
+      "expected_check": "manifest_digest_blob",
+      "observed_checks_failed": [
+        "manifest_digest_blob",
+        "manifest_entry_missing_file"
+      ],
+      "pass": true
+    },
+    {
+      "control_id": "NEG-manifest_tree_complete",
+      "expected_check": "manifest_tree_complete",
+      "observed_checks_failed": [
+        "manifest_tree_complete"
+      ],
+      "pass": true
+    },
+    {
+      "control_id": "NEG-tdd_transcript_current",
+      "expected_check": "tdd_transcript_reproducible",
+      "observed_checks_failed": [],
+      "pass": true
     }
   ],
-  "pass_count": 2,
+  "pass_count": 5,
   "tdd_classification": "DEMONSTRATED_TDD",
   "tdd_transcript_reproducible": true
 }

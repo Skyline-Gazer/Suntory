@@ -39,6 +39,11 @@ Product diff command: `git diff --name-status 9df2a1a2 5e14fcfa` (199 path lines
 
 Findings with non-empty `gap_class` include `CHANGE_WITHOUT_AUTHORITY`, `AUTHORITY_WITHOUT_CHANGE`, `CUMULATIVE_CONFLICT`, and `UNMERGED_CANDIDATE_IN_HISTORY` (see `registers/findings-register.jsonl`). Each row retains `evidence_id` and forward/backward mapping fields.
 
+## Remediation round 1 (G05 rejection)
+
+- Fixed `authority_maps.py` to parse `authority=` labels with balanced parentheses (454 rows: `authority_wp` corrected, 0 verdict/disposition changes).
+- Ported WP-04 §14 capture/matcher fixed-point; closed validator fail-open paths; regenerated `validation.json` and `validation/controls-results.json` at producer commit.
+
 ## Limitations
 
 - Authority for pre-Suntory orphan lineage and unattributed direct commits is classified via inventory heuristics; runtime equivalence is out of scope (G02/G08/G09).

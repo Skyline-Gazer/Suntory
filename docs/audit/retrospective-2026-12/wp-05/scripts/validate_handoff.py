@@ -5,12 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import subprocess
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from git_evidence import blob_sha256  # noqa: E402
-from wp05_config import REPO_ROOT, REL_PREFIX, WP05_ROOT
+from git_evidence import blob_exists, committed_blob_sha256  # noqa: E402
+from wp05_config import REL_PREFIX, WP05_ROOT
 
 
 MANIFEST_EXCLUSIONS = {
@@ -49,6 +49,7 @@ def validate(root: str, git_commit: str | None) -> dict:
 	if not git_commit:
 		fail(res, "git_commit_required", "missing --git-commit")
 		res["ok"] = False
+		res["failure_count"] = len(res["failures"])
 		return res
 
 	reg = json.load(open(os.path.join(root, "registers", "expected-ids.json"), encoding="utf-8"))
@@ -76,24 +77,26 @@ def validate(root: str, git_commit: str | None) -> dict:
 		ok(res, "evidence_id_unique")
 
 	manifest = json.load(open(os.path.join(root, "manifest.json"), encoding="utf-8"))
-	on_disk = set(list_files(root))
-	manifest_paths = {a["path"] for a in manifest.get("artifacts", [])}
-	excluded = set(MANIFEST_EXCLUSIONS)
-	unlisted = on_disk - manifest_paths - excluded
+	listed = {a["path"]: a["sha256"] for a in manifest.get("artifacts", [])}
+	on_disk = [f for f in list_files(root) if f not in MANIFEST_EXCLUSIONS]
+	unlisted = [p for p in on_disk if p not in listed]
 	if unlisted:
-		fail(res, "manifest_tree_parity", f"unlisted: {sorted(unlisted)[:5]}")
+		fail(res, "manifest_tree_complete", f"unlisted={unlisted[:8]} count={len(unlisted)}")
 	else:
-		ok(res, "manifest_tree_parity")
+		ok(res, "manifest_tree_complete", f"listed={len(listed)} total={len(on_disk)}")
 
-	for art in manifest.get("artifacts", []):
-		tree_path = REL_PREFIX + art["path"]
-		digest = blob_sha256(git_commit, tree_path)
-		if digest and digest != art["sha256"]:
-			fail(res, "artifact_digest", art["path"])
-	if not any(f["check"] == "artifact_digest" for f in res["failures"]):
-		ok(res, "artifact_digest", "spot-check via committed blobs at P")
+	missing_on_disk = [p for p in listed if p not in on_disk]
+	if missing_on_disk:
+		fail(res, "manifest_entry_missing_file", f"missing={missing_on_disk[:8]}")
 
-	d_git = blob_sha256(git_commit, REL_PREFIX + "manifest.json")
+	for rel, digest in listed.items():
+		blob = committed_blob_sha256(git_commit, REL_PREFIX + rel)
+		if blob is None:
+			fail(res, "manifest_digest_blob", f"missing blob {rel}")
+		elif blob != digest:
+			fail(res, "manifest_digest_match", rel)
+
+	d_git = committed_blob_sha256(git_commit, REL_PREFIX + "manifest.json")
 	if d_git:
 		ok(res, "reads_committed_blob", d_git[:16])
 
@@ -106,12 +109,14 @@ def main() -> int:
 	ap = argparse.ArgumentParser()
 	ap.add_argument("--root", default=WP05_ROOT)
 	ap.add_argument("--git-commit", required=True)
-	ap.add_argument("--json-out")
+	ap.add_argument("--json-out", required=True)
 	args = ap.parse_args()
 	out = validate(args.root, args.git_commit)
-	if args.json_out:
-		json.dump(out, open(args.json_out, "w"), indent=2)
-	print("ok" if out["ok"] else f"fail {out['failure_count']}")
+	out["checks"].sort(key=lambda r: (r.get("check") or "", r.get("message") or ""))
+	with open(args.json_out, "w", encoding="utf-8") as f:
+		json.dump(out, f, indent=2)
+		f.write("\n")
+	print(json.dumps({"ok": out["ok"], "failures": out["failure_count"], "checks": len(out["checks"])}))
 	return 0 if out["ok"] else 1
 
 
