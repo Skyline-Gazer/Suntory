@@ -1,0 +1,25 @@
+{
+  "controls": [
+    {
+      "control_id": "POS-validate-full-handoff",
+      "pass": true,
+      "observed_checks_failed": []
+    },
+    {
+      "control_id": "NEG-coverage_set_equality",
+      "pass": true,
+      "observed_checks_failed": [
+        "coverage_set_equality",
+        "manifest_digest_blob"
+      ]
+    },
+    {
+      "control_id": "NEG-manifest_digest_blob",
+      "pass": true,
+      "observed_checks_failed": [
+        "manifest_digest_blob"
+      ]
+    }
+  ],
+  "pass_count": 3
+}

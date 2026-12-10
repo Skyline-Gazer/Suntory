@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "check": "coverage_set_equality",
+      "ok": true,
+      "message": "1093"
+    },
+    {
+      "check": "manifest_digest_blob",
+      "ok": true,
+      "message": "352"
+    },
+    {
+      "check": "verdict_derivation",
+      "ok": true,
+      "message": "sample"
+    },
+    {
+      "check": "handoff_digest_binding",
+      "ok": null,
+      "skipped": true,
+      "reason": "no handoff at root"
+    },
+    {
+      "check": "frozen_register_on_branch",
+      "ok": true,
+      "message": "at_commit"
+    }
+  ],
+  "failures": [],
+  "skipped_checks": [],
+  "ok": true,
+  "failure_count": 0,
+  "check_count": 5
+}
