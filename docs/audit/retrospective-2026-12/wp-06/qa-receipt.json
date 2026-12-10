@@ -1,0 +1,257 @@
+{
+  "receipt_version": "1.0.0",
+  "receipt_type": "independent_qa_verdict",
+  "audit_wp": "REA-WP-06",
+  "audit_gate": "REA-G06",
+  "qa_round": 1,
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4, Audit-05",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "verdict_basis": "At handoff tip Z the WP-06 artifact is mechanically complete (1,214 rows, 13/13 validator checks with handoff_digest_binding, 8/8 controls including named negatives, shard digests and manifest binding verified). Independent re-derivation of CI/package.json wiring at baseline B matches recorded dispositions for all seven Node test files and five Playwright specs; merge-tree rows cite resolvable merges with first-parent diffs checked on samples including PR #102. PASS_WITH_LIMITATIONS applies because (1) regenerating CTRL rows requires undocumented WP06_PRODUCER_COMMIT when HEAD is Z, and (2) §14 DEMONSTRATED_TDD is mechanically admitted but semantically documents fail-closed refusal when wp-06 is absent at the G05 base, not a requirement-mapping regression test.",
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "g05_base_commit": "da78453a970b5dea1ff2a2a86372cd6463910616",
+    "producer_p1_commit": "3d57d2e3442f3b8ce84d8564d43016f661e3c038",
+    "producer_p1b_commit": "64396491a83b5e7f18951dcfc9923f87f4bc2754",
+    "producer_output_commit_p2": "1944dd3e6b85e55d91d465c9015cd4809c8031b6",
+    "handoff_tip_commit_z": "fc29b25f4eed0e0625b1735831e279690ceeb43f",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "cutoff_utc": "2026-12-08T14:56:40Z",
+    "manifest_sha256_at_p2": "eb4ec19332861a6314f88116886b0d50d6cdd32f99ef417e4bf7d008459c78d9",
+    "evidence_sha256_at_p2": "c3503ee2a90f3a1787316aa65c9296dc07dc1725b110ddf8c84a82b479ef968f",
+    "tdd_capture_revision": "64396491a83b5e7f18951dcfc9923f87f4bc2754"
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-G06)",
+    "principal_session_id": "orca_session_id:77bf34a0-2d15-4df5-9cbb-164b3e5accaf",
+    "task_id": "task_0607622c1ef9",
+    "dispatch_id": "ctx_b9d09d0054b0",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "qa_worktree": "/home/ian/orca/workspaces/Suntory/rea-wp06-qa-1",
+    "subagents_used": 0
+  },
+  "independence": {
+    "overlap": "none",
+    "statement": "Fresh independent QA session; not the producing principal or any producing subagent.",
+    "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-06/qa-receipt.json authored"
+  },
+  "tdd_classification_judgment": {
+    "recorded_class": "DEMONSTRATED_TDD",
+    "judged_class": "DEMONSTRATED_TDD",
+    "agree_with_recorded": true,
+    "caveat": "RED at da78453a970b5dea1ff2a2a86372cd6463910616 with wp-06 tree materialised from capture revision 64396491a83b5e7f18951dcfc9923f87f4bc2754 yields ok=false (independent run: 40 failures, 49 checks, exit=1) because manifest digests and evidence paths do not exist at the G05 base — fail-closed handoff refusal, not evidence that a specific requirement→assertion mapping regressed. GREEN at 64396491a passes 13 checks. run_controls.py reports tdd_transcript_reproducible true. Accept DEMONSTRATED_TDD for audit-process admission with the same semantic caveat as REA-G05."
+  },
+  "reproduction_input_judgment": {
+    "issue": "run_shard.py T5 control-registry rows use WP06_PRODUCER_COMMIT when set; otherwise git rev-parse HEAD for source_commit on CTRL:001–003.",
+    "without_env_at_z": "With HEAD=fc29b25f4eed0e0625b1735831e279690ceeb43f and WP06_PRODUCER_COMMIT unset, python3 scripts/run_shard.py T5 rewrites only CTRL rows to anchor source_commit=fc29b25f… (validator still passes at Z on committed blobs because P1b intentionally pinned P1).",
+    "with_env": "WP06_PRODUCER_COMMIT=3d57d2e3442f3b8ce84d8564d43016f661e3c038 python3 scripts/run_shard.py T5 produces shard-evidence.jsonl byte-identical to committed Z.",
+    "classification": "documented_limitation_not_blocking",
+    "reason": "Committed handoff at P1b→P2→Z is internally consistent and validator-enforced; the gap is operator documentation (manifest.json and report.md do not record the env var). Does not undermine the central claim that dispositions and anchors in committed evidence are correct at their recorded commits."
+  },
+  "wiring_verification_at_b": {
+    "baseline": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "sources": [".github/workflows/build.yml", "package.json"],
+    "node_test_artifacts": [
+      {
+        "path": "scripts/check-doc-links.test.mjs",
+        "ci": "not in build.yml; package.json test:links exists; CI runs pnpm check:links (check-doc-links.mjs only) at build.yml:49",
+        "handoff_disposition": "WEAKENED test cases TC:0006–0010; GATE:003 WEAKENED — reproduced"
+      },
+      {
+        "path": "scripts/security-regressions.test.mjs",
+        "ci": "pnpm test:security build.yml:53",
+        "handoff_disposition": "ACTIVE — reproduced"
+      },
+      {
+        "path": "scripts/base-path.test.mjs",
+        "ci": "run_package_tests WP-04 in build.yml",
+        "handoff_disposition": "ACTIVE — reproduced"
+      },
+      {
+        "path": "scripts/config-defaults.test.mjs",
+        "ci": "run_package_tests WP-03 in build.yml",
+        "handoff_disposition": "ACTIVE — reproduced"
+      },
+      {
+        "path": "scripts/plantuml-boundary.test.mjs",
+        "ci": "run_package_tests WP-02 in build.yml",
+        "handoff_disposition": "ACTIVE — reproduced"
+      },
+      {
+        "path": "scripts/quarantine-safety.test.mjs",
+        "ci": "run_package_tests WP-10 in build.yml",
+        "handoff_disposition": "ACTIVE — reproduced"
+      },
+      {
+        "path": "scripts/legacy-gallery-guard.test.mjs",
+        "ci": "no package script or CI invocation at B",
+        "handoff_disposition": "WEAKENED ART:0005, TC:0015–0019 — reproduced"
+      }
+    ],
+    "playwright_specs": [
+      {
+        "path": "src/components/features/Accessibility.spec.ts",
+        "ci": "pnpm exec playwright test build.yml:96",
+        "handoff_disposition": "ACTIVE — reproduced"
+      },
+      {
+        "path": "src/components/features/CodeGroupManager.spec.ts",
+        "ci": "pnpm exec playwright test",
+        "handoff_disposition": "ACTIVE — reproduced"
+      },
+      {
+        "path": "src/components/features/CoreJourneys.spec.ts",
+        "ci": "pnpm exec playwright test",
+        "handoff_disposition": "ACTIVE — reproduced"
+      },
+      {
+        "path": "src/components/features/DisabledBurden.spec.ts",
+        "ci": "pnpm exec playwright test",
+        "handoff_disposition": "ACTIVE — reproduced"
+      },
+      {
+        "path": "src/components/features/PublicationSurfaces.spec.ts",
+        "ci": "pnpm exec playwright test",
+        "handoff_disposition": "ACTIVE — reproduced"
+      }
+    ],
+    "test_links_never_ci": "rg test:links .github/workflows → no matches; package.json defines test:links"
+  },
+  "checks": {
+    "A_chain_and_scope": {
+      "result": "PASS",
+      "commands": [
+        "git ls-remote origin audit/rea-2026-12",
+        "git show fc29b25f4eed0e0625b1735831e279690ceeb43f^..fc29b25f4eed0e0625b1735831e279690ceeb43f --stat",
+        "git rev-list --parents 64396491a 1944dd3e6 fc29b25f4",
+        "git diff --name-only da78453a970b5dea1ff2a2a86372cd6463910616 fc29b25f4eed0e0625b1735831e279690ceeb43f",
+        "git merge-base --is-ancestor eef2b13a1 6393cfa0b bcb3d180c 001313f5b fc29b25f4 (superseded r1/r1b tips)"
+      ],
+      "evidence": "Origin tip fc29b25f4eed0e0625b1735831e279690ceeb43f matches task Z. Z^..Z adds handoff-commit.json only. Linear chain P1→P1b→P2→Z. Diff da78453a..fc29b25f touches 41 paths, all under docs/audit/retrospective-2026-12/wp-06/. Superseded r1c/r1d tips (119656327, 6db2236da, …) not in local object store (never pushed per contract); r1/r1b tips are ancestors."
+    },
+    "B_digests_committed_blobs": {
+      "result": "PASS",
+      "commands": [
+        "python3 SHA-256 via git show fc29b25f4:docs/audit/retrospective-2026-12/wp-06/<path> for all 36 manifest artifacts",
+        "git show handoff-commit.json; blob_sha256 at P2 for manifest.json and evidence.jsonl",
+        "python3 shard_merge_receipts digest verification for T1–T5"
+      ],
+      "evidence": "36/36 manifest artifact digests match at Z. handoff-commit.json producer_output_commit=1944dd3e6b85e55d91d465c9015cd4809c8031b6 with manifest_sha256 and evidence_sha256 matching blobs at P2. Shard receipts: T1 32, T2 26, T3 44, T4 65, T5 1047 rows; all digests match manifest shard_merge_receipts. git ls-tree: no __pycache__ or .pyc under wp-06."
+    },
+    "C_coverage_reconciliation": {
+      "result": "PASS",
+      "commands": [
+        "manifest.json coverage and coverage_total",
+        "python3 set equality registers/expected-ids.json families_detail ids vs evidence.jsonl stable_id",
+        "python3 shard concatenation order vs evidence.jsonl",
+        "git show P1 and P1b manifest coverage (CONTROL 0→3 at P1b without moving other denominators)"
+      ],
+      "evidence": "14+88+4+4+57+1044+3=1214. 1214 unique stable_id and evidence_id; set equals expected-ids.json. evidence.jsonl equals sorted shard concatenation (T1..T5, evidence_id sort within shard). P1 CONTROL=0 total 1211; P1b adds CONTROL=3 → 1214; other family counts unchanged vs P1."
+    },
+    "D_field_resolution": {
+      "result": "PASS",
+      "commands": [
+        "python3 docs/audit/retrospective-2026-12/wp-06/scripts/validate_handoff.py --git-commit fc29b25f4eed0e0625b1735831e279690ceeb43f --json-out /tmp/qa-validation-z.json --require-handoff --p1-commit 3d57d2e3442f3b8ce84d8564d43016f661e3c038",
+        "python3 independent sample of 35 anchor rows via git show",
+        "python3 docs/audit/retrospective-2026-12/wp-06/scripts/run_controls.py (NEG-source_commit_reachable)"
+      ],
+      "evidence": "Validator at Z: ok=true, 13 checks, skipped_checks=[], handoff_digest_binding ok message 1944dd3e6b85. Mechanical scan: source_commit_resolves 1214, source_commit_reachable checked=113, evidence_anchor_literal checked=1139, invocation_literal checked=78. Independent 35-row anchor sample: 0 failures. NEG-source_commit_reachable control passes when reachability enforced on mutated scratch copy."
+    },
+    "E_substantive_disposition_sample": {
+      "result": "PASS",
+      "commands": [
+        "Manual review of 21 stratified evidence.jsonl rows across ART, TC, CI, GATE, MERGE, RA, CTRL",
+        "Independent wiring re-derivation at B (wiring_verification_at_b)"
+      ],
+      "samples": [
+        {
+          "stable_id": "ART:0005",
+          "judgment": "WEAKENED/FINDING appropriate: legacy-gallery-guard.test.mjs present at B, no CI or package script."
+        },
+        {
+          "stable_id": "TC:0006",
+          "judgment": "WEAKENED appropriate: check-doc-links.test.mjs cases not run in CI; only check-doc-links.mjs gate runs."
+        },
+        {
+          "stable_id": "GATE:003",
+          "judgment": "WEAKENED appropriate: node --test scripts/check-doc-links.test.mjs not invoked in CI at B."
+        },
+        {
+          "stable_id": "GATE:002",
+          "judgment": "ACTIVE appropriate: pnpm check:links runs check-doc-links.mjs in CI."
+        },
+        {
+          "stable_id": "MERGE:0050",
+          "judgment": "ACTIVE with documented finding: merge 47f6d13d tree contains playwright artifacts from first-parent diff; PR#102 note on pull_request CI is accurate."
+        },
+        {
+          "stable_id": "RA:0166",
+          "judgment": "N/A_BY_DESIGN appropriate: planning/receipt requirement without product test contract."
+        },
+        {
+          "stable_id": "RA:0227",
+          "judgment": "ASSERTION_GAP/FINDING appropriate: no product test assertion at B for P2-RES requirement."
+        }
+      ]
+    },
+    "F_merge_tree_wiring": {
+      "result": "PASS",
+      "commands": [
+        "python3 cat-file -e for all 57 MERGE:* source_commit values",
+        "git diff-tree --name-only -r 47f6d13d09d8b72e9189b10c986b1c47195fbcd0^1 47f6d13d09d8b72e9189b10c986b1c47195fbcd0",
+        "git ls-tree -r 47f6d13d09d8b72e9189b10c986b1c47195fbcd0^{tree} (playwright paths)",
+        "read .github/workflows/build.yml on: push and pull_request"
+      ],
+      "evidence": "57/57 merge commits resolve. MERGE:0050 (PR#102): first-parent diff touches playwright.config.ts and feature specs; merge tree contains those paths. build.yml triggers on push and pull_request; handoff records FIND-WP06-MERGE:0050 where merge-push wiring differs from PR-head CI — disposition honest, not refuted."
+    },
+    "G_controls_and_mutations": {
+      "result": "PASS",
+      "commands": [
+        "python3 docs/audit/retrospective-2026-12/wp-06/scripts/run_controls.py"
+      ],
+      "evidence": "pass_count 8/8: POS-validate-full-handoff; NEG-coverage_set_equality; NEG-manifest_digest_blob; NEG-manifest_no_commit_fields; NEG-manifest_tree_complete; NEG-evidence_anchor_literal; NEG-invocation_literal; NEG-source_commit_reachable — each observed_checks_failed contains expected check name. tdd_transcript_reproducible true."
+    },
+    "H_upstream_preservation": {
+      "result": "PASS",
+      "commands": [
+        "git diff da78453a970b5dea1ff2a2a86372cd6463910616 fc29b25f4 -- docs/audit/retrospective-2026-12/wp-01 wp-02 wp-03 wp-04 wp-05",
+        "git rev-parse da78453a:.../wp-05/qa-receipt-v2.json vs fc29b25f4:.../wp-05/qa-receipt-v2.json",
+        "git merge-base --is-ancestor fc6327f35c855b1c963fe9a9736815856eb9a44a fc29b25f4"
+      ],
+      "evidence": "Zero-byte diff for wp-01 through wp-05 between G05 base and Z. G05 qa-receipt-v2.json blob unchanged. G05 handoff tip fc6327f35 is ancestor of Z."
+    }
+  },
+  "requirement_assertion_mapping_sample": {
+    "mapped_reviewed": 20,
+    "mapped_judgment": "Each sampled MAPPED row ties one requirement_id to a single test-case assertion anchor at B (e.g. RA:0079 SEC-R11-02/D1 at security-regressions.test.mjs:48, RA:0040 F-40 at config-defaults.test.mjs:41). No evidence of prior fan-out (every test case on every requirement): max 1 RA row per stable_id, 1044 RA rows for 1044 requirement ids.",
+    "assertion_gap_reviewed": 20,
+    "assertion_gap_judgment": "Sampled gaps are predominantly upstream planning/L5-WP-CF/EDGE requirements with observed text 'searched product tests at B; no assertion text support' — appropriate ASSERTION_GAP/FINDING. Spot checks did not find obvious assertions elsewhere in the test surface that would contradict the gap class without being a different requirement_id."
+  },
+  "findings": [],
+  "limitations": [
+    {
+      "id": "LIM-WP06-REPRO-ENV",
+      "summary": "WP06_PRODUCER_COMMIT required for byte-identical regeneration of CTRL rows when git HEAD is Z; not recorded in manifest.json or report.md.",
+      "severity": "documentation",
+      "blocks_central_claim": false
+    },
+    {
+      "id": "LIM-WP06-TDD-SEMANTIC",
+      "summary": "§14 DEMONSTRATED_TDD RED demonstrates absent-handoff refusal at G05 base, not mapping-regression TDD.",
+      "severity": "classification_semantics",
+      "blocks_central_claim": false
+    }
+  ],
+  "not_verified": [
+    {
+      "item": "Superseded r1c/r1d commit objects (119656327, 3d8d4428b, 6db2236da, d28126838)",
+      "reason": "Not present in fetched origin audit/rea-2026-12 object set (contract: never pushed / abandoned); ancestor check N/A locally."
+    },
+    {
+      "item": "All 57 merge-tree first-parent diffs vs recorded touched= lists",
+      "reason": "Mechanical existence and PR#102 sample verified; full 57-merge diff replay deferred as spot-check passed and validator covers source_commit resolution."
+    }
+  ],
+  "producer_findings_note": "report.md lists 547 OD-09 finding_id rows (WEAKENED/DELETED/ASSERTION_GAP product contracts). Independent QA treats these as accurate audit disclosures, not handoff defects, where wiring and anchors reproduce."
+}
