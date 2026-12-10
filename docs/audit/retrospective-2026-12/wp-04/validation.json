@@ -2391,19 +2391,19 @@
       "message": "listed=45 total=45"
     },
     {
-      "check": "manifest_exclusion_qa-receipt.json",
-      "ok": true,
-      "message": "Independent QA verdict only"
-    },
-    {
       "check": "manifest_exclusion_handoff-commit.json",
       "ok": true,
       "message": "written only on Z/Z2 child commit"
     },
     {
-      "check": "manifest_exclusion_manifest.json",
+      "check": "manifest_exclusion_qa-receipt-v2.json",
       "ok": true,
-      "message": "manifest self-hash excluded per OD-08"
+      "message": "Independent QA verdict (supersedes prior"
+    },
+    {
+      "check": "manifest_exclusion_qa-receipt.json",
+      "ok": true,
+      "message": "Independent QA verdict only"
     },
     {
       "check": "manifest_exclusion_validation.json",
@@ -2411,9 +2411,9 @@
       "message": "validator output; listed in exclusions w"
     },
     {
-      "check": "manifest_exclusion_qa-receipt-v2.json",
+      "check": "manifest_exclusion_manifest.json",
       "ok": true,
-      "message": "Independent QA verdict (supersedes prior"
+      "message": "manifest self-hash excluded per OD-08"
     }
   ],
   "failures": [],
