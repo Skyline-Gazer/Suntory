@@ -2393,12 +2393,7 @@
     {
       "check": "manifest_digest_match",
       "ok": false,
-      "message": "validation/controls-results.json manifest=5ef4b2a39d0f blob=06a3252cd7a6"
-    },
-    {
-      "check": "manifest_exclusion_qa-receipt.json",
-      "ok": true,
-      "message": "Independent QA verdict only"
+      "message": "validation/controls-results.json manifest=06a3252cd7a6 blob=5ef4b2a39d0f"
     },
     {
       "check": "manifest_exclusion_manifest.json",
@@ -2411,20 +2406,25 @@
       "message": "Independent QA verdict (supersedes prior"
     },
     {
-      "check": "manifest_exclusion_validation.json",
+      "check": "manifest_exclusion_qa-receipt.json",
       "ok": true,
-      "message": "validator output; listed in exclusions w"
+      "message": "Independent QA verdict only"
     },
     {
       "check": "manifest_exclusion_handoff-commit.json",
       "ok": true,
       "message": "written only on Z/Z2 child commit"
+    },
+    {
+      "check": "manifest_exclusion_validation.json",
+      "ok": true,
+      "message": "validator output; listed in exclusions w"
     }
   ],
   "failures": [
     {
       "check": "manifest_digest_match",
-      "message": "validation/controls-results.json manifest=5ef4b2a39d0f blob=06a3252cd7a6"
+      "message": "validation/controls-results.json manifest=06a3252cd7a6 blob=5ef4b2a39d0f"
     }
   ],
   "ok": false,
