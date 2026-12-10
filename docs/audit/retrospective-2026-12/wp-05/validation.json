@@ -11,6 +11,11 @@
       "message": ""
     },
     {
+      "check": "manifest_digest_match",
+      "ok": false,
+      "message": "validation/tdd-transcript.txt"
+    },
+    {
       "check": "manifest_tree_complete",
       "ok": true,
       "message": "listed=43 total=43"
@@ -21,7 +26,12 @@
       "message": "a363c7bf7639f05d"
     }
   ],
-  "failures": [],
-  "ok": true,
-  "failure_count": 0
+  "failures": [
+    {
+      "check": "manifest_digest_match",
+      "message": "validation/tdd-transcript.txt"
+    }
+  ],
+  "ok": false,
+  "failure_count": 1
 }
