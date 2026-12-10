@@ -1,10 +1,10 @@
 # REA-WP-05 §14 — captured by scripts/write_tdd_transcript.py (delivered validate_handoff.py)
 
 Classification: NOT_VERIFIED_ORDER
-capture_revision: 3cf7c491ef0b2596787461e579bb30f1e3457b88
+capture_revision: 29f785947f1eb18b0065b150b3cb198448165e55
 
 ## RED
-# Materialise producer tree: git archive 3cf7c491ef0b2596787461e579bb30f1e3457b88 docs/audit/retrospective-2026-12/wp-05 | tar -x -C $T
+# Materialise producer tree: git archive 29f785947f1eb18b0065b150b3cb198448165e55 docs/audit/retrospective-2026-12/wp-05 | tar -x -C $T
 $ python3 docs/audit/retrospective-2026-12/wp-05/scripts/validate_handoff.py \
     --root $T/docs/audit/retrospective-2026-12/wp-05 \
     --git-commit 08b55414c3e1e304eadeafe26cc0e1a23554c79b \
@@ -13,10 +13,10 @@ exit=1
 {"ok": false,"failures": 43,"checks": 46}
 
 ## GREEN
-# Same materialised tree at capture_revision 3cf7c491ef0b2596787461e579bb30f1e3457b88:
+# Same materialised tree at capture_revision 29f785947f1eb18b0065b150b3cb198448165e55:
 $ python3 docs/audit/retrospective-2026-12/wp-05/scripts/validate_handoff.py \
     --root docs/audit/retrospective-2026-12/wp-05 \
-    --git-commit 3cf7c491ef0b2596787461e579bb30f1e3457b88 \
+    --git-commit 29f785947f1eb18b0065b150b3cb198448165e55 \
     --json-out docs/audit/retrospective-2026-12/wp-05/validation.json
 exit=0
 {"ok": true,"failures": 0,"checks": 4}
