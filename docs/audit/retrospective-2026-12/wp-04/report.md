@@ -1,49 +1,97 @@
-# REA-WP-04 / REA-G04 — Audit-03 SPEC/PLAN/WP/gate/DAG traceability
+# REA-WP-04 / REA-G04 — Audit-03 (remediation P2)
 
-## Scope
+Generated: 2026-12-10T02:01:32Z
 
-Audit-03 disposition for Round 2 frozen plan (`84e06ad5`), L5 implementation readiness (`75e2350a`), DAG gates/edges, discovered campaign successors, and cross-stage consistency checks. Out of scope: product implementation diff (WP-05), test integrity (WP-06), runtime product behaviour (WP-08/09).
+## Scope and method
 
-## Method
+SPEC/PLAN/WP/gate/DAG traceability at pinned Round 2 closeout (`84e06ad5`) and L5 readiness (`75e2350a`). Every evidence row uses a literal anchor in `evidence_path` at `source_commit`, or Issue `#115` comment `html_url` for non-file successors. Planning validation is not runtime product evidence.
 
-- Froze `shards/shard-plan.json` and `registers/expected-ids.json` before shard execution (`freeze_denominators.py` parses pinned blobs).
-- Five disjoint shards; Cursor Task subagents ran `run_shard.py` with `model=composer-2.5` (see `shards/subagent-execution.json`).
-- Deterministic merge + `validate_handoff.py` + `run_controls.py`.
+## Coverage vs pinned denominators
 
-## Frozen denominators (parsed vs Issue #115 claims)
+| Family | Denominator (frozen) | Dispositioned |
+| --- | ---: | ---: |
+| Round 2 WP | 36 | 36 |
+| External gate | 9 | 9 |
+| DAG edge | 106 | 106 |
+| L5 unit | 13 | 13 |
+| Successor delta | 42 | 42 |
+| Cross-stage | 12 | 12 |
+| **Total rows** | **659** | **659** |
 
-| Family | Issue claim | Parsed source | Match |
-| --- | ---: | ---: | :---: |
-| Round 2 WP | 36 | 36 | yes |
-| External gate | 9 | 9 | yes |
-| DAG edge | 106 | 106 | yes |
-| L5 unit | 13 | 13 | yes |
-| Successor delta v1 | 0 initial | 42 | additive |
-| Cross-stage checks | — | 12 | — |
-| **Coverage rows** | — | **659** | — |
+Issue #115 claimed 36/9/106/13 — parsed from pinned DAG/spec: **all match** (see `registers/expected-ids.json`).
 
-## Coverage summary (WP-04 denominators)
+## Verification status (WP-04 ledger)
 
-- **659** stable IDs dispositioned with zero coverage-set gaps vs frozen register.
-- **147** rows `UNVERIFIED` (primarily B2 wave execution lineage, partial L5/R2 contract-field anchors, and planning-only statements per R4).
-- **0** `CONTRADICTED` in WP-04's own ledger.
+| Verdict | Count |
+| --- | ---: |
+| VERIFIED | 587 |
+| UNVERIFIED | 72 |
+
+Only rows with resolvable anchors and matching `source_ref`/`source_commit` are `VERIFIED` (OD-04).
+
+## Gap classes (finding-linked)
+
+| Gap class | Row count |
+| --- | ---: |
+| `REQ_WITHOUT_WP` | 0 |
+| `GATE_WITHOUT_REQ` | 0 |
+| `WP_WITHOUT_REQ` | 0 |
+| `EDGE_DANGLING` | 0 |
+| `EDGE_CONTRADICTS_PLAN` | 0 |
+| `SUCCESSOR_WITHOUT_AUTHORITY` | 26 |
+| `SCOPE_OVERLAP` | 0 |
+| `SUPERSEDED_WITHOUT_RECORD` | 0 |
+
+## Round 2 WP disposition summary (36)
+
+| WP ID | Verdict | Contract judgment | Finding |
+| --- | --- | --- | --- |
+| `B2-W0-ERRATA` | VERIFIED | satisfied |  |
+| `B2-W0-FAULT-POC` | VERIFIED | satisfied |  |
+| `B2-W0-GM-POC` | VERIFIED | satisfied |  |
+| `B2-W0-PERF-BASE` | VERIFIED | satisfied |  |
+| `B2-W0-TOOLCHAIN` | VERIFIED | satisfied |  |
+| `B2-W1-ATTACH-CONTAIN` | VERIFIED | satisfied |  |
+| `B2-W1-CONFIG-DIAG-SEC` | VERIFIED | satisfied |  |
+| `B2-W1-PAGEFIND` | VERIFIED | satisfied |  |
+| `B2-W1-SURFACES-FEEDS-INDEX` | VERIFIED | satisfied |  |
+| `B2-W1-TAX-ID-LEGACY` | VERIFIED | satisfied |  |
+| `B2-W2-CANDIDATE-INTEGRATE` | VERIFIED | satisfied |  |
+| `B2-W3-QPKG-QUAL` | VERIFIED | satisfied |  |
+| `B2-W4-C3-ROUTERS` | VERIFIED | satisfied |  |
+| `B2-W4-SP01` | VERIFIED | satisfied |  |
+| `B2-W4-SP02` | VERIFIED | satisfied |  |
+| `B2-W4-SP03` | VERIFIED | satisfied |  |
+| `B2-W4-SP04` | VERIFIED | satisfied |  |
+| `B2-W4-SP05` | VERIFIED | satisfied |  |
+| `B2-W4-SP06` | VERIFIED | satisfied |  |
+| `B2-W4-SP07-BASE` | VERIFIED | satisfied |  |
+| `B2-W4-SP08` | VERIFIED | satisfied |  |
+| `B2-W4-SP09-BASE` | VERIFIED | satisfied |  |
+| `B2-W4-SP10` | VERIFIED | satisfied |  |
+| `B2-W4-SP11` | VERIFIED | satisfied |  |
+| `B2-W4-SP12` | VERIFIED | satisfied |  |
+| `B2-W5-OD10-BRIEF` | VERIFIED | satisfied |  |
+| `B2-W5-PERF-PROPOSAL` | VERIFIED | satisfied |  |
+| `B2-W5-SP07-INCR` | VERIFIED | satisfied |  |
+| `B2-W6-OD08-BRIEF` | VERIFIED | satisfied |  |
+| `B2-W6-SP09-FINAL` | VERIFIED | satisfied |  |
+| `B2-W6-SP11-BUDGET-GATE` | VERIFIED | satisfied |  |
+| `B2-W6B-QPKG-QUAL` | VERIFIED | satisfied |  |
+| `B2-W6B-REGRESSION-GATES` | VERIFIED | satisfied |  |
+| `B2-W6B-ROUTER-INTEGRATE` | VERIFIED | satisfied |  |
+| `B2-W7-CONSOLIDATE` | VERIFIED | satisfied |  |
+| `B2-W7-FINAL-ACCEPT` | VERIFIED | satisfied |  |
+
+## Findings register
+
+`registers/findings-register.jsonl` contains **5** finding records with OD-09 fields: severity, root_cause, proposed_repair_wp, evidence_ids.
 
 ## Upstream preservation (R10)
 
-- **G01** PASS_WITH_LIMITATIONS — manifest/evidence digests verified at producer `c606598`; not altered.
-- **G02** PASS — limitations remain assigned to G08/G09; not corrected here.
-- **G03** PASS_WITH_LIMITATIONS — **93 VERIFIED / 210 UNVERIFIED / 0 CONTRADICTED** preserved read-only; WP-04 does not reclassify G03 rows (`CROSS:G03-210-UNVERIFIED-PRESERVED`).
+- **G03** producer `b45d7d97a7c328ffae2cbf6e3556ed2092a70de8`: **93 VERIFIED / 210 UNVERIFIED / 0 CONTRADICTED** — not reclassified (`CROSS:G03-210-UNVERIFIED-PRESERVED`).
+- **G01/G02** receipts and limitations remain read-only.
 
-## Gap classes observed (findings register)
+## Audit-process vs product
 
-Explicit finding IDs are recorded in `registers/findings-register.jsonl` when contract anchors are missing or execution evidence is out of scope. No silent drops: every assigned stable ID has a row in `evidence.jsonl`.
-
-## Audit-process status vs product verdict
-
-This handoff reports **audit-process disposition completeness** against WP-04 denominators only. **REA-G04 PASS/FAIL is for Independent QA**, not the producer.
-
-## Limitations
-
-- B2 W0–W7 **execution** reconstruction is planning-inventory UNVERIFIED; historical evidence route is WP-07.
-- Planning anchors are not runtime gate evidence (see `CROSS:PLANNING-NOT-RUNTIME-EVIDENCE`).
-- Matrix rows are shard-merged; WP-10 owns campaign consolidation TSVs.
+This report is **audit-process disposition** for REA-G04. It does not declare product acceptance.

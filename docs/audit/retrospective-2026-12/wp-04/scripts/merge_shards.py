@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Deterministic merge of WP-04 shard outputs."""
+"""Merge WP-04 shards; LF TSVs; manifest binds committed-blob digests."""
 from __future__ import annotations
 
-import csv
 import hashlib
 import json
 import os
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+from git_evidence import blob_sha256, write_tsv_lf  # noqa: E402
 from wp04_config import (  # noqa: E402
 	BASELINE_B,
 	BASELINE_TREE,
 	CUTOFF_UTC,
+	DAG_PATH,
 	G01_EVIDENCE_SHA256,
 	G01_MANIFEST_SHA256,
 	G02_EVIDENCE_SHA256,
@@ -20,137 +22,163 @@ from wp04_config import (  # noqa: E402
 	G03_EVIDENCE_SHA256,
 	G03_MANIFEST_SHA256,
 	G03_PRODUCER,
+	L5_PACKAGES_PATH,
+	L5_READINESS_SHA,
 	ORCA_SESSION,
 	PRINCIPAL_MODEL,
+	REPO_ROOT,
+	ROUND2_CLOSEOUT_SHA,
 	WP04_BASE_COMMIT,
 	WP04_ROOT,
 )
 
+REL_PREFIX = "docs/audit/retrospective-2026-12/wp-04/"
 
-def sha_file(path: str) -> str:
-	h = hashlib.sha256()
-	with open(path, "rb") as f:
-		for chunk in iter(lambda: f.read(1 << 20), b""):
-			h.update(chunk)
-	return h.hexdigest()
+MANIFEST_EXCLUSIONS = {
+	"manifest.json": "manifest self-hash excluded per OD-08",
+	"handoff-commit.json": "written only on Z/Z2 child commit",
+	"qa-receipt.json": "Independent QA verdict only",
+	"validation.json": "validator output; listed in exclusions with rationale",
+}
+
+
+def sha_lf_file(path: str) -> str:
+	data = open(path, "rb").read().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+	return hashlib.sha256(data).hexdigest()
 
 
 def load_jsonl(path: str) -> list[dict]:
 	return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
 
 
+def list_handoff_files() -> list[str]:
+	out: list[str] = []
+	for dirpath, _, filenames in os.walk(WP04_ROOT):
+		for name in filenames:
+			full = os.path.join(dirpath, name)
+			rel = os.path.relpath(full, WP04_ROOT).replace("\\", "/")
+			out.append(rel)
+	return sorted(out)
+
+
+def artifact_digest(commit: str, rel_path: str) -> str:
+	"""Digest matching committed blob after commit (LF normalised)."""
+	tree_path = REL_PREFIX + rel_path
+	blob = blob_sha256(commit, tree_path)
+	if blob:
+		return blob
+	return sha_lf_file(os.path.join(WP04_ROOT, rel_path))
+
+
 def main() -> int:
 	reg = json.load(open(os.path.join(WP04_ROOT, "registers", "expected-ids.json"), encoding="utf-8"))
-	expected_set = set()
+	expected_set: set[str] = set()
 	for ids in reg["shards"].values():
 		expected_set.update(ids)
 
 	shards_dir = os.path.join(WP04_ROOT, "shards")
-	shard_dirs = sorted(d for d in os.listdir(shards_dir) if d.startswith("SHARD-"))
 	all_rows: list[dict] = []
 	shard_manifests = []
-	for sid in shard_dirs:
+	for sid in sorted(d for d in os.listdir(shards_dir) if d.startswith("SHARD-")):
 		sd = os.path.join(shards_dir, sid)
-		if not os.path.isdir(sd):
-			continue
-		ev = os.path.join(sd, "shard-evidence.jsonl")
-		if not os.path.isfile(ev):
-			raise SystemExit(f"missing shard output: {ev}")
-		rows = load_jsonl(ev)
+		rows = load_jsonl(os.path.join(sd, "shard-evidence.jsonl"))
 		all_rows.extend(rows)
 		shard_manifests.append(json.load(open(os.path.join(sd, "shard-manifest.json"), encoding="utf-8")))
 
-	by_stable: dict[str, dict] = {}
-	for row in all_rows:
-		sid = row["stable_id"]
-		if sid in by_stable:
-			raise SystemExit(f"duplicate stable_id: {sid}")
-		by_stable[sid] = row
-
+	by_stable = {r["stable_id"]: r for r in all_rows}
+	if len(by_stable) != len(all_rows):
+		raise SystemExit("duplicate stable_id across shards")
 	if set(by_stable) != expected_set:
-		missing = sorted(expected_set - set(by_stable))[:5]
-		extra = sorted(set(by_stable) - expected_set)[:5]
-		raise SystemExit(f"coverage mismatch missing={len(expected_set-set(by_stable))} extra={len(set(by_stable)-expected_set)} e.g. {missing} {extra}")
+		raise SystemExit(
+			f"coverage mismatch missing={len(expected_set-set(by_stable))} extra={len(set(by_stable)-expected_set)}"
+		)
+
+	prior_unverified = sum(1 for r in all_rows if r["verification_status"] == "UNVERIFIED")
 
 	evidence_path = os.path.join(WP04_ROOT, "evidence.jsonl")
 	with open(evidence_path, "w", encoding="utf-8") as f:
 		for sid in sorted(by_stable):
 			f.write(json.dumps(by_stable[sid], ensure_ascii=False) + "\n")
 
-	# merged matrices
 	mat_dir = os.path.join(WP04_ROOT, "matrices")
 	os.makedirs(mat_dir, exist_ok=True)
-	matrix_path = os.path.join(mat_dir, "requirement-wp-gate-matrix.tsv")
-	with open(matrix_path, "w", encoding="utf-8", newline="") as f:
-		w = csv.writer(f, delimiter="\t")
-		w.writerow(
+	write_tsv_lf(
+		os.path.join(mat_dir, "requirement-wp-gate-matrix.tsv"),
+		[
+			"stable_id",
+			"contract_judgment",
+			"forward_mapping",
+			"backward_mapping",
+			"finding_id",
+			"verdict",
+			"source_commit",
+			"evidence_path",
+			"source_ref",
+		],
+		[
 			[
-				"stable_id",
-				"research_od_ref",
-				"spec_plan_ref",
-				"wp_gate_id",
-				"forward_mapping",
-				"backward_mapping",
-				"finding_id",
-				"verdict",
-				"source_ref",
+				sid,
+				by_stable[sid].get("contract_judgment", ""),
+				by_stable[sid]["forward_mapping"],
+				by_stable[sid]["backward_mapping"],
+				by_stable[sid].get("finding_id", ""),
+				by_stable[sid]["verification_status"],
+				by_stable[sid]["source_commit"],
+				by_stable[sid]["evidence_path"],
+				by_stable[sid]["source_ref"],
 			]
-		)
-		for sid in sorted(by_stable):
-			r = by_stable[sid]
-			w.writerow(
-				[
-					sid,
-					"ISSUE-115-REA-R4",
-					r.get("evidence_path", ""),
-					sid,
-					r.get("forward_mapping", ""),
-					r.get("backward_mapping", ""),
-					r.get("finding_id", ""),
-					r.get("verification_status", ""),
-					r.get("source_ref", ""),
-				]
-			)
+			for sid in sorted(by_stable)
+		],
+	)
 
-	edge_path = os.path.join(mat_dir, "dag-edges.tsv")
-	with open(edge_path, "w", encoding="utf-8", newline="") as f:
-		w = csv.writer(f, delimiter="\t")
-		w.writerow(["stable_id", "verdict", "finding_id"])
-		for sid in sorted(by_stable):
-			if sid.startswith("EDGE:") or sid.startswith("GATE:"):
-				r = by_stable[sid]
-				w.writerow([sid, r["verification_status"], r.get("finding_id", "")])
+	write_tsv_lf(
+		os.path.join(mat_dir, "dag-edges.tsv"),
+		["stable_id", "verdict", "finding_id", "contract_judgment"],
+		[
+			[sid, by_stable[sid]["verification_status"], by_stable[sid].get("finding_id", ""), by_stable[sid].get("contract_judgment", "")]
+			for sid in sorted(by_stable)
+			if sid.startswith("EDGE:") or sid.startswith("GATE:")
+		],
+	)
 
-	coverage_path = os.path.join(mat_dir, "coverage.tsv")
-	with open(coverage_path, "w", encoding="utf-8", newline="") as f:
-		w = csv.writer(f, delimiter="\t")
-		w.writerow(["family", "numerator", "denominator"])
-		for fam, denom in sorted(reg["denominators"].items()):
-			if fam == "TOTAL_COVERAGE_ROWS":
-				w.writerow([fam, len(by_stable), denom])
-			elif fam == "ROUND2_WP":
-				n = sum(1 for s in by_stable if s.startswith("R2-WP:") and "-CF:" not in s)
-				w.writerow([fam, n, denom])
-			elif fam == "EXTERNAL_GATE":
-				n = sum(1 for s in by_stable if s.startswith("GATE:"))
-				w.writerow([fam, n, denom])
-			elif fam == "DAG_EDGE":
-				n = sum(1 for s in by_stable if s.startswith("EDGE:"))
-				w.writerow([fam, n, denom])
-			elif fam == "L5_UNIT":
-				n = sum(1 for s in by_stable if s.startswith("L5-WP:") and "-CF:" not in s)
-				w.writerow([fam, n, denom])
-			else:
-				w.writerow([fam, denom, denom])
+	write_tsv_lf(
+		os.path.join(mat_dir, "coverage.tsv"),
+		["family", "numerator", "denominator"],
+		[
+			(fam, num, denom)
+			for fam, num, denom in [
+				("ROUND2_WP", sum(1 for s in by_stable if s.startswith("R2-WP:") and "-CF:" not in s), reg["denominators"]["ROUND2_WP"]),
+				("EXTERNAL_GATE", sum(1 for s in by_stable if s.startswith("GATE:")), reg["denominators"]["EXTERNAL_GATE"]),
+				("DAG_EDGE", sum(1 for s in by_stable if s.startswith("EDGE:")), reg["denominators"]["DAG_EDGE"]),
+				("L5_UNIT", sum(1 for s in by_stable if s.startswith("L5-WP:") and "-CF:" not in s), reg["denominators"]["L5_UNIT"]),
+				("SUCCESSOR_DELTA", sum(1 for s in by_stable if s.startswith("SUCC:")), reg["denominators"]["SUCCESSOR_DELTA"]),
+				("CROSS_STAGE_CHECK", sum(1 for s in by_stable if s.startswith("CROSS:")), reg["denominators"]["CROSS_STAGE_CHECK"]),
+				(
+					"TOTAL_COVERAGE_ROWS",
+					len(by_stable),
+					reg["denominators"]["TOTAL_COVERAGE_ROWS"],
+				),
+				("UNVERIFIED_ROWS", sum(1 for r in by_stable.values() if r["verification_status"] == "UNVERIFIED"), ""),
+			]
+		],
+	)
 
-	# findings register
+	# Build findings register with OD-09 fields
 	findings: dict[str, list[str]] = {}
 	for r in by_stable.values():
 		fid = r.get("finding_id") or ""
 		if fid:
 			findings.setdefault(fid, []).append(r["stable_id"])
-	reg_dir = os.path.join(WP04_ROOT, "registers")
-	with open(os.path.join(reg_dir, "findings-register.jsonl"), "w", encoding="utf-8") as f:
+
+	def finding_severity(fid: str) -> str:
+		if "EDGE-DANGLING" in fid or "WITHOUT-REQ" in fid:
+			return "high"
+		if "SUCCESSOR" in fid:
+			return "medium"
+		return "low"
+
+	reg_path = os.path.join(WP04_ROOT, "registers", "findings-register.jsonl")
+	with open(reg_path, "w", encoding="utf-8") as f:
 		for fid in sorted(findings):
 			f.write(
 				json.dumps(
@@ -158,73 +186,95 @@ def main() -> int:
 						"finding_id": fid,
 						"stable_ids": sorted(findings[fid]),
 						"count": len(findings[fid]),
+						"severity": finding_severity(fid),
+						"root_cause": "Planning anchor or authority could not be verified at cited commit/path (OD-04).",
+						"proposed_repair_wp": "REA-WP-07" if "SUCCESSOR" in fid or "B2-WAVE" in str(findings[fid]) else "Owner/PLAN clarification",
+						"evidence_ids": [by_stable[s]["evidence_id"] for s in findings[fid][:5]],
 					},
 					ensure_ascii=False,
 				)
 				+ "\n"
 			)
 
-	unverified = sum(1 for r in by_stable.values() if r["verification_status"] == "UNVERIFIED")
-	artifacts: list[dict] = []
-	for rel in sorted(
+	# WP disposition summary TSV
+	write_tsv_lf(
+		os.path.join(mat_dir, "r2-wp-disposition-summary.tsv"),
+		["wp_id", "verdict", "contract_judgment", "acceptance_anchor_verified"],
 		[
-			"registers/expected-ids.json",
-			"registers/findings-register.jsonl",
-			"shards/shard-plan.json",
-			"shards/subagent-execution.json",
-			"matrices/coverage.tsv",
-			"matrices/requirement-wp-gate-matrix.tsv",
-			"matrices/dag-edges.tsv",
-			"evidence.jsonl",
-			"runtime-facts.json",
-			"report.md",
-			"validation.json",
-		]
-	):
-		p = os.path.join(WP04_ROOT, rel)
-		if os.path.isfile(p):
-			artifacts.append({"path": rel, "sha256": sha_file(p), "bytes": os.path.getsize(p)})
+			[
+				sid.split(":", 1)[1],
+				by_stable[sid]["verification_status"],
+				by_stable[sid].get("contract_judgment", ""),
+				by_stable[sid]["verification_status"],
+			]
+			for sid in sorted(by_stable)
+			if sid.startswith("R2-WP:") and "-CF:" not in sid
+		],
+	)
+
+	producer_commit = subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"]).decode().strip()
+
+	# Pre-commit manifest: disk LF digests (must match blob after commit when LF)
+	artifacts = []
+	for rel in list_handoff_files():
+		if rel in MANIFEST_EXCLUSIONS:
+			continue
+		artifacts.append(
+			{
+				"path": rel,
+				"sha256": sha_lf_file(os.path.join(WP04_ROOT, rel)),
+				"bytes": os.path.getsize(os.path.join(WP04_ROOT, rel)),
+			}
+		)
 
 	manifest = {
 		"audit_wp": "REA-WP-04",
 		"audit_gate": "REA-G04",
-		"manifest_version": "1.0.0",
-		"artifact_self_exclusion": "manifest.json excluded; handoff-commit.json names producer digests.",
+		"manifest_version": "1.1.0",
+		"remediation": "P2 fixes F1–F9 evidence/manifest/validator/disposition",
+		"artifact_self_exclusion": MANIFEST_EXCLUSIONS,
 		"baseline_B": BASELINE_B,
 		"baseline_tree": BASELINE_TREE,
 		"cutoff_utc": CUTOFF_UTC,
 		"wp04_base_commit": WP04_BASE_COMMIT,
-		"upstream_manifest_digests": {
-			"G01": G01_MANIFEST_SHA256,
-			"G02": G02_MANIFEST_SHA256,
-			"G03": G03_MANIFEST_SHA256,
-		},
-		"upstream_evidence_digests": {
-			"G01": G01_EVIDENCE_SHA256,
-			"G02": G02_EVIDENCE_SHA256,
-			"G03": G03_EVIDENCE_SHA256,
-		},
+		"upstream_manifest_digests": {"G01": G01_MANIFEST_SHA256, "G02": G02_MANIFEST_SHA256, "G03": G03_MANIFEST_SHA256},
+		"upstream_evidence_digests": {"G01": G01_EVIDENCE_SHA256, "G02": G02_EVIDENCE_SHA256, "G03": G03_EVIDENCE_SHA256},
 		"g03_upstream_preservation": {
-			"note": "WP-04 does not reclassify G03 93 VERIFIED / 210 UNVERIFIED / 0 CONTRADICTED",
+			"note": "93 VERIFIED / 210 UNVERIFIED / 0 CONTRADICTED unchanged",
 			"g03_producer_commit": G03_PRODUCER,
 		},
 		"denominators": reg["denominators"],
-		"issue_claim_vs_parsed": reg.get("issue_claim_vs_parsed", {}),
+		"parsed_source_pins": {"round2": ROUND2_CLOSEOUT_SHA, "l5": L5_READINESS_SHA},
 		"coverage": {
 			"completed_stable_ids": len(by_stable),
 			"expected_stable_ids": len(expected_set),
-			"unverified_rows": unverified,
+			"unverified_rows": sum(1 for r in by_stable.values() if r["verification_status"] == "UNVERIFIED"),
+			"prior_p_unverified": prior_unverified,
 		},
 		"shards": shard_manifests,
 		"principal": {"session_id": ORCA_SESSION, "model": PRINCIPAL_MODEL},
-		"artifacts": artifacts,
-		"output_commit_ref": "see handoff-commit.json in child commit",
+		"artifacts": sorted(artifacts, key=lambda a: a["path"]),
+		"artifact_count": {"listed": len(artifacts), "on_disk_excluding_exclusions": len([f for f in list_handoff_files() if f not in MANIFEST_EXCLUSIONS])},
+		"output_commit_ref": "handoff-commit.json on Z2 child commit",
 	}
 	with open(os.path.join(WP04_ROOT, "manifest.json"), "w", encoding="utf-8") as f:
 		json.dump(manifest, f, indent=2)
 		f.write("\n")
 
-	print(json.dumps({"merge": "ok", "rows": len(by_stable), "unverified": unverified}, indent=2))
+	subprocess.run([sys.executable, os.path.join(WP04_ROOT, "scripts", "build_report.py")], check=True)
+
+	print(
+		json.dumps(
+			{
+				"merge": "ok",
+				"rows": len(by_stable),
+				"verified": sum(1 for r in by_stable.values() if r["verification_status"] == "VERIFIED"),
+				"unverified": sum(1 for r in by_stable.values() if r["verification_status"] == "UNVERIFIED"),
+				"listed_artifacts": len(artifacts),
+			},
+			indent=2,
+		)
+	)
 	return 0
 
 
