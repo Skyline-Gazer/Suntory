@@ -1,0 +1,247 @@
+{
+  "receipt_version": "2.0.0",
+  "receipt_type": "independent_qa_verdict_correction",
+  "receipt_correction": {
+    "supersedes_receipt_commit": "ed04472f63f8089865bcf9ac13ff7e6bce38277b",
+    "supersedes_receipt_path": "docs/audit/retrospective-2026-12/wp-04/qa-receipt.json",
+    "reason": "GC challenge confirmed on independent re-read of pinned L5 spec 75e2350a: 23 L5 negative_controls/independent_qa rows are UNVERIFIED despite verbatim bullets; 3 L5 rows are false VERIFIED (anchors on unrelated Edit/Create lines); 9 R2 wp_gate rows are UNVERIFIED despite Prerequisites bullets at 84e06ad5; 13 L5 wp_gate rows are UNVERIFIED despite Dependencies bullets. Prior receipt wrongly classified these as VERIFIED_UNAVAILABLE and did not perform substantive L5 CF review.",
+    "artifact_under_review": {
+      "producer_output_commit": "97d3ade5b3980b9e12bf2c590ccef19413d11ffb",
+      "handoff_tip_commit": "7a0a7560be148a82b6f50da75830e37572ba2f39",
+      "note": "Verdict applies to producer handoff Z4 evidence unchanged by QA v1 receipt-only commit."
+    }
+  },
+  "audit_wp": "REA-WP-04",
+  "audit_gate": "REA-G04",
+  "qa_round": 2,
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4",
+  "verdict": "FAIL",
+  "verdict_basis": "Producer evidence at Z4 contains recoverable class-(c) audit omissions under REA-OD-02: at least 48 contract-field rows cite pinned sources where the named field is present and quotable but are marked UNVERIFIED contract_judgment missing (23 L5 independent_qa/negative_controls, 9 R2 wp_gate, 13 L5 wp_gate mapped to Dependencies), plus 3 L5 rows marked VERIFIED with anchors on unrelated bullets (L5-WP-04 independent_qa line 118 vs 140; L5-WP-07 negative_controls line 198 vs 208; L5-WP-10 negative_controls line 261 vs 274). These are OD-04 false PASS/UNVERIFIED defects, not VERIFIED_UNAVAILABLE. Mechanical manifest/digest/merge checks from QA v1 remain valid but do not offset substantive disposition failures. QA v1 PASS_WITH_LIMITATIONS is withdrawn.",
+  "gate_decision": {
+    "result": "REMEDIATION_REQUIRED",
+    "downstream_dispatch": "G04 audit-process admission blocked until producer remediation (evidence.jsonl, findings-register, matrices/report as needed) and fresh independent QA on new handoff.",
+    "next_action": "Producer remediation 04: re-anchor or re-judge all L5-WP-CF and affected R2-WP-CF wp_gate rows against pinned 03-first-stage-coding-packages.md @ 75e2350a and Round 2 spec @ 84e06ad5; correct three false VERIFIED L5 rows; rerun merge/validator; new QA round.",
+    "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-04/qa-receipt-v2.json authored; qa-receipt.json left immutable"
+  },
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "g04_base_commit": "6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+    "producer_output_commit": "97d3ade5b3980b9e12bf2c590ccef19413d11ffb",
+    "handoff_tip_commit": "7a0a7560be148a82b6f50da75830e37572ba2f39",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "manifest_sha256": "0c6f1a5f21af1464ac5df11f082d7fb9d7d2360f2eb5652f9df389992eb25f50",
+    "evidence_sha256": "42f0405c766d7c4b1cb70c4a4c91400abd2debf2237facd5bb1f41fe896b8dba",
+    "prior_qa_receipt_commits": ["ed04472f63f8089865bcf9ac13ff7e6bce38277b"]
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-OD-01)",
+    "principal_session_id": "orca_session_id:9b93b449-1df1-4278-982c-e67403117269",
+    "task_id": "task_d16f30ec4598",
+    "dispatch_id": "ctx_b534d5662001",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "model_verification": {
+      "command": "cursor-agent --version",
+      "exit_code": 0,
+      "result": "2026.12.04-3564be9; Orca dispatch preamble harness cursor model composer-2.5"
+    },
+    "qa_worktree": "/home/ian/workspace/rea/rea-wp-04-qa",
+    "scratch": "/home/ian/workspace/rea/rea-wp-04-qa-scratch",
+    "subagents_used": 0
+  },
+  "independence": {
+    "producer_principal_session_id": "orca_session_id:872d6dee-0836-4092-bdf9-3ae4cd91fe34",
+    "overlap": "none",
+    "statement": "Correction session is the same independent QA principal as ed04472f6; not the producing principal."
+  },
+  "gc_challenge_disposition": {
+    "challenge": "L5 contract-field rows misclassified as VERIFIED_UNAVAILABLE",
+    "result": "UPHELD",
+    "independent_verification": "git show 75e2350a:docs/specs/2026-12-06-l5-implementation-readiness/03-first-stage-coding-packages.md with line-number audit; full L5-WP-CF family scan"
+  },
+  "contract_field_review": {
+    "l5_spec_pin": {
+      "commit": "75e2350a23ff10fd765d4845882fe490d080a7d6",
+      "path": "docs/specs/2026-12-06-l5-implementation-readiness/03-first-stage-coding-packages.md"
+    },
+    "l5_wp_cf_rows": 117,
+    "misclassified_unverified_nc_iqa": {
+      "count": 23,
+      "classification": "recoverable_producer_omission",
+      "example": "L5-WP-CF:L5-WP-01:negative_controls — spec line 54 has Negative Controls bullet; row UNVERIFIED with empty anchor and finding FIND-WP04-L5-CF-negative_controls"
+    },
+    "false_verified_wrong_bullet": {
+      "count": 3,
+      "classification": "recoverable_od04_contradiction",
+      "rows": [
+        {
+          "stable_id": "L5-WP-CF:L5-WP-04:independent_qa",
+          "evidence_id": "EV-WP04-L5-0040",
+          "anchored_line": 118,
+          "anchored_text_role": "Exact dev Source Paths / Edit bullet",
+          "correct_field_line": 140,
+          "correct_field_prefix": "- **Independent QA Criteria**:"
+        },
+        {
+          "stable_id": "L5-WP-CF:L5-WP-07:negative_controls",
+          "evidence_id": "EV-WP04-L5-0068",
+          "anchored_line": 198,
+          "anchored_text_role": "Create legacy-gallery-guard.ts bullet",
+          "correct_field_line": 208,
+          "correct_field_prefix": "- **Negative Controls**:"
+        },
+        {
+          "stable_id": "L5-WP-CF:L5-WP-10:negative_controls",
+          "evidence_id": "EV-WP04-L5-0098",
+          "anchored_line": 261,
+          "anchored_text_role": "Edit content.config.ts bullet",
+          "correct_field_line": 274,
+          "correct_field_prefix": "- **Negative Controls**:"
+        }
+      ]
+    },
+    "l5_wp_gate_unverified": {
+      "count": 13,
+      "classification": "recoverable_producer_omission",
+      "basis": "L5 spec has no separate wp_gate label; Round-2 audit maps wp_gate to Prerequisites. L5 sections contain Dependencies bullets (and CONFIRMED/GATE in titles) quotable at cited commit; all 13 L5-WP-CF:*:wp_gate rows are UNVERIFIED missing with empty anchors."
+    },
+    "r2_wp_gate_unverified": {
+      "count": 9,
+      "classification": "recoverable_producer_omission",
+      "r2_spec_pin": {
+        "commit": "84e06ad5cce7da3546ef87e1f64fccbf1e654ebe",
+        "path": "docs/analysis/2026-12-02-round2-neon-planning-closeout/03-corrected-work-package-specifications.md"
+      },
+      "wps": [
+        "B2-W2-CANDIDATE-INTEGRATE",
+        "B2-W5-OD10-BRIEF",
+        "B2-W5-PERF-PROPOSAL",
+        "B2-W5-SP07-INCR",
+        "B2-W6-OD08-BRIEF",
+        "B2-W6-SP11-BUDGET-GATE",
+        "B2-W6B-ROUTER-INTEGRATE",
+        "B2-W7-CONSOLIDATE",
+        "B2-W7-FINAL-ACCEPT"
+      ],
+      "basis": "Each WP section contains - **Prerequisites & dependency type**: at lines 273, 593, 613, 573, 633, 673, 733, 693, 713 respectively; sibling R2-WP-CF rows for other WPs anchor this bullet as VERIFIED wp_gate."
+    },
+    "contract_judgment_check": "For false VERIFIED rows contract_judgment satisfied is not supported by anchored text. For mis-UNVERIFIED rows contract_judgment missing is contradicted by spec presence. Independent QA did not re-score all 117 L5 CF satisfied/partial judgments on this pass; failure is driven by verification_status/anchor field alignment."
+  },
+  "successor_rows_review": {
+    "unverified_succ_count": 26,
+    "finding": "FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY",
+    "authority_search": {
+      "command": "rg 'REA Revision 4' docs/audit/retrospective-2026-12/wp-01/attempt-02/raw/api-issue-comments.jsonl; review SUCC row evidence_path/source_ref",
+      "result": "All 26 UNVERIFIED SUCC rows cite wp-01 frozen api-issue-comments.jsonl at c60659844 with empty evidence_line_range and evidence_anchor_quote. Rows are dispositioned as missing authority but producer did not attempt line-level anchors in the cited blob. Independent grep found no 'REA Revision 4' string in that jsonl snapshot in-worktree.",
+      "classification": "producer_recoverable_anchor_gap_or_document_retrieval",
+      "note": "Unlike L5 CF rows, cited file does not obviously contain the named authority without further wp-01 inventory (issue body snapshot). Does not offset 48 recoverable L5/R2 CF defects; remains open for remediation or VERIFIED_UNAVAILABLE only after documented retrieval exhaustion on wp-01 frozen set."
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "F-QA-V1-001",
+      "severity": "HIGH",
+      "classification": "recoverable_qa_process_defect",
+      "summary": "QA receipt ed04472f6 classified 23+ L5 CF rows as VERIFIED_UNAVAILABLE without reading pinned L5 spec bullets.",
+      "remediation": "This receipt supersedes ed04472f6."
+    },
+    {
+      "finding_id": "F-PROD-L5-001",
+      "severity": "HIGH",
+      "classification": "recoverable_producer_omission",
+      "summary": "23 L5 independent_qa/negative_controls rows omit anchors for present spec bullets.",
+      "evidence_ids": ["EV-WP04-L5-0010", "EV-WP04-L5-0008", "EV-WP04-L5-0020"],
+      "remediation": "REA-WP-04 producer remediation 04 — rebuild shard L5 evidence with correct line anchors and satisfied judgments."
+    },
+    {
+      "finding_id": "F-PROD-L5-002",
+      "severity": "BLOCKING",
+      "classification": "recoverable_od04_false_verified",
+      "summary": "Three L5 CF rows VERIFIED on unrelated lines (GC table upheld).",
+      "evidence_ids": ["EV-WP04-L5-0040", "EV-WP04-L5-0068", "EV-WP04-L5-0098"],
+      "remediation": "Producer must re-anchor to correct Negative Controls / Independent QA Criteria bullets or mark CONTRADICTED."
+    },
+    {
+      "finding_id": "F-PROD-R2-001",
+      "severity": "MEDIUM",
+      "classification": "recoverable_producer_omission",
+      "summary": "9 R2 wp_gate rows UNVERIFIED while Prerequisites bullets exist in frozen Round 2 spec.",
+      "evidence_ids": ["EV-WP04-R2-WP-0107", "EV-WP04-R2-WP-0257", "EV-WP04-R2-WP-0357"],
+      "remediation": "Producer remediation 04."
+    },
+    {
+      "finding_id": "F-PROD-L5-003",
+      "severity": "MEDIUM",
+      "classification": "recoverable_producer_omission",
+      "summary": "13 L5 wp_gate rows UNVERIFIED; Dependencies (gate-semantics) present in spec sections.",
+      "evidence_ids": ["EV-WP04-L5-0007", "EV-WP04-L5-0127"],
+      "remediation": "Producer map wp_gate to Dependencies/CONFIRMED heading with anchors or document explicit N/A per unit."
+    },
+    {
+      "finding_id": "F-CROSS-G03-001",
+      "severity": "INFO",
+      "classification": "acceptable_after_fail",
+      "summary": "CROSS:G03-210-UNVERIFIED-PRESERVED unchanged; not material to FAIL root cause.",
+      "evidence_ids": ["EV-WP04-CROSS-0011"]
+    }
+  ],
+  "coverage_counts": {
+    "evidence_rows_at_z4": 659,
+    "producer_recoverable_cf_defects_minimum": 48,
+    "false_verified_od04": 3,
+    "remaining_unverified_after_cf_repair_needed": "26 SUCC + 1 CROSS + any successor authority not recoverable from wp-01 frozen comments"
+  },
+  "checks": [
+    {
+      "id": "GC-L5-NC-IQA",
+      "name": "l5_negative_controls_independent_qa_rescan",
+      "command": "python3: git show 75e2350a:03-first-stage-coding-packages.md vs L5-WP-CF:* negative_controls/independent_qa rows",
+      "exit_code": 0,
+      "result": "FAIL",
+      "detail": "23/23 spec-present NC/IQA fields marked UNVERIFIED with empty anchors; GC upheld."
+    },
+    {
+      "id": "GC-L5-FALSE-VERIFIED",
+      "name": "l5_false_verified_three_rows",
+      "command": "Compare evidence_line_range and bullet labels for EV-WP04-L5-0040, -0068, -0098",
+      "exit_code": 0,
+      "result": "FAIL",
+      "detail": "Anchors are Edit/Create path bullets, not Negative Controls / Independent QA Criteria lines."
+    },
+    {
+      "id": "GC-R2-WP-GATE",
+      "name": "r2_wp_gate_nine_unverified",
+      "command": "git show 84e06ad5:03-corrected-work-package-specifications.md Prerequisites lines for 9 WPs",
+      "exit_code": 0,
+      "result": "FAIL",
+      "detail": "Prerequisites bullets present; rows UNVERIFIED missing."
+    },
+    {
+      "id": "GC-L5-WP-GATE",
+      "name": "l5_wp_gate_thirteen_unverified",
+      "command": "Section scan Dependencies bullets per L5-WP-01..11C",
+      "exit_code": 0,
+      "result": "FAIL",
+      "detail": "Dependencies (and gate titles) present; wp_gate rows empty."
+    },
+    {
+      "id": "SUCC-26",
+      "name": "successor_authority_search",
+      "command": "rg on wp-01 api-issue-comments.jsonl; read 26 SUCC UNVERIFIED rows",
+      "exit_code": 0,
+      "result": "OPEN",
+      "detail": "No anchors attempted in cited jsonl; does not rescue CF FAIL."
+    },
+    {
+      "id": "M",
+      "name": "verdict_od_02",
+      "command": "Classify recoverable (c) vs VERIFIED_UNAVAILABLE",
+      "exit_code": 0,
+      "result": "FAIL",
+      "detail": "Recoverable (c) CF defects forbid PASS_WITH_LIMITATIONS; producer remediation required."
+    }
+  ],
+  "only_receipt_written": true,
+  "only_receipt_path": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v2.json"
+}
