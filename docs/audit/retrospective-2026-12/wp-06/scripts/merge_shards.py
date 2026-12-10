@@ -36,6 +36,7 @@ MANIFEST_EXCLUSIONS = {
 	"qa-receipt.json",
 	"validation.json",
 	"validation/controls-results.json",
+	"validation/tdd-transcript.txt",
 }
 
 
