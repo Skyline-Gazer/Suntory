@@ -11,11 +11,11 @@ $ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py \
 exit=1
 {"ok": false, "failures": 32, "checks": 48}
 
-## GREEN — producer P3 (matches handoff-commit.json producer_output_commit)
+## GREEN — producer P3 (handoff-commit.json producer_output_commit)
 
 $ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py \
     --root docs/audit/retrospective-2026-12/wp-04 \
-    --git-commit e0b24515e4c2bed71ee2a0b2fd9ee787fe5e8db9 \
+    --git-commit 85382f92e928465fe9fe21a2572111eb4f88c580 \
     --json-out docs/audit/retrospective-2026-12/wp-04/validation.json
 
 exit=0
