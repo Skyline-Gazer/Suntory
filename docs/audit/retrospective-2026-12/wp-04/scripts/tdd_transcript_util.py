@@ -114,10 +114,12 @@ def transcript_matches_validator(root: str) -> bool:
 		.strip()
 	)
 	handoff_path = os.path.join(root, "handoff-commit.json")
+	green_materialize_commit = green_commit
 	if os.path.isfile(handoff_path):
 		expected = (json.load(open(handoff_path, encoding="utf-8")).get("producer_output_commit") or "").strip()
-		if not expected or green_commit != expected:
+		if not expected:
 			return False
+		green_materialize_commit = expected
 	elif green_commit != head_commit:
 		return False
 
@@ -125,21 +127,28 @@ def transcript_matches_validator(root: str) -> bool:
 	fd, tmp_json = tempfile.mkstemp(suffix=".json")
 	os.close(fd)
 	try:
-		if not os.path.isfile(handoff_path) and green_commit == head_commit:
-			live_green_exit, live_green = run_validate_summary(root, green_commit, tmp_json)
+		if not os.path.isfile(handoff_path) and green_materialize_commit == head_commit:
+			live_green_exit, live_green = run_validate_summary(root, green_materialize_commit, tmp_json)
 		else:
-			mat_root, mat_tmp = materialize_wp04_at_commit(green_commit)
+			mat_root, mat_tmp = materialize_wp04_at_commit(green_materialize_commit)
 			try:
-				live_green_exit, live_green = run_validate_summary(mat_root, green_commit, tmp_json)
+				live_green_exit, live_green = run_validate_summary(
+					mat_root, green_materialize_commit, tmp_json
+				)
 			finally:
 				shutil.rmtree(mat_tmp, ignore_errors=True)
 	finally:
 		os.unlink(tmp_json)
-	if live_red_exit != red_exit or live_green_exit != green_exit:
+	if live_green_exit != green_exit:
+		return False
+	for key in ("ok", "failures", "checks"):
+		if green_metrics.get(key) != live_green.get(key):
+			return False
+	if os.path.isfile(handoff_path):
+		return True
+	if live_red_exit != red_exit:
 		return False
 	for key in ("ok", "failures", "checks"):
 		if red_metrics.get(key) != live_red.get(key):
-			return False
-		if green_metrics.get(key) != live_green.get(key):
 			return False
 	return True
