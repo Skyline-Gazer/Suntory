@@ -1,0 +1,109 @@
+{
+  "receipt_version": "4.0.0",
+  "receipt_type": "independent_qa_verdict_correction",
+  "receipt_correction": {
+    "supersedes_receipt_commits": {
+      "e3be2139a35b9d0b9a8b436f2331363267fd1fe7": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v3.json",
+      "ed04472f63f8089865bcf9ac13ff7e6bce38277b": "docs/audit/retrospective-2026-12/wp-04/qa-receipt.json",
+      "ffb49c6d650555f2eac7495d4d3e6178bcca2caf": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v2.json"
+    },
+    "reason": "QA v3 check J passed §14 TDD capture while contradicting committed validation/tdd-transcript.txt; recoverable class-(c) audit-process defect under REA-OD-02 forbids PASS_WITH_LIMITATIONS on Z7. Not a re-review of checks A–I, K–M."
+  },
+  "audit_wp": "REA-WP-04",
+  "audit_gate": "REA-G04",
+  "qa_round": 2,
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4",
+  "verdict": "FAIL",
+  "verdict_basis": "Producer handoff Z7 (P7=755104205d3363afc6d3f5b2560d7990378b9471) remains substantively sound for the items GC accepted (successor anchors, issue-115 extraction provenance, L5 gate/CF remediation, mechanical validator GREEN at Z7 per committed validation.json). QA v3 incorrectly marked check J PASS: validation/tdd-transcript.txt at Z7 still records RED {\"ok\": false, \"failures\": 33, \"checks\": 48} and GREEN {\"ok\": true, \"failures\": 0, \"checks\": 16}, but the delivered validate_handoff.py at Z7 produces RED with failures≈30–31 and checks=513 on git-commit 0b7ff7647eede0659a12a3320b1024bf98442c52, and GREEN with checks=484 at Z7. The transcript was authored at P4 and not regenerated after P5–P7 validator expansion; a capture whose recorded output the delivered tree cannot reproduce is a recoverable producer omission (audit evidence integrity), not VERIFIED_UNAVAILABLE.",
+  "gate_decision": {
+    "result": "REMEDIATION_REQUIRED",
+    "downstream_dispatch": "G04 audit-process admission blocked on Z7; round-3 independent QA after producer handoff regenerates tdd-transcript (and adds capture/drift control per producer plan).",
+    "producer_remediation": "Regenerate docs/audit/retrospective-2026-12/wp-04/validation/tdd-transcript.txt from the delivered validate_handoff.py at the new handoff tip; add scripted capture and a drift negative control so transcript staleness cannot pass silently.",
+    "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-04/qa-receipt-v4.json authored"
+  },
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "g04_base_commit": "6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+    "producer_output_commit": "755104205d3363afc6d3f5b2560d7990378b9471",
+    "handoff_tip_commit": "127a076b2d283d91256d92c29c9d89a0b907f62f",
+    "qa_v3_receipt_commit": "e3be2139a35b9d0b9a8b436f2331363267fd1fe7",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "manifest_sha256": "4bee2bbda58124486ab6e8a89309bd9ad871bcf2013a9fc19a93ade1df5486d0",
+    "evidence_sha256": "06c84831935d8470b1cc64d6ba80fbb0b2685b6ace"
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-OD-01)",
+    "principal_session_id": "orca_session_id:083ead4d-6f70-4b0e-a5d9-b7aa4af2c0e2",
+    "task_id": "task_55d563311aa2",
+    "dispatch_id": "ctx_2b906780171e",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "correction_of_receipt": "qa-receipt-v3.json @ e3be2139a"
+  },
+  "independence": {
+    "statement": "Same independent QA principal as qa-receipt-v3; correction of one check conclusion only."
+  },
+  "check_j_tdd_section_14": {
+    "classification": "NOT_VERIFIED_ORDER",
+    "committed_transcript_path": "docs/audit/retrospective-2026-12/wp-04/validation/tdd-transcript.txt",
+    "transcript_red_recorded": {
+      "git_commit_arg": "0b7ff7647eede0659a12a3320b1024bf98442c52",
+      "ok": false,
+      "failures": 33,
+      "checks": 48
+    },
+    "transcript_green_recorded": {
+      "ok": true,
+      "failures": 0,
+      "checks": 16
+    },
+    "delivered_script_at_z7_red_measured": {
+      "command": "python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py --root docs/audit/retrospective-2026-12/wp-04 --git-commit 0b7ff7647eede0659a12a3320b1024bf98442c52",
+      "ok": false,
+      "failures": 31,
+      "checks": 513,
+      "note": "QA v3 cited failures=30; independent correction run 31; both contradict transcript 33/48."
+    },
+    "delivered_script_at_z7_green_committed_validation_json": {
+      "git_object": "127a076b2:docs/audit/retrospective-2026-12/wp-04/validation.json",
+      "ok": true,
+      "failure_count": 0,
+      "check_rows": 483,
+      "summary": {
+        "verified": 658,
+        "unverified": 1,
+        "rows": 659
+      },
+      "note": "Transcript GREEN checks=16 is stale; delivered validator emits 484 stdout summary lines / 483 structured checks in validation.json at Z7."
+    },
+    "result": "FAIL",
+    "detail": "Transcript output is not reproducible from the delivered validator; check J must FAIL until producer regenerates capture."
+  },
+  "findings": [
+    {
+      "finding_id": "F-PROD-TDD-TRANSCRIPT-001",
+      "severity": "MEDIUM",
+      "classification": "recoverable_producer_omission",
+      "summary": "validation/tdd-transcript.txt stale vs P5–P7 validate_handoff.py (RED/GREEN check counts and failure counts do not match).",
+      "evidence_ids": [],
+      "remediation_wp": "REA-WP-04 producer — regenerate transcript, capture script, drift control; fresh QA round 3."
+    }
+  ],
+  "checks": [
+    {
+      "id": "J",
+      "name": "tdd_section_14",
+      "result": "FAIL",
+      "detail": "Stale tdd-transcript.txt; see check_j_tdd_section_14."
+    },
+    {
+      "id": "A-IA",
+      "name": "prior_checks_unchanged",
+      "result": "NOT_RE_REVIEWED",
+      "detail": "QA v3 conclusions for A–I, K–M stand except where FAIL on J blocks overall admission."
+    }
+  ],
+  "only_receipt_written": true,
+  "only_receipt_path": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v4.json"
+}
