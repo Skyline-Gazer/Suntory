@@ -137,10 +137,10 @@ def validate(root: str, git_commit: str | None) -> dict:
 		if row["verification_status"] == "VERIFIED" and not quote:
 			fail(result, "verified_requires_quote", row["stable_id"])
 
-		if row["verification_status"] == "VERIFIED" and quote and ":CF:" in row["stable_id"]:
+		if row["verification_status"] == "VERIFIED" and quote and "-WP-CF:" in row["stable_id"]:
 			parts = row["stable_id"].split(":")
 			if len(parts) >= 3:
-				family = ":".join(parts[:2])
+				family = parts[0]
 				field = parts[2]
 				label_map = (
 					L5_CF_FIELD_ANCHOR_LABELS
