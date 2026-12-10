@@ -1,6 +1,6 @@
 # REA-WP-04 / REA-G04 — Audit-03 (remediation P2)
 
-Generated: 2026-12-10T02:01:32Z
+Generated: 2026-12-10T02:02:11Z
 
 ## Scope and method
 
