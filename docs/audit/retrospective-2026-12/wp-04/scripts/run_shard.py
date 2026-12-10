@@ -404,7 +404,7 @@ def disposition_l5_shard(shard: str, assigned: list[str]) -> list[dict]:
 	return rows
 
 
-def anchor_issue_comment(needle: str) -> tuple[str, str, Anchor]:
+def anchor_issue_comment(needle: str) -> tuple[str, str, Anchor, str]:
 	path = "docs/audit/retrospective-2026-12/wp-01/attempt-02/raw/api-issue-comments.jsonl"
 	commit = G01_PRODUCER
 	for i, line in enumerate(file_lines(commit, path), start=1):
@@ -417,8 +417,9 @@ def anchor_issue_comment(needle: str) -> tuple[str, str, Anchor]:
 			except json.JSONDecodeError:
 				pass
 			ref = issue_source_ref(115, int(cid)) if cid.isdigit() else issue_source_ref(115)
-			return commit, path, Anchor(f"{i}-{i}", q, verify_anchor(commit, path, f"{i}-{i}", q[:500]))
-	return commit, path, Anchor("", "", False)
+			anc = Anchor(f"{i}-{i}", q, verify_anchor(commit, path, f"{i}-{i}", q[:500]))
+			return commit, path, anc, ref
+	return commit, path, Anchor("", "", False), issue_source_ref(115)
 
 
 def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
@@ -439,7 +440,7 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 				)
 			)
 		elif stable_id == "SUCC:AUDIT-BRANCH-rea-2026-12":
-			commit, path, anchor = anchor_issue_comment("audit/rea-2026-12")
+			commit, path, anchor, iref = anchor_issue_comment("audit/rea-2026-12")
 			rows.append(
 				emit(
 					shard,
@@ -450,11 +451,11 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 					anchor,
 					"satisfied" if anchor.ok else "unverified",
 					"" if anchor.ok else "FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY",
-					source_ref=issue_source_ref(115) if anchor.ok else issue_source_ref(115),
+					source_ref=iref,
 				)
 			)
 		elif stable_id == "SUCC:ISSUE-115-REA-REVISION-4":
-			commit, path, anchor = anchor_issue_comment("REA Revision 4")
+			commit, path, anchor, iref = anchor_issue_comment("REA Revision 4")
 			rows.append(
 				emit(
 					shard,
@@ -465,12 +466,12 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 					anchor,
 					"satisfied" if anchor.ok else "missing",
 					"" if anchor.ok else "FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY",
-					source_ref=issue_source_ref(115),
+					source_ref=iref,
 				)
 			)
 		elif stable_id.startswith("SUCC:REA-"):
 			rid = stable_id.split(":", 1)[1]
-			commit, path, anchor = anchor_issue_comment(rid)
+			commit, path, anchor, iref = anchor_issue_comment(rid)
 			rows.append(
 				emit(
 					shard,
@@ -481,7 +482,7 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 					anchor,
 					"satisfied" if anchor.ok else "unverified",
 					"" if anchor.ok else "FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY",
-					source_ref=issue_source_ref(115),
+					source_ref=iref,
 				)
 			)
 		elif stable_id.startswith("SUCC:B2-WAVE-"):

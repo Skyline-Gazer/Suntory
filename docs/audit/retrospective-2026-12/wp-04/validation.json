@@ -1,9 +1,49 @@
 {
   "checks": [
     {
-      "check": "coverage_exact",
+      "check": "denom_round2_wp",
       "ok": true,
-      "message": "659 ids"
+      "message": "36"
+    },
+    {
+      "check": "denom_external_gate",
+      "ok": true,
+      "message": "9"
+    },
+    {
+      "check": "denom_dag_edge",
+      "ok": true,
+      "message": "106"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "ok": false,
+      "message": "SUCC:AUDIT-BRANCH-rea-2026-12"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "ok": false,
+      "message": "SUCC:REA-G01"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "ok": false,
+      "message": "SUCC:REA-OD-02"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "ok": false,
+      "message": "SUCC:REA-OD-08"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "ok": false,
+      "message": "SUCC:REA-WP-01"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "ok": false,
+      "message": "SUCC:REA-WP-02"
     },
     {
       "check": "manifest_present",
@@ -11,12 +51,71 @@
       "message": ""
     },
     {
-      "check": "manifest_tree_partial",
+      "check": "manifest_tree_complete",
       "ok": true,
-      "message": "listed=10 on_disk=37"
+      "message": "listed=42 total=42"
+    },
+    {
+      "check": "manifest_exclusion_handoff-commit.json",
+      "ok": true,
+      "message": "written only on Z/Z2 child commit"
+    },
+    {
+      "check": "manifest_exclusion_manifest.json",
+      "ok": true,
+      "message": "manifest self-hash excluded per OD-08"
+    },
+    {
+      "check": "manifest_exclusion_qa-receipt.json",
+      "ok": true,
+      "message": "Independent QA verdict only"
+    },
+    {
+      "check": "manifest_exclusion_validation.json",
+      "ok": true,
+      "message": "validator output; listed in exclusions w"
+    },
+    {
+      "check": "handoff_producer_match",
+      "ok": false,
+      "message": "handoff commit mismatch"
     }
   ],
-  "failures": [],
-  "ok": true,
-  "failure_count": 0
+  "failures": [
+    {
+      "check": "source_ref_blob_url",
+      "message": "SUCC:AUDIT-BRANCH-rea-2026-12"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "message": "SUCC:REA-G01"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "message": "SUCC:REA-OD-02"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "message": "SUCC:REA-OD-08"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "message": "SUCC:REA-WP-01"
+    },
+    {
+      "check": "source_ref_blob_url",
+      "message": "SUCC:REA-WP-02"
+    },
+    {
+      "check": "handoff_producer_match",
+      "message": "handoff commit mismatch"
+    }
+  ],
+  "ok": false,
+  "failure_count": 7,
+  "summary": {
+    "verified": 587,
+    "unverified": 72,
+    "rows": 659
+  }
 }
