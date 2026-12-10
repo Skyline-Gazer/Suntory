@@ -11,6 +11,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(__file__))
 from tdd_transcript_util import (  # noqa: E402
+	RED_DEMONSTRATES,
 	derive_tdd_classification,
 	parse_transcript_blocks,
 	transcript_matches_validator,
@@ -22,15 +23,14 @@ SCRATCH = os.environ.get("TMPDIR", "/home/ian/workspace/tmp/scratch/audit-archiv
 VALIDATE = os.path.join(WP06_ROOT, "scripts", "validate_handoff.py")
 
 
-def run_validate(root: str, commit: str) -> dict:
+def run_validate(root: str, commit: str, p1: str | None = None) -> dict:
 	fd, out = tempfile.mkstemp(suffix=".json")
 	os.close(fd)
 	try:
-		subprocess.run(
-			["python3", VALIDATE, "--root", root, "--git-commit", commit, "--json-out", out],
-			capture_output=True,
-			text=True,
-		)
+		cmd = ["python3", VALIDATE, "--root", root, "--git-commit", commit, "--json-out", out]
+		if p1:
+			cmd.extend(["--p1-commit", p1])
+		subprocess.run(cmd, capture_output=True, text=True)
 		return json.load(open(out, encoding="utf-8"))
 	finally:
 		os.unlink(out)
@@ -49,9 +49,10 @@ def copy_handoff(dest: str) -> None:
 def main() -> int:
 	os.makedirs(SCRATCH, exist_ok=True)
 	producer = subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"]).decode().strip()
+	p1 = (os.environ.get("WP06_P1_COMMIT") or producer).strip()
 	controls: list[dict] = []
 
-	pos = run_validate(WP06_ROOT, producer)
+	pos = run_validate(WP06_ROOT, producer, p1)
 	controls.append(
 		{
 			"control_id": "POS-validate-full-handoff",
@@ -121,6 +122,67 @@ def main() -> int:
 			}
 		)
 
+		copy_handoff(root)
+		ev_path = os.path.join(root, "evidence.jsonl")
+		ev_rows = [json.loads(line) for line in open(ev_path, encoding="utf-8") if line.strip()]
+		for row in ev_rows:
+			if row.get("verification_type") == "control-registry":
+				row["evidence_anchor_quote"] = row["evidence_anchor_quote"].replace(
+					"Fail-closed", "Fail-open"
+				)
+				break
+		with open(ev_path, "w", encoding="utf-8") as f:
+			for row in ev_rows:
+				f.write(json.dumps(row, ensure_ascii=False) + "\n")
+		neg_anchor = run_validate(root, producer, p1)
+		controls.append(
+			{
+				"control_id": "NEG-evidence_anchor_literal",
+				"expected_check": "evidence_anchor_literal",
+				"observed_checks_failed": sorted(failure_checks(neg_anchor)),
+				"pass": "evidence_anchor_literal" in failure_checks(neg_anchor),
+			}
+		)
+
+		copy_handoff(root)
+		ev_rows = [json.loads(line) for line in open(ev_path, encoding="utf-8") if line.strip()]
+		for row in ev_rows:
+			if row.get("invocation_token") == "run_package_tests WP-02":
+				row["invocation_token"] = "run_package_tests WP-99"
+				break
+		with open(ev_path, "w", encoding="utf-8") as f:
+			for row in ev_rows:
+				f.write(json.dumps(row, ensure_ascii=False) + "\n")
+		neg_inv = run_validate(root, producer, p1)
+		controls.append(
+			{
+				"control_id": "NEG-invocation_literal",
+				"expected_check": "invocation_literal",
+				"observed_checks_failed": sorted(failure_checks(neg_inv)),
+				"pass": "invocation_literal" in failure_checks(neg_inv),
+			}
+		)
+
+		copy_handoff(root)
+		ev_rows = [json.loads(line) for line in open(ev_path, encoding="utf-8") if line.strip()]
+		dangling = "e7ee8cf8dd72b35766b19090b80bb355dedba8ac"
+		for row in ev_rows:
+			if row.get("stable_id") == "TC:0006":
+				row["source_commit"] = dangling
+				break
+		with open(ev_path, "w", encoding="utf-8") as f:
+			for row in ev_rows:
+				f.write(json.dumps(row, ensure_ascii=False) + "\n")
+		neg_reach = run_validate(root, producer, p1)
+		controls.append(
+			{
+				"control_id": "NEG-source_commit_reachable",
+				"expected_check": "source_commit_reachable",
+				"observed_checks_failed": sorted(failure_checks(neg_reach)),
+				"pass": "source_commit_reachable" in failure_checks(neg_reach),
+			}
+		)
+
 		handoff = os.path.join(root, "handoff-commit.json")
 		if os.path.isfile(handoff):
 			h = json.load(open(handoff, encoding="utf-8"))
@@ -152,6 +214,7 @@ def main() -> int:
 		"controls": controls,
 		"pass_count": sum(1 for c in controls if c["pass"]),
 		"tdd_classification": classification,
+		"red_demonstrates": RED_DEMONSTRATES,
 		"tdd_transcript_reproducible": repro,
 	}
 	os.makedirs(os.path.join(WP06_ROOT, "validation"), exist_ok=True)

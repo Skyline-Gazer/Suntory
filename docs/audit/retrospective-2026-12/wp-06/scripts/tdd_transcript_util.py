@@ -15,19 +15,33 @@ from wp06_config import REPO_ROOT, TDD_RED_BASELINE_COMMIT, WP06_ROOT
 WP06_PREFIX = "docs/audit/retrospective-2026-12/wp-06"
 REL_ROOT = WP06_PREFIX
 VALIDATE = os.path.join(WP06_ROOT, "scripts", "validate_handoff.py")
+RED_DEMONSTRATES = (
+	"validator refuses an absent handoff at the G05 base; not a mapping regression"
+)
 
 
 def transcript_path(root: str | None = None) -> str:
 	return os.path.join(root or WP06_ROOT, "validation", "tdd-transcript.txt")
 
 
-def run_validate_summary(root: str, git_commit: str, json_out: str | None = None) -> tuple[int, dict]:
+def run_validate_summary(
+	root: str,
+	git_commit: str,
+	json_out: str | None = None,
+	*,
+	p1_commit: str | None = None,
+	require_handoff: bool = False,
+) -> tuple[int, dict]:
 	own_tmp = False
 	if not json_out:
 		fd, json_out = tempfile.mkstemp(suffix=".json")
 		os.close(fd)
 		own_tmp = True
 	cmd = ["python3", VALIDATE, "--root", root, "--git-commit", git_commit, "--json-out", json_out]
+	if p1_commit:
+		cmd.extend(["--p1-commit", p1_commit])
+	if require_handoff:
+		cmd.append("--require-handoff")
 	proc = subprocess.run(cmd, capture_output=True, text=True, cwd=REPO_ROOT)
 	line = (proc.stdout or "").strip().splitlines()[-1] if proc.stdout else ""
 	try:
@@ -110,7 +124,7 @@ def transcript_matches_validator(root: str) -> bool:
 	mat_root, mat_tmp = materialize_wp06_at_commit(commit)
 	try:
 		live_red_exit, live_red = run_validate_summary(mat_root, TDD_RED_BASELINE_COMMIT)
-		live_green_exit, live_green = run_validate_summary(mat_root, commit)
+		live_green_exit, live_green = run_validate_summary(mat_root, commit, p1_commit=commit)
 	finally:
 		shutil.rmtree(mat_tmp, ignore_errors=True)
 	if live_red_exit != red_exit or live_green_exit != green_exit:
@@ -143,3 +157,7 @@ def derive_tdd_classification(
 	if (red_metrics.get("failures") or 0) < 1:
 		return "NOT_VERIFIED_ORDER"
 	return "DEMONSTRATED_TDD"
+
+
+def red_demonstrates_line() -> str:
+	return RED_DEMONSTRATES

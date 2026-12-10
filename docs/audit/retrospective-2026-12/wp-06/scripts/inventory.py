@@ -175,6 +175,61 @@ def discover_cases(artifacts: list[dict]) -> list[TestCase]:
 	return cases
 
 
+CI_WORKFLOW = ".github/workflows/build.yml"
+
+
+def _line_for_token(commit: str, path: str, token: str) -> str:
+	for i, line in enumerate(file_lines(commit, path), 1):
+		if token in line:
+			return f"{i}-{i}"
+	return ""
+
+
+def invocation_fields_for_test(path: str) -> dict[str, str]:
+	tokens_by_path = {
+		"scripts/plantuml-boundary.test.mjs": "run_package_tests WP-02",
+		"scripts/config-defaults.test.mjs": "run_package_tests WP-03",
+		"scripts/base-path.test.mjs": "run_package_tests WP-04",
+		"scripts/quarantine-safety.test.mjs": "run_package_tests WP-10",
+		"scripts/security-regressions.test.mjs": "pnpm test:security",
+	}
+	if path.endswith(".spec.ts"):
+		token = "pnpm exec playwright test"
+	else:
+		token = tokens_by_path.get(path, "")
+	if not token:
+		return {}
+	lr = _line_for_token(BASELINE_B, CI_WORKFLOW, token)
+	if not lr:
+		return {}
+	return {
+		"invocation_file": CI_WORKFLOW,
+		"invocation_line_range": lr,
+		"invocation_token": token,
+		"invocation_source_commit": BASELINE_B,
+	}
+
+
+def invocation_fields_for_gate(name: str) -> dict[str, str]:
+	mapping = {
+		"test:security": "pnpm test:security",
+		"test:code-groups": "pnpm exec playwright test",
+		"check:links": "pnpm check:links",
+	}
+	token = mapping.get(name, "")
+	if not token:
+		return {}
+	lr = _line_for_token(BASELINE_B, CI_WORKFLOW, token)
+	if not lr:
+		return {}
+	return {
+		"invocation_file": CI_WORKFLOW,
+		"invocation_line_range": lr,
+		"invocation_token": token,
+		"invocation_source_commit": BASELINE_B,
+	}
+
+
 def _invocation_for_path(path: str) -> str:
 	if path.endswith(".spec.ts"):
 		return "pnpm exec playwright test (build.yml Node 22 after pnpm build)"

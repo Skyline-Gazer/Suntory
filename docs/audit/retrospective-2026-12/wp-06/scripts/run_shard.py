@@ -18,7 +18,7 @@ from git_evidence import (  # noqa: E402
 	verify_anchor,
 	write_tsv_lf,
 )
-from inventory import TestCase, build_inventory  # noqa: E402
+from inventory import TestCase, build_inventory, invocation_fields_for_gate, invocation_fields_for_test  # noqa: E402
 from req_evidence import build_req_row  # noqa: E402
 from wp06_config import BASELINE_B, REPO_ROOT, WP06_ROOT  # noqa: E402
 
@@ -83,7 +83,7 @@ def case_evidence(tc: TestCase, seq: int, shard: str) -> dict:
 			f"absent at judgment_commit={BASELINE_B}; last_seen_commit={tc.pin_sha}; "
 			f"anchor_ok=False"
 		)
-	return evidence_row(
+	row = evidence_row(
 		evidence_id=f"EV-WP06-{shard}-{seq:05d}",
 		stable_id=tc.stable_id,
 		source_commit=tc.pin_sha if tc.disposition != "DELETED" else BASELINE_B,
@@ -99,6 +99,9 @@ def case_evidence(tc: TestCase, seq: int, shard: str) -> dict:
 		historical_verdict=hist,
 		finding_id=find,
 	)
+	if tc.disposition == "ACTIVE":
+		row.update(invocation_fields_for_test(path))
+	return row
 
 
 def main() -> int:
@@ -218,6 +221,8 @@ def main() -> int:
 				verification_type="gate-script",
 				finding_id=find,
 			)
+			if entry["disposition"] == "ACTIVE":
+				e.update(invocation_fields_for_gate(entry["name"]))
 		elif kind == "MERGE":
 			finding = ""
 			obs = f"merge={entry['merge_sha']}; touched={entry['touched']}; pr={entry['pr']}"
@@ -267,10 +272,10 @@ def main() -> int:
 				)
 			val_rel = "docs/audit/retrospective-2026-12/wp-06/scripts/validate_handoff.py"
 			local = os.path.join(WP06_ROOT, "scripts", "validate_handoff.py")
-			if os.path.isfile(local):
-				vlines = open(local, encoding="utf-8").read().replace("\r\n", "\n").split("\n")
-			elif cat_file_ok(prod, val_rel):
+			if len(prod) == 40 and cat_file_ok(prod, val_rel):
 				vlines = file_lines(prod, val_rel)
+			elif os.path.isfile(local):
+				vlines = open(local, encoding="utf-8").read().replace("\r\n", "\n").split("\n")
 			else:
 				vlines = []
 			vlr = "2-2" if len(vlines) >= 2 else "1-1"

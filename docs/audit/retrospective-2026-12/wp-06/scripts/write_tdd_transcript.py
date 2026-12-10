@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from tdd_transcript_util import (  # noqa: E402
 	REL_ROOT,
 	TDD_RED_BASELINE_COMMIT,
+	RED_DEMONSTRATES,
 	derive_tdd_classification,
 	materialize_wp06_at_commit,
 	run_validate_summary,
@@ -27,7 +28,7 @@ def write_for_producer(producer: str) -> str:
 	mat_root, mat_tmp = materialize_wp06_at_commit(producer)
 	try:
 		red_exit, red_metrics = run_validate_summary(mat_root, TDD_RED_BASELINE_COMMIT)
-		green_exit, green_metrics = run_validate_summary(mat_root, producer)
+		green_exit, green_metrics = run_validate_summary(mat_root, producer, p1_commit=producer)
 	finally:
 		shutil.rmtree(mat_tmp, ignore_errors=True)
 	if green_exit != 0 or not green_metrics.get("ok"):
@@ -47,6 +48,7 @@ def write_for_producer(producer: str) -> str:
 			"# REA-WP-06 §14 — captured by scripts/write_tdd_transcript.py",
 			"",
 			f"Classification: {classification}",
+			f"red_demonstrates: {RED_DEMONSTRATES}",
 			f"capture_revision: {producer}",
 			"",
 			"## RED",

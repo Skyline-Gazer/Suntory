@@ -9,8 +9,12 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from git_evidence import blob_exists, committed_blob_sha256, verify_anchor  # noqa: E402
+from git_evidence import blob_exists, committed_blob_sha256, file_lines, verify_anchor  # noqa: E402
 from wp06_config import REL_PREFIX, REPO_ROOT, VERDICT_SEMANTICS, WP06_ROOT
+
+REACH_ANCESTOR_TYPES = frozenset(
+	{"test-anchor", "static", "ci-wiring", "gate-script", "control-registry"},
+)
 
 COMMIT_FIELD_NAMES = frozenset(
 	{
@@ -40,6 +44,13 @@ def fail(res: dict, check: str, msg: str) -> None:
 
 def ok(res: dict, check: str, msg: str = "") -> None:
 	res["checks"].append({"check": check, "ok": True, "message": msg})
+
+
+def skip(res: dict, check: str, reason: str, *, blocks_ok: bool = False) -> None:
+	res["checks"].append({"check": check, "ok": None, "skipped": True, "reason": reason})
+	res.setdefault("skipped_checks", []).append(check)
+	if blocks_ok:
+		res.setdefault("blocked_ok", []).append(check)
 
 
 def list_files(root: str) -> list[str]:
@@ -100,16 +111,26 @@ def _manifest_has_commit_fields(obj: object, prefix: str = "") -> list[str]:
 	return hits
 
 
-def _anchor_commit(e: dict, git_commit: str) -> str:
-	if e.get("verification_type") == "control-registry" and git_commit and cat_file_e(
-		git_commit, e.get("evidence_path") or ""
-	):
-		return git_commit
-	return e.get("source_commit") or ""
+def _invocation_token_in_range(commit: str, path: str, line_range: str, token: str) -> bool:
+	if not token:
+		return False
+	if line_range and verify_anchor(commit, path, line_range, token):
+		return True
+	for line in file_lines(commit, path):
+		if token in line:
+			return True
+	return False
 
 
-def validate(root: str, git_commit: str | None, *, p1_commit: str | None = None) -> dict:
-	res: dict = {"checks": [], "failures": []}
+def validate(
+	root: str,
+	git_commit: str | None,
+	*,
+	p1_commit: str | None = None,
+	require_handoff: bool = False,
+	require_p1_bound: bool = False,
+) -> dict:
+	res: dict = {"checks": [], "failures": [], "skipped_checks": []}
 	if not git_commit:
 		fail(res, "git_commit_required", "missing --git-commit")
 		res["ok"] = False
@@ -196,22 +217,42 @@ def validate(root: str, git_commit: str | None, *, p1_commit: str | None = None)
 			continue
 		path = e.get("evidence_path") or ""
 		if path and not path.startswith("REQ:") and e.get("disposition") != "DELETED":
-			if e.get("verification_type") == "control-registry":
-				if git_commit and not cat_file_e(git_commit, path):
-					commit_fail += 1
-			elif not cat_file_e(commit, path):
+			if not cat_file_e(commit, path):
 				commit_fail += 1
 	if commit_fail:
 		fail(res, "source_commit_resolves", f"failures={commit_fail}")
 	else:
 		ok(res, "source_commit_resolves", str(len(evidence)))
 
+	reach_fail = 0
+	reach_checked = 0
+	for e in evidence:
+		if e.get("verification_type") not in REACH_ANCESTOR_TYPES:
+			continue
+		commit = (e.get("source_commit") or "").strip()
+		if len(commit) != 40:
+			reach_fail += 1
+			continue
+		reach_checked += 1
+		if (
+			subprocess.run(
+				["git", "-C", REPO_ROOT, "merge-base", "--is-ancestor", commit, git_commit],
+				capture_output=True,
+			).returncode
+			!= 0
+		):
+			reach_fail += 1
+	if reach_fail:
+		fail(res, "source_commit_reachable", f"failures={reach_fail} checked={reach_checked}")
+	else:
+		ok(res, "source_commit_reachable", f"checked={reach_checked}")
+
 	anchor_checked = anchor_fail = 0
 	for e in evidence:
 		path = e.get("evidence_path") or ""
 		lr = e.get("evidence_line_range") or ""
 		quote = e.get("evidence_anchor_quote") or ""
-		commit = _anchor_commit(e, git_commit or "")
+		commit = e.get("source_commit") or ""
 		if not path or not lr or not quote:
 			continue
 		if not cat_file_e(commit, path):
@@ -226,20 +267,31 @@ def validate(root: str, git_commit: str | None, *, p1_commit: str | None = None)
 		ok(res, "evidence_anchor_literal", f"checked={anchor_checked}")
 
 	inv_fail = 0
-	skip_inv = {"req-assertion", "control-registry", "merge-tree", "ci-wiring"}
+	inv_checked = 0
 	for e in evidence:
-		if e.get("verification_type") in skip_inv or e.get("disposition") == "DELETED":
+		if e.get("verification_type") not in ("test-anchor", "gate-script"):
 			continue
-		inv = (e.get("invocation_path") or "").strip()
-		if not inv:
+		if e.get("disposition") == "DELETED":
 			continue
-		obs = e.get("observed") or ""
-		if inv not in obs and inv not in (e.get("evidence_anchor_quote") or ""):
+		token = (e.get("invocation_token") or "").strip()
+		if not token:
+			continue
+		inv_path = (e.get("invocation_file") or "").strip()
+		inv_lr = (e.get("invocation_line_range") or "").strip()
+		inv_commit = (e.get("invocation_source_commit") or e.get("source_commit") or "").strip()
+		if not inv_path or len(inv_commit) != 40:
+			inv_fail += 1
+			continue
+		inv_checked += 1
+		if not cat_file_e(inv_commit, inv_path):
+			inv_fail += 1
+			continue
+		if not _invocation_token_in_range(inv_commit, inv_path, inv_lr, token):
 			inv_fail += 1
 	if inv_fail:
-		fail(res, "invocation_literal", f"failures={inv_fail}")
+		fail(res, "invocation_literal", f"failures={inv_fail} checked={inv_checked}")
 	else:
-		ok(res, "invocation_literal", "ok")
+		ok(res, "invocation_literal", f"checked={inv_checked}")
 
 	if p1_commit and len(p1_commit) == 40:
 		bound_fail = 0
@@ -263,7 +315,7 @@ def validate(root: str, git_commit: str | None, *, p1_commit: str | None = None)
 		else:
 			ok(res, "source_commit_bound_p1", str(len(evidence)))
 	else:
-		ok(res, "source_commit_bound_p1", "p1 not supplied")
+		skip(res, "source_commit_bound_p1", "p1 not supplied", blocks_ok=require_p1_bound)
 
 	pair_fail = 0
 	for e in evidence:
@@ -298,9 +350,12 @@ def validate(root: str, git_commit: str | None, *, p1_commit: str | None = None)
 			else:
 				ok(res, "handoff_digest_binding", prod[:12])
 	else:
-		ok(res, "handoff_digest_binding", "no handoff at validate root")
+		if require_handoff:
+			fail(res, "handoff_digest_binding", "handoff required but absent at validate root")
+		else:
+			skip(res, "handoff_digest_binding", "no handoff at validate root")
 
-	res["ok"] = len(res["failures"]) == 0
+	res["ok"] = len(res["failures"]) == 0 and not res.get("blocked_ok")
 	res["failure_count"] = len(res["failures"])
 	res["check_count"] = len(res["checks"])
 	return res
@@ -312,9 +367,17 @@ def main() -> int:
 	ap.add_argument("--git-commit", required=True)
 	ap.add_argument("--json-out", required=True)
 	ap.add_argument("--p1-commit", default="")
+	ap.add_argument("--require-handoff", action="store_true")
+	ap.add_argument("--require-p1-bound", action="store_true")
 	args = ap.parse_args()
 	p1 = args.p1_commit.strip() or None
-	out = validate(args.root, args.git_commit, p1_commit=p1)
+	out = validate(
+		args.root,
+		args.git_commit,
+		p1_commit=p1,
+		require_handoff=args.require_handoff,
+		require_p1_bound=args.require_p1_bound,
+	)
 	out["checks"].sort(key=lambda r: (r.get("check") or "", r.get("message") or ""))
 	with open(args.json_out, "w", encoding="utf-8") as f:
 		json.dump(out, f, indent=2)

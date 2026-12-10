@@ -140,56 +140,6 @@ def main() -> int:
 		for k in sorted(dispositions):
 			f.write(json.dumps({"disposition": k, "count": dispositions[k]}) + "\n")
 
-	artifacts: list[dict] = []
-	for dirpath, _, names in os.walk(WP06_ROOT):
-		if "/__pycache__" in dirpath:
-			continue
-		for name in names:
-			if name.endswith(".pyc"):
-				continue
-			rel = os.path.relpath(os.path.join(dirpath, name), WP06_ROOT).replace("\\", "/")
-			if rel in MANIFEST_EXCLUSIONS:
-				continue
-			full = os.path.join(dirpath, name)
-			artifacts.append({"path": rel, "bytes": os.path.getsize(full), "sha256": sha_lf(full)})
-	artifacts.sort(key=lambda a: a["path"])
-
-	manifest = {
-		"audit_wp": "REA-WP-06",
-		"audit_gate": "REA-G06",
-		"version": "1.0.0",
-		"baseline_B": BASELINE_B,
-		"baseline_tree": BASELINE_TREE,
-		"product_origin_sha": PRODUCT_ORIGIN_SHA,
-		"audited_product_tip": BASELINE_B,
-		"cutoff_utc": CUTOFF_UTC,
-		"base_commit": WP06_BASE_COMMIT,
-		"upstream_manifest_digests": {
-			"G01": G01_MANIFEST_SHA256,
-			"G02": G02_MANIFEST_SHA256,
-			"G03": G03_MANIFEST_SHA256,
-			"G04": G04_MANIFEST_SHA256,
-			"G05": G05_MANIFEST_SHA256,
-		},
-		"upstream_evidence_digests": {
-			"G01": G01_EVIDENCE_SHA256,
-			"G02": G02_EVIDENCE_SHA256,
-			"G03": G03_EVIDENCE_SHA256,
-			"G04": G04_EVIDENCE_SHA256,
-			"G05": G05_EVIDENCE_SHA256,
-		},
-		"coverage": reg["denominator_families"],
-		"coverage_total": reg["total_coverage_rows"],
-		"disposition_counts": dispositions,
-		"artifacts": artifacts,
-		"shard_merge_receipts": merge_receipts,
-		"principal_session": ORCA_SESSION,
-		"principal_model": PRINCIPAL_MODEL,
-		"verdict_semantics": VERDICT_SEMANTICS,
-		"findings_count": len(findings),
-	}
-	json.dump(manifest, open(os.path.join(WP06_ROOT, "manifest.json"), "w"), indent=2)
-
 	findings_lines = []
 	for e in sorted(all_ev, key=lambda x: x["stable_id"]):
 		if e.get("finding_id"):
@@ -244,6 +194,57 @@ Total rows: {reg['total_coverage_rows']}
 - Independent QA owns gate verdict.
 """
 	open(os.path.join(WP06_ROOT, "report.md"), "w", encoding="utf-8").write(report)
+
+	artifacts: list[dict] = []
+	for dirpath, _, names in os.walk(WP06_ROOT):
+		if "/__pycache__" in dirpath:
+			continue
+		for name in names:
+			if name.endswith(".pyc"):
+				continue
+			rel = os.path.relpath(os.path.join(dirpath, name), WP06_ROOT).replace("\\", "/")
+			if rel in MANIFEST_EXCLUSIONS:
+				continue
+			full = os.path.join(dirpath, name)
+			artifacts.append({"path": rel, "bytes": os.path.getsize(full), "sha256": sha_lf(full)})
+	artifacts.sort(key=lambda a: a["path"])
+
+	manifest = {
+		"audit_wp": "REA-WP-06",
+		"audit_gate": "REA-G06",
+		"version": "1.0.0",
+		"baseline_B": BASELINE_B,
+		"baseline_tree": BASELINE_TREE,
+		"product_origin_sha": PRODUCT_ORIGIN_SHA,
+		"audited_product_tip": BASELINE_B,
+		"cutoff_utc": CUTOFF_UTC,
+		"base_commit": WP06_BASE_COMMIT,
+		"upstream_manifest_digests": {
+			"G01": G01_MANIFEST_SHA256,
+			"G02": G02_MANIFEST_SHA256,
+			"G03": G03_MANIFEST_SHA256,
+			"G04": G04_MANIFEST_SHA256,
+			"G05": G05_MANIFEST_SHA256,
+		},
+		"upstream_evidence_digests": {
+			"G01": G01_EVIDENCE_SHA256,
+			"G02": G02_EVIDENCE_SHA256,
+			"G03": G03_EVIDENCE_SHA256,
+			"G04": G04_EVIDENCE_SHA256,
+			"G05": G05_EVIDENCE_SHA256,
+		},
+		"coverage": reg["denominator_families"],
+		"coverage_total": reg["total_coverage_rows"],
+		"disposition_counts": dispositions,
+		"artifacts": artifacts,
+		"shard_merge_receipts": merge_receipts,
+		"principal_session": ORCA_SESSION,
+		"principal_model": PRINCIPAL_MODEL,
+		"verdict_semantics": VERDICT_SEMANTICS,
+		"findings_count": len(findings),
+	}
+	json.dump(manifest, open(os.path.join(WP06_ROOT, "manifest.json"), "w"), indent=2)
+
 	print(f"merged {len(all_ev)} evidence rows")
 	return 0
 
