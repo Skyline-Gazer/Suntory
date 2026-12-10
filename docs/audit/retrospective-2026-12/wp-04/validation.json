@@ -2201,6 +2201,11 @@
       "message": "listed=42 total=42"
     },
     {
+      "check": "manifest_exclusion_manifest.json",
+      "ok": true,
+      "message": "manifest self-hash excluded per OD-08"
+    },
+    {
       "check": "manifest_exclusion_qa-receipt.json",
       "ok": true,
       "message": "Independent QA verdict only"
@@ -2209,11 +2214,6 @@
       "check": "manifest_exclusion_validation.json",
       "ok": true,
       "message": "validator output; listed in exclusions w"
-    },
-    {
-      "check": "manifest_exclusion_manifest.json",
-      "ok": true,
-      "message": "manifest self-hash excluded per OD-08"
     },
     {
       "check": "manifest_exclusion_handoff-commit.json",
