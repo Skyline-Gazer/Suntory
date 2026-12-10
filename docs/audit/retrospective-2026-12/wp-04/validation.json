@@ -2388,7 +2388,7 @@
     {
       "check": "manifest_tree_complete",
       "ok": true,
-      "message": "listed=47 total=47"
+      "message": "listed=49 total=49"
     },
     {
       "check": "manifest_digest_match",
@@ -2528,7 +2528,7 @@
     {
       "check": "manifest_digest_match",
       "ok": false,
-      "message": "validation/controls-results.json manifest=38b6ca542af5 blob=4453c66b5d36"
+      "message": "validation/controls-results.json manifest=d6e6835f9a8d blob=4453c66b5d36"
     },
     {
       "check": "manifest_digest_match",
@@ -2536,14 +2536,9 @@
       "message": "validation/tdd-transcript.txt manifest=decf0e168733 blob=1dd142aafe86"
     },
     {
-      "check": "manifest_exclusion_handoff-commit.json",
+      "check": "manifest_exclusion_manifest.json",
       "ok": true,
-      "message": "written only on Z/Z2 child commit"
-    },
-    {
-      "check": "manifest_exclusion_qa-receipt-v2.json",
-      "ok": true,
-      "message": "Independent QA verdict (supersedes prior"
+      "message": "manifest self-hash excluded per OD-08"
     },
     {
       "check": "manifest_exclusion_validation.json",
@@ -2551,14 +2546,19 @@
       "message": "validator output; listed in exclusions w"
     },
     {
+      "check": "manifest_exclusion_qa-receipt-v2.json",
+      "ok": true,
+      "message": "Independent QA verdict (supersedes prior"
+    },
+    {
+      "check": "manifest_exclusion_handoff-commit.json",
+      "ok": true,
+      "message": "written only on Z/Z2 child commit"
+    },
+    {
       "check": "manifest_exclusion_qa-receipt.json",
       "ok": true,
       "message": "Independent QA verdict only"
-    },
-    {
-      "check": "manifest_exclusion_manifest.json",
-      "ok": true,
-      "message": "manifest self-hash excluded per OD-08"
     }
   ],
   "failures": [
@@ -2672,7 +2672,7 @@
     },
     {
       "check": "manifest_digest_match",
-      "message": "validation/controls-results.json manifest=38b6ca542af5 blob=4453c66b5d36"
+      "message": "validation/controls-results.json manifest=d6e6835f9a8d blob=4453c66b5d36"
     },
     {
       "check": "manifest_digest_match",
