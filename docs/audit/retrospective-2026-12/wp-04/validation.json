@@ -2528,27 +2528,12 @@
     {
       "check": "manifest_digest_match",
       "ok": false,
-      "message": "validation/controls-results.json manifest=06a3252cd7a6 blob=4453c66b5d36"
+      "message": "validation/controls-results.json manifest=38b6ca542af5 blob=4453c66b5d36"
     },
     {
       "check": "manifest_digest_match",
       "ok": false,
-      "message": "validation/tdd-transcript.txt manifest=faea96c86304 blob=1dd142aafe86"
-    },
-    {
-      "check": "manifest_exclusion_qa-receipt.json",
-      "ok": true,
-      "message": "Independent QA verdict only"
-    },
-    {
-      "check": "manifest_exclusion_validation.json",
-      "ok": true,
-      "message": "validator output; listed in exclusions w"
-    },
-    {
-      "check": "manifest_exclusion_manifest.json",
-      "ok": true,
-      "message": "manifest self-hash excluded per OD-08"
+      "message": "validation/tdd-transcript.txt manifest=decf0e168733 blob=1dd142aafe86"
     },
     {
       "check": "manifest_exclusion_handoff-commit.json",
@@ -2559,6 +2544,21 @@
       "check": "manifest_exclusion_qa-receipt-v2.json",
       "ok": true,
       "message": "Independent QA verdict (supersedes prior"
+    },
+    {
+      "check": "manifest_exclusion_validation.json",
+      "ok": true,
+      "message": "validator output; listed in exclusions w"
+    },
+    {
+      "check": "manifest_exclusion_qa-receipt.json",
+      "ok": true,
+      "message": "Independent QA verdict only"
+    },
+    {
+      "check": "manifest_exclusion_manifest.json",
+      "ok": true,
+      "message": "manifest self-hash excluded per OD-08"
     }
   ],
   "failures": [
@@ -2672,11 +2672,11 @@
     },
     {
       "check": "manifest_digest_match",
-      "message": "validation/controls-results.json manifest=06a3252cd7a6 blob=4453c66b5d36"
+      "message": "validation/controls-results.json manifest=38b6ca542af5 blob=4453c66b5d36"
     },
     {
       "check": "manifest_digest_match",
-      "message": "validation/tdd-transcript.txt manifest=faea96c86304 blob=1dd142aafe86"
+      "message": "validation/tdd-transcript.txt manifest=decf0e168733 blob=1dd142aafe86"
     }
   ],
   "ok": false,
