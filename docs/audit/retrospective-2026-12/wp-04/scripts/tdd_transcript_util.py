@@ -104,51 +104,24 @@ def transcript_matches_validator(root: str) -> bool:
 		return False
 	from wp04_config import TDD_RED_BASELINE_COMMIT  # noqa: PLC0415
 
-	green_commit = capture_revision_from_transcript(text)
-	if not green_commit:
+	commit = capture_revision_from_transcript(text)
+	if not commit:
 		return False
 
-	head_commit = (
-		subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"], stderr=subprocess.DEVNULL)
-		.decode()
-		.strip()
-	)
-	handoff_path = os.path.join(root, "handoff-commit.json")
-	green_materialize_commit = green_commit
-	if os.path.isfile(handoff_path):
-		expected = (json.load(open(handoff_path, encoding="utf-8")).get("producer_output_commit") or "").strip()
-		if not expected:
-			return False
-		green_materialize_commit = expected
-	elif green_commit != head_commit:
-		return False
-
-	live_red_exit, live_red = run_validate_summary(root, TDD_RED_BASELINE_COMMIT)
-	fd, tmp_json = tempfile.mkstemp(suffix=".json")
-	os.close(fd)
+	# Both blocks describe the delivered producer tree: materialise it once and
+	# re-run RED and GREEN there. The live root may hold later QA commits and
+	# would otherwise measure a different check set.
+	mat_root, mat_tmp = materialize_wp04_at_commit(commit)
 	try:
-		if not os.path.isfile(handoff_path) and green_materialize_commit == head_commit:
-			live_green_exit, live_green = run_validate_summary(root, green_materialize_commit, tmp_json)
-		else:
-			mat_root, mat_tmp = materialize_wp04_at_commit(green_materialize_commit)
-			try:
-				live_green_exit, live_green = run_validate_summary(
-					mat_root, green_materialize_commit, tmp_json
-				)
-			finally:
-				shutil.rmtree(mat_tmp, ignore_errors=True)
+		live_red_exit, live_red = run_validate_summary(mat_root, TDD_RED_BASELINE_COMMIT)
+		live_green_exit, live_green = run_validate_summary(mat_root, commit)
 	finally:
-		os.unlink(tmp_json)
-	if live_green_exit != green_exit:
-		return False
-	for key in ("ok", "failures", "checks"):
-		if green_metrics.get(key) != live_green.get(key):
-			return False
-	if os.path.isfile(handoff_path):
-		return True
-	if live_red_exit != red_exit:
+		shutil.rmtree(mat_tmp, ignore_errors=True)
+	if live_red_exit != red_exit or live_green_exit != green_exit:
 		return False
 	for key in ("ok", "failures", "checks"):
 		if red_metrics.get(key) != live_red.get(key):
+			return False
+		if green_metrics.get(key) != live_green.get(key):
 			return False
 	return True

@@ -63,12 +63,13 @@ def main() -> int:
 			"pass": pos.get("ok") is True,
 		}
 	)
+	tdd_reproducible = transcript_matches_validator(WP04_ROOT)
 	controls.append(
 		{
 			"control_id": "POS-tdd-transcript-reproducible",
 			"expected_check": "tdd_transcript_reproducible",
-			"observed_checks_failed": [] if transcript_matches_validator(WP04_ROOT) else ["tdd_transcript_reproducible"],
-			"pass": transcript_matches_validator(WP04_ROOT),
+			"observed_checks_failed": [] if tdd_reproducible else ["tdd_transcript_reproducible"],
+			"pass": tdd_reproducible,
 		}
 	)
 
