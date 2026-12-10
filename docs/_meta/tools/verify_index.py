@@ -15,6 +15,10 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 LEGAL_STATUS = frozenset(
     {"ACCEPTED", "IN_PROGRESS", "NOT_STARTED", "EVIDENCE_MISSING", "NOT_APPLICABLE"}
 )
+LEGAL_IMPL_DISP = frozenset({"REAL", "NOT_APPLICABLE", "EVIDENCE_MISSING"})
+FORBIDDEN_IMPL_PATHS = frozenset(
+    {"docs/architecture.md", "docs/performance-baseline.md"}
+)
 REF_KEYS = (
     "requirements_design",
     "spec_plan",
@@ -36,6 +40,51 @@ def git_cat_file(sha: str, path: str) -> bool:
     return r.returncode == 0
 
 
+def validate_sha_path_ref(rid: str, key: str, ref: object, errors: list[str]) -> None:
+    if not isinstance(ref, dict):
+        errors.append(f"{rid}: refs.{key} must be object")
+        return
+    sha = ref.get("sha", "")
+    path = ref.get("path", "")
+    if not SHA_RE.match(sha):
+        errors.append(f"{rid}: refs.{key}.sha not 40-hex: {sha!r}")
+    if not path or path.startswith("/"):
+        errors.append(f"{rid}: refs.{key}.path invalid: {path!r}")
+    if SHA_RE.match(sha) and path and not git_cat_file(sha, path):
+        errors.append(f"{rid}: missing object {sha}:{path}")
+
+
+def validate_implementation(rid: str, ref: object, errors: list[str]) -> None:
+    if not isinstance(ref, dict):
+        errors.append(f"{rid}: refs.implementation must be object")
+        return
+    disp = ref.get("disposition")
+    if disp not in LEGAL_IMPL_DISP:
+        errors.append(f"{rid}: implementation.disposition invalid: {disp!r}")
+        return
+    if disp == "REAL":
+        sha = ref.get("sha", "")
+        path = ref.get("path", "")
+        if path in FORBIDDEN_IMPL_PATHS:
+            errors.append(f"{rid}: implementation must not use placeholder doc {path!r}")
+        if not SHA_RE.match(sha):
+            errors.append(f"{rid}: implementation.sha not 40-hex: {sha!r}")
+        if not path or path.startswith("/"):
+            errors.append(f"{rid}: implementation.path invalid: {path!r}")
+        if SHA_RE.match(sha) and path and not git_cat_file(sha, path):
+            errors.append(f"{rid}: missing object {sha}:{path}")
+    elif disp == "NOT_APPLICABLE":
+        if not ref.get("reason"):
+            errors.append(f"{rid}: implementation.reason required for NOT_APPLICABLE")
+        if ref.get("sha") or ref.get("path"):
+            errors.append(f"{rid}: implementation must not set sha/path when NOT_APPLICABLE")
+    elif disp == "EVIDENCE_MISSING":
+        if not ref.get("reason") or not ref.get("search_record"):
+            errors.append(f"{rid}: implementation requires reason and search_record when EVIDENCE_MISSING")
+        if ref.get("sha") or ref.get("path"):
+            errors.append(f"{rid}: implementation must not set sha/path when EVIDENCE_MISSING")
+
+
 def main() -> int:
     errors: list[str] = []
     if not MANIFEST.is_file():
@@ -52,25 +101,19 @@ def main() -> int:
         status = row.get("status")
         if status not in LEGAL_STATUS:
             errors.append(f"{rid}: illegal status {status!r}")
-        refs = row.get("refs") or {}
+        refs = row.get("refs")
+        if not isinstance(refs, dict):
+            errors.append(f"{rid}: refs must be an object with all eight fields")
+            continue
         for key in REF_KEYS:
-            ref = refs.get(key)
-            if ref is None:
+            if key not in refs:
+                errors.append(f"{rid}: missing refs.{key}")
                 continue
-            if not isinstance(ref, dict):
-                errors.append(f"{rid}: refs.{key} must be object")
-                continue
-            sha = ref.get("sha", "")
-            path = ref.get("path", "")
-            if not SHA_RE.match(sha):
-                errors.append(f"{rid}: refs.{key}.sha not 40-hex: {sha!r}")
-            if not path or path.startswith("/"):
-                errors.append(f"{rid}: refs.{key}.path invalid: {path!r}")
-            branch_hint = ref.get("branch")
-            if branch_hint and branch_hint in (sha, path):
-                errors.append(f"{rid}: refs.{key} must not use branch as SHA")
-            if SHA_RE.match(sha) and path and not git_cat_file(sha, path):
-                errors.append(f"{rid}: missing object {sha}:{path}")
+            ref = refs[key]
+            if key == "implementation":
+                validate_implementation(rid, ref, errors)
+            else:
+                validate_sha_path_ref(rid, key, ref, errors)
 
     catalog = data.get("file_catalog") or []
     if isinstance(catalog, list):
