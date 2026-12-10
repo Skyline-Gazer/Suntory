@@ -140,23 +140,23 @@ def row_to_evidence(row, shard: str) -> dict:
 def execute_static(stable: str, payload: dict) -> dict:
 	out: dict = {"historical_verdict": "HISTORICAL_PASS_UNVERIFIED", "present_audit_verdict": "VERIFIED_STATIC"}
 	if stable == "STATIC:wp01-ci-digest":
+		wp01_rel = "docs/audit/retrospective-2026-12/wp-01/dispatch/expected-ids/ci-runs.raw.jsonl"
 		digest = hashlib.sha256(open(WP01_CI_RAW, "rb").read()).hexdigest()
-		out["observed"] = json.dumps({"command": f"sha256 {WP01_CI_RAW}", "exit_code": 0, "sha256": digest})
-	elif stable == "STATIC:gh-run-count":
-		count = len(
-			subprocess.check_output(
-				[
-					"gh",
-					"api",
-					"--paginate",
-					f"repos/{SOURCE_REPO}/actions/runs?per_page=100",
-					"--jq",
-					'.workflow_runs[] | select(.created_at <= "2026-12-08T14:56:40Z") | .id',
-				],
-				text=True,
-			).splitlines()
+		out["observed"] = json.dumps(
+			{"command": f"sha256 {wp01_rel}", "cwd": ".", "exit_code": 0, "sha256": digest}
 		)
-		out["observed"] = json.dumps({"command": "gh api paginate runs", "exit_code": 0, "count": count})
+	elif stable == "STATIC:gh-run-count":
+		runs_rel = "registers/raw/runs-cutoff.json"
+		runs_file = os.path.join(WP07_ROOT, runs_rel)
+		count = len(json.load(open(runs_file, encoding="utf-8")))
+		out["observed"] = json.dumps(
+			{
+				"command": f"python3 -c 'len(json.load(open({runs_rel!r})))'",
+				"cwd": "docs/audit/retrospective-2026-12/wp-07",
+				"exit_code": 0,
+				"count": count,
+			}
+		)
 		if count != 326:
 			out["present_audit_verdict"] = "UNVERIFIED"
 	elif stable == "STATIC:g06-qa-receipt-digest":

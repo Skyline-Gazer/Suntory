@@ -108,32 +108,36 @@ def run_validate(commit: str, json_out: str, *, require_handoff: bool = False) -
 
 
 def commit_p2(p1b: str) -> str:
+	del p1b  # P2 commit is validated at its own tip after E4 regen.
 	run_script("run_controls.py")
 	run_script("run_shard.py", "E4")
 	run_script("merge_shards.py")
-	fd, val_out = tempfile.mkstemp(suffix=".json")
-	os.close(fd)
-	try:
-		run_validate(p1b, val_out)
-		shutil.copy(val_out, os.path.join(WP07_ROOT, "validation.json"))
-	finally:
-		os.unlink(val_out)
 	subprocess.check_call(
 		[
 			"git",
 			"-C",
 			REPO_ROOT,
 			"add",
-			f"{WP07_REL}/validation.json",
 			f"{WP07_REL}/validation",
 			f"{WP07_REL}/evidence.jsonl",
 			f"{WP07_REL}/manifest.json",
 			f"{WP07_REL}/report.md",
 			f"{WP07_REL}/shards/E4",
 			f"{WP07_REL}/matrices",
+			f"{WP07_REL}/runtime-facts.json",
 		]
 	)
 	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "-m", P2_MSG])
+	p2 = git("rev-parse", "HEAD")
+	fd, val_out = tempfile.mkstemp(suffix=".json")
+	os.close(fd)
+	try:
+		run_validate(p2, val_out)
+		shutil.copy(val_out, os.path.join(WP07_ROOT, "validation.json"))
+	finally:
+		os.unlink(val_out)
+	subprocess.check_call(["git", "-C", REPO_ROOT, "add", f"{WP07_REL}/validation.json"])
+	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "--amend", "-m", P2_MSG, "--no-edit"])
 	return git("rev-parse", "HEAD")
 
 

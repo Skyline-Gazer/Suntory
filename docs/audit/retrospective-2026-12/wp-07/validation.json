@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "check": "frozen_register_equality",
+      "ok": true,
+      "message": "1182"
+    },
+    {
+      "check": "coverage_set_equality",
+      "ok": true,
+      "message": "1182"
+    },
+    {
+      "check": "manifest_digest_blob_commit",
+      "ok": true,
+      "message": "1011"
+    },
+    {
+      "check": "log_sha256_present",
+      "ok": true,
+      "message": "all CI rows"
+    },
+    {
+      "check": "verdict_derivation",
+      "ok": true,
+      "message": "all RUN/JOB"
+    },
+    {
+      "check": "source_commit_path",
+      "ok": true,
+      "message": "sample"
+    },
+    {
+      "check": "handoff_digest_binding",
+      "ok": null,
+      "skipped": true,
+      "reason": "no handoff at root"
+    }
+  ],
+  "failures": [],
+  "skipped_checks": [
+    "handoff_digest_binding"
+  ],
+  "ok": true,
+  "failure_count": 0,
+  "check_count": 7
+}

@@ -97,12 +97,17 @@ def main() -> int:
 		)
 
 		copy_handoff(root)
-		evlines = open(os.path.join(root, "evidence.jsonl"), encoding="utf-8").readlines()
-		first = json.loads(evlines[0])
-		if first.get("stable_id", "").startswith("RUN:"):
-			first["historical_verdict"] = "HISTORICAL_PASS"
-			evlines[0] = json.dumps(first, sort_keys=True) + "\n"
-			open(os.path.join(root, "evidence.jsonl"), "w", encoding="utf-8").writelines(evlines)
+		ev_path = os.path.join(root, "evidence.jsonl")
+		evlines = open(ev_path, encoding="utf-8").readlines()
+		for i, line in enumerate(evlines):
+			row = json.loads(line)
+			if row.get("stable_id", "").startswith("RUN:") and row.get("historical_verdict") == "HISTORICAL_FAIL":
+				row["historical_verdict"] = "HISTORICAL_PASS"
+				evlines[i] = json.dumps(row, sort_keys=True) + "\n"
+				break
+		else:
+			raise SystemExit("no HISTORICAL_FAIL RUN row for NEG-verdict_derivation")
+		open(ev_path, "w", encoding="utf-8").writelines(evlines)
 		neg3 = run_validate(root, producer)
 		controls.append(
 			{
