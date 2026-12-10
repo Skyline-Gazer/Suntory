@@ -1,26 +1,21 @@
-# REA-WP-04 §14 execution evidence (remediation)
+# REA-WP-04 §14 — re-captured with delivered validate_handoff.py (remediation 02)
 
-## validate_handoff.py — NOT_VERIFIED_ORDER
+Classification: NOT_VERIFIED_ORDER — validator at 0b7ff7647 is not the same check set as at P3; RED is historical regression evidence only.
 
-A genuine pre-change revision with registers but no evidence.jsonl did not exist at base 6de9a1df2 (wp-04/ and script were absent). Recorded RED at remedial revision 0b7ff7647 before shard regen:
+## RED — handoff Z tree validated against commit 0b7ff7647eede0659a12a3320b1024bf98442c52
 
-$ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py --git-commit 0b7ff7647eede0659a12a3320b1024bf98442c52
+$ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py \
+    --root docs/audit/retrospective-2026-12/wp-04 \
+    --git-commit 0b7ff7647eede0659a12a3320b1024bf98442c52
+
 exit=1
-{"ok": false, "failures": 7, "checks": 16}
+{"ok": false, "failures": 32, "checks": 48}
 
-GREEN after P2 remediation (committed blobs):
+## GREEN — producer P3 (full SHA set at capture time below)
 
-$ P2=c00066538e…  # see handoff Z2 producer_output_commit
-$ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py --git-commit $P2 --json-out validation.json
-exit=0
-{"ok": true, "failures": 0, "checks": 16}
+$ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py \
+    --root docs/audit/retrospective-2026-12/wp-04 \
+    --git-commit PLACEHOLDER_P3_SHA \
+    --json-out docs/audit/retrospective-2026-12/wp-04/validation.json
 
-Classification: validate_handoff.py — NOT_VERIFIED_ORDER (no true pre-script revision); post-remediation regression captured.
-
-## merge_shards.py / run_shard.py / git_evidence.py — RETROSPECTIVE_REGRESSION
-
-Behaviour anchored by validator controls (manifest_digest_match, anchor_in_range, manifest_tree_complete) and evidence anchor audit script (0 bad VERIFIED anchors at P2).
-
-## run_controls.py — DEMONSTRATED_TDD
-
-Captured in validation/controls-results.json at P2 with control_count=5 and all_pass=true after remediation.
+PLACEHOLDER_GREEN_LINES
