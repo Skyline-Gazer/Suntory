@@ -12,6 +12,7 @@ MANIFEST = REPO / "docs" / "_meta" / "manifest.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from implementation_refs import implementation_for_entry  # noqa: E402
+from manifest_io import write_manifest  # noqa: E402
 
 
 def main() -> None:
@@ -25,7 +26,7 @@ def main() -> None:
         )
         row.setdefault("refs", {})["implementation"] = impl
         counts[impl["disposition"]] = counts.get(impl["disposition"], 0) + 1
-    MANIFEST.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    write_manifest(data)
     print("implementation dispositions:", counts)
 
 

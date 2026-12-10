@@ -8,10 +8,13 @@ import hashlib
 import io
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 OUT = REPO / "docs" / "_meta" / "manifest.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from manifest_io import dumps_json  # noqa: E402
 
 ARCH_BASE = "393c750da609847d5c7702b9426d40ce5e923615"
 REA_SHA = "1fd95159a843aecc544b3715a3eebe79f57b01ca"
@@ -354,7 +357,7 @@ def main() -> None:
         "file_catalog": catalog,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(manifest, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+    OUT.write_text(dumps_json(manifest), encoding="utf-8")
     print(f"Wrote {OUT} ({len(entries)} entries, {len(catalog)} catalog paths)")
 
 
