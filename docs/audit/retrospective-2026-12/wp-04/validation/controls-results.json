@@ -3,21 +3,22 @@
     {
       "control_id": "POS-validate-full-handoff",
       "expected_check": "ok",
-      "observed_checks_failed": [],
-      "pass": true
+      "observed_checks_failed": [
+        "manifest_digest_match"
+      ],
+      "pass": false
     },
     {
       "control_id": "POS-tdd-transcript-reproducible",
       "expected_check": "tdd_transcript_reproducible",
-      "observed_checks_failed": [
-        "tdd_transcript_reproducible"
-      ],
-      "pass": false
+      "observed_checks_failed": [],
+      "pass": true
     },
     {
       "control_id": "NEG-preserve_shard_unverified",
       "expected_check": "preserve_shard_unverified",
       "observed_checks_failed": [
+        "manifest_digest_match",
         "preserve_shard_unverified"
       ],
       "pass": true
@@ -33,20 +34,25 @@
     {
       "control_id": "NEG-manifest_tree_complete",
       "expected_check": "manifest_tree_complete",
-      "observed_checks_failed": [],
+      "observed_checks_failed": [
+        "manifest_digest_match"
+      ],
       "pass": false
     },
     {
       "control_id": "NEG-handoff_producer_match",
       "expected_check": "handoff_producer_match",
-      "observed_checks_failed": [],
+      "observed_checks_failed": [
+        "manifest_digest_match"
+      ],
       "pass": false
     },
     {
       "control_id": "NEG-cf_field_label_match",
       "expected_check": "cf_field_label_match",
       "observed_checks_failed": [
-        "cf_field_label_match"
+        "cf_field_label_match",
+        "manifest_digest_match"
       ],
       "pass": true
     },
@@ -54,7 +60,8 @@
       "control_id": "NEG-anchor_in_range",
       "expected_check": "anchor_in_range",
       "observed_checks_failed": [
-        "anchor_in_range"
+        "anchor_in_range",
+        "manifest_digest_match"
       ],
       "pass": true
     },
