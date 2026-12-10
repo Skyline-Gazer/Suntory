@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from git_evidence import blob_sha256  # noqa: E402
+from git_evidence import blob_sha256, local_blob_sha256  # noqa: E402
 from wp04_config import REPO_ROOT, WP04_ROOT  # noqa: E402
 
 REL_PREFIX = "docs/audit/retrospective-2026-12/wp-04/"
@@ -41,7 +41,7 @@ def main() -> int:
 	manifest = json.load(open(mp, encoding="utf-8"))
 	arts = []
 	for rel in list_files():
-		digest = blob_sha256(commit, REL_PREFIX + rel)
+		digest = local_blob_sha256(REL_PREFIX + rel) or blob_sha256(commit, REL_PREFIX + rel)
 		if not digest:
 			raise SystemExit(f"missing blob {rel} at {commit}")
 		arts.append(
