@@ -54,7 +54,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "f456ab77833a857b9d63cd544c19eb45d9588c89",
-          "path": "package.json",
+          "path": "scripts/new-post.js",
           "pr": "https://github.com/Skyline-Gazer/Suntory/commit/f456ab77833a857b9d63cd544c19eb45d9588c89"
         },
         "acceptance_contract": {
@@ -275,9 +275,10 @@
           "path": "docs/specs/2026-11-27-unified-content-architecture-spec.md"
         },
         "implementation": {
-          "disposition": "EVIDENCE_MISSING",
-          "reason": "No recoverable attempt-branch tip for B2-W0-ERRATA in origin refs.",
-          "search_record": "git branch -r --list 'canonical/attempt/b2-w0-errata*' (empty); no attempt/* tip recoverable"
+          "disposition": "REAL",
+          "sha": "cf174c97ae0db7abcedd78614b83e21db93fe8da",
+          "path": "dispatch/2026-12-03T05-00-00Z/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w0-errata/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -323,7 +324,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "b4051d41c3127701be5951ced9cf8dfd6b215897",
-          "path": "package.json"
+          "path": "docs/analysis/r2-harness-inventory.tsv",
+          "attempt_tag": "archive/attempt/b2-w0-toolchain/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -367,9 +369,10 @@
           "path": "docs/specs/2026-11-27-unified-content-architecture-spec.md"
         },
         "implementation": {
-          "disposition": "EVIDENCE_MISSING",
-          "reason": "No recoverable attempt-branch tip for B2-W0-PERF-BASE in origin refs.",
-          "search_record": "git branch -r --list 'canonical/attempt/b2-w0-perf-base*' (empty)"
+          "disposition": "REAL",
+          "sha": "bf08b2857821c90364317fb94ba9b63f758c45ee",
+          "path": "evidence/r2-perf-benchmark/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w0-perf-base/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -413,9 +416,10 @@
           "path": "docs/specs/2026-11-27-unified-content-architecture-spec.md"
         },
         "implementation": {
-          "disposition": "EVIDENCE_MISSING",
-          "reason": "No recoverable attempt-branch tip for B2-W0-GM-POC in origin refs.",
-          "search_record": "git branch -r --grep gm-poc / attempt b2-w0-gm (empty); Q-GM evidence may be on Multica sandbox only"
+          "disposition": "REAL",
+          "sha": "e6188087af5bf95f294a6ccd221dc3773e4d024a",
+          "path": "evidence/r2-q-gm-poc/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w0-gm-poc/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -461,7 +465,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "7faf71e7673b447cc513c81ad3461a15af3b54cf",
-          "path": "package.json"
+          "path": "evidence/r2-fault-poc/lib/build-path-a-evidence.mjs",
+          "attempt_tag": "archive/attempt/b2-w0-fault-poc/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -507,7 +512,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "ac6a01c2b7bec63017e7da135e0929d3666b5ed8",
-          "path": "package.json"
+          "path": "poc/shared-poc/c2/overrides/src/config.js",
+          "attempt_tag": "archive/attempt/b2-w1-config-diag-sec/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -553,7 +559,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "3d5d38d75da27d1837b2d5b3691fc8cf6b4138ef",
-          "path": "package.json"
+          "path": "poc/shared-poc/scripts/tax-id-legacy-selftest.mjs",
+          "attempt_tag": "archive/attempt/b2-w1-tax-id-legacy/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -599,7 +606,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "7f7e5efd5c4490b549277d69dd4b56c6a6946db1",
-          "path": "package.json"
+          "path": "poc/shared-poc/scripts/attachments-selftest.mjs",
+          "attempt_tag": "archive/attempt/b2-w1-attach-contain/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -645,7 +653,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "783886795f76cff02815f9e7023b79fe6a33cb25",
-          "path": "package.json"
+          "path": "poc/shared-poc/scripts/surfaces-selftest.mjs",
+          "attempt_tag": "archive/attempt/b2-w1-surfaces-feeds-index/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -691,7 +700,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "607011d142cd695d28fb9663677334819b1bb815",
-          "path": "package.json"
+          "path": "poc/shared-poc/theme/src/search-pagefind.js",
+          "attempt_tag": "archive/attempt/b2-w1-pagefind/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -737,7 +747,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "456e92a991409386cdf2d6f21d99390ac049e2ee",
-          "path": "package.json"
+          "path": "poc/shared-poc/artifacts/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w2-candidate-integrate/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -783,7 +794,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "3cf81e2c90886ad048fc638fe5f1b1aaa228f57b",
-          "path": "package.json"
+          "path": "docs/evidence/r2-qpkg-poc7/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w3-qpkg-qual/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -829,7 +841,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "6f20f8334be253fbd9e34e3c868a210805a08bbf",
-          "path": "package.json"
+          "path": "evidence/r2-sp-01/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp01/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -875,7 +888,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "7b0c66e5049bf5173f034e81293bca753e8fd131",
-          "path": "package.json"
+          "path": "evidence/r2-sp-02/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp02/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -921,7 +935,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "2523aabf1ce7d7d65f41835e361fcfe6a072d453",
-          "path": "package.json"
+          "path": "evidence/r2-sp-03/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp03/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -967,7 +982,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "f13d76aad64c6202fc8a53e010f710bea99bf3c2",
-          "path": "package.json"
+          "path": "evidence/r2-sp-04/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp04/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1013,7 +1029,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "c373513739dcc9f9886c4846f101b5bb3b89a19d",
-          "path": "package.json"
+          "path": "evidence/r2-sp-05/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp05/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1059,7 +1076,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "85dac9fc50712b2bc1dcff1fdad19861a96c2995",
-          "path": "package.json"
+          "path": "evidence/r2-sp-06/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp06/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1105,7 +1123,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "59f423557dce6626d70d803d5713929f74ef217e",
-          "path": "package.json"
+          "path": "evidence/r2-sp-07-base/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp07-base/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1151,7 +1170,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "818e0cbf266b05588645570dc462818feb0cc8ea",
-          "path": "package.json"
+          "path": "evidence/r2-sp-08/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp08/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1197,7 +1217,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "17e4177a909332f9f3dcbfce6fc5551cf550d64e",
-          "path": "package.json"
+          "path": "evidence/r2-sp-09-base/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp09-base/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1243,7 +1264,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "d26ce8222c2434c7edc4e70be6357153d12322b4",
-          "path": "package.json"
+          "path": "evidence/r2-sp-10/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp10/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1289,7 +1311,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "032268a1aea9563f929fd399365aed15dd32a348",
-          "path": "package.json"
+          "path": "evidence/r2-sp-11/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp11/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1335,7 +1358,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "405d2ad4dcb0087085f3c195eca03ee7f6e31029",
-          "path": "package.json"
+          "path": "evidence/r2-sp-12/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-sp12/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1381,7 +1405,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "52ddf8a2c821ef75d0c9d3d7f55fbda862a16dbd",
-          "path": "package.json"
+          "path": "evidence/r2-c3-routers/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w4-c3-routers/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1427,7 +1452,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "91746ca69bfacbb3ea78b7a58fa142eb6a760ac6",
-          "path": "package.json"
+          "path": "evidence/r2-sp-07-incr/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w5-sp07-incr/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1473,7 +1499,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "624b70124760e6df0ac40f72ae11f061cbd90866",
-          "path": "package.json"
+          "path": "docs/analysis/r2-brief-od10/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w5-od10-brief/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1519,7 +1546,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "2160e92ec699e5d8d3e0cba5af8c4c7816be2ebd",
-          "path": "package.json"
+          "path": "docs/analysis/r2-performance-budget-proposal.md",
+          "attempt_tag": "archive/attempt/b2-w5-perf-proposal/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1565,7 +1593,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "76c784c43f218085e34c9715898f3f76216e608b",
-          "path": "package.json"
+          "path": "docs/analysis/r2-brief-od08/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w6-od08-brief/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1611,7 +1640,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "d80dc66205277a5a4f864cd5bbc53f28d9f36ba7",
-          "path": "package.json"
+          "path": "evidence/r2-sp-09-final/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w6-sp09-final/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1657,7 +1687,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "1a9c26db2da71868eeb28003719ebadfdfb3ebbe",
-          "path": "package.json"
+          "path": "evidence/r2-sp-11-budget-gate/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w6-sp11-budget-gate/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1703,7 +1734,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "30efa8d1ece28ae689f8ab0e8b29282c20a0b465",
-          "path": "package.json"
+          "path": "docs/analysis/r2-consolidation/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w7-consolidate/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1749,7 +1781,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "9354b3b0b9d83b8e89b621b4e7fe7f76aed87d4d",
-          "path": "package.json"
+          "path": "docs/analysis/r2-final-acceptance/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w7-final-accept/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1795,7 +1828,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "4718623628c5286ada6ac77b9ff387b8df91a2d1",
-          "path": "package.json"
+          "path": "poc/shared-poc/artifacts/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w6b-router-integrate/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1841,7 +1875,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "d399b2cbb6e08095ff0e3e938600fed74b462fb2",
-          "path": "package.json"
+          "path": "docs/evidence/r2-qpkg-poc9/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w6b-qpkg-qual/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1887,7 +1922,8 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "fdd05ea119388267d795cd181b5fba8e8a32c497",
-          "path": "package.json"
+          "path": "evidence/r2-poc9-regression/SHA256SUMS",
+          "attempt_tag": "archive/attempt/b2-w6b-regression-gates/tip-2026-12-10"
         },
         "acceptance_contract": {
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
@@ -1933,7 +1969,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "edd5bc9450c1d1b0e11c83b245653d544eff32cd",
-          "path": "package.json",
+          "path": "scripts/new-post.js",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/100"
         },
         "acceptance_contract": {
@@ -1980,7 +2016,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "336dbe1a0c0f144196e6d2154b938433866f23c2",
-          "path": "package.json",
+          "path": "scripts/plantuml-boundary.test.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/99"
         },
         "acceptance_contract": {
@@ -2027,7 +2063,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "a17ef58c972e53b9cedcddcc2b7571f000f5d613",
-          "path": "package.json",
+          "path": "scripts/config-defaults.test.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/98"
         },
         "acceptance_contract": {
@@ -2074,7 +2110,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "3703835200d38fa0a8effd24f86adeb4069f716f",
-          "path": "package.json",
+          "path": "scripts/base-path.test.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/101"
         },
         "acceptance_contract": {
@@ -2121,7 +2157,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "3fdbd34550ce35e64e556d80853fe2bd0a6d9113",
-          "path": "package.json",
+          "path": "scripts/check-asset-provenance.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/104"
         },
         "acceptance_contract": {
@@ -2168,7 +2204,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "47f6d13d09d8b72e9189b10c986b1c47195fbcd0",
-          "path": "package.json",
+          "path": "scripts/check-asset-provenance.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/102"
         },
         "acceptance_contract": {
@@ -2215,7 +2251,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "176e57366326a350e092e8383aaf2ada5463c278",
-          "path": "package.json",
+          "path": "scripts/check-asset-provenance.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/108"
         },
         "acceptance_contract": {
@@ -2262,7 +2298,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "641ad5148bc3d989135639007a0c3daf783537e2",
-          "path": "package.json",
+          "path": "src/components/layout/SideBar.astro",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/109"
         },
         "acceptance_contract": {
@@ -2309,7 +2345,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "8ca5e4d44c5737230a3d221532dd9b18b76cb9b7",
-          "path": "package.json",
+          "path": "scripts/check-asset-provenance.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/110"
         },
         "acceptance_contract": {
@@ -2356,7 +2392,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "a0babe4ad812cf56bb3e6237aa152c8657ec91c1",
-          "path": "package.json",
+          "path": "scripts/quarantine-bad-posts.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/111"
         },
         "acceptance_contract": {
@@ -2403,7 +2439,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "c005c5bd5e574bf84d28cebd297f06da072f0a55",
-          "path": "package.json",
+          "path": "scripts/attachment-containment.test.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/112"
         },
         "acceptance_contract": {
@@ -2450,7 +2486,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "e0e7868ee4dde2021a8fdd8922b96e06302ea591",
-          "path": "package.json",
+          "path": "scripts/router-budget.test.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/113"
         },
         "acceptance_contract": {
@@ -2497,7 +2533,7 @@
         "implementation": {
           "disposition": "REAL",
           "sha": "c8b3c13495d969da621df49d4135c0ec080cb7b3",
-          "path": "package.json",
+          "path": "scripts/attachment-containment.test.mjs",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/117"
         },
         "acceptance_contract": {

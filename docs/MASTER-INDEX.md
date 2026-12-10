@@ -67,7 +67,7 @@ L5 coding packages (`WP-L5-L5-WP-01` … `WP-L5-L5-WP-11C`): see manifest rows; 
 
 ## Archived file catalog
 
-`docs/_meta/manifest.json` → `file_catalog` lists **`len(file_catalog)`** paths (currently **565** (see `verify_index.py` / `manifest.file_catalog`)) under `docs/**` with introducing commit SHA and `sha256` digest. Roadmap: [`docs/ROADMAP.md`](ROADMAP.md).
+`docs/_meta/manifest.json` → `file_catalog` lists all archived `docs/**` paths with introducing commit SHA and `sha256` digest. After `python3 docs/_meta/tools/verify_index.py`, use the printed catalog count (must match `len(manifest["file_catalog"])`). Roadmap: [`docs/ROADMAP.md`](ROADMAP.md).
 
 ## Validation
 

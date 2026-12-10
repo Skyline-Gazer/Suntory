@@ -20,6 +20,7 @@ Archive originals and revisions of: requirements and research; SPEC/PLAN history
 - Every pointer is **`{40-char-commit-sha}:{repo-path}`** (never branch HEAD).
 - Cross-branch evidence (e.g. REA on `audit/rea-2026-12`) is cited by **immutable commit SHA** (example REA tip at archive time: `1fd95159a843aecc544b3715a3eebe79f57b01ca`).
 - **REA tip tag**: `archive/rea-2026-12/tip-2026-12-10` → `1fd95159a843aecc544b3715a3eebe79f57b01ca`. At REA campaign closeout, pin the final tip with an `archive/rea-2026-12/...` annotated tag on GitHub **before** deleting `audit/rea-2026-12`; index rows must remain reachable via tag objects after branch cleanup.
+- **Attempt branch tips**: Round-2 disposable work uses `archive/attempt/<slug>/tip-2026-12-10` (see `docs/_meta/tools/create_attempt_tip_tags.sh`). Pin before deleting matching `attempt/*` branches; manifest `refs.implementation.attempt_tag` cites the tag name.
 
 ## Remote auditability
 
