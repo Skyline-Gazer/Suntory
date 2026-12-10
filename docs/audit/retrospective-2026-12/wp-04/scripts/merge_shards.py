@@ -191,6 +191,11 @@ def main() -> int:
 				"Successor delta row: searched Issue #115 comment export and frozen DAG; "
 				"no successor authority comment matched (SUCCESSOR_WITHOUT_AUTHORITY gap class, not evidence)."
 			)
+		if fid == "FIND-WP04-L5-CF-wp_gate":
+			notes = [by_stable[s].get("notes", "") for s in stable_ids if by_stable[s].get("notes")]
+			if notes:
+				return notes[0]
+			return "L5 wp_gate row could not be tied to package-matrix Status/Dependencies at pinned L5 spec."
 		if fid.startswith("FIND-WP04-L5-CF-") or fid.startswith("FIND-WP04-R2-CF-"):
 			return "Contract-field bullet not anchored at cited commit/path under OD-04."
 		return "Planning anchor or authority could not be verified at cited commit/path (OD-04)."

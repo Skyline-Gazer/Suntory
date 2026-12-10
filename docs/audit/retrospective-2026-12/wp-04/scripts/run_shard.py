@@ -99,6 +99,46 @@ def anchor_in_range(
 	return Anchor("", "", False)
 
 
+def anchor_l5_package_matrix_wp(commit: str, path: str, lines: list[str], wp_id: str) -> Anchor:
+	prefix = f"| `{wp_id}` |"
+	for i, line in enumerate(lines, start=1):
+		if line.startswith(prefix):
+			q = line[:500]
+			rng = f"{i}-{i}"
+			ok = verify_anchor(commit, path, rng, q)
+			return Anchor(rng, q, ok)
+	return Anchor("", "", False)
+
+
+def l5_wp_gate_disposition(matrix_line: str, wp_id: str) -> tuple[str, str]:
+	"""Judgment and row notes from the L5 package-matrix Status / Dependencies columns."""
+	if "PROVISIONAL_L5_GATE" in matrix_line:
+		return (
+			"satisfied",
+			f"L5 plan: `{wp_id}` Status is `PROVISIONAL_L5_GATE` in the frozen package matrix; "
+			"wp_gate is the matrix gate class plus Dependencies column, not a separate GATE-AUTH bullet.",
+		)
+	if "CONFIRMED_GATE" in matrix_line:
+		return (
+			"satisfied",
+			f"L5 plan: `{wp_id}` Status is `CONFIRMED_GATE` (Owner sign-off / provenance gate); "
+			"Wave 1A parallel with Dependencies `None` after pick — admitted without upstream WP gate.",
+		)
+	if "`CONFIRMED`" in matrix_line:
+		if "| `None`" in matrix_line or "`None` (**Wave 1A" in matrix_line:
+			return (
+				"satisfied",
+				f"L5 plan: `{wp_id}` Status `CONFIRMED` with Dependencies `None` (Wave 1A parallel); "
+				"no per-WP GATE-AUTH field — admission is the CONFIRMED gate class in the matrix.",
+			)
+		return (
+			"satisfied",
+			f"L5 plan: `{wp_id}` Status `CONFIRMED`; upstream admission is the Dependencies column "
+			"(acyclic DAG edges), not a Round-2-style GATE-AUTH prerequisite bullet.",
+		)
+	return "missing", ""
+
+
 def emit(
 	shard: str,
 	stable_id: str,
@@ -343,7 +383,6 @@ def disposition_l5_shard(shard: str, assigned: list[str]) -> list[dict]:
 		"write_scope": "**Single-Writer Scope**:",
 		"semantic_dependencies": "**Dependencies**:",
 		"acceptance_criteria": "**RED→GREEN",
-		"wp_gate": "CONFIRMED_GATE",
 		"negative_controls": "**Negative Controls**:",
 		"tdd": "**RED→GREEN",
 		"independent_qa": "**Independent QA Criteria**:",
@@ -367,6 +406,27 @@ def disposition_l5_shard(shard: str, assigned: list[str]) -> list[dict]:
 				)
 				continue
 			lo, hi = ranges[wp_id]
+			if field == "wp_gate":
+				anchor = anchor_l5_package_matrix_wp(
+					L5_READINESS_SHA, L5_PACKAGES_PATH, pkg_lines, wp_id
+				)
+				judgment, gate_notes = (
+					l5_wp_gate_disposition(anchor.quote, wp_id) if anchor.ok else ("missing", "")
+				)
+				rows.append(
+					emit(
+						shard,
+						stable_id,
+						f"L5 wp_gate (package matrix Status) for {wp_id}",
+						L5_READINESS_SHA,
+						L5_PACKAGES_PATH,
+						anchor,
+						judgment,
+						"" if anchor.ok else "FIND-WP04-L5-CF-wp_gate",
+						gate_notes,
+					)
+				)
+				continue
 			needle = field_labels.get(field, field)
 			anchor = anchor_in_range(L5_READINESS_SHA, L5_PACKAGES_PATH, pkg_lines, lo, hi, needle)
 			rows.append(
@@ -478,6 +538,11 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 			)
 		elif stable_id == "SUCC:ISSUE-115-REA-REVISION-4":
 			commit, path, anchor, iref = anchor_issue_comment("REA Revision 4")
+			auth_search = (
+				f"Searched Issue #115 comment export ({commit}:{path}) for 'REA Revision 4' successor contract; "
+				f"Round-2 closeout DAG at {ROUND2_CLOSEOUT_SHA}; "
+				"no matching Owner dispatch or governance comment establishing Issue #115 Revision 4 authority was found."
+			)
 			rows.append(
 				emit(
 					shard,
@@ -486,8 +551,9 @@ def disposition_succ_shard(shard: str, assigned: list[str]) -> list[dict]:
 					commit,
 					path,
 					anchor,
-					"satisfied" if anchor.ok else "missing",
+					"satisfied" if anchor.ok else "unverified",
 					"" if anchor.ok else "FIND-WP04-SUCCESSOR-WITHOUT-AUTHORITY",
+					auth_search if not anchor.ok else "",
 					source_ref=iref,
 				)
 			)

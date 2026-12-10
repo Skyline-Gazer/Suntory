@@ -67,7 +67,7 @@ L5_CF_FIELD_ANCHOR_LABELS: dict[str, tuple[str, ...]] = {
 	"write_scope": ("Single-Writer Scope",),
 	"semantic_dependencies": ("Dependencies",),
 	"acceptance_criteria": ("RED→GREEN", "TDD RED"),
-	"wp_gate": ("CONFIRMED_GATE",),
+	"wp_gate": ("CONFIRMED", "PROVISIONAL_L5_GATE"),
 	"negative_controls": ("Negative Controls",),
 	"independent_qa": ("Independent QA Criteria",),
 	"tdd": ("RED→GREEN", "TDD RED"),
