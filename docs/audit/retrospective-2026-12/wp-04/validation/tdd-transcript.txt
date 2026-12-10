@@ -11,11 +11,12 @@ $ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py \
 exit=1
 {"ok": false, "failures": 32, "checks": 48}
 
-## GREEN — producer P3 (full SHA set at capture time below)
+## GREEN — producer P3
 
 $ python3 docs/audit/retrospective-2026-12/wp-04/scripts/validate_handoff.py \
     --root docs/audit/retrospective-2026-12/wp-04 \
-    --git-commit PLACEHOLDER_P3_SHA \
+    --git-commit 6f5e21a30e7edf1a663c2576af3bf51d81514873 \
     --json-out docs/audit/retrospective-2026-12/wp-04/validation.json
 
-PLACEHOLDER_GREEN_LINES
+exit=0
+{"ok": true, "failures": 0, "checks": 16}

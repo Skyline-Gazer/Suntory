@@ -61,6 +61,11 @@
       "message": "written only on Z/Z2 child commit"
     },
     {
+      "check": "manifest_exclusion_validation.json",
+      "ok": true,
+      "message": "validator output; listed in exclusions w"
+    },
+    {
       "check": "manifest_exclusion_manifest.json",
       "ok": true,
       "message": "manifest self-hash excluded per OD-08"
@@ -71,14 +76,9 @@
       "message": "Independent QA verdict only"
     },
     {
-      "check": "manifest_exclusion_validation.json",
+      "check": "handoff_producer_match",
       "ok": true,
-      "message": "validator output; listed in exclusions w"
-    },
-    {
-      "check": "handoff_stale_pending_z2",
-      "ok": true,
-      "message": "legacy handoff names 431450915e0a4fc0b618f2ca43a6360f78ebb6d4"
+      "message": "6f5e21a30e7edf1a663c2576af3bf51d81514873"
     }
   ],
   "failures": [],
