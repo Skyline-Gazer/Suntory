@@ -178,8 +178,11 @@ def validate(root: str, git_commit: str | None) -> dict:
 		for rel_path in on_disk:
 			if rel_path in listed:
 				continue
-			# Ignore working-tree-only paths not in the validated commit (e.g. handoff after RED capture).
-			if not blob_exists(git_commit, f"{REL_PREFIX}{rel_path}"):
+			# Ignore handoff on disk when validating an ancestor without handoff in that commit (RED capture).
+			if (
+				rel_path == "handoff-commit.json"
+				and not blob_exists(git_commit, f"{REL_PREFIX}{rel_path}")
+			):
 				continue
 			unlisted.append(rel_path)
 		if unlisted:
@@ -201,7 +204,13 @@ def validate(root: str, git_commit: str | None) -> dict:
 
 	handoff_rel = f"{REL_PREFIX}handoff-commit.json"
 	handoff_path = os.path.join(root, "handoff-commit.json")
-	if blob_exists(git_commit, handoff_rel) and os.path.isfile(handoff_path):
+	head_commit = (
+		subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"], stderr=subprocess.DEVNULL)
+		.decode()
+		.strip()
+	)
+	handoff_in_commit = blob_exists(git_commit, handoff_rel)
+	if os.path.isfile(handoff_path) and (handoff_in_commit or git_commit == head_commit):
 		h = json.load(open(handoff_path, encoding="utf-8"))
 		producer_named = (h.get("producer_output_commit") or "").strip()
 		if not re.match(r"^[0-9a-f]{40}$", producer_named):
