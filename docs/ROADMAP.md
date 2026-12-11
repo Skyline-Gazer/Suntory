@@ -8,7 +8,7 @@
 | Term | Meaning on product branches |
 | --- | --- |
 | Implementation completion | Code or docs landed in a branch or PR. |
-| **Integration** | Merge commit on `dev` (`2095b521bd7f470d593385dc399b64efd24907ea` at reconciliation time). |
+| **Integration** | Merge commit on `dev` (`3f4dd47018bd36d5c76ef538493213addcc37ece` at reconciliation time). |
 | Independent verification | QA / review receipts against frozen contracts (often on `audit-and-analysis`). |
 | Contract acceptance | Owner-authorized acceptance recorded in Issue #15 / gate receipts — not implied by merge alone. |
 | Stage admission / lifecycle / release | Separate Owner decisions; `main`, npm publication, and production deployment remain **unauthorized** unless explicitly recorded. |
@@ -62,7 +62,7 @@ Stage-1 closeout and Stage-2 execution unlock are recorded in Owner comments on 
 | Archive baseline | `393c750da609847d5c7702b9426d40ce5e923615` (`archive/audit-and-analysis/baseline-2026-12-08`) |
 | REA audit tip (final) | `94cd3b0ceb59607e4787eecb5d749e527c482999` (`archive/rea-2026-12-final`) |
 | REA audit tip (historical) | `1fd95159a843aecc544b3715a3eebe79f57b01ca` (`archive/rea-2026-12/tip-2026-12-10`) |
-| Product `dev` (reconciliation time) | `2095b521bd7f470d593385dc399b64efd24907ea` |
+| Product `dev` (reconciliation time) | `3f4dd47018bd36d5c76ef538493213addcc37ece` |
 
 ## Round-2 inventory pointers
 
