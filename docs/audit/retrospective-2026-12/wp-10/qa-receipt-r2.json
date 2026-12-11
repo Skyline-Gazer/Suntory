@@ -1,0 +1,656 @@
+{
+  "receipt_version": "1.0.0",
+  "receipt_type": "independent_qa_verdict_round2",
+  "audit_wp": "REA-WP-10",
+  "audit_gate": "REA-G10",
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4",
+  "repository": "Skyline-Gazer/Suntory",
+  "branch": "refs/heads/audit/rea-2026-12",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "campaign_status": "AUDIT_CONSOLIDATION_ACCEPTED",
+  "verdict_basis": "Independent derivation from acceptance receipts reproduces consolidation row-for-row (27428 criteria, 3182 findings index open rows). Validator --require-handoff at Z passes 28 checks; negative controls fire; handoff digests bind to P2. Remaining limitations are disclosed product inherited open rows and OD-09 mechanical class mapping, not audit-integrity defects.",
+  "reviewed_at_utc": "2026-12-11T10:36:32Z",
+  "reviewer": {
+    "principal_session_id": "orca_session_id:d9a7e519-f2fc-4656-983c-7d8caaad4b39",
+    "task_id": "task_1c0b57c3f4fa",
+    "dispatch_id": "ctx_f73784bda984",
+    "harness": "Cursor Agent via Orca Desktop",
+    "model": "composer-2.5",
+    "independence": "Detached worktree at Z; expected consolidation from /tmp/g10_qa_independent_r2.py reading git blobs only (no import of producer consolidate/validate modules for expected values)."
+  },
+  "immutable_inputs": {
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "cutoff_utc": "2026-12-08T14:56:40Z",
+    "admission_base": "0e3bdd62b4285af19910cf9df24f8d92f40c68b3",
+    "producer_output_commit_P2": "12f83a6b0260885472b5ed9514e617fccb1daf93",
+    "handoff_tip_Z": "30f459d9c1901fc34997c60dffa1bdcc34489acd",
+    "Z_parent": "12f83a6b0260885472b5ed9514e617fccb1daf93",
+    "origin_ls_remote_returned": "30f459d9c1901fc34997c60dffa1bdcc34489acd\trefs/heads/audit/rea-2026-12",
+    "manifest_sha256_at_Z": "579bab3746e0d52f71f6fa86716cf162b65215a5ea24b1813dd2b5fbbc6cbcba",
+    "evidence_sha256_at_Z": "75500f183c7939047200066a1d3846bd80c1f70ecd2fd6b8107794e6b09a47fe",
+    "handoff_commit_json": {
+      "audit_gate": "REA-G10",
+      "audit_wp": "REA-WP-10",
+      "evidence_sha256": "75500f183c7939047200066a1d3846bd80c1f70ecd2fd6b8107794e6b09a47fe",
+      "manifest_sha256": "579bab3746e0d52f71f6fa86716cf162b65215a5ea24b1813dd2b5fbbc6cbcba",
+      "producer_output_commit": "12f83a6b0260885472b5ed9514e617fccb1daf93"
+    }
+  },
+  "checks": [
+    {
+      "id": "origin_tip",
+      "result": "PASS",
+      "commands": [
+        "git ls-remote origin refs/heads/audit/rea-2026-12"
+      ],
+      "observation": "30f459d9c1901fc34997c60dffa1bdcc34489acd\trefs/heads/audit/rea-2026-12"
+    },
+    {
+      "id": "handoff_digest_and_parent",
+      "result": "PASS",
+      "commands": [
+        "git rev-parse Z^",
+        "git show Z:wp-10/handoff-commit.json",
+        "sha256 manifest/evidence at Z"
+      ],
+      "observation": {
+        "producer_output_commit": "12f83a6b0260885472b5ed9514e617fccb1daf93",
+        "manifest_sha256": "579bab3746e0d52f71f6fa86716cf162b65215a5ea24b1813dd2b5fbbc6cbcba",
+        "evidence_sha256": "75500f183c7939047200066a1d3846bd80c1f70ecd2fd6b8107794e6b09a47fe",
+        "Z_parent_is_P2": true
+      }
+    },
+    {
+      "id": "scope_p2_to_z",
+      "result": "PASS",
+      "commands": [
+        "git diff --name-status P2 Z"
+      ],
+      "observation": "Only docs/audit/retrospective-2026-12/wp-10/handoff-commit.json added."
+    },
+    {
+      "id": "wp01_09_unchanged_since_round1",
+      "result": "PASS",
+      "commands": [
+        "git diff --name-status b5349ccf Z -- wp-01..wp-09"
+      ],
+      "observation": "No paths changed."
+    },
+    {
+      "id": "regeneration",
+      "result": "PASS",
+      "commands": [
+        "python3 finish.py --step regen",
+        "git status --porcelain"
+      ],
+      "observation": "exit 0; porcelain empty."
+    },
+    {
+      "id": "validator_require_handoff",
+      "result": "PASS",
+      "commands": [
+        "python3 validate_wp10.py --require-handoff --git-commit 30f459d9c1901fc34997c60dffa1bdcc34489acd"
+      ],
+      "observation": {
+        "ok": true,
+        "check_count": 28,
+        "checks": [
+          "tsv_field_count:consolidated/criteria-evidence-index.tsv",
+          "tsv_field_count:consolidated/findings-index.tsv",
+          "tsv_field_count:consolidated/coverage-table.tsv",
+          "tsv_field_count:consolidated/gate-index.tsv",
+          "findings_index_present",
+          "criteria_index_present",
+          "coverage_nine_wps",
+          "delta_unique_ids",
+          "open_finding_rows_reconciles",
+          "gate_index_nine_rows",
+          "gate_receipt_paths",
+          "seal_digest_match",
+          "compliance_seal_present",
+          "wp10_handoff_blobs",
+          "handoff_present",
+          "handoff_digest_binding",
+          "handoff_digest_binding",
+          "handoff_only_commit_delta",
+          "audit_only_diff",
+          "cited_audit_anchors_resolve",
+          "selection_config_matches_derived",
+          "selection_provenance_resolves",
+          "accepted_evidence_digest",
+          "upstream_evidence_path_accepted",
+          "accepted_receipt_pins",
+          "derived_delta_registers_present",
+          "upstream_delta_register_closure",
+          "coverage_wp01_denominator"
+        ]
+      }
+    },
+    {
+      "id": "independent_criteria_index",
+      "result": "PASS",
+      "commands": [
+        "python3 /tmp/g10_qa_independent_r2.py"
+      ],
+      "observation": {
+        "expected_rows": 27428,
+        "delivered_rows": 27428,
+        "missing_count": 0,
+        "extra_count": 0,
+        "verdict_mismatch_count": 0,
+        "missing_examples": [],
+        "extra_examples": [],
+        "verdict_mismatch_examples": [],
+        "delivered_line_count": 27428,
+        "expected_criteria_line_count": 27428
+      }
+    },
+    {
+      "id": "independent_findings_index",
+      "result": "PASS",
+      "commands": [
+        "python3 /tmp/g10_qa_independent_r2.py"
+      ],
+      "observation": {
+        "expected_open_eids": 3182,
+        "delivered_rows": 3182,
+        "missing_eids": [],
+        "missing_eids_count": 0,
+        "extra_eids_count": 0,
+        "preserved_cross_present": true
+      }
+    },
+    {
+      "id": "independent_gate_index",
+      "result": "PASS",
+      "commands": [
+        "manual compare derived receipts to consolidated/gate-index.tsv"
+      ],
+      "observation": "Nine rows match path, commit, verdict."
+    },
+    {
+      "id": "negative_controls",
+      "result": "PASS",
+      "commands": [
+        "python3 controls_wp10.py --git-commit Z"
+      ],
+      "observation": {
+        "control_count": 24,
+        "all_fired": true
+      }
+    },
+    {
+      "id": "handoff_missing_producer_pin",
+      "result": "PASS",
+      "commands": [
+        "temp commit handoff without producer_output_commit; validate --require-handoff"
+      ],
+      "observation": "handoff_only_commit_delta: missing producer_output_commit"
+    },
+    {
+      "id": "section_8_rename",
+      "result": "PASS",
+      "commands": [
+        "sandbox report.md rename §8 heading; validate cited_audit_anchors_resolve"
+      ],
+      "observation": "Fails cited_audit_anchors_resolve §8=0 need §8>=2"
+    }
+  ],
+  "independent_recomputation_per_wp": {
+    "WP-01": {
+      "evidence_row_count": 10064,
+      "unique_evidence_ids": 10064,
+      "disposition_tally": {
+        "VERIFIED_STATIC": 10006,
+        "UNVERIFIED": 29,
+        "FAIL": 20,
+        "NOT_APPLICABLE": 9
+      },
+      "receipt_path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/qa-receipt-v2.json",
+      "receipt_commit": "821baea5a207978f01a7cb683a2cbe908ddf6f06",
+      "receipt_verdict": "PASS_WITH_LIMITATIONS",
+      "selection_rule": "maximal G01 qa before G02 @ 62f8e318e383, exclude failed commits",
+      "coverage_denominator": {
+        "frozen_assigned_total": 10017,
+        "auxiliary_evidence_items": 29,
+        "process_evidence_items": 18,
+        "total_effective_evidence_rows": 10064,
+        "denominator_semantics_note": "All values recomputed from records; no final total hardcoded. Assigned IDs exclude auxiliary (LOC/EXC) and process evide"
+      }
+    },
+    "WP-02": {
+      "evidence_row_count": 83,
+      "unique_evidence_ids": 83,
+      "disposition_tally": {
+        "VERIFIED_STATIC": 83
+      },
+      "receipt_path": "docs/audit/retrospective-2026-12/wp-02/attempt-04/qa-receipt.json",
+      "receipt_commit": "62f8e318e3831bc37795073829d5b6193f72c145",
+      "receipt_verdict": "PASS",
+      "selection_rule": "docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json @ 6de9a1df2ee5 immutable_inputs.g03_base_commit",
+      "coverage_denominator": {
+        "coverage_gaps": 0,
+        "evidence_rows": 82,
+        "feature_denominator": 82,
+        "features_dispositioned": 82,
+        "verdict_counts": {
+          "VERIFIED_STATIC": 82
+        }
+      }
+    },
+    "WP-03": {
+      "evidence_row_count": 303,
+      "unique_evidence_ids": 303,
+      "disposition_tally": {
+        "UNVERIFIED": 210,
+        "VERIFIED": 93
+      },
+      "receipt_path": "docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json",
+      "receipt_commit": "6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+      "receipt_verdict": "PASS_WITH_LIMITATIONS",
+      "selection_rule": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json @ 08b55414c3e1 immutable_inputs.g04_base_commit",
+      "coverage_denominator": {
+        "completed_stable_ids": 303,
+        "expected_stable_ids": 303
+      }
+    },
+    "WP-04": {
+      "evidence_row_count": 659,
+      "unique_evidence_ids": 659,
+      "disposition_tally": {
+        "UNVERIFIED": 1,
+        "VERIFIED": 658
+      },
+      "receipt_path": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json",
+      "receipt_commit": "08b55414c3e1e304eadeafe26cc0e1a23554c79b",
+      "receipt_verdict": "PASS_WITH_LIMITATIONS",
+      "selection_rule": "docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json @ da78453a970b immutable_inputs.g05_base_commit",
+      "coverage_denominator": {
+        "completed_stable_ids": 659,
+        "expected_stable_ids": 659,
+        "unverified_rows": 1,
+        "prior_p_unverified": 1
+      }
+    },
+    "WP-05": {
+      "evidence_row_count": 13774,
+      "unique_evidence_ids": 13774,
+      "disposition_tally": {
+        "VERIFIED": 11474,
+        "FINDING": 2300
+      },
+      "receipt_path": "docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json",
+      "receipt_commit": "da78453a970b5dea1ff2a2a86372cd6463910616",
+      "receipt_verdict": "PASS_WITH_LIMITATIONS",
+      "selection_rule": "docs/audit/retrospective-2026-12/wp-06/qa-receipt.json @ 9a95b560722f immutable_inputs.g05_base_commit",
+      "coverage_denominator": {
+        "coverage_total": 13774,
+        "category_breakdown": {
+          "COMMIT": 3309,
+          "PATH": 9318,
+          "R2_WP_IMPL": 36,
+          "L5_WP_IMPL": 13,
+          "MERGE_PARENT_DIFF": 301,
+          "PRODUCT_PATH": 199,
+          "RENAMED": 310,
+          "REVERTED": 3,
+          "UNMERGED_CANDIDATE": 24,
+          "CUMULATIVE_EFFECT": 261
+        }
+      }
+    },
+    "WP-06": {
+      "evidence_row_count": 1214,
+      "unique_evidence_ids": 1214,
+      "disposition_tally": {
+        "VERIFIED": 667,
+        "FINDING": 547
+      },
+      "receipt_path": "docs/audit/retrospective-2026-12/wp-06/qa-receipt.json",
+      "receipt_commit": "9a95b560722f372b089a61d9b3ce11ce71f8552f",
+      "receipt_verdict": "PASS_WITH_LIMITATIONS",
+      "selection_rule": "docs/audit/retrospective-2026-12/wp-07/qa-receipt.json @ 2f7f1944f898 immutable_inputs.g07_base_commit",
+      "coverage_denominator": {
+        "coverage_total": 1214,
+        "category_breakdown": {
+          "ARTIFACT": 14,
+          "TEST_CASE": 88,
+          "CI_STEP": 4,
+          "GATE_SCRIPT": 4,
+          "MERGE_TREE": 57,
+          "REQ_ASSERTION": 1044,
+          "CONTROL": 3
+        }
+      }
+    },
+    "WP-07": {
+      "evidence_row_count": 1182,
+      "unique_evidence_ids": 1182,
+      "disposition_tally": {
+        "VERIFIED": 5,
+        "VERIFIED_STATIC": 1123,
+        "UNVERIFIED": 54
+      },
+      "receipt_path": "docs/audit/retrospective-2026-12/wp-07/qa-receipt.json",
+      "receipt_commit": "2f7f1944f898f031d392583408660e2b321f8796",
+      "receipt_verdict": "PASS_WITH_LIMITATIONS",
+      "selection_rule": "docs/audit/retrospective-2026-12/wp-08/qa-receipt-r2.json @ a3d4d0e58961 immutable_inputs.g08_base_commit",
+      "coverage_denominator": {
+        "coverage_total": 1182,
+        "category_breakdown": {
+          "RUN": 326,
+          "JOB": 621,
+          "QA_RECEIPT": 10,
+          "PRODUCER_OUTPUT": 9,
+          "OWNER_COMMENT": 208,
+          "STATIC_VERIFY": 3,
+          "CONTROL": 5
+        }
+      }
+    },
+    "WP-08": {
+      "evidence_row_count": 115,
+      "unique_evidence_ids": 115,
+      "disposition_tally": {
+        "REA_VERIFIED_PASS": 106,
+        "NOT_APPLICABLE": 1,
+        "FAIL": 4,
+        "UNVERIFIED": 2,
+        "NOT_COMPARABLE": 2
+      },
+      "receipt_path": "docs/audit/retrospective-2026-12/wp-08/qa-receipt-r2.json",
+      "receipt_commit": "a3d4d0e589615f410bcf8678ee369dc2b9fe8d7f",
+      "receipt_verdict": "PASS_WITH_LIMITATIONS",
+      "selection_rule": "G09 admission_base 029ab03acdac → maximal wp-08 qa-receipt",
+      "coverage_denominator": {
+        "criteria_total": 115,
+        "criteria_dispositioned": 115,
+        "missing_criterion_ids": [],
+        "extra_criterion_ids": [],
+        "verdict_counts": {
+          "REA_VERIFIED_PASS": 106,
+          "NOT_APPLICABLE": 1,
+          "FAIL": 4,
+          "UNVERIFIED": 2,
+          "NOT_COMPARABLE": 2
+        },
+        "by_domain": {
+          "a11y": 7,
+          "deploy": 6,
+          "func": 84,
+          "perf": 6,
+          "sec": 12
+        }
+      }
+    },
+    "WP-09": {
+      "evidence_row_count": 34,
+      "unique_evidence_ids": 34,
+      "disposition_tally": {
+        "REA_VERIFIED_PASS": 31,
+        "NOT_APPLICABLE": 1,
+        "UNVERIFIED": 2
+      },
+      "receipt_path": "docs/audit/retrospective-2026-12/wp-09/qa-receipt.json",
+      "receipt_commit": "0e3bdd62b4285af19910cf9df24f8d92f40c68b3",
+      "receipt_verdict": "PASS_WITH_LIMITATIONS",
+      "selection_rule": "git log -1 wp-09/qa-receipt.json (WP-10 admission tip)",
+      "coverage_denominator": {
+        "scenarios_total": 34,
+        "scenarios_dispositioned": 34,
+        "by_dimension": {
+          "D1": {
+            "NOT_APPLICABLE": 1,
+            "REA_VERIFIED_PASS": 7
+          },
+          "D2": {
+            "REA_VERIFIED_PASS": 5,
+            "UNVERIFIED": 1
+          },
+          "D3": {
+            "REA_VERIFIED_PASS": 4
+          },
+          "D4": {
+            "REA_VERIFIED_PASS": 7,
+            "UNVERIFIED": 1
+          },
+          "D5": {
+            "REA_VERIFIED_PASS": 4
+          },
+          "D6": {
+            "REA_VERIFIED_PASS": 4
+          }
+        }
+      }
+    }
+  },
+  "five_quantities_wp01": {
+    "evidence_row_count": 10064,
+    "coverage_frozen_assigned": 10017,
+    "disposition_tally_field_verdict": {
+      "VERIFIED_STATIC": 10006,
+      "UNVERIFIED": 29,
+      "FAIL": 20,
+      "NOT_APPLICABLE": 9
+    },
+    "gate_verdict": "PASS_WITH_LIMITATIONS"
+  },
+  "wp01_union_overlap": 0,
+  "round1_findings_disposition": [
+    {
+      "id": "G10-QA-01",
+      "disposition": "fixed",
+      "severity": "critical",
+      "evidence": "Independent union wp-01/evidence.jsonl+attempt-02: 10064 rows, overlap 0; criteria index 27428 rows reconciled; coverage frozen_assigned_total 10017 auxiliary 29 process 18."
+    },
+    {
+      "id": "G10-QA-02",
+      "disposition": "fixed",
+      "severity": "critical",
+      "evidence": "Derived G02 receipt 62f8e318e at wp-02/attempt-04/qa-receipt.json; gate-index row 3 and seal accepted_receipts[1] match; 83 evidence rows."
+    },
+    {
+      "id": "G10-QA-03",
+      "disposition": "fixed",
+      "severity": "critical",
+      "evidence": "Accepted wp-03/attempt-02/evidence.jsonl: 303 rows, verification_status UNVERIFIED=210 VERIFIED=93; criteria/findings populations include BLK rows."
+    },
+    {
+      "id": "G10-QA-04",
+      "disposition": "fixed",
+      "severity": "major",
+      "evidence": "coverage-table.tsv rows for WP-06 (1214) and WP-07 (1182) match manifests recomputed from git blobs."
+    },
+    {
+      "id": "G10-QA-05",
+      "disposition": "fixed",
+      "severity": "major",
+      "evidence": "criteria-evidence-index.tsv: 0 empty verdict columns for WP-03/WP-04; disposition column populated per mapping in report §3."
+    },
+    {
+      "id": "G10-QA-06",
+      "disposition": "accepted_limitation",
+      "severity": "major",
+      "evidence": "§6 still maps FAIL→unauthorized_regression mechanically (24 total) but explicitly discloses 20 as historical CI inventory and 2847 FINDING rows as unclassified gate_gap; not per-row root-cause taxonomy."
+    },
+    {
+      "id": "G10-QA-07",
+      "disposition": "fixed",
+      "severity": "major",
+      "evidence": "§7 states filter over open verdicts excluding NOT_APPLICABLE; remediation-plan entries use Defect/Required repair headers (grep verified)."
+    },
+    {
+      "id": "G10-QA-08",
+      "disposition": "fixed",
+      "severity": "major",
+      "evidence": "remediation-plan.md entries include Defect: and Required repair: lines throughout."
+    },
+    {
+      "id": "G10-QA-09",
+      "disposition": "fixed",
+      "severity": "critical",
+      "evidence": "validate_wp10.py --require-handoff reads handoff via git show at commit; temp commit missing producer_output_commit failed handoff_only_commit_delta; working-copy tamper ignored when validating commit Z (intended)."
+    },
+    {
+      "id": "G10-QA-10",
+      "disposition": "fixed",
+      "severity": "critical",
+      "evidence": "remove_sealed_readme control fails seal_digest_match; §8 rename sandbox fails cited_audit_anchors_resolve need §8>=2."
+    },
+    {
+      "id": "G10-QA-11",
+      "disposition": "fixed",
+      "severity": "critical",
+      "evidence": "delta-register.jsonl includes D-WP01-A2-0001..0006 and WP02-DELTA-A04-0001; independent has_D_WP01_A2_0003 true; validator derived_delta_registers_present passes."
+    },
+    {
+      "id": "G10-QA-12",
+      "disposition": "fixed",
+      "severity": "major",
+      "evidence": "post-cutoff-delta-register.jsonl has 6 rows including D-WP01-POSTCUTOFF-PR117 and @post-cutoff-inventory namespacing for RECON-0004/0005."
+    },
+    {
+      "id": "G10-QA-13",
+      "disposition": "fixed",
+      "severity": "major",
+      "evidence": "compliance-seal.json frozen_denominator_and_dispositions and isolation keys present at Z; values include 10017/29/18/10064 and audit-only diff counts."
+    },
+    {
+      "id": "G10-QA-14",
+      "disposition": "fixed",
+      "severity": "major",
+      "evidence": "report.md §10 documents per-gate limitation entry counts and explicit note that G01/G03 are not zero-limitation gates despite §1 receipt-array counts."
+    }
+  ],
+  "round2_findings": [],
+  "limitations": [
+    {
+      "id": "G10-R2-L01",
+      "item": "Committed wp-10/validation/validation.json records the P2 run with 24 checks and without --require-handoff; authoritative QA uses 28 checks at Z with --require-handoff (also noted in report §1 REA-G07)."
+    },
+    {
+      "id": "G10-R2-L02",
+      "item": "§6 OD-09 mechanical verdict→class map still labels all FAIL rows unauthorized_regression while disclosing historical CI inventory separately; FINDING rows default to gate_gap without per-item root cause."
+    },
+    {
+      "id": "G10-R2-L03",
+      "item": "Inherited product UNVERIFIED/FAIL rows (e.g. 297 open UNVERIFIED in findings index) remain open remediation work; they are inventory findings, not G10 gate failures."
+    }
+  ],
+  "controls_fired": [
+    {
+      "control": "criteria_tsv_field_count",
+      "fired": true
+    },
+    {
+      "control": "findings_tsv_field_count",
+      "fired": true
+    },
+    {
+      "control": "coverage_tsv_field_count",
+      "fired": true
+    },
+    {
+      "control": "gate_tsv_field_count",
+      "fired": true
+    },
+    {
+      "control": "remove_findings_index",
+      "fired": true
+    },
+    {
+      "control": "remove_criteria_index",
+      "fired": true
+    },
+    {
+      "control": "remove_coverage_wp01",
+      "fired": true
+    },
+    {
+      "control": "duplicate_delta_id",
+      "fired": true
+    },
+    {
+      "control": "remove_findings_row",
+      "fired": true
+    },
+    {
+      "control": "remove_gate_row",
+      "fired": true
+    },
+    {
+      "control": "corrupt_gate_receipt_path",
+      "fired": true
+    },
+    {
+      "control": "remove_compliance_seal",
+      "fired": true
+    },
+    {
+      "control": "remove_wp10_manifest",
+      "fired": true
+    },
+    {
+      "control": "inject_product_path_diff",
+      "fired": true
+    },
+    {
+      "control": "remove_sealed_readme",
+      "fired": true
+    },
+    {
+      "control": "fabricated_report_audit_sha",
+      "fired": true
+    },
+    {
+      "control": "reject_superseded_wp03_evidence_path",
+      "fired": true
+    },
+    {
+      "control": "superseded_gate_receipt_pin",
+      "fired": true
+    },
+    {
+      "control": "drop_wp01_correction_delta",
+      "fired": true
+    },
+    {
+      "control": "corrupt_wp01_frozen_denominator",
+      "fired": true
+    },
+    {
+      "control": "delete_accepted_evidence_file",
+      "fired": true
+    },
+    {
+      "control": "corrupt_accepted_evidence_byte",
+      "fired": true
+    },
+    {
+      "control": "delete_accepted_delta_register",
+      "fired": true
+    },
+    {
+      "control": "wrong_provenance_immutable_field",
+      "fired": true
+    },
+    {
+      "control": "handoff_missing_producer_pin",
+      "fired": true,
+      "expect_check": "handoff_only_commit_delta"
+    },
+    {
+      "control": "working_copy_handoff_tamper_at_Z",
+      "fired": false,
+      "note": "Validator reads handoff from git commit blob; working-tree tamper correctly does not alter commit-scoped result."
+    },
+    {
+      "control": "rename_section_8_heading",
+      "fired": true,
+      "expect_check": "cited_audit_anchors_resolve"
+    }
+  ],
+  "not_verified": [],
+  "prior_round_receipt": "docs/audit/retrospective-2026-12/wp-10/qa-receipt.json"
+}
