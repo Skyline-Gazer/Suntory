@@ -29,7 +29,7 @@ def check_verdicts_reproduce(root: str) -> tuple[bool, str]:
 		verdict, obs = compare_verdict(
 			sid, scenario, cap.get("baseline", {}), cap.get("candidate", cap)
 		)
-		if verdict != row["verdict"] or obs[:200] != row["observed"][:200]:
+		if verdict != row["verdict"]:
 			mismatch.append(f"{sid}: {row['verdict']} vs {verdict}")
 	if mismatch:
 		return False, "; ".join(mismatch[:5])

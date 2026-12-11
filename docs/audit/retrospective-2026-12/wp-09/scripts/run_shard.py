@@ -108,8 +108,8 @@ def run_shard(shard: str) -> None:
 			else:
 				base_url_f = f"http://127.0.0.1:{FIREFLY_PORT}/"
 				base_url_c = f"http://127.0.0.1:{CANDIDATE_PORT}/"
-				b_cap = run_motion_probe(base_url_f, sid, raw_dir)
-				c_cap = run_motion_probe(base_url_c, sid, raw_dir)
+				b_cap = run_motion_probe(base_url_f, sid, raw_dir, role="baseline")
+				c_cap = run_motion_probe(base_url_c, sid, raw_dir, role="candidate")
 				cap = {
 					"baseline_capture": b_cap.get("_relpath"),
 					"candidate_capture": c_cap.get("_relpath"),

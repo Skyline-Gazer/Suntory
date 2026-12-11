@@ -4,7 +4,7 @@
  * Usage: node motion_probe.mjs <baseUrl> <scenarioId> <specPath>
  */
 import { readFileSync } from "node:fs";
-import { chromium, devices } from "playwright";
+import { chromium, devices } from "@playwright/test";
 
 const [baseUrl, scenarioId, specPath] = process.argv.slice(2);
 const spec = JSON.parse(readFileSync(specPath, "utf8"));
@@ -24,8 +24,12 @@ async function waitSwup(page) {
 }
 
 async function firstPostLink(page) {
-	const link = page.locator("#post-list a[href*='/posts/']").first();
-	await link.waitFor({ state: "visible", timeout: 15000 });
+	const link = page
+		.locator(
+			"#swup-container a[href*='/posts/'], #post-list-container a[href*='/posts/'], main a[href*='/posts/']",
+		)
+		.first();
+	await link.waitFor({ state: "visible", timeout: 20000 });
 	return link;
 }
 
@@ -80,6 +84,16 @@ async function runProbe(page, probe) {
 				return log;
 			}, scenario.classes || [scenario.class].filter(Boolean));
 			return { seen, seenMid, any: Object.values(seenMid).some(Boolean) };
+		}
+		case "style_peak_state": {
+			const link = await firstPostLink(page);
+			await link.click();
+			await page.waitForTimeout(120);
+			const style = await page.locator(scenario.selector).first().evaluate((el) => {
+				const s = getComputedStyle(el);
+				return { opacity: Number.parseFloat(s.opacity), transform: s.transform };
+			});
+			return { style };
 		}
 		case "style_end_state": {
 			const link = await firstPostLink(page);

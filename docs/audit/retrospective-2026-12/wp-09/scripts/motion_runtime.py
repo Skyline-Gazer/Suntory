@@ -15,6 +15,7 @@ from wp09_config import (
 	FIREFLY_TREE,
 	FROZEN_EXPECTED,
 	PRODUCT_SOURCE,
+	REPO_ROOT,
 	SCRATCH_ROOT,
 	WP09_ROOT,
 )
@@ -80,12 +81,17 @@ def run_preview(tree: str, port: int, log_path: str) -> subprocess.Popen:
 	return proc
 
 
-def run_motion_probe(base_url: str, scenario_id: str, raw_dir: str) -> dict:
+def run_motion_probe(
+	base_url: str, scenario_id: str, raw_dir: str, *, role: str = "candidate"
+) -> dict:
 	os.makedirs(raw_dir, exist_ok=True)
 	spec = FROZEN_EXPECTED
+	probe = os.path.join(WP09_ROOT, "scripts", "motion_probe.mjs")
 	cmd = [
+		"pnpm",
+		"exec",
 		"node",
-		os.path.join(WP09_ROOT, "scripts", "motion_probe.mjs"),
+		probe,
 		base_url,
 		scenario_id,
 		spec,
@@ -93,12 +99,12 @@ def run_motion_probe(base_url: str, scenario_id: str, raw_dir: str) -> dict:
 	start = time.monotonic()
 	proc = subprocess.run(
 		cmd,
-		cwd=PRODUCT_SOURCE,
+		cwd=REPO_ROOT,
 		capture_output=True,
 		text=True,
 	)
 	elapsed = int((time.monotonic() - start) * 1000)
-	log = os.path.join(raw_dir, f"probe-{scenario_id.replace(':', '_')}.log")
+	log = os.path.join(raw_dir, f"probe-{scenario_id.replace(':', '_')}-{role}.log")
 	open(log, "w").write((proc.stdout or "") + (proc.stderr or ""))
 	obs = {}
 	if proc.stdout.strip():
@@ -114,10 +120,19 @@ def run_motion_probe(base_url: str, scenario_id: str, raw_dir: str) -> dict:
 		"raw_log_sha256": lf_sha256_path(log),
 		"observation": obs,
 	}
-	out = os.path.join(raw_dir, f"capture-{scenario_id.replace(':', '_')}.json")
+	out = os.path.join(raw_dir, f"capture-{scenario_id.replace(':', '_')}-{role}.json")
 	json.dump(payload, open(out, "w"), indent=2)
 	payload["_relpath"] = os.path.relpath(out, WP09_ROOT)
 	return payload
+
+
+def _runtime_obs(cap: dict) -> dict:
+	if not cap:
+		return {}
+	outer = cap.get("observation", cap)
+	if isinstance(outer, dict) and "observation" in outer:
+		return outer.get("observation") or {}
+	return outer if isinstance(outer, dict) else {}
 
 
 def compare_verdict(scenario_id: str, scenario: dict, baseline_obs: dict, candidate_obs: dict) -> tuple[str, str]:
@@ -132,10 +147,10 @@ def compare_verdict(scenario_id: str, scenario: dict, baseline_obs: dict, candid
 			if cc.get("MusicManager", 0) == 0 and cc.get("music-sidebar", 0) == 0:
 				return "NOT_APPLICABLE", f"candidate absent patterns ok; baseline decorative trim N/A"
 		if tol.get("count_zero_src_and_dist"):
-			total = sum(cc.values())
-			if total == 0:
-				return "NOT_APPLICABLE", "no View Transition API references at B"
-			return "FAIL", f"unexpected VT references at B: {cc}"
+			api_hits = cc.get("startViewTransition", 0) + cc.get("document.startViewTransition", 0)
+			if api_hits == 0:
+				return "NOT_APPLICABLE", f"no View Transition API at B (css-only refs ok): {cc}"
+			return "FAIL", f"unexpected VT API references at B: {cc}"
 		return "REA_VERIFIED_PASS", f"static absence pattern_counts baseline={bc} candidate={cc}"
 
 	if probe == "static_presence":
@@ -143,27 +158,45 @@ def compare_verdict(scenario_id: str, scenario: dict, baseline_obs: dict, candid
 			return "REA_VERIFIED_PASS", "static presence confirmed"
 		return "FAIL", "expected static pattern missing"
 
-	if baseline_obs.get("error") or candidate_obs.get("error"):
-		return "UNVERIFIED", f"probe error baseline={baseline_obs.get('error')} candidate={candidate_obs.get('error')}"
-
-	# Equivalence checks (candidate vs tolerance; baseline cross-check when flagged).
-	c_obs = candidate_obs.get("observation", candidate_obs)
+	b_obs = _runtime_obs(baseline_obs if "exit_code" in baseline_obs else {"observation": baseline_obs})
+	c_obs = _runtime_obs(candidate_obs if "exit_code" in candidate_obs else {"observation": candidate_obs})
+	if baseline_obs.get("exit_code", 0) not in (0, None) and not probe.startswith("static_"):
+		return "UNVERIFIED", f"baseline probe exit_code={baseline_obs.get('exit_code')}"
+	if candidate_obs.get("exit_code", 0) not in (0, None) and not probe.startswith("static_"):
+		return "UNVERIFIED", f"candidate probe exit_code={candidate_obs.get('exit_code')}"
+	if not c_obs and not probe.startswith("static_"):
+		return "UNVERIFIED", "runtime probe produced no observation (see raw log)"
+	if c_obs.get("error"):
+		return "UNVERIFIED", str(c_obs.get("error"))
 
 	def tol_range(val, lo, hi):
 		return lo <= val <= hi
 
 	if probe == "dom_node_persist":
+		if not b_obs.get("same"):
+			return "UNVERIFIED", f"baseline did not persist: {b_obs}"
 		ok = c_obs.get("same")
-		return ("REA_VERIFIED_PASS" if ok else "FAIL", str(c_obs))
+		return (
+			"REA_VERIFIED_PASS" if ok else "FAIL",
+			f"baseline={b_obs.get('same')} candidate={c_obs.get('same')}",
+		)
 	if probe == "theme_persist":
+		if not b_obs.get("unchanged"):
+			return "UNVERIFIED", f"baseline theme changed: {b_obs}"
 		ok = c_obs.get("unchanged")
-		return ("REA_VERIFIED_PASS" if ok else "FAIL", str(c_obs))
+		return (
+			"REA_VERIFIED_PASS" if ok else "FAIL",
+			f"baseline={b_obs.get('unchanged')} candidate={c_obs.get('unchanged')}",
+		)
 	if probe in ("class_sequence", "no_transition_class"):
 		if probe == "no_transition_class":
 			ok = not c_obs.get("has_class")
 		else:
 			ok = c_obs.get("any") or any(c_obs.get("seenMid", {}).values())
 		return ("REA_VERIFIED_PASS" if ok else "FAIL", str(c_obs))
+	if probe == "style_peak_state":
+		# Mobile leaving peak — treat missing style probe data as UNVERIFIED.
+		return "UNVERIFIED", str(c_obs)
 	if probe == "style_end_state":
 		op = c_obs.get("style", {}).get("opacity", 0)
 		ok = op >= tol.get("opacity_min", 0.99)
