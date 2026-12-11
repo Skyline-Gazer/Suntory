@@ -1,0 +1,74 @@
+{
+  "at_commit": "62f530ea7735b21fc2f5ec64fc272c82a50c9488",
+  "controls": [
+    {
+      "control_id": "POS-validate-full-handoff",
+      "expected_check": "ok",
+      "mutation": "none",
+      "pass": true,
+      "observed_checks_failed": [],
+      "failure_output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "control_id": "NEG-coverage_set_equality",
+      "expected_check": "coverage_set_equality",
+      "mutation": "drop first evidence row",
+      "pass": true,
+      "observed_checks_failed": [
+        "coverage_set_equality"
+      ],
+      "failure_output_sha256": "5e19956fb837b686a77765666108c8ab05ce17c78081aef183bf1b3cf4f51595"
+    },
+    {
+      "control_id": "NEG-manifest_digest_blob",
+      "expected_check": "manifest_digest_blob_commit",
+      "mutation": "phantom manifest artifact",
+      "pass": true,
+      "observed_checks_failed": [
+        "manifest_digest_blob_commit"
+      ],
+      "failure_output_sha256": "1a03ac4984e415c5fa76dacbbace76398a65f34e5c3f7528eed8afa29924c015"
+    },
+    {
+      "control_id": "NEG-verdict_derivation",
+      "expected_check": "verdict_derivation",
+      "mutation": "corrupt RUN historical_verdict",
+      "pass": true,
+      "observed_checks_failed": [
+        "verdict_derivation"
+      ],
+      "failure_output_sha256": "7f5c56e2beb6888d7f75d1a489c0e9b0e194f2789f2986fb2e290dd231066c78"
+    },
+    {
+      "control_id": "NEG-source_commit_path",
+      "expected_check": "source_commit_path",
+      "mutation": "blank RUN source_commit",
+      "pass": true,
+      "observed_checks_failed": [
+        "source_commit_path"
+      ],
+      "failure_output_sha256": "b4ebff44d5fbf78b9a338a123861fc5dab6d4ef2b226574fd9e70790e90ede3d"
+    },
+    {
+      "control_id": "NEG-control_anchor_on_branch",
+      "expected_check": "control_anchor_on_branch",
+      "mutation": "CTRL row source_commit off-branch",
+      "pass": true,
+      "observed_checks_failed": [
+        "control_anchor_on_branch"
+      ],
+      "failure_output_sha256": "8bc1413bfa12808146ee18eeb84abae7235841897b2921bfdf6279ca82abe3f8"
+    },
+    {
+      "control_id": "NEG-handoff_digest_binding",
+      "expected_check": "handoff_digest_binding",
+      "mutation": "bogus handoff producer commit",
+      "pass": true,
+      "observed_checks_failed": [
+        "handoff_digest_binding"
+      ],
+      "failure_output_sha256": "cad50d6cbc0025779e334cb0c3f7d7fe4ef4d2e4e77e6ae4c103ccd24fd2054c"
+    }
+  ],
+  "pass_count": 7
+}
