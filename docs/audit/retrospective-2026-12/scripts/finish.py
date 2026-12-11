@@ -78,6 +78,15 @@ def write_handoff(producer_commit: str) -> str:
 		["git", "-C", REPO_ROOT, "commit", "-m", "chore(audit): WP-10 handoff-commit binding (G10 Z)"],
 	)
 	z_commit = git("rev-parse", "HEAD")
+	payload["handoff_binding_commit"] = z_commit
+	with open(path, "w", encoding="utf-8") as f:
+		json.dump(payload, f, indent=2, sort_keys=True)
+		f.write("\n")
+	subprocess.check_call(["git", "-C", REPO_ROOT, "add", f"{WP10_REL}/handoff-commit.json"])
+	subprocess.check_call(
+		["git", "-C", REPO_ROOT, "commit", "--amend", "-m", "chore(audit): WP-10 handoff-commit binding (G10 Z)"],
+	)
+	z_commit = git("rev-parse", "HEAD")
 	subprocess.check_call(
 		[
 			sys.executable,
@@ -89,6 +98,50 @@ def write_handoff(producer_commit: str) -> str:
 		cwd=SCRIPT_DIR,
 	)
 	return z_commit
+
+
+def _bind_report_to_producer(p1: str) -> str:
+	bind_env = os.environ.copy()
+	bind_env["WP10_REPORT_GIT_REF"] = p1
+	subprocess.check_call(
+		[sys.executable, os.path.join(SCRIPT_DIR, "consolidate_all.py")],
+		cwd=SCRIPT_DIR,
+		env=bind_env,
+	)
+	subprocess.check_call(["git", "-C", REPO_ROOT, "add", "-A", "--", AUDIT_REL])
+	if subprocess.run(["git", "-C", REPO_ROOT, "diff", "--cached", "--quiet"], check=False).returncode != 0:
+		subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "--amend", "--no-edit"])
+		p1 = git("rev-parse", "HEAD")
+	return p1
+
+
+def _fold_report_into_producer(p1: str) -> str:
+	subprocess.check_call(
+		[sys.executable, os.path.join(SCRIPT_DIR, "consolidate_all.py")],
+		cwd=SCRIPT_DIR,
+	)
+	subprocess.check_call(["git", "-C", REPO_ROOT, "add", "-A", "--", AUDIT_REL])
+	if subprocess.run(["git", "-C", REPO_ROOT, "diff", "--cached", "--quiet"], check=False).returncode == 0:
+		return p1
+	subprocess.check_call(["git", "-C", REPO_ROOT, "reset", "--soft", p1])
+	subprocess.check_call(
+		["git", "-C", REPO_ROOT, "restore", "--staged", f"{WP10_REL}/handoff-commit.json"],
+	)
+	hand = os.path.join(AUDIT_ROOT, "wp-10/handoff-commit.json")
+	if os.path.isfile(hand):
+		os.remove(hand)
+	subprocess.check_call(
+		[
+			"git",
+			"-C",
+			REPO_ROOT,
+			"commit",
+			"--amend",
+			"-m",
+			"docs(audit): REA-WP-10 deterministic consolidation (G10 producer)",
+		],
+	)
+	return git("rev-parse", "HEAD")
 
 
 def main() -> int:
@@ -103,6 +156,10 @@ def main() -> int:
 		parent = git("rev-parse", "HEAD")
 		write_handoff(parent)
 		return 0
+	if args.step == "all":
+		stale_handoff = os.path.join(AUDIT_ROOT, "wp-10/handoff-commit.json")
+		if os.path.isfile(stale_handoff):
+			os.remove(stale_handoff)
 	run_step(args.step if args.step != "all" else "all")
 	if args.step == "all":
 		status = git("status", "--porcelain")
@@ -119,6 +176,9 @@ def main() -> int:
 					["git", "-C", REPO_ROOT, "commit", "-m", "docs(audit): REA-WP-10 deterministic consolidation (G10 producer)"],
 				)
 		p1 = git("rev-parse", "HEAD")
+		p1 = _bind_report_to_producer(p1)
+		write_handoff(p1)
+		p1 = _fold_report_into_producer(p1)
 		write_handoff(p1)
 	porcelain = git("status", "--porcelain")
 	if porcelain.strip():

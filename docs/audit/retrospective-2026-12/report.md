@@ -184,11 +184,19 @@
 - `G09:D2:0003` **UNVERIFIED** (REA-WP-09): {'baseline': [[None, {'opacity_spread': [1, 1], 'y_spread': [0.0, 0.0], 'opacity_effects': {'effect': 'opacity', 'missing': True}}], [None, {'opacity_spread': [ — evidence `EV-WP09-R3-D2-0003`.
 - `G09:D4:0003` **UNVERIFIED** (REA-WP-09): {'baseline': [[True, {'target_offset': 175.984375, 'hash': '#this-is-an-h2'}], [True, {'target_offset': 222.984375, 'hash': '#this-is-an-h2'}]], 'candidate': [[ — evidence `EV-WP09-R3-D4-0003`.
 
-## 6. Root-cause classes (OD-09)
+## 6. Finding class (verdict-derived OD-09 mapping)
 
+- Derived from the row verdict via the mechanical OD-09 table below; not a per-finding root-cause analysis.
+- Mechanical map: UNVERIFIED→evidence_gap; FAIL→unauthorized_regression; NOT_COMPARABLE/NOT_APPLICABLE→authorized_difference.
 - authorized_difference: 2
 - evidence_gap: 86
 - unauthorized_regression: 24
+- FAIL breakdown: **20** REA-WP-01 historical CI inventory rows (feature/dependabot branch runs, `verification_type=classification`); **4** REA-WP-08 product criterion FAILs.
+- Per work package and evidence kind (FAIL / UNVERIFIED / NOT_COMPARABLE rows only):
+  - REA-WP-01: FAIL:historical_ci_inventory=20, UNVERIFIED:api-snapshot=22, UNVERIFIED:historical_ci_inventory=6
+  - REA-WP-07: UNVERIFIED:github_actions_run=54
+  - REA-WP-08: FAIL:product_criterion=4, NOT_COMPARABLE:product_criterion=2, UNVERIFIED:product_criterion=2
+  - REA-WP-09: UNVERIFIED:runtime-playwright=2
 
 ## 7. Remediation summary
 
@@ -197,8 +205,10 @@
 
 ## 8. Isolation and audit-only diff
 
-- `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd 0e3bdd62b4285af19910cf9df24f8d92f40c68b3`: audit-tree-only (pre-WP-10 producer scope).
-- Producer adds only under `docs/audit/retrospective-2026-12/`.
+- Delivered audit tree (producer P2): `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd f866d37c9998d5099af04a18549c2f42944273e1` → **2295** paths; audit-tree-only=True.
+- Handoff binding (G10 Z): `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd dca8065bc856a292f708597846407423f5cd353c` → **2296** paths (Z adds only `wp-10/handoff-commit.json` vs P2).
+- Upstream admission scope: `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd 0e3bdd62b4285af19910cf9df24f8d92f40c68b3` → **2272** paths (stops at admission tip; excludes WP-10 producer commits).
+- Producer work lives under `docs/audit/retrospective-2026-12/`.
 
 ## 9. Post-cutoff metadata inventory
 

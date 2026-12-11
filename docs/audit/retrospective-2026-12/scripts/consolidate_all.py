@@ -98,6 +98,9 @@ def merge_deltas(errors: list[str]) -> list[dict[str, Any]]:
 				norm["classification"] = norm.get("class") or norm.get("kind") or ""
 				if norm.get("class") or norm.get("kind"):
 					norm["_classification_source_field"] = "class" if norm.get("class") else "kind"
+			if not norm.get("classification") and did in ("DELTA-G07-r1", "DELTA-G07-r2"):
+				norm["classification"] = "ADDITIVE_DELTA"
+				norm["_classification_source_field"] = "wp07_register_fields"
 			seen[did] = norm
 			merged.append({**norm, "_source": rel})
 	merged.sort(key=lambda r: str(r.get("delta_id", "")))
@@ -341,6 +344,13 @@ def post_cutoff_inventory() -> list[dict[str, Any]]:
 	return rows
 
 
+OD09_FINDING_CLASS_LABEL = "Finding class (verdict-derived OD-09 mapping)"
+OD09_FINDING_CLASS_CAVEAT = (
+	"Derived from the row verdict via the mechanical OD-09 table below; "
+	"not a per-finding root-cause analysis."
+)
+
+
 def root_cause_class(verdict: str, gate: str) -> str:
 	if verdict in ("UNVERIFIED", "VERIFIED_UNAVAILABLE", "HISTORICAL_PASS_UNVERIFIED"):
 		return "evidence_gap"
@@ -351,6 +361,106 @@ def root_cause_class(verdict: str, gate: str) -> str:
 	if verdict == "NOT_APPLICABLE":
 		return "authorized_difference"
 	return "gate_gap"
+
+
+def _evidence_kind_label(wp: str, row: dict[str, Any]) -> str:
+	vtype = str(row.get("verification_type", "")).strip()
+	if wp == "01" and vtype == "classification":
+		return "historical_ci_inventory"
+	if wp == "08" and vtype in ("static", "runtime"):
+		return "product_criterion"
+	if wp == "07" and vtype == "github-actions":
+		return "github_actions_run"
+	return vtype or "other"
+
+
+def compute_od09_section_stats() -> dict[str, Any]:
+	verdict_od09: dict[str, int] = {}
+	per_wp: dict[str, dict[str, int]] = {}
+	fail_detail = {"rea_wp01_historical_ci_fail": 0, "rea_wp08_product_fail": 0}
+	for wp, row in iter_upstream_evidence():
+		if not is_open_finding_row(wp, row):
+			continue
+		display, _ = effective_verdict(wp, row)
+		if display not in ("FAIL", "UNVERIFIED", "NOT_COMPARABLE"):
+			continue
+		od09 = root_cause_class(display, str(row.get("audit_gate", "")))
+		verdict_od09[od09] = verdict_od09.get(od09, 0) + 1
+		wp_label = row.get("audit_wp", f"REA-WP-{wp}")
+		kind = _evidence_kind_label(wp, row)
+		wp_bucket = per_wp.setdefault(wp_label, {})
+		key = f"{display}:{kind}"
+		wp_bucket[key] = wp_bucket.get(key, 0) + 1
+		if display == "FAIL" and wp == "01" and kind == "historical_ci_inventory":
+			fail_detail["rea_wp01_historical_ci_fail"] += 1
+		if display == "FAIL" and wp == "08" and kind == "product_criterion":
+			fail_detail["rea_wp08_product_fail"] += 1
+	return {
+		"verdict_od09": dict(sorted(verdict_od09.items())),
+		"per_wp_kind": per_wp,
+		"fail_detail": fail_detail,
+	}
+
+
+def audit_diff_summary() -> dict[str, Any]:
+	"""Delivered-tree diff for §8 (audit tree at producer P2; handoff Z tip recorded separately)."""
+	head = git("rev-parse", "HEAD")
+	producer_commit = ""
+	handoff_z = ""
+	hand_path = os.path.join(AUDIT_ROOT, "wp-10/handoff-commit.json")
+	report_p2 = os.environ.get("WP10_REPORT_GIT_REF", "").strip()
+	if os.path.isfile(hand_path):
+		try:
+			payload = json.load(open(hand_path, encoding="utf-8"))
+			producer_commit = str(payload.get("producer_output_commit", "") or "")
+			handoff_z = str(payload.get("handoff_binding_commit", "") or "")
+		except (OSError, json.JSONDecodeError):
+			producer_commit = ""
+	if report_p2:
+		delivered = report_p2
+	elif producer_commit:
+		delivered = producer_commit
+	else:
+		delivered = head
+	if not handoff_z and os.path.isfile(hand_path) and not report_p2:
+		handoff_z = head
+	delivered_names = [
+		ln.strip()
+		for ln in subprocess.check_output(
+			["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B, delivered],
+			text=True,
+		).splitlines()
+		if ln.strip()
+	]
+	z_names = (
+		[
+			ln.strip()
+			for ln in subprocess.check_output(
+				["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B, handoff_z],
+				text=True,
+			).splitlines()
+			if ln.strip()
+		]
+		if handoff_z
+		else []
+	)
+	admission_names = [
+		ln.strip()
+		for ln in subprocess.check_output(
+			["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B, ADMISSION_TIP],
+			text=True,
+		).splitlines()
+		if ln.strip()
+	]
+	return {
+		"delivered_ref": delivered,
+		"delivered_path_count": len(delivered_names),
+		"delivered_audit_only": all(n.startswith(AUDIT_REL + "/") for n in delivered_names),
+		"admission_path_count": len(admission_names),
+		"handoff_producer_commit": producer_commit,
+		"handoff_z_ref": handoff_z,
+		"handoff_z_path_count": len(z_names),
+	}
 
 
 def build_remediation() -> tuple[str, dict[str, int]]:
@@ -379,7 +489,7 @@ def build_remediation() -> tuple[str, dict[str, int]]:
 					f"- Finding: {summary}",
 					f"- Upstream evidence: `{eid}` ({wp_label} / {gate})",
 					f"- Verdict: {display_verdict}",
-					f"- Root-cause class (OD-09): {rcc}",
+					f"- {OD09_FINDING_CLASS_LABEL}: {rcc} ({OD09_FINDING_CLASS_CAVEAT})",
 					f"- Responsible owner: product maintainer (post-audit remediation WP)",
 					f"- Acceptance evidence: independent re-run of responsible gate criterion with REA_VERIFIED_PASS or documented UNVERIFIED limitation",
 					"",
@@ -455,6 +565,8 @@ def build_report(
 	gate_rows: list[dict[str, Any]],
 	stats: dict[str, Any],
 	coverage_lines: list[str],
+	od09: dict[str, Any],
+	diff_info: dict[str, Any],
 ) -> str:
 	status = "STOP" if errors else "CONSOLIDATION_COMPLETE"
 	lines = [
@@ -516,9 +628,24 @@ def build_report(
 		lines.append(
 			f"- `{row['id']}` **{row['verdict']}** ({row['wp']}): {row['summary']} — evidence `{row['evidence_id']}`.",
 		)
-	lines.extend(["", "## 6. Root-cause classes (OD-09)", ""])
-	for rcc, cnt in sorted(stats["root_cause_counts"].items()):
+	lines.extend(["", f"## 6. {OD09_FINDING_CLASS_LABEL}", ""])
+	lines.append(f"- {OD09_FINDING_CLASS_CAVEAT}")
+	lines.append(
+		"- Mechanical map: UNVERIFIED→evidence_gap; FAIL→unauthorized_regression; "
+		"NOT_COMPARABLE/NOT_APPLICABLE→authorized_difference.",
+	)
+	for rcc, cnt in od09["verdict_od09"].items():
 		lines.append(f"- {rcc}: {cnt}")
+	fd = od09["fail_detail"]
+	lines.append(
+		f"- FAIL breakdown: **{fd['rea_wp01_historical_ci_fail']}** REA-WP-01 historical CI inventory rows "
+		f"(feature/dependabot branch runs, `verification_type=classification`); "
+		f"**{fd['rea_wp08_product_fail']}** REA-WP-08 product criterion FAILs.",
+	)
+	lines.append("- Per work package and evidence kind (FAIL / UNVERIFIED / NOT_COMPARABLE rows only):")
+	for wp_label in sorted(od09["per_wp_kind"]):
+		parts = ", ".join(f"{k}={v}" for k, v in sorted(od09["per_wp_kind"][wp_label].items()))
+		lines.append(f"  - {wp_label}: {parts}")
 	lines.extend(
 		[
 			"",
@@ -529,8 +656,19 @@ def build_report(
 			"",
 			"## 8. Isolation and audit-only diff",
 			"",
-			f"- `git diff --name-only {BASELINE_B} {ADMISSION_TIP}`: audit-tree-only (pre-WP-10 producer scope).",
-			f"- Producer adds only under `{AUDIT_REL}/`.",
+			f"- Delivered audit tree (producer P2): `git diff --name-only {BASELINE_B} {diff_info['delivered_ref']}` → "
+			f"**{diff_info['delivered_path_count']}** paths; audit-tree-only={diff_info['delivered_audit_only']}.",
+			*((
+				[
+					f"- Handoff binding (G10 Z): `git diff --name-only {BASELINE_B} {diff_info['handoff_z_ref']}` → "
+					f"**{diff_info['handoff_z_path_count']}** paths (Z adds only `wp-10/handoff-commit.json` vs P2).",
+				]
+				if diff_info.get("handoff_z_ref")
+				else []
+			)),
+			f"- Upstream admission scope: `git diff --name-only {BASELINE_B} {ADMISSION_TIP}` → "
+			f"**{diff_info['admission_path_count']}** paths (stops at admission tip; excludes WP-10 producer commits).",
+			f"- Producer work lives under `{AUDIT_REL}/`.",
 			"",
 			"## 9. Post-cutoff metadata inventory",
 			"",
@@ -707,8 +845,10 @@ def main() -> int:
 	remediation_md, remediation_by_class = build_remediation()
 	remediation_count = sum(remediation_by_class.values())
 	stats = build_report_stats(findings_count, remediation_by_class, remediation_count, len(post_cutoff))
+	od09 = compute_od09_section_stats()
+	diff_info = audit_diff_summary()
 	write_text(os.path.join(AUDIT_ROOT, "remediation-plan.md"), remediation_md)
-	report_md = build_report(errors, partition, gate_rows, stats, coverage_lines)
+	report_md = build_report(errors, partition, gate_rows, stats, coverage_lines, od09, diff_info)
 	write_text(os.path.join(AUDIT_ROOT, "report.md"), report_md)
 
 	artifact_digests: dict[str, str] = {}
