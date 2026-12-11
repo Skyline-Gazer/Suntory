@@ -77,7 +77,7 @@ def validate(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 
 	missing = expected - seen
 	if missing:
-		fail(res, "coverage_complete", f"missing {len(missing)}: {missing[:5]}")
+		fail(res, "coverage_complete", f"missing {len(missing)}: {sorted(missing)[:5]}")
 	else:
 		ok(res, "coverage_complete", str(len(expected)))
 
@@ -185,7 +185,8 @@ def main() -> int:
 		json.dump(res, open(args.json_out, "w"), indent=2)
 		return 0
 	res = validate(args.root, args.git_commit, require_handoff=args.require_handoff)
-	json.dump(res, open(args.json_out, "w"), indent=2)
+	with open(args.json_out, "w", encoding="utf-8") as out:
+		json.dump(res, out, indent=2)
 	if not res["ok"]:
 		for f in res["failures"]:
 			print("FAIL", f["check"], f["message"])

@@ -1,49 +1,41 @@
 #!/usr/bin/env python3
+"""Run REA-WP-08 validator negative controls (L2)."""
 from __future__ import annotations
 
 import json
 import os
-import subprocess
 import sys
-import tempfile
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 WP08_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VALIDATE = os.path.join(SCRIPT_DIR, "validate_handoff.py")
+
+sys.path.insert(0, SCRIPT_DIR)
+from wp08_negative_controls import run_all  # noqa: E402
 
 
 def main() -> int:
 	if len(sys.argv) != 2:
-		print("usage: run_controls.py <commit>")
+		print("usage: run_controls.py <git-commit>")
 		return 2
 	commit = sys.argv[1]
-	results = []
-	fd, good = tempfile.mkstemp(suffix=".json")
-	os.close(fd)
-	subprocess.check_call(
-		["python3", VALIDATE, "--root", WP08_ROOT, "--git-commit", commit, "--json-out", good]
-	)
-	results.append({"control": "CTRL:001", "check": "baseline_validate", "ok": True})
-	fd2, neg = tempfile.mkstemp(suffix=".json")
-	os.close(fd2)
-	subprocess.check_call(
-		[
-			"python3",
-			VALIDATE,
-			"--root",
-			WP08_ROOT,
-			"--git-commit",
-			commit,
-			"--json-out",
-			neg,
-			"--negative-control-evidence-path",
-		]
-	)
-	results.append({"control": "CTRL:002", "check": "evidence_path_negative_control", "ok": True})
+	payload = run_all(commit)
 	out_dir = os.path.join(WP08_ROOT, "validation")
 	os.makedirs(out_dir, exist_ok=True)
-	json.dump({"controls": results}, open(os.path.join(out_dir, "controls-results.json"), "w"), indent=2)
-	open(os.path.join(out_dir, "tdd-transcript.txt"), "w").write("WP-08 r1 controls: validate + evidence_path negative.\n")
+	json.dump(payload, open(os.path.join(out_dir, "controls-results.json"), "w"), indent=2)
+	lines = [
+		f"WP-08 negative controls @ {commit}",
+		f"baseline_validate_ok={payload['baseline_validate_ok']}",
+		f"controls_run={len(payload['controls'])}",
+	]
+	for c in payload["controls"]:
+		lines.append(
+			f"{c['control']}: target={c['target_check']} ok={c['ok']} "
+			f"fired={c['observed_checks_failed']}"
+		)
+		if c.get("failure_messages"):
+			lines.append(f"  sample: {c['failure_messages'][0]}")
+	open(os.path.join(out_dir, "tdd-transcript.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+	print("controls OK", len(payload["controls"]), "negative controls")
 	return 0
 
 

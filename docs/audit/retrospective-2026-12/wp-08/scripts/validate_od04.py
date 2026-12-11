@@ -52,6 +52,11 @@ def validate_od04(root: str, git_commit: str, res: dict, *, fail, ok) -> None:
 				fail(res, "product_evidence_path_resolves", f"{cid} missing {ep} @ {BASELINE_B}")
 		if "retained at B" in row.get("expected", ""):
 			if row.get("verdict") == "AUDIT_OMISSION":
+				fail(
+					res,
+					"keep_anchor_resolves",
+					f"{cid} KEEP AUDIT_OMISSION undispositioned anchor",
+				)
 				continue
 			if not ep:
 				fail(res, "keep_anchor_resolves", f"{cid} KEEP without evidence_path")
