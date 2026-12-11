@@ -1,0 +1,1021 @@
+{
+  "audit_wp": "REA-WP-09",
+  "audit_gate": "REA-G09",
+  "version": "1.0.0",
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "baseline_firefly": "5de25c40cf3778451107dd2508e869536dac27ad",
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "admission_base": "a3d4d0e589615f410bcf8678ee369dc2b9fe8d7f",
+  "upstream_manifest_digests": {
+    "G01": "545415daab0498f155fbf46ca404c526ffe68dc5da49913af931aa33ac719fc3",
+    "G02": "e89e299b01a312ffcc9987f0784fd6ebfba084b68dad2c4d951cd1d98fbab52d",
+    "G03": "eb32908a7324cc737917b2c59dffd93e0729cd193ede20e9e638852778262ded",
+    "G04": "25b7b3eaa314748192c34d3b664d6f87bc38082d8e4983c9bbe58dc1b759fdf9",
+    "G05": "763b84ca3841b4212e50768d99a735a6180e336d7a0864d8ccecbc4bc8436785",
+    "G06": "eb4ec19332861a6314f88116886b0d50d6cdd32f99ef417e4bf7d008459c78d9",
+    "G07": "1fbb6729badc67d5c7fdf9d7a99a5d82d4028c2201c9fc38976e20c189b9ac28"
+  },
+  "coverage": {
+    "scenarios_total": 34,
+    "scenarios_dispositioned": 34,
+    "verdict_counts": {
+      "FAIL": 21,
+      "REA_VERIFIED_PASS": 7,
+      "UNVERIFIED": 6
+    },
+    "by_dimension": {
+      "D1": 8,
+      "D2": 6,
+      "D3": 4,
+      "D4": 8,
+      "D5": 4,
+      "D6": 4
+    }
+  },
+  "artifacts": [
+    {
+      "path": ".gitignore",
+      "bytes": 36,
+      "sha256": "558783f819bc2e8e8daf95ae81b9445e6968b23c9100c7524c78d57520b08eeb"
+    },
+    {
+      "path": "evidence.jsonl",
+      "bytes": 32505,
+      "sha256": "0e337ec66b6ff69ce17c2c9154a3493502a85200e9da7cfbec469d4084dadc76"
+    },
+    {
+      "path": "plan.md",
+      "bytes": 954,
+      "sha256": "aac7e0e416d23bcac69440115684253e052b624aad75c57aeec9650cb2904e4d"
+    },
+    {
+      "path": "registers/delta-register.jsonl",
+      "bytes": 130,
+      "sha256": "9cb17049e7b9ba019a12eaf28069b72117696cebbe128c1bdc1c666f9cfc1eb8"
+    },
+    {
+      "path": "scenarios/exclusions.jsonl",
+      "bytes": 331,
+      "sha256": "dc7c2d5f323bb854d86f598ecedd116a8fbed163a10ec24141a84831ed05c5bb"
+    },
+    {
+      "path": "scenarios/expected-behavior.json",
+      "bytes": 22911,
+      "sha256": "c234e3a673141897974554971aa2cd4ff1c88a1518ae716f4b244fb2775007b5"
+    },
+    {
+      "path": "scenarios/scenario-register.jsonl",
+      "bytes": 11382,
+      "sha256": "05325157611ee0ba0d8aec676a6a6dd3fff894b7594144c3e88e97a251c14007"
+    },
+    {
+      "path": "scripts/finish.py",
+      "bytes": 5466,
+      "sha256": "4e833db306757579a3625507da5ac5cfb48e6d018a1da15b97fbb8e4f2aaa427"
+    },
+    {
+      "path": "scripts/freeze_scenarios.py",
+      "bytes": 22599,
+      "sha256": "d98fe941f3fc452dbd9785934b18400bd3e3b8f898760d10ad2f11a82446fa8c"
+    },
+    {
+      "path": "scripts/git_evidence.py",
+      "bytes": 806,
+      "sha256": "9cb8457293cdb370ed3870c6d209fe8ba979b19f1544be00f3386c1a549f384d"
+    },
+    {
+      "path": "scripts/merge_shards.py",
+      "bytes": 3686,
+      "sha256": "01f8e001fd68ece4e584cd5a15ab2e28534a6d5183825b2ea2ca0d702c90ee18"
+    },
+    {
+      "path": "scripts/motion_probe.mjs",
+      "bytes": 10885,
+      "sha256": "7382f7e7409b3ffb1592d5c41374e8322ab54f9fa80c059215b52e2c2c66fa58"
+    },
+    {
+      "path": "scripts/motion_runtime.py",
+      "bytes": 8098,
+      "sha256": "a2df6038dd7fd9a7b81795e4a9783458c862f40c7949d27afdde17b096666a2f"
+    },
+    {
+      "path": "scripts/run_controls.py",
+      "bytes": 1489,
+      "sha256": "e07e550c4043254cc77bb36183a735c91ad629e8de4feafe4d9fc86b16fd833f"
+    },
+    {
+      "path": "scripts/run_shard.py",
+      "bytes": 5263,
+      "sha256": "e8af9c7a545f5116155c5bc07da71d63b62d55d1f1d98fa8133584f338e4ffa3"
+    },
+    {
+      "path": "scripts/validate_handoff.py",
+      "bytes": 3460,
+      "sha256": "6f284e95a79dce42cbf5ba0fb1e5527df927c7b02b6358430d6ba0bc39da0958"
+    },
+    {
+      "path": "scripts/verdicts_reproduce.py",
+      "bytes": 1317,
+      "sha256": "aa285286a7ccb8b3141364eed79d05b0b0618117474f61ac6745d5da0acf6938"
+    },
+    {
+      "path": "scripts/wp09_config.py",
+      "bytes": 2706,
+      "sha256": "700255d9a53062af3ac096e9a573fcd7a76e37c757f219d9e3fb49cf4eb79aee"
+    },
+    {
+      "path": "scripts/write_handoff_commit.py",
+      "bytes": 974,
+      "sha256": "2a256839acc5a25e4eb770b70727111f49c5e9c080bf2b46fdf24119d9983746"
+    },
+    {
+      "path": "shards/S1/raw/capture-G09_D1_0001.json",
+      "bytes": 1292,
+      "sha256": "38b3fd2838eb57969260e6156c0f944484eca634e27004e17f741c883c66e3dd"
+    },
+    {
+      "path": "shards/S1/raw/capture-G09_D1_0002.json",
+      "bytes": 1292,
+      "sha256": "faa4f7c81f77adaf95b0aeed0d83ac0ef97b7845b5e9d1aaf9d68dfabf9b2899"
+    },
+    {
+      "path": "shards/S1/raw/capture-G09_D1_0003.json",
+      "bytes": 1292,
+      "sha256": "72db7a42c285eca7bb696a93a12f1c96a7fec19257fadad9225897321b8e781e"
+    },
+    {
+      "path": "shards/S1/raw/capture-G09_D1_0004.json",
+      "bytes": 1292,
+      "sha256": "ffd7f6f4061d614e70077042343ade10197da931c964deefbf8a10ec6c44e03b"
+    },
+    {
+      "path": "shards/S1/raw/capture-G09_D1_0005.json",
+      "bytes": 1292,
+      "sha256": "8c183e0bc8d00f9b33bf533a4882a6e7df917b7c2f40b18a500903cefbd7ae30"
+    },
+    {
+      "path": "shards/S1/raw/capture-G09_D1_0006.json",
+      "bytes": 1292,
+      "sha256": "9772f3afea97dbd2cb933251eb55faaf0d4ebc0da5597c8d6cd42d6a11e2a0d1"
+    },
+    {
+      "path": "shards/S1/raw/capture-G09_D1_0007.json",
+      "bytes": 1292,
+      "sha256": "9c74cb3288ef5cb2cf82f3dd20756ca05a620137242d8716e9c729f5eb63e8da"
+    },
+    {
+      "path": "shards/S1/raw/capture-G09_D1_0008.json",
+      "bytes": 357,
+      "sha256": "25f91ea8b76a01181b22433dd8221fdb440d9cb4dfba0433ab575fa227e43efb"
+    },
+    {
+      "path": "shards/S1/raw/probe-G09_D1_0001.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S1/raw/probe-G09_D1_0002.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S1/raw/probe-G09_D1_0003.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S1/raw/probe-G09_D1_0004.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S1/raw/probe-G09_D1_0005.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S1/raw/probe-G09_D1_0006.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S1/raw/probe-G09_D1_0007.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S1/shard-evidence.jsonl",
+      "bytes": 7691,
+      "sha256": "a470f0c74c149591c35826842f4aa833f852535d4a40eebd7ff2f29104b189bd"
+    },
+    {
+      "path": "shards/S1/shard-manifest.json",
+      "bytes": 241,
+      "sha256": "ba9128f6e6ed1a4c45ade0d930e0284c0ec6712a4cf9c513efcda11d08f833ec"
+    },
+    {
+      "path": "shards/S1/shard-matrix.tsv",
+      "bytes": 373,
+      "sha256": "bba778aedc0f5c41a3dc6621c9786bf50869c9a61d5b0520db997f9c4ef1df43"
+    },
+    {
+      "path": "shards/S2/raw/capture-G09_D2_0001.json",
+      "bytes": 1292,
+      "sha256": "02828859c839a8dbb8d2dace5ab02606529c15fa1bf4c7e9484de0592c7b38fa"
+    },
+    {
+      "path": "shards/S2/raw/capture-G09_D2_0002.json",
+      "bytes": 1292,
+      "sha256": "b50e1df0e6c470640f2e8e40012e09b7ff876021e818602be04c0ec455489326"
+    },
+    {
+      "path": "shards/S2/raw/capture-G09_D2_0003.json",
+      "bytes": 1292,
+      "sha256": "db527146096206a409688b433d9e44adfcfd6438908446171c46fcaa35e5a700"
+    },
+    {
+      "path": "shards/S2/raw/capture-G09_D2_0004.json",
+      "bytes": 1292,
+      "sha256": "04904362703578514788c119ef5b41eecd76224b27451dd82ee790d4a3d7193d"
+    },
+    {
+      "path": "shards/S2/raw/capture-G09_D2_0005.json",
+      "bytes": 1292,
+      "sha256": "28c21a771fc7bd3184569c936b7d9888f84ffa9ec02f1bbd323d7c9dfcc5b819"
+    },
+    {
+      "path": "shards/S2/raw/capture-G09_D2_0006.json",
+      "bytes": 1292,
+      "sha256": "5bf8b63e4709674bfd464c5847e7ea7f8ed924241facb6bc2cbde5c3fce2f8a7"
+    },
+    {
+      "path": "shards/S2/raw/capture-G09_D3_0001.json",
+      "bytes": 1292,
+      "sha256": "bfb8260d1528ac22c3eb6bd73ea82255ff0c0cbcb9b1089b6cf542c8eeec5f69"
+    },
+    {
+      "path": "shards/S2/raw/capture-G09_D3_0002.json",
+      "bytes": 1292,
+      "sha256": "b5ae8ed0e76ca67f716b852aaa4ab52a2d65a801545c0943edc174f7cd84cb15"
+    },
+    {
+      "path": "shards/S2/raw/capture-G09_D3_0003.json",
+      "bytes": 1292,
+      "sha256": "2324102b6587eaa9e5049e8867b634b286289e441b16968ad1697dd422300b12"
+    },
+    {
+      "path": "shards/S2/raw/capture-G09_D3_0004.json",
+      "bytes": 1292,
+      "sha256": "705ee14b878e2815838100810dcabe5f993714b9404334ccbc4cee2208b1b0b6"
+    },
+    {
+      "path": "shards/S2/raw/probe-G09_D2_0001.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S2/raw/probe-G09_D2_0002.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S2/raw/probe-G09_D2_0003.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S2/raw/probe-G09_D2_0004.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S2/raw/probe-G09_D2_0005.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S2/raw/probe-G09_D2_0006.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S2/raw/probe-G09_D3_0001.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S2/raw/probe-G09_D3_0002.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S2/raw/probe-G09_D3_0003.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S2/raw/probe-G09_D3_0004.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S2/shard-evidence.jsonl",
+      "bytes": 9839,
+      "sha256": "cb5abcf331b575d6d6685238e30c9b3ca48baffa7a926b3108721e1eb7eceff4"
+    },
+    {
+      "path": "shards/S2/shard-manifest.json",
+      "bytes": 281,
+      "sha256": "27e2b0a1a7d643753d0f03ad4e6d73c77e97582676b32f65e64295329d229769"
+    },
+    {
+      "path": "shards/S2/shard-matrix.tsv",
+      "bytes": 482,
+      "sha256": "0013327a04754cb5d755be1339f839b05c9f8fa8387ec43ac1c7f063f3ec4d01"
+    },
+    {
+      "path": "shards/S3/raw/capture-G09_D4_0001.json",
+      "bytes": 1292,
+      "sha256": "9841e088d92d4fdc6eb6298de91e56e0e6d91ba509c161b138a0bc466a58e1d5"
+    },
+    {
+      "path": "shards/S3/raw/capture-G09_D4_0002.json",
+      "bytes": 1292,
+      "sha256": "138bd3a276757d1a276fb23d347133205b042109470f162e3030ba620fe7fa92"
+    },
+    {
+      "path": "shards/S3/raw/capture-G09_D4_0003.json",
+      "bytes": 1292,
+      "sha256": "0137b5d4f20c6e0834aa02760bbf9d8060ea7d05f7816e485a555132512949b1"
+    },
+    {
+      "path": "shards/S3/raw/capture-G09_D4_0004.json",
+      "bytes": 1292,
+      "sha256": "6372ab4cb05c421845b24d56c18492bd4bb0499d4a292813ac5b4337b3a622cc"
+    },
+    {
+      "path": "shards/S3/raw/capture-G09_D4_0005.json",
+      "bytes": 1292,
+      "sha256": "2375af1767bc65d8c8d54d7a7f4cf9b994ec05ef686a5db4a4dc0cd0c0652527"
+    },
+    {
+      "path": "shards/S3/raw/capture-G09_D4_0006.json",
+      "bytes": 1292,
+      "sha256": "95f58b676e08392f02d00b6b5bc4f4a9ddd1759e3bd783bb0c7a118d2eb84528"
+    },
+    {
+      "path": "shards/S3/raw/capture-G09_D4_0007.json",
+      "bytes": 1292,
+      "sha256": "7d4b08bf8c3e5a4b1b3398b0e05a7f228a8d619ea83c31e58a890f694cfd0671"
+    },
+    {
+      "path": "shards/S3/raw/capture-G09_D4_0008.json",
+      "bytes": 1292,
+      "sha256": "515bb4b169056af15ffaca185f19903831fd76dba2e9f9b2fd47bbdc39addaa8"
+    },
+    {
+      "path": "shards/S3/raw/probe-G09_D4_0001.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S3/raw/probe-G09_D4_0002.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S3/raw/probe-G09_D4_0003.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S3/raw/probe-G09_D4_0004.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S3/raw/probe-G09_D4_0005.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S3/raw/probe-G09_D4_0006.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S3/raw/probe-G09_D4_0007.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S3/raw/probe-G09_D4_0008.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S3/shard-evidence.jsonl",
+      "bytes": 7732,
+      "sha256": "6f4e81bcde8730869c7c6c1770f13c36fbf5565d1918e5c445c079bab74345ea"
+    },
+    {
+      "path": "shards/S3/shard-manifest.json",
+      "bytes": 241,
+      "sha256": "b69b0f8078eeafb083f0f36da67c527c199edacd43d86e594a715b83ac055d9a"
+    },
+    {
+      "path": "shards/S3/shard-matrix.tsv",
+      "bytes": 391,
+      "sha256": "d49d6c66d8cc2ed83cec556be3c6d234399c7af188f44d31096e981b066e0299"
+    },
+    {
+      "path": "shards/S4/raw/capture-G09_D5_0001.json",
+      "bytes": 1292,
+      "sha256": "752d9968d62104326ac95d3bee10d1fd60eda7e4d2dd56fb2207b2b2ca4c25a9"
+    },
+    {
+      "path": "shards/S4/raw/capture-G09_D5_0002.json",
+      "bytes": 1292,
+      "sha256": "1fca80ae07523b34bf6dd92feb03dfc074a643c30bd279a24f1ca259182843ac"
+    },
+    {
+      "path": "shards/S4/raw/capture-G09_D5_0003.json",
+      "bytes": 719,
+      "sha256": "fa6dde077cf79c39cd395bca8e3128c1d5bbda1fa92fd304060a18e1b50661de"
+    },
+    {
+      "path": "shards/S4/raw/capture-G09_D5_0004.json",
+      "bytes": 1292,
+      "sha256": "448398a290ee95f1225a61cb277d812f69c2aba47a8ed68948b49a1f4ee18598"
+    },
+    {
+      "path": "shards/S4/raw/capture-G09_D6_0001.json",
+      "bytes": 1292,
+      "sha256": "ad28166420fd77d3693f4f7d3186e419201c6da7309971164f92eba42ce8d0df"
+    },
+    {
+      "path": "shards/S4/raw/capture-G09_D6_0002.json",
+      "bytes": 1292,
+      "sha256": "42f5f347820f184275331bd1b6bff33c5a328e4c8bc8e34c16f0c5fa40242235"
+    },
+    {
+      "path": "shards/S4/raw/capture-G09_D6_0003.json",
+      "bytes": 303,
+      "sha256": "bb6c32e209718b8058006bc63da8c621f47ef6ddcf63bc797dd38e62499aeea2"
+    },
+    {
+      "path": "shards/S4/raw/capture-G09_D6_0004.json",
+      "bytes": 1292,
+      "sha256": "65c9149f3bee7b7b46a7a86bf1b54680f5f9d9b70444ca6e317337ae5638e62e"
+    },
+    {
+      "path": "shards/S4/raw/probe-G09_D5_0001.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S4/raw/probe-G09_D5_0002.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S4/raw/probe-G09_D5_0004.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S4/raw/probe-G09_D6_0001.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S4/raw/probe-G09_D6_0002.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S4/raw/probe-G09_D6_0004.log",
+      "bytes": 1094,
+      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
+    },
+    {
+      "path": "shards/S4/shard-evidence.jsonl",
+      "bytes": 7243,
+      "sha256": "c7620add5c60ce00086e757658f1faf14ed352b0d0615f1094e9be878e13b5a2"
+    },
+    {
+      "path": "shards/S4/shard-manifest.json",
+      "bytes": 241,
+      "sha256": "a38bb415f3a903edf11186c21a06d77118eac75977b49dcd122ab3d4130ca72b"
+    },
+    {
+      "path": "shards/S4/shard-matrix.tsv",
+      "bytes": 399,
+      "sha256": "4dcd112fcd92a3af8184281933d4640e3f042e7d55c1bb7fa5b4b32b613b7792"
+    },
+    {
+      "path": "shards/shard-contract.json",
+      "bytes": 1321,
+      "sha256": "27ff37781bd1b48bcdb5d2ed6ed91cbeb5e49f4e5fe69cde918a1c82c88d7080"
+    }
+  ],
+  "shard_contract_sha256": "27ff37781bd1b48bcdb5d2ed6ed91cbeb5e49f4e5fe69cde918a1c82c88d7080",
+  "expected_behavior_sha256": "c234e3a673141897974554971aa2cd4ff1c88a1518ae716f4b244fb2775007b5",
+  "open_findings": [
+    {
+      "evidence_id": "EV-WP09-S1-0001",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D1:0001",
+      "criterion_id": "G09:D1:0001",
+      "dimension": "D1",
+      "stable_refs": [
+        "EV-WP02-MOTION-0030",
+        "F-29",
+        "astro.config.mjs:containers"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S1/raw/capture-G09_D1_0001.json",
+      "line_range": "",
+      "expected": "{\"same_element_id\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0001 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S1/raw/probe-G09_D1_0001.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S1-0002",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D1:0002",
+      "criterion_id": "G09:D1:0002",
+      "dimension": "D1",
+      "stable_refs": [
+        "EV-WP02-MOTION-0030",
+        "src/layouts/Layout.astro:theme-init"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S1/raw/capture-G09_D1_0002.json",
+      "line_range": "",
+      "expected": "{\"data_theme_unchanged\": true, \"no_flash_ms\": 100}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0002 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S1/raw/probe-G09_D1_0002.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S1-0003",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D1:0003",
+      "criterion_id": "G09:D1:0003",
+      "dimension": "D1",
+      "stable_refs": [
+        "F-29",
+        "astro.config.mjs:213-215"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S1/raw/capture-G09_D1_0003.json",
+      "line_range": "",
+      "expected": "{\"same_element_id\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0003 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S1/raw/probe-G09_D1_0003.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S1-0004",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D1:0004",
+      "criterion_id": "G09:D1:0004",
+      "dimension": "D1",
+      "stable_refs": [
+        "src/styles/main.css",
+        "EV-WP02-MOTION-0030"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S1/raw/capture-G09_D1_0004.json",
+      "line_range": "",
+      "expected": "{\"data_theme_unchanged\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0004 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S1/raw/probe-G09_D1_0004.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S1-0005",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D1:0005",
+      "criterion_id": "G09:D1:0005",
+      "dimension": "D1",
+      "stable_refs": [
+        "#left-sidebar-dynamic container",
+        "F-29"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S1/raw/capture-G09_D1_0005.json",
+      "line_range": "",
+      "expected": "{\"same_element_id\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0005 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S1/raw/probe-G09_D1_0005.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S1-0006",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D1:0006",
+      "criterion_id": "G09:D1:0006",
+      "dimension": "D1",
+      "stable_refs": [
+        "#wallpaper-wrapper persistence",
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S1/raw/capture-G09_D1_0006.json",
+      "line_range": "",
+      "expected": "{\"same_element_id\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0006 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S1/raw/probe-G09_D1_0006.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S1-0007",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D1:0007",
+      "criterion_id": "G09:D1:0007",
+      "dimension": "D1",
+      "stable_refs": [
+        "src/styles/transition.css:100-117",
+        "src/utils/swup-transitions.ts:26-58"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S1/raw/capture-G09_D1_0007.json",
+      "line_range": "",
+      "expected": "{\"same_element_id\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0007 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S1/raw/probe-G09_D1_0007.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S2-0001",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D2:0001",
+      "criterion_id": "G09:D2:0001",
+      "dimension": "D2",
+      "stable_refs": [
+        "src/styles/transition.css:31-35",
+        "transition-swup theme false"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S2/raw/capture-G09_D2_0001.json",
+      "line_range": "",
+      "expected": "{\"seen_during_nav\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D2:0001 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S2/raw/probe-G09_D2_0001.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S2-0002",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D2:0002",
+      "criterion_id": "G09:D2:0002",
+      "dimension": "D2",
+      "stable_refs": [
+        "src/styles/transition.css:44-47"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S2/raw/capture-G09_D2_0002.json",
+      "line_range": "",
+      "expected": "{\"opacity_min\": 0.99, \"translate_y_px_max\": 4}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D2:0002 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S2/raw/probe-G09_D2_0002.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S2-0004",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D2:0004",
+      "criterion_id": "G09:D2:0004",
+      "dimension": "D2",
+      "stable_refs": [
+        "src/styles/transition.css:11-14"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S2/raw/capture-G09_D2_0004.json",
+      "line_range": "",
+      "expected": "{\"min_ms\": 110, \"max_ms\": 140}",
+      "observed": "duration_ms=0",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D2:0004 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S2/raw/probe-G09_D2_0004.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S2-0006",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D2:0006",
+      "criterion_id": "G09:D2:0006",
+      "dimension": "D2",
+      "stable_refs": [
+        "src/styles/transition.css:84-87"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S2/raw/capture-G09_D2_0006.json",
+      "line_range": "",
+      "expected": "{\"opacity_within_ms\": 200}",
+      "observed": "opacity=0",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D2:0006 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S2/raw/probe-G09_D2_0006.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S2-0009",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D3:0003",
+      "criterion_id": "G09:D3:0003",
+      "dimension": "D3",
+      "stable_refs": [
+        "src/utils/swup-transitions.ts:145-155"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S2/raw/capture-G09_D3_0003.json",
+      "line_range": "",
+      "expected": "{\"instant_scroll_at_visit_start\": false}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D3:0003 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S2/raw/probe-G09_D3_0003.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S3-0001",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D4:0001",
+      "criterion_id": "G09:D4:0001",
+      "dimension": "D4",
+      "stable_refs": [
+        "astro.config.mjs:229 animateHistoryBrowsing false"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S3/raw/capture-G09_D4_0001.json",
+      "line_range": "",
+      "expected": "{\"pathname_match_after_back\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D4:0001 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S3/raw/probe-G09_D4_0001.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S3-0004",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D4:0004",
+      "criterion_id": "G09:D4:0004",
+      "dimension": "D4",
+      "stable_refs": [
+        "src/utils/swup-transitions.ts:145-155 desktop branch"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S3/raw/capture-G09_D4_0004.json",
+      "line_range": "",
+      "expected": "{\"scroll_y_max\": 40}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D4:0004 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S3/raw/probe-G09_D4_0004.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S3-0005",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D4:0005",
+      "criterion_id": "G09:D4:0005",
+      "dimension": "D4",
+      "stable_refs": [
+        "G09:D4:0001"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S3/raw/capture-G09_D4_0005.json",
+      "line_range": "",
+      "expected": "{\"pathname_match_after_back\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D4:0005 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S3/raw/probe-G09_D4_0005.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S3-0007",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D4:0007",
+      "criterion_id": "G09:D4:0007",
+      "dimension": "D4",
+      "stable_refs": [
+        "history stack"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S3/raw/capture-G09_D4_0007.json",
+      "line_range": "",
+      "expected": "{\"pathname_match_after_forward\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D4:0007 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S3/raw/probe-G09_D4_0007.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S4-0002",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D5:0002",
+      "criterion_id": "G09:D5:0002",
+      "dimension": "D5",
+      "stable_refs": [
+        "src/components/features/Accessibility.spec.ts:196",
+        "TC:0061"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S4/raw/capture-G09_D5_0002.json",
+      "line_range": "",
+      "expected": "{\"opacity_min\": 0.95}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D5:0002 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S4/raw/probe-G09_D5_0002.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S4-0003",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D5:0003",
+      "criterion_id": "G09:D5:0003",
+      "dimension": "D5",
+      "stable_refs": [
+        "PR #113 OPEN at cutoff",
+        "B uses @swup/astro"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S4/raw/capture-G09_D5_0003.json",
+      "line_range": "",
+      "expected": "{\"count_zero_src_and_dist\": true}",
+      "observed": "unexpected VT references at B: {'startViewTransition': 0, 'view-transition': 1, '@view-transition': 0}",
+      "verdict": "FAIL",
+      "verification_type": "static",
+      "command": "",
+      "exit_code": null,
+      "raw_log_path": ""
+    },
+    {
+      "evidence_id": "EV-WP09-S4-0004",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D5:0004",
+      "criterion_id": "G09:D5:0004",
+      "dimension": "D5",
+      "stable_refs": [
+        "astro.config.mjs:205",
+        "src/styles/transition.css:56-63"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S4/raw/capture-G09_D5_0004.json",
+      "line_range": "",
+      "expected": "{\"present_on_container\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D5:0004 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S4/raw/probe-G09_D5_0004.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S4-0006",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D6:0002",
+      "criterion_id": "G09:D6:0002",
+      "dimension": "D6",
+      "stable_refs": [
+        "swup link selector default"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S4/raw/capture-G09_D6_0002.json",
+      "line_range": "",
+      "expected": "{\"pathname_changes\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D6:0002 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S4/raw/probe-G09_D6_0002.log"
+    },
+    {
+      "evidence_id": "EV-WP09-S4-0008",
+      "audit_wp": "REA-WP-09",
+      "audit_gate": "REA-G09",
+      "scenario_id": "G09:D6:0004",
+      "criterion_id": "G09:D6:0004",
+      "dimension": "D6",
+      "stable_refs": [
+        "G09:D6:0001"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "evidence_path": "shards/S4/raw/capture-G09_D6_0004.json",
+      "line_range": "",
+      "expected": "{\"click_changes_path\": true}",
+      "observed": "{}",
+      "verdict": "FAIL",
+      "verification_type": "runtime-playwright",
+      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D6:0004 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+      "exit_code": 1,
+      "raw_log_path": "shards/S4/raw/probe-G09_D6_0004.log"
+    }
+  ]
+}
