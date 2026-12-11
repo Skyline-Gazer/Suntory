@@ -71,7 +71,17 @@ def write_handoff(producer_commit: str) -> str:
 	with open(path, "w", encoding="utf-8") as f:
 		json.dump(payload, f, indent=2, sort_keys=True)
 		f.write("\n")
-	subprocess.check_call(["git", "-C", REPO_ROOT, "add", f"{WP10_REL}/handoff-commit.json"])
+	run_step("validate")
+	subprocess.check_call(
+		[
+			"git",
+			"-C",
+			REPO_ROOT,
+			"add",
+			f"{WP10_REL}/handoff-commit.json",
+			f"{WP10_REL}/validation/validation.json",
+		],
+	)
 	subprocess.check_call(
 		["git", "-C", REPO_ROOT, "commit", "-m", "chore(audit): WP-10 handoff-commit binding (G10 Z)"],
 	)
@@ -107,7 +117,6 @@ def main() -> int:
 				)
 		p1 = git("rev-parse", "HEAD")
 		write_handoff(p1)
-		run_step("validate")
 	porcelain = git("status", "--porcelain")
 	if porcelain.strip():
 		raise SystemExit(f"tree not clean after finish:\n{porcelain}")

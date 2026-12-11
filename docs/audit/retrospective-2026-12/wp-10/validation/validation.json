@@ -41,22 +41,22 @@
       "message": ""
     },
     {
-      "check": "handoff_present",
-      "ok": false,
-      "message": "missing"
+      "check": "handoff_digest_binding",
+      "ok": true,
+      "message": "manifest_sha256"
+    },
+    {
+      "check": "handoff_digest_binding",
+      "ok": true,
+      "message": "evidence_sha256"
     },
     {
       "check": "audit_only_diff",
       "ok": true,
-      "message": "2272"
+      "message": "2295"
     }
   ],
-  "failures": [
-    {
-      "check": "handoff_present",
-      "message": "missing"
-    }
-  ],
+  "failures": [],
   "skipped_checks": [],
-  "ok": false
+  "ok": true
 }

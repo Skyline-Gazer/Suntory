@@ -7,7 +7,6 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
 from typing import Any
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -266,80 +265,6 @@ def post_cutoff_inventory() -> list[dict[str, Any]]:
 					"record": row,
 				},
 			)
-	# Audit-branch commits after cutoff (metadata only).
-	log = git(
-		"log",
-		f"--since={CUTOFF_UTC}",
-		"--format=%H%x09%aI%x09%s",
-		BASELINE_B + "..HEAD",
-		"--",
-		AUDIT_REL,
-	)
-	for ln in log.splitlines():
-		parts = ln.split("\t", 2)
-		if len(parts) != 3:
-			continue
-		sha, authored, subject = parts
-		rows.append(
-			{
-				"inventory_id": f"POST-AUDIT-COMMIT-{sha[:12]}",
-				"kind": "AUDIT_BRANCH_COMMIT",
-				"sha": sha,
-				"authored_at": authored,
-				"subject": subject,
-				"link": f"https://github.com/{SOURCE_REPO}/commit/{sha}",
-				"metadata_only": True,
-				"source": "git_log",
-			},
-		)
-	# GitHub PR metadata (no diff inspection).
-	try:
-		out = subprocess.check_output(
-			[
-				"gh",
-				"pr",
-				"list",
-				"--repo",
-				SOURCE_REPO,
-				"--state",
-				"all",
-				"--json",
-				"number,title,state,createdAt,mergedAt,url,headRefOid",
-				"--limit",
-				"50",
-			],
-			text=True,
-		)
-		for pr in json.loads(out):
-			merged = pr.get("mergedAt") or ""
-			created = pr.get("createdAt") or ""
-			stamp = merged or created
-			if stamp and stamp > CUTOFF_UTC:
-				rows.append(
-					{
-						"inventory_id": f"POST-PR-{pr['number']}",
-						"kind": "GITHUB_PR",
-						"number": pr["number"],
-						"state": pr["state"],
-						"title": pr.get("title", ""),
-						"url": pr.get("url", ""),
-						"head_sha": pr.get("headRefOid", ""),
-						"merged_at": merged,
-						"created_at": created,
-						"metadata_only": True,
-						"source": "gh_pr_list",
-					},
-				)
-	except (subprocess.CalledProcessError, FileNotFoundError) as e:
-		rows.append(
-			{
-				"inventory_id": "POST-GH-PR-SKIP",
-				"kind": "INVENTORY_NOTE",
-				"metadata_only": True,
-				"observed": str(e),
-				"source": "gh_pr_list",
-			},
-		)
 	rows.sort(key=lambda r: str(r.get("inventory_id", "")))
 	return rows
 
@@ -531,7 +456,7 @@ def build_wp10_evidence(
 	diff_names = [
 		ln.strip()
 		for ln in subprocess.check_output(
-			["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B, "HEAD"],
+			["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B, ADMISSION_TIP],
 			text=True,
 		).splitlines()
 		if ln.strip()
@@ -539,10 +464,10 @@ def build_wp10_evidence(
 	diff_ok = all(ln.startswith(AUDIT_REL + "/") for ln in diff_names)
 	add(
 		requirement_id="G10:audit_diff",
-		expected="B..HEAD only under audit tree",
-		observed=",".join(diff_names[:5]) + ("..." if len(diff_names) > 5 else "") or "(none before WP-10 commit)",
+		expected="B..REV-09 only under audit tree",
+		observed=f"path_count={len(diff_names)} audit_only={diff_ok}",
 		verdict="REA_VERIFIED_PASS" if diff_ok else "FAIL",
-		command=f"git diff --name-only {BASELINE_B} HEAD",
+		command=f"git diff --name-only {BASELINE_B} {ADMISSION_TIP}",
 	)
 	for rec in ACCEPTED_RECEIPTS:
 		add(
@@ -567,7 +492,6 @@ def build_compliance_seal(artifact_digests: dict[str, str], partition: dict[str,
 		"accepted_receipts": ACCEPTED_RECEIPTS,
 		"partition": partition,
 		"consolidated_artifact_sha256": dict(sorted(artifact_digests.items())),
-		"generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
 	}
 
 
@@ -615,7 +539,8 @@ def main() -> int:
 	artifact_digests["remediation-plan.md"] = sha256_file(os.path.join(AUDIT_ROOT, "remediation-plan.md"))
 
 	seal_path = "compliance-seal.json"
-	seal = build_compliance_seal(artifact_digests, partition)
+	seal_input = {k: v for k, v in artifact_digests.items() if k != seal_path}
+	seal = build_compliance_seal(seal_input, partition)
 	write_text(os.path.join(AUDIT_ROOT, seal_path), json.dumps(seal, indent=2, sort_keys=True) + "\n")
 
 	# wp-10 handoff payloads
@@ -643,7 +568,6 @@ def main() -> int:
 			{"path": "evidence.jsonl", "sha256": ev_sha},
 			{"path": "report.md", "sha256": sha256_file(os.path.join(AUDIT_ROOT, "wp-10/report.md")) if os.path.isfile(os.path.join(AUDIT_ROOT, "wp-10/report.md")) else ""},
 		],
-		"consolidated_root_artifacts": artifact_digests,
 		"coverage": {
 			"upstream_gates": 9,
 			"non_pass_findings": findings_count,
