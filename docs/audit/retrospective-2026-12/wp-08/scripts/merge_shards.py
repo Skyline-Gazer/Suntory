@@ -119,6 +119,10 @@ Frozen denominator **{denom['total']}** criteria; disposition rows **{len(by_cri
 
 Repeated `pnpm build` at baseline B does **not** yield a byte-stable `dist/` manifest: `G08:perf:006` is **FAIL** because `dist_manifest_sha256` differs across the three committed root-build samples in `shards/E3/raw/build-metrics-root.json`. That product nondeterminism is why build receipts and raw metrics are committed once (`reproducible: false` on the observation row) while audit **verdicts** must still reproduce from those inputs via `finish.py --step regen` and the `verdicts_reproduce` validator check.
 
+## Validation controls capture
+
+`validation/tdd-transcript.txt` and `controls-results.json` name the git commit passed to `run_controls.py` — the tree at execution — which is usually the parent of the commit that stores those files; that is expected, not drift.
+
 ## Limitations
 
 - F-66 motion equivalence deferred to REA-WP-09 (see `criteria/exclusions.jsonl`).
