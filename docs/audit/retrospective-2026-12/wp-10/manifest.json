@@ -1,0 +1,98 @@
+{
+  "admission_tip": "0e3bdd62b4285af19910cf9df24f8d92f40c68b3",
+  "artifacts": [
+    {
+      "path": "evidence.jsonl",
+      "sha256": "ca7200e409dd503fd177b7226886d14929c0d72d6063e2cae269f3305e79da28"
+    },
+    {
+      "path": "report.md",
+      "sha256": "61582962f2a919fefef47c1d93ebcbc2758fd895376a90a375a59e801ea6d6ee"
+    }
+  ],
+  "audit_gate": "REA-G10",
+  "audit_wp": "REA-WP-10",
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "consolidated_root_artifacts": {
+    "README.md": "bf3bcfb48e8708fc9fa8305feb99369da1d78a24883de0b48090433035398d7f",
+    "compliance-seal.json": "96d35bfe050dd7bff02d264c7dda27d625f0a26364620a208b802333a9139b99",
+    "consolidated/coverage-table.tsv": "ea8f5b3bc6bbc198cf904b1c4dfbd4d63535e3db1f103a02cdea7f115310ffc5",
+    "consolidated/criteria-evidence-index.tsv": "40c95cbcbb374388040b63a65877a5a36041071bbd1d44b2639403035261eec2",
+    "consolidated/findings-index.tsv": "36463572c72dc77b20dd9fe6cd378f93156e4e2b96c730ac10ff41ac3082e1ce",
+    "consolidated/gate-index.tsv": "6c20dc757b36e62b10781ceaebd70edbdae5039fc65e9831f1a7e13a5b2c172f",
+    "delta-register.jsonl": "34361e46ccb50140d77a843d64ce1dcef9458056b5e417341db73a88658f823d",
+    "post-cutoff-delta-register.jsonl": "1e8bd73cd42f906f947e03749aa3ffc79fac5b7832138cd86fcc7f73ca27396b",
+    "remediation-plan.md": "342df7220a5dc6b537e14c169afebf15e8b6648177c3d3fb2c1cdd2f78df0f89",
+    "report.md": "7121328da953d8fee465a0d39a07d286916af194ab0f44d48182cc0bcb22188c"
+  },
+  "consolidation_errors": [],
+  "coverage": {
+    "delta_rows": 18,
+    "non_pass_findings": 14746,
+    "post_cutoff_rows": 346,
+    "upstream_gates": 9
+  },
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "manifest_version": "1.0.0",
+  "partition": {
+    "g08_ids": 115,
+    "g09_ids": 34,
+    "overlap_count": 0
+  },
+  "upstream_receipts": [
+    {
+      "gate": "G01",
+      "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/qa-receipt-v2.json",
+      "receipt_commit": "821baea5a207978f01a7cb683a2cbe908ddf6f06",
+      "wp": "01"
+    },
+    {
+      "gate": "G02",
+      "path": "docs/audit/retrospective-2026-12/wp-02/qa-receipt.json",
+      "receipt_commit": "51d088fcc3dec8c87eda8b279c9058b78dfaa02e",
+      "wp": "02"
+    },
+    {
+      "gate": "G03",
+      "path": "docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json",
+      "receipt_commit": "6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+      "wp": "03"
+    },
+    {
+      "gate": "G04",
+      "path": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json",
+      "receipt_commit": "08b55414c3e1e304eadeafe26cc0e1a23554c79b",
+      "wp": "04"
+    },
+    {
+      "gate": "G05",
+      "path": "docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json",
+      "receipt_commit": "da78453a970b5dea1ff2a2a86372cd6463910616",
+      "wp": "05"
+    },
+    {
+      "gate": "G06",
+      "path": "docs/audit/retrospective-2026-12/wp-06/qa-receipt.json",
+      "receipt_commit": "9a95b560722f372b089a61d9b3ce11ce71f8552f",
+      "wp": "06"
+    },
+    {
+      "gate": "G07",
+      "path": "docs/audit/retrospective-2026-12/wp-07/qa-receipt.json",
+      "receipt_commit": "2f7f1944f898f031d392583408660e2b321f8796",
+      "wp": "07"
+    },
+    {
+      "gate": "G08",
+      "path": "docs/audit/retrospective-2026-12/wp-08/qa-receipt-r2.json",
+      "receipt_commit": "a3d4d0e589615f410bcf8678ee369dc2b9fe8d7f",
+      "wp": "08"
+    },
+    {
+      "gate": "G09",
+      "path": "docs/audit/retrospective-2026-12/wp-09/qa-receipt.json",
+      "receipt_commit": "0e3bdd62b4285af19910cf9df24f8d92f40c68b3",
+      "wp": "09"
+    }
+  ]
+}

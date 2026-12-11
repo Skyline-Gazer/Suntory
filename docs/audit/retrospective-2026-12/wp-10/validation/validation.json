@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "check": "findings_index_present",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "check": "criteria_index_present",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "check": "delta_unique_ids",
+      "ok": true,
+      "message": "18"
+    },
+    {
+      "check": "findings_count_reconciles",
+      "ok": true,
+      "message": "14746"
+    },
+    {
+      "check": "gate_index_nine_rows",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "check": "gate_receipt_paths",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "check": "compliance_seal_present",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "check": "wp10_handoff_blobs",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "check": "handoff_present",
+      "ok": false,
+      "message": "missing"
+    },
+    {
+      "check": "audit_only_diff",
+      "ok": true,
+      "message": "2272"
+    }
+  ],
+  "failures": [
+    {
+      "check": "handoff_present",
+      "message": "missing"
+    }
+  ],
+  "skipped_checks": [],
+  "ok": false
+}

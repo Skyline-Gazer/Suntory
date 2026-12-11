@@ -1,0 +1,20 @@
+{
+  "controls": [
+    {
+      "control": "remove_findings_row",
+      "fired": true,
+      "failed_checks": [
+        "findings_count_reconciles",
+        "seal_digest_match"
+      ]
+    },
+    {
+      "control": "corrupt_cross_wp_receipt_path",
+      "fired": true,
+      "failed_checks": [
+        "gate_receipt_path_resolves",
+        "seal_digest_match"
+      ]
+    }
+  ]
+}
