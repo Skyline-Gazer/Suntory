@@ -13,7 +13,7 @@
     {
       "check": "evidence_paths_checked",
       "ok": true,
-      "message": "15"
+      "message": "14"
     },
     {
       "check": "coverage_complete",
@@ -21,30 +21,39 @@
       "message": "115"
     },
     {
+      "check": "handoff_present",
+      "ok": true,
+      "message": ""
+    },
+    {
       "check": "handoff_digest_binding",
-      "ok": null,
-      "skipped": true,
-      "reason": "no handoff at P2"
+      "ok": true,
+      "message": "manifest_sha256"
+    },
+    {
+      "check": "handoff_digest_binding",
+      "ok": true,
+      "message": "evidence_sha256"
     },
     {
       "check": "product_evidence_path_resolves",
       "ok": true,
-      "message": "84"
+      "message": "85"
     },
     {
       "check": "product_line_range_valid",
       "ok": true,
-      "message": "83"
+      "message": "84"
     },
     {
       "check": "executed_row_anchors",
       "ok": true,
-      "message": "4"
+      "message": "3"
     },
     {
       "check": "raw_log_path_resolves",
       "ok": true,
-      "message": "4"
+      "message": "3"
     },
     {
       "check": "keep_anchor_resolves",
@@ -60,10 +69,10 @@
   "failures": [],
   "skipped_checks": [],
   "od04_counts": {
-    "product_path_checked": 84,
-    "line_range_checked": 83,
-    "executed_checked": 4,
-    "raw_log_checked": 4,
+    "product_path_checked": 85,
+    "line_range_checked": 84,
+    "executed_checked": 3,
+    "raw_log_checked": 3,
     "keep_anchor_checked": 72
   },
   "ok": true,
