@@ -10,7 +10,23 @@ Effective option **B** with **ICR-OD-10=D** per `issue#15 comment 7468573713`, p
 
 ## Coverage
 
-Frozen denominator **115** criteria; disposition rows **115**. Verdicts: {'REA_VERIFIED_PASS': 105, 'NOT_APPLICABLE': 1, 'FAIL': 5, 'UNVERIFIED': 2, 'NOT_COMPARABLE': 2}.
+Frozen denominator **115** criteria; disposition rows **115**. Verdicts: {'REA_VERIFIED_PASS': 106, 'NOT_APPLICABLE': 1, 'FAIL': 4, 'UNVERIFIED': 2, 'NOT_COMPARABLE': 2}.
+
+## Disposition summary (non-PASS)
+
+- **G08:a11y:003** — **UNVERIFIED**: Accessibility.spec.ts contains no skip-to-main assertion; criterion not executed in Playwright pass
+- **G08:a11y:006** — **UNVERIFIED**: Accessibility.spec.ts does not invoke axe-core; no axe violation scan executed
+- **G08:func:0003** — **FAIL**: L41:title: "Firefly",; L44:subtitle: "Demo site",; L47:site_url: "https://firefly.cuteleaf.cn",; L51:"Firefly 是一款基于 Astro 框架和 Fuwari 模板开发的清新美观且现代化个人博客主题模板，专为...
+- **G08:func:F-73** — **NOT_APPLICABLE**: no runtime axis
+- **G08:perf:001** — **NOT_COMPARABLE**: populations differ; sample_wall_seconds in receipt not used for PASS
+- **G08:perf:003** — **FAIL**: named_chunks=['_astro/SwupPreloadPlugin.drkA5vW6.js', '_astro/Swup.modern.Ds7DjtjX.js', '_astro/Swup.wQpqpZlg.js', '_astro/SwupScriptsPlugin.KOkp8JHL.js', '_...
+- **G08:perf:004** — **NOT_COMPARABLE**: router CSS gz delta not isolated in this pass; see perf:003 chunks
+- **G08:perf:005** — **FAIL**: post_html_max_bytes=1072003; post_html_max_rel=dist/posts/markdown-mermaid/index.html; post_count=12; limit=153600
+- **G08:perf:006** — **FAIL**: {"dist_manifest_identical_across_samples": false, "distinct_manifests": ["6dc2a6b68ed78272d0a4ab455c2766db430b59087803553451e042e1b6095571", "a58bdc0046bed07...
+
+## G08:sec:011 (publication index)
+
+`G08:sec:011` is dispositioned from **static build-output** evidence at B (`shards/E3/raw/publication-index-probe.json`, filter `src/utils/content-utils.ts` lines 12–23), not from `pnpm test:security`. The committed security transcript (`shards/E2/raw/security-test-transcript.log`) records an **audit-environment config-load crash** (`Tsconfig not found astro/tsconfigs/base` on OD-01/D5), not a publication-policy failure; that earlier runtime FAIL is superseded.
 
 ## Build determinism (G08:perf:006)
 

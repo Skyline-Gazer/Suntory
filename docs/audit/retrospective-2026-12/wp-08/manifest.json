@@ -29,9 +29,9 @@
     "missing_criterion_ids": [],
     "extra_criterion_ids": [],
     "verdict_counts": {
-      "REA_VERIFIED_PASS": 105,
+      "REA_VERIFIED_PASS": 106,
       "NOT_APPLICABLE": 1,
-      "FAIL": 5,
+      "FAIL": 4,
       "UNVERIFIED": 2,
       "NOT_COMPARABLE": 2
     },
@@ -46,8 +46,8 @@
   "artifacts": [
     {
       "path": "evidence.jsonl",
-      "bytes": 64622,
-      "sha256": "36d169e5cddfc010aa23bc242b410f55e55e417d9efc30a55f3787a7aea8c8f2"
+      "bytes": 65239,
+      "sha256": "e022d51f365c3a36d5ac75804182ea132695e9ce08e1d99cc90664c0d22ff45c"
     },
     {
       "path": "criteria/criterion-register.jsonl",
@@ -92,28 +92,6 @@
       "verification_type": "static",
       "measured_population": "siteConfig title/subtitle/url/logo fields",
       "threshold_population": "author site values (not Firefly demo)"
-    },
-    {
-      "evidence_id": "EV-WP08-E2-0011",
-      "audit_wp": "REA-WP-08",
-      "audit_gate": "REA-G08",
-      "criterion_id": "G08:sec:011",
-      "stable_refs": [],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "evidence_path": "shards/E2/raw/security-test-receipt.json",
-      "line_range": "",
-      "expected": "draft/private/unlisted publication policy respected in index",
-      "observed": "{\"failed_test_title\": \"OD-01/D5: actual Astro/Vite config has no unaccounted unresolved entries\", \"exit_code\": 1, \"tests_requested\": [\"scripts/security-regressions.test.mjs\"]}",
-      "verdict": "FAIL",
-      "verification_type": "runtime",
-      "reproducible": false,
-      "committed_raw_digest": "b7029d8a0c29c950813335c18df1a74cb9e97d4a586ca8ce0d41c9eed50b0b34",
-      "sample_count": 1,
-      "command": "pnpm test:security",
-      "exit_code": 1,
-      "output_sha256": "102977ca12ce80b5f06759d263df403986cd97568e2e0cb56189b733ebbda92f",
-      "raw_log_path": "shards/E2/raw/security-test-transcript.log"
     },
     {
       "evidence_id": "EV-WP08-E3-0003",
