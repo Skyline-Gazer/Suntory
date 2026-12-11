@@ -46,8 +46,8 @@
   "artifacts": [
     {
       "path": "evidence.jsonl",
-      "bytes": 56256,
-      "sha256": "48b45fb988534dd3cddbec778ba66c060a607eedd5707c5065a28ae5e6e57bc0"
+      "bytes": 57249,
+      "sha256": "cd4d9d82310636aa152275916754d3270b227fabb197682695a6b1ea4ae3172d"
     },
     {
       "path": "criteria/criterion-register.jsonl",
@@ -123,7 +123,10 @@
       "expected": "draft/private/unlisted publication policy respected in index",
       "observed": "{\"command\": \"pnpm test:security\", \"exit_code\": 1, \"stdout_sha256_prefix\": \"\\u2714 SEC-R11-02/D1: cover paths stay inside a trusted workspace (6.763385ms)\\n\\u2714 argv filter rejects traversal, absolute and Windows paths (0.469309ms)\\n\\u2714 containment rejects escaping relative paths (0.7036\"}",
       "verdict": "FAIL",
-      "verification_type": "runtime"
+      "verification_type": "runtime",
+      "reproducible": false,
+      "committed_raw_digest": "432ead7a03d1f69935ae2fbabe2a0718bcfbbece22e7c946ee78c0e68d3021e8",
+      "sample_count": 1
     },
     {
       "evidence_id": "EV-WP08-E2-0014",
@@ -200,9 +203,19 @@
       "evidence_path": "shards/E3/raw/build-metrics-root.json",
       "line_range": "",
       "expected": "repeated build determinism (manifest hash stable)",
-      "observed": "{\"dist_manifest_identical_across_samples\": false, \"distinct_manifests\": [\"d66b0df86a501fae338033d974c97f83be791dbaee32e6762c7e91d8ce85d82f\", \"7a060357a8f82397f738974d93e4f12c38c47bfa42ee959815ba2959e1a9b097\", \"796a05b2ed9272f48d1997e9e3a4033d0c0501f6f4ef9eb9699eb3a70e0fbf02\"]}",
+      "observed": "{\"dist_manifest_identical_across_samples\": false, \"distinct_manifests\": [\"ce343c463fbdae1d8232acf4bcf9a6ca67294e1a4b287d8ddf2be41a8bce0885\", \"7127c13435bc50fbaeb6808bda30b9e6f5f516fb96c99785a8471c5ee39bc20a\", \"7804e835c532774167e932baec929b4ffc420ffa980ea9fddbe03e182b7a6e00\"]}",
       "verdict": "FAIL",
-      "verification_type": "runtime"
+      "verification_type": "runtime",
+      "measured_population": "3 root builds @ B; dist manifest sha256 varies between runs",
+      "threshold_population": "identical dist file manifest across repeated builds",
+      "reproducible": false,
+      "committed_raw_digest": "29ef4962f72287e639f299a77e262ad8ef72a5bac3a7b6415ea954a4928e00a4",
+      "sample_count": 3,
+      "spread_manifest_sha256": [
+        "ce343c463fbdae1d8232acf4bcf9a6ca67294e1a4b287d8ddf2be41a8bce0885",
+        "7127c13435bc50fbaeb6808bda30b9e6f5f516fb96c99785a8471c5ee39bc20a",
+        "7804e835c532774167e932baec929b4ffc420ffa980ea9fddbe03e182b7a6e00"
+      ]
     }
   ],
   "unverified": [
