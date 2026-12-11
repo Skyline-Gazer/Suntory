@@ -194,10 +194,7 @@ function synthBindingRoot(root, recordOverrides) {
 	const dir = mkdtempSync(join(tmpdir(), "wsb-synth-"));
 	const path = join(dir, "binding.json");
 	Object.assign(record, recordOverrides);
-	if (
-		ghAvailable() &&
-		recordOverrides.product_baseline === undefined
-	) {
+	if (ghAvailable() && recordOverrides.product_baseline === undefined) {
 		Object.assign(
 			record.product_baseline,
 			liveProductBaseline(record.repository.remotes.fetch, record),
@@ -485,7 +482,7 @@ test("§4.D clean worktree with unpushed commit: WP_EXECUTION_READINESS_UNPUSHED
 	const fetch = layout.fetchUrl;
 	const common = initRepoWithOrigin(repoDir, { fetch, push: fetch });
 	const pushedSha = git(repoDir, ["rev-parse", "HEAD"]);
-	execFileSync("git", ["update-ref", `refs/remotes/origin/dev`, pushedSha], {
+	execFileSync("git", ["update-ref", "refs/remotes/origin/dev", pushedSha], {
 		cwd: repoDir,
 	});
 	execFileSync("git", ["branch", "-M", "dev"], { cwd: repoDir });
@@ -696,10 +693,7 @@ test("§4.D discovery: default binding path without SUNTORY_* overrides", {
 			env: { ...process.env, HOME: homeRoot },
 		});
 		assert.equal(res.status, EXIT.OK, res.combined);
-		assert.match(
-			res.stdout,
-			new RegExp(discoveredPath.replaceAll("/", "\\/")),
-		);
+		assert.match(res.stdout, new RegExp(discoveredPath.replaceAll("/", "\\/")));
 	} finally {
 		rmSync(fixtureDir, { recursive: true, force: true });
 		rmSync(homeRoot, { recursive: true, force: true });
@@ -713,9 +707,12 @@ test("§4.D continuity: on-disk product_baseline drift is observable via verifie
 	const onDiskSha = layout.record.product_baseline.commit_sha;
 	const simulateStale = process.env.WSB_TEST_STALE_CONTINUITY_RECORD === "1";
 	const { path, dir } = simulateStale
-		? copyBinding((r) => {
-				r.product_baseline.commit_sha = "0".repeat(40);
-			}, { pinLiveProductBaseline: false })
+		? copyBinding(
+				(r) => {
+					r.product_baseline.commit_sha = "0".repeat(40);
+				},
+				{ pinLiveProductBaseline: false },
+			)
 		: copyBinding(() => {}, { pinLiveProductBaseline: false });
 	try {
 		const res = runVerifier({ binding: path, worktree: layout.activeDev });
