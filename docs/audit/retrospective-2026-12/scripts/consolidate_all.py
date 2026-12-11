@@ -562,10 +562,11 @@ def compute_od09_section_stats() -> dict[str, Any]:
 
 
 def audit_diff_summary() -> dict[str, Any]:
-	"""Delivered-tree diff for §8: working tree vs B (no commit SHA that can contain this report)."""
+	"""Delivered-tree diff for §8: HEAD vs B (stable at Z; regen fixed point on clean checkout)."""
 	handoff_rel = f"{AUDIT_REL}/wp-10/handoff-commit.json"
+	tip = git("rev-parse", "HEAD")
 	worktree_count_shell = (
-		f"git -C {REPO_ROOT} diff --name-only {BASELINE_B} "
+		f"git -C {REPO_ROOT} diff --name-only {BASELINE_B} {tip} "
 		f"| grep -vc '^{handoff_rel}$'"
 	)
 	count_proc = subprocess.run(
@@ -579,7 +580,7 @@ def audit_diff_summary() -> dict[str, Any]:
 	diff_names = [
 		ln.strip()
 		for ln in subprocess.check_output(
-			["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B],
+			["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B, tip],
 			text=True,
 		).splitlines()
 		if ln.strip() and ln.strip() != handoff_rel
@@ -594,7 +595,7 @@ def audit_diff_summary() -> dict[str, Any]:
 		if ln.strip()
 	]
 	worktree_count_cmd = (
-		f"git diff --name-only {BASELINE_B} | grep -vc '^{handoff_rel}$'"
+		f"git diff --name-only {BASELINE_B} HEAD | grep -vc '^{handoff_rel}$'"
 	)
 	return {
 		"worktree_path_count": worktree_path_count,
