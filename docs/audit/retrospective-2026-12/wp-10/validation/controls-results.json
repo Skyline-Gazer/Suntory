@@ -44,7 +44,8 @@
       "failed_checks": [
         "tsv_present:consolidated/findings-index.tsv",
         "findings_index_present",
-        "open_finding_rows_reconciles"
+        "open_finding_rows_reconciles",
+        "seal_digest_match"
       ]
     },
     {
@@ -53,7 +54,8 @@
       "fired": true,
       "failed_checks": [
         "tsv_present:consolidated/criteria-evidence-index.tsv",
-        "criteria_index_present"
+        "criteria_index_present",
+        "seal_digest_match"
       ]
     },
     {
@@ -123,6 +125,14 @@
       "fired": true,
       "failed_checks": [
         "audit_only_diff"
+      ]
+    },
+    {
+      "control": "remove_sealed_readme",
+      "expect_check": "seal_digest_match",
+      "fired": true,
+      "failed_checks": [
+        "seal_digest_match"
       ]
     },
     {

@@ -8,7 +8,7 @@
 ## 1. Accepted gate receipts
 
 - **REA-G01** (REA-WP-01): PASS_WITH_LIMITATIONS; receipt `docs/audit/retrospective-2026-12/wp-01/attempt-02/qa-receipt-v2.json` @ `821baea5a207978f01a7cb683a2cbe908ddf6f06`; 0 limitation entries.
-- **REA-G02** (REA-WP-02): PASS_WITH_LIMITATIONS; receipt `docs/audit/retrospective-2026-12/wp-02/qa-receipt.json` @ `51d088fcc3dec8c87eda8b279c9058b78dfaa02e`; 5 limitation entries.
+- **REA-G02** (REA-WP-02): PASS; receipt `docs/audit/retrospective-2026-12/wp-02/attempt-04/qa-receipt.json` @ `62f8e318e3831bc37795073829d5b6193f72c145`; 4 limitation entries.
 - **REA-G03** (REA-WP-03): PASS_WITH_LIMITATIONS; receipt `docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json` @ `6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d`; 0 limitation entries.
 - **REA-G04** (REA-WP-04): PASS_WITH_LIMITATIONS; receipt `docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json` @ `08b55414c3e1e304eadeafe26cc0e1a23554c79b`; 0 limitation entries.
 - **REA-G05** (REA-WP-05): PASS_WITH_LIMITATIONS; receipt `docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json` @ `da78453a970b5dea1ff2a2a86372cd6463910616`; 4 limitation entries.
@@ -26,7 +26,20 @@
   - L2-unverified-anchor-offset: G09:D4:0003 remains UNVERIFIED due to unstable target_offset across duplicate samples.
   - L3-validation-pin-not-z: Authoritative validation-tip.json and controls-tip.json pin d0eaecb48, not delivered tips Z or P2.
 
-## 2. Per work package coverage reconciliation
+## 2. Accepted upstream evidence (selection)
+
+- **REA-WP-01**: `docs/audit/retrospective-2026-12/wp-01/evidence.jsonl` @ `6082759e0e5c` (9652 rows); rule: G01 attempt-01 corpus (9652 rows); unioned with attempt-02 correction per G01 receipt manifest effective set
+- **REA-WP-01**: `docs/audit/retrospective-2026-12/wp-01/attempt-02/evidence.jsonl` @ `c60659844894` (412 rows); rule: G01 accepted correction attempt-02 (412 rows); zero evidence_id overlap with attempt-01
+- **REA-WP-02**: `docs/audit/retrospective-2026-12/wp-02/attempt-04/evidence.jsonl` @ `4c3e24aa16f2` (83 rows); rule: G02 accepted receipt @ 62f8e318e (PASS); next gate G03 immutable_inputs.g03_base_commit points at this attempt
+- **REA-WP-03**: `docs/audit/retrospective-2026-12/wp-03/attempt-02/evidence.jsonl` @ `938dc739d97e` (303 rows); rule: G03 accepted receipt @ 6de9a1df (PASS_WITH_LIMITATIONS); supersedes rejected attempt-01 root evidence.jsonl
+- **REA-WP-04**: `docs/audit/retrospective-2026-12/wp-04/evidence.jsonl` @ `91c1da0855f6` (659 rows); rule: G04 accepted receipt @ 08b55414c (handoff tip for G05)
+- **REA-WP-05**: `docs/audit/retrospective-2026-12/wp-05/evidence.jsonl` @ `db14513269f9` (13774 rows); rule: G05 accepted receipt @ da78453a (handoff tip for G06)
+- **REA-WP-06**: `docs/audit/retrospective-2026-12/wp-06/evidence.jsonl` @ `64396491a83b` (1214 rows); rule: G06 accepted receipt @ 9a95b560 (handoff tip for G07)
+- **REA-WP-07**: `docs/audit/retrospective-2026-12/wp-07/evidence.jsonl` @ `85dbaf1ef7f0` (1182 rows); rule: G07 accepted receipt @ 2f7f1944 (handoff tip for G08)
+- **REA-WP-08**: `docs/audit/retrospective-2026-12/wp-08/evidence.jsonl` @ `7d756c808685` (115 rows); rule: G08 accepted receipt @ a3d4d0e5 (handoff tip for G09)
+- **REA-WP-09**: `docs/audit/retrospective-2026-12/wp-09/evidence.jsonl` @ `57cab37587f6` (34 rows); rule: G09 accepted receipt @ 0e3bdd62b (admission tip for WP-10)
+
+## 2b. Per work package coverage reconciliation
 
 - REA-WP-01 | REA-G01 | shard_denominator | 9623 | 9623 | manifest.coverage.list
 - REA-WP-02 | REA-G02 | verdict_counts | - | VERIFIED_STATIC=82 | manifest.coverage.verdict_counts
@@ -46,7 +59,7 @@
 
 - WP-01: field `verdict`; pass=[VERIFIED_STATIC, VERIFIED_RUNTIME]; open=[UNVERIFIED, FAIL, NOT_APPLICABLE]; source `docs/audit/retrospective-2026-12/wp-01/shards/SHARD-CONTRACT.md`.
 - WP-02: field `verdict`; pass=[VERIFIED_STATIC]; open=[(none in delivered evidence)]; source `docs/audit/retrospective-2026-12/wp-02/shards/SHARD-CONTRACT.md (same verdict enum as G01)`.
-- WP-03: field `verification_status + disposition (no verdict column)`; pass=[verification_status=VERIFIED and disposition=NO_FINDING]; open=[disposition=FINDING or verification_status=UNVERIFIED]; source `docs/audit/retrospective-2026-12/wp-03/evidence.jsonl + shard handoff schema`.
+- WP-03: field `verification_status + disposition (no verdict column); criteria-index `verdict` column carries effective_verdict()`; pass=[verification_status=VERIFIED and disposition=NO_FINDING]; open=[disposition=FINDING or verification_status=UNVERIFIED]; source `docs/audit/retrospective-2026-12/wp-03/attempt-02/evidence.jsonl`.
 - WP-04: field `verification_status (no verdict column)`; pass=[VERIFIED; planning_anchor UNVERIFIED on CROSS:G03-210-UNVERIFIED-PRESERVED (inherited G03, not WP-04 defect)]; open=[UNVERIFIED (except preservation anchor above)]; source `docs/audit/retrospective-2026-12/wp-04/evidence.jsonl + wp-04/qa-receipt-v3.json limitations`.
 - WP-05: field `verdict`; pass=[VERIFIED]; open=[FINDING]; source `docs/audit/retrospective-2026-12/wp-05/evidence.jsonl`.
 - WP-06: field `verdict`; pass=[VERIFIED]; open=[FINDING]; source `docs/audit/retrospective-2026-12/wp-06/evidence.jsonl`.
@@ -56,18 +69,19 @@
 
 ## 4. Verdict distribution (reconciles to criteria index)
 
-- Criteria-index rows: **27015**.
-- Schema gaps (no verdict/status): **0**.
-- WP-01: FAIL=20, NOT_APPLICABLE=9, UNVERIFIED=28, VERIFIED_STATIC=9595
-- WP-02: VERIFIED_STATIC=82
-- WP-03: VERIFIED:NO_FINDING=303
+- Distribution column: `consolidated/criteria-evidence-index.tsv` field **`verdict`** (from upstream `verdict` or `criteria_index_verdict()` mapping for WP-03/WP-04). Reproduce: `cut -f5 consolidated/criteria-evidence-index.tsv | tail -n +2 | sort | uniq -c`.
+- Criteria-index rows: **27428**.
+- Schema gaps (empty `verdict` column): **0**.
+- WP-01: FAIL=20, NOT_APPLICABLE=9, UNVERIFIED=29, VERIFIED_STATIC=10006
+- WP-02: VERIFIED_STATIC=83
+- WP-03: UNVERIFIED=210, VERIFIED=39, VERIFIED:NO_FINDING=54
 - WP-04: PRESERVED_UNVERIFIED=1, VERIFIED=658
 - WP-05: FINDING=2300, VERIFIED=11474
 - WP-06: FINDING=547, VERIFIED=667
 - WP-07: UNVERIFIED=54, VERIFIED=5, VERIFIED_STATIC=1123
 - WP-08: FAIL=4, NOT_APPLICABLE=1, NOT_COMPARABLE=2, REA_VERIFIED_PASS=106, UNVERIFIED=2
 - WP-09: NOT_APPLICABLE=1, REA_VERIFIED_PASS=31, UNVERIFIED=2
-- Open finding index population: **2970** (FAIL=24, FINDING=2847, NOT_APPLICABLE=11, NOT_COMPARABLE=2, UNVERIFIED=86).
+- Open finding index population: **3181** (FAIL=24, FINDING=2847, NOT_APPLICABLE=11, NOT_COMPARABLE=2, UNVERIFIED=297).
 
 ## 5. FAIL / UNVERIFIED / NOT_COMPARABLE rows
 
@@ -97,6 +111,7 @@
 - `EV-WP01-CI-0286` **FAIL** (REA-WP-01): status=completed; conclusion=failure; event=pull_request; head_sha=5afa59dd797a6171ba78e5751266a3653e5b08e1; head_branch=feat/l5-wp-10-encryption-removal; run_n — evidence `EV-WP01-CI-0286`.
 - `EV-WP01-CI-0323` **FAIL** (REA-WP-01): status=completed; conclusion=failure; event=pull_request; head_sha=22bbcc63b419e7e8a6a901f526f3848f4cbf7310; head_branch=feat/l5-wp-11a-content-feed-identity; r — evidence `EV-WP01-CI-0323`.
 - `EV-WP01-CI-0325` **UNVERIFIED** (REA-WP-01): status=in_progress; conclusion=(none); event=pull_request; head_sha=1074a325ae742b412137e3a5cced7254790ec1ed; head_branch=feat/l5-wp-11a-content-feed-identity;  — evidence `EV-WP01-CI-0325`.
+- `EV-WP01-CUTOFF-0004` **UNVERIFIED** (REA-WP-01): repos=10; refs=183; capture_utc=2026-12-09T01:51:23Z — evidence `EV-WP01-CUTOFF-0004`.
 - `EV-WP01-PR-0001` **UNVERIFIED** (REA-WP-01): state=closed disposition=CLOSED draft=False base=main head=dependabot-npm_and_yarn-patch-updates-f3186f5456 head_sha=ec4c2a3e5f6b15c98f3344de563c90c6e3df2ad7 me — evidence `EV-WP01-PR-0001`.
 - `EV-WP01-PR-0007` **UNVERIFIED** (REA-WP-01): state=closed disposition=CLOSED draft=True base=dev head=qualification/l5-wave1a head_sha=bed0a1b80fa4b8753de319f788371aa0aafddb99 merge_commit_sha=17bd08d0d8a3 — evidence `EV-WP01-PR-0007`.
 - `EV-WP01-PR-0008` **UNVERIFIED** (REA-WP-01): state=closed disposition=CLOSED draft=True base=audit-and-analysis head=docs/v3-handoff-20261208 head_sha=c8baeb77eb010cae595a2c76c949a6b686c1f252 merge_commit_ — evidence `EV-WP01-PR-0008`.
@@ -119,6 +134,216 @@
 - `EV-WP01-PR-0076` **UNVERIFIED** (REA-WP-01): state=open disposition=OPEN draft=False base=dev head=dependabot-github_actions-github-actions-a98a146e59 head_sha=82a05b905094dd0916c6500ab944403839dc41e0 merg — evidence `EV-WP01-PR-0076`.
 - `EV-WP01-PR-0079` **UNVERIFIED** (REA-WP-01): state=closed disposition=CLOSED draft=False base=dev head=docs/v3-operating-specification-2026-12-07 head_sha=1f4f1cee9a8385e7618f4386e72c0ba9571170d6 merge_com — evidence `EV-WP01-PR-0079`.
 - `EV-WP01-PR-0085` **UNVERIFIED** (REA-WP-01): state=closed disposition=CLOSED draft=False base=audit-and-analysis head=docs/v3-design-revision-2026-12-07 head_sha=1ee43d40cd27648040aba3d13f90ee4945ce91a4 me — evidence `EV-WP01-PR-0085`.
+- `BLK-01` **UNVERIFIED** (REA-WP-03): | **`BLK-01`** | Candidate source lineage (`dev@f3f1c085` vs `921d3ec1`) & AUTH-08 applicability | **A — Independent Candidate Lineage** | `ACCEPTED` | Publish  — evidence `EV-WP03A02-HANDOFF-0053`.
+- `BLK-02` **UNVERIFIED** (REA-WP-03): | **`BLK-02`** | Feed URN grammar tension (`OUT-0389`/`OUT-0408` vs `ICR-OD-09`) | **A — Uniform Locale-qualified URN** (`urn:post:<declaredId>:<locale>`) | `AC — evidence `EV-WP03A02-HANDOFF-0054`.
+- `BLK-03` **UNVERIFIED** (REA-WP-03): | **`BLK-03`** | **`ICR-OD-08` (Incremental Build Policy)** | `OPEN_BY_DESIGN` | Blocks `B2-W7-FINAL-ACCEPT` and `GATE-OWNER-OVERALL-POC-ACCEPTANCE`. | Non-bypa — evidence `EV-WP03A02-HANDOFF-0055`.
+- `BLK-04` **UNVERIFIED** (REA-WP-03): | **`BLK-04`** | **`ICR-OD-10` Final Router Selection** | `OPEN_BY_DESIGN` (`B` experiment authorized) | Blocks `B2-W6-SP09-FINAL`, conditional Wave `W6B`, and  — evidence `EV-WP03A02-HANDOFF-0056`.
+- `BLK-05` **UNVERIFIED** (REA-WP-03): | **`BLK-05`** | **Performance Budget Numerical Thresholds** | `NOT_FROZEN_BY_DESIGN` (`A` research authorized) | Blocks `B2-W6-SP11-BUDGET-GATE` numerical adju — evidence `EV-WP03A02-HANDOFF-0057`.
+- `BLK-06` **UNVERIFIED** (REA-WP-03): | **`BLK-06`** | Model & cost policy | **B — Subscription First** (free routes + existing subscription allowance only; zero incremental API/overage spend) | `AC — evidence `EV-WP03A02-HANDOFF-0058`.
+- `BLK-07` **UNVERIFIED** (REA-WP-03): | **`BLK-07`** | Missing GitHub branch protection / rulesets on public repo | **A — Layered Repository Protection** | `ACCEPTED` | Admin-deploy Layer 1 (`main`/ — evidence `EV-WP03A02-HANDOFF-0059`.
+- `BLK-08` **UNVERIFIED** (REA-WP-03): | **`BLK-08`** | Multica custom properties, Recovery State & legacy cleanup | **A — Full Native-first Governance** | `ACCEPTED` | Admin-create 5 structured prop — evidence `EV-WP03A02-HANDOFF-0060`.
+- `BLK-09a` **UNVERIFIED** (REA-WP-03): | **`BLK-09a`** | `THEB-26` Run 1 issue-level telemetry readback | **`RESOLVED_OBSERVED`** | `multica issue usage THEB-26`: `482,260` in / `5,441,511` cache_rea — evidence `EV-WP03A02-HANDOFF-0061`.
+- `BLK-09b` **UNVERIFIED** (REA-WP-03): | **`BLK-09b`** | Antigravity runtime-level telemetry gap | **`OPEN_TELEMETRY_GAP`** | `multica runtime usage 7a1bfb0e-7b91-4753-a877-7c93a58b851d` returned `[] — evidence `EV-WP03A02-HANDOFF-0062`.
+- `BLK-10` **UNVERIFIED** (REA-WP-03): | **`BLK-07`** | Missing GitHub branch protection / rulesets on public repo | **A — Layered Repository Protection** | `ACCEPTED` | Admin-deploy Layer 1 (`main`/ — evidence `EV-WP03A02-HANDOFF-0063`.
+- `BLK-11` **UNVERIFIED** (REA-WP-03): | **`BLK-06`** | Model & cost policy | **B — Subscription First** (free routes + existing subscription allowance only; zero incremental API/overage spend) | `AC — evidence `EV-WP03A02-HANDOFF-0064`.
+- `BLK-12` **UNVERIFIED** (REA-WP-03): | **`BLK-08`** | Multica custom properties, Recovery State & legacy cleanup | **A — Full Native-first Governance** | `ACCEPTED` | Admin-create 5 structured prop — evidence `EV-WP03A02-HANDOFF-0065`.
+- `BLK-13` **UNVERIFIED** (REA-WP-03): | **`BLK-13`** | Multica Docs API HTTP 403 task-token read boundary | **`OPEN_PLATFORM_BOUNDARY`** | `multica doc list --output json` returned exit 3 (`permissi — evidence `EV-WP03A02-HANDOFF-0066`.
+- `BLK-14` **UNVERIFIED** (REA-WP-03): | **`BLK-14`** | Independent Tier 2 Critical Review of `B2-P1-A` closeout & separate Owner `L1` authorization | **`OPEN_IMMEDIATE_NEXT_STEP`** | Current run (`T — evidence `EV-WP03A02-HANDOFF-0067`.
+- `ICR-OD-01` **UNVERIFIED** (REA-WP-03): ICR-OD-01: Declarative config format — evidence `EV-WP03A02-AUTH-0009`.
+- `ICR-OD-02` **UNVERIFIED** (REA-WP-03): Multilingual layout, prefix and translationKey default — evidence `EV-WP03A02-AUTH-0010`.
+- `ICR-OD-03` **UNVERIFIED** (REA-WP-03): Scheduled/expired timezone and build-trigger semantics — evidence `EV-WP03A02-AUTH-0011`.
+- `ICR-OD-04` **UNVERIFIED** (REA-WP-03): Unknown-key severity and diagnostics — evidence `EV-WP03A02-AUTH-0012`.
+- `ICR-OD-05` **UNVERIFIED** (REA-WP-03): ICR-OD-05: Bundle attachment publication — evidence `EV-WP03A02-AUTH-0013`.
+- `ICR-OD-06` **UNVERIFIED** (REA-WP-03): Taxonomy registry and cross-locale term slug — evidence `EV-WP03A02-AUTH-0014`.
+- `ICR-OD-09` **UNVERIFIED** (REA-WP-03): Feed item identity (GUID/Atom id) stability — evidence `EV-WP03A02-AUTH-0017`.
+- `ICR-OD-11` **UNVERIFIED** (REA-WP-03): Scanner qualification as mandatory Shared PoC/release gate — evidence `EV-WP03A02-AUTH-0019`.
+- `ICR-OD-12` **UNVERIFIED** (REA-WP-03): Content root location and empty-site semantics — evidence `EV-WP03A02-AUTH-0020`.
+- `ICR-OD-13` **UNVERIFIED** (REA-WP-03): Schema derivation route for config vs content — evidence `EV-WP03A02-AUTH-0021`.
+- `ICR-OD-14` **UNVERIFIED** (REA-WP-03): ICR-OD-14: Starter vs optional init CLI — evidence `EV-WP03A02-AUTH-0022`.
+- `ICR-OD-16` **UNVERIFIED** (REA-WP-03): ICR-OD-16: Private content semantics — evidence `EV-WP03A02-AUTH-0024`.
+- `ICR-OD-17` **UNVERIFIED** (REA-WP-03): ICR-OD-17: Identity and storage model — evidence `EV-WP03A02-AUTH-0025`.
+- `N1` **UNVERIFIED** (REA-WP-03): | **N1** | `B2-W0-GM-POC` and `B2-W0-FAULT-POC` had zero outgoing edges in `04-proposed-execution-dag.json`; prose release criteria claimed W0 gating that was a — evidence `EV-WP03A02-HANDOFF-0046`.
+- `N2` **UNVERIFIED** (REA-WP-03): | **N2** | `B2-W7-CONSOLIDATE` required `evidence_accepted=true` on all 13 W4 tasks, which deadlocks consolidation whenever any task terminates in `BLOCKED`, `I — evidence `EV-WP03A02-HANDOFF-0047`.
+- `N3` **UNVERIFIED** (REA-WP-03): | **N3** | `B2-W6-SP09-FINAL` mentioned a potential `poc.9` router candidate only in prose, while `B2-W7-FINAL-ACCEPT` implicitly inherited `poc.7` `SP-01..SP-1 — evidence `EV-WP03A02-HANDOFF-0048`.
+- `N4` **UNVERIFIED** (REA-WP-03): | **N4** | Deliverable 10 (`10-execution-release-criteria.md`) lumped all 8 gates into one pre-start wall requiring W0 PASS before Round 2 tasks could be create — evidence `EV-WP03A02-HANDOFF-0049`.
+- `N5` **UNVERIFIED** (REA-WP-03): | **N5** | Review independence relied too heavily on runtime/harness provider labels (`author_provider != reviewer_provider`), which can be bypassed if two dist — evidence `EV-WP03A02-HANDOFF-0050`.
+- `N6` **UNVERIFIED** (REA-WP-03): | **N6** | Original prose occasionally equated `cost_usd_ticks=0` / `uncosted_*` counters with "free" or "zero added cost", risking conflation of unmetered tele — evidence `EV-WP03A02-HANDOFF-0051`.
+- `N7` **UNVERIFIED** (REA-WP-03): | **N7** | Original duplicate-writer check relied only on `issue runs --active` and `git ls-remote`, leaving TOCTOU dual-writer windows under network partition, — evidence `EV-WP03A02-HANDOFF-0052`.
+- `OD-01` **UNVERIFIED** (REA-WP-03): Config secret boundary / R3 server-module isolation — evidence `EV-WP03A02-AUTH-0001`.
+- `OD-02` **UNVERIFIED** (REA-WP-03): Protected content public metadata and resources — evidence `EV-WP03A02-AUTH-0002`.
+- `OD-03` **UNVERIFIED** (REA-WP-03): noindex polarity in RSS/Atom and LLM exports — evidence `EV-WP03A02-AUTH-0003`.
+- `OD-05` **UNVERIFIED** (REA-WP-03): Encryption scheme and determinism boundary — evidence `EV-WP03A02-AUTH-0005`.
+- `OD-07` **UNVERIFIED** (REA-WP-03): Dev preview visibility of draft/scheduled/expired/private — evidence `EV-WP03A02-AUTH-0007`.
+- `OD-08` **UNVERIFIED** (REA-WP-03): robots `/_astro/` and query disallows — evidence `EV-WP03A02-AUTH-0008`.
+- `P0` **UNVERIFIED** (REA-WP-03): mpt | 状态 | 复审锚点 / 下一步 | |---|---|---| | P0 | PASS | Gate A 与环境准备完成 | | P1 | CONDITIONAL PASS | [f1757edc](https://github.com/Skyline-Gazer/Suntory/commit/f1757e — evidence `EV-WP03A02-RP-0012`.
+- `P1` **UNVERIFIED** (REA-WP-03): -|---| | P0 | PASS | Gate A 与环境准备完成 | | P1 | CONDITIONAL PASS | [f1757edc](https://github.com/Skyline-Gazer/Suntory/commit/f1757edc880246119221171dd6f04a4753f00 — evidence `EV-WP03A02-RP-0013`.
+- `P10` **UNVERIFIED** (REA-WP-03): | P9 | AWAITING_REPORT | 本次台账未见最终回报 | | P10 | AWAITING_REPORT | 本次台账未见最终回报 | | P11 | AWAITING_REVIEW | D1–D8 Correction 已回报，未正式验收；安全结论不得预先批准 | 合计 6/12 PASS（含 P0 — evidence `EV-WP03A02-RP-0022`.
+- `P11` **UNVERIFIED** (REA-WP-03): P10 | AWAITING_REPORT | 本次台账未见最终回报 | | P11 | AWAITING_REVIEW | D1–D8 Correction 已回报，未正式验收；安全结论不得预先批准 | 合计 6/12 PASS（含 P0）；5/11 研究通过；4 待收口/复审；2 待回报。状态为会话复审记录与已读 — evidence `EV-WP03A02-RP-0023`.
+- `P2` **UNVERIFIED** (REA-WP-03): 6f04a4753f0038c)；D1–D6 closeout 待回报 | | P2 | PASS / FREEZE | [34b4670c](https://github.com/Skyline-Gazer/Suntory/commit/34b4670c4c20b758fd015126c27f851979f809e3 — evidence `EV-WP03A02-RP-0014`.
+- `P2-RES-0001` **UNVERIFIED** (REA-WP-03): bundled single-language theme emits no redundant locale routes, fallback stubs or runtime JS; compared by output paths/bytes/hashes and JS cost — evidence `EV-WP03A02-P2-RES-0001`.
+- `P2-RES-0002` **UNVERIFIED** (REA-WP-03): real multilingual Pagefind index, zh/ja tokenization, locale isolation, html lang/dictionary lifecycle across navigation — evidence `EV-WP03A02-P2-RES-0002`.
+- `P2-RES-0003` **UNVERIFIED** (REA-WP-03): any Astro i18n fallback/rewrite/manual routing/middleware/domains/SSR combination is either tested or documented unsupported — evidence `EV-WP03A02-P2-RES-0003`.
+- `P2-RES-0004` **UNVERIFIED** (REA-WP-03): editor GUI completion/validation (Astro LS/contentIntellisense, FM CMS, YAML LS) measured, not inferred from JSON Schema — evidence `EV-WP03A02-P2-RES-0004`.
+- `P2-RES-0005` **UNVERIFIED** (REA-WP-03): clean-machine install of registry deps, npm/pnpm, glibc/musl, real CI/base — evidence `EV-WP03A02-P2-RES-0005`.
+- `P2-RES-0006` **UNVERIFIED** (REA-WP-03): real host HTTP 301/redirects, base, loops, legacy URL migration; alias stubs carry no body — evidence `EV-WP03A02-P2-RES-0006`.
+- `P2-RES-0007` **UNVERIFIED** (REA-WP-03): real crawler/index, Search Console, IndexNow/Bing, hreflang interpretation; Hugo translationKey semantics if used — evidence `EV-WP03A02-P2-RES-0007`.
+- `P2-RES-0008` **UNVERIFIED** (REA-WP-03): content/translation/term identity and URL/slug/alias/GUID independent; rename/delete equivalence; cacheKey excludes password — evidence `EV-WP03A02-P2-RES-0008`.
+- `P2-RES-0009` **UNVERIFIED** (REA-WP-03): >=300 post multilingual+image scale PoC with staged timings, nine-class invalidation matrix, independent cacheDir — evidence `EV-WP03A02-P2-RES-0009`.
+- `P2-RES-0010` **UNVERIFIED** (REA-WP-03): manifest truncation, missing copies, concurrent interruption/version change recovery; success-only cache save — evidence `EV-WP03A02-P2-RES-0010`.
+- `P2-RES-0011` **UNVERIFIED** (REA-WP-03): GitHub runner restore; Cloudflare/Vercel/Netlify/EdgeOne end-to-end cache and delete propagation — evidence `EV-WP03A02-P2-RES-0011`.
+- `P2-RES-0012` **UNVERIFIED** (REA-WP-03): random widget ids, feed build clock, MDX drift, Pagefind hash paths, locale formats; L1/L2/L3 separate gates — evidence `EV-WP03A02-P2-RES-0012`.
+- `P2-RES-0013` **UNVERIFIED** (REA-WP-03): encrypted page cache eligibility and key/salt/nonce dependency; no weakening crypto for byte identity — evidence `EV-WP03A02-P2-RES-0013`.
+- `P2-RES-0014` **UNVERIFIED** (REA-WP-03): one shared content model and per-surface eligibility for draft/scheduled/expired/unlisted/noindex/password across HTML/lists/taxonomy/search/feeds/sitemap/LLM/O — evidence `EV-WP03A02-P2-RES-0014`.
+- `P2-RES-0015` **UNVERIFIED** (REA-WP-03): robots /_astro/ and query disallow base-aware, render assets preserved; real browser/crawl rendering — evidence `EV-WP03A02-P2-RES-0015`.
+- `P2-RES-0016` **UNVERIFIED** (REA-WP-03): validator fails closed; assertions require fixtures; cross-file duplicate detection; unreadable/missing = INCOMPLETE/FAIL — evidence `EV-WP03A02-P2-RES-0016`.
+- `P2-RES-0017` **UNVERIFIED** (REA-WP-03): XSD/W3C schema, real readers and MIME/HTTP, JSON-LD external validators — evidence `EV-WP03A02-P2-RES-0017`.
+- `P2-RES-0018` **UNVERIFIED** (REA-WP-03): one content root/data boundary, config root/override/migration/schema single source, real tarball both managers, upgrade/rollback zero overwrite — evidence `EV-WP03A02-P2-RES-0018`.
+- `P2-RES-0019` **UNVERIFIED** (REA-WP-03): real agent/llms-full consumer, MDX, deploy MIME/Link, 10k segmentation, no silent truncation, final locale URLs — evidence `EV-WP03A02-P2-RES-0019`.
+- `P2-RES-0020` **UNVERIFIED** (REA-WP-03): attachment native gap; copy path escape/collision/protected leak/performance; relative images differ from attachments — evidence `EV-WP03A02-P2-RES-0020`.
+- `P2-RES-0021` **UNVERIFIED** (REA-WP-03): pnpm parity, Windows dev restart, multi-locale config, full 450-key migration, secret redaction; public/server boundary — evidence `EV-WP03A02-P2-RES-0021`.
+- `P2-RES-0022` **UNVERIFIED** (REA-WP-03): duplicate slug fail-fast with both paths; unknown-key and missing-root diagnostics; empty site distinction; negative fixtures in packed consumer — evidence `EV-WP03A02-P2-RES-0022`.
+- `P2-RES-0023` **UNVERIFIED** (REA-WP-03): configurable subpath with consistent links/assets/search/feed/sitemap/LLM URLs; GH Pages workflow; root/subpath tests — evidence `EV-WP03A02-P2-RES-0023`.
+- `P2-RES-0024` **UNVERIFIED** (REA-WP-03): clean packed target npm+pnpm, pinned Node/Astro/lockfile, install/build/check/preview/CI; prior-art not target defect — evidence `EV-WP03A02-P2-RES-0024`.
+- `P2-RES-0025` **UNVERIFIED** (REA-WP-03): exact/compatible/major upgrade and rollback; lockfile restore; hash all user files; dependency/peer/dev split; migration mapping — evidence `EV-WP03A02-P2-RES-0025`.
+- `P2-RES-0026` **UNVERIFIED** (REA-WP-03): canonical 9df2a1a is the mandatory baseline; old-tree results prior-art only; recheck #742/B5 — evidence `EV-WP03A02-P2-RES-0026`.
+- `P2-RES-0027` **UNVERIFIED** (REA-WP-03): ClientRouter root-state replay, listener growth, guard lifecycle, observer/timer cleanup, scroll/history/taxonomy restore, island/optional feature parity on can — evidence `EV-WP03A02-P2-RES-0027`.
+- `P2-RES-0028` **UNVERIFIED** (REA-WP-03): WebKit/Safari, Firefox, real device/screen reader, keyboard focus, reduced motion, long-run memory, CWV, immutable cache — evidence `EV-WP03A02-P2-RES-0028`.
+- `P2-RES-0029` **UNVERIFIED** (REA-WP-03): confirmed findings SEC-R11-01/02/03/04/12/13/15 have owner-reviewed remediation or scope disposition plus targeted regression — evidence `EV-WP03A02-P2-RES-0029`.
+- `P2-RES-0030` **UNVERIFIED** (REA-WP-03): static findings with conditions; assess retained features; verify or explicitly disposition — evidence `EV-WP03A02-P2-RES-0030`.
+- `P2-RES-0031` **UNVERIFIED** (REA-WP-03): scanner baseline exit 3/acceptance 1; coverage accounting; six cross-R surface conflicts; approved eligibility and containment; negative tests — evidence `EV-WP03A02-P2-RES-0031`.
+- `P2-RES-0032` **UNVERIFIED** (REA-WP-03): reject unsafe reuse; compare mature AEAD/KDF; security over determinism; historical harness disclosure Owner decision — evidence `EV-WP03A02-P2-RES-0032`.
+- `P2-RES-0033` **UNVERIFIED** (REA-WP-03): harness: private staging/containment; hashes before fixture restore; fail-closed scans; real dev restart assertion; server-module import negative test — evidence `EV-WP03A02-P2-RES-0033`.
+- `P2-RES-0034` **UNVERIFIED** (REA-WP-03): no importer-side isolation; withdraw claim; remove unnecessary server module; negative import fails with a specific reason; full output scan — evidence `EV-WP03A02-P2-RES-0034`.
+- `P2-RES-0035` **UNVERIFIED** (REA-WP-03): protected article description empty => list card falls back to body first paragraph; require single protected renderer — evidence `EV-WP03A02-P2-RES-0035`.
+- `P2-RES-0036` **UNVERIFIED** (REA-WP-03): VNDB remote id traversal writes outside public/vndb-covers; whitelist + real containment — evidence `EV-WP03A02-P2-RES-0036`.
+- `P2-RES-0037` **UNVERIFIED** (REA-WP-03): deterministic (key,IV) reuse across versions; standard AEAD + random salt/nonce + reviewed KDF; encrypted exempt from determinism — evidence `EV-WP03A02-P2-RES-0037`.
+- `P2-RES-0038` **UNVERIFIED** (REA-WP-03): new-post argv traversal; argv normalization — evidence `EV-WP03A02-P2-RES-0038`.
+- `P2-RES-0039` **UNVERIFIED** (REA-WP-03): JSON-LD set:html unescaped </script>; unified safe serialization — evidence `EV-WP03A02-P2-RES-0039`.
+- `P2-RES-0040` **UNVERIFIED** (REA-WP-03): Calendar template string into innerHTML; createElement/textContent — evidence `EV-WP03A02-P2-RES-0040`.
+- `P2-RES-0041` **UNVERIFIED** (REA-WP-03): TOC heading/href unescaped into innerHTML; escapeHtmlAttr — evidence `EV-WP03A02-P2-RES-0041`.
+- `P2-RES-0042` **UNVERIFIED** (REA-WP-03): Memos/external HTML into innerHTML when enabled; single sanitize-html fail-closed — evidence `EV-WP03A02-P2-RES-0042`.
+- `P2-RES-0043` **UNVERIFIED** (REA-WP-03): third-party CDN assets lack SRI/strong pin; self-host or pin+SRI — evidence `EV-WP03A02-P2-RES-0043`.
+- `P2-RES-0044` **UNVERIFIED** (REA-WP-03): build/client fetches lack timeouts (7 sites); unified timeout/retry ceiling — evidence `EV-WP03A02-P2-RES-0044`.
+- `P2-RES-0045` **UNVERIFIED** (REA-WP-03): external responses lack schema validation; minimal field checks — evidence `EV-WP03A02-P2-RES-0045`.
+- `P2-RES-0046` **UNVERIFIED** (REA-WP-03): inconsistent failure semantics (degrade vs throw); R6 joint ruling — evidence `EV-WP03A02-P2-RES-0046`.
+- `P2-RES-0047` **UNVERIFIED** (REA-WP-03): .gitignore misses .env.local/.env.*; token build-only — evidence `EV-WP03A02-P2-RES-0047`.
+- `P2-RES-0048` **UNVERIFIED** (REA-WP-03): MEILI_MASTER_KEY dead declaration; remove — evidence `EV-WP03A02-P2-RES-0048`.
+- `P2-RES-0049` **UNVERIFIED** (REA-WP-03): OG loadImageAsArrayBuffer accepts ../; schema + containment — evidence `EV-WP03A02-P2-RES-0049`.
+- `P2-RES-0050` **UNVERIFIED** (REA-WP-03): font src / albumId ../ escape; containment — evidence `EV-WP03A02-P2-RES-0050`.
+- `P2-RES-0051` **UNVERIFIED** (REA-WP-03): check-doc-links relative link reads outside ROOT; author-local tool boundary — evidence `EV-WP03A02-P2-RES-0051`.
+- `P2-RES-0052` **UNVERIFIED** (REA-WP-03): quarantine-bad-posts follows directory symlinks; content tree has no symlinks; build-time check candidate — evidence `EV-WP03A02-P2-RES-0052`.
+- `P2-RES-0053` **UNVERIFIED** (REA-WP-03): loader bases fixed; image is string but downstream glob; record as non-defect — evidence `EV-WP03A02-P2-RES-0053`.
+- `P2-RES-0054` **UNVERIFIED** (REA-WP-03): analytics x4 / comments x5 default off, zero requests/DOM; keep opt-in — evidence `EV-WP03A02-P2-RES-0054`.
+- `P2-RES-0055` **UNVERIFIED** (REA-WP-03): comment ?path= overrides pageKey; server/build validation of pageKey set — evidence `EV-WP03A02-P2-RES-0055`.
+- `P2-RES-0056` **UNVERIFIED** (REA-WP-03): referrerPolicy domain list + noopener noreferrer; keep — evidence `EV-WP03A02-P2-RES-0056`.
+- `P2-RES-0057` **UNVERIFIED** (REA-WP-03): no private/files/publishConfig; accidental publish uploads whole tree; packing contract + temporary private:true — evidence `EV-WP03A02-P2-RES-0057`.
+- `P2-RES-0058` **UNVERIFIED** (REA-WP-03): allowBuilds only esbuild+workerd; double-YAML lockfile; release-age exception — evidence `EV-WP03A02-P2-RES-0058`.
+- `P2-RES-0059` **UNVERIFIED** (REA-WP-03): native binaries via lockfile integrity; wrangler in deps; classify by actual import — evidence `EV-WP03A02-P2-RES-0059`.
+- `P2-RES-0060` **UNVERIFIED** (REA-WP-03): CI SHA-pin, least privilege, no pull_request_target; deploy tag-pin + upstream guard; tighten — evidence `EV-WP03A02-P2-RES-0060`.
+- `P2-RES-0061` **UNVERIFIED** (REA-WP-03): protected album page lacks noindex; one meta tag — evidence `EV-WP03A02-P2-RES-0061`.
+- `P2-RES-0062` **UNVERIFIED** (REA-WP-03): 137 text + 26 gzip scanned clean except 01; 177 binaries counted only; OG visual NOT_VERIFIED; never claim overall CLEAN — evidence `EV-WP03A02-P2-RES-0062`.
+- `P2-RES-0063` **UNVERIFIED** (REA-WP-03): public metadata shown by policy; encryption covers body+embedded resources only; document — evidence `EV-WP03A02-P2-RES-0063`.
+- `P2-RES-0064` **UNVERIFIED** (REA-WP-03): ciphertext length leak; sessionStorage password; document; XSS controlled by SEC-R11-06 — evidence `EV-WP03A02-P2-RES-0064`.
+- `P2-RES-0065` **UNVERIFIED** (REA-WP-03): full build no residue; incremental transition NOT_VERIFIED — evidence `EV-WP03A02-P2-RES-0065`.
+- `P2-RES-0066` **UNVERIFIED** (REA-WP-03): album urls.txt plaintext in dist; cover outside cipher; _astro bytes fetchable; move manifest into sealed frame — evidence `EV-WP03A02-P2-RES-0066`.
+- `P2-RES-0067` **UNVERIFIED** (REA-WP-03): scanner false-PASS family; qualify v3, per-surface positive control, binary counted-only is NOT PASS — evidence `EV-WP03A02-P2-RES-0067`.
+- `P2-RES-0068` **UNVERIFIED** (REA-WP-03): author raw HTML passes through; decrypted script re-executes; contract states author trust domain — evidence `EV-WP03A02-P2-RES-0068`.
+- `P2-RES-0069` **UNVERIFIED** (REA-WP-03): 19 plugins inject hast nodes; mermaid self-contained; keep as contract — evidence `EV-WP03A02-P2-RES-0069`.
+- `P2-RES-0070` **UNVERIFIED** (REA-WP-03): byte determinism vs encryption safety; encrypted artifacts exempt; standard AEAD — evidence `EV-WP03A02-P2-RES-0070`.
+- `P2-RES-0071` **UNVERIFIED** (REA-WP-03): noindex polarity in feed/llms; one rule — evidence `EV-WP03A02-P2-RES-0071`.
+- `P2-RES-0072` **UNVERIFIED** (REA-WP-03): encrypted title in llms.txt; degraded title or exclusion; llms-full/mirror always exclude — evidence `EV-WP03A02-P2-RES-0072`.
+- `P2-RES-0073` **UNVERIFIED** (REA-WP-03): default-off preserved; single sanitize on enable — evidence `EV-WP03A02-P2-RES-0073`.
+- `P2-RES-0074` **UNVERIFIED** (REA-WP-03): server-module isolation claim withdrawn; remove module; guard as regression — evidence `EV-WP03A02-P2-RES-0074`.
+- `P2-RES-0075` **UNVERIFIED** (REA-WP-03): protected list excerpt must not call body fallback — evidence `EV-WP03A02-P2-RES-0075`.
+- `P2-RES-0076` **UNVERIFIED** (REA-WP-03): content fallback rewrite forbidden by default; per-entry protection — evidence `EV-WP03A02-P2-RES-0076`.
+- `P2-RES-0077` **UNVERIFIED** (REA-WP-03): prefetch excludes protected; replay carries no decrypted state — evidence `EV-WP03A02-P2-RES-0077`.
+- `P2-RES-0078` **UNVERIFIED** (REA-WP-03): config secret boundary; see ICR decision register — evidence `EV-WP03A02-P2-RES-0078`.
+- `P2-RES-0079` **UNVERIFIED** (REA-WP-03): protected metadata policy; see register — evidence `EV-WP03A02-P2-RES-0079`.
+- `P2-RES-0080` **UNVERIFIED** (REA-WP-03): noindex polarity; see register — evidence `EV-WP03A02-P2-RES-0080`.
+- `P2-RES-0081` **UNVERIFIED** (REA-WP-03): encrypted title in llms; see register — evidence `EV-WP03A02-P2-RES-0081`.
+- `P2-RES-0082` **UNVERIFIED** (REA-WP-03): crypto scheme/determinism; see register — evidence `EV-WP03A02-P2-RES-0082`.
+- `P2-RES-0083` **UNVERIFIED** (REA-WP-03): memos sanitization; see register — evidence `EV-WP03A02-P2-RES-0083`.
+- `P2-RES-0084` **UNVERIFIED** (REA-WP-03): dev preview visibility; see register — evidence `EV-WP03A02-P2-RES-0084`.
+- `P2-RES-0085` **UNVERIFIED** (REA-WP-03): OD-08: robots /_astro/; see register — evidence `EV-WP03A02-P2-RES-0085`.
+- `P2-RES-0086` **UNVERIFIED** (REA-WP-03): E1: closed in frozen text — evidence `EV-WP03A02-P2-RES-0086`.
+- `P2-RES-0087` **UNVERIFIED** (REA-WP-03): E2: closed in frozen text — evidence `EV-WP03A02-P2-RES-0087`.
+- `P2-RES-0088` **UNVERIFIED** (REA-WP-03): E3: closed in frozen text — evidence `EV-WP03A02-P2-RES-0088`.
+- `P2-RES-0089` **UNVERIFIED** (REA-WP-03): E4: closed — evidence `EV-WP03A02-P2-RES-0089`.
+- `P2-RES-0090` **UNVERIFIED** (REA-WP-03): E5: closed — evidence `EV-WP03A02-P2-RES-0090`.
+- `P2-RES-0091` **UNVERIFIED** (REA-WP-03): E6: closed — evidence `EV-WP03A02-P2-RES-0091`.
+- `P2-RES-0092` **UNVERIFIED** (REA-WP-03): E7: registered; G1 text frozen — evidence `EV-WP03A02-P2-RES-0092`.
+- `P2-RES-0093` **UNVERIFIED** (REA-WP-03): registered; F-81 status deferred — evidence `EV-WP03A02-P2-RES-0093`.
+- `P2-RES-0094` **UNVERIFIED** (REA-WP-03): registered; frozen CSV not edited — evidence `EV-WP03A02-P2-RES-0094`.
+- `P2-RES-0095` **UNVERIFIED** (REA-WP-03): documentation completion; F-81 deferred — evidence `EV-WP03A02-P2-RES-0095`.
+- `P2-RES-0096` **UNVERIFIED** (REA-WP-03): B2: documentation correction — evidence `EV-WP03A02-P2-RES-0096`.
+- `P2-RES-0097` **UNVERIFIED** (REA-WP-03): B3: documentation correction — evidence `EV-WP03A02-P2-RES-0097`.
+- `P2-RES-0098` **UNVERIFIED** (REA-WP-03): G3-A1/A2/A3; with contract or #9 — evidence `EV-WP03A02-P2-RES-0098`.
+- `P2-RES-0099` **UNVERIFIED** (REA-WP-03): B5: reproduce then fix; #7 — evidence `EV-WP03A02-P2-RES-0099`.
+- `P2-RES-0100` **UNVERIFIED** (REA-WP-03): B6: #4 scope decisions — evidence `EV-WP03A02-P2-RES-0100`.
+- `P2-RES-0101` **UNVERIFIED** (REA-WP-03): B7: #3 scope decisions — evidence `EV-WP03A02-P2-RES-0101`.
+- `P2-RES-0102` **UNVERIFIED** (REA-WP-03): B8: remain unknown — evidence `EV-WP03A02-P2-RES-0102`.
+- `P2-RES-0103` **UNVERIFIED** (REA-WP-03): G3-U1: remain unknown — evidence `EV-WP03A02-P2-RES-0103`.
+- `P2-RES-0104` **UNVERIFIED** (REA-WP-03): G3-U2: remain unknown — evidence `EV-WP03A02-P2-RES-0104`.
+- `P2-RES-0105` **UNVERIFIED** (REA-WP-03): G3-U3: remain unknown — evidence `EV-WP03A02-P2-RES-0105`.
+- `P2-RES-0106` **UNVERIFIED** (REA-WP-03): G3-U4: remain unknown — evidence `EV-WP03A02-P2-RES-0106`.
+- `P2-RES-0107` **UNVERIFIED** (REA-WP-03): G3-U5: remain unknown — evidence `EV-WP03A02-P2-RES-0107`.
+- `P2-RES-0108` **UNVERIFIED** (REA-WP-03): G3-U6: remain unknown — evidence `EV-WP03A02-P2-RES-0108`.
+- `P2-RES-0109` **UNVERIFIED** (REA-WP-03): G3-U7: remain unknown — evidence `EV-WP03A02-P2-RES-0109`.
+- `P2-RES-0110` **UNVERIFIED** (REA-WP-03): G3-U8: remain unknown — evidence `EV-WP03A02-P2-RES-0110`.
+- `P2-RES-0111` **UNVERIFIED** (REA-WP-03): G3-U9: remain unknown — evidence `EV-WP03A02-P2-RES-0111`.
+- `P2-RES-0112` **UNVERIFIED** (REA-WP-03): G3-U10: remain true constraint — evidence `EV-WP03A02-P2-RES-0112`.
+- `P3` **UNVERIFIED** (REA-WP-03): 0c4c20b758fd015126c27f851979f809e3) | | P3 | CONDITIONAL PASS | [d61b0ace](https://github.com/Skyline-Gazer/Suntory/commit/d61b0ace025b129f4a90ef080081fe5461c8c — evidence `EV-WP03A02-RP-0015`.
+- `P4` **UNVERIFIED** (REA-WP-03): f080081fe5461c8ccb5)；最终 PoC 门禁修正待回报 | | P4 | PASS / FREEZE | [3fe0da7a](https://github.com/Skyline-Gazer/Suntory/commit/3fe0da7a3cd96cec4a99e8389fb09b0cf88011ae — evidence `EV-WP03A02-RP-0016`.
+- `P5` **UNVERIFIED** (REA-WP-03): 7a3cd96cec4a99e8389fb09b0cf88011ae) | | P5 | PASS / FREEZE | [0c4e09d7](https://github.com/Skyline-Gazer/Suntory/commit/0c4e09d7bd9d4fe5ed75ad7dc8e7b0f785a64028 — evidence `EV-WP03A02-RP-0017`.
+- `P6` **UNVERIFIED** (REA-WP-03): d7bd9d4fe5ed75ad7dc8e7b0f785a64028) | | P6 | PASS / FREEZE | [b5e4a658](https://github.com/Skyline-Gazer/Suntory/commit/b5e4a658d3) | | P7 | CONDITIONAL PASS | — evidence `EV-WP03A02-RP-0018`.
+- `P7` **UNVERIFIED** (REA-WP-03): ne-Gazer/Suntory/commit/b5e4a658d3) | | P7 | CONDITIONAL PASS | [4f90c397](https://github.com/Skyline-Gazer/Suntory/commit/4f90c39778fad34cb6869f8d9504ec9b398d2 — evidence `EV-WP03A02-RP-0019`.
+- `P8` **UNVERIFIED** (REA-WP-03): 398d248d)；仅最终 Reproduction Gate 待回报 | | P8 | PASS / FREEZE | [5456ee8a](https://github.com/Skyline-Gazer/Suntory/commit/5456ee8ae6dfafbb5b7d45cb7e89a8fcc933bf10 — evidence `EV-WP03A02-RP-0020`.
+- `P9` **UNVERIFIED** (REA-WP-03): 8ae6dfafbb5b7d45cb7e89a8fcc933bf10) | | P9 | AWAITING_REPORT | 本次台账未见最终回报 | | P10 | AWAITING_REPORT | 本次台账未见最终回报 | | P11 | AWAITING_REVIEW | D1–D8 Correction 已回 — evidence `EV-WP03A02-RP-0021`.
+- `RH-01` **UNVERIFIED** (REA-WP-03): bundled single-language theme emits no redundant locale routes, fallback stubs or runtime JS; compared by output paths/bytes/hashes and JS cost — evidence `EV-WP03A02-HANDOFF-0001`.
+- `RH-02` **UNVERIFIED** (REA-WP-03): real multilingual Pagefind index, zh/ja tokenization, locale isolation, html lang/dictionary lifecycle across navigation — evidence `EV-WP03A02-HANDOFF-0002`.
+- `RH-03` **UNVERIFIED** (REA-WP-03): any Astro i18n fallback/rewrite/manual routing/middleware/domains/SSR combination is either tested or documented unsupported — evidence `EV-WP03A02-HANDOFF-0003`.
+- `RH-04` **UNVERIFIED** (REA-WP-03): editor GUI completion/validation (Astro LS/contentIntellisense, FM CMS, YAML LS) measured, not inferred from JSON Schema — evidence `EV-WP03A02-HANDOFF-0004`.
+- `RH-05` **UNVERIFIED** (REA-WP-03): clean-machine install of registry deps, npm/pnpm, glibc/musl, real CI/base — evidence `EV-WP03A02-HANDOFF-0005`.
+- `RH-06` **UNVERIFIED** (REA-WP-03): real host HTTP 301/redirects, base, loops, legacy URL migration; alias stubs carry no body — evidence `EV-WP03A02-HANDOFF-0006`.
+- `RH-07` **UNVERIFIED** (REA-WP-03): real crawler/index, Search Console, IndexNow/Bing, hreflang interpretation; Hugo translationKey semantics if used — evidence `EV-WP03A02-HANDOFF-0007`.
+- `RH-08` **UNVERIFIED** (REA-WP-03): content/translation/term identity and URL/slug/alias/GUID independent; rename/delete equivalence; cacheKey excludes password — evidence `EV-WP03A02-HANDOFF-0008`.
+- `RH-09` **UNVERIFIED** (REA-WP-03): >=300 post multilingual+image scale PoC with staged timings, nine-class invalidation matrix, independent cacheDir — evidence `EV-WP03A02-HANDOFF-0009`.
+- `RH-10` **UNVERIFIED** (REA-WP-03): manifest truncation, missing copies, concurrent interruption/version change recovery; success-only cache save — evidence `EV-WP03A02-HANDOFF-0010`.
+- `RH-11` **UNVERIFIED** (REA-WP-03): GitHub runner restore; Cloudflare/Vercel/Netlify/EdgeOne end-to-end cache and delete propagation — evidence `EV-WP03A02-HANDOFF-0011`.
+- `RH-12` **UNVERIFIED** (REA-WP-03): random widget ids, feed build clock, MDX drift, Pagefind hash paths, locale formats; L1/L2/L3 separate gates — evidence `EV-WP03A02-HANDOFF-0012`.
+- `RH-13` **UNVERIFIED** (REA-WP-03): encrypted page cache eligibility and key/salt/nonce dependency; no weakening crypto for byte identity — evidence `EV-WP03A02-HANDOFF-0013`.
+- `RH-14` **UNVERIFIED** (REA-WP-03): one shared content model and per-surface eligibility for draft/scheduled/expired/unlisted/noindex/password across HTML/lists/taxonomy/search/feeds/sitemap/LLM/O — evidence `EV-WP03A02-HANDOFF-0014`.
+- `RH-15` **UNVERIFIED** (REA-WP-03): robots /_astro/ and query disallow base-aware, render assets preserved; real browser/crawl rendering — evidence `EV-WP03A02-HANDOFF-0015`.
+- `RH-16` **UNVERIFIED** (REA-WP-03): validator fails closed; assertions require fixtures; cross-file duplicate detection; unreadable/missing = INCOMPLETE/FAIL — evidence `EV-WP03A02-HANDOFF-0016`.
+- `RH-17` **UNVERIFIED** (REA-WP-03): XSD/W3C schema, real readers and MIME/HTTP, JSON-LD external validators — evidence `EV-WP03A02-HANDOFF-0017`.
+- `RH-18` **UNVERIFIED** (REA-WP-03): one content root/data boundary, config root/override/migration/schema single source, real tarball both managers, upgrade/rollback zero overwrite — evidence `EV-WP03A02-HANDOFF-0018`.
+- `RH-19` **UNVERIFIED** (REA-WP-03): real agent/llms-full consumer, MDX, deploy MIME/Link, 10k segmentation, no silent truncation, final locale URLs — evidence `EV-WP03A02-HANDOFF-0019`.
+- `RH-20` **UNVERIFIED** (REA-WP-03): attachment native gap; copy path escape/collision/protected leak/performance; relative images differ from attachments — evidence `EV-WP03A02-HANDOFF-0020`.
+- `RH-21` **UNVERIFIED** (REA-WP-03): pnpm parity, Windows dev restart, multi-locale config, full 450-key migration, secret redaction; public/server boundary — evidence `EV-WP03A02-HANDOFF-0021`.
+- `RH-22` **UNVERIFIED** (REA-WP-03): duplicate slug fail-fast with both paths; unknown-key and missing-root diagnostics; empty site distinction; negative fixtures in packed consumer — evidence `EV-WP03A02-HANDOFF-0022`.
+- `RH-23` **UNVERIFIED** (REA-WP-03): configurable subpath with consistent links/assets/search/feed/sitemap/LLM URLs; GH Pages workflow; root/subpath tests — evidence `EV-WP03A02-HANDOFF-0023`.
+- `RH-24` **UNVERIFIED** (REA-WP-03): clean packed target npm+pnpm, pinned Node/Astro/lockfile, install/build/check/preview/CI; prior-art not target defect — evidence `EV-WP03A02-HANDOFF-0024`.
+- `RH-25` **UNVERIFIED** (REA-WP-03): exact/compatible/major upgrade and rollback; lockfile restore; hash all user files; dependency/peer/dev split; migration mapping — evidence `EV-WP03A02-HANDOFF-0025`.
+- `RH-26` **UNVERIFIED** (REA-WP-03): canonical 9df2a1a is the mandatory baseline; old-tree results prior-art only; recheck #742/B5 — evidence `EV-WP03A02-HANDOFF-0026`.
+- `RH-27` **UNVERIFIED** (REA-WP-03): ClientRouter root-state replay, listener growth, guard lifecycle, observer/timer cleanup, scroll/history/taxonomy restore, island/optional feature parity on can — evidence `EV-WP03A02-HANDOFF-0027`.
+- `RH-28` **UNVERIFIED** (REA-WP-03): WebKit/Safari, Firefox, real device/screen reader, keyboard focus, reduced motion, long-run memory, CWV, immutable cache — evidence `EV-WP03A02-HANDOFF-0028`.
+- `RH-29` **UNVERIFIED** (REA-WP-03): confirmed findings SEC-R11-01/02/03/04/12/13/15 have owner-reviewed remediation or scope disposition plus targeted regression — evidence `EV-WP03A02-HANDOFF-0029`.
+- `RH-30` **UNVERIFIED** (REA-WP-03): static findings with conditions; assess retained features; verify or explicitly disposition — evidence `EV-WP03A02-HANDOFF-0030`.
+- `RH-31` **UNVERIFIED** (REA-WP-03): scanner baseline exit 3/acceptance 1; coverage accounting; six cross-R surface conflicts; approved eligibility and containment; negative tests — evidence `EV-WP03A02-HANDOFF-0031`.
+- `RH-32` **UNVERIFIED** (REA-WP-03): reject unsafe reuse; compare mature AEAD/KDF; security over determinism; historical harness disclosure Owner decision — evidence `EV-WP03A02-HANDOFF-0032`.
+- `RH-33` **UNVERIFIED** (REA-WP-03): harness: private staging/containment; hashes before fixture restore; fail-closed scans; real dev restart assertion; server-module import negative test — evidence `EV-WP03A02-HANDOFF-0033`.
+- `SEC-R11-01` **UNVERIFIED** (REA-WP-03): protected article description empty => list card falls back to body first paragraph; require single protected renderer — evidence `EV-WP03A02-HANDOFF-0034`.
+- `SEC-R11-02` **UNVERIFIED** (REA-WP-03): VNDB remote id traversal writes outside public/vndb-covers; whitelist + real containment — evidence `EV-WP03A02-HANDOFF-0035`.
+- `SEC-R11-03` **UNVERIFIED** (REA-WP-03): deterministic (key,IV) reuse across versions; standard AEAD + random salt/nonce + reviewed KDF; encrypted exempt from determinism — evidence `EV-WP03A02-HANDOFF-0036`.
+- `SEC-R11-04` **UNVERIFIED** (REA-WP-03): new-post argv traversal; argv normalization — evidence `EV-WP03A02-HANDOFF-0037`.
+- `SEC-R11-06` **UNVERIFIED** (REA-WP-03): Memos/external HTML into innerHTML when enabled; single sanitize-html fail-closed — evidence `EV-WP03A02-HANDOFF-0038`.
+- `SEC-R11-07` **UNVERIFIED** (REA-WP-03): third-party CDN assets lack SRI/strong pin; self-host or pin+SRI — evidence `EV-WP03A02-HANDOFF-0039`.
+- `SEC-R11-08` **UNVERIFIED** (REA-WP-03): build/client fetches lack timeouts (7 sites); unified timeout/retry ceiling — evidence `EV-WP03A02-HANDOFF-0040`.
+- `SEC-R11-11` **UNVERIFIED** (REA-WP-03): analytics x4 / comments x5 default off, zero requests/DOM; keep opt-in — evidence `EV-WP03A02-HANDOFF-0041`.
+- `SEC-R11-12` **UNVERIFIED** (REA-WP-03): no private/files/publishConfig; accidental publish uploads whole tree; packing contract + temporary private:true — evidence `EV-WP03A02-HANDOFF-0042`.
+- `SEC-R11-13` **UNVERIFIED** (REA-WP-03): protected album page lacks noindex; one meta tag — evidence `EV-WP03A02-HANDOFF-0043`.
+- `SEC-R11-15` **UNVERIFIED** (REA-WP-03): album urls.txt plaintext in dist; cover outside cipher; _astro bytes fetchable; move manifest into sealed frame — evidence `EV-WP03A02-HANDOFF-0044`.
+- `SEC-R11-16` **UNVERIFIED** (REA-WP-03): scanner false-PASS family; qualify v3, per-surface positive control, binary counted-only is NOT PASS — evidence `EV-WP03A02-HANDOFF-0045`.
 - `JOB:141350405035` **UNVERIFIED** (REA-WP-07): {"conclusion": "cancelled", "criterion_tree": "NOT_APPLICABLE", "g06_disposition_row": "NONE", "head_sha": "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771", "job_id": — evidence `EV-WP07-E2-00056`.
 - `JOB:141350405293` **UNVERIFIED** (REA-WP-07): {"conclusion": "cancelled", "criterion_tree": "NOT_APPLICABLE", "g06_disposition_row": "NONE", "head_sha": "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771", "job_id": — evidence `EV-WP07-E2-00057`.
 - `JOB:141350405349` **UNVERIFIED** (REA-WP-07): {"conclusion": "cancelled", "criterion_tree": "NOT_APPLICABLE", "g06_disposition_row": "NONE", "head_sha": "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771", "job_id": — evidence `EV-WP07-E2-00058`.
@@ -189,34 +414,45 @@
 - Derived from the row verdict via the mechanical OD-09 table below; not a per-finding root-cause analysis.
 - Mechanical map: UNVERIFIED→evidence_gap; FAIL→unauthorized_regression; NOT_COMPARABLE/NOT_APPLICABLE→authorized_difference.
 - authorized_difference: 2
-- evidence_gap: 86
+- evidence_gap: 297
 - unauthorized_regression: 24
+- FINDING rows left unclassified by OD-09 mechanical map (`gate_gap` default): **2847** — upstream WP-05..WP-07 `FINDING` verdicts are inventory, not OD-09 root-cause classes.
 - FAIL breakdown: **20** REA-WP-01 historical CI inventory rows (feature/dependabot branch runs, `verification_type=classification`); **4** REA-WP-08 product criterion FAILs.
 - Per work package and evidence kind (FAIL / UNVERIFIED / NOT_COMPARABLE rows only):
-  - REA-WP-01: FAIL:historical_ci_inventory=20, UNVERIFIED:api-snapshot=22, UNVERIFIED:historical_ci_inventory=6
+  - REA-WP-01: FAIL:historical_ci_inventory=20, UNVERIFIED:GIT_LS_REMOTE_PRESENT_DAY=1, UNVERIFIED:api-snapshot=22, UNVERIFIED:historical_ci_inventory=6
+  - REA-WP-03: UNVERIFIED:other=210
   - REA-WP-07: UNVERIFIED:github_actions_run=54
   - REA-WP-08: FAIL:product_criterion=4, NOT_COMPARABLE:product_criterion=2, UNVERIFIED:product_criterion=2
   - REA-WP-09: UNVERIFIED:runtime-playwright=2
 
 ## 7. Remediation summary
 
-- Remediation-plan entries: **2959** (FAIL=24, FINDING=2847, NOT_COMPARABLE=2, UNVERIFIED=86).
-- Full entries: `remediation-plan.md`.
+- Remediation-plan entries (open verdict filter FAIL/UNVERIFIED/NOT_COMPARABLE/FINDING; **excludes NOT_APPLICABLE**): **3170** (FAIL=24, FINDING=2847, NOT_COMPARABLE=2, UNVERIFIED=297).
+- Full entries: `remediation-plan.md` (defect + required repair per row).
 
 ## 8. Isolation and audit-only diff
 
-- Delivered audit tree (working tree vs baseline B): `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd | grep -vc '^docs/audit/retrospective-2026-12/wp-10/handoff-commit.json$'` → **2295** paths; audit-tree-only=True.
+- Delivered audit tree (working tree vs baseline B): `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd | grep -vc '^docs/audit/retrospective-2026-12/wp-10/handoff-commit.json$'` → **2296** paths; audit-tree-only=True.
 - G10 producer commit (**P2**) and handoff binding (**Z**) are pinned in `wp-10/handoff-commit.json` (`producer_output_commit`; Z is the commit that adds that file). Verify pins with `git ls-remote origin refs/heads/audit/rea-2026-12` — do not rely on SHAs embedded in this report for isolation (§8 intentionally cites only fixed audit anchors below).
 - Upstream admission scope: `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd 0e3bdd62b4285af19910cf9df24f8d92f40c68b3` → **2272** paths (stops at admission tip; excludes WP-10 producer commits).
 - Producer work lives under `docs/audit/retrospective-2026-12/`.
 
 ## 9. Post-cutoff metadata inventory
 
-- Post-cutoff register rows: **5** (metadata only; WP-01 `dispatch/post-cutoff-delta.jsonl` seed).
+- Post-cutoff register rows: **6** (metadata inventory; includes PR #117 `c8b3c134` advance and namespaced IDs for collisions with `delta-register.jsonl`).
 - Authoritative post-cutoff product deltas: `post-cutoff-delta-register.jsonl`. In-cutoff reconciliations that mention post-cutoff work also appear in `delta-register.jsonl` with classification POST_CUTOFF.
 
 ## 10. Not verified / limitations
 
-- Gate receipts are PASS_WITH_LIMITATIONS; see §1 limitation bullets and upstream `qa-receipt.json` files.
-- Open UNVERIFIED rows in findings index: **86**.
+- **REA-G01**: receipt verdict `PASS_WITH_LIMITATIONS`; limitation entries on receipt: **0**.
+- **REA-G02**: receipt verdict `PASS`; limitation entries on receipt: **4**.
+- **REA-G03**: receipt verdict `PASS_WITH_LIMITATIONS`; limitation entries on receipt: **0**.
+- **REA-G04**: receipt verdict `PASS_WITH_LIMITATIONS`; limitation entries on receipt: **0**.
+- **REA-G05**: receipt verdict `PASS_WITH_LIMITATIONS`; limitation entries on receipt: **4**.
+- **REA-G06**: receipt verdict `PASS_WITH_LIMITATIONS`; limitation entries on receipt: **2**.
+- **REA-G07**: receipt verdict `PASS_WITH_LIMITATIONS`; limitation entries on receipt: **3**.
+- **REA-G08**: receipt verdict `PASS_WITH_LIMITATIONS`; limitation entries on receipt: **1**.
+- **REA-G09**: receipt verdict `PASS_WITH_LIMITATIONS`; limitation entries on receipt: **4**.
+- Open UNVERIFIED rows in findings index: **297** (includes WP-03 attempt-02 `verification_status=UNVERIFIED` rows).
+- WP-01 G01 receipt documents PASS_WITH_LIMITATIONS; WP-03 G03 receipt documents 210/303 UNVERIFIED — not zero-limitation gates.
 

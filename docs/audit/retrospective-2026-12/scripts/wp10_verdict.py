@@ -21,8 +21,8 @@ VERDICT_MAPPING_SOURCES: list[dict[str, str]] = [
 	},
 	{
 		"wp": "03",
-		"source": "docs/audit/retrospective-2026-12/wp-03/evidence.jsonl + shard handoff schema",
-		"field": "verification_status + disposition (no verdict column)",
+		"source": "docs/audit/retrospective-2026-12/wp-03/attempt-02/evidence.jsonl",
+		"field": "verification_status + disposition (no verdict column); criteria-index `verdict` column carries effective_verdict()",
 		"pass": "verification_status=VERIFIED and disposition=NO_FINDING",
 		"open": "disposition=FINDING or verification_status=UNVERIFIED",
 	},
@@ -152,9 +152,19 @@ def effective_verdict(wp: str, row: dict[str, Any]) -> tuple[str, str]:
 	return ("", "schema_gap")
 
 
+def criteria_index_verdict(wp: str, row: dict[str, Any]) -> str:
+	"""Column stored in consolidated/criteria-evidence-index.tsv `verdict` field."""
+	display, cls = effective_verdict(wp, row)
+	if cls == "schema_gap":
+		return ""
+	if wp in ("03", "04") or not str(row.get("verdict") or "").strip():
+		return display
+	return str(row.get("verdict", "")).strip()
+
+
 def is_remediation_row(wp: str, row: dict[str, Any]) -> bool:
 	v, cls = effective_verdict(wp, row)
-	return cls == "open" and v in REMEDIATION_VERDICTS
+	return cls == "open" and v in REMEDIATION_VERDICTS and v != "NOT_APPLICABLE"
 
 
 def is_open_finding_row(wp: str, row: dict[str, Any]) -> bool:

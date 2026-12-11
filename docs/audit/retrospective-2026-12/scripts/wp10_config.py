@@ -26,8 +26,8 @@ ACCEPTED_RECEIPTS: list[dict[str, str]] = [
 	{
 		"wp": "02",
 		"gate": "G02",
-		"path": "docs/audit/retrospective-2026-12/wp-02/qa-receipt.json",
-		"receipt_commit": "51d088fcc3dec8c87eda8b279c9058b78dfaa02e",
+		"path": "docs/audit/retrospective-2026-12/wp-02/attempt-04/qa-receipt.json",
+		"receipt_commit": "62f8e318e3831bc37795073829d5b6193f72c145",
 	},
 	{
 		"wp": "03",
@@ -75,7 +75,9 @@ ACCEPTED_RECEIPTS: list[dict[str, str]] = [
 
 DELTA_SOURCES: list[str] = [
 	"wp-01/delta-register.jsonl",
+	"wp-01/attempt-02/delta-register.jsonl",
 	"wp-02/delta-register.jsonl",
+	"wp-02/attempt-04/delta-register.jsonl",
 	"wp-04/registers/delta-register.jsonl",
 	"wp-05/registers/delta-register.jsonl",
 	"wp-07/registers/delta-register.jsonl",
@@ -85,15 +87,32 @@ DELTA_SOURCES: list[str] = [
 ]
 
 UPSTREAM_EVIDENCE: list[dict[str, str]] = [
-	{"wp": "01", "rel": "wp-01/evidence.jsonl"},
-	{"wp": "02", "rel": "wp-02/evidence.jsonl"},
-	{"wp": "03", "rel": "wp-03/evidence.jsonl"},
-	{"wp": "04", "rel": "wp-04/evidence.jsonl"},
-	{"wp": "05", "rel": "wp-05/evidence.jsonl"},
-	{"wp": "06", "rel": "wp-06/evidence.jsonl"},
-	{"wp": "07", "rel": "wp-07/evidence.jsonl"},
-	{"wp": "08", "rel": "wp-08/evidence.jsonl"},
-	{"wp": "09", "rel": "wp-09/evidence.jsonl"},
+	{
+		"wp": "01",
+		"rel": "wp-01/evidence.jsonl",
+		"selection_rule": "G01 attempt-01 corpus (9652 rows); unioned with attempt-02 correction per G01 receipt manifest effective set",
+	},
+	{
+		"wp": "01",
+		"rel": "wp-01/attempt-02/evidence.jsonl",
+		"selection_rule": "G01 accepted correction attempt-02 (412 rows); zero evidence_id overlap with attempt-01",
+	},
+	{
+		"wp": "02",
+		"rel": "wp-02/attempt-04/evidence.jsonl",
+		"selection_rule": "G02 accepted receipt @ 62f8e318e (PASS); next gate G03 immutable_inputs.g03_base_commit points at this attempt",
+	},
+	{
+		"wp": "03",
+		"rel": "wp-03/attempt-02/evidence.jsonl",
+		"selection_rule": "G03 accepted receipt @ 6de9a1df (PASS_WITH_LIMITATIONS); supersedes rejected attempt-01 root evidence.jsonl",
+	},
+	{"wp": "04", "rel": "wp-04/evidence.jsonl", "selection_rule": "G04 accepted receipt @ 08b55414c (handoff tip for G05)"},
+	{"wp": "05", "rel": "wp-05/evidence.jsonl", "selection_rule": "G05 accepted receipt @ da78453a (handoff tip for G06)"},
+	{"wp": "06", "rel": "wp-06/evidence.jsonl", "selection_rule": "G06 accepted receipt @ 9a95b560 (handoff tip for G07)"},
+	{"wp": "07", "rel": "wp-07/evidence.jsonl", "selection_rule": "G07 accepted receipt @ 2f7f1944 (handoff tip for G08)"},
+	{"wp": "08", "rel": "wp-08/evidence.jsonl", "selection_rule": "G08 accepted receipt @ a3d4d0e5 (handoff tip for G09)"},
+	{"wp": "09", "rel": "wp-09/evidence.jsonl", "selection_rule": "G09 accepted receipt @ 0e3bdd62b (admission tip for WP-10)"},
 ]
 
 UPSTREAM_MANIFESTS: list[dict[str, str]] = [

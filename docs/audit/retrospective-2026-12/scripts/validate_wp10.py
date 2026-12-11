@@ -78,6 +78,9 @@ def cited_audit_anchors_resolve(root: str, git_commit: str, res: dict) -> None:
 	if n1 < 9:
 		fail(res, "cited_audit_anchors_resolve", f"{section_msg} need §1>=9")
 		return
+	if n8 < 2:
+		fail(res, "cited_audit_anchors_resolve", f"{section_msg} need §8>=2")
+		return
 	shas = sorted(shas1 | shas8)
 	if not shas:
 		fail(res, "cited_audit_anchors_resolve", f"{section_msg} no anchors")
@@ -204,25 +207,35 @@ def validate_tree(
 			fail(res, "gate_index_nine_rows", str(len(body)))
 		else:
 			ok(res, "gate_index_nine_rows")
+		gate_paths_ok = True
 		for ln in body:
 			parts = tsv_split_line(ln.rstrip("\n"))
 			path = parts[2] if len(parts) > 2 else ""
 			if path and not os.path.isfile(os.path.join(REPO_ROOT, path)):
 				fail(res, "gate_receipt_paths", path)
-		ok(res, "gate_receipt_paths")
+				gate_paths_ok = False
+		if gate_paths_ok:
+			ok(res, "gate_receipt_paths")
 
 	# Compliance seal digests
 	seal_path = os.path.join(root, "compliance-seal.json")
 	if os.path.isfile(seal_path):
 		seal = json.load(open(seal_path, encoding="utf-8"))
+		seal_digests_ok = True
 		for rel, want in (seal.get("consolidated_artifact_sha256") or {}).items():
 			if rel == "compliance-seal.json":
 				continue
 			full = os.path.join(root, rel)
-			if os.path.isfile(full):
-				got = sha256_file(full)
-				if got != want:
-					fail(res, "seal_digest_match", rel)
+			if not os.path.isfile(full):
+				fail(res, "seal_digest_match", f"missing:{rel}")
+				seal_digests_ok = False
+				continue
+			got = sha256_file(full)
+			if got != want:
+				fail(res, "seal_digest_match", rel)
+				seal_digests_ok = False
+		if seal_digests_ok and (seal.get("consolidated_artifact_sha256") or {}):
+			ok(res, "seal_digest_match")
 		ok(res, "compliance_seal_present")
 	else:
 		fail(res, "compliance_seal_present", "missing")
@@ -235,12 +248,21 @@ def validate_tree(
 	else:
 		ok(res, "wp10_handoff_blobs")
 
-	hand = os.path.join(wp10, "handoff-commit.json")
 	if require_handoff:
-		if not os.path.isfile(hand):
-			fail(res, "handoff_present", "missing")
+		hand_rel = f"{WP10_REL}/handoff-commit.json"
+		try:
+			payload = json.loads(
+				subprocess.check_output(
+					["git", "-C", REPO_ROOT, "show", f"{git_commit}:{hand_rel}"],
+					text=True,
+				),
+			)
+		except subprocess.CalledProcessError:
+			fail(res, "handoff_present", "missing at commit")
+			payload = {}
 		else:
-			payload = json.load(open(hand, encoding="utf-8"))
+			ok(res, "handoff_present")
+		if payload:
 			for rel, key in (("manifest.json", "manifest_sha256"), ("evidence.jsonl", "evidence_sha256")):
 				blob = subprocess.check_output(
 					["git", "-C", REPO_ROOT, "show", f"{git_commit}:{WP10_REL}/{rel}"],
@@ -252,18 +274,24 @@ def validate_tree(
 				else:
 					ok(res, "handoff_digest_binding", key)
 			producer = str(payload.get("producer_output_commit", ""))
-			if producer:
+			if not producer:
+				fail(res, "handoff_only_commit_delta", "missing producer_output_commit")
+			else:
 				z_names = subprocess.check_output(
 					["git", "-C", REPO_ROOT, "diff", "--name-only", producer, git_commit],
 					text=True,
 				).splitlines()
 				z_paths = [n.strip() for n in z_names if n.strip()]
-				allowed = {f"{WP10_REL}/handoff-commit.json"}
-				extra = [p for p in z_paths if p not in allowed]
-				if extra:
-					fail(res, "handoff_only_commit_delta", extra[0])
+				allowed = {hand_rel}
+				if z_paths != [hand_rel]:
+					extra = [p for p in z_paths if p not in allowed]
+					fail(
+						res,
+						"handoff_only_commit_delta",
+						extra[0] if extra else f"want only {hand_rel} got {z_paths}",
+					)
 				else:
-					ok(res, "handoff_only_commit_delta", str(len(z_paths)))
+					ok(res, "handoff_only_commit_delta", hand_rel)
 
 	# B..commit audit-only diff
 	if sandbox_diff_paths is not None:

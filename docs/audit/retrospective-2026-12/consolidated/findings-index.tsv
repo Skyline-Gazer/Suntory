@@ -1,6 +1,21 @@
 finding_key	audit_wp	audit_gate	upstream_evidence_id	verdict	severity	summary
 ART:0005	REA-WP-06	REA-G06	EV-WP06-T3-00002	FINDING	WEAKENED	disposition=WEAKENED; present at B=True; invocation per test-case rows
 ART:0013	REA-WP-06	REA-G06	EV-WP06-T3-00007	FINDING	DELETED	disposition=DELETED; absent at judgment_commit=5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd; last_seen_commit=fd40ac4f32d2f27ee8f5d05080de04ffd41d2771; exists_at_last_seen=True
+BLK-01	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0053	UNVERIFIED	NO_FINDING	| **`BLK-01`** | Candidate source lineage (`dev@f3f1c085` vs `921d3ec1`) & AUTH-08 applicability | **A — Independent Candidate Lineage** | `ACCEPTED` | Publish per-item AUTH-08 candidate-surface applicability matrix in `B2-W0-ERRATA`; branch disposable `poc.7`/`poc.8` from `921d3ec1` in W1/W2; indep
+BLK-02	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0054	UNVERIFIED	NO_FINDING	| **`BLK-02`** | Feed URN grammar tension (`OUT-0389`/`OUT-0408` vs `ICR-OD-09`) | **A — Uniform Locale-qualified URN** (`urn:post:<declaredId>:<locale>`) | `ACCEPTED` | Publish versioned non-overwriting errata (all 6 sub-policies: canonical BCP-47 lowercase normalization, RFC 8141 encoding, missing
+BLK-03	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0055	UNVERIFIED	OPEN-BLK	| **`BLK-03`** | **`ICR-OD-08` (Incremental Build Policy)** | `OPEN_BY_DESIGN` | Blocks `B2-W7-FINAL-ACCEPT` and `GATE-OWNER-OVERALL-POC-ACCEPTANCE`. | Non-bypassable `E060`: `B2-W4-SP07-BASE` `GATE_ACCEPTANCE = PASS` → `B2-W5-SP07-INCR` → `B2-W6-OD08-BRIEF` → Owner ruling (`GATE-OWNER-ICR-OD-08-RUL
+BLK-04	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0056	UNVERIFIED	OPEN-BLK	| **`BLK-04`** | **`ICR-OD-10` Final Router Selection** | `OPEN_BY_DESIGN` (`B` experiment authorized) | Blocks `B2-W6-SP09-FINAL`, conditional Wave `W6B`, and `B2-W7-FINAL-ACCEPT`. | `B2-W4-C3-ROUTERS` (4 isolated overlays atop frozen `poc.7`) → `B2-W5-OD10-BRIEF` → Owner ruling (`GATE-OWNER-ICR-OD
+BLK-05	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0057	UNVERIFIED	OPEN-BLK	| **`BLK-05`** | **Performance Budget Numerical Thresholds** | `NOT_FROZEN_BY_DESIGN` (`A` research authorized) | Blocks `B2-W6-SP11-BUDGET-GATE` numerical adjudication (thresholds remain `NOT_VERIFIED` until frozen). | `B2-W0-PERF-BASE` + `B2-W4-SP11` + `B2-W4-C3-ROUTERS` → `B2-W5-PERF-PROPOSAL` → 
+BLK-06	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0058	UNVERIFIED	NO_FINDING	| **`BLK-06`** | Model & cost policy | **B — Subscription First** (free routes + existing subscription allowance only; zero incremental API/overage spend) | `ACCEPTED` | Execute W0 model/auth/allowance/zero-overage & quota-pool qualification before activating Cursor Composer 2.5 Standard or Codex So
+BLK-07	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0059	UNVERIFIED	NO_FINDING	| **`BLK-07`** | Missing GitHub branch protection / rulesets on public repo | **A — Layered Repository Protection** | `ACCEPTED` | Admin-deploy Layer 1 (`main`/`dev` with 5 verified CI contexts + PR + conversation resolution + `allow_auto_merge=false`) and Layer 2 (exact frozen ref inventory) rulese
+BLK-08	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0060	UNVERIFIED	NO_FINDING	| **`BLK-08`** | Multica custom properties, Recovery State & legacy cleanup | **A — Full Native-first Governance** | `ACCEPTED` | Admin-create 5 structured properties (`WP ID`, `Acceptance Type`, `Gate Verdict`, `Target Candidate`, `Recovery State`) in sandbox, audit legacy `THEB-3..24` wakeups & du
+BLK-09a	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0061	UNVERIFIED	NO_FINDING	| **`BLK-09a`** | `THEB-26` Run 1 issue-level telemetry readback | **`RESOLVED_OBSERVED`** | `multica issue usage THEB-26`: `482,260` in / `5,441,511` cache_read (`91.86%`) / `126,195` out / `22m 51s` / `antigravity` / `gemini-4-neon-xhigh` / `cost_usd_ticks = 0` (`COST_UNKNOWN` unpriced per **N6**)
+BLK-09b	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0062	UNVERIFIED	OPEN-BLK	| **`BLK-09b`** | Antigravity runtime-level telemetry gap | **`OPEN_TELEMETRY_GAP`** | `multica runtime usage 7a1bfb0e-7b91-4753-a877-7c93a58b851d` returned `[]` even after `issue usage THEB-26` populated. | Track in Case Study `#28`; rely on `multica issue usage` + per-run `usage[]` for Round 2 agg
+BLK-10	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0063	UNVERIFIED	NO_FINDING	| **`BLK-07`** | Missing GitHub branch protection / rulesets on public repo | **A — Layered Repository Protection** | `ACCEPTED` | Admin-deploy Layer 1 (`main`/`dev` with 5 verified CI contexts + PR + conversation resolution + `allow_auto_merge=false`) and Layer 2 (exact frozen ref inventory) rulese
+BLK-11	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0064	UNVERIFIED	NO_FINDING	| **`BLK-06`** | Model & cost policy | **B — Subscription First** (free routes + existing subscription allowance only; zero incremental API/overage spend) | `ACCEPTED` | Execute W0 model/auth/allowance/zero-overage & quota-pool qualification before activating Cursor Composer 2.5 Standard or Codex So
+BLK-12	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0065	UNVERIFIED	NO_FINDING	| **`BLK-08`** | Multica custom properties, Recovery State & legacy cleanup | **A — Full Native-first Governance** | `ACCEPTED` | Admin-create 5 structured properties (`WP ID`, `Acceptance Type`, `Gate Verdict`, `Target Candidate`, `Recovery State`) in sandbox, audit legacy `THEB-3..24` wakeups & du
+BLK-13	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0066	UNVERIFIED	OPEN-BLK	| **`BLK-13`** | Multica Docs API HTTP 403 task-token read boundary | **`OPEN_PLATFORM_BOUNDARY`** | `multica doc list --output json` returned exit 3 (`permission denied`) under task token. | Keep authoritative contracts in Git + GitHub Issues (never depend on Multica Docs for agent-readable contrac
+BLK-14	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0067	UNVERIFIED	OPEN-BLK	| **`BLK-14`** | Independent Tier 2 Critical Review of `B2-P1-A` closeout & separate Owner `L1` authorization | **`OPEN_IMMEDIATE_NEXT_STEP`** | Current run (`THEB-26`) is `PLANNING_ONLY` (`L0`); `P1` final acceptance and `L1` W0 Sandbox authorization remain locked pending independent review. | Trig
 C-0337	REA-WP-05	REA-G05	EV-WP05-COMMIT-A-00337	FINDING		lineage=product; authority=NON_WP_EDIT; gap=CHANGE_WITHOUT_AUTHORITY
 C-0338	REA-WP-05	REA-G05	EV-WP05-COMMIT-A-00338	FINDING		lineage=product; authority=NON_WP_EDIT; gap=CHANGE_WITHOUT_AUTHORITY
 C-0339	REA-WP-05	REA-G05	EV-WP05-COMMIT-A-00339	FINDING		lineage=product; authority=NON_WP_EDIT; gap=CHANGE_WITHOUT_AUTHORITY
@@ -2055,6 +2070,7 @@ EV-WP01-CI-0236	REA-WP-01	REA-G01	EV-WP01-CI-0236	UNVERIFIED		status=completed; 
 EV-WP01-CI-0286	REA-WP-01	REA-G01	EV-WP01-CI-0286	FAIL		status=completed; conclusion=failure; event=pull_request; head_sha=5afa59dd797a6171ba78e5751266a3653e5b08e1; head_branch=feat/l5-wp-10-encryption-removal; run_number=75; run_attempt=1; created_at=2026-12-08T09:37:02Z; updated_at=2026-12-08T09:39:53Z
 EV-WP01-CI-0323	REA-WP-01	REA-G01	EV-WP01-CI-0323	FAIL		status=completed; conclusion=failure; event=pull_request; head_sha=22bbcc63b419e7e8a6a901f526f3848f4cbf7310; head_branch=feat/l5-wp-11a-content-feed-identity; run_number=87; run_attempt=1; created_at=2026-12-08T14:52:26Z; updated_at=2026-12-08T14:52:37Z
 EV-WP01-CI-0325	REA-WP-01	REA-G01	EV-WP01-CI-0325	UNVERIFIED		status=in_progress; conclusion=(none); event=pull_request; head_sha=1074a325ae742b412137e3a5cced7254790ec1ed; head_branch=feat/l5-wp-11a-content-feed-identity; run_number=88; run_attempt=1; created_at=2026-12-08T14:56:38Z; updated_at=2026-12-08T14:56:42Z
+EV-WP01-CUTOFF-0004	REA-WP-01	REA-G01	EV-WP01-CUTOFF-0004	UNVERIFIED		repos=10; refs=183; capture_utc=2026-12-09T01:51:23Z
 EV-WP01-DOC-5001	REA-WP-01	REA-G01	EV-WP01-DOC-5001	NOT_APPLICABLE		local-only-tags: v0.1.0,v0.2.1,v0.3.0,v0.3.1,v0.4.0,v0.4.1,v0.5.0,v0.5.1 :: KIRARI lineage local tags v0.1.0..v0.5.1 are absent from origin and excluded from the canonical denominator; not deleted.
 EV-WP01-DOC-5002	REA-WP-01	REA-G01	EV-WP01-DOC-5002	NOT_APPLICABLE		orphan-root: 02b0a653142e6c04d63434ed57939fb504cda913 :: Orphan PR #10 root (2023-10-18, legacy markd3ng); reachable via refs/remotes/origin/pr/10 only; not an ancestor of B; its root commit has an empty tree (0 files).
 EV-WP01-DOC-5003	REA-WP-01	REA-G01	EV-WP01-DOC-5003	NOT_APPLICABLE		orphan-root: 4ba2e8931788e97baf6d94635ea211f507941b77 :: Orphan multica-v3 assets root (2026-12-07); reachable via refs/tags/archive/multica-v3-assets-4ba2e893 and archive/multica-v3-assets-6afe7e42; not an ancestor of B.
@@ -2099,6 +2115,19 @@ G09:D1:0008	REA-WP-09	REA-G09	EV-WP09-R3-D1-0008	NOT_APPLICABLE		{'baseline': ['
 G09:D2:0003	REA-WP-09	REA-G09	EV-WP09-R3-D2-0003	UNVERIFIED		{'baseline': [[None, {'opacity_spread': [1, 1], 'y_spread': [0.0, 0.0], 'opacity_effects': {'effect': 'opacity', 'missing': True}}], [None, {'opacity_spread': [1, 1], 'y_spread': [0.0, 0.0], 'opacity_effects': {'effect': 'opacity', 'missing': True}}]], 'candidate': [[None, {'opacity_spread': [1, 1], 'y_spread': [0.0, 0.0], 'opacity_effects': {'effect': 'opacity', 'missing': True}}], [None, {'opacity_spread': [1, 1], 'y_spread': [0.0, 0.0], 'opacity_effects': {'effect': 'opacity', 'missing': True
 G09:D4:0003	REA-WP-09	REA-G09	EV-WP09-R3-D4-0003	UNVERIFIED		{'baseline': [[True, {'target_offset': 175.984375, 'hash': '#this-is-an-h2'}], [True, {'target_offset': 222.984375, 'hash': '#this-is-an-h2'}]], 'candidate': [[True, {'target_offset': 222.984375, 'hash': '#this-is-an-h2'}], [True, {'target_offset': 423.984375, 'hash': '#this-is-an-h2'}]], 'samples_per_role': 2, 'reason': 'Paired comparison values vary between samples'}
 GATE:003	REA-WP-06	REA-G06	EV-WP06-T4-00007	FINDING	WEAKENED	cmd=node --test scripts/check-doc-links.test.mjs; disposition=WEAKENED
+ICR-OD-01	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0009	UNVERIFIED	OPEN-ICR	ICR-OD-01: Declarative config format
+ICR-OD-02	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0010	UNVERIFIED	OPEN-ICR	Multilingual layout, prefix and translationKey default
+ICR-OD-03	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0011	UNVERIFIED	OPEN-ICR	Scheduled/expired timezone and build-trigger semantics
+ICR-OD-04	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0012	UNVERIFIED	OPEN-ICR	Unknown-key severity and diagnostics
+ICR-OD-05	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0013	UNVERIFIED	OPEN-ICR	ICR-OD-05: Bundle attachment publication
+ICR-OD-06	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0014	UNVERIFIED	OPEN-ICR	Taxonomy registry and cross-locale term slug
+ICR-OD-09	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0017	UNVERIFIED	OPEN-ICR	Feed item identity (GUID/Atom id) stability
+ICR-OD-11	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0019	UNVERIFIED	OPEN-ICR	Scanner qualification as mandatory Shared PoC/release gate
+ICR-OD-12	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0020	UNVERIFIED	OPEN-ICR	Content root location and empty-site semantics
+ICR-OD-13	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0021	UNVERIFIED	OPEN-ICR	Schema derivation route for config vs content
+ICR-OD-14	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0022	UNVERIFIED	OPEN-ICR	ICR-OD-14: Starter vs optional init CLI
+ICR-OD-16	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0024	UNVERIFIED	OPEN-ICR	ICR-OD-16: Private content semantics
+ICR-OD-17	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0025	UNVERIFIED	OPEN-ICR	ICR-OD-17: Identity and storage model
 JOB:141350405035	REA-WP-07	REA-G07	EV-WP07-E2-00056	UNVERIFIED		{"conclusion": "cancelled", "criterion_tree": "NOT_APPLICABLE", "g06_disposition_row": "NONE", "head_sha": "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771", "job_id": "141350405035", "job_name": "Astro Check for Node.js 22", "lineage_ancestor_of_B": true, "log_available": true, "log_sha256": "57c78cdc3a5da1eb0923dc7690cded50caa24097a898c3ffb1f8bfae5f6a6d67", "offered_as_evidence_for": "post_merge_or_branch_ci", "requirement_id": "NONE", "run_id": "46264206804", "source_commit": "fd40ac4f32d2f27ee8f5d0
 JOB:141350405293	REA-WP-07	REA-G07	EV-WP07-E2-00057	UNVERIFIED		{"conclusion": "cancelled", "criterion_tree": "NOT_APPLICABLE", "g06_disposition_row": "NONE", "head_sha": "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771", "job_id": "141350405293", "job_name": "Astro Build for Node.js 24", "lineage_ancestor_of_B": true, "log_available": true, "log_sha256": "060de7b15e77750539b63b8faf558fae17f96bea48ddb8a0ef7ab05e50d8d5d9", "offered_as_evidence_for": "post_merge_or_branch_ci", "requirement_id": "NONE", "run_id": "46264206804", "source_commit": "fd40ac4f32d2f27ee8f5d0
 JOB:141350405349	REA-WP-07	REA-G07	EV-WP07-E2-00058	UNVERIFIED		{"conclusion": "cancelled", "criterion_tree": "NOT_APPLICABLE", "g06_disposition_row": "NONE", "head_sha": "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771", "job_id": "141350405349", "job_name": "Astro Build for Node.js 22", "lineage_ancestor_of_B": true, "log_available": true, "log_sha256": "c81636ff08a2f34f01334e71225e76629a669959ad17d55b5c095948fd46a742", "offered_as_evidence_for": "post_merge_or_branch_ci", "requirement_id": "NONE", "run_id": "46264206804", "source_commit": "fd40ac4f32d2f27ee8f5d0
@@ -2131,6 +2160,19 @@ JOB:147548670198	REA-WP-07	REA-G07	EV-WP07-E2-00575	UNVERIFIED		{"conclusion": "
 L5-IMPL:L5-WP-01	REA-WP-05	REA-G05	EV-WP05-META-00037	FINDING		merge=; pr=54
 L5-IMPL:L5-WP-11C	REA-WP-05	REA-G05	EV-WP05-META-00049	FINDING		merge=; pr=none
 MERGE:0050	REA-WP-06	REA-G06	EV-WP06-T4-00058	FINDING	ACTIVE	merge=47f6d13d09d8b72e9189b10c986b1c47195fbcd0; touched=playwright.config.ts;src/components/features/Accessibility.spec.ts;src/components/features/CoreJourneys.spec.ts;src/components/features/DisabledBurden.spec.ts; pr=PR#102; note=PR#102 CI runs on pull_request head; merge tree verified at 47f6d13d
+N1	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0046	UNVERIFIED	UNVERIFIED-PLANNING	| **N1** | `B2-W0-GM-POC` and `B2-W0-FAULT-POC` had zero outgoing edges in `04-proposed-execution-dag.json`; prose release criteria claimed W0 gating that was absent from the machine-readable DAG; external Owner gates were unstructured strings. | **RESOLVED_IN_PLAN** | Added 9 first-class `external_
+N2	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0047	UNVERIFIED	UNVERIFIED-PLANNING	| **N2** | `B2-W7-CONSOLIDATE` required `evidence_accepted=true` on all 13 W4 tasks, which deadlocks consolidation whenever any task terminates in `BLOCKED`, `INCOMPLETE`, `CANCELLED`, or with `REJECTED`/`UNAVAILABLE` evidence; `BLOCKED_QUOTA` was mixed into `Gate Verdict`. | **RESOLVED_IN_PLAN** | 
+N3	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0048	UNVERIFIED	UNVERIFIED-PLANNING	| **N3** | `B2-W6-SP09-FINAL` mentioned a potential `poc.9` router candidate only in prose, while `B2-W7-FINAL-ACCEPT` implicitly inherited `poc.7` `SP-01..SP-12` PASS outcomes onto `poc.9` without modeling `poc.9` integration, Q-PKG qualification, Owner freeze, or full binding regression. | **RESOL
+N4	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0049	UNVERIFIED	UNVERIFIED-PLANNING	| **N4** | Deliverable 10 (`10-execution-release-criteria.md`) lumped all 8 gates into one pre-start wall requiring W0 PASS before Round 2 tasks could be created — circular wording for W0 creation. | **RESOLVED_IN_PLAN** | Split authorization into a strictly monotonic, acyclic 6-level ladder (`L0` p
+N5	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0050	UNVERIFIED	UNVERIFIED-PLANNING	| **N5** | Review independence relied too heavily on runtime/harness provider labels (`author_provider != reviewer_provider`), which can be bypassed if two distinct harnesses call the same underlying model family or unverified gateway alias. | **RESOLVED_IN_PLAN** | Defined 4-tuple Review Independen
+N6	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0051	UNVERIFIED	UNVERIFIED-PLANNING	| **N6** | Original prose occasionally equated `cost_usd_ticks=0` / `uncosted_*` counters with "free" or "zero added cost", risking conflation of unmetered telemetry with demonstrated zero economic cost; `BLK-09` runtime-level usage remained unresolved. | **RESOLVED_IN_PLAN** | Normalized all usage/
+N7	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0052	UNVERIFIED	UNVERIFIED-PLANNING	| **N7** | Original duplicate-writer check relied only on `issue runs --active` and `git ls-remote`, leaving TOCTOU dual-writer windows under network partition, delayed `cancel-task`, or old-host return; assumed single shared mutable task branch. | **RESOLVED_IN_PLAN** | Designed fenced recovery con
+OD-01	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0001	UNVERIFIED	UNVERIFIED-OD	Config secret boundary / R3 server-module isolation
+OD-02	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0002	UNVERIFIED	UNVERIFIED-OD	Protected content public metadata and resources
+OD-03	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0003	UNVERIFIED	UNVERIFIED-OD	noindex polarity in RSS/Atom and LLM exports
+OD-05	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0005	UNVERIFIED	UNVERIFIED-OD	Encryption scheme and determinism boundary
+OD-07	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0007	UNVERIFIED	UNVERIFIED-OD	Dev preview visibility of draft/scheduled/expired/private
+OD-08	REA-WP-03	REA-G03	EV-WP03A02-AUTH-0008	UNVERIFIED	UNVERIFIED-OD	robots `/_astro/` and query disallows
 P-000077	REA-WP-05	REA-G05	EV-WP05-PATH-A-00077	FINDING		state=present_at_B; authorities=['#2 (body-issue)', 'HISTORICAL_ORPHAN_LINEAGE', 'NON_WP_EDIT']
 P-000078	REA-WP-05	REA-G05	EV-WP05-PATH-A-00078	FINDING		state=present_at_B; authorities=['#2 (body-issue)', 'NON_WP_EDIT']
 P-000079	REA-WP-05	REA-G05	EV-WP05-PATH-A-00079	FINDING		state=present_at_B; authorities=['#2 (body-issue)', 'NON_WP_EDIT']
@@ -2393,6 +2435,130 @@ P-009002	REA-WP-05	REA-G05	EV-WP05-PATH-B-04343	FINDING		state=present_at_B; aut
 P-009063	REA-WP-05	REA-G05	EV-WP05-PATH-B-04404	FINDING		state=present_at_B; authorities=['NON_WP_EDIT', 'WP-01']
 P-009067	REA-WP-05	REA-G05	EV-WP05-PATH-B-04408	FINDING		state=present_at_B; authorities=['HISTORICAL_ORPHAN_LINEAGE', 'NON_WP_EDIT', 'RH-28 (title-decision)']
 P-009078	REA-WP-05	REA-G05	EV-WP05-PATH-B-04419	FINDING		state=present_at_B; authorities=['HISTORICAL_ORPHAN_LINEAGE', 'NON_WP_EDIT', 'WP-11A']
+P0	REA-WP-03	REA-G03	EV-WP03A02-RP-0012	UNVERIFIED	UNVERIFIED-PROMPT	mpt | 状态 | 复审锚点 / 下一步 | |---|---|---| | P0 | PASS | Gate A 与环境准备完成 | | P1 | CONDITIONAL PASS | [f1757edc](https://github.com/Skyline-Gazer/Suntory/commit/f1757e
+P1	REA-WP-03	REA-G03	EV-WP03A02-RP-0013	UNVERIFIED	UNVERIFIED-PROMPT	-|---| | P0 | PASS | Gate A 与环境准备完成 | | P1 | CONDITIONAL PASS | [f1757edc](https://github.com/Skyline-Gazer/Suntory/commit/f1757edc880246119221171dd6f04a4753f00
+P10	REA-WP-03	REA-G03	EV-WP03A02-RP-0022	UNVERIFIED	UNVERIFIED-PROMPT	| P9 | AWAITING_REPORT | 本次台账未见最终回报 | | P10 | AWAITING_REPORT | 本次台账未见最终回报 | | P11 | AWAITING_REVIEW | D1–D8 Correction 已回报，未正式验收；安全结论不得预先批准 | 合计 6/12 PASS（含 P0
+P11	REA-WP-03	REA-G03	EV-WP03A02-RP-0023	UNVERIFIED	UNVERIFIED-PROMPT	 P10 | AWAITING_REPORT | 本次台账未见最终回报 | | P11 | AWAITING_REVIEW | D1–D8 Correction 已回报，未正式验收；安全结论不得预先批准 | 合计 6/12 PASS（含 P0）；5/11 研究通过；4 待收口/复审；2 待回报。状态为会话复审记录与已读
+P2	REA-WP-03	REA-G03	EV-WP03A02-RP-0014	UNVERIFIED	UNVERIFIED-PROMPT	6f04a4753f0038c)；D1–D6 closeout 待回报 | | P2 | PASS / FREEZE | [34b4670c](https://github.com/Skyline-Gazer/Suntory/commit/34b4670c4c20b758fd015126c27f851979f809e3
+P2-RES-0001	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0001	UNVERIFIED	OPEN-RESIDUAL	bundled single-language theme emits no redundant locale routes, fallback stubs or runtime JS; compared by output paths/bytes/hashes and JS cost
+P2-RES-0002	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0002	UNVERIFIED	OPEN-RESIDUAL	real multilingual Pagefind index, zh/ja tokenization, locale isolation, html lang/dictionary lifecycle across navigation
+P2-RES-0003	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0003	UNVERIFIED	OPEN-RESIDUAL	any Astro i18n fallback/rewrite/manual routing/middleware/domains/SSR combination is either tested or documented unsupported
+P2-RES-0004	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0004	UNVERIFIED	OPEN-RESIDUAL	editor GUI completion/validation (Astro LS/contentIntellisense, FM CMS, YAML LS) measured, not inferred from JSON Schema
+P2-RES-0005	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0005	UNVERIFIED	OPEN-RESIDUAL	clean-machine install of registry deps, npm/pnpm, glibc/musl, real CI/base
+P2-RES-0006	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0006	UNVERIFIED	OPEN-RESIDUAL	real host HTTP 301/redirects, base, loops, legacy URL migration; alias stubs carry no body
+P2-RES-0007	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0007	UNVERIFIED	OPEN-RESIDUAL	real crawler/index, Search Console, IndexNow/Bing, hreflang interpretation; Hugo translationKey semantics if used
+P2-RES-0008	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0008	UNVERIFIED	OPEN-RESIDUAL	content/translation/term identity and URL/slug/alias/GUID independent; rename/delete equivalence; cacheKey excludes password
+P2-RES-0009	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0009	UNVERIFIED	OPEN-RESIDUAL	>=300 post multilingual+image scale PoC with staged timings, nine-class invalidation matrix, independent cacheDir
+P2-RES-0010	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0010	UNVERIFIED	OPEN-RESIDUAL	manifest truncation, missing copies, concurrent interruption/version change recovery; success-only cache save
+P2-RES-0011	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0011	UNVERIFIED	OPEN-RESIDUAL	GitHub runner restore; Cloudflare/Vercel/Netlify/EdgeOne end-to-end cache and delete propagation
+P2-RES-0012	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0012	UNVERIFIED	OPEN-RESIDUAL	random widget ids, feed build clock, MDX drift, Pagefind hash paths, locale formats; L1/L2/L3 separate gates
+P2-RES-0013	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0013	UNVERIFIED	OPEN-RESIDUAL	encrypted page cache eligibility and key/salt/nonce dependency; no weakening crypto for byte identity
+P2-RES-0014	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0014	UNVERIFIED	OPEN-RESIDUAL	one shared content model and per-surface eligibility for draft/scheduled/expired/unlisted/noindex/password across HTML/lists/taxonomy/search/feeds/sitemap/LLM/OG/JSON-LD
+P2-RES-0015	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0015	UNVERIFIED	OPEN-RESIDUAL	robots /_astro/ and query disallow base-aware, render assets preserved; real browser/crawl rendering
+P2-RES-0016	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0016	UNVERIFIED	OPEN-RESIDUAL	validator fails closed; assertions require fixtures; cross-file duplicate detection; unreadable/missing = INCOMPLETE/FAIL
+P2-RES-0017	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0017	UNVERIFIED	OPEN-RESIDUAL	XSD/W3C schema, real readers and MIME/HTTP, JSON-LD external validators
+P2-RES-0018	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0018	UNVERIFIED	OPEN-RESIDUAL	one content root/data boundary, config root/override/migration/schema single source, real tarball both managers, upgrade/rollback zero overwrite
+P2-RES-0019	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0019	UNVERIFIED	OPEN-RESIDUAL	real agent/llms-full consumer, MDX, deploy MIME/Link, 10k segmentation, no silent truncation, final locale URLs
+P2-RES-0020	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0020	UNVERIFIED	OPEN-RESIDUAL	attachment native gap; copy path escape/collision/protected leak/performance; relative images differ from attachments
+P2-RES-0021	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0021	UNVERIFIED	OPEN-RESIDUAL	pnpm parity, Windows dev restart, multi-locale config, full 450-key migration, secret redaction; public/server boundary
+P2-RES-0022	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0022	UNVERIFIED	OPEN-RESIDUAL	duplicate slug fail-fast with both paths; unknown-key and missing-root diagnostics; empty site distinction; negative fixtures in packed consumer
+P2-RES-0023	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0023	UNVERIFIED	OPEN-RESIDUAL	configurable subpath with consistent links/assets/search/feed/sitemap/LLM URLs; GH Pages workflow; root/subpath tests
+P2-RES-0024	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0024	UNVERIFIED	OPEN-RESIDUAL	clean packed target npm+pnpm, pinned Node/Astro/lockfile, install/build/check/preview/CI; prior-art not target defect
+P2-RES-0025	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0025	UNVERIFIED	OPEN-RESIDUAL	exact/compatible/major upgrade and rollback; lockfile restore; hash all user files; dependency/peer/dev split; migration mapping
+P2-RES-0026	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0026	UNVERIFIED	OPEN-RESIDUAL	canonical 9df2a1a is the mandatory baseline; old-tree results prior-art only; recheck #742/B5
+P2-RES-0027	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0027	UNVERIFIED	OPEN-RESIDUAL	ClientRouter root-state replay, listener growth, guard lifecycle, observer/timer cleanup, scroll/history/taxonomy restore, island/optional feature parity on canonical
+P2-RES-0028	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0028	UNVERIFIED	OPEN-RESIDUAL	WebKit/Safari, Firefox, real device/screen reader, keyboard focus, reduced motion, long-run memory, CWV, immutable cache
+P2-RES-0029	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0029	UNVERIFIED	OPEN-RESIDUAL	confirmed findings SEC-R11-01/02/03/04/12/13/15 have owner-reviewed remediation or scope disposition plus targeted regression
+P2-RES-0030	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0030	UNVERIFIED	OPEN-RESIDUAL	static findings with conditions; assess retained features; verify or explicitly disposition
+P2-RES-0031	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0031	UNVERIFIED	OPEN-RESIDUAL	scanner baseline exit 3/acceptance 1; coverage accounting; six cross-R surface conflicts; approved eligibility and containment; negative tests
+P2-RES-0032	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0032	UNVERIFIED	OPEN-RESIDUAL	reject unsafe reuse; compare mature AEAD/KDF; security over determinism; historical harness disclosure Owner decision
+P2-RES-0033	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0033	UNVERIFIED	OPEN-RESIDUAL	harness: private staging/containment; hashes before fixture restore; fail-closed scans; real dev restart assertion; server-module import negative test
+P2-RES-0034	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0034	UNVERIFIED	OPEN-RESIDUAL	no importer-side isolation; withdraw claim; remove unnecessary server module; negative import fails with a specific reason; full output scan
+P2-RES-0035	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0035	UNVERIFIED	OPEN-RESIDUAL	protected article description empty => list card falls back to body first paragraph; require single protected renderer
+P2-RES-0036	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0036	UNVERIFIED	OPEN-RESIDUAL	VNDB remote id traversal writes outside public/vndb-covers; whitelist + real containment
+P2-RES-0037	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0037	UNVERIFIED	OPEN-RESIDUAL	deterministic (key,IV) reuse across versions; standard AEAD + random salt/nonce + reviewed KDF; encrypted exempt from determinism
+P2-RES-0038	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0038	UNVERIFIED	OPEN-RESIDUAL	new-post argv traversal; argv normalization
+P2-RES-0039	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0039	UNVERIFIED	OPEN-RESIDUAL	JSON-LD set:html unescaped </script>; unified safe serialization
+P2-RES-0040	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0040	UNVERIFIED	OPEN-RESIDUAL	Calendar template string into innerHTML; createElement/textContent
+P2-RES-0041	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0041	UNVERIFIED	OPEN-RESIDUAL	TOC heading/href unescaped into innerHTML; escapeHtmlAttr
+P2-RES-0042	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0042	UNVERIFIED	OPEN-RESIDUAL	Memos/external HTML into innerHTML when enabled; single sanitize-html fail-closed
+P2-RES-0043	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0043	UNVERIFIED	OPEN-RESIDUAL	third-party CDN assets lack SRI/strong pin; self-host or pin+SRI
+P2-RES-0044	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0044	UNVERIFIED	OPEN-RESIDUAL	build/client fetches lack timeouts (7 sites); unified timeout/retry ceiling
+P2-RES-0045	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0045	UNVERIFIED	OPEN-RESIDUAL	external responses lack schema validation; minimal field checks
+P2-RES-0046	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0046	UNVERIFIED	OPEN-RESIDUAL	inconsistent failure semantics (degrade vs throw); R6 joint ruling
+P2-RES-0047	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0047	UNVERIFIED	OPEN-RESIDUAL	.gitignore misses .env.local/.env.*; token build-only
+P2-RES-0048	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0048	UNVERIFIED	OPEN-RESIDUAL	MEILI_MASTER_KEY dead declaration; remove
+P2-RES-0049	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0049	UNVERIFIED	OPEN-RESIDUAL	OG loadImageAsArrayBuffer accepts ../; schema + containment
+P2-RES-0050	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0050	UNVERIFIED	OPEN-RESIDUAL	font src / albumId ../ escape; containment
+P2-RES-0051	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0051	UNVERIFIED	OPEN-RESIDUAL	check-doc-links relative link reads outside ROOT; author-local tool boundary
+P2-RES-0052	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0052	UNVERIFIED	OPEN-RESIDUAL	quarantine-bad-posts follows directory symlinks; content tree has no symlinks; build-time check candidate
+P2-RES-0053	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0053	UNVERIFIED	OPEN-RESIDUAL	loader bases fixed; image is string but downstream glob; record as non-defect
+P2-RES-0054	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0054	UNVERIFIED	OPEN-RESIDUAL	analytics x4 / comments x5 default off, zero requests/DOM; keep opt-in
+P2-RES-0055	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0055	UNVERIFIED	OPEN-RESIDUAL	comment ?path= overrides pageKey; server/build validation of pageKey set
+P2-RES-0056	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0056	UNVERIFIED	OPEN-RESIDUAL	referrerPolicy domain list + noopener noreferrer; keep
+P2-RES-0057	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0057	UNVERIFIED	OPEN-RESIDUAL	no private/files/publishConfig; accidental publish uploads whole tree; packing contract + temporary private:true
+P2-RES-0058	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0058	UNVERIFIED	OPEN-RESIDUAL	allowBuilds only esbuild+workerd; double-YAML lockfile; release-age exception
+P2-RES-0059	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0059	UNVERIFIED	OPEN-RESIDUAL	native binaries via lockfile integrity; wrangler in deps; classify by actual import
+P2-RES-0060	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0060	UNVERIFIED	OPEN-RESIDUAL	CI SHA-pin, least privilege, no pull_request_target; deploy tag-pin + upstream guard; tighten
+P2-RES-0061	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0061	UNVERIFIED	OPEN-RESIDUAL	protected album page lacks noindex; one meta tag
+P2-RES-0062	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0062	UNVERIFIED	OPEN-RESIDUAL	137 text + 26 gzip scanned clean except 01; 177 binaries counted only; OG visual NOT_VERIFIED; never claim overall CLEAN
+P2-RES-0063	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0063	UNVERIFIED	NO_FINDING	public metadata shown by policy; encryption covers body+embedded resources only; document
+P2-RES-0064	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0064	UNVERIFIED	NO_FINDING	ciphertext length leak; sessionStorage password; document; XSS controlled by SEC-R11-06
+P2-RES-0065	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0065	UNVERIFIED	OPEN-RESIDUAL	full build no residue; incremental transition NOT_VERIFIED
+P2-RES-0066	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0066	UNVERIFIED	OPEN-RESIDUAL	album urls.txt plaintext in dist; cover outside cipher; _astro bytes fetchable; move manifest into sealed frame
+P2-RES-0067	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0067	UNVERIFIED	OPEN-RESIDUAL	scanner false-PASS family; qualify v3, per-surface positive control, binary counted-only is NOT PASS
+P2-RES-0068	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0068	UNVERIFIED	OPEN-RESIDUAL	author raw HTML passes through; decrypted script re-executes; contract states author trust domain
+P2-RES-0069	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0069	UNVERIFIED	OPEN-RESIDUAL	19 plugins inject hast nodes; mermaid self-contained; keep as contract
+P2-RES-0070	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0070	UNVERIFIED	NO_FINDING	byte determinism vs encryption safety; encrypted artifacts exempt; standard AEAD
+P2-RES-0071	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0071	UNVERIFIED	OPEN-RESIDUAL	noindex polarity in feed/llms; one rule
+P2-RES-0072	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0072	UNVERIFIED	NO_FINDING	encrypted title in llms.txt; degraded title or exclusion; llms-full/mirror always exclude
+P2-RES-0073	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0073	UNVERIFIED	NO_FINDING	default-off preserved; single sanitize on enable
+P2-RES-0074	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0074	UNVERIFIED	OPEN-RESIDUAL	server-module isolation claim withdrawn; remove module; guard as regression
+P2-RES-0075	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0075	UNVERIFIED	OPEN-RESIDUAL	protected list excerpt must not call body fallback
+P2-RES-0076	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0076	UNVERIFIED	OPEN-RESIDUAL	content fallback rewrite forbidden by default; per-entry protection
+P2-RES-0077	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0077	UNVERIFIED	NO_FINDING	prefetch excludes protected; replay carries no decrypted state
+P2-RES-0078	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0078	UNVERIFIED	OPEN-RESIDUAL	config secret boundary; see ICR decision register
+P2-RES-0079	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0079	UNVERIFIED	OPEN-RESIDUAL	protected metadata policy; see register
+P2-RES-0080	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0080	UNVERIFIED	OPEN-RESIDUAL	noindex polarity; see register
+P2-RES-0081	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0081	UNVERIFIED	NO_FINDING	encrypted title in llms; see register
+P2-RES-0082	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0082	UNVERIFIED	OPEN-RESIDUAL	crypto scheme/determinism; see register
+P2-RES-0083	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0083	UNVERIFIED	NO_FINDING	memos sanitization; see register
+P2-RES-0084	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0084	UNVERIFIED	OPEN-RESIDUAL	dev preview visibility; see register
+P2-RES-0085	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0085	UNVERIFIED	OPEN-RESIDUAL	OD-08: robots /_astro/; see register
+P2-RES-0086	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0086	UNVERIFIED	NO_FINDING	E1: closed in frozen text
+P2-RES-0087	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0087	UNVERIFIED	NO_FINDING	E2: closed in frozen text
+P2-RES-0088	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0088	UNVERIFIED	NO_FINDING	E3: closed in frozen text
+P2-RES-0089	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0089	UNVERIFIED	NO_FINDING	E4: closed
+P2-RES-0090	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0090	UNVERIFIED	NO_FINDING	E5: closed
+P2-RES-0091	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0091	UNVERIFIED	NO_FINDING	E6: closed
+P2-RES-0092	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0092	UNVERIFIED	OPEN-RESIDUAL	E7: registered; G1 text frozen
+P2-RES-0093	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0093	UNVERIFIED	OPEN-RESIDUAL	registered; F-81 status deferred
+P2-RES-0094	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0094	UNVERIFIED	OPEN-RESIDUAL	registered; frozen CSV not edited
+P2-RES-0095	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0095	UNVERIFIED	OPEN-RESIDUAL	documentation completion; F-81 deferred
+P2-RES-0096	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0096	UNVERIFIED	OPEN-RESIDUAL	B2: documentation correction
+P2-RES-0097	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0097	UNVERIFIED	OPEN-RESIDUAL	B3: documentation correction
+P2-RES-0098	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0098	UNVERIFIED	OPEN-RESIDUAL	G3-A1/A2/A3; with contract or #9
+P2-RES-0099	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0099	UNVERIFIED	OPEN-RESIDUAL	B5: reproduce then fix; #7
+P2-RES-0100	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0100	UNVERIFIED	OPEN-RESIDUAL	B6: #4 scope decisions
+P2-RES-0101	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0101	UNVERIFIED	OPEN-RESIDUAL	B7: #3 scope decisions
+P2-RES-0102	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0102	UNVERIFIED	OPEN-RESIDUAL	B8: remain unknown
+P2-RES-0103	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0103	UNVERIFIED	OPEN-RESIDUAL	G3-U1: remain unknown
+P2-RES-0104	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0104	UNVERIFIED	OPEN-RESIDUAL	G3-U2: remain unknown
+P2-RES-0105	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0105	UNVERIFIED	OPEN-RESIDUAL	G3-U3: remain unknown
+P2-RES-0106	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0106	UNVERIFIED	OPEN-RESIDUAL	G3-U4: remain unknown
+P2-RES-0107	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0107	UNVERIFIED	OPEN-RESIDUAL	G3-U5: remain unknown
+P2-RES-0108	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0108	UNVERIFIED	OPEN-RESIDUAL	G3-U6: remain unknown
+P2-RES-0109	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0109	UNVERIFIED	OPEN-RESIDUAL	G3-U7: remain unknown
+P2-RES-0110	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0110	UNVERIFIED	OPEN-RESIDUAL	G3-U8: remain unknown
+P2-RES-0111	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0111	UNVERIFIED	OPEN-RESIDUAL	G3-U9: remain unknown
+P2-RES-0112	REA-WP-03	REA-G03	EV-WP03A02-P2-RES-0112	UNVERIFIED	OPEN-RESIDUAL	G3-U10: remain true constraint
+P3	REA-WP-03	REA-G03	EV-WP03A02-RP-0015	UNVERIFIED	UNVERIFIED-PROMPT	0c4c20b758fd015126c27f851979f809e3) | | P3 | CONDITIONAL PASS | [d61b0ace](https://github.com/Skyline-Gazer/Suntory/commit/d61b0ace025b129f4a90ef080081fe5461c8c
+P4	REA-WP-03	REA-G03	EV-WP03A02-RP-0016	UNVERIFIED	UNVERIFIED-PROMPT	f080081fe5461c8ccb5)；最终 PoC 门禁修正待回报 | | P4 | PASS / FREEZE | [3fe0da7a](https://github.com/Skyline-Gazer/Suntory/commit/3fe0da7a3cd96cec4a99e8389fb09b0cf88011ae
+P5	REA-WP-03	REA-G03	EV-WP03A02-RP-0017	UNVERIFIED	UNVERIFIED-PROMPT	7a3cd96cec4a99e8389fb09b0cf88011ae) | | P5 | PASS / FREEZE | [0c4e09d7](https://github.com/Skyline-Gazer/Suntory/commit/0c4e09d7bd9d4fe5ed75ad7dc8e7b0f785a64028
+P6	REA-WP-03	REA-G03	EV-WP03A02-RP-0018	UNVERIFIED	UNVERIFIED-PROMPT	d7bd9d4fe5ed75ad7dc8e7b0f785a64028) | | P6 | PASS / FREEZE | [b5e4a658](https://github.com/Skyline-Gazer/Suntory/commit/b5e4a658d3) | | P7 | CONDITIONAL PASS | 
+P7	REA-WP-03	REA-G03	EV-WP03A02-RP-0019	UNVERIFIED	UNVERIFIED-PROMPT	ne-Gazer/Suntory/commit/b5e4a658d3) | | P7 | CONDITIONAL PASS | [4f90c397](https://github.com/Skyline-Gazer/Suntory/commit/4f90c39778fad34cb6869f8d9504ec9b398d2
+P8	REA-WP-03	REA-G03	EV-WP03A02-RP-0020	UNVERIFIED	UNVERIFIED-PROMPT	398d248d)；仅最终 Reproduction Gate 待回报 | | P8 | PASS / FREEZE | [5456ee8a](https://github.com/Skyline-Gazer/Suntory/commit/5456ee8ae6dfafbb5b7d45cb7e89a8fcc933bf10
+P9	REA-WP-03	REA-G03	EV-WP03A02-RP-0021	UNVERIFIED	UNVERIFIED-PROMPT	8ae6dfafbb5b7d45cb7e89a8fcc933bf10) | | P9 | AWAITING_REPORT | 本次台账未见最终回报 | | P10 | AWAITING_REPORT | 本次台账未见最终回报 | | P11 | AWAITING_REVIEW | D1–D8 Correction 已回
 R2-IMPL:B2-W0-ERRATA	REA-WP-05	REA-G05	EV-WP05-META-00001	FINDING		attempt_ref=none; diff=n/a
 R2-IMPL:B2-W0-FAULT-POC	REA-WP-05	REA-G05	EV-WP05-META-00002	FINDING		attempt_ref=none; diff=n/a
 R2-IMPL:B2-W0-GM-POC	REA-WP-05	REA-G05	EV-WP05-META-00003	FINDING		attempt_ref=none; diff=n/a
@@ -2931,6 +3097,39 @@ RA:0639	REA-WP-06	REA-G06	EV-WP06-T5-00642	FINDING	ASSERTION_GAP	requirement_id=
 RA:0640	REA-WP-06	REA-G06	EV-WP06-T5-00643	FINDING	ASSERTION_GAP	requirement_id=REQ:G04:L5-WP:L5-WP-11A; searched product tests at B; no assertion text supports this requirement
 RA:0641	REA-WP-06	REA-G06	EV-WP06-T5-00644	FINDING	ASSERTION_GAP	requirement_id=REQ:G04:L5-WP:L5-WP-11B; searched product tests at B; no assertion text supports this requirement
 RA:0642	REA-WP-06	REA-G06	EV-WP06-T5-00645	FINDING	ASSERTION_GAP	requirement_id=REQ:G04:L5-WP:L5-WP-11C; searched product tests at B; no assertion text supports this requirement
+RH-01	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0001	UNVERIFIED	OPEN-RESIDUAL	bundled single-language theme emits no redundant locale routes, fallback stubs or runtime JS; compared by output paths/bytes/hashes and JS cost
+RH-02	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0002	UNVERIFIED	OPEN-RESIDUAL	real multilingual Pagefind index, zh/ja tokenization, locale isolation, html lang/dictionary lifecycle across navigation
+RH-03	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0003	UNVERIFIED	OPEN-RESIDUAL	any Astro i18n fallback/rewrite/manual routing/middleware/domains/SSR combination is either tested or documented unsupported
+RH-04	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0004	UNVERIFIED	OPEN-RESIDUAL	editor GUI completion/validation (Astro LS/contentIntellisense, FM CMS, YAML LS) measured, not inferred from JSON Schema
+RH-05	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0005	UNVERIFIED	OPEN-RESIDUAL	clean-machine install of registry deps, npm/pnpm, glibc/musl, real CI/base
+RH-06	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0006	UNVERIFIED	OPEN-RESIDUAL	real host HTTP 301/redirects, base, loops, legacy URL migration; alias stubs carry no body
+RH-07	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0007	UNVERIFIED	OPEN-RESIDUAL	real crawler/index, Search Console, IndexNow/Bing, hreflang interpretation; Hugo translationKey semantics if used
+RH-08	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0008	UNVERIFIED	OPEN-RESIDUAL	content/translation/term identity and URL/slug/alias/GUID independent; rename/delete equivalence; cacheKey excludes password
+RH-09	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0009	UNVERIFIED	OPEN-RESIDUAL	>=300 post multilingual+image scale PoC with staged timings, nine-class invalidation matrix, independent cacheDir
+RH-10	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0010	UNVERIFIED	OPEN-RESIDUAL	manifest truncation, missing copies, concurrent interruption/version change recovery; success-only cache save
+RH-11	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0011	UNVERIFIED	OPEN-RESIDUAL	GitHub runner restore; Cloudflare/Vercel/Netlify/EdgeOne end-to-end cache and delete propagation
+RH-12	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0012	UNVERIFIED	OPEN-RESIDUAL	random widget ids, feed build clock, MDX drift, Pagefind hash paths, locale formats; L1/L2/L3 separate gates
+RH-13	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0013	UNVERIFIED	OPEN-RESIDUAL	encrypted page cache eligibility and key/salt/nonce dependency; no weakening crypto for byte identity
+RH-14	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0014	UNVERIFIED	OPEN-RESIDUAL	one shared content model and per-surface eligibility for draft/scheduled/expired/unlisted/noindex/password across HTML/lists/taxonomy/search/feeds/sitemap/LLM/OG/JSON-LD
+RH-15	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0015	UNVERIFIED	OPEN-RESIDUAL	robots /_astro/ and query disallow base-aware, render assets preserved; real browser/crawl rendering
+RH-16	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0016	UNVERIFIED	OPEN-RESIDUAL	validator fails closed; assertions require fixtures; cross-file duplicate detection; unreadable/missing = INCOMPLETE/FAIL
+RH-17	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0017	UNVERIFIED	OPEN-RESIDUAL	XSD/W3C schema, real readers and MIME/HTTP, JSON-LD external validators
+RH-18	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0018	UNVERIFIED	OPEN-RESIDUAL	one content root/data boundary, config root/override/migration/schema single source, real tarball both managers, upgrade/rollback zero overwrite
+RH-19	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0019	UNVERIFIED	OPEN-RESIDUAL	real agent/llms-full consumer, MDX, deploy MIME/Link, 10k segmentation, no silent truncation, final locale URLs
+RH-20	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0020	UNVERIFIED	OPEN-RESIDUAL	attachment native gap; copy path escape/collision/protected leak/performance; relative images differ from attachments
+RH-21	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0021	UNVERIFIED	OPEN-RESIDUAL	pnpm parity, Windows dev restart, multi-locale config, full 450-key migration, secret redaction; public/server boundary
+RH-22	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0022	UNVERIFIED	OPEN-RESIDUAL	duplicate slug fail-fast with both paths; unknown-key and missing-root diagnostics; empty site distinction; negative fixtures in packed consumer
+RH-23	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0023	UNVERIFIED	OPEN-RESIDUAL	configurable subpath with consistent links/assets/search/feed/sitemap/LLM URLs; GH Pages workflow; root/subpath tests
+RH-24	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0024	UNVERIFIED	OPEN-RESIDUAL	clean packed target npm+pnpm, pinned Node/Astro/lockfile, install/build/check/preview/CI; prior-art not target defect
+RH-25	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0025	UNVERIFIED	OPEN-RESIDUAL	exact/compatible/major upgrade and rollback; lockfile restore; hash all user files; dependency/peer/dev split; migration mapping
+RH-26	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0026	UNVERIFIED	OPEN-RESIDUAL	canonical 9df2a1a is the mandatory baseline; old-tree results prior-art only; recheck #742/B5
+RH-27	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0027	UNVERIFIED	OPEN-RESIDUAL	ClientRouter root-state replay, listener growth, guard lifecycle, observer/timer cleanup, scroll/history/taxonomy restore, island/optional feature parity on canonical
+RH-28	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0028	UNVERIFIED	OPEN-RESIDUAL	WebKit/Safari, Firefox, real device/screen reader, keyboard focus, reduced motion, long-run memory, CWV, immutable cache
+RH-29	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0029	UNVERIFIED	OPEN-RESIDUAL	confirmed findings SEC-R11-01/02/03/04/12/13/15 have owner-reviewed remediation or scope disposition plus targeted regression
+RH-30	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0030	UNVERIFIED	OPEN-RESIDUAL	static findings with conditions; assess retained features; verify or explicitly disposition
+RH-31	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0031	UNVERIFIED	OPEN-RESIDUAL	scanner baseline exit 3/acceptance 1; coverage accounting; six cross-R surface conflicts; approved eligibility and containment; negative tests
+RH-32	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0032	UNVERIFIED	OPEN-RESIDUAL	reject unsafe reuse; compare mature AEAD/KDF; security over determinism; historical harness disclosure Owner decision
+RH-33	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0033	UNVERIFIED	OPEN-RESIDUAL	harness: private staging/containment; hashes before fixture restore; fail-closed scans; real dev restart assertion; server-module import negative test
 RUN:46264206804	REA-WP-07	REA-G07	EV-WP07-E2-00592	UNVERIFIED		{"artifact_total_count": 0, "artifacts_http_status": 200, "artifacts_json_sha256": "cf9aab5f56815f2d460071d44b89e551e254d9c6b41a31d973e77a75a13c329f", "attempt": 1, "conclusion": "cancelled", "created_at": "2026-11-29T12:48:47Z", "criterion_tree": "NOT_APPLICABLE", "event": "push", "g06_disposition_row": "NONE", "head_sha": "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771", "lineage_ancestor_of_B": true, "log_available": true, "log_sha256": "82f1eb6325283ce85a06fc7beb33854fe1ca62e1516b66fbbed0f7c7a20ad
 RUN:47287528967	REA-WP-07	REA-G07	EV-WP07-E2-00626	UNVERIFIED		{"artifact_total_count": 0, "artifacts_http_status": 200, "artifacts_json_sha256": "cf9aab5f56815f2d460071d44b89e551e254d9c6b41a31d973e77a75a13c329f", "attempt": 1, "conclusion": "cancelled", "created_at": "2026-12-04T07:13:52Z", "criterion_tree": "NOT_APPLICABLE", "event": "pull_request", "g06_disposition_row": "NONE", "head_sha": "369a2730a704354e1bf2fb27197dfc1bbfb8c8fe", "lineage_ancestor_of_B": false, "log_available": true, "log_sha256": "c481bce8fa99290d5c0c402f0a399d25027ef1871bb01cc59629
 RUN:47288445750	REA-WP-07	REA-G07	EV-WP07-E2-00633	UNVERIFIED		{"artifact_total_count": 0, "artifacts_http_status": 200, "artifacts_json_sha256": "cf9aab5f56815f2d460071d44b89e551e254d9c6b41a31d973e77a75a13c329f", "attempt": 1, "conclusion": "cancelled", "created_at": "2026-12-04T07:20:46Z", "criterion_tree": "NOT_APPLICABLE", "event": "pull_request", "g06_disposition_row": "NONE", "head_sha": "600afde6ff0915ba71055ec14bddca31d1e7df70", "lineage_ancestor_of_B": false, "log_available": true, "log_sha256": "527cc4641ba7b487fc28ee2e5cce29d2e08471d72065da9fbb84
@@ -2956,6 +3155,18 @@ RUN:47850338532	REA-WP-07	REA-G07	EV-WP07-E2-00789	UNVERIFIED		{"artifact_total_
 RUN:47900495413	REA-WP-07	REA-G07	EV-WP07-E2-00799	UNVERIFIED		{"artifact_total_count": 0, "artifacts_http_status": 200, "artifacts_json_sha256": "cf9aab5f56815f2d460071d44b89e551e254d9c6b41a31d973e77a75a13c329f", "attempt": 1, "conclusion": "startup_failure", "created_at": "2026-12-07T19:25:46Z", "criterion_tree": "NOT_APPLICABLE", "event": "dynamic", "g06_disposition_row": "NONE", "head_sha": "4b9519372c18311b7a09ed38feff980aeff5d714", "lineage_ancestor_of_B": true, "log_available": "VERIFIED_UNAVAILABLE(404)", "log_sha256": "VERIFIED_UNAVAILABLE(404)", "
 RUN:48031239194	REA-WP-07	REA-G07	EV-WP07-E2-00849	UNVERIFIED		{"artifact_total_count": 0, "artifacts_http_status": 200, "artifacts_json_sha256": "cf9aab5f56815f2d460071d44b89e551e254d9c6b41a31d973e77a75a13c329f", "attempt": 1, "conclusion": "failure", "created_at": "2026-12-08T09:37:02Z", "criterion_tree": "NOT_APPLICABLE", "event": "pull_request", "g06_disposition_row": "NONE", "head_sha": "5afa59dd797a6171ba78e5751266a3653e5b08e1", "lineage_ancestor_of_B": true, "log_available": true, "log_sha256": "d73dd90c54d16ac9381401bccf5d7b9c563e27443eed523f9da1646
 RUN:48086599243	REA-WP-07	REA-G07	EV-WP07-E2-00886	UNVERIFIED		{"artifact_total_count": 0, "artifacts_http_status": 200, "artifacts_json_sha256": "cf9aab5f56815f2d460071d44b89e551e254d9c6b41a31d973e77a75a13c329f", "attempt": 1, "conclusion": "failure", "created_at": "2026-12-08T14:52:26Z", "criterion_tree": "NOT_APPLICABLE", "event": "pull_request", "g06_disposition_row": "NONE", "head_sha": "22bbcc63b419e7e8a6a901f526f3848f4cbf7310", "lineage_ancestor_of_B": false, "log_available": true, "log_sha256": "901a1c1f41ef38df134769f3c271f4cc9bfe72a9127557ef30d1a4
+SEC-R11-01	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0034	UNVERIFIED	OPEN-RESIDUAL	protected article description empty => list card falls back to body first paragraph; require single protected renderer
+SEC-R11-02	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0035	UNVERIFIED	OPEN-RESIDUAL	VNDB remote id traversal writes outside public/vndb-covers; whitelist + real containment
+SEC-R11-03	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0036	UNVERIFIED	OPEN-RESIDUAL	deterministic (key,IV) reuse across versions; standard AEAD + random salt/nonce + reviewed KDF; encrypted exempt from determinism
+SEC-R11-04	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0037	UNVERIFIED	OPEN-RESIDUAL	new-post argv traversal; argv normalization
+SEC-R11-06	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0038	UNVERIFIED	OPEN-RESIDUAL	Memos/external HTML into innerHTML when enabled; single sanitize-html fail-closed
+SEC-R11-07	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0039	UNVERIFIED	OPEN-RESIDUAL	third-party CDN assets lack SRI/strong pin; self-host or pin+SRI
+SEC-R11-08	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0040	UNVERIFIED	OPEN-RESIDUAL	build/client fetches lack timeouts (7 sites); unified timeout/retry ceiling
+SEC-R11-11	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0041	UNVERIFIED	OPEN-RESIDUAL	analytics x4 / comments x5 default off, zero requests/DOM; keep opt-in
+SEC-R11-12	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0042	UNVERIFIED	OPEN-RESIDUAL	no private/files/publishConfig; accidental publish uploads whole tree; packing contract + temporary private:true
+SEC-R11-13	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0043	UNVERIFIED	OPEN-RESIDUAL	protected album page lacks noindex; one meta tag
+SEC-R11-15	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0044	UNVERIFIED	OPEN-RESIDUAL	album urls.txt plaintext in dist; cover outside cipher; _astro bytes fetchable; move manifest into sealed frame
+SEC-R11-16	REA-WP-03	REA-G03	EV-WP03A02-HANDOFF-0045	UNVERIFIED	OPEN-RESIDUAL	scanner false-PASS family; qualify v3, per-surface positive control, binary counted-only is NOT PASS
 TC:0006	REA-WP-06	REA-G06	EV-WP06-T1-00003	FINDING	WEAKENED	name=relative, encoded and nested links resolve; disposition=WEAKENED; invocation=local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only); anchor_ok=True
 TC:0007	REA-WP-06	REA-G06	EV-WP06-T1-00004	FINDING	WEAKENED	name=missing target is reported; disposition=WEAKENED; invocation=local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only); anchor_ok=True
 TC:0008	REA-WP-06	REA-G06	EV-WP06-T1-00005	FINDING	WEAKENED	name=anchors are validated in the target document; disposition=WEAKENED; invocation=local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only); anchor_ok=True

@@ -12,6 +12,32 @@ import tempfile
 SCRIPT_DIR = os.path.dirname(__file__)
 AUDIT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
 
+SANDBOX_PATHS = [
+	"consolidated",
+	"compliance-seal.json",
+	"report.md",
+	"remediation-plan.md",
+	"delta-register.jsonl",
+	"post-cutoff-delta-register.jsonl",
+	"README.md",
+	"wp-10/manifest.json",
+	"wp-10/evidence.jsonl",
+	"wp-10/report.md",
+]
+
+
+def new_sandbox(parent: str, name: str) -> str:
+	work = os.path.join(parent, name)
+	for rel in SANDBOX_PATHS:
+		src = os.path.join(AUDIT_ROOT, rel)
+		dst = os.path.join(work, rel)
+		if os.path.isdir(src):
+			shutil.copytree(src, dst, dirs_exist_ok=True)
+		elif os.path.isfile(src):
+			os.makedirs(os.path.dirname(dst), exist_ok=True)
+			shutil.copy2(src, dst)
+	return work
+
 
 def record(
 	results: list[dict],
@@ -41,8 +67,7 @@ def main() -> int:
 
 	results: list[dict] = []
 	with tempfile.TemporaryDirectory() as td:
-		work = os.path.join(td, "w_criteria_tsv")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_criteria_tsv")
 		cp = os.path.join(work, "consolidated/criteria-evidence-index.tsv")
 		clines = open(cp, encoding="utf-8").readlines()
 		if len(clines) > 1:
@@ -55,8 +80,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_findings_tsv")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_findings_tsv")
 		fpath = os.path.join(work, "consolidated/findings-index.tsv")
 		lines = open(fpath, encoding="utf-8").readlines()
 		if len(lines) > 1:
@@ -72,8 +96,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_coverage_tsv")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_coverage_tsv")
 		covp = os.path.join(work, "consolidated/coverage-table.tsv")
 		covlines = open(covp, encoding="utf-8").readlines()
 		if len(covlines) > 1:
@@ -86,8 +109,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_gate_tsv")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_gate_tsv")
 		gpath = os.path.join(work, "consolidated/gate-index.tsv")
 		glines = open(gpath, encoding="utf-8").readlines()
 		if len(glines) > 1:
@@ -100,8 +122,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_no_findings")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_no_findings")
 		os.remove(os.path.join(work, "consolidated/findings-index.tsv"))
 		record(
 			results,
@@ -110,8 +131,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_no_criteria")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_no_criteria")
 		os.remove(os.path.join(work, "consolidated/criteria-evidence-index.tsv"))
 		record(
 			results,
@@ -120,8 +140,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_cov")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_cov")
 		cov4 = os.path.join(work, "consolidated/coverage-table.tsv")
 		clines = open(cov4, encoding="utf-8").readlines()
 		clines = [clines[0]] + [ln for ln in clines[1:] if not ln.startswith("REA-WP-01\t")]
@@ -133,8 +152,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_delta_dup")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_delta_dup")
 		dpath = os.path.join(work, "delta-register.jsonl")
 		dlines = open(dpath, encoding="utf-8").readlines()
 		if dlines:
@@ -146,8 +164,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_find_row")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_find_row")
 		fpath = os.path.join(work, "consolidated/findings-index.tsv")
 		lines = open(fpath, encoding="utf-8").readlines()
 		if len(lines) > 2:
@@ -159,8 +176,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_gate_rows")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_gate_rows")
 		gpath = os.path.join(work, "consolidated/gate-index.tsv")
 		glines = open(gpath, encoding="utf-8").readlines()
 		if len(glines) > 2:
@@ -172,8 +188,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_gate_path")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_gate_path")
 		gpath = os.path.join(work, "consolidated/gate-index.tsv")
 		glines = open(gpath, encoding="utf-8").readlines()
 		if len(glines) > 1:
@@ -188,8 +203,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_no_seal")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_no_seal")
 		os.remove(os.path.join(work, "compliance-seal.json"))
 		record(
 			results,
@@ -198,8 +212,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_no_manifest")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_no_manifest")
 		os.remove(os.path.join(work, "wp-10/manifest.json"))
 		record(
 			results,
@@ -208,8 +221,7 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
-		work = os.path.join(td, "w_audit_only")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_audit_only")
 		record(
 			results,
 			control="inject_product_path_diff",
@@ -222,8 +234,16 @@ def main() -> int:
 			),
 		)
 
-		work = os.path.join(td, "w_fake_sha")
-		shutil.copytree(AUDIT_ROOT, work)
+		work = new_sandbox(td, "w_seal_digest")
+		os.remove(os.path.join(work, "README.md"))
+		record(
+			results,
+			control="remove_sealed_readme",
+			expect_check="seal_digest_match",
+			res=validate_tree(work, args.git_commit, require_handoff=False),
+		)
+
+		work = new_sandbox(td, "w_fake_sha")
 		rpath = os.path.join(work, "report.md")
 		rbody = open(rpath, encoding="utf-8").read()
 		fake = "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef"

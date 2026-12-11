@@ -8,8 +8,8 @@
     },
     {
       "gate": "G02",
-      "path": "docs/audit/retrospective-2026-12/wp-02/qa-receipt.json",
-      "receipt_commit": "51d088fcc3dec8c87eda8b279c9058b78dfaa02e",
+      "path": "docs/audit/retrospective-2026-12/wp-02/attempt-04/qa-receipt.json",
+      "receipt_commit": "62f8e318e3831bc37795073829d5b6193f72c145",
       "wp": "02"
     },
     {
@@ -60,21 +60,80 @@
   "audit_wp": "REA-WP-10",
   "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
   "consolidated_artifact_sha256": {
-    "README.md": "63893fdf5858b0d78969091e786ff729950c525e494a4d99feb742fd2288c563",
+    "README.md": "8a50d067eea553dc20ea6b1b3f59c77d27695f06b1181a936960edd0150c6c43",
     "consolidated/coverage-table.tsv": "c73be309b848a7ad2e4f28aa44cd31b1c95107a92f58c89ac392a1dfa5a4d3cb",
-    "consolidated/criteria-evidence-index.tsv": "40c95cbcbb374388040b63a65877a5a36041071bbd1d44b2639403035261eec2",
-    "consolidated/findings-index.tsv": "675f65d6c9bbb9ff1bc8d778c3fdb9be9a621413cd76d9520a253bd9cf78020d",
-    "consolidated/gate-index.tsv": "6c20dc757b36e62b10781ceaebd70edbdae5039fc65e9831f1a7e13a5b2c172f",
-    "delta-register.jsonl": "be3100fcd4d41e96101c171571880c9ac81a2586ae2aeec8101e9c3c82ad727a",
-    "post-cutoff-delta-register.jsonl": "ad935740e96ba1bf8d5d878c6a4fb22d42555e3b4782bcc136d6e685a3552504",
-    "remediation-plan.md": "240b2055aa017b97c966411fbc67606ae0a6049991a8316a67b864cc5631c79a",
-    "report.md": "d0f0bb49ecb348c183952ed9bd27b0c2a87e12182bcd48e3162d40efc4199cc7"
+    "consolidated/criteria-evidence-index.tsv": "cb17b62239871210bdd50983e9323ded58cd9c23972a22fb18f9768770c4f9c6",
+    "consolidated/findings-index.tsv": "07ce4a0f4d84cf8c2b79621da689ddafe7cf47cf2130d6ac351279f0d33e32db",
+    "consolidated/gate-index.tsv": "02007d5820fca6999368ccb3fb44d218b62186490f2eed6a7034d653af9a994b",
+    "delta-register.jsonl": "b9009270960ba2ef4413c1fbec6298fac24fd4bd8795fcd515e6fa37c2f5b351",
+    "post-cutoff-delta-register.jsonl": "40d882ad0c69e50878d3a79a10b0b59397763a5101a3f9811519cac96e6e8203",
+    "remediation-plan.md": "ea8e5623989d4964198c1752fbbf2e4f99854fc165a826fa5723b625ca88889e",
+    "report.md": "e41951bb3b37599c86941ceeca9c0a18a13134a6435b6d32790685abc26463e8"
   },
   "cutoff_utc": "2026-12-08T14:56:40Z",
+  "frozen_denominator_and_dispositions": {
+    "denominator_semantics": {
+      "auxiliary_evidence_items": 29,
+      "completed_ids": 10017,
+      "frozen_assigned_ids": 10017,
+      "note": "Assigned IDs, auxiliary items and process evidence are reported separately; no final total is hardcoded. 9623 Attempt-01 assigned IDs + 394 PR conversation comments = 10017 assigned IDs.",
+      "process_evidence_items": 18,
+      "total_effective_evidence_rows": 10064
+    },
+    "dwp01_a2_0003_assignment": "fulfilled via union wp-01/evidence.jsonl + wp-01/attempt-02/evidence.jsonl and corrected denominator_semantics in this seal",
+    "frozen_denominator": {
+      "attempt01_evidence_rows": 9652,
+      "attempt02_evidence_rows": 412,
+      "auxiliary_evidence_items": 29,
+      "completed_source_ids": {
+        "CI_runs": 326,
+        "DOC_paths": 3276,
+        "GIT_commits": 3309,
+        "GIT_refs": 269,
+        "ISSUE_records": 600,
+        "PR_conversation_comments": 394,
+        "PR_records": 1843
+      },
+      "completed_total": 10017,
+      "disposition_counts": {
+        "FAIL": 20,
+        "NOT_APPLICABLE": 9,
+        "UNVERIFIED": 29,
+        "VERIFIED_STATIC": 10006
+      },
+      "frozen_assigned_source_ids": {
+        "CI_runs": 326,
+        "DOC_paths": 3276,
+        "GIT_commits": 3309,
+        "GIT_refs": 269,
+        "ISSUE_records": 600,
+        "PR_conversation_comments": 394,
+        "PR_records": 1843
+      },
+      "frozen_assigned_total": 10017,
+      "non_pass_rows_reconciled": 57,
+      "note": "All values recomputed from records; no final total hardcoded. Assigned IDs exclude auxiliary (LOC/EXC) and process evidence.",
+      "process_evidence_items": 18,
+      "total_effective_evidence_rows": 10064,
+      "unresolved_coverage_gaps": 0
+    },
+    "wp01_effective_evidence_dispositions": {
+      "FAIL": 20,
+      "NOT_APPLICABLE": 9,
+      "UNVERIFIED": 29,
+      "VERIFIED_STATIC": 10006
+    }
+  },
+  "isolation": {
+    "admission_path_count": 2272,
+    "count_command": "git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd | grep -vc '^docs/audit/retrospective-2026-12/wp-10/handoff-commit.json$'",
+    "path_count": 2296,
+    "worktree_audit_only": true
+  },
   "partition": {
     "g08_ids": 115,
     "g09_ids": 34,
     "overlap_count": 0
   },
-  "seal_version": "1.0.0"
+  "seal_version": "2.0.0"
 }

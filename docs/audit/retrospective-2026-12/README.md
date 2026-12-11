@@ -15,7 +15,7 @@ python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-hand
 | WP | Gate | Verdict | Receipt commit | Path |
 |---|---|---|---|---|
 | REA-WP-01 | REA-G01 | PASS_WITH_LIMITATIONS | `821baea5a207` | `docs/audit/retrospective-2026-12/wp-01/attempt-02/qa-receipt-v2.json` |
-| REA-WP-02 | REA-G02 | PASS_WITH_LIMITATIONS | `51d088fcc3de` | `docs/audit/retrospective-2026-12/wp-02/qa-receipt.json` |
+| REA-WP-02 | REA-G02 | PASS | `62f8e318e383` | `docs/audit/retrospective-2026-12/wp-02/attempt-04/qa-receipt.json` |
 | REA-WP-03 | REA-G03 | PASS_WITH_LIMITATIONS | `6de9a1df2ee5` | `docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json` |
 | REA-WP-04 | REA-G04 | PASS_WITH_LIMITATIONS | `08b55414c3e1` | `docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json` |
 | REA-WP-05 | REA-G05 | PASS_WITH_LIMITATIONS | `da78453a970b` | `docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json` |
