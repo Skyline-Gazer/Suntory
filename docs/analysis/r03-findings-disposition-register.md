@@ -38,7 +38,7 @@ Verification: `docs/reports/r03-register-mapping-verify.json` (`invented_GATE-L5
 
 47 rows had bare paths; all pinned in remediation r2 (`docs/reports/r03-evidence-ref-anchoring.json`):
 
-- `docs/_meta/manifest.json` → `393c750da609847d5c7702b9426d40ce5e923615:docs/_meta/manifest.json` (2 rows).
+- `docs/_meta/manifest.json` → `34116baae345c03fba592c8f07a4c1c43eb64fcb:docs/_meta/manifest.json` (2 rows; R02 tip — path absent at `393c750da`).
 - `03-first-stage-coding-packages.md` → `75e2350a23ff10fd765d4845882fe490d080a7d6:…` (45 rows).
 
 **G-R03-NON-WP-EDIT (remediation r2):** `R03G-WP05-COMMIT` and `R03G-WP05-PATH` are commit/path delta bookkeeping, not fold targets.

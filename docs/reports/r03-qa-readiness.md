@@ -29,6 +29,7 @@ Prior register artifact (historical, pre-Delta mapping): commit `38d49832625cbbd
 
 ```sh
 bash docs/reports/r03-coverage-verify.sh
+python3 docs/reports/r03-evidence-ref-verify.py --fail-on-unresolved
 ```
 
 ## Checks

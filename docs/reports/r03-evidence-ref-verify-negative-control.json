@@ -1,0 +1,20 @@
+{
+  "register": "docs/reports/fixtures/register-evidence-ref-negative.jsonl",
+  "total_evidence_refs_scanned": 2,
+  "git_cat_file_refs": 2,
+  "command_note_refs": 0,
+  "resolved_git_paths": 1,
+  "unresolved_git_paths": 1,
+  "failures": [
+    {
+      "finding_id": "NEGATIVE-CONTROL",
+      "ref": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef:docs/this-path-does-not-exist-negative-control.md",
+      "sha": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+      "path": "docs/this-path-does-not-exist-negative-control.md",
+      "resolved": false,
+      "verification_class": "GIT_CAT_FILE",
+      "error": "fatal: path 'docs/this-path-does-not-exist-negative-control.md' does not exist in 'deadbeefdeadbeefdeadbeefdeadbeefdeadbeef'"
+    }
+  ],
+  "exit_code": 1
+}

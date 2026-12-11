@@ -16,7 +16,7 @@ SPEC_SHA = "75e2350a23ff10fd765d4845882fe490d080a7d6"
 SPEC_PKG = (
     "docs/specs/2026-12-06-l5-implementation-readiness/03-first-stage-coding-packages.md"
 )
-MANIFEST_SHA = "393c750da609847d5c7702b9426d40ce5e923615"
+MANIFEST_SHA = "34116baae345c03fba592c8f07a4c1c43eb64fcb"
 
 SHA_PREFIX = re.compile(r"^[0-9a-f]{7,40}:")
 
