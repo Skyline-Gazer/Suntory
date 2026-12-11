@@ -485,7 +485,7 @@ Each WP records the acceptance receipt, correction-register delta (if any), git 
 
 ## 8. Isolation and audit-only diff
 
-- Delivered audit tree (HEAD vs baseline B): `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd HEAD | grep -vc '^docs/audit/retrospective-2026-12/wp-10/handoff-commit.json$'` → **2297** paths; audit-tree-only=True.
+- Delivered audit tree (HEAD vs baseline B): `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd HEAD | grep -vc '^docs/audit/retrospective-2026-12/wp-10/handoff-commit.json$'` → **2298** paths; audit-tree-only=True.
 - G10 producer commit (**P2**) and handoff binding (**Z**) are pinned in `wp-10/handoff-commit.json` (`producer_output_commit`; Z is the commit that adds that file). Verify pins with `git ls-remote origin refs/heads/audit/rea-2026-12` — do not rely on SHAs embedded in this report for isolation (§8 intentionally cites only fixed audit anchors below).
 - Upstream admission scope: `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd 0e3bdd62b4285af19910cf9df24f8d92f40c68b3` → **2272** paths (stops at admission tip; excludes WP-10 producer commits).
 - Producer work lives under `docs/audit/retrospective-2026-12/`.
