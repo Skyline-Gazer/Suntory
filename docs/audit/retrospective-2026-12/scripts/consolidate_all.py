@@ -871,7 +871,7 @@ def build_report(
 			"",
 			"## 8. Isolation and audit-only diff",
 			"",
-			f"- Delivered audit tree (working tree vs baseline B): "
+			f"- Delivered audit tree (HEAD vs baseline B): "
 			f"`{diff_info['worktree_count_cmd']}` → **{diff_info['worktree_path_count']}** paths; "
 			f"audit-tree-only={diff_info['worktree_audit_only']}.",
 			"- G10 producer commit (**P2**) and handoff binding (**Z**) are pinned in `wp-10/handoff-commit.json` "
