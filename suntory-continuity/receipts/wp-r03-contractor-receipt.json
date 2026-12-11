@@ -7,13 +7,51 @@
   "audit_and_analysis_parent": "34116baae345c03fba592c8f07a4c1c43eb64fcb",
   "product_dev_commit": "c8b3c13495d969da621df49d4135c0ec080cb7b3",
   "product_dev_tree": "7d226053cf518270ccd88b937584f142dbe6d09b",
+  "register_sha256": {
+    "docs/analysis/r03-findings-disposition-register.jsonl": "243d82ebef3f44756c2de6c10d1c670f7dbcec29ba21ad975eb3e3fd9be19cde",
+    "docs/analysis/r03-findings-disposition-register.md": "85efae96be0b29e94adb9e7d1e1285d0331742278bbae8c71bb096d8a3636dd2",
+    "docs/analysis/r03-current-validity-analysis.md": "385de9f92fae2aeab3c0397276cbc53037d09f460042fa946e1f5d4c91397d85",
+    "docs/plans/r03-roadmap-adjustment-proposal.md": "e7d6699a5af3035e14129c6790ef2654534739652a6a99312d6c9eba8dba872d"
+  },
+  "coverage_commands": [
+    "bash docs/reports/r03-coverage-verify.sh",
+    "wc -l docs/analysis/r03-findings-disposition-register.jsonl",
+    "git show 94cd3b0ce:docs/audit/retrospective-2026-12/consolidated/findings-index.tsv | tail -n +2 | wc -l"
+  ],
+  "coverage_observed": {
+    "findings": 3182,
+    "criteria": 27428,
+    "gates": 9,
+    "delta_ids": 25,
+    "register_rows": 3182
+  },
+  "environment": {
+    "devbox_disk_root_status": "OK",
+    "devbox_disk_tmp_level": "WARN",
+    "cwd": "/home/ian/orca/workspaces/Suntory/r03-roadmap",
+    "TMPDIR": "unset"
+  },
   "deliverables": {
     "register_jsonl": "docs/analysis/r03-findings-disposition-register.jsonl",
     "register_md": "docs/analysis/r03-findings-disposition-register.md",
     "validity_md": "docs/analysis/r03-current-validity-analysis.md",
     "roadmap_proposal_md": "docs/plans/r03-roadmap-adjustment-proposal.md",
     "negative_controls": "docs/reports/r03-negative-controls.json",
-    "qa_readiness": "docs/reports/r03-qa-readiness.md"
+    "qa_readiness": "docs/reports/r03-qa-readiness.md",
+    "coverage_verify_sh": "docs/reports/r03-coverage-verify.sh"
   },
-  "generated_at": "2026-12-11T11:36:58.381338+00:00"
+  "negative_controls": {
+    "NC-01_nonexistent_finding": "FAIL_BY_PREDICATE (fixture FINDING-DOES-NOT-EXIST not in index)",
+    "NC-02_missing_from_register": "FAIL_BY_PREDICATE (fixture omitted id not in register)",
+    "NC-03_duplicate_register": "PASS on delivered register (3182 unique ids)",
+    "NC-04_invalid_fold_wp": "FAIL_BY_PREDICATE (L5-WP-999 not in inventory)",
+    "NC-05_false_resolved": "FAIL_BY_PREDICATE (G08:func:0003 classified FOLD not RESOLVED while demo URL present on dev)",
+    "NC-06_wp_without_gate": "FAIL_BY_PREDICATE (hypothetical WP missing gate)"
+  },
+  "not_verified": [
+    "SR-COMMIT-50 and SR-PATH-30 sampled subgroups not executed in this contractor run (marked NOT_VERIFIED in validity doc)",
+    "workspace-binding.v1.json sha256 not re-read (path absent in this worktree at 34116baae)",
+    "live GitHub open issues list not re-fetched (D4 uses manifest + frozen findings PR references)"
+  ],
+  "generated_at": "2026-12-11T19:40:00+08:00"
 }
