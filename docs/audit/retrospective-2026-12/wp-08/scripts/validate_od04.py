@@ -32,7 +32,7 @@ def validate_od04(root: str, git_commit: str, res: dict, *, fail, ok) -> None:
 		lr = row.get("line_range") or ""
 		if lr and not ep:
 			fail(res, "product_line_range_valid", f"{cid} line_range without evidence_path")
-		if ep.startswith(("src/", "scripts/", "package.json")):
+		if ep.startswith(("src/", "scripts/", "package.json", ".github/")) or ep in ("LICENSE",):
 			exists = product_path_exists(ep)
 			absence_claim = (
 				"absent" in row.get("observed", "").lower()

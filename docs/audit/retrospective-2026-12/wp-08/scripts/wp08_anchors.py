@@ -73,8 +73,20 @@ def hint_to_product_path(hint: str, feature_id: str = "") -> str:
 		return "src/pages/categories/index.astro"
 	if feature_id == "F-51":
 		return "src/pages/projects/index.astro"
+	if feature_id == "F-13" or anchor == "navBarSearchConfig":
+		if product_path_exists("src/config/navBarConfig.ts"):
+			return "src/config/navBarConfig.ts"
+	if anchor == "LICENSE":
+		if product_path_exists("LICENSE"):
+			return "LICENSE"
+	if anchor == "build.yml":
+		if product_path_exists(".github/workflows/build.yml"):
+			return ".github/workflows/build.yml"
 	if anchor in ("astro.config.mjs", "package.json"):
 		return anchor
+	if anchor.startswith(".github/"):
+		if product_path_exists(anchor):
+			return anchor
 	if anchor.startswith(("src/", "scripts/")):
 		return anchor
 	if anchor.startswith(("posts/", "api/", "projects/")):
