@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WP-R03 Delta: add acceptance_gate_ref and correct Stage-2 admission semantics."""
+"""Superseded by r03-delta-remediation-r2-apply.py (do not re-run on current register)."""
 from __future__ import annotations
 
 import json

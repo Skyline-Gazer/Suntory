@@ -22,21 +22,23 @@
 
 ## 13-WP status reconciliation
 
+**Common Wave 1A QA anchor (WP-01/02/04/05/07/08/09):** frozen L5 package Independent QA criteria — `75e2350a:docs/specs/2026-12-06-l5-implementation-readiness/03-first-stage-coding-packages.md` § each WP; merge receipt = GitHub PR merge commit on `dev`; Stage-1 integration record — Issue #15 comment `7514999735`.
+
 | WP | PR | Merge SHA | Ancestor of dev? | QA / receipt anchor | Owner acceptance | Residual product contract | Effective authority |
 | --- | ---: | --- | --- | --- | --- | --- | --- |
-| L5-WP-01 | #100 | `edd5bc9450c1d1b0e11c83b245653d544eff32cd` | YES | REA WP-05 matrices @ `1fd95159a` (manifest `independent_qa`); per-PR CI on merge | Wave 1A `#15` `7507202524`; Stage-1 closeout `#15` `7514999735` | SEC-R11 folds → residual hardening in register; not re-dispatch | Merged + Stage-1 closeout |
-| L5-WP-02 | #99 | `336dbe1a0c0f144196e6d2154b938433866f23c2` | YES | same pattern | same | PlantUML default-OFF delivered | Merged |
-| L5-WP-03 | #98 | `a17ef58c972e53b9cedcddcc2b7571f000f5d613` | YES | same | same | **`siteConfig.ts` out of WP-03 scope** — demo identity residual (B1) | Merged; demo identity Owner-tracked |
-| L5-WP-04 | #101 | `3703835200d38fa0a8effd24f86adeb4069f716f` | YES | same | same | BASE_URL / robots delivered | Merged |
-| L5-WP-05 | #104 | `3fdbd34550ce35e64e556d80853fe2bd0a6d9113` | YES | same | `#6` comment `7484921967` (minimal placeholder amendment) | Asset provenance landed; full Issue #6 gate still open for distribution | Merged implementation; #6 acceptance separate |
-| L5-WP-06 | #102 | `47f6d13d09d8b72e9189b10c986b1c47195fbcd0` | YES | REA WP-06 `qa-receipt.json` @ `94cd3b0ce` | Stage-1 closeout | Harness + assertion gaps (`G09:D*` infra); not green-field WP-06 | Merged harness; residual QA gaps |
-| L5-WP-07 | #108 | `176e57366326a350e092e8383aaf2ada5463c278` | YES | same | Stage-1 closeout | Gallery removal delivered | Merged |
-| L5-WP-08 | #109 | `641ad5148bc3d989135639007a0c3daf783537e2` | YES | same | Stage-1 closeout | Trim delivered | Merged |
-| L5-WP-09 | #110 | `8ca5e4d44c5737230a3d221532dd9b18b76cb9b7` | YES | same | Stage-1 closeout | Decorative removal delivered | Merged |
-| L5-WP-10 | #111 | `a0babe4ad812cf56bb3e6237aa152c8657ec91c1` | YES | REA WP-10 receipts @ `94cd3b0ce` | Stage-1 closeout | F-34 encryption removed; `PublicationSurfaces.spec.ts` replaces encrypted test (B3) | Merged |
-| L5-WP-11A | #112 | `c005c5bd5e574bf84d28cebd297f06da072f0a55` | YES | PR merge CI | Stage-2 admission `#15` `7514999735` | Feed identity delivered; `GATE-L5-11A` = PROPOSED formal gate doc | Conditional Stage-2 auth + merged |
-| L5-WP-11B | #113 | `e0e7868ee4dde2021a8fdd8922b96e06302ea591` | YES | PR #113 title/RH-28 | Stage-2 admission | Router cutover + component a11y spec; residual axe/site gaps (B2, B5) | Merged |
-| L5-WP-11C | #117 | `c8b3c13495d969da621df49d4135c0ec080cb7b3` | YES (dev HEAD) | `docs/performance-baseline.md` @ dev | `#15` `7528838225` | Registered perf debt / telemetry (B4) | Merged + Owner WP-11C acceptance |
+| L5-WP-01 | #100 | `edd5bc9450c1d1b0e11c83b245653d544eff32cd` | YES | `75e2350a:…/03-first-stage-coding-packages.md#L5-WP-01`; PR #100 merge | `#15` `7507202524` (Wave 1A); `#15` `7514999735` | SEC-R11 folds → residual hardening in register | Merged + Stage-1 closeout |
+| L5-WP-02 | #99 | `336dbe1a0c0f144196e6d2154b938433866f23c2` | YES | `75e2350a:…#L5-WP-02`; PR #99 merge | `#15` `7514999735` | PlantUML default-OFF delivered | Merged |
+| L5-WP-03 | #98 | `a17ef58c972e53b9cedcddcc2b7571f000f5d613` | YES | `75e2350a:…#L5-WP-03`; PR #98 merge | `#15` `7514999735` | **`siteConfig.ts` out of WP-03 scope** — demo identity residual (B1) | Merged |
+| L5-WP-04 | #101 | `3703835200d38fa0a8effd24f86adeb4069f716f` | YES | `75e2350a:…#L5-WP-04`; PR #101 merge | `#15` `7514999735` | BASE_URL / robots delivered | Merged |
+| L5-WP-05 | #104 | `3fdbd34550ce35e64e556d80853fe2bd0a6d9113` | YES | `75e2350a:…#L5-WP-05`; PR #104 merge | `#6` `7484921967`; `#15` `7514999735` | Asset provenance landed; Issue #6 distribution gate open | Merged impl |
+| L5-WP-06 | #102 | `47f6d13d09d8b72e9189b10c986b1c47195fbcd0` | YES | `75e2350a:…#L5-WP-06`; `94cd3b0ce:…/wp-06/qa-receipt.json`; PR #102 | `#15` `7514999735` | Harness + assertion gaps (`G09:D*` infra) | Merged harness |
+| L5-WP-07 | #108 | `176e57366326a350e092e8383aaf2ada5463c278` | YES | `75e2350a:…#L5-WP-07`; PR #108 | `#15` `7514999735` | Gallery removal delivered | Merged |
+| L5-WP-08 | #109 | `641ad5148bc3d989135639007a0c3daf783537e2` | YES | `75e2350a:…#L5-WP-08`; PR #109 | `#15` `7514999735` | Trim delivered | Merged |
+| L5-WP-09 | #110 | `8ca5e4d44c5737230a3d221532dd9b18b76cb9b7` | YES | `75e2350a:…#L5-WP-09`; PR #110 | `#15` `7514999735` | Decorative removal delivered | Merged |
+| L5-WP-10 | #111 | `a0babe4ad812cf56bb3e6237aa152c8657ec91c1` | YES | `75e2350a:…#L5-WP-10`; `94cd3b0ce:…/wp-10/qa-receipt.json`; PR #111 | `#15` `7514999735` | F-34 removed; `PublicationSurfaces.spec.ts` (B3) | Merged |
+| L5-WP-11A | #112 | `c005c5bd5e574bf84d28cebd297f06da072f0a55` | YES | `PROVISIONAL_L5_GATE:75e2350a:…#L5-WP-11A`; PR #112 merge CI | `#15` `7514999735` | Feed identity; formal gate doc still PROVISIONAL in spec | Stage-2 + merged |
+| L5-WP-11B | #113 | `e0e7868ee4dde2021a8fdd8922b96e06302ea591` | YES | `PROVISIONAL_L5_GATE:75e2350a:…#L5-WP-11B`; PR #113 | `#15` `7514999735` | Residual a11y/animation (B2, B5) | Merged |
+| L5-WP-11C | #117 | `c8b3c13495d969da621df49d4135c0ec080cb7b3` | YES (dev HEAD) | `PROVISIONAL_L5_GATE:75e2350a:…#L5-WP-11C`; `c8b3c134:docs/performance-baseline.md` | `#15` `7528838225` | Registered perf debt (B4) | Merged + accepted |
 
 **Per-row ancestry command:** `git merge-base --is-ancestor <merge_sha> c8b3c134` (all exit 0). **PR state:** `gh pr view <n> -R Skyline-Gazer/Suntory --json state,mergeCommit`.
 

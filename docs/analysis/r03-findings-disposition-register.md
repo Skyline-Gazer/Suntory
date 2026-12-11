@@ -23,13 +23,23 @@ Multiple **bucket_key** values may map to the same **group_id** (N:1). Each buck
 
 ### Acceptance mapping (C3)
 
-For rows with `fold_target_wp` ∈ L5-WP-*:
+For rows with `fold_target_wp` ∈ L5-WP-* (626 rows):
 
-- `audit_gate` / `gate_ref` — original audit gate (REA or `GATE-L5-*` where already present).
-- `acceptance_gate_ref` — product acceptance gate derived from `fold_target_wp` (`GATE-L5-01` … `GATE-L5-11C`).
-- `acceptance_gate_status=PROPOSED` on gates without formal approved gate docs (`GATE-L5-01`, `02`, `04`, `05`, `07`–`10`).
+- `audit_gate` / `gate_ref` — original REA audit gate (planning register field; not a separate approved product gate doc).
+- `acceptance_gate_ref` — **effective contract anchor**, not invented `GATE-L5-*` ids:
+  - Wave 1A packages: frozen spec section `75e2350a:docs/specs/2026-12-06-l5-implementation-readiness/03-first-stage-coding-packages.md#L5-WP-0x`.
+  - Stage-2 packages: `PROVISIONAL_L5_GATE:` prefix on the same spec path (matches explicit spec marker).
+- `acceptance_gate_status` — `FROZEN_PACKAGE_CONTRACT` or `PROVISIONAL_L5_GATE`.
+- `acceptance_owner_ref` / `acceptance_merge_ref` — Issue #15 Owner comments and merged PR SHAs on `dev`.
 
-Verification: `docs/reports/r03-register-mapping-verify.json` (626/626 `acceptance_gate_ref` present).
+Verification: `docs/reports/r03-register-mapping-verify.json` (`invented_GATE-L5_refs_remaining` must be 0).
+
+### Evidence ref anchoring (C4 / r2)
+
+47 rows had bare paths; all pinned in remediation r2 (`docs/reports/r03-evidence-ref-anchoring.json`):
+
+- `docs/_meta/manifest.json` → `393c750da609847d5c7702b9426d40ce5e923615:docs/_meta/manifest.json` (2 rows).
+- `03-first-stage-coding-packages.md` → `75e2350a23ff10fd765d4845882fe490d080a7d6:…` (45 rows).
 
 **G-R03-NON-WP-EDIT (remediation r2):** `R03G-WP05-COMMIT` and `R03G-WP05-PATH` are commit/path delta bookkeeping, not fold targets.
 Those rows use `disposition_class=HISTORICAL_LIMITATION`, `bookkeeping_class=NON_WP_EDIT`, `fold_target_wp=null`,
@@ -68,6 +78,8 @@ Machine-readable register: [`r03-findings-disposition-register.jsonl`](./r03-fin
 | `REA-G03` | 12 |
 | `GATE-L5-11C` | 3 |
 | `GATE-L5-03` | 1 |
+
+> **`gate_ref` planning labels:** the six `GATE-L5-*` values above are historical register folds only; **product acceptance** is `acceptance_gate_ref` on the frozen L5 spec + Owner merge receipts (r2).
 
 ### Group totals (top 20)
 
