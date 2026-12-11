@@ -45,6 +45,28 @@ def sha_lf_bytes(data: bytes) -> str:
 	return hashlib.sha256(data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
 
 
+def commit_reachable(commit: str) -> bool:
+	try:
+		subprocess.check_output(
+			["git", "-C", REPO_ROOT, "rev-parse", "--verify", f"{commit}^{{commit}}"],
+			stderr=subprocess.DEVNULL,
+		)
+		return True
+	except subprocess.CalledProcessError:
+		return False
+
+
+def is_ancestor(ancestor: str, descendant: str) -> bool:
+	try:
+		subprocess.check_output(
+			["git", "-C", REPO_ROOT, "merge-base", "--is-ancestor", ancestor, descendant],
+			stderr=subprocess.DEVNULL,
+		)
+		return True
+	except subprocess.CalledProcessError:
+		return False
+
+
 def git_show(commit: str, path: str) -> bytes | None:
 	try:
 		return subprocess.check_output(
@@ -114,7 +136,7 @@ def validate(
 		p = json.loads(row.get("observed", "{}"))
 		recomputed = historical_verdict_pass(
 			conclusion=p.get("conclusion"),
-			tree_matches_criterion=bool(p.get("tree_matches_criterion")),
+			tree_matches_criterion=p.get("tree_matches_criterion"),
 		)
 		outcome = historical_outcome(conclusion=p.get("conclusion"))
 		if outcome not in ("HISTORICAL_PASS",):
@@ -126,15 +148,83 @@ def validate(
 	if vd_fail == 0:
 		ok(res, "verdict_derivation", "all RUN/JOB")
 
-	for row in evidence:
-		sc = row.get("source_commit", "")
-		if not sc or len(sc) != 40:
-			continue
-		if not blob_exists(sc, row.get("evidence_path", "")) and row.get("evidence_path"):
-			fail(res, "source_commit_path", row["stable_id"])
+	run_ids = {e["stable_id"] for e in evidence if e["stable_id"].startswith("RUN:")}
 
-	if not any(c["check"] == "source_commit_path" and not c.get("ok") for c in res["checks"]):
-		ok(res, "source_commit_path", "sample")
+	ctrl_bad = 0
+	for row in evidence:
+		if not row["stable_id"].startswith("CTRL:"):
+			continue
+		sc = row.get("source_commit", "")
+		if not sc or len(sc) != 40 or not is_ancestor(sc, git_commit):
+			ctrl_bad += 1
+			fail(res, "control_anchor_on_branch", row["stable_id"])
+	if ctrl_bad == 0:
+		nctrl = len([r for r in evidence if r["stable_id"].startswith("CTRL:")])
+		ok(res, "control_anchor_on_branch", f"{nctrl} CTRL rows")
+
+	sc_examined = 0
+	sc_fail = 0
+	for row in evidence:
+		sid = row["stable_id"]
+		sc = row.get("source_commit", "")
+		if sid.startswith(("RUN:", "JOB:")):
+			sc_examined += 1
+			if not sc or len(sc) != 40:
+				sc_fail += 1
+				fail(res, "source_commit_path", f"{sid} missing source_commit")
+				continue
+			if not commit_reachable(sc):
+				sc_fail += 1
+				fail(res, "source_commit_path", f"{sid} unreachable {sc[:12]}")
+			ep = row.get("evidence_path", "")
+			if ep and not blob_exists(sc, ep):
+				sc_fail += 1
+				fail(res, "source_commit_path", f"{sid} path missing at {sc[:12]}")
+		elif row.get("evidence_path"):
+			sc_examined += 1
+			if not sc or len(sc) != 40:
+				sc_fail += 1
+				fail(res, "source_commit_path", sid)
+				continue
+			if not blob_exists(sc, row.get("evidence_path", "")):
+				sc_fail += 1
+				fail(res, "source_commit_path", sid)
+
+	job_resolved = 0
+	job_fail = 0
+	for row in evidence:
+		if not row["stable_id"].startswith("JOB:"):
+			continue
+		job_resolved += 1
+		rid = row.get("run_id", "")
+		if not rid or f"RUN:{rid}" not in run_ids:
+			job_fail += 1
+			fail(res, "job_run_id_resolvable", row["stable_id"])
+	if job_fail == 0:
+		ok(res, "job_run_id_resolvable", str(job_resolved))
+
+	anchor_checked = 0
+	anchor_fail = 0
+	for row in evidence:
+		ar = row.get("anchor_line_range", "")
+		aq = row.get("anchor_quote", "")
+		if not ar or not aq:
+			continue
+		anchor_checked += 1
+		if not verify_anchor(row.get("source_commit", ""), row.get("evidence_path", ""), ar, aq):
+			anchor_fail += 1
+			fail(res, "anchor_quote_literal", row["stable_id"])
+	if anchor_fail:
+		pass
+	elif anchor_checked == 0:
+		ok(res, "anchor_quote_literal", "0 rows carry a line range; nothing to check")
+	else:
+		ok(res, "anchor_quote_literal", str(anchor_checked))
+
+	if sc_fail == 0 and sc_examined > 0:
+		ok(res, "source_commit_path", str(sc_examined))
+	elif sc_examined == 0:
+		fail(res, "source_commit_path", "no CI rows examined")
 
 	handoff_path = os.path.join(root, "handoff-commit.json")
 	if os.path.isfile(handoff_path):

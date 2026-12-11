@@ -51,7 +51,7 @@ def row_to_evidence(row, shard: str) -> dict:
 	if kind in ("RUN", "JOB"):
 		hist = historical_verdict_pass(
 			conclusion=conclusion,
-			tree_matches_criterion=bool(p.get("tree_matches_criterion")),
+			tree_matches_criterion=p.get("tree_matches_criterion"),
 		)
 		if h_outcome != "HISTORICAL_PASS":
 			hist = h_outcome
@@ -75,7 +75,7 @@ def row_to_evidence(row, shard: str) -> dict:
 		"present_audit_verdict": present,
 		"expected": "retrieved evidence with digest or VERIFIED_UNAVAILABLE(status); qualification != product PASS",
 		"verdict": present,
-		"source_commit": p.get("source_commit", WP07_BASE_COMMIT if kind in ("QA_RECEIPT", "PRODUCER") else ""),
+		"source_commit": p.get("source_commit", WP07_BASE_COMMIT if kind in ("QA_RECEIPT", "PRODUCER") else p.get("head_sha", "")),
 	}
 	if kind in ("RUN", "JOB"):
 		ev.update(

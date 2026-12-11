@@ -33,16 +33,24 @@ def historical_outcome(*, conclusion: str | None) -> str:
 	return "HISTORICAL_NOT_RUN"
 
 
+def tree_match_for_verdict(tree_matches_criterion: bool | str | None) -> bool | None:
+	if tree_matches_criterion is True:
+		return True
+	if tree_matches_criterion is False:
+		return False
+	return None
+
+
 def historical_verdict_pass(
 	*,
 	conclusion: str | None,
-	tree_matches_criterion: bool,
+	tree_matches_criterion: bool | str | None,
 ) -> str:
-	"""OD-07 class only when historical outcome was a pass."""
+	"""OD-07 class only when historical outcome was a pass and tree match is affirmative."""
 	outcome = historical_outcome(conclusion=conclusion)
 	if outcome != "HISTORICAL_PASS":
 		return outcome
-	if tree_matches_criterion:
+	if tree_match_for_verdict(tree_matches_criterion) is True:
 		return "HISTORICAL_PASS"
 	return "HISTORICAL_PASS_UNVERIFIED"
 

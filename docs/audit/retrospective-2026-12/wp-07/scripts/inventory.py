@@ -242,6 +242,7 @@ def build_inventory(*, include_controls: bool = True) -> tuple[list[Row], dict]:
 			"event": run.get("event"),
 			"attempt": run.get("run_attempt"),
 			"head_sha": head_sha,
+			"source_commit": head_sha,
 			"conclusion": run.get("conclusion"),
 			"created_at": run.get("created_at"),
 			"mapped_pr": f"PR#{pr}" if pr else "",
@@ -266,6 +267,7 @@ def build_inventory(*, include_controls: bool = True) -> tuple[list[Row], dict]:
 						"job_id": jid,
 						"job_name": job.get("name"),
 						"head_sha": head_sha,
+						"source_commit": head_sha,
 						"conclusion": job.get("conclusion"),
 						**app,
 						**jlf,
@@ -358,12 +360,12 @@ def build_register(rows: list[Row]) -> dict:
 		"CONTROL": "CONTROL",
 	}
 	denom_clean = {v: len(families.get(k, [])) for k, v in fam_map.items()}
-	anchor = ""
-	if os.path.isfile(os.path.join(WP07_ROOT, "registers", "control-anchor.json")):
+	anchor = os.environ.get("WP07_DELIVERED_P1", "").strip()
+	if not anchor and os.path.isfile(os.path.join(WP07_ROOT, "registers", "control-anchor.json")):
 		anchor = json.load(open(os.path.join(WP07_ROOT, "registers", "control-anchor.json"))).get("producer_p1", "")
 	return {
 		"audit_wp": "REA-WP-07",
-		"revision": "G07-r1",
+		"revision": "G07-r2",
 		"frozen_at_commit": "FIRST_EVIDENCE_COMMIT",
 		"control_anchor_commit": anchor,
 		"denominator_families": denom_clean,

@@ -15,6 +15,7 @@ from wp07_config import REPO_ROOT, WP07_ROOT
 
 SCRATCH = os.environ.get("TMPDIR", "/home/ian/workspace/tmp/scratch/audit-archive/wp07-principal")
 VALIDATE = os.path.join(WP07_ROOT, "scripts", "validate_handoff.py")
+STALE_UNREACHABLE = "6b98b2c9442aa56d3d97f855e942aaa007b6c61c"
 
 
 def run_validate(root: str, commit: str, *, require_handoff: bool = False) -> dict:
@@ -45,11 +46,15 @@ def copy_handoff(dest: str) -> None:
 
 
 def main() -> int:
+	if len(sys.argv) != 2:
+		raise SystemExit("usage: run_controls.py <at_commit>")
+	at_commit = sys.argv[1].strip()
+	if len(at_commit) != 40:
+		raise SystemExit("at_commit must be a 40-char git SHA")
 	os.makedirs(SCRATCH, exist_ok=True)
-	producer = subprocess.check_output(["git", "-C", REPO_ROOT, "rev-parse", "HEAD"]).decode().strip()
 	controls: list[dict] = []
 
-	pos = run_validate(WP07_ROOT, producer)
+	pos = run_validate(WP07_ROOT, at_commit)
 	controls.append(
 		{
 			"control_id": "POS-validate-full-handoff",
@@ -68,7 +73,7 @@ def main() -> int:
 		ev = os.path.join(root, "evidence.jsonl")
 		lines = open(ev, encoding="utf-8").readlines()
 		open(ev, "w", encoding="utf-8").writelines(lines[1:])
-		neg = run_validate(root, producer)
+		neg = run_validate(root, at_commit)
 		controls.append(
 			{
 				"control_id": "NEG-coverage_set_equality",
@@ -84,7 +89,7 @@ def main() -> int:
 		manifest = json.load(open(os.path.join(root, "manifest.json"), encoding="utf-8"))
 		manifest["artifacts"].append({"path": "validation/phantom.txt", "bytes": 0, "sha256": "0" * 64})
 		json.dump(manifest, open(os.path.join(root, "manifest.json"), "w"), indent=2)
-		neg2 = run_validate(root, producer)
+		neg2 = run_validate(root, at_commit)
 		controls.append(
 			{
 				"control_id": "NEG-manifest_digest_blob",
@@ -108,7 +113,7 @@ def main() -> int:
 		else:
 			raise SystemExit("no HISTORICAL_FAIL RUN row for NEG-verdict_derivation")
 		open(ev_path, "w", encoding="utf-8").writelines(evlines)
-		neg3 = run_validate(root, producer)
+		neg3 = run_validate(root, at_commit)
 		controls.append(
 			{
 				"control_id": "NEG-verdict_derivation",
@@ -121,6 +126,50 @@ def main() -> int:
 		)
 
 		copy_handoff(root)
+		ev_path = os.path.join(root, "evidence.jsonl")
+		evlines = open(ev_path, encoding="utf-8").readlines()
+		for i, line in enumerate(evlines):
+			row = json.loads(line)
+			if row.get("stable_id", "").startswith("RUN:"):
+				row["source_commit"] = ""
+				evlines[i] = json.dumps(row, sort_keys=True) + "\n"
+				break
+		open(ev_path, "w", encoding="utf-8").writelines(evlines)
+		neg_sc = run_validate(root, at_commit)
+		controls.append(
+			{
+				"control_id": "NEG-source_commit_path",
+				"expected_check": "source_commit_path",
+				"mutation": "blank RUN source_commit",
+				"pass": "source_commit_path" in failure_checks(neg_sc),
+				"observed_checks_failed": sorted(failure_checks(neg_sc)),
+				"failure_output_sha256": sha_text(json.dumps(neg_sc.get("failures", []))),
+			}
+		)
+
+		copy_handoff(root)
+		ev_path = os.path.join(root, "evidence.jsonl")
+		evlines = open(ev_path, encoding="utf-8").readlines()
+		for i, line in enumerate(evlines):
+			row = json.loads(line)
+			if row.get("stable_id", "").startswith("CTRL:"):
+				row["source_commit"] = STALE_UNREACHABLE
+				evlines[i] = json.dumps(row, sort_keys=True) + "\n"
+				break
+		open(ev_path, "w", encoding="utf-8").writelines(evlines)
+		neg_ca = run_validate(root, at_commit)
+		controls.append(
+			{
+				"control_id": "NEG-control_anchor_on_branch",
+				"expected_check": "control_anchor_on_branch",
+				"mutation": "CTRL row source_commit off-branch",
+				"pass": "control_anchor_on_branch" in failure_checks(neg_ca),
+				"observed_checks_failed": sorted(failure_checks(neg_ca)),
+				"failure_output_sha256": sha_text(json.dumps(neg_ca.get("failures", []))),
+			}
+		)
+
+		copy_handoff(root)
 		hand = {
 			"audit_wp": "REA-WP-07",
 			"producer_output_commit": "0" * 40,
@@ -128,7 +177,7 @@ def main() -> int:
 			"evidence_sha256": "0" * 64,
 		}
 		json.dump(hand, open(os.path.join(root, "handoff-commit.json"), "w"), indent=2)
-		neg4 = run_validate(root, producer, require_handoff=True)
+		neg4 = run_validate(root, at_commit, require_handoff=True)
 		controls.append(
 			{
 				"control_id": "NEG-handoff_digest_binding",
@@ -143,7 +192,7 @@ def main() -> int:
 		shutil.rmtree(tmp)
 
 	payload = {
-		"at_commit": producer,
+		"at_commit": at_commit,
 		"controls": controls,
 		"pass_count": sum(1 for c in controls if c["pass"]),
 	}
@@ -151,7 +200,7 @@ def main() -> int:
 	os.makedirs(valdir, exist_ok=True)
 	json.dump(payload, open(os.path.join(valdir, "controls-results.json"), "w"), indent=2)
 	open(os.path.join(valdir, "tdd-transcript.txt"), "w").write(
-		"CLASSIFICATION=NOT_VERIFIED_ORDER\nG07-r1 remediation generators only\n"
+		"CLASSIFICATION=NOT_VERIFIED_ORDER\nG07-r2 remediation generators\n"
 	)
 	return 0 if all(c["pass"] for c in controls) else 1
 

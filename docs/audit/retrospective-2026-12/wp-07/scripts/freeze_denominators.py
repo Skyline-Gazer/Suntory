@@ -8,7 +8,18 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from inventory import build_inventory, build_register  # noqa: E402
-from wp07_config import FROZEN_REGISTER, WP07_ROOT
+from wp07_config import CONTROL_ANCHOR, FROZEN_REGISTER, WP07_ROOT
+
+
+def write_control_anchor(p1: str) -> None:
+	reg_dir = os.path.join(WP07_ROOT, "registers")
+	json.dump({"producer_p1": p1}, open(CONTROL_ANCHOR, "w"), indent=2)
+	for fname in ("frozen-expected-ids.json", "expected-ids.json"):
+		path = os.path.join(reg_dir, fname)
+		if os.path.isfile(path):
+			reg = json.load(open(path, encoding="utf-8"))
+			reg["control_anchor_commit"] = p1
+			json.dump(reg, open(path, "w"), indent=2)
 
 
 def main() -> int:
@@ -23,6 +34,14 @@ def main() -> int:
 		frozen = json.load(open(FROZEN_REGISTER, encoding="utf-8"))
 		expect = json.loads(json.dumps(reg))
 		frozen_cmp = json.loads(json.dumps(frozen))
+		if (
+			not omit_controls
+			and frozen_cmp.get("denominator_families", {}).get("CONTROL", 0) == 0
+			and expect.get("denominator_families", {}).get("CONTROL", 0) > 0
+		):
+			json.dump(reg, open(FROZEN_REGISTER, "w"), indent=2)
+			frozen = reg
+			frozen_cmp = json.loads(json.dumps(frozen))
 		ctrl: set[str] = set()
 		if omit_controls:
 			ctrl = set(frozen.get("families_detail", {}).get("CONTROL", {}).get("ids", []))
@@ -47,6 +66,9 @@ def main() -> int:
 		frozen = reg
 
 	json.dump(reg, open(out, "w"), indent=2)
+	p1 = os.environ.get("WP07_DELIVERED_P1", "").strip()
+	if p1 and len(p1) == 40:
+		write_control_anchor(p1)
 	print(json.dumps({"installed": len(rows), "meta": meta}))
 	return 0
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -55,9 +56,28 @@ def sha_lf(path: str) -> str:
 	return hashlib.sha256(data).hexdigest()
 
 
-def write_report(counts: dict, hist: Counter, present: Counter, etypes: Counter, log_stats: dict) -> None:
+def report_checkout_from_disk() -> str:
+	path = os.path.join(WP07_ROOT, "report.md")
+	if not os.path.isfile(path):
+		return ""
+	text = open(path, encoding="utf-8").read()
+	m = re.search(r"^git checkout (\S+)$", text, flags=re.MULTILINE)
+	return m.group(1) if m else ""
+
+
+def write_report(
+	counts: dict,
+	hist: Counter,
+	present: Counter,
+	etypes: Counter,
+	log_stats: dict,
+	tree_match: Counter,
+) -> None:
+	checkout_z = os.environ.get("WP07_CHECKOUT_Z", "").strip()
+	if not checkout_z:
+		checkout_z = report_checkout_from_disk() or "<Z>"
 	lines = [
-		"# REA-WP-07 — Audit-06 historical CI/QA evidence forensics (G07-r1)",
+		"# REA-WP-07 — Audit-06 historical CI/QA evidence forensics (G07-r2)",
 		"",
 		f"Cutoff: `{CUTOFF_UTC}`. Baseline B: `{BASELINE_B}`.",
 		"",
@@ -88,13 +108,30 @@ def write_report(counts: dict, hist: Counter, present: Counter, etypes: Counter,
 		"",
 		*(f"- {k}: {v}" for k, v in sorted(log_stats.items())),
 		"",
+		"## Tree matches criterion (RUN+JOB)",
+		"",
+		*(f"- {k}: {v}" for k, v in sorted(tree_match.items(), key=lambda kv: str(kv[0]))),
+		"",
+		"## Delivery chain incident (G6 / Attempt-03)",
+		"",
+		"Attempt-02 moved `audit/rea-2026-12` from `54ddebb7` to `13da6f78` with `git push --force-with-lease`.",
+		"The superseded tip remains on `archive/rea-wp07-r0` and in the object store.",
+		"GitHub ruleset `29173983` did not cover this ref at push time; it does before Attempt-03.",
+		"This handoff fast-forwards from `13da6f7873248c037ed8303202727a06d43a36b5` only.",
+		"",
+		"## Manifest generators (P0 freeze)",
+		"",
+		"`scripts/` are frozen in the P0 commit before producer output; the manifest artifact digests match the tip.",
+		"",
 		"## Reproduction (no `WP07_*` env)",
 		"",
 		"```sh",
-		"git checkout <Z>",
+		f"git checkout {checkout_z}",
 		"python3 docs/audit/retrospective-2026-12/wp-07/scripts/freeze_denominators.py",
 		"for s in E1 E2 E3 E4; do python3 docs/audit/retrospective-2026-12/wp-07/scripts/run_shard.py $s; done",
 		"python3 docs/audit/retrospective-2026-12/wp-07/scripts/merge_shards.py",
+		"python3 docs/audit/retrospective-2026-12/wp-07/scripts/run_controls.py \"$(git rev-parse HEAD)\"",
+		"python3 docs/audit/retrospective-2026-12/wp-07/scripts/validate_handoff.py --root docs/audit/retrospective-2026-12/wp-07 --git-commit \"$(git rev-parse HEAD)\" --json-out docs/audit/retrospective-2026-12/wp-07/validation.json --require-handoff",
 		"git status --porcelain  # must be empty",
 		"```",
 		"",
@@ -151,7 +188,11 @@ def main() -> int:
 	etypes = Counter(r.get("evidence_type") for r in all_ev)
 	counts = reg["denominator_families"]
 	log_stats = {"runs_http_200": 0, "runs_other": 0}
+	tree_match: Counter = Counter()
 	for row in all_ev:
+		if row["stable_id"].startswith(("RUN:", "JOB:")):
+			obs = json.loads(row.get("observed", "{}"))
+			tree_match[obs.get("tree_matches_criterion")] += 1
 		if not row["stable_id"].startswith("RUN:"):
 			continue
 		obs = json.loads(row.get("observed", "{}"))
@@ -159,7 +200,7 @@ def main() -> int:
 			log_stats["runs_http_200"] += 1
 		else:
 			log_stats["runs_other"] += 1
-	write_report(counts, hist, present, etypes, log_stats)
+	write_report(counts, hist, present, etypes, log_stats, tree_match)
 
 	runtime = {
 		"gh_version": subprocess.check_output(["gh", "--version"], text=True).splitlines()[0],
@@ -225,29 +266,44 @@ def main() -> int:
 			{"id": "F7", "disposition": "FIXED", "note": "HISTORICAL_FAIL / HISTORICAL_NOT_RUN"},
 			{"id": "F8", "disposition": "FIXED", "note": "STATIC_VERIFY replaces rerun label"},
 			{"id": "F9", "disposition": "FIXED", "note": "CTRL rows cite mutations + failure digests"},
+			{"id": "G1", "disposition": "FIXED", "note": "control_anchor tracks delivered P1; validator control_anchor_on_branch"},
+			{"id": "G2", "disposition": "FIXED", "note": "step3 regen includes controls + validation.json"},
+			{"id": "G3", "disposition": "FIXED", "note": "criterion_tree NOT_APPLICABLE when requirement_id NONE"},
+			{"id": "G4", "disposition": "FIXED", "note": "source_commit_path examines RUN/JOB head_sha rows"},
+			{"id": "G5", "disposition": "FIXED", "note": "report.md reproduction uses literal Z SHA"},
 		],
 		"blockers": [],
 		"principal_session": ORCA_SESSION,
 		"tdd_classification": "NOT_VERIFIED_ORDER",
-		"revision": "G07-r1",
+		"revision": "G07-Attempt-03",
+		"generator_freeze": "scripts/ committed at P0 before manifest; not modified in P1/P1b/P2/Z",
 	}
-	json.dump(manifest, open(os.path.join(WP07_ROOT, "manifest.json"), "w"), indent=2)
+	mpath = os.path.join(WP07_ROOT, "manifest.json")
+	with open(mpath, "w", encoding="utf-8") as mf:
+		json.dump(manifest, mf, indent=2)
+		mf.write("\n")
 	delta = os.path.join(WP07_ROOT, "registers", "delta-register.jsonl")
+	prior_lines: list[str] = []
+	if os.path.isfile(delta):
+		for ln in open(delta, encoding="utf-8"):
+			if not ln.strip():
+				continue
+			if json.loads(ln).get("delta_id") == "DELTA-G07-r2":
+				continue
+			prior_lines.append(ln.strip())
+	r2_line = json.dumps(
+		{
+			"delta_id": "DELTA-G07-r2",
+			"prior_total": 1182,
+			"new_total": reg["total_coverage_rows"],
+			"g3_verdict_reclass": True,
+			"tree_not_applicable_rows": tree_match.get("NOT_APPLICABLE", 0),
+		}
+	)
 	with open(delta, "w", encoding="utf-8") as d:
-		d.write(
-			json.dumps(
-				{
-					"delta_id": "DELTA-G07-r1",
-					"prior_total": 1093,
-					"new_total": reg["total_coverage_rows"],
-					"added_owner_comments": 208 - 109,
-					"removed_keyword_filter": True,
-					"rerun_to_static": 3,
-					"control_rows": 5,
-				}
-			)
-			+ "\n"
-		)
+		for ln in prior_lines:
+			d.write(ln + "\n")
+		d.write(r2_line + "\n")
 	print(f"merged {len(all_ev)} rows")
 	return 0
 
