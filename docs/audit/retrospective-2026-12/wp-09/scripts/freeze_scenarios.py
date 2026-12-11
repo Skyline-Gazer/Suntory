@@ -570,7 +570,7 @@ PROBE = {
 	},
 	"G09:D5:0003": {
 		"probe": "static_absence",
-		"patterns": ["startViewTransition", "view-transition", "@view-transition"],
+		"patterns": ["startViewTransition", "document.startViewTransition"],
 		"tolerance": {"count_zero_src_and_dist": True},
 		"disposition": "NOT_APPLICABLE",
 		"sources": [{"commit": BASELINE_B, "path": "astro.config.mjs", "line_range": "204-234"}],
