@@ -23,6 +23,7 @@
     "test:code-groups": "playwright test",
     "check:links": "node scripts/check-doc-links.mjs",
     "test:links": "node --test scripts/check-doc-links.test.mjs",
+    "test:workspace-binding": "node --test scripts/verify-workspace-binding.test.mjs",
     "test:security": "node --import tsx --test scripts/security-regressions.test.mjs"
   },
   "dependencies": {
