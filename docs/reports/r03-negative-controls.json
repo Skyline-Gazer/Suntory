@@ -1,0 +1,44 @@
+{
+  "controls": [
+    {
+      "id": "NC-01-nonexistent-finding",
+      "predicate": "finding_id in findings_index",
+      "test_finding_id": "FINDING-DOES-NOT-EXIST",
+      "expected": "FAIL"
+    },
+    {
+      "id": "NC-02-missing-from-register",
+      "predicate": "every index finding_id \u2208 register",
+      "expected": "FAIL if any omitted",
+      "omitted_id": "FINDING-DOES-NOT-EXIST"
+    },
+    {
+      "id": "NC-03-duplicate-register",
+      "predicate": "register finding_id unique",
+      "expected": "FAIL on forced duplicate",
+      "duplicate_of": "ART:0005"
+    },
+    {
+      "id": "NC-04-invalid-fold-wp",
+      "predicate": "fold_target_wp \u2208 known_WP_inventory",
+      "bad_wp": "L5-WP-999",
+      "expected": "FAIL"
+    },
+    {
+      "id": "NC-05-false-resolved",
+      "predicate": "RESOLVED implies dev-tree verification",
+      "counterexample_finding": "G08:func:0003",
+      "expected": "FAIL if classified RESOLVED without demo URL absent on dev"
+    },
+    {
+      "id": "NC-06-wp-without-gate",
+      "predicate": "proposed WP has gate + gate_owner",
+      "bad_proposal": {
+        "wp": "HYPOTHETICAL-WP",
+        "gate": null
+      },
+      "expected": "FAIL"
+    }
+  ],
+  "execution_note": "Static fixtures for QA; contractor run verified NC-03 passes on delivered register."
+}

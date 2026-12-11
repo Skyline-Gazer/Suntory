@@ -1,0 +1,64 @@
+# WP-R03 findings disposition register (narrative)
+
+> **PROPOSAL / GATE-R03 evidence** — does not alter approved SPEC, gates, or Roadmap commitments.
+
+Frozen REA evidence: `94cd3b0ceb59607e4787eecb5d749e527c482999` (`docs/audit/retrospective-2026-12/`).
+Product baseline for validity spot-checks: `dev` @ `c8b3c13495d969da621df49d4135c0ec080cb7b3` (tree `7d226053cf518270ccd88b937584f142dbe6d09b`).
+
+## Grouping rule **G-R03-BUCKET-v1**
+
+Each finding maps to exactly one **bucket_key** = `(audit_wp, verdict, inventory_kind)` where `inventory_kind` is:
+
+- Mechanical OD-09 splits for FAIL/UNVERIFIED/NOT_COMPARABLE/PRESERVED/NOT_APPLICABLE per `report.md` §6;
+- REA-WP-05 `FINDING` splits: `COMMIT` (`C-*`), `PATH` (`P-*`), `CUMULATIVE_EFFECT`, `R2_WP_IMPL`, `L5_WP_IMPL`, `OTHER`;
+- REA-WP-06 `FINDING` splits on `severity` column (`ASSERTION_GAP`, `WEAKENED`, `DELETED`, `ACTIVE`, …);
+- REA-WP-03 `UNVERIFIED` splits on finding_key prefix (`BLK`, `ICR`, `RH`, `SEC`, `P2`, …).
+
+Buckets map 1→1 to **group_id** (`R03G-*`). Grouping is allowed; register row count still equals **3182** finding IDs.
+
+Machine-readable register: [`r03-findings-disposition-register.jsonl`](./r03-findings-disposition-register.jsonl).
+
+## Coverage
+
+- Register rows: **3182** (command: `wc -l docs/analysis/r03-findings-disposition-register.jsonl`).
+- Distinct groups: **48**.
+
+### Disposition class totals
+
+| Class | Count |
+| --- | ---: |
+| `FOLD_INTO_EXISTING_WP` | 2090 |
+| `QUALITY_GATE_GAP` | 532 |
+| `HISTORICAL_LIMITATION` | 449 |
+| `ACCEPTED_LIMITATION` | 55 |
+| `DESIGN_BEHAVIOR_DEVIATION` | 27 |
+| `RESOLVED` | 12 |
+| `INVALID` | 11 |
+| `DEFERRED_NON_BLOCKING` | 3 |
+| `ADMISSION_BLOCKER` | 2 |
+| `MUST_FIX_CURRENT_DEFECT` | 1 |
+
+### Group totals (top 20)
+
+| group_id | Count | primary_class |
+| --- | ---: | --- |
+| `R03G-WP05-COMMIT` | 1767 | `FOLD_INTO_EXISTING_WP` |
+| `R03G-WP06-ASSERT-GAP` | 530 | `QUALITY_GATE_GAP` |
+| `R03G-WP05-PATH` | 262 | `FOLD_INTO_EXISTING_WP` |
+| `R03G-WP05-CUMUL` | 261 | `HISTORICAL_LIMITATION` |
+| `R03G-WP03-P2` | 113 | `HISTORICAL_LIMITATION` |
+| `R03G-WP07-UNVERIFIED` | 54 | `HISTORICAL_LIMITATION` |
+| `R03G-WP03-RH` | 33 | `FOLD_INTO_EXISTING_WP` |
+| `R03G-WP01-UNVERIFIED-LINEAGE` | 29 | `ACCEPTED_LIMITATION` |
+| `R03G-WP03-OTHER` | 24 | `ACCEPTED_LIMITATION` |
+| `R03G-WP01-FAIL-CI-HIST` | 20 | `HISTORICAL_LIMITATION` |
+| `R03G-WP03-BLK` | 15 | `DESIGN_BEHAVIOR_DEVIATION` |
+| `R03G-WP03-ICR` | 13 | `FOLD_INTO_EXISTING_WP` |
+| `R03G-WP06-WEAKENED` | 12 | `DESIGN_BEHAVIOR_DEVIATION` |
+| `R03G-WP03-SEC` | 12 | `FOLD_INTO_EXISTING_WP` |
+| `R03G-NOT-APPLICABLE` | 11 | `INVALID` |
+| `R03G-WP05-R2` | 8 | `RESOLVED` |
+| `R03G-WP06-DELETED` | 4 | `RESOLVED` |
+| `R03G-WP08-PERF` | 3 | `DEFERRED_NON_BLOCKING` |
+| `R03G-WP08-A11Y-GAP` | 2 | `ADMISSION_BLOCKER` |
+| `R03G-OD09-NOT-COMP` | 2 | `ACCEPTED_LIMITATION` |

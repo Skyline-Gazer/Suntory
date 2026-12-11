@@ -44,3 +44,15 @@ Do not re-derive WP/GATE lists here — use:
 - `1fd95159a843aecc544b3715a3eebe79f57b01ca:docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/wp-inventory.tsv`
 - `1fd95159a843aecc544b3715a3eebe79f57b01ca:docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/gate-inventory.tsv`
 - `1fd95159a843aecc544b3715a3eebe79f57b01ca:docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/gate-edge-inventory.tsv`
+
+## PROPOSAL — WP-R03 REA-to-Roadmap reconciliation (not an approved commitment change)
+
+> **PROPOSAL ONLY (WP-R03 / GATE-R03).** Owner approval required before any Roadmap row, SPEC, gate, or Stage-2 admission condition changes.
+
+Contractor reconciliation (session `orca_session_id:000c3728-ae31-480c-8f02-1eba05d22576`) proposes:
+
+1. **Continue the existing L5 sequence** on `dev` — finish Wave 1B (`L5-WP-07`→`10`), then Stage-2 `L5-WP-11A`∥`L5-WP-11B`, then `L5-WP-11C` — **no new Post-REA product phase**.
+2. **Fold REA open findings** into those WPs per [`docs/analysis/r03-findings-disposition-register.md`](analysis/r03-findings-disposition-register.md) (3182/3182 IDs; frozen REA @ `94cd3b0ce`).
+3. **Treat Stage-2 blockers** as: demo `siteConfig` identity on current `dev`, WP-08 a11y criterion gaps until `L5-WP-11B`, and provisional promotion of `L5-WP-11A/B/C` gates.
+
+Full adjustment narrative: [`docs/plans/r03-roadmap-adjustment-proposal.md`](plans/r03-roadmap-adjustment-proposal.md).
