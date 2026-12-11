@@ -1,0 +1,153 @@
+{
+  "tested_commit": "ce94abbd989de96c703fc31cd21f6c1cc78497e4",
+  "positive": true,
+  "controls": [
+    {
+      "control": "denominator_unchanged",
+      "mutation": "edit frozen exclusions",
+      "fired": true,
+      "failed_checks": [
+        "denominator_unchanged",
+        "artifact_digests"
+      ]
+    },
+    {
+      "control": "evidence_nonempty",
+      "mutation": "truncate merged evidence",
+      "fired": true,
+      "failed_checks": [
+        "evidence_nonempty",
+        "coverage_complete",
+        "skip_list",
+        "artifact_digests",
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "unique_ids",
+      "mutation": "duplicate a scenario row",
+      "fired": true,
+      "failed_checks": [
+        "unique_ids",
+        "artifact_digests",
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "coverage_complete",
+      "mutation": "remove one row from S1 matrix",
+      "fired": true,
+      "failed_checks": [
+        "coverage_complete",
+        "artifact_digests"
+      ]
+    },
+    {
+      "control": "product_evidence_path_resolves",
+      "mutation": "point the source anchor to an absent path",
+      "fired": true,
+      "failed_checks": [
+        "coverage_complete",
+        "product_evidence_path_resolves",
+        "artifact_digests",
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "product_line_range_valid",
+      "mutation": "extend the source range beyond end of file",
+      "fired": true,
+      "failed_checks": [
+        "coverage_complete",
+        "product_line_range_valid",
+        "artifact_digests",
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "executed_row_anchors",
+      "mutation": "remove the candidate capture command",
+      "fired": true,
+      "failed_checks": [
+        "coverage_complete",
+        "executed_row_anchors",
+        "artifact_digests",
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "raw_log_path_resolves",
+      "mutation": "append a newline to captured stdout",
+      "fired": true,
+      "failed_checks": [
+        "raw_log_path_resolves",
+        "artifact_digests"
+      ]
+    },
+    {
+      "control": "evidence_class_applicability",
+      "mutation": "label a runtime row static",
+      "fired": true,
+      "failed_checks": [
+        "coverage_complete",
+        "evidence_class_applicability",
+        "artifact_digests",
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "verdicts_reproduce",
+      "mutation": "change a measured verdict to an incorrect value",
+      "fired": true,
+      "failed_checks": [
+        "coverage_complete",
+        "verdicts_reproduce",
+        "artifact_digests",
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "skip_list",
+      "mutation": "remove a limitation from the manifest",
+      "fired": true,
+      "failed_checks": [
+        "skip_list",
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "artifact_digests",
+      "mutation": "append a newline to the generated report",
+      "fired": true,
+      "failed_checks": [
+        "artifact_digests"
+      ]
+    },
+    {
+      "control": "handoff_present",
+      "mutation": "remove the handoff file",
+      "fired": true,
+      "failed_checks": [
+        "handoff_present",
+        "handoff_digest_binding",
+        "handoff_scope_and_ancestry"
+      ]
+    },
+    {
+      "control": "handoff_digest_binding",
+      "mutation": "change the manifest digest in the handoff",
+      "fired": true,
+      "failed_checks": [
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "handoff_scope_and_ancestry",
+      "mutation": "change the bound parent commit",
+      "fired": true,
+      "failed_checks": [
+        "handoff_scope_and_ancestry"
+      ]
+    }
+  ]
+}
