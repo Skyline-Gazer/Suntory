@@ -42,6 +42,16 @@ def main() -> int:
 	missing = sorted(expected - by_criterion)
 	extra = sorted(by_criterion - expected)
 	verdicts = Counter(r["verdict"] for r in all_rows)
+	non_pass_lines: list[str] = []
+	for row in sorted(all_rows, key=lambda r: r["criterion_id"]):
+		v = row["verdict"]
+		if v in ("REA_VERIFIED_PASS",):
+			continue
+		cid = row["criterion_id"]
+		obs = row.get("observed", "")
+		if len(obs) > 160:
+			obs = obs[:157] + "..."
+		non_pass_lines.append(f"- **{cid}** — **{v}**: {obs}")
 
 	artifacts = []
 	for rel in (
@@ -96,6 +106,14 @@ Effective option **{budget.get('effective_option')}** with **ICR-OD-10={budget.g
 ## Coverage
 
 Frozen denominator **{denom['total']}** criteria; disposition rows **{len(by_criterion)}**. Verdicts: {dict(verdicts)}.
+
+## Disposition summary (non-PASS)
+
+{chr(10).join(non_pass_lines)}
+
+## G08:sec:011 (publication index)
+
+`G08:sec:011` is dispositioned from **static build-output** evidence at B (`shards/E3/raw/publication-index-probe.json`, filter `src/utils/content-utils.ts` lines 12–23), not from `pnpm test:security`. The committed security transcript (`shards/E2/raw/security-test-transcript.log`) records an **audit-environment config-load crash** (`Tsconfig not found astro/tsconfigs/base` on OD-01/D5), not a publication-policy failure; that earlier runtime FAIL is superseded.
 
 ## Build determinism (G08:perf:006)
 

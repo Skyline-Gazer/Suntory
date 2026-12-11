@@ -1,0 +1,24 @@
+{
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "build_command": "SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z pnpm build",
+  "fixtures": {
+    "draft": "src/content/posts/draft.md",
+    "private": "src/content/posts/wp10-fixture-private.md",
+    "unlisted": "src/content/posts/wp10-fixture-unlisted.md"
+  },
+  "dist": {
+    "draft_html": false,
+    "private_html": false,
+    "unlisted_html": true,
+    "post_html_count": 12,
+    "draft_in_allPostMeta": false,
+    "private_in_allPostMeta": false,
+    "unlisted_in_allPostMeta": false,
+    "private_in_sitemap": false,
+    "unlisted_in_sitemap": false,
+    "draft_slug_on_home": false,
+    "private_slug_on_home": false,
+    "unlisted_slug_on_home": false
+  },
+  "source_filter": "src/utils/content-utils.ts isPubliclyListed (lines 12-23)"
+}

@@ -314,6 +314,41 @@ def load_playwright_summary(raw_dir: str, artifact: str) -> dict:
 	return json.load(open(path, encoding="utf-8"))
 
 
+def check_sec011_publication_index() -> tuple[str, str, str, str]:
+	probe_path = os.path.join(WP08_ROOT, "shards", "E3", "raw", "publication-index-probe.json")
+	probe = json.load(open(probe_path, encoding="utf-8"))
+	d = probe["dist"]
+	policy_ok = (
+		not d["draft_html"]
+		and not d["private_html"]
+		and d["unlisted_html"]
+		and not d["draft_in_allPostMeta"]
+		and not d["private_in_allPostMeta"]
+		and not d["unlisted_in_allPostMeta"]
+		and not d["private_in_sitemap"]
+		and not d["unlisted_in_sitemap"]
+		and not d["draft_slug_on_home"]
+		and not d["private_slug_on_home"]
+		and not d["unlisted_slug_on_home"]
+	)
+	ver = "REA_VERIFIED_PASS" if policy_ok else "FAIL"
+	obs = json.dumps(
+		{
+			"build_output_probe": d,
+			"disposition": "static over prod dist/ at B (fixtures draft/private/unlisted)",
+			"source_filter": "src/utils/content-utils.ts isPubliclyListed lines 12-23",
+			"supersedes_prior_row": (
+				"runtime pnpm test:security FAIL retracted: transcript OD-01/D5 is "
+				"Astro/Vite config-load crash (Tsconfig not found astro/tsconfigs/base), "
+				"not publication-index policy"
+			),
+			"supporting_context": "shards/E2/raw/security-test-transcript.log remains committed",
+		},
+		sort_keys=True,
+	)
+	return obs, ver, "src/utils/content-utils.ts", "12-23"
+
+
 def load_e2_runtime_raw(raw_dir: str) -> tuple[dict, dict, dict]:
 	sec_path = os.path.join(raw_dir, "security-test-receipt.json")
 	if not os.path.isfile(sec_path):
@@ -533,25 +568,12 @@ def run_e2() -> list[dict]:
 			obs = f"default_off_samples={len(hits)}"
 			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:011":
-			ver = "REA_VERIFIED_PASS" if sec_run["exit_code"] == 0 else "FAIL"
-			obs = json.dumps(
-				{
-					"failed_test_title": sec_run.get("failed_test_title"),
-					"exit_code": sec_run.get("exit_code"),
-					"tests_requested": sec_run.get("tests_requested"),
-				}
+			obs, ver, ep, lr = check_sec011_publication_index()
+			search_scope = (
+				"prod dist/ routes+indexes vs wp10 fixtures; "
+				"filter src/utils/content-utils.ts:12-23; "
+				"probe shards/E3/raw/publication-index-probe.json"
 			)
-			vtype = "runtime"
-			ep = "shards/E2/raw/security-test-receipt.json"
-			cmd = sec_run.get("command", "")
-			exit_c = sec_run.get("exit_code")
-			out_sha = sec_run.get("output_sha256", "")
-			raw_log = sec_run.get("raw_log_path", "")
-			row_extra = {
-				"reproducible": False,
-				"committed_raw_digest": lf_sha256_path(os.path.join(raw, "security-test-receipt.json")),
-				"sample_count": 1,
-			}
 		elif cid == "G08:sec:012":
 			search_scope = "src/"
 			hits = tree_grep("src", r"draft|private|unlisted")

@@ -100,8 +100,14 @@ def validate(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 					ok(res, "handoff_digest_binding", key)
 	else:
 		res["checks"].append(
-			{"check": "handoff_digest_binding", "ok": None, "skipped": True, "reason": "no handoff at P2"}
+			{
+				"check": "handoff_digest_binding",
+				"ok": None,
+				"skipped": True,
+				"reason": "require_handoff not set",
+			}
 		)
+		res["skipped_checks"].append("handoff_digest_binding")
 
 	os.environ["WP08_REGEN_DERIVED"] = "1"
 	from verdicts_reproduce import check_verdicts_reproduce  # noqa: E402

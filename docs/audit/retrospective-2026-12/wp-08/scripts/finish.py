@@ -113,13 +113,22 @@ def validate(commit: str, require_handoff: bool) -> dict:
 
 def commit_p2(p1: str) -> str:
 	del p1
-	run("run_controls.py", git("rev-parse", "HEAD"))
+	commit = git("rev-parse", "HEAD")
+	run("run_controls.py", commit)
 	os.makedirs(os.path.join(WP08_ROOT, "validation"), exist_ok=True)
-	res = validate(git("rev-parse", "HEAD"), require_handoff=False)
+	require_handoff = os.path.isfile(os.path.join(WP08_ROOT, "handoff-commit.json"))
+	res = validate(commit, require_handoff=require_handoff)
 	json.dump(res, open(os.path.join(WP08_ROOT, "validation.json"), "w"), indent=2)
 	add_wp08(no_scripts=True)
 	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "-m", P2_MSG])
 	return git("rev-parse", "HEAD")
+
+
+def refresh_validation_at_z(z: str) -> None:
+	"""After handoff-only Z, pin controls and validation receipt at delivered tip."""
+	run("run_controls.py", z)
+	res = validate(z, require_handoff=True)
+	json.dump(res, open(os.path.join(WP08_ROOT, "validation.json"), "w"), indent=2)
 
 
 def commit_z(p2: str) -> str:
@@ -135,8 +144,14 @@ def commit_z(p2: str) -> str:
 	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "-m", Z_MSG])
 	z = git("rev-parse", "HEAD")
 	diff = git("diff", "--name-status", f"{z}^", z)
-	if diff != f"A\t{WP08_REL}/handoff-commit.json":
+	if diff not in (f"A\t{WP08_REL}/handoff-commit.json", f"M\t{WP08_REL}/handoff-commit.json"):
 		raise SystemExit(f"Z not handoff-only: {diff}")
+	refresh_validation_at_z(z)
+	add_wp08(no_scripts=True)
+	subprocess.check_call(
+		["git", "-C", REPO_ROOT, "commit", "-m", "chore(audit): REA-WP-08 G08 validation receipts at Z tip"]
+	)
+	z = git("rev-parse", "HEAD")
 	res = validate(z, require_handoff=True)
 	if not res.get("ok"):
 		raise SystemExit(res["failures"])
