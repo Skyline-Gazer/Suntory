@@ -763,15 +763,18 @@ def build_report(
 		"content digest, and selection rule. Fail-closed: no directory-convention picks.",
 	)
 	for sel in build_wp_selection_records():
+		if sel.get("error"):
+			lines.append(f"- **selection error**: {sel['error']}")
+			continue
 		label = f"REA-WP-{sel['wp']}"
 		lines.append(
 			f"- **{label}**: receipt `{sel['receipt_path']}` @ `{sel['receipt_commit'][:12]}` "
 			f"verdict `{sel['receipt_verdict']}`; git `{sel['git_verify']}` ok={sel['git_verify_ok']}.",
 		)
-		if sel["correction_delta_ids"]:
+		if sel.get("correction_delta_ids"):
 			lines.append(f"  - Correction register: {', '.join(sel['correction_delta_ids'])}.")
-		if sel["next_gate_pin"]:
-			lines.append(f"  - Next-gate pin: {sel['next_gate_pin']}.")
+		if sel.get("derived_from_field"):
+			lines.append(f"  - Derived from: {sel['derived_from_field']}.")
 		lines.append(
 			f"  - Rule: **{sel['rule']}**"
 			+ (
@@ -1070,8 +1073,28 @@ def build_compliance_seal(
 	}
 
 
+def verify_selection_derivation(errors: list[str]) -> None:
+	from wp10_selection import validate_selection_config_matches_derived  # noqa: E402
+	from wp10_derive import derive_selection  # noqa: E402
+
+	sel = derive_selection()
+	errors.extend(sel.errors)
+	res: dict = {"checks": [], "failures": []}
+
+	def fail(_r: dict, check: str, msg: str) -> None:
+		errors.append(f"{check}: {msg}")
+
+	def ok(_r: dict, _check: str, _msg: str = "") -> None:
+		pass
+
+	validate_selection_config_matches_derived(res, fail=fail, ok=ok)
+	for f in res["failures"]:
+		errors.append(f"{f['check']}: {f['message']}")
+
+
 def main() -> int:
 	errors: list[str] = []
+	verify_selection_derivation(errors)
 	gate_rows = verify_receipts(errors)
 	verify_wp01_evidence_union(errors)
 	verify_handoff_digests(errors)

@@ -31,33 +31,41 @@
 Each WP records the acceptance receipt, correction-register delta (if any), git verification, content digest, and selection rule. Fail-closed: no directory-convention picks.
 - **REA-WP-01**: receipt `docs/audit/retrospective-2026-12/wp-01/attempt-02/qa-receipt-v2.json` @ `821baea5a207` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 821baea5a207… 0e3bdd62b428…` ok=True.
   - Correction register: D-WP01-A2-0003.
+  - Derived from: maximal qa-receipt ancestor of G02 base 62f8e318e383….
   - Rule: **merge** on `evidence_id` (overlap zero); effective evidence rows **10064**.
   - `docs/audit/retrospective-2026-12/wp-01/evidence.jsonl`: 9652 rows; sha256 `2b619877ca61…` (wp-01/manifest.json artifacts.evidence.jsonl.sha256).
   - `docs/audit/retrospective-2026-12/wp-01/attempt-02/evidence.jsonl`: 412 rows; sha256 `b57813528ac4…` (wp-01/attempt-02/qa-receipt-v2.json immutable_inputs.evidence_jsonl_sha256).
 - **REA-WP-02**: receipt `docs/audit/retrospective-2026-12/wp-02/attempt-04/qa-receipt.json` @ `62f8e318e383` verdict `PASS`; git `merge-base --is-ancestor 62f8e318e383… 0e3bdd62b428…` ok=True.
   - Correction register: WP02-DELTA-A04-0001.
-  - Next-gate pin: immutable_inputs.g03_base_commit=62f8e318e383….
+  - Derived from: G04 immutable_inputs.g03_base_commit.
   - Rule: **replace**; effective evidence rows **83**.
   - `docs/audit/retrospective-2026-12/wp-02/attempt-04/evidence.jsonl`: 83 rows; sha256 `e0da15cf3179…` (local sha256 only).
 - **REA-WP-03**: receipt `docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json` @ `6de9a1df2ee5` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 6de9a1df2ee5… 0e3bdd62b428…` ok=True.
+  - Derived from: G05 immutable_inputs.g04_base_commit.
   - Rule: **replace**; effective evidence rows **303**.
   - `docs/audit/retrospective-2026-12/wp-03/attempt-02/evidence.jsonl`: 303 rows; sha256 `749f3dff030c…` (local sha256 only).
 - **REA-WP-04**: receipt `docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json` @ `08b55414c3e1` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 08b55414c3e1… 0e3bdd62b428…` ok=True.
+  - Derived from: G06 immutable_inputs.g05_base_commit.
   - Rule: **replace**; effective evidence rows **659**.
   - `docs/audit/retrospective-2026-12/wp-04/evidence.jsonl`: 659 rows; sha256 `06c84831935d…` (local sha256 only).
 - **REA-WP-05**: receipt `docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json` @ `da78453a970b` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor da78453a970b… 0e3bdd62b428…` ok=True.
+  - Derived from: G07 immutable_inputs.g05_base_commit.
   - Rule: **replace**; effective evidence rows **13774**.
   - `docs/audit/retrospective-2026-12/wp-05/evidence.jsonl`: 13774 rows; sha256 `72a1bf7137fd…` (local sha256 only).
 - **REA-WP-06**: receipt `docs/audit/retrospective-2026-12/wp-06/qa-receipt.json` @ `9a95b560722f` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 9a95b560722f… 0e3bdd62b428…` ok=True.
+  - Derived from: G08 immutable_inputs.g07_base_commit.
   - Rule: **replace**; effective evidence rows **1214**.
   - `docs/audit/retrospective-2026-12/wp-06/evidence.jsonl`: 1214 rows; sha256 `c3503ee2a90f…` (local sha256 only).
 - **REA-WP-07**: receipt `docs/audit/retrospective-2026-12/wp-07/qa-receipt.json` @ `2f7f1944f898` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 2f7f1944f898… 0e3bdd62b428…` ok=True.
+  - Derived from: G09 immutable_inputs.g08_base_commit.
   - Rule: **replace**; effective evidence rows **1182**.
   - `docs/audit/retrospective-2026-12/wp-07/evidence.jsonl`: 1182 rows; sha256 `81222f3df3c5…` (local sha256 only).
 - **REA-WP-08**: receipt `docs/audit/retrospective-2026-12/wp-08/qa-receipt-r2.json` @ `a3d4d0e58961` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor a3d4d0e58961… 0e3bdd62b428…` ok=True.
+  - Derived from: G09 immutable_inputs.admission_base → maximal wp-08 qa-receipt before G09 tip.
   - Rule: **replace**; effective evidence rows **115**.
   - `docs/audit/retrospective-2026-12/wp-08/evidence.jsonl`: 115 rows; sha256 `52ba6ebc0167…` (local sha256 only).
 - **REA-WP-09**: receipt `docs/audit/retrospective-2026-12/wp-09/qa-receipt.json` @ `0e3bdd62b428` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 0e3bdd62b428… 0e3bdd62b428…` ok=True.
+  - Derived from: git log -1 wp-09/qa-receipt.json (WP-10 admission tip).
   - Rule: **replace**; effective evidence rows **34**.
   - `docs/audit/retrospective-2026-12/wp-09/evidence.jsonl`: 34 rows; sha256 `414daa837324…` (local sha256 only).
 

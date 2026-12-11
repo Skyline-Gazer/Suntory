@@ -149,20 +149,18 @@
     },
     {
       "control": "reject_superseded_wp03_evidence_path",
-      "expect_check": "upstream_evidence_path_accepted",
+      "expect_check": "selection_config_matches_derived",
       "fired": true,
       "failed_checks": [
-        "seal_digest_match",
-        "upstream_evidence_path_accepted"
+        "selection_config_matches_derived"
       ]
     },
     {
       "control": "superseded_gate_receipt_pin",
-      "expect_check": "accepted_receipt_pins",
+      "expect_check": "selection_config_matches_derived",
       "fired": true,
       "failed_checks": [
-        "seal_digest_match",
-        "accepted_receipt_pins"
+        "selection_config_matches_derived"
       ]
     },
     {

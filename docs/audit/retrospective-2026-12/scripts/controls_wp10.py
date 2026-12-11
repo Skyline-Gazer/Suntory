@@ -8,9 +8,21 @@ import os
 import shutil
 import sys
 import tempfile
+from typing import Any
 
 SCRIPT_DIR = os.path.dirname(__file__)
 AUDIT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+
+WP10_CONFIG = os.path.join(SCRIPT_DIR, "wp10_config.py")
+
+
+def _patch_wp10_config(old: str, new: str) -> str:
+	text = open(WP10_CONFIG, encoding="utf-8").read()
+	if old not in text:
+		raise ValueError(f"patch marker missing: {old[:60]!r}")
+	open(WP10_CONFIG, "w", encoding="utf-8").write(text.replace(old, new, 1))
+	return text
+
 
 SANDBOX_PATHS = [
 	"consolidated",
@@ -63,7 +75,17 @@ def main() -> int:
 	p.add_argument("--git-commit", default="HEAD")
 	args = p.parse_args()
 	sys.path.insert(0, SCRIPT_DIR)
-	from validate_wp10 import validate_tree  # noqa: E402
+	import importlib
+
+	import validate_wp10
+	import wp10_config
+	import wp10_selection
+
+	def run_validate(work: str, git_commit: str, *, require_handoff: bool = False, **kw: Any) -> dict:
+		importlib.reload(wp10_config)
+		importlib.reload(wp10_selection)
+		importlib.reload(validate_wp10)
+		return validate_wp10.validate_tree(work, git_commit, require_handoff=require_handoff, **kw)
 
 	results: list[dict] = []
 	with tempfile.TemporaryDirectory() as td:
@@ -77,7 +99,7 @@ def main() -> int:
 			results,
 			control="criteria_tsv_field_count",
 			expect_check="tsv_field_count:consolidated/criteria-evidence-index.tsv",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_findings_tsv")
@@ -93,7 +115,7 @@ def main() -> int:
 			results,
 			control="findings_tsv_field_count",
 			expect_check="tsv_field_count:consolidated/findings-index.tsv",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_coverage_tsv")
@@ -106,7 +128,7 @@ def main() -> int:
 			results,
 			control="coverage_tsv_field_count",
 			expect_check="tsv_field_count:consolidated/coverage-table.tsv",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_gate_tsv")
@@ -119,7 +141,7 @@ def main() -> int:
 			results,
 			control="gate_tsv_field_count",
 			expect_check="tsv_field_count:consolidated/gate-index.tsv",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_no_findings")
@@ -128,7 +150,7 @@ def main() -> int:
 			results,
 			control="remove_findings_index",
 			expect_check="findings_index_present",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_no_criteria")
@@ -137,7 +159,7 @@ def main() -> int:
 			results,
 			control="remove_criteria_index",
 			expect_check="criteria_index_present",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_cov")
@@ -149,7 +171,7 @@ def main() -> int:
 			results,
 			control="remove_coverage_wp01",
 			expect_check="coverage_nine_wps",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_delta_dup")
@@ -161,7 +183,7 @@ def main() -> int:
 			results,
 			control="duplicate_delta_id",
 			expect_check="delta_unique_ids",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_find_row")
@@ -173,7 +195,7 @@ def main() -> int:
 			results,
 			control="remove_findings_row",
 			expect_check="open_finding_rows_reconciles",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_gate_rows")
@@ -185,7 +207,7 @@ def main() -> int:
 			results,
 			control="remove_gate_row",
 			expect_check="gate_index_nine_rows",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_gate_path")
@@ -200,7 +222,7 @@ def main() -> int:
 			results,
 			control="corrupt_gate_receipt_path",
 			expect_check="gate_receipt_paths",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_no_seal")
@@ -209,7 +231,7 @@ def main() -> int:
 			results,
 			control="remove_compliance_seal",
 			expect_check="compliance_seal_present",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_no_manifest")
@@ -218,7 +240,7 @@ def main() -> int:
 			results,
 			control="remove_wp10_manifest",
 			expect_check="wp10_handoff_blobs",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_audit_only")
@@ -226,7 +248,7 @@ def main() -> int:
 			results,
 			control="inject_product_path_diff",
 			expect_check="audit_only_diff",
-			res=validate_tree(
+			res=run_validate(
 				work,
 				args.git_commit,
 				require_handoff=False,
@@ -240,7 +262,7 @@ def main() -> int:
 			results,
 			control="remove_sealed_readme",
 			expect_check="seal_digest_match",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_fake_sha")
@@ -260,43 +282,38 @@ def main() -> int:
 			results,
 			control="fabricated_report_audit_sha",
 			expect_check="cited_audit_anchors_resolve",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_rejected_upstream_rel")
-		cpath = os.path.join(work, "consolidated/criteria-evidence-index.tsv")
-		clines = open(cpath, encoding="utf-8").readlines()
-		if len(clines) > 1:
-			parts = clines[1].rstrip("\n").split("\t")
-			while len(parts) < 8:
-				parts.append("")
-			parts[7] = "wp-03/evidence.jsonl"
-			clines[1] = "\t".join(parts) + "\n"
-			open(cpath, "w", encoding="utf-8").writelines(clines)
-		record(
-			results,
-			control="reject_superseded_wp03_evidence_path",
-			expect_check="upstream_evidence_path_accepted",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+		cfg_saved = _patch_wp10_config(
+			'"rel": "wp-03/attempt-02/evidence.jsonl",',
+			'"rel": "wp-03/evidence.jsonl",',
 		)
+		try:
+			record(
+				results,
+				control="reject_superseded_wp03_evidence_path",
+				expect_check="selection_config_matches_derived",
+				res=run_validate(work, args.git_commit, require_handoff=False),
+			)
+		finally:
+			open(WP10_CONFIG, "w", encoding="utf-8").write(cfg_saved)
 
 		work = new_sandbox(td, "w_superseded_receipt_pin")
-		gpath = os.path.join(work, "consolidated/gate-index.tsv")
-		glines = open(gpath, encoding="utf-8").readlines()
-		for i, ln in enumerate(glines):
-			if i > 0 and "REA-WP-02" in ln:
-				parts = ln.strip().split("\t")
-				parts[2] = "docs/audit/retrospective-2026-12/wp-02/qa-receipt.json"
-				parts[3] = "51d088fcc0000000000000000000000000000000"
-				glines[i] = "\t".join(parts) + "\n"
-				break
-		open(gpath, "w", encoding="utf-8").writelines(glines)
-		record(
-			results,
-			control="superseded_gate_receipt_pin",
-			expect_check="accepted_receipt_pins",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+		cfg_saved = _patch_wp10_config(
+			'"path": "docs/audit/retrospective-2026-12/wp-02/attempt-04/qa-receipt.json",\n\t\t"receipt_commit": "62f8e318e3831bc37795073829d5b6193f72c145",',
+			'"path": "docs/audit/retrospective-2026-12/wp-02/qa-receipt.json",\n\t\t"receipt_commit": "51d088fcc3dec8c87eda8b279c9058b78dfaa02e",',
 		)
+		try:
+			record(
+				results,
+				control="superseded_gate_receipt_pin",
+				expect_check="selection_config_matches_derived",
+				res=run_validate(work, args.git_commit, require_handoff=False),
+			)
+		finally:
+			open(WP10_CONFIG, "w", encoding="utf-8").write(cfg_saved)
 
 		work = new_sandbox(td, "w_missing_upstream_delta")
 		dpath = os.path.join(work, "delta-register.jsonl")
@@ -310,7 +327,7 @@ def main() -> int:
 			results,
 			control="drop_wp01_correction_delta",
 			expect_check="upstream_delta_register_closure",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 		work = new_sandbox(td, "w_bad_wp01_denominator")
@@ -330,7 +347,7 @@ def main() -> int:
 			results,
 			control="corrupt_wp01_frozen_denominator",
 			expect_check="coverage_wp01_denominator",
-			res=validate_tree(work, args.git_commit, require_handoff=False),
+			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
 
 	out_path = os.path.join(AUDIT_ROOT, "wp-10/validation/controls-results.json")

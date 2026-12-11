@@ -1,4 +1,4 @@
-"""Accepted upstream evidence selection — pinned rules, validator hooks (WP-10 r6 addendum)."""
+"""Selection validation: derive from receipt chain, compare config and artifacts."""
 from __future__ import annotations
 
 import json
@@ -15,33 +15,16 @@ from wp10_config import (
 	REPO_ROOT,
 	UPSTREAM_EVIDENCE,
 )
+from wp10_derive import (
+	allowed_upstream_rel,
+	delta_ids_from_derived,
+	derive_selection,
+)
 from wp10_io import sha256_file, tsv_split_line
 
-ALLOWED_UPSTREAM_REL = frozenset(spec["rel"] for spec in UPSTREAM_EVIDENCE)
-
-# Paths that must never appear as consolidation inputs (rejected / superseded attempts).
-REJECTED_UPSTREAM_REL = frozenset(
-	{
-		"wp-03/evidence.jsonl",
-		"wp-02/evidence.jsonl",
-		"wp-02/qa-receipt.json",
-	},
-)
-
 CORRECTION_DELTA_BY_WP: dict[str, list[str]] = {
-	"01": [
-		"D-WP01-A2-0003",
-	],
-	"02": [
-		"WP02-DELTA-A04-0001",
-	],
-}
-
-NEXT_GATE_GIT_PIN: dict[str, tuple[str, str]] = {
-	"02": (
-		"immutable_inputs.g03_base_commit",
-		"62f8e318e3831bc37795073829d5b6193f72c145",
-	),
+	"01": ["D-WP01-A2-0003"],
+	"02": ["WP02-DELTA-A04-0001"],
 }
 
 
@@ -61,135 +44,91 @@ def git_ancestor(ancestor: str, descendant: str) -> bool:
 	)
 
 
-def upstream_delta_ids_from_sources() -> set[str]:
-	ids: set[str] = set()
-	for rel in DELTA_SOURCES:
-		path = os.path.join(AUDIT_ROOT, rel)
-		if not os.path.isfile(path):
-			continue
-		for ln in open(path, encoding="utf-8"):
-			if not ln.strip():
-				continue
-			row = json.loads(ln)
-			did = row.get("delta_id") or row.get("id")
-			if did:
-				ids.add(str(did))
-	return ids
+def get_derived_selection() -> Any:
+	sel = derive_selection()
+	return sel
 
 
-def merged_delta_ids(root: str) -> set[str]:
-	path = os.path.join(root, "delta-register.jsonl")
-	if not os.path.isfile(path):
-		return set()
-	ids: set[str] = set()
-	for ln in open(path, encoding="utf-8"):
-		if not ln.strip():
-			continue
-		row = json.loads(ln)
-		did = row.get("delta_id") or row.get("id")
-		if did:
-			ids.add(str(did))
-	return ids
-
-
-def evidence_digest_bindings(wp: str, rel: str) -> tuple[str, str]:
-	"""Return (sha256, binding_source) for an evidence file."""
-	full = os.path.join(AUDIT_ROOT, rel)
-	digest = sha256_file(full) if os.path.isfile(full) else ""
-	binding = ""
-	if wp == "01" and rel == "wp-01/attempt-02/evidence.jsonl":
-		rpath = os.path.join(AUDIT_ROOT, "wp-01/attempt-02/qa-receipt-v2.json")
-		if os.path.isfile(rpath):
-			r = json.load(open(rpath, encoding="utf-8"))
-			want = str((r.get("immutable_inputs") or {}).get("evidence_jsonl_sha256", ""))
-			if want:
-				binding = f"wp-01/attempt-02/qa-receipt-v2.json immutable_inputs.evidence_jsonl_sha256"
-				if digest and digest != want:
-					return digest, f"MISMATCH want {want[:12]}"
-	elif wp == "01" and rel == "wp-01/evidence.jsonl":
-		mp = os.path.join(AUDIT_ROOT, "wp-01/manifest.json")
-		if os.path.isfile(mp):
-			m = json.load(open(mp, encoding="utf-8"))
-			for art in m.get("artifacts") or []:
-				if isinstance(art, dict) and art.get("path") == "evidence.jsonl" and art.get("sha256"):
-					want = str(art["sha256"])
-					binding = "wp-01/manifest.json artifacts.evidence.jsonl.sha256"
-					if digest and digest != want:
-						return digest, f"MISMATCH want {want[:12]}"
-					break
-	return digest, binding or "local sha256 only"
-
-
-def build_wp_selection_records() -> list[dict[str, Any]]:
-	"""Per-WP selection row for report §2 (verified at consolidation time)."""
-	by_wp: dict[str, list[dict[str, str]]] = {}
-	for spec in UPSTREAM_EVIDENCE:
-		by_wp.setdefault(spec["wp"], []).append(spec)
-	records: list[dict[str, Any]] = []
-	for rec in ACCEPTED_RECEIPTS:
-		wp = rec["wp"]
-		sources = by_wp.get(wp, [])
-		src_rows: list[dict[str, Any]] = []
-		row_count = 0
-		for spec in sources:
-			rel = spec["rel"]
-			n = sum(1 for ln in open(os.path.join(AUDIT_ROOT, rel), encoding="utf-8") if ln.strip())
-			row_count += n
-			dig, bind = evidence_digest_bindings(wp, rel)
-			src_rows.append(
-				{
-					"rel": rel,
-					"row_count": n,
-					"sha256": dig,
-					"digest_binding": bind,
-					"selection_rule": spec.get("selection_rule", ""),
-				},
+def validate_selection_config_matches_derived(res: dict, *, fail, ok) -> Any:
+	sel = derive_selection()
+	if sel.errors:
+		fail(res, "selection_config_matches_derived", sel.errors[0])
+		return sel
+	for rec in sel.receipts:
+		cfg = next((r for r in ACCEPTED_RECEIPTS if r["wp"] == rec.wp), None)
+		if not cfg:
+			fail(res, "selection_config_matches_derived", f"WP-{rec.wp}:missing config receipt")
+			return sel
+		if cfg["path"] != rec.receipt_path or cfg["receipt_commit"] != rec.receipt_commit:
+			fail(
+				res,
+				"selection_config_matches_derived",
+				f"WP-{rec.wp}:config {cfg['receipt_commit'][:8]} derived {rec.receipt_commit[:8]} ({rec.derived_from_field})",
 			)
-		if wp == "01":
-			rule = "merge"
-			merge_key = "evidence_id"
-			merge_overlap = "zero"
-			effective_rows = row_count
-		else:
-			rule = "replace"
-			merge_key = ""
-			merge_overlap = ""
-			effective_rows = row_count if len(sources) == 1 else row_count
-		git_rel = f"merge-base --is-ancestor {rec['receipt_commit'][:12]}… {ADMISSION_TIP[:12]}…"
-		git_ok = git_ancestor(rec["receipt_commit"], ADMISSION_TIP)
-		pin = NEXT_GATE_GIT_PIN.get(wp)
-		pin_line = ""
-		if pin:
-			pin_line = f"{pin[0]}={pin[1][:12]}…"
-		records.append(
-			{
-				"wp": wp,
-				"receipt_path": rec["path"],
-				"receipt_commit": rec["receipt_commit"],
-				"receipt_verdict": _receipt_verdict(rec["path"]),
-				"correction_delta_ids": CORRECTION_DELTA_BY_WP.get(wp, []),
-				"git_verify": git_rel,
-				"git_verify_ok": git_ok,
-				"next_gate_pin": pin_line,
-				"rule": rule,
-				"merge_key": merge_key,
-				"merge_overlap": merge_overlap,
-				"sources": src_rows,
-				"evidence_row_count": effective_rows,
-			},
-		)
-	return records
+			return sel
+		der_ev = sorted(sel.evidence_by_wp.get(rec.wp, []))
+		cfg_ev = sorted(x["rel"] for x in UPSTREAM_EVIDENCE if x["wp"] == rec.wp)
+		if der_ev != cfg_ev:
+			fail(
+				res,
+				"selection_config_matches_derived",
+				f"WP-{rec.wp}:evidence config={cfg_ev} derived={der_ev}",
+			)
+			return sel
+	der_d = sorted(sel.delta_register_paths)
+	cfg_d = sorted(DELTA_SOURCES)
+	missing_cfg = sorted(set(der_d) - set(cfg_d))
+	if missing_cfg:
+		fail(res, "selection_config_matches_derived", f"DELTA_SOURCES missing {missing_cfg[0]}")
+		return sel
+	ok(res, "selection_config_matches_derived", "9 receipts")
+	return sel
 
 
-def _receipt_verdict(path: str) -> str:
-	full = os.path.join(REPO_ROOT, path)
-	if not os.path.isfile(full):
-		return ""
-	return str(json.load(open(full, encoding="utf-8")).get("verdict", ""))
+def validate_derived_receipt_pins(root: str, res: dict, sel: Any, *, fail, ok) -> None:
+	if sel.errors:
+		fail(res, "accepted_receipt_pins", sel.errors[0])
+		return
+	gate_path = os.path.join(root, "consolidated/gate-index.tsv")
+	seal_path = os.path.join(root, "compliance-seal.json")
+	if not os.path.isfile(gate_path):
+		fail(res, "accepted_receipt_pins", "missing gate-index")
+		return
+	rows: dict[str, tuple[str, str]] = {}
+	for i, ln in enumerate(open(gate_path, encoding="utf-8")):
+		if i == 0 or not ln.strip():
+			continue
+		parts = tsv_split_line(ln.rstrip("\n"))
+		if len(parts) >= 4:
+			rows[parts[1]] = (parts[2], parts[3])
+	for rec in sel.receipts:
+		label = f"REA-WP-{rec.wp}"
+		got = rows.get(label)
+		if not got or got[0] != rec.receipt_path or got[1] != rec.receipt_commit:
+			fail(
+				res,
+				"accepted_receipt_pins",
+				f"{label}:artifact {got} derived {rec.receipt_path}@{rec.receipt_commit[:8]}",
+			)
+			return
+	if os.path.isfile(seal_path):
+		seal = json.load(open(seal_path, encoding="utf-8"))
+		for rec in sel.receipts:
+			srec = next((s for s in seal.get("accepted_receipts") or [] if str(s.get("wp")) == rec.wp), None)
+			if not srec:
+				fail(res, "accepted_receipt_pins", f"seal WP-{rec.wp} missing")
+				return
+			if srec.get("path") != rec.receipt_path or srec.get("receipt_commit") != rec.receipt_commit:
+				fail(res, "accepted_receipt_pins", f"seal WP-{rec.wp} mismatch derived")
+				return
+	ok(res, "accepted_receipt_pins", "gate-index+seal vs derivation")
 
 
-def validate_upstream_rel_in_criteria(root: str, res: dict, *, fail, ok) -> None:
-	"""Fail if criteria index cites a rejected or non-allowed evidence path."""
+def validate_derived_evidence_paths(root: str, res: dict, sel: Any, *, fail, ok) -> None:
+	if sel.errors:
+		fail(res, "upstream_evidence_path_accepted", sel.errors[0])
+		return
+	allowed = allowed_upstream_rel(sel)
 	path = os.path.join(root, "consolidated/criteria-evidence-index.tsv")
 	if not os.path.isfile(path):
 		return
@@ -201,55 +140,41 @@ def validate_upstream_rel_in_criteria(root: str, res: dict, *, fail, ok) -> None
 		if len(parts) < 8:
 			continue
 		rel = parts[7].strip()
-		if rel in REJECTED_UPSTREAM_REL or rel not in ALLOWED_UPSTREAM_REL:
-			bad.append(f"L{i+1}:{rel}")
+		if rel not in allowed:
+			wp = parts[1].replace("REA-WP-", "")
+			bad.append(f"WP-{wp}:{rel}")
 	if bad:
-		fail(res, "upstream_evidence_path_accepted", ",".join(bad[:5]))
+		fail(res, "upstream_evidence_path_accepted", bad[0])
 	else:
-		ok(res, "upstream_evidence_path_accepted", str(len(ALLOWED_UPSTREAM_REL)))
+		ok(res, "upstream_evidence_path_accepted", str(len(allowed)))
+
+
+def validate_upstream_rel_in_criteria(root: str, res: dict, *, fail, ok) -> None:
+	sel = derive_selection()
+	validate_derived_evidence_paths(root, res, sel, fail=fail, ok=ok)
 
 
 def validate_accepted_receipt_pins(root: str, res: dict, *, fail, ok) -> None:
-	gate_path = os.path.join(root, "consolidated/gate-index.tsv")
-	seal_path = os.path.join(root, "compliance-seal.json")
-	if not os.path.isfile(gate_path):
-		fail(res, "accepted_receipt_pins", "missing gate-index")
-		return
-	rows: dict[str, tuple[str, str]] = {}
-	for i, ln in enumerate(open(gate_path, encoding="utf-8")):
-		if i == 0 or not ln.strip():
-			continue
-		parts = tsv_split_line(ln.rstrip("\n"))
-		if len(parts) < 5:
-			continue
-		wp_label = parts[1]
-		rows[wp_label] = (parts[2], parts[3])
-	for rec in ACCEPTED_RECEIPTS:
-		label = f"REA-WP-{rec['wp']}"
-		got = rows.get(label)
-		if not got or got[0] != rec["path"] or got[1] != rec["receipt_commit"]:
-			fail(
-				res,
-				"accepted_receipt_pins",
-				f"{label} want {rec['path']}@{rec['receipt_commit'][:8]}",
-			)
-			return
-	if os.path.isfile(seal_path):
-		seal = json.load(open(seal_path, encoding="utf-8"))
-		for srec in seal.get("accepted_receipts") or []:
-			wp = str(srec.get("wp", "")).zfill(2)
-			want = next((r for r in ACCEPTED_RECEIPTS if r["wp"] == wp), None)
-			if not want:
-				continue
-			if srec.get("path") != want["path"] or srec.get("receipt_commit") != want["receipt_commit"]:
-				fail(res, "accepted_receipt_pins", f"seal G{want['gate'][1:]}")
-				return
-	ok(res, "accepted_receipt_pins", "gate-index+seal")
+	sel = derive_selection()
+	validate_derived_receipt_pins(root, res, sel, fail=fail, ok=ok)
 
 
 def validate_upstream_deltas_merged(root: str, res: dict, *, fail, ok) -> None:
-	want = upstream_delta_ids_from_sources()
-	have = merged_delta_ids(root)
+	sel = derive_selection()
+	if sel.errors:
+		fail(res, "upstream_delta_register_closure", sel.errors[0])
+		return
+	want = delta_ids_from_derived(sel)
+	have: set[str] = set()
+	dpath = os.path.join(root, "delta-register.jsonl")
+	if os.path.isfile(dpath):
+		for ln in open(dpath, encoding="utf-8"):
+			if not ln.strip():
+				continue
+			row = json.loads(ln)
+			did = row.get("delta_id") or row.get("id")
+			if did:
+				have.add(str(did))
 	missing = sorted(want - have)
 	if missing:
 		fail(res, "upstream_delta_register_closure", missing[0])
@@ -265,7 +190,7 @@ def validate_wp01_coverage_denominator(root: str, res: dict, *, fail, ok) -> Non
 	want_assigned = str(d.get("frozen_assigned_total", ""))
 	want_effective = str(d.get("total_effective_evidence_rows", ""))
 	cov_path = os.path.join(root, "consolidated/coverage-table.tsv")
-	if not cov_path or not os.path.isfile(cov_path):
+	if not os.path.isfile(cov_path):
 		fail(res, "coverage_wp01_denominator", "missing coverage")
 		return
 	metrics: dict[str, tuple[str, str]] = {}
@@ -283,6 +208,77 @@ def validate_wp01_coverage_denominator(root: str, res: dict, *, fail, ok) -> Non
 		fail(res, "coverage_wp01_denominator", f"effective want {want_effective}")
 	else:
 		ok(res, "coverage_wp01_denominator", want_assigned)
+
+
+def evidence_digest_bindings(wp: str, rel: str) -> tuple[str, str]:
+	full = os.path.join(AUDIT_ROOT, rel)
+	digest = sha256_file(full) if os.path.isfile(full) else ""
+	binding = ""
+	if wp == "01" and rel == "wp-01/attempt-02/evidence.jsonl":
+		rpath = os.path.join(AUDIT_ROOT, "wp-01/attempt-02/qa-receipt-v2.json")
+		if os.path.isfile(rpath):
+			r = json.load(open(rpath, encoding="utf-8"))
+			want = str((r.get("immutable_inputs") or {}).get("evidence_jsonl_sha256", ""))
+			if want:
+				binding = "wp-01/attempt-02/qa-receipt-v2.json immutable_inputs.evidence_jsonl_sha256"
+				if digest and digest != want:
+					return digest, f"MISMATCH want {want[:12]}"
+	elif wp == "01" and rel == "wp-01/evidence.jsonl":
+		mp = os.path.join(AUDIT_ROOT, "wp-01/manifest.json")
+		if os.path.isfile(mp):
+			m = json.load(open(mp, encoding="utf-8"))
+			for art in m.get("artifacts") or []:
+				if isinstance(art, dict) and art.get("path") == "evidence.jsonl" and art.get("sha256"):
+					want = str(art["sha256"])
+					binding = "wp-01/manifest.json artifacts.evidence.jsonl.sha256"
+					if digest and digest != want:
+						return digest, f"MISMATCH want {want[:12]}"
+					break
+	return digest, binding or "local sha256 only"
+
+
+def build_wp_selection_records() -> list[dict[str, Any]]:
+	sel = derive_selection()
+	if sel.errors:
+		return [{"wp": "ERR", "error": e} for e in sel.errors]
+	records: list[dict[str, Any]] = []
+	for rec in sel.receipts:
+		src_rows: list[dict[str, Any]] = []
+		row_count = 0
+		for rel in sel.evidence_by_wp.get(rec.wp, []):
+			n = sum(1 for ln in open(os.path.join(AUDIT_ROOT, rel), encoding="utf-8") if ln.strip())
+			row_count += n
+			dig, bind = evidence_digest_bindings(rec.wp, rel)
+			src_rows.append({"rel": rel, "row_count": n, "sha256": dig, "digest_binding": bind})
+		if rec.wp == "01":
+			rule, merge_key, merge_overlap = "merge", "evidence_id", "zero"
+		else:
+			rule, merge_key, merge_overlap = "replace", "", ""
+		records.append(
+			{
+				"wp": rec.wp,
+				"receipt_path": rec.receipt_path,
+				"receipt_commit": rec.receipt_commit,
+				"receipt_verdict": _receipt_verdict(rec.receipt_path),
+				"correction_delta_ids": CORRECTION_DELTA_BY_WP.get(rec.wp, []),
+				"derived_from_field": rec.derived_from_field,
+				"git_verify": f"merge-base --is-ancestor {rec.receipt_commit[:12]}… {ADMISSION_TIP[:12]}…",
+				"git_verify_ok": git_ancestor(rec.receipt_commit, ADMISSION_TIP),
+				"rule": rule,
+				"merge_key": merge_key,
+				"merge_overlap": merge_overlap,
+				"sources": src_rows,
+				"evidence_row_count": row_count,
+			},
+		)
+	return records
+
+
+def _receipt_verdict(path: str) -> str:
+	full = os.path.join(REPO_ROOT, path)
+	if not os.path.isfile(full):
+		return ""
+	return str(json.load(open(full, encoding="utf-8")).get("verdict", ""))
 
 
 FIVE_QUANTITY_REPRO: list[dict[str, str]] = [
