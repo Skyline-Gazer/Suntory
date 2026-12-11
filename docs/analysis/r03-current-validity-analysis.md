@@ -21,7 +21,10 @@ SR-COMMIT-50 / SR-PATH-30 / SR-WP06-WEAK were **not executed** in round 1. Per G
 | DELETED EncryptedSurfaces anchor | `gh api …/git/trees/c8b3c134…?recursive=1 --jq 'map(select(test("EncryptedSurfaces")))'` | `[]` |
 
 **No row marked `RESOLVED` without dev-tree or frozen receipt evidence.** `ART:0013`, `TC:0081`–`TC:0083`
-cite `94cd3b0ce:…/wp-06/evidence.jsonl` plus absent `EncryptedSurfaces.spec.ts` on `dev@c8b3c134`.
+cite `94cd3b0ce:…/wp-06/evidence.jsonl` plus absent `EncryptedSurfaces.spec.ts` on `dev@c8b3c134`. Eight
+`R2-IMPL:B2-*` rows use `group_validity=VERIFIED_RECEIPT` (frozen `wp-05/qa-receipt-v2.json` verdict).
+`MERGE:0050` artifacts verified on `dev@c8b3c134` (`gh api contents` for PR #102 touched paths); class
+`QUALITY_GATE_GAP` (merge-push CI invocation), not an unverified must-fix defect.
 
 ## Group verdicts (summary)
 
@@ -41,7 +44,8 @@ cite `94cd3b0ce:…/wp-06/evidence.jsonl` plus absent `EncryptedSurfaces.spec.ts
 
 Uses authorized set: `MUST_FIX_CURRENT_DEFECT`, `ADMISSION_BLOCKER`, `DESIGN_BEHAVIOR_DEVIATION`,
 `QUALITY_GATE_GAP`, `FOLD_INTO_EXISTING_WP`, `RESOLVED`, `DUPLICATE`, `INVALID`,
-`HISTORICAL_LIMITATION`, `ACCEPTED_LIMITATION`, `DEFERRED_NON_BLOCKING`, plus explicit `NOT_VERIFIED` sampling remainders.
+`HISTORICAL_LIMITATION`, `ACCEPTED_LIMITATION`, `DEFERRED_NON_BLOCKING`, plus explicit `NOT_VERIFIED` sampling remainders
+and `VERIFIED_RECEIPT` / `VERIFIED_DEV` / `VERIFIED_PRESENT` for evidenced current-validity judgments.
 
 **Rule G-R03-NON-WP-EDIT:** `R03G-WP05-COMMIT` and `R03G-WP05-PATH` rows are audit bookkeeping (`bookkeeping_class=NON_WP_EDIT`);
 `fold_target_wp` is null and `disposition_class=HISTORICAL_LIMITATION`.

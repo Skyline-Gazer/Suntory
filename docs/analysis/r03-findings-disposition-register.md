@@ -25,7 +25,7 @@ Machine-readable register: [`r03-findings-disposition-register.jsonl`](./r03-fin
 ## Coverage
 
 - Register rows: **3182** (command: `wc -l docs/analysis/r03-findings-disposition-register.jsonl`).
-- Distinct groups: **48**.
+- Distinct `bucket_key` values: **48**; distinct `group_id` values: **25** (`python3 -c "…"` on register JSONL).
 
 ### Disposition class totals
 

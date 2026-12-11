@@ -17,33 +17,50 @@
     },
     {
       "id": "NC-03-duplicate-register",
+      "predicate": "register finding_id unique",
       "expected": "FAIL on forced duplicate",
-      "observed": "PASS",
-      "command": "len(register_ids)==len(set(register_ids))",
-      "detail": "delivered unique=True; forced duplicate ART:0005 would FAIL=True"
+      "observed": "FAIL",
+      "bad_fixture": "nc03-register-with-duplicate.jsonl (contractor scratch)",
+      "command": "python3 docs/reports/r03-negative-controls-run.py # predicate on fixture nc03-register-with-duplicate.jsonl",
+      "bad_fixture_output": "row_count=3183 unique_count=3182 duplicate=yes",
+      "delivered_artifact": "PASS",
+      "delivered_output": "row_count=3182 unique_count=3182 duplicate=no"
     },
     {
       "id": "NC-04-invalid-fold-wp",
+      "predicate": "fold_target_wp \u2208 known_WP_inventory",
       "expected": "FAIL if fold_target_wp \u2209 known_WP_inventory",
-      "observed": "PASS",
-      "command": "manifest L5-WP natives from docs/_meta/manifest.json",
-      "detail": "invalid fold rows: 0; sample=[]"
+      "observed": "FAIL",
+      "bad_fixture": "nc04-register-invalid-fold.jsonl (ART:0005 \u2192 L5-WP-999)",
+      "command": "check_fold_inventory(fixture, manifest L5-WP natives)",
+      "bad_fixture_output": "invalid_fold_rows=1 sample=['ART:0005']",
+      "delivered_artifact": "PASS",
+      "delivered_output": "invalid_fold_rows=0 sample=[]"
     },
     {
       "id": "NC-05-false-resolved",
+      "predicate": "RESOLVED implies dev-tree verification",
       "expected": "FAIL if G08:func:0003 RESOLVED without dev fix",
-      "observed": "PASS",
+      "observed": "FAIL",
       "counterexample_finding": "G08:func:0003",
-      "command": "register disposition_class for G08:func:0003",
-      "detail": "class=FOLD_INTO_EXISTING_WP, validity=VERIFIED_PRESENT"
+      "bad_fixture": "nc05-register-false-resolved.jsonl",
+      "command": "check_false_resolved(fixture)",
+      "bad_fixture_output": "G08:func:0003 disposition_class=RESOLVED",
+      "delivered_artifact": "PASS",
+      "delivered_output": "G08:func:0003 disposition_class=FOLD_INTO_EXISTING_WP"
     },
     {
       "id": "NC-06-wp-without-gate",
+      "predicate": "proposed WP has gate + gate_owner",
       "expected": "FAIL for proposed WP lacking gate/owner",
-      "observed": "PASS",
-      "command": "grep docs/plans/r03-roadmap-adjustment-proposal.md for new WP count",
-      "detail": "delivered proposal declares 0 new WPs; bad_proposal HYPOTHETICAL-WP absent"
+      "observed": "FAIL",
+      "bad_fixture": "nc06-proposal-no-gate.json",
+      "command": "check_wp_proposal(nc06-proposal-no-gate.json)",
+      "bad_fixture_output": "proposed_wps=1 missing_gate_or_owner=1",
+      "delivered_artifact": "PASS",
+      "delivered_output": "proposed_wps=0 missing_gate_or_owner=0"
     }
   ],
-  "execution_note": "Contractor run WP-R03 remediation r2: all six controls executed with commands recorded."
+  "scratch_fixtures_note": "Bad fixtures written under contractor scratch (R03_NC_SCRATCH); not committed.",
+  "execution_note": "WP-R03 remediation r3: NC-03..NC-06 predicates executed on bad fixtures (expect FAIL) and delivered artifacts (expect PASS)."
 }

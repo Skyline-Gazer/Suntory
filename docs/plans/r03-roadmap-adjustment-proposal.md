@@ -5,7 +5,7 @@
 ## Adjusted work order (preferred path)
 
 1. **Close L5 Wave 1A gaps on `dev`** — merged WPs 01–04, 06; hold WP-05 on Issue #6 gate.
-2. **Wave 1B trim chain** — L5-WP-07 → 08 → 09 → 10 (open PRs per manifest; Issue #3).
+2. **Wave 1B trim chain** — L5-WP-07 → 08 → 09 → 10 (no open product PR for WP-07…10 on `dev`; Issue #3).
 3. **Stage-2 parallel** — L5-WP-11A (identity/feeds) || L5-WP-11B (router/a11y); then **L5-WP-11C** convergence.
 4. **REA hygiene (non-code)** — close UNVERIFIED evidence gaps via gate receipts, not new product phases.
 
