@@ -1,14 +1,225 @@
 {
+  "git_commit": "88af85b77",
+  "baseline_validate_ok": true,
+  "baseline_checks_passed": [
+    "denominator_unchanged",
+    "evidence_nonempty",
+    "evidence_paths_checked",
+    "coverage_complete",
+    "handoff_present",
+    "handoff_digest_binding",
+    "handoff_digest_binding",
+    "product_evidence_path_resolves",
+    "product_line_range_valid",
+    "executed_row_anchors",
+    "raw_log_path_resolves",
+    "keep_anchor_resolves",
+    "verdicts_reproduce"
+  ],
   "controls": [
     {
-      "control": "CTRL:001",
-      "check": "baseline_validate",
-      "ok": true
+      "control": "NC:keep_anchor_resolves",
+      "target_check": "keep_anchor_resolves",
+      "mutation": "G08:func:F-01 evidence_path -> src/pages/posts/[...slug].astro.bogus",
+      "ok": true,
+      "observed_checks_failed": [
+        "keep_anchor_resolves",
+        "product_evidence_path_resolves"
+      ],
+      "failure_messages": [
+        "product_evidence_path_resolves: G08:func:F-01 missing src/pages/posts/[...slug].astro.bogus @ 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+        "keep_anchor_resolves: G08:func:F-01 KEEP path missing src/pages/posts/[...slug].astro.bogus"
+      ]
     },
     {
-      "control": "CTRL:002",
-      "check": "evidence_path_negative_control",
-      "ok": true
+      "control": "NC:keep_anchor_audit_omission",
+      "target_check": "keep_anchor_resolves",
+      "mutation": "G08:func:F-01 verdict AUDIT_OMISSION with empty evidence_path",
+      "ok": true,
+      "observed_checks_failed": [
+        "keep_anchor_resolves",
+        "product_line_range_valid",
+        "verdicts_reproduce"
+      ],
+      "failure_messages": [
+        "product_line_range_valid: G08:func:F-01 line_range without evidence_path",
+        "keep_anchor_resolves: G08:func:F-01 KEEP AUDIT_OMISSION undispositioned anchor",
+        "verdicts_reproduce: G08:func:F-01: verdict 'AUDIT_OMISSION' != 'REA_VERIFIED_PASS'"
+      ]
+    },
+    {
+      "control": "NC:raw_log_path_resolves",
+      "target_check": "raw_log_path_resolves",
+      "mutation": "G08:func:0001 raw_log_path -> missing shards/E2/raw/does-not-exist-transcript.log",
+      "ok": true,
+      "observed_checks_failed": [
+        "raw_log_path_resolves"
+      ],
+      "failure_messages": [
+        "raw_log_path_resolves: G08:func:0001 -> shards/E2/raw/does-not-exist-transcript.log"
+      ]
+    },
+    {
+      "control": "NC:product_line_range_valid",
+      "target_check": "product_line_range_valid",
+      "mutation": "G08:func:F-01 line_range -> 99999-99999",
+      "ok": true,
+      "observed_checks_failed": [
+        "product_line_range_valid"
+      ],
+      "failure_messages": [
+        "product_line_range_valid: G08:func:F-01 src/config/siteConfig.ts 99999-99999"
+      ]
+    },
+    {
+      "control": "NC:executed_row_anchors",
+      "target_check": "executed_row_anchors",
+      "mutation": "G08:func:0001 remove output_sha256",
+      "ok": true,
+      "observed_checks_failed": [
+        "executed_row_anchors"
+      ],
+      "failure_messages": [
+        "executed_row_anchors: G08:func:0001 missing output_sha256"
+      ]
+    },
+    {
+      "control": "NC:output_sha256_matches_log",
+      "target_check": "output_sha256_matches_log",
+      "mutation": "G08:func:0001 output_sha256 -> 0000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true,
+      "observed_checks_failed": [
+        "output_sha256_matches_log"
+      ],
+      "failure_messages": [
+        "output_sha256_matches_log: G08:func:0001"
+      ]
+    },
+    {
+      "control": "NC:coverage_complete",
+      "target_check": "coverage_complete",
+      "mutation": "evidence.jsonl drop final criterion row",
+      "ok": true,
+      "observed_checks_failed": [
+        "coverage_complete",
+        "verdicts_reproduce"
+      ],
+      "failure_messages": [
+        "coverage_complete: missing 1: ['G08:deploy:006']",
+        "verdicts_reproduce: extra recomputed: ['G08:deploy:006']"
+      ]
+    },
+    {
+      "control": "NC:verdicts_reproduce",
+      "target_check": "verdicts_reproduce",
+      "mutation": "G08:func:F-01 flip verdict in committed evidence.jsonl",
+      "ok": true,
+      "observed_checks_failed": [
+        "verdicts_reproduce"
+      ],
+      "failure_messages": [
+        "verdicts_reproduce: G08:func:F-01: verdict 'FAIL' != 'REA_VERIFIED_PASS'"
+      ]
+    },
+    {
+      "control": "NC:denominator_unchanged",
+      "target_check": "denominator_unchanged",
+      "mutation": "criteria/criterion-denominator.json total += 1",
+      "ok": true,
+      "observed_checks_failed": [
+        "denominator_unchanged"
+      ],
+      "failure_messages": [
+        "denominator_unchanged: criterion denominator drift"
+      ]
+    },
+    {
+      "control": "NC:handoff_digest_binding",
+      "target_check": "handoff_digest_binding",
+      "mutation": "handoff-commit.json manifest_sha256 corrupt",
+      "ok": true,
+      "observed_checks_failed": [
+        "handoff_digest_binding"
+      ],
+      "failure_messages": [
+        "handoff_digest_binding: manifest_sha256 mismatch"
+      ]
+    },
+    {
+      "control": "NC:handoff_present",
+      "target_check": "handoff_present",
+      "mutation": "delete handoff-commit.json",
+      "ok": true,
+      "observed_checks_failed": [
+        "handoff_present"
+      ],
+      "failure_messages": [
+        "handoff_present: missing handoff-commit.json"
+      ]
+    },
+    {
+      "control": "NC:evidence_path_resolves",
+      "target_check": "evidence_path_resolves",
+      "mutation": "G08:func:0001 evidence_path -> shards/E2/raw/missing-receipt.json",
+      "ok": true,
+      "observed_checks_failed": [
+        "evidence_path_resolves"
+      ],
+      "failure_messages": [
+        "evidence_path_resolves: G08:func:0001 -> shards/E2/raw/missing-receipt.json"
+      ]
+    },
+    {
+      "control": "NC:product_evidence_path_resolves",
+      "target_check": "product_evidence_path_resolves",
+      "mutation": "G08:func:F-01 evidence_path -> src/no/such/file.ts",
+      "ok": true,
+      "observed_checks_failed": [
+        "keep_anchor_resolves",
+        "product_evidence_path_resolves"
+      ],
+      "failure_messages": [
+        "product_evidence_path_resolves: G08:func:F-01 missing src/no/such/file.ts @ 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+        "keep_anchor_resolves: G08:func:F-01 KEEP path missing src/no/such/file.ts"
+      ]
+    },
+    {
+      "control": "NC:observed_nonempty",
+      "target_check": "observed_nonempty",
+      "mutation": "G08:func:F-01 observed -> empty",
+      "ok": true,
+      "observed_checks_failed": [
+        "observed_nonempty"
+      ],
+      "failure_messages": [
+        "observed_nonempty: G08:func:F-01"
+      ]
+    },
+    {
+      "control": "NC:evidence_nonempty",
+      "target_check": "evidence_nonempty",
+      "mutation": "evidence.jsonl truncated to zero rows",
+      "ok": true,
+      "observed_checks_failed": [
+        "coverage_complete",
+        "evidence_nonempty",
+        "executed_row_anchors",
+        "keep_anchor_resolves",
+        "product_evidence_path_resolves",
+        "product_line_range_valid",
+        "raw_log_path_resolves",
+        "verdicts_reproduce"
+      ],
+      "failure_messages": [
+        "evidence_nonempty: zero evidence rows",
+        "coverage_complete: missing 115: ['G08:a11y:001', 'G08:a11y:002', 'G08:a11y:003', 'G08:a11y:004', 'G08:a11y:005']",
+        "product_evidence_path_resolves: zero product paths examined",
+        "product_line_range_valid: zero line ranges examined",
+        "executed_row_anchors: zero executed rows examined",
+        "raw_log_path_resolves: zero raw logs examined at commit",
+        "keep_anchor_resolves: zero KEEP anchors examined",
+        "verdicts_reproduce: extra recomputed: ['G08:a11y:001', 'G08:a11y:002', 'G08:a11y:003', 'G08:a11y:004', 'G08:a11y:005']"
+      ]
     }
   ]
 }

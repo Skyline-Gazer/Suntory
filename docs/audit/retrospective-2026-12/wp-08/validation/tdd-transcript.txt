@@ -1,1 +1,33 @@
-WP-08 r1 controls: validate + evidence_path negative.
+WP-08 negative controls @ 88af85b77
+baseline_validate_ok=True
+controls_run=15
+NC:keep_anchor_resolves: target=keep_anchor_resolves ok=True fired=['keep_anchor_resolves', 'product_evidence_path_resolves']
+  sample: product_evidence_path_resolves: G08:func:F-01 missing src/pages/posts/[...slug].astro.bogus @ 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd
+NC:keep_anchor_audit_omission: target=keep_anchor_resolves ok=True fired=['keep_anchor_resolves', 'product_line_range_valid', 'verdicts_reproduce']
+  sample: product_line_range_valid: G08:func:F-01 line_range without evidence_path
+NC:raw_log_path_resolves: target=raw_log_path_resolves ok=True fired=['raw_log_path_resolves']
+  sample: raw_log_path_resolves: G08:func:0001 -> shards/E2/raw/does-not-exist-transcript.log
+NC:product_line_range_valid: target=product_line_range_valid ok=True fired=['product_line_range_valid']
+  sample: product_line_range_valid: G08:func:F-01 src/config/siteConfig.ts 99999-99999
+NC:executed_row_anchors: target=executed_row_anchors ok=True fired=['executed_row_anchors']
+  sample: executed_row_anchors: G08:func:0001 missing output_sha256
+NC:output_sha256_matches_log: target=output_sha256_matches_log ok=True fired=['output_sha256_matches_log']
+  sample: output_sha256_matches_log: G08:func:0001
+NC:coverage_complete: target=coverage_complete ok=True fired=['coverage_complete', 'verdicts_reproduce']
+  sample: coverage_complete: missing 1: ['G08:deploy:006']
+NC:verdicts_reproduce: target=verdicts_reproduce ok=True fired=['verdicts_reproduce']
+  sample: verdicts_reproduce: G08:func:F-01: verdict 'FAIL' != 'REA_VERIFIED_PASS'
+NC:denominator_unchanged: target=denominator_unchanged ok=True fired=['denominator_unchanged']
+  sample: denominator_unchanged: criterion denominator drift
+NC:handoff_digest_binding: target=handoff_digest_binding ok=True fired=['handoff_digest_binding']
+  sample: handoff_digest_binding: manifest_sha256 mismatch
+NC:handoff_present: target=handoff_present ok=True fired=['handoff_present']
+  sample: handoff_present: missing handoff-commit.json
+NC:evidence_path_resolves: target=evidence_path_resolves ok=True fired=['evidence_path_resolves']
+  sample: evidence_path_resolves: G08:func:0001 -> shards/E2/raw/missing-receipt.json
+NC:product_evidence_path_resolves: target=product_evidence_path_resolves ok=True fired=['keep_anchor_resolves', 'product_evidence_path_resolves']
+  sample: product_evidence_path_resolves: G08:func:F-01 missing src/no/such/file.ts @ 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd
+NC:observed_nonempty: target=observed_nonempty ok=True fired=['observed_nonempty']
+  sample: observed_nonempty: G08:func:F-01
+NC:evidence_nonempty: target=evidence_nonempty ok=True fired=['coverage_complete', 'evidence_nonempty', 'executed_row_anchors', 'keep_anchor_resolves', 'product_evidence_path_resolves', 'product_line_range_valid', 'raw_log_path_resolves', 'verdicts_reproduce']
+  sample: evidence_nonempty: zero evidence rows
