@@ -587,9 +587,10 @@ test("§4.D unpublished local candidate: baseline must match remote ref", {
 test("§4.D correct per-WP baseline: execution-ready passes when head matches remote", {
 	skip: !bindingOk || !layout.activeDev || !ghOk,
 }, () => {
+	const devSha = remoteBranchHead(layout.fetchUrl, "refs/heads/dev");
 	const head = git(layout.activeDev, ["rev-parse", "HEAD"]);
 	const tree = git(layout.activeDev, ["rev-parse", "HEAD^{tree}"]);
-	assert.equal(head, layout.productDev);
+	assert.equal(head, devSha);
 	const { path, dir } = copyBinding((r) => {
 		r.per_wp_execution_baselines = {
 			"WP-DEV": {
