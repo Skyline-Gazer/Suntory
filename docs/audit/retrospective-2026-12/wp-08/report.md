@@ -1,0 +1,26 @@
+# REA-WP-08 (REA-G08) Audit-07 general runtime report
+
+## Method
+
+Principal harness `cursor` / `composer-2.5`. Admission base `git merge-base` ancestor of delivered tip from `2f7f1944f898f031d392583408660e2b321f8796`. Product tree read-only at `B=5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd`; shards E1/E2/E3 with isolated scratch builds under `docs/audit/retrospective-2026-12/wp-08/.scratch/`.
+
+## Derived performance budget
+
+Effective option **B** with **ICR-OD-10=D** per `issue#15 comment 7468573713`, proposal pin `fa4716372dbdd7a44fa3428177d77025f21fb69f`.
+
+## Coverage
+
+Frozen denominator **115** criteria; disposition rows **115**. Verdicts: {'REA_VERIFIED_PASS': 99, 'UNVERIFIED': 5, 'FAIL': 8, 'NOT_APPLICABLE': 1, 'NOT_COMPARABLE': 2}.
+
+## Limitations
+
+- F-66 motion equivalence deferred to REA-WP-09 (see `criteria/exclusions.jsonl`).
+- Several E2 security/runtime and Playwrightaxe criteria remain UNVERIFIED in this producer pass; no UNVERIFIED row is treated as PASS.
+- Firefly A/B browser recordings for Audit-07 were not re-run where G02 static anchors suffice; compare SHA `5de25c40` at read-only `rea-wp-02-test-firefly` when WP-09 consumes motion scenarios.
+
+## Reproduce
+
+```sh
+git checkout $(git rev-parse HEAD)
+python3 docs/audit/retrospective-2026-12/wp-08/scripts/finish.py
+```

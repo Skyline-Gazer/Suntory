@@ -1,0 +1,220 @@
+{
+  "audit_wp": "REA-WP-08",
+  "audit_gate": "REA-G08",
+  "version": "1.0.0",
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "base_commit": "2f7f1944f898f031d392583408660e2b321f8796",
+  "upstream_manifest_digests": {
+    "G01": "545415daab0498f155fbf46ca404c526ffe68dc5da49913af931aa33ac719fc3",
+    "G02": "e89e299b01a312ffcc9987f0784fd6ebfba084b68dad2c4d951cd1d98fbab52d",
+    "G03": "eb32908a7324cc737917b2c59dffd93e0729cd193ede20e9e638852778262ded",
+    "G04": "25b7b3eaa314748192c34d3b664d6f87bc38082d8e4983c9bbe58dc1b759fdf9",
+    "G05": "763b84ca3841b4212e50768d99a735a6180e336d7a0864d8ccecbc4bc8436785",
+    "G06": "eb4ec19332861a6314f88116886b0d50d6cdd32f99ef417e4bf7d008459c78d9",
+    "G07": "1fbb6729badc67d5c7fdf9d7a99a5d82d4028c2201c9fc38976e20c189b9ac28"
+  },
+  "upstream_evidence_digests": {
+    "G01": "2b619877ca616755425a0e71f6ca10f9f390f1150886c5a19183229bd22169f1",
+    "G02": "a0da6039ed457bdf583cda2de98813278e095bb74c2368a4af53fbac0af76ed0",
+    "G03": "2b4e8093d997b047d8d97435de48b5e76fc96f4771d9c6ba585a4fd6cd4ae554",
+    "G04": "06c84831935d8470b1cc64d6ba80fbb0d3f9e2e0b768480871edd0b2685b6ace",
+    "G05": "72a1bf7137fde3d9f947dffc52be4dd93a401fd3c8848af80a6a2529967d747e",
+    "G06": "c3503ee2a90f3a1787316aa65c9296dc07dc1725b110ddf8c84a82b479ef968f",
+    "G07": "81222f3df3c521902cff82c62edd74b0df3306d6b3c9db4fd02141c443f77c78"
+  },
+  "coverage": {
+    "criteria_total": 115,
+    "criteria_dispositioned": 115,
+    "missing_criterion_ids": [],
+    "extra_criterion_ids": [],
+    "verdict_counts": {
+      "REA_VERIFIED_PASS": 99,
+      "UNVERIFIED": 5,
+      "FAIL": 8,
+      "NOT_APPLICABLE": 1,
+      "NOT_COMPARABLE": 2
+    },
+    "by_domain": {
+      "a11y": 7,
+      "deploy": 6,
+      "func": 84,
+      "perf": 6,
+      "sec": 12
+    }
+  },
+  "artifacts": [
+    {
+      "path": "evidence.jsonl",
+      "bytes": 56256,
+      "sha256": "48b45fb988534dd3cddbec778ba66c060a607eedd5707c5065a28ae5e6e57bc0"
+    },
+    {
+      "path": "criteria/criterion-register.jsonl",
+      "bytes": 30337,
+      "sha256": "c3fcb124f2ed9d996e588fce0dff680d39047cfd7e395727559d34bec449d62b"
+    },
+    {
+      "path": "criteria/criterion-denominator.json",
+      "bytes": 3352,
+      "sha256": "3cc355c734f33fa3cbe03d076002ecb1ca2f8a23f07c9623f66e9428d2a52a44"
+    },
+    {
+      "path": "criteria/exclusions.jsonl",
+      "bytes": 389,
+      "sha256": "a0920d9ca9b502a586d141f25920ced6695feddadcb85699d8e4a70f50d3709a"
+    },
+    {
+      "path": "performance/budget.json",
+      "bytes": 2860,
+      "sha256": "77d4b61f4f5233643b0956831cef3b4c43d44c32dfdd3614544ca2a4fbb4df06"
+    },
+    {
+      "path": "performance/measurements.json",
+      "bytes": 132,
+      "sha256": "2d3750a66080ea48827bd31d0c0188ee924ebdbf24f3082b2ebbdd22d05a85c1"
+    }
+  ],
+  "open_findings": [
+    {
+      "evidence_id": "EV-WP08-E1-0048",
+      "audit_wp": "REA-WP-08",
+      "audit_gate": "REA-G08",
+      "criterion_id": "G08:func:F-48",
+      "stable_refs": [
+        "G02:F-48"
+      ],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "evidence_path": "",
+      "line_range": "",
+      "expected": "REMOVE F-48 dynamic/memos surfaces absent at B",
+      "observed": "paths_missing=['src/pages/dynamic', 'src/pages/api/dynamic.json.ts', 'src/config/dynamicConfig.ts']; content_collection_hits=[]; dynamicConfig_hits=['src/config/README.md:17:\u251c\u2500\u2500 dynamicConfig.ts          # \u52a8\u6001\u9875\u9762\u914d\u7f6e', 'src/config/README.md:59:| `dynamicConfig.ts` | \u52a8\u6001\u9875\u9762\u914d\u7f6e\uff08\u9875\u9762\u6807\u9898\u3001\u63cf\u8ff0\u3001\u8bc4\u8bba\u5f00\u5173\u548c\u6bcf\u9875\u663e\u793a\u6570\u91cf\uff09 |']",
+      "verdict": "FAIL",
+      "verification_type": "static"
+    },
+    {
+      "evidence_id": "EV-WP08-E1-0084",
+      "audit_wp": "REA-WP-08",
+      "audit_gate": "REA-G08",
+      "criterion_id": "G08:func:0003",
+      "stable_refs": [],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "evidence_path": "src/config/siteConfig.ts",
+      "line_range": "1-361",
+      "expected": "no Firefly demo identity in default siteConfig fields",
+      "observed": "L41:title: \"Firefly\",; L44:subtitle: \"Demo site\",; L47:site_url: \"https://firefly.cuteleaf.cn\",; L51:\"Firefly \u662f\u4e00\u6b3e\u57fa\u4e8e Astro \u6846\u67b6\u548c Fuwari \u6a21\u677f\u5f00\u53d1\u7684\u6e05\u65b0\u7f8e\u89c2\u4e14\u73b0\u4ee3\u5316\u4e2a\u4eba\u535a\u5ba2\u4e3b\u9898\u6a21\u677f\uff0c\u4e13\u4e3a\u6280\u672f\u7231\u597d\u8005\u548c\u5185\u5bb9\u521b\u4f5c\u8005\u8bbe\u8ba1\u3002\u8be5\u4e3b\u9898\u878d\u5408\u4e86\u73b0\u4ee3 W; L55:\"Firefly\",",
+      "verdict": "FAIL",
+      "verification_type": "static",
+      "measured_population": "siteConfig title/subtitle/url/logo fields",
+      "threshold_population": "author site values (not Firefly demo)"
+    },
+    {
+      "evidence_id": "EV-WP08-E2-0011",
+      "audit_wp": "REA-WP-08",
+      "audit_gate": "REA-G08",
+      "criterion_id": "G08:sec:011",
+      "stable_refs": [],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "evidence_path": "shards/E2/raw/security-test-receipt.json",
+      "line_range": "",
+      "expected": "draft/private/unlisted publication policy respected in index",
+      "observed": "{\"command\": \"pnpm test:security\", \"exit_code\": 1, \"stdout_sha256_prefix\": \"\\u2714 SEC-R11-02/D1: cover paths stay inside a trusted workspace (6.763385ms)\\n\\u2714 argv filter rejects traversal, absolute and Windows paths (0.469309ms)\\n\\u2714 containment rejects escaping relative paths (0.7036\"}",
+      "verdict": "FAIL",
+      "verification_type": "runtime"
+    },
+    {
+      "evidence_id": "EV-WP08-E2-0014",
+      "audit_wp": "REA-WP-08",
+      "audit_gate": "REA-G08",
+      "criterion_id": "G08:a11y:002",
+      "stable_refs": [],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "evidence_path": "",
+      "line_range": "",
+      "expected": "header/nav landmarks present",
+      "observed": "landmarks=[]",
+      "verdict": "FAIL",
+      "verification_type": "static"
+    },
+    {
+      "evidence_id": "EV-WP08-E2-0016",
+      "audit_wp": "REA-WP-08",
+      "audit_gate": "REA-G08",
+      "criterion_id": "G08:a11y:004",
+      "stable_refs": [],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "evidence_path": "",
+      "line_range": "",
+      "expected": "html lang attribute set per locale",
+      "observed": "lang_attr=[]",
+      "verdict": "FAIL",
+      "verification_type": "static"
+    },
+    {
+      "evidence_id": "EV-WP08-E3-0003",
+      "audit_wp": "REA-WP-08",
+      "audit_gate": "REA-G08",
+      "criterion_id": "G08:perf:003",
+      "stable_refs": [],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "evidence_path": "shards/E3/raw/build-metrics-root.json",
+      "line_range": "",
+      "expected": "router JS delta 0 B at B (ICR-OD-10=D)",
+      "observed": "named_chunks=['_astro/SwupPreloadPlugin.drkA5vW6.js', '_astro/Swup.modern.Ds7DjtjX.js', '_astro/Swup.wQpqpZlg.js', '_astro/SwupScriptsPlugin.KOkp8JHL.js', '_astro/SwupA11yPlugin.CW_ls2rW.js', '_astro/SwupHeadPlugin.CJV9x5S0.js']; script_refs=[]",
+      "verdict": "FAIL",
+      "verification_type": "static",
+      "measured_population": "emitted router chunks + HTML script src at B",
+      "threshold_population": "ICR-OD-10=D zero loaded router JS"
+    },
+    {
+      "evidence_id": "EV-WP08-E3-0005",
+      "audit_wp": "REA-WP-08",
+      "audit_gate": "REA-G08",
+      "criterion_id": "G08:perf:005",
+      "stable_refs": [],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "evidence_path": "shards/E3/raw/build-metrics-root.json",
+      "line_range": "",
+      "expected": "representative post HTML size within Option B L5 product ceiling",
+      "observed": "post_html_max_bytes=1072004; post_count=12; limit=153600",
+      "verdict": "FAIL",
+      "verification_type": "static",
+      "measured_population": "dist/posts/*/index.html only",
+      "threshold_population": "L5 product post HTML max (proposal D4)"
+    },
+    {
+      "evidence_id": "EV-WP08-E3-0006",
+      "audit_wp": "REA-WP-08",
+      "audit_gate": "REA-G08",
+      "criterion_id": "G08:perf:006",
+      "stable_refs": [],
+      "source_repository": "Skyline-Gazer/Suntory",
+      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "evidence_path": "shards/E3/raw/build-metrics-root.json",
+      "line_range": "",
+      "expected": "repeated build determinism (manifest hash stable)",
+      "observed": "{\"dist_manifest_identical_across_samples\": false, \"distinct_manifests\": [\"d66b0df86a501fae338033d974c97f83be791dbaee32e6762c7e91d8ce85d82f\", \"7a060357a8f82397f738974d93e4f12c38c47bfa42ee959815ba2959e1a9b097\", \"796a05b2ed9272f48d1997e9e3a4033d0c0501f6f4ef9eb9699eb3a70e0fbf02\"]}",
+      "verdict": "FAIL",
+      "verification_type": "runtime"
+    }
+  ],
+  "unverified": [
+    "G08:func:F-45",
+    "G08:func:F-47",
+    "G08:func:F-51",
+    "G08:func:F-82",
+    "G08:sec:007"
+  ],
+  "shards": [
+    "E1",
+    "E2",
+    "E3"
+  ]
+}
