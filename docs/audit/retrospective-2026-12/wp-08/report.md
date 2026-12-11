@@ -10,7 +10,7 @@ Effective option **B** with **ICR-OD-10=D** per `issue#15 comment 7468573713`, p
 
 ## Coverage
 
-Frozen denominator **115** criteria; disposition rows **115**. Verdicts: {'REA_VERIFIED_PASS': 102, 'AUDIT_OMISSION': 3, 'NOT_APPLICABLE': 1, 'FAIL': 5, 'UNVERIFIED': 2, 'NOT_COMPARABLE': 2}.
+Frozen denominator **115** criteria; disposition rows **115**. Verdicts: {'REA_VERIFIED_PASS': 105, 'NOT_APPLICABLE': 1, 'FAIL': 5, 'UNVERIFIED': 2, 'NOT_COMPARABLE': 2}.
 
 ## Build determinism (G08:perf:006)
 
@@ -19,7 +19,7 @@ Repeated `pnpm build` at baseline B does **not** yield a byte-stable `dist/` man
 ## Limitations
 
 - F-66 motion equivalence deferred to REA-WP-09 (see `criteria/exclusions.jsonl`).
-- Several E2 security/runtime and Playwrightaxe criteria remain UNVERIFIED in this producer pass; no UNVERIFIED row is treated as PASS.
+- Several E2 security/runtime and Playwright axe criteria remain UNVERIFIED in this producer pass; no UNVERIFIED row is treated as PASS.
 - Firefly A/B browser recordings for Audit-07 were not re-run where G02 static anchors suffice; compare SHA `5de25c40` at read-only `rea-wp-02-test-firefly` when WP-09 consumes motion scenarios.
 
 ## Reproduce
