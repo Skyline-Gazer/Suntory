@@ -32,7 +32,7 @@ Machine-readable register: [`r03-findings-disposition-register.jsonl`](./r03-fin
 | Class | Count |
 | --- | ---: |
 | `HISTORICAL_LIMITATION` | 2478 |
-| `QUALITY_GATE_GAP` | 532 |
+| `QUALITY_GATE_GAP` | 533 |
 | `FOLD_INTO_EXISTING_WP` | 61 |
 | `ACCEPTED_LIMITATION` | 55 |
 | `DESIGN_BEHAVIOR_DEVIATION` | 27 |
@@ -40,7 +40,6 @@ Machine-readable register: [`r03-findings-disposition-register.jsonl`](./r03-fin
 | `INVALID` | 11 |
 | `DEFERRED_NON_BLOCKING` | 3 |
 | `ADMISSION_BLOCKER` | 2 |
-| `MUST_FIX_CURRENT_DEFECT` | 1 |
 
 ### `gate_ref` distribution (post r2)
 
