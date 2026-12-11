@@ -118,6 +118,30 @@ def main() -> int:
 			},
 		)
 
+		work5 = os.path.join(td, "w5")
+		shutil.copytree(AUDIT_ROOT, work5)
+		rpath = os.path.join(work5, "report.md")
+		rbody = open(rpath, encoding="utf-8").read()
+		fake = "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+		marker = "## 8. Isolation and audit-only diff"
+		if marker in rbody:
+			rbody = rbody.replace(
+				marker,
+				f"{marker}\n\n- Fabricated audit anchor (control): `{fake}`\n",
+				1,
+			)
+			open(rpath, "w", encoding="utf-8").write(rbody)
+			open(os.path.join(work5, "wp-10/report.md"), "w", encoding="utf-8").write(rbody)
+		r5 = validate_tree(work5, args.git_commit, require_handoff=False)
+		results.append(
+			{
+				"control": "fabricated_report_audit_sha",
+				"fired": not r5["ok"],
+				"failed_checks": [f["check"] for f in r5["failures"]],
+				"expect_check": "cited_audit_anchors_resolve",
+			},
+		)
+
 	out_path = os.path.join(AUDIT_ROOT, "wp-10/validation/controls-results.json")
 	os.makedirs(os.path.dirname(out_path), exist_ok=True)
 	json.dump({"controls": results}, open(out_path, "w"), indent=2)

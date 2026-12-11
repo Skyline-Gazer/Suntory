@@ -6,10 +6,9 @@ import argparse
 import hashlib
 import json
 import os
-import shutil
+import re
 import subprocess
 import sys
-import tempfile
 
 sys.path.insert(0, os.path.dirname(__file__))
 from wp10_config import (  # noqa: E402
@@ -41,6 +40,60 @@ def fail(res: dict, check: str, msg: str) -> None:
 
 def ok(res: dict, check: str, msg: str = "") -> None:
 	res["checks"].append({"check": check, "ok": True, "message": msg})
+
+
+SHA40_RE = re.compile(r"\b[0-9a-f]{40}\b")
+
+
+def _report_section(text: str, heading: str, next_heading: str) -> str:
+	start = text.find(heading)
+	if start < 0:
+		return ""
+	end = text.find(next_heading, start + len(heading))
+	if end < 0:
+		return text[start:]
+	return text[start:end]
+
+
+def cited_audit_shas_from_report(report_path: str) -> set[str]:
+	text = open(report_path, encoding="utf-8").read()
+	chunks = [
+		_report_section(text, "## 1. Accepted gate receipts", "## 2."),
+		_report_section(text, "## 8. Isolation and audit-only diff", "## 9."),
+	]
+	out: set[str] = set()
+	for chunk in chunks:
+		out.update(SHA40_RE.findall(chunk))
+	return out
+
+
+def cited_audit_anchors_resolve(root: str, git_commit: str, res: dict) -> None:
+	report_path = os.path.join(root, "report.md")
+	if not os.path.isfile(report_path):
+		fail(res, "cited_audit_anchors_resolve", "missing report.md")
+		return
+	shas = sorted(cited_audit_shas_from_report(report_path))
+	if not shas:
+		fail(res, "cited_audit_anchors_resolve", "no anchors in §1/§8")
+		return
+	bad: list[str] = []
+	for sha in shas:
+		exist = subprocess.run(
+			["git", "-C", REPO_ROOT, "cat-file", "-e", f"{sha}^{{commit}}"],
+			capture_output=True,
+		)
+		if exist.returncode != 0:
+			bad.append(f"{sha}:missing")
+			continue
+		anc = subprocess.run(
+			["git", "-C", REPO_ROOT, "merge-base", "--is-ancestor", sha, git_commit],
+		)
+		if anc.returncode != 0:
+			bad.append(f"{sha}:not_ancestor")
+	if bad:
+		fail(res, "cited_audit_anchors_resolve", ",".join(bad[:5]))
+	else:
+		ok(res, "cited_audit_anchors_resolve", str(len(shas)))
 
 
 def validate_tree(root: str, git_commit: str, *, require_handoff: bool) -> dict:
@@ -211,6 +264,8 @@ def validate_tree(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 	else:
 		ok(res, "audit_only_diff", str(len(names)))
 
+	cited_audit_anchors_resolve(root, git_commit, res)
+
 	res["ok"] = not res["failures"]
 	return res
 
@@ -220,8 +275,15 @@ def main() -> int:
 	p.add_argument("--git-commit", default="HEAD")
 	p.add_argument("--require-handoff", action="store_true")
 	p.add_argument("--json-out")
+	p.add_argument("--record-git-commit", help="Pin receipt to P2 commit (validation.json metadata)")
 	args = p.parse_args()
 	res = validate_tree(AUDIT_ROOT, args.git_commit, require_handoff=args.require_handoff)
+	audit_count = next(
+		(c.get("message", "") for c in res["checks"] if c.get("check") == "audit_only_diff" and c.get("ok")),
+		"",
+	)
+	res["git_commit"] = args.record_git_commit or args.git_commit
+	res["audit_only_diff_path_count"] = int(audit_count) if str(audit_count).isdigit() else None
 	if args.json_out:
 		json.dump(res, open(args.json_out, "w"), indent=2)
 	print(json.dumps({"ok": res["ok"], "failures": len(res["failures"])}, indent=2))

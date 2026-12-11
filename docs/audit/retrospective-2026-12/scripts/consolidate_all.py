@@ -403,47 +403,16 @@ def compute_od09_section_stats() -> dict[str, Any]:
 
 
 def audit_diff_summary() -> dict[str, Any]:
-	"""Delivered-tree diff for §8 (audit tree at producer P2; handoff Z tip recorded separately)."""
-	head = git("rev-parse", "HEAD")
-	producer_commit = ""
-	handoff_z = ""
-	hand_path = os.path.join(AUDIT_ROOT, "wp-10/handoff-commit.json")
-	report_p2 = os.environ.get("WP10_REPORT_GIT_REF", "").strip()
-	if os.path.isfile(hand_path):
-		try:
-			payload = json.load(open(hand_path, encoding="utf-8"))
-			producer_commit = str(payload.get("producer_output_commit", "") or "")
-			handoff_z = str(payload.get("handoff_binding_commit", "") or "") or head
-		except (OSError, json.JSONDecodeError):
-			producer_commit = ""
-	if report_p2:
-		delivered = report_p2
-	elif producer_commit:
-		delivered = producer_commit
-	else:
-		delivered = head
-	if not handoff_z and os.path.isfile(hand_path) and not report_p2:
-		handoff_z = head
-	delivered_names = [
+	"""Delivered-tree diff for §8: working tree vs B (no commit SHA that can contain this report)."""
+	handoff_rel = f"{AUDIT_REL}/wp-10/handoff-commit.json"
+	worktree_names = [
 		ln.strip()
 		for ln in subprocess.check_output(
-			["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B, delivered],
+			["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B],
 			text=True,
 		).splitlines()
-		if ln.strip()
+		if ln.strip() and ln.strip() != handoff_rel
 	]
-	z_names = (
-		[
-			ln.strip()
-			for ln in subprocess.check_output(
-				["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B, handoff_z],
-				text=True,
-			).splitlines()
-			if ln.strip()
-		]
-		if handoff_z
-		else []
-	)
 	admission_names = [
 		ln.strip()
 		for ln in subprocess.check_output(
@@ -453,13 +422,9 @@ def audit_diff_summary() -> dict[str, Any]:
 		if ln.strip()
 	]
 	return {
-		"delivered_ref": delivered,
-		"delivered_path_count": len(delivered_names),
-		"delivered_audit_only": all(n.startswith(AUDIT_REL + "/") for n in delivered_names),
+		"worktree_path_count": len(worktree_names),
+		"worktree_audit_only": all(n.startswith(AUDIT_REL + "/") for n in worktree_names),
 		"admission_path_count": len(admission_names),
-		"handoff_producer_commit": producer_commit,
-		"handoff_z_ref": handoff_z,
-		"handoff_z_path_count": len(z_names),
 	}
 
 
@@ -656,16 +621,13 @@ def build_report(
 			"",
 			"## 8. Isolation and audit-only diff",
 			"",
-			f"- Delivered audit tree (producer P2): `git diff --name-only {BASELINE_B} {diff_info['delivered_ref']}` → "
-			f"**{diff_info['delivered_path_count']}** paths; audit-tree-only={diff_info['delivered_audit_only']}.",
-			*((
-				[
-					f"- Handoff binding (G10 Z): `git diff --name-only {BASELINE_B} {diff_info['handoff_z_ref']}` → "
-					f"**{diff_info['handoff_z_path_count']}** paths (Z adds only `wp-10/handoff-commit.json` vs P2).",
-				]
-				if diff_info.get("handoff_z_ref")
-				else []
-			)),
+			f"- Delivered audit tree (working tree vs baseline B, excluding `wp-10/handoff-commit.json`): "
+			f"`git diff --name-only {BASELINE_B}` → **{diff_info['worktree_path_count']}** paths; "
+			f"audit-tree-only={diff_info['worktree_audit_only']}.",
+			"- G10 producer commit (**P2**) and handoff binding (**Z**) are pinned in `wp-10/handoff-commit.json` "
+			"(`producer_output_commit`; Z is the commit that adds that file). Verify pins with "
+			"`git ls-remote origin refs/heads/audit/rea-2026-12` — do not rely on SHAs embedded in this report "
+			"for isolation (§8 intentionally cites only fixed audit anchors below).",
 			f"- Upstream admission scope: `git diff --name-only {BASELINE_B} {ADMISSION_TIP}` → "
 			f"**{diff_info['admission_path_count']}** paths (stops at admission tip; excludes WP-10 producer commits).",
 			f"- Producer work lives under `{AUDIT_REL}/`.",

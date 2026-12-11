@@ -19,25 +19,31 @@ def git(*args: str) -> str:
 	return subprocess.check_output(["git", "-C", REPO_ROOT, *args], text=True).strip()
 
 
+def run_p2_validation(p2_commit: str) -> None:
+	out = os.path.join(AUDIT_ROOT, "wp-10/validation/validation.json")
+	os.makedirs(os.path.dirname(out), exist_ok=True)
+	subprocess.check_call(
+		[
+			sys.executable,
+			os.path.join(SCRIPT_DIR, "validate_wp10.py"),
+			"--git-commit",
+			p2_commit,
+			"--json-out",
+			out,
+			"--record-git-commit",
+			p2_commit,
+		],
+		cwd=SCRIPT_DIR,
+	)
+
+
 def run_step(step: str) -> None:
 	if step in ("regen", "all"):
 		subprocess.check_call([sys.executable, os.path.join(SCRIPT_DIR, "consolidate_all.py")], cwd=SCRIPT_DIR)
 	if step in ("controls", "all"):
 		subprocess.check_call([sys.executable, os.path.join(SCRIPT_DIR, "controls_wp10.py")], cwd=SCRIPT_DIR)
-	if step in ("precheck", "all"):
-		out = os.path.join(AUDIT_ROOT, "wp-10/validation/validation.json")
-		os.makedirs(os.path.dirname(out), exist_ok=True)
-		subprocess.check_call(
-			[
-				sys.executable,
-				os.path.join(SCRIPT_DIR, "validate_wp10.py"),
-				"--git-commit",
-				"HEAD",
-				"--json-out",
-				out,
-			],
-			cwd=SCRIPT_DIR,
-		)
+	if step == "precheck":
+		run_p2_validation(git("rev-parse", "HEAD"))
 	if step == "validate":
 		out = os.path.join(AUDIT_ROOT, "wp-10/validation/validation.json")
 		os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -91,50 +97,6 @@ def write_handoff(producer_commit: str) -> str:
 	return z_commit
 
 
-def _bind_report_to_producer(p1: str) -> str:
-	bind_env = os.environ.copy()
-	bind_env["WP10_REPORT_GIT_REF"] = p1
-	subprocess.check_call(
-		[sys.executable, os.path.join(SCRIPT_DIR, "consolidate_all.py")],
-		cwd=SCRIPT_DIR,
-		env=bind_env,
-	)
-	subprocess.check_call(["git", "-C", REPO_ROOT, "add", "-A", "--", AUDIT_REL])
-	if subprocess.run(["git", "-C", REPO_ROOT, "diff", "--cached", "--quiet"], check=False).returncode != 0:
-		subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "--amend", "--no-edit"])
-		p1 = git("rev-parse", "HEAD")
-	return p1
-
-
-def _fold_report_into_producer(p1: str) -> str:
-	subprocess.check_call(
-		[sys.executable, os.path.join(SCRIPT_DIR, "consolidate_all.py")],
-		cwd=SCRIPT_DIR,
-	)
-	subprocess.check_call(["git", "-C", REPO_ROOT, "add", "-A", "--", AUDIT_REL])
-	if subprocess.run(["git", "-C", REPO_ROOT, "diff", "--cached", "--quiet"], check=False).returncode == 0:
-		return p1
-	subprocess.check_call(["git", "-C", REPO_ROOT, "reset", "--soft", p1])
-	subprocess.check_call(
-		["git", "-C", REPO_ROOT, "restore", "--staged", f"{WP10_REL}/handoff-commit.json"],
-	)
-	hand = os.path.join(AUDIT_ROOT, "wp-10/handoff-commit.json")
-	if os.path.isfile(hand):
-		os.remove(hand)
-	subprocess.check_call(
-		[
-			"git",
-			"-C",
-			REPO_ROOT,
-			"commit",
-			"--amend",
-			"-m",
-			"docs(audit): REA-WP-10 deterministic consolidation (G10 producer)",
-		],
-	)
-	return git("rev-parse", "HEAD")
-
-
 def main() -> int:
 	p = argparse.ArgumentParser()
 	p.add_argument(
@@ -167,11 +129,14 @@ def main() -> int:
 					["git", "-C", REPO_ROOT, "commit", "-m", "docs(audit): REA-WP-10 deterministic consolidation (G10 producer)"],
 				)
 		p1 = git("rev-parse", "HEAD")
-		p1 = _bind_report_to_producer(p1)
-		write_handoff(p1)
-		p1 = _fold_report_into_producer(p1)
-		if os.path.isfile(os.path.join(AUDIT_ROOT, "wp-10/handoff-commit.json")):
-			os.remove(os.path.join(AUDIT_ROOT, "wp-10/handoff-commit.json"))
+		run_p2_validation(p1)
+		val_rel = f"{WP10_REL}/validation/validation.json"
+		if git("status", "--porcelain", "--", val_rel).strip():
+			subprocess.check_call(["git", "-C", REPO_ROOT, "add", val_rel])
+			subprocess.check_call(
+				["git", "-C", REPO_ROOT, "commit", "-m", "docs(audit): WP-10 validation receipt (G10 P2)"],
+			)
+		p1 = git("rev-parse", "HEAD")
 		write_handoff(p1)
 	porcelain = git("status", "--porcelain")
 	if porcelain.strip():
