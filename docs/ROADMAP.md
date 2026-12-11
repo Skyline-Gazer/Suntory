@@ -35,7 +35,7 @@
 
 ## L5 coding packages (`L5-WP-01` … `10`, `11A`, `11B`, `11C`)
 
-Wave topology: `03-first-stage-coding-packages.md` @ `393c750da` on the archive baseline. On **`dev`**, all **13** L5 coding work packages are **integrated** (merge commits on `dev`; PRs #98–#104, #108–#113, #117). That status is **integration**, not Stage-2 re-lock, independent re-verification of every REA finding on current `dev`, contract acceptance for residual debt, or release authorization.
+Wave topology (archive baseline): [`docs/specs/2026-12-06-l5-implementation-readiness/03-first-stage-coding-packages.md`](https://github.com/Skyline-Gazer/Suntory/blob/393c750da609847d5c7702b9426d40ce5e923615/docs/specs/2026-12-06-l5-implementation-readiness/03-first-stage-coding-packages.md). On **`dev`**, all **13** L5 coding work packages are **integrated** (merge commits on `dev`; PRs #98–#104, #108–#113, #117). That status is **integration**, not Stage-2 re-lock, independent re-verification of every REA finding on current `dev`, contract acceptance for residual debt, or release authorization.
 
 Authoritative delivery table and residual contract notes (archive, R03 reconciliation pass):
 
