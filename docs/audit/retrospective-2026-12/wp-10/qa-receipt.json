@@ -1,0 +1,4238 @@
+{
+  "receipt_version": "1.0.0",
+  "receipt_type": "independent_qa_verdict",
+  "audit_wp": "REA-WP-10",
+  "audit_gate": "REA-G10",
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4",
+  "repository": "Skyline-Gazer/Suntory",
+  "branch": "refs/heads/audit/rea-2026-12",
+  "verdict": "FAIL",
+  "campaign_status": "AUDIT_BLOCKED",
+  "verdict_basis": "The delivered branch reproduces its reported root-record counts, but accepted G01 correction evidence and all 210 G03 UNVERIFIED dispositions are omitted, G02 is anchored to an obsolete receipt, two coverage rows remain unreconciled, and the validator accepts invalid handoff and seal states. These defects invalidate the audit package as an accounting of accepted evidence. Inherited product FAIL or UNVERIFIED verdicts do not determine this gate verdict.",
+  "reviewed_at_utc": "2026-12-11T09:35:46Z",
+  "reviewer": {
+    "principal_session_id": "orca_session_id:50d2722c-7725-4615-b35e-8521b34ca933",
+    "codex_session_id": "01a2646c-faea-7b90-a8a4-a7388fe4e4c1",
+    "task_id": "task_e0a1855c1228",
+    "dispatch_id": "ctx_9721219cff8d",
+    "harness": "Codex CLI 0.174.0 via Orca Desktop 1.4.299",
+    "model": "gpt-6.2-sol",
+    "identity_source": "Current Codex session_meta and turn_context records matching the task dispatch, plus CLI version commands.",
+    "independence": "Independent detached worktree and fresh remote clone. No use of previous QA scratch results or upstream product reruns."
+  },
+  "immutable_inputs": {
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "baseline_tree": "9a91e06e1928f55a2088b42f379e4abb22a133a6",
+    "cutoff_utc": "2026-12-08T14:56:40Z",
+    "admission_base": "0e3bdd62b4285af19910cf9df24f8d92f40c68b3",
+    "producer_content_commit": "cecd6fe7b35ff916af577a5ed39af5608f4d7be9",
+    "producer_output_commit": "52ff5e98a725cb463e37722da2ad9a7a6aa7b209",
+    "handoff_tip_Z": "b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+    "admission_to_Z_chain": [
+      "b0470fdffd78289e5a39ef40a7e7fec81276896b",
+      "ed6d50c9ea784f6a9b36262b4558628b4964c138",
+      "c35c885eed2174f66e0467fa75d5c2927002ccc4",
+      "d8e0e781c1f62e81446c3520a0bd684557e3f882",
+      "ea329b95587567277f3e75dc2b157253cf0202e7",
+      "8b847b7d6234c84ae20238210673c317e8ffda07",
+      "c74e4702bbbbed71750966e31b3e2ab4a96d273b",
+      "265b04f0c72d323b73be91fd7ce63784c39f5114",
+      "3d630b3d23e6a2818bef1faa8ceab84de88a1518",
+      "9457f8d417724c9725fd6bf131af95b4003d3eae",
+      "3c06ed58970afac010387d09fedff2eea854d11e",
+      "cecd6fe7b35ff916af577a5ed39af5608f4d7be9",
+      "52ff5e98a725cb463e37722da2ad9a7a6aa7b209",
+      "b5349ccf9ce34f8ede37c7485a445648b4162a3c"
+    ],
+    "origin_ls_remote_returned": "b5349ccf9ce34f8ede37c7485a445648b4162a3c\trefs/heads/audit/rea-2026-12",
+    "manifest_sha256_at_Z": "900ca82a45c9e9c314cda85e1d2d8c69729932bb40bd715d3265250945b06f39",
+    "evidence_sha256_at_Z": "41a53cae1d44733d2be43bd3ba823d6d086f5d2fcdc873cd7b7f7a44ff6135dc"
+  },
+  "checks": [
+    {
+      "id": "contract",
+      "result": "PASS",
+      "commands": [
+        "GitHub connector fetch_issue(repository_full_name=Skyline-Gazer/Suntory, issue_number=115)"
+      ],
+      "observation": "Issue #115 Revision 4 calls for consolidation of accepted upstream artifacts, reconciliation of in-cutoff assignments, root causes and a compliance seal."
+    },
+    {
+      "id": "remote_chain_and_scope",
+      "result": "PASS",
+      "commands": [
+        "git ls-remote origin refs/heads/audit/rea-2026-12",
+        "git worktree add --detach /home/ian/workspace/rea/g10-qa-independent b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+        "git merge-base --is-ancestor 0e3bdd62b4285af19910cf9df24f8d92f40c68b3 b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+        "git merge-base --is-ancestor 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+        "git log -4 --format=\"%H %P %s\"",
+        "git rev-list --reverse --ancestry-path 0e3bdd62b4285af19910cf9df24f8d92f40c68b3..b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+        "git diff --name-status 52ff5e98a b5349ccf9",
+        "git diff --name-status 0e3bdd62b b5349ccf9",
+        "git diff --name-status -z --no-renames 5e14fcfa b5349ccf9"
+      ],
+      "observation": {
+        "remote_stdout": "b5349ccf9ce34f8ede37c7485a445648b4162a3c\trefs/heads/audit/rea-2026-12",
+        "origin_tip_matches_Z": true,
+        "Z_parent": "52ff5e98a725cb463e37722da2ad9a7a6aa7b209",
+        "P2_parent": "cecd6fe7b35ff916af577a5ed39af5608f4d7be9",
+        "handoff_delta": [
+          "A\tdocs/audit/retrospective-2026-12/wp-10/handoff-commit.json"
+        ],
+        "admission_changed_paths": 24,
+        "B_to_Z_changed_paths": 2296,
+        "outside_audit_prefix": 0,
+        "chain_note": "The admission-to-Z ancestry also contains an earlier WP-10 round. The final P1, P2 and Z are consecutive."
+      }
+    },
+    {
+      "id": "handoff_digest_and_parent_binding_at_Z",
+      "result": "PASS",
+      "commands": [
+        "git show b5349ccf9:docs/audit/retrospective-2026-12/wp-10/manifest.json | sha256sum",
+        "git show b5349ccf9:docs/audit/retrospective-2026-12/wp-10/evidence.jsonl | sha256sum",
+        "git log -4 --format=\"%H %P %s\""
+      ],
+      "observation": {
+        "producer_output_commit": "52ff5e98a725cb463e37722da2ad9a7a6aa7b209",
+        "manifest_sha256": "900ca82a45c9e9c314cda85e1d2d8c69729932bb40bd715d3265250945b06f39",
+        "evidence_sha256": "41a53cae1d44733d2be43bd3ba823d6d086f5d2fcdc873cd7b7f7a44ff6135dc"
+      }
+    },
+    {
+      "id": "validator_positive_at_Z",
+      "result": "PASS",
+      "commands": [
+        "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff --git-commit b5349ccf9 --json-out /tmp/qa10.json"
+      ],
+      "observation": {
+        "exit_code": 0,
+        "check_count": 18,
+        "ok": true,
+        "skipped_checks": [],
+        "note": "The 18 rows include separate manifest/evidence digest records and one delta record. Handoff presence is emitted only on failure."
+      }
+    },
+    {
+      "id": "pre_handoff_receipt_actual_scope",
+      "result": "PASS",
+      "commands": [
+        "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --git-commit cecd6fe7b35ff916af577a5ed39af5608f4d7be9 --record-git-commit cecd6fe7b35ff916af577a5ed39af5608f4d7be9 --json-out /tmp/qa10-precheck-replay.json",
+        "cmp /tmp/qa10-precheck-replay.json <(git show 52ff5e98a:docs/audit/retrospective-2026-12/wp-10/validation/validation.json)"
+      ],
+      "observation": {
+        "checks": 15,
+        "git_commit": "cecd6fe7b35ff916af577a5ed39af5608f4d7be9",
+        "ok": true,
+        "skipped_checks": [],
+        "path_count": 2295,
+        "handoff_checks": [],
+        "byte_identical_replay": true
+      }
+    },
+    {
+      "id": "pre_handoff_receipt_disclosure",
+      "result": "LIMITATION",
+      "commands": [
+        "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --git-commit cecd6fe7b35ff916af577a5ed39af5608f4d7be9 --record-git-commit cecd6fe7b35ff916af577a5ed39af5608f4d7be9 --json-out /tmp/qa10-precheck-replay.json",
+        "cmp /tmp/qa10-precheck-replay.json <(git show 52ff5e98a:docs/audit/retrospective-2026-12/wp-10/validation/validation.json)"
+      ],
+      "observation": "The pinned P1 SHA and 15 emitted checks accurately describe the actual run. The README and report do not explain the G10 committed receipt is pre-handoff or distinguish it from the current 18-check invocation. An empty skipped_checks list does not describe the three unrequested handoff result rows."
+    },
+    {
+      "id": "regeneration_and_second_consolidation",
+      "result": "PASS",
+      "commands": [
+        "python3 docs/audit/retrospective-2026-12/scripts/finish.py --step regen",
+        "git status --porcelain",
+        "python3 docs/audit/retrospective-2026-12/scripts/consolidate_all.py",
+        "git status --porcelain",
+        "git diff --exit-code b5349ccf9"
+      ],
+      "observation": "Both regeneration commands exited zero and left empty porcelain status. The tracked generated artifacts stayed byte-identical to Z."
+    },
+    {
+      "id": "printed_path_counts",
+      "result": "PASS",
+      "commands": [
+        "git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd | grep -vc '^docs/audit/retrospective-2026-12/wp-10/handoff-commit.json$'",
+        "git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd 0e3bdd62b4285af19910cf9df24f8d92f40c68b3 | wc -l"
+      ],
+      "observation": {
+        "report_excluding_wp10_handoff": 2295,
+        "admission": 2272,
+        "actual_total_at_Z": 2296
+      }
+    },
+    {
+      "id": "root_inputs_one_to_one_and_no_verdict_drift",
+      "result": "PASS",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py"
+      ],
+      "observation": "Every criteria and findings ID resolves to the corresponding root WP evidence blob. Zero orphaned rows, omitted root rows, duplicate keys, wrong upstream paths or raw verdict drift. Counts in root_artifact_verification."
+    },
+    {
+      "id": "input_receipt_provenance",
+      "result": "FAIL",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py",
+        "python3 /tmp/qa10-accepted-bindings.py"
+      ],
+      "observation": "All nine listed receipt paths and commits resolve. Seven of the nine listed gates have root artifacts matching the digests in their listed receipts. G02 is among those seven only because the package lists an obsolete receipt. The correct G02 admission receipt is the PASS at 62f8e318, used as the G03 admission base. G01 and G03 listed receipts pin different input artifacts."
+    },
+    {
+      "id": "consolidated_tsv_structure",
+      "result": "PASS",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py"
+      ],
+      "observation": "All physical lines have the tab-delimited header width (7, 7, 6, 5). No malformed line, raw embedded line break, carriage return, other control character or extra separator was detected."
+    },
+    {
+      "id": "per_wp_coverage",
+      "result": "FAIL",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py",
+        "python3 /tmp/qa10-accepted-bindings.py"
+      ],
+      "observation": "WP-01 root shard rows sum to 9,623 expected/completed but the accepted denominator is 10,017 and the accepted effective evidence total is 10,064. WP-06 and WP-07 are unreconciled despite category totals of 1,214 and 1,182. The other declared coverage values match the corresponding root manifests. WP-02 semantics and WP-03 status provenance remain incorrect."
+    },
+    {
+      "id": "report_highlights_and_remediation_row_membership",
+      "result": "PASS",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py"
+      ],
+      "observation": "All 112 root-input highlight rows and all 2,959 expected remediation rows match by ID, WP and verdict. The four G08 product FAILs and both G09 UNVERIFIED rows resolve. All 11 NOT_APPLICABLE rows are excluded from the plan. These checks apply to the root-blob population only."
+    },
+    {
+      "id": "report_verdict_distribution",
+      "result": "FAIL",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py",
+        "python3 /tmp/qa10-accepted-bindings.py"
+      ],
+      "observation": "Report totals reconcile after independently reconstructing the root inputs. The criteria TSV has 962 blank verdict cells (303 G03, 659 G04), no verification_status/disposition columns, and cannot reproduce the report distribution without reopening upstream JSONL. The admitted G03 receipt records 210 UNVERIFIED, all dropped by consolidation."
+    },
+    {
+      "id": "finding_classes_and_headline",
+      "result": "FAIL",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py",
+        "python3 /tmp/qa10-accepted-bindings.py"
+      ],
+      "observation": "2,970 is the number of selected root evidence rows, including 11 closed non-applicability dispositions and 20 historical CI failures. It is neither a count of open defects nor the accepted audit population. Section 6 expressly labels the mapping as mechanical, but the underlying evidence does not establish an unauthorized regression for those 20 CI rows or an authorized difference for the two uncomparable measurements."
+    },
+    {
+      "id": "remediation_actionability",
+      "result": "FAIL",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py"
+      ],
+      "observation": "All 2,847 FINDING entries copy the upstream observed field up to 300 characters. Some inherited observations describe a concrete absent CI invocation or an authority gap. Others record state without describing the defect. The universal owner and acceptance criteria do not provide finding-specific repair or evidence."
+    },
+    {
+      "id": "delivered_negative_controls",
+      "result": "PASS",
+      "commands": [
+        "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9",
+        "git diff --exit-code -- docs/audit/retrospective-2026-12/wp-10/validation/controls-results.json"
+      ],
+      "observation": "15 of 15 named controls independently fired their intended check and the generated control receipt was byte-identical. The default /tmp run exhausted its quota. The identical script passed with disk-backed TMPDIR."
+    },
+    {
+      "id": "independent_handoff_and_anchor_controls",
+      "result": "PASS",
+      "commands": [
+        "python3 /tmp/qa10-control-replay.py"
+      ],
+      "observation": "Both digest corruptions, handoff removal, and extra-path additions fired the required checks. Section 1 rename reported §1=0 §8=2 need §1>=9. Detached QA worktree was returned to Z with clean status."
+    },
+    {
+      "id": "validator_fail_closed_assurance",
+      "result": "FAIL",
+      "commands": [
+        "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff --git-commit b5349ccf9 --json-out /tmp/qa10.json",
+        "python3 /tmp/qa10-control-replay.py"
+      ],
+      "observation": "The extra controls show that the validator permits a missing producer pin, an incorrect parent that has only the handoff-path delta, a zero-path comparison against P2, and a missing sealed remediation plan. The anchor predicate itself passes without any Section 8 anchor."
+    },
+    {
+      "id": "delta_assignment_closure",
+      "result": "FAIL",
+      "commands": [
+        "git ls-files 'docs/audit/retrospective-2026-12/**/*delta*register*'",
+        "python3 /tmp/qa10-independent-data.py",
+        "python3 /tmp/qa10-accepted-bindings.py"
+      ],
+      "observation": "The merged register has 18 unique rows from its selected inputs. It omits the six accepted WP-01 attempt-02 deltas, including D-WP01-A2-0003 assigned explicitly to WP-10, and omits the accepted G02 attempt-04 closure note. Closure was neither demonstrated by the merged register nor tested by the validator."
+    },
+    {
+      "id": "post_cutoff_metadata_purity",
+      "result": "PASS",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py"
+      ],
+      "observation": "All five records were read and match the seed. They contain ref and commit metadata, prose descriptions of snapshot/lineage scope, and citations to the seed. No implementation, test content or product verdict appears."
+    },
+    {
+      "id": "post_cutoff_reconciliation",
+      "result": "FAIL",
+      "commands": [
+        "git ls-remote origin refs/heads/main refs/heads/dev refs/heads/audit/rea-2026-12",
+        "git fetch --no-tags origin refs/heads/dev refs/heads/main",
+        "git log --first-parent --format='%H %cI %s' 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd..c8b3c13495d969da621df49d4135c0ec080cb7b3 --max-count=20",
+        "git log -1 --format='%H%n%aI%n%cI%n%f' c8b3c13495d969da621df49d4135c0ec080cb7b3"
+      ],
+      "observation": "Report §9 calls the seed authoritative. The dev first-parent history contains c8b3c13495d969da621df49d4135c0ec080cb7b3 (PR #117, 2026-12-09T03:35:00+08:00), after cutoff and before Z, absent from the register. Two of the five rows are scope/snapshot notes rather than change events. Explicit source links are absent from the JSONL."
+    },
+    {
+      "id": "compliance_seal_digest_integrity",
+      "result": "PASS",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py"
+      ],
+      "observation": "All nine listed SHA-256 digests match the blobs at Z. The seal names the baseline, cutoff, admission, nine listed receipt commits and the G08/G09 partition."
+    },
+    {
+      "id": "compliance_seal_required_contents",
+      "result": "FAIL",
+      "commands": [
+        "python3 /tmp/qa10-independent-data.py",
+        "python3 /tmp/qa10-accepted-bindings.py",
+        "git cat-file -e 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd^{commit} && git diff --exit-code && git diff --cached --exit-code && git status --porcelain=v1 --untracked-files=all"
+      ],
+      "observation": "The seal has no frozen-denominator or disposition fields, no isolation result and no audit-only diff result. It binds the report, which supplies some of that information using the wrong admitted input set. Its G02 pin is stale."
+    },
+    {
+      "id": "clean_clone_reader_reproduction",
+      "result": "PASS",
+      "commands": [
+        "git clone --single-branch --branch audit/rea-2026-12 https://github.com/Skyline-Gazer/Suntory.git /home/ian/workspace/rea/g10-qa-clone",
+        "python3 docs/audit/retrospective-2026-12/scripts/consolidate_all.py",
+        "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff",
+        "git status --porcelain",
+        "git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd | grep -vc '^docs/audit/retrospective-2026-12/wp-10/handoff-commit.json$'",
+        "git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd 0e3bdd62b4285af19910cf9df24f8d92f40c68b3 | wc -l",
+        "python3 /tmp/qa10-independent-data.py"
+      ],
+      "observation": "A full single-branch clone checked out Z. README commands passed and remained clean, report counts reproduced, and the listed receipt blobs opened. Following the accepted artifact pins independently exposed the source-selection defects."
+    }
+  ],
+  "validator_at_Z": {
+    "command": "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff --git-commit b5349ccf9 --json-out /tmp/qa10.json",
+    "checks": [
+      {
+        "check": "tsv_field_count:consolidated/criteria-evidence-index.tsv",
+        "ok": true,
+        "message": "7"
+      },
+      {
+        "check": "tsv_field_count:consolidated/findings-index.tsv",
+        "ok": true,
+        "message": "7"
+      },
+      {
+        "check": "tsv_field_count:consolidated/coverage-table.tsv",
+        "ok": true,
+        "message": "6"
+      },
+      {
+        "check": "tsv_field_count:consolidated/gate-index.tsv",
+        "ok": true,
+        "message": "5"
+      },
+      {
+        "check": "findings_index_present",
+        "ok": true,
+        "message": ""
+      },
+      {
+        "check": "criteria_index_present",
+        "ok": true,
+        "message": ""
+      },
+      {
+        "check": "coverage_nine_wps",
+        "ok": true,
+        "message": "9"
+      },
+      {
+        "check": "delta_unique_ids",
+        "ok": true,
+        "message": "18"
+      },
+      {
+        "check": "open_finding_rows_reconciles",
+        "ok": true,
+        "message": "2970"
+      },
+      {
+        "check": "gate_index_nine_rows",
+        "ok": true,
+        "message": ""
+      },
+      {
+        "check": "gate_receipt_paths",
+        "ok": true,
+        "message": ""
+      },
+      {
+        "check": "compliance_seal_present",
+        "ok": true,
+        "message": ""
+      },
+      {
+        "check": "wp10_handoff_blobs",
+        "ok": true,
+        "message": ""
+      },
+      {
+        "check": "handoff_digest_binding",
+        "ok": true,
+        "message": "manifest_sha256"
+      },
+      {
+        "check": "handoff_digest_binding",
+        "ok": true,
+        "message": "evidence_sha256"
+      },
+      {
+        "check": "handoff_only_commit_delta",
+        "ok": true,
+        "message": "1"
+      },
+      {
+        "check": "audit_only_diff",
+        "ok": true,
+        "message": "2296"
+      },
+      {
+        "check": "cited_audit_anchors_resolve",
+        "ok": true,
+        "message": "§1=9 §8=2"
+      }
+    ],
+    "failures": [],
+    "skipped_checks": [],
+    "ok": true,
+    "git_commit": "b5349ccf9",
+    "audit_only_diff_path_count": 2296
+  },
+  "controls": {
+    "delivered_replayed": [
+      {
+        "control": "criteria_tsv_field_count",
+        "expect_check": "tsv_field_count:consolidated/criteria-evidence-index.tsv",
+        "fired": true,
+        "failed_checks": [
+          "tsv_field_count:consolidated/criteria-evidence-index.tsv",
+          "seal_digest_match"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "findings_tsv_field_count",
+        "expect_check": "tsv_field_count:consolidated/findings-index.tsv",
+        "fired": true,
+        "failed_checks": [
+          "tsv_field_count:consolidated/findings-index.tsv",
+          "open_finding_rows_reconciles",
+          "seal_digest_match"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "coverage_tsv_field_count",
+        "expect_check": "tsv_field_count:consolidated/coverage-table.tsv",
+        "fired": true,
+        "failed_checks": [
+          "tsv_field_count:consolidated/coverage-table.tsv",
+          "seal_digest_match"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "gate_tsv_field_count",
+        "expect_check": "tsv_field_count:consolidated/gate-index.tsv",
+        "fired": true,
+        "failed_checks": [
+          "tsv_field_count:consolidated/gate-index.tsv",
+          "seal_digest_match"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "remove_findings_index",
+        "expect_check": "findings_index_present",
+        "fired": true,
+        "failed_checks": [
+          "tsv_present:consolidated/findings-index.tsv",
+          "findings_index_present",
+          "open_finding_rows_reconciles"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "remove_criteria_index",
+        "expect_check": "criteria_index_present",
+        "fired": true,
+        "failed_checks": [
+          "tsv_present:consolidated/criteria-evidence-index.tsv",
+          "criteria_index_present"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "remove_coverage_wp01",
+        "expect_check": "coverage_nine_wps",
+        "fired": true,
+        "failed_checks": [
+          "coverage_nine_wps",
+          "seal_digest_match"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "duplicate_delta_id",
+        "expect_check": "delta_unique_ids",
+        "fired": true,
+        "failed_checks": [
+          "delta_unique_ids",
+          "seal_digest_match"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "remove_findings_row",
+        "expect_check": "open_finding_rows_reconciles",
+        "fired": true,
+        "failed_checks": [
+          "open_finding_rows_reconciles",
+          "seal_digest_match"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "remove_gate_row",
+        "expect_check": "gate_index_nine_rows",
+        "fired": true,
+        "failed_checks": [
+          "gate_index_nine_rows",
+          "seal_digest_match"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "corrupt_gate_receipt_path",
+        "expect_check": "gate_receipt_paths",
+        "fired": true,
+        "failed_checks": [
+          "gate_receipt_paths",
+          "seal_digest_match"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "remove_compliance_seal",
+        "expect_check": "compliance_seal_present",
+        "fired": true,
+        "failed_checks": [
+          "compliance_seal_present"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "remove_wp10_manifest",
+        "expect_check": "wp10_handoff_blobs",
+        "fired": true,
+        "failed_checks": [
+          "wp10_handoff_blobs"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "inject_product_path_diff",
+        "expect_check": "audit_only_diff",
+        "fired": true,
+        "failed_checks": [
+          "audit_only_diff"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      },
+      {
+        "control": "fabricated_report_audit_sha",
+        "expect_check": "cited_audit_anchors_resolve",
+        "fired": true,
+        "failed_checks": [
+          "seal_digest_match",
+          "cited_audit_anchors_resolve"
+        ],
+        "command": "TMPDIR=/home/ian/workspace/rea python3 docs/audit/retrospective-2026-12/scripts/controls_wp10.py --git-commit b5349ccf9"
+      }
+    ],
+    "independent": [
+      {
+        "control": "corrupt-manifest-digest",
+        "expect_check": "handoff_digest_binding",
+        "command": "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff --git-commit c8d4a6c4e1ad22d42b00461043ca16fcfb3b9aba --json-out /tmp/qa10-corrupt-manifest-digest.json",
+        "commit": "c8d4a6c4e1ad22d42b00461043ca16fcfb3b9aba",
+        "commit_delta": [
+          "M\tdocs/audit/retrospective-2026-12/wp-10/handoff-commit.json"
+        ],
+        "starting_commit": "b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+        "exit_code": 1,
+        "fired": true,
+        "failures": [
+          {
+            "check": "handoff_digest_binding",
+            "message": "manifest_sha256"
+          }
+        ],
+        "ok": false,
+        "skipped_checks": [],
+        "result": "REJECTED_AS_EXPECTED"
+      },
+      {
+        "control": "corrupt-evidence-digest",
+        "expect_check": "handoff_digest_binding",
+        "command": "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff --git-commit e091808965f1d61da2fca5d350efe930cc0426e9 --json-out /tmp/qa10-corrupt-evidence-digest.json",
+        "commit": "e091808965f1d61da2fca5d350efe930cc0426e9",
+        "commit_delta": [
+          "M\tdocs/audit/retrospective-2026-12/wp-10/handoff-commit.json"
+        ],
+        "starting_commit": "b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+        "exit_code": 1,
+        "fired": true,
+        "failures": [
+          {
+            "check": "handoff_digest_binding",
+            "message": "evidence_sha256"
+          }
+        ],
+        "ok": false,
+        "skipped_checks": [],
+        "result": "REJECTED_AS_EXPECTED"
+      },
+      {
+        "control": "handoff-plus-extra-path",
+        "expect_check": "handoff_only_commit_delta",
+        "command": "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff --git-commit 8035360e000d75e3b6690c321661fb228a92f874 --json-out /tmp/qa10-handoff-plus-extra-path.json",
+        "commit": "8035360e000d75e3b6690c321661fb228a92f874",
+        "commit_delta": [
+          "A\tdocs/audit/retrospective-2026-12/wp-10/handoff-commit.json",
+          "A\tdocs/audit/retrospective-2026-12/wp-10/qa-control-extra.txt"
+        ],
+        "starting_commit": "52ff5e98a725cb463e37722da2ad9a7a6aa7b209",
+        "exit_code": 1,
+        "fired": true,
+        "failures": [
+          {
+            "check": "handoff_only_commit_delta",
+            "message": "docs/audit/retrospective-2026-12/wp-10/qa-control-extra.txt"
+          }
+        ],
+        "ok": false,
+        "skipped_checks": [],
+        "result": "REJECTED_AS_EXPECTED"
+      },
+      {
+        "control": "remove-handoff",
+        "expect_check": "handoff_present",
+        "command": "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff --git-commit eccaa902e547aab7569940439b39bde95d7bfc9b --json-out /tmp/qa10-remove-handoff.json",
+        "commit": "eccaa902e547aab7569940439b39bde95d7bfc9b",
+        "commit_delta": [
+          "D\tdocs/audit/retrospective-2026-12/wp-10/handoff-commit.json"
+        ],
+        "starting_commit": "b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+        "exit_code": 1,
+        "fired": true,
+        "failures": [
+          {
+            "check": "handoff_present",
+            "message": "missing"
+          }
+        ],
+        "ok": false,
+        "skipped_checks": [],
+        "result": "REJECTED_AS_EXPECTED"
+      },
+      {
+        "control": "remove-producer-anchor",
+        "expect_check": "handoff_only_commit_delta",
+        "command": "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff --git-commit 1cc9a0ada4bd43d289bdff563fe2cb6bd545b3e1 --json-out /tmp/qa10-remove-producer-anchor.json",
+        "commit": "1cc9a0ada4bd43d289bdff563fe2cb6bd545b3e1",
+        "commit_delta": [
+          "M\tdocs/audit/retrospective-2026-12/wp-10/handoff-commit.json"
+        ],
+        "starting_commit": "b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+        "exit_code": 0,
+        "fired": false,
+        "failures": [],
+        "ok": true,
+        "skipped_checks": [],
+        "result": "EXPECTED_CHECK_NOT_FIRED"
+      },
+      {
+        "control": "self-referential-candidate-argument",
+        "expect_check": "handoff_only_commit_delta",
+        "command": "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff --git-commit 6c2b37251a05852c248f681ad2e6ca6919ba9c04 --json-out /tmp/qa10-self-referential-candidate-argument.json",
+        "commit": "6c2b37251a05852c248f681ad2e6ca6919ba9c04",
+        "commit_delta": [
+          "M\tdocs/audit/retrospective-2026-12/wp-10/handoff-commit.json"
+        ],
+        "starting_commit": "b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+        "exit_code": 0,
+        "fired": false,
+        "failures": [],
+        "ok": true,
+        "skipped_checks": [],
+        "result": "EXPECTED_CHECK_NOT_FIRED"
+      },
+      {
+        "control": "rename-section-1",
+        "expect_check": "cited_audit_anchors_resolve",
+        "ok": false,
+        "fired": true,
+        "failures": [
+          {
+            "check": "seal_digest_match",
+            "message": "report.md"
+          },
+          {
+            "check": "cited_audit_anchors_resolve",
+            "message": "§1=0 §8=2 need §1>=9"
+          }
+        ],
+        "anchor": [
+          {
+            "check": "cited_audit_anchors_resolve",
+            "ok": false,
+            "message": "§1=0 §8=2 need §1>=9"
+          }
+        ],
+        "command": "python3 /tmp/qa10-control-replay.py (validate_tree on an isolated copy)",
+        "result": "REJECTED_AS_EXPECTED"
+      },
+      {
+        "control": "rename-section-8",
+        "expect_check": "cited_audit_anchors_resolve",
+        "ok": false,
+        "fired": false,
+        "failures": [
+          {
+            "check": "seal_digest_match",
+            "message": "report.md"
+          }
+        ],
+        "anchor": [
+          {
+            "check": "cited_audit_anchors_resolve",
+            "ok": true,
+            "message": "§1=9 §8=0"
+          }
+        ],
+        "command": "python3 /tmp/qa10-control-replay.py (validate_tree on an isolated copy)",
+        "result": "EXPECTED_CHECK_NOT_FIRED"
+      },
+      {
+        "control": "remove-digest-bound-remediation",
+        "expect_check": "seal_digest_match",
+        "ok": true,
+        "fired": false,
+        "failures": [],
+        "anchor": [
+          {
+            "check": "cited_audit_anchors_resolve",
+            "ok": true,
+            "message": "§1=9 §8=2"
+          }
+        ],
+        "command": "python3 /tmp/qa10-control-replay.py (validate_tree on an isolated copy)",
+        "result": "EXPECTED_CHECK_NOT_FIRED"
+      },
+      {
+        "control": "pin-p2-with-z-checkout",
+        "expect_check": "handoff_only_commit_delta",
+        "command": "validate_tree('docs/audit/retrospective-2026-12', '52ff5e98a725cb463e37722da2ad9a7a6aa7b209', require_handoff=True)",
+        "fired": false,
+        "failures": [],
+        "ok": true,
+        "delta": [
+          {
+            "check": "handoff_only_commit_delta",
+            "ok": true,
+            "message": "0"
+          }
+        ],
+        "result": "EXPECTED_CHECK_NOT_FIRED"
+      },
+      {
+        "control": "modify-handoff-plus-extra-path-from-z",
+        "expect_check": "handoff_only_commit_delta",
+        "command": "python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff --git-commit 4af50c3cf82b45a91847ae57377fca118d925daa --json-out /tmp/qa10-extra-at-z.json",
+        "commit": "4af50c3cf82b45a91847ae57377fca118d925daa",
+        "starting_commit": "b5349ccf9ce34f8ede37c7485a445648b4162a3c",
+        "commit_delta": [
+          "M\tdocs/audit/retrospective-2026-12/wp-10/handoff-commit.json",
+          "A\tdocs/audit/retrospective-2026-12/wp-10/qa-control-extra.txt"
+        ],
+        "exit_code": 1,
+        "fired": true,
+        "failures": [
+          {
+            "check": "handoff_only_commit_delta",
+            "message": "docs/audit/retrospective-2026-12/wp-10/qa-control-extra.txt"
+          }
+        ],
+        "ok": false,
+        "result": "REJECTED_AS_EXPECTED"
+      }
+    ],
+    "disposable_commits_pushed": false,
+    "worktree_restored_to": "b5349ccf9ce34f8ede37c7485a445648b4162a3c"
+  },
+  "root_artifact_verification": {
+    "tsv_fields": {
+      "criteria-evidence-index": {
+        "rows": 27015,
+        "width": 7,
+        "malformed": [],
+        "embedded_controls": {},
+        "carriage_returns": {}
+      },
+      "findings-index": {
+        "rows": 2970,
+        "width": 7,
+        "malformed": [],
+        "embedded_controls": {},
+        "carriage_returns": {}
+      },
+      "coverage-table": {
+        "rows": 11,
+        "width": 6,
+        "malformed": [],
+        "embedded_controls": {},
+        "carriage_returns": {}
+      },
+      "gate-index": {
+        "rows": 9,
+        "width": 5,
+        "malformed": [],
+        "embedded_controls": {},
+        "carriage_returns": {}
+      }
+    },
+    "criteria": {
+      "rows": 27015,
+      "counts": {
+        "REA-WP-06": 1214,
+        "REA-WP-03": 303,
+        "REA-WP-05": 13774,
+        "REA-WP-04": 659,
+        "REA-WP-07": 1182,
+        "REA-WP-01": 9652,
+        "REA-WP-02": 82,
+        "REA-WP-08": 115,
+        "REA-WP-09": 34
+      },
+      "duplicates": [],
+      "orphan": [],
+      "raw_verdict_drift": [],
+      "stable_id_drift": [],
+      "inconsistent_wp_gate": [],
+      "missing": [],
+      "wrong_paths": []
+    },
+    "findings": {
+      "rows": 2970,
+      "counts": {
+        "REA-WP-06": 547,
+        "REA-WP-05": 2300,
+        "REA-WP-01": 57,
+        "REA-WP-08": 9,
+        "REA-WP-09": 3,
+        "REA-WP-07": 54
+      },
+      "duplicates": [],
+      "orphan": [],
+      "raw_verdict_drift": [],
+      "stable_id_drift": [],
+      "inconsistent_wp_gate": [],
+      "partition_diff": [],
+      "verdicts": {
+        "FINDING": 2847,
+        "UNVERIFIED": 86,
+        "FAIL": 24,
+        "NOT_APPLICABLE": 11,
+        "NOT_COMPARABLE": 2
+      }
+    },
+    "upstream_row_counts": {
+      "REA-WP-01": 9652,
+      "REA-WP-02": 82,
+      "REA-WP-03": 303,
+      "REA-WP-04": 659,
+      "REA-WP-05": 13774,
+      "REA-WP-06": 1214,
+      "REA-WP-07": 1182,
+      "REA-WP-08": 115,
+      "REA-WP-09": 34
+    },
+    "evidence_unchanged_since_admission": {
+      "REA-WP-01": true,
+      "REA-WP-02": true,
+      "REA-WP-03": true,
+      "REA-WP-04": true,
+      "REA-WP-05": true,
+      "REA-WP-06": true,
+      "REA-WP-07": true,
+      "REA-WP-08": true,
+      "REA-WP-09": true
+    },
+    "blank_criteria_verdicts": {
+      "REA-WP-03": 303,
+      "REA-WP-04": 659
+    },
+    "status_schema": {
+      "REA-WP-03": {
+        "status_and_disposition": {
+          "VERIFIED:NO_FINDING": 303
+        },
+        "unverified": []
+      },
+      "REA-WP-04": {
+        "status_and_disposition": {
+          "UNVERIFIED:None": 1,
+          "VERIFIED:None": 658
+        },
+        "unverified": [
+          "EV-WP04-CROSS-0011"
+        ]
+      }
+    },
+    "coverage": {
+      "REA-WP-01": {
+        "table": [
+          [
+            "shard_denominator",
+            "9623",
+            "9623"
+          ]
+        ],
+        "manifest_coverage": [
+          {
+            "completed": "3309",
+            "dangling_evidence": "0",
+            "duplicate_evidence_ids": "0",
+            "duplicates": "0",
+            "expected": "3309",
+            "extra": "0",
+            "missing": "0",
+            "ok": "True",
+            "rows": "3309",
+            "shard": "GIT-commits"
+          },
+          {
+            "completed": "269",
+            "dangling_evidence": "0",
+            "duplicate_evidence_ids": "0",
+            "duplicates": "0",
+            "expected": "269",
+            "extra": "0",
+            "missing": "0",
+            "ok": "True",
+            "rows": "269",
+            "shard": "GIT-refs"
+          },
+          {
+            "completed": "1843",
+            "dangling_evidence": "0",
+            "duplicate_evidence_ids": "0",
+            "duplicates": "0",
+            "expected": "1843",
+            "extra": "0",
+            "missing": "0",
+            "ok": "True",
+            "rows": "1843",
+            "shard": "PR"
+          },
+          {
+            "completed": "600",
+            "dangling_evidence": "0",
+            "duplicate_evidence_ids": "0",
+            "duplicates": "0",
+            "expected": "600",
+            "extra": "0",
+            "missing": "0",
+            "ok": "True",
+            "rows": "600",
+            "shard": "ISSUE"
+          },
+          {
+            "completed": "326",
+            "dangling_evidence": "0",
+            "duplicate_evidence_ids": "0",
+            "duplicates": "0",
+            "expected": "326",
+            "extra": "0",
+            "missing": "0",
+            "ok": "True",
+            "rows": "326",
+            "shard": "CI"
+          },
+          {
+            "completed": "3276",
+            "dangling_evidence": "0",
+            "duplicate_evidence_ids": "0",
+            "duplicates": "0",
+            "expected": "3276",
+            "extra": "0",
+            "missing": "0",
+            "ok": "True",
+            "rows": "3276",
+            "shard": "DOC"
+          }
+        ],
+        "manifest_total": null,
+        "evidence_count": 9652,
+        "shard_expected_completed": [
+          9623,
+          9623
+        ],
+        "evidence_ids_by_prefix": {
+          "EV-WP01-GIT": 3578,
+          "EV-WP01-PR": 1843,
+          "EV-WP01-ISSUE": 600,
+          "EV-WP01-CI": 326,
+          "EV-WP01-DOC": 3305
+        }
+      },
+      "REA-WP-02": {
+        "table": [
+          [
+            "verdict_counts",
+            "-",
+            "VERIFIED_STATIC=82"
+          ]
+        ],
+        "manifest_coverage": {
+          "coverage_gaps": 0,
+          "evidence_rows": 82,
+          "feature_denominator": 82,
+          "features_dispositioned": 82,
+          "verdict_counts": {
+            "VERIFIED_STATIC": 82
+          }
+        },
+        "manifest_total": null,
+        "evidence_count": 82
+      },
+      "REA-WP-03": {
+        "table": [
+          [
+            "stable_ids",
+            "303",
+            "303"
+          ]
+        ],
+        "manifest_coverage": {
+          "completed_stable_ids": 303,
+          "expected_stable_ids": 303
+        },
+        "manifest_total": null,
+        "evidence_count": 303
+      },
+      "REA-WP-04": {
+        "table": [
+          [
+            "stable_ids",
+            "659",
+            "659"
+          ]
+        ],
+        "manifest_coverage": {
+          "completed_stable_ids": 659,
+          "expected_stable_ids": 659,
+          "unverified_rows": 1,
+          "prior_p_unverified": 1
+        },
+        "manifest_total": null,
+        "evidence_count": 659
+      },
+      "REA-WP-05": {
+        "table": [
+          [
+            "category_breakdown",
+            "13774",
+            "COMMIT=3309;CUMULATIVE_EFFECT=261;L5_WP_IMPL=13;MERGE_PARENT_DIFF=301;PATH=9318;PRODUCT_PATH=199;R2_WP_IMPL=36;RENAMED=310;REVERTED=3;UNMERGED_CANDIDATE=24"
+          ],
+          [
+            "coverage_total",
+            "13774",
+            "13774"
+          ]
+        ],
+        "manifest_coverage": {
+          "COMMIT": 3309,
+          "PATH": 9318,
+          "R2_WP_IMPL": 36,
+          "L5_WP_IMPL": 13,
+          "MERGE_PARENT_DIFF": 301,
+          "PRODUCT_PATH": 199,
+          "RENAMED": 310,
+          "REVERTED": 3,
+          "UNMERGED_CANDIDATE": 24,
+          "CUMULATIVE_EFFECT": 261
+        },
+        "manifest_total": 13774,
+        "evidence_count": 13774,
+        "category_sum": 13774
+      },
+      "REA-WP-06": {
+        "table": [
+          [
+            "unreconciled",
+            "-",
+            "-"
+          ]
+        ],
+        "manifest_coverage": {
+          "ARTIFACT": 14,
+          "TEST_CASE": 88,
+          "CI_STEP": 4,
+          "GATE_SCRIPT": 4,
+          "MERGE_TREE": 57,
+          "REQ_ASSERTION": 1044,
+          "CONTROL": 3
+        },
+        "manifest_total": 1214,
+        "evidence_count": 1214,
+        "category_sum": 1214
+      },
+      "REA-WP-07": {
+        "table": [
+          [
+            "unreconciled",
+            "-",
+            "-"
+          ]
+        ],
+        "manifest_coverage": {
+          "RUN": 326,
+          "JOB": 621,
+          "QA_RECEIPT": 10,
+          "PRODUCER_OUTPUT": 9,
+          "OWNER_COMMENT": 208,
+          "STATIC_VERIFY": 3,
+          "CONTROL": 5
+        },
+        "manifest_total": 1182,
+        "evidence_count": 1182,
+        "category_sum": 1182
+      },
+      "REA-WP-08": {
+        "table": [
+          [
+            "criteria",
+            "115",
+            "115"
+          ],
+          [
+            "verdict_counts",
+            "-",
+            "FAIL=4;NOT_APPLICABLE=1;NOT_COMPARABLE=2;REA_VERIFIED_PASS=106;UNVERIFIED=2"
+          ]
+        ],
+        "manifest_coverage": {
+          "criteria_total": 115,
+          "criteria_dispositioned": 115,
+          "missing_criterion_ids": [],
+          "extra_criterion_ids": [],
+          "verdict_counts": {
+            "REA_VERIFIED_PASS": 106,
+            "NOT_APPLICABLE": 1,
+            "FAIL": 4,
+            "UNVERIFIED": 2,
+            "NOT_COMPARABLE": 2
+          },
+          "by_domain": {
+            "a11y": 7,
+            "deploy": 6,
+            "func": 84,
+            "perf": 6,
+            "sec": 12
+          }
+        },
+        "manifest_total": null,
+        "evidence_count": 115
+      },
+      "REA-WP-09": {
+        "table": [
+          [
+            "scenarios",
+            "34",
+            "34"
+          ]
+        ],
+        "manifest_coverage": {
+          "scenarios_total": 34,
+          "scenarios_dispositioned": 34,
+          "by_dimension": {
+            "D1": {
+              "NOT_APPLICABLE": 1,
+              "REA_VERIFIED_PASS": 7
+            },
+            "D2": {
+              "REA_VERIFIED_PASS": 5,
+              "UNVERIFIED": 1
+            },
+            "D3": {
+              "REA_VERIFIED_PASS": 4
+            },
+            "D4": {
+              "REA_VERIFIED_PASS": 7,
+              "UNVERIFIED": 1
+            },
+            "D5": {
+              "REA_VERIFIED_PASS": 4
+            },
+            "D6": {
+              "REA_VERIFIED_PASS": 4
+            }
+          }
+        },
+        "manifest_total": null,
+        "evidence_count": 34
+      }
+    },
+    "g08_g09_partition": {
+      "ids_g08": 115,
+      "ids_g09": 34,
+      "overlap": []
+    }
+  },
+  "report_verification": {
+    "report_highlights": {
+      "count": 112,
+      "mismatches": [],
+      "G08_FAIL_and_G09_UNVERIFIED": [
+        [
+          "G08:func:0003",
+          "FAIL",
+          "REA-WP-08",
+          "EV-WP08-E1-0084"
+        ],
+        [
+          "G08:perf:003",
+          "FAIL",
+          "REA-WP-08",
+          "EV-WP08-E3-0003"
+        ],
+        [
+          "G08:perf:005",
+          "FAIL",
+          "REA-WP-08",
+          "EV-WP08-E3-0005"
+        ],
+        [
+          "G08:perf:006",
+          "FAIL",
+          "REA-WP-08",
+          "EV-WP08-E3-0006"
+        ],
+        [
+          "G09:D2:0003",
+          "UNVERIFIED",
+          "REA-WP-09",
+          "EV-WP09-R3-D2-0003"
+        ],
+        [
+          "G09:D4:0003",
+          "UNVERIFIED",
+          "REA-WP-09",
+          "EV-WP09-R3-D4-0003"
+        ]
+      ],
+      "G01_CI_FAILS": [
+        "EV-WP01-CI-0069",
+        "EV-WP01-CI-0087",
+        "EV-WP01-CI-0090",
+        "EV-WP01-CI-0102",
+        "EV-WP01-CI-0122",
+        "EV-WP01-CI-0139",
+        "EV-WP01-CI-0140",
+        "EV-WP01-CI-0142",
+        "EV-WP01-CI-0146",
+        "EV-WP01-CI-0149",
+        "EV-WP01-CI-0150",
+        "EV-WP01-CI-0151",
+        "EV-WP01-CI-0155",
+        "EV-WP01-CI-0157",
+        "EV-WP01-CI-0159",
+        "EV-WP01-CI-0160",
+        "EV-WP01-CI-0187",
+        "EV-WP01-CI-0217",
+        "EV-WP01-CI-0286",
+        "EV-WP01-CI-0323"
+      ]
+    },
+    "remediation": {
+      "entries": 2959,
+      "verdicts": {
+        "UNVERIFIED": 86,
+        "FAIL": 24,
+        "FINDING": 2847,
+        "NOT_COMPARABLE": 2
+      },
+      "disposition_only_ids": [
+        [
+          "REA-WP-01",
+          "EV-WP01-DOC-5001",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "REA-WP-01",
+          "EV-WP01-DOC-5002",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "REA-WP-01",
+          "EV-WP01-DOC-5003",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "REA-WP-01",
+          "EV-WP01-DOC-5004",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "REA-WP-01",
+          "EV-WP01-DOC-5005",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "REA-WP-01",
+          "EV-WP01-DOC-5006",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "REA-WP-01",
+          "EV-WP01-DOC-5007",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "REA-WP-01",
+          "EV-WP01-DOC-5008",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "REA-WP-01",
+          "EV-WP01-DOC-5009",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "REA-WP-08",
+          "EV-WP08-E1-0072",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "REA-WP-09",
+          "EV-WP09-R3-D1-0008",
+          "NOT_APPLICABLE"
+        ]
+      ],
+      "incorrect_or_missing_entries": [],
+      "finding_entries_copying_observed_verbatim_up_to_300_chars": {
+        "REA-WP-05": 2300,
+        "REA-WP-06": 547
+      },
+      "blank_finding_entries": {
+        "REA-WP-05": 0,
+        "REA-WP-06": 0
+      },
+      "examples": {
+        "REA-WP-05": [
+          {
+            "stable_id": "C-0337",
+            "evidence_id": "EV-WP05-COMMIT-A-00337",
+            "finding": "lineage=product; authority=NON_WP_EDIT; gap=CHANGE_WITHOUT_AUTHORITY",
+            "expected": "commit maps to WP/gate authority or explicit finding",
+            "provided_class": "CHANGE_WITHOUT_AUTHORITY"
+          },
+          {
+            "stable_id": "C-0338",
+            "evidence_id": "EV-WP05-COMMIT-A-00338",
+            "finding": "lineage=product; authority=NON_WP_EDIT; gap=CHANGE_WITHOUT_AUTHORITY",
+            "expected": "commit maps to WP/gate authority or explicit finding",
+            "provided_class": "CHANGE_WITHOUT_AUTHORITY"
+          },
+          {
+            "stable_id": "C-0339",
+            "evidence_id": "EV-WP05-COMMIT-A-00339",
+            "finding": "lineage=product; authority=NON_WP_EDIT; gap=CHANGE_WITHOUT_AUTHORITY",
+            "expected": "commit maps to WP/gate authority or explicit finding",
+            "provided_class": "CHANGE_WITHOUT_AUTHORITY"
+          },
+          {
+            "stable_id": "C-0340",
+            "evidence_id": "EV-WP05-COMMIT-A-00340",
+            "finding": "lineage=product; authority=NON_WP_EDIT; gap=CHANGE_WITHOUT_AUTHORITY",
+            "expected": "commit maps to WP/gate authority or explicit finding",
+            "provided_class": "CHANGE_WITHOUT_AUTHORITY"
+          },
+          {
+            "stable_id": "C-0341",
+            "evidence_id": "EV-WP05-COMMIT-A-00341",
+            "finding": "lineage=product; authority=NON_WP_EDIT; gap=CHANGE_WITHOUT_AUTHORITY",
+            "expected": "commit maps to WP/gate authority or explicit finding",
+            "provided_class": "CHANGE_WITHOUT_AUTHORITY"
+          }
+        ],
+        "REA-WP-06": [
+          {
+            "stable_id": "TC:0006",
+            "evidence_id": "EV-WP06-T1-00003",
+            "finding": "name=relative, encoded and nested links resolve; disposition=WEAKENED; invocation=local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only); anchor_ok=True",
+            "expected": "test case disposition matches invocation wiring at B",
+            "provided_class": "WEAKENED"
+          },
+          {
+            "stable_id": "TC:0007",
+            "evidence_id": "EV-WP06-T1-00004",
+            "finding": "name=missing target is reported; disposition=WEAKENED; invocation=local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only); anchor_ok=True",
+            "expected": "test case disposition matches invocation wiring at B",
+            "provided_class": "WEAKENED"
+          },
+          {
+            "stable_id": "TC:0008",
+            "evidence_id": "EV-WP06-T1-00005",
+            "finding": "name=anchors are validated in the target document; disposition=WEAKENED; invocation=local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only); anchor_ok=True",
+            "expected": "test case disposition matches invocation wiring at B",
+            "provided_class": "WEAKENED"
+          },
+          {
+            "stable_id": "TC:0009",
+            "evidence_id": "EV-WP06-T1-00006",
+            "finding": "name=external URLs and bare anchors of external targets are skipped; disposition=WEAKENED; invocation=local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only); anchor_ok=True",
+            "expected": "test case disposition matches invocation wiring at B",
+            "provided_class": "WEAKENED"
+          },
+          {
+            "stable_id": "TC:0010",
+            "evidence_id": "EV-WP06-T1-00007",
+            "finding": "name=code blocks and inline code do not produce links; disposition=WEAKENED; invocation=local: pnpm test:links; CI: not invoked — build.yml:49 runs pnpm check:links (check-doc-links.mjs script only); anchor_ok=True",
+            "expected": "test case disposition matches invocation wiring at B",
+            "provided_class": "WEAKENED"
+          }
+        ]
+      }
+    },
+    "effective_report_distribution_matches_upstream": {
+      "REA-WP-01": true,
+      "REA-WP-02": true,
+      "REA-WP-03": true,
+      "REA-WP-04": true,
+      "REA-WP-05": true,
+      "REA-WP-06": true,
+      "REA-WP-07": true,
+      "REA-WP-08": true,
+      "REA-WP-09": true
+    },
+    "report_distribution_identical_to_raw_criteria_verdicts": {
+      "REA-WP-01": true,
+      "REA-WP-02": true,
+      "REA-WP-03": false,
+      "REA-WP-04": false,
+      "REA-WP-05": true,
+      "REA-WP-06": true,
+      "REA-WP-07": true,
+      "REA-WP-08": true,
+      "REA-WP-09": true
+    },
+    "all_112_reported_highlights": [
+      {
+        "stable_id": "EV-WP01-CI-0012",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0012",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0046",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0046",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0053",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0053",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0054",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0054",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0069",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0069",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0087",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0087",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0090",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0090",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0102",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0102",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0122",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0122",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0139",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0139",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0140",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0140",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0142",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0142",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0146",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0146",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0149",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0149",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0150",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0150",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0151",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0151",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0155",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0155",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0157",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0157",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0159",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0159",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0160",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0160",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0187",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0187",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0217",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0217",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0236",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0236",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0286",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0286",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0323",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0323",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-CI-0325",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-CI-0325",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0001",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0001",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0007",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0007",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0008",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0008",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0009",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0009",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0015",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0015",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0016",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0016",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0018",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0018",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0022",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0022",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0025",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0025",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0027",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0027",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0028",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0028",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0032",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0032",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0033",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0033",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0034",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0034",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0035",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0035",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0038",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0038",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0039",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0039",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0041",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0041",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0042",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0042",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0076",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0076",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0079",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0079",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "EV-WP01-PR-0085",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-01",
+        "evidence_id": "EV-WP01-PR-0085",
+        "upstream_path": "wp-01/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:141350405035",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00056",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:141350405293",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00057",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:141350405349",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00058",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:141350405363",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00060",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:144887708982",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00127",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:144890738200",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00145",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:145026214150",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00178",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:145304875580",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00208",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:145304876069",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00209",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:145304876137",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00210",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:145304876190",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00211",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:145627449250",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00218",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:145921870239",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00230",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146014589893",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00247",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146043407103",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00285",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146043408902",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00286",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146044181806",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00288",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146063088158",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00292",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146067513744",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00295",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146068136785",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00296",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146068477095",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00297",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146104742285",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00301",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146106050232",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00303",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146110113798",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00305",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146110860745",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00306",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146331214471",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00336",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:146737036139",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00385",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:147356491707",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00507",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "JOB:147548670198",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00575",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:46264206804",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00592",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47287528967",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00626",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47288445750",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00633",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47288983918",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00634",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47328629980",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00649",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47408358937",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00667",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47505090795",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00670",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47598761492",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00682",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47628256763",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00699",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47637319686",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00716",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47637320345",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00717",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47637570936",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00719",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47643530660",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00723",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47644916179",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00726",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47645112493",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00727",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47645220021",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00728",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47656719207",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00732",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47657132765",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00734",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47658412591",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00736",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47658648704",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00737",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47728188057",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00764",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47850338532",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00789",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:47900495413",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00799",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:48031239194",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00849",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "RUN:48086599243",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-07",
+        "evidence_id": "EV-WP07-E2-00886",
+        "upstream_path": "wp-07/evidence.jsonl"
+      },
+      {
+        "stable_id": "G08:a11y:003",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-08",
+        "evidence_id": "EV-WP08-E2-0015",
+        "upstream_path": "wp-08/evidence.jsonl"
+      },
+      {
+        "stable_id": "G08:a11y:006",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-08",
+        "evidence_id": "EV-WP08-E2-0018",
+        "upstream_path": "wp-08/evidence.jsonl"
+      },
+      {
+        "stable_id": "G08:func:0003",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-08",
+        "evidence_id": "EV-WP08-E1-0084",
+        "upstream_path": "wp-08/evidence.jsonl"
+      },
+      {
+        "stable_id": "G08:perf:001",
+        "verdict": "NOT_COMPARABLE",
+        "audit_wp": "REA-WP-08",
+        "evidence_id": "EV-WP08-E3-0001",
+        "upstream_path": "wp-08/evidence.jsonl"
+      },
+      {
+        "stable_id": "G08:perf:003",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-08",
+        "evidence_id": "EV-WP08-E3-0003",
+        "upstream_path": "wp-08/evidence.jsonl"
+      },
+      {
+        "stable_id": "G08:perf:004",
+        "verdict": "NOT_COMPARABLE",
+        "audit_wp": "REA-WP-08",
+        "evidence_id": "EV-WP08-E3-0004",
+        "upstream_path": "wp-08/evidence.jsonl"
+      },
+      {
+        "stable_id": "G08:perf:005",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-08",
+        "evidence_id": "EV-WP08-E3-0005",
+        "upstream_path": "wp-08/evidence.jsonl"
+      },
+      {
+        "stable_id": "G08:perf:006",
+        "verdict": "FAIL",
+        "audit_wp": "REA-WP-08",
+        "evidence_id": "EV-WP08-E3-0006",
+        "upstream_path": "wp-08/evidence.jsonl"
+      },
+      {
+        "stable_id": "G09:D2:0003",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-09",
+        "evidence_id": "EV-WP09-R3-D2-0003",
+        "upstream_path": "wp-09/evidence.jsonl"
+      },
+      {
+        "stable_id": "G09:D4:0003",
+        "verdict": "UNVERIFIED",
+        "audit_wp": "REA-WP-09",
+        "evidence_id": "EV-WP09-R3-D4-0003",
+        "upstream_path": "wp-09/evidence.jsonl"
+      }
+    ],
+    "accepted_G03_unverified_omitted": {
+      "path": "wp-03/attempt-02/evidence.jsonl",
+      "rows": [
+        {
+          "stable_id": "BLK-01",
+          "evidence_id": "EV-WP03A02-HANDOFF-0053"
+        },
+        {
+          "stable_id": "BLK-02",
+          "evidence_id": "EV-WP03A02-HANDOFF-0054"
+        },
+        {
+          "stable_id": "BLK-03",
+          "evidence_id": "EV-WP03A02-HANDOFF-0055"
+        },
+        {
+          "stable_id": "BLK-04",
+          "evidence_id": "EV-WP03A02-HANDOFF-0056"
+        },
+        {
+          "stable_id": "BLK-05",
+          "evidence_id": "EV-WP03A02-HANDOFF-0057"
+        },
+        {
+          "stable_id": "BLK-06",
+          "evidence_id": "EV-WP03A02-HANDOFF-0058"
+        },
+        {
+          "stable_id": "BLK-07",
+          "evidence_id": "EV-WP03A02-HANDOFF-0059"
+        },
+        {
+          "stable_id": "BLK-08",
+          "evidence_id": "EV-WP03A02-HANDOFF-0060"
+        },
+        {
+          "stable_id": "BLK-09a",
+          "evidence_id": "EV-WP03A02-HANDOFF-0061"
+        },
+        {
+          "stable_id": "BLK-09b",
+          "evidence_id": "EV-WP03A02-HANDOFF-0062"
+        },
+        {
+          "stable_id": "BLK-10",
+          "evidence_id": "EV-WP03A02-HANDOFF-0063"
+        },
+        {
+          "stable_id": "BLK-11",
+          "evidence_id": "EV-WP03A02-HANDOFF-0064"
+        },
+        {
+          "stable_id": "BLK-12",
+          "evidence_id": "EV-WP03A02-HANDOFF-0065"
+        },
+        {
+          "stable_id": "BLK-13",
+          "evidence_id": "EV-WP03A02-HANDOFF-0066"
+        },
+        {
+          "stable_id": "BLK-14",
+          "evidence_id": "EV-WP03A02-HANDOFF-0067"
+        },
+        {
+          "stable_id": "ICR-OD-01",
+          "evidence_id": "EV-WP03A02-AUTH-0009"
+        },
+        {
+          "stable_id": "ICR-OD-02",
+          "evidence_id": "EV-WP03A02-AUTH-0010"
+        },
+        {
+          "stable_id": "ICR-OD-03",
+          "evidence_id": "EV-WP03A02-AUTH-0011"
+        },
+        {
+          "stable_id": "ICR-OD-04",
+          "evidence_id": "EV-WP03A02-AUTH-0012"
+        },
+        {
+          "stable_id": "ICR-OD-05",
+          "evidence_id": "EV-WP03A02-AUTH-0013"
+        },
+        {
+          "stable_id": "ICR-OD-06",
+          "evidence_id": "EV-WP03A02-AUTH-0014"
+        },
+        {
+          "stable_id": "ICR-OD-09",
+          "evidence_id": "EV-WP03A02-AUTH-0017"
+        },
+        {
+          "stable_id": "ICR-OD-11",
+          "evidence_id": "EV-WP03A02-AUTH-0019"
+        },
+        {
+          "stable_id": "ICR-OD-12",
+          "evidence_id": "EV-WP03A02-AUTH-0020"
+        },
+        {
+          "stable_id": "ICR-OD-13",
+          "evidence_id": "EV-WP03A02-AUTH-0021"
+        },
+        {
+          "stable_id": "ICR-OD-14",
+          "evidence_id": "EV-WP03A02-AUTH-0022"
+        },
+        {
+          "stable_id": "ICR-OD-16",
+          "evidence_id": "EV-WP03A02-AUTH-0024"
+        },
+        {
+          "stable_id": "ICR-OD-17",
+          "evidence_id": "EV-WP03A02-AUTH-0025"
+        },
+        {
+          "stable_id": "N1",
+          "evidence_id": "EV-WP03A02-HANDOFF-0046"
+        },
+        {
+          "stable_id": "N2",
+          "evidence_id": "EV-WP03A02-HANDOFF-0047"
+        },
+        {
+          "stable_id": "N3",
+          "evidence_id": "EV-WP03A02-HANDOFF-0048"
+        },
+        {
+          "stable_id": "N4",
+          "evidence_id": "EV-WP03A02-HANDOFF-0049"
+        },
+        {
+          "stable_id": "N5",
+          "evidence_id": "EV-WP03A02-HANDOFF-0050"
+        },
+        {
+          "stable_id": "N6",
+          "evidence_id": "EV-WP03A02-HANDOFF-0051"
+        },
+        {
+          "stable_id": "N7",
+          "evidence_id": "EV-WP03A02-HANDOFF-0052"
+        },
+        {
+          "stable_id": "OD-01",
+          "evidence_id": "EV-WP03A02-AUTH-0001"
+        },
+        {
+          "stable_id": "OD-02",
+          "evidence_id": "EV-WP03A02-AUTH-0002"
+        },
+        {
+          "stable_id": "OD-03",
+          "evidence_id": "EV-WP03A02-AUTH-0003"
+        },
+        {
+          "stable_id": "OD-05",
+          "evidence_id": "EV-WP03A02-AUTH-0005"
+        },
+        {
+          "stable_id": "OD-07",
+          "evidence_id": "EV-WP03A02-AUTH-0007"
+        },
+        {
+          "stable_id": "OD-08",
+          "evidence_id": "EV-WP03A02-AUTH-0008"
+        },
+        {
+          "stable_id": "P0",
+          "evidence_id": "EV-WP03A02-RP-0012"
+        },
+        {
+          "stable_id": "P1",
+          "evidence_id": "EV-WP03A02-RP-0013"
+        },
+        {
+          "stable_id": "P10",
+          "evidence_id": "EV-WP03A02-RP-0022"
+        },
+        {
+          "stable_id": "P11",
+          "evidence_id": "EV-WP03A02-RP-0023"
+        },
+        {
+          "stable_id": "P2",
+          "evidence_id": "EV-WP03A02-RP-0014"
+        },
+        {
+          "stable_id": "P2-RES-0001",
+          "evidence_id": "EV-WP03A02-P2-RES-0001"
+        },
+        {
+          "stable_id": "P2-RES-0002",
+          "evidence_id": "EV-WP03A02-P2-RES-0002"
+        },
+        {
+          "stable_id": "P2-RES-0003",
+          "evidence_id": "EV-WP03A02-P2-RES-0003"
+        },
+        {
+          "stable_id": "P2-RES-0004",
+          "evidence_id": "EV-WP03A02-P2-RES-0004"
+        },
+        {
+          "stable_id": "P2-RES-0005",
+          "evidence_id": "EV-WP03A02-P2-RES-0005"
+        },
+        {
+          "stable_id": "P2-RES-0006",
+          "evidence_id": "EV-WP03A02-P2-RES-0006"
+        },
+        {
+          "stable_id": "P2-RES-0007",
+          "evidence_id": "EV-WP03A02-P2-RES-0007"
+        },
+        {
+          "stable_id": "P2-RES-0008",
+          "evidence_id": "EV-WP03A02-P2-RES-0008"
+        },
+        {
+          "stable_id": "P2-RES-0009",
+          "evidence_id": "EV-WP03A02-P2-RES-0009"
+        },
+        {
+          "stable_id": "P2-RES-0010",
+          "evidence_id": "EV-WP03A02-P2-RES-0010"
+        },
+        {
+          "stable_id": "P2-RES-0011",
+          "evidence_id": "EV-WP03A02-P2-RES-0011"
+        },
+        {
+          "stable_id": "P2-RES-0012",
+          "evidence_id": "EV-WP03A02-P2-RES-0012"
+        },
+        {
+          "stable_id": "P2-RES-0013",
+          "evidence_id": "EV-WP03A02-P2-RES-0013"
+        },
+        {
+          "stable_id": "P2-RES-0014",
+          "evidence_id": "EV-WP03A02-P2-RES-0014"
+        },
+        {
+          "stable_id": "P2-RES-0015",
+          "evidence_id": "EV-WP03A02-P2-RES-0015"
+        },
+        {
+          "stable_id": "P2-RES-0016",
+          "evidence_id": "EV-WP03A02-P2-RES-0016"
+        },
+        {
+          "stable_id": "P2-RES-0017",
+          "evidence_id": "EV-WP03A02-P2-RES-0017"
+        },
+        {
+          "stable_id": "P2-RES-0018",
+          "evidence_id": "EV-WP03A02-P2-RES-0018"
+        },
+        {
+          "stable_id": "P2-RES-0019",
+          "evidence_id": "EV-WP03A02-P2-RES-0019"
+        },
+        {
+          "stable_id": "P2-RES-0020",
+          "evidence_id": "EV-WP03A02-P2-RES-0020"
+        },
+        {
+          "stable_id": "P2-RES-0021",
+          "evidence_id": "EV-WP03A02-P2-RES-0021"
+        },
+        {
+          "stable_id": "P2-RES-0022",
+          "evidence_id": "EV-WP03A02-P2-RES-0022"
+        },
+        {
+          "stable_id": "P2-RES-0023",
+          "evidence_id": "EV-WP03A02-P2-RES-0023"
+        },
+        {
+          "stable_id": "P2-RES-0024",
+          "evidence_id": "EV-WP03A02-P2-RES-0024"
+        },
+        {
+          "stable_id": "P2-RES-0025",
+          "evidence_id": "EV-WP03A02-P2-RES-0025"
+        },
+        {
+          "stable_id": "P2-RES-0026",
+          "evidence_id": "EV-WP03A02-P2-RES-0026"
+        },
+        {
+          "stable_id": "P2-RES-0027",
+          "evidence_id": "EV-WP03A02-P2-RES-0027"
+        },
+        {
+          "stable_id": "P2-RES-0028",
+          "evidence_id": "EV-WP03A02-P2-RES-0028"
+        },
+        {
+          "stable_id": "P2-RES-0029",
+          "evidence_id": "EV-WP03A02-P2-RES-0029"
+        },
+        {
+          "stable_id": "P2-RES-0030",
+          "evidence_id": "EV-WP03A02-P2-RES-0030"
+        },
+        {
+          "stable_id": "P2-RES-0031",
+          "evidence_id": "EV-WP03A02-P2-RES-0031"
+        },
+        {
+          "stable_id": "P2-RES-0032",
+          "evidence_id": "EV-WP03A02-P2-RES-0032"
+        },
+        {
+          "stable_id": "P2-RES-0033",
+          "evidence_id": "EV-WP03A02-P2-RES-0033"
+        },
+        {
+          "stable_id": "P2-RES-0034",
+          "evidence_id": "EV-WP03A02-P2-RES-0034"
+        },
+        {
+          "stable_id": "P2-RES-0035",
+          "evidence_id": "EV-WP03A02-P2-RES-0035"
+        },
+        {
+          "stable_id": "P2-RES-0036",
+          "evidence_id": "EV-WP03A02-P2-RES-0036"
+        },
+        {
+          "stable_id": "P2-RES-0037",
+          "evidence_id": "EV-WP03A02-P2-RES-0037"
+        },
+        {
+          "stable_id": "P2-RES-0038",
+          "evidence_id": "EV-WP03A02-P2-RES-0038"
+        },
+        {
+          "stable_id": "P2-RES-0039",
+          "evidence_id": "EV-WP03A02-P2-RES-0039"
+        },
+        {
+          "stable_id": "P2-RES-0040",
+          "evidence_id": "EV-WP03A02-P2-RES-0040"
+        },
+        {
+          "stable_id": "P2-RES-0041",
+          "evidence_id": "EV-WP03A02-P2-RES-0041"
+        },
+        {
+          "stable_id": "P2-RES-0042",
+          "evidence_id": "EV-WP03A02-P2-RES-0042"
+        },
+        {
+          "stable_id": "P2-RES-0043",
+          "evidence_id": "EV-WP03A02-P2-RES-0043"
+        },
+        {
+          "stable_id": "P2-RES-0044",
+          "evidence_id": "EV-WP03A02-P2-RES-0044"
+        },
+        {
+          "stable_id": "P2-RES-0045",
+          "evidence_id": "EV-WP03A02-P2-RES-0045"
+        },
+        {
+          "stable_id": "P2-RES-0046",
+          "evidence_id": "EV-WP03A02-P2-RES-0046"
+        },
+        {
+          "stable_id": "P2-RES-0047",
+          "evidence_id": "EV-WP03A02-P2-RES-0047"
+        },
+        {
+          "stable_id": "P2-RES-0048",
+          "evidence_id": "EV-WP03A02-P2-RES-0048"
+        },
+        {
+          "stable_id": "P2-RES-0049",
+          "evidence_id": "EV-WP03A02-P2-RES-0049"
+        },
+        {
+          "stable_id": "P2-RES-0050",
+          "evidence_id": "EV-WP03A02-P2-RES-0050"
+        },
+        {
+          "stable_id": "P2-RES-0051",
+          "evidence_id": "EV-WP03A02-P2-RES-0051"
+        },
+        {
+          "stable_id": "P2-RES-0052",
+          "evidence_id": "EV-WP03A02-P2-RES-0052"
+        },
+        {
+          "stable_id": "P2-RES-0053",
+          "evidence_id": "EV-WP03A02-P2-RES-0053"
+        },
+        {
+          "stable_id": "P2-RES-0054",
+          "evidence_id": "EV-WP03A02-P2-RES-0054"
+        },
+        {
+          "stable_id": "P2-RES-0055",
+          "evidence_id": "EV-WP03A02-P2-RES-0055"
+        },
+        {
+          "stable_id": "P2-RES-0056",
+          "evidence_id": "EV-WP03A02-P2-RES-0056"
+        },
+        {
+          "stable_id": "P2-RES-0057",
+          "evidence_id": "EV-WP03A02-P2-RES-0057"
+        },
+        {
+          "stable_id": "P2-RES-0058",
+          "evidence_id": "EV-WP03A02-P2-RES-0058"
+        },
+        {
+          "stable_id": "P2-RES-0059",
+          "evidence_id": "EV-WP03A02-P2-RES-0059"
+        },
+        {
+          "stable_id": "P2-RES-0060",
+          "evidence_id": "EV-WP03A02-P2-RES-0060"
+        },
+        {
+          "stable_id": "P2-RES-0061",
+          "evidence_id": "EV-WP03A02-P2-RES-0061"
+        },
+        {
+          "stable_id": "P2-RES-0062",
+          "evidence_id": "EV-WP03A02-P2-RES-0062"
+        },
+        {
+          "stable_id": "P2-RES-0063",
+          "evidence_id": "EV-WP03A02-P2-RES-0063"
+        },
+        {
+          "stable_id": "P2-RES-0064",
+          "evidence_id": "EV-WP03A02-P2-RES-0064"
+        },
+        {
+          "stable_id": "P2-RES-0065",
+          "evidence_id": "EV-WP03A02-P2-RES-0065"
+        },
+        {
+          "stable_id": "P2-RES-0066",
+          "evidence_id": "EV-WP03A02-P2-RES-0066"
+        },
+        {
+          "stable_id": "P2-RES-0067",
+          "evidence_id": "EV-WP03A02-P2-RES-0067"
+        },
+        {
+          "stable_id": "P2-RES-0068",
+          "evidence_id": "EV-WP03A02-P2-RES-0068"
+        },
+        {
+          "stable_id": "P2-RES-0069",
+          "evidence_id": "EV-WP03A02-P2-RES-0069"
+        },
+        {
+          "stable_id": "P2-RES-0070",
+          "evidence_id": "EV-WP03A02-P2-RES-0070"
+        },
+        {
+          "stable_id": "P2-RES-0071",
+          "evidence_id": "EV-WP03A02-P2-RES-0071"
+        },
+        {
+          "stable_id": "P2-RES-0072",
+          "evidence_id": "EV-WP03A02-P2-RES-0072"
+        },
+        {
+          "stable_id": "P2-RES-0073",
+          "evidence_id": "EV-WP03A02-P2-RES-0073"
+        },
+        {
+          "stable_id": "P2-RES-0074",
+          "evidence_id": "EV-WP03A02-P2-RES-0074"
+        },
+        {
+          "stable_id": "P2-RES-0075",
+          "evidence_id": "EV-WP03A02-P2-RES-0075"
+        },
+        {
+          "stable_id": "P2-RES-0076",
+          "evidence_id": "EV-WP03A02-P2-RES-0076"
+        },
+        {
+          "stable_id": "P2-RES-0077",
+          "evidence_id": "EV-WP03A02-P2-RES-0077"
+        },
+        {
+          "stable_id": "P2-RES-0078",
+          "evidence_id": "EV-WP03A02-P2-RES-0078"
+        },
+        {
+          "stable_id": "P2-RES-0079",
+          "evidence_id": "EV-WP03A02-P2-RES-0079"
+        },
+        {
+          "stable_id": "P2-RES-0080",
+          "evidence_id": "EV-WP03A02-P2-RES-0080"
+        },
+        {
+          "stable_id": "P2-RES-0081",
+          "evidence_id": "EV-WP03A02-P2-RES-0081"
+        },
+        {
+          "stable_id": "P2-RES-0082",
+          "evidence_id": "EV-WP03A02-P2-RES-0082"
+        },
+        {
+          "stable_id": "P2-RES-0083",
+          "evidence_id": "EV-WP03A02-P2-RES-0083"
+        },
+        {
+          "stable_id": "P2-RES-0084",
+          "evidence_id": "EV-WP03A02-P2-RES-0084"
+        },
+        {
+          "stable_id": "P2-RES-0085",
+          "evidence_id": "EV-WP03A02-P2-RES-0085"
+        },
+        {
+          "stable_id": "P2-RES-0086",
+          "evidence_id": "EV-WP03A02-P2-RES-0086"
+        },
+        {
+          "stable_id": "P2-RES-0087",
+          "evidence_id": "EV-WP03A02-P2-RES-0087"
+        },
+        {
+          "stable_id": "P2-RES-0088",
+          "evidence_id": "EV-WP03A02-P2-RES-0088"
+        },
+        {
+          "stable_id": "P2-RES-0089",
+          "evidence_id": "EV-WP03A02-P2-RES-0089"
+        },
+        {
+          "stable_id": "P2-RES-0090",
+          "evidence_id": "EV-WP03A02-P2-RES-0090"
+        },
+        {
+          "stable_id": "P2-RES-0091",
+          "evidence_id": "EV-WP03A02-P2-RES-0091"
+        },
+        {
+          "stable_id": "P2-RES-0092",
+          "evidence_id": "EV-WP03A02-P2-RES-0092"
+        },
+        {
+          "stable_id": "P2-RES-0093",
+          "evidence_id": "EV-WP03A02-P2-RES-0093"
+        },
+        {
+          "stable_id": "P2-RES-0094",
+          "evidence_id": "EV-WP03A02-P2-RES-0094"
+        },
+        {
+          "stable_id": "P2-RES-0095",
+          "evidence_id": "EV-WP03A02-P2-RES-0095"
+        },
+        {
+          "stable_id": "P2-RES-0096",
+          "evidence_id": "EV-WP03A02-P2-RES-0096"
+        },
+        {
+          "stable_id": "P2-RES-0097",
+          "evidence_id": "EV-WP03A02-P2-RES-0097"
+        },
+        {
+          "stable_id": "P2-RES-0098",
+          "evidence_id": "EV-WP03A02-P2-RES-0098"
+        },
+        {
+          "stable_id": "P2-RES-0099",
+          "evidence_id": "EV-WP03A02-P2-RES-0099"
+        },
+        {
+          "stable_id": "P2-RES-0100",
+          "evidence_id": "EV-WP03A02-P2-RES-0100"
+        },
+        {
+          "stable_id": "P2-RES-0101",
+          "evidence_id": "EV-WP03A02-P2-RES-0101"
+        },
+        {
+          "stable_id": "P2-RES-0102",
+          "evidence_id": "EV-WP03A02-P2-RES-0102"
+        },
+        {
+          "stable_id": "P2-RES-0103",
+          "evidence_id": "EV-WP03A02-P2-RES-0103"
+        },
+        {
+          "stable_id": "P2-RES-0104",
+          "evidence_id": "EV-WP03A02-P2-RES-0104"
+        },
+        {
+          "stable_id": "P2-RES-0105",
+          "evidence_id": "EV-WP03A02-P2-RES-0105"
+        },
+        {
+          "stable_id": "P2-RES-0106",
+          "evidence_id": "EV-WP03A02-P2-RES-0106"
+        },
+        {
+          "stable_id": "P2-RES-0107",
+          "evidence_id": "EV-WP03A02-P2-RES-0107"
+        },
+        {
+          "stable_id": "P2-RES-0108",
+          "evidence_id": "EV-WP03A02-P2-RES-0108"
+        },
+        {
+          "stable_id": "P2-RES-0109",
+          "evidence_id": "EV-WP03A02-P2-RES-0109"
+        },
+        {
+          "stable_id": "P2-RES-0110",
+          "evidence_id": "EV-WP03A02-P2-RES-0110"
+        },
+        {
+          "stable_id": "P2-RES-0111",
+          "evidence_id": "EV-WP03A02-P2-RES-0111"
+        },
+        {
+          "stable_id": "P2-RES-0112",
+          "evidence_id": "EV-WP03A02-P2-RES-0112"
+        },
+        {
+          "stable_id": "P3",
+          "evidence_id": "EV-WP03A02-RP-0015"
+        },
+        {
+          "stable_id": "P4",
+          "evidence_id": "EV-WP03A02-RP-0016"
+        },
+        {
+          "stable_id": "P5",
+          "evidence_id": "EV-WP03A02-RP-0017"
+        },
+        {
+          "stable_id": "P6",
+          "evidence_id": "EV-WP03A02-RP-0018"
+        },
+        {
+          "stable_id": "P7",
+          "evidence_id": "EV-WP03A02-RP-0019"
+        },
+        {
+          "stable_id": "P8",
+          "evidence_id": "EV-WP03A02-RP-0020"
+        },
+        {
+          "stable_id": "P9",
+          "evidence_id": "EV-WP03A02-RP-0021"
+        },
+        {
+          "stable_id": "RH-01",
+          "evidence_id": "EV-WP03A02-HANDOFF-0001"
+        },
+        {
+          "stable_id": "RH-02",
+          "evidence_id": "EV-WP03A02-HANDOFF-0002"
+        },
+        {
+          "stable_id": "RH-03",
+          "evidence_id": "EV-WP03A02-HANDOFF-0003"
+        },
+        {
+          "stable_id": "RH-04",
+          "evidence_id": "EV-WP03A02-HANDOFF-0004"
+        },
+        {
+          "stable_id": "RH-05",
+          "evidence_id": "EV-WP03A02-HANDOFF-0005"
+        },
+        {
+          "stable_id": "RH-06",
+          "evidence_id": "EV-WP03A02-HANDOFF-0006"
+        },
+        {
+          "stable_id": "RH-07",
+          "evidence_id": "EV-WP03A02-HANDOFF-0007"
+        },
+        {
+          "stable_id": "RH-08",
+          "evidence_id": "EV-WP03A02-HANDOFF-0008"
+        },
+        {
+          "stable_id": "RH-09",
+          "evidence_id": "EV-WP03A02-HANDOFF-0009"
+        },
+        {
+          "stable_id": "RH-10",
+          "evidence_id": "EV-WP03A02-HANDOFF-0010"
+        },
+        {
+          "stable_id": "RH-11",
+          "evidence_id": "EV-WP03A02-HANDOFF-0011"
+        },
+        {
+          "stable_id": "RH-12",
+          "evidence_id": "EV-WP03A02-HANDOFF-0012"
+        },
+        {
+          "stable_id": "RH-13",
+          "evidence_id": "EV-WP03A02-HANDOFF-0013"
+        },
+        {
+          "stable_id": "RH-14",
+          "evidence_id": "EV-WP03A02-HANDOFF-0014"
+        },
+        {
+          "stable_id": "RH-15",
+          "evidence_id": "EV-WP03A02-HANDOFF-0015"
+        },
+        {
+          "stable_id": "RH-16",
+          "evidence_id": "EV-WP03A02-HANDOFF-0016"
+        },
+        {
+          "stable_id": "RH-17",
+          "evidence_id": "EV-WP03A02-HANDOFF-0017"
+        },
+        {
+          "stable_id": "RH-18",
+          "evidence_id": "EV-WP03A02-HANDOFF-0018"
+        },
+        {
+          "stable_id": "RH-19",
+          "evidence_id": "EV-WP03A02-HANDOFF-0019"
+        },
+        {
+          "stable_id": "RH-20",
+          "evidence_id": "EV-WP03A02-HANDOFF-0020"
+        },
+        {
+          "stable_id": "RH-21",
+          "evidence_id": "EV-WP03A02-HANDOFF-0021"
+        },
+        {
+          "stable_id": "RH-22",
+          "evidence_id": "EV-WP03A02-HANDOFF-0022"
+        },
+        {
+          "stable_id": "RH-23",
+          "evidence_id": "EV-WP03A02-HANDOFF-0023"
+        },
+        {
+          "stable_id": "RH-24",
+          "evidence_id": "EV-WP03A02-HANDOFF-0024"
+        },
+        {
+          "stable_id": "RH-25",
+          "evidence_id": "EV-WP03A02-HANDOFF-0025"
+        },
+        {
+          "stable_id": "RH-26",
+          "evidence_id": "EV-WP03A02-HANDOFF-0026"
+        },
+        {
+          "stable_id": "RH-27",
+          "evidence_id": "EV-WP03A02-HANDOFF-0027"
+        },
+        {
+          "stable_id": "RH-28",
+          "evidence_id": "EV-WP03A02-HANDOFF-0028"
+        },
+        {
+          "stable_id": "RH-29",
+          "evidence_id": "EV-WP03A02-HANDOFF-0029"
+        },
+        {
+          "stable_id": "RH-30",
+          "evidence_id": "EV-WP03A02-HANDOFF-0030"
+        },
+        {
+          "stable_id": "RH-31",
+          "evidence_id": "EV-WP03A02-HANDOFF-0031"
+        },
+        {
+          "stable_id": "RH-32",
+          "evidence_id": "EV-WP03A02-HANDOFF-0032"
+        },
+        {
+          "stable_id": "RH-33",
+          "evidence_id": "EV-WP03A02-HANDOFF-0033"
+        },
+        {
+          "stable_id": "SEC-R11-01",
+          "evidence_id": "EV-WP03A02-HANDOFF-0034"
+        },
+        {
+          "stable_id": "SEC-R11-02",
+          "evidence_id": "EV-WP03A02-HANDOFF-0035"
+        },
+        {
+          "stable_id": "SEC-R11-03",
+          "evidence_id": "EV-WP03A02-HANDOFF-0036"
+        },
+        {
+          "stable_id": "SEC-R11-04",
+          "evidence_id": "EV-WP03A02-HANDOFF-0037"
+        },
+        {
+          "stable_id": "SEC-R11-06",
+          "evidence_id": "EV-WP03A02-HANDOFF-0038"
+        },
+        {
+          "stable_id": "SEC-R11-07",
+          "evidence_id": "EV-WP03A02-HANDOFF-0039"
+        },
+        {
+          "stable_id": "SEC-R11-08",
+          "evidence_id": "EV-WP03A02-HANDOFF-0040"
+        },
+        {
+          "stable_id": "SEC-R11-11",
+          "evidence_id": "EV-WP03A02-HANDOFF-0041"
+        },
+        {
+          "stable_id": "SEC-R11-12",
+          "evidence_id": "EV-WP03A02-HANDOFF-0042"
+        },
+        {
+          "stable_id": "SEC-R11-13",
+          "evidence_id": "EV-WP03A02-HANDOFF-0043"
+        },
+        {
+          "stable_id": "SEC-R11-15",
+          "evidence_id": "EV-WP03A02-HANDOFF-0044"
+        },
+        {
+          "stable_id": "SEC-R11-16",
+          "evidence_id": "EV-WP03A02-HANDOFF-0045"
+        }
+      ]
+    }
+  },
+  "receipt_and_artifact_verification": {
+    "nine_as_listed": [
+      {
+        "gate": "REA-G01",
+        "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/qa-receipt-v2.json",
+        "receipt_commit": "821baea5a207978f01a7cb683a2cbe908ddf6f06",
+        "verdict": "PASS_WITH_LIMITATIONS",
+        "at_Z_and_admission": true,
+        "last_path_commit": "821baea5a207978f01a7cb683a2cbe908ddf6f06",
+        "report_binding_present": true,
+        "seal_binding_present": true,
+        "sha256": "9e025b2d8c316632d9cab14ec1a39be416a78852ac2e51b958c144dc84c1793c",
+        "manifest.json_pins_in_receipt": {
+          "manifest_sha256": {
+            "pin": "df343d944b37d7bb3b42322c3efd22fff85e16cfd2afc5350d1f0ecb309fe598",
+            "match_Z": false
+          }
+        },
+        "evidence.jsonl_pins_in_receipt": {
+          "evidence_jsonl_sha256": {
+            "pin": "b57813528ac413e6ad9583d25ed7052cb56827ab58b74cc7e66effc533cbb5ca",
+            "match_Z": false
+          }
+        },
+        "upstream_limitations_or_findings_keys": [
+          "findings",
+          "limitations_of_this_qa"
+        ]
+      },
+      {
+        "gate": "REA-G02",
+        "path": "docs/audit/retrospective-2026-12/wp-02/qa-receipt.json",
+        "receipt_commit": "51d088fcc3dec8c87eda8b279c9058b78dfaa02e",
+        "verdict": "PASS_WITH_LIMITATIONS",
+        "at_Z_and_admission": true,
+        "last_path_commit": "51d088fcc3dec8c87eda8b279c9058b78dfaa02e",
+        "report_binding_present": true,
+        "seal_binding_present": true,
+        "sha256": "068e0861dae7fabad20f4730df727217225bd912729076a69098647e31d5c95a",
+        "manifest.json_pins_in_receipt": {
+          "manifest_sha256": {
+            "pin": "e89e299b01a312ffcc9987f0784fd6ebfba084b68dad2c4d951cd1d98fbab52d",
+            "match_Z": true
+          }
+        },
+        "evidence.jsonl_pins_in_receipt": {
+          "evidence_sha256": {
+            "pin": "a0da6039ed457bdf583cda2de98813278e095bb74c2368a4af53fbac0af76ed0",
+            "match_Z": true
+          }
+        },
+        "upstream_limitations_or_findings_keys": [
+          "findings",
+          "limitations"
+        ]
+      },
+      {
+        "gate": "REA-G03",
+        "path": "docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json",
+        "receipt_commit": "6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+        "verdict": "PASS_WITH_LIMITATIONS",
+        "at_Z_and_admission": true,
+        "last_path_commit": "6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+        "report_binding_present": true,
+        "seal_binding_present": true,
+        "sha256": "e438ca87e3edda4bac13e0fae82dceda6283098ab2605f4f228234927c7483c2",
+        "manifest.json_pins_in_receipt": {
+          "manifest_sha256": {
+            "pin": "147db135f70856578ce5572510e8625ad96be9c13ea751d487fec73d1f4fc4e6",
+            "match_Z": false
+          }
+        },
+        "evidence.jsonl_pins_in_receipt": {
+          "evidence_sha256": {
+            "pin": "749f3dff030c7e3441471b50f1fa7c76b67e8c19a52651aa347c192a24a4266c",
+            "match_Z": false
+          }
+        },
+        "upstream_limitations_or_findings_keys": [
+          "findings"
+        ]
+      },
+      {
+        "gate": "REA-G04",
+        "path": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json",
+        "receipt_commit": "08b55414c3e1e304eadeafe26cc0e1a23554c79b",
+        "verdict": "PASS_WITH_LIMITATIONS",
+        "at_Z_and_admission": true,
+        "last_path_commit": "08b55414c3e1e304eadeafe26cc0e1a23554c79b",
+        "report_binding_present": true,
+        "seal_binding_present": true,
+        "sha256": "67327da2410aac1ce8ff0e43ff4aaabb499cd8bc1a161f9621eff55b50aa1d7a",
+        "manifest.json_pins_in_receipt": {
+          "manifest_sha256": {
+            "pin": "25b7b3eaa314748192c34d3b664d6f87bc38082d8e4983c9bbe58dc1b759fdf9",
+            "match_Z": true
+          }
+        },
+        "evidence.jsonl_pins_in_receipt": {
+          "evidence_sha256": {
+            "pin": "06c84831935d8470b1cc64d6ba80fbb0d3f9e2e0b768480871edd0b2685b6ace",
+            "match_Z": true
+          }
+        },
+        "upstream_limitations_or_findings_keys": [
+          "findings"
+        ]
+      },
+      {
+        "gate": "REA-G05",
+        "path": "docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json",
+        "receipt_commit": "da78453a970b5dea1ff2a2a86372cd6463910616",
+        "verdict": "PASS_WITH_LIMITATIONS",
+        "at_Z_and_admission": true,
+        "last_path_commit": "da78453a970b5dea1ff2a2a86372cd6463910616",
+        "report_binding_present": true,
+        "seal_binding_present": true,
+        "sha256": "a4a67d66e8cd1436548979dddb9580ff1ca560af684cff6f5ecdb4e950ac0e28",
+        "manifest.json_pins_in_receipt": {
+          "manifest_sha256": {
+            "pin": "763b84ca3841b4212e50768d99a735a6180e336d7a0864d8ccecbc4bc8436785",
+            "match_Z": true
+          }
+        },
+        "evidence.jsonl_pins_in_receipt": {
+          "evidence_sha256": {
+            "pin": "72a1bf7137fde3d9f947dffc52be4dd93a401fd3c8848af80a6a2529967d747e",
+            "match_Z": true
+          }
+        },
+        "upstream_limitations_or_findings_keys": [
+          "findings",
+          "limitations",
+          "not_verified"
+        ]
+      },
+      {
+        "gate": "REA-G06",
+        "path": "docs/audit/retrospective-2026-12/wp-06/qa-receipt.json",
+        "receipt_commit": "9a95b560722f372b089a61d9b3ce11ce71f8552f",
+        "verdict": "PASS_WITH_LIMITATIONS",
+        "at_Z_and_admission": true,
+        "last_path_commit": "9a95b560722f372b089a61d9b3ce11ce71f8552f",
+        "report_binding_present": true,
+        "seal_binding_present": true,
+        "sha256": "6d73858340622c0bf3f87bac6962cec03f2a89185cab874dcf2d3a5e62f1d082",
+        "manifest.json_pins_in_receipt": {
+          "manifest_sha256_at_p2": {
+            "pin": "eb4ec19332861a6314f88116886b0d50d6cdd32f99ef417e4bf7d008459c78d9",
+            "match_Z": true
+          }
+        },
+        "evidence.jsonl_pins_in_receipt": {
+          "evidence_sha256_at_p2": {
+            "pin": "c3503ee2a90f3a1787316aa65c9296dc07dc1725b110ddf8c84a82b479ef968f",
+            "match_Z": true
+          }
+        },
+        "upstream_limitations_or_findings_keys": [
+          "findings",
+          "limitations",
+          "not_verified"
+        ]
+      },
+      {
+        "gate": "REA-G07",
+        "path": "docs/audit/retrospective-2026-12/wp-07/qa-receipt.json",
+        "receipt_commit": "2f7f1944f898f031d392583408660e2b321f8796",
+        "verdict": "PASS_WITH_LIMITATIONS",
+        "at_Z_and_admission": true,
+        "last_path_commit": "2f7f1944f898f031d392583408660e2b321f8796",
+        "report_binding_present": true,
+        "seal_binding_present": true,
+        "sha256": "53b00a1be0f2d607d8c43f1723f8184f721cfa27795057732052f250c0640670",
+        "manifest.json_pins_in_receipt": {
+          "manifest_sha256_at_p2": {
+            "pin": "1fbb6729badc67d5c7fdf9d7a99a5d82d4028c2201c9fc38976e20c189b9ac28",
+            "match_Z": true
+          }
+        },
+        "evidence.jsonl_pins_in_receipt": {
+          "evidence_sha256_at_p2": {
+            "pin": "81222f3df3c521902cff82c62edd74b0df3306d6b3c9db4fd02141c443f77c78",
+            "match_Z": true
+          }
+        },
+        "upstream_limitations_or_findings_keys": [
+          "limitations",
+          "not_verified",
+          "findings"
+        ]
+      },
+      {
+        "gate": "REA-G08",
+        "path": "docs/audit/retrospective-2026-12/wp-08/qa-receipt-r2.json",
+        "receipt_commit": "a3d4d0e589615f410bcf8678ee369dc2b9fe8d7f",
+        "verdict": "PASS_WITH_LIMITATIONS",
+        "at_Z_and_admission": true,
+        "last_path_commit": "a3d4d0e589615f410bcf8678ee369dc2b9fe8d7f",
+        "report_binding_present": true,
+        "seal_binding_present": true,
+        "sha256": "1a5e761f5d5786c0c6dfe45867a6e317b65b734b937bbada110dd2cc9be4e1ea",
+        "manifest.json_pins_in_receipt": {
+          "manifest_sha256_at_z": {
+            "pin": "cde0e0a2fbf6e954d57f5f6c777d784aab6b5ba405d5b9e497379d42b5eaeffe",
+            "match_Z": true
+          }
+        },
+        "evidence.jsonl_pins_in_receipt": {
+          "evidence_sha256_at_z": {
+            "pin": "52ba6ebc016783f698f14c14f85a5b892026055d7f9db3fcdeed604d0c3258e6",
+            "match_Z": true
+          }
+        },
+        "upstream_limitations_or_findings_keys": [
+          "limitations",
+          "not_verified",
+          "findings"
+        ]
+      },
+      {
+        "gate": "REA-G09",
+        "path": "docs/audit/retrospective-2026-12/wp-09/qa-receipt.json",
+        "receipt_commit": "0e3bdd62b4285af19910cf9df24f8d92f40c68b3",
+        "verdict": "PASS_WITH_LIMITATIONS",
+        "at_Z_and_admission": true,
+        "last_path_commit": "0e3bdd62b4285af19910cf9df24f8d92f40c68b3",
+        "report_binding_present": true,
+        "seal_binding_present": true,
+        "sha256": "137c2439fd3860f0cc13173fdc52c2626de20978514bd11c0d39a1968bd3e55b",
+        "manifest.json_pins_in_receipt": {
+          "manifest_sha256_at_z": {
+            "pin": "95ecf847a2155d7bb74297c98c748ded0248c42a0cb8b35ed698356e113ccb06",
+            "match_Z": true
+          }
+        },
+        "evidence.jsonl_pins_in_receipt": {
+          "evidence_sha256_at_z": {
+            "pin": "414daa837324a59a7614aa8f410b606d64a3b13e9f1bc84ae6dbed24e80deb7f",
+            "match_Z": true
+          }
+        },
+        "upstream_limitations_or_findings_keys": [
+          "limitations",
+          "not_verified",
+          "findings"
+        ]
+      }
+    ],
+    "accepted_artifact_comparison_G01_to_G03": {
+      "01": {
+        "receipt_path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/qa-receipt-v2.json",
+        "receipt_commit": "821baea5a207978f01a7cb683a2cbe908ddf6f06",
+        "receipt_verdict": "PASS_WITH_LIMITATIONS",
+        "accepted_artifact_pin": "c6065984489456d3901028f0a256385adc7509c7",
+        "accepted_dir": "docs/audit/retrospective-2026-12/wp-01/attempt-02",
+        "receipt_immutable_inputs": {
+          "branch": "audit/rea-2026-12",
+          "producer_commit_sha": "c6065984489456d3901028f0a256385adc7509c7",
+          "correction_base_commit": "9baa855fe91c43e63eb67f9993ad9f1733d3f963",
+          "original_producer_commit": "6082759e0e5c680321aa3146c476b96cbdb5c692",
+          "failed_qa_receipt_commit": "9baa855fe91c43e63eb67f9993ad9f1733d3f963",
+          "failed_qa_receipt_path": "docs/audit/retrospective-2026-12/wp-01/qa-receipt.json",
+          "failed_qa_receipt_sha256": "ecea8dbb3597e6a969a14fa9cd286215a61892ca09234238905bffb2f45cbe2d",
+          "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "baseline_tree": "9a91e06e1928f55a2088b42f379e4abb22a133a6",
+          "cutoff_utc": "2026-12-08T14:56:40Z",
+          "manifest_sha256": "df343d944b37d7bb3b42322c3efd22fff85e16cfd2afc5350d1f0ecb309fe598",
+          "evidence_jsonl_sha256": "b57813528ac413e6ad9583d25ed7052cb56827ab58b74cc7e66effc533cbb5ca",
+          "source_index_sha256": "400c244c138ab55bf7dc92f20f9680c3d2db4f2c7eb71c82179b70b37c88115e"
+        },
+        "artifact_bindings": {
+          "manifest.json": {
+            "consolidated_source_sha256": "545415daab0498f155fbf46ca404c526ffe68dc5da49913af931aa33ac719fc3",
+            "accepted_source_sha256": "df343d944b37d7bb3b42322c3efd22fff85e16cfd2afc5350d1f0ecb309fe598",
+            "accepted_blob_at_Z_matches": true,
+            "accepted_pins_in_receipt": [
+              "manifest_sha256"
+            ]
+          },
+          "evidence.jsonl": {
+            "consolidated_source_sha256": "2b619877ca616755425a0e71f6ca10f9f390f1150886c5a19183229bd22169f1",
+            "accepted_source_sha256": "b57813528ac413e6ad9583d25ed7052cb56827ab58b74cc7e66effc533cbb5ca",
+            "accepted_blob_at_Z_matches": true,
+            "accepted_pins_in_receipt": [
+              "evidence_jsonl_sha256"
+            ]
+          }
+        },
+        "root_rows": 9652,
+        "accepted_rows": 412,
+        "root_distribution": {
+          "VERIFIED_STATIC": 9595,
+          "UNVERIFIED": 28,
+          "FAIL": 20,
+          "NOT_APPLICABLE": 9
+        },
+        "accepted_distribution": {
+          "VERIFIED_STATIC": 411,
+          "UNVERIFIED": 1
+        },
+        "root_only_evidence_id_count": 9652,
+        "accepted_only_evidence_id_count": 412,
+        "root_only_stable_ids": 9652,
+        "accepted_only_stable_ids": 412,
+        "same_evidence_id_verdict_changes_count": 0,
+        "same_evidence_id_verdict_changes_first_10": [],
+        "same_stable_id_verdict_changes_count": 0,
+        "same_stable_id_verdict_changes_first_10": [],
+        "accepted_non_pass_examples": [
+          [
+            "EV-WP01-CUTOFF-0004",
+            "EV-WP01-CUTOFF-0004",
+            "UNVERIFIED"
+          ]
+        ],
+        "accepted_coverage": [
+          {
+            "assigned": 3309,
+            "completed": 3309,
+            "component": "GIT_commits",
+            "gaps": 0
+          },
+          {
+            "assigned": 269,
+            "completed": 269,
+            "component": "GIT_refs",
+            "gaps": 0
+          },
+          {
+            "assigned": 1843,
+            "completed": 1843,
+            "component": "PR_records",
+            "gaps": 0
+          },
+          {
+            "assigned": 600,
+            "completed": 600,
+            "component": "ISSUE_records",
+            "gaps": 0
+          },
+          {
+            "assigned": 326,
+            "completed": 326,
+            "component": "CI_runs",
+            "gaps": 0
+          },
+          {
+            "assigned": 3276,
+            "completed": 3276,
+            "component": "DOC_paths",
+            "gaps": 0
+          },
+          {
+            "assigned": 394,
+            "completed": 394,
+            "component": "PR_conversation_comments",
+            "gaps": 0
+          },
+          {
+            "assigned": 29,
+            "completed": 29,
+            "component": "ATTEMPT01_AUXILIARY",
+            "gaps": 0
+          }
+        ]
+      },
+      "02": {
+        "receipt_path": "docs/audit/retrospective-2026-12/wp-02/attempt-04/qa-receipt.json",
+        "receipt_commit": "62f8e318e3831bc37795073829d5b6193f72c145",
+        "receipt_verdict": "PASS",
+        "accepted_artifact_pin": "c411edfeb9e1f0ecdedb9e984dd2723e837493d0",
+        "accepted_dir": "docs/audit/retrospective-2026-12/wp-02/attempt-04",
+        "receipt_immutable_inputs": {},
+        "artifact_bindings": {
+          "manifest.json": {
+            "consolidated_source_sha256": "e89e299b01a312ffcc9987f0784fd6ebfba084b68dad2c4d951cd1d98fbab52d",
+            "accepted_source_sha256": "8eefa7ea6001725096da25adcfe86dfb55cb41c6260f1c0211924496436b41f5",
+            "accepted_blob_at_Z_matches": true,
+            "accepted_pins_in_receipt": [
+              "manifest_sha256"
+            ]
+          },
+          "evidence.jsonl": {
+            "consolidated_source_sha256": "a0da6039ed457bdf583cda2de98813278e095bb74c2368a4af53fbac0af76ed0",
+            "accepted_source_sha256": "e0da15cf3179197773e206f3df4d9dcfdadb80c0beadaa7bf0397ae87f1322a0",
+            "accepted_blob_at_Z_matches": true,
+            "accepted_pins_in_receipt": [
+              "evidence_sha256"
+            ]
+          }
+        },
+        "root_rows": 82,
+        "accepted_rows": 83,
+        "root_distribution": {
+          "VERIFIED_STATIC:BASELINE_CONFIRMED_STATIC": 58,
+          "VERIFIED_STATIC:BASELINE_PRESENT_OPTIONAL": 14,
+          "VERIFIED_STATIC:DOC_ONLY_NO_RUNTIME": 1,
+          "VERIFIED_STATIC:BASELINE_PRESENT_TRIM_REMOVE": 8,
+          "VERIFIED_STATIC:BASELINE_STATIC_CONTRACT": 1
+        },
+        "accepted_distribution": {
+          "VERIFIED_STATIC:BASELINE_CONFIRMED_STATIC": 58,
+          "VERIFIED_STATIC:BASELINE_PRESENT_OPTIONAL": 14,
+          "VERIFIED_STATIC:DOC_ONLY_NO_RUNTIME": 1,
+          "VERIFIED_STATIC:BASELINE_PRESENT_TRIM_REMOVE": 8,
+          "VERIFIED_STATIC:BASELINE_STATIC_CONTRACT": 1,
+          "VERIFIED_STATIC:DISCOVERY_META": 1
+        },
+        "root_only_evidence_id_count": 73,
+        "accepted_only_evidence_id_count": 74,
+        "root_only_stable_ids": 0,
+        "accepted_only_stable_ids": 1,
+        "same_evidence_id_verdict_changes_count": 1,
+        "same_evidence_id_verdict_changes_first_10": [
+          [
+            "EV-WP02-ENG-0008",
+            "VERIFIED_STATIC:DOC_ONLY_NO_RUNTIME",
+            "VERIFIED_STATIC:BASELINE_CONFIRMED_STATIC"
+          ]
+        ],
+        "same_stable_id_verdict_changes_count": 0,
+        "same_stable_id_verdict_changes_first_10": [],
+        "accepted_non_pass_examples": [],
+        "accepted_coverage": {
+          "coverage_gaps": 0,
+          "evidence_rows": 82,
+          "feature_denominator": 82,
+          "features_dispositioned": 82,
+          "fixture_definitions": 8,
+          "verdict_counts": {
+            "VERIFIED_STATIC": 82
+          }
+        },
+        "receipt_top_level_pins": {
+          "artifact_commit": "c411edfeb9e1f0ecdedb9e984dd2723e837493d0",
+          "producer_output_commit": "84c2da120f4d99e2f43a620a73aab4758b87cf89",
+          "manifest_sha256": "8eefa7ea6001725096da25adcfe86dfb55cb41c6260f1c0211924496436b41f5",
+          "evidence_sha256": "e0da15cf3179197773e206f3df4d9dcfdadb80c0beadaa7bf0397ae87f1322a0"
+        }
+      },
+      "03": {
+        "receipt_path": "docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json",
+        "receipt_commit": "6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+        "receipt_verdict": "PASS_WITH_LIMITATIONS",
+        "accepted_artifact_pin": "b45d7d97a7c328ffae2cbf6e3556ed2092a70de8",
+        "accepted_dir": "docs/audit/retrospective-2026-12/wp-03/attempt-02",
+        "receipt_immutable_inputs": {
+          "branch": "audit/rea-2026-12",
+          "g03_base_commit": "62f8e318e3831bc37795073829d5b6193f72c145",
+          "producer_output_commit": "b45d7d97a7c328ffae2cbf6e3556ed2092a70de8",
+          "handoff_tip_commit": "12d50559edc595941da39e9b6bbaf5b977e5db76",
+          "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "manifest_sha256": "147db135f70856578ce5572510e8625ad96be9c13ea751d487fec73d1f4fc4e6",
+          "evidence_sha256": "749f3dff030c7e3441471b50f1fa7c76b67e8c19a52651aa347c192a24a4266c",
+          "attempt01_producer_commit": "afd0fb1c7a8671cbc25a240691c5a6313b8e44f7",
+          "attempt01_tip_commit": "7b2e7ad59d1972f3036634a1a7a09eca9e73f7ba",
+          "prior_qa_receipt_commits": [
+            "f99f5603e3c104d25ea87af320ef4fc859f2aeb4",
+            "16271a6d7baf164df8a7120ec0b8b81d2a154dc7",
+            "5430a77fa8115a6fa0105df8a108d2afb0d65615"
+          ]
+        },
+        "artifact_bindings": {
+          "manifest.json": {
+            "consolidated_source_sha256": "eb32908a7324cc737917b2c59dffd93e0729cd193ede20e9e638852778262ded",
+            "accepted_source_sha256": "147db135f70856578ce5572510e8625ad96be9c13ea751d487fec73d1f4fc4e6",
+            "accepted_blob_at_Z_matches": true,
+            "accepted_pins_in_receipt": [
+              "manifest_sha256"
+            ]
+          },
+          "evidence.jsonl": {
+            "consolidated_source_sha256": "2b4e8093d997b047d8d97435de48b5e76fc96f4771d9c6ba585a4fd6cd4ae554",
+            "accepted_source_sha256": "749f3dff030c7e3441471b50f1fa7c76b67e8c19a52651aa347c192a24a4266c",
+            "accepted_blob_at_Z_matches": true,
+            "accepted_pins_in_receipt": [
+              "evidence_sha256"
+            ]
+          }
+        },
+        "root_rows": 303,
+        "accepted_rows": 303,
+        "root_distribution": {
+          "VERIFIED:NO_FINDING": 303
+        },
+        "accepted_distribution": {
+          "UNVERIFIED:NO_FINDING": 23,
+          "UNVERIFIED:OPEN-BLK": 6,
+          "VERIFIED:NO_FINDING": 54,
+          "VERIFIED:UNVERIFIED-P2-REGISTER": 39,
+          "UNVERIFIED:OPEN-ICR": 13,
+          "UNVERIFIED:UNVERIFIED-PLANNING": 7,
+          "UNVERIFIED:UNVERIFIED-OD": 6,
+          "UNVERIFIED:UNVERIFIED-PROMPT": 12,
+          "UNVERIFIED:OPEN-RESIDUAL": 143
+        },
+        "root_only_evidence_id_count": 303,
+        "accepted_only_evidence_id_count": 303,
+        "root_only_stable_ids": 0,
+        "accepted_only_stable_ids": 0,
+        "same_evidence_id_verdict_changes_count": 0,
+        "same_evidence_id_verdict_changes_first_10": [],
+        "same_stable_id_verdict_changes_count": 249,
+        "same_stable_id_verdict_changes_first_10": [
+          [
+            "BLK-01",
+            "VERIFIED:NO_FINDING",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-02",
+            "VERIFIED:NO_FINDING",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-03",
+            "VERIFIED:NO_FINDING",
+            "UNVERIFIED:OPEN-BLK"
+          ],
+          [
+            "BLK-04",
+            "VERIFIED:NO_FINDING",
+            "UNVERIFIED:OPEN-BLK"
+          ],
+          [
+            "BLK-05",
+            "VERIFIED:NO_FINDING",
+            "UNVERIFIED:OPEN-BLK"
+          ],
+          [
+            "BLK-06",
+            "VERIFIED:NO_FINDING",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-07",
+            "VERIFIED:NO_FINDING",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-08",
+            "VERIFIED:NO_FINDING",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-09a",
+            "VERIFIED:NO_FINDING",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-09b",
+            "VERIFIED:NO_FINDING",
+            "UNVERIFIED:OPEN-BLK"
+          ]
+        ],
+        "accepted_non_pass_examples": [
+          [
+            "BLK-01",
+            "EV-WP03A02-HANDOFF-0053",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-02",
+            "EV-WP03A02-HANDOFF-0054",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-03",
+            "EV-WP03A02-HANDOFF-0055",
+            "UNVERIFIED:OPEN-BLK"
+          ],
+          [
+            "BLK-04",
+            "EV-WP03A02-HANDOFF-0056",
+            "UNVERIFIED:OPEN-BLK"
+          ],
+          [
+            "BLK-05",
+            "EV-WP03A02-HANDOFF-0057",
+            "UNVERIFIED:OPEN-BLK"
+          ],
+          [
+            "BLK-06",
+            "EV-WP03A02-HANDOFF-0058",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-07",
+            "EV-WP03A02-HANDOFF-0059",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-08",
+            "EV-WP03A02-HANDOFF-0060",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-09a",
+            "EV-WP03A02-HANDOFF-0061",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-09b",
+            "EV-WP03A02-HANDOFF-0062",
+            "UNVERIFIED:OPEN-BLK"
+          ],
+          [
+            "BLK-10",
+            "EV-WP03A02-HANDOFF-0063",
+            "UNVERIFIED:NO_FINDING"
+          ],
+          [
+            "BLK-11",
+            "EV-WP03A02-HANDOFF-0064",
+            "UNVERIFIED:NO_FINDING"
+          ]
+        ],
+        "accepted_coverage": {
+          "completed_stable_ids": 303,
+          "expected_stable_ids": 303
+        }
+      }
+    }
+  },
+  "seal_verification": {
+    "fields": [
+      "accepted_receipts",
+      "admission_tip",
+      "audit_gate",
+      "audit_wp",
+      "baseline_B",
+      "consolidated_artifact_sha256",
+      "cutoff_utc",
+      "partition",
+      "seal_version"
+    ],
+    "digests": {
+      "README.md": {
+        "expected": "63893fdf5858b0d78969091e786ff729950c525e494a4d99feb742fd2288c563",
+        "actual": "63893fdf5858b0d78969091e786ff729950c525e494a4d99feb742fd2288c563"
+      },
+      "consolidated/coverage-table.tsv": {
+        "expected": "c73be309b848a7ad2e4f28aa44cd31b1c95107a92f58c89ac392a1dfa5a4d3cb",
+        "actual": "c73be309b848a7ad2e4f28aa44cd31b1c95107a92f58c89ac392a1dfa5a4d3cb"
+      },
+      "consolidated/criteria-evidence-index.tsv": {
+        "expected": "40c95cbcbb374388040b63a65877a5a36041071bbd1d44b2639403035261eec2",
+        "actual": "40c95cbcbb374388040b63a65877a5a36041071bbd1d44b2639403035261eec2"
+      },
+      "consolidated/findings-index.tsv": {
+        "expected": "675f65d6c9bbb9ff1bc8d778c3fdb9be9a621413cd76d9520a253bd9cf78020d",
+        "actual": "675f65d6c9bbb9ff1bc8d778c3fdb9be9a621413cd76d9520a253bd9cf78020d"
+      },
+      "consolidated/gate-index.tsv": {
+        "expected": "6c20dc757b36e62b10781ceaebd70edbdae5039fc65e9831f1a7e13a5b2c172f",
+        "actual": "6c20dc757b36e62b10781ceaebd70edbdae5039fc65e9831f1a7e13a5b2c172f"
+      },
+      "delta-register.jsonl": {
+        "expected": "be3100fcd4d41e96101c171571880c9ac81a2586ae2aeec8101e9c3c82ad727a",
+        "actual": "be3100fcd4d41e96101c171571880c9ac81a2586ae2aeec8101e9c3c82ad727a"
+      },
+      "post-cutoff-delta-register.jsonl": {
+        "expected": "ad935740e96ba1bf8d5d878c6a4fb22d42555e3b4782bcc136d6e685a3552504",
+        "actual": "ad935740e96ba1bf8d5d878c6a4fb22d42555e3b4782bcc136d6e685a3552504"
+      },
+      "remediation-plan.md": {
+        "expected": "240b2055aa017b97c966411fbc67606ae0a6049991a8316a67b864cc5631c79a",
+        "actual": "240b2055aa017b97c966411fbc67606ae0a6049991a8316a67b864cc5631c79a"
+      },
+      "report.md": {
+        "expected": "d0f0bb49ecb348c183952ed9bd27b0c2a87e12182bcd48e3162d40efc4199cc7",
+        "actual": "d0f0bb49ecb348c183952ed9bd27b0c2a87e12182bcd48e3162d40efc4199cc7"
+      }
+    },
+    "partition": {
+      "g08_ids": 115,
+      "g09_ids": 34,
+      "overlap_count": 0
+    }
+  },
+  "post_cutoff_verification": {
+    "all_seed_records_equal": true,
+    "ids_and_kinds": {
+      "D-WP01-RECON-0001": "POST_CUTOFF_REF_ADVANCE",
+      "D-WP01-RECON-0002": "POST_CUTOFF_MERGE",
+      "D-WP01-RECON-0003": "POST_CUTOFF_MERGE",
+      "D-WP01-RECON-0004": "SNAPSHOT_NOTE",
+      "D-WP01-RECON-0005": "LOCAL_ONLY_REFS_EXCLUDED"
+    },
+    "origin_main": "9df2a1a2ebe895c277ea267434476acff7758fd6",
+    "origin_dev": "c8b3c13495d969da621df49d4135c0ec080cb7b3"
+  },
+  "findings": [
+    {
+      "id": "G10-QA-01",
+      "summary": "The consolidation omits 412 accepted WP-01 correction evidence rows and reports superseded coverage. The accepted frozen assignment denominator is 10,017 (including 394 PR conversation comments), with 10,064 effective evidence rows and 29 UNVERIFIED. WP-10 uses 9,623 shard assignments and 9,652 evidence rows with 28 UNVERIFIED.",
+      "evidence": [
+        "wp-01/attempt-02/qa-receipt-v2.json @ 821baea5a207978f01a7cb683a2cbe908ddf6f06, immutable_inputs and non_pass_dispositions.effective_merged_evidence_non_pass",
+        "wp-01/attempt-02/manifest.json @ c6065984489456d3901028f0a256385adc7509c7, denominators",
+        "wp-01/attempt-02/evidence.jsonl: EV-WP01-CUTOFF-0004",
+        "scripts/wp10_config.py:87-100; consolidated/coverage-table.tsv:2; report.md §§2 and 4"
+      ]
+    },
+    {
+      "id": "G10-QA-02",
+      "summary": "The gate index and compliance seal identify an earlier G02 PASS_WITH_LIMITATIONS instead of the G02 attempt-04 PASS that admitted G03. WP-10 imports the old 82 feature rows, omits the accepted discovery meta row, and does not consolidate from the artifact binding that establishes fixture closure.",
+      "evidence": [
+        "wp-02/qa-receipt.json @ 51d088fcc3dec8c87eda8b279c9058b78dfaa02e",
+        "wp-02/attempt-04/qa-receipt.json @ 62f8e318e3831bc37795073829d5b6193f72c145; artifact_commit c411edfeb9e1f0ecdedb9e984dd2723e837493d0",
+        "wp-03/attempt-02/qa-receipt.json: immutable_inputs.g03_base_commit",
+        "wp-02/attempt-04/evidence.jsonl: EV-WP02-META-A04-0001; consolidated/gate-index.tsv:3; compliance-seal.json:11-15"
+      ]
+    },
+    {
+      "id": "G10-QA-03",
+      "summary": "The G03 report shows all 303 criteria as VERIFIED:NO_FINDING using the rejected Attempt-01 root files. The cited accepted Attempt-02 contains the same 303 stable IDs, with 210 UNVERIFIED. None of the accepted G03 evidence IDs appear in the criteria TSV. Those 210 limitations disappear from the findings index and report highlights.",
+      "evidence": [
+        "wp-03/attempt-02/qa-receipt.json @ 6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d",
+        "wp-03/attempt-02/evidence.jsonl @ b45d7d97a7c328ffae2cbf6e3556ed2092a70de8: BLK-01 EV-WP03A02-HANDOFF-0053 UNVERIFIED",
+        "wp-03/evidence.jsonl: BLK-01 EV-WP03-HANDOFF-0053 VERIFIED",
+        "wp-04/evidence.jsonl: EV-WP04-CROSS-0011 acknowledges the 210 as a preserved coverage gap; report.md §§3–5"
+      ]
+    },
+    {
+      "id": "G10-QA-04",
+      "summary": "WP-06 and WP-07 coverage totals and categories were left unreconciled in the report and table. The manifests provide the numbers and the raw root evidence counts agree. The validator checks the presence of WP labels only.",
+      "evidence": [
+        "consolidated/coverage-table.tsv:8-9; report.md §2; wp-06/manifest.json coverage_total=1214; wp-07/manifest.json coverage_total=1182",
+        "scripts/consolidate_all.py:190-266; scripts/validate_wp10.py coverage_nine_wps"
+      ]
+    },
+    {
+      "id": "G10-QA-05",
+      "summary": "The criteria index omits the status and disposition needed to reproduce the report verdict distribution for 962 rows. Its verdict column is empty for all of G03 and G04, while the report says there are no schema gaps. The G04 UNVERIFIED row (EV-WP04-CROSS-0011) is explicitly preserved in §3 and its upstream receipt, so its documented carry-forward is distinct from the G03 omission.",
+      "evidence": [
+        "consolidated/criteria-evidence-index.tsv header and 303 WP-03 / 659 WP-04 rows; report.md §§3–5",
+        "scripts/consolidate_all.py:124-142 and 167-187; wp-04/evidence.jsonl: EV-WP04-CROSS-0011"
+      ]
+    },
+    {
+      "id": "G10-QA-06",
+      "summary": "The heading and caveat disclose a verdict-derived mapping, but the term unauthorized_regression and its tally still assign a substantive classification unsupported by the 20 historical CI rows. The two G08 NOT_COMPARABLE rows are measurement gaps without evidence of an authorized difference. The contract requires root-cause grouping, and the 2,847 FINDING rows are absent from §6 and all default to gate_gap in the plan.",
+      "evidence": [
+        "report.md §6; scripts/consolidate_all.py:347-363; wp-01/evidence.jsonl: EV-WP01-CI-0069 and other historical CI FAILs listed in report verification",
+        "wp-08/evidence.jsonl: EV-WP08-E3-0001 and EV-WP08-E3-0004; remediation-plan.md FIND-2955",
+        "Issue #115 Audit-08 and REA-OD-09"
+      ]
+    },
+    {
+      "id": "G10-QA-07",
+      "summary": "The headline is a reproducible filter count over selected root records, not the open remediation population or count of confirmed product defects. The phrase open finding index population includes 11 NOT_APPLICABLE records. Even the 2,959 planned rows rely on superseded inputs.",
+      "evidence": [
+        "report.md §§4 and 7; consolidated/findings-index.tsv; remediation-plan.md:5-6 and disposition-only IDs listed in report verification"
+      ]
+    },
+    {
+      "id": "G10-QA-08",
+      "summary": "The remediation plan duplicates observed text and generic ownership and acceptance instructions. Some entries identify a gap by their inherited text, but others give no defect or proposed repair. One G06 entry reports an ACTIVE merge-tree verification as a finding without explaining a defect. Treat the source verdict as inherited and the remediation disposition as unsupported.",
+      "evidence": [
+        "remediation-plan.md FIND-2354 / EV-WP06-T3-00002; EV-WP06-T4-00058; FIND-0049 / EV-WP05-COMMIT-A-00337",
+        "scripts/consolidate_all.py:448-477; Issue #115 REA-OD-09"
+      ]
+    },
+    {
+      "id": "G10-QA-09",
+      "summary": "The validator permits handoff pin and commit-delta bypasses despite rejecting the prescribed digest, extra-path, and missing-file mutations. It reads the handoff from the working copy, conditionally omits the delta predicate if the producer pin is missing, and accepts any subset of the allowed path set without comparing the immediate parent or requiring an added file.",
+      "evidence": [
+        "scripts/validate_wp10.py:238-266",
+        "Independent controls remove-producer-anchor, self-referential-candidate-argument (Z substituted as producer of its own successor), and pin-p2-with-z-checkout"
+      ]
+    },
+    {
+      "id": "G10-QA-10",
+      "summary": "The validator silently accepts a missing artifact named in the compliance seal and its Section 8 anchor predicate can narrow to zero. Renaming Section 1 correctly fails. Renaming Section 8 triggers the digest mismatch, but the anchor predicate reports success with §8=0.",
+      "evidence": [
+        "scripts/validate_wp10.py cited_audit_anchors_resolve and lines 215-228",
+        "Independent controls remove-digest-bound-remediation, rename-section-1 and rename-section-8"
+      ]
+    },
+    {
+      "id": "G10-QA-11",
+      "summary": "The accepted WP-01 correction and the accepted G02 closure register are omitted. In particular D-WP01-A2-0003 directs WP-10 to use the corrected denominator and remains unfulfilled at Z. The existence of nine receipt paths cannot establish closure of in-cutoff delta assignments.",
+      "evidence": [
+        "wp-01/attempt-02/delta-register.jsonl: D-WP01-A2-0001 through D-WP01-A2-0006",
+        "wp-02/attempt-04/delta-register.jsonl: WP02-DELTA-A04-0001",
+        "scripts/wp10_config.py:76-85; delta-register.jsonl; REA-OD-05/06"
+      ]
+    },
+    {
+      "id": "G10-QA-12",
+      "summary": "The post-cutoff register is a metadata-only seed copy but incomplete as the stated authoritative inventory. A post-cutoff dev first-parent advance from before Z is absent. Two inventory IDs also collide across registers with different meanings, so they cannot safely be joined by ID alone.",
+      "evidence": [
+        "post-cutoff-delta-register.jsonl; report.md §9; scripts/consolidate_all.py post_cutoff_inventory",
+        "Origin dev c8b3c13495d969da621df49d4135c0ec080cb7b3, 2026-12-09T03:35:00+08:00; https://github.com/Skyline-Gazer/Suntory/pull/117",
+        "D-WP01-RECON-0004 (post-cutoff SNAPSHOT_NOTE versus merged LOCAL_ONLY_REFS) and D-WP01-RECON-0005 (post-cutoff LOCAL_ONLY_REFS_EXCLUDED versus merged ORPHAN_LINEAGE)"
+      ]
+    },
+    {
+      "id": "G10-QA-13",
+      "summary": "The compliance seal hashes the delivered files but lacks the frozen denominator and dispositions, the isolation result and the audit-only diff result. Its indirect binding to the report does not supply correct accepted scope.",
+      "evidence": [
+        "compliance-seal.json; scripts/consolidate_all.py build_compliance_seal; report.md §§2, 4, 8 and 10"
+      ]
+    },
+    {
+      "id": "G10-QA-14",
+      "summary": "The limitations summary relies on one field name and selected entries. The G01 line says zero limitations despite limitations_of_this_qa and accepted non-pass counts. G03 says zero limitation entries despite the receipt establishing 210 documented UNVERIFIED and the report omitting them.",
+      "evidence": [
+        "report.md §§1 and 10; scripts/consolidate_all.py verify_receipts and build_report",
+        "wp-01/attempt-02/qa-receipt-v2.json: limitations_of_this_qa; wp-03/attempt-02/qa-receipt.json: verdict_basis and coverage_counts"
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "id": "G10-L01",
+      "item": "The committed P1 validation receipt is reproducible and honestly commit-pinned, but the README and report omit its relationship to the live Z invocation. See pre_handoff_receipt_disclosure."
+    },
+    {
+      "id": "G10-L02",
+      "item": "The control script hit a /tmp quota on the first attempt. Retrying with a disk-backed TMPDIR reproduced all 15 controls and the committed receipt byte-for-byte."
+    },
+    {
+      "id": "G10-L03",
+      "item": "The reported root row counts are evidence counts. WP-01 distinguishes its frozen assigned denominator from auxiliary and process evidence. WP-02 distinguishes feature counts from the discovery meta row. This receipt preserves those denominators separately."
+    }
+  ],
+  "not_verified": [
+    {
+      "result": "NOT_VERIFIED",
+      "item": "Exhaustive live post-cutoff ref/PR inventory beyond the demonstrated dev and main metadata check.",
+      "why": "Z publishes only the seed without a wider final snapshot. One omitted commit was established without reconstructing the register or making fresh product judgments."
+    },
+    {
+      "result": "NOT_VERIFIED",
+      "item": "Complete closure and responsible-WP acceptance of all in-cutoff cross-WP delta assignments.",
+      "why": "The selected merged register omits the accepted WP-01 corrections and G02 attempt-04 closure. Individual corroboration exists for G05 orphan lineage and G07 non-canonical runs, but it does not establish all assignments are closed. G10 cannot acquire missing upstream evidence."
+    },
+    {
+      "result": "NOT_VERIFIED",
+      "item": "Historic enforcement of every source worktree isolation control, historical external evidence availability and original product/runtime verdicts.",
+      "why": "Retrospective QA checked the immutable receipt/blob chain, local isolation and audit-only write scope. The dispatched contract forbids reacquiring upstream product evidence and does not provide historical source mounts or an exhaustive attestation at Z."
+    }
+  ],
+  "independent_verification_sources": {
+    "row_report_seal_analysis": [
+      "from pathlib import Path",
+      "from collections import Counter, defaultdict",
+      "import hashlib, json, re, subprocess, unicodedata",
+      "",
+      "a = Path('docs/audit/retrospective-2026-12')",
+      "z = 'b5349ccf9ce34f8ede37c7485a445648b4162a3c'",
+      "admission = '0e3bdd62b4285af19910cf9df24f8d92f40c68b3'",
+      "def git(*args): return subprocess.check_output(['git', *args])",
+      "def blob(sha, p): return git('show',f'{sha}:{p}')",
+      "def sha(data): return hashlib.sha256(data).hexdigest()",
+      "def records(path): return [json.loads(line) for line in path.read_text().splitlines() if line]",
+      "def read(rel): return json.loads((a/rel).read_text())",
+      "def row_key(row): return row['audit_wp'], row['upstream_evidence_id']",
+      "def stable(row): return next(row[k] for k in ['criterion_id','scenario_id','stable_id','requirement_id','evidence_id'] if row.get(k))",
+      "data = {}",
+      "tsvs = {}",
+      "for name in ('criteria-evidence-index','findings-index','coverage-table','gate-index'):",
+      "    path = a/f'consolidated/{name}.tsv'",
+      "    raw = path.read_text()",
+      "    lines = raw.split('\\n')",
+      "    assert lines.pop() == ''",
+      "    cells = [s.split('\\t') for s in lines]",
+      "    width = len(cells[0])",
+      "    malformed = [i for i,line in enumerate(cells,1) if len(line)!=width]",
+      "    controls = Counter(f'U+{ord(ch):04X}' for ch in raw if ch not in '\\n\\t' and unicodedata.category(ch) in ('Cc','Zl','Zp'))",
+      "    markdown_chars = Counter(unicodedata.category(ch) for ch in raw if ch in '\\r')",
+      "    tsvs[name] = [dict(zip(cells[0],x,strict=True)) for x in cells[1:]]",
+      "    data.setdefault('tsv_fields',{})[name] = {'rows':len(cells)-1,'width':width,'malformed':malformed,'embedded_controls':controls,'carriage_returns':markdown_chars}",
+      "up = {}",
+      "up_counts = {}",
+      "evidence_pin_checks = {}",
+      "for idx in range(1,10):",
+      "    wp = f'REA-WP-{idx:02d}'",
+      "    p=a/f'wp-{idx:02d}/evidence.jsonl'",
+      "    rows=records(p)",
+      "    up_counts[wp]=len(rows)",
+      "    assert len({r['evidence_id'] for r in rows})==len(rows)",
+      "    evidence_pin_checks[wp]=sha(blob(z,p))==sha(blob(admission,p))==sha(p.read_bytes())",
+      "    up.update({(wp,r['evidence_id']):r for r in rows})",
+      "criteria = tsvs['criteria-evidence-index']",
+      "findings = tsvs['findings-index']",
+      "def tally(rows):",
+      "    keys = Counter(map(row_key,rows))",
+      "    orphan = sorted(set(keys)-set(up))",
+      "    return dict(rows=len(rows),counts=Counter(r['audit_wp'] for r in rows),duplicates=[k for k,n in keys.items() if n>1],",
+      "                orphan=orphan,raw_verdict_drift=[row_key(r) for r in rows if row_key(r) in up and r['verdict']!=up[row_key(r)].get('verdict','')],",
+      "                stable_id_drift=[row_key(r) for r in rows if row_key(r) in up and (r.get('stable_id') or r.get('finding_key'))!=stable(up[row_key(r)])],",
+      "                inconsistent_wp_gate=[row_key(r) for r in rows if row_key(r) in up and (r['audit_wp'],r['audit_gate'])!=(up[row_key(r)]['audit_wp'],up[row_key(r)]['audit_gate'])])",
+      "data['criteria']=tally(criteria)",
+      "data['findings']=tally(findings)",
+      "data['criteria']['missing']=sorted(set(up)-{row_key(r) for r in criteria})",
+      "data['criteria']['wrong_paths']=[row_key(r) for r in criteria if r['upstream_rel']!=f\"wp-{r['audit_wp'][-2:]}/evidence.jsonl\"]",
+      "data['upstream_row_counts']=up_counts",
+      "data['evidence_unchanged_since_admission']=evidence_pin_checks",
+      "data['blank_criteria_verdicts']=Counter(r['audit_wp'] for r in criteria if not r['verdict'])",
+      "data['stable_key_duplicates']={}",
+      "for k,rows,header in [('criteria',criteria,'stable_id'),('findings',findings,'finding_key')]:",
+      "    bykey=defaultdict(list)",
+      "    for r in rows: bykey[(r['audit_wp'],r[header])].append(r['upstream_evidence_id'])",
+      "    data['stable_key_duplicates'][k]={f'{wp}/{rid}':eids for (wp,rid),eids in bykey.items() if len(eids)>1}",
+      "open_values={'FAIL','FINDING','UNVERIFIED','NOT_COMPARABLE','NOT_APPLICABLE'}",
+      "expected_findings={(wp,eid,r['verdict']) for (wp,eid),r in up.items() if r.get('verdict') in open_values}",
+      "actual_findings={(r['audit_wp'],r['upstream_evidence_id'],r['verdict']) for r in findings}",
+      "data['findings']['partition_diff']=sorted(expected_findings.symmetric_difference(actual_findings))",
+      "data['findings']['verdicts']=Counter(r['verdict'] for r in findings)",
+      "data['verdicts_raw']={wp:Counter(r.get('verdict','') for (w,_),r in up.items() if w==wp) for wp in up_counts}",
+      "data['status_schema']={wp:{'status_and_disposition':Counter(f\"{r.get('verification_status')}:{r.get('disposition')}\" for (w,_),r in up.items() if w==wp),'unverified':[r['evidence_id'] for (w,_),r in up.items() if w==wp and r.get('verification_status')=='UNVERIFIED']} for wp in ('REA-WP-03','REA-WP-04')}",
+      "",
+      "report=(a/'report.md').read_text()",
+      "s5=report.split('## 5. ',1)[1].split('## 6. ',1)[0]",
+      "pattern=r'^- `([^`]+)` \\*\\*(\\w+)\\*\\* \\((REA-WP-\\d+)\\): .* — evidence `([^`]+)`\\.$'",
+      "highlights=re.findall(pattern,s5,re.M)",
+      "expected_highlights=Counter((stable(up[wp,eid]),v,wp,eid) for wp,eid,v in actual_findings if v in {'FAIL','UNVERIFIED','NOT_COMPARABLE'})",
+      "data['report_highlights']={'count':len(highlights),'mismatches':list((Counter(highlights)-expected_highlights).elements())+list((expected_highlights-Counter(highlights)).elements()),",
+      "                           'G08_FAIL_and_G09_UNVERIFIED':[r for r in highlights if (r[2],r[1]) in [('REA-WP-08','FAIL'),('REA-WP-09','UNVERIFIED')]],",
+      "                           'G01_CI_FAILS':[r[3] for r in highlights if r[2]=='REA-WP-01' and r[1]=='FAIL']}",
+      "report_dist={}",
+      "for number, plural in re.findall(r'^- WP-(\\d+): (.+)$',report,re.M):",
+      "    parts=plural.split(', ')",
+      "    if all(re.fullmatch(r'[\\w:]+=[0-9]+',p) for p in parts):",
+      "        report_dist['REA-WP-'+number]={p.split('=')[0]:int(p.split('=')[1]) for p in parts}",
+      "def display(wp,row):",
+      "    if wp.endswith('03'): return row['verification_status']+':'+row['disposition']",
+      "    if wp.endswith('04'): return 'PRESERVED_UNVERIFIED' if row.get('stable_id')=='CROSS:G03-210-UNVERIFIED-PRESERVED' else row['verification_status']",
+      "    return row['verdict']",
+      "data['effective_report_distribution_matches_upstream']={wp:report_dist[wp]==Counter(display(w,r) for (w,_),r in up.items() if w==wp) for wp in up_counts}",
+      "data['report_distribution_identical_to_raw_criteria_verdicts']={wp:report_dist[wp]==Counter(r['verdict'] for r in criteria if r['audit_wp']==wp) for wp in up_counts}",
+      "",
+      "plan=(a/'remediation-plan.md').read_text()",
+      "blocks=re.split(r'^## FIND-\\d+: ',plan,flags=re.M)[1:]",
+      "plan_rows=[]",
+      "examples=defaultdict(list)",
+      "generic=Counter()",
+      "blank=Counter()",
+      "for block in blocks:",
+      "    sid=block.splitlines()[0]",
+      "    eid,wp,_=re.search(r'^- Upstream evidence: `([^`]+)` \\((REA-WP-\\d+) / (REA-G\\d+)\\)$',block,re.M).groups()",
+      "    verdict=re.search(r'^- Verdict: (\\w+)$',block,re.M)[1]",
+      "    summary=re.search(r'^- Finding: *(.*)$',block,re.M)[1]",
+      "    plan_rows.append((wp,eid,verdict))",
+      "    if verdict=='FINDING':",
+      "        generic[wp]+=summary==str(up[wp,eid].get('observed','')).replace('\\n',' ')[:300]",
+      "        blank[wp]+=not summary.strip()",
+      "        if len(examples[wp])<5 or (summary.startswith('change_type') and len(examples[wp])<7):",
+      "            examples[wp].append({'stable_id':sid,'evidence_id':eid,'finding':summary,'expected':up[wp,eid].get('expected'),'provided_class':up[wp,eid].get('gap_class',up[wp,eid].get('disposition'))})",
+      "data['remediation']={'entries':len(blocks),'verdicts':Counter(r[2] for r in plan_rows),'disposition_only_ids':[r for r in sorted(actual_findings) if r[2]=='NOT_APPLICABLE'],",
+      "                     'incorrect_or_missing_entries':sorted(set(plan_rows).symmetric_difference({r for r in actual_findings if r[2]!='NOT_APPLICABLE'})),",
+      "                     'finding_entries_copying_observed_verbatim_up_to_300_chars':generic,'blank_finding_entries':blank,'examples':examples}",
+      "",
+      "cover=defaultdict(list)",
+      "for r in tsvs['coverage-table']:",
+      "    cover[r['audit_wp']].append([r['metric'],r['expected'],r['actual']])",
+      "data['coverage']={}",
+      "for idx in range(1,10):",
+      "    wp=f'REA-WP-{idx:02d}'",
+      "    mani=read(f'wp-{idx:02d}/manifest.json')",
+      "    cov=mani['coverage']",
+      "    data['coverage'][wp]={'table':cover[wp],'manifest_coverage':cov,'manifest_total':mani.get('coverage_total'),",
+      "                         'evidence_count':up_counts[wp]}",
+      "data['coverage']['REA-WP-01']['shard_expected_completed']=[sum(int(r[k]) for r in data['coverage']['REA-WP-01']['manifest_coverage']) for k in ('expected','completed')]",
+      "data['coverage']['REA-WP-01']['evidence_ids_by_prefix']=Counter(re.sub(r'-\\d+$','',eid) for (wp,eid) in up if wp=='REA-WP-01')",
+      "for name in ['REA-WP-05','REA-WP-06','REA-WP-07']:",
+      "    data['coverage'][name]['category_sum']=sum(data['coverage'][name]['manifest_coverage'].values())",
+      "seal=read('compliance-seal.json')",
+      "data['seal']={'fields':list(seal),'digests':{p:{'expected':s,'actual':sha(blob(z,a/p))} for p,s in seal['consolidated_artifact_sha256'].items()},'partition':seal['partition']}",
+      "data['receipts']=[]",
+      "for r in tsvs['gate-index']:",
+      "    p=r['receipt_path']; commit=r['receipt_commit']",
+      "    document=blob(commit,p)",
+      "    d=json.loads(document)",
+      "    wp=r['wp']",
+      "    row={'gate':r['gate'],'path':p,'receipt_commit':commit,'verdict':d['verdict'],'at_Z_and_admission':document==blob(z,p)==blob(admission,p),",
+      "         'last_path_commit':git('log','-1','--format=%H',z,'--',p).decode().strip(),",
+      "         'report_binding_present':p in report and commit in report,",
+      "         'seal_binding_present':dict(gate=r['gate'].removeprefix('REA-'),wp=wp[-2:],path=p,receipt_commit=commit) in seal['accepted_receipts'],",
+      "         'sha256':sha(document)}",
+      "    inputs=d['immutable_inputs']",
+      "    for artifact,left in [('manifest.json','manifest'),('evidence.jsonl','evidence')]:",
+      "        row[artifact+'_pins_in_receipt']={k:{'pin':v,'match_Z':v==sha(blob(z,a/f'wp-{wp[-2:]}'/artifact))} for k,v in inputs.items() if k.startswith(left) and 'sha256' in k}",
+      "    row['upstream_limitations_or_findings_keys']=[k for k in d if k in ('not_verified','limitations','limitations_of_this_qa','findings')]",
+      "    data['receipts'].append(row)",
+      "data['g08_g09_partition']={}",
+      "for i in ('08','09'):",
+      "    data['g08_g09_partition'][i]={stable(r) for (wp,eid),r in up.items() if wp.endswith(i)}",
+      "data['g08_g09_partition']={'ids_g08':len(data['g08_g09_partition']['08']),'ids_g09':len(data['g08_g09_partition']['09']),",
+      "                          'overlap':sorted(data['g08_g09_partition']['08'] & data['g08_g09_partition']['09'])}",
+      "pre=read('wp-10/validation/validation.json')",
+      "data['committed_validation_summary']={'checks':len(pre['checks']),'git_commit':pre['git_commit'],'ok':pre['ok'],'skipped_checks':pre['skipped_checks'],'path_count':pre['audit_only_diff_path_count'],",
+      "                                      'handoff_checks':[r['check'] for r in pre['checks'] if r['check'].startswith('handoff_')]}",
+      "post=records(a/'post-cutoff-delta-register.jsonl')",
+      "data['post_cutoff']={'all_seed_records_equal': [r['record'] for r in post]==records(a/'wp-01/dispatch/post-cutoff-delta.jsonl'),",
+      "                     'ids_and_kinds':{r['inventory_id']:r['kind'] for r in post}}",
+      "Path('/tmp/qa10-independent-data.json').write_text(json.dumps(data,indent=2))",
+      "for key in ['tsv_fields','criteria','findings','blank_criteria_verdicts','status_schema','report_highlights','remediation','committed_validation_summary']:",
+      "    print(key,json.dumps(data[key])[:4250])",
+      "print('stable key duplicates', {k:len(v) for k,v in data['stable_key_duplicates'].items()})",
+      "print('receipt pins not matching delivered root blobs',[(r['gate'],artifact,pin) for r in data['receipts'] for artifact in ('manifest.json','evidence.jsonl') for pin,v in r[artifact+'_pins_in_receipt'].items() if not v['match_Z']])"
+    ],
+    "accepted_artifact_comparison": [
+      "from pathlib import Path",
+      "import subprocess as sp,json,hashlib,re,collections",
+      "a=Path('docs/audit/retrospective-2026-12')",
+      "pins=[",
+      " ('01','821baea5a207978f01a7cb683a2cbe908ddf6f06','attempt-02/qa-receipt-v2.json','c6065984489456d3901028f0a256385adc7509c7','attempt-02'),",
+      " ('02','62f8e318e3831bc37795073829d5b6193f72c145','attempt-04/qa-receipt.json','c411edfeb9e1f0ecdedb9e984dd2723e837493d0','attempt-04'),",
+      " ('03','6de9a1df2ee59b6dce3c84743539dc4cdf1afb9d','attempt-02/qa-receipt.json','b45d7d97a7c328ffae2cbf6e3556ed2092a70de8','attempt-02')]",
+      "z='b5349ccf9ce34f8ede37c7485a445648b4162a3c'",
+      "def blob(sha,p): return sp.check_output(['git','show',f'{sha}:{p}'])",
+      "def sha(b): return hashlib.sha256(b).hexdigest()",
+      "def extract(b): return [json.loads(l) for l in b.splitlines() if l]",
+      "def metric(r): return (r.get('verdict'),r.get('verification_status'),r.get('disposition'))",
+      "def label(r): return ':'.join(x for x in metric(r) if x)",
+      "out={}",
+      "for n,q,qr,p,pr in pins:",
+      "    wp=a/f'wp-{n}'",
+      "    receipt=json.loads(blob(q,wp/qr))",
+      "    bindings={}",
+      "    for artifact in ('manifest.json','evidence.jsonl'):",
+      "        accepted=blob(p,wp/pr/artifact)",
+      "        used=blob(z,wp/artifact)",
+      "        bindings[artifact]={'consolidated_source_sha256':sha(used),'accepted_source_sha256':sha(accepted),'accepted_blob_at_Z_matches':accepted==blob(z,wp/pr/artifact),",
+      "                            'accepted_pins_in_receipt':[k for k,v in receipt.get('immutable_inputs',receipt.get('immutable_pins',{})).items() if v==sha(accepted)]}",
+      "    used=extract(blob(z,wp/'evidence.jsonl'))",
+      "    ok=extract(blob(p,wp/pr/'evidence.jsonl'))",
+      "    old={r['evidence_id']:r for r in used}",
+      "    new={r['evidence_id']:r for r in ok}",
+      "    changes=[(k,label(old[k]),label(new[k])) for k in sorted(old.keys()&new.keys()) if metric(old[k])!=metric(new[k])]",
+      "    sid=lambda r:next(r[k] for k in ['stable_id','requirement_id','evidence_id'] if r.get(k))",
+      "    oldsid={sid(r):r for r in used}",
+      "    newsid={sid(r):r for r in ok}",
+      "    sc=[(k,label(oldsid[k]),label(newsid[k])) for k in sorted(oldsid.keys()&newsid.keys()) if metric(oldsid[k])!=metric(newsid[k])]",
+      "    receipt_path=wp/qr",
+      "    out[n]={'receipt_path':str(receipt_path),'receipt_commit':q,'receipt_verdict':receipt['verdict'],'accepted_artifact_pin':p,'accepted_dir':str(wp/pr),",
+      "            'receipt_immutable_inputs':receipt.get('immutable_inputs',receipt.get('immutable_pins',{})),'artifact_bindings':bindings,",
+      "            'root_rows':len(used),'accepted_rows':len(ok),'root_distribution':collections.Counter(label(r) for r in used),",
+      "            'accepted_distribution':collections.Counter(label(r) for r in ok),'root_only_evidence_id_count':len(old.keys()-new.keys()),",
+      "            'accepted_only_evidence_id_count':len(new.keys()-old.keys()),'root_only_stable_ids':len(oldsid.keys()-newsid.keys()),",
+      "            'accepted_only_stable_ids':len(newsid.keys()-oldsid.keys()),",
+      "            'same_evidence_id_verdict_changes_count':len(changes),'same_evidence_id_verdict_changes_first_10':changes[:10],",
+      "            'same_stable_id_verdict_changes_count':len(sc),'same_stable_id_verdict_changes_first_10':sc[:10],",
+      "            'accepted_non_pass_examples':[(sid(r),r['evidence_id'],label(r)) for r in ok if 'UNVERIFIED' in label(r) or 'FAIL' in label(r)][:12],",
+      "            'accepted_coverage':json.loads(blob(p,wp/pr/'manifest.json')).get('coverage')}",
+      "Path('/tmp/qa10-accepted-bindings.json').write_text(json.dumps(out,indent=2))",
+      "for wp,r in out.items():",
+      " print(wp,{k:v for k,v in r.items() if k not in ('receipt_immutable_inputs','accepted_coverage')})"
+    ],
+    "additional_negative_controls": [
+      "from pathlib import Path",
+      "import json",
+      "import shutil",
+      "import subprocess",
+      "import sys",
+      "import tempfile",
+      "",
+      "a = Path('docs/audit/retrospective-2026-12')",
+      "z = 'b5349ccf9ce34f8ede37c7485a445648b4162a3c'",
+      "p2 = '52ff5e98a725cb463e37722da2ad9a7a6aa7b209'",
+      "handoff = a/'wp-10/handoff-commit.json'",
+      "validator = a/'scripts/validate_wp10.py'",
+      "results = []",
+      "def run(*args):",
+      "    return subprocess.check_output(args, text=True).strip()",
+      "",
+      "def validate_commit(name, expected, mutation, base=z):",
+      "    run('git', 'switch', '--detach', base)",
+      "    mutation()",
+      "    run('git', 'add', '-A', '--', str(a))",
+      "    run('git', 'commit', '-m', f'test(audit): QA negative control {name}')",
+      "    sha = run('git', 'rev-parse', 'HEAD')",
+      "    out = f'/tmp/qa10-{name}.json'",
+      "    cmd = ['python3', str(validator), '--require-handoff', '--git-commit', sha, '--json-out', out]",
+      "    ec = subprocess.run(cmd).returncode",
+      "    data = json.loads(Path(out).read_text())",
+      "    results.append(dict(control=name, expect_check=expected, command=' '.join(cmd), commit=sha,",
+      "                        commit_delta=run('git','diff','--name-status','HEAD^','HEAD').splitlines(),",
+      "                        starting_commit=base, exit_code=ec, fired=any(x['check']==expected for x in data['failures']),",
+      "                        failures=data['failures'], ok=data['ok'], skipped_checks=data['skipped_checks']))",
+      "",
+      "def update(key, value):",
+      "    doc = json.loads(handoff.read_text())",
+      "    if value is None:",
+      "        del doc[key]",
+      "    else:",
+      "        doc[key] = value",
+      "    handoff.write_text(json.dumps(doc, indent=2, sort_keys=True)+'\\n')",
+      "",
+      "def extra_path():",
+      "    run('git', 'restore', '--source', z, '--', str(handoff))",
+      "    (a/'wp-10/qa-control-extra.txt').write_text('Local negative control.\\n')",
+      "",
+      "try:",
+      "    validate_commit('corrupt-manifest-digest', 'handoff_digest_binding', lambda: update('manifest_sha256','0'*64))",
+      "    validate_commit('corrupt-evidence-digest', 'handoff_digest_binding', lambda: update('evidence_sha256','f'*64))",
+      "    validate_commit('handoff-plus-extra-path', 'handoff_only_commit_delta', extra_path, p2)",
+      "    validate_commit('remove-handoff', 'handoff_present', handoff.unlink)",
+      "    validate_commit('remove-producer-anchor', 'handoff_only_commit_delta', lambda: update('producer_output_commit',None))",
+      "    validate_commit('self-referential-candidate-argument', 'handoff_only_commit_delta', lambda: update('producer_output_commit',z))",
+      "finally:",
+      "    run('git', 'switch', '--detach', z)",
+      "assert not run('git', 'status', '--porcelain')",
+      "",
+      "sys.path.insert(0, str(a/'scripts'))",
+      "from validate_wp10 import validate_tree",
+      "needed = ['consolidated', 'wp-10', 'report.md', 'README.md', 'remediation-plan.md',",
+      "          'delta-register.jsonl', 'post-cutoff-delta-register.jsonl', 'compliance-seal.json']",
+      "def copy_control(name, expected, action):",
+      "    with tempfile.TemporaryDirectory(prefix='g10-qa-control-') as temp:",
+      "        dest = Path(temp)",
+      "        for name_in in needed:",
+      "            source_path = a/name_in",
+      "            (shutil.copytree if source_path.is_dir() else shutil.copy2)(source_path, dest/name_in)",
+      "        action(dest)",
+      "        res = validate_tree(str(dest), z, require_handoff=True)",
+      "        results.append(dict(control=name, expect_check=expected, ok=res['ok'],",
+      "                            fired=any(x['check']==expected for x in res['failures']),",
+      "                            failures=res['failures'], anchor=[x for x in res['checks'] if x['check']=='cited_audit_anchors_resolve']))",
+      "def replace_in(root, path, old, new):",
+      "    p = root/path",
+      "    data = p.read_text()",
+      "    assert old in data",
+      "    p.write_text(data.replace(old,new,1))",
+      "",
+      "copy_control('rename-section-1','cited_audit_anchors_resolve',",
+      "             lambda root: replace_in(root,'report.md','## 1. Accepted gate receipts','## 1. Upstream receipts'))",
+      "copy_control('rename-section-8','cited_audit_anchors_resolve',",
+      "             lambda root: replace_in(root,'report.md','## 8. Isolation and audit-only diff','## 8. Isolation'))",
+      "copy_control('remove-digest-bound-remediation','seal_digest_match',lambda root: (root/'remediation-plan.md').unlink())",
+      "copy_control('pin-p2-with-z-checkout','handoff_only_commit_delta',lambda root: None) if False else None",
+      "res = validate_tree(str(a),p2,require_handoff=True)",
+      "results.append(dict(control='pin-p2-with-z-checkout', expect_check='handoff_only_commit_delta',",
+      "                    command=f'validate_tree({str(a)!r}, {p2!r}, require_handoff=True)',",
+      "                    fired=any(x['check']=='handoff_only_commit_delta' for x in res['failures']),",
+      "                    failures=res['failures'],ok=res['ok'],delta=[x for x in res['checks'] if x['check']=='handoff_only_commit_delta']))",
+      "Path('/tmp/qa10-control-replay.json').write_text(json.dumps(results,indent=2))",
+      "for r in results: print(r)"
+    ]
+  },
+  "verification_environment": {
+    "git": "2.53.0",
+    "python": "3.14.4",
+    "detached_worktree": "/home/ian/workspace/rea/g10-qa-independent",
+    "fresh_clone": "/home/ian/workspace/rea/g10-qa-clone"
+  },
+  "delivery_scope": "This receipt is the only QA branch change after Z. The verdict covers Z."
+}
