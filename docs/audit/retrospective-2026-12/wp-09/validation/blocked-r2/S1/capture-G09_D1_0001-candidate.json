@@ -1,0 +1,22 @@
+{
+  "command": "pnpm exec node /tmp/rea-wp-09-checkpoint.GorpVE/audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0001 /tmp/rea-wp-09-checkpoint.GorpVE/audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
+  "exit_code": 0,
+  "duration_ms": 2871,
+  "raw_log": "shards/S1/raw/probe-G09_D1_0001-candidate.log",
+  "raw_log_sha256": "c86f80ed57a27847ca44f4fbec7d5c500d9dd5b843c0c874517b952bb5670157",
+  "observation": {
+    "scenario_id": "G09:D1:0001",
+    "base_url": "http://127.0.0.1:4372/",
+    "observation": {
+      "before": {
+        "#navbar-wrapper": "navbar-wrapper",
+        "#left-sidebar-dynamic": "left-sidebar-dynamic"
+      },
+      "after": {
+        "#navbar-wrapper": "navbar-wrapper",
+        "#left-sidebar-dynamic": "left-sidebar-dynamic"
+      },
+      "same": true
+    }
+  }
+}

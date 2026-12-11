@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "check": "evidence_nonempty",
+      "ok": true,
+      "message": "34"
+    },
+    {
+      "check": "coverage_complete",
+      "ok": true,
+      "message": "34"
+    },
+    {
+      "check": "handoff_present",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "check": "handoff_digest_binding",
+      "ok": true,
+      "message": "manifest_sha256"
+    },
+    {
+      "check": "handoff_digest_binding",
+      "ok": true,
+      "message": "evidence_sha256"
+    },
+    {
+      "check": "verdicts_reproduce",
+      "ok": false,
+      "message": "G09:D1:0001: FAIL vs UNVERIFIED; G09:D1:0002: FAIL vs UNVERIFIED; G09:D1:0003: FAIL vs UNVERIFIED; G09:D1:0004: FAIL vs UNVERIFIED; G09:D1:0005: FAIL vs UNVERIFIED"
+    }
+  ],
+  "failures": [
+    {
+      "check": "verdicts_reproduce",
+      "message": "G09:D1:0001: FAIL vs UNVERIFIED; G09:D1:0002: FAIL vs UNVERIFIED; G09:D1:0003: FAIL vs UNVERIFIED; G09:D1:0004: FAIL vs UNVERIFIED; G09:D1:0005: FAIL vs UNVERIFIED"
+    }
+  ],
+  "skipped_checks": [],
+  "ok": false,
+  "row_count_examined": 34
+}

@@ -1,0 +1,373 @@
+[
+  {
+    "command": [
+      "git",
+      "ls-remote",
+      "origin",
+      "refs/heads/audit/rea-2026-12"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "d46658ee9e1a139b523b82f15baea2558c8349f1\trefs/heads/audit/rea-2026-12\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "cat-file",
+      "-e",
+      "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd^{commit}"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd^{tree}",
+      "5de25c40cf3778451107dd2508e869536dac27ad^{tree}"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "9a91e06e1928f55a2088b42f379e4abb22a133a6\n4ce31633c954ea22efddfa1913cc225bfae71acb\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "029ab03acdac518ccf8c3a708c47a8a7c2da8a04"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "029ab03acdac518ccf8c3a708c47a8a7c2da8a04",
+      "d46658ee9e1a139b523b82f15baea2558c8349f1"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "e31ce28aff1a3ac3801d99cecc0a5294625dbdbb",
+      "d46658ee9e1a139b523b82f15baea2558c8349f1",
+      "--",
+      "docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "diff --git a/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json b/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json\nindex aec9fab6b..fc1e74ef9 100644\n--- a/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json\n+++ b/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json\n@@ -657,8 +657,7 @@\n       \"probe\": \"static_absence\",\n       \"patterns\": [\n         \"startViewTransition\",\n-        \"view-transition\",\n-        \"@view-transition\"\n+        \"document.startViewTransition\"\n       ],\n       \"tolerance\": {\n         \"count_zero_src_and_dist\": true\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "5de25c40cf3778451107dd2508e869536dac27ad:astro.config.mjs"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "import { setMaxListeners } from \"node:events\";\nimport cloudflare from \"@astrojs/cloudflare\";\nimport { unified } from \"@astrojs/markdown-remark\";\nimport mdx from \"@astrojs/mdx\";\nimport sitemap from \"@astrojs/sitemap\";\nimport svelte from \"@astrojs/svelte\";\nimport { pluginCollapsibleSections } from \"@expressive-code/plugin-collapsible-sections\";\nimport { pluginLineNumbers } from \"@expressive-code/plugin-line-numbers\";\nimport swup from \"@swup/astro\";\nimport tailwindcss from \"@tailwindcss/vite\";\nimport { defineConfig, fontProviders } from \"astro/config\";\nimport expressiveCode from \"astro-expressive-code\";\nimport icon from \"astro-icon\";\nimport { pluginLanguageLogo } from \"ec-lang-logo\"; /* Language Logo */\nimport { pluginCollapsible } from \"expressive-code-collapsible\"; /* Collapsible */\nimport { pluginLanguageBadge } from \"expressive-code-language-badge\"; /* Language Badge */\nimport \"katex/dist/contrib/mhchem.mjs\"; // \u52a0\u8f7d mhchem \u6269\u5c55\nimport rehypeAutolinkHeadings from \"rehype-autolink-headings\";\nimport rehypeCallouts from \"rehype-callouts\";\nimport rehypeCodeGroup from \"rehype-code-group\"; /* Tab \u4ee3\u7801\u5757 */\nimport { fullEmojiResolver } from \"rehype-code-group/emoji\";\nimport remarkPackageManagers from \"rehype-code-group/package-managers\";\nimport remarkCodeGroup from \"rehype-code-group/remark\";\nimport rehypeComponents from \"rehype-components\"; /* Render the custom directive content */\nimport rehypeKatex from \"rehype-katex\";\nimport rehypeSlug from \"rehype-slug\";\nimport remarkAdmonitionToBlockquoteCallout from \"remark-admonition-to-blockquote-callout\";\nimport remarkDirective from \"remark-directive\"; /* Handle directives */\nimport remarkMath from \"remark-math\";\nimport remarkSectionize from \"remark-sectionize\";\nimport {\n\tcommentConfig,\n\tdynamicConfig,\n\texpressiveCodeConfig,\n\tfontConfig,\n\tfontsList,\n\tmermaidConfig,\n\tplantumlConfig,\n\tsiteConfig,\n} from \"./src/config\";\nimport I18nKey from \"./src/i18n/i18nKey\";\nimport { i18n } from \"./src/i18n/translation\";\nimport { GithubCardComponent } from \"./src/plugins/rehype-component-github-card.mjs\";\nimport { rehypeDiagramPanZoom } from \"./src/plugins/rehype-diagram-panzoom.mjs\";\nimport rehypeEmailProtection from \"./src/plugins/rehype-email-protection.mjs\";\nimport rehypeExternalLinks from \"./src/plugins/rehype-external-links.mjs\";\nimport rehypeFigure from \"./src/plugins/rehype-figure.mjs\";\nimport rehypeImageReferrerPolicy from \"./src/plugins/rehype-image-referrerpolicy.mjs\";\nimport { rehypeMermaid } from \"./src/plugins/rehype-mermaid.mjs\";\nimport { rehypePlantuml } from \"./src/plugins/rehype-plantuml.mjs\";\nimport { parseDirectiveNode } from \"./src/plugins/remark-directive-rehype.js\";\nimport { remarkExcerpt } from \"./src/plugins/remark-excerpt.js\";\nimport { remarkImageGrid } from \"./src/plugins/remark-image-grid.js\";\nimport { remarkMermaid } from \"./src/plugins/remark-mermaid.js\";\nimport { remarkPlantuml } from \"./src/plugins/remark-plantuml.js\";\nimport { remarkReadingTime } from \"./src/plugins/remark-reading-time.mjs\";\nimport { remarkWikiLink } from \"./src/plugins/remark-wiki-link.js\";\nimport { collectUsedFontCssVars } from \"./src/utils/fontHelper\";\n\nif (process.env.NODE_ENV === \"development\") {\n\tsetMaxListeners(20);\n}\n\nconst adapter = process.env.CF_WORKERS\n\t? cloudflare({\n\t\t\tprerenderEnvironment: \"node\",\n\t\t})\n\t: undefined;\n\n// https://astro.build/config\nexport default defineConfig({\n\tsite: siteConfig.site_url,\n\n\tbase: \"/\",\n\ttrailingSlash: \"always\",\n\n\t// \u5b57\u4f53\u914d\u7f6e - \u53ea\u52a0\u8f7d\u5b9e\u9645\u4f7f\u7528\u7684\u5b57\u4f53\uff0c\u8df3\u8fc7\u672a\u5f15\u7528\u7684\u4ee5\u52a0\u5feb\u6784\u5efa\n\tfonts: (() => {\n\t\t// \u7981\u7528\u5b57\u4f53\u529f\u80fd\u65f6\u76f4\u63a5\u8fd4\u56de\u7a7a\u6570\u7ec4\uff0c\u8df3\u8fc7 Astro Font API \u96c6\u6210\n\t\tif (!fontConfig.enable) return [];\n\n\t\tconst used = collectUsedFontCssVars(fontConfig);\n\t\treturn fontsList\n\t\t\t.filter((f) => used.has(f.cssVariable))\n\t\t\t.map((f) => {\n\t\t\t\tlet provider;\n\t\t\t\tswitch (f.provider) {\n\t\t\t\t\tcase \"google\":\n\t\t\t\t\t\tprovider = fontProviders.google();\n\t\t\t\t\t\tbreak;\n\t\t\t\t\tcase \"fontsource\":\n\t\t\t\t\t\tprovider = fontProviders.fontsource();\n\t\t\t\t\t\tbreak;\n\t\t\t\t\tcase \"local\":\n\t\t\t\t\t\tprovider = fontProviders.local();\n\t\t\t\t\t\tbreak;\n\t\t\t\t\tcase \"bunny\":\n\t\t\t\t\t\tprovider = fontProviders.bunny();\n\t\t\t\t\t\tbreak;\n\t\t\t\t\tcase \"fontshare\":\n\t\t\t\t\t\tprovider = fontProviders.fontshare();\n\t\t\t\t\t\tbreak;\n\t\t\t\t\tcase \"npm\":\n\t\t\t\t\t\tprovider = fontProviders.npm();\n\t\t\t\t\t\tbreak;\n\t\t\t\t\tdefault:\n\t\t\t\t\t\tprovider = f.provider;\n\t\t\t\t}\n\t\t\t\treturn { ...f, provider };\n\t\t\t});\n\t})(),\n\n\tadapter,\n\n\t// \u56fe\u50cf\u4f18\u5316\u914d\u7f6e\n\timage: {\n\t\t// \u7ec4\u4ef6\u53ef\u81ea\u884c\u4f20\u5165 layout/widths\uff1b\u8fd9\u91cc\u53ea\u63a7\u5236 Markdown \u6b63\u6587\u56fe\u7247\n\t\tlayout: \"none\",\n\t},\n\n\tintegrations: [\n\t\tswup({\n\t\t\ttheme: false,\n\t\t\tanimationClass: \"transition-swup-\", // see https://swup.js.org/options/#animationselector\n\t\t\t// the default value `transition-` cause transition delay\n\t\t\t// when the Tailwind class `transition-all` is used\n\t\t\tcontainers: [\n\t\t\t\t\"#banner-overlay-container\",\n\t\t\t\t\"#banner-dim-container\",\n\t\t\t\t\"#swup-container\",\n\t\t\t\t\"#left-sidebar-dynamic\",\n\t\t\t\t\"#right-sidebar-dynamic\",\n\t\t\t\t\"#floating-toc-wrapper\",\n\t\t\t],\n\t\t\tsmoothScrolling: false,\n\t\t\tcache: true,\n\t\t\tpreload: {\n\t\t\t\thover: true,\n\t\t\t\tvisible: true,\n\t\t\t},\n\t\t\taccessibility: true,\n\t\t\tupdateHead: true,\n\t\t\tupdateBodyClass: false,\n\t\t\tglobalInstance: true,\n\t\t\t// \u6eda\u52a8\u76f8\u5173\u914d\u7f6e\u4f18\u5316\n\t\t\tresolveUrl: (url) => url,\n\t\t\tanimateHistoryBrowsing: false,\n\t\t\tskipPopStateHandling: (event) => {\n\t\t\t\t// \u8df3\u8fc7\u951a\u70b9\u94fe\u63a5\u7684\u5904\u7406\uff0c\u8ba9\u6d4f\u89c8\u5668\u539f\u751f\u5904\u7406\n\t\t\t\treturn event.state?.url?.includes(\"#\");\n\t\t\t},\n\t\t}),\n\t\ticon({\n\t\t\tinclude: {\n\t\t\t\t\"material-symbols\": [\"*\"],\n\t\t\t\t\"fa7-brands\": [\"*\"],\n\t\t\t\t\"fa7-regular\": [\"*\"],\n\t\t\t\t\"fa7-solid\": [\"*\"],\n\t\t\t\t\"simple-icons\": [\"*\"],\n\t\t\t\tmdi: [\"*\"],\n\t\t\t\tmingcute: [\"*\"],\n\t\t\t},\n\t\t}),\n\t\texpressiveCode({\n\t\t\tthemes: [expressiveCodeConfig.darkTheme, expressiveCodeConfig.lightTheme],\n\t\t\tuseDarkModeMediaQuery: false,\n\t\t\tthemeCssSelector: (theme) => `[data-theme='${theme.name}']`,\n\t\t\tplugins: [\n\t\t\t\t// pluginLanguageBadge \u914d\u7f6e - \u4eceexpressiveCodeConfig\u8bfb\u53d6\u8bbe\u7f6e\n\t\t\t\t...(expressiveCodeConfig.pluginLanguageBadge?.enable === true\n\t\t\t\t\t? [pluginLanguageBadge()]\n\t\t\t\t\t: []),\n\t\t\t\t// pluginLanguageLogo \u914d\u7f6e - \u4eceexpressiveCodeConfig\u8bfb\u53d6\u8bbe\u7f6e\n\t\t\t\t...(expressiveCodeConfig.pluginLanguageLogo?.enable === true\n\t\t\t\t\t? [\n\t\t\t\t\t\t\tpluginLanguageLogo({\n\t\t\t\t\t\t\t\tcolor: expressiveCodeConfig.pluginLanguageLogo.color ?? \"mono\",\n\t\t\t\t\t\t\t\texcludedLangs:\n\t\t\t\t\t\t\t\t\texpressiveCodeConfig.pluginLanguageLogo.excludedLangs ?? [],\n\t\t\t\t\t\t\t}),\n\t\t\t\t\t\t]\n\t\t\t\t\t: []),\n\t\t\t\tpluginCollapsibleSections(),\n\t\t\t\tpluginLineNumbers(),\n\t\t\t\t// pluginCollapsible \u914d\u7f6e - \u4eceexpressiveCodeConfig\u8bfb\u53d6\u8bbe\u7f6e\uff0c\u4f7f\u7528i18n\u6587\u672c\n\t\t\t\t...(expressiveCodeConfig.pluginCollapsible?.enable === true\n\t\t\t\t\t? [\n\t\t\t\t\t\t\tpluginCollapsible({\n\t\t\t\t\t\t\t\tlineThreshold:\n\t\t\t\t\t\t\t\t\texpressiveCodeConfig.pluginCollapsible.lineThreshold || 15,\n\t\t\t\t\t\t\t\tpreviewLines:\n\t\t\t\t\t\t\t\t\texpressiveCodeConfig.pluginCollapsible.previewLines || 8,\n\t\t\t\t\t\t\t\tdefaultCollapsed:\n\t\t\t\t\t\t\t\t\texpressiveCodeConfig.pluginCollapsible.defaultCollapsed ??\n\t\t\t\t\t\t\t\t\ttrue,\n\t\t\t\t\t\t\t\texpandButtonText: i18n(I18nKey.codeCollapsibleShowMore),\n\t\t\t\t\t\t\t\tcollapseButtonText: i18n(I18nKey.codeCollapsibleShowLess),\n\t\t\t\t\t\t\t\texpandedAnnouncement: i18n(I18nKey.codeCollapsibleExpanded),\n\t\t\t\t\t\t\t\tcollapsedAnnouncement: i18n(I18nKey.codeCollapsibleCollapsed),\n\t\t\t\t\t\t\t}),\n\t\t\t\t\t\t]\n\t\t\t\t\t: []),\n\t\t\t],\n\t\t\tdefaultProps: {\n\t\t\t\twrap: false,\n\t\t\t\toverridesByLang: {\n\t\t\t\t\tshellsession: {\n\t\t\t\t\t\tshowLineNumbers: false,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tstyleOverrides: {\n\t\t\t\tborderRadius: \"0.75rem\",\n\t\t\t\tcodeFontSize: \"0.875rem\",\n\t\t\t\tcodeFontFamily:\n\t\t\t\t\t\"var(--font-code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace)\",\n\t\t\t\tcodeLineHeight: \"1.5rem\",\n\t\t\t\tframes: {},\n\t\t\t\ttextMarkers: {\n\t\t\t\t\tdelHue: 0,\n\t\t\t\t\tinsHue: 180,\n\t\t\t\t\tmarkHue: 250,\n\t\t\t\t},\n\t\t\t\tlanguageBadge: {\n\t\t\t\t\tfontSize: \"0.75rem\",\n\t\t\t\t\tfontWeight: \"bold\",\n\t\t\t\t\tborderRadius: \"0.25rem\",\n\t\t\t\t\topacity: \"1\",\n\t\t\t\t\tborderWidth: \"0px\",\n\t\t\t\t\tborderColor: \"transparent\",\n\t\t\t\t},\n\t\t\t},\n\t\t\tframes: {\n\t\t\t\t// \u4fdd\u7559\u539f\u751f\u590d\u5236\u6309\u94ae\uff0c\u5916\u89c2\u7531 src/styles/expressive-code.css \u8986\u76d6\u6210\u4e3b\u9898\u98ce\u683c\n\t\t\t\tshowCopyToClipboardButton: true,\n\t\t\t},\n\t\t}),\n\t\tsvelte(),\n\t\tsitemap({\n\t\t\tfilter: (page) => {\n\t\t\t\t// \u6839\u636e\u9875\u9762\u5f00\u5173\u914d\u7f6e\u8fc7\u6ee4sitemap\n\t\t\t\tconst url = new URL(page);\n\t\t\t\tconst pathname = url.pathname;\n\t\t\t\tif (pathname === \"/dynamic/\" && !siteConfig.pages.dynamic) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (pathname.startsWith(\"/gallery/\") && !siteConfig.pages.gallery) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (pathname === \"/friends/\" && !siteConfig.pages.friends) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (pathname === \"/guestbook/\" && !siteConfig.pages.guestbook) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (pathname === \"/booknav/\" && !siteConfig.pages.booknav) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (pathname === \"/bilibili/\" && !siteConfig.pages.bilibili) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (pathname === \"/bangumi/\" && !siteConfig.pages.bangumi) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (pathname === \"/vndb/\" && !siteConfig.pages.vndb) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (pathname === \"/myanimelist/\" && !siteConfig.pages.mal) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\t// \u52a8\u6001\u9875\u8bc4\u8bba\u5d4c\u5165\u9875\uff1a\u8bc4\u8bba\u5173\u95ed\u65f6\u91cd\u5b9a\u5411\u5230 /404/\uff0c\u4e0d\u5e94\u8fdb sitemap\n\t\t\t\tif (\n\t\t\t\t\tpathname === \"/dynamic/comments/\" &&\n\t\t\t\t\t(dynamicConfig.showComment === false ||\n\t\t\t\t\t\t!commentConfig.type ||\n\t\t\t\t\t\tcommentConfig.type === \"none\")\n\t\t\t\t) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (pathname === \"/sponsor/\" && !siteConfig.pages.sponsor) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\treturn true;\n\t\t\t},\n\t\t}),\n\t\tmdx(),\n\t],\n\tmarkdown: {\n\t\tprocessor: unified({\n\t\t\tremarkPlugins: [\n\t\t\t\tremarkPackageManagers,\n\t\t\t\tremarkCodeGroup,\n\t\t\t\t...(siteConfig.post.rehypeCallouts.enablePythonMarkdownAdmonitions !==\n\t\t\t\tfalse\n\t\t\t\t\t? [remarkAdmonitionToBlockquoteCallout]\n\t\t\t\t\t: []),\n\t\t\t\tremarkMath,\n\t\t\t\tremarkReadingTime,\n\t\t\t\tremarkWikiLink,\n\t\t\t\tremarkImageGrid,\n\t\t\t\tremarkExcerpt,\n\t\t\t\tremarkDirective,\n\t\t\t\tremarkSectionize,\n\t\t\t\tparseDirectiveNode,\n\t\t\t\tremarkMermaid,\n\t\t\t\t[remarkPlantuml, plantumlConfig],\n\t\t\t],\n\t\t\trehypePlugins: [\n\t\t\t\trehypeKatex,\n\t\t\t\t[rehypeCallouts, { theme: siteConfig.post.rehypeCallouts.theme }],\n\t\t\t\trehypeSlug,\n\t\t\t\t[rehypeCodeGroup, { assets: \"none\", labelResolver: fullEmojiResolver }],\n\t\t\t\t[rehypeMermaid, mermaidConfig],\n\t\t\t\trehypePlantuml,\n\t\t\t\trehypeDiagramPanZoom,\n\t\t\t\trehypeFigure,\n\t\t\t\t[\n\t\t\t\t\trehypeImageReferrerPolicy,\n\t\t\t\t\t{ domains: siteConfig.imageOptimization?.noReferrerDomains || [] },\n\t\t\t\t],\n\t\t\t\t[rehypeExternalLinks, { siteUrl: siteConfig.site_url }],\n\t\t\t\t[rehypeEmailProtection, { method: \"base64\" }], // \u90ae\u7bb1\u4fdd\u62a4\u63d2\u4ef6\uff0c\u652f\u6301 'base64' \u6216 'rot13'\n\t\t\t\t[\n\t\t\t\t\trehypeComponents,\n\t\t\t\t\t{\n\t\t\t\t\t\tcomponents: {\n\t\t\t\t\t\t\tgithub: GithubCardComponent,\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t],\n\t\t\t\t[\n\t\t\t\t\trehypeAutolinkHeadings,\n\t\t\t\t\t{\n\t\t\t\t\t\tbehavior: \"append\",\n\t\t\t\t\t\tproperties: {\n\t\t\t\t\t\t\tclassName: [\"anchor\"],\n\t\t\t\t\t\t},\n\t\t\t\t\t\tcontent: {\n\t\t\t\t\t\t\ttype: \"element\",\n\t\t\t\t\t\t\ttagName: \"span\",\n\t\t\t\t\t\t\tproperties: {\n\t\t\t\t\t\t\t\tclassName: [\"anchor-icon\"],\n\t\t\t\t\t\t\t\t\"data-pagefind-ignore\": true,\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\tchildren: [\n\t\t\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\t\ttype: \"text\",\n\t\t\t\t\t\t\t\t\tvalue: \"#\",\n\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t],\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t],\n\t\t\t],\n\t\t}),\n\t},\n\tvite: {\n\t\tplugins: [tailwindcss()],\n\t\tserver: {\n\t\t\twatch: {\n\t\t\t\tignored: [\"**/package/**\", \"**/Firefly-docs/**\"],\n\t\t\t},\n\t\t},\n\t\tresolve: {\n\t\t\talias: {\n\t\t\t\t\"@rehype-callouts-theme\": `rehype-callouts/theme/${siteConfig.post.rehypeCallouts.theme}`,\n\t\t\t},\n\t\t},\n\t\tbuild: {\n\t\t\tminify: \"esbuild\",\n\t\t\tesbuildOptions: {\n\t\t\t\tminify: true,\n\t\t\t\t// \u5220\u9664 debugger \u8bed\u53e5\uff1bconsole.log / console.debug \u65e0\u526f\u4f5c\u7528\uff0c\u672a\u4f7f\u7528\u8fd4\u56de\u503c\u65f6\u4f1a\u88ab dead code elimination \u79fb\u9664\uff0c\n\t\t\t\t// console.warn / console.error \u4fdd\u7559\uff0c\u786e\u4fdd\u751f\u4ea7\u73af\u5883\u51fa\u9519\u65f6\u4ecd\u6709\u65e5\u5fd7\u53ef\u67e5\n\t\t\t\tdrop: [\"debugger\"],\n\t\t\t\tpure: [\"console.log\", \"console.debug\"],\n\t\t\t},\n\t\t\trollupOptions: {\n\t\t\t\tonwarn(warning, warn) {\n\t\t\t\t\t// temporarily suppress this warning\n\t\t\t\t\tif (\n\t\t\t\t\t\twarning.message.includes(\"is dynamically imported by\") &&\n\t\t\t\t\t\twarning.message.includes(\"but also statically imported by\")\n\t\t\t\t\t) {\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\twarn(warning);\n\t\t\t\t},\n\t\t\t},\n\t\t\t// CSS \u4f18\u5316\n\t\t\tcssCodeSplit: true,\n\t\t\tcssMinify: \"esbuild\",\n\t\t\tassetsInlineLimit: 4096,\n\t\t},\n\t},\n});\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "grep",
+      "-nF",
+      "startViewTransition",
+      "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "--",
+      "src",
+      "astro.config.mjs"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "rg",
+      "--no-ignore",
+      "-lF",
+      "startViewTransition",
+      "/home/ian/workspace/rea/rea-wp-08-source/dist"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "/home/ian/workspace/rea/rea-wp-08-source/dist/_astro/Swup.modern.Ds7DjtjX.js\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--version"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "v24.22.3\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "pnpm",
+      "--version"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "12.23.0\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "-p",
+      "require(\"@playwright/test/package.json\").version"
+    ],
+    "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+    "exit_code": 0,
+    "stdout": "1.65.2\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+    "exit_code": 0,
+    "stdout": "5de25c40cf3778451107dd2508e869536dac27ad\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "diff",
+      "--stat",
+      "5de25c40cf3778451107dd2508e869536dac27ad",
+      "HEAD"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "diff",
+      "--name-status",
+      "5de25c40cf3778451107dd2508e869536dac27ad",
+      "HEAD"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "diff",
+      "--exit-code",
+      "5de25c40cf3778451107dd2508e869536dac27ad",
+      "HEAD"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "clean",
+      "-ndx"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+    "exit_code": 0,
+    "stdout": "Would remove .astro/\nWould remove dist/\nWould remove node_modules/\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-08-source",
+    "exit_code": 0,
+    "stdout": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "diff",
+      "--stat",
+      "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "HEAD"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-08-source",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "diff",
+      "--name-status",
+      "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "HEAD"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-08-source",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "diff",
+      "--exit-code",
+      "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "HEAD"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-08-source",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-08-source",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-08-source",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-08-source",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "git",
+      "clean",
+      "-ndx"
+    ],
+    "cwd": "/home/ian/workspace/rea/rea-wp-08-source",
+    "exit_code": 0,
+    "stdout": "Would remove .astro/\nWould remove dist/\nWould remove node_modules/\n",
+    "stderr": ""
+  }
+]
