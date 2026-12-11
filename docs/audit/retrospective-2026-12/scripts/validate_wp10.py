@@ -22,7 +22,16 @@ from wp10_config import (  # noqa: E402
 	REPO_ROOT,
 	WP10_REL,
 )
-from wp10_io import sha256_file  # noqa: E402
+from wp10_io import sha256_file, tsv_split_line  # noqa: E402
+
+CONSOLIDATED_TSV_SPECS: list[tuple[str, int]] = [
+	("consolidated/criteria-evidence-index.tsv", 7),
+	("consolidated/findings-index.tsv", 7),
+	("consolidated/coverage-table.tsv", 6),
+	("consolidated/gate-index.tsv", 5),
+]
+
+EXPECTED_COVERAGE_WPS = {f"REA-WP-{n:02d}" for n in range(1, 10)}
 
 
 def fail(res: dict, check: str, msg: str) -> None:
@@ -38,13 +47,30 @@ def validate_tree(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 	res: dict = {"checks": [], "failures": [], "skipped_checks": []}
 	wp10 = os.path.join(root, "wp-10")
 
-	# Consolidated rows must cite upstream evidence ids
+	for rel, want_fields in CONSOLIDATED_TSV_SPECS:
+		full = os.path.join(root, rel)
+		if not os.path.isfile(full):
+			fail(res, f"tsv_present:{rel}", "missing")
+			continue
+		bad_lines: list[str] = []
+		for i, ln in enumerate(open(full, encoding="utf-8"), 1):
+			if not ln.strip():
+				continue
+			parts = tsv_split_line(ln.rstrip("\n"))
+			if len(parts) != want_fields:
+				bad_lines.append(str(i))
+		check = f"tsv_field_count:{rel}"
+		if bad_lines:
+			fail(res, check, f"want {want_fields} fields, bad lines {bad_lines[:5]}")
+		else:
+			ok(res, check, str(want_fields))
+
 	findex = os.path.join(root, "consolidated/findings-index.tsv")
 	if os.path.isfile(findex):
 		for i, ln in enumerate(open(findex, encoding="utf-8")):
 			if i == 0 or not ln.strip():
 				continue
-			parts = ln.strip().split("\t")
+			parts = tsv_split_line(ln.rstrip("\n"))
 			if len(parts) >= 4 and not parts[3]:
 				fail(res, "finding_upstream_evidence", f"line {i+1}")
 		ok(res, "findings_index_present")
@@ -56,12 +82,27 @@ def validate_tree(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 		for i, ln in enumerate(open(cindex, encoding="utf-8")):
 			if i == 0 or not ln.strip():
 				continue
-			parts = ln.strip().split("\t")
+			parts = tsv_split_line(ln.rstrip("\n"))
 			if len(parts) >= 4 and not parts[3]:
 				fail(res, "criteria_upstream_evidence", f"line {i+1}")
 		ok(res, "criteria_index_present")
 	else:
 		fail(res, "criteria_index_present", "missing")
+
+	cov_path = os.path.join(root, "consolidated/coverage-table.tsv")
+	if os.path.isfile(cov_path):
+		seen_wps: set[str] = set()
+		for i, ln in enumerate(open(cov_path, encoding="utf-8")):
+			if i == 0 or not ln.strip():
+				continue
+			parts = tsv_split_line(ln.rstrip("\n"))
+			if parts:
+				seen_wps.add(parts[0])
+		missing = sorted(EXPECTED_COVERAGE_WPS - seen_wps)
+		if missing:
+			fail(res, "coverage_nine_wps", ",".join(missing))
+		else:
+			ok(res, "coverage_nine_wps", "9")
 
 	# No duplicate delta_id in merged register
 	deltas = os.path.join(root, "delta-register.jsonl")
@@ -82,12 +123,13 @@ def validate_tree(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 	manifest_path = os.path.join(wp10, "manifest.json")
 	if os.path.isfile(manifest_path):
 		manifest = json.load(open(manifest_path, encoding="utf-8"))
-		want_findings = int((manifest.get("coverage") or {}).get("non_pass_findings", -1))
+		cov = manifest.get("coverage") or {}
+		want_findings = int(cov.get("open_finding_rows", cov.get("non_pass_findings", -1)))
 		have_findings = max(0, sum(1 for _ in open(findex, encoding="utf-8")) - 1) if os.path.isfile(findex) else -1
 		if want_findings >= 0 and have_findings != want_findings:
-			fail(res, "findings_count_reconciles", f"want {want_findings} got {have_findings}")
+			fail(res, "open_finding_rows_reconciles", f"want {want_findings} got {have_findings}")
 		else:
-			ok(res, "findings_count_reconciles", str(have_findings))
+			ok(res, "open_finding_rows_reconciles", str(have_findings))
 
 	# Cross-WP references in gate index
 	gate_index = os.path.join(root, "consolidated/gate-index.tsv")
@@ -98,7 +140,7 @@ def validate_tree(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 		else:
 			ok(res, "gate_index_nine_rows")
 		for ln in body:
-			parts = ln.strip().split("\t")
+			parts = tsv_split_line(ln.rstrip("\n"))
 			path = parts[2] if len(parts) > 2 else ""
 			if path and not os.path.isfile(os.path.join(REPO_ROOT, path)):
 				fail(res, "gate_receipt_path_resolves", path)
@@ -144,6 +186,19 @@ def validate_tree(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 					fail(res, "handoff_digest_binding", key)
 				else:
 					ok(res, "handoff_digest_binding", key)
+			producer = str(payload.get("producer_output_commit", ""))
+			if producer:
+				z_names = subprocess.check_output(
+					["git", "-C", REPO_ROOT, "diff", "--name-only", producer, git_commit],
+					text=True,
+				).splitlines()
+				z_paths = [n.strip() for n in z_names if n.strip()]
+				allowed = {f"{WP10_REL}/handoff-commit.json"}
+				extra = [p for p in z_paths if p not in allowed]
+				if extra:
+					fail(res, "handoff_only_commit_delta", extra[0])
+				else:
+					ok(res, "handoff_only_commit_delta", str(len(z_paths)))
 
 	# B..commit audit-only diff
 	names = subprocess.check_output(

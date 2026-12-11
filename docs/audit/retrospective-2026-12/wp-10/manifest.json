@@ -7,7 +7,7 @@
     },
     {
       "path": "report.md",
-      "sha256": "61582962f2a919fefef47c1d93ebcbc2758fd895376a90a375a59e801ea6d6ee"
+      "sha256": "5b151a9da33028b2972feffaf74cbf9a39d12fae9a87e18ed26c5ff02be6b381"
     }
   ],
   "audit_gate": "REA-G10",
@@ -15,9 +15,12 @@
   "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
   "consolidation_errors": [],
   "coverage": {
+    "criteria_rows": 27015,
     "delta_rows": 18,
-    "non_pass_findings": 14746,
+    "open_finding_rows": 2970,
     "post_cutoff_rows": 5,
+    "remediation_rows": 2959,
+    "schema_gap_rows": 0,
     "upstream_gates": 9
   },
   "cutoff_utc": "2026-12-08T14:56:40Z",
@@ -80,6 +83,71 @@
       "gate": "G09",
       "path": "docs/audit/retrospective-2026-12/wp-09/qa-receipt.json",
       "receipt_commit": "0e3bdd62b4285af19910cf9df24f8d92f40c68b3",
+      "wp": "09"
+    }
+  ],
+  "verdict_mapping_sources": [
+    {
+      "field": "verdict",
+      "open": "UNVERIFIED, FAIL, NOT_APPLICABLE",
+      "pass": "VERIFIED_STATIC, VERIFIED_RUNTIME",
+      "source": "docs/audit/retrospective-2026-12/wp-01/shards/SHARD-CONTRACT.md",
+      "wp": "01"
+    },
+    {
+      "field": "verdict",
+      "open": "(none in delivered evidence)",
+      "pass": "VERIFIED_STATIC",
+      "source": "docs/audit/retrospective-2026-12/wp-02/shards/SHARD-CONTRACT.md (same verdict enum as G01)",
+      "wp": "02"
+    },
+    {
+      "field": "verification_status + disposition (no verdict column)",
+      "open": "disposition=FINDING or verification_status=UNVERIFIED",
+      "pass": "verification_status=VERIFIED and disposition=NO_FINDING",
+      "source": "docs/audit/retrospective-2026-12/wp-03/evidence.jsonl + shard handoff schema",
+      "wp": "03"
+    },
+    {
+      "field": "verification_status (no verdict column)",
+      "open": "UNVERIFIED (except preservation anchor above)",
+      "pass": "VERIFIED; planning_anchor UNVERIFIED on CROSS:G03-210-UNVERIFIED-PRESERVED (inherited G03, not WP-04 defect)",
+      "source": "docs/audit/retrospective-2026-12/wp-04/evidence.jsonl + wp-04/qa-receipt-v3.json limitations",
+      "wp": "04"
+    },
+    {
+      "field": "verdict",
+      "open": "FINDING",
+      "pass": "VERIFIED",
+      "source": "docs/audit/retrospective-2026-12/wp-05/evidence.jsonl",
+      "wp": "05"
+    },
+    {
+      "field": "verdict",
+      "open": "FINDING",
+      "pass": "VERIFIED",
+      "source": "docs/audit/retrospective-2026-12/wp-06/evidence.jsonl",
+      "wp": "06"
+    },
+    {
+      "field": "verdict",
+      "open": "UNVERIFIED",
+      "pass": "VERIFIED_STATIC, VERIFIED",
+      "source": "docs/audit/retrospective-2026-12/wp-07/evidence.jsonl",
+      "wp": "07"
+    },
+    {
+      "field": "verdict",
+      "open": "FAIL, UNVERIFIED, NOT_COMPARABLE, NOT_APPLICABLE",
+      "pass": "REA_VERIFIED_PASS",
+      "source": "docs/audit/retrospective-2026-12/wp-08/evidence.jsonl",
+      "wp": "08"
+    },
+    {
+      "field": "verdict",
+      "open": "UNVERIFIED, NOT_APPLICABLE",
+      "pass": "REA_VERIFIED_PASS",
+      "source": "docs/audit/retrospective-2026-12/wp-09/evidence.jsonl",
       "wp": "09"
     }
   ]

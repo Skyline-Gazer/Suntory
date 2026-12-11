@@ -71,21 +71,24 @@ def write_handoff(producer_commit: str) -> str:
 	with open(path, "w", encoding="utf-8") as f:
 		json.dump(payload, f, indent=2, sort_keys=True)
 		f.write("\n")
-	run_step("validate")
 	subprocess.check_call(
-		[
-			"git",
-			"-C",
-			REPO_ROOT,
-			"add",
-			f"{WP10_REL}/handoff-commit.json",
-			f"{WP10_REL}/validation/validation.json",
-		],
+		["git", "-C", REPO_ROOT, "add", f"{WP10_REL}/handoff-commit.json"],
 	)
 	subprocess.check_call(
 		["git", "-C", REPO_ROOT, "commit", "-m", "chore(audit): WP-10 handoff-commit binding (G10 Z)"],
 	)
-	return git("rev-parse", "HEAD")
+	z_commit = git("rev-parse", "HEAD")
+	subprocess.check_call(
+		[
+			sys.executable,
+			os.path.join(SCRIPT_DIR, "validate_wp10.py"),
+			"--require-handoff",
+			"--git-commit",
+			z_commit,
+		],
+		cwd=SCRIPT_DIR,
+	)
+	return z_commit
 
 
 def main() -> int:

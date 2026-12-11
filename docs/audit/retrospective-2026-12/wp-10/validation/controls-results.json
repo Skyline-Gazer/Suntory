@@ -4,15 +4,33 @@
       "control": "remove_findings_row",
       "fired": true,
       "failed_checks": [
-        "findings_count_reconciles",
+        "open_finding_rows_reconciles",
         "seal_digest_match"
-      ]
+      ],
+      "expect_check": "open_finding_rows_reconciles"
     },
     {
       "control": "corrupt_cross_wp_receipt_path",
       "fired": true,
       "failed_checks": [
         "gate_receipt_path_resolves",
+        "seal_digest_match"
+      ]
+    },
+    {
+      "control": "findings_tsv_raw_newline",
+      "fired": true,
+      "failed_checks": [
+        "tsv_field_count:consolidated/findings-index.tsv",
+        "open_finding_rows_reconciles",
+        "seal_digest_match"
+      ]
+    },
+    {
+      "control": "remove_coverage_wp01",
+      "fired": true,
+      "failed_checks": [
+        "coverage_nine_wps",
         "seal_digest_match"
       ]
     }

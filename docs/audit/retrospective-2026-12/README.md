@@ -6,9 +6,8 @@ Admission tip (REV-09 receipt) = `0e3bdd62b4285af19910cf9df24f8d92f40c68b3`.
 ## Reproduce consolidation
 
 ```bash
-cd /home/ian/orca/workspaces/Suntory/rea-wp10-audit
 python3 docs/audit/retrospective-2026-12/scripts/consolidate_all.py
-python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py
+python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff
 ```
 
 ## Accepted upstream QA receipts

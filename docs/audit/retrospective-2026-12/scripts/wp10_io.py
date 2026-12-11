@@ -47,6 +47,70 @@ def write_text(path: str, text: str) -> None:
 		f.write(text)
 
 
+def tsv_escape(field: str) -> str:
+	"""Escape a TSV field (tabs, newlines, backslash, control chars)."""
+	out: list[str] = []
+	for ch in field:
+		if ch == "\\":
+			out.append("\\\\")
+		elif ch == "\t":
+			out.append("\\t")
+		elif ch == "\n":
+			out.append("\\n")
+		elif ch == "\r":
+			out.append("\\r")
+		elif ord(ch) < 32:
+			out.append(f"\\x{ord(ch):02x}")
+		else:
+			out.append(ch)
+	return "".join(out)
+
+
+def tsv_row(fields: list[str]) -> str:
+	return "\t".join(tsv_escape(f) for f in fields)
+
+
+def tsv_split_line(line: str) -> list[str]:
+	"""Split one TSV line into fields (handles tsv_escape escapes)."""
+	fields: list[str] = []
+	cur: list[str] = []
+	i = 0
+	ln = line.rstrip("\n\r")
+	while i < len(ln):
+		ch = ln[i]
+		if ch == "\t":
+			fields.append("".join(cur))
+			cur = []
+			i += 1
+			continue
+		if ch == "\\" and i + 1 < len(ln):
+			nxt = ln[i + 1]
+			if nxt == "\\":
+				cur.append("\\")
+				i += 2
+				continue
+			if nxt == "t":
+				cur.append("\t")
+				i += 2
+				continue
+			if nxt == "n":
+				cur.append("\n")
+				i += 2
+				continue
+			if nxt == "r":
+				cur.append("\r")
+				i += 2
+				continue
+			if nxt == "x" and i + 3 < len(ln):
+				cur.append(chr(int(ln[i + 2 : i + 4], 16)))
+				i += 4
+				continue
+		cur.append(ch)
+		i += 1
+	fields.append("".join(cur))
+	return fields
+
+
 def stable_id_from_row(row: dict[str, Any]) -> str:
 	for key in (
 		"criterion_id",

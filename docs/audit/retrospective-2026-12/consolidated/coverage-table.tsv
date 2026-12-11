@@ -1,9 +1,12 @@
 audit_wp	audit_gate	metric	expected	actual	source
+REA-WP-01	REA-G01	shard_denominator	9623	9623	manifest.coverage.list
 REA-WP-02	REA-G02	verdict_counts	-	VERIFIED_STATIC=82	manifest.coverage.verdict_counts
 REA-WP-03	REA-G03	stable_ids	303	303	manifest.coverage
 REA-WP-04	REA-G04	stable_ids	659	659	manifest.coverage
-REA-WP-06	REA-G06	evidence_rows	1214	1214	qa-receipt
-REA-WP-07	REA-G07	evidence_rows	1182	1182	qa-receipt
+REA-WP-05	REA-G05	category_breakdown	13774	COMMIT=3309;CUMULATIVE_EFFECT=261;L5_WP_IMPL=13;MERGE_PARENT_DIFF=301;PATH=9318;PRODUCT_PATH=199;R2_WP_IMPL=36;RENAMED=310;REVERTED=3;UNMERGED_CANDIDATE=24	manifest.coverage
+REA-WP-05	REA-G05	coverage_total	13774	13774	manifest.coverage_total
+REA-WP-06	REA-G06	unreconciled	-	-	manifest.coverage shape not handled
+REA-WP-07	REA-G07	unreconciled	-	-	manifest.coverage shape not handled
 REA-WP-08	REA-G08	criteria	115	115	manifest.coverage
 REA-WP-08	REA-G08	verdict_counts	-	FAIL=4;NOT_APPLICABLE=1;NOT_COMPARABLE=2;REA_VERIFIED_PASS=106;UNVERIFIED=2	manifest.coverage.verdict_counts
 REA-WP-09	REA-G09	scenarios	34	34	manifest.coverage

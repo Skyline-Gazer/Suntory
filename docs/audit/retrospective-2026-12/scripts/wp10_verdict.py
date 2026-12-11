@@ -1,0 +1,167 @@
+"""Upstream verdict vocabulary → WP-10 consolidation classes (read-only interpretation)."""
+from __future__ import annotations
+
+from typing import Any
+
+# Sources cited in report § Verdict vocabulary mapping.
+VERDICT_MAPPING_SOURCES: list[dict[str, str]] = [
+	{
+		"wp": "01",
+		"source": "docs/audit/retrospective-2026-12/wp-01/shards/SHARD-CONTRACT.md",
+		"field": "verdict",
+		"pass": "VERIFIED_STATIC, VERIFIED_RUNTIME",
+		"open": "UNVERIFIED, FAIL, NOT_APPLICABLE",
+	},
+	{
+		"wp": "02",
+		"source": "docs/audit/retrospective-2026-12/wp-02/shards/SHARD-CONTRACT.md (same verdict enum as G01)",
+		"field": "verdict",
+		"pass": "VERIFIED_STATIC",
+		"open": "(none in delivered evidence)",
+	},
+	{
+		"wp": "03",
+		"source": "docs/audit/retrospective-2026-12/wp-03/evidence.jsonl + shard handoff schema",
+		"field": "verification_status + disposition (no verdict column)",
+		"pass": "verification_status=VERIFIED and disposition=NO_FINDING",
+		"open": "disposition=FINDING or verification_status=UNVERIFIED",
+	},
+	{
+		"wp": "04",
+		"source": "docs/audit/retrospective-2026-12/wp-04/evidence.jsonl + wp-04/qa-receipt-v3.json limitations",
+		"field": "verification_status (no verdict column)",
+		"pass": "VERIFIED; planning_anchor UNVERIFIED on CROSS:G03-210-UNVERIFIED-PRESERVED (inherited G03, not WP-04 defect)",
+		"open": "UNVERIFIED (except preservation anchor above)",
+	},
+	{
+		"wp": "05",
+		"source": "docs/audit/retrospective-2026-12/wp-05/evidence.jsonl",
+		"field": "verdict",
+		"pass": "VERIFIED",
+		"open": "FINDING",
+	},
+	{
+		"wp": "06",
+		"source": "docs/audit/retrospective-2026-12/wp-06/evidence.jsonl",
+		"field": "verdict",
+		"pass": "VERIFIED",
+		"open": "FINDING",
+	},
+	{
+		"wp": "07",
+		"source": "docs/audit/retrospective-2026-12/wp-07/evidence.jsonl",
+		"field": "verdict",
+		"pass": "VERIFIED_STATIC, VERIFIED",
+		"open": "UNVERIFIED",
+	},
+	{
+		"wp": "08",
+		"source": "docs/audit/retrospective-2026-12/wp-08/evidence.jsonl",
+		"field": "verdict",
+		"pass": "REA_VERIFIED_PASS",
+		"open": "FAIL, UNVERIFIED, NOT_COMPARABLE, NOT_APPLICABLE",
+	},
+	{
+		"wp": "09",
+		"source": "docs/audit/retrospective-2026-12/wp-09/evidence.jsonl",
+		"field": "verdict",
+		"pass": "REA_VERIFIED_PASS",
+		"open": "UNVERIFIED, NOT_APPLICABLE",
+	},
+]
+
+PASS_VERDICTS_EXPLICIT = frozenset(
+	{
+		"PASS",
+		"REA_VERIFIED_PASS",
+		"VERIFIED",
+		"VERIFIED_STATIC",
+		"VERIFIED_RUNTIME",
+		"HISTORICAL_PASS",
+		"N/A_BY_DESIGN",
+		"SATISFIED",
+		"MAPPED",
+		"VERIFIED_AS_DISCLOSED_LIMITATION",
+	},
+)
+
+OPEN_FINDING_VERDICTS = frozenset(
+	{
+		"FINDING",
+		"UNVERIFIED",
+		"FAIL",
+		"NOT_APPLICABLE",
+		"NOT_COMPARABLE",
+	},
+)
+
+REMEDIATION_VERDICTS = frozenset(
+	{
+		"FINDING",
+		"UNVERIFIED",
+		"FAIL",
+		"NOT_COMPARABLE",
+	},
+)
+
+
+def effective_verdict(wp: str, row: dict[str, Any]) -> tuple[str, str]:
+	"""Return (display_verdict, classification) where classification is pass|open|schema_gap."""
+	raw = str(row.get("verdict") or "").strip()
+	if wp == "03":
+		vs = str(row.get("verification_status", "")).strip()
+		disp = str(row.get("disposition", "")).strip()
+		if disp == "NO_FINDING" and vs == "VERIFIED":
+			return ("VERIFIED:NO_FINDING", "pass")
+		if disp == "FINDING":
+			return ("FINDING", "open")
+		if vs == "UNVERIFIED":
+			return ("UNVERIFIED", "open")
+		if vs:
+			return (vs, "pass" if vs in PASS_VERDICTS_EXPLICIT else "open")
+		return ("", "schema_gap")
+	if wp == "04":
+		vs = str(row.get("verification_status", "")).strip()
+		sid = str(
+			row.get("stable_id") or row.get("criterion_id") or row.get("scenario_id") or "",
+		).strip()
+		vtype = str(row.get("verification_type", "")).strip()
+		if (
+			sid == "CROSS:G03-210-UNVERIFIED-PRESERVED"
+			or (vtype == "planning_anchor" and vs == "UNVERIFIED")
+		):
+			return ("PRESERVED_UNVERIFIED", "pass")
+		if not vs:
+			return ("", "schema_gap")
+		if vs in PASS_VERDICTS_EXPLICIT:
+			return (vs, "pass")
+		if vs in OPEN_FINDING_VERDICTS:
+			return (vs, "open")
+		return (vs, "open" if vs else "schema_gap")
+	if raw:
+		if raw in PASS_VERDICTS_EXPLICIT or raw.startswith("PASS"):
+			return (raw, "pass")
+		if raw in OPEN_FINDING_VERDICTS:
+			return (raw, "open")
+		return (raw, "open")
+	vs = str(row.get("verification_status", "")).strip()
+	if vs:
+		if vs in PASS_VERDICTS_EXPLICIT:
+			return (vs, "pass")
+		return (vs, "open")
+	return ("", "schema_gap")
+
+
+def is_remediation_row(wp: str, row: dict[str, Any]) -> bool:
+	v, cls = effective_verdict(wp, row)
+	return cls == "open" and v in REMEDIATION_VERDICTS
+
+
+def is_open_finding_row(wp: str, row: dict[str, Any]) -> bool:
+	v, cls = effective_verdict(wp, row)
+	return cls == "open" and v in OPEN_FINDING_VERDICTS
+
+
+def summarize_verdicts() -> dict[str, Any]:
+	"""Aggregate effective verdict counts per WP (streaming caller supplies rows)."""
+	return {}

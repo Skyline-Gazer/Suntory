@@ -19,14 +19,21 @@ from wp10_config import (  # noqa: E402
 	CONSOLIDATED_ARTIFACTS,
 	CUTOFF_UTC,
 	DELTA_SOURCES,
-	PASS_VERDICTS,
 	REPO_ROOT,
 	SOURCE_REPO,
 	UPSTREAM_EVIDENCE,
 	UPSTREAM_MANIFESTS,
 	WP10_REL,
 )
-from wp10_io import read_jsonl, sha256_file, stable_id_from_row, write_jsonl, write_text  # noqa: E402
+from wp10_io import read_jsonl, sha256_file, stable_id_from_row, tsv_row, write_jsonl, write_text  # noqa: E402
+from wp10_verdict import (  # noqa: E402
+	OPEN_FINDING_VERDICTS,
+	REMEDIATION_VERDICTS,
+	VERDICT_MAPPING_SOURCES,
+	effective_verdict,
+	is_open_finding_row,
+	is_remediation_row,
+)
 
 
 class ConsolidationError(Exception):
@@ -86,8 +93,13 @@ def merge_deltas(errors: list[str]) -> list[dict[str, Any]]:
 				if json.dumps(seen[did], sort_keys=True) != norm:
 					errors.append(f"conflicting delta_id {did} in {rel}")
 				continue
-			seen[did] = row
-			merged.append({**row, "_source": rel})
+			norm = dict(row)
+			if not norm.get("classification"):
+				norm["classification"] = norm.get("class") or norm.get("kind") or ""
+				if norm.get("class") or norm.get("kind"):
+					norm["_classification_source_field"] = "class" if norm.get("class") else "kind"
+			seen[did] = norm
+			merged.append({**norm, "_source": rel})
 	merged.sort(key=lambda r: str(r.get("delta_id", "")))
 	return merged
 
@@ -120,21 +132,10 @@ def build_criteria_index() -> list[str]:
 		verdict = str(row.get("verdict", ""))
 		vtype = str(row.get("verification_type", ""))
 		rel = f"wp-{wp}/evidence.jsonl"
-		lines.append(f"{sid}\t{wp_label}\t{gate}\t{eid}\t{verdict}\t{vtype}\t{rel}")
+		lines.append(tsv_row([sid, wp_label, gate, eid, verdict, vtype, rel]))
 	header, *body = lines
 	body.sort()
 	return [header, *body]
-
-
-def is_non_pass(verdict: str) -> bool:
-	v = (verdict or "").strip()
-	if not v:
-		return True
-	if v in PASS_VERDICTS:
-		return False
-	if v.startswith("PASS"):
-		return False
-	return True
 
 
 def build_findings_index() -> list[str]:
@@ -142,52 +143,123 @@ def build_findings_index() -> list[str]:
 		"finding_key\taudit_wp\taudit_gate\tupstream_evidence_id\tverdict\tseverity\tsummary",
 	]
 	for wp, row in iter_upstream_evidence():
-		verdict = str(row.get("verdict", ""))
-		if not is_non_pass(verdict):
+		if not is_open_finding_row(wp, row):
 			continue
+		display_verdict, _ = effective_verdict(wp, row)
 		sid = stable_id_from_row(row)
 		eid = row.get("evidence_id", "")
 		gate = row.get("audit_gate", f"REA-G{wp}")
 		wp_label = row.get("audit_wp", f"REA-WP-{wp}")
 		sev = str(row.get("severity", "") or row.get("disposition", "") or "")
-		summary = (
-			str(row.get("observed", "") or row.get("claim_quote", "") or row.get("expected", ""))[:200]
-		).replace("\t", " ")
+		summary = str(
+			row.get("observed", "") or row.get("claim_quote", "") or row.get("expected", ""),
+		)[:500]
 		key = sid or eid
-		lines.append(f"{key}\t{wp_label}\t{gate}\t{eid}\t{verdict}\t{sev}\t{summary}")
+		lines.append(tsv_row([key, wp_label, gate, eid, display_verdict, sev, summary]))
 	header, *body = lines
 	body.sort()
 	return [header, *body]
+
+
+def compute_verdict_stats() -> dict[str, Any]:
+	"""Effective-verdict distribution (criteria-index row count must reconcile)."""
+	per_wp: dict[str, dict[str, int]] = {}
+	total: dict[str, int] = {}
+	criteria_rows = 0
+	schema_gaps = 0
+	for wp, row in iter_upstream_evidence():
+		criteria_rows += 1
+		display, cls = effective_verdict(wp, row)
+		if cls == "schema_gap":
+			schema_gaps += 1
+			display = "SCHEMA_GAP"
+		bucket = per_wp.setdefault(wp, {})
+		bucket[display] = bucket.get(display, 0) + 1
+		total[display] = total.get(display, 0) + 1
+	return {
+		"criteria_rows": criteria_rows,
+		"schema_gap_rows": schema_gaps,
+		"per_wp": per_wp,
+		"total_by_verdict": dict(sorted(total.items())),
+	}
 
 
 def manifest_coverage_row(wp: str, manifest: dict[str, Any]) -> list[str]:
 	gate = manifest.get("audit_gate", f"REA-G{wp}")
 	wp_label = manifest.get("audit_wp", f"REA-WP-{wp}")
 	rows: list[str] = []
-	cov = manifest.get("coverage") or manifest.get("denominators")
-	if isinstance(cov, dict):
+	cov = manifest.get("coverage")
+	if isinstance(cov, list):
+		exp = sum(int(str(block.get("expected", 0))) for block in cov)
+		comp = sum(int(str(block.get("completed", 0))) for block in cov)
+		rows.append(
+			tsv_row([wp_label, gate, "shard_denominator", str(exp), str(comp), "manifest.coverage.list"]),
+		)
+	elif isinstance(cov, dict) and wp == "05" and "COMMIT" in cov:
+		total = int(manifest.get("coverage_total", sum(v for v in cov.values() if isinstance(v, int))))
+		rows.append(
+			tsv_row([wp_label, gate, "coverage_total", str(total), str(total), "manifest.coverage_total"]),
+		)
+		parts = ";".join(f"{k}={v}" for k, v in sorted(cov.items()))
+		rows.append(
+			tsv_row([wp_label, gate, "category_breakdown", str(total), parts, "manifest.coverage"]),
+		)
+	elif isinstance(cov, dict):
 		if "completed_stable_ids" in cov and "expected_stable_ids" in cov:
 			rows.append(
-				f"{wp_label}\t{gate}\tstable_ids\t{cov['expected_stable_ids']}\t{cov['completed_stable_ids']}\tmanifest.coverage",
+				tsv_row(
+					[
+						wp_label,
+						gate,
+						"stable_ids",
+						str(cov["expected_stable_ids"]),
+						str(cov["completed_stable_ids"]),
+						"manifest.coverage",
+					],
+				),
 			)
 		if "criteria_total" in cov:
 			rows.append(
-				f"{wp_label}\t{gate}\tcriteria\t{cov['criteria_total']}\t{cov.get('criteria_dispositioned', cov['criteria_total'])}\tmanifest.coverage",
+				tsv_row(
+					[
+						wp_label,
+						gate,
+						"criteria",
+						str(cov["criteria_total"]),
+						str(cov.get("criteria_dispositioned", cov["criteria_total"])),
+						"manifest.coverage",
+					],
+				),
 			)
 		if "scenarios_total" in cov:
 			rows.append(
-				f"{wp_label}\t{gate}\tscenarios\t{cov['scenarios_total']}\t{cov.get('scenarios_dispositioned', cov['scenarios_total'])}\tmanifest.coverage",
+				tsv_row(
+					[
+						wp_label,
+						gate,
+						"scenarios",
+						str(cov["scenarios_total"]),
+						str(cov.get("scenarios_dispositioned", cov["scenarios_total"])),
+						"manifest.coverage",
+					],
+				),
 			)
-		if wp == "01" and "TOTAL_COVERAGE_ROWS" in (manifest.get("denominators") or {}):
-			d = manifest["denominators"]["TOTAL_COVERAGE_ROWS"]
-			rows.append(f"{wp_label}\t{gate}\tassigned_ids\t10017\t10017\tmanifest.denominators.TOTAL_COVERAGE_ROWS")
 		if "verdict_counts" in cov:
-			parts = [f"{k}={v}" for k, v in sorted(cov["verdict_counts"].items())]
-			rows.append(f"{wp_label}\t{gate}\tverdict_counts\t-\t{';'.join(parts)}\tmanifest.coverage.verdict_counts")
-	if wp == "06":
-		rows.append(f"{wp_label}\t{gate}\tevidence_rows\t1214\t1214\tqa-receipt")
-	if wp == "07":
-		rows.append(f"{wp_label}\t{gate}\tevidence_rows\t1182\t1182\tqa-receipt")
+			parts = ";".join(f"{k}={v}" for k, v in sorted(cov["verdict_counts"].items()))
+			rows.append(tsv_row([wp_label, gate, "verdict_counts", "-", parts, "manifest.coverage.verdict_counts"]))
+	if not rows:
+		rows.append(
+			tsv_row(
+				[
+					wp_label,
+					gate,
+					"unreconciled",
+					"-",
+					"-",
+					"manifest.coverage shape not handled",
+				],
+			),
+		)
 	return rows
 
 
@@ -281,40 +353,52 @@ def root_cause_class(verdict: str, gate: str) -> str:
 	return "gate_gap"
 
 
-def build_remediation(findings_body: list[str]) -> str:
+def build_remediation() -> tuple[str, dict[str, int]]:
+	by_class: dict[str, int] = {v: 0 for v in sorted(REMEDIATION_VERDICTS)}
+	count = 0
+	entries: list[str] = []
+	for wp, row in iter_upstream_evidence():
+		if not is_remediation_row(wp, row):
+			continue
+		display_verdict, _ = effective_verdict(wp, row)
+		by_class[display_verdict] = by_class.get(display_verdict, 0) + 1
+		count += 1
+		sid = stable_id_from_row(row)
+		eid = row.get("evidence_id", "")
+		gate = row.get("audit_gate", f"REA-G{wp}")
+		wp_label = row.get("audit_wp", f"REA-WP-{wp}")
+		summary = str(
+			row.get("observed", "") or row.get("claim_quote", "") or row.get("expected", ""),
+		).replace("\n", " ")[:300]
+		rcc = root_cause_class(display_verdict, gate)
+		entries.append(
+			"\n".join(
+				[
+					f"## FIND-{count:04d}: {sid or eid}",
+					"",
+					f"- Finding: {summary}",
+					f"- Upstream evidence: `{eid}` ({wp_label} / {gate})",
+					f"- Verdict: {display_verdict}",
+					f"- Root-cause class (OD-09): {rcc}",
+					f"- Responsible owner: product maintainer (post-audit remediation WP)",
+					f"- Acceptance evidence: independent re-run of responsible gate criterion with REA_VERIFIED_PASS or documented UNVERIFIED limitation",
+					"",
+				],
+			),
+		)
+	class_line = ", ".join(f"{k}={v}" for k, v in sorted(by_class.items()) if v)
 	lines = [
 		"# REA-WP-10 remediation plan",
 		"",
-		f"Generated from consolidated findings. Baseline B=`{BASELINE_B}`, cutoff `{CUTOFF_UTC}`.",
+		f"Generated from consolidated open findings (FAIL, UNVERIFIED, NOT_COMPARABLE, FINDING). Baseline B=`{BASELINE_B}`, cutoff `{CUTOFF_UTC}`.",
 		"Product repairs are out of scope for the audit campaign (REA-OD-09).",
 		"",
+		f"Open remediation entries: **{count}** ({class_line}).",
+		f"Disposition-only rows (e.g. NOT_APPLICABLE) are recorded in `consolidated/findings-index.tsv` but not listed here.",
+		"",
+		*entries,
 	]
-	count = 0
-	for ln in findings_body:
-		if not ln or ln.startswith("finding_key"):
-			continue
-		parts = ln.split("\t")
-		if len(parts) < 7:
-			continue
-		count += 1
-		key, wp, gate, eid, verdict, sev, summary = parts[:7]
-		rcc = root_cause_class(verdict, gate)
-		lines.extend(
-			[
-				f"## FIND-{count:04d}: {key}",
-				"",
-				f"- Finding: {summary}",
-				f"- Upstream evidence: `{eid}` ({wp} / {gate})",
-				f"- Severity: {sev or 'see upstream row'}",
-				f"- Verdict: {verdict}",
-				f"- Root-cause class (OD-09): {rcc}",
-				f"- Responsible owner: product maintainer (post-audit remediation WP)",
-				f"- Acceptance evidence: independent re-run of responsible gate criterion with REA_VERIFIED_PASS or documented UNVERIFIED limitation",
-				"",
-			],
-		)
-	lines.insert(4, f"Open finding entries: **{count}** (non-PASS consolidated rows).")
-	return "\n".join(lines) + "\n"
+	return "\n".join(lines) + "\n", by_class
 
 
 def build_readme(gate_rows: list[dict[str, Any]], seal_path: str) -> str:
@@ -327,9 +411,8 @@ def build_readme(gate_rows: list[dict[str, Any]], seal_path: str) -> str:
 		"## Reproduce consolidation",
 		"",
 		"```bash",
-		f"cd {REPO_ROOT}",
 		"python3 docs/audit/retrospective-2026-12/scripts/consolidate_all.py",
-		"python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py",
+		"python3 docs/audit/retrospective-2026-12/scripts/validate_wp10.py --require-handoff",
 		"```",
 		"",
 		"## Accepted upstream QA receipts",
@@ -362,11 +445,16 @@ def build_readme(gate_rows: list[dict[str, Any]], seal_path: str) -> str:
 	return "\n".join(lines) + "\n"
 
 
+def _one_line(text: str, limit: int = 160) -> str:
+	return " ".join(text.split())[:limit]
+
+
 def build_report(
 	errors: list[str],
 	partition: dict[str, Any],
 	gate_rows: list[dict[str, Any]],
-	findings_count: int,
+	stats: dict[str, Any],
+	coverage_lines: list[str],
 ) -> str:
 	status = "STOP" if errors else "CONSOLIDATION_COMPLETE"
 	lines = [
@@ -377,43 +465,135 @@ def build_report(
 		f"**Cutoff:** `{CUTOFF_UTC}`",
 		f"**Admission tip:** `{ADMISSION_TIP}`",
 		"",
-		"## Gate verdict distribution",
+		"## 1. Accepted gate receipts",
 		"",
 	]
 	for g in gate_rows:
-		lim = len(g.get("limitations") or [])
-		lines.append(f"- {g['audit_gate']}: {g['verdict']} ({lim} limitation entries in receipt)")
+		lims = g.get("limitations") or []
+		lines.append(
+			f"- **{g['audit_gate']}** ({g['audit_wp']}): {g['verdict']}; receipt `{g['qa_receipt_path']}` @ `{g['qa_receipt_commit']}`; {len(lims)} limitation entries.",
+		)
+		if lims:
+			for lim in lims[:3]:
+				if isinstance(lim, dict):
+					lines.append(f"  - {lim.get('id', '')}: {lim.get('summary', lim)}")
+	lines.extend(["", "## 2. Per work package coverage reconciliation", ""])
+	wps_in_table: set[str] = set()
+	for ln in coverage_lines[1:]:
+		parts = ln.split("\t")
+		if parts:
+			wps_in_table.add(parts[0])
+			lines.append(f"- {ln.replace(chr(9), ' | ')}")
+	for n in range(1, 10):
+		label = f"REA-WP-{n:02d}"
+		if label not in wps_in_table:
+			lines.append(f"- {label}: **not present** in coverage table (reconciliation defect).")
 	lines.extend(
 		[
 			"",
-			"## Coverage reconciliation",
+			f"- G08 runtime criteria ids: {partition['g08_ids']}; G09 scenario ids: {partition['g09_ids']}; overlap: {partition['overlap_count']}.",
 			"",
-			f"- G08 runtime criteria ids in evidence: {partition['g08_ids']}",
-			f"- G09 scenario ids in evidence: {partition['g09_ids']}",
-			f"- Cross-partition overlap count: {partition['overlap_count']} (must be 0)",
-			"- Per-gate coverage metrics: see `consolidated/coverage-table.tsv`",
+			"## 3. Verdict vocabulary mapping (sources)",
 			"",
-			"## Non-PASS rows",
+		],
+	)
+	for src in VERDICT_MAPPING_SOURCES:
+		lines.append(
+			f"- WP-{src['wp']}: field `{src['field']}`; pass=[{src['pass']}]; open=[{src['open']}]; source `{src['source']}`.",
+		)
+	lines.extend(["", "## 4. Verdict distribution (reconciles to criteria index)", ""])
+	lines.append(f"- Criteria-index rows: **{stats['criteria_rows']}**.")
+	lines.append(f"- Schema gaps (no verdict/status): **{stats['schema_gap_rows']}**.")
+	for wp in sorted(stats["per_wp"]):
+		parts = ", ".join(f"{k}={v}" for k, v in sorted(stats["per_wp"][wp].items()))
+		lines.append(f"- WP-{wp}: {parts}")
+	total_open = sum(stats["open_counts_by_verdict"].values())
+	lines.append(
+		f"- Open finding index population: **{total_open}** ({', '.join(f'{k}={v}' for k, v in sorted(stats['open_counts_by_verdict'].items()))}).",
+	)
+	lines.extend(["", "## 5. FAIL / UNVERIFIED / NOT_COMPARABLE rows", ""])
+	for row in stats["highlight_rows"]:
+		lines.append(
+			f"- `{row['id']}` **{row['verdict']}** ({row['wp']}): {row['summary']} — evidence `{row['evidence_id']}`.",
+		)
+	lines.extend(["", "## 6. Root-cause classes (OD-09)", ""])
+	for rcc, cnt in sorted(stats["root_cause_counts"].items()):
+		lines.append(f"- {rcc}: {cnt}")
+	lines.extend(
+		[
 			"",
-			f"Consolidated non-PASS finding rows: **{findings_count}** (`consolidated/findings-index.tsv`).",
+			"## 7. Remediation summary",
 			"",
-			"## Audit-only diff",
+			f"- Remediation-plan entries: **{stats['remediation_count']}** ({', '.join(f'{k}={v}' for k, v in sorted(stats['remediation_by_class'].items()) if v)}).",
+			"- Full entries: `remediation-plan.md`.",
 			"",
-			 f"`git diff --name-only {BASELINE_B} HEAD` contains only `{AUDIT_REL}/` paths (verified at consolidation).",
+			"## 8. Isolation and audit-only diff",
 			"",
-			"## Post-cutoff inventory",
+			f"- `git diff --name-only {BASELINE_B} {ADMISSION_TIP}`: audit-tree-only (pre-WP-10 producer scope).",
+			f"- Producer adds only under `{AUDIT_REL}/`.",
 			"",
-			"Metadata-only entries in `post-cutoff-delta-register.jsonl` (no implementation/test inspection).",
+			"## 9. Post-cutoff metadata inventory",
+			"",
+			f"- Post-cutoff register rows: **{stats['post_cutoff_rows']}** (metadata only; WP-01 `dispatch/post-cutoff-delta.jsonl` seed).",
+			"- Authoritative post-cutoff product deltas: `post-cutoff-delta-register.jsonl`. In-cutoff reconciliations that mention post-cutoff work also appear in `delta-register.jsonl` with classification POST_CUTOFF.",
+			"",
+			"## 10. Not verified / limitations",
+			"",
+			f"- Gate receipts are PASS_WITH_LIMITATIONS; see §1 limitation bullets and upstream `qa-receipt.json` files.",
+			f"- Open UNVERIFIED rows in findings index: **{stats['open_counts_by_verdict'].get('UNVERIFIED', 0)}**.",
 			"",
 		],
 	)
 	if errors:
-		lines.append("## Consolidation STOP / rejection findings")
-		lines.append("")
+		lines.extend(["## Consolidation STOP / rejection findings", ""])
 		for e in errors:
 			lines.append(f"- {e}")
 		lines.append("")
 	return "\n".join(lines) + "\n"
+
+
+def build_report_stats(
+	findings_line_count: int,
+	remediation_by_class: dict[str, int],
+	remediation_count: int,
+	post_cutoff_rows: int,
+) -> dict[str, Any]:
+	vstats = compute_verdict_stats()
+	open_counts: dict[str, int] = {v: 0 for v in sorted(OPEN_FINDING_VERDICTS)}
+	root_cause_counts: dict[str, int] = {}
+	highlight_rows: list[dict[str, str]] = []
+	for wp, row in iter_upstream_evidence():
+		if not is_open_finding_row(wp, row):
+			continue
+		display, _ = effective_verdict(wp, row)
+		open_counts[display] = open_counts.get(display, 0) + 1
+		if display in ("FAIL", "UNVERIFIED", "NOT_COMPARABLE"):
+			gate = row.get("audit_gate", f"REA-G{wp}")
+			root_cause_counts[root_cause_class(display, gate)] = (
+				root_cause_counts.get(root_cause_class(display, gate), 0) + 1
+			)
+			highlight_rows.append(
+				{
+					"id": stable_id_from_row(row) or row.get("evidence_id", ""),
+					"verdict": display,
+					"wp": f"REA-WP-{wp}",
+					"evidence_id": str(row.get("evidence_id", "")),
+					"summary": _one_line(
+						str(row.get("observed", "") or row.get("claim_quote", "") or row.get("expected", "")),
+					),
+				},
+			)
+	highlight_rows.sort(key=lambda r: (r["wp"], r["id"]))
+	return {
+		**vstats,
+		"open_finding_rows": findings_line_count,
+		"open_counts_by_verdict": open_counts,
+		"remediation_count": remediation_count,
+		"remediation_by_class": remediation_by_class,
+		"root_cause_counts": root_cause_counts,
+		"highlight_rows": highlight_rows,
+		"post_cutoff_rows": post_cutoff_rows,
+	}
 
 
 def build_wp10_evidence(
@@ -511,7 +691,9 @@ def main() -> int:
 	gate_tsv = ["gate\twp\treceipt_path\treceipt_commit\tverdict"]
 	for g in sorted(gate_rows, key=lambda x: x["audit_wp"]):
 		gate_tsv.append(
-			f"{g['audit_gate']}\t{g['audit_wp']}\t{g['qa_receipt_path']}\t{g['qa_receipt_commit']}\t{g['verdict']}",
+			tsv_row(
+				[g["audit_gate"], g["audit_wp"], g["qa_receipt_path"], g["qa_receipt_commit"], g["verdict"]],
+			),
 		)
 
 	os.makedirs(os.path.join(AUDIT_ROOT, "consolidated"), exist_ok=True)
@@ -522,9 +704,12 @@ def main() -> int:
 	write_jsonl(os.path.join(AUDIT_ROOT, "delta-register.jsonl"), deltas)
 	write_jsonl(os.path.join(AUDIT_ROOT, "post-cutoff-delta-register.jsonl"), post_cutoff)
 
-	remediation = build_remediation(findings_lines[1:])
-	write_text(os.path.join(AUDIT_ROOT, "remediation-plan.md"), remediation)
-	write_text(os.path.join(AUDIT_ROOT, "report.md"), build_report(errors, partition, gate_rows, findings_count))
+	remediation_md, remediation_by_class = build_remediation()
+	remediation_count = sum(remediation_by_class.values())
+	stats = build_report_stats(findings_count, remediation_by_class, remediation_count, len(post_cutoff))
+	write_text(os.path.join(AUDIT_ROOT, "remediation-plan.md"), remediation_md)
+	report_md = build_report(errors, partition, gate_rows, stats, coverage_lines)
+	write_text(os.path.join(AUDIT_ROOT, "report.md"), report_md)
 
 	artifact_digests: dict[str, str] = {}
 	for rel in CONSOLIDATED_ARTIFACTS:
@@ -570,13 +755,16 @@ def main() -> int:
 		],
 		"coverage": {
 			"upstream_gates": 9,
-			"non_pass_findings": findings_count,
+			"open_finding_rows": findings_count,
+			"remediation_rows": remediation_count,
+			"criteria_rows": stats["criteria_rows"],
+			"schema_gap_rows": stats["schema_gap_rows"],
 			"delta_rows": len(deltas),
 			"post_cutoff_rows": len(post_cutoff),
 		},
+		"verdict_mapping_sources": VERDICT_MAPPING_SOURCES,
 	}
-	wp10_report = build_report(errors, partition, gate_rows, findings_count)
-	write_text(os.path.join(AUDIT_ROOT, "wp-10/report.md"), wp10_report)
+	write_text(os.path.join(AUDIT_ROOT, "wp-10/report.md"), report_md)
 	manifest["artifacts"] = [
 		{"path": "evidence.jsonl", "sha256": ev_sha},
 		{"path": "report.md", "sha256": sha256_file(os.path.join(AUDIT_ROOT, "wp-10/report.md"))},

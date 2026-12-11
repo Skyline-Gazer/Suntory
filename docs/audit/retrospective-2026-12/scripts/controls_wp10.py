@@ -62,6 +62,7 @@ def main() -> int:
 				"control": "remove_findings_row",
 				"fired": not r1["ok"],
 				"failed_checks": [f["check"] for f in r1["failures"]],
+				"expect_check": "open_finding_rows_reconciles",
 			},
 		)
 
@@ -80,6 +81,40 @@ def main() -> int:
 				"control": "corrupt_cross_wp_receipt_path",
 				"fired": not r2["ok"],
 				"failed_checks": [f["check"] for f in r2["failures"]],
+			},
+		)
+
+		work3 = os.path.join(td, "w3")
+		shutil.copytree(AUDIT_ROOT, work3)
+		fpath3 = os.path.join(work3, "consolidated/findings-index.tsv")
+		lines3 = open(fpath3, encoding="utf-8").readlines()
+		if len(lines3) > 1:
+			parts = lines3[1].split("\t")
+			if len(parts) >= 7:
+				parts[6] = parts[6].rstrip("\n") + "\nembedded newline"
+				lines3[1] = "\t".join(parts) + "\n"
+				open(fpath3, "w", encoding="utf-8").writelines(lines3)
+		r3 = validate_tree(work3, args.git_commit, require_handoff=False)
+		results.append(
+			{
+				"control": "findings_tsv_raw_newline",
+				"fired": not r3["ok"],
+				"failed_checks": [f["check"] for f in r3["failures"]],
+			},
+		)
+
+		work4 = os.path.join(td, "w4")
+		shutil.copytree(AUDIT_ROOT, work4)
+		cov4 = os.path.join(work4, "consolidated/coverage-table.tsv")
+		clines = open(cov4, encoding="utf-8").readlines()
+		clines = [clines[0]] + [ln for ln in clines[1:] if not ln.startswith("REA-WP-01\t")]
+		open(cov4, "w", encoding="utf-8").writelines(clines)
+		r4 = validate_tree(work4, args.git_commit, require_handoff=False)
+		results.append(
+			{
+				"control": "remove_coverage_wp01",
+				"fired": not r4["ok"],
+				"failed_checks": [f["check"] for f in r4["failures"]],
 			},
 		)
 

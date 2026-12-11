@@ -1,6 +1,26 @@
 {
   "checks": [
     {
+      "check": "tsv_field_count:consolidated/criteria-evidence-index.tsv",
+      "ok": true,
+      "message": "7"
+    },
+    {
+      "check": "tsv_field_count:consolidated/findings-index.tsv",
+      "ok": true,
+      "message": "7"
+    },
+    {
+      "check": "tsv_field_count:consolidated/coverage-table.tsv",
+      "ok": true,
+      "message": "6"
+    },
+    {
+      "check": "tsv_field_count:consolidated/gate-index.tsv",
+      "ok": true,
+      "message": "5"
+    },
+    {
       "check": "findings_index_present",
       "ok": true,
       "message": ""
@@ -11,14 +31,19 @@
       "message": ""
     },
     {
+      "check": "coverage_nine_wps",
+      "ok": true,
+      "message": "9"
+    },
+    {
       "check": "delta_unique_ids",
       "ok": true,
       "message": "18"
     },
     {
-      "check": "findings_count_reconciles",
+      "check": "open_finding_rows_reconciles",
       "ok": true,
-      "message": "14746"
+      "message": "2970"
     },
     {
       "check": "gate_index_nine_rows",
@@ -39,16 +64,6 @@
       "check": "wp10_handoff_blobs",
       "ok": true,
       "message": ""
-    },
-    {
-      "check": "handoff_digest_binding",
-      "ok": true,
-      "message": "manifest_sha256"
-    },
-    {
-      "check": "handoff_digest_binding",
-      "ok": true,
-      "message": "evidence_sha256"
     },
     {
       "check": "audit_only_diff",
