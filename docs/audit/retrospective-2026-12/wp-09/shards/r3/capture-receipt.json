@@ -1,0 +1,901 @@
+{
+  "freeze": "3a7271a2eae16392b606fef8dc5519a807695485",
+  "command": [
+    "python3",
+    "docs/audit/retrospective-2026-12/wp-09/scripts/capture_r3.py",
+    "/home/ian/workspace/rea/wp09-r3.k3fYQb",
+    "--candidate",
+    "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test"
+  ],
+  "tools": {
+    "node": "v24.22.3",
+    "pnpm": "12.23.0",
+    "playwright": "1.65.2",
+    "python": "Python 3.14.4"
+  },
+  "fixture_inputs": {
+    "baseline": {
+      "dist": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly/dist",
+      "head": "5de25c40cf3778451107dd2508e869536dac27ad",
+      "lockfile_sha256": "1af9b541bf153daeab0daa0f2478376292988be9da73119e1d0cbff7bc3e049f",
+      "index_sha256": "62b3bb760a15b295e853d1617bad4c5a7437eeb36f576586770b759e992c78be"
+    },
+    "candidate": {
+      "dist": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test/dist",
+      "head": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+      "lockfile_sha256": "9f6c6de8d1cfabf937671c01714e86956eb57ef5051e5908c7d5515e7c59367c",
+      "index_sha256": "6bd2c7b890d8fd0fa17b36c5a86304efa541a96f3d50d5005750ec3039fb44a4"
+    }
+  },
+  "network": "Playwright routes only the current loopback fixture, plus local data/blob",
+  "test_worktree_checks": {
+    "baseline": [
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "cat-file",
+          "-e",
+          "5de25c40cf3778451107dd2508e869536dac27ad^{commit}"
+        ],
+        "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+        "exit_code": 0,
+        "stdout": "5de25c40cf3778451107dd2508e869536dac27ad\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+        "exit_code": 0,
+        "stdout": "4ce31633c954ea22efddfa1913cc225bfae71acb\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--stat",
+          "5de25c40cf3778451107dd2508e869536dac27ad",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--name-status",
+          "5de25c40cf3778451107dd2508e869536dac27ad",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code",
+          "5de25c40cf3778451107dd2508e869536dac27ad",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--cached",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "status",
+          "--porcelain=v1",
+          "--untracked-files=all"
+        ],
+        "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "clean",
+          "-ndx"
+        ],
+        "cwd": "/home/ian/workspace/rea/rea-wp-02-scratch/rea-wp-02-test-firefly",
+        "exit_code": 0,
+        "stdout": "Would remove .astro/\nWould remove dist/\nWould remove node_modules/\n",
+        "stderr": ""
+      }
+    ],
+    "candidate": [
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "cat-file",
+          "-e",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd^{commit}"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test",
+        "exit_code": 0,
+        "stdout": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test",
+        "exit_code": 0,
+        "stdout": "9a91e06e1928f55a2088b42f379e4abb22a133a6\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--stat",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--name-status",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--cached",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "status",
+          "--porcelain=v1",
+          "--untracked-files=all"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "clean",
+          "-ndx"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-test",
+        "exit_code": 0,
+        "stdout": "Would remove .astro/\nWould remove dist/\nWould remove node_modules/\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "source_before": {
+    "baseline": [
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "cat-file",
+          "-e",
+          "5de25c40cf3778451107dd2508e869536dac27ad^{commit}"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "5de25c40cf3778451107dd2508e869536dac27ad\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "4ce31633c954ea22efddfa1913cc225bfae71acb\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--stat",
+          "5de25c40cf3778451107dd2508e869536dac27ad",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--name-status",
+          "5de25c40cf3778451107dd2508e869536dac27ad",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code",
+          "5de25c40cf3778451107dd2508e869536dac27ad",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--cached",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "status",
+          "--porcelain=v1",
+          "--untracked-files=all"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "clean",
+          "-ndx"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "permission_test": "open pinned package.json for append",
+        "observed": "PermissionError"
+      }
+    ],
+    "candidate": [
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "cat-file",
+          "-e",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd^{commit}"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "9a91e06e1928f55a2088b42f379e4abb22a133a6\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--stat",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--name-status",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--cached",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "status",
+          "--porcelain=v1",
+          "--untracked-files=all"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "clean",
+          "-ndx"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "permission_test": "open pinned package.json for append",
+        "observed": "PermissionError"
+      }
+    ]
+  },
+  "source_after": {
+    "baseline": [
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "cat-file",
+          "-e",
+          "5de25c40cf3778451107dd2508e869536dac27ad^{commit}"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "5de25c40cf3778451107dd2508e869536dac27ad\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "4ce31633c954ea22efddfa1913cc225bfae71acb\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--stat",
+          "5de25c40cf3778451107dd2508e869536dac27ad",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--name-status",
+          "5de25c40cf3778451107dd2508e869536dac27ad",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code",
+          "5de25c40cf3778451107dd2508e869536dac27ad",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--cached",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "status",
+          "--porcelain=v1",
+          "--untracked-files=all"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "clean",
+          "-ndx"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-baseline",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "permission_test": "open pinned package.json for append",
+        "observed": "PermissionError"
+      }
+    ],
+    "candidate": [
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "cat-file",
+          "-e",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd^{commit}"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "9a91e06e1928f55a2088b42f379e4abb22a133a6\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--stat",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--name-status",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code",
+          "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+          "HEAD"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "diff",
+          "--cached",
+          "--exit-code"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "status",
+          "--porcelain=v1",
+          "--untracked-files=all"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "env",
+          "GIT_OPTIONAL_LOCKS=0",
+          "git",
+          "clean",
+          "-ndx"
+        ],
+        "cwd": "/home/ian/workspace/rea/wp09-r3.k3fYQb/rea-wp-09-source-candidate",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "permission_test": "open pinned package.json for append",
+        "observed": "PermissionError"
+      }
+    ]
+  },
+  "baseline_reuse": "G02 pinned Firefly preview dist; existing dependencies and build reused",
+  "candidate_build": "CI=1 ASTRO_BASE=/ SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z pnpm build"
+}

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "git",
+    "ls-tree",
+    "-r",
+    "--name-only",
+    "5de25c40cf3778451107dd2508e869536dac27ad",
+    "src"
+  ],
+  "cwd": "/home/ian/orca/workspaces/Suntory/rea-wp09-audit",
+  "exit_code": 0,
+  "stderr": "",
+  "matches": [
+    "src/components/features/MusicManager.astro",
+    "src/components/features/MusicPlayer.astro",
+    "src/components/features/MusicPlayerView.astro",
+    "src/components/widget/Music.astro",
+    "src/config/musicConfig.ts",
+    "src/types/musicConfig.ts"
+  ],
+  "source_commit": "5de25c40cf3778451107dd2508e869536dac27ad",
+  "scenario_id": "G09:D1:0008",
+  "toolchain": {
+    "node": "v24.22.3",
+    "pnpm": "12.23.0",
+    "playwright": "1.65.2",
+    "python": "Python 3.14.4"
+  }
+}
