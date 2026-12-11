@@ -65,22 +65,92 @@ def anchors_from_grep_hits(hits: list[str]) -> tuple[str, str]:
 	return path, f"{lines[0]}-{lines[-1]}" if lines[-1] != lines[0] else str(lines[0])
 
 
-def hint_to_product_path(hint: str) -> str:
+def hint_to_product_path(hint: str, feature_id: str = "") -> str:
 	anchor = hint.split(";")[0].split(":")[0].strip()
-	if not anchor or "*" in anchor or "页面" in anchor:
+	if not anchor:
 		return ""
+	if feature_id == "F-47":
+		return "src/pages/categories/index.astro"
+	if feature_id == "F-51":
+		return "src/pages/projects/index.astro"
 	if anchor in ("astro.config.mjs", "package.json"):
 		return anchor
 	if anchor.startswith(("src/", "scripts/")):
 		return anchor
-	if "/" not in anchor and anchor.endswith((".ts", ".js", ".mjs", ".astro", ".svelte", ".html")):
+	if anchor.startswith(("posts/", "api/", "projects/")):
+		cand = f"src/pages/{anchor}"
+		if product_path_exists(cand):
+			return cand
+	if "页面" in anchor:
+		return ""
+	if "*" in anchor:
+		from pathlib import Path
+
+		root = Path(PRODUCT_SOURCE)
+		glob_anchor = anchor.replace("*", "")
+		for base in ("src/pages", "src"):
+			matches = sorted(root.glob(f"{base}/**/*{glob_anchor}*"))
+			if matches:
+				return str(matches[0].relative_to(root)).replace("\\", "/")
+		return ""
+	if anchor.endswith((".ts", ".js", ".mjs", ".astro", ".svelte", ".html")):
 		from pathlib import Path
 
 		root = Path(PRODUCT_SOURCE)
 		matches = sorted(root.rglob(anchor))
 		if matches:
 			return str(matches[0].relative_to(root)).replace("\\", "/")
+		cand = f"src/pages/{anchor}"
+		if product_path_exists(cand):
+			return cand
 	return ""
+
+
+def keep_anchor_paths(feature_id: str, hint: str) -> list[str]:
+	if feature_id == "F-47":
+		return [
+			"src/pages/categories/index.astro",
+			"src/pages/tags/index.astro",
+			"src/pages/series/index.astro",
+		]
+	if feature_id == "F-51":
+		return [
+			"src/pages/projects/index.astro",
+			"src/pages/projects/[slug].astro",
+		]
+	primary = hint_to_product_path(hint, feature_id)
+	return [primary] if primary else []
+
+
+def wp08_blob_exists(git_commit: str, rel_under_wp08: str) -> bool:
+	from wp08_config import REPO_ROOT, WP08_REL
+
+	try:
+		subprocess.check_call(
+			[
+				"git",
+				"-C",
+				REPO_ROOT,
+				"cat-file",
+				"-e",
+				f"{git_commit}:{WP08_REL}/{rel_under_wp08}",
+			],
+			stdout=subprocess.DEVNULL,
+			stderr=subprocess.DEVNULL,
+		)
+		return True
+	except subprocess.CalledProcessError:
+		return False
+
+
+def wp08_blob_sha256(git_commit: str, rel_under_wp08: str) -> str:
+	from wp08_config import REPO_ROOT, WP08_REL
+
+	blob = subprocess.check_output(
+		["git", "-C", REPO_ROOT, "show", f"{git_commit}:{WP08_REL}/{rel_under_wp08}"],
+		stderr=subprocess.DEVNULL,
+	)
+	return hashlib.sha256(normalise_crlf(blob)).hexdigest()
 
 
 def execution_fields(

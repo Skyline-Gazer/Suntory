@@ -19,6 +19,7 @@ from wp08_anchors import (  # noqa: E402
 	attach_grep_anchors,
 	execution_fields,
 	hint_to_product_path,
+	keep_anchor_paths,
 )
 from wp08_build import (  # noqa: E402
 	collect_dist_metrics,
@@ -203,7 +204,7 @@ def demo_identity_lines() -> tuple[str, str, str]:
 def disposition_func(fid: str, decision: str) -> tuple[str, str, str, str, str]:
 	reg = {r["feature_id"]: r for r in csv.DictReader(open(WP02_REGISTER, encoding="utf-8"), delimiter="\t")}
 	hint = reg.get(fid, {}).get("code_anchor_hint", "")
-	prod_path = hint_to_product_path(hint)
+	prod_path = hint_to_product_path(hint, fid)
 	if decision == "REMOVE":
 		if fid == "F-48":
 			obs, ver, ep, lr = check_dynamic_removed()
@@ -220,20 +221,36 @@ def disposition_func(fid: str, decision: str) -> tuple[str, str, str, str, str]:
 		)
 	if decision == "DOC_ONLY":
 		return ("DOC_ONLY no product axis", "no runtime axis", "NOT_APPLICABLE", "", "")
-	anchor = hint.split(";")[0].split(":")[0].strip()
-	ok = tree_has(prod_path) if prod_path else (tree_has(anchor) if "/" in anchor else bool(anchor))
-	ep = prod_path or (anchor if "/" in anchor and tree_has(anchor) else "")
+	paths = keep_anchor_paths(fid, hint)
+	if not paths and not prod_path:
+		anchor = hint.split(";")[0].split(":")[0].strip()
+		return (
+			f"{decision} retained at B",
+			f"anchor_lookup_failed hint={anchor!r}; register_hint={hint!r}",
+			"AUDIT_OMISSION",
+			"",
+			"",
+		)
+	if paths:
+		present = all(tree_has(p) for p in paths)
+		ep = paths[0]
+		obs = f"resolved_paths={paths}; all_present={present}"
+	else:
+		ep = prod_path
+		present = tree_has(ep)
+		obs = f"anchor={ep}; present={present}"
 	lr = ""
 	if ep and tree_has(ep):
 		from wp08_anchors import file_line_count
 
 		lr = f"1-{max(1, file_line_count(ep))}"
+	ver = "REA_VERIFIED_PASS" if present else "FAIL"
 	return (
 		f"{decision} retained at B",
-		f"anchor={prod_path or anchor}; present={ok}",
-		"REA_VERIFIED_PASS" if ok else "UNVERIFIED",
-		ep,
-		lr,
+		obs,
+		ver,
+		ep if present else (ep or ""),
+		lr if present else "",
 	)
 
 
@@ -481,11 +498,19 @@ def run_e2() -> list[dict]:
 			obs = f"quarantine_script={hits[:1]}"
 			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:007":
-			search_scope = "src/"
-			hits = tree_grep("src", r"prefetch|data-swup-preload")
-			ver = "REA_VERIFIED_PASS" if hits else "UNVERIFIED"
-			obs = f"prefetch_hits={hits[:2]}"
-			ep, lr = anchors_from_grep_hits(hits)
+			search_scope = "src/ (ripgrep prefetch|data-swup-preload|SwupPreload)"
+			hits = tree_grep("src", r"prefetch|data-swup-preload|SwupPreload")
+			if hits:
+				ver = "UNVERIFIED"
+				obs = f"prefetch_mechanism_refs={hits[:4]}; draft/unlisted exclusion not statically proven"
+				ep, lr = anchors_from_grep_hits(hits)
+			else:
+				ver = "REA_VERIFIED_PASS"
+				obs = (
+					"no_swup_prefetch_or_preload_refs_in_src; "
+					"private/unlisted cannot enter a prefetch graph that is not emitted"
+				)
+				ep, lr = "", ""
 		elif cid == "G08:sec:008":
 			ep = ""
 			ok = not tree_has("src/utils/crypto-utils.ts")

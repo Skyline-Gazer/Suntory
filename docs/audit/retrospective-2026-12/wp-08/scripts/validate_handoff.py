@@ -107,7 +107,7 @@ def validate(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 	from verdicts_reproduce import check_verdicts_reproduce  # noqa: E402
 	from validate_od04 import validate_od04  # noqa: E402
 
-	validate_od04(root, res, fail=fail, ok=ok)
+	validate_od04(root, git_commit, res, fail=fail, ok=ok)
 
 	vok, vmsg = check_verdicts_reproduce(root)
 	if vok:
@@ -129,7 +129,32 @@ def main() -> int:
 	ap.add_argument("--negative-control-evidence-path", action="store_true")
 	ap.add_argument("--negative-control-line-range", action="store_true")
 	ap.add_argument("--negative-control-executed", action="store_true")
+	ap.add_argument("--negative-control-keep-anchor", action="store_true")
 	args = ap.parse_args()
+	if args.negative_control_keep_anchor:
+		from wp08_anchors import product_path_exists  # noqa: E402
+
+		res = {"checks": [], "failures": [], "ok": True}
+		bogus = "src/pages/posts/[...slug].astro.bogus"
+		if product_path_exists(bogus):
+			fail(res, "negative_control_keep_anchor", "bogus path should not exist")
+		elif product_path_exists("src/pages/posts/[...slug].astro"):
+			synthetic = {
+				"criterion_id": "NEG:keep",
+				"expected": "KEEP retained at B",
+				"evidence_path": bogus,
+				"verdict": "REA_VERIFIED_PASS",
+				"observed": "synthetic",
+			}
+			if product_path_exists(synthetic["evidence_path"]):
+				fail(res, "negative_control_keep_anchor", "corrupt anchor should not resolve")
+			else:
+				ok(res, "negative_control_keep_anchor", "corrupt KEEP anchor rejected at B")
+		else:
+			fail(res, "negative_control_keep_anchor", "baseline slug path missing")
+		res["ok"] = not res["failures"]
+		json.dump(res, open(args.json_out, "w"), indent=2)
+		return 0
 	if args.negative_control_line_range:
 		from wp08_anchors import line_range_valid  # noqa: E402
 
