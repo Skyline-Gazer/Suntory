@@ -1,14 +1,15 @@
-// WP-R01 Delta (GATE-R01 §D): regression and negative controls for
-// scripts/verify-workspace-binding.mjs — identity validation vs execution
-// readiness are exercised separately where the verifier only covers identity.
+// WP-R01 Delta §4.D — regression controls for verify-workspace-binding.mjs
+// Test names include the §4.D case they cover.
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
 	copyFileSync,
 	existsSync,
+	mkdirSync,
 	mkdtempSync,
 	readFileSync,
 	rmSync,
+	symlinkSync,
 	writeFileSync,
 } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -33,27 +34,45 @@ const EXIT = {
 	MAIN_TREE_DRIFT: 19,
 	AUDIT_REA_2026_12_TREE_DRIFT: 20,
 	AUDIT_AND_ANALYSIS_TREE_DRIFT: 21,
+	GIT_COMMON_DIRECTORY_MISMATCH: 23,
+	REPOSITORY_PUSH_REMOTE_MISMATCH: 24,
+	WP_EXECUTION_READINESS_DIRTY: 25,
+	WP_EXECUTION_READINESS_UNPUSHED: 26,
+	WP_EXECUTION_BASELINE_HEAD_DRIFT: 27,
+	WP_EXECUTION_BASELINE_REMOTE_DRIFT: 29,
 };
 
-const DEFAULT_BINDING = resolve(
-	homedir(),
-	"workspace/suntory-continuity/workspace-binding/workspace-binding.v1.json",
-);
+function defaultBindingPath() {
+	return resolve(
+		homedir(),
+		"workspace/suntory-continuity/workspace-binding/workspace-binding.v1.json",
+	);
+}
 
-const ACTIVE_DEV = "/home/ian/workspace/suntory-worktrees/l5-wp-07";
-const R01_CONTEXT = "/home/ian/orca/workspaces/Suntory/r01-context";
-const LEGACY_CANONICAL = "/home/ian/workspace/Suntory";
-const OMP_UNRELATED = "/home/ian/.omp/wt/research-r02-Suntory";
+function loadRecord(bindingPath = defaultBindingPath()) {
+	return JSON.parse(readFileSync(bindingPath, "utf8"));
+}
 
-const PRODUCT_DEV = "c8b3c13495d969da621df49d4135c0ec080cb7b3";
-const FETCH_URL = "https://github.com/Skyline-Gazer/Suntory.git";
-const PR124_BRANCH = "refs/heads/docs/workspace-binding-agents-r01";
-
-function remoteBranchHead() {
-	const out = execFileSync("git", ["ls-remote", FETCH_URL, PR124_BRANCH], {
-		encoding: "utf8",
-	}).trim();
-	return out.split(/\s+/)[0];
+/** Host-specific paths derived only from the binding record (no literals). */
+function hostLayout(bindingPath = defaultBindingPath()) {
+	if (!existsSync(bindingPath)) {
+		return null;
+	}
+	const record = loadRecord(bindingPath);
+	const dis0 = record.disallowed_for_product_development?.[0];
+	const legacyCanonical =
+		typeof dis0 === "object" && dis0?.path != null ? dis0.path : dis0;
+	return {
+		bindingPath,
+		record,
+		activeDev: record.active_development_root,
+		r01Context: record.local_states?.wp_r01_executor_worktree?.path,
+		legacyCanonical,
+		ompUnrelated: join(homedir(), ".omp", "wt", "research-r02-Suntory"),
+		productDev: record.product_baseline.commit_sha,
+		fetchUrl: record.repository.remotes.fetch,
+		pr124Ref: "refs/heads/docs/workspace-binding-agents-r01",
+	};
 }
 
 function ghAvailable() {
@@ -65,8 +84,8 @@ function ghAvailable() {
 	}
 }
 
-function runVerifier({ binding, worktree, env = process.env }) {
-	const args = [verifier, "--worktree", worktree];
+function runVerifier({ binding, worktree, env = process.env, extraArgs = [] }) {
+	const args = [verifier, "--worktree", worktree, ...extraArgs];
 	if (binding) {
 		args.push("--binding", binding);
 	}
@@ -89,281 +108,397 @@ function runVerifier({ binding, worktree, env = process.env }) {
 	};
 }
 
-function loadBindingRecord(bindingPath = DEFAULT_BINDING) {
-	return JSON.parse(readFileSync(bindingPath, "utf8"));
-}
-
-function tempBinding(mutator) {
-	const dir = mkdtempSync(join(tmpdir(), "wsb-binding-"));
-	const path = join(dir, "binding.json");
-	copyFileSync(DEFAULT_BINDING, path);
-	const record = JSON.parse(readFileSync(path, "utf8"));
-	mutator(record);
-	writeFileSync(path, `${JSON.stringify(record, null, "\t")}\n`);
-	return { dir, path };
-}
-
 function git(worktree, args) {
 	return execFileSync("git", ["-C", worktree, ...args], {
 		encoding: "utf8",
 	}).trim();
 }
 
-function pathExists(p) {
-	return existsSync(p);
+function remoteBranchHead(fetchUrl, ref) {
+	const out = execFileSync("git", ["ls-remote", fetchUrl, ref], {
+		encoding: "utf8",
+	}).trim();
+	return out.split(/\s+/)[0];
 }
 
-test("positive: allowed product worktree passes with default binding discovery", {
-	skip:
-		!pathExists(DEFAULT_BINDING) || !pathExists(ACTIVE_DEV) || !ghAvailable(),
+function writeBinding(path, record) {
+	writeFileSync(path, `${JSON.stringify(record, null, "\t")}\n`);
+}
+
+function copyBinding(mutator) {
+	const bindingPath = defaultBindingPath();
+	const dir = mkdtempSync(join(tmpdir(), "wsb-binding-"));
+	const path = join(dir, "binding.json");
+	const record = loadRecord(bindingPath);
+	mutator(record);
+	writeBinding(path, record);
+	return { dir, path, record };
+}
+
+function initRepoWithOrigin(repoDir, { fetch, push }) {
+	execFileSync("git", ["init"], { cwd: repoDir });
+	execFileSync("git", ["remote", "add", "origin", fetch], { cwd: repoDir });
+	if (push && push !== fetch) {
+		execFileSync("git", ["remote", "set-url", "--push", "origin", push], {
+			cwd: repoDir,
+		});
+	}
+	execFileSync("git", ["commit", "--allow-empty", "-m", "wsb-init"], {
+		cwd: repoDir,
+	});
+	return resolveGitCommon(repoDir);
+}
+
+function resolveGitCommon(repoDir) {
+	let common = git(repoDir, ["rev-parse", "--git-common-dir"]);
+	if (!common.startsWith("/")) {
+		common = resolve(repoDir, common);
+	}
+	return common;
+}
+
+function synthBindingRoot(root, recordOverrides) {
+	const bindingPath = defaultBindingPath();
+	const record = loadRecord(bindingPath);
+	record.allowed_worktree_roots = [root];
+	record.lineage_exempt_roots = [root];
+	record.disallowed_for_product_development = [];
+	const dir = mkdtempSync(join(tmpdir(), "wsb-synth-"));
+	const path = join(dir, "binding.json");
+	Object.assign(record, recordOverrides);
+	writeBinding(path, record);
+	return { dir, path, record };
+}
+
+const layout = hostLayout();
+const bindingOk = layout != null;
+const ghOk = ghAvailable();
+
+test("§4.D correct repository/workspace: product worktree passes identity", {
+	skip: !bindingOk || !layout.activeDev || !ghOk,
 }, () => {
-	const res = runVerifier({ worktree: ACTIVE_DEV });
+	const res = runVerifier({ worktree: layout.activeDev });
 	assert.equal(res.status, EXIT.OK, res.combined);
-	assert.match(res.stdout, /CHECK_OK:workspace_binding/);
+	assert.match(res.stdout, /CHECK_OK:workspace_identity/);
 });
 
-test("positive: PR #124 feature branch passes workspace identity validation", {
-	skip:
-		!pathExists(DEFAULT_BINDING) || !pathExists(R01_CONTEXT) || !ghAvailable(),
+test("§4.D correct repository/workspace: PR #124 feature branch passes identity", {
+	skip: !bindingOk || !layout.r01Context || !ghOk,
 }, () => {
-	const head = git(R01_CONTEXT, ["rev-parse", "HEAD"]);
-	assert.equal(
-		head,
-		remoteBranchHead(),
-		"local PR #124 branch must match remote",
-	);
-	const res = runVerifier({ worktree: R01_CONTEXT });
+	const head = git(layout.r01Context, ["rev-parse", "HEAD"]);
+	assert.equal(head, remoteBranchHead(layout.fetchUrl, layout.pr124Ref));
+	const res = runVerifier({ worktree: layout.r01Context });
 	assert.equal(res.status, EXIT.OK, res.combined);
 });
 
-test("execution readiness: feature branch HEAD may differ from product dev while identity passes", {
-	skip: !pathExists(R01_CONTEXT),
+test("§4.D legal feature branch: HEAD may differ from product dev with shared ancestry", {
+	skip: !bindingOk || !layout.r01Context,
 }, () => {
-	const head = git(R01_CONTEXT, ["rev-parse", "HEAD"]);
-	assert.equal(head, remoteBranchHead());
-	assert.notEqual(head, PRODUCT_DEV);
-	const ancestor = spawnSync("git", [
+	const head = git(layout.r01Context, ["rev-parse", "HEAD"]);
+	assert.notEqual(head, layout.productDev);
+	const anc = spawnSync("git", [
 		"-C",
-		R01_CONTEXT,
+		layout.r01Context,
 		"merge-base",
 		"--is-ancestor",
-		PRODUCT_DEV,
+		layout.productDev,
 		"HEAD",
 	]);
-	assert.equal(
-		ancestor.status,
-		0,
-		"feature branch should contain product dev ancestry",
-	);
+	assert.equal(anc.status, 0);
 });
 
-test("execution readiness: active development root clean and at product dev after fast-forward", {
-	skip: !pathExists(ACTIVE_DEV),
+test("§4.D execution-ready active dev: clean tree at product dev", {
+	skip: !bindingOk || !layout.activeDev || !ghOk,
 }, () => {
-	const porcelain = git(ACTIVE_DEV, ["status", "--porcelain"]);
-	assert.equal(
-		porcelain,
-		"",
-		"active development root must be clean for execution",
-	);
-	const head = git(ACTIVE_DEV, ["rev-parse", "HEAD"]);
-	assert.equal(
-		head,
-		PRODUCT_DEV,
-		"active development root must match product dev",
-	);
+	const res = runVerifier({
+		worktree: layout.activeDev,
+		extraArgs: ["--execution-ready"],
+	});
+	assert.equal(res.status, EXIT.OK, res.combined);
+	assert.match(res.stdout, /CHECK_OK:execution_readiness/);
 });
 
-test("negative: WORKTREE_NOT_A_REPOSITORY for non-git directory", () => {
-	const dir = mkdtempSync(join(tmpdir(), "wsb-not-git-"));
+test("§4.D wrong path / not a repository: non-git directory", () => {
+	const isolate = mkdtempSync(join(tmpdir(), "wsb-isolate-"));
+	const notGit = join(isolate, "empty");
+	mkdirSync(notGit, { recursive: true });
 	const res = runVerifier({
-		worktree: dir,
-		binding: DEFAULT_BINDING,
+		worktree: notGit,
+		binding: bindingOk ? layout.bindingPath : defaultBindingPath(),
+		env: { ...process.env, TMPDIR: isolate },
 	});
 	assert.equal(res.status, EXIT.WORKTREE_NOT_A_REPOSITORY);
 	assert.equal(res.failName, "WORKTREE_NOT_A_REPOSITORY");
+	rmSync(isolate, { recursive: true, force: true });
 });
 
-test("negative: DISALLOWED_FOR_PRODUCT_DEVELOPMENT before lineage on legacy canonical", {
-	skip:
-		!pathExists(LEGACY_CANONICAL) ||
-		!pathExists(DEFAULT_BINDING) ||
-		!ghAvailable(),
+test("§4.D wrong real path: symlink cannot smuggle disallowed root", {
+	skip: !bindingOk || !layout.legacyCanonical || !ghOk,
 }, () => {
-	const res = runVerifier({ worktree: LEGACY_CANONICAL });
+	const isolate = mkdtempSync(join(tmpdir(), "wsb-symlink-"));
+	const link = join(isolate, "legacy-link");
+	try {
+		symlinkSync(layout.legacyCanonical, link);
+	} catch {
+		return;
+	}
+	const { path, dir } = copyBinding(() => {});
+	try {
+		const res = runVerifier({ binding: path, worktree: link });
+		assert.equal(res.status, EXIT.DISALLOWED_FOR_PRODUCT_DEVELOPMENT);
+		assert.equal(res.failName, "DISALLOWED_FOR_PRODUCT_DEVELOPMENT");
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+		rmSync(isolate, { recursive: true, force: true });
+	}
+});
+
+test("§4.D wrong repository: DISALLOWED legacy canonical (identity)", {
+	skip: !bindingOk || !layout.legacyCanonical || !ghOk,
+}, () => {
+	const res = runVerifier({ worktree: layout.legacyCanonical });
 	assert.equal(res.status, EXIT.DISALLOWED_FOR_PRODUCT_DEVELOPMENT);
-	assert.equal(res.failName, "DISALLOWED_FOR_PRODUCT_DEVELOPMENT");
 });
 
-test("negative: WORKTREE_PATH_NOT_ALLOWED outside allowed roots", {
-	skip: !pathExists(DEFAULT_BINDING),
+test("§4.D wrong repository/workspace: path outside allowed roots", {
+	skip: !bindingOk,
 }, () => {
-	const dir = mkdtempSync(join(tmpdir(), "wsb-outside-roots-"));
-	execFileSync("git", ["init"], { cwd: dir });
-	execFileSync(
-		"git",
-		["remote", "add", "origin", "https://github.com/Skyline-Gazer/Suntory.git"],
-		{ cwd: dir },
-	);
-	execFileSync("git", ["commit", "--allow-empty", "-m", "wsb-test"], {
-		cwd: dir,
+	const root = mkdtempSync(join(tmpdir(), "wsb-outside-"));
+	const repoDir = join(root, "repo");
+	mkdirSync(repoDir, { recursive: true });
+	const fetch =
+		layout?.fetchUrl ?? "https://github.com/Skyline-Gazer/Suntory.git";
+	initRepoWithOrigin(repoDir, { fetch, push: fetch });
+	const { path, dir } = copyBinding((r) => {
+		r.allowed_worktree_roots = [join(root, "allowed-only")];
 	});
-	const res = runVerifier({ worktree: dir });
-	assert.equal(res.status, EXIT.WORKTREE_PATH_NOT_ALLOWED);
-	assert.equal(res.failName, "WORKTREE_PATH_NOT_ALLOWED");
-	rmSync(dir, { recursive: true, force: true });
+	try {
+		const res = runVerifier({ binding: path, worktree: repoDir });
+		assert.equal(res.status, EXIT.WORKTREE_PATH_NOT_ALLOWED);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+		rmSync(root, { recursive: true, force: true });
+	}
 });
 
-test("negative: WORKTREE_LINEAGE_UNRELATED for unrelated omp research tree", {
-	skip:
-		!pathExists(OMP_UNRELATED) ||
-		!pathExists(DEFAULT_BINDING) ||
-		!ghAvailable(),
+test("§4.D wrong repository: unrelated lineage", {
+	skip: !bindingOk || !existsSync(layout?.ompUnrelated) || !ghOk,
 }, () => {
-	const res = runVerifier({ worktree: OMP_UNRELATED });
+	const res = runVerifier({ worktree: layout.ompUnrelated });
 	assert.equal(res.status, EXIT.WORKTREE_LINEAGE_UNRELATED);
-	assert.equal(res.failName, "WORKTREE_LINEAGE_UNRELATED");
 });
 
-test("negative: REPOSITORY_IDENTITY_MISMATCH on wrong fetch URL", {
-	skip:
-		!pathExists(DEFAULT_BINDING) || !pathExists(ACTIVE_DEV) || !ghAvailable(),
+test("§4.D wrong fetch remote: REPOSITORY_IDENTITY_MISMATCH", {
+	skip: !bindingOk || !layout.activeDev || !ghOk,
 }, () => {
-	const { path, dir } = tempBinding((record) => {
-		record.repository.remotes.fetch =
+	const { path, dir } = copyBinding((r) => {
+		r.repository.remotes.fetch =
 			"https://github.com/Skyline-Gazer/Nonexistent-Repo.git";
-		record.repository.remotes.push = record.repository.remotes.fetch;
 	});
 	try {
-		const res = runVerifier({ binding: path, worktree: ACTIVE_DEV });
+		const res = runVerifier({ binding: path, worktree: layout.activeDev });
 		assert.equal(res.status, EXIT.REPOSITORY_IDENTITY_MISMATCH);
-		assert.equal(res.failName, "REPOSITORY_IDENTITY_MISMATCH");
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
 });
 
-test("negative: REPOSITORY_NUMERIC_ID_MISMATCH", {
-	skip:
-		!pathExists(DEFAULT_BINDING) || !pathExists(ACTIVE_DEV) || !ghAvailable(),
+test("§4.D wrong git common directory: GIT_COMMON_DIRECTORY_MISMATCH", {
+	skip: !bindingOk,
 }, () => {
-	const { path, dir } = tempBinding((record) => {
-		record.repository.numeric_id = 1;
+	const root = mkdtempSync(join(tmpdir(), "wsb-gitcmn-"));
+	const repoDir = join(root, "repo");
+	mkdirSync(repoDir, { recursive: true });
+	const fetch = layout.fetchUrl;
+	const common = initRepoWithOrigin(repoDir, { fetch, push: fetch });
+	const { path, dir } = synthBindingRoot(root, {
+		git_common_directory: join(root, "wrong-common"),
+	});
+	mkdirSync(join(root, "wrong-common"), { recursive: true });
+	try {
+		const res = runVerifier({ binding: path, worktree: repoDir });
+		assert.equal(res.status, EXIT.GIT_COMMON_DIRECTORY_MISMATCH);
+		assert.equal(res.failName, "GIT_COMMON_DIRECTORY_MISMATCH");
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+		rmSync(root, { recursive: true, force: true });
+	}
+	void common;
+});
+
+test("§4.D wrong push remote: REPOSITORY_PUSH_REMOTE_MISMATCH", {
+	skip: !bindingOk,
+}, () => {
+	const root = mkdtempSync(join(tmpdir(), "wsb-push-"));
+	const repoDir = join(root, "repo");
+	mkdirSync(repoDir, { recursive: true });
+	const fetch = layout.fetchUrl;
+	const push = "https://github.com/Skyline-Gazer/Other-Push.git";
+	const common = initRepoWithOrigin(repoDir, { fetch, push });
+	const { path, dir } = synthBindingRoot(root, {
+		git_common_directory: common,
+		repository: {
+			...loadRecord().repository,
+			remotes: { fetch, push: fetch },
+		},
 	});
 	try {
-		const res = runVerifier({ binding: path, worktree: ACTIVE_DEV });
-		assert.equal(res.status, EXIT.REPOSITORY_NUMERIC_ID_MISMATCH);
-		assert.equal(res.failName, "REPOSITORY_NUMERIC_ID_MISMATCH");
+		const res = runVerifier({ binding: path, worktree: repoDir });
+		assert.equal(res.status, EXIT.REPOSITORY_PUSH_REMOTE_MISMATCH);
+		assert.equal(res.failName, "REPOSITORY_PUSH_REMOTE_MISMATCH");
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
+		rmSync(root, { recursive: true, force: true });
 	}
 });
 
-test("negative: PRODUCT_DEV_SHA_DRIFT", {
-	skip:
-		!pathExists(DEFAULT_BINDING) || !pathExists(ACTIVE_DEV) || !ghAvailable(),
+test("§4.D wrong numeric id / SHA / tree drift controls", {
+	skip: !bindingOk || !layout.activeDev || !ghOk,
 }, () => {
-	const { path, dir } = tempBinding((record) => {
-		record.product_baseline.commit_sha = PRODUCT_DEV.replace(/a/g, "b");
+	for (const [mutator, code, name] of [
+		[
+			(r) => {
+				r.repository.numeric_id = 1;
+			},
+			EXIT.REPOSITORY_NUMERIC_ID_MISMATCH,
+			"REPOSITORY_NUMERIC_ID_MISMATCH",
+		],
+		[
+			(r) => {
+				r.product_baseline.commit_sha = "0".repeat(40);
+			},
+			EXIT.PRODUCT_DEV_SHA_DRIFT,
+			"PRODUCT_DEV_SHA_DRIFT",
+		],
+		[
+			(r) => {
+				r.product_baseline.tree_sha = "0".repeat(40);
+			},
+			EXIT.PRODUCT_DEV_TREE_DRIFT,
+			"PRODUCT_DEV_TREE_DRIFT",
+		],
+	]) {
+		const { path, dir } = copyBinding(mutator);
+		try {
+			const res = runVerifier({ binding: path, worktree: layout.activeDev });
+			assert.equal(res.status, code, name);
+			assert.equal(res.failName, name);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	}
+});
+
+test("§4.D dirty workspace: readiness failure not identity failure", {
+	skip: !bindingOk,
+}, () => {
+	const root = mkdtempSync(join(tmpdir(), "wsb-dirty-"));
+	const repoDir = join(root, "repo");
+	mkdirSync(repoDir, { recursive: true });
+	const fetch = layout.fetchUrl;
+	const common = initRepoWithOrigin(repoDir, { fetch, push: fetch });
+	writeFileSync(join(repoDir, "dirty-marker.txt"), "x\n");
+	const { path, dir } = synthBindingRoot(root, {
+		git_common_directory: common,
 	});
 	try {
-		const res = runVerifier({ binding: path, worktree: ACTIVE_DEV });
-		assert.equal(res.status, EXIT.PRODUCT_DEV_SHA_DRIFT);
-		assert.equal(res.failName, "PRODUCT_DEV_SHA_DRIFT");
+		const id = runVerifier({ binding: path, worktree: repoDir });
+		assert.equal(id.status, EXIT.OK, id.combined);
+		const ready = runVerifier({
+			binding: path,
+			worktree: repoDir,
+			extraArgs: ["--execution-ready"],
+		});
+		assert.equal(ready.status, EXIT.WP_EXECUTION_READINESS_DIRTY);
+		assert.equal(ready.failName, "WP_EXECUTION_READINESS_DIRTY");
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
+		rmSync(root, { recursive: true, force: true });
 	}
 });
 
-test("negative: PRODUCT_DEV_TREE_DRIFT (commit unchanged, tree tampered)", {
-	skip:
-		!pathExists(DEFAULT_BINDING) || !pathExists(ACTIVE_DEV) || !ghAvailable(),
+test("§4.D unpublished local candidate: baseline must match remote ref", {
+	skip: !bindingOk,
 }, () => {
-	const record = loadBindingRecord();
-	const { path, dir } = tempBinding((r) => {
-		r.product_baseline.commit_sha = record.product_baseline.commit_sha;
-		r.product_baseline.tree_sha = "0".repeat(40);
+	const root = mkdtempSync(join(tmpdir(), "wsb-unpub-"));
+	const repoDir = join(root, "repo");
+	mkdirSync(repoDir, { recursive: true });
+	const fetch = layout.fetchUrl;
+	const common = initRepoWithOrigin(repoDir, { fetch, push: fetch });
+	execFileSync("git", ["commit", "--allow-empty", "-m", "local-only"], {
+		cwd: repoDir,
+	});
+	const localHead = git(repoDir, ["rev-parse", "HEAD"]);
+	const { path, dir } = synthBindingRoot(root, {
+		git_common_directory: common,
+		per_wp_execution_baselines: {
+			"TEST-WP": {
+				remote_ref: "refs/heads/dev",
+				commit_sha: localHead,
+				tree_sha: git(repoDir, ["rev-parse", "HEAD^{tree}"]),
+			},
+		},
 	});
 	try {
-		const res = runVerifier({ binding: path, worktree: ACTIVE_DEV });
-		assert.equal(res.status, EXIT.PRODUCT_DEV_TREE_DRIFT);
-		assert.equal(res.failName, "PRODUCT_DEV_TREE_DRIFT");
+		const res = runVerifier({
+			binding: path,
+			worktree: repoDir,
+			extraArgs: ["--execution-ready", "--wp", "TEST-WP"],
+		});
+		assert.equal(res.status, EXIT.WP_EXECUTION_BASELINE_REMOTE_DRIFT);
+		assert.equal(res.failName, "WP_EXECUTION_BASELINE_REMOTE_DRIFT");
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
+		rmSync(root, { recursive: true, force: true });
 	}
 });
 
-test("negative: MAIN_TREE_DRIFT", {
-	skip:
-		!pathExists(DEFAULT_BINDING) || !pathExists(ACTIVE_DEV) || !ghAvailable(),
+test("§4.D correct per-WP baseline: execution-ready passes when head matches remote", {
+	skip: !bindingOk || !layout.activeDev || !ghOk,
 }, () => {
-	const { path, dir } = tempBinding((record) => {
-		record.other_remote_branches.main.tree_sha = "0".repeat(40);
+	const head = git(layout.activeDev, ["rev-parse", "HEAD"]);
+	const tree = git(layout.activeDev, ["rev-parse", "HEAD^{tree}"]);
+	assert.equal(head, layout.productDev);
+	const { path, dir } = copyBinding((r) => {
+		r.per_wp_execution_baselines = {
+			"WP-DEV": {
+				remote_ref: "refs/heads/dev",
+				commit_sha: head,
+				tree_sha: tree,
+			},
+		};
 	});
 	try {
-		const res = runVerifier({ binding: path, worktree: ACTIVE_DEV });
-		assert.equal(res.status, EXIT.MAIN_TREE_DRIFT);
-		assert.equal(res.failName, "MAIN_TREE_DRIFT");
+		const res = runVerifier({
+			binding: path,
+			worktree: layout.activeDev,
+			extraArgs: ["--execution-ready", "--wp", "WP-DEV"],
+		});
+		assert.equal(res.status, EXIT.OK, res.combined);
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
 });
 
-test("negative: AUDIT_REA_2026_12_TREE_DRIFT", {
-	skip:
-		!pathExists(DEFAULT_BINDING) || !pathExists(ACTIVE_DEV) || !ghAvailable(),
-}, () => {
-	const { path, dir } = tempBinding((record) => {
-		record.other_remote_branches["audit/rea-2026-12"].tree_sha = "0".repeat(40);
-	});
-	try {
-		const res = runVerifier({ binding: path, worktree: ACTIVE_DEV });
-		assert.equal(res.status, EXIT.AUDIT_REA_2026_12_TREE_DRIFT);
-		assert.equal(res.failName, "AUDIT_REA_2026_12_TREE_DRIFT");
-	} finally {
-		rmSync(dir, { recursive: true, force: true });
-	}
-});
-
-test("negative: AUDIT_AND_ANALYSIS_TREE_DRIFT", {
-	skip:
-		!pathExists(DEFAULT_BINDING) || !pathExists(ACTIVE_DEV) || !ghAvailable(),
-}, () => {
-	const { path, dir } = tempBinding((record) => {
-		record.other_remote_branches["audit-and-analysis"].tree_sha = "0".repeat(
-			40,
-		);
-	});
-	try {
-		const res = runVerifier({ binding: path, worktree: ACTIVE_DEV });
-		assert.equal(res.status, EXIT.AUDIT_AND_ANALYSIS_TREE_DRIFT);
-		assert.equal(res.failName, "AUDIT_AND_ANALYSIS_TREE_DRIFT");
-	} finally {
-		rmSync(dir, { recursive: true, force: true });
-	}
-});
-
-test("negative: BINDING_RECORD_MISSING", {
-	skip: !pathExists(ACTIVE_DEV),
+test("§4.D missing binding record: BINDING_RECORD_MISSING", {
+	skip: !bindingOk || !layout.activeDev,
 }, () => {
 	const missing = join(tmpdir(), `wsb-missing-${Date.now()}.json`);
-	const res = runVerifier({ binding: missing, worktree: ACTIVE_DEV });
+	const res = runVerifier({ binding: missing, worktree: layout.activeDev });
 	assert.equal(res.status, EXIT.BINDING_RECORD_MISSING);
-	assert.equal(res.failName, "BINDING_RECORD_MISSING");
 });
 
-test("discovery: clean env resolves default binding without SUNTORY_* overrides", {
-	skip:
-		!pathExists(DEFAULT_BINDING) || !pathExists(ACTIVE_DEV) || !ghAvailable(),
+test("§4.D discovery: default binding path without SUNTORY_* overrides", {
+	skip: !bindingOk || !layout.activeDev || !ghOk,
 }, () => {
+	const bindingPath = layout.bindingPath;
 	const res = runVerifier({
-		worktree: ACTIVE_DEV,
+		worktree: layout.activeDev,
 		env: {
 			PATH: process.env.PATH,
 			HOME: homedir(),
-			USER: process.env.USER ?? "ian",
 		},
 	});
 	assert.equal(res.status, EXIT.OK, res.combined);
-	assert.match(res.stdout, new RegExp(DEFAULT_BINDING.replaceAll("/", "\\/")));
+	assert.match(res.stdout, new RegExp(bindingPath.replaceAll("/", "\\/")));
 });

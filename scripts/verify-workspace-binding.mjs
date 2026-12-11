@@ -3,8 +3,11 @@ import { execFileSync } from "node:child_process";
 /**
  * Fail-closed workspace binding checks for dispatch preflight.
  * Exit codes are stable named failures (not generic non-zero only).
+ *
+ * Identity validation runs by default. Pass --execution-ready (optional --wp <id>)
+ * for WP execution readiness (dirty tree, unpushed commits, per-WP baseline).
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { resolve } from "node:path";
 
@@ -23,6 +26,13 @@ const EXIT = {
 	AUDIT_REA_2026_12_TREE_DRIFT: 20,
 	AUDIT_AND_ANALYSIS_TREE_DRIFT: 21,
 	RECORDED_COMMIT_TREE_UNRESOLVABLE: 22,
+	GIT_COMMON_DIRECTORY_MISMATCH: 23,
+	REPOSITORY_PUSH_REMOTE_MISMATCH: 24,
+	WP_EXECUTION_READINESS_DIRTY: 25,
+	WP_EXECUTION_READINESS_UNPUSHED: 26,
+	WP_EXECUTION_BASELINE_HEAD_DRIFT: 27,
+	WP_EXECUTION_BASELINE_TREE_DRIFT: 28,
+	WP_EXECUTION_BASELINE_REMOTE_DRIFT: 29,
 };
 
 function fail(code, name, detail) {
@@ -31,12 +41,21 @@ function fail(code, name, detail) {
 }
 
 function parseArgs(argv) {
-	const out = { binding: null, worktree: process.cwd() };
+	const out = {
+		binding: null,
+		worktree: process.cwd(),
+		executionReady: false,
+		wp: null,
+	};
 	for (let i = 2; i < argv.length; i++) {
 		if (argv[i] === "--binding" && argv[i + 1]) {
 			out.binding = argv[++i];
 		} else if (argv[i] === "--worktree" && argv[i + 1]) {
 			out.worktree = resolve(argv[++i]);
+		} else if (argv[i] === "--execution-ready") {
+			out.executionReady = true;
+		} else if (argv[i] === "--wp" && argv[i + 1]) {
+			out.wp = argv[++i];
 		}
 	}
 	return out;
@@ -56,15 +75,35 @@ function gitTry(worktree, args) {
 	}
 }
 
-function lsRemoteDevSha(fetchUrl) {
-	const out = execFileSync("git", ["ls-remote", fetchUrl, "refs/heads/dev"], {
+function realpathSafe(p) {
+	try {
+		return realpathSync(p);
+	} catch {
+		return resolve(p);
+	}
+}
+
+function resolveGitCommonDir(worktree) {
+	let common = git(worktree, ["rev-parse", "--git-common-dir"]);
+	if (!common.startsWith("/")) {
+		common = resolve(worktree, common);
+	}
+	return realpathSafe(common);
+}
+
+function lsRemoteRef(fetchUrl, ref) {
+	const out = execFileSync("git", ["ls-remote", fetchUrl, ref], {
 		encoding: "utf8",
 	});
-	const line = out.trim().split("\n")[0];
+	const line = out.trim().split("\n").filter(Boolean)[0];
 	if (!line) {
-		throw new Error("empty ls-remote for dev");
+		throw new Error(`empty ls-remote for ${ref}`);
 	}
 	return line.split(/\s+/)[0];
+}
+
+function lsRemoteDevSha(fetchUrl) {
+	return lsRemoteRef(fetchUrl, "refs/heads/dev");
 }
 
 function defaultBindingPath(recordDiscovery) {
@@ -138,13 +177,17 @@ function verifyRecordedTree(
 	}
 }
 
-function isLineageExempt(worktree, record) {
+function isUnderRealRoot(realPath, realRoot) {
+	return realPath === realRoot || realPath.startsWith(`${realRoot}/`);
+}
+
+function isLineageExempt(worktreeReal, record) {
 	const exempt = [
 		...(record.lineage_exempt_roots ?? []),
 		...(record.archive_locations ?? []),
 	];
-	return exempt.some(
-		(root) => worktree === root || worktree.startsWith(`${root}/`),
+	return exempt.some((root) =>
+		isUnderRealRoot(worktreeReal, realpathSafe(root)),
 	);
 }
 
@@ -166,7 +209,88 @@ function sharesProductLineage(worktree, productDevSha) {
 	return false;
 }
 
-const { binding: bindingArg, worktree } = parseArgs(process.argv);
+function verifyExecutionReadiness(worktree, record, wpId) {
+	const porcelain = gitTry(worktree, ["status", "--porcelain"]).out;
+	if (porcelain) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_DIRTY,
+			"WP_EXECUTION_READINESS_DIRTY",
+			`porcelain_lines=${porcelain.split("\n").filter(Boolean).length}`,
+		);
+	}
+
+	if (gitTry(worktree, ["rev-parse", "--abbrev-ref", "@{u}"]).ok) {
+		const ahead = gitTry(worktree, ["rev-list", "--count", "@{u}..HEAD"]).out;
+		if (ahead && Number(ahead) > 0) {
+			fail(
+				EXIT.WP_EXECUTION_READINESS_UNPUSHED,
+				"WP_EXECUTION_READINESS_UNPUSHED",
+				`unpushed_commits=${ahead}`,
+			);
+		}
+	}
+
+	if (!wpId) {
+		return;
+	}
+
+	const baselines = record.per_wp_execution_baselines ?? {};
+	const baseline = baselines[wpId];
+	if (!baseline) {
+		fail(
+			EXIT.WP_EXECUTION_BASELINE_HEAD_DRIFT,
+			"WP_EXECUTION_BASELINE_HEAD_DRIFT",
+			`wp=${wpId} no per_wp_execution_baselines entry`,
+		);
+	}
+
+	let remoteSha;
+	try {
+		remoteSha = lsRemoteRef(
+			record.repository.remotes.fetch,
+			baseline.remote_ref,
+		);
+	} catch (e) {
+		fail(
+			EXIT.WP_EXECUTION_BASELINE_REMOTE_DRIFT,
+			"WP_EXECUTION_BASELINE_REMOTE_DRIFT",
+			`wp=${wpId} remote_ref=${baseline.remote_ref} error=${e.message}`,
+		);
+	}
+
+	if (remoteSha !== baseline.commit_sha) {
+		fail(
+			EXIT.WP_EXECUTION_BASELINE_REMOTE_DRIFT,
+			"WP_EXECUTION_BASELINE_REMOTE_DRIFT",
+			`wp=${wpId} recorded=${baseline.commit_sha} remote=${remoteSha}`,
+		);
+	}
+
+	const head = git(worktree, ["rev-parse", "HEAD"]);
+	if (head !== baseline.commit_sha) {
+		fail(
+			EXIT.WP_EXECUTION_BASELINE_HEAD_DRIFT,
+			"WP_EXECUTION_BASELINE_HEAD_DRIFT",
+			`wp=${wpId} expected=${baseline.commit_sha} head=${head}`,
+		);
+	}
+
+	const headTree = git(worktree, ["rev-parse", "HEAD^{tree}"]);
+	if (baseline.tree_sha && headTree !== baseline.tree_sha) {
+		fail(
+			EXIT.WP_EXECUTION_BASELINE_TREE_DRIFT,
+			"WP_EXECUTION_BASELINE_TREE_DRIFT",
+			`wp=${wpId} expected=${baseline.tree_sha} actual=${headTree}`,
+		);
+	}
+}
+
+const {
+	binding: bindingArg,
+	worktree,
+	executionReady,
+	wp,
+} = parseArgs(process.argv);
 
 const bindingPath = resolveBindingPath(bindingArg);
 let record;
@@ -186,6 +310,49 @@ if (!gitTry(worktree, ["rev-parse", "--git-dir"]).ok) {
 		"WORKTREE_NOT_A_REPOSITORY",
 		`worktree=${worktree}`,
 	);
+}
+
+const worktreeReal = realpathSafe(worktree);
+
+const disallowedRaw = record.disallowed_for_product_development ?? [];
+for (const entry of disallowedRaw) {
+	const pathRaw = typeof entry === "string" ? entry : entry.path;
+	const pathReal = realpathSafe(pathRaw);
+	if (isUnderRealRoot(worktreeReal, pathReal)) {
+		const reason =
+			entry && typeof entry === "object" && entry.reason
+				? entry.reason
+				: "listed";
+		fail(
+			EXIT.DISALLOWED_FOR_PRODUCT_DEVELOPMENT,
+			"DISALLOWED_FOR_PRODUCT_DEVELOPMENT",
+			`worktree=${worktreeReal} reason=${reason}`,
+		);
+	}
+}
+
+const allowed = record.allowed_worktree_roots ?? [];
+const okPath = allowed.some((root) =>
+	isUnderRealRoot(worktreeReal, realpathSafe(root)),
+);
+if (!okPath) {
+	fail(
+		EXIT.WORKTREE_PATH_NOT_ALLOWED,
+		"WORKTREE_PATH_NOT_ALLOWED",
+		`worktree=${worktreeReal}`,
+	);
+}
+
+if (record.git_common_directory) {
+	const expectedCommon = realpathSafe(record.git_common_directory);
+	const actualCommon = resolveGitCommonDir(worktree);
+	if (actualCommon !== expectedCommon) {
+		fail(
+			EXIT.GIT_COMMON_DIRECTORY_MISMATCH,
+			"GIT_COMMON_DIRECTORY_MISMATCH",
+			`expected=${expectedCommon} actual=${actualCommon}`,
+		);
+	}
 }
 
 let originUrl;
@@ -208,41 +375,25 @@ if (normalized(originUrl) !== normalized(record.repository.remotes.fetch)) {
 	);
 }
 
-const disallowedRaw = record.disallowed_for_product_development ?? [];
-const disallowed = disallowedRaw.map((entry) =>
-	typeof entry === "string" ? entry : entry.path,
-);
-if (
-	disallowed.some(
-		(root) => worktree === root || worktree.startsWith(`${root}/`),
-	)
-) {
-	const entry = disallowedRaw.find(
-		(e) =>
-			(typeof e === "string" ? e : e.path) === worktree ||
-			worktree.startsWith(`${typeof e === "string" ? e : e.path}/`),
-	);
-	const reason =
-		entry && typeof entry === "object" && entry.reason
-			? entry.reason
-			: "listed";
-	fail(
-		EXIT.DISALLOWED_FOR_PRODUCT_DEVELOPMENT,
-		"DISALLOWED_FOR_PRODUCT_DEVELOPMENT",
-		`worktree=${worktree} reason=${reason}`,
-	);
-}
-
-const allowed = record.allowed_worktree_roots ?? [];
-const okPath = allowed.some(
-	(root) => worktree === root || worktree.startsWith(`${root}/`),
-);
-if (!okPath) {
-	fail(
-		EXIT.WORKTREE_PATH_NOT_ALLOWED,
-		"WORKTREE_PATH_NOT_ALLOWED",
-		`worktree=${worktree}`,
-	);
+const pushUrlExpected = record.repository.remotes.push;
+if (pushUrlExpected) {
+	let pushUrl;
+	try {
+		pushUrl = git(worktree, ["remote", "get-url", "--push", "origin"]);
+	} catch (e) {
+		fail(
+			EXIT.REPOSITORY_PUSH_REMOTE_MISMATCH,
+			"REPOSITORY_PUSH_REMOTE_MISMATCH",
+			`no push url: ${e.message}`,
+		);
+	}
+	if (normalized(pushUrl) !== normalized(pushUrlExpected)) {
+		fail(
+			EXIT.REPOSITORY_PUSH_REMOTE_MISMATCH,
+			"REPOSITORY_PUSH_REMOTE_MISMATCH",
+			`push=${pushUrl} expected=${pushUrlExpected}`,
+		);
+	}
 }
 
 let remoteNumericId;
@@ -326,7 +477,7 @@ if (other["audit-and-analysis"]) {
 	);
 }
 
-if (!isLineageExempt(worktree, record)) {
+if (!isLineageExempt(worktreeReal, record)) {
 	if (!sharesProductLineage(worktree, record.product_baseline.commit_sha)) {
 		fail(
 			EXIT.WORKTREE_LINEAGE_UNRELATED,
@@ -336,5 +487,11 @@ if (!isLineageExempt(worktree, record)) {
 	}
 }
 
-console.log(`CHECK_OK:workspace_binding binding=${bindingPath}`);
+console.log(`CHECK_OK:workspace_identity binding=${bindingPath}`);
+
+if (executionReady) {
+	verifyExecutionReadiness(worktree, record, wp);
+	console.log("CHECK_OK:execution_readiness");
+}
+
 process.exit(EXIT.OK);
