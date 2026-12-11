@@ -36,7 +36,7 @@ cite `94cd3b0ce:…/wp-06/evidence.jsonl` plus absent `EncryptedSurfaces.spec.ts
 | `R03G-WP06-WEAKENED` | `NOT_VERIFIED` | 12 weakened assertions; full replay not run. |
 | `R03G-WP06-DELETED` | `VERIFIED_DEV` | Four DELETED rows; encrypted-surface spec absent on current `dev` (see table). |
 | `R03G-WP08-FUNC-DEMO` | `VERIFIED_PRESENT` | Demo strings still in `siteConfig.ts` on `dev`. |
-| `R03G-WP08-A11Y-GAP` | `VERIFIED_PRESENT` | Audit skip-to-main gaps partially addressed by PR #113; site-level Playwright a11y harness still open for L5-WP-11B. |
+| `R03G-WP08-A11Y-GAP` | `VERIFIED_PRESENT` | Stage-2 admission closed 2026-12-08 (#15 `7514999735`); residual axe gaps are **product** QUALITY_GATE_GAP on merged WP-11B, not admission blockers. |
 | `R03G-WP08-PERF` | `NOT_VERIFIED` | Swup-specific perf findings **superseded** on `dev` by PR #113; non-Swup perf debt remains deferrable (Issue #15 / L5-WP-11C). |
 | (other groups) | unchanged | Prior `NOT_VERIFIED` / `ACCEPTED_LIMITATION` / `INVALID` classes retained — see register. |
 

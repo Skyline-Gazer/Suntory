@@ -14,7 +14,22 @@ Each finding maps to exactly one **bucket_key** = `(audit_wp, verdict, inventory
 - REA-WP-06 `FINDING` splits on `severity` column (`ASSERTION_GAP`, `WEAKENED`, `DELETED`, `ACTIVE`, …);
 - REA-WP-03 `UNVERIFIED` splits on finding_key prefix (`BLK`, `ICR`, `RH`, `SEC`, `P2`, …).
 
-Buckets map 1→1 to **group_id** (`R03G-*`). Grouping is allowed; register row count still equals **3182** finding IDs.
+Multiple **bucket_key** values may map to the same **group_id** (N:1). Each bucket belongs to exactly one group; **48** buckets → **25** groups. Register row count still equals **3182** finding IDs.
+
+### Semantics (C1)
+
+- **2965** rows `group_validity=NOT_VERIFIED` — not re-validated on current `dev` in this register pass.
+- **217** rows with other `group_validity` values are **historical receipt**, **spot dev-tree**, or **accepted limitation** — not a blanket current-tree re-audit.
+
+### Acceptance mapping (C3)
+
+For rows with `fold_target_wp` ∈ L5-WP-*:
+
+- `audit_gate` / `gate_ref` — original audit gate (REA or `GATE-L5-*` where already present).
+- `acceptance_gate_ref` — product acceptance gate derived from `fold_target_wp` (`GATE-L5-01` … `GATE-L5-11C`).
+- `acceptance_gate_status=PROPOSED` on gates without formal approved gate docs (`GATE-L5-01`, `02`, `04`, `05`, `07`–`10`).
+
+Verification: `docs/reports/r03-register-mapping-verify.json` (626/626 `acceptance_gate_ref` present).
 
 **G-R03-NON-WP-EDIT (remediation r2):** `R03G-WP05-COMMIT` and `R03G-WP05-PATH` are commit/path delta bookkeeping, not fold targets.
 Those rows use `disposition_class=HISTORICAL_LIMITATION`, `bookkeeping_class=NON_WP_EDIT`, `fold_target_wp=null`,
@@ -39,7 +54,7 @@ Machine-readable register: [`r03-findings-disposition-register.jsonl`](./r03-fin
 | `RESOLVED` | 12 |
 | `INVALID` | 11 |
 | `DEFERRED_NON_BLOCKING` | 3 |
-| `ADMISSION_BLOCKER` | 2 |
+| `ADMISSION_BLOCKER` | 0 |
 
 ### `gate_ref` distribution (post r2)
 

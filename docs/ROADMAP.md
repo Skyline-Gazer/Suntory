@@ -49,10 +49,11 @@ Do not re-derive WP/GATE lists here — use:
 
 > **PROPOSAL ONLY (WP-R03 / GATE-R03).** Owner approval required before any Roadmap row, SPEC, gate, or Stage-2 admission condition changes.
 
-WP-R03 contractor reconciliation proposes:
+WP-R03 Delta contractor reconciliation proposes (aligned to live GitHub + Owner authority 2026-12-08/11):
 
-1. **Continue the existing L5 sequence** on `dev` — finish Wave 1B (`L5-WP-07`→`10`), then Stage-2 `L5-WP-11A`∥`L5-WP-11B`, then `L5-WP-11C` — **no new Post-REA product phase**.
-2. **Fold REA open findings** into those WPs per [`docs/analysis/r03-findings-disposition-register.md`](analysis/r03-findings-disposition-register.md) (3182/3182 IDs; frozen REA @ `94cd3b0ce`).
-3. **Treat Stage-2 blockers** as: demo `siteConfig` identity on current `dev` (verified), residual WP-08 a11y criterion / site E2E gaps for `L5-WP-11B` (PR #113 merged Swup retirement and landmark work; PR #112 merged feed identity), and provisional promotion of `L5-WP-11A/B/C` gates.
+1. **All 13 L5 coding WPs are integrated on `dev`** — PRs #98–#104, #108–#113, #117 merged; manifest overlay [`docs/_meta/l5-delivery-reconciliation-2026-12-11.json`](_meta/l5-delivery-reconciliation-2026-12-11.json); delivery table [`docs/reports/r03-delta-delivery-reconciliation.md`](reports/r03-delta-delivery-reconciliation.md).
+2. **Stage-1 closeout and Stage-2 admission completed 2026-12-08** — Issue #15 comment `7514999735`; Stage-2 execution unlocked — Issue #1 comment `7516093113`; WP-11C delivery accepted — Issue #15 comment `7528838225`. Do **not** re-lock Stage-2 or re-dispatch merged WPs as green-field work.
+3. **Fold remaining REA register rows** into residual product contracts (packaging, consumer acceptance, docs, registered performance debt) per [`docs/analysis/r03-findings-disposition-register.md`](analysis/r03-findings-disposition-register.md) (3182/3182 IDs; frozen REA @ `94cd3b0ce`).
+4. **Next executable product focus (proposal):** Issue #5 / L5-3 `suntory-theme` package + starter delivery — full CBE in [`docs/plans/r03-next-wp-cbe-proposal.md`](plans/r03-next-wp-cbe-proposal.md). Issue #24 packed-consumer acceptance remains blocked until #5 lands.
 
 Full adjustment narrative: [`docs/plans/r03-roadmap-adjustment-proposal.md`](plans/r03-roadmap-adjustment-proposal.md).
