@@ -1,0 +1,154 @@
+{
+  "baseline": "5de25c40cf3778451107dd2508e869536dac27ad",
+  "candidate": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "contract": "Pinned Firefly behavior, F-66 and Issue 115 REA revision 4. Compare source-defined states and effect timings using exact computed values. Compare event/state ordering independent of frame jitter. Swup-owned user-agent behavior is compared with the pinned Firefly observation.",
+  "expectations": {
+    "G09:D1:0001": {
+      "same_node": true
+    },
+    "G09:D1:0002": {
+      "every_sample_keeps_initial_dark_theme": true
+    },
+    "G09:D1:0003": {
+      "same_node": true
+    },
+    "G09:D1:0004": {
+      "every_sample_keeps_initial_dark_theme": true
+    },
+    "G09:D1:0005": {
+      "same_node": false
+    },
+    "G09:D1:0006": {
+      "same_node": true
+    },
+    "G09:D1:0007": {
+      "same_node": true
+    },
+    "G09:D1:0008": {
+      "owner_decision": "REMOVE F-63"
+    },
+    "G09:D2:0001": {
+      "ordered": [
+        "visit:start",
+        "content:replace",
+        "page:view",
+        "visit:end"
+      ],
+      "class": "is-changing"
+    },
+    "G09:D2:0002": {
+      "duration_ms": 120,
+      "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "opacity": [
+        0,
+        1
+      ],
+      "translate_y": [
+        "2rem",
+        "0"
+      ]
+    },
+    "G09:D2:0003": {
+      "duration_ms": 120,
+      "easing": "cubic-bezier(0.55, 0.055, 0.675, 0.19)",
+      "opacity": [
+        1,
+        0
+      ],
+      "translate_y": [
+        "0",
+        "-2rem"
+      ]
+    },
+    "G09:D2:0004": {
+      "computed_ms": 120,
+      "properties": [
+        "opacity",
+        "transform"
+      ]
+    },
+    "G09:D2:0005": {
+      "effects_ms": [
+        8000,
+        500
+      ],
+      "easing": [
+        "cubic-bezier(0.1, 0.05, 0.1, 1)",
+        "ease-out"
+      ],
+      "first_canceled_by_finish": true
+    },
+    "G09:D2:0006": {
+      "duration_ms": 120,
+      "easing": "ease-out",
+      "opacity": [
+        0,
+        1
+      ]
+    },
+    "G09:D3:0001": {
+      "nonzero_invert_then_intermediate_then_identity": true,
+      "duration_ms": 220,
+      "easing": "linear"
+    },
+    "G09:D3:0002": {
+      "no_transform_effect": true
+    },
+    "G09:D3:0003": {
+      "no_instant_reset_before_content_replace": true
+    },
+    "G09:D3:0004": {
+      "transform_identity": true
+    },
+    "G09:D4:0001": {
+      "last_path": "start"
+    },
+    "G09:D4:0002": {
+      "compare_original_scroll_delta": true
+    },
+    "G09:D4:0003": {
+      "hash_matches_target": true,
+      "compare_target_viewport_offset": true,
+      "no_content_replace": true
+    },
+    "G09:D4:0004": {
+      "scroll_y": 0
+    },
+    "G09:D4:0005": {
+      "last_path": "start"
+    },
+    "G09:D4:0006": {
+      "compare_original_scroll_delta": true
+    },
+    "G09:D4:0007": {
+      "last_path": "target"
+    },
+    "G09:D4:0008": {
+      "transition_guard_absent": true
+    },
+    "G09:D5:0001": {
+      "scroll_unlock_precedes_next_render": true
+    },
+    "G09:D5:0002": {
+      "compare_original_motion_properties_and_readable_end": true
+    },
+    "G09:D5:0003": {
+      "record_native_invocation_and_completed_visit": true
+    },
+    "G09:D5:0004": {
+      "completed_visit_and_equivalent_motion_profile": true
+    },
+    "G09:D6:0001": {
+      "compare_focus_destination_and_tab_order": true
+    },
+    "G09:D6:0002": {
+      "target_reached_via_enter": true
+    },
+    "G09:D6:0003": {
+      "compare_focus_destination_and_tab_order": true
+    },
+    "G09:D6:0004": {
+      "target_reached_via_enter": true
+    }
+  }
+}
