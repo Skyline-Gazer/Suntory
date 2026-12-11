@@ -1,0 +1,80 @@
+"""OD-04 anchor validation for WP-08 evidence rows."""
+from __future__ import annotations
+
+import json
+import os
+
+from git_evidence import lf_sha256_path
+from wp08_anchors import line_range_valid, product_path_exists
+from wp08_config import BASELINE_B, WP08_ROOT
+
+
+def is_executed_row(row: dict) -> bool:
+	return bool(row.get("command"))
+
+
+def validate_od04(root: str, res: dict, *, fail, ok) -> None:
+	ev_path = os.path.join(root, "evidence.jsonl")
+	rows = [json.loads(ln) for ln in open(ev_path, encoding="utf-8") if ln.strip()]
+	product_path_checked = 0
+	line_range_checked = 0
+	executed_checked = 0
+	for row in rows:
+		cid = row["criterion_id"]
+		ep = row.get("evidence_path") or ""
+		lr = row.get("line_range") or ""
+		if lr and not ep:
+			fail(res, "product_line_range_valid", f"{cid} line_range without evidence_path")
+		if ep.startswith(("src/", "scripts/", "package.json")):
+			exists = product_path_exists(ep)
+			absence_claim = (
+				"absent" in row.get("observed", "").lower()
+				or "missing" in row.get("observed", "").lower()
+				or "remove" in row.get("expected", "").lower()
+			)
+			if exists:
+				product_path_checked += 1
+				if lr:
+					if not line_range_valid(ep, lr):
+						fail(res, "product_line_range_valid", f"{cid} {ep} {lr}")
+					else:
+						line_range_checked += 1
+			elif absence_claim:
+				product_path_checked += 1
+			else:
+				fail(res, "product_evidence_path_resolves", f"{cid} missing {ep} @ {BASELINE_B}")
+		if is_executed_row(row):
+			for key in ("command", "raw_log_path", "output_sha256"):
+				if not row.get(key):
+					fail(res, "executed_row_anchors", f"{cid} missing {key}")
+			raw_rel = row.get("raw_log_path", "")
+			full = os.path.join(root, raw_rel) if raw_rel else ""
+			if full and not os.path.isfile(full):
+				fail(res, "raw_log_path_resolves", f"{cid} -> {raw_rel}")
+			elif full:
+				got = lf_sha256_path(full)
+				want = row.get("output_sha256", "")
+				if want and got != want:
+					fail(res, "output_sha256_matches_log", f"{cid}")
+				else:
+					executed_checked += 1
+		obs = row.get("observed", "")
+		if not str(obs).strip():
+			fail(res, "observed_nonempty", cid)
+	if product_path_checked == 0:
+		fail(res, "product_evidence_path_resolves", "zero product paths examined")
+	else:
+		ok(res, "product_evidence_path_resolves", str(product_path_checked))
+	if line_range_checked == 0:
+		fail(res, "product_line_range_valid", "zero line ranges examined")
+	else:
+		ok(res, "product_line_range_valid", str(line_range_checked))
+	if executed_checked == 0:
+		fail(res, "executed_row_anchors", "zero executed rows examined")
+	else:
+		ok(res, "executed_row_anchors", str(executed_checked))
+	res["od04_counts"] = {
+		"product_path_checked": product_path_checked,
+		"line_range_checked": line_range_checked,
+		"executed_checked": executed_checked,
+	}

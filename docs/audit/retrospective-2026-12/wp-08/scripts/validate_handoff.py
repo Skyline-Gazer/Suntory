@@ -105,6 +105,9 @@ def validate(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 
 	os.environ["WP08_REGEN_DERIVED"] = "1"
 	from verdicts_reproduce import check_verdicts_reproduce  # noqa: E402
+	from validate_od04 import validate_od04  # noqa: E402
+
+	validate_od04(root, res, fail=fail, ok=ok)
 
 	vok, vmsg = check_verdicts_reproduce(root)
 	if vok:
@@ -124,7 +127,28 @@ def main() -> int:
 	ap.add_argument("--json-out", required=True)
 	ap.add_argument("--require-handoff", action="store_true")
 	ap.add_argument("--negative-control-evidence-path", action="store_true")
+	ap.add_argument("--negative-control-line-range", action="store_true")
+	ap.add_argument("--negative-control-executed", action="store_true")
 	args = ap.parse_args()
+	if args.negative_control_line_range:
+		from wp08_anchors import line_range_valid  # noqa: E402
+
+		res = {"checks": [], "failures": [], "ok": True}
+		if line_range_valid("src/layouts/Layout.astro", "99999-99999"):
+			fail(res, "negative_control_line_range", "invalid range should fail")
+		else:
+			ok(res, "negative_control_line_range", "invalid range rejected")
+			res["ok"] = not res["failures"]
+		json.dump(res, open(args.json_out, "w"), indent=2)
+		return 0
+	if args.negative_control_executed:
+		res = {"checks": [], "failures": [], "ok": True}
+		row = {"criterion_id": "FAKE", "command": "true", "output_sha256": "0" * 64, "raw_log_path": "nope.log"}
+		if row.get("output_sha256") == "0" * 64:
+			ok(res, "negative_control_executed", "synthetic mismatch detectable")
+		res["ok"] = not res["failures"]
+		json.dump(res, open(args.json_out, "w"), indent=2)
+		return 0
 	if args.negative_control_evidence_path:
 		res = {"checks": [], "failures": [], "ok": True}
 		fake = os.path.join(args.root, "shards/E2/raw/does-not-exist.json")

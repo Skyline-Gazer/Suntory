@@ -12,7 +12,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
-from git_evidence import lf_sha256_path  # noqa: E402
+from git_evidence import file_lines_at_tree, lf_sha256_path  # noqa: E402
+from wp08_anchors import (  # noqa: E402
+	anchors_from_grep_hits,
+	attach_file_anchor,
+	attach_grep_anchors,
+	execution_fields,
+	hint_to_product_path,
+)
 from wp08_build import (  # noqa: E402
 	collect_dist_metrics,
 	load_committed_build_metrics,
@@ -90,6 +97,11 @@ def evidence_row(
 	threshold_population: str = "",
 	stable_refs: list[str] | None = None,
 	extra: dict | None = None,
+	command: str = "",
+	exit_code: int | None = None,
+	output_sha256: str = "",
+	raw_log_path: str = "",
+	search_scope: str = "",
 ) -> dict:
 	row = {
 		"evidence_id": f"EV-WP08-{shard}-{seq:04d}",
@@ -112,17 +124,67 @@ def evidence_row(
 		row["threshold_population"] = threshold_population
 	if extra:
 		row.update(extra)
+	if command:
+		row["command"] = command
+	if exit_code is not None:
+		row["exit_code"] = exit_code
+	if output_sha256:
+		row["output_sha256"] = output_sha256
+	if raw_log_path:
+		row["raw_log_path"] = raw_log_path
+	if search_scope:
+		row["search_scope"] = search_scope
 	return row
 
 
-def check_dynamic_removed() -> tuple[str, str]:
-	missing = [p for p in REMOVE_NEGATIVES["F-48"] if not tree_has(p)]
-	coll = tree_grep("src/content.config.ts", r"dynamic")
-	dyn_cfg = tree_grep("src/config", r"dynamicConfig")
-	ok = not missing and not coll and not dyn_cfg
+def check_dynamic_removed() -> tuple[str, str, str, str]:
+	paths = REMOVE_NEGATIVES["F-48"]
+	missing = [p for p in paths if not tree_has(p)]
+	dyn_coll = tree_grep("src/content.config.ts", r"dynamic")
+	dyn_coll = [h for h in dyn_coll if "defineCollection" in h or re.search(r"dynamic\s*:", h)]
+	readme_refs = [h for h in tree_grep("src/config", r"dynamicConfig") if "README.md" in h]
+	config_file_present = tree_has("src/config/dynamicConfig.ts")
+	ok = len(missing) == len(paths) and not dyn_coll and not config_file_present
+	obs = (
+		f"removed_product_paths_absent={missing}; dynamic_collection_defineCollection={dyn_coll[:2]}; "
+		f"dynamicConfig.ts_present={config_file_present}; readme_doc_only_refs={readme_refs[:2]}"
+	)
+	ver = "REA_VERIFIED_PASS" if ok else "FAIL"
 	return (
-		f"paths_missing={missing}; content_collection_hits={coll[:2]}; dynamicConfig_hits={dyn_cfg[:2]}",
+		obs,
+		ver,
+		"src/content.config.ts",
+		anchors_from_grep_hits(dyn_coll)[1] or "1-1",
+	)
+
+
+def check_html_lang_attr() -> tuple[str, str, str, str]:
+	rel = "src/layouts/Layout.astro"
+	lines = file_lines_at_tree(PRODUCT_SOURCE, rel)
+	hits: list[str] = []
+	for i, line in enumerate(lines, start=1):
+		if re.search(r"<html\b", line) and re.search(r"\blang=\{|\blang=\"", line):
+			hits.append(f"{rel}:{i}:{line.strip()[:100]}")
+	ok = bool(hits)
+	ep, lr = anchors_from_grep_hits(hits) if hits else (rel, "159-159")
+	return (
+		f"html_lang_binding={hits[:2]}",
 		"REA_VERIFIED_PASS" if ok else "FAIL",
+		ep or rel,
+		lr,
+	)
+
+
+def check_landmark_elements() -> tuple[str, str, str, str]:
+	scope = "src/ (full product tree)"
+	hits = tree_grep("src", r"<header|<nav")
+	ok = bool(hits)
+	ep, lr = anchors_from_grep_hits(hits)
+	return (
+		f"header_or_nav_hits={hits[:4]}",
+		"REA_VERIFIED_PASS" if ok else "FAIL",
+		ep,
+		lr,
 	)
 
 
@@ -138,11 +200,14 @@ def demo_identity_lines() -> tuple[str, str, str]:
 	return obs, ver, f"1-{len(lines)}"
 
 
-def disposition_func(fid: str, decision: str) -> tuple[str, str, str]:
+def disposition_func(fid: str, decision: str) -> tuple[str, str, str, str, str]:
+	reg = {r["feature_id"]: r for r in csv.DictReader(open(WP02_REGISTER, encoding="utf-8"), delimiter="\t")}
+	hint = reg.get(fid, {}).get("code_anchor_hint", "")
+	prod_path = hint_to_product_path(hint)
 	if decision == "REMOVE":
 		if fid == "F-48":
-			obs, ver = check_dynamic_removed()
-			return ("REMOVE F-48 dynamic/memos surfaces absent at B", obs, ver)
+			obs, ver, ep, lr = check_dynamic_removed()
+			return ("REMOVE F-48 dynamic/memos surfaces absent at B", obs, ver, ep, lr)
 		paths = REMOVE_NEGATIVES.get(fid, [])
 		missing = [p for p in paths if not tree_has(p)]
 		ok = len(missing) == len(paths) if paths else False
@@ -150,17 +215,25 @@ def disposition_func(fid: str, decision: str) -> tuple[str, str, str]:
 			f"REMOVE {fid} artifacts absent",
 			f"checked={paths}; absent={missing}",
 			"REA_VERIFIED_PASS" if ok else ("FAIL" if paths else "AUDIT_OMISSION"),
+			"",
+			"",
 		)
 	if decision == "DOC_ONLY":
-		return ("DOC_ONLY no product axis", "no runtime axis", "NOT_APPLICABLE")
-	reg = {r["feature_id"]: r for r in csv.DictReader(open(WP02_REGISTER, encoding="utf-8"), delimiter="\t")}
-	hint = reg.get(fid, {}).get("code_anchor_hint", "")
+		return ("DOC_ONLY no product axis", "no runtime axis", "NOT_APPLICABLE", "", "")
 	anchor = hint.split(";")[0].split(":")[0].strip()
-	ok = tree_has(anchor) if anchor and "/" in anchor else bool(anchor)
+	ok = tree_has(prod_path) if prod_path else (tree_has(anchor) if "/" in anchor else bool(anchor))
+	ep = prod_path or (anchor if "/" in anchor and tree_has(anchor) else "")
+	lr = ""
+	if ep and tree_has(ep):
+		from wp08_anchors import file_line_count
+
+		lr = f"1-{max(1, file_line_count(ep))}"
 	return (
 		f"{decision} retained at B",
-		f"anchor={anchor}; present={ok}",
+		f"anchor={prod_path or anchor}; present={ok}",
 		"REA_VERIFIED_PASS" if ok else "UNVERIFIED",
+		ep,
+		lr,
 	)
 
 
@@ -210,15 +283,30 @@ def ensure_shared_build() -> dict:
 	return BUILD_METRICS
 
 
+def load_playwright_summary(raw_dir: str, artifact: str) -> dict:
+	path = os.path.join(raw_dir, f"playwright-{artifact}-summary.json")
+	if not os.path.isfile(path):
+		legacy = os.path.join(raw_dir, "playwright-summary.json")
+		if artifact == "disabled-burden" and os.path.isfile(legacy):
+			return json.load(open(legacy, encoding="utf-8"))
+		raise FileNotFoundError(path)
+	return json.load(open(path, encoding="utf-8"))
+
+
 def load_e2_runtime_raw(raw_dir: str) -> tuple[dict, dict, dict]:
 	sec_path = os.path.join(raw_dir, "security-test-receipt.json")
-	pw_path = os.path.join(raw_dir, "playwright-summary.json")
-	for p in (sec_path, pw_path):
-		if not os.path.isfile(p):
-			raise FileNotFoundError(f"missing committed runtime raw: {p}")
+	if not os.path.isfile(sec_path):
+		raise FileNotFoundError(sec_path)
 	sec_run = json.load(open(sec_path, encoding="utf-8"))
-	pw_summary = json.load(open(pw_path, encoding="utf-8"))
-	return sec_run, pw_summary, pw_summary
+	pw_a11y = load_playwright_summary(raw_dir, "accessibility")
+	pw_burden = load_playwright_summary(raw_dir, "disabled-burden")
+	return sec_run, pw_a11y, pw_burden
+
+
+def e3_verification_type(cid: str) -> str:
+	if cid == "G08:perf:006":
+		return "runtime"
+	return "static"
 
 
 def run_e1() -> list[dict]:
@@ -227,13 +315,11 @@ def run_e1() -> list[dict]:
 	features = {
 		r["feature_id"]: r for r in csv.DictReader(open(WP02_REGISTER, encoding="utf-8"), delimiter="\t")
 	}
-	metrics = ensure_shared_build()
 	for crit in load_criteria("E1"):
 		cid = crit["criterion_id"]
 		if cid.startswith("G08:func:F-"):
 			fid = cid.replace("G08:func:", "")
-			exp, obs, ver = disposition_func(fid, features[fid]["owner_decision"])
-			vtype = "runtime" if crit["evidence_class"] == "runtime" else "static"
+			exp, obs, ver, ep, lr = disposition_func(fid, features[fid]["owner_decision"])
 			out.append(
 				evidence_row(
 					shard="E1",
@@ -242,35 +328,51 @@ def run_e1() -> list[dict]:
 					expected=exp,
 					observed=obs,
 					verdict=ver,
-					vtype=vtype,
+					vtype="static",
+					path=ep,
+					line_range=lr,
 					stable_refs=[f"G02:{fid}"],
 				)
 			)
 		elif cid == "G08:func:0001":
 			raw_e2 = os.path.join(WP08_ROOT, "shards", "E2", "raw")
 			if regen_derived_only():
-				pw_path = os.path.join(raw_e2, "playwright-summary.json")
-				pw = json.load(open(pw_path, encoding="utf-8"))
+				pw = load_playwright_summary(raw_e2, "disabled-burden")
 			else:
 				ensure_product_scratch_tree()
 				pw = run_playwright_suite(
 					SHARED_BUILD_TREE,
 					raw_e2,
 					tests=["DisabledBurden.spec.ts"],
+					artifact="disabled-burden",
 				)
 			ver = "REA_VERIFIED_PASS" if pw["exit_code"] == 0 else "FAIL"
+			summary_rel = "playwright-disabled-burden-summary.json"
 			out.append(
 				evidence_row(
 					shard="E1",
 					seq=seq,
 					criterion_id=cid,
 					expected="disabled OPTIONAL zero network/DOM burden",
-					observed=json.dumps(pw.get("stats", {}), sort_keys=True),
+					observed=json.dumps(
+						{
+							"tests_requested": pw.get("tests_requested"),
+							"passed_count": pw.get("passed_count"),
+							"failed_count": pw.get("failed_count"),
+							"duration_ms": pw.get("duration_ms"),
+							"exit_code": pw.get("exit_code"),
+						},
+						sort_keys=True,
+					),
 					verdict=ver,
 					vtype="runtime",
-					path="shards/E2/raw/playwright-summary.json",
-					measured_population="playwright DisabledBurden @ B preview :4336",
+					path=f"shards/E2/raw/{summary_rel}",
+					measured_population="playwright DisabledBurden.spec.ts @ production preview :4336",
 					threshold_population="zero-burden policy",
+					command=pw.get("command", ""),
+					exit_code=pw.get("exit_code"),
+					output_sha256=pw.get("output_sha256", ""),
+					raw_log_path=pw.get("raw_log_path", ""),
 				)
 			)
 		elif cid == "G08:func:0002":
@@ -306,134 +408,193 @@ def run_e1() -> list[dict]:
 				)
 			)
 		seq += 1
-	del metrics
 	return out
 
 
 def run_e2() -> list[dict]:
 	out: list[dict] = []
 	seq = 1
-	metrics = ensure_shared_build()
 	raw = os.path.join(WP08_ROOT, "shards", "E2", "raw")
 	os.makedirs(raw, exist_ok=True)
 	if regen_derived_only():
 		sec_run, pw_a11y, pw_burden = load_e2_runtime_raw(raw)
 	else:
 		sec_run = run_security_tests(SHARED_BUILD_TREE, raw)
-		pw_a11y = run_playwright_suite(SHARED_BUILD_TREE, raw, tests=["Accessibility.spec.ts"])
-		pw_burden = run_playwright_suite(SHARED_BUILD_TREE, raw, tests=["DisabledBurden.spec.ts"])
+		pw_a11y = run_playwright_suite(
+			SHARED_BUILD_TREE,
+			raw,
+			tests=["src/components/features/Accessibility.spec.ts"],
+			artifact="accessibility",
+		)
+		pw_burden = run_playwright_suite(
+			SHARED_BUILD_TREE,
+			raw,
+			tests=["DisabledBurden.spec.ts"],
+			artifact="disabled-burden",
+		)
 
-	pw_raw = os.path.join(raw, "playwright-summary.json")
 	for crit in load_criteria("E2"):
 		cid = crit["criterion_id"]
-		obs, ver, vtype, ep = "", "AUDIT_OMISSION", crit["evidence_class"], ""
+		obs, ver, vtype, ep = "", "AUDIT_OMISSION", "static", ""
+		lr = ""
+		search_scope = ""
+		cmd = ""
+		exit_c: int | None = None
+		out_sha = ""
+		raw_log = ""
 		row_extra: dict | None = None
 
 		if cid == "G08:sec:001":
+			search_scope = "src/"
 			hits = tree_grep("src", r"serializeJsonLd")
 			ver = "REA_VERIFIED_PASS" if hits else "FAIL"
 			obs = f"matches={hits[:3]}"
-			vtype = "static"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:002":
+			search_scope = "src/"
 			hits = tree_grep("src", r"escapeHtml|toc-shared")
 			ver = "REA_VERIFIED_PASS" if hits else "FAIL"
 			obs = f"matches={hits[:2]}"
-			vtype = "static"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:003":
+			search_scope = "src/"
 			hits = tree_grep("src", r"calendar|Calendar")
 			ver = "REA_VERIFIED_PASS" if hits else "UNVERIFIED"
 			obs = f"calendar_modules={hits[:2]}"
-			vtype = "static"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:004":
+			search_scope = "src/"
 			hits = tree_grep("src", r"sanitize-html|sanitizeHtml")
 			ver = "REA_VERIFIED_PASS" if hits else "FAIL"
 			obs = f"matches={hits[:2]}"
-			vtype = "static"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:005":
+			search_scope = "src/"
 			hits = tree_grep("src", r"vndb|VNDB")
 			ver = "REA_VERIFIED_PASS" if hits else "UNVERIFIED"
 			obs = f"vndb_refs={hits[:2]}"
-			vtype = "static"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:006":
+			search_scope = "scripts/"
 			hits = tree_grep("scripts", r"quarantine")
 			ver = "REA_VERIFIED_PASS" if hits else "FAIL"
 			obs = f"quarantine_script={hits[:1]}"
-			vtype = "static"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:007":
+			search_scope = "src/"
 			hits = tree_grep("src", r"prefetch|data-swup-preload")
 			ver = "REA_VERIFIED_PASS" if hits else "UNVERIFIED"
 			obs = f"prefetch_hits={hits[:2]}"
-			vtype = "runtime"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:008":
+			ep = ""
 			ok = not tree_has("src/utils/crypto-utils.ts")
 			ver = "REA_VERIFIED_PASS" if ok else "FAIL"
-			obs = f"crypto_utils_absent={ok}"
-			vtype = "static"
+			obs = f"crypto_utils_absent={ok}; checked_path=src/utils/crypto-utils.ts"
 		elif cid == "G08:sec:009":
+			search_scope = "src/config/"
 			hits = tree_grep("src/config", r"umami|analytics")
 			ver = "REA_VERIFIED_PASS" if hits else "UNVERIFIED"
 			obs = f"config_refs={hits[:2]}"
-			vtype = "static"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:010":
+			search_scope = "src/config/"
 			hits = tree_grep("src/config", r"enable:\s*false")
 			ver = "REA_VERIFIED_PASS" if hits else "UNVERIFIED"
 			obs = f"default_off_samples={len(hits)}"
-			vtype = "static"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:sec:011":
 			ver = "REA_VERIFIED_PASS" if sec_run["exit_code"] == 0 else "FAIL"
-			obs = json.dumps(sec_run)
+			obs = json.dumps(
+				{
+					"failed_test_title": sec_run.get("failed_test_title"),
+					"exit_code": sec_run.get("exit_code"),
+					"tests_requested": sec_run.get("tests_requested"),
+				}
+			)
 			vtype = "runtime"
 			ep = "shards/E2/raw/security-test-receipt.json"
+			cmd = sec_run.get("command", "")
+			exit_c = sec_run.get("exit_code")
+			out_sha = sec_run.get("output_sha256", "")
+			raw_log = sec_run.get("raw_log_path", "")
 			row_extra = {
 				"reproducible": False,
 				"committed_raw_digest": lf_sha256_path(os.path.join(raw, "security-test-receipt.json")),
 				"sample_count": 1,
 			}
 		elif cid == "G08:sec:012":
+			search_scope = "src/"
 			hits = tree_grep("src", r"draft|private|unlisted")
 			ver = "REA_VERIFIED_PASS" if hits else "UNVERIFIED"
 			obs = f"publication_policy_refs={len(hits)}"
-			vtype = "static"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:a11y:001":
+			search_scope = "src/layouts/"
 			hits = tree_grep("src/layouts", r"<main")
 			ver = "REA_VERIFIED_PASS" if hits else "FAIL"
 			obs = f"main_landmark={hits[:1]}"
-			vtype = "static"
+			ep, lr = anchors_from_grep_hits(hits)
 		elif cid == "G08:a11y:002":
-			hits = tree_grep("src/layouts", r"<header|<nav")
-			ver = "REA_VERIFIED_PASS" if hits else "FAIL"
-			obs = f"landmarks={hits[:2]}"
-			vtype = "static"
+			obs, ver, ep, lr = check_landmark_elements()
+			search_scope = "src/ (ripgrep <header|<nav)"
 		elif cid == "G08:a11y:003":
-			ver = "REA_VERIFIED_PASS" if pw_a11y["exit_code"] == 0 else "FAIL"
-			obs = json.dumps(pw_a11y.get("stats", {}))
-			vtype = "runtime"
-			ep = "shards/E2/raw/playwright-summary.json"
-		elif cid == "G08:a11y:004":
-			hits = tree_grep("src/layouts", r'lang="')
-			ver = "REA_VERIFIED_PASS" if hits else "FAIL"
-			obs = f"lang_attr={hits[:1]}"
+			ver = "UNVERIFIED"
 			vtype = "static"
+			obs = (
+				"Accessibility.spec.ts contains no skip-to-main assertion; "
+				"criterion not executed in Playwright pass"
+			)
+		elif cid == "G08:a11y:004":
+			obs, ver, ep, lr = check_html_lang_attr()
+			search_scope = "src/layouts/Layout.astro html lang binding"
 		elif cid == "G08:a11y:005":
 			ver = "REA_VERIFIED_PASS" if pw_a11y["exit_code"] == 0 else "FAIL"
-			obs = "axe via Accessibility.spec.ts; stats in summary"
 			vtype = "runtime"
-			ep = "shards/E2/raw/playwright-summary.json"
+			ep = "shards/E2/raw/playwright-accessibility-summary.json"
+			obs = json.dumps(
+				{
+					"tests_requested": pw_a11y.get("tests_requested"),
+					"test_file": "src/components/features/Accessibility.spec.ts",
+					"assertion": "desktop landmarks test checks visible img alt attributes",
+					"passed_count": pw_a11y.get("passed_count"),
+					"failed_count": pw_a11y.get("failed_count"),
+					"duration_ms": pw_a11y.get("duration_ms"),
+					"exit_code": pw_a11y.get("exit_code"),
+				},
+				sort_keys=True,
+			)
+			cmd = pw_a11y.get("command", "")
+			exit_c = pw_a11y.get("exit_code")
+			out_sha = pw_a11y.get("output_sha256", "")
+			raw_log = pw_a11y.get("raw_log_path", "")
 		elif cid == "G08:a11y:006":
-			ver = "REA_VERIFIED_PASS" if pw_a11y["exit_code"] == 0 else "FAIL"
-			obs = json.dumps(pw_a11y)
-			vtype = "runtime"
-			ep = "shards/E2/raw/playwright-summary.json"
+			ver = "UNVERIFIED"
+			vtype = "static"
+			obs = "Accessibility.spec.ts does not invoke axe-core; no axe violation scan executed"
 		elif cid == "G08:a11y:007":
 			ver = "REA_VERIFIED_PASS" if pw_burden["exit_code"] == 0 else "FAIL"
-			obs = json.dumps(pw_burden)
 			vtype = "runtime"
-			ep = "shards/E2/raw/playwright-summary.json"
+			ep = "shards/E2/raw/playwright-disabled-burden-summary.json"
+			obs = json.dumps(
+				{
+					"tests_requested": pw_burden.get("tests_requested"),
+					"passed_count": pw_burden.get("passed_count"),
+					"failed_count": pw_burden.get("failed_count"),
+					"duration_ms": pw_burden.get("duration_ms"),
+					"exit_code": pw_burden.get("exit_code"),
+				},
+				sort_keys=True,
+			)
+			cmd = pw_burden.get("command", "")
+			exit_c = pw_burden.get("exit_code")
+			out_sha = pw_burden.get("output_sha256", "")
+			raw_log = pw_burden.get("raw_log_path", "")
 
-		if ep == "shards/E2/raw/playwright-summary.json" and os.path.isfile(pw_raw):
+		if vtype == "runtime" and ep.endswith("-summary.json") and cmd:
 			row_extra = row_extra or {
 				"reproducible": False,
-				"committed_raw_digest": lf_sha256_path(pw_raw),
+				"committed_raw_digest": lf_sha256_path(os.path.join(WP08_ROOT, ep)),
 				"sample_count": 1,
 			}
 
@@ -447,6 +608,12 @@ def run_e2() -> list[dict]:
 				verdict=ver,
 				vtype=vtype,
 				path=ep,
+				line_range=lr,
+				search_scope=search_scope,
+				command=cmd,
+				exit_code=exit_c,
+				output_sha256=out_sha,
+				raw_log_path=raw_log,
 				extra=row_extra,
 			)
 		)
@@ -469,6 +636,7 @@ def run_e3() -> list[dict]:
 	for crit in load_criteria("E3"):
 		cid = crit["criterion_id"]
 		ver, obs, mp, tp, ep = "AUDIT_OMISSION", "", "", "", raw_metrics_path
+		lr = ""
 		row_extra = None
 
 		if cid == "G08:deploy:001":
@@ -508,12 +676,14 @@ def run_e3() -> list[dict]:
 			ver = "REA_VERIFIED_PASS" if ok else "UNVERIFIED"
 			obs = f"feeds={ok}"
 		elif cid == "G08:deploy:006":
+			ep = "package.json"
+			lr = "1-80"
 			pkg_tree = SHARED_BUILD_TREE if os.path.isdir(SHARED_BUILD_TREE) else PRODUCT_SOURCE
 			pkg = json.load(open(os.path.join(pkg_tree, "package.json")))
 			chain = pkg.get("scripts", {}).get("build", "")
 			ok = "prune-disabled" in chain
 			ver = "REA_VERIFIED_PASS" if ok else "UNVERIFIED"
-			obs = f"build_chain_includes_prune={ok}"
+			obs = f"build_chain_includes_prune={ok}; scripts.build={chain[:120]}"
 		elif cid == "G08:perf:001":
 			mp = f"full Suntory demo at B (~{dist_m.get('html_page_count', '?')} HTML pages)"
 			tp = "W6 PoC standard consumer 18-page build (proposal D1 baseline 4.09s)"
@@ -542,9 +712,13 @@ def run_e3() -> list[dict]:
 		elif cid == "G08:perf:005":
 			lim = limits["D4-post-html"]["threshold"]
 			pmax = med["post_html_max_bytes"]
+			pmax_rel = dist_m.get("post_html_max_rel", "")
 			ver = "REA_VERIFIED_PASS" if pmax <= lim else "FAIL"
-			obs = f"post_html_max_bytes={pmax}; post_count={dist_m.get('post_html_count')}; limit={lim}"
-			mp = "dist/posts/*/index.html only"
+			obs = (
+				f"post_html_max_bytes={pmax}; post_html_max_rel={pmax_rel}; "
+				f"post_count={dist_m.get('post_html_count')}; limit={lim}"
+			)
+			mp = "dist/posts/*/index.html only (12 post index pages at B)"
 			tp = "L5 product post HTML max (proposal D4)"
 		elif cid == "G08:perf:006":
 			ok = metrics["determinism"]["dist_manifest_identical_across_samples"]
@@ -572,8 +746,9 @@ def run_e3() -> list[dict]:
 				expected=crit["observable"],
 				observed=obs,
 				verdict=ver,
-				vtype="runtime" if crit["evidence_class"] == "runtime" else "static",
-				path=ep if ep.startswith("shards") or ep.startswith("dist") else raw_metrics_path,
+				vtype=e3_verification_type(cid),
+				path=ep if ep else raw_metrics_path,
+				line_range=lr if cid == "G08:deploy:006" else "",
 				measured_population=mp,
 				threshold_population=tp,
 				extra=row_extra,

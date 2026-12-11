@@ -5,7 +5,11 @@ import json
 import os
 import re
 import subprocess
-from pathlib import Path
+import time
+
+from git_evidence import lf_sha256_path
+
+from wp08_anchors import execution_fields
 
 
 def normalize_output(text: str, scratch: str) -> str:
@@ -14,41 +18,84 @@ def normalize_output(text: str, scratch: str) -> str:
 	return text
 
 
-def run_playwright_suite(tree: str, raw_dir: str, *, tests: list[str]) -> dict:
+def _parse_playwright_counts(text: str) -> tuple[int, int, int]:
+	passed = failed = skipped = 0
+	if m := re.search(r"(\d+)\s+passed", text):
+		passed = int(m.group(1))
+	if m := re.search(r"(\d+)\s+failed", text):
+		failed = int(m.group(1))
+	if m := re.search(r"(\d+)\s+skipped", text):
+		skipped = int(m.group(1))
+	return passed, failed, skipped
+
+
+def run_playwright_suite(
+	tree: str,
+	raw_dir: str,
+	*,
+	tests: list[str],
+	artifact: str,
+) -> dict:
 	os.makedirs(raw_dir, exist_ok=True)
 	env = os.environ.copy()
 	env["CI"] = "1"
 	cmd = ["pnpm", "exec", "playwright", "test", *tests, "--reporter=line"]
+	start = time.monotonic()
 	proc = subprocess.run(cmd, cwd=tree, env=env, capture_output=True, text=True)
-	raw_log = os.path.join(raw_dir, "playwright-transcript.log")
-	open(raw_log, "w", encoding="utf-8").write(
-		normalize_output((proc.stdout or "") + (proc.stderr or ""), tree)
-	)
-	summary_path = os.path.join(raw_dir, "playwright-summary.json")
+	elapsed_ms = int((time.monotonic() - start) * 1000)
+	combined = (proc.stdout or "") + (proc.stderr or "")
+	log_abs = os.path.join(raw_dir, f"playwright-{artifact}-transcript.log")
+	open(log_abs, "w", encoding="utf-8").write(normalize_output(combined, tree))
+	passed, failed, skipped = _parse_playwright_counts(combined)
+	summary_path = os.path.join(raw_dir, f"playwright-{artifact}-summary.json")
 	summary = {
-		"exit_code": proc.returncode,
+		"command": " ".join(cmd),
 		"tests_requested": tests,
+		"exit_code": proc.returncode,
+		"passed_count": passed,
+		"failed_count": failed,
+		"skipped_count": skipped,
+		"duration_ms": elapsed_ms,
 		"passed": proc.returncode == 0,
 	}
+	ex = execution_fields(
+		command=" ".join(cmd),
+		cwd=tree,
+		exit_code=proc.returncode,
+		raw_log_abs=log_abs,
+	)
+	summary.update(ex)
 	json.dump(summary, open(summary_path, "w"), indent=2)
+	summary["_summary_relpath"] = os.path.relpath(summary_path, raw_dir).replace("\\", "/")
 	return summary
 
 
 def run_security_tests(tree: str, raw_dir: str) -> dict:
 	os.makedirs(raw_dir, exist_ok=True)
-	proc = subprocess.run(
-		["pnpm", "test:security"],
-		cwd=tree,
-		capture_output=True,
-		text=True,
-	)
+	cmd = ["pnpm", "test:security"]
+	proc = subprocess.run(cmd, cwd=tree, capture_output=True, text=True)
+	log_abs = os.path.join(raw_dir, "security-test-transcript.log")
+	combined = (proc.stdout or "") + (proc.stderr or "")
+	open(log_abs, "w", encoding="utf-8").write(normalize_output(combined, tree))
+	fail_title = ""
+	for line in combined.splitlines():
+		if line.strip().startswith("✖ "):
+			fail_title = line.strip().removeprefix("✖ ").split("(")[0].strip()
+			break
 	out_path = os.path.join(raw_dir, "security-test-receipt.json")
 	payload = {
-		"command": "pnpm test:security",
+		"command": " ".join(cmd),
+		"tests_requested": ["scripts/security-regressions.test.mjs"],
 		"exit_code": proc.returncode,
-		"stdout_sha256_prefix": proc.stdout[:200] if proc.stdout else "",
+		"failed_test_title": fail_title,
+		"passed": proc.returncode == 0,
 	}
+	ex = execution_fields(
+		command=" ".join(cmd),
+		cwd=tree,
+		exit_code=proc.returncode,
+		raw_log_abs=log_abs,
+	)
+	payload.update(ex)
 	json.dump(payload, open(out_path, "w"), indent=2)
-	log_path = os.path.join(raw_dir, "security-test-transcript.log")
-	open(log_path, "w", encoding="utf-8").write(normalize_output(proc.stdout + proc.stderr, tree))
 	return payload

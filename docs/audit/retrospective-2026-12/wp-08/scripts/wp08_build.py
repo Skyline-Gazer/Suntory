@@ -94,6 +94,12 @@ def collect_dist_metrics(tree: str) -> dict:
 	for p in dist.glob("posts/*/index.html"):
 		post_html.append(p.stat().st_size)
 	post_max = max(post_html) if post_html else 0
+	post_max_rel = ""
+	if post_html:
+		for p in dist.glob("posts/*/index.html"):
+			if p.stat().st_size == post_max:
+				post_max_rel = f"dist/{p.relative_to(dist)}".replace("\\", "/")
+				break
 	post_median = sorted(post_html)[len(post_html) // 2] if post_html else 0
 
 	router_assets: list[str] = []
@@ -117,6 +123,7 @@ def collect_dist_metrics(tree: str) -> dict:
 		"pagefind_total_bytes": pagefind,
 		"post_html_count": len(post_html),
 		"post_html_max_bytes": post_max,
+		"post_html_max_rel": post_max_rel,
 		"post_html_median_bytes": post_median,
 		"router_named_chunks": router_assets,
 		"html_script_refs_router": loaded_router_js,
