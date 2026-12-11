@@ -67,7 +67,10 @@ def tree_has(path: str) -> bool:
 def tree_grep(rel: str, pattern: str) -> list[str]:
 	cmd = ["rg", "-n", pattern, rel]
 	try:
-		return subprocess.check_output(cmd, cwd=PRODUCT_SOURCE, stderr=subprocess.DEVNULL, text=True).strip().splitlines()
+		lines = subprocess.check_output(
+			cmd, cwd=PRODUCT_SOURCE, stderr=subprocess.DEVNULL, text=True
+		).strip().splitlines()
+		return sorted(lines)
 	except subprocess.CalledProcessError:
 		return []
 
