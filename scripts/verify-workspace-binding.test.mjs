@@ -39,6 +39,7 @@ const EXIT = {
 	WP_EXECUTION_READINESS_DIRTY: 25,
 	WP_EXECUTION_READINESS_UNPUSHED: 26,
 	WP_EXECUTION_BASELINE_HEAD_DRIFT: 27,
+	WP_EXECUTION_BASELINE_TREE_DRIFT: 28,
 	WP_EXECUTION_BASELINE_REMOTE_DRIFT: 29,
 };
 
@@ -121,6 +122,22 @@ function remoteBranchHead(fetchUrl, ref) {
 	return out.split(/\s+/)[0];
 }
 
+/** Copied bindings only: align product dev pins with live remote (record file unchanged). */
+function liveProductBaseline(fetchUrl, template = loadRecord()) {
+	const commit_sha = remoteBranchHead(fetchUrl, "refs/heads/dev");
+	const tree_sha = execFileSync(
+		"gh",
+		[
+			"api",
+			`repos/${template.repository.owner}/${template.repository.name}/git/commits/${commit_sha}`,
+			"--jq",
+			".tree.sha",
+		],
+		{ encoding: "utf8" },
+	).trim();
+	return { commit_sha, tree_sha };
+}
+
 function writeBinding(path, record) {
 	writeFileSync(path, `${JSON.stringify(record, null, "\t")}\n`);
 }
@@ -130,6 +147,12 @@ function copyBinding(mutator) {
 	const dir = mkdtempSync(join(tmpdir(), "wsb-binding-"));
 	const path = join(dir, "binding.json");
 	const record = loadRecord(bindingPath);
+	if (ghAvailable()) {
+		Object.assign(
+			record.product_baseline,
+			liveProductBaseline(record.repository.remotes.fetch, record),
+		);
+	}
 	mutator(record);
 	writeBinding(path, record);
 	return { dir, path, record };
@@ -166,6 +189,15 @@ function synthBindingRoot(root, recordOverrides) {
 	const dir = mkdtempSync(join(tmpdir(), "wsb-synth-"));
 	const path = join(dir, "binding.json");
 	Object.assign(record, recordOverrides);
+	if (
+		ghAvailable() &&
+		recordOverrides.product_baseline === undefined
+	) {
+		Object.assign(
+			record.product_baseline,
+			liveProductBaseline(record.repository.remotes.fetch, record),
+		);
+	}
 	writeBinding(path, record);
 	return { dir, path, record };
 }
@@ -411,6 +443,105 @@ test("§4.D dirty workspace: readiness failure not identity failure", {
 		});
 		assert.equal(ready.status, EXIT.WP_EXECUTION_READINESS_DIRTY);
 		assert.equal(ready.failName, "WP_EXECUTION_READINESS_DIRTY");
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("§4.D clean worktree with unpushed commit: WP_EXECUTION_READINESS_UNPUSHED", {
+	skip: !bindingOk || !ghOk,
+}, () => {
+	const root = mkdtempSync(join(tmpdir(), "wsb-unpushed-"));
+	const repoDir = join(root, "repo");
+	mkdirSync(repoDir, { recursive: true });
+	const fetch = layout.fetchUrl;
+	const common = initRepoWithOrigin(repoDir, { fetch, push: fetch });
+	const pushedSha = git(repoDir, ["rev-parse", "HEAD"]);
+	execFileSync("git", ["update-ref", `refs/remotes/origin/dev`, pushedSha], {
+		cwd: repoDir,
+	});
+	execFileSync("git", ["branch", "-M", "dev"], { cwd: repoDir });
+	execFileSync("git", ["branch", "--set-upstream-to=origin/dev"], {
+		cwd: repoDir,
+	});
+	execFileSync("git", ["commit", "--allow-empty", "-m", "unpushed-tip"], {
+		cwd: repoDir,
+	});
+	const productBaseline = liveProductBaseline(fetch);
+	const { path, dir } = synthBindingRoot(root, {
+		git_common_directory: common,
+		product_baseline: productBaseline,
+		per_wp_execution_baselines: {
+			"WP-UNPUSHED": {
+				remote_ref: "refs/heads/dev",
+				commit_sha: pushedSha,
+				tree_sha: git(repoDir, ["rev-parse", `${pushedSha}^{tree}`]),
+			},
+		},
+	});
+	try {
+		const res = runVerifier({
+			binding: path,
+			worktree: repoDir,
+			env: { ...process.env, TMPDIR: root },
+			extraArgs: ["--execution-ready", "--wp", "WP-UNPUSHED"],
+		});
+		assert.equal(res.status, EXIT.WP_EXECUTION_READINESS_UNPUSHED);
+		assert.equal(res.failName, "WP_EXECUTION_READINESS_UNPUSHED");
+		assert.match(res.combined, /unpushed_commits=1/);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("§4.D per-WP baseline tree drift when head and remote match recorded commit", {
+	skip: !bindingOk || !ghOk,
+}, () => {
+	const root = mkdtempSync(join(tmpdir(), "wsb-tree-drift-"));
+	const repoDir = join(root, "repo");
+	mkdirSync(repoDir, { recursive: true });
+	const fetch = layout.fetchUrl;
+	execFileSync("git", ["init"], { cwd: repoDir });
+	execFileSync("git", ["remote", "add", "origin", fetch], { cwd: repoDir });
+	execFileSync("git", ["fetch", "origin", "refs/heads/dev"], {
+		cwd: repoDir,
+		stdio: "ignore",
+	});
+	const devSha = remoteBranchHead(fetch, "refs/heads/dev");
+	execFileSync("git", ["fetch", "origin", devSha], {
+		cwd: repoDir,
+		stdio: "ignore",
+	});
+	execFileSync("git", ["checkout", "-B", "dev", devSha], { cwd: repoDir });
+	execFileSync("git", ["branch", "--set-upstream-to=origin/dev"], {
+		cwd: repoDir,
+	});
+	const actualTree = git(repoDir, ["rev-parse", "HEAD^{tree}"]);
+	const common = resolveGitCommon(repoDir);
+	const productBaseline = liveProductBaseline(fetch);
+	const { path, dir } = synthBindingRoot(root, {
+		git_common_directory: common,
+		product_baseline: productBaseline,
+		per_wp_execution_baselines: {
+			"WP-TREE": {
+				remote_ref: "refs/heads/dev",
+				commit_sha: devSha,
+				tree_sha: "0".repeat(40),
+			},
+		},
+	});
+	try {
+		assert.notEqual(actualTree, "0".repeat(40));
+		const res = runVerifier({
+			binding: path,
+			worktree: repoDir,
+			env: { ...process.env, TMPDIR: root },
+			extraArgs: ["--execution-ready", "--wp", "WP-TREE"],
+		});
+		assert.equal(res.status, EXIT.WP_EXECUTION_BASELINE_TREE_DRIFT);
+		assert.equal(res.failName, "WP_EXECUTION_BASELINE_TREE_DRIFT");
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 		rmSync(root, { recursive: true, force: true });
