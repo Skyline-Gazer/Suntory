@@ -1,0 +1,213 @@
+[
+  {
+    "control": "empty-evidence",
+    "expected_check": "evidence_nonempty",
+    "command": [
+      "/usr/bin/python3",
+      "/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py",
+      "--root",
+      "/tmp/rea-wp09-controls-7meazv5h/empty-evidence",
+      "--git-commit",
+      "d46658ee9e1a139b523b82f15baea2558c8349f1",
+      "--require-handoff",
+      "--json-out",
+      "/tmp/rea-wp09-controls-7meazv5h/empty-evidence.json"
+    ],
+    "exit_code": 1,
+    "failures": [
+      {
+        "check": "evidence_nonempty",
+        "message": "zero rows"
+      },
+      {
+        "check": "coverage_complete",
+        "message": "missing ['G09:D1:0001', 'G09:D1:0002', 'G09:D1:0003', 'G09:D1:0004', 'G09:D1:0005', 'G09:D1:0006', 'G09:D1:0007', 'G09:D1:0008']"
+      }
+    ],
+    "stderr": "",
+    "observed_expected_rejection": true
+  },
+  {
+    "control": "missing-id",
+    "expected_check": "scenario_id_required",
+    "command": [
+      "/usr/bin/python3",
+      "/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py",
+      "--root",
+      "/tmp/rea-wp09-controls-7meazv5h/missing-id",
+      "--git-commit",
+      "d46658ee9e1a139b523b82f15baea2558c8349f1",
+      "--require-handoff",
+      "--json-out",
+      "/tmp/rea-wp09-controls-7meazv5h/missing-id.json"
+    ],
+    "exit_code": 1,
+    "failures": [],
+    "stderr": "Traceback (most recent call last):\n  File \"/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py\", line 112, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py\", line 103, in main\n    res = validate(args.root, args.git_commit, require_handoff=args.require_handoff)\n  File \"/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py\", line 84, in validate\n    vok, vmsg = check_verdicts_reproduce(root)\n                ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/verdicts_reproduce.py\", line 22, in check_verdicts_reproduce\n    sid = row[\"scenario_id\"]\n          ~~~^^^^^^^^^^^^^^^\nKeyError: 'scenario_id'\n",
+    "observed_expected_rejection": false
+  },
+  {
+    "control": "duplicate-row",
+    "expected_check": "duplicate_scenario",
+    "command": [
+      "/usr/bin/python3",
+      "/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py",
+      "--root",
+      "/tmp/rea-wp09-controls-7meazv5h/duplicate-row",
+      "--git-commit",
+      "d46658ee9e1a139b523b82f15baea2558c8349f1",
+      "--require-handoff",
+      "--json-out",
+      "/tmp/rea-wp09-controls-7meazv5h/duplicate-row.json"
+    ],
+    "exit_code": 1,
+    "failures": [
+      {
+        "check": "duplicate_scenario",
+        "message": "G09:D1:0001"
+      },
+      {
+        "check": "verdicts_reproduce",
+        "message": "G09:D1:0001: FAIL vs UNVERIFIED; G09:D1:0002: FAIL vs UNVERIFIED; G09:D1:0003: FAIL vs UNVERIFIED; G09:D1:0004: FAIL vs UNVERIFIED; G09:D1:0005: FAIL vs UNVERIFIED"
+      }
+    ],
+    "stderr": "",
+    "observed_expected_rejection": true
+  },
+  {
+    "control": "missing-capture",
+    "expected_check": "evidence_path_resolves",
+    "command": [
+      "/usr/bin/python3",
+      "/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py",
+      "--root",
+      "/tmp/rea-wp09-controls-7meazv5h/missing-capture",
+      "--git-commit",
+      "d46658ee9e1a139b523b82f15baea2558c8349f1",
+      "--require-handoff",
+      "--json-out",
+      "/tmp/rea-wp09-controls-7meazv5h/missing-capture.json"
+    ],
+    "exit_code": 1,
+    "failures": [
+      {
+        "check": "evidence_path_resolves",
+        "message": "G09:D1:0001 -> missing.json"
+      },
+      {
+        "check": "verdicts_reproduce",
+        "message": "G09:D1:0001: missing capture; G09:D1:0002: FAIL vs UNVERIFIED; G09:D1:0003: FAIL vs UNVERIFIED; G09:D1:0004: FAIL vs UNVERIFIED; G09:D1:0005: FAIL vs UNVERIFIED"
+      }
+    ],
+    "stderr": "",
+    "observed_expected_rejection": true
+  },
+  {
+    "control": "dropped-scenario",
+    "expected_check": "coverage_complete",
+    "command": [
+      "/usr/bin/python3",
+      "/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py",
+      "--root",
+      "/tmp/rea-wp09-controls-7meazv5h/dropped-scenario",
+      "--git-commit",
+      "d46658ee9e1a139b523b82f15baea2558c8349f1",
+      "--require-handoff",
+      "--json-out",
+      "/tmp/rea-wp09-controls-7meazv5h/dropped-scenario.json"
+    ],
+    "exit_code": 1,
+    "failures": [
+      {
+        "check": "coverage_complete",
+        "message": "missing ['G09:D1:0001']"
+      },
+      {
+        "check": "verdicts_reproduce",
+        "message": "G09:D1:0002: FAIL vs UNVERIFIED; G09:D1:0003: FAIL vs UNVERIFIED; G09:D1:0004: FAIL vs UNVERIFIED; G09:D1:0005: FAIL vs UNVERIFIED; G09:D1:0006: FAIL vs UNVERIFIED"
+      }
+    ],
+    "stderr": "",
+    "observed_expected_rejection": true
+  },
+  {
+    "control": "missing-handoff",
+    "expected_check": "handoff_present",
+    "command": [
+      "/usr/bin/python3",
+      "/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py",
+      "--root",
+      "/tmp/rea-wp09-controls-7meazv5h/missing-handoff",
+      "--git-commit",
+      "d46658ee9e1a139b523b82f15baea2558c8349f1",
+      "--require-handoff",
+      "--json-out",
+      "/tmp/rea-wp09-controls-7meazv5h/missing-handoff.json"
+    ],
+    "exit_code": 1,
+    "failures": [
+      {
+        "check": "handoff_present",
+        "message": "missing"
+      },
+      {
+        "check": "verdicts_reproduce",
+        "message": "G09:D1:0001: FAIL vs UNVERIFIED; G09:D1:0002: FAIL vs UNVERIFIED; G09:D1:0003: FAIL vs UNVERIFIED; G09:D1:0004: FAIL vs UNVERIFIED; G09:D1:0005: FAIL vs UNVERIFIED"
+      }
+    ],
+    "stderr": "",
+    "observed_expected_rejection": true
+  },
+  {
+    "control": "changed-digest",
+    "expected_check": "handoff_digest_binding",
+    "command": [
+      "/usr/bin/python3",
+      "/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py",
+      "--root",
+      "/tmp/rea-wp09-controls-7meazv5h/changed-digest",
+      "--git-commit",
+      "d46658ee9e1a139b523b82f15baea2558c8349f1",
+      "--require-handoff",
+      "--json-out",
+      "/tmp/rea-wp09-controls-7meazv5h/changed-digest.json"
+    ],
+    "exit_code": 1,
+    "failures": [
+      {
+        "check": "handoff_digest_binding",
+        "message": "manifest_sha256"
+      },
+      {
+        "check": "verdicts_reproduce",
+        "message": "G09:D1:0001: FAIL vs UNVERIFIED; G09:D1:0002: FAIL vs UNVERIFIED; G09:D1:0003: FAIL vs UNVERIFIED; G09:D1:0004: FAIL vs UNVERIFIED; G09:D1:0005: FAIL vs UNVERIFIED"
+      }
+    ],
+    "stderr": "",
+    "observed_expected_rejection": true
+  },
+  {
+    "control": "changed-verdict",
+    "expected_check": "verdicts_reproduce",
+    "command": [
+      "/usr/bin/python3",
+      "/tmp/rea-wp-09-checkpoint.GorpVE/checkpoint-controls/docs/audit/retrospective-2026-12/wp-09/scripts/validate_handoff.py",
+      "--root",
+      "/tmp/rea-wp09-controls-7meazv5h/changed-verdict",
+      "--git-commit",
+      "d46658ee9e1a139b523b82f15baea2558c8349f1",
+      "--require-handoff",
+      "--json-out",
+      "/tmp/rea-wp09-controls-7meazv5h/changed-verdict.json"
+    ],
+    "exit_code": 1,
+    "failures": [
+      {
+        "check": "verdicts_reproduce",
+        "message": "G09:D1:0001: INVALID_NEGATIVE_CONTROL vs UNVERIFIED; G09:D1:0002: FAIL vs UNVERIFIED; G09:D1:0003: FAIL vs UNVERIFIED; G09:D1:0004: FAIL vs UNVERIFIED; G09:D1:0005: FAIL vs UNVERIFIED"
+      }
+    ],
+    "stderr": "",
+    "observed_expected_rejection": true
+  }
+]
