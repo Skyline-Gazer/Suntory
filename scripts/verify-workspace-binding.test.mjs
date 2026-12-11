@@ -46,7 +46,15 @@ const LEGACY_CANONICAL = "/home/ian/workspace/Suntory";
 const OMP_UNRELATED = "/home/ian/.omp/wt/research-r02-Suntory";
 
 const PRODUCT_DEV = "c8b3c13495d969da621df49d4135c0ec080cb7b3";
-const PR124_HEAD = "567e6c9c628e6cbfe291a0fb7adbb9e165137ba7";
+const FETCH_URL = "https://github.com/Skyline-Gazer/Suntory.git";
+const PR124_BRANCH = "refs/heads/docs/workspace-binding-agents-r01";
+
+function remoteBranchHead() {
+	const out = execFileSync("git", ["ls-remote", FETCH_URL, PR124_BRANCH], {
+		encoding: "utf8",
+	}).trim();
+	return out.split(/\s+/)[0];
+}
 
 function ghAvailable() {
 	try {
@@ -119,7 +127,11 @@ test("positive: PR #124 feature branch passes workspace identity validation", {
 		!pathExists(DEFAULT_BINDING) || !pathExists(R01_CONTEXT) || !ghAvailable(),
 }, () => {
 	const head = git(R01_CONTEXT, ["rev-parse", "HEAD"]);
-	assert.equal(head, PR124_HEAD);
+	assert.equal(
+		head,
+		remoteBranchHead(),
+		"local PR #124 branch must match remote",
+	);
 	const res = runVerifier({ worktree: R01_CONTEXT });
 	assert.equal(res.status, EXIT.OK, res.combined);
 });
@@ -128,6 +140,7 @@ test("execution readiness: feature branch HEAD may differ from product dev while
 	skip: !pathExists(R01_CONTEXT),
 }, () => {
 	const head = git(R01_CONTEXT, ["rev-parse", "HEAD"]);
+	assert.equal(head, remoteBranchHead());
 	assert.notEqual(head, PRODUCT_DEV);
 	const ancestor = spawnSync("git", [
 		"-C",
