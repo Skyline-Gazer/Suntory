@@ -64,7 +64,7 @@ This handoff fast-forwards from `13da6f7873248c037ed8303202727a06d43a36b5` only.
 ## Reproduction (no `WP07_*` env)
 
 ```sh
-git checkout <Z>
+git checkout ee97c8111ab6939e4f723a09d1da9245cb9f8d81
 python3 docs/audit/retrospective-2026-12/wp-07/scripts/freeze_denominators.py
 for s in E1 E2 E3 E4; do python3 docs/audit/retrospective-2026-12/wp-07/scripts/run_shard.py $s; done
 python3 docs/audit/retrospective-2026-12/wp-07/scripts/merge_shards.py
