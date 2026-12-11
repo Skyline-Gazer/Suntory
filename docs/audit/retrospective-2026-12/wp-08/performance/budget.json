@@ -1,0 +1,76 @@
+{
+  "effective_option": "B",
+  "icr_od_10": "D",
+  "icr_od_10_authority": "issue#15 comment 7468573713",
+  "proposal_pin": "fa4716372dbdd7a44fa3428177d77025f21fb69f",
+  "dimensions": [
+    {
+      "id": "D1-std-build",
+      "dimension": "Standard consumer build (with Pagefind)",
+      "option": "B",
+      "threshold": 9.0,
+      "unit": "seconds wall-clock",
+      "source_commit": "fa4716372dbdd7a44fa3428177d77025f21fb69f",
+      "source_path": "docs/analysis/r2-performance-budget-proposal.md",
+      "source_line": 67,
+      "measurement": "pnpm build with SUNTORY_BUILD_INSTANT pinned; median of 1 run at B"
+    },
+    {
+      "id": "D3-router-js",
+      "dimension": "Router-enabled JS delta (ICR-OD-10=D)",
+      "option": "B",
+      "threshold": 0,
+      "unit": "bytes non-Pagefind router JS",
+      "source_commit": "fa4716372dbdd7a44fa3428177d77025f21fb69f",
+      "source_path": "docs/analysis/r2-performance-budget-proposal.md",
+      "source_line": 92,
+      "icr_od_10_authority": "issue#15 comment 7468573713",
+      "measurement": "scan dist/_astro for swup/client-router bundles at B"
+    },
+    {
+      "id": "D3-router-css",
+      "dimension": "Router-enabled CSS delta gz (ICR-OD-10=D)",
+      "option": "B",
+      "threshold": 1024,
+      "unit": "bytes gzip router CSS delta",
+      "source_commit": "fa4716372dbdd7a44fa3428177d77025f21fb69f",
+      "source_path": "docs/analysis/r2-performance-budget-proposal.md",
+      "source_line": 95,
+      "icr_od_10_authority": "issue#15 comment 7468573713",
+      "measurement": "gzip summed router/view-transition CSS in dist"
+    },
+    {
+      "id": "D4-post-html",
+      "dimension": "L5 product post HTML max",
+      "option": "B",
+      "threshold": 153600,
+      "unit": "bytes uncompressed HTML",
+      "source_commit": "fa4716372dbdd7a44fa3428177d77025f21fb69f",
+      "source_path": "docs/analysis/r2-performance-budget-proposal.md",
+      "source_line": 112,
+      "measurement": "max HTML bytes under dist/posts sample at B"
+    },
+    {
+      "id": "D5-pagefind-std",
+      "dimension": "Pagefind bundle standard site",
+      "option": "B",
+      "threshold": 850000,
+      "unit": "bytes total under dist/pagefind",
+      "source_commit": "fa4716372dbdd7a44fa3428177d77025f21fb69f",
+      "source_path": "docs/analysis/r2-performance-budget-proposal.md",
+      "source_line": 123,
+      "measurement": "du -sb dist/pagefind at B"
+    },
+    {
+      "id": "D2b-determinism",
+      "dimension": "Build output determinism",
+      "option": "all",
+      "threshold": 0,
+      "unit": "byte diffs between consecutive builds",
+      "source_commit": "fa4716372dbdd7a44fa3428177d77025f21fb69f",
+      "source_path": "docs/analysis/r2-performance-budget-proposal.md",
+      "source_line": 39,
+      "measurement": "sha256 manifest of dist file tree two builds same instant"
+    }
+  ]
+}
