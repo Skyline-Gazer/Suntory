@@ -1,10 +1,10 @@
 #!/usr/bin/env node
+import { execFileSync } from "node:child_process";
 /**
  * Fail-closed workspace binding checks for dispatch preflight.
  * Exit codes are stable named failures (not generic non-zero only).
  */
 import { readFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import { homedir } from "node:os";
 import { resolve } from "node:path";
 
@@ -43,7 +43,9 @@ function parseArgs(argv) {
 }
 
 function git(worktree, args) {
-	return execFileSync("git", ["-C", worktree, ...args], { encoding: "utf8" }).trim();
+	return execFileSync("git", ["-C", worktree, ...args], {
+		encoding: "utf8",
+	}).trim();
 }
 
 function gitTry(worktree, args) {
@@ -95,7 +97,12 @@ function resolveBindingPath(explicit) {
 function resolveCommitTreeSha(owner, name, commitSha) {
 	const out = execFileSync(
 		"gh",
-		["api", `repos/${owner}/${name}/git/commits/${commitSha}`, "--jq", ".tree.sha"],
+		[
+			"api",
+			`repos/${owner}/${name}/git/commits/${commitSha}`,
+			"--jq",
+			".tree.sha",
+		],
 		{ encoding: "utf8" },
 	);
 	const tree = out.trim();
@@ -105,7 +112,13 @@ function resolveCommitTreeSha(owner, name, commitSha) {
 	return tree;
 }
 
-function verifyRecordedTree(record, checkName, exitCode, commitSha, expectedTreeSha) {
+function verifyRecordedTree(
+	record,
+	checkName,
+	exitCode,
+	commitSha,
+	expectedTreeSha,
+) {
 	let actual;
 	try {
 		actual = resolveCommitTreeSha(
@@ -130,7 +143,9 @@ function isLineageExempt(worktree, record) {
 		...(record.lineage_exempt_roots ?? []),
 		...(record.archive_locations ?? []),
 	];
-	return exempt.some((root) => worktree === root || worktree.startsWith(`${root}/`));
+	return exempt.some(
+		(root) => worktree === root || worktree.startsWith(`${root}/`),
+	);
 }
 
 function sharesProductLineage(worktree, productDevSha) {
@@ -138,10 +153,14 @@ function sharesProductLineage(worktree, productDevSha) {
 	if (head === productDevSha) {
 		return true;
 	}
-	if (gitTry(worktree, ["merge-base", "--is-ancestor", productDevSha, "HEAD"]).ok) {
+	if (
+		gitTry(worktree, ["merge-base", "--is-ancestor", productDevSha, "HEAD"]).ok
+	) {
 		return true;
 	}
-	if (gitTry(worktree, ["merge-base", "--is-ancestor", "HEAD", productDevSha]).ok) {
+	if (
+		gitTry(worktree, ["merge-base", "--is-ancestor", "HEAD", productDevSha]).ok
+	) {
 		return true;
 	}
 	return false;
@@ -193,14 +212,20 @@ const disallowedRaw = record.disallowed_for_product_development ?? [];
 const disallowed = disallowedRaw.map((entry) =>
 	typeof entry === "string" ? entry : entry.path,
 );
-if (disallowed.some((root) => worktree === root || worktree.startsWith(`${root}/`))) {
+if (
+	disallowed.some(
+		(root) => worktree === root || worktree.startsWith(`${root}/`),
+	)
+) {
 	const entry = disallowedRaw.find(
 		(e) =>
 			(typeof e === "string" ? e : e.path) === worktree ||
 			worktree.startsWith(`${typeof e === "string" ? e : e.path}/`),
 	);
 	const reason =
-		entry && typeof entry === "object" && entry.reason ? entry.reason : "listed";
+		entry && typeof entry === "object" && entry.reason
+			? entry.reason
+			: "listed";
 	fail(
 		EXIT.DISALLOWED_FOR_PRODUCT_DEVELOPMENT,
 		"DISALLOWED_FOR_PRODUCT_DEVELOPMENT",
@@ -209,7 +234,9 @@ if (disallowed.some((root) => worktree === root || worktree.startsWith(`${root}/
 }
 
 const allowed = record.allowed_worktree_roots ?? [];
-const okPath = allowed.some((root) => worktree === root || worktree.startsWith(`${root}/`));
+const okPath = allowed.some(
+	(root) => worktree === root || worktree.startsWith(`${root}/`),
+);
 if (!okPath) {
 	fail(
 		EXIT.WORKTREE_PATH_NOT_ALLOWED,
