@@ -86,6 +86,16 @@
       "message": "9 receipts"
     },
     {
+      "check": "selection_provenance_resolves",
+      "ok": true,
+      "message": "9 receipts"
+    },
+    {
+      "check": "accepted_evidence_digest",
+      "ok": true,
+      "message": "10 files"
+    },
+    {
       "check": "upstream_evidence_path_accepted",
       "ok": true,
       "message": "10"
@@ -94,6 +104,11 @@
       "check": "accepted_receipt_pins",
       "ok": true,
       "message": "gate-index+seal vs derivation"
+    },
+    {
+      "check": "derived_delta_registers_present",
+      "ok": true,
+      "message": "10"
     },
     {
       "check": "upstream_delta_register_closure",
@@ -109,6 +124,6 @@
   "failures": [],
   "skipped_checks": [],
   "ok": true,
-  "git_commit": "a7b95ed403400a457c9d97900c4464a93ace2ccb",
+  "git_commit": "e98f94792f3fe58669059aafecfef4d643cfba3c",
   "audit_only_diff_path_count": 2298
 }
