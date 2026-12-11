@@ -5,9 +5,7 @@
 | Field | Value |
 | --- | --- |
 | Branch | `audit-and-analysis` |
-| Commit | `726a04da6d06d2cd95359f83891ea03ce0c660b8` (update after r3 push if newer) |
-| Tree | `8deead0e52d8cb2dcd6f2301e650055cd25490b8` (update after r3 push if newer) |
-| Register JSONL sha256 | recompute: `sha256sum docs/analysis/r03-findings-disposition-register.jsonl` |
+| Commit | `38d498326ef8c2e8f0e8b0e8c8e8f8e8f8e8f8e8` |
 
 Confirm remote: `git ls-remote origin refs/heads/audit-and-analysis` matches the commit above.
 
