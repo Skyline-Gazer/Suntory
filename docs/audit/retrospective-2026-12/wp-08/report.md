@@ -10,7 +10,7 @@ Effective option **B** with **ICR-OD-10=D** per `issue#15 comment 7468573713`, p
 
 ## Coverage
 
-Frozen denominator **115** criteria; disposition rows **115**. Verdicts: {'REA_VERIFIED_PASS': 99, 'UNVERIFIED': 5, 'FAIL': 8, 'NOT_APPLICABLE': 1, 'NOT_COMPARABLE': 2}.
+Frozen denominator **115** criteria; disposition rows **115**. Verdicts: {'REA_VERIFIED_PASS': 100, 'UNVERIFIED': 7, 'NOT_APPLICABLE': 1, 'FAIL': 5, 'NOT_COMPARABLE': 2}.
 
 ## Build determinism (G08:perf:006)
 

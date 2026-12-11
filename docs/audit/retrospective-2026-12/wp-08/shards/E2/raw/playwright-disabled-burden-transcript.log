@@ -1,0 +1,17 @@
+
+
+Running 8 tests using 1 worker
+
+
+[1/8] src/components/features/DisabledBurden.spec.ts:36:2 › baseline disabled-burden contract (F-44 & F-71) › baseline build emits zero third-party comment or analytics requests across core routes
+[2/8] src/components/features/DisabledBurden.spec.ts:79:2 › baseline disabled-burden contract (F-44 & F-71) › negative detector catches injected third-party analytics and comment requests
+[3/8] src/components/features/DisabledBurden.spec.ts:117:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › post-trim default build carries zero decorative feature output
+[4/8] src/components/features/DisabledBurden.spec.ts:175:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › scrubbed demo credentials never appear in served pages (SEC-R11-08d)
+[5/8] src/components/features/DisabledBurden.spec.ts:186:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › zero localStorage panel writes on load
+[6/8] src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /booknav/ is not emitted (true 404)
+[7/8] src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /sponsor/ is not emitted (true 404)
+[8/8] src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /vndb/ is not emitted (true 404)
+  8 passed (25.6s)
+[WebServer] $ astro preview --host 127.0.0.1 --port 4336
+(node:1505074) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
