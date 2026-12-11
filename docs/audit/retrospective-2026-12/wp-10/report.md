@@ -47,8 +47,11 @@
 - REA-WP-04 | REA-G04 | stable_ids | 659 | 659 | manifest.coverage
 - REA-WP-05 | REA-G05 | category_breakdown | 13774 | COMMIT=3309;CUMULATIVE_EFFECT=261;L5_WP_IMPL=13;MERGE_PARENT_DIFF=301;PATH=9318;PRODUCT_PATH=199;R2_WP_IMPL=36;RENAMED=310;REVERTED=3;UNMERGED_CANDIDATE=24 | manifest.coverage
 - REA-WP-05 | REA-G05 | coverage_total | 13774 | 13774 | manifest.coverage_total
-- REA-WP-06 | REA-G06 | unreconciled | - | - | manifest.coverage shape not handled
-- REA-WP-07 | REA-G07 | unreconciled | - | - | manifest.coverage shape not handled
+- REA-WP-06 | REA-G06 | category_breakdown | 1214 | ARTIFACT=14;CI_STEP=4;CONTROL=3;GATE_SCRIPT=4;MERGE_TREE=57;REQ_ASSERTION=1044;TEST_CASE=88 | manifest.coverage
+- REA-WP-06 | REA-G06 | coverage_total | 1214 | 1214 | manifest.coverage_total
+- REA-WP-06 | REA-G06 | disposition_counts | 1214 | ACTIVE=154;ASSERTION_GAP=530;DELETED=4;MAPPED=27;N/A_BY_DESIGN=487;WEAKENED=12 | manifest.disposition_counts
+- REA-WP-07 | REA-G07 | category_breakdown | 1182 | CONTROL=5;JOB=621;OWNER_COMMENT=208;PRODUCER_OUTPUT=9;QA_RECEIPT=10;RUN=326;STATIC_VERIFY=3 | manifest.coverage
+- REA-WP-07 | REA-G07 | coverage_total | 1182 | 1182 | manifest.coverage_total
 - REA-WP-08 | REA-G08 | criteria | 115 | 115 | manifest.coverage
 - REA-WP-08 | REA-G08 | verdict_counts | - | FAIL=4;NOT_APPLICABLE=1;NOT_COMPARABLE=2;REA_VERIFIED_PASS=106;UNVERIFIED=2 | manifest.coverage.verdict_counts
 - REA-WP-09 | REA-G09 | scenarios | 34 | 34 | manifest.coverage

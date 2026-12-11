@@ -297,6 +297,21 @@ def manifest_coverage_row(wp: str, manifest: dict[str, Any]) -> list[str]:
 		if "verdict_counts" in cov:
 			parts = ";".join(f"{k}={v}" for k, v in sorted(cov["verdict_counts"].items()))
 			rows.append(tsv_row([wp_label, gate, "verdict_counts", "-", parts, "manifest.coverage.verdict_counts"]))
+		if not rows and cov and all(isinstance(v, int) for v in cov.values()):
+			total = int(manifest.get("coverage_total", sum(cov.values())))
+			rows.append(
+				tsv_row([wp_label, gate, "coverage_total", str(total), str(total), "manifest.coverage_total"]),
+			)
+			parts = ";".join(f"{k}={v}" for k, v in sorted(cov.items()))
+			rows.append(
+				tsv_row([wp_label, gate, "category_breakdown", str(total), parts, "manifest.coverage"]),
+			)
+			disp = manifest.get("disposition_counts")
+			if isinstance(disp, dict):
+				dparts = ";".join(f"{k}={v}" for k, v in sorted(disp.items()))
+				rows.append(
+					tsv_row([wp_label, gate, "disposition_counts", str(total), dparts, "manifest.disposition_counts"]),
+				)
 	elif isinstance(cov, dict) and cov and all(isinstance(v, int) for v in cov.values()):
 		total = int(manifest.get("coverage_total", sum(cov.values())))
 		rows.append(
