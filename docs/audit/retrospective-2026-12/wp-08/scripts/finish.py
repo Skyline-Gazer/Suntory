@@ -146,6 +146,18 @@ def main() -> int:
 		assert_porcelain_clean()
 		print("regen clean")
 		return 0
+	if "--from-pcr" in sys.argv:
+		subprocess.check_call(["git", "-C", REPO_ROOT, "add", f"{WP08_REL}/scripts", f"{WP08_REL}/.gitignore"])
+		subprocess.check_call(
+			["git", "-C", REPO_ROOT, "commit", "-m", "docs(audit): REA-WP-08 generator fixes (P0 r1b)"]
+		)
+		p1 = commit_p1()
+		p2 = commit_p2(p1)
+		z = commit_z(p2)
+		regenerate_content()
+		assert_porcelain_clean()
+		print("P1", p1, "P2", p2, "Z", z)
+		return 0
 	p0 = commit_p0()
 	pcr = commit_pcr()
 	p1 = commit_p1()

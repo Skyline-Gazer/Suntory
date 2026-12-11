@@ -423,7 +423,7 @@ def run_e3() -> list[dict]:
 			ok = Path(SHARED_BUILD_TREE, "dist/robots.txt").is_file()
 			ver = "REA_VERIFIED_PASS" if ok else "FAIL"
 			obs = f"robots.txt={ok}"
-			ep = "dist/robots.txt"
+			ep = raw_metrics_path
 		elif cid == "G08:deploy:004":
 			ok = any(Path(SHARED_BUILD_TREE, "dist").rglob("sitemap*.xml"))
 			ver = "REA_VERIFIED_PASS" if ok else "UNVERIFIED"

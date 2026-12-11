@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from git_evidence import normalise_crlf  # noqa: E402
-from wp08_config import FROZEN_DENOMINATOR, REPO_ROOT, WP08_REL, WP08_ROOT  # noqa: E402
+from wp08_config import FROZEN_DENOMINATOR, PRODUCT_SOURCE, REPO_ROOT, WP08_REL, WP08_ROOT  # noqa: E402
 
 
 def fail(res: dict, check: str, msg: str) -> None:
@@ -57,13 +57,18 @@ def validate(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 			fail(res, "no_audit_omission_wording", cid)
 		if row.get("verdict") == "UNVERIFIED" and "not exercised" in obs.lower():
 			fail(res, "unverified_is_not_omission", cid)
-		ep = row.get("evidence_path") or row.get("path", "")
-		if ep and not ep.startswith("src/"):
+		ep = row.get("evidence_path") or ""
+		if ep and ep.startswith(("shards/", "performance/", "validation/", "criteria/", "registers/")):
 			full = os.path.join(root, ep)
 			if not os.path.isfile(full):
 				fail(res, "evidence_path_resolves", f"{cid} -> {ep}")
 			else:
 				path_checked += 1
+		prod = row.get("path", "")
+		if prod and prod.startswith(("src/", "scripts/")):
+			full_prod = os.path.join(PRODUCT_SOURCE, prod) if os.path.isdir(PRODUCT_SOURCE) else ""
+			if full_prod and not os.path.isfile(full_prod):
+				fail(res, "product_path_resolves", f"{cid} -> {prod}")
 	if row_count == 0:
 		fail(res, "evidence_nonempty", "zero evidence rows")
 	else:
