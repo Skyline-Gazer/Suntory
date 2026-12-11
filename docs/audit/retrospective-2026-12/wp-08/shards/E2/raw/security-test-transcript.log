@@ -1,0 +1,74 @@
+✔ SEC-R11-02/D1: cover paths stay inside a trusted workspace (4.781065ms)
+✔ argv filter rejects traversal, absolute and Windows paths (0.451952ms)
+✔ containment rejects escaping relative paths (0.690553ms)
+✔ SEC-R11-04/D2/D3/D6: new-post is contained, exclusive and non-destructive (781.830042ms)
+✔ SEC-R11-04/D1: new-post rejects a redirected src/content ancestor (197.10458ms)
+✔ SEC-R11-04/D1: a symlinked workspace root is canonicalized, not rejected (190.381696ms)
+✔ SEC-R11-04/D3: concurrent creation keeps exactly one post (210.997365ms)
+✔ SEC-R11-12: package is marked private (0.641132ms)
+✔ OD-01: env scanner resolves provable keys and fails closed (15.906247ms)
+✔ OD-01: env scanner rejects mutable, shadowed, aliased and dynamic access (5.616047ms)
+✔ OD-01: env scanner covers Astro/Svelte markup and TSX (7.448164ms)
+✔ OD-01: env scanner sees whitespace/comment-separated import.meta (2.261034ms)
+✔ OD-01: client source stays inside the public env projection (715.993646ms)
+✔ OD-01/D5: config guard inspects supported hook forms and names the rest (1.621249ms)
+✔ OD-01/D5: config loader detects a forbidden module registered through imports (1021.057466ms)
+[astro] Unable to load your Astro config
+
+✖ OD-01/D5: actual Astro/Vite config has no unaccounted unresolved entries (4657.293501ms)
+[VNDB] Unsafe cover id "../../SUNTORY-E2E-PWN", skipping
+✔ SEC-R11-02/D1: cover directory initialization validates before mkdir (13.701324ms)
+[VNDB] Unsafe cover id "v456", skipping
+[VNDB] Unsafe cover id "link", skipping
+✔ SEC-R11-02/D7: VNDB E2E keeps writes inside an owned workspace (44.918947ms)
+✔ SEC-R11-04: new-post quotes YAML title/slug and blocks URL-encoded traversal (1691.957037ms)
+✔ SEC-R11-05a: serializeJsonLd prevents </script> breakout and about.astro uses it (3.692159ms)
+✔ SEC-R11-05b: Calendar renders titles as text and preserves post ID segments (2.598071ms)
+✔ SEC-R11-05c: renderTocItemHTML escapes text/attrs and rejects javascript: hrefs (0.678672ms)
+✔ SEC-R11-08e: .gitignore ignores .env.* variants while keeping .env.example unignored (135.612255ms)
+▲ [WARNING] Cannot find base config file "astro/tsconfigs/base" [tsconfig.json]
+
+    ../../../../../../tsconfig.json:2:13:
+      2 │   "extends": "astro/tsconfigs/base",
+        ╵              ~~~~~~~~~~~~~~~~~~~~~~
+
+✔ SEC-R11-10a: og/[...slug].ts enforces src/public path containment and rejects symlinks (67.321804ms)
+✔ SEC-R11-10b: subset-fonts.ts resolves font paths strictly inside public/ and rejects traversal/symlinks (54.379381ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 24
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11408.797941
+
+✖ failing tests:
+
+test at scripts/security-regressions.test.mjs:484:1
+✖ OD-01/D5: actual Astro/Vite config has no unaccounted unresolved entries (4657.293501ms)
+  Error: Tsconfig not found astro/tsconfigs/base
+      at async EnvironmentPluginContainer.resolveId (<SCRATCH>/node_modules/.pnpm/vite@8.4.1_@types+node@26.4.1_esbuild@0.28.2_jiti@2.7.0_stylus@0.64.0_supports-color@10_02f73edde498b04c09b098b94be69636/node_modules/vite/dist/node/chunks/node.js:8489:19)
+      at async EnvironmentModuleGraph._resolveUrl (<SCRATCH>/node_modules/.pnpm/vite@8.4.1_@types+node@26.4.1_esbuild@0.28.2_jiti@2.7.0_stylus@0.64.0_supports-color@10_02f73edde498b04c09b098b94be69636/node_modules/vite/dist/node/chunks/node.js:37502:39)
+      at async <anonymous> (<SCRATCH>/node_modules/.pnpm/vite@8.4.1_@types+node@26.4.1_esbuild@0.28.2_jiti@2.7.0_stylus@0.64.0_supports-color@10_02f73edde498b04c09b098b94be69636/node_modules/vite/dist/node/chunks/node.js:37428:36)
+      at async fetchModule (<SCRATCH>/node_modules/.pnpm/vite@8.4.1_@types+node@26.4.1_esbuild@0.28.2_jiti@2.7.0_stylus@0.64.0_supports-color@10_02f73edde498b04c09b098b94be69636/node_modules/vite/dist/node/chunks/node.js:36702:14)
+      at async handleInvoke (<SCRATCH>/node_modules/.pnpm/vite@8.4.1_@types+node@26.4.1_esbuild@0.28.2_jiti@2.7.0_stylus@0.64.0_supports-color@10_02f73edde498b04c09b098b94be69636/node_modules/vite/dist/node/chunks/node.js:26329:21)
+      at async EventEmitter.listenerForInvokeHandler (<SCRATCH>/node_modules/.pnpm/vite@8.4.1_@types+node@26.4.1_esbuild@0.28.2_jiti@2.7.0_stylus@0.64.0_supports-color@10_02f73edde498b04c09b098b94be69636/node_modules/vite/dist/node/chunks/node.js:26384:13) {
+    code: 'PLUGIN_ERROR',
+    pluginCode: 'GenericFailure',
+    plugin: 'builtin:vite-resolve',
+    hook: 'resolveId',
+    runnerError: Error: RunnerError
+        at reviveInvokeError (<SCRATCH>/node_modules/.pnpm/vite@8.4.1_@types+node@26.4.1_esbuild@0.28.2_jiti@2.7.0_stylus@0.64.0_supports-color@10_02f73edde498b04c09b098b94be69636/node_modules/vite/dist/node/module-runner.js:826:64)
+        at Object.invoke (<SCRATCH>/node_modules/.pnpm/vite@8.4.1_@types+node@26.4.1_esbuild@0.28.2_jiti@2.7.0_stylus@0.64.0_supports-color@10_02f73edde498b04c09b098b94be69636/node_modules/vite/dist/node/module-runner.js:899:11)
+        at async ModuleRunner.getModuleInformation (<SCRATCH>/node_modules/.pnpm/vite@8.4.1_@types+node@26.4.1_esbuild@0.28.2_jiti@2.7.0_stylus@0.64.0_supports-color@10_02f73edde498b04c09b098b94be69636/node_modules/vite/dist/node/module-runner.js:1525:7)
+        at async ModuleRunner.import (<SCRATCH>/node_modules/.pnpm/vite@8.4.1_@types+node@26.4.1_esbuild@0.28.2_jiti@2.7.0_stylus@0.64.0_supports-color@10_02f73edde498b04c09b098b94be69636/node_modules/vite/dist/node/module-runner.js:1436:23)
+        at async loadConfigWithVite (<SCRATCH>/node_modules/.pnpm/astro@7.4.14_@astrojs+markdown-remark@7.3.10_supports-color@10.2.2__@types+node@26.4.1__54ebf8ca8fca4d66713f42e645c35262/node_modules/astro/dist/core/config/vite-load.js:34:16)
+        at async loadConfig (file://<SCRATCH>/node_modules/.pnpm/astro@7.4.14_@astrojs+markdown-remark@7.3.10_supports-color@10.2.2__@types+node@26.4.1__54ebf8ca8fca4d66713f42e645c35262/node_modules/astro/dist/core/config/config.js:63:10)
+        at async Module.resolveConfig (file://<SCRATCH>/node_modules/.pnpm/astro@7.4.14_@astrojs+markdown-remark@7.3.10_supports-color@10.2.2__@types+node@26.4.1__54ebf8ca8fca4d66713f42e645c35262/node_modules/astro/dist/core/config/config.js:104:21)
+        at async loadProjectConfig (<SCRATCH>/scripts/lib/config-module-boundary.ts:232:26)
+        at async inspectProject (<SCRATCH>/scripts/lib/config-module-boundary.ts:239:23)
+        at async TestContext.<anonymous> (<SCRATCH>/scripts/security-regressions.test.mjs:485:17)
+  }
+$ node --import tsx --test scripts/security-regressions.test.mjs
+[ELIFECYCLE] Command failed with exit code 1.
