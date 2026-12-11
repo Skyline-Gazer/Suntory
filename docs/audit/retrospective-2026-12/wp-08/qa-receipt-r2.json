@@ -1,0 +1,182 @@
+{
+  "receipt_version": "1.0.0",
+  "receipt_type": "independent_qa_verdict",
+  "audit_wp": "REA-WP-08",
+  "audit_gate": "REA-G08",
+  "qa_round": 2,
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4, Audit-07 general (non-F-66)",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "verdict_basis": "At handoff tip Z=029ab03acdac518ccf8c3a708c47a8a7c2da8a04 (confirmed git ls-remote; not the mistyped 029ab03ac524ac… reported in an earlier worker message) the remediated WP-08 artifact satisfies Audit-07 general: origin tip matches Z, fast-forward chain from G07 base 2f7f1944f touches only wp-08/, manifest cde0e0a2… and evidence 52ba6ebc… match blobs and handoff-commit.json, 115/115 frozen denominator set equality with verdict counts 106 PASS / 4 FAIL / 2 UNVERIFIED / 2 NOT_COMPARABLE / 1 NOT_APPLICABLE matching manifest and generated report.md, validate_handoff.py --require-handoff ok true with handoff_digest_binding on both keys and skipped_checks empty in committed validation.json, controls-results.json and tdd-transcript.txt pin 073a56cff56015e02956640aadf234a6e8eb96f7 (parent of storing commit 088f19dd72088ac831469238b963b243e26e88ab, ancestor of Z) with 15/15 controls, finish.py --step regen leaves git status clean and preserves Validation controls capture from merge_shards.py template, G08:sec:011 static PASS aligns with register evidence_class static and independent B build reproducing publication-index-probe.json dist claims, and the four remaining product FAILs re-derive at B. PASS_WITH_LIMITATIONS because G08:a11y:003 and G08:a11y:006 remain honestly UNVERIFIED (no skip-to-main or axe-core in Accessibility.spec.ts at B); these are recorded limitations that do not undermine the central claim.",
+  "tip_confirmation": {
+    "authoritative_Z": "029ab03acdac518ccf8c3a708c47a8a7c2da8a04",
+    "rejected_mistyped_sha": "029ab03ac524ac… (does not exist on origin)",
+    "command": "git ls-remote origin audit/rea-2026-12"
+  },
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "handoff_tip_commit_z": "029ab03acdac518ccf8c3a708c47a8a7c2da8a04",
+    "prior_qa_receipt_r1": "07a0a051ad9e0f70231a6d7175e80e23dc29f265",
+    "producer_p2_r7_commit": "073a56cff56015e02956640aadf234a6e8eb96f7",
+    "producer_p2_r8_commit": "088f19dd72088ac831469238b963b243e26e88ab",
+    "producer_p0_r9_commit": "029ab03acdac518ccf8c3a708c47a8a7c2da8a04",
+    "g08_base_commit": "2f7f1944f898f031d392583408660e2b321f8796",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "cutoff_utc": "2026-12-08T14:56:40Z",
+    "manifest_sha256_at_z": "cde0e0a2fbf6e954d57f5f6c777d784aab6b5ba405d5b9e497379d42b5eaeffe",
+    "evidence_sha256_at_z": "52ba6ebc016783f698f14c14f85a5b892026055d7f9db3fcdeed604d0c3258e6",
+    "controls_run_at_commit": "073a56cff56015e02956640aadf234a6e8eb96f7"
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-G08) round 2",
+    "principal_session_id": "orca_session_id:23c07f7e-7e16-4b30-b85a-65c367cd74bf",
+    "task_id": "task_107cb7a32471",
+    "dispatch_id": "ctx_715c41387d45",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "qa_worktree": "/home/ian/orca/workspaces/Suntory/rea-wp08-qa-1",
+    "subagents_used": 0
+  },
+  "independence": {
+    "overlap": "none",
+    "statement": "Same independent principal session as round 1 per task contract; round 1 conclusion not inherited — full A–J re-verification at new Z.",
+    "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-08/qa-receipt-r2.json authored; qa-receipt.json (round 1) untouched"
+  },
+  "remediation_verification": {
+    "G08_sec_011": {
+      "result": "PASS",
+      "commands": [
+        "jq .criterion_id,.verdict,.verification_type evidence row G08:sec:011",
+        "git show B:src/utils/content-utils.ts sed -n 12-23",
+        "git show B fixture frontmatter draft/private/unlisted",
+        "compare shards/E3/raw/publication-index-probe.json",
+        "worktree@B SUNTORY_BUILD_INSTANT=2026-01-01T00:00:00Z pnpm build + dist probes",
+        "read shards/E2/raw/security-test-transcript.log lines 16-18"
+      ],
+      "evidence": "Row REA_VERIFIED_PASS static; anchor content-utils.ts 12-23. isPubliclyListed: private false always; prod excludes draft and unlisted. Fixtures match. Independent build: draft_html/private_html false, unlisted_html true, post_html_count 12, slugs absent from home; sitemap and allPostMeta exclude draft/private/unlisted — matches probe and evidence observed JSON. Register evidence_class static. Prior runtime FAIL retracted in row/report; transcript retained showing Tsconfig not found astro/tsconfigs/base on OD-01/D5."
+    },
+    "validation_json": {
+      "result": "PASS",
+      "commands": ["cat validation.json"],
+      "evidence": "ok true, 13 checks, handoff_present and handoff_digest_binding (manifest + evidence) ok, skipped_checks [], failures []."
+    },
+    "controls_pin": {
+      "result": "PASS",
+      "commands": [
+        "jq .git_commit validation/controls-results.json",
+        "git log -1 --format=%P 088f19dd72088ac831469238b963b243e26e88ab",
+        "git merge-base --is-ancestor 073a56cff Z",
+        "wc -l validation/tdd-transcript.txt"
+      ],
+      "evidence": "controls-results git_commit 073a56cff56015e02956640aadf234a6e8eb96f7; parent of 088f19dd7 (commit storing controls files). tdd-transcript references same commit. 15 controls in JSON; transcript lists 15 negative runs."
+    },
+    "report_template": {
+      "result": "PASS",
+      "commands": [
+        "sed -n 122,124p docs/audit/retrospective-2026-12/wp-08/scripts/merge_shards.py",
+        "python3 finish.py --step regen; git status --porcelain; grep Validation controls capture report.md"
+      ],
+      "evidence": "Template lines 122-124 define Validation controls capture section. Regen clean; section present in report.md after regen."
+    },
+    "G08_func_F_78": {
+      "result": "PASS",
+      "commands": ["git cat-file -e B:src/components/common/Icon.svelte; git show B:... | wc -l"],
+      "evidence": "Evidence row G08:func:F-78 anchor Icon.svelte line_range 1-59; file exists at B with 59 lines."
+    }
+  },
+  "limitations": [
+    {
+      "id": "L1-a11y-unverified",
+      "summary": "G08:a11y:003 and G08:a11y:006 remain UNVERIFIED.",
+      "detail": "At B, Accessibility.spec.ts has no skip-to-main or axe-core usage (grep empty). Audit records gap; partial Playwright coverage on other a11y rows.",
+      "impact": "Documented capability gaps only; not counted as PASS."
+    }
+  ],
+  "not_verified": [],
+  "findings": [],
+  "product_fail_verification": {
+    "G08:func:0003": {
+      "command": "git show B:src/config/siteConfig.ts (lines 41-55)",
+      "result": "FAIL reproduces — Firefly demo title/subtitle/url at B"
+    },
+    "G08:perf:003": {
+      "command": "build at B: ls dist/_astro/Swup*.js",
+      "result": "Six Swup chunks emitted — FAIL consistent with ICR-OD-10=D zero loaded router JS policy"
+    },
+    "G08:perf:005": {
+      "command": "build at B: wc -c dist/posts/markdown-mermaid/index.html",
+      "result": "1072003 bytes vs budget 153600 — FAIL reproduces"
+    },
+    "G08:perf:006": {
+      "command": "read shards/E3/raw/build-metrics-root.json determinism",
+      "result": "Three distinct dist manifest sha256 — FAIL reproduces"
+    }
+  },
+  "checks": {
+    "A_chain_and_scope": {
+      "result": "PASS",
+      "commands": [
+        "git ls-remote origin audit/rea-2026-12",
+        "git log --oneline 07a0a051a..029ab03ac",
+        "git diff --name-only 2f7f1944f..029ab03ac | grep -v wp-08"
+      ],
+      "evidence": "Origin tip 029ab03acdac518ccf8c3a708c47a8a7c2da8a04. Chain r7–r9 after round-1 receipt 07a0a051a. Only wp-08 paths differ from G07 admission base."
+    },
+    "B_frozen_denominator": {
+      "result": "PASS",
+      "commands": ["python3 register vs evidence set equality", "cat criteria/exclusions.jsonl"],
+      "evidence": "115 criteria, set equal, exclusions owned by WP-09/06/07, no overlap with denominator."
+    },
+    "C_coverage_reconciliation": {
+      "result": "PASS",
+      "commands": ["jq .coverage manifest.json", "python3 Counter on evidence.jsonl"],
+      "evidence": "106/4/2/2/1 match manifest, report.md, and evidence.jsonl."
+    },
+    "D_field_resolution": {
+      "result": "PASS",
+      "commands": [
+        "validate_handoff.py --require-handoff --json-out /tmp/wp08-r2-val.json",
+        "sha256sum executed raw logs vs output_sha256"
+      ],
+      "evidence": "Validator ok true 115 rows; 85 product paths, 84 line ranges, 3 executed rows with matching transcript digests (playwright cec409f…)."
+    },
+    "E_substantive_disposition_sample": {
+      "result": "PASS",
+      "commands": ["Stratified review 21 rows across E1/E2/E3 plus all non-PASS rows"],
+      "evidence": "sec:011 PASS follows static filter + probe; func:0003 FAIL from siteConfig; perf NOT_COMPARABLE populations honest; UNVERIFIED a11y gaps accurate."
+    },
+    "F_independence_and_provenance": {
+      "result": "PASS",
+      "commands": ["grep verification_type and command in evidence.jsonl"],
+      "evidence": "4 runtime rows with commands; sec:011 no longer claims security runtime run. reproducible:false rows include sample_count. Register evidence_class static for sec:011 matches row."
+    },
+    "G_controls": {
+      "result": "PASS",
+      "commands": ["wp08_negative_controls.run_all(Z)", "compare controls-results.json"],
+      "evidence": "15/15 independent negatives; NC:keep_anchor_audit_omission, NC:raw_log_path_resolves, NC:verdicts_reproduce each fire target_check."
+    },
+    "H_upstream_preservation": {
+      "result": "PASS",
+      "commands": ["SHA-256 upstream G01–G07 vs manifest", "git diff base..Z wp-01..07"],
+      "evidence": "All upstream digests match; wp-01..07 untouched since 2f7f1944f."
+    },
+    "I_budget": {
+      "result": "PASS",
+      "commands": ["jq performance/budget.json", "git show fa4716372 proposal pinned lines", "gh api issue comment 7468573713"],
+      "evidence": "Option B and ICR-OD-10=D from Issue #15 L4 comment; thresholds match proposal cells."
+    },
+    "J_report_accuracy": {
+      "result": "PASS",
+      "commands": ["diff manifest counts vs report.md", "non-PASS list in report"],
+      "evidence": "Coverage dict and disposition summary match evidence; sec:011 section documents static disposition and transcript context."
+    }
+  },
+  "reproduction": {
+    "commands": [
+      "git checkout --detach 029ab03acdac518ccf8c3a708c47a8a7c2da8a04",
+      "python3 docs/audit/retrospective-2026-12/wp-08/scripts/finish.py --step regen",
+      "git status --porcelain"
+    ],
+    "evidence": "regen clean; empty porcelain at Z with no WP08_* env."
+  }
+}
