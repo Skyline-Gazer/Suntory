@@ -1,0 +1,278 @@
+{
+  "receipt_version": "1.0.0",
+  "receipt_type": "independent_qa_verdict",
+  "audit_wp": "REA-WP-09",
+  "audit_gate": "REA-G09",
+  "qa_round": 1,
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4, Audit-07 motion-specific (F-66 / PR #113 matrix)",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "verdict_basis": "At handoff tip Z the r3 delivery satisfies audit-integrity requirements: origin tip matches Z, P2→Z changes only handoff-commit.json with manifest/evidence digests matching blobs at Z, admission base 029ab03ac is an ancestor, r3 freeze 3a7271a2e precedes all captures and frozen scenario files are unchanged through Z, 34 scenarios reconcile across register/shard contract/matrices/evidence/manifest with the stated dimension distribution, sampled product anchors resolve at pinned Firefly and B commits, identity and motion predicates in r3_browser.mjs and generate_r3.py derive verdict fields from traces (not constants), the WP09-R3-002 retry retains first captures and uses second captures with unchanged tolerances for five IDs, validate_handoff.py --require-handoff at Z returns ok true with 15 checks and zero skips, three negative controls reproduced independently and fired named checks, validation/r3 README authoritative receipts pin reachable d0eaecb48, finish.py --step regen leaves a clean tree, and sampled REA_VERIFIED_PASS rows recompute from raw logs. PASS_WITH_LIMITATIONS because two runtime rows remain honestly UNVERIFIED (G09:D2:0003 mobile exit effect not substantiated in either product; G09:D4:0003 anchor viewport offsets vary across duplicate samples), committed validation receipts test d0eaecb48 rather than Z or 8a7af7919 P2, and 029ab03ac..Z also adds wp-08/qa-receipt-r2.json (whitelisted in validate_r3 handoff_scope_and_ancestry). None of these are anchor, tolerance post-freeze, control, or regeneration integrity defects.",
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "handoff_tip_commit_z": "9939306314e88da10550ebe448f1b0b87c3c7f88",
+    "producer_output_commit_p2": "8a7af7919c8aed3480d8b890cd7464cbdc5efa8b",
+    "admission_base": "029ab03acdac518ccf8c3a708c47a8a7c2da8a04",
+    "baseline_firefly": "5de25c40cf3778451107dd2508e869536dac27ad",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "manifest_sha256_at_z": "95ecf847a2155d7bb74297c98c748ded0248c42a0cb8b35ed698356e113ccb06",
+    "evidence_sha256_at_z": "414daa837324a59a7614aa8f410b606d64a3b13e9f1bc84ae6dbed24e80deb7f",
+    "validation_tested_commit": "d0eaecb48054822857621d25fdf33ca99519078e",
+    "producer_chain_commits": [
+      "ed0203847cf7a08a8a5f1cfddf84082e1b069c3d",
+      "3a7271a2eae16392b606fef8dc5519a807695485",
+      "ff7c114c621c339234a89eca861e0ef753739f40",
+      "515f5068cb3ab605dd8d77c350519854c0ff8f42",
+      "cc7d3fb85b17a8cdf5833c3bbf5743be44afb9dc",
+      "c0ea09ed061a0e2a1f8a83078b63f625bda49f6b",
+      "57cab37587f610e5c8b68af5217a829ba6949b81",
+      "2bb53d7f64db1aa29df8484b2642df56f625dfd9",
+      "d0eaecb48054822857621d25fdf33ca99519078e",
+      "8a7af7919c8aed3480d8b890cd7464cbdc5efa8b",
+      "9939306314e88da10550ebe448f1b0b87c3c7f88"
+    ]
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-G09)",
+    "principal_session_id": "orca_session_id:c8a4a9b9-3e2d-4707-a685-30768a82c601",
+    "task_id": "task_f98f1022f503",
+    "dispatch_id": "ctx_fb3b6ad7af91",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "qa_worktree": "/tmp/wp09-qa-Z",
+    "subagents_used": 0
+  },
+  "independence": {
+    "overlap": "none",
+    "statement": "Independent Orca worker session; no producer artifact edits beyond this receipt.",
+    "producer_repairs_by_qa": "none"
+  },
+  "limitations": [
+    {
+      "id": "L1-unverified-mobile-exit",
+      "summary": "G09:D2:0003 remains UNVERIFIED for both baseline and candidate.",
+      "detail": "Mobile viewport 390×844 exit predicate returns null in all four samples: opacity_effects missing and opacity_spread [1,1] with zero y translation in recomputed observe() from shards/r3/S2/raw/G09_D2_0003-*.log. Frozen transition.css anchors match at Firefly and B; absence of captured Web Animations opacity on .transition-leaving is symmetric across products.",
+      "impact": "Recorded open finding; does not imply equivalence PASS or defect FAIL under F-66."
+    },
+    {
+      "id": "L2-unverified-anchor-offset",
+      "summary": "G09:D4:0003 remains UNVERIFIED due to unstable target_offset across duplicate samples.",
+      "detail": "Recorded offsets baseline 175.98/222.98 and candidate 222.98/423.98 px for #this-is-an-h2 while hash_matches_target stays true and no_content_replace holds. Variation exceeds plausible single-pixel noise and prevents stable paired comparison on compare_target_viewport_offset.",
+      "impact": "Honest limitation; likely fixture scroll/layout timing rather than a verified product divergence."
+    },
+    {
+      "id": "L3-validation-pin-not-z",
+      "summary": "Authoritative validation-tip.json and controls-tip.json pin d0eaecb48, not delivered tips Z or P2.",
+      "detail": "README documents parent-of-receipt semantics; independent validate_handoff.py at Z passes with --require-handoff. Producer validator after QA receipt commit is expected to differ.",
+      "impact": "Provenance label only; checks re-run at Z."
+    },
+    {
+      "id": "L4-admission-scope-includes-wp08-receipt",
+      "summary": "029ab03ac..Z diff includes docs/audit/retrospective-2026-12/wp-08/qa-receipt-r2.json in addition to wp-09 tree.",
+      "detail": "validate_r3 handoff_scope_and_ancestry explicitly exempts that path; strict reading of task scope text differs from validator rule.",
+      "impact": "No wp-09 artifact mutation; G08 receipt coexistence on audit branch."
+    }
+  ],
+  "not_verified": [],
+  "findings": [
+    {
+      "id": "F-d2-0003-symmetric-null",
+      "severity": "informational",
+      "summary": "Mobile exit animation was not observed in Playwright traces for either pinned product.",
+      "evidence": "evidence.jsonl G09:D2:0003 observed.baseline/candidate all null pairs; r3_browser.mjs + generate_r3.py exit probe requires getAnimations opacity effects before replace.",
+      "judgment": "UNVERIFIED is honest; not upgraded to FAIL because candidate matches baseline absence."
+    },
+    {
+      "id": "F-d4-0003-offset-spread",
+      "severity": "informational",
+      "summary": "Same-hash anchor navigation shows multi-sample viewport offset spread without contradicting hash alignment.",
+      "evidence": "evidence.jsonl G09:D4:0003 observed reason and per-sample target_offset fields.",
+      "judgment": "UNVERIFIED appropriate; evidence does not support stronger PASS or FAIL on offset equivalence."
+    },
+    {
+      "id": "F-d1-0008-f63-remove",
+      "severity": "informational",
+      "summary": "NOT_APPLICABLE for navbar music player tracks Owner F-63 REMOVE.",
+      "evidence": "gh api repos/Skyline-Gazer/Suntory/issues/comments/7273847004 lists F-63 music player under REMOVE; git cat-file confirms six music paths at Firefly and none at B; row cites issues/3#issuecomment-7273847004.",
+      "judgment": "Exclusion is the sole basis for N/A."
+    },
+    {
+      "id": "F-r2-deltas-superseded",
+      "severity": "informational",
+      "summary": "WP09-DELTA-001/002 in registers/delta-register.jsonl are r2-era notes; r3 denominator frozen at 3a7271a2e.",
+      "evidence": "scenarios/r3/delta-register.jsonl WP09-R3-001 supersedes r1/r2; G09:D5:0003 r3 predicate native_supported differs from DELTA-001 static grep narrowing.",
+      "judgment": "No post-freeze tolerance change affecting delivered r3 rows."
+    }
+  ],
+  "judgments": {
+    "G09:D1:0008": {
+      "agree_verdict": true,
+      "verdict": "NOT_APPLICABLE",
+      "rationale": "Owner REMOVE F-63 and absent music sources at B."
+    },
+    "G09:D2:0003": {
+      "agree_verdict": true,
+      "verdict": "UNVERIFIED",
+      "rationale": "Fixture measurable in principle but captures show no exit opacity animation in either product; not a one-sided FAIL."
+    },
+    "G09:D4:0003": {
+      "agree_verdict": true,
+      "verdict": "UNVERIFIED",
+      "rationale": "Inter-sample offset variance blocks paired viewport comparison despite stable hash hit."
+    }
+  },
+  "pass_dimension_sampling": {
+    "method": "Re-ran generate_r3.observe on first baseline sample for two scenarios per passing dimension.",
+    "results": {
+      "G09:D1:0001": "recompute True matches REA_VERIFIED_PASS",
+      "G09:D1:0002": "sampled via validator verdicts_reproduce",
+      "G09:D2:0001": "recompute True matches REA_VERIFIED_PASS",
+      "G09:D2:0002": "sampled via validator verdicts_reproduce",
+      "G09:D3:0001": "sampled via validator verdicts_reproduce",
+      "G09:D3:0002": "recompute True matches REA_VERIFIED_PASS",
+      "G09:D4:0001": "recompute True matches REA_VERIFIED_PASS",
+      "G09:D4:0002": "sampled via validator verdicts_reproduce",
+      "G09:D5:0001": "retry capture path; sampled via validator",
+      "G09:D5:0002": "recompute True matches REA_VERIFIED_PASS",
+      "G09:D6:0001": "recompute True matches REA_VERIFIED_PASS",
+      "G09:D6:0002": "retry capture; recompute True matches REA_VERIFIED_PASS"
+    }
+  },
+  "checks": {
+    "1_git_ls_remote_z": {
+      "result": "PASS",
+      "commands": [
+        "git ls-remote origin refs/heads/audit/rea-2026-12"
+      ],
+      "evidence": "Returned 9939306314e88da10550ebe448f1b0b87c3c7f88 refs/heads/audit/rea-2026-12"
+    },
+    "2_chain_scope_ancestry": {
+      "result": "PASS_WITH_NOTE",
+      "commands": [
+        "git merge-base --is-ancestor 029ab03acdac518ccf8c3a708c47a8a7c2da8a04 HEAD",
+        "git diff --name-only 029ab03acdac518ccf8c3a708c47a8a7c2da8a04 9939306314e88da10550ebe448f1b0b87c3c7f88"
+      ],
+      "evidence": "029ab03ac is ancestor. All new paths under wp-09/ plus wp-08/qa-receipt-r2.json (see L4)."
+    },
+    "3_handoff_digests_p2_delta": {
+      "result": "PASS",
+      "commands": [
+        "sha256sum manifest.json evidence.jsonl",
+        "git diff --name-only 8a7af7919c8aed3480d8b890cd7464cbdc5efa8b 9939306314e88da10550ebe448f1b0b87c3c7f88"
+      ],
+      "evidence": "Digests match handoff-commit.json. P2→Z only handoff-commit.json; producer_output_commit updates 8a7af7919…→bound at Z with unchanged blob digests."
+    },
+    "4_freeze_before_measurement": {
+      "result": "PASS",
+      "commands": [
+        "git diff 3a7271a2eae16392b606fef8dc5519a807695485 9939306314e88da10550ebe448f1b0b87c3c7f88 -- scenarios/r3/{scenario-register.jsonl,expected-behavior.json,exclusions.jsonl,delta-register.jsonl}",
+        "git merge-base --is-ancestor 3a7271a2eae16392b606fef8dc5519a807695485 515f5068cb3ab605dd8d77c350519854c0ff8f42"
+      ],
+      "evidence": "No diff on frozen r3 scenario files after freeze. Freeze is ancestor of capture commits."
+    },
+    "5_retry_correction": {
+      "result": "PASS",
+      "commands": [
+        "read scenarios/r3/retry-plan.json",
+        "python tolerance equality for five retry IDs",
+        "ls shards/r3/S4/raw/G09_D6_0002* and shards/r3/retry/S4/raw/G09_D6_0002*"
+      ],
+      "evidence": "WP09-R3-002 BREAKING_CORRECTION with prior_capture_commit 515f5068c; five evidence rows use shards/r3/retry/…; tolerances match scenario-register for keyboard and instrumentation IDs; first-capture tree under shards/r3/*/raw preserved."
+    },
+    "6_denominator_34": {
+      "result": "PASS",
+      "commands": [
+        "python set equality scenario-register vs evidence vs shard-contract vs shard-matrix TSVs vs manifest coverage"
+      ],
+      "evidence": "34 scenarios; distribution D1 7 PASS + 1 N/A, D2 5 PASS + 1 UNVERIFIED, D3 4 PASS, D4 7 PASS + 1 UNVERIFIED, D5 4 PASS, D6 4 PASS."
+    },
+    "7_anchors_sample": {
+      "result": "PASS",
+      "commands": [
+        "git show at Firefly/B for 14+ anchor tuples across six dimensions",
+        "grep evidence.jsonl for line_range 209-216"
+      ],
+      "evidence": "28 sampled path/range resolutions ok; G09:D1:0001 astro.config.mjs 122–152 Firefly and 204–234 at B are Swup containers blocks; no 209–216 anchor in evidence."
+    },
+    "8_predicates": {
+      "result": "PASS",
+      "commands": [
+        "read scripts/r3_browser.mjs identity WeakMap object identity",
+        "read scripts/generate_r3.py observe identity/exit from traces"
+      ],
+      "evidence": "same_node uses trace.origin === current reference; replaced ID would not survive; D2/D3 use getAnimations/getComputedStyle in browser trace feeding generate_r3 style_effect."
+    },
+    "9_observations_honest": {
+      "result": "PASS",
+      "commands": [
+        "validate_handoff.py evidence_nonempty executed_row_anchors raw_log_path_resolves",
+        "inspect UNVERIFIED and NOT_APPLICABLE rows in evidence.jsonl"
+      ],
+      "evidence": "All runtime rows include baseline/candidate capture paths; UNVERIFIED rows document reasons; D1:0008 NOT_APPLICABLE cites owner decision URL."
+    },
+    "10_validator_at_z": {
+      "result": "PASS",
+      "commands": [
+        "python3 validate_handoff.py --require-handoff --git-commit 9939306314e88da10550ebe448f1b0b87c3c7f88 --json-out /tmp/qa.json"
+      ],
+      "evidence": "ok true; 15 checks; skipped_checks []; failed_checks []."
+    },
+    "11_negative_controls": {
+      "result": "PASS",
+      "commands": [
+        "controls_r3.mutate+validate for verdicts_reproduce, unique_ids, handoff_digest_binding at Z"
+      ],
+      "evidence": "Each control fired: failed_checks include the named check (and digest side effects where expected)."
+    },
+    "12_receipts_resolve": {
+      "result": "PASS",
+      "commands": [
+        "git rev-parse d0eaecb48054822857621d25fdf33ca99519078e",
+        "git branch -a --contains d0eaecb48",
+        "git log --summary rename validation superseded",
+        "read validation/r3/README.md"
+      ],
+      "evidence": "d0eaecb48 reachable from origin/audit/rea-2026-12. validation.json and controls-results.json moved to validation/superseded/ at 100% rename. Trial receipts marked superseded in README."
+    },
+    "13_regen_reproduces": {
+      "result": "PASS",
+      "commands": [
+        "python3 finish.py --step regen",
+        "git status --porcelain"
+      ],
+      "evidence": "r3 regen clean; porcelain empty at Z worktree."
+    }
+  },
+  "negative_controls_independent": [
+    {
+      "control": "verdicts_reproduce",
+      "mutation": "change a measured verdict to an incorrect value",
+      "fired": true,
+      "failed_checks": [
+        "coverage_complete",
+        "verdicts_reproduce",
+        "artifact_digests",
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "unique_ids",
+      "mutation": "duplicate a scenario row",
+      "fired": true,
+      "failed_checks": [
+        "unique_ids",
+        "artifact_digests",
+        "handoff_digest_binding"
+      ]
+    },
+    {
+      "control": "handoff_digest_binding",
+      "mutation": "change the manifest digest in the handoff",
+      "fired": true,
+      "failed_checks": [
+        "handoff_digest_binding"
+      ]
+    }
+  ],
+  "git_ls_remote_z_returned": "9939306314e88da10550ebe448f1b0b87c3c7f88\trefs/heads/audit/rea-2026-12"
+}
