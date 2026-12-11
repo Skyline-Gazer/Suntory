@@ -5,13 +5,12 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import re
 import subprocess
 import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
-from git_evidence import write_tsv_lf
+from git_evidence import report_manifest_digest_path, write_tsv_lf
 from wp07_config import (
 	BASELINE_B,
 	BASELINE_TREE,
@@ -56,15 +55,6 @@ def sha_lf(path: str) -> str:
 	return hashlib.sha256(data).hexdigest()
 
 
-def report_checkout_from_disk() -> str:
-	path = os.path.join(WP07_ROOT, "report.md")
-	if not os.path.isfile(path):
-		return ""
-	text = open(path, encoding="utf-8").read()
-	m = re.search(r"^git checkout (\S+)$", text, flags=re.MULTILINE)
-	return m.group(1) if m else ""
-
-
 def write_report(
 	counts: dict,
 	hist: Counter,
@@ -73,9 +63,6 @@ def write_report(
 	log_stats: dict,
 	tree_match: Counter,
 ) -> None:
-	checkout_z = os.environ.get("WP07_CHECKOUT_Z", "").strip()
-	if not checkout_z:
-		checkout_z = report_checkout_from_disk() or "<Z>"
 	lines = [
 		"# REA-WP-07 — Audit-06 historical CI/QA evidence forensics (G07-r2)",
 		"",
@@ -125,8 +112,10 @@ def write_report(
 		"",
 		"## Reproduction (no `WP07_*` env)",
 		"",
+		"Run at the delivered tip; `HEAD` is the handoff commit `Z`.",
+		"",
 		"```sh",
-		f"git checkout {checkout_z}",
+		'git checkout "$(git rev-parse HEAD)"',
 		"python3 docs/audit/retrospective-2026-12/wp-07/scripts/freeze_denominators.py",
 		"for s in E1 E2 E3 E4; do python3 docs/audit/retrospective-2026-12/wp-07/scripts/run_shard.py $s; done",
 		"python3 docs/audit/retrospective-2026-12/wp-07/scripts/merge_shards.py",
@@ -221,8 +210,9 @@ def main() -> int:
 				continue
 			full = os.path.join(WP07_ROOT, rel)
 			if os.path.isfile(full):
+				digest = report_manifest_digest_path(full) if rel == "report.md" else sha_lf(full)
 				artifacts.append(
-					{"path": rel, "bytes": os.path.getsize(full), "sha256": sha_lf(full)}
+					{"path": rel, "bytes": os.path.getsize(full), "sha256": digest}
 				)
 	artifacts.sort(key=lambda x: x["path"])
 
@@ -270,7 +260,11 @@ def main() -> int:
 			{"id": "G2", "disposition": "FIXED", "note": "step3 regen includes controls + validation.json"},
 			{"id": "G3", "disposition": "FIXED", "note": "criterion_tree NOT_APPLICABLE when requirement_id NONE"},
 			{"id": "G4", "disposition": "FIXED", "note": "source_commit_path examines RUN/JOB head_sha rows"},
-			{"id": "G5", "disposition": "FIXED", "note": "report.md reproduction uses literal Z SHA"},
+			{
+				"id": "G5",
+				"disposition": "FIXED",
+				"note": "report.md reproduction uses $(git rev-parse HEAD); no post-report commit hash",
+			},
 		],
 		"blockers": [],
 		"principal_session": ORCA_SESSION,

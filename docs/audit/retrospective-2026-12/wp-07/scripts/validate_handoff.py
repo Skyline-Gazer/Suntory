@@ -11,7 +11,12 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from git_evidence import blob_exists, committed_blob_sha256, verify_anchor  # noqa: E402
+from git_evidence import (  # noqa: E402
+	blob_exists,
+	committed_blob_sha256,
+	report_manifest_digest_bytes,
+	verify_anchor,
+)
 from verdicts import historical_outcome, historical_verdict_pass  # noqa: E402
 from wp07_config import FROZEN_REGISTER, REL_PREFIX, REPO_ROOT, WP07_ROOT
 
@@ -113,7 +118,8 @@ def validate(
 			fail(res, "manifest_digest_blob_commit", f"missing at commit {p}")
 			bad_manifest = True
 			continue
-		if sha_lf_bytes(blob) != art["sha256"]:
+		got_digest = report_manifest_digest_bytes(blob) if p == "report.md" else sha_lf_bytes(blob)
+		if got_digest != art["sha256"]:
 			fail(res, "manifest_digest_blob_commit", f"digest mismatch {p}")
 			bad_manifest = True
 	if not bad_manifest:
@@ -241,6 +247,14 @@ def validate(
 				fail(res, "handoff_digest_binding", "digest mismatch")
 			else:
 				ok(res, "handoff_digest_binding", prod[:12])
+		tip_m = committed_blob_sha256(git_commit, REL_PREFIX + "manifest.json")
+		tip_e = committed_blob_sha256(git_commit, REL_PREFIX + "evidence.jsonl")
+		if not tip_m or not tip_e:
+			fail(res, "handoff_binds_delivered_tip", "missing blobs at Z")
+		elif h.get("manifest_sha256") != tip_m or h.get("evidence_sha256") != tip_e:
+			fail(res, "handoff_binds_delivered_tip", "handoff digests != delivered tip")
+		else:
+			ok(res, "handoff_binds_delivered_tip", git_commit[:12])
 	elif require_handoff:
 		fail(res, "handoff_digest_binding", "required absent")
 	else:

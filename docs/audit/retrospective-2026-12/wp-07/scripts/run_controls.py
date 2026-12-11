@@ -188,6 +188,33 @@ def main() -> int:
 				"failure_output_sha256": sha_text(json.dumps(neg4.get("failures", []))),
 			}
 		)
+
+		copy_handoff(root)
+		from git_evidence import blob_sha256  # noqa: E402
+		from wp07_config import REL_PREFIX  # noqa: E402
+
+		ms = blob_sha256(at_commit, REL_PREFIX + "manifest.json")
+		es = blob_sha256(at_commit, REL_PREFIX + "evidence.jsonl")
+		hand2 = {
+			"audit_wp": "REA-WP-07",
+			"audit_gate": "REA-G07",
+			"producer_output_commit": at_commit,
+			"manifest_sha256": ms or "0" * 64,
+			"evidence_sha256": es or "0" * 64,
+		}
+		hand2["manifest_sha256"] = "0" * 64
+		json.dump(hand2, open(os.path.join(root, "handoff-commit.json"), "w"), indent=2)
+		neg5 = run_validate(root, at_commit, require_handoff=True)
+		controls.append(
+			{
+				"control_id": "NEG-handoff_binds_delivered_tip",
+				"expected_check": "handoff_binds_delivered_tip",
+				"mutation": "corrupt handoff manifest_sha256",
+				"pass": "handoff_binds_delivered_tip" in failure_checks(neg5),
+				"observed_checks_failed": sorted(failure_checks(neg5)),
+				"failure_output_sha256": sha_text(json.dumps(neg5.get("failures", []))),
+			}
+		)
 	finally:
 		shutil.rmtree(tmp)
 

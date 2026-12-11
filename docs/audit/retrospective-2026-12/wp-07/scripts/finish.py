@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -24,6 +25,7 @@ Z_MSG = "chore(audit): WP-07 handoff-commit binding (G07 Attempt-03 Z)"
 VALIDATE = os.path.join(SCRIPT_DIR, "validate_handoff.py")
 CTRL_IDS = frozenset({f"CTRL:{n:03d}" for n in range(1, 6)})
 PRIOR_Z = "13da6f7873248c037ed8303202727a06d43a36b5"
+FF_TIP = "388a6a9122cc839a2f1a6a1433d92d1b6e2883b1"
 AUDIT_BRANCH = "audit/rea-2026-12"
 PUSH_REMOTE = "canonical"
 
@@ -202,87 +204,17 @@ def commit_p2(p1b: str) -> str:
 	fd, val_out = tempfile.mkstemp(suffix=".json")
 	os.close(fd)
 	try:
-		run_validate(p2, val_out)
-		shutil.copy(val_out, os.path.join(WP07_ROOT, "validation.json"))
-	finally:
-		os.unlink(val_out)
-	subprocess.check_call(["git", "-C", REPO_ROOT, "add", f"{WP07_REL}/validation.json"])
-	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "--amend", "-m", P2_MSG, "--no-edit"])
-	return git("rev-parse", "HEAD")
-
-
-def patch_report_checkout_sha(z: str) -> None:
-	report = os.path.join(WP07_ROOT, "report.md")
-	text = open(report, encoding="utf-8").read()
-	text = re.sub(r"^git checkout \S+$", f"git checkout {z}", text, count=1, flags=re.MULTILINE)
-	open(report, "w", encoding="utf-8").write(text)
-
-
-def refresh_manifest_report_digest() -> None:
-	report = os.path.join(WP07_ROOT, "report.md")
-	data = open(report, "rb").read()
-	digest = hashlib.sha256(data).hexdigest()
-	manifest_path = os.path.join(WP07_ROOT, "manifest.json")
-	manifest = json.load(open(manifest_path, encoding="utf-8"))
-	for art in manifest.get("artifacts", []):
-		if art.get("path") == "report.md":
-			art["bytes"] = len(data)
-			art["sha256"] = digest
-			break
-	else:
-		raise SystemExit("manifest missing report.md artifact")
-	json.dump(manifest, open(manifest_path, "w"), indent=2)
-	text = open(manifest_path, encoding="utf-8").read()
-	if not text.endswith("\n"):
-		open(manifest_path, "a", encoding="utf-8").write("\n")
-
-
-def commit_z(p2: str) -> str:
-	run_script("write_handoff_commit.py", p2)
-	subprocess.check_call(["git", "-C", REPO_ROOT, "add", f"{WP07_REL}/handoff-commit.json"])
-	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "-m", Z_MSG])
-	z = git("rev-parse", "HEAD")
-	patch_report_checkout_sha(z)
-	refresh_manifest_report_digest()
-	subprocess.check_call(
-		["git", "-C", REPO_ROOT, "add", f"{WP07_REL}/report.md", f"{WP07_REL}/manifest.json"]
-	)
-	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "--amend", "-m", Z_MSG, "--no-edit"])
-	z = git("rev-parse", "HEAD")
-	run_script("run_controls.py", z)
-	run_script("run_shard.py", "E4")
-	run_script("merge_shards.py")
-	patch_report_checkout_sha(z)
-	refresh_manifest_report_digest()
-	subprocess.check_call(
-		[
-			"git",
-			"-C",
-			REPO_ROOT,
-			"add",
-			f"{WP07_REL}/evidence.jsonl",
-			f"{WP07_REL}/manifest.json",
-			f"{WP07_REL}/report.md",
-			f"{WP07_REL}/shards/E4",
-			f"{WP07_REL}/validation/controls-results.json",
-			f"{WP07_REL}/validation/tdd-transcript.txt",
-		]
-	)
-	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "--amend", "-m", Z_MSG, "--no-edit"])
-	z = git("rev-parse", "HEAD")
-	patch_report_checkout_sha(z)
-	refresh_manifest_report_digest()
-	subprocess.check_call(
-		["git", "-C", REPO_ROOT, "add", f"{WP07_REL}/report.md", f"{WP07_REL}/manifest.json"]
-	)
-	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "--amend", "-m", Z_MSG, "--no-edit"])
-	z = git("rev-parse", "HEAD")
-	fd, val_out = tempfile.mkstemp(suffix=".json")
-	os.close(fd)
-	try:
-		res = run_validate(z, val_out, require_handoff=True)
+		res = run_validate(p2, val_out, require_handoff=False)
 		if not res.get("ok"):
-			raise SystemExit(f"validator red at Z: {res['failures']}")
+			raise SystemExit(f"validator red at P2: {res['failures']}")
+		names = {c["check"] for c in res["checks"]}
+		for name, reason in (
+			("handoff_digest_binding", "no handoff at P2"),
+			("handoff_binds_delivered_tip", "handoff at Z"),
+		):
+			if name not in names:
+				res["checks"].append({"check": name, "ok": None, "skipped": True, "reason": reason})
+		json.dump(res, open(val_out, "w"), indent=2)
 		shutil.copy(val_out, os.path.join(WP07_ROOT, "validation.json"))
 	finally:
 		os.unlink(val_out)
@@ -293,18 +225,78 @@ def commit_z(p2: str) -> str:
 			REPO_ROOT,
 			"add",
 			f"{WP07_REL}/validation.json",
+			f"{WP07_REL}/validation/controls-results.json",
+			f"{WP07_REL}/validation/tdd-transcript.txt",
 		]
 	)
-	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "--amend", "-m", Z_MSG, "--no-edit"])
-	z = git("rev-parse", "HEAD")
+	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "--amend", "-m", P2_MSG, "--no-edit"])
+	return git("rev-parse", "HEAD")
+
+
+def assert_report_hex_tokens_are_ancestors(z: str) -> None:
+	p2 = git("rev-parse", f"{z}^")
+	report = open(os.path.join(WP07_ROOT, "report.md"), encoding="utf-8").read()
+	for token in set(re.findall(r"\b[0-9a-f]{40}\b", report)):
+		if token in (z, p2):
+			raise SystemExit(f"report.md must not embed Z or P2: {token}")
+		if not is_ancestor(token, z):
+			raise SystemExit(f"report.md token {token} is not an ancestor of Z")
+
+
+def assert_handoff_digests_match_z_tip(z: str) -> None:
+	hand = json.load(open(os.path.join(WP07_ROOT, "handoff-commit.json"), encoding="utf-8"))
+	sys.path.insert(0, SCRIPT_DIR)
+	from git_evidence import normalise_crlf  # noqa: E402
+
+	for rel, key in (("manifest.json", "manifest_sha256"), ("evidence.jsonl", "evidence_sha256")):
+		blob = subprocess.check_output(
+			["git", "-C", REPO_ROOT, "show", f"{z}:{WP07_REL}/{rel}"],
+		)
+		want = hashlib.sha256(normalise_crlf(blob)).hexdigest()
+		got = hand.get(key, "")
+		if got != want:
+			raise SystemExit(f"handoff {key} {got[:16]} != Z:{rel} {want[:16]}")
+
+
+def assert_z_diff_handoff_only(z: str) -> None:
+	diff_z = subprocess.check_output(
+		["git", "-C", REPO_ROOT, "diff", "--name-status", f"{z}^", z],
+		text=True,
+	).strip()
+	if diff_z != f"A\t{WP07_REL}/handoff-commit.json":
+		raise SystemExit(f"Z scope not handoff-only: {diff_z!r}")
+
+
+def assert_post_z_delivery(z: str) -> None:
+	assert_report_hex_tokens_are_ancestors(z)
+	assert_z_diff_handoff_only(z)
+	assert_handoff_digests_match_z_tip(z)
 	fd, val_out = tempfile.mkstemp(suffix=".json")
 	os.close(fd)
 	try:
 		res = run_validate(z, val_out, require_handoff=True)
 		if not res.get("ok"):
-			raise SystemExit(f"validator red at Z post-amend: {res['failures']}")
+			raise SystemExit(f"validator red at Z: {res['failures']}")
 	finally:
 		os.unlink(val_out)
+
+
+def commit_z(p2: str) -> str:
+	subprocess.check_call(["git", "-C", REPO_ROOT, "reset", "--hard", p2])
+	hand = os.path.join(WP07_ROOT, "handoff-commit.json")
+	if os.path.isfile(hand):
+		os.remove(hand)
+	sys.path.insert(0, SCRIPT_DIR)
+	from write_handoff_commit import write_handoff  # noqa: E402
+
+	write_handoff(p2)
+	subprocess.check_call(["git", "-C", REPO_ROOT, "add", f"{WP07_REL}/handoff-commit.json"])
+	staged = subprocess.check_output(["git", "-C", REPO_ROOT, "diff", "--cached", "--name-only"], text=True).strip()
+	if staged != f"{WP07_REL}/handoff-commit.json":
+		raise SystemExit(f"Z staging must be handoff only, got: {staged!r}")
+	subprocess.check_call(["git", "-C", REPO_ROOT, "commit", "-m", Z_MSG])
+	z = git("rev-parse", "HEAD")
+	assert_post_z_delivery(z)
 	return z
 
 
@@ -315,16 +307,7 @@ def assert_z_scope(z: str) -> None:
 			text=True,
 		).strip().splitlines()
 	)
-	allowed = {
-		f"A\t{WP07_REL}/handoff-commit.json",
-		f"M\t{WP07_REL}/report.md",
-		f"M\t{WP07_REL}/manifest.json",
-		f"M\t{WP07_REL}/validation.json",
-		f"M\t{WP07_REL}/validation/controls-results.json",
-		f"M\t{WP07_REL}/evidence.jsonl",
-		f"M\t{WP07_REL}/shards/E4/shard-evidence.jsonl",
-		f"M\t{WP07_REL}/shards/E4/shard-manifest.json",
-	}
+	allowed = {f"A\t{WP07_REL}/handoff-commit.json"}
 	if not files <= allowed:
 		raise SystemExit(f"Z scope violation: {files!r}")
 
@@ -361,9 +344,15 @@ def compare_validator(committed: dict, fresh: dict) -> tuple[int, int]:
 	match = sum(
 		1
 		for name, want in want_by.items()
-		if name in fresh_by and validator_verdict_key(want) == validator_verdict_key(fresh_by[name])
+		if name in fresh_by and validator_checks_match(want, fresh_by[name])
 	)
 	return match, total
+
+
+def validator_checks_match(want: dict, got: dict) -> bool:
+	if want.get("skipped") and got.get("ok") is True:
+		return True
+	return validator_verdict_key(want) == validator_verdict_key(got)
 
 
 def step3_regen(p1: str, z: str) -> str:
@@ -456,19 +445,28 @@ def push_ff(z: str, prior_tip: str) -> str:
 
 
 def main() -> int:
-	if git("rev-parse", "HEAD") != PRIOR_Z:
-		raise SystemExit(f"HEAD must be {PRIOR_Z} (remote audit tip)")
-	p0 = commit_p0()
+	head = git("rev-parse", "HEAD")
+	parent = ""
+	try:
+		parent = git("rev-parse", "HEAD~1")
+	except subprocess.CalledProcessError:
+		pass
+	push_base = FF_TIP
+	if head == PRIOR_Z:
+		p0 = commit_p0()
+	elif parent == FF_TIP:
+		p0 = head
+	else:
+		raise SystemExit(f"HEAD must be {PRIOR_Z} or P0b child of {FF_TIP}")
 	p1 = commit_p1(p0)
 	p1b = commit_p1b(p1)
 	p2 = commit_p2(p1b)
 	z = commit_z(p2)
-	assert_z_scope(z)
 	assert_control_anchor_on_branch(z)
 	if not is_ancestor(PRIOR_Z, z):
 		raise SystemExit("Z is not a descendant of PRIOR_Z")
 	porcelain = step3_regen(p1, z)
-	push_line = push_ff(z, PRIOR_Z)
+	push_line = push_ff(z, push_base)
 	out = {
 		"P0": p0,
 		"P1": p1,

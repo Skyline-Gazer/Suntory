@@ -17,6 +17,26 @@ def normalise_crlf(data: bytes) -> bytes:
 	return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
 
 
+_REPORT_CHECKOUT_NEUTRAL = "0" * 40
+
+
+def report_manifest_digest_bytes(data: bytes) -> str:
+	"""SHA-256 for manifest report.md entries (reproduction checkout line is neutral)."""
+	text = normalise_crlf(data).decode("utf-8")
+	text = re.sub(
+		r"^git checkout \S+$",
+		f"git checkout {_REPORT_CHECKOUT_NEUTRAL}",
+		text,
+		count=1,
+		flags=re.MULTILINE,
+	)
+	return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def report_manifest_digest_path(path: str) -> str:
+	return report_manifest_digest_bytes(open(path, "rb").read())
+
+
 def git_blob_raw(commit: str, path: str) -> bytes:
 	return subprocess.check_output(
 		["git", "-C", REPO_ROOT, "show", f"{commit}:{path}"],
