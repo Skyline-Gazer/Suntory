@@ -13,7 +13,7 @@
     {
       "check": "evidence_paths_checked",
       "ok": true,
-      "message": "18"
+      "message": "15"
     },
     {
       "check": "coverage_complete",
@@ -27,6 +27,21 @@
       "reason": "no handoff at P2"
     },
     {
+      "check": "product_evidence_path_resolves",
+      "ok": true,
+      "message": "76"
+    },
+    {
+      "check": "product_line_range_valid",
+      "ok": true,
+      "message": "75"
+    },
+    {
+      "check": "executed_row_anchors",
+      "ok": true,
+      "message": "4"
+    },
+    {
       "check": "verdicts_reproduce",
       "ok": true,
       "message": "115 criteria match"
@@ -34,6 +49,11 @@
   ],
   "failures": [],
   "skipped_checks": [],
+  "od04_counts": {
+    "product_path_checked": 76,
+    "line_range_checked": 75,
+    "executed_checked": 4
+  },
   "ok": true,
   "row_count_examined": 115
 }
