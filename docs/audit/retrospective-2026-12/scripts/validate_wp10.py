@@ -55,16 +55,16 @@ def _report_section(text: str, heading: str, next_heading: str) -> str:
 	return text[start:end]
 
 
-def cited_audit_shas_from_report(report_path: str) -> set[str]:
+def cited_audit_shas_by_section(report_path: str) -> tuple[set[str], set[str]]:
 	text = open(report_path, encoding="utf-8").read()
-	chunks = [
-		_report_section(text, "## 1. Accepted gate receipts", "## 2."),
-		_report_section(text, "## 8. Isolation and audit-only diff", "## 9."),
-	]
-	out: set[str] = set()
-	for chunk in chunks:
-		out.update(SHA40_RE.findall(chunk))
-	return out
+	s1 = _report_section(text, "## 1. Accepted gate receipts", "## 2.")
+	s8 = _report_section(text, "## 8. Isolation and audit-only diff", "## 9.")
+	return set(SHA40_RE.findall(s1)), set(SHA40_RE.findall(s8))
+
+
+def cited_audit_shas_from_report(report_path: str) -> set[str]:
+	shas1, shas8 = cited_audit_shas_by_section(report_path)
+	return shas1 | shas8
 
 
 def cited_audit_anchors_resolve(root: str, git_commit: str, res: dict) -> None:
@@ -72,9 +72,15 @@ def cited_audit_anchors_resolve(root: str, git_commit: str, res: dict) -> None:
 	if not os.path.isfile(report_path):
 		fail(res, "cited_audit_anchors_resolve", "missing report.md")
 		return
-	shas = sorted(cited_audit_shas_from_report(report_path))
+	shas1, shas8 = cited_audit_shas_by_section(report_path)
+	n1, n8 = len(shas1), len(shas8)
+	section_msg = f"§1={n1} §8={n8}"
+	if n1 < 9:
+		fail(res, "cited_audit_anchors_resolve", f"{section_msg} need §1>=9")
+		return
+	shas = sorted(shas1 | shas8)
 	if not shas:
-		fail(res, "cited_audit_anchors_resolve", "no anchors in §1/§8")
+		fail(res, "cited_audit_anchors_resolve", f"{section_msg} no anchors")
 		return
 	bad: list[str] = []
 	for sha in shas:
@@ -91,12 +97,18 @@ def cited_audit_anchors_resolve(root: str, git_commit: str, res: dict) -> None:
 		if anc.returncode != 0:
 			bad.append(f"{sha}:not_ancestor")
 	if bad:
-		fail(res, "cited_audit_anchors_resolve", ",".join(bad[:5]))
+		fail(res, "cited_audit_anchors_resolve", f"{section_msg} " + ",".join(bad[:5]))
 	else:
-		ok(res, "cited_audit_anchors_resolve", str(len(shas)))
+		ok(res, "cited_audit_anchors_resolve", section_msg)
 
 
-def validate_tree(root: str, git_commit: str, *, require_handoff: bool) -> dict:
+def validate_tree(
+	root: str,
+	git_commit: str,
+	*,
+	require_handoff: bool,
+	sandbox_diff_paths: list[str] | None = None,
+) -> dict:
 	res: dict = {"checks": [], "failures": [], "skipped_checks": []}
 	wp10 = os.path.join(root, "wp-10")
 
@@ -196,7 +208,7 @@ def validate_tree(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 			parts = tsv_split_line(ln.rstrip("\n"))
 			path = parts[2] if len(parts) > 2 else ""
 			if path and not os.path.isfile(os.path.join(REPO_ROOT, path)):
-				fail(res, "gate_receipt_path_resolves", path)
+				fail(res, "gate_receipt_paths", path)
 		ok(res, "gate_receipt_paths")
 
 	# Compliance seal digests
@@ -254,10 +266,13 @@ def validate_tree(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 					ok(res, "handoff_only_commit_delta", str(len(z_paths)))
 
 	# B..commit audit-only diff
-	names = subprocess.check_output(
-		["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B, git_commit],
-		text=True,
-	).splitlines()
+	if sandbox_diff_paths is not None:
+		names = sandbox_diff_paths
+	else:
+		names = subprocess.check_output(
+			["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B, git_commit],
+			text=True,
+		).splitlines()
 	bad = [n for n in names if n.strip() and not n.startswith(AUDIT_REL + "/")]
 	if bad:
 		fail(res, "audit_only_diff", bad[0])

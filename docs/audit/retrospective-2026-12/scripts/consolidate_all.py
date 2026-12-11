@@ -405,7 +405,19 @@ def compute_od09_section_stats() -> dict[str, Any]:
 def audit_diff_summary() -> dict[str, Any]:
 	"""Delivered-tree diff for §8: working tree vs B (no commit SHA that can contain this report)."""
 	handoff_rel = f"{AUDIT_REL}/wp-10/handoff-commit.json"
-	worktree_names = [
+	worktree_count_shell = (
+		f"git -C {REPO_ROOT} diff --name-only {BASELINE_B} "
+		f"| grep -vc '^{handoff_rel}$'"
+	)
+	count_proc = subprocess.run(
+		worktree_count_shell,
+		shell=True,
+		text=True,
+		capture_output=True,
+		check=False,
+	)
+	worktree_path_count = int((count_proc.stdout or "").strip() or "0")
+	diff_names = [
 		ln.strip()
 		for ln in subprocess.check_output(
 			["git", "-C", REPO_ROOT, "diff", "--name-only", BASELINE_B],
@@ -413,6 +425,7 @@ def audit_diff_summary() -> dict[str, Any]:
 		).splitlines()
 		if ln.strip() and ln.strip() != handoff_rel
 	]
+	worktree_names = diff_names
 	admission_names = [
 		ln.strip()
 		for ln in subprocess.check_output(
@@ -421,8 +434,12 @@ def audit_diff_summary() -> dict[str, Any]:
 		).splitlines()
 		if ln.strip()
 	]
+	worktree_count_cmd = (
+		f"git diff --name-only {BASELINE_B} | grep -vc '^{handoff_rel}$'"
+	)
 	return {
-		"worktree_path_count": len(worktree_names),
+		"worktree_path_count": worktree_path_count,
+		"worktree_count_cmd": worktree_count_cmd,
 		"worktree_audit_only": all(n.startswith(AUDIT_REL + "/") for n in worktree_names),
 		"admission_path_count": len(admission_names),
 	}
@@ -621,8 +638,8 @@ def build_report(
 			"",
 			"## 8. Isolation and audit-only diff",
 			"",
-			f"- Delivered audit tree (working tree vs baseline B, excluding `wp-10/handoff-commit.json`): "
-			f"`git diff --name-only {BASELINE_B}` → **{diff_info['worktree_path_count']}** paths; "
+			f"- Delivered audit tree (working tree vs baseline B): "
+			f"`{diff_info['worktree_count_cmd']}` → **{diff_info['worktree_path_count']}** paths; "
 			f"audit-tree-only={diff_info['worktree_audit_only']}.",
 			"- G10 producer commit (**P2**) and handoff binding (**Z**) are pinned in `wp-10/handoff-commit.json` "
 			"(`producer_output_commit`; Z is the commit that adds that file). Verify pins with "

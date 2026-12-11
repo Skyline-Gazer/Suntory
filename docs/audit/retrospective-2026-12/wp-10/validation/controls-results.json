@@ -1,24 +1,17 @@
 {
   "controls": [
     {
-      "control": "remove_findings_row",
+      "control": "criteria_tsv_field_count",
+      "expect_check": "tsv_field_count:consolidated/criteria-evidence-index.tsv",
       "fired": true,
       "failed_checks": [
-        "open_finding_rows_reconciles",
-        "seal_digest_match"
-      ],
-      "expect_check": "open_finding_rows_reconciles"
-    },
-    {
-      "control": "corrupt_cross_wp_receipt_path",
-      "fired": true,
-      "failed_checks": [
-        "gate_receipt_path_resolves",
+        "tsv_field_count:consolidated/criteria-evidence-index.tsv",
         "seal_digest_match"
       ]
     },
     {
-      "control": "findings_tsv_raw_newline",
+      "control": "findings_tsv_field_count",
+      "expect_check": "tsv_field_count:consolidated/findings-index.tsv",
       "fired": true,
       "failed_checks": [
         "tsv_field_count:consolidated/findings-index.tsv",
@@ -27,7 +20,45 @@
       ]
     },
     {
+      "control": "coverage_tsv_field_count",
+      "expect_check": "tsv_field_count:consolidated/coverage-table.tsv",
+      "fired": true,
+      "failed_checks": [
+        "tsv_field_count:consolidated/coverage-table.tsv",
+        "seal_digest_match"
+      ]
+    },
+    {
+      "control": "gate_tsv_field_count",
+      "expect_check": "tsv_field_count:consolidated/gate-index.tsv",
+      "fired": true,
+      "failed_checks": [
+        "tsv_field_count:consolidated/gate-index.tsv",
+        "seal_digest_match"
+      ]
+    },
+    {
+      "control": "remove_findings_index",
+      "expect_check": "findings_index_present",
+      "fired": true,
+      "failed_checks": [
+        "tsv_present:consolidated/findings-index.tsv",
+        "findings_index_present",
+        "open_finding_rows_reconciles"
+      ]
+    },
+    {
+      "control": "remove_criteria_index",
+      "expect_check": "criteria_index_present",
+      "fired": true,
+      "failed_checks": [
+        "tsv_present:consolidated/criteria-evidence-index.tsv",
+        "criteria_index_present"
+      ]
+    },
+    {
       "control": "remove_coverage_wp01",
+      "expect_check": "coverage_nine_wps",
       "fired": true,
       "failed_checks": [
         "coverage_nine_wps",
@@ -35,13 +66,73 @@
       ]
     },
     {
+      "control": "duplicate_delta_id",
+      "expect_check": "delta_unique_ids",
+      "fired": true,
+      "failed_checks": [
+        "delta_unique_ids",
+        "seal_digest_match"
+      ]
+    },
+    {
+      "control": "remove_findings_row",
+      "expect_check": "open_finding_rows_reconciles",
+      "fired": true,
+      "failed_checks": [
+        "open_finding_rows_reconciles",
+        "seal_digest_match"
+      ]
+    },
+    {
+      "control": "remove_gate_row",
+      "expect_check": "gate_index_nine_rows",
+      "fired": true,
+      "failed_checks": [
+        "gate_index_nine_rows",
+        "seal_digest_match"
+      ]
+    },
+    {
+      "control": "corrupt_gate_receipt_path",
+      "expect_check": "gate_receipt_paths",
+      "fired": true,
+      "failed_checks": [
+        "gate_receipt_paths",
+        "seal_digest_match"
+      ]
+    },
+    {
+      "control": "remove_compliance_seal",
+      "expect_check": "compliance_seal_present",
+      "fired": true,
+      "failed_checks": [
+        "compliance_seal_present"
+      ]
+    },
+    {
+      "control": "remove_wp10_manifest",
+      "expect_check": "wp10_handoff_blobs",
+      "fired": true,
+      "failed_checks": [
+        "wp10_handoff_blobs"
+      ]
+    },
+    {
+      "control": "inject_product_path_diff",
+      "expect_check": "audit_only_diff",
+      "fired": true,
+      "failed_checks": [
+        "audit_only_diff"
+      ]
+    },
+    {
       "control": "fabricated_report_audit_sha",
+      "expect_check": "cited_audit_anchors_resolve",
       "fired": true,
       "failed_checks": [
         "seal_digest_match",
         "cited_audit_anchors_resolve"
-      ],
-      "expect_check": "cited_audit_anchors_resolve"
+      ]
     }
   ]
 }
