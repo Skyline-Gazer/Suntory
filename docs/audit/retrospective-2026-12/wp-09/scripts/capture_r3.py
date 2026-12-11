@@ -15,6 +15,7 @@ from threading import Thread
 from wp09_config import BASELINE_B, FIREFLY_SHA, FIREFLY_TREE, REPO_ROOT, WP09_ROOT
 
 FREEZE = "3a7271a2eae16392b606fef8dc5519a807695485"
+RETRY_FREEZE = "cc7d3fb85"
 WP = Path(WP09_ROOT)
 REGISTER = WP / "scenarios/r3/scenario-register.jsonl"
 RAW = WP / "shards/r3"
@@ -73,10 +74,10 @@ class StaticHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def capture_shard(scratch, shard, sources, rows, toolchain):
-    fixture = scratch / f"rea-wp-09-test-{shard}"
+def capture_shard(scratch, shard, sources, rows, toolchain, raw_root, register, retry):
+    fixture = scratch / f"rea-wp-09-test-{shard}{'-r2' if retry else ''}"
     fixture.mkdir()
-    out = RAW / shard / "raw"
+    out = raw_root / shard / "raw"
     out.mkdir(parents=True)
     servers = {}
     try:
@@ -100,7 +101,7 @@ def capture_shard(scratch, shard, sources, rows, toolchain):
                     (out / f"{slug}-{role}.json").write_text(json.dumps(result, indent=2) + "\n")
                     continue
                 url = f"http://127.0.0.1:{servers[role].server_port}"
-                argv = ["node", str(WP / "scripts/r3_browser.mjs"), url, sid, str(REGISTER), sha]
+                argv = ["node", str(WP / "scripts/r3_browser.mjs"), url, sid, str(register), sha]
                 proc = subprocess.run(argv, cwd=REPO_ROOT, capture_output=True, text=True, timeout=45)
                 raw = out / f"{slug}-{role}.log"
                 raw.write_text(proc.stdout)
@@ -123,13 +124,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scratch", type=Path)
     parser.add_argument("--candidate", required=True, type=Path)
+    parser.add_argument("--retry", action="store_true")
     args = parser.parse_args()
-    if RAW.exists():
+    raw_root = RAW / "retry" if args.retry else RAW
+    register = REGISTER.with_name("retry-register.jsonl") if args.retry else REGISTER
+    freeze = RETRY_FREEZE if args.retry else FREEZE
+    if raw_root.exists():
         raise SystemExit("r3 capture already exists. Preserve it before starting another attempt.")
-    if git(REPO_ROOT, "merge-base", "--is-ancestor", FREEZE, "HEAD").returncode:
+    if git(REPO_ROOT, "merge-base", "--is-ancestor", freeze, "HEAD").returncode:
         raise SystemExit("Freeze is not an ancestor")
-    raw_register = git(REPO_ROOT, "show", f"{FREEZE}:{REGISTER.relative_to(REPO_ROOT)}").stdout
-    if raw_register != REGISTER.read_text():
+    raw_register = git(REPO_ROOT, "show", f"{freeze}:{register.relative_to(REPO_ROOT)}").stdout
+    if raw_register != register.read_text():
         raise SystemExit("Freeze mismatch")
     tools = {
         name: command(REPO_ROOT, argv)["stdout"].strip() for name, argv in (
@@ -144,18 +149,18 @@ def main():
                      "index_sha256": digest(tree / "dist/index.html")}
               for role, tree, sha in sources}
     rows = list(map(json.loads, raw_register.splitlines()))
-    RAW.mkdir(parents=True)
+    raw_root.mkdir(parents=True)
     try:
         with ThreadPoolExecutor(max_workers=4) as pool:
             futures = [pool.submit(capture_shard, args.scratch, shard, sources,
-                                   [row for row in rows if row["shard"] == shard], tools)
-                       for shard in ("S1", "S2", "S3", "S4")]
+                                   [row for row in rows if row["shard"] == shard], tools, raw_root, register, args.retry)
+                       for shard in sorted({row["shard"] for row in rows})]
             for future in futures:
                 future.result()
     finally:
         after = {role: source_receipt(args.scratch, role, sha) for role, _, sha in sources}
-        (RAW / "capture-receipt.json").write_text(json.dumps({
-            "freeze": FREEZE, "command": ["python3", *os.sys.argv], "tools": tools, "fixture_inputs": inputs,
+        (raw_root / "capture-receipt.json").write_text(json.dumps({
+            "freeze": git(REPO_ROOT, "rev-parse", freeze).stdout.strip(), "command": ["python3", *os.sys.argv], "tools": tools, "fixture_inputs": inputs,
             "network": "Playwright routes only the current loopback fixture, plus local data/blob",
             "test_worktree_checks": test, "source_before": before, "source_after": after,
             "baseline_reuse": "G02 pinned Firefly preview dist; existing dependencies and build reused",

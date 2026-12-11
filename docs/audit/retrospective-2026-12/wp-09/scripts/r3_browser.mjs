@@ -88,6 +88,10 @@ function install({ selector, theme, native }) {
 					trace.mutations.push({ t: performance.now(), attribute: "data-theme", old: mutation.oldValue,
 						value: mutation.target.getAttribute("data-theme") });
 				}
+				if (mutation.target.id === "nav-menu-panel" && mutation.attributeName === "class" &&
+					!mutation.oldValue?.includes("float-panel-closed") && mutation.target.classList.contains("float-panel-closed")) {
+					event("panel:closed");
+				}
 				continue;
 			}
 			if (!selector || !trace.origin) continue;
@@ -99,7 +103,8 @@ function install({ selector, theme, native }) {
 				}
 			}
 		}
-	}).observe(document, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ["data-theme"] });
+	}).observe(document, { subtree: true, childList: true, attributes: true, attributeOldValue: true,
+		attributeFilter: selector === "#nav-menu-panel" ? ["data-theme", "class"] : ["data-theme"] });
 	for (const name of ["popstate", "hashchange", "focusin", "transitionrun", "transitionend", "transitioncancel", "animationstart", "animationend"]) {
 		window.addEventListener(name, (e) => {
 			if (trace.armed || name.startsWith("animation")) event(name, { target: id(e.target),
@@ -155,12 +160,17 @@ async function capture(browser) {
 		const action = scenario.navigation_sequence;
 		const steps = [];
 		if (action !== "load") {
+			await page.waitForFunction(() => !document.documentElement.hasAttribute("data-layout-init"));
 			await page.evaluate(async () => {
 				await document.fonts.ready;
+				await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 				const trace = window.motionAudit;
 				for (const name of ["link:click", "visit:start", "animation:out:start", "animation:out:end",
 					"content:replace", "page:view", "animation:in:start", "animation:in:end", "visit:end"]) {
-					window.swup.hooks.on(name, () => trace.event(name));
+					window.swup.hooks.on(name, () => {
+						trace.event(name);
+						if (name === "visit:start" || name === "visit:end") trace.frames.push(trace.sample());
+					});
 				}
 			});
 			if (["restore", "from_scroll"].includes(action)) {
@@ -172,8 +182,7 @@ async function capture(browser) {
 				await page.locator("#nav-menu-switch").click();
 				await page.waitForFunction(() => document.body.classList.contains("menu-open"));
 				await page.evaluate(() => window.motionAudit.event("panel:open"));
-				await page.locator("#nav-menu-switch").click();
-				await page.evaluate(() => window.motionAudit.event("panel:closed"));
+				await page.locator("#nav-menu-panel .mobile-menu-close").click();
 			} else {
 				steps.push(await visit(page, scenario.target, action));
 				if (action === "anchor") {
