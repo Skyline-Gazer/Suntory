@@ -5,7 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Branch | `audit-and-analysis` |
-| Commit | `38d498326ef8c2e8f0e8b0e8c8e8f8e8f8e8f8e8` |
+| Commit | `38d49832625cbbd1b7446eecaaa3217743d7a3c3` |
+| Tree | `272e9d630ffe054f7765dd79159f1eadb2ec0868` |
+| Register JSONL sha256 | `174741cf67c79c2332722692dc5b0e6574feafb74f2d447ab31f242e281021c2` |
 
 Confirm remote: `git ls-remote origin refs/heads/audit-and-analysis` matches the commit above.
 
