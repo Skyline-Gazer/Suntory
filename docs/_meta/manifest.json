@@ -3216,21 +3216,29 @@
     },
     {
       "gate": "G04",
+      "historical_qa_receipts": [
+        {
+          "path": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v4.json",
+          "role": "superseded_qa",
+          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
+          "verdict": "FAIL"
+        }
+      ],
       "id": "REA-WP-04",
       "phase": "REA",
-      "qa_receipt_note": "1fd95159a843aecc544b3715a3eebe79f57b01ca:docs/audit/retrospective-2026-12/wp-04/qa-receipt-v4.json",
+      "qa_receipt_note": "94cd3b0ceb59607e4787eecb5d749e527c482999:docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json (PASS_WITH_LIMITATIONS) Historical FAIL attempts: qa-receipt-v4.json @ 1fd95159a843aecc544b3715a3eebe79f57b01ca (superseded; not current evidence).",
       "refs": {
         "acceptance_contract": {
           "path": "docs/audit/retrospective-2026-12/wp-04/manifest.json",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "defects_remediation": {
           "path": "docs/audit/retrospective-2026-12/wp-04/evidence.jsonl",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "execution_evidence": {
           "path": "docs/audit/retrospective-2026-12/wp-04/report.md",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "implementation": {
           "disposition": "REAL",
@@ -3238,8 +3246,8 @@
           "sha": "755104205d3363afc6d3f5b2560d7990378b9471"
         },
         "independent_qa": {
-          "path": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v4.json",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "owner_decision": {
           "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/decision-requirement-inventory.tsv",
@@ -3247,274 +3255,320 @@
         },
         "requirements_design": {
           "path": "docs/audit/retrospective-2026-12/wp-04/matrices/requirement-wp-gate-matrix.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "spec_plan": {
           "path": "docs/specs/2026-12-06-l5-implementation-readiness/01-draft-product-spec.md",
           "sha": "393c750da609847d5c7702b9426d40ce5e923615"
         }
       },
-      "source_commit": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
+      "source_commit": "94cd3b0ceb59607e4787eecb5d749e527c482999",
       "spec_revision": "REA-2026-12",
-      "status": "IN_PROGRESS",
+      "status": "ACCEPTED",
       "wave": "REA-WP-04"
     },
     {
       "gate": "G05",
+      "historical_qa_receipts": [
+        {
+          "path": "docs/audit/retrospective-2026-12/wp-05/qa-receipt.json",
+          "role": "superseded_qa_round1",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999",
+          "verdict": "FAIL"
+        }
+      ],
       "id": "REA-WP-05",
       "phase": "REA",
+      "qa_receipt_note": "94cd3b0ceb59607e4787eecb5d749e527c482999:docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json (PASS_WITH_LIMITATIONS)",
       "refs": {
         "acceptance_contract": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-05/manifest.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "defects_remediation": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/inventory-summary.json",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-05/evidence.jsonl",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "execution_evidence": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-05/report.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "implementation": {
-          "disposition": "NOT_APPLICABLE",
-          "reason": "REA-WP-05 not started on REA tip; no producer handoff commit in docs/audit/retrospective-2026-12/."
+          "disposition": "REAL",
+          "path": "docs/audit/retrospective-2026-12/wp-05/validation.json",
+          "sha": "7ecfff5b695d18b9e0086d7b3674d07cbd2c7c59"
         },
         "independent_qa": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/finding-correction-verification.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "owner_decision": {
           "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/decision-requirement-inventory.tsv",
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
         },
         "requirements_design": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/wp-inventory.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-05/report.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "spec_plan": {
           "path": "docs/specs/2026-12-06-l5-implementation-readiness/02-draft-implementation-plan.md",
           "sha": "393c750da609847d5c7702b9426d40ce5e923615"
         }
       },
-      "source_commit": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
+      "source_commit": "94cd3b0ceb59607e4787eecb5d749e527c482999",
       "spec_revision": "REA-2026-12",
-      "status": "NOT_STARTED",
+      "status": "ACCEPTED",
       "wave": "REA-WP-05"
     },
     {
       "gate": "G06",
       "id": "REA-WP-06",
       "phase": "REA",
+      "qa_receipt_note": "94cd3b0ceb59607e4787eecb5d749e527c482999:docs/audit/retrospective-2026-12/wp-06/qa-receipt.json (PASS_WITH_LIMITATIONS)",
       "refs": {
         "acceptance_contract": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-06/manifest.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "defects_remediation": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/inventory-summary.json",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-06/evidence.jsonl",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "execution_evidence": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-06/report.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "implementation": {
-          "disposition": "NOT_APPLICABLE",
-          "reason": "REA-WP-06 not started on REA tip; no producer handoff commit in docs/audit/retrospective-2026-12/."
+          "disposition": "REAL",
+          "path": "docs/audit/retrospective-2026-12/wp-06/validation.json",
+          "sha": "1944dd3e6b85e55d91d465c9015cd4809c8031b6"
         },
         "independent_qa": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/finding-correction-verification.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-06/qa-receipt.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "owner_decision": {
           "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/decision-requirement-inventory.tsv",
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
         },
         "requirements_design": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/wp-inventory.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-06/report.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "spec_plan": {
           "path": "docs/specs/2026-12-06-l5-implementation-readiness/02-draft-implementation-plan.md",
           "sha": "393c750da609847d5c7702b9426d40ce5e923615"
         }
       },
-      "source_commit": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
+      "source_commit": "94cd3b0ceb59607e4787eecb5d749e527c482999",
       "spec_revision": "REA-2026-12",
-      "status": "NOT_STARTED",
+      "status": "ACCEPTED",
       "wave": "REA-WP-06"
     },
     {
       "gate": "G07",
       "id": "REA-WP-07",
       "phase": "REA",
+      "qa_receipt_note": "94cd3b0ceb59607e4787eecb5d749e527c482999:docs/audit/retrospective-2026-12/wp-07/qa-receipt.json (PASS_WITH_LIMITATIONS)",
       "refs": {
         "acceptance_contract": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-07/manifest.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "defects_remediation": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/inventory-summary.json",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-07/evidence.jsonl",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "execution_evidence": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-07/report.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "implementation": {
-          "disposition": "NOT_APPLICABLE",
-          "reason": "REA-WP-07 not started on REA tip; no producer handoff commit in docs/audit/retrospective-2026-12/."
+          "disposition": "REAL",
+          "path": "docs/audit/retrospective-2026-12/wp-07/validation.json",
+          "sha": "85dbaf1ef7f06c0de10dd4757c14c37fa953f8f3"
         },
         "independent_qa": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/finding-correction-verification.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-07/qa-receipt.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "owner_decision": {
           "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/decision-requirement-inventory.tsv",
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
         },
         "requirements_design": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/wp-inventory.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-07/report.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "spec_plan": {
           "path": "docs/specs/2026-12-06-l5-implementation-readiness/02-draft-implementation-plan.md",
           "sha": "393c750da609847d5c7702b9426d40ce5e923615"
         }
       },
-      "source_commit": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
+      "source_commit": "94cd3b0ceb59607e4787eecb5d749e527c482999",
       "spec_revision": "REA-2026-12",
-      "status": "NOT_STARTED",
+      "status": "ACCEPTED",
       "wave": "REA-WP-07"
     },
     {
       "gate": "G08",
+      "historical_qa_receipts": [
+        {
+          "path": "docs/audit/retrospective-2026-12/wp-08/qa-receipt.json",
+          "role": "superseded_qa_round1",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999",
+          "verdict": "FAIL"
+        }
+      ],
       "id": "REA-WP-08",
       "phase": "REA",
+      "qa_receipt_note": "94cd3b0ceb59607e4787eecb5d749e527c482999:docs/audit/retrospective-2026-12/wp-08/qa-receipt-r2.json (PASS_WITH_LIMITATIONS)",
       "refs": {
         "acceptance_contract": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-08/manifest.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "defects_remediation": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/inventory-summary.json",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-08/evidence.jsonl",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "execution_evidence": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-08/report.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "implementation": {
-          "disposition": "NOT_APPLICABLE",
-          "reason": "REA-WP-08 not started on REA tip; no producer handoff commit in docs/audit/retrospective-2026-12/."
+          "disposition": "REAL",
+          "path": "docs/audit/retrospective-2026-12/wp-08/report.md",
+          "sha": "088f19dd72088ac831469238b963b243e26e88ab"
         },
         "independent_qa": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/finding-correction-verification.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-08/qa-receipt-r2.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "owner_decision": {
           "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/decision-requirement-inventory.tsv",
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
         },
         "requirements_design": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/wp-inventory.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-08/plan.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "spec_plan": {
           "path": "docs/specs/2026-12-06-l5-implementation-readiness/02-draft-implementation-plan.md",
           "sha": "393c750da609847d5c7702b9426d40ce5e923615"
         }
       },
-      "source_commit": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
+      "source_commit": "94cd3b0ceb59607e4787eecb5d749e527c482999",
       "spec_revision": "REA-2026-12",
-      "status": "NOT_STARTED",
+      "status": "ACCEPTED",
       "wave": "REA-WP-08"
     },
     {
       "gate": "G09",
+      "historical_qa_receipts": [
+        {
+          "path": "docs/audit/retrospective-2026-12/wp-09/validation/superseded/validation.json",
+          "role": "superseded_validation",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999",
+          "verdict": "SUPERSEDED"
+        }
+      ],
       "id": "REA-WP-09",
       "phase": "REA",
+      "qa_receipt_note": "94cd3b0ceb59607e4787eecb5d749e527c482999:docs/audit/retrospective-2026-12/wp-09/qa-receipt.json (PASS_WITH_LIMITATIONS)",
       "refs": {
         "acceptance_contract": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-09/manifest.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "defects_remediation": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/inventory-summary.json",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-09/evidence.jsonl",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "execution_evidence": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-09/report.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "implementation": {
-          "disposition": "NOT_APPLICABLE",
-          "reason": "REA-WP-09 not started on REA tip; no producer handoff commit in docs/audit/retrospective-2026-12/."
+          "disposition": "REAL",
+          "path": "docs/audit/retrospective-2026-12/wp-09/validation/r3/README.md",
+          "sha": "8a7af7919c8aed3480d8b890cd7464cbdc5efa8b"
         },
         "independent_qa": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/finding-correction-verification.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-09/qa-receipt.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "owner_decision": {
           "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/decision-requirement-inventory.tsv",
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
         },
         "requirements_design": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/wp-inventory.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-09/plan.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "spec_plan": {
           "path": "docs/specs/2026-12-06-l5-implementation-readiness/02-draft-implementation-plan.md",
           "sha": "393c750da609847d5c7702b9426d40ce5e923615"
         }
       },
-      "source_commit": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
+      "source_commit": "94cd3b0ceb59607e4787eecb5d749e527c482999",
       "spec_revision": "REA-2026-12",
-      "status": "NOT_STARTED",
+      "status": "ACCEPTED",
       "wave": "REA-WP-09"
     },
     {
       "gate": "G10",
+      "historical_qa_receipts": [
+        {
+          "note": "Round-1 independent QA; not current evidence.",
+          "path": "docs/audit/retrospective-2026-12/wp-10/qa-receipt.json",
+          "role": "qa_round1_fail",
+          "sha": "a3a930d326ca56b3624d8c0e0bf6271e88fe2ee9",
+          "verdict": "FAIL"
+        }
+      ],
       "id": "REA-WP-10",
       "phase": "REA",
+      "qa_receipt_note": "94cd3b0ceb59607e4787eecb5d749e527c482999:docs/audit/retrospective-2026-12/wp-10/qa-receipt-r2.json (PASS_WITH_LIMITATIONS)",
       "refs": {
         "acceptance_contract": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-10/manifest.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "defects_remediation": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/inventory-summary.json",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-10/evidence.jsonl",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "execution_evidence": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/coverage.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-10/report.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "implementation": {
-          "disposition": "NOT_APPLICABLE",
-          "reason": "REA-WP-10 not started on REA tip; no producer handoff commit in docs/audit/retrospective-2026-12/."
+          "disposition": "REAL",
+          "path": "docs/audit/retrospective-2026-12/wp-10/validation/validation.json",
+          "sha": "12f83a6b0260885472b5ed9514e617fccb1daf93"
         },
         "independent_qa": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices/finding-correction-verification.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-10/qa-receipt-r2.json",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "owner_decision": {
           "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/decision-requirement-inventory.tsv",
           "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
         },
         "requirements_design": {
-          "path": "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/wp-inventory.tsv",
-          "sha": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+          "path": "docs/audit/retrospective-2026-12/wp-10/report.md",
+          "sha": "94cd3b0ceb59607e4787eecb5d749e527c482999"
         },
         "spec_plan": {
           "path": "docs/specs/2026-12-06-l5-implementation-readiness/02-draft-implementation-plan.md",
           "sha": "393c750da609847d5c7702b9426d40ce5e923615"
         }
       },
-      "source_commit": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
+      "source_commit": "94cd3b0ceb59607e4787eecb5d749e527c482999",
       "spec_revision": "REA-2026-12",
-      "status": "NOT_STARTED",
+      "status": "ACCEPTED",
+      "verdict_note": "PASS_WITH_LIMITATIONS at final tip; reviewed candidate Z = 30f459d9c1901fc34997c60dffa1bdcc34489acd (parent of final).",
       "wave": "REA-WP-10"
     },
     {
@@ -6957,9 +7011,14 @@
   "generated_by": "docs/_meta/tools/build_manifest.py",
   "pinned_commits": {
     "dev_product": "c8b3c13495d969da621df49d4135c0ec080cb7b3",
-    "rea_audit": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
-    "rea_audit_tag": "archive/rea-2026-12/tip-2026-12-10",
-    "rea_audit_tag_target": "1fd95159a843aecc544b3715a3eebe79f57b01ca"
+    "rea_audit": "94cd3b0ceb59607e4787eecb5d749e527c482999",
+    "rea_audit_final": "94cd3b0ceb59607e4787eecb5d749e527c482999",
+    "rea_audit_final_tag": "archive/rea-2026-12-final",
+    "rea_audit_historical_tag": "archive/rea-2026-12/tip-2026-12-10",
+    "rea_audit_historical_tip": "1fd95159a843aecc544b3715a3eebe79f57b01ca",
+    "rea_audit_reviewed_candidate_z": "30f459d9c1901fc34997c60dffa1bdcc34489acd",
+    "rea_audit_tag": "archive/rea-2026-12-final",
+    "rea_audit_tag_target": "94cd3b0ceb59607e4787eecb5d749e527c482999"
   },
   "rea_inventory_refs": {
     "decision_requirement_inventory": {
