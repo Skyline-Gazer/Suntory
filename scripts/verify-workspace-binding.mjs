@@ -18,6 +18,11 @@ const EXIT = {
 	DISALLOWED_FOR_PRODUCT_DEVELOPMENT: 15,
 	WORKTREE_NOT_A_REPOSITORY: 16,
 	REPOSITORY_NUMERIC_ID_MISMATCH: 17,
+	PRODUCT_DEV_TREE_DRIFT: 18,
+	MAIN_TREE_DRIFT: 19,
+	AUDIT_REA_2026_12_TREE_DRIFT: 20,
+	AUDIT_AND_ANALYSIS_TREE_DRIFT: 21,
+	RECORDED_COMMIT_TREE_UNRESOLVABLE: 22,
 };
 
 function fail(code, name, detail) {
@@ -70,7 +75,7 @@ function defaultBindingPath(recordDiscovery) {
 	);
 }
 
-function resolveBindingPath(explicit, discoveryFromFile) {
+function resolveBindingPath(explicit) {
 	if (explicit) {
 		return resolve(explicit);
 	}
@@ -83,7 +88,41 @@ function resolveBindingPath(explicit, discoveryFromFile) {
 			"workspace-binding/workspace-binding.v1.json",
 		);
 	}
-	return defaultBindingPath(discoveryFromFile);
+	return defaultBindingPath(null);
+}
+
+/** Authoritative on GitHub-hosted objects (matches QA remote verification). */
+function resolveCommitTreeSha(owner, name, commitSha) {
+	const out = execFileSync(
+		"gh",
+		["api", `repos/${owner}/${name}/git/commits/${commitSha}`, "--jq", ".tree.sha"],
+		{ encoding: "utf8" },
+	);
+	const tree = out.trim();
+	if (!tree) {
+		throw new Error(`empty tree for commit ${commitSha}`);
+	}
+	return tree;
+}
+
+function verifyRecordedTree(record, checkName, exitCode, commitSha, expectedTreeSha) {
+	let actual;
+	try {
+		actual = resolveCommitTreeSha(
+			record.repository.owner,
+			record.repository.name,
+			commitSha,
+		);
+	} catch (e) {
+		fail(
+			EXIT.RECORDED_COMMIT_TREE_UNRESOLVABLE,
+			"RECORDED_COMMIT_TREE_UNRESOLVABLE",
+			`check=${checkName} commit=${commitSha} error=${e.message}`,
+		);
+	}
+	if (actual !== expectedTreeSha) {
+		fail(exitCode, checkName, `expected=${expectedTreeSha} actual=${actual}`);
+	}
 }
 
 function isLineageExempt(worktree, record) {
@@ -110,7 +149,7 @@ function sharesProductLineage(worktree, productDevSha) {
 
 const { binding: bindingArg, worktree } = parseArgs(process.argv);
 
-const bindingPath = resolveBindingPath(bindingArg, null);
+const bindingPath = resolveBindingPath(bindingArg);
 let record;
 try {
 	record = JSON.parse(readFileSync(bindingPath, "utf8"));
@@ -150,25 +189,22 @@ if (normalized(originUrl) !== normalized(record.repository.remotes.fetch)) {
 	);
 }
 
-if (!isLineageExempt(worktree, record)) {
-	if (!sharesProductLineage(worktree, record.product_baseline.commit_sha)) {
-		fail(
-			EXIT.WORKTREE_LINEAGE_UNRELATED,
-			"WORKTREE_LINEAGE_UNRELATED",
-			`head=${git(worktree, ["rev-parse", "HEAD"])} product_dev=${record.product_baseline.commit_sha}`,
-		);
-	}
-}
-
 const disallowedRaw = record.disallowed_for_product_development ?? [];
 const disallowed = disallowedRaw.map((entry) =>
 	typeof entry === "string" ? entry : entry.path,
 );
 if (disallowed.some((root) => worktree === root || worktree.startsWith(`${root}/`))) {
+	const entry = disallowedRaw.find(
+		(e) =>
+			(typeof e === "string" ? e : e.path) === worktree ||
+			worktree.startsWith(`${typeof e === "string" ? e : e.path}/`),
+	);
+	const reason =
+		entry && typeof entry === "object" && entry.reason ? entry.reason : "listed";
 	fail(
 		EXIT.DISALLOWED_FOR_PRODUCT_DEVELOPMENT,
 		"DISALLOWED_FOR_PRODUCT_DEVELOPMENT",
-		`worktree=${worktree}`,
+		`worktree=${worktree} reason=${reason}`,
 	);
 }
 
@@ -222,6 +258,55 @@ if (remoteDev !== record.product_baseline.commit_sha) {
 		"PRODUCT_DEV_SHA_DRIFT",
 		`remote_dev=${remoteDev} record=${record.product_baseline.commit_sha}`,
 	);
+}
+
+verifyRecordedTree(
+	record,
+	"PRODUCT_DEV_TREE_DRIFT",
+	EXIT.PRODUCT_DEV_TREE_DRIFT,
+	record.product_baseline.commit_sha,
+	record.product_baseline.tree_sha,
+);
+
+const other = record.other_remote_branches ?? {};
+if (other.main) {
+	verifyRecordedTree(
+		record,
+		"MAIN_TREE_DRIFT",
+		EXIT.MAIN_TREE_DRIFT,
+		other.main.commit_sha,
+		other.main.tree_sha,
+	);
+}
+if (other["audit/rea-2026-12"]) {
+	const b = other["audit/rea-2026-12"];
+	verifyRecordedTree(
+		record,
+		"AUDIT_REA_2026_12_TREE_DRIFT",
+		EXIT.AUDIT_REA_2026_12_TREE_DRIFT,
+		b.commit_sha,
+		b.tree_sha,
+	);
+}
+if (other["audit-and-analysis"]) {
+	const b = other["audit-and-analysis"];
+	verifyRecordedTree(
+		record,
+		"AUDIT_AND_ANALYSIS_TREE_DRIFT",
+		EXIT.AUDIT_AND_ANALYSIS_TREE_DRIFT,
+		b.commit_sha,
+		b.tree_sha,
+	);
+}
+
+if (!isLineageExempt(worktree, record)) {
+	if (!sharesProductLineage(worktree, record.product_baseline.commit_sha)) {
+		fail(
+			EXIT.WORKTREE_LINEAGE_UNRELATED,
+			"WORKTREE_LINEAGE_UNRELATED",
+			`head=${git(worktree, ["rev-parse", "HEAD"])} product_dev=${record.product_baseline.commit_sha}`,
+		);
+	}
 }
 
 console.log(`CHECK_OK:workspace_binding binding=${bindingPath}`);
