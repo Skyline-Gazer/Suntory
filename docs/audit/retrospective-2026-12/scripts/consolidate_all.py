@@ -30,10 +30,13 @@ from wp10_verdict import (  # noqa: E402
 	OPEN_FINDING_VERDICTS,
 	REMEDIATION_VERDICTS,
 	VERDICT_MAPPING_SOURCES,
+	criteria_index_disposition,
 	criteria_index_verdict,
 	effective_verdict,
+	is_findings_index_row,
 	is_open_finding_row,
 	is_remediation_row,
+	preserved_unverified_summary,
 )
 
 
@@ -169,7 +172,7 @@ def upstream_evidence_provenance() -> list[dict[str, str]]:
 
 def build_criteria_index() -> list[str]:
 	lines = [
-		"stable_id\taudit_wp\taudit_gate\tupstream_evidence_id\tverdict\tverification_type\tupstream_rel",
+		"stable_id\taudit_wp\taudit_gate\tupstream_evidence_id\tverdict\tdisposition\tverification_type\tupstream_rel",
 	]
 	for wp, row, rel in iter_upstream_evidence():
 		sid = stable_id_from_row(row)
@@ -179,8 +182,9 @@ def build_criteria_index() -> list[str]:
 		gate = row.get("audit_gate", f"REA-G{wp}")
 		wp_label = row.get("audit_wp", f"REA-WP-{wp}")
 		verdict = criteria_index_verdict(wp, row)
+		disp = criteria_index_disposition(wp, row)
 		vtype = str(row.get("verification_type", ""))
-		lines.append(tsv_row([sid, wp_label, gate, eid, verdict, vtype, rel]))
+		lines.append(tsv_row([sid, wp_label, gate, eid, verdict, disp, vtype, rel]))
 	header, *body = lines
 	body.sort()
 	return [header, *body]
@@ -191,7 +195,7 @@ def build_findings_index() -> list[str]:
 		"finding_key\taudit_wp\taudit_gate\tupstream_evidence_id\tverdict\tseverity\tsummary",
 	]
 	for wp, row, _rel in iter_upstream_evidence():
-		if not is_open_finding_row(wp, row):
+		if not is_findings_index_row(wp, row):
 			continue
 		display_verdict, _ = effective_verdict(wp, row)
 		sid = stable_id_from_row(row)
@@ -199,9 +203,12 @@ def build_findings_index() -> list[str]:
 		gate = row.get("audit_gate", f"REA-G{wp}")
 		wp_label = row.get("audit_wp", f"REA-WP-{wp}")
 		sev = str(row.get("severity", "") or row.get("disposition", "") or "")
-		summary = str(
-			row.get("observed", "") or row.get("claim_quote", "") or row.get("expected", ""),
-		)[:500]
+		if display_verdict == "PRESERVED_UNVERIFIED":
+			summary = preserved_unverified_summary(wp, row)[:500]
+		else:
+			summary = str(
+				row.get("observed", "") or row.get("claim_quote", "") or row.get("expected", ""),
+			)[:500]
 		key = sid or eid
 		lines.append(tsv_row([key, wp_label, gate, eid, display_verdict, sev, summary]))
 	header, *body = lines
@@ -238,6 +245,47 @@ def manifest_coverage_row(wp: str, manifest: dict[str, Any]) -> list[str]:
 	gate = manifest.get("audit_gate", f"REA-G{wp}")
 	wp_label = manifest.get("audit_wp", f"REA-WP-{wp}")
 	rows: list[str] = []
+	if wp == "01" and isinstance(manifest.get("denominators"), dict):
+		d = manifest["denominators"]
+		assigned = int(d.get("frozen_assigned_total", 0))
+		aux = int(d.get("auxiliary_evidence_items", 0))
+		proc = int(d.get("process_evidence_items", 0))
+		effective = int(d.get("total_effective_evidence_rows", 0))
+		src = d.get("frozen_assigned_source_ids") or {}
+		parts = ";".join(f"{k}={v}" for k, v in sorted(src.items()))
+		rows.append(
+			tsv_row(
+				[wp_label, gate, "frozen_assigned_total", str(assigned), str(assigned), "denominators.frozen_assigned_total"],
+			),
+		)
+		rows.append(
+			tsv_row([wp_label, gate, "assigned_components", str(assigned), parts, "denominators.frozen_assigned_source_ids"]),
+		)
+		rows.append(
+			tsv_row([wp_label, gate, "auxiliary_evidence", str(aux), str(aux), "denominators.auxiliary_evidence_items"]),
+		)
+		rows.append(
+			tsv_row([wp_label, gate, "process_evidence", str(proc), str(proc), "denominators.process_evidence_items"]),
+		)
+		rows.append(
+			tsv_row(
+				[wp_label, gate, "effective_evidence_rows", str(effective), str(effective), "denominators.total_effective_evidence_rows"],
+			),
+		)
+		attempt01_shard = assigned - int(src.get("PR_conversation_comments", 394))
+		rows.append(
+			tsv_row(
+				[
+					wp_label,
+					gate,
+					"attempt01_shard_assignments",
+					str(attempt01_shard),
+					str(attempt01_shard),
+					"assigned minus PR_conversation_comments (394); Attempt-01 shard denominator excluding comment rows",
+				],
+			),
+		)
+		return rows
 	cov = manifest.get("coverage")
 	if isinstance(cov, list):
 		exp = sum(int(str(block.get("expected", 0))) for block in cov)
@@ -346,7 +394,10 @@ def manifest_coverage_row(wp: str, manifest: dict[str, Any]) -> list[str]:
 def build_coverage_table() -> list[str]:
 	lines = ["audit_wp\taudit_gate\tmetric\texpected\tactual\tsource"]
 	for spec in UPSTREAM_MANIFESTS:
-		path = os.path.join(AUDIT_ROOT, spec["rel"])
+		if spec["wp"] == "01":
+			path = os.path.join(AUDIT_ROOT, "wp-01/attempt-02/manifest.json")
+		else:
+			path = os.path.join(AUDIT_ROOT, spec["rel"])
 		manifest = json.load(open(path, encoding="utf-8"))
 		for r in manifest_coverage_row(spec["wp"], manifest):
 			lines.append(r)
@@ -585,6 +636,32 @@ def build_remediation() -> tuple[str, dict[str, int]]:
 				],
 			),
 		)
+	for wp, row, _rel in iter_upstream_evidence():
+		if wp != "04":
+			continue
+		display_verdict, _ = effective_verdict(wp, row)
+		if display_verdict != "PRESERVED_UNVERIFIED":
+			continue
+		count += 1
+		by_class["PRESERVED_UNVERIFIED"] = by_class.get("PRESERVED_UNVERIFIED", 0) + 1
+		sid = stable_id_from_row(row)
+		eid = row.get("evidence_id", "")
+		gate = row.get("audit_gate", f"REA-G{wp}")
+		wp_label = row.get("audit_wp", f"REA-WP-{wp}")
+		entries.append(
+			"\n".join(
+				[
+					f"## FIND-{count:04d}: {sid or eid}",
+					"",
+					f"- Disclosure (not a WP-04 defect): `{eid}` — {preserved_unverified_summary(wp, row)}",
+					f"- Upstream evidence: `{eid}` ({wp_label} / {gate})",
+					f"- Verdict: PRESERVED_UNVERIFIED (inherited G03 210 UNVERIFIED anchor; wp-04/qa-receipt-v6 limitation)",
+					f"- Required repair: none within WP-04 — preserve read-only cross-gate traceability only",
+					f"- Responsible owner: audit documentation (already accepted on G04 receipt)",
+					"",
+				],
+			),
+		)
 	class_line = ", ".join(f"{k}={v}" for k, v in sorted(by_class.items()) if v)
 	lines = [
 		"# REA-WP-10 remediation plan",
@@ -711,8 +788,12 @@ def build_report(
 	lines.extend(["", "## 4. Verdict distribution (reconciles to criteria index)", ""])
 	lines.append(
 		"- Distribution column: `consolidated/criteria-evidence-index.tsv` field **`verdict`** "
-		"(from upstream `verdict` or `criteria_index_verdict()` mapping for WP-03/WP-04). "
+		"(upstream `verdict` or raw `verification_status` for WP-03/WP-04; compound statuses use separate **`disposition`** column field 6). "
 		"Reproduce: `cut -f5 consolidated/criteria-evidence-index.tsv | tail -n +2 | sort | uniq -c`.",
+	)
+	lines.append(
+		"- WP-03: rows with `verification_status=VERIFIED`, `disposition=UNVERIFIED-P2-REGISTER`, "
+		"`applicability=research_only` are read-only P2 register inventory — not open findings (`is_open_finding_row` is false).",
 	)
 	lines.append(f"- Criteria-index rows: **{stats['criteria_rows']}**.")
 	lines.append(f"- Schema gaps (empty `verdict` column): **{stats['schema_gap_rows']}**.")
@@ -723,7 +804,7 @@ def build_report(
 	lines.append(
 		f"- Open finding index population: **{total_open}** ({', '.join(f'{k}={v}' for k, v in sorted(stats['open_counts_by_verdict'].items()))}).",
 	)
-	lines.extend(["", "## 5. FAIL / UNVERIFIED / NOT_COMPARABLE rows", ""])
+	lines.extend(["", "## 5. Open findings and inherited preservation rows", ""])
 	for row in stats["highlight_rows"]:
 		lines.append(
 			f"- `{row['id']}` **{row['verdict']}** ({row['wp']}): {row['summary']} — evidence `{row['evidence_id']}`.",
@@ -814,24 +895,29 @@ def build_report_stats(
 	root_cause_counts: dict[str, int] = {}
 	highlight_rows: list[dict[str, str]] = []
 	for wp, row, _rel in iter_upstream_evidence():
-		if not is_open_finding_row(wp, row):
+		if not is_findings_index_row(wp, row):
 			continue
 		display, _ = effective_verdict(wp, row)
 		open_counts[display] = open_counts.get(display, 0) + 1
+		if display == "PRESERVED_UNVERIFIED":
+			summary = _one_line(preserved_unverified_summary(wp, row))
+		else:
+			summary = _one_line(
+				str(row.get("observed", "") or row.get("claim_quote", "") or row.get("expected", "")),
+			)
 		if display in ("FAIL", "UNVERIFIED", "NOT_COMPARABLE"):
 			gate = row.get("audit_gate", f"REA-G{wp}")
 			root_cause_counts[root_cause_class(display, gate)] = (
 				root_cause_counts.get(root_cause_class(display, gate), 0) + 1
 			)
+		if display in ("FAIL", "UNVERIFIED", "NOT_COMPARABLE", "PRESERVED_UNVERIFIED"):
 			highlight_rows.append(
 				{
 					"id": stable_id_from_row(row) or row.get("evidence_id", ""),
 					"verdict": display,
 					"wp": f"REA-WP-{wp}",
 					"evidence_id": str(row.get("evidence_id", "")),
-					"summary": _one_line(
-						str(row.get("observed", "") or row.get("claim_quote", "") or row.get("expected", "")),
-					),
+					"summary": summary,
 				},
 			)
 	highlight_rows.sort(key=lambda r: (r["wp"], r["id"]))

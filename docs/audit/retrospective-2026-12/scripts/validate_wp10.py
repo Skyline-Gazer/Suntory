@@ -24,7 +24,7 @@ from wp10_config import (  # noqa: E402
 from wp10_io import sha256_file, tsv_split_line  # noqa: E402
 
 CONSOLIDATED_TSV_SPECS: list[tuple[str, int]] = [
-	("consolidated/criteria-evidence-index.tsv", 7),
+	("consolidated/criteria-evidence-index.tsv", 8),
 	("consolidated/findings-index.tsv", 7),
 	("consolidated/coverage-table.tsv", 6),
 	("consolidated/gate-index.tsv", 5),

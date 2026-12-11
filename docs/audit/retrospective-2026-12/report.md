@@ -41,7 +41,12 @@
 
 ## 2b. Per work package coverage reconciliation
 
-- REA-WP-01 | REA-G01 | shard_denominator | 9623 | 9623 | manifest.coverage.list
+- REA-WP-01 | REA-G01 | assigned_components | 10017 | CI_runs=326;DOC_paths=3276;GIT_commits=3309;GIT_refs=269;ISSUE_records=600;PR_conversation_comments=394;PR_records=1843 | denominators.frozen_assigned_source_ids
+- REA-WP-01 | REA-G01 | attempt01_shard_assignments | 9623 | 9623 | assigned minus PR_conversation_comments (394); Attempt-01 shard denominator excluding comment rows
+- REA-WP-01 | REA-G01 | auxiliary_evidence | 29 | 29 | denominators.auxiliary_evidence_items
+- REA-WP-01 | REA-G01 | effective_evidence_rows | 10064 | 10064 | denominators.total_effective_evidence_rows
+- REA-WP-01 | REA-G01 | frozen_assigned_total | 10017 | 10017 | denominators.frozen_assigned_total
+- REA-WP-01 | REA-G01 | process_evidence | 18 | 18 | denominators.process_evidence_items
 - REA-WP-02 | REA-G02 | verdict_counts | - | VERIFIED_STATIC=82 | manifest.coverage.verdict_counts
 - REA-WP-03 | REA-G03 | stable_ids | 303 | 303 | manifest.coverage
 - REA-WP-04 | REA-G04 | stable_ids | 659 | 659 | manifest.coverage
@@ -62,7 +67,7 @@
 
 - WP-01: field `verdict`; pass=[VERIFIED_STATIC, VERIFIED_RUNTIME]; open=[UNVERIFIED, FAIL, NOT_APPLICABLE]; source `docs/audit/retrospective-2026-12/wp-01/shards/SHARD-CONTRACT.md`.
 - WP-02: field `verdict`; pass=[VERIFIED_STATIC]; open=[(none in delivered evidence)]; source `docs/audit/retrospective-2026-12/wp-02/shards/SHARD-CONTRACT.md (same verdict enum as G01)`.
-- WP-03: field `verification_status + disposition (no verdict column); criteria-index `verdict` column carries effective_verdict()`; pass=[verification_status=VERIFIED and disposition=NO_FINDING]; open=[disposition=FINDING or verification_status=UNVERIFIED]; source `docs/audit/retrospective-2026-12/wp-03/attempt-02/evidence.jsonl`.
+- WP-03: field `verification_status + disposition; criteria-index `verdict`=verification_status, `disposition`=disposition`; pass=[verification_status=VERIFIED (including NO_FINDING and UNVERIFIED-P2-REGISTER inventory rows)]; open=[disposition=FINDING or verification_status=UNVERIFIED with applicability≠research_only inventory-only]; source `docs/audit/retrospective-2026-12/wp-03/attempt-02/evidence.jsonl`.
 - WP-04: field `verification_status (no verdict column)`; pass=[VERIFIED; planning_anchor UNVERIFIED on CROSS:G03-210-UNVERIFIED-PRESERVED (inherited G03, not WP-04 defect)]; open=[UNVERIFIED (except preservation anchor above)]; source `docs/audit/retrospective-2026-12/wp-04/evidence.jsonl + wp-04/qa-receipt-v3.json limitations`.
 - WP-05: field `verdict`; pass=[VERIFIED]; open=[FINDING]; source `docs/audit/retrospective-2026-12/wp-05/evidence.jsonl`.
 - WP-06: field `verdict`; pass=[VERIFIED]; open=[FINDING]; source `docs/audit/retrospective-2026-12/wp-06/evidence.jsonl`.
@@ -72,21 +77,22 @@
 
 ## 4. Verdict distribution (reconciles to criteria index)
 
-- Distribution column: `consolidated/criteria-evidence-index.tsv` field **`verdict`** (from upstream `verdict` or `criteria_index_verdict()` mapping for WP-03/WP-04). Reproduce: `cut -f5 consolidated/criteria-evidence-index.tsv | tail -n +2 | sort | uniq -c`.
+- Distribution column: `consolidated/criteria-evidence-index.tsv` field **`verdict`** (upstream `verdict` or raw `verification_status` for WP-03/WP-04; compound statuses use separate **`disposition`** column field 6). Reproduce: `cut -f5 consolidated/criteria-evidence-index.tsv | tail -n +2 | sort | uniq -c`.
+- WP-03: rows with `verification_status=VERIFIED`, `disposition=UNVERIFIED-P2-REGISTER`, `applicability=research_only` are read-only P2 register inventory — not open findings (`is_open_finding_row` is false).
 - Criteria-index rows: **27428**.
 - Schema gaps (empty `verdict` column): **0**.
 - WP-01: FAIL=20, NOT_APPLICABLE=9, UNVERIFIED=29, VERIFIED_STATIC=10006
 - WP-02: VERIFIED_STATIC=83
-- WP-03: UNVERIFIED=210, VERIFIED=39, VERIFIED:NO_FINDING=54
-- WP-04: PRESERVED_UNVERIFIED=1, VERIFIED=658
+- WP-03: UNVERIFIED=210, VERIFIED=93
+- WP-04: UNVERIFIED=1, VERIFIED=658
 - WP-05: FINDING=2300, VERIFIED=11474
 - WP-06: FINDING=547, VERIFIED=667
 - WP-07: UNVERIFIED=54, VERIFIED=5, VERIFIED_STATIC=1123
 - WP-08: FAIL=4, NOT_APPLICABLE=1, NOT_COMPARABLE=2, REA_VERIFIED_PASS=106, UNVERIFIED=2
 - WP-09: NOT_APPLICABLE=1, REA_VERIFIED_PASS=31, UNVERIFIED=2
-- Open finding index population: **3181** (FAIL=24, FINDING=2847, NOT_APPLICABLE=11, NOT_COMPARABLE=2, UNVERIFIED=297).
+- Open finding index population: **3182** (FAIL=24, FINDING=2847, NOT_APPLICABLE=11, NOT_COMPARABLE=2, PRESERVED_UNVERIFIED=1, UNVERIFIED=297).
 
-## 5. FAIL / UNVERIFIED / NOT_COMPARABLE rows
+## 5. Open findings and inherited preservation rows
 
 - `EV-WP01-CI-0012` **UNVERIFIED** (REA-WP-01): status=completed; conclusion=cancelled; event=push; head_sha=fd40ac4f32d2f27ee8f5d05080de04ffd41d2771; head_branch=main; run_number=5; run_attempt=1; created_at — evidence `EV-WP01-CI-0012`.
 - `EV-WP01-CI-0046` **UNVERIFIED** (REA-WP-01): status=completed; conclusion=cancelled; event=pull_request; head_sha=369a2730a704354e1bf2fb27197dfc1bbfb8c8fe; head_branch=docs/multica-suntory-v3-review-2026-1 — evidence `EV-WP01-CI-0046`.
@@ -347,6 +353,7 @@
 - `SEC-R11-13` **UNVERIFIED** (REA-WP-03): protected album page lacks noindex; one meta tag — evidence `EV-WP03A02-HANDOFF-0043`.
 - `SEC-R11-15` **UNVERIFIED** (REA-WP-03): album urls.txt plaintext in dist; cover outside cipher; _astro bytes fetchable; move manifest into sealed frame — evidence `EV-WP03A02-HANDOFF-0044`.
 - `SEC-R11-16` **UNVERIFIED** (REA-WP-03): scanner false-PASS family; qualify v3, per-surface positive control, binary counted-only is NOT PASS — evidence `EV-WP03A02-HANDOFF-0045`.
+- `CROSS:G03-210-UNVERIFIED-PRESERVED` **PRESERVED_UNVERIFIED** (REA-WP-04): Inherited G03 210 UNVERIFIED preserved read-only (wp-04/qa-receipt-v6: not a recoverable WP-04 omission). Preserve G03 210 UNVERIFIED rows read-only — evidence `EV-WP04-CROSS-0011`.
 - `JOB:141350405035` **UNVERIFIED** (REA-WP-07): {"conclusion": "cancelled", "criterion_tree": "NOT_APPLICABLE", "g06_disposition_row": "NONE", "head_sha": "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771", "job_id": — evidence `EV-WP07-E2-00056`.
 - `JOB:141350405293` **UNVERIFIED** (REA-WP-07): {"conclusion": "cancelled", "criterion_tree": "NOT_APPLICABLE", "g06_disposition_row": "NONE", "head_sha": "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771", "job_id": — evidence `EV-WP07-E2-00057`.
 - `JOB:141350405349` **UNVERIFIED** (REA-WP-07): {"conclusion": "cancelled", "criterion_tree": "NOT_APPLICABLE", "g06_disposition_row": "NONE", "head_sha": "fd40ac4f32d2f27ee8f5d05080de04ffd41d2771", "job_id": — evidence `EV-WP07-E2-00058`.
@@ -430,7 +437,7 @@
 
 ## 7. Remediation summary
 
-- Remediation-plan entries (open verdict filter FAIL/UNVERIFIED/NOT_COMPARABLE/FINDING; **excludes NOT_APPLICABLE**): **3170** (FAIL=24, FINDING=2847, NOT_COMPARABLE=2, UNVERIFIED=297).
+- Remediation-plan entries (open verdict filter FAIL/UNVERIFIED/NOT_COMPARABLE/FINDING; **excludes NOT_APPLICABLE**): **3171** (FAIL=24, FINDING=2847, NOT_COMPARABLE=2, PRESERVED_UNVERIFIED=1, UNVERIFIED=297).
 - Full entries: `remediation-plan.md` (defect + required repair per row).
 
 ## 8. Isolation and audit-only diff

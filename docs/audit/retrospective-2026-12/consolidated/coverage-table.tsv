@@ -1,5 +1,10 @@
 audit_wp	audit_gate	metric	expected	actual	source
-REA-WP-01	REA-G01	shard_denominator	9623	9623	manifest.coverage.list
+REA-WP-01	REA-G01	assigned_components	10017	CI_runs=326;DOC_paths=3276;GIT_commits=3309;GIT_refs=269;ISSUE_records=600;PR_conversation_comments=394;PR_records=1843	denominators.frozen_assigned_source_ids
+REA-WP-01	REA-G01	attempt01_shard_assignments	9623	9623	assigned minus PR_conversation_comments (394); Attempt-01 shard denominator excluding comment rows
+REA-WP-01	REA-G01	auxiliary_evidence	29	29	denominators.auxiliary_evidence_items
+REA-WP-01	REA-G01	effective_evidence_rows	10064	10064	denominators.total_effective_evidence_rows
+REA-WP-01	REA-G01	frozen_assigned_total	10017	10017	denominators.frozen_assigned_total
+REA-WP-01	REA-G01	process_evidence	18	18	denominators.process_evidence_items
 REA-WP-02	REA-G02	verdict_counts	-	VERIFIED_STATIC=82	manifest.coverage.verdict_counts
 REA-WP-03	REA-G03	stable_ids	303	303	manifest.coverage
 REA-WP-04	REA-G04	stable_ids	659	659	manifest.coverage

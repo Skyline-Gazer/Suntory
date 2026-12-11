@@ -7,7 +7,7 @@
     },
     {
       "path": "report.md",
-      "sha256": "e437951b8bd99a5b91c47a5a0e5fd4209e38f5a1a922f3c4a1646e2f0381881c"
+      "sha256": "3f1cc08c6d7e5b3454da7be1e9abff56d0c0195a246df2c6583c63851a1a9602"
     }
   ],
   "audit_gate": "REA-G10",
@@ -17,9 +17,9 @@
   "coverage": {
     "criteria_rows": 27428,
     "delta_rows": 25,
-    "open_finding_rows": 3181,
+    "open_finding_rows": 3182,
     "post_cutoff_rows": 6,
-    "remediation_rows": 3170,
+    "remediation_rows": 3171,
     "schema_gap_rows": 0,
     "upstream_gates": 9
   },
@@ -102,9 +102,9 @@
       "wp": "02"
     },
     {
-      "field": "verification_status + disposition (no verdict column); criteria-index `verdict` column carries effective_verdict()",
-      "open": "disposition=FINDING or verification_status=UNVERIFIED",
-      "pass": "verification_status=VERIFIED and disposition=NO_FINDING",
+      "field": "verification_status + disposition; criteria-index `verdict`=verification_status, `disposition`=disposition",
+      "open": "disposition=FINDING or verification_status=UNVERIFIED with applicability\u2260research_only inventory-only",
+      "pass": "verification_status=VERIFIED (including NO_FINDING and UNVERIFIED-P2-REGISTER inventory rows)",
       "source": "docs/audit/retrospective-2026-12/wp-03/attempt-02/evidence.jsonl",
       "wp": "03"
     },

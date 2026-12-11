@@ -3,7 +3,7 @@
 Generated from consolidated open findings (FAIL, UNVERIFIED, NOT_COMPARABLE, FINDING). Baseline B=`5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd`, cutoff `2026-12-08T14:56:40Z`.
 Product repairs are out of scope for the audit campaign (REA-OD-09).
 
-Open remediation entries: **3170** (FAIL=24, FINDING=2847, NOT_COMPARABLE=2, UNVERIFIED=297).
+Open remediation entries: **3171** (FAIL=24, FINDING=2847, NOT_COMPARABLE=2, PRESERVED_UNVERIFIED=1, UNVERIFIED=297).
 Disposition-only rows (e.g. NOT_APPLICABLE) are recorded in `consolidated/findings-index.tsv` but not listed here.
 
 ## FIND-0001: EV-WP01-PR-0001
@@ -28535,4 +28535,12 @@ Disposition-only rows (e.g. NOT_APPLICABLE) are recorded in `consolidated/findin
 - Finding class (verdict-derived OD-09 mapping): evidence_gap (Derived from the row verdict via the mechanical OD-09 table below; not a per-finding root-cause analysis.)
 - Required repair: close the criterion with REA_VERIFIED_PASS evidence or an accepted limitation entry on the responsible gate receipt
 - Responsible owner: product maintainer (post-audit remediation WP)
+
+## FIND-3171: CROSS:G03-210-UNVERIFIED-PRESERVED
+
+- Disclosure (not a WP-04 defect): `EV-WP04-CROSS-0011` — Inherited G03 210 UNVERIFIED preserved read-only (wp-04/qa-receipt-v6: not a recoverable WP-04 omission). Preserve G03 210 UNVERIFIED rows read-only
+- Upstream evidence: `EV-WP04-CROSS-0011` (REA-WP-04 / REA-G04)
+- Verdict: PRESERVED_UNVERIFIED (inherited G03 210 UNVERIFIED anchor; wp-04/qa-receipt-v6 limitation)
+- Required repair: none within WP-04 — preserve read-only cross-gate traceability only
+- Responsible owner: audit documentation (already accepted on G04 receipt)
 

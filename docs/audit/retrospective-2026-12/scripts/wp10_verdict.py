@@ -22,9 +22,9 @@ VERDICT_MAPPING_SOURCES: list[dict[str, str]] = [
 	{
 		"wp": "03",
 		"source": "docs/audit/retrospective-2026-12/wp-03/attempt-02/evidence.jsonl",
-		"field": "verification_status + disposition (no verdict column); criteria-index `verdict` column carries effective_verdict()",
-		"pass": "verification_status=VERIFIED and disposition=NO_FINDING",
-		"open": "disposition=FINDING or verification_status=UNVERIFIED",
+		"field": "verification_status + disposition; criteria-index `verdict`=verification_status, `disposition`=disposition",
+		"pass": "verification_status=VERIFIED (including NO_FINDING and UNVERIFIED-P2-REGISTER inventory rows)",
+		"open": "disposition=FINDING or verification_status=UNVERIFIED with applicability≠research_only inventory-only",
 	},
 	{
 		"wp": "04",
@@ -111,12 +111,15 @@ def effective_verdict(wp: str, row: dict[str, Any]) -> tuple[str, str]:
 	if wp == "03":
 		vs = str(row.get("verification_status", "")).strip()
 		disp = str(row.get("disposition", "")).strip()
-		if disp == "NO_FINDING" and vs == "VERIFIED":
-			return ("VERIFIED:NO_FINDING", "pass")
+		applic = str(row.get("applicability", "")).strip()
 		if disp == "FINDING":
 			return ("FINDING", "open")
 		if vs == "UNVERIFIED":
 			return ("UNVERIFIED", "open")
+		if vs == "VERIFIED" and disp == "UNVERIFIED-P2-REGISTER" and applic == "research_only":
+			return ("VERIFIED", "pass")
+		if vs == "VERIFIED" and disp == "NO_FINDING":
+			return ("VERIFIED", "pass")
 		if vs:
 			return (vs, "pass" if vs in PASS_VERDICTS_EXPLICIT else "open")
 		return ("", "schema_gap")
@@ -154,12 +157,42 @@ def effective_verdict(wp: str, row: dict[str, Any]) -> tuple[str, str]:
 
 def criteria_index_verdict(wp: str, row: dict[str, Any]) -> str:
 	"""Column stored in consolidated/criteria-evidence-index.tsv `verdict` field."""
+	if wp == "03":
+		return str(row.get("verification_status", "")).strip()
+	if wp == "04":
+		return str(row.get("verification_status", "")).strip()
 	display, cls = effective_verdict(wp, row)
 	if cls == "schema_gap":
 		return ""
-	if wp in ("03", "04") or not str(row.get("verdict") or "").strip():
+	if not str(row.get("verdict") or "").strip():
 		return display
 	return str(row.get("verdict", "")).strip()
+
+
+def criteria_index_disposition(wp: str, row: dict[str, Any]) -> str:
+	if wp == "03":
+		return str(row.get("disposition", "")).strip()
+	if wp == "04":
+		sid = str(row.get("stable_id") or row.get("criterion_id") or "").strip()
+		if sid == "CROSS:G03-210-UNVERIFIED-PRESERVED":
+			return "PRESERVED_G03_INHERITED"
+	return ""
+
+
+def is_findings_index_row(wp: str, row: dict[str, Any]) -> bool:
+	if is_open_finding_row(wp, row):
+		return True
+	v, _ = effective_verdict(wp, row)
+	return wp == "04" and v == "PRESERVED_UNVERIFIED"
+
+
+def preserved_unverified_summary(wp: str, row: dict[str, Any]) -> str:
+	if wp != "04":
+		return ""
+	return (
+		"Inherited G03 210 UNVERIFIED preserved read-only (wp-04/qa-receipt-v6: not a recoverable WP-04 omission). "
+		+ str(row.get("claim_quote", ""))[:200]
+	)
 
 
 def is_remediation_row(wp: str, row: dict[str, Any]) -> bool:
