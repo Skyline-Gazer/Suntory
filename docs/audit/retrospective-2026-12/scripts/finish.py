@@ -78,15 +78,6 @@ def write_handoff(producer_commit: str) -> str:
 		["git", "-C", REPO_ROOT, "commit", "-m", "chore(audit): WP-10 handoff-commit binding (G10 Z)"],
 	)
 	z_commit = git("rev-parse", "HEAD")
-	payload["handoff_binding_commit"] = z_commit
-	with open(path, "w", encoding="utf-8") as f:
-		json.dump(payload, f, indent=2, sort_keys=True)
-		f.write("\n")
-	subprocess.check_call(["git", "-C", REPO_ROOT, "add", f"{WP10_REL}/handoff-commit.json"])
-	subprocess.check_call(
-		["git", "-C", REPO_ROOT, "commit", "--amend", "-m", "chore(audit): WP-10 handoff-commit binding (G10 Z)"],
-	)
-	z_commit = git("rev-parse", "HEAD")
 	subprocess.check_call(
 		[
 			sys.executable,
@@ -179,6 +170,8 @@ def main() -> int:
 		p1 = _bind_report_to_producer(p1)
 		write_handoff(p1)
 		p1 = _fold_report_into_producer(p1)
+		if os.path.isfile(os.path.join(AUDIT_ROOT, "wp-10/handoff-commit.json")):
+			os.remove(os.path.join(AUDIT_ROOT, "wp-10/handoff-commit.json"))
 		write_handoff(p1)
 	porcelain = git("status", "--porcelain")
 	if porcelain.strip():

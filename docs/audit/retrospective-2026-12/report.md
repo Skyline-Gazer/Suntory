@@ -205,8 +205,8 @@
 
 ## 8. Isolation and audit-only diff
 
-- Delivered audit tree (producer P2): `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd f866d37c9998d5099af04a18549c2f42944273e1` → **2295** paths; audit-tree-only=True.
-- Handoff binding (G10 Z): `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd dca8065bc856a292f708597846407423f5cd353c` → **2296** paths (Z adds only `wp-10/handoff-commit.json` vs P2).
+- Delivered audit tree (producer P2): `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd 92c51de1f5bf64bd39e74bf08552c00c575a47a1` → **2295** paths; audit-tree-only=True.
+- Handoff binding (G10 Z): `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd 5271ee1d2d8ff0cc9d88dc052ccff9bed1f17951` → **2296** paths (Z adds only `wp-10/handoff-commit.json` vs P2).
 - Upstream admission scope: `git diff --name-only 5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd 0e3bdd62b4285af19910cf9df24f8d92f40c68b3` → **2272** paths (stops at admission tip; excludes WP-10 producer commits).
 - Producer work lives under `docs/audit/retrospective-2026-12/`.
 

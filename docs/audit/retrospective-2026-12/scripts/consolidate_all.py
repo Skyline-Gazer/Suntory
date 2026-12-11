@@ -413,7 +413,7 @@ def audit_diff_summary() -> dict[str, Any]:
 		try:
 			payload = json.load(open(hand_path, encoding="utf-8"))
 			producer_commit = str(payload.get("producer_output_commit", "") or "")
-			handoff_z = str(payload.get("handoff_binding_commit", "") or "")
+			handoff_z = str(payload.get("handoff_binding_commit", "") or "") or head
 		except (OSError, json.JSONDecodeError):
 			producer_commit = ""
 	if report_p2:
