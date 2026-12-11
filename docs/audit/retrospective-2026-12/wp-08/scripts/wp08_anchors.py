@@ -73,6 +73,9 @@ def hint_to_product_path(hint: str, feature_id: str = "") -> str:
 		return "src/pages/categories/index.astro"
 	if feature_id == "F-51":
 		return "src/pages/projects/index.astro"
+	if feature_id == "F-78" or anchor == "Icon.svelte":
+		if product_path_exists("src/components/common/Icon.svelte"):
+			return "src/components/common/Icon.svelte"
 	if feature_id == "F-13" or anchor == "navBarSearchConfig":
 		if product_path_exists("src/config/navBarConfig.ts"):
 			return "src/config/navBarConfig.ts"
@@ -109,7 +112,11 @@ def hint_to_product_path(hint: str, feature_id: str = "") -> str:
 		from pathlib import Path
 
 		root = Path(PRODUCT_SOURCE)
-		matches = sorted(root.rglob(anchor))
+		matches = sorted(
+			p
+			for p in root.rglob(anchor)
+			if "node_modules" not in p.parts and ".git" not in p.parts
+		)
 		if matches:
 			return str(matches[0].relative_to(root)).replace("\\", "/")
 		cand = f"src/pages/{anchor}"

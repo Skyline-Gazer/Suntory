@@ -71,9 +71,7 @@ def load_criteria(shard: str) -> list[dict]:
 def tree_has(path: str) -> bool:
 	from wp08_anchors import product_path_exists
 
-	if product_path_exists(path):
-		return True
-	return os.path.exists(os.path.join(PRODUCT_SOURCE, path))
+	return product_path_exists(path)
 
 
 def tree_grep(rel: str, pattern: str) -> list[str]:
