@@ -73,12 +73,17 @@
     {
       "check": "audit_only_diff",
       "ok": true,
-      "message": "2297"
+      "message": "2298"
     },
     {
       "check": "cited_audit_anchors_resolve",
       "ok": true,
       "message": "\u00a71=9 \u00a78=2"
+    },
+    {
+      "check": "selection_config_matches_derived",
+      "ok": true,
+      "message": "9 receipts"
     },
     {
       "check": "upstream_evidence_path_accepted",
@@ -88,7 +93,7 @@
     {
       "check": "accepted_receipt_pins",
       "ok": true,
-      "message": "gate-index+seal"
+      "message": "gate-index+seal vs derivation"
     },
     {
       "check": "upstream_delta_register_closure",
@@ -104,6 +109,6 @@
   "failures": [],
   "skipped_checks": [],
   "ok": true,
-  "git_commit": "f41a8845df6f8d5c2b48bf11ba8986103ee99162",
-  "audit_only_diff_path_count": 2297
+  "git_commit": "1917bcd56f195e81e3d9ebd1548f964ce22e99f0",
+  "audit_only_diff_path_count": 2298
 }
