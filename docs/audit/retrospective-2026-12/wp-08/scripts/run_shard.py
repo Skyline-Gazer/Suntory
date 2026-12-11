@@ -13,7 +13,11 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
 from git_evidence import lf_sha256_path  # noqa: E402
-from wp08_build import collect_dist_metrics, median_build_metrics, run_install_and_build  # noqa: E402
+from wp08_build import (  # noqa: E402
+	collect_dist_metrics,
+	load_committed_build_metrics,
+	median_build_metrics,
+)
 from wp08_runtime import run_playwright_suite, run_security_tests  # noqa: E402
 from wp08_config import (  # noqa: E402
 	BASELINE_B,
@@ -21,6 +25,7 @@ from wp08_config import (  # noqa: E402
 	PRODUCT_SOURCE,
 	SCRATCH_ROOT,
 	WP02_REGISTER,
+	regen_derived_only,
 	WP08_ROOT,
 )
 
@@ -156,9 +161,28 @@ def disposition_func(fid: str, decision: str) -> tuple[str, str, str]:
 	)
 
 
+def ensure_product_scratch_tree() -> None:
+	if not os.path.isdir(SHARED_BUILD_TREE):
+		shutil.copytree(
+			PRODUCT_SOURCE,
+			SHARED_BUILD_TREE,
+			symlinks=True,
+			ignore=shutil.ignore_patterns("node_modules", "dist", ".astro"),
+		)
+
+
 def ensure_shared_build() -> dict:
 	global BUILD_METRICS
 	if BUILD_METRICS is not None:
+		return BUILD_METRICS
+	raw = os.path.join(WP08_ROOT, "shards", "E3", "raw")
+	if regen_derived_only():
+		BUILD_METRICS = load_committed_build_metrics(raw)
+		json.dump(
+			BUILD_METRICS["median"],
+			open(os.path.join(WP08_ROOT, "performance", "measurements.json"), "w"),
+			indent=2,
+		)
 		return BUILD_METRICS
 	if os.path.isdir(SHARED_BUILD_TREE):
 		shutil.rmtree(SHARED_BUILD_TREE)
@@ -174,7 +198,6 @@ def ensure_shared_build() -> dict:
 		check=False,
 		capture_output=True,
 	)
-	raw = os.path.join(WP08_ROOT, "shards", "E3", "raw")
 	BUILD_METRICS = median_build_metrics(SHARED_BUILD_TREE, raw, bases=[None], samples=3)
 	json.dump(
 		BUILD_METRICS["median"],
@@ -182,6 +205,17 @@ def ensure_shared_build() -> dict:
 		indent=2,
 	)
 	return BUILD_METRICS
+
+
+def load_e2_runtime_raw(raw_dir: str) -> tuple[dict, dict, dict]:
+	sec_path = os.path.join(raw_dir, "security-test-receipt.json")
+	pw_path = os.path.join(raw_dir, "playwright-summary.json")
+	for p in (sec_path, pw_path):
+		if not os.path.isfile(p):
+			raise FileNotFoundError(f"missing committed runtime raw: {p}")
+	sec_run = json.load(open(sec_path, encoding="utf-8"))
+	pw_summary = json.load(open(pw_path, encoding="utf-8"))
+	return sec_run, pw_summary, pw_summary
 
 
 def run_e1() -> list[dict]:
@@ -210,11 +244,17 @@ def run_e1() -> list[dict]:
 				)
 			)
 		elif cid == "G08:func:0001":
-			pw = run_playwright_suite(
-				SHARED_BUILD_TREE,
-				os.path.join(WP08_ROOT, "shards", "E2", "raw"),
-				tests=["DisabledBurden.spec.ts"],
-			)
+			raw_e2 = os.path.join(WP08_ROOT, "shards", "E2", "raw")
+			if regen_derived_only():
+				pw_path = os.path.join(raw_e2, "playwright-summary.json")
+				pw = json.load(open(pw_path, encoding="utf-8"))
+			else:
+				ensure_product_scratch_tree()
+				pw = run_playwright_suite(
+					SHARED_BUILD_TREE,
+					raw_e2,
+					tests=["DisabledBurden.spec.ts"],
+				)
 			ver = "REA_VERIFIED_PASS" if pw["exit_code"] == 0 else "FAIL"
 			out.append(
 				evidence_row(
@@ -270,17 +310,21 @@ def run_e1() -> list[dict]:
 def run_e2() -> list[dict]:
 	out: list[dict] = []
 	seq = 1
-	ensure_shared_build()
+	metrics = ensure_shared_build()
 	raw = os.path.join(WP08_ROOT, "shards", "E2", "raw")
 	os.makedirs(raw, exist_ok=True)
-	sec_run = run_security_tests(SHARED_BUILD_TREE, raw)
-	pw_a11y = run_playwright_suite(SHARED_BUILD_TREE, raw, tests=["Accessibility.spec.ts"])
-	pw_burden = run_playwright_suite(SHARED_BUILD_TREE, raw, tests=["DisabledBurden.spec.ts"])
-	dist_m = collect_dist_metrics(SHARED_BUILD_TREE)
+	if regen_derived_only():
+		sec_run, pw_a11y, pw_burden = load_e2_runtime_raw(raw)
+	else:
+		sec_run = run_security_tests(SHARED_BUILD_TREE, raw)
+		pw_a11y = run_playwright_suite(SHARED_BUILD_TREE, raw, tests=["Accessibility.spec.ts"])
+		pw_burden = run_playwright_suite(SHARED_BUILD_TREE, raw, tests=["DisabledBurden.spec.ts"])
 
+	pw_raw = os.path.join(raw, "playwright-summary.json")
 	for crit in load_criteria("E2"):
 		cid = crit["criterion_id"]
 		obs, ver, vtype, ep = "", "AUDIT_OMISSION", crit["evidence_class"], ""
+		row_extra: dict | None = None
 
 		if cid == "G08:sec:001":
 			hits = tree_grep("src", r"serializeJsonLd")
@@ -337,6 +381,11 @@ def run_e2() -> list[dict]:
 			obs = json.dumps(sec_run)
 			vtype = "runtime"
 			ep = "shards/E2/raw/security-test-receipt.json"
+			row_extra = {
+				"reproducible": False,
+				"committed_raw_digest": lf_sha256_path(os.path.join(raw, "security-test-receipt.json")),
+				"sample_count": 1,
+			}
 		elif cid == "G08:sec:012":
 			hits = tree_grep("src", r"draft|private|unlisted")
 			ver = "REA_VERIFIED_PASS" if hits else "UNVERIFIED"
@@ -378,6 +427,13 @@ def run_e2() -> list[dict]:
 			vtype = "runtime"
 			ep = "shards/E2/raw/playwright-summary.json"
 
+		if ep == "shards/E2/raw/playwright-summary.json" and os.path.isfile(pw_raw):
+			row_extra = row_extra or {
+				"reproducible": False,
+				"committed_raw_digest": lf_sha256_path(pw_raw),
+				"sample_count": 1,
+			}
+
 		out.append(
 			evidence_row(
 				shard="E2",
@@ -388,6 +444,7 @@ def run_e2() -> list[dict]:
 				verdict=ver,
 				vtype=vtype,
 				path=ep,
+				extra=row_extra,
 			)
 		)
 		seq += 1
@@ -409,6 +466,7 @@ def run_e3() -> list[dict]:
 	for crit in load_criteria("E3"):
 		cid = crit["criterion_id"]
 		ver, obs, mp, tp, ep = "AUDIT_OMISSION", "", "", "", raw_metrics_path
+		row_extra = None
 
 		if cid == "G08:deploy:001":
 			ver = "REA_VERIFIED_PASS" if metrics["samples"][0]["build_exit_code"] == 0 else "FAIL"
@@ -420,22 +478,35 @@ def run_e3() -> list[dict]:
 			obs = f"subpath_exit={metrics.get('subpath_build_exit_code')}"
 			mp = "ASTRO_BASE=/blog/"
 		elif cid == "G08:deploy:003":
-			ok = Path(SHARED_BUILD_TREE, "dist/robots.txt").is_file()
+			probes = metrics.get("dist_probes", {})
+			if regen_derived_only() and probes:
+				ok = bool(probes.get("robots_txt"))
+			else:
+				ok = Path(SHARED_BUILD_TREE, "dist/robots.txt").is_file()
 			ver = "REA_VERIFIED_PASS" if ok else "FAIL"
 			obs = f"robots.txt={ok}"
 			ep = raw_metrics_path
 		elif cid == "G08:deploy:004":
-			ok = any(Path(SHARED_BUILD_TREE, "dist").rglob("sitemap*.xml"))
+			probes = metrics.get("dist_probes", {})
+			if regen_derived_only() and probes:
+				ok = bool(probes.get("sitemap"))
+			else:
+				ok = any(Path(SHARED_BUILD_TREE, "dist").rglob("sitemap*.xml"))
 			ver = "REA_VERIFIED_PASS" if ok else "UNVERIFIED"
 			obs = f"sitemap={ok}"
 		elif cid == "G08:deploy:005":
-			ok = any(Path(SHARED_BUILD_TREE, "dist").rglob("*rss*")) or any(
-				Path(SHARED_BUILD_TREE, "dist").rglob("atom*.xml")
-			)
+			probes = metrics.get("dist_probes", {})
+			if regen_derived_only() and probes:
+				ok = bool(probes.get("feeds"))
+			else:
+				ok = any(Path(SHARED_BUILD_TREE, "dist").rglob("*rss*")) or any(
+					Path(SHARED_BUILD_TREE, "dist").rglob("atom*.xml")
+				)
 			ver = "REA_VERIFIED_PASS" if ok else "UNVERIFIED"
 			obs = f"feeds={ok}"
 		elif cid == "G08:deploy:006":
-			pkg = json.load(open(os.path.join(SHARED_BUILD_TREE, "package.json")))
+			pkg_tree = SHARED_BUILD_TREE if os.path.isdir(SHARED_BUILD_TREE) else PRODUCT_SOURCE
+			pkg = json.load(open(os.path.join(pkg_tree, "package.json")))
 			chain = pkg.get("scripts", {}).get("build", "")
 			ok = "prune-disabled" in chain
 			ver = "REA_VERIFIED_PASS" if ok else "UNVERIFIED"
@@ -476,6 +547,19 @@ def run_e3() -> list[dict]:
 			ok = metrics["determinism"]["dist_manifest_identical_across_samples"]
 			ver = "REA_VERIFIED_PASS" if ok else "FAIL"
 			obs = json.dumps(metrics["determinism"])
+			raw_meta = metrics.get("raw_observation", {})
+			mp = (
+				f"{raw_meta.get('sample_count', len(metrics.get('samples', [])))} root builds @ B; "
+				"dist manifest sha256 varies between runs"
+			)
+			tp = "identical dist file manifest across repeated builds"
+			raw_meta = metrics.get("raw_observation", {})
+			row_extra = {
+				"reproducible": False,
+				"committed_raw_digest": raw_meta.get("committed_digest", ""),
+				"sample_count": raw_meta.get("sample_count", len(metrics.get("samples", []))),
+				"spread_manifest_sha256": metrics["determinism"].get("distinct_manifests", []),
+			}
 
 		out.append(
 			evidence_row(
@@ -489,6 +573,7 @@ def run_e3() -> list[dict]:
 				path=ep if ep.startswith("shards") or ep.startswith("dist") else raw_metrics_path,
 				measured_population=mp,
 				threshold_population=tp,
+				extra=row_extra,
 			)
 		)
 		seq += 1

@@ -81,5 +81,20 @@
       "7804e835c532774167e932baec929b4ffc420ffa980ea9fddbe03e182b7a6e00"
     ]
   },
-  "subpath_build_exit_code": 0
+  "subpath_build_exit_code": 0,
+  "dist_probes": {
+    "robots_txt": true,
+    "sitemap": true,
+    "feeds": true
+  },
+  "raw_observation": {
+    "reproducible": false,
+    "process": "pnpm build x3 + subpath build",
+    "sample_count": 3,
+    "spread_manifest_sha256": [
+      "ce343c463fbdae1d8232acf4bcf9a6ca67294e1a4b287d8ddf2be41a8bce0885",
+      "7127c13435bc50fbaeb6808bda30b9e6f5f516fb96c99785a8471c5ee39bc20a",
+      "7804e835c532774167e932baec929b4ffc420ffa980ea9fddbe03e182b7a6e00"
+    ]
+  }
 }

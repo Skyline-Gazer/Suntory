@@ -171,5 +171,47 @@ def median_build_metrics(tree: str, raw_dir: str, *, bases: list[str | None], sa
 		tree, base="/blog/", receipt_path=sub_receipt, env_transcript_path=sub_transcript
 	)
 	agg["subpath_build_exit_code"] = sub_rec["build_exit_code"]
-	json.dump(agg, open(os.path.join(raw_dir, "build-metrics-root.json"), "w"), indent=2)
+	dist = Path(tree) / "dist"
+	agg["dist_probes"] = {
+		"robots_txt": (dist / "robots.txt").is_file(),
+		"sitemap": any(dist.rglob("sitemap*.xml")) if dist.is_dir() else False,
+		"feeds": (
+			any(dist.rglob("*rss*")) or any(dist.rglob("atom*.xml"))
+			if dist.is_dir()
+			else False
+		),
+	}
+	metrics_path = os.path.join(raw_dir, "build-metrics-root.json")
+	digest = lf_sha256_path(metrics_path) if os.path.isfile(metrics_path) else ""
+	agg["raw_observation"] = {
+		"reproducible": False,
+		"process": "pnpm build x3 + subpath build",
+		"sample_count": samples,
+		"spread_manifest_sha256": agg["determinism"]["distinct_manifests"],
+		"committed_digest": digest or lf_sha256_path(metrics_path),
+	}
+	json.dump(agg, open(metrics_path, "w"), indent=2)
+	agg["raw_observation"]["committed_digest"] = lf_sha256_path(metrics_path)
+	return agg
+
+
+def load_committed_build_metrics(raw_dir: str) -> dict:
+	"""Load frozen build observations; does not re-run builds."""
+	path = os.path.join(raw_dir, "build-metrics-root.json")
+	if not os.path.isfile(path):
+		raise FileNotFoundError(path)
+	agg = json.load(open(path, encoding="utf-8"))
+	med = agg.get("median")
+	if not med:
+		raise ValueError(f"missing median in {path}")
+	meta = agg.setdefault(
+		"raw_observation",
+		{
+			"reproducible": False,
+			"sample_count": len(agg.get("samples", [])),
+			"spread_manifest_sha256": agg.get("determinism", {}).get("distinct_manifests", []),
+		},
+	)
+	meta["committed_digest"] = lf_sha256_path(path)
+	meta.setdefault("reproducible", False)
 	return agg

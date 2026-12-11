@@ -38,10 +38,20 @@ def add_wp08(no_scripts: bool = False) -> None:
 	subprocess.check_call(args)
 
 
-def assert_porcelain_clean() -> None:
+def assert_porcelain_clean(*, derived_only: bool = False) -> None:
 	out = git("status", "--porcelain")
-	if out.strip():
+	if not out.strip():
+		return
+	if not derived_only:
 		raise SystemExit(f"R2 regen left dirty tree:\n{out}")
+	bad: list[str] = []
+	for line in out.splitlines():
+		path = line[3:].strip()
+		if f"{WP08_REL}/shards/" in path and "/raw/" in path:
+			continue
+		bad.append(line)
+	if bad:
+		raise SystemExit(f"R2 regen dirty derived artifacts:\n" + "\n".join(bad))
 
 
 def commit_p0() -> str:
@@ -134,17 +144,23 @@ def commit_z(p2: str) -> str:
 
 
 def regenerate_content() -> None:
+	env = os.environ.copy()
+	env["WP08_REGEN_DERIVED"] = "1"
 	for sid in ("E3", "E2", "E1"):
-		run("run_shard.py", sid)
-	run("merge_shards.py")
+		cmd = ["python3", os.path.join(SCRIPT_DIR, "run_shard.py"), sid]
+		print("+", " ".join(cmd), flush=True)
+		subprocess.check_call(cmd, cwd=SCRIPT_DIR, env=env)
+	cmd = ["python3", os.path.join(SCRIPT_DIR, "merge_shards.py")]
+	print("+", " ".join(cmd), flush=True)
+	subprocess.check_call(cmd, cwd=SCRIPT_DIR, env=env)
 
 
 def main() -> int:
 	subprocess.check_call(["git", "-C", REPO_ROOT, "cat-file", "-e", f"{ADMISSION}^{{commit}}"])
 	if "--step" in sys.argv and sys.argv[sys.argv.index("--step") + 1] == "regen":
 		regenerate_content()
-		assert_porcelain_clean()
-		print("regen clean")
+		assert_porcelain_clean(derived_only=True)
+		print("regen clean (derived artifacts)")
 		return 0
 	if "--from-pcr" in sys.argv:
 		subprocess.check_call(["git", "-C", REPO_ROOT, "add", f"{WP08_REL}/scripts", f"{WP08_REL}/.gitignore"])

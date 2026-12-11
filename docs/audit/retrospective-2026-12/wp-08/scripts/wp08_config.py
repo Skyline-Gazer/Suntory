@@ -68,3 +68,24 @@ SHARD_CRITERIA = {
 
 FROZEN_DENOMINATOR = os.path.join(WP08_ROOT, "criteria", "criterion-denominator.json")
 FROZEN_REGISTER = os.path.join(WP08_ROOT, "criteria", "criterion-register.jsonl")
+
+# R2: regenerate derived artifacts from committed raw observations only (no rebuild).
+def regen_derived_only() -> bool:
+	return os.environ.get("WP08_REGEN_DERIVED") == "1"
+
+# Paths under wp-08 that regen may rewrite (committed raw under shards/*/raw is excluded).
+DERIVED_REL_PATHS = (
+	"evidence.jsonl",
+	"manifest.json",
+	"report.md",
+	"performance/measurements.json",
+	"shards/E1/shard-evidence.jsonl",
+	"shards/E1/shard-manifest.json",
+	"shards/E1/shard-matrix.tsv",
+	"shards/E2/shard-evidence.jsonl",
+	"shards/E2/shard-manifest.json",
+	"shards/E2/shard-matrix.tsv",
+	"shards/E3/shard-evidence.jsonl",
+	"shards/E3/shard-manifest.json",
+	"shards/E3/shard-matrix.tsv",
+)

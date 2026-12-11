@@ -97,6 +97,10 @@ Effective option **{budget.get('effective_option')}** with **ICR-OD-10={budget.g
 
 Frozen denominator **{denom['total']}** criteria; disposition rows **{len(by_criterion)}**. Verdicts: {dict(verdicts)}.
 
+## Build determinism (G08:perf:006)
+
+Repeated `pnpm build` at baseline B does **not** yield a byte-stable `dist/` manifest: `G08:perf:006` is **FAIL** because `dist_manifest_sha256` differs across the three committed root-build samples in `shards/E3/raw/build-metrics-root.json`. That product nondeterminism is why build receipts and raw metrics are committed once (`reproducible: false` on the observation row) while audit **verdicts** must still reproduce from those inputs via `finish.py --step regen` and the `verdicts_reproduce` validator check.
+
 ## Limitations
 
 - F-66 motion equivalence deferred to REA-WP-09 (see `criteria/exclusions.jsonl`).

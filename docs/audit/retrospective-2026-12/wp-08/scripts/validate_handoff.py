@@ -103,6 +103,15 @@ def validate(root: str, git_commit: str, *, require_handoff: bool) -> dict:
 			{"check": "handoff_digest_binding", "ok": None, "skipped": True, "reason": "no handoff at P2"}
 		)
 
+	os.environ["WP08_REGEN_DERIVED"] = "1"
+	from verdicts_reproduce import check_verdicts_reproduce  # noqa: E402
+
+	vok, vmsg = check_verdicts_reproduce(root)
+	if vok:
+		ok(res, "verdicts_reproduce", vmsg)
+	else:
+		fail(res, "verdicts_reproduce", vmsg)
+
 	res["ok"] = not res["failures"]
 	res["row_count_examined"] = row_count
 	return res
