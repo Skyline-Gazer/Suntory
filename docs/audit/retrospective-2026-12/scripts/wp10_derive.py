@@ -24,6 +24,9 @@ class DerivedReceipt:
 	receipt_path: str
 	derived_from_field: str
 	derived_from_commit: str
+	provenance_read_path: str = ""
+	provenance_read_commit: str = ""
+	provenance_field: str = ""
 
 
 @dataclass
@@ -45,6 +48,8 @@ def _git(*args: str) -> str:
 
 
 def _is_ancestor(ancestor: str, descendant: str) -> bool:
+	if not ancestor or not descendant:
+		return False
 	return (
 		subprocess.run(
 			["git", "-C", REPO_ROOT, "merge-base", "--is-ancestor", ancestor, descendant],
@@ -85,7 +90,6 @@ def _maximal_qa_receipt_commits(
 			continue
 		if _receipt_paths_in_commit(sha):
 			candidates.append(sha)
-	# Keep only maximal commits (no other candidate is a descendant).
 	maximal: list[str] = []
 	for sha in candidates:
 		if any(_is_ancestor(sha, other) and sha != other for other in candidates):
@@ -102,8 +106,7 @@ def _receipt_json_at_commit(commit: str, path: str) -> dict[str, Any]:
 	return json.loads(text)
 
 
-def _derive_wp01(g02_commit: str) -> tuple[str, str, str] | str:
-	"""Return (commit, path, field_desc) or error token."""
+def _derive_wp01(g02_commit: str, g03: DerivedReceipt) -> tuple[str, str, DerivedReceipt] | str:
 	maximal = _maximal_qa_receipt_commits("01", before_commit=g02_commit)
 	exclude: set[str] = set()
 	for sha in maximal:
@@ -122,19 +125,32 @@ def _derive_wp01(g02_commit: str) -> tuple[str, str, str] | str:
 	paths = _receipt_paths_in_commit(commit)
 	if len(paths) != 1:
 		return f"selection_not_derivable:WP-01:qa_paths={len(paths)}"
-	return commit, paths[0], f"maximal qa-receipt ancestor of G02 base {g02_commit[:12]}…"
+	label = (
+		f"{g03.receipt_path} @ {g03.receipt_commit[:12]}… immutable_inputs.g03_base_commit "
+		f"({g02_commit[:12]}…) → maximal G01 qa-receipt"
+	)
+	rec = DerivedReceipt(
+		wp="01",
+		gate="G01",
+		receipt_commit=commit,
+		receipt_path=paths[0],
+		derived_from_field=label,
+		derived_from_commit=g02_commit,
+		provenance_read_path=g03.receipt_path,
+		provenance_read_commit=g03.receipt_commit,
+		provenance_field="g03_base_commit",
+	)
+	return commit, paths[0], rec
 
 
 def derive_selection() -> DerivedSelection:
 	out = DerivedSelection()
-	# WP-09 tip: receipt commit that adds G09 qa-receipt (admission tip).
 	g09_path = f"{AUDIT_REL}/wp-09/qa-receipt.json"
 	try:
 		g09_commit = _git("log", "-1", "--format=%H", "--", g09_path)
 	except subprocess.CalledProcessError:
 		out.errors.append("selection_not_derivable:WP-09:missing qa-receipt")
 		return out
-	g09 = json.load(open(os.path.join(REPO_ROOT, g09_path), encoding="utf-8"))
 	out.receipts.append(
 		DerivedReceipt(
 			wp="09",
@@ -143,8 +159,12 @@ def derive_selection() -> DerivedSelection:
 			receipt_path=g09_path,
 			derived_from_field="git log -1 wp-09/qa-receipt.json (WP-10 admission tip)",
 			derived_from_commit=g09_commit,
+			provenance_read_path=g09_path,
+			provenance_read_commit=g09_commit,
+			provenance_field="",
 		),
 	)
+	g09 = _receipt_json_at_commit(g09_commit, g09_path)
 	admission_base = str((g09.get("immutable_inputs") or {}).get("admission_base", "")).strip()
 	if not admission_base:
 		out.errors.append("selection_not_derivable:WP-08:missing G09 admission_base")
@@ -167,21 +187,27 @@ def derive_selection() -> DerivedSelection:
 			gate="G08",
 			receipt_commit=wp08_commit,
 			receipt_path=wp08_path,
-			derived_from_field="G09 immutable_inputs.admission_base → maximal wp-08 qa-receipt before G09 tip",
+			derived_from_field=(
+				f"{g09_path} @ {g09_commit[:12]}… immutable_inputs.admission_base "
+				f"({admission_base[:12]}…) → maximal wp-08 qa-receipt"
+			),
 			derived_from_commit=admission_base,
+			provenance_read_path=g09_path,
+			provenance_read_commit=g09_commit,
+			provenance_field="admission_base",
 		),
 	)
-	chain: list[tuple[str, str, str]] = [
-		("07", "G09", "g08_base_commit"),
-		("06", "G08", "g07_base_commit"),
-		("05", "G07", "g05_base_commit"),
-		("04", "G06", "g05_base_commit"),
-		("03", "G05", "g04_base_commit"),
-		("02", "G04", "g03_base_commit"),
+	chain: list[tuple[str, str]] = [
+		("07", "g08_base_commit"),
+		("06", "g07_base_commit"),
+		("05", "g05_base_commit"),
+		("04", "g05_base_commit"),
+		("03", "g04_base_commit"),
+		("02", "g03_base_commit"),
 	]
 	prev_receipt = out.receipts[-1]
 	prev_commit = wp08_commit
-	for wp, parent_gate, field in chain:
+	for wp, field in chain:
 		payload = _receipt_json_at_commit(prev_commit, prev_receipt.receipt_path)
 		base = str((payload.get("immutable_inputs") or {}).get(field, "")).strip()
 		if not base:
@@ -192,37 +218,33 @@ def derive_selection() -> DerivedSelection:
 			out.errors.append(f"selection_not_derivable:WP-{wp}:commit {base[:12]} qa_paths={len(paths)}")
 			return out
 		path = paths[0]
+		label = f"{prev_receipt.receipt_path} @ {prev_commit[:12]}… immutable_inputs.{field}"
 		out.receipts.append(
 			DerivedReceipt(
 				wp=wp,
 				gate=f"G{wp.zfill(2)}",
 				receipt_commit=base,
 				receipt_path=path,
-				derived_from_field=f"{parent_gate} immutable_inputs.{field}",
+				derived_from_field=label,
 				derived_from_commit=prev_commit,
+				provenance_read_path=prev_receipt.receipt_path,
+				provenance_read_commit=prev_commit,
+				provenance_field=field,
 			),
 		)
 		prev_receipt = out.receipts[-1]
 		prev_commit = base
 	g02_rec = out.receipt_for_wp("02")
-	if not g02_rec:
-		out.errors.append("selection_not_derivable:WP-01:no G02")
+	g03_rec = out.receipt_for_wp("03")
+	if not g02_rec or not g03_rec:
+		out.errors.append("selection_not_derivable:WP-01:no G02/G03")
 		return out
-	wp01_res = _derive_wp01(g02_rec.receipt_commit)
+	wp01_res = _derive_wp01(g02_rec.receipt_commit, g03_rec)
 	if isinstance(wp01_res, str):
 		out.errors.append(wp01_res)
 		return out
-	commit, path, field_desc = wp01_res
-	out.receipts.append(
-		DerivedReceipt(
-			wp="01",
-			gate="G01",
-			receipt_commit=commit,
-			receipt_path=path,
-			derived_from_field=field_desc,
-			derived_from_commit=g02_rec.receipt_commit,
-		),
-	)
+	_, _, wp01_rec = wp01_res
+	out.receipts.append(wp01_rec)
 	out.receipts.sort(key=lambda r: r.wp)
 	for rec in out.receipts:
 		out.evidence_by_wp.setdefault(rec.wp, []).extend(_derive_evidence_paths(rec))
@@ -252,23 +274,18 @@ def _derive_delta_registers(rec: DerivedReceipt) -> list[str]:
 		return []
 	rel = sub[len(AUDIT_REL) + 1 :]
 	parts = rel.split("/")
-	wp = parts[0]
-	found: list[str] = []
-	if len(parts) >= 3 and parts[1].startswith("attempt-"):
-		attempt_reg = f"{wp}/{parts[1]}/delta-register.jsonl"
-		if os.path.isfile(os.path.join(AUDIT_ROOT, attempt_reg)):
-			found.append(attempt_reg)
-	root_reg = f"{wp}/delta-register.jsonl"
-	if os.path.isfile(os.path.join(AUDIT_ROOT, root_reg)):
-		found.append(root_reg)
-	registers = f"{wp}/registers/delta-register.jsonl"
-	if os.path.isfile(os.path.join(AUDIT_ROOT, registers)):
-		found.append(registers)
-	if rec.wp == "09":
-		scn = f"{wp}/scenarios/r3/delta-register.jsonl"
-		if os.path.isfile(os.path.join(AUDIT_ROOT, scn)):
-			found.append(scn)
-	return found
+	wp_dir = parts[0]
+	wp = rec.wp
+	regs: list[str] = []
+	if len(parts) >= 3 and parts[1].startswith("attempt-") and wp in ("01", "02"):
+		regs.append(f"{wp_dir}/{parts[1]}/delta-register.jsonl")
+	if wp in ("01", "02"):
+		regs.append(f"{wp_dir}/delta-register.jsonl")
+	if wp in ("04", "05", "07", "08", "09"):
+		regs.append(f"{wp_dir}/registers/delta-register.jsonl")
+	if wp == "09":
+		regs.append(f"{wp_dir}/scenarios/r3/delta-register.jsonl")
+	return regs
 
 
 def delta_ids_from_derived(sel: DerivedSelection) -> set[str]:
@@ -292,3 +309,53 @@ def allowed_upstream_rel(sel: DerivedSelection) -> frozenset[str]:
 	for specs in sel.evidence_by_wp.values():
 		rels.update(specs)
 	return frozenset(rels)
+
+
+def bound_digest_for_evidence(wp: str, rel: str, sel: DerivedSelection) -> tuple[str, str]:
+	"""Return (digest_hex, binding_description) or ('', '') if unbound."""
+	rec = sel.receipt_for_wp(wp)
+	if wp == "01" and rel == "wp-01/attempt-02/evidence.jsonl":
+		r1 = sel.receipt_for_wp("01")
+		if not r1:
+			return "", ""
+		try:
+			payload = _receipt_json_at_commit(r1.receipt_commit, r1.receipt_path)
+		except subprocess.CalledProcessError:
+			return "", ""
+		want = str((payload.get("immutable_inputs") or {}).get("evidence_jsonl_sha256", "")).strip()
+		if want:
+			return want, f"{r1.receipt_path} immutable_inputs.evidence_jsonl_sha256"
+	if wp == "01" and rel == "wp-01/evidence.jsonl":
+		mp = os.path.join(AUDIT_ROOT, "wp-01/manifest.json")
+		if not os.path.isfile(mp):
+			return "", ""
+		m = json.load(open(mp, encoding="utf-8"))
+		for art in m.get("artifacts") or []:
+			if isinstance(art, dict) and art.get("path") == "evidence.jsonl" and art.get("sha256"):
+				return str(art["sha256"]), "wp-01/manifest.json artifacts.evidence.jsonl.sha256"
+		return "", ""
+	if not rec:
+		return "", ""
+	try:
+		payload = _receipt_json_at_commit(rec.receipt_commit, rec.receipt_path)
+	except subprocess.CalledProcessError:
+		return "", ""
+	if wp == "02":
+		want = str(payload.get("evidence_sha256", "")).strip()
+		if want:
+			return want, f"{rec.receipt_path} evidence_sha256"
+		return "", ""
+	ii = payload.get("immutable_inputs") or {}
+	if wp in ("03", "04", "05"):
+		want = str(ii.get("evidence_sha256", "")).strip()
+		if want:
+			return want, f"{rec.receipt_path} immutable_inputs.evidence_sha256"
+	if wp in ("06", "07"):
+		want = str(ii.get("evidence_sha256_at_p2", "")).strip()
+		if want:
+			return want, f"{rec.receipt_path} immutable_inputs.evidence_sha256_at_p2"
+	if wp in ("08", "09"):
+		want = str(ii.get("evidence_sha256_at_z", "")).strip()
+		if want:
+			return want, f"{rec.receipt_path} immutable_inputs.evidence_sha256_at_z"
+	return "", ""

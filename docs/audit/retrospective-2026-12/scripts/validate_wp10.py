@@ -24,7 +24,9 @@ from wp10_config import (  # noqa: E402
 from wp10_io import sha256_file, tsv_split_line  # noqa: E402
 from wp10_selection import (  # noqa: E402
 	validate_accepted_receipt_pins,
+	validate_accepted_evidence_digest,
 	validate_selection_config_matches_derived,
+	validate_selection_provenance_resolves,
 	validate_upstream_deltas_merged,
 	validate_upstream_rel_in_criteria,
 	validate_wp01_coverage_denominator,
@@ -316,7 +318,10 @@ def validate_tree(
 
 	cited_audit_anchors_resolve(root, git_commit, res)
 
-	validate_selection_config_matches_derived(res, fail=fail, ok=ok)
+	sel = validate_selection_config_matches_derived(res, fail=fail, ok=ok)
+	if not sel.errors:
+		validate_selection_provenance_resolves(res, sel, fail=fail, ok=ok)
+		validate_accepted_evidence_digest(res, sel, fail=fail, ok=ok)
 	validate_upstream_rel_in_criteria(root, res, fail=fail, ok=ok)
 	validate_accepted_receipt_pins(root, res, fail=fail, ok=ok)
 	validate_upstream_deltas_merged(root, res, fail=fail, ok=ok)

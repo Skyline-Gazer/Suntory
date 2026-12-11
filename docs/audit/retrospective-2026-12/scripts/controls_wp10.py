@@ -14,6 +14,8 @@ SCRIPT_DIR = os.path.dirname(__file__)
 AUDIT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
 
 WP10_CONFIG = os.path.join(SCRIPT_DIR, "wp10_config.py")
+WP10_DERIVE = os.path.join(SCRIPT_DIR, "wp10_derive.py")
+WP10_SELECTION = os.path.join(SCRIPT_DIR, "wp10_selection.py")
 
 
 def _patch_wp10_config(old: str, new: str) -> str:
@@ -79,10 +81,12 @@ def main() -> int:
 
 	import validate_wp10
 	import wp10_config
+	import wp10_derive
 	import wp10_selection
 
 	def run_validate(work: str, git_commit: str, *, require_handoff: bool = False, **kw: Any) -> dict:
 		importlib.reload(wp10_config)
+		importlib.reload(wp10_derive)
 		importlib.reload(wp10_selection)
 		importlib.reload(validate_wp10)
 		return validate_wp10.validate_tree(work, git_commit, require_handoff=require_handoff, **kw)
@@ -349,6 +353,72 @@ def main() -> int:
 			expect_check="coverage_wp01_denominator",
 			res=run_validate(work, args.git_commit, require_handoff=False),
 		)
+
+		work = new_sandbox(td, "w_del_evidence")
+		ev = os.path.join(AUDIT_ROOT, "wp-03/attempt-02/evidence.jsonl")
+		ev_saved = open(ev, "rb").read() if os.path.isfile(ev) else b""
+		if ev_saved:
+			os.remove(ev)
+		try:
+			record(
+				results,
+				control="delete_accepted_evidence_file",
+				expect_check="accepted_evidence_digest",
+				res=run_validate(work, args.git_commit, require_handoff=False),
+			)
+		finally:
+			if ev_saved:
+				open(ev, "wb").write(ev_saved)
+
+		work = new_sandbox(td, "w_corrupt_evidence")
+		ev_saved2 = open(ev, "rb").read() if os.path.isfile(ev) else b""
+		if ev_saved2:
+			open(ev, "ab").write(b"X")
+		try:
+			record(
+				results,
+				control="corrupt_accepted_evidence_byte",
+				expect_check="accepted_evidence_digest",
+				res=run_validate(work, args.git_commit, require_handoff=False),
+			)
+		finally:
+			if ev_saved2:
+				open(ev, "wb").write(ev_saved2)
+
+		work = new_sandbox(td, "w_del_delta_reg")
+		dreg = os.path.join(AUDIT_ROOT, "wp-01/attempt-02/delta-register.jsonl")
+		dreg_saved = open(dreg, "rb").read() if os.path.isfile(dreg) else b""
+		if dreg_saved:
+			os.remove(dreg)
+		try:
+			record(
+				results,
+				control="delete_accepted_delta_register",
+				expect_check="derived_delta_registers_present",
+				res=run_validate(work, args.git_commit, require_handoff=False),
+			)
+		finally:
+			if dreg_saved:
+				open(dreg, "wb").write(dreg_saved)
+
+		work = new_sandbox(td, "w_wrong_provenance_field")
+		sel_saved = open(WP10_SELECTION, encoding="utf-8").read()
+		open(WP10_SELECTION, "w", encoding="utf-8").write(
+			sel_saved.replace(
+				"prov_field = rec.provenance_field  # control:provenance_field",
+				'prov_field = "g03_base_commit" if rec.wp == "03" else rec.provenance_field  # control:provenance_field',
+				1,
+			),
+		)
+		try:
+			record(
+				results,
+				control="wrong_provenance_immutable_field",
+				expect_check="selection_provenance_resolves",
+				res=run_validate(work, args.git_commit, require_handoff=False),
+			)
+		finally:
+			open(WP10_SELECTION, "w", encoding="utf-8").write(sel_saved)
 
 	out_path = os.path.join(AUDIT_ROOT, "wp-10/validation/controls-results.json")
 	os.makedirs(os.path.dirname(out_path), exist_ok=True)

@@ -180,6 +180,38 @@
         "seal_digest_match",
         "coverage_wp01_denominator"
       ]
+    },
+    {
+      "control": "delete_accepted_evidence_file",
+      "expect_check": "accepted_evidence_digest",
+      "fired": true,
+      "failed_checks": [
+        "accepted_evidence_digest"
+      ]
+    },
+    {
+      "control": "corrupt_accepted_evidence_byte",
+      "expect_check": "accepted_evidence_digest",
+      "fired": true,
+      "failed_checks": [
+        "accepted_evidence_digest"
+      ]
+    },
+    {
+      "control": "delete_accepted_delta_register",
+      "expect_check": "derived_delta_registers_present",
+      "fired": true,
+      "failed_checks": [
+        "derived_delta_registers_present"
+      ]
+    },
+    {
+      "control": "wrong_provenance_immutable_field",
+      "expect_check": "selection_provenance_resolves",
+      "fired": true,
+      "failed_checks": [
+        "selection_provenance_resolves"
+      ]
     }
   ]
 }

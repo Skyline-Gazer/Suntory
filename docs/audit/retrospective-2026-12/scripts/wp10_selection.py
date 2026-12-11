@@ -16,7 +16,9 @@ from wp10_config import (
 	UPSTREAM_EVIDENCE,
 )
 from wp10_derive import (
+	_receipt_json_at_commit,
 	allowed_upstream_rel,
+	bound_digest_for_evidence,
 	delta_ids_from_derived,
 	derive_selection,
 )
@@ -78,11 +80,122 @@ def validate_selection_config_matches_derived(res: dict, *, fail, ok) -> Any:
 	der_d = sorted(sel.delta_register_paths)
 	cfg_d = sorted(DELTA_SOURCES)
 	missing_cfg = sorted(set(der_d) - set(cfg_d))
+	extra_cfg = sorted(set(cfg_d) - set(der_d))
 	if missing_cfg:
 		fail(res, "selection_config_matches_derived", f"DELTA_SOURCES missing {missing_cfg[0]}")
 		return sel
+	if extra_cfg:
+		fail(res, "selection_config_matches_derived", f"DELTA_SOURCES extra {extra_cfg[0]}")
+		return sel
 	ok(res, "selection_config_matches_derived", "9 receipts")
 	return sel
+
+
+def validate_derived_delta_registers_present(res: dict, sel: Any, *, fail, ok) -> None:
+	if sel.errors:
+		fail(res, "derived_delta_registers_present", sel.errors[0])
+		return
+	for rel in sel.delta_register_paths:
+		if not os.path.isfile(os.path.join(AUDIT_ROOT, rel)):
+			fail(res, "derived_delta_registers_present", rel)
+			return
+	ok(res, "derived_delta_registers_present", str(len(sel.delta_register_paths)))
+
+
+def validate_accepted_evidence_digest(res: dict, sel: Any, *, fail, ok) -> None:
+	if sel.errors:
+		fail(res, "accepted_evidence_digest", sel.errors[0])
+		return
+	for wp, rels in sorted(sel.evidence_by_wp.items()):
+		for rel in rels:
+			full = os.path.join(AUDIT_ROOT, rel)
+			want, bind = bound_digest_for_evidence(wp, rel, sel)
+			if not want:
+				fail(res, "accepted_evidence_digest", f"WP-{wp}:{rel}:unbound")
+				return
+			if not os.path.isfile(full):
+				fail(res, "accepted_evidence_digest", f"WP-{wp}:{rel}:missing")
+				return
+			got = sha256_file(full)
+			if got != want:
+				fail(
+					res,
+					"accepted_evidence_digest",
+					f"WP-{wp}:{rel}:want {want[:12]} got {got[:12]} ({bind})",
+				)
+				return
+	ok(res, "accepted_evidence_digest", "10 files")
+
+
+def validate_selection_provenance_resolves(res: dict, sel: Any, *, fail, ok) -> None:
+	if sel.errors:
+		fail(res, "selection_provenance_resolves", sel.errors[0])
+		return
+	g09 = sel.receipt_for_wp("09")
+	g02 = sel.receipt_for_wp("02")
+	for rec in sel.receipts:
+		if rec.wp == "09":
+			continue
+		if rec.wp == "08":
+			if not g09:
+				fail(res, "selection_provenance_resolves", "WP-08:no G09")
+				return
+			try:
+				payload = _receipt_json_at_commit(g09.receipt_commit, g09.receipt_path)
+			except subprocess.CalledProcessError:
+				fail(res, "selection_provenance_resolves", "WP-08:G09 git show")
+				return
+			pin = str((payload.get("immutable_inputs") or {}).get("admission_base", "")).strip()
+			if pin != rec.derived_from_commit:
+				fail(res, "selection_provenance_resolves", f"WP-08:pin {pin[:8]}")
+				return
+			if not _is_ancestor(pin, rec.receipt_commit) or not _is_ancestor(rec.receipt_commit, g09.receipt_commit):
+				fail(res, "selection_provenance_resolves", "WP-08:ancestry")
+				return
+			continue
+		if rec.wp == "01":
+			if not g02 or not rec.provenance_read_path:
+				fail(res, "selection_provenance_resolves", "WP-01:missing anchor")
+				return
+			try:
+				payload = _receipt_json_at_commit(rec.provenance_read_commit, rec.provenance_read_path)
+			except subprocess.CalledProcessError:
+				fail(res, "selection_provenance_resolves", "WP-01:G03 git show")
+				return
+			got = str((payload.get("immutable_inputs") or {}).get("g03_base_commit", "")).strip()
+			if got != g02.receipt_commit:
+				fail(
+					res,
+					"selection_provenance_resolves",
+					f"WP-01:g03_base {got[:8]} want G02 {g02.receipt_commit[:8]}",
+				)
+				return
+			if not _is_ancestor(rec.receipt_commit, g02.receipt_commit):
+				fail(res, "selection_provenance_resolves", "WP-01:not ancestor of G02")
+				return
+			continue
+		if not rec.provenance_read_path or not rec.provenance_field:
+			fail(res, "selection_provenance_resolves", f"WP-{rec.wp}:no provenance")
+			return
+		try:
+			payload = _receipt_json_at_commit(rec.provenance_read_commit, rec.provenance_read_path)
+		except subprocess.CalledProcessError:
+			fail(res, "selection_provenance_resolves", f"WP-{rec.wp}:git show")
+			return
+		prov_field = rec.provenance_field  # control:provenance_field
+		got = str((payload.get("immutable_inputs") or {}).get(prov_field, "")).strip()
+		if got != rec.receipt_commit:
+			fail(
+				res,
+				"selection_provenance_resolves",
+				f"WP-{rec.wp}:{prov_field} {got[:8]} want {rec.receipt_commit[:8]}",
+			)
+			return
+	ok(res, "selection_provenance_resolves", "9 receipts")
+
+
+def _is_ancestor(ancestor: str, descendant: str) -> bool:
+	return git_ancestor(ancestor, descendant)
 
 
 def validate_derived_receipt_pins(root: str, res: dict, sel: Any, *, fail, ok) -> None:
@@ -161,6 +274,9 @@ def validate_accepted_receipt_pins(root: str, res: dict, *, fail, ok) -> None:
 
 def validate_upstream_deltas_merged(root: str, res: dict, *, fail, ok) -> None:
 	sel = derive_selection()
+	validate_derived_delta_registers_present(res, sel, fail=fail, ok=ok)
+	if any(f.get("check") == "derived_delta_registers_present" for f in res["failures"]):
+		return
 	if sel.errors:
 		fail(res, "upstream_delta_register_closure", sel.errors[0])
 		return
@@ -211,30 +327,15 @@ def validate_wp01_coverage_denominator(root: str, res: dict, *, fail, ok) -> Non
 
 
 def evidence_digest_bindings(wp: str, rel: str) -> tuple[str, str]:
+	sel = derive_selection()
+	want, bind = bound_digest_for_evidence(wp, rel, sel)
 	full = os.path.join(AUDIT_ROOT, rel)
-	digest = sha256_file(full) if os.path.isfile(full) else ""
-	binding = ""
-	if wp == "01" and rel == "wp-01/attempt-02/evidence.jsonl":
-		rpath = os.path.join(AUDIT_ROOT, "wp-01/attempt-02/qa-receipt-v2.json")
-		if os.path.isfile(rpath):
-			r = json.load(open(rpath, encoding="utf-8"))
-			want = str((r.get("immutable_inputs") or {}).get("evidence_jsonl_sha256", ""))
-			if want:
-				binding = "wp-01/attempt-02/qa-receipt-v2.json immutable_inputs.evidence_jsonl_sha256"
-				if digest and digest != want:
-					return digest, f"MISMATCH want {want[:12]}"
-	elif wp == "01" and rel == "wp-01/evidence.jsonl":
-		mp = os.path.join(AUDIT_ROOT, "wp-01/manifest.json")
-		if os.path.isfile(mp):
-			m = json.load(open(mp, encoding="utf-8"))
-			for art in m.get("artifacts") or []:
-				if isinstance(art, dict) and art.get("path") == "evidence.jsonl" and art.get("sha256"):
-					want = str(art["sha256"])
-					binding = "wp-01/manifest.json artifacts.evidence.jsonl.sha256"
-					if digest and digest != want:
-						return digest, f"MISMATCH want {want[:12]}"
-					break
-	return digest, binding or "local sha256 only"
+	if not os.path.isfile(full):
+		return "", bind or "missing file"
+	digest = sha256_file(full)
+	if want and digest != want:
+		return digest, f"MISMATCH {bind}"
+	return digest, bind
 
 
 def build_wp_selection_records() -> list[dict[str, Any]]:
