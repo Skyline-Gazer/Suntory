@@ -263,6 +263,76 @@ def main() -> int:
 			res=validate_tree(work, args.git_commit, require_handoff=False),
 		)
 
+		work = new_sandbox(td, "w_rejected_upstream_rel")
+		cpath = os.path.join(work, "consolidated/criteria-evidence-index.tsv")
+		clines = open(cpath, encoding="utf-8").readlines()
+		if len(clines) > 1:
+			parts = clines[1].rstrip("\n").split("\t")
+			while len(parts) < 8:
+				parts.append("")
+			parts[7] = "wp-03/evidence.jsonl"
+			clines[1] = "\t".join(parts) + "\n"
+			open(cpath, "w", encoding="utf-8").writelines(clines)
+		record(
+			results,
+			control="reject_superseded_wp03_evidence_path",
+			expect_check="upstream_evidence_path_accepted",
+			res=validate_tree(work, args.git_commit, require_handoff=False),
+		)
+
+		work = new_sandbox(td, "w_superseded_receipt_pin")
+		gpath = os.path.join(work, "consolidated/gate-index.tsv")
+		glines = open(gpath, encoding="utf-8").readlines()
+		for i, ln in enumerate(glines):
+			if i > 0 and "REA-WP-02" in ln:
+				parts = ln.strip().split("\t")
+				parts[2] = "docs/audit/retrospective-2026-12/wp-02/qa-receipt.json"
+				parts[3] = "51d088fcc0000000000000000000000000000000"
+				glines[i] = "\t".join(parts) + "\n"
+				break
+		open(gpath, "w", encoding="utf-8").writelines(glines)
+		record(
+			results,
+			control="superseded_gate_receipt_pin",
+			expect_check="accepted_receipt_pins",
+			res=validate_tree(work, args.git_commit, require_handoff=False),
+		)
+
+		work = new_sandbox(td, "w_missing_upstream_delta")
+		dpath = os.path.join(work, "delta-register.jsonl")
+		kept = []
+		for ln in open(dpath, encoding="utf-8"):
+			if "D-WP01-A2-0003" in ln:
+				continue
+			kept.append(ln)
+		open(dpath, "w", encoding="utf-8").writelines(kept)
+		record(
+			results,
+			control="drop_wp01_correction_delta",
+			expect_check="upstream_delta_register_closure",
+			res=validate_tree(work, args.git_commit, require_handoff=False),
+		)
+
+		work = new_sandbox(td, "w_bad_wp01_denominator")
+		covp = os.path.join(work, "consolidated/coverage-table.tsv")
+		covlines = open(covp, encoding="utf-8").readlines()
+		out_cov = []
+		for ln in covlines:
+			if ln.startswith("REA-WP-01\t") and "\tfrozen_assigned_total\t" in ln:
+				parts = ln.rstrip("\n").split("\t")
+				if len(parts) >= 5:
+					parts[3] = "9623"
+					parts[4] = "9623"
+				ln = "\t".join(parts) + "\n"
+			out_cov.append(ln)
+		open(covp, "w", encoding="utf-8").writelines(out_cov)
+		record(
+			results,
+			control="corrupt_wp01_frozen_denominator",
+			expect_check="coverage_wp01_denominator",
+			res=validate_tree(work, args.git_commit, require_handoff=False),
+		)
+
 	out_path = os.path.join(AUDIT_ROOT, "wp-10/validation/controls-results.json")
 	os.makedirs(os.path.dirname(out_path), exist_ok=True)
 	json.dump({"controls": results}, open(out_path, "w"), indent=2)

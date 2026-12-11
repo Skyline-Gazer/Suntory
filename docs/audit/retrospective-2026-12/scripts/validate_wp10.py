@@ -22,6 +22,12 @@ from wp10_config import (  # noqa: E402
 	WP10_REL,
 )
 from wp10_io import sha256_file, tsv_split_line  # noqa: E402
+from wp10_selection import (  # noqa: E402
+	validate_accepted_receipt_pins,
+	validate_upstream_deltas_merged,
+	validate_upstream_rel_in_criteria,
+	validate_wp01_coverage_denominator,
+)
 
 CONSOLIDATED_TSV_SPECS: list[tuple[str, int]] = [
 	("consolidated/criteria-evidence-index.tsv", 8),
@@ -308,6 +314,11 @@ def validate_tree(
 		ok(res, "audit_only_diff", str(len(names)))
 
 	cited_audit_anchors_resolve(root, git_commit, res)
+
+	validate_upstream_rel_in_criteria(root, res, fail=fail, ok=ok)
+	validate_accepted_receipt_pins(root, res, fail=fail, ok=ok)
+	validate_upstream_deltas_merged(root, res, fail=fail, ok=ok)
+	validate_wp01_coverage_denominator(root, res, fail=fail, ok=ok)
 
 	res["ok"] = not res["failures"]
 	return res

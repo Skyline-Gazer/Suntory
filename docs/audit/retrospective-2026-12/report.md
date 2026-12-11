@@ -28,16 +28,51 @@
 
 ## 2. Accepted upstream evidence (selection)
 
-- **REA-WP-01**: `docs/audit/retrospective-2026-12/wp-01/evidence.jsonl` @ `6082759e0e5c` (9652 rows); rule: G01 attempt-01 corpus (9652 rows); unioned with attempt-02 correction per G01 receipt manifest effective set
-- **REA-WP-01**: `docs/audit/retrospective-2026-12/wp-01/attempt-02/evidence.jsonl` @ `c60659844894` (412 rows); rule: G01 accepted correction attempt-02 (412 rows); zero evidence_id overlap with attempt-01
-- **REA-WP-02**: `docs/audit/retrospective-2026-12/wp-02/attempt-04/evidence.jsonl` @ `4c3e24aa16f2` (83 rows); rule: G02 accepted receipt @ 62f8e318e (PASS); next gate G03 immutable_inputs.g03_base_commit points at this attempt
-- **REA-WP-03**: `docs/audit/retrospective-2026-12/wp-03/attempt-02/evidence.jsonl` @ `938dc739d97e` (303 rows); rule: G03 accepted receipt @ 6de9a1df (PASS_WITH_LIMITATIONS); supersedes rejected attempt-01 root evidence.jsonl
-- **REA-WP-04**: `docs/audit/retrospective-2026-12/wp-04/evidence.jsonl` @ `91c1da0855f6` (659 rows); rule: G04 accepted receipt @ 08b55414c (handoff tip for G05)
-- **REA-WP-05**: `docs/audit/retrospective-2026-12/wp-05/evidence.jsonl` @ `db14513269f9` (13774 rows); rule: G05 accepted receipt @ da78453a (handoff tip for G06)
-- **REA-WP-06**: `docs/audit/retrospective-2026-12/wp-06/evidence.jsonl` @ `64396491a83b` (1214 rows); rule: G06 accepted receipt @ 9a95b560 (handoff tip for G07)
-- **REA-WP-07**: `docs/audit/retrospective-2026-12/wp-07/evidence.jsonl` @ `85dbaf1ef7f0` (1182 rows); rule: G07 accepted receipt @ 2f7f1944 (handoff tip for G08)
-- **REA-WP-08**: `docs/audit/retrospective-2026-12/wp-08/evidence.jsonl` @ `7d756c808685` (115 rows); rule: G08 accepted receipt @ a3d4d0e5 (handoff tip for G09)
-- **REA-WP-09**: `docs/audit/retrospective-2026-12/wp-09/evidence.jsonl` @ `57cab37587f6` (34 rows); rule: G09 accepted receipt @ 0e3bdd62b (admission tip for WP-10)
+Each WP records the acceptance receipt, correction-register delta (if any), git verification, content digest, and selection rule. Fail-closed: no directory-convention picks.
+- **REA-WP-01**: receipt `docs/audit/retrospective-2026-12/wp-01/attempt-02/qa-receipt-v2.json` @ `821baea5a207` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 821baea5a207… 0e3bdd62b428…` ok=True.
+  - Correction register: D-WP01-A2-0003.
+  - Rule: **merge** on `evidence_id` (overlap zero); effective evidence rows **10064**.
+  - `docs/audit/retrospective-2026-12/wp-01/evidence.jsonl`: 9652 rows; sha256 `2b619877ca61…` (wp-01/manifest.json artifacts.evidence.jsonl.sha256).
+  - `docs/audit/retrospective-2026-12/wp-01/attempt-02/evidence.jsonl`: 412 rows; sha256 `b57813528ac4…` (wp-01/attempt-02/qa-receipt-v2.json immutable_inputs.evidence_jsonl_sha256).
+- **REA-WP-02**: receipt `docs/audit/retrospective-2026-12/wp-02/attempt-04/qa-receipt.json` @ `62f8e318e383` verdict `PASS`; git `merge-base --is-ancestor 62f8e318e383… 0e3bdd62b428…` ok=True.
+  - Correction register: WP02-DELTA-A04-0001.
+  - Next-gate pin: immutable_inputs.g03_base_commit=62f8e318e383….
+  - Rule: **replace**; effective evidence rows **83**.
+  - `docs/audit/retrospective-2026-12/wp-02/attempt-04/evidence.jsonl`: 83 rows; sha256 `e0da15cf3179…` (local sha256 only).
+- **REA-WP-03**: receipt `docs/audit/retrospective-2026-12/wp-03/attempt-02/qa-receipt.json` @ `6de9a1df2ee5` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 6de9a1df2ee5… 0e3bdd62b428…` ok=True.
+  - Rule: **replace**; effective evidence rows **303**.
+  - `docs/audit/retrospective-2026-12/wp-03/attempt-02/evidence.jsonl`: 303 rows; sha256 `749f3dff030c…` (local sha256 only).
+- **REA-WP-04**: receipt `docs/audit/retrospective-2026-12/wp-04/qa-receipt-v6.json` @ `08b55414c3e1` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 08b55414c3e1… 0e3bdd62b428…` ok=True.
+  - Rule: **replace**; effective evidence rows **659**.
+  - `docs/audit/retrospective-2026-12/wp-04/evidence.jsonl`: 659 rows; sha256 `06c84831935d…` (local sha256 only).
+- **REA-WP-05**: receipt `docs/audit/retrospective-2026-12/wp-05/qa-receipt-v2.json` @ `da78453a970b` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor da78453a970b… 0e3bdd62b428…` ok=True.
+  - Rule: **replace**; effective evidence rows **13774**.
+  - `docs/audit/retrospective-2026-12/wp-05/evidence.jsonl`: 13774 rows; sha256 `72a1bf7137fd…` (local sha256 only).
+- **REA-WP-06**: receipt `docs/audit/retrospective-2026-12/wp-06/qa-receipt.json` @ `9a95b560722f` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 9a95b560722f… 0e3bdd62b428…` ok=True.
+  - Rule: **replace**; effective evidence rows **1214**.
+  - `docs/audit/retrospective-2026-12/wp-06/evidence.jsonl`: 1214 rows; sha256 `c3503ee2a90f…` (local sha256 only).
+- **REA-WP-07**: receipt `docs/audit/retrospective-2026-12/wp-07/qa-receipt.json` @ `2f7f1944f898` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 2f7f1944f898… 0e3bdd62b428…` ok=True.
+  - Rule: **replace**; effective evidence rows **1182**.
+  - `docs/audit/retrospective-2026-12/wp-07/evidence.jsonl`: 1182 rows; sha256 `81222f3df3c5…` (local sha256 only).
+- **REA-WP-08**: receipt `docs/audit/retrospective-2026-12/wp-08/qa-receipt-r2.json` @ `a3d4d0e58961` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor a3d4d0e58961… 0e3bdd62b428…` ok=True.
+  - Rule: **replace**; effective evidence rows **115**.
+  - `docs/audit/retrospective-2026-12/wp-08/evidence.jsonl`: 115 rows; sha256 `52ba6ebc0167…` (local sha256 only).
+- **REA-WP-09**: receipt `docs/audit/retrospective-2026-12/wp-09/qa-receipt.json` @ `0e3bdd62b428` verdict `PASS_WITH_LIMITATIONS`; git `merge-base --is-ancestor 0e3bdd62b428… 0e3bdd62b428…` ok=True.
+  - Rule: **replace**; effective evidence rows **34**.
+  - `docs/audit/retrospective-2026-12/wp-09/evidence.jsonl`: 34 rows; sha256 `414daa837324…` (local sha256 only).
+
+## 2c. Five quantity families (never conflated)
+
+- **evidence row count**: Rows in the effective upstream evidence set consolidated into the criteria index. Example: WP-01 effective 10,064.
+  - Reproduce: `jq '.denominators.total_effective_evidence_rows' docs/audit/retrospective-2026-12/wp-01/attempt-02/manifest.json`
+- **coverage denominator**: Assigned source IDs (auxiliary and process evidence reported separately, never folded in). Example: WP-01 frozen_assigned_total 10,017; auxiliary 29; process 18.
+  - Reproduce: `grep '^REA-WP-01' docs/audit/retrospective-2026-12/consolidated/coverage-table.tsv | grep -E 'frozen_assigned|auxiliary|process'`
+- **criterion verdict**: Per-row verdict in criteria-evidence-index.tsv field 5. Example: WP-03 UNVERIFIED / VERIFIED counts.
+  - Reproduce: `cut -f5 docs/audit/retrospective-2026-12/consolidated/criteria-evidence-index.tsv | tail -n +2 | sort | uniq -c`
+- **disposition count**: Per-disposition tallies from upstream manifests (not the criteria verdict column). Example: WP-03 disposition_counts in attempt-02 manifest.
+  - Reproduce: `jq '.disposition_counts' docs/audit/retrospective-2026-12/wp-03/attempt-02/manifest.json`
+- **gate verdict**: PASS / PASS_WITH_LIMITATIONS / FAIL from the accepted QA receipt per gate. Example: Nine rows in gate-index.tsv.
+  - Reproduce: `cut -f5 docs/audit/retrospective-2026-12/consolidated/gate-index.tsv | tail -n +2 | sort | uniq -c`
 
 ## 2b. Per work package coverage reconciliation
 

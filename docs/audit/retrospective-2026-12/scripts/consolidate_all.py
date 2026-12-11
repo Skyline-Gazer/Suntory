@@ -26,6 +26,7 @@ from wp10_config import (  # noqa: E402
 	WP10_REL,
 )
 from wp10_io import read_jsonl, sha256_file, stable_id_from_row, tsv_row, write_jsonl, write_text  # noqa: E402
+from wp10_selection import FIVE_QUANTITY_REPRO, build_wp_selection_records  # noqa: E402
 from wp10_verdict import (  # noqa: E402
 	OPEN_FINDING_VERDICTS,
 	REMEDIATION_VERDICTS,
@@ -756,11 +757,38 @@ def build_report(
 				if isinstance(lim, dict):
 					lines.append(f"  - {lim.get('id', '')}: {lim.get('summary', lim)}")
 	lines.extend(["", "## 2. Accepted upstream evidence (selection)", ""])
-	for prov in upstream_evidence_provenance():
+	lines.append(
+		"Each WP records the acceptance receipt, correction-register delta (if any), git verification, "
+		"content digest, and selection rule. Fail-closed: no directory-convention picks.",
+	)
+	for sel in build_wp_selection_records():
+		label = f"REA-WP-{sel['wp']}"
 		lines.append(
-			f"- **REA-WP-{prov['wp']}**: `{prov['evidence_path']}` @ `{prov['evidence_commit'][:12]}` "
-			f"({prov['row_count']} rows); rule: {prov['selection_rule']}",
+			f"- **{label}**: receipt `{sel['receipt_path']}` @ `{sel['receipt_commit'][:12]}` "
+			f"verdict `{sel['receipt_verdict']}`; git `{sel['git_verify']}` ok={sel['git_verify_ok']}.",
 		)
+		if sel["correction_delta_ids"]:
+			lines.append(f"  - Correction register: {', '.join(sel['correction_delta_ids'])}.")
+		if sel["next_gate_pin"]:
+			lines.append(f"  - Next-gate pin: {sel['next_gate_pin']}.")
+		lines.append(
+			f"  - Rule: **{sel['rule']}**"
+			+ (
+				f" on `{sel['merge_key']}` (overlap {sel['merge_overlap']})"
+				if sel["rule"] == "merge"
+				else ""
+			)
+			+ f"; effective evidence rows **{sel['evidence_row_count']}**.",
+		)
+		for src in sel["sources"]:
+			lines.append(
+				f"  - `{AUDIT_REL}/{src['rel']}`: {src['row_count']} rows; sha256 `{src['sha256'][:12]}…` "
+				f"({src['digest_binding']}).",
+			)
+	lines.extend(["", "## 2c. Five quantity families (never conflated)", ""])
+	for q in FIVE_QUANTITY_REPRO:
+		lines.append(f"- **{q['label']}**: {q['definition']} Example: {q['example']}.")
+		lines.append(f"  - Reproduce: `{q['command']}`")
 	lines.extend(["", "## 2b. Per work package coverage reconciliation", ""])
 	wps_in_table: set[str] = set()
 	for ln in coverage_lines[1:]:
