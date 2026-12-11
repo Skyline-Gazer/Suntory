@@ -169,6 +169,11 @@ def commit_remediation_p1() -> str:
 def main() -> int:
 	subprocess.check_call(["git", "-C", REPO_ROOT, "cat-file", "-e", f"{ADMISSION}^{{commit}}"])
 	if "--step" in sys.argv and sys.argv[sys.argv.index("--step") + 1] == "regen":
+		if os.path.isfile(os.path.join(WP09_ROOT, "shards", "r3", "retry", "capture-receipt.json")):
+			run("generate_r3.py")
+			assert_porcelain_clean()
+			print("r3 regen clean")
+			return 0
 		regenerate_content()
 		add_wp09(no_scripts=True)
 		if git("status", "--porcelain").strip():

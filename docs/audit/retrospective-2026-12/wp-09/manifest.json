@@ -1,11 +1,7 @@
 {
+  "version": "3.0.0",
   "audit_wp": "REA-WP-09",
   "audit_gate": "REA-G09",
-  "version": "1.0.0",
-  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-  "baseline_firefly": "5de25c40cf3778451107dd2508e869536dac27ad",
-  "cutoff_utc": "2026-12-08T14:56:40Z",
-  "admission_base": "a3d4d0e589615f410bcf8678ee369dc2b9fe8d7f",
   "upstream_manifest_digests": {
     "G01": "545415daab0498f155fbf46ca404c526ffe68dc5da49913af931aa33ac719fc3",
     "G02": "e89e299b01a312ffcc9987f0784fd6ebfba084b68dad2c4d951cd1d98fbab52d",
@@ -13,1009 +9,353 @@
     "G04": "25b7b3eaa314748192c34d3b664d6f87bc38082d8e4983c9bbe58dc1b759fdf9",
     "G05": "763b84ca3841b4212e50768d99a735a6180e336d7a0864d8ccecbc4bc8436785",
     "G06": "eb4ec19332861a6314f88116886b0d50d6cdd32f99ef417e4bf7d008459c78d9",
-    "G07": "1fbb6729badc67d5c7fdf9d7a99a5d82d4028c2201c9fc38976e20c189b9ac28"
+    "G07": "1fbb6729badc67d5c7fdf9d7a99a5d82d4028c2201c9fc38976e20c189b9ac28",
+    "G08": "cde0e0a2fbf6e954d57f5f6c777d784aab6b5ba405d5b9e497379d42b5eaeffe"
   },
+  "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+  "baseline_B_tree": "9a91e06e1928f55a2088b42f379e4abb22a133a6",
+  "baseline_firefly": "5de25c40cf3778451107dd2508e869536dac27ad",
+  "baseline_firefly_tree": "4ce31633c954ea22efddfa1913cc225bfae71acb",
+  "cutoff_utc": "2026-12-08T14:56:40Z",
+  "admission_base": "029ab03acdac518ccf8c3a708c47a8a7c2da8a04",
+  "freeze": "3a7271a2eae16392b606fef8dc5519a807695485",
+  "retry_freeze": "cc7d3fb85b17a8cdf5833c3bbf5743be44afb9dc",
+  "producer_output_commit": "Bound by handoff-commit.json in a subsequent commit",
+  "independent_review": "Pending separate REV-09 receipt",
   "coverage": {
     "scenarios_total": 34,
     "scenarios_dispositioned": 34,
-    "verdict_counts": {
-      "FAIL": 21,
-      "REA_VERIFIED_PASS": 7,
-      "UNVERIFIED": 6
-    },
     "by_dimension": {
-      "D1": 8,
-      "D2": 6,
-      "D3": 4,
-      "D4": 8,
-      "D5": 4,
-      "D6": 4
+      "D1": {
+        "NOT_APPLICABLE": 1,
+        "REA_VERIFIED_PASS": 7
+      },
+      "D2": {
+        "REA_VERIFIED_PASS": 5,
+        "UNVERIFIED": 1
+      },
+      "D3": {
+        "REA_VERIFIED_PASS": 4
+      },
+      "D4": {
+        "REA_VERIFIED_PASS": 7,
+        "UNVERIFIED": 1
+      },
+      "D5": {
+        "REA_VERIFIED_PASS": 4
+      },
+      "D6": {
+        "REA_VERIFIED_PASS": 4
+      }
     }
   },
-  "artifacts": [
+  "skips": [
     {
-      "path": ".gitignore",
-      "bytes": 36,
-      "sha256": "558783f819bc2e8e8daf95ae81b9445e6968b23c9100c7524c78d57520b08eeb"
+      "scenario_id": "G09:D1:0008",
+      "verdict": "NOT_APPLICABLE"
     },
     {
-      "path": "evidence.jsonl",
-      "bytes": 32505,
-      "sha256": "0e337ec66b6ff69ce17c2c9154a3493502a85200e9da7cfbec469d4084dadc76"
+      "scenario_id": "G09:D2:0003",
+      "verdict": "UNVERIFIED"
     },
     {
-      "path": "plan.md",
-      "bytes": 954,
-      "sha256": "aac7e0e416d23bcac69440115684253e052b624aad75c57aeec9650cb2904e4d"
-    },
-    {
-      "path": "registers/delta-register.jsonl",
-      "bytes": 130,
-      "sha256": "9cb17049e7b9ba019a12eaf28069b72117696cebbe128c1bdc1c666f9cfc1eb8"
-    },
-    {
-      "path": "scenarios/exclusions.jsonl",
-      "bytes": 331,
-      "sha256": "dc7c2d5f323bb854d86f598ecedd116a8fbed163a10ec24141a84831ed05c5bb"
-    },
-    {
-      "path": "scenarios/expected-behavior.json",
-      "bytes": 22911,
-      "sha256": "c234e3a673141897974554971aa2cd4ff1c88a1518ae716f4b244fb2775007b5"
-    },
-    {
-      "path": "scenarios/scenario-register.jsonl",
-      "bytes": 11382,
-      "sha256": "05325157611ee0ba0d8aec676a6a6dd3fff894b7594144c3e88e97a251c14007"
-    },
-    {
-      "path": "scripts/finish.py",
-      "bytes": 5466,
-      "sha256": "4e833db306757579a3625507da5ac5cfb48e6d018a1da15b97fbb8e4f2aaa427"
-    },
-    {
-      "path": "scripts/freeze_scenarios.py",
-      "bytes": 22599,
-      "sha256": "d98fe941f3fc452dbd9785934b18400bd3e3b8f898760d10ad2f11a82446fa8c"
-    },
-    {
-      "path": "scripts/git_evidence.py",
-      "bytes": 806,
-      "sha256": "9cb8457293cdb370ed3870c6d209fe8ba979b19f1544be00f3386c1a549f384d"
-    },
-    {
-      "path": "scripts/merge_shards.py",
-      "bytes": 3686,
-      "sha256": "01f8e001fd68ece4e584cd5a15ab2e28534a6d5183825b2ea2ca0d702c90ee18"
-    },
-    {
-      "path": "scripts/motion_probe.mjs",
-      "bytes": 10885,
-      "sha256": "7382f7e7409b3ffb1592d5c41374e8322ab54f9fa80c059215b52e2c2c66fa58"
-    },
-    {
-      "path": "scripts/motion_runtime.py",
-      "bytes": 8098,
-      "sha256": "a2df6038dd7fd9a7b81795e4a9783458c862f40c7949d27afdde17b096666a2f"
-    },
-    {
-      "path": "scripts/run_controls.py",
-      "bytes": 1489,
-      "sha256": "e07e550c4043254cc77bb36183a735c91ad629e8de4feafe4d9fc86b16fd833f"
-    },
-    {
-      "path": "scripts/run_shard.py",
-      "bytes": 5263,
-      "sha256": "e8af9c7a545f5116155c5bc07da71d63b62d55d1f1d98fa8133584f338e4ffa3"
-    },
-    {
-      "path": "scripts/validate_handoff.py",
-      "bytes": 3460,
-      "sha256": "6f284e95a79dce42cbf5ba0fb1e5527df927c7b02b6358430d6ba0bc39da0958"
-    },
-    {
-      "path": "scripts/verdicts_reproduce.py",
-      "bytes": 1317,
-      "sha256": "aa285286a7ccb8b3141364eed79d05b0b0618117474f61ac6745d5da0acf6938"
-    },
-    {
-      "path": "scripts/wp09_config.py",
-      "bytes": 2706,
-      "sha256": "700255d9a53062af3ac096e9a573fcd7a76e37c757f219d9e3fb49cf4eb79aee"
-    },
-    {
-      "path": "scripts/write_handoff_commit.py",
-      "bytes": 974,
-      "sha256": "2a256839acc5a25e4eb770b70727111f49c5e9c080bf2b46fdf24119d9983746"
-    },
-    {
-      "path": "shards/S1/raw/capture-G09_D1_0001.json",
-      "bytes": 1292,
-      "sha256": "38b3fd2838eb57969260e6156c0f944484eca634e27004e17f741c883c66e3dd"
-    },
-    {
-      "path": "shards/S1/raw/capture-G09_D1_0002.json",
-      "bytes": 1292,
-      "sha256": "faa4f7c81f77adaf95b0aeed0d83ac0ef97b7845b5e9d1aaf9d68dfabf9b2899"
-    },
-    {
-      "path": "shards/S1/raw/capture-G09_D1_0003.json",
-      "bytes": 1292,
-      "sha256": "72db7a42c285eca7bb696a93a12f1c96a7fec19257fadad9225897321b8e781e"
-    },
-    {
-      "path": "shards/S1/raw/capture-G09_D1_0004.json",
-      "bytes": 1292,
-      "sha256": "ffd7f6f4061d614e70077042343ade10197da931c964deefbf8a10ec6c44e03b"
-    },
-    {
-      "path": "shards/S1/raw/capture-G09_D1_0005.json",
-      "bytes": 1292,
-      "sha256": "8c183e0bc8d00f9b33bf533a4882a6e7df917b7c2f40b18a500903cefbd7ae30"
-    },
-    {
-      "path": "shards/S1/raw/capture-G09_D1_0006.json",
-      "bytes": 1292,
-      "sha256": "9772f3afea97dbd2cb933251eb55faaf0d4ebc0da5597c8d6cd42d6a11e2a0d1"
-    },
-    {
-      "path": "shards/S1/raw/capture-G09_D1_0007.json",
-      "bytes": 1292,
-      "sha256": "9c74cb3288ef5cb2cf82f3dd20756ca05a620137242d8716e9c729f5eb63e8da"
-    },
-    {
-      "path": "shards/S1/raw/capture-G09_D1_0008.json",
-      "bytes": 357,
-      "sha256": "25f91ea8b76a01181b22433dd8221fdb440d9cb4dfba0433ab575fa227e43efb"
-    },
-    {
-      "path": "shards/S1/raw/probe-G09_D1_0001.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S1/raw/probe-G09_D1_0002.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S1/raw/probe-G09_D1_0003.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S1/raw/probe-G09_D1_0004.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S1/raw/probe-G09_D1_0005.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S1/raw/probe-G09_D1_0006.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S1/raw/probe-G09_D1_0007.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S1/shard-evidence.jsonl",
-      "bytes": 7691,
-      "sha256": "a470f0c74c149591c35826842f4aa833f852535d4a40eebd7ff2f29104b189bd"
-    },
-    {
-      "path": "shards/S1/shard-manifest.json",
-      "bytes": 241,
-      "sha256": "ba9128f6e6ed1a4c45ade0d930e0284c0ec6712a4cf9c513efcda11d08f833ec"
-    },
-    {
-      "path": "shards/S1/shard-matrix.tsv",
-      "bytes": 373,
-      "sha256": "bba778aedc0f5c41a3dc6621c9786bf50869c9a61d5b0520db997f9c4ef1df43"
-    },
-    {
-      "path": "shards/S2/raw/capture-G09_D2_0001.json",
-      "bytes": 1292,
-      "sha256": "02828859c839a8dbb8d2dace5ab02606529c15fa1bf4c7e9484de0592c7b38fa"
-    },
-    {
-      "path": "shards/S2/raw/capture-G09_D2_0002.json",
-      "bytes": 1292,
-      "sha256": "b50e1df0e6c470640f2e8e40012e09b7ff876021e818602be04c0ec455489326"
-    },
-    {
-      "path": "shards/S2/raw/capture-G09_D2_0003.json",
-      "bytes": 1292,
-      "sha256": "db527146096206a409688b433d9e44adfcfd6438908446171c46fcaa35e5a700"
-    },
-    {
-      "path": "shards/S2/raw/capture-G09_D2_0004.json",
-      "bytes": 1292,
-      "sha256": "04904362703578514788c119ef5b41eecd76224b27451dd82ee790d4a3d7193d"
-    },
-    {
-      "path": "shards/S2/raw/capture-G09_D2_0005.json",
-      "bytes": 1292,
-      "sha256": "28c21a771fc7bd3184569c936b7d9888f84ffa9ec02f1bbd323d7c9dfcc5b819"
-    },
-    {
-      "path": "shards/S2/raw/capture-G09_D2_0006.json",
-      "bytes": 1292,
-      "sha256": "5bf8b63e4709674bfd464c5847e7ea7f8ed924241facb6bc2cbde5c3fce2f8a7"
-    },
-    {
-      "path": "shards/S2/raw/capture-G09_D3_0001.json",
-      "bytes": 1292,
-      "sha256": "bfb8260d1528ac22c3eb6bd73ea82255ff0c0cbcb9b1089b6cf542c8eeec5f69"
-    },
-    {
-      "path": "shards/S2/raw/capture-G09_D3_0002.json",
-      "bytes": 1292,
-      "sha256": "b5ae8ed0e76ca67f716b852aaa4ab52a2d65a801545c0943edc174f7cd84cb15"
-    },
-    {
-      "path": "shards/S2/raw/capture-G09_D3_0003.json",
-      "bytes": 1292,
-      "sha256": "2324102b6587eaa9e5049e8867b634b286289e441b16968ad1697dd422300b12"
-    },
-    {
-      "path": "shards/S2/raw/capture-G09_D3_0004.json",
-      "bytes": 1292,
-      "sha256": "705ee14b878e2815838100810dcabe5f993714b9404334ccbc4cee2208b1b0b6"
-    },
-    {
-      "path": "shards/S2/raw/probe-G09_D2_0001.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S2/raw/probe-G09_D2_0002.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S2/raw/probe-G09_D2_0003.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S2/raw/probe-G09_D2_0004.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S2/raw/probe-G09_D2_0005.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S2/raw/probe-G09_D2_0006.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S2/raw/probe-G09_D3_0001.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S2/raw/probe-G09_D3_0002.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S2/raw/probe-G09_D3_0003.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S2/raw/probe-G09_D3_0004.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S2/shard-evidence.jsonl",
-      "bytes": 9839,
-      "sha256": "cb5abcf331b575d6d6685238e30c9b3ca48baffa7a926b3108721e1eb7eceff4"
-    },
-    {
-      "path": "shards/S2/shard-manifest.json",
-      "bytes": 281,
-      "sha256": "27e2b0a1a7d643753d0f03ad4e6d73c77e97582676b32f65e64295329d229769"
-    },
-    {
-      "path": "shards/S2/shard-matrix.tsv",
-      "bytes": 482,
-      "sha256": "0013327a04754cb5d755be1339f839b05c9f8fa8387ec43ac1c7f063f3ec4d01"
-    },
-    {
-      "path": "shards/S3/raw/capture-G09_D4_0001.json",
-      "bytes": 1292,
-      "sha256": "9841e088d92d4fdc6eb6298de91e56e0e6d91ba509c161b138a0bc466a58e1d5"
-    },
-    {
-      "path": "shards/S3/raw/capture-G09_D4_0002.json",
-      "bytes": 1292,
-      "sha256": "138bd3a276757d1a276fb23d347133205b042109470f162e3030ba620fe7fa92"
-    },
-    {
-      "path": "shards/S3/raw/capture-G09_D4_0003.json",
-      "bytes": 1292,
-      "sha256": "0137b5d4f20c6e0834aa02760bbf9d8060ea7d05f7816e485a555132512949b1"
-    },
-    {
-      "path": "shards/S3/raw/capture-G09_D4_0004.json",
-      "bytes": 1292,
-      "sha256": "6372ab4cb05c421845b24d56c18492bd4bb0499d4a292813ac5b4337b3a622cc"
-    },
-    {
-      "path": "shards/S3/raw/capture-G09_D4_0005.json",
-      "bytes": 1292,
-      "sha256": "2375af1767bc65d8c8d54d7a7f4cf9b994ec05ef686a5db4a4dc0cd0c0652527"
-    },
-    {
-      "path": "shards/S3/raw/capture-G09_D4_0006.json",
-      "bytes": 1292,
-      "sha256": "95f58b676e08392f02d00b6b5bc4f4a9ddd1759e3bd783bb0c7a118d2eb84528"
-    },
-    {
-      "path": "shards/S3/raw/capture-G09_D4_0007.json",
-      "bytes": 1292,
-      "sha256": "7d4b08bf8c3e5a4b1b3398b0e05a7f228a8d619ea83c31e58a890f694cfd0671"
-    },
-    {
-      "path": "shards/S3/raw/capture-G09_D4_0008.json",
-      "bytes": 1292,
-      "sha256": "515bb4b169056af15ffaca185f19903831fd76dba2e9f9b2fd47bbdc39addaa8"
-    },
-    {
-      "path": "shards/S3/raw/probe-G09_D4_0001.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S3/raw/probe-G09_D4_0002.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S3/raw/probe-G09_D4_0003.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S3/raw/probe-G09_D4_0004.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S3/raw/probe-G09_D4_0005.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S3/raw/probe-G09_D4_0006.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S3/raw/probe-G09_D4_0007.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S3/raw/probe-G09_D4_0008.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S3/shard-evidence.jsonl",
-      "bytes": 7732,
-      "sha256": "6f4e81bcde8730869c7c6c1770f13c36fbf5565d1918e5c445c079bab74345ea"
-    },
-    {
-      "path": "shards/S3/shard-manifest.json",
-      "bytes": 241,
-      "sha256": "b69b0f8078eeafb083f0f36da67c527c199edacd43d86e594a715b83ac055d9a"
-    },
-    {
-      "path": "shards/S3/shard-matrix.tsv",
-      "bytes": 391,
-      "sha256": "d49d6c66d8cc2ed83cec556be3c6d234399c7af188f44d31096e981b066e0299"
-    },
-    {
-      "path": "shards/S4/raw/capture-G09_D5_0001.json",
-      "bytes": 1292,
-      "sha256": "752d9968d62104326ac95d3bee10d1fd60eda7e4d2dd56fb2207b2b2ca4c25a9"
-    },
-    {
-      "path": "shards/S4/raw/capture-G09_D5_0002.json",
-      "bytes": 1292,
-      "sha256": "1fca80ae07523b34bf6dd92feb03dfc074a643c30bd279a24f1ca259182843ac"
-    },
-    {
-      "path": "shards/S4/raw/capture-G09_D5_0003.json",
-      "bytes": 719,
-      "sha256": "fa6dde077cf79c39cd395bca8e3128c1d5bbda1fa92fd304060a18e1b50661de"
-    },
-    {
-      "path": "shards/S4/raw/capture-G09_D5_0004.json",
-      "bytes": 1292,
-      "sha256": "448398a290ee95f1225a61cb277d812f69c2aba47a8ed68948b49a1f4ee18598"
-    },
-    {
-      "path": "shards/S4/raw/capture-G09_D6_0001.json",
-      "bytes": 1292,
-      "sha256": "ad28166420fd77d3693f4f7d3186e419201c6da7309971164f92eba42ce8d0df"
-    },
-    {
-      "path": "shards/S4/raw/capture-G09_D6_0002.json",
-      "bytes": 1292,
-      "sha256": "42f5f347820f184275331bd1b6bff33c5a328e4c8bc8e34c16f0c5fa40242235"
-    },
-    {
-      "path": "shards/S4/raw/capture-G09_D6_0003.json",
-      "bytes": 303,
-      "sha256": "bb6c32e209718b8058006bc63da8c621f47ef6ddcf63bc797dd38e62499aeea2"
-    },
-    {
-      "path": "shards/S4/raw/capture-G09_D6_0004.json",
-      "bytes": 1292,
-      "sha256": "65c9149f3bee7b7b46a7a86bf1b54680f5f9d9b70444ca6e317337ae5638e62e"
-    },
-    {
-      "path": "shards/S4/raw/probe-G09_D5_0001.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S4/raw/probe-G09_D5_0002.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S4/raw/probe-G09_D5_0004.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S4/raw/probe-G09_D6_0001.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S4/raw/probe-G09_D6_0002.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S4/raw/probe-G09_D6_0004.log",
-      "bytes": 1094,
-      "sha256": "1182c99e02408d1ba797573a5f63a3a5aedd4572e4468a337b56c95914147a0e"
-    },
-    {
-      "path": "shards/S4/shard-evidence.jsonl",
-      "bytes": 7243,
-      "sha256": "c7620add5c60ce00086e757658f1faf14ed352b0d0615f1094e9be878e13b5a2"
-    },
-    {
-      "path": "shards/S4/shard-manifest.json",
-      "bytes": 241,
-      "sha256": "a38bb415f3a903edf11186c21a06d77118eac75977b49dcd122ab3d4130ca72b"
-    },
-    {
-      "path": "shards/S4/shard-matrix.tsv",
-      "bytes": 399,
-      "sha256": "4dcd112fcd92a3af8184281933d4640e3f042e7d55c1bb7fa5b4b32b613b7792"
-    },
-    {
-      "path": "shards/shard-contract.json",
-      "bytes": 1321,
-      "sha256": "27ff37781bd1b48bcdb5d2ed6ed91cbeb5e49f4e5fe69cde918a1c82c88d7080"
+      "scenario_id": "G09:D4:0003",
+      "verdict": "UNVERIFIED"
     }
   ],
-  "shard_contract_sha256": "27ff37781bd1b48bcdb5d2ed6ed91cbeb5e49f4e5fe69cde918a1c82c88d7080",
-  "expected_behavior_sha256": "c234e3a673141897974554971aa2cd4ff1c88a1518ae716f4b244fb2775007b5",
   "open_findings": [
     {
-      "evidence_id": "EV-WP09-S1-0001",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D1:0001",
-      "criterion_id": "G09:D1:0001",
-      "dimension": "D1",
-      "stable_refs": [
-        "EV-WP02-MOTION-0030",
-        "F-29",
-        "astro.config.mjs:containers"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S1/raw/capture-G09_D1_0001.json",
-      "line_range": "",
-      "expected": "{\"same_element_id\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0001 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S1/raw/probe-G09_D1_0001.log"
+      "scenario_id": "G09:D2:0003",
+      "evidence_id": "EV-WP09-R3-D2-0003",
+      "verdict": "UNVERIFIED",
+      "repair_scope": "F-66 navigation and motion",
+      "severity": "requires independent triage"
     },
     {
-      "evidence_id": "EV-WP09-S1-0002",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D1:0002",
-      "criterion_id": "G09:D1:0002",
-      "dimension": "D1",
-      "stable_refs": [
-        "EV-WP02-MOTION-0030",
-        "src/layouts/Layout.astro:theme-init"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S1/raw/capture-G09_D1_0002.json",
-      "line_range": "",
-      "expected": "{\"data_theme_unchanged\": true, \"no_flash_ms\": 100}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0002 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S1/raw/probe-G09_D1_0002.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S1-0003",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D1:0003",
-      "criterion_id": "G09:D1:0003",
-      "dimension": "D1",
-      "stable_refs": [
-        "F-29",
-        "astro.config.mjs:213-215"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S1/raw/capture-G09_D1_0003.json",
-      "line_range": "",
-      "expected": "{\"same_element_id\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0003 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S1/raw/probe-G09_D1_0003.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S1-0004",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D1:0004",
-      "criterion_id": "G09:D1:0004",
-      "dimension": "D1",
-      "stable_refs": [
-        "src/styles/main.css",
-        "EV-WP02-MOTION-0030"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S1/raw/capture-G09_D1_0004.json",
-      "line_range": "",
-      "expected": "{\"data_theme_unchanged\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0004 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S1/raw/probe-G09_D1_0004.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S1-0005",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D1:0005",
-      "criterion_id": "G09:D1:0005",
-      "dimension": "D1",
-      "stable_refs": [
-        "#left-sidebar-dynamic container",
-        "F-29"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S1/raw/capture-G09_D1_0005.json",
-      "line_range": "",
-      "expected": "{\"same_element_id\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0005 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S1/raw/probe-G09_D1_0005.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S1-0006",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D1:0006",
-      "criterion_id": "G09:D1:0006",
-      "dimension": "D1",
-      "stable_refs": [
-        "#wallpaper-wrapper persistence",
-        "src/layouts/MainGridLayout.astro"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S1/raw/capture-G09_D1_0006.json",
-      "line_range": "",
-      "expected": "{\"same_element_id\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0006 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S1/raw/probe-G09_D1_0006.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S1-0007",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D1:0007",
-      "criterion_id": "G09:D1:0007",
-      "dimension": "D1",
-      "stable_refs": [
-        "src/styles/transition.css:100-117",
-        "src/utils/swup-transitions.ts:26-58"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S1/raw/capture-G09_D1_0007.json",
-      "line_range": "",
-      "expected": "{\"same_element_id\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D1:0007 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S1/raw/probe-G09_D1_0007.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S2-0001",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D2:0001",
-      "criterion_id": "G09:D2:0001",
-      "dimension": "D2",
-      "stable_refs": [
-        "src/styles/transition.css:31-35",
-        "transition-swup theme false"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S2/raw/capture-G09_D2_0001.json",
-      "line_range": "",
-      "expected": "{\"seen_during_nav\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D2:0001 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S2/raw/probe-G09_D2_0001.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S2-0002",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D2:0002",
-      "criterion_id": "G09:D2:0002",
-      "dimension": "D2",
-      "stable_refs": [
-        "src/styles/transition.css:44-47"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S2/raw/capture-G09_D2_0002.json",
-      "line_range": "",
-      "expected": "{\"opacity_min\": 0.99, \"translate_y_px_max\": 4}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D2:0002 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S2/raw/probe-G09_D2_0002.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S2-0004",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D2:0004",
-      "criterion_id": "G09:D2:0004",
-      "dimension": "D2",
-      "stable_refs": [
-        "src/styles/transition.css:11-14"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S2/raw/capture-G09_D2_0004.json",
-      "line_range": "",
-      "expected": "{\"min_ms\": 110, \"max_ms\": 140}",
-      "observed": "duration_ms=0",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D2:0004 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S2/raw/probe-G09_D2_0004.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S2-0006",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D2:0006",
-      "criterion_id": "G09:D2:0006",
-      "dimension": "D2",
-      "stable_refs": [
-        "src/styles/transition.css:84-87"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S2/raw/capture-G09_D2_0006.json",
-      "line_range": "",
-      "expected": "{\"opacity_within_ms\": 200}",
-      "observed": "opacity=0",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D2:0006 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S2/raw/probe-G09_D2_0006.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S2-0009",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D3:0003",
-      "criterion_id": "G09:D3:0003",
-      "dimension": "D3",
-      "stable_refs": [
-        "src/utils/swup-transitions.ts:145-155"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S2/raw/capture-G09_D3_0003.json",
-      "line_range": "",
-      "expected": "{\"instant_scroll_at_visit_start\": false}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D3:0003 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S2/raw/probe-G09_D3_0003.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S3-0001",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D4:0001",
-      "criterion_id": "G09:D4:0001",
-      "dimension": "D4",
-      "stable_refs": [
-        "astro.config.mjs:229 animateHistoryBrowsing false"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S3/raw/capture-G09_D4_0001.json",
-      "line_range": "",
-      "expected": "{\"pathname_match_after_back\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D4:0001 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S3/raw/probe-G09_D4_0001.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S3-0004",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D4:0004",
-      "criterion_id": "G09:D4:0004",
-      "dimension": "D4",
-      "stable_refs": [
-        "src/utils/swup-transitions.ts:145-155 desktop branch"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S3/raw/capture-G09_D4_0004.json",
-      "line_range": "",
-      "expected": "{\"scroll_y_max\": 40}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D4:0004 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S3/raw/probe-G09_D4_0004.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S3-0005",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D4:0005",
-      "criterion_id": "G09:D4:0005",
-      "dimension": "D4",
-      "stable_refs": [
-        "G09:D4:0001"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S3/raw/capture-G09_D4_0005.json",
-      "line_range": "",
-      "expected": "{\"pathname_match_after_back\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D4:0005 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S3/raw/probe-G09_D4_0005.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S3-0007",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D4:0007",
-      "criterion_id": "G09:D4:0007",
-      "dimension": "D4",
-      "stable_refs": [
-        "history stack"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S3/raw/capture-G09_D4_0007.json",
-      "line_range": "",
-      "expected": "{\"pathname_match_after_forward\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D4:0007 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S3/raw/probe-G09_D4_0007.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S4-0002",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D5:0002",
-      "criterion_id": "G09:D5:0002",
-      "dimension": "D5",
-      "stable_refs": [
-        "src/components/features/Accessibility.spec.ts:196",
-        "TC:0061"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S4/raw/capture-G09_D5_0002.json",
-      "line_range": "",
-      "expected": "{\"opacity_min\": 0.95}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D5:0002 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S4/raw/probe-G09_D5_0002.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S4-0003",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D5:0003",
-      "criterion_id": "G09:D5:0003",
-      "dimension": "D5",
-      "stable_refs": [
-        "PR #113 OPEN at cutoff",
-        "B uses @swup/astro"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S4/raw/capture-G09_D5_0003.json",
-      "line_range": "",
-      "expected": "{\"count_zero_src_and_dist\": true}",
-      "observed": "unexpected VT references at B: {'startViewTransition': 0, 'view-transition': 1, '@view-transition': 0}",
-      "verdict": "FAIL",
-      "verification_type": "static",
-      "command": "",
-      "exit_code": null,
-      "raw_log_path": ""
-    },
-    {
-      "evidence_id": "EV-WP09-S4-0004",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D5:0004",
-      "criterion_id": "G09:D5:0004",
-      "dimension": "D5",
-      "stable_refs": [
-        "astro.config.mjs:205",
-        "src/styles/transition.css:56-63"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S4/raw/capture-G09_D5_0004.json",
-      "line_range": "",
-      "expected": "{\"present_on_container\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D5:0004 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S4/raw/probe-G09_D5_0004.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S4-0006",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D6:0002",
-      "criterion_id": "G09:D6:0002",
-      "dimension": "D6",
-      "stable_refs": [
-        "swup link selector default"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S4/raw/capture-G09_D6_0002.json",
-      "line_range": "",
-      "expected": "{\"pathname_changes\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D6:0002 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S4/raw/probe-G09_D6_0002.log"
-    },
-    {
-      "evidence_id": "EV-WP09-S4-0008",
-      "audit_wp": "REA-WP-09",
-      "audit_gate": "REA-G09",
-      "scenario_id": "G09:D6:0004",
-      "criterion_id": "G09:D6:0004",
-      "dimension": "D6",
-      "stable_refs": [
-        "G09:D6:0001"
-      ],
-      "source_repository": "Skyline-Gazer/Suntory",
-      "source_commit": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
-      "baseline_firefly_sha": "5de25c40cf3778451107dd2508e869536dac27ad",
-      "evidence_path": "shards/S4/raw/capture-G09_D6_0004.json",
-      "line_range": "",
-      "expected": "{\"click_changes_path\": true}",
-      "observed": "{}",
-      "verdict": "FAIL",
-      "verification_type": "runtime-playwright",
-      "command": "node /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scripts/motion_probe.mjs http://127.0.0.1:4372/ G09:D6:0004 /home/ian/orca/workspaces/Suntory/rea-wp09-audit/docs/audit/retrospective-2026-12/wp-09/scenarios/expected-behavior.json",
-      "exit_code": 1,
-      "raw_log_path": "shards/S4/raw/probe-G09_D6_0004.log"
+      "scenario_id": "G09:D4:0003",
+      "evidence_id": "EV-WP09-R3-D4-0003",
+      "verdict": "UNVERIFIED",
+      "repair_scope": "F-66 navigation and motion",
+      "severity": "requires independent triage"
     }
-  ]
+  ],
+  "artifacts": {
+    "evidence.jsonl": "414daa837324a59a7614aa8f410b606d64a3b13e9f1bc84ae6dbed24e80deb7f",
+    "report.md": "a7445283df4718b0c86ae276dbcfabc7822f6f35d1608d345a5a86218248f4a0",
+    "scenarios/r3/delta-register.jsonl": "e8d86019c772b6f894928949355b0de447961b98262ff12b70fb7713f420f466",
+    "scenarios/r3/exclusions.jsonl": "dc7c2d5f323bb854d86f598ecedd116a8fbed163a10ec24141a84831ed05c5bb",
+    "scenarios/r3/expected-behavior.json": "0703137bfb5c00102422d48fac8b35309ad07d94024ca9d46e64f674925f71a2",
+    "scenarios/r3/retry-plan.json": "9a38165cd6abdb3aef78c4e4bcb95fdde4dfdc2bba18994762fba3975f6e835f",
+    "scenarios/r3/retry-register.jsonl": "dc656baced9c91423bab296fe4f4a3d2b9de216284e41dc7352a10647a38a75d",
+    "scenarios/r3/scenario-register.jsonl": "cd183e5849fdbbcf649325e93c1731b1624af2743a32196537caf46b8bf6c760",
+    "scenarios/r3/shard-contract.json": "3fb99b521c9304914432ded1e99d3f8aaa0bdfb5f5782163c2487f30d6b6a011",
+    "scripts/capture_r3.py": "c456c9387e23c3156f7738e16d3fecb3f15e36f8e1926986f133b3fad5b12235",
+    "scripts/controls_r3.py": "aac55e20bb40f002ee993aa7ba9c7e1cb21b7b327c29e8d3ca09555162a0aee7",
+    "scripts/finish.py": "929e829002ba55b21487fb55900519418ad7dc84b161cb5ff7980c6a1bfeb5e8",
+    "scripts/freeze_r3.py": "2dc0a6e474df372c65a7a2b7ee9d749dee67bd74831b89a4bc7d6b813344eb96",
+    "scripts/freeze_scenarios.py": "dbc2ddac7712a3b0b479c1bfa82249e87491fe2df7550911dbbf647bbd913c05",
+    "scripts/generate_r3.py": "8fc3dac7e5313c815c7d50cf3650f78f84a574f3f29014588555268ae597a102",
+    "scripts/git_evidence.py": "9cb8457293cdb370ed3870c6d209fe8ba979b19f1544be00f3386c1a549f384d",
+    "scripts/merge_shards.py": "01f8e001fd68ece4e584cd5a15ab2e28534a6d5183825b2ea2ca0d702c90ee18",
+    "scripts/motion_probe.mjs": "d5888c9d1b4a0960136317471b33ea21b5f6dc40668f4efa20b56c427ef37418",
+    "scripts/motion_runtime.py": "31710a206a20c90087ff9a2866bd171170f9551fe48cf627cee88b4ab4ae2c98",
+    "scripts/probe_checkpoint_controls.py": "5430ffe7937797899c3fcc9b2896e06fd9f0a6f17fb9d4a5223395d274b6dd43",
+    "scripts/r3_browser.mjs": "e0e78576ea13036edbf60e17aee0d180c1bf1676e5346244c0c98c5ab723c882",
+    "scripts/record_blocked_rerun.py": "e0f2a9e11053e5a3fed249146ffe582e91c8f61b845dcbc364aa4dae12d5687d",
+    "scripts/run_controls.py": "e07e550c4043254cc77bb36183a735c91ad629e8de4feafe4d9fc86b16fd833f",
+    "scripts/run_shard.py": "57eea270600ebefc6f36552a878fa17d75e0f4f7bb9417d66bc1ca7f40caf9c9",
+    "scripts/validate_handoff.py": "0c9903fc974f456bfaa1a74c6e1cfcab2e8bfc5d0d83e9456c27b6b31c6ab4b2",
+    "scripts/validate_r3.py": "272999f71f770ae2696939c315ef934582f304510e8c607ae55d60feb0268a59",
+    "scripts/verdicts_reproduce.py": "b9771f858821423d9a54fba1288b535789adfa446412b2a7b5013a69f80d6c6b",
+    "scripts/wp09_config.py": "700255d9a53062af3ac096e9a573fcd7a76e37c757f219d9e3fb49cf4eb79aee",
+    "scripts/write_handoff_commit.py": "2a256839acc5a25e4eb770b70727111f49c5e9c080bf2b46fdf24119d9983746",
+    "shards/r3/S1/raw/G09_D1_0001-baseline.json": "864337ee54eabf0f7b6fcc30010cab6bc2b78b6cad4d92d79d7d0f41ee225540",
+    "shards/r3/S1/raw/G09_D1_0001-baseline.log": "9544b85130ebcf49831a58c75ea7c1fe660cdc5252e84ff4f4b7e4d03ae59a12",
+    "shards/r3/S1/raw/G09_D1_0001-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0001-candidate.json": "fa4c4e66a0f9330efcbab5cb80964fec5b147ffbd38081d908b1ce4545bf7633",
+    "shards/r3/S1/raw/G09_D1_0001-candidate.log": "7db6509401a488d00a97cc5a13b155ecdfc15885265f74a44a122dc901b6eaea",
+    "shards/r3/S1/raw/G09_D1_0001-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0002-baseline.json": "8b8451da1a3cf4f60ca7b2aef95ed9bf6eef9a63ee8f337194a998b06951ed55",
+    "shards/r3/S1/raw/G09_D1_0002-baseline.log": "df90807223434f81e48c2d93940667b5f1b59160cb10649865a4794f26f183ee",
+    "shards/r3/S1/raw/G09_D1_0002-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0002-candidate.json": "44f92a7e469841c843e53de22598f26987cb7d687ecb80bb6801041928a6634b",
+    "shards/r3/S1/raw/G09_D1_0002-candidate.log": "75f089d2feed113828c4ae8acabc8e93ca32509b438f32fc26485fa18ba9d487",
+    "shards/r3/S1/raw/G09_D1_0002-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0003-baseline.json": "55143a353addb4378c3b15a74d2bc53b78e9bce584c914affcb9de94a82929e4",
+    "shards/r3/S1/raw/G09_D1_0003-baseline.log": "c44acf3f61fc2faf68fc63bfb65a3de34f0e074b77e81c09e73867fc71f1f0a7",
+    "shards/r3/S1/raw/G09_D1_0003-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0003-candidate.json": "8ec11dab7d10480ed61bed83402aacbfd47ec8e5c9567235cb657302274f22b4",
+    "shards/r3/S1/raw/G09_D1_0003-candidate.log": "5738a267514e1db7e175465a0f1c8afef451bd6e36bfbf57c025af9c5ae210e7",
+    "shards/r3/S1/raw/G09_D1_0003-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0004-baseline.json": "09809471ee963f80c2f1ce78e0abefb6c19fbebe7f0129aa38bf6497004c3853",
+    "shards/r3/S1/raw/G09_D1_0004-baseline.log": "bfbdfdeacd4757d7da362d28629eaeecc4e769a202889e0f5e8b1f60a58955d3",
+    "shards/r3/S1/raw/G09_D1_0004-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0004-candidate.json": "d68421c5cc56b99a647867da24a77098ac6a99251eaac753d0270cc8317bb865",
+    "shards/r3/S1/raw/G09_D1_0004-candidate.log": "56780924e76d63f684f85bffe147d29140aecb63e8e72dba93095534c40f7024",
+    "shards/r3/S1/raw/G09_D1_0004-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0005-baseline.json": "3cd8e3bea1784e8747bf8fa4b875570b0d1040991604acb9915840cb355cc41f",
+    "shards/r3/S1/raw/G09_D1_0005-baseline.log": "48ed6f2634b381dee6a01e2b2bcff96a9c367dab65d3ae74c1896143d3ddc0f9",
+    "shards/r3/S1/raw/G09_D1_0005-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0005-candidate.json": "9e0c9af97a57f795b42c83d149434c4db6aaffa1eaa9745f59323790044dcd34",
+    "shards/r3/S1/raw/G09_D1_0005-candidate.log": "0926d9da2567a38485e6cad034c01dbec2612d35e2f8c07228348aa1faae2c10",
+    "shards/r3/S1/raw/G09_D1_0005-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0006-baseline.json": "21757ff3e449ad7642f226611ddee5c937280fe4308246b9685f02d1957f474e",
+    "shards/r3/S1/raw/G09_D1_0006-baseline.log": "4c954de1f67de1eb24a34f83ce13f281b57cbdcb33a6e8e46a5a90519420e04a",
+    "shards/r3/S1/raw/G09_D1_0006-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0006-candidate.json": "4b1120137cc4811303a85f6e1712d425b55ae571eb05301e32a402877ef32a5e",
+    "shards/r3/S1/raw/G09_D1_0006-candidate.log": "6411de0b5095b78179a50e786fd866ccbbb98787a718e934e59b0092d1f134b5",
+    "shards/r3/S1/raw/G09_D1_0006-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0007-baseline.json": "e7794ba0859c24bd733b7fb601603330491efd2d5fbe78f85f3173b4dc0420b3",
+    "shards/r3/S1/raw/G09_D1_0007-baseline.log": "1227269954c63248bd9daae2b5fe9bc5f6cb56290caf8b424a99fb4b2a868576",
+    "shards/r3/S1/raw/G09_D1_0007-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0007-candidate.json": "90d0d8888cfe79b667e523cfb27d559c222ac062dbf7eb9a729197416e90b30c",
+    "shards/r3/S1/raw/G09_D1_0007-candidate.log": "64f99fa549c5ed57e0b423c25512cb9ea69b2c382436cef7ecda4240552d905f",
+    "shards/r3/S1/raw/G09_D1_0007-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S1/raw/G09_D1_0008-baseline.json": "7d68af30a7a928d555b8aba6fe6db77c31c513bff4b8f49b46a233e471d90f0b",
+    "shards/r3/S1/raw/G09_D1_0008-candidate.json": "910d71b479f06bbccd16184e2cbbf9654bebb834fb2d93c1d684ae9afcf252c1",
+    "shards/r3/S1/shard-evidence.jsonl": "83d806f699f3785823cf0466e04cdc6c691a240ef9ee7a92607ac125bcccf768",
+    "shards/r3/S1/shard-manifest.json": "05bbbaac2ec25755df7e5a736ce1bfc69d064cb39709c499790417fd577c65b7",
+    "shards/r3/S1/shard-matrix.tsv": "1be4262eb2f5e95efa2fe239fbb784678d306c6ef32412f69cbb3aaff980bf85",
+    "shards/r3/S2/raw/G09_D2_0001-baseline.json": "bb9dc178a852db7b4459c868ebad6735c458aad496928a62d4285b69c16415fa",
+    "shards/r3/S2/raw/G09_D2_0001-baseline.log": "fa77c78487d2e563adc35b27e790c784b0b4918c1773c7ec80d40b5f0b89be6f",
+    "shards/r3/S2/raw/G09_D2_0001-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0001-candidate.json": "3951f8485d3602ad4b7fa2427b337f443331c9de52b0b9583709cccfe37b6a77",
+    "shards/r3/S2/raw/G09_D2_0001-candidate.log": "5c5808595cf086f744542393834f692d1c150b7c0a849bb2145ede70bd8a7ea6",
+    "shards/r3/S2/raw/G09_D2_0001-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0002-baseline.json": "ffb5d02dce0959b7b9f7fb7a18a17f77eb970f79fff41611c2980a22514db22e",
+    "shards/r3/S2/raw/G09_D2_0002-baseline.log": "e0ea140765a191b0142586e5437378fd84f38e057b34e7bfba177c70f99cea77",
+    "shards/r3/S2/raw/G09_D2_0002-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0002-candidate.json": "91bbce55370758e01beb52079525e5cc32ed63b4ce6b560e5e72b7f9efcd7509",
+    "shards/r3/S2/raw/G09_D2_0002-candidate.log": "323ef16cfa7e7b2669e1c41c71002ec93560e3886fdc97bf8e1ea62c061499f5",
+    "shards/r3/S2/raw/G09_D2_0002-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0003-baseline.json": "344495e55074cbc1274a33fe37cabec95575d63ce9f81f9f2d1c3d823eea1fed",
+    "shards/r3/S2/raw/G09_D2_0003-baseline.log": "55e8527a4c85942a86065568ee34ef37b368f6d600c013a2f07d012d2c908815",
+    "shards/r3/S2/raw/G09_D2_0003-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0003-candidate.json": "746f592bc10bbb1528190423887b10a30c1d2e445e462dc31f7c0638a0864566",
+    "shards/r3/S2/raw/G09_D2_0003-candidate.log": "7c294672aebf0388f2f8716a2b07fe28b97bf3de93f78f965b24b2076f55f875",
+    "shards/r3/S2/raw/G09_D2_0003-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0004-baseline.json": "0bd4681053dd0b806816f792cec45abed4cbe35f6e93306b517206f938689944",
+    "shards/r3/S2/raw/G09_D2_0004-baseline.log": "f20f53a145b7c42197fcf84af503997bfbe8dd0f3919c7d532b40c677aca0b0d",
+    "shards/r3/S2/raw/G09_D2_0004-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0004-candidate.json": "be6f8af6c0b2b83b9d27db1b70c75d01833698514abfe9ba06a1a4ba53269147",
+    "shards/r3/S2/raw/G09_D2_0004-candidate.log": "e8ef9cd15fdf87e1ecf5ed68e37a20a8b3643373ebb477dc83ab30fee6c3a00b",
+    "shards/r3/S2/raw/G09_D2_0004-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0005-baseline.json": "93f872de1a0962827bb9eb17b699b628edba5c785177f6f84af3eabd43cbdbba",
+    "shards/r3/S2/raw/G09_D2_0005-baseline.log": "9783f2641df85e25dfaed3dd4c4dfd1dc0ad4349c065821a96a5405a8948b4b0",
+    "shards/r3/S2/raw/G09_D2_0005-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0005-candidate.json": "1f22f7deb7b3a947307859e14f268012a20de5f2931e5b1079a0c8a65f5cc9a7",
+    "shards/r3/S2/raw/G09_D2_0005-candidate.log": "c2138fa189e8dcb95d872efd6b9a987f44cf37c2d3fdd785edf9fa6713a08671",
+    "shards/r3/S2/raw/G09_D2_0005-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0006-baseline.json": "bea964a7bd54852225cc4c1665b8fc9fa837443b0717612b40210ff98ccf8649",
+    "shards/r3/S2/raw/G09_D2_0006-baseline.log": "c79309e332155e4ef769c9fe3a15d363b76ff902bfe07c484aaa52edc0fd5f10",
+    "shards/r3/S2/raw/G09_D2_0006-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D2_0006-candidate.json": "bac2d7dc752306197eb8b4c464fe98cdfff1573bdd66eb9018beb978b7957a16",
+    "shards/r3/S2/raw/G09_D2_0006-candidate.log": "75dec0fab0bd89ecdb62f337a3ed642364e89ca37c3db96838c39de7e62b8880",
+    "shards/r3/S2/raw/G09_D2_0006-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D3_0001-baseline.json": "a2d9ae87ea33879beabcf993781db9d85945f121641d7a3053394fd8199807b0",
+    "shards/r3/S2/raw/G09_D3_0001-baseline.log": "91c9c78d2b404bf8e30d38abb543c90aa24b91c1b4ea818aeef4f4fbbec79170",
+    "shards/r3/S2/raw/G09_D3_0001-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D3_0001-candidate.json": "c27c378773fab068a05b0826df7303e6b04e077613ac4cd0854002213d4d970c",
+    "shards/r3/S2/raw/G09_D3_0001-candidate.log": "2ad6467027a6ebfc4dc7c0699f1d30ba9e0f945af01deae1d05f1280548b8cc2",
+    "shards/r3/S2/raw/G09_D3_0001-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D3_0002-baseline.json": "6a35dcd94351393ceba9243d0e3505b843af749df718b6c7bfb741bf516bd7c8",
+    "shards/r3/S2/raw/G09_D3_0002-baseline.log": "ffa63c3c7f32d823ef27dc3837cbc1e5432a59f4b320dee7d7d5b19ae6f066c7",
+    "shards/r3/S2/raw/G09_D3_0002-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D3_0002-candidate.json": "31ffbbac032f361c24839981e289a79e755ea65dd84ac2799d543a4516411959",
+    "shards/r3/S2/raw/G09_D3_0002-candidate.log": "250b88c2dde51369116fb16955a6d80b9d9992129d44c1ca559fe49ef616ccfc",
+    "shards/r3/S2/raw/G09_D3_0002-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D3_0003-baseline.json": "3ae338b4fa0afb8ece30047a7e50ee348bb8206ec29b82956f862abe503fd1b1",
+    "shards/r3/S2/raw/G09_D3_0003-baseline.log": "c17100b379967230dcd0a9cfb3df18c720bb9ea544212c92a366fd26f19d62d3",
+    "shards/r3/S2/raw/G09_D3_0003-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D3_0003-candidate.json": "e0e3ea129dc6617a5f580e504afe048b3ba60a05872418a0d1ae7401fba0169c",
+    "shards/r3/S2/raw/G09_D3_0003-candidate.log": "285ce1f2cd3a4c6d497532806f913c04c1e51ec554f24e5000dad030efbf0bc4",
+    "shards/r3/S2/raw/G09_D3_0003-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D3_0004-baseline.json": "e7549ebb0363d2860151f4e5084df704e6bccf6a70eafe8b3aea18d106932799",
+    "shards/r3/S2/raw/G09_D3_0004-baseline.log": "d30af45235f7a4c496a21d6f05fcfab733a41bf076ce46a1b74f3570ddccb57e",
+    "shards/r3/S2/raw/G09_D3_0004-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/raw/G09_D3_0004-candidate.json": "0c45a962b370d9ad824fbb4e3e342719c84934d2980181318cdd1bf1310e50d1",
+    "shards/r3/S2/raw/G09_D3_0004-candidate.log": "7c382439ea072bd93fe6309355c6a2db9fe9befcfaad8aa7a32a5583123b1d9a",
+    "shards/r3/S2/raw/G09_D3_0004-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S2/shard-evidence.jsonl": "31172dc5400dc8bd98f3bfb791dae6ee11a2def3df4da9f7f9d719873aed15d5",
+    "shards/r3/S2/shard-manifest.json": "67a65825d3ee4e2a5c7a0f1fc820f076f0a2cb0412c755253cef379d7f3b60dd",
+    "shards/r3/S2/shard-matrix.tsv": "d31881788bd134e54b8b4c015a4b8a4ac9eaf97ba4cad73542028016867c4bc6",
+    "shards/r3/S3/raw/G09_D4_0001-baseline.json": "19530fd3129575efe11c1f4f082c2de42efc1a20ae2007b565932a2eff49a761",
+    "shards/r3/S3/raw/G09_D4_0001-baseline.log": "600a373c19699d37081deee23c261156737ded9814f0ccf37aae2eab6e629201",
+    "shards/r3/S3/raw/G09_D4_0001-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0001-candidate.json": "457f55b136b20bdc51d16635345aa28582c87368b2f69bf6abbd567ee58b2b78",
+    "shards/r3/S3/raw/G09_D4_0001-candidate.log": "52d266388d69746b904266750c49bd539fb7596fe29632b7e935a094bd4c1877",
+    "shards/r3/S3/raw/G09_D4_0001-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0002-baseline.json": "1924fb5ea3ee759baf3206bc70bc16f3d3cf0a1a1a2d36c69bfc1a89dd7e5340",
+    "shards/r3/S3/raw/G09_D4_0002-baseline.log": "37b5e6eec92c82a008abd403445685169c18d97e886171e962550161c469dfff",
+    "shards/r3/S3/raw/G09_D4_0002-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0002-candidate.json": "dfd8b52036ab99db4226c4e3288c2b33fde512aed29d5f8a4bfc109343cbf548",
+    "shards/r3/S3/raw/G09_D4_0002-candidate.log": "904ad45bf59c0e357d7e23f2b6311a461f737bda0e5f94756854b254f03e02e2",
+    "shards/r3/S3/raw/G09_D4_0002-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0003-baseline.json": "6e35ad4708a3980cb59d44f062a2e21530b4706b5c0ce8f41e20d998c6da06a0",
+    "shards/r3/S3/raw/G09_D4_0003-baseline.log": "59d1398891bce7d305a80148d6f7283ab1c9c25e536a6d01076a89d8b67cfb32",
+    "shards/r3/S3/raw/G09_D4_0003-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0003-candidate.json": "abb0c760bf936764bfe5c2c851517548ba4ffe9992523857e2cbfa1854d705f0",
+    "shards/r3/S3/raw/G09_D4_0003-candidate.log": "8d7a2df28b852d7866089eff2fc4101b6b7118b3bb4708b9201656d62d97b7a8",
+    "shards/r3/S3/raw/G09_D4_0003-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0004-baseline.json": "746c66a5f3a64d5968c026454c9de4ad4476685ad47b3fb9f06f711153883992",
+    "shards/r3/S3/raw/G09_D4_0004-baseline.log": "19576654a5eab014fc475d9b78f5c592457274b72c2dfa05f304036ca3b1dbe7",
+    "shards/r3/S3/raw/G09_D4_0004-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0004-candidate.json": "ea18bd16972a61d70d16a2328e3afb70baac9a302bcfa6ac7029079e0b7a19ac",
+    "shards/r3/S3/raw/G09_D4_0004-candidate.log": "df4e2f662a19356f1bdf2c00aafb1efdca1c27db26b52d67c62106cb35bb0e0f",
+    "shards/r3/S3/raw/G09_D4_0004-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0005-baseline.json": "88327e0df77a5e972ce7e8bdc251926c1b9cd07d98f448c0aee3acd0d23b0b6d",
+    "shards/r3/S3/raw/G09_D4_0005-baseline.log": "90154c3e18cdb0b72dccd6defb532ff39e512bfa7201c176e73c67b2cc017282",
+    "shards/r3/S3/raw/G09_D4_0005-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0005-candidate.json": "9e33eb4bdc35090d5dae5d5665868eeaa855b936bb26a593f42400c237ceb321",
+    "shards/r3/S3/raw/G09_D4_0005-candidate.log": "da85788626eb997f006b0bca36a4f3be5f9577fc3e82ba8307baa821ef32cf71",
+    "shards/r3/S3/raw/G09_D4_0005-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0006-baseline.json": "857ebaba659acc9d1e44413b2108ab4fd88833d1aea9c672eb10b35c608b6ded",
+    "shards/r3/S3/raw/G09_D4_0006-baseline.log": "8b7322c13a9aa15984b4dfec0e1f96f769c50384fcb9ed18c63ad46730e05a7a",
+    "shards/r3/S3/raw/G09_D4_0006-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0006-candidate.json": "4ebb538d1c0c81ae3823afd051308f1d75637181abe6904d1f385dc0ece3123a",
+    "shards/r3/S3/raw/G09_D4_0006-candidate.log": "20b14900417f79ad9299104d02531435cd5254227f66663df505f13e9cac034c",
+    "shards/r3/S3/raw/G09_D4_0006-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0007-baseline.json": "a41eac213833325f176167b507ccca1314aae991c702aea57bb9999156987938",
+    "shards/r3/S3/raw/G09_D4_0007-baseline.log": "5b02c9ba01ede8913cec01bdc4b8ff06f1c2b7de336aa4a5db676173863b8237",
+    "shards/r3/S3/raw/G09_D4_0007-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0007-candidate.json": "d5e2def1cada8838495afb2dc5db6007d45062b1415a17406d09ad25d1a0fc04",
+    "shards/r3/S3/raw/G09_D4_0007-candidate.log": "4e2b6eb8f43dc3715e0f4324ed4b4e776cd3583f503b4ab75219beba73d7c8d4",
+    "shards/r3/S3/raw/G09_D4_0007-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0008-baseline.json": "0326b777e7c3c9b0aa986263ab038cd4c7e2129b49d3771d28479ff4f42bad14",
+    "shards/r3/S3/raw/G09_D4_0008-baseline.log": "462c01a621445de8ef2f7aef416184b00e774d6ea68efe187aea86769685328d",
+    "shards/r3/S3/raw/G09_D4_0008-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/raw/G09_D4_0008-candidate.json": "b560a163fb4541f566e7212aeeacb85b0afbeb9fc43c28fa73e0277e90578300",
+    "shards/r3/S3/raw/G09_D4_0008-candidate.log": "98da3537552bfe2ad78acc85e21d17bdf365288edb31543715b9594c8881e62e",
+    "shards/r3/S3/raw/G09_D4_0008-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S3/shard-evidence.jsonl": "4a0707440b408338abec402ccd38ca8592fc19eb068b3edb39ec32246579faef",
+    "shards/r3/S3/shard-manifest.json": "9f2daa66ed169ef8bca646b906aadb3c9722c23796f6c3d89af4bf8de6bde0d3",
+    "shards/r3/S3/shard-matrix.tsv": "425da6fb5fd17fdcea148db78239e498ec79ee02633881a8678c8345546e8f47",
+    "shards/r3/S4/raw/G09_D5_0001-baseline.json": "81bcf63ffb239004783063c1a70ed95f21ab3b4ee003cf8b97317df209cc6da4",
+    "shards/r3/S4/raw/G09_D5_0001-baseline.log": "132a8cf8a699f7d5e23ab1397091b4722dcf4b7659ebb8cd2e1269ec2be79fd1",
+    "shards/r3/S4/raw/G09_D5_0001-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D5_0001-candidate.json": "967a7428180bf2fe3d770c24a68fa81539db916c3aa51dc1efe4cc0e9b22a53b",
+    "shards/r3/S4/raw/G09_D5_0001-candidate.log": "1ade4735c7caa48326225a2c9837a7f1a569152558eb2baea5cbbee00bd13009",
+    "shards/r3/S4/raw/G09_D5_0001-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D5_0002-baseline.json": "d41f1a294303f25bb695c4ea8f96b1a25ffecd96ab38e97e609e3672d26847a9",
+    "shards/r3/S4/raw/G09_D5_0002-baseline.log": "262ed4804f6f33c683857f8d7fc1c55f5e7b74f9f83ba669cca9b94fe9827d09",
+    "shards/r3/S4/raw/G09_D5_0002-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D5_0002-candidate.json": "fc2ae36850f1b3abfe17b2c70988ab50ed2484362c917aa61af434c4a3bb6e72",
+    "shards/r3/S4/raw/G09_D5_0002-candidate.log": "781dd9e6d519a7ed47f60dc187eda04a37a2b349e2f65a24c86fa0ebcbc16887",
+    "shards/r3/S4/raw/G09_D5_0002-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D5_0003-baseline.json": "aa0b9745a7059369edcef73ea6da5c74b2f837a1c5a1e6bf3cac84c070bd8284",
+    "shards/r3/S4/raw/G09_D5_0003-baseline.log": "7c80abbe90af0c2dbd8a30cfd8ed95698d330b074c16a64aeb35e3d37004d32f",
+    "shards/r3/S4/raw/G09_D5_0003-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D5_0003-candidate.json": "17b740772d8e299a0fa507c2b0d6743da53b561824c3baa5ebc66be629aeaf65",
+    "shards/r3/S4/raw/G09_D5_0003-candidate.log": "9298311791457aa3a28405b63328f043ca0033174c037919f8fb0b3690232d2b",
+    "shards/r3/S4/raw/G09_D5_0003-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D5_0004-baseline.json": "52d00ab297d1f0ace9ecb9ae2c8966df77bf111dc6190974f8fa8fa0f569ae91",
+    "shards/r3/S4/raw/G09_D5_0004-baseline.log": "05ac7e4cad9bed8d5b445e6ffb5b2f831f8dc23d72d56733426ffb37c0b0656d",
+    "shards/r3/S4/raw/G09_D5_0004-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D5_0004-candidate.json": "e39465f4fcc7d252ca6dc4642e73d78e4ad6ec753a25bd191f224a1b27c3c710",
+    "shards/r3/S4/raw/G09_D5_0004-candidate.log": "5818b03cf741a5530c7caf72f6efebb7a99f88c5958d5eaf6b7f0b2bc33cd9fa",
+    "shards/r3/S4/raw/G09_D5_0004-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D6_0001-baseline.json": "495a0e90e7da894342ab137e16c7c8c654af1a8139c796b4487ec5e7d4a2adc9",
+    "shards/r3/S4/raw/G09_D6_0001-baseline.log": "e4fae11485d771187b6d356e3650d622f1a5b596a1b5b230e6fcd8934af60997",
+    "shards/r3/S4/raw/G09_D6_0001-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D6_0001-candidate.json": "a34a7452820878c5f7a4b71d0cd8c0b4b192d1eb221f4fc8ef82d14fa5f1fa43",
+    "shards/r3/S4/raw/G09_D6_0001-candidate.log": "1cf6149c9fd40cc72152951f33b88a5b46c7a78176bba8e8064dd34b5717adaa",
+    "shards/r3/S4/raw/G09_D6_0001-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D6_0002-baseline.json": "6de0671ab0c19a757f0133ae9012d4efeab264cc12ed6962b9a57434e8055c52",
+    "shards/r3/S4/raw/G09_D6_0002-baseline.log": "5439ad92b35bc58420dc161370de0fc9e264e96b9dadc1869401ebbea2908450",
+    "shards/r3/S4/raw/G09_D6_0002-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D6_0002-candidate.json": "793e3f4f699e34ad024cbbbb69c14fb45a51054610652a207eaa9683d08e8202",
+    "shards/r3/S4/raw/G09_D6_0002-candidate.log": "888dd45d4b6169075563c79bf37f9239103c8797b0e4e1094d763aa24c13b9a9",
+    "shards/r3/S4/raw/G09_D6_0002-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D6_0003-baseline.json": "9233d18a87f419f41ee896a4fd47f044365ee86dd62950e72a76aac65f523c61",
+    "shards/r3/S4/raw/G09_D6_0003-baseline.log": "03e2f57ae52b7c2e30acfd833842c06135cd00e7de0aa119fafd263e65f00744",
+    "shards/r3/S4/raw/G09_D6_0003-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D6_0003-candidate.json": "f5b5e0e95dbc6a469e941509205f15736cbda6a82c050ff7f0cfb5dd182bb5a8",
+    "shards/r3/S4/raw/G09_D6_0003-candidate.log": "ab53bdc8ea431f01bf8df6c80a57cfac26679e67baee5c93cfac0f56fa45a739",
+    "shards/r3/S4/raw/G09_D6_0003-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D6_0004-baseline.json": "61016ee5c2bcde50758e83b43647308049c228dbd68889cb5f4972460da8c7ca",
+    "shards/r3/S4/raw/G09_D6_0004-baseline.log": "8e993e9f4004fbf491b751abbc131c6bdca599278331d3c42ccc6ba16cc5d2f7",
+    "shards/r3/S4/raw/G09_D6_0004-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/raw/G09_D6_0004-candidate.json": "d088a442ade3a7d8344165d03a17fd642decbeed7126f6b3a1b694f6eb902612",
+    "shards/r3/S4/raw/G09_D6_0004-candidate.log": "0c5514b6b1544cc2a077cdd3089f64013b0c4d03f23b4a6750a8c1e5a568e939",
+    "shards/r3/S4/raw/G09_D6_0004-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/S4/shard-evidence.jsonl": "35ee630ed94b60e9051b45636a37a206e59017305ab6a3d3177830c376470875",
+    "shards/r3/S4/shard-manifest.json": "881285f83bf5e709b88ebc61fb0f59078c82dd852d61d125cb3f41765e0add9c",
+    "shards/r3/S4/shard-matrix.tsv": "3ce339057fe6a92061be2c453546de04f672ab89f64f327e126578b84883aaad",
+    "shards/r3/build-candidate.log": "d1329aa8d2ab2b3047daad4761933d35a3bebc325765e437a173468cd46a345e",
+    "shards/r3/capture-receipt.json": "28659b6717aba7483a0fddfa701ac83f0c34d23f90aa79d794514fd7eb49d3d5",
+    "shards/r3/install-candidate.log": "69cc868f967862cb44b51d36d78fbff30ecf38042298170ec8c46693a3c30aab",
+    "shards/r3/retry/S2/raw/G09_D2_0005-baseline.json": "5762671f06ef3d4f3cda4ae8402c1c722f3b42a09dd1ba2a34644ccf3bb6bd59",
+    "shards/r3/retry/S2/raw/G09_D2_0005-baseline.log": "2399597915de5f1f09050520a5495b7266351fff8f9013e2faef9fef22a38f07",
+    "shards/r3/retry/S2/raw/G09_D2_0005-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/retry/S2/raw/G09_D2_0005-candidate.json": "b06d58b1276aa002406f101d51b35e270cfb02b163f595c6d121402f11a10a3d",
+    "shards/r3/retry/S2/raw/G09_D2_0005-candidate.log": "9461185063b440783b5294b8ebc82f0748990f9d37c90c47420e28d11e6675c3",
+    "shards/r3/retry/S2/raw/G09_D2_0005-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/retry/S2/raw/G09_D3_0001-baseline.json": "cb6c86d881b67bcdd6de77b19ff4a390aa733547a0f99389f397079c64355ede",
+    "shards/r3/retry/S2/raw/G09_D3_0001-baseline.log": "488e415b755bf38bd06424d1af4147c8b967d373398762e52327664ded58c39e",
+    "shards/r3/retry/S2/raw/G09_D3_0001-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/retry/S2/raw/G09_D3_0001-candidate.json": "b4cd9263801a1fa19b8b9857b56546c4d8827f1af466149905bfc473a24ff2e9",
+    "shards/r3/retry/S2/raw/G09_D3_0001-candidate.log": "29453e01bab71f7d52ac85130b8b164180cdd5a9302b2ba4a06c18c83754fc9c",
+    "shards/r3/retry/S2/raw/G09_D3_0001-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/retry/S4/raw/G09_D5_0001-baseline.json": "2c4421674bb9121c77783c0347be63589c38960739932c2c48413be0dd6f3959",
+    "shards/r3/retry/S4/raw/G09_D5_0001-baseline.log": "09e1dd1ea3aecd5d520a13341942db138dc4cf70d99c06b624572eeb38593a41",
+    "shards/r3/retry/S4/raw/G09_D5_0001-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/retry/S4/raw/G09_D5_0001-candidate.json": "d6c2bed2b51dc2b089bdf5238c910cef58fec55efa935cfd2d84e7cd877ce516",
+    "shards/r3/retry/S4/raw/G09_D5_0001-candidate.log": "1ac5aed2a84868b5f63b441bc757f3ffcb50280ead73a1fb602a6026506c67bb",
+    "shards/r3/retry/S4/raw/G09_D5_0001-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/retry/S4/raw/G09_D6_0002-baseline.json": "7db88c468efc1171471cc6523dbb93f4f0d9e8579e9aed7088ffa38463b7613e",
+    "shards/r3/retry/S4/raw/G09_D6_0002-baseline.log": "6e7e64ad14d91312019415d88551e30496a51af64164e4d41bdeefa1059735bd",
+    "shards/r3/retry/S4/raw/G09_D6_0002-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/retry/S4/raw/G09_D6_0002-candidate.json": "bbc6535033355279030efff815a7274798c7afa8b38aee861e14047df70c4460",
+    "shards/r3/retry/S4/raw/G09_D6_0002-candidate.log": "7f5d9f826c43113ff4fbe6395ebedb40d14bb135dee7f13a62107302d96f5980",
+    "shards/r3/retry/S4/raw/G09_D6_0002-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/retry/S4/raw/G09_D6_0004-baseline.json": "d049d046c1c9dd9d881b15c1780909571eac5e996860ef0f7acd54d262d57539",
+    "shards/r3/retry/S4/raw/G09_D6_0004-baseline.log": "530ced066b76d15828da699d43022a492a04669166979f8e8b135a21a27a024e",
+    "shards/r3/retry/S4/raw/G09_D6_0004-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/retry/S4/raw/G09_D6_0004-candidate.json": "ad6a85dcc12d8b99262a9e887dbdf3b9f8095c7db6d07651e7ef83e2327f323a",
+    "shards/r3/retry/S4/raw/G09_D6_0004-candidate.log": "7c0f5fee20bc2019a835e6b23c0c519670ae5ea1a0c33bc5cf719d3f71930674",
+    "shards/r3/retry/S4/raw/G09_D6_0004-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shards/r3/retry/capture-receipt.json": "afba731af0f84628de38570267f67462c0f4bef43adf5a32e175e85e7fd5f1a0",
+    "shards/r3/retry/runner.log": "ef4bfe33cf7a14dfe4e769e4ada105caa379d66b3b27c629e85a1875cb97ff61",
+    "shards/r3/runner.log": "65a7a13f31292e85ddc144202dec2dec74bcb1bd034d5c8f4f71900ed5ff7715"
+  }
 }

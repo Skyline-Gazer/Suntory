@@ -100,7 +100,15 @@ def main() -> int:
 	ap.add_argument("--require-handoff", action="store_true")
 	ap.add_argument("--negative-control-coverage", action="store_true")
 	args = ap.parse_args()
-	res = validate(args.root, args.git_commit, require_handoff=args.require_handoff)
+	if os.path.isfile(os.path.join(args.root, "shards", "r3", "retry", "capture-receipt.json")):
+		from pathlib import Path
+		from validate_r3 import validate as validate_r3
+
+		if args.negative_control_coverage:
+			ap.error("use controls_r3.py to mutate the actual coverage matrix")
+		res = validate_r3(Path(args.root), args.git_commit, handoff=args.require_handoff)
+	else:
+		res = validate(args.root, args.git_commit, require_handoff=args.require_handoff)
 	if args.negative_control_coverage:
 		res["ok"] = False
 		fail(res, "negative_control_coverage", "injected missing scenario")
