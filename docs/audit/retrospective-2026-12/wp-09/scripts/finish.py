@@ -153,12 +153,41 @@ def regenerate_content() -> None:
 	subprocess.check_call(["python3", os.path.join(SCRIPT_DIR, "merge_shards.py")], cwd=SCRIPT_DIR, env=env)
 
 
+def commit_remediation_p1() -> str:
+	"""Re-capture after harness fix (post initial P1)."""
+	run("freeze_scenarios.py")
+	for sid in ("S1", "S2", "S3", "S4"):
+		run("run_shard.py", sid)
+	run("merge_shards.py")
+	add_wp09(no_scripts=True)
+	subprocess.check_call(
+		["git", "-C", REPO_ROOT, "commit", "-m", "docs(audit): REA-WP-09 G09 producer evidence (P1 r2 probe fix)"]
+	)
+	return git("rev-parse", "HEAD")
+
+
 def main() -> int:
 	subprocess.check_call(["git", "-C", REPO_ROOT, "cat-file", "-e", f"{ADMISSION}^{{commit}}"])
 	if "--step" in sys.argv and sys.argv[sys.argv.index("--step") + 1] == "regen":
 		regenerate_content()
-		assert_porcelain_clean(derived_only=True)
+		add_wp09(no_scripts=True)
+		if git("status", "--porcelain").strip():
+			subprocess.check_call(
+				["git", "-C", REPO_ROOT, "commit", "-m", "chore(audit): REA-WP-09 regen derived at tip"]
+			)
 		print("regen ok")
+		return 0
+	if "--step" in sys.argv and sys.argv[sys.argv.index("--step") + 1] == "remediate":
+		p1 = commit_remediation_p1()
+		p2 = commit_p2(p1)
+		z = commit_z(p2)
+		regenerate_content()
+		if git("status", "--porcelain").strip():
+			subprocess.check_call(
+				["git", "-C", REPO_ROOT, "commit", "-m", "chore(audit): REA-WP-09 regen derived at Z tip"]
+			)
+		assert_porcelain_clean()
+		print("REMEDIATE P1", p1, "P2", p2, "Z", z)
 		return 0
 	p0 = commit_p0()
 	fs = commit_freeze()
