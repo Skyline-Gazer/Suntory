@@ -2,71 +2,46 @@
 
 > Per-group validity against `dev` @ `c8b3c13495d969da621df49d4135c0ec080cb7b3`.
 
-## Sampling rules
+## Sampling (remediation r2)
 
-| Rule ID | Population | Sample | Method |
-| --- | --- | --- | --- |
-| SR-COMMIT-50 | R03G-WP05-COMMIT (1767 rows) | 50 keys | `hash(finding_id) mod 1767 < 50` — remainder `NOT_VERIFIED` |
-| SR-PATH-30 | R03G-WP05-PATH (262 rows) | 30 keys | same deterministic hash |
-| SR-WP06-WEAK | R03G-WP06-WEAKENED (12 rows) | 12 (full) | read `summary` disposition lines |
+SR-COMMIT-50 / SR-PATH-30 / SR-WP06-WEAK were **not executed** in round 1. Per GATE-R03 remediation, all
+**2,043** register rows that previously carried `group_validity=SAMPLED` are now `NOT_VERIFIED` (command:
+`python3 docs/reports/r03-remediation-r2-apply.py` → `sampled_to_not_verified 2043`).
 
-**No row marked `RESOLVED` without dev-tree or receipt evidence.**
+## Dev-tree spot checks (commands)
 
-## Group verdicts
+| Claim | Command | Result |
+| --- | --- | --- |
+| Swup absent on `dev` | `gh api repos/Skyline-Gazer/Suntory/git/trees/c8b3c134…?recursive=1 --jq '[.tree[].path\|select(test("swup";"i"))]\|length'` | `0` |
+| Swup absent in dependencies | `gh api repos/Skyline-Gazer/Suntory/contents/package.json?ref=c8b3c1349 \| base64 -d \| grep -i swup` | no output |
+| Demo `siteConfig` still present | `gh api …/siteConfig.ts?ref=c8b3c1349 \| base64 -d \| grep -E 'title\|subtitle\|site_url'` | `Firefly`, `Demo site`, `https://firefly.cuteleaf.cn` |
+| Router/a11y landmark work landed | `gh pr view 113 -R Skyline-Gazer/Suntory --json state` | `MERGED` (retired Swup, RH-28 landmarks) |
+| Feed identity WP-11A | `gh pr view 112 -R Skyline-Gazer/Suntory --json state` | `MERGED` |
+| Component a11y spec on `dev` | `gh api …/src/components/features/Accessibility.spec.ts?ref=c8b3c1349 --jq .path` | file exists; `tests/site/Accessibility.spec.ts` **not** present (404) |
+| DELETED EncryptedSurfaces anchor | `gh api …/git/trees/c8b3c134…?recursive=1 --jq 'map(select(test("EncryptedSurfaces")))'` | `[]` |
+
+**No row marked `RESOLVED` without dev-tree or frozen receipt evidence.** `ART:0013`, `TC:0081`–`TC:0083`
+cite `94cd3b0ce:…/wp-06/evidence.jsonl` plus absent `EncryptedSurfaces.spec.ts` on `dev@c8b3c134`.
+
+## Group verdicts (summary)
 
 | group_id | validity | notes |
 | --- | --- | --- |
-| `R03G-NOT-APPLICABLE` | `INVALID` | Index includes NOT_APPLICABLE rows for completeness; not open remediation. |
-| `R03G-NOT-APPLICABLE` | `INVALID` | Index includes NOT_APPLICABLE rows for completeness; not open remediation. |
-| `R03G-NOT-APPLICABLE` | `INVALID` | Index includes NOT_APPLICABLE rows for completeness; not open remediation. |
-| `R03G-OD09-NOT-COMP` | `ACCEPTED_LIMITATION` | Mechanical OD-09 authorized_difference / not comparable populations. |
-| `R03G-PRESERVED-UV` | `ACCEPTED_LIMITATION` | Inherited preservation row from upstream gate matrices. |
-| `R03G-WP01-FAIL-CI-HIST` | `ACCEPTED_LIMITATION` | Report §6: 20 FAIL rows are historical CI inventory (classification runs), not live product defects. |
-| `R03G-WP01-UNVERIFIED-LINEAGE` | `NOT_VERIFIED` | PR lineage UNVERIFIED rows; full replay against dev@ c8b3c134 disproportionate — gate receipt PASS_WITH_LIMITATIONS. |
-| `R03G-WP03-BLK` | `NOT_VERIFIED` | WP-03 attempt-02 handoff BLK items accepted in matrices; Stage-2 identity/feed policy tracked under L5-WP-11A. |
-| `R03G-WP03-ICR` | `NOT_VERIFIED` | ICR-OD decisions bind Stage-2 WPs 11A/11B/11C per SPEC-L5 §Wave 2. |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-OTHER` | `NOT_VERIFIED` | Residual WP-03 UNVERIFIED handoff rows (210 total population). |
-| `R03G-WP03-P2` | `ACCEPTED_LIMITATION` | Planning/candidate-surface deltas preserved UNVERIFIED at audit cutoff; not auto product defects. |
-| `R03G-WP03-RH` | `NOT_VERIFIED` | RH-28 landmark/a11y/router items map to L5-WP-11B contract. |
-| `R03G-WP03-SEC` | `NOT_VERIFIED` | SEC-R11 family already in L5-WP-01 scope. |
-| `R03G-WP05-COMMIT` | `SAMPLED` | Commit authority gap inventory (NON_WP_EDIT); sample rule SR-COMMIT-50. |
-| `R03G-WP05-CUMUL` | `NOT_VERIFIED` | Cumulative-effect inventory rows; audit bookkeeping not 1:1 product bugs. |
-| `R03G-WP05-L5` | `SAMPLED` | L5-IMPL rows tie to manifest WP-L5 entries; sample 2/2 keys against dev open PRs #115 family. |
-| `R03G-WP05-PATH` | `SAMPLED` | Path delta inventory; sample rule SR-PATH-30 (see validity doc). |
-| `R03G-WP05-R2` | `NOT_VERIFIED` | R2 implementation rows reference accepted PoC merges; per-row merge replay not re-run. |
-| `R03G-WP06-ACTIVE` | `NOT_VERIFIED` | Single ACTIVE artifact row — needs L5-WP-06 closure evidence. |
-| `R03G-WP06-ASSERT-GAP` | `NOT_VERIFIED` | REA-WP-06 assertion gaps require test/CI evidence closure in L5-WP-06 and Stage-2 harness. |
-| `R03G-WP06-DELETED` | `VERIFIED_DEV` | 4 DELETED dispositions: targets absent at audit judgment commit; dev@ c8b3c134 inherits deletion. |
-| `R03G-WP06-WEAKENED` | `SAMPLED` | Weakened assertions; 12 rows — spot-check artifact still present at B. |
-| `R03G-WP07-UNVERIFIED` | `ACCEPTED_LIMITATION` | CI run/job UNVERIFIED at audit time; REA-G07 PASS_WITH_LIMITATIONS. |
-| `R03G-WP07-UNVERIFIED` | `ACCEPTED_LIMITATION` | CI run/job UNVERIFIED at audit time; REA-G07 PASS_WITH_LIMITATIONS. |
-| `R03G-WP08-A11Y-GAP` | `VERIFIED_PRESENT` | skip-to-main / axe not executed in audit pass; Stage-2 blocked until L5-WP-11B Accessibility.spec.ts lands. |
-| `R03G-WP08-FUNC-DEMO` | `VERIFIED_PRESENT` | Demo title/subtitle/site_url still in siteConfig.ts on dev@ c8b3c13495d969da621df49d4135c0ec080cb7b3: True. |
-| `R03G-WP08-PERF` | `VERIFIED_PRESENT` | Perf FAIL rows; Swup chunks named in finding. Swup still in dev tree: True. Deferred per Issue #15 Pre-Alpha until L5-WP-11C. |
-| `R03G-WP08-PERF` | `VERIFIED_PRESENT` | Perf FAIL rows; Swup chunks named in finding. Swup still in dev tree: True. Deferred per Issue #15 Pre-Alpha until L5-WP-11C. |
-| `R03G-WP08-PERF` | `VERIFIED_PRESENT` | Perf FAIL rows; Swup chunks named in finding. Swup still in dev tree: True. Deferred per Issue #15 Pre-Alpha until L5-WP-11C. |
-| `R03G-WP09` | `NOT_VERIFIED` | Runtime Playwright UNVERIFIED rows (2); fold into E2E harness WP. |
+| `R03G-WP05-COMMIT` | `NOT_VERIFIED` | Commit-authority inventory (`NON_WP_EDIT`); not product defects — `HISTORICAL_LIMITATION`. |
+| `R03G-WP05-PATH` | `NOT_VERIFIED` | Path-delta inventory (`NON_WP_EDIT`). |
+| `R03G-WP05-L5` | `NOT_VERIFIED` | Two L5-IMPL bookkeeping rows; fold targets `L5-WP-01` / `L5-WP-11C`. |
+| `R03G-WP06-WEAKENED` | `NOT_VERIFIED` | 12 weakened assertions; full replay not run. |
+| `R03G-WP06-DELETED` | `VERIFIED_DEV` | Four DELETED rows; encrypted-surface spec absent on current `dev` (see table). |
+| `R03G-WP08-FUNC-DEMO` | `VERIFIED_PRESENT` | Demo strings still in `siteConfig.ts` on `dev`. |
+| `R03G-WP08-A11Y-GAP` | `VERIFIED_PRESENT` | Audit skip-to-main gaps partially addressed by PR #113; site-level Playwright a11y harness still open for L5-WP-11B. |
+| `R03G-WP08-PERF` | `NOT_VERIFIED` | Swup-specific perf findings **superseded** on `dev` by PR #113; non-Swup perf debt remains deferrable (Issue #15 / L5-WP-11C). |
+| (other groups) | unchanged | Prior `NOT_VERIFIED` / `ACCEPTED_LIMITATION` / `INVALID` classes retained — see register. |
 
 ## Owner class legend
 
 Uses authorized set: `MUST_FIX_CURRENT_DEFECT`, `ADMISSION_BLOCKER`, `DESIGN_BEHAVIOR_DEVIATION`,
 `QUALITY_GATE_GAP`, `FOLD_INTO_EXISTING_WP`, `RESOLVED`, `DUPLICATE`, `INVALID`,
 `HISTORICAL_LIMITATION`, `ACCEPTED_LIMITATION`, `DEFERRED_NON_BLOCKING`, plus explicit `NOT_VERIFIED` sampling remainders.
+
+**Rule G-R03-NON-WP-EDIT:** `R03G-WP05-COMMIT` and `R03G-WP05-PATH` rows are audit bookkeeping (`bookkeeping_class=NON_WP_EDIT`);
+`fold_target_wp` is null and `disposition_class=HISTORICAL_LIMITATION`.

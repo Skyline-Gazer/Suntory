@@ -16,6 +16,10 @@ Each finding maps to exactly one **bucket_key** = `(audit_wp, verdict, inventory
 
 Buckets map 1→1 to **group_id** (`R03G-*`). Grouping is allowed; register row count still equals **3182** finding IDs.
 
+**G-R03-NON-WP-EDIT (remediation r2):** `R03G-WP05-COMMIT` and `R03G-WP05-PATH` are commit/path delta bookkeeping, not fold targets.
+Those rows use `disposition_class=HISTORICAL_LIMITATION`, `bookkeeping_class=NON_WP_EDIT`, `fold_target_wp=null`,
+and `gate_ref=audit_gate` (`REA-G05`).
+
 Machine-readable register: [`r03-findings-disposition-register.jsonl`](./r03-findings-disposition-register.jsonl).
 
 ## Coverage
@@ -27,9 +31,9 @@ Machine-readable register: [`r03-findings-disposition-register.jsonl`](./r03-fin
 
 | Class | Count |
 | --- | ---: |
-| `FOLD_INTO_EXISTING_WP` | 2090 |
+| `HISTORICAL_LIMITATION` | 2478 |
 | `QUALITY_GATE_GAP` | 532 |
-| `HISTORICAL_LIMITATION` | 449 |
+| `FOLD_INTO_EXISTING_WP` | 61 |
 | `ACCEPTED_LIMITATION` | 55 |
 | `DESIGN_BEHAVIOR_DEVIATION` | 27 |
 | `RESOLVED` | 12 |
@@ -38,13 +42,26 @@ Machine-readable register: [`r03-findings-disposition-register.jsonl`](./r03-fin
 | `ADMISSION_BLOCKER` | 2 |
 | `MUST_FIX_CURRENT_DEFECT` | 1 |
 
+### `gate_ref` distribution (post r2)
+
+| gate_ref | Count |
+| --- | ---: |
+| `REA-G05` | 2039 |
+| `GATE-L5-06` | 545 |
+| `GATE-R03` | 519 |
+| `GATE-L5-11B` | 35 |
+| `GATE-L5-11A` | 28 |
+| `REA-G03` | 12 |
+| `GATE-L5-11C` | 3 |
+| `GATE-L5-03` | 1 |
+
 ### Group totals (top 20)
 
 | group_id | Count | primary_class |
 | --- | ---: | --- |
-| `R03G-WP05-COMMIT` | 1767 | `FOLD_INTO_EXISTING_WP` |
+| `R03G-WP05-COMMIT` | 1767 | `HISTORICAL_LIMITATION` |
 | `R03G-WP06-ASSERT-GAP` | 530 | `QUALITY_GATE_GAP` |
-| `R03G-WP05-PATH` | 262 | `FOLD_INTO_EXISTING_WP` |
+| `R03G-WP05-PATH` | 262 | `HISTORICAL_LIMITATION` |
 | `R03G-WP05-CUMUL` | 261 | `HISTORICAL_LIMITATION` |
 | `R03G-WP03-P2` | 113 | `HISTORICAL_LIMITATION` |
 | `R03G-WP07-UNVERIFIED` | 54 | `HISTORICAL_LIMITATION` |
