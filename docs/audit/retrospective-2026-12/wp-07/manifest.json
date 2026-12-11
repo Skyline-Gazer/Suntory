@@ -31,24 +31,19 @@
     "PRODUCER_OUTPUT": 9,
     "OWNER_COMMENT": 208,
     "STATIC_VERIFY": 3,
-    "CONTROL": 5
+    "CONTROL": 0
   },
-  "coverage_total": 1182,
+  "coverage_total": 1177,
   "artifacts": [
     {
       "path": "evidence.jsonl",
-      "bytes": 2084957,
-      "sha256": "4658d6d23212801340da0681df62750a86d4b419a717549a327883ca546c1d22"
+      "bytes": 2080828,
+      "sha256": "2a48e83a33838e67465798e135c8f0ef1125a23a0ddedaba7fa22ee61d492e94"
     },
     {
       "path": "matrices/evidence-surface-matrix.tsv",
-      "bytes": 125384,
-      "sha256": "9985d073c96d0f1c41cf2420fb6c872d0ef109196e1808cd2f40813e2fba6d8b"
-    },
-    {
-      "path": "registers/control-anchor.json",
-      "bytes": 63,
-      "sha256": "7b3d625edf837aa911198402ebd7dc4d668d141e65ab4b7091eea07d90f3f140"
+      "bytes": 124984,
+      "sha256": "c34d7c41ad25c14dba3695cebdd484ea04923545693e685636a7e6abdcc30eab"
     },
     {
       "path": "registers/control-specs.json",
@@ -62,8 +57,8 @@
     },
     {
       "path": "registers/expected-ids.json",
-      "bytes": 63414,
-      "sha256": "b24a0866241f6c57156ca52b7dfc61bfc19008872d559c31747b2f6b20355d2b"
+      "bytes": 63178,
+      "sha256": "b08115e212e1769186ba2b5e715b2c7363de1e61ccab3b629fec4ab981ef3764"
     },
     {
       "path": "registers/frozen-expected-ids.json",
@@ -4997,8 +4992,8 @@
     },
     {
       "path": "report.md",
-      "bytes": 2488,
-      "sha256": "b54b179c5ef01249308065a4681371b38fbf3b4f433befb5323cd9d7d3266234"
+      "bytes": 2505,
+      "sha256": "80371c267201886ac3e26e0be8edebb7f66d37d75b52f2cac57e91a3780e6196"
     },
     {
       "path": "runtime-facts.json",
@@ -5012,8 +5007,8 @@
     },
     {
       "path": "scripts/finish.py",
-      "bytes": 15836,
-      "sha256": "e819b7e8b2d90f7151af83d94fd018682ca8be55fc5fe8782ff2ca25faa4d79e"
+      "bytes": 15766,
+      "sha256": "1e2248095ec2120aef2f0121c22baed78998a1ce5e8d0b388ddb201a52342f0b"
     },
     {
       "path": "scripts/freeze_denominators.py",
@@ -5027,8 +5022,8 @@
     },
     {
       "path": "scripts/git_evidence.py",
-      "bytes": 2750,
-      "sha256": "d24ea9216342e0885def9a6043a0b05e99e61b46604081c266d7094e6e7d19d9"
+      "bytes": 3279,
+      "sha256": "095c09c77e94fea25f52e2e157a248282b5f48897a84999202b7592c7b5bde55"
     },
     {
       "path": "scripts/inventory.py",
@@ -5037,8 +5032,8 @@
     },
     {
       "path": "scripts/merge_shards.py",
-      "bytes": 11153,
-      "sha256": "80f561fdf91679fcf5b4245d7d0515ebaf1cfb03601267539071c396935e5d21"
+      "bytes": 10985,
+      "sha256": "648d34908dd5d099868684f14ed2f04f11d3cd95cad84c1e6fb73377a94a833e"
     },
     {
       "path": "scripts/owner_classify.py",
@@ -5062,8 +5057,8 @@
     },
     {
       "path": "scripts/run_controls.py",
-      "bytes": 7177,
-      "sha256": "d081ec2ed69c24779c0024b6a25f5ad7c3a456e3ed4bab5e3c7ab2e4849756e1"
+      "bytes": 8189,
+      "sha256": "ce25c98ad483367e027a9b67867c2f7b0123d72a342e411425b8a0b31f565e68"
     },
     {
       "path": "scripts/run_shard.py",
@@ -5072,8 +5067,8 @@
     },
     {
       "path": "scripts/validate_handoff.py",
-      "bytes": 8872,
-      "sha256": "1c259b72fb69bf940b52cb1c6775a7695487835530330f1ab2041dbdf344d73f"
+      "bytes": 9467,
+      "sha256": "28d7819bcdae6346940a4fd60962d5692b7695f60e12175aa94beef44d05bff8"
     },
     {
       "path": "scripts/verdicts.py",
@@ -5087,8 +5082,8 @@
     },
     {
       "path": "scripts/write_handoff_commit.py",
-      "bytes": 1004,
-      "sha256": "548c92db211d9890c942c96d3a3aff54ed9444d6dab1b10c321d9c57ecfb4892"
+      "bytes": 1281,
+      "sha256": "a585bb08963f5f19f17505fbac4aa08e0100139adf93b13f239b83bbb4ad2bfd"
     }
   ],
   "shard_merge_receipts": [
@@ -5109,8 +5104,8 @@
     },
     {
       "shard_id": "E4",
-      "evidence_sha256": "e04d115ea33887ff765f2246f1c12178035d04c0485ef5dda96708f28f49bb65",
-      "row_count": 8
+      "evidence_sha256": "da277d351c81a9f2a5e51cf05a9a5948075f57cbf8437ab254d2afd376e267cc",
+      "row_count": 3
     }
   ],
   "findings": [
@@ -5182,7 +5177,7 @@
     {
       "id": "G5",
       "disposition": "FIXED",
-      "note": "report.md reproduction uses literal Z SHA"
+      "note": "report.md reproduction uses $(git rev-parse HEAD); no post-report commit hash"
     }
   ],
   "blockers": [],

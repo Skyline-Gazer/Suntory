@@ -6,8 +6,8 @@ historical_verdict records the workflow/receipt outcome on the tested tree only;
 
 ## Coverage
 
-- Total rows: **1182**
-- CONTROL: 5
+- Total rows: **1177**
+- CONTROL: 0
 - JOB: 621
 - OWNER_COMMENT: 208
 - PRODUCER_OUTPUT: 9
@@ -20,18 +20,16 @@ historical_verdict records the workflow/receipt outcome on the tested tree only;
 - HISTORICAL_FAIL: 41
 - HISTORICAL_NOT_RUN: 13
 - HISTORICAL_PASS: 80
-- HISTORICAL_PASS_UNVERIFIED: 1048
+- HISTORICAL_PASS_UNVERIFIED: 1043
 
 ## Present audit verdict distribution
 
 - UNVERIFIED: 54
-- VERIFIED: 5
 - VERIFIED_STATIC: 1123
 
 ## Evidence type distribution
 
 - ci: 947
-- control: 5
 - owner_acceptance: 208
 - static: 22
 
@@ -63,8 +61,10 @@ This handoff fast-forwards from `13da6f7873248c037ed8303202727a06d43a36b5` only.
 
 ## Reproduction (no `WP07_*` env)
 
+Run at the delivered tip; `HEAD` is the handoff commit `Z`.
+
 ```sh
-git checkout ee97c8111ab6939e4f723a09d1da9245cb9f8d81
+git checkout "$(git rev-parse HEAD)"
 python3 docs/audit/retrospective-2026-12/wp-07/scripts/freeze_denominators.py
 for s in E1 E2 E3 E4; do python3 docs/audit/retrospective-2026-12/wp-07/scripts/run_shard.py $s; done
 python3 docs/audit/retrospective-2026-12/wp-07/scripts/merge_shards.py

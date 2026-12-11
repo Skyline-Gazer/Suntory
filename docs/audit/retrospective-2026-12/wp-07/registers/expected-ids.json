@@ -2,7 +2,7 @@
   "audit_wp": "REA-WP-07",
   "revision": "G07-r2",
   "frozen_at_commit": "FIRST_EVIDENCE_COMMIT",
-  "control_anchor_commit": "adc2b453d5e231b7ab98690bf0a5a067df610986",
+  "control_anchor_commit": "7f9a75e73f49ef2a5b5da41dca5e5c46ea651d99",
   "denominator_families": {
     "RUN": 326,
     "JOB": 621,
@@ -10,9 +10,9 @@
     "PRODUCER_OUTPUT": 9,
     "OWNER_COMMENT": 208,
     "STATIC_VERIFY": 3,
-    "CONTROL": 5
+    "CONTROL": 0
   },
-  "total_coverage_rows": 1182,
+  "total_coverage_rows": 1177,
   "families_detail": {
     "RUN": {
       "count": 326,
@@ -1222,14 +1222,8 @@
       ]
     },
     "CONTROL": {
-      "count": 5,
-      "ids": [
-        "CTRL:001",
-        "CTRL:002",
-        "CTRL:003",
-        "CTRL:004",
-        "CTRL:005"
-      ]
+      "count": 0,
+      "ids": []
     }
   },
   "shard_assignments": {
@@ -2414,11 +2408,6 @@
       "QA:b138eab2973d"
     ],
     "E4": [
-      "CTRL:001",
-      "CTRL:002",
-      "CTRL:003",
-      "CTRL:004",
-      "CTRL:005",
       "STATIC:g06-qa-receipt-digest",
       "STATIC:gh-run-count",
       "STATIC:wp01-ci-digest"
