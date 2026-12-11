@@ -1,0 +1,197 @@
+{
+  "receipt_version": "1.0.0",
+  "receipt_type": "independent_qa_verdict",
+  "audit_wp": "REA-WP-07",
+  "audit_gate": "REA-G07",
+  "qa_round": 1,
+  "contract": "https://github.com/Skyline-Gazer/Suntory/issues/115",
+  "contract_revision": "REA Revision 4, Audit-06",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "verdict_basis": "At handoff tip Z the WP-07 artifact mechanically satisfies the Audit-06 contract: 1,182 unique evidence rows, manifest digests match blobs at Z (1,011 manifest-listed artifacts with validator exclusions), 11/11 validator checks with --require-handoff, 8/8 controls with named negatives, G06 CI:004 merge-tree applicability re-derived from raw runs (80/40/827 on RUN+JOB), five GitHub log re-downloads match recorded log_sha256, Issue #15 comment dispositions sampled with 0 classifier disagreements, and upstream G01–G06 trees are unchanged since base 9a95b5607. PASS_WITH_LIMITATIONS because (1) the printed reproduction block rewrites validation/controls-results.json when run_controls.py records the current HEAD, so git status --porcelain is not empty after the full block though shard/evidence regeneration is clean; (2) committed validation.json at Z records 10 checks with handoff checks skipped while independent QA uses --require-handoff (11 checks)—pass/fail agrees at Z; (3) two QA_RECEIPT rows remain independence_class UNATTRIBUTED while Orca session ids appear only in free-text independence_reason (source qa-receipt.json files lack structured reviewer.principal_session_id). None of these undermine the central claim that in-cutoff CI/QA items are dispositioned with identity, digest, applicability separation, and no inherited product pass.",
+  "immutable_inputs": {
+    "branch": "audit/rea-2026-12",
+    "handoff_tip_commit_z": "4d70c5868fc0ba0733733a53b33023a43fbfc6b2",
+    "producer_p0b_commit": "c62448d8daad767654c04e6fd88b339987260888",
+    "producer_p1_commit": "d431e7015798b61a50e1a0c7eff4d2272b97c55d",
+    "producer_p1b_commit": "29dd3059c3f35c2872e3d5360db7e8ecb6762c51",
+    "producer_p2_commit": "85dbaf1ef7f06c0de10dd4757c14c37fa953f8f3",
+    "g07_base_commit": "9a95b560722f372b089a61d9b3ce11ce71f8552f",
+    "baseline_B": "5e14fcfa63dc930a7c91d9a1d2bf15bf5d8a39cd",
+    "cutoff_utc": "2026-12-08T14:56:40Z",
+    "manifest_sha256_at_p2": "1fbb6729badc67d5c7fdf9d7a99a5d82d4028c2201c9fc38976e20c189b9ac28",
+    "evidence_sha256_at_p2": "81222f3df3c521902cff82c62edd74b0df3306d6b3c9db4fd02141c443f77c78",
+    "handoff_manifest_sha256_at_z": "1fbb6729badc67d5c7fdf9d7a99a5d82d4028c2201c9fc38976e20c189b9ac28",
+    "handoff_evidence_sha256_at_z": "81222f3df3c521902cff82c62edd74b0df3306d6b3c9db4fd02141c443f77c78"
+  },
+  "reviewer": {
+    "role": "independent QA principal (REA-G07)",
+    "principal_session_id": "orca_session_id:4b2a6632-dd9a-4024-8122-68b93eb75c4d",
+    "task_id": "task_e009245d33f3",
+    "dispatch_id": "ctx_b494725d747c",
+    "harness": "cursor",
+    "model_id": "composer-2.5",
+    "qa_worktree": "/home/ian/orca/workspaces/Suntory/rea-wp07-qa-1",
+    "subagents_used": 0
+  },
+  "independence": {
+    "overlap": "none",
+    "statement": "Fresh independent QA worker session; not the producing principal or any producing subagent.",
+    "producer_repairs_by_qa": "none — only docs/audit/retrospective-2026-12/wp-07/qa-receipt.json authored"
+  },
+  "limitations": [
+    {
+      "id": "L1-reproduction-controls-results-dirty",
+      "summary": "Full report.md reproduction block leaves validation/controls-results.json modified.",
+      "detail": "Detached worktree at Z: freeze_denominators, run_shard E1–E4, merge_shards produced clean tree; run_controls.py updated validation/controls-results.json at_commit to Z. git status --porcelain showed only that path dirty. Content regeneration without WP07_* env does not rewrite evidence.jsonl, manifest.json, or shards.",
+      "impact": "Operator documentation only; committed controls-results at P2 reflects producer run at 85dbaf1e. Does not affect evidence dispositions or validator pass at Z on committed blobs."
+    },
+    {
+      "id": "L2-validation-json-check-count",
+      "summary": "Committed validation.json skips handoff checks at Z; --require-handoff adds two checks.",
+      "detail": "docs/audit/retrospective-2026-12/wp-07/validation.json has check_count 10 with handoff_digest_binding and handoff_binds_delivered_tip skipped (reason handoff at Z). Independent runs with --require-handoff yield check_count 11, ok true, failure_count 0.",
+      "impact": "Receipt metadata drift only; mechanical binding verified independently with --require-handoff."
+    },
+    {
+      "id": "L3-qa-unattributed-structured-session",
+      "summary": "Two historical QA receipts indexed as UNATTRIBUTED lack structured reviewer session fields in source JSON.",
+      "detail": "QA:0a855fa101be (wp-02/attempt-04/qa-receipt.json) and QA:45b95c0ea4ec (wp-02/attempt-03/qa-receipt.json): git show 9a95b5607:… shows reviewer {} empty; evidence rows store Orca session ids only inside independence_reason prose with reviewer_session_id UNATTRIBUTED.",
+      "impact": "Historical independence is documented in text but not machine-resolvable from receipt JSON alone; does not assert independent QA for REA-G07 itself."
+    }
+  ],
+  "not_verified": [],
+  "findings": [
+    {
+      "id": "F-handoff-negative-dual-check",
+      "severity": "informational",
+      "summary": "NEG-handoff_digest_binding and NEG-handoff_binds_delivered_tip also fail handoff_digest_binding when mutating the sibling field.",
+      "evidence": "validation/controls-results.json at Z: NEG-handoff_digest_binding observed_checks_failed [handoff_binds_delivered_tip, handoff_digest_binding]; NEG-handoff_binds_delivered_tip observed [handoff_binds_delivered_tip, handoff_digest_binding]. Each negative still fires its expected_check identifier.",
+      "judgment": "Acceptable additional diagnostics; controls pass for the intended reason, not a false positive."
+    }
+  ],
+  "applicability_verification": {
+    "g06_criterion": "CI:004 — PR event Build and Check runs; criterion_tree = merge commit tree; tree_matches_criterion = head tree equals merge tree (scripts/g06_applicability.py, G06 EV-WP06-T4-00004).",
+    "commands": [
+      "python3 recompute from registers/raw/runs-*.json for 326 RUN ids via g06_applicability.applicability_for_run",
+      "Counter on evidence.jsonl RUN+JOB tree_matches_criterion"
+    ],
+    "evidence": "RUN-only recompute: NOT_APPLICABLE 302, True 16, False 8; 0 mismatches vs evidence RUN rows. RUN+JOB evidence: NOT_APPLICABLE 827, True 80, False 40 (jobs inherit run applicability). HISTORICAL_PASS on RUN/JOB: 80 rows, all tree_matches_criterion true. Sample false JOB:141349245139 tested_tree 42e4e3e1… vs criterion_tree 968267f0… (head vs merge-tree)."
+  },
+  "log_verification": {
+    "commands": [
+      "gh api repos/Skyline-Gazer/Suntory/actions/runs/{id}/logs for RUN:46249125641, 48074865918, 47968852441, 47850226408, 47732093599",
+      "sha256sum compare to evidence.jsonl log_sha256",
+      "gh api …/runs/47900495413/logs (expect 404)"
+    ],
+    "evidence": "Five downloads: all SHA-256 match recorded log_sha256 on evidence rows. RUN:47900495413 log_available and log_sha256 VERIFIED_UNAVAILABLE(404); live gh api returned HTTP 404. registers/raw/logs-artifacts-index.jsonl: 326 rows, all include artifacts_http_status."
+  },
+  "owner_comment_verification": {
+    "commands": [
+      "gh api repos/Skyline-Gazer/Suntory/issues/15/comments --paginate",
+      "owner_classify.classify_comment vs 21 stratified OWN rows (5 per disposition + 3 验收 without pass/freeze)",
+      "body_sha256 compare"
+    ],
+    "evidence": "Disposition counts in evidence: ACCEPTANCE 111, NON_ACCEPTANCE 35, SUPERSEDED 9, NOISE 53. Sample 21: 0 disposition mismatches, 0 digest mismatches. Examples: OWN:7268390164 ACCEPTANCE via gate 验收 language; OWN:7269204709 NON_ACCEPTANCE despite CONDITIONAL PASS headline (reject semantics); OWN:7301794181 NOISE for agent qualification thread without Owner PASS/FREEZE pattern."
+  },
+  "checks": {
+    "A_chain_and_scope": {
+      "result": "PASS",
+      "commands": [
+        "git ls-remote origin refs/heads/audit/rea-2026-12",
+        "git rev-parse HEAD; git diff --name-only HEAD^..HEAD",
+        "git merge-base --is-ancestor 388a6a91 HEAD; git merge-base --is-ancestor 13da6f78 HEAD",
+        "git diff --name-only 13da6f78..HEAD"
+      ],
+      "evidence": "Origin audit/rea-2026-12 tip 4d70c5868fc0ba0733733a53b33023a43fbfc6b2 matches task Z. Z^..Z changes handoff-commit.json only. Ancestors 388a6a91 and 13da6f78 confirmed. Diff 13da6f78..HEAD paths are all under docs/audit/retrospective-2026-12/wp-07/ (Attempt-03 delivery). archive/rea-wp07-r0 peels to 54ddebb73dae2fa8c54c93aaa8b285b592dd37a4."
+    },
+    "B_digests_committed_blobs": {
+      "result": "PASS",
+      "commands": [
+        "python3 SHA-256 git show Z:docs/audit/retrospective-2026-12/wp-07/<path> for manifest artifacts with validate_handoff MANIFEST_EXCLUSIONS and sha_lf_bytes / report_manifest_digest_bytes",
+        "git show Z:handoff-commit.json manifest_sha256 evidence_sha256 vs blobs"
+      ],
+      "evidence": "0 digest mismatches on 1,011 non-excluded manifest artifacts at Z. handoff-commit.json digests match manifest.json and evidence.jsonl at Z. Seventeen tracked wp-07 paths (handoff-commit.json, manifest.json, shard triplets, validation.json, validation/controls-results.json, validation/tdd-transcript.txt) are manifest-excluded by design. git ls-tree: no __pycache__ or .pyc under wp-07."
+    },
+    "C_coverage_reconciliation": {
+      "result": "PASS",
+      "commands": [
+        "manifest.json coverage_total and family sums",
+        "python3 set equality expected-ids.json vs evidence.jsonl stable_id",
+        "python3 shard E1–E4 concatenation vs evidence.jsonl",
+        "registers/delta-register.jsonl"
+      ],
+      "evidence": "326+621+10+9+208+3+5=1182. Unique stable_id and evidence_id. expected-ids.json equals frozen-expected-ids.json at 1182. evidence.jsonl equals sorted merge of four shards. delta-register: 1093→1182 (DELTA-G07-r1 added 99 owner comments, removed_keyword_filter; r2 tree_not_applicable metadata)."
+    },
+    "D_field_resolution": {
+      "result": "PASS",
+      "commands": [
+        "python3 docs/audit/retrospective-2026-12/wp-07/scripts/validate_handoff.py --git-commit $(git rev-parse HEAD) --root docs/audit/retrospective-2026-12/wp-07 --require-handoff",
+        "python3 reachability scan source_commit and evidence_path for all rows"
+      ],
+      "evidence": "Validator ok=true, failure_count=0: frozen_register_equality, coverage_set_equality, manifest_digest_blob_commit, log_sha256_present, verdict_derivation, control_anchor_on_branch, job_run_id_resolvable, anchor_quote_literal, source_commit_path, handoff_digest_binding, handoff_binds_delivered_tip. Independent full scan: 0 unresolved source_commit/path rows. Historical verdict sample: HISTORICAL_FAIL RUN conclusions failure; HISTORICAL_NOT_RUN cancelled/startup_failure; 0 failed runs labeled HISTORICAL_PASS."
+    },
+    "E_substantive_disposition_sample": {
+      "result": "PASS",
+      "commands": [
+        "Manual review of 24 stratified evidence rows (RUN/JOB/OWN/QA/CTRL/STATIC) plus owner_comment_verification sample"
+      ],
+      "samples": [
+        {
+          "stable_id": "RUN:47328629980",
+          "judgment": "HISTORICAL_FAIL matches conclusion failure; present VERIFIED_STATIC consistent."
+        },
+        {
+          "stable_id": "RUN:47900495413",
+          "judgment": "HISTORICAL_NOT_RUN for startup_failure with logs VERIFIED_UNAVAILABLE(404); present_audit_verdict UNVERIFIED appropriate."
+        },
+        {
+          "stable_id": "JOB:141349245139",
+          "judgment": "tree_matches_criterion false reflects PR head tree vs merge tree per CI:004 semantics."
+        },
+        {
+          "stable_id": "OWN:7271184634",
+          "judgment": "ACCEPTANCE with 验收 language (keyword-filter edge); accepted_object from closeout scope."
+        },
+        {
+          "stable_id": "QA:64e916694f8d",
+          "judgment": "INDEPENDENT_QA; reviewer_session_id orca_session_id:77bf34a0-… matches wp-06 qa-receipt at base."
+        },
+        {
+          "stable_id": "CTRL:001",
+          "judgment": "Control anchor on branch at P1b producer commit; validator control_anchor_on_branch pass."
+        }
+      ]
+    },
+    "F_independence": {
+      "result": "PASS",
+      "commands": [
+        "Sample 10 QA_RECEIPT rows: re-read qa-receipt.json at source_commit 9a95b5607",
+        "Compare reviewer_session_id and independence_class"
+      ],
+      "evidence": "Seven QA rows INDEPENDENT_QA or AGENT_PRODUCED_NOT_INDEPENDENT with session ids matching source receipts. Two UNATTRIBUTED rows document Orca sessions in independence_reason only (limitation L3). PRODUCER_OUTPUT rows labeled PRODUCER_NOT_QA. This G07 receipt session distinct from producer chain."
+    },
+    "G_controls_and_mutations": {
+      "result": "PASS",
+      "commands": [
+        "python3 docs/audit/retrospective-2026-12/wp-07/scripts/run_controls.py $(git rev-parse HEAD)",
+        "Scratch handoff-commit.json manifest_sha256 corruption + validate_handoff --require-handoff"
+      ],
+      "evidence": "controls-results.json pass_count 8/8. Each negative fires expected_check (coverage_set_equality, manifest_digest_blob_commit, verdict_derivation, source_commit_path, control_anchor_on_branch, handoff_digest_binding, handoff_binds_delivered_tip). Corrupt handoff manifest_sha256: failed_checks [handoff_digest_binding, handoff_binds_delivered_tip], ok false."
+    },
+    "H_upstream_preservation": {
+      "result": "PASS",
+      "commands": [
+        "git diff 9a95b560722f372b089a61d9b3ce11ce71f8552f..HEAD -- docs/audit/retrospective-2026-12/wp-0[1-6]",
+        "git cat-file -e 9a95b5607:docs/audit/retrospective-2026-12/wp-06/qa-receipt.json",
+        "git rev-parse archive/rea-wp07-r0"
+      ],
+      "evidence": "No diff on wp-01..wp-06 between G07 base and Z. G06 qa-receipt present at base. archive/rea-wp07-r0 at 54ddebb7 preserved."
+    }
+  },
+  "reproduction": {
+    "commands": [
+      "git worktree add --detach $WT 4d70c5868fc0ba0733733a53b33023a43fbfc6b2",
+      "report.md reproduction block (freeze_denominators, run_shard E1–E4, merge_shards, run_controls, validate_handoff --require-handoff, git status --porcelain)"
+    ],
+    "evidence": "Clean worktree: merge path clean; git status --porcelain only M validation/controls-results.json. validate_handoff ok true at Z. See limitation L1."
+  }
+}
