@@ -4,11 +4,11 @@
 //
 // Publish flow (astro:build:done):
 //   1. enumerate the content tree's leaf-bundle markdown entries and read the
-//      frontmatter keys the publisher needs (`id`, `lang`, and the
+//      frontmatter keys the publisher needs (`slug`, `lang`, and the
 //      publication flags);
 //   2. qualify each bundle id with its canonical locale
 //      (`<locale>/<id>`, plain `<id>` for the site default locale) and
-//      classify visibility: draft/private/noindex/unlisted posts copy 0
+//      classify visibility: draft/private posts copy 0
 //      bytes, mirroring the canonical visibility predicate;
 //   3. build the validated copy plan via planBundleAttachments (traversal,
 //      absolute paths, percent-encoded escapes, symlink escapes, and
@@ -19,7 +19,7 @@
 //
 // The planner is the single source of truth for destinations and errors
 // (ICR-OD-05=A exit-5 family); this module adds filesystem enumeration,
-// minimal frontmatter reading, and the copy step.
+// YAML frontmatter parsing, and the copy step.
 
 import {
 	closeSync,
@@ -41,6 +41,7 @@ import {
 	planBundleAttachments,
 } from "../lib/attachment-containment";
 import { canonicalLocale } from "../lib/content-identity";
+import { defaultYamlParse } from "./yaml-parser";
 
 const BUNDLE_INDEX_FILES = new Set(["index.md", "index.mdx", "index.markdown"]);
 
@@ -50,36 +51,34 @@ export type PublishBundleAttachmentsResult = {
 	bundles: number;
 };
 
-/**
- * Read a leaf-bundle markdown file's frontmatter keys without a YAML
- * dependency: only flat `key: value` lines before the closing `---` are
- * inspected. Valid YAML inline comments (` #` outside quotes) are stripped
- * and quoted values are unquoted — `private: true # rotated` must classify
- * as protected, never leak its attachments (Sourcery review, PR #117).
- * Anything else the strict schema would reject is caught by the regular
- * build's content.config validation, so the publisher only mirrors
- * decisions already enforced at config time.
- */
+type ParseYaml = (text: string) => unknown;
+
 function readFrontmatterFields(
 	filePath: string,
-): Record<string, string> | null {
-	let raw: string;
+	parseYaml: ParseYaml,
+): { fields: Record<string, string>; protectedPost: boolean } | null {
+	let match: RegExpExecArray | null;
+	let protectedPost: boolean;
 	try {
-		raw = readFileSync(filePath, "utf8");
+		const raw = readFileSync(filePath, "utf8");
+		match = /^---\r?\n([\s\S]*?)\r?\n---(?=\s|$)/.exec(raw);
+		if (!match) return null;
+		protectedPost = isProtectedPost(parseYaml(match[1]));
 	} catch {
+		// Keep unreadable or invalid bundles in the containment plan as protected.
 		return null;
 	}
-	const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(raw);
-	if (!match) return null;
+	// Preserve the existing route spelling independently of YAML scalar
+	// resolution. Only slug and lang use this path, never visibility.
 	const fields: Record<string, string> = {};
 	for (const line of match[1].split(/\r?\n/)) {
-		const entry = /^([A-Za-z][A-Za-z0-9_]*):\s*(.*?)\s*$/.exec(line);
+		const entry = /^(slug|lang):\s*(.*?)\s*$/.exec(line);
 		if (!entry) continue;
 		fields[entry[1]] = stripInlineComment(entry[2])
 			.trim()
 			.replace(/^["'](.*)["']$/, "$1");
 	}
-	return fields;
+	return { fields, protectedPost };
 }
 
 /**
@@ -114,54 +113,16 @@ function stripInlineComment(value: string): string {
 	return value;
 }
 
-/**
- * Coerce a frontmatter value the way the schema's `z.boolean()` coercion
- * does, per YAML 1.2 §10 plain-scalar resolution: `true`/`True`/`TRUE` are
- * true, `false`/`False`/`FALSE` are false, everything else is not a boolean.
- * A reader-supplied key like `private: yes` resolves to the *string* "yes",
- * which the schema rejects — fail closed instead of guessing it true
- * (Devin review finding, PR #117 round 2: trusting truthiness of bare YAML
- * scalars would over-block public posts on any truthy string; guessing them
- * public would leak protected attachments — both wrong).
- *
- * Known limitation, fail-safe by direction (Devin review finding, PR #117
- * round 4): this reader sees the raw spelling, not the resolved YAML value,
- * so aliases (`private: *off` → false) and explicit tags (`!!bool false`)
- * coerce to `undefined` and classify the bundle as protected. The
- * consequence is MISSING attachments on a public post — never leaked
- * attachments on a private one, which is the invariant that matters.
- * Resolving aliases/tags requires real YAML parsing in the publisher (the
- * frontmatter reader is deliberately dependency-free); that is registered
- * with the frontmatter-parser work rather than expanded mid-review.
- */
-function asSchemaBoolean(value: string | undefined): boolean | undefined {
-	if (value === undefined) return undefined;
-	if (["true", "True", "TRUE"].includes(value)) return true;
-	if (["false", "False", "FALSE"].includes(value)) return false;
-	return undefined;
-}
-
-/**
- * Visibility for attachment publication mirrors the direct-URL contract, not
- * the discovery contract: `draft`/`private` posts never render, so their
- * attachments copy 0 bytes; `noindex`/`unlisted` posts render at their
- * direct URL (Sourcery review finding, PR #117 — suppressing their
- * attachments would 404 media the rendered page references). A privacy key
- * that is present but does not coerce to a boolean (`private: yes` — the
- * schema's z.boolean() would reject it) classifies the bundle as protected:
- * the publisher never invents visibility from a truthy string (Devin review
- * finding, PR #117 round 2). Unparsable frontmatter never publishes.
- */
-function isProtectedPost(fields: Record<string, string> | null): boolean {
-	if (!fields) return true; // unparsable frontmatter: never publish
-	for (const key of ["draft", "private"]) {
-		const raw = fields[key];
-		if (raw === undefined) continue;
-		const coerced = asSchemaBoolean(raw);
-		if (coerced === true) return true;
-		if (coerced === undefined) return true; // invalid boolean: fail closed
-	}
-	return false;
+// Direct URLs are available for noindex/unlisted posts. Only a missing
+// visibility key or a resolved boolean false permits publication.
+function isProtectedPost(value: unknown): boolean {
+	if (!value || typeof value !== "object") return true;
+	const proto = Object.getPrototypeOf(value);
+	if (proto !== Object.prototype && proto !== null) return true;
+	const fields = value as Record<string, unknown>;
+	return ["draft", "private"].some(
+		(key) => Object.hasOwn(fields, key) && fields[key] !== false,
+	);
 }
 
 /**
@@ -209,6 +170,7 @@ function qualifyId(
 function enumerateBundleEntries(
 	contentRoot: string,
 	defaultLocale: string,
+	parseYaml: ParseYaml,
 ): BundleAttachmentEntry[] {
 	const entries: BundleAttachmentEntry[] = [];
 	const walk = (dir: string): void => {
@@ -219,8 +181,9 @@ function enumerateBundleEntries(
 		);
 		if (indexFile) {
 			const filePath = path.join(dir, indexFile.name);
-			const fields = readFrontmatterFields(filePath);
-			const protectedPost = isProtectedPost(fields);
+			const frontmatter = readFrontmatterFields(filePath, parseYaml);
+			const fields = frontmatter?.fields;
+			const protectedPost = frontmatter?.protectedPost ?? true;
 			const routeSlug = fields
 				? routeSlugOf(fields, filePath, contentRoot)
 				: undefined;
@@ -286,8 +249,13 @@ export function publishBundleAttachments(opts: {
 	contentRoot: string;
 	distDir: string;
 	defaultLocale: string;
+	parseYaml?: ParseYaml;
 }): PublishBundleAttachmentsResult {
-	const entries = enumerateBundleEntries(opts.contentRoot, opts.defaultLocale);
+	const entries = enumerateBundleEntries(
+		opts.contentRoot,
+		opts.defaultLocale,
+		opts.parseYaml ?? defaultYamlParse(),
+	);
 	const plan = planBundleAttachments({
 		entries,
 		contentRoot: opts.contentRoot,

@@ -103,3 +103,10 @@ for (const section of [
 		);
 	});
 }
+
+test("P-04: astro-icon owns its @iconify/utils dependency", () => {
+	const { dependencies } = readPackageManifest(repoRoot);
+	assert.ok(dependencies["astro-icon"]);
+	assert.ok(dependencies.yaml);
+	assert.equal(dependencies["@iconify/utils"], undefined);
+});

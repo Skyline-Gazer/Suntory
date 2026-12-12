@@ -12,7 +12,6 @@
 //   - routes receive the default-deny public projection;
 //   - client imports of the config modules fail closed (RH-33 guard).
 import { existsSync, globSync, readFileSync, statSync } from "node:fs";
-import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { AstroIntegration } from "astro";
@@ -41,6 +40,7 @@ import {
 } from "./theme-consumer";
 import { resolveThemeFonts } from "./theme-fonts";
 import { themeSitemap } from "./theme-sitemap.mjs";
+import { defaultYamlParse } from "./yaml-parser";
 
 export {
 	ConfigError,
@@ -198,8 +198,7 @@ export default function suntoryTheme(
 				// (Sourcery review finding, PR #117).
 				buildContextRoot = root;
 				const isProd = command === "build" || command === "preview";
-				const parse =
-					parseYaml ?? defaultYamlParse(fileURLToPath(import.meta.url));
+				const parse = parseYaml ?? defaultYamlParse();
 				const packageRoot = themePackageRoot(import.meta.url);
 				packagedConsumer = packageRoot !== path.resolve(root);
 				const configPath = packagedConsumer
@@ -289,10 +288,10 @@ export default function suntoryTheme(
 							`CONTENT_ROOT_MISSING: create ${content.root} or enable allowEmptyContent`,
 						);
 					}
-					if (
+					const emptyContent =
 						!existsSync(contentPath) ||
-						globSync("**/*.{md,mdx}", { cwd: contentPath }).length === 0
-					) {
+						globSync("**/*.{md,mdx}", { cwd: contentPath }).length === 0;
+					if (emptyContent) {
 						logger.warn(
 							`CONTENT_ROOT_EMPTY: add Markdown content to ${content.root}`,
 						);
@@ -313,7 +312,7 @@ export default function suntoryTheme(
 						cwd: pages,
 					}).sort()) {
 						if (
-							allowEmptyContent &&
+							(allowEmptyContent || emptyContent) &&
 							["about.astro", "friends.astro", "guestbook.astro"].includes(
 								entry,
 							)
@@ -386,17 +385,20 @@ export default function suntoryTheme(
 						? path.resolve(rootOverride)
 						: path.resolve(contextRoot, "src/content/posts"));
 				const distDir = fileURLToPath(dir);
+				const parse = parseYaml ?? defaultYamlParse();
 				const defaultLocale = packagedConsumer
 					? consumerLocale
-					: readConfigFile(
-							contextRoot,
-							configFile,
-							parseYaml ?? defaultYamlParse(fileURLToPath(import.meta.url)),
-						).config.locales.default;
+					: readConfigFile(contextRoot, configFile, parse).config.locales
+							.default;
 				const result =
 					packagedConsumer && !existsSync(contentRoot)
 						? { published: [], deduplicated: [], bundles: 0 }
-						: publishBundleAttachments({ contentRoot, distDir, defaultLocale });
+						: publishBundleAttachments({
+								contentRoot,
+								distDir,
+								defaultLocale,
+								parseYaml: parse,
+							});
 				if (packagedConsumer) {
 					try {
 						const { index, errors } = await createIndex();
@@ -417,39 +419,4 @@ export default function suntoryTheme(
 			},
 		},
 	};
-}
-
-/**
- * Default YAML parser resolution. `yaml` is a direct dependency of this
- * package, so normal Node package resolution applies first (works for
- * consumers installing the exported integration under standard pnpm/npm —
- * Sourcery review finding, PR #117); the hoisted-store candidate remains as
- * a fallback for this repository's own build, and when both are unavailable
- * (plain Node test processes inject their own parser) the hook requires an
- * injected parser and fails closed.
- */
-function defaultYamlParse(moduleUrl: string): (text: string) => unknown {
-	const here = path.dirname(moduleUrl);
-	const requireFromHere = createRequire(`${here}/__proxy__.js`);
-	const candidates = [
-		"yaml",
-		`${here}/../../node_modules/.pnpm/node_modules/yaml/dist/index.js`,
-	];
-	for (const candidate of candidates) {
-		try {
-			const yaml = requireFromHere(candidate) as {
-				parse: (text: string) => unknown;
-			};
-			if (typeof yaml.parse === "function") return yaml.parse;
-		} catch {
-			// try the next candidate
-		}
-	}
-	throw new ConfigError("CONFIG_PARSER_MISSING", {
-		file: "astro.config.mjs",
-		path: "suntoryTheme.parseYaml",
-		expected: "injected YAML 1.2 parse function",
-		receivedType: "absent",
-		fix: "pass parseYaml (e.g. import { parse } from 'yaml') to suntoryTheme()",
-	});
 }

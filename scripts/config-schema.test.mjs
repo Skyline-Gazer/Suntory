@@ -13,7 +13,11 @@
 //   - unknown non-deprecated keys still fail closed.
 
 import assert from "node:assert/strict";
+import { cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
+import { pathToFileURL } from "node:url";
 import {
 	ConfigError,
 	parseSuntoryConfig,
@@ -108,4 +112,54 @@ test("unknown non-deprecated keys still fail closed", () => {
 		parseSuntoryConfig("unused", parseObj({ ...BASE, unknownKey: 1 })),
 	);
 	assert.match(error.message, /CONFIG_UNKNOWN_KEY/);
+});
+
+test("empty consumer content warns and skips only unavailable optional pages", async () => {
+	const { default: theme } = await import("../src/integration/index.ts");
+	const root = mkdtempSync(path.join(tmpdir(), "suntory-empty-"));
+	try {
+		for (const entry of ["src", "content", "suntory.config.yaml"]) {
+			cpSync(
+				new URL(`../starter/${entry}`, import.meta.url),
+				path.join(root, entry),
+				{ recursive: true },
+			);
+		}
+		const setup = () => {
+			const routes = new Set();
+			const warnings = [];
+			theme().hooks["astro:config:setup"]({
+				config: {
+					root: pathToFileURL(`${root}/`),
+					srcDir: pathToFileURL(`${root}/src/`),
+					site: "https://example.test",
+					base: "/",
+				},
+				command: "build",
+				updateConfig() {},
+				injectRoute({ pattern }) {
+					routes.add(pattern);
+				},
+				logger: {
+					warn(message) {
+						warnings.push(message);
+					},
+					info() {},
+				},
+			});
+			return { routes, warnings };
+		};
+		const full = setup();
+		rmSync(path.join(root, "content"), { recursive: true });
+		mkdirSync(path.join(root, "content"));
+		const empty = setup();
+		assert.ok(
+			empty.warnings.some((message) => message.includes("CONTENT_ROOT_EMPTY")),
+		);
+		for (const route of ["/about", "/friends", "/guestbook"])
+			assert.ok(full.routes.delete(route), route);
+		assert.deepEqual(empty.routes, full.routes);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
 });

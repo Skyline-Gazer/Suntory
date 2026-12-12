@@ -762,3 +762,61 @@ test("public nested bundle owns its attachments even with a custom slug", () => 
 		rmSync(root, { recursive: true, force: true });
 	}
 });
+
+test("attachment visibility follows YAML mappings and fails closed on invalid values", () => {
+	const { root, dist } = publisherTree("yaml");
+	try {
+		const protectedCases = {
+			doubleDraft: '"draft": true',
+			singlePrivate: "'private': true",
+			singleDraft: "'draft': true",
+			doublePrivate: '"private": true',
+			spaced: "draft : true",
+			flow: "{private: true}",
+			alias: "noindex: &on true\nprivate: *on",
+			duplicate: "draft: true\ndraft: false",
+			block: "private: |\n  false",
+			stringTrue: 'draft: "true"',
+			stringFalse: 'private: "false"',
+			malformed: "title: [",
+			sequence: "- title: demo",
+			scalar: "false",
+			nullable: "private: null",
+		};
+		const publicCases = {
+			aliasOff: "draft: &off false\nprivate: *off",
+			tagged: "private: !!bool false",
+			flowPublic: "{draft: false, private: false}",
+			draftOff: "draft: false",
+			privateOff: "private: false",
+			absent: "title: demo",
+		};
+		for (const [name, fields] of Object.entries({
+			...protectedCases,
+			...publicCases,
+		})) {
+			writeBundle(root, name, fields, [["clip.bin", name]]);
+		}
+		const result = publishBundleAttachments({
+			contentRoot: path.join(root, "src", "content", "posts"),
+			distDir: dist,
+			defaultLocale: "en",
+		});
+		assert.deepEqual(
+			result.published.map((file) => file.destination).sort(),
+			Object.keys(publicCases)
+				.map((name) => `posts/${name}/clip.bin`)
+				.sort(),
+		);
+		for (const name of Object.keys(protectedCases))
+			assert.ok(!existsSync(path.join(dist, "posts", name, "clip.bin")), name);
+		for (const name of Object.keys(publicCases))
+			assert.equal(
+				readFileSync(path.join(dist, "posts", name, "clip.bin"), "utf8"),
+				name,
+			);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
+	}
+});
