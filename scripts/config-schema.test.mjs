@@ -163,3 +163,55 @@ test("empty consumer content warns and skips only unavailable optional pages", a
 		rmSync(root, { recursive: true, force: true });
 	}
 });
+
+test("removed devPrivatePreview warns without changing effective config", () => {
+	const baseline = parseSuntoryConfig("", parseObj({ ...BASE }));
+	const parsed = parseSuntoryConfig(
+		"",
+		parseObj({ ...BASE, devPrivatePreview: true }),
+	);
+	assert.match(
+		parsed.deprecations.join(" "),
+		/CONFIG_REMOVED_KEY.*devPrivatePreview.*remove.*draft/,
+	);
+	assert.deepEqual(parsed.config, baseline.config);
+});
+
+test("post schema rejects resolved legacy keys before dropping or publishing content", async () => {
+	const { parseFrontmatter } = await import("astro/markdown");
+	const { suntoryCollections } = await import("../src/collections.ts");
+	const { schema } = suntoryCollections().posts;
+	const parse = (fields) =>
+		schema.safeParse(
+			parseFrontmatter(
+				`---\ntitle: Example\npublished: 2026-01-01\n${fields}\n---\n`,
+			).frontmatter,
+		);
+	for (const fields of [
+		"private: true",
+		'"private": true',
+		"noindex: &flag true\nprivate: *flag",
+		"private: !!bool true",
+		"<<: {private: true}",
+		'private: "false"',
+		"private: null",
+	]) {
+		const result = parse(fields);
+		assert.equal(result.success, false, fields);
+		assert.deepEqual(result.error.issues[0].path, ["private"]);
+		assert.match(result.error.issues[0].message, /draft: true/);
+	}
+	for (const fields of ["private: false", "draft: &off false\nprivate: *off"]) {
+		assert.match(
+			parse(fields).error.issues[0].message,
+			/remove "private: false"/,
+		);
+	}
+	for (const key of ["password", "passwordHint", "encrypted"]) {
+		assert.match(
+			parse(`${key}: true`).error.issues[0].message,
+			/LEGACY_ENCRYPTION_FORBIDDEN/,
+		);
+	}
+	assert.equal("private" in parse("").data, false);
+});

@@ -8,7 +8,7 @@
 //   - same-locale collisions, `../` traversal, absolute paths,
 //     percent-encoded escapes, and symlinks pointing outside the content
 //     root all fail closed;
-//   - draft/private (protected) posts copy 0 bytes.
+//   - draft/legacy (protected) posts copy 0 bytes.
 
 import assert from "node:assert/strict";
 import {
@@ -48,6 +48,7 @@ function makeBundle(root, localeDir, bundleName, files) {
 
 function entry(root, localeDir, bundleName, qualifiedId, opts = {}) {
 	return {
+		routeSlug: qualifiedId,
 		qualifiedId,
 		filePath: path.join(root, localeDir, bundleName, "index.md"),
 		protectedPost: opts.protectedPost === true,
@@ -99,7 +100,7 @@ test("localized bundles sharing an id and filename plan to locale-qualified dest
 	}
 });
 
-test("protected (draft/private/legacy) bundles plan 0 bytes", () => {
+test("protected (draft/legacy/legacy) bundles plan 0 bytes", () => {
 	const root = tempRoot("protected");
 	try {
 		makeBundle(root, ".", "secret", { "leak.png": "SECRET" });
@@ -267,6 +268,7 @@ test("symlinked bundle directory roots fail closed", () => {
 			planBundleAttachments({
 				entries: [
 					{
+						routeSlug: "aliased",
 						qualifiedId: "aliased",
 						filePath: path.join(root, "aliased", "index.md"),
 						protectedPost: false,
@@ -511,7 +513,7 @@ test("noindex/unlisted bundles publish attachments (direct-URL contract)", () =>
 	}
 });
 
-test("draft/private bundles copy 0 bytes", () => {
+test("draft/legacy bundles copy 0 bytes", () => {
 	const { root, dist } = publisherTree("protected");
 	try {
 		writeBundle(
@@ -565,7 +567,7 @@ test("inline YAML comments on protected flags do not leak attachments", () => {
 	}
 });
 
-test("privacy flags coerce exactly like the schema's z.boolean()", () => {
+test("draft and legacy fields fail closed regardless of scalar spelling", () => {
 	const { root, dist } = publisherTree("coercion");
 	try {
 		// YAML 1.2 §10: `True`/`TRUE` are true; `false` is false; a bare
@@ -611,8 +613,8 @@ test("privacy flags coerce exactly like the schema's z.boolean()", () => {
 		// as protected (0 bytes) instead of leaking; nothing throws
 		assert.equal(threw, null, "publication must not throw on a public tree");
 		assert.ok(!existsSync(path.join(dist, "posts", "bare-yes-string")));
-		// exact booleans keep working, in both directions
-		assert.ok(existsSync(path.join(dist, "posts", "explicit-false", "c.png")));
+		// Even a resolved false on the removed key must stay protected.
+		assert.ok(!existsSync(path.join(dist, "posts", "explicit-false", "c.png")));
 		assert.ok(!existsSync(path.join(dist, "posts", "true-upper")));
 		assert.ok(!existsSync(path.join(dist, "posts", "all-caps")));
 	} finally {
@@ -621,7 +623,7 @@ test("privacy flags coerce exactly like the schema's z.boolean()", () => {
 	}
 });
 
-test("locale-qualified destinations isolate same-id bundles per locale", () => {
+test("localized attachments follow their respective page paths", () => {
 	const { root, dist } = publisherTree("locale");
 	try {
 		writeBundle(
@@ -642,12 +644,9 @@ test("locale-qualified destinations isolate same-id bundles per locale", () => {
 			defaultLocale: "en",
 		});
 		const zh = readFileSync(
-			path.join(dist, "posts", "zh-cn", "my-bundle", "photo.png"),
+			path.join(dist, "posts", "my-bundle", "photo.png"),
 			"utf8",
 		);
-		// Uniform locale qualification (E-R2-002 v1.1 §3): the default
-		// locale qualifies like any other, so the same-id bundles never
-		// share a destination even when filenames collide.
 		const en = readFileSync(
 			path.join(dist, "posts", "en", "my-bundle", "photo.png"),
 			"utf8",
@@ -782,13 +781,14 @@ test("attachment visibility follows YAML mappings and fails closed on invalid va
 			sequence: "- title: demo",
 			scalar: "false",
 			nullable: "private: null",
-		};
-		const publicCases = {
 			aliasOff: "draft: &off false\nprivate: *off",
 			tagged: "private: !!bool false",
 			flowPublic: "{draft: false, private: false}",
-			draftOff: "draft: false",
+
 			privateOff: "private: false",
+		};
+		const publicCases = {
+			draftoff: "draft: false",
 			absent: "title: demo",
 		};
 		for (const [name, fields] of Object.entries({
@@ -815,6 +815,82 @@ test("attachment visibility follows YAML mappings and fails closed on invalid va
 				readFileSync(path.join(dist, "posts", name, "clip.bin"), "utf8"),
 				name,
 			);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
+	}
+});
+
+test("Astro resolves a merged draft even when the config YAML parser misses it", () => {
+	const { root, dist } = publisherTree("merge");
+	try {
+		writeBundle(
+			root,
+			"merged",
+			"title: t\npublished: 2026-01-01\n<<: {draft: true}",
+			[["note.bin", "hidden"]],
+		);
+		assert.deepEqual(
+			publishBundleAttachments({
+				contentRoot: path.join(root, "src", "content", "posts"),
+				distDir: dist,
+				defaultLocale: "en",
+			}).published,
+			[],
+		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
+	}
+});
+
+test("only supported bundle indexes publish to the resolved route slug", () => {
+	const root = tempRoot("routes");
+	try {
+		const posts = path.join(root, "posts");
+		const distDir = path.join(root, "dist");
+		for (const ext of ["md", "mdx", "markdown"]) {
+			const dir = path.join(posts, "Group", ext);
+			mkdirSync(dir, { recursive: true });
+			writeFileSync(
+				path.join(dir, `index.${ext}`),
+				"---\ntitle: t\nlang: zh-CN\n" +
+					(ext === "mdx" ? '"slug": custom.md\n' : "") +
+					"---\n",
+			);
+			writeFileSync(path.join(dir, "note.bin"), ext);
+		}
+		assert.deepEqual(
+			publishBundleAttachments({
+				contentRoot: posts,
+				distDir,
+				defaultLocale: "en",
+			}).published.map((f) => f.destination),
+			["posts/custom/note.bin", "posts/group/md/note.bin"],
+		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("two locales cannot write the same physical route and diagnostics name both", () => {
+	const { root, dist } = publisherTree("locale-conflict");
+	try {
+		for (const locale of ["en", "zh-CN"]) {
+			writeBundle(root, locale, `lang: ${locale}\nslug: shared`, [
+				["note.bin", locale],
+			]);
+		}
+		assert.throws(
+			() =>
+				publishBundleAttachments({
+					contentRoot: path.join(root, "src", "content", "posts"),
+					distDir: dist,
+					defaultLocale: "en",
+				}),
+			/ATTACHMENT_COLLISION.*en\/shared.*zh-cn\/shared/,
+		);
+		assert.ok(!existsSync(path.join(dist, "posts")));
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 		rmSync(dist, { recursive: true, force: true });

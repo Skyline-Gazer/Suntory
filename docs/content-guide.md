@@ -11,7 +11,7 @@
 | `title` | string | ✅ | — | 标题 |
 | `published` | date | ✅ | — | 发布时间 |
 | `updated` | date | — | — | 更新时间 |
-| `draft` | boolean | — | `false` | 草稿 |
+| `draft` | boolean | — | `false` | 开发时可预览，生产构建不输出文章或附件 |
 | `description` | string | — | `""` | 摘要 / SEO 描述 |
 | `image` | string | — | `""` | 封面图 |
 | `tags` | string[] | — | `[]` | 标签 |
@@ -23,8 +23,8 @@
 | `licenseName` | string | — | `""` | 原文许可名 |
 | `licenseUrl` | string | — | `""` | 本文许可（覆盖站点默认 `licenseConfig`） |
 | `comment` | boolean | — | `true` | 是否开评论 |
-| `password` | string | — | `""` | 加密口令（非空则全文加密，见下文） |
-| `passwordHint` | string | — | `""` | 口令提示 |
+| `unlisted` | boolean | — | `false` | 保留直链，生产环境不进入列表、订阅源或索引 |
+| `noindex` | boolean | — | `false` | 保留页面和站内列表，从站点地图、订阅源、搜索和大模型文本导出中排除 |
 | `series` | string | — | `""` | 系列名 |
 | `seriesOrder` | number | — | — | 系列内序号 |
 | `prevTitle` / `prevSlug` / `nextTitle` / `nextSlug` | string | — | `""` | 上一篇/下一篇，构建期自动填充，**内部使用勿手填** |
@@ -55,7 +55,7 @@
 | --- | --- | --- | --- | --- |
 | `title` | string | ✅ | — | 项目名 |
 | `published` | date | ✅ | — | 发布时间 |
-| `draft` | boolean | — | `false` | 草稿 |
+| `draft` | boolean | — | `false` | 开发时可预览，生产构建不输出文章或附件 |
 | `order` | number | — | — | 排序 |
 | `description` | string | — | `""` | 项目描述 |
 | `image` | string | — | `""` | 封面图 |
@@ -70,13 +70,10 @@
 
 多篇文章填同一个 `series` 名即成系列；文章页按 `seriesOrder` 排序列出系列目录。`prev/next` 四个字段是构建期由内容工具自动填充的派生字段（基于发布时间顺序），手填会被覆盖。
 
-## 加密文章
+## 文章附件与旧字段迁移
 
-frontmatter 填 `password` 即触发全文加密。机制（`src/utils/crypto-utils.ts`）：
+使用主题包时，将文章放在 `content/posts/`。只有 `index.md` 和 `index.mdx` 定义文章目录，Markdown 文件不作为附件复制。例如，`group/chapter/index.md` 中的 `[笔记](note.bin)` 对应 `/posts/group/chapter/note.bin`。指定 `slug` 后附件跟随文章路径，`lang` 不增加路径前缀。
 
-- AES-256-GCM；密钥派生 PBKDF2（100,000 次迭代，SHA-256）；盐与 IV 由 slug + password 派生；
-- 密文为 base64 帧格式，构建期在 `EncryptedContent.astro` / `EncryptedPost.astro` 生成，客户端解密后派发 `password:decrypted` 事件；FloatingTOC、FancyboxManager、GithubCardManager、SidebarTOC 等监听该事件重新初始化。
+任何顶层 `private` 字段都会阻止构建。若值为布尔值 `false`，请手动删除该字段。其他情况请手动改为 `draft: true`，避免意外发布。
 
-**作者流程**：给文章 frontmatter 填 `password: "口令"` 与可选 `passwordHint: "提示"`，正文正常书写即可。口令明文保存在 frontmatter 里——仓库若公开，读者可从 git 历史看到口令；这是「防君子」机制，**不是安全边界**（见 [`../rules/safety.md`](../rules/safety.md)）。
-
-**可见性边界**：`password` 只加密正文渲染（Markdown 正文及其内嵌资源）。frontmatter 的 `title`、`description`、标签、封面属于公开元数据——首页与列表卡片照常展示 `description`，不要把秘密写进摘要。为避免在站外渠道暗示可读内容，派生出口对受保护页统一降级：RSS/Atom 只保留标题与日期（摘要置空）、`llms.txt` 与 `/api/allPostMeta.json` 摘要置空、OG 图 / JSON-LD / `meta description` / 分享海报改用「此内容已被密码保护」提示语、sitemap 移除文章页与受保护相册页。
+文章加密、密码保护和解密功能已移除。出现 `password`、`passwordHint` 或 `encrypted` 时构建失败。请先将敏感内容保存在发布目录之外，再决定是否公开。构建不会自动迁移文章。

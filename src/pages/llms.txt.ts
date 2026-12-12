@@ -83,8 +83,7 @@ export const GET: APIRoute = async ({ site }) => {
 		(pageEntry) => !pageEntry.pageKey || siteConfig.pages[pageEntry.pageKey],
 	);
 	// Canonical visibility (L5-WP-10/11A): getSortedPosts applies the single
-	// canonical predicate (draft/private/unlisted excluded in prod, private
-	// everywhere); noindex posts stay out of llms.txt too.
+	// canonical predicate (draft/unlisted excluded in prod); noindex posts stay out of llms.txt too.
 	const posts = (await getSortedPosts()).filter(
 		(post) => post.data.noindex !== true,
 	);

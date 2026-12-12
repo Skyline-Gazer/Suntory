@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { AstroIntegration } from "astro";
 import { close, createIndex } from "pagefind";
+import { parse as parseConfigYaml } from "yaml";
 import { detectLegacyGalleryFiles } from "../../scripts/lib/legacy-gallery-guard";
 import { normalizeBaseUrl } from "../../scripts/site-root";
 import {
@@ -40,7 +41,6 @@ import {
 } from "./theme-consumer";
 import { resolveThemeFonts } from "./theme-fonts";
 import { themeSitemap } from "./theme-sitemap.mjs";
-import { defaultYamlParse } from "./yaml-parser";
 
 export {
 	ConfigError,
@@ -59,11 +59,7 @@ export type SuntoryThemeOptions = {
 	allowEmptyContent?: boolean;
 	/** Site-owned YAML 1.2 config file, relative to the project root. */
 	configFile?: string;
-	/**
-	 * Injected YAML 1.2 parser (e.g. `yaml`'s `parse`). Injected rather than
-	 * imported so the module loads identically from Astro build code and plain
-	 * Node test processes.
-	 */
+	/** Optional YAML 1.2 parser for site configuration only. */
 	parseYaml?: (text: string) => unknown;
 };
 
@@ -198,7 +194,7 @@ export default function suntoryTheme(
 				// (Sourcery review finding, PR #117).
 				buildContextRoot = root;
 				const isProd = command === "build" || command === "preview";
-				const parse = parseYaml ?? defaultYamlParse();
+				const parse = parseYaml ?? parseConfigYaml;
 				const packageRoot = themePackageRoot(import.meta.url);
 				packagedConsumer = packageRoot !== path.resolve(root);
 				const configPath = packagedConsumer
@@ -373,7 +369,7 @@ export default function suntoryTheme(
 			"astro:build:done": async ({ dir, logger }) => {
 				// ICR-OD-05=A build wiring (deferred from L5-WP-11A to keep the
 				// 11A || 11B write scopes disjoint): plan and publish Leaf Page
-				// Bundle attachments to `posts/<qualifiedId>/<reference>` under
+				// Bundle attachments to `posts/<routeSlug>/<reference>` under
 				// dist. Planning is pure (planBundleAttachments) and fail-closed;
 				// the publisher copies only planned files.
 				const contextRoot =
@@ -385,7 +381,7 @@ export default function suntoryTheme(
 						? path.resolve(rootOverride)
 						: path.resolve(contextRoot, "src/content/posts"));
 				const distDir = fileURLToPath(dir);
-				const parse = parseYaml ?? defaultYamlParse();
+				const parse = parseYaml ?? parseConfigYaml;
 				const defaultLocale = packagedConsumer
 					? consumerLocale
 					: readConfigFile(contextRoot, configFile, parse).config.locales
@@ -397,7 +393,6 @@ export default function suntoryTheme(
 								contentRoot,
 								distDir,
 								defaultLocale,
-								parseYaml: parse,
 							});
 				if (packagedConsumer) {
 					try {

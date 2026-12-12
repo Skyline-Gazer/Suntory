@@ -8,24 +8,19 @@ import {
 	canonicalLocale,
 	validateFeedIdentity,
 } from "../lib/content-identity";
+import { isPostRoutable } from "../lib/post-visibility";
 
 // Canonical public discovery predicate (OD-03 / ICR-OD-16, L5-WP-10):
-// draft/private are never public; unlisted is direct-URL-only (200) but
+// drafts are never public; unlisted is direct-URL-only (200) but
 // excluded from every listing, feed, taxonomy, and index surface.
 // noindex still appears in on-site listings (it renders normally) but is
 // excluded from sitemap/feeds/llms/allPostMeta via the surfaces that
 // consume their own filters — see astro.config.mjs, feed-utils, llms.txt.
 export function isPubliclyListed(
-	data: { draft?: boolean; private?: boolean; unlisted?: boolean },
+	data: { draft?: boolean; unlisted?: boolean },
 	isProd: boolean,
 ): boolean {
-	// private is never listed anywhere — including the dev server — so private
-	// metadata cannot leak through dev-only preview endpoints such as
-	// /api/allPostMeta.json (Devin review finding, PR #111), and private cards
-	// can't appear in dev listings pointing at routes that never exist.
-	if (data.private === true) return false;
-	if (!isProd) return true;
-	return data.draft !== true && data.unlisted !== true;
+	return isPostRoutable(data, isProd) && (!isProd || data.unlisted !== true);
 }
 
 // 置顶优先，再按发布日期降序
@@ -144,7 +139,7 @@ export async function getFeedIdentitiesForPosts(
 
 /**
  * Posts eligible to emit direct routes for [...slug].getStaticPaths
- * (L5-WP-10, OD-03/ICR-OD-16): private never emits; drafts emit in dev only
+ * (L5-WP-10, OD-03/ICR-OD-16): drafts emit in dev only
  * (authoring preview, same gate isPubliclyListed opens); unlisted emits —
  * its contract is direct-URL 200 with zero listing presence. Neighbors are
  * assigned exactly like getSortedPosts so post navigation (prev/next) works
@@ -154,11 +149,9 @@ export async function getFeedIdentitiesForPosts(
 export async function getSortedPostsForRoutes(): Promise<
 	CollectionEntry<"posts">[]
 > {
-	const blogEntries = await getCollection("posts", ({ data }) => {
-		if (data.private === true) return false;
-		if (data.draft === true) return !import.meta.env.PROD;
-		return true;
-	});
+	const blogEntries = await getCollection("posts", ({ data }) =>
+		isPostRoutable(data, import.meta.env.PROD),
+	);
 	const sorted = blogEntries.sort(sortPinnedThenPublished);
 	assignNeighbors(sorted);
 	return sorted;

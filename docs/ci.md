@@ -20,5 +20,5 @@
 
 - 测试套件：`pnpm test:code-groups`（Playwright，服务生产构建于端口 4336，需先 `pnpm exec playwright install chromium`）；`pnpm test:links`（Node 内置 test runner，覆盖链接检查器的回归用例）。
 - `src/components/features/CodeGroupManager.spec.ts` 由 Playwright 套件消费。
-- Node 22 的 Playwright 套件复用根路径生产构建，覆盖代码块、加密页面、阅读流程、可访问性和禁用状态。阅读流程通过页面实际链接导航，负向测试移除归档链接后必须检测到缺失。
+- Node 22 的 Playwright 套件复用根路径生产构建，覆盖代码块、文章发布范围与旧加密示例的 404 响应、阅读流程、可访问性和禁用状态。阅读流程通过页面实际链接导航，负向测试移除归档链接后必须检测到缺失。
 - L5 包对应的 Node 测试在根路径 Playwright 完成后依次执行，避免子路径测试覆盖预览所用的 `dist/`。单包候选缺少尚未集成的实现时记录不适用，检测到包实现变更但缺少测试文件时 CI 失败。WP-04 存在时，另行清空输出并运行 `BASE_URL=/blog/ pnpm build`。

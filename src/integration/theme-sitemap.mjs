@@ -1,8 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import sitemap from "@astrojs/sitemap";
-import matter from "gray-matter";
+import { parseFrontmatter } from "astro/markdown";
 import { siteConfig } from "../config";
+import { isPostRoutable } from "../lib/post-visibility";
 
 function toRelativePath(pathname) {
 	return decodeURIComponent(pathname).replace(/^\/+|\/+$/g, "");
@@ -15,12 +16,7 @@ function sitemapRoute(pathname, basePath) {
 }
 
 // Slugs of posts excluded from the sitemap by the canonical visibility
-// predicate (draft/private/noindex/unlisted). Computed once at config-load
-// time by parsing frontmatter with gray-matter (the same YAML semantics the
-// content loader uses — CRLF files, inline comments and quoted booleans all
-// parse identically) from the posts directory directly — the Astro content
-// store is not available at config scope, and a regex scraper over built HTML
-// (the old F-34-era approach) is neither canonical nor needed.
+// predicate before the Astro content store is available.
 function scanHiddenSlugs(postsDir) {
 	const hidden = new Set();
 	const scan = (dir) => {
@@ -34,10 +30,9 @@ function scanHiddenSlugs(postsDir) {
 			if (!/\.mdx?$/.test(entry.name)) continue;
 			try {
 				const raw = readFileSync(child, "utf-8");
-				const data = matter(raw).data ?? {};
+				const data = parseFrontmatter(raw).frontmatter;
 				if (
-					data.draft === true ||
-					data.private === true ||
+					!isPostRoutable(data, true) ||
 					data.noindex === true ||
 					data.unlisted === true
 				) {
@@ -73,7 +68,7 @@ export function themeSitemap(postsDir, basePath) {
 			const url = new URL(page);
 			const pathname = sitemapRoute(url.pathname, basePath);
 			// Canonical visibility (L5-WP-10, OD-03/ICR-OD-16): posts flagged
-			// draft/private/noindex/unlisted are excluded from sitemap-*.xml.
+			// draft/noindex/unlisted are excluded from sitemap-*.xml.
 			// The set is computed once at config load from the content store.
 			if (pathname.startsWith("/posts/")) {
 				// Sitemap URLs are percent-encoded; hiddenSitemapSlugs holds raw

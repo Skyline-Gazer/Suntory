@@ -12,8 +12,8 @@ export const prerender = true;
  * (the canonical route-eligibility predicate) minus `noindex` posts (Devin +
  * CodeRabbit review findings, PR #112): a static `.md` file carries no
  * response headers, so the HTML page's robots meta cannot protect it — the
- * only fail-closed policy for mirrors is not to emit them at all. private
- * never emits; drafts emit in dev only; unlisted emits (direct-URL contract)
+ * only fail-closed policy for mirrors is not to emit them at all.
+ * Drafts emit in dev only; unlisted emits (direct-URL contract)
  * — so remaining mirror routes and HTML routes agree 1:1.
  *
  * A trailing-slash-free `.md` file is emitted alongside the `/posts/<slug>/`

@@ -49,7 +49,6 @@ export type SuntoryConfig = {
 		>;
 	};
 	build: { instant?: string };
-	devPrivatePreview: boolean;
 };
 
 const termSchema = z.strictObject({
@@ -88,9 +87,6 @@ const suntoryConfigSchemaImpl: z.ZodType<SuntoryConfig> = z.strictObject({
 		.strictObject({ tags: z.record(z.string(), termSchema).default({}) })
 		.default({ tags: {} }),
 	build: z.strictObject({ instant: z.string().optional() }).default({}),
-	// Dev-only opt-in preview of private content. Production is always
-	// fail-closed: the projected value is false there regardless of the input.
-	devPrivatePreview: z.boolean().default(false),
 });
 
 export const suntoryConfigSchema: typeof suntoryConfigSchemaImpl =
@@ -239,6 +235,12 @@ const DEPRECATED_KEYS: Array<{
 	apply: boolean;
 }> = [
 	{
+		path: ["devPrivatePreview"],
+		label: "devPrivatePreview",
+		replacement: null,
+		apply: false,
+	},
+	{
 		path: ["legacyComments"],
 		label: "legacyComments",
 		replacement: null,
@@ -344,7 +346,7 @@ function extractDeprecations(
 		deprecations.push(
 			entry.replacement
 				? `[CONFIG_DEPRECATED_KEY] file=${file} path=${entry.label} replacement=${entry.replacement} fix=rename ${entry.label} to ${entry.replacement}; the deprecated alias is accepted with a warning`
-				: `[CONFIG_REMOVED_KEY] file=${file} path=${entry.label} replacement=none fix=remove ${entry.label} (OUT-0488)`,
+				: `[CONFIG_REMOVED_KEY] file=${file} path=${entry.label} replacement=none fix=remove ${entry.label} ${entry.label === "devPrivatePreview" ? "(removed; use draft: true on articles for development preview)" : "(OUT-0488)"}`,
 		);
 	}
 	return deprecations;

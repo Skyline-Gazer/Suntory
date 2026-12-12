@@ -30,10 +30,9 @@
 - 入口：`src/components/features/Live2DWidget.astro`、`SpineModel.astro`；演示模型与 Spine 运行时均已按许可移除（`1f57a0d` 与当前 G1 清理，见 [`asset-provenance.md`](asset-provenance.md)）。启用时自备资源放在 `public/pio/`（Spine 运行时需自行取得 Esoteric Software 授权）。
 - 关闭：`scripts/prune-pio-assets.ts` 在构建后从 `dist/` 删除未用模型目录与孤儿 chunk（两者全关时约省 15 MiB）。
 
-## 加密文章
+## 文章发布
 
-- 机制与作者流程：[`content-guide.md`](content-guide.md) §加密文章。
-- 入口：`src/utils/crypto-utils.ts`（AES-256-GCM + PBKDF2 100k）、`src/components/features/EncryptedContent.astro`、`EncryptedPost.astro`；客户端解密后派发 `password:decrypted`，FloatingTOC / FancyboxManager / GithubCardManager / SidebarTOC 监听重初始化。
+`src/collections.ts` 校验文章字段，`src/utils/content-utils.ts` 决定列表与直链的可见性。草稿仅供开发预览，`unlisted` 和 `noindex` 页面仍可通过直链访问。文章加密已移除，参见[旧字段迁移](content-guide.md#文章附件与旧字段迁移)。
 
 ## 动态（说说）
 

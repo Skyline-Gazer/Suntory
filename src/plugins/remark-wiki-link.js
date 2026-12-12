@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { slug } from "github-slugger";
 import matter from "gray-matter";
+import { isPostRoutable } from "../lib/post-visibility";
 import { getApiUrlList, processCoverImageSync } from "../utils/image-utils";
 import { joinUrl } from "../utils/url-utils";
 
@@ -87,16 +88,14 @@ function toPostId(meta, postsDir) {
 }
 
 /**
- * Canonical visibility guard (L5-WP-10, OD-03/ICR-OD-16): private/draft posts
+ * Canonical visibility guard (L5-WP-10, OD-03/ICR-OD-16): draft posts
  * must never render anywhere; unlisted links stay plain-text (no card/meta
- * leak), while noindex posts render normally. This plugin reads raw
- * frontmatter outside the content store, so the check duplicates the schema's
- * defaults here (undefined = false).
+ * leak), while noindex posts render normally.
  */
 function isHiddenMeta(meta) {
 	if (!meta) return false;
 	const d = meta.data ?? {};
-	return d.draft === true || d.private === true;
+	return !isPostRoutable(d, true);
 }
 
 function readMetaFile(filePath) {
@@ -391,7 +390,7 @@ function createWikiLinkCard(parsed, context) {
 	if (!meta) {
 		return null;
 	}
-	// Canonical visibility (L5-WP-10): private/draft targets render no card at
+	// Canonical visibility (L5-WP-10): draft targets render no card at
 	// all; unlisted targets render a plain link without metadata (title only).
 	if (isHiddenMeta(meta)) {
 		return null;
@@ -478,7 +477,7 @@ function createWikiLink(value, postsDir) {
 	const meta = parsed.contentPath
 		? readPostMeta(parsed.contentPath, postsDir)
 		: null;
-	// Canonical visibility (L5-WP-10): private/draft targets must not resolve
+	// Canonical visibility (L5-WP-10): draft targets must not resolve
 	// into navigable links (they emit no routes); unlisted stays linkable —
 	// the direct URL is allowed to be discovered through explicit references.
 	if (isHiddenMeta(meta)) {

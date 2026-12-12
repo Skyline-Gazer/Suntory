@@ -4,7 +4,7 @@
  * Canonical publication visibility across every built surface, driven by the
  * synthetic fixture posts committed alongside this spec:
  *
- *   wp10-fixture-private  (private: true)   — never emitted anywhere
+ *   wp10-fixture-draft  (draft: true)   — never emitted anywhere
  *   wp10-fixture-noindex  (noindex: true)   — renders + robots meta; absent from
  *                                             sitemap/RSS/Atom/llms/allPostMeta/Pagefind
  *   wp10-fixture-unlisted (unlisted: true)  — direct URL 200; zero entries in every
@@ -20,7 +20,7 @@ import zlib from "node:zlib";
 import { expect, test } from "@playwright/test";
 
 const FIXTURE_SLUGS = {
-	private: "wp10-fixture-private",
+	draft: "wp10-fixture-draft",
 	noindex: "wp10-fixture-noindex",
 	unlisted: "wp10-fixture-unlisted",
 } as const;
@@ -62,8 +62,8 @@ async function collectFeedAndIndexBodies(): Promise<string[]> {
 }
 
 test.describe("canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)", () => {
-	test("draft/private fixture emits zero built routes, feeds, llms, allPostMeta, sitemap, OG, Pagefind", async () => {
-		const slug = FIXTURE_SLUGS.private;
+	test("draft fixture emits zero built routes, feeds, llms, allPostMeta, sitemap, OG, Pagefind", async () => {
+		const slug = FIXTURE_SLUGS.draft;
 
 		// 0 built routes
 		expect(
@@ -139,7 +139,7 @@ test.describe("canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)", 
 			expect(body).not.toContain(slug);
 		}
 
-		// OG still emits for unlisted: the contract blocks only draft/private
+		// OG still emits for unlisted: the contract blocks only draft
 		// from OG; unlisted renders normally and its OG image stays.
 		expect(
 			existsSync(path.join(distRoot, "og", `${slug}.png`)),

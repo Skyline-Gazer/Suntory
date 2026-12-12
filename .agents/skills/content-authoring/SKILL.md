@@ -1,6 +1,6 @@
 ---
 name: content-authoring
-description: 撰写文章/动态/项目卡片：frontmatter、系列、加密文章、脚手架命令
+description: 撰写文章/动态/项目卡片：frontmatter、系列、旧字段迁移、脚手架命令
 ---
 
 # 内容创作
@@ -12,7 +12,7 @@ description: 撰写文章/动态/项目卡片：frontmatter、系列、加密文
 1. `pnpm new-post <slug>`（posts，时间戳 slug）或 `pnpm new-dynamic`（alias `new-d`）；projects/spec 手动建文件。
 2. 按 `docs/content-guide.md` 的字段表填 frontmatter；`published` 必填（date），`spec` 不接受任何 frontmatter 字段。
 3. 系列：同 `series` 名 + `seriesOrder`；`prev/next` 四字段勿手填（构建期自动填充）。
-4. 加密文章：`password` + 可选 `passwordHint`；理解其非安全边界（`rules/safety.md`）。
+4. 按 `docs/content-guide.md` 检查已移除的发布和加密字段，避免意外公开。
 5. 自定义语法（callout、code-group、mermaid、wiki 链接等）查 `docs/markdown-pipeline.md` 语法速查表；容器前后留空行。
 
 ## 验证

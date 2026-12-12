@@ -53,7 +53,7 @@ const showSponsorButton =
 const showPostActionCard = siteConfig.post.share || showSponsorButton;
 
 export async function getStaticPaths() {
-	// Canonical visibility (OD-03/ICR-OD-16): private never emits routes;
+	// Canonical visibility (OD-03/ICR-OD-16):
 	// drafts emit in dev only so listings' draft links resolve instead of
 	// 404ing; unlisted still emits (direct URL renders 200) but is excluded
 	// from every listing/feed/index upstream. getSortedPostsForRoutes also
@@ -249,7 +249,7 @@ const seriesData = await getSeriesPosts(entry);
   {/* Canonical visibility (OD-03/ICR-OD-16): noindex keeps search engines out
       while the page still renders for direct links; unlisted renders but is
       excluded from all listings/feeds/indexes upstream. */}
-  {(entry.data.noindex || entry.data.private || entry.data.draft) && (
+  {(entry.data.noindex || entry.data.draft) && (
     <meta slot="head" name="robots" content="noindex, noarchive" />
   )}
 

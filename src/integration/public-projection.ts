@@ -125,9 +125,6 @@ export type PublicProjection = {
 		>;
 	};
 	content: { posts: string; pages: string };
-	// Dev-only opt-in preview of private content; production is always false
-	// (fail-closed) regardless of the source config.
-	preview: { private: boolean };
 };
 
 /**
@@ -172,8 +169,6 @@ export function publicProjection(
 			posts: config.content.posts,
 			pages: config.content.pages,
 		},
-		// Dev-only private preview is opt-in; production is always fail-closed.
-		preview: { private: !isProd && config.devPrivatePreview === true },
 	};
 }
 

@@ -8,6 +8,7 @@ import { ImageResponse } from "takumi-js/response";
 import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { removeFileExtension } from "@/utils/url-utils";
+import { isPostRoutable } from "../../lib/post-visibility";
 import { isSafeRelativePath, resolveWorkspacePath } from "../../lib/safe-path";
 import { requireFromTheme } from "../../lib/theme-dependencies";
 
@@ -19,9 +20,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
 	}
 
 	const allPosts = await getCollection("posts");
-	// Canonical visibility (L5-WP-10): draft/private excluded from OG surface.
-	const publishedPosts = allPosts.filter(
-		(post) => post.data.draft !== true && post.data.private !== true,
+	// Canonical visibility (L5-WP-10): drafts excluded from OG surface.
+	const publishedPosts = allPosts.filter((post) =>
+		isPostRoutable(post.data, true),
 	);
 
 	return publishedPosts.map((post) => {
@@ -260,7 +261,7 @@ export async function GET({
 		day: "numeric",
 	});
 
-	// Canonical visibility (L5-WP-10): draft/private never reach OG generation
+	// Canonical visibility (L5-WP-10): drafts never reach OG generation
 	// (blocked at getStaticPaths below); noindex/unlisted still render OG.
 	const description = post.data.description;
 
