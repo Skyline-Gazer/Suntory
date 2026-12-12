@@ -13,6 +13,12 @@ const projectImages = import.meta.glob<ImageMetadata>(
 	{ import: "default" },
 );
 
+// The theme's built-in images live beside its source when packed.
+const themeImages = import.meta.glob<ImageMetadata>(
+	"../assets/**/*.{png,jpg,jpeg,webp,avif,gif,svg}",
+	{ import: "default" },
+);
+
 // 查找 src 内相对路径对应的 ImageMetadata；找不到返回 null。
 export async function loadLocalImage(
 	src: string,
@@ -23,7 +29,7 @@ export async function loadLocalImage(
 		.normalize(path.join(basePath || "", rel))
 		.replace(/\\/g, "/");
 	const key = `/src/${full}`;
-	const loader = projectImages[key];
+	const loader = projectImages[key] ?? themeImages[`../${full}`];
 	if (!loader) {
 		console.error(
 			`[schema-image] 图片资源未找到: ${key}（src="${src}", basePath="${basePath}"）`,

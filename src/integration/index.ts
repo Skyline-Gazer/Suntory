@@ -11,7 +11,7 @@
 //   - the effective YAML config is read in Node only (server-only);
 //   - routes receive the default-deny public projection;
 //   - client imports of the config modules fail closed (RH-33 guard).
-import { existsSync, globSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -249,6 +249,19 @@ export default function suntoryTheme(
 					? themeVitePlugins(packageRoot, projection)
 					: [];
 				if (packagedConsumer) {
+					const schemaExists = ["ts", "mts", "js", "mjs"].some((ext) =>
+						statSync(new URL(`content.config.${ext}`, config.srcDir), {
+							throwIfNoEntry: false,
+						})?.isFile(),
+					);
+					if (!schemaExists) {
+						throw new ConfigError("CONTENT_SCHEMA_MISSING", {
+							file: "content.config.ts",
+							expected: "Astro content schema in the consumer source directory",
+							receivedType: "absent",
+							fix: "copy starter/src/content.config.ts to the consumer source directory",
+						});
+					}
 					const { content } = siteConfig;
 					consumerLocale = siteConfig.locales.default;
 					const contentPath = resolveWorkspaceRoot(root, content.root);
