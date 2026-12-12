@@ -6,8 +6,26 @@ This directory holds **text-only** execution logs and helper scripts from indepe
 
 | Set | Path | Files | Bytes (approx.) | Role |
 | --- | --- | ---: | ---: | --- |
-| Independent gate | `evidence/gate/` | 96 | 345947 | Gate Owner predicate runs (`GATE-L5-PKG`, P-01…P-14) at candidate `19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91` |
-| Contractor | `evidence/contractor/` | 95 | 375573 | Contractor delivery checks at the same candidate commit |
+| Independent gate | `evidence/gate/` | 104 | 347456 | Gate Owner predicate runs (`GATE-L5-PKG`, P-01…P-14) at candidate `19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91` |
+| Contractor | `evidence/contractor/` | 103 | 377079 | Contractor delivery checks at the same candidate commit |
+
+## Supplemental text files (2026-12-12 follow-up)
+
+Top-level evidence roots also archive these small text artifacts (previously omitted by the first-pass extension filter):
+
+| File | `evidence/gate/` | `evidence/contractor/` |
+| --- | --- | --- |
+| `npm-user-tree-previous.status` | yes | yes |
+| `npm-user-tree-upgrade.status` | yes | yes |
+| `npm-user-tree-rollback.status` | yes | yes |
+| `pnpm-user-tree-previous.status` | yes | yes |
+| `pnpm-user-tree-upgrade.status` | yes | yes |
+| `pnpm-user-tree-rollback.status` | yes | yes |
+| `tarball.sha256` | yes | yes |
+| `suntory.config.yaml` | yes | yes |
+
+**Extension set** for direct-root evidence copies: `.log`, `.exit`, `.json`, `.md`, `.sh`, `.py`, `.mjs`, `.txt`, `.status`, `.yaml`, `.yml`, `.sha256`. Still excluded: `*.tgz`, `*.bin`, all subdirectories (`node_modules`, fixtures, `dist`, caches).
+
 
 ## Deliberately not archived
 

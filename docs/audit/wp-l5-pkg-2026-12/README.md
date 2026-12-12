@@ -31,6 +31,20 @@ The `suntory-theme-6.17.0.tgz` bytes are **not** committed here (reproducible vi
 
 The recorded gate verdict is **PASS**, but that does **not** confer merge authority. [PR #127](https://github.com/Skyline-Gazer/Suntory/pull/127) remains on **HOLD** pending the Owner's integration decision and independent review disposition. Manifest status `IN_PROGRESS` is deliberate.
 
+## Independent review verification (2026-12-12)
+
+Independent review verification is archived under `verification/` (verbatim copies; JSON and markdown may contain local absolute paths as part of their original evidence bytes — not credentials).
+
+On 2026-12-12, **42** inline bot findings (CodeRabbit 18, Sourcery 17, Devin 7; 0 human) were triaged and collapsed to **35** disposition rows in `verification/wp-l5-pkg-independent-review-verification-2026-12-12.json`. **Two** findings were **confirmed blocking** at candidate `19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91`, reproduced independently from the candidate tree:
+
+1. **Public bundle symlink / realpath containment (E5):** a public bundle symlink whose realpath resolves to a protected bundle inside the content root is still planned and copied to public output (`posts/public-post/leak.png` → `private-post/secret.png`).
+2. **Nested bundle recursion (E5 / E3–E4):** the bundle walk recurses into a nested directory that is itself a bundle and plans a protected child bundle's files under the public parent id (`posts/parent/child/secret.pdf`).
+
+These violate retained contract **E5** (realpath/symlink containment — "must hold when the walker runs from the package") and the **E3/E4** eligibility boundary. Gate predicate **P-12** did not include these cases: its fixture set covered symlink escape outside the content root, missing attachments, gallery, and password negatives. The existing packaged suite even asserts that certain cross-bundle symlinks *inside* the content root plan cleanly.
+
+The gate receipt's recorded **PASS remains recorded** as historical evidence. It does **not** establish E5 compliance and does **not** confer merge authority. [PR #127](https://github.com/Skyline-Gazer/Suntory/pull/127) stays on **HOLD** pending bounded remediation and independent revalidation of P-12 at a **new candidate** under the same `GATE-L5-PKG` (a new candidate is a new acceptance object).
+
+
 ## Layout
 
 | Path | Contents |
@@ -44,12 +58,11 @@ The recorded gate verdict is **PASS**, but that does **not** confer merge author
 
 | Path | SHA-256 |
 | --- | --- |
-| `docs/audit/wp-l5-pkg-2026-12/README.md` | `cdaf3acd703f57ae331a1df1eb9c7a92344f27d92f58efc70c7719e32499bfca` |
+| `docs/audit/wp-l5-pkg-2026-12/README.md` | `6d9b3003a1afb541500d3824dc6a33db3fcf4dca3dea6deab072606d8ab5326d` |
 | `docs/audit/wp-l5-pkg-2026-12/contract/wp-l5-pkg-cbe-contract.json` | `0230e645f1cce8ed1b77d4862f5f1fdd100a3aae67ce3dcbab7bc62d6f5cc5e3` |
 | `docs/audit/wp-l5-pkg-2026-12/contract/wp-l5-pkg-cbe-contract.md` | `9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418` |
 | `docs/audit/wp-l5-pkg-2026-12/contract/wp-l5-pkg-owner-approval-2026-12-12.md` | `e234726bbdd28048b49fa8636e2a3fa06920c49792a80a0817291286053cab10` |
 | `docs/audit/wp-l5-pkg-2026-12/dispatch/wp-l5-pkg-dispatch-2026-12-12.md` | `0758b162ac7536a52ed2e4775c85dacb78d64510ddf105d4cc5698f87c514b4c` |
-| `docs/audit/wp-l5-pkg-2026-12/evidence/README.md` | `3dd94b419dd7e24638ca70e25a48479f7286357f50f793999c5bcaf0895a0909` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/adapter-build.exit` | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/adapter-build.log` | `90263f0b58b256a179dfa4c2bae6da406f39c7971a53ed86cda14c868c449023` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/adapter-install.log` | `7552c2f5605a9da8f13041051b39ffdf8bac28aca98b94fecd3577a5d6c1a5ed` |
@@ -96,8 +109,11 @@ The recorded gate verdict is **PASS**, but that does **not** confer merge author
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-upgrade.exit` | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-upgrade.log` | `db674eca0a2a0b0a423baf17d1912adcd0ed4c1fd0d3958d3b8d9008fa053ed0` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-user-tree-previous.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-user-tree-previous.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-user-tree-rollback.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-user-tree-rollback.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-user-tree-upgrade.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-user-tree-upgrade.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm.log` | `03799d78f77c4eb09b083470bb33b15eb8f547631e2cf1d831adbcd71ce18252` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/optional-check.exit` | `4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/optional-check.log` | `e13336eed240d7023227f7fd63ed13e3f9694543c21dd96c0866f0437d5dad55` |
@@ -122,8 +138,11 @@ The recorded gate verdict is **PASS**, but that does **not** confer merge author
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-upgrade.exit` | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-upgrade.log` | `01ca26c6e24d1eae298255bdc38b8dcd77f9fbaa617587116531eba533e82396` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-user-tree-previous.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-user-tree-previous.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-user-tree-rollback.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-user-tree-rollback.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-user-tree-upgrade.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-user-tree-upgrade.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm.log` | `96acf8a476e259799384e249310497112c9b3965877c83475b7de8cc856d3e08` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/preview-stop.log` | `e28da0b1b7bbce6566c193bbb8cfaa5ad9182588fe7b55e883004ff7dd53a4d2` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/previous-pack.json` | `35dcf2c9ee5dd2dacfc962d2901094c9db370d98826732f27cc6485e694113b7` |
@@ -137,6 +156,8 @@ The recorded gate verdict is **PASS**, but that does **not** confer merge author
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/security.exit` | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/security.log` | `935e68237cd4822c5138bc895e27ba4393f580bcc83bb0911091e02a51c1eb01` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/sharp-tree.log` | `7c5a7ef204d6532816633df142f9c1e0ff41b5562bee9d87d487e740e8eafe3c` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/suntory.config.yaml` | `2b2fa1fc730d7cde96d8867e9dfd0bc30b0767620dcbc7fa1b6d0d788ac0a74b` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/tarball.sha256` | `c96c69bc9467f8a827e8bfbb579955a95826bc3cc059539c28f6bd14e1d136a0` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/type-check.exit` | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/type-check.log` | `ca8f4ac3289d0dcb73cf6fb4ab668b1f4d0a8a60cebe23fdd87c996243cc91c8` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/contractor/typescript-tree.log` | `b48e6b93f21924189ff9c0b2e0df60f7391a4be873a93b1e11bc7d96760c06e1` |
@@ -196,8 +217,11 @@ The recorded gate verdict is **PASS**, but that does **not** confer merge author
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-upgrade.exit` | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-upgrade.log` | `bab145e8c67f1f51ee9e38815c7cce070988925dfc550ea79fef2d63a00d6f5b` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-user-tree-previous.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-user-tree-previous.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-user-tree-rollback.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-user-tree-rollback.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-user-tree-upgrade.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-user-tree-upgrade.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm.log` | `0a63f050bd34a71cf475552534f2398d8667e2b743f40eaf72366bf2e355b60b` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/optional-check.exit` | `4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/optional-check.log` | `ccdbe1d4d618c305e0ea10679159a85e9290314508a6d22bf80a14b05522952d` |
@@ -222,8 +246,11 @@ The recorded gate verdict is **PASS**, but that does **not** confer merge author
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-upgrade.exit` | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-upgrade.log` | `28cf56b5b0c1fe03d000cb85c2d68834c3f541c5dab2c6c999eb3801686b8b18` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-user-tree-previous.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-user-tree-previous.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-user-tree-rollback.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-user-tree-rollback.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-user-tree-upgrade.json` | `6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-user-tree-upgrade.status` | `cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm.log` | `4dcd503d0f3fffe225372608edc6f1c2ef96b2045f65f3b2c834389449aaf870` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/repo-build.exit` | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/repo-build.log` | `07c4f0cf953a157f48c7eb6da41a72cf04950cc47167c1192ec8582641d7f568` |
@@ -235,6 +262,8 @@ The recorded gate verdict is **PASS**, but that does **not** confer merge author
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/security.exit` | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/security.log` | `b1c15999a9f3025500358fdebe37441cfd127203b19abe893b5e428746a5af7f` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/sharp-tree.log` | `140c067e87436eab823c8b8b2564cfc95a2853272964fcdc77882c2b2beef3e7` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/gate/suntory.config.yaml` | `2b2fa1fc730d7cde96d8867e9dfd0bc30b0767620dcbc7fa1b6d0d788ac0a74b` |
+| `docs/audit/wp-l5-pkg-2026-12/evidence/gate/tarball.sha256` | `0bc10a46809bb3dd64f732ad8b0bb6dc5401055ef296325d422f7adc41357bbd` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/type-check.exit` | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/type-check.log` | `ca8f4ac3289d0dcb73cf6fb4ab668b1f4d0a8a60cebe23fdd87c996243cc91c8` |
 | `docs/audit/wp-l5-pkg-2026-12/evidence/gate/typescript-tree.log` | `44226b0a5ba2ca36a574f46da1c7ef33a118f57b7c4b3810d38a8ad25d62501e` |
@@ -245,3 +274,5 @@ The recorded gate verdict is **PASS**, but that does **not** confer merge author
 | `docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-contractor-summary-2026-12-12.md` | `ef341a6eee31e6457eb1f5128c1e95d1e92818aae051154f6418a4979ae3a4dd` |
 | `docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12.json` | `807f1c51501f14646cce39c9339dd2e2304312947b454be0497fa867a0ffa2b5` |
 | `docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-summary-2026-12-12.md` | `c9b2784ce4dcc4b12ea985e1b58f7c6de8e87f071fa772821bbe5c9eb3045fe3` |
+| `docs/audit/wp-l5-pkg-2026-12/verification/wp-l5-pkg-independent-review-verification-2026-12-12.json` | `7c1f9874cdac94a460bae0d09b9be7105508b3c8428a56e0b18078e5ed0a9e45` |
+| `docs/audit/wp-l5-pkg-2026-12/verification/wp-l5-pkg-independent-review-verification-2026-12-12.md` | `81b62d20df2d737c99a0eb53e536c1820923fc0ccb38c1bfad86af7fa58f0079` |

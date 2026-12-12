@@ -3708,7 +3708,7 @@
       "gate_verdict": "PASS",
       "gate_receipt_sha256": "807f1c51501f14646cce39c9339dd2e2304312947b454be0497fa867a0ffa2b5",
       "artifact_sha256": "5f6eb8b7171addf63bca02d9f39ea02db0b15f316eb156146793fbc7a1881528",
-      "note": "Delivered and independently gated PASS at the candidate; PR #127 on HOLD pending independent review disposition and Owner integration decision. Status IN_PROGRESS is deliberate: a gate PASS does not confer merge authority.",
+      "note": "Delivered and independently gated PASS at the candidate; PR #127 on HOLD pending independent review disposition and Owner integration decision. Status IN_PROGRESS is deliberate: a gate PASS does not confer merge authority. Independent review verification on 2026-12-12 found two confirmed blocking E5 containment defects at this candidate; the recorded PASS is historical and does not establish E5 compliance or confer merge authority; the WP is blocked pending remediation and revalidation under the same gate.",
       "refs": {
         "requirements_design": {
           "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
@@ -3740,8 +3740,8 @@
           "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12.json"
         },
         "defects_remediation": {
-          "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
-          "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12.json"
+          "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+          "path": "docs/audit/wp-l5-pkg-2026-12/verification/wp-l5-pkg-independent-review-verification-2026-12-12.json"
         },
         "owner_decision": {
           "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
@@ -3763,7 +3763,7 @@
       "verdict_receipt_sha256": "807f1c51501f14646cce39c9339dd2e2304312947b454be0497fa867a0ffa2b5",
       "candidate_commit": "19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91",
       "candidate_tree": "8f2cd208fe7dc60654cc6ee61c403b023862a6de",
-      "note": "Independent Gate Owner verdict PASS over P-01..P-14 at the candidate, receipt preserved verbatim. Status IN_PROGRESS because the work package is on HOLD pending independent review disposition and Owner integration; the PASS does not confer merge authority.",
+      "note": "Independent Gate Owner verdict PASS over P-01..P-14 at the candidate, receipt preserved verbatim. Status IN_PROGRESS because the work package is on HOLD pending independent review disposition and Owner integration; the PASS does not confer merge authority. Independent review verification on 2026-12-12 found two confirmed blocking E5 containment defects at this candidate; the recorded PASS is historical and does not establish E5 compliance or confer merge authority; the WP is blocked pending remediation and revalidation under the same gate.",
       "refs": {
         "requirements_design": {
           "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
@@ -3795,8 +3795,8 @@
           "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12.json"
         },
         "defects_remediation": {
-          "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
-          "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12.json"
+          "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+          "path": "docs/audit/wp-l5-pkg-2026-12/verification/wp-l5-pkg-independent-review-verification-2026-12-12.json"
         },
         "owner_decision": {
           "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
@@ -8401,6 +8401,114 @@
       "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-summary-2026-12-12.md",
       "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
       "sha256": "c9b2784ce4dcc4b12ea985e1b58f7c6de8e87f071fa772821bbe5c9eb3045fe3"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-user-tree-previous.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-user-tree-rollback.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/contractor/npm-user-tree-upgrade.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-user-tree-previous.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-user-tree-rollback.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/contractor/pnpm-user-tree-upgrade.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/contractor/suntory.config.yaml",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "2b2fa1fc730d7cde96d8867e9dfd0bc30b0767620dcbc7fa1b6d0d788ac0a74b"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/contractor/tarball.sha256",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "c96c69bc9467f8a827e8bfbb579955a95826bc3cc059539c28f6bd14e1d136a0"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-user-tree-previous.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-user-tree-rollback.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate/npm-user-tree-upgrade.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-user-tree-previous.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-user-tree-rollback.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate/pnpm-user-tree-upgrade.status",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate/suntory.config.yaml",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "2b2fa1fc730d7cde96d8867e9dfd0bc30b0767620dcbc7fa1b6d0d788ac0a74b"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate/tarball.sha256",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "0bc10a46809bb3dd64f732ad8b0bb6dc5401055ef296325d422f7adc41357bbd"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/verification/wp-l5-pkg-independent-review-verification-2026-12-12.json",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "7c1f9874cdac94a460bae0d09b9be7105508b3c8428a56e0b18078e5ed0a9e45"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/verification/wp-l5-pkg-independent-review-verification-2026-12-12.md",
+      "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+      "sha256": "81b62d20df2d737c99a0eb53e536c1820923fc0ccb38c1bfad86af7fa58f0079"
     }
   ],
   "gate_edge_count": 106,
@@ -8419,7 +8527,9 @@
     "wp_l5_pkg_candidate": "19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91",
     "wp_l5_pkg_candidate_tree": "8f2cd208fe7dc60654cc6ee61c403b023862a6de",
     "wp_l5_pkg_candidate_tag": "archive/wp-l5-pkg/tip-2026-12-12",
-    "wp_l5_pkg_contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418"
+    "wp_l5_pkg_contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+    "wp_l5_pkg_verification_commit": "fbe5a23f93b888e88cfff78b554ac57855116c45",
+    "wp_l5_pkg_verification_report_sha256": "7c1f9874cdac94a460bae0d09b9be7105508b3c8428a56e0b18078e5ed0a9e45"
   },
   "rea_inventory_refs": {
     "decision_requirement_inventory": {

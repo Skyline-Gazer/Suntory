@@ -38,7 +38,7 @@ Each manifest entry `refs` block provides eight pointers:
 | `defects_remediation` | Defects and remediation |
 | `owner_decision` | Owner decision / authorization |
 
-Status vocabulary: `ACCEPTED` | `IN_PROGRESS` | `NOT_STARTED` | `EVIDENCE_MISSING` | `NOT_APPLICABLE`.
+Status vocabulary: `ACCEPTED` | `IN_PROGRESS` | `NOT_STARTED` | `EVIDENCE_MISSING` | `NOT_APPLICABLE` | `INTEGRATED_ON_DEV` (implemented and merged to `dev` via a recorded merge SHA — **not** independently accepted; source [`docs/_meta/l5-delivery-reconciliation-2026-12-11.json`](_meta/l5-delivery-reconciliation-2026-12-11.json)).
 
 ## Phase overview
 
@@ -86,6 +86,8 @@ L5 coding packages (`WP-L5-L5-WP-01` … `WP-L5-L5-WP-11C`): see manifest rows; 
 - Evidence archive: `docs/audit/wp-l5-pkg-2026-12/` — contract, approval record, dispatch record, receipts, and gate/contractor predicate logs. Tarballs, fixtures and `node_modules` are not archived; they are reproducible from the candidate commit.
 - Status `IN_PROGRESS` is deliberate: PR #127 is on HOLD pending independent disposition of review findings and the Owner's integration decision. The recorded gate verdict is `PASS`; a gate PASS does not confer merge authority.
 - Limitations recorded in the gate receipt: P-09 used a synthetic predecessor tarball; the P-14 repack reused worktree `node_modules` after `devbox-install` refused at 96% disk (digest still matched); local verification ran on Node v24.22.3 only, with PR CI green on Node 22 and 24.
+- Independent review verification (2026-12-12): `verification/wp-l5-pkg-independent-review-verification-2026-12-12.json` (sha256 `7c1f9874cdac94a460bae0d09b9be7105508b3c8428a56e0b18078e5ed0a9e45` at commit `fbe5a23f93b888e88cfff78b554ac57855116c45`); 42 inline bot findings collapsed to 35; **two confirmed blocking** E5/E3–E4 containment defects at this candidate (public-bundle symlink realpath leak; nested-bundle recursion planning protected files under a public parent).
+- **Blocking status:** remediation plus independent revalidation of P-12 at a **new candidate** under the same `GATE-L5-PKG` is required; the P-12 fixture set did not cover these in-content-root cases. The original gate **PASS** receipt remains preserved as historical evidence and does not establish E5 compliance or confer merge authority. Both rows remain `IN_PROGRESS`.
 
 ## Archived file catalog
 
