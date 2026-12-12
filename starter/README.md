@@ -5,10 +5,9 @@ Copy this directory into a new workspace, install the **packed** `suntory-theme`
 
 ## Deployment adapter (consumer-owned)
 
-`suntory-theme` ships with static output only. To deploy on Cloudflare Workers or another
+The starter uses static output by default. To deploy on Cloudflare Workers or another
 platform:
 
 1. Install your adapter in **this** site, for example `npm install @astrojs/cloudflare`.
 2. Add it to `astro.config.mjs` and set `output: "server"` as your platform requires.
 3. Configure Wrangler or the platform dashboard yourself.
-

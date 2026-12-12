@@ -10,6 +10,9 @@
 | [`markdown-pipeline.md`](markdown-pipeline.md) | Markdown：remark/rehype 管线顺序、作者语法、Expressive Code |
 | [`features.md`](features.md) | 功能地图：功能域 → 入口文件 + 配置 + 关闭行为 |
 | [`deployment.md`](deployment.md) | 部署：构建管线、Vercel / Cloudflare Workers / GitHub Pages |
+| [`packaging-contract.md`](packaging-contract.md) | npm 包边界、公开入口与运行时文件 |
+| [`consumer-install.md`](consumer-install.md) | 使用 npm 或 pnpm 安装主题包并构建站点 |
+| [`upgrade.md`](upgrade.md) | 主题升级、回滚与内容迁移 |
 | [`conventions.md`](conventions.md) | 约定：代码风格、命名、滚动性能、提交规范 |
 | [`ci.md`](ci.md) | CI：工作流矩阵、当前触发状态、测试 |
 | [`performance-baseline.md`](performance-baseline.md) | 性能基线：`Performance_Budget=B` 冻结上限、测量方法、注册的基线债务、WCAG AA pre-GA 清单 |
