@@ -3,7 +3,7 @@ import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 
 export async function GET(): Promise<Response> {
 	// Canonical visibility (L5-WP-10/11A): getSortedPosts applies the single
-	// canonical predicate (private excluded everywhere; draft/unlisted in
+	// canonical predicate (draft/unlisted in
 	// prod); noindex posts render at their direct URL but stay out of the
 	// discovery index JSON too.
 	const posts = (await getSortedPosts()).filter(

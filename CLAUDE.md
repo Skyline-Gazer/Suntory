@@ -33,7 +33,7 @@ pnpm is enforced (`preinstall`); Node.js ≥ 22.23.4.
 ## Hard constraints
 
 - Scroll-linked work in `src/utils/` is rAF-throttled and must stay cheap on mobile — do not regress it. Full rules: `docs/conventions.md` §Scroll performance.
-- Encrypted posts are client-side AES-256-GCM (`src/utils/crypto-utils.ts`); never weaken the crypto or move decryption server-side.
+- Article encryption is removed. Preserve rejection of legacy fields as documented in [the content guide](docs/content-guide.md).
 - All user-visible copy goes through `src/i18n/` (7 locales, parity required).
 - No secrets in config files; platform envs only.
 - Docs must match the code: a change that alters documented behavior updates the matching `docs/` file in the same PR (`docs/README.md` maintenance rules).

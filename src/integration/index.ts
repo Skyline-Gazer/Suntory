@@ -11,11 +11,19 @@
 //   - the effective YAML config is read in Node only (server-only);
 //   - routes receive the default-deny public projection;
 //   - client imports of the config modules fail closed (RH-33 guard).
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { existsSync, globSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import type { AstroIntegration } from "astro";
+import { close, createIndex } from "pagefind";
+import { parse as parseConfigYaml } from "yaml";
+import { detectLegacyGalleryFiles } from "../../scripts/lib/legacy-gallery-guard";
+import { normalizeBaseUrl } from "../../scripts/site-root";
+import {
+	isSafeRelativePath,
+	resolveWithinRoot,
+	resolveWorkspaceRoot,
+} from "../lib/safe-path";
 import { publishBundleAttachments } from "./attachment-publisher";
 import {
 	ConfigError,
@@ -26,6 +34,13 @@ import {
 	publicProjection,
 	suntoryConfigServerBoundary,
 } from "./public-projection";
+import {
+	themePackageRoot,
+	themeViteAliases,
+	themeVitePlugins,
+} from "./theme-consumer";
+import { resolveThemeFonts } from "./theme-fonts";
+import { themeSitemap } from "./theme-sitemap.mjs";
 
 export {
 	ConfigError,
@@ -41,13 +56,10 @@ export {
 } from "./public-projection";
 
 export type SuntoryThemeOptions = {
+	allowEmptyContent?: boolean;
 	/** Site-owned YAML 1.2 config file, relative to the project root. */
 	configFile?: string;
-	/**
-	 * Injected YAML 1.2 parser (e.g. `yaml`'s `parse`). Injected rather than
-	 * imported so the module loads identically from Astro build code and plain
-	 * Node test processes.
-	 */
+	/** Optional YAML 1.2 parser for site configuration only. */
 	parseYaml?: (text: string) => unknown;
 };
 
@@ -88,7 +100,10 @@ export default function suntoryTheme(
 	// Project root captured by astro:config:setup, consumed by
 	// astro:build:done (the output dir's parent is not the project root when
 	// a custom outDir is configured). Scoped per suntoryTheme() call.
+	let packagedConsumer = false;
 	let buildContextRoot: string | undefined;
+	let consumerPosts: string | undefined;
+	let consumerLocale = "en";
 	if (
 		rawOptions === null ||
 		typeof rawOptions !== "object" ||
@@ -103,24 +118,42 @@ export default function suntoryTheme(
 		});
 	}
 	for (const key of Object.keys(rawOptions)) {
-		if (key !== "configFile" && key !== "parseYaml") {
+		if (
+			key !== "configFile" &&
+			key !== "parseYaml" &&
+			key !== "allowEmptyContent"
+		) {
 			throw new ConfigError("CONFIG_UNKNOWN_KEY", {
 				file: "astro.config.mjs",
 				path: `suntoryTheme.${key}`,
-				expected: "configFile | parseYaml",
+				expected: "configFile | parseYaml | allowEmptyContent",
 				receivedType: "unknown key",
 				fix: "remove the unknown option; values are redacted",
 			});
 		}
 	}
 	const configFile = rawOptions.configFile ?? "suntory.config.yaml";
-	if (typeof configFile !== "string" || configFile.trim() === "") {
+	if (
+		typeof configFile !== "string" ||
+		!isSafeRelativePath(configFile) ||
+		configFile.trim() === ""
+	) {
 		throw new ConfigError("CONFIG_FILE", {
 			file: "astro.config.mjs",
 			path: "suntoryTheme.configFile",
 			expected: "non-empty relative path",
 			receivedType: "invalid",
 			fix: "use e.g. suntory.config.yaml",
+		});
+	}
+	const allowEmptyContent = rawOptions.allowEmptyContent ?? false;
+	if (typeof allowEmptyContent !== "boolean") {
+		throw new ConfigError("CONFIG_TYPE", {
+			file: "astro.config.mjs",
+			path: "suntoryTheme.allowEmptyContent",
+			expected: "boolean",
+			receivedType: typeof allowEmptyContent,
+			fix: "pass a boolean",
 		});
 	}
 	const parseYaml = rawOptions.parseYaml;
@@ -137,7 +170,13 @@ export default function suntoryTheme(
 	return {
 		name: "suntory-theme",
 		hooks: {
-			"astro:config:setup": ({ config, command, updateConfig, logger }) => {
+			"astro:config:setup": ({
+				config,
+				command,
+				updateConfig,
+				logger,
+				injectRoute,
+			}) => {
 				if (!config.site) {
 					throw new ConfigError("CONFIG_SITE_REQUIRED", {
 						file: "astro.config.mjs",
@@ -155,14 +194,43 @@ export default function suntoryTheme(
 				// (Sourcery review finding, PR #117).
 				buildContextRoot = root;
 				const isProd = command === "build" || command === "preview";
-				const parse =
-					parseYaml ?? defaultYamlParse(fileURLToPath(import.meta.url));
-				const { config: siteConfig, deprecations } = readConfigFile(
-					root,
-					configFile,
-					parse,
-				);
-				for (const warning of deprecations) logger.warn(warning);
+				const parse = parseYaml ?? parseConfigYaml;
+				const packageRoot = themePackageRoot(import.meta.url);
+				packagedConsumer = packageRoot !== path.resolve(root);
+				const configPath = packagedConsumer
+					? resolveWithinRoot(root, configFile)
+					: path.join(root, configFile);
+				if (configPath === null) {
+					throw new ConfigError("CONFIG_PATH_ESCAPE", {
+						file: configFile,
+						expected: "regular configuration file inside the site root",
+						receivedType: "invalid path",
+						fix: "use a regular file with a path relative to the Astro root",
+					});
+				}
+				const hasConfig = existsSync(configPath);
+				if (packagedConsumer && !hasConfig && !allowEmptyContent) {
+					throw new ConfigError("CONFIG_FILE_MISSING", {
+						file: configFile,
+						expected: "site configuration",
+						receivedType: "absent",
+						fix: "copy suntory.config.yaml from the starter",
+					});
+				}
+				const { config: siteConfig, deprecations } =
+					packagedConsumer && !hasConfig
+						? parseSuntoryConfig(
+								"",
+								() => ({
+									site: { title: new URL(String(config.site)).hostname },
+									locales: { default: "en", supported: ["en"] },
+								}),
+								configFile,
+							)
+						: readConfigFile(root, configFile, parse);
+				for (const warning of deprecations) {
+					logger.warn(warning);
+				}
 
 				const projection = publicProjection(siteConfig, {
 					site: new URL(String(config.site)).href,
@@ -171,9 +239,110 @@ export default function suntoryTheme(
 				});
 				const serialized = JSON.stringify(projection);
 
+				const aliases = themeViteAliases(packageRoot);
+				const consumerPlugins = packagedConsumer
+					? themeVitePlugins(packageRoot, projection)
+					: [];
+				if (packagedConsumer) {
+					const schemaExists = ["ts", "mts", "js", "mjs"].some((ext) =>
+						statSync(new URL(`content.config.${ext}`, config.srcDir), {
+							throwIfNoEntry: false,
+						})?.isFile(),
+					);
+					if (!schemaExists) {
+						throw new ConfigError("CONTENT_SCHEMA_MISSING", {
+							file: "content.config.ts",
+							expected: "Astro content schema in the consumer source directory",
+							receivedType: "absent",
+							fix: "copy starter/src/content.config.ts to the consumer source directory",
+						});
+					}
+					const { content } = siteConfig;
+					consumerLocale = siteConfig.locales.default;
+					const contentPath = resolveWorkspaceRoot(root, content.root);
+					const pagesPath = resolveWorkspaceRoot(root, content.pages);
+					consumerPosts =
+						resolveWorkspaceRoot(root, content.posts) ?? undefined;
+					if (
+						!contentPath ||
+						!pagesPath ||
+						!isSafeRelativePath(content.pages) ||
+						!consumerPosts ||
+						!isSafeRelativePath(content.root) ||
+						!isSafeRelativePath(content.posts)
+					) {
+						throw new ConfigError("CONFIG_PATH_ESCAPE", {
+							file: configFile,
+							path: "content",
+							expected: "content paths inside the site root",
+							receivedType: "invalid path",
+							fix: "use relative paths without symlinks",
+						});
+					}
+					if (!existsSync(contentPath) && !allowEmptyContent) {
+						throw new Error(
+							`CONTENT_ROOT_MISSING: create ${content.root} or enable allowEmptyContent`,
+						);
+					}
+					const emptyContent =
+						!existsSync(contentPath) ||
+						globSync("**/*.{md,mdx}", { cwd: contentPath }).length === 0;
+					if (emptyContent) {
+						logger.warn(
+							`CONTENT_ROOT_EMPTY: add Markdown content to ${content.root}`,
+						);
+					}
+					const findings = detectLegacyGalleryFiles(root);
+					if (findings.length) {
+						throw new Error(
+							`LEGACY_GALLERY_FORBIDDEN: archive these files outside public/gallery before rebuilding: ${findings.join(", ")}`,
+						);
+					}
+					updateConfig({
+						integrations: [
+							themeSitemap(consumerPosts, normalizeBaseUrl(config.base)),
+						],
+					});
+					const pages = path.join(packageRoot, "src/pages");
+					for (const entry of globSync("**/*.{astro,ts}", {
+						cwd: pages,
+					}).sort()) {
+						if (
+							(allowEmptyContent || emptyContent) &&
+							["about.astro", "friends.astro", "guestbook.astro"].includes(
+								entry,
+							)
+						) {
+							const name = entry.slice(0, -".astro".length);
+							if (
+								!["md", "mdx"].some((ext) =>
+									existsSync(path.join(pagesPath, `${name}.${ext}`)),
+								)
+							)
+								continue;
+						}
+						const pattern = entry
+							.replace(/\.(astro|ts)$/, "")
+							.replace(/(^|\/)index$/, "");
+						injectRoute({
+							pattern: `/${pattern}`,
+							entrypoint: pathToFileURL(path.join(pages, entry)),
+						});
+					}
+				}
 				updateConfig({
+					...(packagedConsumer
+						? { fonts: resolveThemeFonts(), prerenderConflictBehavior: "error" }
+						: {}),
 					vite: {
+						resolve: aliases,
+						define: {
+							__SUNTORY_THEME_MANIFEST__: JSON.stringify(
+								path.join(packageRoot, "package.json"),
+							),
+						},
 						plugins: [
+							...(consumerPlugins ?? []),
 							suntoryConfigServerBoundary(),
 							{
 								name: "suntory-theme:public",
@@ -197,70 +366,61 @@ export default function suntoryTheme(
 					`suntory-theme: config validated (${siteConfig.locales.supported.length} locales), server-only boundary active`,
 				);
 			},
-			"astro:build:done": ({ dir, logger }) => {
+			"astro:build:done": async ({ dir, logger }) => {
 				// ICR-OD-05=A build wiring (deferred from L5-WP-11A to keep the
 				// 11A || 11B write scopes disjoint): plan and publish Leaf Page
-				// Bundle attachments to `posts/<qualifiedId>/<reference>` under
+				// Bundle attachments to `posts/<routeSlug>/<reference>` under
 				// dist. Planning is pure (planBundleAttachments) and fail-closed;
 				// the publisher copies only planned files.
 				const contextRoot =
 					buildContextRoot ?? path.resolve(fileURLToPath(dir), "..");
 				const rootOverride = process.env.SUNTORY_CONTENT_ROOT;
-				const contentRoot = rootOverride
-					? path.resolve(rootOverride)
-					: path.resolve(contextRoot, "src/content/posts");
+				const contentRoot =
+					consumerPosts ??
+					(rootOverride
+						? path.resolve(rootOverride)
+						: path.resolve(contextRoot, "src/content/posts"));
 				const distDir = fileURLToPath(dir);
-				const { config: resolved, deprecations: ignoredDeprecations } =
-					readConfigFile(
-						contextRoot,
-						configFile,
-						parseYaml ?? defaultYamlParse(fileURLToPath(import.meta.url)),
-					);
-				void ignoredDeprecations;
-				const result = publishBundleAttachments({
-					contentRoot,
-					distDir,
-					defaultLocale: resolved.locales.default,
-				});
+				const parse = parseYaml ?? parseConfigYaml;
+				const defaultLocale = packagedConsumer
+					? consumerLocale
+					: readConfigFile(contextRoot, configFile, parse).config.locales
+							.default;
+				const result =
+					packagedConsumer && !existsSync(contentRoot)
+						? { published: [], deduplicated: [], bundles: 0 }
+						: publishBundleAttachments({
+								contentRoot,
+								distDir,
+								defaultLocale,
+							});
+				if (packagedConsumer) {
+					try {
+						const { index, errors } = await createIndex({
+							rootSelector: "[data-pagefind-body]",
+							excludeSelectors: [
+								"span.katex",
+								"span.katex-display",
+								"[data-pagefind-ignore]",
+								".search-panel",
+								"#search-panel",
+							],
+						});
+						if (!index) throw new Error(errors.join("\n"));
+						const added = await index.addDirectory({ path: distDir });
+						const written = await index.writeFiles({
+							outputPath: path.join(distDir, "pagefind"),
+						});
+						const failures = [...added.errors, ...written.errors];
+						if (failures.length) throw new Error(failures.join("\n"));
+					} finally {
+						await close();
+					}
+				}
 				logger.info(
 					`suntory-theme: attachments published=${result.published.length} deduplicated=${result.deduplicated.length} bundles=${result.bundles}`,
 				);
 			},
 		},
 	};
-}
-
-/**
- * Default YAML parser resolution. `yaml` is a direct dependency of this
- * package, so normal Node package resolution applies first (works for
- * consumers installing the exported integration under standard pnpm/npm —
- * Sourcery review finding, PR #117); the hoisted-store candidate remains as
- * a fallback for this repository's own build, and when both are unavailable
- * (plain Node test processes inject their own parser) the hook requires an
- * injected parser and fails closed.
- */
-function defaultYamlParse(moduleUrl: string): (text: string) => unknown {
-	const here = path.dirname(moduleUrl);
-	const requireFromHere = createRequire(`${here}/__proxy__.js`);
-	const candidates = [
-		"yaml",
-		`${here}/../../node_modules/.pnpm/node_modules/yaml/dist/index.js`,
-	];
-	for (const candidate of candidates) {
-		try {
-			const yaml = requireFromHere(candidate) as {
-				parse: (text: string) => unknown;
-			};
-			if (typeof yaml.parse === "function") return yaml.parse;
-		} catch {
-			// try the next candidate
-		}
-	}
-	throw new ConfigError("CONFIG_PARSER_MISSING", {
-		file: "astro.config.mjs",
-		path: "suntoryTheme.parseYaml",
-		expected: "injected YAML 1.2 parse function",
-		receivedType: "absent",
-		fix: "pass parseYaml (e.g. import { parse } from 'yaml') to suntoryTheme()",
-	});
 }

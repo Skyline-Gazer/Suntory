@@ -1,25 +1,21 @@
-// ICR-OD-05=A — locale-qualified Leaf Page Bundle attachment containment.
-//
-// Contract (frozen package spec, L5-WP-11A TDD case 2): distinct localized
-// leaf bundles sharing an `id` and attachment filename build cleanly to
-// locale-qualified destinations without collision; same-locale collisions,
-// traversal (`../`), absolute paths, percent-encoded escapes, and symlinks
-// pointing outside the content root all fail closed; draft/private/legacy
-// protected posts copy 0 bytes.
-//
-// Output destinations are `posts/<locale-qualified-id>/<attachment-path>`
-// under a caller-supplied output root, so distinct localized bundles sharing
-// a bundle directory name never collide: the locale segment qualifies the id.
-//
+// ICR-OD-05=A: locale-qualified identities, page-relative destinations.
+// A physical collision fails closed even across different locales.
+
 // This module is pure Node (no Astro imports), mirroring the realpath
 // containment style of scripts/lib/safe-path.ts, and is exercised directly by
 // scripts/attachment-containment.test.mjs under tsx.
 
 import { lstatSync, readdirSync, realpathSync, type Stats } from "node:fs";
 import path from "node:path";
+import {
+	collectUnloadedBundleBoundaryDirs,
+	isBundleIndexBoundaryFileName,
+	isLoadedBundleIndexFileName,
+	isLoadedPostFileName,
+	isUnloadedBundleIndexFileName,
+} from "./content-loader";
 
 const MARKDOWN_EXTENSION = /\.(md|mdx|markdown)$/i;
-const BUNDLE_INDEX_FILES = new Set(["index.md", "index.mdx", "index.markdown"]);
 const MAX_DECODE_PASSES = 3;
 
 export type AttachmentErrorCode =
@@ -31,6 +27,7 @@ export type AttachmentErrorCode =
 	| "ATTACHMENT_ENCODED_ESCAPE"
 	| "ATTACHMENT_COLLISION"
 	| "ATTACHMENT_SYMLINK_ESCAPE"
+	| "ATTACHMENT_PROTECTED_SOURCE"
 	| "ATTACHMENT_MISSING"
 	| "ATTACHMENT_NOT_FILE"
 	| "ATTACHMENT_BUNDLE_ROOT";
@@ -149,20 +146,22 @@ export function isSafeAttachmentReference(
 	return { ok: true, normalized };
 }
 
-function isLeafBundleFile(filePath: string | undefined): boolean {
+export function isLeafBundleFile(filePath: string | undefined): boolean {
 	return (
 		typeof filePath === "string" &&
 		filePath.length > 0 &&
-		BUNDLE_INDEX_FILES.has(path.basename(filePath).toLowerCase())
+		isLoadedBundleIndexFileName(path.basename(filePath))
 	);
 }
 
 export type BundleAttachmentEntry = {
-	/** Locale-qualified post id: `<locale>/<id>` or `<id>` for the default locale. */
+	/** Page route without a locale prefix. */
+	routeSlug: string;
+	/** Locale-qualified route for collision diagnostics. */
 	qualifiedId: string;
 	/** Source markdown file path of the bundle (index.md for leaf bundles). */
 	filePath: string;
-	/** True when the post is draft/private/legacy-protected (copies 0 bytes). */
+	/** True when the post is draft/legacy-protected (copies 0 bytes). */
 	protectedPost: boolean;
 };
 
@@ -173,7 +172,7 @@ export type PlannedAttachment = {
 	reference: string;
 	/** Absolute realpath of the source file. */
 	sourceReal: string;
-	/** Output-relative destination, `posts/<qualifiedId>/<reference>`. */
+	/** Output-relative destination, `posts/<routeSlug>/<reference>`. */
 	destination: string;
 };
 
@@ -187,10 +186,7 @@ export type AttachmentPlan = {
  * Build a deterministic, validated copy plan for leaf-bundle attachments
  * without writing anything. Every reference passes the lexical check and a
  * realpath containment check (source must resolve inside the content root)
- * before being planned. Destinations are qualified by the post's
- * locale-qualified id, so distinct localized bundles sharing an id and
- * attachment filename never collide, while same-locale case-insensitive
- * destination collisions fail closed (exit-5 family, naming both sources).
+ * before being planned. Destinations follow the rendered route.
  */
 export function planBundleAttachments(opts: {
 	entries: readonly BundleAttachmentEntry[];
@@ -210,18 +206,55 @@ export function planBundleAttachments(opts: {
 		);
 	}
 	const contentRootReal = realpathSync(contentRootResolved);
+	const unloadedBoundaryDirs =
+		collectUnloadedBundleBoundaryDirs(contentRootResolved);
+
+	// Index every bundle before planning public entries. The nearest bundle
+	// owns a resolved file, regardless of slugs and enumeration order.
+	const bundles = new Map<string, BundleAttachmentEntry>();
+	for (const entry of entries) {
+		if (!isLeafBundleFile(entry.filePath)) continue;
+		const dir = path.dirname(path.resolve(entry.filePath));
+		if (!lstatOrNull(dir)?.isDirectory()) continue;
+		const real = realpathSync(dir);
+		if (!bundles.get(real)?.protectedPost) bundles.set(real, entry);
+	}
+
+	function sourceBlocked(
+		sourceReal: string,
+	): BundleAttachmentEntry | undefined {
+		let dir = path.dirname(sourceReal);
+		while (isWithin(contentRootReal, dir)) {
+			if (unloadedBoundaryDirs.has(dir)) {
+				return {
+					qualifiedId: "",
+					routeSlug: "",
+					filePath: dir,
+					protectedPost: true,
+				};
+			}
+			const owner = bundles.get(dir);
+			if (owner?.protectedPost) return owner;
+			if (dir === contentRootReal) return undefined;
+			dir = path.dirname(dir);
+		}
+		return undefined;
+	}
 
 	const files: PlannedAttachment[] = [];
 	const deduplicated: PlannedAttachment[] = [];
 	const outputMap = new Map<string, PlannedAttachment>();
+	const identities = new Map<string, PlannedAttachment>();
 
 	for (const entry of [...entries].sort((a, b) =>
 		compareCodeUnits(a.qualifiedId, b.qualifiedId),
 	)) {
-		if (entry.protectedPost) continue; // draft/private/legacy: copy 0 bytes
+		if (entry.protectedPost) continue;
 		if (!isLeafBundleFile(entry.filePath)) continue; // flat posts: no bundle
-		const qualifiedId = entry.qualifiedId;
+		const { qualifiedId, routeSlug } = entry;
 		if (
+			!isSafeAttachmentReference(routeSlug).ok ||
+			routeSlug.split("/").some((part) => !part || part === ".") ||
 			qualifiedId.includes("\0") ||
 			qualifiedId.includes("\\") ||
 			path.posix.isAbsolute(qualifiedId) ||
@@ -252,6 +285,7 @@ export function planBundleAttachments(opts: {
 			);
 		}
 		const bundleReal = realpathSync(bundleDir);
+		if (bundles.get(bundleReal)?.protectedPost) continue;
 		if (!isWithin(contentRootReal, bundleReal)) {
 			throw new AttachmentError(
 				"ATTACHMENT_BUNDLE_ROOT",
@@ -260,20 +294,33 @@ export function planBundleAttachments(opts: {
 			);
 		}
 
-		// Recursive enumeration (Sourcery review finding, PR #112): nested
-		// bundle subdirectories are part of the bundle; their files are planned
-		// with their bundle-relative path preserved through
-		// isSafeAttachmentReference (`posts/<qualifiedId>/<sub/dir/file>`).
-		// Top-level bundle markdown entries (index.md / index.mdx / …) are the
-		// post source itself; markdown at any depth is content, not an
-		// attachment, and is never published.
+		// Preserve subdirectory paths but stop at another bundle's index.
 		const bundleEntries: string[] = [];
 		const walkBundle = (dirReal: string): void => {
 			const dirents = readdirSync(dirReal, { withFileTypes: true }).sort(
 				(a, b) => compareCodeUnits(a.name, b.name),
 			);
+			if (dirReal !== bundleReal) {
+				const nestedIndex = dirents.find(
+					(item) => item.isFile() && isBundleIndexBoundaryFileName(item.name),
+				);
+				if (nestedIndex) {
+					if (isLoadedBundleIndexFileName(nestedIndex.name)) {
+						const child = bundles.get(dirReal);
+						if (child?.protectedPost) {
+							throw new AttachmentError(
+								"ATTACHMENT_PROTECTED_SOURCE",
+								`[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} actual=${child.filePath} fix=move the protected bundle outside the public bundle`,
+								[entry.filePath, child.filePath],
+							);
+						}
+					}
+					return;
+				}
+			}
 			for (const dirent of dirents) {
-				if (MARKDOWN_EXTENSION.test(dirent.name)) continue;
+				if (isLoadedPostFileName(dirent.name)) continue;
+				if (isUnloadedBundleIndexFileName(dirent.name)) continue;
 				if (dirent.isDirectory()) {
 					walkBundle(path.resolve(dirReal, dirent.name));
 					continue;
@@ -328,6 +375,13 @@ export function planBundleAttachments(opts: {
 					[entry.filePath, `${qualifiedId}/${reference}`],
 				);
 			}
+			if (sourceBlocked(sourceReal)?.protectedPost) {
+				throw new AttachmentError(
+					"ATTACHMENT_PROTECTED_SOURCE",
+					`[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} path=${qualifiedId}/${reference} actual=${sourceReal} fix=remove the reference to the protected bundle`,
+					[lexical, sourceReal],
+				);
+			}
 			const sourceStat = lstatOrNull(sourceReal);
 			if (!sourceStat?.isFile()) {
 				throw new AttachmentError(
@@ -337,7 +391,8 @@ export function planBundleAttachments(opts: {
 				);
 			}
 
-			const destination = `posts/${qualifiedId}/${safety.normalized}`;
+			if (MARKDOWN_EXTENSION.test(sourceReal)) continue;
+			const destination = `posts/${routeSlug}/${safety.normalized}`;
 			// NFC-normalize before the case-insensitive collision key (Sourcery
 			// review finding, PR #112): canonically equivalent names (composed vs
 			// decomposed accents) and case variants must land on the same key on
@@ -355,20 +410,25 @@ export function planBundleAttachments(opts: {
 				if (isDirFileCollision && prior.destination !== destination) {
 					throw new AttachmentError(
 						"ATTACHMENT_COLLISION",
-						`[ATTACHMENT_COLLISION] destination=${destination} conflicts=${prior.destination} expected=one output entry per destination actual=file and directory destinations collide fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)`,
+						`[ATTACHMENT_COLLISION] destination=${destination} conflicts=${prior.destination} ids=${prior.qualifiedId},${qualifiedId} expected=one output entry per destination actual=file and directory destinations collide fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)`,
 						[prior.sourceReal, sourceReal],
 					);
 				}
 			}
-			const existing = outputMap.get(outputKey);
+			// Keep locale identity separate from the shared physical output path.
+			const identity = `${qualifiedId}/${safety.normalized}`
+				.normalize("NFC")
+				.toLowerCase();
+			const existing = outputMap.get(outputKey) ?? identities.get(identity);
 			if (existing) {
 				if (
+					existing.qualifiedId !== qualifiedId ||
 					existing.sourceReal !== sourceReal ||
 					existing.destination !== destination
 				) {
 					throw new AttachmentError(
 						"ATTACHMENT_COLLISION",
-						`[ATTACHMENT_COLLISION] destination=${destination} sources=${existing.sourceReal}, ${sourceReal} expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)`,
+						`[ATTACHMENT_COLLISION] destination=${destination} ids=${existing.qualifiedId},${qualifiedId} sources=${existing.sourceReal}, ${sourceReal} expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)`,
 						[existing.sourceReal, sourceReal],
 					);
 				}
@@ -382,6 +442,7 @@ export function planBundleAttachments(opts: {
 				destination,
 			};
 			outputMap.set(outputKey, record);
+			identities.set(identity, record);
 			files.push(record);
 		}
 	}

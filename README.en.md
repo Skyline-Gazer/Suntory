@@ -32,7 +32,7 @@ Inherited from Firefly, described as-is at the current baseline — no unimpleme
 - Comment systems: Twikoo / Waline / Artalk / Giscus / Disqus (`commentConfig.type`);
 - Analytics: Google Analytics, Microsoft Clarity, Umami, 51la;
 - Music player (Meting API / local audio), Live2D / Spine mascots (pruned from dist when disabled);
-- Encrypted posts (client-side AES-256-GCM), galleries, friends, booknav, external data pages (bilibili / MAL / VNDB / Bangumi);
+- Draft previews, unlisted posts and indexing controls, galleries, friends, booknav, external data pages (bilibili / MAL / VNDB / Bangumi);
 - Font management (Google / fontsource / bunny / fontshare / local, build-time subsetting), footer HTML injection, 360° theme hue.
 
 ## Quick start

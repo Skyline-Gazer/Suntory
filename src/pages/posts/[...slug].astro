@@ -53,7 +53,7 @@ const showSponsorButton =
 const showPostActionCard = siteConfig.post.share || showSponsorButton;
 
 export async function getStaticPaths() {
-	// Canonical visibility (OD-03/ICR-OD-16): private never emits routes;
+	// Canonical visibility (OD-03/ICR-OD-16):
 	// drafts emit in dev only so listings' draft links resolve instead of
 	// 404ing; unlisted still emits (direct URL renders 200) but is excluded
 	// from every listing/feed/index upstream. getSortedPostsForRoutes also
@@ -249,7 +249,7 @@ const seriesData = await getSeriesPosts(entry);
   {/* Canonical visibility (OD-03/ICR-OD-16): noindex keeps search engines out
       while the page still renders for direct links; unlisted renders but is
       excluded from all listings/feeds/indexes upstream. */}
-  {(entry.data.noindex || entry.data.private || entry.data.draft) && (
+  {(entry.data.noindex || entry.data.draft) && (
     <meta slot="head" name="robots" content="noindex, noarchive" />
   )}
 
@@ -299,9 +299,13 @@ const seriesData = await getSeriesPosts(entry);
             </div>
             <div class="absolute inset-x-0 bottom-0 px-6 md:px-9 pt-10 pb-3 bg-gradient-to-t from-black/80 via-black/45 to-transparent">
               <div
-                data-pagefind-body={!isNoindexOrUnlisted ? true : undefined}
-                data-pagefind-weight="10"
-                data-pagefind-meta="title"
+                {...(!isNoindexOrUnlisted
+                  ? {
+                      "data-pagefind-body": true,
+                      "data-pagefind-weight": "10",
+                      "data-pagefind-meta": "title",
+                    }
+                  : { "data-pagefind-ignore": "all" })}
                 class="mb-2 text-xl md:text-2xl font-bold leading-tight text-white"
               >
                 {entry.data.title}
@@ -364,9 +368,13 @@ const seriesData = await getSeriesPosts(entry);
         !usePostCoverOverlay && (
           <div class="relative onload-animation">
             <div
-              data-pagefind-body={!isNoindexOrUnlisted ? true : undefined}
-              data-pagefind-weight="10"
-              data-pagefind-meta="title"
+              {...(!isNoindexOrUnlisted
+                ? {
+                    "data-pagefind-body": true,
+                    "data-pagefind-weight": "10",
+                    "data-pagefind-meta": "title",
+                  }
+                : { "data-pagefind-ignore": "all" })}
               class="transition w-full block font-bold mb-3
                         text-3xl md:text-[2.25rem]/[2.75rem]
                         text-black/90 dark:text-white/90

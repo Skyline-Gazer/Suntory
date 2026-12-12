@@ -1,16 +1,16 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import * as fs from "node:fs";
+import { dirname } from "node:path";
 import type { APIContext, GetStaticPaths } from "astro";
 import type { FontDetails } from "takumi-js";
 import { ImageResponse } from "takumi-js/response";
 import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { removeFileExtension } from "@/utils/url-utils";
-import {
-	isSafeRelativePath,
-	resolveWorkspacePath,
-} from "../../../scripts/lib/safe-path";
+import { isPostRoutable } from "../../lib/post-visibility";
+import { isSafeRelativePath, resolveWorkspacePath } from "../../lib/safe-path";
+import { requireFromTheme } from "../../lib/theme-dependencies";
 
 export const prerender = true;
 
@@ -20,9 +20,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
 	}
 
 	const allPosts = await getCollection("posts");
-	// Canonical visibility (L5-WP-10): draft/private excluded from OG surface.
-	const publishedPosts = allPosts.filter(
-		(post) => post.data.draft !== true && post.data.private !== true,
+	// Canonical visibility (L5-WP-10): drafts excluded from OG surface.
+	const publishedPosts = allPosts.filter((post) =>
+		isPostRoutable(post.data, true),
 	);
 
 	return publishedPosts.map((post) => {
@@ -39,14 +39,17 @@ export const getStaticPaths: GetStaticPaths = async () => {
 // 该包把 CJK 按 unicode-range 切成百余个分片，Takumi 用 subsetOf + subsetRank 把它们
 // 组织成同一个逻辑家族（font-family: subsetOf 会展开到全部分片）。
 const OG_FONT_FAMILY = "Noto Sans SC";
-const OG_FONT_DIR = "node_modules/@fontsource-variable/noto-sans-sc";
 let ogFonts: FontDetails[] | undefined;
 
 const loadOgFonts = (): FontDetails[] => {
 	if (ogFonts) return ogFonts;
 
+	const unicodeFile = requireFromTheme().resolve(
+		"@fontsource-variable/noto-sans-sc/unicode.json",
+	);
+	const fontDir = dirname(unicodeFile);
 	const unicodeRanges: Record<string, string> = JSON.parse(
-		fs.readFileSync(`${OG_FONT_DIR}/unicode.json`, "utf-8"),
+		fs.readFileSync(unicodeFile, "utf-8"),
 	);
 
 	const fonts: FontDetails[] = Object.entries(unicodeRanges).map(
@@ -61,7 +64,7 @@ const loadOgFonts = (): FontDetails[] => {
 			return {
 				name,
 				data: fs.readFileSync(
-					`${OG_FONT_DIR}/files/noto-sans-sc-${name}-wght-normal.woff2`,
+					`${fontDir}/files/noto-sans-sc-${name}-wght-normal.woff2`,
 				),
 				subsetOf: OG_FONT_FAMILY,
 				subsetRank: starts.length > 0 ? Math.min(...starts) : 0,
@@ -258,7 +261,7 @@ export async function GET({
 		day: "numeric",
 	});
 
-	// Canonical visibility (L5-WP-10): draft/private never reach OG generation
+	// Canonical visibility (L5-WP-10): drafts never reach OG generation
 	// (blocked at getStaticPaths below); noindex/unlisted still render OG.
 	const description = post.data.description;
 

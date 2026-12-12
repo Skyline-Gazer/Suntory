@@ -13,7 +13,11 @@
 //   - unknown non-deprecated keys still fail closed.
 
 import assert from "node:assert/strict";
+import { cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
+import { pathToFileURL } from "node:url";
 import {
 	ConfigError,
 	parseSuntoryConfig,
@@ -108,4 +112,106 @@ test("unknown non-deprecated keys still fail closed", () => {
 		parseSuntoryConfig("unused", parseObj({ ...BASE, unknownKey: 1 })),
 	);
 	assert.match(error.message, /CONFIG_UNKNOWN_KEY/);
+});
+
+test("empty consumer content warns and skips only unavailable optional pages", async () => {
+	const { default: theme } = await import("../src/integration/index.ts");
+	const root = mkdtempSync(path.join(tmpdir(), "suntory-empty-"));
+	try {
+		for (const entry of ["src", "content", "suntory.config.yaml"]) {
+			cpSync(
+				new URL(`../starter/${entry}`, import.meta.url),
+				path.join(root, entry),
+				{ recursive: true },
+			);
+		}
+		const setup = () => {
+			const routes = new Set();
+			const warnings = [];
+			theme().hooks["astro:config:setup"]({
+				config: {
+					root: pathToFileURL(`${root}/`),
+					srcDir: pathToFileURL(`${root}/src/`),
+					site: "https://example.test",
+					base: "/",
+				},
+				command: "build",
+				updateConfig() {},
+				injectRoute({ pattern }) {
+					routes.add(pattern);
+				},
+				logger: {
+					warn(message) {
+						warnings.push(message);
+					},
+					info() {},
+				},
+			});
+			return { routes, warnings };
+		};
+		const full = setup();
+		rmSync(path.join(root, "content"), { recursive: true });
+		mkdirSync(path.join(root, "content"));
+		const empty = setup();
+		assert.ok(
+			empty.warnings.some((message) => message.includes("CONTENT_ROOT_EMPTY")),
+		);
+		for (const route of ["/about", "/friends", "/guestbook"])
+			assert.ok(full.routes.delete(route), route);
+		assert.deepEqual(empty.routes, full.routes);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("removed devPrivatePreview warns without changing effective config", () => {
+	const baseline = parseSuntoryConfig("", parseObj({ ...BASE }));
+	const parsed = parseSuntoryConfig(
+		"",
+		parseObj({ ...BASE, devPrivatePreview: true }),
+	);
+	assert.match(
+		parsed.deprecations.join(" "),
+		/CONFIG_REMOVED_KEY.*devPrivatePreview.*remove.*draft/,
+	);
+	assert.deepEqual(parsed.config, baseline.config);
+});
+
+test("post schema rejects resolved legacy keys before dropping or publishing content", async () => {
+	const { parseFrontmatter } = await import("astro/markdown");
+	const { suntoryCollections } = await import("../src/collections.ts");
+	const { schema } = suntoryCollections().posts;
+	const parse = (fields) =>
+		schema.safeParse(
+			parseFrontmatter(
+				`---\ntitle: Example\npublished: 2026-01-01\n${fields}\n---\n`,
+			).frontmatter,
+		);
+	for (const fields of [
+		"private: true",
+		'"private": true',
+		"noindex: &flag true\nprivate: *flag",
+		"private: !!bool true",
+		"<<: {private: true}",
+		'private: "false"',
+		"private: null",
+	]) {
+		const result = parse(fields);
+		assert.equal(result.success, false, fields);
+		assert.deepEqual(result.error.issues[0].path, ["private"]);
+		assert.match(result.error.issues[0].message, /draft: true/);
+	}
+	for (const fields of ["private: false", "draft: &off false\nprivate: *off"]) {
+		assert.match(
+			parse(fields).error.issues[0].message,
+			/remove "private: false"/,
+		);
+	}
+	for (const key of ["password", "passwordHint", "encrypted"]) {
+		assert.match(
+			parse(`${key}: true`).error.issues[0].message,
+			/LEGACY_ENCRYPTION_FORBIDDEN/,
+		);
+	}
+	assert.equal("private" in parse("").data, false);
 });

@@ -8,7 +8,7 @@ export const prerender = true;
 /**
  * llms-full.txt — L5-WP-11A (R7): the full-content companion to llms.txt.
  * Shares the single canonical visibility predicate with llms.txt (draft/
- * private/unlisted excluded via getSortedPosts, noindex filtered here):
+ * unlisted excluded via getSortedPosts, noindex filtered here):
  * protected content contributes 0 bytes to this export.
  */
 export const GET: APIRoute = async ({ site }) => {
