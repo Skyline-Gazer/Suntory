@@ -135,6 +135,7 @@ Required CI succeeded at the r6 head on all six jobs. Runs were quality 48991261
 
 - Owner authorization `5bfc1adf1d78d32650164f00ab689fcbea96cbd8:docs/audit/wp-l5-pkg-2026-12/dispatch/wp-l5-pkg-owner-decision-integration-2026-12-13.md` (SHA-256 `28f5074e6e4e799e03ea84b45572990cbffb7431693aaa1c7af22ba18f3c4a5c`)
 - Integration and closeout `5bfc1adf1d78d32650164f00ab689fcbea96cbd8:docs/audit/wp-l5-pkg-2026-12/integration/wp-l5-pkg-integration-2026-12-13.md` (SHA-256 `098dcc4e21851e8990efb504ee178f60537b39127982b1a84e593b3b02aa1383`)
+- Section 6 errata `72f7ea5ec990c971b4a87c9ebccd1c76d6b42429:docs/audit/wp-l5-pkg-2026-12/integration/wp-l5-pkg-errata-integration-2026-12-13.md` (SHA-256 `4e10ebbfd7eca4cd5b31a5b41407d5c3f4493f5fb2351eee99edd4c14b78a3b4`). The roadmap update was still pending when the integration record was archived. PR #129 subsequently updated only `docs/ROADMAP.md` on `dev` at `d90c0e97a4c726f32178412b46ec7a6ca41f4295`. Acceptance and the integration merge remain unchanged.
 - Round-6 receipt at `6d307fa042d2698ec6de7f6473c08cc12aff9a37` — `86437d190ec143f1c7a2a3a6cdd341c05a6ffe77:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r6.json` (SHA-256 `1f698bb55e9ab577672edc723e313c5c17e024a5f4bb6e7217e5477efaa4c03b`). The tarball had 303 members (SHA-256 `6a2185fe8fe1396485a34fff65f3cbc8fba65175afb112177fc9e334628d159d`). Bundled integration SHA-256 was `313f790151f28015454275c5adc978a9217ceeac5214a187b32622a42a99c0fd`.
 
 GC verified the following directly against GitHub.
