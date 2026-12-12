@@ -1,0 +1,781 @@
+{
+  "report_type": "independent_review_verification_input_not_gate_verdict",
+  "generated_at_utc": "2026-12-12T09:06:28Z",
+  "candidate": {
+    "commit": "19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91",
+    "tree": "8f2cd208fe7dc60654cc6ee61c403b023862a6de",
+    "pull_request": 127,
+    "branch": "l5-pkg",
+    "hold": true
+  },
+  "contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+  "baseline": {
+    "commit": "9c37b6258ca350638e06474e722e28f36b4157af",
+    "tree": "f48fefab99fc55d182f12afed500eda28428445d"
+  },
+  "counts": {
+    "total_inline_comments": 42,
+    "collapsed_findings": 35,
+    "substantive": 33,
+    "non_substantive": 2,
+    "confirmed_blocking": 2,
+    "confirmed_nonblocking": 23,
+    "refuted": 4,
+    "unverifiable": 4
+  },
+  "mandatory_retained_contract_violation_at_candidate": true,
+  "mandatory_clauses_violated": [
+    "E5"
+  ],
+  "dependency_version_changes_in_pr": false,
+  "human_inline_findings": 0,
+  "findings": [
+    {
+      "id": "F-01",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632199
+      ],
+      "path": "bin/cli.mjs",
+      "line": 19,
+      "claim": "**\u26aa \u4f4e \u00b7 cli \u6d88\u606f\u672a\u7ecf\u8fc7\u672c\u5730\u5316**\n\n\u5f53\u7528\u6237\u8fd0\u884c\u4f1a\u6253\u5370\u72b6\u6001\u6216\u9519\u8bef\u6d88\u606f\u7684 cli \u547d\u4ee4\u65f6\uff0ccli \u4f1a\u76f4\u63a5\u5728\u7ec8\u7aef\u8f93\u51fa\u786c\u7f16\u7801\u7684\u82f1\u6587\u72b6\u6001\u548c\u9519\u8bef\u6d88\u606f\uff0c\u7ed5\u8fc7\u89c4\u5b9a\u7684 `src/i18n/` \u6587\u6848\u7cfb\u7edf\u53ca\u5176\u4e03",
+      "introduced_by_pr": true,
+      "verdict": "NON_SUBSTANTIVE",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "CLI copy i18n parity is a style/localization convention finding, not a packaging-contract or security defect.",
+      "substantive": false
+    },
+    {
+      "id": "F-02",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632182
+      ],
+      "path": "bin/cli.mjs",
+      "line": 10,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 cli \u547d\u4ee4\u6ca1\u6709\u6267\u884c\u4efb\u4f55\u64cd\u4f5c**\n\n\u5f53\u6d88\u8d39\u8005\u8c03\u7528\u4efb\u4e00\u5df2\u5ba3\u4f20\u7684 cli \u547d\u4ee4\u5e76\u671f\u671b\u5176\u6267\u884c\u76f8\u5e94\u64cd\u4f5c\u65f6\uff0c`suntory-theme check` \u548c `suntory-theme init",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "bin/cli.mjs is a documented stub; ICR-OD-14 makes init/check optional and never required for astro build.",
+      "substantive": true
+    },
+    {
+      "id": "F-03",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632177
+      ],
+      "path": "bin/cli.mjs",
+      "line": 9,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u5305\u68c0\u67e5\u9519\u8bef\u5730\u62a5\u544a\u6210\u529f**\n\n\u5f53\u8c03\u7528\u65b9\u8fd0\u884c `suntory-theme check` \u6216\u5728\u672a\u6307\u5b9a\u547d\u4ee4\u65f6\u8c03\u7528 cli\uff0ccli \u53ea\u4f1a\u6253\u5370\u8bf4\u660e\u5e76\u4ee5\u72b6\u6001\u7801 0 \u9000\u51fa\uff0c\u800c\u4e0d\u4f1a\u9a8c\u8bc1\u5305\u6216\u5b89\u88c5\u60c5\u51b5\uff0c\u56e0",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Same stub exits 0 by design; no contract predicate requires CLI validation semantics.",
+      "substantive": true
+    },
+    {
+      "id": "F-04",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632197
+      ],
+      "path": "package.json",
+      "line": 156,
+      "claim": "**\u26aa \u4f4e \u00b7 \u7f3a\u5c11\u9ed8\u8ba4\u7f51\u7ad9\u56fe\u6807**\n\n\u5f53\u6d88\u8d39\u8005\u6784\u5efa starter \u65f6\u672a\u63d0\u4f9b\u81ea\u5df1\u7684 `/favicon/firefly-32.png`\uff0c`siteconfig.favicon` \u4f1a\u751f\u6210 `/favi",
+      "introduced_by_pr": true,
+      "verdict": "NON_SUBSTANTIVE",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Starter favicon default is demo UX, not a packaging or retained-security obligation.",
+      "substantive": false
+    },
+    {
+      "id": "F-05",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632168
+      ],
+      "path": "package.json",
+      "line": 118,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u672a\u53d1\u73b0\u6839 api \u7c7b\u578b**\n\n\u5f53 typescript \u6d88\u8d39\u8005\u4f7f\u7528\u5305\u5bfc\u51fa\u89e3\u6790\u5bfc\u5165\u5305\u6839\u76ee\u5f55\u65f6\uff0ctypescript \u4f1a\u5c06\u6839\u5bfc\u51fa\u89e3\u6790\u5230 `index.mjs`\uff0c\u4f46\u8be5\u5305\u6ca1\u6709\u6839\u7ea7 `types",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Root export lacks explicit types condition; index.d.ts ships in files but TS root import ergonomics are impaired.",
+      "substantive": true
+    },
+    {
+      "id": "F-06",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650685,
+        4897650694
+      ],
+      "path": "package.json",
+      "line": 30,
+      "claim": "functional correctness",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {
+        "command": "test -d dist/collections",
+        "output_excerpt": "dist_present",
+        "exit_code": 0,
+        "writes_worktree": false
+      },
+      "blocking": false,
+      "reason": "test:package-boundary uses npm pack --ignore-scripts; on a clean tree without dist/ the inventory test would false-fail unless build:package ran first.",
+      "substantive": true
+    },
+    {
+      "id": "F-07",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650700
+      ],
+      "path": "scripts/build-theme-package.mjs",
+      "line": 57,
+      "claim": "functional correctness",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Duplicate ConfigError constructors between dist bundles break instanceof checks; errors still throw with correct code/name.",
+      "substantive": true
+    },
+    {
+      "id": "F-08",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650705
+      ],
+      "path": "scripts/check-package-boundary.mjs",
+      "line": 193,
+      "claim": "functional correctness",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {
+        "command": "node URL compare probe in scratch path with space",
+        "output_excerpt": "broken false when argv unnormalized",
+        "exit_code": 0,
+        "writes_worktree": false
+      },
+      "blocking": false,
+      "reason": "Direct-invocation guard compares import.meta.url to file://${argv1}; spaced checkout paths skip audit (source inspection; URL-normalization probe in scratch).",
+      "substantive": true
+    },
+    {
+      "id": "F-09",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632170
+      ],
+      "path": "scripts/package-boundary.test.mjs",
+      "line": 20,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u5e72\u51c0\u68c0\u51fa\u65f6\u8fb9\u754c\u6d4b\u8bd5\u5931\u8d25**\n\n\u5728\u5e72\u51c0\u68c0\u51fa\u4e2d\uff0c\u82e5\u8fb9\u754c\u6d4b\u8bd5\u5728 `build:package` \u4e4b\u524d\u8fd0\u884c\uff0c`npm pack --ignore-scripts` \u4f1a\u8df3\u8fc7 prepack \u6784\u5efa",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Same clean-checkout/prepack gap as F-06.",
+      "substantive": true
+    },
+    {
+      "id": "F-10",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632188
+      ],
+      "path": "scripts/package-boundary.test.mjs",
+      "line": 83,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u672a\u68c0\u6d4b\u5230 vendored adapter \u56de\u5f52**\n\n\u5f53\u9488\u5bf9\u90e8\u7f72\u9002\u914d\u5668\u7684 tarball \u68c0\u67e5\u51fa\u73b0\u6545\u969c\u6216\u88ab\u79fb\u9664\u65f6\uff0c\u5982\u679c\u79fb\u9664\u4e86\u9002\u914d\u5668\u4e13\u7528\u68c0\u67e5\uff0c`p-04 negative: vendo",
+      "introduced_by_pr": true,
+      "verdict": "REFUTED",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {
+        "command": "pnpm test:package-boundary (worktree; npm pack --dry-run only)",
+        "output_excerpt": "pass 9 fail 0; includes P-04 negative: vendored adapter path in tarball fails inventory audit",
+        "exit_code": 0,
+        "writes_worktree": false
+      },
+      "blocking": false,
+      "reason": "pnpm test:package-boundary includes P-04 negative vendored adapter inventory audit and passed (exit 0).",
+      "substantive": true
+    },
+    {
+      "id": "F-11",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650709
+      ],
+      "path": "scripts/package-boundary.test.mjs",
+      "line": 29,
+      "claim": "functional correctness",
+      "introduced_by_pr": true,
+      "verdict": "UNVERIFIABLE",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "npm 12.2.2 package-keyed JSON envelope not exercised here; local npm pack --dry-run --json returned array form (npm 11.x).",
+      "substantive": true
+    },
+    {
+      "id": "F-12",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632149
+      ],
+      "path": "src/collections.ts",
+      "line": 77,
+      "claim": "**\ud83d\udfe0 \u9ad8 \u00b7 \u81ea\u5b9a\u4e49\u5e16\u5b50\u5728\u6784\u5efa\u4e2d\u6d88\u5931**\n\n\u5f53\u6d88\u8d39\u8005\u5c06 `content.posts` \u6216 `content.root` \u6539\u4e3a\u975e\u9ed8\u8ba4\u503c\u65f6\uff0c`suntorycollections` \u548c `suntor",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "major",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "suntoryCollections() hardcodes ${contentRoot}/posts while integration honors suntory.config content.posts; mismatch drops posts when consumers relocate the posts directory.",
+      "substantive": true
+    },
+    {
+      "id": "F-13",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632152
+      ],
+      "path": "src/collections.ts",
+      "line": 79,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u81ea\u5b9a\u4e49 frontmatter \u5bfc\u81f4\u6784\u5efa\u5931\u8d25**\n\n\u5f53\u5e16\u5b50\u5305\u542b\u5305 schema \u4e2d\u672a\u58f0\u660e\u7684 frontmatter \u952e\u65f6\uff0c\u4e25\u683c\u7684\u5e16\u5b50 schema \u4f1a\u62d2\u7edd\u8be5\u952e\uff0c\u5bfc\u81f4 astro \u5185\u5bb9\u9a8c",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "z.strictObject rejects undeclared frontmatter (e.g. aliases); intentional strict packaging schema, not a retained E3\u2013E5 violation.",
+      "substantive": true
+    },
+    {
+      "id": "F-14",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650712,
+        4897650715,
+        4897650716
+      ],
+      "path": "src/collections.ts",
+      "line": 77,
+      "claim": "data integrity & integration",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Duplicate of F-12 from CodeRabbit.",
+      "substantive": true
+    },
+    {
+      "id": "F-15",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632195
+      ],
+      "path": "src/components/layout/Footer.astro",
+      "line": 3,
+      "claim": "**\ud83d\udfe0 \u9ad8 \u00b7 \u6d88\u8d39\u8005\u9875\u811a\u81ea\u5b9a\u4e49\u5185\u5bb9\u6d88\u5931**\n\n\u5f53\u6253\u5305\u540e\u7684\u6d88\u8d39\u8005\u63d0\u4f9b\u81ea\u5df1\u7684 `src/config/footerconfig.html` \u65f6\uff0c`footer.astro` \u4f1a\u5bfc\u5165 `@/config/",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "major",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Footer.astro always imports theme-shipped FooterConfig.html via @/ alias; consumer overrides in their src/config are not read.",
+      "substantive": true
+    },
+    {
+      "id": "F-16",
+      "source": [
+        "devin-ai-integration"
+      ],
+      "source_ids": [
+        4897622899
+      ],
+      "path": "src/integration/consumer-integrations.ts",
+      "line": 19,
+      "claim": "<!-- devin-review-comment {\"id\": \"bug_pr-review-job-a428e6d3",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "consumer-integrations.ts wires themeMarkdown to content/posts/ literal, ignoring customized content.posts (related to F-12).",
+      "substantive": true
+    },
+    {
+      "id": "F-17",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650718
+      ],
+      "path": "src/integration/consumer-integrations.ts",
+      "line": 18,
+      "claim": "functional correctness",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "CodeRabbit major finding on consumer-integrations integration wiring; same posts-path coupling as F-12/F-16.",
+      "substantive": true
+    },
+    {
+      "id": "F-18",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632156
+      ],
+      "path": "src/integration/index.ts",
+      "line": 400,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u516c\u5f00\u5305\u9644\u4ef6\u6d88\u5931**\n\n\u5f53\u6d88\u8d39\u8005\u5728\u53f6\u5b50\u5305\u5e16\u5b50\u4e2d\u4e3a `draft` \u6216 `private` \u4f7f\u7528\u6709\u6548\u7684 yaml \u522b\u540d\u6216\u663e\u5f0f\u5e03\u5c14\u6807\u7b7e\u65f6\uff0c`publishbundleattachments`",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Publisher uses line-based frontmatter reader; YAML aliases/tags coerce fail-closed to protected (documented limitation), not attachment leak.",
+      "substantive": true
+    },
+    {
+      "id": "F-19",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632146
+      ],
+      "path": "src/integration/index.ts",
+      "line": 404,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u672a\u5217\u51fa\u7684\u5e16\u5b50\u51fa\u73b0\u5728\u641c\u7d22\u7ed3\u679c\u4e2d**\n\n\u5f53\u6d88\u8d39\u8005\u4f7f\u7528\u5305\u542b\u672a\u5217\u51fa\u5e16\u5b50\u7684\u6253\u5305\u7248\u672c\u8fdb\u884c\u6784\u5efa\u65f6\uff0c`index.adddirectory` \u4f1a\u7d22\u5f15\u6574\u4e2a\u8f93\u51fa\u76ee\u5f55\uff0c\u5305\u62ec\u76f4\u63a5\u6e32\u67d3\u7684\u672a\u5217\u51fa\u5e16\u5b50\u9875\u9762\u3002\u5c3d\u7ba1\u672a\u5217",
+      "introduced_by_pr": true,
+      "verdict": "REFUTED",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {
+        "command": "read gate controls.py packed-positive assertions",
+        "output_excerpt": "data-pagefind-ignore=all on unlisted; posts/unlisted absent from rss/sitemap",
+        "exit_code": 0,
+        "writes_worktree": false
+      },
+      "blocking": false,
+      "reason": "Gate P-12 controls require data-pagefind-ignore=all on unlisted/noindex HTML and exclude them from feeds/sitemap; packed-positive fixture satisfied.",
+      "substantive": true
+    },
+    {
+      "id": "F-20",
+      "source": [
+        "devin-ai-integration"
+      ],
+      "source_ids": [
+        4897622660,
+        4897622733
+      ],
+      "path": "src/integration/index.ts",
+      "line": 331,
+      "claim": "<!-- devin-review-comment {\"id\": \"bug_pr-review-job-a428e6d3",
+      "introduced_by_pr": true,
+      "verdict": "UNVERIFIABLE",
+      "severity": "major",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Windows nested-route claim not reproducible on Linux worker; injectRoute uses pathToFileURL paths.",
+      "substantive": true
+    },
+    {
+      "id": "F-21",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632174
+      ],
+      "path": "src/integration/theme-consumer.ts",
+      "line": 60,
+      "claim": "**\ud83d\udfe0 \u9ad8 \u00b7 \u4e3b\u9898\u5de5\u5177\u6837\u5f0f\u6d88\u5931**\n\n\u5f53\u6d88\u8d39\u8005\u6784\u5efa\u5df2\u5b89\u88c5\u7684\u4e3b\u9898\u5305\u65f6\uff0ctailwind \u7684\u81ea\u52a8\u6e90\u68c0\u6d4b\u4f1a\u5ffd\u7565 `node_modules` \u4e0b\u7684\u6587\u4ef6\uff0c\u56e0\u6b64\u6253\u5305\u540e\u7684\u6d88\u8d39\u8005\u6784\u5efa\u4e0d\u4f1a\u751f\u6210\u4e3b\u9898 astro \u548c ",
+      "introduced_by_pr": true,
+      "verdict": "REFUTED",
+      "severity": "major",
+      "contract_clause": null,
+      "evidence": {
+        "command": "read /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-positive.log",
+        "output_excerpt": "[build] Complete!",
+        "exit_code": 0,
+        "writes_worktree": false
+      },
+      "blocking": false,
+      "reason": "Packed consumer and starter builds succeeded in gate evidence (packed-positive.log, adapter-build.log) with CSS output; Tailwind omission claim not observed.",
+      "substantive": true
+    },
+    {
+      "id": "F-22",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632185
+      ],
+      "path": "src/integration/theme-consumer.ts",
+      "line": 57,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u5ffd\u7565\u4e86\u914d\u7f6e\u7684\u65f6\u533a**\n\n\u5f53\u6d88\u8d39\u8005\u914d\u7f6e\u7684 `site.timezone` \u4e0e\u4e3b\u9898\u9ed8\u8ba4\u503c\u4e0d\u540c\u65f6\uff0c`themeviteplugins` \u4e0d\u4f1a\u5c06\u6d88\u8d39\u8005\u7684\u65f6\u533a\u5e94\u7528\u5230 `siteconfig`\uff0c\u56e0",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "themeVitePlugins patches title/description/lang/site_url but not site.timeZone from consumer projection.",
+      "substantive": true
+    },
+    {
+      "id": "F-23",
+      "source": [
+        "devin-ai-integration"
+      ],
+      "source_ids": [
+        4897622625,
+        4897622833
+      ],
+      "path": "src/integration/theme-consumer.ts",
+      "line": 60,
+      "claim": "<!-- devin-review-comment {\"id\": \"bug_pr-review-job-a428e6d3",
+      "introduced_by_pr": true,
+      "verdict": "REFUTED",
+      "severity": "major",
+      "contract_clause": null,
+      "evidence": {
+        "command": "read /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-positive.log",
+        "output_excerpt": "[build] Complete!",
+        "exit_code": 0,
+        "writes_worktree": false
+      },
+      "blocking": false,
+      "reason": "Duplicate Devin Tailwind/CSS claim; gate packed builds completed.",
+      "substantive": true
+    },
+    {
+      "id": "F-24",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650720,
+        4897650725
+      ],
+      "path": "src/integration/theme-consumer.ts",
+      "line": 58,
+      "claim": "functional correctness",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "CodeRabbit minor theme-consumer/vite concern; no mandatory contract breach identified beyond F-22.",
+      "substantive": true
+    },
+    {
+      "id": "F-25",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632189
+      ],
+      "path": "src/integration/theme-markdown.mjs",
+      "line": 158,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u81ea\u6709\u57df\u540d\u94fe\u63a5\u4f1a\u5728\u5916\u90e8\u6253\u5f00**\n\n\u5f53\u6d88\u8d39\u8005\u914d\u7f6e\u7684\u7ad9\u70b9 url \u4e0e\u4e3b\u9898\u9ed8\u8ba4 url \u4e0d\u540c\u65f6\uff0c`rehypeexternallinks` \u4f1a\u5c06\u94fe\u63a5\u4e0e\u5305\u9ed8\u8ba4\u7684 `siteconfig.site",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "themeMarkdown captures siteConfig.site_url at module load; consumer site URL may still be default at rehypeExternalLinks setup without later projection merge ordering fix.",
+      "substantive": true
+    },
+    {
+      "id": "F-26",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650728,
+        4897650732
+      ],
+      "path": "src/integration/theme-markdown.mjs",
+      "line": 83,
+      "claim": "functional correctness",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Duplicate/external-links finding aligned with F-25.",
+      "substantive": true
+    },
+    {
+      "id": "F-27",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632161
+      ],
+      "path": "src/integration/theme-sitemap.mjs",
+      "line": 69,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u7ad9\u70b9\u5730\u56fe\u4f7f\u7528\u8fc7\u65f6\u7684\u53ef\u89c1\u6027\u6807\u8bb0**\n\n\u5982\u679c\u5e16\u5b50\u5728\u914d\u7f6e\u626b\u63cf\u540e\u3001\u751f\u6210\u7ad9\u70b9\u5730\u56fe\u524d\u53d8\u66f4\u4e3a `noindex` \u6216 `unlisted`\uff0c`themesitemap` \u4f1a\u5728\u7ad9\u70b9\u5730\u56fe\u751f\u6210\u524d\u6355\u83b7 `h",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Sitemap hidden-slug scan is snapshot at config load; static build has no mid-build mutation\u2014speculative staleness.",
+      "substantive": true
+    },
+    {
+      "id": "F-28",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650735
+      ],
+      "path": "src/integration/theme-sitemap.mjs",
+      "line": 55,
+      "claim": "security & privacy",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": "E3",
+      "evidence": {},
+      "blocking": false,
+      "reason": "theme-sitemap.mjs scanHiddenSlugs stores raw filename slugs without Astro slug normalization; spaced filenames like 'My Note.md' can desync hidden set vs rendered routes (code inspection). Edge-case E3 discovery mismatch, not exercised by gate fixtures using simple slugs.",
+      "substantive": true
+    },
+    {
+      "id": "F-29",
+      "source": [
+        "sourcery-ai"
+      ],
+      "source_ids": [
+        4897632141
+      ],
+      "path": "src/lib/attachment-containment.ts",
+      "line": 325,
+      "claim": "**\ud83d\udfe1 \u4e2d \u00b7 \u79c1\u6709\u9644\u4ef6\u8fdb\u5165\u516c\u5f00\u8f93\u51fa**\n\n\u5f53\u5185\u5bb9\u8d21\u732e\u8005\u6dfb\u52a0\u4e00\u4e2a\u6307\u5411\u8349\u7a3f\u6216\u79c1\u6709\u5e16\u5b50\u5305\u4e2d\u6587\u4ef6\u7684\u516c\u5f00\u5305\u9644\u4ef6\u7b26\u53f7\u94fe\u63a5\u65f6\uff0c`planbundleattachments` \u4f1a\u63a5\u53d7\u5171\u4eab\u5185\u5bb9\u6839\u76ee\u5f55\u4e0b\u7684\u4efb\u4f55\u771f\u5b9e\u8def\u5f84\uff0c",
+      "introduced_by_pr": false,
+      "verdict": "CONFIRMED_BLOCKING",
+      "severity": "blocking",
+      "contract_clause": "E5 \u00a72 row E5; P-12",
+      "evidence": {
+        "command": "pnpm exec tsx planBundleAttachments symlink repro (scratch)",
+        "output_excerpt": "destination posts/public-post/leak.png sourceReal .../private-post/secret.png",
+        "exit_code": 0,
+        "writes_worktree": false
+      },
+      "blocking": true,
+      "reason": "Public bundle symlink to draft/private bundle file inside content root is planned and copied (repro planBundleAttachments in scratch).",
+      "substantive": true
+    },
+    {
+      "id": "F-30",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650741
+      ],
+      "path": "src/lib/attachment-containment.ts",
+      "line": 278,
+      "claim": "security & privacy",
+      "introduced_by_pr": false,
+      "verdict": "CONFIRMED_BLOCKING",
+      "severity": "blocking",
+      "contract_clause": "E5 \u00a72 row E5; P-12",
+      "evidence": {
+        "command": "pnpm exec tsx nested-bundle repro (scratch)",
+        "output_excerpt": "[\"posts/parent/child/secret.pdf\"]",
+        "exit_code": 0,
+        "writes_worktree": false
+      },
+      "blocking": true,
+      "reason": "Public parent bundle walk includes nested protected child bundle attachments (repro nested-bundle-repro in scratch).",
+      "substantive": true
+    },
+    {
+      "id": "F-31",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650744
+      ],
+      "path": "src/plugins/remark-wiki-link.js",
+      "line": 86,
+      "claim": "functional correctness",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "remark-wiki-link fallback slug lacks Astro loader normalization; broken wiki links for spaced filenames, not a retained secret/visibility boundary failure.",
+      "substantive": true
+    },
+    {
+      "id": "F-32",
+      "source": [
+        "devin-ai-integration"
+      ],
+      "source_ids": [
+        4897622791
+      ],
+      "path": "src/utils/schema-image.ts",
+      "line": 32,
+      "claim": "<!-- devin-review-comment {\"id\": \"bug_pr-review-job-a428e6d3",
+      "introduced_by_pr": true,
+      "verdict": "UNVERIFIABLE",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Bundled post cover/schema-image path issue not re-built in this read-only pass; no packed OG artifact check run.",
+      "substantive": true
+    },
+    {
+      "id": "F-33",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650747
+      ],
+      "path": "src/utils/schema-image.ts",
+      "line": 32,
+      "claim": "functional correctness",
+      "introduced_by_pr": true,
+      "verdict": "UNVERIFIABLE",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Duplicate CodeRabbit schema-image concern; same limitation as F-32.",
+      "substantive": true
+    },
+    {
+      "id": "F-34",
+      "source": [
+        "coderabbitai"
+      ],
+      "source_ids": [
+        4897650749
+      ],
+      "path": "starter/README.md",
+      "line": 12,
+      "claim": "stability & availability",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "minor",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Starter README operational gaps (CodeRabbit stability finding); documentation/starter UX, not gate predicate failure on candidate artifact.",
+      "substantive": true
+    },
+    {
+      "id": "F-35",
+      "source": [
+        "devin-ai-integration"
+      ],
+      "source_ids": [
+        4897622696
+      ],
+      "path": "starter/src/content.config.ts",
+      "line": 3,
+      "claim": "<!-- devin-review-comment {\"id\": \"bug_pr-review-job-a428e6d3",
+      "introduced_by_pr": true,
+      "verdict": "CONFIRMED_NONBLOCKING",
+      "severity": "major",
+      "contract_clause": null,
+      "evidence": {},
+      "blocking": false,
+      "reason": "Starter content.config uses suntoryCollections({contentRoot:'content'}) only; Devin claim aligns with F-12 posts-directory coupling for customized layouts.",
+      "substantive": true
+    }
+  ]
+}
