@@ -14,7 +14,8 @@ Pinned cross-branch commits (immutable citations):
 | REA audit tip (historical) | `1fd95159a843aecc544b3715a3eebe79f57b01ca` | Pre-closeout tip; tag `archive/rea-2026-12/tip-2026-12-10` (retained, not current evidence) |
 | REA reviewed candidate Z | `30f459d9c1901fc34997c60dffa1bdcc34489acd` | Parent of final tip (`94cd3b0ce^`); G10 handoff digest anchor |
 | Product `dev` tip | `c8b3c13495d969da621df49d4135c0ec080cb7b3` | Implementation / docs on product branch |
-| WP-L5-PKG candidate | `19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91` | Packaging candidate on `l5-pkg` (tree `8f2cd208fe7dc60654cc6ee61c403b023862a6de`); PR #127; tag `archive/wp-l5-pkg/tip-2026-12-12` |
+| WP-L5-PKG r3 candidate | `05396d44385501714beb5bfa99c4a67bb0a6e6a6` | Tree `6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f` on `l5-pkg`, PR #127 on HOLD |
+| WP-L5-PKG superseded candidate | `19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91` | Packaging candidate on `l5-pkg` (tree `8f2cd208fe7dc60654cc6ee61c403b023862a6de`); PR #127; tag `archive/wp-l5-pkg/tip-2026-12-12` |
 | WP-L5-PKG contract | sha256 `9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418` | Frozen contract archived under `docs/audit/wp-l5-pkg-2026-12/contract/` |
 
 Round-2 WP inventory (36 rows), external gate inventory (9), and gate-edge inventory (106 edges) are **not re-derived here**; they are cited from:
@@ -79,15 +80,15 @@ L5 coding packages (`WP-L5-L5-WP-01` … `WP-L5-L5-WP-11C`): see manifest rows; 
 
 | ID | Gate | Status | Evidence |
 | --- | --- | --- | --- |
-| `WP-L5-PKG` | `GATE-L5-PKG` | `IN_PROGRESS` | Candidate `19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91` (tree `8f2cd208fe7dc60654cc6ee61c403b023862a6de`), PR #127; tarball `suntory-theme-6.17.0.tgz` sha256 `5f6eb8b7171addf63bca02d9f39ea02db0b15f316eb156146793fbc7a1881528` (301 members); Contractor receipt sha256 `92069741df0b2cda2ef297ded2a0583ebee24b34a899148db3bbc2b61096cdc1` |
-| `GATE-L5-PKG` | — | `IN_PROGRESS` | Independent Gate Owner verdict **PASS** (P-01…P-14) at the candidate; receipt sha256 `807f1c51501f14646cce39c9339dd2e2304312947b454be0497fa867a0ffa2b5` |
+| `WP-L5-PKG` | `GATE-L5-PKG` | `IN_PROGRESS` | Candidate `05396d44385501714beb5bfa99c4a67bb0a6e6a6` (tree `6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f`). Remediation receipt `ecbb1a95f17817b3c74798339528d63a692c2efa:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-remediation-2026-12-12-r3.json` (SHA-256 `df9e47ac9ebaf779b8f81a05b4637bc34db6679f083a3b4d2e898898decbf73f`). |
+| `GATE-L5-PKG` | — | `IN_PROGRESS` | Independent r3 **PASS** (14/14) at `05396d44385501714beb5bfa99c4a67bb0a6e6a6`. Receipt `ecbb1a95f17817b3c74798339528d63a692c2efa:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r3.json` (SHA-256 `18159cd7709589b4e5c5a0abe03dab748248dd3397b7a66ee8239d7dd03e5f70`). |
 
-- Frozen contract sha256 `9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418`; archived byte-identical under `docs/audit/wp-l5-pkg-2026-12/contract/`.
-- Evidence archive: `docs/audit/wp-l5-pkg-2026-12/` — contract, approval record, dispatch record, receipts, and gate/contractor predicate logs. Tarballs, fixtures and `node_modules` are not archived; they are reproducible from the candidate commit.
-- Status `IN_PROGRESS` is deliberate: PR #127 is on HOLD pending independent disposition of review findings and the Owner's integration decision. The recorded gate verdict is `PASS`; a gate PASS does not confer merge authority.
-- Limitations recorded in the gate receipt: P-09 used a synthetic predecessor tarball; the P-14 repack reused worktree `node_modules` after `devbox-install` refused at 96% disk (digest still matched); local verification ran on Node v24.22.3 only, with PR CI green on Node 22 and 24.
-- Independent review verification (2026-12-12): `verification/wp-l5-pkg-independent-review-verification-2026-12-12.json` (sha256 `7c1f9874cdac94a460bae0d09b9be7105508b3c8428a56e0b18078e5ed0a9e45` at commit `fbe5a23f93b888e88cfff78b554ac57855116c45`); 42 inline bot findings collapsed to 35; **two confirmed blocking** E5/E3–E4 containment defects at this candidate (public-bundle symlink realpath leak; nested-bundle recursion planning protected files under a public parent).
-- **Blocking status:** remediation plus independent revalidation of P-12 at a **new candidate** under the same `GATE-L5-PKG` is required; the P-12 fixture set did not cover these in-content-root cases. The original gate **PASS** receipt remains preserved as historical evidence and does not establish E5 compliance or confer merge authority. Both rows remain `IN_PROGRESS`.
+Independent review found two blocking E5 containment defects at 19793cd0a, superseding the historical PASS. The contractor fixed both at d50d7d1. The r2 gate returned FAIL on P-04, P-12 and P-13. After r3 fixed all three, the independent gate returned PASS on 14/14 predicates at 05396d4 with all required CI green. PR #127 remains open and on HOLD. PASS does not confer merge authority. Integration, publication, deployment and Stage-2 admission remain undecided and reserved to the Owner.
+
+- The frozen contract at `1441b5bd49c39d43945fd05ecfd75326422d7fb3:docs/audit/wp-l5-pkg-2026-12/contract/wp-l5-pkg-cbe-contract.md` retains SHA-256 `9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418`. The baseline is `9c37b6258ca350638e06474e722e28f36b4157af`.
+- The historical PASS receipt at `1441b5bd49c39d43945fd05ecfd75326422d7fb3:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12.json` retains SHA-256 `807f1c51501f14646cce39c9339dd2e2304312947b454be0497fa867a0ffa2b5`. The original attempt tag still pins the superseded candidate.
+- The review at `fbe5a23f93b888e88cfff78b554ac57855116c45:docs/audit/wp-l5-pkg-2026-12/verification/wp-l5-pkg-independent-review-verification-2026-12-12.json` documented a public-bundle symlink leak and recursion into protected nested bundles. The r2 candidate was `d50d7d117134b009dbb7ffde95f8ee243f136fa6`.
+- The r3 summary at `ecbb1a95f17817b3c74798339528d63a692c2efa:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-summary-2026-12-12-r3.md` records predicate results and limitations. The gate verified 301 members of `suntory-theme-6.17.0.tgz` (SHA-256 `ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da`). The manifest records the digests of the candidate and synthetic predecessor tarballs. Both binaries are excluded.
 
 ## Archived file catalog
 

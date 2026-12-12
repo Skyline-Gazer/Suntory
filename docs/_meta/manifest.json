@@ -3702,13 +3702,13 @@
       "status": "IN_PROGRESS",
       "source_commit": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
       "spec_revision": "wp-l5-pkg-cbe-contract-2026-12-12",
-      "candidate_commit": "19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91",
-      "candidate_tree": "8f2cd208fe7dc60654cc6ee61c403b023862a6de",
+      "candidate_commit": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+      "candidate_tree": "6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f",
       "pr": "https://github.com/Skyline-Gazer/Suntory/pull/127",
       "gate_verdict": "PASS",
-      "gate_receipt_sha256": "807f1c51501f14646cce39c9339dd2e2304312947b454be0497fa867a0ffa2b5",
-      "artifact_sha256": "5f6eb8b7171addf63bca02d9f39ea02db0b15f316eb156146793fbc7a1881528",
-      "note": "Delivered and independently gated PASS at the candidate; PR #127 on HOLD pending independent review disposition and Owner integration decision. Status IN_PROGRESS is deliberate: a gate PASS does not confer merge authority. Independent review verification on 2026-12-12 found two confirmed blocking E5 containment defects at this candidate; the recorded PASS is historical and does not establish E5 compliance or confer merge authority; the WP is blocked pending remediation and revalidation under the same gate.",
+      "gate_receipt_sha256": "18159cd7709589b4e5c5a0abe03dab748248dd3397b7a66ee8239d7dd03e5f70",
+      "artifact_sha256": "ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da",
+      "note": "Independent review found two blocking E5 containment defects at 19793cd0a, superseding the historical PASS. The contractor fixed both at d50d7d1. The r2 gate returned FAIL on P-04, P-12 and P-13. After r3 fixed all three, the independent gate returned PASS on 14/14 predicates at 05396d4 with all required CI green. PR #127 remains open and on HOLD. PASS does not confer merge authority. Integration, publication, deployment and Stage-2 admission remain undecided and reserved to the Owner.",
       "refs": {
         "requirements_design": {
           "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
@@ -3723,8 +3723,8 @@
           "sha": "ef668b04f210d97636fa35730c07946b7b6cddbb",
           "path": "package.json",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/127",
-          "candidate": "19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91",
-          "candidate_tree": "8f2cd208fe7dc60654cc6ee61c403b023862a6de",
+          "candidate": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+          "candidate_tree": "6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f",
           "attempt_tag": "archive/wp-l5-pkg/tip-2026-12-12"
         },
         "acceptance_contract": {
@@ -3732,16 +3732,16 @@
           "path": "docs/audit/wp-l5-pkg-2026-12/contract/wp-l5-pkg-cbe-contract.md"
         },
         "execution_evidence": {
-          "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
-          "path": "docs/audit/wp-l5-pkg-2026-12/evidence/README.md"
+          "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+          "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-summary-2026-12-12-r3.md"
         },
         "independent_qa": {
-          "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
-          "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12.json"
+          "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+          "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r3.json"
         },
         "defects_remediation": {
-          "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
-          "path": "docs/audit/wp-l5-pkg-2026-12/verification/wp-l5-pkg-independent-review-verification-2026-12-12.json"
+          "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+          "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-remediation-2026-12-12-r3.json"
         },
         "owner_decision": {
           "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
@@ -3760,10 +3760,10 @@
       "source_commit": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
       "spec_revision": "wp-l5-pkg-cbe-contract-2026-12-12",
       "verdict": "PASS",
-      "verdict_receipt_sha256": "807f1c51501f14646cce39c9339dd2e2304312947b454be0497fa867a0ffa2b5",
-      "candidate_commit": "19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91",
-      "candidate_tree": "8f2cd208fe7dc60654cc6ee61c403b023862a6de",
-      "note": "Independent Gate Owner verdict PASS over P-01..P-14 at the candidate, receipt preserved verbatim. Status IN_PROGRESS because the work package is on HOLD pending independent review disposition and Owner integration; the PASS does not confer merge authority. Independent review verification on 2026-12-12 found two confirmed blocking E5 containment defects at this candidate; the recorded PASS is historical and does not establish E5 compliance or confer merge authority; the WP is blocked pending remediation and revalidation under the same gate.",
+      "verdict_receipt_sha256": "18159cd7709589b4e5c5a0abe03dab748248dd3397b7a66ee8239d7dd03e5f70",
+      "candidate_commit": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+      "candidate_tree": "6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f",
+      "note": "Independent review found two blocking E5 containment defects at 19793cd0a, superseding the historical PASS. The contractor fixed both at d50d7d1. The r2 gate returned FAIL on P-04, P-12 and P-13. After r3 fixed all three, the independent gate returned PASS on 14/14 predicates at 05396d4 with all required CI green. PR #127 remains open and on HOLD. PASS does not confer merge authority. Integration, publication, deployment and Stage-2 admission remain undecided and reserved to the Owner.",
       "refs": {
         "requirements_design": {
           "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
@@ -3778,8 +3778,8 @@
           "sha": "ef668b04f210d97636fa35730c07946b7b6cddbb",
           "path": "package.json",
           "pr": "https://github.com/Skyline-Gazer/Suntory/pull/127",
-          "candidate": "19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91",
-          "candidate_tree": "8f2cd208fe7dc60654cc6ee61c403b023862a6de",
+          "candidate": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+          "candidate_tree": "6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f",
           "attempt_tag": "archive/wp-l5-pkg/tip-2026-12-12"
         },
         "acceptance_contract": {
@@ -3787,16 +3787,16 @@
           "path": "docs/audit/wp-l5-pkg-2026-12/contract/wp-l5-pkg-cbe-contract.md"
         },
         "execution_evidence": {
-          "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
-          "path": "docs/audit/wp-l5-pkg-2026-12/evidence/README.md"
+          "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+          "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-summary-2026-12-12-r3.md"
         },
         "independent_qa": {
-          "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
-          "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12.json"
+          "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+          "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r3.json"
         },
         "defects_remediation": {
-          "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
-          "path": "docs/audit/wp-l5-pkg-2026-12/verification/wp-l5-pkg-independent-review-verification-2026-12-12.json"
+          "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+          "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-remediation-2026-12-12-r3.json"
         },
         "owner_decision": {
           "sha": "1441b5bd49c39d43945fd05ecfd75326422d7fb3",
@@ -8509,6 +8509,1026 @@
       "path": "docs/audit/wp-l5-pkg-2026-12/verification/wp-l5-pkg-independent-review-verification-2026-12-12.md",
       "sha": "fbe5a23f93b888e88cfff78b554ac57855116c45",
       "sha256": "81b62d20df2d737c99a0eb53e536c1820923fc0ccb38c1bfad86af7fa58f0079"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/dispatch/wp-l5-pkg-gate-r3-spec-gate.md",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "98537b41f308663de53a7448c09d31a87f5712adfeaf0dc34af48fc8591be2e7"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/dispatch/wp-l5-pkg-remediation-r3-spec-contractor.md",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "0d656e9a5c31c1da0db4eb498495f069628ce35121f03b01034dde71a70fbe21"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/dispatch/wp-l5-pkg-runtime-override-2026-12-12.md",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "446dc61e77036d1f61a7a06c2c358b03d9c22e3bf6f0cf7116b926c4d3d237f1"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/adapter-server.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "cc5ff700329886dee11d60483d40f07b1bdbda659d50fbe122887e36b05cb0fb"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/adapter-server.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "a121c8f0e271b1bf0d898935cc9d012c6fb51b5396db0e379c95556beb29bfb5"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/adapter-static.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "3d9a94b06443b5e9df1f538f6f7521c4aaee8052923603f99c35b229f59d1a4d"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/adapter.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "c2339306ba0d7c5050f4001741bbd03fe081191c3073240ef76e1c6e9a45e54b"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/adapter/astro.config.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "3d9a94b06443b5e9df1f538f6f7521c4aaee8052923603f99c35b229f59d1a4d"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/adapter/package-lock.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "c6a69b66f899cb90c40cec4310f9b9dd96608b2fbe7cf36f83c0eb663dd32b85"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/adapterFinal.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6a2e060c1b1ca162e9c668221d8502a98966e6e653f656f611117088244f9567"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/adapterRegistry.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "f5e611830619dbbcc0a7c6e3128f02877cc4cc6be06ce6194d775738ad807eec"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/adapterRetry.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "e052e7f6d9f583bc40212da0ce470a82cc7222b2b9a544caf2a463bb37fc74b5"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/alias.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "94500b9ec6ac91893bc29612424ab54ba6e1f3db81386515b9772f367eef665f"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/artifacts.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "d337104ab3709bd3afb2e479761f07b7c6591342fb501a1d7f2079dfc9fcce72"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/artifacts.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "27f7aa09e069dd50c0d8d67d9e0ec29dfb8a739f624f151941bba11f98917334"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/audit.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/audit.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "a0b61b56a41d95ff122520d9460f52513431c46f81f58d4a646f13e5815674bb"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/bad-fixtures.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "7bdfd22a6d47da2321b4af0cabd6f15515401eb286605f4618f865f9e7e9da20"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/browser.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "44a3ff180c07b2b615008f2d3456ee9549bc1ef10e3c65d9118b526836fd3975"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/browser.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "8101d3d639595a5a7c769098f8e1c98d20b83d119ffe87d491436674471af8df"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/build.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "854dc9879f47849f220e3fd46a5a54adc39775d08e3c9acb3eefcf226be113bd"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/checks.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "339a2708c09f2e0396023eccba661a24f1b12c4d5df1ba0a3624e38427db9bc0"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/ci.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "aac0b67067b326508f117a3d5d0c75ad79823d0bd5f92c8fcc6edbaa9f07c6f2"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/ci.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "158f8f7952563ba4cba4ff0aba951c37affa9de315b0708b395341e08b89e682"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/client-config.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "2e1388a117cbe695cfe04f876b6de5a4eb318703f2aa9bcb7dd1ee2cf65aee57"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/close.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "8c908b0196785f167b2af46ef21b4a9bb713e25e214305c34902a27222dcb78d"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/close.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "d26018fabd9227ab7a80f34056cd91915fa1268d549f9c2d14895b462b4360ce"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/code-groups.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "f830a4d3431d3c54f418c5284d842f81cd8fe9f260477dfdc045af3c13b4e8f5"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/config-tdd.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "e14cb1ccefb766b733fce8ebe2a1eacc2bf2057a7492bafe99056d24df6e10cb"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/containment-schema.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "fae1fbe4bcf69b0a32ccf1d42c8652f5c2eafe9680077eee3fe525f9d9ce9083"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/containment.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "0b6ac9ba4de291f9e274a7ba6d9b64287167191875e8eac9b0cd42376c8eeab6"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/controls.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "ae2fb5ea020fdace73c3e38c429d1471e815dd3d439b8642967708e3cacfe8ac"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/controls.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "2bb1c8cc960d5fe15f64e0a3d65aa967a803b491498f0c10a901d543a38f23eb"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/decoded.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "5ec18ee435fb81ca3ead488e7d5b305e5051ce67a778fed8c1daefe1cec50eb5"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/decoy-real.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "483706cf58dd077f2a2bb75234e23cdcc08164bfd0fdc7063b854c21b58a9614"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/default-config.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "e243703f99c1d19baf4ef4d1c4fe1109aaf4a797c0d8995879e724cfe6f9704d"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/direct.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "04633219b2f8d0fecc0bb691496923bea4a6c1facc4f0c2bc2ee55dc267e8f71"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/direct.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "836cac77d1781c5146659236851cde964af4f006369b0aa4e2e11e8e93186405"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/dry.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6e865dd18cedcf2550a13180722c68cdcfbae98d9bac1cd3eee563613b9afa3f"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/env",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "a9d0163c3db5e468655be2876d0b03d094a8cd1cdae7936222c92367f2add953"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/exports.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "e9c3a3b185af877028c13f6019343d5c2f60d1149d0460fbcbc6692eba30e92b"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/feed.test.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "514c434964f59108e161386ccd01466eef38ee45fc6631d92ee317520dae459c"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/final-controls.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "336fd5ac2c8fbe63979dd372f8e4161cd5a7df31cf931fb3d93f17d79b487eba"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/final-controls.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "8f8a11fe9767cec23c5453eff7f8febd23c2da8e986ee1323e89b556cde81856"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/finalnpm.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "e7aa06a96613242f020aa55006ef2c0adb12a674a70fe7a045e33684660f9786"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/finalpnpm.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "88cfdb1c9722149639df9e85bc85f09033389445a5b4706159115c3e6de941dc"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/follow.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "33efe30f71a997a728054bbe9d28b4c666b3ae48c33791dbe111def0e3a393d7"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/frozen-tests.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "72797f87bee34d4f11fdbf339ab6dc47ca83f79b13b83e1402da64628b307d3f"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/frozen-workflow.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "156b8ce04d934ebaf55a1e8efaedaeacd0d905b7b1f2c31f38c5b57fc28f9473"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/frozen.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "109e40da854689dde21448becf1c2511c5747e6eb608d0f6b2028eb1b469daee"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/green.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "bf2412c5e145272d5660985399719f7a526a1b17938c897e7cac84bb3adb8b34"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/identity-controls.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "d9207e50014f545b4c66f3f46130cf1578462f861a07a383ac51c8fea9ff812b"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/install.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "ba3ffe004097670559fedbd3360c04535e3a3894c7fc60f81cc90846a7b25f18"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/latest/checks.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "339a2708c09f2e0396023eccba661a24f1b12c4d5df1ba0a3624e38427db9bc0"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/latest/pr.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "2de87df67e7a810bd3fb10877865979685288f94794903ba83f5ccd8b6c60b20"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/latest/required.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "5f558e3f52b3bdb9f2fa3293c08e1e14b4a919c0c01777bac5bf821dfc0949a9"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/latest/rules.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "3b151a65b5d554ce663db0bec2bbdefc4326504ab33b807f2afbfa482e968ea5"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/links.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "a5eeaa1a24b4e5abcd7bc9222d2f73fa11686f315a0e2d578106416376031ded"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/lock-audit.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "e09e82004207fd7717b0740b6898ab627d2b5eaa755530c91120293a745c424f"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/lock-before.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "e6c5ff189cb91365e85fce824397d3238dd20030156a979e1927a5b2afdd4dc0"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/lock.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "fbb6fdc386d6355439a037bd2f1fdbf65410475838020eff47a4fefbf8b95eca"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/lock.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "f000157ee5805a4fe10d2cb29ff6203ba713eb9e57b94bd6dfe7465465e8fec4"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/matrix-npm.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "b41995ced7aa2e815759c8d09a4b1e4274fbe7bae3b169bf62acc2af713d590a"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/matrix-oldsite.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "278db22ee8a91be71663f8ea8d541e712f3c0ea1796219f8bb88ddd5110869c0"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/matrix-pnpm.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "47f6caa3e20d21748357b250e351782c20b38e55f5a93550a34baef406fc078a"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/matrix.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "82edd1845030733ee5133b1c573e38a9a9759e3e9bd3ebb23773ca3fd080cb4d"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/more.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "e9ca5177b28422a9ce8d0248520674bc3606bc93113409256a14d5a4c0add4ed"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/more.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "1b5f5947174cca5bb6d7b5f8061704809b93764e1f56aa9b91ac9ef57e8e206d"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/negative-before.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "24c6cd49d9f083fa6d511c612a12f80e4feb28126555094d3c29ade2415970dd"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/negative.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "2e3d83320fe70825112904c782210fcd4a431dba9fb9cb4f356ba5827c036d14"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/negative.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "dabbb4f34908b567ca954bdc7a22a14f15a168f42345de1dbcafc4095f89b4a2"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/new-collision.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "2b207c20e8b164a4947233d2b17cfa292dc072825c2236379e26e110eeb46026"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/new-draftlink.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "c2ea4164c5b1fe6b12e3420e27699b75da83164c5d2c07fb30244c88a94ed1de"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/new-external.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "1afee72040b87d1c83152620247cf6a74fa563377008dc4c2a638d82058997d5"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/new-lexical.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "c98bfd4746720f5c78c3c7f14e13ce761413885dbbd737771e3e4f983813f2b6"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/new-link.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "3740f67abcc0831edc0f01a00418be0926ad523b7bbe542b530d692130004509"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/new-missing.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "8d3bf647e33c27388fad9d2c27a62b4fc35ed625e077b1fb5773dede10096411"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/new-nested.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6151d384b583f1cf77de0066ef5bf93e67fa66c21b15070f7d77a817ab42da84"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/new-results.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "d30f069f3322c772a5c2b04c50df4fd7f77f7944e96911f07c4d383f47fdd5d9"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/new-valid.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "66176a786547efbfbba76486ca1cade2633b938c6ed71f5cdf00259defeb72f6"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-allowed.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "edb412a6e04f8b8583c3be1dd4b7e00a83059ad5abdd3d27aec36ab09716e793"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-dupe.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "45744c137f9599ca2661e9ec18b93d60128d48f528870d3684c18e318da60bc0"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-empty.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "b199dfbdd0b67580603efc7f558e374fa5a4dec7c303732ff1a31de2d206afdd"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-matrix.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "8598593e51d190fc557b02087e91263f09ac8d99e9cd0333e02ca5cc410f60f3"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-missing.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "4e3a4a7eea04c1886874cc557ea95346816cd6f38c45cebf0d2fb8fc2e827044"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-qd.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6e8dc71610a6d693a73b907a0a489646d7d666767483b4f262347b7139f66adf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-same.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "fbb7e98b189ad977da1f136445c0bdd4b63ca154b025d71e7e2684eb56c21d70"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-space.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6947dc6f344d33d993f169bb1fae5c1f1652806ef6955e6de9b6a1469600141f"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-string.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "91c26b7117eaacd6c396a2b98515d5674615c270e94e17c0595fe69bc9c921c3"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-upgrade.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6391609d94341648c5a542a2a50aa1e79e9e083b5adda348d56b5af111585b77"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-user-tree-previous.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-user-tree-previous.status",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-user-tree-rollback.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-user-tree-rollback.status",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-user-tree-upgrade.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm-user-tree-upgrade.status",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "27ada7e6c2294fc785f34e01a9aa6a0b85a35ee5cfc0c89278982cc5fcdbedb3"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm/config.test.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "55a754bb661e72e6a96d9dad15bf4274b357cc4b6d51a46501dc1dbcbac4442b"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/npm/package-lock.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "5ea8b04e93b4a324bf9bd70804a350e83178d9343d993ee0b4411189ec0bb77c"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/oldsite-empty.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "426582ce9c6f1b048a6be9db251c9aa2601f997d8d3b2144e074fd39524a5b70"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/oldsite-matrix.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "f175f316722754110a4f10e8e37e05daaf686b42bb78aecf4669aa62540ba3ba"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/oldsite-qd.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "185f1881d02ccbf7e57762a3dce798cf1e82a6eb4a86728235c1fac9fedb5201"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/oldsite.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "b684cabf7179bbdd9f87e9879b98f1145d4f9a126a9fce15d863ac68008ada86"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/optional.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "696786a02b414c09a302a7efcb1fcc1f4f64bc0c785afa29f0e5ffea24d26f74"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/original/pack.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "461098004e7612d8ccadedb994e305e3ea3f7ff13381accfe7d0b8a4ad017b6c"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pack.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6e865dd18cedcf2550a13180722c68cdcfbae98d9bac1cd3eee563613b9afa3f"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-attachment-collision.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "8ea34904e9b04344dbfcfe0014b8b8effbf961e74ec15d56e6d2a8a495737d1b"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-attachment-escape.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "1f44ff009cc1780797bff42bbd99f4e54137dd2c804db6b0ef1755ef2cad2b22"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-attachment-missing.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "db42bfd02e8c9fd79cce9f0131bf06758d8f77289f75908be2ab0bcfb01472fb"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-config-missing.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "58412e8c23a512329ca74b29f839a91485659862eb609df8c22bdcf08029c13e"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-config-removed.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "f160733ba3160d827a285f32d3f32ca7c8e0a1b44d0d6de1a8e7213720ac7ceb"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-config-unknown.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "315545856ffa0ef8d87f46ef1cf0643bfda836a424751a604fc1607320a73168"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-declared-id-missing.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "205e308331b11b4347767666eea722dc8ced69d1cea6369b089efd10a20d4ba7"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-duplicate-feed-id.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "1c329999b9d0df3fc392465e3c6343d6f05ff30fb87d01f8430b9627f26b2f59"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-duplicate-route.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "81267a5df1c7de3e21490d8088e1fc9cfc3c873682a6c073e3e75810a4cf5e68"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-gallery.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "c49b3d13c13d3d5978fc28e7ab9ad03e2b9d29cdedbd16d7a03bf0e0123a1bff"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-legacy-password.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "72beae5ea27aae5f499197cd608536c0913d22d8d88da3dd4eefa1263f7ed24a"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-positive.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "2a0b3c63583c9268607fc8c3592b8edb5f41808f1107e78e16409723ca569921"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-schema-missing.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "1d9b1cca5bd9cfbc5388476ebb69c55248956ec22d7d390a1909ffd958032475"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-unit.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "83c875d456df05e9e421bab037a71141e963c275e0e59be305c62b994b4d16c3"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/packed-unknown-frontmatter.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "df23f9e9c0a49c1a5ec25b47ff62a0c7bb4c649d323cbf779b03b5573731eb7b"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/plans.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "4dcadfae135e56597d74a406ead8eed36b28db673be1c4b7c93548608401d438"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/plans.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "d58b663126e53ee9b316db7775e3966b3d02cc88864798a926da289c1d224a91"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/platform.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "f9a1fec52af1613bf1c5125e6a05049b4fe042a1a598160c06e64e3ab34a4281"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-allowed.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "eee6698fba0833e17a669aec9d0e5c7eb76b6524ecb6cb4dd5aba241ac77ccd6"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-cycle.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "8fdfb44c10245fe448c6a030abf0f8909c12e5ff59fd08e69ccbd6657577be5e"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-dupe.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "12dc68b4c4977e9ed982740c82b38e971ae2818de8776fa86fa0e528072e5c8f"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-empty.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "db348d4ac19297069193d80a3f8d8dcff5cac87e63054f451393a48e558b10be"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-matrix.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "c2336c5ec4ba5c902078c6589e55fea54e0ff5f4ee36ba80cba4004286c95270"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-missing.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "432622b68f5a350fa27925f9a26c4f30252d3343fb17f530b391db684d7e981a"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-qd.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "046611bd232c67c3e04c534a842e79c303f4fbb73b2e129d57fbb4ddf4e883cd"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-same.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "472d9a97b2b80fcdfa883e8662976ed102b3346e467ab79273aaafbc42dcb084"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-space.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "a26d41de78dc89fad28e4e8ce040fc119030e1dfed52343b11ac52761ddaafaa"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-string.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "21d14e6e61c5e1173c4c4aa3468b246447d7d8ab52a7a6d0af17208b4fc41db6"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-upgrade.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "5563c1713536ec6baacd0916ca4eb8944b48feac5e4e64ec32df0dc09c7d450c"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-user-tree-previous.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-user-tree-previous.status",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-user-tree-rollback.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-user-tree-rollback.status",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-user-tree-upgrade.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm-user-tree-upgrade.status",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "26e7a92e576fdf2066ed6718913538c08446857341ff3747b373d4c5ddb6ee98"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm/.npmrc",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "a521b801a0a51d3ae536ef2f6c0adc43de6c937466f1722c28f37d4858aef7cb"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pnpm/pnpm-lock.yaml",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6546b65b82262a3947c3c94090ec227918be3bdae12750e953c9cc5b949aea45"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/pr.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "2de87df67e7a810bd3fb10877865979685288f94794903ba83f5ccd8b6c60b20"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/previous.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "6355b3c58e06228cf7b458da3cb8e8cae1d87fb4f5ce01e4b6594301388f49e8"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/previous.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "df45676567a8b0b9cf4d27af46d63bfe67ff8fd6afabd20629a89b078fc221e2"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/publication.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "30566808ead41cdb91a58431505cb85b6837bb67750d998a903939a85511073f"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/rebuilt.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "d771f49c2424a300b7a3509f15550544aecc4278dd82f38ea06dc4f4d6c3d22f"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/receipt.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "32e84f2cf1a0832e63d05656aab04fb436c4d2471ec1e9577e058f1b7661111a"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/red.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "c5a20f8bab5764aed6c044bbc622698ac9b1a0723b29c5b08e6d8a3be6b08cc9"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/rules.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "3b151a65b5d554ce663db0bec2bbdefc4326504ab33b807f2afbfa482e968ea5"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/run",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "7e0b5debc6ece968473ed80aa0364971e9e1f7df22c72e3f453f50a44dd6a2c7"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/runtime.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "d215d76732e211a5f19b890a0d009be3bd110938ac5668154f7b154fee419faa"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/same.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "c851c1f9d260eed5d6489e191f32dd03ad9acce2067ed152e4beda5741f32422"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/same.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "baca479a591ee16da0531558c865144a2873a1a751403d31d3bb58628cebb4f6"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/schema.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "53818406dcc3d7d2aa9b00c234f2913585bb9516e8e077a9cb566bf65d1e3adc"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/search-check.mjs",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "262946a2e365287ed3fc4864eded0964b58236cddfa2da0bbaaf23a85595c741"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/security.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "9605902912b29ea8119489f2aa85244af0eb5a9ce9ac7ab59b45c785971efc5c"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/start.sh",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "c55af8c9d55aa00294de33f0c1f19368e201a2b018e41d9ae96faacffd0e2296"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/starter-deny.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "c56ba745ffe7204521c949d2408bec2954caad13765e61da913559b5d7c0acea"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/strict.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "d97b0b464597472346defb97b1e83868adeca46bd264e494ee8a11c961dae04a"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/suntory.config.yaml",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "f839dd4029580bea814548df8dcf09ef6b63ca9cf09178391d8e3f370c26ae1e"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/swap.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "d6e2e529da6d9edc83d594e61ff6f11ac5b6ff5f1ad358684b89e3b1500d62b5"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/upgrade.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "0dd9e3012b2f127d09bf5634d8a0c5d933d58fa2a03c7e92ce8fa4f3f39e27ed"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/verify.log",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "38c22484561e166a67d33c6d55c098fd0b77a39367edd7ebd211413ccc9b9608"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/evidence/gate-r3/verify.py",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "2c50445f886ce9feaddbd66b40239fa9037d79b2954fad89c464bfb9fc2ab48a"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r3.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "18159cd7709589b4e5c5a0abe03dab748248dd3397b7a66ee8239d7dd03e5f70"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-summary-2026-12-12-r3.md",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "76942ac4c4c5b2f0b0e3b7f1e10686542d2184833c9ce7d12fdd57b2d413a0c4"
+    },
+    {
+      "archive_branch": "audit-and-analysis",
+      "path": "docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-remediation-2026-12-12-r3.json",
+      "sha": "ecbb1a95f17817b3c74798339528d63a692c2efa",
+      "sha256": "df9e47ac9ebaf779b8f81a05b4637bc34db6679f083a3b4d2e898898decbf73f"
     }
   ],
   "gate_edge_count": 106,
@@ -8529,7 +9549,12 @@
     "wp_l5_pkg_candidate_tag": "archive/wp-l5-pkg/tip-2026-12-12",
     "wp_l5_pkg_contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
     "wp_l5_pkg_verification_commit": "fbe5a23f93b888e88cfff78b554ac57855116c45",
-    "wp_l5_pkg_verification_report_sha256": "7c1f9874cdac94a460bae0d09b9be7105508b3c8428a56e0b18078e5ed0a9e45"
+    "wp_l5_pkg_verification_report_sha256": "7c1f9874cdac94a460bae0d09b9be7105508b3c8428a56e0b18078e5ed0a9e45",
+    "wp_l5_pkg_r3_candidate": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+    "wp_l5_pkg_r3_candidate_tree": "6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f",
+    "wp_l5_pkg_r3_gate_receipt_sha256": "18159cd7709589b4e5c5a0abe03dab748248dd3397b7a66ee8239d7dd03e5f70",
+    "wp_l5_pkg_r3_remediation_receipt_sha256": "df9e47ac9ebaf779b8f81a05b4637bc34db6679f083a3b4d2e898898decbf73f",
+    "wp_l5_pkg_r3_synthetic_predecessor_tarball_sha256": "9f8bb34fc0844caa28f8a0913969963fe5113c8699b2902a209cbd56a45d7c54"
   },
   "rea_inventory_refs": {
     "decision_requirement_inventory": {
