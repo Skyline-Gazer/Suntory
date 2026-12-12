@@ -14,6 +14,8 @@ Pinned cross-branch commits (immutable citations):
 | REA audit tip (historical) | `1fd95159a843aecc544b3715a3eebe79f57b01ca` | Pre-closeout tip; tag `archive/rea-2026-12/tip-2026-12-10` (retained, not current evidence) |
 | REA reviewed candidate Z | `30f459d9c1901fc34997c60dffa1bdcc34489acd` | Parent of final tip (`94cd3b0ce^`); G10 handoff digest anchor |
 | Product `dev` tip | `c8b3c13495d969da621df49d4135c0ec080cb7b3` | Implementation / docs on product branch |
+| WP-L5-PKG candidate | `19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91` | Packaging candidate on `l5-pkg` (tree `8f2cd208fe7dc60654cc6ee61c403b023862a6de`); PR #127; tag `archive/wp-l5-pkg/tip-2026-12-12` |
+| WP-L5-PKG contract | sha256 `9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418` | Frozen contract archived under `docs/audit/wp-l5-pkg-2026-12/contract/` |
 
 Round-2 WP inventory (36 rows), external gate inventory (9), and gate-edge inventory (106 edges) are **not re-derived here**; they are cited from:
 
@@ -46,6 +48,7 @@ Status vocabulary: `ACCEPTED` | `IN_PROGRESS` | `NOT_STARTED` | `EVIDENCE_MISSIN
 | Phase-1 closeout | 4 | `PHASE1-WP-01` … `PHASE1-WP-04` — **ACCEPTED** |
 | Round-2 | 36 | `WP-R2-*` from REA `wp-inventory.tsv` — historical **ACCEPTED** |
 | L5 specification | 1 + 13 | `SPEC-L5-2026-12-06` + `WP-L5-L5-WP-*` package matrix |
+| L5 packaging | 1 + 1 | `WP-L5-PKG` + `GATE-L5-PKG` — **IN_PROGRESS** (gate `PASS` recorded; PR #127 on HOLD) |
 | Round-2 / L5 gates | 12 | `GATE-R2-*`, `GATE-L5-*` from `gate-inventory.tsv` |
 | REA retrospective | 10 | `REA-WP-01` … `REA-WP-10` |
 
@@ -71,6 +74,18 @@ Status vocabulary: `ACCEPTED` | `IN_PROGRESS` | `NOT_STARTED` | `EVIDENCE_MISSIN
 | `2026-12-06-l5-implementation-readiness` | `ACCEPTED` (SPEC_FREEZE / PLAN_FREEZE) | `393c750da609847d5c7702b9426d40ce5e923615:docs/specs/2026-12-06-l5-implementation-readiness/01-draft-product-spec.md` |
 
 L5 coding packages (`WP-L5-L5-WP-01` … `WP-L5-L5-WP-11C`): see manifest rows; Wave 1A packages on `dev` are **IN_PROGRESS** as of archive time; `L5-WP-05` and Wave 1B/2 packages **NOT_STARTED** / gated per `04-wave1a-dispatch-payloads.md`.
+
+## L5 packaging work package (WP-L5-PKG)
+
+| ID | Gate | Status | Evidence |
+| --- | --- | --- | --- |
+| `WP-L5-PKG` | `GATE-L5-PKG` | `IN_PROGRESS` | Candidate `19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91` (tree `8f2cd208fe7dc60654cc6ee61c403b023862a6de`), PR #127; tarball `suntory-theme-6.17.0.tgz` sha256 `5f6eb8b7171addf63bca02d9f39ea02db0b15f316eb156146793fbc7a1881528` (301 members); Contractor receipt sha256 `92069741df0b2cda2ef297ded2a0583ebee24b34a899148db3bbc2b61096cdc1` |
+| `GATE-L5-PKG` | — | `IN_PROGRESS` | Independent Gate Owner verdict **PASS** (P-01…P-14) at the candidate; receipt sha256 `807f1c51501f14646cce39c9339dd2e2304312947b454be0497fa867a0ffa2b5` |
+
+- Frozen contract sha256 `9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418`; archived byte-identical under `docs/audit/wp-l5-pkg-2026-12/contract/`.
+- Evidence archive: `docs/audit/wp-l5-pkg-2026-12/` — contract, approval record, dispatch record, receipts, and gate/contractor predicate logs. Tarballs, fixtures and `node_modules` are not archived; they are reproducible from the candidate commit.
+- Status `IN_PROGRESS` is deliberate: PR #127 is on HOLD pending independent disposition of review findings and the Owner's integration decision. The recorded gate verdict is `PASS`; a gate PASS does not confer merge authority.
+- Limitations recorded in the gate receipt: P-09 used a synthetic predecessor tarball; the P-14 repack reused worktree `node_modules` after `devbox-install` refused at 96% disk (digest still matched); local verification ran on Node v24.22.3 only, with PR CI green on Node 22 and 24.
 
 ## Archived file catalog
 

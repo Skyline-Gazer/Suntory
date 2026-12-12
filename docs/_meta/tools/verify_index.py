@@ -16,7 +16,14 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = REPO_ROOT / "docs" / "_meta" / "manifest.json"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 LEGAL_STATUS = frozenset(
-    {"ACCEPTED", "IN_PROGRESS", "NOT_STARTED", "EVIDENCE_MISSING", "NOT_APPLICABLE"}
+    {
+        "ACCEPTED",
+        "IN_PROGRESS",
+        "NOT_STARTED",
+        "EVIDENCE_MISSING",
+        "NOT_APPLICABLE",
+        "INTEGRATED_ON_DEV",
+    }
 )
 LEGAL_IMPL_DISP = frozenset({"REAL", "NOT_APPLICABLE", "EVIDENCE_MISSING"})
 FORBIDDEN_IMPL_PATHS = frozenset(
