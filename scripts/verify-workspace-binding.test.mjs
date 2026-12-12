@@ -252,7 +252,10 @@ function hostGitExecutable() {
 		resolvedHostGit = execFileSync("sh", ["-c", "command -v git"], {
 			encoding: "utf8",
 		}).trim();
-		assert.ok(resolvedHostGit, "git must be on PATH for workspace-binding tests");
+		assert.ok(
+			resolvedHostGit,
+			"git must be on PATH for workspace-binding tests",
+		);
 	}
 	return resolvedHostGit;
 }
@@ -736,9 +739,13 @@ test(
 		commit(repo, "unpushed with multi-valued merge");
 		const mergeKey = `branch.${branch}.merge`;
 		git(repo, ["config", "--add", mergeKey, ""]);
-		const lastGet = spawnSync("git", ["-C", repo, "config", "--get", mergeKey], {
-			encoding: "utf8",
-		});
+		const lastGet = spawnSync(
+			"git",
+			["-C", repo, "config", "--get", mergeKey],
+			{
+				encoding: "utf8",
+			},
+		);
 		assert.equal(lastGet.status, 0);
 		assert.equal(lastGet.stdout.trim(), "");
 		const getAll = git(repo, ["config", "--get-all", mergeKey]).split("\n");
