@@ -13,8 +13,9 @@ Pinned cross-branch commits (immutable citations):
 | REA audit tip (final) | `94cd3b0ceb59607e4787eecb5d749e527c482999` | `audit/rea-2026-12` frozen branch tip; archive pointer tag `archive/rea-2026-12-final` |
 | REA audit tip (historical) | `1fd95159a843aecc544b3715a3eebe79f57b01ca` | Pre-closeout tip; tag `archive/rea-2026-12/tip-2026-12-10` (retained, not current evidence) |
 | REA reviewed candidate Z | `30f459d9c1901fc34997c60dffa1bdcc34489acd` | Parent of final tip (`94cd3b0ce^`); G10 handoff digest anchor |
-| Product `dev` tip | `c8b3c13495d969da621df49d4135c0ec080cb7b3` | Implementation / docs on product branch |
-| WP-L5-PKG r6 candidate | `6d307fa042d2698ec6de7f6473c08cc12aff9a37` | Tree `dcafe7012773a75e8fff4bc9e3ce3b88b58080ae` on `l5-pkg`, PASS, PR #127 on HOLD |
+| Product `dev` tip (historical) | `c8b3c13495d969da621df49d4135c0ec080cb7b3` | Implementation / docs on product branch |
+| WP-L5-PKG integration merge | `3d915d8e4fe65afa9c8385c7d0608a2a83dc1c1d` | PR #127 integrated on `dev`, tree `dcafe7012773a75e8fff4bc9e3ce3b88b58080ae` |
+| WP-L5-PKG r6 candidate | `6d307fa042d2698ec6de7f6473c08cc12aff9a37` | Tree `dcafe7012773a75e8fff4bc9e3ce3b88b58080ae` on `l5-pkg`, PASS, accepted as the second parent of the PR #127 merge |
 | WP-L5-PKG r5 candidate | `f7517d19c601a7c9df1d746c0dcac6816b631f95` | Tree `efd9836b451efd2b824acb5ce31c8bd8065da393` on `l5-pkg`, FAIL, superseded and preserved |
 | WP-L5-PKG r4 candidate | `7b216e8a431c7d76054b84134e8e5c3474acc5ff` | Tree `6d1c8ecfcc19b1afa012ce2547964feed3d7faa5` on `l5-pkg`, PR #127 on HOLD |
 | WP-L5-PKG r3 candidate (historical) | `05396d44385501714beb5bfa99c4a67bb0a6e6a6` | Tree `6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f`; independent r3 PASS not inherited after scope amendment |
@@ -52,7 +53,7 @@ Status vocabulary: `ACCEPTED` | `IN_PROGRESS` | `NOT_STARTED` | `EVIDENCE_MISSIN
 | Phase-1 closeout | 4 | `PHASE1-WP-01` … `PHASE1-WP-04` — **ACCEPTED** |
 | Round-2 | 36 | `WP-R2-*` from REA `wp-inventory.tsv` — historical **ACCEPTED** |
 | L5 specification | 1 + 13 | `SPEC-L5-2026-12-06` + `WP-L5-L5-WP-*` package matrix |
-| L5 packaging | 1 + 1 | `WP-L5-PKG` + `GATE-L5-PKG` — **IN_PROGRESS** (gate `PASS` recorded; PR #127 on HOLD) |
+| L5 packaging | 1 + 1 | `WP-L5-PKG` + `GATE-L5-PKG` — **ACCEPTED** (round-6 `PASS`, PR #127 integrated on `dev`) |
 | Round-2 / L5 gates | 12 | `GATE-R2-*`, `GATE-L5-*` from `gate-inventory.tsv` |
 | REA retrospective | 10 | `REA-WP-01` … `REA-WP-10` |
 
@@ -83,8 +84,10 @@ L5 coding packages (`WP-L5-L5-WP-01` … `WP-L5-L5-WP-11C`): see manifest rows; 
 
 | ID | Gate | Status | Evidence |
 | --- | --- | --- | --- |
-| `WP-L5-PKG` | `GATE-L5-PKG` | `IN_PROGRESS` | Candidate `7b216e8a431c7d76054b84134e8e5c3474acc5ff` (tree `6d1c8ecfcc19b1afa012ce2547964feed3d7faa5`). Remediation receipt `46ef6da8403382dfcbf6a96e548b43c69a93b2cb:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-remediation-2026-12-12-r4.json` (SHA-256 `a3a28f8e536276f1f413426485c06c8f253062e9258bf4e9a6669349b3ab25db`). Contract delta r2 `46ef6da84:docs/audit/wp-l5-pkg-2026-12/contract/wp-l5-pkg-contract-delta-r2-2026-12-12.md` (SHA-256 `883ba11c691a29670e9f7b57e8622695645a12ad96f2b99000fbe5060f0099c3`). Owner decision `46ef6da84:docs/audit/wp-l5-pkg-2026-12/dispatch/wp-l5-pkg-owner-decision-r4-2026-12-12.md`. |
-| `GATE-L5-PKG` | — | `IN_PROGRESS` | Independent r4 **PASS** (14/14 amended predicates) at `7b216e8a431c7d76054b84134e8e5c3474acc5ff`. Receipt `46ef6da8403382dfcbf6a96e548b43c69a93b2cb:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r4.json` (SHA-256 `a477dd6965cb7c09df904113a39960e7c5d73f327157f7b82a1d9d8d351f566e`). Summary `46ef6da84:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-summary-2026-12-12-r4.md`. |
+| `WP-L5-PKG` | `GATE-L5-PKG` | `ACCEPTED` | Closed on `dev` at `3d915d8e4fe65afa9c8385c7d0608a2a83dc1c1d` (PR #127). Historical r4 candidate `7b216e8a431c7d76054b84134e8e5c3474acc5ff` (tree `6d1c8ecfcc19b1afa012ce2547964feed3d7faa5`). Remediation receipt `46ef6da8403382dfcbf6a96e548b43c69a93b2cb:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-remediation-2026-12-12-r4.json` (SHA-256 `a3a28f8e536276f1f413426485c06c8f253062e9258bf4e9a6669349b3ab25db`). Contract delta r2 `46ef6da84:docs/audit/wp-l5-pkg-2026-12/contract/wp-l5-pkg-contract-delta-r2-2026-12-12.md` (SHA-256 `883ba11c691a29670e9f7b57e8622695645a12ad96f2b99000fbe5060f0099c3`). Owner decision `46ef6da84:docs/audit/wp-l5-pkg-2026-12/dispatch/wp-l5-pkg-owner-decision-r4-2026-12-12.md`. |
+| `GATE-L5-PKG` | — | `ACCEPTED` | Round-6 **PASS** at `6d307fa042d2698ec6de7f6473c08cc12aff9a37`. Receipt `86437d190ec143f1c7a2a3a6cdd341c05a6ffe77:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r6.json` (SHA-256 `1f698bb55e9ab577672edc723e313c5c17e024a5f4bb6e7217e5477efaa4c03b`). Historical independent r4 **PASS** (14/14 amended predicates) at `7b216e8a431c7d76054b84134e8e5c3474acc5ff`. Receipt `46ef6da8403382dfcbf6a96e548b43c69a93b2cb:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r4.json` (SHA-256 `a477dd6965cb7c09df904113a39960e7c5d73f327157f7b82a1d9d8d351f566e`). Summary `46ef6da84:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-summary-2026-12-12-r4.md`. |
+
+### Historical decisions through round 4
 
 R3 PASSed at `05396d4` (historical; not inherited). The Owner then amended scope to remove the article `private` status and `devPrivatePreview` and to correct three attachment defects, expressed as contract delta r2 and committed in the candidate tree. R4 delivered `7b216e8a4`; the independent gate PASSed 14/14 amended predicates with required CI green at that commit. Remediation and gate execution runtime switched to Cursor + composer-2.5 by Owner instruction. PR #127 remains open and on HOLD. PASS does not confer merge authority; integration, publication, deployment and Stage-2 admission remain Owner-reserved.
 
@@ -109,7 +112,7 @@ The independent gate originally recorded PASS_WITH_LIMITATIONS for `f7517d19c601
 
 GC reproduced a consumer-visible failure in the shipped package. The `takumi-js` range `^2.22.1` let consumers resolve 2.23.2. For `@takumi-rs/core-linux-x64-gnu`, `registry.npmmirror.com` returned HTTP 404 for 2.23.2 and 200 for 2.22.1. pnpm silently dropped the unavailable optional dependency and the build failed while prerendering `/og/hello.png`. Both versions returned 200 on `registry.npmjs.org`, the official registry required by `rules/safety.md` §构建期网络. The r5 tarball built there. See `86437d190ec143f1c7a2a3a6cdd341c05a6ffe77:docs/audit/wp-l5-pkg-2026-12/analysis/wp-l5-pkg-root-cause-r6-2026-12-12.md`.
 
-### Round 6 · PASS (PR #127 on HOLD)
+### Round 6 · PASS (historical HOLD before Owner authorization)
 
 The Independent Gate Owner executed and passed P-01 through P-14 at `6d307fa042d2698ec6de7f6473c08cc12aff9a37` (tree `dcafe7012773a75e8fff4bc9e3ce3b88b58080ae`). No mandatory predicate went unexecuted. The independent tarball contained 303 members with SHA-256 `6a2185fe8fe1396485a34fff65f3cbc8fba65175afb112177fc9e334628d159d`. Bundled integration SHA-256 was `313f790151f28015454275c5adc978a9217ceeac5214a187b32622a42a99c0fd`. Only text evidence is archived.
 
@@ -125,6 +128,24 @@ The exact `takumi-js` pin to `2.22.1` tightened the declaration. Only the import
 Required CI succeeded at the r6 head on all six jobs. Runs were quality 48991261124, audit 48991261084 and Astro Check and Astro Build on Node.js 22 and 24 in 48991261040.
 
 **PR #127 remains open and mergeable on HOLD. Merge authorization is NOT_GRANTED and Stage-2 is LOCKED. Production publication and deployment are untouched. OFF-06 remains separate and unaffected.**
+
+### Final integration and closeout · 2026-12-13
+
+**WP-L5-PKG is ACCEPTED and closed on `dev`.** The Owner Decision — WP-L5-PKG Final Integration accepted the independent `GATE-L5-PKG` round-6 PASS and authorized merging PR #127 into `dev` with fail-closed identity checks and an expected-head guard. This decision supersedes the earlier HOLD. Round 5 remains FAIL and its evidence is preserved.
+
+- Owner authorization `5bfc1adf1d78d32650164f00ab689fcbea96cbd8:docs/audit/wp-l5-pkg-2026-12/dispatch/wp-l5-pkg-owner-decision-integration-2026-12-13.md` (SHA-256 `28f5074e6e4e799e03ea84b45572990cbffb7431693aaa1c7af22ba18f3c4a5c`)
+- Integration and closeout `5bfc1adf1d78d32650164f00ab689fcbea96cbd8:docs/audit/wp-l5-pkg-2026-12/integration/wp-l5-pkg-integration-2026-12-13.md` (SHA-256 `098dcc4e21851e8990efb504ee178f60537b39127982b1a84e593b3b02aa1383`)
+- Round-6 receipt at `6d307fa042d2698ec6de7f6473c08cc12aff9a37` — `86437d190ec143f1c7a2a3a6cdd341c05a6ffe77:docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r6.json` (SHA-256 `1f698bb55e9ab577672edc723e313c5c17e024a5f4bb6e7217e5477efaa4c03b`). The tarball had 303 members (SHA-256 `6a2185fe8fe1396485a34fff65f3cbc8fba65175afb112177fc9e334628d159d`). Bundled integration SHA-256 was `313f790151f28015454275c5adc978a9217ceeac5214a187b32622a42a99c0fd`.
+
+GC verified the following directly against GitHub.
+
+- Before the merge, PR #127 was MERGEABLE and CLEAN. Head `6d307fa042d2698ec6de7f6473c08cc12aff9a37`, tree `dcafe7012773a75e8fff4bc9e3ce3b88b58080ae` and base `dev` at `9c37b6258ca350638e06474e722e28f36b4157af` matched the authorized identities. All six required checks succeeded.
+- At 2026-12-12T16:17:46Z, `dev` advanced to merge `3d915d8e4fe65afa9c8385c7d0608a2a83dc1c1d`. Its parents were `9c37b6258ca350638e06474e722e28f36b4157af` and `6d307fa042d2698ec6de7f6473c08cc12aff9a37`, in that order. Its tree `dcafe7012773a75e8fff4bc9e3ce3b88b58080ae` matched the accepted candidate exactly. The candidate-to-merge diff was empty. `main` remained at `9df2a1a2ebe895c277ea267434476acff7758fd6`.
+- All three workflows succeeded on the merge revision. Build and Check `48996634953` passed Astro Build and Astro Check on Node.js 22 and 24. Code quality `48996634995` and Asset provenance `48996634904` also passed.
+
+Both integrated deltas remained byte-identical to their archived copies. Contract delta r2 at `3d915d8e4fe65afa9c8385c7d0608a2a83dc1c1d:docs/wp-l5-pkg-contract-delta-r2.md` retained SHA-256 `883ba11c691a29670e9f7b57e8622695645a12ad96f2b99000fbe5060f0099c3`. Plan delta r6 at `3d915d8e4fe65afa9c8385c7d0608a2a83dc1c1d:docs/wp-l5-pkg-plan-delta-r6.md` matched `86437d190ec143f1c7a2a3a6cdd341c05a6ffe77:docs/audit/wp-l5-pkg-2026-12/dispatch/wp-l5-pkg-plan-delta-r6-2026-12-12.md` (SHA-256 `04221694b12b206bc2bde5a9c95ed0adcc6a21ed574a559fae3da1a39ae3ef8d`). The frozen contract remained untouched (SHA-256 `9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418`).
+
+There was no merge to `main`, npm publication, version bump, deployment or change to another repository. Stage-2 remains **LOCKED**. Firefly-Docs remains a separate outstanding follow-up. OFF-06 remains separate and unaffected.
 
 ## Archived file catalog
 
