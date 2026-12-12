@@ -1,0 +1,1128 @@
++ node --import tsx --test scripts/plantuml-boundary.test.mjs
+✔ F-40 default config is disabled with empty server (1.302346ms)
+✔ F-40 disabled mode leaves plantuml fenced code blocks untouched (1.397596ms)
+✔ F-40 rejects any remote PlantUML service URL with PLANTUML_EXTERNAL_SERVICE_FORBIDDEN (0.877417ms)
+✔ external renderer configuration is rejected without echoing endpoint data (0.801629ms)
+✔ F-40 enabled without local renderer fails closed with PLANTUML_LOCAL_RENDERER_UNAVAILABLE (0.315483ms)
+✔ F-40 rehypePlantuml stays no-op when disabled and fails closed on plantuml-container nodes (1.42913ms)
+✖ F-40 built dist/ emits zero plantuml.com URLs, zero .plantuml-container DOM, zero theme-switch scripts, and highlights plantuml via Expressive Code (10.955379ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 380.109351
+
+✖ failing tests:
+
+test at scripts/plantuml-boundary.test.mjs:158:1
+✖ F-40 built dist/ emits zero plantuml.com URLs, zero .plantuml-container DOM, zero theme-switch scripts, and highlights plantuml via Expressive Code (10.955379ms)
+  AssertionError [ERR_ASSERTION]: expected built post at dist/posts/markdown-plantuml/index.html
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/l5-pkg-gate/scripts/plantuml-boundary.test.mjs:202:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
++ node --import tsx --test scripts/config-defaults.test.mjs
+✔ L5-WP-03: backgroundWallpaper optional effects and video player are default-OFF while static F-23 wallpaper remains valid local config (2.266671ms)
+✔ L5-WP-03: sponsorConfig, booknavPageConfig, announcementConfig, and coverImageConfig are default-OFF and neutral (0.292382ms)
+✔ L5-WP-03: analyticsConfig, commentConfig, and friendsConfig enforce zero-burden defaults (0.311963ms)
+✔ L5-WP-03: zero upstream personal demo URLs across all 8 scoped config files and exports (0.726512ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 396.242404
++ node --import tsx --test scripts/base-path.test.mjs
+✔ url-utils: joinUrl, url(), external passthrough, canonical URLs, and isArticleDetailPage (2.469917ms)
+✔ site-root & run-pagefind helpers resolve base URLs and output roots cleanly (9.121911ms)
+✔ feed-utils retains sanitize-html (SD-02) (0.54165ms)
+✔ built artifacts under BASE_URL=/ allow /_astro/ and emit root-prefixed discovery/feed URLs (33162.071412ms)
+✔ built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discovery/feed/sitemap URLs with /blog/ (24903.452063ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58392.260961
++ node --import tsx --test scripts/quarantine-safety.test.mjs
+✔ walk() skips directory symlinks pointing outside the posts root (385.716243ms)
+✔ walk() skips file symlinks whose target escapes the posts root (375.578285ms)
+✔ quarantineFile() refuses to move a path that escapes the posts root (373.304482ms)
+✔ quarantine refuses to overwrite existing quarantine copies (evidence preservation) (339.082186ms)
+✔ malformed frontmatter post is quarantined, not silently skipped (337.75549ms)
+✔ in-root legacy password post is quarantined cleanly (fail-closed diagnostics) (353.728202ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2355.732124
++ node --import tsx --test scripts/config-schema.test.mjs
+✔ deprecated root-level aliases migrate with a warning instead of aborting setup (6.928116ms)
+✔ explicit canonical values take precedence over legacy aliases (0.462621ms)
+✔ alias migration never masks an invalid non-mapping parent (archive: false) (1.623595ms)
+✔ alias migration never masks an invalid non-mapping parent (feeds: 3) (0.464228ms)
+✔ parser error text never leaks document values into diagnostics (0.298645ms)
+✔ unknown non-deprecated keys still fail closed (0.502456ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 449.707989
++ node --import tsx --test scripts/attachment-containment.test.mjs
+✔ localized bundles sharing an id and filename plan to locale-qualified destinations (5.903091ms)
+✔ protected (draft/private/legacy) bundles plan 0 bytes (0.889344ms)
+✔ same-locale destination collisions fail closed naming both sources (1.890297ms)
+✔ case-only destination collisions fail closed (case-insensitive filesystems) (1.647116ms)
+✔ lexical `../` traversal in a filename fails closed (0.781702ms)
+✔ absolute attachment paths fail closed (0.254337ms)
+✔ percent-encoded escapes fail closed (0.306669ms)
+✔ symlinks pointing outside the content root fail closed (1.594252ms)
+✔ contained symlinks inside the content root plan cleanly (1.304125ms)
+✔ symlinked bundle directory roots fail closed (1.247754ms)
+✔ missing attachment files fail closed (dangling reference) (1.120531ms)
+✔ empty bundle directories plan zero files (vacuous-case guard) (0.640867ms)
+✔ plan is deterministic across runs (1.448706ms)
+✔ nested bundle subdirectories are enumerated with relative paths preserved (1.486036ms)
+✔ nested markdown at any depth is never planned as an attachment (0.83238ms)
+✔ file-versus-directory destination collisions fail closed (1.544993ms)
+✔ NFC-equivalent destination names collide (normalization-insensitive FS) (1.578572ms)
+✔ published attachments land under the ROUTE slug, not the feed id (4.396314ms)
+✔ noindex/unlisted bundles publish attachments (direct-URL contract) (2.184371ms)
+✔ draft/private bundles copy 0 bytes (2.358177ms)
+✔ inline YAML comments on protected flags do not leak attachments (1.365523ms)
+✔ privacy flags coerce exactly like the schema's z.boolean() (3.073967ms)
+✔ locale-qualified destinations isolate same-id bundles per locale (3.304412ms)
+✔ attachment never overwrites generated output (index.html) (2.203505ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 397.531353
++ node --import tsx --test scripts/router-budget.test.mjs
+✔ package.json retires all @swup dependencies and the only-allow preinstall lock-in (#18) (3.765727ms)
+✔ astro.config.mjs registers no swup integration (0.61126ms)
+✔ Swup-only runtime hooks module src/utils/swup-transitions.ts is deleted (0.36677ms)
+✔ built dist ships 0 B router JS (no swup/router module imports in dist/_astro/*.js) (9.685989ms)
+✖ built dist CSS contains the @view-transition router rules (1.581857ms)
+✔ router CSS delta is <= 1.0 KB gzipped (ICR-OD-10=D budget) (1.473316ms)
+✔ router CSS block enables cross-document view transitions with pure MPA fallback and prefers-reduced-motion opt-out (0.777653ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.140859
+
+✖ failing tests:
+
+test at scripts/router-budget.test.mjs:130:1
+✖ built dist CSS contains the @view-transition router rules (1.581857ms)
+  AssertionError [ERR_ASSERTION]: dist must contain built CSS bundles to scan
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/l5-pkg-gate/scripts/router-budget.test.mjs:139:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
++ node --import tsx --test scripts/build-fingerprint.test.mjs
+✔ identical complete inputs produce an identical fingerprint (7.1898ms)
+✔ fingerprint covers every required input dimension (2.486292ms)
+✔ mutating content file invalidates the fingerprint (OUT-0426) (3.431279ms)
+✔ mutating bundle asset invalidates the fingerprint (OUT-0426) (3.087495ms)
+✔ mutating public asset invalidates the fingerprint (OUT-0426) (4.817193ms)
+✔ mutating template/config file invalidates the fingerprint (OUT-0426) (3.110422ms)
+✔ mutating lockfile invalidates the fingerprint (OUT-0426) (3.034521ms)
+✔ mutating toolchain version invalidates the fingerprint (OUT-0426) (2.645987ms)
+✔ mutating build flag invalidates the fingerprint (OUT-0426) (2.833016ms)
+✔ mutating relevant env invalidates the fingerprint (OUT-0426) (2.730166ms)
+✔ mutating publish instant invalidates the fingerprint (OUT-0426) (2.602817ms)
+✔ theme digest participates: theme source edit invalidates (OUT-0426) (2.95944ms)
+✔ symlinked content input hashes the real file bytes (2.44686ms)
+✔ missing input file fails closed (0.549071ms)
+✔ secrets in relevant env are hashed, never echoed (0 plaintext leaks) (3.72537ms)
+✔ identical fingerprint + matching prior manifest -> skip rebuild (OUT-0425) (2.171654ms)
+✔ changed fingerprint + matching manifest -> rebuild (OUT-0426) (3.990424ms)
+✔ missing prior manifest -> rebuild, never unsafe skip (2.06302ms)
+✔ corrupt/mismatched manifest -> rebuild (2.250279ms)
+✔ manifest version mismatch -> rebuild even when hash matches (2.200023ms)
+✔ app source edit (pages/layouts/components) invalidates the fingerprint (5.865825ms)
+✔ an env var the caller did not declare cannot invalidate the fingerprint (3.461702ms)
+✔ app source hashing skips src/integration (no double count with theme digest) (3.723943ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 376.554525
++ node --import tsx --test scripts/perf-budget-gate.test.mjs
+✔ frozen ceilings match Performance_Budget = B (1.69595ms)
+✔ clean dev measurements pass every ceiling (GREEN) (1.651269ms)
+✔ exceeding 35 KB gz critical CSS fails (RED) (0.494267ms)
+✔ any router JS above 0 B fails (RED) (0.277575ms)
+✔ exceeding 1.0 KB gz router CSS delta fails (RED) (0.271122ms)
+✔ exceeding 30 s scale-300 wall clock fails (RED) (0.250482ms)
+✔ exceeding 50 KB median post HTML fails (RED) (0.209822ms)
+✔ exceeding 150 KB max post HTML fails (RED) (0.211642ms)
+✔ any determinism diff fails (RED, strict mode) (0.315009ms)
+✔ any clock leak fails (RED, strict mode) (0.43022ms)
+✔ telemetry mode reports non-zero determinism/clock-leak without failing (0.330371ms)
+✔ unregistered size-ceiling failure survives every mode (exit-honesty) (0.249617ms)
+✔ registered debts are exempted but stay visible in the verdict (0.471007ms)
+✔ missing data is never registrable (0.311572ms)
+✔ empty-output failure is never registrable even under its key (0.410964ms)
+✔ telemetry mode still fails closed on missing determinism data (0.263096ms)
+✔ ceilings are inclusive: exactly-at-ceiling passes (0.215991ms)
+✔ missing measurement dimensions fail closed (RED) (0.241297ms)
+✔ negative control: redaction strips secret-shaped strings from evidence (0.201864ms)
+✔ verdict records the toolchain and runner class when supplied (0.158423ms)
+✔ empty dist (zero post pages) fails closed instead of passing as zero (0.213769ms)
+✔ unmeasured router CSS delta fails closed (no silent zero) (0.177522ms)
+✔ dist with no stylesheet references fails closed (no silent zero CSS) (0.155223ms)
+✔ missing postHtmlPostCount fails closed (0.200206ms)
+✔ minified router CSS rules are measured without marker comments (3.502019ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.626149
++ BASE_URL=/blog/ pnpm build
+$ npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build && npx tsx scripts/prune-disabled-routes.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[GITHUB-CARD] Cached 2 repositories (2 refreshed).
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Loaded 31 existing entries from src/constants/lqips.json
+Found 31 images, 0 new to process.
+
+Done! Processed 0/0 new images. Total: 31. Output: src/constants/lqips.json
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[VNDB] Page not enabled, skipping cover download
+16:04:42 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+16:04:43 [content] Syncing content
+16:04:43 [content] Synced content
+16:04:43 [types] Generated 935ms
+16:04:43 [build] output: "static"
+16:04:43 [build] mode: "static"
+16:04:43 [build] directory: /home/ian/orca/workspaces/Suntory/l5-pkg-gate/dist/
+16:04:43 [build] Collecting build info...
+16:04:43 [build] ✓ Completed in 1.18s.
+16:04:43 [build] Building static entrypoints...
+16:04:43 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+16:04:46 [astro-icon] Loaded icons from src/icons, fa7-brands, fa7-regular, fa7-solid, material-symbols, mdi, mingcute, simple-icons, svg-spinners
+16:04:47 [assets] Copying fonts (22 files)...
+16:04:49 [vite] ✓ built in 5.88s
+16:04:49 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+16:04:50 [vite] ✓ built in 1.21s
+16:04:50 [build] Rearranging server assets...
+
+ generating static routes 
+16:04:51   ├─ /404.html (+95ms) 
+16:04:51   ├─ /about/index.html (+27ms) 
+16:04:51   ├─ /api/allPostMeta.json (+3ms) 
+16:04:51   ├─ /archive/index.html (+32ms) 
+16:04:51   ├─ /atom/index.html (+24ms) 
+16:04:51   ├─ /atom.xml (+242ms) 
+16:04:51   ├─ /bangumi/index.html (+7ms) 
+16:04:51   ├─ /bilibili/index.html (+4ms) 
+16:04:51   ├─ /booknav/index.html (+3ms) (file not created, response body was empty)
+16:04:51   ├─ /categories/index.html (+22ms) 
+16:04:51   ├─ /friends/index.html (+24ms) 
+16:04:51   ├─ /guestbook/index.html (+20ms) 
+16:04:51   ├─ /llms-full.txt (+3ms) 
+16:04:51   ├─ /llms.txt (+3ms) 
+16:04:51   ├─ /myanimelist/index.html (+4ms) 
+16:04:51   ├─ /og/code-examples.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+253ms) 
+16:04:52   ├─ /og/firefly.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+107ms) 
+16:04:52   ├─ /og/guide.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+85ms) 
+16:04:52   ├─ /og/guide/firefly-layout-system.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+78ms) 
+16:04:52   ├─ /og/guide/firefly-wiki-link.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+72ms) 
+16:04:52   ├─ /og/katex-math-example.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+85ms) 
+16:04:52   ├─ /og/markdown-extended.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+79ms) 
+16:04:52   ├─ /og/markdown-mermaid.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+90ms) 
+16:04:52   ├─ /og/markdown-plantuml.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+67ms) 
+16:04:52   ├─ /og/markdown-tutorial.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+68ms) 
+16:04:52   ├─ /og/mdx-example.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+69ms) 
+16:04:52   ├─ /og/video.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+72ms) 
+16:04:52   ├─ /og/wp10-fixture-noindex.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+64ms) 
+16:04:52   ├─ /og/wp10-fixture-unlisted.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+68ms) 
+16:04:53   ├─ /posts/firefly.md (+2ms) 
+16:04:53   ├─ /posts/guide.md (+1ms) 
+16:04:53   ├─ /posts/wp10-fixture-unlisted.md (+1ms) 
+16:04:53   ├─ /posts/code-examples.md (+2ms) 
+16:04:53   ├─ /posts/guide/firefly-layout-system.md (+1ms) 
+16:04:53   ├─ /posts/guide/firefly-wiki-link.md (+1ms) 
+16:04:53   ├─ /posts/katex-math-example.md (+1ms) 
+16:04:53   ├─ /posts/mdx-example.md (+1ms) 
+16:04:53   ├─ /posts/markdown-extended.md (+19ms) 
+16:04:53   ├─ /posts/markdown-mermaid.md (+2ms) 
+16:04:53   ├─ /posts/markdown-plantuml.md (+1ms) 
+16:04:53   ├─ /posts/markdown-tutorial.md (+1ms) 
+16:04:53   ├─ /posts/video.md (+1ms) 
+16:04:53   ├─ /posts/firefly/index.html (+34ms) 
+16:04:53   ├─ /posts/guide/index.html (+31ms) 
+16:04:53   ├─ /posts/wp10-fixture-unlisted/index.html (+29ms) 
+16:04:53   ├─ /posts/wp10-fixture-noindex/index.html (+26ms) 
+16:04:53   ├─ /posts/code-examples/index.html (+23ms) 
+16:04:53   ├─ /posts/guide/firefly-layout-system/index.html (+24ms) 
+16:04:53   ├─ /posts/guide/firefly-wiki-link/index.html (+21ms) 
+16:04:53   ├─ /posts/katex-math-example/index.html (+19ms) 
+16:04:53   ├─ /posts/mdx-example/index.html (+42ms) 
+16:04:53   ├─ /posts/markdown-extended/index.html (+22ms) 
+16:04:53   ├─ /posts/markdown-mermaid/index.html (+32ms) 
+16:04:53   ├─ /posts/markdown-plantuml/index.html (+20ms) 
+16:04:53   ├─ /posts/markdown-tutorial/index.html (+20ms) 
+16:04:53   ├─ /posts/video/index.html (+18ms) 
+16:04:53   ├─ /projects/firefly/index.html (+19ms) 
+16:04:53   ├─ /projects/example-project/index.html (+16ms) 
+16:04:53   ├─ /projects/index.html (+19ms) 
+16:04:53   ├─ /robots.txt (+2ms) 
+16:04:53   ├─ /rss/index.html (+18ms) 
+16:04:53   ├─ /rss.xml (+196ms) 
+16:04:53   ├─ /search/index.html (+18ms) 
+16:04:53   ├─ /series/index.html (+18ms) 
+16:04:53   ├─ /sponsor/index.html (+3ms) (file not created, response body was empty)
+16:04:53   ├─ /tags/index.html (+17ms) 
+16:04:53   ├─ /vndb/index.html (+4ms) (file not created, response body was empty)
+16:04:53   ├─ /index.html (+34ms) 
+16:04:53   ├─ /2/index.html (+17ms) 
+16:04:53 ✓ Completed in 3.14s.
+
+ generating optimized images 
+16:04:53   ▶ /_astro/m2.Ed5-wKHT_HCbdN.webp (reused cache entry) (+2ms) (1/47)
+16:04:53   ▶ /_astro/avatar.CaMjg2EZ_1bLewQ.webp (reused cache entry) (+3ms) (2/47)
+16:04:53   ▶ /_astro/m3.F1OhiEz9_ZBBqgL.webp (reused cache entry) (+3ms) (3/47)
+16:04:53   ▶ /_astro/m1.DdPEuu_J_2jge8o.webp (reused cache entry) (+3ms) (4/47)
+16:04:53   ▶ /_astro/m6.C53VJT5t_26jrTW.webp (reused cache entry) (+3ms) (5/47)
+16:04:53   ▶ /_astro/m4.CkrVWhl1_ZWInX2.webp (reused cache entry) (+3ms) (6/47)
+16:04:53   ▶ /_astro/m5.DGiA96Bu_sCm5t.webp (reused cache entry) (+3ms) (7/47)
+16:04:53   ▶ /_astro/d1.EdU5cJqp_2ccp49.webp (reused cache entry) (+3ms) (8/47)
+16:04:53   ▶ /_astro/m2.Ed5-wKHT_25OPz0.webp (reused cache entry) (+1ms) (9/47)
+16:04:53   ▶ /_astro/avatar.CaMjg2EZ_2wxema.webp (reused cache entry) (+1ms) (10/47)
+16:04:53   ▶ /_astro/m3.F1OhiEz9_ZnM1Tv.webp (reused cache entry) (+2ms) (11/47)
+16:04:53   ▶ /_astro/m1.DdPEuu_J_2x5CuE.webp (reused cache entry) (+2ms) (12/47)
+16:04:53   ▶ /_astro/m4.CkrVWhl1_Z1PVswT.webp (reused cache entry) (+1ms) (13/47)
+16:04:53   ▶ /_astro/m6.C53VJT5t_Z1v1eid.webp (reused cache entry) (+2ms) (14/47)
+16:04:53   ▶ /_astro/m5.DGiA96Bu_Zlz9SJ.webp (reused cache entry) (+2ms) (15/47)
+16:04:53   ▶ /_astro/d1.EdU5cJqp_Z1fAWrQ.webp (reused cache entry) (+2ms) (16/47)
+16:04:53   ▶ /_astro/d2.BYsVngrm_Z21SdnL.webp (reused cache entry) (+2ms) (17/47)
+16:04:53   ▶ /_astro/firefly-light.DZ-mS7Sc_1enkqU.webp (reused cache entry) (+2ms) (18/47)
+16:04:53   ▶ /_astro/firefly-dark.b7MsfgPt_1Jrkr8.webp (reused cache entry) (+1ms) (19/47)
+16:04:53   ▶ /_astro/1.BQ4-k1kz_Z1YkUzo.webp (reused cache entry) (+3ms) (20/47)
+16:04:53   ▶ /_astro/left-list.CdJfuugk_Z1swXdK.webp (reused cache entry) (+5ms) (21/47)
+16:04:53   ▶ /_astro/right-grid2.BDLeNFG9_UBMyf.webp (reused cache entry) (+5ms) (22/47)
+16:04:53   ▶ /_astro/d2.BYsVngrm_1Lafrj.webp (reused cache entry) (+5ms) (23/47)
+16:04:53   ▶ /_astro/left-grid3.DCIbm9j3_Z2shKPG.webp (reused cache entry) (+5ms) (24/47)
+16:04:53   ▶ /_astro/firefly-light.DZ-mS7Sc_Z1viqJr.webp (reused cache entry) (+5ms) (25/47)
+16:04:53   ▶ /_astro/both-list.CybtDZTU_26WNf7.webp (reused cache entry) (+5ms) (26/47)
+16:04:53   ▶ /_astro/firefly-dark.b7MsfgPt_ZRbzC9.webp (reused cache entry) (+9ms) (27/47)
+16:04:53   ▶ /_astro/1.BQ4-k1kz_Z8ChkI.webp (reused cache entry) (+9ms) (28/47)
+16:04:53   ▶ /_astro/masonry.BgzRsBcp_2tLl05.webp (reused cache entry) (+6ms) (29/47)
+16:04:53   ▶ /_astro/firefly2.dxmXG905_2jMmqU.webp (reused cache entry) (+6ms) (30/47)
+16:04:53   ▶ /_astro/both-grid.B-BFe9Al_Z2fKM7G.webp (reused cache entry) (+9ms) (31/47)
+16:04:53   ▶ /_astro/firefly-light.DZ-mS7Sc_10NTpM.webp (reused cache entry) (+11ms) (32/47)
+16:04:53   ▶ /_astro/cover.bDPQizdp_Z15CX8n.webp (reused cache entry) (+12ms) (33/47)
+16:04:53   ▶ /_astro/firefly-dark.b7MsfgPt_Z2d4yrS.webp (reused cache entry) (+7ms) (34/47)
+16:04:53   ▶ /_astro/firefly1.CZCuCN4V_Z1HIzN1.webp (reused cache entry) (+13ms) (35/47)
+16:04:53   ▶ /_astro/1.BQ4-k1kz_Z2teHz5.webp (reused cache entry) (+8ms) (36/47)
+16:04:53   ▶ /_astro/firefly2.dxmXG905_Zst5nG.webp (reused cache entry) (+9ms) (37/47)
+16:04:53   ▶ /_astro/obsidian.Cwb2iYzd_bdYfS.webp (reused cache entry) (+5ms) (38/47)
+16:04:53   ▶ /_astro/vitepress.D2YnjBWE_1oGXeq.webp (reused cache entry) (+8ms) (39/47)
+16:04:53   ▶ /_astro/github.urcbElKG_e8hDW.webp (reused cache entry) (+11ms) (40/47)
+16:04:53   ▶ /_astro/cover.bDPQizdp_I9QVI.webp (reused cache entry) (+8ms) (41/47)
+16:04:53   ▶ /_astro/firefly2.dxmXG905_1GiEmK.webp (reused cache entry) (+5ms) (42/47)
+16:04:53   ▶ /_astro/firefly1.CZCuCN4V_uiRSN.webp (reused cache entry) (+7ms) (43/47)
+16:04:53   ▶ /_astro/docusaurus.Cu-On_k2_Z2kv3aY.webp (reused cache entry) (+9ms) (44/47)
+16:04:53   ▶ /_astro/firefly3.CGzFXcxi_ZH2XYm.webp (reused cache entry) (+7ms) (45/47)
+16:04:53   ▶ /_astro/firefly1.CZCuCN4V_2nCERH.webp (reused cache entry) (+3ms) (46/47)
+16:04:53   ▶ /_astro/firefly3.CGzFXcxi_Z11SoSX.webp (reused cache entry) (+1ms) (47/47)
+16:04:53 ✓ Completed in 36ms.
+
+16:04:53 [build] ✓ Completed in 10.60s.
+16:04:53 [suntory-theme] suntory-theme: attachments published=1 deduplicated=0 bundles=1
+16:04:53 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:04:53 [build] 36 page(s) built in 11.80s
+16:04:53 [build] Complete!
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[prune-disabled-routes] verified: all disabled optional routes emit zero static files
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+🔤 Font subsetting started...
+   ⏭ Skipping '--font-greatvibes' — not referenced in selected or any font region.
+   No local fonts with subset: true found. Skipping.
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+🗜 Minifying inline scripts in dist/...
+✨ Minified 721 inline scripts in 30/33 HTML files, saved 445.4 KiB
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Running Pagefind v1.6.0 (Extended)
+Running from: "/home/ian/orca/workspaces/Suntory/l5-pkg-gate"
+Source:       "dist"
+Output:       "dist/pagefind"
+
+[Walking source directory]
+Found 33 files matching **/*.{html}
+
+[Parsing files]
+Found a data-pagefind-body element on the site.
+↳ Ignoring pages without this tag.
+3 pages found without an <html> element. 
+Pages without an outer <html> element will not be processed by default. 
+If adding this element is not possible, use the root selector config to target a different root element. 
+Run Pagefind with --verbose for more information.
+
+[Reading languages]
+Discovered 1 language: zh-cn
+
+[Building search indexes]
+Total: 
+  Indexed 1 language
+  Indexed 16 pages
+  Indexed 5300 words
+  Indexed 0 filters
+  Indexed 0 sorts
+
+Finished in 0.152 seconds
++ BASE_URL=/ pnpm build (root-path dist for the budget gate)
+$ npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build && npx tsx scripts/prune-disabled-routes.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[GITHUB-CARD] Cached 2 repositories (2 refreshed).
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Loaded 31 existing entries from src/constants/lqips.json
+Found 31 images, 0 new to process.
+
+Done! Processed 0/0 new images. Total: 31. Output: src/constants/lqips.json
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[VNDB] Page not enabled, skipping cover download
+16:05:07 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+16:05:09 [content] Syncing content
+16:05:09 [content] Astro config changed
+16:05:09 [content] Clearing content store
+16:05:12 [content] Synced content
+16:05:12 [types] Generated 4.45s
+16:05:12 [build] output: "static"
+16:05:12 [build] mode: "static"
+16:05:12 [build] directory: /home/ian/orca/workspaces/Suntory/l5-pkg-gate/dist/
+16:05:12 [build] Collecting build info...
+16:05:12 [build] ✓ Completed in 4.69s.
+16:05:12 [build] Building static entrypoints...
+16:05:12 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+16:05:15 [astro-icon] Loaded icons from src/icons, fa7-brands, fa7-regular, fa7-solid, material-symbols, mdi, mingcute, simple-icons, svg-spinners
+16:05:16 [assets] Copying fonts (22 files)...
+16:05:17 [vite] ✓ built in 4.59s
+16:05:17 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+16:05:18 [vite] ✓ built in 1.00s
+16:05:18 [build] Rearranging server assets...
+
+ generating static routes 
+16:05:19   ├─ /404.html (+98ms) 
+16:05:19   ├─ /about/index.html (+28ms) 
+16:05:19   ├─ /api/allPostMeta.json (+3ms) 
+16:05:19   ├─ /archive/index.html (+29ms) 
+16:05:19   ├─ /atom/index.html (+24ms) 
+16:05:19   ├─ /atom.xml (+251ms) 
+16:05:19   ├─ /bangumi/index.html (+9ms) 
+16:05:19   ├─ /bilibili/index.html (+4ms) 
+16:05:19   ├─ /booknav/index.html (+3ms) (file not created, response body was empty)
+16:05:19   ├─ /categories/index.html (+22ms) 
+16:05:19   ├─ /friends/index.html (+23ms) 
+16:05:19   ├─ /guestbook/index.html (+21ms) 
+16:05:19   ├─ /llms-full.txt (+3ms) 
+16:05:19   ├─ /llms.txt (+2ms) 
+16:05:19   ├─ /myanimelist/index.html (+4ms) 
+16:05:19   ├─ /og/code-examples.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+230ms) 
+16:05:19   ├─ /og/firefly.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+87ms) 
+16:05:20   ├─ /og/guide.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+79ms) 
+16:05:20   ├─ /og/guide/firefly-layout-system.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+72ms) 
+16:05:20   ├─ /og/guide/firefly-wiki-link.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+66ms) 
+16:05:20   ├─ /og/katex-math-example.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+70ms) 
+16:05:20   ├─ /og/markdown-extended.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+91ms) 
+16:05:20   ├─ /og/markdown-mermaid.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+78ms) 
+16:05:20   ├─ /og/markdown-plantuml.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+81ms) 
+16:05:20   ├─ /og/markdown-tutorial.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+86ms) 
+16:05:20   ├─ /og/mdx-example.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+74ms) 
+16:05:20   ├─ /og/video.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+62ms) 
+16:05:20   ├─ /og/wp10-fixture-noindex.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+67ms) 
+16:05:20   ├─ /og/wp10-fixture-unlisted.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+76ms) 
+16:05:20   ├─ /posts/firefly.md (+3ms) 
+16:05:20   ├─ /posts/guide.md (+1ms) 
+16:05:20   ├─ /posts/wp10-fixture-unlisted.md (+1ms) 
+16:05:20   ├─ /posts/code-examples.md (+1ms) 
+16:05:20   ├─ /posts/guide/firefly-layout-system.md (+1ms) 
+16:05:20   ├─ /posts/guide/firefly-wiki-link.md (+1ms) 
+16:05:20   ├─ /posts/katex-math-example.md (+1ms) 
+16:05:20   ├─ /posts/mdx-example.md (+16ms) 
+16:05:20   ├─ /posts/markdown-extended.md (+1ms) 
+16:05:20   ├─ /posts/markdown-mermaid.md (+1ms) 
+16:05:20   ├─ /posts/markdown-plantuml.md (+1ms) 
+16:05:20   ├─ /posts/markdown-tutorial.md (+1ms) 
+16:05:20   ├─ /posts/video.md (+1ms) 
+16:05:20   ├─ /posts/firefly/index.html (+33ms) 
+16:05:20   ├─ /posts/guide/index.html (+24ms) 
+16:05:21   ├─ /posts/wp10-fixture-unlisted/index.html (+21ms) 
+16:05:21   ├─ /posts/wp10-fixture-noindex/index.html (+20ms) 
+16:05:21   ├─ /posts/code-examples/index.html (+23ms) 
+16:05:21   ├─ /posts/guide/firefly-layout-system/index.html (+24ms) 
+16:05:21   ├─ /posts/guide/firefly-wiki-link/index.html (+21ms) 
+16:05:21   ├─ /posts/katex-math-example/index.html (+19ms) 
+16:05:21   ├─ /posts/mdx-example/index.html (+41ms) 
+16:05:21   ├─ /posts/markdown-extended/index.html (+23ms) 
+16:05:21   ├─ /posts/markdown-mermaid/index.html (+27ms) 
+16:05:21   ├─ /posts/markdown-plantuml/index.html (+20ms) 
+16:05:21   ├─ /posts/markdown-tutorial/index.html (+21ms) 
+16:05:21   ├─ /posts/video/index.html (+18ms) 
+16:05:21   ├─ /projects/firefly/index.html (+19ms) 
+16:05:21   ├─ /projects/example-project/index.html (+16ms) 
+16:05:21   ├─ /projects/index.html (+20ms) 
+16:05:21   ├─ /robots.txt (+2ms) 
+16:05:21   ├─ /rss/index.html (+19ms) 
+16:05:21   ├─ /rss.xml (+202ms) 
+16:05:21   ├─ /search/index.html (+19ms) 
+16:05:21   ├─ /series/index.html (+18ms) 
+16:05:21   ├─ /sponsor/index.html (+3ms) (file not created, response body was empty)
+16:05:21   ├─ /tags/index.html (+17ms) 
+16:05:21   ├─ /vndb/index.html (+3ms) (file not created, response body was empty)
+16:05:21   ├─ /index.html (+35ms) 
+16:05:21   ├─ /2/index.html (+17ms) 
+16:05:21 ✓ Completed in 3.11s.
+
+ generating optimized images 
+16:05:21   ▶ /_astro/avatar.CaMjg2EZ_jkm0l.webp (reused cache entry) (+3ms) (1/47)
+16:05:21   ▶ /_astro/m4.CkrVWhl1_ZQkIcx.webp (reused cache entry) (+3ms) (2/47)
+16:05:21   ▶ /_astro/m3.F1OhiEz9_2v9JHq.webp (reused cache entry) (+3ms) (3/47)
+16:05:21   ▶ /_astro/m1.DdPEuu_J_A40x7.webp (reused cache entry) (+3ms) (4/47)
+16:05:21   ▶ /_astro/m6.C53VJT5t_Z17UC4Y.webp (reused cache entry) (+3ms) (5/47)
+16:05:21   ▶ /_astro/m5.DGiA96Bu_ZdT4Pq.webp (reused cache entry) (+3ms) (6/47)
+16:05:21   ▶ /_astro/d1.EdU5cJqp_yWrQE.webp (reused cache entry) (+3ms) (7/47)
+16:05:21   ▶ /_astro/m2.Ed5-wKHT_1Uggrx.webp (reused cache entry) (+4ms) (8/47)
+16:05:21   ▶ /_astro/avatar.CaMjg2EZ_Z53Ctf.webp (reused cache entry) (+2ms) (9/47)
+16:05:21   ▶ /_astro/m4.CkrVWhl1_1lBBk5.webp (reused cache entry) (+3ms) (10/47)
+16:05:21   ▶ /_astro/m3.F1OhiEz9_Z2s2LgG.webp (reused cache entry) (+3ms) (11/47)
+16:05:21   ▶ /_astro/m1.DdPEuu_J_H3CmV.webp (reused cache entry) (+3ms) (12/47)
+16:05:21   ▶ /_astro/m6.C53VJT5t_Z1vmLii.webp (reused cache entry) (+3ms) (13/47)
+16:05:21   ▶ /_astro/m5.DGiA96Bu_2efrL8.webp (reused cache entry) (+4ms) (14/47)
+16:05:21   ▶ /_astro/m2.Ed5-wKHT_1c87II.webp (reused cache entry) (+3ms) (15/47)
+16:05:21   ▶ /_astro/d1.EdU5cJqp_Zy8ANX.webp (reused cache entry) (+3ms) (16/47)
+16:05:21   ▶ /_astro/d2.BYsVngrm_130dEQ.webp (reused cache entry) (+3ms) (17/47)
+16:05:21   ▶ /_astro/firefly-light.DZ-mS7Sc_Z4p5YL.webp (reused cache entry) (+2ms) (18/47)
+16:05:21   ▶ /_astro/firefly-dark.b7MsfgPt_RPm6p.webp (reused cache entry) (+3ms) (19/47)
+16:05:21   ▶ /_astro/1.BQ4-k1kz_Z17x8Xz.webp (reused cache entry) (+4ms) (20/47)
+16:05:21   ▶ /_astro/left-list.CdJfuugk_23fiFf.webp (reused cache entry) (+4ms) (21/47)
+16:05:21   ▶ /_astro/d2.BYsVngrm_5uyCx.webp (reused cache entry) (+4ms) (22/47)
+16:05:21   ▶ /_astro/right-grid2.BDLeNFG9_Z1Ypd95.webp (reused cache entry) (+5ms) (23/47)
+16:05:21   ▶ /_astro/left-grid3.DCIbm9j3_Z5Vd5j.webp (reused cache entry) (+5ms) (24/47)
+16:05:21   ▶ /_astro/firefly-light.DZ-mS7Sc_Z1n8zmu.webp (reused cache entry) (+7ms) (25/47)
+16:05:21   ▶ /_astro/firefly-dark.b7MsfgPt_1Ub8hw.webp (reused cache entry) (+8ms) (26/47)
+16:05:21   ▶ /_astro/both-list.CybtDZTU_xxVkb.webp (reused cache entry) (+12ms) (27/47)
+16:05:21   ▶ /_astro/1.BQ4-k1kz_1pJpyw.webp (reused cache entry) (+10ms) (28/47)
+16:05:21   ▶ /_astro/both-grid.B-BFe9Al_1g1tLj.webp (reused cache entry) (+8ms) (29/47)
+16:05:21   ▶ /_astro/firefly2.dxmXG905_Z2o5m8L.webp (reused cache entry) (+9ms) (30/47)
+16:05:21   ▶ /_astro/firefly-light.DZ-mS7Sc_Z3pH8y.webp (reused cache entry) (+7ms) (31/47)
+16:05:21   ▶ /_astro/cover.bDPQizdp_C8GFs.webp (reused cache entry) (+10ms) (32/47)
+16:05:21   ▶ /_astro/firefly-dark.b7MsfgPt_Zr6Cr1.webp (reused cache entry) (+6ms) (33/47)
+16:05:21   ▶ /_astro/masonry.BgzRsBcp_2mfpqn.webp (reused cache entry) (+11ms) (34/47)
+16:05:21   ▶ /_astro/1.BQ4-k1kz_ZNYbef.webp (reused cache entry) (+7ms) (35/47)
+16:05:21   ▶ /_astro/github.urcbElKG_Z1bC9wS.webp (reused cache entry) (+6ms) (36/47)
+16:05:21   ▶ /_astro/firefly1.CZCuCN4V_1uGCKh.webp (reused cache entry) (+8ms) (37/47)
+16:05:21   ▶ /_astro/obsidian.Cwb2iYzd_1I7Wom.webp (reused cache entry) (+6ms) (38/47)
+16:05:21   ▶ /_astro/firefly2.dxmXG905_ZyJm5m.webp (reused cache entry) (+7ms) (39/47)
+16:05:21   ▶ /_astro/cover.bDPQizdp_1Rz3Bw.webp (reused cache entry) (+10ms) (40/47)
+16:05:21   ▶ /_astro/vitepress.D2YnjBWE_Z1rUl1H.webp (reused cache entry) (+5ms) (41/47)
+16:05:21   ▶ /_astro/docusaurus.Cu-On_k2_Zy4rHX.webp (reused cache entry) (+6ms) (42/47)
+16:05:21   ▶ /_astro/firefly3.CGzFXcxi_Z1Lz6q8.webp (reused cache entry) (+5ms) (43/47)
+16:05:21   ▶ /_astro/firefly1.CZCuCN4V_1dgNYg.webp (reused cache entry) (+7ms) (44/47)
+16:05:21   ▶ /_astro/firefly2.dxmXG905_2aJVld.webp (reused cache entry) (+7ms) (45/47)
+16:05:21   ▶ /_astro/firefly3.CGzFXcxi_ZJA0vM.webp (reused cache entry) (+4ms) (46/47)
+16:05:21   ▶ /_astro/firefly1.CZCuCN4V_Z1LmOgS.webp (reused cache entry) (+3ms) (47/47)
+16:05:21 ✓ Completed in 42ms.
+
+16:05:21 [build] ✓ Completed in 9.10s.
+16:05:21 [suntory-theme] suntory-theme: attachments published=1 deduplicated=0 bundles=1
+16:05:21 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:05:21 [build] 36 page(s) built in 13.81s
+16:05:21 [build] Complete!
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[prune-disabled-routes] verified: all disabled optional routes emit zero static files
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+🔤 Font subsetting started...
+   ⏭ Skipping '--font-greatvibes' — not referenced in selected or any font region.
+   No local fonts with subset: true found. Skipping.
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+🗜 Minifying inline scripts in dist/...
+✨ Minified 721 inline scripts in 30/33 HTML files, saved 447.5 KiB
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Running Pagefind v1.6.0 (Extended)
+Running from: "/home/ian/orca/workspaces/Suntory/l5-pkg-gate"
+Source:       "dist"
+Output:       "dist/pagefind"
+
+[Walking source directory]
+Found 33 files matching **/*.{html}
+
+[Parsing files]
+Found a data-pagefind-body element on the site.
+↳ Ignoring pages without this tag.
+3 pages found without an <html> element. 
+Pages without an outer <html> element will not be processed by default. 
+If adding this element is not possible, use the root selector config to target a different root element. 
+Run Pagefind with --verbose for more information.
+
+[Reading languages]
+Discovered 1 language: zh-cn
+
+[Building search indexes]
+Total: 
+  Indexed 1 language
+  Indexed 16 pages
+  Indexed 5300 words
+  Indexed 0 filters
+  Indexed 0 sorts
+
+Finished in 0.139 seconds
+determinism probe: rebuilding the same tree
+$ npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build && npx tsx scripts/prune-disabled-routes.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[GITHUB-CARD] Cached 2 repositories (2 refreshed).
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Loaded 31 existing entries from src/constants/lqips.json
+Found 31 images, 0 new to process.
+
+Done! Processed 0/0 new images. Total: 31. Output: src/constants/lqips.json
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[VNDB] Page not enabled, skipping cover download
+16:05:35 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+16:05:36 [content] Syncing content
+16:05:36 [content] Synced content
+16:05:36 [types] Generated 942ms
+16:05:36 [build] output: "static"
+16:05:36 [build] mode: "static"
+16:05:36 [build] directory: /home/ian/orca/workspaces/Suntory/l5-pkg-gate/dist/
+16:05:36 [build] Collecting build info...
+16:05:36 [build] ✓ Completed in 1.18s.
+16:05:36 [build] Building static entrypoints...
+16:05:36 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+16:05:39 [astro-icon] Loaded icons from src/icons, fa7-brands, fa7-regular, fa7-solid, material-symbols, mdi, mingcute, simple-icons, svg-spinners
+16:05:40 [assets] Copying fonts (22 files)...
+16:05:42 [vite] ✓ built in 5.41s
+16:05:42 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+16:05:43 [vite] ✓ built in 990ms
+16:05:43 [build] Rearranging server assets...
+
+ generating static routes 
+16:05:43   ├─ /404.html (+98ms) 
+16:05:43   ├─ /about/index.html (+27ms) 
+16:05:43   ├─ /api/allPostMeta.json (+4ms) 
+16:05:43   ├─ /archive/index.html (+28ms) 
+16:05:43   ├─ /atom/index.html (+23ms) 
+16:05:44   ├─ /atom.xml (+246ms) 
+16:05:44   ├─ /bangumi/index.html (+7ms) 
+16:05:44   ├─ /bilibili/index.html (+4ms) 
+16:05:44   ├─ /booknav/index.html (+3ms) (file not created, response body was empty)
+16:05:44   ├─ /categories/index.html (+22ms) 
+16:05:44   ├─ /friends/index.html (+24ms) 
+16:05:44   ├─ /guestbook/index.html (+21ms) 
+16:05:44   ├─ /llms-full.txt (+3ms) 
+16:05:44   ├─ /llms.txt (+3ms) 
+16:05:44   ├─ /myanimelist/index.html (+4ms) 
+16:05:44   ├─ /og/code-examples.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+241ms) 
+16:05:44   ├─ /og/firefly.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+92ms) 
+16:05:44   ├─ /og/guide.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+72ms) 
+16:05:44   ├─ /og/guide/firefly-layout-system.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+71ms) 
+16:05:44   ├─ /og/guide/firefly-wiki-link.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+68ms) 
+16:05:44   ├─ /og/katex-math-example.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+70ms) 
+16:05:44   ├─ /og/markdown-extended.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+66ms) 
+16:05:45   ├─ /og/markdown-mermaid.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+66ms) 
+16:05:45   ├─ /og/markdown-plantuml.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+72ms) 
+16:05:45   ├─ /og/markdown-tutorial.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+74ms) 
+16:05:45   ├─ /og/mdx-example.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+68ms) 
+16:05:45   ├─ /og/video.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+71ms) 
+16:05:45   ├─ /og/wp10-fixture-noindex.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+69ms) 
+16:05:45   ├─ /og/wp10-fixture-unlisted.png/takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+79ms) 
+16:05:45   ├─ /posts/firefly.md (+4ms) 
+16:05:45   ├─ /posts/guide.md (+4ms) 
+16:05:45   ├─ /posts/wp10-fixture-unlisted.md (+3ms) 
+16:05:45   ├─ /posts/code-examples.md (+3ms) 
+16:05:45   ├─ /posts/guide/firefly-layout-system.md (+2ms) 
+16:05:45   ├─ /posts/guide/firefly-wiki-link.md (+1ms) 
+16:05:45   ├─ /posts/katex-math-example.md (+2ms) 
+16:05:45   ├─ /posts/mdx-example.md (+2ms) 
+16:05:45   ├─ /posts/markdown-extended.md (+1ms) 
+16:05:45   ├─ /posts/markdown-mermaid.md (+13ms) 
+16:05:45   ├─ /posts/markdown-plantuml.md (+1ms) 
+16:05:45   ├─ /posts/markdown-tutorial.md (+1ms) 
+16:05:45   ├─ /posts/video.md (+1ms) 
+16:05:45   ├─ /posts/firefly/index.html (+37ms) 
+16:05:45   ├─ /posts/guide/index.html (+28ms) 
+16:05:45   ├─ /posts/wp10-fixture-unlisted/index.html (+21ms) 
+16:05:45   ├─ /posts/wp10-fixture-noindex/index.html (+23ms) 
+16:05:45   ├─ /posts/code-examples/index.html (+23ms) 
+16:05:45   ├─ /posts/guide/firefly-layout-system/index.html (+24ms) 
+16:05:45   ├─ /posts/guide/firefly-wiki-link/index.html (+22ms) 
+16:05:45   ├─ /posts/katex-math-example/index.html (+20ms) 
+16:05:45   ├─ /posts/mdx-example/index.html (+40ms) 
+16:05:45   ├─ /posts/markdown-extended/index.html (+22ms) 
+16:05:45   ├─ /posts/markdown-mermaid/index.html (+27ms) 
+16:05:45   ├─ /posts/markdown-plantuml/index.html (+20ms) 
+16:05:45   ├─ /posts/markdown-tutorial/index.html (+20ms) 
+16:05:45   ├─ /posts/video/index.html (+18ms) 
+16:05:45   ├─ /projects/firefly/index.html (+20ms) 
+16:05:45   ├─ /projects/example-project/index.html (+17ms) 
+16:05:45   ├─ /projects/index.html (+21ms) 
+16:05:45   ├─ /robots.txt (+2ms) 
+16:05:45   ├─ /rss/index.html (+19ms) 
+16:05:45   ├─ /rss.xml (+199ms) 
+16:05:46   ├─ /search/index.html (+19ms) 
+16:05:46   ├─ /series/index.html (+18ms) 
+16:05:46   ├─ /sponsor/index.html (+3ms) (file not created, response body was empty)
+16:05:46   ├─ /tags/index.html (+17ms) 
+16:05:46   ├─ /vndb/index.html (+3ms) (file not created, response body was empty)
+16:05:46   ├─ /index.html (+36ms) 
+16:05:46   ├─ /2/index.html (+17ms) 
+16:05:46 ✓ Completed in 3.05s.
+
+ generating optimized images 
+16:05:46   ▶ /_astro/avatar.CaMjg2EZ_jkm0l.webp (reused cache entry) (+3ms) (1/47)
+16:05:46   ▶ /_astro/m1.DdPEuu_J_A40x7.webp (reused cache entry) (+3ms) (2/47)
+16:05:46   ▶ /_astro/m2.Ed5-wKHT_1Uggrx.webp (reused cache entry) (+3ms) (3/47)
+16:05:46   ▶ /_astro/m4.CkrVWhl1_ZQkIcx.webp (reused cache entry) (+3ms) (4/47)
+16:05:46   ▶ /_astro/m3.F1OhiEz9_2v9JHq.webp (reused cache entry) (+3ms) (5/47)
+16:05:46   ▶ /_astro/m6.C53VJT5t_Z17UC4Y.webp (reused cache entry) (+3ms) (6/47)
+16:05:46   ▶ /_astro/m5.DGiA96Bu_ZdT4Pq.webp (reused cache entry) (+3ms) (7/47)
+16:05:46   ▶ /_astro/d1.EdU5cJqp_yWrQE.webp (reused cache entry) (+3ms) (8/47)
+16:05:46   ▶ /_astro/avatar.CaMjg2EZ_Z53Ctf.webp (reused cache entry) (+2ms) (9/47)
+16:05:46   ▶ /_astro/m1.DdPEuu_J_H3CmV.webp (reused cache entry) (+3ms) (10/47)
+16:05:46   ▶ /_astro/m2.Ed5-wKHT_1c87II.webp (reused cache entry) (+3ms) (11/47)
+16:05:46   ▶ /_astro/m4.CkrVWhl1_1lBBk5.webp (reused cache entry) (+3ms) (12/47)
+16:05:46   ▶ /_astro/m3.F1OhiEz9_Z2s2LgG.webp (reused cache entry) (+3ms) (13/47)
+16:05:46   ▶ /_astro/m5.DGiA96Bu_2efrL8.webp (reused cache entry) (+3ms) (14/47)
+16:05:46   ▶ /_astro/m6.C53VJT5t_Z1vmLii.webp (reused cache entry) (+3ms) (15/47)
+16:05:46   ▶ /_astro/d1.EdU5cJqp_Zy8ANX.webp (reused cache entry) (+3ms) (16/47)
+16:05:46   ▶ /_astro/d2.BYsVngrm_130dEQ.webp (reused cache entry) (+3ms) (17/47)
+16:05:46   ▶ /_astro/firefly-light.DZ-mS7Sc_Z4p5YL.webp (reused cache entry) (+2ms) (18/47)
+16:05:46   ▶ /_astro/firefly-dark.b7MsfgPt_RPm6p.webp (reused cache entry) (+2ms) (19/47)
+16:05:46   ▶ /_astro/1.BQ4-k1kz_Z17x8Xz.webp (reused cache entry) (+2ms) (20/47)
+16:05:46   ▶ /_astro/left-list.CdJfuugk_23fiFf.webp (reused cache entry) (+2ms) (21/47)
+16:05:46   ▶ /_astro/right-grid2.BDLeNFG9_Z1Ypd95.webp (reused cache entry) (+2ms) (22/47)
+16:05:46   ▶ /_astro/left-grid3.DCIbm9j3_Z5Vd5j.webp (reused cache entry) (+2ms) (23/47)
+16:05:46   ▶ /_astro/both-list.CybtDZTU_xxVkb.webp (reused cache entry) (+2ms) (24/47)
+16:05:46   ▶ /_astro/d2.BYsVngrm_5uyCx.webp (reused cache entry) (+1ms) (25/47)
+16:05:46   ▶ /_astro/firefly-light.DZ-mS7Sc_Z1n8zmu.webp (reused cache entry) (+1ms) (26/47)
+16:05:46   ▶ /_astro/firefly-dark.b7MsfgPt_1Ub8hw.webp (reused cache entry) (+1ms) (27/47)
+16:05:46   ▶ /_astro/1.BQ4-k1kz_1pJpyw.webp (reused cache entry) (+3ms) (28/47)
+16:05:46   ▶ /_astro/both-grid.B-BFe9Al_1g1tLj.webp (reused cache entry) (+4ms) (29/47)
+16:05:46   ▶ /_astro/firefly2.dxmXG905_Z2o5m8L.webp (reused cache entry) (+4ms) (30/47)
+16:05:46   ▶ /_astro/masonry.BgzRsBcp_2mfpqn.webp (reused cache entry) (+5ms) (31/47)
+16:05:46   ▶ /_astro/firefly-light.DZ-mS7Sc_Z3pH8y.webp (reused cache entry) (+4ms) (32/47)
+16:05:46   ▶ /_astro/cover.bDPQizdp_C8GFs.webp (reused cache entry) (+5ms) (33/47)
+16:05:46   ▶ /_astro/firefly1.CZCuCN4V_1uGCKh.webp (reused cache entry) (+8ms) (34/47)
+16:05:46   ▶ /_astro/firefly-dark.b7MsfgPt_Zr6Cr1.webp (reused cache entry) (+8ms) (35/47)
+16:05:46   ▶ /_astro/1.BQ4-k1kz_ZNYbef.webp (reused cache entry) (+6ms) (36/47)
+16:05:46   ▶ /_astro/github.urcbElKG_Z1bC9wS.webp (reused cache entry) (+4ms) (37/47)
+16:05:46   ▶ /_astro/firefly2.dxmXG905_ZyJm5m.webp (reused cache entry) (+4ms) (38/47)
+16:05:46   ▶ /_astro/obsidian.Cwb2iYzd_1I7Wom.webp (reused cache entry) (+4ms) (39/47)
+16:05:46   ▶ /_astro/vitepress.D2YnjBWE_Z1rUl1H.webp (reused cache entry) (+5ms) (40/47)
+16:05:46   ▶ /_astro/cover.bDPQizdp_1Rz3Bw.webp (reused cache entry) (+5ms) (41/47)
+16:05:46   ▶ /_astro/firefly1.CZCuCN4V_1dgNYg.webp (reused cache entry) (+2ms) (42/47)
+16:05:46   ▶ /_astro/docusaurus.Cu-On_k2_Zy4rHX.webp (reused cache entry) (+4ms) (43/47)
+16:05:46   ▶ /_astro/firefly2.dxmXG905_2aJVld.webp (reused cache entry) (+4ms) (44/47)
+16:05:46   ▶ /_astro/firefly3.CGzFXcxi_Z1Lz6q8.webp (reused cache entry) (+4ms) (45/47)
+16:05:46   ▶ /_astro/firefly1.CZCuCN4V_Z1LmOgS.webp (reused cache entry) (+3ms) (46/47)
+16:05:46   ▶ /_astro/firefly3.CGzFXcxi_ZJA0vM.webp (reused cache entry) (+0ms) (47/47)
+16:05:46 ✓ Completed in 25ms.
+
+16:05:46 [build] ✓ Completed in 9.81s.
+16:05:46 [suntory-theme] suntory-theme: attachments published=1 deduplicated=0 bundles=1
+16:05:46 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:05:46 [build] 36 page(s) built in 11.01s
+16:05:46 [build] Complete!
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[prune-disabled-routes] verified: all disabled optional routes emit zero static files
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+🔤 Font subsetting started...
+   ⏭ Skipping '--font-greatvibes' — not referenced in selected or any font region.
+   No local fonts with subset: true found. Skipping.
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+🗜 Minifying inline scripts in dist/...
+✨ Minified 721 inline scripts in 30/33 HTML files, saved 447.5 KiB
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Running Pagefind v1.6.0 (Extended)
+Running from: "/home/ian/orca/workspaces/Suntory/l5-pkg-gate"
+Source:       "dist"
+Output:       "dist/pagefind"
+
+[Walking source directory]
+Found 33 files matching **/*.{html}
+
+[Parsing files]
+Found a data-pagefind-body element on the site.
+↳ Ignoring pages without this tag.
+3 pages found without an <html> element. 
+Pages without an outer <html> element will not be processed by default. 
+If adding this element is not possible, use the root selector config to target a different root element. 
+Run Pagefind with --verbose for more information.
+
+[Reading languages]
+Discovered 1 language: zh-cn
+
+[Building search indexes]
+Total: 
+  Indexed 1 language
+  Indexed 16 pages
+  Indexed 5300 words
+  Indexed 0 filters
+  Indexed 0 sorts
+
+Finished in 0.138 seconds
+{
+  "budget": "B",
+  "strictDeterminism": false,
+  "pass": true,
+  "failures": [],
+  "registeredDebts": [
+    "criticalCssGzBytes: 58528 exceeds Performance_Budget=B ceiling 35000",
+    "postHtmlMedianRawBytes: 257210.5 exceeds Performance_Budget=B ceiling 50000",
+    "postHtmlMaxRawBytes: 1071320 exceeds Performance_Budget=B ceiling 150000"
+  ],
+  "telemetry": {
+    "determinismDiffCount": 30,
+    "clockLeakCount": 1
+  },
+  "measurements": {
+    "routerJsBytes": 0,
+    "criticalCssGzBytes": 58528,
+    "criticalCssMeasured": true,
+    "routerCssDeltaGzBytes": 903,
+    "routerCssDeltaMeasured": true,
+    "postHtmlPostCount": 14,
+    "postHtmlMedianRawBytes": 257210.5,
+    "postHtmlMaxRawBytes": 1071320,
+    "postCount": 14,
+    "scale300BuildWallMs": 26678,
+    "determinismDiffCount": 30,
+    "clockLeakCount": 1
+  },
+  "context": {
+    "runnerClass": "local-Linux",
+    "toolchain": {
+      "node": "v24.22.3"
+    },
+    "distRoot": "dist",
+    "postCount": 14
+  }
+}

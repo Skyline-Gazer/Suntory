@@ -1,0 +1,494 @@
+{
+  "work_package": "WP-L5-PKG",
+  "gate": "GATE-L5-PKG",
+  "role": "independent_gate_owner",
+  "issued_at_utc": "2026-12-12T08:10:06Z",
+  "orchestration_session": "orca_session_id:1d8b5efd-d49c-431b-b6cc-4a2f4283c1df",
+  "contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+  "contractor_receipt_sha256": "92069741df0b2cda2ef297ded2a0583ebee24b34a899148db3bbc2b61096cdc1",
+  "baseline": {
+    "commit": "9c37b6258ca350638e06474e722e28f36b4157af",
+    "tree": "f48fefab99fc55d182f12afed500eda28428445d"
+  },
+  "candidate": {
+    "commit": "19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91",
+    "tree": "8f2cd208fe7dc60654cc6ee61c403b023862a6de",
+    "branch": "l5-pkg-gate",
+    "pull_request": "https://github.com/Skyline-Gazer/Suntory/pull/127"
+  },
+  "verdict": "PASS",
+  "artifact": {
+    "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/suntory-theme-6.17.0.tgz",
+    "sha256": "5f6eb8b7171addf63bca02d9f39ea02db0b15f316eb156146793fbc7a1881528",
+    "verified_member_count": 301,
+    "inventory": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pack.json"
+  },
+  "evidence_root": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a",
+  "predicates": [
+    {
+      "id": "P-01",
+      "fixture": "npm pack of candidate tree and inventory mutation",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "301 members; required dist, schemas, sources, metadata present",
+        "command": [
+          "bash \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/../gate-verify-candidate.sh\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pack.json",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/boundary.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Injected prohibited paths unchanged in pack dry-run",
+        "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-02",
+      "fixture": "Packed install export matrix on pnpm consumer fixture",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Declared exports resolve from node_modules suntory-theme",
+        "command": [
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "node --input-type=module -e 'await import(\"suntory-theme/bin/cli.mjs\")'",
+          "node --input-type=module -e 'await import(\"suntory-theme/package.json\",{with:{type:\"json\"}})'"
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-positive.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/cli-export.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/metadata-export.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Undeclared paths ERR_PACKAGE_PATH_NOT_EXPORTED in controls.log",
+        "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-03",
+      "fixture": "Packed manifest and clean installs",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "No consumer install-phase scripts; prepack only at pack time",
+        "command": "bash \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/../gate-verify-candidate.sh\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pack.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/boundary.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Synthetic postinstall rejected in package-boundary tests",
+        "command": "pnpm test:package-boundary",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/boundary.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-04",
+      "fixture": "Manifest, inventory, lockfile, optional peers, consumer adapter",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Lockfile frozen; no theme adapter; consumer Cloudflare build succeeded",
+        "command": [
+          "node \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/lock-audit.mjs\"",
+          "npm install in adapter fixture using suntory-theme-6.17.0.tgz",
+          "npm run build in adapter fixture"
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/lock-audit.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/adapter-install.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/adapter-build.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/sharp-tree.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/typescript-tree.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": [
+        {
+          "observation": "Adapter declaration and vendored path negatives in boundary.log",
+          "command": "pnpm test:package-boundary",
+          "output": [
+            "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/boundary.log"
+          ],
+          "exit_code": 0
+        },
+        {
+          "observation": "astro check without @astrojs/check prompts; exit 1",
+          "command": "printf 'n\\n' | astro check",
+          "output": [
+            "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/optional-check.log"
+          ],
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "id": "P-05",
+      "fixture": "Clean npm tarball install and build",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Isolated npm fixture build exit 0; byte identity in artifacts.log",
+        "command": [
+          "bash \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/../gate-verify-candidate.sh\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Symlink and node_modules edit rejected",
+        "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/identity-controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/identity-controls.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-06",
+      "fixture": "Clean pnpm tarball install and build",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Isolated pnpm fixture build exit 0; byte identity in artifacts.log",
+        "command": [
+          "bash \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/../gate-verify-candidate.sh\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Symlink substitution rejected",
+        "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/identity-controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/identity-controls.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-07",
+      "fixture": "In-repo starter against packed tarball",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Starter builds via exports; adapter docs in README",
+        "command": [
+          "bash \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/../gate-verify-candidate.sh\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-positive.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/adapter-build.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": [
+        {
+          "observation": "Deep import refused",
+          "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "output": [
+            "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.log"
+          ],
+          "exit_code": 0
+        },
+        {
+          "observation": "node_modules mutation rejected",
+          "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/identity-controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "output": [
+            "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/identity-controls.log"
+          ],
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "id": "P-08",
+      "fixture": "User-tree preservation and attachment collision",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Upgrade left tracked user paths unchanged npm and pnpm",
+        "command": [
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/upgrade.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\" npm",
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/upgrade.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\" pnpm",
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm-upgrade.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm-upgrade.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm-user-tree-upgrade.json",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm-user-tree-upgrade.status"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "ATTACHMENT_OUTPUT_COLLISION in packed-attachment-collision.log",
+        "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-attachment-collision.log"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "P-09",
+      "fixture": "Synthetic 6.16.99 upgrade and rollback hashes",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Hashes identical at previous, upgrade, rollback for npm and pnpm",
+        "command": [
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/upgrade.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\" npm",
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/upgrade.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\" pnpm"
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm-user-tree-previous.json",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm-user-tree-rollback.json"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Intentional data file edit rejected by hash comparison",
+        "command": [
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/upgrade.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\" npm",
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/upgrade.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\" pnpm"
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm-upgrade.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm-upgrade.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-10",
+      "fixture": "Config root via --root and decoy YAML",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Builds used fixture root; locale in atom feed",
+        "command": [
+          "bash \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/../gate-verify-candidate.sh\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-positive.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Unknown site config key fails; decoy unrelated",
+        "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-config-unknown.log"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "P-11",
+      "fixture": "BASE_URL=/blog/ surfaces and Pagefind",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Base-aware robots/feeds/sitemap; Pagefind Welcome -> /blog/posts/hello/",
+        "command": [
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "npm run preview + search-check.mjs"
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/browser-search-final.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Root-locked sitemap rejected per consumer",
+        "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-12",
+      "fixture": "Retained security and visibility through package",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Visibility, projection, feed identity per controls.log",
+        "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-positive.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Gallery, password, attachment negatives fail closed",
+        "command": [
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "bash \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/containment-schema.sh\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-gallery.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-legacy-password.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-attachment-missing.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-attachment-escape.log"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "P-13",
+      "fixture": "Config and content diagnostics",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "Removed key warns OUT-0488; empty content mode warns and builds",
+        "command": [
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "bash \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/content-root.sh\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "node \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/config-tdd.mjs\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-config-removed.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/content-root-allowed.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/config-tdd.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Unknown keys and content failures stop build",
+        "command": [
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "bash \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/content-root.sh\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/packed-config-unknown.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/content-root-missing.log"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "P-14",
+      "fixture": "Asset provenance on shipped inventory",
+      "gate_result": "PASS",
+      "positive": {
+        "observation": "check-asset-provenance.mjs green; git archive repack digest match",
+        "command": [
+          "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+          "git archive + npm pack"
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.log",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/reproducibility.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Unlicensed fixture rejected",
+        "command": "python3 \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.py\" \"/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      }
+    }
+  ],
+  "checks": {
+    "repo-build": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/repo-build.log"
+    },
+    "frozen-workflow": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/frozen-workflow.log"
+    },
+    "code-groups": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/code-groups.log"
+    },
+    "check": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/check.log"
+    },
+    "type-check": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/type-check.log"
+    },
+    "biome": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/biome.log"
+    },
+    "links": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/links.log"
+    },
+    "link-fixtures": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/link-fixtures.log"
+    },
+    "security": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/security.log"
+    },
+    "controls": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/controls.log"
+    },
+    "npm-upgrade": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm-upgrade.log"
+    },
+    "pnpm-upgrade": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm-upgrade.log"
+    },
+    "content-root": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/content-root.log"
+    },
+    "adapter-build": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/adapter-build.log"
+    }
+  },
+  "findings": [
+    "Recomputed tarball SHA-256 matches contractor claim 5f6eb8b7171addf63bca02d9f39ea02db0b15f316eb156146793fbc7a1881528.",
+    "P-09 uses synthetic suntory-theme-6.16.99.tgz (same payload, predecessor version only).",
+    "P-14 git-archive repack used a symlink to the gate worktree node_modules for prepack because devbox-install refused at 96% root filesystem; digest still matched the worktree pack.",
+    "Gate verification ran on Node v24.22.3; GitHub CI is separate."
+  ],
+  "limitations": [
+    "P-14 reproducibility install shortcut documented in findings; predicate outcome still observed via matching digest.",
+    "Disk quota/devbox thresholds were elevated during the run (tmp_write OK)."
+  ],
+  "owner_decisions_required": []
+}

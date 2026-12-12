@@ -1,0 +1,39 @@
+$ node --import tsx --test scripts/security-regressions.test.mjs
+✔ SEC-R11-02/D1: cover paths stay inside a trusted workspace (5.967711ms)
+✔ argv filter rejects traversal, absolute and Windows paths (0.428712ms)
+✔ containment rejects escaping relative paths (0.914711ms)
+✔ SEC-R11-04/D2/D3/D6: new-post is contained, exclusive and non-destructive (776.404291ms)
+✔ new-post scaffold derives path-distinct ids for nested bundles (404.559951ms)
+✔ new-post scaffold emits a feed-valid explicit id (E-R2-002 v1.1) (199.455986ms)
+✔ SEC-R11-04/D1: new-post rejects a redirected src/content ancestor (212.117368ms)
+✔ SEC-R11-04/D1: a symlinked workspace root is canonicalized, not rejected (196.032881ms)
+✔ SEC-R11-04/D3: concurrent creation keeps exactly one post (237.812474ms)
+✔ SEC-R11-12: package is marked private (0.909585ms)
+✔ OD-01: env scanner resolves provable keys and fails closed (17.803796ms)
+✔ OD-01: env scanner rejects mutable, shadowed, aliased and dynamic access (9.194075ms)
+✔ OD-01: env scanner covers Astro/Svelte markup and TSX (6.904877ms)
+✔ OD-01: env scanner sees whitespace/comment-separated import.meta (1.864152ms)
+✔ OD-01: client source stays inside the public env projection (752.366051ms)
+✔ OD-01/D5: config guard inspects supported hook forms and names the rest (1.690021ms)
+✔ OD-01/D5: config loader detects a forbidden module registered through imports (1032.362202ms)
+✔ OD-01/D5: actual Astro/Vite config has no unaccounted unresolved entries (6531.907389ms)
+[VNDB] Unsafe cover id "../../SUNTORY-E2E-PWN", skipping
+✔ SEC-R11-02/D1: cover directory initialization validates before mkdir (3.200423ms)
+[VNDB] Unsafe cover id "v456", skipping
+[VNDB] Unsafe cover id "link", skipping
+✔ SEC-R11-02/D7: VNDB E2E keeps writes inside an owned workspace (46.83477ms)
+✔ SEC-R11-04: new-post quotes YAML title/slug and blocks URL-encoded traversal (1699.561ms)
+✔ SEC-R11-05a: serializeJsonLd prevents </script> breakout and about.astro uses it (9.372497ms)
+✔ SEC-R11-05b: Calendar renders titles as text and preserves post ID segments (2.601193ms)
+✔ SEC-R11-05c: renderTocItemHTML escapes text/attrs and rejects javascript: hrefs (0.46398ms)
+✔ SEC-R11-08e: .gitignore ignores .env.* variants while keeping .env.example unignored (170.492288ms)
+✔ SEC-R11-10a: og/[...slug].ts enforces src/public path containment and rejects symlinks (66.030181ms)
+✔ SEC-R11-10b: subset-fonts.ts resolves font paths strictly inside public/ and rejects traversal/symlinks (53.302644ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14173.700676

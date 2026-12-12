@@ -1,0 +1,110 @@
+✓ Lockfile passes supply-chain policies (verified 20m ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+dependencies:
++ @astrojs/markdown-remark 7.3.10
++ @astrojs/mdx 8.1.6
++ @astrojs/rss 4.0.20
++ @astrojs/sitemap 3.7.7
++ @expressive-code/plugin-collapsible-sections 0.44.4
++ @expressive-code/plugin-line-numbers 0.44.4
++ @fancyapps/ui 6.1.15
++ @fontsource-variable/noto-sans-sc 5.3.1
++ @iconify-json/fa7-brands 1.2.4
++ @iconify-json/fa7-regular 1.2.3
++ @iconify-json/fa7-solid 1.2.5
++ @iconify-json/material-symbols 1.2.101
++ @iconify-json/mdi 1.2.3
++ @iconify-json/mingcute 1.2.10
++ @iconify-json/simple-icons 1.2.105
++ @iconify-json/svg-spinners 1.2.4
++ @iconify/svelte 5.2.4
++ @iconify/types 2.0.0
++ @iconify/utils 3.1.7
++ @mermanjs/node 0.11.0
++ @mermanjs/web 0.11.0
++ @tailwindcss/typography 0.5.20
++ @tailwindcss/vite 4.3.5
++ astro-expressive-code 0.44.4
++ astro-icon 1.2.0
++ ci-info 4.5.0
++ dayjs 1.11.23
++ ec-lang-logo 1.0.5
++ expressive-code-collapsible 0.1.0
++ expressive-code-language-badge 1.1.0
++ github-slugger 2.0.0
++ gray-matter 4.0.3
++ hast-util-from-html 2.1.0
++ hastscript 9.0.3
++ katex 0.19.1
++ mdast-util-to-string 4.0.0
++ pagefind 1.6.0
++ pako 3.0.3
++ qrcode 1.5.4
++ reading-time 1.5.0
++ rehype-autolink-headings 7.1.0
++ rehype-callouts 2.2.0
++ rehype-code-group 2.0.1
++ rehype-components 0.3.0
++ rehype-katex 7.0.1
++ rehype-slug 6.0.0
++ remark-admonition-to-blockquote-callout 1.0.1
++ remark-directive 4.0.0
++ remark-math 6.0.0
++ remark-sectionize 2.1.0
++ sanitize-html 2.18.2
++ stylus 0.64.0
++ tailwindcss 4.3.5
++ takumi-js 2.22.1
++ unist-util-visit 5.2.0
++ yaml 2.9.1
+
+devDependencies:
++ @astrojs/check 0.9.12
++ @astrojs/cloudflare 14.4.10
++ @astrojs/markdown-satteri 0.4.10
++ @astrojs/svelte 9.1.6
++ @astrojs/ts-plugin 1.11.0
++ @biomejs/biome 2.6.9
++ @napi-rs/wasm-runtime 1.2.7
++ @playwright/test 1.65.2
++ @types/hast 3.0.5
++ @types/mdast 4.0.4
++ @types/qrcode 1.5.6
++ @types/sanitize-html 2.16.2
++ astro 7.4.14
++ esbuild 0.28.2
++ glob 13.0.7
++ pinyin-pro 3.29.5
++ postcss-import 16.2.0
++ postcss-nesting 14.0.3
++ satteri 0.11.7
++ sharp 0.35.6
++ subset-font 2.9.0
++ svelte 5.59.1
++ tsx 4.23.15
++ typescript 6.0.3
++ wrangler 4.170.0
+
+Done in 576ms using pnpm v12.23.0
+$ node --test scripts/package-boundary.test.mjs
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+✔ P-01/P-02/P-04: published manifest matches suntory-theme contract (3.606734ms)
+✔ P-01: npm pack inventory excludes starter and dev-only trees (4232.10656ms)
+✔ P-02 negative: legacy ./integration export is rejected (0.901607ms)
+✔ P-03 RETROSPECTIVE_REGRESSION: postinstall marker is rejected (0.5182ms)
+✔ P-04 negative: deploy adapter in dependencies fails audit (0.462818ms)
+✔ P-04 negative: vendored adapter path in tarball fails inventory audit (3.514542ms)
+✔ P-04 negative: deploy adapter in optionalDependencies fails audit (0.296688ms)
+✔ P-04 negative: deploy adapter in bundledDependencies fails audit (0.187213ms)
+✔ P-04 negative: deploy adapter in bundleDependencies fails audit (0.263008ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4380.175534

@@ -1,0 +1,166 @@
+{
+ "schema": "suntory-cbe-contract-binding/v1",
+ "work_package": "WP-L5-PKG",
+ "gate": "GATE-L5-PKG",
+ "contract_file": "wp-l5-pkg-cbe-contract.md",
+ "contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+ "contract_status": "APPROVED",
+ "issued_utc": "2026-12-11",
+ "issued_by": "GC",
+ "authority": "Owner Authorization 2026-12-11 — Post-REA Governance Convergence and Issue #5 CBE Contract Preparation",
+ "repository": {
+  "full_name": "Skyline-Gazer/Suntory",
+  "numeric_id": 1476432871
+ },
+ "baseline": {
+  "branch": "dev",
+  "commit_sha": "9c37b6258ca350638e06474e722e28f36b4157af",
+  "tree_sha": "f48fefab99fc55d182f12afed500eda28428445d",
+  "state": "FROZEN_VERIFIED",
+  "frozen_at_utc": "2026-12-12T03:35:00Z",
+  "merged_in_order": [
+   "#116 2095b521",
+   "#124 3f4dd470",
+   "#121 3e328435",
+   "#125 fa89c950",
+   "#126 9c37b625"
+  ],
+  "worktree": "/home/ian/workspace/suntory-worktrees/l5-pkg",
+  "rule": "final merged dev after PR #126, read with git ls-remote at freeze",
+  "superseded_freeze": [
+   "fa89c950c / de5f91fa (before the GATE-R01 F-01 remediation)",
+   "3e328435a / 7ced2376 (before the GATE-R01 r4 repair)"
+  ]
+ },
+ "sources": {
+  "spec_l5_revision": "75e2350a23ff10fd765d4845882fe490d080a7d6",
+  "spec_blob": "a1953e8f8f49818c08566ed1810cbfd8626deeb5",
+  "plan_blob": "eacf0877fee900905cacd180e54da26729adb499",
+  "spec_lives_on": [
+   "audit-and-analysis",
+   "docs/l5-implementation-readiness-2026-12-06"
+  ],
+  "spec_absent_on": [
+   "dev"
+  ],
+  "poc_authority_revision": "2d3be761df75c10dbc72c2dbb0c8573941d47c70",
+  "r03_proposal_revision": "bbbd0ecfd28e0b45e5cb5d74096bc6ce0a768cf7"
+ },
+ "assignments": {
+  "contractor": {
+   "status": "NOT_DISPATCHED",
+   "runtime": "cursor",
+   "requested_model": "cursor/composer-2.5",
+   "worktree": "l5-pkg"
+  },
+  "gate_owner": {
+   "status": "NOT_DISPATCHED",
+   "independence": "independent session and isolated verification workspace; did not produce the work"
+  }
+ },
+ "dispatch_authorization": "NOT_AUTHORIZED",
+ "notes": [
+  "GATE-L5-PKG is the sole gate; Issue #5 acceptance criteria plus approved SPEC obligations are the acceptance basis.",
+  "TDD is a mandatory engineering requirement inside the WP, not a second gate.",
+  "No machine absolute path is committed to the product repository by this contract.",
+  "This revision records the five Owner decisions verbatim (§19) and their acceptance requirements in the predicates; it awaits Owner approval before dispatch.",
+  "Revision c84469dd was conditionally approved by the Owner on 2026-12-12; the OD-PKG-04 reconciliation found one bounded predicate gap (optional and bundled dependency mechanisms, tarball inventory, starter adapter documentation) and this revision carries only that delta for approval."
+ ],
+ "gate_r01": "CLOSED for the F-01 remediation — round 4 PASS_WITH_LIMITATIONS at 3a89f672 (PR #125 fa89c950); F-01 remediation PASS at e5772bde, independent QA round 2, merged as PR #126 9c37b625",
+ "development_ready": true,
+ "binding_record_sha256": "abb44699b0305113212a3a65e807f99cd2a3ad4cfedad948bc4c69d4473e0e54",
+ "revision_utc": "2026-12-12",
+ "authority_revision": "Owner decisions on item 51, 2026-12-12 (five OD-PKG answers, Option A each, recorded verbatim in §19)",
+ "resolved_owner_decisions": [
+  {
+   "id": "OD-PKG-01",
+   "topic": "public export surface",
+   "decision": "A",
+   "decided": "2026-12-12",
+   "decided_against_revision": "5ecef9616329e447be98171f808667e3cbf3c817d18d9f9a3af5ae981c6d31cf",
+   "carried_by": [
+    "P-02",
+    "§3.2"
+   ]
+  },
+  {
+   "id": "OD-PKG-02",
+   "topic": "starter location and shape",
+   "decision": "A",
+   "decided": "2026-12-12",
+   "decided_against_revision": "5ecef9616329e447be98171f808667e3cbf3c817d18d9f9a3af5ae981c6d31cf",
+   "carried_by": [
+    "P-01",
+    "P-07",
+    "§3.4"
+   ]
+  },
+  {
+   "id": "OD-PKG-04",
+   "topic": "deploy adapter ownership",
+   "decision": "A",
+   "decided": "2026-12-12",
+   "decided_against_revision": "5ecef9616329e447be98171f808667e3cbf3c817d18d9f9a3af5ae981c6d31cf",
+   "carried_by": [
+    "P-04",
+    "P-05",
+    "P-06",
+    "§3.3"
+   ]
+  },
+  {
+   "id": "OD-PKG-05",
+   "topic": "config diagnostic severity",
+   "decision": "A",
+   "decided": "2026-12-12",
+   "decided_against_revision": "5ecef9616329e447be98171f808667e3cbf3c817d18d9f9a3af5ae981c6d31cf",
+   "carried_by": [
+    "P-13",
+    "§3.6"
+   ]
+  },
+  {
+   "id": "OD-PKG-07",
+   "topic": "tarball ships built or source",
+   "decision": "A",
+   "decided": "2026-12-12",
+   "decided_against_revision": "5ecef9616329e447be98171f808667e3cbf3c817d18d9f9a3af5ae981c6d31cf",
+   "carried_by": [
+    "P-01",
+    "P-03",
+    "P-05",
+    "P-06",
+    "§3.1"
+   ]
+  }
+ ],
+ "conditional_approval": {
+  "revision": "c84469dd...",
+  "approved_by": "Owner",
+  "approved_utc": "2026-12-12",
+  "condition": "OD-PKG-04 fully represented by the existing acceptance predicates",
+  "result": "one bounded gap found; material delta recorded",
+  "delta_predicates": [
+   "P-04",
+   "P-07",
+   "§2 A4",
+   "§3.3",
+   "§19 OD-PKG-04 traceability"
+  ],
+  "delta_revision_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418"
+ },
+ "owner_approval": {
+  "approved_by": "Owner",
+  "approved_utc": "2026-12-12",
+  "approved_contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+  "record": "dispatch/wp-l5-pkg-owner-approval-2026-12-12.md",
+  "record_sha256": "e234726bbdd28048b49fa8636e2a3fa06920c49792a80a0817291286053cab10",
+  "note": "Approval recorded externally; the frozen contract bytes were not modified and still carry the pre-approval status line."
+ },
+ "recorded_state": {
+  "ISSUE_5_CONTRACT": "APPROVED",
+  "ISSUE_5_IMPLEMENTATION_DISPATCH": "NOT_AUTHORIZED",
+  "GATE-L5-PKG": "NOT_EVALUATED"
+ },
+ "implementation_handoff": "reports/handoff-2026-12-12.md §G"
+}

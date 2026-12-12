@@ -1,0 +1,51 @@
+16:00:51 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+16:00:52 [content] Syncing content
+16:00:52 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/content/projects/" does not exist.
+16:00:52 [content] Synced content
+16:00:52 [types] Generated 986ms
+16:00:52 [build] output: "static"
+16:00:52 [build] mode: "static"
+16:00:52 [build] directory: /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/
+16:00:52 [build] Collecting build info...
+16:00:52 [build] ✓ Completed in 1.28s.
+16:00:52 [build] Building static entrypoints...
+16:00:53 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+16:00:55 [assets] Copying fonts (22 files)...
+16:00:55 [WARN] [vite] [lightningcss minify] 'global' is not recognized as a valid pseudo-class. Did you mean '::global' (pseudo-element) or is this a typo?
+240 |        gap: 0.5rem !important;
+241 |      }
+242 |      .list-mode :global(.post-meta) {
+    |                         ^
+243 |        margin-bottom: 0.25rem !important;
+244 |        gap: 0.25rem !important;
+16:00:56 [vite] ✓ built in 3.38s
+16:00:56 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+16:00:57 [vite] ✓ built in 895ms
+16:00:57 [build] Rearranging server assets...
+
+ generating static routes 
+16:00:57 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+16:00:57   ├─ /404.html (+100ms) 
+16:00:57   ├─ /about/index.html (+29ms) 
+16:00:57   ├─ /api/allPostMeta.json (+4ms) 
+16:00:57   ├─ /archive/index.html (+31ms) 
+16:00:57   ├─ /atom/index.html (+29ms) 
+16:00:58   ├─ /atom.xml16:00:58 [ERROR] ContentIdentityError: [FEED_DECLARED_ID_MISSING] source=content/posts/no-id.md declaredId=(absent) locale=en reason=missing_declaredId fix=add a stable "id:" frontmatter key to the post; identity never falls back to contentKey, slug, URL, or path (OUT-0342, E-R2-002 v1.1 exit 2)
+    at validateFeedIdentity (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/content-utils_XaEx0V3z.mjs:3570:9)
+    at getFeedIdentitiesForPosts (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/content-utils_XaEx0V3z.mjs:3645:20)
+    at Module.GET (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/atom_hE8uFEAC.mjs:14:25)
+    at async renderEndpoint (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/parse_CLyoBYwy.mjs:2893:17)
+    at async handlePages (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/server_D_fHgKRK.mjs:3985:15)
+    at async callMiddleware (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/server_D_fHgKRK.mjs:4871:9)
+    at async handleMiddleware (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/server_D_fHgKRK.mjs:5004:18)
+    at async render (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/prerender-entry.DWvuZrQV.mjs:534:15)
+    at async BuildApp.render (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/prerender-entry.DWvuZrQV.mjs:852:69)
+    at async collectPrerenderMetadata.staticImages (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/node_modules/.pnpm/astro@7.4.14_@astrojs+markdown-remark@7.4.0_@types+node@26.6.12_jiti@2.7.0_stylus@0.64.0_yaml@2.9.1/node_modules/astro/dist/core/app/prerender.js:53:20)
+16:00:58 [ERROR] [build] Caught error rendering /atom.xml: ContentIdentityError: [FEED_DECLARED_ID_MISSING] source=content/posts/no-id.md declaredId=(absent) locale=en reason=missing_declaredId fix=add a stable "id:" frontmatter key to the post; identity never falls back to contentKey, slug, URL, or path (OUT-0342, E-R2-002 v1.1 exit 2)
+[FEED_DECLARED_ID_MISSING] source=content/posts/no-id.md declaredId=(absent) locale=en reason=missing_declaredId fix=add a stable "id:" frontmatter key to the post; identity never falls back to contentKey, slug, URL, or path (OUT-0342, E-R2-002 v1.1 exit 2)
+  Stack trace:
+    at validateFeedIdentity (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/content-utils_XaEx0V3z.mjs:3570:9)
+    at Module.GET (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/atom_hE8uFEAC.mjs:14:25)
+    at async handlePages (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/server_D_fHgKRK.mjs:3985:15)
+    at async handleMiddleware (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/chunks/server_D_fHgKRK.mjs:5004:18)
+    at async BuildApp.render (file:///home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/dist/.prerender/prerender-entry.DWvuZrQV.mjs:852:69)

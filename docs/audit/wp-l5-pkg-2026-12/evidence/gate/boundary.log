@@ -1,0 +1,20 @@
+$ node --test scripts/package-boundary.test.mjs
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+✔ P-01/P-02/P-04: published manifest matches suntory-theme contract (2.799815ms)
+✔ P-01: npm pack inventory excludes starter and dev-only trees (4629.088638ms)
+✔ P-02 negative: legacy ./integration export is rejected (1.707534ms)
+✔ P-03 RETROSPECTIVE_REGRESSION: postinstall marker is rejected (0.500656ms)
+✔ P-04 negative: deploy adapter in dependencies fails audit (0.544249ms)
+✔ P-04 negative: vendored adapter path in tarball fails inventory audit (0.440689ms)
+✔ P-04 negative: deploy adapter in optionalDependencies fails audit (0.333733ms)
+✔ P-04 negative: deploy adapter in bundledDependencies fails audit (0.201979ms)
+✔ P-04 negative: deploy adapter in bundleDependencies fails audit (0.256458ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4784.194526

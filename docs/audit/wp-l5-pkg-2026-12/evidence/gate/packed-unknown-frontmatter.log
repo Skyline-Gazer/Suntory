@@ -1,0 +1,16 @@
+16:00:23 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+16:00:24 [content] Syncing content
+16:00:24 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/content/projects/" does not exist.
+[InvalidContentEntryDataError] posts → unknown data does not match collection schema.
+
+  ****: Unrecognized key: "unknownField"
+
+  Hint:
+    See https://docs.astro.build/en/guides/content-collections/ for more information on content schemas.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/invalid-content-entry-data-error/
+  Location:
+    /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/content/posts/unknown.md:0:0
+  Stack trace:
+    at getEntryData (/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/node_modules/.pnpm/astro@7.4.14_@astrojs+markdown-remark@7.4.0_@types+node@26.6.12_jiti@2.7.0_stylus@0.64.0_yaml@2.9.1/node_modules/astro/dist/content/utils.js:83:15)
+    at async eval (/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/node_modules/.pnpm/astro@7.4.14_@astrojs+markdown-remark@7.4.0_@types+node@26.6.12_jiti@2.7.0_stylus@0.64.0_yaml@2.9.1/node_modules/astro/dist/content/loaders/glob.js:231:6)

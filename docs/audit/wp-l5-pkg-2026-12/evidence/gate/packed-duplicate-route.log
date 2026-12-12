@@ -1,0 +1,14 @@
+16:00:26 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+16:00:27 [content] Syncing content
+16:00:27 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/content/projects/" does not exist.
+[DuplicateContentEntrySlugError] posts contains multiple entries with the same slug: `collision`. Slugs must be unique.
+
+Entries: 
+- content/posts/first.md
+- content/posts/second.md
+  Error reference:
+    https://docs.astro.build/en/reference/errors/duplicate-content-entry-slug-error/
+  Location:
+    /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/node_modules/.pnpm/astro@7.4.14_@astrojs+markdown-remark@7.4.0_@types+node@26.6.12_jiti@2.7.0_stylus@0.64.0_yaml@2.9.1/node_modules/astro/dist/content/loaders/glob.js:123:14
+  Stack trace:
+    at syncData (/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/pnpm/node_modules/.pnpm/astro@7.4.14_@astrojs+markdown-remark@7.4.0_@types+node@26.6.12_jiti@2.7.0_stylus@0.64.0_yaml@2.9.1/node_modules/astro/dist/content/loaders/glob.js:123:14)

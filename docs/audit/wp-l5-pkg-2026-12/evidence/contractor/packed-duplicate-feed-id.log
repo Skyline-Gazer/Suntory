@@ -1,0 +1,51 @@
+14:13:17 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+14:13:18 [content] Syncing content
+14:13:18 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/content/projects/" does not exist.
+14:13:18 [content] Synced content
+14:13:18 [types] Generated 966ms
+14:13:18 [build] output: "static"
+14:13:18 [build] mode: "static"
+14:13:18 [build] directory: /home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/
+14:13:18 [build] Collecting build info...
+14:13:18 [build] ✓ Completed in 1.25s.
+14:13:18 [build] Building static entrypoints...
+14:13:19 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+14:13:21 [assets] Copying fonts (22 files)...
+14:13:21 [WARN] [vite] [lightningcss minify] 'global' is not recognized as a valid pseudo-class. Did you mean '::global' (pseudo-element) or is this a typo?
+240 |        gap: 0.5rem !important;
+241 |      }
+242 |      .list-mode :global(.post-meta) {
+    |                         ^
+243 |        margin-bottom: 0.25rem !important;
+244 |        gap: 0.25rem !important;
+14:13:22 [vite] ✓ built in 3.44s
+14:13:22 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+14:13:23 [vite] ✓ built in 770ms
+14:13:23 [build] Rearranging server assets...
+
+ generating static routes 
+14:13:24 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+14:13:24   ├─ /404.html (+99ms) 
+14:13:24   ├─ /about/index.html (+26ms) 
+14:13:24   ├─ /api/allPostMeta.json (+3ms) 
+14:13:24   ├─ /archive/index.html (+27ms) 
+14:13:24   ├─ /atom/index.html (+22ms) 
+14:13:24   ├─ /atom.xml14:13:24 [ERROR] ContentIdentityError: [FEED_URN_COLLISION] urn=urn:post:Collision:en entries=content/posts/first.md, content/posts/second.md fix=make feed identities unique per locale; both source paths are named (OUT-0414, E-R2-002 v1.1 exit 5)
+    at getFeedIdentitiesForPosts (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/chunks/content-utils_DfLwVwlb.mjs:3648:31)
+    at Module.GET (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/chunks/atom_Pxw9bqAO.mjs:14:25)
+    at async renderEndpoint (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/chunks/parse_CLyoBYwy.mjs:2893:17)
+    at async handlePages (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/chunks/server_CKaLHfeI.mjs:3985:15)
+    at async callMiddleware (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/chunks/server_CKaLHfeI.mjs:4871:9)
+    at async handleMiddleware (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/chunks/server_CKaLHfeI.mjs:5004:18)
+    at async render (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/prerender-entry.EKiYuNKe.mjs:534:15)
+    at async BuildApp.render (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/prerender-entry.EKiYuNKe.mjs:852:69)
+    at async collectPrerenderMetadata.staticImages (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/node_modules/.pnpm/astro@7.4.14_@astrojs+markdown-remark@7.4.0_@types+node@26.6.12_jiti@2.7.0_stylus@0.64.0_yaml@2.9.1/node_modules/astro/dist/core/app/prerender.js:53:20)
+    at async collectPrerenderMetadata (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/node_modules/.pnpm/@astrojs+runtime@0.1.4/node_modules/@astrojs/runtime/dist/internal/core/render-scope/collect.js:34:16)
+14:13:24 [ERROR] [build] Caught error rendering /atom.xml: ContentIdentityError: [FEED_URN_COLLISION] urn=urn:post:Collision:en entries=content/posts/first.md, content/posts/second.md fix=make feed identities unique per locale; both source paths are named (OUT-0414, E-R2-002 v1.1 exit 5)
+[FEED_URN_COLLISION] urn=urn:post:Collision:en entries=content/posts/first.md, content/posts/second.md fix=make feed identities unique per locale; both source paths are named (OUT-0414, E-R2-002 v1.1 exit 5)
+  Stack trace:
+    at getFeedIdentitiesForPosts (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/chunks/content-utils_DfLwVwlb.mjs:3648:31)
+    at async renderEndpoint (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/chunks/parse_CLyoBYwy.mjs:2893:17)
+    at async callMiddleware (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/chunks/server_CKaLHfeI.mjs:4871:9)
+    at async render (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/dist/.prerender/prerender-entry.EKiYuNKe.mjs:534:15)
+    at async collectPrerenderMetadata.staticImages (file:///home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm/node_modules/.pnpm/astro@7.4.14_@astrojs+markdown-remark@7.4.0_@types+node@26.6.12_jiti@2.7.0_stylus@0.64.0_yaml@2.9.1/node_modules/astro/dist/core/app/prerender.js:53:20)

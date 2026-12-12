@@ -1,0 +1,21 @@
+$ astro check
+14:12:27 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+14:12:29 [content] Syncing content
+14:12:29 [content] Synced content
+14:12:29 [types] Generated 1.24s
+14:12:29 [check] Getting diagnostics for Astro files in /home/ian/workspace/suntory-worktrees/l5-pkg...
+[96msrc/collections.ts[0m:[93m127[0m:[93m16[0m - [93mwarning[0m[90m ts(6385): [0m'ZodIssueCode' is deprecated.
+
+[7m127[0m        code: z.ZodIssueCode.custom,
+[7m   [0m [93m               ~~~~~~~~~~~~[0m
+
+[96msrc/components/layout/PostMeta.astro[0m:[93m55[0m:[93m2[0m - [93mwarning[0m[90m ts(6133): [0m'password' is declared but its value is never read.
+
+[7m55[0m  password,
+[7m  [0m [93m ~~~~~~~~[0m
+
+Result (248 files): 
+- 0 errors
+- 0 warnings
+- 2 hints
+

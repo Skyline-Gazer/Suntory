@@ -1,0 +1,152 @@
++ fixture=/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm
++ rm -rf /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm
++ mkdir /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm
++ cp -a starter/. /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm/
++ cd /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm
++ node -e 'const fs=require("node:fs");const p=require("./package.json"); delete p.dependencies["suntory-theme"]; fs.writeFileSync("package.json",JSON.stringify(p,null,2));'
++ test '!' -e node_modules
++ test '!' -e dist
++ test npm = npm
++ npm install --prefer-offline --no-audit --registry https://registry.npmjs.org /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/suntory-theme-6.17.0.tgz
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @astrojs/mdx@8.2.0
+npm warn Found: astro@7.4.14
+npm warn node_modules/astro
+npm warn   astro@"7.4.14" from the root project
+npm warn   4 more (@astrojs/svelte, suntory-theme, astro-expressive-code, @astrojs/starlight)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer astro@"^7.5.0" from @astrojs/mdx@8.2.0
+npm warn node_modules/@astrojs/mdx
+npm warn   @astrojs/mdx@"^8.1.6" from suntory-theme@6.17.0
+npm warn   node_modules/suntory-theme
+npm warn   1 more (@astrojs/starlight)
+npm warn
+npm warn Conflicting peer dependency: astro@7.5.1
+npm warn node_modules/astro
+npm warn   peer astro@"^7.5.0" from @astrojs/mdx@8.2.0
+npm warn   node_modules/@astrojs/mdx
+npm warn     @astrojs/mdx@"^8.1.6" from suntory-theme@6.17.0
+npm warn     node_modules/suntory-theme
+npm warn     1 more (@astrojs/starlight)
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 595 packages in 21s
+
+249 packages are looking for funding
+  run `npm fund` for details
++ cd /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a
++ BASE_URL=/blog/
++ /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm
+15:59:38 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+15:59:39 [content] Syncing content
+15:59:39 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm/content/projects/" does not exist.
+15:59:39 [content] Synced content
+15:59:39 [types] Generated 1.13s
+15:59:39 [build] output: "static"
+15:59:39 [build] mode: "static"
+15:59:39 [build] directory: /home/ian/workspace/l5-pkg-gate-scratch/gate/evidence-19793cd0a/npm/dist/
+15:59:39 [build] Collecting build info...
+15:59:39 [build] ✓ Completed in 1.38s.
+15:59:39 [build] Building static entrypoints...
+15:59:40 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+15:59:46 [assets] Copying fonts (22 files)...
+15:59:48 [WARN] [vite] [lightningcss minify] 'global' is not recognized as a valid pseudo-class. Did you mean '::global' (pseudo-element) or is this a typo?
+240 |        gap: 0.5rem !important;
+241 |      }
+242 |      .list-mode :global(.post-meta) {
+    |                         ^
+243 |        margin-bottom: 0.25rem !important;
+244 |        gap: 0.25rem !important;
+15:59:49 [vite] ✓ built in 9.52s
+15:59:49 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+15:59:50 [vite] ✓ built in 804ms
+15:59:50 [build] Rearranging server assets...
+
+ generating static routes 
+15:59:50 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+15:59:50   ├─ /404.html (+108ms) 
+15:59:51   ├─ /about/index.html (+25ms) 
+15:59:51   ├─ /api/allPostMeta.json (+3ms) 
+15:59:51   ├─ /archive/index.html (+25ms) 
+15:59:51   ├─ /atom/index.html (+22ms) 
+15:59:51   ├─ /atom.xml (+43ms) 
+15:59:51   ├─ /bangumi/index.html (+7ms) 
+15:59:51   ├─ /bilibili/index.html (+4ms) 
+15:59:51   ├─ /booknav/index.html (+3ms) (file not created, response body was empty)
+15:59:51   ├─ /categories/index.html (+20ms) 
+15:59:51   ├─ /friends/index.html (+22ms) 
+15:59:51   ├─ /guestbook/index.html (+31ms) 
+15:59:51   ├─ /llms-full.txt (+3ms) 
+15:59:51   ├─ /llms.txt (+2ms) 
+15:59:51   ├─ /myanimelist/index.html (+4ms) 
+15:59:51   ├─ /og/hello.png
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "assets/images/avatar.avif"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "assets/images/avatar.avif", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Path rejected or not found inside src/ or public/[0m
+
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "/favicon/firefly-32.png"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "/favicon/firefly-32.png", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Path rejected or not found inside src/ or public/[0m
+takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+119ms) 
+15:59:51   ├─ /posts/hello.md (+6ms) 
+15:59:51   ├─ /posts/hello/index.html (+30ms) 
+15:59:51   ├─ /projects/index.html15:59:51 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+ (+20ms) 
+15:59:51   ├─ /robots.txt (+2ms) 
+15:59:51   ├─ /rss/index.html (+18ms) 
+15:59:51   ├─ /rss.xml (+48ms) 
+15:59:51   ├─ /search/index.html (+20ms) 
+15:59:51   ├─ /series/index.html (+17ms) 
+15:59:51   ├─ /sponsor/index.html (+3ms) (file not created, response body was empty)
+15:59:51   ├─ /tags/index.html (+22ms) 
+15:59:51   ├─ /vndb/index.html (+4ms) (file not created, response body was empty)
+15:59:51   ├─ /index.html (+32ms) 
+15:59:51 ✓ Completed in 1.22s.
+
+ generating optimized images 
+15:59:51 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+15:59:51 [vite] ✓ built in 64ms
+15:59:52   ▶ /_astro/avatar.CaMjg2EZ_1bLewQ.webp (before: 0kB, after: 0kB) (+459ms) (1/24)
+15:59:52   ▶ /_astro/m2.Ed5-wKHT_HCbdN.webp (before: 0kB, after: 1kB) (+459ms) (2/24)
+15:59:52   ▶ /_astro/m3.F1OhiEz9_ZBBqgL.webp (before: 0kB, after: 1kB) (+459ms) (3/24)
+15:59:52   ▶ /_astro/m4.CkrVWhl1_ZWInX2.webp (before: 0kB, after: 1kB) (+459ms) (4/24)
+15:59:52   ▶ /_astro/m1.DdPEuu_J_2jge8o.webp (before: 0kB, after: 1kB) (+459ms) (5/24)
+15:59:52   ▶ /_astro/m5.DGiA96Bu_sCm5t.webp (before: 0kB, after: 1kB) (+783ms) (6/24)
+15:59:52   ▶ /_astro/avatar.CaMjg2EZ_2wxema.webp (before: 0kB, after: 1kB) (+325ms) (7/24)
+15:59:52   ▶ /_astro/d1.EdU5cJqp_2ccp49.webp (before: 0kB, after: 1kB) (+784ms) (8/24)
+15:59:52   ▶ /_astro/m6.C53VJT5t_26jrTW.webp (before: 0kB, after: 1kB) (+784ms) (9/24)
+15:59:52   ▶ /_astro/m2.Ed5-wKHT_25OPz0.webp (before: 0kB, after: 2kB) (+325ms) (10/24)
+15:59:52   ▶ /_astro/m3.F1OhiEz9_ZnM1Tv.webp (before: 0kB, after: 1kB) (+664ms) (11/24)
+15:59:52   ▶ /_astro/m1.DdPEuu_J_2x5CuE.webp (before: 0kB, after: 1kB) (+665ms) (12/24)
+15:59:52   ▶ /_astro/m4.CkrVWhl1_Z1PVswT.webp (before: 0kB, after: 1kB) (+665ms) (13/24)
+15:59:52   ▶ /_astro/m5.DGiA96Bu_Zlz9SJ.webp (before: 0kB, after: 2kB) (+341ms) (14/24)
+15:59:52   ▶ /_astro/firefly-light.DZ-mS7Sc_1enkqU.webp (before: 3kB, after: 0kB) (+340ms) (15/24)
+15:59:52   ▶ /_astro/firefly-dark.b7MsfgPt_1Jrkr8.webp (before: 4kB, after: 0kB) (+21ms) (16/24)
+15:59:52   ▶ /_astro/firefly-light.DZ-mS7Sc_Z1viqJr.webp (before: 3kB, after: 1kB) (+21ms) (17/24)
+15:59:52   ▶ /_astro/firefly-dark.b7MsfgPt_ZRbzC9.webp (before: 4kB, after: 1kB) (+36ms) (18/24)
+15:59:52   ▶ /_astro/d1.EdU5cJqp_Z1fAWrQ.webp (before: 0kB, after: 3kB) (+398ms) (19/24)
+15:59:52   ▶ /_astro/firefly-light.DZ-mS7Sc_10NTpM.webp (before: 3kB, after: 2kB) (+39ms) (20/24)
+15:59:52   ▶ /_astro/firefly-dark.b7MsfgPt_Z2d4yrS.webp (before: 4kB, after: 2kB) (+19ms) (21/24)
+15:59:52   ▶ /_astro/m6.C53VJT5t_Z1v1eid.webp (before: 0kB, after: 1kB) (+431ms) (22/24)
+15:59:52   ▶ /_astro/d2.BYsVngrm_Z21SdnL.webp (before: 0kB, after: 1kB) (+463ms) (23/24)
+15:59:53   ▶ /_astro/d2.BYsVngrm_1Lafrj.webp (before: 0kB, after: 3kB) (+369ms) (24/24)
+15:59:53 ✓ Completed in 1.62s.
+
+15:59:53 [build] ✓ Completed in 13.43s.
+15:59:53 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0
+15:59:53 [@astrojs/sitemap] `sitemap-index.xml` created at `npm/dist`
+15:59:53 [build] 20 page(s) built in 14.93s
+15:59:53 [build] Complete!

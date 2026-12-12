@@ -1,0 +1,42 @@
+$ playwright test
+[WebServer] $ astro preview --host 127.0.0.1 --port 4336
+[WebServer] (node:3958111) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 31 tests using 1 worker
+
+(node:3958219) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 src/components/features/Accessibility.spec.ts:86:2 › accessibility baseline › desktop landmarks, headings, accessible names, and light/dark contrast (3.7s)
+  ✓   2 src/components/features/Accessibility.spec.ts:138:2 › accessibility baseline › RH-28: skip-to-main link is the first Tab stop and jumps to <main> (2.2s)
+  ✓   3 src/components/features/Accessibility.spec.ts:185:2 › accessibility baseline › keyboard Tab navigation moves focus across navbar controls without trapping (3.1s)
+  ✓   4 src/components/features/Accessibility.spec.ts:227:2 › accessibility baseline › mobile 390x844 viewport avoids horizontal overflow and exposes accessible menu toggle (1.4s)
+  ✓   5 src/components/features/Accessibility.spec.ts:258:2 › accessibility baseline › prefers-reduced-motion media mode keeps content readable and settled (1.7s)
+  ✓   6 src/components/features/CodeGroupManager.spec.ts:5:1 › compact tabs maintain one keyboard stop and hide only inactive panels (2.8s)
+  ✓   7 src/components/features/CodeGroupManager.spec.ts:28:1 › rich tabs keep explanatory text and highlighted code in the same panel (2.4s)
+  ✓   8 src/components/features/CodeGroupManager.spec.ts:50:1 › fence labels resolve emoji and npm2yarn generates four highlighted commands (2.2s)
+  ✓   9 src/components/features/CodeGroupManager.spec.ts:80:1 › sync and local persistence survive reload and in-app navigation (6.1s)
+  ✓  10 src/components/features/CodeGroupManager.spec.ts:136:1 › vertical tabs fit narrow screens and keep vertical keyboard navigation (1.9s)
+  ✓  11 src/components/features/CodeGroupManager.spec.ts:157:1 › all code panels remain readable without JavaScript and in print (4.2s)
+  ✓  12 src/components/features/CodeGroupManager.spec.ts:177:1 › tabs follow Firefly's theme hue in light and dark mode (2.7s)
+  ✓  13 src/components/features/CodeGroupManager.spec.ts:215:1 › horizontal arrow navigation follows RTL direction (1.7s)
+  ✓  14 src/components/features/CoreJourneys.spec.ts:5:2 › core reader journeys › fails when the required archive navigation link is removed (594ms)
+  ✓  15 src/components/features/CoreJourneys.spec.ts:18:2 › core reader journeys › home pagination and post -> archive -> tags -> categories -> about navigation (7.3s)
+  ✓  16 src/components/features/CoreJourneys.spec.ts:70:2 › core reader journeys › missing route returns 404 and offers a real home link (1.5s)
+  ✓  17 src/components/features/CoreJourneys.spec.ts:78:2 › core reader journeys › theme toggle switches light and dark modes and persists across navigation and reload (3.2s)
+  ✓  18 src/components/features/CoreJourneys.spec.ts:134:2 › core reader journeys › production Pagefind search returns real indexed hits with zero mocked results (1.5s)
+  ✓  19 src/components/features/DisabledBurden.spec.ts:36:2 › baseline disabled-burden contract (F-44 & F-71) › baseline build emits zero third-party comment or analytics requests across core routes (5.4s)
+  ✓  20 src/components/features/DisabledBurden.spec.ts:79:2 › baseline disabled-burden contract (F-44 & F-71) › negative detector catches injected third-party analytics and comment requests (935ms)
+  ✓  21 src/components/features/DisabledBurden.spec.ts:117:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › post-trim default build carries zero decorative feature output (4.3s)
+  ✓  22 src/components/features/DisabledBurden.spec.ts:175:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › scrubbed demo credentials never appear in served pages (SEC-R11-08d) (2.1s)
+  ✓  23 src/components/features/DisabledBurden.spec.ts:186:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › zero localStorage panel writes on load (866ms)
+  ✓  24 src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /booknav/ is not emitted (true 404) (346ms)
+  ✓  25 src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /sponsor/ is not emitted (true 404) (308ms)
+  ✓  26 src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /vndb/ is not emitted (true 404) (328ms)
+  ✓  27 src/components/features/PublicationSurfaces.spec.ts:65:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › draft/private fixture emits zero built routes, feeds, llms, allPostMeta, sitemap, OG, Pagefind (17ms)
+  ✓  28 src/components/features/PublicationSurfaces.spec.ts:93:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › noindex fixture renders with robots meta but is absent from sitemap/RSS/Atom/llms/allPostMeta/Pagefind (466ms)
+  ✓  29 src/components/features/PublicationSurfaces.spec.ts:124:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › unlisted fixture renders HTTP 200 at direct URL with zero entries in listings/feeds/indexes (1.9s)
+  ✓  30 src/components/features/PublicationSurfaces.spec.ts:172:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › legacy encrypted-demo route returns 404 (negative control) (38ms)
+  ✓  31 src/components/features/PublicationSurfaces.spec.ts:182:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › public control post keeps full entries on every surface (negative control) (1.9s)
+
+  31 passed (1.3m)

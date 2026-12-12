@@ -1,0 +1,536 @@
+{
+  "work_package": "WP-L5-PKG",
+  "gate": "GATE-L5-PKG",
+  "contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+  "baseline": {
+    "commit": "9c37b6258ca350638e06474e722e28f36b4157af",
+    "tree": "f48fefab99fc55d182f12afed500eda28428445d"
+  },
+  "candidate": {
+    "commit": "19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91",
+    "tree": "8f2cd208fe7dc60654cc6ee61c403b023862a6de",
+    "remote": "canonical",
+    "ref": "refs/heads/l5-pkg",
+    "remote_commit": "19793cd0ada19a8b1e9d1aae8ef9b3fe8f618b91",
+    "pull_request": "https://github.com/Skyline-Gazer/Suntory/pull/127",
+    "base": "dev"
+  },
+  "artifact": {
+    "path": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/suntory-theme-6.17.0.tgz",
+    "sha256": "5f6eb8b7171addf63bca02d9f39ea02db0b15f316eb156146793fbc7a1881528",
+    "inventory": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pack.json",
+    "installed_byte_identity": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/artifacts.log",
+    "metadata_images": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/metadata-images.log",
+    "verified_member_count": 301
+  },
+  "evidence_root": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a",
+  "evidence_shell": {
+    "scratch": "/home/ian/workspace/l5-pkg-scratch/codex",
+    "evidence": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a",
+    "repo": "/home/ian/workspace/suntory-worktrees/l5-pkg"
+  },
+  "checks": {
+    "repo-build": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/repo-build.log"
+    },
+    "frozen-workflow": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/frozen-workflow.log"
+    },
+    "code-groups": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/code-groups.log"
+    },
+    "check": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/check.log"
+    },
+    "type-check": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/type-check.log"
+    },
+    "biome": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/biome.log"
+    },
+    "links": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/links.log"
+    },
+    "link-fixtures": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/link-fixtures.log"
+    },
+    "security": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/security.log"
+    },
+    "controls": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/controls.log"
+    },
+    "npm-upgrade": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm-upgrade.log"
+    },
+    "pnpm-upgrade": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm-upgrade.log"
+    },
+    "content-root": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/content-root.log"
+    },
+    "adapter-build": {
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/adapter-build.log"
+    }
+  },
+  "predicates": [
+    {
+      "id": "P-01",
+      "fixture": "Actual candidate tarball and inventory mutations",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "301 package members, required built entries, schema, declarations, metadata and authored runtime sources present",
+        "command": [
+          "bash \"$scratch/verify-candidate.sh\" \"$evidence\"",
+          "python3 \"$evidence/artifacts.py\" \"$evidence\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pack.json",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/boundary.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "npm pack omitted an injected starter, docs, scripts, environment file, gallery asset and source test",
+        "command": "python3 \"$evidence/artifacts.py\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-02",
+      "fixture": "Installed Astro starter and an export matrix route",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Integration, layout, Footer, CSS, built collections, schema, projection, CLI and metadata were evaluated from the installed artifact",
+        "command": [
+          "python3 \"$evidence/controls.py\" \"$evidence\"",
+          "node --input-type=module -e 'await import(\"suntory-theme/bin/cli.mjs\")'",
+          "node --input-type=module -e 'await import(\"suntory-theme/package.json\",{with:{type:\"json\"}})'"
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/controls.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-positive.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/cli-export.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/metadata-export.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Internal schema path and both legacy exports were refused with ERR_PACKAGE_PATH_NOT_EXPORTED",
+        "command": "python3 \"$evidence/controls.py\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/controls.log"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "P-03",
+      "fixture": "Packed manifest, installer logs, bad lifecycle manifest",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "No theme install-phase script executed or was declared. Prepack ran for tarball creation.",
+        "command": "bash \"$scratch/verify-candidate.sh\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pack.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/boundary.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Postinstall added to a fixture manifest was rejected by the actual audit",
+        "command": "pnpm test:package-boundary",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/boundary.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-04",
+      "fixture": "Tarball manifest and inventory, repository lockfile, optional tool and consumer adapter builds",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Identical frozen resolutions in both lockfile documents. Core peers came from the starter and no adapter came from the theme. A consumer-owned Cloudflare adapter built separately.",
+        "command": [
+          "node \"$evidence/lock-audit.mjs\"",
+          "npm install --prefer-offline --no-audit --registry https://registry.npmjs.org \"$evidence/suntory-theme-6.17.0.tgz\"",
+          "npm run build"
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/lock-audit.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/adapter-install.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/adapter-build.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/sharp-tree.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/typescript-tree.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": [
+        {
+          "observation": "Adapter in dependencies, optionalDependencies, bundling fields or vendored paths was rejected",
+          "command": "pnpm test:package-boundary",
+          "output": [
+            "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/boundary.log"
+          ],
+          "exit_code": 0
+        },
+        {
+          "observation": "With the optional checker absent, declining its installation produced Astro\u2019s actionable diagnostic instead of a crash",
+          "command": "printf 'n\\n' | ./node_modules/.bin/astro check",
+          "output": [
+            "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/optional-check.log"
+          ],
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "id": "P-05",
+      "fixture": "Clean npm starter outside the workspace and without a deployment adapter",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Official-registry install and base-path build succeeded. Installed bytes matched the tarball.",
+        "command": [
+          "bash \"$scratch/verify-candidate.sh\" \"$evidence\"",
+          "python3 \"$evidence/artifacts.py\" \"$evidence\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Source-link substitution was rejected by the installed-artifact check",
+        "command": "python3 \"$evidence/identity-controls.py\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/identity-controls.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-06",
+      "fixture": "Clean pnpm starter outside the workspace and without a deployment adapter",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Official-registry install and base-path build succeeded. The pnpm store path was inside the isolated site and the package bytes matched.",
+        "command": [
+          "bash \"$scratch/verify-candidate.sh\" \"$evidence\"",
+          "python3 \"$evidence/artifacts.py\" \"$evidence\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Source-link substitution was rejected by the installed-artifact check",
+        "command": "python3 \"$evidence/identity-controls.py\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/identity-controls.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-07",
+      "fixture": "In-repository starter copied into both clean sites",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Starter built through the exports and documents consumer adapter configuration. The independent adapter build succeeded.",
+        "command": [
+          "bash \"$scratch/verify-candidate.sh\" \"$evidence\"",
+          "python3 \"$evidence/controls.py\" \"$evidence\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-positive.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/adapter-build.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": [
+        {
+          "observation": "Undeclared deep import was refused",
+          "command": "python3 \"$evidence/controls.py\" \"$evidence\"",
+          "output": [
+            "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/controls.log"
+          ],
+          "exit_code": 1
+        },
+        {
+          "observation": "An edit under the installed node_modules package was detected",
+          "command": "python3 \"$evidence/identity-controls.py\" \"$evidence\"",
+          "output": [
+            "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/identity-controls.log"
+          ],
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "id": "P-08",
+      "fixture": "User-owned content, config, data and public paths plus a bundle collision",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Upgrade left author files and git status identical with both managers. Positive bundle copied one attachment.",
+        "command": [
+          "python3 \"$evidence/upgrade.py\" \"$evidence\" npm",
+          "python3 \"$evidence/upgrade.py\" \"$evidence\" pnpm",
+          "python3 \"$evidence/controls.py\" \"$evidence\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm-upgrade.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm-upgrade.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm-user-tree-upgrade.json",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm-user-tree-upgrade.status",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-positive.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Attachment collision failed with ATTACHMENT_OUTPUT_COLLISION and the rendered file kept its generated contents",
+        "command": "python3 \"$evidence/controls.py\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-attachment-collision.log"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "P-09",
+      "fixture": "Isolated npm and pnpm sites, synthetic predecessor version 6.16.99, actual 6.17.0 candidate",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Version transitions and file inventories matched at predecessor, upgrade and rollback with both managers",
+        "command": [
+          "python3 \"$evidence/upgrade.py\" \"$evidence\" npm",
+          "python3 \"$evidence/upgrade.py\" \"$evidence\" pnpm"
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm-user-tree-previous.json",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm-user-tree-previous.status",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm-user-tree-upgrade.json",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm-user-tree-upgrade.status",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm-user-tree-rollback.json",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm-user-tree-rollback.status",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm-user-tree-previous.json",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm-user-tree-previous.status",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm-user-tree-upgrade.json",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm-user-tree-upgrade.status",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm-user-tree-rollback.json",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm-user-tree-rollback.status"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Both managers\u2019 user-tree hash comparisons rejected an intentional data-file modification",
+        "command": [
+          "python3 \"$evidence/upgrade.py\" \"$evidence\" npm",
+          "python3 \"$evidence/upgrade.py\" \"$evidence\" pnpm"
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm-upgrade.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm-upgrade.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-10",
+      "fixture": "Unrelated working directory with a deliberately invalid decoy YAML file",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Both builds used Astro\u2019s --root, loaded starter config and emitted the configured locale in the Atom feed",
+        "command": [
+          "bash \"$scratch/verify-candidate.sh\" \"$evidence\"",
+          "python3 \"$evidence/controls.py\" \"$evidence\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/npm.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/pnpm.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-positive.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "An unknown field in the actual site config failed setup, while the unrelated invalid decoy did not affect the build",
+        "command": "python3 \"$evidence/controls.py\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-config-unknown.log"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "P-11",
+      "fixture": "Both consumers built at /blog/, plus live browser search",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Robots, feeds, sitemap and discovery links used /blog/. Real Pagefind search for Welcome returned /blog/posts/hello/.",
+        "command": [
+          "python3 \"$evidence/artifacts.py\" \"$evidence\"",
+          "BASE_URL=/blog/ npm run preview -- --host 127.0.0.1 --port 4367",
+          "node \"$evidence/search-check.mjs\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/artifacts.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/browser-search-final.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Root-locked sitemap URLs were rejected in each consumer",
+        "command": "python3 \"$evidence/artifacts.py\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "P-12",
+      "fixture": "Installed fixtures for every publication flag, public projection, legacy gallery and bundle containment",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Draft and private routes were absent. Noindex and unlisted routes remained direct-only for discovery. Visible control and bundle shipped, with exact en feed identity. Secret and private preview fields stayed out of the projection.",
+        "command": "python3 \"$evidence/controls.py\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/controls.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-positive.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Legacy password, gallery and escaping or missing attachment controls stopped packed builds",
+        "command": [
+          "python3 \"$evidence/controls.py\" \"$evidence\"",
+          "bash \"$evidence/containment-schema.sh\" \"$evidence\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-gallery.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-legacy-password.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-attachment-missing.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-attachment-escape.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-attachment-collision.log"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "P-13",
+      "fixture": "Installed diagnostics fixtures and exact frozen configuration baseline",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "Recognized legacyComments warned with OUT-0488 and removal guidance while build completed. Explicit empty-content mode warned and built.",
+        "command": [
+          "python3 \"$evidence/controls.py\" \"$evidence\"",
+          "bash \"$evidence/content-root.sh\" \"$evidence\"",
+          "node \"$evidence/config-tdd.mjs\" \"$evidence\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-config-removed.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/content-root-allowed.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/config-tdd.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "Unknown config or frontmatter, duplicate route or identity, missing feed ID, missing config, missing cached schema, content root or attachment all stopped the packed build",
+        "command": [
+          "python3 \"$evidence/controls.py\" \"$evidence\"",
+          "bash \"$evidence/content-root.sh\" \"$evidence\"",
+          "bash \"$evidence/containment-schema.sh\" \"$evidence\""
+        ],
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-config-unknown.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-unknown-frontmatter.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-duplicate-route.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-duplicate-feed-id.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-declared-id-missing.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-config-missing.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-schema-missing.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/content-root-missing.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/packed-attachment-missing.log"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "P-14",
+      "fixture": "Exact tarball asset inventory and a derived ledger view containing the original matching rows",
+      "contractor_result": "VERIFIED",
+      "positive": {
+        "observation": "The repository provenance checker accepted all shipped source assets. A clean exact-commit archive repacked to the identical tarball.",
+        "command": "python3 \"$evidence/artifacts.py\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/artifacts.log",
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/reproducibility.log"
+        ],
+        "exit_code": 0
+      },
+      "negative": {
+        "observation": "An added asset without a ledger row failed the same provenance checker",
+        "command": "python3 \"$evidence/artifacts.py\" \"$evidence\"",
+        "output": [
+          "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/artifacts.log"
+        ],
+        "exit_code": 1
+      }
+    }
+  ],
+  "tdd": {
+    "red_replayed": {
+      "baseline": "9c37b6258ca350638e06474e722e28f36b4157af",
+      "outputs": [
+        "/home/ian/workspace/l5-pkg-scratch/codex/manifest-red.log",
+        "/home/ian/workspace/l5-pkg-scratch/codex/candidate-a6860c9aa/inventory-red.log",
+        "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/config-tdd.log",
+        "/home/ian/workspace/l5-pkg-scratch/codex/candidate-ef668b04f/packed-schema-missing.log"
+      ],
+      "note": "The baseline rejected package identity and membership and lacked the required removed-key diagnostic. Pre-edit chronology for changes inherited from the interrupted session was unavailable."
+    },
+    "green": [
+      "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/boundary.log",
+      "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/config-tdd.log",
+      "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/controls.log"
+    ],
+    "retrospective_regression": "Install-phase scripts were already absent at baseline. The synthetic postinstall declaration was rejected by the audit.",
+    "documentation_checks": [
+      "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/links.log",
+      "/home/ian/workspace/l5-pkg-scratch/codex/candidate-19793cd0a/link-fixtures.log"
+    ]
+  },
+  "findings": [
+    "The clean consumers resolve Sharp via Astro and TypeScript via the Svelte toolchain. The theme declares these as optional peers and includes neither as a runtime dependency. The direct Astro and Svelte dependencies are starter-owned.",
+    "The rollback fixture uses a synthetic previous-version tarball, with candidate payload and a predecessor manifest version. There is no previous published Suntory tarball.",
+    "The clean npm install reported an upstream MDX peer-range warning while resolving dependencies. Both clean builds and the consumer-owned adapter build completed with their installed versions.",
+    "Local tests ran with Node v24.22.3. The GitHub runner, independent Gate Owner and integrated revision remain separate verification steps.",
+    "The two-build determinism and feed clock counters are telemetry under the existing Pre-Alpha budget check. Consult the measured output rather than treating these counters as verified determinism."
+  ],
+  "independent_acceptance": "PENDING"
+}

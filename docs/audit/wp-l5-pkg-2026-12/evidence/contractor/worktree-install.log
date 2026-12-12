@@ -1,0 +1,15 @@
+devbox-install: warning: root filesystem 94% full, 7.5 GiB free
+project      /home/ian/workspace/suntory-worktrees/l5-pkg
+package      suntory-theme
+policy key   Skyline-Gazer/Suntory
+declared     pnpm@12.23.0 (package.json#packageManager)
+lockfiles    pnpm-lock.yaml
+node_modules pnpm
+backend      pnpm
+reason       policy: gvs=disabled; native backend respected
+command      pnpm install --frozen-lockfile
+✓ Lockfile passes supply-chain policies (verified 20m ago)
+Lockfile is up to date, resolution step is skipped
+Done in 72ms using pnpm v12.23.0
+install      exit 0 in 0.7s, log /home/ian/.local/state/devbox/logs/install-l5-pkg-20261212-141220.log
+verified     node_modules backend = pnpm

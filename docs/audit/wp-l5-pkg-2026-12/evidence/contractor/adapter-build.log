@@ -1,0 +1,119 @@
+
+> suntory-starter-site@0.0.0 build
+> astro build
+
+14:12:56 [@astrojs/cloudflare] Enabling image processing with Cloudflare Images for production with the "IMAGES" Images binding.
+14:12:56 [@astrojs/cloudflare] Enabling sessions with Cloudflare KV with the "SESSION" KV binding.
+14:12:56 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+14:12:57 [vite] Re-optimizing dependencies because lockfile has changed
+14:12:58 [content] Syncing content
+14:12:58 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-scratch/codex/candidate-a6860c9aa/adapter/content/projects/" does not exist.
+14:12:58 [content] Synced content
+14:12:58 [types] Generated 2.16s
+14:12:58 [build] output: "static"
+14:12:58 [build] mode: "static"
+14:12:58 [build] directory: /home/ian/workspace/l5-pkg-scratch/codex/candidate-a6860c9aa/adapter/dist/
+14:12:58 [build] adapter: @astrojs/cloudflare
+14:12:58 [build] Collecting build info...
+14:12:58 [build] ✓ Completed in 2.69s.
+14:12:58 [build] Building static entrypoints...
+14:12:59 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+14:13:02 [assets] Copying fonts (22 files)...
+14:13:02 [WARN] [vite] [lightningcss minify] 'global' is not recognized as a valid pseudo-class. Did you mean '::global' (pseudo-element) or is this a typo?
+240 |        gap: 0.5rem !important;
+241 |      }
+242 |      .list-mode :global(.post-meta) {
+    |                         ^
+243 |        margin-bottom: 0.25rem !important;
+244 |        gap: 0.25rem !important;
+14:13:03 [vite] ✓ built in 4.07s
+14:13:03 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+14:13:04 [vite] ✓ built in 1.07s
+14:13:04 [build] Rearranging server assets...
+
+ generating static routes 
+14:13:05 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+14:13:05   ├─ /404.html (+114ms) 
+14:13:05   ├─ /about/index.html (+27ms) 
+14:13:05   ├─ /api/allPostMeta.json (+5ms) 
+14:13:05   ├─ /archive/index.html (+28ms) 
+14:13:05   ├─ /atom/index.html (+25ms) 
+14:13:05   ├─ /atom.xml (+42ms) 
+14:13:05   ├─ /bangumi/index.html (+8ms) 
+14:13:05   ├─ /bilibili/index.html (+5ms) 
+14:13:05   ├─ /booknav/index.html (+4ms) (file not created, response body was empty)
+14:13:05   ├─ /categories/index.html (+22ms) 
+14:13:05   ├─ /friends/index.html (+24ms) 
+14:13:05   ├─ /guestbook/index.html (+51ms) 
+14:13:05   ├─ /llms-full.txt (+4ms) 
+14:13:05   ├─ /llms.txt (+3ms) 
+14:13:05   ├─ /myanimelist/index.html (+4ms) 
+14:13:05   ├─ /og/hello.png
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "assets/images/avatar.avif"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "assets/images/avatar.avif", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Path rejected or not found inside src/ or public/[0m
+
+ [33m[OG Image] Warning 
+ 无法加载或处理图片 "/favicon/firefly-32.png"，可能是文件缺失、网络错误或不被支持的格式。
+ 已使用透明图片替代。
+ Failed to load or process image "/favicon/firefly-32.png", possibly missing file, network error, or unsupported format.
+ A transparent image was used instead.
+ Path rejected or not found inside src/ or public/[0m
+takumi: No font provides the family "-apple-system". Add a font named "-apple-system" to `fonts`, or correct the name.
+takumi: No font provides the family "BlinkMacSystemFont". Add a font named "BlinkMacSystemFont" to `fonts`, or correct the name.
+takumi: No font provides the family "Segoe UI". Add a font named "Segoe UI" to `fonts`, or correct the name.
+takumi: No font provides the family "Roboto". Add a font named "Roboto" to `fonts`, or correct the name.
+takumi: No font provides the family "Helvetica Neue". Add a font named "Helvetica Neue" to `fonts`, or correct the name.
+takumi: No font provides the family "Arial". Add a font named "Arial" to `fonts`, or correct the name.
+ (+134ms) 
+14:13:05   ├─ /posts/hello.md (+2ms) 
+14:13:05   ├─ /posts/hello/index.html (+36ms) 
+14:13:05   ├─ /projects/index.html14:13:05 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+ (+32ms) 
+14:13:05   ├─ /robots.txt (+3ms) 
+14:13:05   ├─ /rss/index.html (+22ms) 
+14:13:05   ├─ /rss.xml (+58ms) 
+14:13:05   ├─ /search/index.html (+27ms) 
+14:13:05   ├─ /series/index.html (+23ms) 
+14:13:05   ├─ /sponsor/index.html (+3ms) (file not created, response body was empty)
+14:13:05   ├─ /tags/index.html (+19ms) 
+14:13:06   ├─ /vndb/index.html (+4ms) (file not created, response body was empty)
+14:13:06   ├─ /index.html (+45ms) 
+14:13:06 ✓ Completed in 1.56s.
+
+ generating optimized images 
+14:13:06   ▶ /_astro/avatar.CaMjg2EZ_ZUBOdX.webp (reused cache entry) (+6ms) (1/24)
+14:13:06   ▶ /_astro/m1.DdPEuu_J_ujig4.webp (reused cache entry) (+5ms) (2/24)
+14:13:06   ▶ /_astro/m2.Ed5-wKHT_24lghW.webp (reused cache entry) (+5ms) (3/24)
+14:13:06   ▶ /_astro/m3.F1OhiEz9_2pp2qn.webp (reused cache entry) (+5ms) (4/24)
+14:13:06   ▶ /_astro/m4.CkrVWhl1_KGrLM.webp (reused cache entry) (+5ms) (5/24)
+14:13:06   ▶ /_astro/m5.DGiA96Bu_Z2cOnLY.webp (reused cache entry) (+6ms) (6/24)
+14:13:06   ▶ /_astro/m6.C53VJT5t_1pthvi.webp (reused cache entry) (+15ms) (7/24)
+14:13:06   ▶ /_astro/avatar.CaMjg2EZ_ZYxK82.webp (reused cache entry) (+11ms) (8/24)
+14:13:06   ▶ /_astro/d1.EdU5cJqp_27T2Ee.webp (reused cache entry) (+15ms) (9/24)
+14:13:06   ▶ /_astro/m1.DdPEuu_J_ZN7tG7.webp (reused cache entry) (+11ms) (10/24)
+14:13:06   ▶ /_astro/m2.Ed5-wKHT_1AKyjx.webp (reused cache entry) (+12ms) (11/24)
+14:13:06   ▶ /_astro/m3.F1OhiEz9_16Xftc.webp (reused cache entry) (+12ms) (12/24)
+14:13:06   ▶ /_astro/m4.CkrVWhl1_8nazI.webp (reused cache entry) (+12ms) (13/24)
+14:13:06   ▶ /_astro/m6.C53VJT5t_Z1fmEdX.webp (reused cache entry) (+2ms) (14/24)
+14:13:06   ▶ /_astro/m5.DGiA96Bu_ZrslEI.webp (reused cache entry) (+12ms) (15/24)
+14:13:06   ▶ /_astro/d1.EdU5cJqp_Z2qTFf2.webp (reused cache entry) (+2ms) (16/24)
+14:13:06   ▶ /_astro/d2.BYsVngrm_1qUhhR.webp (reused cache entry) (+2ms) (17/24)
+14:13:06   ▶ /_astro/firefly-light.DZ-mS7Sc_2cdTqC.webp (reused cache entry) (+2ms) (18/24)
+14:13:06   ▶ /_astro/firefly-dark.b7MsfgPt_MiLpk.webp (reused cache entry) (+1ms) (19/24)
+14:13:06   ▶ /_astro/d2.BYsVngrm_1NJjgb.webp (reused cache entry) (+2ms) (20/24)
+14:13:06   ▶ /_astro/firefly-dark.b7MsfgPt_1Jbqqt.webp (reused cache entry) (+2ms) (21/24)
+14:13:06   ▶ /_astro/firefly-light.DZ-mS7Sc_Z1RMd05.webp (reused cache entry) (+2ms) (22/24)
+14:13:06   ▶ /_astro/firefly-dark.b7MsfgPt_ZmGdCd.webp (reused cache entry) (+0ms) (23/24)
+14:13:06   ▶ /_astro/firefly-light.DZ-mS7Sc_2btTal.webp (reused cache entry) (+1ms) (24/24)
+14:13:06 ✓ Completed in 24ms.
+
+14:13:06 [build] ✓ Completed in 7.09s.
+14:13:06 [@astrojs/cloudflare] Injected immutable Cache-Control for /_astro/* into _headers.
+14:13:06 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0
+14:13:06 [@astrojs/sitemap] `sitemap-index.xml` created at `dist/client`
+14:13:06 [build] 20 page(s) built in 9.92s
+14:13:06 [build] Complete!
