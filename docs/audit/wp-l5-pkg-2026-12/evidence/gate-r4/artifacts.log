@@ -1,0 +1,18 @@
+npm 302 tarball members match installed bytes /home/ian/workspace/l5-pkg-gate-scratch/gate-r4/npm/node_modules/suntory-theme
+npm root-locked control rejected: sitemap-0.xml
+npm base path surfaces and discovery passed
+pnpm 302 tarball members match installed bytes /home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/node_modules/.pnpm/suntory-theme@file+..+suntory-theme-6.17.0.tgz_@astrojs+markdown-satteri@0.4.10_@astroj_1365191d420e93865172aca2919d2eb8/node_modules/suntory-theme
+pnpm root-locked control rejected: sitemap-0.xml
+pnpm base path surfaces and discovery passed
+npm pack excludes injected prohibited paths
+Traceback (most recent call last):
+  File "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/artifacts.py", line 60, in <module>
+    shutil.copy(repo/'scripts/check-asset-provenance.mjs',audit_root/'scripts')
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 489, in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green/npm/scripts/check-asset-provenance.mjs'

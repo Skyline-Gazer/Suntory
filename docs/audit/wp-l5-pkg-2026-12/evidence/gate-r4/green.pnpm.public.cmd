@@ -1,0 +1,1 @@
+cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green/pnpm && pnpm run build -- --force 

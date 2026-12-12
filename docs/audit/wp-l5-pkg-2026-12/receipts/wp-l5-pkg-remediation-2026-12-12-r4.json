@@ -1,0 +1,144 @@
+{
+  "work_package": "WP-L5-PKG",
+  "gate": "GATE-L5-PKG",
+  "round": 4,
+  "role": "Contractor",
+  "task": "task_20ba5c633ba8",
+  "dispatch": "ctx_e72fb4830d82",
+  "runtime": "Cursor composer-2.5 (Owner runtime switch from Codex usage limit)",
+  "issued_at_utc": "2026-12-12T12:00:00.000Z",
+  "status": "Remediation delivered for independent revalidation. HOLD remains. No acceptance, integration, publication, deployment or Stage-2 admission.",
+  "contract": "/home/ian/workspace/suntory-continuity/dispatch/wp-l5-pkg-cbe-contract.md",
+  "contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+  "delta": "/home/ian/workspace/suntory-continuity/dispatch/wp-l5-pkg-contract-delta-r2-2026-12-12.md",
+  "delta_sha256": "883ba11c691a29670e9f7b57e8622695645a12ad96f2b99000fbe5060f0099c3",
+  "delta_in_tree": "docs/wp-l5-pkg-contract-delta-r2.md",
+  "prior_receipt": "/home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-remediation-2026-12-12-r3.json",
+  "product_baseline": {
+    "commit": "9c37b6258ca350638e06474e722e28f36b4157af",
+    "tree": "f48fefab99fc55d182f12afed500eda28428445d"
+  },
+  "red": {
+    "commit": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+    "tree": "6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f"
+  },
+  "candidate": {
+    "commit": "7b216e8a431c7d76054b84134e8e5c3474acc5ff",
+    "tree": "6d1c8ecfcc19b1afa012ce2547964feed3d7faa5"
+  },
+  "pr": {
+    "baseRefName": "dev",
+    "headRefName": "l5-pkg",
+    "headRefOid": "7b216e8a431c7d76054b84134e8e5c3474acc5ff",
+    "state": "OPEN",
+    "url": "https://github.com/Skyline-Gazer/Suntory/pull/127",
+    "note": "headRefOid updated on push; was 05396d4 before contractor push"
+  },
+  "artifacts": {
+    "red": {
+      "path": "/home/ian/workspace/l5-pkg-scratch/r4/red/suntory-theme-6.17.0.tgz",
+      "sha256": "ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da",
+      "members": 301,
+      "integration_sha256": "1a9686fcc8727f5b307aefce513b64b13ad1878008a57d0c29f8b65ac832f3ce"
+    },
+    "green": {
+      "path": "/home/ian/workspace/l5-pkg-scratch/r4/green/suntory-theme-6.17.0.tgz",
+      "sha256": "015fa37e85246ffc0bd3833141202d2d9c60805e2a2cfbd7d8c481f47afd7a45",
+      "members": 302,
+      "integration_sha256": "24d2bfdc94328144e4b5e91b9a0b49dc1c16c830020605ad88a791e8f1dd5ab0"
+    }
+  },
+  "package_json_private": true,
+  "lockfile_changed": false,
+  "tdd": "HEAD acceptance tests applied to $S/baseline (git archive 05396d4 product) failed 8/40; full suite 211/211 and packed npm+pnpm assert green on 7b216e8. Prior red.valid.log and red.assert.log preserved in scratch; red.headtests.* re-run for reproducibility.",
+  "amended_items": {
+    "legacy_private_and_devPrivatePreview": {
+      "red": {
+        "repo": "cd $S/baseline && node --import tsx --test scripts/attachment-containment.test.mjs scripts/config-schema.test.mjs with HEAD test files and 05396d4 src: exit 1, 8 failing (see red.headtests.attach.log red.headtests.config.log)",
+        "packed": "python3 assert.py red.npm public plain quoted alias tagged off: exit 1 (red.npm.assert.rerun.log); legacy cases built or published instead of rejecting; no CONFIG_REMOVED_KEY for devPrivatePreview on public fixture"
+      },
+      "green": {
+        "repo": "green.headtests.log exit 0 pass 40/40",
+        "packed": "green.npm.assert.rerun.log and green.pnpm.assert.rerun.log exit 0; plain/quoted/alias/tagged/off exit 1 with diagnostics and zero output bytes"
+      }
+    },
+    "visibility_canonical_source": {
+      "red": "attachment-containment test 'attachment visibility follows YAML mappings…' and 'Astro resolves a merged draft even when the config YAML parser misses it' failed on baseline+HEAD tests (red.headtests.attach.log)",
+      "green": "same tests pass on HEAD (green.headtests.log)"
+    },
+    "attachment_route_identity": {
+      "red": "'localized attachments follow their respective page paths' and 'only supported bundle indexes publish to the resolved route slug' failed on baseline (red.headtests.attach.log); packed red.npm public: group/chapter and local relative links false, posts/zh-cn prefix present (red.npm.assert.rerun.log)",
+      "green": "packed green public: page-relative note.bin resolves for group/chapter, local, default/nested; no posts/zh-cn prefix (green.npm.assert.rerun.log)"
+    },
+    "markdown_bundle_classification": {
+      "red": "packed red.npm public: markdown absent false (orphan mdtest bytes under wrong paths); repo test only supported bundle indexes failed",
+      "green": "packed green: markdown absent true; .markdown bundle publishes nothing"
+    },
+    "private_false": {
+      "red": "packed red.npm off: build exit 0, published instead of diagnostic (red.npm.assert.rerun.log)",
+      "green": "packed green off: exit 1, diagnostic and no output bytes"
+    }
+  },
+  "predicates": {
+    "P-12": {
+      "red": "red.headtests.* and red.npm.assert.* as above",
+      "fix": "Remove article private and devPrivatePreview; legacy private fail-closed; canonical post-visibility for attachments; route slug alignment; index.md/mdx-only bundles; see commit 7b216e8",
+      "green": "assert.py green npm+pnpm all cases; extra.sh stale-output npm+pnpm; npm.draft/pnpm draft dev preview retained"
+    },
+    "P-13": {
+      "red": "devPrivatePreview test failed on baseline (no CONFIG_REMOVED_KEY warning)",
+      "fix": "Recognized removed-key warning, no runtime effect",
+      "green": "config-schema test passes; public packed build log contains CONFIG_REMOVED_KEY devPrivatePreview draft migration text"
+    }
+  },
+  "suite": {
+    "node": {
+      "tests": 211,
+      "pass": 211,
+      "fail": 0,
+      "command": "final.suite.cmd",
+      "output": "/home/ian/workspace/l5-pkg-scratch/r4/final.suite.log",
+      "exit": 0
+    },
+    "browser": {
+      "passed": 31,
+      "command": "pnpm test:code-groups",
+      "output": "/home/ian/workspace/l5-pkg-scratch/r4/final.browser.log",
+      "exit": 0
+    }
+  },
+  "checks": {
+    "build": { "exit": 0, "output": "/home/ian/workspace/l5-pkg-scratch/r4/final.build.log" },
+    "check": { "exit": 0, "output": "/home/ian/workspace/l5-pkg-scratch/r4/final.check.log" },
+    "types": { "exit": 0, "output": "/home/ian/workspace/l5-pkg-scratch/r4/final.types.log" },
+    "links": { "exit": 0, "output": "/home/ian/workspace/l5-pkg-scratch/r4/final.links.log" },
+    "biome": { "exit": 0, "output": "/home/ian/workspace/l5-pkg-scratch/r4/final.biome.log" },
+    "green.pack": {
+      "command": "cd $S/candidate && npm pack --pack-destination $S/green",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r4/green.pack.rerun.log"
+    }
+  },
+  "firefly_docs_follow_up": [
+    "Mirror removal of article-level private status and devPrivatePreview from Suntory docs/content-guide.md, docs/features.md, docs/configuration.md, docs/upgrade.md",
+    "Remove or revise obsolete article encryption/password documentation to match Suntory (encryption remains removed)",
+    "Document draft/unlisted/noindex-only publication model and legacy private rejection migration (manual draft: true or delete private: false)",
+    "Update Leaf Page Bundle attachment route semantics (page-relative URLs, supported index.md/mdx only) if Firefly-Docs describes bundled attachments"
+  ],
+  "limitations": [
+    "Interrupted Codex session red.confirm.cmd incorrectly ran against worktree HEAD (exit 0); superseded by red.headtests on $S/baseline export",
+    "red.valid.log from prior session not re-executed verbatim; red.headtests reproduces the same 8 repo test failures class",
+    "Required CI not re-run on GitHub for 7b216e8 in this session; independent Gate must confirm",
+    "Disk alert CRITICAL on scratch quota during session; builds completed without cleaning outside r4/"
+  ],
+  "docs_changed_in_candidate": [
+    "docs/content-guide.md",
+    "docs/features.md",
+    "docs/configuration.md",
+    "docs/upgrade.md",
+    "docs/README.md",
+    "README.md",
+    "docs/ci.md",
+    "docs/wp-l5-pkg-contract-delta-r2.md"
+  ]
+}

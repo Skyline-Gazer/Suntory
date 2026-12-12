@@ -1,0 +1,20 @@
+
+> suntory-starter-site@0.0.0 build
+> astro build --force
+
+20:09:49 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+20:09:49 [content] Syncing content
+20:09:49 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green/npm/content/projects/" does not exist.
+[InvalidContentEntryDataError] posts → legacy data does not match collection schema.
+
+  private: Legacy field "private" was removed. Manually remove "private: false".
+
+  Hint:
+    See https://docs.astro.build/en/guides/content-collections/ for more information on content schemas.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/invalid-content-entry-data-error/
+  Location:
+    /home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green/npm/content/posts/legacy/index.md:0:0
+  Stack trace:
+    at getEntryData (/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green/npm/node_modules/astro/dist/content/utils.js:83:15)
+    at async eval (/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green/npm/node_modules/astro/dist/content/loaders/glob.js:231:6)

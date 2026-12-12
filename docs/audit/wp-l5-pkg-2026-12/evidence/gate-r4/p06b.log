@@ -1,0 +1,76 @@
+20:17:36 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+20:17:37 [content] Syncing content
+20:17:37 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/content/projects/" does not exist.
+20:17:37 [content] Synced content
+20:17:37 [types] Generated 789ms
+20:17:37 [build] output: "static"
+20:17:37 [build] mode: "static"
+20:17:37 [build] directory: /home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/
+20:17:37 [build] Collecting build info...
+20:17:37 [build] ✓ Completed in 1.06s.
+20:17:37 [build] Building static entrypoints...
+20:17:37 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+20:17:41 [assets] Copying fonts (22 files)...
+20:17:42 [WARN] [vite] [lightningcss minify] 'global' is not recognized as a valid pseudo-class. Did you mean '::global' (pseudo-element) or is this a typo?
+240 |        gap: 0.5rem !important;
+241 |      }
+242 |      .list-mode :global(.post-meta) {
+    |                         ^
+243 |        margin-bottom: 0.25rem !important;
+244 |        gap: 0.25rem !important;
+20:17:42 [vite] ✓ built in 5.32s
+20:17:42 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+20:17:43 [vite] ✓ built in 793ms
+20:17:43 [build] Rearranging server assets...
+
+ generating static routes 
+20:17:44 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+20:17:44   ├─ /404.html (+93ms) 
+20:17:44   ├─ /about/index.html (+24ms) 
+20:17:44   ├─ /api/allPostMeta.json (+3ms) 
+20:17:44   ├─ /archive/index.html (+25ms) 
+20:17:44   ├─ /atom/index.html (+21ms) 
+20:17:44   ├─ /atom.xml (+38ms) 
+20:17:44   ├─ /bangumi/index.html (+6ms) 
+20:17:44   ├─ /bilibili/index.html (+4ms) 
+20:17:44   ├─ /booknav/index.html (+3ms) (file not created, response body was empty)
+20:17:44   ├─ /categories/index.html (+20ms) 
+20:17:44   ├─ /friends/index.html (+21ms) 
+20:17:44   ├─ /guestbook/index.html (+19ms) 
+20:17:44   ├─ /llms-full.txt (+2ms) 
+20:17:44   ├─ /llms.txt (+2ms) 
+20:17:44   ├─ /myanimelist/index.html (+3ms) 
+20:17:44   ├─ /og/hello.pngFailed to render image.
+Error: Failed to load the native @takumi-rs/core backend. On a runtime without the native addon, pass a `module` (a WASM binary) to render with the WASM backend instead.
+    at file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1479:8
+    at async RendererProvider.load (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1566:9)
+    ... 3 lines matching cause stack trace ...
+    at async Object.start (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1665:19) {
+  [cause]: Error: Cannot find @takumi-rs/core-linux-x64-gnu. Keep @takumi-rs/core out of the bundle, and install @takumi-rs/core-linux-x64-gnu where the app runs. See https://takumi.kane.tw/docs/troubleshooting#cannot-find-native-binding
+      at file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/export_B8HU5Z9F.mjs:834:33
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      ... 4 lines matching cause stack trace ...
+      at async render (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1638:16)
+      at async Object.start (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1665:19) {
+    cause: Error: Cannot find module '@takumi-rs/core-wasm32-wasi'
+    Require stack:
+    - /home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/export_B8HU5Z9F.mjs
+        at file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/export_B8HU5Z9F.mjs:719:17
+        ... 8 lines matching cause stack trace ...
+        at async render (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1638:16) {
+      cause: [Error]
+    }
+  }
+}
+20:17:44 [ERROR] [build] Caught error rendering /og/hello.png: Error: Failed to load the native @takumi-rs/core backend. On a runtime without the native addon, pass a `module` (a WASM binary) to render with the WASM backend instead.
+Failed to load the native @takumi-rs/core backend. On a runtime without the native addon, pass a `module` (a WASM binary) to render with the WASM backend instead.
+  Stack trace:
+    at file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1479:8
+    at async RendererProvider.get (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1561:19)
+    at async render (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1638:16)
+  Caused by:
+  Cannot find @takumi-rs/core-linux-x64-gnu. Keep @takumi-rs/core out of the bundle, and install @takumi-rs/core-linux-x64-gnu where the app runs. See https://takumi.kane.tw/docs/troubleshooting#cannot-find-native-binding
+    at file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/export_B8HU5Z9F.mjs:834:33
+    at async node:internal/modules/esm/loader:647:26
+    at async RendererProvider.get (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1561:19)
+    at async render (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pnpm/dist/.prerender/chunks/_.._B8x_WKR8.mjs:1638:16)

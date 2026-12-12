@@ -1,0 +1,215 @@
+{
+  "work_package": "WP-L5-PKG",
+  "gate": "GATE-L5-PKG",
+  "round": 4,
+  "verdict": "PASS",
+  "issued_at_utc": "2026-12-12T12:23:00.000Z",
+  "role": "Independent Gate Owner",
+  "orchestration_session": "orca_session_id:4f95551a-7564-43f0-a4bf-08f00c19ac98",
+  "dispatch": "ctx_1499dc25dfef",
+  "task": "task_ab5933e85b6e",
+  "runtime": {
+    "model": "composer-2.5",
+    "effort": "default"
+  },
+  "contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+  "delta_sha256": "883ba11c691a29670e9f7b57e8622695645a12ad96f2b99000fbe5060f0099c3",
+  "baseline": {
+    "commit": "9c37b6258ca350638e06474e722e28f36b4157af",
+    "tree": "f48fefab99fc55d182f12afed500eda28428445d"
+  },
+  "candidate": {
+    "commit": "7b216e8a431c7d76054b84134e8e5c3474acc5ff",
+    "tree": "6d1c8ecfcc19b1afa012ce2547964feed3d7faa5"
+  },
+  "pull_request": {
+    "number": 127,
+    "base": "dev",
+    "head": "7b216e8a431c7d76054b84134e8e5c3474acc5ff",
+    "ref": "l5-pkg",
+    "state": "open",
+    "disposition": "HOLD",
+    "merge_authority": false
+  },
+  "artifact": {
+    "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/suntory-theme-6.17.0.tgz",
+    "sha256": "854ce211f199dc3f0fc4ba4ae49c36dd58c49c68211d4f86aefaf8e161d84860",
+    "verified_member_count": 302,
+    "integration_sha256": "d9944190cd06bf1bee5b3cc83f41569a6eb0b1bfc7eea73f54557112bb711fda",
+    "note": "Only integration/index.js comment paths differ vs contractor tarball 015fa37e…; non-comment unified diff empty."
+  },
+  "focus_checks": {
+    "legacy_private": {
+      "result": "PASS",
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.npm.assert.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.pnpm.assert.final.log"
+      ],
+      "notes": "plain, quoted, alias, tagged, off, non-boolean cases exit 1 with file+field diagnostics; zero dist bytes; off suggests manual removal."
+    },
+    "devPrivatePreview": {
+      "result": "PASS",
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.npm.public.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/draft-dev.log"
+      ],
+      "notes": "CONFIG_REMOVED_KEY names devPrivatePreview and draft migration; build completes; draft dev preview 200; no preview.private in logs."
+    },
+    "route_identity": {
+      "result": "PASS",
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.npm.assert.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.pnpm.assert.final.log"
+      ]
+    },
+    "classification": {
+      "result": "PASS",
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.npm.assert.final.log"
+      ],
+      "notes": "index.markdown bundle absent from dist; md/mdx bundles publish page-relative attachments."
+    },
+    "visibility_source": {
+      "result": "PASS",
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/headtests.log",
+        "packed integration scan: no yaml-parser; protectedPost uses Object.hasOwn frontmatter keys"
+      ]
+    },
+    "draft_preview": {
+      "result": "PASS",
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/draft-dev.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.npm.assert.final.log"
+      ]
+    },
+    "retained_controls": {
+      "result": "PASS",
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.npm.assert.final.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/p08.status",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/headtests.log"
+      ],
+      "notes": "package.json private:true in packed manifest; encryption keys rejected; containment negatives in assert."
+    },
+    "contract_delta_in_tree": {
+      "result": "PASS",
+      "sha256": "883ba11c691a29670e9f7b57e8622695645a12ad96f2b99000fbe5060f0099c3"
+    }
+  },
+  "predicates": {
+    "P-01": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/pack.json",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/artifacts.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/headtests.log"
+      ]
+    },
+    "P-02": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/artifacts.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/headtests.log"
+      ]
+    },
+    "P-03": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": ["/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/headtests.log"]
+    },
+    "P-04": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": ["/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/headtests.log"]
+    },
+    "P-05": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/npm consumer build exit 0 20 pages"
+      ]
+    },
+    "P-06": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": ["/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/p06_final.log"]
+    },
+    "P-07": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": ["/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/starter-test build transcript"]
+    },
+    "P-08": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": ["/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/p08.status"]
+    },
+    "P-09": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": ["/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/p09.log"]
+    },
+    "P-10": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": ["/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/p10.log"]
+    },
+    "P-11": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": ["/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/artifacts.log"]
+    },
+    "P-12": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.npm.assert.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.pnpm.assert.final.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/headtests.log"
+      ]
+    },
+    "P-13": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/headtests.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/green.npm.public.log"
+      ]
+    },
+    "P-14": {
+      "result": "PASS",
+      "exit": 0,
+      "evidence": ["/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/p14.log"]
+    }
+  },
+  "ci": {
+    "commit": "7b216e8a431c7d76054b84134e8e5c3474acc5ff",
+    "required": [
+      { "name": "quality", "status": "completed", "conclusion": "success" },
+      { "name": "audit", "status": "completed", "conclusion": "success" },
+      { "name": "Astro Check for Node.js 22", "status": "completed", "conclusion": "success" },
+      { "name": "Astro Check for Node.js 24", "status": "completed", "conclusion": "success" },
+      { "name": "Astro Build for Node.js 22", "status": "completed", "conclusion": "success" },
+      { "name": "Astro Build for Node.js 24", "status": "completed", "conclusion": "success" }
+    ],
+    "advisory": [
+      { "name": "CodeRabbit", "conclusion": "success" },
+      { "name": "Sourcery review", "conclusion": "success" },
+      { "name": "Devin Review", "conclusion": "success" },
+      { "name": "Vercel Preview Comments", "conclusion": "success" }
+    ],
+    "evidence": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4/ci-required.log"
+  },
+  "limitations": [
+    "Host /tmp quota THRESHOLD_QUOTA_CRITICAL at dispatch; scratch and TMPDIR under /home/ian/workspace/l5-pkg-gate-scratch/gate-r4.",
+    "Independent npm pack SHA-256 differs from contractor receipt tarball solely due to Rolldown source-map comment paths in dist/integration/index.js; behavioural diff none.",
+    "pnpm consumer install required lockfile integrity patch for the independently packed tarball while preserving optional @takumi-rs/core-linux-x64-gnu entries from gate-r3 template.",
+    "P-10 decoy cwd used gate-r4/decoy-cwd on same volume; /tmp build hit EXDEV cross-device rename."
+  ],
+  "evidence_root": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r4",
+  "contractor_receipt": "/home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-remediation-2026-12-12-r4.json",
+  "prior_gate_r3": "/home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r3.json"
+}

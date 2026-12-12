@@ -1,0 +1,10 @@
+export S=/home/ian/workspace/l5-pkg-gate-scratch/gate-r4
+export W=/home/ian/orca/workspaces/Suntory/l5-pkg-gate
+export TMPDIR=$S TMP=$S TEMP=$S ASTRO_TELEMETRY_DISABLED=1
+run(){
+ local label=$1; shift
+ printf 'cd %q && ' "$PWD" >$S/$label.cmd
+ printf '%q ' "$@" >>$S/$label.cmd
+ "$@" >$S/$label.log 2>&1; local rc=$?
+ echo "$rc" >$S/$label.exit; echo "$label $rc"; return "$rc"
+}
