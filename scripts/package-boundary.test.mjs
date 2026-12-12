@@ -1,7 +1,11 @@
-// WP-L5-PKG — boundary tests (contract §5 P-01..P-04, §15 TDD).
+// WP-L5-PKG — boundary tests (contract §5 P-01..P-04, P-06, §15 TDD).
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
+import { parseAllDocuments } from "yaml";
 import {
 	assertDeployAdapterAbsent,
 	assertExportsSurface,
@@ -109,4 +113,42 @@ test("P-04: astro-icon owns its @iconify/utils dependency", () => {
 	assert.ok(dependencies["astro-icon"]);
 	assert.ok(dependencies.yaml);
 	assert.equal(dependencies["@iconify/utils"], undefined);
+});
+
+function assertTakumiPin(specifier, resolved) {
+	assert.match(
+		specifier,
+		/^\d+\.\d+\.\d+$/,
+		"takumi-js must be pinned exactly",
+	);
+	assert.equal(specifier, resolved, "takumi-js must match pnpm-lock.yaml");
+}
+
+test("P-06: packed takumi-js matches the repository resolution exactly", (t) => {
+	const dir = mkdtempSync(join(tmpdir(), "suntory-pack-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	const filename = execFileSync(
+		"npm",
+		["pack", "--ignore-scripts", "--silent", "--pack-destination", dir],
+		{ cwd: repoRoot, encoding: "utf8" },
+	).trim();
+	const manifest = execFileSync(
+		"tar",
+		["-xOf", join(dir, filename), "package/package.json"],
+		{ encoding: "utf8" },
+	);
+	// pnpm 12 stores the package manager and project in separate YAML documents.
+	const lock = parseAllDocuments(
+		readFileSync(join(repoRoot, "pnpm-lock.yaml"), "utf8"),
+	).at(-1);
+	assertTakumiPin(
+		JSON.parse(manifest).dependencies["takumi-js"],
+		lock.getIn(["importers", ".", "dependencies", "takumi-js", "version"]),
+	);
+});
+
+test("P-06 controls: accept the locked pin and reject ranges or drift", () => {
+	assertTakumiPin("2.22.1", "2.22.1");
+	assert.throws(() => assertTakumiPin("^2.22.1", "2.22.1"), /pinned exactly/);
+	assert.throws(() => assertTakumiPin("2.23.2", "2.22.1"), /match pnpm-lock/);
 });
