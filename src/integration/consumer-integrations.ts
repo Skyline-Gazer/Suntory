@@ -1,0 +1,73 @@
+// Consumer-facing Astro integrations bundle (public export via suntory-theme entry).
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import mdx from "@astrojs/mdx";
+import svelte from "@astrojs/svelte";
+import { themeExpressiveCode, themeMarkdown } from "./theme-markdown.mjs";
+
+/** Integrations a thin consumer site should register before `suntoryTheme()`. */
+export function suntoryIntegrations(): import("astro").AstroIntegration[] {
+	return [
+		{
+			name: "suntory-markdown",
+			hooks: {
+				"astro:config:setup": ({ config, updateConfig }) => {
+					updateConfig({
+						markdown: themeMarkdown(
+							fileURLToPath(new URL("content/posts/", config.root)),
+						),
+					});
+				},
+			},
+		},
+		svelte(),
+		themeExpressiveCode(),
+		mdx(),
+		consumerIcons(),
+	];
+}
+
+function consumerIcons(): import("astro").AstroIntegration {
+	return {
+		name: "suntory-consumer-icons",
+		hooks: {
+			"astro:config:setup": ({ config, updateConfig }) => {
+				const resolve = createRequire(
+					new URL("package.json", config.root),
+				).resolve;
+				const packages = JSON.parse(
+					readFileSync(new URL("package.json", config.root), "utf8"),
+				);
+				const collections = Object.entries({
+					...packages.dependencies,
+					...packages.devDependencies,
+				}).filter(([name]) => name.startsWith("@iconify-json/"));
+				const moduleId = "\0virtual:astro-icon";
+				updateConfig({
+					vite: {
+						plugins: [
+							{
+								name: "suntory-consumer-icons",
+								resolveId: (id) =>
+									id === "virtual:astro-icon" ? moduleId : undefined,
+								load(id) {
+									if (id !== moduleId) return;
+									const icons = Object.fromEntries(
+										collections.map(([name]) => [
+											name.slice("@iconify-json/".length),
+											JSON.parse(
+												readFileSync(resolve(`${name}/icons.json`), "utf8"),
+											),
+										]),
+									);
+									return `export default ${JSON.stringify(icons)}; export const config = {};`;
+								},
+							},
+						],
+					},
+				});
+			},
+		},
+	};
+}

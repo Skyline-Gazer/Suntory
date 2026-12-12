@@ -66,9 +66,9 @@ function createPostUrl(contentPath) {
 /**
  * 由文章文件的绝对路径反推 content path。
  */
-function toContentPath(filePath) {
+function toContentPath(filePath, postsDir) {
 	return path
-		.relative(POSTS_DIR, filePath)
+		.relative(postsDir, filePath)
 		.replaceAll("\\", "/")
 		.replace(MARKDOWN_EXTENSION, "");
 }
@@ -79,11 +79,11 @@ function toContentPath(filePath) {
  * 否则回退到文件路径。注意 `slug` 不在 posts 的 zod schema 里，
  * 所以它只在这里（直接读 frontmatter）可见，`entry.data` 上取不到。
  */
-function toPostId(meta) {
+function toPostId(meta, postsDir) {
 	const declaredSlug =
 		typeof meta.data.slug === "string" ? meta.data.slug.trim() : "";
 
-	return declaredSlug || toContentPath(meta.filePath);
+	return declaredSlug || toContentPath(meta.filePath, postsDir);
 }
 
 /**
@@ -127,9 +127,9 @@ function readMetaFile(filePath) {
 	return meta;
 }
 
-function collectPostMetas() {
+function collectPostMetas(postsDir) {
 	const metas = [];
-	const stack = [POSTS_DIR];
+	const stack = [postsDir];
 
 	while (stack.length > 0) {
 		const dir = stack.pop();
@@ -174,7 +174,7 @@ function findMetaBySlug(metas, target) {
  * 按裸文件名匹配，兼容 Obsidian「尽可能简短的形式」链接格式。
  * 只在全站唯一时接受，重名时要求写出更长的路径。
  */
-function findMetaByBaseName(metas, target) {
+function findMetaByBaseName(metas, target, postsDir) {
 	if (target.includes("/")) {
 		return null;
 	}
@@ -190,7 +190,7 @@ function findMetaByBaseName(metas, target) {
 	if (matches.length > 1) {
 		console.warn(
 			`[remark-wiki-link] "[[${target}]]" 匹配到多个同名文件，已跳过：${matches
-				.map((meta) => toContentPath(meta.filePath))
+				.map((meta) => toContentPath(meta.filePath, postsDir))
 				.join(", ")}。请改写为更长的路径。`,
 		);
 	}
@@ -198,8 +198,8 @@ function findMetaByBaseName(metas, target) {
 	return null;
 }
 
-function readPostMeta(contentPath) {
-	const metas = collectPostMetas();
+function readPostMeta(contentPath, postsDir) {
+	const metas = collectPostMetas(postsDir);
 
 	// 1. frontmatter slug —— 它就是 Astro 的 entry.id，优先级最高
 	const bySlug = findMetaBySlug(metas, contentPath);
@@ -217,14 +217,14 @@ function readPostMeta(contentPath) {
 	];
 
 	for (const candidate of candidates) {
-		const meta = readMetaFile(path.join(POSTS_DIR, candidate));
+		const meta = readMetaFile(path.join(postsDir, candidate));
 		if (meta) {
 			return meta;
 		}
 	}
 
 	// 3. 裸文件名兜底
-	return findMetaByBaseName(metas, contentPath);
+	return findMetaByBaseName(metas, contentPath, postsDir);
 }
 
 function formatPublishedDate(value) {
@@ -355,7 +355,7 @@ function parseWikiLinkValue(value) {
  * 写出 `[[guide/foo|foo]]`——这不是作者指定的标题，只是让笔记里别显示整条路径。
  * 因此别名与链接目标本身重合时视为噪声，回退到文章的 frontmatter title。
  */
-function resolveAlias(parsed, meta) {
+function resolveAlias(parsed, meta, postsDir) {
 	if (!parsed.alias) {
 		return "";
 	}
@@ -366,7 +366,7 @@ function resolveAlias(parsed, meta) {
 		path.basename(parsed.contentPath),
 	]);
 	if (meta) {
-		noise.add(toContentPath(meta.filePath));
+		noise.add(toContentPath(meta.filePath, postsDir));
 		noise.add(path.basename(meta.filePath).replace(MARKDOWN_EXTENSION, ""));
 	}
 
@@ -386,7 +386,8 @@ function createText(value) {
 }
 
 function createWikiLinkCard(parsed, context) {
-	const meta = readPostMeta(parsed.contentPath);
+	const { postsDir } = context;
+	const meta = readPostMeta(parsed.contentPath, postsDir);
 	if (!meta) {
 		return null;
 	}
@@ -396,9 +397,9 @@ function createWikiLinkCard(parsed, context) {
 		return null;
 	}
 
-	const resolvedPath = toPostId(meta);
+	const resolvedPath = toPostId(meta, postsDir);
 	const title =
-		resolveAlias(parsed, meta) ||
+		resolveAlias(parsed, meta, postsDir) ||
 		(typeof meta.data.title === "string" && meta.data.title
 			? meta.data.title
 			: resolvedPath);
@@ -468,13 +469,15 @@ function createWikiLinkCard(parsed, context) {
 	);
 }
 
-function createWikiLink(value) {
+function createWikiLink(value, postsDir) {
 	const parsed = parseWikiLinkValue(value);
 	if (!parsed) {
 		return null;
 	}
 
-	const meta = parsed.contentPath ? readPostMeta(parsed.contentPath) : null;
+	const meta = parsed.contentPath
+		? readPostMeta(parsed.contentPath, postsDir)
+		: null;
 	// Canonical visibility (L5-WP-10): private/draft targets must not resolve
 	// into navigable links (they emit no routes); unlisted stays linkable —
 	// the direct URL is allowed to be discovered through explicit references.
@@ -486,7 +489,7 @@ function createWikiLink(value) {
 			? meta.data.title
 			: "";
 
-	let text = resolveAlias(parsed, meta);
+	let text = resolveAlias(parsed, meta, postsDir);
 	if (!text) {
 		if (parsed.contentPath) {
 			const pageText =
@@ -498,7 +501,7 @@ function createWikiLink(value) {
 	}
 
 	const pageUrl = parsed.contentPath
-		? createPostUrl(meta ? toPostId(meta) : parsed.contentPath)
+		? createPostUrl(meta ? toPostId(meta, postsDir) : parsed.contentPath)
 		: "";
 	const url = `${pageUrl}${parsed.heading ? `#${slug(parsed.heading)}` : ""}`;
 
@@ -509,7 +512,7 @@ function createWikiLink(value) {
 	};
 }
 
-function replaceWikiLinks(value) {
+function replaceWikiLinks(value, postsDir) {
 	const children = [];
 	let cursor = 0;
 	let changed = false;
@@ -519,7 +522,7 @@ function replaceWikiLinks(value) {
 			continue;
 		}
 
-		const link = createWikiLink(match[1]);
+		const link = createWikiLink(match[1], postsDir);
 		if (!link) {
 			continue;
 		}
@@ -582,7 +585,7 @@ function transformNode(node, context) {
 		}
 
 		if (child.type === "text") {
-			const replacement = replaceWikiLinks(child.value);
+			const replacement = replaceWikiLinks(child.value, context.postsDir);
 			if (replacement) {
 				node.children.splice(index, 1, ...replacement);
 				index += replacement.length - 1;
@@ -614,9 +617,10 @@ function transformNode(node, context) {
  * post's `entry.id` rather than from the link text, so a bare file name
  * still produces the post's real URL.
  */
-export function remarkWikiLink() {
+export function remarkWikiLink({ postsDir = POSTS_DIR } = {}) {
 	return (tree, file) => {
 		const context = {
+			postsDir,
 			currentDir: file?.path ? path.dirname(file.path) : null,
 		};
 		transformNode(tree, context);

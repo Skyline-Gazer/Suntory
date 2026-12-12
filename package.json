@@ -1,5 +1,5 @@
 {
-  "name": "firefly",
+  "name": "suntory-theme",
   "type": "module",
   "version": "6.17.0",
   "private": true,
@@ -24,17 +24,17 @@
     "check:links": "node scripts/check-doc-links.mjs",
     "test:links": "node --test scripts/check-doc-links.test.mjs",
     "test:workspace-binding": "node --test scripts/verify-workspace-binding.test.mjs",
-    "test:security": "node --import tsx --test scripts/security-regressions.test.mjs"
+    "test:security": "node --import tsx --test scripts/security-regressions.test.mjs",
+    "build:package": "node scripts/build-theme-package.mjs",
+    "prepack": "pnpm run build:package",
+    "test:package-boundary": "node --test scripts/package-boundary.test.mjs"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "@astrojs/svelte": "9.1.6",
     "@expressive-code/plugin-collapsible-sections": "^0.44.4",
     "@expressive-code/plugin-line-numbers": "^0.44.4",
     "@fancyapps/ui": "^6.1.15",
@@ -54,7 +54,6 @@
     "@tailwindcss/typography": "^0.5.20",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
-    "astro": "7.4.14",
     "astro-expressive-code": "^0.44.4",
     "astro-icon": "^1.2.0",
     "ci-info": "^4.5.0",
@@ -73,6 +72,7 @@
     "pako": "^3.0.3",
     "qrcode": "^1.5.4",
     "reading-time": "^1.5.0",
+    "rehype-callouts": "^2.2.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-code-group": "^2.0.1",
     "rehype-components": "^0.3.0",
@@ -84,15 +84,12 @@
     "remark-sectionize": "^2.1.0",
     "sanitize-html": "^2.18.2",
     "satteri": "^0.11.7",
-    "sharp": "^0.35.6",
     "stylus": "^0.64.0",
-    "svelte": "^5.59.1",
+    "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5",
     "takumi-js": "^2.22.1",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
     "unist-util-visit": "^5.2.0",
-    "wrangler": "^4.170.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
@@ -101,20 +98,88 @@
     "@iconify-json/mdi": "^1.2.3",
     "@iconify-json/svg-spinners": "^1.2.4",
     "@playwright/test": "1.65.2",
-    "@tailwindcss/vite": "^4.3.5",
     "@types/qrcode": "^1.5.6",
     "@types/sanitize-html": "^2.16.2",
     "esbuild": "^0.28.2",
     "pinyin-pro": "^3.29.5",
     "postcss-import": "^16.1.1",
     "postcss-nesting": "^14.0.3",
-    "rehype-callouts": "^2.2.0",
-    "subset-font": "^2.9.0"
+    "subset-font": "^2.9.0",
+    "@astrojs/cloudflare": "^14.4.10",
+    "wrangler": "^4.170.0",
+    "sharp": "^0.35.6",
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "astro": "7.4.14",
+    "@astrojs/svelte": "9.1.6",
+    "svelte": "^5.59.1"
   },
   "exports": {
-    "./config": "./src/integration/config-schema.ts",
-    "./config/public": "./src/integration/public-projection.ts",
-    "./integration": "./src/integration/index.ts",
+    ".": "./index.mjs",
+    "./collections": {
+      "types": "./dist/collections/index.d.ts",
+      "default": "./dist/collections/index.js"
+    },
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "default": "./dist/config/index.js"
+    },
+    "./public": {
+      "types": "./dist/public/index.d.ts",
+      "default": "./dist/public/index.js"
+    },
+    "./MainGridLayout.astro": "./src/layouts/MainGridLayout.astro",
+    "./Footer.astro": "./src/components/layout/Footer.astro",
+    "./styles/*": "./src/styles/*",
+    "./bin/cli.mjs": "./bin/cli.mjs",
     "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "astro": "7.4.14",
+    "@astrojs/svelte": "9.1.6",
+    "svelte": "^5.59.1",
+    "sharp": "^0.35.6",
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  },
+  "peerDependenciesMeta": {
+    "sharp": {
+      "optional": true
+    },
+    "@astrojs/check": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "files": [
+    "dist/collections",
+    "dist/config",
+    "dist/integration",
+    "dist/public",
+    "dist/schemas",
+    "index.mjs",
+    "index.d.ts",
+    "package.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "src/pages",
+    "src/layouts",
+    "src/components",
+    "src/styles",
+    "src/config",
+    "src/utils",
+    "src/i18n",
+    "src/constants",
+    "src/assets",
+    "src/types",
+    "src/lib",
+    "bin/cli.mjs",
+    "!**/*.spec.ts"
+  ],
+  "bin": {
+    "suntory-theme": "./bin/cli.mjs"
   }
 }

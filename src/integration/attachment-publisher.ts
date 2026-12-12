@@ -39,8 +39,8 @@ import {
 	type AttachmentPlan,
 	type BundleAttachmentEntry,
 	planBundleAttachments,
-} from "../../scripts/lib/attachment-containment";
-import { canonicalLocale } from "../../scripts/lib/content-identity";
+} from "../lib/attachment-containment";
+import { canonicalLocale } from "../lib/content-identity";
 
 const BUNDLE_INDEX_FILES = new Set(["index.md", "index.mdx", "index.markdown"]);
 

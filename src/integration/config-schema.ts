@@ -344,7 +344,7 @@ function extractDeprecations(
 		deprecations.push(
 			entry.replacement
 				? `[CONFIG_DEPRECATED_KEY] file=${file} path=${entry.label} replacement=${entry.replacement} fix=rename ${entry.label} to ${entry.replacement}; the deprecated alias is accepted with a warning`
-				: `[CONFIG_DEPRECATED_KEY] file=${file} path=${entry.label} replacement=none fix=remove ${entry.label}; the deprecated setting is ignored and accepted with a warning`,
+				: `[CONFIG_REMOVED_KEY] file=${file} path=${entry.label} replacement=none fix=remove ${entry.label} (OUT-0488)`,
 		);
 	}
 	return deprecations;

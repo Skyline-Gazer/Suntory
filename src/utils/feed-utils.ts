@@ -1,6 +1,8 @@
 import { loadRenderers } from "astro:container";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
 import { getContainerRenderer as getSvelteRenderer } from "@astrojs/svelte/container-renderer";
 import { url } from "@utils/url-utils";
@@ -101,10 +103,19 @@ export async function renderFeedEntries(
 	},
 ): Promise<FeedEntry[]> {
 	const { includeContent = true, feedUrns } = opts;
-	const renderers = await loadRenderers([
-		getMDXRenderer(),
-		getSvelteRenderer(),
-	]);
+	const requireFromTheme = createRequire(
+		import.meta.resolve("suntory-theme/package.json"),
+	);
+	const renderers = await loadRenderers(
+		[getMDXRenderer(), getSvelteRenderer()].map((renderer) => ({
+			...renderer,
+			serverEntrypoint:
+				typeof renderer.serverEntrypoint === "string"
+					? pathToFileURL(requireFromTheme.resolve(renderer.serverEntrypoint))
+							.href
+					: renderer.serverEntrypoint,
+		})),
+	);
 	const container = await AstroContainer.create({ renderers });
 	const entries: FeedEntry[] = [];
 	for (const post of posts) {

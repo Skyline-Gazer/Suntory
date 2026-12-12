@@ -1,16 +1,15 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import * as fs from "node:fs";
+import { createRequire } from "node:module";
+import { dirname } from "node:path";
 import type { APIContext, GetStaticPaths } from "astro";
 import type { FontDetails } from "takumi-js";
 import { ImageResponse } from "takumi-js/response";
 import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { removeFileExtension } from "@/utils/url-utils";
-import {
-	isSafeRelativePath,
-	resolveWorkspacePath,
-} from "../../../scripts/lib/safe-path";
+import { isSafeRelativePath, resolveWorkspacePath } from "../../lib/safe-path";
 
 export const prerender = true;
 
@@ -39,14 +38,19 @@ export const getStaticPaths: GetStaticPaths = async () => {
 // 该包把 CJK 按 unicode-range 切成百余个分片，Takumi 用 subsetOf + subsetRank 把它们
 // 组织成同一个逻辑家族（font-family: subsetOf 会展开到全部分片）。
 const OG_FONT_FAMILY = "Noto Sans SC";
-const OG_FONT_DIR = "node_modules/@fontsource-variable/noto-sans-sc";
+const requireFromTheme = (): NodeJS.Require =>
+	createRequire(import.meta.resolve("suntory-theme/package.json"));
 let ogFonts: FontDetails[] | undefined;
 
 const loadOgFonts = (): FontDetails[] => {
 	if (ogFonts) return ogFonts;
 
+	const unicodeFile = requireFromTheme().resolve(
+		"@fontsource-variable/noto-sans-sc/unicode.json",
+	);
+	const fontDir = dirname(unicodeFile);
 	const unicodeRanges: Record<string, string> = JSON.parse(
-		fs.readFileSync(`${OG_FONT_DIR}/unicode.json`, "utf-8"),
+		fs.readFileSync(unicodeFile, "utf-8"),
 	);
 
 	const fonts: FontDetails[] = Object.entries(unicodeRanges).map(
@@ -61,7 +65,7 @@ const loadOgFonts = (): FontDetails[] => {
 			return {
 				name,
 				data: fs.readFileSync(
-					`${OG_FONT_DIR}/files/noto-sans-sc-${name}-wght-normal.woff2`,
+					`${fontDir}/files/noto-sans-sc-${name}-wght-normal.woff2`,
 				),
 				subsetOf: OG_FONT_FAMILY,
 				subsetRank: starts.length > 0 ? Math.min(...starts) : 0,

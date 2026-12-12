@@ -3,11 +3,11 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils";
 import { siteConfig } from "@/config";
-import { validateFeedIdentity } from "@/content.config";
 import {
 	ContentIdentityError,
 	canonicalLocale,
-} from "../../scripts/lib/content-identity";
+	validateFeedIdentity,
+} from "../lib/content-identity";
 
 // Canonical public discovery predicate (OD-03 / ICR-OD-16, L5-WP-10):
 // draft/private are never public; unlisted is direct-URL-only (200) but

@@ -185,93 +185,83 @@ overrides:
   katex: ^0.19.1
 
 importers:
-
   .:
     dependencies:
-      '@astrojs/check':
-        specifier: ^0.9.12
-        version: 0.9.12(prettier@3.9.10)(typescript@6.0.3)
-      '@astrojs/cloudflare':
-        specifier: ^14.4.10
-        version: 14.4.10(@types/node@26.4.1)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(workerd@1.20261129.1)(wrangler@4.170.0(@types/node@26.4.1))(yaml@2.9.1)
-      '@astrojs/markdown-remark':
+      "@astrojs/markdown-remark":
         specifier: ^7.3.10
         version: 7.3.10(supports-color@10.2.2)
-      '@astrojs/markdown-satteri':
+      "@astrojs/markdown-satteri":
         specifier: ^0.4.10
         version: 0.4.10
-      '@astrojs/mdx':
+      "@astrojs/mdx":
         specifier: ^8.1.6
         version: 8.1.6(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@astrojs/markdown-satteri@0.4.10)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))
-      '@astrojs/rss':
+      "@astrojs/rss":
         specifier: ^4.0.20
         version: 4.0.20
-      '@astrojs/sitemap':
+      "@astrojs/sitemap":
         specifier: ^3.7.7
         version: 3.7.7
-      '@astrojs/svelte':
-        specifier: 9.1.6
-        version: 9.1.6(@types/node@26.4.1)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(svelte@5.59.1)(terser@5.50.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
-      '@expressive-code/plugin-collapsible-sections':
+      "@expressive-code/plugin-collapsible-sections":
         specifier: ^0.44.4
         version: 0.44.4
-      '@expressive-code/plugin-line-numbers':
+      "@expressive-code/plugin-line-numbers":
         specifier: ^0.44.4
         version: 0.44.4
-      '@fancyapps/ui':
+      "@fancyapps/ui":
         specifier: ^6.1.15
         version: 6.1.15
-      '@fontsource-variable/noto-sans-sc':
+      "@fontsource-variable/noto-sans-sc":
         specifier: ^5.3.1
         version: 5.3.1
-      '@iconify-json/fa7-brands':
+      "@iconify-json/fa7-brands":
         specifier: ^1.2.4
         version: 1.2.4
-      '@iconify-json/fa7-regular':
+      "@iconify-json/fa7-regular":
         specifier: ^1.2.3
         version: 1.2.3
-      '@iconify-json/fa7-solid':
+      "@iconify-json/fa7-solid":
         specifier: ^1.2.5
         version: 1.2.5
-      '@iconify-json/material-symbols':
+      "@iconify-json/material-symbols":
         specifier: ^1.2.101
         version: 1.2.101
-      '@iconify-json/mingcute':
+      "@iconify-json/mingcute":
         specifier: ^1.2.10
         version: 1.2.10
-      '@iconify-json/simple-icons':
+      "@iconify-json/simple-icons":
         specifier: ^1.2.105
         version: 1.2.105
-      '@iconify/svelte':
+      "@iconify/svelte":
         specifier: ^5.2.4
         version: 5.2.4(svelte@5.59.1)
-      '@iconify/types':
+      "@iconify/types":
         specifier: ^2.0.0
         version: 2.0.0
-      '@iconify/utils':
+      "@iconify/utils":
         specifier: ^3.1.7
         version: 3.1.7
-      '@mermanjs/node':
+      "@mermanjs/node":
         specifier: 0.11.0
         version: 0.11.0
-      '@mermanjs/web':
+      "@mermanjs/web":
         specifier: 0.11.0
         version: 0.11.0
-      '@napi-rs/wasm-runtime':
+      "@napi-rs/wasm-runtime":
         specifier: ^1.2.7
         version: 1.2.7(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)
-      '@tailwindcss/typography':
+      "@tailwindcss/typography":
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
-      '@types/hast':
+      "@tailwindcss/vite":
+        specifier: ^4.3.5
+        version: 4.3.5(vite@8.4.1(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))
+      "@types/hast":
         specifier: ^3.0.5
         version: 3.0.5
-      '@types/mdast':
+      "@types/mdast":
         specifier: ^4.0.4
         version: 4.0.4
-      astro:
-        specifier: 7.4.14
-        version: 7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1)
       astro-expressive-code:
         specifier: ^0.44.4
         version: 0.44.4(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -329,6 +319,9 @@ importers:
       rehype-autolink-headings:
         specifier: ^7.1.0
         version: 7.1.0
+      rehype-callouts:
+        specifier: ^2.2.0
+        version: 2.2.0
       rehype-code-group:
         specifier: ^2.0.1
         version: 2.0.1(satteri@0.11.7)
@@ -359,15 +352,9 @@ importers:
       satteri:
         specifier: ^0.11.7
         version: 0.11.7
-      sharp:
-        specifier: ^0.35.6
-        version: 0.35.6(@types/node@26.4.1)
       stylus:
         specifier: ^0.64.0
         version: 0.64.0(supports-color@10.2.2)
-      svelte:
-        specifier: ^5.59.1
-        version: 5.59.1
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -377,43 +364,46 @@ importers:
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
       unist-util-visit:
         specifier: ^5.2.0
         version: 5.2.0
-      wrangler:
-        specifier: ^4.170.0
-        version: 4.170.0(@types/node@26.4.1)
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
     devDependencies:
-      '@astrojs/ts-plugin':
+      "@astrojs/check":
+        specifier: ^0.9.12
+        version: 0.9.12(prettier@3.9.10)(typescript@6.0.3)
+      "@astrojs/cloudflare":
+        specifier: ^14.4.10
+        version: 14.4.10(@types/node@26.4.1)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(workerd@1.20261129.1)(wrangler@4.170.0(@types/node@26.4.1))(yaml@2.9.1)
+      "@astrojs/svelte":
+        specifier: 9.1.6
+        version: 9.1.6(@types/node@26.4.1)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(svelte@5.59.1)(terser@5.50.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
+      "@astrojs/ts-plugin":
         specifier: ^1.11.0
         version: 1.11.0(typescript@6.0.3)
-      '@biomejs/biome':
+      "@biomejs/biome":
         specifier: 2.6.9
         version: 2.6.9
-      '@iconify-json/mdi':
+      "@iconify-json/mdi":
         specifier: ^1.2.3
         version: 1.2.3
-      '@iconify-json/svg-spinners':
+      "@iconify-json/svg-spinners":
         specifier: ^1.2.4
         version: 1.2.4
-      '@playwright/test':
+      "@playwright/test":
         specifier: 1.65.2
         version: 1.65.2
-      '@tailwindcss/vite':
-        specifier: ^4.3.5
-        version: 4.3.5(vite@8.4.1(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))
-      '@types/qrcode':
+      "@types/qrcode":
         specifier: ^1.5.6
         version: 1.5.6
-      '@types/sanitize-html':
+      "@types/sanitize-html":
         specifier: ^2.16.2
         version: 2.16.2
+      astro:
+        specifier: 7.4.14
+        version: 7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1)
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
@@ -426,12 +416,21 @@ importers:
       postcss-nesting:
         specifier: ^14.0.3
         version: 14.0.3(postcss@8.5.34)
-      rehype-callouts:
-        specifier: ^2.2.0
-        version: 2.2.0
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@26.4.1)
       subset-font:
         specifier: ^2.9.0
         version: 2.9.0
+      svelte:
+        specifier: ^5.59.1
+        version: 5.59.1
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      wrangler:
+        specifier: ^4.170.0
+        version: 4.170.0(@types/node@26.4.1)
 
 packages:
 
