@@ -1,0 +1,28 @@
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 100, reused 97, downloaded 2, added 0
+Progress: resolved 272, reused 209, downloaded 2, added 0
+Progress: resolved 515, reused 394, downloaded 5, added 0
+Progress: resolved 681, reused 545, downloaded 6, added 0
+Packages: +543
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 686, reused 550, downloaded 6, added 543, done
+ WARN  Issues with peer dependencies found
+.
+├─┬ @astrojs/starlight 0.43.3
+│ └─┬ @astrojs/mdx 8.2.0
+│   ├── ✕ unmet peer astro@^7.5.0: found 7.4.14
+│   └── ✕ unmet peer @astrojs/markdown-satteri@^0.5.0: found 0.4.10
+└─┬ suntory-theme 6.17.0
+  ├─┬ ec-lang-logo 1.0.5
+  │ └── ✕ unmet peer @expressive-code/core@^0.41.3: found 0.44.4
+  └─┬ expressive-code-language-badge 1.1.0
+    └── ✕ unmet peer @expressive-code/core@^0.41.3: found 0.44.4
+
+dependencies:
++ @astrojs/svelte 9.1.6 (9.1.7 is available)
++ astro 7.4.14 (7.5.1 is available)
++ suntory-theme 6.17.0
++ svelte 5.60.2
++ yaml 2.9.1
+
+Done in 5.8s using pnpm v10.34.9

@@ -1,0 +1,139 @@
+{
+  "work_package": "WP-L5-PKG",
+  "round": 5,
+  "red_baseline_commit": "7b216e8a431c7d76054b84134e8e5c3474acc5ff",
+  "green_candidate_commit": "f7517d19c601a7c9df1d746c0dcac6816b631f95",
+  "contract_delta_sha256": "883ba11c691a29670e9f7b57e8622695645a12ad96f2b99000fbe5060f0099c3",
+  "traceability": [
+    {
+      "defect": "D1",
+      "contract": "ICR-OD-05=A bundle classification; attachment boundaries for non-loader indexes",
+      "predicate": "Nested Index.MD / index.markdown must not publish attachments; protected symlink sources fail closed",
+      "check": "RED scripts/content-publication-red-r5.test.mjs D1 @ baseline export; GREEN scripts/content-publication-consistency.test.mjs D1",
+      "packed_check": "assert_r5.py r5d1 npm+pnpm",
+      "negative_control": "GREEN matrix test expects isLoadedPostFileName(legacy.markdown)===false",
+      "red_evidence": {
+        "command": "git archive 7b216e8a4 → $S/baseline-7b216e8a4; ln -s $W/node_modules; node --import tsx --test scripts/content-publication-red-r5.test.mjs",
+        "log": "/home/ian/workspace/l5-pkg-scratch/r5/red.publication-red-r5.baseline7b.log",
+        "sha256": "c77cf4c383f61f1bf900a0658a29024aac922217289433d27481652b5bd3a333",
+        "exit": 0,
+        "observation": "publishBundleAttachments published clip2.bin, clip3.bin, leak.bin without ATTACHMENT_PROTECTED_SOURCE"
+      },
+      "green_evidence": {
+        "log": "/home/ian/workspace/l5-pkg-scratch/r5/green.publication-consistency.candidate.log",
+        "sha256": "98e6501de9555bc43466df286e1869607a0e213a774aa1dae7f8ebf175618405",
+        "exit": 0,
+        "pass": 7
+      }
+    },
+    {
+      "defect": "D2",
+      "contract": "ICR-OD-05=A dual bundle index fail-closed",
+      "predicate": "index.md and index.mdx in one directory abort with ATTACHMENT_DUAL_BUNDLE_INDEX naming both files",
+      "check": "RED content-publication-red-r5.test.mjs D2; GREEN content-publication-consistency.test.mjs D2",
+      "packed_check": "assert_r5.py r5d2 npm+pnpm",
+      "negative_control": "r5d2 fixture requires diagnostic contains index.md and index.mdx (assert_r5 names both indexes)",
+      "red_evidence": {
+        "log": "/home/ian/workspace/l5-pkg-scratch/r5/red.publication-red-r5.baseline7b.log",
+        "sha256": "c77cf4c383f61f1bf900a0658a29024aac922217289433d27481652b5bd3a333",
+        "observation": "silent zero attachments; no ATTACHMENT_DUAL_BUNDLE_INDEX"
+      },
+      "green_evidence": {
+        "log": "/home/ian/workspace/l5-pkg-scratch/r5/green.publication-consistency.candidate.log",
+        "sha256": "98e6501de9555bc43466df286e1869607a0e213a774aa1dae7f8ebf175618405"
+      }
+    },
+    {
+      "defect": "D3",
+      "contract": "ICR-OD-16 wiki visibility; loader-backed targets only",
+      "predicate": "[[legacy]] must not resolve legacy.markdown private metadata into wiki cards",
+      "check": "RED content-publication-red-r5.test.mjs D3; GREEN content-publication-consistency.test.mjs D3",
+      "packed_check": "assert_r5.py r5d3 npm+pnpm (no Secret Legacy / card-wiki-link in linker HTML)",
+      "red_evidence": {
+        "log": "/home/ian/workspace/l5-pkg-scratch/r5/red.publication-red-r5.baseline7b.log",
+        "sha256": "c77cf4c383f61f1bf900a0658a29024aac922217289433d27481652b5bd3a333",
+        "observation": "remark wiki emits card-wiki-link with title Secret Legacy for legacy.markdown"
+      },
+      "green_evidence": {
+        "log": "/home/ian/workspace/l5-pkg-scratch/r5/green.publication-consistency.candidate.log",
+        "sha256": "98e6501de9555bc43466df286e1869607a0e213a774aa1dae7f8ebf175618405"
+      }
+    },
+    {
+      "defect": "D4",
+      "contract": "OD-03 / theme sitemap hidden scan",
+      "predicate": "Symlinked unlisted posts and symlinked directories appear in hidden slug set",
+      "check": "RED content-publication-red-r5.test.mjs D4; GREEN content-publication-consistency.test.mjs D4",
+      "packed_check": "assert_r5.py r5d4 sitemap excludes sym-unlisted and linkdir routes",
+      "red_evidence": {
+        "log": "/home/ian/workspace/l5-pkg-scratch/r5/red.publication-red-r5.baseline7b.log",
+        "sha256": "c77cf4c383f61f1bf900a0658a29024aac922217289433d27481652b5bd3a333",
+        "observation": "baselineScanHiddenSlugs skips symlinks; sym-unlisted and linkdir/note absent"
+      },
+      "green_evidence": {
+        "log": "/home/ian/workspace/l5-pkg-scratch/r5/green.publication-consistency.candidate.log",
+        "sha256": "98e6501de9555bc43466df286e1869607a0e213a774aa1dae7f8ebf175618405"
+      }
+    },
+    {
+      "defect": "D5",
+      "contract": "OD-03 sitemap slug identity",
+      "predicate": "Hidden slugs use loader route id slugification (my-note not My Note)",
+      "check": "RED content-publication-red-r5.test.mjs D5; GREEN content-publication-consistency.test.mjs D5",
+      "packed_check": "assert_r5.py r5d5 my-note absent from sitemap with route file present",
+      "red_evidence": {
+        "log": "/home/ian/workspace/l5-pkg-scratch/r5/red.publication-red-r5.baseline7b.log",
+        "sha256": "c77cf4c383f61f1bf900a0658a29024aac922217289433d27481652b5bd3a333",
+        "observation": "hidden set contains My Note; omits my-note"
+      },
+      "green_evidence": {
+        "log": "/home/ian/workspace/l5-pkg-scratch/r5/green.publication-consistency.candidate.log",
+        "sha256": "98e6501de9555bc43466df286e1869607a0e213a774aa1dae7f8ebf175618405"
+      }
+    },
+    {
+      "defect": "D6",
+      "contract": "ICR-OD-16 / packaged Pagefind scope",
+      "predicate": "Unlisted post title regions must not be Pagefind index inputs; createIndex scopes to data-pagefind-body",
+      "check": "RED packed consumer @ 7b216e8a4 tarball + HTML marker diff; GREEN assert_r5.py public pagefind + integration rootSelector",
+      "packed_check": "assert_r5.py public unlisted TITLE-direct absent; hello present (npm+pnpm)",
+      "negative_control": "RED unlisted title keeps data-pagefind-meta=title without ignore; GREEN sets data-pagefind-ignore=all",
+      "red_evidence": {
+        "tarball": "/home/ian/workspace/l5-pkg-scratch/r5/red-pack/suntory-theme-6.17.0.tgz",
+        "tarball_sha256": "015fa37e85246ffc0bd3833141202d2d9c60805e2a2cfbd7d8c481f47afd7a45",
+        "integration_sha256": "24d2bfdc94328144e4b5e91b9a0b49dc1c16c830020605ad88a791e8f1dd5ab0",
+        "html_markers_log": "/home/ian/workspace/l5-pkg-scratch/r5/red.d6.html-markers.log",
+        "html_markers_sha256": "cd946f4db923a691101b198dda0eb704c8c65a723d3c519202f3b243e8263588",
+        "observation": "red-pack npm public: title block has data-pagefind-meta=title; createIndex() without rootSelector in integration bundle"
+      },
+      "green_evidence": {
+        "tarball_sha256": "5facbcaba342a79066be6c97b090eb0d0b3f34a8ea0246d6244488c897cfd7b8",
+        "integration_sha256": "313f790151f28015454275c5adc978a9217ceeac5214a187b32622a42a99c0fd",
+        "html_markers": "green.npm.public title block data-pagefind-ignore=all; createIndex rootSelector [data-pagefind-body] excludeSelectors [data-pagefind-ignore]",
+        "assert_r5_log": "/home/ian/workspace/l5-pkg-scratch/r5/green.assert_r5.log",
+        "exit": 0
+      }
+    },
+    {
+      "defect": "D7",
+      "contract": "Delta §3–§4 documentation alignment",
+      "predicate": "content-guide and upgrade document index.md|mdx-only bundles and loader glob (not RED)",
+      "check": "docs discrepancy/correction record",
+      "correction": {
+        "files": ["docs/content-guide.md", "docs/upgrade.md"],
+        "candidate_tree": "efd9836b451efd2b824acb5ce31c8bd8065da393",
+        "observation": "Prior candidate prose implied broader bundle extensions; r5 docs state loader pattern **/*.{md,mdx} and index.md|index.mdx bundle indexes only"
+      },
+      "green_evidence": {
+        "delta_in_tree_sha256": "883ba11c691a29670e9f7b57e8622695645a12ad96f2b99000fbe5060f0099c3"
+      }
+    }
+  ],
+  "retained_r4_regression": {
+    "check": "packed assert.py green.npm + green.pnpm (public plain … collision) + extra.sh",
+    "npm_log_sha256": null,
+    "note": "See wp-l5-pkg-remediation-2026-12-12-r5.json packed_consumer section"
+  },
+  "red_harness_source": "/home/ian/workspace/l5-pkg-scratch/r5/content-publication-red-r5.test.mjs",
+  "baseline_export": "/home/ian/workspace/l5-pkg-scratch/r5/baseline-7b216e8a4"
+}

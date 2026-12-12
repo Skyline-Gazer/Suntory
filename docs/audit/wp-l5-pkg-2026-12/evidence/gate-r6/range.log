@@ -1,0 +1,28 @@
+✖ P-06: packed takumi-js matches the repository resolution exactly (4799.688165ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4957.919087
+
+✖ failing tests:
+
+test at scripts/package-boundary.test.mjs:127:1
+✖ P-06: packed takumi-js matches the repository resolution exactly (4799.688165ms)
+  AssertionError [ERR_ASSERTION]: takumi-js must be pinned exactly
+      at assertTakumiPin (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r6/range/scripts/package-boundary.test.mjs:119:9)
+      at TestContext.<anonymous> (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r6/range/scripts/package-boundary.test.mjs:144:2)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '^2.22.1',
+    expected: /^\d+\.\d+\.\d+$/,
+    operator: 'match',
+    diff: 'simple'
+  }

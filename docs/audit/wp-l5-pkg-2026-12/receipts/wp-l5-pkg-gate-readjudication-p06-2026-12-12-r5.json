@@ -1,0 +1,98 @@
+{
+  "type": "predicate_readjudication",
+  "append_only": true,
+  "predicate_id": "P-06",
+  "gate_round": 5,
+  "work_package": "WP-L5-PKG",
+  "prior_verdict": "PASS_WITH_LIMITATIONS",
+  "prior_receipt": {
+    "path": "/home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r5.json",
+    "sha256": "e679939b6052d8e3147b7831f4b44167a8cb5c1952d9ebf5d910ccf0acc156c0",
+    "note": "Original receipt byte-identical; not modified."
+  },
+  "errata": {
+    "path": "/home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-gate-errata-2026-12-12-r5.json",
+    "sha256": "0002a663e59c8e01e3e8e166e06d3cedde08407592355d185c4909224c138e21",
+    "pointer_corrections_accepted": true
+  },
+  "issued_at_utc": "2026-12-12T14:00:00.000Z",
+  "gate_owner_session": "orca_session_id:851baddd-dbd4-4de2-8767-46beb6514972",
+  "dispatch": "ctx_0d120b207494",
+  "task": "task_86fbfd14f2b5",
+  "authoritative_clause": {
+    "source": "/home/ian/workspace/suntory-continuity/dispatch/wp-l5-pkg-cbe-contract.md",
+    "source_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+    "predicate_id": "P-06",
+    "fixture": "empty dir with no pre-existing build artifact and no workspace link, `pnpm add <tarball>` with **no deployment adapter installed**, then build",
+    "expected": "build succeeds",
+    "negative": "same substitution control",
+    "failure_means": "C1 unproven",
+    "delta_r2_amends_p06": false
+  },
+  "limitation_not_a_waiver": {
+    "owner_waiver_present": false,
+    "contract_clause_permitting_extra_consumer_install": null,
+    "reasoning": "Contract delta r2 (2026-12-12) amends P-12 and P-13 only; it does not amend P-06. A gate limitation describing a post-install `pnpm add @takumi-rs/core-linux-x64-gnu` step is operational documentation, not a contract exception. P-04 optional peers in the packed manifest are sharp, @astrojs/check, and typescript—not a mandatory consumer-supplied Linux native binding for default OG image generation. No Owner waiver was issued for this candidate or clause."
+  },
+  "prior_gate_p06_claim": {
+    "receipt_result": "PASS",
+    "actual_satisfaction": false,
+    "reason": "Gate recorded PASS only after adding @takumi-rs/core-linux-x64-gnu to the green/pnpm consumer following a failed public fixture build without that dependency. That sequence is outside the frozen P-06 fixture (install tarball, then build succeeds)."
+  },
+  "gate_evidence_corroboration": [
+    {
+      "description": "First packed pnpm case sweep before takumi add",
+      "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.pnpm.cases.log",
+      "content": "green.pnpm.public exit 1 (first line)",
+      "build_failure_class": "ATTACHMENT/OG @takumi-rs native binding (same family as GC verify)"
+    },
+    {
+      "description": "Clean frozen-lockfile install succeeded; build failure is post-install",
+      "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.pnpm.install.log",
+      "sha256": "0b83f0fece0f72538aeb02905c5d49b0244a5ce0b54b0d9b10f29e3ebe995c2b",
+      "install_exit": 0
+    },
+    {
+      "description": "Passing public build retained takumi in package.json",
+      "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green/pnpm/package.json",
+      "note": "lists @takumi-rs/core-linux-x64-gnu 2.23.2 after manual add"
+    }
+  ],
+  "independent_gc_verify": {
+    "root": "/home/ian/workspace/l5-pkg-gc-verify/r5v/pnpm-fresh/",
+    "tarball_sha256": "5facbcaba342a79066be6c97b090eb0d0b3f34a8ea0246d6244488c897cfd7b8",
+    "files": [
+      {
+        "path": "/home/ian/workspace/l5-pkg-gc-verify/r5v/pnpm-fresh/package.json",
+        "sha256": "8e649ac343e79bbd7377f7e04ec63d456f30dde5336eebb7ffa7b939c40b201b"
+      },
+      {
+        "path": "/home/ian/workspace/l5-pkg-gc-verify/r5v/pnpm-fresh/pnpm-lock.yaml",
+        "sha256": "eec20af48350f0ea567410e239f975461d8de8f7d8938be73a6c48dc60d3e114",
+        "lockfile_contains_core_linux_x64_gnu": false
+      },
+      {
+        "path": "/home/ian/workspace/l5-pkg-gc-verify/r5v/pnpm-fresh/build2.log",
+        "sha256": "4595406decbbc19e6a066fc2b9b011d2d92ff1066c154a947da3ba8898b42444",
+        "build_exit": 1,
+        "failure_route": "/og/hello.png",
+        "failure_message": "Cannot find @takumi-rs/core-linux-x64-gnu"
+      }
+    ],
+    "install_exit": 0,
+    "pnpm_version": "10.34.9"
+  },
+  "predicate_readjudication": {
+    "P-06": {
+      "result": "FAIL",
+      "as_written": "A plain pnpm consumer that installs only the packed tarball and declared starter-like dependencies does not complete `pnpm run build` on Linux x64-gnu without an additional consumer dependency on @takumi-rs/core-linux-x64-gnu."
+    }
+  },
+  "verdict": {
+    "prior": "PASS_WITH_LIMITATIONS",
+    "corrected": "FAIL",
+    "changed": true,
+    "gate_consequence": "GATE-L5-PKG round 5 cannot stand as PASS or PASS_WITH_LIMITATIONS while P-06 is mandatory and unamended. One failed mandatory predicate blocks gate acceptance per frozen contract (no partial gate). P-05 npm path and other predicates are not re-litigated here; only P-06 is reversed substantively.",
+    "remediation_direction_note": "Product fix or contract change (Owner decision) required for pnpm consumers to build without manual platform native package install—not a gate limitation."
+  }
+}

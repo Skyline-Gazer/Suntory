@@ -1,0 +1,224 @@
+{
+  "work_package": "WP-L5-PKG",
+  "gate": "GATE-L5-PKG",
+  "round": 5,
+  "role": "Contractor",
+  "task": "task_f47fe9031341",
+  "dispatch": "ctx_150e8cbf0e9f",
+  "follow_up_task": "task_201258cef800",
+  "follow_up_dispatch": "ctx_6bc666dd16fc",
+  "evidence_task": "task_eaa0ae6a632a",
+  "evidence_dispatch": "ctx_ece8bae55c86",
+  "traceability": "/home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-traceability-r5.json",
+  "traceability_sha256": "d79f264d5baa6341d3fa0b733b90a863d48bb298dff05d4b2b1e15d509189de1",
+  "runtime": "cursor + composer-2.5",
+  "issued_at_utc": "2026-12-12T12:45:00.000Z",
+  "updated_at_utc": "2026-12-12T13:30:00.000Z",
+  "status": "Remediation delivered for independent revalidation. HOLD remains.",
+  "contract": "/home/ian/workspace/suntory-continuity/dispatch/wp-l5-pkg-cbe-contract.md",
+  "contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+  "delta": "/home/ian/workspace/suntory-continuity/dispatch/wp-l5-pkg-contract-delta-r2-2026-12-12.md",
+  "delta_sha256": "883ba11c691a29670e9f7b57e8622695645a12ad96f2b99000fbe5060f0099c3",
+  "delta_in_tree": "docs/wp-l5-pkg-contract-delta-r2.md",
+  "delta_in_tree_verified": true,
+  "prior_candidate": {
+    "commit": "7b216e8a431c7d76054b84134e8e5c3474acc5ff",
+    "tree": "6d1c8ecfcc19b1afa012ce2547964feed3d7faa5"
+  },
+  "candidate": {
+    "commit": "f7517d19c601a7c9df1d746c0dcac6816b631f95",
+    "tree": "efd9836b451efd2b824acb5ce31c8bd8065da393",
+    "branch": "l5-pkg",
+    "remote": "canonical/l5-pkg",
+    "pushed": true,
+    "biome_fixup_commit": "f7517d19c601a7c9df1d746c0dcac6816b631f95",
+    "remediation_commit": "db829bc7f96cdb72309aa4050192a3f890977908"
+  },
+  "pr": {
+    "number": 127,
+    "base": "dev",
+    "head": "l5-pkg",
+    "headRefOid": "f7517d19c601a7c9df1d746c0dcac6816b631f95",
+    "url": "https://github.com/Skyline-Gazer/Suntory/pull/127"
+  },
+  "ci_f7517d19c": {
+    "workflow_runs": [
+      {
+        "name": "quality",
+        "run_id": 48977490409,
+        "conclusion": "pass"
+      },
+      {
+        "name": "audit",
+        "run_id": 48977490303,
+        "conclusion": "pass"
+      },
+      {
+        "name": "Astro Build for Node.js 22",
+        "run_id": 48977490304,
+        "conclusion": "pass"
+      },
+      {
+        "name": "Astro Build for Node.js 24",
+        "run_id": 48977490304,
+        "conclusion": "pass"
+      },
+      {
+        "name": "Astro Check for Node.js 22",
+        "run_id": 48977490304,
+        "conclusion": "pass"
+      },
+      {
+        "name": "Astro Check for Node.js 24",
+        "run_id": 48977490304,
+        "conclusion": "pass"
+      }
+    ],
+    "local_biome": {
+      "command": "./node_modules/.bin/biome ci ./scripts --reporter=github",
+      "exit": 0,
+      "worktree": "/home/ian/workspace/suntory-worktrees/l5-pkg"
+    }
+  },
+  "defects": {
+    "D1": {
+      "summary": "Unloaded markdown-looking bundle indexes are attachment boundaries; protected symlink sources fail closed",
+      "red": "Contractor RED $S/baseline-7b216e8a4 + content-publication-red-r5.test.mjs: clip2/clip3/leak.bin published (log sha256 c77cf4c3…)",
+      "green": "scripts/content-publication-consistency.test.mjs D1 exit 0; ATTACHMENT_PROTECTED_SOURCE on leak.bin",
+      "fixed": true
+    },
+    "D2": {
+      "summary": "Dual index.md+index.mdx in one directory aborts with ATTACHMENT_DUAL_BUNDLE_INDEX naming both files",
+      "red": "Contractor RED D2: no ATTACHMENT_DUAL_BUNDLE_INDEX; zero attachments (c77cf4c3…)",
+      "green": "D2 test exit 0; diagnostic matches index.md and index.mdx",
+      "fixed": true
+    },
+    "D3": {
+      "summary": "Wiki links only resolve loader-backed .md/.mdx; legacy private/encryption hides targets",
+      "red": "Contractor RED D3: card-wiki-link + Secret Legacy for [[legacy]] (c77cf4c3…)",
+      "green": "D3 test exit 0; [[legacy]] stays plain text",
+      "fixed": true
+    },
+    "D4": {
+      "summary": "Sitemap hidden scan follows symlinked files and directories at loader paths",
+      "red": "Contractor RED D4: symlinked unlisted slugs absent from hidden set (c77cf4c3…)",
+      "green": "D4 test exit 0",
+      "fixed": true
+    },
+    "D5": {
+      "summary": "Hidden sitemap ids use postRouteIdFromFile slugification",
+      "red": "Contractor RED D5: hidden uses My Note not my-note (c77cf4c3…)",
+      "green": "D5 test exit 0; hidden set contains my-note",
+      "fixed": true
+    },
+    "D6": {
+      "summary": "Packaged consumer Pagefind indexes only data-pagefind-body; unlisted posts omit body/ignore title regions",
+      "red": "Contractor RED D6: pack 7b216e8a4 (015fa37e…); unlisted title has data-pagefind-meta without ignore; integration createIndex() (cd946f4d… html markers log)",
+      "green": "createIndex rootSelector [data-pagefind-body] + excludeSelectors; post title blocks set data-pagefind-ignore for unlisted/noindex",
+      "packed_consumer_search": "VERIFIED: green.npm.public and green.pnpm.public assert_r5.py TITLE-direct absent from pagefind gzip text; listed hello present",
+      "fixed": true
+    },
+    "D7": {
+      "summary": "docs/content-guide.md and docs/upgrade.md aligned to index.md|mdx-only bundles and loader glob",
+      "green": "docs updated; safety.md already deferred to content-guide migration section",
+      "fixed": true
+    }
+  },
+  "matrix": {
+    "harness": "scripts/content-publication-consistency.test.mjs",
+    "log": "/home/ian/workspace/l5-pkg-scratch/r5/green.content-publication.log",
+    "exit": 0,
+    "pass": 7,
+    "fail": 0
+  },
+  "artifacts": {
+    "tarball": "/home/ian/workspace/l5-pkg-scratch/r5/green/suntory-theme-6.17.0.tgz",
+    "sha256": "5facbcaba342a79066be6c97b090eb0d0b3f34a8ea0246d6244488c897cfd7b8",
+    "members": 303,
+    "integration_sha256": "313f790151f28015454275c5adc978a9217ceeac5214a187b32622a42a99c0fd",
+    "pack_log": "/home/ian/workspace/l5-pkg-scratch/r5/green.pack.log",
+    "pack_commit": "db829bc7f96cdb72309aa4050192a3f890977908"
+  },
+  "packed_consumer": {
+    "scratch": "/home/ian/workspace/l5-pkg-scratch/r5",
+    "npm_consumer": "/home/ian/workspace/l5-pkg-scratch/r5/green/npm",
+    "pnpm_consumer": "/home/ian/workspace/l5-pkg-scratch/r5/green/pnpm",
+    "install": {
+      "npm": "npm ci && npm install ../suntory-theme-6.17.0.tgz",
+      "pnpm": "pnpm install --frozen-lockfile from r4/green/pnpm tree; npm pack tarball reinstalled; @takumi-rs hoisted for OG native binding"
+    },
+    "cases_command": ". $S/env && bash $S/cases.sh green <npm|pnpm> public plain quoted alias tagged off password passwordHint encrypted cross escape collision r5d1 r5d2 r5d3 r5d4 r5d5",
+    "cases_log": {
+      "npm": "/home/ian/workspace/l5-pkg-scratch/r5/green.npm.cases.log",
+      "pnpm": "/home/ian/workspace/l5-pkg-scratch/r5/green.pnpm.cases.log"
+    },
+    "case_exits": {
+      "public": 0,
+      "plain": 1,
+      "quoted": 1,
+      "alias": 1,
+      "tagged": 1,
+      "off": 1,
+      "password": 1,
+      "passwordHint": 1,
+      "encrypted": 1,
+      "cross": 1,
+      "escape": 1,
+      "collision": 1,
+      "r5d1": 1,
+      "r5d2": 1,
+      "r5d3": 0,
+      "r5d4": 0,
+      "r5d5": 0
+    },
+    "assert_r4": {
+      "command": "python3 assert.py green.npm|green.pnpm <cases>",
+      "npm_log": "/home/ian/workspace/l5-pkg-scratch/r5/green.npm.assert.log",
+      "pnpm_log": "/home/ian/workspace/l5-pkg-scratch/r5/green.pnpm.assert.log",
+      "npm_exit": 0,
+      "pnpm_exit": 0,
+      "failures": []
+    },
+    "assert_r5": {
+      "command": "python3 assert_r5.py",
+      "log": "/home/ian/workspace/l5-pkg-scratch/r5/green.assert_r5.log",
+      "exit": 0,
+      "failures": []
+    },
+    "extra_draft_rebuild": {
+      "command": "bash extra.sh npm|pnpm",
+      "npm_log": "/home/ian/workspace/l5-pkg-scratch/r5/green.npm.extra.log",
+      "pnpm_log": "/home/ian/workspace/l5-pkg-scratch/r5/green.pnpm.extra.log",
+      "npm_exit": 0,
+      "pnpm_exit": 0
+    }
+  },
+  "suite": {
+    "node": {
+      "command": "node --import tsx --test scripts/*.test.mjs",
+      "tests": 218,
+      "pass": 218,
+      "fail": 0,
+      "exit": 0
+    },
+    "build": { "command": "pnpm build", "exit": 0 },
+    "check": { "command": "pnpm check", "exit": 0 },
+    "types": { "command": "pnpm type-check", "exit": 0 }
+  },
+  "docs_changed": [
+    "docs/content-guide.md",
+    "docs/upgrade.md"
+  ],
+  "red_transcripts": {
+    "baseline_export": "/home/ian/workspace/l5-pkg-scratch/r5/baseline-7b216e8a4",
+    "baseline_commit": "7b216e8a431c7d76054b84134e8e5c3474acc5ff",
+    "harness": "/home/ian/workspace/l5-pkg-scratch/r5/content-publication-red-r5.test.mjs",
+    "command": "ln -s $W/node_modules $S/baseline-7b216e8a4/node_modules && cd $S/baseline-7b216e8a4 && node --import tsx --test scripts/content-publication-red-r5.test.mjs",
+    "log": "/home/ian/workspace/l5-pkg-scratch/r5/red.publication-red-r5.baseline7b.log",
+    "sha256": "c77cf4c383f61f1bf900a0658a29024aac922217289433d27481652b5bd3a333",
+    "exit": 0,
+    "pass": 5,
+    "note": "RED tests assert defective baseline behavior (pass = confirmed leak). GREEN harness cannot load on 7b216e8a4 (missing content-loader.ts); content-publication-consistency.test.mjs runs only on candidate."
+  },
+  "limitations": []
+}

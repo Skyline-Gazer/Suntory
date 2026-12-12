@@ -1,0 +1,158 @@
+{
+  "type": "gate_receipt_errata",
+  "append_only": true,
+  "target_receipt": "/home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r5.json",
+  "target_receipt_sha256": "e679939b6052d8e3147b7831f4b44167a8cb5c1952d9ebf5d910ccf0acc156c0",
+  "target_receipt_note": "Original receipt file is left byte-identical; corrections apply only to interpretation and supplemental pointers below.",
+  "issued_at_utc": "2026-12-12T13:55:00.000Z",
+  "gate_owner_session": "orca_session_id:851baddd-dbd4-4de2-8767-46beb6514972",
+  "dispatch": "ctx_90418343f7b8",
+  "task": "task_f6f1c592642a",
+  "verdict_after_errata": "PASS_WITH_LIMITATIONS",
+  "verdict_changed": false,
+  "verdict_unchanged_rationale": "All three items are evidence-pointer or harness-wiring defects only. Predicate substance for P-06, P-08, and P-12 remains reproducible from the corrected files named below; no failed predicate outcome was misstated.",
+  "items": [
+    {
+      "id": 1,
+      "predicate": "P-06",
+      "receipt_field": "predicates.P-06.evidence",
+      "defect": "Receipt cited green.pnpm.install2.log (940 bytes), which records only a failed lock_pnpm.py run (FileNotFoundError for green/pnpm/suntory-theme-6.17.0.tgz). That is not the successful clean pnpm consumer install.",
+      "incorrect_pointer": {
+        "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.pnpm.install2.log",
+        "sha256": "406cca3d760ebf91d6f015e71150fa3b19e0a79048a6c348a2f9697088795df4",
+        "bytes": 940
+      },
+      "corrected_pointer": {
+        "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.pnpm.install.log",
+        "sha256": "0b83f0fece0f72538aeb02905c5d49b0244a5ce0b54b0d9b10f29e3ebe995c2b"
+      },
+      "install_command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r5 && source ./env && bash ./install.sh green pnpm",
+      "install_substeps": [
+        "cp -a $W/starter to $S/green/pnpm with suntory-theme file:../suntory-theme-6.17.0.tgz via lock_pnpm.py",
+        "devbox-install install --backend pnpm (pnpm install --frozen-lockfile)"
+      ],
+      "install_evidence": {
+        "exit_code": 0,
+        "backend": "pnpm",
+        "integration_sha256": "313f790151f28015454275c5adc978a9217ceeac5214a187b32622a42a99c0fd",
+        "log_line": "verified     node_modules backend = pnpm"
+      },
+      "build_evidence": {
+        "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.pnpm.public.log",
+        "sha256": "b3cb5f48b68753e8632c58d29355a0c47af7116e7dcfbf21be5703ea2b2fff01",
+        "exit_file": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.pnpm.public.exit",
+        "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "build_exit_code": 0,
+        "command": "cd $S/green/pnpm && pnpm run build -- --force"
+      },
+      "takumi_fixture_state": {
+        "before_frozen_install": "package.json did not list @takumi-rs/core-linux-x64-gnu (starter template only).",
+        "before_passing_public_build": "After first cases.sh pass, pnpm public fixture build failed (green.pnpm.cases.log records green.pnpm.public exit 1; OG @takumi-rs native binding missing). Then pnpm add @takumi-rs/core-linux-x64-gnu@2.23.2 was run in green/pnpm; subsequent public build succeeded (green.pnpm.cases2.log green.pnpm.public 0).",
+        "at_passing_build": "green/pnpm/package.json includes @takumi-rs/core-linux-x64-gnu 2.23.2 in dependencies (post-add state retained on disk).",
+        "base_build_without_takumi_attempted": true
+      },
+      "supplemental_pointers": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.pnpm.public.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.pnpm.public.exit"
+      ]
+    },
+    {
+      "id": 2,
+      "predicate": "P-12",
+      "receipt_field": "predicates.P-12.evidence",
+      "defect": "Receipt listed green.npm.assert.log and green.pnpm.assert.log as primary P-12 evidence. Both logs end with failures listing ten r5d* check names with False, which reads like predicate failure but is a harness mismatch.",
+      "incorrect_pointers": [
+        {
+          "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.npm.assert.log",
+          "sha256": "87077a46da17017a998cfa8a99f462d96d3b6eafcc9a4205e73fecfef9fa243d",
+          "tail": "failures ['r5d1 diagnostic', 'r5d1 no output', 'r5d2 diagnostic', 'r5d2 no output', 'r5d3 diagnostic', 'r5d3 no output', 'r5d4 diagnostic', 'r5d4 no output', 'r5d5 diagnostic', 'r5d5 no output']"
+        },
+        {
+          "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.pnpm.assert.log",
+          "sha256": "0da91315bdca2a9bbbae1b5c66884fc4de3643f5b6070a134c87e1bab020ea08",
+          "tail": "same ten-name failures list as green.npm.assert.log"
+        }
+      ],
+      "producer_script": {
+        "name": "assert.py",
+        "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/assert.py",
+        "sha256": "fc2f59dfed8ab68ac136632b9401b5fcd05047923e48b44e3953ea2ad6bd9228",
+        "still_exists": true,
+        "invocation": "python3 assert.py green.npm <cases> and python3 assert.py green.pnpm <cases> with cases including r5d1..r5d5",
+        "why_not_predicate_failures": "assert.py implements only legacy P-12 cases (public, plain, quoted, alias, cross, escape, collision, encryption keys). It has no branches for r5d1..r5d5, so those cases fall through the generic else branch and emit spurious False lines. r5 remediation checks belong to assert_r5.py."
+      },
+      "r5_script": {
+        "name": "assert_r5.py",
+        "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/assert_r5.py",
+        "sha256": "4863de65e036ba3642e8536d742dce32fab65d11eb3729bd3693df02c67adea5",
+        "still_exists": true
+      },
+      "reproducible_passing_evidence": [
+        {
+          "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.assert_r5.log",
+          "sha256": "970478af830b390394fc2923d2571a66bfa6c37fa885693cf3ddfa9864cab29c",
+          "content": "failures []",
+          "exit_code": 0
+        },
+        {
+          "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/publication-consistency.log",
+          "sha256": "0c459ca276bd2e97c136bc17366628c52b7491c448f934f3a6348601bd016a02",
+          "content": "7 tests, 7 pass, fail 0"
+        },
+        {
+          "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/headtests.log",
+          "sha256": "3eef1d874d98d5c4c8feb45c4725e8fbd93ad359c68410905b344adff7ddb071",
+          "content": "37 pass, fail 0 (package-boundary + security-regressions)"
+        }
+      ],
+      "corrected_predicate_p12_evidence": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/green.assert_r5.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/publication-consistency.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/headtests.log"
+      ],
+      "note_retained_r4_focus": "focus_checks.retained_r4 also cited the two assert.py logs; for retained legacy private/attachment cases, the passing portions of those logs (public + plain..encrypted + cross/escape/collision) remain valid; r5d lines should be ignored in favor of green.assert_r5.log.",
+      "not_reproducible_as_cited": "Re-running assert.py with r5d cases against current assert.py will reproduce the same spurious ten failures; that combination is not valid P-12 evidence. Re-running assert_r5.py reproduces PASS (failures [])."
+    },
+    {
+      "id": 3,
+      "predicate": "P-08",
+      "receipt_field": "predicates.P-08.evidence",
+      "defect": "Receipt cites only p09.npm.log without stating which P-08 elements it carries.",
+      "pointer": {
+        "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/p09.npm.log",
+        "sha256": "3d5977cf8268c5d56eb154c626aaff8ef5ed8a2e85fa9e75051b437817601674"
+      },
+      "negative_control_in_p09_npm_log": {
+        "present": true,
+        "line": "npm hash comparison rejected intentional modification",
+        "source": "upgrade.py intentional modification of data/preserve.txt after snapshot baseline"
+      },
+      "positive_author_tree_in_p09_npm_log": {
+        "explicit_log_lines": false,
+        "rationale": "upgrade.py asserts snapshot equality on success without printing; successful previous/upgrade/rollback cycles complete without AssertionError in the same transcript."
+      },
+      "positive_author_tree_artifacts": [
+        {
+          "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/npm-user-tree-previous.json",
+          "sha256": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc"
+        },
+        {
+          "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/npm-user-tree-upgrade.json",
+          "sha256": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc"
+        },
+        {
+          "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/npm-user-tree-rollback.json",
+          "sha256": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc"
+        }
+      ],
+      "corrected_p08_evidence_set": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/p09.npm.log",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/npm-user-tree-previous.json",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/npm-user-tree-upgrade.json",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r5/npm-user-tree-rollback.json"
+      ],
+      "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r5 && python3 upgrade.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r5 npm",
+      "exit_code": 0
+    }
+  ]
+}

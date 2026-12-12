@@ -1,0 +1,1020 @@
+{
+  "work_package": "WP-L5-PKG",
+  "gate": "GATE-L5-PKG",
+  "round": 6,
+  "verdict": "PASS",
+  "role": "Independent Gate Owner",
+  "session": "orca_session_id:bf8b180e-7d90-48b9-b20f-4060065ec17a",
+  "task": "task_93298bac6506",
+  "dispatch": "ctx_558ae03a0856",
+  "runtime": "Codex gpt-6.3-astra high, session turn_context",
+  "issued_at_utc": "2026-12-12T15:46:30.280949+00:00",
+  "baseline": "9c37b6258ca350638e06474e722e28f36b4157af",
+  "candidate": {
+    "commit": "6d307fa042d2698ec6de7f6473c08cc12aff9a37",
+    "tree": "dcafe7012773a75e8fff4bc9e3ce3b88b58080ae",
+    "branch": "l5-pkg",
+    "canonical_and_pr_match": true,
+    "workspace": "CHECK_OK:workspace_identity"
+  },
+  "artifact": {
+    "sha256": "6a2185fe8fe1396485a34fff65f3cbc8fba65175afb112177fc9e334628d159d",
+    "members": 303,
+    "non_dist_git_matches": 292,
+    "integration_sha256": "313f790151f28015454275c5adc978a9217ceeac5214a187b32622a42a99c0fd",
+    "manifest": "extracted/package/package.json",
+    "og_sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+    "distinct_RGB": 84,
+    "dimensions": [
+      1200,
+      630
+    ]
+  },
+  "sources": {
+    "wp-l5-pkg-cbe-contract.md": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+    "wp-l5-pkg-contract-delta-r2-2026-12-12.md": "883ba11c691a29670e9f7b57e8622695645a12ad96f2b99000fbe5060f0099c3",
+    "wp-l5-pkg-plan-delta-r6-2026-12-12.md": "04221694b12b206bc2bde5a9c95ed0adcc6a21ed574a559fae3da1a39ae3ef8d",
+    "wp-l5-pkg-gate-receipt-2026-12-12-r3.json": "18159cd7709589b4e5c5a0abe03dab748248dd3397b7a66ee8239d7dd03e5f70",
+    "wp-l5-pkg-gate-receipt-2026-12-12-r4.json": "a477dd6965cb7c09df904113a39960e7c5d73f327157f7b82a1d9d8d351f566e",
+    "wp-l5-pkg-gate-receipt-2026-12-12-r5.json": "e679939b6052d8e3147b7831f4b44167a8cb5c1952d9ebf5d910ccf0acc156c0",
+    "wp-l5-pkg-gate-readjudication-p06-2026-12-12-r5.json": "153849994c9a37bbc96eff109c34af0189366f19b7904b6c88315a8963170aba",
+    "wp-l5-pkg-remediation-2026-12-12-r6.json": "3303a686713769d7160f0a6d9acfea099e342f0a6d91efa6b85d64058d4a5d8f"
+  },
+  "predicates": {
+    "P-01": {
+      "fixture": "Candidate archive, npm pack and dry inventory",
+      "result": "PASS",
+      "observed": "303 unique files. All 292 non-dist blobs match Git. Required built entries, declarations, schema, layouts, styles and metadata present.",
+      "negative": "Injected starter, scripts, documentation, test, .env and gallery files absent. Missing integration and injected docs inventory rejected.",
+      "executions": {
+        "pack": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && npm pack --json --pack-destination /home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+          "output": "pack.log",
+          "exit": 0,
+          "sha256": "979fbd6d5227626c59df173a4c4abbb6ebb2ee60a7cfee566a08c8e7364dc4a5"
+        },
+        "dry": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && npm pack --ignore-scripts --dry-run --json",
+          "output": "dry.log",
+          "exit": 0,
+          "sha256": "7fcdffb0a833d14a9c8e463f7edf36b0ecc541164015cb0a5d564a8eb090900a"
+        },
+        "audit": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node audit.mjs",
+          "output": "audit.log",
+          "exit": 0,
+          "sha256": "a9658d389e4fa690fadfc938330b1e794e44034f1628e61b25d22da0fe9e743b"
+        },
+        "artifacts": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && python3 /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/artifacts.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+          "output": "artifacts.log",
+          "exit": 0,
+          "sha256": "cb828d5430b3a85029db85c2c70a57313ded1bfa0f9563e4e137d3d7dfd785e3"
+        },
+        "proof": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 proof.py",
+          "output": "proof.log",
+          "exit": 0,
+          "sha256": "6b3f14b48ae388ef696351e54f31d76fef8492e80473250df45e1bfd71bb3069"
+        }
+      }
+    },
+    "P-02": {
+      "fixture": "Installed export matrix",
+      "result": "PASS",
+      "observed": "Exact nine-key surface. Astro evaluated integration, collections, layouts and CSS. Config, public projection, CLI and metadata loaded.",
+      "negative": "Deep source, integration and config/public aliases each raised ERR_PACKAGE_PATH_NOT_EXPORTED.",
+      "executions": {
+        "audit": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node audit.mjs",
+          "output": "audit.log",
+          "exit": 0,
+          "sha256": "a9658d389e4fa690fadfc938330b1e794e44034f1628e61b25d22da0fe9e743b"
+        },
+        "exports": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node green/npm/exports.mjs",
+          "output": "exports.log",
+          "exit": 0,
+          "sha256": "f4994d0ee82c3d419254c0d56e5fa2f96985585a7db7be9f791ee5a1ced5a0f8"
+        },
+        "cli-import": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/green/pnpm && node --input-type=module -e await\\ import\\(\\\"suntory-theme/bin/cli.mjs\\\"\\)",
+          "output": "cli-import.log",
+          "exit": 0,
+          "sha256": "fdfc822a8183b56ddfee91d57efd92ab13d2f7a7476e3f0e32ee6dd2a7941247"
+        },
+        "controls": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 controls.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/diag",
+          "output": "controls.log",
+          "exit": 0,
+          "sha256": "371307e00bb03db998e33643fee5dbe573e84e16a1ca1f366345050c5d8c7241"
+        },
+        "boundary": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && node --test scripts/package-boundary.test.mjs",
+          "output": "boundary.log",
+          "exit": 0,
+          "sha256": "649c098f2b9fb8336cf970d4ac202e1751bf25e9c87622d020770f60ce5d3610"
+        }
+      }
+    },
+    "P-03": {
+      "fixture": "Packed lifecycle fields and foreground npm install",
+      "result": "PASS",
+      "observed": "No install hooks or theme execution. npm ignore-scripts was false.",
+      "negative": "Postinstall marker rejected by same manifest audit.",
+      "executions": {
+        "green.npm.install": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/green/npm && npm install /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/suntory-theme-6.17.0.tgz --foreground-scripts",
+          "output": "green.npm.install.log",
+          "exit": 0,
+          "sha256": "43d7df8ffd647175df08ef98da444572dd3b75ba0b080be26d020550687f3a09"
+        },
+        "audit": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node audit.mjs",
+          "output": "audit.log",
+          "exit": 0,
+          "sha256": "a9658d389e4fa690fadfc938330b1e794e44034f1628e61b25d22da0fe9e743b"
+        },
+        "badpack": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node negative.mjs",
+          "output": "badpack.log",
+          "exit": 0,
+          "sha256": "27b478f59f14023dad7a690843637ce4b7e107236804831c6fedaa48159e9cba"
+        },
+        "boundary": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && node --test scripts/package-boundary.test.mjs",
+          "output": "boundary.log",
+          "exit": 0,
+          "sha256": "649c098f2b9fb8336cf970d4ac202e1751bf25e9c87622d020770f60ce5d3610"
+        }
+      }
+    },
+    "P-04": {
+      "fixture": "Manifest, dependency usage table in audit.log, adapter inventory and isolated consumers",
+      "result": "PASS",
+      "observed": "Runtime references found, Astro/Svelte peers and three optional peers correct. No adapter in either clean lock. Separate site installed @astrojs/cloudflare 14.4.10 and built static.",
+      "negative": "All six adapter fields rejected. Bundled and vendored package inventories rejected. Astro check with checker absent and install declined named both required packages, exit 1.",
+      "executions": {
+        "audit": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node audit.mjs",
+          "output": "audit.log",
+          "exit": 0,
+          "sha256": "a9658d389e4fa690fadfc938330b1e794e44034f1628e61b25d22da0fe9e743b"
+        },
+        "badpack": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node negative.mjs",
+          "output": "badpack.log",
+          "exit": 0,
+          "sha256": "27b478f59f14023dad7a690843637ce4b7e107236804831c6fedaa48159e9cba"
+        },
+        "boundary": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && node --test scripts/package-boundary.test.mjs",
+          "output": "boundary.log",
+          "exit": 0,
+          "sha256": "649c098f2b9fb8336cf970d4ac202e1751bf25e9c87622d020770f60ce5d3610"
+        },
+        "adapter-install": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/adapter && npm install --prefer-offline /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/suntory-theme-6.17.0.tgz @astrojs/cloudflare@14.4.10",
+          "output": "adapter-install.log",
+          "exit": 0,
+          "sha256": "2da6cd86449bc4d4a2f265db508355470678f0ece7b6429aff3f505586f538a6"
+        },
+        "adapter-build": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/adapter && npm run build",
+          "output": "adapter-build.log",
+          "exit": 0,
+          "sha256": "19dd2ad69e6f7e4635d730705bb3204f16760b49f03ee306472b132ebc27abb7"
+        },
+        "peer": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/green/pnpm && bash -c printf\\ \\\"n\\\\n\\\"\\ \\|\\ timeout\\ 15\\ node_modules/.bin/astro\\ check",
+          "output": "peer.log",
+          "exit": 1,
+          "sha256": "4f4946d496b5218d6737c5a85e8ca5184f45d9c5324f4e4f32b75489515965bb"
+        },
+        "end": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 end.py",
+          "output": "end.log",
+          "exit": 0,
+          "sha256": "b4b33d690a6cf0bdcba317196a515adc99db3ce05a99bbb6d95552d4bb51385c"
+        }
+      }
+    },
+    "P-05": {
+      "fixture": "Fresh starter in green/npm on registry.npmjs.org",
+      "result": "PASS",
+      "observed": "Install and build exited 0 without adapter, prior lock, extra package or workspace link. All 303 installed files identical.",
+      "negative": "External source link and edited installed entry rejected.",
+      "executions": {
+        "green.npm.install": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/green/npm && npm install /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/suntory-theme-6.17.0.tgz --foreground-scripts",
+          "output": "green.npm.install.log",
+          "exit": 0,
+          "sha256": "43d7df8ffd647175df08ef98da444572dd3b75ba0b080be26d020550687f3a09"
+        },
+        "green.npm.build": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/green/npm && npm run build",
+          "output": "green.npm.build.log",
+          "exit": 0,
+          "sha256": "0e2bcafbb6eee49531147ac42543e294bf6bc5f9b1a01297e41ba0670a71097b"
+        },
+        "identity": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 identity-controls.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+          "output": "identity.log",
+          "exit": 0,
+          "sha256": "0d239b72e36ed0fed56c9cca1a45f544b882d41bda8e5ccc9b02fc91138a269f"
+        },
+        "artifacts": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && python3 /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/artifacts.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+          "output": "artifacts.log",
+          "exit": 0,
+          "sha256": "cb828d5430b3a85029db85c2c70a57313ded1bfa0f9563e4e137d3d7dfd785e3"
+        },
+        "proof": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 proof.py",
+          "output": "proof.log",
+          "exit": 0,
+          "sha256": "6b3f14b48ae388ef696351e54f31d76fef8492e80473250df45e1bfd71bb3069"
+        }
+      }
+    },
+    "P-06": {
+      "fixture": "Fresh starter in green/pnpm on registry.npmjs.org",
+      "result": "PASS",
+      "observed": "Install and build exited 0 without adapter, prior lock, extra package or workspace link. All 303 installed files identical.",
+      "negative": "External source link and edited installed entry rejected. Mirror r5 failed at OG, r6 succeeded. Range and resolution drift each failed for intended reason.",
+      "executions": {
+        "green.pnpm.install": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/green/pnpm && pnpm add /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/suntory-theme-6.17.0.tgz",
+          "output": "green.pnpm.install.log",
+          "exit": 0,
+          "sha256": "b682e07ea3a20217eda2e4754d30da88df16570af8181633a1e65290d3421644"
+        },
+        "green.pnpm.build": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/green/pnpm && pnpm run build",
+          "output": "green.pnpm.build.log",
+          "exit": 0,
+          "sha256": "382b4a45c9e3829de6619f5cef074b253e05471852fd7d9e910b634b8fd09ab0"
+        },
+        "identity": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 identity-controls.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+          "output": "identity.log",
+          "exit": 0,
+          "sha256": "0d239b72e36ed0fed56c9cca1a45f544b882d41bda8e5ccc9b02fc91138a269f"
+        },
+        "artifacts": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && python3 /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/artifacts.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+          "output": "artifacts.log",
+          "exit": 0,
+          "sha256": "cb828d5430b3a85029db85c2c70a57313ded1bfa0f9563e4e137d3d7dfd785e3"
+        },
+        "proof": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 proof.py",
+          "output": "proof.log",
+          "exit": 0,
+          "sha256": "6b3f14b48ae388ef696351e54f31d76fef8492e80473250df45e1bfd71bb3069"
+        },
+        "red.pnpm.install": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/red/pnpm && pnpm add /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/../gate-r5/suntory-theme-6.17.0.tgz",
+          "output": "red.pnpm.install.log",
+          "exit": 0,
+          "sha256": "c78eaa43ea191a0eac2722ab65f59919445ec367927058febcaf05452e09764e"
+        },
+        "repeat-red": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/red/pnpm && pnpm run build",
+          "output": "repeat-red.log",
+          "exit": 1,
+          "sha256": "63f4bab1e2c73df31f4e93ea9f8cea20d2aa30c90b59dcc1ecf4e0d4303f639e"
+        },
+        "mirror.pnpm.install": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/mirror/pnpm && pnpm add /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/suntory-theme-6.17.0.tgz",
+          "output": "mirror.pnpm.install.log",
+          "exit": 0,
+          "sha256": "c58cb8ae19049eef1f4022dcfd70b6f9ed6f7ea03a78cf672fcc8a604f7a582f"
+        },
+        "mirror.pnpm.build": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/mirror/pnpm && pnpm run build",
+          "output": "mirror.pnpm.build.log",
+          "exit": 0,
+          "sha256": "ab6f29f8af45c75607ad804229730f4e74f5ddab014a99fa3c2c7d716b64bc38"
+        },
+        "probe": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && bash probe",
+          "output": "probe.log",
+          "exit": 0,
+          "sha256": "594bf8c1bb2bc335ad7343e5af3bb1461e6b6419d17003307a362bf9d7b304be"
+        },
+        "range": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/range && node --test --test-name-pattern=P-06:\\ packed scripts/package-boundary.test.mjs",
+          "output": "range.log",
+          "exit": 1,
+          "sha256": "e4d7fd5b49bd4f2a86207a99dd12f0b201efac4c57a24dd214963ea8918c3f50"
+        },
+        "drift": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/drift && node --test --test-name-pattern=P-06:\\ packed scripts/package-boundary.test.mjs",
+          "output": "drift.log",
+          "exit": 1,
+          "sha256": "edf01032287cc4b450c8ebf327010e87168d6d97179ea342e50a33644f0fe962"
+        },
+        "boundary": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && node --test scripts/package-boundary.test.mjs",
+          "output": "boundary.log",
+          "exit": 0,
+          "sha256": "649c098f2b9fb8336cf970d4ac202e1751bf25e9c87622d020770f60ce5d3610"
+        }
+      }
+    },
+    "P-07": {
+      "fixture": "Repository starter with local tarball",
+      "result": "PASS",
+      "observed": "Both static builds passed using exports. README explains consumer install and configuration of adapter.",
+      "negative": "Undeclared starter import failed and installed-byte mutation rejected.",
+      "executions": {
+        "green.npm.build": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/green/npm && npm run build",
+          "output": "green.npm.build.log",
+          "exit": 0,
+          "sha256": "0e2bcafbb6eee49531147ac42543e294bf6bc5f9b1a01297e41ba0670a71097b"
+        },
+        "green.pnpm.build": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/green/pnpm && pnpm run build",
+          "output": "green.pnpm.build.log",
+          "exit": 0,
+          "sha256": "382b4a45c9e3829de6619f5cef074b253e05471852fd7d9e910b634b8fd09ab0"
+        },
+        "final": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 final-controls.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/deep",
+          "output": "final.log",
+          "exit": 0,
+          "sha256": "1624be304eabf52f6266c3765b0abbdd4ae3a2a786bf515fad874bef410d4c81"
+        },
+        "identity": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 identity-controls.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+          "output": "identity.log",
+          "exit": 0,
+          "sha256": "0d239b72e36ed0fed56c9cca1a45f544b882d41bda8e5ccc9b02fc91138a269f"
+        }
+      }
+    },
+    "P-08": {
+      "fixture": "Six author paths tracked in scratch Git index",
+      "result": "PASS",
+      "observed": "Status and SHA-256 maps identical for both managers. Starter content and config unchanged after build.",
+      "negative": "Conflicting bundle index.html failed ATTACHMENT_OUTPUT_COLLISION and generated page was preserved.",
+      "executions": {
+        "upgrade-npm": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 upgrade.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 npm",
+          "output": "upgrade-npm.log",
+          "exit": 0,
+          "sha256": "7f174f5d45478ddb743fbba7ee8fc37cd131582fa285c28147ce35b1d10b79c3"
+        },
+        "upgrade-pnpm": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 upgrade.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 pnpm",
+          "output": "upgrade-pnpm.log",
+          "exit": 0,
+          "sha256": "fa77cfdf42adb7c6f8ef0f3922cba37792b0c55e3255e2c7cba9f5b5ec81bc2b"
+        },
+        "controls": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 controls.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/diag",
+          "output": "controls.log",
+          "exit": 0,
+          "sha256": "371307e00bb03db998e33643fee5dbe573e84e16a1ca1f366345050c5d8c7241"
+        },
+        "proof": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 proof.py",
+          "output": "proof.log",
+          "exit": 0,
+          "sha256": "6b3f14b48ae388ef696351e54f31d76fef8492e80473250df45e1bfd71bb3069"
+        },
+        "end": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 end.py",
+          "output": "end.log",
+          "exit": 0,
+          "sha256": "b4b33d690a6cf0bdcba317196a515adc99db3ce05a99bbb6d95552d4bb51385c"
+        }
+      }
+    },
+    "P-09": {
+      "fixture": "Synthetic previous fixture 6.16.99, exact 6.17.0 pack, rollback",
+      "result": "PASS",
+      "observed": "Three snapshots per manager identical. Previous fixture only changes version in isolated copy.",
+      "negative": "Intentional data/preserve.txt mutation detected by both comparisons.",
+      "executions": {
+        "previous": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/previous && npm pack --ignore-scripts --pack-destination /home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+          "output": "previous.log",
+          "exit": 0,
+          "sha256": "39058a636878e4dd9edafdaf1da636c2cf9cee72c2b10d99183d7810172154a8"
+        },
+        "upgrade-npm": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 upgrade.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 npm",
+          "output": "upgrade-npm.log",
+          "exit": 0,
+          "sha256": "7f174f5d45478ddb743fbba7ee8fc37cd131582fa285c28147ce35b1d10b79c3"
+        },
+        "upgrade-pnpm": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 upgrade.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 pnpm",
+          "output": "upgrade-pnpm.log",
+          "exit": 0,
+          "sha256": "fa77cfdf42adb7c6f8ef0f3922cba37792b0c55e3255e2c7cba9f5b5ec81bc2b"
+        },
+        "end": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 end.py",
+          "output": "end.log",
+          "exit": 0,
+          "sha256": "b4b33d690a6cf0bdcba317196a515adc99db3ce05a99bbb6d95552d4bb51385c"
+        }
+      }
+    },
+    "P-10": {
+      "fixture": "Unrelated cwd with invalidDecoy and explicit --root",
+      "result": "PASS",
+      "observed": "Real site title canary in rendered index, successful builds.",
+      "negative": "No decoy marker anywhere in output.",
+      "executions": {
+        "final": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 final-controls.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/deep",
+          "output": "final.log",
+          "exit": 0,
+          "sha256": "1624be304eabf52f6266c3765b0abbdd4ae3a2a786bf515fad874bef410d4c81"
+        },
+        "base-npm": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base && env BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base/npm --force",
+          "output": "base-npm.log",
+          "exit": 0,
+          "sha256": "72232e144bba23f1044affed5986e3f294684229e53aa30a2d1fd9f2f882b2e0"
+        },
+        "base-pnpm": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base && env BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base/pnpm --force",
+          "output": "base-pnpm.log",
+          "exit": 0,
+          "sha256": "da2a4052dedbf664d686b8359b8db941d130d8d6f2f5625e7789ad47711aa558"
+        }
+      }
+    },
+    "P-11": {
+      "fixture": "BASE_URL=/blog/ on both installed trees",
+      "result": "PASS",
+      "observed": "Robots, RSS, Atom, sitemap and index, Pagefind and HTML discovery links passed.",
+      "negative": "Root-locked sitemap substitution rejected for each manager.",
+      "executions": {
+        "base-npm": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base && env BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base/npm --force",
+          "output": "base-npm.log",
+          "exit": 0,
+          "sha256": "72232e144bba23f1044affed5986e3f294684229e53aa30a2d1fd9f2f882b2e0"
+        },
+        "base-pnpm": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base && env BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/base/pnpm --force",
+          "output": "base-pnpm.log",
+          "exit": 0,
+          "sha256": "da2a4052dedbf664d686b8359b8db941d130d8d6f2f5625e7789ad47711aa558"
+        },
+        "artifacts": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && python3 /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/artifacts.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+          "output": "artifacts.log",
+          "exit": 0,
+          "sha256": "cb828d5430b3a85029db85c2c70a57313ded1bfa0f9563e4e137d3d7dfd785e3"
+        }
+      }
+    },
+    "P-12": {
+      "fixture": "Installed package publication, trust, attachment and discovery fixtures",
+      "result": "PASS",
+      "observed": "Draft preview HTTP 200 BODY-hidden, production zero draft bytes including no OG. Unlisted direct only, noindex listed, excluded from feeds, sitemap, LLM and Pagefind. Nested, localized and ordinary media plus public symlink resolved. Stale attachment removed. D1–D7 verified.",
+      "negative": "All five private variants and three encryption fields failed before output. Cross-protected source, escape, collisions, unsupported boundaries, dual indexes, gallery, secret and client import controls held.",
+      "executions": {
+        "publication": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 assert.py pub.pnpm public plain quoted alias tagged off password passwordHint encrypted escape collision",
+          "output": "publication.log",
+          "exit": 0,
+          "sha256": "58edc3a844058ffb5ac20078c9554d27e21cba04938eb1007ce39e957006614f"
+        },
+        "pub.pnpm.public": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.public.log",
+          "exit": 0,
+          "sha256": "78256d1e270d2b8a9b04188aa8d7de07e15e7cfde82cf5f89806b0ff596f7908"
+        },
+        "pub.pnpm.plain": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.plain.log",
+          "exit": 1,
+          "sha256": "e0cbbbb169e784d0297f8f296091125d1c79c05b2e4c2457a107043111fb6dc9"
+        },
+        "pub.pnpm.quoted": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.quoted.log",
+          "exit": 1,
+          "sha256": "8442f7ccffb7dbe0626588ed213be23df366382738809bcec714d08b70d94e96"
+        },
+        "pub.pnpm.alias": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.alias.log",
+          "exit": 1,
+          "sha256": "b11c433cb54ec53df8a82c1ddc60e94cd9a6ae16ca4bde0848db513ef85c06e3"
+        },
+        "pub.pnpm.tagged": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.tagged.log",
+          "exit": 1,
+          "sha256": "0b8aca77761df33c3178a5a56376b3880086b15893ad5f1b9940641aaecabee5"
+        },
+        "pub.pnpm.off": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.off.log",
+          "exit": 1,
+          "sha256": "06f579bd9c7ed184046d4f935dd7b456cd598ccb97c03d53c4ce29aff9f527ce"
+        },
+        "pub.pnpm.password": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.password.log",
+          "exit": 1,
+          "sha256": "7c8c48953a47bdce9c22f21c406953dd929966418f2813a578ccc7f94ab8a74e"
+        },
+        "pub.pnpm.passwordHint": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.passwordHint.log",
+          "exit": 1,
+          "sha256": "6f1a021061b4df6e1c7f777ef6ba8d5a59be218f775d8f885787b77cb81578e9"
+        },
+        "pub.pnpm.encrypted": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.encrypted.log",
+          "exit": 1,
+          "sha256": "1b7429326b46c0c0c8d1db43e83581c4a806778d663b2aee0844f9976d7867ed"
+        },
+        "pub.pnpm.escape": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.escape.log",
+          "exit": 1,
+          "sha256": "b18206fffcb1fdf167ed980943e179f7de0162a0e90430424394535f9b61cab6"
+        },
+        "pub.pnpm.collision": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.collision.log",
+          "exit": 1,
+          "sha256": "be64c922ed00a0c13fbc75bc33a6a299631959a6aa93801aff355253eb4c4f83"
+        },
+        "retry.pnpm.cross": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/retry/pnpm && pnpm run build -- --force",
+          "output": "retry.pnpm.cross.log",
+          "exit": 1,
+          "sha256": "3c6a67119457aac519707c22e6a6dccf4dfb2696dce961c40ae451572bcd8769"
+        },
+        "retry-check": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 assert.py retry.pnpm cross",
+          "output": "retry-check.log",
+          "exit": 0,
+          "sha256": "d6cd7fc1e7707b21f08071031e9763ae3a4a7e85f1e745204522f3fd1b9cb172"
+        },
+        "pub.pnpm.r5d1": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.r5d1.log",
+          "exit": 1,
+          "sha256": "7e7ed05edb1cdec27cb64c498df14222ab4b7cb691a86f9a3e57ec4aea192e6c"
+        },
+        "pub.pnpm.r5d2": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.r5d2.log",
+          "exit": 1,
+          "sha256": "f55b3f1070d71f49ee11a04921e9a2ac42f349e3c5e15ec0082e29517733bcfb"
+        },
+        "pub.pnpm.r5d3": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.r5d3.log",
+          "exit": 0,
+          "sha256": "f93ac94e4177ad63961e5082cdd384fc4bca1bde7319057caf4279340f1c8321"
+        },
+        "pub.pnpm.r5d4": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.r5d4.log",
+          "exit": 0,
+          "sha256": "6b2aee086cc6e39631d4bb9785393727a3de4123d0f1cdea19dc3ad23cbdfa64"
+        },
+        "pub.pnpm.r5d5": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pub.pnpm.r5d5.log",
+          "exit": 0,
+          "sha256": "073c544165ab55089c1e7c44d23c44fdc6cc336520a3120c1950133f82e2402f"
+        },
+        "d1-d5": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 assert_r5.py",
+          "output": "d1-d5.log",
+          "exit": 0,
+          "sha256": "55caff4d9e6855cc3827b3edeecbb8321e4478234861762e0190446293038149"
+        },
+        "nested": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/nested/pnpm && pnpm run build",
+          "output": "nested.log",
+          "exit": 0,
+          "sha256": "dbf06d6fb2e15de683f07818e579ef3217c34cb8372616c1b7b65f7e85866cea"
+        },
+        "controls": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 controls.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/diag",
+          "output": "controls.log",
+          "exit": 0,
+          "sha256": "371307e00bb03db998e33643fee5dbe573e84e16a1ca1f366345050c5d8c7241"
+        },
+        "more": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 more.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/deep",
+          "output": "more.log",
+          "exit": 0,
+          "sha256": "0e6a949007a6a1fd3a6d571dff8b60ab0ef6bc8eb14960d90f8e1067ae05ca22"
+        },
+        "exports": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node green/npm/exports.mjs",
+          "output": "exports.log",
+          "exit": 0,
+          "sha256": "f4994d0ee82c3d419254c0d56e5fa2f96985585a7db7be9f791ee5a1ced5a0f8"
+        },
+        "instrument": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node --test green/npm/instrument.test.mjs",
+          "output": "instrument.log",
+          "exit": 0,
+          "sha256": "f3691533650bd1f52c2f9b09c3d256f35c734ae9efc6afc55dc80a40fa7f0d89"
+        },
+        "regression": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && node --import tsx --test scripts/content-publication-consistency.test.mjs scripts/security-regressions.test.mjs scripts/attachment-containment.test.mjs scripts/config-schema.test.mjs scripts/config-defaults.test.mjs",
+          "output": "regression.log",
+          "exit": 0,
+          "sha256": "07640cd7d9648c3252238598cb2cf69c88f313dfff8a01e1d504ef70ace3b4cd"
+        },
+        "docs": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && node scripts/check-doc-links.mjs",
+          "output": "docs.log",
+          "exit": 0,
+          "sha256": "424229cc2b46927fdd5c9a72dca8f8c23f97a6be72b75e10d2b3d7115b70eb83"
+        },
+        "devget": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && curl -fsS -o /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/dev.html -w %\\{http_code\\} http://127.0.0.1:15682/posts/hidden/",
+          "output": "devget.log",
+          "exit": 0,
+          "sha256": "27badc983df1780b60c2b3fa9d3a19a00e46aac798451f0febdca52920faaddf"
+        },
+        "stop": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && node_modules/.bin/astro dev stop",
+          "output": "stop.log",
+          "exit": 0,
+          "sha256": "2ad5777cd123cc6b4b0bdae5eb44dc339ed30609bfe5920c86f8f05f6ac17535"
+        },
+        "stale": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && bash stale.sh",
+          "output": "stale.log",
+          "exit": 0,
+          "sha256": "d8800388d1fd978c168059d9e22d5617a0a75c915056783b513327a8a018888c"
+        },
+        "pnpm.stale": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/pub/pnpm && pnpm run build -- --force",
+          "output": "pnpm.stale.log",
+          "exit": 0,
+          "sha256": "c2d26d1e1e4f51d3f64bfa8caa801af19ebf2466f32d6ff45c15f3cb2f7fcb7e"
+        },
+        "end": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 end.py",
+          "output": "end.log",
+          "exit": 0,
+          "sha256": "b4b33d690a6cf0bdcba317196a515adc99db3ce05a99bbb6d95552d4bb51385c"
+        }
+      }
+    },
+    "P-13": {
+      "fixture": "§3.6 and OD-PKG-05 installed build matrix",
+      "result": "PASS",
+      "observed": "Empty root warning, missing opt-in success, alias warnings, legacyComments and devPrivatePreview removed-key migration warnings with identical runtime config and no preview.private. Exact legacy file and field with manual removal for false, draft migration otherwise.",
+      "negative": "Missing root without opt-in, missing asset, unknown config/frontmatter, declared and derived duplicate routes naming both files failed. Missing feed id OUT-0342 and decoded duplicate OUT-0414 have identity exits 2 and 5 respectively, Astro process 1.",
+      "executions": {
+        "roots": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/roots && python3 ../matrix.py pnpm",
+          "output": "roots.log",
+          "exit": 0,
+          "sha256": "fd2edf58faaed812f328e66cf3a053535ac2f77c71c6876bb4c1a5c4753fffb5"
+        },
+        "controls": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 controls.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/diag",
+          "output": "controls.log",
+          "exit": 0,
+          "sha256": "371307e00bb03db998e33643fee5dbe573e84e16a1ca1f366345050c5d8c7241"
+        },
+        "derived": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 extend.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/deep",
+          "output": "derived.log",
+          "exit": 0,
+          "sha256": "9d80ea8c5a6a0508812998a006dce16d4734f530248b0dc5909f860cdc52090e"
+        },
+        "more": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 more.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/deep",
+          "output": "more.log",
+          "exit": 0,
+          "sha256": "0e6a949007a6a1fd3a6d571dff8b60ab0ef6bc8eb14960d90f8e1067ae05ca22"
+        },
+        "packed-unit": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node --import /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo/node_modules/tsx/dist/loader.mjs --test green/feed.test.mjs green/npm/config.test.mjs",
+          "output": "packed-unit.log",
+          "exit": 0,
+          "sha256": "71095ec1541e1c640dd0655c82daa7b0cc13ab31bbb6f1e1c63d61867e449f1a"
+        },
+        "exports": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && node green/npm/exports.mjs",
+          "output": "exports.log",
+          "exit": 0,
+          "sha256": "f4994d0ee82c3d419254c0d56e5fa2f96985585a7db7be9f791ee5a1ced5a0f8"
+        },
+        "publication": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 assert.py pub.pnpm public plain quoted alias tagged off password passwordHint encrypted escape collision",
+          "output": "publication.log",
+          "exit": 0,
+          "sha256": "58edc3a844058ffb5ac20078c9554d27e21cba04938eb1007ce39e957006614f"
+        },
+        "end": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6 && python3 end.py",
+          "output": "end.log",
+          "exit": 0,
+          "sha256": "b4b33d690a6cf0bdcba317196a515adc99db3ce05a99bbb6d95552d4bb51385c"
+        }
+      }
+    },
+    "P-14": {
+      "fixture": "Shipped asset subset and matching ledger rows",
+      "result": "PASS",
+      "observed": "Candidate check-asset-provenance.mjs passed on extracted assets.",
+      "negative": "Injected unlicensed.svg failed with missing entry, exit 1.",
+      "executions": {
+        "artifacts": {
+          "command": "cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/repo && python3 /home/ian/workspace/l5-pkg-gate-scratch/gate-r6/artifacts.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+          "output": "artifacts.log",
+          "exit": 0,
+          "sha256": "cb828d5430b3a85029db85c2c70a57313ded1bfa0f9563e4e137d3d7dfd785e3"
+        }
+      }
+    }
+  },
+  "focus_checks": [
+    "git diff f7517d19c..6d307fa04 contains exactly four required paths. package.json pins takumi-js 2.22.1 and pnpm-lock.yaml aligns its importer. proof.py compared both files byte-for-byte after removing exactly one caret. Resolutions, integrity, private:true, dependency names and versions unchanged. No direct native packages or workarounds. The package-boundary regression and byte-identical PLAN delta provide required coverage and scope record.",
+    "Durable test runs npm pack --ignore-scripts, extracts package/package.json and compares against last YAML document importer resolution. Fresh suite 12/12. Scratch range and mismatched lock controls each exited 1 with distinct pin and equality assertions. Contractor RED/GREEN claims independently corroborated. Both committed deltas match dispatch bytes.",
+    "Mirror r5 SHA-256 5facbcaba342a79066be6c97b090eb0d0b3f34a8ea0246d6244488c897cfd7b8 resolved 2.23.2 without Linux GNU binding. Install 0, build 1 at /og/hello.png, repeated exit 1. Mirror native tarballs 2.23.2 HTTP 404 and 2.22.1 HTTP 200, official both 200. Mirror and official r6 pnpm add and build 0 with takumi-js, core and Linux GNU binding 2.22.1. No manual native install.",
+    "Pillow decoded both identical 1200×630 PNGs with 84 distinct RGB values. Inspected green.png thumbnail showing Hello, Starter post, site, author and date. Unchanged src/pages/og/[...slug].ts uses isPostRoutable(post.data,true), draft OG absent. No fallback for the card or suppressed failure.",
+    "D1 unsupported index boundaries and symlink, D2 dual indexes, D3 wiki metadata, D4 symlink sitemap, D5 slug normalization, D6 compressed Pagefind content and D7 docs/content-guide.md and docs/upgrade.md verified. Bundle uses parseFrontmatter, isPostRoutable, route slug and locale-qualified collision diagnostics. Additional 31 tests used a copy of packed integration with test-only exports appended. No consumer dependency edited.",
+    "Firefly-Docs follow-up remains external for legacy field migration, visibility and case-sensitive bundle routes. No other repository changed."
+  ],
+  "required_ci": [
+    {
+      "name": "quality",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6d307fa042d2698ec6de7f6473c08cc12aff9a37",
+      "details_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48991261124/job/150686126429"
+    },
+    {
+      "name": "Astro Check for Node.js 22",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6d307fa042d2698ec6de7f6473c08cc12aff9a37",
+      "details_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48991261040/job/150686126395"
+    },
+    {
+      "name": "Astro Build for Node.js 24",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6d307fa042d2698ec6de7f6473c08cc12aff9a37",
+      "details_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48991261040/job/150686126345"
+    },
+    {
+      "name": "Astro Build for Node.js 22",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6d307fa042d2698ec6de7f6473c08cc12aff9a37",
+      "details_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48991261040/job/150686126308"
+    },
+    {
+      "name": "audit",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6d307fa042d2698ec6de7f6473c08cc12aff9a37",
+      "details_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48991261084/job/150686126115"
+    },
+    {
+      "name": "Astro Check for Node.js 24",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6d307fa042d2698ec6de7f6473c08cc12aff9a37",
+      "details_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48991261040/job/150686126003"
+    }
+  ],
+  "pr": 127,
+  "mergeable": "MERGEABLE",
+  "integration": "HOLD",
+  "limitations": [
+    "Linux x64 glibc 2.43, Node 24.22.3, npm 11.19.1 and consumer pnpm 10.34.9. Fresh installs from starter with only theme spec removed before direct local tarball install. Repository pack built in git archive HEAD with hardlinked existing build dependencies. Clean consumer installs used no repository dependencies. Isolated registry stores. npm cache under /home. Prior fixture scripts adapted in scratch and rerun. No disk-blocked check.",
+    "Nonblocking upstream peer warnings for Astro, markdown-satteri and expressive-code. Missing starter avatar and favicon use existing transparent subimages. The card itself renders post-specific content. No contract waiver needed.",
+    "Initial cross fixture hit jsDelivr font fetch failure before control. Identical retry reached ATTACHMENT_PROTECTED_SOURCE. Astro dev detached, so preview helper exited early. Direct curl against its reported port returned 200 with BODY-hidden, then server stopped. Stale test ran separately.",
+    "Initial archive security run lacked Git metadata. git init in scratch restored check-ignore context and 78/78 passed. Initial link script path corrected to check-doc-links.mjs. Initial audit looked for old internal ownerOf name, corrected to sourceBlocked. Initial exploratory >100 color cutoff was unsupported by contract. Nonblank and non-placeholder confirmed by decode, content inspection and exact pixel count.",
+    "No inherited verdict. r5 re-adjudication FAIL preserved. No merge authorization. PR #127 HOLD and Stage-2 locked."
+  ],
+  "findings": [],
+  "unexecuted_mandatory_predicates": [],
+  "evidence_root": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r6",
+  "supporting_files_sha256": {
+    "devget.log": "27badc983df1780b60c2b3fa9d3a19a00e46aac798451f0febdca52920faaddf",
+    "pack.log": "979fbd6d5227626c59df173a4c4abbb6ebb2ee60a7cfee566a08c8e7364dc4a5",
+    "pub.pnpm.tagged.log": "0b8aca77761df33c3178a5a56376b3880086b15893ad5f1b9940641aaecabee5",
+    "pub.pnpm.escape.log": "b18206fffcb1fdf167ed980943e179f7de0162a0e90430424394535f9b61cab6",
+    "cli-import.log": "fdfc822a8183b56ddfee91d57efd92ab13d2f7a7476e3f0e32ee6dd2a7941247",
+    "end.log": "b4b33d690a6cf0bdcba317196a515adc99db3ce05a99bbb6d95552d4bb51385c",
+    "docs.log": "424229cc2b46927fdd5c9a72dca8f8c23f97a6be72b75e10d2b3d7115b70eb83",
+    "upgrade-npm.log": "7f174f5d45478ddb743fbba7ee8fc37cd131582fa285c28147ce35b1d10b79c3",
+    "previous.log": "39058a636878e4dd9edafdaf1da636c2cf9cee72c2b10d99183d7810172154a8",
+    "green.npm.install.log": "43d7df8ffd647175df08ef98da444572dd3b75ba0b080be26d020550687f3a09",
+    "instrument.log": "f3691533650bd1f52c2f9b09c3d256f35c734ae9efc6afc55dc80a40fa7f0d89",
+    "extra.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "green.npm.build.log": "0e2bcafbb6eee49531147ac42543e294bf6bc5f9b1a01297e41ba0670a71097b",
+    "pub.pnpm.password.log": "7c8c48953a47bdce9c22f21c406953dd929966418f2813a578ccc7f94ab8a74e",
+    "base-npm.log": "72232e144bba23f1044affed5986e3f294684229e53aa30a2d1fd9f2f882b2e0",
+    "adapter-install.log": "2da6cd86449bc4d4a2f265db508355470678f0ece7b6429aff3f505586f538a6",
+    "red.pnpm.build.log": "37f797f710104ed2bd6ffeee52a7e39ef219b0d32aa86f8fa8a068965d6c6215",
+    "boundary.log": "649c098f2b9fb8336cf970d4ac202e1751bf25e9c87622d020770f60ce5d3610",
+    "retry-cases.log": "99cae47702189f4d140b184f9bc5769732f78fe0170d152c49a90e99de83c090",
+    "dry.log": "7fcdffb0a833d14a9c8e463f7edf36b0ecc541164015cb0a5d564a8eb090900a",
+    "pub.pnpm.alias.log": "b11c433cb54ec53df8a82c1ddc60e94cd9a6ae16ca4bde0848db513ef85c06e3",
+    "regression.log": "07640cd7d9648c3252238598cb2cf69c88f313dfff8a01e1d504ef70ace3b4cd",
+    "drift.log": "edf01032287cc4b450c8ebf327010e87168d6d97179ea342e50a33644f0fe962",
+    "pub.pnpm.r5d4.log": "6b2aee086cc6e39631d4bb9785393727a3de4123d0f1cdea19dc3ad23cbdfa64",
+    "roots.log": "fd2edf58faaed812f328e66cf3a053535ac2f77c71c6876bb4c1a5c4753fffb5",
+    "stop.log": "2ad5777cd123cc6b4b0bdae5eb44dc339ed30609bfe5920c86f8f05f6ac17535",
+    "derived.log": "9d80ea8c5a6a0508812998a006dce16d4734f530248b0dc5909f860cdc52090e",
+    "final.log": "1624be304eabf52f6266c3765b0abbdd4ae3a2a786bf515fad874bef410d4c81",
+    "green.pnpm.build.log": "382b4a45c9e3829de6619f5cef074b253e05471852fd7d9e910b634b8fd09ab0",
+    "green.pnpm.install.log": "b682e07ea3a20217eda2e4754d30da88df16570af8181633a1e65290d3421644",
+    "audit.log": "a9658d389e4fa690fadfc938330b1e794e44034f1628e61b25d22da0fe9e743b",
+    "controls.log": "371307e00bb03db998e33643fee5dbe573e84e16a1ca1f366345050c5d8c7241",
+    "packed-unit.log": "71095ec1541e1c640dd0655c82daa7b0cc13ab31bbb6f1e1c63d61867e449f1a",
+    "base-pnpm.log": "da2a4052dedbf664d686b8359b8db941d130d8d6f2f5625e7789ad47711aa558",
+    "probe.log": "594bf8c1bb2bc335ad7343e5af3bb1461e6b6419d17003307a362bf9d7b304be",
+    "pub.pnpm.cross.log": "8fd598cad3c93162c230e90901f47119ea7a379b0763d28a931ce168c6db2315",
+    "more.log": "0e6a949007a6a1fd3a6d571dff8b60ab0ef6bc8eb14960d90f8e1067ae05ca22",
+    "red.pnpm.install.log": "c78eaa43ea191a0eac2722ab65f59919445ec367927058febcaf05452e09764e",
+    "retry-check.log": "d6cd7fc1e7707b21f08071031e9763ae3a4a7e85f1e745204522f3fd1b9cb172",
+    "exports.log": "f4994d0ee82c3d419254c0d56e5fa2f96985585a7db7be9f791ee5a1ced5a0f8",
+    "pub.pnpm.off.log": "06f579bd9c7ed184046d4f935dd7b456cd598ccb97c03d53c4ce29aff9f527ce",
+    "pub.pnpm.public.log": "78256d1e270d2b8a9b04188aa8d7de07e15e7cfde82cf5f89806b0ff596f7908",
+    "pub.pnpm.collision.log": "be64c922ed00a0c13fbc75bc33a6a299631959a6aa93801aff355253eb4c4f83",
+    "cli.log": "fdfc822a8183b56ddfee91d57efd92ab13d2f7a7476e3f0e32ee6dd2a7941247",
+    "public-assert.log": "d6a7bf6443abe951ffc17b257d84162deaf89220e5e5323ee314a02243f51c2b",
+    "d1-d5.log": "55caff4d9e6855cc3827b3edeecbb8321e4478234861762e0190446293038149",
+    "initial-audit.log": "0ba3d1d7d18af2f9f3507180c1a02a95f8286864cb899f90b1ee8353c208d92e",
+    "pub.pnpm.quoted.log": "8442f7ccffb7dbe0626588ed213be23df366382738809bcec714d08b70d94e96",
+    "badpack.log": "27b478f59f14023dad7a690843637ce4b7e107236804831c6fedaa48159e9cba",
+    "pub.pnpm.encrypted.log": "1b7429326b46c0c0c8d1db43e83581c4a806778d663b2aee0844f9976d7867ed",
+    "pub.pnpm.r5d2.log": "f55b3f1070d71f49ee11a04921e9a2ac42f349e3c5e15ec0082e29517733bcfb",
+    "artifacts.log": "cb828d5430b3a85029db85c2c70a57313ded1bfa0f9563e4e137d3d7dfd785e3",
+    "proof.log": "6b3f14b48ae388ef696351e54f31d76fef8492e80473250df45e1bfd71bb3069",
+    "final-pr.log": "ec00293703ee35c386afa847126480f67c4b9058847ff540319847e601799a14",
+    "nested.log": "dbf06d6fb2e15de683f07818e579ef3217c34cb8372616c1b7b65f7e85866cea",
+    "stale.log": "d8800388d1fd978c168059d9e22d5617a0a75c915056783b513327a8a018888c",
+    "pnpm.preview.log": "e84073d75e7cfab2da4569058e8da1d993a2aa7cdc5276d5adf3db8b12570447",
+    "pub.pnpm.r5d3.log": "f93ac94e4177ad63961e5082cdd384fc4bca1bde7319057caf4279340f1c8321",
+    "upgrade-pnpm.log": "fa77cfdf42adb7c6f8ef0f3922cba37792b0c55e3255e2c7cba9f5b5ec81bc2b",
+    "mirror.pnpm.install.log": "c58cb8ae19049eef1f4022dcfd70b6f9ed6f7ea03a78cf672fcc8a604f7a582f",
+    "mirror.pnpm.build.log": "ab6f29f8af45c75607ad804229730f4e74f5ddab014a99fa3c2c7d716b64bc38",
+    "pnpm.stale.log": "c2d26d1e1e4f51d3f64bfa8caa801af19ebf2466f32d6ff45c15f3cb2f7fcb7e",
+    "retained.log": "45fad83d8e5cabae6745d1b3914c7198647311f3859aa4c2cd6d6dadfc4e523b",
+    "pub.pnpm.cases.log": "46c9cca92cc5accec82305c4c364d007a6e98a1c7b0f8259b1c349a1757eb2bf",
+    "pub.pnpm.r5d5.log": "073c544165ab55089c1e7c44d23c44fdc6cc336520a3120c1950133f82e2402f",
+    "links.log": "b95edb09d658e21c6aeb8e43878d6c598470802ccdc24d90dbd8cd2c90509f7f",
+    "publication.log": "58edc3a844058ffb5ac20078c9554d27e21cba04938eb1007ce39e957006614f",
+    "initial-proof.log": "4a44aef8e84413cd32df56396b5f305f299223e72f9d3cf1b3b9e5825b60d739",
+    "peer.log": "4f4946d496b5218d6737c5a85e8ca5184f45d9c5324f4e4f32b75489515965bb",
+    "retry.pnpm.cross.log": "3c6a67119457aac519707c22e6a6dccf4dfb2696dce961c40ae451572bcd8769",
+    "repeat-red.log": "63f4bab1e2c73df31f4e93ea9f8cea20d2aa30c90b59dcc1ecf4e0d4303f639e",
+    "adapter-build.log": "19dd2ad69e6f7e4635d730705bb3204f16760b49f03ee306472b132ebc27abb7",
+    "identity.log": "0d239b72e36ed0fed56c9cca1a45f544b882d41bda8e5ccc9b02fc91138a269f",
+    "range.log": "e4d7fd5b49bd4f2a86207a99dd12f0b201efac4c57a24dd214963ea8918c3f50",
+    "pub.pnpm.plain.log": "e0cbbbb169e784d0297f8f296091125d1c79c05b2e4c2457a107043111fb6dc9",
+    "pub.pnpm.r5d1.log": "7e7ed05edb1cdec27cb64c498df14222ab4b7cb691a86f9a3e57ec4aea192e6c",
+    "pub.pnpm.passwordHint.log": "6f1a021061b4df6e1c7f777ef6ba8d5a59be218f775d8f885787b77cb81578e9",
+    "mirror.pnpm.env": "3b935324f291cdb8a98a2525fcfb8e4d3961201fad7a4602d91935fefc4a7080",
+    "green.npm.env": "d7f63d415909d6581ae7abdef24028a0486cc18349bcc8bc5604876aa226acbb",
+    "green.pnpm.env": "e34ec5206efc7f0bc4012e8f1a5c004352e9315c33832dcf76e502c173160873",
+    "red.pnpm.env": "e5e342b18005f9f64ff21e9b272fdaf4ca67ab091bcce5560cbcfcefc1a0bf87",
+    "extend.py": "a2785cc7feac7d9170f1b2d219253d0ec6be49ae87ad6fc73ab467f0533fb57d",
+    "matrix.py": "73fc64672977fc70121cff27ae1d72f973c395c1296f7f62dd5717a2f153c0c2",
+    "upgrade.py": "0dd9e3012b2f127d09bf5634d8a0c5d933d58fa2a03c7e92ce8fa4f3f39e27ed",
+    "more.py": "1b5f5947174cca5bb6d7b5f8061704809b93764e1f56aa9b91ac9ef57e8e206d",
+    "identity-controls.py": "d9207e50014f545b4c66f3f46130cf1578462f861a07a383ac51c8fea9ff812b",
+    "swap.py": "8c37006663661126a325aa982c8252a60e32923f0f5340409cf7d8e9b72215e1",
+    "dev.py": "6c1f48f4475e40f78419073a1f3c6dc3e6437c06624747cdae03db9c12516d3f",
+    "controls.py": "652c80138de80be5b71428ca5fdd13c438e7fc7aa7a1c391c37efba23f032bdd",
+    "artifacts.py": "37ce33ef2265e9ae2cb6ffc0f39cf4efff87407fa3e285457dd067d31d616faa",
+    "assert_r5.py": "b9abfcb48d552238ef4b7485625685e09538ba64cfc3f2381ad0a509c12e2de6",
+    "lock_pnpm.py": "b1ab51b47a20a02190757e16fec01c886f1d852b3897726be5d027b9c2f951a2",
+    "publication.py": "30566808ead41cdb91a58431505cb85b6837bb67750d998a903939a85511073f",
+    "assert.py": "fc2f59dfed8ab68ac136632b9401b5fcd05047923e48b44e3953ea2ad6bd9228",
+    "lock.py": "04cbae4f809f13b913418f5d88e1634b24251b6876c81b9055f3563e114feb29",
+    "end.py": "237ce6dff8ce8ebaa814bc19b592dac8f2e62a192cde70054fa3df94f9b83f74",
+    "proof.py": "47318c9920648809e8e0b0e67acc5ab796fb0514057c18c9028ecc87c8ded4eb",
+    "receipt.py": "bb2f06214a6b2a2ad1dd113363fe16ab2ed26779e47b8bf10b6dbf1a7868c9d9",
+    "final-controls.py": "8f8a11fe9767cec23c5453eff7f8febd23c2da8e986ee1323e89b556cde81856",
+    "negative.mjs": "afc98b282d3546005e5638b74f8f5fdabcb116fd72b60e4fb27787959c98951d",
+    "audit.mjs": "1a58f42c8f70b91718b9bb6dd0156557a340adfcf1a73b3a3fb6f0b97330a208",
+    "cases.sh": "9c3a5d4102d1ed8812edb5adb572db1b07d9dd825da76d90c5a54bfd487efeba",
+    "install.sh": "58d787975854bdcd9acffdbdb0d88c6d11fca7836464f903fa0c497f4b745a44",
+    "stale.sh": "eb6b96471db85cc688c48bd2743b9612a25defa2a5f1f3482aa3bd23de82b7f2",
+    "extra.sh": "6015937f8015653ec3f154d9850b2678802cca07cd780d62a57658d92a7b89ff",
+    "pnpm-user-tree-previous.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "pnpm-user-tree-rollback.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "dry.json": "9891d1357a8f6c4ae68f8c73d0966205cf712f8dfef8adc661cc685a7ce69503",
+    "pnpm-user-tree-upgrade.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "npm-user-tree-rollback.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "pack.json": "9891d1357a8f6c4ae68f8c73d0966205cf712f8dfef8adc661cc685a7ce69503",
+    "npm-user-tree-upgrade.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "checks.json": "740852bb4fdf5c8fdb6e4f6fa3dd62ff6aff67310fffa249895d52c90851db11",
+    "npm-user-tree-previous.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "npm-user-tree-previous.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "npm-user-tree-upgrade.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "pnpm-user-tree-previous.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "pnpm-user-tree-upgrade.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "npm-user-tree-rollback.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "pnpm-user-tree-rollback.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "env": "e66d620d5d7f84177504bc3c59ae5d21a07068129430e94b0623bf64fa533fb5",
+    "fresh": "13a3f0eef3d4e84a871694a3eedbfb152ded520f929a2985a49b587ac1ae1fac",
+    "clone": "0d396f51a838ac058c8c7aa8ed056495a266e62e002bdfd636bf64436f0fb4a4",
+    "probe": "fe5ef8f53593adebb2c54028133f587745f2708c1966c9c462804c053002f2d1",
+    "binding": "5d5e7f7d72ae0a9dfe115c6665105a26f70220239275cefc7be24b62eb4efd32",
+    "dev.html": "6735ceaa2fb201b1bdbb05f51babb082c16316532b47c9d1a10e2f78d6fc1287",
+    "green.png": "d44772d0036c49aad2bc5983bf695bdcc74f725bc0c3e0276dd7bca233ac290b",
+    "diag/packed-config-removed.log": "ceb45efe520df372e37859b1eed229bbbaf70e05c557669082808941dcec0789",
+    "diag/packed-attachment-collision.log": "d14fbfe07b2deb487fbfb2dc86869e04ce5e4c421ac7bf7b0fd20ae753155dc9",
+    "diag/packed-duplicate-route.log": "92dbbe977b76dc84b763f1b8fba51514b464260e793b9bdf1c36986e04f2d6ba",
+    "diag/packed-legacy-password.log": "7dab9c36074d381fcfbf0b49214e9dc090901922a42dca4b79900a4c6b9220b1",
+    "diag/packed-positive.log": "60c92c3c4fb3e98466b4c7a7440f30241302c09de6412db330ea94b4e2a11be0",
+    "diag/packed-config-missing.log": "6845f46ead4935e82a76ad1e096c7f6a733c85f05d6fe445f769bc7948062431",
+    "diag/packed-unknown-frontmatter.log": "2b021ac2fc35707d79c6be06b8ebcd24cfc98ed3ed89a6d8438550f2380eb7ea",
+    "diag/packed-duplicate-feed-id.log": "95a51414bdc64b9159d6eb4015c82dd54fe2b853638e56965d5656dba105634a",
+    "diag/packed-declared-id-missing.log": "3c17a1dee5ca6eec1dc34602dc14a14ca33df73eb4cbc67bfe9a292bb948258e",
+    "diag/packed-config-unknown.log": "b903c23ac5c6774999690f6022341c1ac4f54281fa46fba9b755b8008380216f",
+    "diag/packed-gallery.log": "478bc969f35ddec2fd1a7a566f70e2b1e41c198468c06cba81384591a9871a52",
+    "diag/packed-attachment-missing.log": "56ea74eafda5953e3de0d7b0038d2791ac2f4a623725b8f9ebf891bb450a8664",
+    "deep/decoded.log": "361bfa11cc6f775fb57a26105c75eb804eb1d64c45fc0090701316dd79752670",
+    "deep/client-config.log": "79c98864eb5d97c7becfda59a00aa019c23105090a60eeb148cce0660cf7b314",
+    "deep/starter-deny.log": "fb4ad20fe0620dc7dfa8adc6b2fcb1cdc73db36522291f9b5ecaed0263e03fdc",
+    "deep/derived-duplicate.log": "3be0d7cf087f1c1fa3e16c76a039c091e9deae05d5dd9d66a148293b76111488",
+    "deep/default-config.log": "7bd83602f2a9b14c9ac9e1739c62baad7afce3f55a593b0b292928e03f657b99",
+    "deep/decoy-real.log": "7d67a29e3d1595144c82ff2739de58e3768ec4180278923fc0f90e1e8f551c53",
+    "deep/alias.log": "1c51fa08f175bb712d36fe491438e9087a30d7be4aaddcdb22a303f12f9189c0",
+    "roots/pnpm-empty.log": "cfba6bc8b8fd2222b12858700190093ad732c15e5c1e9e98b96e6cb8edc0ffd7",
+    "roots/pnpm-missing.log": "6b31a86834170204d59250fa0f0488986b7216f386503b94617a91b1f9f9b4af",
+    "roots/pnpm-allowed.log": "c771982c03d63795f8496b4e021a2087482046804588fbe8dc94189c11877de3",
+    "roots/pnpm-matrix.json": "98baef7eda08a56b82acfa96326049532a9fc29c0217ae6b3de5e4c6f58166f9",
+    "green/npm/package.json": "b06d1de0afc7e8eb0c4bf84dab264467362dd7a4fcec59ed2c9fdcae67a58e2e",
+    "green/pnpm/package.json": "7d2ab7a240aa6ef2edc48d7cc2c78711f64386545aed35e2650c3a7b6ab1a1e1",
+    "green/npm/package-lock.json": "eec8d8d62daacfb094db2360d88fc508c0e9d1e3bca2f428805de67afd743586",
+    "green/pnpm/pnpm-lock.yaml": "858ec1b0f4ca9eafe3518a81839bcb910e77dbebe9d60537c0e2c23fe08b9a00",
+    "green/npm/exports.mjs": "82853eaf5be08b53fc25d1c1ce970b7e261c543c91cb27a37d0e0a18e7f85d62",
+    "green/npm/astro.config.mjs": "79a6941317848a874a6909e3e3383fe41b73a9875fd1a6be5433aaae6446bae7",
+    "green/npm/instrument.mjs": "c6d1a241461dce20c6a4cf970dfec5f456591e4613dc1d4ae7262acd45ec89c4",
+    "green/npm/config.test.mjs": "55a754bb661e72e6a96d9dad15bf4274b357cc4b6d51a46501dc1dbcbac4442b",
+    "green/npm/instrument.test.mjs": "461c0c7a2fa8a7e92148f1d02d4644c0d1f2316ee563baeff8a57c6c15caa740",
+    "green/feed.test.mjs": "514c434964f59108e161386ccd01466eef38ee45fc6631d92ee317520dae459c",
+    "red/pnpm/pnpm-lock.yaml": "581617d7ac0836d65416256915da1426c5c855bca0fdb10cda5a57d1250c0dd3",
+    "mirror/pnpm/pnpm-lock.yaml": "3a47a3020e92ee7933f4a91e73d39edb4bdbe151755ffdb07f02f555cb4266dc",
+    "red/pnpm/package.json": "19f6f55a5a5b6752ecc47e7571a661ec9f358d4f19154cc3550010030f1886d9",
+    "mirror/pnpm/package.json": "7d2ab7a240aa6ef2edc48d7cc2c78711f64386545aed35e2650c3a7b6ab1a1e1",
+    "extracted/package/package.json": "3275c4ce5d19ec329561653ca087901db3e9710e1ac65c7a12da298e5d3d8c21",
+    "results/pub.pnpm.encrypted/input": "edd49cccd6eaed369c8414ef8e365ab1ffd5a12f843dfae752650f42e7f8cb48",
+    "results/pub.pnpm.r5d2/input": "be03fdb4adbe0f5dc84cc4116e515abc0efd2ca9a44f6330082787d90db69a90",
+    "results/pub.pnpm.alias/input": "624d76142916c0236e53339e9307b5f507de7d8cd6c028559c3f51131120e863",
+    "results/pub.pnpm.quoted/input": "e8666f9378aaf2231f34fcd62035e67c7f3c419e099a2b7cbd76e4e8ab9d921d",
+    "results/pub.pnpm.collision/input": "b8fbcee8b125dca7734c13d1c98c7891ce862913fd46f9885160c046d9380e11",
+    "results/pub.pnpm.plain/input": "569da461a5024eeb1fea76039636b34aa3e49418bcf36ed3526547b4b8501d39",
+    "results/pub.pnpm.cross/input": "631735f52c82ad4968f37661382e4716afa06c04d22567f73f6f044ff3eb2b03",
+    "results/pub.pnpm.escape/input": "7b97a8e02b6ed502fb47b06064654541e437158e2d70ef3cafac8dadb72ce4ab",
+    "results/pub.pnpm.public/input": "ff05195d6eab3ddd830f6f54bfe087559dd3e564eba210a24f42de03acb03105",
+    "results/pub.pnpm.r5d5/input": "a18c786147dd886675d3caf5289593647e013b6272de0a38f8db0ec1c4686e2b",
+    "results/retry.pnpm.cross/input": "631735f52c82ad4968f37661382e4716afa06c04d22567f73f6f044ff3eb2b03",
+    "results/pub.pnpm.r5d3/input": "dfd19ba1446c5039f41ea04bcac22decab7417777c262952c3336ab3cdfe6c31",
+    "results/pub.pnpm.tagged/input": "1f9b67a59b0709ee99521ddcbf9bccd32b313eda6c8d0424431a21e68f271ca7",
+    "results/pub.pnpm.password/input": "5aad8a2ef44bb992b9c241ef6ca9ffd0d9577a4fa9eef6af0a430e98508beef7",
+    "results/pub.pnpm.passwordHint/input": "2fc2d54c4a72c29a0692a8b52587e7c4b09e617a381803ff0347680480950a00",
+    "results/pub.pnpm.off/input": "212b6bc445c02b904d048df6fd8690dceceb331872f5f21ff314cc6c105bdfba",
+    "results/pub.pnpm.r5d4/input": "eb42fd8964b85763e8b9832f750919ace8f56786e73a76253242bad80214dcfe",
+    "results/pub.pnpm.r5d1/input": "e5b4a26d6f1d77d042fe07e6542fa68f10c80fb9614f51d02003c403c8162704",
+    "results/pub.pnpm.encrypted/check": "b170f4e8bac43e2fbc2370c311ca5b30a0b93f461c2faaff11f094ee9e48861d",
+    "results/pub.pnpm.r5d2/check": "c1de5460cab2b77cb2d027e2db9180c5fe3748515427d40c7e92d42a92fe83f7",
+    "results/pub.pnpm.alias/check": "b9962ea4784a5741406daba876508c303d0b304e580939e1208627fa1a41eba4",
+    "results/pub.pnpm.quoted/check": "959b2691069eef96699d5ec28b092c3d9c753580babfc33598568a124ef43155",
+    "results/pub.pnpm.collision/check": "195caae195fe0e91fa5d248f57dcef64554f3b835488a4a408a0e91c993edec1",
+    "results/pub.pnpm.plain/check": "b9962ea4784a5741406daba876508c303d0b304e580939e1208627fa1a41eba4",
+    "results/pub.pnpm.cross/check": "e19cb107dbc4bed58497d5a1a999c99e35e611cc6f0b92047c91766428db4401",
+    "results/pub.pnpm.escape/check": "fb1940d6e90faf0a80ed31c1dbebe6b0871525b9dd7b2601f5d9481da2da6e06",
+    "results/pub.pnpm.public/check": "6ba60cab35152aef5f4e1b05bc85f13d757ab021f1e98a5c025f601eeab60f00",
+    "results/pub.pnpm.r5d5/check": "7cab8d2e9fb23c6465c1cd6fe952909b82ed745c5c6ac7e82dde8946ada17f79",
+    "results/retry.pnpm.cross/check": "e19cb107dbc4bed58497d5a1a999c99e35e611cc6f0b92047c91766428db4401",
+    "results/pub.pnpm.r5d3/check": "a398f9f8ed83a46fbade4bfe37f93922aa460e7424ce32003013eb6df750087a",
+    "results/pub.pnpm.tagged/check": "9b6010892a35ebe4f1cba27cc4f16040b2fa616dde81037729e424e80a3d83fb",
+    "results/pub.pnpm.password/check": "b9962ea4784a5741406daba876508c303d0b304e580939e1208627fa1a41eba4",
+    "results/pub.pnpm.passwordHint/check": "959b2691069eef96699d5ec28b092c3d9c753580babfc33598568a124ef43155",
+    "results/pub.pnpm.off/check": "959b2691069eef96699d5ec28b092c3d9c753580babfc33598568a124ef43155",
+    "results/pub.pnpm.r5d4/check": "3629a579076d9df67fd3a60c66e54ca51656f09cd721557ac15f3dadc3ee40fb",
+    "results/pub.pnpm.r5d1/check": "25f9305d48c541dd24e441b638fcbb54d85afad015eb64d2670778574e0cbb16"
+  },
+  "replay": "Use env and fresh for clean installs in new scratch, green pnpm npmjs.org, green npm npmjs.org, red pnpm npmmirror.com, mirror pnpm npmmirror.com. clone copies installed dependencies for independent build fixtures. See controls.py with diag, more.py and final-controls.py with deep, matrix.py in roots, cases.sh with pub. Underlying exit codes and names in harness logs, raw outputs in diag, deep, roots and pub.pnpm.*. Source commands git fetch canonical l5-pkg, git checkout --detach 6d307fa042d2698ec6de7f6473c08cc12aff9a37, git archive HEAD, gh api repos/Skyline-Gazer/Suntory/commits/6d307fa042d2698ec6de7f6473c08cc12aff9a37/check-runs. See proof.py, probe and per-predicate transcripts."
+}

@@ -1,0 +1,38 @@
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 20, reused 0, downloaded 5, added 0
+Progress: resolved 69, reused 0, downloaded 52, added 0
+Progress: resolved 127, reused 0, downloaded 103, added 0
+Progress: resolved 203, reused 0, downloaded 170, added 0
+Progress: resolved 271, reused 0, downloaded 212, added 0
+Progress: resolved 297, reused 0, downloaded 229, added 0
+Progress: resolved 355, reused 0, downloaded 272, added 0
+Progress: resolved 389, reused 0, downloaded 312, added 0
+Progress: resolved 418, reused 0, downloaded 336, added 0
+Progress: resolved 498, reused 0, downloaded 365, added 0
+Progress: resolved 597, reused 0, downloaded 444, added 0
+Progress: resolved 663, reused 0, downloaded 540, added 0
+Progress: resolved 683, reused 0, downloaded 547, added 0
+Progress: resolved 684, reused 0, downloaded 555, added 0
+Packages: +542
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 684, reused 0, downloaded 555, added 542, done
+ WARN  Issues with peer dependencies found
+.
+├─┬ @astrojs/starlight 0.43.3
+│ └─┬ @astrojs/mdx 8.2.0
+│   ├── ✕ unmet peer astro@^7.5.0: found 7.4.14
+│   └── ✕ unmet peer @astrojs/markdown-satteri@^0.5.0: found 0.4.10
+└─┬ suntory-theme 6.17.0
+  ├─┬ expressive-code-language-badge 1.1.0
+  │ └── ✕ unmet peer @expressive-code/core@^0.41.3: found 0.44.4
+  └─┬ ec-lang-logo 1.0.5
+    └── ✕ unmet peer @expressive-code/core@^0.41.3: found 0.44.4
+
+dependencies:
++ @astrojs/svelte 9.1.6 (9.1.7 is available)
++ astro 7.4.14 (7.5.1 is available)
++ suntory-theme 6.17.0
++ svelte 5.60.2
++ yaml 2.9.1
+
+Done in 16.1s using pnpm v10.34.9

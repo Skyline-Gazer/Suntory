@@ -1,0 +1,478 @@
+suntory-theme 6.17.0 {
+  '.': './index.mjs',
+  './collections': {
+    types: './dist/collections/index.d.ts',
+    default: './dist/collections/index.js'
+  },
+  './config': {
+    types: './dist/config/index.d.ts',
+    default: './dist/config/index.js'
+  },
+  './public': {
+    types: './dist/public/index.d.ts',
+    default: './dist/public/index.js'
+  },
+  './MainGridLayout.astro': './src/layouts/MainGridLayout.astro',
+  './Footer.astro': './src/components/layout/Footer.astro',
+  './styles/*': './src/styles/*',
+  './bin/cli.mjs': './bin/cli.mjs',
+  './package.json': './package.json'
+} {
+  astro: '7.4.14',
+  '@astrojs/svelte': '9.1.6',
+  svelte: '^5.59.1',
+  sharp: '^0.35.6',
+  '@astrojs/check': '^0.9.12',
+  typescript: '^6.0.3'
+} {
+  sharp: { optional: true },
+  '@astrojs/check': { optional: true },
+  typescript: { optional: true }
+}
+Integration 313f790151f28015454275c5adc978a9217ceeac5214a187b32622a42a99c0fd [
+  '                "ATTACHMENT_PROTECTED_SOURCE",',
+  '                `[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} actual=${child.filePath} fix=move the protected bundle outside the public bundle`,',
+  '          "ATTACHMENT_PROTECTED_SOURCE",',
+  '          `[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} path=${qualifiedId}/${reference} actual=${sourceReal} fix=remove the reference to the protected bundle`,'
+]
+LICENSE d403e8d1dc09f7088b029a65b37895cce1a5802c086321c2df3a28ba779399f6
+NOTICE 1ff512fa753db3ec11bcd59d24c386ba938d45a52ee995ebf419539d1281e92f
+README.en.md 28fa4cd0199030ebfa7a2980cbf52c8940facde36265157a18ea1295ae9c0f45
+README.md e2c432a64f5a007084762dae45d87a0433d8e0856addd2afbf990c04b7cacf53
+bin/cli.mjs 85d609943304c120c0a17dda747a01f2bd46d1cb50f1de7af0e9c27032b77073
+dist/collections/index.d.ts 1354f8fbf748b76a4360d33262c7a3f98a48b54a9a2532e5b2dde93106a56365
+dist/collections/index.js efb4e139ff82ea3d3fa4faca6fe723674dde124c40178e5b08116e5e9fc8cd75
+dist/config/index.d.ts 4129984f001ae5c20538c0f1c4ab7e8c27df09a2f0218d14a3de5bbe301721d2
+dist/config/index.js 4e483f022a75c25a34d59e5c9ffd8a504214c8fda7512e3ab43452bde920d2ab
+dist/integration/consumer-integrations.d.ts b3dff32e41eb2e12e7dd68cdbcf500abf177f512d473965cc32f828008755159
+dist/integration/consumer-integrations.js 0b1aec82f35af62b0633f51267c0c031c304ff5f75ee19fb23b7dddc9ff3ff51
+dist/integration/index.d.ts e0ff39a40ec4ce094ff73fa52016c34e149c49a001a561a7350502493b17eebf
+dist/integration/index.js 313f790151f28015454275c5adc978a9217ceeac5214a187b32622a42a99c0fd
+dist/public/index.d.ts b87770ed88ee1403ea2d103935eb811216ba0aa7cfa3edeae14b7f4477f45146
+dist/public/index.js b0a28725f33ba51a81fdafd43b3917ec1f3d3db6edc508fa5c123c381b140970
+dist/schemas/suntory-config.schema.json 6987f0e9799d4fb16e06f20b9b9b58c9b4b2dc2db032fa3f39a80bc9e6706757
+index.d.ts 726c6e39c6ddb4561323f66b60bd88e1fd12d298204c695dd29f7edca0ee469d
+index.mjs 13427cf43eda6bd946337e041d754116eaaf119fdde7fc23381bc1363ee74322
+package.json 3275c4ce5d19ec329561653ca087901db3e9710e1ac65c7a12da298e5d3d8c21
+src/assets/images/avatar.avif d157dd728b37e56813db7e01d004d4d7e679e8aa543e8c184f968d8a25e99a2d
+src/assets/images/DesktopWallpaper/d1.avif 7e16681f464059dd652038a2f77c4e2b314820e68395afb803a3616e42ee2b20
+src/assets/images/DesktopWallpaper/d2.avif 47b6e87e5ba4f9d1db69cb79ee9e7ebc72e911c6a71badc1216cc0b20e49dc35
+src/assets/images/DesktopWallpaper/d3.avif 47b6e87e5ba4f9d1db69cb79ee9e7ebc72e911c6a71badc1216cc0b20e49dc35
+src/assets/images/DesktopWallpaper/d4.avif 7e16681f464059dd652038a2f77c4e2b314820e68395afb803a3616e42ee2b20
+src/assets/images/DesktopWallpaper/d5.avif 47b6e87e5ba4f9d1db69cb79ee9e7ebc72e911c6a71badc1216cc0b20e49dc35
+src/assets/images/DesktopWallpaper/d6.avif 47b6e87e5ba4f9d1db69cb79ee9e7ebc72e911c6a71badc1216cc0b20e49dc35
+src/assets/images/logo/firefly-dark.png 5fcfeafbeb389a7f0cca4a2d85cdfb8895388b471bf0953e6bcb4771696a63d8
+src/assets/images/logo/firefly-light.png 1b1f6d57e7ae2a361b984f27daaf942404d5421477554bd668922d9d75f25ab1
+src/assets/images/MobileWallpaper/m1.avif 19ff06e06e8bd7495a00e56180b1751acd1a790fda9907184441927fcd9643a8
+src/assets/images/MobileWallpaper/m2.avif 73cd2c1b9387d3dfa2687f244ebe81ea97fc848adfa79bc43108f9386d8886c3
+src/assets/images/MobileWallpaper/m3.avif 83403a29f258b167ba2f19db6322943c0830537c5be018c4f6d2f513a7f1e910
+src/assets/images/MobileWallpaper/m4.avif 43584d4ad2f2be4bf121f03fcba1074fdcaec11241a57ffbb1f77cba1353d8ba
+src/assets/images/MobileWallpaper/m5.avif 9eae47ce073f1eedae531c32165e597434be790e5db2834df54f778c0c6c49f4
+src/assets/images/MobileWallpaper/m6.avif db5f3c3a687dfd74eadde98217f6c9180fe1ee70a5705d766a825e379e03301b
+src/components/analytics/GoogleAnalytics.astro 48445cd574e22d13805429db2ea220a714b8bf71dad837565da188ffb6baab03
+src/components/analytics/La51Analytics.astro 50a0a2f8122ef3fc9e3e6277c89309e9cc227a0d44e33740798396b557a0e47f
+src/components/analytics/MicrosoftClarity.astro e6227c70b2d13beaa5afb8e46b900ee7c02f468bd7478599626f3e7a0d71cd94
+src/components/analytics/UmamiAnalytics.astro e7004b4b30f6b370aacc8e319c384915a0a30050ef39bdba7c29b94b1582e131
+src/components/comment/Artalk.astro 255cbc1fcb329f54b37be6cace0431d778007542ab79135edce624a19a283fa8
+src/components/comment/Disqus.astro d2707b321ecaa385c7cdcb53c4c209547866b366a3baf244c7f0d62c97f1c74c
+src/components/comment/Giscus.astro 267287b490357dea5014bc941bdac02cefba83ecc9ef952d527093b75260e260
+src/components/comment/index.astro 8a75bc1ef9f773c1806d1eb0c4c77358788863a809dc29d87913f321730dcbf6
+src/components/comment/Twikoo.astro 96f098bc51be657fbe395bd7caf258e570b3584fe074be2e86365fd9b4af54f1
+src/components/comment/Waline.astro 0ad405e2caead21e1c64e83467ed7ffe57ec0160a615243726d1b813be186cce
+src/components/common/Badge.astro 68f57e997269efcc4c2873997ac75062177070db65b9390f49b7a30cc20a5a57
+src/components/common/ButtonLink.astro c4f815c08db5b2ba161815364f5a3160ddfff346ccb3c019b542b64e6c003184
+src/components/common/ButtonTag.astro 36256cf7f77a033c8e5993409338f61d23a20a26dc71907537e37a37b38982e4
+src/components/common/ClientPagination.svelte 9731c1ecf836f61a16bf0700fa5a2037887405c3cbf600b16e4cb62f51c365e8
+src/components/common/CoverImage.astro 226fb0b3bf31959a786ff890541a0ba2df2637cafb95b86a622021e93531f334
+src/components/common/DropdownItem.astro c6e3a5bceb9528165e317ade25ef3e3d6133f2222408a4de0596bf737bb6a5b6
+src/components/common/DropdownItem.svelte 483a48088c09f43c1700bc5a328e2e2fa3b3543ea1bf6f1baee18f237cf768d0
+src/components/common/DropdownPanel.astro 91c0ed7dc3c794aaea618d90c6d2c759269ba660d878e15a1dd42ce30190a85e
+src/components/common/DropdownPanel.svelte 333e6b5a270d6f612a6f79c71154a3620097f481944acb6561f74ed06270123a
+src/components/common/FilterControls.svelte 8e85b58ad5d9f82e93a4bd71a01b5097f6be9800e11f8cab70841e2c436505b0
+src/components/common/FloatingButton.astro f267038b924ba1e565f38ff3281aacf89337474e3b5ed127d57720191b023842
+src/components/common/GridSkeleton.svelte 27dd63cab7145b65421b2babb30a0c43080b37c54c9b0b150fb44fc618277607
+src/components/common/Icon.svelte e58422a23521402ac991af9c144469ee7394af0770fbf0e910e196de35ee0284
+src/components/common/ImageWrapper.astro aaaf36f93f901e7ac47acb4da99978b7b10161f1ce5127a4e20aef6ea776f110
+src/components/common/Markdown.astro 73d0151492276a2471f1b7bdc7422923bc793baa22d4659eb4dc65a97022cfcb
+src/components/common/mdx-icons.ts e01812130e4f373049e96a1622b490a252b5e063c989f58aee8efea1bd147009
+src/components/common/PageJump.svelte 2051e8197765d00a4d49bc617d7a860248aefa518a8a102a2834833dfe88ba1d
+src/components/common/Pagination.astro bd4b42bd086b4cbd165cee713b44c6faeae30ca3400ead71f118a6504e7ddafc
+src/components/common/StepItem.astro 0480556fbe49a4b27c6059b0fe1d74c724a8361a7364abe11be72e38428007fd
+src/components/common/Steps.astro b9e09fb2a43ccea0885e648c3c15a9b40aa856b89c4c6e6fa593dfa9e14bfa95
+src/components/common/TabGroup.svelte 66d3ba3e820efec34988f4768a9c2fadcc8abc4258e70761f2de6c5ff94bd04f
+src/components/common/TabNav.svelte cda3f041f8207a6ee4b443ad11eb7c31dbd8bc64115322dd55f7b8003a9235ae
+src/components/common/Timeline.astro bf8e624b45bf6a293016d8b3db73f64bf77ec19d2990a5fcf02f54a603c343c3
+src/components/common/TimelineItem.astro d906cbbb5a927e4ec3ca0d7ee1b12a4f5425e1311e829fe4307b03a04b92556b
+src/components/common/WidgetLayout.astro c528c8a1f84b1cb7744c36a1de8a4c30c4136cda3f14e3dfcb934050d7e1769d
+src/components/controls/ArchivePanel.astro c11d3d0699413990b64675de0330af0ffbda47f091f38707e78fd35b97546d98
+src/components/controls/BackToComment.astro 1b18f10d57c6cadb5a8ccd4e9e6d9c0f209cdcfe61ebe2b68cd49c9bcc9e4372
+src/components/controls/BackToHome.astro 4a4d93a7e79120625b36bcc437171725db8f22b29dfb28b878f54924e79bf4fd
+src/components/controls/BackToTop.astro 54e6314b8cbb963a1f59da3f2193f1f4a19b0b5e11de29b6da507bc4d5367cbc
+src/components/controls/DisplaySettingsIntegrated.svelte 9f68b563d04eec25c7d331805902eae4bc969425e8511bc4b7920e7076831e94
+src/components/controls/FloatingControls.astro 4b7182a8718ed69a5f511a215a28a2a2a72329c4c7aecc8003db0f7fc3883c4f
+src/components/controls/FloatingTOC.astro 7c95036c1d5aeb54d94f3da886822e381c9e118a72bf9412f6b5085c1dfad97b
+src/components/controls/ImmersiveReading.astro 3dfa275318163464ab5a0e79d8a7808edbfc400e8a12f85aad86322e1870a06a
+src/components/controls/ImmersiveTOC.astro 39bf05c06514bae399c2b87278086af2141e9b52951557f3115bd3387e25f61e
+src/components/controls/LightDarkSwitch.svelte c433295240a574c5a955a4cf289b0c2b40be86f9974a41fed4a19210d5bb8f1a
+src/components/controls/ScrollDownIndicator.astro ad84fdde694e1e23f2bd7350d56b7d2c6ad2b1ca9131b54c0f6aa61790c368d8
+src/components/controls/Search.svelte 71f0f7b6d955ce9d89a2fb8ec3bf1ce2cbbadbc8a2327d0706e9a5b2741030f8
+src/components/features/BackgroundPlayer.astro d2dbb92da8310b7e6c202f0ead397562db2bcc39e7e0dc0da439ed2be4c5b41b
+src/components/features/CodeGroupManager.astro 5698e45241b858c4a121162fa82f89d897bcf8bc0456028d79e448c8efd0529f
+src/components/features/FancyboxManager.astro eb32fc00e856343e58df3debd331ed073258dd1f9a28bc797684bea4f50e4028
+src/components/features/FontSetup.astro 2a86b8a7a60b14be9fd695a53a6167fa6aa17ce17a01a7f857941a13ece5bba5
+src/components/features/GithubCardManager.astro 284ce78fbe89207005036f4bf06e9271748590a76bf8c6cf56d5e97212b56352
+src/components/features/KatexManager.astro 0b3d0f9a4be5946ae1e78fd22059344663b52889a7bcf31ce9e8df492f4182f8
+src/components/features/TypewriterText.astro c996cab03970198a70284f726a5241802271b3664d2df33bc6def188db9b6b2a
+src/components/features/WavesEffect.astro 794c6f349aeeb98e72d6be813e909b33ad5668c65ec9aa0045d99d8d2e7385ed
+src/components/firefly-mdx.ts 9097fe34601791215901d4fbf9aff9bc1ac1af6d034dbb92a1e98e2a71d8d064
+src/components/layout/BannerHomeTextOverlay.astro 409436cd8e80023109819b6b41e2001b3062c993cec733f174cdc4a5a69464d0
+src/components/layout/BannerPostMetaOverlay.astro be879b8d080dee510b5286c6170495b2fb09d6070168cef411a78a3a2ef57ee8
+src/components/layout/BrowserChrome.astro 5429cf0f71c6345f709da0465245db1f0b70af5e27859a7906750c8f217d6e00
+src/components/layout/CategoryBar.astro f9780c5eb059cbf728d21fb03732841d48593cf353485468288f2dfa351b1d71
+src/components/layout/ConfigCarrier.astro 59eaf0039e4965aac0d6507bd65d303628396c2912cac761a67a8c3dc9ea8b0f
+src/components/layout/DropdownMenu.astro dd31aba90414e0a6b347332c5f4e59754d6a2f804aa48eedd65171df888f803d
+src/components/layout/Footer.astro 19b5c4319fb0f0a81644dd2f3a4caed7c9c7a82bf1c15e5a7180626cf8e4f147
+src/components/layout/HeaderTopRow.astro 0c26a4763aa9b18341fe6fa0994d86b9a67cbd052fa08b768b93938fa2fcda5e
+src/components/layout/Navbar.astro 09df8f14c55012ddad52853bfa537f8f4ff8d0cfdd8001fac09c62869588d00c
+src/components/layout/NavMenuPanel.astro e9692cd91ebba0bee053fb3fbcd9e38be3e2eb44bd551dc7db8a2bba8151c31c
+src/components/layout/PostCard.astro 6f2defdb0abc00c7fb0dd5bb592b98f66a132d01fedd6eaec90b225673e11bb8
+src/components/layout/PostMeta.astro fdb06093bcdb86668812874da8f57365990b17d6d4f91c7244b15f5938b93b05
+src/components/layout/PostPage.astro 29eec84ec88250eeabd3c77479879d9f6ebb29abf40ad93bb4c74373d7f36fda
+src/components/layout/PostStats.astro 1c5df96f4b8932fdbb978b5874bc720b9bb7245aeae9f502cd0d903fb6ad1216
+src/components/layout/SideBar.astro 93c5cda1e30d7c59bc5a1e5b2aa7e85a13854774506a38f79a872ea7636b5aa5
+src/components/layout/SidebarColumn.astro 01d6b91fe82750b29fea426598125f98bf4c12cae80112b4c945dde734209795
+src/components/layout/WallpaperSection.astro 2036d705b5fb84bf4db8d3d854efbc5b27a7d496b66653e9c8049138c3c8f7cc
+src/components/misc/License.astro ad259e9c3fa151e293de34c112ec84a0c3e666ef36a3f49886c441b52f6d87cc
+src/components/misc/RecommendedPost.astro 8f07f05ea23075f59ee0d857a89af735b7d511761aad2ddee1fdf3648a8f7ca2
+src/components/misc/SeriesNav.astro eb3935ad1c970b0653e861fa41bc2b78af46b9cff3a1081013cefd0b84d5698a
+src/components/misc/SharePoster.svelte 7c67183bb9d901b2545de94a6354ef6d932aa05e3daa4ede19e2f0c656751ab5
+src/components/pages/AdvancedSearch.svelte 5e5603afcf95a4c3cec8fbe919ca8fd26abdfa1f0183e6ebb95476dedc2f3412
+src/components/pages/bangumi/BangumiGrid.svelte abc8ed8ad9991d70a19cbf2b231c77057b10917863cbfb2f29fbf5d5b605a17e
+src/components/pages/bangumi/BangumiSection.svelte 2665dea32baeaa314b73ccc6c2c3bcbadde7870c65e34f6d9568f81ffeec27f4
+src/components/pages/bangumi/Card.svelte 52b807d4838f71bfdc2963c8341d397b4af957ba5db5fe88b76181d882485ca6
+src/components/pages/bilibili/BilibiliCard.svelte 81f0a432876854d957cd9a6f0bc110b281cc00796fbaebc9207d5224a8fe30ec
+src/components/pages/bilibili/BilibiliDetailModal.svelte 24cd1cc0792c16225e209b1ecc86d486627124c9f897a920ebf3735aeaccd00b
+src/components/pages/bilibili/BilibiliGrid.svelte 079943a68ec490b220bfbcb0537a52ae7320ccc97845e9e05e936dc7a9b1f6b2
+src/components/pages/mal/Card.svelte 5998eee14c0e23b804e9658cd7cecbfb00c42cc5924e8965f728429900d12e79
+src/components/pages/mal/MalGrid.svelte 532d40d6163df0f8863f3597651675fd08ff44b0af87d7799950e1e36044746e
+src/components/pages/mal/MalSection.svelte f8c1a918466052efee2898e35cff3d06c98bf3639b2437907707dd475e4d87ef
+src/components/pages/projects/ProjectCard.astro 1069824f025b4043d4dac8cdff53e5463a8ad5fb6c1aa82951c4f18eb81491ed
+src/components/pages/vndb/Card.svelte 4be688464b664e8f2f4ab8489c9da30e4d8ae0895219d9a6c73328f575a4c2e6
+src/components/pages/vndb/VndbGrid.svelte 545226569ab9c67e5c9f17782cf46a31c5875b40e17619bb25642c421f6380ef
+src/components/pages/vndb/VndbSection.svelte e9bdcb66e557a9115a0de35fba1ea7b980548c1f73cb530920c8307c4a2406a1
+src/components/widget/Advertisement.astro 00b02fd4560b9cbddd4438312cbe78ae765d6c08dff3f1b8b791783a229dd8f6
+src/components/widget/Announcement.astro f2a5fb1b0fb388c9a394c3a8b91c69f06ef62b69f1ef790c8edc7aec0fcaae0c
+src/components/widget/Calendar.astro c36efad9b73defbedaf1a12d7608af67c791c429ac84d313ae507346962d49a4
+src/components/widget/Categories.astro db071674607f82f124d93a746934ee4478d0ddb2d00b6fec8c2f8c82cabe79ff
+src/components/widget/Profile.astro ff8e0f97ac3b55a1afd035dcca04641eddecd80de5aed43a65cb5a33b764b97c
+src/components/widget/SidebarTOC.astro ffcf9a819df8deef21d1afe4d5cd0b2437870b40ec20186d79efa7bb626869eb
+src/components/widget/SiteInfo.astro f8f47b31fb950ea6f2468fd1dd16656f8ff023945d74231cebfb1edf9671994c
+src/components/widget/SiteStats.astro 8f0e97e38fc927e0050034d6a9e001285bac10dc9fa2944d4fd1baca2c11a488
+src/components/widget/Tags.astro fd79a0e12af29cf698cbf6f3a5442041649e13322b82ffcd514ac094de496fa7
+src/config/analyticsConfig.ts 24217ab3e46d1400cfea1270ef54eaa312832927a01dba19000193b6165f27ea
+src/config/announcementConfig.ts e26f5615b1ccb1a9e0ccfcd8acf8f01001520896f52d8ac1610fd39ab0a0f542
+src/config/backgroundWallpaper.ts f8f17d8f79bfb91be9e0beacf18029614090f07350299b8f044a91c1bba987c2
+src/config/booknavConfig.ts 4c3f4a567b9a7ab34bde6b0201c651816b5f078ab32eb42b7104c0e9f4ee3b64
+src/config/commentConfig.ts 850d7a66ca257918e854289a831c3e904ab18540fef496b010cadd395908042b
+src/config/coverImageConfig.ts 191a8e305efb491dd6baa8b4d42f3ccbf91f7540cb65752c512b8d19ef4d88d2
+src/config/displaySettingsConfig.ts 41be930700b035a50fadc2fa364fd45cc5b9b360226bceb5f52b28bfe87734fc
+src/config/expressiveCodeConfig.ts 98486098211fc9185355588f35af50b58eec61ae57f684822d3d95ae6d183aa5
+src/config/fontConfig.ts f7add87e8355fcee5889998ca417993d232eea8e405380e4cb8628327dae0b01
+src/config/FooterConfig.html e73f9db77774026fc4e89092d5148c173ce012baefdf78227b5f60eac2a5537a
+src/config/friendsConfig.ts 89e707527ddb14ac49f7a564c59d1910fe06a7d04d057923994c8315a5cf958e
+src/config/index.ts 6950b89df60e12279b756e5811381df6de2e1c6bc9c05ab79b095dcf85835f9c
+src/config/licenseConfig.ts 7c4687d6839e927d34f7725985144df77b5d37d8cefe9babbd28e8d643061377
+src/config/mermaidConfig.ts e9c98c6653bae8b70859d57d42ae2a05c1ec21913b0be15d705eb535e7eff1e9
+src/config/navBarConfig.ts 0d0b26202fc47266cb6a60f30dd1e6e6495122ad14f51d97025fb361bcbcf51c
+src/config/plantumlConfig.ts 5cd84a0ccd3f44eb42eb29a6f8df6019c273d6d25de6cafafa7a31a615906043
+src/config/profileConfig.ts 07f933b54bc80dba3b11fb077590c677e6088ce19670fccba49e0ff484d28829
+src/config/sidebarConfig.ts f581f46f79a486025b675c5e22bd0e8e585165a6803cc7c2be6a82cae4906593
+src/config/siteConfig.ts 943caeb6d7c05b17e8c13d1224fe60379c27e541b335f7380d39905292a010d7
+src/config/sponsorConfig.ts a278ea1374dd6cd5815a077d5e026d4a3b2583c146a914fd4c97e45691b59f59
+src/constants/constants.ts b74dc4775f54232b2f6fc3cf3011375bb05d7c1090750993cd723f9fe7caab29
+src/constants/icon.ts 1769fdb4aa78bb67abc6ffe1481b126fab7f2fe949d78facc1b97719aa17c306
+src/constants/icons-data.json 49188c7fafa3fbbb05074d7232996a681eb3f6f0b98a1613dbce747e9bc4b41e
+src/constants/lqips.json dcadcb355806ed9c91d38a9cf48c995cd46b32d015a49acd9e936da586dd6c93
+src/i18n/i18nKey.ts 1993c2b9a30e5ccc825bca78287e3127686ffbae0323a935f1ad5bbd20c56265
+src/i18n/languages/en.ts 4e5671053dc4549bcb7a43fb344d39cd906dd02917e8084e63b5d752bc6ab903
+src/i18n/languages/es.ts 41f8bbe6d1e9dc8deb7e3023b34abedf92b57b06b663eb07ec863a67e337d656
+src/i18n/languages/ja.ts 9ea27a6080fcfc0d312ed0bc7865d2514801ec77473d2bb74844ae8fd2e3af29
+src/i18n/languages/ko.ts b5056ea2d4b756539074859ae6845a4e461c0ece5972747423c82edf230bd066
+src/i18n/languages/ru.ts efb641867ec8c77ea7a6c23dfbc4b779844b31641f6dc6b1b4dc262c949a1e6a
+src/i18n/languages/zh_CN.ts 1b1984390590888c5e160beeaee320afd28b94afaa4a81ab10497d937d72f7ae
+src/i18n/languages/zh_TW.ts 52405bfa25bd11533fad2b3d3a9f31db837c92d6b1d56286951b907c8128a8b6
+src/i18n/translation.ts f328596b6fef85175a930432e5ed3535cc5c7344c54db25c03b3e2d1b122292e
+src/layouts/Layout.astro 2b3fdb434c35475c5d404dd8101ce58941b4a29bb8db46e7e1892f73081d7c20
+src/layouts/MainGridLayout.astro b36dbcd60f42a0cf8da76fe210ab196ba1796a626c03bc7cae0291d9940ec7b7
+src/lib/content-identity.ts 8dccce7c9df6407e14ccd0777bdab60f477d1ff377c43a202b7e76db3f2fb39c
+src/lib/content-loader.ts e473a1fd3ab818a73562aa898cada50050ea46fc24988d53083eb3c9db57ca54
+src/lib/post-visibility.ts fd9a2c62f99462a989f3c6ef9ca19a9837be39553bdd65cc546189421361242b
+src/lib/safe-path.ts e6142935ccc9a4656b4e45b428d2fba2e6c1500ed2edaecdd9ff791af8c16edb
+src/lib/theme-dependencies.ts 216a4d5f2f8625a55713ed888ae40a004d23f072133fb5f9d1bce8e1f3e8c25c
+src/pages/[...page].astro 4037ede77384f28c3950c2e35a9bf9ce48d6823a9e4fded0c0f28073cbe6361e
+src/pages/404.astro 173ffd03d48e3c02b473650a270f46dc1ca2246cfd1646a334827a41ecc0ee6e
+src/pages/about.astro e417545111b97a504f7169527fc03399fbeaa832bc25a30836b7a6ad93a279df
+src/pages/api/allPostMeta.json.ts 7a64780f6d59214edebb5f28434c69d69a360285546d50b774855e0b53fa177b
+src/pages/archive.astro b59101569e5e44c26b3164f789c7f56155ad0883a5e7eae568510069885ee90a
+src/pages/atom.astro 5b2231a2b4c8e9094e0785dd469f870cac3bc6eb9dd175fb0fa10da4cf00b15a
+src/pages/atom.xml.ts 6ffa2604efbb4502ff915d4c111469c6126bd519357490291f806879340de7e0
+src/pages/bangumi.astro d2b6b631e49bb02187811052c2edee028ef13083e55c3991681d975f80632411
+src/pages/bilibili.astro f57960002e6b9ae6d62905dc9a1b795326d6e4bebf6ddecb578e8ed126ebb0e4
+src/pages/booknav.astro 90941be2f106710cc5668b5bb8b42254cccaf3cc54db5d695cae5cb6132407f7
+src/pages/categories/index.astro 64be37a8a395bab38b58b0830f1d91268db702f55849695c9a55c60e1c18e082
+src/pages/friends.astro 706938bb6ed4478697f24a481392c396cbbecc3a7e77ad10b3aa99eb0e9b2a1d
+src/pages/guestbook.astro b7bf8f4b5907130c7264e25c0520926a7974614c70d7e705a20b1cb7701a36b4
+src/pages/llms-full.txt.ts fd76e6244a2ec22e3c15d54bcd51820f6e634dbd03d8096583d7d8c197f350a3
+src/pages/llms.txt.ts de8fe10bdb2fca88395d7df8133cf34033044ea8c581dbedfa532ad673c1cbd1
+src/pages/myanimelist.astro 27fbf544c8ef54d907a87e32dcd1a91b9cf34352ca2b35f4da896b2964cbb35c
+src/pages/og/[...slug].ts a2204d13a01680fc989188fe90520e3b314a11e9359d249781e04bf4f0e852f7
+src/pages/posts/[...slug].astro 18ebc5e7d1cf4d6b5be7312ab5b65221fdf50422c8ce7e36488c341a975b2014
+src/pages/posts/[...slug].md.ts 39c1b0e3b2720fa8c364929094f5571dca63d5c31cc0d4eb3d849b6f0d31f45c
+src/pages/projects/[slug].astro 72c892c4e41139ed6621442d4bec75706508ad7344ea74e79818c4eac7309075
+src/pages/projects/index.astro 545bd8ad4cab871dd661b0afb096b71a0e67abed95b8dbbe82ccdc3d529de8b2
+src/pages/robots.txt.ts 73379533c63146e40b39ea424b125434cdaa63f3aca268edfcbec51d592c9857
+src/pages/rss.astro b583cc40b8dacde14a99fc37361b8f74779ed63e9bd119a28dd955045046f4f1
+src/pages/rss.xml.ts 2bfb3f30f7423c2ad026e7104e5c7e9c86966ef841c601bb1a10b3ff275c5c53
+src/pages/search.astro 7b5e546ddb178c42e3e9cde07d16e53300e187047757a2e1cf8bbdb7d9dde6e3
+src/pages/series/index.astro e0082bb546a8bc949b3badea23486cbc95842f32624575cea03a5df7ec933d25
+src/pages/sponsor.astro 8f0268fe0a8e31929264320b89d47eb7ca237f8bae44a7111003922816992c45
+src/pages/tags/index.astro e99e444c7f9e54be8ffe586c6ce887e94e89a975afa54e002399836184261989
+src/pages/vndb.astro ffcdd8e304d2a6ed3e12e206e57c19d65b711a13296824f5da0cad003fdca8a2
+src/styles/banner-home.css ea18b1000517adf425e6319e7fae50a8a85867839084814b39b0d81d173243a0
+src/styles/banner-post.css 53c37da1881613e1fd7fd9b1135bb24529aede00b12f8688b947b4c7137bdb17
+src/styles/banner-title.css c5321a24e426967e0bd8dd4641f3d66bd55718a0a013194301afc268b7c93210
+src/styles/categories.css 8aa9f272d71947ff21b50ab7100626babd34509ed230034dd537da0dce17271e
+src/styles/custom-scrollbar.css 785b4ae0f27e0e2006265de6f3c0fbfe6efcbb7cc2d482c846a35cc448274b18
+src/styles/display-settings.css b782f024ec43fd245721b3e5f2aefa46b637223bbc89acbc412b39b0d0b58d27
+src/styles/expressive-code.css de4cd9943741e2f70263f0674da2a6bc33316583f16e443a644e36400d972868
+src/styles/fancybox-custom.css cdeca47cbe20acaf5e638ed6a8af5fd7709b15ef1469a00ea9be88c52fbba812
+src/styles/immersive-reading.css 82d0aeb449e10fdc3a1a34dadc9531d6237651d876876396e7b12ed301f1d48a
+src/styles/layout-base.css 2a8613e768a12ecbeef102cb022f8fd5f5715faf9a11721cc1792e041cb8f329
+src/styles/layout-styles.css 9a1762905277066d49139788ce4f1f2223dd5e16f7b2c4697b6c56875b4417b4
+src/styles/main.css bec823631c9ed9c30a0811b723b64e95f36e52c0c555dde86935a20276cb4292
+src/styles/markdown-extend.styl dd9b39377118c34fd7b2566e215727384ffbc307f301794e2c24a2a5fef64e63
+src/styles/markdown.css edfc6268dda6d393192a8a2695ea174bbc6663bc0e7bc794f0eea630cce7b0b8
+src/styles/navbar.css 655cf7de350572696a153e8e0dd2fde464ed3bab5de5612febd424078482df95
+src/styles/pages/booknav.css e2d46eee602a5a9afba85a498bdcffcef79c2215cae03be248c2c12668b46595
+src/styles/pages/card-grid.css 087d73a662636280325159d1845ab124cee1d1aa240f7de5bfb711fd116a52a9
+src/styles/pages/common.css a164370045fe8c15ab90354044318b13a0ff45420c05216ac327d6f226eb46f0
+src/styles/pages/friends.css b1bc888ad545e3be43fe64c0ebba15ab198b93781a243911b9b2186c5ec1a9d2
+src/styles/pages/media-grid.css 64314a05000e23b860664d2e695e975529f7c8fe5327a8bdbbcfb8e4adec622f
+src/styles/pages/sponsor.css c206e6687e8829b0dffb9ea26d3d7154a336acda2f2d788778cb4741282ef66e
+src/styles/photoswipe.css 9c622f740a4f8ffd2d5851ab49f9078ef0261eec3d84edee9d736f9d3360f407
+src/styles/scrollbar.css d5bcadad32cfc76f74e998dbfb891227f3798d620533d7bc9aa515341e6cd8c1
+src/styles/tags.css 3e3e182c0cd0851ea8a7eb464c5965f13c8e978765f526d4eb18cf4489460f2a
+src/styles/toc.css ddb8284b15a12570461ceddccaf60ad52633f3b8c8cb9cb63d705d28c8e2ba48
+src/styles/transition.css d41e7d727ba32105d5a7c57cdef665bdd5e7080d71768d5806098a73a0d76599
+src/styles/variables.styl e258d5c849a061a7e5b66f5bcd6041ddd5742162c669ce21c30497540aabae23
+src/styles/waves.css fd1efae3109b67f61c1906b2894cea0183ae7be2efb2c96cbf37693b70e6e333
+src/types/analyticsConfig.ts e0fe79d8b60c70aaf2a22e480b0b816810257bab13adaaed940ac2dcd5b79179
+src/types/announcementConfig.ts a67ab9f2e4e9f162245a850af8fca15a4a307e245c2fe91fc513fc170d3d5255
+src/types/backgroundWallpaper.ts ee15fce9877fb782a5eeb91ae1f43077373ec2eb7840bb383d1e480c985bb8f1
+src/types/bangumi.ts f8269b72f66edf79e920e235499d9ef3a5b8d9c787bfe30bc8b17a69b5844abf
+src/types/bilibili.ts e47302158a5482848555329a53114182bcf3a7c9dc2d0c033c38b62635edec41
+src/types/booknavConfig.ts 5e8383cfb0db7ea9ea59dfffef096e58c5c8e77c7ce9482ff68e4dfa51c77a54
+src/types/commentConfig.ts fa1a57598cd33c1b6a50f332901f432b9cb511c1c2346b6ef8772e0a37fd15fd
+src/types/config.ts 149e7d6ea7345fbe5516abf175c04cb23fe6fb7d02c53d5e95c60f9b091aa098
+src/types/coverImageConfig.ts bac76bf3c1b5e351aebd755a5f67a6a4589835b48d09d35f87194c05e1c391fe
+src/types/displaySettingsConfig.ts c90a391f12b3e4cc5ba453f595677e53cc668f9dc2ee92339d722988aad5ec57
+src/types/expressiveCodeConfig.ts b7af35b8bcd8400b5d031d4a70b06d222db314dcef259fa3ac68469192d939a1
+src/types/fontConfig.ts 539243cd3898b56002841e877ee81c912d511c0382d89ac5520f123da3a5dac9
+src/types/friendsConfig.ts 57d9689cc6ea8996124b33a03e244d5e7a6b29ec11508b7ea39cd02db754c9be
+src/types/iconify-svelte-offline.d.ts 5f101436c647e5a1def253594afa1cf61cb33cc815994c76f6f72ad10c959530
+src/types/immersiveReadingConfig.ts aaae3b55e43257a587a57ec315105153fa7f6fd708a9d668a73d2b8bdd2f2ddd
+src/types/licenseConfig.ts 61630fffe1dac0fa2d0014ef059e553cf6447f1566eabd8fcbab11c3c01faf60
+src/types/mal.ts bd7785e776ba3b7a72c97c10fc63b1366855ccf5f83cf11ad6df1fe4a2437b14
+src/types/mermaidConfig.ts e6b1f28a906bc87ca20cd5c31224452e54c785f38ccf00c5a7fba44a7e08cfb2
+src/types/navBarConfig.ts 07a68150b0137dde822f0d5d1a782aadedfcfae486fda0018bc493ab5d18a22c
+src/types/nsfw.ts 902a2f0630fb9fc4d9b13844164449a180f706234491a8b564b3e8e1396ef1d3
+src/types/plantumlConfig.ts da26856322f5900e04c0cae722e2beca1d6a22e6bd55c20027a71bf9e234a233
+src/types/profileConfig.ts cbd4c1c03cab5860526eaea7475b6582518d5460dd7b84daff2b64f7121720c1
+src/types/sidebarConfig.ts 28f0e527a90a77bfcabefc351b98330d921e2000611e6daaadeef6a6c68d4192
+src/types/siteConfig.ts 6eba1d07016e25c17a12f268fa4e8b46a6f8dc720e3881410d5341b669c7ca93
+src/types/sponsorConfig.ts d1454c7fa94c015bc3bea084b57010e6c170b18d56dd72570f07d8fc4dc6a8e8
+src/types/vndb.ts 344be3e68303bf5eac26d2164421e6a189f9e2184720625d908eb954befd8ebb
+src/types/waves.ts f68cfbffd088b34846dc26e9c0ed8298eff555d40159ab51f4ccd9bd05ef4dca
+src/utils/banner-utils.ts e6e06170cd93762121c97292c9339a56fd318dcb8e860007c6f20704d2f36d37
+src/utils/banner-visibility-utils.ts 9d325f2aab6eca42e17e0a9770b4187ed359fb85e38ec6c1acd4d6b378d3f51b
+src/utils/bilibili-utils.ts f1fac8753e00be894664b686460817b60740db1f930d28d60b9ffc05a2e4b93d
+src/utils/booknav-utils.ts f896a0e54ff3c22a24687fcd4d59d158846431d944250dbe21d2c5b6f38181c9
+src/utils/build-platform.ts 57ff091638ad61934d317c08801d808256ffc071190654a962d86877b2808eaa
+src/utils/content-overflow-utils.ts cec031eabfb53faa025844d1c0f2b375c35e7e0c682228149374b1cbce9dc567
+src/utils/content-utils.ts 3f05c120401892b0ea9eac9578ee0d4c7a98c086f0f70d8b625bd84fb6fbf16b
+src/utils/date-utils.ts 47ba77ed76d56030987ab1a330e9763bbf8c246fd447dabd397ab441155fa74c
+src/utils/display-settings-utils.ts 7c240ec6b93a6973250ec6a2384200a3e4b85023656cd920d01b3da4b90d0496
+src/utils/email-utils.ts eae71e976e426b5956a5f8601d6677773304090883da19c43d455373c50d080a
+src/utils/failed-covers.ts c25433e98b133181b41ed5f0515e15bcf85ea14ecd35611c3c13e9993850702b
+src/utils/feed-utils.ts b48e6b20963f68707d6999be77cd76777b6208d14743b42849ec3088c888da13
+src/utils/fetch-dedup.ts 7d5ff5928818cba904a1834fc238e0b05713da2a26645d5dfedf327dc0872bec
+src/utils/floating-panel-utils.ts 51b8a073dc1f80232955d1586ebf8ec691f3dbc68df6edb04574823c10668348
+src/utils/fontHelper.ts d64b7b21687cec9e5f6cd9ab2a48a9d386e8babd1bf7a09ebb1b929e739df4d9
+src/utils/fullscreen-wallpaper-utils.ts 60dca265ff824d48eb99024a64bd5b877b5281c96112aa0a9962c4ece83dbc4f
+src/utils/github-card-utils.ts 057de83e63cd04ad1885c5b74c76aeaea0169b14293e23c26926e527b3ec5052
+src/utils/grid-layout-utils.ts 6558f70ddeb38db36f0a822294de3a569218c54e792baff2e5e57027316ee10d
+src/utils/icon-loader.ts d526a1deeb0cbf040e738f42fc6b9855a44057b7da1d5898e4f7ee23d8f52707
+src/utils/image-utils.ts 1a44598f085cd5bd7fd61292df17391b8c534988d51caca9ab9d9f6cd372e43e
+src/utils/immersive-reading-utils.ts f1aaf94ebc40aaf644561d30780ee1e5ad6cf90a5491e79e449e3d57f881039b
+src/utils/language-utils.ts 99e47c8f8bb6637c8f43c8ccf250c3808daead84f6c8096bc8917cc04a9201a2
+src/utils/layout-init.ts f51dd63e0211ca4da8961bcba0f3bceb2a28cdbc8c94d5fa9201929983301e61
+src/utils/layout-utils.ts 84c25034e977a5655ba9300b41188aca4760225327d044396d3e099c26704d75
+src/utils/lqip-utils.ts 401a7cc116aa1abb68add2df763540774066a0bdf2a98124053355a718cfb22d
+src/utils/mal-utils.ts 5303ede80d1d60710202dfb14d2624dabe9619f9075d7039a2c81a0ce9b3b08e
+src/utils/nav-menu-utils.ts cecdbf25e0d9bd834c66b578bf9db7b5fee89d99c3c9f6526f2e476e7655bd3f
+src/utils/navbar-i18n.ts 8e508c2a8a5591c6b7b02dc86fe11bd3d892a6abf5060bf7aa0117d7d5eb5dff
+src/utils/navigation-utils.ts df686c6c8b2636ee2074b2be9f9ddc32b5ad44833d0b3ab159fc7390f25f6f59
+src/utils/nsfw-utils.ts 831e5bb7643de701a4b023bd2a15079e7a3d7dcdd9ef0f503253ff6e06f7a03a
+src/utils/page-toggle-utils.ts 6d8c627ff7f7b5fba29930930fb8a66ed5369bd4382f7ce21caf299a3050a63e
+src/utils/projects-utils.ts a141cadd4e9e2d80aa1818a6124b1eaf5d0aac84f72ace77da908f5a9a28948a
+src/utils/responsive-utils.ts 622d48f941b3efa73f587cda351061158a58716b1521d4e853a38df91715053e
+src/utils/schema-image.ts 52f25147fbfb00f39560c9fe418a652599fc6a8876ee6e03bbe5227c7d30cc49
+src/utils/schema-utils.ts 08c522868a9418430851dfd9eb711d8efa3ab39c0488dde1b6c35284d58ffbe8
+src/utils/scroll-utils.ts cbac5b585f317eaef1539dfacc47d85a4bb0001db15646e8916efd803fe35113
+src/utils/setting-utils.ts 14f372990456deb68f6f27a9dccf99f9e825163f5c9823d7a235a2bd8c373016
+src/utils/sidebar-effective-utils.ts 0b686a885fb2453f799f73d3519b9b193570dd87533d2029f33347fc18155c68
+src/utils/site-config-utils.ts 3a4f688b9f62f5654abeb319a142210ef1764e09775634f81f1d896ea3e02694
+src/utils/toc-shared.ts 537f395cee17f6230e8915ca5d70451f9e0b1c529346948b0c6c2582e83e920f
+src/utils/toc-utils.ts d95aead3399d62a752c3bcacd116baac58785e628dc456ae8768763547375fa2
+src/utils/touch-copy-utils.ts 3ff597fee59a435251218508c873a281d534f69732df7dbb62fa41c193b2505b
+src/utils/url-utils.ts 8741531dd43dd7c0058fde7d7fcc6c62bfcc6eda3d3479113796e46782ae82fd
+src/utils/vndb-utils.ts fcc28f12f64e34dd3c230af5ed43a3dcb3b299d26e98659b99e8c91bed3e4357
+src/utils/waves-draw.ts 625c1cfe063ca6f5d0d39d33d761a1d1524feb34e939655e94eb0ac46f902796
+DEPENDENCY @astrojs/markdown-remark ^7.3.10 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY @astrojs/mdx ^8.1.6 [
+  'dist/integration/consumer-integrations.js',
+  'src/utils/feed-utils.ts'
+]
+DEPENDENCY @astrojs/rss ^4.0.20 [ 'src/pages/rss.xml.ts' ]
+DEPENDENCY @astrojs/sitemap ^3.7.7 [ 'dist/integration/index.js' ]
+DEPENDENCY @expressive-code/plugin-collapsible-sections ^0.44.4 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY @expressive-code/plugin-line-numbers ^0.44.4 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY @fancyapps/ui ^6.1.15 [ 'src/components/features/FancyboxManager.astro' ]
+DEPENDENCY @fontsource-variable/noto-sans-sc ^5.3.1 [ 'src/pages/og/[...slug].ts' ]
+DEPENDENCY @iconify-json/fa7-brands ^1.2.4 [
+  'dist/integration/consumer-integrations.js',
+  'src/config/profileConfig.ts'
+]
+DEPENDENCY @iconify-json/fa7-regular ^1.2.3 [
+  'dist/integration/consumer-integrations.js',
+  'src/config/profileConfig.ts'
+]
+DEPENDENCY @iconify-json/fa7-solid ^1.2.5 [
+  'dist/integration/consumer-integrations.js',
+  'src/config/profileConfig.ts'
+]
+DEPENDENCY @iconify-json/material-symbols ^1.2.101 [
+  'dist/integration/consumer-integrations.js',
+  'src/config/profileConfig.ts'
+]
+DEPENDENCY @iconify-json/mdi ^1.2.3 [
+  'dist/integration/consumer-integrations.js',
+  'src/config/profileConfig.ts'
+]
+DEPENDENCY @iconify-json/mingcute ^1.2.10 [
+  'dist/integration/consumer-integrations.js',
+  'src/config/profileConfig.ts'
+]
+DEPENDENCY @iconify-json/simple-icons ^1.2.105 [
+  'dist/integration/consumer-integrations.js',
+  'src/config/profileConfig.ts'
+]
+DEPENDENCY @iconify-json/svg-spinners ^1.2.4 [
+  'dist/integration/consumer-integrations.js',
+  'src/config/profileConfig.ts'
+]
+DEPENDENCY @iconify/svelte ^5.2.4 [
+  'src/components/common/Icon.svelte',
+  'src/types/iconify-svelte-offline.d.ts'
+]
+DEPENDENCY @iconify/types ^2.0.0 [ 'src/types/iconify-svelte-offline.d.ts' ]
+DEPENDENCY @mermanjs/node 0.11.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY @mermanjs/web 0.11.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY @tailwindcss/typography ^0.5.20 [ 'src/styles/main.css' ]
+DEPENDENCY @tailwindcss/vite ^4.3.5 [ 'dist/integration/index.js' ]
+DEPENDENCY astro-expressive-code ^0.44.4 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY astro-icon ^1.2.0 [
+  'dist/integration/consumer-integrations.js',
+  'src/components/common/FloatingButton.astro',
+  'src/components/common/Pagination.astro'
+]
+DEPENDENCY ci-info ^4.5.0 [ 'src/components/widget/SiteInfo.astro' ]
+DEPENDENCY dayjs ^1.11.23 [ 'src/pages/posts/[...slug].astro' ]
+DEPENDENCY ec-lang-logo ^1.0.5 [
+  'dist/integration/consumer-integrations.js',
+  'src/styles/expressive-code.css'
+]
+DEPENDENCY expressive-code-collapsible ^0.1.0 [
+  'dist/integration/consumer-integrations.js',
+  'src/styles/expressive-code.css'
+]
+DEPENDENCY expressive-code-language-badge ^1.1.0 [
+  'dist/integration/consumer-integrations.js',
+  'src/styles/expressive-code.css'
+]
+DEPENDENCY github-slugger ^2.0.0 [
+  'dist/integration/consumer-integrations.js',
+  'dist/integration/index.js',
+  'src/lib/content-loader.ts'
+]
+DEPENDENCY gray-matter ^4.0.3 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY hast-util-from-html ^2.1.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY hastscript ^9.0.3 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY katex ^0.19.1 [
+  'dist/integration/consumer-integrations.js',
+  'dist/integration/index.js',
+  'src/components/features/KatexManager.astro'
+]
+DEPENDENCY mdast-util-to-string ^4.0.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY pagefind ^1.6.0 [
+  'dist/integration/consumer-integrations.js',
+  'dist/integration/index.js',
+  'src/components/common/Markdown.astro'
+]
+DEPENDENCY pako ^3.0.3 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY qrcode ^1.5.4 [ 'src/components/misc/SharePoster.svelte' ]
+DEPENDENCY reading-time ^1.5.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY rehype-autolink-headings ^7.1.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY rehype-callouts ^2.2.0 [
+  'dist/integration/consumer-integrations.js',
+  'dist/integration/index.js',
+  'src/layouts/Layout.astro'
+]
+DEPENDENCY rehype-code-group ^2.0.1 [
+  'dist/integration/consumer-integrations.js',
+  'src/components/features/CodeGroupManager.astro',
+  'src/styles/expressive-code.css'
+]
+DEPENDENCY rehype-components ^0.3.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY rehype-katex ^7.0.1 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY rehype-slug ^6.0.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY remark-admonition-to-blockquote-callout ^1.0.1 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY remark-directive ^4.0.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY remark-math ^6.0.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY remark-sectionize ^2.1.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY sanitize-html ^2.18.2 [ 'src/utils/feed-utils.ts' ]
+DEPENDENCY stylus ^0.64.0 [
+  'src/components/common/FloatingButton.astro',
+  'src/components/controls/FloatingTOC.astro',
+  'src/components/widget/SidebarTOC.astro'
+]
+DEPENDENCY tailwindcss ^4.3.5 [
+  'dist/integration/index.js',
+  'src/config/booknavConfig.ts',
+  'src/styles/main.css'
+]
+DEPENDENCY takumi-js 2.22.1 [ 'src/pages/og/[...slug].ts' ]
+DEPENDENCY unist-util-visit ^5.2.0 [ 'dist/integration/consumer-integrations.js' ]
+DEPENDENCY yaml ^2.9.1 [ 'dist/config/index.js', 'dist/integration/index.js' ]
+postinstall install-phase script postinstall must not be published
+dependencies dependencies must not declare deploy adapter @astrojs/cloudflare
+optionalDependencies optionalDependencies must not declare deploy adapter @astrojs/cloudflare
+peerDependencies peerDependencies must not declare deploy adapter @astrojs/cloudflare
+peerDependenciesMeta peerDependenciesMeta must not declare deploy adapter @astrojs/cloudflare
+bundledDependencies bundledDependencies must not declare deploy adapter @astrojs/cloudflare
+bundleDependencies bundleDependencies must not declare deploy adapter @astrojs/cloudflare
+node_modules/@astrojs/cloudflare/index.js deploy adapter present in tarball: node_modules/@astrojs/cloudflare/index.js
+forbidden path in tarball: node_modules/@astrojs/cloudflare/index.js
+dist/vendor/@astrojs/cloudflare/index.js deploy adapter present in tarball: dist/vendor/@astrojs/cloudflare/index.js
+docs path forbidden path in tarball: docs/bad.md
+missing integration missing required tarball path: dist/integration/index.js

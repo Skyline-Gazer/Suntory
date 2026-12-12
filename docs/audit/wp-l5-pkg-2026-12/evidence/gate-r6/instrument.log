@@ -1,0 +1,39 @@
+✔ localized bundles sharing an id and filename plan to locale-qualified destinations (7.344352ms)
+✔ protected (draft/legacy/legacy) bundles plan 0 bytes (1.155657ms)
+✔ same-locale destination collisions fail closed naming both sources (2.330459ms)
+✔ case-only destination collisions fail closed (case-insensitive filesystems) (2.166884ms)
+✔ lexical `../` traversal in a filename fails closed (0.758192ms)
+✔ absolute attachment paths fail closed (0.252521ms)
+✔ percent-encoded escapes fail closed (0.294794ms)
+✔ symlinks pointing outside the content root fail closed (9.189347ms)
+✔ contained symlinks inside the content root plan cleanly (1.715804ms)
+✔ symlinked bundle directory roots fail closed (1.397289ms)
+✔ missing attachment files fail closed (dangling reference) (1.260616ms)
+✔ empty bundle directories plan zero files (vacuous-case guard) (0.793454ms)
+✔ plan is deterministic across runs (1.745764ms)
+✔ nested bundle subdirectories are enumerated with relative paths preserved (1.853011ms)
+✔ nested markdown at any depth is never planned as an attachment (1.001789ms)
+✔ file-versus-directory destination collisions fail closed (1.774104ms)
+✔ NFC-equivalent destination names collide (normalization-insensitive FS) (1.891073ms)
+✔ published attachments land under the ROUTE slug, not the feed id (12.835741ms)
+✔ noindex/unlisted bundles publish attachments (direct-URL contract) (3.611875ms)
+✔ draft/legacy bundles copy 0 bytes (3.668674ms)
+✔ inline YAML comments on protected flags do not leak attachments (2.156793ms)
+✔ draft and legacy fields fail closed regardless of scalar spelling (5.593696ms)
+✔ localized attachments follow their respective page paths (5.079552ms)
+✔ attachment never overwrites generated output (index.html) (3.030275ms)
+✔ public symlink to a protected bundle fails closed naming both paths (1.561465ms)
+✔ public parent of a protected bundle fails closed naming both bundles (1.321966ms)
+✔ public nested bundle owns its attachments even with a custom slug (1.43878ms)
+✔ attachment visibility follows YAML mappings and fails closed on invalid values (25.795839ms)
+✔ Astro resolves a merged draft even when the config YAML parser misses it (2.50943ms)
+✔ only supported bundle indexes publish to the resolved route slug (4.661337ms)
+✔ two locales cannot write the same physical route and diagnostics name both (3.229067ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1155.420927
