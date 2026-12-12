@@ -161,6 +161,9 @@ export function auditTarballInventory(filePaths) {
 				violations.push(`forbidden path in tarball: ${normalized}`);
 			}
 		}
+		if (/^src\/.*\/README\.md$/.test(normalized)) {
+			violations.push(`development documentation in tarball: ${normalized}`);
+		}
 		if (/\.(spec|test)\.[^/]+$/.test(normalized)) {
 			violations.push(`test source in tarball: ${normalized}`);
 		}

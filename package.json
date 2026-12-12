@@ -177,7 +177,10 @@
     "src/types",
     "src/lib",
     "bin/cli.mjs",
-    "!**/*.spec.ts"
+    "!**/*.spec.ts",
+    "!src/**/README.md",
+    "!src/constants/github-card-data.json",
+    "!src/lib/attachment-containment.ts"
   ],
   "bin": {
     "suntory-theme": "./bin/cli.mjs"
