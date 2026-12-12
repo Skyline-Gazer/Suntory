@@ -647,21 +647,25 @@ test(
 	},
 );
 
-test("§4.F-01 positive controls: working git status and unpushed detection", github, (t) => {
-	const cleanFixture = scratchFixture(t, { product: true });
-	const cleanReady = verifyFixture(cleanFixture, ["--execution-ready"]);
-	assert.equal(cleanReady.status, EXIT.OK, cleanReady.combined);
-	assert.match(cleanReady.stdout, /CHECK_OK:execution_readiness/);
+test(
+	"§4.F-01 positive controls: working git status and unpushed detection",
+	github,
+	(t) => {
+		const cleanFixture = scratchFixture(t, { product: true });
+		const cleanReady = verifyFixture(cleanFixture, ["--execution-ready"]);
+		assert.equal(cleanReady.status, EXIT.OK, cleanReady.combined);
+		assert.match(cleanReady.stdout, /CHECK_OK:execution_readiness/);
 
-	const dirtyFixture = scratchFixture(t, { product: true });
-	writeFileSync(join(dirtyFixture.repo, "dirty-marker.txt"), "x\n");
-	const dirtyReady = verifyFixture(dirtyFixture, ["--execution-ready"]);
-	assert.equal(dirtyReady.status, EXIT.WP_EXECUTION_READINESS_DIRTY);
-	assert.equal(dirtyReady.failName, "WP_EXECUTION_READINESS_DIRTY");
+		const dirtyFixture = scratchFixture(t, { product: true });
+		writeFileSync(join(dirtyFixture.repo, "dirty-marker.txt"), "x\n");
+		const dirtyReady = verifyFixture(dirtyFixture, ["--execution-ready"]);
+		assert.equal(dirtyReady.status, EXIT.WP_EXECUTION_READINESS_DIRTY);
+		assert.equal(dirtyReady.failName, "WP_EXECUTION_READINESS_DIRTY");
 
-	const unpushedFixture = scratchFixture(t, { product: true });
-	commit(unpushedFixture.repo, "unpushed-tip");
-	const unpushedReady = verifyFixture(unpushedFixture, ["--execution-ready"]);
-	assert.equal(unpushedReady.status, EXIT.WP_EXECUTION_READINESS_UNPUSHED);
-	assert.equal(unpushedReady.failName, "WP_EXECUTION_READINESS_UNPUSHED");
-});
+		const unpushedFixture = scratchFixture(t, { product: true });
+		commit(unpushedFixture.repo, "unpushed-tip");
+		const unpushedReady = verifyFixture(unpushedFixture, ["--execution-ready"]);
+		assert.equal(unpushedReady.status, EXIT.WP_EXECUTION_READINESS_UNPUSHED);
+		assert.equal(unpushedReady.failName, "WP_EXECUTION_READINESS_UNPUSHED");
+	},
+);
