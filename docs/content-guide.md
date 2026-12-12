@@ -29,6 +29,10 @@
 | `seriesOrder` | number | — | — | 系列内序号 |
 | `prevTitle` / `prevSlug` / `nextTitle` / `nextSlug` | string | — | `""` | 上一篇/下一篇，构建期自动填充，**内部使用勿手填** |
 
+### 文章附件
+
+以 `index.md`、`index.mdx` 或 `index.markdown` 为入口的文章会保留附件的子目录结构。嵌套文章的附件只按其自己的路由发布。公开文章目录内嵌套受保护文章，或附件符号链接解析到受保护文章目录时，构建会报 `ATTACHMENT_PROTECTED_SOURCE` 并列出相关路径。请将受保护文章移出公开文章目录，或移除指向受保护附件的链接。
+
 ## spec — 特殊页
 
 路径 `src/content/spec/`，`.md` / `.mdx`，frontmatter 为空 schema（`z.object({})`）——不接受任何字段。用于关于页、留言板等由路由直接引用的页面。

@@ -1,7 +1,7 @@
 // L5-WP-11A TDD case 2 (ICR-OD-05=A): locale-qualified Leaf Page Bundle
 // attachment containment.
 //
-// Drives scripts/lib/attachment-containment.ts against synthetic bundles in
+// Drives src/lib/attachment-containment.ts against synthetic bundles in
 // tmpdirs:
 //   - distinct localized leaf bundles sharing an `id` and attachment filename
 //     plan cleanly to locale-qualified destinations without collision;
@@ -28,7 +28,7 @@ import {
 	AttachmentError,
 	isSafeAttachmentReference,
 	planBundleAttachments,
-} from "./lib/attachment-containment.ts";
+} from "../src/lib/attachment-containment.ts";
 
 function tempRoot(label) {
 	return mkdtempSync(path.join(tmpdir(), `suntory-attach-${label}-`));
@@ -55,8 +55,9 @@ function entry(root, localeDir, bundleName, qualifiedId, opts = {}) {
 }
 
 function failureOf(fn) {
+	let plan;
 	try {
-		fn();
+		plan = fn();
 	} catch (error) {
 		assert.ok(
 			error instanceof AttachmentError,
@@ -68,7 +69,9 @@ function failureOf(fn) {
 			paths: error.sourcePaths,
 		};
 	}
-	assert.fail("expected the call to fail closed");
+	assert.fail(
+		`expected the call to fail closed, received ${JSON.stringify(plan)}`,
+	);
 }
 
 test("localized bundles sharing an id and filename plan to locale-qualified destinations", () => {
@@ -684,5 +687,78 @@ test("attachment never overwrites generated output (index.html)", () => {
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 		rmSync(dist, { recursive: true, force: true });
+	}
+});
+
+test("public symlink to a protected bundle fails closed naming both paths", () => {
+	const root = tempRoot("protected-link");
+	try {
+		const post = makeBundle(root, ".", "public-post", {});
+		const secret = makeBundle(root, ".", "private-post", {
+			"secret.png": "SECRET",
+		});
+		const target = path.join(secret, "secret.png");
+		symlinkSync(target, path.join(post, "leak.png"));
+		const result = failureOf(() =>
+			planBundleAttachments({
+				entries: [
+					entry(root, ".", "public-post", "public-post"),
+					entry(root, ".", "private-post", "private-post", {
+						protectedPost: true,
+					}),
+				],
+				contentRoot: root,
+			}),
+		);
+		assert.equal(result.code, "ATTACHMENT_PROTECTED_SOURCE");
+		assert.ok(result.message.includes("public-post/leak.png"));
+		assert.ok(result.message.includes(target));
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("public parent of a protected bundle fails closed naming both bundles", () => {
+	const root = tempRoot("protected-child");
+	try {
+		const parent = makeBundle(root, ".", "parent", {});
+		const child = makeBundle(root, "parent", "child", {
+			"secret.pdf": "SECRET",
+		});
+		const result = failureOf(() =>
+			planBundleAttachments({
+				entries: [
+					entry(root, ".", "parent", "parent"),
+					entry(root, "parent", "child", "child", { protectedPost: true }),
+				],
+				contentRoot: root,
+			}),
+		);
+		assert.equal(result.code, "ATTACHMENT_PROTECTED_SOURCE");
+		assert.ok(result.message.includes(path.join(parent, "index.md")));
+		assert.ok(result.message.includes(path.join(child, "index.md")));
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("public nested bundle owns its attachments even with a custom slug", () => {
+	const root = tempRoot("public-child");
+	try {
+		makeBundle(root, ".", "parent", {});
+		makeBundle(root, "parent", "child", { "photo.png": "PHOTO" });
+		const plan = planBundleAttachments({
+			entries: [
+				entry(root, ".", "parent", "parent"),
+				entry(root, "parent", "child", "custom"),
+			],
+			contentRoot: root,
+		});
+		assert.deepEqual(
+			plan.files.map((file) => file.destination),
+			["posts/custom/photo.png"],
+		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
 	}
 });

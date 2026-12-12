@@ -31,6 +31,7 @@ export type AttachmentErrorCode =
 	| "ATTACHMENT_ENCODED_ESCAPE"
 	| "ATTACHMENT_COLLISION"
 	| "ATTACHMENT_SYMLINK_ESCAPE"
+	| "ATTACHMENT_PROTECTED_SOURCE"
 	| "ATTACHMENT_MISSING"
 	| "ATTACHMENT_NOT_FILE"
 	| "ATTACHMENT_BUNDLE_ROOT";
@@ -211,6 +212,26 @@ export function planBundleAttachments(opts: {
 	}
 	const contentRootReal = realpathSync(contentRootResolved);
 
+	// Index every bundle before planning public entries. The nearest bundle
+	// owns a resolved file, regardless of slugs and enumeration order.
+	const bundles = new Map<string, BundleAttachmentEntry>();
+	for (const entry of entries) {
+		if (!isLeafBundleFile(entry.filePath)) continue;
+		const dir = path.dirname(path.resolve(entry.filePath));
+		if (!lstatOrNull(dir)?.isDirectory()) continue;
+		const real = realpathSync(dir);
+		if (!bundles.get(real)?.protectedPost) bundles.set(real, entry);
+	}
+
+	function ownerOf(sourceReal: string): BundleAttachmentEntry | undefined {
+		let dir = path.dirname(sourceReal);
+		while (isWithin(contentRootReal, dir)) {
+			const owner = bundles.get(dir);
+			if (owner || dir === contentRootReal) return owner;
+			dir = path.dirname(dir);
+		}
+	}
+
 	const files: PlannedAttachment[] = [];
 	const deduplicated: PlannedAttachment[] = [];
 	const outputMap = new Map<string, PlannedAttachment>();
@@ -260,18 +281,26 @@ export function planBundleAttachments(opts: {
 			);
 		}
 
-		// Recursive enumeration (Sourcery review finding, PR #112): nested
-		// bundle subdirectories are part of the bundle; their files are planned
-		// with their bundle-relative path preserved through
-		// isSafeAttachmentReference (`posts/<qualifiedId>/<sub/dir/file>`).
-		// Top-level bundle markdown entries (index.md / index.mdx / …) are the
-		// post source itself; markdown at any depth is content, not an
-		// attachment, and is never published.
+		// Preserve subdirectory paths but stop at another bundle's index.
 		const bundleEntries: string[] = [];
 		const walkBundle = (dirReal: string): void => {
 			const dirents = readdirSync(dirReal, { withFileTypes: true }).sort(
 				(a, b) => compareCodeUnits(a.name, b.name),
 			);
+			if (
+				dirReal !== bundleReal &&
+				dirents.some((item) => item.isFile() && isLeafBundleFile(item.name))
+			) {
+				const child = bundles.get(dirReal);
+				if (child?.protectedPost) {
+					throw new AttachmentError(
+						"ATTACHMENT_PROTECTED_SOURCE",
+						`[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} actual=${child.filePath} fix=move the protected bundle outside the public bundle`,
+						[entry.filePath, child.filePath],
+					);
+				}
+				return;
+			}
 			for (const dirent of dirents) {
 				if (MARKDOWN_EXTENSION.test(dirent.name)) continue;
 				if (dirent.isDirectory()) {
@@ -326,6 +355,13 @@ export function planBundleAttachments(opts: {
 					"ATTACHMENT_SYMLINK_ESCAPE",
 					`[ATTACHMENT_SYMLINK_ESCAPE] source=${entry.filePath} path=${qualifiedId}/${reference} expected=realpath inside the content root actual=${sourceReal} fix=remove the escaping symlink; external data is never copied`,
 					[entry.filePath, `${qualifiedId}/${reference}`],
+				);
+			}
+			if (ownerOf(sourceReal)?.protectedPost) {
+				throw new AttachmentError(
+					"ATTACHMENT_PROTECTED_SOURCE",
+					`[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} path=${qualifiedId}/${reference} actual=${sourceReal} fix=remove the reference to the protected bundle`,
+					[lexical, sourceReal],
 				);
 			}
 			const sourceStat = lstatOrNull(sourceReal);
