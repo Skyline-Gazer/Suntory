@@ -326,6 +326,11 @@ export default function suntoryTheme(
 						: {}),
 					vite: {
 						resolve: aliases,
+						define: {
+							"import.meta.env.SUNTORY_THEME_PACKAGE_JSON": JSON.stringify(
+								path.join(packageRoot, "package.json"),
+							),
+						},
 						plugins: [
 							...(consumerPlugins ?? []),
 							suntoryConfigServerBoundary(),

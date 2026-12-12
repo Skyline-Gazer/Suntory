@@ -104,7 +104,7 @@ export async function renderFeedEntries(
 ): Promise<FeedEntry[]> {
 	const { includeContent = true, feedUrns } = opts;
 	const requireFromTheme = createRequire(
-		import.meta.resolve("suntory-theme/package.json"),
+		import.meta.env.SUNTORY_THEME_PACKAGE_JSON,
 	);
 	const renderers = await loadRenderers(
 		[getMDXRenderer(), getSvelteRenderer()].map((renderer) => ({

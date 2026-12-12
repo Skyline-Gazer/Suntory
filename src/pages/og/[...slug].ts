@@ -39,7 +39,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 // 组织成同一个逻辑家族（font-family: subsetOf 会展开到全部分片）。
 const OG_FONT_FAMILY = "Noto Sans SC";
 const requireFromTheme = (): NodeJS.Require =>
-	createRequire(import.meta.resolve("suntory-theme/package.json"));
+	createRequire(import.meta.env.SUNTORY_THEME_PACKAGE_JSON);
 let ogFonts: FontDetails[] | undefined;
 
 const loadOgFonts = (): FontDetails[] => {
