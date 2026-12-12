@@ -78,6 +78,19 @@ function gitTry(worktree, args) {
 	}
 }
 
+function gitCapture(worktree, args) {
+	try {
+		const out = execFileSync("git", ["-C", worktree, ...args], {
+			encoding: "utf8",
+		}).trim();
+		return { ok: true, status: 0, out };
+	} catch (e) {
+		const status = typeof e.status === "number" ? e.status : 1;
+		const out = (e.stdout?.toString?.() ?? "").trim();
+		return { ok: false, status, out };
+	}
+}
+
 function realpathSafe(p) {
 	try {
 		return realpathSync(p);
@@ -212,22 +225,101 @@ function sharesProductLineage(worktree, productDevSha) {
 	return false;
 }
 
-function upstreamTrackingConfigured(worktree) {
-	const branch = gitTry(worktree, ["rev-parse", "--abbrev-ref", "HEAD"]);
-	if (!branch.ok || !branch.out || branch.out === "HEAD") {
-		return false;
+const HEADS_PREFIX = "refs/heads/";
+
+function readBranchShortName(worktree) {
+	const sym = gitCapture(worktree, ["symbolic-ref", "--quiet", "HEAD"]);
+	if (sym.ok) {
+		if (!sym.out.startsWith(HEADS_PREFIX)) {
+			fail(
+				EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+				"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+				`unexpected_head_ref=${sym.out}`,
+			);
+		}
+		return sym.out.slice(HEADS_PREFIX.length);
 	}
-	const merge = gitTry(worktree, [
-		"config",
-		"--get",
-		`branch.${branch.out}.merge`,
-	]);
-	const remote = gitTry(worktree, [
-		"config",
-		"--get",
-		`branch.${branch.out}.remote`,
-	]);
-	return Boolean(merge.ok && merge.out && remote.ok && remote.out);
+	if (sym.status === 1) {
+		return null;
+	}
+	fail(
+		EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+		"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+		"symbolic-ref HEAD query failed",
+	);
+}
+
+function verifyUnpushedWhenTracked(worktree) {
+	const branchFirst = readBranchShortName(worktree);
+	if (!branchFirst) {
+		return;
+	}
+
+	const mergeKey = `branch.${branchFirst}.merge`;
+	const remoteKey = `branch.${branchFirst}.remote`;
+	const merge = gitCapture(worktree, ["config", "--get", mergeKey]);
+	const remote = gitCapture(worktree, ["config", "--get", remoteKey]);
+
+	const branchSecond = readBranchShortName(worktree);
+	if (!branchSecond || branchSecond !== branchFirst) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+			"branch_identity_changed_during_upstream_evidence",
+		);
+	}
+
+	const mergeAbsent = !merge.ok && merge.status === 1;
+	const remoteAbsent = !remote.ok && remote.status === 1;
+	if (mergeAbsent && remoteAbsent) {
+		return;
+	}
+
+	if (!merge.ok && merge.status !== 1) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+			`${mergeKey} query failed`,
+		);
+	}
+	if (!remote.ok && remote.status !== 1) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+			`${remoteKey} query failed`,
+		);
+	}
+	if (!merge.ok || !remote.ok || !merge.out || !remote.out) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+			"incomplete_branch_tracking_configuration",
+		);
+	}
+
+	const upstream = gitTry(worktree, ["rev-parse", "--abbrev-ref", "@{u}"]);
+	if (!upstream.ok) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+			"upstream resolution failed",
+		);
+	}
+	const ahead = gitTry(worktree, ["rev-list", "--count", "@{u}..HEAD"]);
+	if (!ahead.ok) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UNPUSHED_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UNPUSHED_UNAVAILABLE",
+			"rev-list ahead-count query failed",
+		);
+	}
+	if (ahead.out && Number(ahead.out) > 0) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UNPUSHED,
+			"WP_EXECUTION_READINESS_UNPUSHED",
+			`unpushed_commits=${ahead.out}`,
+		);
+	}
 }
 
 function verifyExecutionReadiness(worktree, record, wpId) {
@@ -247,31 +339,7 @@ function verifyExecutionReadiness(worktree, record, wpId) {
 		);
 	}
 
-	if (upstreamTrackingConfigured(worktree)) {
-		const upstream = gitTry(worktree, ["rev-parse", "--abbrev-ref", "@{u}"]);
-		if (!upstream.ok) {
-			fail(
-				EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
-				"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
-				"upstream resolution failed",
-			);
-		}
-		const ahead = gitTry(worktree, ["rev-list", "--count", "@{u}..HEAD"]);
-		if (!ahead.ok) {
-			fail(
-				EXIT.WP_EXECUTION_READINESS_UNPUSHED_UNAVAILABLE,
-				"WP_EXECUTION_READINESS_UNPUSHED_UNAVAILABLE",
-				"rev-list ahead-count query failed",
-			);
-		}
-		if (ahead.out && Number(ahead.out) > 0) {
-			fail(
-				EXIT.WP_EXECUTION_READINESS_UNPUSHED,
-				"WP_EXECUTION_READINESS_UNPUSHED",
-				`unpushed_commits=${ahead.out}`,
-			);
-		}
-	}
+	verifyUnpushedWhenTracked(worktree);
 
 	if (!wpId) {
 		return;
