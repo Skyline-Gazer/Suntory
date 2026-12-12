@@ -21,6 +21,7 @@
 | Phase-1 closeout | `PHASE1-WP-01` … `04` | 4 | P1–P4 scope closeout (`ACCEPTED`) |
 | Round-2 Shared PoC | `WP-R2-*` | 36 | PoC gates; see REA `wp-inventory.tsv` @ `1fd95159a` |
 | L5 product stage | `WP-L5-*`, `SPEC-L5-2026-12-06` | 14 | SPEC frozen; 13 coding WPs **integrated** on `dev` (see below) |
+| L5 packaging | `WP-L5-PKG` | 1 | Independent `GATE-L5-PKG` round 6 **PASS** at `6d307fa042d2698ec6de7f6473c08cc12aff9a37`. **Integrated** on `dev` at merge `3d915d8e4fe65afa9c8385c7d0608a2a83dc1c1d` ([PR #127](https://github.com/Skyline-Gazer/Suntory/pull/127)). |
 | Gates | `GATE-R2-*`, `GATE-L5-*` | 12 | Authorization / external gates |
 | REA retrospective | `REA-WP-01` … `10` | 10 | G01–G10 `ACCEPTED` (`PASS_WITH_LIMITATIONS` @ `94cd3b0ce`); campaign **CLOSED** |
 
@@ -43,6 +44,12 @@ Authoritative delivery table and residual contract notes (archive, R03 reconcili
 - Manifest overlay: [`docs/_meta/l5-delivery-reconciliation-2026-12-11.json`](https://github.com/Skyline-Gazer/Suntory/blob/bbbd0ecfd28e0b45e5cb5d74096bc6ce0a768cf7/docs/_meta/l5-delivery-reconciliation-2026-12-11.json)
 
 Per-row `refs.implementation` on the archive manifest remain the implementation receipts (`disposition: REAL`).
+
+## L5 packaging (`WP-L5-PKG`)
+
+`WP-L5-PKG` **closed as integrated** on `dev`. The round-5 record retains its original **FAIL** verdict. Round 6 pinned `takumi-js` to `2.22.1`. The **PASS** applies only to round 6, as recorded in [`wp-l5-pkg-gate-receipt-2026-12-12-r6.json`](https://github.com/Skyline-Gazer/Suntory/blob/audit-and-analysis/docs/audit/wp-l5-pkg-2026-12/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r6.json) (SHA-256 `1f698bb5…`) on `audit-and-analysis`.
+
+The [Issue #5 closeout](https://github.com/Skyline-Gazer/Suntory/issues/5#issuecomment-7655473511) leaves the Firefly-Docs follow-up open as a separate item. Stage-2 remains **LOCKED**. No merge to `main`, npm publication, version bump or deployment occurred.
 
 ## WP-R03 accepted findings (archive register — not new `dev` requirements)
 
