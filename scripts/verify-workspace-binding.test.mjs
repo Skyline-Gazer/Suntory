@@ -216,6 +216,29 @@ ahead_count)
 	done
 	[ -n "$saw_rev" ] && [ -n "$saw_count" ] && exit 128
 	;;
+symbolic_ref)
+	for a in "$@"; do
+		[ "$a" = "symbolic-ref" ] && saw_sym=1
+		[ "$a" = "HEAD" ] && saw_head=1
+	done
+	[ -n "$saw_sym" ] && [ -n "$saw_head" ] && exit 128
+	;;
+config_merge)
+	for a in "$@"; do
+		[ "$a" = "config" ] && saw_config=1
+		[ "$a" = "--get" ] && saw_get=1
+		case "$a" in branch.*.merge) saw_merge=1 ;; esac
+	done
+	[ -n "$saw_config" ] && [ -n "$saw_get" ] && [ -n "$saw_merge" ] && exit 128
+	;;
+config_remote)
+	for a in "$@"; do
+		[ "$a" = "config" ] && saw_config=1
+		[ "$a" = "--get" ] && saw_get=1
+		case "$a" in branch.*.remote) saw_remote=1 ;; esac
+	done
+	[ -n "$saw_config" ] && [ -n "$saw_get" ] && [ -n "$saw_remote" ] && exit 128
+	;;
 esac
 exec "$REAL_GIT" "$@"
 `;
@@ -623,6 +646,78 @@ test(
 		const fixture = scratchFixture(t, { product: true });
 		commit(fixture.repo, "unpushed-local");
 		const env = installGitShim(fixture.root, "upstream_abbrev");
+		const res = verifyFixture(fixture, ["--execution-ready"], { env });
+		assertNoExecutionReadiness(res);
+		assert.equal(
+			res.status,
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			res.combined,
+		);
+	},
+);
+
+test(
+	"§4.F-01 branch with same-named tag still detects unpushed commits",
+	github,
+	(t) => {
+		const fixture = scratchFixture(t, { product: true });
+		const { repo } = fixture;
+		const branch = "release-collision";
+		git(repo, ["switch", "-c", branch]);
+		git(repo, ["branch", "--set-upstream-to=origin/dev"]);
+		commit(repo, "unpushed with ambiguous abbrev-ref");
+		git(repo, ["tag", branch]);
+		const abbrev = git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]);
+		assert.match(abbrev, /^heads\//);
+		const res = verifyFixture(fixture, ["--execution-ready"]);
+		assert.equal(
+			res.status,
+			EXIT.WP_EXECUTION_READINESS_UNPUSHED,
+			res.combined,
+		);
+		assert.equal(res.failName, "WP_EXECUTION_READINESS_UNPUSHED");
+		assert.doesNotMatch(res.stdout, /CHECK_OK:execution_readiness/);
+	},
+);
+
+test(
+	"§4.F-01 failed symbolic-ref HEAD must not claim readiness when tracking configured",
+	github,
+	(t) => {
+		const fixture = scratchFixture(t, { product: true });
+		const env = installGitShim(fixture.root, "symbolic_ref");
+		const res = verifyFixture(fixture, ["--execution-ready"], { env });
+		assertNoExecutionReadiness(res);
+		assert.equal(
+			res.status,
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			res.combined,
+		);
+	},
+);
+
+test(
+	"§4.F-01 failed branch.merge config read must not claim readiness",
+	github,
+	(t) => {
+		const fixture = scratchFixture(t, { product: true });
+		const env = installGitShim(fixture.root, "config_merge");
+		const res = verifyFixture(fixture, ["--execution-ready"], { env });
+		assertNoExecutionReadiness(res);
+		assert.equal(
+			res.status,
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			res.combined,
+		);
+	},
+);
+
+test(
+	"§4.F-01 failed branch.remote config read must not claim readiness",
+	github,
+	(t) => {
+		const fixture = scratchFixture(t, { product: true });
+		const env = installGitShim(fixture.root, "config_remote");
 		const res = verifyFixture(fixture, ["--execution-ready"], { env });
 		assertNoExecutionReadiness(res);
 		assert.equal(
