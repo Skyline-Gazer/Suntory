@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroConfig } from "astro";
 import { siteConfig } from "../config";
+import type { PublicProjection } from "./public-projection";
 
 /** Package root (works from source in the monorepo and from dist/ in the tarball). */
 export function themePackageRoot(moduleUrl: string): string {
@@ -41,8 +42,32 @@ export function themeViteAliases(
 	};
 }
 
-export function themeVitePlugins(): NonNullable<
-	AstroConfig["vite"]
->["plugins"] {
-	return [tailwindcss()];
+export function themeVitePlugins(
+	packageRoot: string,
+	projection: PublicProjection,
+): NonNullable<AstroConfig["vite"]>["plugins"] {
+	const siteModule = path.join(packageRoot, "src/config/siteConfig.ts");
+	const [language, ...localeParts] = projection.locales.default.split("-");
+	const defaults = {
+		title: projection.site.title,
+		description: projection.site.description,
+		lang: [language, ...localeParts.map((part) => part.toUpperCase())].join(
+			"_",
+		),
+		site_url: projection.siteUrl,
+	};
+	return [
+		tailwindcss(),
+		{
+			name: "suntory-consumer-site-config",
+			enforce: "pre",
+			transform(code, id) {
+				if (id !== siteModule) return;
+				return {
+					code: `${code}\nObject.assign(siteConfig, ${JSON.stringify(defaults)});`,
+					map: null,
+				};
+			},
+		},
+	];
 }

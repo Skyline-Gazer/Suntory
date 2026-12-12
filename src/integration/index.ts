@@ -245,7 +245,9 @@ export default function suntoryTheme(
 				const serialized = JSON.stringify(projection);
 
 				const aliases = themeViteAliases(packageRoot);
-				const consumerPlugins = packagedConsumer ? themeVitePlugins() : [];
+				const consumerPlugins = packagedConsumer
+					? themeVitePlugins(packageRoot, projection)
+					: [];
 				if (packagedConsumer) {
 					const { content } = siteConfig;
 					consumerLocale = siteConfig.locales.default;
