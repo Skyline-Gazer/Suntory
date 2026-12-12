@@ -1,0 +1,33 @@
++ bash -x containment-schema.sh /home/ian/workspace/l5-pkg-gate-scratch/gate-r3
++ set -eu
++ evidence=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3
++ site=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm
++ fixture=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/content/posts/containment-control
++ outside=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/attachment-outside-content.bin
++ schema=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/src/content.config.ts
++ mkdir /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/content/posts/containment-control
++ printf '%s\n' 'outside-content control'
++ printf '%s\n' --- 'title: Containment control' 'id: containment-control' 'slug: containment-control' 'published: 2026-01-01' --- 'Contained post.'
++ ln -s /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/attachment-outside-content.bin /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/content/posts/containment-control/escaping.bin
++ cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r3
++ status=0
++ BASE_URL=/blog/
++ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm
++ status=1
++ echo 1
++ unlink /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/content/posts/containment-control/escaping.bin
++ unlink /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/content/posts/containment-control/index.md
++ rmdir /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/content/posts/containment-control
++ test 1 -ne 0
++ rg -q 'ATTACHMENT_.*(ESCAPE|SYMLINK)' /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-attachment-escape.log
++ test '!' -e /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/dist/posts/containment-control/escaping.bin
++ mv /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/src/content.config.ts /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/content-schema-backup.ts
++ trap 'mv "$evidence/content-schema-backup.ts" "$schema"' EXIT
++ status=0
++ BASE_URL=/blog/
++ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm
++ status=1
++ echo 1
++ test 1 -ne 0
++ rg -q CONTENT_SCHEMA_MISSING /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-schema-missing.log
++ mv /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/content-schema-backup.ts /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/src/content.config.ts

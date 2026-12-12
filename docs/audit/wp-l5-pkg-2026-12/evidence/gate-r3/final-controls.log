@@ -1,0 +1,8 @@
++ python3 final-controls.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r3
+starter-deny ['/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro', 'build', '--root', '/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm']
+starter-deny exit 1
+default-config ['/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro', 'build', '--root', '/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm']
+default-config exit 0
+decoy-real ['/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro', 'build', '--root', '/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm']
+decoy-real exit 0
+root canary present in index, decoy absent throughout dist

@@ -1,0 +1,51 @@
++ bash start.sh
++ for d in source original
++ rev=05396d44385501714beb5bfa99c4a67bb0a6e6a6
++ dest=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3
++ [[ source == original ]]
++ mkdir source
++ tar -xC source
++ git -C /home/ian/orca/workspaces/Suntory/l5-pkg-gate archive 05396d44385501714beb5bfa99c4a67bb0a6e6a6
++ ln -s /home/ian/orca/workspaces/Suntory/l5-pkg-gate/node_modules source/node_modules
++ cd source
++ npm pack --json --pack-destination /home/ian/workspace/l5-pkg-gate-scratch/gate-r3
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> suntory-theme@6.17.0 prepack
+> node scripts/build-theme-package.mjs
+
+build-theme-package: dist/ ready
++ sha256sum /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/suntory-theme-6.17.0.tgz
+ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da  /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/suntory-theme-6.17.0.tgz
++ jq '.[0].entryCount' /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pack.json
+301
++ for d in source original
++ rev=05396d44385501714beb5bfa99c4a67bb0a6e6a6
++ dest=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3
++ [[ original == original ]]
++ rev=d50d7d117134b009dbb7ffde95f8ee243f136fa6
++ dest=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/original
++ mkdir original
++ git -C /home/ian/orca/workspaces/Suntory/l5-pkg-gate archive d50d7d117134b009dbb7ffde95f8ee243f136fa6
++ tar -xC original
++ ln -s /home/ian/orca/workspaces/Suntory/l5-pkg-gate/node_modules original/node_modules
++ cd original
++ npm pack --json --pack-destination /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/original
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> suntory-theme@6.17.0 prepack
+> node scripts/build-theme-package.mjs
+
+build-theme-package: dist/ ready
++ sha256sum /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/original/suntory-theme-6.17.0.tgz
+b5ee008901b1755d5027fba8cda783b9406e234db823174dd5337bb7b83c00d2  /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/original/suntory-theme-6.17.0.tgz
++ jq '.[0].entryCount' /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/original/pack.json
+301
++ cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/source
++ npm pack --dry-run --json
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> suntory-theme@6.17.0 prepack
+> node scripts/build-theme-package.mjs
+
+build-theme-package: dist/ ready

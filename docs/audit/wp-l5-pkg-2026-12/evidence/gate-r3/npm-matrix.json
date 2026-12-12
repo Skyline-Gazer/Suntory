@@ -1,0 +1,147 @@
+[
+  {
+    "tag": "npm-qd",
+    "cmd": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 0,
+    "files": 196,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-qd.log",
+    "diag": [
+      "18:06:43 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0"
+    ],
+    "hits": {},
+    "pages": [],
+    "ok": true
+  },
+  {
+    "tag": "npm-space",
+    "cmd": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 0,
+    "files": 221,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-space.log",
+    "diag": [
+      "18:06:53 [suntory-theme] suntory-theme: attachments published=5 deduplicated=0 bundles=5"
+    ],
+    "hits": {
+      "posts/anchor/clip.bin": "52334d41524b616e63686f72454e44",
+      "posts/tag/clip.bin": "52334d41524b746167454e44",
+      "posts/off/clip.bin": "52334d41524b6f6666454e44",
+      "posts/flowoff/clip.bin": "52334d41524b666c6f776f6666454e44",
+      "posts/regular/clip.bin": "52334d41524b726567756c6172454e44"
+    },
+    "pages": [
+      "anchor",
+      "tag",
+      "off",
+      "regular",
+      "flowoff"
+    ],
+    "ok": true
+  },
+  {
+    "tag": "npm-string",
+    "cmd": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 1,
+    "files": 0,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-string.log",
+    "diag": [
+      "[InvalidContentEntryDataError] posts \u2192 string data does not match collection schema.",
+      "  draft**: **draft: Expected type `\"boolean\"`, received `\"string\"`"
+    ],
+    "hits": {},
+    "pages": [],
+    "ok": true
+  },
+  {
+    "tag": "npm-dupe",
+    "cmd": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 1,
+    "files": 0,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-dupe.log",
+    "diag": [
+      "Map keys must be unique at line 7, column 1:",
+      "draft: true",
+      "draft: false"
+    ],
+    "hits": {},
+    "pages": [],
+    "ok": true
+  },
+  {
+    "tag": "npm-empty",
+    "cmd": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 0,
+    "files": 197,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-empty.log",
+    "diag": [
+      "18:07:02 [WARN] [suntory-theme] CONTENT_ROOT_EMPTY: add Markdown content to content",
+      "18:07:09 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0"
+    ],
+    "ok": true
+  },
+  {
+    "tag": "npm-missing",
+    "cmd": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 1,
+    "files": 0,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-missing.log",
+    "diag": [
+      "18:07:11 [ERROR] [suntory-theme] An unhandled error occurred while running the \"astro:config:setup\" hook",
+      "CONTENT_ROOT_MISSING: create content or enable allowEmptyContent"
+    ],
+    "ok": true
+  },
+  {
+    "tag": "npm-allowed",
+    "cmd": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 0,
+    "files": 197,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-allowed.log",
+    "diag": [
+      "18:07:13 [WARN] [suntory-theme] CONTENT_ROOT_EMPTY: add Markdown content to content",
+      "18:07:20 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0"
+    ],
+    "ok": true
+  }
+]

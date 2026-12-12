@@ -1,0 +1,28 @@
+18:08:40 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+18:08:41 [content] Syncing content
+18:08:41 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/content/projects/" does not exist.
+18:08:41 [content] Synced content
+18:08:41 [types] Generated 967ms
+18:08:41 [build] output: "static"
+18:08:41 [build] mode: "static"
+18:08:41 [build] directory: /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/dist/
+18:08:41 [build] Collecting build info...
+18:08:41 [build] ✓ Completed in 1.24s.
+18:08:41 [build] Building static entrypoints...
+18:08:41 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+18:08:44 [assets] Copying fonts (22 files)...
+18:08:44 [WARN] [vite] [lightningcss minify] 'global' is not recognized as a valid pseudo-class. Did you mean '::global' (pseudo-element) or is this a typo?
+240 |        gap: 0.5rem !important;
+241 |      }
+242 |      .list-mode :global(.post-meta) {
+    |                         ^
+243 |        margin-bottom: 0.25rem !important;
+244 |        gap: 0.25rem !important;
+18:08:45 [vite] ✓ built in 3.39s
+18:08:45 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+18:08:46 [ERROR] [vite] ✗ Build failed in 745ms
+[CONFIG_CLIENT_IMPORT_BOUNDARY] import=suntory-theme/config boundary=server-only-config importer=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/src/pages/config-test.astro?astro&type=script&index=0&lang.ts expected=server-only import actual=client bundle fix=import suntory-theme/config only from build/server code; client code must read the injected suntory-theme:public projection
+  Stack trace:
+    at configClientBoundaryError (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.pnpm/suntory-theme@file+..+suntory-theme-6.17.0.tgz_@astrojs+markdown-satteri@0.4.10_@astroj_1365191d420e93865172aca2919d2eb8/node_modules/suntory-theme/dist/integration/index.js:975:17)
+    at PluginContextImpl.handler (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.pnpm/vite@8.4.2_@types+node@26.6.12_jiti@2.7.0_stylus@0.64.0_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:35485:13)
+    at file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.pnpm/rolldown@1.4.0/node_modules/rolldown/dist/shared/create-bundler-option-9iwPDGS1.mjs:2640:28

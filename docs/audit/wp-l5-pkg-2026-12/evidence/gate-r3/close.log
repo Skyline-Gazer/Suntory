@@ -1,0 +1,112 @@
++ bash close.sh
++ cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r3
++ mkdir latest
++ cd latest
++ bash -x ../ci.sh
++ set -e
++ p=repos/Skyline-Gazer/Suntory
++ gh api repos/Skyline-Gazer/Suntory/pulls/127 --jq '{head:.head.sha,ref:.head.ref,base:.base.ref,base_commit:.base.sha,state}'
++ gh api repos/Skyline-Gazer/Suntory/rules/branches/dev --jq '[.[]|select(.type=="required_status_checks")]'
++ gh api 'repos/Skyline-Gazer/Suntory/commits/05396d44385501714beb5bfa99c4a67bb0a6e6a6/check-runs?per_page=100' --jq '[.check_runs[]|{name,status,conclusion,head_sha,app:.app.id,html_url}]'
++ gh pr checks 127 -R Skyline-Gazer/Suntory --required
++ cd /home/ian/orca/workspaces/Suntory/l5-pkg-gate
++ git rev-parse HEAD 'HEAD^{tree}' '9c37b6258^{tree}'
+05396d44385501714beb5bfa99c4a67bb0a6e6a6
+6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f
+f48fefab99fc55d182f12afed500eda28428445d
++ git -C /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/old rev-parse HEAD 'HEAD^{tree}'
+d50d7d117134b009dbb7ffde95f8ee243f136fa6
+6e85cd8666fa1ba4ea75960aeec17cebe3bfba7a
++ git status --short
++ git -C /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/old status --short
+++ git status --porcelain
++ test -z ''
+++ git -C /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/old status --porcelain
++ test -z ''
++ node scripts/verify-workspace-binding.mjs --worktree /home/ian/orca/workspaces/Suntory/l5-pkg-gate
+CHECK_OK:workspace_identity binding=/home/ian/workspace/suntory-continuity/workspace-binding/workspace-binding.v1.json
++ git ls-remote canonical refs/heads/dev refs/heads/l5-pkg
+9c37b6258ca350638e06474e722e28f36b4157af	refs/heads/dev
+05396d44385501714beb5bfa99c4a67bb0a6e6a6	refs/heads/l5-pkg
++ sha256sum /home/ian/workspace/suntory-continuity/dispatch/wp-l5-pkg-cbe-contract.md /home/ian/workspace/suntory-continuity/dispatch/wp-l5-pkg-owner-approval-2026-12-12.md /home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-gate-receipt-2026-12-12.json /home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-remediation-2026-12-12.json /home/ian/workspace/suntory-continuity/reports/wp-l5-pkg-independent-review-verification-2026-12-12.json
+9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418  /home/ian/workspace/suntory-continuity/dispatch/wp-l5-pkg-cbe-contract.md
+e234726bbdd28048b49fa8636e2a3fa06920c49792a80a0817291286053cab10  /home/ian/workspace/suntory-continuity/dispatch/wp-l5-pkg-owner-approval-2026-12-12.md
+807f1c51501f14646cce39c9339dd2e2304312947b454be0497fa867a0ffa2b5  /home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-gate-receipt-2026-12-12.json
+67b319fc4bb09cf88f9e03f95fe3f6085f478ffff5811244fcfaf39be753d680  /home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-remediation-2026-12-12.json
+7c1f9874cdac94a460bae0d09b9be7105508b3c8428a56e0b18078e5ed0a9e45  /home/ian/workspace/suntory-continuity/reports/wp-l5-pkg-independent-review-verification-2026-12-12.json
++ cd /home/ian/workspace/l5-pkg-gate-scratch/gate-r3
++ sha256sum suntory-theme-6.16.99.tgz suntory-theme-6.17.0.tgz original/suntory-theme-6.17.0.tgz npm-user-tree-previous.json npm-user-tree-rollback.json npm-user-tree-upgrade.json pnpm-user-tree-previous.json pnpm-user-tree-rollback.json pnpm-user-tree-upgrade.json npm-user-tree-previous.status npm-user-tree-rollback.status npm-user-tree-upgrade.status pnpm-user-tree-previous.status pnpm-user-tree-rollback.status pnpm-user-tree-upgrade.status
+9f8bb34fc0844caa28f8a0913969963fe5113c8699b2902a209cbd56a45d7c54  suntory-theme-6.16.99.tgz
+ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da  suntory-theme-6.17.0.tgz
+b5ee008901b1755d5027fba8cda783b9406e234db823174dd5337bb7b83c00d2  original/suntory-theme-6.17.0.tgz
+6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc  npm-user-tree-previous.json
+6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc  npm-user-tree-rollback.json
+6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc  npm-user-tree-upgrade.json
+6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc  pnpm-user-tree-previous.json
+6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc  pnpm-user-tree-rollback.json
+6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc  pnpm-user-tree-upgrade.json
+cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf  npm-user-tree-previous.status
+cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf  npm-user-tree-rollback.status
+cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf  npm-user-tree-upgrade.status
+cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf  pnpm-user-tree-previous.status
+cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf  pnpm-user-tree-rollback.status
+cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf  pnpm-user-tree-upgrade.status
++ for manager in npm pnpm
++ cd npm
++ git status --short -- content suntory.config.yaml data public astro.config.mjs src/content.config.ts
++ diff - ../npm-user-tree-previous.status
++ for manager in npm pnpm
++ cd pnpm
++ git status --short -- content suntory.config.yaml data public astro.config.mjs src/content.config.ts
++ diff - ../pnpm-user-tree-previous.status
++ python3 verify.py
+{'red': {'path': '/home/ian/workspace/l5-pkg-scratch/r3/red/suntory-theme-6.17.0.tgz', 'sha256': 'b5ee008901b1755d5027fba8cda783b9406e234db823174dd5337bb7b83c00d2', 'members': 301, 'integration_sha256': '245ca4e5aefc2ef084bb04af22b27f57dab1b9521ec41035d1f10ff21489d933'}, 'green': {'path': '/home/ian/workspace/l5-pkg-scratch/r3/green/suntory-theme-6.17.0.tgz', 'sha256': 'ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da', 'members': 301, 'integration_sha256': '1a9686fcc8727f5b307aefce513b64b13ad1878008a57d0c29f8b65ac832f3ce'}}
+red.final 1 004ddfa3e3750ac5432c5506161aa475db6563e5d185123e9ca11a828d965b94 ['ℹ pass 41', 'ℹ fail 4', '  Error: missing required tarball path: dist/collections/index.js', '  missing required tarball path: dist/collections/index.d.ts', '  missing required tarball path: dist/config/index.js', '  missing required tarball path: dist/public/index.js']
+red.prepack 0 fc17961ef20c6bc50b1cc4912ba9c8c1d8f30fadb267aaf13bdef7dc58b9532d ['build-theme-package: dist/ ready']
+red.confirm 1 1650db96bfadfbd90d359d54c5491b191d5580e06c25aa2b35a3c8f7a3726dab ['✔ unknown non-deprecated keys still fail closed (0.539138ms)', 'ℹ pass 42', 'ℹ fail 3']
+green.audit 1 7fe949beec6991adae104b97a0f3bbfc9862ee891be08018bc4b7ae866f99f37 ['pnpm /home/ian/workspace/l5-pkg-scratch/r3/green/pnpm/node_modules/.pnpm/suntory-theme@file+..+suntory-theme-6.17.0.tgz_@astrojs+markdown-satteri@0.4.10_@astroj', 'AssertionError [ERR_ASSERTION]: Missing expected exception.']
+strict.audit 0 76ff807dfae2a45c58ca2ce115d0d6a0066e2fae297fa62d74ea02bf7711e4cd ['pnpm /home/ian/workspace/l5-pkg-scratch/r3/strict/pnpm/node_modules/.pnpm/suntory-theme@file+..+suntory-theme-6.17.0.tgz_@astrojs+markdown-satteri@0.4.10_@astro']
+refactor.tests 0 e6427ab0f1eaab3fb061360f3ef80e6cb4e4694d2c42e1b6e115ccf4a74d1050 ['ℹ pass 45', 'ℹ fail 0']
+green ["      '@iconify/utils': 3.1.8"]
+strict []
+ATTACHMENT_PROTECTED_SOURCE
+isProtectedPost(parseYaml(match[1]))
+Object.hasOwn(fields, key) && fields[key] !== false
+defaultYamlParse
+CONTENT_ROOT_EMPTY
+allowEmptyContent || emptyContent
+adapter verified 301
+npm verified 301
+pnpm verified 301
+archive ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da
+integration 1a9686fcc8727f5b307aefce513b64b13ad1878008a57d0c29f8b65ac832f3ce
++ sha256sum /home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r2.json /home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-remediation-2026-12-12-r3.json
+a0e3987fb26b4a65431b0f84d18253e7b0ada7f08e1da3573761455403b4ae85  /home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r2.json
+df9e47ac9ebaf779b8f81a05b4637bc34db6679f083a3b4d2e898898decbf73f  /home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-remediation-2026-12-12-r3.json
++ grep -F 'is not exported' starter-deny.log
+"./src/integration/config-schema.ts" is not exported under the conditions ["module", "node", "production", "import"] from package /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/suntory-theme (see exports field in /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/suntory-theme/package.json)
++ grep -F 'About page content not found' oldsite-empty.log
+18:06:53   ├─ /about/index.html18:06:53 [ERROR] Error: About page content not found
+18:06:53 [ERROR] [build] Caught error rendering /about: Error: About page content not found
+About page content not found
++ grep -F ATTACHMENT_PROTECTED_SOURCE extracted/package/dist/integration/index.js
+            "ATTACHMENT_PROTECTED_SOURCE",
+            `[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} actual=${child.filePath} fix=move the protected bundle outside the public bundle`,
+          "ATTACHMENT_PROTECTED_SOURCE",
+          `[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} path=${qualifiedId}/${reference} actual=${sourceReal} fix=remove the reference to the protected bundle`,
++ node -v
+v24.22.3
++ npm -v
+11.19.1
++ cd pnpm
++ pnpm -v
+10.34.9
++ cd /home/ian/orca/workspaces/Suntory/l5-pkg-gate
++ pnpm -v
+12.23.0
+++ git -C /home/ian/orca/workspaces/Suntory/l5-pkg-gate rev-parse HEAD
++ test 05396d44385501714beb5bfa99c4a67bb0a6e6a6 = 05396d44385501714beb5bfa99c4a67bb0a6e6a6
+++ git -C /home/ian/orca/workspaces/Suntory/l5-pkg-gate rev-parse 'HEAD^{tree}'
++ test 6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f = 6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f
+++ git -C /home/ian/orca/workspaces/Suntory/l5-pkg-gate rev-parse '9c37b6258ca350638e06474e722e28f36b4157af^{tree}'
++ test f48fefab99fc55d182f12afed500eda28428445d = f48fefab99fc55d182f12afed500eda28428445d

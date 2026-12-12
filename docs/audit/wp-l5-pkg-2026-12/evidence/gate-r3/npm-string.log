@@ -1,0 +1,17 @@
+18:06:55 [WARN] [content] data store cleared (force)
+18:06:56 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+18:06:57 [content] Syncing content
+18:06:57 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/projects/" does not exist.
+[InvalidContentEntryDataError] posts → string data does not match collection schema.
+
+  draft**: **draft: Expected type `"boolean"`, received `"string"`
+
+  Hint:
+    See https://docs.astro.build/en/guides/content-collections/ for more information on content schemas.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/invalid-content-entry-data-error/
+  Location:
+    /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/string/index.md:0:0
+  Stack trace:
+    at getEntryData (/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/astro/dist/content/utils.js:83:15)
+    at async eval (/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/astro/dist/content/loaders/glob.js:231:6)

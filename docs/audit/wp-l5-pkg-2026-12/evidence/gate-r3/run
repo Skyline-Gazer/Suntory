@@ -1,0 +1,3 @@
+#!/bin/bash
+source /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/env
+n=$1; shift; echo "$PWD" >$S/$n.cwd; printf '%s\n' "$*" >$S/$n.command; bash -exo pipefail -c "$*" >$S/$n.log 2>&1; e=$?; echo $e >$S/$n.exit; tail -7 $S/$n.log; exit $e

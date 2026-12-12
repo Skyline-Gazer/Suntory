@@ -1,0 +1,17 @@
+18:06:59 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+18:07:00 [content] Syncing content
+18:07:00 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/content/projects/" does not exist.
+Map keys must be unique at line 7, column 1:
+
+draft: true
+draft: false
+^
+
+  Location:
+    /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/content/posts/dupe/index.md:6:0
+  Stack trace:
+    at Composer.onError (/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.pnpm/yaml@2.9.1/node_modules/yaml/dist/compose/composer.js:70:34)
+    at resolveCollection (/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.pnpm/yaml@2.9.1/node_modules/yaml/dist/compose/compose-collection.js:13:27)
+    at Object.composeNode (/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.pnpm/yaml@2.9.1/node_modules/yaml/dist/compose/compose-node.js:34:42)
+    at Composer.next (/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.pnpm/yaml@2.9.1/node_modules/yaml/dist/compose/composer.js:152:40)
+    at Composer.compose (/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.pnpm/yaml@2.9.1/node_modules/yaml/dist/compose/composer.js:134:25)

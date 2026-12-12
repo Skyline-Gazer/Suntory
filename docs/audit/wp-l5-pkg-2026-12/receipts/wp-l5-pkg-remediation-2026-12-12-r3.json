@@ -1,0 +1,602 @@
+{
+  "work_package": "WP-L5-PKG",
+  "gate": "GATE-L5-PKG",
+  "round": 3,
+  "role": "Contractor",
+  "task": "task_384498ada7ca",
+  "dispatch": "ctx_d72299d5c1c5",
+  "runtime": "Codex gpt-6.3-astra high (Codex turn_context)",
+  "issued_at_utc": "2026-12-12T10:02:09.674296+00:00",
+  "status": "Remediation delivered for independent revalidation. HOLD remains. No acceptance, integration, publication, deployment or Stage-2 admission.",
+  "contract": "/home/ian/workspace/suntory-continuity/dispatch/wp-l5-pkg-cbe-contract.md",
+  "contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+  "prior_receipt": "/home/ian/workspace/suntory-continuity/receipts/wp-l5-pkg-gate-receipt-2026-12-12-r2.json",
+  "prior_sha256": "a0e3987fb26b4a65431b0f84d18253e7b0ada7f08e1da3573761455403b4ae85",
+  "baseline": {
+    "commit": "9c37b6258ca350638e06474e722e28f36b4157af",
+    "tree": "f48fefab99fc55d182f12afed500eda28428445d"
+  },
+  "red": {
+    "commit": "d50d7d117134b009dbb7ffde95f8ee243f136fa6",
+    "tree": "6e85cd8666fa1ba4ea75960aeec17cebe3bfba7a"
+  },
+  "candidate": {
+    "commit": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+    "tree": "6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f"
+  },
+  "pr": {
+    "baseRefName": "dev",
+    "headRefName": "l5-pkg",
+    "headRefOid": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+    "state": "OPEN",
+    "url": "https://github.com/Skyline-Gazer/Suntory/pull/127"
+  },
+  "artifacts": {
+    "red": {
+      "path": "/home/ian/workspace/l5-pkg-scratch/r3/red/suntory-theme-6.17.0.tgz",
+      "sha256": "b5ee008901b1755d5027fba8cda783b9406e234db823174dd5337bb7b83c00d2",
+      "members": 301,
+      "integration_sha256": "245ca4e5aefc2ef084bb04af22b27f57dab1b9521ec41035d1f10ff21489d933"
+    },
+    "green": {
+      "path": "/home/ian/workspace/l5-pkg-scratch/r3/green/suntory-theme-6.17.0.tgz",
+      "sha256": "ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da",
+      "members": 301,
+      "integration_sha256": "1a9686fcc8727f5b307aefce513b64b13ad1878008a57d0c29f8b65ac832f3ce"
+    }
+  },
+  "tdd": "red.tests before implementation and red.confirm (final tests reapplied to prepacked parent export) each failed exactly 3 of 45. refactor.tests passed 45/45. See red.patch and final-tests.patch. All protected fixtures use synthetic bytes.",
+  "predicates": {
+    "P-04": {
+      "red": "red.tests, red.audit and verify show unused ^3.1.7 declaration without a packed import.",
+      "fix": "Removed only the root dependency and its lock importer entry.",
+      "green": "green.lock compares both entire parsed YAML documents and manifest against parent after the sole expected deletion. 17/17 and 988/990 package/snapshot records unchanged. frozen ran pnpm install --frozen-lockfile via devbox-install. strict.audit and verify check both installed manifests, inventory, no adapter, yaml retained and installed bytes. strict.pnpm.starter built 20 pages with @iconify/utils excluded from hoisting, unavailable to theme, resolved by astro-icon."
+    },
+    "P-12": {
+      "red": "Both flags builds exited 0 and copied posts/{quoted-draft,quoted-private,spaced,single-draft,double-private}/clip.bin byte for byte while omitting page HTML. See red.observed.",
+      "fix": "Use shared injected/default YAML parser for resolved draft/private flags. Invalid documents and non-boolean flags fail closed. Existing lexical route slug and language handling retained.",
+      "green": "green.observed checks zero protected bytes, public control, seven unchanged attachment destinations and bytes including same-bundle, subdirectory, other public bundle and custom slug child. Cross and nested each exited 1 with ATTACHMENT_PROTECTED_SOURCE and zero .bin files. Additional YAML forms covered by attachment-containment tests."
+    },
+    "P-13": {
+      "red": "Both empty builds warned CONTENT_ROOT_EMPTY then exited 1 rendering /about.",
+      "fix": "Use empty-root result in existing optional route filter.",
+      "green": "Both empty builds warn and succeed with 16 pages. Missing root exits 1 with CONTENT_ROOT_MISSING, explicit allow succeeds. Starter retains about, friends and guestbook and builds 20 pages. See green.observed."
+    }
+  },
+  "suite": {
+    "suite": {
+      "tests": 169,
+      "pass": 169,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "boundary": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "security": {
+      "tests": 27,
+      "pass": 27,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "node_total": 206,
+  "browser_passed": 31,
+  "checks": {
+    "biome": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && pnpm exec biome ci ./src ./scripts",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/biome.log",
+      "sha256": "9b254d389e19005ac76c8f1c8875a2aa2ba58948622ae7f90d474915ea6ee34a"
+    },
+    "boundary": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/candidate && node --test scripts/package-boundary.test.mjs",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/boundary.log",
+      "sha256": "ae1511fd9fcfa379c81552e2996fd2e00d71c193e0e4b4519f3490ec3057bceb"
+    },
+    "browser": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/repo && pnpm test:code-groups",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/browser.log",
+      "sha256": "dbf4ed7d25dc8a4edde2430705d156dc0d25e7a318368f5897c8f00fddfde9ea"
+    },
+    "build": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/repo && pnpm build",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/build.log",
+      "sha256": "1d4dba96b9d65326322e20e0a4c8ffe95faa30832dd4683415b36366019bc9d1"
+    },
+    "check": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && pnpm check",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/check.log",
+      "sha256": "235a73c58b49c6ffeddbf2648a11a8ac0906a285700a002215d6c037bd8c69a5"
+    },
+    "commit": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && git commit -m fix\\(package\\):\\ honor\\ YAML\\ visibility\\,\\ handle\\ empty\\ roots\\ and\\ drop\\ redundant\\ icon\\ dependency",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/commit.log",
+      "sha256": "40bbd4ba115aaaaa4357af16bb0ff0d19700eeceaa1c1438494b67cfaa5cf02c"
+    },
+    "frozen": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && devbox-install install",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/frozen.log",
+      "sha256": "e44f4c94a5b20d04885dd1ca7713d930f557dba7004294a8604c112f2dc6c4bf"
+    },
+    "green.audit": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && node /home/ian/workspace/l5-pkg-scratch/r3/audit.mjs green",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.audit.log",
+      "sha256": "7fe949beec6991adae104b97a0f3bbfc9862ee891be08018bc4b7ae866f99f37"
+    },
+    "green.export": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/export.sh candidate 05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.export.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "green.lock": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && node /home/ian/workspace/l5-pkg-scratch/r3/lock.cjs",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.lock.log",
+      "sha256": "bfb0b7f25507e8040c02ed3886477333e3ee4ccabbba5a39bc7fffa205c90943"
+    },
+    "green.npm.allowed": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/npm && npm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.npm.allowed.log",
+      "sha256": "c0c0b90b0c7d0767e74c83ced212904ecbf807c6f11c2402ae4ca9c740338775"
+    },
+    "green.npm.cases": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/candidate && bash /home/ian/workspace/l5-pkg-scratch/r3/cases.sh green npm flags empty public cross nested allowed missing starter",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.npm.cases.log",
+      "sha256": "4637aaa429471577f6f3d252522f26b672ed9ee635cdf3e101d5979172fc94b1"
+    },
+    "green.npm.cross": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/npm && npm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.npm.cross.log",
+      "sha256": "2945694236c6e99cca10a1a3aa4c791d294889af41b081944bd8a9b0667b664e"
+    },
+    "green.npm.empty": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/npm && npm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.npm.empty.log",
+      "sha256": "2c3a426202c69ca5f08fb5f97622c0f9f9140deeed976e5eb29ff77e0245ba2e"
+    },
+    "green.npm.flags": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/npm && npm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.npm.flags.log",
+      "sha256": "217227a6117b118f4f2cd2a978db9a84e422517ce8c6a6b67e266a6e71aadba7"
+    },
+    "green.npm.install": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/candidate && bash /home/ian/workspace/l5-pkg-scratch/r3/install.sh green npm",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.npm.install.log",
+      "sha256": "ba64c65984d8f7ab496e5bf03e7d9c5d6e5664e49d2c7758de1f05695ac5091e"
+    },
+    "green.npm.missing": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/npm && npm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.npm.missing.log",
+      "sha256": "1bd8274ac48c6216a6edbbc8bc5a39d0af349302ca528c65c866922be306a71d"
+    },
+    "green.npm.nested": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/npm && npm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.npm.nested.log",
+      "sha256": "b861c710d58bab72444b16bac94574341bc8486052e33e3a4fd223212e9521ad"
+    },
+    "green.npm.public": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/npm && npm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.npm.public.log",
+      "sha256": "f553e241da3e725013d52d7a581c239d102318212cdf24c12693d5f18adc570d"
+    },
+    "green.npm.starter": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/npm && npm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.npm.starter.log",
+      "sha256": "7052fe6b90f583e790a0b8492a65425260d965bc0ccb2dd5eabcac9f8eacf9c2"
+    },
+    "green.observed": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && python3 /home/ian/workspace/l5-pkg-scratch/r3/assert.py green",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.observed.log",
+      "sha256": "aedfb811b88285c8460383c6f52597c03ecb83ce7eb98f7e25a349f46adc200c"
+    },
+    "green.pack": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/candidate && npm pack --json --pack-destination /home/ian/workspace/l5-pkg-scratch/r3/green",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pack.log",
+      "sha256": "abfaa7999dbb95fcbc408a71f8dc567b9bdf5b911fabcc8e66d5da0d1c26d070"
+    },
+    "green.pnpm.allowed": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pnpm.allowed.log",
+      "sha256": "7064acf3e7e92a2b2f1f11e22e118da1eebc87a41e6f29f95fc97ad358086e60"
+    },
+    "green.pnpm.cases": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/candidate && bash /home/ian/workspace/l5-pkg-scratch/r3/cases.sh green pnpm flags empty public cross nested allowed missing starter",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pnpm.cases.log",
+      "sha256": "a5fb6b47ab2875ff7f7d9cf514fcc31b0f2853f5793924592aee94da06b05b31"
+    },
+    "green.pnpm.cross": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/pnpm && pnpm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pnpm.cross.log",
+      "sha256": "b5cc3b57fd4546bba0b73d8ccb2484d75fb1a54b83fd7e285f48105388d523ea"
+    },
+    "green.pnpm.empty": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pnpm.empty.log",
+      "sha256": "20cdddb5bb7752fd7c05bc49fce081a3a7715c24e85a01fdbb08d903f8c0fc82"
+    },
+    "green.pnpm.flags": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pnpm.flags.log",
+      "sha256": "c22a3240d05a12051f91a0e86100c6dbd51bb4baededbd79cb2d2cec21799510"
+    },
+    "green.pnpm.install": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/candidate && bash /home/ian/workspace/l5-pkg-scratch/r3/install.sh green pnpm",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pnpm.install.log",
+      "sha256": "d485165145e338cc1281a4dff28e2fed250d688645e38ff039ebea8ed6945729"
+    },
+    "green.pnpm.missing": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/pnpm && pnpm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pnpm.missing.log",
+      "sha256": "838c5c0d8da0ea1539f998794cd63830eaf98ee26d02b5dc5b1363892b390d45"
+    },
+    "green.pnpm.nested": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/pnpm && pnpm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pnpm.nested.log",
+      "sha256": "5fc6d55c8f1f7d8d0ec4ef18611d29f6ebd12b2b2a866763d5c84a26c2a71a57"
+    },
+    "green.pnpm.public": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pnpm.public.log",
+      "sha256": "e58c7f87d55724ca713a131d8f8d9b78e138eb3b125332b8d932be0d22581361"
+    },
+    "green.pnpm.starter": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/green/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.pnpm.starter.log",
+      "sha256": "e79edccc8b52042158b884cb13302f923fc82c5c4117b002e4b41b0bde1e353e"
+    },
+    "green.tests": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && node --import tsx --test scripts/attachment-containment.test.mjs scripts/package-boundary.test.mjs scripts/config-schema.test.mjs",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/green.tests.log",
+      "sha256": "cc49a16c2186ded3b38f1d7a71e9eeb893c400dd8a9110611441c167325352b6"
+    },
+    "links": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && pnpm check:links",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/links.log",
+      "sha256": "c9f59ad14749baa2d1b5826ab33047c4e67ef5398e36b0c835bab8f286488f4d"
+    },
+    "lock": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && node /home/ian/workspace/l5-pkg-scratch/r3/lock.cjs",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/lock.log",
+      "sha256": "bfb0b7f25507e8040c02ed3886477333e3ee4ccabbba5a39bc7fffa205c90943"
+    },
+    "pr": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && gh pr view 127 --repo Skyline-Gazer/Suntory --json headRefName\\,headRefOid\\,baseRefName\\,state\\,url",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/pr.log",
+      "sha256": "0f18b8acfd159131cf2200e8cddbb5e0eb5ccabfe8e13fb417a39a1de6071506"
+    },
+    "prepush": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/preflight.sh",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/prepush.log",
+      "sha256": "e0bc6cec974e21e7104a244a2dc3f2a51a84d7895ea1805a1781d9625bfa18f3"
+    },
+    "push": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && git push canonical HEAD:refs/heads/l5-pkg",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/push.log",
+      "sha256": "f8173fb757fa63639ca73d632de169c27e46966b16b7170a9d89ee1fb5739912"
+    },
+    "red.audit": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && node /home/ian/workspace/l5-pkg-scratch/r3/audit.mjs red",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.audit.log",
+      "sha256": "a51a287764ef1ce6559ac9d2fef04832191cd24c7cd303ba5d4d20e3db3b7a7a"
+    },
+    "red.confirm": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/baseline && node --import tsx --test scripts/attachment-containment.test.mjs scripts/config-schema.test.mjs scripts/package-boundary.test.mjs",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.confirm.log",
+      "sha256": "1650db96bfadfbd90d359d54c5491b191d5580e06c25aa2b35a3c8f7a3726dab"
+    },
+    "red.export": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/export.sh baseline d50d7d117134b009dbb7ffde95f8ee243f136fa6",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.export.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "red.final": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/baseline && node --import tsx --test scripts/attachment-containment.test.mjs scripts/config-schema.test.mjs scripts/package-boundary.test.mjs",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.final.log",
+      "sha256": "004ddfa3e3750ac5432c5506161aa475db6563e5d185123e9ca11a828d965b94"
+    },
+    "red.npm.cases": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/cases.sh red npm flags empty public",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.npm.cases.log",
+      "sha256": "2edc0aa91a2c0bde3686a0491b9796fd1a5feea1c06bfd6edb24b5b5b36c7d3e"
+    },
+    "red.npm.empty": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/red/npm && npm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.npm.empty.log",
+      "sha256": "cf585eb53489ab2467afc9def3321971fc51ed9d896ae643fd6710b22b66421b"
+    },
+    "red.npm.flags": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/red/npm && npm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.npm.flags.log",
+      "sha256": "79bab3943d2d120a9c7eaeccb85d19ac23c0b75a74afa7f63ed16db8407e55b5"
+    },
+    "red.npm.install": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/install.sh red npm",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.npm.install.log",
+      "sha256": "953e0ced8a26b18bfc68728a4041d41b8f423be6997e01e1d715bfe2d1c0471a"
+    },
+    "red.npm.public": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/red/npm && npm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.npm.public.log",
+      "sha256": "23e9ed0d5dc99f6b713c9f0778f789078c6b85e7b98ec36c9b95c238f5a0913b"
+    },
+    "red.observed": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && python3 /home/ian/workspace/l5-pkg-scratch/r3/assert.py red",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.observed.log",
+      "sha256": "73b78b0e21c9d01b8a4402831f8de047582d4f194f468325fd5b59c2983a70e1"
+    },
+    "red.pack": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && npm pack --json --pack-destination /home/ian/workspace/l5-pkg-scratch/r3/red",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.pack.log",
+      "sha256": "9eddd2f38dac3d3d717ebe6e28feca4e59675f2d362d69cc9e205d6fb1afd5f7"
+    },
+    "red.patch": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/baseline && git apply /home/ian/workspace/l5-pkg-scratch/r3/final-tests.patch",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.patch.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "red.pnpm.cases": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/cases.sh red pnpm flags empty public",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.pnpm.cases.log",
+      "sha256": "576fcd35be917a90d7f41854ecbe63f4c7be537cc55710d75f60879b41b33673"
+    },
+    "red.pnpm.empty": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/red/pnpm && pnpm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.pnpm.empty.log",
+      "sha256": "2ef170f765453bb927cc8475ffe916ab4be80dd8e6758abb95e59f81889d6ab2"
+    },
+    "red.pnpm.flags": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/red/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.pnpm.flags.log",
+      "sha256": "c95924e3c710443c7d073833a9f581be5820d31aa71b87201704b96412f20137"
+    },
+    "red.pnpm.install": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/install.sh red pnpm",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.pnpm.install.log",
+      "sha256": "9e2ce6939f89bbccd7890539e783a545cd6c0c66168c4f4451f04f530d27caac"
+    },
+    "red.pnpm.public": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/red/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.pnpm.public.log",
+      "sha256": "d2bac4774aabb991b1d1f94ebabe41889e9e2105e3085b2d8673f06016196f40"
+    },
+    "red.prepack": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/baseline && node scripts/build-theme-package.mjs",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.prepack.log",
+      "sha256": "fc17961ef20c6bc50b1cc4912ba9c8c1d8f30fadb267aaf13bdef7dc58b9532d"
+    },
+    "red.tests": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && node --import tsx --test scripts/attachment-containment.test.mjs scripts/package-boundary.test.mjs scripts/config-schema.test.mjs",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/red.tests.log",
+      "sha256": "b2263d07be3bd0c7a389e698e42aea7e0026ab7ab414f14fbd309e21dd8e44dc"
+    },
+    "refactor.tests": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && node --import tsx --test scripts/attachment-containment.test.mjs scripts/config-schema.test.mjs scripts/package-boundary.test.mjs",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/refactor.tests.log",
+      "sha256": "e6427ab0f1eaab3fb061360f3ef80e6cb4e4694d2c42e1b6e115ccf4a74d1050"
+    },
+    "refactor.types": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && pnpm type-check",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/refactor.types.log",
+      "sha256": "ca8f4ac3289d0dcb73cf6fb4ab668b1f4d0a8a60cebe23fdd87c996243cc91c8"
+    },
+    "remote": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && git ls-remote canonical refs/heads/l5-pkg",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/remote.log",
+      "sha256": "9334ea2ce6e8d7b474f7ca3083e4db5ebee6821d4ec044da4dfd29e9855ae0bb"
+    },
+    "repo.export": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/export.sh repo 05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/repo.export.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scoped": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && pnpm exec biome ci src/integration/index.ts src/integration/attachment-publisher.ts src/integration/yaml-parser.ts scripts/attachment-containment.test.mjs scripts/config-schema.test.mjs scripts/package-boundary.test.mjs",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/scoped.log",
+      "sha256": "d83c54fc6003151fab8a54c2d3acd65dfb3b0543dd2c3b0bfc3c1af29dd4d8e7"
+    },
+    "security": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && node --import tsx --test scripts/security-regressions.test.mjs",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/security.log",
+      "sha256": "84494b9823d37a06f19bf00c49e7fcd63656e5d032474b6e36e5f42fcd007f37"
+    },
+    "strict.audit": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && node /home/ian/workspace/l5-pkg-scratch/r3/strict-audit.mjs strict",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.audit.log",
+      "sha256": "76ff807dfae2a45c58ca2ce115d0d6a0066e2fae297fa62d74ea02bf7711e4cd"
+    },
+    "strict.cases": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/cases.sh strict pnpm starter flags empty public cross nested allowed missing",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.cases.log",
+      "sha256": "83626d5b99eb06eea69e1eb021e84cd2b5f5e35f604c7a0ecd80c61233069a8a"
+    },
+    "strict": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/strict.sh",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.log",
+      "sha256": "34ddc9c9dd8fb7e7a7bbd8805b5ea6c83d0c08a3192d527fb47a606613a46183"
+    },
+    "strict.install": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && bash /home/ian/workspace/l5-pkg-scratch/r3/strict-install.sh strict pnpm",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.install.log",
+      "sha256": "244f9907a1378ff035d3afdd0a5d12059705bf9177745ac12e8c74f1729f55ec"
+    },
+    "strict.pnpm.allowed": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/strict/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.pnpm.allowed.log",
+      "sha256": "a7fc10cb35337e6ba3a934c1170484ad102febc26d3c06398847bfad08d0519a"
+    },
+    "strict.pnpm.cross": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/strict/pnpm && pnpm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.pnpm.cross.log",
+      "sha256": "c397dece72351a4fccbcf7141dfdd33ec5516486b38b6ef65dbf447b0894a14f"
+    },
+    "strict.pnpm.empty": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/strict/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.pnpm.empty.log",
+      "sha256": "bbcdcb1ec9518f94ba5ef0a5613586552a5227836176b37713d7ad929e849131"
+    },
+    "strict.pnpm.flags": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/strict/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.pnpm.flags.log",
+      "sha256": "6681cfec0c7f916ba08fff785f93bff74575b158e6325c3c00824199cbe07331"
+    },
+    "strict.pnpm.missing": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/strict/pnpm && pnpm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.pnpm.missing.log",
+      "sha256": "abfea65104fc2cd6541e3e0fc619dbb0e9d367229a0ee466ef787590f7ae122a"
+    },
+    "strict.pnpm.nested": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/strict/pnpm && pnpm run build -- --force",
+      "exit": 1,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.pnpm.nested.log",
+      "sha256": "f9abae42c07b37abc45495fcbf1ef74912a0c78fc869c849424c05ddb62b27ad"
+    },
+    "strict.pnpm.public": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/strict/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.pnpm.public.log",
+      "sha256": "5b93ba1c846763783d26483e3145894c25aeef595e3e98248fa68890ffbe491f"
+    },
+    "strict.pnpm.starter": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/strict/pnpm && pnpm run build -- --force",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/strict.pnpm.starter.log",
+      "sha256": "8fa5ae40508c75724218b74b2890c8d1cf81524dbe978f6689fcef3fdc854faa"
+    },
+    "suite": {
+      "command": "cd /home/ian/workspace/l5-pkg-scratch/r3/repo && node --import tsx --test --test-concurrency=2 scripts/attachment-containment.test.mjs scripts/base-path.test.mjs scripts/build-fingerprint.test.mjs scripts/check-doc-links.test.mjs scripts/config-defaults.test.mjs scripts/config-schema.test.mjs scripts/content-identity.test.mjs scripts/legacy-gallery-guard.test.mjs scripts/perf-budget-gate.test.mjs scripts/plantuml-boundary.test.mjs scripts/quarantine-safety.test.mjs scripts/router-budget.test.mjs scripts/verify-workspace-binding.test.mjs",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/suite.log",
+      "sha256": "e859edbcb6f1bddfbe57c3d136c72d62195f00b9e91a065476d612c8973bb876"
+    },
+    "types": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && pnpm type-check",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/types.log",
+      "sha256": "ca8f4ac3289d0dcb73cf6fb4ab668b1f4d0a8a60cebe23fdd87c996243cc91c8"
+    },
+    "types.final": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && pnpm type-check",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/types.final.log",
+      "sha256": "02470178e1ecbb2c18572b7af98f580fcd8aa4c6e21b4f747a3eb6b3b7e79850"
+    },
+    "verify": {
+      "command": "cd /home/ian/workspace/suntory-worktrees/l5-pkg && python3 /home/ian/workspace/l5-pkg-scratch/r3/verify.py",
+      "exit": 0,
+      "output": "/home/ian/workspace/l5-pkg-scratch/r3/verify.log",
+      "sha256": "da2508554e558a41a097cf638e1a79397425782963cc3daa4d6f851f083d7825"
+    }
+  },
+  "evidence_root": "/home/ian/workspace/l5-pkg-scratch/r3",
+  "helpers": {
+    "/home/ian/workspace/l5-pkg-scratch/r3/final-tests.patch": "fd7445d7091a5618779cf0bab120375c28c25d2b4d54a15e21cbb8f58f9ac18d",
+    "/home/ian/workspace/l5-pkg-scratch/r3/verify.py": "a604f1357b81003adc26ae849b52034cadfd78a6da1eb5bca5c7973660f4f799",
+    "/home/ian/workspace/l5-pkg-scratch/r3/cases.sh": "ff3f4f7ade20c967856ce107a71fa54dc000991003aea1af54b4b15d97412919",
+    "/home/ian/workspace/l5-pkg-scratch/r3/strict-audit.mjs": "b23ad88c842c4268f35c0d7c8fa33a091fa75689a0768f4bd15d03b9fd78149b",
+    "/home/ian/workspace/l5-pkg-scratch/r3/install.sh": "e970aa771f81548c33146581073c3bab7f5cfb9624dee2b5334c8e4057888b40",
+    "/home/ian/workspace/l5-pkg-scratch/r3/export.sh": "adb74924e41b5266cae81f521e638869341b4d3566cf97d1c3598a7314452de2",
+    "/home/ian/workspace/l5-pkg-scratch/r3/lock.cjs": "17759804ef07a6bd1a17fddd0d5fa3babd3e1acc95203bd44b0fae3c10101f01",
+    "/home/ian/workspace/l5-pkg-scratch/r3/audit.mjs": "7e88538f3aee014ee2897b64c67d7f3e1f59a7274a1c0fa678ea030b945b3aec",
+    "/home/ian/workspace/l5-pkg-scratch/r3/start.sh": "fdb14e6ab40dc65aa050268e62b33434a4f1040fa73be241ad3663e270c37212",
+    "/home/ian/workspace/l5-pkg-scratch/r3/env": "f5edf71eb92c6a78de9fa68eb4a9ee78031b58b84ed4dd0d4ef81fb8197e12f4",
+    "/home/ian/workspace/l5-pkg-scratch/r3/red.patch": "645db647acffbb9ebc84d58cfe84da64c2c996c054f84e625771b0a830601bba",
+    "/home/ian/workspace/l5-pkg-scratch/r3/strict-install.sh": "93af383c422be56a6ffc32ca1c051fca0da34ba1e03e782a592e83d540e4c35b",
+    "/home/ian/workspace/l5-pkg-scratch/r3/strict.sh": "fa9d06bacf4c991d5dd4fe686b4868ea61e6dd57cbb87549d33ee76e0f3c1110",
+    "/home/ian/workspace/l5-pkg-scratch/r3/preflight.sh": "5e329248f00a330b781cda00ac032ad6b01d8e9e08ed5ce1d24eb4ef2926a848",
+    "/home/ian/workspace/l5-pkg-scratch/r3/check-receipt.py": "d6dbf051cf280a9580ea0fba4da28276eaa8c3ae61d6d9c4688472f67924e98d",
+    "/home/ian/workspace/l5-pkg-scratch/r3/assert.py": "0d5c9edfee18ab417e221e3bf6ddf1075b119210b65e6d46a7939b9e67c0f06b",
+    "/home/ian/workspace/l5-pkg-scratch/r3/receipt.py": "7368cdbb0055637ec5b50fa97346dabed9f409fdd19db9ff19e4514523bfe91d"
+  },
+  "replay": [
+    "Source env with S, C, W adjusted for the new workspace. Node 24.22.3, npm 11.19.1, pnpm 12.23.0 repository, 10.34.9 consumer. Use fresh scratch, matching existing dependencies and official registry. Commands are recorded with their working directory and exit code.",
+    "RED was packed at the clean parent. Copy starter to red/{npm,pnpm} and set suntory-theme to file:../suntory-theme-6.17.0.tgz as in start.sh. install.sh reuses prior consumer locks with local integrity and dependency updates. Run cases.sh via the recorded cases commands. Fixture source and output are moved to results/<label> after each build.",
+    "GREEN start.sh packs a pristine git archive and runs initial cases. strict.sh creates the authoritative pnpm verification fixture. Final results are green.npm.* and strict.pnpm.*. Compare using assert.py red and green. No need to repeat commit or push.",
+    "Build and browser use repo export; suite runs 13 test files there after build. Security runs in Git worktree, package-boundary in candidate prepack export."
+  ],
+  "limitations": [
+    "red.final lacked prerequisite dist artifacts in a fresh export. red.prepack then red.confirm restored the intended 3 failures.",
+    "green.audit exposed a stale theme edge to @iconify/utils 3.1.8 in the first scratch pnpm consumer lock. The repository uses 3.1.7. strict-install.sh removes only the stale consumer edge. The full matrix was rerun with selective hoisting disabled and verified in strict.audit. Disregard preliminary green.pnpm.* as proof of isolation.",
+    "npm emitted an existing @astrojs/mdx 8.2.0 peer warning for Astro 7.4.14. No override flags. Astro check reported two hints. Repository build tools used existing node_modules via symlinks.",
+    "Local candidate only. No independent gate decision, remote CI result or integrated revision claimed."
+  ]
+}

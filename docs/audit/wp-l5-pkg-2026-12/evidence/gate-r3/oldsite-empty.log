@@ -1,0 +1,61 @@
+18:06:45 [WARN] [content] data store cleared (force)
+18:06:45 [WARN] [suntory-theme] CONTENT_ROOT_EMPTY: add Markdown content to content
+18:06:45 [suntory-theme] suntory-theme: config validated (1 locales), server-only boundary active
+18:06:46 [content] Syncing content
+18:06:46 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/content/pages/" does not exist.
+18:06:46 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/content/posts/" does not exist.
+18:06:46 [WARN] [glob-loader] The base directory "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/content/projects/" does not exist.
+18:06:46 [content] Synced content
+18:06:46 [types] Generated 1.02s
+18:06:46 [build] output: "static"
+18:06:46 [build] mode: "static"
+18:06:46 [build] directory: /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/
+18:06:46 [build] Collecting build info...
+18:06:46 [build] ✓ Completed in 1.32s.
+18:06:46 [build] Building static entrypoints...
+18:06:47 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+18:06:49 [assets] Copying fonts (22 files)...
+18:06:50 [WARN] [vite] [lightningcss minify] 'global' is not recognized as a valid pseudo-class. Did you mean '::global' (pseudo-element) or is this a typo?
+240 |        gap: 0.5rem !important;
+241 |      }
+242 |      .list-mode :global(.post-meta) {
+    |                         ^
+243 |        margin-bottom: 0.25rem !important;
+244 |        gap: 0.25rem !important;
+18:06:51 [vite] ✓ built in 4.08s
+18:06:51 [WARN] [assets] The Zen Maru Gothic font family does not support the following weights: 600. Available weights: 300, 400, 500, 700, 900. Review your configuration.
+18:06:52 [vite] ✓ built in 950ms
+18:06:52 [build] Rearranging server assets...
+
+ generating static routes 
+18:06:52 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+18:06:52 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+18:06:52 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+18:06:52 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+18:06:52 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+18:06:52   ├─ /404.html18:06:52 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+18:06:52 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+18:06:52 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+18:06:52 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+18:06:52 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+18:06:52 [WARN] [content] The collection "posts" does not exist or is empty. Please check your content config file for errors.
+ (+104ms) 
+18:06:53   ├─ /about/index.html18:06:53 [ERROR] Error: About page content not found
+    at file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/about_BCDoraCq.mjs:19:24
+    at async callComponentAsTemplateResultOrResponse (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/server_BYMtEH2o.mjs:1909:24)
+    at async renderToString (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/server_BYMtEH2o.mjs:1899:25)
+    at async renderPage (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/server_BYMtEH2o.mjs:2453:10)
+    at async handlePages (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/server_CCnJLC7N.mjs:3554:16)
+    at async callMiddleware (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/server_CCnJLC7N.mjs:4433:9)
+    at async handleMiddleware (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/server_CCnJLC7N.mjs:4566:18)
+    at async render (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/prerender-entry.BeZU3p4T.mjs:535:15)
+    at async BuildApp.render (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/prerender-entry.BeZU3p4T.mjs:853:69)
+    at async collectPrerenderMetadata.staticImages (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/node_modules/astro/dist/core/app/prerender.js:53:20)
+18:06:53 [ERROR] [build] Caught error rendering /about: Error: About page content not found
+About page content not found
+  Stack trace:
+    at file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/about_BCDoraCq.mjs:19:24
+    at async renderToString (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/server_BYMtEH2o.mjs:1899:25)
+    at async handlePages (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/server_CCnJLC7N.mjs:3554:16)
+    at async handleMiddleware (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/chunks/server_CCnJLC7N.mjs:4566:18)
+    at async BuildApp.render (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/dist/.prerender/prerender-entry.BeZU3p4T.mjs:853:69)

@@ -1,0 +1,21 @@
++ python3 verify.py
+{'red': {'path': '/home/ian/workspace/l5-pkg-scratch/r3/red/suntory-theme-6.17.0.tgz', 'sha256': 'b5ee008901b1755d5027fba8cda783b9406e234db823174dd5337bb7b83c00d2', 'members': 301, 'integration_sha256': '245ca4e5aefc2ef084bb04af22b27f57dab1b9521ec41035d1f10ff21489d933'}, 'green': {'path': '/home/ian/workspace/l5-pkg-scratch/r3/green/suntory-theme-6.17.0.tgz', 'sha256': 'ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da', 'members': 301, 'integration_sha256': '1a9686fcc8727f5b307aefce513b64b13ad1878008a57d0c29f8b65ac832f3ce'}}
+red.final 1 004ddfa3e3750ac5432c5506161aa475db6563e5d185123e9ca11a828d965b94 ['ℹ pass 41', 'ℹ fail 4', '  Error: missing required tarball path: dist/collections/index.js', '  missing required tarball path: dist/collections/index.d.ts', '  missing required tarball path: dist/config/index.js', '  missing required tarball path: dist/public/index.js']
+red.prepack 0 fc17961ef20c6bc50b1cc4912ba9c8c1d8f30fadb267aaf13bdef7dc58b9532d ['build-theme-package: dist/ ready']
+red.confirm 1 1650db96bfadfbd90d359d54c5491b191d5580e06c25aa2b35a3c8f7a3726dab ['✔ unknown non-deprecated keys still fail closed (0.539138ms)', 'ℹ pass 42', 'ℹ fail 3']
+green.audit 1 7fe949beec6991adae104b97a0f3bbfc9862ee891be08018bc4b7ae866f99f37 ['pnpm /home/ian/workspace/l5-pkg-scratch/r3/green/pnpm/node_modules/.pnpm/suntory-theme@file+..+suntory-theme-6.17.0.tgz_@astrojs+markdown-satteri@0.4.10_@astroj', 'AssertionError [ERR_ASSERTION]: Missing expected exception.']
+strict.audit 0 76ff807dfae2a45c58ca2ce115d0d6a0066e2fae297fa62d74ea02bf7711e4cd ['pnpm /home/ian/workspace/l5-pkg-scratch/r3/strict/pnpm/node_modules/.pnpm/suntory-theme@file+..+suntory-theme-6.17.0.tgz_@astrojs+markdown-satteri@0.4.10_@astro']
+refactor.tests 0 e6427ab0f1eaab3fb061360f3ef80e6cb4e4694d2c42e1b6e115ccf4a74d1050 ['ℹ pass 45', 'ℹ fail 0']
+green ["      '@iconify/utils': 3.1.8"]
+strict []
+ATTACHMENT_PROTECTED_SOURCE
+isProtectedPost(parseYaml(match[1]))
+Object.hasOwn(fields, key) && fields[key] !== false
+defaultYamlParse
+CONTENT_ROOT_EMPTY
+allowEmptyContent || emptyContent
+adapter verified 301
+npm verified 301
+pnpm verified 301
+archive ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da
+integration 1a9686fcc8727f5b307aefce513b64b13ad1878008a57d0c29f8b65ac832f3ce

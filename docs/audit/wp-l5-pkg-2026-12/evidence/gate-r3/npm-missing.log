@@ -1,0 +1,11 @@
+18:07:11 [WARN] [content] data store cleared (force)
+18:07:11 [ERROR] [suntory-theme] An unhandled error occurred while running the "astro:config:setup" hook
+CONTENT_ROOT_MISSING: create content or enable allowEmptyContent
+  Location:
+    /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/suntory-theme/dist/integration/index.js:2125:19
+  Stack trace:
+    at astro:config:setup (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/suntory-theme/dist/integration/index.js:2125:19)
+    at withTakingALongTimeMsg (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/astro/dist/integrations/hooks.js:23:16)
+    at time (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/@astrojs/internal-helpers/dist/timings.js:31:24)
+    at runHookConfigSetup (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/astro/dist/integrations/hooks.js:140:39)
+    at async AstroBuilder.run (file:///home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/astro/dist/core/build/index.js:215:21)

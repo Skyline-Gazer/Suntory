@@ -1,0 +1,47 @@
++ bash browser.sh
++ mkdir preview
++ ln -s /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/dist preview/blog
++ server=114445
++ trap 'kill "$server"' EXIT
++ python3 -m http.server 4367 -b 127.0.0.1 -d preview
++ cd /home/ian/orca/workspaces/Suntory/l5-pkg-gate
++ node /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/search-check.mjs
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/ HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/_..BIN7AubP.css HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/MainGridLayout.BEiCLHH1.css HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/firefly-light.DZ-mS7Sc_Z1viqJr.webp HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/avatar.CaMjg2EZ_1bLewQ.webp HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/FloatingTOC.astro_astro_type_script_index_0_lang.Dmqkb3a6.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/firefly-dark.b7MsfgPt_ZRbzC9.webp HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/SidebarTOC.astro_astro_type_script_index_0_lang.5lvD9ojg.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/WavesEffect.astro_astro_type_script_index_0_lang.BAKBJXHQ.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/FancyboxManager.astro_astro_type_script_index_0_lang.CQFsBCqt.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/Layout.astro_astro_type_script_index_0_lang.Bmyz320X.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:36] "GET /blog/_astro/Search.BhJd4Y8W.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/LightDarkSwitch.D1Krgq-j.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/client.BACxNxA1.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/d2.BYsVngrm_Z21SdnL.webp HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/fonts/31d59d0c0293d989.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/toc-utils.B8bockk4.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/fonts/af25a505b18c9b50.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/disclose-version.gl_A4OJc.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/translation.O0I9viaI.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/Icon.DyhqG6-y.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/legacy.D8DDWtut.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/floating-panel-utils.aRRI9pLT.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/client.DYk2LTOe.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/url-utils.B19UlSm6.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/preload-helper.D_zo6hmK.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/config.8l2ofN0Q.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/grid-layout-utils.BL4Lx-9J.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/_astro/setting-utils.D0pE4w9j.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "HEAD /blog/pagefind/pagefind.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/pagefind/pagefind.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/pagefind/pagefind-worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/pagefind/pagefind-entry.json?ts=1797070177772 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/pagefind/pagefind.en_91881cada2.pf_meta HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/pagefind/wasm.en.pagefind HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/pagefind/index/en_d46fb32.pf_index HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 18:09:37] "GET /blog/pagefind/fragment/en_6f86d68.pf_fragment HTTP/1.1" 200 -
+Pagefind search Welcome: ["/blog/posts/hello/"]
++ kill 114445

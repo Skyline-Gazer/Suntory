@@ -1,0 +1,44 @@
++ git clone --local -q --no-checkout /home/ian/orca/workspaces/Suntory/l5-pkg-gate regression
++ cd regression
++ git checkout --detach 05396d44385501714beb5bfa99c4a67bb0a6e6a6
+HEAD is now at 05396d443 fix(package): honor YAML visibility, handle empty roots and drop redundant icon dependency
++ ln -s /home/ian/orca/workspaces/Suntory/l5-pkg-gate/node_modules .
++ node --import tsx --test scripts/security-regressions.test.mjs
+✔ SEC-R11-02/D1: cover paths stay inside a trusted workspace (7.028391ms)
+✔ argv filter rejects traversal, absolute and Windows paths (0.455389ms)
+✔ containment rejects escaping relative paths (1.002281ms)
+✔ SEC-R11-04/D2/D3/D6: new-post is contained, exclusive and non-destructive (884.776757ms)
+✔ new-post scaffold derives path-distinct ids for nested bundles (406.094533ms)
+✔ new-post scaffold emits a feed-valid explicit id (E-R2-002 v1.1) (233.668742ms)
+✔ SEC-R11-04/D1: new-post rejects a redirected src/content ancestor (204.600233ms)
+✔ SEC-R11-04/D1: a symlinked workspace root is canonicalized, not rejected (307.290572ms)
+✔ SEC-R11-04/D3: concurrent creation keeps exactly one post (350.14127ms)
+✔ SEC-R11-12: package is marked private (0.957166ms)
+✔ OD-01: env scanner resolves provable keys and fails closed (27.203372ms)
+✔ OD-01: env scanner rejects mutable, shadowed, aliased and dynamic access (12.671065ms)
+✔ OD-01: env scanner covers Astro/Svelte markup and TSX (13.65298ms)
+✔ OD-01: env scanner sees whitespace/comment-separated import.meta (6.031309ms)
+✔ OD-01: client source stays inside the public env projection (863.187587ms)
+✔ OD-01/D5: config guard inspects supported hook forms and names the rest (1.523598ms)
+✔ OD-01/D5: config loader detects a forbidden module registered through imports (1104.987041ms)
+✔ OD-01/D5: actual Astro/Vite config has no unaccounted unresolved entries (7278.744315ms)
+[VNDB] Unsafe cover id "../../SUNTORY-E2E-PWN", skipping
+✔ SEC-R11-02/D1: cover directory initialization validates before mkdir (2.833635ms)
+[VNDB] Unsafe cover id "v456", skipping
+[VNDB] Unsafe cover id "link", skipping
+✔ SEC-R11-02/D7: VNDB E2E keeps writes inside an owned workspace (47.392427ms)
+✔ SEC-R11-04: new-post quotes YAML title/slug and blocks URL-encoded traversal (1952.433114ms)
+✔ SEC-R11-05a: serializeJsonLd prevents </script> breakout and about.astro uses it (11.899117ms)
+✔ SEC-R11-05b: Calendar renders titles as text and preserves post ID segments (5.843284ms)
+✔ SEC-R11-05c: renderTocItemHTML escapes text/attrs and rejects javascript: hrefs (0.518609ms)
+✔ SEC-R11-08e: .gitignore ignores .env.* variants while keeping .env.example unignored (218.8051ms)
+✔ SEC-R11-10a: og/[...slug].ts enforces src/public path containment and rejects symlinks (110.310658ms)
+✔ SEC-R11-10b: subset-fonts.ts resolves font paths strictly inside public/ and rejects traversal/symlinks (121.071401ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16184.829451

@@ -1,0 +1,9 @@
++ cd pnpm
++ sed -n '/^node --input/,/^JS$/p' ../../gate-r2/selective.sh
++ bash -e
+No direct resolution in control theme. From astro-icon: /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.pnpm/@iconify+utils@3.1.8/node_modules/@iconify/utils/lib/index.js
++ grep -n @iconify/utils pnpm-lock.yaml
+474:  '@iconify/utils@3.1.8':
+3502:      '@iconify/utils': 3.1.8
+3510:  '@iconify/utils@3.1.8':
+4142:      '@iconify/utils': 3.1.8

@@ -1,0 +1,16 @@
++ node scripts/check-doc-links.mjs
+Link check passed: 43 Markdown files.
++ node --test scripts/check-doc-links.test.mjs
+✔ relative, encoded and nested links resolve (5.7568ms)
+✔ missing target is reported (0.680217ms)
+✔ anchors are validated in the target document (1.984847ms)
+✔ external URLs and bare anchors of external targets are skipped (0.220443ms)
+✔ code blocks and inline code do not produce links (1.77458ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.459471

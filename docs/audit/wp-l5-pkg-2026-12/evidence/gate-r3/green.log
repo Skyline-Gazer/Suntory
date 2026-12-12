@@ -1,0 +1,56 @@
++ cd source
++ node --import tsx --test scripts/attachment-containment.test.mjs scripts/config-schema.test.mjs scripts/package-boundary.test.mjs
+✔ localized bundles sharing an id and filename plan to locale-qualified destinations (6.265193ms)
+✔ protected (draft/private/legacy) bundles plan 0 bytes (1.007188ms)
+✔ same-locale destination collisions fail closed naming both sources (2.262137ms)
+✔ case-only destination collisions fail closed (case-insensitive filesystems) (1.772304ms)
+✔ lexical `../` traversal in a filename fails closed (0.745037ms)
+✔ absolute attachment paths fail closed (0.237534ms)
+✔ percent-encoded escapes fail closed (0.281174ms)
+✔ symlinks pointing outside the content root fail closed (1.536384ms)
+✔ contained symlinks inside the content root plan cleanly (1.568739ms)
+✔ symlinked bundle directory roots fail closed (4.475915ms)
+✔ missing attachment files fail closed (dangling reference) (1.354492ms)
+✔ empty bundle directories plan zero files (vacuous-case guard) (0.868706ms)
+✔ plan is deterministic across runs (1.567686ms)
+✔ nested bundle subdirectories are enumerated with relative paths preserved (1.784245ms)
+✔ nested markdown at any depth is never planned as an attachment (0.939429ms)
+✔ file-versus-directory destination collisions fail closed (1.617295ms)
+✔ NFC-equivalent destination names collide (normalization-insensitive FS) (1.953639ms)
+✔ published attachments land under the ROUTE slug, not the feed id (85.985891ms)
+✔ noindex/unlisted bundles publish attachments (direct-URL contract) (3.119589ms)
+✔ draft/private bundles copy 0 bytes (3.128344ms)
+✔ inline YAML comments on protected flags do not leak attachments (2.075468ms)
+✔ privacy flags coerce exactly like the schema's z.boolean() (5.079927ms)
+✔ locale-qualified destinations isolate same-id bundles per locale (4.396582ms)
+✔ attachment never overwrites generated output (index.html) (2.774267ms)
+✔ public symlink to a protected bundle fails closed naming both paths (1.401563ms)
+✔ public parent of a protected bundle fails closed naming both bundles (1.179618ms)
+✔ public nested bundle owns its attachments even with a custom slug (1.299947ms)
+✔ attachment visibility follows YAML mappings and fails closed on invalid values (20.547298ms)
+✔ deprecated root-level aliases migrate with a warning instead of aborting setup (7.34471ms)
+✔ explicit canonical values take precedence over legacy aliases (0.520135ms)
+✔ alias migration never masks an invalid non-mapping parent (archive: false) (1.669232ms)
+✔ alias migration never masks an invalid non-mapping parent (feeds: 3) (0.495706ms)
+✔ parser error text never leaks document values into diagnostics (0.312025ms)
+✔ unknown non-deprecated keys still fail closed (0.518104ms)
+✔ empty consumer content warns and skips only unavailable optional pages (1679.264025ms)
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+✔ P-01/P-02/P-04: published manifest matches suntory-theme contract (2.309446ms)
+✔ P-01: npm pack inventory excludes starter and dev-only trees (3574.395283ms)
+✔ P-02 negative: legacy ./integration export is rejected (0.935132ms)
+✔ P-03 RETROSPECTIVE_REGRESSION: postinstall marker is rejected (0.469871ms)
+✔ P-04 negative: deploy adapter in dependencies fails audit (0.500189ms)
+✔ P-04 negative: vendored adapter path in tarball fails inventory audit (0.429203ms)
+✔ P-04 negative: deploy adapter in optionalDependencies fails audit (0.291302ms)
+✔ P-04 negative: deploy adapter in bundledDependencies fails audit (0.183188ms)
+✔ P-04 negative: deploy adapter in bundleDependencies fails audit (0.29274ms)
+✔ P-04: astro-icon owns its @iconify/utils dependency (0.523223ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3781.370576

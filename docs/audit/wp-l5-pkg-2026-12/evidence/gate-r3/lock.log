@@ -1,0 +1,37 @@
++ cd /home/ian/orca/workspaces/Suntory/l5-pkg-gate
++ git diff d50d7d117134b009dbb7ffde95f8ee243f136fa6 05396d44385501714beb5bfa99c4a67bb0a6e6a6 -- package.json pnpm-lock.yaml
+diff --git a/package.json b/package.json
+index 598b81338..04dc57a26 100644
+--- a/package.json
++++ b/package.json
+@@ -48,7 +48,6 @@
+     "@iconify-json/svg-spinners": "^1.2.4",
+     "@iconify/svelte": "^5.2.4",
+     "@iconify/types": "^2.0.0",
+-    "@iconify/utils": "^3.1.7",
+     "@mermanjs/node": "0.11.0",
+     "@mermanjs/web": "0.11.0",
+     "@tailwindcss/typography": "^0.5.20",
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 2f3c3ecee..144585d89 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -241,9 +241,6 @@ importers:
+       "@iconify/types":
+         specifier: ^2.0.0
+         version: 2.0.0
+-      "@iconify/utils":
+-        specifier: ^3.1.7
+-        version: 3.1.7
+       "@mermanjs/node":
+         specifier: 0.11.0
+         version: 0.11.0
++ node /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/lock-audit.mjs
+0 packages 17 identical
+0 snapshots 17 identical
+undefined
+1 packages 988 identical
+1 snapshots 990 identical
+{ specifier: '^3.1.7', version: '3.1.7' }
++ node scripts/verify-workspace-binding.mjs --worktree /home/ian/orca/workspaces/Suntory/l5-pkg-gate
+CHECK_OK:workspace_identity binding=/home/ian/workspace/suntory-continuity/workspace-binding/workspace-binding.v1.json

@@ -1,0 +1,160 @@
+[
+  {
+    "fixture": "new-link",
+    "command": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 1,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-link.log",
+    "diagnostic": [
+      "[ATTACHMENT_PROTECTED_SOURCE] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md path=open-route/alias.bin actual=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/vault/sub/fig.bin fix=remove the reference to the protected bundle"
+    ],
+    "files_scanned": 180,
+    "marker_hex": "474154452d52332d42595445532d6c696e6b00ff",
+    "matches": {},
+    "passed": true
+  },
+  {
+    "fixture": "new-nested",
+    "command": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 1,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-nested.log",
+    "diagnostic": [
+      "[ATTACHMENT_PROTECTED_SOURCE] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md actual=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/group/chapter/index.md fix=move the protected bundle outside the public bundle"
+    ],
+    "files_scanned": 180,
+    "marker_hex": "474154452d52332d42595445532d6e657374656400ff",
+    "matches": {},
+    "passed": true
+  },
+  {
+    "fixture": "new-valid",
+    "command": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 0,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-valid.log",
+    "diagnostic": [
+      "18:07:52 [suntory-theme] suntory-theme: attachments published=5 deduplicated=0 bundles=3"
+    ],
+    "files_scanned": 213,
+    "marker_hex": "474154452d52332d42595445532d76616c696400ff",
+    "matches": {
+      "posts/separate-route/note.bin": "474154452d52332d42595445532d76616c696400ff4e",
+      "posts/open-route/self.bin": "474154452d52332d42595445532d76616c696400ff53",
+      "posts/open-route/alias.bin": "474154452d52332d42595445532d76616c696400ff42",
+      "posts/open-route/art/plates/a.bin": "474154452d52332d42595445532d76616c696400ff41",
+      "posts/shared-route/sub/fig.bin": "474154452d52332d42595445532d76616c696400ff42"
+    },
+    "passed": true
+  },
+  {
+    "fixture": "new-external",
+    "command": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 1,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-external.log",
+    "diagnostic": [
+      "[ATTACHMENT_SYMLINK_ESCAPE] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md path=open-route/alias.bin expected=realpath inside the content root actual=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/outside.bin fix=remove the escaping symlink; external data is never copied"
+    ],
+    "files_scanned": 180,
+    "marker_hex": "474154452d52332d42595445532d65787465726e616c00ff",
+    "matches": {},
+    "passed": true
+  },
+  {
+    "fixture": "new-lexical",
+    "command": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 1,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-lexical.log",
+    "diagnostic": [
+      "[ATTACHMENT_ENCODED_ESCAPE] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md path=open-route/%2e%2e%2fproof.bin expected=contained relative attachment path actual=escaping reference fix=keep attachments inside the bundle; traversal, absolute paths and percent-encoded escapes fail closed"
+    ],
+    "files_scanned": 180,
+    "marker_hex": "474154452d52332d42595445532d6c65786963616c00ff",
+    "matches": {},
+    "passed": true
+  },
+  {
+    "fixture": "new-collision",
+    "command": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 1,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-collision.log",
+    "diagnostic": [
+      "[ATTACHMENT_COLLISION] destination=posts/open-route/one.bin sources=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/One.bin, /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/one.bin expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)"
+    ],
+    "files_scanned": 180,
+    "marker_hex": "474154452d52332d42595445532d636f6c6c6973696f6e00ff",
+    "matches": {},
+    "passed": true
+  },
+  {
+    "fixture": "new-missing",
+    "command": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 1,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-missing.log",
+    "diagnostic": [
+      "[ATTACHMENT_MISSING] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md path=open-route/lost.bin expected=resolvable attachment file actual=dangling symlink fix=commit the attachment or remove the reference"
+    ],
+    "files_scanned": 180,
+    "marker_hex": "474154452d52332d42595445532d6d697373696e6700ff",
+    "matches": {},
+    "passed": true
+  },
+  {
+    "fixture": "new-draftlink",
+    "command": [
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+      "build",
+      "--root",
+      "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+      "--force"
+    ],
+    "exit": 1,
+    "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-draftlink.log",
+    "diagnostic": [
+      "[ATTACHMENT_PROTECTED_SOURCE] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md path=open-route/alias.bin actual=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/vault/sub/fig.bin fix=remove the reference to the protected bundle"
+    ],
+    "files_scanned": 180,
+    "marker_hex": "474154452d52332d42595445532d64726166746c696e6b00ff",
+    "matches": {},
+    "passed": true
+  }
+]

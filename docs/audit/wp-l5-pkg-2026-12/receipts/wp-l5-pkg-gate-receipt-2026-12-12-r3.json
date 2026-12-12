@@ -1,0 +1,2699 @@
+{
+  "work_package": "WP-L5-PKG",
+  "gate": "GATE-L5-PKG",
+  "verdict": "PASS",
+  "issued_at_utc": "2026-12-12T10:13:00.166450+00:00",
+  "role": "Independent Gate Owner",
+  "orchestration_session": "orca_session_id:416b464b-025e-4605-9d80-4b493de987f4",
+  "dispatch": "ctx_d55b72438641",
+  "task": "task_aa629d8d07fe",
+  "runtime": {
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  },
+  "contract_sha256": "9cdb3fae69c770c370eace6927fa23b7dfe381975ad3659c47b526ffae33d418",
+  "approval": "External Owner record verified, see close.log",
+  "baseline": {
+    "commit": "9c37b6258ca350638e06474e722e28f36b4157af",
+    "tree": "f48fefab99fc55d182f12afed500eda28428445d"
+  },
+  "candidate": {
+    "commit": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+    "tree": "6e4b2d32eba89433e0127ed5e5bb0ea739f0d07f"
+  },
+  "pull_request": {
+    "number": 127,
+    "base": "dev",
+    "base_commit": "9c37b6258ca350638e06474e722e28f36b4157af",
+    "head": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+    "ref": "l5-pkg",
+    "state": "open",
+    "disposition": "HOLD",
+    "merge_authority": false
+  },
+  "artifact": {
+    "path": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/suntory-theme-6.17.0.tgz",
+    "sha256": "ec5be19c5aeee2a406ec0d699bc3a67b30209884727035c0fc0884370802b4da",
+    "verified_member_count": 301,
+    "integration_sha256": "1a9686fcc8727f5b307aefce513b64b13ad1878008a57d0c29f8b65ac832f3ce",
+    "members_sha256": {
+      "package/LICENSE": "d403e8d1dc09f7088b029a65b37895cce1a5802c086321c2df3a28ba779399f6",
+      "package/NOTICE": "1ff512fa753db3ec11bcd59d24c386ba938d45a52ee995ebf419539d1281e92f",
+      "package/src/pages/[...page].astro": "4037ede77384f28c3950c2e35a9bf9ce48d6823a9e4fded0c0f28073cbe6361e",
+      "package/src/pages/posts/[...slug].astro": "3e80211e02a9cdc4a8c1779184a813fe6452d996402563d7e69d97a67525e5a0",
+      "package/src/pages/projects/[slug].astro": "72c892c4e41139ed6621442d4bec75706508ad7344ea74e79818c4eac7309075",
+      "package/src/pages/404.astro": "173ffd03d48e3c02b473650a270f46dc1ca2246cfd1646a334827a41ecc0ee6e",
+      "package/src/pages/about.astro": "e417545111b97a504f7169527fc03399fbeaa832bc25a30836b7a6ad93a279df",
+      "package/src/components/widget/Advertisement.astro": "00b02fd4560b9cbddd4438312cbe78ae765d6c08dff3f1b8b791783a229dd8f6",
+      "package/src/components/widget/Announcement.astro": "f2a5fb1b0fb388c9a394c3a8b91c69f06ef62b69f1ef790c8edc7aec0fcaae0c",
+      "package/src/pages/archive.astro": "b59101569e5e44c26b3164f789c7f56155ad0883a5e7eae568510069885ee90a",
+      "package/src/components/controls/ArchivePanel.astro": "c11d3d0699413990b64675de0330af0ffbda47f091f38707e78fd35b97546d98",
+      "package/src/components/comment/Artalk.astro": "255cbc1fcb329f54b37be6cace0431d778007542ab79135edce624a19a283fa8",
+      "package/src/pages/atom.astro": "5b2231a2b4c8e9094e0785dd469f870cac3bc6eb9dd175fb0fa10da4cf00b15a",
+      "package/src/components/features/BackgroundPlayer.astro": "d2dbb92da8310b7e6c202f0ead397562db2bcc39e7e0dc0da439ed2be4c5b41b",
+      "package/src/components/controls/BackToComment.astro": "1b18f10d57c6cadb5a8ccd4e9e6d9c0f209cdcfe61ebe2b68cd49c9bcc9e4372",
+      "package/src/components/controls/BackToHome.astro": "4a4d93a7e79120625b36bcc437171725db8f22b29dfb28b878f54924e79bf4fd",
+      "package/src/components/controls/BackToTop.astro": "54e6314b8cbb963a1f59da3f2193f1f4a19b0b5e11de29b6da507bc4d5367cbc",
+      "package/src/components/common/Badge.astro": "68f57e997269efcc4c2873997ac75062177070db65b9390f49b7a30cc20a5a57",
+      "package/src/pages/bangumi.astro": "d2b6b631e49bb02187811052c2edee028ef13083e55c3991681d975f80632411",
+      "package/src/components/layout/BannerHomeTextOverlay.astro": "409436cd8e80023109819b6b41e2001b3062c993cec733f174cdc4a5a69464d0",
+      "package/src/components/layout/BannerPostMetaOverlay.astro": "be879b8d080dee510b5286c6170495b2fb09d6070168cef411a78a3a2ef57ee8",
+      "package/src/pages/bilibili.astro": "f57960002e6b9ae6d62905dc9a1b795326d6e4bebf6ddecb578e8ed126ebb0e4",
+      "package/src/pages/booknav.astro": "90941be2f106710cc5668b5bb8b42254cccaf3cc54db5d695cae5cb6132407f7",
+      "package/src/components/layout/BrowserChrome.astro": "5429cf0f71c6345f709da0465245db1f0b70af5e27859a7906750c8f217d6e00",
+      "package/src/components/common/ButtonLink.astro": "c4f815c08db5b2ba161815364f5a3160ddfff346ccb3c019b542b64e6c003184",
+      "package/src/components/common/ButtonTag.astro": "36256cf7f77a033c8e5993409338f61d23a20a26dc71907537e37a37b38982e4",
+      "package/src/components/widget/Calendar.astro": "c36efad9b73defbedaf1a12d7608af67c791c429ac84d313ae507346962d49a4",
+      "package/src/components/widget/Categories.astro": "db071674607f82f124d93a746934ee4478d0ddb2d00b6fec8c2f8c82cabe79ff",
+      "package/src/components/layout/CategoryBar.astro": "f9780c5eb059cbf728d21fb03732841d48593cf353485468288f2dfa351b1d71",
+      "package/src/components/features/CodeGroupManager.astro": "5698e45241b858c4a121162fa82f89d897bcf8bc0456028d79e448c8efd0529f",
+      "package/src/components/layout/ConfigCarrier.astro": "59eaf0039e4965aac0d6507bd65d303628396c2912cac761a67a8c3dc9ea8b0f",
+      "package/src/components/common/CoverImage.astro": "226fb0b3bf31959a786ff890541a0ba2df2637cafb95b86a622021e93531f334",
+      "package/src/components/comment/Disqus.astro": "d2707b321ecaa385c7cdcb53c4c209547866b366a3baf244c7f0d62c97f1c74c",
+      "package/src/components/common/DropdownItem.astro": "c6e3a5bceb9528165e317ade25ef3e3d6133f2222408a4de0596bf737bb6a5b6",
+      "package/src/components/layout/DropdownMenu.astro": "dd31aba90414e0a6b347332c5f4e59754d6a2f804aa48eedd65171df888f803d",
+      "package/src/components/common/DropdownPanel.astro": "91c0ed7dc3c794aaea618d90c6d2c759269ba660d878e15a1dd42ce30190a85e",
+      "package/src/components/features/FancyboxManager.astro": "eb32fc00e856343e58df3debd331ed073258dd1f9a28bc797684bea4f50e4028",
+      "package/src/components/common/FloatingButton.astro": "f267038b924ba1e565f38ff3281aacf89337474e3b5ed127d57720191b023842",
+      "package/src/components/controls/FloatingControls.astro": "4b7182a8718ed69a5f511a215a28a2a2a72329c4c7aecc8003db0f7fc3883c4f",
+      "package/src/components/controls/FloatingTOC.astro": "7c95036c1d5aeb54d94f3da886822e381c9e118a72bf9412f6b5085c1dfad97b",
+      "package/src/components/features/FontSetup.astro": "2a86b8a7a60b14be9fd695a53a6167fa6aa17ce17a01a7f857941a13ece5bba5",
+      "package/src/components/layout/Footer.astro": "19b5c4319fb0f0a81644dd2f3a4caed7c9c7a82bf1c15e5a7180626cf8e4f147",
+      "package/src/pages/friends.astro": "706938bb6ed4478697f24a481392c396cbbecc3a7e77ad10b3aa99eb0e9b2a1d",
+      "package/src/components/comment/Giscus.astro": "267287b490357dea5014bc941bdac02cefba83ecc9ef952d527093b75260e260",
+      "package/src/components/features/GithubCardManager.astro": "284ce78fbe89207005036f4bf06e9271748590a76bf8c6cf56d5e97212b56352",
+      "package/src/components/analytics/GoogleAnalytics.astro": "48445cd574e22d13805429db2ea220a714b8bf71dad837565da188ffb6baab03",
+      "package/src/pages/guestbook.astro": "b7bf8f4b5907130c7264e25c0520926a7974614c70d7e705a20b1cb7701a36b4",
+      "package/src/components/layout/HeaderTopRow.astro": "0c26a4763aa9b18341fe6fa0994d86b9a67cbd052fa08b768b93938fa2fcda5e",
+      "package/src/components/common/ImageWrapper.astro": "aaaf36f93f901e7ac47acb4da99978b7b10161f1ce5127a4e20aef6ea776f110",
+      "package/src/components/controls/ImmersiveReading.astro": "3dfa275318163464ab5a0e79d8a7808edbfc400e8a12f85aad86322e1870a06a",
+      "package/src/components/controls/ImmersiveTOC.astro": "39bf05c06514bae399c2b87278086af2141e9b52951557f3115bd3387e25f61e",
+      "package/src/components/comment/index.astro": "8a75bc1ef9f773c1806d1eb0c4c77358788863a809dc29d87913f321730dcbf6",
+      "package/src/pages/categories/index.astro": "6ebe33e1ac3f3bf30dedcb04a900f1a2cd686c9f9102e44f0a1341e359b3de73",
+      "package/src/pages/projects/index.astro": "545bd8ad4cab871dd661b0afb096b71a0e67abed95b8dbbe82ccdc3d529de8b2",
+      "package/src/pages/series/index.astro": "e0082bb546a8bc949b3badea23486cbc95842f32624575cea03a5df7ec933d25",
+      "package/src/pages/tags/index.astro": "712c9774fcd525e0637a1a6262a50b6553ac3a33d1831c7a336d2014c7cf41f1",
+      "package/src/components/features/KatexManager.astro": "0b3d0f9a4be5946ae1e78fd22059344663b52889a7bcf31ce9e8df492f4182f8",
+      "package/src/components/analytics/La51Analytics.astro": "50a0a2f8122ef3fc9e3e6277c89309e9cc227a0d44e33740798396b557a0e47f",
+      "package/src/layouts/Layout.astro": "2b3fdb434c35475c5d404dd8101ce58941b4a29bb8db46e7e1892f73081d7c20",
+      "package/src/components/misc/License.astro": "ad259e9c3fa151e293de34c112ec84a0c3e666ef36a3f49886c441b52f6d87cc",
+      "package/src/layouts/MainGridLayout.astro": "b36dbcd60f42a0cf8da76fe210ab196ba1796a626c03bc7cae0291d9940ec7b7",
+      "package/src/components/common/Markdown.astro": "73d0151492276a2471f1b7bdc7422923bc793baa22d4659eb4dc65a97022cfcb",
+      "package/src/components/analytics/MicrosoftClarity.astro": "e6227c70b2d13beaa5afb8e46b900ee7c02f468bd7478599626f3e7a0d71cd94",
+      "package/src/pages/myanimelist.astro": "27fbf544c8ef54d907a87e32dcd1a91b9cf34352ca2b35f4da896b2964cbb35c",
+      "package/src/components/layout/Navbar.astro": "09df8f14c55012ddad52853bfa537f8f4ff8d0cfdd8001fac09c62869588d00c",
+      "package/src/components/layout/NavMenuPanel.astro": "e9692cd91ebba0bee053fb3fbcd9e38be3e2eb44bd551dc7db8a2bba8151c31c",
+      "package/src/components/common/Pagination.astro": "bd4b42bd086b4cbd165cee713b44c6faeae30ca3400ead71f118a6504e7ddafc",
+      "package/src/components/layout/PostCard.astro": "6f2defdb0abc00c7fb0dd5bb592b98f66a132d01fedd6eaec90b225673e11bb8",
+      "package/src/components/layout/PostMeta.astro": "fdb06093bcdb86668812874da8f57365990b17d6d4f91c7244b15f5938b93b05",
+      "package/src/components/layout/PostPage.astro": "29eec84ec88250eeabd3c77479879d9f6ebb29abf40ad93bb4c74373d7f36fda",
+      "package/src/components/layout/PostStats.astro": "1c5df96f4b8932fdbb978b5874bc720b9bb7245aeae9f502cd0d903fb6ad1216",
+      "package/src/components/widget/Profile.astro": "ff8e0f97ac3b55a1afd035dcca04641eddecd80de5aed43a65cb5a33b764b97c",
+      "package/src/components/pages/projects/ProjectCard.astro": "1069824f025b4043d4dac8cdff53e5463a8ad5fb6c1aa82951c4f18eb81491ed",
+      "package/src/components/misc/RecommendedPost.astro": "8f07f05ea23075f59ee0d857a89af735b7d511761aad2ddee1fdf3648a8f7ca2",
+      "package/src/pages/rss.astro": "b583cc40b8dacde14a99fc37361b8f74779ed63e9bd119a28dd955045046f4f1",
+      "package/src/components/controls/ScrollDownIndicator.astro": "ad84fdde694e1e23f2bd7350d56b7d2c6ad2b1ca9131b54c0f6aa61790c368d8",
+      "package/src/pages/search.astro": "7b5e546ddb178c42e3e9cde07d16e53300e187047757a2e1cf8bbdb7d9dde6e3",
+      "package/src/components/misc/SeriesNav.astro": "eb3935ad1c970b0653e861fa41bc2b78af46b9cff3a1081013cefd0b84d5698a",
+      "package/src/components/layout/SideBar.astro": "93c5cda1e30d7c59bc5a1e5b2aa7e85a13854774506a38f79a872ea7636b5aa5",
+      "package/src/components/layout/SidebarColumn.astro": "01d6b91fe82750b29fea426598125f98bf4c12cae80112b4c945dde734209795",
+      "package/src/components/widget/SidebarTOC.astro": "ffcf9a819df8deef21d1afe4d5cd0b2437870b40ec20186d79efa7bb626869eb",
+      "package/src/components/widget/SiteInfo.astro": "f8f47b31fb950ea6f2468fd1dd16656f8ff023945d74231cebfb1edf9671994c",
+      "package/src/components/widget/SiteStats.astro": "8f0e97e38fc927e0050034d6a9e001285bac10dc9fa2944d4fd1baca2c11a488",
+      "package/src/pages/sponsor.astro": "8f0268fe0a8e31929264320b89d47eb7ca237f8bae44a7111003922816992c45",
+      "package/src/components/common/StepItem.astro": "0480556fbe49a4b27c6059b0fe1d74c724a8361a7364abe11be72e38428007fd",
+      "package/src/components/common/Steps.astro": "b9e09fb2a43ccea0885e648c3c15a9b40aa856b89c4c6e6fa593dfa9e14bfa95",
+      "package/src/components/widget/Tags.astro": "fd79a0e12af29cf698cbf6f3a5442041649e13322b82ffcd514ac094de496fa7",
+      "package/src/components/common/Timeline.astro": "bf8e624b45bf6a293016d8b3db73f64bf77ec19d2990a5fcf02f54a603c343c3",
+      "package/src/components/common/TimelineItem.astro": "d906cbbb5a927e4ec3ca0d7ee1b12a4f5425e1311e829fe4307b03a04b92556b",
+      "package/src/components/comment/Twikoo.astro": "96f098bc51be657fbe395bd7caf258e570b3584fe074be2e86365fd9b4af54f1",
+      "package/src/components/features/TypewriterText.astro": "c996cab03970198a70284f726a5241802271b3664d2df33bc6def188db9b6b2a",
+      "package/src/components/analytics/UmamiAnalytics.astro": "e7004b4b30f6b370aacc8e319c384915a0a30050ef39bdba7c29b94b1582e131",
+      "package/src/pages/vndb.astro": "ffcdd8e304d2a6ed3e12e206e57c19d65b711a13296824f5da0cad003fdca8a2",
+      "package/src/components/comment/Waline.astro": "0ad405e2caead21e1c64e83467ed7ffe57ec0160a615243726d1b813be186cce",
+      "package/src/components/layout/WallpaperSection.astro": "2036d705b5fb84bf4db8d3d854efbc5b27a7d496b66653e9c8049138c3c8f7cc",
+      "package/src/components/features/WavesEffect.astro": "794c6f349aeeb98e72d6be813e909b33ad5668c65ec9aa0045d99d8d2e7385ed",
+      "package/src/components/common/WidgetLayout.astro": "c528c8a1f84b1cb7744c36a1de8a4c30c4136cda3f14e3dfcb934050d7e1769d",
+      "package/src/assets/images/avatar.avif": "d157dd728b37e56813db7e01d004d4d7e679e8aa543e8c184f968d8a25e99a2d",
+      "package/src/assets/images/DesktopWallpaper/d1.avif": "7e16681f464059dd652038a2f77c4e2b314820e68395afb803a3616e42ee2b20",
+      "package/src/assets/images/DesktopWallpaper/d2.avif": "47b6e87e5ba4f9d1db69cb79ee9e7ebc72e911c6a71badc1216cc0b20e49dc35",
+      "package/src/assets/images/DesktopWallpaper/d3.avif": "47b6e87e5ba4f9d1db69cb79ee9e7ebc72e911c6a71badc1216cc0b20e49dc35",
+      "package/src/assets/images/DesktopWallpaper/d4.avif": "7e16681f464059dd652038a2f77c4e2b314820e68395afb803a3616e42ee2b20",
+      "package/src/assets/images/DesktopWallpaper/d5.avif": "47b6e87e5ba4f9d1db69cb79ee9e7ebc72e911c6a71badc1216cc0b20e49dc35",
+      "package/src/assets/images/DesktopWallpaper/d6.avif": "47b6e87e5ba4f9d1db69cb79ee9e7ebc72e911c6a71badc1216cc0b20e49dc35",
+      "package/src/assets/images/MobileWallpaper/m1.avif": "19ff06e06e8bd7495a00e56180b1751acd1a790fda9907184441927fcd9643a8",
+      "package/src/assets/images/MobileWallpaper/m2.avif": "73cd2c1b9387d3dfa2687f244ebe81ea97fc848adfa79bc43108f9386d8886c3",
+      "package/src/assets/images/MobileWallpaper/m3.avif": "83403a29f258b167ba2f19db6322943c0830537c5be018c4f6d2f513a7f1e910",
+      "package/src/assets/images/MobileWallpaper/m4.avif": "43584d4ad2f2be4bf121f03fcba1074fdcaec11241a57ffbb1f77cba1353d8ba",
+      "package/src/assets/images/MobileWallpaper/m5.avif": "9eae47ce073f1eedae531c32165e597434be790e5db2834df54f778c0c6c49f4",
+      "package/src/assets/images/MobileWallpaper/m6.avif": "db5f3c3a687dfd74eadde98217f6c9180fe1ee70a5705d766a825e379e03301b",
+      "package/src/styles/banner-home.css": "ea18b1000517adf425e6319e7fae50a8a85867839084814b39b0d81d173243a0",
+      "package/src/styles/banner-post.css": "53c37da1881613e1fd7fd9b1135bb24529aede00b12f8688b947b4c7137bdb17",
+      "package/src/styles/banner-title.css": "c5321a24e426967e0bd8dd4641f3d66bd55718a0a013194301afc268b7c93210",
+      "package/src/styles/pages/booknav.css": "e2d46eee602a5a9afba85a498bdcffcef79c2215cae03be248c2c12668b46595",
+      "package/src/styles/pages/card-grid.css": "087d73a662636280325159d1845ab124cee1d1aa240f7de5bfb711fd116a52a9",
+      "package/src/styles/categories.css": "8aa9f272d71947ff21b50ab7100626babd34509ed230034dd537da0dce17271e",
+      "package/src/styles/pages/common.css": "a164370045fe8c15ab90354044318b13a0ff45420c05216ac327d6f226eb46f0",
+      "package/src/styles/custom-scrollbar.css": "785b4ae0f27e0e2006265de6f3c0fbfe6efcbb7cc2d482c846a35cc448274b18",
+      "package/src/styles/display-settings.css": "b782f024ec43fd245721b3e5f2aefa46b637223bbc89acbc412b39b0d0b58d27",
+      "package/src/styles/expressive-code.css": "de4cd9943741e2f70263f0674da2a6bc33316583f16e443a644e36400d972868",
+      "package/src/styles/fancybox-custom.css": "cdeca47cbe20acaf5e638ed6a8af5fd7709b15ef1469a00ea9be88c52fbba812",
+      "package/src/styles/pages/friends.css": "b1bc888ad545e3be43fe64c0ebba15ab198b93781a243911b9b2186c5ec1a9d2",
+      "package/src/styles/immersive-reading.css": "82d0aeb449e10fdc3a1a34dadc9531d6237651d876876396e7b12ed301f1d48a",
+      "package/src/styles/layout-base.css": "2a8613e768a12ecbeef102cb022f8fd5f5715faf9a11721cc1792e041cb8f329",
+      "package/src/styles/layout-styles.css": "9a1762905277066d49139788ce4f1f2223dd5e16f7b2c4697b6c56875b4417b4",
+      "package/src/styles/main.css": "bec823631c9ed9c30a0811b723b64e95f36e52c0c555dde86935a20276cb4292",
+      "package/src/styles/markdown.css": "edfc6268dda6d393192a8a2695ea174bbc6663bc0e7bc794f0eea630cce7b0b8",
+      "package/src/styles/pages/media-grid.css": "64314a05000e23b860664d2e695e975529f7c8fe5327a8bdbbcfb8e4adec622f",
+      "package/src/styles/navbar.css": "655cf7de350572696a153e8e0dd2fde464ed3bab5de5612febd424078482df95",
+      "package/src/styles/photoswipe.css": "9c622f740a4f8ffd2d5851ab49f9078ef0261eec3d84edee9d736f9d3360f407",
+      "package/src/styles/scrollbar.css": "d5bcadad32cfc76f74e998dbfb891227f3798d620533d7bc9aa515341e6cd8c1",
+      "package/src/styles/pages/sponsor.css": "c206e6687e8829b0dffb9ea26d3d7154a336acda2f2d788778cb4741282ef66e",
+      "package/src/styles/tags.css": "3e3e182c0cd0851ea8a7eb464c5965f13c8e978765f526d4eb18cf4489460f2a",
+      "package/src/styles/toc.css": "ddb8284b15a12570461ceddccaf60ad52633f3b8c8cb9cb63d705d28c8e2ba48",
+      "package/src/styles/transition.css": "d41e7d727ba32105d5a7c57cdef665bdd5e7080d71768d5806098a73a0d76599",
+      "package/src/styles/waves.css": "fd1efae3109b67f61c1906b2894cea0183ae7be2efb2c96cbf37693b70e6e333",
+      "package/src/config/FooterConfig.html": "e73f9db77774026fc4e89092d5148c173ce012baefdf78227b5f60eac2a5537a",
+      "package/dist/integration/consumer-integrations.js": "b726c752ff801b74ec3114b7ae60898bcfabeefbb6a4016f4d33b46d28b68877",
+      "package/dist/collections/index.js": "9648bbd2cc890baf11088f94d974994b2b3f22f1b7eff7262d6396458dc410b4",
+      "package/dist/config/index.js": "d1306eabf8023653fb18d5cebeda7234fc4b8e11c183e9655a0bde1c2038d27d",
+      "package/dist/integration/index.js": "1a9686fcc8727f5b307aefce513b64b13ad1878008a57d0c29f8b65ac832f3ce",
+      "package/dist/public/index.js": "00740c2c9fc4889bc34cd19822f716d09020571af197afbc204087f6c1f39cdd",
+      "package/src/constants/icons-data.json": "49188c7fafa3fbbb05074d7232996a681eb3f6f0b98a1613dbce747e9bc4b41e",
+      "package/src/constants/lqips.json": "dcadcb355806ed9c91d38a9cf48c995cd46b32d015a49acd9e936da586dd6c93",
+      "package/package.json": "112ae09bb0d83d62b30d6eff1351ffc2c59d489b3b9a6317da319b4dd65040b4",
+      "package/dist/schemas/suntory-config.schema.json": "c6e65672b5933894c91a8d291c45227d4a022c26aca19248c460717c7821d96d",
+      "package/README.en.md": "00420b977fb9c9251165a4a27791a0751cc0229dc50d8502d4b0659bb9a078ff",
+      "package/README.md": "dd538ea70a452d24e19ba3ec24b9358ced260e925b2fcfcf8f2dda6cf0157956",
+      "package/bin/cli.mjs": "85d609943304c120c0a17dda747a01f2bd46d1cb50f1de7af0e9c27032b77073",
+      "package/index.mjs": "13427cf43eda6bd946337e041d754116eaaf119fdde7fc23381bc1363ee74322",
+      "package/src/assets/images/logo/firefly-dark.png": "5fcfeafbeb389a7f0cca4a2d85cdfb8895388b471bf0953e6bcb4771696a63d8",
+      "package/src/assets/images/logo/firefly-light.png": "1b1f6d57e7ae2a361b984f27daaf942404d5421477554bd668922d9d75f25ab1",
+      "package/src/styles/markdown-extend.styl": "dd9b39377118c34fd7b2566e215727384ffbc307f301794e2c24a2a5fef64e63",
+      "package/src/styles/variables.styl": "e258d5c849a061a7e5b66f5bcd6041ddd5742162c669ce21c30497540aabae23",
+      "package/src/components/pages/AdvancedSearch.svelte": "5e5603afcf95a4c3cec8fbe919ca8fd26abdfa1f0183e6ebb95476dedc2f3412",
+      "package/src/components/pages/bangumi/BangumiGrid.svelte": "abc8ed8ad9991d70a19cbf2b231c77057b10917863cbfb2f29fbf5d5b605a17e",
+      "package/src/components/pages/bangumi/BangumiSection.svelte": "2665dea32baeaa314b73ccc6c2c3bcbadde7870c65e34f6d9568f81ffeec27f4",
+      "package/src/components/pages/bilibili/BilibiliCard.svelte": "81f0a432876854d957cd9a6f0bc110b281cc00796fbaebc9207d5224a8fe30ec",
+      "package/src/components/pages/bilibili/BilibiliDetailModal.svelte": "24cd1cc0792c16225e209b1ecc86d486627124c9f897a920ebf3735aeaccd00b",
+      "package/src/components/pages/bilibili/BilibiliGrid.svelte": "079943a68ec490b220bfbcb0537a52ae7320ccc97845e9e05e936dc7a9b1f6b2",
+      "package/src/components/pages/bangumi/Card.svelte": "52b807d4838f71bfdc2963c8341d397b4af957ba5db5fe88b76181d882485ca6",
+      "package/src/components/pages/mal/Card.svelte": "5998eee14c0e23b804e9658cd7cecbfb00c42cc5924e8965f728429900d12e79",
+      "package/src/components/pages/vndb/Card.svelte": "4be688464b664e8f2f4ab8489c9da30e4d8ae0895219d9a6c73328f575a4c2e6",
+      "package/src/components/common/ClientPagination.svelte": "9731c1ecf836f61a16bf0700fa5a2037887405c3cbf600b16e4cb62f51c365e8",
+      "package/src/components/controls/DisplaySettingsIntegrated.svelte": "9f68b563d04eec25c7d331805902eae4bc969425e8511bc4b7920e7076831e94",
+      "package/src/components/common/DropdownItem.svelte": "483a48088c09f43c1700bc5a328e2e2fa3b3543ea1bf6f1baee18f237cf768d0",
+      "package/src/components/common/DropdownPanel.svelte": "333e6b5a270d6f612a6f79c71154a3620097f481944acb6561f74ed06270123a",
+      "package/src/components/common/FilterControls.svelte": "8e85b58ad5d9f82e93a4bd71a01b5097f6be9800e11f8cab70841e2c436505b0",
+      "package/src/components/common/GridSkeleton.svelte": "27dd63cab7145b65421b2babb30a0c43080b37c54c9b0b150fb44fc618277607",
+      "package/src/components/common/Icon.svelte": "e58422a23521402ac991af9c144469ee7394af0770fbf0e910e196de35ee0284",
+      "package/src/components/controls/LightDarkSwitch.svelte": "c433295240a574c5a955a4cf289b0c2b40be86f9974a41fed4a19210d5bb8f1a",
+      "package/src/components/pages/mal/MalGrid.svelte": "532d40d6163df0f8863f3597651675fd08ff44b0af87d7799950e1e36044746e",
+      "package/src/components/pages/mal/MalSection.svelte": "f8c1a918466052efee2898e35cff3d06c98bf3639b2437907707dd475e4d87ef",
+      "package/src/components/common/PageJump.svelte": "2051e8197765d00a4d49bc617d7a860248aefa518a8a102a2834833dfe88ba1d",
+      "package/src/components/controls/Search.svelte": "71f0f7b6d955ce9d89a2fb8ec3bf1ce2cbbadbc8a2327d0706e9a5b2741030f8",
+      "package/src/components/misc/SharePoster.svelte": "7c67183bb9d901b2545de94a6354ef6d932aa05e3daa4ede19e2f0c656751ab5",
+      "package/src/components/common/TabGroup.svelte": "66d3ba3e820efec34988f4768a9c2fadcc8abc4258e70761f2de6c5ff94bd04f",
+      "package/src/components/common/TabNav.svelte": "cda3f041f8207a6ee4b443ad11eb7c31dbd8bc64115322dd55f7b8003a9235ae",
+      "package/src/components/pages/vndb/VndbGrid.svelte": "545226569ab9c67e5c9f17782cf46a31c5875b40e17619bb25642c421f6380ef",
+      "package/src/components/pages/vndb/VndbSection.svelte": "e9bdcb66e557a9115a0de35fba1ea7b980548c1f73cb530920c8307c4a2406a1",
+      "package/src/pages/posts/[...slug].md.ts": "64d5ae00320fd186a100ba249c03bb4a2b78198148b2dcb00cf3ccf4f7e83413",
+      "package/src/pages/og/[...slug].ts": "320490e1f1640fa176abfcdf546abdacb40fddb1b19b6aafa649aa380ce67a7b",
+      "package/src/pages/api/allPostMeta.json.ts": "0869b3d27f6bb188dfd29fa4b62fde42812a1ef9c925c88cd05d425bf73f82cb",
+      "package/src/config/analyticsConfig.ts": "24217ab3e46d1400cfea1270ef54eaa312832927a01dba19000193b6165f27ea",
+      "package/src/types/analyticsConfig.ts": "e0fe79d8b60c70aaf2a22e480b0b816810257bab13adaaed940ac2dcd5b79179",
+      "package/src/config/announcementConfig.ts": "e26f5615b1ccb1a9e0ccfcd8acf8f01001520896f52d8ac1610fd39ab0a0f542",
+      "package/src/types/announcementConfig.ts": "a67ab9f2e4e9f162245a850af8fca15a4a307e245c2fe91fc513fc170d3d5255",
+      "package/src/pages/atom.xml.ts": "6ffa2604efbb4502ff915d4c111469c6126bd519357490291f806879340de7e0",
+      "package/src/config/backgroundWallpaper.ts": "f8f17d8f79bfb91be9e0beacf18029614090f07350299b8f044a91c1bba987c2",
+      "package/src/types/backgroundWallpaper.ts": "ee15fce9877fb782a5eeb91ae1f43077373ec2eb7840bb383d1e480c985bb8f1",
+      "package/src/types/bangumi.ts": "f8269b72f66edf79e920e235499d9ef3a5b8d9c787bfe30bc8b17a69b5844abf",
+      "package/src/utils/banner-utils.ts": "e6e06170cd93762121c97292c9339a56fd318dcb8e860007c6f20704d2f36d37",
+      "package/src/utils/banner-visibility-utils.ts": "9d325f2aab6eca42e17e0a9770b4187ed359fb85e38ec6c1acd4d6b378d3f51b",
+      "package/src/utils/bilibili-utils.ts": "f1fac8753e00be894664b686460817b60740db1f930d28d60b9ffc05a2e4b93d",
+      "package/src/types/bilibili.ts": "e47302158a5482848555329a53114182bcf3a7c9dc2d0c033c38b62635edec41",
+      "package/src/utils/booknav-utils.ts": "f896a0e54ff3c22a24687fcd4d59d158846431d944250dbe21d2c5b6f38181c9",
+      "package/src/config/booknavConfig.ts": "4c3f4a567b9a7ab34bde6b0201c651816b5f078ab32eb42b7104c0e9f4ee3b64",
+      "package/src/types/booknavConfig.ts": "5e8383cfb0db7ea9ea59dfffef096e58c5c8e77c7ce9482ff68e4dfa51c77a54",
+      "package/src/utils/build-platform.ts": "57ff091638ad61934d317c08801d808256ffc071190654a962d86877b2808eaa",
+      "package/src/config/commentConfig.ts": "850d7a66ca257918e854289a831c3e904ab18540fef496b010cadd395908042b",
+      "package/src/types/commentConfig.ts": "fa1a57598cd33c1b6a50f332901f432b9cb511c1c2346b6ef8772e0a37fd15fd",
+      "package/src/types/config.ts": "149e7d6ea7345fbe5516abf175c04cb23fe6fb7d02c53d5e95c60f9b091aa098",
+      "package/src/constants/constants.ts": "b74dc4775f54232b2f6fc3cf3011375bb05d7c1090750993cd723f9fe7caab29",
+      "package/dist/integration/consumer-integrations.d.ts": "b3dff32e41eb2e12e7dd68cdbcf500abf177f512d473965cc32f828008755159",
+      "package/src/lib/content-identity.ts": "8dccce7c9df6407e14ccd0777bdab60f477d1ff377c43a202b7e76db3f2fb39c",
+      "package/src/utils/content-overflow-utils.ts": "cec031eabfb53faa025844d1c0f2b375c35e7e0c682228149374b1cbce9dc567",
+      "package/src/utils/content-utils.ts": "effae764927b3b215cf9074d857d5f9218fe1c24660eafa40d9f14d1a4b886cd",
+      "package/src/config/coverImageConfig.ts": "191a8e305efb491dd6baa8b4d42f3ccbf91f7540cb65752c512b8d19ef4d88d2",
+      "package/src/types/coverImageConfig.ts": "bac76bf3c1b5e351aebd755a5f67a6a4589835b48d09d35f87194c05e1c391fe",
+      "package/src/utils/date-utils.ts": "47ba77ed76d56030987ab1a330e9763bbf8c246fd447dabd397ab441155fa74c",
+      "package/src/utils/display-settings-utils.ts": "7c240ec6b93a6973250ec6a2384200a3e4b85023656cd920d01b3da4b90d0496",
+      "package/src/config/displaySettingsConfig.ts": "41be930700b035a50fadc2fa364fd45cc5b9b360226bceb5f52b28bfe87734fc",
+      "package/src/types/displaySettingsConfig.ts": "c90a391f12b3e4cc5ba453f595677e53cc668f9dc2ee92339d722988aad5ec57",
+      "package/src/utils/email-utils.ts": "eae71e976e426b5956a5f8601d6677773304090883da19c43d455373c50d080a",
+      "package/src/i18n/languages/en.ts": "4e5671053dc4549bcb7a43fb344d39cd906dd02917e8084e63b5d752bc6ab903",
+      "package/src/i18n/languages/es.ts": "41f8bbe6d1e9dc8deb7e3023b34abedf92b57b06b663eb07ec863a67e337d656",
+      "package/src/config/expressiveCodeConfig.ts": "98486098211fc9185355588f35af50b58eec61ae57f684822d3d95ae6d183aa5",
+      "package/src/types/expressiveCodeConfig.ts": "b7af35b8bcd8400b5d031d4a70b06d222db314dcef259fa3ac68469192d939a1",
+      "package/src/utils/failed-covers.ts": "c25433e98b133181b41ed5f0515e15bcf85ea14ecd35611c3c13e9993850702b",
+      "package/src/utils/feed-utils.ts": "b48e6b20963f68707d6999be77cd76777b6208d14743b42849ec3088c888da13",
+      "package/src/utils/fetch-dedup.ts": "7d5ff5928818cba904a1834fc238e0b05713da2a26645d5dfedf327dc0872bec",
+      "package/src/components/firefly-mdx.ts": "9097fe34601791215901d4fbf9aff9bc1ac1af6d034dbb92a1e98e2a71d8d064",
+      "package/src/utils/floating-panel-utils.ts": "51b8a073dc1f80232955d1586ebf8ec691f3dbc68df6edb04574823c10668348",
+      "package/src/config/fontConfig.ts": "f7add87e8355fcee5889998ca417993d232eea8e405380e4cb8628327dae0b01",
+      "package/src/types/fontConfig.ts": "539243cd3898b56002841e877ee81c912d511c0382d89ac5520f123da3a5dac9",
+      "package/src/utils/fontHelper.ts": "d64b7b21687cec9e5f6cd9ab2a48a9d386e8babd1bf7a09ebb1b929e739df4d9",
+      "package/src/config/friendsConfig.ts": "89e707527ddb14ac49f7a564c59d1910fe06a7d04d057923994c8315a5cf958e",
+      "package/src/types/friendsConfig.ts": "57d9689cc6ea8996124b33a03e244d5e7a6b29ec11508b7ea39cd02db754c9be",
+      "package/src/utils/fullscreen-wallpaper-utils.ts": "60dca265ff824d48eb99024a64bd5b877b5281c96112aa0a9962c4ece83dbc4f",
+      "package/src/utils/github-card-utils.ts": "057de83e63cd04ad1885c5b74c76aeaea0169b14293e23c26926e527b3ec5052",
+      "package/src/utils/grid-layout-utils.ts": "6558f70ddeb38db36f0a822294de3a569218c54e792baff2e5e57027316ee10d",
+      "package/src/i18n/i18nKey.ts": "1993c2b9a30e5ccc825bca78287e3127686ffbae0323a935f1ad5bbd20c56265",
+      "package/src/utils/icon-loader.ts": "d526a1deeb0cbf040e738f42fc6b9855a44057b7da1d5898e4f7ee23d8f52707",
+      "package/src/constants/icon.ts": "1769fdb4aa78bb67abc6ffe1481b126fab7f2fe949d78facc1b97719aa17c306",
+      "package/src/types/iconify-svelte-offline.d.ts": "5f101436c647e5a1def253594afa1cf61cb33cc815994c76f6f72ad10c959530",
+      "package/src/utils/image-utils.ts": "1a44598f085cd5bd7fd61292df17391b8c534988d51caca9ab9d9f6cd372e43e",
+      "package/src/utils/immersive-reading-utils.ts": "f1aaf94ebc40aaf644561d30780ee1e5ad6cf90a5491e79e449e3d57f881039b",
+      "package/src/types/immersiveReadingConfig.ts": "aaae3b55e43257a587a57ec315105153fa7f6fd708a9d668a73d2b8bdd2f2ddd",
+      "package/dist/collections/index.d.ts": "a846b8790d806c777abfdf4dd8b26491de70b06d39ef223c24e2aeaa15e40787",
+      "package/dist/config/index.d.ts": "bfb885c83a7a79404caa0a134cc11c91d4a4ff81c7bc77a31c10e17970767a00",
+      "package/dist/integration/index.d.ts": "518e1a7419273d4f13903ec89538042ee53fd736c59b713e27e230909b27671d",
+      "package/dist/public/index.d.ts": "87bc6b1f8a0bd01402538664a87682f05be0f147cafae1406cead5240b29b1a7",
+      "package/index.d.ts": "726c6e39c6ddb4561323f66b60bd88e1fd12d298204c695dd29f7edca0ee469d",
+      "package/src/config/index.ts": "6950b89df60e12279b756e5811381df6de2e1c6bc9c05ab79b095dcf85835f9c",
+      "package/src/i18n/languages/ja.ts": "9ea27a6080fcfc0d312ed0bc7865d2514801ec77473d2bb74844ae8fd2e3af29",
+      "package/src/i18n/languages/ko.ts": "b5056ea2d4b756539074859ae6845a4e461c0ece5972747423c82edf230bd066",
+      "package/src/utils/language-utils.ts": "99e47c8f8bb6637c8f43c8ccf250c3808daead84f6c8096bc8917cc04a9201a2",
+      "package/src/utils/layout-init.ts": "f51dd63e0211ca4da8961bcba0f3bceb2a28cdbc8c94d5fa9201929983301e61",
+      "package/src/utils/layout-utils.ts": "84c25034e977a5655ba9300b41188aca4760225327d044396d3e099c26704d75",
+      "package/src/config/licenseConfig.ts": "7c4687d6839e927d34f7725985144df77b5d37d8cefe9babbd28e8d643061377",
+      "package/src/types/licenseConfig.ts": "61630fffe1dac0fa2d0014ef059e553cf6447f1566eabd8fcbab11c3c01faf60",
+      "package/src/pages/llms-full.txt.ts": "e4a89eb6141f61fcee23c1091f15ae14e9777d1675583e2b980c104909132fcc",
+      "package/src/pages/llms.txt.ts": "ca081bbcebe6fb1d7af7bb1ecb11e31fdd8644df3937a36733297d5c70340ee7",
+      "package/src/utils/lqip-utils.ts": "401a7cc116aa1abb68add2df763540774066a0bdf2a98124053355a718cfb22d",
+      "package/src/utils/mal-utils.ts": "5303ede80d1d60710202dfb14d2624dabe9619f9075d7039a2c81a0ce9b3b08e",
+      "package/src/types/mal.ts": "bd7785e776ba3b7a72c97c10fc63b1366855ccf5f83cf11ad6df1fe4a2437b14",
+      "package/src/components/common/mdx-icons.ts": "e01812130e4f373049e96a1622b490a252b5e063c989f58aee8efea1bd147009",
+      "package/src/config/mermaidConfig.ts": "e9c98c6653bae8b70859d57d42ae2a05c1ec21913b0be15d705eb535e7eff1e9",
+      "package/src/types/mermaidConfig.ts": "e6b1f28a906bc87ca20cd5c31224452e54c785f38ccf00c5a7fba44a7e08cfb2",
+      "package/src/utils/nav-menu-utils.ts": "cecdbf25e0d9bd834c66b578bf9db7b5fee89d99c3c9f6526f2e476e7655bd3f",
+      "package/src/utils/navbar-i18n.ts": "8e508c2a8a5591c6b7b02dc86fe11bd3d892a6abf5060bf7aa0117d7d5eb5dff",
+      "package/src/config/navBarConfig.ts": "0d0b26202fc47266cb6a60f30dd1e6e6495122ad14f51d97025fb361bcbcf51c",
+      "package/src/types/navBarConfig.ts": "07a68150b0137dde822f0d5d1a782aadedfcfae486fda0018bc493ab5d18a22c",
+      "package/src/utils/navigation-utils.ts": "df686c6c8b2636ee2074b2be9f9ddc32b5ad44833d0b3ab159fc7390f25f6f59",
+      "package/src/utils/nsfw-utils.ts": "831e5bb7643de701a4b023bd2a15079e7a3d7dcdd9ef0f503253ff6e06f7a03a",
+      "package/src/types/nsfw.ts": "902a2f0630fb9fc4d9b13844164449a180f706234491a8b564b3e8e1396ef1d3",
+      "package/src/utils/page-toggle-utils.ts": "6d8c627ff7f7b5fba29930930fb8a66ed5369bd4382f7ce21caf299a3050a63e",
+      "package/src/config/plantumlConfig.ts": "5cd84a0ccd3f44eb42eb29a6f8df6019c273d6d25de6cafafa7a31a615906043",
+      "package/src/types/plantumlConfig.ts": "da26856322f5900e04c0cae722e2beca1d6a22e6bd55c20027a71bf9e234a233",
+      "package/src/config/profileConfig.ts": "07f933b54bc80dba3b11fb077590c677e6088ce19670fccba49e0ff484d28829",
+      "package/src/types/profileConfig.ts": "cbd4c1c03cab5860526eaea7475b6582518d5460dd7b84daff2b64f7121720c1",
+      "package/src/utils/projects-utils.ts": "a141cadd4e9e2d80aa1818a6124b1eaf5d0aac84f72ace77da908f5a9a28948a",
+      "package/src/utils/responsive-utils.ts": "622d48f941b3efa73f587cda351061158a58716b1521d4e853a38df91715053e",
+      "package/src/pages/robots.txt.ts": "73379533c63146e40b39ea424b125434cdaa63f3aca268edfcbec51d592c9857",
+      "package/src/pages/rss.xml.ts": "2bfb3f30f7423c2ad026e7104e5c7e9c86966ef841c601bb1a10b3ff275c5c53",
+      "package/src/i18n/languages/ru.ts": "efb641867ec8c77ea7a6c23dfbc4b779844b31641f6dc6b1b4dc262c949a1e6a",
+      "package/src/lib/safe-path.ts": "e6142935ccc9a4656b4e45b428d2fba2e6c1500ed2edaecdd9ff791af8c16edb",
+      "package/src/utils/schema-image.ts": "52f25147fbfb00f39560c9fe418a652599fc6a8876ee6e03bbe5227c7d30cc49",
+      "package/src/utils/schema-utils.ts": "08c522868a9418430851dfd9eb711d8efa3ab39c0488dde1b6c35284d58ffbe8",
+      "package/src/utils/scroll-utils.ts": "cbac5b585f317eaef1539dfacc47d85a4bb0001db15646e8916efd803fe35113",
+      "package/src/utils/setting-utils.ts": "14f372990456deb68f6f27a9dccf99f9e825163f5c9823d7a235a2bd8c373016",
+      "package/src/utils/sidebar-effective-utils.ts": "0b686a885fb2453f799f73d3519b9b193570dd87533d2029f33347fc18155c68",
+      "package/src/config/sidebarConfig.ts": "f581f46f79a486025b675c5e22bd0e8e585165a6803cc7c2be6a82cae4906593",
+      "package/src/types/sidebarConfig.ts": "28f0e527a90a77bfcabefc351b98330d921e2000611e6daaadeef6a6c68d4192",
+      "package/src/utils/site-config-utils.ts": "3a4f688b9f62f5654abeb319a142210ef1764e09775634f81f1d896ea3e02694",
+      "package/src/config/siteConfig.ts": "943caeb6d7c05b17e8c13d1224fe60379c27e541b335f7380d39905292a010d7",
+      "package/src/types/siteConfig.ts": "6eba1d07016e25c17a12f268fa4e8b46a6f8dc720e3881410d5341b669c7ca93",
+      "package/src/config/sponsorConfig.ts": "a278ea1374dd6cd5815a077d5e026d4a3b2583c146a914fd4c97e45691b59f59",
+      "package/src/types/sponsorConfig.ts": "d1454c7fa94c015bc3bea084b57010e6c170b18d56dd72570f07d8fc4dc6a8e8",
+      "package/src/lib/theme-dependencies.ts": "216a4d5f2f8625a55713ed888ae40a004d23f072133fb5f9d1bce8e1f3e8c25c",
+      "package/src/utils/toc-shared.ts": "537f395cee17f6230e8915ca5d70451f9e0b1c529346948b0c6c2582e83e920f",
+      "package/src/utils/toc-utils.ts": "d95aead3399d62a752c3bcacd116baac58785e628dc456ae8768763547375fa2",
+      "package/src/utils/touch-copy-utils.ts": "3ff597fee59a435251218508c873a281d534f69732df7dbb62fa41c193b2505b",
+      "package/src/i18n/translation.ts": "f328596b6fef85175a930432e5ed3535cc5c7344c54db25c03b3e2d1b122292e",
+      "package/src/utils/url-utils.ts": "8741531dd43dd7c0058fde7d7fcc6c62bfcc6eda3d3479113796e46782ae82fd",
+      "package/src/utils/vndb-utils.ts": "fcc28f12f64e34dd3c230af5ed43a3dcb3b299d26e98659b99e8c91bed3e4357",
+      "package/src/types/vndb.ts": "344be3e68303bf5eac26d2164421e6a189f9e2184720625d908eb954befd8ebb",
+      "package/src/utils/waves-draw.ts": "625c1cfe063ca6f5d0d39d33d761a1d1524feb34e939655e94eb0ac46f902796",
+      "package/src/types/waves.ts": "f68cfbffd088b34846dc26e9c0ed8298eff555d40159ab51f4ccd9bd05ef4dca",
+      "package/src/i18n/languages/zh_CN.ts": "1b1984390590888c5e160beeaee320afd28b94afaa4a81ab10497d937d72f7ae",
+      "package/src/i18n/languages/zh_TW.ts": "52405bfa25bd11533fad2b3d3a9f31db837c92d6b1d56286951b907c8128a8b6"
+    },
+    "inventory": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pack.json",
+    "dry_run": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/dry.json"
+  },
+  "parent": {
+    "commit": "d50d7d117134b009dbb7ffde95f8ee243f136fa6",
+    "tree": "6e85cd8666fa1ba4ea75960aeec17cebe3bfba7a",
+    "tarball_sha256": "b5ee008901b1755d5027fba8cda783b9406e234db823174dd5337bb7b83c00d2"
+  },
+  "visibility_and_roots": {
+    "npm": [
+      {
+        "tag": "npm-qd",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+          "--force"
+        ],
+        "exit": 0,
+        "files": 196,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-qd.log",
+        "diag": [
+          "18:06:43 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0"
+        ],
+        "hits": {},
+        "pages": [],
+        "ok": true
+      },
+      {
+        "tag": "npm-space",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+          "--force"
+        ],
+        "exit": 0,
+        "files": 221,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-space.log",
+        "diag": [
+          "18:06:53 [suntory-theme] suntory-theme: attachments published=5 deduplicated=0 bundles=5"
+        ],
+        "hits": {
+          "posts/anchor/clip.bin": "52334d41524b616e63686f72454e44",
+          "posts/tag/clip.bin": "52334d41524b746167454e44",
+          "posts/off/clip.bin": "52334d41524b6f6666454e44",
+          "posts/flowoff/clip.bin": "52334d41524b666c6f776f6666454e44",
+          "posts/regular/clip.bin": "52334d41524b726567756c6172454e44"
+        },
+        "pages": [
+          "anchor",
+          "tag",
+          "off",
+          "regular",
+          "flowoff"
+        ],
+        "ok": true
+      },
+      {
+        "tag": "npm-string",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+          "--force"
+        ],
+        "exit": 1,
+        "files": 0,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-string.log",
+        "diag": [
+          "[InvalidContentEntryDataError] posts → string data does not match collection schema.",
+          "  draft**: **draft: Expected type `\"boolean\"`, received `\"string\"`"
+        ],
+        "hits": {},
+        "pages": [],
+        "ok": true
+      },
+      {
+        "tag": "npm-dupe",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+          "--force"
+        ],
+        "exit": 1,
+        "files": 0,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-dupe.log",
+        "diag": [
+          "Map keys must be unique at line 7, column 1:",
+          "draft: true",
+          "draft: false"
+        ],
+        "hits": {},
+        "pages": [],
+        "ok": true
+      },
+      {
+        "tag": "npm-empty",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+          "--force"
+        ],
+        "exit": 0,
+        "files": 197,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-empty.log",
+        "diag": [
+          "18:07:02 [WARN] [suntory-theme] CONTENT_ROOT_EMPTY: add Markdown content to content",
+          "18:07:09 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0"
+        ],
+        "ok": true
+      },
+      {
+        "tag": "npm-missing",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+          "--force"
+        ],
+        "exit": 1,
+        "files": 0,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-missing.log",
+        "diag": [
+          "18:07:11 [ERROR] [suntory-theme] An unhandled error occurred while running the \"astro:config:setup\" hook",
+          "CONTENT_ROOT_MISSING: create content or enable allowEmptyContent"
+        ],
+        "ok": true
+      },
+      {
+        "tag": "npm-allowed",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+          "--force"
+        ],
+        "exit": 0,
+        "files": 197,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-allowed.log",
+        "diag": [
+          "18:07:13 [WARN] [suntory-theme] CONTENT_ROOT_EMPTY: add Markdown content to content",
+          "18:07:20 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0"
+        ],
+        "ok": true
+      }
+    ],
+    "pnpm": [
+      {
+        "tag": "pnpm-qd",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm",
+          "--force"
+        ],
+        "exit": 0,
+        "files": 196,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-qd.log",
+        "diag": [
+          "18:06:43 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0"
+        ],
+        "hits": {},
+        "pages": [],
+        "ok": true
+      },
+      {
+        "tag": "pnpm-space",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm",
+          "--force"
+        ],
+        "exit": 0,
+        "files": 221,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-space.log",
+        "diag": [
+          "18:06:53 [suntory-theme] suntory-theme: attachments published=5 deduplicated=0 bundles=5"
+        ],
+        "hits": {
+          "posts/anchor/clip.bin": "52334d41524b616e63686f72454e44",
+          "posts/tag/clip.bin": "52334d41524b746167454e44",
+          "posts/off/clip.bin": "52334d41524b6f6666454e44",
+          "posts/flowoff/clip.bin": "52334d41524b666c6f776f6666454e44",
+          "posts/regular/clip.bin": "52334d41524b726567756c6172454e44"
+        },
+        "pages": [
+          "anchor",
+          "tag",
+          "off",
+          "regular",
+          "flowoff"
+        ],
+        "ok": true
+      },
+      {
+        "tag": "pnpm-string",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm",
+          "--force"
+        ],
+        "exit": 1,
+        "files": 0,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-string.log",
+        "diag": [
+          "[InvalidContentEntryDataError] posts → string data does not match collection schema.",
+          "  draft**: **draft: Expected type `\"boolean\"`, received `\"string\"`"
+        ],
+        "hits": {},
+        "pages": [],
+        "ok": true
+      },
+      {
+        "tag": "pnpm-dupe",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm",
+          "--force"
+        ],
+        "exit": 1,
+        "files": 0,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-dupe.log",
+        "diag": [
+          "Map keys must be unique at line 7, column 1:",
+          "draft: true",
+          "draft: false"
+        ],
+        "hits": {},
+        "pages": [],
+        "ok": true
+      },
+      {
+        "tag": "pnpm-empty",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm",
+          "--force"
+        ],
+        "exit": 0,
+        "files": 197,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-empty.log",
+        "diag": [
+          "18:07:02 [WARN] [suntory-theme] CONTENT_ROOT_EMPTY: add Markdown content to content",
+          "18:07:09 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0"
+        ],
+        "ok": true
+      },
+      {
+        "tag": "pnpm-missing",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm",
+          "--force"
+        ],
+        "exit": 1,
+        "files": 0,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-missing.log",
+        "diag": [
+          "18:07:11 [ERROR] [suntory-theme] An unhandled error occurred while running the \"astro:config:setup\" hook",
+          "CONTENT_ROOT_MISSING: create content or enable allowEmptyContent"
+        ],
+        "ok": true
+      },
+      {
+        "tag": "pnpm-allowed",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm",
+          "--force"
+        ],
+        "exit": 0,
+        "files": 197,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-allowed.log",
+        "diag": [
+          "18:07:13 [WARN] [suntory-theme] CONTENT_ROOT_EMPTY: add Markdown content to content",
+          "18:07:21 [suntory-theme] suntory-theme: attachments published=0 deduplicated=0 bundles=0"
+        ],
+        "ok": true
+      }
+    ],
+    "oldsite": [
+      {
+        "tag": "oldsite-qd",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite",
+          "--force"
+        ],
+        "exit": 0,
+        "files": 198,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite-qd.log",
+        "diag": [
+          "18:06:43 [suntory-theme] suntory-theme: attachments published=2 deduplicated=0 bundles=2"
+        ],
+        "hits": {
+          "posts/qp/clip.bin": "52334d41524b7170454e44",
+          "posts/qd/clip.bin": "52334d41524b7164454e44"
+        },
+        "pages": [],
+        "ok": true
+      },
+      {
+        "tag": "oldsite-empty",
+        "cmd": [
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/node_modules/.bin/astro",
+          "build",
+          "--root",
+          "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite",
+          "--force"
+        ],
+        "exit": 1,
+        "files": 221,
+        "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite-empty.log",
+        "diag": [
+          "18:06:45 [WARN] [suntory-theme] CONTENT_ROOT_EMPTY: add Markdown content to content",
+          "18:06:53   ├─ /about/index.html18:06:53 [ERROR] Error: About page content not found",
+          "18:06:53 [ERROR] [build] Caught error rendering /about: Error: About page content not found",
+          "About page content not found"
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "containment": [
+    {
+      "fixture": "new-link",
+      "command": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+        "build",
+        "--root",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+        "--force"
+      ],
+      "exit": 1,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-link.log",
+      "diagnostic": [
+        "[ATTACHMENT_PROTECTED_SOURCE] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md path=open-route/alias.bin actual=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/vault/sub/fig.bin fix=remove the reference to the protected bundle"
+      ],
+      "files_scanned": 180,
+      "marker_hex": "474154452d52332d42595445532d6c696e6b00ff",
+      "matches": {},
+      "passed": true
+    },
+    {
+      "fixture": "new-nested",
+      "command": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+        "build",
+        "--root",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+        "--force"
+      ],
+      "exit": 1,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-nested.log",
+      "diagnostic": [
+        "[ATTACHMENT_PROTECTED_SOURCE] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md actual=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/group/chapter/index.md fix=move the protected bundle outside the public bundle"
+      ],
+      "files_scanned": 180,
+      "marker_hex": "474154452d52332d42595445532d6e657374656400ff",
+      "matches": {},
+      "passed": true
+    },
+    {
+      "fixture": "new-valid",
+      "command": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+        "build",
+        "--root",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+        "--force"
+      ],
+      "exit": 0,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-valid.log",
+      "diagnostic": [
+        "18:07:52 [suntory-theme] suntory-theme: attachments published=5 deduplicated=0 bundles=3"
+      ],
+      "files_scanned": 213,
+      "marker_hex": "474154452d52332d42595445532d76616c696400ff",
+      "matches": {
+        "posts/separate-route/note.bin": "474154452d52332d42595445532d76616c696400ff4e",
+        "posts/open-route/self.bin": "474154452d52332d42595445532d76616c696400ff53",
+        "posts/open-route/alias.bin": "474154452d52332d42595445532d76616c696400ff42",
+        "posts/open-route/art/plates/a.bin": "474154452d52332d42595445532d76616c696400ff41",
+        "posts/shared-route/sub/fig.bin": "474154452d52332d42595445532d76616c696400ff42"
+      },
+      "passed": true
+    },
+    {
+      "fixture": "new-external",
+      "command": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+        "build",
+        "--root",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+        "--force"
+      ],
+      "exit": 1,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-external.log",
+      "diagnostic": [
+        "[ATTACHMENT_SYMLINK_ESCAPE] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md path=open-route/alias.bin expected=realpath inside the content root actual=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/outside.bin fix=remove the escaping symlink; external data is never copied"
+      ],
+      "files_scanned": 180,
+      "marker_hex": "474154452d52332d42595445532d65787465726e616c00ff",
+      "matches": {},
+      "passed": true
+    },
+    {
+      "fixture": "new-lexical",
+      "command": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+        "build",
+        "--root",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+        "--force"
+      ],
+      "exit": 1,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-lexical.log",
+      "diagnostic": [
+        "[ATTACHMENT_ENCODED_ESCAPE] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md path=open-route/%2e%2e%2fproof.bin expected=contained relative attachment path actual=escaping reference fix=keep attachments inside the bundle; traversal, absolute paths and percent-encoded escapes fail closed"
+      ],
+      "files_scanned": 180,
+      "marker_hex": "474154452d52332d42595445532d6c65786963616c00ff",
+      "matches": {},
+      "passed": true
+    },
+    {
+      "fixture": "new-collision",
+      "command": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+        "build",
+        "--root",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+        "--force"
+      ],
+      "exit": 1,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-collision.log",
+      "diagnostic": [
+        "[ATTACHMENT_COLLISION] destination=posts/open-route/one.bin sources=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/One.bin, /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/one.bin expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)"
+      ],
+      "files_scanned": 180,
+      "marker_hex": "474154452d52332d42595445532d636f6c6c6973696f6e00ff",
+      "matches": {},
+      "passed": true
+    },
+    {
+      "fixture": "new-missing",
+      "command": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+        "build",
+        "--root",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+        "--force"
+      ],
+      "exit": 1,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-missing.log",
+      "diagnostic": [
+        "[ATTACHMENT_MISSING] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md path=open-route/lost.bin expected=resolvable attachment file actual=dangling symlink fix=commit the attachment or remove the reference"
+      ],
+      "files_scanned": 180,
+      "marker_hex": "474154452d52332d42595445532d6d697373696e6700ff",
+      "matches": {},
+      "passed": true
+    },
+    {
+      "fixture": "new-draftlink",
+      "command": [
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro",
+        "build",
+        "--root",
+        "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm",
+        "--force"
+      ],
+      "exit": 1,
+      "log": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-draftlink.log",
+      "diagnostic": [
+        "[ATTACHMENT_PROTECTED_SOURCE] source=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/orchard/index.md path=open-route/alias.bin actual=/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/content/posts/vault/sub/fig.bin fix=remove the reference to the protected bundle"
+      ],
+      "files_scanned": 180,
+      "marker_hex": "474154452d52332d42595445532d64726166746c696e6b00ff",
+      "matches": {},
+      "passed": true
+    }
+  ],
+  "findings": [
+    "P-04 FIXED. The only parent lock delta is the direct @iconify/utils importer deletion. Baseline package resolutions and snapshots match. The strict consumer has no direct theme resolution and astro-icon resolves 3.1.8 transitively. Repository resolution stays 3.1.7.",
+    "P-12 FIXED. Parent d50d7d1 copied posts/qd/clip.bin and posts/qp/clip.bin while hiding their pages. Candidate scanned 196 files per consumer with no marker. The broader valid matrix published only the five public controls. F-29 and F-30 remain fixed. Protected sources gave ATTACHMENT_PROTECTED_SOURCE and an outside link gave ATTACHMENT_SYMLINK_ESCAPE with zero matching bytes.",
+    "P-13 FIXED. The parent warned then failed rendering About. Both new installs emitted CONTENT_ROOT_EMPTY and completed. Missing roots gave CONTENT_ROOT_MISSING unless explicitly allowed."
+  ],
+  "limitations": [
+    "Linux with Node 24.22.3, npm 11.19.1, consumer pnpm 10.34.9 and repository pnpm 12.23.0. Existing build tools were linked into scratch exports and copied for repository regression. The consumer installs were isolated. No disk-blocked checks.",
+    "devbox-install used npm ci and pnpm install --frozen-lockfile with local file dependencies and lock inputs adapted from the prior scratch fixtures. No dependency trees or outputs were reused for consumers. The npm @astrojs/mdx 8.2.0 peer warning for Astro 7.4.14 occurred on both revisions. No peer override flag. Both built.",
+    "The first Cloudflare fixture lacked four optional platform records under Wrangler. The successful retry used fresh official registry metadata for the same versions. A failed metadata lookup during diagnosis used the environment default mirror. No successful install relied on that retry. The first bundled-copy control retained the adapter as a development dependency and npm omitted the copy. The corrected negative fixture put it in runtime and bundled fields only, and the audit rejected both 381-file bad inventories.",
+    "The predecessor is the candidate repacked as 6.16.99. A stale synthetic lock version caused pnpm to reject the first rollback. After matching the version to the predecessor, the full cycle passed with strict store checks. No real published predecessor, deployment or integrated revision was tested.",
+    "The preliminary Contractor red.final also failed on absent dist. Checked log digests, prepack and red.confirm. The preliminary green lock incorrectly included a direct 3.1.8 edge. Verified its removal in strict and independently ran selective hoisting exclusion. Neither preliminary run was counted as passing evidence."
+  ],
+  "predicates": [
+    {
+      "id": "P-01",
+      "name": "Membership",
+      "source": "Frozen contract §5 P-01",
+      "fixture": "Clean candidate archive and npm pack with prepack",
+      "observation": "301 files match dry run and both installs. Built entries, declarations, schema, components, CSS and metadata present.",
+      "negative_control": "Injected starter, gallery, docs, scripts, .env, spec and development README excluded. Missing integration and forbidden paths refused.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "artifacts",
+          "command": "bash start.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/artifacts.log",
+          "sha256": "d337104ab3709bd3afb2e479761f07b7c6591342fb501a1d7f2079dfc9fcce72"
+        },
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        },
+        {
+          "check": "green",
+          "command": "cd source; node --import tsx --test scripts/{attachment-containment,config-schema,package-boundary}.test.mjs",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/green.log",
+          "sha256": "bf2412c5e145272d5660985399719f7a526a1b17938c897e7cac84bb3adb8b34"
+        },
+        {
+          "check": "verify",
+          "command": "python3 verify.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/verify.log",
+          "sha256": "38c22484561e166a67d33c6d55c098fd0b77a39367edd7ebd211413ccc9b9608"
+        }
+      ]
+    },
+    {
+      "id": "P-02",
+      "name": "Exports",
+      "source": "Frozen contract §5 P-02",
+      "fixture": "Installed ESM imports, CLI and Astro page",
+      "observation": "Exact nine keys. Both managers resolve all. Starter evaluates integration and collections. Page uses config, projection, layout, footer and CSS.",
+      "negative_control": "Deep and both legacy imports failed with ERR_PACKAGE_PATH_NOT_EXPORTED.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        },
+        {
+          "check": "controls",
+          "command": "python3 controls.py \"$S\"",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/controls.log",
+          "sha256": "ae2fb5ea020fdace73c3e38c429d1471e815dd3d439b8642967708e3cacfe8ac"
+        },
+        {
+          "check": "packed-positive",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-positive.log",
+          "sha256": "2a0b3c63583c9268607fc8c3592b8edb5f41808f1107e78e16409723ca569921"
+        },
+        {
+          "check": "starter-deny",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via final-controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/starter-deny.log",
+          "sha256": "c56ba745ffe7204521c949d2408bec2954caad13765e61da913559b5d7c0acea"
+        }
+      ]
+    },
+    {
+      "id": "P-03",
+      "name": "Install scripts",
+      "source": "Frozen contract §5 P-03",
+      "fixture": "Packed manifest and observable installs",
+      "observation": "No theme preinstall, install, postinstall or prepare hook. Only producer prepack generates the package.",
+      "negative_control": "Postinstall marker rejected in disposable manifest.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "npm",
+          "command": "bash install.sh npm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm.log",
+          "sha256": "27ada7e6c2294fc785f34e01a9aa6a0b85a35ee5cfc0c89278982cc5fcdbedb3"
+        },
+        {
+          "check": "pnpm",
+          "command": "bash install.sh pnpm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm.log",
+          "sha256": "26e7a92e576fdf2066ed6718913538c08446857341ff3747b373d4c5ddb6ee98"
+        },
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        },
+        {
+          "check": "bad-fixtures",
+          "command": "node negative.mjs",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/bad-fixtures.log",
+          "sha256": "7bdfd22a6d47da2321b4af0cabd6f15515401eb286605f4618f865f9e7e9da20"
+        }
+      ]
+    },
+    {
+      "id": "P-04",
+      "name": "Dependencies and adapter",
+      "source": "Frozen contract §5 P-04",
+      "fixture": "§3.3, isolated pnpm, optional checker and consumer Cloudflare",
+      "observation": "Only direct icon utility edge removed. Selective hoisting exclusion prevents theme resolution while astro-icon resolves it. YAML used. Peers correct. Adapter absent. Consumer static and server builds passed.",
+      "negative_control": "All six fields refused. Bundled and vendored inventories rejected. Absent checker reported required packages on declining installation, exit 1.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "lock",
+          "command": "cd \"$R\"; git diff \"$O\" \"$H\" -- package.json pnpm-lock.yaml; node \"$S/lock-audit.mjs\"; node scripts/verify-workspace-binding.mjs --worktree \"$R\"",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/lock.log",
+          "sha256": "fbb6fdc386d6355439a037bd2f1fdbf65410475838020eff47a4fefbf8b95eca"
+        },
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        },
+        {
+          "check": "strict",
+          "command": "cd pnpm; sed -n \"/^node --input/,/^JS$/p\" ../../gate-r2/selective.sh | bash -e; grep -n \"@iconify/utils\" pnpm-lock.yaml",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/strict.log",
+          "sha256": "d97b0b464597472346defb97b1e83868adeca46bd264e494ee8a11c961dae04a"
+        },
+        {
+          "check": "verify",
+          "command": "python3 verify.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/verify.log",
+          "sha256": "38c22484561e166a67d33c6d55c098fd0b77a39367edd7ebd211413ccc9b9608"
+        },
+        {
+          "check": "optional",
+          "command": "cd npm; test ! -e node_modules/@astrojs/check; printf \"n\\n\" | node_modules/.bin/astro check",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/optional.log",
+          "sha256": "696786a02b414c09a302a7efcb1fcc1f4f64bc0c785afa29f0e5ffea24d26f74"
+        },
+        {
+          "check": "bad-fixtures",
+          "command": "node negative.mjs",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/bad-fixtures.log",
+          "sha256": "7bdfd22a6d47da2321b4af0cabd6f15515401eb286605f4618f865f9e7e9da20"
+        },
+        {
+          "check": "adapterRegistry",
+          "command": "node platform.mjs; npm_config_prefer_offline=true npm_config_audit=false npm_config_registry=https://registry.npmjs.org devbox-install install adapter --backend npm; cd adapter; npm run build",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/adapterRegistry.log",
+          "sha256": "f5e611830619dbbcc0a7c6e3128f02877cc4cc6be06ce6194d775738ad807eec"
+        },
+        {
+          "check": "adapter-server",
+          "command": "bash adapter-server.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/adapter-server.log",
+          "sha256": "cc5ff700329886dee11d60483d40f07b1bdbda659d50fbe122887e36b05cb0fb"
+        },
+        {
+          "check": "red",
+          "command": "cd original; cp ../source/scripts/{attachment-containment,config-schema,package-boundary}.test.mjs scripts/; node --import tsx --test scripts/{attachment-containment,config-schema,package-boundary}.test.mjs",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/red.log",
+          "sha256": "c5a20f8bab5764aed6c044bbc622698ac9b1a0723b29c5b08e6d8a3be6b08cc9"
+        },
+        {
+          "check": "green",
+          "command": "cd source; node --import tsx --test scripts/{attachment-containment,config-schema,package-boundary}.test.mjs",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/green.log",
+          "sha256": "bf2412c5e145272d5660985399719f7a526a1b17938c897e7cac84bb3adb8b34"
+        },
+        {
+          "check": "pnpm",
+          "command": "bash install.sh pnpm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm.log",
+          "sha256": "26e7a92e576fdf2066ed6718913538c08446857341ff3747b373d4c5ddb6ee98"
+        }
+      ]
+    },
+    {
+      "id": "P-05",
+      "name": "npm consumer",
+      "source": "Frozen contract §5 P-05",
+      "fixture": "Fresh starter with local tarball via devbox-install npm",
+      "observation": "No adapter or prior output. Built 20 pages from all 301 verified files.",
+      "negative_control": "External source link and modified installed bytes refused. ",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "npm",
+          "command": "bash install.sh npm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm.log",
+          "sha256": "27ada7e6c2294fc785f34e01a9aa6a0b85a35ee5cfc0c89278982cc5fcdbedb3"
+        },
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        },
+        {
+          "check": "verify",
+          "command": "python3 verify.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/verify.log",
+          "sha256": "38c22484561e166a67d33c6d55c098fd0b77a39367edd7ebd211413ccc9b9608"
+        }
+      ]
+    },
+    {
+      "id": "P-06",
+      "name": "pnpm consumer",
+      "source": "Frozen contract §5 P-06",
+      "fixture": "Fresh starter with local tarball via devbox-install pnpm",
+      "observation": "No adapter or prior output. Built 20 pages from all 301 verified files.",
+      "negative_control": "External source link and modified installed bytes refused. ",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "pnpm",
+          "command": "bash install.sh pnpm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm.log",
+          "sha256": "26e7a92e576fdf2066ed6718913538c08446857341ff3747b373d4c5ddb6ee98"
+        },
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        },
+        {
+          "check": "verify",
+          "command": "python3 verify.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/verify.log",
+          "sha256": "38c22484561e166a67d33c6d55c098fd0b77a39367edd7ebd211413ccc9b9608"
+        }
+      ]
+    },
+    {
+      "id": "P-07",
+      "name": "Starter",
+      "source": "Frozen contract §5 P-07",
+      "fixture": "In-repo starter copied to isolated sites",
+      "observation": "Uses declared exports only. README covers consumer installation and configuration of Cloudflare. Static default and server control built.",
+      "negative_control": "Deep config import failed. Edited installed entry failed identity check.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "npm",
+          "command": "bash install.sh npm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm.log",
+          "sha256": "27ada7e6c2294fc785f34e01a9aa6a0b85a35ee5cfc0c89278982cc5fcdbedb3"
+        },
+        {
+          "check": "pnpm",
+          "command": "bash install.sh pnpm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm.log",
+          "sha256": "26e7a92e576fdf2066ed6718913538c08446857341ff3747b373d4c5ddb6ee98"
+        },
+        {
+          "check": "adapterRegistry",
+          "command": "node platform.mjs; npm_config_prefer_offline=true npm_config_audit=false npm_config_registry=https://registry.npmjs.org devbox-install install adapter --backend npm; cd adapter; npm run build",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/adapterRegistry.log",
+          "sha256": "f5e611830619dbbcc0a7c6e3128f02877cc4cc6be06ce6194d775738ad807eec"
+        },
+        {
+          "check": "adapter-server",
+          "command": "bash adapter-server.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/adapter-server.log",
+          "sha256": "cc5ff700329886dee11d60483d40f07b1bdbda659d50fbe122887e36b05cb0fb"
+        },
+        {
+          "check": "starter-deny",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via final-controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/starter-deny.log",
+          "sha256": "c56ba745ffe7204521c949d2408bec2954caad13765e61da913559b5d7c0acea"
+        },
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        }
+      ]
+    },
+    {
+      "id": "P-08",
+      "name": "Author data",
+      "source": "Frozen contract §5 P-08",
+      "fixture": "§3.5 six author paths",
+      "observation": "Nine files and Git status preserved in both consumers.",
+      "negative_control": "ATTACHMENT_OUTPUT_COLLISION rejected index.html overwrite and retained generated page.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "npm-upgrade",
+          "command": "python3 upgrade.py \"$S\" npm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-upgrade.log",
+          "sha256": "6391609d94341648c5a542a2a50aa1e79e9e083b5adda348d56b5af111585b77"
+        },
+        {
+          "check": "pnpm-cycle",
+          "command": "python3 upgrade.py \"$S\" pnpm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-cycle.log",
+          "sha256": "8fdfb44c10245fe448c6a030abf0f8909c12e5ff59fd08e69ccbd6657577be5e"
+        },
+        {
+          "check": "close",
+          "command": "bash close.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/close.log",
+          "sha256": "8c908b0196785f167b2af46ef21b4a9bb713e25e214305c34902a27222dcb78d"
+        },
+        {
+          "check": "controls",
+          "command": "python3 controls.py \"$S\"",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/controls.log",
+          "sha256": "ae2fb5ea020fdace73c3e38c429d1471e815dd3d439b8642967708e3cacfe8ac"
+        },
+        {
+          "check": "packed-attachment-collision",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-attachment-collision.log",
+          "sha256": "8ea34904e9b04344dbfcfe0014b8b8effbf961e74ec15d56e6d2a8a495737d1b"
+        }
+      ]
+    },
+    {
+      "id": "P-09",
+      "name": "Upgrade and rollback",
+      "source": "Frozen contract §5 P-09",
+      "fixture": "Synthetic 6.16.99 to 6.17.0 and back",
+      "observation": "Six equal SHA-256 snapshots. 6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+      "negative_control": "Both detected a deliberate data file mutation.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "previous",
+          "command": "bash previous.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/previous.log",
+          "sha256": "6355b3c58e06228cf7b458da3cb8e8cae1d87fb4f5ce01e4b6594301388f49e8"
+        },
+        {
+          "check": "npm-upgrade",
+          "command": "python3 upgrade.py \"$S\" npm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-upgrade.log",
+          "sha256": "6391609d94341648c5a542a2a50aa1e79e9e083b5adda348d56b5af111585b77"
+        },
+        {
+          "check": "pnpm-cycle",
+          "command": "python3 upgrade.py \"$S\" pnpm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-cycle.log",
+          "sha256": "8fdfb44c10245fe448c6a030abf0f8909c12e5ff59fd08e69ccbd6657577be5e"
+        },
+        {
+          "check": "close",
+          "command": "bash close.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/close.log",
+          "sha256": "8c908b0196785f167b2af46ef21b4a9bb713e25e214305c34902a27222dcb78d"
+        }
+      ]
+    },
+    {
+      "id": "P-10",
+      "name": "Root resolution",
+      "source": "Frozen contract §5 P-10",
+      "fixture": "Unrelated cwd with invalid decoy and explicit --root",
+      "observation": "Real title rendered. Decoy absent across output.",
+      "negative_control": "Unknown key in actual site config failed.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "npm",
+          "command": "bash install.sh npm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm.log",
+          "sha256": "27ada7e6c2294fc785f34e01a9aa6a0b85a35ee5cfc0c89278982cc5fcdbedb3"
+        },
+        {
+          "check": "pnpm",
+          "command": "bash install.sh pnpm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm.log",
+          "sha256": "26e7a92e576fdf2066ed6718913538c08446857341ff3747b373d4c5ddb6ee98"
+        },
+        {
+          "check": "final-controls",
+          "command": "python3 final-controls.py \"$S\"",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/final-controls.log",
+          "sha256": "336fd5ac2c8fbe63979dd372f8e4161cd5a7df31cf931fb3d93f17d79b487eba"
+        },
+        {
+          "check": "decoy-real",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via final-controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/decoy-real.log",
+          "sha256": "483706cf58dd077f2a2bb75234e23cdcc08164bfd0fdc7063b854c21b58a9614"
+        },
+        {
+          "check": "packed-config-unknown",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-config-unknown.log",
+          "sha256": "315545856ffa0ef8d87f46ef1cf0643bfda836a424751a604fc1607320a73168"
+        }
+      ]
+    },
+    {
+      "id": "P-11",
+      "name": "Base path",
+      "source": "Frozen contract §5 P-11",
+      "fixture": "BASE_URL=/blog/",
+      "observation": "Robots, RSS, Atom, sitemap, discovery and Pagefind passed. Chromium returned /blog/posts/hello/ for Welcome.",
+      "negative_control": "Root-locked sitemap mutation rejected twice.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        },
+        {
+          "check": "rebuilt",
+          "command": "BASE_URL=/blog/ npm/node_modules/.bin/astro build --root \"$S/npm\" --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/rebuilt.log",
+          "sha256": "d771f49c2424a300b7a3509f15550544aecc4278dd82f38ea06dc4f4d6c3d22f"
+        },
+        {
+          "check": "browser",
+          "command": "bash browser.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/browser.log",
+          "sha256": "44a3ff180c07b2b615008f2d3456ee9549bc1ef10e3c65d9118b526836fd3975"
+        }
+      ]
+    },
+    {
+      "id": "P-12",
+      "name": "Visibility and containment",
+      "source": "Frozen contract §5 P-12",
+      "fixture": "E3–E5 packed posts, routes, client graph and attachment markers",
+      "observation": "Quoted flags suppressed both pages and attachments in both managers. Boolean false, aliases, tags, flow and regular posts published. Exact public and nested byte paths verified.",
+      "negative_control": "Parent leaked both markers. Candidate denied protected links and nested sources, external escapes, collisions, legacy password, gallery and client config. Invalid string and duplicate keys failed with no bytes.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "red",
+          "command": "cd original; cp ../source/scripts/{attachment-containment,config-schema,package-boundary}.test.mjs scripts/; node --import tsx --test scripts/{attachment-containment,config-schema,package-boundary}.test.mjs",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/red.log",
+          "sha256": "c5a20f8bab5764aed6c044bbc622698ac9b1a0723b29c5b08e6d8a3be6b08cc9"
+        },
+        {
+          "check": "green",
+          "command": "cd source; node --import tsx --test scripts/{attachment-containment,config-schema,package-boundary}.test.mjs",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/green.log",
+          "sha256": "bf2412c5e145272d5660985399719f7a526a1b17938c897e7cac84bb3adb8b34"
+        },
+        {
+          "check": "direct",
+          "command": "node --import \"$R/node_modules/tsx/dist/loader.mjs\" direct.mjs",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/direct.log",
+          "sha256": "04633219b2f8d0fecc0bb691496923bea4a6c1facc4f0c2bc2ee55dc267e8f71"
+        },
+        {
+          "check": "security",
+          "command": "git clone --local -q --no-checkout \"$R\" regression; cd regression; git checkout --detach \"$H\"; ln -s \"$R/node_modules\" .; node --import tsx --test scripts/security-regressions.test.mjs",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/security.log",
+          "sha256": "9605902912b29ea8119489f2aa85244af0eb5a9ce9ac7ab59b45c785971efc5c"
+        },
+        {
+          "check": "controls",
+          "command": "python3 controls.py \"$S\"",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/controls.log",
+          "sha256": "ae2fb5ea020fdace73c3e38c429d1471e815dd3d439b8642967708e3cacfe8ac"
+        },
+        {
+          "check": "packed-positive",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-positive.log",
+          "sha256": "2a0b3c63583c9268607fc8c3592b8edb5f41808f1107e78e16409723ca569921"
+        },
+        {
+          "check": "packed-gallery",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-gallery.log",
+          "sha256": "c49b3d13c13d3d5978fc28e7ab9ad03e2b9d29cdedbd16d7a03bf0e0123a1bff"
+        },
+        {
+          "check": "packed-legacy-password",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-legacy-password.log",
+          "sha256": "72beae5ea27aae5f499197cd608536c0913d22d8d88da3dd4eefa1263f7ed24a"
+        },
+        {
+          "check": "client-config",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via more.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/client-config.log",
+          "sha256": "2e1388a117cbe695cfe04f876b6de5a4eb318703f2aa9bcb7dd1ee2cf65aee57"
+        },
+        {
+          "check": "matrix-oldsite",
+          "command": "python3 matrix.py oldsite",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/matrix-oldsite.log",
+          "sha256": "278db22ee8a91be71663f8ea8d541e712f3c0ea1796219f8bb88ddd5110869c0"
+        },
+        {
+          "check": "oldsite-qd",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite-qd.log",
+          "sha256": "185f1881d02ccbf7e57762a3dce798cf1e82a6eb4a86728235c1fac9fedb5201"
+        },
+        {
+          "check": "matrix-npm",
+          "command": "python3 matrix.py npm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/matrix-npm.log",
+          "sha256": "b41995ced7aa2e815759c8d09a4b1e4274fbe7bae3b169bf62acc2af713d590a"
+        },
+        {
+          "check": "matrix-pnpm",
+          "command": "python3 matrix.py pnpm",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/matrix-pnpm.log",
+          "sha256": "47f6caa3e20d21748357b250e351782c20b38e55f5a93550a34baef406fc078a"
+        },
+        {
+          "check": "npm-qd",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-qd.log",
+          "sha256": "6e8dc71610a6d693a73b907a0a489646d7d666767483b4f262347b7139f66adf"
+        },
+        {
+          "check": "pnpm-qd",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-qd.log",
+          "sha256": "046611bd232c67c3e04c534a842e79c303f4fbb73b2e129d57fbb4ddf4e883cd"
+        },
+        {
+          "check": "npm-space",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-space.log",
+          "sha256": "6947dc6f344d33d993f169bb1fae5c1f1652806ef6955e6de9b6a1469600141f"
+        },
+        {
+          "check": "pnpm-space",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-space.log",
+          "sha256": "a26d41de78dc89fad28e4e8ce040fc119030e1dfed52343b11ac52761ddaafaa"
+        },
+        {
+          "check": "npm-string",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-string.log",
+          "sha256": "91c26b7117eaacd6c396a2b98515d5674615c270e94e17c0595fe69bc9c921c3"
+        },
+        {
+          "check": "pnpm-string",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-string.log",
+          "sha256": "21d14e6e61c5e1173c4c4aa3468b246447d7d8ab52a7a6d0af17208b4fc41db6"
+        },
+        {
+          "check": "npm-dupe",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-dupe.log",
+          "sha256": "45744c137f9599ca2661e9ec18b93d60128d48f528870d3684c18e318da60bc0"
+        },
+        {
+          "check": "pnpm-dupe",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-dupe.log",
+          "sha256": "12dc68b4c4977e9ed982740c82b38e971ae2818de8776fa86fa0e528072e5c8f"
+        },
+        {
+          "check": "containment",
+          "command": "python3 publication.py new",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/containment.log",
+          "sha256": "0b6ac9ba4de291f9e274a7ba6d9b64287167191875e8eac9b0cd42376c8eeab6"
+        },
+        {
+          "check": "new-link",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-link.log",
+          "sha256": "3740f67abcc0831edc0f01a00418be0926ad523b7bbe542b530d692130004509"
+        },
+        {
+          "check": "new-nested",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-nested.log",
+          "sha256": "6151d384b583f1cf77de0066ef5bf93e67fa66c21b15070f7d77a817ab42da84"
+        },
+        {
+          "check": "new-valid",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-valid.log",
+          "sha256": "66176a786547efbfbba76486ca1cade2633b938c6ed71f5cdf00259defeb72f6"
+        },
+        {
+          "check": "new-external",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-external.log",
+          "sha256": "1afee72040b87d1c83152620247cf6a74fa563377008dc4c2a638d82058997d5"
+        },
+        {
+          "check": "new-lexical",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-lexical.log",
+          "sha256": "c98bfd4746720f5c78c3c7f14e13ce761413885dbbd737771e3e4f983813f2b6"
+        },
+        {
+          "check": "new-collision",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-collision.log",
+          "sha256": "2b207c20e8b164a4947233d2b17cfa292dc072825c2236379e26e110eeb46026"
+        },
+        {
+          "check": "new-missing",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-missing.log",
+          "sha256": "8d3bf647e33c27388fad9d2c27a62b4fc35ed625e077b1fb5773dede10096411"
+        },
+        {
+          "check": "new-draftlink",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-draftlink.log",
+          "sha256": "c2ea4164c5b1fe6b12e3420e27699b75da83164c5d2c07fb30244c88a94ed1de"
+        },
+        {
+          "check": "same",
+          "command": "python3 same.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/same.log",
+          "sha256": "c851c1f9d260eed5d6489e191f32dd03ad9acce2067ed152e4beda5741f32422"
+        },
+        {
+          "check": "npm-same",
+          "command": "BASE_URL=/blog/ npm/node_modules/.bin/astro build --root \"$S/npm\" --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-same.log",
+          "sha256": "fbb7e98b189ad977da1f136445c0bdd4b63ca154b025d71e7e2684eb56c21d70"
+        },
+        {
+          "check": "pnpm-same",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-same.log",
+          "sha256": "472d9a97b2b80fcdfa883e8662976ed102b3346e467ab79273aaafbc42dcb084"
+        },
+        {
+          "check": "packed-attachment-escape",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via containment-schema.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-attachment-escape.log",
+          "sha256": "1f44ff009cc1780797bff42bbd99f4e54137dd2c804db6b0ef1755ef2cad2b22"
+        },
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        }
+      ]
+    },
+    {
+      "id": "P-13",
+      "name": "Diagnostics",
+      "source": "Frozen contract §5 P-13",
+      "fixture": "§3.6 and OD-PKG-05 through installed builds",
+      "observation": "Existing empty root warns and succeeds. Missing with opt-in succeeds. Nonempty builds unchanged. Aliases warn. legacyComments warns with removal step and no config change for three values.",
+      "negative_control": "Missing root without opt-in, unknown config or frontmatter, absent schema, missing asset, duplicate slug and feed conflicts rejected. Both source paths named. Identity codes 2 and 5, Astro process exit 1.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "packed-unit",
+          "command": "node --import \"$R/node_modules/tsx/dist/loader.mjs\" --test feed.test.mjs npm/config.test.mjs; cd \"$R\"; node \"$S/config-tdd.mjs\" \"$S\"",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-unit.log",
+          "sha256": "83c875d456df05e9e421bab037a71141e963c275e0e59be305c62b994b4d16c3"
+        },
+        {
+          "check": "controls",
+          "command": "python3 controls.py \"$S\"",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/controls.log",
+          "sha256": "ae2fb5ea020fdace73c3e38c429d1471e815dd3d439b8642967708e3cacfe8ac"
+        },
+        {
+          "check": "packed-unknown-frontmatter",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-unknown-frontmatter.log",
+          "sha256": "df23f9e9c0a49c1a5ec25b47ff62a0c7bb4c649d323cbf779b03b5573731eb7b"
+        },
+        {
+          "check": "packed-duplicate-route",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-duplicate-route.log",
+          "sha256": "81267a5df1c7de3e21490d8088e1fc9cfc3c873682a6c073e3e75810a4cf5e68"
+        },
+        {
+          "check": "packed-duplicate-feed-id",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-duplicate-feed-id.log",
+          "sha256": "1c329999b9d0df3fc392465e3c6343d6f05ff30fb87d01f8430b9627f26b2f59"
+        },
+        {
+          "check": "decoded",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via more.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/decoded.log",
+          "sha256": "5ec18ee435fb81ca3ead488e7d5b305e5051ce67a778fed8c1daefe1cec50eb5"
+        },
+        {
+          "check": "packed-declared-id-missing",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-declared-id-missing.log",
+          "sha256": "205e308331b11b4347767666eea722dc8ced69d1cea6369b089efd10a20d4ba7"
+        },
+        {
+          "check": "packed-attachment-missing",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-attachment-missing.log",
+          "sha256": "db42bfd02e8c9fd79cce9f0131bf06758d8f77289f75908be2ab0bcfb01472fb"
+        },
+        {
+          "check": "packed-schema-missing",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via containment-schema.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-schema-missing.log",
+          "sha256": "1d9b1cca5bd9cfbc5388476ebb69c55248956ec22d7d390a1909ffd958032475"
+        },
+        {
+          "check": "packed-config-missing",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-config-missing.log",
+          "sha256": "58412e8c23a512329ca74b29f839a91485659862eb609df8c22bdcf08029c13e"
+        },
+        {
+          "check": "default-config",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via final-controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/default-config.log",
+          "sha256": "e243703f99c1d19baf4ef4d1c4fe1109aaf4a797c0d8995879e724cfe6f9704d"
+        },
+        {
+          "check": "packed-config-unknown",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-config-unknown.log",
+          "sha256": "315545856ffa0ef8d87f46ef1cf0643bfda836a424751a604fc1607320a73168"
+        },
+        {
+          "check": "packed-config-removed",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-config-removed.log",
+          "sha256": "f160733ba3160d827a285f32d3f32ca7c8e0a1b44d0d6de1a8e7213720ac7ceb"
+        },
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        },
+        {
+          "check": "alias",
+          "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via more.py",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/alias.log",
+          "sha256": "94500b9ec6ac91893bc29612424ab54ba6e1f3db81386515b9772f367eef665f"
+        },
+        {
+          "check": "oldsite-empty",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite-empty.log",
+          "sha256": "426582ce9c6f1b048a6be9db251c9aa2601f997d8d3b2144e074fd39524a5b70"
+        },
+        {
+          "check": "npm-empty",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-empty.log",
+          "sha256": "b199dfbdd0b67580603efc7f558e374fa5a4dec7c303732ff1a31de2d206afdd"
+        },
+        {
+          "check": "pnpm-empty",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-empty.log",
+          "sha256": "db348d4ac19297069193d80a3f8d8dcff5cac87e63054f451393a48e558b10be"
+        },
+        {
+          "check": "npm-missing",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-missing.log",
+          "sha256": "4e3a4a7eea04c1886874cc557ea95346816cd6f38c45cebf0d2fb8fc2e827044"
+        },
+        {
+          "check": "pnpm-missing",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 1,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-missing.log",
+          "sha256": "432622b68f5a350fa27925f9a26c4f30252d3343fb17f530b391db684d7e981a"
+        },
+        {
+          "check": "npm-allowed",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-allowed.log",
+          "sha256": "edb412a6e04f8b8583c3be1dd4b7e00a83059ad5abdd3d27aec36ab09716e793"
+        },
+        {
+          "check": "pnpm-allowed",
+          "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-allowed.log",
+          "sha256": "eee6698fba0833e17a669aec9d0e5c7eb76b6524ecb6cb4dd5aba241ac77ccd6"
+        }
+      ]
+    },
+    {
+      "id": "P-14",
+      "name": "Provenance",
+      "source": "Frozen contract §5 P-14",
+      "fixture": "Extracted src/assets and applicable ledger rows",
+      "observation": "Repository provenance script verified 15 assets. Other inventory checked for media.",
+      "negative_control": "Unlicensed SVG rejected with missing provenance entry, exit 1.",
+      "gate_result": "PASS",
+      "executions": [
+        {
+          "check": "audit",
+          "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+          "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+          "exit_code": 0,
+          "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+          "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+        }
+      ]
+    }
+  ],
+  "unexecuted_mandatory_predicates": [],
+  "required_ci": [
+    {
+      "app": 15368,
+      "conclusion": "success",
+      "head_sha": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+      "html_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48960873144/job/150589528922",
+      "name": "quality",
+      "status": "completed"
+    },
+    {
+      "app": 15368,
+      "conclusion": "success",
+      "head_sha": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+      "html_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48960873209/job/150589529447",
+      "name": "Astro Check for Node.js 22",
+      "status": "completed"
+    },
+    {
+      "app": 15368,
+      "conclusion": "success",
+      "head_sha": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+      "html_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48960873209/job/150589529358",
+      "name": "Astro Check for Node.js 24",
+      "status": "completed"
+    },
+    {
+      "app": 15368,
+      "conclusion": "success",
+      "head_sha": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+      "html_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48960873209/job/150589529161",
+      "name": "Astro Build for Node.js 22",
+      "status": "completed"
+    },
+    {
+      "app": 15368,
+      "conclusion": "success",
+      "head_sha": "05396d44385501714beb5bfa99c4a67bb0a6e6a6",
+      "html_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/48960873209/job/150589529361",
+      "name": "Astro Build for Node.js 24",
+      "status": "completed"
+    }
+  ],
+  "ci_evidence": [
+    "latest/rules.json",
+    "latest/pr.json",
+    "latest/checks.json",
+    "latest/required.log",
+    "close.log"
+  ],
+  "prior_review": {
+    "provenance": "Historical records unchanged, no prior verdict inherited. F-18 alias and tag cases now publish correctly.",
+    "dispositions": {
+      "F-01": "NON_SUBSTANTIVE",
+      "F-02": "CONFIRMED_NONBLOCKING",
+      "F-03": "CONFIRMED_NONBLOCKING",
+      "F-04": "NON_SUBSTANTIVE",
+      "F-05": "CONFIRMED_NONBLOCKING",
+      "F-06": "CONFIRMED_NONBLOCKING",
+      "F-07": "CONFIRMED_NONBLOCKING",
+      "F-08": "CONFIRMED_NONBLOCKING",
+      "F-09": "CONFIRMED_NONBLOCKING",
+      "F-10": "REFUTED",
+      "F-11": "UNVERIFIABLE",
+      "F-12": "CONFIRMED_NONBLOCKING",
+      "F-13": "CONFIRMED_NONBLOCKING",
+      "F-14": "CONFIRMED_NONBLOCKING",
+      "F-15": "CONFIRMED_NONBLOCKING",
+      "F-16": "CONFIRMED_NONBLOCKING",
+      "F-17": "CONFIRMED_NONBLOCKING",
+      "F-18": "CONFIRMED_NONBLOCKING",
+      "F-19": "REFUTED",
+      "F-20": "UNVERIFIABLE",
+      "F-21": "REFUTED",
+      "F-22": "CONFIRMED_NONBLOCKING",
+      "F-23": "REFUTED",
+      "F-24": "CONFIRMED_NONBLOCKING",
+      "F-25": "CONFIRMED_NONBLOCKING",
+      "F-26": "CONFIRMED_NONBLOCKING",
+      "F-27": "CONFIRMED_NONBLOCKING",
+      "F-28": "CONFIRMED_NONBLOCKING",
+      "F-29": "FIXED",
+      "F-30": "FIXED",
+      "F-31": "CONFIRMED_NONBLOCKING",
+      "F-32": "UNVERIFIABLE",
+      "F-33": "UNVERIFIABLE",
+      "F-34": "CONFIRMED_NONBLOCKING",
+      "F-35": "CONFIRMED_NONBLOCKING"
+    }
+  },
+  "tdd": "Applied the three final test files to a prepacked parent export. Only YAML visibility, empty root and dependency classification failed, 42 of 45 passed. Candidate 45 of 45 passed, zero skipped. Packed comparisons and negative controls independently establish the observed behaviors.",
+  "evidence_root": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+  "supporting_files_sha256": {
+    "matrix.py": "82edd1845030733ee5133b1c573e38a9a9759e3e9bd3ebb23773ca3fd080cb4d",
+    "upgrade.py": "0dd9e3012b2f127d09bf5634d8a0c5d933d58fa2a03c7e92ce8fa4f3f39e27ed",
+    "more.py": "1b5f5947174cca5bb6d7b5f8061704809b93764e1f56aa9b91ac9ef57e8e206d",
+    "verify.py": "2c50445f886ce9feaddbd66b40239fa9037d79b2954fad89c464bfb9fc2ab48a",
+    "identity-controls.py": "d9207e50014f545b4c66f3f46130cf1578462f861a07a383ac51c8fea9ff812b",
+    "same.py": "baca479a591ee16da0531558c865144a2873a1a751403d31d3bb58628cebb4f6",
+    "lock-before.py": "e6c5ff189cb91365e85fce824397d3238dd20030156a979e1927a5b2afdd4dc0",
+    "swap.py": "d6e2e529da6d9edc83d594e61ff6f11ac5b6ff5f1ad358684b89e3b1500d62b5",
+    "controls.py": "2bb1c8cc960d5fe15f64e0a3d65aa967a803b491498f0c10a901d543a38f23eb",
+    "artifacts.py": "27f7aa09e069dd50c0d8d67d9e0ec29dfb8a739f624f151941bba11f98917334",
+    "publication.py": "30566808ead41cdb91a58431505cb85b6837bb67750d998a903939a85511073f",
+    "lock.py": "f000157ee5805a4fe10d2cb29ff6203ba713eb9e57b94bd6dfe7465465e8fec4",
+    "receipt.py": "32e84f2cf1a0832e63d05656aab04fb436c4d2471ec1e9577e058f1b7661111a",
+    "final-controls.py": "8f8a11fe9767cec23c5453eff7f8febd23c2da8e986ee1323e89b556cde81856",
+    "frozen-workflow.sh": "156b8ce04d934ebaf55a1e8efaedaeacd0d905b7b1f2c31f38c5b57fc28f9473",
+    "exports.sh": "e9c3a3b185af877028c13f6019343d5c2f60d1149d0460fbcbc6692eba30e92b",
+    "containment-schema.sh": "fae1fbe4bcf69b0a32ccf1d42c8652f5c2eafe9680077eee3fe525f9d9ce9083",
+    "ci.sh": "158f8f7952563ba4cba4ff0aba951c37affa9de315b0708b395341e08b89e682",
+    "frozen-tests.sh": "72797f87bee34d4f11fdbf339ab6dc47ca83f79b13b83e1402da64628b307d3f",
+    "previous.sh": "df45676567a8b0b9cf4d27af46d63bfe67ff8fd6afabd20629a89b078fc221e2",
+    "browser.sh": "8101d3d639595a5a7c769098f8e1c98d20b83d119ffe87d491436674471af8df",
+    "close.sh": "d26018fabd9227ab7a80f34056cd91915fa1268d549f9c2d14895b462b4360ce",
+    "install.sh": "ba3ffe004097670559fedbd3360c04535e3a3894c7fc60f81cc90846a7b25f18",
+    "adapter-server.sh": "a121c8f0e271b1bf0d898935cc9d012c6fb51b5396db0e379c95556beb29bfb5",
+    "plans.sh": "d58b663126e53ee9b316db7775e3966b3d02cc88864798a926da289c1d224a91",
+    "start.sh": "c55af8c9d55aa00294de33f0c1f19368e201a2b018e41d9ae96faacffd0e2296",
+    "finalpnpm.sh": "88cfdb1c9722149639df9e85bc85f09033389445a5b4706159115c3e6de941dc",
+    "follow.sh": "33efe30f71a997a728054bbe9d28b4c666b3ae48c33791dbe111def0e3a393d7",
+    "finalnpm.sh": "e7aa06a96613242f020aa55006ef2c0adb12a674a70fe7a045e33684660f9786",
+    "search-check.mjs": "262946a2e365287ed3fc4864eded0964b58236cddfa2da0bbaaf23a85595c741",
+    "lock-audit.mjs": "e09e82004207fd7717b0740b6898ab627d2b5eaa755530c91120293a745c424f",
+    "direct.mjs": "836cac77d1781c5146659236851cde964af4f006369b0aa4e2e11e8e93186405",
+    "negative.mjs": "dabbb4f34908b567ca954bdc7a22a14f15a168f42345de1dbcafc4095f89b4a2",
+    "audit.mjs": "a0b61b56a41d95ff122520d9460f52513431c46f81f58d4a646f13e5815674bb",
+    "adapter-static.mjs": "3d9a94b06443b5e9df1f538f6f7521c4aaee8052923603f99c35b229f59d1a4d",
+    "config-tdd.mjs": "e14cb1ccefb766b733fce8ebe2a1eacc2bf2057a7492bafe99056d24df6e10cb",
+    "feed.test.mjs": "514c434964f59108e161386ccd01466eef38ee45fc6631d92ee317520dae459c",
+    "platform.mjs": "f9a1fec52af1613bf1c5125e6a05049b4fe042a1a598160c06e64e3ab34a4281",
+    "plans.mjs": "4dcadfae135e56597d74a406ead8eed36b28db673be1c4b7c93548608401d438",
+    "negative-before.mjs": "24c6cd49d9f083fa6d511c612a12f80e4feb28126555094d3c29ade2415970dd",
+    "npm-user-tree-previous.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "npm-user-tree-upgrade.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "pnpm-user-tree-previous.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "pnpm-user-tree-upgrade.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "npm-user-tree-rollback.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "pnpm-user-tree-rollback.status": "cc6eb9b431c489f0ea2be663429294bdcec3e5552d64bbd42d5254179f7b2baf",
+    "pnpm-user-tree-previous.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "oldsite-matrix.json": "f175f316722754110a4f10e8e37e05daaf686b42bb78aecf4669aa62540ba3ba",
+    "pr.json": "2de87df67e7a810bd3fb10877865979685288f94794903ba83f5ccd8b6c60b20",
+    "pnpm-user-tree-rollback.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "pnpm-matrix.json": "c2336c5ec4ba5c902078c6589e55fea54e0ff5f4ee36ba80cba4004286c95270",
+    "npm-matrix.json": "8598593e51d190fc557b02087e91263f09ac8d99e9cd0333e02ca5cc410f60f3",
+    "rules.json": "3b151a65b5d554ce663db0bec2bbdefc4326504ab33b807f2afbfa482e968ea5",
+    "runtime.json": "d215d76732e211a5f19b890a0d009be3bd110938ac5668154f7b154fee419faa",
+    "dry.json": "6e865dd18cedcf2550a13180722c68cdcfbae98d9bac1cd3eee563613b9afa3f",
+    "pnpm-user-tree-upgrade.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "new-results.json": "d30f069f3322c772a5c2b04c50df4fd7f77f7944e96911f07c4d383f47fdd5d9",
+    "npm-user-tree-rollback.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "pack.json": "6e865dd18cedcf2550a13180722c68cdcfbae98d9bac1cd3eee563613b9afa3f",
+    "npm-user-tree-upgrade.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "checks.json": "339a2708c09f2e0396023eccba661a24f1b12c4d5df1ba0a3624e38427db9bc0",
+    "npm-user-tree-previous.json": "6bfc070da6fe2ffe4d135a7146505aa227b6297f0d04e79dd23e2d2fcb2dc0cc",
+    "latest/pr.json": "2de87df67e7a810bd3fb10877865979685288f94794903ba83f5ccd8b6c60b20",
+    "latest/rules.json": "3b151a65b5d554ce663db0bec2bbdefc4326504ab33b807f2afbfa482e968ea5",
+    "latest/checks.json": "339a2708c09f2e0396023eccba661a24f1b12c4d5df1ba0a3624e38427db9bc0",
+    "latest/required.log": "5f558e3f52b3bdb9f2fa3293c08e1e14b4a919c0c01777bac5bf821dfc0949a9",
+    "run": "7e0b5debc6ece968473ed80aa0364971e9e1f7df22c72e3f453f50a44dd6a2c7",
+    "env": "a9d0163c3db5e468655be2876d0b03d094a8cd1cdae7936222c92367f2add953",
+    "npm/config.test.mjs": "55a754bb661e72e6a96d9dad15bf4274b357cc4b6d51a46501dc1dbcbac4442b",
+    "original/pack.json": "461098004e7612d8ccadedb994e305e3ea3f7ff13381accfe7d0b8a4ad017b6c",
+    "suntory.config.yaml": "f839dd4029580bea814548df8dcf09ef6b63ca9cf09178391d8e3f370c26ae1e",
+    "adapter/astro.config.mjs": "3d9a94b06443b5e9df1f538f6f7521c4aaee8052923603f99c35b229f59d1a4d",
+    "adapter/package-lock.json": "c6a69b66f899cb90c40cec4310f9b9dd96608b2fbe7cf36f83c0eb663dd32b85",
+    "npm/package-lock.json": "5ea8b04e93b4a324bf9bd70804a350e83178d9343d993ee0b4411189ec0bb77c",
+    "pnpm/pnpm-lock.yaml": "6546b65b82262a3947c3c94090ec227918be3bdae12750e953c9cc5b949aea45",
+    "pnpm/.npmrc": "a521b801a0a51d3ae536ef2f6c0adc43de6c937466f1722c28f37d4858aef7cb"
+  },
+  "checks": {
+    "oldsite": {
+      "command": "bash install.sh oldsite",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite.log",
+      "sha256": "b684cabf7179bbdd9f87e9879b98f1145d4f9a126a9fce15d863ac68008ada86"
+    },
+    "previous": {
+      "command": "bash previous.sh",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/previous.log",
+      "sha256": "6355b3c58e06228cf7b458da3cb8e8cae1d87fb4f5ce01e4b6594301388f49e8"
+    },
+    "security": {
+      "command": "git clone --local -q --no-checkout \"$R\" regression; cd regression; git checkout --detach \"$H\"; ln -s \"$R/node_modules\" .; node --import tsx --test scripts/security-regressions.test.mjs",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/security.log",
+      "sha256": "9605902912b29ea8119489f2aa85244af0eb5a9ce9ac7ab59b45c785971efc5c"
+    },
+    "artifacts": {
+      "command": "bash start.sh",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/artifacts.log",
+      "sha256": "d337104ab3709bd3afb2e479761f07b7c6591342fb501a1d7f2079dfc9fcce72"
+    },
+    "matrix-npm": {
+      "command": "python3 matrix.py npm",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/matrix-npm.log",
+      "sha256": "b41995ced7aa2e815759c8d09a4b1e4274fbe7bae3b169bf62acc2af713d590a"
+    },
+    "controls": {
+      "command": "python3 controls.py \"$S\"",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/controls.log",
+      "sha256": "ae2fb5ea020fdace73c3e38c429d1471e815dd3d439b8642967708e3cacfe8ac"
+    },
+    "matrix-pnpm": {
+      "command": "python3 matrix.py pnpm",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/matrix-pnpm.log",
+      "sha256": "47f6caa3e20d21748357b250e351782c20b38e55f5a93550a34baef406fc078a"
+    },
+    "adapter": {
+      "command": "bash install.sh adapter",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 3,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/adapter.log",
+      "sha256": "c2339306ba0d7c5050f4001741bbd03fe081191c3073240ef76e1c6e9a45e54b"
+    },
+    "adapterRetry": {
+      "command": "node platform.mjs; npm_config_prefer_offline=true npm_config_audit=false devbox-install install adapter --backend npm; cd adapter; npm run build",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 3,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/adapterRetry.log",
+      "sha256": "e052e7f6d9f583bc40212da0ce470a82cc7222b2b9a544caf2a463bb37fc74b5"
+    },
+    "npm": {
+      "command": "bash install.sh npm",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm.log",
+      "sha256": "27ada7e6c2294fc785f34e01a9aa6a0b85a35ee5cfc0c89278982cc5fcdbedb3"
+    },
+    "schema": {
+      "command": "bash -x containment-schema.sh \"$S\"",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/schema.log",
+      "sha256": "53818406dcc3d7d2aa9b00c234f2913585bb9516e8e077a9cb566bf65d1e3adc"
+    },
+    "final-controls": {
+      "command": "python3 final-controls.py \"$S\"",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/final-controls.log",
+      "sha256": "336fd5ac2c8fbe63979dd372f8e4161cd5a7df31cf931fb3d93f17d79b487eba"
+    },
+    "lock": {
+      "command": "cd \"$R\"; git diff \"$O\" \"$H\" -- package.json pnpm-lock.yaml; node \"$S/lock-audit.mjs\"; node scripts/verify-workspace-binding.mjs --worktree \"$R\"",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/lock.log",
+      "sha256": "fbb6fdc386d6355439a037bd2f1fdbf65410475838020eff47a4fefbf8b95eca"
+    },
+    "optional": {
+      "command": "cd npm; test ! -e node_modules/@astrojs/check; printf \"n\\n\" | node_modules/.bin/astro check",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/optional.log",
+      "sha256": "696786a02b414c09a302a7efcb1fcc1f4f64bc0c785afa29f0e5ffea24d26f74"
+    },
+    "pnpm-cycle": {
+      "command": "python3 upgrade.py \"$S\" pnpm",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-cycle.log",
+      "sha256": "8fdfb44c10245fe448c6a030abf0f8909c12e5ff59fd08e69ccbd6657577be5e"
+    },
+    "audit": {
+      "command": "cd source; python3 ../artifacts.py \"$S\"; python3 ../identity-controls.py \"$S\"; cd ..; node audit.mjs; bash exports.sh",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/audit.log",
+      "sha256": "cc068b541cc174d8b6b0b9ce9359d8923f87b4fda52f753805530595108480c0"
+    },
+    "npm-upgrade": {
+      "command": "python3 upgrade.py \"$S\" npm",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-upgrade.log",
+      "sha256": "6391609d94341648c5a542a2a50aa1e79e9e083b5adda348d56b5af111585b77"
+    },
+    "red": {
+      "command": "cd original; cp ../source/scripts/{attachment-containment,config-schema,package-boundary}.test.mjs scripts/; node --import tsx --test scripts/{attachment-containment,config-schema,package-boundary}.test.mjs",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/red.log",
+      "sha256": "c5a20f8bab5764aed6c044bbc622698ac9b1a0723b29c5b08e6d8a3be6b08cc9"
+    },
+    "pnpm": {
+      "command": "bash install.sh pnpm",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm.log",
+      "sha256": "26e7a92e576fdf2066ed6718913538c08446857341ff3747b373d4c5ddb6ee98"
+    },
+    "more": {
+      "command": "python3 more.py \"$S\"",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/more.log",
+      "sha256": "e9ca5177b28422a9ce8d0248520674bc3606bc93113409256a14d5a4c0add4ed"
+    },
+    "direct": {
+      "command": "node --import \"$R/node_modules/tsx/dist/loader.mjs\" direct.mjs",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/direct.log",
+      "sha256": "04633219b2f8d0fecc0bb691496923bea4a6c1facc4f0c2bc2ee55dc267e8f71"
+    },
+    "links": {
+      "command": "node scripts/check-doc-links.mjs; node --test scripts/check-doc-links.test.mjs",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/regression",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/links.log",
+      "sha256": "a5eeaa1a24b4e5abcd7bc9222d2f73fa11686f315a0e2d578106416376031ded"
+    },
+    "close": {
+      "command": "bash close.sh",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/close.log",
+      "sha256": "8c908b0196785f167b2af46ef21b4a9bb713e25e214305c34902a27222dcb78d"
+    },
+    "green": {
+      "command": "cd source; node --import tsx --test scripts/{attachment-containment,config-schema,package-boundary}.test.mjs",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/green.log",
+      "sha256": "bf2412c5e145272d5660985399719f7a526a1b17938c897e7cac84bb3adb8b34"
+    },
+    "rebuilt": {
+      "command": "BASE_URL=/blog/ npm/node_modules/.bin/astro build --root \"$S/npm\" --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/rebuilt.log",
+      "sha256": "d771f49c2424a300b7a3509f15550544aecc4278dd82f38ea06dc4f4d6c3d22f"
+    },
+    "browser": {
+      "command": "bash browser.sh",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/browser.log",
+      "sha256": "44a3ff180c07b2b615008f2d3456ee9549bc1ef10e3c65d9118b526836fd3975"
+    },
+    "containment": {
+      "command": "python3 publication.py new",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/containment.log",
+      "sha256": "0b6ac9ba4de291f9e274a7ba6d9b64287167191875e8eac9b0cd42376c8eeab6"
+    },
+    "negative": {
+      "command": "node negative.mjs",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/negative.log",
+      "sha256": "2e3d83320fe70825112904c782210fcd4a431dba9fb9cb4f356ba5827c036d14"
+    },
+    "adapterRegistry": {
+      "command": "node platform.mjs; npm_config_prefer_offline=true npm_config_audit=false npm_config_registry=https://registry.npmjs.org devbox-install install adapter --backend npm; cd adapter; npm run build",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/adapterRegistry.log",
+      "sha256": "f5e611830619dbbcc0a7c6e3128f02877cc4cc6be06ce6194d775738ad807eec"
+    },
+    "adapterFinal": {
+      "command": "node platform.mjs; npm_config_prefer_offline=true npm_config_audit=false npm_config_registry=https://registry.npmjs.org devbox-install install adapter --backend npm; cd adapter; npm run build",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/adapterFinal.log",
+      "sha256": "6a2e060c1b1ca162e9c668221d8502a98966e6e653f656f611117088244f9567"
+    },
+    "code-groups": {
+      "command": "pnpm test:code-groups",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/regression",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/code-groups.log",
+      "sha256": "f830a4d3431d3c54f418c5284d842f81cd8fe9f260477dfdc045af3c13b4e8f5"
+    },
+    "strict": {
+      "command": "cd pnpm; sed -n \"/^node --input/,/^JS$/p\" ../../gate-r2/selective.sh | bash -e; grep -n \"@iconify/utils\" pnpm-lock.yaml",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/strict.log",
+      "sha256": "d97b0b464597472346defb97b1e83868adeca46bd264e494ee8a11c961dae04a"
+    },
+    "build": {
+      "command": "test -L node_modules; unlink node_modules; cp -a \"$R/node_modules\" .; pnpm build",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/regression",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/build.log",
+      "sha256": "854dc9879f47849f220e3fd46a5a54adc39775d08e3c9acb3eefcf226be113bd"
+    },
+    "packed-unit": {
+      "command": "node --import \"$R/node_modules/tsx/dist/loader.mjs\" --test feed.test.mjs npm/config.test.mjs; cd \"$R\"; node \"$S/config-tdd.mjs\" \"$S\"",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-unit.log",
+      "sha256": "83c875d456df05e9e421bab037a71141e963c275e0e59be305c62b994b4d16c3"
+    },
+    "ci": {
+      "command": "bash ci.sh; cat rules.json checks.json",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/ci.log",
+      "sha256": "aac0b67067b326508f117a3d5d0c75ad79823d0bd5f92c8fcc6edbaa9f07c6f2"
+    },
+    "verify": {
+      "command": "python3 verify.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/verify.log",
+      "sha256": "38c22484561e166a67d33c6d55c098fd0b77a39367edd7ebd211413ccc9b9608"
+    },
+    "frozen": {
+      "command": "bash -eo pipefail \"$S/frozen-tests.sh\"",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/regression",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/frozen.log",
+      "sha256": "109e40da854689dde21448becf1c2511c5747e6eb608d0f6b2028eb1b469daee"
+    },
+    "same": {
+      "command": "python3 same.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/same.log",
+      "sha256": "c851c1f9d260eed5d6489e191f32dd03ad9acce2067ed152e4beda5741f32422"
+    },
+    "matrix-oldsite": {
+      "command": "python3 matrix.py oldsite",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/matrix-oldsite.log",
+      "sha256": "278db22ee8a91be71663f8ea8d541e712f3c0ea1796219f8bb88ddd5110869c0"
+    },
+    "bad-fixtures": {
+      "command": "node negative.mjs",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/bad-fixtures.log",
+      "sha256": "7bdfd22a6d47da2321b4af0cabd6f15515401eb286605f4618f865f9e7e9da20"
+    },
+    "pnpm-upgrade": {
+      "command": "python3 upgrade.py \"$S\" pnpm",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-upgrade.log",
+      "sha256": "5563c1713536ec6baacd0916ca4eb8944b48feac5e4e64ec32df0dc09c7d450c"
+    },
+    "adapter-server": {
+      "command": "bash adapter-server.sh",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/adapter-server.log",
+      "sha256": "cc5ff700329886dee11d60483d40f07b1bdbda659d50fbe122887e36b05cb0fb"
+    },
+    "packed-positive": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-positive.log",
+      "sha256": "2a0b3c63583c9268607fc8c3592b8edb5f41808f1107e78e16409723ca569921"
+    },
+    "packed-gallery": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-gallery.log",
+      "sha256": "c49b3d13c13d3d5978fc28e7ab9ad03e2b9d29cdedbd16d7a03bf0e0123a1bff"
+    },
+    "packed-legacy-password": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-legacy-password.log",
+      "sha256": "72beae5ea27aae5f499197cd608536c0913d22d8d88da3dd4eefa1263f7ed24a"
+    },
+    "packed-unknown-frontmatter": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-unknown-frontmatter.log",
+      "sha256": "df23f9e9c0a49c1a5ec25b47ff62a0c7bb4c649d323cbf779b03b5573731eb7b"
+    },
+    "packed-duplicate-route": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-duplicate-route.log",
+      "sha256": "81267a5df1c7de3e21490d8088e1fc9cfc3c873682a6c073e3e75810a4cf5e68"
+    },
+    "packed-duplicate-feed-id": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-duplicate-feed-id.log",
+      "sha256": "1c329999b9d0df3fc392465e3c6343d6f05ff30fb87d01f8430b9627f26b2f59"
+    },
+    "packed-attachment-collision": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-attachment-collision.log",
+      "sha256": "8ea34904e9b04344dbfcfe0014b8b8effbf961e74ec15d56e6d2a8a495737d1b"
+    },
+    "packed-config-missing": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-config-missing.log",
+      "sha256": "58412e8c23a512329ca74b29f839a91485659862eb609df8c22bdcf08029c13e"
+    },
+    "packed-declared-id-missing": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-declared-id-missing.log",
+      "sha256": "205e308331b11b4347767666eea722dc8ced69d1cea6369b089efd10a20d4ba7"
+    },
+    "packed-attachment-missing": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-attachment-missing.log",
+      "sha256": "db42bfd02e8c9fd79cce9f0131bf06758d8f77289f75908be2ab0bcfb01472fb"
+    },
+    "packed-config-unknown": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-config-unknown.log",
+      "sha256": "315545856ffa0ef8d87f46ef1cf0643bfda836a424751a604fc1607320a73168"
+    },
+    "packed-config-removed": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-config-removed.log",
+      "sha256": "f160733ba3160d827a285f32d3f32ca7c8e0a1b44d0d6de1a8e7213720ac7ceb"
+    },
+    "client-config": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via more.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/client-config.log",
+      "sha256": "2e1388a117cbe695cfe04f876b6de5a4eb318703f2aa9bcb7dd1ee2cf65aee57"
+    },
+    "decoded": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via more.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/decoded.log",
+      "sha256": "5ec18ee435fb81ca3ead488e7d5b305e5051ce67a778fed8c1daefe1cec50eb5"
+    },
+    "alias": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via more.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/alias.log",
+      "sha256": "94500b9ec6ac91893bc29612424ab54ba6e1f3db81386515b9772f367eef665f"
+    },
+    "starter-deny": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via final-controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/starter-deny.log",
+      "sha256": "c56ba745ffe7204521c949d2408bec2954caad13765e61da913559b5d7c0acea"
+    },
+    "default-config": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via final-controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/default-config.log",
+      "sha256": "e243703f99c1d19baf4ef4d1c4fe1109aaf4a797c0d8995879e724cfe6f9704d"
+    },
+    "decoy-real": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via final-controls.py",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/decoy-real.log",
+      "sha256": "483706cf58dd077f2a2bb75234e23cdcc08164bfd0fdc7063b854c21b58a9614"
+    },
+    "packed-attachment-escape": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via containment-schema.sh",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-attachment-escape.log",
+      "sha256": "1f44ff009cc1780797bff42bbd99f4e54137dd2c804db6b0ef1755ef2cad2b22"
+    },
+    "packed-schema-missing": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" via containment-schema.sh",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/packed-schema-missing.log",
+      "sha256": "1d9b1cca5bd9cfbc5388476ebb69c55248956ec22d7d390a1909ffd958032475"
+    },
+    "npm-qd": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-qd.log",
+      "sha256": "6e8dc71610a6d693a73b907a0a489646d7d666767483b4f262347b7139f66adf"
+    },
+    "npm-space": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-space.log",
+      "sha256": "6947dc6f344d33d993f169bb1fae5c1f1652806ef6955e6de9b6a1469600141f"
+    },
+    "npm-string": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-string.log",
+      "sha256": "91c26b7117eaacd6c396a2b98515d5674615c270e94e17c0595fe69bc9c921c3"
+    },
+    "npm-dupe": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-dupe.log",
+      "sha256": "45744c137f9599ca2661e9ec18b93d60128d48f528870d3684c18e318da60bc0"
+    },
+    "npm-empty": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-empty.log",
+      "sha256": "b199dfbdd0b67580603efc7f558e374fa5a4dec7c303732ff1a31de2d206afdd"
+    },
+    "npm-missing": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-missing.log",
+      "sha256": "4e3a4a7eea04c1886874cc557ea95346816cd6f38c45cebf0d2fb8fc2e827044"
+    },
+    "npm-allowed": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-allowed.log",
+      "sha256": "edb412a6e04f8b8583c3be1dd4b7e00a83059ad5abdd3d27aec36ab09716e793"
+    },
+    "pnpm-qd": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-qd.log",
+      "sha256": "046611bd232c67c3e04c534a842e79c303f4fbb73b2e129d57fbb4ddf4e883cd"
+    },
+    "pnpm-space": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-space.log",
+      "sha256": "a26d41de78dc89fad28e4e8ce040fc119030e1dfed52343b11ac52761ddaafaa"
+    },
+    "pnpm-string": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-string.log",
+      "sha256": "21d14e6e61c5e1173c4c4aa3468b246447d7d8ab52a7a6d0af17208b4fc41db6"
+    },
+    "pnpm-dupe": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-dupe.log",
+      "sha256": "12dc68b4c4977e9ed982740c82b38e971ae2818de8776fa86fa0e528072e5c8f"
+    },
+    "pnpm-empty": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-empty.log",
+      "sha256": "db348d4ac19297069193d80a3f8d8dcff5cac87e63054f451393a48e558b10be"
+    },
+    "pnpm-missing": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-missing.log",
+      "sha256": "432622b68f5a350fa27925f9a26c4f30252d3343fb17f530b391db684d7e981a"
+    },
+    "pnpm-allowed": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-allowed.log",
+      "sha256": "eee6698fba0833e17a669aec9d0e5c7eb76b6524ecb6cb4dd5aba241ac77ccd6"
+    },
+    "oldsite-qd": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite-qd.log",
+      "sha256": "185f1881d02ccbf7e57762a3dce798cf1e82a6eb4a86728235c1fac9fedb5201"
+    },
+    "oldsite-empty": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/oldsite-empty.log",
+      "sha256": "426582ce9c6f1b048a6be9db251c9aa2601f997d8d3b2144e074fd39524a5b70"
+    },
+    "new-link": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-link.log",
+      "sha256": "3740f67abcc0831edc0f01a00418be0926ad523b7bbe542b530d692130004509"
+    },
+    "new-nested": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-nested.log",
+      "sha256": "6151d384b583f1cf77de0066ef5bf93e67fa66c21b15070f7d77a817ab42da84"
+    },
+    "new-valid": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-valid.log",
+      "sha256": "66176a786547efbfbba76486ca1cade2633b938c6ed71f5cdf00259defeb72f6"
+    },
+    "new-external": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-external.log",
+      "sha256": "1afee72040b87d1c83152620247cf6a74fa563377008dc4c2a638d82058997d5"
+    },
+    "new-lexical": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-lexical.log",
+      "sha256": "c98bfd4746720f5c78c3c7f14e13ce761413885dbbd737771e3e4f983813f2b6"
+    },
+    "new-collision": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-collision.log",
+      "sha256": "2b207c20e8b164a4947233d2b17cfa292dc072825c2236379e26e110eeb46026"
+    },
+    "new-missing": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-missing.log",
+      "sha256": "8d3bf647e33c27388fad9d2c27a62b4fc35ed625e077b1fb5773dede10096411"
+    },
+    "new-draftlink": {
+      "command": "BASE_URL=/blog/ /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm/node_modules/.bin/astro build --root /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 1,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/new-draftlink.log",
+      "sha256": "c2ea4164c5b1fe6b12e3420e27699b75da83164c5d2c07fb30244c88a94ed1de"
+    },
+    "npm-same": {
+      "command": "BASE_URL=/blog/ npm/node_modules/.bin/astro build --root \"$S/npm\" --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/npm-same.log",
+      "sha256": "fbb7e98b189ad977da1f136445c0bdd4b63ca154b025d71e7e2684eb56c21d70"
+    },
+    "pnpm-same": {
+      "command": "BASE_URL=/blog/ pnpm/node_modules/.bin/astro build --root \"$S/pnpm\" --force",
+      "cwd": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3",
+      "exit_code": 0,
+      "output": "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm-same.log",
+      "sha256": "472d9a97b2b80fcdfa883e8662976ed102b3346e467ab79273aaafbc42dcb084"
+    }
+  },
+  "regression": "45 focused tests, 112 frozen workflow tests, 27 security tests, 21 installed config and identity tests, 5 link fixtures and 31 Playwright tests passed. Repository build and link check passed. Pagefind returned the expected result in the packed site.",
+  "user_hashes": {
+    "astro.config.mjs": "79a6941317848a874a6909e3e3383fe41b73a9875fd1a6be5433aaae6446bae7",
+    "content/pages/about.md": "c02b9046363b9baf66fe4478a4298c39e04d1f3d03977e0282ec24def2d945c0",
+    "content/pages/friends.md": "82430af32a9131876befcdf35103eec679f9f1d0dab3bc555ddbdea141e140ff",
+    "content/pages/guestbook.md": "6ae9ac16a60171e442bb492c4b26dfba95017d31ec9f8c28252c27fcfae9c0cd",
+    "content/posts/hello.md": "32026502e0540b625b150df67f555b85063c2908027d1156ea349e4883ee5354",
+    "data/preserve.txt": "79070abe612dbc1aa0c57bb2f63907a0170fe3ab07290f4239c0d142cd25f0dc",
+    "public/preserve.txt": "a7d205f2526604e29240d482ac9b82a28edc0663dddd2577c53f05d54331fa6e",
+    "src/content.config.ts": "b7ddee20e5c3de4e1d98a065532caa6bdd733d7f6b356803c65ade03275614fd",
+    "suntory.config.yaml": "dc817b27e97a2a58c2c821f28887bb5be1ab45da447d79cb7dff4ad77078ce54"
+  },
+  "replay": "Use a fresh scratch folder and redirect S and temp paths in env and run. Keep gate-r2 npm, pnpm and adapter lock inputs next to it. Create detached old at O. Run artifacts, copy source/starter to npm, pnpm, oldsite and adapter and create the invalid decoy. Use install.sh per site and platform.mjs for the adapter before devbox-install. Run audit before mutations. Execute the matrix for each site before direct. Run controls, more, final-controls and schema in order on pnpm. Run containment on npm. Run previous, npm-upgrade and pnpm-cycle before rebuilt, browser and same. Use the final lock.py and negative.mjs. Initial failed setup attempts are diagnostic only. Regression uses a disposable clone at H, build before frozen and code-groups. Commands, cwd, full logs and exits are in checks. The source and original directories are disposable git archives. Only the original archive receives the final test files after packing."
+}

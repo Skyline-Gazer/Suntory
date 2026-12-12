@@ -1,0 +1,34 @@
++ node --import /home/ian/orca/workspaces/Suntory/l5-pkg-gate/node_modules/tsx/dist/loader.mjs --test feed.test.mjs npm/config.test.mjs
+✔ missing explicit frontmatter id fails closed with exit 2 and actionable diagnostic (10.558392ms)
+✔ empty and whitespace-only id count as missing (exit 2) (0.66304ms)
+✔ normalizeDeclaredId never falls back: only exit codes 2/3, never a slug (0.300108ms)
+✔ same declaredId across different locales passes (locale-qualified identity) (1.640604ms)
+✔ same decoded id in the same locale collides (exit 5, both paths named) (0.771372ms)
+✔ percent-decoded collision: `a%3Ab` vs `a%3ab` fails closed (exit 5) (0.395958ms)
+✔ percent-decoded collision: `hello` vs `%68ello` fails closed (exit 5) (0.300824ms)
+✔ locale is canonicalized: `zh_CN` and `EN-US` normalize to lowercase BCP-47 (0.243684ms)
+✔ invalid locale fails closed with exit 4 (never guessed or coerced) (0.265813ms)
+✔ unescaped colon in declaredId fails with exit 3 (0.584907ms)
+✔ invalid pct-encoding and forbidden characters fail with exit 3 (0.308212ms)
+✔ buildFeedUrn emits the uniform locale-qualified URN for every locale (including default) (0.174952ms)
+✔ pct-escape hex digits canonicalize to uppercase (RFC 8141) (0.175084ms)
+✔ explicitDeclaredId reads only the frontmatter `id` key (never slug/path) (0.149479ms)
+✔ rename/move invariance: the URN contains no path, slug, or URL component (0.147708ms)
+✔ deprecated root-level aliases migrate with a warning instead of aborting setup (9.641509ms)
+✔ explicit canonical values take precedence over legacy aliases (0.668018ms)
+✔ alias migration never masks an invalid non-mapping parent (archive: false) (5.525601ms)
+✔ alias migration never masks an invalid non-mapping parent (feeds: 3) (0.628881ms)
+✔ parser error text never leaks document values into diagnostics (0.330277ms)
+✔ unknown non-deprecated keys still fail closed (5.758428ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 579.991707
++ cd /home/ian/orca/workspaces/Suntory/l5-pkg-gate
++ node /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/config-tdd.mjs /home/ian/workspace/l5-pkg-gate-scratch/gate-r3
+RED frozen baseline warns under the generic deprecation code
+GREEN installed candidate emits required removed-key diagnostic and strips value

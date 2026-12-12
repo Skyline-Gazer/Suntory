@@ -1,0 +1,88 @@
++ python3 upgrade.py /home/ian/workspace/l5-pkg-gate-scratch/gate-r3 pnpm
+['python3', 'swap.py', 'pnpm', '/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/suntory-theme-6.16.99.tgz']
+pnpm file:../suntory-theme-6.16.99.tgz sha512-eQF10NGVl82pu/WIcyOp1EiSThCEDAhlsq3B+2aMvuzA1vqHmzQyoUogsxzacE9oyM5CpMd3gHJKm9i1u/hSXQ==
+project      /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm
+package      suntory-starter-site
+policy key   pnpm
+declared     - (lockfile)
+lockfiles    pnpm-lock.yaml
+node_modules pnpm
+backend      pnpm
+reason       native backend forced on the command line
+command      pnpm install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1 -1
++-
+Progress: resolved 1, reused 0, downloaded 1, added 1, done
+
+Done in 1.3s using pnpm v10.34.9
+install      exit 0 in 1.4s, log /home/ian/.local/state/devbox/logs/install-pnpm-20261212-180937.log
+verified     node_modules backend = pnpm
+['python3', 'swap.py', 'pnpm', '/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/suntory-theme-6.17.0.tgz']
+pnpm file:../suntory-theme-6.17.0.tgz sha512-pq4IX4/G7Mnn+S6e+2zXkbb2cwYmCIlO7olK/lPeAo7DcnyUJumuQVpQmY3RTD1LGM3nP1kaAW/EavVRO5Yjfw==
+project      /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm
+package      suntory-starter-site
+policy key   pnpm
+declared     - (lockfile)
+lockfiles    pnpm-lock.yaml
+node_modules pnpm
+backend      pnpm
+reason       native backend forced on the command line
+command      pnpm install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1 -1
++-
+Progress: resolved 1, reused 1, downloaded 0, added 1, done
+
+dependencies:
+- suntory-theme 6.16.99
++ suntory-theme 6.17.0
+
+Done in 1.1s using pnpm v10.34.9
+install      exit 0 in 1.2s, log /home/ian/.local/state/devbox/logs/install-pnpm-20261212-180938.log
+verified     node_modules backend = pnpm
+['python3', 'swap.py', 'pnpm', '/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/suntory-theme-6.16.99.tgz']
+pnpm file:../suntory-theme-6.16.99.tgz sha512-eQF10NGVl82pu/WIcyOp1EiSThCEDAhlsq3B+2aMvuzA1vqHmzQyoUogsxzacE9oyM5CpMd3gHJKm9i1u/hSXQ==
+devbox-install: pnpm install failed (exit 1).
+       The backend was NOT switched automatically.
+       native fallback: devbox-install install pnpm --backend pnpm
+project      /home/ian/workspace/l5-pkg-gate-scratch/gate-r3/pnpm
+package      suntory-starter-site
+policy key   pnpm
+declared     - (lockfile)
+lockfiles    pnpm-lock.yaml
+node_modules pnpm
+backend      pnpm
+reason       native backend forced on the command line
+command      pnpm install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1 -1
++-
+ ERR_PNPM_UNEXPECTED_PKG_CONTENT_IN_STORE  Package name mismatch found while reading {"integrity":"sha512-eQF10NGVl82pu/WIcyOp1EiSThCEDAhlsq3B+2aMvuzA1vqHmzQyoUogsxzacE9oyM5CpMd3gHJKm9i1u/hSXQ==","tarball":"file:../suntory-theme-6.16.99.tgz"} from the store.
+
+This means that either the lockfile is broken or the package metadata (name and version) inside the package's package.json file doesn't match the metadata in the registry. Expected package: suntory-theme@6.17.0. Actual package in the store with the given integrity: suntory-theme@6.16.99.
+
+If you want to ignore this issue, set the strict-store-pkg-content-check to false.
+install      exit 1 in 1.0s, log /home/ian/.local/state/devbox/logs/install-pnpm-20261212-180940.log
+Traceback (most recent call last):
+  File "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/swap.py", line 5, in <module>
+    subprocess.run(['devbox-install','install',mgr,'--backend',mgr],check=True,env=dict(os.environ,npm_config_registry='https://registry.npmjs.org',npm_config_audit='false',npm_config_prefer_offline='true',CI='true'))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['devbox-install', 'install', 'pnpm', '--backend', 'pnpm']' returned non-zero exit status 3.
+Traceback (most recent call last):
+  File "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/upgrade.py", line 30, in <module>
+    install(tar,version)
+    ~~~~~~~^^^^^^^^^^^^^
+  File "/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/upgrade.py", line 14, in install
+    subprocess.run(command,cwd=root,check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', 'swap.py', 'pnpm', '/home/ian/workspace/l5-pkg-gate-scratch/gate-r3/suntory-theme-6.16.99.tgz']' returned non-zero exit status 1.
