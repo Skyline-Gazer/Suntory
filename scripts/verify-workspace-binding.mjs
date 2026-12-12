@@ -33,6 +33,9 @@ const EXIT = {
 	WP_EXECUTION_BASELINE_HEAD_DRIFT: 27,
 	WP_EXECUTION_BASELINE_TREE_DRIFT: 28,
 	WP_EXECUTION_BASELINE_REMOTE_DRIFT: 29,
+	WP_EXECUTION_READINESS_STATUS_UNAVAILABLE: 30,
+	WP_EXECUTION_READINESS_UNPUSHED_UNAVAILABLE: 31,
+	WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE: 32,
 };
 
 function fail(code, name, detail) {
@@ -209,23 +212,63 @@ function sharesProductLineage(worktree, productDevSha) {
 	return false;
 }
 
+function upstreamTrackingConfigured(worktree) {
+	const branch = gitTry(worktree, ["rev-parse", "--abbrev-ref", "HEAD"]);
+	if (!branch.ok || !branch.out || branch.out === "HEAD") {
+		return false;
+	}
+	const merge = gitTry(worktree, [
+		"config",
+		"--get",
+		`branch.${branch.out}.merge`,
+	]);
+	const remote = gitTry(worktree, [
+		"config",
+		"--get",
+		`branch.${branch.out}.remote`,
+	]);
+	return Boolean(merge.ok && merge.out && remote.ok && remote.out);
+}
+
 function verifyExecutionReadiness(worktree, record, wpId) {
-	const porcelain = gitTry(worktree, ["status", "--porcelain"]).out;
-	if (porcelain) {
+	const status = gitTry(worktree, ["status", "--porcelain"]);
+	if (!status.ok) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_STATUS_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_STATUS_UNAVAILABLE",
+			"status --porcelain query failed",
+		);
+	}
+	if (status.out) {
 		fail(
 			EXIT.WP_EXECUTION_READINESS_DIRTY,
 			"WP_EXECUTION_READINESS_DIRTY",
-			`porcelain_lines=${porcelain.split("\n").filter(Boolean).length}`,
+			`porcelain_lines=${status.out.split("\n").filter(Boolean).length}`,
 		);
 	}
 
-	if (gitTry(worktree, ["rev-parse", "--abbrev-ref", "@{u}"]).ok) {
-		const ahead = gitTry(worktree, ["rev-list", "--count", "@{u}..HEAD"]).out;
-		if (ahead && Number(ahead) > 0) {
+	if (upstreamTrackingConfigured(worktree)) {
+		const upstream = gitTry(worktree, ["rev-parse", "--abbrev-ref", "@{u}"]);
+		if (!upstream.ok) {
+			fail(
+				EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+				"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+				"upstream resolution failed",
+			);
+		}
+		const ahead = gitTry(worktree, ["rev-list", "--count", "@{u}..HEAD"]);
+		if (!ahead.ok) {
+			fail(
+				EXIT.WP_EXECUTION_READINESS_UNPUSHED_UNAVAILABLE,
+				"WP_EXECUTION_READINESS_UNPUSHED_UNAVAILABLE",
+				"rev-list ahead-count query failed",
+			);
+		}
+		if (ahead.out && Number(ahead.out) > 0) {
 			fail(
 				EXIT.WP_EXECUTION_READINESS_UNPUSHED,
 				"WP_EXECUTION_READINESS_UNPUSHED",
-				`unpushed_commits=${ahead}`,
+				`unpushed_commits=${ahead.out}`,
 			);
 		}
 	}
