@@ -33,6 +33,9 @@ const EXIT = {
 	WP_EXECUTION_BASELINE_HEAD_DRIFT: 27,
 	WP_EXECUTION_BASELINE_TREE_DRIFT: 28,
 	WP_EXECUTION_BASELINE_REMOTE_DRIFT: 29,
+	WP_EXECUTION_READINESS_STATUS_UNAVAILABLE: 30,
+	WP_EXECUTION_READINESS_UNPUSHED_UNAVAILABLE: 31,
+	WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE: 32,
 };
 
 function fail(code, name, detail) {
@@ -72,6 +75,19 @@ function gitTry(worktree, args) {
 		return { ok: true, out: git(worktree, args) };
 	} catch {
 		return { ok: false, out: "" };
+	}
+}
+
+function gitCapture(worktree, args) {
+	try {
+		const out = execFileSync("git", ["-C", worktree, ...args], {
+			encoding: "utf8",
+		}).trim();
+		return { ok: true, status: 0, out };
+	} catch (e) {
+		const status = typeof e.status === "number" ? e.status : 1;
+		const out = (e.stdout?.toString?.() ?? "").trim();
+		return { ok: false, status, out };
 	}
 }
 
@@ -209,26 +225,142 @@ function sharesProductLineage(worktree, productDevSha) {
 	return false;
 }
 
-function verifyExecutionReadiness(worktree, record, wpId) {
-	const porcelain = gitTry(worktree, ["status", "--porcelain"]).out;
-	if (porcelain) {
+const HEADS_PREFIX = "refs/heads/";
+
+function readConfigAllValues(worktree, key) {
+	const res = gitCapture(worktree, ["config", "--get-all", key]);
+	if (!res.ok) {
+		if (res.status === 1) {
+			return { kind: "absent" };
+		}
+		return { kind: "error" };
+	}
+	const values = res.out
+		.split("\n")
+		.map((line) => line.trim())
+		.filter(Boolean);
+	if (values.length === 0) {
+		return { kind: "empty" };
+	}
+	return { kind: "values", values };
+}
+
+function readBranchShortName(worktree) {
+	const sym = gitCapture(worktree, ["symbolic-ref", "--quiet", "HEAD"]);
+	if (sym.ok) {
+		if (!sym.out.startsWith(HEADS_PREFIX)) {
+			fail(
+				EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+				"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+				`unexpected_head_ref=${sym.out}`,
+			);
+		}
+		return sym.out.slice(HEADS_PREFIX.length);
+	}
+	if (sym.status === 1) {
+		return null;
+	}
+	fail(
+		EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+		"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+		"symbolic-ref HEAD query failed",
+	);
+}
+
+function verifyUnpushedWhenTracked(worktree) {
+	const branchFirst = readBranchShortName(worktree);
+	if (!branchFirst) {
+		return;
+	}
+
+	const mergeKey = `branch.${branchFirst}.merge`;
+	const remoteKey = `branch.${branchFirst}.remote`;
+	const merge = readConfigAllValues(worktree, mergeKey);
+	const remote = readConfigAllValues(worktree, remoteKey);
+
+	const branchSecond = readBranchShortName(worktree);
+	if (!branchSecond || branchSecond !== branchFirst) {
 		fail(
-			EXIT.WP_EXECUTION_READINESS_DIRTY,
-			"WP_EXECUTION_READINESS_DIRTY",
-			`porcelain_lines=${porcelain.split("\n").filter(Boolean).length}`,
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+			"branch_identity_changed_during_upstream_evidence",
 		);
 	}
 
-	if (gitTry(worktree, ["rev-parse", "--abbrev-ref", "@{u}"]).ok) {
-		const ahead = gitTry(worktree, ["rev-list", "--count", "@{u}..HEAD"]).out;
-		if (ahead && Number(ahead) > 0) {
-			fail(
-				EXIT.WP_EXECUTION_READINESS_UNPUSHED,
-				"WP_EXECUTION_READINESS_UNPUSHED",
-				`unpushed_commits=${ahead}`,
-			);
-		}
+	if (merge.kind === "error") {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+			`${mergeKey} query failed`,
+		);
 	}
+	if (remote.kind === "error") {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+			`${remoteKey} query failed`,
+		);
+	}
+
+	const mergeAbsent = merge.kind === "absent";
+	const remoteAbsent = remote.kind === "absent";
+	if (mergeAbsent && remoteAbsent) {
+		return;
+	}
+
+	const mergeConfigured = merge.kind === "values";
+	const remoteConfigured = remote.kind === "values";
+	if (!(mergeConfigured && remoteConfigured)) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+			"incomplete_branch_tracking_configuration",
+		);
+	}
+
+	const upstream = gitTry(worktree, ["rev-parse", "--abbrev-ref", "@{u}"]);
+	if (!upstream.ok) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
+			"upstream resolution failed",
+		);
+	}
+	const ahead = gitTry(worktree, ["rev-list", "--count", "@{u}..HEAD"]);
+	if (!ahead.ok) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UNPUSHED_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_UNPUSHED_UNAVAILABLE",
+			"rev-list ahead-count query failed",
+		);
+	}
+	if (ahead.out && Number(ahead.out) > 0) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_UNPUSHED,
+			"WP_EXECUTION_READINESS_UNPUSHED",
+			`unpushed_commits=${ahead.out}`,
+		);
+	}
+}
+
+function verifyExecutionReadiness(worktree, record, wpId) {
+	const status = gitTry(worktree, ["status", "--porcelain"]);
+	if (!status.ok) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_STATUS_UNAVAILABLE,
+			"WP_EXECUTION_READINESS_STATUS_UNAVAILABLE",
+			"status --porcelain query failed",
+		);
+	}
+	if (status.out) {
+		fail(
+			EXIT.WP_EXECUTION_READINESS_DIRTY,
+			"WP_EXECUTION_READINESS_DIRTY",
+			`porcelain_lines=${status.out.split("\n").filter(Boolean).length}`,
+		);
+	}
+
+	verifyUnpushedWhenTracked(worktree);
 
 	if (!wpId) {
 		return;
