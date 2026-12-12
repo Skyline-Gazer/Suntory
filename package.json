@@ -26,7 +26,7 @@
     "test:workspace-binding": "node --test scripts/verify-workspace-binding.test.mjs",
     "test:security": "node --import tsx --test scripts/security-regressions.test.mjs",
     "build:package": "node scripts/build-theme-package.mjs",
-    "prepack": "pnpm run build:package",
+    "prepack": "node scripts/build-theme-package.mjs",
     "test:package-boundary": "node --test scripts/package-boundary.test.mjs"
   },
   "dependencies": {

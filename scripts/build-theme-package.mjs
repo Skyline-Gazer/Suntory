@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { z } from "astro/zod";
 // WP-L5-PKG — build dist/ artifacts shipped in the suntory-theme tarball.
@@ -74,11 +74,11 @@ await esbuild.build({
 			name: "raw-text-imports",
 			setup(build) {
 				build.onResolve({ filter: /\?raw$/ }, ({ path, resolveDir }) => ({
-					path: resolve(resolveDir, path.slice(0, -4)),
+					path: relative(root, resolve(resolveDir, path.slice(0, -4))),
 					namespace: "raw-text",
 				}));
 				build.onLoad({ filter: /.*/, namespace: "raw-text" }, ({ path }) => ({
-					contents: readFileSync(path, "utf8"),
+					contents: readFileSync(join(root, path), "utf8"),
 					loader: "text",
 				}));
 			},
