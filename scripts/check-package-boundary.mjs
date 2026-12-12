@@ -25,6 +25,7 @@ const FORBIDDEN_TARBALL_PREFIXES = [
 	".github/",
 	".env",
 	"public/",
+	"public/gallery/",
 	"node_modules/",
 ];
 

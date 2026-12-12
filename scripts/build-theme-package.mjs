@@ -69,6 +69,21 @@ await esbuild.build({
 	target: "node22",
 	logLevel: "silent",
 	packages: "external",
+	plugins: [
+		{
+			name: "raw-text-imports",
+			setup(build) {
+				build.onResolve({ filter: /\?raw$/ }, ({ path, resolveDir }) => ({
+					path: resolve(resolveDir, path.slice(0, -4)),
+					namespace: "raw-text",
+				}));
+				build.onLoad({ filter: /.*/, namespace: "raw-text" }, ({ path }) => ({
+					contents: readFileSync(path, "utf8"),
+					loader: "text",
+				}));
+			},
+		},
+	],
 });
 const schemaDir = join(dist, "schemas");
 mkdirSync(schemaDir, { recursive: true });

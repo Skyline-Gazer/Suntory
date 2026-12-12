@@ -1,5 +1,4 @@
 import { setMaxListeners } from "node:events";
-import { join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import cloudflare from "@astrojs/cloudflare";
 import mdx from "@astrojs/mdx";
@@ -9,12 +8,12 @@ import { defineConfig, fontProviders } from "astro/config";
 import icon from "astro-icon";
 import { legacyGalleryGuard } from "./scripts/lib/legacy-gallery-guard.ts";
 import { normalizeBaseUrl } from "./scripts/site-root.ts";
+import { commentConfig, fontConfig, fontsList, siteConfig } from "./src/config";
 import suntoryTheme from "./src/integration/index";
 import {
 	themeExpressiveCode,
 	themeMarkdown,
 } from "./src/integration/theme-markdown.mjs";
-import { commentConfig, fontConfig, fontsList, siteConfig } from "./src/config";
 import { themeSitemap } from "./src/integration/theme-sitemap.mjs";
 import { collectUsedFontCssVars } from "./src/utils/fontHelper";
 
