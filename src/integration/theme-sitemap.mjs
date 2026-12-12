@@ -1,8 +1,12 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import sitemap from "@astrojs/sitemap";
 import { parseFrontmatter } from "astro/markdown";
 import { siteConfig } from "../config";
+import {
+	isLoadedPostFileName,
+	postRouteIdFromFile,
+} from "../lib/content-loader";
 import { isPostRoutable } from "../lib/post-visibility";
 
 function toRelativePath(pathname) {
@@ -15,48 +19,81 @@ function sitemapRoute(pathname, basePath) {
 		: pathname;
 }
 
+/** @param {string} postsDir @param {import('node:fs').Dirent} entry @param {string} dir */
+function scanEntry(postsDir, entry, dir) {
+	const child = join(dir, entry.name);
+	if (entry.isSymbolicLink()) {
+		let target;
+		try {
+			target = statSync(child);
+		} catch {
+			return;
+		}
+		if (target.isDirectory()) {
+			scan(postsDir, child);
+			return;
+		}
+		if (!target.isFile() || !isLoadedPostFileName(entry.name)) return;
+	} else if (entry.isDirectory()) {
+		scan(postsDir, child);
+		return;
+	} else if (!entry.isFile() || !isLoadedPostFileName(entry.name)) {
+		return;
+	}
+
+	try {
+		const raw = readFileSync(child, "utf-8");
+		const data = parseFrontmatter(raw).frontmatter;
+		if (
+			!isPostRoutable(data, true) ||
+			data.noindex === true ||
+			data.unlisted === true
+		) {
+			const routeId = postRouteIdFromFile({
+				postsDir,
+				filePath: child,
+				declaredSlug: data.slug,
+			});
+			if (routeId) hidden.add(routeId);
+		}
+	} catch {
+		// unreadable files fail closed later via the content schema
+	}
+}
+
 // Slugs of posts excluded from the sitemap by the canonical visibility
 // predicate before the Astro content store is available.
-function scanHiddenSlugs(postsDir) {
-	const hidden = new Set();
-	const scan = (dir) => {
-		for (const entry of readdirSync(dir, { withFileTypes: true })) {
-			if (entry.isSymbolicLink()) continue;
-			const child = join(dir, entry.name);
-			if (entry.isDirectory()) {
-				scan(child);
-				continue;
-			}
-			if (!/\.mdx?$/.test(entry.name)) continue;
-			try {
-				const raw = readFileSync(child, "utf-8");
-				const data = parseFrontmatter(raw).frontmatter;
-				if (
-					!isPostRoutable(data, true) ||
-					data.noindex === true ||
-					data.unlisted === true
-				) {
-					// Route ids follow the content loader: the declared `slug`
-					// frontmatter wins over the file path (see toPostId in
-					// remark-wiki-link.js). index.md names the directory route —
-					// compare the exact basename, since endsWith("index.md")
-					// false-matches files like "wp10-fixture-noindex.md".
-					const declaredSlug =
-						typeof data.slug === "string" ? data.slug.trim() : "";
-					const slug = declaredSlug
-						? declaredSlug
-						: entry.name === "index.md" || entry.name === "index.mdx"
-							? relative(postsDir, dir)
-							: relative(postsDir, child).replace(/\.mdx?$/, "");
-					if (slug) hidden.add(slug.replaceAll("\\", "/"));
-				}
-			} catch {
-				// unreadable files fail closed later via the content schema
-			}
-		}
-	};
-	if (existsSync(postsDir)) scan(postsDir);
+const hidden = new Set();
+
+/** @param {string} postsDir @param {string} dir */
+function scan(postsDir, dir) {
+	let entries;
+	try {
+		entries = readdirSync(dir, { withFileTypes: true });
+	} catch {
+		return;
+	}
+	for (const entry of entries) {
+		scanEntry(postsDir, entry, dir);
+	}
+}
+
+/** @param {string} postsDir */
+export function scanHiddenSlugs(postsDir) {
+	hidden.clear();
+	if (existsSync(postsDir)) scan(postsDir, postsDir);
 	return hidden;
+}
+
+/** @param {string} postsDir @param {string} basePath @param {string} pathname */
+export function isSitemapHiddenPost(postsDir, basePath, pathname) {
+	const hiddenSitemapSlugs = scanHiddenSlugs(postsDir);
+	const routed = sitemapRoute(pathname, basePath);
+	if (!routed.startsWith("/posts/")) return false;
+	const slug = toRelativePath(routed)
+		.replace(/^posts\//, "")
+		.replace(/\/$/, "");
+	return hiddenSitemapSlugs.has(slug);
 }
 
 /** @param {string} postsDir @param {string} basePath */

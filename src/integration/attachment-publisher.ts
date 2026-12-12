@@ -14,14 +14,16 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { parseFrontmatter } from "astro/markdown";
-import { slug } from "github-slugger";
 import {
 	type AttachmentPlan,
 	type BundleAttachmentEntry,
-	isLeafBundleFile,
 	planBundleAttachments,
 } from "../lib/attachment-containment";
 import { canonicalLocale } from "../lib/content-identity";
+import {
+	isLoadedBundleIndexFileName,
+	postRouteIdFromFile,
+} from "../lib/content-loader";
 import { isPostRoutable } from "../lib/post-visibility";
 import { removeFileExtension } from "../utils/url-utils";
 
@@ -81,21 +83,23 @@ function enumerateBundleEntries(
 	const entries: BundleAttachmentEntry[] = [];
 	const walk = (dir: string): void => {
 		const dirents = readdirSync(dir, { withFileTypes: true });
-		for (const indexFile of dirents) {
-			if (!indexFile.isFile() || !isLeafBundleFile(indexFile.name)) continue;
+		const loadedIndexes = dirents.filter(
+			(entry) => entry.isFile() && isLoadedBundleIndexFileName(entry.name),
+		);
+		if (loadedIndexes.length > 1) {
+			const names = loadedIndexes.map((entry) => entry.name).sort();
+			throw new Error(
+				`[ATTACHMENT_DUAL_BUNDLE_INDEX] path=${dir} files=${names.join(", ")} expected=at most one of index.md or index.mdx per directory actual=multiple loaded bundle indexes fix=keep a single bundle index or give each post a distinct slug in separate directories; no attachments are published`,
+			);
+		}
+		for (const indexFile of loadedIndexes) {
 			const filePath = path.join(dir, indexFile.name);
 			const fields = readBundle(filePath);
-			// Astro glob loader: declared slug wins, otherwise slugify each
-			// path segment and drop the final /index. Match getStaticPaths.
-			const id =
-				(typeof fields?.slug === "string" && fields.slug) ||
-				path
-					.relative(contentRoot, filePath)
-					.replace(/\.mdx?$/, "")
-					.split(path.sep)
-					.map((segment) => slug(segment))
-					.join("/")
-					.replace(/\/index$/, "");
+			const id = postRouteIdFromFile({
+				postsDir: contentRoot,
+				filePath,
+				declaredSlug: fields?.slug,
+			});
 			const routeSlug = removeFileExtension(id);
 			const lang = typeof fields?.lang === "string" ? fields.lang : undefined;
 			const qualifiedId = qualifyId(routeSlug, lang, defaultLocale, filePath);

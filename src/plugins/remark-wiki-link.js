@@ -8,12 +8,17 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { slug } from "github-slugger";
 import matter from "gray-matter";
+import {
+	hasLegacyProtectedFrontmatter,
+	isLoadedPostFileName,
+	postRouteIdFromFile,
+} from "../lib/content-loader";
 import { isPostRoutable } from "../lib/post-visibility";
 import { getApiUrlList, processCoverImageSync } from "../utils/image-utils";
 import { joinUrl } from "../utils/url-utils";
 
 const POSTS_DIR = fileURLToPath(new URL("../content/posts/", import.meta.url));
-const MARKDOWN_EXTENSION = /\.(?:md|mdx|markdown)$/i;
+const MARKDOWN_EXTENSION = /\.(?:md|mdx)$/i;
 const WIKI_LINK = /!?\[\[([^[\]\n]+)\]\]/g;
 const STANDALONE_WIKI_LINK = /^\[\[([^[\]\n]+)\]\]$/;
 const SKIPPED_NODE_TYPES = new Set([
@@ -81,10 +86,11 @@ function toContentPath(filePath, postsDir) {
  * 所以它只在这里（直接读 frontmatter）可见，`entry.data` 上取不到。
  */
 function toPostId(meta, postsDir) {
-	const declaredSlug =
-		typeof meta.data.slug === "string" ? meta.data.slug.trim() : "";
-
-	return declaredSlug || toContentPath(meta.filePath, postsDir);
+	return postRouteIdFromFile({
+		postsDir,
+		filePath: meta.filePath,
+		declaredSlug: meta.data.slug,
+	});
 }
 
 /**
@@ -95,6 +101,7 @@ function toPostId(meta, postsDir) {
 function isHiddenMeta(meta) {
 	if (!meta) return false;
 	const d = meta.data ?? {};
+	if (hasLegacyProtectedFrontmatter(d)) return true;
 	return !isPostRoutable(d, true);
 }
 
@@ -105,7 +112,7 @@ function readMetaFile(filePath) {
 	} catch {
 		return null;
 	}
-	if (!stats.isFile()) {
+	if (!stats.isFile() || !isLoadedPostFileName(path.basename(filePath))) {
 		return null;
 	}
 
@@ -147,7 +154,7 @@ function collectPostMetas(postsDir) {
 				stack.push(fullPath);
 				continue;
 			}
-			if (!MARKDOWN_EXTENSION.test(entry.name)) {
+			if (!isLoadedPostFileName(entry.name)) {
 				continue;
 			}
 			const meta = readMetaFile(fullPath);
@@ -210,7 +217,6 @@ function readPostMeta(contentPath, postsDir) {
 	const candidates = [
 		`${contentPath}.md`,
 		`${contentPath}.mdx`,
-		`${contentPath}.markdown`,
 		`${contentPath}/index.md`,
 		`${contentPath}/index.mdx`,
 	];
@@ -477,6 +483,10 @@ function createWikiLink(value, postsDir) {
 	const meta = parsed.contentPath
 		? readPostMeta(parsed.contentPath, postsDir)
 		: null;
+	// Loader-unbacked paths must not become navigable wiki links.
+	if (parsed.contentPath && !meta) {
+		return null;
+	}
 	// Canonical visibility (L5-WP-10): draft targets must not resolve
 	// into navigable links (they emit no routes); unlisted stays linkable —
 	// the direct URL is allowed to be discovered through explicit references.

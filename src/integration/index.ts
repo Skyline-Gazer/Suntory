@@ -396,7 +396,16 @@ export default function suntoryTheme(
 							});
 				if (packagedConsumer) {
 					try {
-						const { index, errors } = await createIndex();
+						const { index, errors } = await createIndex({
+							rootSelector: "[data-pagefind-body]",
+							excludeSelectors: [
+								"span.katex",
+								"span.katex-display",
+								"[data-pagefind-ignore]",
+								".search-panel",
+								"#search-panel",
+							],
+						});
 						if (!index) throw new Error(errors.join("\n"));
 						const added = await index.addDirectory({ path: distDir });
 						const written = await index.writeFiles({

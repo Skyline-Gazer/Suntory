@@ -7,9 +7,15 @@
 
 import { lstatSync, readdirSync, realpathSync, type Stats } from "node:fs";
 import path from "node:path";
+import {
+	collectUnloadedBundleBoundaryDirs,
+	isBundleIndexBoundaryFileName,
+	isLoadedBundleIndexFileName,
+	isLoadedPostFileName,
+	isUnloadedBundleIndexFileName,
+} from "./content-loader";
 
 const MARKDOWN_EXTENSION = /\.(md|mdx|markdown)$/i;
-const BUNDLE_INDEX_FILES = new Set(["index.md", "index.mdx"]);
 const MAX_DECODE_PASSES = 3;
 
 export type AttachmentErrorCode =
@@ -144,7 +150,7 @@ export function isLeafBundleFile(filePath: string | undefined): boolean {
 	return (
 		typeof filePath === "string" &&
 		filePath.length > 0 &&
-		BUNDLE_INDEX_FILES.has(path.basename(filePath))
+		isLoadedBundleIndexFileName(path.basename(filePath))
 	);
 }
 
@@ -200,6 +206,8 @@ export function planBundleAttachments(opts: {
 		);
 	}
 	const contentRootReal = realpathSync(contentRootResolved);
+	const unloadedBoundaryDirs =
+		collectUnloadedBundleBoundaryDirs(contentRootResolved);
 
 	// Index every bundle before planning public entries. The nearest bundle
 	// owns a resolved file, regardless of slugs and enumeration order.
@@ -212,13 +220,25 @@ export function planBundleAttachments(opts: {
 		if (!bundles.get(real)?.protectedPost) bundles.set(real, entry);
 	}
 
-	function ownerOf(sourceReal: string): BundleAttachmentEntry | undefined {
+	function sourceBlocked(
+		sourceReal: string,
+	): BundleAttachmentEntry | undefined {
 		let dir = path.dirname(sourceReal);
 		while (isWithin(contentRootReal, dir)) {
+			if (unloadedBoundaryDirs.has(dir)) {
+				return {
+					qualifiedId: "",
+					routeSlug: "",
+					filePath: dir,
+					protectedPost: true,
+				};
+			}
 			const owner = bundles.get(dir);
-			if (owner || dir === contentRootReal) return owner;
+			if (owner?.protectedPost) return owner;
+			if (dir === contentRootReal) return undefined;
 			dir = path.dirname(dir);
 		}
+		return undefined;
 	}
 
 	const files: PlannedAttachment[] = [];
@@ -280,22 +300,27 @@ export function planBundleAttachments(opts: {
 			const dirents = readdirSync(dirReal, { withFileTypes: true }).sort(
 				(a, b) => compareCodeUnits(a.name, b.name),
 			);
-			if (
-				dirReal !== bundleReal &&
-				dirents.some((item) => item.isFile() && isLeafBundleFile(item.name))
-			) {
-				const child = bundles.get(dirReal);
-				if (child?.protectedPost) {
-					throw new AttachmentError(
-						"ATTACHMENT_PROTECTED_SOURCE",
-						`[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} actual=${child.filePath} fix=move the protected bundle outside the public bundle`,
-						[entry.filePath, child.filePath],
-					);
+			if (dirReal !== bundleReal) {
+				const nestedIndex = dirents.find(
+					(item) => item.isFile() && isBundleIndexBoundaryFileName(item.name),
+				);
+				if (nestedIndex) {
+					if (isLoadedBundleIndexFileName(nestedIndex.name)) {
+						const child = bundles.get(dirReal);
+						if (child?.protectedPost) {
+							throw new AttachmentError(
+								"ATTACHMENT_PROTECTED_SOURCE",
+								`[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} actual=${child.filePath} fix=move the protected bundle outside the public bundle`,
+								[entry.filePath, child.filePath],
+							);
+						}
+					}
+					return;
 				}
-				return;
 			}
 			for (const dirent of dirents) {
-				if (MARKDOWN_EXTENSION.test(dirent.name)) continue;
+				if (isLoadedPostFileName(dirent.name)) continue;
+				if (isUnloadedBundleIndexFileName(dirent.name)) continue;
 				if (dirent.isDirectory()) {
 					walkBundle(path.resolve(dirReal, dirent.name));
 					continue;
@@ -350,7 +375,7 @@ export function planBundleAttachments(opts: {
 					[entry.filePath, `${qualifiedId}/${reference}`],
 				);
 			}
-			if (ownerOf(sourceReal)?.protectedPost) {
+			if (sourceBlocked(sourceReal)?.protectedPost) {
 				throw new AttachmentError(
 					"ATTACHMENT_PROTECTED_SOURCE",
 					`[ATTACHMENT_PROTECTED_SOURCE] source=${entry.filePath} path=${qualifiedId}/${reference} actual=${sourceReal} fix=remove the reference to the protected bundle`,

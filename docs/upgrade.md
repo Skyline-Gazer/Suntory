@@ -16,9 +16,13 @@ Unknown keys in `suntory.config.yaml` fail the build. Recognized removed keys em
 
 ## Importing Firefly or Hugo content
 
-Move articles into `content/posts/` and keep each leaf bundle’s media next to
-its `index.md` or `index.mdx`. Attachment URLs follow the article route, including nested paths and explicit slugs. Language tags add no path prefix. Copy standalone pages into `content/pages/`. Convert
-frontmatter before building.
+Move articles into `content/posts/` as `.md` or `.mdx` files (the loader’s
+glob is case-sensitive). Leaf bundles use only `index.md` or `index.mdx` as
+their entry; other files in the tree are not articles on their own. Keep each
+bundle’s media next to its index file. Attachment URLs follow the article
+route, including nested paths and explicit slugs. Language tags add no path
+prefix. Copy standalone pages into `content/pages/`. Convert frontmatter
+before building.
 
 | Source | Suntory field or action |
 |---|---|
