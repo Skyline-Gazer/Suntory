@@ -8,7 +8,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import icon from "astro-icon";
 import { legacyGalleryGuard } from "./scripts/lib/legacy-gallery-guard.ts";
 import { normalizeBaseUrl } from "./scripts/site-root.ts";
-import { commentConfig, fontConfig, fontsList, siteConfig } from "./src/config";
+import { fontConfig, fontsList, siteConfig } from "./src/config";
 import suntoryTheme from "./src/integration/index";
 import {
 	themeExpressiveCode,

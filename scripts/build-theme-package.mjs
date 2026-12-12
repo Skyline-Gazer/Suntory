@@ -130,4 +130,4 @@ for (const [source, output] of [
 	);
 }
 
-console.log("build-theme-package: dist/ ready");
+console.error("build-theme-package: dist/ ready");
