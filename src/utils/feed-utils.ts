@@ -1,13 +1,13 @@
 import { loadRenderers } from "astro:container";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
-import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
 import { getContainerRenderer as getSvelteRenderer } from "@astrojs/svelte/container-renderer";
 import { url } from "@utils/url-utils";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import sanitizeHtml from "sanitize-html";
+import { requireFromTheme } from "../lib/theme-dependencies";
 
 /**
  * 归一化后的 feed 条目，供 RSS 与 Atom 共用。
@@ -103,15 +103,13 @@ export async function renderFeedEntries(
 	},
 ): Promise<FeedEntry[]> {
 	const { includeContent = true, feedUrns } = opts;
-	const requireFromTheme = createRequire(
-		import.meta.env.SUNTORY_THEME_PACKAGE_JSON,
-	);
+	const resolveThemeDependency = requireFromTheme().resolve;
 	const renderers = await loadRenderers(
 		[getMDXRenderer(), getSvelteRenderer()].map((renderer) => ({
 			...renderer,
 			serverEntrypoint:
 				typeof renderer.serverEntrypoint === "string"
-					? pathToFileURL(requireFromTheme.resolve(renderer.serverEntrypoint))
+					? pathToFileURL(resolveThemeDependency(renderer.serverEntrypoint))
 							.href
 					: renderer.serverEntrypoint,
 		})),

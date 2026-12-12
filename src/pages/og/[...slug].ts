@@ -1,7 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import * as fs from "node:fs";
-import { createRequire } from "node:module";
 import { dirname } from "node:path";
 import type { APIContext, GetStaticPaths } from "astro";
 import type { FontDetails } from "takumi-js";
@@ -10,6 +9,7 @@ import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { removeFileExtension } from "@/utils/url-utils";
 import { isSafeRelativePath, resolveWorkspacePath } from "../../lib/safe-path";
+import { requireFromTheme } from "../../lib/theme-dependencies";
 
 export const prerender = true;
 
@@ -38,8 +38,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
 // 该包把 CJK 按 unicode-range 切成百余个分片，Takumi 用 subsetOf + subsetRank 把它们
 // 组织成同一个逻辑家族（font-family: subsetOf 会展开到全部分片）。
 const OG_FONT_FAMILY = "Noto Sans SC";
-const requireFromTheme = (): NodeJS.Require =>
-	createRequire(import.meta.env.SUNTORY_THEME_PACKAGE_JSON);
 let ogFonts: FontDetails[] | undefined;
 
 const loadOgFonts = (): FontDetails[] => {
