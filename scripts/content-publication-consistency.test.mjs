@@ -4,7 +4,6 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
-	readFileSync,
 	rmSync,
 	symlinkSync,
 	writeFileSync,
@@ -27,10 +26,7 @@ import {
 } from "../src/lib/content-loader.ts";
 
 const TMP =
-	process.env.TMPDIR ||
-	process.env.TEMP ||
-	process.env.TMP ||
-	tmpdir();
+	process.env.TMPDIR || process.env.TEMP || process.env.TMP || tmpdir();
 
 function scratch(label) {
 	return mkdtempSync(path.join(TMP, `l5-pkg-r5-${label}-`));
@@ -89,7 +85,9 @@ test("D1: unloaded nested bundle indexes block attachment publication", () => {
 			/ATTACHMENT_PROTECTED_SOURCE/,
 		);
 		assert.ok(!existsSync(path.join(dist, "posts", "pub", "sub", "clip2.bin")));
-		assert.ok(!existsSync(path.join(dist, "posts", "pub", "sub2", "clip3.bin")));
+		assert.ok(
+			!existsSync(path.join(dist, "posts", "pub", "sub2", "clip3.bin")),
+		);
 		assert.ok(!existsSync(path.join(dist, "posts", "pub", "leak.bin")));
 	} finally {
 		rmSync(root, { recursive: true, force: true });
@@ -202,10 +200,7 @@ test("D4: sitemap hidden scan follows symlinked posts and directories", () => {
 			"unlisted-dir/note/index.md",
 			"title: Dir note\nunlisted: true\npublished: 2026-01-01",
 		);
-		symlinkSync(
-			path.join(posts, "unlisted-dir"),
-			path.join(posts, "linkdir"),
-		);
+		symlinkSync(path.join(posts, "unlisted-dir"), path.join(posts, "linkdir"));
 		const hidden = scanHiddenSlugs(posts);
 		assert.ok(hidden.has("sym-unlisted"));
 		assert.ok(hidden.has("linkdir/note"));
