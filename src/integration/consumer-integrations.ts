@@ -33,16 +33,24 @@ function consumerIcons(): import("astro").AstroIntegration {
 		name: "suntory-consumer-icons",
 		hooks: {
 			"astro:config:setup": ({ config, updateConfig }) => {
-				const resolve = createRequire(
-					new URL("package.json", config.root),
-				).resolve;
-				const packages = JSON.parse(
-					readFileSync(new URL("package.json", config.root), "utf8"),
-				);
-				const collections = Object.entries({
-					...packages.dependencies,
-					...packages.devDependencies,
-				}).filter(([name]) => name.startsWith("@iconify-json/"));
+				const rootManifest = new URL("../../package.json", import.meta.url);
+				const siteManifest = new URL("package.json", config.root);
+				const collections = new Map<string, string>();
+				for (const manifest of [rootManifest, siteManifest]) {
+					const resolve = createRequire(manifest).resolve;
+					const packages = JSON.parse(readFileSync(manifest, "utf8"));
+					for (const name of Object.keys({
+						...packages.dependencies,
+						...packages.devDependencies,
+					})) {
+						if (name.startsWith("@iconify-json/")) {
+							collections.set(
+								name.slice("@iconify-json/".length),
+								resolve(`${name}/icons.json`),
+							);
+						}
+					}
+				}
 				const moduleId = "\0virtual:astro-icon";
 				updateConfig({
 					vite: {
@@ -54,11 +62,9 @@ function consumerIcons(): import("astro").AstroIntegration {
 								load(id) {
 									if (id !== moduleId) return;
 									const icons = Object.fromEntries(
-										collections.map(([name]) => [
-											name.slice("@iconify-json/".length),
-											JSON.parse(
-												readFileSync(resolve(`${name}/icons.json`), "utf8"),
-											),
+										[...collections].map(([name, file]) => [
+											name,
+											JSON.parse(readFileSync(file, "utf8")),
 										]),
 									);
 									return `export default ${JSON.stringify(icons)}; export const config = {};`;

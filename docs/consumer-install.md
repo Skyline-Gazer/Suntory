@@ -17,7 +17,7 @@ pnpm add /path/to/suntory-theme-6.17.0.tgz
 pnpm run build
 ```
 
-The starter declares Astro, its Svelte integration, Svelte and the icon
-collections used by the theme. Keep those dependencies when adapting the
-starter. Astro's image service controls whether it installs Sharp. Install
+The starter declares Astro, its Svelte integration and Svelte. Keep
+those dependencies when adapting the starter. The theme provides its default
+icon collections. Astro's image service controls whether it installs Sharp. Install
 `@astrojs/check` and `typescript` in your site to run Astro diagnostics.
