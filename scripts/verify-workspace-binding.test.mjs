@@ -226,29 +226,43 @@ symbolic_ref)
 config_merge)
 	for a in "$@"; do
 		[ "$a" = "config" ] && saw_config=1
-		[ "$a" = "--get" ] && saw_get=1
+		case "$a" in --get|--get-all) saw_mode=1 ;; esac
 		case "$a" in branch.*.merge) saw_merge=1 ;; esac
 	done
-	[ -n "$saw_config" ] && [ -n "$saw_get" ] && [ -n "$saw_merge" ] && exit 128
+	[ -n "$saw_config" ] && [ -n "$saw_mode" ] && [ -n "$saw_merge" ] && exit 128
 	;;
 config_remote)
 	for a in "$@"; do
 		[ "$a" = "config" ] && saw_config=1
-		[ "$a" = "--get" ] && saw_get=1
+		case "$a" in --get|--get-all) saw_mode=1 ;; esac
 		case "$a" in branch.*.remote) saw_remote=1 ;; esac
 	done
-	[ -n "$saw_config" ] && [ -n "$saw_get" ] && [ -n "$saw_remote" ] && exit 128
+	[ -n "$saw_config" ] && [ -n "$saw_mode" ] && [ -n "$saw_remote" ] && exit 128
 	;;
 esac
 exec "$REAL_GIT" "$@"
 `;
+
+let resolvedHostGit;
+function hostGitExecutable() {
+	if (process.env.GIT_SHIM_REAL) {
+		return process.env.GIT_SHIM_REAL;
+	}
+	if (!resolvedHostGit) {
+		resolvedHostGit = execFileSync("sh", ["-c", "command -v git"], {
+			encoding: "utf8",
+		}).trim();
+		assert.ok(resolvedHostGit, "git must be on PATH for workspace-binding tests");
+	}
+	return resolvedHostGit;
+}
 
 function installGitShim(root, injectFail) {
 	const binDir = join(root, "git-shim-bin");
 	mkdirSync(binDir, { recursive: true });
 	const shimPath = join(binDir, "git");
 	writeFileSync(shimPath, GIT_SHIM_SOURCE, { mode: 0o755 });
-	const realGit = process.env.GIT_SHIM_REAL ?? "/usr/bin/git";
+	const realGit = hostGitExecutable();
 	return {
 		...process.env,
 		PATH: `${binDir}:${process.env.PATH}`,
@@ -709,6 +723,34 @@ test(
 			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
 			res.combined,
 		);
+	},
+);
+
+test(
+	"§4.F-01 multi-valued merge with trailing empty entry still detects unpushed",
+	github,
+	(t) => {
+		const fixture = scratchFixture(t, { product: true });
+		const { repo } = fixture;
+		const branch = git(repo, ["symbolic-ref", "--short", "HEAD"]);
+		commit(repo, "unpushed with multi-valued merge");
+		const mergeKey = `branch.${branch}.merge`;
+		git(repo, ["config", "--add", mergeKey, ""]);
+		const lastGet = spawnSync("git", ["-C", repo, "config", "--get", mergeKey], {
+			encoding: "utf8",
+		});
+		assert.equal(lastGet.status, 0);
+		assert.equal(lastGet.stdout.trim(), "");
+		const getAll = git(repo, ["config", "--get-all", mergeKey]).split("\n");
+		assert.ok(getAll.some((line) => line.trim().length > 0));
+		const res = verifyFixture(fixture, ["--execution-ready"]);
+		assert.equal(
+			res.status,
+			EXIT.WP_EXECUTION_READINESS_UNPUSHED,
+			res.combined,
+		);
+		assert.equal(res.failName, "WP_EXECUTION_READINESS_UNPUSHED");
+		assert.doesNotMatch(res.stdout, /CHECK_OK:execution_readiness/);
 	},
 );
 
