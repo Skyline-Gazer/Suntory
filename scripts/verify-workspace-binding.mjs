@@ -227,6 +227,24 @@ function sharesProductLineage(worktree, productDevSha) {
 
 const HEADS_PREFIX = "refs/heads/";
 
+function readConfigAllValues(worktree, key) {
+	const res = gitCapture(worktree, ["config", "--get-all", key]);
+	if (!res.ok) {
+		if (res.status === 1) {
+			return { kind: "absent" };
+		}
+		return { kind: "error" };
+	}
+	const values = res.out
+		.split("\n")
+		.map((line) => line.trim())
+		.filter(Boolean);
+	if (values.length === 0) {
+		return { kind: "empty" };
+	}
+	return { kind: "values", values };
+}
+
 function readBranchShortName(worktree) {
 	const sym = gitCapture(worktree, ["symbolic-ref", "--quiet", "HEAD"]);
 	if (sym.ok) {
@@ -257,8 +275,8 @@ function verifyUnpushedWhenTracked(worktree) {
 
 	const mergeKey = `branch.${branchFirst}.merge`;
 	const remoteKey = `branch.${branchFirst}.remote`;
-	const merge = gitCapture(worktree, ["config", "--get", mergeKey]);
-	const remote = gitCapture(worktree, ["config", "--get", remoteKey]);
+	const merge = readConfigAllValues(worktree, mergeKey);
+	const remote = readConfigAllValues(worktree, remoteKey);
 
 	const branchSecond = readBranchShortName(worktree);
 	if (!branchSecond || branchSecond !== branchFirst) {
@@ -269,27 +287,30 @@ function verifyUnpushedWhenTracked(worktree) {
 		);
 	}
 
-	const mergeAbsent = !merge.ok && merge.status === 1;
-	const remoteAbsent = !remote.ok && remote.status === 1;
-	if (mergeAbsent && remoteAbsent) {
-		return;
-	}
-
-	if (!merge.ok && merge.status !== 1) {
+	if (merge.kind === "error") {
 		fail(
 			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
 			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
 			`${mergeKey} query failed`,
 		);
 	}
-	if (!remote.ok && remote.status !== 1) {
+	if (remote.kind === "error") {
 		fail(
 			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
 			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
 			`${remoteKey} query failed`,
 		);
 	}
-	if (!merge.ok || !remote.ok || !merge.out || !remote.out) {
+
+	const mergeAbsent = merge.kind === "absent";
+	const remoteAbsent = remote.kind === "absent";
+	if (mergeAbsent && remoteAbsent) {
+		return;
+	}
+
+	const mergeConfigured = merge.kind === "values";
+	const remoteConfigured = remote.kind === "values";
+	if (!(mergeConfigured && remoteConfigured)) {
 		fail(
 			EXIT.WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE,
 			"WP_EXECUTION_READINESS_UPSTREAM_UNAVAILABLE",
