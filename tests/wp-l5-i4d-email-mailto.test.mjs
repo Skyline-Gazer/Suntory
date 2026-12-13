@@ -106,11 +106,17 @@ ${result.stdout}
 ${result.stderr}`,
 	);
 	const html = readFileSync(path.join(root, "dist", "index.html"), "utf8");
-	const anchor = html.match(
-		/<a href="#" data-encoded-email="([^"]+)" onclick="([^"]+)"/,
+	const anchors = [
+		...html.matchAll(
+			/<a href="#" data-encoded-email="([^"]+)" onclick="([^"]+)"/g,
+		),
+	];
+	assert.equal(
+		anchors.length,
+		2,
+		"built page must contain both protected anchors",
 	);
-	assert.ok(anchor, "built page must contain a protected anchor");
-	const [, encoded, onclick] = anchor;
+	const [, encoded, onclick] = anchors[0];
 	const script = htmlAttrToJs(onclick);
 	const payload = Buffer.from(encoded, "base64").toString("utf8");
 	const href = executeOnclick(script, encoded);
@@ -118,6 +124,18 @@ ${result.stderr}`,
 		{ payload, href },
 		{ payload: utf8Address, href: `mailto:${utf8Address}` },
 	);
+	const [, escapedEncoded, escapedOnclick] = anchors[1];
+	const escapedHref = executeOnclick(
+		htmlAttrToJs(escapedOnclick),
+		escapedEncoded,
+	);
+	assert.equal(
+		escapedHref,
+		"mailto:测试%3Fdesk@例え.jp?subject=Sales%20%26%20Support&body=Hello%0D%0AThanks",
+	);
+	const fields = new URL(escapedHref).searchParams;
+	assert.equal(fields.get("subject"), "Sales & Support");
+	assert.equal(fields.get("body"), "Hello\r\nThanks");
 	assert.ok(
 		!html.includes(utf8Address),
 		"the unencoded address must stay out of HTML",
