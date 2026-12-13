@@ -1,34 +1,19 @@
 Base: ce93f7085fb4fbd3dba36cf893269fee6372c7de
-Candidate: 8f016c5e616f5fbab6cd4a7f4d4e39d6d274db6b
+Candidate: b7c2746f5617a69943807dff886fc24d0d1c9d4e
 Command: node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs
-✔ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (1.853996ms)
-✔ D1: leading U+FEFF survives the mailto decoder (0.496019ms)
-✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (2.440059ms)
-✖ D2 boundary: the plugin encodes and restores a raw UTF-8 href (2.169841ms)
-✔ D2 retained build: the generated mailto resolves to the original address (2937.89661ms)
+✔ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (1.697704ms)
+✔ D1: leading U+FEFF survives the mailto decoder (0.520327ms)
+✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (2.433483ms)
+✔ D2 boundary: the plugin encodes and restores a raw UTF-8 href (2.469147ms)
+✔ D2 retained build: the generated mailto resolves to the original address (2900.594089ms)
 ℹ Built payload: %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp; decoded href: mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp
 ℹ tests 5
 ℹ suites 0
-ℹ pass 4
-ℹ fail 1
+ℹ pass 5
+ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3190.139447
+ℹ duration_ms 3137.632527
 
-✖ failing tests:
-
-test at tests/wp-l5-i4d-email-mailto.test.mjs:77:1
-✖ D2 boundary: the plugin encodes and restores a raw UTF-8 href (2.169841ms)
-  TypeError [Error]: Cannot read properties of undefined (reading 'replace')
-      at runHandlerScript (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:44:23)
-      at executeOnclick (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:39:2)
-      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:91:15)
-      at Test.runInAsyncScope (node:async_hooks:227:14)
-      at Test.run (node:internal/test_runner/test:1402:25)
-      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
-      at Test.postRun (node:internal/test_runner/test:1542:19)
-      at Test.run (node:internal/test_runner/test:1467:12)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
-
-Shell exit status: 1
+Shell exit status: 0

@@ -1,13 +1,13 @@
 Base: ce93f7085fb4fbd3dba36cf893269fee6372c7de
-Candidate: 8f016c5e616f5fbab6cd4a7f4d4e39d6d274db6b
+Candidate: b7c2746f5617a69943807dff886fc24d0d1c9d4e
 Restored from base: src/utils/email-utils.ts
 Restored from base: src/plugins/rehype-email-protection.mjs
 Command: node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs
-✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (3.027964ms)
-✖ D1: leading U+FEFF survives the mailto decoder (0.69785ms)
-✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (1.359973ms)
-✖ D2 boundary: the plugin encodes and restores a raw UTF-8 href (1.060033ms)
-✔ D2 retained build: the generated mailto resolves to the original address (3044.289436ms)
+✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (2.96853ms)
+✖ D1: leading U+FEFF survives the mailto decoder (0.681909ms)
+✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (1.31614ms)
+✖ D2 boundary: the plugin encodes and restores a raw UTF-8 href (0.976384ms)
+✔ D2 retained build: the generated mailto resolves to the original address (2698.055634ms)
 ℹ Built payload: %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp; decoded href: mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp
 ℹ tests 5
 ℹ suites 0
@@ -16,12 +16,12 @@ Command: node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3289.952025
+ℹ duration_ms 2960.332785
 
 ✖ failing tests:
 
 test at tests/wp-l5-i4d-email-mailto.test.mjs:55:1
-✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (3.027964ms)
+✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (2.96853ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected
 
@@ -43,7 +43,7 @@ test at tests/wp-l5-i4d-email-mailto.test.mjs:55:1
   }
 
 test at tests/wp-l5-i4d-email-mailto.test.mjs:60:1
-✖ D1: leading U+FEFF survives the mailto decoder (0.69785ms)
+✖ D1: leading U+FEFF survives the mailto decoder (0.681909ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected
 
@@ -67,7 +67,7 @@ test at tests/wp-l5-i4d-email-mailto.test.mjs:60:1
   }
 
 test at tests/wp-l5-i4d-email-mailto.test.mjs:77:1
-✖ D2 boundary: the plugin encodes and restores a raw UTF-8 href (1.060033ms)
+✖ D2 boundary: the plugin encodes and restores a raw UTF-8 href (0.976384ms)
   InvalidCharacterError: Invalid character
       at btoa (node:buffer:1402:11)
       at base64Encode (file:///home/ian/orca/workspaces/Suntory/cetacean/src/plugins/rehype-email-protection.mjs:18:10)

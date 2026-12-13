@@ -4,16 +4,23 @@
   "date": "2026-12-13",
   "candidate": {
     "base": "ce93f7085fb4fbd3dba36cf893269fee6372c7de",
-    "head": "2eedbca3ea24ec5685a5c48d1384adbfa459f46a",
-    "tree": "a3cad45802246b3f150d366f6994845863391690",
-    "receipt_commit_scope": "The following commit carries only the receipt and captures under receipts/. Candidate identity refers to its tested parent so the receipt need not hash itself."
+    "head": "b7c2746f5617a69943807dff886fc24d0d1c9d4e",
+    "tree": "045927d5c4dcede75135d5d0b8393365fc91b2e3",
+    "receipt_commit_scope": "The following commit carries only the receipt and captures under receipts/. Candidate identity refers to its tested parent so the receipt need not hash itself.",
+    "retained_d3_d4_evidence_revision": "2eedbca3ea24ec5685a5c48d1384adbfa459f46a",
+    "retained_d3_d4_evidence_tree": "a3cad45802246b3f150d366f6994845863391690"
   },
   "contract": {
     "path": "docs/wp-l5-i4d-contract.md",
     "sha256": "a24325622153c6235fd420f701c6407918273692cb3bdf5c00ab07c7437f6ef7",
-    "dispatch_hash_match": true
+    "dispatch_hash_match": true,
+    "delta_v1_1": {
+      "path": "docs/wp-l5-i4d-contract-delta-v1.1.md",
+      "sha256": "e2f008a519ce439cab95f727d3765f5cd01f51873e87b54f26c6fc2944d65864",
+      "dispatch_hash_match": true
+    }
   },
-  "tdd_order": "These runs compare named-base source with the candidate while retaining the revised tests. The implementation was already present before the recovery captures. They establish regression evidence, not test-first chronology.",
+  "tdd_order": "D1 retains its retrospective classification and observables. D2 uses the plugin-boundary unit RED and a retained build test that passes on both revisions, per delta v1.1. D3 and D4 keep the original captures, evidence revision and classifications.",
   "requirements": {
     "D1": {
       "tdd_classification": "RETROSPECTIVE_REGRESSION",
@@ -22,35 +29,40 @@
         "exit_status": 1,
         "observed": "The fake element receives mailto:æµ\\x8Bè¯\\x95@ä¾\\x8Bã\\x81\\x88.jp.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-red.txt",
-        "capture_sha256": "b238333fcd27ee7502afb9c299de5bcedafcf1092ec5f4e4f7804b5738fa28c2"
+        "capture_sha256": "fd788360fb6b80ecd684c64306851f0ae038a6524a51fa80db1be660b11f518d"
       },
       "green": {
         "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 0,
         "observed": "The fake element receives mailto:测试@例え.jp. ASCII and a leading U+FEFF remain intact.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-green.txt",
-        "capture_sha256": "858c89e299a27cb27800a6a691fecd702189955690475691f5fcb06e283f9f0a"
+        "capture_sha256": "dcbe05320078b9bd9b4b6ee16d939d3f347ac461f1cc2bce7ea0a25e9b70bf62"
       },
       "negative_control": "Comparing the actual ASCII href to the expected UTF-8 href raises ERR_ASSERTION."
     },
     "D2": {
-      "tdd_classification": "RETROSPECTIVE_REGRESSION",
+      "tdd_classification": "NOT_VERIFIED_ORDER",
+      "classification_reason": "The retained end-to-end Markdown path passes at the named base. Its link, autolink, reference and titled forms percent-encode the href before rehype, and raw HTML bypasses the transformer. The unit RED independently establishes the raw-href boundary defect.",
       "red": {
         "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 1,
-        "observed": "The actual Astro production fixture builds. The Markdown pipeline percent-encodes the address before rehype, leaving the decoded payload %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp and the same percent-encoding in the click href.",
+        "observed": "At the plugin boundary the base transformer receives an element with href mailto:测试@例え.jp and throws InvalidCharacterError: Invalid character.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-red.txt",
-        "capture_sha256": "b238333fcd27ee7502afb9c299de5bcedafcf1092ec5f4e4f7804b5738fa28c2"
+        "capture_sha256": "fd788360fb6b80ecd684c64306851f0ae038a6524a51fa80db1be660b11f518d"
       },
       "green": {
         "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 0,
-        "observed": "The production fixture runs the registered themeMarkdown pipeline. Anchor payload is 测试@例え.jp, executing its onclick yields mailto:测试@例え.jp, and HTML omits the clear address. A second link preserves the encoded question mark and all query escapes while decoding the recipient’s UTF-8 characters. The third link preserves a leading U+FEFF.",
+        "observed": "The transformer replaces the raw href with a protected anchor. The base64 payload decodes to 测试@例え.jp and the generated handler restores mailto:测试@例え.jp exactly.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-green.txt",
-        "capture_sha256": "858c89e299a27cb27800a6a691fecd702189955690475691f5fcb06e283f9f0a"
+        "capture_sha256": "dcbe05320078b9bd9b4b6ee16d939d3f347ac461f1cc2bce7ea0a25e9b70bf62"
       },
-      "negative_control": "Feeding the generated onclick a different encoded mailbox trips the href equality assertion.",
-      "contract_evidence_gap": "The frozen contract predicts InvalidCharacterError on the real build path. The retained baseline instead builds and fails both exact-address predicates. The specified exception was not reproduced."
+      "retained_build": {
+        "observed": "The baseline and candidate each build the Markdown fixture successfully. Both retain payload %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp and href mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp, which resolves to the original address. Escaped headers and the encoded leading U+FEFF also survive.",
+        "baseline_test": "PASS in the combined RED capture",
+        "candidate_test": "PASS in the combined GREEN capture"
+      },
+      "negative_control": "Feeding the boundary-generated onclick a different encoded mailbox trips the href equality assertion."
     },
     "D3": {
       "tdd_classification": "RETROSPECTIVE_REGRESSION",
@@ -106,7 +118,7 @@
   ],
   "validation": {
     "revision": "99fd8bd8a819dd854e8b4c44a6574d66e1ff3f00",
-    "revision_note": "Local full-site checks used a snapshot before the leading U+FEFF and test-harness follow-up. The six focused captures test the final candidate.",
+    "revision_note": "The local full-site checks refer to the earlier recorded revision. Delta v1.1 refreshed only the D1 and D2 captures and retained D3 and D4 evidence at its original revision.",
     "checks": [
       {
         "command": "pnpm build",
@@ -139,7 +151,13 @@
       "candidate_revision": "219f94847c160dc85dbca67f2200538abdf83270",
       "command": "bash scripts/r8-packed-test.sh",
       "exit_status": 1,
-      "observed": "The packed consumer build stopped before assertions with Cannot compile paragraph node on both named-base and candidate production sources."
+      "observed": "The packed consumer build stopped before assertions with Cannot compile paragraph node on both named-base and candidate production sources.",
+      "candidate_command": "R8_KEEP_WORK=1 bash scripts/r8-packed-test.sh",
+      "baseline_command": "bash scripts/r8-packed-test.sh",
+      "prerequisite_exit_status": 1,
+      "packed_assertions_status": "NOT_VERIFIED",
+      "failure_text": "Failed to parse Markdown file \".../site/content/posts/bonjour.md\":\nCannot compile `paragraph` node",
+      "diagnosis": "The same hast-util-raw Markdown compilation failure occurred with named-base and candidate production sources in the local shared-dependency fixture. The archive was created, then the consumer build failed before producing a usable packed dist. This is a local packed-fixture or dependency-environment issue rather than a WP-L5-I4D regression. The precise cause is undetermined; the logs do not show disk exhaustion or a network failure."
     }
   },
   "environment": "Focused tests reused the coordinators' existing dependency tree. A separate disposable validation snapshot used a symlink mirror; pnpm build automatically reconciled its local dependency layout before running. TMPDIR, TMP and TEMP stayed in the workspace.",
@@ -152,7 +170,7 @@
       "exit_status": 1,
       "observed": "With the new fixture, the prior candidate assigned mailto:测试?desk@例え.jp?subject=Sales & Support&body=Hello\r\nThanks. The ASCII recipient escape and the subject and body escapes were lost."
     },
-    "green": "The D1/D2 GREEN capture includes the additional fixture assertions. The href keeps %3F in the recipient, the parsed subject is Sales & Support, and the parsed body keeps the line break."
+    "green": "Delta v1.1 restores literal recipient handling. The D1/D2 GREEN fixture preserves %3F and all query escapes, and parsed subject and body retain their values."
   },
   "additional_review_findings": [
     {
@@ -181,8 +199,8 @@
     },
     {
       "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032404",
-      "disposition": "BLOCKING pending independent interpretation",
-      "reason": "The real D2 build preserves the observable regression while disagreeing with the predicted exception. The contract is byte-frozen and the receipt records the evidence gap."
+      "disposition": "FIXED",
+      "reason": "Contract delta v1.1 corrects the predicted RED. The revised capture contains the boundary InvalidCharacterError and a passing Markdown build."
     },
     {
       "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032409",
@@ -208,7 +226,7 @@
       "red_revision": "67ff57650cc921bea83be2fb61434a3ca60a3424",
       "red_command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
       "red_exit_status": 1,
-      "evidence": "Both original candidate decoders stripped a leading U+FEFF. Both new assertions pass in the D1/D2 GREEN capture."
+      "evidence": "D1 still verifies a raw leading U+FEFF. The D2 build retains the pre-escaped leading U+FEFF with literal recipient handling, and the plugin decoder retains its ignoreBOM option for raw UTF-8 inputs."
     },
     {
       "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905081115",
