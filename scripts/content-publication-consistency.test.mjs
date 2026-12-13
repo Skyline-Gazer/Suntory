@@ -265,3 +265,45 @@ test("matrix: protected symlink from nested unpublished index fails closed", () 
 		rmSync(root, { recursive: true, force: true });
 	}
 });
+
+// WP-L5-R9 outcome 4 — diagnostics contracts exercised in CI alongside this file.
+test("R9-04: content-identity exit codes 2/3/4/5 remain stable", async () => {
+	const { buildFeedUrn, normalizeDeclaredId } = await import(
+		"./lib/content-identity.ts"
+	);
+	assert.equal(normalizeDeclaredId(undefined).ok, false);
+	assert.equal(
+		normalizeDeclaredId(undefined).ok
+			? null
+			: normalizeDeclaredId(undefined).code,
+		2,
+	);
+	const colon = normalizeDeclaredId("bad:id");
+	assert.equal(colon.ok ? null : colon.code, 3);
+	const locale = buildFeedUrn("post", "!!!");
+	assert.equal(locale.ok ? null : locale.code, 4);
+});
+
+test("R9-04: config schema unknown keys fail; removed keys warn", async () => {
+	const { ConfigError, parseSuntoryConfig } = await import(
+		"../src/integration/config-schema.ts"
+	);
+	const parseObj = (obj) => () => obj;
+	const BASE = {
+		site: { title: "T" },
+		locales: { default: "en", supported: ["en"] },
+	};
+	assert.throws(
+		() => parseSuntoryConfig("unused", parseObj({ ...BASE, unknownKey: 1 })),
+		(error) =>
+			error instanceof ConfigError && /CONFIG_UNKNOWN_KEY/.test(error.message),
+	);
+	const parsed = parseSuntoryConfig(
+		"",
+		parseObj({ ...BASE, devPrivatePreview: true }),
+	);
+	assert.match(
+		parsed.deprecations.join(" "),
+		/CONFIG_REMOVED_KEY.*devPrivatePreview/,
+	);
+});

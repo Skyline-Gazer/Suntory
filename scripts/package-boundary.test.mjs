@@ -1,9 +1,16 @@
 // WP-L5-PKG — boundary tests (contract §5 P-01..P-04, P-06, §15 TDD).
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import {
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, join as joinPath } from "node:path";
 import { test } from "node:test";
 import { parseAllDocuments } from "yaml";
 import {
@@ -15,8 +22,30 @@ import {
 	defaultRepoRoot,
 	readPackageManifest,
 } from "./check-package-boundary.mjs";
+import {
+	assertNestedPackageAbsent,
+	assertSinglePackageTarball,
+	assertUserPathsOutsidePackage,
+	assertUserTreeUnchanged,
+	cleanupDir,
+	hashUserTree,
+	installThemeTarball,
+	packTarballAtCommit,
+	packTarballInRepo,
+	registryEnv,
+	runConsumerBuild,
+	scaffoldConsumerSite,
+	scratchTmp,
+	seedUserOwnedMarkers,
+	tarballDigest,
+} from "./lib/consumer-contract.mjs";
 
 const repoRoot = defaultRepoRoot();
+
+execFileSync("node", ["scripts/build-theme-package.mjs"], {
+	cwd: repoRoot,
+	stdio: "pipe",
+});
 
 function npmPackDryRunPaths() {
 	const out = execFileSync(
@@ -151,4 +180,176 @@ test("P-06 controls: accept the locked pin and reject ranges or drift", () => {
 	assertTakumiPin("2.22.1", "2.22.1");
 	assert.throws(() => assertTakumiPin("^2.22.1", "2.22.1"), /pinned exactly/);
 	assert.throws(() => assertTakumiPin("2.23.2", "2.22.1"), /match pnpm-lock/);
+});
+
+// --- WP-L5-R9 consumer contract (outcomes 2–3, 5; negative controls §5) ---
+
+const R9_BASE_COMMIT =
+	process.env.SUNTORY_R9_BASE_COMMIT ??
+	"d90c0e97a4c726f32178412b46ec7a6ca41f4295";
+
+const consumerE2e =
+	process.env.SUNTORY_R9_CONSUMER_E2E === "1" ||
+	process.env.CI === "true" ||
+	process.env.GITHUB_ACTIONS === "true";
+
+test("R9-05: packed theme is one package without user-owned trees or nested node_modules", () => {
+	const dir = mkdtempSync(join(tmpdir(), "suntory-r9-pack-"));
+	try {
+		const tarball = packTarballInRepo(repoRoot, dir);
+		const paths = execFileSync("tar", ["-tzf", tarball], { encoding: "utf8" })
+			.trim()
+			.split("\n")
+			.map((p) => p.replace(/^package\//, ""));
+		auditTarballInventory(paths);
+		assertSinglePackageTarball(tarball);
+		assertUserPathsOutsidePackage(
+			execFileSync("tar", ["-tzf", tarball], { encoding: "utf8" })
+				.trim()
+				.split("\n"),
+		);
+	} finally {
+		cleanupDir(dir);
+	}
+});
+
+test("R9 negative: nested secondary package manifest is rejected", () => {
+	assert.throws(
+		() =>
+			assertNestedPackageAbsent([
+				"package/package.json",
+				"package/nested-site/package.json",
+			]),
+		/nested package manifest/,
+	);
+});
+
+test("R9 negative: user-file overwrite is detected by the user-tree hasher", () => {
+	const site = mkdtempSync(join(scratchTmp(), "suntory-r9-hash-"));
+	scaffoldConsumerSite(site);
+	seedUserOwnedMarkers(site);
+	const before = hashUserTree(site);
+	writeFileSync(
+		joinPath(site, "content", "posts", "user-seed.md"),
+		"tampered\n",
+	);
+	const after = hashUserTree(site);
+	assert.throws(
+		() => assertUserTreeUnchanged(before, after, "tamper control"),
+		/hash mismatch/,
+	);
+	cleanupDir(site);
+});
+
+test("R9 negative: install that requires legacy peer overrides fails closed", () => {
+	const packDir = mkdtempSync(join(scratchTmp(), "suntory-r9-peer-tgz-"));
+	const site = mkdtempSync(join(scratchTmp(), "suntory-r9-peer-"));
+	try {
+		const tarball = packTarballInRepo(repoRoot, packDir);
+		writeFileSync(
+			joinPath(site, "package.json"),
+			JSON.stringify(
+				{
+					name: "peer-negative",
+					private: true,
+					dependencies: {
+						astro: "5.7.13",
+						"suntory-theme": `file:${tarball}`,
+					},
+				},
+				null,
+				2,
+			),
+		);
+		writeFileSync(
+			joinPath(site, ".npmrc"),
+			"registry=https://registry.npmjs.org/\nlegacy-peer-deps=false\n",
+		);
+		const res = spawnSync("npm", ["install", "--no-fund", "--no-audit"], {
+			cwd: site,
+			env: registryEnv(),
+			encoding: "utf8",
+		});
+		assert.notEqual(
+			res.status,
+			0,
+			`expected peer-broken install to fail; stdout=${res.stdout} stderr=${res.stderr}`,
+		);
+		assert.match(
+			`${res.stdout}${res.stderr}`,
+			/legacy-peer-deps|ERESOLVE|peer dep/i,
+		);
+	} finally {
+		cleanupDir(site);
+		cleanupDir(packDir);
+	}
+});
+
+for (const packageManager of ["npm", "pnpm"]) {
+	test(`R9-02: clean ${packageManager} consumer install builds at / and /blog/`, {
+		skip: !consumerE2e,
+		timeout: 900_000,
+	}, (t) => {
+		const scratch = mkdtempSync(
+			join(scratchTmp(), `suntory-r9-${packageManager}-`),
+		);
+		const packDir = mkdtempSync(join(scratchTmp(), "suntory-r9-tgz-"));
+		t.after(() => {
+			cleanupDir(scratch);
+			cleanupDir(packDir);
+		});
+		const tarball = packTarballInRepo(repoRoot, packDir);
+		const digest = tarballDigest(tarball);
+		const site = joinPath(scratch, "site");
+		mkdirSync(site, { recursive: true });
+		scaffoldConsumerSite(site);
+		installThemeTarball(site, tarball, packageManager);
+		runConsumerBuild(site, "/", packageManager);
+		assert.ok(existsSync(joinPath(site, "dist", "index.html")));
+		runConsumerBuild(site, "/blog/", packageManager);
+		assert.ok(existsSync(joinPath(site, "dist", "index.html")));
+		const lockfile =
+			packageManager === "pnpm"
+				? joinPath(site, "pnpm-lock.yaml")
+				: joinPath(site, "package-lock.json");
+		assert.ok(existsSync(lockfile), `missing lockfile for ${packageManager}`);
+		t.diagnostic(`${packageManager} tarball sha256=${digest}`);
+	});
+}
+
+test("R9-03: upgrade and rollback preserve the user-owned tree", {
+	skip: !consumerE2e,
+	timeout: 1_200_000,
+}, (t) => {
+	const scratch = mkdtempSync(join(scratchTmp(), "suntory-r9-upgrade-"));
+	const packDir = mkdtempSync(join(scratchTmp(), "suntory-r9-tgz-"));
+	t.after(() => {
+		cleanupDir(scratch);
+		cleanupDir(packDir);
+	});
+	const priorTarball = packTarballAtCommit(repoRoot, R9_BASE_COMMIT, packDir);
+	const nextTarball = packTarballInRepo(repoRoot, packDir);
+	t.diagnostic(`prior sha256=${tarballDigest(priorTarball)}`);
+	t.diagnostic(`next sha256=${tarballDigest(nextTarball)}`);
+	const site = joinPath(scratch, "site");
+	mkdirSync(site, { recursive: true });
+	scaffoldConsumerSite(site);
+	installThemeTarball(site, priorTarball, "npm");
+	seedUserOwnedMarkers(site);
+	const afterInstall = hashUserTree(site);
+	t.diagnostic(
+		`user-tree after prior install aggregate=${afterInstall.aggregate}`,
+	);
+	runConsumerBuild(site, "/");
+	const afterBuild = hashUserTree(site);
+	t.diagnostic(`user-tree after prior build aggregate=${afterBuild.aggregate}`);
+	assertUserTreeUnchanged(afterInstall, afterBuild, "after prior build");
+	installThemeTarball(site, nextTarball, "npm");
+	const afterUpgrade = hashUserTree(site);
+	t.diagnostic(`user-tree after upgrade aggregate=${afterUpgrade.aggregate}`);
+	assertUserTreeUnchanged(afterInstall, afterUpgrade, "after upgrade");
+	installThemeTarball(site, priorTarball, "npm");
+	const afterRollback = hashUserTree(site);
+	t.diagnostic(`user-tree after rollback aggregate=${afterRollback.aggregate}`);
+	assertUserTreeUnchanged(afterInstall, afterRollback, "after rollback");
 });
