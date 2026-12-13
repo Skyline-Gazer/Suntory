@@ -22,6 +22,11 @@ export default defineConfig({
 			testDir: "tests",
 			testMatch: "wp-l5-i4a-category-query.spec.ts",
 		},
+		{
+			name: "wp-l5-i4b",
+			testDir: "tests",
+			testMatch: "wp-l5-i4b-nav-a11y.spec.ts",
+		},
 	],
 	timeout: 60000,
 	expect: { timeout: 10000 },

@@ -31,6 +31,7 @@
     "test:content-publication": "node --import tsx --test scripts/content-publication-consistency.test.mjs",
     "test:scheduled-discovery": "node --import tsx --test scripts/scheduled-discovery.test.mjs",
     "test:wp-l5-i4a-schema": "node --import tsx --test scripts/wp-l5-i4a-schema.test.mjs",
+    "test:wp-l5-i4b": "node --import tsx --test scripts/wp-l5-i4b-*.test.mjs",
     "test:consumer-contract": "SUNTORY_R9_CONSUMER_E2E=1 node --test scripts/package-boundary.test.mjs --test-name-pattern=R9-"
   },
   "dependencies": {

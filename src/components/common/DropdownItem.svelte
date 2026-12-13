@@ -36,6 +36,7 @@ const allClasses = $derived.by(() => {
 </script>
 
 <button
+	type="button"
 	class={allClasses}
 	{onclick}
 	{role}

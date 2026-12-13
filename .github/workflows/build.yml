@@ -170,7 +170,7 @@ jobs:
 
       - name: WP-L5-I4A scheduled discovery and schema (post-build dist)
         if: matrix.node == 22
-        run: pnpm test:wp-l5-i4a-schema && pnpm test:scheduled-discovery
+        run: pnpm test:wp-l5-i4a-schema && pnpm test:wp-l5-i4b && pnpm test:scheduled-discovery
 
       - name: Test multilingual feeds and sitemap from the packed theme
         if: matrix.node == 22
