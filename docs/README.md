@@ -12,6 +12,7 @@
 | [`deployment.md`](deployment.md) | 部署：构建管线、Vercel / Cloudflare Workers / GitHub Pages |
 | [`packaging-contract.md`](packaging-contract.md) | npm 包边界、公开入口与运行时文件 |
 | [`consumer-install.md`](consumer-install.md) | 使用 npm 或 pnpm 安装主题包并构建站点 |
+| [`wp-l5-r9-contract.md`](wp-l5-r9-contract.md) | R9 消费者契约冻结条款（WP-L5-R9 / GATE-L5-R9） |
 | [`wp-l5-pkg-contract-delta-r2.md`](wp-l5-pkg-contract-delta-r2.md) | 主题包验收范围修订，涵盖文章发布和附件 |
 | [`upgrade.md`](upgrade.md) | 主题升级、回滚与内容迁移 |
 | [`conventions.md`](conventions.md) | 约定：代码风格、命名、滚动性能、提交规范 |

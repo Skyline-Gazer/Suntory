@@ -236,6 +236,14 @@ jobs:
             scripts/lib/build-fingerprint.ts
           run_package_tests WP-11C-PERF scripts/perf-budget-gate.test.mjs \
             scripts/perf-budget-gate.mjs
+          run_package_tests WP-L5-R9-BOUNDARY scripts/package-boundary.test.mjs \
+            package.json pnpm-lock.yaml scripts/check-package-boundary.mjs \
+            scripts/build-theme-package.mjs bin/cli.mjs index.mjs index.d.ts
+          run_package_tests WP-L5-R9-PUBLISH scripts/content-publication-consistency.test.mjs \
+            src/integration/attachment-publisher.ts src/lib/attachment-containment.ts \
+            src/integration/theme-sitemap.mjs src/lib/content-loader.ts
+          run_package_tests WP-L5-R9-DIAG scripts/content-identity.test.mjs \
+            scripts/lib/content-identity.ts src/lib/content-identity.ts
 
           if [[ -f scripts/base-path.test.mjs ]]; then
             echo "+ BASE_URL=/blog/ pnpm build"
