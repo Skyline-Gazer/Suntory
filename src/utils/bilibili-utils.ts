@@ -26,7 +26,7 @@ async function fetchBilibiliByType(
 	const firstRes = await fetch(
 		`${BILIBILI_API}?type=${type}&vmid=${uid}&pn=1&ps=${PAGE_SIZE}`,
 	);
-	if (!firstRes.ok) {
+	if (firstRes.status !== 200) {
 		throw new Error(`[Bilibili] 首页请求失败 (状态码: ${firstRes.status})`);
 	}
 	const firstJson = await firstRes.json();
@@ -48,7 +48,7 @@ async function fetchBilibiliByType(
 					`${BILIBILI_API}?type=${type}&vmid=${uid}&pn=${pn}&ps=${PAGE_SIZE}`,
 				)
 					.then((r) => {
-						if (!r.ok)
+						if (r.status !== 200)
 							throw new Error(`[Bilibili] 请求失败 (状态码: ${r.status})`);
 						return r.json();
 					})

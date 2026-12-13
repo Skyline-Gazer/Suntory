@@ -61,7 +61,7 @@ function makeFixtureTree() {
 	return { root, imagePath, outputRel: "src/constants/lqips.json" };
 }
 
-test("D4 replacement: in-place image swap changes placeholder value", () => {
+test("D4 replacement: in-place image swap changes placeholder value", (context) => {
 	const { root, imagePath, outputRel } = makeFixtureTree();
 	try {
 		const first = runGenerate(root, outputRel);
@@ -71,6 +71,7 @@ test("D4 replacement: in-place image swap changes placeholder value", () => {
 		writeFileSync(imagePath, BLUE_PNG);
 		const second = runGenerate(root, outputRel);
 		const secondMap = JSON.parse(second);
+		context.diagnostic(`${key}: ${firstMap[key]} → ${secondMap[key]}`);
 		assert.notEqual(
 			secondMap[key],
 			firstMap[key],

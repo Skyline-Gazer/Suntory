@@ -12,7 +12,10 @@ globalThis.fetch = async (input, init) => {
 		return originalFetch(input, init);
 	}
 	if (mode === "fail-http") {
-		return new Response("upstream down", { status: 503 });
+		return Response.json(
+			{ code: 0, data: { list: [], total: 0 } },
+			{ status: 503 },
+		);
 	}
 	if (mode === "fail-code") {
 		return new Response(JSON.stringify({ code: -412, message: "stub" }), {
