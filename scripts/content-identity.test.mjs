@@ -10,6 +10,7 @@
 //     uppercase pct-encoding, canonical lowercase BCP-47 locale.
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
 	assertFeedIdentitiesUnique,
@@ -211,4 +212,26 @@ test("rename/move invariance: the URN contains no path, slug, or URL component",
 	assert.equal(a.ok ? a.urn : "", b.ok ? b.urn : "");
 	assert.ok(!(a.ok ? a.urn : "").includes("posts/"));
 	assert.ok(!(a.ok ? a.urn : "").includes(".md"));
+});
+
+test("R8.4 built root RSS and Atom have matching locale-qualified identities", () => {
+	const rss = readFileSync("dist/rss.xml", "utf8");
+	const atom = readFileSync("dist/atom.xml", "utf8");
+	const guids = Array.from(
+		rss.matchAll(/<guid isPermaLink="false">([^<]+)<\/guid>/g),
+		(m) => m[1],
+	);
+	const ids = Array.from(
+		atom.matchAll(/<entry>\s*<id>([^<]+)<\/id>/g),
+		(m) => m[1],
+	);
+	assert.ok(guids.includes("urn:post:code-examples:zh-cn"));
+	assert.equal(guids.length, rss.match(/<item>/g)?.length);
+	assert.equal(ids.length, atom.match(/<entry>/g)?.length);
+	assert.deepEqual(guids, ids);
+	for (const urn of ids) {
+		const [, , id, locale] = urn.split(":");
+		assert.equal(locale, "zh-cn");
+		assert.equal(buildFeedUrn(id, locale).urn, urn);
+	}
 });

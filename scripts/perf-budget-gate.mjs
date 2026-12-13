@@ -254,12 +254,9 @@ function extractCssRule(content, start) {
  *
  * Determinism / clock-leak handling: the counts are gate inputs in strict
  * mode (non-zero -> RED, exercised by the TDD suite). The CLI defaults to
- * telemetry mode (`strictDeterminism: false`) because current `dev` ships two
- * registered non-determinism sources OUTSIDE the WP-11C write scope — the SSR
- * banner subtitle random (`src/utils/banner-visibility-utils.ts:59`,
- * WP-03/10 scope) and the RSS wall-clock `lastBuildDate`
- * (`src/pages/rss.xml.ts:46`, WP-11A scope). The gate surfaces their counts
- * as telemetry so an 11A-scope fix flips CI to strict without touching 11C.
+ * telemetry mode (`strictDeterminism: false`) because the SSR banner subtitle random
+ * (`src/utils/banner-visibility-utils.ts:59`, WP-03/10 scope) remains.
+ * R8 feed dates derive from content and CI compares all feed/sitemap bytes.
  */
 export function evaluateBudget(measurements, context = {}) {
 	const strictDeterminism = context.strictDeterminism !== false;

@@ -31,6 +31,7 @@ import {
 } from "@/constants/constants";
 import { defaultFavicons } from "@/constants/icon";
 import type { Favicon } from "@/types/config";
+import { alternateLinks, feedPrefix } from "@/utils/feed-utils";
 import { isHomePage } from "@/utils/layout-utils";
 import { getAuthorAvatarUrl, getSiteLogo } from "@/utils/schema-image";
 import {
@@ -133,6 +134,10 @@ const siteLogo = await getSiteLogo();
 
 // canonical：对 /archive/ 与 /search/ 剥离查询串，避免筛选视图自我 canonical 到 ?tag= 等
 const canonicalUrl = getCanonicalUrl(Astro.url);
+const alternates = await alternateLinks(canonicalUrl);
+const feedBase = feedPrefix(
+	alternates.find((link) => link.href === canonicalUrl)?.hreflang,
+);
 
 // OG 图片：文章走生成图/封面，非文章页回退到站点 logo
 let ogImageUrl: string | undefined;
@@ -204,6 +209,9 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     <meta name="author" content={profileConfig.name} />
 
     <link rel="canonical" href={canonicalUrl} />
+    {alternates.map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={href} />
+    ))}
     <meta property="og:site_name" content={siteConfig.title} />
     <meta property="og:locale" content={getOgLocale(lang)} />
     <meta property="og:url" content={canonicalUrl} />
@@ -500,14 +508,14 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
       rel="alternate"
       type="application/rss+xml"
       title={profileConfig.name}
-      href={Astro.site ? new URL(url("/rss.xml"), Astro.site).href : url("/rss.xml")}
+      href={Astro.site ? new URL(url(`${feedBase}/rss.xml`), Astro.site).href : url(`${feedBase}/rss.xml`)}
     />
 
     <link
       rel="alternate"
       type="application/atom+xml"
       title={profileConfig.name}
-      href={Astro.site ? new URL(url("/atom.xml"), Astro.site).href : url("/atom.xml")}
+      href={Astro.site ? new URL(url(`${feedBase}/atom.xml`), Astro.site).href : url(`${feedBase}/atom.xml`)}
     />
 
     <!-- Font Setup (Astro Font API) -->

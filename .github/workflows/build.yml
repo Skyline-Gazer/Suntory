@@ -165,6 +165,13 @@ jobs:
           echo "{\"scale300BuildWallMs\": $((end - start))}" > build-manifest.json
           echo "build wall-clock: $((end - start)) ms"
 
+      - name: Check built feed identities, publication surfaces and private rejection
+        run: node --import tsx --test scripts/content-identity.test.mjs scripts/r8-*.test.mjs
+
+      - name: Test multilingual feeds and sitemap from the packed theme
+        if: matrix.node == 22
+        run: bash scripts/r8-packed-test.sh
+
       - name: Install Chromium for Playwright E2E tests
         if: matrix.node == 22
         run: pnpm exec playwright install --with-deps chromium
@@ -172,6 +179,10 @@ jobs:
       - name: Run Playwright E2E, a11y, and disabled-burden suite
         if: matrix.node == 22
         run: pnpm exec playwright test
+
+      - name: Check R8 pagination and taxonomy visibility
+        if: matrix.node == 22
+        run: pnpm exec playwright test -c scripts/r8-playwright.config.mjs
 
       - name: Run frozen package checks when applicable
         if: matrix.node == 22
@@ -226,6 +237,7 @@ jobs:
             echo "+ BASE_URL=/blog/ pnpm build"
             rm -rf -- dist
             BASE_URL=/blog/ pnpm build
+            BASE_URL=/blog/ node --test scripts/r8-publication.test.mjs
           else
             echo "WP-04 subpath build: NOT APPLICABLE; package implementation is absent"
           fi
@@ -289,3 +301,11 @@ jobs:
             "$((gate_end - gate_start))" "$((gate_end - gate_start))" "$((probe_end - gate_end))" "$determinism_diffs" "$clock_leaks" \
             "${{ runner.os }}-ubuntu-latest" "$(node --version)" > budget-manifest.json
           node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry
+
+      - name: Compare R8 feeds and sitemap across consecutive root builds
+        if: matrix.node == 22
+        run: |
+          prior=$(mktemp -d)
+          (cd dist && cp --parents *.xml */*.xml "$prior/")
+          BASE_URL=/ pnpm build
+          R8_COMPARE="$prior" node --test scripts/r8-publication.test.mjs
