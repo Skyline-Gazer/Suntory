@@ -1,10 +1,12 @@
-import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { test } from "node:test";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
-const nodeOpts = { env: { ...process.env, NODE_OPTIONS: "--experimental-strip-types" } };
+const nodeOpts = {
+	env: { ...process.env, NODE_OPTIONS: "--experimental-strip-types" },
+};
 
 function runScript(name) {
 	const script = path.join(repoRoot, "scripts", name);

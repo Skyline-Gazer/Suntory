@@ -29,7 +29,9 @@ server.listen(0, "127.0.0.1", async () => {
 		assert.equal(rejected, true);
 		await new Promise((r) => setTimeout(r, 200));
 		if (unhandled !== 1) {
-			console.error(`C5 negative assertion failed: unhandled=${unhandled}, expected 1`);
+			console.error(
+				`C5 negative assertion failed: unhandled=${unhandled}, expected 1`,
+			);
 			process.exitCode = 1;
 		}
 	} finally {

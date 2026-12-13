@@ -14,7 +14,12 @@ class MouseEventPolyfill extends Event {
 const MouseEventCtor = globalThis.MouseEvent ?? MouseEventPolyfill;
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
-const scriptPath = path.join(repoRoot, "src", "plugins", "diagram-panzoom-script.js");
+const scriptPath = path.join(
+	repoRoot,
+	"src",
+	"plugins",
+	"diagram-panzoom-script.js",
+);
 
 function makeDomHarness() {
 	const listenerCounts = new Map();
