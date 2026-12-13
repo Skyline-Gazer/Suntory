@@ -11,3 +11,29 @@ export function isPostRoutable(
 		(!isProd && data.draft === true)
 	);
 }
+
+let cachedBuildInstantMs: number | undefined;
+
+/** Build-time clock, fixed once per process (WP-L5-I4A D4). */
+export function getBuildInstant(): Date {
+	if (cachedBuildInstantMs === undefined) {
+		const raw =
+			typeof process !== "undefined"
+				? process.env.SUNTORY_BUILD_INSTANT
+				: undefined;
+		if (typeof raw === "string" && raw !== "" && raw !== "unset") {
+			const parsed = new Date(raw);
+			cachedBuildInstantMs = Number.isNaN(parsed.getTime())
+				? Date.now()
+				: parsed.getTime();
+		} else {
+			cachedBuildInstantMs = Date.now();
+		}
+	}
+	return new Date(cachedBuildInstantMs);
+}
+
+/** Whether `published` is on or before the build-time clock (WP-L5-I4A D6). */
+export function isPublishedAsOfBuild(published: Date): boolean {
+	return published.getTime() <= getBuildInstant().getTime();
+}

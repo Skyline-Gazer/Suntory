@@ -8,7 +8,7 @@ import {
 	canonicalLocale,
 	validateFeedIdentity,
 } from "../lib/content-identity";
-import { isPostRoutable } from "../lib/post-visibility";
+import { isPostRoutable, isPublishedAsOfBuild } from "../lib/post-visibility";
 
 // Canonical public discovery predicate (OD-03 / ICR-OD-16, L5-WP-10):
 // drafts are never public; unlisted is direct-URL-only (200) but
@@ -21,6 +21,15 @@ export function isPubliclyListed(
 	isProd: boolean,
 ): boolean {
 	return isPostRoutable(data, isProd) && (!isProd || data.unlisted !== true);
+}
+
+function isDiscoverableListed(
+	data: { draft?: boolean; unlisted?: boolean; published: Date },
+	isProd: boolean,
+): boolean {
+	return (
+		isPubliclyListed(data, isProd) && isPublishedAsOfBuild(data.published)
+	);
 }
 
 // 置顶优先，再按发布日期降序
@@ -52,7 +61,7 @@ function assignNeighbors(sorted: CollectionEntry<"posts">[]) {
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {
 	const allBlogPosts = await getCollection("posts", ({ data }) => {
-		return isPubliclyListed(data, import.meta.env.PROD);
+		return isDiscoverableListed(data, import.meta.env.PROD);
 	});
 
 	const sorted = allBlogPosts.sort(sortPinnedThenPublished);
@@ -153,7 +162,10 @@ export async function getSortedPostsForRoutes(): Promise<
 		isPostRoutable(data, import.meta.env.PROD),
 	);
 	const sorted = blogEntries.sort(sortPinnedThenPublished);
-	assignNeighbors(sorted);
+	const discoverable = sorted.filter((entry) =>
+		isDiscoverableListed(entry.data, import.meta.env.PROD),
+	);
+	assignNeighbors(discoverable);
 	return sorted;
 }
 export type PostForList = {
@@ -278,7 +290,7 @@ export type Tag = {
 
 export async function getTagList(): Promise<Tag[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return isPubliclyListed(data, import.meta.env.PROD);
+		return isDiscoverableListed(data, import.meta.env.PROD);
 	});
 
 	const countMap: { [key: string]: number } = {};
@@ -305,7 +317,7 @@ export type Category = {
 
 export async function getCategoryList(): Promise<Category[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return isPubliclyListed(data, import.meta.env.PROD);
+		return isDiscoverableListed(data, import.meta.env.PROD);
 	});
 	const count: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
@@ -381,7 +393,7 @@ export async function getRelatedPosts(
 	maxCount = 5,
 ): Promise<PostForList[]> {
 	const allPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return isPubliclyListed(data, import.meta.env.PROD);
+		return isDiscoverableListed(data, import.meta.env.PROD);
 	});
 
 	// 排除自身和加密文章

@@ -8,7 +8,16 @@ import {
 	isLoadedPostFileName,
 	postRouteIdFromFile,
 } from "../lib/content-loader";
-import { isPostRoutable } from "../lib/post-visibility";
+import { isPostRoutable, isPublishedAsOfBuild } from "../lib/post-visibility";
+
+function coercePublished(value) {
+	if (value instanceof Date) return value;
+	if (typeof value === "string" || typeof value === "number") {
+		const parsed = new Date(value);
+		if (!Number.isNaN(parsed.getTime())) return parsed;
+	}
+	return null;
+}
 
 function toRelativePath(pathname) {
 	return decodeURIComponent(pathname).replace(/^\/+|\/+$/g, "");
@@ -45,10 +54,12 @@ function scanEntry(postsDir, entry, dir) {
 	try {
 		const raw = readFileSync(child, "utf-8");
 		const data = parseFrontmatter(raw).frontmatter;
+		const published = coercePublished(data.published);
 		if (
 			!isPostRoutable(data, true) ||
 			data.noindex === true ||
-			data.unlisted === true
+			data.unlisted === true ||
+			(published && !isPublishedAsOfBuild(published))
 		) {
 			const routeId = postRouteIdFromFile({
 				postsDir,
