@@ -2,7 +2,13 @@
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { formatDateToYYYYMMDD } from "@utils/date-utils";
 import { feedPosts } from "@utils/feed-utils";
-import { getPostUrlBySlug, url } from "@utils/url-utils";
+// @ts-expect-error Virtual module injected by suntoryTheme at config time.
+import projection from "suntory-theme:public";
+import { canonicalPostLocale } from "@/utils/content-utils";
+import type { PublicProjection } from "@/integration/public-projection";
+import { getPostUrl, url } from "@utils/url-utils";
+
+const { locales } = projection as PublicProjection;
 import { Icon } from "astro-icon/components";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
@@ -68,7 +74,7 @@ const rssUrl = Astro.site
                 {recentPosts.map((post) => (
                     <article class="bg-(--card-bg) rounded-xl p-4 border border-(--line-divider) hover:border-(--primary) transition-all duration-300">
                         <h3 class="text-lg font-semibold text-90 mb-2 hover:text-(--primary) transition-colors">
-                            <a href={getPostUrlBySlug(post.id)} class="hover:underline">
+                            <a href={getPostUrl(post.id, canonicalPostLocale(post, locales.default), locales.default)} class="hover:underline">
                                 {post.data.title}
                             </a>
                         </h3>

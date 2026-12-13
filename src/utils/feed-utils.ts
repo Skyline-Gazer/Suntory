@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 import projection from "suntory-theme:public";
 import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
 import { getContainerRenderer as getSvelteRenderer } from "@astrojs/svelte/container-renderer";
-import { getPostUrlBySlug, url } from "@utils/url-utils";
+import { getPostUrl, url } from "@utils/url-utils";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { parseFrontmatter } from "astro/markdown";
 import dayjs from "dayjs";
@@ -86,7 +86,10 @@ function translationIndex(
 			hreflang,
 			post.filePath ?? post.id,
 		);
-		const href = new URL(getPostUrlBySlug(post.id), origin).href;
+		const href = new URL(
+			getPostUrl(post.id, hreflang, locales.default),
+			origin,
+		).href;
 		const group = groups.get(decoded) ?? [];
 		group.push({ hreflang, href });
 		groups.set(decoded, group);
@@ -106,9 +109,13 @@ export function feedPrefix(locale?: string): string {
 }
 
 let translations: Promise<Map<string, Alternate[]>> | undefined;
+function isPostDetailCanonical(pathname: string): boolean {
+	return /\/posts\/[^/]+\/?$/.test(decodeURIComponent(pathname));
+}
+
 export async function alternateLinks(canonical: string): Promise<Alternate[]> {
 	const page = new URL(canonical);
-	if (!page.pathname.startsWith(url("/posts/")))
+	if (!isPostDetailCanonical(page.pathname))
 		return [
 			{ hreflang: locales.default, href: canonical },
 			{ hreflang: "x-default", href: canonical },
@@ -263,7 +270,11 @@ export async function renderFeedEntries(
 	const container = await AstroContainer.create({ renderers });
 	const entries: FeedEntry[] = [];
 	for (const post of posts) {
-		const link = getPostUrlBySlug(post.id);
+		const link = getPostUrl(
+			post.id,
+			localeOf(post),
+			locales.default,
+		);
 		// E-R2-002 v1.1: the feed gate in content-utils has already validated
 		// declaredId/locale and asserted per-locale uniqueness for every post
 		// passed here; the URN map is mandatory for feed emission.

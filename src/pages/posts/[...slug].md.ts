@@ -1,22 +1,26 @@
+import { postLocaleOf, siteLocales } from "@/utils/content-utils";
 import { getExportPosts } from "@utils/llms-exports";
-import { getPostUrlBySlug, removeFileExtension } from "@utils/url-utils";
+import { getPostUrl, removeFileExtension } from "@utils/url-utils";
 import type { APIRoute, GetStaticPaths } from "astro";
 
 export const prerender = true;
 
-// A public Markdown file cannot inherit HTML robots directives or preview rules.
 export const getStaticPaths: GetStaticPaths = async () => {
-	const blogEntries = await getExportPosts(null);
+	const { default: defaultLocale } = siteLocales();
+	const blogEntries = await getExportPosts(defaultLocale);
 	return blogEntries.map((entry) => ({
 		params: { slug: removeFileExtension(entry.id) },
-		props: { entry },
+		props: { entry, servedLocale: defaultLocale },
 	}));
 };
 
 export const GET: APIRoute = async ({ props }) => {
-	const { entry } = props as {
-		entry: Awaited<ReturnType<typeof getExportPosts>>[number];
+	const { default: defaultLocale } = siteLocales();
+	const { entry, servedLocale = defaultLocale } = props as {
+		entry: import("astro:content").CollectionEntry<"posts">;
+		servedLocale?: string;
 	};
+	const pageLocale = servedLocale ?? postLocaleOf(entry);
 	const body = (entry.body ?? "").replace(/\r\n/g, "\n").trimEnd();
 	const frontmatterLines = [
 		"---",
@@ -39,7 +43,11 @@ export const GET: APIRoute = async ({ props }) => {
 			`tags: [${entry.data.tags.map((tag) => JSON.stringify(tag)).join(", ")}]`,
 		);
 	}
-	frontmatterLines.push(`source: ${getPostUrlBySlug(entry.id)}`, "---", "");
+	frontmatterLines.push(
+		`source: ${getPostUrl(entry.id, pageLocale, defaultLocale)}`,
+		"---",
+		"",
+	);
 	const markdown = `${frontmatterLines.join("\n")}\n${body}\n`;
 	return new Response(markdown, {
 		headers: { "Content-Type": "text/markdown; charset=utf-8" },

@@ -3,14 +3,17 @@ import { Icon } from "astro-icon/components";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { siteLocales } from "@/utils/content-utils";
 import { getCategoryList } from "@/utils/content-utils";
+
+const { default: defaultLocale } = siteLocales();
 
 // Canonical visibility (L5-WP-10/11A): getCategoryList applies the single
 // canonical predicate via getCollection. In production, draft/unlisted
 // posts never reach this static taxonomy index; in development the preview
 // gate deliberately includes drafts and unlisted posts (authoring preview,
 // same gate isPubliclyListed opens).
-const categories = await getCategoryList();
+const categories = await getCategoryList(defaultLocale);
 const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
 ---
 

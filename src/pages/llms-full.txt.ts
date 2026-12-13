@@ -1,7 +1,13 @@
 import { getExportPosts } from "@utils/llms-exports";
-import { getPostUrlBySlug } from "@utils/url-utils";
+import { getPostUrl } from "@utils/url-utils";
 import type { APIRoute } from "astro";
+// @ts-expect-error Virtual module injected by suntoryTheme at config time.
+import projection from "suntory-theme:public";
 import { siteConfig } from "@/config";
+import type { PublicProjection } from "@/integration/public-projection";
+import { canonicalPostLocale } from "@/utils/content-utils";
+
+const { locales } = projection as PublicProjection;
 
 export const prerender = true;
 
@@ -10,7 +16,11 @@ export const GET: APIRoute = async ({ site, params }) => {
 	const posts = await getExportPosts(params.locale);
 
 	const sections = posts.map((post) => {
-		const link = new URL(getPostUrlBySlug(post.id), base).href;
+		const postLocale = canonicalPostLocale(post, locales.default);
+		const link = new URL(
+			getPostUrl(post.id, postLocale, locales.default),
+			base,
+		).href;
 		const description = post.data.description || "";
 		const body = (post.body ?? "").replace(/\r\n/g, "\n").trimEnd();
 		const heading = description

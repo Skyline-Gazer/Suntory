@@ -3,10 +3,12 @@ import { Icon } from "astro-icon/components";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { siteLocales } from "@/utils/content-utils";
 import { getSeriesList } from "@/utils/content-utils";
-import { getPostUrlBySlug } from "@/utils/url-utils";
+import { getPostUrl } from "@/utils/url-utils";
 
-const seriesList = await getSeriesList();
+const { default: defaultLocale } = siteLocales();
+const seriesList = await getSeriesList(defaultLocale);
 const totalPosts = seriesList.reduce((sum, series) => sum + series.count, 0);
 ---
 
@@ -57,7 +59,7 @@ const totalPosts = seriesList.reduce((sum, series) => sum + series.count, 0);
                                         series.posts.map((post, idx) => (
                                             <li>
                                                 <a
-                                                    href={getPostUrlBySlug(post.id)}
+                                                    href={getPostUrl(post.id, defaultLocale, defaultLocale)}
                                                     class:list={[
                                                         "group flex items-center gap-3 px-3 py-3 -mx-1 rounded-lg transition-all",
                                                         "hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98]",

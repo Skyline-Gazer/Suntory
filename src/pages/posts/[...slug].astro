@@ -9,15 +9,20 @@ import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import "@/styles/banner-post.css";
 import {
+	buildPostRoutePaths,
+	postLocaleOf,
+	siteLocales,
+} from "@/utils/content-utils";
+import {
 	getRelatedPosts,
 	getSeriesPosts,
-	getSortedPostsForRoutes,
 } from "@utils/content-utils";
 import {
 	getCategoryUrl,
 	getFileDirFromPath,
-	getPostUrlBySlug,
-	removeFileExtension,
+	getPostUrl,
+	getSitePath,
+	url,
 } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 import dayjs from "dayjs";
@@ -47,35 +52,22 @@ import {
 	serializeJsonLd,
 	toAbsoluteUrl,
 } from "@/utils/schema-utils";
-import { url } from "@/utils/url-utils";
+const { default: defaultLocale } = siteLocales();
 
 const showSponsorButton =
 	sponsorConfig.showButtonInPost && siteConfig.pages.sponsor;
 const showPostActionCard = siteConfig.post.share || showSponsorButton;
 
 export async function getStaticPaths() {
-	// Canonical visibility (OD-03/ICR-OD-16):
-	// drafts emit in dev only so listings' draft links resolve instead of
-	// 404ing; unlisted still emits (direct URL renders 200) but is excluded
-	// from every listing/feed/index upstream. getSortedPostsForRoutes also
-	// assigns prev/next neighbors exactly like getSortedPosts, so direct
-	// previews (including unlisted routes) keep post navigation — without it
-	// nextSlug/prevSlug stay undefined and the nav buttons lose their titles
-	// (Devin review finding, PR #111).
-	// L5-WP-11A (R7): src/pages/posts/[...slug].md.ts mirrors this exact
-	// route set, so every HTML route has a matching /posts/<slug>.md mirror.
-	const blogEntries = await getSortedPostsForRoutes();
-	return blogEntries.map((entry) => {
-		// 将 id 转换为 slug（移除扩展名）以匹配路由参数
-		const slug = removeFileExtension(entry.id);
-		return {
-			params: { slug },
-			props: { entry },
-		};
-	});
+	const { default: locale } = siteLocales();
+	return buildPostRoutePaths(locale);
 }
 
-const { entry } = Astro.props;
+const { entry, servedLocale = defaultLocale } = Astro.props as {
+	entry: import("astro:content").CollectionEntry<"posts">;
+	servedLocale?: string;
+};
+const pageLocale = servedLocale ?? postLocaleOf(entry);
 const { Content, headings } = await render(entry);
 
 const { remarkPluginFrontmatter } = await render(entry);
@@ -160,7 +152,9 @@ const publisher = buildPublisherEntity({
 const breadcrumbItems = [
 	{
 		name: i18n(I18nKey.home),
-		url: toAbsoluteUrl("/", siteConfig.site_url) ?? siteConfig.site_url,
+		url:
+			toAbsoluteUrl(getSitePath("/", pageLocale, defaultLocale), siteConfig.site_url) ??
+			siteConfig.site_url,
 	},
 ];
 if (entry.data.category) {
@@ -417,6 +411,7 @@ const seriesData = await getSeriesPosts(entry);
             seriesName={seriesData.seriesName}
             posts={seriesData.posts}
             currentPostId={entry.id}
+            locale={pageLocale}
           />
         )
       }
@@ -608,7 +603,7 @@ const seriesData = await getSeriesPosts(entry);
         class="flex flex-col md:flex-row justify-between mb-4 gap-4 overflow-hidden w-full"
       >
     <a
-      href={entry.data.nextSlug ? getPostUrlBySlug(entry.data.nextSlug) : url("/")}
+      href={entry.data.nextSlug ? getPostUrl(entry.data.nextSlug, pageLocale, defaultLocale) : getSitePath("/", pageLocale, defaultLocale)}
       class="w-full font-bold overflow-hidden active:scale-95"
     >
       <div class="btn-card rounded-2xl w-full h-15 max-w-full px-4 flex items-center justify-start! gap-4">
@@ -623,7 +618,7 @@ const seriesData = await getSeriesPosts(entry);
     </a>
 
     <a
-      href={entry.data.prevSlug ? getPostUrlBySlug(entry.data.prevSlug) : url("/")}
+      href={entry.data.prevSlug ? getPostUrl(entry.data.prevSlug, pageLocale, defaultLocale) : getSitePath("/", pageLocale, defaultLocale)}
       class="w-full font-bold overflow-hidden active:scale-95"
     >
       <div class="btn-card rounded-2xl w-full h-15 max-w-full px-4 flex items-center justify-end! gap-4">
@@ -647,6 +642,7 @@ const seriesData = await getSeriesPosts(entry);
         currentPostId={entry.id}
         showRelatedPosts={siteConfig.post.relatedPosts}
         showRandomPosts={siteConfig.post.randomPosts}
+        locale={pageLocale}
       />
     )
   }
