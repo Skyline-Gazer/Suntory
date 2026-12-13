@@ -21,6 +21,8 @@ import { ru } from "../src/i18n/languages/ru.ts";
 import { zh_CN } from "../src/i18n/languages/zh_CN.ts";
 import { zh_TW } from "../src/i18n/languages/zh_TW.ts";
 
+import { fetchBilibiliList } from "../src/utils/bilibili-utils.ts";
+
 const repoRoot = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const preload = path.join(
 	repoRoot,
@@ -123,6 +125,28 @@ for (const stubMode of ["fail-http", "fail-code"]) {
 	});
 }
 
+for (const malformedPage of [1, 2]) {
+	test(`D3: malformed success on page ${malformedPage} rejects`, async (context) => {
+		context.mock.method(globalThis, "fetch", async (input) => {
+			const page = Number(new URL(input).searchParams.get("pn"));
+			return Response.json({
+				code: 0,
+				data:
+					page === malformedPage
+						? { total: 31 }
+						: {
+								total: 31,
+								list: [{ media_id: 1, title: "fixture", season_id: 1 }],
+							},
+			});
+		});
+		await assert.rejects(
+			fetchBilibiliList("12345678"),
+			/Invalid Bilibili list/,
+		);
+	});
+}
+
 test("D3: all seven locales define error copy", {
 	skip: process.env.WP_L5_I4D_BASELINE === "1",
 }, () => {
@@ -136,6 +160,18 @@ test("D3: all seven locales define error copy", {
 		zh_TW,
 	})) {
 		assert.ok(locale[Key.bilibiliFetchError]?.trim(), `${name} error heading`);
+		if (locale !== en) {
+			assert.notEqual(
+				locale[Key.bilibiliFetchError],
+				en[Key.bilibiliFetchError],
+				`${name} English heading fallback`,
+			);
+			assert.notEqual(
+				locale[Key.bilibiliFetchErrorDesc],
+				en[Key.bilibiliFetchErrorDesc],
+				`${name} English description fallback`,
+			);
+		}
 		assert.ok(
 			locale[Key.bilibiliFetchErrorDesc]?.trim(),
 			`${name} error description`,

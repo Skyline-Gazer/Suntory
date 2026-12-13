@@ -37,11 +37,6 @@ function runGenerate(fixtureRoot, outputRel) {
 	const outputFile = path.join(fixtureRoot, outputRel);
 	const res = spawnSync(process.execPath, ["--import", tsxLoader, generator], {
 		cwd: fixtureRoot,
-		env: {
-			...process.env,
-			LQIP_PROJECT_ROOT: fixtureRoot,
-			LQIP_OUTPUT_FILE: outputFile,
-		},
 		encoding: "utf-8",
 	});
 	assert.equal(

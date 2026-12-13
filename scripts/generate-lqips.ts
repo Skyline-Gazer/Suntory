@@ -67,23 +67,9 @@ function filePathToKey(filePath: string, projectRoot: string): string {
 	return `src:${path.relative(srcDir, filePath).replace(/\\/g, "/")}`;
 }
 
-export interface GenerateLqipsOptions {
-	projectRoot?: string;
-	outputFile?: string;
-}
-
-/** Recompute LQIP placeholders for every image; stale keys are removed. */
-export async function generateLqips(
-	options: GenerateLqipsOptions = {},
-): Promise<LqipMap> {
-	const projectRoot = path.resolve(
-		options.projectRoot ?? process.env.LQIP_PROJECT_ROOT ?? process.cwd(),
-	);
-	const outputFile = path.resolve(
-		options.outputFile ??
-			process.env.LQIP_OUTPUT_FILE ??
-			path.join(projectRoot, DEFAULT_OUTPUT_FILE),
-	);
+async function main() {
+	const projectRoot = process.cwd();
+	const outputFile = path.join(projectRoot, DEFAULT_OUTPUT_FILE);
 
 	const files = await glob("{src,public}/**/*.{png,jpg,jpeg,webp,avif}", {
 		cwd: projectRoot,
@@ -96,7 +82,7 @@ export async function generateLqips(
 		const dir = path.dirname(outputFile);
 		await fs.mkdir(dir, { recursive: true });
 		await fs.writeFile(outputFile, `${JSON.stringify({}, null, 2)}\n`, "utf-8");
-		return {};
+		return;
 	}
 
 	let existing: LqipMap = {};
@@ -133,11 +119,6 @@ export async function generateLqips(
 	console.log(
 		`\nDone! Processed ${processed}/${files.length} images. Total: ${Object.keys(lqips).length}. Output: ${outputFile}`,
 	);
-	return lqips;
-}
-
-async function main() {
-	await generateLqips();
 }
 
 main();

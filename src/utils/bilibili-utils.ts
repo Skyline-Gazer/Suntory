@@ -16,51 +16,41 @@ export interface BilibiliItem {
 const BILIBILI_API = "https://api.bilibili.com/x/space/bangumi/follow/list";
 const PAGE_SIZE = 30;
 
+async function fetchBilibiliPage(uid: string, type: number, page: number) {
+	const response = await fetch(
+		`${BILIBILI_API}?type=${type}&vmid=${uid}&pn=${page}&ps=${PAGE_SIZE}`,
+	);
+	if (response.status !== 200) {
+		throw new Error(`[Bilibili] 请求失败 (状态码: ${response.status})`);
+	}
+	const json = await response.json();
+	if (json.code !== 0) {
+		throw new Error(`[Bilibili] API code ${json.code}`);
+	}
+	if (!Array.isArray(json.data?.list)) throw new Error("Invalid Bilibili list");
+	return json.data as { list: BilibiliItem[]; total?: number };
+}
+
 /** 获取指定类型的全部追番数据 */
 async function fetchBilibiliByType(
 	uid: string,
 	type: number,
 ): Promise<BilibiliItem[]> {
-	const items: BilibiliItem[] = [];
-	// 第一页，获取 total
-	const firstRes = await fetch(
-		`${BILIBILI_API}?type=${type}&vmid=${uid}&pn=1&ps=${PAGE_SIZE}`,
-	);
-	if (firstRes.status !== 200) {
-		throw new Error(`[Bilibili] 首页请求失败 (状态码: ${firstRes.status})`);
-	}
-	const firstJson = await firstRes.json();
-	if (firstJson.code !== 0) {
-		throw new Error(`[Bilibili] API code ${firstJson.code}`);
-	}
-	if (!firstJson.data?.list?.length) return items;
+	const firstPage = await fetchBilibiliPage(uid, type, 1);
+	const items = [...firstPage.list];
+	if (items.length === 0) return items;
 
-	items.push(...firstJson.data.list);
-	const total = firstJson.data.total || items.length;
+	const total = firstPage.total || items.length;
 	const totalPages = Math.ceil(total / PAGE_SIZE);
 
 	// 并发请求剩余页
 	if (totalPages > 1) {
-		const promises: Promise<BilibiliItem[]>[] = [];
+		const pages = [];
 		for (let pn = 2; pn <= totalPages; pn++) {
-			promises.push(
-				fetch(
-					`${BILIBILI_API}?type=${type}&vmid=${uid}&pn=${pn}&ps=${PAGE_SIZE}`,
-				)
-					.then((r) => {
-						if (r.status !== 200)
-							throw new Error(`[Bilibili] 请求失败 (状态码: ${r.status})`);
-						return r.json();
-					})
-					.then((j) => {
-						if (j.code !== 0) throw new Error(`[Bilibili] API code ${j.code}`);
-						return j.data?.list || [];
-					}),
-			);
+			pages.push(fetchBilibiliPage(uid, type, pn));
 		}
-		const remaining = await Promise.all(promises);
-		for (const batch of remaining) {
-			items.push(...batch);
+		for (const page of await Promise.all(pages)) {
+			items.push(...page.list);
 		}
 	}
 	return items;
