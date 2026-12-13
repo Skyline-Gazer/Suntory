@@ -173,6 +173,8 @@ The Owner-authorized round integrated R7, R8, R12, R9, ML1 and the four Issue #4
 - `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/reports/r9-readjudication-digest-reconciliation-2026-12-13.md` (SHA-256 `10760631da50d9657ce7eb6cc5b87a30e4cc6685842beb99ea4b4efa34f55ae8`)
 - `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/reports/rev-l5-i4d-2026-12-14.md` (SHA-256 `9eb92e0c6dbdb548f7203a9c849a37583bca6820188149902e703673571bad52`)
 - `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/reports/shared-node-modules-relink-2026-12-14.txt` (SHA-256 `1a21a1d45f671eee9e2ad0c70e9fc1e37451dde2534f162ab0e92e2a14d46057`)
+- `e10048f06b258e330f0d65685a9860fdd46a2dbf:docs/audit/wp-l5-pre-alpha-2026-12/reports/consolidated-pre-alpha-2026-12-14-corrected.md` (SHA-256 `cf98c03d76320ad9911a25b0f750dfbe7e4077b9942abd7d8fa39d7677fb7fe4`)
+- `e10048f06b258e330f0d65685a9860fdd46a2dbf:docs/audit/wp-l5-pre-alpha-2026-12/reports/consolidated-pre-alpha-2026-12-14-errata.md` (SHA-256 `ef846e415d70db3d3699ecd5d29ea5ba828598e9a908b865b6c7a4ea3ed9a314`)
 
 ## Archived file catalog
 
