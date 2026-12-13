@@ -12,6 +12,7 @@ import {
 	canonicalLocale,
 	validateFeedIdentity,
 } from "../lib/content-identity";
+import { assertUniquePostSlugsForLocale } from "../lib/post-slug-collision";
 import { isPostRoutable, isPublishedAsOfBuild } from "../lib/post-visibility";
 
 // Canonical public discovery predicate (OD-03 / ICR-OD-16, L5-WP-10):
@@ -97,27 +98,6 @@ export function postBelongsToLocale(
 	siteLocale: string = canonicalSiteLocale(),
 ): boolean {
 	return canonicalPostLocale(post, siteLocale) === locale;
-}
-
-export function assertUniquePostSlugsForLocale(
-	posts: CollectionEntry<"posts">[],
-	locale: string,
-): void {
-	const seen = new Map<string, string>();
-	for (const post of posts) {
-		const slug = removeFileExtension(post.id);
-		const source = post.filePath ?? post.id;
-		const prior = seen.get(slug);
-		if (prior !== undefined) {
-			throw new ContentIdentityError(
-				"unescaped_colon_in_declaredId",
-				5,
-				`[POST_SLUG_COLLISION] slug=${slug} locale=${locale} entries=${prior}, ${source} fix=use distinct slugs within the same locale; file contents are not echoed (WP-L5-ML1 M7)`,
-				[prior, source],
-			);
-		}
-		seen.set(slug, source);
-	}
 }
 
 /**
@@ -554,6 +534,14 @@ export function prefixedLocales(): string[] {
 
 export const localeStaticPaths: GetStaticPaths = () =>
 	prefixedLocales().map((locale) => ({ params: { locale } }));
+
+export async function buildPrefixedPostRoutePaths(): Promise<GetStaticPathsResult> {
+	const paths: GetStaticPathsResult = [];
+	for (const locale of prefixedLocales()) {
+		paths.push(...(await buildPostRoutePaths(locale)));
+	}
+	return paths;
+}
 
 export async function buildPostRoutePaths(
 	servedLocale: string,

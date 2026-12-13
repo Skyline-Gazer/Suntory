@@ -72,17 +72,15 @@ test("R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translation
 			const href = `${base}${locale === defaultLocale ? "" : `${locale}/`}${ext}.xml`;
 			assert.ok(html.includes(`href="${href}"`), href);
 		}
-		if (packed && locale !== defaultLocale) {
-			assert.throws(
-				() =>
-					checkCanonical(
-						expectedPostCanonical(defaultLocale, slug),
-						locale,
-						slug,
-					),
-				assert.AssertionError,
-			);
-		}
+		assert.throws(
+			() =>
+				checkCanonical(
+					`${base}${locale === defaultLocale || !packed ? "" : `${locale}/`}posts/wp-l5-ml1-negative-control/`,
+					locale,
+					slug,
+				),
+			assert.AssertionError,
+		);
 		const entry = sitemap
 			.match(/<url>.*?<\/url>/gs)
 			.find((item) => item.includes(`<loc>${canonical}</loc>`));

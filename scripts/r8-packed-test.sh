@@ -3,7 +3,8 @@
 # comes from the tarball. Peers and dependencies reuse the local resolution.
 set -euo pipefail
 work=$(mktemp -d "${TMPDIR:-/tmp}/r8-packed.XXXXXXXX")
-trap 'rm -rf -- "$work"' EXIT
+cleanup() { [[ ${R8_KEEP_WORK:-0} == 1 ]] || rm -rf -- "$work"; }
+trap cleanup EXIT
 pnpm build:package
 archive=$(npm pack --ignore-scripts --silent --pack-destination "$work")
 sha256sum "$work/$archive"
@@ -24,6 +25,8 @@ sed -e 's/id: hello%3aworld/id: hello%3Aworld\nlang: FR/' \
 for flag in draft unlisted noindex; do
     sed "s/id: hello%3aworld/id: $flag\\n$flag: true/" "$posts/hello.md" > "$posts/$flag.md"
 done
+sed -e 's/id: hello%3aworld/id: future-post/' \
+    -e 's/2026-01-01/2099-01-01T00:00:00Z/' "$posts/hello.md" > "$posts/future-post.md"
 astro="$PWD/node_modules/.bin/astro"
 (cd "$consumer" && BASE_URL=/blog/ "$astro" build)
 export R8_PACKED_DIST="$consumer/dist"

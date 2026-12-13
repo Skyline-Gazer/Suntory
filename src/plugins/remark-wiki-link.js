@@ -15,7 +15,8 @@ import {
 } from "../lib/content-loader";
 import { isPostRoutable } from "../lib/post-visibility";
 import { getApiUrlList, processCoverImageSync } from "../utils/image-utils";
-import { joinUrl } from "../utils/url-utils";
+import { siteConfig } from "../config/siteConfig.ts";
+import { getPostUrl, joinUrl } from "../utils/url-utils";
 
 const POSTS_DIR = fileURLToPath(new URL("../content/posts/", import.meta.url));
 const MARKDOWN_EXTENSION = /\.(?:md|mdx)$/i;
@@ -68,22 +69,21 @@ function normalizeContentPath(value) {
 	return withoutPrefix.length > 0 ? withoutPrefix.join("/") : "";
 }
 
-function createPostUrl(contentPath) {
-	const segments = contentPath.split("/");
+function defaultSiteLocale() {
+	return String(siteConfig.lang).toLowerCase().replaceAll("_", "-");
+}
 
-	if (segments.at(-1)?.toLowerCase() === "index") {
-		segments.pop();
+function localeFromMeta(meta) {
+	const raw = meta?.data?.lang;
+	if (typeof raw === "string" && raw.trim() !== "") {
+		return raw.trim().toLowerCase().replaceAll("_", "-");
 	}
+	return defaultSiteLocale();
+}
 
-	const encodedPath = segments
-		.map((segment) => encodeURIComponent(segment))
-		.join("/");
-
-	return joinUrl(
-		"",
-		process.env.BASE_URL || "/",
-		`/posts/${encodedPath ? `${encodedPath}/` : ""}`,
-	);
+function createPostUrl(routeSlug, meta) {
+	const locale = localeFromMeta(meta);
+	return getPostUrl(routeSlug, locale, defaultSiteLocale());
 }
 
 /**
@@ -482,7 +482,10 @@ function createWikiLinkCard(parsed, context) {
 		"a",
 		{
 			class: "card-wiki-link no-styling",
-			href: createPostUrl(resolvedPath),
+			href: createPostUrl(
+				meta ? toPostId(meta, postsDir) : resolvedPath,
+				meta,
+			),
 		},
 		children,
 	);
@@ -524,7 +527,7 @@ function createWikiLink(value, postsDir) {
 	}
 
 	const pageUrl = parsed.contentPath
-		? createPostUrl(meta ? toPostId(meta, postsDir) : parsed.contentPath)
+		? createPostUrl(meta ? toPostId(meta, postsDir) : parsed.contentPath, meta)
 		: "";
 	const url = `${pageUrl}${parsed.heading ? `#${slug(parsed.heading)}` : ""}`;
 
