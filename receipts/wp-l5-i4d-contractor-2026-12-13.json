@@ -4,8 +4,8 @@
   "date": "2026-12-13",
   "candidate": {
     "base": "ce93f7085fb4fbd3dba36cf893269fee6372c7de",
-    "head": "99fd8bd8a819dd854e8b4c44a6574d66e1ff3f00",
-    "tree": "c698ee502ba1cac61ac3dadca65621535ef2d01b",
+    "head": "2eedbca3ea24ec5685a5c48d1384adbfa459f46a",
+    "tree": "a3cad45802246b3f150d366f6994845863391690",
     "receipt_commit_scope": "The following commit carries only the receipt and captures under receipts/. Candidate identity refers to its tested parent so the receipt need not hash itself."
   },
   "contract": {
@@ -22,14 +22,14 @@
         "exit_status": 1,
         "observed": "The fake element receives mailto:æµ\\x8Bè¯\\x95@ä¾\\x8Bã\\x81\\x88.jp.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-red.txt",
-        "capture_sha256": "e5fa8a917ad7eb230d9409cfd94e13e3e921adfdf58a2c6f2c7f465cb9d45e15"
+        "capture_sha256": "b238333fcd27ee7502afb9c299de5bcedafcf1092ec5f4e4f7804b5738fa28c2"
       },
       "green": {
         "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 0,
-        "observed": "The fake element receives mailto:测试@例え.jp. ASCII remains intact.",
+        "observed": "The fake element receives mailto:测试@例え.jp. ASCII and a leading U+FEFF remain intact.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-green.txt",
-        "capture_sha256": "ccdcf47de6c2d5f010f78f3e202e237454cbf1a84da95f9af47d2f815de4d8ad"
+        "capture_sha256": "858c89e299a27cb27800a6a691fecd702189955690475691f5fcb06e283f9f0a"
       },
       "negative_control": "Comparing the actual ASCII href to the expected UTF-8 href raises ERR_ASSERTION."
     },
@@ -40,14 +40,14 @@
         "exit_status": 1,
         "observed": "The actual Astro production fixture builds. The Markdown pipeline percent-encodes the address before rehype, leaving the decoded payload %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp and the same percent-encoding in the click href.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-red.txt",
-        "capture_sha256": "e5fa8a917ad7eb230d9409cfd94e13e3e921adfdf58a2c6f2c7f465cb9d45e15"
+        "capture_sha256": "b238333fcd27ee7502afb9c299de5bcedafcf1092ec5f4e4f7804b5738fa28c2"
       },
       "green": {
         "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 0,
-        "observed": "The production fixture runs the registered themeMarkdown pipeline. Anchor payload is 测试@例え.jp, executing its onclick yields mailto:测试@例え.jp, and HTML omits the clear address. A second link preserves the encoded question mark and all query escapes while decoding the recipient’s UTF-8 characters.",
+        "observed": "The production fixture runs the registered themeMarkdown pipeline. Anchor payload is 测试@例え.jp, executing its onclick yields mailto:测试@例え.jp, and HTML omits the clear address. A second link preserves the encoded question mark and all query escapes while decoding the recipient’s UTF-8 characters. The third link preserves a leading U+FEFF.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-green.txt",
-        "capture_sha256": "ccdcf47de6c2d5f010f78f3e202e237454cbf1a84da95f9af47d2f815de4d8ad"
+        "capture_sha256": "858c89e299a27cb27800a6a691fecd702189955690475691f5fcb06e283f9f0a"
       },
       "negative_control": "Feeding the generated onclick a different encoded mailbox trips the href equality assertion.",
       "contract_evidence_gap": "The frozen contract predicts InvalidCharacterError on the real build path. The retained baseline instead builds and fails both exact-address predicates. The specified exception was not reproduced."
@@ -59,17 +59,17 @@
         "exit_status": 1,
         "observed": "Both HTTP 503 and API code -412 builds render the normal page with statistics and omit both literal error strings.",
         "capture": "receipts/captures/wp-l5-i4d-d3-red.txt",
-        "capture_sha256": "de0c5032ce254964acc48d0236a5b306960df5298309ff9082c0959c96c9f0ff"
+        "capture_sha256": "98d90b7b319d9a32280206973fb93f66a72ed10c40be41205a36eb2bc3dd38df"
       },
       "green": {
         "command": "node --import tsx --test tests/wp-l5-i4d-bilibili-build.test.mjs",
         "exit_status": 0,
         "observed": "Both failure builds render 哔哩哔哩数据加载失败 and 构建时无法获取追番数据，请稍后重试。 without 总追番. The success-empty build retains 总追番 with neither error string. Seven locale maps define both keys, non-English languages have distinct copy from English, and the active zh_CN build renders its translation. Malformed first and subsequent pages reject.",
         "capture": "receipts/captures/wp-l5-i4d-d3-green.txt",
-        "capture_sha256": "6fed39e6e0762e66edc44d41ec70baeb6c22510fc519ac3a64e02e50dd7cbb22"
+        "capture_sha256": "632d286f0739cdb4d400d58aeec76a84520377f238de80f6324e22984b2dceee"
       },
       "negative_control": "The same error-without-statistics predicate throws against the successful empty page.",
-      "stub_mechanism": "A NODE_OPTIONS preload intercepts the Bilibili API for both request types. HTTP 503 carries code 0 to isolate status; the API failure has HTTP 200 and code -412. A fixture Vite transform sets the UID on both revisions and disables network font declarations.",
+      "stub_mechanism": "A NODE_OPTIONS preload file URL, with a space encoded in the fixture name, intercepts the Bilibili API for both request types. HTTP 503 carries code 0 to isolate status; the API failure has HTTP 200 and code -412. A fixture Vite transform sets the UID on both revisions and disables network font declarations.",
       "locale_coverage": "Presence of nonempty translations is verified on the candidate only. The active zh_CN locale is checked in built HTML."
     },
     "D4": {
@@ -79,16 +79,16 @@
         "exit_status": 1,
         "observed": "Replacing the fixture image leaves ff0000ff0000ff0000 unchanged. Deleting the sole image leaves that key present.",
         "capture": "receipts/captures/wp-l5-i4d-d4-red.txt",
-        "capture_sha256": "f9be03969447de763dc158ff49343d131a4146b90bf0b6d1b9234390274af1b6"
+        "capture_sha256": "1c4c471186265afbd1170211bc890301a28f7c39d384e789c0bcaf86e06d41ad"
       },
       "green": {
         "command": "node --import tsx --test scripts/wp-l5-i4d-lqips.test.mjs",
         "exit_status": 0,
         "observed": "Replacing the fixture image changes ff0000ff0000ff0000 to 00ff0000ff0000ff00. Deleting it removes the key. Two unchanged runs produce identical bytes.",
         "capture": "receipts/captures/wp-l5-i4d-d4-green.txt",
-        "capture_sha256": "f9dfa6253eae3442fb665b3cd8d3dc9c0eb9d9e2c7d27cc4b2d814278db33b47"
+        "capture_sha256": "f7812ba95bbadc57b673107ce564b482b309b5b3e54aea6c3307fd59931ad36c"
       },
-      "negative_control": "Different serialized output bytes trip the equality assertion.",
+      "negative_control": "A preload alternates trailing whitespace on successive real generator writes. The shared idempotence assertion rejects those bytes with the expected assertion message.",
       "idempotence_order": "NOT_VERIFIED_ORDER: the same unchanged-tree fixture already passes on the named baseline."
     }
   },
@@ -106,7 +106,7 @@
   ],
   "validation": {
     "revision": "99fd8bd8a819dd854e8b4c44a6574d66e1ff3f00",
-    "revision_note": "Local full-site checks and the D3 candidate build used disposable snapshots of the exact candidate.",
+    "revision_note": "Local full-site checks used a snapshot before the leading U+FEFF and test-harness follow-up. The six focused captures test the final candidate.",
     "checks": [
       {
         "command": "pnpm build",
@@ -193,6 +193,31 @@
       "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032419",
       "disposition": "INVALID as an acceptance finding",
       "reason": "The command is provenance explaining the upstream exclusion. Editing the frozen text would violate the dispatch digest."
+    }
+  ],
+  "final_review_findings": [
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905081109",
+      "disposition": "FIXED",
+      "evidence": "The D4 GREEN capture records the negative control that invokes the real generator twice. A test-only preload changes serialized whitespace on each invocation, and the same idempotence predicate detects it."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905081111",
+      "disposition": "FIXED",
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red_revision": "67ff57650cc921bea83be2fb61434a3ca60a3424",
+      "red_command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
+      "red_exit_status": 1,
+      "evidence": "Both original candidate decoders stripped a leading U+FEFF. Both new assertions pass in the D1/D2 GREEN capture."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905081115",
+      "disposition": "FIXED",
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red_revision": "67ff57650cc921bea83be2fb61434a3ca60a3424",
+      "red_command": "node --import tsx --test --test-name-pattern fail-http tests/wp-l5-i4d-bilibili-build.test.mjs",
+      "red_exit_status": 1,
+      "evidence": "With the spaced filename the earlier preload option failed at module resolution. The URL-form option consistently loads the spaced fixture in the D3 GREEN capture."
     }
   ],
   "browser_check": {

@@ -1,12 +1,12 @@
 Base: ce93f7085fb4fbd3dba36cf893269fee6372c7de
-Candidate: 99fd8bd8a819dd854e8b4c44a6574d66e1ff3f00
+Candidate: 2eedbca3ea24ec5685a5c48d1384adbfa459f46a
 Restored from base: scripts/generate-lqips.ts
 Command: node --import tsx --test scripts/wp-l5-i4d-lqips.test.mjs
-✖ D4 replacement: in-place image swap changes placeholder value (638.196564ms)
+✖ D4 replacement: in-place image swap changes placeholder value (590.230987ms)
 ℹ public:images/tile.png: ff0000ff0000ff0000 → ff0000ff0000ff0000
-✖ D4 removal: deleted image drops its key (602.887594ms)
-✔ D4 idempotence: consecutive runs over unchanged tree are byte-identical (594.614479ms)
-✔ D4 negative control: non-identical outputs fail idempotence predicate (1.078047ms)
+✖ D4 removal: deleted image drops its key (558.738347ms)
+✔ D4 idempotence: consecutive runs over unchanged tree are byte-identical (560.6899ms)
+✔ D4 negative control: unstable generator output fails the idempotence predicate (552.510017ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 2
@@ -14,14 +14,14 @@ Command: node --import tsx --test scripts/wp-l5-i4d-lqips.test.mjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2033.16019
+ℹ duration_ms 2444.96611
 
 ✖ failing tests:
 
-test at scripts/wp-l5-i4d-lqips.test.mjs:59:1
-✖ D4 replacement: in-place image swap changes placeholder value (638.196564ms)
+test at scripts/wp-l5-i4d-lqips.test.mjs:61:1
+✖ D4 replacement: in-place image swap changes placeholder value (590.230987ms)
   AssertionError [ERR_ASSERTION]: replacement must recompute the entry
-      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/scripts/wp-l5-i4d-lqips.test.mjs:70:10)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/scripts/wp-l5-i4d-lqips.test.mjs:72:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.start (node:internal/test_runner/test:1262:17)
@@ -34,15 +34,15 @@ test at scripts/wp-l5-i4d-lqips.test.mjs:59:1
     diff: 'simple'
   }
 
-test at scripts/wp-l5-i4d-lqips.test.mjs:80:1
-✖ D4 removal: deleted image drops its key (602.887594ms)
+test at scripts/wp-l5-i4d-lqips.test.mjs:82:1
+✖ D4 removal: deleted image drops its key (558.738347ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected
 
   + 'ff0000ff0000ff0000'
   - undefined
 
-      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/scripts/wp-l5-i4d-lqips.test.mjs:87:10)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/scripts/wp-l5-i4d-lqips.test.mjs:89:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
