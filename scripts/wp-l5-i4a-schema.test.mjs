@@ -61,10 +61,10 @@ test("B3 strict schema still rejects unknown keys", () => {
 });
 
 test("B4 wiki-link preview applies the same tag and category normalization", () => {
-	assert.deepEqual(
-		normalizeWikiLinkTags(["  foo ", "foo", "", "bar"]),
-		["foo", "bar"],
-	);
+	assert.deepEqual(normalizeWikiLinkTags(["  foo ", "foo", "", "bar"]), [
+		"foo",
+		"bar",
+	]);
 	assert.equal(normalizeWikiLinkCategory("  cat  "), "cat");
 });
 

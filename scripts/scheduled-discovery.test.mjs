@@ -129,10 +129,7 @@ test("D1 future-dated post absent from listings, feeds, exports, and indexes", (
 	assert.doesNotMatch(read("index.html"), new RegExp(FUTURE_SLUG));
 	for (const file of feedAndIndexFiles()) {
 		const text = read(file);
-		assert.ok(
-			!text.includes(FUTURE_PATH) && !text.includes(FUTURE_SLUG),
-			file,
-		);
+		assert.ok(!text.includes(FUTURE_PATH) && !text.includes(FUTURE_SLUG), file);
 	}
 	const decoded = pagefindDecodedContent();
 	assert.ok(!decoded.includes(FUTURE_SLUG), "pagefind");
@@ -145,7 +142,9 @@ test("D2 future-dated post direct route and OG image still build", () => {
 
 test("D3 past-dated control present on discovery surfaces", () => {
 	assert.ok(read("archive/index.html").includes(PAST_SLUG));
-	assert.ok(read("rss.xml").includes(PAST_PATH) || read("rss.xml").includes(PAST_SLUG));
+	assert.ok(
+		read("rss.xml").includes(PAST_PATH) || read("rss.xml").includes(PAST_SLUG),
+	);
 });
 
 test("D3 negative control: future slug absent while past slug present in rss", () => {
