@@ -1,36 +1,70 @@
-# WP-L5-R8 contract delta v1.3 — R8.3 llms surface instrument (2026-12-13)
+# WP-L5-R8 contract delta v1.3 — llms canonical assertion (2026-12-13)
 
-Applies to `docs/wp-l5-r8-contract.md` sha256 `f9c5fb16…` and deltas v1.1 sha256 `8c0a521f…` and v1.2 sha256
-`46f8042c…`. Round-2 gate evidence and the merged R7 integration on `dev` are unchanged product scope; this delta
-corrects only the R8.3 dispatch instrument after CI failure.
+Amends `docs/wp-l5-r8-contract.md` (frozen, `f9c5fb16…`; deltas v1.1, v1.2 applied).
+This delta does not rewrite any historical contract or acceptance bytes; it adds a
+clarification and a test correction.
 
-## 1. §4 write scope — add the delta document
+## 1. Defect
 
-Add to the allowed list: `docs/wp-l5-r8-contract-delta-v1.3.md`.
+After the R7 and R8 integrations, `dev` at `2b0b1cb5` fails CI:
 
-## 2. R8.3 — select llms paths by canonical locale
+- Run `49074198271` ("Build and Check"), job `150954364593` ("Astro Build for Node.js 22").
+- Step "Test multilingual feeds and sitemap from the packed theme".
+- `not ok 3 - R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translations`.
+- `error: 'llms.txt'`, at `scripts/r8-publication.test.mjs:86`:
+  `assert.ok(read(file).includes(canonical), file)` for `file = "llms.txt"`.
 
-Outcome 3 is unchanged: canonical URLs must agree across HTML, feeds, sitemap and R7 `llms` exports. R7 outcome 3
-(frozen) makes the root `llms.txt` and `llms-full.txt` the **default-locale** surfaces; posts whose canonical
-locale is any other supported locale appear only in `/<locale>/llms.txt` and `/<locale>/llms-full.txt`.
+The assertion requires the **root** `llms.txt` to contain the canonical URL of a post
+whose canonical locale is not the default locale.
 
-The round-2 candidate's `scripts/r8-publication.test.mjs` R8.3 block always read root `llms.txt` and
-`llms-full.txt` for every locale variant. After R7 integration, `dev` fails the packed-theme step with
-`error: 'llms.txt'` while HTML, feed, sitemap and hreflang assertions pass. That is a test defect, not a product
-defect.
+## 2. Why the assertion is wrong
 
-**Correction (instrument only):** in R8.3, for each variant looped by canonical locale, assert against:
+R7's frozen contract (`docs/wp-l5-r7-contract.md`, `aeaeb107…`), outcome 4.3:
 
-- default locale: `llms.txt`, `llms-full.txt` at the site root;
-- any other supported locale: `/<locale>/llms.txt`, `/<locale>/llms-full.txt`.
+> Locale-scoped equivalents exist for `llms.txt` and `llms-full.txt`: for each locale in
+> the site's supported locale set, `/<locale>/llms.txt` and `/<locale>/llms-full.txt` are
+> emitted, contain exactly the eligible posts whose `lang` is that locale, and are
+> byte-identical to the root surface when the supported set is a single locale and all
+> posts share it (**root remains the default-locale surface**).
 
-Leave every HTML, feed, sitemap and hreflang assertion in R8.3 unchanged. Forbidden paths in §4 remain forbidden
-(`src/utils/llms-exports.ts`, R7 route files, `package.json`, and so on).
+So root `llms.txt` is, by frozen contract, the default-locale surface. A non-default-locale
+post's canonical URL belongs in `/<locale>/llms.txt`, not in the root file. R8.3 passed
+before the R7 integration only because the pre-R7 root surface listed every post.
 
-## 3. Round-3 shape
+The R8 contract's outcome 3 already says "the canonical URL on an HTML page equals the URL
+emitted for the same post in feeds, sitemap and the R7 `llms` exports". For a non-default
+post, the R7 surface that emits it is `/<locale>/llms.txt`.
 
-Branch `fix/wp-l5-r8-llms-canonical-assertion` from `dev` at the post-R7 integration head. Commits are limited to
-this delta and the R8.3 test correction. Do not modify `feat/wp-l5-r8-multilingual-publishing` history. A fresh gate
-run applies; round-2 receipts remain on record.
+## 3. Amendment
 
-— GC, 2026-12-13
+Outcome 3's `llms` clause is clarified to read:
+
+> For a post whose canonical locale is the default locale, the canonical URL must appear in
+> the root `llms.txt` and `llms-full.txt`. For a post whose canonical locale is any other
+> supported locale, the canonical URL must appear in that locale's `/<locale>/llms.txt` and
+> `/<locale>/llms-full.txt`. The root surfaces remain the default-locale surfaces (R7
+> contract 4.3). No surface may be required to carry another locale's canonical URL.
+
+## 4. Correction required
+
+`scripts/r8-publication.test.mjs` R8.3 must select the llms surface by the post's canonical
+locale: root for the default locale, `/<locale>/llms.txt` and `/<locale>/llms-full.txt`
+otherwise. The feeds and sitemap assertions already select by locale and are unchanged.
+
+## 5. Scope
+
+Changed paths, exactly two:
+
+- `scripts/r8-publication.test.mjs`
+- `docs/wp-l5-r8-contract-delta-v1.3.md` (this file)
+
+No product code may change. `src/utils/llms-exports.ts`, the R7 llms routes, `package.json`
+and `pnpm-lock.yaml` stay untouched.
+
+## 6. Acceptance condition
+
+With the corrected assertion, the packed-theme R8.3 test passes at the candidate **and** at
+the candidate merged onto `dev` `2b0b1cb5`, on Node 22 and Node 24. All other R8 outcomes
+remain as accepted in round 2. The defect must be demonstrated RED first: the corrected
+assertion run against the uncorrected candidate must fail for the same reason it now
+passes (wrong-surface selection), and pass once corrected.
