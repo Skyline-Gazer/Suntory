@@ -1,26 +1,16 @@
-import { getSortedPosts } from "@utils/content-utils";
-import { removeFileExtension, url } from "@utils/url-utils";
+import { getExportPosts } from "@utils/llms-exports";
+import { getPostUrlBySlug } from "@utils/url-utils";
 import type { APIRoute } from "astro";
 import { siteConfig } from "@/config";
 
 export const prerender = true;
 
-/**
- * llms-full.txt — L5-WP-11A (R7): the full-content companion to llms.txt.
- * Shares the single canonical visibility predicate with llms.txt (draft/
- * unlisted excluded via getSortedPosts, noindex filtered here):
- * protected content contributes 0 bytes to this export.
- */
-export const GET: APIRoute = async ({ site }) => {
+export const GET: APIRoute = async ({ site, params }) => {
 	const base = site ?? new URL(siteConfig.site_url);
-	const abs = (path: string) => new URL(url(path), base).href;
-
-	const posts = (await getSortedPosts()).filter(
-		(post) => post.data.noindex !== true,
-	);
+	const posts = await getExportPosts(params.locale);
 
 	const sections = posts.map((post) => {
-		const link = abs(`/posts/${removeFileExtension(post.id)}/`);
+		const link = new URL(getPostUrlBySlug(post.id), base).href;
 		const description = post.data.description || "";
 		const body = (post.body ?? "").replace(/\r\n/g, "\n").trimEnd();
 		const heading = description

@@ -1,7 +1,7 @@
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { getSortedPosts } from "@utils/content-utils";
-import { url } from "@utils/url-utils";
+import { getExportPosts } from "@utils/llms-exports";
+import { getPostUrlBySlug, url } from "@utils/url-utils";
 import type { APIRoute } from "astro";
 import { siteConfig } from "@/config";
 
@@ -75,18 +75,14 @@ const KEY_PAGES: KeyPage[] = [
 	},
 ];
 
-export const GET: APIRoute = async ({ site }) => {
+export const GET: APIRoute = async ({ site, params }) => {
 	const base = site ?? new URL(siteConfig.site_url);
 	const abs = (path: string) => new URL(url(path), base).href;
 
 	const enabledPages = KEY_PAGES.filter(
 		(pageEntry) => !pageEntry.pageKey || siteConfig.pages[pageEntry.pageKey],
 	);
-	// Canonical visibility (L5-WP-10/11A): getSortedPosts applies the single
-	// canonical predicate (draft/unlisted excluded in prod); noindex posts stay out of llms.txt too.
-	const posts = (await getSortedPosts()).filter(
-		(post) => post.data.noindex !== true,
-	);
+	const posts = await getExportPosts(params.locale);
 
 	const lines: string[] = [
 		`# ${siteConfig.title}`,
@@ -104,7 +100,7 @@ export const GET: APIRoute = async ({ site }) => {
 	}
 	lines.push("", "## Recent Posts");
 	for (const post of posts) {
-		const link = abs(`/posts/${post.id}/`);
+		const link = new URL(getPostUrlBySlug(post.id), base).href;
 		const desc = post.data.description || "";
 		lines.push(
 			desc
