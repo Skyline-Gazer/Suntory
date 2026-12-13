@@ -1,25 +1,27 @@
 Base: ce93f7085fb4fbd3dba36cf893269fee6372c7de
-Candidate: 2eedbca3ea24ec5685a5c48d1384adbfa459f46a
+Candidate: 8f016c5e616f5fbab6cd4a7f4d4e39d6d274db6b
 Restored from base: src/utils/email-utils.ts
 Restored from base: src/plugins/rehype-email-protection.mjs
 Command: node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs
-✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (3.071041ms)
-✖ D1: leading U+FEFF survives the mailto decoder (0.679272ms)
-✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (1.417149ms)
-✖ D2: Astro builds a fixture post whose payload and decoder preserve UTF-8 (2716.59166ms)
-ℹ tests 4
+✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (3.027964ms)
+✖ D1: leading U+FEFF survives the mailto decoder (0.69785ms)
+✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (1.359973ms)
+✖ D2 boundary: the plugin encodes and restores a raw UTF-8 href (1.060033ms)
+✔ D2 retained build: the generated mailto resolves to the original address (3044.289436ms)
+ℹ Built payload: %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp; decoded href: mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp
+ℹ tests 5
 ℹ suites 0
-ℹ pass 1
+ℹ pass 2
 ℹ fail 3
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2909.529053
+ℹ duration_ms 3289.952025
 
 ✖ failing tests:
 
-test at tests/wp-l5-i4d-email-mailto.test.mjs:54:1
-✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (3.071041ms)
+test at tests/wp-l5-i4d-email-mailto.test.mjs:55:1
+✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (3.027964ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected
 
@@ -27,7 +29,7 @@ test at tests/wp-l5-i4d-email-mailto.test.mjs:54:1
   - 'mailto:测试@例え.jp'
             ^
 
-      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:56:9)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:57:9)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.start (node:internal/test_runner/test:1262:17)
@@ -40,8 +42,8 @@ test at tests/wp-l5-i4d-email-mailto.test.mjs:54:1
     diff: 'simple'
   }
 
-test at tests/wp-l5-i4d-email-mailto.test.mjs:59:1
-✖ D1: leading U+FEFF survives the mailto decoder (0.679272ms)
+test at tests/wp-l5-i4d-email-mailto.test.mjs:60:1
+✖ D1: leading U+FEFF survives the mailto decoder (0.69785ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected
 
@@ -49,7 +51,7 @@ test at tests/wp-l5-i4d-email-mailto.test.mjs:59:1
   - 'mailto:﻿desk@example.com'
             ^
 
-      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:61:9)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:62:9)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -64,31 +66,18 @@ test at tests/wp-l5-i4d-email-mailto.test.mjs:59:1
     diff: 'simple'
   }
 
-test at tests/wp-l5-i4d-email-mailto.test.mjs:76:1
-✖ D2: Astro builds a fixture post whose payload and decoder preserve UTF-8 (2716.59166ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
-  + actual - expected
-
-    {
-  +   href: 'mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp',
-  +   payload: '%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp'
-  -   href: 'mailto:测试@例え.jp',
-  -   payload: '测试@例え.jp'
-    }
-
-      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:131:9)
-      at Test.runInAsyncScope (node:async_hooks:227:14)
-      at Test.run (node:internal/test_runner/test:1402:25)
-      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
-      at Test.postRun (node:internal/test_runner/test:1542:19)
-      at Test.run (node:internal/test_runner/test:1467:12)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: { payload: '%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp', href: 'mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp' },
-    expected: { payload: '测试@例え.jp', href: 'mailto:测试@例え.jp' },
-    operator: 'deepStrictEqual',
-    diff: 'simple'
-  }
+test at tests/wp-l5-i4d-email-mailto.test.mjs:77:1
+✖ D2 boundary: the plugin encodes and restores a raw UTF-8 href (1.060033ms)
+  InvalidCharacterError: Invalid character
+      at btoa (node:buffer:1402:11)
+      at base64Encode (file:///home/ian/orca/workspaces/Suntory/cetacean/src/plugins/rehype-email-protection.mjs:18:10)
+      at encode (file:///home/ian/orca/workspaces/Suntory/cetacean/src/plugins/rehype-email-protection.mjs:33:50)
+      at file:///home/ian/orca/workspaces/Suntory/cetacean/src/plugins/rehype-email-protection.mjs:73:25
+      at overload (file:///home/ian/orca/workspaces/Suntory/mizuchi/node_modules/.pnpm/unist-util-visit@5.2.0/node_modules/unist-util-visit/lib/index.js:322:12)
+      at node ([33melement<a>[39m) (file:///home/ian/orca/workspaces/Suntory/mizuchi/node_modules/.pnpm/unist-util-visit-parents@6.1.0/node_modules/unist-util-visit-parents/lib/index.js:513:27)
+      at node ([33mroot[39m) (file:///home/ian/orca/workspaces/Suntory/mizuchi/node_modules/.pnpm/unist-util-visit-parents@6.1.0/node_modules/unist-util-visit-parents/lib/index.js:530:67)
+      at visitParents (file:///home/ian/orca/workspaces/Suntory/mizuchi/node_modules/.pnpm/unist-util-visit-parents@6.1.0/node_modules/unist-util-visit-parents/lib/index.js:469:31)
+      at visit (file:///home/ian/orca/workspaces/Suntory/mizuchi/node_modules/.pnpm/unist-util-visit@5.2.0/node_modules/unist-util-visit/lib/index.js:268:5)
+      at file:///home/ian/orca/workspaces/Suntory/cetacean/src/plugins/rehype-email-protection.mjs:57:3
 
 Shell exit status: 1
