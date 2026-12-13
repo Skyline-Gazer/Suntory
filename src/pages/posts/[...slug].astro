@@ -13,7 +13,6 @@ import {
 	getSeriesPosts,
 	getSortedPostsForRoutes,
 } from "@utils/content-utils";
-import { isPublishedAsOfBuild } from "@/lib/post-visibility";
 import {
 	getCategoryUrl,
 	getFileDirFromPath,
@@ -33,6 +32,7 @@ import { licenseConfig } from "@/config/licenseConfig";
 import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { sponsorConfig } from "@/config/sponsorConfig";
+import { isPublishedAsOfBuild } from "@/lib/post-visibility";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 import { getApiUrlList, processCoverImageSync } from "@/utils/image-utils";
 import {

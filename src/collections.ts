@@ -93,9 +93,7 @@ const postsFrontmatterSchema: ZodType<PostData> = z
 			.optional()
 			.nullable()
 			.default("")
-			.transform((category) =>
-				category === null ? null : category.trim(),
-			),
+			.transform((category) => (category === null ? null : category.trim())),
 		lang: z.string().optional().default(""),
 		pinned: z.boolean().optional().default(false),
 		author: z.string().optional().default(""),
@@ -138,23 +136,20 @@ export function suntoryCollections({
 }: SuntoryCollectionOptions = {}): SuntoryCollections {
 	const postsCollection: ContentCollection<PostData> = defineCollection({
 		loader: glob({ pattern: "**/*.{md,mdx}", base: `./${contentRoot}/posts` }),
-		schema: z.preprocess(
-			(raw, ctx) => {
-				// Diagnose legacy keys before strict validation, even if another field is invalid.
-				if (raw && typeof raw === "object" && "private" in raw) {
-					ctx.addIssue({
-						code: "custom",
-						path: ["private"],
-						message:
-							raw.private === false
-								? 'Legacy field "private" was removed. Manually remove "private: false".'
-								: 'Legacy field "private" was removed. Replace it with "draft: true" to keep this article unpublished.',
-					});
-				}
-				return raw;
-			},
-			postsFrontmatterSchema,
-		),
+		schema: z.preprocess((raw, ctx) => {
+			// Diagnose legacy keys before strict validation, even if another field is invalid.
+			if (raw && typeof raw === "object" && "private" in raw) {
+				ctx.addIssue({
+					code: "custom",
+					path: ["private"],
+					message:
+						raw.private === false
+							? 'Legacy field "private" was removed. Manually remove "private: false".'
+							: 'Legacy field "private" was removed. Replace it with "draft: true" to keep this article unpublished.',
+				});
+			}
+			return raw;
+		}, postsFrontmatterSchema),
 	});
 
 	const specCollection: ContentCollection<Record<string, never>> =
