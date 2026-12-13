@@ -1,17 +1,26 @@
 // WP-L5-I4D D1/D2: UTF-8 mailto handling (Node unit + markdown pipeline)
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import {
+	copyFileSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 import { fileURLToPath } from "node:url";
-import rehypeEmailProtection from "../src/plugins/rehype-email-protection.mjs";
-import { encodeMailto, MAILTO_ONCLICK_SCRIPT } from "../src/utils/email-utils.ts";
+import {
+	encodeMailto,
+	MAILTO_ONCLICK_SCRIPT,
+} from "../src/utils/email-utils.ts";
 
 const repoRoot = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const utf8Address = "测试@例え.jp";
 
-function runMailtoOnclick(encoded, originalAddress) {
+function executeOnclick(script, encoded) {
 	const el = {
 		_href: "#",
 		getAttribute(name) {
@@ -26,8 +35,8 @@ function runMailtoOnclick(encoded, originalAddress) {
 		removeAttribute() {},
 		click() {},
 	};
-	runHandlerScript(MAILTO_ONCLICK_SCRIPT, el);
-	assert.equal(el.href, `mailto:${originalAddress}`);
+	runHandlerScript(script, el);
+	return el.href;
 }
 
 function runHandlerScript(script, el) {
@@ -43,72 +52,80 @@ function htmlAttrToJs(attr) {
 }
 
 test("D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT", () => {
-	const encoded = encodeMailto(utf8Address);
-	runMailtoOnclick(encoded, utf8Address);
+	const href = executeOnclick(MAILTO_ONCLICK_SCRIPT, encodeMailto(utf8Address));
+	assert.equal(href, `mailto:${utf8Address}`);
 });
 
-test("D1 negative control: Latin-1-only address still decodes", () => {
+test("D1: ASCII remains intact and a wrong mailbox fails the equality predicate", () => {
 	const ascii = "user@example.com";
-	runMailtoOnclick(encodeMailto(ascii), ascii);
+	const href = executeOnclick(MAILTO_ONCLICK_SCRIPT, encodeMailto(ascii));
+	assert.equal(href, `mailto:${ascii}`);
+	assert.throws(() => assert.equal(href, `mailto:${utf8Address}`), {
+		code: "ERR_ASSERTION",
+	});
 });
 
-test("D2: fixture post with non-ASCII mailto builds through markdown processor", async () => {
-	const fixturePath = path.join(
-		repoRoot,
-		"tests",
-		"fixtures",
-		"wp-l5-i4d",
-		"utf8-mailto-post.md",
+test("D2: Astro builds a fixture post whose payload and decoder preserve UTF-8", (context) => {
+	const scratch = path.join(repoRoot, ".scratch");
+	mkdirSync(scratch, { recursive: true });
+	const root = mkdtempSync(path.join(scratch, "mailto-site-"));
+	context.after(() => rmSync(root, { recursive: true, force: true }));
+	const pages = path.join(root, "src", "pages");
+	mkdirSync(pages, { recursive: true });
+	copyFileSync(
+		path.join(
+			repoRoot,
+			"tests",
+			"fixtures",
+			"wp-l5-i4d",
+			"utf8-mailto-post.md",
+		),
+		path.join(pages, "index.md"),
 	);
-	const source = readFileSync(fixturePath, "utf8");
-	const processor = await createMarkdownProcessor({
-		rehypePlugins: [[rehypeEmailProtection, { method: "base64" }]],
-	});
-	const { code, metadata } = await processor.render(source, {
-		filepath: fixturePath,
-	});
-	assert.match(code, /data-encoded-email=/);
-	const match = code.match(/data-encoded-email="([^"]+)"/);
-	assert.ok(match, "protected anchor must expose encoded payload");
-	const encoded = match[1];
-	const decoded = Buffer.from(encoded, "base64").toString("utf8");
-	assert.equal(decoded, utf8Address);
-	assert.ok(metadata, "markdown processor should return metadata");
-});
-
-test("D2: generated inline decoder yields the original address", async () => {
-	const fixturePath = path.join(
-		repoRoot,
-		"tests",
-		"fixtures",
-		"wp-l5-i4d",
-		"utf8-mailto-post.md",
+	writeFileSync(
+		path.join(root, "astro.config.mjs"),
+		`import { defineConfig } from "astro/config";
+import { themeMarkdown } from "../../src/integration/theme-markdown.mjs";
+export default defineConfig({ cacheDir: ".cache", markdown: themeMarkdown() });
+`,
 	);
-	const source = readFileSync(fixturePath, "utf8");
-	const processor = await createMarkdownProcessor({
-		rehypePlugins: [[rehypeEmailProtection, { method: "base64" }]],
-	});
-	const { code } = await processor.render(source, { filepath: fixturePath });
-	const onclickMatch = code.match(/onclick="([^"]+)"/);
-	assert.ok(onclickMatch, "protected link must ship an onclick decoder");
-	const encodedMatch = code.match(/data-encoded-email="([^"]+)"/);
-	const encoded = encodedMatch[1];
-	const el = {
-		_href: "#",
-		getAttribute(name) {
-			if (name === "data-encoded-email") return encoded;
-			return null;
+	const result = spawnSync(
+		path.join(repoRoot, "node_modules", ".bin", "astro"),
+		["build"],
+		{
+			cwd: root,
+			encoding: "utf8",
+			timeout: 120_000,
 		},
-		set href(value) {
-			this._href = value;
-		},
-		get href() {
-			return this._href;
-		},
-		removeAttribute() {},
-		click() {},
-	};
-	const onclick = htmlAttrToJs(onclickMatch[1]);
-	runHandlerScript(onclick, el);
-	assert.equal(el.href, `mailto:${utf8Address}`);
+	);
+	assert.equal(
+		result.status,
+		0,
+		`${result.error ?? ""}
+${result.stdout}
+${result.stderr}`,
+	);
+	const html = readFileSync(path.join(root, "dist", "index.html"), "utf8");
+	const anchor = html.match(
+		/<a href="#" data-encoded-email="([^"]+)" onclick="([^"]+)"/,
+	);
+	assert.ok(anchor, "built page must contain a protected anchor");
+	const [, encoded, onclick] = anchor;
+	const script = htmlAttrToJs(onclick);
+	const payload = Buffer.from(encoded, "base64").toString("utf8");
+	const href = executeOnclick(script, encoded);
+	assert.deepEqual(
+		{ payload, href },
+		{ payload: utf8Address, href: `mailto:${utf8Address}` },
+	);
+	assert.ok(
+		!html.includes(utf8Address),
+		"the unencoded address must stay out of HTML",
+	);
+	const wrongAddress = "other@example.com";
+	assert.throws(
+		() =>
+			assert.equal(executeOnclick(script, encodeMailto(wrongAddress)), href),
+		{ code: "ERR_ASSERTION" },
+	);
 });
