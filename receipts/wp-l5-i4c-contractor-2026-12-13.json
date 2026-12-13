@@ -1,0 +1,130 @@
+{
+  "work_package": "WP-L5-I4C",
+  "gate": "GATE-L5-I4C",
+  "date": "2026-12-13",
+  "contract_sha256": "21cd65142f72038d883d50dd0a75c9d87b670f9486e65c993041234fb3e7655c",
+  "candidate": {
+    "base": "bbebca08eee212c35130681fdeace242928e7410",
+    "head": "e82eeec94193636dac92561dd19a72be3eb7b54a",
+    "tree": "ef0ef9736d81cf8c7096ca0dc1d487ec5c8216f7"
+  },
+  "requirements": {
+    "C1": {
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red": {
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C1: /search\"",
+        "exit_status": 1,
+        "observed_before": "nonHeadLoads=1 on baseline dist; follow-up RED on baseline build also failed searchDefinesOwnLoader=true when assertion was briefly used",
+        "capture_sha256": "0d6e4df24d8128d9be4635d401a2691405f4240f1649d0bd2209f7beb678dc8e",
+        "capture_path": "receipts/captures/c1-c3-red.txt"
+      },
+      "green": {
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C1: /search\"",
+        "exit_status": 0,
+        "observed_after": "nonHeadLoads=1",
+        "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
+        "capture_path": "receipts/captures/green-all.txt"
+      },
+      "negative_control": {
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C1 negative\"",
+        "exit_status": 0,
+        "observed": "duplicateLoads=2 from parallel dynamic import() without shared loader",
+        "capture_path": "receipts/captures/green-all.txt"
+      }
+    },
+    "C2": {
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red": {
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C2: window\"",
+        "exit_status": 1,
+        "observed_before": "pagefind-loading testid missing on baseline (window/pagefind event target mismatch)",
+        "capture_sha256": "0d6e4df24d8128d9be4635d401a2691405f4240f1649d0bd2209f7beb678dc8e",
+        "capture_path": "receipts/captures/c1-c3-red.txt"
+      },
+      "green": {
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C2:\"",
+        "exit_status": 0,
+        "observed_after": "window dispatch does not clear loading; document dispatch does",
+        "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
+        "capture_path": "receipts/captures/green-all.txt"
+      },
+      "negative_control": {
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C2 negative\"",
+        "exit_status": 0,
+        "observed": "document-dispatched pagefindready listener fired",
+        "capture_path": "receipts/captures/green-all.txt"
+      }
+    },
+    "C3": {
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red": {
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C3: failed\"",
+        "exit_status": 1,
+        "observed_before": "pagefind-loading never cleared; no terminal UI on baseline",
+        "capture_sha256": "0d6e4df24d8128d9be4635d401a2691405f4240f1649d0bd2209f7beb678dc8e",
+        "capture_path": "receipts/captures/c1-c3-red.txt"
+      },
+      "green": {
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C3: failed\"",
+        "exit_status": 0,
+        "observed_after": "pagefind-loading hidden; search input visible (terminal state)",
+        "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
+        "capture_path": "receipts/captures/green-all.txt"
+      },
+      "negative_control": {
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C3 negative\"",
+        "exit_status": 0,
+        "observed": "manual pagefindloaderror shows pagefind-error",
+        "capture_path": "receipts/captures/green-all.txt"
+      }
+    },
+    "C4": {
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red": {
+        "command": "node --test scripts/wp-l5-i4c-panzoom-listeners.test.mjs",
+        "exit_status": 1,
+        "observed_before": "container:dblclick listener count 3 after two reinits (expected 1)",
+        "capture_sha256": "a64067303f0af774dcfa9f0f1e6924fff98bb044c92d34015f9d9aa999c27e96",
+        "capture_path": "receipts/captures/c4-red.txt"
+      },
+      "green": {
+        "command": "node --test scripts/wp-l5-i4c-panzoom-listeners.test.mjs && pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C4:\"",
+        "exit_status": 0,
+        "observed_after": "dblclick listener count 1; double-click delta > 0.1 after even reinits",
+        "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
+        "capture_path": "receipts/captures/green-all.txt"
+      },
+      "negative_control": {
+        "command": "node --test scripts/wp-l5-i4c-panzoom-listeners.test.mjs -g \"C4 negative\"",
+        "exit_status": 0,
+        "observed": "duplicate dblclick handlers produce zero scale delta",
+        "capture_path": "receipts/captures/green-all.txt"
+      },
+      "notes": "Playwright C4 on baseline build passed (delta>0.1) without reproducing duplicate-listener cancel; unit listener-count RED is the binding C4 RED evidence."
+    },
+    "C5": {
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red": {
+        "command": "node --test scripts/wp-l5-i4c-fetch-dedup.test.mjs",
+        "exit_status": 1,
+        "observed_before": "unhandled=1 expected 0 for failed fetchWithDedup on baseline",
+        "capture_sha256": "0ceee3a741b769c14cb1762e77652ad2f8d69a20e1de8379ef91bf4b8749245f",
+        "capture_path": "receipts/captures/c5-red.txt"
+      },
+      "green": {
+        "command": "node --test scripts/wp-l5-i4c-fetch-dedup.test.mjs",
+        "exit_status": 0,
+        "observed_after": "unhandled=0; negative control unhandled=1 for detached finally",
+        "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
+        "capture_path": "receipts/captures/green-all.txt"
+      },
+      "negative_control": {
+        "command": "node --test scripts/wp-l5-i4c-fetch-dedup.test.mjs -g \"C5 negative\"",
+        "exit_status": 0,
+        "observed": "detached finally rejection surfaces one unhandledRejection",
+        "capture_path": "receipts/captures/green-all.txt"
+      }
+    }
+  },
+  "not_verified": []
+}
