@@ -30,3 +30,19 @@ export R8_PACKED_DIST="$consumer/dist"
 find "$R8_PACKED_DIST" -name '*.xml' | sort
 grep -o '<url><loc>[^<]*posts/hello/</loc>\(<xhtml:link [^>]*>\)*</url>' "$R8_PACKED_DIST/sitemap-0.xml"
 node --test scripts/r8-publication.test.mjs
+
+# Optional destructive control confined to the extracted, disposable copy.
+if [[ ${R8_CLOCK_CONTROL:-0} == 1 ]]; then
+    sed -i 's/feedTimestamp(entries).toUTCString()/new Date().toUTCString()/' "$theme/src/pages/rss.xml.ts"
+    for run in 1 2; do
+        (cd "$consumer" && BASE_URL=/blog/ "$astro" build)
+        grep -o '<lastBuildDate>[^<]*' "$R8_PACKED_DIST/rss.xml"
+        if [[ $run == 1 ]]; then mv "$R8_PACKED_DIST" "$work/prior"; fi
+    done
+    if cmp -s "$R8_PACKED_DIST/rss.xml" "$work/prior/rss.xml"; then exit 1; fi
+    if R8_COMPARE="$work/prior" node --test --test-name-pattern 'R8.5' scripts/r8-publication.test.mjs > "$work/control.log" 2>&1; then
+        echo "Determinism check missed injected wall clock" >&2
+        exit 1
+    fi
+    grep -F 'rss.xml' "$work/control.log"
+fi
