@@ -2,7 +2,6 @@
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { Icon } from "astro-icon/components";
-import WpL5I4bTabNavProbe from "@/components/features/WpL5I4bTabNavProbe.svelte";
 import { siteConfig } from "@/config";
 import type { NavBarLink } from "@/types/config";
 import { resolveNavIcon } from "@/utils/nav-icon-utils";
@@ -15,9 +14,6 @@ interface Props {
 const processedLinks = Astro.props.links;
 const navTitle = siteConfig.navbar.title || siteConfig.title;
 ---
-<div class="fixed -left-[9999px] top-0 h-px w-px overflow-hidden opacity-0 pointer-events-none" aria-hidden="true">
-	<WpL5I4bTabNavProbe client:load />
-</div>
 <div id="nav-menu-panel" class:list={["float-panel-closed absolute inset-x-0 z-1100"]} data-floating-panel data-floating-panel-trigger="nav-menu-switch" data-floating-panel-scroll-lock data-floating-panel-close-delay="300" inert aria-hidden="true">
     <!-- 一个滑动容器保证内容、毛玻璃和遮罩边缘处于同一合成坐标系。 -->
     <div class="mobile-menu-motion">

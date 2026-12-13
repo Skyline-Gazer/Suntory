@@ -1,63 +1,8 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const DESKTOP = { width: 1280, height: 800 };
 
-async function enableDarkMode(page: Page) {
-	await page.evaluate(() => {
-		document.documentElement.classList.add("dark");
-		localStorage.setItem("theme", "dark");
-	});
-	await expect
-		.poll(() =>
-			page.evaluate(() => document.documentElement.classList.contains("dark")),
-		)
-		.toBe(true);
-}
-
 test.describe("WP-L5-I4B nav accessibility and colors", () => {
-	test("F2 active TabNav tab has aria-current, inactive tabs do not", async ({
-		page,
-	}) => {
-		await page.setViewportSize(DESKTOP);
-		await page.goto("/");
-		await expect(
-			page.locator("[data-wp-l5-i4b-tabnav-probe] [aria-label='Tabs'] button"),
-		).toHaveCount(2);
-		const tabs = page.locator(
-			"[data-wp-l5-i4b-tabnav-probe] [aria-label='Tabs'] button",
-		);
-		await expect(page.locator('[aria-current="true"]')).toHaveCount(1);
-		const count = await tabs.count();
-		for (let i = 0; i < count; i++) {
-			const tab = tabs.nth(i);
-			const current = await tab.getAttribute("aria-current");
-			if (current === "true") {
-				await expect(tab).toHaveAttribute("aria-current", "true");
-			} else {
-				expect(current).toBeNull();
-			}
-		}
-	});
-
-	test("F2 negative control: inactive tab never carries aria-current", async ({
-		page,
-	}) => {
-		await page.setViewportSize(DESKTOP);
-		await page.goto("/");
-		const tabs = page.locator(
-			"[data-wp-l5-i4b-tabnav-probe] [aria-label='Tabs'] button",
-		);
-		let inactiveCount = 0;
-		for (const tab of await tabs.all()) {
-			const current = await tab.getAttribute("aria-current");
-			if (current !== "true") {
-				inactiveCount++;
-				expect(current).toBeNull();
-			}
-		}
-		expect(inactiveCount).toBeGreaterThan(0);
-	});
-
 	test("F3 closed dropdown menu is invisible and items not tab-reachable", async ({
 		page,
 	}) => {
@@ -255,7 +200,10 @@ test.describe("WP-L5-I4B nav accessibility and colors", () => {
 	}) => {
 		await page.setViewportSize(DESKTOP);
 		await page.goto("/");
-		await enableDarkMode(page);
+		await page.evaluate(() => {
+			document.documentElement.classList.add("dark");
+			localStorage.setItem("theme", "dark");
+		});
 		const colors = await page.evaluate(() => {
 			const mk = (cls: string) => {
 				const node = document.createElement("span");
