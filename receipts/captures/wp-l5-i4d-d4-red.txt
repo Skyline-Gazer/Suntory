@@ -1,0 +1,67 @@
+✖ D4 replacement: in-place image swap changes placeholder value (429.089128ms)
+✖ D4 removal: deleted image drops its key (313.790957ms)
+✖ D4 idempotence: consecutive runs over unchanged tree are byte-identical (397.045262ms)
+✔ D4 negative control: non-identical outputs fail idempotence predicate (6.694554ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1377.517069
+
+✖ failing tests:
+
+test at scripts/wp-l5-i4d-lqips.test.mjs:56:1
+✖ D4 replacement: in-place image swap changes placeholder value (429.089128ms)
+  Error: ENOENT: no such file or directory, open '/home/ian/orca/workspaces/Suntory/cetacean/.scratch/lqip-fixture-Vt4o6a/lqips-out.json'
+      at readFileSync (node:fs:483:20)
+      at runGenerate (file:///home/ian/orca/workspaces/Suntory/cetacean/scripts/wp-l5-i4d-lqips.test.mjs:44:9)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/scripts/wp-l5-i4d-lqips.test.mjs:59:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/ian/orca/workspaces/Suntory/cetacean/.scratch/lqip-fixture-Vt4o6a/lqips-out.json'
+  }
+
+test at scripts/wp-l5-i4d-lqips.test.mjs:76:1
+✖ D4 removal: deleted image drops its key (313.790957ms)
+  Error: ENOENT: no such file or directory, open '/home/ian/orca/workspaces/Suntory/cetacean/.scratch/lqip-fixture-ekKDQD/lqips-out.json'
+      at readFileSync (node:fs:483:20)
+      at runGenerate (file:///home/ian/orca/workspaces/Suntory/cetacean/scripts/wp-l5-i4d-lqips.test.mjs:44:9)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/scripts/wp-l5-i4d-lqips.test.mjs:79:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/ian/orca/workspaces/Suntory/cetacean/.scratch/lqip-fixture-ekKDQD/lqips-out.json'
+  }
+
+test at scripts/wp-l5-i4d-lqips.test.mjs:89:1
+✖ D4 idempotence: consecutive runs over unchanged tree are byte-identical (397.045262ms)
+  Error: ENOENT: no such file or directory, open '/home/ian/orca/workspaces/Suntory/cetacean/.scratch/lqip-fixture-zjMm97/lqips-out.json'
+      at readFileSync (node:fs:483:20)
+      at runGenerate (file:///home/ian/orca/workspaces/Suntory/cetacean/scripts/wp-l5-i4d-lqips.test.mjs:44:9)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/scripts/wp-l5-i4d-lqips.test.mjs:92:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/ian/orca/workspaces/Suntory/cetacean/.scratch/lqip-fixture-zjMm97/lqips-out.json'
+  }
+EXIT:1

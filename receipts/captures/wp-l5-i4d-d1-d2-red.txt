@@ -1,0 +1,77 @@
+✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (3.905457ms)
+✔ D1 negative control: Latin-1-only address still decodes (0.68116ms)
+✖ D2: fixture post with non-ASCII mailto builds through markdown processor (145.855996ms)
+✖ D2: generated inline decoder yields the original address (6.817038ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1025.088975
+
+✖ failing tests:
+
+test at tests/wp-l5-i4d-email-mailto.test.mjs:46:1
+✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (3.905457ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'mailto:æµ\x8Bè¯\x95@ä¾\x8Bã\x81\x88.jp'
+  - 'mailto:测试@例え.jp'
+            ^
+  
+      at runMailtoOnclick (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:30:9)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:48:2)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'mailto:æµ\x8Bè¯\x95@ä¾\x8Bã\x81\x88.jp',
+    expected: 'mailto:测试@例え.jp',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/wp-l5-i4d-email-mailto.test.mjs:56:1
+✖ D2: fixture post with non-ASCII mailto builds through markdown processor (145.855996ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp'
+  - '测试@例え.jp'
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:76:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp',
+    expected: '测试@例え.jp',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/wp-l5-i4d-email-mailto.test.mjs:80:1
+✖ D2: generated inline decoder yields the original address (6.817038ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp'
+  - 'mailto:测试@例え.jp'
+            ^
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:114:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp',
+    expected: 'mailto:测试@例え.jp',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT:1

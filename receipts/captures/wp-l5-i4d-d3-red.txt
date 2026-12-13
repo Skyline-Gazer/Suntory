@@ -1,0 +1,428 @@
+✖ D3: failed Bilibili fetch renders error panel without statistics cards (37124.529638ms)
+✖ D3: successful empty list keeps normal empty state without error panel (20444.287952ms)
+✔ D3 negative control: error predicate fails when error copy is absent (20564.697825ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78511.6025
+
+✖ failing tests:
+
+test at tests/wp-l5-i4d-bilibili-build.test.mjs:56:1
+✖ D3: failed Bilibili fetch renders error panel without statistics cards (37124.529638ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /哔哩哔哩数据加载失败/. Input:
+  
+  '<!DOCTYPE html><html lang="zh-CN" class="bg-(--page-bg) text-[14px] md:text-[16px]" data-wallpaper-mode="banner" data-fullscreen-layout="classic" data-has-wallpaper data-tag-style="pill" data-category-style="rectangle" style="--configHue: 165;--page-width: 100rem;--navbar-panel-blur: 12px;--banner-height-home: 65vh;--banner-height-non-home: max(45vh, 380px);--banner-height: 35vh;" data-astro-cid-ju4pidww><head><meta charset="UTF-8"><style>\n' +
+    '\t\t\t@layer properties, theme, base, components, utilities;\n' +
+    '\t\t</style><title>哔哩哔哩 - Firefly</title><meta name="description" content="我的哔哩哔哩追番与追剧列表"><meta name="keywords" content="Firefly, Fuwari, Astro, ACGN, 博客, 技术博客, 静态博客"><meta name="author" content="XiaYe"><link rel="canonical" href="https://firefly.cuteleaf.cn/bilibili/"><meta property="og:site_name" content="Firefly"><meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://firefly.cuteleaf.cn/bilibili/"><meta property="og:title" content="哔哩哔哩 - Firefly"><meta property="og:description" content="我的哔哩哔哩追番与追剧列表"><meta property="og:image" content="https://firefly.cuteleaf.cn/_astro/firefly-light.DZ-mS7Sc.png"><meta property="og:image:width" content="192"><meta property="og:image:height" content="192"><meta property="og:image:alt" content="哔哩哔哩 - Firefly"><meta name="twitter:image" content="https://firefly.cuteleaf.cn/_astro/firefly-light.DZ-mS7Sc.png"><meta name="twitter:image:alt" content="哔哩哔哩 - Firefly"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://firefly.cuteleaf.cn/bilibili/"><meta name="twitter:title" content="哔哩哔哩 - Firefly"><meta name="twitter:description" content="我的哔哩哔哩追番与追剧列表"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="generator" content="Astro v7.4.14"><meta name="theme-color" content="hsl(165 12% 96%)"><link rel="icon" href="/favicon/firefly-32.png"><link rel="apple-touch-icon" href="/favicon/firefly-32.png" type="image/png"><!-- 为特定域名的图片添加 referrerpolicy 以解决 403 问题 --><!-- 注：静态图片（ImageWrapper 组件、Markdown 正文图）已在构建期加好 referrerpolicy；\n' +
+    '         此脚本仅作为运行时兜底，处理动态注入的图片（解密内容、第三方评论/统计部件等）。 --><script>(function(){const noReferrerDomains = "[\\"*.hdslb.com\\",\\"*.bilibili.com\\",\\"*.myanimelist.net\\",\\"*.vndb.org\\"]";\n' +
+    '\n' +
+    '        (function() {\n' +
+    '          const domains = JSON.parse(noReferrerDomains);\n' +
+    '\n' +
+    '          // 域名匹配函数，支持通配符\n' +
+    '          function matchesDomain(urlStr, patterns) {\n' +
+    '            try {\n' +
+    '              const urlObj = new URL(urlStr);\n' +
+    '              const hostname = urlObj.hostname;\n' +
+    '\n' +
+    '              return patterns.some(function(pattern) {\n' +
+    "                const regexPattern = pattern.replace(/\\./g, '\\\\.').replace(/\\*/g, '.*');\n" +
+    "                const regex = new RegExp('^' + regexPattern + '$');\n" +
+    '                return regex.test(hostname);\n' +
+    '              });\n' +
+    '            } catch (e) {\n' +
+    '              return false;\n' +
+    '            }\n' +
+    '          }\n' +
+    '\n' +
+    '          // 处理单个图片元素\n' +
+    '          function processImage(img) {\n' +
+    "            if (!img.src || img.hasAttribute('referrerpolicy')) return;\n" +
+    '\n' +
+    '            if (matchesDomain(img.src, domains)) {\n' +
+    "              img.setAttribute('referrerpolicy', 'no-referrer');\n" +
+    '            }\n' +
+    '          }\n' +
+    '\n' +
+    '          // 兜底扫描一次当前页面（构建期已处理的图片会因已有属性而快速跳过）\n' +
+    "          document.querySelectorAll('img').forEach(processImage);\n" +
+    '\n' +
+    '          // 使用 MutationObserver 监听动态加载/注入的图片\n' +
+    '          const observer = new MutationObserver(function(mutations) {\n' +
+    '            mutations.forEach(function(mutation) {\n' +
+    '              mutation.addedNodes.forEach(function(node) {\n' +
+    "                if (node.nodeName === 'IMG') {\n" +
+    '                  processImage(node);\n' +
+    '                }\n' +
+    '                if (node.querySelectorAll) {\n' +
+    "                  node.querySelectorAll('img').forEach(processImage);\n" +
+    '                }\n' +
+    '              });\n' +
+    '            });\n' +
+    '          });\n' +
+    '\n' +
+    '          observer.observe(document.documentElement, {\n' +
+    '            childList: true,\n' +
+    '            subtree: true\n' +
+    '          });\n' +
+    '        })();\n' +
+    '      })();</script><!-- Set the theme before the page is rendered to avoid a flash --><script>(function(){const PAGE_WIDTH = 100;\n' +
+    'const configHue = 165;\n' +
+    'const defaultMode = "system";\n' +
+    'const defaultWallpaperMode = "banner";\n' +
+    'const isWallpaperSwitchable = false;\n' +
+    'const isFullscreenLayoutSwitchable = false;\n' +
+    'const darkTheme = "one-dark-pro";\n' +
+    'const lightTheme = "one-light";\n' +
+    'const baseUrl = "/";\n' +
+    'const cardTransparentOpacity = 0.6;\n' +
+    'const fullscreenLayout = "classic";\n' +
+    '\n' +
+    '      // 主题初始化 - 与setting-utils.ts保持一致\n' +
+    '      const LIGHT_MODE = "light";\n' +
+    '      const DARK_MODE = "dark";\n' +
+    '      const SYSTEM_MODE = "system";\n' +
+    '\n' +
+    '      // 获取存储的主题，如果没有则使用默认值\n' +
+    '      const theme = localStorage.getItem("theme") || defaultMode;\n' +
+    '\n' +
+    '      // 获取系统主题\n' +
+    '      function getSystemTheme() {\n' +
+    '        return window.matchMedia("(prefers-color-scheme: dark)").matches\n' +
+    '          ? DARK_MODE\n' +
+    '          : LIGHT_MODE;\n' +
+    '      }\n' +
+    '\n' +
+    '      // 解析主题（如果是system模式，则获取系统主题）\n' +
+    '      function resolveTheme(themeValue) {\n' +
+    '        if (themeValue === SYSTEM_MODE) {\n' +
+    '          return getSystemTheme();\n' +
+    '        }\n' +
+    '        return themeValue;\n' +
+    '      }\n' +
+    '\n' +
+    '      const resolvedTheme = resolveTheme(theme);\n' +
+    '      const isDark = resolvedTheme === DARK_MODE;\n' +
+    '\n' +
+    '      // 应用主题\n' +
+    '      if (isDark) {\n' +
+    '        document.documentElement.classList.add("dark");\n' +
+    '      } else {\n' +
+    '        document.documentElement.classList.remove("dark");\n' +
+    '      }\n' +
+    '\n' +
+    '      // Set the theme for Expressive Code\n' +
+    '      document.documentElement.setAttribute(\n' +
+    '        "data-theme",\n' +
+    '        isDark ? darkTheme : lightTheme\n' +
+    '      );\n' +
+    '\n' +
+    '      // Load the hue from local storage\n' +
+    '      const hue = localStorage.getItem("hue") || configHue;\n' +
+    '      document.documentElement.style.setProperty("--hue", hue);\n' +
+    '      // 首帧先匹配深浅背景，BrowserChrome 随后同步实际计算后的主题底色。\n' +
+    `      const browserThemeMeta = document.querySelector('meta[name="theme-color"]');\n` +
+    '      if (browserThemeMeta) browserThemeMeta.setAttribute("content", `hsl(${hue} 12% ${document.documentElement.classList.contains("dark") ? "10%" : "96%"})`);\n' +
+    '\n' +
+    '      // 设置卡片透明度（全屏透明模式下使用），优先使用用户自定义值\n' +
+    '      const storedCardOpacity = localStorage.getItem("overlayCardOpacity");\n' +
+    '      const parsedCardOpacity = storedCardOpacity === null ? NaN : Number.parseFloat(storedCardOpacity);\n' +
+    '      const resolvedCardOpacity = Number.isFinite(parsedCardOpacity)\n' +
+    '        ? Math.min(1, Math.max(0, parsedCardOpacity))\n' +
+    '        : cardTransparentOpacity;\n' +
+    '      document.documentElement.style.setProperty("--card-transparent-opacity", String(resolvedCardOpacity));\n' +
+    '\n' +
+    '      // 仅在允许切换时使用设置面板保存的运行时选择；否则配置值始终生效\n' +
+    '      const storedFullscreenLayout = isFullscreenLayoutSwitchable\n' +
+    '        ? localStorage.getItem("fullscreenLayout")\n' +
+    '        : null;\n' +
+    '      if (!isFullscreenLayoutSwitchable) {\n' +
+    '        localStorage.removeItem("fullscreenLayout");\n' +
+    '      }\n' +
+    '      const resolvedFullscreenLayout =\n' +
+    '        storedFullscreenLayout === "hero" || storedFullscreenLayout === "classic"\n' +
+    '          ? storedFullscreenLayout\n' +
+    '          : fullscreenLayout;\n' +
+    '      document.documentElement.setAttribute(\n' +
+    '        "data-fullscreen-layout",\n' +
+    '        resolvedFullscreenLayout,\n' +
+    '      );\n' +
+    '\n' +
+    '      // 内容定位已由 --content-top 纯 CSS 决定（layout-base.css），无需 --banner-height-extend 变量/计算\n' +
+    '\n' +
+    '      // 初始化壁纸模式 - 在页面渲染前同步应用（其余布局由 CSS 属性选择器接管）\n' +
+    '      const wallpaperMode = isWallpaperSwitchable\n' +
+    '        ? localStorage.getItem("wallpaperMode") || defaultWallpaperMode\n' +
+    '        : defaultWallpaperMode;\n' +
+    '\n' +
+    '      // 设置data-wallpaper-mode属性\n' +
+    '      document.documentElement.setAttribute(\n' +
+    '        "data-wallpaper-mode",\n' +
+    '        wallpaperMode\n' +
+    '      );\n' +
+    '\n' +
+    '      // 初始化期间禁用 content-panel/wrapper 过渡，避免加载时布局/变量变化产生内容移动动画；\n' +
+    '      // load 后移除（仅首次设置）。布局已由 CSS 接管，无需 rAF 校正\n' +
+    '      if (!window.__fireflyLayoutTransitionGuard) {\n' +
+    '        window.__fireflyLayoutTransitionGuard = true;\n' +
+    '        document.documentElement.setAttribute("data-layout-init", "");\n' +
+    '        const removeLayoutInit = () =>\n' +
+    '          document.documentElement.removeAttribute("data-layout-init");\n' +
+    '        if (document.readyState === "complete") {\n' +
+    '          requestAnimationFrame(removeLayoutInit);\n' +
+    '        } else {\n' +
+    '          window.addEventListener("load", removeLayoutInit, { once: true });\n' +
+    '        }\n' +
+    '      }\n' +
+    '\n' +
+    '      // 初始化水波纹动画状态 - 在 html 元素上设置属性，CSS 会立即生效\n' +
+    '      (function applyWavesEnabled() {\n' +
+    '        const wavesEnabled = localStorage.getItem("wavesEnabled");\n' +
+    '        if (wavesEnabled !== null) {\n' +
+    '          document.documentElement.setAttribute("data-waves-enabled", wavesEnabled);\n' +
+    '        }\n' +
+    '      })();\n' +
+    '\n' +
+    '      // 初始化渐变过渡状态 - 在 html 元素上设置属性，CSS 会立即生效\n' +
+    '      (function applyGradientEnabled() {\n' +
+    '        const gradientEnabled = localStorage.getItem("gradientEnabled");\n' +
+    '        if (gradientEnabled !== null) {\n' +
+    '          document.documentElement.setAttribute("data-gradient-enabled", gradientEnabled);\n' +
+    '        }\n' +
+    '      })();\n' +
+    '\n' +
+    '      // 初始化横幅标题显示状态 - 在 html 元素上设置属性，CSS 会立即生效\n' +
+    '      (function applyBannerTitleEnabled() {\n' +
+    '        const bannerTitleEnabled = localStorage.getItem("bannerTitleEnabled");\n' +
+    '        if (bannerTitleEnabled !== null) {\n' +
+    '          document.documentElement.setAttribute("data-banner-title-enabled", bannerTitleEnabled);\n' +
+    '        }\n' +
+    '      })();\n' +
+    '    })();</script><!-- defines global css variables. This will be applied to <html> <body> and some other elements idk why --><link rel="alternate" type="application/rss+xml" title="XiaYe" href="https://firefly.cuteleaf.cn/rss.xml"><link rel="alternate" type="application/atom+xml" title="XiaYe" href="https://firefly.cuteleaf.cn/atom.xml"><!-- Font Setup (Astro Font API) --><!-- Astro Font API: 自动下载、缓存并生成优化的 @font-face --><style>@font-face{font-family:"Zen Maru Gothic-20da1854feb236c0";src:url("/_astro/fonts/e70a827eab363c9f.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:normal;}@font-face{font-family:"Zen Maru Gothic-20da1854feb236c0";src:url("/_astro/fonts/7d97a094b2992eb9.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C'... 177540 more characters
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-bilibili-build.test.mjs:58:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!DOCTYPE html><html lang="zh-CN" class="bg-(--page-bg) text-[14px] md:text-[16px]" data-wallpaper-mode="banner" data-fullscreen-layout="classic" data-has-wallpaper data-tag-style="pill" data-category-style="rectangle" style="--configHue: 165;--page-width: 100rem;--navbar-panel-blur: 12px;--banner-height-home: 65vh;--banner-height-non-home: max(45vh, 380px);--banner-height: 35vh;" data-astro-cid-ju4pidww><head><meta charset="UTF-8"><style>\n\t\t\t@layer properties, theme, base, components, utilities;\n\t\t</style><title>哔哩哔哩 - Firefly</title><meta name="description" content="我的哔哩哔哩追番与追剧列表"><meta name="keywords" content="Firefly, Fuwari, Astro, ACGN, 博客, 技术博客, 静态博客"><meta name="author" content="XiaYe"><link rel="canonical" href="https://firefly.cuteleaf.cn/bilibili/"><meta property="og:site_name" content="Firefly"><meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://firefly.cuteleaf.cn/bilibili/"><meta property="og:title" content="哔哩哔哩 - Firefly"><meta property="og:description" content="我的哔哩哔哩追番与追剧列表"><meta property="og:image" content="https://firefly.cuteleaf.cn/_astro/firefly-light.DZ-mS7Sc.png"><meta property="og:image:width" content="192"><meta property="og:image:height" content="192"><meta property="og:image:alt" content="哔哩哔哩 - Firefly"><meta name="twitter:image" content="https://firefly.cuteleaf.cn/_astro/firefly-light.DZ-mS7Sc.png"><meta name="twitter:image:alt" content="哔哩哔哩 - Firefly"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://firefly.cuteleaf.cn/bilibili/"><meta name="twitter:title" content="哔哩哔哩 - Firefly"><meta name="twitter:description" content="我的哔哩哔哩追番与追剧列表"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="generator" content="Astro v7.4.14"><meta name="theme-color" content="hsl(165 12% 96%)"><link rel="icon" href="/favicon/firefly-32.png"><link rel="apple-touch-icon" href="/favicon/firefly-32.png" type="image/png"><!-- 为特定域名的图片添加 referrerpolicy 以解决 403 问题 --><!-- 注：静态图片（ImageWrapper 组件、Markdown 正文图）已在构建期加好 referrerpolicy；\n         此脚本仅作为运行时兜底，处理动态注入的图片（解密内容、第三方评论/统计部件等）。 --><script>(function(){const noReferrerDomains = "[\\"*.hdslb.com\\",\\"*.bilibili.com\\",\\"*.myanimelist.net\\",\\"*.vndb.org\\"]";\n\n        (function() {\n          const domains = JSON.parse(noReferrerDomains);\n\n          // 域名匹配函数，支持通配符\n          function matchesDomain(urlStr, patterns) {\n            try {\n              const urlObj = new URL(urlStr);\n              const hostname = urlObj.hostname;\n\n              return patterns.some(function(pattern) {\n                const regexPattern = pattern.replace(/\\./g, \'\\\\.\').replace(/\\*/g, \'.*\');\n                const regex = new RegExp(\'^\' + regexPattern + \'$\');\n                return regex.test(hostname);\n              });\n            } catch (e) {\n              return false;\n            }\n          }\n\n          // 处理单个图片元素\n          function processImage(img) {\n            if (!img.src || img.hasAttribute(\'referrerpolicy\')) return;\n\n            if (matchesDomain(img.src, domains)) {\n              img.setAttribute(\'referrerpolicy\', \'no-referrer\');\n            }\n          }\n\n          // 兜底扫描一次当前页面（构建期已处理的图片会因已有属性而快速跳过）\n          document.querySelectorAll(\'img\').forEach(processImage);\n\n          // 使用 MutationObserver 监听动态加载/注入的图片\n          const observer = new MutationObserver(function(mutations) {\n            mutations.forEach(function(mutation) {\n              mutation.addedNodes.forEach(function(node) {\n                if (node.nodeName === \'IMG\') {\n                  processImage(node);\n                }\n                if (node.querySelectorAll) {\n                  node.querySelectorAll(\'img\').forEach(processImage);\n                }\n              });\n            });\n          });\n\n          observer.observe(document.documentElement, {\n            childList: true,\n            subtree: true\n          });\n        })();\n      })();</script><!-- Set the theme before the page is rendered to avoid a flash --><script>(function(){const PAGE_WIDTH = 100;\nconst configHue = 165;\nconst defaultMode = "system";\nconst defaultWallpaperMode = "banner";\nconst isWallpaperSwitchable = false;\nconst isFullscreenLayoutSwitchable = false;\nconst darkTheme = "one-dark-pro";\nconst lightTheme = "one-light";\nconst baseUrl = "/";\nconst cardTransparentOpacity = 0.6;\nconst fullscreenLayout = "classic";\n\n      // 主题初始化 - 与setting-utils.ts保持一致\n      const LIGHT_MODE = "light";\n      const DARK_MODE = "dark";\n      const SYSTEM_MODE = "system";\n\n      // 获取存储的主题，如果没有则使用默认值\n      const theme = localStorage.getItem("theme") || defaultMode;\n\n      // 获取系统主题\n      function getSystemTheme() {\n        return window.matchMedia("(prefers-color-scheme: dark)").matches\n          ? DARK_MODE\n          : LIGHT_MODE;\n      }\n\n      // 解析主题（如果是system模式，则获取系统主题）\n      function resolveTheme(themeValue) {\n        if (themeValue === SYSTEM_MODE) {\n          return getSystemTheme();\n        }\n        return themeValue;\n      }\n\n      const resolvedTheme = resolveTheme(theme);\n      const isDark = resolvedTheme === DARK_MODE;\n\n      // 应用主题\n      if (isDark) {\n        document.documentElement.classList.add("dark");\n      } else {\n        document.documentElement.classList.remove("dark");\n      }\n\n      // Set the theme for Expressive Code\n      document.documentElement.setAttribute(\n        "data-theme",\n        isDark ? darkTheme : lightTheme\n      );\n\n      // Load the hue from local storage\n      const hue = localStorage.getItem("hue") || configHue;\n      document.documentElement.style.setProperty("--hue", hue);\n      // 首帧先匹配深浅背景，BrowserChrome 随后同步实际计算后的主题底色。\n      const browserThemeMeta = document.querySelector(\'meta[name="theme-color"]\');\n      if (browserThemeMeta) browserThemeMeta.setAttribute("content", `hsl(${hue} 12% ${document.documentElement.classList.contains("dark") ? "10%" : "96%"})`);\n\n      // 设置卡片透明度（全屏透明模式下使用），优先使用用户自定义值\n      const storedCardOpacity = localStorage.getItem("overlayCardOpacity");\n      const parsedCardOpacity = storedCardOpacity === null ? NaN : Number.parseFloat(storedCardOpacity);\n      const resolvedCardOpacity = Number.isFinite(parsedCardOpacity)\n        ? Math.min(1, Math.max(0, parsedCardOpacity))\n        : cardTransparentOpacity;\n      document.documentElement.style.setProperty("--card-transparent-opacity", String(resolvedCardOpacity));\n\n      // 仅在允许切换时使用设置面板保存的运行时选择；否则配置值始终生效\n      const storedFullscreenLayout = isFullscreenLayoutSwitchable\n        ? localStorage.getItem("fullscreenLayout")\n        : null;\n      if (!isFullscreenLayoutSwitchable) {\n        localStorage.removeItem("fullscreenLayout");\n      }\n      const resolvedFullscreenLayout =\n        storedFullscreenLayout === "hero" || storedFullscreenLayout === "classic"\n          ? storedFullscreenLayout\n          : fullscreenLayout;\n      document.documentElement.setAttribute(\n        "data-fullscreen-layout",\n        resolvedFullscreenLayout,\n      );\n\n      // 内容定位已由 --content-top 纯 CSS 决定（layout-base.css），无需 --banner-height-extend 变量/计算\n\n      // 初始化壁纸模式 - 在页面渲染前同步应用（其余布局由 CSS 属性选择器接管）\n      const wallpaperMode = isWallpaperSwitchable\n        ? localStorage.getItem("wallpaperMode") || defaultWallpaperMode\n        : defaultWallpaperMode;\n\n      // 设置data-wallpaper-mode属性\n      document.documentElement.setAttribute(\n        "data-wallpaper-mode",\n        wallpaperMode\n      );\n\n      // 初始化期间禁用 content-panel/wrapper 过渡，避免加载时布局/变量变化产生内容移动动画；\n      // load 后移除（仅首次设置）。布局已由 CSS 接管，无需 rAF 校正\n      if (!window.__fireflyLayoutTransitionGuard) {\n        window.__fireflyLayoutTransitionGuard = true;\n        document.documentElement.setAttribute("data-layout-init", "");\n        const removeLayoutInit = () =>\n          document.documentElement.removeAttribute("data-layout-init");\n        if (document.readyState === "complete") {\n          requestAnimationFrame(removeLayoutInit);\n        } else {\n          window.addEventListener("load", removeLayoutInit, { once: true });\n        }\n      }\n\n      // 初始化水波纹动画状态 - 在 html 元素上设置属性，CSS 会立即生效\n      (function applyWavesEnabled() {\n        const wavesEnabled = localStorage.getItem("wavesEnabled");\n        if (wavesEnabled !== null) {\n          document.documentElement.setAttribute("data-waves-enabled", wavesEnabled);\n        }\n      })();\n\n      // 初始化渐变过渡状态 - 在 html 元素上设置属性，CSS 会立即生效\n      (function applyGradientEnabled() {\n        const gradientEnabled = localStorage.getItem("gradientEnabled");\n        if (gradientEnabled !== null) {\n          document.documentElement.setAttribute("data-gradient-enabled", gradientEnabled);\n        }\n      })();\n\n      // 初始化横幅标题显示状态 - 在 html 元素上设置属性，CSS 会立即生效\n      (function applyBannerTitleEnabled() {\n        const bannerTitleEnabled = localStorage.getItem("bannerTitleEnabled");\n        if (bannerTitleEnabled !== null) {\n          document.documentElement.setAttribute("data-banner-title-enabled", bannerTitleEnabled);\n        }\n      })();\n    })();</script><!-- defines global css variables. This will be applied to <html> <body> and some other elements idk why --><link rel="alternate" type="application/rss+xml" title="XiaYe" href="https://firefly.cuteleaf.cn/rss.xml"><link rel="alternate" type="application/atom+xml" title="XiaYe" href="https://firefly.cuteleaf.cn/atom.xml"><!-- Font Setup (Astro Font API) --><!-- Astro Font API: 自动下载、缓存并生成优化的 @font-face --><style>@font-face{font-family:"Zen Maru Gothic-20da1854feb236c0";src:url("/_astro/fonts/e70a827eab363c9f.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:normal;}@font-face{font-family:"Zen Maru Gothic-20da1854feb236c0";src:url("/_astro/fonts/7d97a094b2992eb9.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C'... 177540 more characters,
+    expected: /哔哩哔哩数据加载失败/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/wp-l5-i4d-bilibili-build.test.mjs:63:1
+✖ D3: successful empty list keeps normal empty state without error panel (20444.287952ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /总追番/. Input:
+  
+  '<!DOCTYPE html><html lang="zh-CN" class="bg-(--page-bg) text-[14px] md:text-[16px]" data-wallpaper-mode="banner" data-fullscreen-layout="classic" data-has-wallpaper data-tag-style="pill" data-category-style="rectangle" style="--configHue: 165;--page-width: 100rem;--navbar-panel-blur: 12px;--banner-height-home: 65vh;--banner-height-non-home: max(45vh, 380px);--banner-height: 35vh;" data-astro-cid-ju4pidww><head><meta charset="UTF-8"><style>\n' +
+    '\t\t\t@layer properties, theme, base, components, utilities;\n' +
+    '\t\t</style><title>哔哩哔哩 - Firefly</title><meta name="description" content="我的哔哩哔哩追番与追剧列表"><meta name="keywords" content="Firefly, Fuwari, Astro, ACGN, 博客, 技术博客, 静态博客"><meta name="author" content="XiaYe"><link rel="canonical" href="https://firefly.cuteleaf.cn/bilibili/"><meta property="og:site_name" content="Firefly"><meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://firefly.cuteleaf.cn/bilibili/"><meta property="og:title" content="哔哩哔哩 - Firefly"><meta property="og:description" content="我的哔哩哔哩追番与追剧列表"><meta property="og:image" content="https://firefly.cuteleaf.cn/_astro/firefly-light.DZ-mS7Sc.png"><meta property="og:image:width" content="192"><meta property="og:image:height" content="192"><meta property="og:image:alt" content="哔哩哔哩 - Firefly"><meta name="twitter:image" content="https://firefly.cuteleaf.cn/_astro/firefly-light.DZ-mS7Sc.png"><meta name="twitter:image:alt" content="哔哩哔哩 - Firefly"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://firefly.cuteleaf.cn/bilibili/"><meta name="twitter:title" content="哔哩哔哩 - Firefly"><meta name="twitter:description" content="我的哔哩哔哩追番与追剧列表"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="generator" content="Astro v7.4.14"><meta name="theme-color" content="hsl(165 12% 96%)"><link rel="icon" href="/favicon/firefly-32.png"><link rel="apple-touch-icon" href="/favicon/firefly-32.png" type="image/png"><!-- 为特定域名的图片添加 referrerpolicy 以解决 403 问题 --><!-- 注：静态图片（ImageWrapper 组件、Markdown 正文图）已在构建期加好 referrerpolicy；\n' +
+    '         此脚本仅作为运行时兜底，处理动态注入的图片（解密内容、第三方评论/统计部件等）。 --><script>(function(){const noReferrerDomains = "[\\"*.hdslb.com\\",\\"*.bilibili.com\\",\\"*.myanimelist.net\\",\\"*.vndb.org\\"]";\n' +
+    '\n' +
+    '        (function() {\n' +
+    '          const domains = JSON.parse(noReferrerDomains);\n' +
+    '\n' +
+    '          // 域名匹配函数，支持通配符\n' +
+    '          function matchesDomain(urlStr, patterns) {\n' +
+    '            try {\n' +
+    '              const urlObj = new URL(urlStr);\n' +
+    '              const hostname = urlObj.hostname;\n' +
+    '\n' +
+    '              return patterns.some(function(pattern) {\n' +
+    "                const regexPattern = pattern.replace(/\\./g, '\\\\.').replace(/\\*/g, '.*');\n" +
+    "                const regex = new RegExp('^' + regexPattern + '$');\n" +
+    '                return regex.test(hostname);\n' +
+    '              });\n' +
+    '            } catch (e) {\n' +
+    '              return false;\n' +
+    '            }\n' +
+    '          }\n' +
+    '\n' +
+    '          // 处理单个图片元素\n' +
+    '          function processImage(img) {\n' +
+    "            if (!img.src || img.hasAttribute('referrerpolicy')) return;\n" +
+    '\n' +
+    '            if (matchesDomain(img.src, domains)) {\n' +
+    "              img.setAttribute('referrerpolicy', 'no-referrer');\n" +
+    '            }\n' +
+    '          }\n' +
+    '\n' +
+    '          // 兜底扫描一次当前页面（构建期已处理的图片会因已有属性而快速跳过）\n' +
+    "          document.querySelectorAll('img').forEach(processImage);\n" +
+    '\n' +
+    '          // 使用 MutationObserver 监听动态加载/注入的图片\n' +
+    '          const observer = new MutationObserver(function(mutations) {\n' +
+    '            mutations.forEach(function(mutation) {\n' +
+    '              mutation.addedNodes.forEach(function(node) {\n' +
+    "                if (node.nodeName === 'IMG') {\n" +
+    '                  processImage(node);\n' +
+    '                }\n' +
+    '                if (node.querySelectorAll) {\n' +
+    "                  node.querySelectorAll('img').forEach(processImage);\n" +
+    '                }\n' +
+    '              });\n' +
+    '            });\n' +
+    '          });\n' +
+    '\n' +
+    '          observer.observe(document.documentElement, {\n' +
+    '            childList: true,\n' +
+    '            subtree: true\n' +
+    '          });\n' +
+    '        })();\n' +
+    '      })();</script><!-- Set the theme before the page is rendered to avoid a flash --><script>(function(){const PAGE_WIDTH = 100;\n' +
+    'const configHue = 165;\n' +
+    'const defaultMode = "system";\n' +
+    'const defaultWallpaperMode = "banner";\n' +
+    'const isWallpaperSwitchable = false;\n' +
+    'const isFullscreenLayoutSwitchable = false;\n' +
+    'const darkTheme = "one-dark-pro";\n' +
+    'const lightTheme = "one-light";\n' +
+    'const baseUrl = "/";\n' +
+    'const cardTransparentOpacity = 0.6;\n' +
+    'const fullscreenLayout = "classic";\n' +
+    '\n' +
+    '      // 主题初始化 - 与setting-utils.ts保持一致\n' +
+    '      const LIGHT_MODE = "light";\n' +
+    '      const DARK_MODE = "dark";\n' +
+    '      const SYSTEM_MODE = "system";\n' +
+    '\n' +
+    '      // 获取存储的主题，如果没有则使用默认值\n' +
+    '      const theme = localStorage.getItem("theme") || defaultMode;\n' +
+    '\n' +
+    '      // 获取系统主题\n' +
+    '      function getSystemTheme() {\n' +
+    '        return window.matchMedia("(prefers-color-scheme: dark)").matches\n' +
+    '          ? DARK_MODE\n' +
+    '          : LIGHT_MODE;\n' +
+    '      }\n' +
+    '\n' +
+    '      // 解析主题（如果是system模式，则获取系统主题）\n' +
+    '      function resolveTheme(themeValue) {\n' +
+    '        if (themeValue === SYSTEM_MODE) {\n' +
+    '          return getSystemTheme();\n' +
+    '        }\n' +
+    '        return themeValue;\n' +
+    '      }\n' +
+    '\n' +
+    '      const resolvedTheme = resolveTheme(theme);\n' +
+    '      const isDark = resolvedTheme === DARK_MODE;\n' +
+    '\n' +
+    '      // 应用主题\n' +
+    '      if (isDark) {\n' +
+    '        document.documentElement.classList.add("dark");\n' +
+    '      } else {\n' +
+    '        document.documentElement.classList.remove("dark");\n' +
+    '      }\n' +
+    '\n' +
+    '      // Set the theme for Expressive Code\n' +
+    '      document.documentElement.setAttribute(\n' +
+    '        "data-theme",\n' +
+    '        isDark ? darkTheme : lightTheme\n' +
+    '      );\n' +
+    '\n' +
+    '      // Load the hue from local storage\n' +
+    '      const hue = localStorage.getItem("hue") || configHue;\n' +
+    '      document.documentElement.style.setProperty("--hue", hue);\n' +
+    '      // 首帧先匹配深浅背景，BrowserChrome 随后同步实际计算后的主题底色。\n' +
+    `      const browserThemeMeta = document.querySelector('meta[name="theme-color"]');\n` +
+    '      if (browserThemeMeta) browserThemeMeta.setAttribute("content", `hsl(${hue} 12% ${document.documentElement.classList.contains("dark") ? "10%" : "96%"})`);\n' +
+    '\n' +
+    '      // 设置卡片透明度（全屏透明模式下使用），优先使用用户自定义值\n' +
+    '      const storedCardOpacity = localStorage.getItem("overlayCardOpacity");\n' +
+    '      const parsedCardOpacity = storedCardOpacity === null ? NaN : Number.parseFloat(storedCardOpacity);\n' +
+    '      const resolvedCardOpacity = Number.isFinite(parsedCardOpacity)\n' +
+    '        ? Math.min(1, Math.max(0, parsedCardOpacity))\n' +
+    '        : cardTransparentOpacity;\n' +
+    '      document.documentElement.style.setProperty("--card-transparent-opacity", String(resolvedCardOpacity));\n' +
+    '\n' +
+    '      // 仅在允许切换时使用设置面板保存的运行时选择；否则配置值始终生效\n' +
+    '      const storedFullscreenLayout = isFullscreenLayoutSwitchable\n' +
+    '        ? localStorage.getItem("fullscreenLayout")\n' +
+    '        : null;\n' +
+    '      if (!isFullscreenLayoutSwitchable) {\n' +
+    '        localStorage.removeItem("fullscreenLayout");\n' +
+    '      }\n' +
+    '      const resolvedFullscreenLayout =\n' +
+    '        storedFullscreenLayout === "hero" || storedFullscreenLayout === "classic"\n' +
+    '          ? storedFullscreenLayout\n' +
+    '          : fullscreenLayout;\n' +
+    '      document.documentElement.setAttribute(\n' +
+    '        "data-fullscreen-layout",\n' +
+    '        resolvedFullscreenLayout,\n' +
+    '      );\n' +
+    '\n' +
+    '      // 内容定位已由 --content-top 纯 CSS 决定（layout-base.css），无需 --banner-height-extend 变量/计算\n' +
+    '\n' +
+    '      // 初始化壁纸模式 - 在页面渲染前同步应用（其余布局由 CSS 属性选择器接管）\n' +
+    '      const wallpaperMode = isWallpaperSwitchable\n' +
+    '        ? localStorage.getItem("wallpaperMode") || defaultWallpaperMode\n' +
+    '        : defaultWallpaperMode;\n' +
+    '\n' +
+    '      // 设置data-wallpaper-mode属性\n' +
+    '      document.documentElement.setAttribute(\n' +
+    '        "data-wallpaper-mode",\n' +
+    '        wallpaperMode\n' +
+    '      );\n' +
+    '\n' +
+    '      // 初始化期间禁用 content-panel/wrapper 过渡，避免加载时布局/变量变化产生内容移动动画；\n' +
+    '      // load 后移除（仅首次设置）。布局已由 CSS 接管，无需 rAF 校正\n' +
+    '      if (!window.__fireflyLayoutTransitionGuard) {\n' +
+    '        window.__fireflyLayoutTransitionGuard = true;\n' +
+    '        document.documentElement.setAttribute("data-layout-init", "");\n' +
+    '        const removeLayoutInit = () =>\n' +
+    '          document.documentElement.removeAttribute("data-layout-init");\n' +
+    '        if (document.readyState === "complete") {\n' +
+    '          requestAnimationFrame(removeLayoutInit);\n' +
+    '        } else {\n' +
+    '          window.addEventListener("load", removeLayoutInit, { once: true });\n' +
+    '        }\n' +
+    '      }\n' +
+    '\n' +
+    '      // 初始化水波纹动画状态 - 在 html 元素上设置属性，CSS 会立即生效\n' +
+    '      (function applyWavesEnabled() {\n' +
+    '        const wavesEnabled = localStorage.getItem("wavesEnabled");\n' +
+    '        if (wavesEnabled !== null) {\n' +
+    '          document.documentElement.setAttribute("data-waves-enabled", wavesEnabled);\n' +
+    '        }\n' +
+    '      })();\n' +
+    '\n' +
+    '      // 初始化渐变过渡状态 - 在 html 元素上设置属性，CSS 会立即生效\n' +
+    '      (function applyGradientEnabled() {\n' +
+    '        const gradientEnabled = localStorage.getItem("gradientEnabled");\n' +
+    '        if (gradientEnabled !== null) {\n' +
+    '          document.documentElement.setAttribute("data-gradient-enabled", gradientEnabled);\n' +
+    '        }\n' +
+    '      })();\n' +
+    '\n' +
+    '      // 初始化横幅标题显示状态 - 在 html 元素上设置属性，CSS 会立即生效\n' +
+    '      (function applyBannerTitleEnabled() {\n' +
+    '        const bannerTitleEnabled = localStorage.getItem("bannerTitleEnabled");\n' +
+    '        if (bannerTitleEnabled !== null) {\n' +
+    '          document.documentElement.setAttribute("data-banner-title-enabled", bannerTitleEnabled);\n' +
+    '        }\n' +
+    '      })();\n' +
+    '    })();</script><!-- defines global css variables. This will be applied to <html> <body> and some other elements idk why --><link rel="alternate" type="application/rss+xml" title="XiaYe" href="https://firefly.cuteleaf.cn/rss.xml"><link rel="alternate" type="application/atom+xml" title="XiaYe" href="https://firefly.cuteleaf.cn/atom.xml"><!-- Font Setup (Astro Font API) --><!-- Astro Font API: 自动下载、缓存并生成优化的 @font-face --><style>@font-face{font-family:"Zen Maru Gothic-20da1854feb236c0";src:url("/_astro/fonts/e70a827eab363c9f.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:normal;}@font-face{font-family:"Zen Maru Gothic-20da1854feb236c0";src:url("/_astro/fonts/7d97a094b2992eb9.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C'... 177540 more characters
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-bilibili-build.test.mjs:66:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!DOCTYPE html><html lang="zh-CN" class="bg-(--page-bg) text-[14px] md:text-[16px]" data-wallpaper-mode="banner" data-fullscreen-layout="classic" data-has-wallpaper data-tag-style="pill" data-category-style="rectangle" style="--configHue: 165;--page-width: 100rem;--navbar-panel-blur: 12px;--banner-height-home: 65vh;--banner-height-non-home: max(45vh, 380px);--banner-height: 35vh;" data-astro-cid-ju4pidww><head><meta charset="UTF-8"><style>\n\t\t\t@layer properties, theme, base, components, utilities;\n\t\t</style><title>哔哩哔哩 - Firefly</title><meta name="description" content="我的哔哩哔哩追番与追剧列表"><meta name="keywords" content="Firefly, Fuwari, Astro, ACGN, 博客, 技术博客, 静态博客"><meta name="author" content="XiaYe"><link rel="canonical" href="https://firefly.cuteleaf.cn/bilibili/"><meta property="og:site_name" content="Firefly"><meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://firefly.cuteleaf.cn/bilibili/"><meta property="og:title" content="哔哩哔哩 - Firefly"><meta property="og:description" content="我的哔哩哔哩追番与追剧列表"><meta property="og:image" content="https://firefly.cuteleaf.cn/_astro/firefly-light.DZ-mS7Sc.png"><meta property="og:image:width" content="192"><meta property="og:image:height" content="192"><meta property="og:image:alt" content="哔哩哔哩 - Firefly"><meta name="twitter:image" content="https://firefly.cuteleaf.cn/_astro/firefly-light.DZ-mS7Sc.png"><meta name="twitter:image:alt" content="哔哩哔哩 - Firefly"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://firefly.cuteleaf.cn/bilibili/"><meta name="twitter:title" content="哔哩哔哩 - Firefly"><meta name="twitter:description" content="我的哔哩哔哩追番与追剧列表"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="generator" content="Astro v7.4.14"><meta name="theme-color" content="hsl(165 12% 96%)"><link rel="icon" href="/favicon/firefly-32.png"><link rel="apple-touch-icon" href="/favicon/firefly-32.png" type="image/png"><!-- 为特定域名的图片添加 referrerpolicy 以解决 403 问题 --><!-- 注：静态图片（ImageWrapper 组件、Markdown 正文图）已在构建期加好 referrerpolicy；\n         此脚本仅作为运行时兜底，处理动态注入的图片（解密内容、第三方评论/统计部件等）。 --><script>(function(){const noReferrerDomains = "[\\"*.hdslb.com\\",\\"*.bilibili.com\\",\\"*.myanimelist.net\\",\\"*.vndb.org\\"]";\n\n        (function() {\n          const domains = JSON.parse(noReferrerDomains);\n\n          // 域名匹配函数，支持通配符\n          function matchesDomain(urlStr, patterns) {\n            try {\n              const urlObj = new URL(urlStr);\n              const hostname = urlObj.hostname;\n\n              return patterns.some(function(pattern) {\n                const regexPattern = pattern.replace(/\\./g, \'\\\\.\').replace(/\\*/g, \'.*\');\n                const regex = new RegExp(\'^\' + regexPattern + \'$\');\n                return regex.test(hostname);\n              });\n            } catch (e) {\n              return false;\n            }\n          }\n\n          // 处理单个图片元素\n          function processImage(img) {\n            if (!img.src || img.hasAttribute(\'referrerpolicy\')) return;\n\n            if (matchesDomain(img.src, domains)) {\n              img.setAttribute(\'referrerpolicy\', \'no-referrer\');\n            }\n          }\n\n          // 兜底扫描一次当前页面（构建期已处理的图片会因已有属性而快速跳过）\n          document.querySelectorAll(\'img\').forEach(processImage);\n\n          // 使用 MutationObserver 监听动态加载/注入的图片\n          const observer = new MutationObserver(function(mutations) {\n            mutations.forEach(function(mutation) {\n              mutation.addedNodes.forEach(function(node) {\n                if (node.nodeName === \'IMG\') {\n                  processImage(node);\n                }\n                if (node.querySelectorAll) {\n                  node.querySelectorAll(\'img\').forEach(processImage);\n                }\n              });\n            });\n          });\n\n          observer.observe(document.documentElement, {\n            childList: true,\n            subtree: true\n          });\n        })();\n      })();</script><!-- Set the theme before the page is rendered to avoid a flash --><script>(function(){const PAGE_WIDTH = 100;\nconst configHue = 165;\nconst defaultMode = "system";\nconst defaultWallpaperMode = "banner";\nconst isWallpaperSwitchable = false;\nconst isFullscreenLayoutSwitchable = false;\nconst darkTheme = "one-dark-pro";\nconst lightTheme = "one-light";\nconst baseUrl = "/";\nconst cardTransparentOpacity = 0.6;\nconst fullscreenLayout = "classic";\n\n      // 主题初始化 - 与setting-utils.ts保持一致\n      const LIGHT_MODE = "light";\n      const DARK_MODE = "dark";\n      const SYSTEM_MODE = "system";\n\n      // 获取存储的主题，如果没有则使用默认值\n      const theme = localStorage.getItem("theme") || defaultMode;\n\n      // 获取系统主题\n      function getSystemTheme() {\n        return window.matchMedia("(prefers-color-scheme: dark)").matches\n          ? DARK_MODE\n          : LIGHT_MODE;\n      }\n\n      // 解析主题（如果是system模式，则获取系统主题）\n      function resolveTheme(themeValue) {\n        if (themeValue === SYSTEM_MODE) {\n          return getSystemTheme();\n        }\n        return themeValue;\n      }\n\n      const resolvedTheme = resolveTheme(theme);\n      const isDark = resolvedTheme === DARK_MODE;\n\n      // 应用主题\n      if (isDark) {\n        document.documentElement.classList.add("dark");\n      } else {\n        document.documentElement.classList.remove("dark");\n      }\n\n      // Set the theme for Expressive Code\n      document.documentElement.setAttribute(\n        "data-theme",\n        isDark ? darkTheme : lightTheme\n      );\n\n      // Load the hue from local storage\n      const hue = localStorage.getItem("hue") || configHue;\n      document.documentElement.style.setProperty("--hue", hue);\n      // 首帧先匹配深浅背景，BrowserChrome 随后同步实际计算后的主题底色。\n      const browserThemeMeta = document.querySelector(\'meta[name="theme-color"]\');\n      if (browserThemeMeta) browserThemeMeta.setAttribute("content", `hsl(${hue} 12% ${document.documentElement.classList.contains("dark") ? "10%" : "96%"})`);\n\n      // 设置卡片透明度（全屏透明模式下使用），优先使用用户自定义值\n      const storedCardOpacity = localStorage.getItem("overlayCardOpacity");\n      const parsedCardOpacity = storedCardOpacity === null ? NaN : Number.parseFloat(storedCardOpacity);\n      const resolvedCardOpacity = Number.isFinite(parsedCardOpacity)\n        ? Math.min(1, Math.max(0, parsedCardOpacity))\n        : cardTransparentOpacity;\n      document.documentElement.style.setProperty("--card-transparent-opacity", String(resolvedCardOpacity));\n\n      // 仅在允许切换时使用设置面板保存的运行时选择；否则配置值始终生效\n      const storedFullscreenLayout = isFullscreenLayoutSwitchable\n        ? localStorage.getItem("fullscreenLayout")\n        : null;\n      if (!isFullscreenLayoutSwitchable) {\n        localStorage.removeItem("fullscreenLayout");\n      }\n      const resolvedFullscreenLayout =\n        storedFullscreenLayout === "hero" || storedFullscreenLayout === "classic"\n          ? storedFullscreenLayout\n          : fullscreenLayout;\n      document.documentElement.setAttribute(\n        "data-fullscreen-layout",\n        resolvedFullscreenLayout,\n      );\n\n      // 内容定位已由 --content-top 纯 CSS 决定（layout-base.css），无需 --banner-height-extend 变量/计算\n\n      // 初始化壁纸模式 - 在页面渲染前同步应用（其余布局由 CSS 属性选择器接管）\n      const wallpaperMode = isWallpaperSwitchable\n        ? localStorage.getItem("wallpaperMode") || defaultWallpaperMode\n        : defaultWallpaperMode;\n\n      // 设置data-wallpaper-mode属性\n      document.documentElement.setAttribute(\n        "data-wallpaper-mode",\n        wallpaperMode\n      );\n\n      // 初始化期间禁用 content-panel/wrapper 过渡，避免加载时布局/变量变化产生内容移动动画；\n      // load 后移除（仅首次设置）。布局已由 CSS 接管，无需 rAF 校正\n      if (!window.__fireflyLayoutTransitionGuard) {\n        window.__fireflyLayoutTransitionGuard = true;\n        document.documentElement.setAttribute("data-layout-init", "");\n        const removeLayoutInit = () =>\n          document.documentElement.removeAttribute("data-layout-init");\n        if (document.readyState === "complete") {\n          requestAnimationFrame(removeLayoutInit);\n        } else {\n          window.addEventListener("load", removeLayoutInit, { once: true });\n        }\n      }\n\n      // 初始化水波纹动画状态 - 在 html 元素上设置属性，CSS 会立即生效\n      (function applyWavesEnabled() {\n        const wavesEnabled = localStorage.getItem("wavesEnabled");\n        if (wavesEnabled !== null) {\n          document.documentElement.setAttribute("data-waves-enabled", wavesEnabled);\n        }\n      })();\n\n      // 初始化渐变过渡状态 - 在 html 元素上设置属性，CSS 会立即生效\n      (function applyGradientEnabled() {\n        const gradientEnabled = localStorage.getItem("gradientEnabled");\n        if (gradientEnabled !== null) {\n          document.documentElement.setAttribute("data-gradient-enabled", gradientEnabled);\n        }\n      })();\n\n      // 初始化横幅标题显示状态 - 在 html 元素上设置属性，CSS 会立即生效\n      (function applyBannerTitleEnabled() {\n        const bannerTitleEnabled = localStorage.getItem("bannerTitleEnabled");\n        if (bannerTitleEnabled !== null) {\n          document.documentElement.setAttribute("data-banner-title-enabled", bannerTitleEnabled);\n        }\n      })();\n    })();</script><!-- defines global css variables. This will be applied to <html> <body> and some other elements idk why --><link rel="alternate" type="application/rss+xml" title="XiaYe" href="https://firefly.cuteleaf.cn/rss.xml"><link rel="alternate" type="application/atom+xml" title="XiaYe" href="https://firefly.cuteleaf.cn/atom.xml"><!-- Font Setup (Astro Font API) --><!-- Astro Font API: 自动下载、缓存并生成优化的 @font-face --><style>@font-face{font-family:"Zen Maru Gothic-20da1854feb236c0";src:url("/_astro/fonts/e70a827eab363c9f.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:normal;}@font-face{font-family:"Zen Maru Gothic-20da1854feb236c0";src:url("/_astro/fonts/7d97a094b2992eb9.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C'... 177540 more characters,
+    expected: /总追番/,
+    operator: 'match',
+    diff: 'simple'
+  }
+EXIT:1

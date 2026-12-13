@@ -15,7 +15,7 @@ export default function rehypeEmailProtection(options = {}) {
 
 	// Base64 编码函数
 	const base64Encode = (str) => {
-		return btoa(str);
+		return Buffer.from(str, "utf8").toString("base64");
 	};
 
 	// ROT13 编码函数
@@ -47,7 +47,9 @@ export default function rehypeEmailProtection(options = {}) {
       `;
 		}
 		return `
-      const decodedEmail = atob(encodedEmail);
+      const decodedEmail = new TextDecoder().decode(
+        Uint8Array.from(atob(encodedEmail), (c) => c.charCodeAt(0)),
+      );
     `;
 	};
 
@@ -68,8 +70,14 @@ export default function rehypeEmailProtection(options = {}) {
 
 			hasEmailLinks = true;
 
-			// 提取邮箱地址
-			const email = href.replace("mailto:", "");
+			// 提取邮箱地址（markdown 管线可能已百分号编码非 ASCII）
+			const rawEmail = href.replace(/^mailto:/i, "");
+			let email = rawEmail;
+			try {
+				email = decodeURIComponent(rawEmail);
+			} catch {
+				email = rawEmail;
+			}
 			const encodedEmail = encode(email);
 
 			// 创建加密的链接元素（移除原始的 href 属性，避免重复定义）
