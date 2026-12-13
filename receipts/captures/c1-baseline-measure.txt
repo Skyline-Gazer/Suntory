@@ -1,0 +1,12 @@
+=== C1 baseline measure 2026-12-13T22:37:53+08:00 ===
+CMD: pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g "C1: /search"
+[WebServer] $ astro preview --host 127.0.0.1 --port 4337
+
+Running 1 test using 1 worker
+
+(node:2435856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/wp-l5-i4c-pagefind.spec.ts:16:2 › WP-L5-I4C pagefind lifecycle › C1: /search loads pagefind.js at most once (609ms)
+
+  1 passed (7.6s)
+EXIT:0
