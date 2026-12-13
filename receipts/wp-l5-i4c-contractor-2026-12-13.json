@@ -4,81 +4,84 @@
   "date": "2026-12-13",
   "contract_sha256": "21cd65142f72038d883d50dd0a75c9d87b670f9486e65c993041234fb3e7655c",
   "contract_delta_v1_1_sha256": "598a7e7febbfc0fd7ec0759d14500ce5d4451468fe71de3b5b5a5fca1e8a2a5c",
+  "contract_delta_v1_2_sha256": "24871576af0fec62601acb4e40f1a8aaf7ee87c90f30e9ad2063a7fa21ffa8e3",
+  "contract_delta_v1_3_sha256": "b15889505f17f9d3ca93129ca32e9c9052103106675a59603c04dc086dd8e34e",
   "candidate": {
     "base": "bbebca08eee212c35130681fdeace242928e7410",
-    "head": "481c647f5a49fd64a9fa1f6176fe552f6a41e7eb",
-    "tree": "acbae8a48a936f0fd1ac1e04ab08ee52ab20a824",
+    "head": "c589d7006c7837ea22ee504cdc0a95457b078182",
+    "tree": "c425546a7ca71ed7cbc6ddf36d9b310f11cde8e0",
     "branch": "feat/wp-l5-i4c-client-runtime",
-    "identity_note": "Per docs/wp-l5-i4c-contract-delta-v1.1.md §3, candidate.head names commit 481c647f5 (last product/test change). The commit that carries this receipt changes only files under receipts/; gate checks git diff --name-only 481c647f5 <tip> lists nothing outside receipts/."
+    "identity_note": "candidate.head from `git log -1 --format=%H -- src scripts tests`. `git diff --name-only <head> <tip>` lists only receipts/ for the receipt commit."
   },
   "requirements": {
     "C1": {
-      "tdd_classification": "DEMONSTRATED_TDD",
-      "red": {
-        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C1: /search\"",
-        "exit_status": 1,
-        "observed_before": "nonHeadLoads=1 on baseline dist; strengthened assertion failed on baseline build (searchDefinesOwnLoader) before fix",
-        "capture_sha256": "0d6e4df24d8128d9be4635d401a2691405f4240f1649d0bd2209f7beb678dc8e",
-        "capture_path": "receipts/captures/c1-c3-red.txt"
-      },
-      "green": {
-        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C1: /search\"",
+      "tdd_classification": "NOT_VERIFIED_ORDER",
+      "baseline_import_count": {
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C1: /search\" (baseline production build @ bbebca08 source)",
         "exit_status": 0,
-        "observed_after": "nonHeadLoads=1",
-        "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
+        "non_head_module_imports": 1,
+        "capture_sha256": "c3f39882ae9a5b8274e526893428e6254ea6235509889cdf1d01b44b9f5bef72",
+        "capture_path": "receipts/captures/c1-baseline-measure.txt"
+      },
+      "candidate_import_count": {
+        "non_head_module_imports": 1,
         "capture_path": "receipts/captures/green-all.txt"
       },
-      "negative_control": {
-        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C1 negative\"",
+      "structural_green": {
+        "command": "node --test scripts/wp-l5-i4c-pagefind-loader.test.mjs",
         "exit_status": 0,
-        "observed": "duplicateLoads=2 from parallel dynamic import() without shared loader",
+        "observed": "uses existing __loadPagefind without redefining; deduplicates pending import when defining loader",
+        "capture_sha256": "3bae18b757289c6f50b888af5df48a5f5797289075d95be42e206c1c77a62a1d",
+        "capture_path": "receipts/captures/green-all.txt"
+      },
+      "reason_no_playwright_red": "Baseline already loads pagefind.js exactly once; no fabricated import-count RED.",
+      "negative_control": {
+        "command": "node --test scripts/wp-l5-i4c-pagefind-loader.test.mjs -g \"C1 negative\"",
+        "exit_status": 0,
+        "observed": "parallel imports without shared pending start twice",
         "capture_path": "receipts/captures/green-all.txt"
       }
     },
     "C2": {
       "tdd_classification": "DEMONSTRATED_TDD",
       "red": {
-        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C2: window\"",
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C2: document\"",
         "exit_status": 1,
-        "observed_before": "pagefind-loading testid missing on baseline (window/pagefind event target mismatch)",
-        "capture_sha256": "0d6e4df24d8128d9be4635d401a2691405f4240f1649d0bd2209f7beb678dc8e",
+        "observed_before": "after window pagefindready, prompt 请输入搜索关键词 stays visible (window path does not initialize); document dispatch required",
+        "capture_sha256": "0b580861984ab39ee83452aa55aecd34d30938f35347a50c6ba5c1bf57a7f6fb",
         "capture_path": "receipts/captures/c1-c3-red.txt"
       },
       "green": {
-        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C2:\"",
+        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C2: document\"",
         "exit_status": 0,
-        "observed_after": "window dispatch does not clear loading; document dispatch does",
-        "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
+        "observed_after": "window dispatch leaves prompt hidden; document dispatch shows prompt and search input",
+        "capture_sha256": "3bae18b757289c6f50b888af5df48a5f5797289075d95be42e206c1c77a62a1d",
         "capture_path": "receipts/captures/green-all.txt"
       },
       "negative_control": {
         "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C2 negative\"",
         "exit_status": 0,
-        "observed": "document-dispatched pagefindready listener fired",
+        "observed": "document-dispatched pagefindready listener fires",
         "capture_path": "receipts/captures/green-all.txt"
       }
     },
     "C3": {
-      "tdd_classification": "DEMONSTRATED_TDD",
-      "red": {
-        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C3: failed\"",
-        "exit_status": 1,
-        "observed_before": "pagefind-loading never cleared; no terminal UI on baseline",
-        "capture_sha256": "0d6e4df24d8128d9be4635d401a2691405f4240f1649d0bd2209f7beb678dc8e",
-        "capture_path": "receipts/captures/c1-c3-red.txt"
-      },
+      "tdd_classification": "NOT_VERIFIED_ORDER",
+      "reason_no_baseline_red": "Baseline AdvancedSearch has no pagefind-loading or pagefind-error; C3 loading state is introduced by WP-L5-I4C. Per delta v1.3 no baseline RED is required or manufactured.",
       "green": {
-        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C3: failed\"",
+        "command": "pnpm build && pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C3: failed\"",
         "exit_status": 0,
-        "observed_after": "pagefind-loading hidden; search input visible (terminal state)",
-        "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
+        "observed_after": "pagefind-loading visible during delayed HEAD 404 probe, then hidden; pagefind-error visible",
+        "capture_sha256": "20333251fa34e8805dd4c4bbc7f133af0cef71fc7807292cb0e433accb7dd1f9",
         "capture_path": "receipts/captures/green-all.txt"
       },
       "negative_control": {
-        "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C3 negative\"",
-        "exit_status": 0,
-        "observed": "manual pagefindloaderror shows pagefind-error",
-        "capture_path": "receipts/captures/green-all.txt"
+        "procedure": "Remove pagefindloaderror listener and removeEventListener cleanup from AdvancedSearch.svelte, rebuild, run green command, restore listener",
+        "command": "pnpm build && pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C3: failed\" (with listener removed)",
+        "exit_status": 1,
+        "observed": "pagefind-loading remained visible; expect toBeHidden timed out at 20s",
+        "capture_sha256": "4790d9eac1d0c80efe7630601c4415a860fa75b583e03c4c8c1cd4dcc3dd57a7",
+        "capture_path": "receipts/captures/c3-negative-listener-removed.txt"
       }
     },
     "C4": {
@@ -86,27 +89,27 @@
       "red": {
         "command": "node --test scripts/wp-l5-i4c-panzoom-listeners.test.mjs",
         "exit_status": 1,
-        "observed_before": "container:dblclick listener count 3 after two reinits (expected 1); binding RED for C4",
+        "observed_before": "container:dblclick listener count 3 after two reinits (expected 1)",
         "capture_sha256": "a64067303f0af774dcfa9f0f1e6924fff98bb044c92d34015f9d9aa999c27e96",
         "capture_path": "receipts/captures/c4-red.txt",
         "playwright_red": {
           "attempted": true,
           "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C4:\"",
           "exit_status": 0,
-          "why_not_binding": "On the baseline production build, the Playwright C4 assertion (delta>0.1 after two reinits and one dblclick) passed: real-browser reinits did not reproduce the duplicate-listener cancel that the unit harness measures. The contract’s observable duplicate-zoom defect is therefore proven by the unit listener-count RED, not by Playwright on baseline."
+          "why_not_binding": "Baseline production diagram did not reproduce duplicate-listener cancel in the browser; unit listener-count RED is binding."
         }
       },
       "green": {
         "command": "node --test scripts/wp-l5-i4c-panzoom-listeners.test.mjs && pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C4:\"",
         "exit_status": 0,
-        "observed_after": "dblclick listener count 1; double-click delta > 0.1 after even reinits (Playwright)",
-        "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
+        "observed_after": "dblclick listeners=1; double-click delta>0.1 after even reinits",
+        "capture_sha256": "3bae18b757289c6f50b888af5df48a5f5797289075d95be42e206c1c77a62a1d",
         "capture_path": "receipts/captures/green-all.txt"
       },
       "negative_control": {
         "command": "node --test scripts/wp-l5-i4c-panzoom-listeners.test.mjs -g \"C4 negative\"",
         "exit_status": 0,
-        "observed": "with abort removed, two manual dblclick handlers cancel zoom (delta 0); simulates pre-fix duplicate listeners",
+        "observed": "duplicate dblclick handlers produce zero scale delta (abort removed)",
         "capture_path": "receipts/captures/green-all.txt"
       }
     },
@@ -123,13 +126,13 @@
         "command": "node --test scripts/wp-l5-i4c-fetch-dedup.test.mjs",
         "exit_status": 0,
         "observed_after": "unhandled=0; negative control unhandled=1 for detached finally",
-        "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
+        "capture_sha256": "3bae18b757289c6f50b888af5df48a5f5797289075d95be42e206c1c77a62a1d",
         "capture_path": "receipts/captures/green-all.txt"
       },
       "negative_control": {
         "command": "node --test scripts/wp-l5-i4c-fetch-dedup.test.mjs -g \"C5 negative\"",
         "exit_status": 0,
-        "observed": "detached finally rejection surfaces one unhandledRejection",
+        "observed": "detached finally surfaces one unhandledRejection",
         "capture_path": "receipts/captures/green-all.txt"
       }
     }
