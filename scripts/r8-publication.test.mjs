@@ -82,8 +82,12 @@ test("R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translation
 				`<link rel="alternate" href="${canonical}"`,
 			),
 		);
+		const llmsPrefix = locale === defaultLocale ? "" : `${locale}/`;
 		for (const file of ["llms.txt", "llms-full.txt"])
-			assert.ok(read(file).includes(canonical), file);
+			assert.ok(
+				read(`${llmsPrefix}${file}`).includes(canonical),
+				`${llmsPrefix}${file}`,
+			);
 	}
 });
 
