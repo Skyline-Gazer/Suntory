@@ -3,10 +3,13 @@
   "gate": "GATE-L5-I4C",
   "date": "2026-12-13",
   "contract_sha256": "21cd65142f72038d883d50dd0a75c9d87b670f9486e65c993041234fb3e7655c",
+  "contract_delta_v1_1_sha256": "598a7e7febbfc0fd7ec0759d14500ce5d4451468fe71de3b5b5a5fca1e8a2a5c",
   "candidate": {
     "base": "bbebca08eee212c35130681fdeace242928e7410",
     "head": "e82eeec94193636dac92561dd19a72be3eb7b54a",
-    "tree": "ef0ef9736d81cf8c7096ca0dc1d487ec5c8216f7"
+    "tree": "ef0ef9736d81cf8c7096ca0dc1d487ec5c8216f7",
+    "branch": "feat/wp-l5-i4c-client-runtime",
+    "identity_note": "Per docs/wp-l5-i4c-contract-delta-v1.1.md §3, candidate.head is the last commit that changes product or test code. Commits after that change only files under receipts/ and docs/wp-l5-i4c-contract-delta-v1.1.md until the biome/receipt follow-up lands on the branch tip."
   },
   "requirements": {
     "C1": {
@@ -14,7 +17,7 @@
       "red": {
         "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C1: /search\"",
         "exit_status": 1,
-        "observed_before": "nonHeadLoads=1 on baseline dist; follow-up RED on baseline build also failed searchDefinesOwnLoader=true when assertion was briefly used",
+        "observed_before": "nonHeadLoads=1 on baseline dist; strengthened assertion failed on baseline build (searchDefinesOwnLoader) before fix",
         "capture_sha256": "0d6e4df24d8128d9be4635d401a2691405f4240f1649d0bd2209f7beb678dc8e",
         "capture_path": "receipts/captures/c1-c3-red.txt"
       },
@@ -83,24 +86,29 @@
       "red": {
         "command": "node --test scripts/wp-l5-i4c-panzoom-listeners.test.mjs",
         "exit_status": 1,
-        "observed_before": "container:dblclick listener count 3 after two reinits (expected 1)",
+        "observed_before": "container:dblclick listener count 3 after two reinits (expected 1); binding RED for C4",
         "capture_sha256": "a64067303f0af774dcfa9f0f1e6924fff98bb044c92d34015f9d9aa999c27e96",
-        "capture_path": "receipts/captures/c4-red.txt"
+        "capture_path": "receipts/captures/c4-red.txt",
+        "playwright_red": {
+          "attempted": true,
+          "command": "pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C4:\"",
+          "exit_status": 0,
+          "why_not_binding": "On the baseline production build, the Playwright C4 assertion (delta>0.1 after two reinits and one dblclick) passed: real-browser reinits did not reproduce the duplicate-listener cancel that the unit harness measures. The contract’s observable duplicate-zoom defect is therefore proven by the unit listener-count RED, not by Playwright on baseline."
+        }
       },
       "green": {
         "command": "node --test scripts/wp-l5-i4c-panzoom-listeners.test.mjs && pnpm exec playwright test --config tests/wp-l5-i4c.playwright.config.ts -g \"C4:\"",
         "exit_status": 0,
-        "observed_after": "dblclick listener count 1; double-click delta > 0.1 after even reinits",
+        "observed_after": "dblclick listener count 1; double-click delta > 0.1 after even reinits (Playwright)",
         "capture_sha256": "08b83bc8096b889eb03c66da700d821c15d4e77d0f1dec8a80ca3090315acc5c",
         "capture_path": "receipts/captures/green-all.txt"
       },
       "negative_control": {
         "command": "node --test scripts/wp-l5-i4c-panzoom-listeners.test.mjs -g \"C4 negative\"",
         "exit_status": 0,
-        "observed": "duplicate dblclick handlers produce zero scale delta",
+        "observed": "with abort removed, two manual dblclick handlers cancel zoom (delta 0); simulates pre-fix duplicate listeners",
         "capture_path": "receipts/captures/green-all.txt"
-      },
-      "notes": "Playwright C4 on baseline build passed (delta>0.1) without reproducing duplicate-listener cancel; unit listener-count RED is the binding C4 RED evidence."
+      }
     },
     "C5": {
       "tdd_classification": "DEMONSTRATED_TDD",
