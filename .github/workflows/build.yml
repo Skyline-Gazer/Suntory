@@ -165,13 +165,18 @@ jobs:
           echo "{\"scale300BuildWallMs\": $((end - start))}" > build-manifest.json
           echo "build wall-clock: $((end - start)) ms"
 
+      - name: Check built feed identities, publication surfaces and private rejection
+        run: node --import tsx --test scripts/content-identity.test.mjs scripts/r8-*.test.mjs
+
       - name: Install Chromium for Playwright E2E tests
         if: matrix.node == 22
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run Playwright E2E, a11y, and disabled-burden suite
         if: matrix.node == 22
-        run: pnpm exec playwright test
+        run: |
+          pnpm exec playwright test
+          pnpm exec playwright test -c scripts/r8-playwright.config.mjs
 
       - name: Run frozen package checks when applicable
         if: matrix.node == 22
@@ -223,6 +228,7 @@ jobs:
             echo "+ BASE_URL=/blog/ pnpm build"
             rm -rf -- dist
             BASE_URL=/blog/ pnpm build
+            BASE_URL=/blog/ node --test scripts/r8-publication.test.mjs
           else
             echo "WP-04 subpath build: NOT APPLICABLE; package implementation is absent"
           fi
@@ -273,7 +279,8 @@ jobs:
           if [ "$diff_status" -gt 1 ]; then
             echo "determinism inventory failed (diff exit $diff_status)"; exit 1
           fi
-          clock_leaks=$(grep -l "lastBuildDate" dist/rss.xml 2>/dev/null | wc -l)
+          R8_COMPARE=dist-determinism-probe node --test scripts/r8-publication.test.mjs
+          clock_leaks=$(diff -q dist-determinism-probe/rss.xml dist/rss.xml | wc -l)
           rm -rf dist-determinism-probe
           # scale300BuildWallMs proxy: ONE demo build (gate_end - gate_start),
           # not the probe span — gate_start→probe_end covers TWO builds (the

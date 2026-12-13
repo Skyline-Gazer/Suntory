@@ -1,0 +1,138 @@
+import assert from "node:assert/strict";
+import { existsSync, globSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+
+const dir = process.env.R8_PACKED_DIST ?? "dist";
+const packed = dir !== "dist";
+const base = packed
+	? "https://example.test/blog/"
+	: `https://firefly.cuteleaf.cn${process.env.BASE_URL || "/"}`;
+const read = (name) => readFileSync(join(dir, name), "utf8");
+const sitemap = read("sitemap-0.xml");
+const files = (root) =>
+	globSync(["**/rss.xml", "**/atom.xml", "sitemap-*.xml"], {
+		cwd: root,
+	}).sort();
+const variants = packed
+	? { en: "hello", fr: "bonjour" }
+	: { "zh-cn": "code-examples" };
+const defaultLocale = Object.keys(variants)[0];
+const locales = packed ? ["en", "fr", "ja"] : [defaultLocale];
+
+test("R8.1 all supported locales including empty feeds, default-only root", () => {
+	for (const ext of ["rss.xml", "atom.xml"]) {
+		assert.equal(read(ext) === read(`${defaultLocale}/${ext}`), true);
+		for (const locale of locales) {
+			const xml = read(`${locale}/${ext}`);
+			const ids = xml.match(/urn:post:[^<]+/g) ?? [];
+			if (packed)
+				assert.deepEqual(
+					ids,
+					locale === "ja" ? [] : [`urn:post:hello%3Aworld:${locale}`],
+				);
+			else
+				assert.ok(ids.length > 1 && ids.every((id) => id.endsWith(":zh-cn")));
+		}
+	}
+});
+
+test("R8.2 every sitemap entry has a canonical self alternate and x-default", () => {
+	const entries = sitemap.match(/<url>.*?<\/url>/gs);
+	assert.ok(entries.length > 5);
+	for (const entry of entries) {
+		const loc = entry.match(/<loc>(.*?)<\/loc>/)[1];
+		assert.ok(loc.startsWith(base));
+		assert.ok(entry.includes(`href="${loc}"`), entry);
+		assert.ok(entry.includes('hreflang="x-default"'), entry);
+	}
+});
+
+function checkCanonical(actual, slug) {
+	assert.equal(actual, `${base}posts/${slug}/`);
+}
+test("R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translations", () => {
+	for (const [locale, slug] of Object.entries(variants)) {
+		const html = read(`posts/${slug}/index.html`);
+		const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+		checkCanonical(canonical, slug);
+		assert.throws(
+			() => checkCanonical(`${base}blog/posts/${slug}/`, slug),
+			assert.AssertionError,
+		);
+		const entry = sitemap
+			.match(/<url>.*?<\/url>/gs)
+			.find((item) => item.includes(`<loc>${canonical}</loc>`));
+		assert.ok(entry);
+		for (const [lang, id] of Object.entries({
+			...variants,
+			"x-default": variants[defaultLocale],
+		})) {
+			const alternate = `hreflang="${lang}" href="${base}posts/${id}/"`;
+			assert.ok(html.includes(alternate), alternate);
+			assert.ok(entry.includes(alternate), entry);
+		}
+		assert.ok(read(`${locale}/rss.xml`).includes(`<link>${canonical}</link>`));
+		assert.ok(
+			read(`${locale}/atom.xml`).includes(
+				`<link rel="alternate" href="${canonical}"`,
+			),
+		);
+		for (const file of ["llms.txt", "llms-full.txt"])
+			assert.ok(read(file).includes(canonical), file);
+	}
+});
+
+test("R8.5 content clock and identical XML inventories across builds", () => {
+	const date = read("rss.xml").match(
+		/<lastBuildDate>(.*?)<\/lastBuildDate>/,
+	)?.[1];
+	assert.equal(
+		date,
+		packed ? "Thu, 01 Jan 2026 23:59:59 GMT" : "Sat, 03 Jan 1970 23:59:59 GMT",
+	);
+	const prior = process.env.R8_COMPARE;
+	if (prior) {
+		assert.deepEqual(files(dir), files(prior));
+		for (const file of files(dir))
+			assert.ok(
+				readFileSync(join(dir, file)).equals(readFileSync(join(prior, file))),
+				file,
+			);
+	}
+});
+
+test("R8.6 bare dates end the UTC day while explicit midnight survives", () => {
+	const stamp = packed ? "2026-01-01" : "1970-01-03";
+	assert.ok(
+		read("atom.xml").includes(`<published>${stamp}T23:59:59.999Z</published>`),
+	);
+	assert.ok(
+		read("rss.xml").includes(
+			`<pubDate>${new Date(`${stamp}T23:59:59Z`).toUTCString()}</pubDate>`,
+		),
+	);
+	if (packed)
+		assert.ok(
+			read("fr/atom.xml").includes(
+				"<published>2026-02-01T00:00:00.000Z</published>",
+			),
+		);
+});
+
+test("R8 hidden posts excluded from every feed and sitemap, unlisted still routes", () => {
+	const prefix = packed ? "" : "wp10-fixture-";
+	for (const flag of ["draft", "unlisted", "noindex"]) {
+		const slug = prefix + flag;
+		assert.equal(
+			existsSync(join(dir, "posts", slug, "index.html")),
+			flag !== "draft",
+		);
+		for (const file of files(dir))
+			assert.ok(
+				!read(file).includes(`/posts/${slug}/`) &&
+					!read(file).includes(`urn:post:${slug}:`),
+				file,
+			);
+	}
+});
