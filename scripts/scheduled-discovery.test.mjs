@@ -59,6 +59,54 @@ function feedAndIndexFiles() {
 	).sort();
 }
 
+function distHtmlFilesUnder(subdir) {
+	return globSync("**/*.{html,htm}", { cwd: join(dir, subdir) }).map((f) =>
+		join(subdir, f).replace(/\\/g, "/"),
+	);
+}
+
+function paginationIndexPages() {
+	return globSync("[0-9]*/index.html", { cwd: dir }).sort((a, b) => {
+		const na = Number.parseInt(a, 10);
+		const nb = Number.parseInt(b, 10);
+		return na - nb;
+	});
+}
+
+function assertFutureAbsentFromDiscoveryHtml(relPath, surfaceLabel) {
+	const text = read(relPath);
+	assert.ok(
+		!text.includes(FUTURE_SLUG) && !text.includes(FUTURE_PATH),
+		`${surfaceLabel}: ${relPath}`,
+	);
+}
+
+/** Category/tag index cards: count must exclude the future-dated fixture. */
+function assertCategoryCount(title, expectedCount) {
+	const html = read("categories/index.html");
+	const escaped = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+	const card = html.match(
+		new RegExp(`title="${escaped}"[^>]*>${escaped}</h2><p[^>]*>\\s*(\\d+)`),
+	);
+	assert.ok(card, `category card for ${title}`);
+	assert.equal(
+		Number(card[1]),
+		expectedCount,
+		`${title} category count excludes future-dated post`,
+	);
+}
+
+function assertTagBadgeCount(tagName, expectedCount) {
+	const html = read("tags/index.html");
+	const escaped = tagName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+	const block = html.match(
+		new RegExp(
+			`>${escaped}</span><span class="tag-count-badge[^>]*>[\\s\\S]*?>\\s*${expectedCount}\\s*</span>`,
+		),
+	);
+	assert.ok(block, `tag badge count for ${tagName}`);
+}
+
 // --- A: category sentinel collision ---
 test("A1 archive and categories special pills use data-special-pill without data-category-name", () => {
 	const archive = read("archive/index.html");
@@ -126,7 +174,7 @@ test("E2 negative control: list card without updated omits edit-calendar meta ro
 
 // --- D: future-dated discovery ---
 test("D1 future-dated post absent from listings, feeds, exports, and indexes", () => {
-	assert.doesNotMatch(read("index.html"), new RegExp(FUTURE_SLUG));
+	assertFutureAbsentFromDiscoveryHtml("index.html", "homepage");
 	for (const file of feedAndIndexFiles()) {
 		const text = read(file);
 		assert.ok(!text.includes(FUTURE_PATH) && !text.includes(FUTURE_SLUG), file);
@@ -135,9 +183,48 @@ test("D1 future-dated post absent from listings, feeds, exports, and indexes", (
 	assert.ok(!decoded.includes(FUTURE_SLUG), "pagefind");
 });
 
+test("D1 pagination, archive, taxonomies, series, and md mirror exclude future post", () => {
+	const pagination = paginationIndexPages();
+	assert.ok(pagination.length > 0, "expected at least one pagination page");
+	for (const page of pagination) {
+		assertFutureAbsentFromDiscoveryHtml(page, "pagination");
+	}
+	assertFutureAbsentFromDiscoveryHtml("archive/index.html", "archive");
+	for (const rel of distHtmlFilesUnder("categories")) {
+		assertFutureAbsentFromDiscoveryHtml(rel, "categories");
+	}
+	for (const rel of distHtmlFilesUnder("tags")) {
+		assertFutureAbsentFromDiscoveryHtml(rel, "tags");
+	}
+	for (const rel of distHtmlFilesUnder("series")) {
+		assertFutureAbsentFromDiscoveryHtml(rel, "series");
+	}
+	const futureMd = join(dir, "posts", `${FUTURE_SLUG}.md`);
+	assert.equal(
+		existsSync(futureMd),
+		false,
+		"per-page markdown mirror must not exist for future post",
+	);
+	assert.ok(
+		existsSync(join(dir, "posts", `${PAST_SLUG}.md`)),
+		"past control md mirror exists",
+	);
+});
+
+test("D1 aggregate counts on categories and tags exclude the future-dated post", () => {
+	// fixtures: three listed posts (wp10 noindex + two wp-i4a past); future is category fixtures too
+	assertCategoryCount("fixtures", 3);
+	assertCategoryCount("__archive__", 1);
+	assertTagBadgeCount("wp-i4a-fixture", 1);
+	assert.ok(!read("categories/index.html").includes(FUTURE_SLUG));
+});
+
 test("D2 future-dated post direct route and OG image still build", () => {
 	const postHtml = join(dir, "posts", FUTURE_SLUG, "index.html");
 	assert.equal(existsSync(postHtml), true);
+	const ogPath = join(dir, "og", `${FUTURE_SLUG}.png`);
+	assert.equal(existsSync(ogPath), true, "OG artifact path");
+	assert.equal(ogPath.replace(`${dir}/`, ""), `og/${FUTURE_SLUG}.png`);
 });
 
 test("D3 past-dated control present on discovery surfaces", () => {
