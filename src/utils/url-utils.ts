@@ -13,6 +13,11 @@ export function pathsEqual(path1: string, path2: string): boolean {
 }
 
 function getBaseUrl(): string {
+	const fromProcess =
+		typeof process !== "undefined" ? process.env.BASE_URL : undefined;
+	if (fromProcess) {
+		return fromProcess;
+	}
 	try {
 		if (import.meta.env.BASE_URL) {
 			return import.meta.env.BASE_URL;
@@ -20,9 +25,7 @@ function getBaseUrl(): string {
 	} catch {
 		// Fallback for direct Node/tsx test execution where import.meta.env is undefined
 	}
-	return (
-		(typeof process !== "undefined" ? process.env.BASE_URL : undefined) || "/"
-	);
+	return "/";
 }
 
 /**
