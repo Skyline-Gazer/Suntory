@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
+	existsSync,
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
@@ -43,6 +44,7 @@ function buildBilibiliPage(stubMode, context) {
 		`import config from "../../astro.config.mjs";
 export default {
 	...config,
+	fonts: [],
 	root: ${JSON.stringify(repoRoot)},
 	cacheDir: ${JSON.stringify(path.join(root, "cache"))},
 	vite: {
@@ -52,6 +54,9 @@ export default {
 			name: "wp-l5-i4d-fixture-uid",
 			enforce: "pre",
 			transform(source, id) {
+				if (id.endsWith("/src/config/fontConfig.ts")) {
+					return source.replace("enable: true", "enable: false");
+				}
 				if (!id.endsWith("/src/config/siteConfig.ts")) return;
 				const updated = source.replace(/(bilibili: \\{[^}]*uid: )""/, '$1"12345678"');
 				if (updated === source) throw new Error("Fixture could not configure the Bilibili UID");
@@ -73,9 +78,15 @@ export default {
 	};
 	const result = spawnSync(
 		path.join(repoRoot, "node_modules", ".bin", "astro"),
-		["build", "--force", "--outDir", outDir],
+		[
+			"build",
+			"--config",
+			path.join(root, "astro.config.mjs"),
+			"--outDir",
+			outDir,
+		],
 		{
-			cwd: root,
+			cwd: repoRoot,
 			env,
 			encoding: "utf-8",
 			timeout: 120_000,
@@ -87,6 +98,12 @@ export default {
 		`astro build failed (stub=${stubMode}):\n${result.error ?? ""}\n${result.stdout}\n${result.stderr}`,
 	);
 	const htmlPath = path.join(outDir, "bilibili", "index.html");
+	assert.ok(
+		existsSync(htmlPath),
+		`Bilibili HTML missing:\n${result.stdout}\n${result.stderr}`,
+	);
+	assert.match(result.stderr, /Bilibili fixture request: type=1/);
+	assert.match(result.stderr, /Bilibili fixture request: type=2/);
 	const html = readFileSync(htmlPath, "utf8");
 	return html;
 }

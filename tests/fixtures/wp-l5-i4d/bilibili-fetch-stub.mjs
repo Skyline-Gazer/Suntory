@@ -7,10 +7,13 @@ const mode = process.env.WP_L5_I4D_BILIBILI_STUB ?? "fail-http";
 const originalFetch = globalThis.fetch.bind(globalThis);
 
 globalThis.fetch = async (input, init) => {
-	const url = typeof input === "string" ? input : input.url;
+	const url = input instanceof Request ? input.url : String(input);
 	if (!url.startsWith(bilibiliApiPrefix)) {
 		return originalFetch(input, init);
 	}
+	console.error(
+		`Bilibili fixture request: type=${new URL(url).searchParams.get("type")}`,
+	);
 	if (mode === "fail-http") {
 		return Response.json(
 			{ code: 0, data: { list: [], total: 0 } },
