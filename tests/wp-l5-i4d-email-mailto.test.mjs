@@ -32,7 +32,6 @@ function runMailtoOnclick(encoded, originalAddress) {
 
 function runHandlerScript(script, el) {
 	const bound = script.replace(/\.call\(this\)\s*;?\s*$/, ".call(el);");
-	// eslint-disable-next-line no-new-func
 	Function("el", bound)(el);
 }
 

@@ -146,7 +146,7 @@ behavioural test but never replace it.
 
 ## 4. TDD classification
 
-Every requirement above is developed Red–Green-Refactor and classified in the receipt as
+Every requirement above is developed Red–Green–Refactor and classified in the receipt as
 `DEMONSTRATED_TDD`, `RETROSPECTIVE_REGRESSION` or `NOT_VERIFIED_ORDER`. For each:
 
 - the RED must fail **for the stated reason** — the mojibake value, the `InvalidCharacterError`, the
