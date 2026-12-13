@@ -1,11 +1,11 @@
 Base: ce93f7085fb4fbd3dba36cf893269fee6372c7de
-Candidate: f83cd0fd09c6c3f8ab7536a80d8c6fa76015c123
+Candidate: 99fd8bd8a819dd854e8b4c44a6574d66e1ff3f00
 Command: node --import tsx --test scripts/wp-l5-i4d-lqips.test.mjs
-✔ D4 replacement: in-place image swap changes placeholder value (693.872277ms)
+✔ D4 replacement: in-place image swap changes placeholder value (594.996768ms)
 ℹ public:images/tile.png: ff0000ff0000ff0000 → 00ff0000ff0000ff00
-✔ D4 removal: deleted image drops its key (548.441783ms)
-✔ D4 idempotence: consecutive runs over unchanged tree are byte-identical (585.812969ms)
-✔ D4 negative control: non-identical outputs fail idempotence predicate (2.515411ms)
+✔ D4 removal: deleted image drops its key (580.449246ms)
+✔ D4 idempotence: consecutive runs over unchanged tree are byte-identical (589.539872ms)
+✔ D4 negative control: non-identical outputs fail idempotence predicate (2.499751ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -13,6 +13,6 @@ Command: node --import tsx --test scripts/wp-l5-i4d-lqips.test.mjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2018.722619
+ℹ duration_ms 1962.211293
 
 Shell exit status: 0

@@ -4,8 +4,8 @@
   "date": "2026-12-13",
   "candidate": {
     "base": "ce93f7085fb4fbd3dba36cf893269fee6372c7de",
-    "head": "f83cd0fd09c6c3f8ab7536a80d8c6fa76015c123",
-    "tree": "c1ab2f1e1c2bb7f1d46f3db5ed3b1e68023f67a2",
+    "head": "99fd8bd8a819dd854e8b4c44a6574d66e1ff3f00",
+    "tree": "c698ee502ba1cac61ac3dadca65621535ef2d01b",
     "receipt_commit_scope": "The following commit carries only the receipt and captures under receipts/. Candidate identity refers to its tested parent so the receipt need not hash itself."
   },
   "contract": {
@@ -22,14 +22,14 @@
         "exit_status": 1,
         "observed": "The fake element receives mailto:æµ\\x8Bè¯\\x95@ä¾\\x8Bã\\x81\\x88.jp.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-red.txt",
-        "capture_sha256": "4113ac2fed277fd78ec12b0b6151710c33e052c13d83cb7d38e690b43ef3001b"
+        "capture_sha256": "e5fa8a917ad7eb230d9409cfd94e13e3e921adfdf58a2c6f2c7f465cb9d45e15"
       },
       "green": {
         "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 0,
         "observed": "The fake element receives mailto:测试@例え.jp. ASCII remains intact.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-green.txt",
-        "capture_sha256": "7a7703712ab95564241a3d9a9fb2ef1167ebf038761e90bc979f1c316cc83d12"
+        "capture_sha256": "ccdcf47de6c2d5f010f78f3e202e237454cbf1a84da95f9af47d2f815de4d8ad"
       },
       "negative_control": "Comparing the actual ASCII href to the expected UTF-8 href raises ERR_ASSERTION."
     },
@@ -40,14 +40,14 @@
         "exit_status": 1,
         "observed": "The actual Astro production fixture builds. The Markdown pipeline percent-encodes the address before rehype, leaving the decoded payload %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp and the same percent-encoding in the click href.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-red.txt",
-        "capture_sha256": "4113ac2fed277fd78ec12b0b6151710c33e052c13d83cb7d38e690b43ef3001b"
+        "capture_sha256": "e5fa8a917ad7eb230d9409cfd94e13e3e921adfdf58a2c6f2c7f465cb9d45e15"
       },
       "green": {
         "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 0,
-        "observed": "The production fixture runs the registered themeMarkdown pipeline. Anchor payload is 测试@例え.jp, executing its onclick yields mailto:测试@例え.jp, and HTML omits the clear address.",
+        "observed": "The production fixture runs the registered themeMarkdown pipeline. Anchor payload is 测试@例え.jp, executing its onclick yields mailto:测试@例え.jp, and HTML omits the clear address. A second link preserves the encoded question mark and all query escapes while decoding the recipient’s UTF-8 characters.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-green.txt",
-        "capture_sha256": "7a7703712ab95564241a3d9a9fb2ef1167ebf038761e90bc979f1c316cc83d12"
+        "capture_sha256": "ccdcf47de6c2d5f010f78f3e202e237454cbf1a84da95f9af47d2f815de4d8ad"
       },
       "negative_control": "Feeding the generated onclick a different encoded mailbox trips the href equality assertion.",
       "contract_evidence_gap": "The frozen contract predicts InvalidCharacterError on the real build path. The retained baseline instead builds and fails both exact-address predicates. The specified exception was not reproduced."
@@ -59,14 +59,14 @@
         "exit_status": 1,
         "observed": "Both HTTP 503 and API code -412 builds render the normal page with statistics and omit both literal error strings.",
         "capture": "receipts/captures/wp-l5-i4d-d3-red.txt",
-        "capture_sha256": "508b9178d7dbff928267f87be01cb67eca20cc95bae48a11e8fa34debdd5fd7f"
+        "capture_sha256": "de0c5032ce254964acc48d0236a5b306960df5298309ff9082c0959c96c9f0ff"
       },
       "green": {
         "command": "node --import tsx --test tests/wp-l5-i4d-bilibili-build.test.mjs",
         "exit_status": 0,
-        "observed": "Both failure builds render 哔哩哔哩数据加载失败 and 构建时无法获取追番数据，请稍后重试。 without 总追番. The success-empty build retains 总追番 with neither error string. Seven locale maps define both keys and the active zh_CN build renders its translation.",
+        "observed": "Both failure builds render 哔哩哔哩数据加载失败 and 构建时无法获取追番数据，请稍后重试。 without 总追番. The success-empty build retains 总追番 with neither error string. Seven locale maps define both keys, non-English languages have distinct copy from English, and the active zh_CN build renders its translation. Malformed first and subsequent pages reject.",
         "capture": "receipts/captures/wp-l5-i4d-d3-green.txt",
-        "capture_sha256": "404a67d75cbe6782d1af0063c6ef663cf0196eeb1420f446466861a70c2ab324"
+        "capture_sha256": "6fed39e6e0762e66edc44d41ec70baeb6c22510fc519ac3a64e02e50dd7cbb22"
       },
       "negative_control": "The same error-without-statistics predicate throws against the successful empty page.",
       "stub_mechanism": "A NODE_OPTIONS preload intercepts the Bilibili API for both request types. HTTP 503 carries code 0 to isolate status; the API failure has HTTP 200 and code -412. A fixture Vite transform sets the UID on both revisions and disables network font declarations.",
@@ -79,14 +79,14 @@
         "exit_status": 1,
         "observed": "Replacing the fixture image leaves ff0000ff0000ff0000 unchanged. Deleting the sole image leaves that key present.",
         "capture": "receipts/captures/wp-l5-i4d-d4-red.txt",
-        "capture_sha256": "5d97db78c067760a2214790718852bf72bca11b5aaab69474d4cc22d2f0e2c57"
+        "capture_sha256": "f9be03969447de763dc158ff49343d131a4146b90bf0b6d1b9234390274af1b6"
       },
       "green": {
         "command": "node --import tsx --test scripts/wp-l5-i4d-lqips.test.mjs",
         "exit_status": 0,
         "observed": "Replacing the fixture image changes ff0000ff0000ff0000 to 00ff0000ff0000ff00. Deleting it removes the key. Two unchanged runs produce identical bytes.",
         "capture": "receipts/captures/wp-l5-i4d-d4-green.txt",
-        "capture_sha256": "9951b5620d15141cffd4737dee2de762c9d94e63263f3a7781abce16a1e85a17"
+        "capture_sha256": "f9dfa6253eae3442fb665b3cd8d3dc9c0eb9d9e2c7d27cc4b2d814278db33b47"
       },
       "negative_control": "Different serialized output bytes trip the equality assertion.",
       "idempotence_order": "NOT_VERIFIED_ORDER: the same unchanged-tree fixture already passes on the named baseline."
@@ -105,9 +105,13 @@
     }
   ],
   "validation": {
-    "revision": "219f94847c160dc85dbca67f2200538abdf83270",
-    "revision_note": "Local full-site checks used a disposable snapshot of the same production source. Later commits changed D3 fixture files and applied formatting-only changes.",
+    "revision": "99fd8bd8a819dd854e8b4c44a6574d66e1ff3f00",
+    "revision_note": "Local full-site checks and the D3 candidate build used disposable snapshots of the exact candidate.",
     "checks": [
+      {
+        "command": "pnpm build",
+        "exit_status": 0
+      },
       {
         "command": "pnpm check",
         "exit_status": 0
@@ -119,15 +123,12 @@
       {
         "command": "pnpm check:links",
         "exit_status": 0
-      },
-      {
-        "command": "pnpm build",
-        "exit_status": 0
       }
     ],
     "lqip_output_sha256": "dcadcb355806ed9c91d38a9cf48c995cd46b32d015a49acd9e936da586dd6c93",
     "lqip_output": "Production build output and an independent rerun of the generator each matched the tracked LQIP file byte-for-byte.",
     "regression": {
+      "revision": "219f94847c160dc85dbca67f2200538abdf83270",
       "command": "node --import tsx --test scripts/wp-l5-i4{a,b,c}-*.test.mjs scripts/wp-l5-ml1-*.test.mjs scripts/security-regressions.test.mjs",
       "exit_status": 0,
       "passed": 72,
@@ -135,13 +136,67 @@
       "skipped_reason": "The seven ML1 packed assertions require a packed multilingual fixture."
     },
     "packed_fixture": {
+      "candidate_revision": "219f94847c160dc85dbca67f2200538abdf83270",
       "command": "bash scripts/r8-packed-test.sh",
       "exit_status": 1,
       "observed": "The packed consumer build stopped before assertions with Cannot compile paragraph node on both named-base and candidate production sources."
     }
   },
   "environment": "Focused tests reused the coordinators' existing dependency tree. A separate disposable validation snapshot used a symlink mirror; pnpm build automatically reconciled its local dependency layout before running. TMPDIR, TMP and TEMP stayed in the workspace.",
+  "review_followup": {
+    "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905019749",
+    "classification": "DEMONSTRATED_TDD",
+    "red": {
+      "revision": "2a50107566dcad09e71d52c0b1010e316e2a5206",
+      "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
+      "exit_status": 1,
+      "observed": "With the new fixture, the prior candidate assigned mailto:测试?desk@例え.jp?subject=Sales & Support&body=Hello\r\nThanks. The ASCII recipient escape and the subject and body escapes were lost."
+    },
+    "green": "The D1/D2 GREEN capture includes the additional fixture assertions. The href keeps %3F in the recipient, the parsed subject is Sales & Support, and the parsed body keeps the line break."
+  },
+  "additional_review_findings": [
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032386",
+      "disposition": "FIXED",
+      "revision_before": "cd548a97f951ca0b201bdbbeda0a2c08630eebe8",
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red_command": "node --import tsx --test --test-name-pattern malformed tests/wp-l5-i4d-bilibili-build.test.mjs",
+      "red_exit_status": 1,
+      "observed": "The first-page and second-page assertions both failed with Missing expected rejection. They pass in the retained D3 candidate capture after validating the response list for every page."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032395",
+      "disposition": "FIXED",
+      "reason": "Removed the unused export and overrides. The existing CLI and fixture working directory exercise the generator."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032398",
+      "disposition": "FIXED",
+      "reason": "Checks reject English fallback text as well as missing and blank translations."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032391",
+      "disposition": "INVALID as an acceptance finding",
+      "reason": "An image changing during generation and the stability guard are explicitly excluded in the frozen contract §2. The next invocation recomputes the image."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032404",
+      "disposition": "BLOCKING pending independent interpretation",
+      "reason": "The real D2 build preserves the observable regression while disagreeing with the predicted exception. The contract is byte-frozen and the receipt records the evidence gap."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032409",
+      "disposition": "INVALID as an acceptance finding",
+      "reason": "The documentation index is outside the explicit write scope of the frozen contract §1."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032419",
+      "disposition": "INVALID as an acceptance finding",
+      "reason": "The command is provenance explaining the upstream exclusion. Editing the frozen text would violate the dispatch digest."
+    }
+  ],
   "browser_check": {
+    "revision": "f83cd0fd09c6c3f8ab7536a80d8c6fa76015c123",
     "tool": "Playwright Chromium",
     "viewports_px": [
       [

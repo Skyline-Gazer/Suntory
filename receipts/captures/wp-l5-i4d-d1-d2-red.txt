@@ -1,11 +1,11 @@
 Base: ce93f7085fb4fbd3dba36cf893269fee6372c7de
-Candidate: f83cd0fd09c6c3f8ab7536a80d8c6fa76015c123
+Candidate: 99fd8bd8a819dd854e8b4c44a6574d66e1ff3f00
 Restored from base: src/utils/email-utils.ts
 Restored from base: src/plugins/rehype-email-protection.mjs
 Command: node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs
-✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (3.010641ms)
-✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (1.618297ms)
-✖ D2: Astro builds a fixture post whose payload and decoder preserve UTF-8 (2709.849362ms)
+✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (2.993139ms)
+✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (1.736701ms)
+✖ D2: Astro builds a fixture post whose payload and decoder preserve UTF-8 (2758.432519ms)
 ℹ tests 3
 ℹ suites 0
 ℹ pass 1
@@ -13,12 +13,12 @@ Command: node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2905.226913
+ℹ duration_ms 2960.224151
 
 ✖ failing tests:
 
 test at tests/wp-l5-i4d-email-mailto.test.mjs:54:1
-✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (3.010641ms)
+✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (2.993139ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected
 
@@ -40,7 +40,7 @@ test at tests/wp-l5-i4d-email-mailto.test.mjs:54:1
   }
 
 test at tests/wp-l5-i4d-email-mailto.test.mjs:68:1
-✖ D2: Astro builds a fixture post whose payload and decoder preserve UTF-8 (2709.849362ms)
+✖ D2: Astro builds a fixture post whose payload and decoder preserve UTF-8 (2758.432519ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
   + actual - expected
 
@@ -51,7 +51,7 @@ test at tests/wp-l5-i4d-email-mailto.test.mjs:68:1
   -   payload: '测试@例え.jp'
     }
 
-      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:117:9)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:123:9)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)

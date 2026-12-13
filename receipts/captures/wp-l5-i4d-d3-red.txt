@@ -1,5 +1,5 @@
 Base: ce93f7085fb4fbd3dba36cf893269fee6372c7de
-Candidate: f83cd0fd09c6c3f8ab7536a80d8c6fa76015c123
+Candidate: 99fd8bd8a819dd854e8b4c44a6574d66e1ff3f00
 Restored from base: src/utils/bilibili-utils.ts
 Restored from base: src/pages/bilibili.astro
 Restored from base: src/i18n/i18nKey.ts
@@ -11,23 +11,27 @@ Restored from base: src/i18n/languages/ru.ts
 Restored from base: src/i18n/languages/zh_CN.ts
 Restored from base: src/i18n/languages/zh_TW.ts
 Command: env WP_L5_I4D_BASELINE=1 node --import tsx --test tests/wp-l5-i4d-bilibili-build.test.mjs
-✖ D3: fail-http renders error panel without statistics cards (29614.820306ms)
-✖ D3: fail-code renders error panel without statistics cards (29078.495006ms)
-﹣ D3: all seven locales define error copy (0.311796ms) # SKIP
-✔ D3: successful empty list keeps normal empty state without error panel (29166.582976ms)
-ℹ tests 4
+[Bilibili] Fetched 0 items (anime: 0, drama: 0).
+[Bilibili] Fetched 2 items (anime: 1, drama: 1).
+✖ D3: fail-http renders error panel without statistics cards (32352.687761ms)
+✖ D3: fail-code renders error panel without statistics cards (33489.246459ms)
+✖ D3: malformed success on page 1 rejects (40.688683ms)
+✖ D3: malformed success on page 2 rejects (2.486019ms)
+﹣ D3: all seven locales define error copy (0.174195ms) # SKIP
+✔ D3: successful empty list keeps normal empty state without error panel (28771.452374ms)
+ℹ tests 6
 ℹ suites 0
 ℹ pass 1
-ℹ fail 2
+ℹ fail 4
 ℹ cancelled 0
 ℹ skipped 1
 ℹ todo 0
-ℹ duration_ms 88072.102555
+ℹ duration_ms 94998.040886
 
 ✖ failing tests:
 
-test at tests/wp-l5-i4d-bilibili-build.test.mjs:112:2
-✖ D3: fail-http renders error panel without statistics cards (29614.820306ms)
+test at tests/wp-l5-i4d-bilibili-build.test.mjs:114:2
+✖ D3: fail-http renders error panel without statistics cards (32352.687761ms)
   AssertionError [ERR_ASSERTION]: Unexpected page state for fail-http
   + actual - expected
 
@@ -40,7 +44,7 @@ test at tests/wp-l5-i4d-bilibili-build.test.mjs:112:2
   -   hasStats: false
     }
 
-      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-bilibili-build.test.mjs:114:10)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-bilibili-build.test.mjs:116:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.start (node:internal/test_runner/test:1262:17)
@@ -53,8 +57,8 @@ test at tests/wp-l5-i4d-bilibili-build.test.mjs:112:2
     diff: 'simple'
   }
 
-test at tests/wp-l5-i4d-bilibili-build.test.mjs:112:2
-✖ D3: fail-code renders error panel without statistics cards (29078.495006ms)
+test at tests/wp-l5-i4d-bilibili-build.test.mjs:114:2
+✖ D3: fail-code renders error panel without statistics cards (33489.246459ms)
   AssertionError [ERR_ASSERTION]: Unexpected page state for fail-code
   + actual - expected
 
@@ -67,7 +71,7 @@ test at tests/wp-l5-i4d-bilibili-build.test.mjs:112:2
   -   hasStats: false
     }
 
-      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-bilibili-build.test.mjs:114:10)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-bilibili-build.test.mjs:116:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -79,6 +83,34 @@ test at tests/wp-l5-i4d-bilibili-build.test.mjs:112:2
     actual: { hasHeading: false, hasDescription: false, hasStats: true },
     expected: { hasHeading: true, hasDescription: true, hasStats: false },
     operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/wp-l5-i4d-bilibili-build.test.mjs:129:2
+✖ D3: malformed success on page 1 rejects (40.688683ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-bilibili-build.test.mjs:143:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Invalid Bilibili list/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/wp-l5-i4d-bilibili-build.test.mjs:129:2
+✖ D3: malformed success on page 2 rejects (2.486019ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-bilibili-build.test.mjs:143:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Invalid Bilibili list/,
+    operator: 'rejects',
     diff: 'simple'
   }
 
