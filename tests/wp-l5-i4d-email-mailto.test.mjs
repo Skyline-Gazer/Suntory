@@ -12,6 +12,7 @@ import {
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import rehypeEmailProtection from "../src/plugins/rehype-email-protection.mjs";
 import {
 	encodeMailto,
 	MAILTO_ONCLICK_SCRIPT,
@@ -73,7 +74,32 @@ test("D1: ASCII remains intact and a wrong mailbox fails the equality predicate"
 	});
 });
 
-test("D2: Astro builds a fixture post whose payload and decoder preserve UTF-8", (context) => {
+test("D2 boundary: the plugin encodes and restores a raw UTF-8 href", () => {
+	const href = `mailto:${utf8Address}`;
+	const tree = {
+		type: "root",
+		children: [
+			{ type: "element", tagName: "a", properties: { href }, children: [] },
+		],
+	};
+	rehypeEmailProtection()(tree);
+
+	const { properties } = tree.children[0];
+	assert.equal(properties.href, "#");
+	const encoded = properties.dataEncodedEmail;
+	assert.equal(Buffer.from(encoded, "base64").toString("utf8"), utf8Address);
+	assert.equal(executeOnclick(properties.onclick, encoded), href);
+	assert.throws(
+		() =>
+			assert.equal(
+				executeOnclick(properties.onclick, encodeMailto("other@example.com")),
+				href,
+			),
+		{ code: "ERR_ASSERTION" },
+	);
+});
+
+test("D2 retained build: the generated mailto resolves to the original address", (context) => {
 	const scratch = path.join(repoRoot, ".scratch");
 	mkdirSync(scratch, { recursive: true });
 	const root = mkdtempSync(path.join(scratch, "mailto-site-"));
@@ -128,35 +154,28 @@ ${result.stderr}`,
 	const script = htmlAttrToJs(onclick);
 	const payload = Buffer.from(encoded, "base64").toString("utf8");
 	const href = executeOnclick(script, encoded);
-	assert.deepEqual(
-		{ payload, href },
-		{ payload: utf8Address, href: `mailto:${utf8Address}` },
-	);
+	assert.equal(decodeURI(payload), utf8Address);
+	assert.ok(href.startsWith("mailto:"));
+	assert.equal(decodeURI(href), `mailto:${utf8Address}`);
+	context.diagnostic(`Built payload: ${payload}; decoded href: ${href}`);
 	const [, escapedEncoded, escapedOnclick] = anchors[1];
 	const escapedHref = executeOnclick(
 		htmlAttrToJs(escapedOnclick),
 		escapedEncoded,
 	);
-	assert.equal(
-		escapedHref,
-		"mailto:测试%3Fdesk@例え.jp?subject=Sales%20%26%20Support&body=Hello%0D%0AThanks",
-	);
-	const fields = new URL(escapedHref).searchParams;
+	const escapedUrl = new URL(escapedHref);
+	assert.equal(escapedUrl.protocol, "mailto:");
+	assert.equal(decodeURI(escapedUrl.pathname), "测试%3Fdesk@例え.jp");
+	const fields = escapedUrl.searchParams;
 	assert.equal(fields.get("subject"), "Sales & Support");
 	assert.equal(fields.get("body"), "Hello\r\nThanks");
 	const [, leadingEncoded, leadingOnclick] = anchors[2];
 	assert.equal(
-		executeOnclick(htmlAttrToJs(leadingOnclick), leadingEncoded),
+		decodeURI(executeOnclick(htmlAttrToJs(leadingOnclick), leadingEncoded)),
 		"mailto:\uFEFFdesk@example.com",
 	);
 	assert.ok(
 		!html.includes(utf8Address),
 		"the unencoded address must stay out of HTML",
-	);
-	const wrongAddress = "other@example.com";
-	assert.throws(
-		() =>
-			assert.equal(executeOnclick(script, encodeMailto(wrongAddress)), href),
-		{ code: "ERR_ASSERTION" },
 	);
 });

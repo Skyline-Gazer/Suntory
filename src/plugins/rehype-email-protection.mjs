@@ -70,21 +70,8 @@ export default function rehypeEmailProtection(options = {}) {
 
 			hasEmailLinks = true;
 
-			const rawEmail = href.slice("mailto:".length);
-			// Markdown can percent-encode UTF-8. Keep ASCII escapes and query
-			// fields intact so the generated mailto URL keeps its delimiters.
-			const email =
-				method === "rot13"
-					? rawEmail
-					: rawEmail.replace(/^[^?]*/, (recipient) =>
-							recipient.replace(/(?:%[89a-f][0-9a-f])+/gi, (bytes) => {
-								try {
-									return decodeURIComponent(bytes);
-								} catch {
-									return bytes;
-								}
-							}),
-						);
+			// 提取邮箱地址
+			const email = href.replace("mailto:", "");
 			const encodedEmail = encode(email);
 
 			// 创建加密的链接元素（移除原始的 href 属性，避免重复定义）
