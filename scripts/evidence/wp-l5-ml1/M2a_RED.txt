@@ -1,0 +1,336 @@
+CMD: node --import tsx --test scripts/wp-l5-ml1-m2a.test.mjs
+✖ M2a allPostMeta adds url via getPostUrl and postLocaleOf (2.700735ms)
+✔ M2a allPostMeta url equals getPostUrl for default-locale post (2.111864ms)
+✔ M2a allPostMeta url equals getPostUrl for non-default-locale post (0.54139ms)
+✔ M2a widget anchor on non-default-locale page uses locale-qualified url (0.350913ms)
+✖ M2a RecommendedPost does not concatenate post URLs in client script (1.565148ms)
+✔ M2a negative: concatenated unprefixed path is not foreign canonical (1.414526ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 210.581905
+
+✖ failing tests:
+
+test at scripts/wp-l5-ml1-m2a.test.mjs:55:1
+✖ M2a allPostMeta adds url via getPostUrl and postLocaleOf (2.700735ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /url:\s*getPostUrl\(\s*post\.id,\s*postLocaleOf\(post\),\s*defaultLocale\s*\)/. Input:
+  
+  'import { getSortedPosts } from "@/utils/content-utils";\n' +
+    'import { formatDateToYYYYMMDD } from "@/utils/date-utils";\n' +
+    '\n' +
+    'export async function GET(): Promise<Response> {\n' +
+    '\t// Canonical visibility (L5-WP-10/11A): getSortedPosts applies the single\n' +
+    '\t// canonical predicate (draft/unlisted in\n' +
+    '\t// prod); noindex posts render at their direct URL but stay out of the\n' +
+    '\t// discovery index JSON too.\n' +
+    '\tconst posts = (await getSortedPosts()).filter(\n' +
+    '\t\t(post) => post.data.noindex !== true,\n' +
+    '\t);\n' +
+    '\n' +
+    '\tconst allPostsData = posts\n' +
+    '\t\t.map((post) => ({\n' +
+    '\t\t\tid: post.id,\n' +
+    '\t\t\ttitle: post.data.title,\n' +
+    '\t\t\tdescription: post.data.description,\n' +
+    '\t\t\tpublished: post.data.published.getTime(),\n' +
+    '\t\t\tpublishedDate: formatDateToYYYYMMDD(post.data.published),\n' +
+    '\t\t\tcategory: post.data.category || "",\n' +
+    '\t\t}))\n' +
+    '\t\t// 日历按纯日期排序，忽略置顶\n' +
+    '\t\t.sort((a, b) => b.published - a.published);\n' +
+    '\n' +
+    '\treturn new Response(JSON.stringify(allPostsData));\n' +
+    '}\n'
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-m2a.test.mjs:56:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'import { getSortedPosts } from "@/utils/content-utils";\nimport { formatDateToYYYYMMDD } from "@/utils/date-utils";\n\nexport async function GET(): Promise<Response> {\n\t// Canonical visibility (L5-WP-10/11A): getSortedPosts applies the single\n\t// canonical predicate (draft/unlisted in\n\t// prod); noindex posts render at their direct URL but stay out of the\n\t// discovery index JSON too.\n\tconst posts = (await getSortedPosts()).filter(\n\t\t(post) => post.data.noindex !== true,\n\t);\n\n\tconst allPostsData = posts\n\t\t.map((post) => ({\n\t\t\tid: post.id,\n\t\t\ttitle: post.data.title,\n\t\t\tdescription: post.data.description,\n\t\t\tpublished: post.data.published.getTime(),\n\t\t\tpublishedDate: formatDateToYYYYMMDD(post.data.published),\n\t\t\tcategory: post.data.category || "",\n\t\t}))\n\t\t// 日历按纯日期排序，忽略置顶\n\t\t.sort((a, b) => b.published - a.published);\n\n\treturn new Response(JSON.stringify(allPostsData));\n}\n',
+    expected: /url:\s*getPostUrl\(\s*post\.id,\s*postLocaleOf\(post\),\s*defaultLocale\s*\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at scripts/wp-l5-ml1-m2a.test.mjs:77:1
+✖ M2a RecommendedPost does not concatenate post URLs in client script (1.565148ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /base\s*\+\s*['"]\/posts\/['"]\s*\+\s*post\.id/. Input:
+  
+  '---\n' +
+    'import { Icon } from "astro-icon/components";\n' +
+    'import { siteConfig } from "@/config/siteConfig";\n' +
+    'import I18nKey from "@/i18n/i18nKey";\n' +
+    'import { i18n } from "@/i18n/translation";\n' +
+    'import type { PostForList } from "@/utils/content-utils";\n' +
+    'import { siteLocales } from "@/utils/content-utils";\n' +
+    'import { formatDateToYYYYMMDD } from "@/utils/date-utils";\n' +
+    'import { getPostUrl, url } from "@/utils/url-utils";\n' +
+    '\n' +
+    'interface Props {\n' +
+    '\trelatedPosts: PostForList[];\n' +
+    '\tcurrentPostId: string;\n' +
+    '\tshowRelatedPosts?: boolean;\n' +
+    '\tshowRandomPosts?: boolean;\n' +
+    '\tlocale?: string;\n' +
+    '}\n' +
+    '\n' +
+    'const { default: defaultLocale } = siteLocales();\n' +
+    'const {\n' +
+    '\trelatedPosts,\n' +
+    '\tcurrentPostId,\n' +
+    '\tshowRelatedPosts = siteConfig.post.relatedPosts,\n' +
+    '\tshowRandomPosts = siteConfig.post.randomPosts,\n' +
+    '\tlocale = defaultLocale,\n' +
+    '} = Astro.props;\n' +
+    'const apiUrl = url("/api/allPostMeta.json");\n' +
+    'const relatedIds = JSON.stringify(relatedPosts.map((p) => p.id));\n' +
+    'const noRelatedPostsText = i18n(I18nKey.noRelatedPosts);\n' +
+    'const noRandomPostsText = i18n(I18nKey.noRandomPosts);\n' +
+    '---\n' +
+    '\n' +
+    '<div class:list={[\n' +
+    '  "grid grid-cols-1 gap-4 mb-4",\n' +
+    '  showRelatedPosts && showRandomPosts && "md:grid-cols-2",\n' +
+    ']}>\n' +
+    '  {/* 左栏：相关文章（静态） */}\n' +
+    '  {showRelatedPosts && (\n' +
+    '  <div class="card-base p-5 md:p-6 flex flex-col">\n' +
+    '    <div class="flex items-center gap-2 pb-3 mb-1 border-b border-(--line-divider)">\n' +
+    '      <Icon\n' +
+    '        name="material-symbols:signpost"\n' +
+    '        class="text-xl text-(--primary)"\n' +
+    '      />\n' +
+    '      <span class="text-base font-bold text-black/75 dark:text-white/75 transition">\n' +
+    '        {i18n(I18nKey.relatedPosts)}\n' +
+    '      </span>\n' +
+    '      <span class="ml-auto text-xs px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) transition">\n' +
+    '        {i18n(I18nKey.smartRecommend)}\n' +
+    '      </span>\n' +
+    '    </div>\n' +
+    '    {relatedPosts.length > 0 ? (\n' +
+    '      relatedPosts.map((post, idx) => (\n' +
+    '        <a\n' +
+    '          href={getPostUrl(post.id, locale, defaultLocale)}\n' +
+    '          class:list={[\n' +
+    '            "group flex items-center gap-3 px-3 py-3 -mx-1 rounded-lg",\n' +
+    '            "transition-all hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98]",\n' +
+    '            idx < relatedPosts.length - 1 && "border-b border-dashed border-(--line-divider)",\n' +
+    '          ]}\n' +
+    '        >\n' +
+    '          <div class="shrink-0 w-6 h-6 rounded-md bg-(--enter-btn-bg) text-(--primary) flex items-center justify-center text-sm font-bold transition">\n' +
+    '            {idx + 1}\n' +
+    '          </div>\n' +
+    '          <div class="flex-1 min-w-0">\n' +
+    '            <div class="font-bold text-sm text-black/75 dark:text-white/75 truncate transition group-hover:text-(--primary)">\n' +
+    '              {post.data.title}\n' +
+    '            </div>\n' +
+    '            <div class="flex items-center gap-1.5 text-xs text-black/30 dark:text-white/30 transition mt-0.5">\n' +
+    '              {post.data.category && (\n' +
+    '                <span class="shrink-0 px-1.5 py-0.5 rounded-sm bg-black/5 dark:bg-white/10 text-black/40 dark:text-white/40">\n' +
+    '                  {post.data.category}\n' +
+    '                </span>\n' +
+    '              )}\n' +
+    '              <span class="truncate">{post.data.description || formatDateToYYYYMMDD(post.data.published)}</span>\n' +
+    '            </div>\n' +
+    '          </div>\n' +
+    '          <Icon\n' +
+    '            name="material-symbols:chevron-right-rounded"\n' +
+    '            class="shrink-0 text-xl text-black/15 dark:text-white/15 transition group-hover:text-(--primary) group-hover:translate-x-0.5"\n' +
+    '          />\n' +
+    '        </a>\n' +
+    '      ))\n' +
+    '    ) : (\n' +
+    '      <div class="flex-1 flex flex-col items-center justify-center min-h-40 text-black/30 dark:text-white/30 transition">\n' +
+    '        <Icon name="material-symbols:article-outline" class="text-4xl mb-3 opacity-50" />\n' +
+    '        <span class="text-sm">{noRelatedPostsText}</span>\n' +
+    '      </div>\n' +
+    '    )}\n' +
+    '  </div>\n' +
+    '  )}\n' +
+    '\n' +
+    '  {/* 右栏：随机文章（客户端 fetch 渲染） */}\n' +
+    '  {showRandomPosts && (\n' +
+    '  <div class="card-base p-5 md:p-6 flex flex-col">\n' +
+    '    <div class="flex items-center gap-2 pb-3 mb-1 border-b border-(--line-divider)">\n' +
+    '      <Icon\n' +
+    '        name="material-symbols:recommend"\n' +
+    '        class="text-xl text-(--primary)"\n' +
+    '      />\n' +
+    '      <span class="text-base font-bold text-black/75 dark:text-white/75 transition">\n' +
+    '        {i18n(I18nKey.randomPosts)}\n' +
+    '      </span>\n' +
+    '      <span class="ml-auto text-xs px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) transition">\n' +
+    '        {i18n(I18nKey.randomRecommend)}\n' +
+    '      </span>\n' +
+    '    </div>\n' +
+    '    <div\n' +
+    '      id="random-posts-list"\n' +
+    '      class="flex-1 flex items-center justify-center"\n' +
+    '      data-api-url={apiUrl}\n' +
+    '      data-current-id={currentPostId}\n' +
+    '      data-related-ids={relatedIds}\n' +
+    '    >\n' +
+    '      <div id="random-posts-empty" style="display:none" class="flex flex-col items-center text-black/30 dark:text-white/30 transition">\n' +
+    '        <Icon name="material-symbols:article-outline" class="text-4xl mb-3 opacity-50" />\n' +
+    '        <span class="text-sm">{noRandomPostsText}</span>\n' +
+    '      </div>\n' +
+    '    </div>\n' +
+    '  </div>\n' +
+    '  )}\n' +
+    '</div>\n' +
+    '\n' +
+    '{showRandomPosts && (\n' +
+    '<script is:inline define:vars={{ siteTimezone: siteConfig.timezone || "" }}>\n' +
+    'function renderRandomPosts() {\n' +
+    "  var container = document.getElementById('random-posts-list');\n" +
+    '  if (!container) return;\n' +
+    '\n' +
+    '  function formatDateToYYYYMMDD(timestamp) {\n' +
+    '    var d = new Date(timestamp);\n' +
+    "    if (isNaN(d.getTime())) return '';\n" +
+    '    var isDateOnly = d.getUTCHours() === 0 && d.getUTCMinutes() === 0 && d.getUTCSeconds() === 0 && d.getUTCMilliseconds() === 0;\n' +
+    '    if (isDateOnly) return d.toISOString().substring(0, 10);\n' +
+    "    var options = { year: 'numeric', month: '2-digit', day: '2-digit' };\n" +
+    '    if (siteTimezone) options.timeZone = siteTimezone;\n' +
+    "    var parts = new Intl.DateTimeFormat('en-CA', options).formatToParts(d);\n" +
+    "    var get = function(t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; return ''; };\n" +
+    "    return get('year') + '-' + get('month') + '-' + get('day');\n" +
+    '  }\n' +
+    '\n' +
+    '  var apiUrl = container.dataset.apiUrl;\n' +
+    '  var currentId = container.dataset.currentId;\n' +
+    "  var relatedIds = JSON.parse(container.dataset.relatedIds || '[]');\n" +
+    '  var excludeSet = {};\n' +
+    '  excludeSet[currentId] = true;\n' +
+    '  for (var i = 0; i < relatedIds.length; i++) excludeSet[relatedIds[i]] = true;\n' +
+    '\n' +
+    '  function render(allPosts) {\n' +
+    "    var emptyTemplate = document.getElementById('random-posts-empty');\n" +
+    "    container.innerHTML = '';\n" +
+    '    var candidates = allPosts.filter(function(p) {\n' +
+    '      return !excludeSet[p.id] && !p.password;\n' +
+    '    });\n' +
+    '\n' +
+    '    // Fisher-Yates shuffle\n' +
+    '    for (var i = candidates.length - 1; i > 0; i--) {\n' +
+    '      var j = Math.floor(Math.random() * (i + 1));\n' +
+    '      var tmp = candidates[i];\n' +
+    '      candidates[i] = candidates[j];\n' +
+    '      candidates[j] = tmp;\n' +
+    '    }\n' +
+    '\n' +
+    '    var picked = candidates.slice(0, 5);\n' +
+    '\n' +
+    '    if (picked.length === 0) {\n' +
+    "      container.className = 'flex-1 flex items-center justify-center';\n" +
+    '      if (emptyTemplate) {\n' +
+    '        var emptyEl = emptyTemplate.cloneNode(true);\n' +
+    "        emptyEl.style.display = '';\n" +
+    '        container.appendChild(emptyEl);\n' +
+    '      }\n' +
+    '      return;\n' +
+    '    }\n' +
+    '\n' +
+    "    container.className = 'flex-1';\n" +
+    '\n' +
+    '    var fragment = document.createDocumentFragment();\n' +
+    "    var base = apiUrl.replace(/\\/api\\/allPostMeta\\.json$/, '');\n" +
+    '\n' +
+    '    picked.forEach(function(post, idx) {\n' +
+    "      var href = base + '/posts/' + post.id + '/';\n" +
+    '\n' +
+    "      var a = document.createElement('a');\n" +
+    '      a.href = href;\n' +
+    "      a.className = 'group flex items-center gap-3 px-3 py-3 -mx-1 rounded-lg transition-all hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98]'\n" +
+    "        + (idx < picked.length - 1 ? ' border-b border-dashed border-(--line-divider)' : '');\n" +
+    '\n' +
+    "      var num = document.createElement('div');\n" +
+    "      num.className = 'shrink-0 w-6 h-6 rounded-md bg-(--enter-btn-bg) text-(--primary) flex items-center justify-center text-sm font-bold transition';\n" +
+    '      num.textContent = String(idx + 1);\n' +
+    '\n' +
+    "      var content = document.createElement('div');\n" +
+    "      content.className = 'flex-1 min-w-0';\n" +
+    '\n' +
+    "      var title = document.createElement('div');\n" +
+    "      title.className = 'font-bold text-sm text-black/75 dark:text-white/75 truncate transition group-hover:text-(--primary)';\n" +
+    '      title.textContent = post.title;\n' +
+    '\n' +
+    "      var meta = document.createElement('div');\n" +
+    "      meta.className = 'flex items-center gap-1.5 text-xs text-black/30 dark:text-white/30 transition mt-0.5';\n" +
+    '\n' +
+    '      if (post.category) {\n' +
+    "        var cat = document.createElement('span');\n" +
+    "        cat.className = 'shrink-0 px-1.5 py-0.5 rounded-sm bg-black/5 dark:bg-white/10 text-black/40 dark:text-white/40';\n" +
+    '        cat.textContent = post.category;\n' +
+    '        meta.appendChild(cat);\n' +
+    '      }\n' +
+    '\n' +
+    "      var desc = document.createElement('span');\n" +
+    "      desc.className = 'truncate';\n" +
+    '      desc.textContent = post.description || post.publishedDate || formatDateToYYYYMMDD(post.published);\n' +
+    '      meta.appendChild(desc);\n' +
+    '\n' +
+    '      content.appendChild(title);\n' +
+    '      content.appendChild(meta);\n' +
+    '\n' +
+    "      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');\n" +
+    "      svg.setAttribute('width', '24');\n" +
+    "      svg.setAttribute('height', '24');\n" +
+    "      svg.setAttribute('viewBox', '0 0 24 24');\n" +
+    "      svg.setAttribute('class', 'shrink-0 text-xl text-black/15 dark:text-white/15 transition group-hover:text-(--primary) group-hover:translate-x-0.5');\n" +
+    "      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');\n" +
+    "      path.setAttribute('fill', 'currentColor');\n" +
+    "      path.setAttribute('d', 'M9.29 6.71a1 1 0 0 0 0 1.41L13.17 12l-3.88 3.88a1 1 0 1 0 1.41 1.41l4.59-4.59a1 1 0 0 0 0-1.41L10.7 6.7a1 1 0 0 0-1.41.01z');\n" +
+    '      svg.appendChild(path);\n' +
+    '\n' +
+    '      a.appendChild(num);\n' +
+    '      a.appendChild(content);\n' +
+    '      a.appendChild(svg);\n' +
+    '      fragment.appendChild(a);\n' +
+    '    });\n' +
+    '\n' +
+    '    container.appendChild(fragment);\n' +
+    '  }\n' +
+    '\n' +
+    '  // 使用缓存避免 swup 导航时重复请求\n' +
+    '  if (window.__allPostMetaCache) {\n' +
+    '    render(window.__allPostMetaCache);\n' +
+    '  } else {\n' +
+    '    fetch(apiUrl)\n' +
+    '      .then(function(r) { return r.json(); })\n' +
+    '      .then(function(data) {\n' +
+    '        window.__allPostMetaCache = data;\n' +
+    '        render(data);\n' +
+    '      });\n' +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    'renderRandomPosts();\n' +
+    '// 防止 Swup 切页重跑脚本时重复注册监听器（renderRandomPosts 每次切页仍需立即执行以渲染新页面）\n' +
+    'if (!window.__recommendedPostInit) {\n' +
+    '  window.__recommendedPostInit = true;\n' +
+    "  document.addEventListener('swup:contentReplaced', renderRa"... 27 more characters
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-m2a.test.mjs:78:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `---\nimport { Icon } from "astro-icon/components";\nimport { siteConfig } from "@/config/siteConfig";\nimport I18nKey from "@/i18n/i18nKey";\nimport { i18n } from "@/i18n/translation";\nimport type { PostForList } from "@/utils/content-utils";\nimport { siteLocales } from "@/utils/content-utils";\nimport { formatDateToYYYYMMDD } from "@/utils/date-utils";\nimport { getPostUrl, url } from "@/utils/url-utils";\n\ninterface Props {\n\trelatedPosts: PostForList[];\n\tcurrentPostId: string;\n\tshowRelatedPosts?: boolean;\n\tshowRandomPosts?: boolean;\n\tlocale?: string;\n}\n\nconst { default: defaultLocale } = siteLocales();\nconst {\n\trelatedPosts,\n\tcurrentPostId,\n\tshowRelatedPosts = siteConfig.post.relatedPosts,\n\tshowRandomPosts = siteConfig.post.randomPosts,\n\tlocale = defaultLocale,\n} = Astro.props;\nconst apiUrl = url("/api/allPostMeta.json");\nconst relatedIds = JSON.stringify(relatedPosts.map((p) => p.id));\nconst noRelatedPostsText = i18n(I18nKey.noRelatedPosts);\nconst noRandomPostsText = i18n(I18nKey.noRandomPosts);\n---\n\n<div class:list={[\n  "grid grid-cols-1 gap-4 mb-4",\n  showRelatedPosts && showRandomPosts && "md:grid-cols-2",\n]}>\n  {/* 左栏：相关文章（静态） */}\n  {showRelatedPosts && (\n  <div class="card-base p-5 md:p-6 flex flex-col">\n    <div class="flex items-center gap-2 pb-3 mb-1 border-b border-(--line-divider)">\n      <Icon\n        name="material-symbols:signpost"\n        class="text-xl text-(--primary)"\n      />\n      <span class="text-base font-bold text-black/75 dark:text-white/75 transition">\n        {i18n(I18nKey.relatedPosts)}\n      </span>\n      <span class="ml-auto text-xs px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) transition">\n        {i18n(I18nKey.smartRecommend)}\n      </span>\n    </div>\n    {relatedPosts.length > 0 ? (\n      relatedPosts.map((post, idx) => (\n        <a\n          href={getPostUrl(post.id, locale, defaultLocale)}\n          class:list={[\n            "group flex items-center gap-3 px-3 py-3 -mx-1 rounded-lg",\n            "transition-all hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98]",\n            idx < relatedPosts.length - 1 && "border-b border-dashed border-(--line-divider)",\n          ]}\n        >\n          <div class="shrink-0 w-6 h-6 rounded-md bg-(--enter-btn-bg) text-(--primary) flex items-center justify-center text-sm font-bold transition">\n            {idx + 1}\n          </div>\n          <div class="flex-1 min-w-0">\n            <div class="font-bold text-sm text-black/75 dark:text-white/75 truncate transition group-hover:text-(--primary)">\n              {post.data.title}\n            </div>\n            <div class="flex items-center gap-1.5 text-xs text-black/30 dark:text-white/30 transition mt-0.5">\n              {post.data.category && (\n                <span class="shrink-0 px-1.5 py-0.5 rounded-sm bg-black/5 dark:bg-white/10 text-black/40 dark:text-white/40">\n                  {post.data.category}\n                </span>\n              )}\n              <span class="truncate">{post.data.description || formatDateToYYYYMMDD(post.data.published)}</span>\n            </div>\n          </div>\n          <Icon\n            name="material-symbols:chevron-right-rounded"\n            class="shrink-0 text-xl text-black/15 dark:text-white/15 transition group-hover:text-(--primary) group-hover:translate-x-0.5"\n          />\n        </a>\n      ))\n    ) : (\n      <div class="flex-1 flex flex-col items-center justify-center min-h-40 text-black/30 dark:text-white/30 transition">\n        <Icon name="material-symbols:article-outline" class="text-4xl mb-3 opacity-50" />\n        <span class="text-sm">{noRelatedPostsText}</span>\n      </div>\n    )}\n  </div>\n  )}\n\n  {/* 右栏：随机文章（客户端 fetch 渲染） */}\n  {showRandomPosts && (\n  <div class="card-base p-5 md:p-6 flex flex-col">\n    <div class="flex items-center gap-2 pb-3 mb-1 border-b border-(--line-divider)">\n      <Icon\n        name="material-symbols:recommend"\n        class="text-xl text-(--primary)"\n      />\n      <span class="text-base font-bold text-black/75 dark:text-white/75 transition">\n        {i18n(I18nKey.randomPosts)}\n      </span>\n      <span class="ml-auto text-xs px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) transition">\n        {i18n(I18nKey.randomRecommend)}\n      </span>\n    </div>\n    <div\n      id="random-posts-list"\n      class="flex-1 flex items-center justify-center"\n      data-api-url={apiUrl}\n      data-current-id={currentPostId}\n      data-related-ids={relatedIds}\n    >\n      <div id="random-posts-empty" style="display:none" class="flex flex-col items-center text-black/30 dark:text-white/30 transition">\n        <Icon name="material-symbols:article-outline" class="text-4xl mb-3 opacity-50" />\n        <span class="text-sm">{noRandomPostsText}</span>\n      </div>\n    </div>\n  </div>\n  )}\n</div>\n\n{showRandomPosts && (\n<script is:inline define:vars={{ siteTimezone: siteConfig.timezone || "" }}>\nfunction renderRandomPosts() {\n  var container = document.getElementById('random-posts-list');\n  if (!container) return;\n\n  function formatDateToYYYYMMDD(timestamp) {\n    var d = new Date(timestamp);\n    if (isNaN(d.getTime())) return '';\n    var isDateOnly = d.getUTCHours() === 0 && d.getUTCMinutes() === 0 && d.getUTCSeconds() === 0 && d.getUTCMilliseconds() === 0;\n    if (isDateOnly) return d.toISOString().substring(0, 10);\n    var options = { year: 'numeric', month: '2-digit', day: '2-digit' };\n    if (siteTimezone) options.timeZone = siteTimezone;\n    var parts = new Intl.DateTimeFormat('en-CA', options).formatToParts(d);\n    var get = function(t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; return ''; };\n    return get('year') + '-' + get('month') + '-' + get('day');\n  }\n\n  var apiUrl = container.dataset.apiUrl;\n  var currentId = container.dataset.currentId;\n  var relatedIds = JSON.parse(container.dataset.relatedIds || '[]');\n  var excludeSet = {};\n  excludeSet[currentId] = true;\n  for (var i = 0; i < relatedIds.length; i++) excludeSet[relatedIds[i]] = true;\n\n  function render(allPosts) {\n    var emptyTemplate = document.getElementById('random-posts-empty');\n    container.innerHTML = '';\n    var candidates = allPosts.filter(function(p) {\n      return !excludeSet[p.id] && !p.password;\n    });\n\n    // Fisher-Yates shuffle\n    for (var i = candidates.length - 1; i > 0; i--) {\n      var j = Math.floor(Math.random() * (i + 1));\n      var tmp = candidates[i];\n      candidates[i] = candidates[j];\n      candidates[j] = tmp;\n    }\n\n    var picked = candidates.slice(0, 5);\n\n    if (picked.length === 0) {\n      container.className = 'flex-1 flex items-center justify-center';\n      if (emptyTemplate) {\n        var emptyEl = emptyTemplate.cloneNode(true);\n        emptyEl.style.display = '';\n        container.appendChild(emptyEl);\n      }\n      return;\n    }\n\n    container.className = 'flex-1';\n\n    var fragment = document.createDocumentFragment();\n    var base = apiUrl.replace(/\\/api\\/allPostMeta\\.json$/, '');\n\n    picked.forEach(function(post, idx) {\n      var href = base + '/posts/' + post.id + '/';\n\n      var a = document.createElement('a');\n      a.href = href;\n      a.className = 'group flex items-center gap-3 px-3 py-3 -mx-1 rounded-lg transition-all hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98]'\n        + (idx < picked.length - 1 ? ' border-b border-dashed border-(--line-divider)' : '');\n\n      var num = document.createElement('div');\n      num.className = 'shrink-0 w-6 h-6 rounded-md bg-(--enter-btn-bg) text-(--primary) flex items-center justify-center text-sm font-bold transition';\n      num.textContent = String(idx + 1);\n\n      var content = document.createElement('div');\n      content.className = 'flex-1 min-w-0';\n\n      var title = document.createElement('div');\n      title.className = 'font-bold text-sm text-black/75 dark:text-white/75 truncate transition group-hover:text-(--primary)';\n      title.textContent = post.title;\n\n      var meta = document.createElement('div');\n      meta.className = 'flex items-center gap-1.5 text-xs text-black/30 dark:text-white/30 transition mt-0.5';\n\n      if (post.category) {\n        var cat = document.createElement('span');\n        cat.className = 'shrink-0 px-1.5 py-0.5 rounded-sm bg-black/5 dark:bg-white/10 text-black/40 dark:text-white/40';\n        cat.textContent = post.category;\n        meta.appendChild(cat);\n      }\n\n      var desc = document.createElement('span');\n      desc.className = 'truncate';\n      desc.textContent = post.description || post.publishedDate || formatDateToYYYYMMDD(post.published);\n      meta.appendChild(desc);\n\n      content.appendChild(title);\n      content.appendChild(meta);\n\n      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');\n      svg.setAttribute('width', '24');\n      svg.setAttribute('height', '24');\n      svg.setAttribute('viewBox', '0 0 24 24');\n      svg.setAttribute('class', 'shrink-0 text-xl text-black/15 dark:text-white/15 transition group-hover:text-(--primary) group-hover:translate-x-0.5');\n      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');\n      path.setAttribute('fill', 'currentColor');\n      path.setAttribute('d', 'M9.29 6.71a1 1 0 0 0 0 1.41L13.17 12l-3.88 3.88a1 1 0 1 0 1.41 1.41l4.59-4.59a1 1 0 0 0 0-1.41L10.7 6.7a1 1 0 0 0-1.41.01z');\n      svg.appendChild(path);\n\n      a.appendChild(num);\n      a.appendChild(content);\n      a.appendChild(svg);\n      fragment.appendChild(a);\n    });\n\n    container.appendChild(fragment);\n  }\n\n  // 使用缓存避免 swup 导航时重复请求\n  if (window.__allPostMetaCache) {\n    render(window.__allPostMetaCache);\n  } else {\n    fetch(apiUrl)\n      .then(function(r) { return r.json(); })\n      .then(function(data) {\n        window.__allPostMetaCache = data;\n        render(data);\n      });\n  }\n}\n\nrenderRandomPosts();\n// 防止 Swup 切页重跑脚本时重复注册监听器（renderRandomPosts 每次切页仍需立即执行以渲染新页面）\nif (!window.__recommendedPostInit) {\n  window.__recommendedPostInit = true;\n  document.addEventListener('swup:contentReplaced', renderRa`... 27 more characters,
+    expected: /base\s*\+\s*['"]\/posts\/['"]\s*\+\s*post\.id/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+EXIT=1

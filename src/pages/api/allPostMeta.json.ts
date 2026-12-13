@@ -1,5 +1,10 @@
-import { getSortedPosts } from "@/utils/content-utils";
+import {
+	getSortedPosts,
+	postLocaleOf,
+	siteLocales,
+} from "@/utils/content-utils";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
+import { getPostUrl } from "@/utils/url-utils";
 
 export async function GET(): Promise<Response> {
 	// Canonical visibility (L5-WP-10/11A): getSortedPosts applies the single
@@ -10,6 +15,8 @@ export async function GET(): Promise<Response> {
 		(post) => post.data.noindex !== true,
 	);
 
+	const { default: defaultLocale } = siteLocales();
+
 	const allPostsData = posts
 		.map((post) => ({
 			id: post.id,
@@ -18,6 +25,7 @@ export async function GET(): Promise<Response> {
 			published: post.data.published.getTime(),
 			publishedDate: formatDateToYYYYMMDD(post.data.published),
 			category: post.data.category || "",
+			url: getPostUrl(post.id, postLocaleOf(post), defaultLocale),
 		}))
 		// 日历按纯日期排序，忽略置顶
 		.sort((a, b) => b.published - a.published);
