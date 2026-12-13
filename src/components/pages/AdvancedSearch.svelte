@@ -15,6 +15,8 @@ let keyword = "";
 let results: SearchResult[] = [];
 let isSearching = false;
 let initialized = false;
+let pagefindWaiting = false;
+let pagefindFailed = false;
 
 // 在客户端获取 URL 参数
 const getInitialKeyword = (): string => {
@@ -73,6 +75,8 @@ const search = async () => {
 // --- Initialization onMount ---
 onMount(() => {
 	const initialize = async () => {
+		pagefindWaiting = false;
+		pagefindFailed = false;
 		initialized = true;
 
 		// 从 URL 获取初始关键词
@@ -87,20 +91,42 @@ onMount(() => {
 		}
 	};
 
+	const onPagefindFailure = () => {
+		pagefindWaiting = false;
+		pagefindFailed = true;
+		initialized = true;
+		results = [];
+		isSearching = false;
+	};
+
 	// 开发环境直接初始化
 	if (import.meta.env.DEV) {
 		initialize();
 	} else {
 		// 生产环境等待 Pagefind 加载
-		window.__loadPagefind?.();
-		if (window.pagefind) {
-			initialize();
-		} else {
-			document.addEventListener("pagefindready", initialize, {
-				once: true,
+		pagefindWaiting = true;
+		document.addEventListener("pagefindready", initialize, {
+			once: true,
+		});
+		document.addEventListener("pagefindloaderror", onPagefindFailure, {
+			once: true,
+		});
+		const pending = window.__loadPagefind?.();
+		if (pending && typeof pending.then === "function") {
+			void pending.then(() => {
+				if (!initialized && !pagefindFailed && window.pagefind) {
+					initialize();
+				}
 			});
+		} else if (window.pagefind) {
+			initialize();
 		}
 	}
+
+	return () => {
+		document.removeEventListener("pagefindready", initialize);
+		document.removeEventListener("pagefindloaderror", onPagefindFailure);
+	};
 });
 
 let debounceTimer: NodeJS.Timeout;
@@ -150,9 +176,17 @@ const handleInput = () => {
 <div class="grid grid-cols-1 gap-4">
     <!-- Results Area -->
     <div>
-        {#if isSearching}
+        {#if pagefindWaiting && !initialized}
+            <div class="flex justify-center py-10" data-testid="pagefind-loading">
+                <Icon icon="svg-spinners:ring-resize" class="text-4xl text-(--primary)" />
+            </div>
+        {:else if isSearching}
             <div class="flex justify-center py-10">
                 <Icon icon="svg-spinners:ring-resize" class="text-4xl text-(--primary)" />
+            </div>
+        {:else if pagefindFailed}
+            <div class="card-base p-10 text-center text-50 rounded-(--radius-large)" data-testid="pagefind-error">
+                {i18n(I18nKey.searchNoResults)}
             </div>
         {:else if results.length > 0}
             <div class="space-y-4">

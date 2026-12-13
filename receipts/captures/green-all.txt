@@ -1,0 +1,39 @@
+=== GREEN all 2026-12-13T22:12:26+08:00 ===
+✔ C4: reinit leaves one dblclick listener effective (6.500922ms)
+✔ C4 negative: duplicate dblclick listeners cancel zoom (no abort) (0.435923ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.226001
+C4-node EXIT:0
+✔ C5: failed fetchWithDedup does not emit unhandledRejection (409.740323ms)
+✔ C5 negative: detached finally rejection can surface as unhandledRejection (359.451644ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 881.549579
+C5-node EXIT:0
+[WebServer] $ astro preview --host 127.0.0.1 --port 4337
+
+Running 7 tests using 1 worker
+
+(node:2395365) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/wp-l5-i4c-pagefind.spec.ts:14:2 › WP-L5-I4C pagefind lifecycle › C1: /search loads pagefind.js at most once (608ms)
+  ✓  2 tests/wp-l5-i4c-pagefind.spec.ts:34:2 › WP-L5-I4C pagefind lifecycle › C1 negative: without shared loader two imports would be observable (573ms)
+  ✓  3 tests/wp-l5-i4c-pagefind.spec.ts:51:2 › WP-L5-I4C pagefind lifecycle › C2: window-dispatched pagefindready does not initialize advanced search; document does (714ms)
+  ✓  4 tests/wp-l5-i4c-pagefind.spec.ts:79:2 › WP-L5-I4C pagefind lifecycle › C2 negative: document-dispatched pagefindready is observable on document (355ms)
+  ✓  5 tests/wp-l5-i4c-pagefind.spec.ts:98:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe leaves advanced search in a terminal state (426ms)
+  ✓  6 tests/wp-l5-i4c-pagefind.spec.ts:122:2 › WP-L5-I4C pagefind lifecycle › C3 negative: loader error event ends wait without pagefindready (442ms)
+  ✓  7 tests/wp-l5-i4c-panzoom.spec.ts:4:2 › WP-L5-I4C panzoom reinit › C4: even reinits keep double-click zoom to a single step (1.2s)
+
+  7 passed (11.5s)
+playwright EXIT:0

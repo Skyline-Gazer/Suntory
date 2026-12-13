@@ -1,0 +1,195 @@
+=== C1-C3 RED baseline 2026-12-13T22:06:22+08:00 ===
+[WebServer] $ astro preview --host 127.0.0.1 --port 4337
+
+Running 7 tests using 1 worker
+
+(node:2384020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/wp-l5-i4c-pagefind.spec.ts:14:2 › WP-L5-I4C pagefind lifecycle › C1: /search loads pagefind.js at most once (625ms)
+  ✘  2 tests/wp-l5-i4c-pagefind.spec.ts:34:2 › WP-L5-I4C pagefind lifecycle › C1 negative: without shared loader two imports would be observable (145ms)
+(node:2384152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 tests/wp-l5-i4c-pagefind.spec.ts:59:2 › WP-L5-I4C pagefind lifecycle › C2: window-dispatched pagefindready does not initialize advanced search; document does (15.7s)
+(node:2384432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 tests/wp-l5-i4c-pagefind.spec.ts:87:2 › WP-L5-I4C pagefind lifecycle › C2 negative: document-dispatched pagefindready is observable on document (534ms)
+  ✘  5 tests/wp-l5-i4c-pagefind.spec.ts:106:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe leaves advanced search in a terminal state (15.5s)
+(node:2384712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 tests/wp-l5-i4c-pagefind.spec.ts:125:2 › WP-L5-I4C pagefind lifecycle › C3 negative: loader error event ends wait without pagefindready (15.7s)
+(node:2384976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 tests/wp-l5-i4c-panzoom.spec.ts:4:2 › WP-L5-I4C panzoom reinit › C4: even reinits keep double-click zoom to a single step (1.3s)
+
+
+  1) tests/wp-l5-i4c-pagefind.spec.ts:34:2 › WP-L5-I4C pagefind lifecycle › C1 negative: without shared loader two imports would be observable 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 0
+
+      53 | 			return count;
+      54 | 		});
+    > 55 | 		expect(duplicateLoads).toBe(2);
+         | 		                       ^
+      56 | 		expect(loads).toBeGreaterThanOrEqual(2);
+      57 | 	});
+      58 |
+        at /home/ian/orca/workspaces/Suntory/snaggletooth/tests/wp-l5-i4c-pagefind.spec.ts:55:26
+
+    Error Context: test-results/wp-l5-i4c-pagefind-WP-L5-I-c2a91-imports-would-be-observable/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wp-l5-i4c-pagefind-WP-L5-I-c2a91-imports-would-be-observable/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/wp-l5-i4c-pagefind-WP-L5-I-c2a91-imports-would-be-observable/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/wp-l5-i4c-pagefind.spec.ts:59:2 › WP-L5-I4C pagefind lifecycle › C2: window-dispatched pagefindready does not initialize advanced search; document does 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('pagefind-loading')
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('pagefind-loading') with timeout 15000ms
+      - waiting for getByTestId('pagefind-loading')
+
+
+      62 | 		await blockPagefind(page);
+      63 | 		await page.goto("/search/");
+    > 64 | 		await expect(page.getByTestId("pagefind-loading")).toBeVisible();
+         | 		                                                   ^
+      65 |
+      66 | 		const advancedStillWaiting = await page.evaluate(async () => {
+      67 | 			let advancedReady = false;
+        at /home/ian/orca/workspaces/Suntory/snaggletooth/tests/wp-l5-i4c-pagefind.spec.ts:64:54
+
+    Error Context: test-results/wp-l5-i4c-pagefind-WP-L5-I-8cf6e-vanced-search-document-does/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wp-l5-i4c-pagefind-WP-L5-I-8cf6e-vanced-search-document-does/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/wp-l5-i4c-pagefind-WP-L5-I-8cf6e-vanced-search-document-does/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/wp-l5-i4c-pagefind.spec.ts:106:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe leaves advanced search in a terminal state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('pagefind-error')
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('pagefind-error') with timeout 15000ms
+      - waiting for getByTestId('pagefind-error')
+
+
+      120 | 			timeout: 20000,
+      121 | 		});
+    > 122 | 		await expect(page.getByTestId("pagefind-error")).toBeVisible();
+          | 		                                                 ^
+      123 | 	});
+      124 |
+      125 | 	test("C3 negative: loader error event ends wait without pagefindready", async ({
+        at /home/ian/orca/workspaces/Suntory/snaggletooth/tests/wp-l5-i4c-pagefind.spec.ts:122:52
+
+    Error Context: test-results/wp-l5-i4c-pagefind-WP-L5-I-2b6f5--search-in-a-terminal-state/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wp-l5-i4c-pagefind-WP-L5-I-2b6f5--search-in-a-terminal-state/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/wp-l5-i4c-pagefind-WP-L5-I-2b6f5--search-in-a-terminal-state/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/wp-l5-i4c-pagefind.spec.ts:125:2 › WP-L5-I4C pagefind lifecycle › C3 negative: loader error event ends wait without pagefindready 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('pagefind-loading')
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('pagefind-loading') with timeout 15000ms
+      - waiting for getByTestId('pagefind-loading')
+
+
+      128 | 		await blockPagefind(page);
+      129 | 		await page.goto("/search/");
+    > 130 | 		await expect(page.getByTestId("pagefind-loading")).toBeVisible();
+          | 		                                                   ^
+      131 | 		await page.evaluate(() => {
+      132 | 			document.dispatchEvent(new CustomEvent("pagefindloaderror"));
+      133 | 		});
+        at /home/ian/orca/workspaces/Suntory/snaggletooth/tests/wp-l5-i4c-pagefind.spec.ts:130:54
+
+    Error Context: test-results/wp-l5-i4c-pagefind-WP-L5-I-6f1ad--wait-without-pagefindready/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wp-l5-i4c-pagefind-WP-L5-I-6f1ad--wait-without-pagefindready/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/wp-l5-i4c-pagefind-WP-L5-I-6f1ad--wait-without-pagefindready/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    tests/wp-l5-i4c-pagefind.spec.ts:34:2 › WP-L5-I4C pagefind lifecycle › C1 negative: without shared loader two imports would be observable 
+    tests/wp-l5-i4c-pagefind.spec.ts:59:2 › WP-L5-I4C pagefind lifecycle › C2: window-dispatched pagefindready does not initialize advanced search; document does 
+    tests/wp-l5-i4c-pagefind.spec.ts:106:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe leaves advanced search in a terminal state 
+    tests/wp-l5-i4c-pagefind.spec.ts:125:2 › WP-L5-I4C pagefind lifecycle › C3 negative: loader error event ends wait without pagefindready 
+  3 passed (1.0m)
+EXIT:1
+=== C1 RED baseline strengthened 2026-12-13T22:08:33+08:00 ===
+[WebServer] $ astro preview --host 127.0.0.1 --port 4337
+
+Running 1 test using 1 worker
+
+(node:2387964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/wp-l5-i4c-pagefind.spec.ts:14:2 › WP-L5-I4C pagefind lifecycle › C1: /search loads pagefind.js at most once (750ms)
+
+
+  1) tests/wp-l5-i4c-pagefind.spec.ts:14:2 › WP-L5-I4C pagefind lifecycle › C1: /search loads pagefind.js at most once 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      44 |
+      45 | 		expect(loaderAudit.hasNavLoader).toBe(true);
+    > 46 | 		expect(loaderAudit.searchDefinesOwnLoader).toBe(false);
+         | 		                                           ^
+      47 | 		expect(nonHeadLoads).toBe(1);
+      48 | 	});
+      49 |
+        at /home/ian/orca/workspaces/Suntory/snaggletooth/tests/wp-l5-i4c-pagefind.spec.ts:46:46
+
+    Error Context: test-results/wp-l5-i4c-pagefind-WP-L5-I-ce464-ds-pagefind-js-at-most-once/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wp-l5-i4c-pagefind-WP-L5-I-ce464-ds-pagefind-js-at-most-once/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/wp-l5-i4c-pagefind-WP-L5-I-ce464-ds-pagefind-js-at-most-once/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/wp-l5-i4c-pagefind.spec.ts:14:2 › WP-L5-I4C pagefind lifecycle › C1: /search loads pagefind.js at most once 
+EXIT:1

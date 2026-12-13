@@ -13,7 +13,7 @@ export function fetchWithDedup<T>(url: string): Promise<T> {
 		if (!r.ok) throw new Error("Failed to fetch");
 		return r.json() as Promise<T>;
 	});
-	pendingFetches.set(url, promise);
-	promise.finally(() => pendingFetches.delete(url));
-	return promise;
+	const tracked = promise.finally(() => pendingFetches.delete(url));
+	pendingFetches.set(url, tracked);
+	return tracked;
 }
