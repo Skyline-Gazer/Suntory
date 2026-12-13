@@ -19,12 +19,8 @@ if (!siteConfig.pages.bilibili) {
 // 获取构建时间
 const buildTime = formatDateI18n(new Date());
 
-// Bilibili 配置（PUBLIC_BILIBILI_UID 供部署/测试覆盖，无需改 siteConfig）
-const envBilibiliUid =
-	typeof import.meta.env.PUBLIC_BILIBILI_UID === "string"
-		? import.meta.env.PUBLIC_BILIBILI_UID.trim()
-		: "";
-const BILIBILI_UID = envBilibiliUid || siteConfig.bilibili?.uid;
+// Bilibili 配置
+const BILIBILI_UID = siteConfig.bilibili?.uid;
 const isConfigured = !!BILIBILI_UID && BILIBILI_UID.trim() !== "";
 
 // 获取 Bilibili 追番 + 追剧数据

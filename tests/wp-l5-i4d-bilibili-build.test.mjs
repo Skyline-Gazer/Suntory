@@ -1,7 +1,13 @@
 // WP-L5-I4D D3: Bilibili fetch failure surfaces error panel at build time
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import {
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -27,17 +33,41 @@ const errorDesc = "构建时无法获取追番数据，请稍后重试。";
 const statsMarker = zh_CN[Key.animeTotal];
 
 function buildBilibiliPage(stubMode, context) {
-	const outDir = mkdtempSync(
-		path.join(repoRoot, ".scratch", "bilibili-build-"),
+	const scratch = path.join(repoRoot, ".scratch");
+	mkdirSync(path.join(scratch, "tmp"), { recursive: true });
+	const root = mkdtempSync(path.join(scratch, "bilibili-build-"));
+	context.after(() => rmSync(root, { recursive: true, force: true }));
+	const outDir = path.join(root, "dist");
+	writeFileSync(
+		path.join(root, "astro.config.mjs"),
+		`import config from "../../astro.config.mjs";
+export default {
+	...config,
+	root: ${JSON.stringify(repoRoot)},
+	cacheDir: ${JSON.stringify(path.join(root, "cache"))},
+	vite: {
+		...config.vite,
+		cacheDir: ${JSON.stringify(path.join(root, "vite-cache"))},
+		plugins: [...(config.vite?.plugins ?? []), {
+			name: "wp-l5-i4d-fixture-uid",
+			enforce: "pre",
+			transform(source, id) {
+				if (!id.endsWith("/src/config/siteConfig.ts")) return;
+				const updated = source.replace(/(bilibili: \\{[^}]*uid: )""/, '$1"12345678"');
+				if (updated === source) throw new Error("Fixture could not configure the Bilibili UID");
+				return updated;
+			},
+		}],
+	},
+};\n`,
 	);
-	context.after(() => rmSync(outDir, { recursive: true, force: true }));
 	const env = {
 		...process.env,
 		TMPDIR: path.join(repoRoot, ".scratch", "tmp"),
 		TMP: path.join(repoRoot, ".scratch", "tmp"),
 		TEMP: path.join(repoRoot, ".scratch", "tmp"),
 		PUBLIC_PAGES_BILIBILI: "true",
-		PUBLIC_BILIBILI_UID: "12345678",
+		PUBLIC_SITE_LANG: "zh_CN",
 		WP_L5_I4D_BILIBILI_STUB: stubMode,
 		NODE_OPTIONS: `--import ${preload}`,
 	};
@@ -45,16 +75,16 @@ function buildBilibiliPage(stubMode, context) {
 		path.join(repoRoot, "node_modules", ".bin", "astro"),
 		["build", "--force", "--outDir", outDir],
 		{
-			cwd: repoRoot,
+			cwd: root,
 			env,
 			encoding: "utf-8",
-			shell: process.platform === "win32",
+			timeout: 120_000,
 		},
 	);
 	assert.equal(
 		result.status,
 		0,
-		`astro build failed (stub=${stubMode}):\n${result.stdout}\n${result.stderr}`,
+		`astro build failed (stub=${stubMode}):\n${result.error ?? ""}\n${result.stdout}\n${result.stderr}`,
 	);
 	const htmlPath = path.join(outDir, "bilibili", "index.html");
 	const html = readFileSync(htmlPath, "utf8");
@@ -64,11 +94,8 @@ function buildBilibiliPage(stubMode, context) {
 for (const stubMode of ["fail-http", "fail-code"]) {
 	test(`D3: ${stubMode} renders error panel without statistics cards`, (context) => {
 		const html = buildBilibiliPage(stubMode, context);
-		const hasHeading = html.includes(errorHeading);
-		const hasDescription = html.includes(errorDesc);
-		const hasStats = html.includes(statsMarker);
 		assert.deepEqual(
-			{ hasHeading, hasDescription, hasStats },
+			getPageState(html),
 			{ hasHeading: true, hasDescription: true, hasStats: false },
 			`Unexpected page state for ${stubMode}`,
 		);
@@ -101,17 +128,26 @@ test("D3: all seven locales define error copy", {
 
 test("D3: successful empty list keeps normal empty state without error panel", (context) => {
 	const html = buildBilibiliPage("empty-ok", context);
-	assert.doesNotMatch(html, new RegExp(escapeRegExp(errorHeading)));
-	assert.match(html, new RegExp(escapeRegExp(statsMarker)));
-
-	assert.throws(
-		() => {
-			assert.match(html, new RegExp(escapeRegExp(errorHeading)));
-		},
-		{ code: "ERR_ASSERTION" },
-	);
+	const state = getPageState(html);
+	const failureState = {
+		hasHeading: true,
+		hasDescription: true,
+		hasStats: false,
+	};
+	assert.deepEqual(state, {
+		hasHeading: false,
+		hasDescription: false,
+		hasStats: true,
+	});
+	assert.throws(() => assert.deepEqual(state, failureState), {
+		code: "ERR_ASSERTION",
+	});
 });
 
-function escapeRegExp(value) {
-	return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function getPageState(html) {
+	return {
+		hasHeading: html.includes(errorHeading),
+		hasDescription: html.includes(errorDesc),
+		hasStats: html.includes(statsMarker),
+	};
 }

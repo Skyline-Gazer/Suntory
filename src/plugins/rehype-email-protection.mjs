@@ -74,7 +74,7 @@ export default function rehypeEmailProtection(options = {}) {
 			const rawEmail = href.replace(/^mailto:/i, "");
 			let email = rawEmail;
 			try {
-				email = decodeURIComponent(rawEmail);
+				if (method !== "rot13") email = decodeURIComponent(rawEmail);
 			} catch {
 				email = rawEmail;
 			}
