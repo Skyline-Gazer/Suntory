@@ -23,6 +23,10 @@ import {
 	readPackageManifest,
 } from "./check-package-boundary.mjs";
 import {
+	assertArtifactsNotAliased,
+	assertArtifactsUnmodified,
+	assertInstalledMatchesNextArtifact,
+	assertInstalledMatchesPriorArtifact,
 	assertNestedPackageAbsent,
 	assertSinglePackageTarball,
 	assertUserPathsOutsidePackage,
@@ -30,8 +34,11 @@ import {
 	cleanupDir,
 	hashUserTree,
 	installThemeTarball,
+	packAndRecordAtCommit,
+	packAndRecordInRepo,
 	packTarballAtCommit,
 	packTarballInRepo,
+	provePackedArtifactDistinctness,
 	registryEnv,
 	runConsumerBuild,
 	scaffoldConsumerSite,
@@ -224,6 +231,88 @@ test("R9 negative: nested secondary package manifest is rejected", () => {
 	);
 });
 
+test("R9-03 RED: round-2 single pack directory aliases both artifacts", () => {
+	const packDir = mkdtempSync(join(scratchTmp(), "suntory-r9-alias-red-"));
+	try {
+		const priorTarball = packTarballAtCommit(repoRoot, R9_BASE_COMMIT, packDir);
+		const nextTarball = packTarballInRepo(repoRoot, packDir);
+		assert.equal(
+			priorTarball,
+			nextTarball,
+			"round-2 harness overwrote the first pack with the second",
+		);
+		assert.throws(
+			() =>
+				assertArtifactsNotAliased(
+					{
+						tarballPath: priorTarball,
+						sha256: tarballDigest(priorTarball),
+					},
+					{
+						tarballPath: nextTarball,
+						sha256: tarballDigest(nextTarball),
+					},
+				),
+			/artifact-path aliasing/i,
+		);
+	} finally {
+		cleanupDir(packDir);
+	}
+});
+
+test("R9 negative: artifact-path aliasing is detected", () => {
+	const priorDir = mkdtempSync(join(scratchTmp(), "suntory-r9-prior-ctrl-"));
+	const nextDir = mkdtempSync(join(scratchTmp(), "suntory-r9-next-ctrl-"));
+	try {
+		const priorTarball = packTarballAtCommit(
+			repoRoot,
+			R9_BASE_COMMIT,
+			priorDir,
+		);
+		const nextTarball = packTarballInRepo(repoRoot, nextDir);
+		writeFileSync(priorTarball, readFileSync(nextTarball));
+		const aliasedPrior = {
+			tarballPath: priorTarball,
+			sha256: tarballDigest(priorTarball),
+		};
+		const aliasedNext = {
+			tarballPath: nextTarball,
+			sha256: tarballDigest(nextTarball),
+		};
+		assert.throws(
+			() => assertArtifactsNotAliased(aliasedPrior, aliasedNext),
+			/artifact-path aliasing/i,
+		);
+	} finally {
+		cleanupDir(priorDir);
+		cleanupDir(nextDir);
+	}
+});
+
+test("R9 negative: incorrect installed artifact identity is rejected", () => {
+	const priorDir = mkdtempSync(join(scratchTmp(), "suntory-r9-wrong-id-p-"));
+	const nextDir = mkdtempSync(join(scratchTmp(), "suntory-r9-wrong-id-n-"));
+	const site = mkdtempSync(join(scratchTmp(), "suntory-r9-wrong-id-site-"));
+	try {
+		const priorRecord = packAndRecordAtCommit(
+			repoRoot,
+			R9_BASE_COMMIT,
+			priorDir,
+		);
+		const nextRecord = packAndRecordInRepo(repoRoot, nextDir);
+		scaffoldConsumerSite(site);
+		installThemeTarball(site, nextRecord.tarballPath, "npm");
+		assert.throws(
+			() => assertInstalledMatchesPriorArtifact(site, priorRecord),
+			/does not match prior|next-only product file/i,
+		);
+	} finally {
+		cleanupDir(site);
+		cleanupDir(priorDir);
+		cleanupDir(nextDir);
+	}
+});
+
 test("R9 negative: user-file overwrite is detected by the user-tree hasher", () => {
 	const site = mkdtempSync(join(scratchTmp(), "suntory-r9-hash-"));
 	scaffoldConsumerSite(site);
@@ -317,39 +406,90 @@ for (const packageManager of ["npm", "pnpm"]) {
 	});
 }
 
-test("R9-03: upgrade and rollback preserve the user-owned tree", {
-	skip: !consumerE2e,
-	timeout: 1_200_000,
-}, (t) => {
-	const scratch = mkdtempSync(join(scratchTmp(), "suntory-r9-upgrade-"));
-	const packDir = mkdtempSync(join(scratchTmp(), "suntory-r9-tgz-"));
-	t.after(() => {
-		cleanupDir(scratch);
-		cleanupDir(packDir);
+for (const packageManager of ["npm", "pnpm"]) {
+	test(`R9-03: ${packageManager} upgrade and rollback preserve user data`, {
+		skip: !consumerE2e,
+		timeout: 1_800_000,
+	}, (t) => {
+		const scratch = mkdtempSync(
+			join(scratchTmp(), `suntory-r9-upgrade-${packageManager}-`),
+		);
+		const priorPackDir = mkdtempSync(
+			join(scratchTmp(), "suntory-r9-prior-pack-"),
+		);
+		const nextPackDir = mkdtempSync(
+			join(scratchTmp(), "suntory-r9-next-pack-"),
+		);
+		t.after(() => {
+			cleanupDir(scratch);
+			cleanupDir(priorPackDir);
+			cleanupDir(nextPackDir);
+		});
+		const priorRecord = packAndRecordAtCommit(
+			repoRoot,
+			R9_BASE_COMMIT,
+			priorPackDir,
+		);
+		const nextRecord = packAndRecordInRepo(repoRoot, nextPackDir);
+		t.diagnostic(
+			`prior commit=${priorRecord.commit} tree=${priorRecord.tree} sha256=${priorRecord.sha256} files=${priorRecord.inventory.paths.length}`,
+		);
+		t.diagnostic(
+			`next commit=${nextRecord.commit} tree=${nextRecord.tree} sha256=${nextRecord.sha256} files=${nextRecord.inventory.paths.length}`,
+		);
+		assertArtifactsNotAliased(priorRecord, nextRecord);
+		const distinctness = provePackedArtifactDistinctness(
+			priorRecord,
+			nextRecord,
+		);
+		t.diagnostic(`distinctness onlyNext=${distinctness.onlyNext.join(",")}`);
+		t.diagnostic(
+			`distinctness priorIntegrity=${JSON.stringify(distinctness.priorIntegrity)}`,
+		);
+		const site = joinPath(scratch, "site");
+		mkdirSync(site, { recursive: true });
+		scaffoldConsumerSite(site);
+		seedUserOwnedMarkers(site);
+		const userBaseline = hashUserTree(site);
+		t.diagnostic(
+			`user-tree before install aggregate=${userBaseline.aggregate}`,
+		);
+		installThemeTarball(site, priorRecord.tarballPath, packageManager);
+		assertInstalledMatchesPriorArtifact(site, priorRecord);
+		const afterPriorInstall = hashUserTree(site);
+		assertUserTreeUnchanged(
+			userBaseline,
+			afterPriorInstall,
+			"after prior install",
+		);
+		runConsumerBuild(site, "/", packageManager);
+		const afterPriorBuild = hashUserTree(site);
+		assertUserTreeUnchanged(userBaseline, afterPriorBuild, "after prior build");
+		installThemeTarball(site, nextRecord.tarballPath, packageManager);
+		assertInstalledMatchesNextArtifact(site, nextRecord);
+		const afterUpgrade = hashUserTree(site);
+		assertUserTreeUnchanged(userBaseline, afterUpgrade, "after upgrade");
+		runConsumerBuild(site, "/", packageManager);
+		const afterUpgradeBuild = hashUserTree(site);
+		assertUserTreeUnchanged(
+			userBaseline,
+			afterUpgradeBuild,
+			"after upgrade build",
+		);
+		installThemeTarball(site, priorRecord.tarballPath, packageManager);
+		assertInstalledMatchesPriorArtifact(site, priorRecord);
+		const afterRollback = hashUserTree(site);
+		assertUserTreeUnchanged(userBaseline, afterRollback, "after rollback");
+		runConsumerBuild(site, "/", packageManager);
+		const afterRollbackBuild = hashUserTree(site);
+		assertUserTreeUnchanged(
+			userBaseline,
+			afterRollbackBuild,
+			"after rollback build",
+		);
+		assertArtifactsUnmodified([priorRecord, nextRecord]);
+		t.diagnostic(
+			`${packageManager} upgrade/rollback complete; artifacts unchanged`,
+		);
 	});
-	const priorTarball = packTarballAtCommit(repoRoot, R9_BASE_COMMIT, packDir);
-	const nextTarball = packTarballInRepo(repoRoot, packDir);
-	t.diagnostic(`prior sha256=${tarballDigest(priorTarball)}`);
-	t.diagnostic(`next sha256=${tarballDigest(nextTarball)}`);
-	const site = joinPath(scratch, "site");
-	mkdirSync(site, { recursive: true });
-	scaffoldConsumerSite(site);
-	installThemeTarball(site, priorTarball, "npm");
-	seedUserOwnedMarkers(site);
-	const afterInstall = hashUserTree(site);
-	t.diagnostic(
-		`user-tree after prior install aggregate=${afterInstall.aggregate}`,
-	);
-	runConsumerBuild(site, "/");
-	const afterBuild = hashUserTree(site);
-	t.diagnostic(`user-tree after prior build aggregate=${afterBuild.aggregate}`);
-	assertUserTreeUnchanged(afterInstall, afterBuild, "after prior build");
-	installThemeTarball(site, nextTarball, "npm");
-	const afterUpgrade = hashUserTree(site);
-	t.diagnostic(`user-tree after upgrade aggregate=${afterUpgrade.aggregate}`);
-	assertUserTreeUnchanged(afterInstall, afterUpgrade, "after upgrade");
-	installThemeTarball(site, priorTarball, "npm");
-	const afterRollback = hashUserTree(site);
-	t.diagnostic(`user-tree after rollback aggregate=${afterRollback.aggregate}`);
-	assertUserTreeUnchanged(afterInstall, afterRollback, "after rollback");
-});
+}

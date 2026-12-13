@@ -238,6 +238,257 @@ export function tarballDigest(tarballPath) {
 	return createHash("sha256").update(readFileSync(tarballPath)).digest("hex");
 }
 
+/** Product paths shipped inside `package/` (not directories). */
+export function listTarballProductPaths(tarballPath) {
+	return listTarballTopLevel(tarballPath)
+		.filter((line) => line.startsWith("package/") && !line.endsWith("/"))
+		.map((line) => line.slice("package/".length))
+		.sort();
+}
+
+export function hashTarballProductMember(tarballPath, relPath) {
+	const buf = execFileSync("tar", ["-xOf", tarballPath, `package/${relPath}`]);
+	return createHash("sha256").update(buf).digest("hex");
+}
+
+export function tarballHasProductPath(tarballPath, relPath) {
+	try {
+		hashTarballProductMember(tarballPath, relPath);
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+export function recordPackedArtifact(repoRoot, tarballPath, commit) {
+	const rev = commit ?? gitExec(repoRoot, ["rev-parse", "HEAD"]);
+	const tree = gitExec(repoRoot, ["rev-parse", `${rev}^{tree}`]);
+	const paths = listTarballProductPaths(tarballPath);
+	const files = paths.map((path) => ({
+		path,
+		sha256: hashTarballProductMember(tarballPath, path),
+	}));
+	return {
+		tarballPath,
+		commit: rev,
+		tree,
+		sha256: tarballDigest(tarballPath),
+		inventory: { paths, files },
+	};
+}
+
+export function packAndRecordAtCommit(repoRoot, commit, destDir) {
+	const tarballPath = packTarballAtCommit(repoRoot, commit, destDir);
+	return recordPackedArtifact(repoRoot, tarballPath, commit);
+}
+
+export function packAndRecordInRepo(repoRoot, destDir) {
+	const commit = gitExec(repoRoot, ["rev-parse", "HEAD"]);
+	const tarballPath = packTarballInRepo(repoRoot, destDir);
+	return recordPackedArtifact(repoRoot, tarballPath, commit);
+}
+
+/** Paths introduced after the R9 base commit (R7 locale llms surfaces). */
+export const R9_NEXT_ONLY_PRODUCT_PATHS = [
+	"src/utils/llms-exports.ts",
+	"src/pages/[locale]/llms-full.txt.ts",
+	"src/pages/[locale]/llms.txt.ts",
+];
+
+export const R9_PRIOR_INTEGRITY_PRODUCT_PATH = "dist/integration/index.js";
+
+export function provePackedArtifactDistinctness(priorRecord, nextRecord) {
+	const priorPaths = new Set(priorRecord.inventory.paths);
+	const nextPaths = new Set(nextRecord.inventory.paths);
+	const onlyNext = [...nextPaths].filter((p) => !priorPaths.has(p));
+	const onlyPrior = [...priorPaths].filter((p) => !nextPaths.has(p));
+	if (onlyNext.length === 0) {
+		throw new Error(
+			"distinctness failure: no product path exists only in the next artifact",
+		);
+	}
+	if (priorRecord.sha256 === nextRecord.sha256) {
+		throw new Error(
+			"distinctness failure: prior and next tarball digests are identical",
+		);
+	}
+	let priorIntegrity = null;
+	if (onlyPrior.length > 0) {
+		priorIntegrity = { kind: "path-only-prior", path: onlyPrior[0] };
+	} else {
+		const row = priorRecord.inventory.files.find(
+			(f) => f.path === R9_PRIOR_INTEGRITY_PRODUCT_PATH,
+		);
+		const nextRow = nextRecord.inventory.files.find(
+			(f) => f.path === R9_PRIOR_INTEGRITY_PRODUCT_PATH,
+		);
+		if (!row || !nextRow || row.sha256 === nextRow.sha256) {
+			throw new Error(
+				`distinctness failure: could not find a prior-only path or divergent ${R9_PRIOR_INTEGRITY_PRODUCT_PATH}`,
+			);
+		}
+		priorIntegrity = {
+			kind: "prior-content-marker",
+			path: row.path,
+			priorSha256: row.sha256,
+			nextSha256: nextRow.sha256,
+		};
+	}
+	return { onlyNext, onlyPrior, priorIntegrity };
+}
+
+export function assertArtifactsNotAliased(priorRecord, nextRecord) {
+	if (priorRecord.tarballPath === nextRecord.tarballPath) {
+		throw new Error(
+			"artifact-path aliasing: both artifacts resolve to one file",
+		);
+	}
+	if (priorRecord.sha256 === nextRecord.sha256) {
+		throw new Error(
+			"artifact-path aliasing: tarball sha256 digests are identical",
+		);
+	}
+}
+
+export function assertArtifactsUnmodified(snapshots) {
+	for (const snap of snapshots) {
+		const now = tarballDigest(snap.tarballPath);
+		if (now !== snap.sha256) {
+			throw new Error(
+				`packed artifact was modified on disk (was ${snap.sha256}, now ${now})`,
+			);
+		}
+	}
+}
+
+export function resolveInstalledThemeRoot(siteRoot) {
+	const direct = join(siteRoot, "node_modules", "suntory-theme");
+	if (existsSync(join(direct, "package.json"))) {
+		return direct;
+	}
+	throw new Error(
+		`installed theme package not found under ${siteRoot}/node_modules/suntory-theme`,
+	);
+}
+
+export function installedThemeMemberHash(siteRoot, relPath) {
+	const abs = join(resolveInstalledThemeRoot(siteRoot), relPath);
+	if (!existsSync(abs)) {
+		return null;
+	}
+	return createHash("sha256").update(readFileSync(abs)).digest("hex");
+}
+
+export function assertInstalledThemeIdentity(
+	siteRoot,
+	priorRecord,
+	nextRecord,
+) {
+	const themeRoot = resolveInstalledThemeRoot(siteRoot);
+	const pkg = JSON.parse(readFileSync(join(themeRoot, "package.json"), "utf8"));
+	if (pkg.name !== "suntory-theme") {
+		throw new Error(`unexpected installed package name: ${pkg.name}`);
+	}
+	for (const rel of R9_NEXT_ONLY_PRODUCT_PATHS) {
+		const installed = join(themeRoot, rel);
+		const inNext = tarballHasProductPath(nextRecord.tarballPath, rel);
+		const inPrior = tarballHasProductPath(priorRecord.tarballPath, rel);
+		if (inNext && !inPrior) {
+			if (!existsSync(installed)) {
+				throw new Error(
+					`expected next artifact file missing from installed tree: ${rel}`,
+				);
+			}
+			const expected = hashTarballProductMember(nextRecord.tarballPath, rel);
+			const actual = installedThemeMemberHash(siteRoot, rel);
+			if (expected !== actual) {
+				throw new Error(
+					`installed ${rel} does not match next artifact (${expected} vs ${actual})`,
+				);
+			}
+			continue;
+		}
+		if (!existsSync(installed)) {
+			continue;
+		}
+		const priorRow = priorRecord.inventory.files.find((f) => f.path === rel);
+		if (priorRow) {
+			const actual = installedThemeMemberHash(siteRoot, rel);
+			if (priorRow.sha256 !== actual) {
+				throw new Error(
+					`installed ${rel} does not match prior artifact content`,
+				);
+			}
+		}
+	}
+	const priorMarker = priorRecord.inventory.files.find(
+		(f) => f.path === R9_PRIOR_INTEGRITY_PRODUCT_PATH,
+	);
+	const nextMarker = nextRecord.inventory.files.find(
+		(f) => f.path === R9_PRIOR_INTEGRITY_PRODUCT_PATH,
+	);
+	if (priorMarker && nextMarker) {
+		const actual = installedThemeMemberHash(
+			siteRoot,
+			R9_PRIOR_INTEGRITY_PRODUCT_PATH,
+		);
+		const matchesPrior = actual === priorMarker.sha256;
+		const matchesNext = actual === nextMarker.sha256;
+		if (!matchesPrior && !matchesNext) {
+			throw new Error(
+				`installed ${R9_PRIOR_INTEGRITY_PRODUCT_PATH} matches neither artifact fingerprint`,
+			);
+		}
+	}
+}
+
+export function assertInstalledMatchesPriorArtifact(siteRoot, priorRecord) {
+	for (const rel of R9_NEXT_ONLY_PRODUCT_PATHS) {
+		if (existsSync(join(resolveInstalledThemeRoot(siteRoot), rel))) {
+			throw new Error(
+				`prior install must not include next-only product file: ${rel}`,
+			);
+		}
+	}
+	const actual = installedThemeMemberHash(
+		siteRoot,
+		R9_PRIOR_INTEGRITY_PRODUCT_PATH,
+	);
+	const expected = priorRecord.inventory.files.find(
+		(f) => f.path === R9_PRIOR_INTEGRITY_PRODUCT_PATH,
+	)?.sha256;
+	if (!expected || actual !== expected) {
+		throw new Error(
+			`installed theme does not match prior artifact (${R9_PRIOR_INTEGRITY_PRODUCT_PATH})`,
+		);
+	}
+}
+
+export function assertInstalledMatchesNextArtifact(siteRoot, nextRecord) {
+	for (const rel of R9_NEXT_ONLY_PRODUCT_PATHS) {
+		if (!tarballHasProductPath(nextRecord.tarballPath, rel)) {
+			continue;
+		}
+		const expected = hashTarballProductMember(nextRecord.tarballPath, rel);
+		const actual = installedThemeMemberHash(siteRoot, rel);
+		if (expected !== actual) {
+			throw new Error(`installed theme missing next-only file ${rel}`);
+		}
+	}
+	const actual = installedThemeMemberHash(
+		siteRoot,
+		R9_PRIOR_INTEGRITY_PRODUCT_PATH,
+	);
+	const expected = nextRecord.inventory.files.find(
+		(f) => f.path === R9_PRIOR_INTEGRITY_PRODUCT_PATH,
+	)?.sha256;
+	if (!expected || actual !== expected) {
+		throw new Error(
+			`installed theme does not match next artifact (${R9_PRIOR_INTEGRITY_PRODUCT_PATH})`,
+		);
+	}
+}
+
 export function listTarballTopLevel(tarballPath) {
 	const lines = execFileSync("tar", ["-tzf", tarballPath], {
 		encoding: "utf8",
