@@ -88,11 +88,11 @@ test("D2 boundary: the plugin encodes and restores a raw UTF-8 href", () => {
 	assert.equal(properties.href, "#");
 	const encoded = properties.dataEncodedEmail;
 	assert.equal(Buffer.from(encoded, "base64").toString("utf8"), utf8Address);
-	assert.equal(executeOnclick(properties.onclick, encoded), href);
+	assert.equal(executeOnclick(properties.onClick, encoded), href);
 	assert.throws(
 		() =>
 			assert.equal(
-				executeOnclick(properties.onclick, encodeMailto("other@example.com")),
+				executeOnclick(properties.onClick, encodeMailto("other@example.com")),
 				href,
 			),
 		{ code: "ERR_ASSERTION" },
