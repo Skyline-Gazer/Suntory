@@ -27,9 +27,7 @@ function isDiscoverableListed(
 	data: { draft?: boolean; unlisted?: boolean; published: Date },
 	isProd: boolean,
 ): boolean {
-	return (
-		isPubliclyListed(data, isProd) && isPublishedAsOfBuild(data.published)
-	);
+	return isPubliclyListed(data, isProd) && isPublishedAsOfBuild(data.published);
 }
 
 // 置顶优先，再按发布日期降序
