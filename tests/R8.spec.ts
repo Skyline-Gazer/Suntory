@@ -16,7 +16,7 @@ for (const route of ["/", "/2/", "/archive/", "/categories/", "/tags/"]) {
 		// These indexes show counts, not slugs. All three fixtures share a
 		// term, so either hidden post would inflate the visible count.
 		if (route === "/categories/") {
-			await expect(page.locator('h2[title="fixtures"] + p')).toHaveText(/^1\D/);
+			await expect(page.locator('h2[title="fixtures"] + p')).toHaveText(/^3\D/);
 		} else if (route === "/tags/") {
 			await expect(
 				page

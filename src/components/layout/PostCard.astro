@@ -30,6 +30,7 @@ const {
 	title,
 	url,
 	published,
+	updated,
 	tags,
 	category,
 	image,
@@ -136,13 +137,13 @@ const minutes = remarkPluginFrontmatter.minutes;
     <!-- metadata -->
     <PostMetadata
       published={published}
+      updated={updated}
       tags={tags}
       showPublished={metaShowPublished}
       showCategory={showCategory}
       showTags={showTagsInMeta}
       maxTags={metaTagCount > 0 ? metaTagCount : undefined}
       showNoTags={true}
-      hideUpdateDate={true}
       category={category || undefined}
       pinned={pinned}
       words={words}

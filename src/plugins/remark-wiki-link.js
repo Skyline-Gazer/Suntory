@@ -30,6 +30,23 @@ const SKIPPED_NODE_TYPES = new Set([
 
 const frontmatterCache = new Map();
 
+/** @param {unknown[]} rawTags */
+export function normalizeWikiLinkTags(rawTags) {
+	const raw = Array.isArray(rawTags) ? rawTags : [];
+	return [
+		...new Set(
+			raw
+				.map((tag) => (typeof tag === "string" ? tag.trim() : ""))
+				.filter((tag) => tag.length > 0),
+		),
+	];
+}
+
+/** @param {unknown} category */
+export function normalizeWikiLinkCategory(category) {
+	return typeof category === "string" ? category.trim() : "";
+}
+
 function normalizeContentPath(value) {
 	const contentPath = value
 		.trim()
@@ -413,11 +430,8 @@ function createWikiLinkCard(parsed, context) {
 			? meta.data.description.trim()
 			: "";
 	const published = formatPublishedDate(meta.data.published);
-	const category =
-		typeof meta.data.category === "string" ? meta.data.category.trim() : "";
-	const tags = Array.isArray(meta.data.tags)
-		? meta.data.tags.filter((tag) => typeof tag === "string" && tag)
-		: [];
+	const category = normalizeWikiLinkCategory(meta.data.category);
+	const tags = normalizeWikiLinkTags(meta.data.tags);
 
 	const metaItems = [];
 	if (published) {

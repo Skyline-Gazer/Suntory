@@ -4,14 +4,24 @@ const port = 4336;
 const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
-	testDir: "src/components/features",
-	testMatch: [
-		"CodeGroupManager.spec.ts",
-		"PublicationSurfaces.spec.ts",
-		"NoindexAmendmentConformance.spec.ts",
-		"CoreJourneys.spec.ts",
-		"Accessibility.spec.ts",
-		"DisabledBurden.spec.ts",
+	projects: [
+		{
+			name: "features",
+			testDir: "src/components/features",
+			testMatch: [
+				"CodeGroupManager.spec.ts",
+				"PublicationSurfaces.spec.ts",
+				"NoindexAmendmentConformance.spec.ts",
+				"CoreJourneys.spec.ts",
+				"Accessibility.spec.ts",
+				"DisabledBurden.spec.ts",
+			],
+		},
+		{
+			name: "wp-l5-i4a",
+			testDir: "tests",
+			testMatch: "wp-l5-i4a-category-query.spec.ts",
+		},
 	],
 	timeout: 60000,
 	expect: { timeout: 10000 },
