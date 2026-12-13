@@ -160,10 +160,12 @@ export async function getSortedPostsForRoutes(): Promise<
 		isPostRoutable(data, import.meta.env.PROD),
 	);
 	const sorted = blogEntries.sort(sortPinnedThenPublished);
-	const discoverable = sorted.filter((entry) =>
-		isDiscoverableListed(entry.data, import.meta.env.PROD),
+	const neighborEligible = sorted.filter(
+		(entry) =>
+			isPostRoutable(entry.data, import.meta.env.PROD) &&
+			isPublishedAsOfBuild(entry.data.published),
 	);
-	assignNeighbors(discoverable);
+	assignNeighbors(neighborEligible);
 	return sorted;
 }
 export type PostForList = {

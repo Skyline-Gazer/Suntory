@@ -11,6 +11,14 @@ const read = (name) => readFileSync(join(dir, name), "utf8");
 const FUTURE_SLUG = "wp-i4a-future-scheduled";
 const PAST_SLUG = "wp-i4a-past-listed";
 const UPDATED_SLUG = "wp-i4a-updated-card";
+const UNLISTED_SLUG = "wp10-fixture-unlisted";
+/**
+ * Routable unlisted post that neighbors wp10-fixture-unlisted when unlisted posts
+ * participate in assignNeighbors (dev-base b8d42713). No *listed* post is
+ * chronologically adjacent to wp10-fixture-unlisted once the wp-i4a pinned
+ * fixture is in the tree; preservation is proved through this unlisted chain link.
+ */
+const UNLISTED_NEIGHBOR_ANCHOR = "wp12-fixture-unlisted-noindex";
 const FUTURE_PATH = `/posts/${FUTURE_SLUG}/`;
 const PAST_PATH = `/posts/${PAST_SLUG}/`;
 
@@ -240,8 +248,31 @@ test("D3 negative control: future slug absent while past slug present in rss", (
 	assert.ok(!rss.includes(FUTURE_SLUG));
 });
 
-test("D7 listed post prev/next does not reference future-dated slug", () => {
-	const anchorSlug = PAST_SLUG;
-	const html = read(`posts/${anchorSlug}/index.html`);
-	assert.ok(!html.includes(FUTURE_SLUG));
+test("D5 post navigation still references unlisted neighbor when unlisted participates", () => {
+	const html = read(`posts/${UNLISTED_NEIGHBOR_ANCHOR}/index.html`);
+	const unlistedHref = `/posts/${UNLISTED_SLUG}/`;
+	assert.ok(
+		html.includes(unlistedHref),
+		`${UNLISTED_NEIGHBOR_ANCHOR} must link to unlisted neighbor`,
+	);
+	assert.ok(
+		html.includes("WP10 Fixture Unlisted Post"),
+		"unlisted neighbor title renders in post navigation",
+	);
+});
+
+test("D7 no rendered post prev/next references future-dated slug", () => {
+	const futurePostPage = `posts/${FUTURE_SLUG}/index.html`;
+	for (const rel of globSync("posts/*/index.html", { cwd: dir })) {
+		if (rel === futurePostPage) continue;
+		const html = read(rel);
+		const nav = html.split(
+			'class="flex flex-col md:flex-row justify-between mb-4',
+		)[1];
+		const slice = nav ? nav.slice(0, 2500) : html;
+		assert.ok(
+			!slice.includes(`/posts/${FUTURE_SLUG}/`),
+			`post navigation must not reference future slug: ${rel}`,
+		);
+	}
 });
