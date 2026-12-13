@@ -1,0 +1,15 @@
+---
+import TagsIndexPage from "@/components/features/TagsIndexPage.astro";
+import {
+	localeStaticPaths,
+	resolveServedLocale,
+	siteLocales,
+} from "@/utils/content-utils";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { default: defaultLocale } = siteLocales();
+const locale = resolveServedLocale(Astro.params, defaultLocale);
+---
+
+<TagsIndexPage locale={locale} />

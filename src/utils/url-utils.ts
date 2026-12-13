@@ -13,6 +13,11 @@ export function pathsEqual(path1: string, path2: string): boolean {
 }
 
 function getBaseUrl(): string {
+	const fromProcess =
+		typeof process !== "undefined" ? process.env.BASE_URL : undefined;
+	if (fromProcess) {
+		return fromProcess;
+	}
 	try {
 		if (import.meta.env.BASE_URL) {
 			return import.meta.env.BASE_URL;
@@ -20,9 +25,7 @@ function getBaseUrl(): string {
 	} catch {
 		// Fallback for direct Node/tsx test execution where import.meta.env is undefined
 	}
-	return (
-		(typeof process !== "undefined" ? process.env.BASE_URL : undefined) || "/"
-	);
+	return "/";
 }
 
 /**
@@ -43,10 +46,41 @@ export function joinUrl(...parts: string[]): string {
 	return joined.replace(/\/+/g, "/");
 }
 
+export function localePathPrefix(
+	locale: string,
+	defaultLocale: string,
+): string {
+	return locale === defaultLocale ? "" : `/${locale}`;
+}
+
+/**
+ * Locale-aware post URL (M2). Unprefixed for the default locale; `/<locale>/posts/…` otherwise.
+ */
+export function getPostUrl(
+	slug: string,
+	locale: string,
+	defaultLocale: string,
+): string {
+	const slugWithoutExt = removeFileExtension(slug);
+	const prefix = localePathPrefix(locale, defaultLocale);
+	return url(`${prefix}/posts/${slugWithoutExt}/`);
+}
+
+/** @deprecated Use getPostUrl(slug, locale, defaultLocale) — kept for gradual migration; uses unprefixed shape only. */
 export function getPostUrlBySlug(slug: string): string {
-	// 移除文件扩展名（如 .md, .mdx 等）
 	const slugWithoutExt = removeFileExtension(slug);
 	return url(`/posts/${slugWithoutExt}/`);
+}
+
+export function getSitePath(
+	pathname: string,
+	locale: string,
+	defaultLocale: string,
+): string {
+	const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
+	const withTrailing = normalized.endsWith("/") ? normalized : `${normalized}/`;
+	const prefix = localePathPrefix(locale, defaultLocale);
+	return url(`${prefix}${withTrailing === "/" ? "/" : withTrailing}`);
 }
 
 /**

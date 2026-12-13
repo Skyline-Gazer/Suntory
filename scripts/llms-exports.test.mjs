@@ -105,14 +105,15 @@ const hidden = ["unlisted", "draft", "noindex"];
 for (const flag of hidden) post(`hidden-${flag}`, `${flag}: true`);
 post("article", "slug: article.md");
 function build(base) {
-	execFileSync(join(root, "node_modules/.bin/astro"), ["build"], {
+	rmSync(join(consumer, "dist"), { recursive: true, force: true });
+	execFileSync(join(root, "node_modules/.bin/astro"), ["build", "--force"], {
 		cwd: consumer,
 		env: { ...process.env, BASE_URL: base },
 		stdio: ["ignore", "ignore", "inherit"],
 	});
 	const dist = join(consumer, "dist");
 	return new Map(
-		globSync(["**/llms*.txt", "posts/**/*.md", "posts/**/index.html"], {
+		globSync(["**/llms*.txt", "posts/**/*.md", "**/posts/**/index.html"], {
 			cwd: dist,
 		}).map((path) => [path, read(join(dist, path))]),
 	);
@@ -193,9 +194,9 @@ for (const [base, output] of [
 		for (const slug of base === "/"
 			? ["hello", "article"]
 			: ["hello", "article", "japanese"]) {
-			const target = `${base}posts/${slug}/`;
 			const prefix = slug === "japanese" ? "ja/" : "";
-			assert.ok(output.has(`posts/${slug}/index.html`));
+			const target = `${base}${prefix}posts/${slug}/`;
+			assert.ok(output.has(`${prefix}posts/${slug}/index.html`));
 			assert.ok(
 				output
 					.get(`${prefix}llms.txt`)
@@ -208,10 +209,12 @@ for (const [base, output] of [
 					.includes(`Source: https://example.test${target}\n`),
 				target,
 			);
-			assert.ok(
-				output.get(`posts/${slug}.md`).includes(`source: ${target}\n`),
-				target,
-			);
+			if (slug !== "japanese") {
+				assert.ok(
+					output.get(`posts/${slug}.md`).includes(`source: ${target}\n`),
+					target,
+				);
+			}
 		}
 	});
 }
@@ -225,7 +228,6 @@ test("R7.5 consecutive builds emit the same complete set and bytes", () => {
 	const files = [
 		"posts/article.md",
 		"posts/hello.md",
-		"posts/japanese.md",
 		...["", "en/", "ja/"].flatMap((prefix) =>
 			names.map((name) => prefix + name),
 		),

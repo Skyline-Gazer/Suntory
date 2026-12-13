@@ -1,0 +1,22 @@
+$ node --test scripts/wp-l5-ml1-url-builder.test.mjs scripts/wp-l5-ml1-wiki-link.test.mjs && node --import tsx --test scripts/wp-l5-ml1-m7-collision.test.mjs
+✔ M2 getPostUrl prefixes non-default locales only (1.956092ms)
+✔ M2 getPostUrl respects BASE_URL (0.34514ms)
+✔ M2 negative: unprefixed path is not used for foreign locale (0.421136ms)
+✔ wiki-link plugin resolves via getPostUrl for target locale (M2/M7) (2.102972ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.716906
+✔ M7 same-locale duplicate slug fails with POST_SLUG_COLLISION (1.72606ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.36641

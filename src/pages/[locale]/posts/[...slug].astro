@@ -1,0 +1,10 @@
+---
+import PostSlugPage from "@/components/features/PostSlugPage.astro";
+import { buildPrefixedPostRoutePaths } from "@/utils/content-utils";
+
+export async function getStaticPaths() {
+	return buildPrefixedPostRoutePaths();
+}
+---
+
+<PostSlugPage {...Astro.props} />

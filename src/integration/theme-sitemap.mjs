@@ -144,13 +144,11 @@ export function themeSitemap(postsDir, basePath) {
 			// Canonical visibility (L5-WP-10, OD-03/ICR-OD-16): posts flagged
 			// draft/noindex/unlisted are excluded from sitemap-*.xml.
 			// The set is computed once at config load from the content store.
-			if (pathname.startsWith("/posts/")) {
-				// Sitemap URLs are percent-encoded; hiddenSitemapSlugs holds raw
-				// filesystem slugs, so decode before comparing (toRelativePath
-				// also strips trailing slashes from the route).
-				const slug = toRelativePath(pathname)
-					.replace(/^posts\//, "")
-					.replace(/\/$/, "");
+			const postSlugMatch = toRelativePath(pathname).match(
+				/^(?:[^/]+\/)?posts\/(.+?)\/?$/,
+			);
+			if (postSlugMatch) {
+				const slug = postSlugMatch[1];
 				if (hiddenSitemapSlugs.has(slug)) return false;
 			}
 			if (pathname === "/friends/" && !siteConfig.pages.friends) {

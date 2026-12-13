@@ -1,0 +1,50 @@
+CMD: bash -c cd '/home/ian/orca/workspaces/Suntory/triton/.scratch/ml1-base-dist' && node --test scripts/wp-l5-ml1-url-builder.test.mjs
+✖ M2 getPostUrl prefixes non-default locales only (1.310618ms)
+✖ M2 getPostUrl respects BASE_URL (0.247421ms)
+✖ M2 negative: unprefixed path is not used for foreign locale (0.211268ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 183.372386
+
+✖ failing tests:
+
+test at scripts/wp-l5-ml1-url-builder.test.mjs:17:1
+✖ M2 getPostUrl prefixes non-default locales only (1.310618ms)
+  TypeError [Error]: urlUtils.getPostUrl is not a function
+      at file:///home/ian/orca/workspaces/Suntory/triton/.scratch/ml1-base-dist/scripts/wp-l5-ml1-url-builder.test.mjs:19:12
+      at withBaseUrl (file:///home/ian/orca/workspaces/Suntory/triton/.scratch/ml1-base-dist/scripts/wp-l5-ml1-url-builder.test.mjs:10:10)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/.scratch/ml1-base-dist/scripts/wp-l5-ml1-url-builder.test.mjs:18:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at scripts/wp-l5-ml1-url-builder.test.mjs:25:1
+✖ M2 getPostUrl respects BASE_URL (0.247421ms)
+  TypeError [Error]: urlUtils.getPostUrl is not a function
+      at file:///home/ian/orca/workspaces/Suntory/triton/.scratch/ml1-base-dist/scripts/wp-l5-ml1-url-builder.test.mjs:27:12
+      at withBaseUrl (file:///home/ian/orca/workspaces/Suntory/triton/.scratch/ml1-base-dist/scripts/wp-l5-ml1-url-builder.test.mjs:10:10)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/.scratch/ml1-base-dist/scripts/wp-l5-ml1-url-builder.test.mjs:26:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at scripts/wp-l5-ml1-url-builder.test.mjs:32:1
+✖ M2 negative: unprefixed path is not used for foreign locale (0.211268ms)
+  TypeError [Error]: urlUtils.getPostUrl is not a function
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/.scratch/ml1-base-dist/scripts/wp-l5-ml1-url-builder.test.mjs:33:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+EXIT: 1

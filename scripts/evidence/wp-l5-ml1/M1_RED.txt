@@ -1,0 +1,128 @@
+CMD: bash -c ML1_PACKED_DIST='/home/ian/orca/workspaces/Suntory/triton/.scratch/dist-base-dd404b35' node --test '/home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs' --test-name-pattern '^M1 '
+✖ M1 default-locale and prefixed post paths (11.783741ms)
+✖ M3 locale home lists isolate posts (2.186242ms)
+✖ M4 alternates use locale-qualified hrefs on both variants (0.403412ms)
+✖ M5 locale feed entry URLs match HTML canonical (0.383704ms)
+✖ M6 sitemap lists both locale URLs with hreflang alternates (0.769476ms)
+✔ M7 non-default post absent from unprefixed route (negative) (0.445458ms)
+✖ M9 visibility cases per locale in packed dist (3.793558ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 1
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.052262
+
+✖ failing tests:
+
+test at scripts/wp-l5-ml1-built-artifact.test.mjs:13:1
+✖ M1 default-locale and prefixed post paths (11.783741ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(existsSync(join(dir, "posts/hello/index.html")))
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs:14:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/wp-l5-ml1-built-artifact.test.mjs:20:1
+✖ M3 locale home lists isolate posts (2.186242ms)
+  Error: ENOENT: no such file or directory, open '/home/ian/orca/workspaces/Suntory/triton/.scratch/dist-base-dd404b35/fr/index.html'
+      at readFileSync (node:fs:483:20)
+      at read (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs:11:24)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs:22:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/ian/orca/workspaces/Suntory/triton/.scratch/dist-base-dd404b35/fr/index.html'
+  }
+
+test at scripts/wp-l5-ml1-built-artifact.test.mjs:29:1
+✖ M4 alternates use locale-qualified hrefs on both variants (0.403412ms)
+  Error: ENOENT: no such file or directory, open '/home/ian/orca/workspaces/Suntory/triton/.scratch/dist-base-dd404b35/posts/hello/index.html'
+      at readFileSync (node:fs:483:20)
+      at read (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs:11:24)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs:34:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/ian/orca/workspaces/Suntory/triton/.scratch/dist-base-dd404b35/posts/hello/index.html'
+  }
+
+test at scripts/wp-l5-ml1-built-artifact.test.mjs:47:1
+✖ M5 locale feed entry URLs match HTML canonical (0.383704ms)
+  Error: ENOENT: no such file or directory, open '/home/ian/orca/workspaces/Suntory/triton/.scratch/dist-base-dd404b35/fr/posts/bonjour/index.html'
+      at readFileSync (node:fs:483:20)
+      at read (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs:11:24)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs:50:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/ian/orca/workspaces/Suntory/triton/.scratch/dist-base-dd404b35/fr/posts/bonjour/index.html'
+  }
+
+test at scripts/wp-l5-ml1-built-artifact.test.mjs:60:1
+✖ M6 sitemap lists both locale URLs with hreflang alternates (0.769476ms)
+  AssertionError [ERR_ASSERTION]: both locale post URLs present
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs:70:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/wp-l5-ml1-built-artifact.test.mjs:82:1
+✖ M9 visibility cases per locale in packed dist (3.793558ms)
+  Error: ENOENT: no such file or directory, open '/home/ian/orca/workspaces/Suntory/triton/.scratch/dist-base-dd404b35/fr/index.html'
+      at readFileSync (node:fs:483:20)
+      at read (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs:11:24)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/triton/scripts/wp-l5-ml1-built-artifact.test.mjs:96:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/ian/orca/workspaces/Suntory/triton/.scratch/dist-base-dd404b35/fr/index.html'
+  }
+EXIT: 1

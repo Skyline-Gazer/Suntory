@@ -758,11 +758,22 @@ test("SEC-R11-05a: serializeJsonLd prevents </script> breakout and about.astro u
 	);
 	assert.match(aboutSource, /serializeJsonLd\s*\(\s*jsonLd\s*\)/);
 	assert.doesNotMatch(aboutSource, /JSON\.stringify\s*\(\s*jsonLd\s*\)/);
-	const articleSource = readFileSync(
+	const postRouteSource = readFileSync(
 		path.join(repoRoot, "src", "pages", "posts", "[...slug].astro"),
 		"utf8",
 	);
+	assert.match(
+		postRouteSource,
+		/import\s+PostSlugPage\s+from\s+["']@\/components\/features\/PostSlugPage\.astro["']/,
+	);
+	assert.match(postRouteSource, /<PostSlugPage\s+\{\.\.\.Astro\.props\}\s*\/>/);
+
+	const articleSource = readFileSync(
+		path.join(repoRoot, "src", "components", "features", "PostSlugPage.astro"),
+		"utf8",
+	);
 	assert.match(articleSource, /set:html=\{serializeJsonLd\(jsonLd\)\}/);
+	assert.doesNotMatch(articleSource, /JSON\.stringify\s*\(\s*jsonLd\s*\)/);
 });
 
 test("SEC-R11-05b: Calendar renders titles as text and preserves post ID segments", () => {

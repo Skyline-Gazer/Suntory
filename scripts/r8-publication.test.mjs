@@ -48,20 +48,37 @@ test("R8.2 every sitemap entry has a canonical self alternate and x-default", ()
 	}
 });
 
-function checkCanonical(actual, slug) {
-	assert.equal(actual, `${base}posts/${slug}/`);
+function postHtmlPath(locale, slug) {
+	if (!packed) return `posts/${slug}/index.html`;
+	return locale === defaultLocale
+		? `posts/${slug}/index.html`
+		: `${locale}/posts/${slug}/index.html`;
+}
+
+function expectedPostCanonical(locale, slug) {
+	const prefix = packed && locale !== defaultLocale ? `${locale}/` : "";
+	return `${base}${prefix}posts/${slug}/`;
+}
+
+function checkCanonical(actual, locale, slug) {
+	assert.equal(actual, expectedPostCanonical(locale, slug));
 }
 test("R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translations", () => {
 	for (const [locale, slug] of Object.entries(variants)) {
-		const html = read(`posts/${slug}/index.html`);
+		const html = read(postHtmlPath(locale, slug));
 		const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
-		checkCanonical(canonical, slug);
+		checkCanonical(canonical, locale, slug);
 		for (const ext of ["rss", "atom"]) {
 			const href = `${base}${locale === defaultLocale ? "" : `${locale}/`}${ext}.xml`;
 			assert.ok(html.includes(`href="${href}"`), href);
 		}
 		assert.throws(
-			() => checkCanonical(`${base}blog/posts/${slug}/`, slug),
+			() =>
+				checkCanonical(
+					`${base}${locale === defaultLocale || !packed ? "" : `${locale}/`}posts/wp-l5-ml1-negative-control/`,
+					locale,
+					slug,
+				),
 			assert.AssertionError,
 		);
 		const entry = sitemap
@@ -72,7 +89,8 @@ test("R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translation
 			...variants,
 			"x-default": variants[defaultLocale],
 		})) {
-			const alternate = `hreflang="${lang}" href="${base}posts/${id}/"`;
+			const loc = lang === "x-default" ? defaultLocale : lang;
+			const alternate = `hreflang="${lang}" href="${expectedPostCanonical(loc, id)}"`;
 			assert.ok(html.includes(alternate), alternate);
 			assert.ok(entry.includes(alternate), entry);
 		}

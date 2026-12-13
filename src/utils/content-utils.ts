@@ -1,13 +1,18 @@
 import { type CollectionEntry, getCollection } from "astro:content";
+// @ts-expect-error Virtual module injected by suntoryTheme at config time.
+import projection from "suntory-theme:public";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { getCategoryUrl } from "@utils/url-utils";
+import { getCategoryUrl, removeFileExtension } from "@utils/url-utils";
+import type { GetStaticPaths, GetStaticPathsResult } from "astro";
 import { siteConfig } from "@/config";
+import type { PublicProjection } from "@/integration/public-projection";
 import {
 	ContentIdentityError,
 	canonicalLocale,
 	validateFeedIdentity,
 } from "../lib/content-identity";
+import { assertUniquePostSlugsForLocale } from "../lib/post-slug-collision";
 import { isPostRoutable, isPublishedAsOfBuild } from "../lib/post-visibility";
 
 // Canonical public discovery predicate (OD-03 / ICR-OD-16, L5-WP-10):
@@ -57,17 +62,26 @@ function assignNeighbors(sorted: CollectionEntry<"posts">[]) {
 }
 
 // // Retrieve posts and sort them by publication date
-async function getRawSortedPosts() {
+async function getRawSortedPosts(locale?: string) {
+	const siteLocale = canonicalSiteLocale();
 	const allBlogPosts = await getCollection("posts", ({ data }) => {
 		return isDiscoverableListed(data, import.meta.env.PROD);
 	});
 
-	const sorted = allBlogPosts.sort(sortPinnedThenPublished);
-	return sorted;
+	const scoped =
+		locale === undefined
+			? allBlogPosts
+			: allBlogPosts.filter((post) =>
+					postBelongsToLocale(post, locale, siteLocale),
+				);
+
+	return scoped.sort(sortPinnedThenPublished);
 }
 
-export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
-	const sorted = await getRawSortedPosts();
+export async function getSortedPosts(
+	locale?: string,
+): Promise<CollectionEntry<"posts">[]> {
+	const sorted = await getRawSortedPosts(locale);
 	assignNeighbors(sorted);
 	return sorted;
 }
@@ -76,6 +90,14 @@ export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
 function canonicalSiteLocale(): string {
 	const built = canonicalLocale(siteConfig.lang);
 	return built.ok ? built.normalized : "en";
+}
+
+export function postBelongsToLocale(
+	post: CollectionEntry<"posts">,
+	locale: string,
+	siteLocale: string = canonicalSiteLocale(),
+): boolean {
+	return canonicalPostLocale(post, siteLocale) === locale;
 }
 
 /**
@@ -153,13 +175,17 @@ export async function getFeedIdentitiesForPosts(
  * on direct previews too — getStaticPaths must not use getSortedPosts since
  * its prod filter would drop unlisted routes (Devin review finding, PR #111).
  */
-export async function getSortedPostsForRoutes(): Promise<
-	CollectionEntry<"posts">[]
-> {
+export async function getSortedPostsForRoutes(
+	locale: string = canonicalSiteLocale(),
+): Promise<CollectionEntry<"posts">[]> {
+	const siteLocale = canonicalSiteLocale();
 	const blogEntries = await getCollection("posts", ({ data }) =>
 		isPostRoutable(data, import.meta.env.PROD),
 	);
-	const sorted = blogEntries.sort(sortPinnedThenPublished);
+	const scoped = blogEntries.filter((post) =>
+		postBelongsToLocale(post, locale, siteLocale),
+	);
+	const sorted = scoped.sort(sortPinnedThenPublished);
 	const neighborEligible = sorted.filter(
 		(entry) =>
 			isPostRoutable(entry.data, import.meta.env.PROD) &&
@@ -172,8 +198,10 @@ export type PostForList = {
 	id: string;
 	data: CollectionEntry<"posts">["data"];
 };
-export async function getSortedPostsList(): Promise<PostForList[]> {
-	const sortedFullPosts = await getRawSortedPosts();
+export async function getSortedPostsList(
+	locale?: string,
+): Promise<PostForList[]> {
+	const sortedFullPosts = await getRawSortedPosts(locale);
 
 	// delete post.body
 	const sortedPostsList = sortedFullPosts.map((post) => ({
@@ -249,7 +277,8 @@ export async function getSeriesPosts(
 	const seriesName = currentPost.data.series.trim();
 	if (!seriesName) return null;
 
-	const allPosts = await getSortedPostsList();
+	const postLocale = canonicalPostLocale(currentPost, canonicalSiteLocale());
+	const allPosts = await getSortedPostsList(postLocale);
 	const posts = allPosts.filter((p) => p.data.series.trim() === seriesName);
 	posts.sort(sortBySeriesOrder);
 
@@ -263,8 +292,8 @@ export type Series = { name: string; count: number; posts: PostForList[] };
  * 获取全站所有系列（按文章中 series 字段分组，每组内部按系列序号排序）
  * 供 /series/ 索引页使用
  */
-export async function getSeriesList(): Promise<Series[]> {
-	const allPosts = await getSortedPostsList();
+export async function getSeriesList(locale?: string): Promise<Series[]> {
+	const allPosts = await getSortedPostsList(locale);
 
 	const groupMap = new Map<string, PostForList[]>();
 	for (const post of allPosts) {
@@ -288,13 +317,21 @@ export type Tag = {
 	count: number;
 };
 
-export async function getTagList(): Promise<Tag[]> {
+export async function getTagList(locale?: string): Promise<Tag[]> {
+	const siteLocale = canonicalSiteLocale();
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
 		return isDiscoverableListed(data, import.meta.env.PROD);
 	});
 
+	const scoped =
+		locale === undefined
+			? allBlogPosts
+			: allBlogPosts.filter((post) =>
+					postBelongsToLocale(post, locale, siteLocale),
+				);
+
 	const countMap: { [key: string]: number } = {};
-	allBlogPosts.forEach((post: { data: { tags: string[] } }) => {
+	scoped.forEach((post: { data: { tags: string[] } }) => {
 		post.data.tags.forEach((tag: string) => {
 			if (!countMap[tag]) countMap[tag] = 0;
 			countMap[tag]++;
@@ -315,12 +352,19 @@ export type Category = {
 	url: string;
 };
 
-export async function getCategoryList(): Promise<Category[]> {
+export async function getCategoryList(locale?: string): Promise<Category[]> {
+	const siteLocale = canonicalSiteLocale();
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
 		return isDiscoverableListed(data, import.meta.env.PROD);
 	});
+	const scoped =
+		locale === undefined
+			? allBlogPosts
+			: allBlogPosts.filter((post) =>
+					postBelongsToLocale(post, locale, siteLocale),
+				);
 	const count: { [key: string]: number } = {};
-	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
+	scoped.forEach((post: { data: { category: string | null } }) => {
 		if (!post.data.category) {
 			const ucKey = i18n(I18nKey.uncategorized);
 			count[ucKey] = count[ucKey] ? count[ucKey] + 1 : 1;
@@ -396,8 +440,13 @@ export async function getRelatedPosts(
 		return isDiscoverableListed(data, import.meta.env.PROD);
 	});
 
-	// 排除自身和加密文章
-	const candidates = allPosts.filter((p) => p.id !== currentPost.id);
+	const postLocale = canonicalPostLocale(currentPost, canonicalSiteLocale());
+	// 排除自身和加密文章； related posts stay in the same locale
+	const candidates = allPosts.filter(
+		(p) =>
+			p.id !== currentPost.id &&
+			postBelongsToLocale(p, postLocale, canonicalSiteLocale()),
+	);
 
 	const currentTags = new Set(currentPost.data.tags || []);
 	const currentTokens = tokenizeTitle(currentPost.data.title);
@@ -469,4 +518,77 @@ export async function getRelatedPosts(
 	}
 
 	return result;
+}
+
+const { locales: siteLocaleConfig } = projection as PublicProjection;
+
+export function siteLocales(): PublicProjection["locales"] {
+	return siteLocaleConfig;
+}
+
+export function prefixedLocales(): string[] {
+	return siteLocaleConfig.supported.filter(
+		(locale) => locale !== siteLocaleConfig.default,
+	);
+}
+
+export const localeStaticPaths: GetStaticPaths = () =>
+	prefixedLocales().map((locale) => ({ params: { locale } }));
+
+export async function buildPrefixedPostRoutePaths(): Promise<GetStaticPathsResult> {
+	const paths: GetStaticPathsResult = [];
+	for (const locale of prefixedLocales()) {
+		paths.push(...(await buildPostRoutePaths(locale)));
+	}
+	return paths;
+}
+
+export async function buildPostRoutePaths(
+	servedLocale: string,
+): Promise<GetStaticPathsResult> {
+	const blogEntries = await getSortedPostsForRoutes(servedLocale);
+	assertUniquePostSlugsForLocale(blogEntries, servedLocale);
+	return blogEntries.map((entry: CollectionEntry<"posts">) => {
+		const slug = removeFileExtension(entry.id);
+		const params: Record<string, string> = { slug };
+		if (servedLocale !== siteLocaleConfig.default) {
+			params.locale = servedLocale;
+		}
+		return {
+			params,
+			props: { entry, servedLocale },
+		};
+	});
+}
+
+export async function buildLocalizedPaginatedPaths(
+	paginate: Parameters<GetStaticPaths>[0]["paginate"],
+	pageSize: number,
+): Promise<GetStaticPathsResult> {
+	const paths: GetStaticPathsResult = [];
+	for (const locale of prefixedLocales()) {
+		const posts = await getSortedPosts(locale);
+		paths.push(
+			...paginate(posts, {
+				pageSize,
+				params: { locale },
+			}),
+		);
+	}
+	return paths;
+}
+
+export function resolveServedLocale(
+	params: { locale?: string },
+	fallback: string = siteLocaleConfig.default,
+): string {
+	const candidate = params.locale;
+	if (candidate && siteLocaleConfig.supported.includes(candidate)) {
+		return candidate;
+	}
+	return fallback;
+}
+
+export function postLocaleOf(entry: CollectionEntry<"posts">): string {
+	return canonicalPostLocale(entry, siteLocaleConfig.default);
 }
