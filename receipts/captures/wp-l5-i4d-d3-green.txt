@@ -1,12 +1,17 @@
-✔ D3: failed Bilibili fetch renders error panel without statistics cards (20872.227233ms)
-✔ D3: successful empty list keeps normal empty state without error panel (21115.175309ms)
-✔ D3 negative control: error predicate fails when error copy is absent (20439.520797ms)
-ℹ tests 3
+Base: ce93f7085fb4fbd3dba36cf893269fee6372c7de
+Candidate: f83cd0fd09c6c3f8ab7536a80d8c6fa76015c123
+Command: node --import tsx --test tests/wp-l5-i4d-bilibili-build.test.mjs
+✔ D3: fail-http renders error panel without statistics cards (26448.035502ms)
+✔ D3: fail-code renders error panel without statistics cards (25863.623271ms)
+✔ D3: all seven locales define error copy (0.466055ms)
+✔ D3: successful empty list keeps normal empty state without error panel (26613.383838ms)
+ℹ tests 4
 ℹ suites 0
-ℹ pass 3
+ℹ pass 4
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 62661.801889
-EXIT:0
+ℹ duration_ms 79133.647221
+
+Shell exit status: 0

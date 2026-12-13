@@ -1,94 +1,162 @@
 {
   "work_package": "WP-L5-I4D",
+  "gate": "GATE-L5-I4D",
   "date": "2026-12-13",
   "candidate": {
     "base": "ce93f7085fb4fbd3dba36cf893269fee6372c7de",
-    "head_note": "Pre-commit HEAD was c8b3c13495d969da621df49d4135c0ec080cb7b3 (dev ahead of named base ce93f7085); receipt identity fields updated after commit."
+    "head": "f83cd0fd09c6c3f8ab7536a80d8c6fa76015c123",
+    "tree": "c1ab2f1e1c2bb7f1d46f3db5ed3b1e68023f67a2",
+    "receipt_commit_scope": "The following commit carries only the receipt and captures under receipts/. Candidate identity refers to its tested parent so the receipt need not hash itself."
   },
   "contract": {
     "path": "docs/wp-l5-i4d-contract.md",
-    "sha256": "b4dcdd22c56ffff6a6a74b9f24021744fb1c0b82b6e7b6597ed09f7fe6a96939",
-    "dispatch_expected_sha256": "a24325622153c6235fd420f701c6407918273692cb3bdf5c00ab07c7437f6ef7",
-    "dispatch_hash_match": false
+    "sha256": "a24325622153c6235fd420f701c6407918273692cb3bdf5c00ab07c7437f6ef7",
+    "dispatch_hash_match": true
   },
+  "tdd_order": "These runs compare named-base source with the candidate while retaining the revised tests. The implementation was already present before the recovery captures. They establish regression evidence, not test-first chronology.",
   "requirements": {
     "D1": {
-      "tdd_classification": "DEMONSTRATED_TDD",
-      "command": "node --import ./node_modules/tsx/dist/loader.mjs --test tests/wp-l5-i4d-email-mailto.test.mjs",
+      "tdd_classification": "RETROSPECTIVE_REGRESSION",
       "red": {
+        "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 1,
-        "observed": "mailto:æµ‹è¯•@ä¾‹ãˆ.jp (mojibake) instead of mailto:测试@例え.jp",
+        "observed": "The fake element receives mailto:æµ\\x8Bè¯\\x95@ä¾\\x8Bã\\x81\\x88.jp.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-red.txt",
-        "capture_sha256": "0b38823e79cb3f22183c599f9118f3eda4ed0f8e423cea93550a25f39702ec62"
+        "capture_sha256": "4113ac2fed277fd78ec12b0b6151710c33e052c13d83cb7d38e690b43ef3001b"
       },
       "green": {
+        "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 0,
-        "observed": "href equals mailto:测试@例え.jp character-for-character",
+        "observed": "The fake element receives mailto:测试@例え.jp. ASCII remains intact.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-green.txt",
-        "capture_sha256": "24b0c3baac28fbe07d1bcd3f19f5072d6df4b0a4b4c818686a55d1ddaeadcd3c"
+        "capture_sha256": "7a7703712ab95564241a3d9a9fb2ef1167ebf038761e90bc979f1c316cc83d12"
       },
-      "negative_control": "D1 negative control: Latin-1-only address still decodes"
+      "negative_control": "Comparing the actual ASCII href to the expected UTF-8 href raises ERR_ASSERTION."
     },
     "D2": {
-      "tdd_classification": "DEMONSTRATED_TDD",
-      "command": "node --import ./node_modules/tsx/dist/loader.mjs --test tests/wp-l5-i4d-email-mailto.test.mjs",
+      "tdd_classification": "RETROSPECTIVE_REGRESSION",
       "red": {
+        "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 1,
-        "observed": "data-encoded-email decoded to percent-encoded address; inline decoder produced mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp (pipeline percent-encodes mailto before rehype; direct btoa on raw UTF-8 throws InvalidCharacterError)",
+        "observed": "The actual Astro production fixture builds. The Markdown pipeline percent-encodes the address before rehype, leaving the decoded payload %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp and the same percent-encoding in the click href.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-red.txt",
-        "capture_sha256": "0b38823e79cb3f22183c599f9118f3eda4ed0f8e423cea93550a25f39702ec62"
+        "capture_sha256": "4113ac2fed277fd78ec12b0b6151710c33e052c13d83cb7d38e690b43ef3001b"
       },
       "green": {
+        "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
         "exit_status": 0,
-        "observed": "createMarkdownProcessor with rehype-email-protection builds fixture; base64 UTF-8 payload and onclick decoder yield 测试@例え.jp",
+        "observed": "The production fixture runs the registered themeMarkdown pipeline. Anchor payload is 测试@例え.jp, executing its onclick yields mailto:测试@例え.jp, and HTML omits the clear address.",
         "capture": "receipts/captures/wp-l5-i4d-d1-d2-green.txt",
-        "capture_sha256": "24b0c3baac28fbe07d1bcd3f19f5072d6df4b0a4b4c818686a55d1ddaeadcd3c"
+        "capture_sha256": "7a7703712ab95564241a3d9a9fb2ef1167ebf038761e90bc979f1c316cc83d12"
       },
-      "negative_control": "D2 generated decoder assertion fails on RED baseline"
+      "negative_control": "Feeding the generated onclick a different encoded mailbox trips the href equality assertion.",
+      "contract_evidence_gap": "The frozen contract predicts InvalidCharacterError on the real build path. The retained baseline instead builds and fails both exact-address predicates. The specified exception was not reproduced."
     },
     "D3": {
-      "tdd_classification": "DEMONSTRATED_TDD",
-      "stub_mechanism": "NODE_OPTIONS preload tests/fixtures/wp-l5-i4d/bilibili-fetch-stub.mjs replacing globalThis.fetch for Bilibili API URLs (modes via WP_L5_I4D_BILIBILI_STUB)",
-      "command": "node --import ./node_modules/tsx/dist/loader.mjs --test tests/wp-l5-i4d-bilibili-build.test.mjs",
+      "tdd_classification": "RETROSPECTIVE_REGRESSION",
       "red": {
+        "command": "env WP_L5_I4D_BASELINE=1 node --import tsx --test tests/wp-l5-i4d-bilibili-build.test.mjs",
         "exit_status": 1,
-        "observed": "failure stub build HTML lacked bilibiliFetchError heading and included statistics cards (animeTotal)",
+        "observed": "Both HTTP 503 and API code -412 builds render the normal page with statistics and omit both literal error strings.",
         "capture": "receipts/captures/wp-l5-i4d-d3-red.txt",
-        "capture_sha256": "20da212bd49aa2d502f21b3a46e4dd0fbb9437d4c010f559db9d80e933061b3e"
+        "capture_sha256": "508b9178d7dbff928267f87be01cb67eca20cc95bae48a11e8fa34debdd5fd7f"
       },
       "green": {
+        "command": "node --import tsx --test tests/wp-l5-i4d-bilibili-build.test.mjs",
         "exit_status": 0,
-        "observed": "fail-http stub shows 哔哩哔哩数据加载失败 + description without 总追番; empty-ok stub shows 总追番 without error panel",
+        "observed": "Both failure builds render 哔哩哔哩数据加载失败 and 构建时无法获取追番数据，请稍后重试。 without 总追番. The success-empty build retains 总追番 with neither error string. Seven locale maps define both keys and the active zh_CN build renders its translation.",
         "capture": "receipts/captures/wp-l5-i4d-d3-green.txt",
-        "capture_sha256": "1d771acd772d2f45113fdec58294e8b70a89bbba5a7cd78585d99a1480f21b7e"
+        "capture_sha256": "404a67d75cbe6782d1af0063c6ef663cf0196eeb1420f446466861a70c2ab324"
       },
-      "negative_control": "D3 negative control: error predicate fails when error copy is absent (empty-ok stub)"
+      "negative_control": "The same error-without-statistics predicate throws against the successful empty page.",
+      "stub_mechanism": "A NODE_OPTIONS preload intercepts the Bilibili API for both request types. HTTP 503 carries code 0 to isolate status; the API failure has HTTP 200 and code -412. A fixture Vite transform sets the UID on both revisions and disables network font declarations.",
+      "locale_coverage": "Presence of nonempty translations is verified on the candidate only. The active zh_CN locale is checked in built HTML."
     },
     "D4": {
-      "tdd_classification": "DEMONSTRATED_TDD",
-      "command": "node --import ./node_modules/tsx/dist/loader.mjs --test scripts/wp-l5-i4d-lqips.test.mjs",
+      "tdd_classification": "RETROSPECTIVE_REGRESSION",
       "red": {
+        "command": "node --import tsx --test scripts/wp-l5-i4d-lqips.test.mjs",
         "exit_status": 1,
-        "observed": "replacement unchanged across runs on baseline skip logic; removal left stale key when image tree empty",
+        "observed": "Replacing the fixture image leaves ff0000ff0000ff0000 unchanged. Deleting the sole image leaves that key present.",
         "capture": "receipts/captures/wp-l5-i4d-d4-red.txt",
-        "capture_sha256": "b37ab991ab0d477a2772921cc96aeeb86f6da25b59209c0a43a6da6539c2c165"
+        "capture_sha256": "5d97db78c067760a2214790718852bf72bca11b5aaab69474d4cc22d2f0e2c57"
       },
       "green": {
+        "command": "node --import tsx --test scripts/wp-l5-i4d-lqips.test.mjs",
         "exit_status": 0,
-        "observed": "replacement differs after in-place swap; removal drops key; two unchanged runs byte-identical",
+        "observed": "Replacing the fixture image changes ff0000ff0000ff0000 to 00ff0000ff0000ff00. Deleting it removes the key. Two unchanged runs produce identical bytes.",
         "capture": "receipts/captures/wp-l5-i4d-d4-green.txt",
-        "capture_sha256": "23e2872b7878e2f063722dffbe53439de0cf4acd04816e03b5dd0cb6c98ba31b"
+        "capture_sha256": "9951b5620d15141cffd4737dee2de762c9d94e63263f3a7781abce16a1e85a17"
       },
-      "negative_control": "D4 negative control: non-identical outputs fail idempotence predicate"
+      "negative_control": "Different serialized output bytes trip the equality assertion.",
+      "idempotence_order": "NOT_VERIFIED_ORDER: the same unchanged-tree fixture already passes on the named baseline."
     }
   },
+  "superseded_attempts": [
+    {
+      "head": "d2ccecccbda58d50cb58585fe86eca87e36d43ab",
+      "base": "c8b3c13495d969da621df49d4135c0ec080cb7b3",
+      "reason": "Transport failure before push. Stale worktree ref and captures were 126 commits behind the named base."
+    },
+    {
+      "head": "aca5e5a151135abbd86fa60d276fecdbabbb46b2",
+      "base": "ce93f7085fb4fbd3dba36cf893269fee6372c7de",
+      "reason": "Aborted round-2 turn. Transport failed before push, leaving the altered frozen contract and stale captures with no PR."
+    }
+  ],
   "validation": {
-    "pnpm_type_check": { "command": "pnpm type-check", "exit_status": 0 },
-    "pnpm_test_security": { "command": "pnpm test:security", "exit_status": 0 },
-    "pnpm_lqips": { "command": "pnpm lqips", "exit_status": 0 }
+    "revision": "219f94847c160dc85dbca67f2200538abdf83270",
+    "revision_note": "Local full-site checks used a disposable snapshot of the same production source. Later commits changed D3 fixture files and applied formatting-only changes.",
+    "checks": [
+      {
+        "command": "pnpm check",
+        "exit_status": 0
+      },
+      {
+        "command": "pnpm type-check",
+        "exit_status": 0
+      },
+      {
+        "command": "pnpm check:links",
+        "exit_status": 0
+      },
+      {
+        "command": "pnpm build",
+        "exit_status": 0
+      }
+    ],
+    "lqip_output_sha256": "dcadcb355806ed9c91d38a9cf48c995cd46b32d015a49acd9e936da586dd6c93",
+    "lqip_output": "Production build output and an independent rerun of the generator each matched the tracked LQIP file byte-for-byte.",
+    "regression": {
+      "command": "node --import tsx --test scripts/wp-l5-i4{a,b,c}-*.test.mjs scripts/wp-l5-ml1-*.test.mjs scripts/security-regressions.test.mjs",
+      "exit_status": 0,
+      "passed": 72,
+      "skipped": 7,
+      "skipped_reason": "The seven ML1 packed assertions require a packed multilingual fixture."
+    },
+    "packed_fixture": {
+      "command": "bash scripts/r8-packed-test.sh",
+      "exit_status": 1,
+      "observed": "The packed consumer build stopped before assertions with Cannot compile paragraph node on both named-base and candidate production sources."
+    }
   },
-  "not_verified": [
-    "devbox-install refused at 95% root disk; used symlinked node_modules from mizuchi (matching pnpm-lock.yaml)",
-    "Full pnpm build and PR CI conclusions not observed in this session"
+  "environment": "Focused tests reused the coordinators' existing dependency tree. A separate disposable validation snapshot used a symlink mirror; pnpm build automatically reconciled its local dependency layout before running. TMPDIR, TMP and TEMP stayed in the workspace.",
+  "browser_check": {
+    "tool": "Playwright Chromium",
+    "viewports_px": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "observed": "Direct load of the HTTP failure fixture shows statistics without error copy on both baseline viewports. The candidate shows the heading and description without statistics at both sizes. Local screenshots were retained."
+  },
+  "pending_independent_verification": [
+    "GATE-L5-I4D",
+    "REV-L5-I4D"
   ]
 }

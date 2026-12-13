@@ -1,13 +1,16 @@
-✔ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (1.954195ms)
-✔ D1 negative control: Latin-1-only address still decodes (0.594584ms)
-✔ D2: fixture post with non-ASCII mailto builds through markdown processor (127.808893ms)
-✔ D2: generated inline decoder yields the original address (6.173442ms)
-ℹ tests 4
+Base: ce93f7085fb4fbd3dba36cf893269fee6372c7de
+Candidate: f83cd0fd09c6c3f8ab7536a80d8c6fa76015c123
+Command: node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs
+✔ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (1.700929ms)
+✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (2.728135ms)
+✔ D2: Astro builds a fixture post whose payload and decoder preserve UTF-8 (2718.645582ms)
+ℹ tests 3
 ℹ suites 0
-ℹ pass 4
+ℹ pass 3
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 959.188622
-EXIT:0
+ℹ duration_ms 2904.059199
+
+Shell exit status: 0
