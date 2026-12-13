@@ -87,11 +87,12 @@ test.describe("WP-L5-I4C pagefind lifecycle", () => {
 		expect(caught).toBe(true);
 	});
 
-	test("C3: failed pagefind probe leaves search UI usable", async ({
+	test("C3: failed pagefind probe ends loading with error or empty state", async ({
 		page,
 	}) => {
 		await page.route("**/pagefind/pagefind.js**", async (route) => {
 			if (route.request().method() === "HEAD") {
+				await new Promise((r) => setTimeout(r, 1500));
 				await route.fulfill({ status: 404, body: "" });
 				return;
 			}
@@ -100,33 +101,14 @@ test.describe("WP-L5-I4C pagefind lifecycle", () => {
 
 		await page.goto("/search/");
 
-		const loading = page.getByTestId("pagefind-loading");
-		if ((await loading.count()) > 0) {
-			await expect(loading).toBeHidden({ timeout: 20000 });
-		}
-		await expect(page.locator('input[type="text"]')).toBeVisible({
+		await expect(page.getByTestId("pagefind-loading")).toBeVisible({
+			timeout: 10000,
+		});
+		await expect(page.getByTestId("pagefind-loading")).toBeHidden({
 			timeout: 20000,
 		});
-		await expect(
-			page.getByText(SEARCH_PROMPT).or(page.getByTestId("pagefind-error")),
-		).toBeVisible({ timeout: 20000 });
-	});
-
-	test("C3 negative: loader error event ends wait without pagefindready", async ({
-		page,
-	}) => {
-		await blockPagefind(page);
-		await page.goto("/search/");
-		const hasLoading = (await page.getByTestId("pagefind-loading").count()) > 0;
-		if (hasLoading) {
-			await expect(page.getByTestId("pagefind-loading")).toBeVisible();
-		}
-		await page.evaluate(() => {
-			document.dispatchEvent(new CustomEvent("pagefindloaderror"));
+		await expect(page.getByTestId("pagefind-error")).toBeVisible({
+			timeout: 20000,
 		});
-		if (hasLoading) {
-			await expect(page.getByTestId("pagefind-loading")).toBeHidden();
-			await expect(page.getByTestId("pagefind-error")).toBeVisible();
-		}
 	});
 });

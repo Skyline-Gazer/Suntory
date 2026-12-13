@@ -111,16 +111,7 @@ onMount(() => {
 		document.addEventListener("pagefindloaderror", onPagefindFailure, {
 			once: true,
 		});
-		const pending = window.__loadPagefind?.();
-		if (pending && typeof pending.then === "function") {
-			void pending.then(() => {
-				if (!initialized && !pagefindFailed && window.pagefind) {
-					initialize();
-				}
-			});
-		} else if (window.pagefind) {
-			initialize();
-		}
+		window.__loadPagefind?.();
 	}
 
 	return () => {
