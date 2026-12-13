@@ -193,3 +193,118 @@ Running 1 test using 1 worker
   1 failed
     tests/wp-l5-i4c-pagefind.spec.ts:14:2 › WP-L5-I4C pagefind lifecycle › C1: /search loads pagefind.js at most once 
 EXIT:1
+=== C2 RED baseline 2026-12-13T22:38:05+08:00 ===
+[WebServer] $ astro preview --host 127.0.0.1 --port 4337
+
+Running 1 test using 1 worker
+
+(node:2436342) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/wp-l5-i4c-pagefind.spec.ts:53:2 › WP-L5-I4C pagefind lifecycle › C2: document pagefindready makes search usable; window dispatch does not (15.7s)
+
+
+  1) tests/wp-l5-i4c-pagefind.spec.ts:53:2 › WP-L5-I4C pagefind lifecycle › C2: document pagefindready makes search usable; window dispatch does not 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByText('请输入搜索关键词。')
+    Expected: hidden
+    Received: visible
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeHidden" getByText('请输入搜索关键词。') with timeout 15000ms
+      - waiting for getByText('请输入搜索关键词。')
+        33 × locator resolved to <div class="card-base p-10 text-center text-50 rounded-(--radius-large)">请输入搜索关键词。</div>
+           - unexpected value "visible"
+
+
+      60 | 			window.dispatchEvent(new Event("pagefindready"));
+      61 | 		});
+    > 62 | 		await expect(page.getByText(SEARCH_PROMPT)).toBeHidden();
+         | 		                                            ^
+      63 |
+      64 | 		await page.evaluate(() => {
+      65 | 			document.dispatchEvent(new CustomEvent("pagefindready"));
+        at /home/ian/orca/workspaces/Suntory/snaggletooth/tests/wp-l5-i4c-pagefind.spec.ts:62:47
+
+    Error Context: test-results/wp-l5-i4c-pagefind-WP-L5-I-ef3cf-le-window-dispatch-does-not/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wp-l5-i4c-pagefind-WP-L5-I-ef3cf-le-window-dispatch-does-not/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/wp-l5-i4c-pagefind-WP-L5-I-ef3cf-le-window-dispatch-does-not/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/wp-l5-i4c-pagefind.spec.ts:53:2 › WP-L5-I4C pagefind lifecycle › C2: document pagefindready makes search usable; window dispatch does not 
+EXIT:1
+=== C3 RED baseline 2026-12-13T22:38:29+08:00 ===
+[WebServer] $ astro preview --host 127.0.0.1 --port 4337
+
+Running 1 test using 1 worker
+
+(node:2436823) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/wp-l5-i4c-pagefind.spec.ts:90:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe leaves search UI usable (654ms)
+
+  1 passed (7.5s)
+EXIT:0
+=== C3 RED baseline revised 2026-12-13T22:38:45+08:00 ===
+[WebServer] $ astro preview --host 127.0.0.1 --port 4337
+
+Running 1 test using 1 worker
+
+(node:2437451) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/wp-l5-i4c-pagefind.spec.ts:90:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe leaves search UI usable (5.7s)
+
+
+  1) tests/wp-l5-i4c-pagefind.spec.ts:90:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe leaves search UI usable 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByText('请输入搜索关键词。')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" getByText('请输入搜索关键词。') with timeout 5000ms
+      - waiting for getByText('请输入搜索关键词。')
+        14 × locator resolved to <div class="card-base p-10 text-center text-50 rounded-(--radius-large)">请输入搜索关键词。</div>
+           - unexpected value "visible"
+
+
+       99 | 		await page.goto("/search/");
+      100 |
+    > 101 | 		await expect(page.getByText(SEARCH_PROMPT)).toBeHidden({
+          | 		                                            ^
+      102 | 			timeout: 5000,
+      103 | 		});
+      104 |
+        at /home/ian/orca/workspaces/Suntory/snaggletooth/tests/wp-l5-i4c-pagefind.spec.ts:101:47
+
+    Error Context: test-results/wp-l5-i4c-pagefind-WP-L5-I-4816a-obe-leaves-search-UI-usable/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wp-l5-i4c-pagefind-WP-L5-I-4816a-obe-leaves-search-UI-usable/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/wp-l5-i4c-pagefind-WP-L5-I-4816a-obe-leaves-search-UI-usable/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/wp-l5-i4c-pagefind.spec.ts:90:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe leaves search UI usable 
+EXIT:1
+=== C3 RED baseline bind 2026-12-13T22:40:05+08:00 ===
+CMD: playwright + inline assert prompt hidden after failed probe
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/wp-l5-i4c-pagefind.spec.ts:90:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe leaves search UI usable (717ms)
+
+  1 passed (7.7s)

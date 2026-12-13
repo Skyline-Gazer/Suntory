@@ -6,10 +6,10 @@
   "contract_delta_v1_1_sha256": "598a7e7febbfc0fd7ec0759d14500ce5d4451468fe71de3b5b5a5fca1e8a2a5c",
   "candidate": {
     "base": "bbebca08eee212c35130681fdeace242928e7410",
-    "head": "e82eeec94193636dac92561dd19a72be3eb7b54a",
-    "tree": "ef0ef9736d81cf8c7096ca0dc1d487ec5c8216f7",
+    "head": "481c647f5a49fd64a9fa1f6176fe552f6a41e7eb",
+    "tree": "acbae8a48a936f0fd1ac1e04ab08ee52ab20a824",
     "branch": "feat/wp-l5-i4c-client-runtime",
-    "identity_note": "Per docs/wp-l5-i4c-contract-delta-v1.1.md §3, candidate.head is the last commit that changes product or test code. Commits after that change only files under receipts/ and docs/wp-l5-i4c-contract-delta-v1.1.md until the biome/receipt follow-up lands on the branch tip."
+    "identity_note": "Per docs/wp-l5-i4c-contract-delta-v1.1.md §3, candidate.head names commit 481c647f5 (last product/test change). The commit that carries this receipt changes only files under receipts/; gate checks git diff --name-only 481c647f5 <tip> lists nothing outside receipts/."
   },
   "requirements": {
     "C1": {
