@@ -81,7 +81,7 @@ export default {
 		[
 			"build",
 			"--config",
-			path.join(root, "astro.config.mjs"),
+			path.relative(repoRoot, path.join(root, "astro.config.mjs")),
 			"--outDir",
 			outDir,
 		],
