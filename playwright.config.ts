@@ -8,6 +8,7 @@ export default defineConfig({
 	testMatch: [
 		"CodeGroupManager.spec.ts",
 		"PublicationSurfaces.spec.ts",
+		"NoindexAmendmentConformance.spec.ts",
 		"CoreJourneys.spec.ts",
 		"Accessibility.spec.ts",
 		"DisabledBurden.spec.ts",

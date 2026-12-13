@@ -180,6 +180,10 @@ jobs:
         if: matrix.node == 22
         run: pnpm exec playwright test
 
+      - name: WP-L5-R12 noindex amendment conformance (outcomes 3–6)
+        if: matrix.node == 22
+        run: pnpm exec playwright test --grep "WP-L5-R12 noindex amendment"
+
       - name: Check R8 pagination and taxonomy visibility
         if: matrix.node == 22
         run: pnpm exec playwright test -c scripts/r8-playwright.config.mjs
