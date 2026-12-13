@@ -1,13 +1,14 @@
 // WP-L5-R9 — consumer install, upgrade/rollback, and user-tree evidence helpers.
-import { createHash } from "node:crypto";
+
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
 	cpSync,
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
-	readFileSync,
 	readdirSync,
+	readFileSync,
 	rmSync,
 	statSync,
 	writeFileSync,
@@ -102,7 +103,9 @@ export function assertUserTreeUnchanged(before, after, label = "user tree") {
 }
 
 export function gitExec(repoRoot, args) {
-	return execFileSync("git", ["-C", repoRoot, ...args], { encoding: "utf8" }).trim();
+	return execFileSync("git", ["-C", repoRoot, ...args], {
+		encoding: "utf8",
+	}).trim();
 }
 
 export function packTarballAtCommit(repoRoot, commit, destDir) {
@@ -151,12 +154,17 @@ export function writeConsumerNpmrc(siteRoot) {
 
 export function scaffoldConsumerSite(siteRoot) {
 	for (const entry of readdirSync(STARTER_ROOT)) {
-		cpSync(join(STARTER_ROOT, entry), join(siteRoot, entry), { recursive: true });
+		cpSync(join(STARTER_ROOT, entry), join(siteRoot, entry), {
+			recursive: true,
+		});
 	}
 	writeConsumerNpmrc(siteRoot);
 }
 
-export function seedUserOwnedMarkers(siteRoot, marker = `wp-l5-r9-user-seed\n`) {
+export function seedUserOwnedMarkers(
+	siteRoot,
+	marker = "wp-l5-r9-user-seed\n",
+) {
 	for (const dir of [
 		"content/posts",
 		"data",
@@ -169,7 +177,10 @@ export function seedUserOwnedMarkers(siteRoot, marker = `wp-l5-r9-user-seed\n`) 
 		join(siteRoot, "content", "posts", "user-seed.md"),
 		`---\ntitle: User seed\npublished: 2026-01-01\nid: user-seed-marker\n---\n${marker}`,
 	);
-	writeFileSync(join(siteRoot, "data", "user.json"), JSON.stringify({ marker }));
+	writeFileSync(
+		join(siteRoot, "data", "user.json"),
+		JSON.stringify({ marker }),
+	);
 	writeFileSync(join(siteRoot, "public", "user-assets", "keep.txt"), marker);
 	writeFileSync(join(siteRoot, ".env.local"), `SUNTORY_USER_MARKER=${marker}`);
 	const configPath = join(siteRoot, "suntory.config.yaml");
@@ -203,7 +214,11 @@ export function installThemeTarball(siteRoot, tarballPath, packageManager) {
 	throw new Error(`unsupported package manager: ${packageManager}`);
 }
 
-export function runConsumerBuild(siteRoot, baseUrl = "/", packageManager = "npm") {
+export function runConsumerBuild(
+	siteRoot,
+	baseUrl = "/",
+	packageManager = "npm",
+) {
 	const cmd = packageManager === "pnpm" ? "pnpm" : "npm";
 	runWithRegistry(cmd, ["run", "build"], siteRoot, {
 		BASE_URL: baseUrl,
@@ -220,15 +235,15 @@ export function runWithRegistry(cmd, args, cwd, envExtra = {}) {
 }
 
 export function tarballDigest(tarballPath) {
-	return createHash("sha256")
-		.update(readFileSync(tarballPath))
-		.digest("hex");
+	return createHash("sha256").update(readFileSync(tarballPath)).digest("hex");
 }
 
 export function listTarballTopLevel(tarballPath) {
 	const lines = execFileSync("tar", ["-tzf", tarballPath], {
 		encoding: "utf8",
-	}).trim().split("\n");
+	})
+		.trim()
+		.split("\n");
 	return lines;
 }
 
@@ -261,7 +276,9 @@ export function assertNestedPackageAbsent(filePaths) {
 			line !== "package/package.json",
 	);
 	if (extras.length > 0) {
-		throw new Error(`nested package manifest(s) in tarball: ${extras.join(", ")}`);
+		throw new Error(
+			`nested package manifest(s) in tarball: ${extras.join(", ")}`,
+		);
 	}
 }
 

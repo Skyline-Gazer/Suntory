@@ -273,7 +273,9 @@ test("R9-04: content-identity exit codes 2/3/4/5 remain stable", async () => {
 	);
 	assert.equal(normalizeDeclaredId(undefined).ok, false);
 	assert.equal(
-		normalizeDeclaredId(undefined).ok ? null : normalizeDeclaredId(undefined).code,
+		normalizeDeclaredId(undefined).ok
+			? null
+			: normalizeDeclaredId(undefined).code,
 		2,
 	);
 	const colon = normalizeDeclaredId("bad:id");

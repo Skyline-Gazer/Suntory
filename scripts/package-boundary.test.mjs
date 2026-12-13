@@ -263,7 +263,7 @@ test("R9 negative: install that requires legacy peer overrides fails closed", ()
 		);
 		writeFileSync(
 			joinPath(site, ".npmrc"),
-			`registry=https://registry.npmjs.org/\nlegacy-peer-deps=false\n`,
+			"registry=https://registry.npmjs.org/\nlegacy-peer-deps=false\n",
 		);
 		const res = spawnSync("npm", ["install", "--no-fund", "--no-audit"], {
 			cwd: site,
@@ -286,68 +286,70 @@ test("R9 negative: install that requires legacy peer overrides fails closed", ()
 });
 
 for (const packageManager of ["npm", "pnpm"]) {
-	test(
-		`R9-02: clean ${packageManager} consumer install builds at / and /blog/`,
-		{ skip: !consumerE2e, timeout: 900_000 },
-		(t) => {
-			const scratch = mkdtempSync(join(scratchTmp(), `suntory-r9-${packageManager}-`));
-			const packDir = mkdtempSync(join(scratchTmp(), "suntory-r9-tgz-"));
-			t.after(() => {
-				cleanupDir(scratch);
-				cleanupDir(packDir);
-			});
-			const tarball = packTarballInRepo(repoRoot, packDir);
-			const digest = tarballDigest(tarball);
-			const site = joinPath(scratch, "site");
-			mkdirSync(site, { recursive: true });
-			scaffoldConsumerSite(site);
-			installThemeTarball(site, tarball, packageManager);
-			runConsumerBuild(site, "/", packageManager);
-			assert.ok(existsSync(joinPath(site, "dist", "index.html")));
-			runConsumerBuild(site, "/blog/", packageManager);
-			assert.ok(existsSync(joinPath(site, "dist", "index.html")));
-			const lockfile =
-				packageManager === "pnpm"
-					? joinPath(site, "pnpm-lock.yaml")
-					: joinPath(site, "package-lock.json");
-			assert.ok(existsSync(lockfile), `missing lockfile for ${packageManager}`);
-			t.diagnostic(`${packageManager} tarball sha256=${digest}`);
-		},
-	);
-}
-
-test(
-	"R9-03: upgrade and rollback preserve the user-owned tree",
-	{ skip: !consumerE2e, timeout: 1_200_000 },
-	(t) => {
-		const scratch = mkdtempSync(join(scratchTmp(), "suntory-r9-upgrade-"));
+	test(`R9-02: clean ${packageManager} consumer install builds at / and /blog/`, {
+		skip: !consumerE2e,
+		timeout: 900_000,
+	}, (t) => {
+		const scratch = mkdtempSync(
+			join(scratchTmp(), `suntory-r9-${packageManager}-`),
+		);
 		const packDir = mkdtempSync(join(scratchTmp(), "suntory-r9-tgz-"));
 		t.after(() => {
 			cleanupDir(scratch);
 			cleanupDir(packDir);
 		});
-		const priorTarball = packTarballAtCommit(repoRoot, R9_BASE_COMMIT, packDir);
-		const nextTarball = packTarballInRepo(repoRoot, packDir);
-		t.diagnostic(`prior sha256=${tarballDigest(priorTarball)}`);
-		t.diagnostic(`next sha256=${tarballDigest(nextTarball)}`);
+		const tarball = packTarballInRepo(repoRoot, packDir);
+		const digest = tarballDigest(tarball);
 		const site = joinPath(scratch, "site");
 		mkdirSync(site, { recursive: true });
 		scaffoldConsumerSite(site);
-		installThemeTarball(site, priorTarball, "npm");
-		seedUserOwnedMarkers(site);
-		const afterInstall = hashUserTree(site);
-		t.diagnostic(`user-tree after prior install aggregate=${afterInstall.aggregate}`);
-		runConsumerBuild(site, "/");
-		const afterBuild = hashUserTree(site);
-		t.diagnostic(`user-tree after prior build aggregate=${afterBuild.aggregate}`);
-		assertUserTreeUnchanged(afterInstall, afterBuild, "after prior build");
-		installThemeTarball(site, nextTarball, "npm");
-		const afterUpgrade = hashUserTree(site);
-		t.diagnostic(`user-tree after upgrade aggregate=${afterUpgrade.aggregate}`);
-		assertUserTreeUnchanged(afterInstall, afterUpgrade, "after upgrade");
-		installThemeTarball(site, priorTarball, "npm");
-		const afterRollback = hashUserTree(site);
-		t.diagnostic(`user-tree after rollback aggregate=${afterRollback.aggregate}`);
-		assertUserTreeUnchanged(afterInstall, afterRollback, "after rollback");
-	},
-);
+		installThemeTarball(site, tarball, packageManager);
+		runConsumerBuild(site, "/", packageManager);
+		assert.ok(existsSync(joinPath(site, "dist", "index.html")));
+		runConsumerBuild(site, "/blog/", packageManager);
+		assert.ok(existsSync(joinPath(site, "dist", "index.html")));
+		const lockfile =
+			packageManager === "pnpm"
+				? joinPath(site, "pnpm-lock.yaml")
+				: joinPath(site, "package-lock.json");
+		assert.ok(existsSync(lockfile), `missing lockfile for ${packageManager}`);
+		t.diagnostic(`${packageManager} tarball sha256=${digest}`);
+	});
+}
+
+test("R9-03: upgrade and rollback preserve the user-owned tree", {
+	skip: !consumerE2e,
+	timeout: 1_200_000,
+}, (t) => {
+	const scratch = mkdtempSync(join(scratchTmp(), "suntory-r9-upgrade-"));
+	const packDir = mkdtempSync(join(scratchTmp(), "suntory-r9-tgz-"));
+	t.after(() => {
+		cleanupDir(scratch);
+		cleanupDir(packDir);
+	});
+	const priorTarball = packTarballAtCommit(repoRoot, R9_BASE_COMMIT, packDir);
+	const nextTarball = packTarballInRepo(repoRoot, packDir);
+	t.diagnostic(`prior sha256=${tarballDigest(priorTarball)}`);
+	t.diagnostic(`next sha256=${tarballDigest(nextTarball)}`);
+	const site = joinPath(scratch, "site");
+	mkdirSync(site, { recursive: true });
+	scaffoldConsumerSite(site);
+	installThemeTarball(site, priorTarball, "npm");
+	seedUserOwnedMarkers(site);
+	const afterInstall = hashUserTree(site);
+	t.diagnostic(
+		`user-tree after prior install aggregate=${afterInstall.aggregate}`,
+	);
+	runConsumerBuild(site, "/");
+	const afterBuild = hashUserTree(site);
+	t.diagnostic(`user-tree after prior build aggregate=${afterBuild.aggregate}`);
+	assertUserTreeUnchanged(afterInstall, afterBuild, "after prior build");
+	installThemeTarball(site, nextTarball, "npm");
+	const afterUpgrade = hashUserTree(site);
+	t.diagnostic(`user-tree after upgrade aggregate=${afterUpgrade.aggregate}`);
+	assertUserTreeUnchanged(afterInstall, afterUpgrade, "after upgrade");
+	installThemeTarball(site, priorTarball, "npm");
+	const afterRollback = hashUserTree(site);
+	t.diagnostic(`user-tree after rollback aggregate=${afterRollback.aggregate}`);
+	assertUserTreeUnchanged(afterInstall, afterRollback, "after rollback");
+});
