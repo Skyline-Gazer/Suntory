@@ -7,8 +7,7 @@ import { test } from "node:test";
 export const F1B_LIMITATION =
 	"button branch not exercised by any built page; proven at template level only";
 
-const DROPDOWN_ITEM_ANCHOR =
-	/<a\s+([^>]*\bdropdown-item\b[^>]*)>/gi;
+const DROPDOWN_ITEM_ANCHOR = /<a\s+([^>]*\bdropdown-item\b[^>]*)>/gi;
 
 test("F1a built index.html renders dropdown children as <a href> without type", () => {
 	assert.ok(
@@ -17,7 +16,10 @@ test("F1a built index.html renders dropdown children as <a href> without type", 
 	);
 	const html = readFileSync("dist/index.html", "utf8");
 	const matches = [...html.matchAll(DROPDOWN_ITEM_ANCHOR)];
-	assert.ok(matches.length > 0, "expected at least one built dropdown-item <a>");
+	assert.ok(
+		matches.length > 0,
+		"expected at least one built dropdown-item <a>",
+	);
 	for (const [, attrs] of matches) {
 		assert.match(attrs, /href="[^"]+"/);
 		assert.doesNotMatch(attrs, /\btype=/);
@@ -32,7 +34,7 @@ test("F1a built index.html renders dropdown children as <a href> without type", 
 test("F1a negative control: home logo link is not a dropdown-item", () => {
 	const html = readFileSync("dist/index.html", "utf8");
 	const logo = html.match(/<a href="\/" class="btn-plain[^"]*navbar/);
-	assert.ok(!logo || !logo[0].includes("dropdown-item"));
+	assert.ok(!logo?.[0]?.includes("dropdown-item"));
 });
 
 test("F1b structural: Tag is button without href and sets type=button", () => {
