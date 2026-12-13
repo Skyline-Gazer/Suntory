@@ -135,7 +135,9 @@ const siteLogo = await getSiteLogo();
 // canonical：对 /archive/ 与 /search/ 剥离查询串，避免筛选视图自我 canonical 到 ?tag= 等
 const canonicalUrl = getCanonicalUrl(Astro.url);
 const alternates = await alternateLinks(canonicalUrl);
-const feedBase = feedPrefix(alternates.find((link) => link.href === canonicalUrl)?.hreflang);
+const feedBase = feedPrefix(
+	alternates.find((link) => link.href === canonicalUrl)?.hreflang,
+);
 
 // OG 图片：文章走生成图/封面，非文章页回退到站点 logo
 let ogImageUrl: string | undefined;
