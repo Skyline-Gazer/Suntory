@@ -26,14 +26,18 @@ test("M3 locale home lists isolate posts", { skip: skipPacked }, () => {
 	assert.ok(!frHome.includes('href="/blog/posts/hello/'));
 });
 
-test("M4 alternates use locale-qualified hrefs on both variants", { skip: skipPacked }, () => {
+test("M4 alternates use locale-qualified hrefs on both variants", {
+	skip: skipPacked,
+}, () => {
 	for (const [file] of [
 		["posts/hello/index.html"],
 		["fr/posts/bonjour/index.html"],
 	]) {
 		const html = read(file);
 		assert.ok(
-			html.includes('hreflang="en" href="https://example.test/blog/posts/hello/"'),
+			html.includes(
+				'hreflang="en" href="https://example.test/blog/posts/hello/"',
+			),
 		);
 		assert.ok(
 			html.includes(
@@ -44,24 +48,27 @@ test("M4 alternates use locale-qualified hrefs on both variants", { skip: skipPa
 	}
 });
 
-test("M5 locale feed entry URLs match HTML canonical", { skip: skipPacked }, () => {
-	const canonical =
-		"https://example.test/blog/fr/posts/bonjour/";
+test("M5 locale feed entry URLs match HTML canonical", {
+	skip: skipPacked,
+}, () => {
+	const canonical = "https://example.test/blog/fr/posts/bonjour/";
 	const html = read("fr/posts/bonjour/index.html");
-	const pageCanonical = html.match(
-		/<link rel="canonical" href="([^"]+)"/,
-	)?.[1];
+	const pageCanonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 	assert.equal(pageCanonical, canonical);
 	assert.ok(read("fr/rss.xml").includes(canonical));
 	assert.ok(read("fr/atom.xml").includes(`href="${canonical}"`));
 	assert.ok(read("fr/llms.txt").includes(canonical));
 });
 
-test("M6 sitemap lists both locale URLs with hreflang alternates", { skip: skipPacked }, () => {
+test("M6 sitemap lists both locale URLs with hreflang alternates", {
+	skip: skipPacked,
+}, () => {
 	const sitemap = read("sitemap-0.xml");
 	const helloEntry = sitemap
 		.match(/<url>[\s\S]*?<\/url>/g)
-		?.find((entry) => entry.includes("<loc>https://example.test/blog/posts/hello/</loc>"));
+		?.find((entry) =>
+			entry.includes("<loc>https://example.test/blog/posts/hello/</loc>"),
+		);
 	const bonjourEntry = sitemap
 		.match(/<url>[\s\S]*?<\/url>/g)
 		?.find((entry) =>
@@ -75,11 +82,15 @@ test("M6 sitemap lists both locale URLs with hreflang alternates", { skip: skipP
 	}
 });
 
-test("M7 non-default post absent from unprefixed route (negative)", { skip: skipPacked }, () => {
+test("M7 non-default post absent from unprefixed route (negative)", {
+	skip: skipPacked,
+}, () => {
 	assert.ok(!existsSync(join(dir, "posts/bonjour/index.html")));
 });
 
-test("M9 visibility cases per locale in packed dist", { skip: skipPacked }, () => {
+test("M9 visibility cases per locale in packed dist", {
+	skip: skipPacked,
+}, () => {
 	const flags = ["draft", "unlisted", "noindex", "future-post"];
 	for (const flag of flags) {
 		const enRouted = flag !== "draft";

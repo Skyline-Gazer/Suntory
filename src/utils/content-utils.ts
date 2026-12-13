@@ -1,12 +1,12 @@
-import type { GetStaticPaths, GetStaticPathsResult } from "astro";
 import { type CollectionEntry, getCollection } from "astro:content";
 // @ts-expect-error Virtual module injected by suntoryTheme at config time.
 import projection from "suntory-theme:public";
-import type { PublicProjection } from "@/integration/public-projection";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl, removeFileExtension } from "@utils/url-utils";
+import type { GetStaticPaths, GetStaticPathsResult } from "astro";
 import { siteConfig } from "@/config";
+import type { PublicProjection } from "@/integration/public-projection";
 import {
 	ContentIdentityError,
 	canonicalLocale,

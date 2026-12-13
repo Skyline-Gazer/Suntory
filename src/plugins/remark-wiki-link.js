@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { slug } from "github-slugger";
 import matter from "gray-matter";
+import { siteConfig } from "../config/siteConfig.ts";
 import {
 	hasLegacyProtectedFrontmatter,
 	isLoadedPostFileName,
@@ -15,8 +16,7 @@ import {
 } from "../lib/content-loader";
 import { isPostRoutable } from "../lib/post-visibility";
 import { getApiUrlList, processCoverImageSync } from "../utils/image-utils";
-import { siteConfig } from "../config/siteConfig.ts";
-import { getPostUrl, joinUrl } from "../utils/url-utils";
+import { getPostUrl } from "../utils/url-utils";
 
 const POSTS_DIR = fileURLToPath(new URL("../content/posts/", import.meta.url));
 const MARKDOWN_EXTENSION = /\.(?:md|mdx)$/i;
@@ -482,10 +482,7 @@ function createWikiLinkCard(parsed, context) {
 		"a",
 		{
 			class: "card-wiki-link no-styling",
-			href: createPostUrl(
-				meta ? toPostId(meta, postsDir) : resolvedPath,
-				meta,
-			),
+			href: createPostUrl(meta ? toPostId(meta, postsDir) : resolvedPath, meta),
 		},
 		children,
 	);

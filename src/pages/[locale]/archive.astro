@@ -1,13 +1,13 @@
 ---
 import ArchivePanel from "@components/controls/ArchivePanel.astro";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
 import {
 	localeStaticPaths,
 	resolveServedLocale,
 	siteLocales,
 } from "@/utils/content-utils";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
 
 export const getStaticPaths = localeStaticPaths;
 

@@ -8,11 +8,7 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import "@/styles/banner-post.css";
-import { postLocaleOf, siteLocales } from "@/utils/content-utils";
-import {
-	getRelatedPosts,
-	getSeriesPosts,
-} from "@utils/content-utils";
+import { getRelatedPosts, getSeriesPosts } from "@utils/content-utils";
 import {
 	getCategoryUrl,
 	getFileDirFromPath,
@@ -34,6 +30,7 @@ import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { sponsorConfig } from "@/config/sponsorConfig";
 import { isPublishedAsOfBuild } from "@/lib/post-visibility";
+import { postLocaleOf, siteLocales } from "@/utils/content-utils";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 import { getApiUrlList, processCoverImageSync } from "@/utils/image-utils";
 import {
@@ -48,6 +45,7 @@ import {
 	serializeJsonLd,
 	toAbsoluteUrl,
 } from "@/utils/schema-utils";
+
 const { default: defaultLocale } = siteLocales();
 
 const showSponsorButton =
@@ -144,8 +142,10 @@ const breadcrumbItems = [
 	{
 		name: i18n(I18nKey.home),
 		url:
-			toAbsoluteUrl(getSitePath("/", pageLocale, defaultLocale), siteConfig.site_url) ??
-			siteConfig.site_url,
+			toAbsoluteUrl(
+				getSitePath("/", pageLocale, defaultLocale),
+				siteConfig.site_url,
+			) ?? siteConfig.site_url,
 	},
 ];
 if (entry.data.category) {

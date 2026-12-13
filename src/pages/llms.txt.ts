@@ -1,10 +1,10 @@
+// @ts-expect-error Virtual module injected by suntoryTheme at config time.
+import projection from "suntory-theme:public";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getExportPosts } from "@utils/llms-exports";
 import { getPostUrl, url } from "@utils/url-utils";
 import type { APIRoute } from "astro";
-// @ts-expect-error Virtual module injected by suntoryTheme at config time.
-import projection from "suntory-theme:public";
 import { siteConfig } from "@/config";
 import type { PublicProjection } from "@/integration/public-projection";
 import { canonicalPostLocale } from "@/utils/content-utils";
@@ -107,10 +107,8 @@ export const GET: APIRoute = async ({ site, params }) => {
 	lines.push("", "## Recent Posts");
 	for (const post of posts) {
 		const postLocale = canonicalPostLocale(post, locales.default);
-		const link = new URL(
-			getPostUrl(post.id, postLocale, locales.default),
-			base,
-		).href;
+		const link = new URL(getPostUrl(post.id, postLocale, locales.default), base)
+			.href;
 		const desc = post.data.description || "";
 		lines.push(
 			desc

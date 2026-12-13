@@ -86,10 +86,8 @@ function translationIndex(
 			hreflang,
 			post.filePath ?? post.id,
 		);
-		const href = new URL(
-			getPostUrl(post.id, hreflang, locales.default),
-			origin,
-		).href;
+		const href = new URL(getPostUrl(post.id, hreflang, locales.default), origin)
+			.href;
 		const group = groups.get(decoded) ?? [];
 		group.push({ hreflang, href });
 		groups.set(decoded, group);
@@ -270,11 +268,7 @@ export async function renderFeedEntries(
 	const container = await AstroContainer.create({ renderers });
 	const entries: FeedEntry[] = [];
 	for (const post of posts) {
-		const link = getPostUrl(
-			post.id,
-			localeOf(post),
-			locales.default,
-		);
+		const link = getPostUrl(post.id, localeOf(post), locales.default);
 		// E-R2-002 v1.1: the feed gate in content-utils has already validated
 		// declaredId/locale and asserted per-locale uniqueness for every post
 		// passed here; the URN map is mandatory for feed emission.

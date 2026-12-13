@@ -74,8 +74,7 @@ export function getSitePath(
 	locale: string,
 	defaultLocale: string,
 ): string {
-	const normalized =
-		pathname.startsWith("/") ? pathname : `/${pathname}`;
+	const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
 	const withTrailing = normalized.endsWith("/") ? normalized : `${normalized}/`;
 	const prefix = localePathPrefix(locale, defaultLocale);
 	return url(`${prefix}${withTrailing === "/" ? "/" : withTrailing}`);

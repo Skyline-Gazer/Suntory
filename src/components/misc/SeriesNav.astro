@@ -14,8 +14,12 @@ interface Props {
 }
 
 const { default: defaultLocale } = siteLocales();
-const { seriesName, posts, currentPostId, locale = defaultLocale } =
-	Astro.props;
+const {
+	seriesName,
+	posts,
+	currentPostId,
+	locale = defaultLocale,
+} = Astro.props;
 ---
 
 {

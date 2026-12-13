@@ -1,7 +1,7 @@
-import { postLocaleOf, siteLocales } from "@/utils/content-utils";
 import { getExportPosts } from "@utils/llms-exports";
 import { getPostUrl, removeFileExtension } from "@utils/url-utils";
 import type { APIRoute, GetStaticPaths } from "astro";
+import { postLocaleOf, siteLocales } from "@/utils/content-utils";
 
 export const prerender = true;
 

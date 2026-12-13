@@ -1,9 +1,9 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { siteLocales } from "@/utils/content-utils";
 import { getPostUrl } from "@utils/url-utils";
 import PostCard from "@/components/layout/PostCard.astro";
 import { siteConfig } from "@/config";
+import { siteLocales } from "@/utils/content-utils";
 
 const { default: defaultLocale } = siteLocales();
 const { page, locale = defaultLocale } = Astro.props as {
