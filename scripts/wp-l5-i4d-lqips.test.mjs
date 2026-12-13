@@ -1,6 +1,12 @@
 // WP-L5-I4D D4: LQIP map reflects current images (replacement, removal, idempotence)
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
@@ -8,7 +14,13 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const generator = path.join(repoRoot, "scripts", "generate-lqips.ts");
-const tsxLoader = path.join(repoRoot, "node_modules", "tsx", "dist", "loader.mjs");
+const tsxLoader = path.join(
+	repoRoot,
+	"node_modules",
+	"tsx",
+	"dist",
+	"loader.mjs",
+);
 
 // 1×1 red PNG
 const RED_PNG = Buffer.from(
@@ -23,19 +35,15 @@ const BLUE_PNG = Buffer.from(
 
 function runGenerate(fixtureRoot, outputRel) {
 	const outputFile = path.join(fixtureRoot, outputRel);
-	const res = spawnSync(
-		process.execPath,
-		["--import", tsxLoader, generator],
-		{
-			cwd: fixtureRoot,
-			env: {
-				...process.env,
-				LQIP_PROJECT_ROOT: fixtureRoot,
-				LQIP_OUTPUT_FILE: outputFile,
-			},
-			encoding: "utf-8",
+	const res = spawnSync(process.execPath, ["--import", tsxLoader, generator], {
+		cwd: fixtureRoot,
+		env: {
+			...process.env,
+			LQIP_PROJECT_ROOT: fixtureRoot,
+			LQIP_OUTPUT_FILE: outputFile,
 		},
-	);
+		encoding: "utf-8",
+	});
 	assert.equal(
 		res.status,
 		0,
@@ -50,7 +58,7 @@ function makeFixtureTree() {
 	const imagePath = path.join(root, "public", "images", "tile.png");
 	mkdirSync(path.dirname(imagePath), { recursive: true });
 	writeFileSync(imagePath, RED_PNG);
-	return { root, imagePath, outputRel: "lqips-out.json" };
+	return { root, imagePath, outputRel: "src/constants/lqips.json" };
 }
 
 test("D4 replacement: in-place image swap changes placeholder value", () => {
