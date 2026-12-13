@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { canonicalLocale } from "../src/lib/content-identity.ts";
 import { getPostUrl } from "../src/utils/url-utils.ts";
 
