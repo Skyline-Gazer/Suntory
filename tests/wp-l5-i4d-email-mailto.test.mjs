@@ -56,6 +56,14 @@ test("D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT", () => {
 	assert.equal(href, `mailto:${utf8Address}`);
 });
 
+test("D1: leading U+FEFF survives the mailto decoder", () => {
+	const address = "\uFEFFdesk@example.com";
+	assert.equal(
+		executeOnclick(MAILTO_ONCLICK_SCRIPT, encodeMailto(address)),
+		`mailto:${address}`,
+	);
+});
+
 test("D1: ASCII remains intact and a wrong mailbox fails the equality predicate", () => {
 	const ascii = "user@example.com";
 	const href = executeOnclick(MAILTO_ONCLICK_SCRIPT, encodeMailto(ascii));
@@ -113,8 +121,8 @@ ${result.stderr}`,
 	];
 	assert.equal(
 		anchors.length,
-		2,
-		"built page must contain both protected anchors",
+		3,
+		"built page must contain all protected anchors",
 	);
 	const [, encoded, onclick] = anchors[0];
 	const script = htmlAttrToJs(onclick);
@@ -136,6 +144,11 @@ ${result.stderr}`,
 	const fields = new URL(escapedHref).searchParams;
 	assert.equal(fields.get("subject"), "Sales & Support");
 	assert.equal(fields.get("body"), "Hello\r\nThanks");
+	const [, leadingEncoded, leadingOnclick] = anchors[2];
+	assert.equal(
+		executeOnclick(htmlAttrToJs(leadingOnclick), leadingEncoded),
+		"mailto:\uFEFFdesk@example.com",
+	);
 	assert.ok(
 		!html.includes(utf8Address),
 		"the unencoded address must stay out of HTML",

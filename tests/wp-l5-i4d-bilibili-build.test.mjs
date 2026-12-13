@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
+	copyFileSync,
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
@@ -11,7 +12,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import Key from "../src/i18n/i18nKey.ts";
 import { en } from "../src/i18n/languages/en.ts";
 import { es } from "../src/i18n/languages/es.ts";
@@ -41,6 +42,8 @@ function buildBilibiliPage(stubMode, context) {
 	const root = mkdtempSync(path.join(scratch, "bilibili-build-"));
 	context.after(() => rmSync(root, { recursive: true, force: true }));
 	const outDir = path.join(root, "dist");
+	const spacedPreload = path.join(root, "fetch stub.mjs");
+	copyFileSync(preload, spacedPreload);
 	writeFileSync(
 		path.join(root, "astro.config.mjs"),
 		`import config from "../../astro.config.mjs";
@@ -76,7 +79,7 @@ export default {
 		PUBLIC_PAGES_BILIBILI: "true",
 		PUBLIC_SITE_LANG: "zh_CN",
 		WP_L5_I4D_BILIBILI_STUB: stubMode,
-		NODE_OPTIONS: `--import ${preload}`,
+		NODE_OPTIONS: `--import ${pathToFileURL(spacedPreload).href}`,
 	};
 	const result = spawnSync(
 		path.join(repoRoot, "node_modules", ".bin", "astro"),

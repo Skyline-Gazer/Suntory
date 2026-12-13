@@ -47,7 +47,7 @@ export default function rehypeEmailProtection(options = {}) {
       `;
 		}
 		return `
-      const decodedEmail = new TextDecoder().decode(
+      const decodedEmail = new TextDecoder('utf-8', { ignoreBOM: true }).decode(
         Uint8Array.from(atob(encodedEmail), (c) => c.charCodeAt(0)),
       );
     `;

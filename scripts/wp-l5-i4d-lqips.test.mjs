@@ -33,9 +33,11 @@ const GREEN_PNG = Buffer.from(
 	"base64",
 );
 
-function runGenerate(fixtureRoot, outputRel) {
+function runGenerate(fixtureRoot, outputRel, preload) {
 	const outputFile = path.join(fixtureRoot, outputRel);
-	const res = spawnSync(process.execPath, ["--import", tsxLoader, generator], {
+	const args = ["--import", tsxLoader];
+	if (preload) args.push("--import", preload);
+	const res = spawnSync(process.execPath, [...args, generator], {
 		cwd: fixtureRoot,
 		encoding: "utf-8",
 	});
@@ -90,19 +92,42 @@ test("D4 removal: deleted image drops its key", () => {
 	}
 });
 
+function assertIdempotent(root, outputRel, preload) {
+	const first = runGenerate(root, outputRel, preload);
+	const second = runGenerate(root, outputRel, preload);
+	assert.equal(
+		first,
+		second,
+		"successive generator outputs must match byte-for-byte",
+	);
+}
+
 test("D4 idempotence: consecutive runs over unchanged tree are byte-identical", () => {
 	const { root, outputRel } = makeFixtureTree();
 	try {
-		const run1 = runGenerate(root, outputRel);
-		const run2 = runGenerate(root, outputRel);
-		assert.equal(run1, run2);
+		assertIdempotent(root, outputRel);
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}
 });
 
-test("D4 negative control: non-identical outputs fail idempotence predicate", () => {
-	const a = '{"public:images/tile.png":"abc"}\n';
-	const b = '{"public:images/tile.png":"xyz"}\n';
-	assert.throws(() => assert.equal(a, b));
+test("D4 negative control: unstable generator output fails the idempotence predicate", (context) => {
+	const { root, outputRel } = makeFixtureTree();
+	context.after(() => rmSync(root, { recursive: true, force: true }));
+	const preload = path.join(root, "unstable-output.mjs");
+	writeFileSync(
+		preload,
+		`import fs from "node:fs/promises";
+const writeFile = fs.writeFile;
+fs.writeFile = async (file, bytes, ...options) => {
+	const previous = await fs.readFile(file, "utf8").catch(() => "");
+	const suffix = previous.endsWith("\\n") ? "" : "\\n";
+	return writeFile(file, bytes + suffix, ...options);
+};
+`,
+	);
+	assert.throws(() => assertIdempotent(root, outputRel, preload), {
+		code: "ERR_ASSERTION",
+		message: /successive generator outputs must match byte-for-byte/,
+	});
 });
