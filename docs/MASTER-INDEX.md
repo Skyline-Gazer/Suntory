@@ -148,6 +148,32 @@ Both integrated deltas remained byte-identical to their archived copies. Contrac
 
 There was no merge to `main`, npm publication, version bump, deployment or change to another repository. Stage-2 remains **LOCKED**. Firefly-Docs remains a separate outstanding follow-up. OFF-06 remains separate and unaffected.
 
+## Pre-Alpha integration round (2026-12-14)
+
+The Owner-authorized round integrated R7, R8, R12, R9, ML1 and the four Issue #4 work packages on `dev`. PR #131's post-merge Node.js 22 build failure was remediated by PR #133. The checks on the final merge (#140) completed successfully. Stage-2 remains **LOCKED**.
+
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4a-contract-delta-v1.1.md` (SHA-256 `b6d209658aeb8ccdd891f50df5eb8b32f049c748713dea86d67304b265ec7e57`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4a-contract.md` (SHA-256 `66105a5a69afe88fbea9189b9dcb5cd4b939c929dc5363893893f335ba450694`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4b-contract-delta-v1.1.md` (SHA-256 `366797a437a592141376e25e444d30e23e58e0f620026a1eed3b7371ee6f73ac`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4b-contract-delta-v1.2.md` (SHA-256 `01614dcbf554b9495cedf6a3e643109ed73b666a16f5777042f3a7165e4d05e8`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4b-contract-delta-v1.3.md` (SHA-256 `11d7dcc71daac51b774df0b1a769b7dfc1bb71010934fe56737fbed9faa44f0c`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4b-contract.md` (SHA-256 `9d997bf385ecef6e8e6ffd743247f55c420c8f782f9fb632a7746bfca568fede`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4c-contract-delta-v1.1.md` (SHA-256 `598a7e7febbfc0fd7ec0759d14500ce5d4451468fe71de3b5b5a5fca1e8a2a5c`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4c-contract-delta-v1.2.md` (SHA-256 `24871576af0fec62601acb4e40f1a8aaf7ee87c90f30e9ad2063a7fa21ffa8e3`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4c-contract-delta-v1.3.md` (SHA-256 `b15889505f17f9d3ca93129ca32e9c9052103106675a59603c04dc086dd8e34e`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4c-contract.md` (SHA-256 `21cd65142f72038d883d50dd0a75c9d87b670f9486e65c993041234fb3e7655c`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4d-contract-delta-v1.1.md` (SHA-256 `e2f008a519ce439cab95f727d3765f5cd01f51873e87b54f26c6fc2944d65864`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/contracts/wp-l5-i4d-contract.md` (SHA-256 `a24325622153c6235fd420f701c6407918273692cb3bdf5c00ab07c7437f6ef7`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/integration/wp-l5-integration-record-2026-12-14.md` (SHA-256 `493b371a48137623da45057e647374e2cb38d28fe911ff6651d0d1f88b0067ac`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/owner/owner-decision-pre-alpha-integration-2026-12-13.md` (SHA-256 `399768354009f5de949dd543a377f40894447034b8fab2cbbb469bfe18524b25`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/reports/consolidated-pre-alpha-2026-12-13.md` (SHA-256 `ba0ae5ec7cbba71756f015e40a10c5400c12e03db6f1c0dba540d4e7faedd3db`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/reports/consolidated-pre-alpha-2026-12-14.md` (SHA-256 `054047ac2a20024b185b326b143d9f1d5f1abbe4d010168258825791c1e27773`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/reports/gate-l5-i4d-2026-12-14.md` (SHA-256 `f1d13455ffd413bf14265fe5dd5afb65a6c5ff2cb7c1685b38c067824d7ee70f`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/reports/issue4-equivalence-2026-12-13.md` (SHA-256 `f95d29cf0a698048e7b2dd290b53c942dea9b9fd8aa0e0ce688a61c030cc329c`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/reports/r9-readjudication-digest-reconciliation-2026-12-13.md` (SHA-256 `10760631da50d9657ce7eb6cc5b87a30e4cc6685842beb99ea4b4efa34f55ae8`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/reports/rev-l5-i4d-2026-12-14.md` (SHA-256 `9eb92e0c6dbdb548f7203a9c849a37583bca6820188149902e703673571bad52`)
+- `6d7aa7189c825b3c02e96b2af95d6822a5a7f3f4:docs/audit/wp-l5-pre-alpha-2026-12/reports/shared-node-modules-relink-2026-12-14.txt` (SHA-256 `1a21a1d45f671eee9e2ad0c70e9fc1e37451dde2534f162ab0e92e2a14d46057`)
+
 ## Archived file catalog
 
 `docs/_meta/manifest.json` → `file_catalog` lists all archived `docs/**` paths with introducing commit SHA and `sha256` digest. After `python3 docs/_meta/tools/verify_index.py`, use the printed catalog count (must match `len(manifest["file_catalog"])`). Roadmap: [`docs/ROADMAP.md`](ROADMAP.md).
