@@ -6,8 +6,8 @@ import { test } from "node:test";
 const dir = process.env.ML1_PACKED_DIST ?? process.env.R8_PACKED_DIST;
 const skipPacked = !dir;
 const base = "https://example.test/blog/";
-const defaultLocale = "en";
-const locales = ["en", "fr", "ja"];
+const _defaultLocale = "en";
+const _locales = ["en", "fr", "ja"];
 const read = (name) => readFileSync(join(dir, name), "utf8");
 
 test("M1 default-locale and prefixed post paths", { skip: skipPacked }, () => {

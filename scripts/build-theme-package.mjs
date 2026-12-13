@@ -92,11 +92,11 @@ const { suntoryConfigSchema } = await import(
 );
 writeFileSync(
 	join(schemaDir, "suntory-config.schema.json"),
-	JSON.stringify(
+	`${JSON.stringify(
 		z.toJSONSchema(suntoryConfigSchema, { io: "input" }),
 		null,
 		2,
-	) + "\n",
+	)}\n`,
 );
 
 for (const [source, output] of [
