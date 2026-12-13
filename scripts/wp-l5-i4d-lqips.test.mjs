@@ -1,5 +1,6 @@
 // WP-L5-I4D D4: LQIP map reflects current images (replacement, removal, idempotence)
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import {
 	mkdirSync,
 	mkdtempSync,
@@ -8,7 +9,6 @@ import {
 	writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -27,8 +27,8 @@ const RED_PNG = Buffer.from(
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
 	"base64",
 );
-// 1×1 blue PNG
-const BLUE_PNG = Buffer.from(
+// 1×1 green PNG
+const GREEN_PNG = Buffer.from(
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
 	"base64",
 );
@@ -68,7 +68,7 @@ test("D4 replacement: in-place image swap changes placeholder value", (context) 
 		const firstMap = JSON.parse(first);
 		const key = "public:images/tile.png";
 		assert.ok(firstMap[key], "fixture image must produce an entry");
-		writeFileSync(imagePath, BLUE_PNG);
+		writeFileSync(imagePath, GREEN_PNG);
 		const second = runGenerate(root, outputRel);
 		const secondMap = JSON.parse(second);
 		context.diagnostic(`${key}: ${firstMap[key]} → ${secondMap[key]}`);

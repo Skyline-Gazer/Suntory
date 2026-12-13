@@ -101,9 +101,7 @@ export async function generateLqips(
 
 	let existing: LqipMap = {};
 	try {
-		existing = JSON.parse(
-			await fs.readFile(outputFile, "utf-8"),
-		) as LqipMap;
+		existing = JSON.parse(await fs.readFile(outputFile, "utf-8")) as LqipMap;
 	} catch {
 		// 首次生成或旧文件损坏时从空表开始
 	}

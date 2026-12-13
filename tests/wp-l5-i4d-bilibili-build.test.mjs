@@ -12,14 +12,14 @@ import {
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import Key from "../src/i18n/i18nKey.ts";
 import { en } from "../src/i18n/languages/en.ts";
 import { es } from "../src/i18n/languages/es.ts";
 import { ja } from "../src/i18n/languages/ja.ts";
 import { ko } from "../src/i18n/languages/ko.ts";
 import { ru } from "../src/i18n/languages/ru.ts";
-import { zh_TW } from "../src/i18n/languages/zh_TW.ts";
 import { zh_CN } from "../src/i18n/languages/zh_CN.ts";
-import Key from "../src/i18n/i18nKey.ts";
+import { zh_TW } from "../src/i18n/languages/zh_TW.ts";
 
 const repoRoot = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const preload = path.join(
