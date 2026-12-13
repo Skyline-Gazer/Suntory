@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import DropdownItem from "@/components/common/DropdownItem.astro";
 import DropdownPanel from "@/components/common/DropdownPanel.astro";
 import type { NavBarLink } from "@/types/config";
+import { resolveNavIcon } from "@/utils/nav-icon-utils";
 import { url } from "@/utils/url-utils";
 
 interface Props {
@@ -20,6 +21,7 @@ if (!link) {
 const processedLink = link;
 
 const hasChildren = processedLink.children && processedLink.children.length > 0;
+const linkIcon = resolveNavIcon(processedLink.icon, processedLink.iconurl);
 ---
 
 <div class:list={["dropdown-container", className]} data-dropdown>
@@ -31,27 +33,40 @@ const hasChildren = processedLink.children && processedLink.children.length > 0;
 			data-dropdown-trigger
 		>
 			<div class="flex items-center gap-1.5">
-				{processedLink.icon && <Icon name={processedLink.icon} class="text-[1.1rem] mr-1.5 navbar-icon" />}
+				{linkIcon.kind === "url" && (
+					<img src={linkIcon.src} alt="" class="text-[1.1rem] mr-1.5 navbar-icon w-[1.1rem] h-[1.1rem]" />
+				)}
+				{linkIcon.kind === "iconify" && (
+					<Icon name={linkIcon.name} class="text-[1.1rem] mr-1.5 navbar-icon" />
+				)}
 				{processedLink.name}
 			</div>
 			<Icon name="material-symbols:keyboard-arrow-down-rounded" class="text-[1.2rem] transition-transform duration-200 dropdown-arrow absolute right-2.5 top-1/2 -translate-y-1/2" />
 		</button>
 		<div class="dropdown-menu" data-dropdown-menu>
 			<DropdownPanel class="dropdown-content">
-				{processedLink.children?.map((child, index) => (
+				{processedLink.children?.map((child, index) => {
+					const childIcon = resolveNavIcon(child.icon, child.iconurl);
+					return (
 					<DropdownItem
 						href={child.external ? child.url : url(child.url)}
 						target={child.external ? "_blank" : undefined}
 						isLast={index === (processedLink.children?.length || 0) - 1}
 						class="dropdown-item focus-ring-inset h-10"
 					>
-						{child.icon && <Icon name={child.icon} class="text-[1.25rem] mr-3 navbar-icon" />}
+						{childIcon.kind === "url" && (
+							<img src={childIcon.src} alt="" class="text-[1.25rem] mr-3 navbar-icon w-[1.25rem] h-[1.25rem]" />
+						)}
+						{childIcon.kind === "iconify" && (
+							<Icon name={childIcon.name} class="text-[1.25rem] mr-3 navbar-icon" />
+						)}
 						<span>{child.name}</span>
 						{child.external && (
 							<Icon name="fa7-solid:arrow-up-right-from-square" class="text-[0.75rem] text-black/25 dark:text-white/25 ml-auto" />
 						)}
 					</DropdownItem>
-				))}
+					);
+				})}
 			</DropdownPanel>
 		</div>
 	) : (
@@ -62,7 +77,12 @@ const hasChildren = processedLink.children && processedLink.children.length > 0;
 			class="btn-plain scale-animation rounded-lg h-10 font-bold px-4 active:scale-95"
 		>
 			<div class="flex items-center gap-1.5">
-				{processedLink.icon && <Icon name={processedLink.icon} class="text-[1.1rem] mr-1.5 navbar-icon" />}
+				{linkIcon.kind === "url" && (
+					<img src={linkIcon.src} alt="" class="text-[1.1rem] mr-1.5 navbar-icon w-[1.1rem] h-[1.1rem]" />
+				)}
+				{linkIcon.kind === "iconify" && (
+					<Icon name={linkIcon.name} class="text-[1.1rem] mr-1.5 navbar-icon" />
+				)}
 				{processedLink.name}
 				{processedLink.external && <Icon name="fa7-solid:arrow-up-right-from-square" class="text-[0.875rem] transition -translate-y-px ml-1 text-black/20 dark:text-white/20" />}
 			</div>
@@ -78,12 +98,12 @@ const hasChildren = processedLink.children && processedLink.children.length > 0;
 	}
 
 	.dropdown-menu {
-		@apply absolute top-full left-0 pt-2 pointer-events-none z-50;
+		@apply absolute top-full left-0 pt-2 pointer-events-none z-50 invisible;
 	}
 
 	.dropdown-container:hover .dropdown-menu,
-	.dropdown-container:focus-within .dropdown-menu {
-		@apply pointer-events-auto;
+	.dropdown-container:has([aria-expanded="true"]) .dropdown-menu {
+		@apply pointer-events-auto visible;
 	}
 
 	.dropdown-container:hover .dropdown-arrow,
@@ -91,11 +111,48 @@ const hasChildren = processedLink.children && processedLink.children.length > 0;
 		@apply rotate-180;
 	}
 
+	.dropdown-content {
+		@apply bg-(--card-bg) rounded-(--radius-large) shadow-xl border border-black/5 dark:border-white/10 py-2 min-w-48
+		opacity-0 translate-y-[-8px] transition-[opacity,translate,background-color,border-color] duration-200 ease-out;
+	}
+
+	.dropdown-container:hover .dropdown-content,
+	.dropdown-container:focus-within .dropdown-content,
+	.dropdown-container:has([aria-expanded="true"]) .dropdown-content {
+		@apply opacity-100 translate-y-0;
+	}
+
+	.dropdown-item {
+		@apply flex items-center justify-between px-4 py-2.5 hover:text-(--primary) hover:bg-(--btn-plain-bg-hover) transition-colors duration-150 font-medium;
+		color: rgba(0, 0, 0, 0.75);
+	}
+	:is(.dark, .dark *) .dropdown-item,
+	.dark .dropdown-item {
+		color: rgba(255, 255, 255, 0.75);
+	}
+	:is(.dark, .dark *) .dropdown-item:hover,
+	.dark .dropdown-item:hover {
+		color: var(--primary);
+	}
+
+	.dropdown-item:first-child {
+		@apply rounded-t-[calc(var(--radius-large)-0.5rem)];
+	}
+
+	.dropdown-item:last-child {
+		@apply rounded-b-[calc(var(--radius-large)-0.5rem)];
+	}
+
 	/* 移动端隐藏下拉菜单 */
 	@media (max-width: 768px) {
 		.dropdown-container {
 			@apply hidden;
 		}
+	}
+
+	/* 无障碍支持 */
+	.dropdown-container:has([aria-expanded="true"]) .dropdown-menu {
+		@apply pointer-events-auto;
 	}
 </style>
 
@@ -143,6 +200,13 @@ const hasChildren = processedLink.children && processedLink.children.length > 0;
 						trigger.focus();
 					}
 				});
+			});
+
+			dropdown.addEventListener("focusout", function (e: Event) {
+				const next = (e as FocusEvent).relatedTarget as Node | null;
+				if (!next || !dropdown.contains(next)) {
+					closeDropdown(dropdown, trigger, menu);
+				}
 			});
 		});
 		
