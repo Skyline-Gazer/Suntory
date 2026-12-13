@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const dir = process.env.R8_PACKED_DIST ?? "dist";
-const packed = dir !== "dist";
+const packed = Boolean(process.env.R8_PACKED_DIST);
 const base = packed
 	? "https://example.test/blog/"
 	: `https://firefly.cuteleaf.cn${process.env.BASE_URL || "/"}`;
@@ -56,6 +56,10 @@ test("R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translation
 		const html = read(`posts/${slug}/index.html`);
 		const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
 		checkCanonical(canonical, slug);
+		for (const ext of ["rss", "atom"]) {
+			const href = `${base}${locale === defaultLocale ? "" : locale + "/"}${ext}.xml`;
+			assert.ok(html.includes(`href="${href}"`), href);
+		}
 		assert.throws(
 			() => checkCanonical(`${base}blog/posts/${slug}/`, slug),
 			assert.AssertionError,

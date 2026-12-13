@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import sitemap from "@astrojs/sitemap";
 import { parseFrontmatter } from "astro/markdown";
+import { fromHtml } from "hast-util-from-html";
 import { siteConfig } from "../config";
 import {
 	isLoadedPostFileName,
@@ -99,7 +100,32 @@ export function isSitemapHiddenPost(postsDir, basePath, pathname) {
 /** @param {string} postsDir @param {string} basePath */
 export function themeSitemap(postsDir, basePath) {
 	const hiddenSitemapSlugs = scanHiddenSlugs(postsDir);
-	return sitemap({
+	let output;
+	const integration = sitemap({
+		// Consume Layout's emitted alternates, including declaredId translations
+		// with unrelated slugs. No second grouping or inferred locale prefixes.
+		serialize(item) {
+			const route = sitemapRoute(new URL(item.url).pathname, basePath);
+			const file = new URL(`.${route}index.html`, output);
+			if (!existsSync(file)) return undefined;
+			const html = readFileSync(file, "utf8");
+			const doc = fromHtml(html.slice(0, html.indexOf("</head>") + 7));
+			const head = doc.children
+				.find((n) => n.tagName === "html")
+				?.children.find((n) => n.tagName === "head");
+			const links = head?.children
+				.filter(
+					(n) =>
+						n.tagName === "link" &&
+						n.properties.rel?.includes("alternate") &&
+						n.properties.hrefLang,
+				)
+				.map(({ properties }) => ({
+					lang: properties.hrefLang,
+					url: properties.href,
+				}));
+			return { ...item, links };
+		},
 		filter: (page) => {
 			// 根据页面开关配置过滤sitemap
 			const url = new URL(page);
@@ -143,4 +169,22 @@ export function themeSitemap(postsDir, basePath) {
 			return true;
 		},
 	});
+
+	const buildDone = integration.hooks["astro:build:done"];
+	integration.hooks["astro:build:done"] = (context) => {
+		output = context.dir;
+		return buildDone(context);
+	};
+	integration.hooks["astro:config:setup"] = ({ injectRoute }) => {
+		for (const format of ["rss", "atom"]) {
+			injectRoute({
+				pattern: `/[locale]/${format}.xml`,
+				entrypoint: new URL(
+					`../../src/pages/${format}.xml.ts`,
+					import.meta.url,
+				),
+			});
+		}
+	};
+	return integration;
 }
