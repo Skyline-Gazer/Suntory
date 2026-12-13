@@ -1,0 +1,260 @@
+{
+  "work_package": "WP-L5-I4D",
+  "gate": "GATE-L5-I4D",
+  "date": "2026-12-13",
+  "candidate": {
+    "base": "ce93f7085fb4fbd3dba36cf893269fee6372c7de",
+    "head": "b7c2746f5617a69943807dff886fc24d0d1c9d4e",
+    "tree": "045927d5c4dcede75135d5d0b8393365fc91b2e3",
+    "receipt_commit_scope": "The following commit carries only the receipt and captures under receipts/. Candidate identity refers to its tested parent so the receipt need not hash itself.",
+    "retained_d3_d4_evidence_revision": "2eedbca3ea24ec5685a5c48d1384adbfa459f46a",
+    "retained_d3_d4_evidence_tree": "a3cad45802246b3f150d366f6994845863391690"
+  },
+  "contract": {
+    "path": "docs/wp-l5-i4d-contract.md",
+    "sha256": "a24325622153c6235fd420f701c6407918273692cb3bdf5c00ab07c7437f6ef7",
+    "dispatch_hash_match": true,
+    "delta_v1_1": {
+      "path": "docs/wp-l5-i4d-contract-delta-v1.1.md",
+      "sha256": "e2f008a519ce439cab95f727d3765f5cd01f51873e87b54f26c6fc2944d65864",
+      "dispatch_hash_match": true
+    }
+  },
+  "tdd_order": "D1 retains its retrospective classification and observables. D2 uses the plugin-boundary unit RED and a retained build test that passes on both revisions, per delta v1.1. D3 and D4 keep the original captures, evidence revision and classifications.",
+  "requirements": {
+    "D1": {
+      "tdd_classification": "RETROSPECTIVE_REGRESSION",
+      "red": {
+        "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
+        "exit_status": 1,
+        "observed": "The fake element receives mailto:æµ\\x8Bè¯\\x95@ä¾\\x8Bã\\x81\\x88.jp.",
+        "capture": "receipts/captures/wp-l5-i4d-d1-d2-red.txt",
+        "capture_sha256": "fd788360fb6b80ecd684c64306851f0ae038a6524a51fa80db1be660b11f518d"
+      },
+      "green": {
+        "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
+        "exit_status": 0,
+        "observed": "The fake element receives mailto:测试@例え.jp. ASCII and a leading U+FEFF remain intact.",
+        "capture": "receipts/captures/wp-l5-i4d-d1-d2-green.txt",
+        "capture_sha256": "dcbe05320078b9bd9b4b6ee16d939d3f347ac461f1cc2bce7ea0a25e9b70bf62"
+      },
+      "negative_control": "Comparing the actual ASCII href to the expected UTF-8 href raises ERR_ASSERTION."
+    },
+    "D2": {
+      "tdd_classification": "NOT_VERIFIED_ORDER",
+      "classification_reason": "The retained end-to-end Markdown path passes at the named base. Its link, autolink, reference and titled forms percent-encode the href before rehype, and raw HTML bypasses the transformer. The unit RED independently establishes the raw-href boundary defect.",
+      "red": {
+        "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
+        "exit_status": 1,
+        "observed": "At the plugin boundary the base transformer receives an element with href mailto:测试@例え.jp and throws InvalidCharacterError: Invalid character.",
+        "capture": "receipts/captures/wp-l5-i4d-d1-d2-red.txt",
+        "capture_sha256": "fd788360fb6b80ecd684c64306851f0ae038a6524a51fa80db1be660b11f518d"
+      },
+      "green": {
+        "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
+        "exit_status": 0,
+        "observed": "The transformer replaces the raw href with a protected anchor. The base64 payload decodes to 测试@例え.jp and the generated handler restores mailto:测试@例え.jp exactly.",
+        "capture": "receipts/captures/wp-l5-i4d-d1-d2-green.txt",
+        "capture_sha256": "dcbe05320078b9bd9b4b6ee16d939d3f347ac461f1cc2bce7ea0a25e9b70bf62"
+      },
+      "retained_build": {
+        "observed": "The baseline and candidate each build the Markdown fixture successfully. Both retain payload %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp and href mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp, which resolves to the original address. Escaped headers and the encoded leading U+FEFF also survive.",
+        "baseline_test": "PASS in the combined RED capture",
+        "candidate_test": "PASS in the combined GREEN capture"
+      },
+      "negative_control": "Feeding the boundary-generated onclick a different encoded mailbox trips the href equality assertion."
+    },
+    "D3": {
+      "tdd_classification": "RETROSPECTIVE_REGRESSION",
+      "red": {
+        "command": "env WP_L5_I4D_BASELINE=1 node --import tsx --test tests/wp-l5-i4d-bilibili-build.test.mjs",
+        "exit_status": 1,
+        "observed": "Both HTTP 503 and API code -412 builds render the normal page with statistics and omit both literal error strings.",
+        "capture": "receipts/captures/wp-l5-i4d-d3-red.txt",
+        "capture_sha256": "98d90b7b319d9a32280206973fb93f66a72ed10c40be41205a36eb2bc3dd38df"
+      },
+      "green": {
+        "command": "node --import tsx --test tests/wp-l5-i4d-bilibili-build.test.mjs",
+        "exit_status": 0,
+        "observed": "Both failure builds render 哔哩哔哩数据加载失败 and 构建时无法获取追番数据，请稍后重试。 without 总追番. The success-empty build retains 总追番 with neither error string. Seven locale maps define both keys, non-English languages have distinct copy from English, and the active zh_CN build renders its translation. Malformed first and subsequent pages reject.",
+        "capture": "receipts/captures/wp-l5-i4d-d3-green.txt",
+        "capture_sha256": "632d286f0739cdb4d400d58aeec76a84520377f238de80f6324e22984b2dceee"
+      },
+      "negative_control": "The same error-without-statistics predicate throws against the successful empty page.",
+      "stub_mechanism": "A NODE_OPTIONS preload file URL, with a space encoded in the fixture name, intercepts the Bilibili API for both request types. HTTP 503 carries code 0 to isolate status; the API failure has HTTP 200 and code -412. A fixture Vite transform sets the UID on both revisions and disables network font declarations.",
+      "locale_coverage": "Presence of nonempty translations is verified on the candidate only. The active zh_CN locale is checked in built HTML."
+    },
+    "D4": {
+      "tdd_classification": "RETROSPECTIVE_REGRESSION",
+      "red": {
+        "command": "node --import tsx --test scripts/wp-l5-i4d-lqips.test.mjs",
+        "exit_status": 1,
+        "observed": "Replacing the fixture image leaves ff0000ff0000ff0000 unchanged. Deleting the sole image leaves that key present.",
+        "capture": "receipts/captures/wp-l5-i4d-d4-red.txt",
+        "capture_sha256": "1c4c471186265afbd1170211bc890301a28f7c39d384e789c0bcaf86e06d41ad"
+      },
+      "green": {
+        "command": "node --import tsx --test scripts/wp-l5-i4d-lqips.test.mjs",
+        "exit_status": 0,
+        "observed": "Replacing the fixture image changes ff0000ff0000ff0000 to 00ff0000ff0000ff00. Deleting it removes the key. Two unchanged runs produce identical bytes.",
+        "capture": "receipts/captures/wp-l5-i4d-d4-green.txt",
+        "capture_sha256": "f7812ba95bbadc57b673107ce564b482b309b5b3e54aea6c3307fd59931ad36c"
+      },
+      "negative_control": "A preload alternates trailing whitespace on successive real generator writes. The shared idempotence assertion rejects those bytes with the expected assertion message.",
+      "idempotence_order": "NOT_VERIFIED_ORDER: the same unchanged-tree fixture already passes on the named baseline."
+    }
+  },
+  "superseded_attempts": [
+    {
+      "head": "d2ccecccbda58d50cb58585fe86eca87e36d43ab",
+      "base": "c8b3c13495d969da621df49d4135c0ec080cb7b3",
+      "reason": "Transport failure before push. Stale worktree ref and captures were 126 commits behind the named base."
+    },
+    {
+      "head": "aca5e5a151135abbd86fa60d276fecdbabbb46b2",
+      "base": "ce93f7085fb4fbd3dba36cf893269fee6372c7de",
+      "reason": "Aborted round-2 turn. Transport failed before push, leaving the altered frozen contract and stale captures with no PR."
+    }
+  ],
+  "validation": {
+    "revision": "99fd8bd8a819dd854e8b4c44a6574d66e1ff3f00",
+    "revision_note": "The local full-site checks refer to the earlier recorded revision. Delta v1.1 refreshed only the D1 and D2 captures and retained D3 and D4 evidence at its original revision.",
+    "checks": [
+      {
+        "command": "pnpm build",
+        "exit_status": 0
+      },
+      {
+        "command": "pnpm check",
+        "exit_status": 0
+      },
+      {
+        "command": "pnpm type-check",
+        "exit_status": 0
+      },
+      {
+        "command": "pnpm check:links",
+        "exit_status": 0
+      }
+    ],
+    "lqip_output_sha256": "dcadcb355806ed9c91d38a9cf48c995cd46b32d015a49acd9e936da586dd6c93",
+    "lqip_output": "Production build output and an independent rerun of the generator each matched the tracked LQIP file byte-for-byte.",
+    "regression": {
+      "revision": "219f94847c160dc85dbca67f2200538abdf83270",
+      "command": "node --import tsx --test scripts/wp-l5-i4{a,b,c}-*.test.mjs scripts/wp-l5-ml1-*.test.mjs scripts/security-regressions.test.mjs",
+      "exit_status": 0,
+      "passed": 72,
+      "skipped": 7,
+      "skipped_reason": "The seven ML1 packed assertions require a packed multilingual fixture."
+    },
+    "packed_fixture": {
+      "candidate_revision": "219f94847c160dc85dbca67f2200538abdf83270",
+      "command": "bash scripts/r8-packed-test.sh",
+      "exit_status": 1,
+      "observed": "The packed consumer build stopped before assertions with Cannot compile paragraph node on both named-base and candidate production sources.",
+      "candidate_command": "R8_KEEP_WORK=1 bash scripts/r8-packed-test.sh",
+      "baseline_command": "bash scripts/r8-packed-test.sh",
+      "prerequisite_exit_status": 1,
+      "packed_assertions_status": "NOT_VERIFIED",
+      "failure_text": "Failed to parse Markdown file \".../site/content/posts/bonjour.md\":\nCannot compile `paragraph` node",
+      "diagnosis": "The same hast-util-raw Markdown compilation failure occurred with named-base and candidate production sources in the local shared-dependency fixture. The archive was created, then the consumer build failed before producing a usable packed dist. This is a local packed-fixture or dependency-environment issue rather than a WP-L5-I4D regression. The precise cause is undetermined; the logs do not show disk exhaustion or a network failure."
+    }
+  },
+  "environment": "Focused tests reused the coordinators' existing dependency tree. A separate disposable validation snapshot used a symlink mirror; pnpm build automatically reconciled its local dependency layout before running. TMPDIR, TMP and TEMP stayed in the workspace.",
+  "review_followup": {
+    "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905019749",
+    "classification": "DEMONSTRATED_TDD",
+    "red": {
+      "revision": "2a50107566dcad09e71d52c0b1010e316e2a5206",
+      "command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
+      "exit_status": 1,
+      "observed": "With the new fixture, the prior candidate assigned mailto:测试?desk@例え.jp?subject=Sales & Support&body=Hello\r\nThanks. The ASCII recipient escape and the subject and body escapes were lost."
+    },
+    "green": "Delta v1.1 restores literal recipient handling. The D1/D2 GREEN fixture preserves %3F and all query escapes, and parsed subject and body retain their values."
+  },
+  "additional_review_findings": [
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032386",
+      "disposition": "FIXED",
+      "revision_before": "cd548a97f951ca0b201bdbbeda0a2c08630eebe8",
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red_command": "node --import tsx --test --test-name-pattern malformed tests/wp-l5-i4d-bilibili-build.test.mjs",
+      "red_exit_status": 1,
+      "observed": "The first-page and second-page assertions both failed with Missing expected rejection. They pass in the retained D3 candidate capture after validating the response list for every page."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032395",
+      "disposition": "FIXED",
+      "reason": "Removed the unused export and overrides. The existing CLI and fixture working directory exercise the generator."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032398",
+      "disposition": "FIXED",
+      "reason": "Checks reject English fallback text as well as missing and blank translations."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032391",
+      "disposition": "INVALID as an acceptance finding",
+      "reason": "An image changing during generation and the stability guard are explicitly excluded in the frozen contract §2. The next invocation recomputes the image."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032404",
+      "disposition": "FIXED",
+      "reason": "Contract delta v1.1 corrects the predicted RED. The revised capture contains the boundary InvalidCharacterError and a passing Markdown build."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032409",
+      "disposition": "INVALID as an acceptance finding",
+      "reason": "The documentation index is outside the explicit write scope of the frozen contract §1."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905032419",
+      "disposition": "INVALID as an acceptance finding",
+      "reason": "The command is provenance explaining the upstream exclusion. Editing the frozen text would violate the dispatch digest."
+    }
+  ],
+  "final_review_findings": [
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905081109",
+      "disposition": "FIXED",
+      "evidence": "The D4 GREEN capture records the negative control that invokes the real generator twice. A test-only preload changes serialized whitespace on each invocation, and the same idempotence predicate detects it."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905081111",
+      "disposition": "FIXED",
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red_revision": "67ff57650cc921bea83be2fb61434a3ca60a3424",
+      "red_command": "node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs",
+      "red_exit_status": 1,
+      "evidence": "D1 still verifies a raw leading U+FEFF. The D2 build retains the pre-escaped leading U+FEFF with literal recipient handling, and the plugin decoder retains its ignoreBOM option for raw UTF-8 inputs."
+    },
+    {
+      "discussion": "https://github.com/Skyline-Gazer/Suntory/pull/140#discussion_r4905081115",
+      "disposition": "FIXED",
+      "tdd_classification": "DEMONSTRATED_TDD",
+      "red_revision": "67ff57650cc921bea83be2fb61434a3ca60a3424",
+      "red_command": "node --import tsx --test --test-name-pattern fail-http tests/wp-l5-i4d-bilibili-build.test.mjs",
+      "red_exit_status": 1,
+      "evidence": "With the spaced filename the earlier preload option failed at module resolution. The URL-form option consistently loads the spaced fixture in the D3 GREEN capture."
+    }
+  ],
+  "browser_check": {
+    "revision": "f83cd0fd09c6c3f8ab7536a80d8c6fa76015c123",
+    "tool": "Playwright Chromium",
+    "viewports_px": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "observed": "Direct load of the HTTP failure fixture shows statistics without error copy on both baseline viewports. The candidate shows the heading and description without statistics at both sizes. Local screenshots were retained."
+  },
+  "pending_independent_verification": [
+    "GATE-L5-I4D",
+    "REV-L5-I4D"
+  ]
+}

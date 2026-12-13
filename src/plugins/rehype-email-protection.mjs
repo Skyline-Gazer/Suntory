@@ -15,7 +15,7 @@ export default function rehypeEmailProtection(options = {}) {
 
 	// Base64 编码函数
 	const base64Encode = (str) => {
-		return btoa(str);
+		return Buffer.from(str, "utf8").toString("base64");
 	};
 
 	// ROT13 编码函数
@@ -47,7 +47,9 @@ export default function rehypeEmailProtection(options = {}) {
       `;
 		}
 		return `
-      const decodedEmail = atob(encodedEmail);
+      const decodedEmail = new TextDecoder('utf-8', { ignoreBOM: true }).decode(
+        Uint8Array.from(atob(encodedEmail), (c) => c.charCodeAt(0)),
+      );
     `;
 	};
 
