@@ -57,7 +57,7 @@ test("R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translation
 		const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
 		checkCanonical(canonical, slug);
 		for (const ext of ["rss", "atom"]) {
-			const href = `${base}${locale === defaultLocale ? "" : locale + "/"}${ext}.xml`;
+			const href = `${base}${locale === defaultLocale ? "" : `${locale}/`}${ext}.xml`;
 			assert.ok(html.includes(`href="${href}"`), href);
 		}
 		assert.throws(
@@ -88,13 +88,6 @@ test("R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translation
 });
 
 test("R8.5 content clock and identical XML inventories across builds", () => {
-	const date = read("rss.xml").match(
-		/<lastBuildDate>(.*?)<\/lastBuildDate>/,
-	)?.[1];
-	assert.equal(
-		date,
-		packed ? "Thu, 01 Jan 2026 23:59:59 GMT" : "Sat, 03 Jan 1970 23:59:59 GMT",
-	);
 	const prior = process.env.R8_COMPARE;
 	if (prior) {
 		assert.deepEqual(files(dir), files(prior));
@@ -104,6 +97,13 @@ test("R8.5 content clock and identical XML inventories across builds", () => {
 				file,
 			);
 	}
+	const date = read("rss.xml").match(
+		/<lastBuildDate>(.*?)<\/lastBuildDate>/,
+	)?.[1];
+	assert.equal(
+		date,
+		packed ? "Thu, 01 Jan 2026 23:59:59 GMT" : "Sat, 03 Jan 1970 23:59:59 GMT",
+	);
 });
 
 test("R8.6 bare dates end the UTC day while explicit midnight survives", () => {
@@ -116,12 +116,23 @@ test("R8.6 bare dates end the UTC day while explicit midnight survives", () => {
 			`<pubDate>${new Date(`${stamp}T23:59:59Z`).toUTCString()}</pubDate>`,
 		),
 	);
-	if (packed)
+	if (packed) {
+		assert.ok(
+			read("fr/rss.xml").includes(
+				"<lastBuildDate>Tue, 03 Feb 2026 23:59:59 GMT</lastBuildDate>",
+			),
+		);
+		assert.equal(
+			read("fr/atom.xml").match(/<updated>2026-02-03T23:59:59.999Z<\/updated>/g)
+				?.length,
+			2,
+		);
 		assert.ok(
 			read("fr/atom.xml").includes(
 				"<published>2026-02-01T00:00:00.000Z</published>",
 			),
 		);
+	}
 });
 
 test("R8 hidden posts excluded from every feed and sitemap, unlisted still routes", () => {

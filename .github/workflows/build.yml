@@ -168,6 +168,10 @@ jobs:
       - name: Check built feed identities, publication surfaces and private rejection
         run: node --import tsx --test scripts/content-identity.test.mjs scripts/r8-*.test.mjs
 
+      - name: Test multilingual feeds and sitemap from the packed theme
+        if: matrix.node == 22
+        run: bash scripts/r8-packed-test.sh
+
       - name: Install Chromium for Playwright E2E tests
         if: matrix.node == 22
         run: pnpm exec playwright install --with-deps chromium
