@@ -176,6 +176,7 @@ The Owner-authorized round integrated R7, R8, R12, R9, ML1 and the four Issue #4
 - `e10048f06b258e330f0d65685a9860fdd46a2dbf:docs/audit/wp-l5-pre-alpha-2026-12/reports/consolidated-pre-alpha-2026-12-14-corrected.md` (SHA-256 `cf98c03d76320ad9911a25b0f750dfbe7e4077b9942abd7d8fa39d7677fb7fe4`)
 - `e10048f06b258e330f0d65685a9860fdd46a2dbf:docs/audit/wp-l5-pre-alpha-2026-12/reports/consolidated-pre-alpha-2026-12-14-errata.md` (SHA-256 `ef846e415d70db3d3699ecd5d29ea5ba828598e9a908b865b6c7a4ea3ed9a314`)
 - `2a9f120cb217c69eba711ac6aa39e34fb2c40ae6:docs/audit/wp-l5-pre-alpha-2026-12/reports/consolidated-pre-alpha-2026-12-14-errata-2.md` (SHA-256 `06d91e678ad13fd6c3646ece482c93833c149b42f363edca4d799c80b00cc155`)
+- `ef19b1a8a8fe4bf4947bde2eb90031c2364050ee:docs/audit/wp-l5-pre-alpha-2026-12/reports/consolidated-pre-alpha-2026-12-14-errata-3.md` (SHA-256 `ccad27ff09d03da7588e86e67cca7174b6304bbf75fa7390ef1ce011afdf8a31`)
 
 ## Archived file catalog
 
