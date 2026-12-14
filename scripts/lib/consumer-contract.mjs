@@ -276,28 +276,38 @@ export function gitExec(repoRoot, args) {
 	}).trim();
 }
 
-const R9_LOCK_SHA256 =
+export const R9_LOCK_SHA256 =
 	"9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06";
+export const R9_HISTORICAL_LOCK_SHA256 =
+	"764a5a8f871c58a66078cdc87b004b4edb5980f9f52cf46cd0f2138161e24617";
 
-export function verifyPackingLock(repoRoot, historicalRoot) {
-	const candidate = tarballDigest(join(repoRoot, "pnpm-lock.yaml"));
-	const prior = tarballDigest(join(historicalRoot, "pnpm-lock.yaml"));
-	const sameWorktree = realpathSync(repoRoot) === realpathSync(historicalRoot);
+const R9_PACK_BASE_COMMIT = "d90c0e97a4c726f32178412b46ec7a6ca41f4295";
+
+export function verifyPackingLock(root, expectedSha256) {
+	const actual = tarballDigest(join(root, "pnpm-lock.yaml"));
 	console.log(
-		`pack lockfiles candidate=${candidate} prior=${prior} byte-identical=${candidate === prior}`,
+		`pack lockfile root=${root} actual=${actual} expected=${expectedSha256}`,
 	);
 	assert.equal(
-		candidate,
-		R9_LOCK_SHA256,
-		"candidate lockfile differs from authorized shared toolchain lock",
+		actual,
+		expectedSha256,
+		"lockfile differs from authorized shared toolchain lock",
 	);
-	if (sameWorktree) {
-		assert.equal(
-			prior,
-			R9_LOCK_SHA256,
-			"historical lockfile differs from authorized shared toolchain lock",
-		);
+}
+
+function expectedPackingLockSha256(repoRoot, commit) {
+	const resolved = gitExec(repoRoot, ["rev-parse", commit]);
+	const packBase = gitExec(repoRoot, ["rev-parse", R9_PACK_BASE_COMMIT]);
+	const head = gitExec(repoRoot, ["rev-parse", "HEAD"]);
+	if (resolved === packBase) {
+		return R9_HISTORICAL_LOCK_SHA256;
 	}
+	if (resolved === head) {
+		return R9_LOCK_SHA256;
+	}
+	throw new Error(
+		`unrecognized pack commit for lock verification: ${commit} (${resolved})`,
+	);
 }
 
 export function packTarballAtCommit(repoRoot, commit, destDir) {
@@ -314,7 +324,7 @@ export function packTarballAtCommit(repoRoot, commit, destDir) {
 		]);
 		execFileSync("tar", ["-xf", archive, "-C", source]);
 		rmSync(archive);
-		verifyPackingLock(repoRoot, source);
+		verifyPackingLock(source, expectedPackingLockSha256(repoRoot, commit));
 		symlinkSync(
 			realpathSync(join(repoRoot, "node_modules")),
 			join(source, "node_modules"),

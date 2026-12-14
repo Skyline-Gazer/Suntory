@@ -48,13 +48,14 @@ import {
 	scratchTmp,
 	seedUserOwnedMarkers,
 	tarballDigest,
+	R9_LOCK_SHA256,
 	verifyPackingLock,
 	withCapacity,
 } from "./lib/consumer-contract.mjs";
 
 const repoRoot = defaultRepoRoot();
 
-verifyPackingLock(repoRoot, repoRoot);
+verifyPackingLock(repoRoot, R9_LOCK_SHA256);
 withCapacity("initial package build", () =>
 	execFileSync("node", ["scripts/build-theme-package.mjs"], {
 		cwd: repoRoot,
