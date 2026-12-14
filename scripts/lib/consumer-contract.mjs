@@ -3,6 +3,8 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+	accessSync,
+	constants,
 	cpSync,
 	existsSync,
 	mkdirSync,
@@ -13,7 +15,6 @@ import {
 	statSync,
 	writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -133,7 +134,32 @@ export function packTarballInRepo(repoRoot, destDir) {
 }
 
 export function scratchTmp() {
-	return process.env.TMPDIR || process.env.TEMP || process.env.TMP || tmpdir();
+	const candidate =
+		process.env.TMPDIR || process.env.TEMP || process.env.TMP;
+	if (!candidate) {
+		throw new Error(
+			"TMPDIR, TEMP, or TMP must be set to a writable directory",
+		);
+	}
+	let st;
+	try {
+		st = statSync(candidate);
+	} catch {
+		throw new Error(
+			`temporary directory path is not accessible: ${candidate}`,
+		);
+	}
+	if (!st.isDirectory()) {
+		throw new Error(
+			`temporary directory path is not a directory: ${candidate}`,
+		);
+	}
+	try {
+		accessSync(candidate, constants.W_OK);
+	} catch {
+		throw new Error(`temporary directory is not writable: ${candidate}`);
+	}
+	return candidate;
 }
 
 export function registryEnv(extra = {}) {

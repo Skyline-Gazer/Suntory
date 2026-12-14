@@ -174,6 +174,8 @@ jobs:
 
       - name: Test multilingual feeds and sitemap from the packed theme
         if: matrix.node == 22
+        env:
+          TMPDIR: ${{ runner.temp }}
         run: bash scripts/r8-packed-test.sh
 
       - name: Install Chromium for Playwright E2E tests
@@ -196,6 +198,7 @@ jobs:
         if: matrix.node == 22
         env:
           L5_BASELINE: 4b9519372c18311b7a09ed38feff980aeff5d714
+          TMPDIR: ${{ runner.temp }}
         shell: bash
         run: |
           git cat-file -e "${L5_BASELINE}^{commit}"
