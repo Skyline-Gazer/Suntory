@@ -29,6 +29,7 @@ import {
 	isSafeAttachmentReference,
 	planBundleAttachments,
 } from "../src/lib/attachment-containment.ts";
+import { canonicalLocale } from "../src/lib/content-identity.ts";
 
 function tempRoot(label) {
 	return mkdtempSync(path.join(tmpdir(), `suntory-attach-${label}-`));
@@ -46,13 +47,29 @@ function makeBundle(root, localeDir, bundleName, files) {
 	return bundle;
 }
 
-function entry(root, localeDir, bundleName, qualifiedId, opts = {}) {
+function entry(root, contentDir, bundleName, routeSlug, opts = {}) {
+	const defaultLocale = opts.defaultLocale ?? "en";
+	let qualifiedId = opts.qualifiedId;
+	if (!qualifiedId) {
+		const rawLang = opts.lang ?? defaultLocale;
+		const locale = canonicalLocale(rawLang);
+		if (!locale.ok) throw new Error(locale.error);
+		qualifiedId = `${locale.normalized}/${routeSlug}`;
+	}
 	return {
-		routeSlug: qualifiedId,
+		routeSlug,
 		qualifiedId,
-		filePath: path.join(root, localeDir, bundleName, "index.md"),
+		filePath: path.join(root, contentDir, bundleName, "index.md"),
 		protectedPost: opts.protectedPost === true,
 	};
+}
+
+function planAttachments(entries, contentRoot) {
+	return planBundleAttachments({
+		entries,
+		contentRoot,
+		defaultLocale: "en",
+	});
 }
 
 function failureOf(fn) {
@@ -80,19 +97,17 @@ test("localized bundles sharing an id and filename plan to locale-qualified dest
 	try {
 		makeBundle(root, "zh-cn", "hero", { "photo.png": "ZH" });
 		makeBundle(root, "ja", "hero", { "photo.png": "JA" });
-		const plan = planBundleAttachments({
-			entries: [
-				entry(root, "zh-cn", "hero", "hero", {}),
-				entry(root, "ja", "hero", "ja/hero", {}),
+		const plan = planAttachments(
+			[
+				entry(root, "zh-cn", "hero", "hero", { lang: "zh-CN" }),
+				entry(root, "ja", "hero", "hero", { lang: "ja" }),
 			],
-			contentRoot: root,
-		});
+			root,
+		);
 		const destinations = plan.files.map((f) => f.destination).sort();
-		// Default-locale posts keep an unqualified id; non-default locales are
-		// qualified by their locale segment (mirroring the route scheme).
 		assert.deepEqual(destinations, [
-			"posts/hero/photo.png",
-			"posts/ja/hero/photo.png",
+			"ja/posts/hero/photo.png",
+			"zh-cn/posts/hero/photo.png",
 		]);
 		assert.equal(plan.files.length, 2);
 	} finally {
@@ -104,10 +119,10 @@ test("protected (draft/legacy/legacy) bundles plan 0 bytes", () => {
 	const root = tempRoot("protected");
 	try {
 		makeBundle(root, ".", "secret", { "leak.png": "SECRET" });
-		const plan = planBundleAttachments({
-			entries: [entry(root, ".", "secret", "secret", { protectedPost: true })],
-			contentRoot: root,
-		});
+		const plan = planAttachments(
+			[entry(root, ".", "secret", "secret", { protectedPost: true })],
+			root,
+		);
 		assert.equal(plan.files.length, 0);
 		assert.equal(plan.deduplicated.length, 0);
 	} finally {
@@ -121,13 +136,13 @@ test("same-locale destination collisions fail closed naming both sources", () =>
 		makeBundle(root, ".", "first", { "photo.png": "A" });
 		makeBundle(root, ".", "second", { "photo.png": "B" });
 		const result = failureOf(() =>
-			planBundleAttachments({
-				entries: [
+			planAttachments(
+				[
 					entry(root, ".", "first", "dup-id", {}),
 					entry(root, ".", "second", "dup-id", {}),
 				],
-				contentRoot: root,
-			}),
+				root,
+			),
 		);
 		assert.equal(result.code, "ATTACHMENT_COLLISION");
 		assert.match(result.message, /ATTACHMENT_COLLISION/);
@@ -144,13 +159,13 @@ test("case-only destination collisions fail closed (case-insensitive filesystems
 		makeBundle(root, ".", "lower", { "photo.png": "A" });
 		makeBundle(root, ".", "upper", { "Photo.png": "B" });
 		const result = failureOf(() =>
-			planBundleAttachments({
-				entries: [
+			planAttachments(
+				[
 					entry(root, ".", "lower", "post", {}),
 					entry(root, ".", "upper", "post", {}),
 				],
-				contentRoot: root,
-			}),
+				root,
+			),
 		);
 		assert.equal(result.code, "ATTACHMENT_COLLISION");
 	} finally {
@@ -168,7 +183,7 @@ test("lexical `../` traversal in a filename fails closed", () => {
 		assert.equal(result.ok, false);
 		assert.equal(result.ok ? null : result.code, "ATTACHMENT_TRAVERSAL");
 		assert.doesNotThrow(() => {
-			const plan = planBundleAttachments({ entries: [], contentRoot: root });
+			const plan = planAttachments([], root);
 			assert.equal(plan.files.length, 0);
 		});
 	} finally {
@@ -210,22 +225,17 @@ test("symlinks pointing outside the content root fail closed", () => {
 			path.join(root, "linked", "escape.png"),
 		);
 		const result = failureOf(() =>
-			planBundleAttachments({
-				entries: [entry(root, ".", "linked", "linked", {})],
-				contentRoot: root,
-			}),
+			planAttachments([entry(root, ".", "linked", "linked", {})], root),
 		);
 		assert.equal(result.code, "ATTACHMENT_SYMLINK_ESCAPE");
 		assert.match(result.message, /ATTACHMENT_SYMLINK_ESCAPE/);
 		// The external file is untouched.
 		assert.ok(existsSync(path.join(outside, "external.png")));
 		assert.equal(
-			planBundleAttachments({
-				entries: [
-					entry(root, ".", "linked", "linked", { protectedPost: true }),
-				],
-				contentRoot: root,
-			}).files.length,
+			planAttachments(
+				[entry(root, ".", "linked", "linked", { protectedPost: true })],
+				root,
+			).files.length,
 			0,
 		);
 	} finally {
@@ -243,10 +253,10 @@ test("contained symlinks inside the content root plan cleanly", () => {
 			path.join(root, "assets", "real.png"),
 			path.join(root, "linked", "link.png"),
 		);
-		const plan = planBundleAttachments({
-			entries: [entry(root, ".", "linked", "linked", {})],
-			contentRoot: root,
-		});
+		const plan = planAttachments(
+			[entry(root, ".", "linked", "linked", {})],
+			root,
+		);
 		assert.equal(plan.files.length, 1);
 		assert.equal(plan.files[0].destination, "posts/linked/link.png");
 		assert.equal(
@@ -265,8 +275,8 @@ test("symlinked bundle directory roots fail closed", () => {
 		makeBundle(outside, ".", "real-bundle", { "photo.png": "X" });
 		symlinkSync(path.join(outside, "real-bundle"), path.join(root, "aliased"));
 		const result = failureOf(() =>
-			planBundleAttachments({
-				entries: [
+			planAttachments(
+				[
 					{
 						routeSlug: "aliased",
 						qualifiedId: "aliased",
@@ -274,8 +284,8 @@ test("symlinked bundle directory roots fail closed", () => {
 						protectedPost: false,
 					},
 				],
-				contentRoot: root,
-			}),
+				root,
+			),
 		);
 		assert.equal(result.code, "ATTACHMENT_BUNDLE_ROOT");
 	} finally {
@@ -297,10 +307,7 @@ test("missing attachment files fail closed (dangling reference)", () => {
 			path.join(root, "dangling", "ghost.bin"),
 		);
 		const result = failureOf(() =>
-			planBundleAttachments({
-				entries: [entry(root, ".", "dangling", "dangling", {})],
-				contentRoot: root,
-			}),
+			planAttachments([entry(root, ".", "dangling", "dangling", {})], root),
 		);
 		assert.equal(result.code, "ATTACHMENT_MISSING");
 		assert.match(result.message, /ghost\.bin/);
@@ -313,10 +320,10 @@ test("empty bundle directories plan zero files (vacuous-case guard)", () => {
 	const root = tempRoot("empty-bundle");
 	try {
 		makeBundle(root, ".", "empty-bundle", {});
-		const plan = planBundleAttachments({
-			entries: [entry(root, ".", "empty-bundle", "empty-bundle", {})],
-			contentRoot: root,
-		});
+		const plan = planAttachments(
+			[entry(root, ".", "empty-bundle", "empty-bundle", {})],
+			root,
+		);
 		assert.equal(plan.files.length, 0);
 		assert.equal(plan.deduplicated.length, 0);
 	} finally {
@@ -328,14 +335,11 @@ test("plan is deterministic across runs", () => {
 	const root = tempRoot("determinism");
 	try {
 		makeBundle(root, ".", "post", { "b.bin": "B", "a.bin": "A" });
-		const first = planBundleAttachments({
-			entries: [entry(root, ".", "post", "post", {})],
-			contentRoot: root,
-		});
-		const second = planBundleAttachments({
-			entries: [entry(root, ".", "post", "post", {})],
-			contentRoot: root,
-		});
+		const first = planAttachments([entry(root, ".", "post", "post", {})], root);
+		const second = planAttachments(
+			[entry(root, ".", "post", "post", {})],
+			root,
+		);
 		assert.deepEqual(
 			first.files.map((f) => f.destination),
 			second.files.map((f) => f.destination),
@@ -359,10 +363,7 @@ test("nested bundle subdirectories are enumerated with relative paths preserved"
 			"assets/img/deep/photo.png": "IMG",
 			"docs/readme.txt": "DOC",
 		});
-		const plan = planBundleAttachments({
-			entries: [entry(root, ".", "post", "post", {})],
-			contentRoot: root,
-		});
+		const plan = planAttachments([entry(root, ".", "post", "post", {})], root);
 		assert.deepEqual(plan.files.map((f) => f.destination).sort(), [
 			"posts/post/assets/img/deep/photo.png",
 			"posts/post/docs/readme.txt",
@@ -380,10 +381,7 @@ test("nested markdown at any depth is never planned as an attachment", () => {
 	const root = tempRoot("nested-md");
 	try {
 		makeBundle(root, ".", "post", { "notes/appendix.md": "# appendix" });
-		const plan = planBundleAttachments({
-			entries: [entry(root, ".", "post", "post", {})],
-			contentRoot: root,
-		});
+		const plan = planAttachments([entry(root, ".", "post", "post", {})], root);
 		assert.equal(plan.files.length, 0);
 	} finally {
 		rmSync(root, { recursive: true, force: true });
@@ -396,13 +394,13 @@ test("file-versus-directory destination collisions fail closed", () => {
 		makeBundle(root, ".", "first", { "photo.png": "A" });
 		makeBundle(root, ".", "second", { "photo.png/meta.txt": "B" });
 		const result = failureOf(() =>
-			planBundleAttachments({
-				entries: [
+			planAttachments(
+				[
 					entry(root, ".", "first", "dup-id", {}),
 					entry(root, ".", "second", "dup-id", {}),
 				],
-				contentRoot: root,
-			}),
+				root,
+			),
 		);
 		assert.equal(result.code, "ATTACHMENT_COLLISION");
 		assert.match(result.message, /conflicts=/);
@@ -418,13 +416,13 @@ test("NFC-equivalent destination names collide (normalization-insensitive FS)", 
 		makeBundle(root, ".", "first", { "café.png": "A" });
 		makeBundle(root, ".", "second", { "café.png": "B" });
 		const result = failureOf(() =>
-			planBundleAttachments({
-				entries: [
+			planAttachments(
+				[
 					entry(root, ".", "first", "dup-id", {}),
 					entry(root, ".", "second", "dup-id", {}),
 				],
-				contentRoot: root,
-			}),
+				root,
+			),
 		);
 		assert.equal(result.code, "ATTACHMENT_COLLISION");
 	} finally {
@@ -644,7 +642,7 @@ test("localized attachments follow their respective page paths", () => {
 			defaultLocale: "en",
 		});
 		const zh = readFileSync(
-			path.join(dist, "posts", "my-bundle", "photo.png"),
+			path.join(dist, "zh-cn", "posts", "my-bundle", "photo.png"),
 			"utf8",
 		);
 		const en = readFileSync(
@@ -699,15 +697,15 @@ test("public symlink to a protected bundle fails closed naming both paths", () =
 		const target = path.join(secret, "secret.png");
 		symlinkSync(target, path.join(post, "leak.png"));
 		const result = failureOf(() =>
-			planBundleAttachments({
-				entries: [
+			planAttachments(
+				[
 					entry(root, ".", "public-post", "public-post"),
 					entry(root, ".", "private-post", "private-post", {
 						protectedPost: true,
 					}),
 				],
-				contentRoot: root,
-			}),
+				root,
+			),
 		);
 		assert.equal(result.code, "ATTACHMENT_PROTECTED_SOURCE");
 		assert.ok(result.message.includes("public-post/leak.png"));
@@ -725,13 +723,13 @@ test("public parent of a protected bundle fails closed naming both bundles", () 
 			"secret.pdf": "SECRET",
 		});
 		const result = failureOf(() =>
-			planBundleAttachments({
-				entries: [
+			planAttachments(
+				[
 					entry(root, ".", "parent", "parent"),
 					entry(root, "parent", "child", "child", { protectedPost: true }),
 				],
-				contentRoot: root,
-			}),
+				root,
+			),
 		);
 		assert.equal(result.code, "ATTACHMENT_PROTECTED_SOURCE");
 		assert.ok(result.message.includes(path.join(parent, "index.md")));
@@ -746,13 +744,13 @@ test("public nested bundle owns its attachments even with a custom slug", () => 
 	try {
 		makeBundle(root, ".", "parent", {});
 		makeBundle(root, "parent", "child", { "photo.png": "PHOTO" });
-		const plan = planBundleAttachments({
-			entries: [
+		const plan = planAttachments(
+			[
 				entry(root, ".", "parent", "parent"),
 				entry(root, "parent", "child", "custom"),
 			],
-			contentRoot: root,
-		});
+			root,
+		);
 		assert.deepEqual(
 			plan.files.map((file) => file.destination),
 			["posts/custom/photo.png"],
@@ -866,31 +864,38 @@ test("only supported bundle indexes publish to the resolved route slug", () => {
 				distDir,
 				defaultLocale: "en",
 			}).published.map((f) => f.destination),
-			["posts/custom/note.bin", "posts/group/md/note.bin"],
+			["zh-cn/posts/custom/note.bin", "zh-cn/posts/group/md/note.bin"],
 		);
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}
 });
 
-test("two locales cannot write the same physical route and diagnostics name both", () => {
-	const { root, dist } = publisherTree("locale-conflict");
+test("two locales with the same slug publish distinct locale-qualified routes", () => {
+	const { root, dist } = publisherTree("locale-distinct");
 	try {
 		for (const locale of ["en", "zh-CN"]) {
 			writeBundle(root, locale, `lang: ${locale}\nslug: shared`, [
 				["note.bin", locale],
 			]);
 		}
-		assert.throws(
-			() =>
-				publishBundleAttachments({
-					contentRoot: path.join(root, "src", "content", "posts"),
-					distDir: dist,
-					defaultLocale: "en",
-				}),
-			/ATTACHMENT_COLLISION.*en\/shared.*zh-cn\/shared/,
+		const result = publishBundleAttachments({
+			contentRoot: path.join(root, "src", "content", "posts"),
+			distDir: dist,
+			defaultLocale: "en",
+		});
+		assert.equal(result.published.length, 2);
+		assert.equal(
+			readFileSync(path.join(dist, "posts", "shared", "note.bin"), "utf8"),
+			"en",
 		);
-		assert.ok(!existsSync(path.join(dist, "posts")));
+		assert.equal(
+			readFileSync(
+				path.join(dist, "zh-cn", "posts", "shared", "note.bin"),
+				"utf8",
+			),
+			"zh-CN",
+		);
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 		rmSync(dist, { recursive: true, force: true });

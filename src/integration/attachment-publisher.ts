@@ -127,6 +127,7 @@ export function publishBundleAttachments(opts: {
 	const plan = planBundleAttachments({
 		entries,
 		contentRoot: opts.contentRoot,
+		defaultLocale: opts.defaultLocale,
 	});
 	const published: PublishBundleAttachmentsResult["published"] = [];
 	const written: string[] = [];

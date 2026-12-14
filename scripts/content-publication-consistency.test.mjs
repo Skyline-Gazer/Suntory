@@ -242,6 +242,7 @@ test("matrix: protected symlink from nested unpublished index fails closed", () 
 						},
 					],
 					contentRoot: root,
+					defaultLocale: "en",
 				});
 				return null;
 			} catch (error) {
@@ -259,6 +260,7 @@ test("matrix: protected symlink from nested unpublished index fails closed", () 
 				},
 			],
 			contentRoot: root,
+			defaultLocale: "en",
 		});
 		assert.equal(plan.files.length, 0);
 	} finally {

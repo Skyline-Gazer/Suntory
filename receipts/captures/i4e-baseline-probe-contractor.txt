@@ -1,0 +1,7 @@
+S1-nondefault-locale destinations=["posts/hello/photo.png"]
+S1-nondefault-locale onDisk=posts/hello/photo.png
+S2-default-locale destinations=["posts/hello/photo.png"]
+S2-default-locale onDisk=posts/hello/photo.png
+S3-two-locales-same-slug THREW=[ATTACHMENT_COLLISION] destination=posts/hello/photo.png ids=en/hello,zh-cn/hello sources=/home/ian/orca/workspaces/Suntory/logperch/.scratch/i4e-probe-j8tyUs/root-P1shQR/src/content/posts/hello-en/photo.png, /home/ian/orca/workspaces/Suntory/logperch/.scratch/i4e-probe-j8tyUs/root-P1shQR/src/content/posts/hello/photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)
+S4-nested-nondefault-locale destinations=["posts/hello/img/deep/photo.png"]
+S4-nested-nondefault-locale onDisk=posts/hello/img/deep/photo.png
