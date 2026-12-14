@@ -1,6 +1,5 @@
 // WP-L5-DEP-COMPAT — strict consumer installs and MDX render assertions.
 
-import { execFileSync } from "node:child_process";
 import {
 	copyFileSync,
 	existsSync,
@@ -12,7 +11,6 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
 	installThemeTarball,
-	registryEnv,
 	runConsumerBuild,
 	runWithRegistry,
 	scaffoldConsumerSite,
@@ -21,12 +19,18 @@ import {
 const MODULE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const FIXTURE_ROOT = join(MODULE_ROOT, "scripts/fixtures/wp-l5-dep-compat");
 
-export function installThemeTarballStrict(siteRoot, tarballPath, packageManager) {
+export function installThemeTarballStrict(
+	siteRoot,
+	tarballPath,
+	packageManager,
+) {
 	const pkgPath = join(siteRoot, "package.json");
 	const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
 	delete pkg.dependencies?.["suntory-theme"];
 	writeFileSync(pkgPath, `${JSON.stringify(pkg, null, "\t")}\n`);
-	const spec = tarballPath.startsWith("file:") ? tarballPath : `file:${tarballPath}`;
+	const spec = tarballPath.startsWith("file:")
+		? tarballPath
+		: `file:${tarballPath}`;
 	if (packageManager === "npm") {
 		runWithRegistry(
 			"npm",

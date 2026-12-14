@@ -44,9 +44,7 @@ const PROHIBITED_NPMRC = [
 	/strict-peer-dependencies\s*=\s*false/i,
 ];
 
-const PROHIBITED_PNPM_WORKSPACE = [
-	/peerDependencyRules\s*:/i,
-];
+const PROHIBITED_PNPM_WORKSPACE = [/peerDependencyRules\s*:/i];
 
 function parseVersion(version) {
 	const core = String(version).trim().split("-")[0];
@@ -87,7 +85,9 @@ export function readImporterResolvedVersions(repoRoot) {
 	const raw = readFileSync(join(repoRoot, "pnpm-lock.yaml"), "utf8");
 	const lock = parseAllDocuments(raw).at(-1);
 	if (!lock) {
-		throw new Error("unparseable pnpm-lock.yaml — missing compatibility evidence");
+		throw new Error(
+			"unparseable pnpm-lock.yaml — missing compatibility evidence",
+		);
 	}
 	const out = {};
 	for (const section of ["dependencies", "devDependencies"]) {
@@ -113,7 +113,9 @@ export function resolveThemeVersions(manifest, lockResolved = null) {
 	const deps = manifest.dependencies ?? {};
 	const astro = peers.astro;
 	if (!astro) {
-		throw new Error("missing peerDependency astro — unparseable compatibility evidence");
+		throw new Error(
+			"missing peerDependency astro — unparseable compatibility evidence",
+		);
 	}
 	return {
 		astro,
@@ -149,7 +151,9 @@ export function assertFamilyAManifestPins(manifest) {
 		manifest.dependencies?.["@astrojs/markdown-satteri"],
 		"@astrojs/markdown-satteri",
 	);
-	if (manifest.dependencies?.["@astrojs/mdx"] !== FAMILY_A_PINS["@astrojs/mdx"]) {
+	if (
+		manifest.dependencies?.["@astrojs/mdx"] !== FAMILY_A_PINS["@astrojs/mdx"]
+	) {
 		throw new Error(
 			`@astrojs/mdx must be ${FAMILY_A_PINS["@astrojs/mdx"]} under Family A`,
 		);
@@ -188,7 +192,9 @@ export function assertLockfileOverridesPeerSafe(repoRoot) {
 	const docs = parseAllDocuments(raw);
 	const lock = docs.at(-1);
 	if (!lock) {
-		throw new Error("unparseable pnpm-lock.yaml — missing compatibility evidence");
+		throw new Error(
+			"unparseable pnpm-lock.yaml — missing compatibility evidence",
+		);
 	}
 	const overrides = lock.get("overrides");
 	if (overrides && typeof overrides === "object") {
@@ -206,10 +212,15 @@ export function assertLockfileOverridesPeerSafe(repoRoot) {
 	}
 }
 
-export function assertConsumerEnforcementNotWeakened({ npmrcText = "", pnpmWorkspaceText = "" }) {
+export function assertConsumerEnforcementNotWeakened({
+	npmrcText = "",
+	pnpmWorkspaceText = "",
+}) {
 	for (const pattern of PROHIBITED_NPMRC) {
 		if (pattern.test(npmrcText)) {
-			throw new Error(`weakened peer enforcement in consumer .npmrc: ${pattern}`);
+			throw new Error(
+				`weakened peer enforcement in consumer .npmrc: ${pattern}`,
+			);
 		}
 	}
 	for (const pattern of PROHIBITED_PNPM_WORKSPACE) {
@@ -222,7 +233,9 @@ export function assertConsumerEnforcementNotWeakened({ npmrcText = "", pnpmWorks
 }
 
 export function evaluateMdxPeerSet(mdxVersion, resolved) {
-	const entry = MDX_ADMITTED_BY_CARET_8_1_6.find((e) => e.version === mdxVersion);
+	const entry = MDX_ADMITTED_BY_CARET_8_1_6.find(
+		(e) => e.version === mdxVersion,
+	);
 	if (!entry) {
 		throw new Error(`no peer evidence for @astrojs/mdx@${mdxVersion}`);
 	}
@@ -272,7 +285,10 @@ export function assertAdmittedRangePeerClean(manifest, lockResolved = null) {
 	);
 }
 
-export function auditPackedManifestCompatibility(manifest, lockResolved = null) {
+export function auditPackedManifestCompatibility(
+	manifest,
+	lockResolved = null,
+) {
 	if (!manifest || typeof manifest !== "object") {
 		throw new Error("missing or unparseable packed manifest");
 	}

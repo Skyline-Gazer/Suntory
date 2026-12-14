@@ -17,17 +17,17 @@ import {
 	readPackageManifest,
 } from "./check-package-boundary.mjs";
 import {
-	assertMdxFixtureRendered,
-	installThemeTarballStrict,
-	runConsumerBuildWithRetry,
-	seedMdxFixture,
-} from "./lib/dep-compat-consumer.mjs";
-import {
 	cleanupDir,
 	packTarballInRepo,
 	scaffoldConsumerSite,
 	scratchTmp,
 } from "./lib/consumer-contract.mjs";
+import {
+	assertMdxFixtureRendered,
+	installThemeTarballStrict,
+	runConsumerBuildWithRetry,
+	seedMdxFixture,
+} from "./lib/dep-compat-consumer.mjs";
 
 const repoRoot = defaultRepoRoot();
 const DEP_COMPAT_BASE =
@@ -40,11 +40,10 @@ const consumerE2e =
 	process.env.GITHUB_ACTIONS === "true";
 
 function baselineManifest() {
-	const raw = execFileSync(
-		"git",
-		["show", `${DEP_COMPAT_BASE}:package.json`],
-		{ cwd: repoRoot, encoding: "utf8" },
-	);
+	const raw = execFileSync("git", ["show", `${DEP_COMPAT_BASE}:package.json`], {
+		cwd: repoRoot,
+		encoding: "utf8",
+	});
 	return JSON.parse(raw);
 }
 
@@ -110,7 +109,8 @@ test("P-14 fail-closed: weakened consumer enforcement is rejected (NC-3)", () =>
 	assert.throws(
 		() =>
 			assertConsumerEnforcementNotWeakened({
-				pnpmWorkspaceText: "peerDependencyRules:\n  ignoreMissing:\n    - astro\n",
+				pnpmWorkspaceText:
+					"peerDependencyRules:\n  ignoreMissing:\n    - astro\n",
 			}),
 		/weakened peer enforcement/,
 	);
@@ -152,7 +152,9 @@ for (const packageManager of ["npm", "pnpm"]) {
 		timeout: 1_800_000,
 	}, (t) => {
 		const packDir = mkdtempSync(join(scratchTmp(), "dep-compat-pack-"));
-		const site = mkdtempSync(join(scratchTmp(), `dep-compat-${packageManager}-`));
+		const site = mkdtempSync(
+			join(scratchTmp(), `dep-compat-${packageManager}-`),
+		);
 		t.after(() => {
 			cleanupDir(packDir);
 			cleanupDir(site);
