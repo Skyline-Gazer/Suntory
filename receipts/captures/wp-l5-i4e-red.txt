@@ -1,21 +1,29 @@
-✖ S1: non-default locale publishes under zh-cn/posts/<slug>/ (17.573716ms)
-✔ S2: default locale destination unchanged (3.608823ms)
-✖ S3: two locales same slug produce distinct files with correct bytes (3.941096ms)
-✖ S4: nested attachment under non-default locale (4.304616ms)
-✔ S3-negative: same-locale collision still fails closed (5.098281ms)
-ℹ tests 5
+# WP-L5-I4E regression RED (round 2)
+# command: node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs
+# cwd: /home/ian/orca/workspaces/Suntory/logperch
+# baseline_sha: 352e4388e5ee061baf090021f2416002f0d04023
+# note: baseline src/lib/attachment-containment.ts and src/integration/attachment-publisher.ts only; regression test from working tree
+# stream: combined stdout+stderr
+
+✖ S1: non-default locale publishes under zh-cn/posts/<slug>/ (18.291209ms)
+✔ S2: default locale destination unchanged (3.382934ms)
+✖ S3: two locales same slug produce distinct files with correct bytes (4.217854ms)
+✖ S4: nested attachment under non-default locale (4.091516ms)
+✖ S5: configurable default locale (zh-CN) unprefixed, others prefixed (4.725309ms)
+✔ S3-negative: same-locale collision still fails closed (4.383387ms)
+ℹ tests 6
 ℹ suites 0
 ℹ pass 2
-ℹ fail 3
+ℹ fail 4
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 336.49269
+ℹ duration_ms 454.605094
 
 ✖ failing tests:
 
 test at scripts/wp-l5-i4e-attachment-locale.test.mjs:48:1
-✖ S1: non-default locale publishes under zh-cn/posts/<slug>/ (17.573716ms)
+✖ S1: non-default locale publishes under zh-cn/posts/<slug>/ (18.291209ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
   + actual - expected
   
@@ -38,8 +46,8 @@ test at scripts/wp-l5-i4e-attachment-locale.test.mjs:48:1
   }
 
 test at scripts/wp-l5-i4e-attachment-locale.test.mjs:93:1
-✖ S3: two locales same slug produce distinct files with correct bytes (3.941096ms)
-  Error [AttachmentError]: [ATTACHMENT_COLLISION] destination=posts/hello/photo.png ids=en/hello,zh-cn/hello sources=/home/ian/orca/workspaces/Suntory/logperch/.scratch/wp-i4e-s3-JLkCp1/src/content/posts/hello-en/photo.png, /home/ian/orca/workspaces/Suntory/logperch/.scratch/wp-i4e-s3-JLkCp1/src/content/posts/hello/photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)
+✖ S3: two locales same slug produce distinct files with correct bytes (4.217854ms)
+  Error [AttachmentError]: [ATTACHMENT_COLLISION] destination=posts/hello/photo.png ids=en/hello,zh-cn/hello sources=/home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/wp-i4e-s3-jcFxjf/src/content/posts/hello-en/photo.png, /home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/wp-i4e-s3-jcFxjf/src/content/posts/hello/photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)
       at planBundleAttachments (/home/ian/orca/workspaces/Suntory/logperch/src/lib/attachment-containment.ts:429:12)
       at publishBundleAttachments (/home/ian/orca/workspaces/Suntory/logperch/src/integration/attachment-publisher.ts:127:15)
       at publish (file:///home/ian/orca/workspaces/Suntory/logperch/scripts/wp-l5-i4e-attachment-locale.test.mjs:41:9)
@@ -51,11 +59,11 @@ test at scripts/wp-l5-i4e-attachment-locale.test.mjs:93:1
       at Test.run (node:internal/test_runner/test:1467:12)
       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
     code: 'ATTACHMENT_COLLISION',
-    sourcePaths: [ '/home/ian/orca/workspaces/Suntory/logperch/.scratch/wp-i4e-s3-JLkCp1/src/content/posts/hello-en/photo.png', '/home/ian/orca/workspaces/Suntory/logperch/.scratch/wp-i4e-s3-JLkCp1/src/content/posts/hello/photo.png' ]
+    sourcePaths: [ '/home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/wp-i4e-s3-jcFxjf/src/content/posts/hello-en/photo.png', '/home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/wp-i4e-s3-jcFxjf/src/content/posts/hello/photo.png' ]
   }
 
 test at scripts/wp-l5-i4e-attachment-locale.test.mjs:122:1
-✖ S4: nested attachment under non-default locale (4.304616ms)
+✖ S4: nested attachment under non-default locale (4.091516ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
   + actual - expected
   
@@ -78,3 +86,21 @@ test at scripts/wp-l5-i4e-attachment-locale.test.mjs:122:1
     operator: 'deepStrictEqual',
     diff: 'simple'
   }
+
+test at scripts/wp-l5-i4e-attachment-locale.test.mjs:145:1
+✖ S5: configurable default locale (zh-CN) unprefixed, others prefixed (4.725309ms)
+  Error [AttachmentError]: [ATTACHMENT_COLLISION] destination=posts/hello/photo.png ids=en/hello,zh-cn/hello sources=/home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/wp-i4e-s5-gyyZqz/src/content/posts/hello-en/photo.png, /home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/wp-i4e-s5-gyyZqz/src/content/posts/hello/photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)
+      at planBundleAttachments (/home/ian/orca/workspaces/Suntory/logperch/src/lib/attachment-containment.ts:429:12)
+      at publishBundleAttachments (/home/ian/orca/workspaces/Suntory/logperch/src/integration/attachment-publisher.ts:127:15)
+      at publish (file:///home/ian/orca/workspaces/Suntory/logperch/scripts/wp-l5-i4e-attachment-locale.test.mjs:41:9)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/logperch/scripts/wp-l5-i4e-attachment-locale.test.mjs:158:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'ATTACHMENT_COLLISION',
+    sourcePaths: [ '/home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/wp-i4e-s5-gyyZqz/src/content/posts/hello-en/photo.png', '/home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/wp-i4e-s5-gyyZqz/src/content/posts/hello/photo.png' ]
+  }
+EXIT:1

@@ -1,13 +1,22 @@
-✔ S1: non-default locale publishes under zh-cn/posts/<slug>/ (20.787789ms)
-✔ S2: default locale destination unchanged (4.221043ms)
-✔ S3: two locales same slug produce distinct files with correct bytes (7.356493ms)
-✔ S4: nested attachment under non-default locale (5.137998ms)
-✔ S3-negative: same-locale collision still fails closed (8.369759ms)
-ℹ tests 5
+# WP-L5-I4E regression GREEN (round 2)
+# command: node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs
+# cwd: /home/ian/orca/workspaces/Suntory/logperch
+# candidate_sha: 654ab0e7c48d0b733a3a3b8c809f8ee09d50518d
+# candidate_tree: 98cbd226072b2636f49a2f3b8aaacada03350de8
+# stream: combined stdout+stderr
+
+✔ S1: non-default locale publishes under zh-cn/posts/<slug>/ (20.679842ms)
+✔ S2: default locale destination unchanged (3.297345ms)
+✔ S3: two locales same slug produce distinct files with correct bytes (4.73752ms)
+✔ S4: nested attachment under non-default locale (4.214361ms)
+✔ S5: configurable default locale (zh-CN) unprefixed, others prefixed (4.845964ms)
+✔ S3-negative: same-locale collision still fails closed (7.569114ms)
+ℹ tests 6
 ℹ suites 0
-ℹ pass 5
+ℹ pass 6
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 457.223811
+ℹ duration_ms 341.968004
+EXIT:0
