@@ -23,6 +23,7 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 const MODULE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const STARTER_ROOT = join(MODULE_ROOT, "starter");
@@ -51,27 +52,54 @@ const MUTATION_FILES = [
 	"npm-shrinkwrap.json",
 ];
 
-function walkFiles(root, relDir, out, excluded = []) {
-	const abs = join(root, relDir);
-	const st = lstatSync(abs, { throwIfNoEntry: false });
-	if (!st) return;
-	if (st.isFile() || st.isSymbolicLink()) {
-		out.push(relDir.replace(/\\/g, "/"));
+function walkFiles(
+	root,
+	relative,
+	out,
+	{ excluded = [], userOwned = false, includeDirectories = userOwned } = {},
+	ancestors = new Set(),
+) {
+	const absolute = join(root, relative);
+	const linkStat = lstatSync(absolute, { throwIfNoEntry: false });
+	const stat =
+		userOwned && linkStat?.isSymbolicLink()
+			? (statSync(absolute, { throwIfNoEntry: false }) ?? linkStat)
+			: linkStat;
+	if (!stat) return;
+	const path = relative.replace(/\\/g, "/");
+	if (stat.isFile() || stat.isSymbolicLink()) {
+		out.push(path);
 		return;
 	}
-	if (!st.isDirectory()) return;
-	for (const name of readdirSync(abs).sort()) {
-		const child = join(relDir, name);
-		if (!excluded.includes(child)) walkFiles(root, child, out, excluded);
+	if (!stat.isDirectory()) return;
+	const realDirectory = userOwned ? realpathSync(absolute) : undefined;
+	if (userOwned) {
+		assert.ok(
+			!ancestors.has(realDirectory),
+			`cycle in user-owned directory: ${path}`,
+		);
+		ancestors.add(realDirectory);
 	}
+	if (relative && includeDirectories) out.push(path);
+	for (const name of readdirSync(absolute).sort()) {
+		const child = join(relative, name);
+		if (!excluded.includes(child))
+			walkFiles(
+				root,
+				child,
+				out,
+				{ excluded, userOwned, includeDirectories },
+				ancestors,
+			);
+	}
+	if (userOwned) ancestors.delete(realDirectory);
 }
 
 export function collectUserOwnedPaths(siteRoot) {
 	const paths = [];
-	for (const entry of USER_OWNED_RELATIVE) {
-		walkFiles(siteRoot, entry, paths);
+	for (const entry of [...USER_OWNED_RELATIVE, ...USER_ENV_FILES]) {
+		walkFiles(siteRoot, entry, paths, { userOwned: true });
 	}
-	for (const envName of USER_ENV_FILES) walkFiles(siteRoot, envName, paths);
 	return [...new Set(paths)].sort();
 }
 
@@ -79,29 +107,56 @@ function sha256(bytes) {
 	return createHash("sha256").update(bytes).digest("hex");
 }
 
-function fingerprint(root, path) {
+function fingerprint(root, path, { userOwned = false } = {}) {
 	const absolute = join(root, path);
-	const stat = lstatSync(absolute);
-	const type = stat.isSymbolicLink() ? "symlink" : "file";
+	const linkStat = lstatSync(absolute);
+	const link = linkStat.isSymbolicLink()
+		? readlinkSync(absolute, { encoding: "buffer" })
+		: undefined;
+	const stat =
+		userOwned && link
+			? (statSync(absolute, { throwIfNoEntry: false }) ?? linkStat)
+			: linkStat;
+	const type = stat.isDirectory()
+		? "directory"
+		: stat.isSymbolicLink()
+			? "symlink"
+			: "file";
 	const bytes =
-		type === "symlink"
-			? readlinkSync(absolute, { encoding: "buffer" })
-			: readFileSync(absolute);
-	return { path, type, sha256: sha256(bytes), mtimeMs: stat.mtimeMs, bytes };
+		type === "directory"
+			? Buffer.alloc(0)
+			: type === "symlink"
+				? link
+				: readFileSync(absolute);
+	return {
+		path,
+		type,
+		sha256: sha256(bytes),
+		mtimeMs: stat.mtimeMs,
+		bytes,
+		...(userOwned && link && { linkSha256: sha256(link) }),
+	};
 }
 
 /** Stable SHA-256 manifest, optionally covering the entire consumer mutation scope. */
 export function hashUserTree(siteRoot, { complete = false } = {}) {
 	const paths = complete ? [] : collectUserOwnedPaths(siteRoot);
-	if (complete) walkFiles(siteRoot, "", paths, ["node_modules", "dist"]);
+	if (complete)
+		walkFiles(siteRoot, "", paths, {
+			excluded: ["node_modules", "dist"],
+			includeDirectories: true,
+		});
 	const files = [];
 	const manifests = Object.fromEntries(
 		MUTATION_FILES.map((path) => [path, null]),
 	);
 	const hasher = createHash("sha256");
 	for (const path of paths.sort()) {
-		const { sha256, type, bytes } = fingerprint(siteRoot, path);
-		const file = { path, type, sha256 };
+		const {
+			bytes,
+			mtimeMs: _mtime,
+			...file
+		} = fingerprint(siteRoot, path, { userOwned: !complete });
 		files.push(file);
 		if (complete && MUTATION_FILES.includes(path)) {
 			manifests[path] = { ...file, base64: bytes.toString("base64") };
@@ -115,6 +170,25 @@ export function hashUserTree(siteRoot, { complete = false } = {}) {
 		aggregate: hasher.digest("hex"),
 		...(complete && { manifests }),
 	};
+}
+
+function manifestOnlyUpdatesTheme(before, after) {
+	if (!before || !after) return false;
+	let previous;
+	let updated;
+	try {
+		previous = JSON.parse(Buffer.from(before.base64, "base64"));
+		updated = JSON.parse(Buffer.from(after.base64, "base64"));
+	} catch (error) {
+		if (error instanceof SyntaxError) return false;
+		throw error;
+	}
+	const theme = updated?.dependencies?.["suntory-theme"];
+	if (!previous || typeof theme !== "string" || !theme.startsWith("file:"))
+		return false;
+	delete previous.dependencies?.["suntory-theme"];
+	delete updated.dependencies["suntory-theme"];
+	return isDeepStrictEqual(previous, updated);
 }
 
 export function assertConsumerMutation(
@@ -146,7 +220,12 @@ export function assertConsumerMutation(
 			? "user-owned file"
 			: expected.includes(path) &&
 					(!oldFile || oldFile.type === "file") &&
-					(!newFile || newFile.type === "file")
+					newFile?.type === "file" &&
+					(path !== "package.json" ||
+						manifestOnlyUpdatesTheme(
+							before.manifests[path],
+							after.manifests[path],
+						))
 				? "expected package-manager manifest or lockfile change"
 				: "unexpected path or file type";
 		mutations.push({
@@ -172,8 +251,12 @@ export function assertConsumerMutation(
 export function assertUserTreeUnchanged(before, after, label = "user tree") {
 	if (before.aggregate !== after.aggregate) {
 		const diff = [];
-		const beforeMap = new Map(before.files.map((f) => [f.path, f.sha256]));
-		const afterMap = new Map(after.files.map((f) => [f.path, f.sha256]));
+		const beforeMap = new Map(
+			before.files.map((file) => [file.path, JSON.stringify(file)]),
+		);
+		const afterMap = new Map(
+			after.files.map((file) => [file.path, JSON.stringify(file)]),
+		);
 		for (const key of new Set([...beforeMap.keys(), ...afterMap.keys()])) {
 			if (beforeMap.get(key) !== afterMap.get(key)) {
 				diff.push(
@@ -394,7 +477,10 @@ function measureCapacity(label) {
 	console.log(
 		`capacity ${new Date().toISOString()} ${label} freeBytes=${freeBytes}\n${reading}`,
 	);
-	capacityBlocked ||= freeBytes < 1536n * 1024n * 1024n;
+	if (freeBytes < 1536n * 1024n * 1024n) {
+		capacityBlocked = true;
+		console.log("BLOCKED_CAPACITY");
+	}
 	return capacityBlocked;
 }
 
@@ -423,6 +509,13 @@ export function runConsumerBuild(
 	const staleOutputMethod = "remove dist before build and verify absence";
 	rmSync(dist, { recursive: true, force: true });
 	assert.equal(lstatSync(dist, { throwIfNoEntry: false }), undefined);
+	const env = Object.fromEntries(
+		["PATH", "HOME", "TMPDIR", "TEMP", "TMP", "LANG", "LC_ALL", "CI"].map(
+			(key) => [key, process.env[key]],
+		),
+	);
+	env.BASE_URL = baseUrl;
+	env.npm_config_registry = OFFICIAL_REGISTRY;
 	const startedAt = new Date().toISOString();
 	const { result, blocked } = (() => {
 		try {
@@ -430,7 +523,7 @@ export function runConsumerBuild(
 				result: withCapacity(`${packageManager} consumer build`, () =>
 					spawnSync(packageManager, args, {
 						cwd: siteRoot,
-						env: registryEnv({ BASE_URL: baseUrl }),
+						env,
 						encoding: "utf8",
 						maxBuffer: 64 * 1024 * 1024,
 					}),

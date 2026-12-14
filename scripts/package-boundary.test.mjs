@@ -7,6 +7,7 @@ import {
 	mkdtempSync,
 	readFileSync,
 	rmSync,
+	symlinkSync,
 	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -335,6 +336,128 @@ test("R9 negative: user-file overwrite is detected by the user-tree hasher", () 
 		/hash mismatch/,
 	);
 	cleanupDir(site);
+});
+
+test("R9 evidence rejects consumer manifest and lockfile data loss", (t) => {
+	const site = mkdtempSync(join(scratchTmp(), "suntory-r9-mutation-control-"));
+	t.after(() => cleanupDir(site));
+	const manifest = join(site, "package.json");
+	const lockfile = join(site, "package-lock.json");
+	const initial = {
+		scripts: { build: "astro build" },
+		dependencies: { astro: "7.4.14", "suntory-theme": "6.17.0" },
+	};
+	writeFileSync(manifest, JSON.stringify(initial));
+	writeFileSync(lockfile, "{}");
+	const before = hashUserTree(site, { complete: true });
+	const expected = {
+		...initial,
+		dependencies: {
+			...initial.dependencies,
+			"suntory-theme": "file:theme.tgz",
+		},
+	};
+	writeFileSync(manifest, JSON.stringify(expected));
+	assert.doesNotThrow(() =>
+		assertConsumerMutation(
+			before,
+			hashUserTree(site, { complete: true }),
+			"npm",
+		),
+	);
+	writeFileSync(manifest, JSON.stringify({ ...expected, scripts: {} }));
+	assert.throws(
+		() =>
+			assertConsumerMutation(
+				before,
+				hashUserTree(site, { complete: true }),
+				"npm",
+			),
+		/unexpected consumer mutation/,
+	);
+	writeFileSync(manifest, "{");
+	assert.throws(
+		() =>
+			assertConsumerMutation(
+				before,
+				hashUserTree(site, { complete: true }),
+				"npm",
+			),
+		/unexpected consumer mutation/,
+	);
+	writeFileSync(manifest, JSON.stringify(expected));
+	rmSync(lockfile);
+	assert.throws(
+		() =>
+			assertConsumerMutation(
+				before,
+				hashUserTree(site, { complete: true }),
+				"npm",
+			),
+		/unexpected consumer mutation/,
+	);
+});
+
+test("R9 evidence detects user-owned empty directory removal", (t) => {
+	const site = mkdtempSync(join(scratchTmp(), "suntory-r9-empty-dir-control-"));
+	t.after(() => cleanupDir(site));
+	mkdirSync(join(site, "content"));
+	const before = hashUserTree(site);
+	const completeBefore = hashUserTree(site, { complete: true });
+	rmSync(join(site, "content"), { recursive: true });
+	assert.throws(
+		() =>
+			assertConsumerMutation(
+				completeBefore,
+				hashUserTree(site, { complete: true }),
+				"npm",
+			),
+		/unexpected consumer mutation/,
+	);
+	assert.throws(
+		() => assertUserTreeUnchanged(before, hashUserTree(site)),
+		/hash mismatch/,
+	);
+});
+
+test("R9 evidence detects changes to symlinked user files", (t) => {
+	const scratch = mkdtempSync(join(scratchTmp(), "suntory-r9-link-control-"));
+	t.after(() => cleanupDir(scratch));
+	const site = join(scratch, "site");
+	const target = join(scratch, "user-content");
+	mkdirSync(site);
+	mkdirSync(target);
+	symlinkSync(target, join(site, "content"), "dir");
+	const post = join(target, "post.md");
+	writeFileSync(post, "original");
+	const before = hashUserTree(site);
+	writeFileSync(post, "changed");
+	assert.throws(
+		() => assertUserTreeUnchanged(before, hashUserTree(site)),
+		/hash mismatch/,
+	);
+});
+
+test("R9 evidence build transcripts do not inherit arbitrary environment values", (t) => {
+	const site = mkdtempSync(join(scratchTmp(), "suntory-r9-env-control-"));
+	t.after(() => cleanupDir(site));
+	t.after(() => delete process.env.SUNTORY_TEST_TRANSCRIPT_SECRET);
+	process.env.SUNTORY_TEST_TRANSCRIPT_SECRET = "synthetic-test-value";
+	writeFileSync(
+		join(site, "package.json"),
+		JSON.stringify({ scripts: { build: "node probe.cjs" } }),
+	);
+	writeFileSync(
+		join(site, "probe.cjs"),
+		[
+			'console.log(process.env.SUNTORY_TEST_TRANSCRIPT_SECRET ?? "isolated");',
+			'console.error("stderr from probe");',
+		].join("\n"),
+	);
+	const build = runConsumerBuild(site);
+	assert.equal(build.status, 0);
+	assert.match(build.stdout, /isolated/);
+	assert.match(build.stderr, /stderr from probe/);
 });
 
 test("R9 negative: install that requires legacy peer overrides fails closed", () => {
