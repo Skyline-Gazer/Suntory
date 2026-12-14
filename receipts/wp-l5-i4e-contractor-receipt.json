@@ -10,16 +10,21 @@
     "receipt_only_commits": [
       "82ba052568a7adfe7214848d30a698e9182fda78",
       "66dcad59343e177a113517eefab1729eadbe8306",
-      "adb451f1f51ae7021170b45d6f80fbd204e3b974"
+      "adb451f1f51ae7021170b45d6f80fbd204e3b974",
+      "d9f54f86d563e624323167a03df03172cc855ba0"
     ],
-    "head_after_receipt": "adb451f1f51ae7021170b45d6f80fbd204e3b974",
-    "tree_after_receipt": "dd5217b2c2db621f91e2191cc8e721785b5ddc00",
-    "branch": "feat/wp-l5-i4e-attachment-locale"
+    "branch": "feat/wp-l5-i4e-attachment-locale",
+    "branch_head_resolution": "Resolve the current branch tip with git rev-parse HEAD on the delivered branch; it is not recorded in this receipt because a receipt cannot name the commit that contains it."
   },
   "contract": {
     "path": "docs/wp-l5-i4e-contract.md",
     "sha256": "6e349b8adddceaf3571251b9690e254426416a75847dc53695bc0796f7cbbe2e",
-    "dispatch_hash_match": true
+    "dispatch_hash_match": true,
+    "delta_v1_1": {
+      "path": "docs/wp-l5-i4e-contract-delta-v1.1.md",
+      "sha256": "afad21efca5b58029007e00c4757ace5e857d91fbf19b2ad4dd8f664a712d8ba",
+      "dispatch_hash_match": true
+    }
   },
   "implementation_summary": {
     "change": "planBundleAttachments now prefixes destinations with the canonical locale segment when it differs from the site default, using qualifiedId/routeSlug and canonicalLocale (defaultLocale passed from publishBundleAttachments).",
