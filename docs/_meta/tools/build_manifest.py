@@ -18,7 +18,7 @@ from manifest_io import dumps_json  # noqa: E402
 
 ARCH_BASE = "393c750da609847d5c7702b9426d40ce5e923615"
 REA_SHA = "1fd95159a843aecc544b3715a3eebe79f57b01ca"
-DEV_SHA = "c8b3c13495d969da621df49d4135c0ec080cb7b3"
+DEV_SHA = "352e4388e5ee061baf090021f2416002f0d04023"
 
 REA_INV = "docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories"
 REA_MAT = "docs/audit/retrospective-2026-12/wp-01/attempt-02/matrices"
@@ -336,15 +336,26 @@ def main() -> None:
             }
         )
 
+    prev: dict | None = None
+    if OUT.is_file():
+        prev = json.loads(OUT.read_text(encoding="utf-8"))
+
+    pinned_commits: dict = {
+        "rea_audit": REA_SHA,
+        "dev_product": DEV_SHA,
+    }
+    if prev:
+        for key, val in (prev.get("pinned_commits") or {}).items():
+            if key != "dev_product":
+                pinned_commits.setdefault(key, val)
+
     manifest = {
         "schema_version": 1,
         "generated_by": "docs/_meta/tools/build_manifest.py",
         "archive_baseline_tag": "archive/audit-and-analysis/baseline-2026-12-08",
         "archive_baseline_sha": ARCH_BASE,
-        "pinned_commits": {
-            "rea_audit": REA_SHA,
-            "dev_product": DEV_SHA,
-        },
+        "pinned_commits": pinned_commits,
+        "product_dev_index_sha": DEV_SHA,
         "rea_inventory_refs": {
             "wp_inventory": ref(REA_SHA, f"{REA_INV}/wp-inventory.tsv"),
             "gate_inventory": ref(REA_SHA, f"{REA_INV}/gate-inventory.tsv"),
@@ -356,6 +367,19 @@ def main() -> None:
         "entries": entries,
         "file_catalog": catalog,
     }
+    if prev:
+        supplement = prev.get("delivery_reconciliation_supplement")
+        if supplement:
+            manifest["delivery_reconciliation_supplement"] = supplement
+        prev_entries = {row["id"]: row for row in (prev.get("entries") or []) if row.get("id")}
+        for row in manifest["entries"]:
+            prior = prev_entries.get(row["id"])
+            if not prior:
+                continue
+            if prior.get("delivery_reconciliation"):
+                row["delivery_reconciliation"] = prior["delivery_reconciliation"]
+            if prior.get("note") and not row.get("note"):
+                row["note"] = prior["note"]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(dumps_json(manifest), encoding="utf-8")
     print(f"Wrote {OUT} ({len(entries)} entries, {len(catalog)} catalog paths)")
