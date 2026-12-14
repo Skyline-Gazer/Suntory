@@ -37,11 +37,11 @@ function writeBundle(root, dir, frontmatter, files) {
 	}
 }
 
-function publish(root, dist) {
+function publish(root, dist, defaultLocale = "en") {
 	return publishBundleAttachments({
 		contentRoot: path.join(root, "src", "content", "posts"),
 		distDir: dist,
-		defaultLocale: "en",
+		defaultLocale,
 	});
 }
 
@@ -135,6 +135,38 @@ test("S4: nested attachment under non-default locale", () => {
 			existsSync(
 				path.join(dist, "zh-cn", "posts", "hello", "img", "deep", "photo.png"),
 			),
+		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+		rmSync(dist, { recursive: true, force: true });
+	}
+});
+
+test("S5: configurable default locale (zh-CN) unprefixed, others prefixed", () => {
+	const root = scratch("s5");
+	const dist = scratch("s5-dist");
+	try {
+		writeBundle(root, "hello", "title: t\npublished: 2026-01-01\nlang: zh-CN", [
+			["photo.png", "ZH-DEFAULT"],
+		]);
+		writeBundle(
+			root,
+			"hello-en",
+			"title: t\npublished: 2026-01-01\nslug: hello\nlang: en",
+			[["photo.png", "EN-PREFIXED"]],
+		);
+		const result = publish(root, dist, "zh-CN");
+		assert.deepEqual(
+			result.published.map((p) => p.destination).sort(),
+			["en/posts/hello/photo.png", "posts/hello/photo.png"],
+		);
+		assert.equal(
+			readFileSync(path.join(dist, "posts", "hello", "photo.png"), "utf8"),
+			"ZH-DEFAULT",
+		);
+		assert.equal(
+			readFileSync(path.join(dist, "en", "posts", "hello", "photo.png"), "utf8"),
+			"EN-PREFIXED",
 		);
 	} finally {
 		rmSync(root, { recursive: true, force: true });

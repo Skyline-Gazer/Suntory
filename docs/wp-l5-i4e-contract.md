@@ -1,351 +1,243 @@
-# WP-L5-I4E — Locale-aware attachment publication
+# WP-L5-I4E — contract revision 1.1 (locale-aware attachment publication)
 
-- **Work Package:** `WP-L5-I4E`
-- **Acceptance Gate:** `GATE-L5-I4E` (exactly one; single designated Gate Owner)
-- **Independent Review:** `REV-L5-I4E` (mandatory immediately after GATE output)
-- **Revision:** 1.0 — frozen 2026-12-14
+- **Work Package:** `WP-L5-I4E` (unchanged identifier; this is a revision of the same contract, not a new work package)
+- **Acceptance Gate:** `GATE-L5-I4E` (exactly one; rounds 2..N are rounds of this gate)
+- **Independent Review:** `REV-L5-I4E`
+- **Revision:** 1.1 — prepared 2026-12-14, **supersedes revision 1.0 entirely**
+- **Superseded artefacts:** `docs/wp-l5-i4e-contract.md` (v1.0) and `docs/wp-l5-i4e-contract-delta-v1.1.md`. Both are withdrawn as the effective basis and preserved unaltered in history. The delta's scope-allowlist correction is folded into §5 below; nothing else of it survives as a separate instrument.
 - **Product baseline:** `352e4388e5ee061baf090021f2416002f0d04023`, tree `4048854eab0fed325cc4780b0ee11f4472f36459`
-- **Defect provenance:** `ce93f708`; `receipts/captures/i4d-attachment-locale-gap.txt`
-- **Prepared by:** GC (coordination). **Implementation:** one accountable Contractor. **Acceptance:** Gate Owner + independent review, neither of them the Contractor.
-
-This contract is frozen before implementation. It is committed to the product repository in the
-same batch as the code it governs (`docs/wp-l5-i4e-contract.md`), so that the accepted artefact and
-the contract that judged it share one history. Any change requires an explicit Owner amendment, a
-revision bump and revalidation of every affected condition.
-
----
+- **Defect provenance:** reported at `ce93f708`; capture `receipts/captures/i4d-attachment-locale-gap.txt`
 
 ## 0. Authority
 
-The Owner decision of 2026-12-14 on item 68, quoted verbatim:
+This revision implements the Owner directive of 2026-12-14, §C. The directive's own words bind:
 
-> Owner Decision: Option 1 — publish bundle attachments under the corresponding post's locale-aware
-> route. Authorize one additional, independently scoped Work Package for this defect before
-> Pre-Alpha closeout.
->
-> ### Contract-Based Engineering (CBE)
-> Freeze the contract before implementation. Establish exactly one acceptance gate for this WP, with
-> a single designated Gate Owner and independent QA.
->
-> ### Required Behaviour
-> The attachment publication destination MUST be derived from the same canonical route semantics as
-> its owning post.
->
-> | Scenario | Post URL | Attachment URL |
-> |---|---|---|
-> | Default locale | `/posts/hello/` | `/posts/hello/photo.png` |
-> | Non-default locale | `/zh-CN/posts/hello/` | `/zh-CN/posts/hello/photo.png` |
-> | Non-root base path | `/blog/zh-CN/posts/hello/` | `/blog/zh-CN/posts/hello/photo.png` |
->
-> The examples assume the existing routing policy leaves the default locale unprefixed. Preserve the
-> approved routing policy rather than introducing a new one.
->
-> ### Implementation Constraints
-> - Reuse the authoritative post-route resolution logic. Do not introduce an independent
->   locale-routing implementation for attachments.
-> - Preserve relative attachment references without requiring Markdown rewriting, HTML `<base>`
->   elements, or author-side workarounds.
-> - Preserve existing attachment eligibility, visibility, exclusion, collision-detection and
->   path-safety semantics.
-> - Do not introduce compatibility aliases, redirects or duplicate unprefixed publication unless
->   separately authorized.
-> - Keep the four previously authorized WPs and their acceptance contracts unchanged.
-> - Update affected documentation and remove the workaround once the corrected behaviour has been
->   verified.
->
-> ### Acceptance Gate
-> The single acceptance gate MUST verify:
-> 1. Default-locale attachment publication remains unchanged.
-> 2. Non-default-locale attachments are physically published under their owning post's canonical
->    route.
-> 3. Identical post slugs and attachment filenames across supported locales do not cause overwrites
->    or cross-locale resource leakage.
-> 4. Relative Markdown links and image references resolve successfully against actual generated
->    pages.
-> 5. Root and non-root base-path deployments both work.
-> 6. Existing publication visibility and attachment security policies remain intact.
-> 7. Nested attachment paths and other currently supported attachment-reference forms remain
->    functional.
-> 8. The regression test fails against the defective baseline and passes against the corrected
->    candidate.
-> 9. Relevant existing regression suites pass against the final candidate.
->
-> ### Execution and Closeout
-> Use `ce93f708` and `receipts/captures/i4d-attachment-locale-gap.txt` as defect provenance.
-> Independently establish the current implementation baseline before dispatch. Apply TDD and
-> independent QA. Require machine-verifiable evidence from the real publisher, generated build
-> output and runtime resource resolution. Use fail-closed acceptance. Do not inherit historical PASS
-> verdicts or treat mocked path construction as sufficient behavioural evidence.
->
-> This authorization covers contract preparation and implementation of this bounded WP only.
-> Existing merge and Pre-Alpha closeout authorization boundaries remain unchanged.
+> Option 1 is approved as the product requirement. Bundle attachments must follow the canonical route
+> semantics of their owning post. Authorize exactly one additional bounded product WP and exactly one
+> acceptance gate. … The requirements in this section constitute the authorized normative scope for
+> preparing and freezing the Item 68 contract. The contract must not add new normative requirements
+> without further Project Owner approval.
 
----
+**No acceptance predicate in this contract exceeds §C.4's eleven.** Where this document states
+something else — a preserved behaviour, an evidence standard, a scope limit — it is either a
+restatement of a §C.2/§C.3 constraint or a statement of *how* a §C.4 predicate is to be verified. It
+is not an additional requirement. Any evaluator who believes a clause does exceed §C must say so and
+treat that clause as non-binding.
 
-## 1. Baseline, measured (not inherited)
+Approval binds this file's digest. A subsequently altered clause is a new revision needing its own
+approval.
 
-GC measured the current implementation at `352e4388e` on 2026-12-14 by driving the real publisher
-(`publishBundleAttachments`, which performs its own bundle enumeration) against synthetic content
-roots. Capture: `receipts/captures/i4e-baseline-352e4388e.txt`, sha256
+## 1. Baseline
+
+Revision 1.0 recorded a baseline measured at `352e4388e`. That measurement stands and is reproduced
+here, because §C.4 requires it: the defect must be shown RED against the actual defective baseline.
+
+Capture: `receipts/captures/i4e-baseline-352e4388e.txt`, sha256
 `23811e478e51380d4721eafb971a710d737b39e224e6271662d93f0a3730dcd7`; probe
 `scratch/i4e-baseline-probe.mjs`, sha256
 `46f7f5b1226e5e103d75d1f2e4b53e38df2ad22bc58e59f1bb503e5f67e2c700`.
 
-| Scenario | Fixture | Measured destination | Page route |
+| Scenario | Fixture | Destination at baseline | Page route |
 |---|---|---|---|
 | S1 non-default locale | `hello/index.md`, `lang: zh-CN` | `posts/hello/photo.png` | `/<locale>/posts/hello/` |
 | S2 default locale | `hello/index.md`, no `lang` | `posts/hello/photo.png` | `/posts/hello/` |
-| S3 two locales, same slug, same filename | `hello` (`zh-CN`) and `hello-en` (`slug: hello`, `en`) | **throws `ATTACHMENT_COLLISION`** naming `en/hello` and `zh-cn/hello` | two pages |
+| S3 two locales, one slug, one filename | `hello` (`zh-CN`), `hello-en` (`slug: hello`, `en`) | **`ATTACHMENT_COLLISION`**, build aborts | two pages |
 | S4 nested, non-default locale | `hello/index.md`, `img/deep/photo.png` | `posts/hello/img/deep/photo.png` | `/<locale>/posts/hello/` |
 
-Two symptoms follow from one cause. The destination is built as
-`posts/${routeSlug}/${reference}` from a locale-*unqualified* `routeSlug`, while the page route is
-locale-qualified:
+One cause, two symptoms: the destination is built from a locale-**unqualified** route slug while the
+page route is locale-qualified. S1/S4 misplace the file; S3 makes a legitimate multilingual site
+unbuildable.
 
-- **S1/S4** — a relative link from a non-default-locale page resolves under the locale prefix and
-  does not find the file. There is no `<base>` element and no relative-link rewriting, so nothing
-  corrects it.
-- **S3** — two locales legitimately sharing a post slug and an attachment filename collide on one
-  physical output path, so the build fails closed. A multilingual site cannot publish that pair.
+§C.4 also requires recovering the original capture and independently verifying the current
+implementation baseline. Both are done: the original capture is at the path above and the current
+baseline was re-measured at `352e4388e`, which is still `origin/dev`.
 
-**The existing unit test does not catch this.** `scripts/attachment-containment.test.mjs` builds its
-entries with `routeSlug: qualifiedId`, so its "locale-qualified destinations" case passes a
-locale-qualified route slug that production never supplies. It is a mock of path construction, and
-the Owner's directive excludes exactly that as behavioural evidence.
+## 2. Canonical locale form
 
----
-
-## 2. Canonical locale form (binding clarification)
-
-The Owner's table writes `/zh-CN/…`. The product's authoritative form is **lowercase**: the site
+The directive's table writes `/zh-CN/…`. The product's authoritative form is **lowercase**: the site
 config schema constrains every locale to `^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$`
-(`src/integration/config-schema.ts:20`), the route builder emits the configured `servedLocale`
-verbatim, and post locales are canonicalised to lowercase BCP-47
-(`canonicalPostLocale` → `canonicalLocale().normalized`, `src/lib/content-identity.ts:242`). A site
-therefore routes a `lang: zh-CN` post at `/zh-cn/posts/hello/`.
+(`src/integration/config-schema.ts:20`), the route builder emits the configured locale verbatim, and
+post locales canonicalise to lowercase BCP-47 (`canonicalPostLocale` → `canonicalLocale().normalized`).
+A site therefore routes a `lang: zh-CN` post at `/zh-cn/posts/hello/`.
 
-Consequences the Contractor and Gate must both honour:
+The binding requirement is **equality with the route segment, byte for byte** — not the spelling in
+the illustrative table. The locale segment must not be re-cased.
 
-- The attachment's locale segment must be **byte-identical** to the post's route segment. It is
-  lowercase, and it must not be re-cased, title-cased or "corrected" to the spelling in the Owner's
-  illustrative table.
-- The Owner's example is illustrative of *shape*, not of case. The binding requirement is
-  **equality with the route**, whatever the configured form is.
-- Equality is provable rather than assumed: a post receives a page only when its canonical locale
-  equals the configured `servedLocale` (`getSortedPostsForRoutes`), so for every post that has a
-  page — and every attachment-bearing entry is routable — the canonical locale and the route
-  segment are the same string.
+Equality is provable rather than assumed: a post receives a page only when its canonical locale equals
+the configured served locale (`getSortedPostsForRoutes`), so for every post that has a page — and
+every attachment-bearing entry is routable — the canonical locale and the route segment are the same
+string.
 
----
+§C.2 additionally requires that a **configurable default locale** keep working. The default locale is
+whatever the site config declares; a site whose default is not `en` must publish its default-locale
+attachments unprefixed and its other locales prefixed. This is acceptance predicate 7 and it was not
+in revision 1.0.
 
-## 3. Required behaviour (normative)
+## 3. Required behaviour
 
-**B1.** The publication destination of every bundle attachment is derived from the same canonical
-route semantics as its owning post. Concretely, for a routable post whose route is
-`<prefix>/posts/<routeSlug>/`, every attachment of that bundle is published at
-`<prefix>/posts/<routeSlug>/<reference>`, where `<prefix>` is empty for the default locale and
-`/<locale>` for any other locale.
+**B1.** Every bundle attachment is published at `<prefix>/posts/<routeSlug>/<reference>`, where
+`<prefix>` is empty for the site's default locale and `/<locale>` for any other supported locale.
+The prefix derives from the same canonical route semantics as the owning post (§C.2).
 
-**B2.** The destination is **output-relative** (relative to the build output root). It must not
-contain the site base path. With `BASE_URL=/blog/` the file still lands at
+**B2.** The destination is **output-relative**, relative to the build output root, and must not
+contain the site base path. With `BASE_URL=/blog/` the file lands at
 `<dist>/<locale>/posts/<routeSlug>/<reference>` and is served at
-`/blog/<locale>/posts/<routeSlug>/<reference>`; the base path is applied by the server/URL layer,
-not baked into the destination. (This is already true of the unprefixed case and must stay true.)
+`/blog/<locale>/posts/<routeSlug>/<reference>`. Public URL construction and filesystem publication
+destination are distinct, and no duplicate deployment-base directory may appear in generated output
+(§C.2).
 
-**B3.** Default-locale publication is byte-for-byte unchanged: destination, ordering, dedup result
-and copy behaviour are identical to the baseline.
+**B3.** Default-locale publication is unchanged from the baseline: destination, ordering, dedup
+result and copy behaviour identical.
 
 **B4.** Identical route slugs and identical attachment filenames in different supported locales
-publish to distinct destinations and neither overwrites nor is served in place of the other.
+publish to distinct destinations; neither overwrites the other and neither is served in place of the
+other (§C.3, §C.4.4).
 
-**B5.** A relative Markdown link or image reference from a generated page resolves to the published
-file: for a page at `<prefix>/posts/<routeSlug>/`, `photo.png` and `img/deep/photo.png` resolve to
-the published attachment of that same post.
+**B5.** A relative Markdown link or image reference from a generated page resolves to that post's
+published attachment bytes (§C.4.3).
 
-**B6.** Every existing guarantee is preserved unchanged: eligibility (`readBundle`'s exclusion of
-`private`/`password`/`passwordHint`/`encrypted` and non-routable posts), protected-bundle
-boundaries (`protectedPost`, `ATTACHMENT_PROTECTED_SOURCE`), lexical and realpath containment
-(`ATTACHMENT_TRAVERSAL`, `ATTACHMENT_SYMLINK_ESCAPE`, `ATTACHMENT_BUNDLE_ESCAPE`), the
-missing/non-regular-file failures, the file-versus-directory collision rule, NFC/case-insensitive
-collision detection, the output-collision guard (`ATTACHMENT_OUTPUT_COLLISION`), the zero-partial-
-output guarantee, and the TOCTOU re-verification in `copyAttachment`.
+**B6.** Every existing guarantee is preserved unchanged: eligibility (exclusion of
+`private`/`password`/`passwordHint`/`encrypted` and non-routable posts), protected-bundle boundaries
+(`ATTACHMENT_PROTECTED_SOURCE`), lexical and realpath containment (`ATTACHMENT_TRAVERSAL`,
+`ATTACHMENT_SYMLINK_ESCAPE`, `ATTACHMENT_BUNDLE_ESCAPE`), missing-file and non-regular-file failures,
+the file-versus-directory collision rule, NFC/case-insensitive collision detection,
+`ATTACHMENT_OUTPUT_COLLISION`, zero-partial-output cleanup, and the TOCTOU re-verification in
+`copyAttachment` (§C.3, §C.4.5, §C.4.8).
 
-**B7.** Nested attachment paths keep their subdirectory structure beneath the post's route
-(`<prefix>/posts/<routeSlug>/img/deep/photo.png`), and every currently supported reference form
-continues to work.
+**B7.** Nested attachment paths keep their subdirectory structure beneath the post's route, and every
+currently supported reference form continues to work (§C.4.9).
 
-**B8.** Same-realpath deduplication still applies where it applied before: a duplicate that resolves
-to an already-planned destination within the same post is reported in `deduplicated`, not published
-twice. A shared source file referenced from two different locales now legitimately publishes once
-per locale — that is B4, not a regression.
+**B8.** Same-realpath deduplication still applies within a post: a duplicate resolving to an
+already-planned destination is reported in `deduplicated`, not published twice. A source shared
+across two locales now publishes once per locale — that is B4, not a regression.
 
-**B9.** A post whose `lang` is not among the configured supported locales is a pre-existing
-out-of-scope condition: it receives no page, and its attachments remain orphan output. The
-destination must not collide with any supported locale's route. The Contractor must record what
-that case now produces; the Gate must confirm it creates no cross-locale collision and must not
-require a policy change for it.
+**B9.** A post whose `lang` is not among the configured supported locales receives no page; its
+attachments remain orphan output and must not collide with any supported locale's route. The
+Contractor records what that case produces; the Gate confirms no cross-locale collision and does not
+require a policy change.
 
----
+## 4. Constraints
 
-## 4. Implementation constraints (binding)
+**C1.** Reuse the authoritative post-route resolution semantics. Do not create an independent
+locale-routing implementation for attachments. The locale used for the destination must come from the
+same canonicalisation the route uses.
 
-**C1.** Reuse the authoritative post-route resolution logic. Do not introduce an independent
-locale-routing implementation for attachments. The locale value used for the destination must come
-from the same canonicalisation the route uses — the canonical locale already computed for the
-bundle entry is acceptable; a second, parallel locale parser is not.
+**C2.** No HTML `<base>` element, no Markdown rewriting, no author-side workaround (§C.3).
 
-**C2.** Do not rewrite Markdown, do not add an HTML `<base>` element, and do not require any
-author-side workaround.
+**C3.** Preserve eligibility, exclusion, visibility, path-safety, collision detection and rejection
+rules exactly (§C.3).
 
-**C3.** Preserve eligibility, visibility, exclusion, collision-detection and path-safety semantics
-exactly as listed in B6.
+**C4.** No compatibility aliases, redirects, or duplicate unprefixed publication (§C.3).
 
-**C4.** Do not introduce compatibility aliases, redirects, or duplicate unprefixed publication
-unless separately authorised. In particular, do not publish both `posts/x/a.png` and
-`zh-cn/posts/x/a.png` for one non-default-locale post.
+**C5.** Do not expand or reopen the I4-A, I4-B, I4-C or I4-D scopes, or change their contracts
+(§C.3).
 
-**C5.** The four previously authorised work packages and their acceptance contracts
-(`docs/wp-l5-i4a-contract.md`, `docs/wp-l5-i4b-contract.md`, `docs/wp-l5-i4c-contract.md`,
-`docs/wp-l5-i4d-contract.md` and their deltas) stay unchanged.
-
-**C6.** No version bump, no publication, no dependency change, no change to CI semantics beyond
-wiring the new regression test if needed.
-
----
+**C6.** No version bump, no publication, no dependency change, no CI semantics change beyond wiring
+the regression test.
 
 ## 5. Scope allowlist
 
-Writes are permitted **only** to these paths. Anything else is out of scope and fails the Gate.
+Writes are permitted **only** to these paths.
 
 | Path | Why |
 |---|---|
 | `src/lib/attachment-containment.ts` | destination computation |
-| `src/integration/attachment-publisher.ts` | bundle enumeration supplies the locale |
-| `src/utils/url-utils.ts` | only if an existing shared helper must be called; prefer no change |
-| `scripts/attachment-containment.test.mjs` | existing suite; its `entry()` helper masks the defect |
-| `scripts/wp-l5-i4e-attachment-locale.test.mjs` | new regression test (preferred) |
+| `src/integration/attachment-publisher.ts` | enumeration supplies the locale |
+| `src/utils/url-utils.ts` | only if an existing shared helper is called; prefer no change |
+| `scripts/attachment-containment.test.mjs` | existing suite; its `entry()` helper masked the defect |
+| `scripts/wp-l5-i4e-attachment-locale.test.mjs` | regression test |
+| `scripts/content-publication-consistency.test.mjs` | call site of `planBundleAttachments`; argument addition only — its assertions, fixtures and expectations must not change |
 | `package.json` | only to add a `test:wp-l5-i4e` script |
 | `.github/workflows/build.yml` | only to run the new test |
 | `docs/content-guide.md` | user documentation of attachment behaviour |
-| `docs/wp-l5-i4e-contract.md` | this contract, committed with the code |
-| `receipts/wp-l5-i4e-*.json` / `receipts/wp-l5-i4e-*.md` | WP receipt |
+| `docs/wp-l5-i4e-contract.md` | revision 1.1 of this contract, committed with the code |
+| `receipts/wp-l5-i4e-*.json`, `receipts/wp-l5-i4e-*.md`, `receipts/captures/*` | WP receipt and evidence |
 
-`src/content/**`, `dist/**`, the four earlier WP contracts, `docs/wp-l5-*-contract-delta-*.md`,
-`package.json` dependency fields, lockfiles, workflows other than `build.yml`, and any file outside
-this table are out of scope.
+`src/content/**`, `dist/**`, the four earlier WP contracts and their deltas, lockfiles, dependency
+fields, and any workflow other than `build.yml` are out of scope. The allowlist is a permission list,
+not a prohibition list: anything not named here is out of scope whether or not it is obviously related.
 
----
+## 6. Acceptance predicates
 
-## 6. Acceptance criteria
+These are §C.4's eleven, verbatim, each with the evidence standard this contract requires. The Gate
+verifies each; a predicate without evidence is `UNVERIFIED`, not passed.
 
-The Owner's nine criteria (§0) are binding and are not restated or weakened here. In addition, the
-Gate must satisfy the following, because the Owner's directive forbids mocked path construction as
-behavioural evidence:
+| # | §C.4 predicate | Evidence standard |
+|---|---|---|
+| 1 | Default-locale attachment publication remains conformant | Byte-for-byte comparison of default-locale output between baseline and candidate on the same fixture matrix |
+| 2 | Non-default-locale attachments are physically published under the route corresponding to their owning post | In a real build, the attachment's parent directory **is** the generated page's directory; compared as directories, never as re-derived strings |
+| 3 | Generated relative attachment links and images resolve to the intended resource bytes | Read the built HTML, resolve the reference against the page URL, confirm the bytes at the resolved path |
+| 4 | Supported same-slug and same-filename combinations do not produce unintended cross-locale mixing | S3 fixture: two locales, one slug, one filename, different bytes → two files with the correct bytes each |
+| 5 | Combinations prohibited by existing collision policy remain rejected | Negative control: a genuine same-locale collision still fails closed with `ATTACHMENT_COLLISION` |
+| 6 | Root and non-root base-path deployments work | Two real builds of the same candidate, default base and `BASE_URL=/blog/`; destination contains no base segment in either |
+| 7 | Configurable default-locale behaviour remains correct | A real build of a fixture whose configured default locale is not `en`: that locale's attachments unprefixed, others prefixed |
+| 8 | Existing attachment visibility, eligibility, exclusion and path-safety requirements remain intact | The existing security and publication suites, plus targeted protected-bundle and escape controls |
+| 9 | Supported nested attachment paths remain functional | Nested fixture under a non-default locale, resolved per predicate 3 |
+| 10 | The actual defective baseline produces RED and the corrected candidate produces GREEN | The delivered regression test, run by the Gate itself at `352e4388e` and at the candidate, with both transcripts committed and their digests matching the files |
+| 11 | Applicable existing regression suites pass | Named suites, exact commands, exit statuses and pass/fail counts |
 
-**A1.** Criterion 8 is demonstrated with a regression test that **drives the real publisher**
-(`publishBundleAttachments`) against a real content root, not hand-built `BundleAttachmentEntry`
-objects. The test must be shown RED against `352e4388e` (or the frozen baseline commit) and GREEN
-against the candidate, with both transcripts captured and the exact commands recorded.
+§C.4 additionally requires **packed-consumer verification where the affected publication behaviour
+forms part of the packaged theme contract**. Attachment publication runs at `astro:build:done` from
+the packaged integration, so it does form part of that contract: the Gate verifies at least one
+genuine packed consumer build, not only a build from the repository tree.
 
-**A2.** The existing unit test's masking must be removed or justified: after the change, no test may
-supply a locale-qualified `routeSlug` that production cannot produce. If the helper is kept, the
-Gate must show that the production enumeration path is covered by A1's test.
+**Evidence standards that apply to every predicate:**
 
-**A3.** Criterion 2 is verified on a **case-sensitive** filesystem by comparing directories, not
-strings: the attachment's parent directory must be the same directory as the generated page's
-`index.html` for that post in the real build output. Re-deriving the expected path from the same
-code under test is not acceptable evidence.
+- **A1.** Predicates 2, 4, 10 are driven through the real publisher (`publishBundleAttachments`,
+  which performs its own enumeration), not hand-built `BundleAttachmentEntry` objects.
+- **A2.** No test may supply a `routeSlug` that production cannot produce. The masking in
+  `scripts/attachment-containment.test.mjs` must be gone, and the Gate must show the production
+  enumeration path is covered.
+- **A3.** Every digest an evaluator reports must be computed from the file on disk, and every
+  `output_sha256` recorded in a verdict must match a committed capture. Round 1 of this Gate failed
+  this standard: several recorded digests matched no committed file. Round 2 captures inline stdout
+  alongside each digest.
+- **A4.** Mocked path construction is not evidence. Historical PASS verdicts are not inherited.
 
-**A4.** Criterion 4 is verified against **actual generated pages**: the built HTML for a
-non-default-locale post is read, the relative reference is resolved against the page URL, and the
-resulting output file is confirmed present. A path-construction assertion alone does not satisfy it.
+## 7. TDD
 
-**A5.** Criterion 5 is verified with two real builds of the same candidate: default base and
-`BASE_URL=/blog/`, each checked for the physical output path and the served URL relationship, and
-each confirming that the destination contains no base-path segment.
+- The regression test is written first and fails for the right reason: the observed destination lacks
+  the locale prefix. A RED failing on a missing import, fixture or syntax error is not a RED.
+- The RED is captured at `352e4388e` with the command and exit status.
+- The GREEN is captured at the candidate with the same command.
+- No fabricated RED. Where a genuine RED cannot be produced for a scenario, the Contractor says so and
+  gives the structural argument instead of manufacturing one.
 
-**A6.** Criterion 3 is verified with the S3 fixture shape (two locales, one slug, one filename,
-different bytes) producing two distinct files with the correct bytes in each, plus a negative
-control that a genuine same-locale collision still fails closed with `ATTACHMENT_COLLISION`.
-
-**A7.** Criterion 9 names the exact suites run, their commands, and pass/fail counts. At minimum:
-`test:content-publication`, `test:security`, the attachment suite, and the CI job that runs them.
-
-**A8.** The Gate records the candidate's exact SHA and tree, and confirms the commit's parent chain
-reaches `352e4388e` (the base must not be stale).
-
-**A9.** Documentation: the Gate confirms the affected documentation states the corrected behaviour
-and that no "link from the site root" workaround remains anywhere in scope.
-
----
-
-## 7. TDD requirements
-
-- The regression test is written first and must fail for the **right reason**: the observed
-  destination lacks the locale prefix. A RED that fails on a missing import, a missing fixture or a
-  syntax error is not a RED.
-- The RED transcript is captured from the frozen baseline commit, with the command and exit status.
-- The GREEN transcript is captured from the candidate, same command.
-- No fabricated RED. If a genuine RED cannot be produced for some scenario, the Contractor must say
-  so and give the structural argument instead of manufacturing one.
-
----
-
-## 8. Evidence requirements
-
-Machine-verifiable, reproducible from the delivered tree, and recorded with command, exit status and
-content digest:
-
-1. Real-publisher probe output at baseline and at candidate.
-2. Real `pnpm build` output (default base) with the published attachment paths and the generated
-   page paths.
-3. Real `BASE_URL=/blog/ pnpm build` output, same shape.
-4. Runtime resolution: the built page's relative reference resolved against the page URL and the
-   target file confirmed on disk.
-5. The regression test's RED and GREEN transcripts.
-6. The named suites' commands and results.
-
-Mocked or hand-built path construction is not evidence. Historical PASS verdicts are not inherited.
-
----
-
-## 9. Fail-closed conditions
+## 8. Fail-closed conditions
 
 The Gate fails if any of the following holds:
 
-- Any acceptance criterion is unverified or verified only by path construction.
+- Any of the eleven predicates is unverified or verified only by path construction.
 - The destination locale segment differs from the route segment in case or content.
 - Default-locale output changes in any way.
 - An unprefixed duplicate is published for a non-default-locale post.
 - A same-locale collision no longer fails closed.
 - The base path appears in a destination.
 - The regression test does not fail on the baseline.
-- A file outside the §5 allowlist changed.
+- A file outside §5 changed.
+- A recorded digest does not match the file it names.
 - The candidate's base is not `352e4388e` or a descendant, or the working tree is not clean apart
-  from `receipts/` and the contract commit.
+  from `receipts/`, `docs/` and the contract commit.
 
----
+## 9. Deliverables
 
-## 10. Deliverables
-
-1. The corrected implementation, within §5.
-2. `docs/wp-l5-i4e-contract.md` — this contract — in the same batch.
-3. A new regression test driving the real publisher.
-4. Documentation updated; workaround removed.
-5. A WP receipt naming the candidate SHA and tree, the last code commit, and the receipt-only commit.
-6. Evidence per §8.
+1. The corrected implementation within §5.
+2. `docs/wp-l5-i4e-contract.md` carrying revision 1.1, in the same batch as the code.
+3. The regression test, driving the real publisher.
+4. Documentation updated; obsolete workaround guidance removed (§C.3).
+5. A WP receipt naming the last code commit, the receipt-only commits, the candidate SHA and tree, and
+   every command with its exit status and digest.
+6. Evidence per §6, with digests matching committed captures.
 7. A PR against `dev`. **Not merged.**
 
----
+## 10. Authorisation boundary
 
-## 11. Authorisation boundary
+Contract preparation, validation and implementation proceed within the scope the directive approved.
+This contract does **not** authorise:
 
-This contract authorises contract preparation and implementation only. It does **not** authorise:
-
-- merging the PR (separate Owner authorisation required);
+- merging the PR — integration authorisation is a separate Owner decision (§C.4: "No blanket merge
+  authorization is implied");
 - any change to `main`, npm publication, version bump, or public deployment;
-- lifecycle advancement — Pre-Alpha remains active and Stage-2 stays locked;
+- lifecycle advancement — D-6 HOLD stands, Stage-2 stays locked;
 - any change to Ordo, Officina or another repository;
 - any change to the four earlier work packages or their contracts.
-
-The PR is delivered ready for merge and stops there.
