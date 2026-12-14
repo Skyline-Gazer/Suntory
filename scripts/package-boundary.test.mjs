@@ -39,6 +39,7 @@ import {
 	packTarballAtCommit,
 	packTarballInRepo,
 	provePackedArtifactDistinctness,
+	recordConsumerDependencyEvidence,
 	registryEnv,
 	runConsumerBuild,
 	scaffoldConsumerSite,
@@ -397,6 +398,9 @@ for (const packageManager of ["npm", "pnpm"]) {
 		assert.ok(existsSync(joinPath(site, "dist", "index.html")));
 		runConsumerBuild(site, "/blog/", packageManager);
 		assert.ok(existsSync(joinPath(site, "dist", "index.html")));
+		recordConsumerDependencyEvidence(site, packageManager, (line) =>
+			t.diagnostic(line),
+		);
 		const lockfile =
 			packageManager === "pnpm"
 				? joinPath(site, "pnpm-lock.yaml")
@@ -442,7 +446,18 @@ for (const packageManager of ["npm", "pnpm"]) {
 			priorRecord,
 			nextRecord,
 		);
-		t.diagnostic(`distinctness onlyNext=${distinctness.onlyNext.join(",")}`);
+		const distinctnessAlternative =
+			distinctness.priorIntegrity.kind === "path-only-prior" ? "a" : "b";
+		t.diagnostic(
+			`distinctness onlyPrior=${JSON.stringify(distinctness.onlyPrior)}`,
+		);
+		t.diagnostic(
+			`distinctness onlyNext=${JSON.stringify(distinctness.onlyNext)}`,
+		);
+		t.diagnostic(`distinctness alternative=${distinctnessAlternative}`);
+		t.diagnostic(
+			"distinctness fingerprint-exclusion=non-directory paths under package/ from tar -t listing; per-path SHA-256 of member bytes via tar -xOf <tgz> package/<path> (archive envelope and tar metadata not hashed)",
+		);
 		t.diagnostic(
 			`distinctness priorIntegrity=${JSON.stringify(distinctness.priorIntegrity)}`,
 		);
