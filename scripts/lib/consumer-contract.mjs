@@ -282,8 +282,7 @@ const R9_LOCK_SHA256 =
 export function verifyPackingLock(repoRoot, historicalRoot) {
 	const candidate = tarballDigest(join(repoRoot, "pnpm-lock.yaml"));
 	const prior = tarballDigest(join(historicalRoot, "pnpm-lock.yaml"));
-	const sameWorktree =
-		realpathSync(repoRoot) === realpathSync(historicalRoot);
+	const sameWorktree = realpathSync(repoRoot) === realpathSync(historicalRoot);
 	console.log(
 		`pack lockfiles candidate=${candidate} prior=${prior} byte-identical=${candidate === prior}`,
 	);
