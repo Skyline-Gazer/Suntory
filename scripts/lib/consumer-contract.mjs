@@ -1,6 +1,6 @@
 // WP-L5-R9 — consumer install, upgrade/rollback, and user-tree evidence helpers.
 
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
 	accessSync,
@@ -573,6 +573,121 @@ export function assertUserPathsOutsidePackage(tarballPaths) {
 			throw new Error(`user-owned path must not ship in tarball: ${owned}`);
 		}
 	}
+}
+
+const DEPENDENCY_GRAPH_CHUNK_BYTES = 16_384;
+
+function chunkUtf8Buffer(buffer, maxBytes) {
+	const chunks = [];
+	let offset = 0;
+	while (offset < buffer.length) {
+		let end = Math.min(offset + maxBytes, buffer.length);
+		while (end > offset && (buffer[end] & 0xc0) === 0x80) {
+			end -= 1;
+		}
+		chunks.push(buffer.subarray(offset, end));
+		offset = end;
+	}
+	return chunks.length > 0 ? chunks : [Buffer.alloc(0)];
+}
+
+function countNpmLsPackages(parsed) {
+	if (!parsed || typeof parsed !== "object") {
+		return 0;
+	}
+	const walk = (node) => {
+		if (!node || typeof node !== "object") {
+			return 0;
+		}
+		let count = typeof node.version === "string" ? 1 : 0;
+		if (node.dependencies && typeof node.dependencies === "object") {
+			for (const dep of Object.values(node.dependencies)) {
+				count += walk(dep);
+			}
+		}
+		return count;
+	};
+	return walk(parsed);
+}
+
+function countPnpmListPackages(parsed) {
+	const walk = (node) => {
+		if (!node || typeof node !== "object") {
+			return 0;
+		}
+		let count = typeof node.version === "string" ? 1 : 0;
+		if (node.dependencies && typeof node.dependencies === "object") {
+			for (const dep of Object.values(node.dependencies)) {
+				count += walk(dep);
+			}
+		}
+		return count;
+	};
+	if (Array.isArray(parsed)) {
+		return parsed.reduce((sum, entry) => sum + walk(entry), 0);
+	}
+	return walk(parsed);
+}
+
+/** Emit package-manager version and full resolved dependency graph into test diagnostics. */
+export function recordConsumerDependencyEvidence(
+	siteRoot,
+	packageManager,
+	emit,
+) {
+	const pmVersion = execFileSync(packageManager, ["--version"], {
+		cwd: siteRoot,
+		encoding: "utf8",
+		env: registryEnv(),
+	}).trim();
+	emit(`${packageManager} version=${pmVersion}`);
+
+	const listArgs =
+		packageManager === "npm"
+			? ["ls", "--all", "--json"]
+			: ["list", "--depth", "Infinity", "--json"];
+	const result = spawnSync(packageManager, listArgs, {
+		cwd: siteRoot,
+		encoding: "utf8",
+		env: registryEnv(),
+		maxBuffer: 128 * 1024 * 1024,
+	});
+	const stdout = result.stdout ?? "";
+	const stderr = (result.stderr ?? "").trim();
+	const payload = Buffer.from(stdout, "utf8");
+	const digest = createHash("sha256").update(payload).digest("hex");
+	let packageCount = 0;
+	let problems = null;
+	try {
+		const parsed = JSON.parse(stdout || "null");
+		packageCount =
+			packageManager === "npm"
+				? countNpmLsPackages(parsed)
+				: countPnpmListPackages(parsed);
+		if (parsed?.problems?.length) {
+			problems = parsed.problems;
+		}
+	} catch {
+		packageCount = -1;
+	}
+	emit(
+		`${packageManager} dependency-graph-exit=${result.status ?? "null"} stderr=${stderr ? JSON.stringify(stderr) : '""'}`,
+	);
+	if (problems) {
+		emit(
+			`${packageManager} dependency-graph-problems=${JSON.stringify(problems)}`,
+		);
+	}
+	const chunks = chunkUtf8Buffer(payload, DEPENDENCY_GRAPH_CHUNK_BYTES);
+	const total = chunks.length;
+	for (let i = 0; i < total; i++) {
+		emit(
+			`${packageManager} dependency-graph-json-chunk=${i + 1}/${total} ${chunks[i].toString("utf8")}`,
+		);
+	}
+	emit(
+		`${packageManager} dependency-graph package-count=${packageCount} byte-length=${payload.length} sha256=${digest}`,
+	);
 }
 
 export function cleanupDir(dir) {
