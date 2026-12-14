@@ -1,5 +1,6 @@
 // WP-L5-R9 — consumer install, upgrade/rollback, and user-tree evidence helpers.
 
+import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -7,12 +8,17 @@ import {
 	constants,
 	cpSync,
 	existsSync,
+	lstatSync,
 	mkdirSync,
 	mkdtempSync,
 	readdirSync,
 	readFileSync,
+	readlinkSync,
+	realpathSync,
 	rmSync,
+	statfsSync,
 	statSync,
+	symlinkSync,
 	writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -37,17 +43,26 @@ export function defaultRepoRoot() {
 	return MODULE_ROOT;
 }
 
-function walkFiles(root, relDir, out) {
+const USER_ENV_FILES = [".env", ".env.local", ".env.production"];
+const MUTATION_FILES = [
+	"package.json",
+	"package-lock.json",
+	"pnpm-lock.yaml",
+	"npm-shrinkwrap.json",
+];
+
+function walkFiles(root, relDir, out, excluded = []) {
 	const abs = join(root, relDir);
-	if (!existsSync(abs)) return;
-	const st = statSync(abs);
-	if (st.isFile()) {
+	const st = lstatSync(abs, { throwIfNoEntry: false });
+	if (!st) return;
+	if (st.isFile() || st.isSymbolicLink()) {
 		out.push(relDir.replace(/\\/g, "/"));
 		return;
 	}
 	if (!st.isDirectory()) return;
 	for (const name of readdirSync(abs).sort()) {
-		walkFiles(root, join(relDir, name), out);
+		const child = join(relDir, name);
+		if (!excluded.includes(child)) walkFiles(root, child, out, excluded);
 	}
 }
 
@@ -56,33 +71,102 @@ export function collectUserOwnedPaths(siteRoot) {
 	for (const entry of USER_OWNED_RELATIVE) {
 		walkFiles(siteRoot, entry, paths);
 	}
-	for (const envName of [".env", ".env.local", ".env.production"]) {
-		if (existsSync(join(siteRoot, envName))) {
-			paths.push(envName);
-		}
-	}
+	for (const envName of USER_ENV_FILES) walkFiles(siteRoot, envName, paths);
 	return [...new Set(paths)].sort();
 }
 
-/** Stable sha256 manifest over user-owned bytes (paths + per-file hashes + aggregate). */
-export function hashUserTree(siteRoot) {
-	const paths = collectUserOwnedPaths(siteRoot);
+function sha256(bytes) {
+	return createHash("sha256").update(bytes).digest("hex");
+}
+
+function fingerprint(root, path) {
+	const absolute = join(root, path);
+	const stat = lstatSync(absolute);
+	const type = stat.isSymbolicLink() ? "symlink" : "file";
+	const bytes =
+		type === "symlink"
+			? readlinkSync(absolute, { encoding: "buffer" })
+			: readFileSync(absolute);
+	return { path, type, sha256: sha256(bytes), mtimeMs: stat.mtimeMs, bytes };
+}
+
+/** Stable SHA-256 manifest, optionally covering the entire consumer mutation scope. */
+export function hashUserTree(siteRoot, { complete = false } = {}) {
+	const paths = complete ? [] : collectUserOwnedPaths(siteRoot);
+	if (complete) walkFiles(siteRoot, "", paths, ["node_modules", "dist"]);
 	const files = [];
+	const manifests = Object.fromEntries(
+		MUTATION_FILES.map((path) => [path, null]),
+	);
 	const hasher = createHash("sha256");
-	for (const rel of paths) {
-		const buf = readFileSync(join(siteRoot, rel));
-		const fileHash = createHash("sha256").update(buf).digest("hex");
-		files.push({ path: rel, sha256: fileHash });
-		hasher.update(rel);
-		hasher.update("\0");
-		hasher.update(fileHash);
-		hasher.update("\0");
+	for (const path of paths.sort()) {
+		const { sha256, type, bytes } = fingerprint(siteRoot, path);
+		const file = { path, type, sha256 };
+		files.push(file);
+		if (complete && MUTATION_FILES.includes(path)) {
+			manifests[path] = { ...file, base64: bytes.toString("base64") };
+		}
+		hasher.update(JSON.stringify(file));
+		hasher.update("\n");
 	}
 	return {
 		root: siteRoot,
 		files,
 		aggregate: hasher.digest("hex"),
+		...(complete && { manifests }),
 	};
+}
+
+export function assertConsumerMutation(
+	before,
+	after,
+	packageManager,
+	emit = () => {},
+) {
+	const expected =
+		packageManager === "npm"
+			? ["package.json", "package-lock.json", "npm-shrinkwrap.json"]
+			: ["package.json", "pnpm-lock.yaml"];
+	const beforeFiles = new Map(before.files.map((file) => [file.path, file]));
+	const afterFiles = new Map(after.files.map((file) => [file.path, file]));
+	const mutations = [];
+	for (const path of [
+		...new Set([...beforeFiles.keys(), ...afterFiles.keys()]),
+	].sort()) {
+		const oldFile = beforeFiles.get(path);
+		const newFile = afterFiles.get(path);
+		if (oldFile?.sha256 === newFile?.sha256 && oldFile?.type === newFile?.type)
+			continue;
+		const userOwned =
+			USER_ENV_FILES.includes(path) ||
+			USER_OWNED_RELATIVE.some(
+				(root) => path === root || path.startsWith(`${root}/`),
+			);
+		const classification = userOwned
+			? "user-owned file"
+			: expected.includes(path) &&
+					(!oldFile || oldFile.type === "file") &&
+					(!newFile || newFile.type === "file")
+				? "expected package-manager manifest or lockfile change"
+				: "unexpected path or file type";
+		mutations.push({
+			path,
+			change: oldFile ? (newFile ? "changed" : "removed") : "added",
+			before: oldFile ?? null,
+			after: newFile ?? null,
+			classification,
+		});
+	}
+	emit({ before, after, mutations });
+	assert.deepEqual(
+		mutations.filter(
+			(row) =>
+				row.classification !==
+				"expected package-manager manifest or lockfile change",
+		),
+		[],
+		"unexpected consumer mutation",
+	);
 }
 
 export function assertUserTreeUnchanged(before, after, label = "user tree") {
@@ -109,22 +193,78 @@ export function gitExec(repoRoot, args) {
 	}).trim();
 }
 
+const R9_LOCK_SHA256 =
+	"764a5a8f871c58a66078cdc87b004b4edb5980f9f52cf46cd0f2138161e24617";
+
+export function verifyPackingLock(repoRoot, historicalRoot) {
+	const candidate = tarballDigest(join(repoRoot, "pnpm-lock.yaml"));
+	const prior = tarballDigest(join(historicalRoot, "pnpm-lock.yaml"));
+	console.log(
+		`pack lockfiles candidate=${candidate} prior=${prior} byte-identical=${candidate === prior}`,
+	);
+	assert.equal(
+		candidate,
+		R9_LOCK_SHA256,
+		"candidate lockfile differs from authorized shared toolchain lock",
+	);
+	assert.equal(
+		prior,
+		R9_LOCK_SHA256,
+		"historical lockfile differs from authorized shared toolchain lock",
+	);
+}
+
 export function packTarballAtCommit(repoRoot, commit, destDir) {
-	const worktree = mkdtempSync(join(scratchTmp(), "suntory-pack-wt-"));
-	gitExec(repoRoot, ["worktree", "add", "--detach", worktree, commit]);
+	const source = mkdtempSync(join(scratchTmp(), "suntory-pack-source-"));
 	try {
-		runWithRegistry("pnpm", ["install", "--frozen-lockfile"], worktree);
-		return packTarballInRepo(worktree, destDir);
+		const archive = join(source, "source.tar");
+		execFileSync("git", [
+			"-C",
+			repoRoot,
+			"archive",
+			"--output",
+			archive,
+			commit,
+		]);
+		execFileSync("tar", ["-xf", archive, "-C", source]);
+		rmSync(archive);
+		verifyPackingLock(repoRoot, source);
+		symlinkSync(
+			realpathSync(join(repoRoot, "node_modules")),
+			join(source, "node_modules"),
+			"dir",
+		);
+		return packTarballInRepo(source, destDir, {
+			commit: gitExec(repoRoot, ["rev-parse", commit]),
+			tree: gitExec(repoRoot, ["rev-parse", `${commit}^{tree}`]),
+		});
 	} finally {
-		gitExec(repoRoot, ["worktree", "remove", "--force", worktree]);
+		cleanupDir(source);
 	}
 }
 
-export function packTarballInRepo(repoRoot, destDir) {
-	execFileSync("node", ["scripts/build-theme-package.mjs"], {
-		cwd: repoRoot,
-		stdio: "pipe",
-	});
+export function packTarballInRepo(
+	repoRoot,
+	destDir,
+	identity = {
+		commit: gitExec(repoRoot, ["rev-parse", "HEAD"]),
+		tree: gitExec(repoRoot, ["rev-parse", "HEAD^{tree}"]),
+	},
+) {
+	const dependencies = realpathSync(join(repoRoot, "node_modules"));
+	const astroVersion = JSON.parse(
+		readFileSync(join(dependencies, "astro", "package.json"), "utf8"),
+	).version;
+	const npmVersion = managerVersion("npm", repoRoot);
+	console.log(
+		`pack provenance ${JSON.stringify({ ...identity, dependencies, astroVersion, npmVersion, nodeVersion: process.version, build: "node scripts/build-theme-package.mjs" })}`,
+	);
+	withCapacity("package build", () =>
+		execFileSync("node", ["scripts/build-theme-package.mjs"], {
+			cwd: repoRoot,
+			stdio: "pipe",
+		}),
+	);
 	const filename = execFileSync(
 		"npm",
 		["pack", "--ignore-scripts", "--pack-destination", destDir],
@@ -235,24 +375,111 @@ export function installThemeTarball(siteRoot, tarballPath, packageManager) {
 	throw new Error(`unsupported package manager: ${packageManager}`);
 }
 
+function managerVersion(manager, cwd) {
+	return execFileSync(manager, ["--version"], {
+		cwd,
+		encoding: "utf8",
+		env: registryEnv(),
+	}).trim();
+}
+
+let capacityBlocked = false;
+
+function measureCapacity(label) {
+	const reading = execFileSync("df", ["-h", "/"], {
+		encoding: "utf8",
+	}).trimEnd();
+	const { bavail, bsize } = statfsSync("/", { bigint: true });
+	const freeBytes = bavail * bsize;
+	console.log(
+		`capacity ${new Date().toISOString()} ${label} freeBytes=${freeBytes}\n${reading}`,
+	);
+	capacityBlocked ||= freeBytes < 1536n * 1024n * 1024n;
+	return capacityBlocked;
+}
+
+export function withCapacity(label, operation) {
+	if (capacityBlocked || measureCapacity(`before ${label}`))
+		throw new Error("BLOCKED_CAPACITY");
+	let result;
+	let blocked;
+	try {
+		result = operation();
+	} finally {
+		blocked = measureCapacity(`after ${label}`);
+	}
+	if (blocked) throw new Error("BLOCKED_CAPACITY", { cause: result });
+	return result;
+}
+
 export function runConsumerBuild(
 	siteRoot,
 	baseUrl = "/",
 	packageManager = "npm",
 ) {
-	const cmd = packageManager === "pnpm" ? "pnpm" : "npm";
-	runWithRegistry(cmd, ["run", "build"], siteRoot, {
-		BASE_URL: baseUrl,
+	const args = ["run", "build"];
+	const dist = join(siteRoot, "dist");
+	const version = managerVersion(packageManager, siteRoot);
+	const staleOutputMethod = "remove dist before build and verify absence";
+	rmSync(dist, { recursive: true, force: true });
+	assert.equal(lstatSync(dist, { throwIfNoEntry: false }), undefined);
+	const startedAt = new Date().toISOString();
+	const { result, blocked } = (() => {
+		try {
+			return {
+				result: withCapacity(`${packageManager} consumer build`, () =>
+					spawnSync(packageManager, args, {
+						cwd: siteRoot,
+						env: registryEnv({ BASE_URL: baseUrl }),
+						encoding: "utf8",
+						maxBuffer: 64 * 1024 * 1024,
+					}),
+				),
+				blocked: false,
+			};
+		} catch (error) {
+			if (error.message !== "BLOCKED_CAPACITY" || !error.cause) throw error;
+			return { result: error.cause, blocked: true };
+		}
+	})();
+	const endedAt = new Date().toISOString();
+	const paths = [];
+	walkFiles(dist, "", paths);
+	const outputInventory = paths.sort().map((path) => {
+		const { sha256, type, mtimeMs } = fingerprint(dist, path);
+		return { path, type, sha256, mtimeMs };
 	});
+	return {
+		command: [packageManager, ...args],
+		cwd: siteRoot,
+		baseUrl,
+		packageManager,
+		version,
+		nodeVersion: process.version,
+		pid: result.pid,
+		startedAt,
+		endedAt,
+		status: result.status,
+		signal: result.signal,
+		error: result.error?.message,
+		stdout: result.stdout,
+		stderr: result.stderr,
+		blocked,
+		staleOutputMethod,
+		outputInventory,
+		outputInventorySha256: sha256(JSON.stringify(outputInventory)),
+	};
 }
 
-export function runWithRegistry(cmd, args, cwd, envExtra = {}) {
-	execFileSync(cmd, args, {
-		cwd,
-		env: registryEnv(envExtra),
-		stdio: ["ignore", "pipe", "pipe"],
-		maxBuffer: 64 * 1024 * 1024,
-	});
+export function runWithRegistry(cmd, args, cwd) {
+	withCapacity(`${cmd} ${args.join(" ")}`, () =>
+		execFileSync(cmd, args, {
+			cwd,
+			env: registryEnv(),
+			stdio: ["ignore", "pipe", "pipe"],
+			maxBuffer: 64 * 1024 * 1024,
+		}),
+	);
 }
 
 export function tarballDigest(tarballPath) {
@@ -318,11 +545,17 @@ export const R9_NEXT_ONLY_PRODUCT_PATHS = [
 
 export const R9_PRIOR_INTEGRITY_PRODUCT_PATH = "dist/integration/index.js";
 
-export function provePackedArtifactDistinctness(priorRecord, nextRecord) {
+export function provePackedArtifactDistinctness(
+	priorRecord,
+	nextRecord,
+	emit = () => {},
+) {
 	const priorPaths = new Set(priorRecord.inventory.paths);
 	const nextPaths = new Set(nextRecord.inventory.paths);
 	const onlyNext = [...nextPaths].filter((p) => !priorPaths.has(p));
 	const onlyPrior = [...priorPaths].filter((p) => !nextPaths.has(p));
+	emit(`distinctness onlyPrior=${JSON.stringify(onlyPrior)}`);
+	emit(`distinctness onlyNext=${JSON.stringify(onlyNext)}`);
 	if (onlyNext.length === 0) {
 		throw new Error(
 			"distinctness failure: no product path exists only in the next artifact",

@@ -25,6 +25,7 @@ import {
 import {
 	assertArtifactsNotAliased,
 	assertArtifactsUnmodified,
+	assertConsumerMutation,
 	assertInstalledMatchesNextArtifact,
 	assertInstalledMatchesPriorArtifact,
 	assertNestedPackageAbsent,
@@ -46,14 +47,19 @@ import {
 	scratchTmp,
 	seedUserOwnedMarkers,
 	tarballDigest,
+	verifyPackingLock,
+	withCapacity,
 } from "./lib/consumer-contract.mjs";
 
 const repoRoot = defaultRepoRoot();
 
-execFileSync("node", ["scripts/build-theme-package.mjs"], {
-	cwd: repoRoot,
-	stdio: "pipe",
-});
+verifyPackingLock(repoRoot, repoRoot);
+withCapacity("initial package build", () =>
+	execFileSync("node", ["scripts/build-theme-package.mjs"], {
+		cwd: repoRoot,
+		stdio: "pipe",
+	}),
+);
 
 function npmPackDryRunPaths() {
 	const out = execFileSync(
@@ -355,11 +361,13 @@ test("R9 negative: install that requires legacy peer overrides fails closed", ()
 			joinPath(site, ".npmrc"),
 			"registry=https://registry.npmjs.org/\nlegacy-peer-deps=false\n",
 		);
-		const res = spawnSync("npm", ["install", "--no-fund", "--no-audit"], {
-			cwd: site,
-			env: registryEnv(),
-			encoding: "utf8",
-		});
+		const res = withCapacity("npm peer-negative install", () =>
+			spawnSync("npm", ["install", "--no-fund", "--no-audit"], {
+				cwd: site,
+				env: registryEnv(),
+				encoding: "utf8",
+			}),
+		);
 		assert.notEqual(
 			res.status,
 			0,
@@ -394,9 +402,9 @@ for (const packageManager of ["npm", "pnpm"]) {
 		mkdirSync(site, { recursive: true });
 		scaffoldConsumerSite(site);
 		installThemeTarball(site, tarball, packageManager);
-		runConsumerBuild(site, "/", packageManager);
+		recordBuild(t, site, "/", packageManager, "clean-root");
 		assert.ok(existsSync(joinPath(site, "dist", "index.html")));
-		runConsumerBuild(site, "/blog/", packageManager);
+		recordBuild(t, site, "/blog/", packageManager, "clean-blog");
 		assert.ok(existsSync(joinPath(site, "dist", "index.html")));
 		recordConsumerDependencyEvidence(site, packageManager, (line) =>
 			t.diagnostic(line),
@@ -445,15 +453,10 @@ for (const packageManager of ["npm", "pnpm"]) {
 		const distinctness = provePackedArtifactDistinctness(
 			priorRecord,
 			nextRecord,
+			(line) => t.diagnostic(line),
 		);
 		const distinctnessAlternative =
 			distinctness.priorIntegrity.kind === "path-only-prior" ? "a" : "b";
-		t.diagnostic(
-			`distinctness onlyPrior=${JSON.stringify(distinctness.onlyPrior)}`,
-		);
-		t.diagnostic(
-			`distinctness onlyNext=${JSON.stringify(distinctness.onlyNext)}`,
-		);
 		t.diagnostic(`distinctness alternative=${distinctnessAlternative}`);
 		t.diagnostic(
 			"distinctness fingerprint-exclusion=non-directory paths under package/ from tar -t listing; per-path SHA-256 of member bytes via tar -xOf <tgz> package/<path> (archive envelope and tar metadata not hashed)",
@@ -466,45 +469,63 @@ for (const packageManager of ["npm", "pnpm"]) {
 		scaffoldConsumerSite(site);
 		seedUserOwnedMarkers(site);
 		const userBaseline = hashUserTree(site);
-		t.diagnostic(
-			`user-tree before install aggregate=${userBaseline.aggregate}`,
-		);
-		installThemeTarball(site, priorRecord.tarballPath, packageManager);
-		assertInstalledMatchesPriorArtifact(site, priorRecord);
-		const afterPriorInstall = hashUserTree(site);
-		assertUserTreeUnchanged(
-			userBaseline,
-			afterPriorInstall,
-			"after prior install",
-		);
-		runConsumerBuild(site, "/", packageManager);
-		const afterPriorBuild = hashUserTree(site);
-		assertUserTreeUnchanged(userBaseline, afterPriorBuild, "after prior build");
-		installThemeTarball(site, nextRecord.tarballPath, packageManager);
-		assertInstalledMatchesNextArtifact(site, nextRecord);
-		const afterUpgrade = hashUserTree(site);
-		assertUserTreeUnchanged(userBaseline, afterUpgrade, "after upgrade");
-		runConsumerBuild(site, "/", packageManager);
-		const afterUpgradeBuild = hashUserTree(site);
-		assertUserTreeUnchanged(
-			userBaseline,
-			afterUpgradeBuild,
-			"after upgrade build",
-		);
-		installThemeTarball(site, priorRecord.tarballPath, packageManager);
-		assertInstalledMatchesPriorArtifact(site, priorRecord);
-		const afterRollback = hashUserTree(site);
-		assertUserTreeUnchanged(userBaseline, afterRollback, "after rollback");
-		runConsumerBuild(site, "/", packageManager);
-		const afterRollbackBuild = hashUserTree(site);
-		assertUserTreeUnchanged(
-			userBaseline,
-			afterRollbackBuild,
-			"after rollback build",
-		);
+		for (const [transition, artifact, assertIdentity] of [
+			["prior", priorRecord, assertInstalledMatchesPriorArtifact],
+			["upgrade", nextRecord, assertInstalledMatchesNextArtifact],
+			["rollback", priorRecord, assertInstalledMatchesPriorArtifact],
+		]) {
+			const before = hashUserTree(site, { complete: true });
+			try {
+				installThemeTarball(site, artifact.tarballPath, packageManager);
+			} finally {
+				const after = hashUserTree(site, { complete: true });
+				const userAfterInstall = hashUserTree(site);
+				t.diagnostic(
+					`user-tree-evidence ${JSON.stringify({ packageManager, transition, phase: "install", baseline: userBaseline, current: userAfterInstall })}`,
+				);
+				try {
+					assertConsumerMutation(before, after, packageManager, (record) =>
+						t.diagnostic(
+							`consumer-mutation-evidence ${JSON.stringify({ packageManager, transition, ...record })}`,
+						),
+					);
+				} finally {
+					assertUserTreeUnchanged(
+						userBaseline,
+						userAfterInstall,
+						`after ${transition} install`,
+					);
+				}
+			}
+			assertIdentity(site, artifact);
+			recordBuild(t, site, "/", packageManager, transition);
+			const userAfterBuild = hashUserTree(site);
+			t.diagnostic(
+				`user-tree-evidence ${JSON.stringify({ packageManager, transition, phase: "build", baseline: userBaseline, current: userAfterBuild })}`,
+			);
+			assertUserTreeUnchanged(
+				userBaseline,
+				userAfterBuild,
+				`after ${transition} build`,
+			);
+		}
 		assertArtifactsUnmodified([priorRecord, nextRecord]);
 		t.diagnostic(
 			`${packageManager} upgrade/rollback complete; artifacts unchanged`,
 		);
 	});
+}
+
+function recordBuild(t, site, baseUrl, packageManager, transition) {
+	const record = runConsumerBuild(site, baseUrl, packageManager);
+	t.diagnostic(
+		`consumer-build-evidence ${JSON.stringify({ transition, ...record })}`,
+	);
+	assert.ok(!record.blocked, "BLOCKED_CAPACITY");
+	assert.equal(record.error, undefined, record.error);
+	assert.equal(record.status, 0, record.stderr);
+	assert.ok(
+		record.outputInventory.length > 0,
+		"build did not produce a fresh dist inventory",
+	);
 }
