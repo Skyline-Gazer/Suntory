@@ -58,7 +58,10 @@ test("S1: non-default locale publishes under zh-cn/posts/<slug>/", () => {
 			["zh-cn/posts/hello/photo.png"],
 		);
 		assert.equal(
-			readFileSync(path.join(dist, "zh-cn", "posts", "hello", "photo.png"), "utf8"),
+			readFileSync(
+				path.join(dist, "zh-cn", "posts", "hello", "photo.png"),
+				"utf8",
+			),
 			"PNG-ZH",
 		);
 		assert.ok(!existsSync(path.join(dist, "posts", "hello", "photo.png")));
@@ -106,7 +109,10 @@ test("S3: two locales same slug produce distinct files with correct bytes", () =
 		const result = publish(root, dist);
 		assert.equal(result.published.length, 2);
 		assert.equal(
-			readFileSync(path.join(dist, "zh-cn", "posts", "hello", "photo.png"), "utf8"),
+			readFileSync(
+				path.join(dist, "zh-cn", "posts", "hello", "photo.png"),
+				"utf8",
+			),
 			"ZH",
 		);
 		assert.equal(
@@ -156,16 +162,19 @@ test("S5: configurable default locale (zh-CN) unprefixed, others prefixed", () =
 			[["photo.png", "EN-PREFIXED"]],
 		);
 		const result = publish(root, dist, "zh-CN");
-		assert.deepEqual(
-			result.published.map((p) => p.destination).sort(),
-			["en/posts/hello/photo.png", "posts/hello/photo.png"],
-		);
+		assert.deepEqual(result.published.map((p) => p.destination).sort(), [
+			"en/posts/hello/photo.png",
+			"posts/hello/photo.png",
+		]);
 		assert.equal(
 			readFileSync(path.join(dist, "posts", "hello", "photo.png"), "utf8"),
 			"ZH-DEFAULT",
 		);
 		assert.equal(
-			readFileSync(path.join(dist, "en", "posts", "hello", "photo.png"), "utf8"),
+			readFileSync(
+				path.join(dist, "en", "posts", "hello", "photo.png"),
+				"utf8",
+			),
 			"EN-PREFIXED",
 		);
 	} finally {

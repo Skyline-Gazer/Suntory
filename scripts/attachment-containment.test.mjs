@@ -24,12 +24,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { publishBundleAttachments } from "../src/integration/attachment-publisher.ts";
-import { canonicalLocale } from "../src/lib/content-identity.ts";
 import {
 	AttachmentError,
 	isSafeAttachmentReference,
 	planBundleAttachments,
 } from "../src/lib/attachment-containment.ts";
+import { canonicalLocale } from "../src/lib/content-identity.ts";
 
 function tempRoot(label) {
 	return mkdtempSync(path.join(tmpdir(), `suntory-attach-${label}-`));
@@ -136,10 +136,13 @@ test("same-locale destination collisions fail closed naming both sources", () =>
 		makeBundle(root, ".", "first", { "photo.png": "A" });
 		makeBundle(root, ".", "second", { "photo.png": "B" });
 		const result = failureOf(() =>
-			planAttachments([
-				entry(root, ".", "first", "dup-id", {}),
-				entry(root, ".", "second", "dup-id", {}),
-			], root),
+			planAttachments(
+				[
+					entry(root, ".", "first", "dup-id", {}),
+					entry(root, ".", "second", "dup-id", {}),
+				],
+				root,
+			),
 		);
 		assert.equal(result.code, "ATTACHMENT_COLLISION");
 		assert.match(result.message, /ATTACHMENT_COLLISION/);
@@ -229,8 +232,10 @@ test("symlinks pointing outside the content root fail closed", () => {
 		// The external file is untouched.
 		assert.ok(existsSync(path.join(outside, "external.png")));
 		assert.equal(
-			planAttachments([entry(root, ".", "linked", "linked", { protectedPost: true })], root)
-				.files.length,
+			planAttachments(
+				[entry(root, ".", "linked", "linked", { protectedPost: true })],
+				root,
+			).files.length,
 			0,
 		);
 	} finally {
@@ -248,7 +253,10 @@ test("contained symlinks inside the content root plan cleanly", () => {
 			path.join(root, "assets", "real.png"),
 			path.join(root, "linked", "link.png"),
 		);
-		const plan = planAttachments([entry(root, ".", "linked", "linked", {})], root);
+		const plan = planAttachments(
+			[entry(root, ".", "linked", "linked", {})],
+			root,
+		);
 		assert.equal(plan.files.length, 1);
 		assert.equal(plan.files[0].destination, "posts/linked/link.png");
 		assert.equal(
@@ -312,7 +320,10 @@ test("empty bundle directories plan zero files (vacuous-case guard)", () => {
 	const root = tempRoot("empty-bundle");
 	try {
 		makeBundle(root, ".", "empty-bundle", {});
-		const plan = planAttachments([entry(root, ".", "empty-bundle", "empty-bundle", {})], root);
+		const plan = planAttachments(
+			[entry(root, ".", "empty-bundle", "empty-bundle", {})],
+			root,
+		);
 		assert.equal(plan.files.length, 0);
 		assert.equal(plan.deduplicated.length, 0);
 	} finally {
@@ -325,7 +336,10 @@ test("plan is deterministic across runs", () => {
 	try {
 		makeBundle(root, ".", "post", { "b.bin": "B", "a.bin": "A" });
 		const first = planAttachments([entry(root, ".", "post", "post", {})], root);
-		const second = planAttachments([entry(root, ".", "post", "post", {})], root);
+		const second = planAttachments(
+			[entry(root, ".", "post", "post", {})],
+			root,
+		);
 		assert.deepEqual(
 			first.files.map((f) => f.destination),
 			second.files.map((f) => f.destination),
@@ -380,10 +394,13 @@ test("file-versus-directory destination collisions fail closed", () => {
 		makeBundle(root, ".", "first", { "photo.png": "A" });
 		makeBundle(root, ".", "second", { "photo.png/meta.txt": "B" });
 		const result = failureOf(() =>
-			planAttachments([
-				entry(root, ".", "first", "dup-id", {}),
-				entry(root, ".", "second", "dup-id", {}),
-			], root),
+			planAttachments(
+				[
+					entry(root, ".", "first", "dup-id", {}),
+					entry(root, ".", "second", "dup-id", {}),
+				],
+				root,
+			),
 		);
 		assert.equal(result.code, "ATTACHMENT_COLLISION");
 		assert.match(result.message, /conflicts=/);
@@ -399,10 +416,13 @@ test("NFC-equivalent destination names collide (normalization-insensitive FS)", 
 		makeBundle(root, ".", "first", { "café.png": "A" });
 		makeBundle(root, ".", "second", { "café.png": "B" });
 		const result = failureOf(() =>
-			planAttachments([
-				entry(root, ".", "first", "dup-id", {}),
-				entry(root, ".", "second", "dup-id", {}),
-			], root),
+			planAttachments(
+				[
+					entry(root, ".", "first", "dup-id", {}),
+					entry(root, ".", "second", "dup-id", {}),
+				],
+				root,
+			),
 		);
 		assert.equal(result.code, "ATTACHMENT_COLLISION");
 	} finally {
