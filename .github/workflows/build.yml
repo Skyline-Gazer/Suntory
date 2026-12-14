@@ -234,6 +234,8 @@ jobs:
             scripts/lib/content-identity.ts scripts/lib/attachment-containment.ts
           run_package_tests WP-11C-PUBLISH scripts/attachment-containment.test.mjs \
             src/integration/attachment-publisher.ts
+          run_package_tests WP-L5-I4E scripts/wp-l5-i4e-attachment-locale.test.mjs \
+            src/integration/attachment-publisher.ts src/lib/attachment-containment.ts
           run_package_tests WP-11B scripts/router-budget.test.mjs \
             scripts/router-budget.test.mjs astro.config.mjs src/styles/transition.css
           run_package_tests WP-11C scripts/build-fingerprint.test.mjs \

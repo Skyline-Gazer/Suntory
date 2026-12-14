@@ -7,6 +7,7 @@
 
 import { lstatSync, readdirSync, realpathSync, type Stats } from "node:fs";
 import path from "node:path";
+import { canonicalLocale } from "./content-identity";
 import {
 	collectUnloadedBundleBoundaryDirs,
 	isBundleIndexBoundaryFileName,
@@ -172,9 +173,37 @@ export type PlannedAttachment = {
 	reference: string;
 	/** Absolute realpath of the source file. */
 	sourceReal: string;
-	/** Output-relative destination, `posts/<routeSlug>/<reference>`. */
+	/** Output-relative destination under the post's locale-aware route. */
 	destination: string;
 };
+
+function attachmentRoutePrefix(
+	qualifiedId: string,
+	routeSlug: string,
+	defaultLocale: string,
+): string {
+	const defaultNorm = canonicalLocale(defaultLocale);
+	if (!defaultNorm.ok) {
+		throw new AttachmentError(
+			"ATTACHMENT_BUNDLE_ROOT",
+			`[ATTACHMENT_DEFAULT_LOCALE] locale=${defaultLocale} expected=canonical BCP-47 site language actual=${defaultNorm.error} fix=configure a canonical default locale; no output is written`,
+		);
+	}
+	let localePart: string;
+	if (qualifiedId === routeSlug) {
+		localePart = defaultNorm.normalized;
+	} else if (qualifiedId.endsWith(`/${routeSlug}`)) {
+		localePart = qualifiedId.slice(
+			0,
+			qualifiedId.length - routeSlug.length - 1,
+		);
+	} else {
+		const slash = qualifiedId.indexOf("/");
+		localePart = slash >= 0 ? qualifiedId.slice(0, slash) : qualifiedId;
+	}
+	if (localePart === defaultNorm.normalized) return "";
+	return `${localePart}/`;
+}
 
 export type AttachmentPlan = {
 	files: PlannedAttachment[];
@@ -191,8 +220,9 @@ export type AttachmentPlan = {
 export function planBundleAttachments(opts: {
 	entries: readonly BundleAttachmentEntry[];
 	contentRoot: string;
+	defaultLocale: string;
 }): AttachmentPlan {
-	const { entries, contentRoot } = opts;
+	const { entries, contentRoot, defaultLocale } = opts;
 	const contentRootResolved = path.resolve(contentRoot);
 	const contentRootStat = lstatOrNull(contentRootResolved);
 	if (
@@ -392,7 +422,12 @@ export function planBundleAttachments(opts: {
 			}
 
 			if (MARKDOWN_EXTENSION.test(sourceReal)) continue;
-			const destination = `posts/${routeSlug}/${safety.normalized}`;
+			const routePrefix = attachmentRoutePrefix(
+				qualifiedId,
+				routeSlug,
+				defaultLocale,
+			);
+			const destination = `${routePrefix}posts/${routeSlug}/${safety.normalized}`;
 			// NFC-normalize before the case-insensitive collision key (Sourcery
 			// review finding, PR #112): canonically equivalent names (composed vs
 			// decomposed accents) and case variants must land on the same key on
