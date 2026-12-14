@@ -1,0 +1,80 @@
+✖ S1: non-default locale publishes under zh-cn/posts/<slug>/ (17.573716ms)
+✔ S2: default locale destination unchanged (3.608823ms)
+✖ S3: two locales same slug produce distinct files with correct bytes (3.941096ms)
+✖ S4: nested attachment under non-default locale (4.304616ms)
+✔ S3-negative: same-locale collision still fails closed (5.098281ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 336.49269
+
+✖ failing tests:
+
+test at scripts/wp-l5-i4e-attachment-locale.test.mjs:48:1
+✖ S1: non-default locale publishes under zh-cn/posts/<slug>/ (17.573716ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'posts/hello/photo.png'
+  -   'zh-cn/posts/hello/photo.png'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/logperch/scripts/wp-l5-i4e-attachment-locale.test.mjs:56:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'posts/hello/photo.png' ],
+    expected: [ 'zh-cn/posts/hello/photo.png' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/wp-l5-i4e-attachment-locale.test.mjs:93:1
+✖ S3: two locales same slug produce distinct files with correct bytes (3.941096ms)
+  Error [AttachmentError]: [ATTACHMENT_COLLISION] destination=posts/hello/photo.png ids=en/hello,zh-cn/hello sources=/home/ian/orca/workspaces/Suntory/logperch/.scratch/wp-i4e-s3-JLkCp1/src/content/posts/hello-en/photo.png, /home/ian/orca/workspaces/Suntory/logperch/.scratch/wp-i4e-s3-JLkCp1/src/content/posts/hello/photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)
+      at planBundleAttachments (/home/ian/orca/workspaces/Suntory/logperch/src/lib/attachment-containment.ts:429:12)
+      at publishBundleAttachments (/home/ian/orca/workspaces/Suntory/logperch/src/integration/attachment-publisher.ts:127:15)
+      at publish (file:///home/ian/orca/workspaces/Suntory/logperch/scripts/wp-l5-i4e-attachment-locale.test.mjs:41:9)
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/logperch/scripts/wp-l5-i4e-attachment-locale.test.mjs:106:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'ATTACHMENT_COLLISION',
+    sourcePaths: [ '/home/ian/orca/workspaces/Suntory/logperch/.scratch/wp-i4e-s3-JLkCp1/src/content/posts/hello-en/photo.png', '/home/ian/orca/workspaces/Suntory/logperch/.scratch/wp-i4e-s3-JLkCp1/src/content/posts/hello/photo.png' ]
+  }
+
+test at scripts/wp-l5-i4e-attachment-locale.test.mjs:122:1
+✖ S4: nested attachment under non-default locale (4.304616ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'posts/hello/img/deep/photo.png'
+  -   'zh-cn/posts/hello/img/deep/photo.png'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/logperch/scripts/wp-l5-i4e-attachment-locale.test.mjs:130:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'posts/hello/img/deep/photo.png' ],
+    expected: [ 'zh-cn/posts/hello/img/deep/photo.png' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
