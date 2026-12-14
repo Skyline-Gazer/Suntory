@@ -277,7 +277,7 @@ export function gitExec(repoRoot, args) {
 }
 
 const R9_LOCK_SHA256 =
-	"764a5a8f871c58a66078cdc87b004b4edb5980f9f52cf46cd0f2138161e24617";
+	"9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06";
 
 export function verifyPackingLock(repoRoot, historicalRoot) {
 	const candidate = tarballDigest(join(repoRoot, "pnpm-lock.yaml"));
