@@ -41,6 +41,7 @@ import {
 	packTarballAtCommit,
 	packTarballInRepo,
 	provePackedArtifactDistinctness,
+	R9_LOCK_SHA256,
 	recordConsumerDependencyEvidence,
 	registryEnv,
 	runConsumerBuild,
@@ -54,7 +55,7 @@ import {
 
 const repoRoot = defaultRepoRoot();
 
-verifyPackingLock(repoRoot, repoRoot);
+verifyPackingLock(repoRoot, R9_LOCK_SHA256);
 withCapacity("initial package build", () =>
 	execFileSync("node", ["scripts/build-theme-package.mjs"], {
 		cwd: repoRoot,

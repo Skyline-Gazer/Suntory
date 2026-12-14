@@ -16,6 +16,9 @@
 | [`wp-l5-pkg-contract-delta-r2.md`](wp-l5-pkg-contract-delta-r2.md) | 主题包验收范围修订，涵盖文章发布和附件 |
 | [`wp-l5-r9-contract-delta-v1.1.md`](wp-l5-r9-contract-delta-v1.1.md) | R9 契约增量 v1.1（验收范围与证据修正） |
 | [`wp-l5-r9-contract-delta-v1.2.md`](wp-l5-r9-contract-delta-v1.2.md) | R9 契约增量 v1.2（Harness 与证据闭环） |
+| [`wp-l5-dep-compat-contract-v3.md`](wp-l5-dep-compat-contract-v3.md) | DEP-COMPAT 依赖兼容性契约 Revision 3（WP-L5-DEP-COMPAT） |
+| [`contract-activation-dep-compat-2026-12-14.md`](contract-activation-dep-compat-2026-12-14.md) | DEP-COMPAT Revision 3 激活记录 |
+| [`wp-l5-dep-compat-supported-versions.md`](wp-l5-dep-compat-supported-versions.md) | Family A 受支持版本与保留区间说明 |
 | [`upgrade.md`](upgrade.md) | 主题升级、回滚与内容迁移 |
 | [`conventions.md`](conventions.md) | 约定：代码风格、命名、滚动性能、提交规范 |
 | [`ci.md`](ci.md) | CI：工作流矩阵、当前触发状态、测试 |
