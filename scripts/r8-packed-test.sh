@@ -2,10 +2,22 @@
 # Run from repo root after installing the frozen workspace. Only the theme
 # comes from the tarball. Peers and dependencies reuse the local resolution.
 set -euo pipefail
-work=$(mktemp -d "${TMPDIR:-/tmp}/r8-packed.XXXXXXXX")
+if [[ -z "${TMPDIR:-}" ]]; then
+	echo "TMPDIR must be set to a writable directory" >&2
+	exit 1
+fi
+if [[ ! -d "$TMPDIR" ]]; then
+	echo "TMPDIR is not a directory: $TMPDIR" >&2
+	exit 1
+fi
+if [[ ! -w "$TMPDIR" ]]; then
+	echo "TMPDIR is not writable: $TMPDIR" >&2
+	exit 1
+fi
+work=$(mktemp -d "${TMPDIR}/r8-packed.XXXXXXXX")
 cleanup() { [[ ${R8_KEEP_WORK:-0} == 1 ]] || rm -rf -- "$work"; }
 trap cleanup EXIT
-pnpm build:package
+node scripts/build-theme-package.mjs
 archive=$(npm pack --ignore-scripts --silent --pack-destination "$work")
 sha256sum "$work/$archive"
 consumer="$work/site"
