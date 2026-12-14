@@ -134,20 +134,15 @@ export function packTarballInRepo(repoRoot, destDir) {
 }
 
 export function scratchTmp() {
-	const candidate =
-		process.env.TMPDIR || process.env.TEMP || process.env.TMP;
+	const candidate = process.env.TMPDIR || process.env.TEMP || process.env.TMP;
 	if (!candidate) {
-		throw new Error(
-			"TMPDIR, TEMP, or TMP must be set to a writable directory",
-		);
+		throw new Error("TMPDIR, TEMP, or TMP must be set to a writable directory");
 	}
 	let st;
 	try {
 		st = statSync(candidate);
 	} catch {
-		throw new Error(
-			`temporary directory path is not accessible: ${candidate}`,
-		);
+		throw new Error(`temporary directory path is not accessible: ${candidate}`);
 	}
 	if (!st.isDirectory()) {
 		throw new Error(
