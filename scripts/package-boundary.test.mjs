@@ -41,6 +41,7 @@ import {
 	packTarballAtCommit,
 	packTarballInRepo,
 	provePackedArtifactDistinctness,
+	R9_LOCK_SHA256,
 	recordConsumerDependencyEvidence,
 	registryEnv,
 	runConsumerBuild,
@@ -48,7 +49,6 @@ import {
 	scratchTmp,
 	seedUserOwnedMarkers,
 	tarballDigest,
-	R9_LOCK_SHA256,
 	verifyPackingLock,
 	withCapacity,
 } from "./lib/consumer-contract.mjs";
