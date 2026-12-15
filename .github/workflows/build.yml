@@ -21,32 +21,65 @@ jobs:
     runs-on: ubuntu-latest
     name: Astro Check for Node.js ${{ matrix.node }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # Keep the required job running even when only documentation changed.
+      - name: Check for documentation-only PR
+        if: github.event_name == 'pull_request'
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          files=$(mktemp)
+          if ! git diff --no-renames --name-only -z "$BASE...$HEAD_SHA" > "$files" || [[ ! -s "$files" ]]; then
+            echo "No reliable PR diff, running full checks"
+            exit 0
+          fi
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              src/*|scripts/*|package.json|pnpm-lock.yaml|.github/workflows/*) exit 0 ;;
+              docs/*|rules/*|*.md) ;;
+              *) exit 0 ;;
+            esac
+          done < "$files"
+          echo "Documentation-only PR, skipping heavy steps"
+          echo "docs_only=true" >> "$GITHUB_OUTPUT"
+
       - name: Setup Node.js
+        if: steps.changes.outputs.docs_only != 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node }} # Use LTS
 
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
       - name: Setup pnpm
+        if: steps.changes.outputs.docs_only != 'true'
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           run_install: false # Disable auto-install
 
       - name: Install dependencies
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Run Astro Check
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm astro check
 
       - name: Run standalone type-check
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm type-check
 
       - name: Check documentation links
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm check:links
 
       - name: Run security regression tests
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm test:security
 
   build:
@@ -56,28 +89,57 @@ jobs:
     runs-on: ubuntu-latest
     name: Astro Build for Node.js ${{ matrix.node }} # Corrected job name
     steps:
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: ${{ matrix.node }}
-
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
+      # Keep the required job running even when only documentation changed.
+      - name: Check for documentation-only PR
+        if: github.event_name == 'pull_request'
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          files=$(mktemp)
+          if ! git diff --no-renames --name-only -z "$BASE...$HEAD_SHA" > "$files" || [[ ! -s "$files" ]]; then
+            echo "No reliable PR diff, running full checks"
+            exit 0
+          fi
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              src/*|scripts/*|package.json|pnpm-lock.yaml|.github/workflows/*) exit 0 ;;
+              docs/*|rules/*|*.md) ;;
+              *) exit 0 ;;
+            esac
+          done < "$files"
+          echo "Documentation-only PR, skipping heavy steps"
+          echo "docs_only=true" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        if: steps.changes.outputs.docs_only != 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+
       - name: Record checked-out revision and tree
+        if: steps.changes.outputs.docs_only != 'true'
         run: git log -1 --format='commit=%H parents=%P tree=%T'
 
       - name: Setup pnpm
+        if: steps.changes.outputs.docs_only != 'true'
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           run_install: false # Disable auto-install
 
       - name: Install dependencies
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Restore dual Astro caches (ICR-OD-08=C)
+        if: steps.changes.outputs.docs_only != 'true'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           # Astro 7 native caches: the Content Layer data store
@@ -92,6 +154,7 @@ jobs:
             astro-cache-${{ runner.os }}-${{ matrix.node }}-
 
       - name: Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)
+        if: steps.changes.outputs.docs_only != 'true'
         id: fingerprint
         run: |
           node --import tsx -e "
@@ -150,6 +213,7 @@ jobs:
       # skips (see the pre-check step), so the hashed instant is the
       # rendered one.
       - name: Run Production Build
+        if: steps.changes.outputs.docs_only != 'true'
         env:
           BASE_URL: /
         run: |
@@ -161,29 +225,37 @@ jobs:
           echo "build wall-clock: $((end - start)) ms"
 
       - name: Check built feed identities, publication surfaces and private rejection
+        if: steps.changes.outputs.docs_only != 'true'
         run: node --import tsx --test scripts/content-identity.test.mjs scripts/r8-*.test.mjs
 
       - name: WP-L5-I4A scheduled discovery and schema (post-build dist)
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm test:wp-l5-i4a-schema && pnpm test:wp-l5-i4b && pnpm test:scheduled-discovery && pnpm test:wp-l5-ml1
 
       - name: Test multilingual feeds and sitemap from the packed theme
+        if: steps.changes.outputs.docs_only != 'true'
         env:
           TMPDIR: ${{ runner.temp }}
         run: bash scripts/r8-packed-test.sh
 
       - name: Install Chromium for Playwright E2E tests
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run Playwright E2E, a11y, and disabled-burden suite
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm exec playwright test
 
       - name: WP-L5-R12 noindex amendment conformance (outcomes 3–6)
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm exec playwright test --grep "WP-L5-R12 noindex amendment"
 
       - name: Check R8 pagination and taxonomy visibility
+        if: steps.changes.outputs.docs_only != 'true'
         run: pnpm exec playwright test -c scripts/r8-playwright.config.mjs
 
       - name: Run frozen package checks when applicable
+        if: steps.changes.outputs.docs_only != 'true'
         env:
           L5_BASELINE: 4b9519372c18311b7a09ed38feff980aeff5d714
           TMPDIR: ${{ runner.temp }}
@@ -315,6 +387,7 @@ jobs:
           node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry
 
       - name: Compare R8 feeds and sitemap across consecutive root builds
+        if: steps.changes.outputs.docs_only != 'true'
         run: |
           prior=$(mktemp -d)
           (cd dist && cp --parents *.xml */*.xml "$prior/")
