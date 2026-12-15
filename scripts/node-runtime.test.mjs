@@ -23,6 +23,11 @@ const guides = [
 	examples,
 ];
 const workflow = (name) => parse(read(`.github/workflows/${name}.yml`)).jobs;
+const localCalls = new Set([
+	"asset-provenance.yml",
+	"qualification.yml",
+	"biome.yml",
+]);
 const inputs = {
 	runtime: process.versions.node,
 	engines: Object.fromEntries(
@@ -63,7 +68,40 @@ function assertRuntimePolicy({ runtime, engines, guides, targets, jobs }) {
 			failures.push(path);
 	}
 	for (const [path, workflowJobs] of Object.entries(jobs)) {
+		if (!Object.keys(workflowJobs).length) failures.push(path);
 		for (const job of Object.values(workflowJobs)) {
+			if (job.uses) {
+				const name = /^\.\/\.github\/workflows\/([a-z-]+\.yml)$/.exec(
+					job.uses,
+				)?.[1];
+				if (
+					path !== "build.yml" ||
+					!localCalls.has(name) ||
+					job.steps ||
+					!jobs[name]
+				)
+					failures.push(path);
+				continue;
+			}
+			if (!Array.isArray(job.steps)) {
+				failures.push(path);
+				continue;
+			}
+			if (path === "biome.yml") {
+				const commands = job.steps
+					.filter((step) => step.run)
+					.map((step) => step.run);
+				const allowed = job.steps.every((step) =>
+					step.run
+						? /^biome ci \.\/(src|scripts) --reporter=github$/.test(step.run)
+						: /^(actions\/checkout|biomejs\/setup-biome)@[a-f0-9]{40}$/.test(
+								step.uses,
+							),
+				);
+				if (!allowed || commands.length !== 2 || new Set(commands).size !== 2)
+					failures.push(path);
+				continue;
+			}
 			const versions = job.steps
 				.filter((step) => step.uses?.startsWith("actions/setup-node@"))
 				.map((step) => step.with?.["node-version"]);
@@ -74,7 +112,7 @@ function assertRuntimePolicy({ runtime, engines, guides, targets, jobs }) {
 						matrix?.node?.length === 1 &&
 						String(matrix.node[0]) === "24" &&
 						!matrix.include
-					: String(versions[0]) === "24";
+					: !matrix && String(versions[0]) === "24";
 			if (versions.length !== 1 || !valid) failures.push(path);
 		}
 	}
@@ -85,6 +123,11 @@ function assertRuntimePolicy({ runtime, engines, guides, targets, jobs }) {
 	);
 }
 
+for (const job of Object.values(inputs.jobs["build.yml"])) {
+	const name = /^\.\/\.github\/workflows\/([a-z-]+\.yml)$/.exec(job.uses)?.[1];
+	if (localCalls.has(name) && !inputs.jobs[name])
+		inputs.jobs[name] = workflow(name.slice(0, -4));
+}
 test("Node 24 qualification matches manifests, build, guides and CI", () =>
 	assertRuntimePolicy(inputs));
 
@@ -133,4 +176,64 @@ test("isolated policy violations name their source", () => {
 			(error) => error.actual?.length === 1 && error.actual[0] === surface,
 		);
 	}
+});
+
+test("runtime policy follows only bounded local workflow calls", () => {
+	const x = structuredClone(inputs);
+	x.jobs["build.yml"].audit = {
+		uses: "./.github/workflows/asset-provenance.yml",
+	};
+	assertRuntimePolicy(x);
+	for (const uses of [
+		"./.github/workflows/missing.yml",
+		"other/project/job@main",
+		"./.github/workflows/build.yml",
+	]) {
+		const bad = structuredClone(x);
+		bad.jobs["build.yml"].audit.uses = uses;
+		assert.throws(() => assertRuntimePolicy(bad), /policy drift/);
+	}
+	for (const version of [undefined, 22]) {
+		const bad = structuredClone(x);
+		const steps = bad.jobs["asset-provenance.yml"].audit.steps;
+		const setup = steps.find((s) => s.with?.["node-version"]);
+		setup.with["node-version"] = version;
+		assert.throws(() => assertRuntimePolicy(bad), /policy drift/);
+	}
+});
+
+test("only native Biome commands are exempt from project Node setup", () => {
+	const x = structuredClone(inputs);
+	x.jobs["build.yml"].qualityCall = { uses: "./.github/workflows/biome.yml" };
+	x.jobs["biome.yml"] = workflow("biome");
+	assertRuntimePolicy(x);
+	for (const steps of [
+		[],
+		[{ uses: "actions/setup-node@v7", with: { "node-version": 22 } }],
+		[{ run: "biome ci ./src && node foo" }],
+	]) {
+		const bad = structuredClone(x);
+		bad.jobs["biome.yml"].quality.steps = steps;
+		assert.throws(() => assertRuntimePolicy(bad), /policy drift/);
+	}
+});
+
+test("removed callee setup and matrix inclusions fail closed", () => {
+	const x = structuredClone(inputs);
+	x.jobs["build.yml"].audit = {
+		uses: "./.github/workflows/asset-provenance.yml",
+	};
+	const audit = x.jobs["asset-provenance.yml"].audit;
+	const count = audit.steps.length;
+	audit.steps = audit.steps.filter((step) => !step.with?.["node-version"]);
+	assert.equal(audit.steps.length, count - 1);
+	assert.throws(() => assertRuntimePolicy(x), /policy drift/);
+	const y = structuredClone(inputs);
+	y.jobs["build.yml"].check.strategy.matrix.include = [{ node: 22 }];
+	assert.throws(() => assertRuntimePolicy(y), /policy drift/);
+	const z = structuredClone(inputs);
+	z.jobs["asset-provenance.yml"].audit.strategy = {
+		matrix: { node: [22, 24] },
+	};
+	assert.throws(() => assertRuntimePolicy(z), /policy drift/);
 });
