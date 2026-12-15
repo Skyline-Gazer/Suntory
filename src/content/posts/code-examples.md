@@ -458,7 +458,7 @@ pnpm install
 pnpm dev
 ```
 
-- 需要 Node.js 22.23 或更新版本。
+- 需要 Node.js 24.x（最低 24.0.0）。
 - 使用项目指定的 pnpm 版本。
 
 :::
@@ -492,7 +492,7 @@ pnpm install
 pnpm dev
 ```
 
-- 需要 Node.js 22.23 或更新版本。
+- 需要 Node.js 24.x（最低 24.0.0）。
 - 使用项目指定的 pnpm 版本。
 
 :::

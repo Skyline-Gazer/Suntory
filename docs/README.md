@@ -1,6 +1,6 @@
 # 工程文档索引
 
-本目录是 Suntory 的权威工程文档：每个主题一个文件，只描述当前代码库的真实行为。上游遗留的 `code-groups.md` 与 `README.ja.md` / `README.ko.md` / `README.zh-TW.md` 原样保留。
+本目录是 Suntory 的权威工程文档：每个主题一个文件，只描述当前代码库的真实行为。上游遗留的 `code-groups.md` 与 `README.ja.md` / `README.ko.md` / `README.zh-TW.md` 保留上游内容，Node.js 要求与当前项目保持一致。
 
 | 文档 | 主题 |
 | --- | --- |
@@ -12,6 +12,7 @@
 | [`deployment.md`](deployment.md) | 部署：构建管线、Vercel / Cloudflare Workers / GitHub Pages |
 | [`packaging-contract.md`](packaging-contract.md) | npm 包边界、公开入口与运行时文件 |
 | [`consumer-install.md`](consumer-install.md) | 使用 npm 或 pnpm 安装主题包并构建站点 |
+| [`wp-l5-r8-contract-delta-v1.5.md`](wp-l5-r8-contract-delta-v1.5.md) | R8 的 Node.js 24 运行时修订草案（待激活） |
 | [`wp-l5-r9-contract.md`](wp-l5-r9-contract.md) | R9 消费者契约冻结条款（WP-L5-R9 / GATE-L5-R9） |
 | [`wp-l5-pkg-contract-delta-r2.md`](wp-l5-pkg-contract-delta-r2.md) | 主题包验收范围修订，涵盖文章发布和附件 |
 | [`wp-l5-r9-contract-delta-v1.1.md`](wp-l5-r9-contract-delta-v1.1.md) | R9 契约增量 v1.1（验收范围与证据修正） |
