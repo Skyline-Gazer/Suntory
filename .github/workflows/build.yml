@@ -17,7 +17,7 @@ jobs:
   check:
     strategy:
       matrix:
-        node: [ 22, 24 ]
+        node: [ 24 ]
     runs-on: ubuntu-latest
     name: Astro Check for Node.js ${{ matrix.node }}
     steps:
@@ -41,21 +41,18 @@ jobs:
         run: pnpm astro check
 
       - name: Run standalone type-check
-        if: matrix.node == 22
         run: pnpm type-check
 
       - name: Check documentation links
-        if: matrix.node == 22
         run: pnpm check:links
 
       - name: Run security regression tests
-        if: matrix.node == 22
         run: pnpm test:security
 
   build:
     strategy:
       matrix:
-        node: [ 22, 24 ]
+        node: [ 24 ]
     runs-on: ubuntu-latest
     name: Astro Build for Node.js ${{ matrix.node }} # Corrected job name
     steps:
@@ -81,7 +78,6 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Restore dual Astro caches (ICR-OD-08=C)
-        if: matrix.node == 22
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           # Astro 7 native caches: the Content Layer data store
@@ -96,7 +92,6 @@ jobs:
             astro-cache-${{ runner.os }}-${{ matrix.node }}-
 
       - name: Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)
-        if: matrix.node == 22
         id: fingerprint
         run: |
           node --import tsx -e "
@@ -169,33 +164,26 @@ jobs:
         run: node --import tsx --test scripts/content-identity.test.mjs scripts/r8-*.test.mjs
 
       - name: WP-L5-I4A scheduled discovery and schema (post-build dist)
-        if: matrix.node == 22
         run: pnpm test:wp-l5-i4a-schema && pnpm test:wp-l5-i4b && pnpm test:scheduled-discovery && pnpm test:wp-l5-ml1
 
       - name: Test multilingual feeds and sitemap from the packed theme
-        if: matrix.node == 22
         env:
           TMPDIR: ${{ runner.temp }}
         run: bash scripts/r8-packed-test.sh
 
       - name: Install Chromium for Playwright E2E tests
-        if: matrix.node == 22
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run Playwright E2E, a11y, and disabled-burden suite
-        if: matrix.node == 22
         run: pnpm exec playwright test
 
       - name: WP-L5-R12 noindex amendment conformance (outcomes 3–6)
-        if: matrix.node == 22
         run: pnpm exec playwright test --grep "WP-L5-R12 noindex amendment"
 
       - name: Check R8 pagination and taxonomy visibility
-        if: matrix.node == 22
         run: pnpm exec playwright test -c scripts/r8-playwright.config.mjs
 
       - name: Run frozen package checks when applicable
-        if: matrix.node == 22
         env:
           L5_BASELINE: 4b9519372c18311b7a09ed38feff980aeff5d714
           TMPDIR: ${{ runner.temp }}
@@ -327,7 +315,6 @@ jobs:
           node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry
 
       - name: Compare R8 feeds and sitemap across consecutive root builds
-        if: matrix.node == 22
         run: |
           prior=$(mktemp -d)
           (cd dist && cp --parents *.xml */*.xml "$prior/")
