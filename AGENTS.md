@@ -6,6 +6,8 @@ Use the GitHub Issue or explicit request as the contract. Identify the scope, ex
 
 If a matching OpenSpec change exists under `openspec/changes/<id>/`, read its proposal, specifications, design and tasks as available. Keep applicable tasks aligned with verified progress. If absent, proceed from the agreed requirements without creating scaffolding.
 
+For OpenSpec changes requiring Owner approval, publish the complete proposed change (proposal, specification deltas, design and tasks) and subsequent revisions to the existing `audit-and-analysis` branch before requesting approval. Preserve native file structure within the archived snapshot and follow the [archive policy](https://github.com/Skyline-Gazer/Suntory/blob/audit-and-analysis/docs/_meta/ARCHIVE-POLICY.md), including index and manifest verification. Provide immutable commit SHA and paths, SHA-256 digests of approval-bound files, and independent review and gate evidence at the applicable boundaries. Do not rely on local-only files or summaries as sole review evidence. Keep approved bytes and prior revisions reachable; material changes require renewed approval. Never merge the evidence branch into product history or use it as a build input; deliver accepted OpenSpec specifications and archives through the normal product PR process. Exclude secrets and private data.
+
 Respect approved contracts and amendments within their scope. Check relevant activation records such as `docs/contract-activation-*.md` for what is in force. Preserve existing behavior unless an approved requirement changes it. Resolve material conflicts with the project owner or authorized delegate before proceeding on the affected part.
 
 ## Use current repository sources
