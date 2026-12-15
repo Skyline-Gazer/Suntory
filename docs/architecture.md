@@ -5,7 +5,7 @@ Suntory 的代码事实来源是本仓库当前树。本文描述其真实架构
 ## 技术栈
 
 - **Astro 7**（静态输出 `dist/`）+ **Svelte 5** 交互岛屿 + **Tailwind CSS 4** + **Stylus**（`src/styles/variables.styl` 提供 CSS 变量）+ **TypeScript 6**
-- 包管理：pnpm 12.23.0（`packageManager` 锁定；L5-WP-11B 按 #18 移除 `preinstall: only-allow` 强制钩子）；Node.js ≥ 22.23.4
+- 包管理：pnpm 12.23.0（`packageManager` 锁定；L5-WP-11B 按 #18 移除 `preinstall: only-allow` 强制钩子）；Node.js 24.x（最低 24.0.0）
 - 页面过渡：纯 CSS `@view-transition`（0 B 路由 JS，Pure MPA）；客户端搜索：Pagefind
 
 ## 渲染模型

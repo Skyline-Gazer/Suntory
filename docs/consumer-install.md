@@ -1,5 +1,9 @@
 # Consumer install (`suntory-theme`)
 
+Use Node.js 24.x (minimum 24.0.0). Only Node 24 is supported and tested in CI.
+The package declares a minimum version so newer majors may install without
+being qualified.
+
 ## npm
 
 Copy the contents of `starter/` into a new site directory. In that directory,
