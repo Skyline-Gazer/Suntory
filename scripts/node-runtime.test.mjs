@@ -8,6 +8,7 @@ import { parse } from "yaml";
 const read = (path) =>
 	readFileSync(resolve(import.meta.dirname, "..", path), "utf8");
 const build = "scripts/build-theme-package.mjs";
+const examples = "src/content/posts/code-examples.md";
 const guides = [
 	"README.md",
 	"README.en.md",
@@ -19,7 +20,7 @@ const guides = [
 	"docs/ci.md",
 	"docs/code-groups.md",
 	"docs/consumer-install.md",
-	"src/content/posts/code-examples.md",
+	examples,
 ];
 const workflow = (name) => parse(read(`.github/workflows/${name}.yml`)).jobs;
 const inputs = {
@@ -50,11 +51,13 @@ function assertRuntimePolicy({ runtime, engines, guides, targets, jobs }) {
 	if (targets.length !== 2 || targets.some((target) => target !== "node24"))
 		failures.push(build);
 	for (const [path, text] of Object.entries(guides)) {
+		const setup = text.match(/Node\.js 24\.x(?!\]).*/g) ?? [];
 		const requirements = text.match(/Node(?:\.js)?\s*(?:>=|≥)?\s*\d+/gi) ?? [];
 		if (
 			!requirements.length ||
 			requirements.some((label) => !/\s24$/.test(label)) ||
-			!/Node\.js 24\.x[^\n]*\b24\.0\.0\b/.test(text) ||
+			setup.length < (path === examples ? 2 : 1) ||
+			setup.some((line) => !/\b24\.0\.0\b/.test(line)) ||
 			/badge\/node\.js-(?!24\.x-)/i.test(text)
 		)
 			failures.push(path);
@@ -89,6 +92,19 @@ test("isolated policy violations name their source", () => {
 	assertRuntimePolicy(inputs);
 	// A lower-bound engine permits Node 25, but CI only qualifies Node 24.
 	const cases = [
+		[
+			examples,
+			(x) =>
+				(x.guides[examples] = x.guides[examples].replace("24.0.0", "24.9.0")),
+		],
+		[
+			examples,
+			(x) =>
+				(x.guides[examples] = x.guides[examples].replace(
+					/^.*Node\.js 24\.x.*$/m,
+					"",
+				)),
+		],
 		["starter/package.json", (x) => delete x.engines["starter/package.json"]],
 		[
 			"starter/package.json",
