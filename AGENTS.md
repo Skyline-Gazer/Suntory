@@ -14,6 +14,7 @@ Respect approved contracts and amendments within their scope. Check relevant act
 - Use [package.json](package.json) for runtime requirements, package manager, scripts and public exports. Consult [workflows](.github/workflows/), [contributor guidance](CONTRIBUTING.md) and effective repository protections for delivery requirements and PR targets.
 - Prefer the smallest complete change using existing tools. Keep configuration and types aligned, maintain translation parity and preserve consumer compatibility. Update affected documentation in the same PR.
 - Protect unrelated work. Coordinate overlapping edits before concurrent work and confirm ownership before taking over an interrupted task.
+- CodeGraph is optional. When available, initialize a worktree-local index on demand. Never commit generated indexes or block development or acceptance on their absence.
 
 ## Verify and deliver
 
