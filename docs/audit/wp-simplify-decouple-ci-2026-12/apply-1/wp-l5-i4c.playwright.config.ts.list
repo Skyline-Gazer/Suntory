@@ -1,0 +1,8 @@
+Listing tests:
+  wp-l5-i4c-pagefind.spec.ts:16:2 › WP-L5-I4C pagefind lifecycle › C1: /search loads pagefind.js at most once
+  wp-l5-i4c-pagefind.spec.ts:36:2 › WP-L5-I4C pagefind lifecycle › C1 negative: without shared loader two imports would be observable
+  wp-l5-i4c-pagefind.spec.ts:53:2 › WP-L5-I4C pagefind lifecycle › C2: document pagefindready makes search usable; window dispatch does not
+  wp-l5-i4c-pagefind.spec.ts:71:2 › WP-L5-I4C pagefind lifecycle › C2 negative: document-dispatched pagefindready is observable on document
+  wp-l5-i4c-pagefind.spec.ts:90:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe ends loading with error or empty state
+  wp-l5-i4c-panzoom.spec.ts:4:2 › WP-L5-I4C panzoom reinit › C4: even reinits keep double-click zoom to a single step
+Total: 6 tests in 2 files

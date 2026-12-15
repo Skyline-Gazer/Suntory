@@ -1,0 +1,516 @@
+{
+  "stats": {
+    "startTime": "2026-12-15T14:08:21.749Z",
+    "duration": 130338.41100000001,
+    "expected": 71,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "fields": [
+    "project",
+    "file",
+    "line",
+    "title",
+    "singlePassedAttemptMs"
+  ],
+  "cases": [
+    [
+      "features",
+      "src/components/features/Accessibility.spec.ts",
+      86,
+      "desktop landmarks, headings, accessible names, and light/dark contrast",
+      4017
+    ],
+    [
+      "features",
+      "src/components/features/Accessibility.spec.ts",
+      138,
+      "RH-28: skip-to-main link is the first Tab stop and jumps to <main>",
+      2309
+    ],
+    [
+      "features",
+      "src/components/features/Accessibility.spec.ts",
+      185,
+      "keyboard Tab navigation moves focus across navbar controls without trapping",
+      2273
+    ],
+    [
+      "features",
+      "src/components/features/Accessibility.spec.ts",
+      227,
+      "mobile 390x844 viewport avoids horizontal overflow and exposes accessible menu toggle",
+      1583
+    ],
+    [
+      "features",
+      "src/components/features/Accessibility.spec.ts",
+      258,
+      "prefers-reduced-motion media mode keeps content readable and settled",
+      1630
+    ],
+    [
+      "features",
+      "src/components/features/CodeGroupManager.spec.ts",
+      5,
+      "compact tabs maintain one keyboard stop and hide only inactive panels",
+      2682
+    ],
+    [
+      "features",
+      "src/components/features/CodeGroupManager.spec.ts",
+      28,
+      "rich tabs keep explanatory text and highlighted code in the same panel",
+      2328
+    ],
+    [
+      "features",
+      "src/components/features/CodeGroupManager.spec.ts",
+      50,
+      "fence labels resolve emoji and npm2yarn generates four highlighted commands",
+      2590
+    ],
+    [
+      "features",
+      "src/components/features/CodeGroupManager.spec.ts",
+      80,
+      "sync and local persistence survive reload and in-app navigation",
+      7101
+    ],
+    [
+      "features",
+      "src/components/features/CodeGroupManager.spec.ts",
+      136,
+      "vertical tabs fit narrow screens and keep vertical keyboard navigation",
+      2115
+    ],
+    [
+      "features",
+      "src/components/features/CodeGroupManager.spec.ts",
+      157,
+      "all code panels remain readable without JavaScript and in print",
+      4858
+    ],
+    [
+      "features",
+      "src/components/features/CodeGroupManager.spec.ts",
+      177,
+      "tabs follow Firefly's theme hue in light and dark mode",
+      3541
+    ],
+    [
+      "features",
+      "src/components/features/CodeGroupManager.spec.ts",
+      215,
+      "horizontal arrow navigation follows RTL direction",
+      2335
+    ],
+    [
+      "features",
+      "src/components/features/CoreJourneys.spec.ts",
+      5,
+      "fails when the required archive navigation link is removed",
+      977
+    ],
+    [
+      "features",
+      "src/components/features/CoreJourneys.spec.ts",
+      18,
+      "home pagination and post -> archive -> tags -> categories -> about navigation",
+      7625
+    ],
+    [
+      "features",
+      "src/components/features/CoreJourneys.spec.ts",
+      70,
+      "missing route returns 404 and offers a real home link",
+      1800
+    ],
+    [
+      "features",
+      "src/components/features/CoreJourneys.spec.ts",
+      78,
+      "theme toggle switches light and dark modes and persists across navigation and reload",
+      3350
+    ],
+    [
+      "features",
+      "src/components/features/CoreJourneys.spec.ts",
+      134,
+      "production Pagefind search returns real indexed hits with zero mocked results",
+      1965
+    ],
+    [
+      "features",
+      "src/components/features/DisabledBurden.spec.ts",
+      36,
+      "baseline build emits zero third-party comment or analytics requests across core routes",
+      5508
+    ],
+    [
+      "features",
+      "src/components/features/DisabledBurden.spec.ts",
+      79,
+      "negative detector catches injected third-party analytics and comment requests",
+      1202
+    ],
+    [
+      "features",
+      "src/components/features/DisabledBurden.spec.ts",
+      117,
+      "post-trim default build carries zero decorative feature output",
+      4485
+    ],
+    [
+      "features",
+      "src/components/features/DisabledBurden.spec.ts",
+      175,
+      "scrubbed demo credentials never appear in served pages (SEC-R11-08d)",
+      2229
+    ],
+    [
+      "features",
+      "src/components/features/DisabledBurden.spec.ts",
+      186,
+      "zero localStorage panel writes on load",
+      1154
+    ],
+    [
+      "features",
+      "src/components/features/DisabledBurden.spec.ts",
+      202,
+      "disabled route /booknav/ is not emitted (true 404)",
+      529
+    ],
+    [
+      "features",
+      "src/components/features/DisabledBurden.spec.ts",
+      202,
+      "disabled route /sponsor/ is not emitted (true 404)",
+      541
+    ],
+    [
+      "features",
+      "src/components/features/DisabledBurden.spec.ts",
+      202,
+      "disabled route /vndb/ is not emitted (true 404)",
+      534
+    ],
+    [
+      "features",
+      "src/components/features/NoindexAmendmentConformance.spec.ts",
+      96,
+      "outcome 3: noindex retained on on-site listings (positive + negative controls)",
+      2658
+    ],
+    [
+      "features",
+      "src/components/features/NoindexAmendmentConformance.spec.ts",
+      141,
+      "outcome 4: exports exclude noindex; control present on each surface (negative controls)",
+      63
+    ],
+    [
+      "features",
+      "src/components/features/NoindexAmendmentConformance.spec.ts",
+      165,
+      "outcome 5: robots noindex metadata on noindex page",
+      706
+    ],
+    [
+      "features",
+      "src/components/features/NoindexAmendmentConformance.spec.ts",
+      175,
+      "outcome 6a: draft+noindex — no route, listing, or export",
+      64
+    ],
+    [
+      "features",
+      "src/components/features/NoindexAmendmentConformance.spec.ts",
+      191,
+      "outcome 6b: unlisted+noindex — route, robots, absent listings/exports; control on exports",
+      1989
+    ],
+    [
+      "features",
+      "src/components/features/NoindexAmendmentConformance.spec.ts",
+      218,
+      "outcome 4 supplement: Pagefind excludes noindex; control indexed",
+      7
+    ],
+    [
+      "features",
+      "src/components/features/PublicationSurfaces.spec.ts",
+      65,
+      "draft fixture emits zero built routes, feeds, llms, allPostMeta, sitemap, OG, Pagefind",
+      19
+    ],
+    [
+      "features",
+      "src/components/features/PublicationSurfaces.spec.ts",
+      93,
+      "noindex fixture renders with robots meta but is absent from sitemap/RSS/Atom/llms/allPostMeta/Pagefind",
+      780
+    ],
+    [
+      "features",
+      "src/components/features/PublicationSurfaces.spec.ts",
+      124,
+      "unlisted fixture renders HTTP 200 at direct URL with zero entries in listings/feeds/indexes",
+      2085
+    ],
+    [
+      "features",
+      "src/components/features/PublicationSurfaces.spec.ts",
+      172,
+      "legacy encrypted-demo route returns 404 (negative control)",
+      19
+    ],
+    [
+      "features",
+      "src/components/features/PublicationSurfaces.spec.ts",
+      182,
+      "public control post keeps full entries on every surface (negative control)",
+      1608
+    ],
+    [
+      "wp-l5-i4a",
+      "tests/wp-l5-i4a-category-query.spec.ts",
+      4,
+      "?category= highlights a real category pill (not a special pill)",
+      800
+    ],
+    [
+      "wp-l5-i4a",
+      "tests/wp-l5-i4a-category-query.spec.ts",
+      17,
+      "A6 negative control: unrelated category query does not highlight fixtures",
+      617
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      6,
+      "F3 closed dropdown menu is invisible and items not tab-reachable",
+      1252
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      30,
+      "F3 after keyboard open, menu items are tab reachable",
+      1104
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      52,
+      "F4 tab past last item closes dropdown; tab between items keeps it open",
+      1513
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      75,
+      "F4 negative control: tab between items keeps aria-expanded true",
+      1200
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      90,
+      "F6 retained keyboard: Escape closes and returns focus to trigger",
+      917
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      107,
+      "F6 ArrowDown opens and cycles dropdown items",
+      1066
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      124,
+      "F6 retained keyboard: Space toggles dropdown open and closed",
+      940
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      140,
+      "F6 negative control: Space does not toggle when trigger is not focused",
+      1064
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      154,
+      "F6 ArrowUp from first item wraps to last item",
+      1070
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      172,
+      "F6 negative control: ArrowUp from second item focuses first",
+      1247
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      192,
+      "F6 click outside closes dropdown",
+      1261
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      206,
+      "F6 negative control: click on open trigger does not close dropdown",
+      1192
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      267,
+      "H2 computed color .btn-plain light and dark",
+      1004
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      267,
+      "H2 computed color .btn-regular light and dark",
+      957
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      267,
+      "H2 computed color .dropdown-item light and dark",
+      995
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      267,
+      "H2 computed color .text-90 light and dark",
+      1031
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      267,
+      "H2 computed color .text-75 light and dark",
+      1012
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      267,
+      "H2 computed color .text-50 light and dark",
+      928
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      267,
+      "H2 computed color .text-30 light and dark",
+      966
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      267,
+      "H2 computed color .text-25 light and dark",
+      1043
+    ],
+    [
+      "wp-l5-i4b",
+      "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      296,
+      "H2 negative control: text-25 does not match text-90 alpha in dark",
+      1074
+    ],
+    [
+      "r8",
+      "tests/R8.spec.ts",
+      5,
+      "R8.7 draft and unlisted stay off /",
+      1268
+    ],
+    [
+      "r8",
+      "tests/R8.spec.ts",
+      5,
+      "R8.7 draft and unlisted stay off /2/",
+      924
+    ],
+    [
+      "r8",
+      "tests/R8.spec.ts",
+      5,
+      "R8.7 draft and unlisted stay off /archive/",
+      903
+    ],
+    [
+      "r8",
+      "tests/R8.spec.ts",
+      5,
+      "R8.7 draft and unlisted stay off /categories/",
+      822
+    ],
+    [
+      "r8",
+      "tests/R8.spec.ts",
+      5,
+      "R8.7 draft and unlisted stay off /tags/",
+      672
+    ],
+    [
+      "i4c",
+      "tests/wp-l5-i4c-pagefind.spec.ts",
+      16,
+      "C1: /search loads pagefind.js at most once",
+      815
+    ],
+    [
+      "i4c",
+      "tests/wp-l5-i4c-pagefind.spec.ts",
+      36,
+      "C1 negative: without shared loader two imports would be observable",
+      942
+    ],
+    [
+      "i4c",
+      "tests/wp-l5-i4c-pagefind.spec.ts",
+      53,
+      "C2: document pagefindready makes search usable; window dispatch does not",
+      1098
+    ],
+    [
+      "i4c",
+      "tests/wp-l5-i4c-pagefind.spec.ts",
+      71,
+      "C2 negative: document-dispatched pagefindready is observable on document",
+      1127
+    ],
+    [
+      "i4c",
+      "tests/wp-l5-i4c-pagefind.spec.ts",
+      90,
+      "C3: failed pagefind probe ends loading with error or empty state",
+      2149
+    ],
+    [
+      "i4c",
+      "tests/wp-l5-i4c-panzoom.spec.ts",
+      4,
+      "C4: even reinits keep double-click zoom to a single step",
+      1792
+    ]
+  ]
+}
