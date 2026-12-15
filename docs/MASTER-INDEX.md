@@ -223,3 +223,10 @@ Independent pre-Apply contract review **REVISION_REQUIRED**. The proposed WP-SIM
 ### Node 24 controls for PRs 160 and 161 — 2026-12-15
 
 - [50b7c61ee0955501f31d92c5061a0f2e5665eb34:docs/audit/node24-negative-controls-2026-12-15/receipts.json](https://github.com/Skyline-Gazer/Suntory/blob/50b7c61ee0955501f31d92c5061a0f2e5665eb34/docs/audit/node24-negative-controls-2026-12-15/receipts.json) — SHA-256 `dad88d8ea6118c4f30ad38df00a4a5e9952c9ef80fc453172da45b37ec2ea3a0`
+
+### bounded branch cleanup and PR receipts — 2026-12-15
+
+- [f28eaec3864a3954710cfddc63df87e7a7e37c2f:docs/audit/branch-cleanup-2026-12-15/open.json](https://github.com/Skyline-Gazer/Suntory/blob/f28eaec3864a3954710cfddc63df87e7a7e37c2f/docs/audit/branch-cleanup-2026-12-15/open.json) — SHA-256 `1c89926e949f6a2d78604e596cc4b5c583a28b2efa7f7d9c2d090a762e82180d`
+- [f28eaec3864a3954710cfddc63df87e7a7e37c2f:docs/audit/branch-cleanup-2026-12-15/pr163.json](https://github.com/Skyline-Gazer/Suntory/blob/f28eaec3864a3954710cfddc63df87e7a7e37c2f/docs/audit/branch-cleanup-2026-12-15/pr163.json) — SHA-256 `5ea0ccbae6757aa5c850babc7d4a0b06e5b95087523b308a45c04838aa51be5f`
+- [f28eaec3864a3954710cfddc63df87e7a7e37c2f:docs/audit/branch-cleanup-2026-12-15/pr164.json](https://github.com/Skyline-Gazer/Suntory/blob/f28eaec3864a3954710cfddc63df87e7a7e37c2f/docs/audit/branch-cleanup-2026-12-15/pr164.json) — SHA-256 `a884f42deea6bacf61a2517dc852b5d9b2364a874ea15027afbf7d8a4e92fb9c`
+- [f28eaec3864a3954710cfddc63df87e7a7e37c2f:docs/audit/branch-cleanup-2026-12-15/report.md](https://github.com/Skyline-Gazer/Suntory/blob/f28eaec3864a3954710cfddc63df87e7a7e37c2f/docs/audit/branch-cleanup-2026-12-15/report.md) — SHA-256 `0b7bd4a67f3a6b70ca5ce77022f720996594053a8daa904632a6bbfb7b3d02bb`
