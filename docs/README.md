@@ -38,4 +38,4 @@
 
 ## 独立历史案例索引（非现行产品行为文档）
 
-历史案例独立存放在仓库根目录 `case-studies/`，不属于上述权威产品文档范围，不作为执行授权或现行行为依据。参见[先验证需求，再设计恢复机制](../case-studies/n7-requirement-driven-architecture.md)与[Multica 宿主资源耗尽与依赖生命周期案例](../case-studies/multica-host-resource-and-dependency-lifecycle.md)。
+历史案例独立归档于 `audit-and-analysis` 分支的 `docs/case-studies/`，不属于上述权威产品文档范围，不作为执行授权或现行行为依据。参见[先验证需求，再设计恢复机制](https://github.com/Skyline-Gazer/Suntory/blob/0f28ccb4805f5f51ee39cc1596fb5784d0f0a2c2/docs/case-studies/n7-requirement-driven-architecture.md)与[Multica 宿主资源耗尽与依赖生命周期案例](https://github.com/Skyline-Gazer/Suntory/blob/0f28ccb4805f5f51ee39cc1596fb5784d0f0a2c2/docs/case-studies/multica-host-resource-and-dependency-lifecycle.md)。
