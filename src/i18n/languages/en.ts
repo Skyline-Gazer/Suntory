@@ -31,46 +31,6 @@ export const en: Translation = {
 	[Key.postList]: "Post List",
 	[Key.tableOfContents]: "Table of Contents",
 	[Key.tocEmpty]: "No table of contents on this page",
-	[Key.music]: "Music",
-	[Key.dynamic]: "Moments",
-	[Key.latestDynamics]: "Latest Moments",
-	[Key.moreDynamics]: "More moments",
-	[Key.dynamicDescription]: "Short thoughts and everyday moments.",
-	[Key.dynamicEmpty]: "No moments have been posted yet",
-	[Key.dynamicSearch]: "Search moments...",
-	[Key.dynamicNoResults]: "No matching moments found",
-	[Key.dynamicLoading]: "Loading moments",
-	[Key.dynamicAllYears]: "All years",
-	[Key.dynamicLoadMore]: "Load more",
-	[Key.dynamicBackToList]: "Back to moments",
-	[Key.dynamicProfile]: "View {name}'s profile",
-	[Key.dynamicPermalink]: "Permalink to this moment",
-	[Key.dynamicCollapseGallery]: "Collapse",
-	[Key.dynamicViewOriginal]: "View full size",
-	[Key.dynamicPreviousImage]: "Previous image",
-	[Key.dynamicNextImage]: "Next image",
-	[Key.dynamicViewImage]: "View image {index}",
-	[Key.dynamicSelectImage]: "Select image {index}",
-	[Key.musicNoPlaying]: "No playing",
-	[Key.musicLyrics]: "Lyrics",
-	[Key.musicVolume]: "Volume",
-	[Key.musicPlayMode]: "Switch Play Mode",
-	[Key.musicPrev]: "Previous",
-	[Key.musicNext]: "Next",
-	[Key.musicPlaylist]: "Playlist",
-	[Key.musicNoLyrics]: "No lyrics available",
-	[Key.musicLoadingLyrics]: "Loading lyrics...",
-	[Key.musicFailedLyrics]: "Failed to load lyrics",
-	[Key.musicNoSongs]: "No songs",
-	[Key.musicError]: "Player Error",
-	[Key.musicPlay]: "Play",
-	[Key.musicPause]: "Pause",
-	[Key.musicProgress]: "Playback Progress",
-	[Key.musicCover]: "Cover",
-	[Key.musicNoCover]: "No cover available",
-	[Key.musicAudioPlayer]: "Audio Player",
-	[Key.musicFloatingLyrics]: "Floating Lyrics",
-	[Key.musicCloseFloatingLyrics]: "Close floating lyrics",
 
 	// Announcement
 	[Key.announcement]: "Announcement",
@@ -237,6 +197,9 @@ export const en: Translation = {
 	[Key.bilibiliNotConfigured]: "Bilibili not configured",
 	[Key.bilibiliNotConfiguredDesc]:
 		"Configure bilibili.uid in src/config/siteConfig.ts",
+	[Key.bilibiliFetchError]: "Failed to load Bilibili data",
+	[Key.bilibiliFetchErrorDesc]:
+		"Could not fetch the follow list during the build. Please try again later.",
 
 	// Anime Tracking - Shared components
 	[Key.animeTotal]: "Total",
@@ -382,7 +345,6 @@ export const en: Translation = {
 	[Key.noSeries]: "No series yet",
 
 	// Encrypted
-	[Key.postEncrypted]: "This post is encrypted",
 
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "Wallpaper Mode",
@@ -400,8 +362,6 @@ export const en: Translation = {
 	[Key.wallpaperCarousel]: "Wallpaper Carousel",
 	[Key.wavesAnimation]: "Waves Animation",
 	[Key.gradientTransition]: "Gradient Transition",
-	[Key.sakuraEffect]: "Sakura Effect",
-	[Key.effectsSettings]: "Effects Settings",
 	[Key.overlaySettings]: "Transparency Settings",
 	[Key.overlayOpacity]: "Wallpaper Opacity",
 	[Key.overlayBlur]: "Background Blur",
@@ -410,7 +370,6 @@ export const en: Translation = {
 	// Settings Panel Tabs
 	[Key.settingsTabAppearance]: "Appearance",
 	[Key.settingsTabWallpaper]: "Wallpaper",
-	[Key.settingsTabEffects]: "Effects",
 
 	// Card Style
 	[Key.cardSettings]: "Card Style",
@@ -509,25 +468,9 @@ export const en: Translation = {
 	[Key.codeCollapsibleCollapsed]: "Code block collapsed",
 
 	// Gallery Page
-	[Key.gallery]: "Gallery",
-	[Key.galleryDescription]: "Capturing beautiful moments in life",
-	[Key.galleryPhotos]: "photos",
-	[Key.galleryAlbums]: "albums",
-	[Key.galleryNoAlbums]: "No albums yet",
-	[Key.galleryBackToAlbums]: "Back to albums",
-	[Key.galleryEnterAlbum]: "Enter album",
 	[Key.searchAlbums]: "Search albums...",
 
 	// Password Protection
-	[Key.passwordProtected]: "Password Protected",
-	[Key.passwordProtectedDesc]:
-		"This content is password protected. Please enter the password to view.",
-	[Key.passwordHint]: "Hint",
-	[Key.passwordPlaceholder]: "Enter password",
-	[Key.passwordSubmit]: "Unlock",
-	[Key.passwordError]: "Incorrect password, please try again.",
-	[Key.passwordProtectedRss]:
-		"This article is encrypted. Please visit the website to view it.",
 
 	// Background video player
 	[Key.videoPlay]: "Play background video",
@@ -542,4 +485,7 @@ export const en: Translation = {
 	[Key.exitImmersiveReading]: "Exit Immersive Reading",
 	[Key.tocExpand]: "Expand directory",
 	[Key.tocCollapse]: "Collapse directory",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "Skip to main content",
+	siteNav: "Site",
 };

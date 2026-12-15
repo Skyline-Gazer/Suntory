@@ -1,13 +1,164 @@
 import { loadRenderers } from "astro:container";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
+import { readFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
+// @ts-expect-error Virtual module injected by suntoryTheme at config time.
+import projection from "suntory-theme:public";
 import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
 import { getContainerRenderer as getSvelteRenderer } from "@astrojs/svelte/container-renderer";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-import { url } from "@utils/url-utils";
+import { getPostUrl, url } from "@utils/url-utils";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { parseFrontmatter } from "astro/markdown";
+import dayjs from "dayjs";
+import timezone from "dayjs/plugin/timezone";
+import utc from "dayjs/plugin/utc";
 import sanitizeHtml from "sanitize-html";
+import { parse } from "yaml";
+import type { PublicProjection } from "../integration/public-projection";
+import { validateFeedIdentity } from "../lib/content-identity";
+import { requireFromTheme } from "../lib/theme-dependencies";
+import {
+	canonicalPostLocale,
+	getFeedIdentitiesForPosts,
+	getSortedPosts,
+} from "./content-utils";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+const { locales, site }: PublicProjection = projection;
+type Post = CollectionEntry<"posts">;
+type Alternate = { hreflang: string; href: string };
+
+// Derive all discovery links from the same visible set. Do not mutate the
+// on-site listing predicate (in particular, noindex still appears there).
+async function publicPosts(): Promise<Post[]> {
+	return (await getSortedPosts()).filter((post) => !post.data.noindex);
+}
+
+function localeOf(post: Post): string {
+	return canonicalPostLocale(post, locales.default);
+}
+
+export async function feedPaths(): Promise<{ params: { locale: string } }[]> {
+	const languages = new Set([
+		locales.default,
+		...locales.supported,
+		...(await publicPosts()).map(localeOf),
+	]);
+	return [...languages].sort().map((locale) => ({ params: { locale } }));
+}
+
+export async function feedPosts(
+	locale: string = locales.default,
+): Promise<Post[]> {
+	return (await publicPosts()).filter((post) => localeOf(post) === locale);
+}
+
+// Root and default-locale aliases share a render, including rich post bodies.
+const rendered = new Map<string, Promise<FeedEntry[]>>();
+export async function feedEntries(
+	locale: string | undefined,
+	includeContent: boolean,
+): Promise<FeedEntry[]> {
+	const key = `${locale ?? locales.default}:${includeContent}`;
+	const cached = rendered.get(key);
+	if (cached) return cached;
+	const entries = feedPosts(locale).then(async (posts) => {
+		const feedUrns = await getFeedIdentitiesForPosts(posts);
+		return renderFeedEntries(posts, { includeContent, feedUrns });
+	});
+	if (import.meta.env.PROD) rendered.set(key, entries);
+	return entries;
+}
+
+function translationIndex(
+	posts: Post[],
+	origin: string,
+): Map<string, Alternate[]> {
+	const groups = new Map<string, Alternate[]>();
+	const byUrl = new Map<string, Alternate[]>();
+	for (const post of posts) {
+		const hreflang = localeOf(post);
+		const { decoded } = validateFeedIdentity(
+			post.data.id,
+			hreflang,
+			post.filePath ?? post.id,
+		);
+		const href = new URL(getPostUrl(post.id, hreflang, locales.default), origin)
+			.href;
+		const group = groups.get(decoded) ?? [];
+		group.push({ hreflang, href });
+		groups.set(decoded, group);
+		byUrl.set(href, group);
+	}
+	for (const group of groups.values()) {
+		group.sort((a, b) => a.hreflang.localeCompare(b.hreflang, "en"));
+		const fallback =
+			group.find((link) => link.hreflang === locales.default) ?? group[0];
+		group.push({ hreflang: "x-default", href: fallback.href });
+	}
+	return byUrl;
+}
+
+export function feedPrefix(locale?: string): string {
+	return locale && locale !== locales.default ? `/${locale}` : "";
+}
+
+let translations: Promise<Map<string, Alternate[]>> | undefined;
+function isPostDetailCanonical(pathname: string): boolean {
+	return /\/posts\/[^/]+\/?$/.test(decodeURIComponent(pathname));
+}
+
+export async function alternateLinks(canonical: string): Promise<Alternate[]> {
+	const page = new URL(canonical);
+	if (!isPostDetailCanonical(page.pathname))
+		return [
+			{ hreflang: locales.default, href: canonical },
+			{ hreflang: "x-default", href: canonical },
+		];
+	if (!translations || import.meta.env.DEV)
+		translations = publicPosts().then((posts) =>
+			translationIndex(posts, page.origin),
+		);
+	return (await translations).get(canonical) ?? [];
+}
+
+// The collection schema has already converted bare days and explicit
+// midnight timestamps to identical Dates. Recover only the lexical distinction.
+async function feedDates(
+	post: Post,
+): Promise<{ published: Date; updated: Date }> {
+	const raw = post.filePath
+		? parse(
+				parseFrontmatter(await readFile(post.filePath, "utf8")).rawFrontmatter,
+			)
+		: {};
+	function resolveDate(key: "updated" | "published", date: Date) {
+		const value = raw[key];
+		return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
+			? dayjs.tz(value, site.timeZone).endOf("day").toDate()
+			: date;
+	}
+	const published = resolveDate("published", post.data.published);
+	const updated = post.data.updated
+		? resolveDate("updated", post.data.updated)
+		: published;
+	return { published, updated };
+}
+
+export function feedTimestamp(entries: FeedEntry[]): Date {
+	// Empty locales have no content clock. A fixed epoch keeps Atom valid.
+	return new Date(
+		entries.length
+			? entries.reduce(
+					(max, e) => Math.max(max, e.published.getTime(), e.updated.getTime()),
+					Number.NEGATIVE_INFINITY,
+				)
+			: 0,
+	);
+}
 
 /**
  * 归一化后的 feed 条目，供 RSS 与 Atom 共用。
@@ -17,12 +168,16 @@ export type FeedEntry = {
 	title: string;
 	/** BASE_URL 感知的相对路径，如 "/posts/foo/" */
 	link: string;
+	/**
+	 * E-R2-002 v1.1 (BLK-02=A): uniform locale-qualified feed identity
+	 * `urn:post:<declaredId>:<locale>` (isPermaLink=false in RSS, <id> in Atom).
+	 */
+	feedUrn: string;
 	published: Date;
 	updated: Date;
 	description: string;
 	/** 已 sanitize 的 HTML 正文，或加密文章提示文案 */
 	content: string;
-	isPasswordProtected: boolean;
 };
 
 /**
@@ -92,39 +247,50 @@ export function toAbsoluteUrl(site: URL, path: string): string {
  */
 export async function renderFeedEntries(
 	posts: CollectionEntry<"posts">[],
-	opts: { includeContent?: boolean } = {},
+	opts: {
+		includeContent?: boolean;
+		/** Mandatory: derive via getFeedIdentitiesForPosts (E-R2-002 v1.1). */
+		feedUrns: Map<CollectionEntry<"posts">, string>;
+	},
 ): Promise<FeedEntry[]> {
-	const { includeContent = true } = opts;
-	const renderers = await loadRenderers([
-		getMDXRenderer(),
-		getSvelteRenderer(),
-	]);
+	const { includeContent = true, feedUrns } = opts;
+	const resolveThemeDependency = requireFromTheme().resolve;
+	const renderers = await loadRenderers(
+		[getMDXRenderer(), getSvelteRenderer()].map((renderer) => ({
+			...renderer,
+			serverEntrypoint:
+				typeof renderer.serverEntrypoint === "string"
+					? pathToFileURL(resolveThemeDependency(renderer.serverEntrypoint))
+							.href
+					: renderer.serverEntrypoint,
+		})),
+	);
 	const container = await AstroContainer.create({ renderers });
 	const entries: FeedEntry[] = [];
 	for (const post of posts) {
-		const link = url(`/posts/${post.id}/`);
-		const updated = post.data.updated ?? post.data.published;
+		const link = getPostUrl(post.id, localeOf(post), locales.default);
+		// E-R2-002 v1.1: the feed gate in content-utils has already validated
+		// declaredId/locale and asserted per-locale uniqueness for every post
+		// passed here; the URN map is mandatory for feed emission.
+		const feedUrn = feedUrns?.get(post);
+		if (feedUrn === undefined) {
+			throw new Error(
+				`[FEED_URN_MISSING] post=${post.id} fix=derive feed URNs via getFeedIdentitiesForPosts before renderFeedEntries (E-R2-002 v1.1)`,
+			);
+		}
+		const { published, updated } = await feedDates(post);
 		const base: Omit<FeedEntry, "content" | "isPasswordProtected"> = {
 			post,
 			title: post.data.title,
 			link,
-			published: post.data.published,
+			feedUrn,
+			published,
 			updated,
 			description: post.data.description || "",
 		};
-		if (post.data.password) {
-			entries.push({
-				...base,
-				// 正文已是占位文案，摘要同样不外泄：RSS/Atom 只保留标题与日期
-				description: "",
-				content: includeContent ? i18n(I18nKey.passwordProtectedRss) : "",
-				isPasswordProtected: true,
-			});
-			continue;
-		}
 		// 摘要模式跳过正文渲染，仅保留描述，避免昂贵的 AstroContainer 开销
 		if (!includeContent) {
-			entries.push({ ...base, content: "", isPasswordProtected: false });
+			entries.push({ ...base, content: "" });
 			continue;
 		}
 		const { Content } = await render(post);
@@ -137,7 +303,6 @@ export async function renderFeedEntries(
 					allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
 				}),
 			),
-			isPasswordProtected: false,
 		});
 	}
 	return entries;
@@ -153,6 +318,7 @@ export function buildAtomFeed(opts: {
 	entries: FeedEntry[];
 	authorName: string;
 	generator: string;
+	locale?: string;
 	includeContent?: boolean;
 }): string {
 	const {
@@ -164,15 +330,10 @@ export function buildAtomFeed(opts: {
 		generator,
 		includeContent = true,
 	} = opts;
-	const siteRoot = toAbsoluteUrl(site, "/");
-	const selfLink = toAbsoluteUrl(site, "atom.xml");
-	const feedUpdated =
-		entries.reduce<Date | null>(
-			(latest, e) =>
-				latest === null || e.updated > latest ? e.updated : latest,
-			null,
-		) ?? new Date();
-
+	const siteRoot = toAbsoluteUrl(site, url("/"));
+	const prefix = feedPrefix(opts.locale);
+	const selfLink = toAbsoluteUrl(site, url(`${prefix}/atom.xml`));
+	const feedUpdated = feedTimestamp(entries);
 	const entryXml = entries
 		.map((e) => {
 			const entryUrl = toAbsoluteUrl(site, e.link);
@@ -181,7 +342,7 @@ export function buildAtomFeed(opts: {
 				? `\n      <content type="html">${cdataWrapped(e.content)}</content>`
 				: "";
 			return `    <entry>
-      <id>${escapeXml(entryUrl)}</id>
+      <id>${escapeXml(e.feedUrn)}</id>
       <title type="text">${escapeXml(e.title)}</title>
       <published>${e.published.toISOString()}</published>
       <updated>${e.updated.toISOString()}</updated>
@@ -194,7 +355,7 @@ export function buildAtomFeed(opts: {
 
 	return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <id>${escapeXml(siteRoot)}</id>
+  <id>${escapeXml(prefix ? selfLink : siteRoot)}</id>
   <title type="text">${escapeXml(title)}</title>
   <subtitle type="text">${escapeXml(subtitle)}</subtitle>
   <updated>${feedUpdated.toISOString()}</updated>

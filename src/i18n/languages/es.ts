@@ -31,46 +31,6 @@ export const es: Translation = {
 	[Key.postList]: "Lista de entradas",
 	[Key.tableOfContents]: "Índice",
 	[Key.tocEmpty]: "Esta página no tiene índice",
-	[Key.music]: "Música",
-	[Key.dynamic]: "Momentos",
-	[Key.latestDynamics]: "Últimos momentos",
-	[Key.moreDynamics]: "Más momentos",
-	[Key.dynamicDescription]: "Reflexiones breves y momentos del día a día.",
-	[Key.dynamicEmpty]: "Aún no se ha publicado ningún momento",
-	[Key.dynamicSearch]: "Buscar momentos...",
-	[Key.dynamicNoResults]: "No se han encontrado momentos",
-	[Key.dynamicLoading]: "Cargando momentos",
-	[Key.dynamicAllYears]: "Todos los años",
-	[Key.dynamicLoadMore]: "Cargar más",
-	[Key.dynamicBackToList]: "Volver a los momentos",
-	[Key.dynamicProfile]: "Ver el perfil de {name}",
-	[Key.dynamicPermalink]: "Enlace permanente a este momento",
-	[Key.dynamicCollapseGallery]: "Contraer",
-	[Key.dynamicViewOriginal]: "Ver a tamaño completo",
-	[Key.dynamicPreviousImage]: "Imagen anterior",
-	[Key.dynamicNextImage]: "Imagen siguiente",
-	[Key.dynamicViewImage]: "Ver imagen {index}",
-	[Key.dynamicSelectImage]: "Seleccionar imagen {index}",
-	[Key.musicNoPlaying]: "Nada en reproducción",
-	[Key.musicLyrics]: "Letra",
-	[Key.musicVolume]: "Volumen",
-	[Key.musicPlayMode]: "Cambiar modo de reproducción",
-	[Key.musicPrev]: "Anterior",
-	[Key.musicNext]: "Siguiente",
-	[Key.musicPlaylist]: "Lista de reproducción",
-	[Key.musicNoLyrics]: "Letra no disponible",
-	[Key.musicLoadingLyrics]: "Cargando letra...",
-	[Key.musicFailedLyrics]: "No se ha podido cargar la letra",
-	[Key.musicNoSongs]: "No hay canciones",
-	[Key.musicError]: "Error del reproductor",
-	[Key.musicPlay]: "Reproducir",
-	[Key.musicPause]: "Pausar",
-	[Key.musicProgress]: "Progreso de reproducción",
-	[Key.musicCover]: "Portada",
-	[Key.musicNoCover]: "Portada no disponible",
-	[Key.musicAudioPlayer]: "Reproductor de audio",
-	[Key.musicFloatingLyrics]: "Letra flotante",
-	[Key.musicCloseFloatingLyrics]: "Cerrar la letra flotante",
 
 	// Announcement
 	[Key.announcement]: "Anuncio",
@@ -237,6 +197,9 @@ export const es: Translation = {
 	[Key.bilibiliNotConfigured]: "Bilibili no configurado",
 	[Key.bilibiliNotConfiguredDesc]:
 		"Configura bilibili.uid en src/config/siteConfig.ts",
+	[Key.bilibiliFetchError]: "No se pudieron cargar los datos de Bilibili",
+	[Key.bilibiliFetchErrorDesc]:
+		"No se pudo obtener la lista durante la compilación. Inténtalo de nuevo más tarde.",
 
 	// Anime Tracking - Shared components
 	[Key.animeTotal]: "Total",
@@ -383,7 +346,6 @@ export const es: Translation = {
 	[Key.noSeries]: "Aún no hay series",
 
 	// Encrypted
-	[Key.postEncrypted]: "Esta entrada está cifrada",
 
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "Modo de fondo",
@@ -401,8 +363,6 @@ export const es: Translation = {
 	[Key.wallpaperCarousel]: "Carrusel de fondos",
 	[Key.wavesAnimation]: "Animación de olas",
 	[Key.gradientTransition]: "Transición degradada",
-	[Key.sakuraEffect]: "Efecto sakura",
-	[Key.effectsSettings]: "Ajustes de efectos",
 	[Key.overlaySettings]: "Ajustes de transparencia",
 	[Key.overlayOpacity]: "Opacidad del fondo",
 	[Key.overlayBlur]: "Desenfoque del fondo",
@@ -411,7 +371,6 @@ export const es: Translation = {
 	// Settings Panel Tabs
 	[Key.settingsTabAppearance]: "Apariencia",
 	[Key.settingsTabWallpaper]: "Fondo",
-	[Key.settingsTabEffects]: "Efectos",
 
 	// Card Style
 	[Key.cardSettings]: "Estilo de tarjetas",
@@ -510,25 +469,9 @@ export const es: Translation = {
 	[Key.codeCollapsibleCollapsed]: "Bloque de código contraído",
 
 	// Gallery Page
-	[Key.gallery]: "Galería",
-	[Key.galleryDescription]: "Capturando los momentos bonitos de la vida",
-	[Key.galleryPhotos]: "fotos",
-	[Key.galleryAlbums]: "álbumes",
-	[Key.galleryNoAlbums]: "Aún no hay álbumes",
-	[Key.galleryBackToAlbums]: "Volver a los álbumes",
-	[Key.galleryEnterAlbum]: "Abrir álbum",
 	[Key.searchAlbums]: "Buscar álbumes...",
 
 	// Password Protection
-	[Key.passwordProtected]: "Protegido con contraseña",
-	[Key.passwordProtectedDesc]:
-		"Este contenido está protegido con contraseña. Introdúcela para verlo.",
-	[Key.passwordHint]: "Pista",
-	[Key.passwordPlaceholder]: "Introduce la contraseña",
-	[Key.passwordSubmit]: "Desbloquear",
-	[Key.passwordError]: "Contraseña incorrecta. Inténtalo de nuevo.",
-	[Key.passwordProtectedRss]:
-		"Este artículo está cifrado. Visita el sitio web para verlo.",
 
 	// Background video player
 	[Key.videoPlay]: "Reproducir vídeo de fondo",
@@ -543,4 +486,7 @@ export const es: Translation = {
 	[Key.exitImmersiveReading]: "Salir de la lectura inmersiva",
 	[Key.tocExpand]: "Desplegar índice",
 	[Key.tocCollapse]: "Contraer índice",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "Saltar al contenido principal",
+	siteNav: "Navegación del sitio",
 };

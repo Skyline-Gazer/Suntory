@@ -15,7 +15,7 @@ Suntory 是本仓库唯一的产品基线：以 Firefly 6.17.0（上游 `master`
 
 后续按 issue #6 继续清理了 Spine 运行时、上游个人收款码与广告图；资产来源、许可与分发闸门的权威记录见 [`docs/asset-provenance.md`](docs/asset-provenance.md)。
 
-技术栈：Astro 7 + Svelte 5 + Tailwind CSS 4 + TypeScript 6；Biome 负责格式化与静态检查；pnpm 12.23.0（`packageManager` 锁定）、Node.js ≥ 22.23.4（`engines` 锁定）。
+技术栈：Astro 7 + Svelte 5 + Tailwind CSS 4 + TypeScript 6；Biome 负责格式化与静态检查；pnpm 12.23.0（`packageManager` 锁定）、仅支持 Node.js 24.x（最低 24.0.0）。
 
 ## 功能特性
 
@@ -34,7 +34,7 @@ Suntory 是本仓库唯一的产品基线：以 Firefly 6.17.0（上游 `master`
 - 评论系统：Twikoo / Waline / Artalk / Giscus / Disqus（`commentConfig.type` 选择）；
 - 统计分析：Google Analytics、Microsoft Clarity、Umami、51la；
 - 音乐播放器（Meting API / 本地音乐）、看板娘（Spine / Live2D，构建时按开关裁剪 dist）；
-- 加密文章（AES-256-GCM 客户端加密）、相册、友链、书签导航、追番/游戏数据页（bilibili / MAL / VNDB / Bangumi）;
+- 草稿开发预览、文章直链与索引控制、相册、友链、书签导航、追番/游戏数据页（bilibili / MAL / VNDB / Bangumi）;
 - 字体管理（Google / fontsource / bunny / fontshare / 本地，构建期子集化）、页脚 HTML 注入、360° 主题色。
 
 ## 快速开始

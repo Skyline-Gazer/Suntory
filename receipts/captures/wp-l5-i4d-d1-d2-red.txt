@@ -1,0 +1,83 @@
+Base: ce93f7085fb4fbd3dba36cf893269fee6372c7de
+Candidate: b7c2746f5617a69943807dff886fc24d0d1c9d4e
+Restored from base: src/utils/email-utils.ts
+Restored from base: src/plugins/rehype-email-protection.mjs
+Command: node --import tsx --test tests/wp-l5-i4d-email-mailto.test.mjs
+✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (2.96853ms)
+✖ D1: leading U+FEFF survives the mailto decoder (0.681909ms)
+✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (1.31614ms)
+✖ D2 boundary: the plugin encodes and restores a raw UTF-8 href (0.976384ms)
+✔ D2 retained build: the generated mailto resolves to the original address (2698.055634ms)
+ℹ Built payload: %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp; decoded href: mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2960.332785
+
+✖ failing tests:
+
+test at tests/wp-l5-i4d-email-mailto.test.mjs:55:1
+✖ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (2.96853ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'mailto:æµ\x8Bè¯\x95@ä¾\x8Bã\x81\x88.jp'
+  - 'mailto:测试@例え.jp'
+            ^
+
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:57:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'mailto:æµ\x8Bè¯\x95@ä¾\x8Bã\x81\x88.jp',
+    expected: 'mailto:测试@例え.jp',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/wp-l5-i4d-email-mailto.test.mjs:60:1
+✖ D1: leading U+FEFF survives the mailto decoder (0.681909ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'mailto:ï»¿desk@example.com'
+  - 'mailto:﻿desk@example.com'
+            ^
+
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/cetacean/tests/wp-l5-i4d-email-mailto.test.mjs:62:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'mailto:ï»¿desk@example.com',
+    expected: 'mailto:﻿desk@example.com',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/wp-l5-i4d-email-mailto.test.mjs:77:1
+✖ D2 boundary: the plugin encodes and restores a raw UTF-8 href (0.976384ms)
+  InvalidCharacterError: Invalid character
+      at btoa (node:buffer:1402:11)
+      at base64Encode (file:///home/ian/orca/workspaces/Suntory/cetacean/src/plugins/rehype-email-protection.mjs:18:10)
+      at encode (file:///home/ian/orca/workspaces/Suntory/cetacean/src/plugins/rehype-email-protection.mjs:33:50)
+      at file:///home/ian/orca/workspaces/Suntory/cetacean/src/plugins/rehype-email-protection.mjs:73:25
+      at overload (file:///home/ian/orca/workspaces/Suntory/mizuchi/node_modules/.pnpm/unist-util-visit@5.2.0/node_modules/unist-util-visit/lib/index.js:322:12)
+      at node ([33melement<a>[39m) (file:///home/ian/orca/workspaces/Suntory/mizuchi/node_modules/.pnpm/unist-util-visit-parents@6.1.0/node_modules/unist-util-visit-parents/lib/index.js:513:27)
+      at node ([33mroot[39m) (file:///home/ian/orca/workspaces/Suntory/mizuchi/node_modules/.pnpm/unist-util-visit-parents@6.1.0/node_modules/unist-util-visit-parents/lib/index.js:530:67)
+      at visitParents (file:///home/ian/orca/workspaces/Suntory/mizuchi/node_modules/.pnpm/unist-util-visit-parents@6.1.0/node_modules/unist-util-visit-parents/lib/index.js:469:31)
+      at visit (file:///home/ian/orca/workspaces/Suntory/mizuchi/node_modules/.pnpm/unist-util-visit@5.2.0/node_modules/unist-util-visit/lib/index.js:268:5)
+      at file:///home/ian/orca/workspaces/Suntory/cetacean/src/plugins/rehype-email-protection.mjs:57:3
+
+Shell exit status: 1

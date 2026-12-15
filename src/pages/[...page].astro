@@ -7,15 +7,17 @@ import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/banner-home.css";
-import { getSortedPosts } from "@/utils/content-utils";
+import { getSortedPosts, siteLocales } from "@/utils/content-utils";
 export const getStaticPaths = (async ({ paginate }) => {
-	const allBlogPosts = await getSortedPosts();
+	const { default: defaultLocale } = siteLocales();
+	const allBlogPosts = await getSortedPosts(defaultLocale);
 	// 使用配置中的文章数量
 	const pageSize = siteConfig.pagination.postsPerPage;
 	return paginate(allBlogPosts, { pageSize });
 }) satisfies GetStaticPaths;
 // https://github.com/withastro/astro/issues/6507#issuecomment-1489916992
 
+const { default: defaultLocale } = siteLocales();
 const { page } = Astro.props;
 
 const len = page.data.length;
@@ -28,7 +30,7 @@ const heading =
 ---
 
 <MainGridLayout heading={heading}>
-  <PostPage page={page} />
+  <PostPage page={page} locale={defaultLocale} />
   {
     page.total > page.size && (
       <Pagination
@@ -43,29 +45,25 @@ const heading =
 <script>
   // 响应式分页处理脚本
   document.addEventListener("DOMContentLoaded", function () {
-    // 如果启用了响应式分页，添加相应的CSS类
-    const responsiveEnabled = true; // ${siteConfig.pagination.responsive}
-    if (responsiveEnabled) {
-      const deviceType = getDeviceType();
-      document.body.classList.add(`device-${deviceType}`);
+    const deviceType = getDeviceType();
+    document.body.classList.add(`device-${deviceType}`);
 
-      // 监听窗口大小变化
-      let resizeTimeout: any;
-      window.addEventListener("resize", function () {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(function () {
-          const newDeviceType = getDeviceType();
-          const currentDeviceType = document.body.className.match(
-            /device-(mobile|tablet|desktop)/
-          )?.[1];
+    // 监听窗口大小变化
+    let resizeTimeout: any;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(function () {
+        const newDeviceType = getDeviceType();
+        const currentDeviceType = document.body.className.match(
+          /device-(mobile|tablet|desktop)/
+        )?.[1];
 
-          if (currentDeviceType !== newDeviceType) {
-            document.body.classList.remove(`device-${currentDeviceType}`);
-            document.body.classList.add(`device-${newDeviceType}`);
-          }
-        }, 250);
-      });
-    }
+        if (currentDeviceType !== newDeviceType) {
+          document.body.classList.remove(`device-${currentDeviceType}`);
+          document.body.classList.add(`device-${newDeviceType}`);
+        }
+      }, 250);
+    });
   });
 
   function getDeviceType() {

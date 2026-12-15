@@ -8,10 +8,18 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { slug } from "github-slugger";
 import matter from "gray-matter";
+import { siteConfig } from "../config/siteConfig.ts";
+import {
+	hasLegacyProtectedFrontmatter,
+	isLoadedPostFileName,
+	postRouteIdFromFile,
+} from "../lib/content-loader";
+import { isPostRoutable } from "../lib/post-visibility";
 import { getApiUrlList, processCoverImageSync } from "../utils/image-utils";
+import { getPostUrl } from "../utils/url-utils";
 
 const POSTS_DIR = fileURLToPath(new URL("../content/posts/", import.meta.url));
-const MARKDOWN_EXTENSION = /\.(?:md|mdx|markdown)$/i;
+const MARKDOWN_EXTENSION = /\.(?:md|mdx)$/i;
 const WIKI_LINK = /!?\[\[([^[\]\n]+)\]\]/g;
 const STANDALONE_WIKI_LINK = /^\[\[([^[\]\n]+)\]\]$/;
 const SKIPPED_NODE_TYPES = new Set([
@@ -22,6 +30,23 @@ const SKIPPED_NODE_TYPES = new Set([
 ]);
 
 const frontmatterCache = new Map();
+
+/** @param {unknown[]} rawTags */
+export function normalizeWikiLinkTags(rawTags) {
+	const raw = Array.isArray(rawTags) ? rawTags : [];
+	return [
+		...new Set(
+			raw
+				.map((tag) => (typeof tag === "string" ? tag.trim() : ""))
+				.filter((tag) => tag.length > 0),
+		),
+	];
+}
+
+/** @param {unknown} category */
+export function normalizeWikiLinkCategory(category) {
+	return typeof category === "string" ? category.trim() : "";
+}
 
 function normalizeContentPath(value) {
 	const contentPath = value
@@ -44,26 +69,29 @@ function normalizeContentPath(value) {
 	return withoutPrefix.length > 0 ? withoutPrefix.join("/") : "";
 }
 
-function createPostUrl(contentPath) {
-	const segments = contentPath.split("/");
+function defaultSiteLocale() {
+	return String(siteConfig.lang).toLowerCase().replaceAll("_", "-");
+}
 
-	if (segments.at(-1)?.toLowerCase() === "index") {
-		segments.pop();
+function localeFromMeta(meta) {
+	const raw = meta?.data?.lang;
+	if (typeof raw === "string" && raw.trim() !== "") {
+		return raw.trim().toLowerCase().replaceAll("_", "-");
 	}
+	return defaultSiteLocale();
+}
 
-	const encodedPath = segments
-		.map((segment) => encodeURIComponent(segment))
-		.join("/");
-
-	return `/posts/${encodedPath ? `${encodedPath}/` : ""}`;
+function createPostUrl(routeSlug, meta) {
+	const locale = localeFromMeta(meta);
+	return getPostUrl(routeSlug, locale, defaultSiteLocale());
 }
 
 /**
  * 由文章文件的绝对路径反推 content path。
  */
-function toContentPath(filePath) {
+function toContentPath(filePath, postsDir) {
 	return path
-		.relative(POSTS_DIR, filePath)
+		.relative(postsDir, filePath)
 		.replaceAll("\\", "/")
 		.replace(MARKDOWN_EXTENSION, "");
 }
@@ -74,11 +102,24 @@ function toContentPath(filePath) {
  * 否则回退到文件路径。注意 `slug` 不在 posts 的 zod schema 里，
  * 所以它只在这里（直接读 frontmatter）可见，`entry.data` 上取不到。
  */
-function toPostId(meta) {
-	const declaredSlug =
-		typeof meta.data.slug === "string" ? meta.data.slug.trim() : "";
+function toPostId(meta, postsDir) {
+	return postRouteIdFromFile({
+		postsDir,
+		filePath: meta.filePath,
+		declaredSlug: meta.data.slug,
+	});
+}
 
-	return declaredSlug || toContentPath(meta.filePath);
+/**
+ * Canonical visibility guard (L5-WP-10, OD-03/ICR-OD-16): draft posts
+ * must never render anywhere; unlisted links stay plain-text (no card/meta
+ * leak), while noindex posts render normally.
+ */
+function isHiddenMeta(meta) {
+	if (!meta) return false;
+	const d = meta.data ?? {};
+	if (hasLegacyProtectedFrontmatter(d)) return true;
+	return !isPostRoutable(d, true);
 }
 
 function readMetaFile(filePath) {
@@ -88,7 +129,7 @@ function readMetaFile(filePath) {
 	} catch {
 		return null;
 	}
-	if (!stats.isFile()) {
+	if (!stats.isFile() || !isLoadedPostFileName(path.basename(filePath))) {
 		return null;
 	}
 
@@ -109,9 +150,9 @@ function readMetaFile(filePath) {
 	return meta;
 }
 
-function collectPostMetas() {
+function collectPostMetas(postsDir) {
 	const metas = [];
-	const stack = [POSTS_DIR];
+	const stack = [postsDir];
 
 	while (stack.length > 0) {
 		const dir = stack.pop();
@@ -130,7 +171,7 @@ function collectPostMetas() {
 				stack.push(fullPath);
 				continue;
 			}
-			if (!MARKDOWN_EXTENSION.test(entry.name)) {
+			if (!isLoadedPostFileName(entry.name)) {
 				continue;
 			}
 			const meta = readMetaFile(fullPath);
@@ -156,7 +197,7 @@ function findMetaBySlug(metas, target) {
  * 按裸文件名匹配，兼容 Obsidian「尽可能简短的形式」链接格式。
  * 只在全站唯一时接受，重名时要求写出更长的路径。
  */
-function findMetaByBaseName(metas, target) {
+function findMetaByBaseName(metas, target, postsDir) {
 	if (target.includes("/")) {
 		return null;
 	}
@@ -172,7 +213,7 @@ function findMetaByBaseName(metas, target) {
 	if (matches.length > 1) {
 		console.warn(
 			`[remark-wiki-link] "[[${target}]]" 匹配到多个同名文件，已跳过：${matches
-				.map((meta) => toContentPath(meta.filePath))
+				.map((meta) => toContentPath(meta.filePath, postsDir))
 				.join(", ")}。请改写为更长的路径。`,
 		);
 	}
@@ -180,8 +221,8 @@ function findMetaByBaseName(metas, target) {
 	return null;
 }
 
-function readPostMeta(contentPath) {
-	const metas = collectPostMetas();
+function readPostMeta(contentPath, postsDir) {
+	const metas = collectPostMetas(postsDir);
 
 	// 1. frontmatter slug —— 它就是 Astro 的 entry.id，优先级最高
 	const bySlug = findMetaBySlug(metas, contentPath);
@@ -193,20 +234,19 @@ function readPostMeta(contentPath) {
 	const candidates = [
 		`${contentPath}.md`,
 		`${contentPath}.mdx`,
-		`${contentPath}.markdown`,
 		`${contentPath}/index.md`,
 		`${contentPath}/index.mdx`,
 	];
 
 	for (const candidate of candidates) {
-		const meta = readMetaFile(path.join(POSTS_DIR, candidate));
+		const meta = readMetaFile(path.join(postsDir, candidate));
 		if (meta) {
 			return meta;
 		}
 	}
 
 	// 3. 裸文件名兜底
-	return findMetaByBaseName(metas, contentPath);
+	return findMetaByBaseName(metas, contentPath, postsDir);
 }
 
 function formatPublishedDate(value) {
@@ -337,7 +377,7 @@ function parseWikiLinkValue(value) {
  * 写出 `[[guide/foo|foo]]`——这不是作者指定的标题，只是让笔记里别显示整条路径。
  * 因此别名与链接目标本身重合时视为噪声，回退到文章的 frontmatter title。
  */
-function resolveAlias(parsed, meta) {
+function resolveAlias(parsed, meta, postsDir) {
 	if (!parsed.alias) {
 		return "";
 	}
@@ -348,7 +388,7 @@ function resolveAlias(parsed, meta) {
 		path.basename(parsed.contentPath),
 	]);
 	if (meta) {
-		noise.add(toContentPath(meta.filePath));
+		noise.add(toContentPath(meta.filePath, postsDir));
 		noise.add(path.basename(meta.filePath).replace(MARKDOWN_EXTENSION, ""));
 	}
 
@@ -368,29 +408,30 @@ function createText(value) {
 }
 
 function createWikiLinkCard(parsed, context) {
-	const meta = readPostMeta(parsed.contentPath);
+	const { postsDir } = context;
+	const meta = readPostMeta(parsed.contentPath, postsDir);
 	if (!meta) {
 		return null;
 	}
+	// Canonical visibility (L5-WP-10): draft targets render no card at
+	// all; unlisted targets render a plain link without metadata (title only).
+	if (isHiddenMeta(meta)) {
+		return null;
+	}
 
-	const resolvedPath = toPostId(meta);
+	const resolvedPath = toPostId(meta, postsDir);
 	const title =
-		resolveAlias(parsed, meta) ||
+		resolveAlias(parsed, meta, postsDir) ||
 		(typeof meta.data.title === "string" && meta.data.title
 			? meta.data.title
 			: resolvedPath);
-	const encrypted =
-		typeof meta.data.password === "string" && meta.data.password.length > 0;
 	const description =
 		typeof meta.data.description === "string"
 			? meta.data.description.trim()
 			: "";
 	const published = formatPublishedDate(meta.data.published);
-	const category =
-		typeof meta.data.category === "string" ? meta.data.category.trim() : "";
-	const tags = Array.isArray(meta.data.tags)
-		? meta.data.tags.filter((tag) => typeof tag === "string" && tag)
-		: [];
+	const category = normalizeWikiLinkCategory(meta.data.category);
+	const tags = normalizeWikiLinkTags(meta.data.tags);
 
 	const metaItems = [];
 	if (published) {
@@ -417,11 +458,7 @@ function createWikiLinkCard(parsed, context) {
 	}
 
 	const info = [
-		createElement(
-			"div",
-			{ class: `wlc-title${encrypted ? " wlc-encrypted" : ""}` },
-			[createText(title)],
-		),
+		createElement("div", { class: "wlc-title" }, [createText(title)]),
 	];
 	if (description) {
 		info.push(
@@ -445,25 +482,37 @@ function createWikiLinkCard(parsed, context) {
 		"a",
 		{
 			class: "card-wiki-link no-styling",
-			href: createPostUrl(resolvedPath),
+			href: createPostUrl(meta ? toPostId(meta, postsDir) : resolvedPath, meta),
 		},
 		children,
 	);
 }
 
-function createWikiLink(value) {
+function createWikiLink(value, postsDir) {
 	const parsed = parseWikiLinkValue(value);
 	if (!parsed) {
 		return null;
 	}
 
-	const meta = parsed.contentPath ? readPostMeta(parsed.contentPath) : null;
+	const meta = parsed.contentPath
+		? readPostMeta(parsed.contentPath, postsDir)
+		: null;
+	// Loader-unbacked paths must not become navigable wiki links.
+	if (parsed.contentPath && !meta) {
+		return null;
+	}
+	// Canonical visibility (L5-WP-10): draft targets must not resolve
+	// into navigable links (they emit no routes); unlisted stays linkable —
+	// the direct URL is allowed to be discovered through explicit references.
+	if (isHiddenMeta(meta)) {
+		return null;
+	}
 	const title =
 		typeof meta?.data.title === "string" && meta.data.title
 			? meta.data.title
 			: "";
 
-	let text = resolveAlias(parsed, meta);
+	let text = resolveAlias(parsed, meta, postsDir);
 	if (!text) {
 		if (parsed.contentPath) {
 			const pageText =
@@ -475,7 +524,7 @@ function createWikiLink(value) {
 	}
 
 	const pageUrl = parsed.contentPath
-		? createPostUrl(meta ? toPostId(meta) : parsed.contentPath)
+		? createPostUrl(meta ? toPostId(meta, postsDir) : parsed.contentPath, meta)
 		: "";
 	const url = `${pageUrl}${parsed.heading ? `#${slug(parsed.heading)}` : ""}`;
 
@@ -486,7 +535,7 @@ function createWikiLink(value) {
 	};
 }
 
-function replaceWikiLinks(value) {
+function replaceWikiLinks(value, postsDir) {
 	const children = [];
 	let cursor = 0;
 	let changed = false;
@@ -496,7 +545,7 @@ function replaceWikiLinks(value) {
 			continue;
 		}
 
-		const link = createWikiLink(match[1]);
+		const link = createWikiLink(match[1], postsDir);
 		if (!link) {
 			continue;
 		}
@@ -559,7 +608,7 @@ function transformNode(node, context) {
 		}
 
 		if (child.type === "text") {
-			const replacement = replaceWikiLinks(child.value);
+			const replacement = replaceWikiLinks(child.value, context.postsDir);
 			if (replacement) {
 				node.children.splice(index, 1, ...replacement);
 				index += replacement.length - 1;
@@ -591,9 +640,10 @@ function transformNode(node, context) {
  * post's `entry.id` rather than from the link text, so a bare file name
  * still produces the post's real URL.
  */
-export function remarkWikiLink() {
+export function remarkWikiLink({ postsDir = POSTS_DIR } = {}) {
 	return (tree, file) => {
 		const context = {
+			postsDir,
 			currentDir: file?.path ? path.dirname(file.path) : null,
 		};
 		transformNode(tree, context);

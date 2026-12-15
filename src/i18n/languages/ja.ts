@@ -31,46 +31,6 @@ export const ja: Translation = {
 	[Key.postList]: "投稿リスト",
 	[Key.tableOfContents]: "目次",
 	[Key.tocEmpty]: "このページには目次がありません",
-	[Key.music]: "音楽",
-	[Key.dynamic]: "つぶやき",
-	[Key.latestDynamics]: "最新の投稿",
-	[Key.moreDynamics]: "もっと見る",
-	[Key.dynamicDescription]: "日々の短い思いや出来事を記録します。",
-	[Key.dynamicEmpty]: "まだ投稿がありません",
-	[Key.dynamicSearch]: "投稿を検索...",
-	[Key.dynamicNoResults]: "一致する投稿がありません",
-	[Key.dynamicLoading]: "投稿を読み込んでいます",
-	[Key.dynamicAllYears]: "すべての年",
-	[Key.dynamicLoadMore]: "さらに読み込む",
-	[Key.dynamicBackToList]: "投稿一覧へ戻る",
-	[Key.dynamicProfile]: "{name}のプロフィールを見る",
-	[Key.dynamicPermalink]: "この投稿への固定リンク",
-	[Key.dynamicCollapseGallery]: "閉じる",
-	[Key.dynamicViewOriginal]: "拡大表示",
-	[Key.dynamicPreviousImage]: "前の画像",
-	[Key.dynamicNextImage]: "次の画像",
-	[Key.dynamicViewImage]: "画像 {index} を表示",
-	[Key.dynamicSelectImage]: "画像 {index} に切り替え",
-	[Key.musicNoPlaying]: "再生中なし",
-	[Key.musicLyrics]: "歌詞",
-	[Key.musicVolume]: "音量",
-	[Key.musicPlayMode]: "再生モードを切り替え",
-	[Key.musicPrev]: "前の曲",
-	[Key.musicNext]: "次の曲",
-	[Key.musicPlaylist]: "プレイリスト",
-	[Key.musicNoLyrics]: "歌詞なし",
-	[Key.musicLoadingLyrics]: "歌詞を読み込み中...",
-	[Key.musicFailedLyrics]: "歌詞の読み込みに失敗しました",
-	[Key.musicNoSongs]: "曲なし",
-	[Key.musicError]: "プレーヤーエラー",
-	[Key.musicPlay]: "再生",
-	[Key.musicPause]: "一時停止",
-	[Key.musicProgress]: "再生の進捗",
-	[Key.musicCover]: "カバー",
-	[Key.musicNoCover]: "カバーなし",
-	[Key.musicAudioPlayer]: "オーディオプレーヤー",
-	[Key.musicFloatingLyrics]: "フローティング歌詞",
-	[Key.musicCloseFloatingLyrics]: "フローティング歌詞を閉じる",
 
 	// お知らせ
 	[Key.announcement]: "お知らせ",
@@ -236,6 +196,9 @@ export const ja: Translation = {
 	[Key.bilibiliNotConfigured]: "Bilibiliデータソースが未設定",
 	[Key.bilibiliNotConfiguredDesc]:
 		"src/config/siteConfig.ts で bilibili.uid を設定してください",
+	[Key.bilibiliFetchError]: "Bilibiliデータの読み込みに失敗しました",
+	[Key.bilibiliFetchErrorDesc]:
+		"ビルド時に追番データを取得できませんでした。しばらくしてから再度お試しください。",
 
 	// 追番 - 共通コンポーネント
 	[Key.animeTotal]: "合計",
@@ -379,7 +342,6 @@ export const ja: Translation = {
 	[Key.noSeries]: "シリーズはありません",
 
 	// 暗号化
-	[Key.postEncrypted]: "この記事は暗号化されています",
 
 	// 壁紙モード
 	[Key.wallpaperMode]: "壁紙モード",
@@ -397,8 +359,6 @@ export const ja: Translation = {
 	[Key.wallpaperCarousel]: "壁紙カルーセル",
 	[Key.wavesAnimation]: "波アニメーション",
 	[Key.gradientTransition]: "グラデーション遷移",
-	[Key.sakuraEffect]: "桜エフェクト",
-	[Key.effectsSettings]: "エフェクト設定",
 	[Key.overlaySettings]: "透明設定",
 	[Key.overlayOpacity]: "壁紙の透明度",
 	[Key.overlayBlur]: "背景ぼかし",
@@ -407,7 +367,6 @@ export const ja: Translation = {
 	// 設定パネルタブ
 	[Key.settingsTabAppearance]: "外観",
 	[Key.settingsTabWallpaper]: "壁紙",
-	[Key.settingsTabEffects]: "エフェクト",
 
 	// カードスタイル
 	[Key.cardSettings]: "カードスタイル",
@@ -506,25 +465,9 @@ export const ja: Translation = {
 	[Key.codeCollapsibleCollapsed]: "コードブロックが折りたたまれました",
 
 	// ギャラリーページ
-	[Key.gallery]: "ギャラリー",
-	[Key.galleryDescription]: "人生の美しい瞬間を記録する",
-	[Key.galleryPhotos]: "枚の写真",
-	[Key.galleryAlbums]: "冊のアルバム",
-	[Key.galleryNoAlbums]: "アルバムがありません",
-	[Key.galleryBackToAlbums]: "アルバム一覧に戻る",
-	[Key.galleryEnterAlbum]: "アルバムを見る",
 	[Key.searchAlbums]: "アルバムを検索...",
 
 	// パスワード保護
-	[Key.passwordProtected]: "パスワード保護",
-	[Key.passwordProtectedDesc]:
-		"このコンテンツはパスワードで保護されています。表示するにはパスワードを入力してください。",
-	[Key.passwordHint]: "ヒント",
-	[Key.passwordPlaceholder]: "パスワードを入力",
-	[Key.passwordSubmit]: "ロック解除",
-	[Key.passwordError]: "パスワードが間違っています。もう一度お試しください。",
-	[Key.passwordProtectedRss]:
-		"この記事は暗号化されています。ウェブサイトにアクセスしてご覧ください。",
 
 	// 背景動画プレイヤー
 	[Key.videoPlay]: "背景動画を再生",
@@ -539,4 +482,7 @@ export const ja: Translation = {
 	[Key.exitImmersiveReading]: "没入型リーディングを終了する",
 	[Key.tocExpand]: "目錄を開く",
 	[Key.tocCollapse]: "目錄をたたむ",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "本文へスキップ",
+	siteNav: "サイトナビゲーション",
 };

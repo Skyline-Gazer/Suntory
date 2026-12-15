@@ -1,0 +1,48 @@
+[WebServer] $ astro preview --host 127.0.0.1 --port 4337
+
+Running 1 test using 1 worker
+
+(node:2480720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/wp-l5-i4c-pagefind.spec.ts:90:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe ends loading with error or empty state (21.1s)
+
+
+  1) tests/wp-l5-i4c-pagefind.spec.ts:90:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe ends loading with error or empty state 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('pagefind-loading')
+    Expected: hidden
+    Received: visible
+    Timeout:  20000ms
+
+    Call log:
+      - Expect "toBeHidden" getByTestId('pagefind-loading') with timeout 20000ms
+      - waiting for getByTestId('pagefind-loading')
+        43 × locator resolved to <div data-testid="pagefind-loading" class="flex justify-center py-10">…</div>
+           - unexpected value "visible"
+
+
+      105 | 			timeout: 10000,
+      106 | 		});
+    > 107 | 		await expect(page.getByTestId("pagefind-loading")).toBeHidden({
+          | 		                                                   ^
+      108 | 			timeout: 20000,
+      109 | 		});
+      110 | 		await expect(page.getByTestId("pagefind-error")).toBeVisible({
+        at /home/ian/orca/workspaces/Suntory/snaggletooth/tests/wp-l5-i4c-pagefind.spec.ts:107:54
+
+    Error Context: test-results/wp-l5-i4c-pagefind-WP-L5-I-6877f-g-with-error-or-empty-state/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wp-l5-i4c-pagefind-WP-L5-I-6877f-g-with-error-or-empty-state/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/wp-l5-i4c-pagefind-WP-L5-I-6877f-g-with-error-or-empty-state/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/wp-l5-i4c-pagefind.spec.ts:90:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe ends loading with error or empty state 
+EXIT:1
+observed: pagefind-loading remained visible; expect toBeHidden timed out at 20s

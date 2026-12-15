@@ -1,9 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 import { siteConfig } from "../src/config";
 import type { VndbUlistEntry } from "../src/types/vndb";
 import { fetchVndbUlist } from "../src/utils/vndb-utils";
+import { resolveCoverPath, resolveWorkspaceRoot } from "./lib/safe-path";
 
 const OUTPUT_DIR = "public/vndb-covers";
 const COVER_WIDTH = 400;
@@ -46,11 +48,19 @@ async function fetchAllItems(
 	return allItems;
 }
 
-async function downloadCover(item: VndbUlistEntry): Promise<boolean> {
+export async function downloadCover(
+	item: VndbUlistEntry,
+	outputDir: string = OUTPUT_DIR,
+	workspaceRoot: string = process.cwd(),
+): Promise<boolean> {
 	const remoteUrl = item.vn?.image?.thumbnail || item.vn?.image?.url;
 	if (!remoteUrl) return false;
 
-	const localPath = path.join(OUTPUT_DIR, `${item.id}.webp`);
+	const localPath = resolveCoverPath(outputDir, item.id, workspaceRoot);
+	if (!localPath) {
+		console.warn(`[VNDB] Unsafe cover id ${JSON.stringify(item.id)}, skipping`);
+		return false;
+	}
 	if (await exists(localPath)) return false;
 
 	try {
@@ -74,6 +84,21 @@ async function downloadCover(item: VndbUlistEntry): Promise<boolean> {
 		console.warn(`[VNDB] Cover processing failed ${item.id}:`, error);
 		return false;
 	}
+}
+
+/**
+ * Validate the trusted workspace and output root before creating anything.
+ * A redirected ancestor must not gain a `vndb-covers` directory as a side
+ * effect of a rejected download.
+ */
+export async function prepareCoverOutput(
+	workspaceRoot: string = process.cwd(),
+	outputDir: string = OUTPUT_DIR,
+): Promise<string | null> {
+	const root = resolveWorkspaceRoot(workspaceRoot, outputDir);
+	if (!root) return null;
+	await fs.mkdir(root, { recursive: true });
+	return root;
 }
 
 async function mapLimit<T>(
@@ -118,7 +143,13 @@ async function main() {
 		return;
 	}
 
-	await fs.mkdir(OUTPUT_DIR, { recursive: true });
+	const outputRoot = await prepareCoverOutput();
+	if (!outputRoot) {
+		console.warn(
+			"[VNDB] Cover output root is not contained in the workspace, skipping",
+		);
+		return;
+	}
 	const items = await fetchAllItems(
 		config.apiUrl || "https://api.vndb.org/kana",
 		userId,
@@ -140,4 +171,9 @@ async function main() {
 	);
 }
 
-main();
+if (
+	process.argv[1] &&
+	import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+) {
+	main();
+}

@@ -20,7 +20,12 @@ import {
 
 // 检查页面是否启用
 if (!siteConfig.pages.vndb) {
-	return Astro.redirect("/404/");
+	// Disabled route (F-52/F-55/F-59, TRIM-TODO-05/06): zero emitted HTML, true 404.
+	// In static mode Astro cannot skip a route from within the page, so we emit a
+	// minimal no-op body and `scripts/prune-disabled-routes.ts` (post-build step)
+	// removes dist/vndb/ entirely — static hosting then serves its real HTTP 404
+	// fallback for the missing path.
+	return new Response(null, { status: 204 });
 }
 
 const buildTime = formatDateI18n(new Date());

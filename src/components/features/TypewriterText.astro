@@ -169,16 +169,8 @@ const textData = Array.isArray(text) ? JSON.stringify(text) : text;
       runInitWithDelay();
     }
 
-    // 支持页面切换时重新初始化（兼容不同 swup 事件名）
-    document.addEventListener("swup:contentReplaced", runInitWithDelay);
-    document.addEventListener("swup:content:replace", runInitWithDelay);
-    document.addEventListener("swup:page:view", runInitWithDelay);
-
-    // swup hooks（若可用）
-    if (typeof window !== "undefined" && window.swup?.hooks) {
-      window.swup.hooks.on("content:replace", runInitWithDelay);
-      window.swup.hooks.on("page:view", runInitWithDelay);
-    }
+    // Pure MPA（ICR-OD-10=D）：每次导航都是整页加载，脚本随页面重新执行，
+    // 无需 Swup 生命周期钩子（Swup 已在 L5-WP-11B 中移除）。
   }
 </script>
 

@@ -13,7 +13,7 @@ Suntory is the single product baseline of this repository: Firefly 6.17.0 (upstr
 1. `968208c` — GitHub Pages deploy workflow restricted to the upstream repository;
 2. `1f57a0d` — unlicensed third-party model/audio assets pruned (`public/pio/models`, `public/assets/music`).
 
-Stack: Astro 7 + Svelte 5 + Tailwind CSS 4 + TypeScript 6; Biome for formatting and linting; pnpm 12.23.0 (pinned via `packageManager`), Node.js ≥ 22.23.4 (pinned via `engines`).
+Stack: Astro 7 + Svelte 5 + Tailwind CSS 4 + TypeScript 6; Biome for formatting and linting; pnpm 12.23.0 (pinned via `packageManager`), Node.js 24.x only (minimum 24.0.0).
 
 ## Features
 
@@ -32,7 +32,7 @@ Inherited from Firefly, described as-is at the current baseline — no unimpleme
 - Comment systems: Twikoo / Waline / Artalk / Giscus / Disqus (`commentConfig.type`);
 - Analytics: Google Analytics, Microsoft Clarity, Umami, 51la;
 - Music player (Meting API / local audio), Live2D / Spine mascots (pruned from dist when disabled);
-- Encrypted posts (client-side AES-256-GCM), galleries, friends, booknav, external data pages (bilibili / MAL / VNDB / Bangumi);
+- Draft previews, unlisted posts and indexing controls, galleries, friends, booknav, external data pages (bilibili / MAL / VNDB / Bangumi);
 - Font management (Google / fontsource / bunny / fontshare / local, build-time subsetting), footer HTML injection, 360° theme hue.
 
 ## Quick start

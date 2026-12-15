@@ -1,0 +1,47 @@
+---
+import type { GetStaticPaths } from "astro";
+import Pagination from "@/components/common/Pagination.astro";
+import PostPage from "@/components/layout/PostPage.astro";
+import { siteConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import {
+	buildLocalizedPaginatedPaths,
+	resolveServedLocale,
+	siteLocales,
+} from "@/utils/content-utils";
+import "@/styles/banner-home.css";
+
+const { default: defaultLocale } = siteLocales();
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const pageSize = siteConfig.pagination.postsPerPage;
+	return buildLocalizedPaginatedPaths(paginate, pageSize);
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props as {
+	page: import("astro").Page<import("astro:content").CollectionEntry<"posts">>;
+};
+const locale = resolveServedLocale(Astro.params, defaultLocale);
+
+const len = page.data.length;
+
+const heading =
+	page.currentPage === 1
+		? siteConfig.title
+		: `${i18n(I18nKey.home)} · ${page.currentPage}`;
+---
+
+<MainGridLayout heading={heading}>
+  <PostPage page={page} locale={locale} />
+  {
+    page.total > page.size && (
+      <Pagination
+        class="mx-auto onload-animation"
+        page={page}
+        style={`animation-delay: calc(var(--content-delay) + ${len * 50}ms)`}
+      />
+    )
+  }
+</MainGridLayout>

@@ -103,9 +103,18 @@ export function escapeHtmlAttr(value: string): string {
  * 徽章内部 HTML（客户端字符串拼接用）
  */
 export function renderBadgeInnerHTML(item: TocItem): string {
-	if (item.badgeKind === "index") return String(item.badgeIndex ?? "");
+	if (item.badgeKind === "index") {
+		return escapeHtmlAttr(String(item.badgeIndex ?? ""));
+	}
 	if (item.badgeKind === "dot") return '<span class="toc-badge-dot"></span>';
 	return '<span class="toc-badge-dot toc-badge-dot-sm"></span>';
+}
+
+function sanitizeTocHref(href: string): string {
+	if (typeof href !== "string" || !href.startsWith("#")) {
+		return "#";
+	}
+	return escapeHtmlAttr(href);
 }
 
 /**
@@ -113,19 +122,25 @@ export function renderBadgeInnerHTML(item: TocItem): string {
  * 结构与 SidebarTOC.astro / FloatingTOC.astro 的 SSR 输出保持一致。
  */
 export function renderTocItemHTML(item: TocItem): string {
-	const escaped = escapeHtmlAttr(item.text);
+	const escapedText = escapeHtmlAttr(item.text);
+	const escapedHeadingId = escapeHtmlAttr(item.headingId);
+	const safeHref = sanitizeTocHref(item.href);
+	const safeDepthLevel =
+		item.depthLevel === 0 || item.depthLevel === 1 || item.depthLevel === 2
+			? item.depthLevel
+			: 0;
 	return `
         <a
-          href="${item.href}"
-		  class="toc-item toc-level-${item.depthLevel}"
-          data-heading-id="${item.headingId}"
-		  aria-label="${escaped}"
-		  title="${escaped}"
+          href="${safeHref}"
+		  class="toc-item toc-level-${safeDepthLevel}"
+          data-heading-id="${escapedHeadingId}"
+		  aria-label="${escapedText}"
+		  title="${escapedText}"
         >
 			  <div class="toc-badge ${item.badgeKind === "index" ? "toc-badge-index" : ""}">
             ${renderBadgeInnerHTML(item)}
           </div>
-			  <div class="toc-label ${item.labelPrimary ? "toc-label-primary" : "toc-label-secondary"}">${item.text}</div>
+			  <div class="toc-label ${item.labelPrimary ? "toc-label-primary" : "toc-label-secondary"}">${escapedText}</div>
         </a>
       `;
 }

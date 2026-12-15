@@ -1,0 +1,15 @@
+---
+import SeriesIndexPage from "@/components/features/SeriesIndexPage.astro";
+import {
+	localeStaticPaths,
+	resolveServedLocale,
+	siteLocales,
+} from "@/utils/content-utils";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { default: defaultLocale } = siteLocales();
+const locale = resolveServedLocale(Astro.params, defaultLocale);
+---
+
+<SeriesIndexPage locale={locale} />

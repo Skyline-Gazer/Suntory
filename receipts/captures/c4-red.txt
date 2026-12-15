@@ -1,0 +1,33 @@
+=== C4 RED 2026-12-13T22:04:15+08:00 ===
+✖ C4: reinit leaves one dblclick listener effective (10.049975ms)
+✔ C4 negative: duplicate dblclick listeners cancel zoom (no abort) (0.784138ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124.288437
+
+✖ failing tests:
+
+test at scripts/wp-l5-i4c-panzoom-listeners.test.mjs:147:1
+✖ C4: reinit leaves one dblclick listener effective (10.049975ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 1
+  
+      at TestContext.<anonymous> (file:///home/ian/orca/workspaces/Suntory/snaggletooth/scripts/wp-l5-i4c-panzoom-listeners.test.mjs:156:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT:1

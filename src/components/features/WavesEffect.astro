@@ -337,19 +337,6 @@
 
 		initWaves();
 
-		// 防御性重校验:Swup 切页后若 canvas 脱离 DOM(容器被意外替换),则重建。
-		// 当前 #header-waves 不在 Swup 容器内、跨导航持久存在,正常是 no-op。
-		try {
-			window.swup?.hooks?.on?.("content:replace", () => {
-				const mgr = window.wavesManager;
-				const canvas = mgr?.canvas;
-				if (canvas && !canvas.isConnected) {
-					mgr.stop();
-					void mgr.init();
-				}
-			});
-		} catch {
-			// swup 未就绪则跳过(仅防御)
-		}
+		// Pure MPA（ICR-OD-10=D）：整页加载即全新文档，无需 Swup 防御性重校验。
 	})();
 </script>

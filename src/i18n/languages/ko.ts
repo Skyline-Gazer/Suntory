@@ -31,46 +31,6 @@ export const ko: Translation = {
 	[Key.postList]: "게시글 목록",
 	[Key.tableOfContents]: "목차",
 	[Key.tocEmpty]: "이 페이지에는 목차가 없습니다",
-	[Key.music]: "음악",
-	[Key.dynamic]: "일상",
-	[Key.latestDynamics]: "최신 일상",
-	[Key.moreDynamics]: "더 많은 일상",
-	[Key.dynamicDescription]: "짧은 생각과 일상을 기록합니다.",
-	[Key.dynamicEmpty]: "아직 게시된 일상이 없습니다",
-	[Key.dynamicSearch]: "일상 검색...",
-	[Key.dynamicNoResults]: "일치하는 일상이 없습니다",
-	[Key.dynamicLoading]: "일상을 불러오는 중",
-	[Key.dynamicAllYears]: "모든 연도",
-	[Key.dynamicLoadMore]: "더 보기",
-	[Key.dynamicBackToList]: "일상 목록으로",
-	[Key.dynamicProfile]: "{name}님의 프로필 보기",
-	[Key.dynamicPermalink]: "이 일상의 고유 링크",
-	[Key.dynamicCollapseGallery]: "접기",
-	[Key.dynamicViewOriginal]: "크게 보기",
-	[Key.dynamicPreviousImage]: "이전 이미지",
-	[Key.dynamicNextImage]: "다음 이미지",
-	[Key.dynamicViewImage]: "이미지 {index} 보기",
-	[Key.dynamicSelectImage]: "이미지 {index} 선택",
-	[Key.musicNoPlaying]: "재생 중인 곡 없음",
-	[Key.musicLyrics]: "가사",
-	[Key.musicVolume]: "볼륨",
-	[Key.musicPlayMode]: "재생 모드 전환",
-	[Key.musicPrev]: "이전 곡",
-	[Key.musicNext]: "다음 곡",
-	[Key.musicPlaylist]: "재생목록",
-	[Key.musicNoLyrics]: "가사 없음",
-	[Key.musicLoadingLyrics]: "가사 불러오는 중...",
-	[Key.musicFailedLyrics]: "가사를 불러오지 못했습니다",
-	[Key.musicNoSongs]: "곡 없음",
-	[Key.musicError]: "플레이어 오류",
-	[Key.musicPlay]: "재생",
-	[Key.musicPause]: "일시정지",
-	[Key.musicProgress]: "재생 진행률",
-	[Key.musicCover]: "커버",
-	[Key.musicNoCover]: "커버 이미지 없음",
-	[Key.musicAudioPlayer]: "오디오 플레이어",
-	[Key.musicFloatingLyrics]: "플로팅 가사",
-	[Key.musicCloseFloatingLyrics]: "플로팅 가사 닫기",
 
 	// Announcement
 	[Key.announcement]: "공지사항",
@@ -236,6 +196,9 @@ export const ko: Translation = {
 	[Key.bilibiliNotConfigured]: "Bilibili 데이터 소스가 설정되지 않았습니다",
 	[Key.bilibiliNotConfiguredDesc]:
 		"src/config/siteConfig.ts에서 bilibili.uid를 설정하세요",
+	[Key.bilibiliFetchError]: "Bilibili 데이터를 불러오지 못했습니다",
+	[Key.bilibiliFetchErrorDesc]:
+		"빌드 중 시청 목록을 가져오지 못했습니다. 나중에 다시 시도해 주세요.",
 
 	// Anime Tracking - Shared components
 	[Key.animeTotal]: "총계",
@@ -380,7 +343,6 @@ export const ko: Translation = {
 	[Key.noSeries]: "시리즈가 없습니다",
 
 	// Encrypted
-	[Key.postEncrypted]: "이 게시글은 암호화되어 있습니다",
 
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "배경화면 모드",
@@ -398,8 +360,6 @@ export const ko: Translation = {
 	[Key.wallpaperCarousel]: "배경화면 캐러셀",
 	[Key.wavesAnimation]: "파도 애니메이션",
 	[Key.gradientTransition]: "그라디언트 전환",
-	[Key.sakuraEffect]: "벚꽃 효과",
-	[Key.effectsSettings]: "효과 설정",
 	[Key.overlaySettings]: "투명도 설정",
 	[Key.overlayOpacity]: "배경화면 불투명도",
 	[Key.overlayBlur]: "배경 흐림",
@@ -408,7 +368,6 @@ export const ko: Translation = {
 	// Settings Panel Tabs
 	[Key.settingsTabAppearance]: "외형",
 	[Key.settingsTabWallpaper]: "배경화면",
-	[Key.settingsTabEffects]: "효과",
 
 	// 카드 스타일
 	[Key.cardSettings]: "카드 스타일",
@@ -506,25 +465,9 @@ export const ko: Translation = {
 	[Key.codeCollapsibleCollapsed]: "코드 블록 접힘",
 
 	// Gallery Page
-	[Key.gallery]: "갤러리",
-	[Key.galleryDescription]: "삶의 아름다운 순간을 담다",
-	[Key.galleryPhotos]: "장",
-	[Key.galleryAlbums]: "앨범",
-	[Key.galleryNoAlbums]: "아직 앨범이 없습니다",
-	[Key.galleryBackToAlbums]: "앨범으로 돌아가기",
-	[Key.galleryEnterAlbum]: "앨범 보기",
 	[Key.searchAlbums]: "앨범 검색...",
 
 	// Password Protection
-	[Key.passwordProtected]: "비밀번호로 보호됨",
-	[Key.passwordProtectedDesc]:
-		"이 콘텐츠는 비밀번호로 보호되어 있습니다. 보려면 비밀번호를 입력하세요.",
-	[Key.passwordHint]: "힌트",
-	[Key.passwordPlaceholder]: "비밀번호 입력",
-	[Key.passwordSubmit]: "잠금 해제",
-	[Key.passwordError]: "비밀번호가 올바르지 않습니다. 다시 시도해 주세요.",
-	[Key.passwordProtectedRss]:
-		"이 글은 암호화되어 있습니다. 웹사이트에서 확인해 주세요.",
 
 	// Background video player
 	[Key.videoPlay]: "배경 영상 재생",
@@ -539,4 +482,7 @@ export const ko: Translation = {
 	[Key.exitImmersiveReading]: "몰입형 읽기 종료",
 	[Key.tocExpand]: "목차 펼치기",
 	[Key.tocCollapse]: "목차 접기",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "본문으로 건너뛰기",
+	siteNav: "사이트 탐색",
 };

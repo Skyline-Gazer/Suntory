@@ -18,25 +18,35 @@ const description = "";
 {import.meta.env.PROD && (
 <script is:inline define:vars={{ scriptUrl: url('/pagefind/pagefind.js') }}>
     if (!window.pagefind) {
-        async function loadPagefind() {
-            const url = scriptUrl.replace(/\/$/, "")
-            try {
-                const response = await fetch(url, { method: 'HEAD' });
-                if (response.status !== 200) {
-                    return;
+        if (typeof window.__loadPagefind !== 'function') {
+            async function loadPagefind() {
+                const normalizedUrl = scriptUrl.replace(/\/$/, "");
+                try {
+                    const response = await fetch(normalizedUrl, { method: 'HEAD' });
+                    if (!response.ok) {
+                        throw new Error(`Pagefind script not found: ${response.status}`);
+                    }
+                    const pagefind = await import(normalizedUrl);
+                    await pagefind.options({
+                        excerptLength: 20,
+                    });
+                    window.pagefind = pagefind;
+                    document.dispatchEvent(new CustomEvent('pagefindready'));
+                } catch (error) {
+                    console.warn('Pagefind script not found or failed to load.', error);
+                    document.dispatchEvent(new CustomEvent('pagefindloaderror'));
                 }
-                const pagefind = await import(scriptUrl);
-                await pagefind.options({
-                    "excerptLength": 20
-                });
-                window.pagefind = pagefind;
-                window.dispatchEvent(new Event('pagefindready'));
-            } catch (error) {
-                console.warn("Pagefind script not found or failed to load.");
-                window.dispatchEvent(new Event('pagefindloaderror'));
             }
+
+            window.__loadPagefind = function () {
+                if (!window.__pagefindLoading) {
+                    window.__pagefindLoading = loadPagefind();
+                }
+                return window.__pagefindLoading;
+            };
         }
-        loadPagefind();
+
+        window.__loadPagefind();
     }
 </script>
 )}

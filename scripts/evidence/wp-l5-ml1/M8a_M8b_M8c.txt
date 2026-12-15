@@ -1,0 +1,23 @@
+=== M8a route-set invariance ===
+CMD: node scripts/wp-l5-ml1-m8-evidence.mjs
+BASE_ROUTES: 37
+HEAD_ROUTES: 37
+ONLY_BASE (0): (none)
+ONLY_HEAD (0): (none)
+M8a_ROUTE_DIFF_EMPTY: true
+EXIT_M8a: 0
+
+=== M8b rendered-content equivalence ===
+METHOD: per shared route, compare normalized HTML (strip data-astro-cid-*, normalize _astro asset names, placeholder banner-subtitle text), then visible text and href sets.
+ROUTES_COMPARED: 37
+FINDINGS: 0
+M8b_PASS: true
+EXIT_M8b: 0
+
+=== M8c build nondeterminism (environment) ===
+CMD: two pnpm build @ dd404b35 SUNTORY_BUILD_INSTANT=2026-06-01T12:00:00.000Z
+BANNER_SUBTITLE_BUILD_A: Amidst Silenced Stars, I Deep Sleep
+BANNER_SUBTITLE_BUILD_B: From Shattered Sky, I Free Fall
+DIFFERS: true
+NOTE: setRandomSubtitle uses Math.random() in src/utils/banner-visibility-utils.ts
+EXIT: 0

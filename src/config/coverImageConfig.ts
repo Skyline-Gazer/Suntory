@@ -30,11 +30,7 @@ export const coverImageConfig: CoverImageConfig = {
 	randomCoverImage: {
 		// 随机封面图功能开关
 		enable: false,
-		// 封面图API列表
-		apis: [
-			"https://t.alcy.cc/pc",
-			"https://www.dmoe.cc/random.php",
-			"https://uapis.cn/api/v1/random/image?category=acg&type=pc",
-		],
+		// 封面图API列表（默认留空，启用前请填入可信的随机图接口）
+		apis: [],
 	},
 };

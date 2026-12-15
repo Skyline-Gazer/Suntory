@@ -27,28 +27,6 @@ enum I18nKey {
 	postList = "postList",
 	tableOfContents = "tableOfContents",
 	tocEmpty = "tocEmpty",
-	music = "music",
-
-	// 动态
-	dynamic = "dynamic",
-	latestDynamics = "latestDynamics",
-	moreDynamics = "moreDynamics",
-	dynamicDescription = "dynamicDescription",
-	dynamicEmpty = "dynamicEmpty",
-	dynamicSearch = "dynamicSearch",
-	dynamicNoResults = "dynamicNoResults",
-	dynamicLoading = "dynamicLoading",
-	dynamicAllYears = "dynamicAllYears",
-	dynamicLoadMore = "dynamicLoadMore",
-	dynamicBackToList = "dynamicBackToList",
-	dynamicProfile = "dynamicProfile",
-	dynamicPermalink = "dynamicPermalink",
-	dynamicCollapseGallery = "dynamicCollapseGallery",
-	dynamicViewOriginal = "dynamicViewOriginal",
-	dynamicPreviousImage = "dynamicPreviousImage",
-	dynamicNextImage = "dynamicNextImage",
-	dynamicViewImage = "dynamicViewImage",
-	dynamicSelectImage = "dynamicSelectImage",
 
 	// 公告栏
 	announcement = "announcement",
@@ -72,28 +50,6 @@ enum I18nKey {
 	postsCount = "postsCount",
 	tagsCount = "tagsCount",
 	noData = "noData",
-
-	// Music Widget
-	musicNoPlaying = "musicNoPlaying",
-	musicLyrics = "musicLyrics",
-	musicVolume = "musicVolume",
-	musicPlayMode = "musicPlayMode",
-	musicPrev = "musicPrev",
-	musicNext = "musicNext",
-	musicPlaylist = "musicPlaylist",
-	musicNoLyrics = "musicNoLyrics",
-	musicLoadingLyrics = "musicLoadingLyrics",
-	musicFailedLyrics = "musicFailedLyrics",
-	musicNoSongs = "musicNoSongs",
-	musicError = "musicError",
-	musicPlay = "musicPlay",
-	musicPause = "musicPause",
-	musicProgress = "musicProgress",
-	musicCover = "musicCover",
-	musicNoCover = "musicNoCover",
-	musicAudioPlayer = "musicAudioPlayer",
-	musicFloatingLyrics = "musicFloatingLyrics",
-	musicCloseFloatingLyrics = "musicCloseFloatingLyrics",
 
 	themeColor = "themeColor",
 
@@ -232,6 +188,8 @@ enum I18nKey {
 	bilibiliSubtitle = "bilibiliSubtitle",
 	bilibiliNotConfigured = "bilibiliNotConfigured",
 	bilibiliNotConfiguredDesc = "bilibiliNotConfiguredDesc",
+	bilibiliFetchError = "bilibiliFetchError",
+	bilibiliFetchErrorDesc = "bilibiliFetchErrorDesc",
 
 	// 追番 - 公共组件
 	animeTotal = "animeTotal",
@@ -368,7 +326,6 @@ enum I18nKey {
 	noSeries = "noSeries",
 
 	// 加密
-	postEncrypted = "postEncrypted",
 
 	// 壁纸模式
 	wallpaperMode = "wallpaperMode",
@@ -386,8 +343,6 @@ enum I18nKey {
 	wallpaperCarousel = "wallpaperCarousel",
 	wavesAnimation = "wavesAnimation",
 	gradientTransition = "gradientTransition",
-	sakuraEffect = "sakuraEffect",
-	effectsSettings = "effectsSettings",
 	overlaySettings = "overlaySettings",
 	overlayOpacity = "overlayOpacity",
 	overlayBlur = "overlayBlur",
@@ -396,7 +351,6 @@ enum I18nKey {
 	// 设置面板标签
 	settingsTabAppearance = "settingsTabAppearance",
 	settingsTabWallpaper = "settingsTabWallpaper",
-	settingsTabEffects = "settingsTabEffects",
 
 	// 卡片样式
 	cardSettings = "cardSettings",
@@ -492,23 +446,9 @@ enum I18nKey {
 	codeCollapsibleCollapsed = "codeCollapsibleCollapsed",
 
 	// 相册页面
-	gallery = "gallery",
-	galleryDescription = "galleryDescription",
-	galleryPhotos = "galleryPhotos",
-	galleryAlbums = "galleryAlbums",
-	galleryNoAlbums = "galleryNoAlbums",
-	galleryBackToAlbums = "galleryBackToAlbums",
-	galleryEnterAlbum = "galleryEnterAlbum",
 	searchAlbums = "searchAlbums",
 
 	// 密码保护
-	passwordProtected = "passwordProtected",
-	passwordProtectedDesc = "passwordProtectedDesc",
-	passwordHint = "passwordHint",
-	passwordPlaceholder = "passwordPlaceholder",
-	passwordSubmit = "passwordSubmit",
-	passwordError = "passwordError",
-	passwordProtectedRss = "passwordProtectedRss",
 
 	// 背景视频播放器
 	videoPlay = "videoPlay",
@@ -516,6 +456,10 @@ enum I18nKey {
 	videoPrev = "videoPrev",
 	videoNext = "videoNext",
 	videoLoadError = "videoLoadError",
+
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain = "skipToMain",
+	siteNav = "siteNav",
 
 	// 沉浸阅读 (immersive reading)
 	immersiveReading = "immersiveReading",

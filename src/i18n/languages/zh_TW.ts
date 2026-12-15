@@ -31,46 +31,6 @@ export const zh_TW: Translation = {
 	[Key.postList]: "文章列表",
 	[Key.tableOfContents]: "文章目錄",
 	[Key.tocEmpty]: "目前頁面沒有目錄",
-	[Key.music]: "音樂",
-	[Key.dynamic]: "動態",
-	[Key.latestDynamics]: "最新動態",
-	[Key.moreDynamics]: "更多動態",
-	[Key.dynamicDescription]: "隨手記下此刻的想法與日常。",
-	[Key.dynamicEmpty]: "還沒有發佈動態",
-	[Key.dynamicSearch]: "搜尋動態...",
-	[Key.dynamicNoResults]: "沒有找到符合的動態",
-	[Key.dynamicLoading]: "正在載入動態",
-	[Key.dynamicAllYears]: "全部年份",
-	[Key.dynamicLoadMore]: "載入更多",
-	[Key.dynamicBackToList]: "返回動態列表",
-	[Key.dynamicProfile]: "查看 {name} 的資料",
-	[Key.dynamicPermalink]: "此動態的固定連結",
-	[Key.dynamicCollapseGallery]: "收起",
-	[Key.dynamicViewOriginal]: "查看大圖",
-	[Key.dynamicPreviousImage]: "上一張圖片",
-	[Key.dynamicNextImage]: "下一張圖片",
-	[Key.dynamicViewImage]: "查看圖片 {index}",
-	[Key.dynamicSelectImage]: "切換到圖片 {index}",
-	[Key.musicNoPlaying]: "暫未播放",
-	[Key.musicLyrics]: "歌詞",
-	[Key.musicVolume]: "音量",
-	[Key.musicPlayMode]: "切換播放模式",
-	[Key.musicPrev]: "上一首",
-	[Key.musicNext]: "下一首",
-	[Key.musicPlaylist]: "列表",
-	[Key.musicNoLyrics]: "暫無歌詞",
-	[Key.musicLoadingLyrics]: "正在加載歌詞...",
-	[Key.musicFailedLyrics]: "歌詞加載失敗",
-	[Key.musicNoSongs]: "暫無歌曲",
-	[Key.musicError]: "播放器錯誤",
-	[Key.musicPlay]: "播放",
-	[Key.musicPause]: "暫停",
-	[Key.musicProgress]: "播放進度",
-	[Key.musicCover]: "封面",
-	[Key.musicNoCover]: "暫無封面",
-	[Key.musicAudioPlayer]: "音頻播放器",
-	[Key.musicFloatingLyrics]: "懸浮歌詞",
-	[Key.musicCloseFloatingLyrics]: "關閉懸浮歌詞",
 
 	// 公告欄
 	[Key.announcement]: "公告",
@@ -234,6 +194,8 @@ export const zh_TW: Translation = {
 	[Key.bilibiliNotConfigured]: "未配置嗶哩嗶哩資料來源",
 	[Key.bilibiliNotConfiguredDesc]:
 		"請在 src/config/siteConfig.ts 中配置 bilibili.uid",
+	[Key.bilibiliFetchError]: "嗶哩嗶哩資料載入失敗",
+	[Key.bilibiliFetchErrorDesc]: "建置時無法取得追番資料，請稍後重試。",
 
 	// 追番 - 公共組件
 	[Key.animeTotal]: "總追番",
@@ -374,7 +336,6 @@ export const zh_TW: Translation = {
 	[Key.noSeries]: "暫無系列",
 
 	// 加密
-	[Key.postEncrypted]: "本文已加密",
 
 	// 壁紙模式
 	[Key.wallpaperMode]: "壁紙模式",
@@ -392,8 +353,6 @@ export const zh_TW: Translation = {
 	[Key.wallpaperCarousel]: "壁紙輪播",
 	[Key.wavesAnimation]: "水波紋動畫",
 	[Key.gradientTransition]: "漸變過渡",
-	[Key.sakuraEffect]: "櫻花特效",
-	[Key.effectsSettings]: "特效設定",
 	[Key.overlaySettings]: "透明設定",
 	[Key.overlayOpacity]: "桌布透明度",
 	[Key.overlayBlur]: "背景模糊度",
@@ -402,7 +361,6 @@ export const zh_TW: Translation = {
 	// 設定面板標籤
 	[Key.settingsTabAppearance]: "外觀",
 	[Key.settingsTabWallpaper]: "壁紙",
-	[Key.settingsTabEffects]: "特效",
 
 	// 卡片樣式
 	[Key.cardSettings]: "卡片樣式",
@@ -500,23 +458,9 @@ export const zh_TW: Translation = {
 	[Key.codeCollapsibleCollapsed]: "代碼區塊已折疊",
 
 	// 相簿頁面
-	[Key.gallery]: "相簿",
-	[Key.galleryDescription]: "記錄生活中的美好瞬間",
-	[Key.galleryPhotos]: "張照片",
-	[Key.galleryAlbums]: "本相簿",
-	[Key.galleryNoAlbums]: "暫無相簿",
-	[Key.galleryBackToAlbums]: "返回相簿列表",
-	[Key.galleryEnterAlbum]: "進入相簿",
 	[Key.searchAlbums]: "搜尋相簿...",
 
 	// 密碼保護
-	[Key.passwordProtected]: "密碼保護",
-	[Key.passwordProtectedDesc]: "此內容已被密碼保護，請輸入密碼查看。",
-	[Key.passwordHint]: "提示",
-	[Key.passwordPlaceholder]: "請輸入密碼",
-	[Key.passwordSubmit]: "解鎖",
-	[Key.passwordError]: "密碼錯誤，請重試。",
-	[Key.passwordProtectedRss]: "本文已加密保護，請訪問網站查看。",
 
 	// 背景影片播放器
 	[Key.videoPlay]: "播放背景影片",
@@ -531,4 +475,7 @@ export const zh_TW: Translation = {
 	[Key.exitImmersiveReading]: "退出沉浸閱讀",
 	[Key.tocExpand]: "展開目錄",
 	[Key.tocCollapse]: "摺疊目錄",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "跳轉至正文",
+	siteNav: "站點導覽",
 };

@@ -46,7 +46,7 @@ Expressive Code 独立挂载，配置来自 `expressiveCodeConfig`（见下文�
 | `[[页面名]]` | wiki 风格内链 | remark-wiki-link |
 | `$...$` / `$$...$$` | 行内 / 块级数学公式 | KaTeX + mhchem |
 | ```` ```mermaid ```` | Mermaid 图 | mermaidConfig 控制主题 |
-| ```` ```plantuml ```` | PlantUML 图 | plantumlConfig 控制服务端 |
+| ```` ```plantuml ```` | PlantUML 源码 | 默认交给 Expressive Code，不发送渲染请求 |
 | 图片网格语法 | 多图并排网格 | remark-image-grid |
 | GitHub 仓库卡片指令 | 仓库卡片渲染 | rehype-components + `GithubCardComponent` |
 | 裸邮箱地址 | base64/rot13 混淆防爬 | rehype-email-protection |
@@ -65,3 +65,5 @@ Expressive Code 独立挂载，配置来自 `expressiveCodeConfig`（见下文�
 - 自定义容器（`:::`）前后留空行，否则部分 remark 插件解析失败；
 - MDX 支持：`posts` 与 `projects` 集合可 `.mdx`（可内嵌组件），`dynamic` 仅 `.md`；
 - 新增自定义语法属于管线变更：同步更新本文 + [`README.md`](README.md) 维护规则。
+
+PlantUML 默认关闭。外部服务地址会触发 `PLANTUML_EXTERNAL_SERVICE_FORBIDDEN`，诊断不包含配置的地址。开启 PlantUML 会触发 `PLANTUML_LOCAL_RENDERER_UNAVAILABLE`，当前版本没有本地渲染器。

@@ -5,10 +5,12 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { glob } from "glob";
 import subsetFont from "subset-font";
 import { fontConfig, fontsList } from "../src/config";
 import { collectUsedFontCssVars, toPublicPath } from "../src/utils/fontHelper";
+import { isSafeRelativePath, resolveWorkspacePath } from "./lib/safe-path";
 import { resolveSiteRoot } from "./site-root";
 
 // ─── 配置 ───────────────────────────────────────────────
@@ -145,11 +147,17 @@ function fullHash(buffer: Buffer): string {
 }
 
 /**
- * 将本地 src 路径解析为 public/ 下的绝对文件路径
+ * 将本地 src 路径解析为 public/ 下的绝对文件路径，拒绝目录遍历和逃逸符号链接。
  */
-function resolveFontPath(src: string): string {
-	const relativePath = src.startsWith("/") ? src.slice(1) : src;
-	return path.resolve("public", relativePath);
+export function resolveFontPath(
+	src: string,
+	workspaceRoot: string = process.cwd(),
+): string | null {
+	const relativePath = src.replace(/^\/+/, "");
+	if (!isSafeRelativePath(relativePath)) {
+		return null;
+	}
+	return resolveWorkspacePath(workspaceRoot, "public", relativePath);
 }
 
 /**
@@ -220,6 +228,12 @@ async function main() {
 
 	for (const font of localSubsetFonts) {
 		const fontPath = resolveFontPath(font.src);
+		if (!fontPath) {
+			console.error(
+				`❌ Rejected unsafe font path outside public/: ${font.src}`,
+			);
+			continue;
+		}
 
 		// 检查字体文件是否存在
 		try {
@@ -368,7 +382,12 @@ async function main() {
 	console.log("✨ Font subsetting completed!");
 }
 
-main().catch((err) => {
-	console.error("❌ Font subsetting failed:", err);
-	process.exit(1);
-});
+if (
+	process.argv[1] &&
+	import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+) {
+	main().catch((err) => {
+		console.error("❌ Font subsetting failed:", err);
+		process.exit(1);
+	});
+}

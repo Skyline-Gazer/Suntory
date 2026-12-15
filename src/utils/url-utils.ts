@@ -1,6 +1,3 @@
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-
 /**
  * 移除文件扩展名（.md, .mdx, .markdown）
  * 用于将 Astro v5 Content Layer API 的 id 转换为 URL 友好的 slug
@@ -15,10 +12,26 @@ export function pathsEqual(path1: string, path2: string): boolean {
 	return normalizedPath1 === normalizedPath2;
 }
 
+function getBaseUrl(): string {
+	const fromProcess =
+		typeof process !== "undefined" ? process.env.BASE_URL : undefined;
+	if (fromProcess) {
+		return fromProcess;
+	}
+	try {
+		if (import.meta.env.BASE_URL) {
+			return import.meta.env.BASE_URL;
+		}
+	} catch {
+		// Fallback for direct Node/tsx test execution where import.meta.env is undefined
+	}
+	return "/";
+}
+
 /**
  * 智能拼接URL，正确处理网络URL和本地路径
  */
-function joinUrl(...parts: string[]): string {
+export function joinUrl(...parts: string[]): string {
 	// 如果第一个部分是网络URL，直接返回拼接后的结果（不处理协议头的//）
 	if (
 		parts[0]?.startsWith("http://") ||
@@ -33,25 +46,57 @@ function joinUrl(...parts: string[]): string {
 	return joined.replace(/\/+/g, "/");
 }
 
+export function localePathPrefix(
+	locale: string,
+	defaultLocale: string,
+): string {
+	return locale === defaultLocale ? "" : `/${locale}`;
+}
+
+/**
+ * Locale-aware post URL (M2). Unprefixed for the default locale; `/<locale>/posts/…` otherwise.
+ */
+export function getPostUrl(
+	slug: string,
+	locale: string,
+	defaultLocale: string,
+): string {
+	const slugWithoutExt = removeFileExtension(slug);
+	const prefix = localePathPrefix(locale, defaultLocale);
+	return url(`${prefix}/posts/${slugWithoutExt}/`);
+}
+
+/** @deprecated Use getPostUrl(slug, locale, defaultLocale) — kept for gradual migration; uses unprefixed shape only. */
 export function getPostUrlBySlug(slug: string): string {
-	// 移除文件扩展名（如 .md, .mdx 等）
 	const slugWithoutExt = removeFileExtension(slug);
 	return url(`/posts/${slugWithoutExt}/`);
 }
 
-export function getTagUrl(tag: string): string {
-	if (!tag) return url("/archive/");
-	return url(`/archive/?tag=${encodeURIComponent(tag.trim())}`);
+export function getSitePath(
+	pathname: string,
+	locale: string,
+	defaultLocale: string,
+): string {
+	const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
+	const withTrailing = normalized.endsWith("/") ? normalized : `${normalized}/`;
+	const prefix = localePathPrefix(locale, defaultLocale);
+	return url(`${prefix}${withTrailing === "/" ? "/" : withTrailing}`);
 }
 
-export function getCategoryUrl(category: string | null): string {
-	if (
-		!category ||
-		category.trim() === "" ||
-		category.trim().toLowerCase() === i18n(I18nKey.uncategorized).toLowerCase()
-	)
-		return url("/archive/?uncategorized=true");
-	return url(`/archive/?category=${encodeURIComponent(category.trim())}`);
+/**
+ * Tag/category link destinations. ICR-OD-06 (L5-WP-11A, TRIM-TODO-07):
+ * query-param taxonomy filtering on /archive/ is retired — the archive is a
+ * pure chronological index — so every taxonomy link routes to the static
+ * per-taxonomy index at /tags/ or /categories/. The `tag`/`category`
+ * arguments are kept for signature stability (WP-04 interface boundary);
+ * they no longer select a query filter.
+ */
+export function getTagUrl(_tag: string): string {
+	return url("/tags/");
+}
+
+export function getCategoryUrl(_category: string | null): string {
+	return url("/categories/");
 }
 
 export function getDir(path: string): string {
@@ -77,7 +122,12 @@ export function getSearchUrl(query: string): string {
 // 自我 canonical。分页（/2/）、文章页等无查询串的路径保持原样。
 export function getCanonicalUrl(urlObj: URL): string {
 	const pathname = urlObj.pathname;
-	if (pathname === "/archive/" || pathname === "/search/") {
+	if (
+		pathname === "/archive/" ||
+		pathname === "/search/" ||
+		pathname === url("/archive/") ||
+		pathname === url("/search/")
+	) {
 		return new URL(pathname, urlObj.origin).toString();
 	}
 	return urlObj.toString();
@@ -94,7 +144,7 @@ export function url(path: string): string {
 	}
 
 	// 只有本地相对路径才添加BASE_URL
-	return joinUrl("", import.meta.env.BASE_URL, path);
+	return joinUrl("", getBaseUrl(), path);
 }
 
 // 内容详情页路径模式：文章(/posts/、/post/) 与 项目详情(/projects/<slug>/)

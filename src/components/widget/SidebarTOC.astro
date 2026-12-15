@@ -9,24 +9,17 @@ import { computeTocItems } from "@/utils/toc-shared";
 
 interface Props {
 	headings: MarkdownHeading[];
-	encrypted?: boolean;
 	class?: string;
 	style?: string;
 	widgetConfig?: WidgetComponentConfig;
 }
 
-const {
-	headings = [],
-	encrypted = false,
-	class: className,
-	style,
-	widgetConfig,
-} = Astro.props;
+const { headings = [], class: className, style, widgetConfig } = Astro.props;
 
 const showTitle = widgetConfig?.showTitle !== false;
 
 // 加密文章不在服务端渲染目录（避免标题泄露），交由客户端解密后生成
-const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
+const items = computeTocItems(headings, { maxLevel: 3 });
 ---
 
 <WidgetLayout
@@ -41,7 +34,7 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
       class="toc-content"
       id="sidebar-toc-content"
     >
-      {!encrypted && items.length > 0 && (
+      {items.length > 0 && (
         <>
           {items.map((item) => (
             <a
@@ -68,7 +61,7 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
           <div id="sidebar-active-indicator" class="toc-active-indicator" style="opacity: 0;"></div>
         </>
       )}
-      {!encrypted && items.length === 0 && (
+      {items.length === 0 && (
         <div class="text-center py-8 text-gray-500 dark:text-gray-400">
           <p>{i18n(I18nKey.tocEmpty)}</p>
         </div>
@@ -157,9 +150,5 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
       window.tocInternalNavigation = false;
     });
 
-    // 密码解密后重新初始化 TOC（需 DOM 遍历重建）
-    document.addEventListener("password:decrypted", () => {
-      setTimeout(initSidebarTOC, 200);
-    });
   }
 </script>

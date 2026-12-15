@@ -6,7 +6,7 @@
 # Firefly
 > 산뜻하고 아름다운 Astro 정적 블로그 테마 템플릿
 >
-> ![Node.js >= 22](https://img.shields.io/badge/node.js-%3E%3D22-brightgreen)
+> ![Node.js 24.x](https://img.shields.io/badge/node.js-24.x-brightgreen)
 ![pnpm >= 11](https://img.shields.io/badge/pnpm-%3E%3D11-blue)
 ![Astro](https://img.shields.io/badge/Astro-7-orange)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-blue)
@@ -96,7 +96,7 @@
 
 ### 요구 사항
 
-- Node.js ≥ 22
+- Node.js 24.x (최소 24.0.0)
 - pnpm ≥ 11
 
 ### 로컬 개발

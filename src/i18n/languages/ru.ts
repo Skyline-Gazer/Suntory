@@ -31,46 +31,6 @@ export const ru: Translation = {
 	[Key.postList]: "Список постов",
 	[Key.tableOfContents]: "Содержание",
 	[Key.tocEmpty]: "На этой странице нет оглавления",
-	[Key.music]: "Музыка",
-	[Key.dynamic]: "Моменты",
-	[Key.latestDynamics]: "Последние публикации",
-	[Key.moreDynamics]: "Больше публикаций",
-	[Key.dynamicDescription]: "Короткие мысли и моменты повседневной жизни.",
-	[Key.dynamicEmpty]: "Пока нет публикаций",
-	[Key.dynamicSearch]: "Поиск публикаций...",
-	[Key.dynamicNoResults]: "Подходящие публикации не найдены",
-	[Key.dynamicLoading]: "Загрузка публикаций",
-	[Key.dynamicAllYears]: "Все годы",
-	[Key.dynamicLoadMore]: "Загрузить ещё",
-	[Key.dynamicBackToList]: "Назад к публикациям",
-	[Key.dynamicProfile]: "Открыть профиль {name}",
-	[Key.dynamicPermalink]: "Постоянная ссылка на публикацию",
-	[Key.dynamicCollapseGallery]: "Свернуть",
-	[Key.dynamicViewOriginal]: "Открыть оригинал",
-	[Key.dynamicPreviousImage]: "Предыдущее изображение",
-	[Key.dynamicNextImage]: "Следующее изображение",
-	[Key.dynamicViewImage]: "Открыть изображение {index}",
-	[Key.dynamicSelectImage]: "Выбрать изображение {index}",
-	[Key.musicNoPlaying]: "Ничего не воспроизводится",
-	[Key.musicLyrics]: "Текст песни",
-	[Key.musicVolume]: "Громкость",
-	[Key.musicPlayMode]: "Переключить режим воспроизведения",
-	[Key.musicPrev]: "Предыдущий трек",
-	[Key.musicNext]: "Следующий трек",
-	[Key.musicPlaylist]: "Плейлист",
-	[Key.musicNoLyrics]: "Текст песни отсутствует",
-	[Key.musicLoadingLyrics]: "Загрузка текста песни...",
-	[Key.musicFailedLyrics]: "Ошибка загрузки текста песни",
-	[Key.musicNoSongs]: "Нет песен",
-	[Key.musicError]: "Ошибка плеера",
-	[Key.musicPlay]: "Воспроизвести",
-	[Key.musicPause]: "Пауза",
-	[Key.musicProgress]: "Прогресс воспроизведения",
-	[Key.musicCover]: "Обложка",
-	[Key.musicNoCover]: "Нет обложки",
-	[Key.musicAudioPlayer]: "Аудиоплеер",
-	[Key.musicFloatingLyrics]: "Плавающие субтитры",
-	[Key.musicCloseFloatingLyrics]: "Закрыть плавающие субтитры",
 
 	// Объявление
 	[Key.announcement]: "Объявление",
@@ -237,6 +197,9 @@ export const ru: Translation = {
 	[Key.bilibiliNotConfigured]: "Источник данных Bilibili не настроен",
 	[Key.bilibiliNotConfiguredDesc]:
 		"Настройте bilibili.uid в src/config/siteConfig.ts",
+	[Key.bilibiliFetchError]: "Не удалось загрузить данные Bilibili",
+	[Key.bilibiliFetchErrorDesc]:
+		"Не удалось получить список во время сборки. Повторите попытку позже.",
 
 	// Отслеживание аниме - общие компоненты
 	[Key.animeTotal]: "Всего",
@@ -383,7 +346,6 @@ export const ru: Translation = {
 	[Key.noSeries]: "Пока нет серий",
 
 	// Зашифровано
-	[Key.postEncrypted]: "Эта статья зашифрована",
 
 	// Режим обоев
 	[Key.wallpaperMode]: "Режим обоев",
@@ -401,8 +363,6 @@ export const ru: Translation = {
 	[Key.wallpaperCarousel]: "Карусель обоев",
 	[Key.wavesAnimation]: "Анимация волн",
 	[Key.gradientTransition]: "Градиентный переход",
-	[Key.sakuraEffect]: "Эффект сакуры",
-	[Key.effectsSettings]: "Настройки эффектов",
 	[Key.overlaySettings]: "Настройки прозрачности",
 	[Key.overlayOpacity]: "Прозрачность обоев",
 	[Key.overlayBlur]: "Размытие фона",
@@ -411,7 +371,6 @@ export const ru: Translation = {
 	// Вкладки панели настроек
 	[Key.settingsTabAppearance]: "Оформление",
 	[Key.settingsTabWallpaper]: "Обои",
-	[Key.settingsTabEffects]: "Эффекты",
 
 	// Стиль карточек
 	[Key.cardSettings]: "Стиль карточек",
@@ -510,25 +469,9 @@ export const ru: Translation = {
 	[Key.codeCollapsibleCollapsed]: "Блок кода свернут",
 
 	// Страница галереи
-	[Key.gallery]: "Галерея",
-	[Key.galleryDescription]: "Запечатлеть прекрасные моменты жизни",
-	[Key.galleryPhotos]: "фото",
-	[Key.galleryAlbums]: "альбомов",
-	[Key.galleryNoAlbums]: "Пока нет альбомов",
-	[Key.galleryBackToAlbums]: "Вернуться к альбомам",
-	[Key.galleryEnterAlbum]: "Открыть альбом",
 	[Key.searchAlbums]: "Поиск альбомов...",
 
 	// Защита паролем
-	[Key.passwordProtected]: "Защищено паролем",
-	[Key.passwordProtectedDesc]:
-		"Этот контент защищён паролем. Пожалуйста, введите пароль для просмотра.",
-	[Key.passwordHint]: "Подсказка",
-	[Key.passwordPlaceholder]: "Введите пароль",
-	[Key.passwordSubmit]: "Разблокировать",
-	[Key.passwordError]: "Неверный пароль, попробуйте снова.",
-	[Key.passwordProtectedRss]:
-		"Эта статья зашифрована. Пожалуйста, посетите сайт для просмотра.",
 
 	// Фоновый видеоплеер
 	[Key.videoPlay]: "Воспроизвести фоновое видео",
@@ -543,4 +486,7 @@ export const ru: Translation = {
 	[Key.exitImmersiveReading]: "Выйти из режима чтения",
 	[Key.tocExpand]: "Развернуть оглавление",
 	[Key.tocCollapse]: "Свернуть оглавление",
+	// RH-28 无障碍地标 (L5-WP-11B)
+	skipToMain: "Перейти к содержимому",
+	siteNav: "Навигация сайта",
 };

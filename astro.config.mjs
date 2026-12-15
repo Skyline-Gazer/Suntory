@@ -1,133 +1,27 @@
 import { setMaxListeners } from "node:events";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import cloudflare from "@astrojs/cloudflare";
-import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
-import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
-import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-sections";
-import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
-import swup from "@swup/astro";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
-import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
-import { pluginLanguageLogo } from "ec-lang-logo"; /* Language Logo */
-import { pluginCollapsible } from "expressive-code-collapsible"; /* Collapsible */
-import { pluginLanguageBadge } from "expressive-code-language-badge"; /* Language Badge */
-import "katex/dist/contrib/mhchem.mjs"; // 加载 mhchem 扩展
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeCallouts from "rehype-callouts";
-import rehypeCodeGroup from "rehype-code-group"; /* Tab 代码块 */
-import { fullEmojiResolver } from "rehype-code-group/emoji";
-import remarkPackageManagers from "rehype-code-group/package-managers";
-import remarkCodeGroup from "rehype-code-group/remark";
-import rehypeComponents from "rehype-components"; /* Render the custom directive content */
-import rehypeKatex from "rehype-katex";
-import rehypeSlug from "rehype-slug";
-import remarkAdmonitionToBlockquoteCallout from "remark-admonition-to-blockquote-callout";
-import remarkDirective from "remark-directive"; /* Handle directives */
-import remarkMath from "remark-math";
-import remarkSectionize from "remark-sectionize";
+import { legacyGalleryGuard } from "./scripts/lib/legacy-gallery-guard.ts";
+import { normalizeBaseUrl } from "./scripts/site-root.ts";
+import { fontConfig, fontsList, siteConfig } from "./src/config";
+import suntoryTheme from "./src/integration/index";
 import {
-	commentConfig,
-	dynamicConfig,
-	expressiveCodeConfig,
-	fontConfig,
-	fontsList,
-	galleryConfig,
-	mermaidConfig,
-	plantumlConfig,
-	siteConfig,
-} from "./src/config";
-import I18nKey from "./src/i18n/i18nKey";
-import { i18n } from "./src/i18n/translation";
-import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
-import { rehypeDiagramPanZoom } from "./src/plugins/rehype-diagram-panzoom.mjs";
-import rehypeEmailProtection from "./src/plugins/rehype-email-protection.mjs";
-import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
-import rehypeFigure from "./src/plugins/rehype-figure.mjs";
-import rehypeImageReferrerPolicy from "./src/plugins/rehype-image-referrerpolicy.mjs";
-import { rehypeMermaid } from "./src/plugins/rehype-mermaid.mjs";
-import { rehypePlantuml } from "./src/plugins/rehype-plantuml.mjs";
-import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
-import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
-import { remarkImageGrid } from "./src/plugins/remark-image-grid.js";
-import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
-import { remarkPlantuml } from "./src/plugins/remark-plantuml.js";
-import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
-import { remarkWikiLink } from "./src/plugins/remark-wiki-link.js";
+	themeExpressiveCode,
+	themeMarkdown,
+} from "./src/integration/theme-markdown.mjs";
+import { themeSitemap } from "./src/integration/theme-sitemap.mjs";
 import { collectUsedFontCssVars } from "./src/utils/fontHelper";
 
 if (process.env.NODE_ENV === "development") {
 	setMaxListeners(20);
 }
 
-// 密码保护页（加密文章/受保护相册）不进 sitemap：配置期读不到 frontmatter.password，
-// 但加密容器会渲染 data-encrypted + data-slug，构建完成后据此从 sitemap-*.xml 移除条目，
-// 与页面自身的 noindex 保持一致（issue #3）。
-const ENCRYPTED_TAG =
-	/<[a-z][^>]*\bdata-encrypted="[^"]*"[^>]*\bdata-slug="[^"]*"[^>]*>|<[a-z][^>]*\bdata-slug="[^"]*"[^>]*\bdata-encrypted="[^"]*"[^>]*>/i;
-
-function toRelativePath(pathname) {
-	return decodeURIComponent(pathname).replace(/^\/+|\/+$/g, "");
-}
-
-function hideEncryptedFromSitemap() {
-	return {
-		name: "hide-encrypted-from-sitemap",
-		hooks: {
-			"astro:build:done": ({ dir }) => {
-				const outDir = fileURLToPath(dir);
-				const protectedPaths = new Set(
-					galleryConfig.albums
-						.filter((album) => album.password)
-						.map((album) => toRelativePath(`/gallery/${album.id}`)),
-				);
-				const walk = (current) => {
-					for (const entry of readdirSync(current, { withFileTypes: true })) {
-						const child = join(current, entry.name);
-						if (entry.isDirectory()) {
-							walk(child);
-							continue;
-						}
-						if (
-							entry.name.endsWith(".html") &&
-							ENCRYPTED_TAG.test(readFileSync(child, "utf-8"))
-						) {
-							const dirs = relative(outDir, child).split(sep).slice(0, -1);
-							const page =
-								entry.name === "index.html"
-									? dirs.join("/")
-									: [...dirs, entry.name.replace(/\.html$/, "")].join("/");
-							protectedPaths.add(toRelativePath(page));
-						}
-					}
-				};
-				walk(outDir);
-
-				const sitePrefix = toRelativePath(new URL(siteConfig.site_url).pathname);
-				for (const file of readdirSync(outDir)) {
-					if (!/^sitemap-.*\.xml$/.test(file)) continue;
-					const xmlPath = join(outDir, file);
-					const xml = readFileSync(xmlPath, "utf-8");
-					const next = xml.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
-						const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
-						if (!loc) return block;
-						let page = toRelativePath(new URL(loc).pathname);
-						if (sitePrefix && page.startsWith(`${sitePrefix}/`)) {
-							page = page.slice(sitePrefix.length + 1);
-						}
-						return protectedPaths.has(page) ? "" : block;
-					});
-					if (next !== xml) writeFileSync(xmlPath, next);
-				}
-			},
-		},
-	};
-}
+const basePath = normalizeBaseUrl(process.env.BASE_URL);
 
 const adapter = process.env.CF_WORKERS
 	? cloudflare({
@@ -139,7 +33,7 @@ const adapter = process.env.CF_WORKERS
 export default defineConfig({
 	site: siteConfig.site_url,
 
-	base: "/",
+	base: basePath,
 	trailingSlash: "always",
 
 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
@@ -187,35 +81,23 @@ export default defineConfig({
 	},
 
 	integrations: [
-		swup({
-			theme: false,
-			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
-			// the default value `transition-` cause transition delay
-			// when the Tailwind class `transition-all` is used
-			containers: [
-				"#banner-overlay-container",
-				"#banner-dim-container",
-				"#swup-container",
-				"#left-sidebar-dynamic",
-				"#right-sidebar-dynamic",
-				"#floating-toc-wrapper",
-			],
-			smoothScrolling: false,
-			cache: true,
-			preload: {
-				hover: true,
-				visible: true,
-			},
-			accessibility: true,
-			updateHead: true,
-			updateBodyClass: false,
-			globalInstance: true,
-			// 滚动相关配置优化
-			resolveUrl: (url) => url,
-			animateHistoryBrowsing: false,
-			skipPopStateHandling: (event) => {
-				// 跳过锚点链接的处理，让浏览器原生处理
-				return event.state?.url?.includes("#");
+		// suntory-theme integration (ICR-OD-05=A attachment publication wiring,
+		// L5-WP-11C): publishes leaf-bundle attachments to
+		// posts/<qualifiedId>/<reference> at astro:build:done, and enforces
+		// the site YAML schema when a consumer carries suntory.config.yaml.
+		// This repo keeps its site config in src/config/*.ts and has no
+		// suntory.config.yaml, so a resolver shim synthesizes the minimal
+		// schema-valid config from src/config (title + site lang); a consumer
+		// with a real YAML file passes its own parser instead.
+		suntoryTheme({
+			parseYaml: () => {
+				// siteConfig.lang is SITE_LANG form (zh_CN); the schema wants a
+				// lowercase BCP-47 tag (zh-cn).
+				const lang = String(siteConfig.lang).toLowerCase().replaceAll("_", "-");
+				return {
+					site: { title: siteConfig.title },
+					locales: { default: lang, supported: [lang] },
+				};
 			},
 		}),
 		icon({
@@ -229,200 +111,16 @@ export default defineConfig({
 				mingcute: ["*"],
 			},
 		}),
-		expressiveCode({
-			themes: [expressiveCodeConfig.darkTheme, expressiveCodeConfig.lightTheme],
-			useDarkModeMediaQuery: false,
-			themeCssSelector: (theme) => `[data-theme='${theme.name}']`,
-			plugins: [
-				// pluginLanguageBadge 配置 - 从expressiveCodeConfig读取设置
-				...(expressiveCodeConfig.pluginLanguageBadge?.enable === true
-					? [pluginLanguageBadge()]
-					: []),
-				// pluginLanguageLogo 配置 - 从expressiveCodeConfig读取设置
-				...(expressiveCodeConfig.pluginLanguageLogo?.enable === true
-					? [
-							pluginLanguageLogo({
-								color: expressiveCodeConfig.pluginLanguageLogo.color ?? "mono",
-								excludedLangs:
-									expressiveCodeConfig.pluginLanguageLogo.excludedLangs ?? [],
-							}),
-						]
-					: []),
-				pluginCollapsibleSections(),
-				pluginLineNumbers(),
-				// pluginCollapsible 配置 - 从expressiveCodeConfig读取设置，使用i18n文本
-				...(expressiveCodeConfig.pluginCollapsible?.enable === true
-					? [
-							pluginCollapsible({
-								lineThreshold:
-									expressiveCodeConfig.pluginCollapsible.lineThreshold || 15,
-								previewLines:
-									expressiveCodeConfig.pluginCollapsible.previewLines || 8,
-								defaultCollapsed:
-									expressiveCodeConfig.pluginCollapsible.defaultCollapsed ??
-									true,
-								expandButtonText: i18n(I18nKey.codeCollapsibleShowMore),
-								collapseButtonText: i18n(I18nKey.codeCollapsibleShowLess),
-								expandedAnnouncement: i18n(I18nKey.codeCollapsibleExpanded),
-								collapsedAnnouncement: i18n(I18nKey.codeCollapsibleCollapsed),
-							}),
-						]
-					: []),
-			],
-			defaultProps: {
-				wrap: false,
-				overridesByLang: {
-					shellsession: {
-						showLineNumbers: false,
-					},
-				},
-			},
-			styleOverrides: {
-				borderRadius: "0.75rem",
-				codeFontSize: "0.875rem",
-				codeFontFamily:
-					"var(--font-code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace)",
-				codeLineHeight: "1.5rem",
-				frames: {},
-				textMarkers: {
-					delHue: 0,
-					insHue: 180,
-					markHue: 250,
-				},
-				languageBadge: {
-					fontSize: "0.75rem",
-					fontWeight: "bold",
-					borderRadius: "0.25rem",
-					opacity: "1",
-					borderWidth: "0px",
-					borderColor: "transparent",
-				},
-			},
-			frames: {
-				// 保留原生复制按钮，外观由 src/styles/expressive-code.css 覆盖成主题风格
-				showCopyToClipboardButton: true,
-			},
-		}),
+		themeExpressiveCode(),
 		svelte(),
-		sitemap({
-			filter: (page) => {
-				// 根据页面开关配置过滤sitemap
-				const url = new URL(page);
-				const pathname = url.pathname;
-				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) {
-					return false;
-				}
-				if (pathname.startsWith("/gallery/") && !siteConfig.pages.gallery) {
-					return false;
-				}
-				if (pathname === "/friends/" && !siteConfig.pages.friends) {
-					return false;
-				}
-				if (pathname === "/guestbook/" && !siteConfig.pages.guestbook) {
-					return false;
-				}
-				if (pathname === "/booknav/" && !siteConfig.pages.booknav) {
-					return false;
-				}
-				if (pathname === "/bilibili/" && !siteConfig.pages.bilibili) {
-					return false;
-				}
-				if (pathname === "/bangumi/" && !siteConfig.pages.bangumi) {
-					return false;
-				}
-				if (pathname === "/vndb/" && !siteConfig.pages.vndb) {
-					return false;
-				}
-				if (pathname === "/myanimelist/" && !siteConfig.pages.mal) {
-					return false;
-				}
-				// 动态页评论嵌入页：评论关闭时重定向到 /404/，不应进 sitemap
-				if (
-					pathname === "/dynamic/comments/" &&
-					(dynamicConfig.showComment === false ||
-						!commentConfig.type ||
-						commentConfig.type === "none")
-				) {
-					return false;
-				}
-				if (pathname === "/sponsor/" && !siteConfig.pages.sponsor) {
-					return false;
-				}
-				return true;
-			},
-		}),
-		hideEncryptedFromSitemap(),
+		themeSitemap(
+			fileURLToPath(new URL("./src/content/posts", import.meta.url)),
+			basePath,
+		),
+		legacyGalleryGuard(),
 		mdx(),
 	],
-	markdown: {
-		processor: unified({
-			remarkPlugins: [
-				remarkPackageManagers,
-				remarkCodeGroup,
-				...(siteConfig.post.rehypeCallouts.enablePythonMarkdownAdmonitions !==
-				false
-					? [remarkAdmonitionToBlockquoteCallout]
-					: []),
-				remarkMath,
-				remarkReadingTime,
-				remarkWikiLink,
-				remarkImageGrid,
-				remarkExcerpt,
-				remarkDirective,
-				remarkSectionize,
-				parseDirectiveNode,
-				remarkMermaid,
-				[remarkPlantuml, plantumlConfig],
-			],
-			rehypePlugins: [
-				rehypeKatex,
-				[rehypeCallouts, { theme: siteConfig.post.rehypeCallouts.theme }],
-				rehypeSlug,
-				[rehypeCodeGroup, { assets: "none", labelResolver: fullEmojiResolver }],
-				[rehypeMermaid, mermaidConfig],
-				rehypePlantuml,
-				rehypeDiagramPanZoom,
-				rehypeFigure,
-				[
-					rehypeImageReferrerPolicy,
-					{ domains: siteConfig.imageOptimization?.noReferrerDomains || [] },
-				],
-				[rehypeExternalLinks, { siteUrl: siteConfig.site_url }],
-				[rehypeEmailProtection, { method: "base64" }], // 邮箱保护插件，支持 'base64' 或 'rot13'
-				[
-					rehypeComponents,
-					{
-						components: {
-							github: GithubCardComponent,
-						},
-					},
-				],
-				[
-					rehypeAutolinkHeadings,
-					{
-						behavior: "append",
-						properties: {
-							className: ["anchor"],
-						},
-						content: {
-							type: "element",
-							tagName: "span",
-							properties: {
-								className: ["anchor-icon"],
-								"data-pagefind-ignore": true,
-							},
-							children: [
-								{
-									type: "text",
-									value: "#",
-								},
-							],
-						},
-					},
-				],
-			],
-		}),
-	},
+	markdown: themeMarkdown(),
 	vite: {
 		plugins: [tailwindcss()],
 		server: {

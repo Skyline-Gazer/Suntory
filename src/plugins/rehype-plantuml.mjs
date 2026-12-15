@@ -1,39 +1,19 @@
-import { h } from "hastscript";
 import { visit } from "unist-util-visit";
-import plantumlThemeScript from "./plantuml-theme-switch.js?raw";
-import {
-	DIAGRAM_CONTAINER,
-	DIAGRAM_WRAPPER,
-	PLANTUML_CONTAINER,
-	PLANTUML_IMAGE,
-	PLANTUML_WRAPPER,
-} from "./utils/diagramConstants.js";
-import { extractText } from "./utils/extractText.js";
+import { isRemotePlantUMLUrl } from "./plantuml-encoder.js";
 
 /**
- * 生成当前 HAST 节点的随机 id，避免同一页多个图表冲突。
+ * rehype 插件：在 L5 阶段强制 fail-closed 边界。
  *
- * @returns {string}
- */
-function generateId() {
-	const rand = Math.random().toString(36).slice(2, 8);
-	return `plantuml-${rand}`;
-}
-
-/** 已注入客户端脚本的 tree 集合，用于避免同一 tree 多次注入 */
-const scriptInjectedTrees = new WeakSet();
-
-/**
- * rehype 插件：把 `div.plantuml-container`（由 remark-plantuml 标记）改写为
- * 可交互的 `.plantuml-diagram-container`，并在每棵 tree 末尾注入一次客户端
- * 渲染脚本，负责主题切换、加载失败降级与缩放/全屏控制。
+ * 当 PlantUML 默认关闭时，树中不会存在 `div.plantuml-container` 节点，
+ * 本插件保持空操作且不注入任何客户端脚本（零 `plantuml-theme-switch.js` 输出）。
+ * 若检测到残留或手工构造的 `div.plantuml-container`：
+ * - 含外部远程 URL 时抛出 `PLANTUML_EXTERNAL_SERVICE_FORBIDDEN`
+ * - 其余情况抛出 `PLANTUML_LOCAL_RENDERER_UNAVAILABLE`
  *
  * @returns {(tree: import('hast').Root) => void} rehype transformer
  */
 export function rehypePlantuml() {
 	return (tree) => {
-		let foundAny = false;
-
 		visit(tree, "element", (node) => {
 			if (node.tagName !== "div" || !node.properties) {
 				return;
@@ -55,56 +35,21 @@ export function rehypePlantuml() {
 			const darkSrc =
 				node.properties["data-plantuml-dark"] ||
 				node.properties.dataPlantumlDark ||
-				lightSrc;
-			let altText =
-				node.properties["data-plantuml-alt"] ||
-				node.properties.dataPlantumlAlt ||
 				"";
-			if (!altText) {
-				altText = extractText(node).trim().slice(0, 200);
+
+			if (isRemotePlantUMLUrl(lightSrc) || isRemotePlantUMLUrl(darkSrc)) {
+				const err = new Error(
+					"PLANTUML_EXTERNAL_SERVICE_FORBIDDEN: External PlantUML rendering service is forbidden.",
+				);
+				err.code = "PLANTUML_EXTERNAL_SERVICE_FORBIDDEN";
+				throw err;
 			}
 
-			if (!lightSrc) {
-				return;
-			}
-
-			const diagramId = generateId();
-
-			const img = h("img", {
-				class: PLANTUML_IMAGE,
-				alt: altText || "PlantUML diagram",
-				src: lightSrc,
-				"data-light-src": lightSrc,
-				"data-dark-src": darkSrc,
-				loading: "lazy",
-				decoding: "async",
-			});
-
-			const wrapper = h(
-				"div",
-				{
-					class: `${DIAGRAM_WRAPPER} ${PLANTUML_WRAPPER}`,
-					id: diagramId,
-				},
-				[img],
+			const err = new Error(
+				"PLANTUML_LOCAL_RENDERER_UNAVAILABLE: Local PlantUML renderer is unavailable in L5 (OD-REM-05 Option A).",
 			);
-
-			node.properties = {
-				class: `${DIAGRAM_CONTAINER} ${PLANTUML_CONTAINER}`,
-			};
-			node.children = [wrapper];
-
-			foundAny = true;
+			err.code = "PLANTUML_LOCAL_RENDERER_UNAVAILABLE";
+			throw err;
 		});
-
-		if (foundAny && !scriptInjectedTrees.has(tree)) {
-			scriptInjectedTrees.add(tree);
-			const script = h(
-				"script",
-				{ type: "text/javascript" },
-				plantumlThemeScript,
-			);
-			tree.children = [...(tree.children || []), script];
-		}
 	};
 }

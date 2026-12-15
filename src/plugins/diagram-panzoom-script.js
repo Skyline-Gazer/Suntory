@@ -16,6 +16,7 @@
 	const MAX_SCALE = 5;
 	const SCALE_STEP = 1.2;
 	const overlays = new Set();
+	const containerControllers = new WeakMap();
 
 	/** 根据当前主题选择可见的 SVG/img 目标 */
 	function selectTarget(container) {
@@ -29,6 +30,10 @@
 	function initInteraction(container) {
 		if (container.dataset.pzInit === "true") return;
 		container.dataset.pzInit = "true";
+
+		const abortController = new AbortController();
+		containerControllers.set(container, abortController);
+		const { signal } = abortController;
 
 		// 收集所有可操作的目标元素（Mermaid 有 light+dark 两个 SVG）
 		var targets = Array.from(
@@ -91,11 +96,15 @@
 			el.className = "diagram-ctrl-btn";
 			el.textContent = b[0];
 			el.title = b[1];
-			el.addEventListener("click", (e) => {
-				e.preventDefault();
-				e.stopPropagation();
-				b[2]();
-			});
+			el.addEventListener(
+				"click",
+				(e) => {
+					e.preventDefault();
+					e.stopPropagation();
+					b[2]();
+				},
+				{ signal },
+			);
 			controls.appendChild(el);
 		});
 		container.appendChild(controls);
@@ -106,39 +115,51 @@
 		let sy = 0;
 		let stx = 0;
 		let sty = 0;
-		container.addEventListener("pointerdown", (e) => {
-			if (e.pointerType === "touch") return;
-			if (e.button !== 0) return;
-			if (e.target.closest(".diagram-controls")) return;
-			dragging = true;
-			sx = e.clientX;
-			sy = e.clientY;
-			stx = state.tx;
-			sty = state.ty;
-			container.setPointerCapture?.(e.pointerId);
-			container.style.cursor = "grabbing";
-		});
-		container.addEventListener("pointermove", (e) => {
-			if (!dragging) return;
-			state.tx = stx + (e.clientX - sx);
-			state.ty = sty + (e.clientY - sy);
-			apply();
-		});
+		container.addEventListener(
+			"pointerdown",
+			(e) => {
+				if (e.pointerType === "touch") return;
+				if (e.button !== 0) return;
+				if (e.target.closest(".diagram-controls")) return;
+				dragging = true;
+				sx = e.clientX;
+				sy = e.clientY;
+				stx = state.tx;
+				sty = state.ty;
+				container.setPointerCapture?.(e.pointerId);
+				container.style.cursor = "grabbing";
+			},
+			{ signal },
+		);
+		container.addEventListener(
+			"pointermove",
+			(e) => {
+				if (!dragging) return;
+				state.tx = stx + (e.clientX - sx);
+				state.ty = sty + (e.clientY - sy);
+				apply();
+			},
+			{ signal },
+		);
 		const endDrag = (e) => {
 			if (!dragging) return;
 			dragging = false;
 			container.releasePointerCapture?.(e.pointerId);
 			container.style.cursor = "";
 		};
-		container.addEventListener("pointerup", endDrag);
-		container.addEventListener("pointercancel", endDrag);
+		container.addEventListener("pointerup", endDrag, { signal });
+		container.addEventListener("pointercancel", endDrag, { signal });
 
 		// 双击
-		container.addEventListener("dblclick", (e) => {
-			if (e.target.closest(".diagram-controls")) return;
-			if (state.scale !== 1) reset();
-			else zoomBy(SCALE_STEP * SCALE_STEP, e.clientX, e.clientY);
-		});
+		container.addEventListener(
+			"dblclick",
+			(e) => {
+				if (e.target.closest(".diagram-controls")) return;
+				if (state.scale !== 1) reset();
+				else zoomBy(SCALE_STEP * SCALE_STEP, e.clientX, e.clientY);
+			},
+			{ signal },
+		);
 
 		apply();
 	}
@@ -335,6 +356,7 @@
 
 	// 暴露 re-init 入口，供 PlantUML 重试等场景调用
 	window._diagramPanZoomReinit = (container) => {
+		containerControllers.get(container)?.abort();
 		// 清理旧的控制栏，避免重复（类名与 utils/diagramConstants.js 保持同步）
 		const oldControls = container.querySelector(".diagram-controls");
 		if (oldControls) oldControls.remove();
@@ -346,10 +368,6 @@
 	document.addEventListener("astro:page-load", () => {
 		closeAll();
 		initAll();
-	});
-	// 加密文章解密后，内容注入 DOM，需要重新初始化 pan-zoom
-	document.addEventListener("password:decrypted", () => {
-		setTimeout(initAll, 100);
 	});
 	if (document.readyState === "loading") {
 		document.addEventListener("DOMContentLoaded", initAll, { once: true });

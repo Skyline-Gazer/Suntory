@@ -22,7 +22,6 @@ interface Props {
 	description: string;
 	draft: boolean;
 	pinned?: boolean;
-	password?: boolean;
 	style: string;
 	loading?: "lazy" | "eager";
 }
@@ -31,12 +30,12 @@ const {
 	title,
 	url,
 	published,
+	updated,
 	tags,
 	category,
 	image,
 	description,
 	pinned,
-	password,
 	style,
 	loading = "lazy",
 } = Astro.props;
@@ -133,26 +132,18 @@ const minutes = remarkPluginFrontmatter.minutes;
     >
       {title}
 
-      {
-        password && (
-          <Icon
-            name="material-symbols:lock-outline"
-            class="inline text-2xl align-middle -translate-y-px"
-          />
-        )
-      }
     </a>
 
     <!-- metadata -->
     <PostMetadata
       published={published}
+      updated={updated}
       tags={tags}
       showPublished={metaShowPublished}
       showCategory={showCategory}
       showTags={showTagsInMeta}
       maxTags={metaTagCount > 0 ? metaTagCount : undefined}
       showNoTags={true}
-      hideUpdateDate={true}
       category={category || undefined}
       pinned={pinned}
       words={words}

@@ -11,11 +11,11 @@
 ```bash
 git clone <你的 fork 或本仓库>
 cd Suntory
-pnpm install        # preinstall 强制 pnpm；依赖必须走 npm 官方源
+pnpm install        # 使用 pnpm（packageManager 锁定）；依赖必须走 npm 官方源
 pnpm dev            # localhost:4321
 ```
 
-要求：pnpm 12.23.0（`packageManager` 锁定）、Node.js ≥ 22.23.4。
+要求：pnpm 12.23.0（`packageManager` 锁定）、Node.js 24.x（最低 24.0.0）。
 
 ## 验证清单
 

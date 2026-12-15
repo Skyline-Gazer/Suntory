@@ -7,7 +7,7 @@
 | 技能 | 用途 |
 | --- | --- |
 | [`feature-config`](feature-config/SKILL.md) | 新增或调整功能开关（`src/config/` 全流程） |
-| [`content-authoring`](content-authoring/SKILL.md) | 写文章 / 动态 / 项目卡片，含加密与系列 |
+| [`content-authoring`](content-authoring/SKILL.md) | 写文章 / 动态 / 项目卡片，含旧字段迁移与系列 |
 | [`search-tuning`](search-tuning/SKILL.md) | 调整 Pagefind 搜索行为与索引排除 |
 | [`comment-setup`](comment-setup/SKILL.md) | 选择并接入评论系统 |
 | [`deploy-check`](deploy-check/SKILL.md) | 部署前核对构建链与目标平台配置 |

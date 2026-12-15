@@ -1,0 +1,57 @@
+# WP-L5-I4E predicate 1 — default-locale publisher matrix (round 3)
+# probe: node --import tsx .scratch/i4e-predicate1-matrix.mjs <worktree>
+# baseline_sha: 352e4388e5ee061baf090021f2416002f0d04023
+# candidate_sha: 23629b83bb4455ab276a24d02bf058f7756103dd
+# S2 byte_match: baseline and candidate sha256 for posts/hello/photo.png both 2ca17bde904793577abfe8f72f313a419e6a6e2012237e615ba70ce5af26c8be
+
+===== BASELINE 352e4388e =====
+worktree=/home/ian/orca/workspaces/Suntory/logperch/.scratch/i4e-red-352e
+--- S1 defaultLocale=en ---
+note=non-default locale post only; no default-locale attachment output expected
+status=OK published=["posts/hello/photo.png"]
+deduplicated=[]
+expected_default_locale_output=NONE
+--- S2 defaultLocale=en ---
+status=OK published=["posts/hello/photo.png"]
+deduplicated=[]
+expected_default_locale_output dest=posts/hello/photo.png sha256=2ca17bde904793577abfe8f72f313a419e6a6e2012237e615ba70ce5af26c8be
+--- S3 defaultLocale=en ---
+note=default-locale file is the en bundle (EN bytes)
+status=THREW message=[ATTACHMENT_COLLISION] destination=posts/hello/photo.png ids=en/hello,zh-cn/hello sources=/home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/i4e-p1-Y5hYCj/root-rMD0N5/src/content/posts/hello-en/photo.png, /home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/i4e-p1-Y5hYCj/root-rMD0N5/src/content/posts/hello/photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)
+expected_default_locale_output dest=posts/hello/photo.png sha256=UNAVAILABLE
+--- S4 defaultLocale=en ---
+note=non-default locale nested attachment; no default-locale output expected
+status=OK published=["posts/hello/img/deep/photo.png"]
+deduplicated=[]
+expected_default_locale_output=NONE
+--- S5 defaultLocale=zh-CN ---
+note=configured default zh-CN; default-locale file is zh-CN bundle (ZH-DEFAULT bytes)
+status=THREW message=[ATTACHMENT_COLLISION] destination=posts/hello/photo.png ids=en/hello,zh-cn/hello sources=/home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/i4e-p1-Y5hYCj/root-rx64dk/src/content/posts/hello-en/photo.png, /home/ian/orca/workspaces/Suntory/logperch/.scratch/tmp/i4e-p1-Y5hYCj/root-rx64dk/src/content/posts/hello/photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)
+expected_default_locale_output dest=posts/hello/photo.png sha256=UNAVAILABLE
+
+===== CANDIDATE =====
+worktree=/home/ian/orca/workspaces/Suntory/logperch
+--- S1 defaultLocale=en ---
+note=non-default locale post only; no default-locale attachment output expected
+status=OK published=["zh-cn/posts/hello/photo.png"]
+deduplicated=[]
+expected_default_locale_output=NONE
+--- S2 defaultLocale=en ---
+status=OK published=["posts/hello/photo.png"]
+deduplicated=[]
+expected_default_locale_output dest=posts/hello/photo.png sha256=2ca17bde904793577abfe8f72f313a419e6a6e2012237e615ba70ce5af26c8be
+--- S3 defaultLocale=en ---
+note=default-locale file is the en bundle (EN bytes)
+status=OK published=["posts/hello/photo.png","zh-cn/posts/hello/photo.png"]
+deduplicated=[]
+expected_default_locale_output dest=posts/hello/photo.png sha256=69374b09b1681162ba2d6bba92d6a167ea5ca5921eb172eb173e999e3be5d8ba
+--- S4 defaultLocale=en ---
+note=non-default locale nested attachment; no default-locale output expected
+status=OK published=["zh-cn/posts/hello/img/deep/photo.png"]
+deduplicated=[]
+expected_default_locale_output=NONE
+--- S5 defaultLocale=zh-CN ---
+note=configured default zh-CN; default-locale file is zh-CN bundle (ZH-DEFAULT bytes)
+status=OK published=["en/posts/hello/photo.png","posts/hello/photo.png"]
+deduplicated=[]
+expected_default_locale_output dest=posts/hello/photo.png sha256=c44097cba9d5a5b5d71027c70007471b16cb97e897e6f7970ec8942124002047

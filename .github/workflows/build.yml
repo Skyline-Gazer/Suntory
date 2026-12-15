@@ -2,9 +2,9 @@ name: Build and Check
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, dev ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, dev ]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -17,7 +17,7 @@ jobs:
   check:
     strategy:
       matrix:
-        node: [ 22, 24 ]
+        node: [ 24 ]
     runs-on: ubuntu-latest
     name: Astro Check for Node.js ${{ matrix.node }}
     steps:
@@ -40,14 +40,19 @@ jobs:
       - name: Run Astro Check
         run: pnpm astro check
 
+      - name: Run standalone type-check
+        run: pnpm type-check
+
       - name: Check documentation links
-        if: matrix.node == 22
         run: pnpm check:links
+
+      - name: Run security regression tests
+        run: pnpm test:security
 
   build:
     strategy:
       matrix:
-        node: [ 22, 24 ]
+        node: [ 24 ]
     runs-on: ubuntu-latest
     name: Astro Build for Node.js ${{ matrix.node }} # Corrected job name
     steps:
@@ -58,6 +63,11 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Record checked-out revision and tree
+        run: git log -1 --format='commit=%H parents=%P tree=%T'
 
       - name: Setup pnpm
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
@@ -67,13 +77,246 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run Astro Build
-        run: pnpm astro build
+      - name: Restore dual Astro caches (ICR-OD-08=C)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          # Astro 7 native caches: the Content Layer data store
+          # (node_modules/.astro/) and generated types/sync metadata (.astro/).
+          # Restoring either must NEVER skip a build by itself — the
+          # content-hash pre-check below decides skip vs rebuild.
+          path: |
+            node_modules/.astro/
+            .astro/
+          key: astro-cache-${{ runner.os }}-${{ matrix.node }}-${{ github.sha }}
+          restore-keys: |
+            astro-cache-${{ runner.os }}-${{ matrix.node }}-
 
-      - name: Install Chromium for code group tests
-        if: matrix.node == 22
+      - name: Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)
+        id: fingerprint
+        run: |
+          node --import tsx -e "
+            import { buildFingerprint, compareAgainstManifest } from './scripts/lib/build-fingerprint.ts';
+            import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+            const prior = existsSync('build-manifest.json')
+              ? JSON.parse(readFileSync('build-manifest.json', 'utf8'))
+              : null;
+            const fingerprint = buildFingerprint({
+              root: process.cwd(),
+              toolchain: { node: process.version, astro: JSON.parse(readFileSync('./node_modules/astro/package.json', 'utf8')).version },
+              buildFlags: { BASE_URL: process.env.BASE_URL ?? '/' },
+              relevantEnv: { BASE_URL: process.env.BASE_URL ?? '/' },
+              buildInstant: process.env.SUNTORY_BUILD_INSTANT ?? 'unset',
+              // Complete-input coverage (review finding, PR #117): shipped
+              // application source (pages, layouts, components, styles,
+              // plugins, utils) affects rendered output and must invalidate
+              // the fingerprint, not just content + integration source.
+              appSourceDirs: ['src'],
+            });
+            const decision = compareAgainstManifest(fingerprint, prior);
+            console.log('fingerprint:', fingerprint.hash.slice(0, 16), decision.action, decision.reason);
+            writeFileSync('fingerprint.json', fingerprint.evidence);
+            // Publish the REAL comparison decision (Sourcery/Devin review
+            // findings, PR #117): a successful pre-check that computed
+            // `rebuild` must never advertise skip-eligibility.
+            console.log('decision=' + (decision.action === 'skip' ? 'skip-eligible' : 'rebuild'));
+            // Export the instant the fingerprint actually hashed (Sourcery
+            // review finding, PR #117): when SUNTORY_BUILD_INSTANT is unset
+            // the fingerprint hashes the constant 'unset' while the build
+            // renders wall-clock stamps — two runs of one commit then share
+            // a hash despite differing rendered timestamps, so a skip could
+            // reuse output whose feed stamps differ. The consumer that skips
+            // must export this value and pass it as SUNTORY_BUILD_INSTANT to
+            // the build it skips, making the hashed instant the rendered one.
+            console.log('effective_build_instant=' + (process.env.SUNTORY_BUILD_INSTANT ?? 'unset'));
+          " 2>&1 | {
+            while IFS= read -r line; do
+              case "$line" in
+                decision=*|effective_build_instant=*) echo "$line" >> "$GITHUB_OUTPUT" ;;
+                *) echo "$line" ;;
+              esac
+            done
+          } || {
+            echo "::warning::content-hash pre-check failed closed; forcing full native build (Option A)"
+            echo "decision=rebuild" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+
+      # The pre-check records skip-eligibility but CI always runs the full
+      # native static build (Option A) on PR heads: correctness first, the
+      # dual cache still shortens it. A deployment pipeline may consume the
+      # decision to skip when fingerprint + manifest match (OUT-0425) — and
+      # when it does, it must forward `steps.fingerprint.outputs
+      # .effective_build_instant` as SUNTORY_BUILD_INSTANT to the build it
+      # skips (see the pre-check step), so the hashed instant is the
+      # rendered one.
+      - name: Run Production Build
+        env:
+          BASE_URL: /
+        run: |
+          rm -rf -- dist
+          start=$(date +%s%3N)
+          pnpm build
+          end=$(date +%s%3N)
+          echo "{\"scale300BuildWallMs\": $((end - start))}" > build-manifest.json
+          echo "build wall-clock: $((end - start)) ms"
+
+      - name: Check built feed identities, publication surfaces and private rejection
+        run: node --import tsx --test scripts/content-identity.test.mjs scripts/r8-*.test.mjs
+
+      - name: WP-L5-I4A scheduled discovery and schema (post-build dist)
+        run: pnpm test:wp-l5-i4a-schema && pnpm test:wp-l5-i4b && pnpm test:scheduled-discovery && pnpm test:wp-l5-ml1
+
+      - name: Test multilingual feeds and sitemap from the packed theme
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: bash scripts/r8-packed-test.sh
+
+      - name: Install Chromium for Playwright E2E tests
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Test code groups in the production build
-        if: matrix.node == 22
-        run: pnpm test:code-groups
+      - name: Run Playwright E2E, a11y, and disabled-burden suite
+        run: pnpm exec playwright test
+
+      - name: WP-L5-R12 noindex amendment conformance (outcomes 3–6)
+        run: pnpm exec playwright test --grep "WP-L5-R12 noindex amendment"
+
+      - name: Check R8 pagination and taxonomy visibility
+        run: pnpm exec playwright test -c scripts/r8-playwright.config.mjs
+
+      - name: Run frozen package checks when applicable
+        env:
+          L5_BASELINE: 4b9519372c18311b7a09ed38feff980aeff5d714
+          TMPDIR: ${{ runner.temp }}
+        shell: bash
+        run: |
+          git cat-file -e "${L5_BASELINE}^{commit}"
+
+          run_package_tests() {
+            local package="$1" test_file="$2"
+            shift 2
+            if [[ ! -f "$test_file" ]]; then
+              if git diff --quiet "$L5_BASELINE" HEAD -- "$@"; then
+                echo "$package: NOT APPLICABLE; package implementation is absent"
+                return 0
+              fi
+              echo "::error::$package changed the product tree but $test_file is missing"
+              return 1
+            fi
+            echo "+ node --import tsx --test $test_file"
+            node --import tsx --test "$test_file"
+          }
+
+          run_package_tests WP-02 scripts/plantuml-boundary.test.mjs \
+            src/config/plantumlConfig.ts src/plugins/remark-plantuml.js src/plugins/rehype-plantuml.mjs
+          run_package_tests WP-03 scripts/config-defaults.test.mjs \
+            src/config/announcementConfig.ts src/config/backgroundWallpaper.ts src/config/booknavConfig.ts \
+            src/config/sponsorConfig.ts src/config/commentConfig.ts src/config/analyticsConfig.ts \
+            src/config/friendsConfig.ts src/config/coverImageConfig.ts
+          run_package_tests WP-04 scripts/base-path.test.mjs \
+            scripts/site-root.ts scripts/run-pagefind.ts src/pages/robots.txt.ts src/utils/url-utils.ts
+          run_package_tests WP-10 scripts/quarantine-safety.test.mjs \
+            scripts/quarantine-bad-posts.mjs src/content.config.ts src/utils/crypto-utils.ts \
+            src/components/features/EncryptedPost.astro src/components/features/EncryptedContent.astro
+          run_package_tests WP-L5-R7 scripts/llms-exports.test.mjs \
+            src/utils/llms-exports.ts src/pages/llms.txt.ts src/pages/llms-full.txt.ts \
+            'src/pages/[locale]/llms.txt.ts' 'src/pages/[locale]/llms-full.txt.ts' 'src/pages/posts/[...slug].md.ts'
+          run_package_tests WP-11A scripts/config-schema.test.mjs \
+            src/integration/config-schema.ts src/integration/index.ts src/integration/public-projection.ts \
+            scripts/lib/content-identity.ts scripts/lib/attachment-containment.ts
+          run_package_tests WP-11C-PUBLISH scripts/attachment-containment.test.mjs \
+            src/integration/attachment-publisher.ts
+          run_package_tests WP-L5-I4E scripts/wp-l5-i4e-attachment-locale.test.mjs \
+            src/integration/attachment-publisher.ts src/lib/attachment-containment.ts
+          run_package_tests WP-11B scripts/router-budget.test.mjs \
+            scripts/router-budget.test.mjs astro.config.mjs src/styles/transition.css
+          run_package_tests WP-11C scripts/build-fingerprint.test.mjs \
+            scripts/lib/build-fingerprint.ts
+          run_package_tests WP-11C-PERF scripts/perf-budget-gate.test.mjs \
+            scripts/perf-budget-gate.mjs
+          run_package_tests WP-L5-R9-BOUNDARY scripts/package-boundary.test.mjs \
+            package.json pnpm-lock.yaml scripts/check-package-boundary.mjs \
+            scripts/build-theme-package.mjs bin/cli.mjs index.mjs index.d.ts
+          run_package_tests WP-L5-R9-PUBLISH scripts/content-publication-consistency.test.mjs \
+            src/integration/attachment-publisher.ts src/lib/attachment-containment.ts \
+            src/integration/theme-sitemap.mjs src/lib/content-loader.ts
+          run_package_tests WP-L5-R9-DIAG scripts/content-identity.test.mjs \
+            scripts/lib/content-identity.ts src/lib/content-identity.ts
+          run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \
+            package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \
+            scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/
+
+          if [[ -f scripts/base-path.test.mjs ]]; then
+            echo "+ BASE_URL=/blog/ pnpm build"
+            rm -rf -- dist
+            BASE_URL=/blog/ pnpm build
+            BASE_URL=/blog/ node --test scripts/r8-publication.test.mjs
+          else
+            echo "WP-04 subpath build: NOT APPLICABLE; package implementation is absent"
+          fi
+
+          # Performance_Budget = B gate: rebuild the root-path dist (the
+          # subpath build above replaced it), then evaluate every frozen
+          # ceiling. Runs in --telemetry mode while the registered baseline
+          # debts (critical CSS, post HTML size — see
+          # docs/performance-baseline.md "Registered baseline debt") remain
+          # open: the verdict counts stay visible in CI without blocking
+          # every dev PR. Enforcement (exit 1) switches on by removing the
+          # flag once the debts close; --strict-determinism additionally
+          # makes the determinism rows hard failures.
+          #
+          # Metric honesty (Sourcery review finding, PR #117): the measured
+          # wall clock is this repo's 16-post demo build, not a scale-300
+          # fixture, so it is recorded as demoBuildWallMs (a proxy metric)
+          # alongside the scale300BuildWallMs key the gate reads — the gate
+          # keeps evaluating the proxy until a scale-300 fixture lands in CI.
+          # Determinism/clock-leak counts are measured per-run: two builds of
+          # the same tree are diffed (page bytes must be identical) and the
+          # RSS lastBuildDate clock leak is counted from the shipped feeds.
+          echo "+ BASE_URL=/ pnpm build (root-path dist for the budget gate)"
+          rm -rf -- dist
+          gate_start=$(date +%s%3N)
+          BASE_URL=/ pnpm build
+          gate_end=$(date +%s%3N)
+          echo "determinism probe: rebuilding the same tree"
+          cp -r dist dist-determinism-probe
+          rm -rf -- dist
+          BASE_URL=/ pnpm build
+          probe_end=$(date +%s%3N)          # Per-file diff over "sha256  ./relative-path" lines: both sides run
+          # find from inside their own tree, so paths are directly comparable
+          # (a comm over the two raw listings would compare `./x` against
+          # `dist/x` and report every file as a diff). LC_ALL=C keeps the
+          # collation byte-order, which diff requires. Exit-code honesty
+          # (Devin review finding, PR #117): the workflow shell runs with
+          # `-e -o pipefail`, where `diff` exits 1 on differences and `grep`
+          # exits 1 on zero matches — both are *expected* outcomes here, not
+          # errors. awk counts without ever exiting nonzero, and the diff
+          # status is captured explicitly: 1 = differences counted, anything
+          # >1 (unreadable tree, xargs failure) aborts the step for real.
+          diff_status=0
+          determinism_diffs=$(diff \
+            <(cd dist-determinism-probe && find . -name "*.html" -type f | LC_ALL=C sort | xargs sha256sum) \
+            <(cd dist && find . -name "*.html" -type f | LC_ALL=C sort | xargs sha256sum) \
+            | awk '/^</{ n += 1 } END { print n + 0 }') || diff_status=$?
+          if [ "$diff_status" -gt 1 ]; then
+            echo "determinism inventory failed (diff exit $diff_status)"; exit 1
+          fi
+          clock_leaks=$(grep -l "lastBuildDate" dist/rss.xml 2>/dev/null | wc -l)
+          rm -rf dist-determinism-probe
+          # scale300BuildWallMs proxy: ONE demo build (gate_end - gate_start),
+          # not the probe span — gate_start→probe_end covers TWO builds (the
+          # root-path build plus the determinism probe's rebuild), which
+          # double-counted the wall clock and failed the 30 s ceiling on an
+          # 18 s build (CI run 48138889698: 37172 ms reported). The probe
+          # rebuild's own duration is recorded separately as
+          # determinismProbeWallMs for the baseline record.
+          printf '{"scale300BuildWallMs": %s, "demoBuildWallMs": %s, "determinismProbeWallMs": %s, "fixtureScale": 16, "determinismDiffCount": %s, "clockLeakCount": %s, "runnerClass": "%s", "toolchain": {"node": "%s"}}\n' \
+            "$((gate_end - gate_start))" "$((gate_end - gate_start))" "$((probe_end - gate_end))" "$determinism_diffs" "$clock_leaks" \
+            "${{ runner.os }}-ubuntu-latest" "$(node --version)" > budget-manifest.json
+          node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry
+
+      - name: Compare R8 feeds and sitemap across consecutive root builds
+        run: |
+          prior=$(mktemp -d)
+          (cd dist && cp --parents *.xml */*.xml "$prior/")
+          BASE_URL=/ pnpm build
+          R8_COMPARE="$prior" node --test scripts/r8-publication.test.mjs

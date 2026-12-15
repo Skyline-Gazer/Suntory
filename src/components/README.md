@@ -106,8 +106,6 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `MusicManager.astro` - 全局音乐播放管理器（单例，管理唯一 audio 元素和播放状态，通过 CustomEvent 同步所有 MusicPlayer 视图实例）
 
 **功能组件**
-- `EncryptedContent.astro` - 加密内容组件
-- `EncryptedPost.astro` - 加密文章组件
 - `FloatingLyrics.astro` - 底部居中悬浮歌词
 - `Live2DWidget.astro` - Live2D 看板娘组件
 - `MusicPlayer.astro` - 音乐播放器 UI 视图控制器（纯 UI，委托 MusicManager 进行播放控制）

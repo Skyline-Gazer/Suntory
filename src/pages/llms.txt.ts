@@ -1,13 +1,17 @@
+// @ts-expect-error Virtual module injected by suntoryTheme at config time.
+import projection from "suntory-theme:public";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { getSortedPosts } from "@utils/content-utils";
-import { url } from "@utils/url-utils";
+import { getExportPosts } from "@utils/llms-exports";
+import { getPostUrl, url } from "@utils/url-utils";
 import type { APIRoute } from "astro";
 import { siteConfig } from "@/config";
+import type { PublicProjection } from "@/integration/public-projection";
+import { canonicalPostLocale } from "@/utils/content-utils";
+
+const { locales } = projection as PublicProjection;
 
 export const prerender = true;
-
-const RECENT_POSTS_COUNT = 20;
 
 type KeyPage = {
 	labelKey: I18nKey;
@@ -34,22 +38,10 @@ const KEY_PAGES: KeyPage[] = [
 		pageKey: "guestbook",
 	},
 	{
-		labelKey: I18nKey.dynamic,
-		path: "/dynamic/",
-		descKey: I18nKey.dynamicDescription,
-		pageKey: "dynamic",
-	},
-	{
 		labelKey: I18nKey.projects,
 		path: "/projects/",
 		descKey: I18nKey.projectsDescription,
 		pageKey: "projects",
-	},
-	{
-		labelKey: I18nKey.gallery,
-		path: "/gallery/",
-		descKey: I18nKey.galleryDescription,
-		pageKey: "gallery",
 	},
 	{
 		labelKey: I18nKey.booknav,
@@ -89,15 +81,14 @@ const KEY_PAGES: KeyPage[] = [
 	},
 ];
 
-export const GET: APIRoute = async ({ site }) => {
+export const GET: APIRoute = async ({ site, params }) => {
 	const base = site ?? new URL(siteConfig.site_url);
 	const abs = (path: string) => new URL(url(path), base).href;
 
 	const enabledPages = KEY_PAGES.filter(
 		(pageEntry) => !pageEntry.pageKey || siteConfig.pages[pageEntry.pageKey],
 	);
-	const posts = await getSortedPosts();
-	const recentPosts = posts.slice(0, RECENT_POSTS_COUNT);
+	const posts = await getExportPosts(params.locale);
 
 	const lines: string[] = [
 		`# ${siteConfig.title}`,
@@ -114,9 +105,11 @@ export const GET: APIRoute = async ({ site }) => {
 		);
 	}
 	lines.push("", "## Recent Posts");
-	for (const post of recentPosts) {
-		const link = abs(url(`/posts/${post.id}/`));
-		const desc = post.data.password ? "" : post.data.description || "";
+	for (const post of posts) {
+		const postLocale = canonicalPostLocale(post, locales.default);
+		const link = new URL(getPostUrl(post.id, postLocale, locales.default), base)
+			.href;
+		const desc = post.data.description || "";
 		lines.push(
 			desc
 				? `- [${post.data.title}](${link}): ${desc}`
