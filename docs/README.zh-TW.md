@@ -6,7 +6,7 @@
 # Firefly
 > 一款清新美觀的 Astro 靜態博客主題模板
 > 
-> ![Node.js >= 22](https://img.shields.io/badge/node.js-%3E%3D22-brightgreen) 
+> ![Node.js 24.x](https://img.shields.io/badge/node.js-24.x-brightgreen)
 ![pnpm >= 11](https://img.shields.io/badge/pnpm-%3E%3D9-blue)
 ![Astro](https://img.shields.io/badge/Astro-7-orange)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-blue)
@@ -97,7 +97,7 @@
 
 ### 環境要求
 
-- Node.js ≥ 22
+- Node.js 24.x (最低 24.0.0)
 - pnpm ≥ 11
 
 ### 本地開發部署

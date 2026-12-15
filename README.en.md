@@ -13,7 +13,7 @@ Suntory is the single product baseline of this repository: Firefly 6.17.0 (upstr
 1. `968208c` — GitHub Pages deploy workflow restricted to the upstream repository;
 2. `1f57a0d` — unlicensed third-party model/audio assets pruned (`public/pio/models`, `public/assets/music`).
 
-Stack: Astro 7 + Svelte 5 + Tailwind CSS 4 + TypeScript 6; Biome for formatting and linting; pnpm 12.23.0 (pinned via `packageManager`), Node.js ≥ 22.23.4 (pinned via `engines`).
+Stack: Astro 7 + Svelte 5 + Tailwind CSS 4 + TypeScript 6; Biome for formatting and linting; pnpm 12.23.0 (pinned via `packageManager`), Node.js 24.x only (minimum 24.0.0).
 
 ## Features
 
