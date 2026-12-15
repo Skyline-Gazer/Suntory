@@ -194,3 +194,14 @@ Remote auditability spot-check (no local worktree; fetch objects first):
 git fetch https://github.com/Skyline-Gazer/Suntory.git audit-and-analysis rea=refs/heads/audit/rea-2026-12 dev=refs/heads/dev
 git cat-file -e 1fd95159a843aecc544b3715a3eebe79f57b01ca:docs/audit/retrospective-2026-12/wp-01/attempt-02/inventories/wp-inventory.tsv
 ```
+
+## Historical engineering case studies (2026-12-15)
+
+These two historical case studies are archived byte-for-byte from product commit `52d75df72b30ea04a72b200195cbe7845337b0b8`. They are retrospective analysis, not current product requirements, active rules, gate evidence or implementation authorization. No historical verdict is changed.
+
+| Archived document | Source at frozen product commit | Original Git blob |
+| --- | --- | --- |
+| [multica-host-resource-and-dependency-lifecycle.md](case-studies/multica-host-resource-and-dependency-lifecycle.md) | [52d75df72b30ea04a72b200195cbe7845337b0b8:case-studies/multica-host-resource-and-dependency-lifecycle.md](https://github.com/Skyline-Gazer/Suntory/blob/52d75df72b30ea04a72b200195cbe7845337b0b8/case-studies/multica-host-resource-and-dependency-lifecycle.md) | `40c6f250a8ff6a7b97162f2b9af9ae1c2f403fb8` |
+| [n7-requirement-driven-architecture.md](case-studies/n7-requirement-driven-architecture.md) | [52d75df72b30ea04a72b200195cbe7845337b0b8:case-studies/n7-requirement-driven-architecture.md](https://github.com/Skyline-Gazer/Suntory/blob/52d75df72b30ea04a72b200195cbe7845337b0b8/case-studies/n7-requirement-driven-architecture.md) | `a07d06edfd45a18671cfdfed8779df70be19a41d` |
+
+The N7 original retains its historical relative links unchanged for byte identity. Resolve those links in the [frozen source version](https://github.com/Skyline-Gazer/Suntory/blob/52d75df72b30ea04a72b200195cbe7845337b0b8/case-studies/n7-requirement-driven-architecture.md): [AGENTS.md](https://github.com/Skyline-Gazer/Suntory/blob/52d75df72b30ea04a72b200195cbe7845337b0b8/AGENTS.md), [quality rules](https://github.com/Skyline-Gazer/Suntory/blob/52d75df72b30ea04a72b200195cbe7845337b0b8/rules/quality.md), and [safety rules](https://github.com/Skyline-Gazer/Suntory/blob/52d75df72b30ea04a72b200195cbe7845337b0b8/rules/safety.md). The authoritative live rules remain on the product branch, not in these case studies.
