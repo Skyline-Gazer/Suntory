@@ -1,0 +1,155 @@
+{
+  "scope": "Intentional Node 24 negative controls for #159. Closed without merge. Original Actions logs read only. Diagnostic extracts and raw log digests, no credentials or copied product files.",
+  "controls": [
+    {
+      "pr": "https://github.com/Skyline-Gazer/Suntory/pull/160",
+      "state": "closed",
+      "merged": false,
+      "mergeable_state_at_readback": "blocked",
+      "target": "dev",
+      "base": "d9b4e68feb5d5e6146c04d0e2a8281c40f033a20",
+      "branch": "verify/node24-negative-dev-b77f7d6f",
+      "head": "4a39d763f417f60519cab1a6400a1922de27cbbc",
+      "control_parent": "b77f7d6f0fefe760bdc4fd0eab55b56c368928d9",
+      "tested_merge": "ca92c1b15ceb6decad0dd3c1f4a3e0ddc02f7910",
+      "tree": "3ce49d58f4161013cd0fc0971634980e5b2fccea",
+      "source": "4a39d763f417f60519cab1a6400a1922de27cbbc:src/pages/node24-verification-control.ts",
+      "checks": [
+        {
+          "check": "Astro Check for Node.js 24",
+          "app_id": 15368,
+          "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49485308159/job/152338443762",
+          "run": 49485308159,
+          "attempt": 1,
+          "job": 152338443762,
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run Astro Check"
+          ],
+          "raw_log_sha256": "c385c74e881cb0f8a0e5fb3573b4abe6a738a9ca0a40a7f6fecfe81067650cc9",
+          "diagnostic": "2026-12-15T07:08:57.2896671Z src/pages/node24-verification-control.ts:1:21 - error ts(2307): Cannot find module './node24-control-absent-dev' or its corresponding type declarations.",
+          "exit_evidence": [
+            "2026-12-15T07:08:57.9971677Z ##[error]Process completed with exit code 1."
+          ]
+        },
+        {
+          "check": "Astro Build for Node.js 24",
+          "app_id": 15368,
+          "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49485308159/job/152338443314",
+          "run": 49485308159,
+          "attempt": 1,
+          "job": 152338443314,
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run Production Build"
+          ],
+          "raw_log_sha256": "dce4186cf19c644fd1bffe5b760407987b9bfe69eea3809635b4d1c8f8d04294",
+          "diagnostic": "2026-12-15T07:09:01.1411522Z [UNRESOLVED_IMPORT] Could not resolve './node24-control-absent-dev' in src/pages/node24-verification-control.ts",
+          "exit_evidence": [
+            "2026-12-15T07:09:01.2580173Z ##[error]Process completed with exit code 1."
+          ]
+        },
+        {
+          "check": "quality",
+          "app_id": 15368,
+          "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49485308201/job/152338442960",
+          "run": 49485308201,
+          "attempt": 1,
+          "job": 152338442960,
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run Biome on src"
+          ],
+          "raw_log_sha256": "91c523438b9349264ece191527cec27aec5c6ceadf324ff7405f069725a6f9c3",
+          "diagnostic": "2026-12-15T07:08:32.9489404Z ##[error]File content differs from formatting output",
+          "exit_evidence": [
+            "2026-12-15T07:08:32.9513249Z ##[error]Process completed with exit code 1."
+          ]
+        }
+      ],
+      "head_pin": {
+        "tag": "archive/attempt/node24-negative-dev-b77f7d6f/tip-2026-12-15",
+        "object": "0ce4b55cba15e36b6d37ac4f356898e5ae52cda4"
+      },
+      "tested_merge_pin": {
+        "tag": "archive/attempt/node24-negative-dev-b77f7d6f/tested-merge-2026-12-15",
+        "object": "c3a1600b0fc17705088fdc6c506780c509b9167f"
+      }
+    },
+    {
+      "pr": "https://github.com/Skyline-Gazer/Suntory/pull/161",
+      "state": "closed",
+      "merged": false,
+      "mergeable_state_at_readback": "blocked",
+      "target": "main",
+      "base": "9df2a1a2ebe895c277ea267434476acff7758fd6",
+      "branch": "verify/node24-negative-main-b77f7d6f",
+      "head": "1d5283bec15b588501dda3bdeed4f17d6b1c8ec9",
+      "control_parent": "b77f7d6f0fefe760bdc4fd0eab55b56c368928d9",
+      "tested_merge": "929a086fca6456920b97b0ceeab7b44fa68b9c4e",
+      "tree": "cc092c0982a476345f5f17c62f9dd235db527882",
+      "source": "1d5283bec15b588501dda3bdeed4f17d6b1c8ec9:src/pages/node24-verification-control.ts",
+      "checks": [
+        {
+          "check": "Astro Build for Node.js 24",
+          "app_id": 15368,
+          "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49485323937/job/152338496936",
+          "run": 49485323937,
+          "attempt": 1,
+          "job": 152338496936,
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run Production Build"
+          ],
+          "raw_log_sha256": "ccf19101cd3d657ed95ea9ebb6a5253fb2ea819ae93af2a54a09ece4ec227665",
+          "diagnostic": "2026-12-15T07:09:10.6166267Z [UNRESOLVED_IMPORT] Could not resolve './node24-control-absent-main' in src/pages/node24-verification-control.ts",
+          "exit_evidence": [
+            "2026-12-15T07:09:10.7223876Z ##[error]Process completed with exit code 1."
+          ]
+        },
+        {
+          "check": "quality",
+          "app_id": 15368,
+          "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49485323942/job/152338496799",
+          "run": 49485323942,
+          "attempt": 1,
+          "job": 152338496799,
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run Biome on src"
+          ],
+          "raw_log_sha256": "0c46805c32f23a0f26139e37c536868af13855b4bea8c6690106ca76846c80fc",
+          "diagnostic": "2026-12-15T07:08:40.4861469Z ##[error]File content differs from formatting output",
+          "exit_evidence": [
+            "2026-12-15T07:08:40.4904615Z ##[error]Process completed with exit code 1."
+          ]
+        },
+        {
+          "check": "Astro Check for Node.js 24",
+          "app_id": 15368,
+          "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49485323937/job/152338496615",
+          "run": 49485323937,
+          "attempt": 1,
+          "job": 152338496615,
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run Astro Check"
+          ],
+          "raw_log_sha256": "a23923ca9736d9335fe1744c5d43febf71d4dcb6935d6a24da97f7dc5480c28b",
+          "diagnostic": "2026-12-15T07:09:00.8777171Z src/pages/node24-verification-control.ts:1:21 - error ts(2307): Cannot find module './node24-control-absent-main' or its corresponding type declarations.",
+          "exit_evidence": [
+            "2026-12-15T07:09:01.4883105Z ##[error]Process completed with exit code 1."
+          ]
+        }
+      ],
+      "head_pin": {
+        "tag": "archive/attempt/node24-negative-main-b77f7d6f/tip-2026-12-15",
+        "object": "5907c62fdbb2ca4126956de9532f6c3a0eb6a1e9"
+      },
+      "tested_merge_pin": {
+        "tag": "archive/attempt/node24-negative-main-b77f7d6f/tested-merge-2026-12-15",
+        "object": "4c7fb97045d05e90e4d5944754d437f8c4073ee7"
+      }
+    }
+  ]
+}
