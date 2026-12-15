@@ -36,7 +36,7 @@ function bundle(entry, outfile) {
 		bundle: true,
 		format: "esm",
 		platform: "node",
-		target: "node22",
+		target: "node24",
 		logLevel: "silent",
 		external,
 	});
@@ -66,7 +66,7 @@ await esbuild.build({
 	bundle: true,
 	format: "esm",
 	platform: "node",
-	target: "node22",
+	target: "node24",
 	logLevel: "silent",
 	packages: "external",
 	plugins: [
