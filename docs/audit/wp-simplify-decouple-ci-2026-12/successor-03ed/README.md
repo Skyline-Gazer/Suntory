@@ -18,6 +18,8 @@ The exact candidate packed-consumer matrix passed 8 of 8 cells and 105 of 105 ch
 
 A dependency-symlink contamination in one exploratory manual pack was detected and excluded from candidate identity. The focused local receipt is retained with that limitation explicitly recorded. Exact-source clean builds and candidate CI independently reproduce the canonical artifact.
 
+The compact extract under `matrix/` preserves the exact-candidate run, verification, command ledger, selected candidate and cell evidence, manager summaries, consumer lockfiles, an original-to-published digest map and the unchanged canonical tarball. Text files replace private temporary and worktree roots with stable placeholders.
+
 ## DEP-COMPAT disposition
 
 P-06 passes under active v3 section 2.3. The six npm root `extraneous` records are theme-triggered optional-bundling hoisting residue, not peer incompatibilities. They remain recorded, preserved and classified. They are not mislabelled as non-theme diagnostics and are not waived.

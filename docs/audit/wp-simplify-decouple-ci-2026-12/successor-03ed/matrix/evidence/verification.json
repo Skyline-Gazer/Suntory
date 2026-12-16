@@ -1,0 +1,2316 @@
+{
+  "generated_at_utc": "2026-12-16T14:45:24.676Z",
+  "run_id": "gen8-03ed-final2",
+  "candidate": {
+    "commit": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+    "tree": "087a2934fe93a4096ab7f9150ea2c03626386520",
+    "source_archive_sha256": "8b56a284847ab45bf76ed40702d47d322f738d60c532bd12afb473fc122679d8",
+    "source_tree_aggregate_sha256": "5d8dae62f1fafbb31b83062f85215acb10f581912e488608aaf6514879eb6a57",
+    "source_dirty_before": true,
+    "source_dirty_after": true
+  },
+  "all_checks_passed": true,
+  "check_count": 105,
+  "failure_count": 0,
+  "failures": [],
+  "checks": [
+    {
+      "name": "runner_fixture_assets_match_prior_genuine_bytes",
+      "pass": true,
+      "details": {
+        "files": 8
+      }
+    },
+    {
+      "name": "candidate_commit_shape",
+      "pass": true,
+      "details": {
+        "commit": "03ed25f0d1d728abcc95a7a42796adc02ae2e185"
+      }
+    },
+    {
+      "name": "candidate_tree_shape",
+      "pass": true,
+      "details": {
+        "tree": "087a2934fe93a4096ab7f9150ea2c03626386520"
+      }
+    },
+    {
+      "name": "candidate_archive_exact_tree_match",
+      "pass": true,
+      "details": {
+        "commit": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+        "tree": "087a2934fe93a4096ab7f9150ea2c03626386520",
+        "file_count": 688,
+        "exact_tree_match": true
+      }
+    },
+    {
+      "name": "candidate_source_unchanged_and_commit_bound",
+      "pass": true,
+      "details": {
+        "before": {
+          "head": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+          "tree": "087a2934fe93a4096ab7f9150ea2c03626386520",
+          "dirty": true
+        },
+        "after": {
+          "head": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+          "tree": "087a2934fe93a4096ab7f9150ea2c03626386520",
+          "dirty": true
+        }
+      }
+    },
+    {
+      "name": "candidate_dependency_inputs_match_recorded_baseline",
+      "pass": true,
+      "details": {
+        "all_match": true,
+        "files": [
+          {
+            "path": "package.json",
+            "expected": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+            "actual": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+            "pass": true
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "expected": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+            "actual": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+            "pass": true
+          },
+          {
+            "path": "pnpm-workspace.yaml",
+            "expected": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+            "actual": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+            "pass": true
+          },
+          {
+            "path": ".npmrc",
+            "expected": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+            "actual": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "candidate_build_dependencies_fresh_or_verified_private_fallback",
+      "pass": true,
+      "details": {
+        "strategy": "fresh_frozen_install",
+        "fresh_install_exit": 0,
+        "fallback_verified": false,
+        "fallback_relocation_count": null,
+        "fallback_unresolved_count": null
+      }
+    },
+    {
+      "name": "candidate_tarball_bound",
+      "pass": true,
+      "details": {
+        "path": "pack/suntory-theme-6.17.0.tgz",
+        "sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+        "package_json_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "integration_bundle_sha256": "c219983f2f0b8c4a1ae4b572577e7e76893c67a762684362b2192769fdf02410"
+      }
+    },
+    {
+      "name": "candidate_tarball_contents_safe_and_complete",
+      "pass": true,
+      "details": {
+        "entries": 318,
+        "unsafe": []
+      }
+    },
+    {
+      "name": "candidate_prepack_built_and_packed_dist_match",
+      "pass": true,
+      "details": {
+        "command": [
+          "/usr/bin/npm",
+          "pack",
+          "--foreground-scripts",
+          "--pack-destination=<MATRIX_RUN_ROOT>/runs/gen8-03ed-final2/pack",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exit": 0,
+        "script": "node scripts/build-theme-package.mjs",
+        "completion_marker_observed": true,
+        "built_dist": {
+          "file_count": 11,
+          "aggregate_sha256": "717f55001e618241120c47c7916479d8badac7cc21435350d265b55f9efbb843"
+        },
+        "packed_dist": {
+          "file_count": 11,
+          "aggregate_sha256": "717f55001e618241120c47c7916479d8badac7cc21435350d265b55f9efbb843"
+        },
+        "packed_dist_matches_built_dist": true
+      }
+    },
+    {
+      "name": "candidate_tarball_preview_hashes_match",
+      "pass": true,
+      "details": {
+        "package_json_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "integration_bundle_sha256": "c219983f2f0b8c4a1ae4b572577e7e76893c67a762684362b2192769fdf02410"
+      }
+    },
+    {
+      "name": "candidate_dependency_symlinks_private",
+      "pass": true,
+      "details": {
+        "count": 2390,
+        "absolute": 0,
+        "broken": 0,
+        "escaped": 0
+      }
+    },
+    {
+      "name": "command_ledger_present",
+      "pass": true,
+      "details": {
+        "entries": 38
+      }
+    },
+    {
+      "name": "no_policy_suppression_flags",
+      "pass": true,
+      "details": {
+        "hits": []
+      }
+    },
+    {
+      "name": "command_candidate_install_strict_official_attempted",
+      "pass": true,
+      "details": {
+        "command": [
+          "<MATRIX_RUN_ROOT>/tools/pnpm-tool/pnpm",
+          "--store-dir",
+          "<MATRIX_RUN_ROOT>/runs/gen8-03ed-final2/stores/candidate",
+          "--registry=https://registry.npmjs.org/",
+          "install",
+          "--frozen-lockfile",
+          "--strict-peer-dependencies"
+        ],
+        "exit": 0
+      }
+    },
+    {
+      "name": "command_candidate_pack_strict_official",
+      "pass": true,
+      "details": {
+        "command": [
+          "/usr/bin/npm",
+          "pack",
+          "--foreground-scripts",
+          "--pack-destination=<MATRIX_RUN_ROOT>/runs/gen8-03ed-final2/pack",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exit": 0
+      }
+    },
+    {
+      "name": "command_npm_install_strict_official",
+      "pass": true,
+      "details": {
+        "command": [
+          "/usr/bin/npm",
+          "install",
+          "--strict-peer-deps",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exit": 0
+      }
+    },
+    {
+      "name": "command_npm_config_strict_official",
+      "pass": true,
+      "details": {
+        "command": [
+          "/usr/bin/npm",
+          "config",
+          "list",
+          "--json",
+          "--registry=https://registry.npmjs.org/",
+          "--strict-peer-deps"
+        ],
+        "exit": 0
+      }
+    },
+    {
+      "name": "command_npm_graph_strict_official",
+      "pass": true,
+      "details": {
+        "command": [
+          "/usr/bin/npm",
+          "ls",
+          "--all",
+          "--json"
+        ],
+        "exit": 0
+      }
+    },
+    {
+      "name": "command_pnpm_install_strict_official",
+      "pass": true,
+      "details": {
+        "command": [
+          "<MATRIX_RUN_ROOT>/tools/pnpm-tool/pnpm",
+          "--store-dir",
+          "<MATRIX_RUN_ROOT>/runs/gen8-03ed-final2/stores/pnpm-consumer",
+          "--registry=https://registry.npmjs.org/",
+          "add",
+          "--strict-peer-dependencies",
+          "file:../../pack/suntory-theme-6.17.0.tgz"
+        ],
+        "exit": 0
+      }
+    },
+    {
+      "name": "command_pnpm_config_strict_official",
+      "pass": true,
+      "details": {
+        "command": [
+          "<MATRIX_RUN_ROOT>/tools/pnpm-tool/pnpm",
+          "--store-dir",
+          "<MATRIX_RUN_ROOT>/runs/gen8-03ed-final2/stores/pnpm-consumer",
+          "--registry=https://registry.npmjs.org/",
+          "--strict-peer-dependencies",
+          "config",
+          "list",
+          "--json"
+        ],
+        "exit": 0
+      }
+    },
+    {
+      "name": "command_pnpm_graph_strict_official",
+      "pass": true,
+      "details": {
+        "command": [
+          "<MATRIX_RUN_ROOT>/tools/pnpm-tool/pnpm",
+          "list",
+          "--depth",
+          "Infinity",
+          "--json",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exit": 0
+      }
+    },
+    {
+      "name": "command_eight_builds_recorded",
+      "pass": true,
+      "details": {
+        "count": 8
+      }
+    },
+    {
+      "name": "capacity_snapshots_fail_closed",
+      "pass": true,
+      "details": {
+        "count": 26,
+        "stop_used_percent": 95,
+        "minimum_available_kib": 45098092
+      }
+    },
+    {
+      "name": "capacity_before_after_snapshots_complete",
+      "pass": true,
+      "details": {
+        "expected_count": 26,
+        "missing": []
+      }
+    },
+    {
+      "name": "node_24_only",
+      "pass": true,
+      "details": {
+        "version": "v24.22.3",
+        "binary": "/usr/bin/node",
+        "sha256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+      }
+    },
+    {
+      "name": "pnpm_12_23_0_private",
+      "pass": true,
+      "details": {
+        "version": "12.23.0",
+        "binary": "tools/pnpm-tool/pnpm",
+        "sha256": "7bcda7cb0dceafa61d36b9921055f3d7443a6414d8454aaefd343e0d09d39d55"
+      }
+    },
+    {
+      "name": "npm_recorded",
+      "pass": true,
+      "details": {
+        "version": "11.19.1",
+        "binary": "/usr/bin/npm",
+        "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+      }
+    },
+    {
+      "name": "npm_strict_install_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "npm_config_strict_official",
+      "pass": true,
+      "details": {
+        "registry": "https://registry.npmjs.org/",
+        "strict_peer_deps": true
+      }
+    },
+    {
+      "name": "npm_graph_command_exit_zero_and_json_present",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "npm_graph_no_invalid_missing_overridden_or_peer_missing",
+      "pass": true,
+      "details": {
+        "invalid": 0,
+        "missing": 0,
+        "overridden": 0,
+        "peer_missing": 0,
+        "extraneous": 6
+      }
+    },
+    {
+      "name": "npm_installed_theme_matches_tarball",
+      "pass": true,
+      "details": {
+        "manager": "npm",
+        "installed_theme_within_consumer": true,
+        "package_json_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "integration_bundle_sha256": "c219983f2f0b8c4a1ae4b572577e7e76893c67a762684362b2192769fdf02410"
+      }
+    },
+    {
+      "name": "npm_installed_symlinks_private",
+      "pass": true,
+      "details": {
+        "count": 34,
+        "absolute": 0,
+        "broken": 0,
+        "escaped": 0
+      }
+    },
+    {
+      "name": "pnpm_strict_install_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "pnpm_config_strict_official_private_store",
+      "pass": true,
+      "details": {
+        "registry": "https://registry.npmjs.org/",
+        "strict_peer_dependencies": true,
+        "store_inside_run": true
+      }
+    },
+    {
+      "name": "pnpm_graph_command_exit_zero_and_json_present",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "pnpm_graph_no_invalid_missing_overridden_or_peer_missing",
+      "pass": true,
+      "details": {
+        "invalid": 0,
+        "missing": 0,
+        "overridden": 0,
+        "peer_missing": 0,
+        "extraneous": 0
+      }
+    },
+    {
+      "name": "pnpm_installed_theme_matches_tarball",
+      "pass": true,
+      "details": {
+        "manager": "pnpm",
+        "installed_theme_within_consumer": true,
+        "package_json_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "integration_bundle_sha256": "c219983f2f0b8c4a1ae4b572577e7e76893c67a762684362b2192769fdf02410"
+      }
+    },
+    {
+      "name": "pnpm_installed_symlinks_private",
+      "pass": true,
+      "details": {
+        "count": 1854,
+        "absolute": 0,
+        "broken": 0,
+        "escaped": 0
+      }
+    },
+    {
+      "name": "matrix_has_exactly_eight_expected_cells",
+      "pass": true,
+      "details": {
+        "expected": [
+          "npm-en-root",
+          "npm-en-blog",
+          "npm-zh-cn-root",
+          "npm-zh-cn-blog",
+          "pnpm-en-root",
+          "pnpm-en-blog",
+          "pnpm-zh-cn-root",
+          "pnpm-zh-cn-blog"
+        ],
+        "recorded": [
+          "npm-en-root",
+          "npm-en-blog",
+          "npm-zh-cn-root",
+          "npm-zh-cn-blog",
+          "pnpm-en-root",
+          "pnpm-en-blog",
+          "pnpm-zh-cn-root",
+          "pnpm-zh-cn-blog"
+        ]
+      }
+    },
+    {
+      "name": "npm-en-root_build_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "npm-en-root_capacity_before_after",
+      "pass": true,
+      "details": {
+        "before_kib": 45149548,
+        "after_kib": 45140700,
+        "before_used_percent": 62.92774836789964,
+        "after_used_percent": 62.934911048700656,
+        "stop_used_percent": 95
+      }
+    },
+    {
+      "name": "npm-en-root_configured_default_locale",
+      "pass": true,
+      "details": {
+        "default": "en",
+        "supported": [
+          "en",
+          "zh-cn"
+        ]
+      }
+    },
+    {
+      "name": "npm-en-root_dist_present",
+      "pass": true,
+      "details": {
+        "file_count": 224,
+        "aggregate_sha256": "d5f38d19d53fe17971207836cbbc23c08af8c83c6dfeaf029ffc8ae0b59b20c7"
+      }
+    },
+    {
+      "name": "npm-en-root_mdx_frontmatter_component_fence",
+      "pass": true,
+      "details": {
+        "path": "dep-compat-fixture/index.html",
+        "missing_assertions": []
+      }
+    },
+    {
+      "name": "npm-en-root_valid_og_pngs",
+      "pass": true,
+      "details": {
+        "expected": [
+          "og/en-bundle.png",
+          "og/zh-bundle.png"
+        ],
+        "pngs": [
+          {
+            "path": "og/en-bundle.png",
+            "bytes": 8404,
+            "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/hello.png",
+            "bytes": 7565,
+            "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/zh-bundle.png",
+            "bytes": 8642,
+            "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "npm-en-root_actual_base_and_locale_routes",
+      "pass": true,
+      "details": {
+        "base": "/",
+        "default_locale": "en",
+        "pages": [
+          {
+            "locale": "en",
+            "route": "/posts/en-bundle/",
+            "html_path": "posts/en-bundle/index.html",
+            "page_url": "https://example.test/posts/en-bundle/",
+            "canonical": "https://example.test/posts/en-bundle/",
+            "root_relative_attribute_count": 66,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/posts/en-bundle/",
+                "resolved_url": "https://example.test/posts/en-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/posts/en-bundle/",
+                "resolved_url": "https://example.test/posts/en-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                "pass": true
+              }
+            ],
+            "pass": true
+          },
+          {
+            "locale": "zh-cn",
+            "route": "/zh-cn/posts/zh-bundle/",
+            "html_path": "zh-cn/posts/zh-bundle/index.html",
+            "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+            "canonical": "https://example.test/zh-cn/posts/zh-bundle/",
+            "root_relative_attribute_count": 65,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+                "resolved_url": "https://example.test/zh-cn/posts/zh-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+                "resolved_url": "https://example.test/zh-cn/posts/zh-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                "pass": true
+              }
+            ],
+            "pass": true
+          }
+        ],
+        "forbidden_routes_present": [],
+        "base_segment_in_dist": false
+      }
+    },
+    {
+      "name": "npm-en-root_same_filename_locale_isolation",
+      "pass": true,
+      "details": {
+        "direct_photo_hashes": [
+          "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+          "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa"
+        ]
+      }
+    },
+    {
+      "name": "npm-en-blog_build_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "npm-en-blog_capacity_before_after",
+      "pass": true,
+      "details": {
+        "before_kib": 45140668,
+        "after_kib": 45131072,
+        "before_used_percent": 62.934936953513684,
+        "after_used_percent": 62.94270515931913,
+        "stop_used_percent": 95
+      }
+    },
+    {
+      "name": "npm-en-blog_configured_default_locale",
+      "pass": true,
+      "details": {
+        "default": "en",
+        "supported": [
+          "en",
+          "zh-cn"
+        ]
+      }
+    },
+    {
+      "name": "npm-en-blog_dist_present",
+      "pass": true,
+      "details": {
+        "file_count": 224,
+        "aggregate_sha256": "868d461e8efd8b46050b66096adbb2579a50c8fb41d1b10b6995bb50291748b2"
+      }
+    },
+    {
+      "name": "npm-en-blog_mdx_frontmatter_component_fence",
+      "pass": true,
+      "details": {
+        "path": "dep-compat-fixture/index.html",
+        "missing_assertions": []
+      }
+    },
+    {
+      "name": "npm-en-blog_valid_og_pngs",
+      "pass": true,
+      "details": {
+        "expected": [
+          "og/en-bundle.png",
+          "og/zh-bundle.png"
+        ],
+        "pngs": [
+          {
+            "path": "og/en-bundle.png",
+            "bytes": 8404,
+            "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/hello.png",
+            "bytes": 7565,
+            "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/zh-bundle.png",
+            "bytes": 8642,
+            "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "npm-en-blog_actual_base_and_locale_routes",
+      "pass": true,
+      "details": {
+        "base": "/blog/",
+        "default_locale": "en",
+        "pages": [
+          {
+            "locale": "en",
+            "route": "/posts/en-bundle/",
+            "html_path": "posts/en-bundle/index.html",
+            "page_url": "https://example.test/blog/posts/en-bundle/",
+            "canonical": "https://example.test/blog/posts/en-bundle/",
+            "root_relative_attribute_count": 66,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [
+              "/rss/",
+              "/atom/"
+            ],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/posts/en-bundle/",
+                "resolved_url": "https://example.test/blog/posts/en-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/posts/en-bundle/",
+                "resolved_url": "https://example.test/blog/posts/en-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                "pass": true
+              }
+            ],
+            "pass": true
+          },
+          {
+            "locale": "zh-cn",
+            "route": "/zh-cn/posts/zh-bundle/",
+            "html_path": "zh-cn/posts/zh-bundle/index.html",
+            "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+            "canonical": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+            "root_relative_attribute_count": 65,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [
+              "/rss/",
+              "/atom/"
+            ],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+                "resolved_url": "https://example.test/blog/zh-cn/posts/zh-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+                "resolved_url": "https://example.test/blog/zh-cn/posts/zh-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                "pass": true
+              }
+            ],
+            "pass": true
+          }
+        ],
+        "forbidden_routes_present": [],
+        "base_segment_in_dist": false
+      }
+    },
+    {
+      "name": "npm-en-blog_same_filename_locale_isolation",
+      "pass": true,
+      "details": {
+        "direct_photo_hashes": [
+          "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+          "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa"
+        ]
+      }
+    },
+    {
+      "name": "npm-zh-cn-root_build_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "npm-zh-cn-root_capacity_before_after",
+      "pass": true,
+      "details": {
+        "before_kib": 45131072,
+        "after_kib": 45121356,
+        "before_used_percent": 62.94270515931913,
+        "after_used_percent": 62.95057050817342,
+        "stop_used_percent": 95
+      }
+    },
+    {
+      "name": "npm-zh-cn-root_configured_default_locale",
+      "pass": true,
+      "details": {
+        "default": "zh-cn",
+        "supported": [
+          "en",
+          "zh-cn"
+        ]
+      }
+    },
+    {
+      "name": "npm-zh-cn-root_dist_present",
+      "pass": true,
+      "details": {
+        "file_count": 224,
+        "aggregate_sha256": "c28819113159f95c4c126d89239d40eda87c55e217bdcdc78de8509ab2fc2e96"
+      }
+    },
+    {
+      "name": "npm-zh-cn-root_mdx_frontmatter_component_fence",
+      "pass": true,
+      "details": {
+        "path": "dep-compat-fixture/index.html",
+        "missing_assertions": []
+      }
+    },
+    {
+      "name": "npm-zh-cn-root_valid_og_pngs",
+      "pass": true,
+      "details": {
+        "expected": [
+          "og/en-bundle.png",
+          "og/zh-bundle.png"
+        ],
+        "pngs": [
+          {
+            "path": "og/en-bundle.png",
+            "bytes": 8404,
+            "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/hello.png",
+            "bytes": 7565,
+            "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/zh-bundle.png",
+            "bytes": 8642,
+            "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "npm-zh-cn-root_actual_base_and_locale_routes",
+      "pass": true,
+      "details": {
+        "base": "/",
+        "default_locale": "zh-cn",
+        "pages": [
+          {
+            "locale": "zh-cn",
+            "route": "/posts/zh-bundle/",
+            "html_path": "posts/zh-bundle/index.html",
+            "page_url": "https://example.test/posts/zh-bundle/",
+            "canonical": "https://example.test/posts/zh-bundle/",
+            "root_relative_attribute_count": 66,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/posts/zh-bundle/",
+                "resolved_url": "https://example.test/posts/zh-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/posts/zh-bundle/",
+                "resolved_url": "https://example.test/posts/zh-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                "pass": true
+              }
+            ],
+            "pass": true
+          },
+          {
+            "locale": "en",
+            "route": "/en/posts/en-bundle/",
+            "html_path": "en/posts/en-bundle/index.html",
+            "page_url": "https://example.test/en/posts/en-bundle/",
+            "canonical": "https://example.test/en/posts/en-bundle/",
+            "root_relative_attribute_count": 65,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/en/posts/en-bundle/",
+                "resolved_url": "https://example.test/en/posts/en-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/en/posts/en-bundle/",
+                "resolved_url": "https://example.test/en/posts/en-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                "pass": true
+              }
+            ],
+            "pass": true
+          }
+        ],
+        "forbidden_routes_present": [],
+        "base_segment_in_dist": false
+      }
+    },
+    {
+      "name": "npm-zh-cn-root_same_filename_locale_isolation",
+      "pass": true,
+      "details": {
+        "direct_photo_hashes": [
+          "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+          "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f"
+        ]
+      }
+    },
+    {
+      "name": "npm-zh-cn-blog_build_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "npm-zh-cn-blog_capacity_before_after",
+      "pass": true,
+      "details": {
+        "before_kib": 45121288,
+        "after_kib": 45114884,
+        "before_used_percent": 62.9506255559011,
+        "after_used_percent": 62.95580975660744,
+        "stop_used_percent": 95
+      }
+    },
+    {
+      "name": "npm-zh-cn-blog_configured_default_locale",
+      "pass": true,
+      "details": {
+        "default": "zh-cn",
+        "supported": [
+          "en",
+          "zh-cn"
+        ]
+      }
+    },
+    {
+      "name": "npm-zh-cn-blog_dist_present",
+      "pass": true,
+      "details": {
+        "file_count": 224,
+        "aggregate_sha256": "74bceaccebb11476355f33015eba17b1d3a74aae32d0f9350227a79400dc931d"
+      }
+    },
+    {
+      "name": "npm-zh-cn-blog_mdx_frontmatter_component_fence",
+      "pass": true,
+      "details": {
+        "path": "dep-compat-fixture/index.html",
+        "missing_assertions": []
+      }
+    },
+    {
+      "name": "npm-zh-cn-blog_valid_og_pngs",
+      "pass": true,
+      "details": {
+        "expected": [
+          "og/en-bundle.png",
+          "og/zh-bundle.png"
+        ],
+        "pngs": [
+          {
+            "path": "og/en-bundle.png",
+            "bytes": 8404,
+            "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/hello.png",
+            "bytes": 7565,
+            "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/zh-bundle.png",
+            "bytes": 8642,
+            "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "npm-zh-cn-blog_actual_base_and_locale_routes",
+      "pass": true,
+      "details": {
+        "base": "/blog/",
+        "default_locale": "zh-cn",
+        "pages": [
+          {
+            "locale": "zh-cn",
+            "route": "/posts/zh-bundle/",
+            "html_path": "posts/zh-bundle/index.html",
+            "page_url": "https://example.test/blog/posts/zh-bundle/",
+            "canonical": "https://example.test/blog/posts/zh-bundle/",
+            "root_relative_attribute_count": 66,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [
+              "/rss/",
+              "/atom/"
+            ],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/posts/zh-bundle/",
+                "resolved_url": "https://example.test/blog/posts/zh-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/posts/zh-bundle/",
+                "resolved_url": "https://example.test/blog/posts/zh-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                "pass": true
+              }
+            ],
+            "pass": true
+          },
+          {
+            "locale": "en",
+            "route": "/en/posts/en-bundle/",
+            "html_path": "en/posts/en-bundle/index.html",
+            "page_url": "https://example.test/blog/en/posts/en-bundle/",
+            "canonical": "https://example.test/blog/en/posts/en-bundle/",
+            "root_relative_attribute_count": 65,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [
+              "/rss/",
+              "/atom/"
+            ],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/en/posts/en-bundle/",
+                "resolved_url": "https://example.test/blog/en/posts/en-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/en/posts/en-bundle/",
+                "resolved_url": "https://example.test/blog/en/posts/en-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                "pass": true
+              }
+            ],
+            "pass": true
+          }
+        ],
+        "forbidden_routes_present": [],
+        "base_segment_in_dist": false
+      }
+    },
+    {
+      "name": "npm-zh-cn-blog_same_filename_locale_isolation",
+      "pass": true,
+      "details": {
+        "direct_photo_hashes": [
+          "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+          "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f"
+        ]
+      }
+    },
+    {
+      "name": "pnpm-en-root_build_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "pnpm-en-root_capacity_before_after",
+      "pass": true,
+      "details": {
+        "before_kib": 45114884,
+        "after_kib": 45105244,
+        "before_used_percent": 62.95580975660744,
+        "after_used_percent": 62.963613581530794,
+        "stop_used_percent": 95
+      }
+    },
+    {
+      "name": "pnpm-en-root_configured_default_locale",
+      "pass": true,
+      "details": {
+        "default": "en",
+        "supported": [
+          "en",
+          "zh-cn"
+        ]
+      }
+    },
+    {
+      "name": "pnpm-en-root_dist_present",
+      "pass": true,
+      "details": {
+        "file_count": 224,
+        "aggregate_sha256": "3868edbec7369b726a41be27ae642797e248817e3a36d9ffc046e6c24a7855c5"
+      }
+    },
+    {
+      "name": "pnpm-en-root_mdx_frontmatter_component_fence",
+      "pass": true,
+      "details": {
+        "path": "dep-compat-fixture/index.html",
+        "missing_assertions": []
+      }
+    },
+    {
+      "name": "pnpm-en-root_valid_og_pngs",
+      "pass": true,
+      "details": {
+        "expected": [
+          "og/en-bundle.png",
+          "og/zh-bundle.png"
+        ],
+        "pngs": [
+          {
+            "path": "og/en-bundle.png",
+            "bytes": 8404,
+            "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/hello.png",
+            "bytes": 7565,
+            "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/zh-bundle.png",
+            "bytes": 8642,
+            "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "pnpm-en-root_actual_base_and_locale_routes",
+      "pass": true,
+      "details": {
+        "base": "/",
+        "default_locale": "en",
+        "pages": [
+          {
+            "locale": "en",
+            "route": "/posts/en-bundle/",
+            "html_path": "posts/en-bundle/index.html",
+            "page_url": "https://example.test/posts/en-bundle/",
+            "canonical": "https://example.test/posts/en-bundle/",
+            "root_relative_attribute_count": 66,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/posts/en-bundle/",
+                "resolved_url": "https://example.test/posts/en-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/posts/en-bundle/",
+                "resolved_url": "https://example.test/posts/en-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                "pass": true
+              }
+            ],
+            "pass": true
+          },
+          {
+            "locale": "zh-cn",
+            "route": "/zh-cn/posts/zh-bundle/",
+            "html_path": "zh-cn/posts/zh-bundle/index.html",
+            "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+            "canonical": "https://example.test/zh-cn/posts/zh-bundle/",
+            "root_relative_attribute_count": 65,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+                "resolved_url": "https://example.test/zh-cn/posts/zh-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+                "resolved_url": "https://example.test/zh-cn/posts/zh-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                "pass": true
+              }
+            ],
+            "pass": true
+          }
+        ],
+        "forbidden_routes_present": [],
+        "base_segment_in_dist": false
+      }
+    },
+    {
+      "name": "pnpm-en-root_same_filename_locale_isolation",
+      "pass": true,
+      "details": {
+        "direct_photo_hashes": [
+          "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+          "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa"
+        ]
+      }
+    },
+    {
+      "name": "pnpm-en-blog_build_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "pnpm-en-blog_capacity_before_after",
+      "pass": true,
+      "details": {
+        "before_kib": 45105244,
+        "after_kib": 45098092,
+        "before_used_percent": 62.963613581530794,
+        "after_used_percent": 62.96940330724158,
+        "stop_used_percent": 95
+      }
+    },
+    {
+      "name": "pnpm-en-blog_configured_default_locale",
+      "pass": true,
+      "details": {
+        "default": "en",
+        "supported": [
+          "en",
+          "zh-cn"
+        ]
+      }
+    },
+    {
+      "name": "pnpm-en-blog_dist_present",
+      "pass": true,
+      "details": {
+        "file_count": 224,
+        "aggregate_sha256": "e64ff5287ae83aceb0f82a296b85d393da0823b2eac3bbe5f4b137c914c1effb"
+      }
+    },
+    {
+      "name": "pnpm-en-blog_mdx_frontmatter_component_fence",
+      "pass": true,
+      "details": {
+        "path": "dep-compat-fixture/index.html",
+        "missing_assertions": []
+      }
+    },
+    {
+      "name": "pnpm-en-blog_valid_og_pngs",
+      "pass": true,
+      "details": {
+        "expected": [
+          "og/en-bundle.png",
+          "og/zh-bundle.png"
+        ],
+        "pngs": [
+          {
+            "path": "og/en-bundle.png",
+            "bytes": 8404,
+            "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/hello.png",
+            "bytes": 7565,
+            "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/zh-bundle.png",
+            "bytes": 8642,
+            "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "pnpm-en-blog_actual_base_and_locale_routes",
+      "pass": true,
+      "details": {
+        "base": "/blog/",
+        "default_locale": "en",
+        "pages": [
+          {
+            "locale": "en",
+            "route": "/posts/en-bundle/",
+            "html_path": "posts/en-bundle/index.html",
+            "page_url": "https://example.test/blog/posts/en-bundle/",
+            "canonical": "https://example.test/blog/posts/en-bundle/",
+            "root_relative_attribute_count": 66,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [
+              "/rss/",
+              "/atom/"
+            ],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/posts/en-bundle/",
+                "resolved_url": "https://example.test/blog/posts/en-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/posts/en-bundle/",
+                "resolved_url": "https://example.test/blog/posts/en-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                "pass": true
+              }
+            ],
+            "pass": true
+          },
+          {
+            "locale": "zh-cn",
+            "route": "/zh-cn/posts/zh-bundle/",
+            "html_path": "zh-cn/posts/zh-bundle/index.html",
+            "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+            "canonical": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+            "root_relative_attribute_count": 65,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [
+              "/rss/",
+              "/atom/"
+            ],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+                "resolved_url": "https://example.test/blog/zh-cn/posts/zh-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+                "resolved_url": "https://example.test/blog/zh-cn/posts/zh-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                "pass": true
+              }
+            ],
+            "pass": true
+          }
+        ],
+        "forbidden_routes_present": [],
+        "base_segment_in_dist": false
+      }
+    },
+    {
+      "name": "pnpm-en-blog_same_filename_locale_isolation",
+      "pass": true,
+      "details": {
+        "direct_photo_hashes": [
+          "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+          "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa"
+        ]
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-root_build_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-root_capacity_before_after",
+      "pass": true,
+      "details": {
+        "before_kib": 45098092,
+        "after_kib": 45323816,
+        "before_used_percent": 62.96940330724158,
+        "after_used_percent": 62.78667399427478,
+        "stop_used_percent": 95
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-root_configured_default_locale",
+      "pass": true,
+      "details": {
+        "default": "zh-cn",
+        "supported": [
+          "en",
+          "zh-cn"
+        ]
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-root_dist_present",
+      "pass": true,
+      "details": {
+        "file_count": 224,
+        "aggregate_sha256": "27005a51ecfe2a61a2c979856e25564be5e83c78a527254796c8eaf0a7b96910"
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-root_mdx_frontmatter_component_fence",
+      "pass": true,
+      "details": {
+        "path": "dep-compat-fixture/index.html",
+        "missing_assertions": []
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-root_valid_og_pngs",
+      "pass": true,
+      "details": {
+        "expected": [
+          "og/en-bundle.png",
+          "og/zh-bundle.png"
+        ],
+        "pngs": [
+          {
+            "path": "og/en-bundle.png",
+            "bytes": 8404,
+            "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/hello.png",
+            "bytes": 7565,
+            "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/zh-bundle.png",
+            "bytes": 8642,
+            "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-root_actual_base_and_locale_routes",
+      "pass": true,
+      "details": {
+        "base": "/",
+        "default_locale": "zh-cn",
+        "pages": [
+          {
+            "locale": "zh-cn",
+            "route": "/posts/zh-bundle/",
+            "html_path": "posts/zh-bundle/index.html",
+            "page_url": "https://example.test/posts/zh-bundle/",
+            "canonical": "https://example.test/posts/zh-bundle/",
+            "root_relative_attribute_count": 66,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/posts/zh-bundle/",
+                "resolved_url": "https://example.test/posts/zh-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/posts/zh-bundle/",
+                "resolved_url": "https://example.test/posts/zh-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                "pass": true
+              }
+            ],
+            "pass": true
+          },
+          {
+            "locale": "en",
+            "route": "/en/posts/en-bundle/",
+            "html_path": "en/posts/en-bundle/index.html",
+            "page_url": "https://example.test/en/posts/en-bundle/",
+            "canonical": "https://example.test/en/posts/en-bundle/",
+            "root_relative_attribute_count": 65,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/en/posts/en-bundle/",
+                "resolved_url": "https://example.test/en/posts/en-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/en/posts/en-bundle/",
+                "resolved_url": "https://example.test/en/posts/en-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                "pass": true
+              }
+            ],
+            "pass": true
+          }
+        ],
+        "forbidden_routes_present": [],
+        "base_segment_in_dist": false
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-root_same_filename_locale_isolation",
+      "pass": true,
+      "details": {
+        "direct_photo_hashes": [
+          "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+          "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f"
+        ]
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-blog_build_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-blog_capacity_before_after",
+      "pass": true,
+      "details": {
+        "before_kib": 45323812,
+        "after_kib": 45323008,
+        "before_used_percent": 62.786677232376405,
+        "after_used_percent": 62.78732809080362,
+        "stop_used_percent": 95
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-blog_configured_default_locale",
+      "pass": true,
+      "details": {
+        "default": "zh-cn",
+        "supported": [
+          "en",
+          "zh-cn"
+        ]
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-blog_dist_present",
+      "pass": true,
+      "details": {
+        "file_count": 224,
+        "aggregate_sha256": "511608e27113e0f4063d296f7d28eef4447a13c153d5d8c05ebffcddc7583de8"
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-blog_mdx_frontmatter_component_fence",
+      "pass": true,
+      "details": {
+        "path": "dep-compat-fixture/index.html",
+        "missing_assertions": []
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-blog_valid_og_pngs",
+      "pass": true,
+      "details": {
+        "expected": [
+          "og/en-bundle.png",
+          "og/zh-bundle.png"
+        ],
+        "pngs": [
+          {
+            "path": "og/en-bundle.png",
+            "bytes": 8404,
+            "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/hello.png",
+            "bytes": 7565,
+            "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          },
+          {
+            "path": "og/zh-bundle.png",
+            "bytes": 8642,
+            "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+            "valid": true,
+            "dimensions": [
+              1200,
+              630
+            ],
+            "interlace": 0,
+            "errors": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-blog_actual_base_and_locale_routes",
+      "pass": true,
+      "details": {
+        "base": "/blog/",
+        "default_locale": "zh-cn",
+        "pages": [
+          {
+            "locale": "zh-cn",
+            "route": "/posts/zh-bundle/",
+            "html_path": "posts/zh-bundle/index.html",
+            "page_url": "https://example.test/blog/posts/zh-bundle/",
+            "canonical": "https://example.test/blog/posts/zh-bundle/",
+            "root_relative_attribute_count": 66,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [
+              "/rss/",
+              "/atom/"
+            ],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/posts/zh-bundle/",
+                "resolved_url": "https://example.test/blog/posts/zh-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/posts/zh-bundle/",
+                "resolved_url": "https://example.test/blog/posts/zh-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                "pass": true
+              }
+            ],
+            "pass": true
+          },
+          {
+            "locale": "en",
+            "route": "/en/posts/en-bundle/",
+            "html_path": "en/posts/en-bundle/index.html",
+            "page_url": "https://example.test/blog/en/posts/en-bundle/",
+            "canonical": "https://example.test/blog/en/posts/en-bundle/",
+            "root_relative_attribute_count": 65,
+            "contractual_resource_attribute_count": 31,
+            "bad_base_attributes": [],
+            "nonbase_navigation_hrefs": [
+              "/rss/",
+              "/atom/"
+            ],
+            "attachments": [
+              {
+                "label": "direct_same_filename",
+                "html_href": "photo.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/en/posts/en-bundle/",
+                "resolved_url": "https://example.test/blog/en/posts/en-bundle/photo.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                "pass": true
+              },
+              {
+                "label": "nested_relative_link",
+                "html_href": "nested/deep.bin",
+                "match_count": 1,
+                "page_url": "https://example.test/blog/en/posts/en-bundle/",
+                "resolved_url": "https://example.test/blog/en/posts/en-bundle/nested/deep.bin",
+                "resolved_within_base": true,
+                "physical_within_dist": true,
+                "placement_ok": true,
+                "expected_bytes_match": true,
+                "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                "pass": true
+              }
+            ],
+            "pass": true
+          }
+        ],
+        "forbidden_routes_present": [],
+        "base_segment_in_dist": false
+      }
+    },
+    {
+      "name": "pnpm-zh-cn-blog_same_filename_locale_isolation",
+      "pass": true,
+      "details": {
+        "direct_photo_hashes": [
+          "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+          "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f"
+        ]
+      }
+    }
+  ],
+  "raw_diagnostics": {
+    "fixture_assets": [
+      {
+        "path": "assets/dep-compat-fixture/index.mdx",
+        "expected": "93585b94c83bbe018badba8c2a3651bc7a598649d1a95687cf00c5cec4b44b44",
+        "actual": "93585b94c83bbe018badba8c2a3651bc7a598649d1a95687cf00c5cec4b44b44",
+        "pass": true
+      },
+      {
+        "path": "assets/dep-compat-fixture/ProbePanel.astro",
+        "expected": "a3975081380acb2fcf518d7d75e4b255e3cce194fd1be630265d84cc70ddae5d",
+        "actual": "a3975081380acb2fcf518d7d75e4b255e3cce194fd1be630265d84cc70ddae5d",
+        "pass": true
+      },
+      {
+        "path": "assets/content/posts/en-bundle/index.md",
+        "expected": "ef6a93e91b9150da06efddd1902196098a3ba94b44832ffab38d83dabe233b81",
+        "actual": "ef6a93e91b9150da06efddd1902196098a3ba94b44832ffab38d83dabe233b81",
+        "pass": true
+      },
+      {
+        "path": "assets/content/posts/en-bundle/photo.bin",
+        "expected": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+        "actual": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+        "pass": true
+      },
+      {
+        "path": "assets/content/posts/en-bundle/nested/deep.bin",
+        "expected": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+        "actual": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+        "pass": true
+      },
+      {
+        "path": "assets/content/posts/zh-bundle/index.md",
+        "expected": "f86aca284cc2b6bf87a1cd54d020c30aafc9477c2e25ef07cbfde72b5e1ee862",
+        "actual": "f86aca284cc2b6bf87a1cd54d020c30aafc9477c2e25ef07cbfde72b5e1ee862",
+        "pass": true
+      },
+      {
+        "path": "assets/content/posts/zh-bundle/photo.bin",
+        "expected": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+        "actual": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+        "pass": true
+      },
+      {
+        "path": "assets/content/posts/zh-bundle/nested/deep.bin",
+        "expected": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+        "actual": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+        "pass": true
+      }
+    ],
+    "capacity": {
+      "policy": {
+        "filesystem": "/",
+        "warn_used_percent": 85,
+        "warn_before_large_install_percent": 90,
+        "stop_used_percent": 95
+      },
+      "minimum_available_kib": 45098092,
+      "files": [
+        {
+          "file": "evidence/capacity/candidate-install-after.json",
+          "pass": true,
+          "available_kib": 45217216,
+          "computed_used_percent": 62.87296940265962,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/candidate-install-before.json",
+          "pass": true,
+          "available_kib": 45229220,
+          "computed_used_percent": 62.86325185967414,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/candidate-pack-after.json",
+          "pass": true,
+          "available_kib": 45207856,
+          "computed_used_percent": 62.88054656046902,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/candidate-pack-before.json",
+          "pass": true,
+          "available_kib": 45216180,
+          "computed_used_percent": 62.87380807098126,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/final.json",
+          "pass": true,
+          "available_kib": 45322008,
+          "computed_used_percent": 62.78813761621061,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/initial.json",
+          "pass": true,
+          "available_kib": 45229652,
+          "computed_used_percent": 62.86290214469833,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/npm-en-blog-after.json",
+          "pass": true,
+          "available_kib": 45131072,
+          "computed_used_percent": 62.94270515931913,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/npm-en-blog-before.json",
+          "pass": true,
+          "available_kib": 45140668,
+          "computed_used_percent": 62.934936953513684,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/npm-en-root-after.json",
+          "pass": true,
+          "available_kib": 45140700,
+          "computed_used_percent": 62.934911048700656,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/npm-en-root-before.json",
+          "pass": true,
+          "available_kib": 45149548,
+          "computed_used_percent": 62.92774836789964,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/npm-install-after.json",
+          "pass": true,
+          "available_kib": 45162176,
+          "computed_used_percent": 62.917525681060205,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/npm-install-before.json",
+          "pass": true,
+          "available_kib": 45207504,
+          "computed_used_percent": 62.88083151341228,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/npm-zh-cn-blog-after.json",
+          "pass": true,
+          "available_kib": 45114884,
+          "computed_used_percent": 62.95580975660744,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/npm-zh-cn-blog-before.json",
+          "pass": true,
+          "available_kib": 45121288,
+          "computed_used_percent": 62.9506255559011,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/npm-zh-cn-root-after.json",
+          "pass": true,
+          "available_kib": 45121356,
+          "computed_used_percent": 62.95057050817342,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/npm-zh-cn-root-before.json",
+          "pass": true,
+          "available_kib": 45131072,
+          "computed_used_percent": 62.94270515931913,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/pnpm-en-blog-after.json",
+          "pass": true,
+          "available_kib": 45098092,
+          "computed_used_percent": 62.96940330724158,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/pnpm-en-blog-before.json",
+          "pass": true,
+          "available_kib": 45105244,
+          "computed_used_percent": 62.963613581530794,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/pnpm-en-root-after.json",
+          "pass": true,
+          "available_kib": 45105244,
+          "computed_used_percent": 62.963613581530794,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/pnpm-en-root-before.json",
+          "pass": true,
+          "available_kib": 45114884,
+          "computed_used_percent": 62.95580975660744,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/pnpm-install-after.json",
+          "pass": true,
+          "available_kib": 45150752,
+          "computed_used_percent": 62.92677369930962,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/pnpm-install-before.json",
+          "pass": true,
+          "available_kib": 45158532,
+          "computed_used_percent": 62.92047559164327,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/pnpm-zh-cn-blog-after.json",
+          "pass": true,
+          "available_kib": 45323008,
+          "computed_used_percent": 62.78732809080362,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/pnpm-zh-cn-blog-before.json",
+          "pass": true,
+          "available_kib": 45323812,
+          "computed_used_percent": 62.786677232376405,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/pnpm-zh-cn-root-after.json",
+          "pass": true,
+          "available_kib": 45323816,
+          "computed_used_percent": 62.78667399427478,
+          "warnings": []
+        },
+        {
+          "file": "evidence/capacity/pnpm-zh-cn-root-before.json",
+          "pass": true,
+          "available_kib": 45098092,
+          "computed_used_percent": 62.96940330724158,
+          "warnings": []
+        }
+      ]
+    }
+  }
+}

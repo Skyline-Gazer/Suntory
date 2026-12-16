@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "run_id": "gen8-03ed-final2",
+  "generated_at_utc": "2026-12-16T14:45:24.096Z",
+  "runner_root": "<MATRIX_RUN_ROOT>",
+  "runner_sha256": "6cf31f4959287b6644600e1de025d041215798687ec43ee3982c4767a1efc4cf",
+  "verifier_sha256": "797db263a1f2619f7b7c989845b00d06627be69d9f8fa6056ea55549d4c3d45b",
+  "config_sha256": "0943c15d0df3beb7de91383a51084407accbab5ac02f43dbb29ea871a65e6a1b",
+  "candidate": {
+    "commit": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+    "tree": "087a2934fe93a4096ab7f9150ea2c03626386520",
+    "source_archive_sha256": "8b56a284847ab45bf76ed40702d47d322f738d60c532bd12afb473fc122679d8",
+    "source_tree_aggregate_sha256": "5d8dae62f1fafbb31b83062f85215acb10f581912e488608aaf6514879eb6a57",
+    "source_dirty_before": true,
+    "source_dirty_after": true
+  },
+  "tools": {
+    "node": {
+      "version": "v24.22.3",
+      "binary": "/usr/bin/node",
+      "sha256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+    },
+    "npm": {
+      "version": "11.19.1",
+      "binary": "/usr/bin/npm",
+      "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+    },
+    "pnpm": {
+      "version": "12.23.0",
+      "binary": "tools/pnpm-tool/pnpm",
+      "sha256": "7bcda7cb0dceafa61d36b9921055f3d7443a6414d8454aaefd343e0d09d39d55"
+    }
+  },
+  "tarball": {
+    "path": "pack/suntory-theme-6.17.0.tgz",
+    "filename": "suntory-theme-6.17.0.tgz",
+    "sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+    "bytes": 608010,
+    "name": "suntory-theme",
+    "version": "6.17.0",
+    "package_json_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+    "integration_bundle_sha256": "c219983f2f0b8c4a1ae4b572577e7e76893c67a762684362b2192769fdf02410",
+    "contents_count": 318
+  },
+  "capacity_policy": {
+    "filesystem": "/",
+    "warn_used_percent": 85,
+    "warn_before_large_install_percent": 90,
+    "stop_used_percent": 95
+  },
+  "installed_sites": {
+    "npm": "<MATRIX_RUN_ROOT>/runs/gen8-03ed-final2/consumers/npm",
+    "pnpm": "<MATRIX_RUN_ROOT>/runs/gen8-03ed-final2/consumers/pnpm"
+  },
+  "environment": {
+    "path": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "tmpdir": "tmp",
+    "npm_config_cache": "cache/npm",
+    "home_preserved": true,
+    "xdg_preserved": true,
+    "pnpm_home_preserved": true
+  },
+  "cells": [
+    {
+      "id": "npm-en-root",
+      "manager": "npm",
+      "locale": "en",
+      "base": "/",
+      "build_exit": 0,
+      "dist_present": true,
+      "evidence_dir": "evidence/cells/npm-en-root",
+      "config_sha256": "7a58a12810fcb74f13ea53909b92275488e054abdf10e6565db328d9a95ff436"
+    },
+    {
+      "id": "npm-en-blog",
+      "manager": "npm",
+      "locale": "en",
+      "base": "/blog/",
+      "build_exit": 0,
+      "dist_present": true,
+      "evidence_dir": "evidence/cells/npm-en-blog",
+      "config_sha256": "7a58a12810fcb74f13ea53909b92275488e054abdf10e6565db328d9a95ff436"
+    },
+    {
+      "id": "npm-zh-cn-root",
+      "manager": "npm",
+      "locale": "zh-cn",
+      "base": "/",
+      "build_exit": 0,
+      "dist_present": true,
+      "evidence_dir": "evidence/cells/npm-zh-cn-root",
+      "config_sha256": "7153345de5fa099da177ea961129bdd92b7784bba7d5f64c62e782e24aee49af"
+    },
+    {
+      "id": "npm-zh-cn-blog",
+      "manager": "npm",
+      "locale": "zh-cn",
+      "base": "/blog/",
+      "build_exit": 0,
+      "dist_present": true,
+      "evidence_dir": "evidence/cells/npm-zh-cn-blog",
+      "config_sha256": "7153345de5fa099da177ea961129bdd92b7784bba7d5f64c62e782e24aee49af"
+    },
+    {
+      "id": "pnpm-en-root",
+      "manager": "pnpm",
+      "locale": "en",
+      "base": "/",
+      "build_exit": 0,
+      "dist_present": true,
+      "evidence_dir": "evidence/cells/pnpm-en-root",
+      "config_sha256": "7a58a12810fcb74f13ea53909b92275488e054abdf10e6565db328d9a95ff436"
+    },
+    {
+      "id": "pnpm-en-blog",
+      "manager": "pnpm",
+      "locale": "en",
+      "base": "/blog/",
+      "build_exit": 0,
+      "dist_present": true,
+      "evidence_dir": "evidence/cells/pnpm-en-blog",
+      "config_sha256": "7a58a12810fcb74f13ea53909b92275488e054abdf10e6565db328d9a95ff436"
+    },
+    {
+      "id": "pnpm-zh-cn-root",
+      "manager": "pnpm",
+      "locale": "zh-cn",
+      "base": "/",
+      "build_exit": 0,
+      "dist_present": true,
+      "evidence_dir": "evidence/cells/pnpm-zh-cn-root",
+      "config_sha256": "7153345de5fa099da177ea961129bdd92b7784bba7d5f64c62e782e24aee49af"
+    },
+    {
+      "id": "pnpm-zh-cn-blog",
+      "manager": "pnpm",
+      "locale": "zh-cn",
+      "base": "/blog/",
+      "build_exit": 0,
+      "dist_present": true,
+      "evidence_dir": "evidence/cells/pnpm-zh-cn-blog",
+      "config_sha256": "7153345de5fa099da177ea961129bdd92b7784bba7d5f64c62e782e24aee49af"
+    }
+  ]
+}
