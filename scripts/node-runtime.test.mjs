@@ -28,6 +28,16 @@ const localCalls = new Set([
 	"qualification.yml",
 	"biome.yml",
 ]);
+const targetCheck = `set -euo pipefail
+expected=$GITHUB_SHA
+if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+  expected=$DISPATCH_SHA
+  [[ "$REQUESTED" == "$expected" ]]
+else
+  [[ -z "$REQUESTED" || "$REQUESTED" == "$expected" ]]
+fi
+[[ "$expected" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$expected" ]]
+git log -1 --format='commit=%H parents=%P tree=%T'`;
 const inputs = {
 	runtime: process.versions.node,
 	engines: Object.fromEntries(
@@ -89,11 +99,13 @@ function assertRuntimePolicy({ runtime, engines, guides, targets, jobs }) {
 			}
 			if (path === "biome.yml") {
 				const commands = job.steps
+					.filter((step) => step.run?.trim() !== targetCheck)
 					.filter((step) => step.run)
 					.map((step) => step.run);
 				const allowed = job.steps.every((step) =>
 					step.run
-						? /^biome ci \.\/(src|scripts) --reporter=github$/.test(step.run)
+						? step.run.trim() === targetCheck ||
+							/^biome ci \.\/(src|scripts) --reporter=github$/.test(step.run)
 						: /^(actions\/checkout|biomejs\/setup-biome)@[a-f0-9]{40}$/.test(
 								step.uses,
 							),
@@ -237,3 +249,36 @@ test("removed callee setup and matrix inclusions fail closed", () => {
 	};
 	assert.throws(() => assertRuntimePolicy(z), /policy drift/);
 });
+
+for (const [name, id] of [
+	["biome", "quality"],
+	["asset-provenance", "audit"],
+]) {
+	test(`${name} preserves direct checks and verifies the exact called target`, () => {
+		const wf = parse(read(`.github/workflows/${name}.yml`));
+		assert.deepEqual(wf.on.workflow_call?.inputs, {
+			target_sha: { required: true, type: "string" },
+		});
+		assert.deepEqual(wf.permissions, { contents: "read" });
+		assert.deepEqual(Object.keys(wf.on).sort(), [
+			"pull_request",
+			"push",
+			"workflow_call",
+		]);
+		for (const event of ["pull_request", "push"])
+			assert.deepEqual(wf.on[event], { branches: ["main", "dev"] });
+		const [checkout, verify] = wf.jobs[id].steps;
+		assert.equal(checkout.with.ref, "${{ inputs.target_sha || github.sha }}");
+		assert.equal(checkout.with["persist-credentials"], false);
+		assert.deepEqual(verify.env, {
+			REQUESTED: "${{ inputs.target_sha }}",
+			DISPATCH_SHA: "${{ github.event.inputs.target_sha }}",
+		});
+		assert.equal(verify.run.trim(), targetCheck);
+		assert.equal(verify.shell, "bash");
+		assert.equal(wf.jobs[id].if, undefined);
+		assert.equal(wf.jobs[id]["continue-on-error"], undefined);
+		assert.equal(verify.if, undefined);
+		assert.equal(verify["continue-on-error"], undefined);
+	});
+}
