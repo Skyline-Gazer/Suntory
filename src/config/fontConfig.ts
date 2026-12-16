@@ -26,32 +26,63 @@ import type { FontDefinition, FontSelectionConfig } from "@/types/fontConfig";
 // ─── Astro Font API 字体定义 ───────────────────────────────
 // 适用于 Astro Font API 的字体配置，支持自动下载、缓存和优化加载
 // 本地开发调试的情况下，修改后需要每次重启开发服务器才能生效
+function localFaces(
+	id: string,
+	weights: number[],
+	latin: string,
+	cyrillic: string,
+) {
+	return Object.entries({ latin, cyrillic }).flatMap(([subset, range]) =>
+		weights.map((weight) => ({
+			src: [`@fontsource/${id}/files/${id}-${subset}-${weight}-normal.woff2`],
+			weight,
+			style: "normal",
+			unicodeRange: range.split(","),
+		})),
+	);
+}
+
 export const fontsList: FontDefinition[] = [
 	{
 		name: "Zen Maru Gothic",
 		cssVariable: "--font-zen-maru-gothic",
-		provider: "fontsource",
-		weights: ["300", "400", "500", "600", "700"],
-		styles: ["normal"],
-		subsets: ["latin", "cyrillic"],
+		provider: "local",
+		options: {
+			variants: localFaces(
+				"zen-maru-gothic",
+				[300, 400, 500, 700],
+				"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+				"U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116",
+			),
+		},
 		fallbacks: ["sans-serif"],
 	},
 	{
 		name: "Inter",
 		cssVariable: "--font-inter",
-		provider: "fontsource",
-		weights: ["300", "400", "500", "600", "700"],
-		styles: ["normal"],
-		subsets: ["latin", "cyrillic"],
+		provider: "local",
+		options: {
+			variants: localFaces(
+				"inter",
+				[300, 400, 500, 600, 700],
+				"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+				"U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116",
+			),
+		},
 		fallbacks: ["sans-serif"],
 	},
 	{
 		name: "JetBrains Mono",
 		cssVariable: "--font-jetbrains-mono",
-		provider: "fontsource",
-		weights: ["400", "700"],
-		styles: ["normal"],
-		subsets: ["latin", "cyrillic"],
+		provider: "local",
+		options: {
+			variants: localFaces(
+				"jetbrains-mono",
+				[400, 700],
+				"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+				"U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116",
+			),
+		},
 		fallbacks: [
 			"ui-monospace",
 			"SFMono-Regular",
