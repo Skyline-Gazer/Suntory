@@ -11,6 +11,14 @@ Every PR to and push on dev or main SHALL report quality, Astro Check for Node.j
 - **WHEN** a complete comparison contains only eligible repository prose
 - **THEN** documentation validation, quality, applicable security and provenance controls run, with zero site builds, browser runs or package qualification and no missing required context
 
+#### Scenario: Proven prose and PlantUML coverage
+- **WHEN** trusted comparison proves repository-only narrative edits, inert new documentation or existing archived narrative outside active dependencies
+- **THEN** require all six PlantUML source assertions in Check and report the built F-40 assertion NOT APPLICABLE without a site. Product and qualifying paths SHALL also require F-40 once against their existing Build.
+
+#### Scenario: Unproven paragraph context
+- **WHEN** the old or new blob, protected base, prose context or exclusion inventory is unverified, or an archive moves files
+- **THEN** require full qualification. A filename or candidate declaration SHALL NOT establish exclusion.
+
 #### Scenario: Ambiguous or mixed inputs
 - **WHEN** documentation accompanies a deleted package input, a rename crosses classes, or comparison data is incomplete
 - **THEN** the broader applicable checks run, unknown scope requires full coverage, and unverifiable revision identity or an unsuccessful classifier blocks acceptance
@@ -78,7 +86,7 @@ The existing integration point SHALL enforce the reviewed base policy, complete 
 After prospective R8.5 activation only ordinary proven body prose MAY change full feed payload with one build and mandatory publication assertions. Qualifying changes and RCs SHALL retain independent XML determinism assertions and unchanged clock telemetry. Qualification SHALL preserve DEP-COMPAT P-01 through P-26 by evidence type, all five activation duties and applicable R9, I4C, I4D, I4E, ML1, R12 and security outcomes.
 
 #### Scenario: Full feed prose
-- **WHEN** only ordinary demo paragraph text changes
+- **WHEN** only visible body paragraphs of existing unshipped demo articles change with proven unchanged structure and publication inputs
 - **THEN** assert intended page and feed text, identity, visibility, canonical and locale positives and negatives on one output and report comparison as NOT APPLICABLE
 
 #### Scenario: Behavioral change

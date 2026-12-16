@@ -6,6 +6,8 @@ The [#159 candidate](https://github.com/Skyline-Gazer/Suntory/actions/runs/49490
 
 ## What Changes
 
+- Owner adjustment after the first Apply checkpoint. Evaluate ordinary repository prose, safe documentation additions, archived narratives and visible unshipped demo paragraphs by impact. Retain all six source safety assertions on every Check and one F-40 output assertion in product Build. Investigate native protection read-only and verify pinned local fonts before adoption.
+
 - Keep the three protected producers on dev and main. Use conservative Git diffs and native Actions conditions to distinguish documentation, routine product and qualifying changes. Report inapplicability explicitly.
 - Target under 60 seconds for documentation and under 180 seconds for routine product feedback. Measure the whole required path and preserve correctness when targets are missed.
 - Build the routine site once, share its output, run each applicable browser case once and delete duplicate assertions, rebuilds and routine frozen batches.
