@@ -250,6 +250,7 @@ test("removed callee setup and matrix inclusions fail closed", () => {
 	assert.throws(() => assertRuntimePolicy(z), /policy drift/);
 });
 
+const expression = (body) => `\${{ ${body} }}`;
 for (const [name, id] of [
 	["biome", "quality"],
 	["asset-provenance", "audit"],
@@ -268,11 +269,14 @@ for (const [name, id] of [
 		for (const event of ["pull_request", "push"])
 			assert.deepEqual(wf.on[event], { branches: ["main", "dev"] });
 		const [checkout, verify] = wf.jobs[id].steps;
-		assert.equal(checkout.with.ref, "${{ inputs.target_sha || github.sha }}");
+		assert.equal(
+			checkout.with.ref,
+			expression("inputs.target_sha || github.sha"),
+		);
 		assert.equal(checkout.with["persist-credentials"], false);
 		assert.deepEqual(verify.env, {
-			REQUESTED: "${{ inputs.target_sha }}",
-			DISPATCH_SHA: "${{ github.event.inputs.target_sha }}",
+			REQUESTED: expression("inputs.target_sha"),
+			DISPATCH_SHA: expression("github.event.inputs.target_sha"),
 		});
 		assert.equal(verify.run.trim(), targetCheck);
 		assert.equal(verify.shell, "bash");
@@ -282,3 +286,19 @@ for (const [name, id] of [
 		assert.equal(verify["continue-on-error"], undefined);
 	});
 }
+
+test("production renders the fingerprint instant even when caches are restored", () => {
+	const steps = workflow("build").build.steps;
+	const fingerprint = steps.find((step) => step.id === "fingerprint");
+	const production = steps.find((step) => step.name === "Run Production Build");
+	assert.ok(steps.indexOf(fingerprint) < steps.indexOf(production));
+	assert.match(fingerprint.run, /buildInstant: instant/);
+	assert.match(fingerprint.run, /effective_build_instant=' \+ instant/);
+	assert.match(fingerprint.run, /decision=rebuild/);
+	assert.equal(
+		production.env.SUNTORY_BUILD_INSTANT,
+		expression("steps.fingerprint.outputs.effective_build_instant"),
+	);
+	assert.equal(production.if, undefined);
+	assert.match(production.run, /^pnpm build$/m);
+});

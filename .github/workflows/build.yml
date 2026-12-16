@@ -96,63 +96,37 @@ jobs:
       - name: Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)
         id: fingerprint
         run: |
-          node --import tsx -e "
-            import { buildFingerprint, compareAgainstManifest } from './scripts/lib/build-fingerprint.ts';
-            import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-            const prior = existsSync('build-manifest.json')
-              ? JSON.parse(readFileSync('build-manifest.json', 'utf8'))
-              : null;
-            const fingerprint = buildFingerprint({
-              root: process.cwd(),
-              toolchain: { node: process.version, astro: JSON.parse(readFileSync('./node_modules/astro/package.json', 'utf8')).version },
-              buildFlags: { BASE_URL: process.env.BASE_URL ?? '/' },
-              relevantEnv: { BASE_URL: process.env.BASE_URL ?? '/' },
-              buildInstant: process.env.SUNTORY_BUILD_INSTANT ?? 'unset',
-              // Complete-input coverage (review finding, PR #117): shipped
-              // application source (pages, layouts, components, styles,
-              // plugins, utils) affects rendered output and must invalidate
-              // the fingerprint, not just content + integration source.
-              appSourceDirs: ['src'],
-            });
-            const decision = compareAgainstManifest(fingerprint, prior);
-            console.log('fingerprint:', fingerprint.hash.slice(0, 16), decision.action, decision.reason);
-            writeFileSync('fingerprint.json', fingerprint.evidence);
-            // Publish the REAL comparison decision (Sourcery/Devin review
-            // findings, PR #117): a successful pre-check that computed
-            // `rebuild` must never advertise skip-eligibility.
-            console.log('decision=' + (decision.action === 'skip' ? 'skip-eligible' : 'rebuild'));
-            // Export the instant the fingerprint actually hashed (Sourcery
-            // review finding, PR #117): when SUNTORY_BUILD_INSTANT is unset
-            // the fingerprint hashes the constant 'unset' while the build
-            // renders wall-clock stamps — two runs of one commit then share
-            // a hash despite differing rendered timestamps, so a skip could
-            // reuse output whose feed stamps differ. The consumer that skips
-            // must export this value and pass it as SUNTORY_BUILD_INSTANT to
-            // the build it skips, making the hashed instant the rendered one.
-            console.log('effective_build_instant=' + (process.env.SUNTORY_BUILD_INSTANT ?? 'unset'));
-          " 2>&1 | {
-            while IFS= read -r line; do
-              case "$line" in
-                decision=*|effective_build_instant=*) echo "$line" >> "$GITHUB_OUTPUT" ;;
-                *) echo "$line" ;;
-              esac
-            done
-          } || {
+          # Cache hits are advisory. CI still performs the full native build.
+          if ! node --import tsx --input-type=module <<'NODE'
+          import { buildFingerprint, compareAgainstManifest } from './scripts/lib/build-fingerprint.ts';
+          import { appendFileSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+          const requested = process.env.SUNTORY_BUILD_INSTANT;
+          const instant = (requested && requested !== 'unset' ? new Date(requested) : new Date()).toISOString();
+          appendFileSync(process.env.GITHUB_OUTPUT, 'effective_build_instant=' + instant + '\n');
+          const prior = existsSync('build-manifest.json')
+            ? JSON.parse(readFileSync('build-manifest.json', 'utf8'))
+            : null;
+          const fingerprint = buildFingerprint({
+            root: process.cwd(),
+            toolchain: { node: process.version, astro: JSON.parse(readFileSync('./node_modules/astro/package.json', 'utf8')).version },
+            buildFlags: { BASE_URL: '/' },
+            relevantEnv: { BASE_URL: '/' },
+            buildInstant: instant,
+            appSourceDirs: ['src'],
+          });
+          const decision = compareAgainstManifest(fingerprint, prior);
+          console.log('fingerprint:', fingerprint.hash.slice(0, 16), decision.action, decision.reason);
+          writeFileSync('fingerprint.json', fingerprint.evidence);
+          appendFileSync(process.env.GITHUB_OUTPUT, 'decision=' + (decision.action === 'skip' ? 'skip-eligible' : 'rebuild') + '\n');
+          NODE
+          then
             echo "::warning::content-hash pre-check failed closed; forcing full native build (Option A)"
             echo "decision=rebuild" >> "$GITHUB_OUTPUT"
-            exit 0
-          }
+          fi
 
-      # The pre-check records skip-eligibility but CI always runs the full
-      # native static build (Option A) on PR heads: correctness first, the
-      # dual cache still shortens it. A deployment pipeline may consume the
-      # decision to skip when fingerprint + manifest match (OUT-0425) — and
-      # when it does, it must forward `steps.fingerprint.outputs
-      # .effective_build_instant` as SUNTORY_BUILD_INSTANT to the build it
-      # skips (see the pre-check step), so the hashed instant is the
-      # rendered one.
       - name: Run Production Build
         env:
+          SUNTORY_BUILD_INSTANT: ${{ steps.fingerprint.outputs.effective_build_instant }}
           BASE_URL: /
         run: |
           rm -rf -- dist
