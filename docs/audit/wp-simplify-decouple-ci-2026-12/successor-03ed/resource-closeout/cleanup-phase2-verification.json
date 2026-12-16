@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS",
+  "generated_at_utc": "2026-12-16T15:08:37Z",
+  "scope": "Independent read-only verification of cleanup-phase2-safe-duplicates",
+  "report": {
+    "path": "/home/ian/workspace/suntory-continuity/154-final/resource-closeout/cleanup-phase2-safe-duplicates.json",
+    "sha256": "207afd7f46868888ff8898d4b6e9b35aeb9f74ae40bc7a11d539b20fdf39d1b1",
+    "sha256_file": "/home/ian/workspace/suntory-continuity/154-final/resource-closeout/cleanup-phase2-safe-duplicates.sha256",
+    "sha256_file_match": true
+  },
+  "target_invariants": {
+    "removed_count": 43,
+    "failed_count": 0,
+    "failed_targets": [],
+    "all_removed_targets_in_prior_disposable_allowlist_or_tarball_reconciliation": true,
+    "remaining_removed_target_paths": 0,
+    "removed_nominal_kib": 4097252,
+    "sum_target_bytes_before_kib": 4097252,
+    "tmpfs_removed_nominal_kib": 4014208,
+    "ext4_removed_nominal_kib": 83044
+  },
+  "measurement_invariants": {
+    "df_before_after_used_deltas_match": true,
+    "df_delta_tmpfs_bytes": 4110548992,
+    "df_delta_ext4_bytes": 84807680,
+    "tmpfs_delta_matches_removed_nominal_bytes": true,
+    "ext4_nominal_removed_bytes": 85037056,
+    "ext4_delta_minus_nominal_bytes": -229376,
+    "ext4_accounting_note": "Normal filesystem block accounting difference"
+  },
+  "retained_invariants": {
+    "primary_evidence_intact": true,
+    "registered_worktrees_intact": true,
+    "shared_caches_intact": true,
+    "unrelated_projects_intact": true,
+    "protected_worktree": "/home/ian/workspace/suntory-worktrees/simplify-decouple-ci",
+    "protected_worktree_dirty_files_match_checkpoint": true,
+    "protected_dirty_sha256": {
+      "scripts/lib/consumer-contract.mjs": "e4737e2b8ebad1ca6d1364118cf1d8b505db2dbfcffee24aba074fb695c017a2",
+      "scripts/lib/dep-compat-consumer.mjs": "02fa08c6359015c4847ab7b2d6c69433c69784d292c75f7e1cb3a161d7d38eb0",
+      "scripts/wp-l5-dep-compat.test.mjs": "2a1f44527477539996b3976c74c669c6a01a00b1b5a6d89946a18391e66692d4",
+      "openspec/changes/simplify-decouple-ci/tasks.md": "fe0ddb637976016db33ed3c22e6e9d7c4e01a31246d926229e7bcfcbfef2c08f"
+    },
+    "retained_primary_evidence_sha256": {
+      "a8bbb30e_evidence_run_json": "16d229f9cdb7f0e7f04e478c2cb05c4a3089289e5844d5bf2e934b484e3bbc9c",
+      "a8bbb30e_evidence_verification_json": "09146436282c89aac67e83950bce1928f598646552480db511620e3d525312e0",
+      "a8bbb30e_pack_tgz": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+      "a8bbb30e_source_tar": "584ad7f6ee126c26204eea896b08d188df6676361f3a80cdc129db1dee8b785d",
+      "03ed_final2_evidence_run_json": "67363c4079a7623d0e2af814744c96452850712fdb8ce53e8e340a6f62042541",
+      "03ed_final2_evidence_verification_json": "a77e708eb76159ee6e4bdc27e802eef07f91ee5378c1afce15ff17fcd79c99b7",
+      "03ed_final2_pack_tgz": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+      "03ed_final2_source_tar": "8b56a284847ab45bf76ed40702d47d322f738d60c532bd12afb473fc122679d8"
+    }
+  },
+  "discrepancies": [],
+  "observations": [
+    "All 43 listed removed targets are absent.",
+    "Tmpfs reclaim matches removed nominal target bytes exactly.",
+    "Ext4 reclaim is 229376 bytes lower than nominal removed KiB due to normal block accounting."
+  ]
+}

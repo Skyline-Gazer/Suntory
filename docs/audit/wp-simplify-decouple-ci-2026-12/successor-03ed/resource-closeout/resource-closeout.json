@@ -1,0 +1,992 @@
+{
+  "schema_version": 1,
+  "gate": "GATE-RESOURCE-CLOSEOUT",
+  "work_package": "WP-SIMPLIFY-DECOUPLE-CI",
+  "accountable_owner": "current incumbent Codex/GPT GC",
+  "generated_at_utc": "2026-12-16T15:44:23.191326Z",
+  "scope": "Bounded resource cleanup for #154 during active execution, without interrupting active tests, weakening test isolation, deleting protected evidence worktrees, or performing broad cleanup before #154 closeout.",
+  "authorization_and_policy": [
+    "Contract-Based Engineering",
+    "Existing Cleanup and Resource Management policy",
+    "Explicit allowlist cleanup; no glob deletion, force operation, protected-worktree removal, or shared-cache deletion."
+  ],
+  "filesystem_facts": {
+    "tmp": {
+      "mount_point": "/tmp",
+      "fstype": "tmpfs",
+      "finding": "Qualifications used /tmp despite the ext4 routing requirement."
+    },
+    "home_workspace_tmp": {
+      "mount_point": "/",
+      "fstype": "ext4",
+      "finding": "Intended disk-backed location for large qualification roots."
+    }
+  },
+  "cleanup_phases": [
+    {
+      "phase": "phase1-dependency-and-cache-cleanup",
+      "status": "completed",
+      "evidence": [
+        "cleanup-phase1-completion.json",
+        "cleanup-phase1-store-cache-pass.json"
+      ],
+      "completion_removed_targets": 21,
+      "store_cache_removed_targets": 25,
+      "runner_reported_root_reclaim_kib": 14799436,
+      "measured_df_reclaim_bytes": null,
+      "measurement_note": "Phase 1 records root-size accounting and removed paths, but no before/after df snapshot is present. It is excluded from the directly measured total."
+    },
+    {
+      "phase": "phase2-allowlisted-duplicates",
+      "status": "completed_and_independently_verified",
+      "evidence": [
+        "cleanup-phase2-safe-duplicates.json",
+        "cleanup-phase2-safe-duplicates.sha256",
+        "cleanup-phase2-verification.json"
+      ],
+      "removed_count": 43,
+      "removed_nominal_kib": 4097252,
+      "measured_df_reclaim_bytes": 4195356672,
+      "measured_df_reclaim_by_filesystem_bytes": {
+        "tmpfs": 4110548992,
+        "ext4": 84807680
+      },
+      "independent_verifier_verdict": "PASS",
+      "independent_verifier_sha256": "f0259ec4d15288f3b50f51b81779d2bd49c19eebb5643ac75300c24ddabbf09c"
+    },
+    {
+      "phase": "phase3-post-publication-obsolete-qualification-roots",
+      "status": "completed",
+      "removed_count": 3,
+      "removed_nominal_kib": 7663012,
+      "measured_df_reclaim_bytes": 3253821440,
+      "measured_df_reclaim_note": "Only the final ext4 root deletion has a captured before/after df delta; the earlier two deletions have verified nominal accounting but no captured df delta.",
+      "targets": [
+        {
+          "path": "/tmp/s154-final-matrix-final",
+          "filesystem": "tmpfs",
+          "nominal_size_kib": 3148380,
+          "measured_before_after_reclaim_bytes": null,
+          "disposition": "REMOVED_AFTER_PUBLICATION",
+          "basis": "Canonical exact-candidate matrix evidence published before deletion."
+        },
+        {
+          "path": "/home/ian/workspace/tmp/s154-tarball-control-20261216",
+          "filesystem": "ext4",
+          "nominal_size_kib": 1279020,
+          "measured_before_after_reclaim_bytes": null,
+          "disposition": "REMOVED_AFTER_PUBLICATION",
+          "basis": "Canonical tarball and reconciliation published before deletion."
+        },
+        {
+          "path": "/home/ian/workspace/tmp/s154-final-matrix",
+          "filesystem": "ext4",
+          "nominal_size_kib": 3235612,
+          "measured_before_after_reclaim_bytes": 3253821440,
+          "disposition": "REMOVED_AFTER_PUBLICATION",
+          "basis": "Obsolete a8bbb30e matrix retained remotely at 90d731e0 before deletion. Root ext4 used bytes moved from 83844538368 to 80590716928."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "documented_nominal_reclaim_kib": 26559700,
+    "documented_nominal_reclaim_gib": 25.329303741455078,
+    "directly_measured_reclaim_bytes": 7449178112,
+    "directly_measured_reclaim_gib": 6.937587738037109,
+    "accounting_warning": "These are sequential, non-overlapping phases. The measured total excludes Phase 1 and the two Phase 3 deletions lacking before/after df snapshots; nominal totals are not substituted for measured capacity."
+  },
+  "current_storage_at_report_generation": {
+    "/tmp": {
+      "path": "/tmp",
+      "filesystem_device": "tmpfs",
+      "size_bytes": 16824721408,
+      "used_bytes": 2766843904,
+      "available_bytes": 14057877504,
+      "capacity_percent": "17%",
+      "mount_point": "/tmp"
+    },
+    "/": {
+      "path": "/",
+      "filesystem_device": "/dev/sda2",
+      "size_bytes": 126493868032,
+      "used_bytes": 76738875392,
+      "available_bytes": 49094004736,
+      "capacity_percent": "61%",
+      "mount_point": "/"
+    },
+    "root_change_since_phase3_after_snapshot_bytes": -3851841536,
+    "root_change_note": "This later snapshot reflects ongoing filesystem activity after Phase 3. It is not attributed to this gate and does not alter the independently recorded Phase 3 before/after deletion delta."
+  },
+  "post_publication_absence_verification": {
+    "/tmp/s154-final-matrix-final": true,
+    "/home/ian/workspace/tmp/s154-tarball-control-20261216": true,
+    "/home/ian/workspace/tmp/s154-final-matrix": true
+  },
+  "retained_qualification_and_scratch_entries": [
+    {
+      "path": "/home/ian/workspace/tmp/s154-5-budget",
+      "size_kib": 142572,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/home/ian/workspace/tmp/s154-5-gate",
+      "size_kib": 193856,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/home/ian/workspace/tmp/s154-5-i4e",
+      "size_kib": 40052,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/home/ian/workspace/tmp/s154-5-pack",
+      "size_kib": 482816,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/home/ian/workspace/tmp/s154-compat",
+      "size_kib": 924276,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/home/ian/workspace/tmp/s154-final-controls",
+      "size_kib": 11248,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/home/ian/workspace/tmp/s154-final-env",
+      "size_kib": 37256,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/home/ian/workspace/tmp/s154-final-peer",
+      "size_kib": 3348,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/home/ian/workspace/tmp/s154-final-r9",
+      "size_kib": 20840,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/home/ian/workspace/tmp/s154-final-trial",
+      "size_kib": 132004,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/browser-results.95833755.json",
+      "size_kib": 16,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/ci154-commit.patch",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/ci154.patch",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/ci154.py",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/npm-cache-test",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 npm probe/cache configuration artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/npm-correct-env.json",
+      "size_kib": 8,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 npm probe/cache configuration artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/npm-env-test.err",
+      "size_kib": 0,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 npm probe/cache configuration artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/npm-env-test.out",
+      "size_kib": 8,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 npm probe/cache configuration artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.default.after.list",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.default.archived.list",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.default.before.list",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.default.guard.list",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.invalid-empty.out",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.invalid-value.out",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.parity.before.list",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.qualifying.after.list",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.qualifying.guard.list",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.routine.after.list",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.routine.archived.list",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.routine.guard.list",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/playwright.union.archived.list",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 task 4.1/4.2 browser inventory, capture or invalid-input scratch; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/pnpm-home-test",
+      "size_kib": 0,
+      "disposition": "RETAINED",
+      "category": "retained_probable_related_probe",
+      "reason": "Adjacent #154 pnpm probe candidate with no internal marker; retained conservatively rather than deleted without attribution."
+    },
+    {
+      "path": "/tmp/s154-42-consolidated",
+      "size_kib": 68,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-42-scripts",
+      "size_kib": 128,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-42-v2",
+      "size_kib": 896,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-42-v2-check.err",
+      "size_kib": 0,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-42-v2-check.out",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-42-v2-dist-check.out",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-5-browser",
+      "size_kib": 104,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-5-peer",
+      "size_kib": 152,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-apply5-final",
+      "size_kib": 1740,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-browser",
+      "size_kib": 45796,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-budget-check.err",
+      "size_kib": 0,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-budget-check.out",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-candidate-run-49823116393.json",
+      "size_kib": 8,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-candidate-run-49823116393.log",
+      "size_kib": 4104,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-candidate-run-latest.json",
+      "size_kib": 8,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-catalog2.py",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-catalog3.py",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-closeout-review",
+      "size_kib": 28,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-compare",
+      "size_kib": 99988,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-config-probe",
+      "size_kib": 0,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-dep-p06-gibbs",
+      "size_kib": 32,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-dep-p06-godel",
+      "size_kib": 109596,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-distinct",
+      "size_kib": 32904,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-final-contract",
+      "size_kib": 44,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-final-controls-prep",
+      "size_kib": 76,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-final-env-runner.mjs",
+      "size_kib": 60,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-final-peer-staging",
+      "size_kib": 152,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-final-qa-pre.md",
+      "size_kib": 8,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-final-upstream",
+      "size_kib": 36,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-gate-owner-closeout",
+      "size_kib": 20,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-gate2.md",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-gh-repo.json",
+      "size_kib": 8,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-godel-check.out",
+      "size_kib": 48,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-godel-verify.out",
+      "size_kib": 48,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-handoff",
+      "size_kib": 1256,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-i4",
+      "size_kib": 12436,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-i4e-recovery-curie",
+      "size_kib": 744,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-i4e-recovery-lagrange",
+      "size_kib": 364,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-matrix-final-logs",
+      "size_kib": 8,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-matrix-final-logs-2",
+      "size_kib": 8,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-native-42",
+      "size_kib": 2136,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-negative-run-49823275333.json",
+      "size_kib": 8,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-negative-run-49823275333.log",
+      "size_kib": 4108,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-npm-check.err",
+      "size_kib": 0,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-npm-check.out",
+      "size_kib": 76,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-npm-config-probe",
+      "size_kib": 8,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-p15-control-jobs.json",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-p15-control-live.log",
+      "size_kib": 4892,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-p15-control-run.json",
+      "size_kib": 16,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-p15-invocation-removed",
+      "size_kib": 10312,
+      "disposition": "RETAINED",
+      "category": "active_authorized_worktree",
+      "reason": "Current candidate or exact P-15 negative-control worktree; active execution state."
+    },
+    {
+      "path": "/tmp/s154-pack-03ed",
+      "size_kib": 11184,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-pack-check.out",
+      "size_kib": 76,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-pagination",
+      "size_kib": 97552,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-pnpm-config-probe",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-qa-addendum.md",
+      "size_kib": 12,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-qa-last.md",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-r9-successor",
+      "size_kib": 12252,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Focused local R9 run, manual-pack comparison and negative lock-digest controls; qualification scratch, not a Git worktree."
+    },
+    {
+      "path": "/tmp/s154-rehearsal",
+      "size_kib": 900,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains WP #154 task 1.4 operational rehearsal report, receipts and fixture repository; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-review2.md",
+      "size_kib": 16,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/s154-rollback",
+      "size_kib": 1368,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-trace.Y1Ba7sba",
+      "size_kib": 56,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/s154-verify2.log",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/suntory-154-browser-summary.md",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_unclassified_related_scratch",
+      "reason": "Related #154 scratch/log/review artifact; no independent proof that it is disposable before #154 closeout."
+    },
+    {
+      "path": "/tmp/suntory-154-r8-stage",
+      "size_kib": 57700,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/suntory-ci154-Q5zqLJ",
+      "size_kib": 179240,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/suntory-maint.9MDGmSio",
+      "size_kib": 331488,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/suntory-runtime.ZIdbx2",
+      "size_kib": 175260,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/suntory154-browser-controls",
+      "size_kib": 444,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/suntory154-browser-controls.md",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/suntory154-check3",
+      "size_kib": 32084,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains raw #154 qualification, review, CI, recovery, or scratch evidence; retained until final #154 closeout and evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.1vin0qSA4l",
+      "size_kib": 0,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.3bUDKD4VsN",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.Ik1AXL4szR",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.OeoBZS3A3a",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.YSAhta2dMy",
+      "size_kib": 0,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.cja4zjXupy",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.q9QCXRIDmD",
+      "size_kib": 48,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Contains working copies of #154 simplify-decouple-ci design.md and tasks.md; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.uPRguq8NFS",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.vYa16NtDcZ",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.yLtTekxcwW",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    },
+    {
+      "path": "/tmp/tmp.zWkec0TKuD",
+      "size_kib": 4,
+      "disposition": "RETAINED",
+      "category": "retained_historical_evidence_or_scratch",
+      "reason": "Verified #154 CI script, patch or mktemp fixture artifact; retained until closeout evidence consolidation."
+    }
+  ],
+  "retained_shared_and_worktree_resources": [
+    {
+      "path": "/home/ian/workspace/suntory-worktrees/simplify-decouple-ci",
+      "disposition": "RETAINED",
+      "category": "protected_original_dirty_worktree",
+      "reason": "Protected dirty experimental worktree; exact recorded contents must be preserved.",
+      "size_kib": 1483736
+    },
+    {
+      "path": "/home/ian/workspace/suntory-worktrees/simplify-decouple-ci-r9",
+      "disposition": "RETAINED",
+      "category": "successor_candidate_worktree",
+      "reason": "Authorized successor candidate 03ed25f0; draft PR #166 unmerged.",
+      "size_kib": 11648
+    },
+    {
+      "path": "/tmp/suntory-audit-154.am6yLw0n",
+      "disposition": "RETAINED",
+      "category": "evidence_worktree",
+      "reason": "Active audit-and-analysis worktree used to preserve and publish evidence.",
+      "size_kib": 40520
+    },
+    {
+      "path": "/tmp/.pnpm-store",
+      "size_kib": 1199144,
+      "disposition": "RETAINED",
+      "category": "shared_dependency_cache",
+      "reason": "Shared dependency cache; not owned exclusively by one run and required for safe reuse."
+    },
+    {
+      "path": "/home/ian/workspace/tmp/npm-cache",
+      "size_kib": 1075332,
+      "disposition": "RETAINED",
+      "category": "shared_dependency_cache",
+      "reason": "Shared disk-backed npm cache; not a temporary qualification root."
+    }
+  ],
+  "retained_total_environment_kib": 3220672,
+  "protected_dirty_sha256": {
+    "openspec/changes/simplify-decouple-ci/tasks.md": "fe0ddb637976016db33ed3c22e6e9d7c4e01a31246d926229e7bcfcbfef2c08f",
+    "scripts/lib/consumer-contract.mjs": "e4737e2b8ebad1ca6d1364118cf1d8b505db2dbfcffee24aba074fb695c017a2",
+    "scripts/lib/dep-compat-consumer.mjs": "02fa08c6359015c4847ab7b2d6c69433c69784d292c75f7e1cb3a161d7d38eb0",
+    "scripts/wp-l5-dep-compat.test.mjs": "2a1f44527477539996b3976c74c669c6a01a00b1b5a6d89946a18391e66692d4"
+  },
+  "root_cause": {
+    "summary": "The ext4 routing requirement was not enforced at qualification-runner entry. The exact-candidate runner accepted /tmp/s154-final-matrix-final as runner_root, placed its private temporary tree, tool copy, candidate and consumer node_modules, npm cache, pnpm stores, and compile cache below it, while /tmp resolves to tmpfs.",
+    "evidence": [
+      "matrix/evidence/run.json: runner_root=/tmp/s154-final-matrix-final; environment.tmpdir=tmp; npm_config_cache=cache/npm; pnpm stores and 2,390 candidate dependency symlinks were private to that run",
+      "findmnt: /tmp is tmpfs; / is ext4",
+      "cleanup-phase1-completion.json and cleanup-phase1-store-cache-pass.json: repeated node_modules, build-prefix stores, npm/pnpm caches and node compile caches under per-attempt roots"
+    ]
+  },
+  "prevention_plan": [
+    "Fail closed at qualification runner entry unless the resolved runner root is on the required ext4 filesystem; do not fall back silently to /tmp.",
+    "Provide an explicit ext4-backed per-run root and install a lifecycle-bound cleanup trap that removes that exact run directory on completion or failure.",
+    "Reuse immutable, lock-verified disk-backed dependency caches and a single verified pnpm tool copy without sharing a mutable node_modules tree.",
+    "Keep per-run consumer and candidate dependency trees isolated where qualification requires it, and remove them only after compact evidence is durably persisted.",
+    "Emit before/after df and du accounting plus the resolved mount type in each run receipt so storage reclaim is auditable without repeating broad inventories.",
+    "After #154 reaches closeout, perform one final allowlisted removal of every remaining obsolete qualification environment; retain active worktrees, protected dirty work, published evidence and shared caches."
+  ],
+  "disposition": {
+    "gate_status": "PASS_PENDING_INDEPENDENT_REVIEW",
+    "required_conditions_verified_by_gc": [
+      "Published and continuity evidence preserved; protected worktree hashes unchanged.",
+      "No active tests or sessions interrupted; candidate, audit and P-15 control worktrees intact.",
+      "Deletions limited to prior verified duplicate targets and three post-publication obsolete roots.",
+      "Every retained top-level #154 environment or scratch artifact falling within the documented inventory scope is listed with a retention reason; final broad cleanup remains deferred until #154 closeout.",
+      "Before/after storage measurements and the separate nominal-versus-measured accounting are recorded.",
+      "Prevention plan addresses tmpfs placement, lifecycle cleanup, cache reuse, isolation and observable accounting."
+    ],
+    "remaining_constraint": "#154 is still open on DEP-COMPAT P-15 and its overall Gate remains fail closed. This resource-closeout does not activate contracts, modify CI, merge candidates, or expand cleanup authority."
+  },
+  "retained_inventory_scope": "Top-level entries in /tmp or /home/ian/workspace/tmp with a #154-specific name, plus top-level /tmp artifacts independently tied to #154 by content or provenance. Generic runtime, agent and unrelated-project entries without #154 attribution are excluded."
+}

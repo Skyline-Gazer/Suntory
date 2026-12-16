@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "gate": "GATE-RESOURCE-CLOSEOUT",
+  "work_package": "WP-SIMPLIFY-DECOUPLE-CI",
+  "verifier": "Gibbs (independent)",
+  "verification_timestamp_utc": "2026-12-16T15:39:32.669022Z",
+  "live_measurement_timestamp_utc": "2026-12-16T15:38:50.005910351Z",
+  "verdict": "UNVERIFIED",
+  "core_cleanup_invariants_verdict": "PASS",
+  "report_integrity_verdict": "FAIL",
+  "verdict_reason": "All three round-1 discrepancies are closed and the core cleanup, preservation, worktree, cache, and prevention invariants pass. The corrected report still cannot be certified PASS because its retained-inventory completeness claim omits at least 31 live top-level /tmp WP #154 scratch artifacts totaling 228 KiB.",
+  "reports": {
+    "report_generated_at_utc": "2026-12-16T15:29:01.116510Z",
+    "report_generated_at_local_mtime": "2026-12-16T23:29:01.117037588+08:00",
+    "resource_closeout_json": {
+      "path": "/tmp/suntory-audit-154.am6yLw0n/docs/audit/wp-simplify-decouple-ci-2026-12/successor-03ed/resource-closeout/resource-closeout.json",
+      "sha256": "d94e7191f0383ab32ccc15a2ca0616d4ca1a9a01b8dda3506049c0d2f55bb743",
+      "expected_sha256": "d94e7191f0383ab32ccc15a2ca0616d4ca1a9a01b8dda3506049c0d2f55bb743",
+      "sha256_match": true,
+      "bytes": 36021,
+      "json_valid": true
+    },
+    "resource_closeout_markdown": {
+      "path": "/tmp/suntory-audit-154.am6yLw0n/docs/audit/wp-simplify-decouple-ci-2026-12/successor-03ed/resource-closeout/resource-closeout.md",
+      "sha256": "82e9c4e72f6d5820b9cf84d9e495c862c48f54fefa23f60b86e02256eac2e977",
+      "expected_sha256": "82e9c4e72f6d5820b9cf84d9e495c862c48f54fefa23f60b86e02256eac2e977",
+      "sha256_match": true,
+      "bytes": 23037
+    },
+    "round1_preserved": {
+      "path": "/tmp/suntory-audit-154.am6yLw0n/docs/audit/wp-simplify-decouple-ci-2026-12/successor-03ed/resource-closeout/independent-verification-round1.json",
+      "sha256": "dfe7898955286e81d1eaee8a62b0dbbbea8c868bafdddc0efd08f3ef797199ce",
+      "expected_sha256": "dfe7898955286e81d1eaee8a62b0dbbbea8c868bafdddc0efd08f3ef797199ce",
+      "sha256_match": true
+    },
+    "phase_evidence": {
+      "cleanup_phase1_completion_sha256": "bad22352f2c88f4015b03e3ada86c41215f87da7fe4c9822ccd9480650ca8567",
+      "cleanup_phase1_store_cache_pass_sha256": "5268f40687c419e7957f9d2f027f5d8c8eefed5eb3b501d21243ec173f89a66f",
+      "cleanup_phase2_safe_duplicates_sha256": "207afd7f46868888ff8898d4b6e9b35aeb9f74ae40bc7a11d539b20fdf39d1b1",
+      "cleanup_phase2_verification_sha256": "f0259ec4d15288f3b50f51b81779d2bd49c19eebb5643ac75300c24ddabbf09c",
+      "phase1_phase2_sha256_sidecars_verified": true,
+      "phase2_independent_verifier_verdict": "PASS"
+    }
+  },
+  "prior_round_discrepancies": [
+    {
+      "id": "root_change_arithmetic",
+      "status": "CLOSED",
+      "recorded_bytes": -3890970624,
+      "expected_bytes": -3890970624,
+      "matches": true
+    },
+    {
+      "id": "retained_category_misclassification",
+      "status": "CLOSED",
+      "path": "/tmp/s154-r9-successor",
+      "reported_category": "retained_historical_evidence_or_scratch",
+      "reported_reason": "Focused local R9 run, manual-pack comparison and negative lock-digest controls; qualification scratch, not a Git worktree.",
+      "live_git_worktree_check": "git -C /tmp/s154-r9-successor rev-parse --is-inside-work-tree exited 128; not a Git worktree."
+    },
+    {
+      "id": "retained_inventory_completeness_prior_omissions",
+      "status": "CLOSED",
+      "added_paths": [
+        {
+          "path": "/tmp/s154-rehearsal",
+          "reported_kib": 900,
+          "live_kib": 900,
+          "exists": true
+        },
+        {
+          "path": "/tmp/tmp.q9QCXRIDmD",
+          "reported_kib": 48,
+          "live_kib": 48,
+          "exists": true
+        }
+      ]
+    }
+  ],
+  "filesystem": {
+    "mounts": {
+      "/": {
+        "filesystem": "/dev/sda2",
+        "fstype": "ext4"
+      },
+      "/tmp": {
+        "filesystem": "tmpfs",
+        "fstype": "tmpfs"
+      },
+      "/home/ian/workspace/tmp": {
+        "filesystem": "/dev/sda2",
+        "fstype": "ext4"
+      }
+    },
+    "report_snapshot": {
+      "/tmp": {
+        "filesystem": "tmpfs",
+        "size_bytes": 16824721408,
+        "used_bytes": 2766860288,
+        "available_bytes": 14057861120,
+        "capacity_percent": "17%"
+      },
+      "/": {
+        "filesystem": "/dev/sda2",
+        "size_bytes": 126493868032,
+        "used_bytes": 76699746304,
+        "available_bytes": 49133133824,
+        "capacity_percent": "61%"
+      },
+      "root_change_since_phase3_after_snapshot_bytes": -3890970624,
+      "root_change_arithmetic_check": "76699746304 - 80590716928 = -3890970624"
+    },
+    "live_at_verification": {
+      "/tmp": {
+        "filesystem": "tmpfs",
+        "size_kib": 16430392,
+        "used_kib": 2701812,
+        "available_kib": 13728580,
+        "size_bytes": 16824721408,
+        "used_bytes": 2766655488,
+        "available_bytes": 14058065920,
+        "capacity_percent": "17%"
+      },
+      "/": {
+        "filesystem": "/dev/sda2",
+        "size_kib": 123529168,
+        "used_kib": 74950864,
+        "available_kib": 47932808,
+        "size_bytes": 126493868032,
+        "used_bytes": 76749684736,
+        "available_bytes": 49083195392,
+        "capacity_percent": "61%"
+      }
+    },
+    "snapshot_to_live_delta_bytes": {
+      "tmp_used": -204800,
+      "root_used": 49938432,
+      "note": "Active work continued during verification; live drift is expected and is not attributed to this gate."
+    }
+  },
+  "cleanup_accounting": {
+    "phase1": {
+      "completion_removed_count": 21,
+      "completion_nominal_kib": 8276680,
+      "completion_root_accounted_kib": 7773072,
+      "store_cache_removed_count": 25,
+      "store_cache_nominal_kib": 7026364,
+      "store_cache_root_accounted_kib": 7026364,
+      "total_root_accounted_kib": 14799436,
+      "internal_target_overlaps": 0,
+      "directly_measured_df_bytes": null
+    },
+    "phase1_vs_phase2": {
+      "path_overlaps": 0,
+      "non_double_counting_verified": true
+    },
+    "phase2": {
+      "removed_count": 43,
+      "nominal_kib": 4097252,
+      "target_sum_kib": 4097252,
+      "measured_tmpfs_bytes": 4110548992,
+      "measured_ext4_bytes": 84807680,
+      "measured_total_bytes": 4195356672,
+      "failed_count": 0
+    },
+    "phase3": {
+      "removed_count": 3,
+      "nominal_kib": 7663012,
+      "target_sum_kib": 7663012,
+      "ext4_measured_before_after_delta_bytes": 3253821440,
+      "recorded_measured_bytes": 3253821440,
+      "phase2_child_phase3_parent_nested_path_note": "Phase 2 removed /tmp/s154-final-matrix-final/runs/gen8-a8bbb30e; Phase 3 removed parent /tmp/s154-final-matrix-final. Sequential accounting does not double-count the child: Phase 3 parent size was measured after Phase 2, and the tmpfs drop is consistent with the remaining parent."
+    },
+    "totals": {
+      "documented_nominal_reclaim_kib": 26559700,
+      "documented_nominal_reclaim_gib": 25.329303741455078,
+      "directly_measured_reclaim_bytes": 7449178112,
+      "directly_measured_reclaim_gib": 6.937587738037109,
+      "target_paths_checked": 92,
+      "remaining_target_paths": []
+    }
+  },
+  "post_publication_deletions": {
+    "targets": [
+      {
+        "path": "/tmp/s154-final-matrix-final",
+        "absent": true
+      },
+      {
+        "path": "/home/ian/workspace/tmp/s154-tarball-control-20261216",
+        "absent": true
+      },
+      {
+        "path": "/home/ian/workspace/tmp/s154-final-matrix",
+        "absent": true
+      }
+    ],
+    "all_three_absent": true,
+    "chronology": {
+      "successor_evidence_commit": "2b70e6857fc6104e26741abd51e6609e576fb99c",
+      "successor_evidence_commit_time": "2026-12-16T23:17:00+08:00",
+      "successor_evidence_on_origin_audit_and_analysis": true,
+      "a8bbb30e_matrix_commit": "90d731e020d00f1671eb59b703104a051c25d134",
+      "a8bbb30e_matrix_commit_time": "2026-12-16T20:57:48+08:00",
+      "a8bbb30e_matrix_on_origin_audit_and_analysis": true,
+      "ext4_tmp_parent_mtime": "2026-12-16T23:18:59.503504101+08:00",
+      "published_evidence_files_in_2b70e685": [
+        "docs/audit/wp-simplify-decouple-ci-2026-12/successor-03ed/matrix/evidence/run.json",
+        "docs/audit/wp-simplify-decouple-ci-2026-12/successor-03ed/tarball-reconciliation.json"
+      ],
+      "raw_03ed_runner_root": "/tmp/s154-final-matrix-final",
+      "raw_03ed_tmpdir": "tmp",
+      "raw_03ed_npm_config_cache": "cache/npm",
+      "raw_03ed_candidate_symlink_count": 2390,
+      "compact_03ed_runner_root": "<MATRIX_RUN_ROOT>"
+    }
+  },
+  "retained_inventory": {
+    "required_top_level_reported_count": 81,
+    "required_top_level_present_count": 81,
+    "required_top_level_missing": [],
+    "required_top_level_live_size_deltas": [],
+    "required_top_level_reported_sum_kib": 3220444,
+    "required_top_level_measured_sum_kib": 3220444,
+    "declared_retained_total_environment_kib": 3220444,
+    "markdown_table_row_count": 81,
+    "markdown_table_row_errors": [],
+    "shared_and_worktree_reported_count": 5,
+    "shared_and_worktree_missing": [],
+    "shared_and_worktree_live_size_deltas": [],
+    "shared_and_worktree_markdown_matches": true,
+    "live_size_check_command": "du -sk -- <81 retained entries + 5 shared/worktree resources>"
+  },
+  "protected_dirty_hashes": {
+    "openspec/changes/simplify-decouple-ci/tasks.md": {
+      "expected": "fe0ddb637976016db33ed3c22e6e9d7c4e01a31246d926229e7bcfcbfef2c08f",
+      "actual": "fe0ddb637976016db33ed3c22e6e9d7c4e01a31246d926229e7bcfcbfef2c08f",
+      "match": true
+    },
+    "scripts/lib/consumer-contract.mjs": {
+      "expected": "e4737e2b8ebad1ca6d1364118cf1d8b505db2dbfcffee24aba074fb695c017a2",
+      "actual": "e4737e2b8ebad1ca6d1364118cf1d8b505db2dbfcffee24aba074fb695c017a2",
+      "match": true
+    },
+    "scripts/lib/dep-compat-consumer.mjs": {
+      "expected": "02fa08c6359015c4847ab7b2d6c69433c69784d292c75f7e1cb3a161d7d38eb0",
+      "actual": "02fa08c6359015c4847ab7b2d6c69433c69784d292c75f7e1cb3a161d7d38eb0",
+      "match": true
+    },
+    "scripts/wp-l5-dep-compat.test.mjs": {
+      "expected": "2a1f44527477539996b3976c74c669c6a01a00b1b5a6d89946a18391e66692d4",
+      "actual": "2a1f44527477539996b3976c74c669c6a01a00b1b5a6d89946a18391e66692d4",
+      "match": true
+    }
+  },
+  "worktrees": [
+    {
+      "path": "/home/ian/workspace/Suntory",
+      "head": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+      "branch": "refs/heads/dev",
+      "intact": true
+    },
+    {
+      "path": "/home/ian/workspace/suntory-worktrees/simplify-decouple-ci",
+      "head": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+      "branch": "refs/heads/ci/simplify-decouple-ci",
+      "intact": true
+    },
+    {
+      "path": "/home/ian/workspace/suntory-worktrees/simplify-decouple-ci-r9",
+      "head": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+      "branch": "detached",
+      "intact": true
+    },
+    {
+      "path": "/tmp/s154-p15-invocation-removed",
+      "head": "cd24a205e3698abe8eec7b687e09e95b41cfa5d2",
+      "branch": "detached",
+      "intact": true
+    },
+    {
+      "path": "/tmp/suntory-audit-154.am6yLw0n",
+      "head": "2b70e6857fc6104e26741abd51e6609e576fb99c",
+      "branch": "detached",
+      "intact": true
+    }
+  ],
+  "shared_caches_and_unrelated": {
+    "checked_paths": [
+      {
+        "path": "/tmp/.pnpm-store",
+        "exists": true
+      },
+      {
+        "path": "/home/ian/workspace/tmp/npm-cache",
+        "exists": true
+      },
+      {
+        "path": "/tmp/suntory-maint.9MDGmSio",
+        "exists": true
+      },
+      {
+        "path": "/tmp/suntory-runtime.ZIdbx2",
+        "exists": true
+      },
+      {
+        "path": "/tmp/node-compile-cache",
+        "exists": true
+      },
+      {
+        "path": "/tmp/ref-repos",
+        "exists": true
+      },
+      {
+        "path": "/tmp/jav-wp02",
+        "exists": true
+      },
+      {
+        "path": "/tmp/wp02-230",
+        "exists": true
+      },
+      {
+        "path": "/tmp/gh-cli-cache",
+        "exists": true
+      },
+      {
+        "path": "/tmp/suntory-cleanup-audit-20261215.log",
+        "exists": true
+      }
+    ],
+    "all_exist": true,
+    "removed_target_overlaps": []
+  },
+  "prevention_plan_evidence": {
+    "runner_script": "/home/ian/workspace/suntory-continuity/154-final/green/matrix-runner.mjs",
+    "runner_root_enforcement": "Runner derives runnerRoot from import.meta.dirname and has no findmnt/statfs/tmpfs/ext4 fail-closed check; its capacity policy measures / with df -h / ; df -Pk / rather than checking runnerRoot.",
+    "raw_03ed_run_evidence": "/home/ian/workspace/suntory-continuity/154-final/r9-successor/matrix-gen8-03ed-final2/evidence/run.json",
+    "raw_03ed_symlinks_evidence": "/home/ian/workspace/suntory-continuity/154-final/r9-successor/matrix-gen8-03ed-final2/evidence/candidate/symlinks.json",
+    "raw_03ed_runner_root": "/tmp/s154-final-matrix-final",
+    "raw_03ed_installed_sites": {
+      "npm": "/tmp/s154-final-matrix-final/runs/gen8-03ed-final2/consumers/npm",
+      "pnpm": "/tmp/s154-final-matrix-final/runs/gen8-03ed-final2/consumers/pnpm"
+    },
+    "raw_03ed_symlink_root": "/tmp/s154-final-matrix-final/runs/gen8-03ed-final2/candidate/source/node_modules",
+    "raw_03ed_candidate_symlink_count": 2390,
+    "compact_extract_note": "The published compact successor-03ed/matrix/evidence/run.json sanitizes runner_root to <MATRIX_RUN_ROOT> and omits symlinks.json; the raw continuity source contains the actual path and 2,390 count.",
+    "phase1_repeated_artifacts_observed": true
+  },
+  "discrepancies": [
+    {
+      "id": "retained_inventory_completeness_remaining_omissions",
+      "severity": "minor",
+      "status": "OPEN",
+      "location": "/disposition/required_conditions_verified_by_gc/3 and /retained_qualification_and_scratch_entries",
+      "claim": "Every identified retained top-level #154 environment or scratch entry is listed and the disposition is complete.",
+      "summary": "The corrected inventory lists 81 entries totaling 3,220,444 KiB, but at least 31 additional live top-level /tmp WP #154 scratch artifacts totaling 228 KiB are omitted. Adding them would yield at least 112 entries and 3,220,672 KiB. One adjacent probable probe path, /tmp/pnpm-home-test (0 KiB), is also unlisted.",
+      "unambiguous_omitted_count": 31,
+      "unambiguous_omitted_kib": 228,
+      "groups": [
+        {
+          "group": "wp154_playwright_task_4_1_4_2_artifacts",
+          "count": 14,
+          "size_kib": 148,
+          "provenance": "Created 2026-12-16T09:12-09:18+08:00 during WP #154 task 4.1/4.2, immediately before commit 03fa434f at 09:19:59+08:00. /tmp/s154-42-scripts/build-v2.mjs and verify-proof.mjs read the archived/after/union lists and /tmp/browser-results.95833755.json; the invalid outputs reference /home/ian/workspace/suntory-worktrees/simplify-decouple-ci/playwright.config.ts.",
+          "paths": [
+            {
+              "path": "/tmp/browser-results.95833755.json",
+              "size_kib": 16
+            },
+            {
+              "path": "/tmp/playwright.default.before.list",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/playwright.default.archived.list",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/playwright.default.after.list",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/playwright.default.guard.list",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/playwright.parity.before.list",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/playwright.routine.after.list",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/playwright.routine.archived.list",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/playwright.routine.guard.list",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/playwright.qualifying.after.list",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/playwright.qualifying.guard.list",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/playwright.union.archived.list",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/playwright.invalid-empty.out",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/playwright.invalid-value.out",
+              "size_kib": 4
+            }
+          ]
+        },
+        {
+          "group": "wp154_npm_probe_artifacts",
+          "count": 4,
+          "size_kib": 20,
+          "provenance": "/tmp/npm-cache-test/_logs/2026-12-16T12_36_16_552Z-debug-0.log records cwd /home/ian/workspace/suntory-worktrees/simplify-decouple-ci; /tmp/npm-env-test.out and /tmp/npm-correct-env.json record cache /home/ian/workspace/tmp/s154-final-env/cache/npm; /tmp/npm-env-test.err is the same-second 0-byte companion.",
+          "paths": [
+            {
+              "path": "/tmp/npm-cache-test",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/npm-env-test.err",
+              "size_kib": 0
+            },
+            {
+              "path": "/tmp/npm-env-test.out",
+              "size_kib": 8
+            },
+            {
+              "path": "/tmp/npm-correct-env.json",
+              "size_kib": 8
+            }
+          ]
+        },
+        {
+          "group": "wp154_ci154_script_patch_and_mktemp_fixtures",
+          "count": 13,
+          "size_kib": 60,
+          "provenance": "/tmp/ci154-commit.patch contains Refs #154; /tmp/ci154.py generated /tmp/ci154.patch and its docs-only CI tests created the 10 /tmp/tmp.* mktemp fixtures at 2026-12-15T12:25:45+08:00 with the script test-case file lists.",
+          "paths": [
+            {
+              "path": "/tmp/ci154.py",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/ci154.patch",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/ci154-commit.patch",
+              "size_kib": 12
+            },
+            {
+              "path": "/tmp/tmp.YSAhta2dMy",
+              "size_kib": 0
+            },
+            {
+              "path": "/tmp/tmp.1vin0qSA4l",
+              "size_kib": 0
+            },
+            {
+              "path": "/tmp/tmp.zWkec0TKuD",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/tmp.Ik1AXL4szR",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/tmp.yLtTekxcwW",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/tmp.cja4zjXupy",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/tmp.uPRguq8NFS",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/tmp.3bUDKD4VsN",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/tmp.OeoBZS3A3a",
+              "size_kib": 4
+            },
+            {
+              "path": "/tmp/tmp.vYa16NtDcZ",
+              "size_kib": 4
+            }
+          ]
+        }
+      ],
+      "probable_additional_paths": [
+        {
+          "path": "/tmp/pnpm-home-test",
+          "size_kib": 0,
+          "basis": "Created 2026-12-16T20:36:15.680627376+08:00, one second before /tmp/npm-cache-test; empty .tools/pnpm tree; likely the same WP #154 pnpm probe, but no internal #154 marker."
+        }
+      ],
+      "note": "Retention is appropriate; the discrepancy is the completeness claim and the resulting inventory count/total, not a cleanup-safety failure."
+    }
+  ],
+  "observations": [
+    "All three round-1 findings are closed in the corrected report bytes.",
+    "All 92 removed target paths are absent; Phase 1 and Phase 2 have zero path overlap; the Phase 2 child and Phase 3 parent relationship does not create evident byte double-counting.",
+    "All 81 reported retained entries and 5 shared/worktree resources match live du -sk exactly.",
+    "Protected dirty hashes, registered worktrees, shared caches, and unrelated resources remain intact.",
+    "Live df drift from the report snapshot reflects ongoing work and is not attributed to this gate."
+  ],
+  "limitations": [
+    "Remote GitHub/PR state (including draft PR #166) was not checked; verification was local and read-only.",
+    "Historical deletion timestamps for the two Phase 3 roots without captured df deltas are not directly observable; chronology was checked through local commit ancestry, commit timestamps, and parent mtime.",
+    "Filesystem usage continues to change during active work, so live df values differ from the frozen report snapshot.",
+    "/tmp/pnpm-home-test is probable rather than definitively attributable because it contains no internal #154 marker."
+  ],
+  "independent_commands": [
+    "sha256sum resource-closeout.json resource-closeout.md independent-verification-round1.json",
+    "python3 -m json.tool resource-closeout.json",
+    "sha256sum -c cleanup-phase1-completion.sha256 cleanup-phase1-store-cache-pass.sha256 cleanup-phase2-safe-duplicates.sha256",
+    "sha256sum <protected dirty files in simplify-decouple-ci>",
+    "git --no-optional-locks -C /home/ian/workspace/Suntory worktree list --porcelain",
+    "git --no-optional-locks -C /tmp/suntory-audit-154.am6yLw0n show -s --format=%H%x20%cI%x20%s <2b70e685|90d731e0|95833755>",
+    "git --no-optional-locks -C /tmp/suntory-audit-154.am6yLw0n merge-base --is-ancestor <commit> origin/audit-and-analysis",
+    "df -Pk / /tmp; findmnt -T / -o TARGET,SOURCE,FSTYPE; findmnt -T /tmp -o TARGET,SOURCE,FSTYPE; findmnt -T /home/ian/workspace/tmp -o TARGET,SOURCE,FSTYPE",
+    "du -sk -- <81 retained entries + 5 shared/worktree resources + 31 omitted paths + /tmp/pnpm-home-test>",
+    "python3 read-only checks for phase totals, path overlaps, target absence, report/Markdown parity, protected hashes, retained sizes, prevention evidence, and bounded #154 provenance scans"
+  ]
+}

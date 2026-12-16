@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "gate": "GATE-RESOURCE-CLOSEOUT",
+  "work_package": "WP-SIMPLIFY-DECOUPLE-CI",
+  "accountable_owner": "current incumbent Codex/GPT GC",
+  "verdict": "PASS",
+  "generated_at_utc": "2026-12-16T15:47:27.902972Z",
+  "scope": "Bounded resource cleanup during active #154 execution; not a claim that final post-closeout cleanup has occurred.",
+  "bound_report": {
+    "resource_closeout_json": {
+      "path": "resource-closeout/resource-closeout.json",
+      "sha256": "dbd4bf8273d90d51c1517ae975f29b985924a6d4e9f59483ef04d0f4c081689c"
+    },
+    "resource_closeout_markdown": {
+      "path": "resource-closeout/resource-closeout.md",
+      "sha256": "9c45c8c83d9bd7d4137daa90558fb21f482b79aa6e2b165c68bb11b45db8342d"
+    },
+    "independent_verification": {
+      "path": "resource-closeout/independent-verification.json",
+      "sha256": "ba0f3a7f01e9f5a898452a4cec1a1df721fd2a571a220b3e8c17008414cce130",
+      "verifier": "Gibbs (independent)",
+      "verdict": "PASS"
+    }
+  },
+  "required_conditions": {
+    "independent_evidence_preservation": "PASS",
+    "no_disruption_to_authorized_active_work": "PASS",
+    "no_unauthorized_deletion": "PASS",
+    "disposition_of_every_identified_in_scope_154_temporary_environment": "PASS",
+    "before_after_storage_measurements": "PASS",
+    "documented_prevention_plan": "PASS"
+  },
+  "measured_result": {
+    "directly_measured_reclaim_bytes": 7449178112,
+    "directly_measured_reclaim_gib": 6.937587738037109,
+    "documented_nominal_reclaim_kib": 26559700,
+    "accounting_boundary": "Measured total covers Phase 2 and the one captured Phase 3 ext4 deletion only; nominal totals include phases without df snapshots and are not reported as measured capacity."
+  },
+  "retained_disposition": "113 in-scope top-level #154 scratch/evidence entries totaling 3,220,672 KiB are retained with explicit reasons, plus shared caches and active worktrees. Broad cleanup remains deferred until #154 closeout as authorized.",
+  "prevention_plan_verified": true,
+  "remaining_obligation": "After #154 reaches closeout, perform one final allowlisted removal of every then-obsolete retained qualification environment, after confirming evidence consolidation and no active consumer.",
+  "hard_boundaries": [
+    "No contract activation",
+    "No enforcement removal",
+    "No ruleset mutation",
+    "No CI cutover",
+    "No candidate integration",
+    "No release or deployment",
+    "Stage-2 remains LOCKED"
+  ],
+  "overall_154_status": "UNCHANGED \u2014 FAIL CLOSED on DEP-COMPAT P-15; resource closeout does not confer overall #154 acceptance."
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-16T15:41:03.171934Z",
+  "scope": "External correction binding for the private R9 receipt manifest; original bytes preserved, no qualification rerun.",
+  "original": {
+    "archived_as": "SHA256SUMS.original",
+    "sha256": "c4121017fb529a07a43d75dfa1926226d07b44f7da1cd7937098639eff836860",
+    "entry_count": 74,
+    "invalid_self_entries": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./SHA256SUMS"
+    ],
+    "invalid_expected_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "corrected": {
+    "archived_as": "SHA256SUMS.corrected",
+    "sha256": "20be66e97ee3d1b61e38a2f77aae5190f3e4eb5edd20be2ffb7dcaa6f18d1b5f",
+    "entry_count": 73,
+    "self_entry_removed": true,
+    "external_digest_binding": "This machine-readable report binds the corrected manifest SHA-256; no impossible manifest self-entry is created."
+  },
+  "verification": {
+    "non_self_entries_checked": 73,
+    "missing": [],
+    "mismatches": [],
+    "all_valid": true
+  },
+  "basis": "Independent reviewer Averroes found the original manifest self-entry invalid while all qualification artifacts and the original manifest bytes themselves were preserved."
+}
