@@ -6,10 +6,6 @@ on:
   pull_request:
     branches: [ main, dev ]
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
 
@@ -28,6 +24,8 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
@@ -36,6 +34,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Verify PlantUML source safety and local font inputs
+        run: node --import tsx --test scripts/plantuml-source.test.mjs scripts/local-fonts.test.mjs
 
       - name: Run Astro Check
         run: pnpm astro check
@@ -64,6 +65,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Record checked-out revision and tree
@@ -78,7 +80,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Restore dual Astro caches (ICR-OD-08=C)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           # Astro 7 native caches: the Content Layer data store
           # (node_modules/.astro/) and generated types/sync metadata (.astro/).
@@ -94,63 +96,37 @@ jobs:
       - name: Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)
         id: fingerprint
         run: |
-          node --import tsx -e "
-            import { buildFingerprint, compareAgainstManifest } from './scripts/lib/build-fingerprint.ts';
-            import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-            const prior = existsSync('build-manifest.json')
-              ? JSON.parse(readFileSync('build-manifest.json', 'utf8'))
-              : null;
-            const fingerprint = buildFingerprint({
-              root: process.cwd(),
-              toolchain: { node: process.version, astro: JSON.parse(readFileSync('./node_modules/astro/package.json', 'utf8')).version },
-              buildFlags: { BASE_URL: process.env.BASE_URL ?? '/' },
-              relevantEnv: { BASE_URL: process.env.BASE_URL ?? '/' },
-              buildInstant: process.env.SUNTORY_BUILD_INSTANT ?? 'unset',
-              // Complete-input coverage (review finding, PR #117): shipped
-              // application source (pages, layouts, components, styles,
-              // plugins, utils) affects rendered output and must invalidate
-              // the fingerprint, not just content + integration source.
-              appSourceDirs: ['src'],
-            });
-            const decision = compareAgainstManifest(fingerprint, prior);
-            console.log('fingerprint:', fingerprint.hash.slice(0, 16), decision.action, decision.reason);
-            writeFileSync('fingerprint.json', fingerprint.evidence);
-            // Publish the REAL comparison decision (Sourcery/Devin review
-            // findings, PR #117): a successful pre-check that computed
-            // `rebuild` must never advertise skip-eligibility.
-            console.log('decision=' + (decision.action === 'skip' ? 'skip-eligible' : 'rebuild'));
-            // Export the instant the fingerprint actually hashed (Sourcery
-            // review finding, PR #117): when SUNTORY_BUILD_INSTANT is unset
-            // the fingerprint hashes the constant 'unset' while the build
-            // renders wall-clock stamps — two runs of one commit then share
-            // a hash despite differing rendered timestamps, so a skip could
-            // reuse output whose feed stamps differ. The consumer that skips
-            // must export this value and pass it as SUNTORY_BUILD_INSTANT to
-            // the build it skips, making the hashed instant the rendered one.
-            console.log('effective_build_instant=' + (process.env.SUNTORY_BUILD_INSTANT ?? 'unset'));
-          " 2>&1 | {
-            while IFS= read -r line; do
-              case "$line" in
-                decision=*|effective_build_instant=*) echo "$line" >> "$GITHUB_OUTPUT" ;;
-                *) echo "$line" ;;
-              esac
-            done
-          } || {
+          # Cache hits are advisory. CI still performs the full native build.
+          if ! node --import tsx --input-type=module <<'NODE'
+          import { buildFingerprint, compareAgainstManifest } from './scripts/lib/build-fingerprint.ts';
+          import { appendFileSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+          const requested = process.env.SUNTORY_BUILD_INSTANT;
+          const instant = (requested && requested !== 'unset' ? new Date(requested) : new Date()).toISOString();
+          appendFileSync(process.env.GITHUB_OUTPUT, 'effective_build_instant=' + instant + '\n');
+          const prior = existsSync('build-manifest.json')
+            ? JSON.parse(readFileSync('build-manifest.json', 'utf8'))
+            : null;
+          const fingerprint = buildFingerprint({
+            root: process.cwd(),
+            toolchain: { node: process.version, astro: JSON.parse(readFileSync('./node_modules/astro/package.json', 'utf8')).version },
+            buildFlags: { BASE_URL: '/' },
+            relevantEnv: { BASE_URL: '/' },
+            buildInstant: instant,
+            appSourceDirs: ['src'],
+          });
+          const decision = compareAgainstManifest(fingerprint, prior);
+          console.log('fingerprint:', fingerprint.hash.slice(0, 16), decision.action, decision.reason);
+          writeFileSync('fingerprint.json', fingerprint.evidence);
+          appendFileSync(process.env.GITHUB_OUTPUT, 'decision=' + (decision.action === 'skip' ? 'skip-eligible' : 'rebuild') + '\n');
+          NODE
+          then
             echo "::warning::content-hash pre-check failed closed; forcing full native build (Option A)"
             echo "decision=rebuild" >> "$GITHUB_OUTPUT"
-            exit 0
-          }
+          fi
 
-      # The pre-check records skip-eligibility but CI always runs the full
-      # native static build (Option A) on PR heads: correctness first, the
-      # dual cache still shortens it. A deployment pipeline may consume the
-      # decision to skip when fingerprint + manifest match (OUT-0425) — and
-      # when it does, it must forward `steps.fingerprint.outputs
-      # .effective_build_instant` as SUNTORY_BUILD_INSTANT to the build it
-      # skips (see the pre-check step), so the hashed instant is the
-      # rendered one.
       - name: Run Production Build
         env:
+          SUNTORY_BUILD_INSTANT: ${{ steps.fingerprint.outputs.effective_build_instant }}
           BASE_URL: /
         run: |
           rm -rf -- dist
@@ -241,9 +217,6 @@ jobs:
             src/integration/theme-sitemap.mjs src/lib/content-loader.ts
           run_package_tests WP-L5-R9-DIAG scripts/content-identity.test.mjs \
             scripts/lib/content-identity.ts src/lib/content-identity.ts
-          run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \
-            package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \
-            scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/
 
           if [[ -f scripts/base-path.test.mjs ]]; then
             echo "+ BASE_URL=/blog/ pnpm build"

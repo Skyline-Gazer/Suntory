@@ -4,7 +4,6 @@ import * as fs from "node:fs";
 import { dirname } from "node:path";
 import type { APIContext, GetStaticPaths } from "astro";
 import type { FontDetails } from "takumi-js";
-import { ImageResponse } from "takumi-js/response";
 import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { removeFileExtension } from "@/utils/url-utils";
@@ -238,6 +237,9 @@ const loadImageAsArrayBuffer = async (
 export async function GET({
 	props,
 }: APIContext<{ post: CollectionEntry<"posts"> }>): Promise<Response> {
+	const { ImageResponse } = requireFromTheme()(
+		"takumi-js/response",
+	) as typeof import("takumi-js/response");
 	const { post } = props;
 
 	// Load and get static assets
