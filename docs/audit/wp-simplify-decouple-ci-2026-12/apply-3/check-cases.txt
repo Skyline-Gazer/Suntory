@@ -1,0 +1,46 @@
+plantuml-source F-40 default config is disabled with empty server
+plantuml-source F-40 disabled mode leaves plantuml fenced code blocks untouched
+plantuml-source F-40 rejects any remote PlantUML service URL with PLANTUML_EXTERNAL_SERVICE_FORBIDDEN
+plantuml-source external renderer configuration is rejected without echoing endpoint data
+plantuml-source F-40 enabled without local renderer fails closed with PLANTUML_LOCAL_RENDERER_UNAVAILABLE
+plantuml-source F-40 rehypePlantuml stays no-op when disabled and fails closed on plantuml-container nodes
+config-schema deprecated root-level aliases migrate with a warning instead of aborting setup
+config-schema explicit canonical values take precedence over legacy aliases
+config-schema alias migration never masks an invalid non-mapping parent (archive: false)
+config-schema alias migration never masks an invalid non-mapping parent (feeds: 3)
+config-schema parser error text never leaks document values into diagnostics
+config-schema unknown non-deprecated keys still fail closed
+config-schema empty consumer content warns and skips only unavailable optional pages
+config-schema removed devPrivatePreview warns without changing effective config
+config-schema post schema rejects resolved legacy keys before dropping or publishing content
+attachment-containment localized bundles sharing an id and filename plan to locale-qualified destinations
+attachment-containment protected (draft/legacy/legacy) bundles plan 0 bytes
+attachment-containment same-locale destination collisions fail closed naming both sources
+attachment-containment case-only destination collisions fail closed (case-insensitive filesystems)
+attachment-containment lexical `../` traversal in a filename fails closed
+attachment-containment absolute attachment paths fail closed
+attachment-containment percent-encoded escapes fail closed
+attachment-containment symlinks pointing outside the content root fail closed
+attachment-containment contained symlinks inside the content root plan cleanly
+attachment-containment symlinked bundle directory roots fail closed
+attachment-containment missing attachment files fail closed (dangling reference)
+attachment-containment empty bundle directories plan zero files (vacuous-case guard)
+attachment-containment plan is deterministic across runs
+attachment-containment nested bundle subdirectories are enumerated with relative paths preserved
+attachment-containment nested markdown at any depth is never planned as an attachment
+attachment-containment file-versus-directory destination collisions fail closed
+attachment-containment NFC-equivalent destination names collide (normalization-insensitive FS)
+attachment-containment published attachments land under the ROUTE slug, not the feed id
+attachment-containment noindex/unlisted bundles publish attachments (direct-URL contract)
+attachment-containment draft/legacy bundles copy 0 bytes
+attachment-containment inline YAML comments on protected flags do not leak attachments
+attachment-containment draft and legacy fields fail closed regardless of scalar spelling
+attachment-containment localized attachments follow their respective page paths
+attachment-containment attachment never overwrites generated output (index.html)
+attachment-containment public symlink to a protected bundle fails closed naming both paths
+attachment-containment public parent of a protected bundle fails closed naming both bundles
+attachment-containment public nested bundle owns its attachments even with a custom slug
+attachment-containment attachment visibility follows YAML mappings and fails closed on invalid values
+attachment-containment Astro resolves a merged draft even when the config YAML parser misses it
+attachment-containment only supported bundle indexes publish to the resolved route slug
+attachment-containment two locales with the same slug publish distinct locale-qualified routes
