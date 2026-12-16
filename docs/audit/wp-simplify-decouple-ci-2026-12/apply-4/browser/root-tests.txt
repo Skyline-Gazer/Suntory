@@ -1,0 +1,89 @@
+ok 1 - missing explicit frontmatter id fails closed with exit 2 and actionable diagnostic
+ok 2 - empty and whitespace-only id count as missing (exit 2)
+ok 3 - normalizeDeclaredId never falls back: only exit codes 2/3, never a slug
+ok 4 - same declaredId across different locales passes (locale-qualified identity)
+ok 5 - same decoded id in the same locale collides (exit 5, both paths named)
+ok 6 - percent-decoded collision: `a%3Ab` vs `a%3ab` fails closed (exit 5)
+ok 7 - percent-decoded collision: `hello` vs `%68ello` fails closed (exit 5)
+ok 8 - locale is canonicalized: `zh_CN` and `EN-US` normalize to lowercase BCP-47
+ok 9 - invalid locale fails closed with exit 4 (never guessed or coerced)
+ok 10 - unescaped colon in declaredId fails with exit 3
+ok 11 - invalid pct-encoding and forbidden characters fail with exit 3
+ok 12 - buildFeedUrn emits the uniform locale-qualified URN for every locale (including default)
+ok 13 - pct-escape hex digits canonicalize to uppercase (RFC 8141)
+ok 14 - explicitDeclaredId reads only the frontmatter `id` key (never slug/path)
+ok 15 - rename/move invariance: the URN contains no path, slug, or URL component
+ok 16 - R8.4 built root RSS and Atom have matching locale-qualified identities
+ok 17 - F-40 built dist/ emits zero plantuml.com URLs, zero .plantuml-container DOM, zero theme-switch scripts, and highlights plantuml via Expressive Code
+ok 18 - R8.1 all supported locales including empty feeds, default-only root
+ok 19 - R8.2 every sitemap entry has a canonical self alternate and x-default
+ok 20 - R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translations
+ok 21 - R8.5 content clock and identical XML inventories across builds
+ok 22 - R8.6 bare dates end the UTC day while explicit midnight survives
+ok 23 - R8 hidden posts excluded from every feed and sitemap, unlisted still routes
+ok 24 - package.json retires all @swup dependencies and the only-allow preinstall lock-in (\#18)
+ok 25 - astro.config.mjs registers no swup integration
+ok 26 - Swup-only runtime hooks module src/utils/swup-transitions.ts is deleted
+ok 27 - built dist ships 0 B router JS (no swup/router module imports in dist/_astro/*.js)
+ok 28 - built dist CSS contains the @view-transition router rules
+ok 29 - router CSS delta is <= 1.0 KB gzipped (ICR-OD-10=D budget)
+ok 30 - router CSS block enables cross-document view transitions with pure MPA fallback and prefers-reduced-motion opt-out
+ok 31 - A1 archive and categories special pills use data-special-pill without data-category-name
+ok 32 - A4–A5 archive and categories pages have exactly one active pill with sentinel category
+ok 33 - A4 negative control: a normal category name is not a special pill
+ok 34 - C1–C2 homepage pagination script applies device class without responsiveEnabled gate
+ok 35 - C2 negative control: pagination markup still present on paginated builds
+ok 36 - E1–E2 list card shows updated date when distinct from published
+ok 37 - E2 negative control: list card without updated omits edit-calendar meta row
+ok 38 - D1 future-dated post absent from listings, feeds, exports, and indexes
+ok 39 - D1 pagination, archive, taxonomies, series, and md mirror exclude future post
+ok 40 - D1 aggregate counts on categories and tags exclude the future-dated post
+ok 41 - D2 future-dated post direct route and OG image still build
+ok 42 - D3 past-dated control present on discovery surfaces
+ok 43 - D3 negative control: future slug absent while past slug present in rss
+ok 44 - D5 post navigation still references unlisted neighbor when unlisted participates
+ok 45 - D7 no rendered post prev/next references future-dated slug
+ok 46 - B1 trims, drops empty, and deduplicates tags per post
+ok 47 - B1 negative control: already-normal tags unchanged
+ok 48 - B2 trims category and normalizes whitespace-only to empty string
+ok 49 - B2 null category keeps null handling
+ok 50 - B3 strict schema still rejects unknown keys
+ok 51 - B4 wiki-link preview applies the same tag and category normalization
+ok 52 - B4 negative control: wiki-link tags that need no trim stay as-is
+ok 53 - F5 required dropdown visibility rules exist in both copies
+ok 54 - F5 negative control: legacy focus-within-only menu open rule removed from main
+ok 55 - F1a built index.html renders dropdown children as <a href> without type
+ok 56 - F1a negative control: home logo link is not a dropdown-item
+ok 57 - F1b structural: Tag is button without href and sets type=button
+ok 58 - F1b records limitation (Astro container not used; see receipt)
+ok 59 - F1 supplemental guard: svelte dropdown item always has type=button
+ok 60 - G3 both nav components use shared resolver import
+ok 61 - G3 five sites include img and Icon branches
+ok 62 - G3 negative control: no bare icon-only guard without resolver
+ok 63 - H1 each named class declares plain color and dark override
+ok 64 - H3 diff touch negative control: unrelated selector unchanged pattern
+ok 65 - G2 iconurl takes precedence as image URL
+ok 66 - G2 http/https// and / icon strings resolve as URL
+ok 67 - G2 iconify name resolves as iconify
+ok 68 - G2 absent or empty icon resolves to none
+ok 69 - G4 negative control: iconify name is not treated as URL
+ok 70 - G1 type accepts iconurl (structural)
+ok 71 - F2 active tab carries aria-current=true; inactive tabs carry none
+ok 72 - F2 negative control: swapping active tab moves aria-current
+ok 73 - M2a allPostMeta adds url via getPostUrl and postLocaleOf
+ok 74 - M2a allPostMeta url equals getPostUrl for default-locale post
+ok 75 - M2a allPostMeta url equals getPostUrl for non-default-locale post
+ok 76 - M2a widget anchor on non-default-locale page uses locale-qualified url
+ok 77 - M2a RecommendedPost does not concatenate post URLs in client script
+ok 78 - M2a negative: concatenated unprefixed path is not foreign canonical
+ok 79 - M7 same-locale duplicate slug fails with POST_SLUG_COLLISION
+ok 80 - M2 getPostUrl prefixes non-default locales only
+ok 81 - M2 getPostUrl respects BASE_URL
+ok 82 - M2 negative: unprefixed path is not used for foreign locale
+ok 83 - wiki-link plugin resolves via getPostUrl for target locale (M2/M7)
+# tests 83
+# pass 83
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

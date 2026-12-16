@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC_CLEARANCE_NOT_REAL",
+  "recorded_at": "2026-12-16T01:50:06.747Z",
+  "clearance_id": "clearance-A-attempt-3",
+  "status": "granted",
+  "integrator": "synthetic-integrator-154",
+  "pr": "fixture-pr-handoff-A",
+  "destination": "dev",
+  "class": "qualifying",
+  "base": "154966c79b464cb86656b20cb1f8104af8105830",
+  "head": "feed8bdfbfc1944e0debd0888d3c2462fccf2a18",
+  "reviewed_merge": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+  "tree": "bd4548fce4ad72ecf32435af9d4c06123a936ba1",
+  "attempt": 3,
+  "attempt_ref": "refs/rehearsal/attempts/handoff-A/3-recovery-success",
+  "review_id": "review-A-attempt-3",
+  "review_file": "control/reviews/A-attempt-3.json",
+  "review_sha256": "7b5b5271e5cb6f23a79555d38095de4d50d22f101cc286e06db5d2b1c13eb9f3",
+  "authorization_id": "auth-A-attempt-3",
+  "authorization_file": "control/authorizations/A-attempt-3.json",
+  "authorization_sha256": "924221dc7d1b715164acee536ecbf61086a8dacf7ea59566173b6a0b4b7006b5",
+  "changed_base_reauthorized": true,
+  "reconciled_base": "154966c79b464cb86656b20cb1f8104af8105830",
+  "prior_refusals": [
+    "control/clearances/A-attempt-1-stale-refused.json",
+    "control/clearances/A-B0-stale-base-refused.json"
+  ],
+  "decision": "CLEARANCE_GRANTED_AFTER_RECONCILIATION",
+  "platform_lock": false,
+  "lock_semantics": "human_handoff_only",
+  "note": "Fixture-only clearance after cancellation recovery and changed-base reauthorization; not a platform lock or real approval."
+}

@@ -1,0 +1,130 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC_INTEGRATION_RECORD_NOT_REAL",
+  "recorded_at": "2026-12-16T01:50:06.890Z",
+  "integrator": "synthetic-integrator-154",
+  "destination": "dev",
+  "destination_ref": "refs/rehearsal/handoff/dev-tip",
+  "destination_ref_kind": "fixture_local",
+  "reviewed_base": "154966c79b464cb86656b20cb1f8104af8105830",
+  "reviewed_head": "feed8bdfbfc1944e0debd0888d3c2462fccf2a18",
+  "reviewed_merge": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+  "ordered_parents": [
+    "154966c79b464cb86656b20cb1f8104af8105830",
+    "feed8bdfbfc1944e0debd0888d3c2462fccf2a18"
+  ],
+  "tree": "bd4548fce4ad72ecf32435af9d4c06123a936ba1",
+  "attempt": 3,
+  "review_id": "review-A-attempt-3",
+  "authorization_id": "auth-A-attempt-3",
+  "policy_blob": "60d6a32787bdb8e3776a3a1d6738086c6ef4edf8",
+  "guard_blob": "19c4720840da1936059e5251d683a73ca2623554",
+  "required_app_id": 15368,
+  "required_contexts": [
+    "quality",
+    "Astro Check for Node.js 24",
+    "Astro Build for Node.js 24"
+  ],
+  "cas_update": {
+    "ref": "refs/rehearsal/handoff/dev-tip",
+    "expected_old": "154966c79b464cb86656b20cb1f8104af8105830",
+    "new": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  "destination_after": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+  "integrated_ref": "refs/rehearsal/handoff/integrated/A",
+  "integrated_ref_value": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+  "reviewed_merge_matches_integrated": true,
+  "protected_heads_unchanged": {
+    "refs/heads/dev": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+    "refs/heads/main": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+  },
+  "docs_routine_not_integrated": {
+    "docs_ref_absent": true,
+    "routine_ref_absent": true
+  },
+  "pre_integration_checks": {
+    "destination_before": {
+      "command": "git -C repo rev-parse --verify refs/rehearsal/handoff/dev-tip",
+      "exit_code": 0,
+      "stdout": "154966c79b464cb86656b20cb1f8104af8105830",
+      "stderr": ""
+    },
+    "head": {
+      "command": "git -C repo rev-parse --verify refs/heads/pr/handoff-A",
+      "exit_code": 0,
+      "stdout": "feed8bdfbfc1944e0debd0888d3c2462fccf2a18",
+      "stderr": ""
+    },
+    "reviewed_merge": {
+      "command": "git -C repo rev-parse --verify refs/rehearsal/handoff/reviewed/A-B1",
+      "exit_code": 0,
+      "stdout": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+      "stderr": ""
+    },
+    "parents": {
+      "command": "git -C repo rev-list --parents -n 1 49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+      "exit_code": 0,
+      "stdout": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a 154966c79b464cb86656b20cb1f8104af8105830 feed8bdfbfc1944e0debd0888d3c2462fccf2a18",
+      "stderr": ""
+    },
+    "tree": {
+      "command": "git -C repo rev-parse 49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a^{tree}",
+      "exit_code": 0,
+      "stdout": "bd4548fce4ad72ecf32435af9d4c06123a936ba1",
+      "stderr": ""
+    },
+    "policy_blob": {
+      "command": "git -C repo rev-parse 49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a:policy/trusted-policy.json",
+      "exit_code": 0,
+      "stdout": "60d6a32787bdb8e3776a3a1d6738086c6ef4edf8",
+      "stderr": ""
+    },
+    "guard_blob": {
+      "command": "git -C repo rev-parse 49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a:policy/guards/required-contexts.json",
+      "exit_code": 0,
+      "stdout": "19c4720840da1936059e5251d683a73ca2623554",
+      "stderr": ""
+    },
+    "latest_attempt_ref": {
+      "command": "git -C repo rev-parse --verify refs/rehearsal/handoff/latest-attempt/A",
+      "exit_code": 0,
+      "stdout": "cae26b2a0c4290c423cae9763cdb645027bc2ecb",
+      "stderr": ""
+    },
+    "attempt_record": {
+      "command": "git -C repo show cae26b2a0c4290c423cae9763cdb645027bc2ecb:attempts/handoff-A/attempt-3-recovery-success.json",
+      "exit_code": 0,
+      "stdout": "{\n  \"synthetic\": true,\n  \"label\": \"SYNTHETIC_ATTEMPT\",\n  \"pr\": \"fixture-pr-handoff-A\",\n  \"class\": \"qualifying\",\n  \"attempt\": 3,\n  \"status\": \"completed\",\n  \"conclusion\": \"success\",\n  \"app_id\": 15368,\n  \"base\": \"154966c79b464cb86656b20cb1f8104af8105830\",\n  \"head\": \"feed8bdfbfc1944e0debd0888d3c2462fccf2a18\",\n  \"tested_merge\": \"49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a\",\n  \"tree\": \"bd4548fce4ad72ecf32435af9d4c06123a936ba1\",\n  \"latest\": true,\n  \"recovery_of_cancelled_attempt\": 2,\n  \"reconciled_base_advance\": true,\n  \"supersedes_attempt\": 2,\n  \"note\": \"Complete new attempt 3 after cancellation and base reconciliation; prior attempt 1/2 evidence is not credited.\"\n}",
+      "stderr": ""
+    },
+    "protected_dev": {
+      "command": "git -C repo rev-parse --verify refs/heads/dev",
+      "exit_code": 0,
+      "stdout": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+      "stderr": ""
+    },
+    "protected_main": {
+      "command": "git -C repo rev-parse --verify refs/heads/main",
+      "exit_code": 0,
+      "stdout": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+      "stderr": ""
+    },
+    "integrated_docs_absent": {
+      "command": "git -C repo show-ref --verify --quiet refs/rehearsal/handoff/integrated/docs",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "integrated_routine_absent": {
+      "command": "git -C repo show-ref --verify --quiet refs/rehearsal/handoff/integrated/routine",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "platform_lock": false,
+  "real_integration": false,
+  "note": "Fixture-only local ref integration; no real product integration or platform lock."
+}

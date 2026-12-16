@@ -1,0 +1,119 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC_HANDOFF_BASELINE_NOT_REAL",
+  "recorded_at": "2026-12-16T01:50:05.897Z",
+  "integrator": "synthetic-integrator-154",
+  "runtime": {
+    "node": "v24.22.3",
+    "git": "git version 2.53.0"
+  },
+  "source_evidence": {
+    "source_receipts_sha256": "403ccdde703dc177ee5cd2be8717e0c49319b3e346d3290bae527943fd7276d1",
+    "source_refs_digest": "684a0d0ce0a077f259d04dd44885208662f00458ae905f6a8318d97d2a054292",
+    "source_tree_digest": "215dcfcd68b26a6813c1a8589f0b78be8b36200dc3b58c9c6d71c49bac732629",
+    "note": "Read-only baseline copied from the prior synthetic rehearsal; source fixture unchanged."
+  },
+  "baseline": {
+    "base_B0": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+    "base_B0_tree": "433af92f03243b549d4a59a3fb6d6c3bf0c5adec",
+    "base_B1": "154966c79b464cb86656b20cb1f8104af8105830",
+    "base_B1_tree": "458d0578e3986fd4ec70734ede212b66033987c6",
+    "policy_blob": "60d6a32787bdb8e3776a3a1d6738086c6ef4edf8",
+    "guard_blob": "19c4720840da1936059e5251d683a73ca2623554",
+    "trusted_app_id": 15368,
+    "required_contexts": [
+      "quality",
+      "Astro Check for Node.js 24",
+      "Astro Build for Node.js 24"
+    ],
+    "protected_branches": {
+      "dev": {
+        "strict": false
+      },
+      "main": {
+        "strict": true
+      }
+    }
+  },
+  "fixture_local_refs": {
+    "destination_ref": "refs/rehearsal/handoff/dev-tip",
+    "destination_initial_value": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+    "heads": {
+      "A": {
+        "ref": "refs/heads/pr/handoff-A",
+        "commit": "feed8bdfbfc1944e0debd0888d3c2462fccf2a18",
+        "tree": "94865b8765cd68f3895b99b960ac1e3f788080ef",
+        "parents": [
+          "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        ]
+      },
+      "docs": {
+        "ref": "refs/heads/pr/handoff-docs",
+        "commit": "96c32f70cfd6e9e03fe0851bccb42eefe38395a5",
+        "tree": "60b503170b57f9ec8c6d4a5d0fab36fe96ffc428",
+        "parents": [
+          "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        ]
+      },
+      "routine": {
+        "ref": "refs/heads/pr/handoff-routine",
+        "commit": "a5c69b861d4c822c14e32b3f2c63285b57ba5d01",
+        "tree": "8b2f40553b4db79a9550b4caef04cc087c042575",
+        "parents": [
+          "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        ]
+      },
+      "uncertain": {
+        "ref": "refs/heads/pr/handoff-uncertain",
+        "commit": "0716544eb5703dc98edeadc0c0c835cce29db6c5",
+        "tree": "6d28fb0376a19081b767b0e877e9efb5633b6539",
+        "parents": [
+          "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        ]
+      }
+    },
+    "reviewed_merges": {
+      "A_B0": {
+        "ref": "refs/rehearsal/handoff/reviewed/A-B0",
+        "commit": "ff8159ecebbefb6a0e5b8016eec32a34c54cc27c",
+        "tree": "94865b8765cd68f3895b99b960ac1e3f788080ef",
+        "parents": [
+          "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+          "feed8bdfbfc1944e0debd0888d3c2462fccf2a18"
+        ]
+      },
+      "docs_B0": {
+        "ref": "refs/rehearsal/handoff/reviewed/docs-B0",
+        "commit": "f5dcd24b889db30a6fd10616d6b44587d15cf283",
+        "tree": "60b503170b57f9ec8c6d4a5d0fab36fe96ffc428",
+        "parents": [
+          "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+          "96c32f70cfd6e9e03fe0851bccb42eefe38395a5"
+        ]
+      },
+      "routine_B0": {
+        "ref": "refs/rehearsal/handoff/reviewed/routine-B0",
+        "commit": "a7913906dc9a0027a2d77664803a4392461cc692",
+        "tree": "8b2f40553b4db79a9550b4caef04cc087c042575",
+        "parents": [
+          "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+          "a5c69b861d4c822c14e32b3f2c63285b57ba5d01"
+        ]
+      },
+      "uncertain_B0": {
+        "ref": "refs/rehearsal/handoff/reviewed/uncertain-B0",
+        "commit": "080080ef36f0e978e3a430e9a11f3f869b2f74e5",
+        "tree": "6d28fb0376a19081b767b0e877e9efb5633b6539",
+        "parents": [
+          "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+          "0716544eb5703dc98edeadc0c0c835cce29db6c5"
+        ]
+      }
+    }
+  },
+  "protected_heads_unchanged": {
+    "refs/heads/dev": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+    "refs/heads/main": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+  },
+  "note": "Fixture-only local Git objects and refs; no protected branch or product state was changed."
+}

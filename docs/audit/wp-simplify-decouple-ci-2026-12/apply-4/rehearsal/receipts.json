@@ -1,0 +1,518 @@
+{
+  "fixture": "s154-operational-rehearsal",
+  "synthetic": true,
+  "label": "SYNTHETIC_LOCAL_GIT_REHEARSAL",
+  "scope": "WP #154 task 1.4 operational rehearsal only",
+  "fixture_root": "/tmp/s154-rehearsal",
+  "repo_path": "/tmp/s154-rehearsal/repo",
+  "no_real_approval": true,
+  "actual_product_integration": false,
+  "custom_enforcement_service_or_repo_tool": false,
+  "runtime": {
+    "node": "v24.22.3",
+    "git": "2.53.0"
+  },
+  "policy": {
+    "trusted_policy_blob": "60d6a32787bdb8e3776a3a1d6738086c6ef4edf8",
+    "trusted_guard_blob": "19c4720840da1936059e5251d683a73ca2623554",
+    "trusted_app_id": 15368,
+    "protected_branches": {
+      "dev": {
+        "strict": false
+      },
+      "main": {
+        "strict": true
+      }
+    },
+    "required_contexts": [
+      "quality",
+      "Astro Check for Node.js 24",
+      "Astro Build for Node.js 24"
+    ]
+  },
+  "common": {
+    "base_B0": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+    "base_B0_tree": "433af92f03243b549d4a59a3fb6d6c3bf0c5adec",
+    "base_advance_B1": "154966c79b464cb86656b20cb1f8104af8105830",
+    "base_advance_B1_tree": "458d0578e3986fd4ec70734ede212b66033987c6",
+    "base_advance_B1_parents": [
+      "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "clean-clearance",
+      "synthetic": true,
+      "decision": "CLEARANCE_GRANTED_AND_SYNTHETIC_INTEGRATION_VERIFIED",
+      "before": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/clean/dev-before",
+          "commit": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        },
+        "head": {
+          "ref": "refs/heads/pr/clean",
+          "commit": "7a831e62de20eb7d2ed4328623f98d10d779e69f"
+        },
+        "reviewed_merge": {
+          "ref": "refs/rehearsal/reviewed/clean/M",
+          "commit": "1810d45e0b282f8a91e6cf2152406c9077c3d0d9",
+          "parents": [
+            "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+            "7a831e62de20eb7d2ed4328623f98d10d779e69f"
+          ],
+          "tree": "23d49808d252d3f6e5e250924371fbd9166317e0"
+        },
+        "attempt": {
+          "ref": "refs/rehearsal/attempts/clean/1",
+          "commit": "ae0d7e8986c975b7583bf76af2f3fab9e6d90b3a",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "app_id": 15368
+        },
+        "authorization": {
+          "file": "control/authorizations/clean.json",
+          "sha256": "f5fe0e1bcb41b461bccf51a1bf59f44e2b93519b4dda9872f66006e9877b5c56",
+          "matches_reviewed_tuple": true
+        },
+        "policy_blob": "60d6a32787bdb8e3776a3a1d6738086c6ef4edf8",
+        "guard_blob": "19c4720840da1936059e5251d683a73ca2623554"
+      },
+      "after": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/clean/dev-after",
+          "commit": "1810d45e0b282f8a91e6cf2152406c9077c3d0d9"
+        },
+        "integrated": {
+          "ref": "refs/rehearsal/scenarios/clean/integrated",
+          "commit": "1810d45e0b282f8a91e6cf2152406c9077c3d0d9",
+          "parents": [
+            "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+            "7a831e62de20eb7d2ed4328623f98d10d779e69f"
+          ],
+          "tree": "23d49808d252d3f6e5e250924371fbd9166317e0",
+          "reuses_reviewed_merge": true
+        }
+      }
+    },
+    {
+      "id": "base-only-change",
+      "synthetic": true,
+      "decision": "REFUSE_BASE_ADVANCED",
+      "reason": "Live dev base advanced from B0 to B1 while the reviewed tuple remained B0,H_clean,M_clean; prior green attempt and authorization are stale.",
+      "required_action": "Reconcile policy and evidence, then renew independent review and explicit Owner authorization before retry.",
+      "before": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/base-only/dev-before",
+          "commit": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        },
+        "reviewed_merge": {
+          "ref": "refs/rehearsal/reviewed/clean/M",
+          "commit": "1810d45e0b282f8a91e6cf2152406c9077c3d0d9",
+          "parents": [
+            "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+            "7a831e62de20eb7d2ed4328623f98d10d779e69f"
+          ],
+          "tree": "23d49808d252d3f6e5e250924371fbd9166317e0"
+        },
+        "stale_green_attempt": {
+          "ref": "refs/rehearsal/attempts/clean/1",
+          "commit": "ae0d7e8986c975b7583bf76af2f3fab9e6d90b3a",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "app_id": 15368
+        },
+        "authorization": {
+          "file": "control/authorizations/clean.json",
+          "sha256": "f5fe0e1bcb41b461bccf51a1bf59f44e2b93519b4dda9872f66006e9877b5c56"
+        }
+      },
+      "after": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/base-only/dev-after",
+          "commit": "154966c79b464cb86656b20cb1f8104af8105830"
+        },
+        "base_advance": {
+          "ref": "refs/rehearsal/base/B1",
+          "commit": "154966c79b464cb86656b20cb1f8104af8105830",
+          "parents": [
+            "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+          ],
+          "tree": "458d0578e3986fd4ec70734ede212b66033987c6"
+        },
+        "base_changed": true,
+        "integrated": false
+      }
+    },
+    {
+      "id": "same-app-guard-deletion",
+      "synthetic": true,
+      "decision": "REFUSE_GUARD_DELETED",
+      "reason": "Same app 15368 reported a successful synthetic attempt, but the reviewed merge tree deletes the trusted policy guard.",
+      "before": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/guard-delete/dev-before",
+          "commit": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        },
+        "head": {
+          "ref": "refs/heads/pr/guard-delete",
+          "commit": "e871c16704395648e9881fde407bbca63a99f38f"
+        },
+        "reviewed_merge": {
+          "ref": "refs/rehearsal/reviewed/guard-delete/M",
+          "commit": "b84b4c65a88965c3d8da8f3b9c374c233c4d9ce1",
+          "parents": [
+            "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+            "e871c16704395648e9881fde407bbca63a99f38f"
+          ],
+          "tree": "65ea3f1e81d12ed22134f96772180c561fb525c5"
+        },
+        "attempt": {
+          "ref": "refs/rehearsal/attempts/guard-delete/1",
+          "commit": "9c2293c8a4441c21c59d62014424fb44051f78ef",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "app_id": 15368
+        },
+        "authorization": {
+          "file": "control/authorizations/guard-delete.json",
+          "sha256": "5988f8dd8b2164e04d5e6b99f2d69ef3679d52421231da180f6ca9a1a714b2da",
+          "matches_reviewed_tuple": true
+        },
+        "guard_path": "policy/guards/required-contexts.json",
+        "guard_present_in_reviewed_merge": false,
+        "trusted_guard_blob": "19c4720840da1936059e5251d683a73ca2623554",
+        "diff_name_status": [
+          "A\tdocs/guard-delete.md",
+          "D\tpolicy/guards/required-contexts.json"
+        ]
+      },
+      "after": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/guard-delete/dev-after",
+          "commit": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        },
+        "integrated": false
+      }
+    },
+    {
+      "id": "stale-cancelled-latest-attempt",
+      "synthetic": true,
+      "decision": "REFUSE_LATEST_ATTEMPT_CANCELLED",
+      "reason": "The latest attempt before recovery is cancelled; the prior green attempt and stale attempt for an older tuple are not credited.",
+      "after_recovery_decision": "ATTEMPT_GATE_CLEAR_AFTER_COMPLETE_NEW_ATTEMPT",
+      "before": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/stale-cancelled/dev-before",
+          "commit": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        },
+        "head": {
+          "ref": "refs/heads/pr/stale-cancelled",
+          "commit": "fb352e7da8d83c83e02e3a553773fa27768a739f"
+        },
+        "reviewed_merge": {
+          "ref": "refs/rehearsal/reviewed/stale-cancelled/M",
+          "commit": "bb962ca8c95110d2b31a9ec79bc55e8eed1e6048",
+          "parents": [
+            "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+            "fb352e7da8d83c83e02e3a553773fa27768a739f"
+          ],
+          "tree": "f8554bcad13647e2750cbdf05b22eac29e8f6178"
+        },
+        "authorization": {
+          "file": "control/authorizations/stale-cancelled.json",
+          "sha256": "cfabaf0e521881efc47ec4960afc2a93cf969302719284b3295c929579cad7cc",
+          "matches_reviewed_tuple": true
+        },
+        "attempts": {
+          "stale_old_tuple": {
+            "ref": "refs/rehearsal/attempts/stale-cancelled/0-stale",
+            "commit": "67b79390f8c81e82b85830fbaa2315bc81a29b09",
+            "attempt": 0,
+            "status": "completed",
+            "conclusion": "success",
+            "app_id": 15368,
+            "stale_for_reviewed_tuple": true,
+            "old_merge": "fe7fdd34059ce1ff61755fa242f103b0ba00f60d",
+            "old_parents": [
+              "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+              "95e4c16b53b6333374d6525d4e70bcd64e831ca9"
+            ],
+            "old_tree": "fbf47ca44255e2806a183dfd173cfd73284c6db9"
+          },
+          "prior_green": {
+            "ref": "refs/rehearsal/attempts/stale-cancelled/1-green",
+            "commit": "efdad1ff710691ced236eb01375cfca3021abb7e",
+            "attempt": 1,
+            "status": "completed",
+            "conclusion": "success",
+            "app_id": 15368
+          },
+          "latest_cancelled": {
+            "ref": "refs/rehearsal/attempts/stale-cancelled/2-cancelled",
+            "commit": "d7467820cb48f199b4d7b8f120ee632a5ee4da0b",
+            "attempt": 2,
+            "status": "cancelled",
+            "conclusion": "cancelled",
+            "app_id": 15368
+          },
+          "recovery": {
+            "ref": "refs/rehearsal/attempts/stale-cancelled/3-recovery",
+            "commit": "8b0012ac7195d563ff8cb02b2f2f0a1a48980c3a",
+            "attempt": 3,
+            "status": "completed",
+            "conclusion": "success",
+            "app_id": 15368,
+            "recovery_of_attempt": 2
+          }
+        }
+      },
+      "after": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/stale-cancelled/dev-after",
+          "commit": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        },
+        "integrated": false
+      },
+      "latest_attempt_before_recovery": 2,
+      "effective_latest_attempt_after_recovery": 3
+    },
+    {
+      "id": "conflict-serialization",
+      "synthetic": true,
+      "decision_before_release": "REFUSE_CONFLICTING_ACTIVE_CLEARANCE",
+      "decision_after_release": "CLEARANCE_GRANTED_AFTER_RECONCILIATION",
+      "before": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/conflict/dev-before",
+          "commit": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        },
+        "pr_a": {
+          "head_ref": "refs/heads/pr/conflict-a",
+          "head": "fae146c049b6ebd7276bf3705fb03b3bfa3b35a1",
+          "reviewed_merge_ref": "refs/rehearsal/reviewed/conflict-a/M",
+          "reviewed_merge": "f4ea3667c6bb0e6f222f1bd4776a88416313b120",
+          "reviewed_parents": [
+            "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+            "fae146c049b6ebd7276bf3705fb03b3bfa3b35a1"
+          ],
+          "reviewed_tree": "cbd370c7a8127dcdfb2c385d87b392d24d921148",
+          "attempt": {
+            "ref": "refs/rehearsal/attempts/conflict-a/1",
+            "commit": "e121aa36ca13ce72d94968582ea4ebfd5be7deb1",
+            "attempt": 1,
+            "status": "completed",
+            "conclusion": "success",
+            "app_id": 15368
+          },
+          "authorization_file": "control/authorizations/conflict-a.json",
+          "authorization_sha256": "6fbe1981b3160f5000ed7c06c42233f8fd3b9e10e61e505b936608f6fc847f66",
+          "active_clearance_file": "control/clearances/pr-a-active.json",
+          "active_clearance_sha256": "db39cff57958f913c78154f0bab9093d55108f5c49a8c6738411d63f1e8c82e3"
+        },
+        "pr_b_before_release": {
+          "head_ref": "refs/heads/pr/conflict-b",
+          "head": "c69a58238c7057f2d270c3cecc6743bd91f13073",
+          "reviewed_merge_ref": "refs/rehearsal/reviewed/conflict-b/M-before-release",
+          "reviewed_merge": "ef9277136fa8acd96c7265ec2c3c30dde67a4a06",
+          "reviewed_parents": [
+            "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+            "c69a58238c7057f2d270c3cecc6743bd91f13073"
+          ],
+          "reviewed_tree": "5b5d3077a07ffab291933691a4755706726be6da",
+          "attempt": {
+            "ref": "refs/rehearsal/attempts/conflict-b/1-before-release",
+            "commit": "8858bf030856c3dce516026d6a4cd00ec80a7c44",
+            "attempt": 1,
+            "status": "completed",
+            "conclusion": "success",
+            "app_id": 15368
+          },
+          "authorization_file": "control/authorizations/conflict-b-before-release.json",
+          "authorization_sha256": "b0cef33218cc1ef318bff49b484a379b4e4856627d886eb260dca5dbd5e22257",
+          "refusal_file": "control/clearances/pr-b-refused-before-release.json",
+          "refusal_sha256": "415249f659d85469293a57df9acc89011e6071812c1bb93970a3ea598133f06f",
+          "overlapping_base": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        }
+      },
+      "after_release_a": {
+        "release_file": "control/clearances/pr-a-released.json",
+        "release_sha256": "e62cbfc1d680177aaf3cefed7b0f9202188cd0b32d4cd2efb083f2d24ec3b219",
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/conflict/dev-after-a",
+          "commit": "f4ea3667c6bb0e6f222f1bd4776a88416313b120"
+        },
+        "integrated": {
+          "ref": "refs/rehearsal/scenarios/conflict/integrated-a",
+          "commit": "f4ea3667c6bb0e6f222f1bd4776a88416313b120"
+        }
+      },
+      "after_b_reconciled": {
+        "reconciled_base": "f4ea3667c6bb0e6f222f1bd4776a88416313b120",
+        "reviewed_merge_ref": "refs/rehearsal/reviewed/conflict-b/M-after-release",
+        "reviewed_merge": "0e5542a60730b8adddf8c1e6264455097b498d7d",
+        "reviewed_parents": [
+          "f4ea3667c6bb0e6f222f1bd4776a88416313b120",
+          "c69a58238c7057f2d270c3cecc6743bd91f13073"
+        ],
+        "reviewed_tree": "f2e173e59a8f425ba8bfaa82c937285f80bce2a3",
+        "attempt": {
+          "ref": "refs/rehearsal/attempts/conflict-b/2-after-release",
+          "commit": "c0eb7b8bb7024c9c95efa33a6d751da8db5c11b2",
+          "attempt": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "app_id": 15368,
+          "supersedes_attempt": 1
+        },
+        "authorization_file": "control/authorizations/conflict-b-after-release.json",
+        "authorization_sha256": "96901e7b7664c1c08dfd70a3c9ee00b6d638f75a467979bd0f64678f3f54372b",
+        "clearance_file": "control/clearances/pr-b-cleared-after-release.json",
+        "clearance_sha256": "f285fe1864240799bf963b5698046e4a7887d7dd2d8fc6265297ea461bff867d",
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/conflict/dev-after-b",
+          "commit": "0e5542a60730b8adddf8c1e6264455097b498d7d"
+        },
+        "integrated": {
+          "ref": "refs/rehearsal/scenarios/conflict/integrated-b",
+          "commit": "0e5542a60730b8adddf8c1e6264455097b498d7d"
+        }
+      }
+    },
+    {
+      "id": "authorization-mismatch",
+      "synthetic": true,
+      "decision": "REFUSE_AUTHORIZATION_MISMATCH",
+      "reason": "The supplied authorization bytes name the wrong reviewed tree; exact tuple authorization is required.",
+      "before": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/auth-mismatch/dev-before",
+          "commit": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        },
+        "head": {
+          "ref": "refs/heads/pr/auth-mismatch",
+          "commit": "9df4e2f23173cd6fa118620cad0c9817a419617d"
+        },
+        "reviewed_merge": {
+          "ref": "refs/rehearsal/reviewed/auth-mismatch/M",
+          "commit": "9ff38f6842f531cf127ef146a34af66a9f88c395",
+          "parents": [
+            "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+            "9df4e2f23173cd6fa118620cad0c9817a419617d"
+          ],
+          "tree": "9a4ecb21145ae3157dc5483304d11b610ac50902"
+        },
+        "attempt": {
+          "ref": "refs/rehearsal/attempts/auth-mismatch/1",
+          "commit": "a93df99d32a475b9530aa96e2bf9558ceec2d8c2",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "app_id": 15368
+        },
+        "matching_authorization": {
+          "file": "control/authorizations/auth-matching.json",
+          "sha256": "c0839befc7dba7bf1e27603d27b2222656a2bacf8c820a94a0029dddf41ccc20",
+          "matches_reviewed_tuple": true
+        },
+        "supplied_authorization": {
+          "file": "control/authorizations/auth-mismatch.json",
+          "sha256": "e370f5f42f004ebfc03bcd08b64d64011d33a602e223b7a961874be577f0413b",
+          "matches_reviewed_tuple": false,
+          "supplied_tree": "23d49808d252d3f6e5e250924371fbd9166317e0"
+        },
+        "expected_tree": "9a4ecb21145ae3157dc5483304d11b610ac50902",
+        "authorization_bytes_distinct": true
+      },
+      "after": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/auth-mismatch/dev-after",
+          "commit": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        },
+        "integrated": false
+      }
+    },
+    {
+      "id": "post-read-drift",
+      "synthetic": true,
+      "decision": "STOP_ACCEPTANCE_POST_READ_DRIFT",
+      "dependent_integrations": "BLOCKED_UNTIL_RECONCILED",
+      "before": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/post-read-drift/dev-before",
+          "commit": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        },
+        "head": {
+          "ref": "refs/heads/pr/post-read",
+          "commit": "89d3e0ce6e085516a281c47435d32d453fb993c0"
+        },
+        "reviewed_merge": {
+          "ref": "refs/rehearsal/reviewed/post-read/M",
+          "commit": "95d42bdcaf0118f1a100b9d4b92e229617884af1",
+          "parents": [
+            "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+            "89d3e0ce6e085516a281c47435d32d453fb993c0"
+          ],
+          "tree": "64031903663156054251e93febcf25a02584dd02"
+        },
+        "attempt": {
+          "ref": "refs/rehearsal/attempts/post-read/1",
+          "commit": "f9b9451f22084a89516b58090c084af83ba72bfc",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "app_id": 15368
+        },
+        "authorization": {
+          "file": "control/authorizations/post-read.json",
+          "sha256": "2de67a2ce5a06af881d1e569c681b6f620b8b850c863ab61ca44a93da945a102",
+          "matches_reviewed_tuple": true
+        },
+        "final_read": {
+          "file": "control/clearances/post-read-drift-final-read.json",
+          "sha256": "142f64b870c11178e7b185c7dfbfe8336767c9ebeb3a70472613dd91c15370cf"
+        }
+      },
+      "drift_event": {
+        "kind": "intervening_push",
+        "ref": "refs/rehearsal/scenarios/post-read-drift/intervening",
+        "commit": "c4721c4eccec086cea47dbfbb71531a90508f933",
+        "parents": [
+          "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+        ],
+        "tree": "ff39f4c2fa05939a0f8ab8bd985f103f8f264909"
+      },
+      "after": {
+        "dev": {
+          "ref": "refs/rehearsal/scenarios/post-read-drift/dev-after",
+          "commit": "fb4144331da58297207d92a5c52e27c2e81eff26"
+        },
+        "integrated": {
+          "ref": "refs/rehearsal/scenarios/post-read-drift/integrated",
+          "commit": "fb4144331da58297207d92a5c52e27c2e81eff26",
+          "parents": [
+            "c4721c4eccec086cea47dbfbb71531a90508f933",
+            "89d3e0ce6e085516a281c47435d32d453fb993c0"
+          ],
+          "tree": "ff167bc5af52ce92e6647e22ef4f50b9035817b3"
+        },
+        "matches_reviewed_parents": false,
+        "matches_reviewed_tree": false,
+        "commit_equals_reviewed": false,
+        "stop_record": {
+          "file": "control/clearances/post-read-drift-stopped.json",
+          "sha256": "70c7a5063d08c520892062a3b0812a7aad2c5454ca55c84fe07f067c9f12743d"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "git_fsck_full": "passed",
+    "control_json_valid": true,
+    "control_paths_relative": true,
+    "all_objects_reachable_from_refs": true,
+    "inspection": "Use git -C /tmp/s154-rehearsal/repo cat-file -p <ref-or-sha> and git -C /tmp/s154-rehearsal/repo for-each-ref refs/rehearsal."
+  }
+}

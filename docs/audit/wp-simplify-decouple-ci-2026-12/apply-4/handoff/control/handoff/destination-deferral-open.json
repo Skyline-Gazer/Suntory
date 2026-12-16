@@ -1,0 +1,40 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC_DESTINATION_DEFERRAL_NOT_REAL",
+  "recorded_at": "2026-12-16T01:50:06.341Z",
+  "integrator": "synthetic-integrator-154",
+  "destination": "dev",
+  "scope": "destination-wide",
+  "status": "active",
+  "active_pr": "fixture-pr-handoff-A",
+  "active_tuple": {
+    "base": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+    "head": "feed8bdfbfc1944e0debd0888d3c2462fccf2a18",
+    "tested_merge": "ff8159ecebbefb6a0e5b8016eec32a34c54cc27c",
+    "tree": "94865b8765cd68f3895b99b960ac1e3f788080ef"
+  },
+  "active_clearance": {
+    "file": "control/clearances/A-attempt-1-active.json",
+    "sha256": "f3b5267768869eceb9d0a04b4261106bd94455f5cc10d8a242d0020eb31684bc"
+  },
+  "deferred_classes": [
+    "documentation",
+    "routine",
+    "qualifying",
+    "release-candidate"
+  ],
+  "includes_docs": true,
+  "includes_documentation": true,
+  "includes_routine": true,
+  "coverage": {
+    "documentation": true,
+    "docs": true,
+    "routine": true,
+    "qualifying": true,
+    "release-candidate": true
+  },
+  "platform_lock": false,
+  "lock_semantics": "none_human_handoff_only",
+  "reason": "Explicit destination-wide deferral of all merges advancing dev during the active serialized handoff window, including docs and routine changes.",
+  "note": "Fixture-only human handoff deferral; no platform lock, no real approval."
+}

@@ -1,0 +1,421 @@
+{
+  "assignment": {
+    "issue": 154,
+    "work_package": "WP-SIMPLIFY-DECOUPLE-CI",
+    "task": "4.2",
+    "scope": "single qualifying unified browser run in isolated fixture",
+    "stage_2": "LOCKED",
+    "activation": "none",
+    "cutover": "none",
+    "github_writes": "none",
+    "integration": "none",
+    "active_contract_edits": "none"
+  },
+  "candidate": {
+    "head": "03fa434f5b65af6fda2a3e8876153c75a3ea9aaf",
+    "tree": "c982795063277be323b86bea99d29ad710493b70",
+    "approved_evidence_commit": "43ff878452cde0899900c26301d3fb353c1b0477",
+    "concurrent_worktree_head_observed_at_finish": "f8dd11bee79f8a2a87aec9aca1fedb129d07343e",
+    "concurrent_worktree_status_at_finish": "clean",
+    "archive_method": "git archive HEAD",
+    "dependencies": "linked frozen node_modules from assigned worktree",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "pnpm": "12.23.0",
+    "astro": "7.4.14",
+    "playwright": "1.65.2",
+    "chromium_channel": "chromium",
+    "chromium_revision": 1255,
+    "build_network_fixture": "block.mjs for build only",
+    "playwright_mode": "qualifying"
+  },
+  "build": {
+    "runs": 1,
+    "exit_code": 0,
+    "wall_ms": 42973,
+    "pre_build_dist_present": false,
+    "dist_present": true,
+    "local_cards": 2,
+    "denied_network": 0
+  },
+  "dist_integrity": {
+    "before": {
+      "aggregate_sha256": "71800ee8da46039f15ac56e47dfdaa092cc269101b1237f29998c6b61424162e",
+      "files": 319,
+      "directories": 51,
+      "symlinks": 0,
+      "bytes": 16871987
+    },
+    "after": {
+      "aggregate_sha256": "71800ee8da46039f15ac56e47dfdaa092cc269101b1237f29998c6b61424162e",
+      "files": 319,
+      "directories": 51,
+      "symlinks": 0,
+      "bytes": 16871987
+    },
+    "before_manifest_sha256": "71800ee8da46039f15ac56e47dfdaa092cc269101b1237f29998c6b61424162e",
+    "after_manifest_sha256": "71800ee8da46039f15ac56e47dfdaa092cc269101b1237f29998c6b61424162e",
+    "unchanged": true
+  },
+  "playwright": {
+    "runs": 1,
+    "exit_code": 0,
+    "wall_ms": 140460,
+    "report_duration_ms": 138888.309,
+    "start_time": "2026-12-16T01:34:34.345Z",
+    "stats": {
+      "expected": 71,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "counts": {
+      "executed": 71,
+      "passed": 71,
+      "failed": 0,
+      "attempts": 71,
+      "retries": 0,
+      "attachments": 0
+    },
+    "projects": {
+      "features": 37,
+      "wp-l5-i4a": 2,
+      "wp-l5-i4b": 21,
+      "r8": 5,
+      "i4c": 6
+    },
+    "workers": 1,
+    "retries": 0,
+    "web_servers": 1,
+    "preview_starts": 1,
+    "running_headers": 1,
+    "pass_marks": 71,
+    "fail_marks": 0,
+    "passed_summary": true,
+    "projects_config": [
+      {
+        "name": "features",
+        "retries": 0,
+        "testMatch": [
+          "CodeGroupManager.spec.ts",
+          "PublicationSurfaces.spec.ts",
+          "NoindexAmendmentConformance.spec.ts",
+          "CoreJourneys.spec.ts",
+          "Accessibility.spec.ts",
+          "DisabledBurden.spec.ts"
+        ]
+      },
+      {
+        "name": "wp-l5-i4a",
+        "retries": 0,
+        "testMatch": [
+          "wp-l5-i4a-category-query.spec.ts"
+        ]
+      },
+      {
+        "name": "wp-l5-i4b",
+        "retries": 0,
+        "testMatch": [
+          "wp-l5-i4b-nav-a11y.spec.ts"
+        ]
+      },
+      {
+        "name": "r8",
+        "retries": 0,
+        "testMatch": [
+          "R8.spec.ts"
+        ]
+      },
+      {
+        "name": "i4c",
+        "retries": 0,
+        "testMatch": [
+          "wp-l5-i4c*.spec.ts"
+        ]
+      }
+    ],
+    "filtered_projects": [
+      {
+        "name": "features",
+        "retries": 0,
+        "channel": "chromium",
+        "screenshot": "only-on-failure",
+        "trace": "retain-on-failure"
+      },
+      {
+        "name": "wp-l5-i4a",
+        "retries": 0,
+        "channel": "chromium",
+        "screenshot": "only-on-failure",
+        "trace": "retain-on-failure"
+      },
+      {
+        "name": "wp-l5-i4b",
+        "retries": 0,
+        "channel": "chromium",
+        "screenshot": "only-on-failure",
+        "trace": "retain-on-failure"
+      },
+      {
+        "name": "r8",
+        "retries": 0,
+        "channel": "chromium",
+        "screenshot": "only-on-failure",
+        "trace": "retain-on-failure"
+      },
+      {
+        "name": "i4c",
+        "retries": 0,
+        "channel": "chromium",
+        "screenshot": "only-on-failure",
+        "trace": "retain-on-failure"
+      }
+    ],
+    "exact_id_comparison": {
+      "archived_union_count": 71,
+      "archived_browser_results_count": 71,
+      "executed_count": 71,
+      "unique_executed_count": 71,
+      "duplicates": 0,
+      "missing_from_executed": 0,
+      "extra_in_executed": 0,
+      "missing_from_archived_results": 0,
+      "extra_in_archived_results": 0,
+      "matches_union_list": true,
+      "matches_browser_results": true,
+      "ordered_matches_union": true
+    },
+    "r12": {
+      "test_count": 6,
+      "passed": 6,
+      "failed": 0,
+      "cases": [
+        {
+          "project": "features",
+          "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+          "line": 96,
+          "title": "outcome 3: noindex retained on on-site listings (positive + negative controls)",
+          "status": "passed",
+          "attempts": 1,
+          "duration_ms": 3146
+        },
+        {
+          "project": "features",
+          "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+          "line": 141,
+          "title": "outcome 4: exports exclude noindex; control present on each surface (negative controls)",
+          "status": "passed",
+          "attempts": 1,
+          "duration_ms": 47
+        },
+        {
+          "project": "features",
+          "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+          "line": 165,
+          "title": "outcome 5: robots noindex metadata on noindex page",
+          "status": "passed",
+          "attempts": 1,
+          "duration_ms": 824
+        },
+        {
+          "project": "features",
+          "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+          "line": 175,
+          "title": "outcome 6a: draft+noindex — no route, listing, or export",
+          "status": "passed",
+          "attempts": 1,
+          "duration_ms": 67
+        },
+        {
+          "project": "features",
+          "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+          "line": 191,
+          "title": "outcome 6b: unlisted+noindex — route, robots, absent listings/exports; control on exports",
+          "status": "passed",
+          "attempts": 1,
+          "duration_ms": 1808
+        },
+        {
+          "project": "features",
+          "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+          "line": 218,
+          "title": "outcome 4 supplement: Pagefind excludes noindex; control indexed",
+          "status": "passed",
+          "attempts": 1,
+          "duration_ms": 7
+        }
+      ],
+      "eligible_controls": {
+        "passed": true,
+        "checks": {
+          "on_site_listings": {
+            "passed": true,
+            "cases": [
+              {
+                "file": "dist/index.html",
+                "noindex_present": true,
+                "control_present": true
+              },
+              {
+                "file": "dist/archive/index.html",
+                "noindex_present": true,
+                "control_present": true
+              },
+              {
+                "file": "dist/series/index.html",
+                "noindex_present": true,
+                "control_present": true
+              }
+            ]
+          },
+          "taxonomy_indexes": {
+            "passed": true,
+            "categories": {
+              "fixture_category_present": true,
+              "fixture_tag_present": true,
+              "control_category_present": true
+            },
+            "tags": {
+              "fixture_tag_present": true,
+              "control_category_present": true
+            }
+          },
+          "pagination": {
+            "passed": true,
+            "numbered_pages": 1,
+            "live_numbered_pages": 1,
+            "pagination_control_present": true,
+            "pagination_noindex_present": true,
+            "cases": [
+              {
+                "file": "dist/2/index.html",
+                "bytes": 210791,
+                "control_present": false,
+                "noindex_present": false
+              }
+            ]
+          },
+          "exports_and_sitemap": {
+            "passed": true,
+            "export_surfaces": 9,
+            "export_control_present": true,
+            "export_noindex_absent": true,
+            "sitemap_control_present": true,
+            "sitemap_noindex_absent": true,
+            "cases": [
+              {
+                "file": "dist/api/allPostMeta.json",
+                "control_present": true,
+                "noindex_absent": true
+              },
+              {
+                "file": "dist/atom.xml",
+                "control_present": true,
+                "noindex_absent": true
+              },
+              {
+                "file": "dist/llms-full.txt",
+                "control_present": true,
+                "noindex_absent": true
+              },
+              {
+                "file": "dist/llms.txt",
+                "control_present": true,
+                "noindex_absent": true
+              },
+              {
+                "file": "dist/rss.xml",
+                "control_present": true,
+                "noindex_absent": true
+              },
+              {
+                "file": "dist/zh-cn/atom.xml",
+                "control_present": true,
+                "noindex_absent": true
+              },
+              {
+                "file": "dist/zh-cn/llms-full.txt",
+                "control_present": true,
+                "noindex_absent": true
+              },
+              {
+                "file": "dist/zh-cn/llms.txt",
+                "control_present": true,
+                "noindex_absent": true
+              },
+              {
+                "file": "dist/zh-cn/rss.xml",
+                "control_present": true,
+                "noindex_absent": true
+              }
+            ]
+          },
+          "markdown_mirrors": {
+            "passed": true,
+            "noindex_mirror_absent": true,
+            "control_mirror_present": true
+          },
+          "pagefind": {
+            "passed": true,
+            "control_indexed": true,
+            "noindex_absent": true
+          },
+          "robots_and_coexistence": {
+            "passed": true,
+            "noindex_robots_metadata": true,
+            "draft_route_absent": true,
+            "draft_dist_occurrences": 0,
+            "unlisted_route_present": true
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "last_run_status": "passed",
+      "last_run_failed_tests": 0,
+      "files": [
+        ".last-run.json"
+      ],
+      "trace_files": 0,
+      "screenshot_files": 0,
+      "video_files": 0
+    },
+    "failure_sanitization": {
+      "bounded_tests": 1,
+      "browser_available": false,
+      "browser_requested": false,
+      "expected_failure_observed": true,
+      "raw_contained_secret_canary": true,
+      "raw_contained_fixture_path": true,
+      "sanitized_contains_secret_canary": false,
+      "sanitized_contains_fixture_path": false,
+      "sanitized_contains_private_path": false
+    }
+  },
+  "archive_evidence": {
+    "commit": "95833755181f9b02902592523b7da69cb5254d51",
+    "union_list_sha256": "561e7a2e846a2b27a09e90c45b6f8bed7d63424c368b229b13f178110ce69000",
+    "browser_results_sha256": "2f2efd3e37e7ae4c2d9d69597abd11f6c1087b8df8c7ca8926e18b07c7e9fdd4"
+  },
+  "evidence_files": {
+    "build_log": "logs/build.log",
+    "playwright_log": "logs/playwright.log",
+    "playwright_json": "results/playwright.json",
+    "r12_controls": "logs/r12-controls.json",
+    "sanitization_check": "logs/sanitization-check.json",
+    "dist_before_manifest": "dist-before.manifest.txt",
+    "dist_after_manifest": "dist-after.manifest.txt",
+    "report": "report.md",
+    "results": "results.json"
+  },
+  "limitations": [
+    "Only one qualifying unified 71-case browser run was executed; no historical or duplicate browser executions were performed.",
+    "Routine 65 and default 60 modes were not executed in this bounded assignment.",
+    "The passing run produced no browser failure traces or screenshots; failure sanitization was verified with a separate one-test fixture that requested no browser and had no available browser path.",
+    "No activation, cutover, GitHub writes, integration, active-contract edits, or commits were performed.",
+    "The shared worktree HEAD advanced concurrently after the isolated archive was created; this evidence remains bound to the verified archive commit 03fa434f5b65af6fda2a3e8876153c75a3ea9aaf.",
+    "The isolated dist output is retained for follow-up."
+  ]
+}

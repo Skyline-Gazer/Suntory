@@ -1,0 +1,47 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC_CLEARANCE_REFUSAL_NOT_REAL",
+  "recorded_at": "2026-12-16T01:50:06.614Z",
+  "integrator": "synthetic-integrator-154",
+  "pr": "fixture-pr-handoff-A",
+  "destination": "dev",
+  "base": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+  "head": "feed8bdfbfc1944e0debd0888d3c2462fccf2a18",
+  "reviewed_merge": "ff8159ecebbefb6a0e5b8016eec32a34c54cc27c",
+  "tree": "94865b8765cd68f3895b99b960ac1e3f788080ef",
+  "stale_clearance_id": "clearance-A-attempt-1",
+  "stale_clearance_file": "control/clearances/A-attempt-1-active.json",
+  "stale_clearance_sha256": "f3b5267768869eceb9d0a04b4261106bd94455f5cc10d8a242d0020eb31684bc",
+  "latest_attempt": 2,
+  "latest_attempt_ref": "refs/rehearsal/handoff/latest-attempt/A",
+  "latest_attempt_commit": "b07e58e219068e79504640de8428c6ec9dc32fe2",
+  "latest_attempt_status": "cancelled",
+  "latest_attempt_conclusion": "cancelled",
+  "prior_green_attempt": 1,
+  "prior_green_attempt_not_credited": true,
+  "clearance_void": true,
+  "decision": "REFUSE_STALE_CLEARANCE_CANCELLED_ATTEMPT_2",
+  "requires_complete_new_attempt": true,
+  "reason": "Latest attempt 2 is cancelled; attempt 1 and its clearance are stale and cannot authorize progression.",
+  "local_checks": {
+    "latest_attempt_ref": {
+      "command": "git -C repo rev-parse --verify refs/rehearsal/handoff/latest-attempt/A",
+      "exit_code": 0,
+      "stdout": "b07e58e219068e79504640de8428c6ec9dc32fe2",
+      "stderr": ""
+    },
+    "attempt_2_record": {
+      "command": "git -C repo show b07e58e219068e79504640de8428c6ec9dc32fe2:attempts/handoff-A/attempt-2-cancelled.json",
+      "exit_code": 0,
+      "stdout": "{\n  \"synthetic\": true,\n  \"label\": \"SYNTHETIC_ATTEMPT\",\n  \"pr\": \"fixture-pr-handoff-A\",\n  \"class\": \"qualifying\",\n  \"attempt\": 2,\n  \"status\": \"cancelled\",\n  \"conclusion\": \"cancelled\",\n  \"app_id\": 15368,\n  \"base\": \"a728dab9ae22df16b57f9483e7f77ffd35f5bb78\",\n  \"head\": \"feed8bdfbfc1944e0debd0888d3c2462fccf2a18\",\n  \"tested_merge\": \"ff8159ecebbefb6a0e5b8016eec32a34c54cc27c\",\n  \"tree\": \"94865b8765cd68f3895b99b960ac1e3f788080ef\",\n  \"latest\": true,\n  \"supersedes_attempt\": 1,\n  \"note\": \"Latest attempt 2 is cancelled; prior green attempt 1 and clearance are stale.\"\n}",
+      "stderr": ""
+    },
+    "destination_ref": {
+      "command": "git -C repo rev-parse --verify refs/rehearsal/handoff/dev-tip",
+      "exit_code": 0,
+      "stdout": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+      "stderr": ""
+    }
+  },
+  "note": "Fixture-only refusal; no real approval or product integration."
+}

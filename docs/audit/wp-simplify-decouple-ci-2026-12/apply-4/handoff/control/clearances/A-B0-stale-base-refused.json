@@ -1,0 +1,70 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC_BASE_DRIFT_REFUSAL_NOT_REAL",
+  "recorded_at": "2026-12-16T01:50:06.681Z",
+  "integrator": "synthetic-integrator-154",
+  "external_event_actor": "synthetic-external-push",
+  "pr": "fixture-pr-handoff-A",
+  "destination": "dev",
+  "destination_ref": "refs/rehearsal/handoff/dev-tip",
+  "destination_ref_kind": "fixture_local",
+  "reviewed_base": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+  "live_base": "154966c79b464cb86656b20cb1f8104af8105830",
+  "reviewed_head": "feed8bdfbfc1944e0debd0888d3c2462fccf2a18",
+  "reviewed_merge": "ff8159ecebbefb6a0e5b8016eec32a34c54cc27c",
+  "reviewed_tree": "94865b8765cd68f3895b99b960ac1e3f788080ef",
+  "stale_clearance_id": "clearance-A-attempt-1",
+  "decision": "REFUSE_BASE_ADVANCED_STALE_TUPLE",
+  "cas_advance": {
+    "ref": "refs/rehearsal/handoff/dev-tip",
+    "expected_old": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+    "new": "154966c79b464cb86656b20cb1f8104af8105830",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  "cas_refusal": {
+    "ref": "refs/rehearsal/handoff/dev-tip",
+    "expected_old": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+    "attempted_new": "ff8159ecebbefb6a0e5b8016eec32a34c54cc27c",
+    "actual_old": "154966c79b464cb86656b20cb1f8104af8105830",
+    "exit_code": 128,
+    "stderr": "fatal: update_ref failed for ref 'refs/rehearsal/handoff/dev-tip': cannot lock ref 'refs/rehearsal/handoff/dev-tip': is at 154966c79b464cb86656b20cb1f8104af8105830 but expected a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+  },
+  "destination_ref_after_refusal": "154966c79b464cb86656b20cb1f8104af8105830",
+  "requires_reconciliation": true,
+  "requires_changed_base_reauthorization": true,
+  "reason": "Live destination base advanced from B0 to B1; the stale B0 tuple cannot update the destination ref and requires reconciliation, fresh review, and fresh synthetic authorization.",
+  "local_checks": {
+    "destination_ref": {
+      "command": "git -C repo rev-parse --verify refs/rehearsal/handoff/dev-tip",
+      "exit_code": 0,
+      "stdout": "154966c79b464cb86656b20cb1f8104af8105830",
+      "stderr": ""
+    },
+    "b1_parents": {
+      "command": "git -C repo rev-list --parents -n 1 154966c79b464cb86656b20cb1f8104af8105830",
+      "exit_code": 0,
+      "stdout": "154966c79b464cb86656b20cb1f8104af8105830 a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+      "stderr": ""
+    },
+    "b1_tree": {
+      "command": "git -C repo rev-parse 154966c79b464cb86656b20cb1f8104af8105830^{tree}",
+      "exit_code": 0,
+      "stdout": "458d0578e3986fd4ec70734ede212b66033987c6",
+      "stderr": ""
+    },
+    "protected_dev": {
+      "command": "git -C repo rev-parse --verify refs/heads/dev",
+      "exit_code": 0,
+      "stdout": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+      "stderr": ""
+    },
+    "protected_main": {
+      "command": "git -C repo rev-parse --verify refs/heads/main",
+      "exit_code": 0,
+      "stdout": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+      "stderr": ""
+    }
+  },
+  "note": "Fixture-only local ref check; no protected branch was changed."
+}

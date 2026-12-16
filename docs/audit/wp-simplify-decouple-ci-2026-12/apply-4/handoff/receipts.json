@@ -1,0 +1,386 @@
+{
+  "fixture": "s154-handoff",
+  "scope": "WP #154 task 1.4 supplemental operational rehearsal",
+  "synthetic": true,
+  "label": "SYNTHETIC_OPERATIONAL_REHEARSAL_NOT_REAL",
+  "integrator": {
+    "name": "synthetic-integrator-154",
+    "synthetic": true,
+    "no_real_identity": true
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "git": "git version 2.53.0"
+  },
+  "constraints": {
+    "no_real_approval": true,
+    "no_real_signature": true,
+    "no_platform_lock": true,
+    "no_product_state_change": true,
+    "no_github_write": true,
+    "no_historical_replay": true,
+    "fixture_local_only": true
+  },
+  "inherited_baseline": {
+    "base_B0": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+    "base_B0_tree": "433af92f03243b549d4a59a3fb6d6c3bf0c5adec",
+    "base_B1": "154966c79b464cb86656b20cb1f8104af8105830",
+    "base_B1_tree": "458d0578e3986fd4ec70734ede212b66033987c6",
+    "policy_blob": "60d6a32787bdb8e3776a3a1d6738086c6ef4edf8",
+    "guard_blob": "19c4720840da1936059e5251d683a73ca2623554",
+    "trusted_app_id": 15368,
+    "required_contexts": [
+      "quality",
+      "Astro Check for Node.js 24",
+      "Astro Build for Node.js 24"
+    ],
+    "protected_branches": {
+      "dev": {
+        "strict": false
+      },
+      "main": {
+        "strict": true
+      }
+    }
+  },
+  "serialized_record": {
+    "file": "control/serialization/ledger.json",
+    "sha256": "fde00171fbc99e7a6277ed049ff87966ba67a2833622814be9136d5b28769e68",
+    "hash_method": "sha256(canonical_json_without_record_hash)",
+    "record_count": 11,
+    "head_record_hash": "429be9075f51415fd966daa6db3bec81921b755910f5be84ef51f212f85e6633",
+    "final_disposition_file": "control/serialization/final-disposition.json",
+    "final_disposition_sha256": "904d21efbf7c567248a2b8fdc0dd246ab2a02e7ebff89b42c7d3e9b84b369dca"
+  },
+  "records": [
+    {
+      "seq": 1,
+      "recorded_at": "2026-12-16T01:50:05.897Z",
+      "operation": "initialize_handoff_fixture",
+      "actor": "synthetic-integrator-154",
+      "decision": "BASELINE_INITIALIZED",
+      "previous_record_hash": "GENESIS",
+      "record_hash": "519a1fabba5ad0c3192238085a5ab59900c9ae813462b96afed1a9e9eb58c11d",
+      "evidence_files": [
+        {
+          "file": "control/handoff/baseline.json",
+          "sha256": "ddd36bdf3cb1f6e0a10bf3d80e59f11a9020869db2c118e849b12ac25866679b"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "recorded_at": "2026-12-16T01:50:06.267Z",
+      "operation": "independent_refusal_uncertain_evidence",
+      "actor": "synthetic-reviewer-154a",
+      "decision": "REFUSE_UNCERTAIN_EVIDENCE",
+      "previous_record_hash": "519a1fabba5ad0c3192238085a5ab59900c9ae813462b96afed1a9e9eb58c11d",
+      "record_hash": "e54c4ac9b723a53d4a89f21771e09e3543f73311032ba159031963861ae377bf",
+      "evidence_files": [
+        {
+          "file": "control/reviews/uncertain-refusal.json",
+          "sha256": "69ba46fe51bb01475e740a1d5c53e1158272828c0594ecfdefca0abce65d9e34"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "recorded_at": "2026-12-16T01:50:06.341Z",
+      "operation": "open_serialized_window_and_destination_deferral",
+      "actor": "synthetic-integrator-154",
+      "decision": "SERIALIZED_WINDOW_OPEN_DESTINATION_WIDE_DEFERRAL_ACTIVE",
+      "previous_record_hash": "e54c4ac9b723a53d4a89f21771e09e3543f73311032ba159031963861ae377bf",
+      "record_hash": "5be3a243b987e79ea58306348af18c665f23e1d401bd25153d29bce8bc59195f",
+      "evidence_files": [
+        {
+          "file": "control/reviews/A-attempt-1.json",
+          "sha256": "86fb42e5f38107e0514ebf4f961cc4ac82765f49deca32d9a04723b72f7df505"
+        },
+        {
+          "file": "control/authorizations/A-attempt-1.json",
+          "sha256": "bec29ec6693faecd18092d3f305564eab232bee88f637fc36483a1e0d76c549b"
+        },
+        {
+          "file": "control/clearances/A-attempt-1-active.json",
+          "sha256": "f3b5267768869eceb9d0a04b4261106bd94455f5cc10d8a242d0020eb31684bc"
+        },
+        {
+          "file": "control/handoff/destination-deferral-open.json",
+          "sha256": "ff02ed5ebaea1031b940f86733d34d7c0a872aa83370d352f3e43fd4fbc73fe2"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "recorded_at": "2026-12-16T01:50:06.449Z",
+      "operation": "defer_docs_request",
+      "actor": "synthetic-integrator-154",
+      "decision": "DEFERRED_DESTINATION_WIDE",
+      "previous_record_hash": "5be3a243b987e79ea58306348af18c665f23e1d401bd25153d29bce8bc59195f",
+      "record_hash": "70227332c6ff83d6fb3f9a038c848cd71764cd59635da795623ec16e29333d4b",
+      "evidence_files": [
+        {
+          "file": "control/handoff/deferred-docs.json",
+          "sha256": "81c2a641a551164653a194576a82e5b2fa022f132e0aeaf9853def9057e064d1"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "recorded_at": "2026-12-16T01:50:06.525Z",
+      "operation": "defer_routine_request",
+      "actor": "synthetic-integrator-154",
+      "decision": "DEFERRED_DESTINATION_WIDE",
+      "previous_record_hash": "70227332c6ff83d6fb3f9a038c848cd71764cd59635da795623ec16e29333d4b",
+      "record_hash": "1b2287c10b0babcea0b48c5a5a4de3ccdfc948f93f8a3569705d7d9eac8fd5a2",
+      "evidence_files": [
+        {
+          "file": "control/handoff/deferred-routine.json",
+          "sha256": "6ad31e553f6a96e9dcf6a126eb588b48ae3cbfa7a3f3aefc81c586921cbe30eb"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "recorded_at": "2026-12-16T01:50:06.614Z",
+      "operation": "refuse_stale_clearance_after_cancelled_attempt_2",
+      "actor": "synthetic-integrator-154",
+      "decision": "REFUSE_STALE_CLEARANCE_CANCELLED_ATTEMPT_2",
+      "previous_record_hash": "1b2287c10b0babcea0b48c5a5a4de3ccdfc948f93f8a3569705d7d9eac8fd5a2",
+      "record_hash": "22e6c4749a5151a0025f9e10a94dbf9cdf382a17170ee87dc0230b0f557efbfb",
+      "evidence_files": [
+        {
+          "file": "control/clearances/A-attempt-1-stale-refused.json",
+          "sha256": "c0a38d1edcf8d7ad768de74912e182b5b74ae8d29171802233ffdd6a1e63d632"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "recorded_at": "2026-12-16T01:50:06.681Z",
+      "operation": "intervening_base_advance_and_stale_tuple_refusal",
+      "actor": "synthetic-integrator-154",
+      "decision": "REFUSE_BASE_ADVANCED_STALE_TUPLE",
+      "previous_record_hash": "22e6c4749a5151a0025f9e10a94dbf9cdf382a17170ee87dc0230b0f557efbfb",
+      "record_hash": "d1dbe2f8f2d71022aae8d49e471e36601ddb3d74c4d5b5dd775df72be7209ad9",
+      "evidence_files": [
+        {
+          "file": "control/clearances/A-B0-stale-base-refused.json",
+          "sha256": "0caf7212f1fbdec38a0856e1c82cb1101bf57cd7b06ec5cc150bc2f813a5b786"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "recorded_at": "2026-12-16T01:50:06.747Z",
+      "operation": "reconcile_changed_base_and_attempt_3_reauthorization",
+      "actor": "synthetic-integrator-154",
+      "decision": "CLEARANCE_GRANTED_AFTER_RECONCILIATION_AND_CHANGED_BASE",
+      "previous_record_hash": "d1dbe2f8f2d71022aae8d49e471e36601ddb3d74c4d5b5dd775df72be7209ad9",
+      "record_hash": "34fc3be0e558d5542b42f0c14eb476234ae3e6ec37d8cf0201f9574d76e54d55",
+      "evidence_files": [
+        {
+          "file": "control/reviews/A-attempt-3.json",
+          "sha256": "7b5b5271e5cb6f23a79555d38095de4d50d22f101cc286e06db5d2b1c13eb9f3"
+        },
+        {
+          "file": "control/authorizations/A-attempt-3.json",
+          "sha256": "924221dc7d1b715164acee536ecbf61086a8dacf7ea59566173b6a0b4b7006b5"
+        },
+        {
+          "file": "control/clearances/A-attempt-3-granted.json",
+          "sha256": "6d96244d9b200256b8bab836d5736ee1b757bf1197a435f17bfe6626a103d6a7"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "recorded_at": "2026-12-16T01:50:06.890Z",
+      "operation": "serialized_local_ref_integration",
+      "actor": "synthetic-integrator-154",
+      "decision": "SERIALIZED_LOCAL_REF_INTEGRATION_VERIFIED",
+      "previous_record_hash": "34fc3be0e558d5542b42f0c14eb476234ae3e6ec37d8cf0201f9574d76e54d55",
+      "record_hash": "2e3bca600cc22a3fc62bb6c6131e917e3370f5a0f2fcc5c50753156e556643e7",
+      "evidence_files": [
+        {
+          "file": "control/handoff/integration-record.json",
+          "sha256": "68e7882f25a445cf6248bf6c596aa2641170a00ce33779318f56708e49855ee1"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "recorded_at": "2026-12-16T01:50:07.044Z",
+      "operation": "verify_integration_and_release_destination_deferral",
+      "actor": "synthetic-integrator-154",
+      "decision": "INTEGRATION_VERIFIED_AND_DEFERRAL_RELEASED",
+      "previous_record_hash": "2e3bca600cc22a3fc62bb6c6131e917e3370f5a0f2fcc5c50753156e556643e7",
+      "record_hash": "7de06ca24f72c72c08ef74539a4f85ce5316b434d4eecac310979b227e54b222",
+      "evidence_files": [
+        {
+          "file": "control/clearances/A-released.json",
+          "sha256": "77c8a69fc642b1e70f0d48526090cdecfc22e90113b02987ef7abdeb9bb8e412"
+        },
+        {
+          "file": "control/handoff/destination-deferral-released.json",
+          "sha256": "9524656f6c9b830dde0fb1a81d34802dde80ff6e8f9ffcfb11d14db1458fa24d"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "recorded_at": "2026-12-16T01:50:07.103Z",
+      "operation": "record_final_disposition",
+      "actor": "synthetic-integrator-154",
+      "decision": "SYNTHETIC_HANDOFF_COMPLETE_INTEGRATION_VERIFIED_DEFERRAL_RELEASED",
+      "previous_record_hash": "7de06ca24f72c72c08ef74539a4f85ce5316b434d4eecac310979b227e54b222",
+      "record_hash": "429be9075f51415fd966daa6db3bec81921b755910f5be84ef51f212f85e6633",
+      "evidence_files": [
+        {
+          "file": "control/serialization/final-disposition.json",
+          "sha256": "904d21efbf7c567248a2b8fdc0dd246ab2a02e7ebff89b42c7d3e9b84b369dca"
+        }
+      ]
+    }
+  ],
+  "scenario_outcomes": {
+    "uncertain_evidence_refusal": {
+      "reviewer": "synthetic-reviewer-154a",
+      "independent_from_integrator": true,
+      "decision": "REFUSE_UNCERTAIN_EVIDENCE",
+      "attempt_status": "unknown",
+      "synthetic_reported_status": "green",
+      "clearance": "WITHHELD",
+      "evidence_file": "control/reviews/uncertain-refusal.json",
+      "evidence_sha256": "69ba46fe51bb01475e740a1d5c53e1158272828c0594ecfdefca0abce65d9e34"
+    },
+    "destination_wide_deferral": {
+      "scope": "destination-wide",
+      "destination": "dev",
+      "deferred_classes": [
+        "documentation",
+        "routine",
+        "qualifying",
+        "release-candidate"
+      ],
+      "includes_docs": true,
+      "includes_routine": true,
+      "docs_disposition": "DEFERRED_DESTINATION_WIDE",
+      "routine_disposition": "DEFERRED_DESTINATION_WIDE",
+      "open_file": "control/handoff/destination-deferral-open.json",
+      "open_sha256": "ff02ed5ebaea1031b940f86733d34d7c0a872aa83370d352f3e43fd4fbc73fe2",
+      "docs_file": "control/handoff/deferred-docs.json",
+      "docs_sha256": "81c2a641a551164653a194576a82e5b2fa022f132e0aeaf9853def9057e064d1",
+      "routine_file": "control/handoff/deferred-routine.json",
+      "routine_sha256": "6ad31e553f6a96e9dcf6a126eb588b48ae3cbfa7a3f3aefc81c586921cbe30eb",
+      "platform_lock": false
+    },
+    "cancelled_attempt_2": {
+      "attempt_ref": "refs/rehearsal/attempts/handoff-A/2-cancelled",
+      "attempt_commit": "b07e58e219068e79504640de8428c6ec9dc32fe2",
+      "status": "cancelled",
+      "stale_clearance_refusal": "REFUSE_STALE_CLEARANCE_CANCELLED_ATTEMPT_2",
+      "refusal_file": "control/clearances/A-attempt-1-stale-refused.json",
+      "refusal_sha256": "c0a38d1edcf8d7ad768de74912e182b5b74ae8d29171802233ffdd6a1e63d632"
+    },
+    "changed_base_and_attempt_3": {
+      "base_before": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+      "base_after": "154966c79b464cb86656b20cb1f8104af8105830",
+      "stale_base_refusal": "REFUSE_BASE_ADVANCED_STALE_TUPLE",
+      "stale_base_file": "control/clearances/A-B0-stale-base-refused.json",
+      "stale_base_sha256": "0caf7212f1fbdec38a0856e1c82cb1101bf57cd7b06ec5cc150bc2f813a5b786",
+      "reviewed_merge_B1": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+      "reviewed_merge_parents": [
+        "154966c79b464cb86656b20cb1f8104af8105830",
+        "feed8bdfbfc1944e0debd0888d3c2462fccf2a18"
+      ],
+      "reviewed_tree": "bd4548fce4ad72ecf32435af9d4c06123a936ba1",
+      "attempt": 3,
+      "attempt_ref": "refs/rehearsal/attempts/handoff-A/3-recovery-success",
+      "attempt_commit": "cae26b2a0c4290c423cae9763cdb645027bc2ecb",
+      "fresh_review_id": "review-A-attempt-3",
+      "fresh_reviewer": "synthetic-reviewer-154b",
+      "fresh_review_file": "control/reviews/A-attempt-3.json",
+      "fresh_review_sha256": "7b5b5271e5cb6f23a79555d38095de4d50d22f101cc286e06db5d2b1c13eb9f3",
+      "fresh_authorization_id": "auth-A-attempt-3",
+      "fresh_authorization_file": "control/authorizations/A-attempt-3.json",
+      "fresh_authorization_sha256": "924221dc7d1b715164acee536ecbf61086a8dacf7ea59566173b6a0b4b7006b5",
+      "authorization_signature": null,
+      "distinctness": {
+        "review_id_distinct": true,
+        "reviewer_distinct": true,
+        "authorization_id_distinct": true,
+        "authorization_sha256_distinct": true,
+        "base_changed": true,
+        "tested_merge_changed": true
+      }
+    },
+    "local_ref_integration": {
+      "destination_ref": "refs/rehearsal/handoff/dev-tip",
+      "expected_old": "154966c79b464cb86656b20cb1f8104af8105830",
+      "integrated_commit": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+      "integrated_ref": "refs/rehearsal/handoff/integrated/A",
+      "ordered_parents": [
+        "154966c79b464cb86656b20cb1f8104af8105830",
+        "feed8bdfbfc1944e0debd0888d3c2462fccf2a18"
+      ],
+      "tree": "bd4548fce4ad72ecf32435af9d4c06123a936ba1",
+      "policy_blob": "60d6a32787bdb8e3776a3a1d6738086c6ef4edf8",
+      "guard_blob": "19c4720840da1936059e5251d683a73ca2623554",
+      "cas_exit_code": 0,
+      "protected_heads_unchanged": {
+        "refs/heads/dev": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+        "refs/heads/main": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+      },
+      "docs_routine_not_integrated": {
+        "docs_ref_absent": true,
+        "routine_ref_absent": true
+      },
+      "integration_record_file": "control/handoff/integration-record.json",
+      "integration_record_sha256": "68e7882f25a445cf6248bf6c596aa2641170a00ce33779318f56708e49855ee1"
+    },
+    "deferral_release": {
+      "decision": "DEFERRAL_RELEASED_AFTER_RECONCILIATION_AND_CHANGED_BASE_REAUTHORIZATION",
+      "released_after_reconciliation": true,
+      "changed_base_reauthorized": true,
+      "docs_after_release": "RELEASED_NOT_INTEGRATED",
+      "routine_after_release": "RELEASED_NOT_INTEGRATED",
+      "release_file": "control/handoff/destination-deferral-released.json",
+      "release_sha256": "9524656f6c9b830dde0fb1a81d34802dde80ff6e8f9ffcfb11d14db1458fa24d",
+      "platform_lock": false
+    }
+  },
+  "final_disposition": {
+    "file": "control/serialization/final-disposition.json",
+    "sha256": "904d21efbf7c567248a2b8fdc0dd246ab2a02e7ebff89b42c7d3e9b84b369dca",
+    "recorded_at": "2026-12-16T01:50:07.103Z",
+    "value": "SYNTHETIC_HANDOFF_COMPLETE_INTEGRATION_VERIFIED_DEFERRAL_RELEASED",
+    "platform_lock": false,
+    "real_approval": false,
+    "real_signature": false,
+    "product_state_changed": false
+  },
+  "verification": {
+    "all_json_valid": true,
+    "ledger_chain_valid": true,
+    "timestamps_strictly_increasing": true,
+    "all_control_records_synthetic": true,
+    "source_fixture_unchanged": true,
+    "source_digests": {
+      "receipts_sha256": "403ccdde703dc177ee5cd2be8717e0c49319b3e346d3290bae527943fd7276d1",
+      "refs_digest": "684a0d0ce0a077f259d04dd44885208662f00458ae905f6a8318d97d2a054292",
+      "tree_digest": "215dcfcd68b26a6813c1a8589f0b78be8b36200dc3b58c9c6d71c49bac732629"
+    },
+    "git_fsck_full": "passed",
+    "unreachable_objects": 0,
+    "working_tree_clean": true,
+    "protected_heads_unchanged": {
+      "refs/heads/dev": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+      "refs/heads/main": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78"
+    },
+    "destination_ref_final": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+    "integrated_ref_final": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+    "git_commands_are_fixture_local": true,
+    "no_platform_lock_implied": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC_DESTINATION_DEFERRAL_NOT_REAL",
+  "recorded_at": "2026-12-16T01:50:07.044Z",
+  "released_at": "2026-12-16T01:50:07.044Z",
+  "integrator": "synthetic-integrator-154",
+  "destination": "dev",
+  "scope": "destination-wide",
+  "status": "released",
+  "active_pr": "fixture-pr-handoff-A",
+  "active_deferral_file": "control/handoff/destination-deferral-open.json",
+  "active_deferral_sha256": "ff02ed5ebaea1031b940f86733d34d7c0a872aa83370d352f3e43fd4fbc73fe2",
+  "integrated_commit": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+  "base_before_release": "154966c79b464cb86656b20cb1f8104af8105830",
+  "base_after_integration": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+  "deferred_requests": [
+    {
+      "pr": "fixture-pr-handoff-docs",
+      "class": "documentation",
+      "request_file": "control/handoff/deferred-docs.json",
+      "status_after_release": "RELEASED_NOT_INTEGRATED"
+    },
+    {
+      "pr": "fixture-pr-handoff-routine",
+      "class": "routine",
+      "request_file": "control/handoff/deferred-routine.json",
+      "status_after_release": "RELEASED_NOT_INTEGRATED"
+    }
+  ],
+  "decision": "DEFERRAL_RELEASED_AFTER_RECONCILIATION_AND_CHANGED_BASE_REAUTHORIZATION",
+  "release_conditions": [
+    "cancelled attempt 2 recovered by complete attempt 3",
+    "base B1 reconciled with fresh reviewed merge M_A1",
+    "fresh distinct review review-A-attempt-3 closed",
+    "fresh synthetic Owner authorization auth-A-attempt-3 recorded",
+    "fixture-local destination ref verified after integration"
+  ],
+  "platform_lock": false,
+  "lock_semantics": "none_human_handoff_only",
+  "note": "Fixture-only release after reconciliation and changed-base reauthorization; no platform lock or real approval."
+}

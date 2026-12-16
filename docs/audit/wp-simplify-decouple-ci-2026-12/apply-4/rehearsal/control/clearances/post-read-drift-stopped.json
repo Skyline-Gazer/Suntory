@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC_POST_READ_DRIFT_RECORD",
+  "status": "stopped",
+  "decision": "STOP_ACCEPTANCE_POST_READ_DRIFT",
+  "reviewed_tuple": {
+    "base": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+    "head": "89d3e0ce6e085516a281c47435d32d453fb993c0",
+    "tested_merge": "95d42bdcaf0118f1a100b9d4b92e229617884af1",
+    "tree": "64031903663156054251e93febcf25a02584dd02"
+  },
+  "actual_integration": {
+    "commit": "fb4144331da58297207d92a5c52e27c2e81eff26",
+    "parents": [
+      "c4721c4eccec086cea47dbfbb71531a90508f933",
+      "89d3e0ce6e085516a281c47435d32d453fb993c0"
+    ],
+    "tree": "ff167bc5af52ce92e6647e22ef4f50b9035817b3"
+  },
+  "drift_event": {
+    "kind": "intervening_push",
+    "new_base": "c4721c4eccec086cea47dbfbb71531a90508f933"
+  },
+  "dependent_integrations": "BLOCKED_UNTIL_RECONCILED",
+  "note": "Fixture-only stop record; no real approval or product integration."
+}

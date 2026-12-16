@@ -1,0 +1,69 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC_INDEPENDENT_REFUSAL_NOT_REAL",
+  "recorded_at": "2026-12-16T01:50:06.267Z",
+  "integrator": "synthetic-integrator-154",
+  "reviewer": "synthetic-reviewer-154a",
+  "independent_from_integrator": true,
+  "pr": "fixture-pr-handoff-uncertain",
+  "destination": "dev",
+  "class": "qualifying",
+  "base": "a728dab9ae22df16b57f9483e7f77ffd35f5bb78",
+  "head": "0716544eb5703dc98edeadc0c0c835cce29db6c5",
+  "reviewed_merge": "080080ef36f0e978e3a430e9a11f3f869b2f74e5",
+  "tree": "6d28fb0376a19081b767b0e877e9efb5633b6539",
+  "attempt_ref": "refs/rehearsal/attempts/handoff-uncertain/1-unverified",
+  "attempt_commit": "8ae552907a3a5acdef4084946aeebf9c7ac49d71",
+  "attempt_status_observed": "unknown",
+  "synthetic_reported_status": "green",
+  "uncertainty": [
+    "latest_attempt_status_is_unknown",
+    "independent_review_closure_is_missing",
+    "green_claim_is_not_independently_verified"
+  ],
+  "decision": "REFUSE_UNCERTAIN_EVIDENCE",
+  "clearance": "WITHHELD",
+  "independent_refusal": true,
+  "platform_ui_used": false,
+  "green_claim_does_not_override": true,
+  "reason": "Independent review refuses progression when attempt status and review closure are uncertain; a synthetic green claim is not sufficient.",
+  "local_checks": {
+    "head": {
+      "command": "git -C repo rev-parse --verify refs/heads/pr/handoff-uncertain",
+      "exit_code": 0,
+      "stdout": "0716544eb5703dc98edeadc0c0c835cce29db6c5",
+      "stderr": ""
+    },
+    "reviewed_merge": {
+      "command": "git -C repo rev-parse --verify refs/rehearsal/handoff/reviewed/uncertain-B0",
+      "exit_code": 0,
+      "stdout": "080080ef36f0e978e3a430e9a11f3f869b2f74e5",
+      "stderr": ""
+    },
+    "parents": {
+      "command": "git -C repo rev-list --parents -n 1 080080ef36f0e978e3a430e9a11f3f869b2f74e5",
+      "exit_code": 0,
+      "stdout": "080080ef36f0e978e3a430e9a11f3f869b2f74e5 a728dab9ae22df16b57f9483e7f77ffd35f5bb78 0716544eb5703dc98edeadc0c0c835cce29db6c5",
+      "stderr": ""
+    },
+    "tree": {
+      "command": "git -C repo rev-parse 080080ef36f0e978e3a430e9a11f3f869b2f74e5^{tree}",
+      "exit_code": 0,
+      "stdout": "6d28fb0376a19081b767b0e877e9efb5633b6539",
+      "stderr": ""
+    },
+    "attempt": {
+      "command": "git -C repo rev-parse --verify refs/rehearsal/attempts/handoff-uncertain/1-unverified",
+      "exit_code": 0,
+      "stdout": "8ae552907a3a5acdef4084946aeebf9c7ac49d71",
+      "stderr": ""
+    },
+    "attempt_record": {
+      "command": "git -C repo show 8ae552907a3a5acdef4084946aeebf9c7ac49d71:attempts/handoff-uncertain/attempt-1-unverified.json",
+      "exit_code": 0,
+      "stdout": "{\n  \"synthetic\": true,\n  \"label\": \"SYNTHETIC_ATTEMPT\",\n  \"pr\": \"fixture-pr-handoff-uncertain\",\n  \"class\": \"qualifying\",\n  \"attempt\": 1,\n  \"status\": \"unknown\",\n  \"conclusion\": \"unknown\",\n  \"app_id\": 15368,\n  \"base\": \"a728dab9ae22df16b57f9483e7f77ffd35f5bb78\",\n  \"head\": \"0716544eb5703dc98edeadc0c0c835cce29db6c5\",\n  \"tested_merge\": \"080080ef36f0e978e3a430e9a11f3f869b2f74e5\",\n  \"tree\": \"6d28fb0376a19081b767b0e877e9efb5633b6539\",\n  \"latest\": true,\n  \"synthetic_reported_status\": \"green\",\n  \"independent_observation\": \"unavailable\",\n  \"note\": \"Fixture-only uncertain attempt; status is not independently verified.\"\n}",
+      "stderr": ""
+    }
+  },
+  "note": "Fixture-only independent refusal; no real approval or platform status."
+}

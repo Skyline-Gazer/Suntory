@@ -1,0 +1,18 @@
+Synthetic isolated fixture only. First case, F-40 NOT APPLICABLE because independently modeled repository-only prose has no site. Zero production builds. For missing or stale inventory require full including F-40. No CI routing activated.
+{"before":"83f25c735502ccf7483e94bf2e5f2aa6cab71eb0","proof":[{"base":"83f25c735502ccf7483e94bf2e5f2aa6cab71eb0","path":"docs/architecture.md","previous":"48c134409a3b7007752e31945d81aab9f1e3d94e","blob":"8f598e93c29675689f82a8c4a85b3643c6d27b99","package":false,"starter":false,"fixture":false,"policy":false,"generated":false,"visible":true}],"result":{"event":"push","revision":"90a0c1c3c63e2948371dd659b282c8c34e22c7b8","scope":"docs","reason":"guidance prose"}}
+{"before":"83f25c735502ccf7483e94bf2e5f2aa6cab71eb0","proof":[],"result":{"event":"push","revision":"90a0c1c3c63e2948371dd659b282c8c34e22c7b8","scope":"full","reason":"unverified inventory"}}
+{"before":"83f25c735502ccf7483e94bf2e5f2aa6cab71eb0","proof":[{"base":"90a0c1c3c63e2948371dd659b282c8c34e22c7b8","path":"docs/architecture.md","previous":"48c134409a3b7007752e31945d81aab9f1e3d94e","blob":"8f598e93c29675689f82a8c4a85b3643c6d27b99","package":false,"starter":false,"fixture":false,"policy":false,"generated":false,"visible":true}],"result":{"event":"push","revision":"90a0c1c3c63e2948371dd659b282c8c34e22c7b8","scope":"full","reason":"unverified inventory"}}
+✔ F-40 default config is disabled with empty server (1.256888ms)
+✔ F-40 disabled mode leaves plantuml fenced code blocks untouched (1.407933ms)
+✔ F-40 rejects any remote PlantUML service URL with PLANTUML_EXTERNAL_SERVICE_FORBIDDEN (0.887982ms)
+✔ external renderer configuration is rejected without echoing endpoint data (0.80373ms)
+✔ F-40 enabled without local renderer fails closed with PLANTUML_LOCAL_RENDERER_UNAVAILABLE (0.324775ms)
+✔ F-40 rehypePlantuml stays no-op when disabled and fails closed on plantuml-container nodes (1.120702ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 344.36151

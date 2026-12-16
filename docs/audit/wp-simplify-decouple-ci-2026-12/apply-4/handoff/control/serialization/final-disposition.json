@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC_FINAL_DISPOSITION_NOT_REAL",
+  "recorded_at": "2026-12-16T01:50:07.103Z",
+  "integrator": "synthetic-integrator-154",
+  "destination": "dev",
+  "final_destination_ref": "refs/rehearsal/handoff/dev-tip",
+  "final_destination_value": "49e01848b3c7c5ce2cbf2e6c1af11650bb9f891a",
+  "integrated_pr": "fixture-pr-handoff-A",
+  "attempt_used": 3,
+  "cancelled_attempt": 2,
+  "stale_clearance_refusal": "REFUSE_STALE_CLEARANCE_CANCELLED_ATTEMPT_2",
+  "stale_base_refusal": "REFUSE_BASE_ADVANCED_STALE_TUPLE",
+  "fresh_review": "review-A-attempt-3",
+  "fresh_authorization": "auth-A-attempt-3",
+  "changed_base_reauthorized": true,
+  "deferral": {
+    "scope": "destination-wide",
+    "included_docs": true,
+    "included_routine": true,
+    "released_after_reconciliation": true,
+    "docs_disposition": "DEFERRED_THEN_RELEASED_NOT_INTEGRATED",
+    "routine_disposition": "DEFERRED_THEN_RELEASED_NOT_INTEGRATED"
+  },
+  "uncertain_pr_disposition": "REFUSE_UNCERTAIN_EVIDENCE",
+  "final_disposition": "SYNTHETIC_HANDOFF_COMPLETE_INTEGRATION_VERIFIED_DEFERRAL_RELEASED",
+  "platform_lock": false,
+  "real_approval": false,
+  "real_signature": false,
+  "product_state_changed": false,
+  "note": "Fixture-only final disposition; no real approval, signature, platform lock, or product state change."
+}
