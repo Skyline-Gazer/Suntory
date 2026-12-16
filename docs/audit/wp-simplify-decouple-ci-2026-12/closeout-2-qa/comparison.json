@@ -1,0 +1,676 @@
+{
+  "generated_at_utc": "2026-12-16T12:59:45.832Z",
+  "candidate": {
+    "commit": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+    "tree": "39bda937ab9784502880768ee7171aab466a7278"
+  },
+  "tarball": {
+    "generated_at_utc": "2026-12-16T12:57:56.902Z",
+    "source_tarball": "relative to matrix run: pack/suntory-theme-6.17.0.tgz",
+    "control_tarball": "pack/suntory-theme-6.17.0.tgz",
+    "tarball_spec_used_by_both_managers": "file:../../pack/suntory-theme-6.17.0.tgz",
+    "matrix_sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+    "control_sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+    "bytes": 608010,
+    "matches_matrix": true
+  },
+  "sanitized_environment": {
+    "policy": "explicit sanitized allowlist for HOME, PNPM_HOME, XDG paths, locale and terminal settings, with fixed PATH and isolated temp/cache",
+    "preserved_host_keys": [
+      "HOME",
+      "PNPM_HOME",
+      "XDG_DATA_DIRS",
+      "XDG_RUNTIME_DIR",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "SHELL",
+      "TERM",
+      "COLORTERM",
+      "NO_COLOR"
+    ],
+    "excluded_host_key_count": 54,
+    "policy_files_overridden": false,
+    "all_environment_records_recorded_before_spawn": true
+  },
+  "commands": {
+    "npm_install": {
+      "label": "npm_install",
+      "command": [
+        "/usr/bin/npm",
+        "install",
+        "--strict-peer-deps",
+        "--registry=https://registry.npmjs.org/",
+        "file:../../pack/suntory-theme-6.17.0.tgz"
+      ],
+      "cwd": "consumers/npm",
+      "started_at_utc": "2026-12-16T12:58:15.315Z",
+      "finished_at_utc": "2026-12-16T12:59:30.435Z",
+      "duration_ms": 75120,
+      "exit": 0,
+      "signal": null,
+      "spawn_error": null,
+      "environment_file": "evidence/environment/npm_install.json",
+      "environment_file_sha256": "e2abb2d1b1d573abf6f08fb55886d3b26d2cbb3b0b40f19535b70ab99262e503",
+      "environment_recorded_before_spawn": true,
+      "stdout": {
+        "path": "evidence/commands/npm_install/stdout.sanitized",
+        "sanitized": true,
+        "raw_bytes": 265,
+        "sanitized_sha256": "1d37fb2adfc1b7fc550733b943b689622a7cd1189ff7afffcd76e5a4422a2dbb"
+      },
+      "stderr": {
+        "path": "evidence/commands/npm_install/stderr.sanitized",
+        "sanitized": true,
+        "raw_bytes": 486,
+        "sanitized_sha256": "9f4b2ba7524225fa8de1869eccbdcdea094a3794b1a03ec6eab22ab758f9787a"
+      },
+      "exit_file": "evidence/commands/npm_install/exit"
+    },
+    "pnpm_install": {
+      "label": "pnpm_install",
+      "command": [
+        "<HOME>/workspace/tmp/s154-final-matrix/tools/pnpm-tool/pnpm",
+        "--store-dir",
+        "<HOME>/workspace/tmp/s154-final-env/attempt-02/stores/pnpm",
+        "--registry=https://registry.npmjs.org/",
+        "add",
+        "--strict-peer-dependencies",
+        "file:../../pack/suntory-theme-6.17.0.tgz"
+      ],
+      "cwd": "consumers/pnpm",
+      "started_at_utc": "2026-12-16T12:59:30.505Z",
+      "finished_at_utc": "2026-12-16T12:59:38.333Z",
+      "duration_ms": 7828,
+      "exit": 0,
+      "signal": null,
+      "spawn_error": null,
+      "environment_file": "evidence/environment/pnpm_install.json",
+      "environment_file_sha256": "68e616029aff65461ade9301d0957b9c2f7882608019e26be09bd32573e37f54",
+      "environment_recorded_before_spawn": true,
+      "stdout": {
+        "path": "evidence/commands/pnpm_install/stdout.sanitized",
+        "sanitized": true,
+        "raw_bytes": 1603,
+        "sanitized_sha256": "9783720dc09ce0e39a5b232909be0aacd4d9fa624074286405cc1c1e9491f2ca"
+      },
+      "stderr": {
+        "path": "evidence/commands/pnpm_install/stderr.sanitized",
+        "sanitized": true,
+        "raw_bytes": 0,
+        "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit_file": "evidence/commands/pnpm_install/exit"
+    },
+    "npm_config": {
+      "label": "npm_config",
+      "command": [
+        "/usr/bin/npm",
+        "config",
+        "list",
+        "--json",
+        "--registry=https://registry.npmjs.org/",
+        "--strict-peer-deps"
+      ],
+      "cwd": "consumers/npm",
+      "started_at_utc": "2026-12-16T12:59:38.460Z",
+      "finished_at_utc": "2026-12-16T12:59:38.803Z",
+      "duration_ms": 343,
+      "exit": 0,
+      "signal": null,
+      "spawn_error": null,
+      "environment_file": "evidence/environment/npm_config.json",
+      "environment_file_sha256": "e32eaaa7495fc7fe051f86551e6939fe8053fb42fa63e235bd0ad13c323c59ef",
+      "environment_recorded_before_spawn": true,
+      "stdout": {
+        "path": "evidence/commands/npm_config/stdout.sanitized",
+        "sanitized": true,
+        "raw_bytes": 4482,
+        "sanitized_sha256": "4a092a66314e9a70296968aae5f7b009909a3e16b91024494e180cacc1c6d126"
+      },
+      "stderr": {
+        "path": "evidence/commands/npm_config/stderr.sanitized",
+        "sanitized": true,
+        "raw_bytes": 0,
+        "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit_file": "evidence/commands/npm_config/exit"
+    },
+    "pnpm_config": {
+      "label": "pnpm_config",
+      "command": [
+        "<HOME>/workspace/tmp/s154-final-matrix/tools/pnpm-tool/pnpm",
+        "--store-dir",
+        "<HOME>/workspace/tmp/s154-final-env/attempt-02/stores/pnpm",
+        "--registry=https://registry.npmjs.org/",
+        "--strict-peer-dependencies",
+        "config",
+        "list",
+        "--json"
+      ],
+      "cwd": "consumers/pnpm",
+      "started_at_utc": "2026-12-16T12:59:38.981Z",
+      "finished_at_utc": "2026-12-16T12:59:39.031Z",
+      "duration_ms": 50,
+      "exit": 0,
+      "signal": null,
+      "spawn_error": null,
+      "environment_file": "evidence/environment/pnpm_config.json",
+      "environment_file_sha256": "e4990f555b68f0b78d01f1729909d6cf522bf9deb2427457d96fd603b25c1b8f",
+      "environment_recorded_before_spawn": true,
+      "stdout": {
+        "path": "evidence/commands/pnpm_config/stdout.sanitized",
+        "sanitized": true,
+        "raw_bytes": 528,
+        "sanitized_sha256": "23e65b559b5deeb5dc73b9be0b56cf6958f650e4b2eaa73915b8e4108a208630"
+      },
+      "stderr": {
+        "path": "evidence/commands/pnpm_config/stderr.sanitized",
+        "sanitized": true,
+        "raw_bytes": 0,
+        "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit_file": "evidence/commands/pnpm_config/exit"
+    },
+    "npm_graph": {
+      "label": "npm_graph",
+      "command": [
+        "/usr/bin/npm",
+        "ls",
+        "--all",
+        "--json"
+      ],
+      "cwd": "consumers/npm",
+      "started_at_utc": "2026-12-16T12:59:39.166Z",
+      "finished_at_utc": "2026-12-16T12:59:40.025Z",
+      "duration_ms": 859,
+      "exit": 0,
+      "signal": null,
+      "spawn_error": null,
+      "environment_file": "evidence/environment/npm_graph.json",
+      "environment_file_sha256": "624ed8543d45801efa2e2274453be5b4992aef503fac7efe867b37ebc62c9701",
+      "environment_recorded_before_spawn": true,
+      "stdout": {
+        "path": "evidence/commands/npm_graph/stdout.sanitized",
+        "sanitized": true,
+        "raw_bytes": 260680,
+        "sanitized_sha256": "08629082da9b56d5fca316302ed78c7fac4897012bef5831afd8bad7f632f948"
+      },
+      "stderr": {
+        "path": "evidence/commands/npm_graph/stderr.sanitized",
+        "sanitized": true,
+        "raw_bytes": 0,
+        "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit_file": "evidence/commands/npm_graph/exit"
+    },
+    "pnpm_graph": {
+      "label": "pnpm_graph",
+      "command": [
+        "<HOME>/workspace/tmp/s154-final-matrix/tools/pnpm-tool/pnpm",
+        "--store-dir",
+        "<HOME>/workspace/tmp/s154-final-env/attempt-02/stores/pnpm",
+        "list",
+        "--depth",
+        "Infinity",
+        "--json",
+        "--registry=https://registry.npmjs.org/"
+      ],
+      "cwd": "consumers/pnpm",
+      "started_at_utc": "2026-12-16T12:59:40.068Z",
+      "finished_at_utc": "2026-12-16T12:59:40.193Z",
+      "duration_ms": 125,
+      "exit": 0,
+      "signal": null,
+      "spawn_error": null,
+      "environment_file": "evidence/environment/pnpm_graph.json",
+      "environment_file_sha256": "71414555b460efea9751d33d9ce7d9df20930f67c0e8dea44f41791ed447c534",
+      "environment_recorded_before_spawn": true,
+      "stdout": {
+        "path": "evidence/commands/pnpm_graph/stdout.sanitized",
+        "sanitized": true,
+        "raw_bytes": 795487,
+        "sanitized_sha256": "d38163d693c91289c2aef7953c0841676cbcc7014b4c76c064cf1e01310453bc"
+      },
+      "stderr": {
+        "path": "evidence/commands/pnpm_graph/stderr.sanitized",
+        "sanitized": true,
+        "raw_bytes": 0,
+        "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit_file": "evidence/commands/pnpm_graph/exit"
+    }
+  },
+  "checks": [
+    {
+      "name": "node_version_and_hash_match_matrix",
+      "pass": true,
+      "details": {
+        "version": "v24.22.3",
+        "binary": "/usr/bin/node",
+        "sha256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+      }
+    },
+    {
+      "name": "npm_version_and_hash_match_matrix",
+      "pass": true,
+      "details": {
+        "version": "11.19.1",
+        "binary": "/usr/bin/npm",
+        "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+      }
+    },
+    {
+      "name": "pnpm_version_and_hash_match_matrix",
+      "pass": true,
+      "details": {
+        "version": "12.23.0",
+        "binary": "<HOME>/workspace/tmp/s154-final-matrix/tools/pnpm-tool/pnpm",
+        "sha256": "7bcda7cb0dceafa61d36b9921055f3d7443a6414d8454aaefd343e0d09d39d55"
+      }
+    },
+    {
+      "name": "npm_strict_install_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0,
+        "command": [
+          "/usr/bin/npm",
+          "install",
+          "--strict-peer-deps",
+          "--registry=https://registry.npmjs.org/",
+          "file:../../pack/suntory-theme-6.17.0.tgz"
+        ]
+      }
+    },
+    {
+      "name": "pnpm_strict_install_exit_zero",
+      "pass": true,
+      "details": {
+        "exit": 0,
+        "command": [
+          "<HOME>/workspace/tmp/s154-final-matrix/tools/pnpm-tool/pnpm",
+          "--store-dir",
+          "<HOME>/workspace/tmp/s154-final-env/attempt-02/stores/pnpm",
+          "--registry=https://registry.npmjs.org/",
+          "add",
+          "--strict-peer-dependencies",
+          "file:../../pack/suntory-theme-6.17.0.tgz"
+        ]
+      }
+    },
+    {
+      "name": "npm_config_strict_official",
+      "pass": true,
+      "details": {
+        "exit": 0,
+        "registry": "https://registry.npmjs.org/",
+        "strict_peer_deps": true,
+        "legacy_peer_deps": false,
+        "force": false,
+        "ignore_scripts": false
+      }
+    },
+    {
+      "name": "pnpm_config_strict_official_private_store",
+      "pass": true,
+      "details": {
+        "exit": 0,
+        "registry": "https://registry.npmjs.org/",
+        "strict_peer_dependencies": true,
+        "store_private": true
+      }
+    },
+    {
+      "name": "npm_graph_exit_zero_and_json",
+      "pass": true,
+      "details": {
+        "exit": 0,
+        "parse_error": null
+      }
+    },
+    {
+      "name": "pnpm_graph_exit_zero_and_json",
+      "pass": true,
+      "details": {
+        "exit": 0,
+        "parse_error": null
+      }
+    },
+    {
+      "name": "npm_full_resolved_graph_equivalent",
+      "pass": false,
+      "details": {
+        "equal": false,
+        "left_sha256": "4fccf673f3710b0bd308b99628caa92e8e7fa6aa4ea8350aae25c6fd8bf8f46a",
+        "right_sha256": "d13797e94b1a6d3894d5b26b241d24a810483dc970f5a962bd736122cf43f5ba",
+        "left_canonical_sha256": "5c60de6de0835f290db3ee2a25a1c30ef49485a4a949218e30b77a715e07e63d",
+        "right_canonical_sha256": "8b53720aaabebe5048ca808a1c2dedab9ee3cd09e204e5e9e7ab19b5f84cc93e",
+        "first_difference": {
+          "line": 731,
+          "left": "    \"version\": \"0.162.0\",",
+          "right": "    \"version\": \"0.163.0\","
+        },
+        "matrix_occurrences": 1644,
+        "control_occurrences": 1644
+      }
+    },
+    {
+      "name": "pnpm_full_resolved_graph_equivalent",
+      "pass": true,
+      "details": {
+        "equal": true,
+        "left_sha256": "3beeb6ea3481e1b98d93f7b71d854c83d7f7c5504372259629db6f9e9be46bf7",
+        "right_sha256": "3beeb6ea3481e1b98d93f7b71d854c83d7f7c5504372259629db6f9e9be46bf7",
+        "left_canonical_sha256": "2d653da92125d7f80950daca68657c9e6d9e5131a8fa8b8534031aae6ec8008b",
+        "right_canonical_sha256": "2d653da92125d7f80950daca68657c9e6d9e5131a8fa8b8534031aae6ec8008b",
+        "first_difference": null,
+        "matrix_occurrences": 1552,
+        "control_occurrences": 1552
+      }
+    },
+    {
+      "name": "npm_graph_summary_equivalent",
+      "pass": true,
+      "details": {
+        "equal": true,
+        "left_sha256": "d2a58a79af5c09aa79b954cc3d7ce40e4db5c0febea131304e31f5d0b96ece43",
+        "right_sha256": "d2a58a79af5c09aa79b954cc3d7ce40e4db5c0febea131304e31f5d0b96ece43",
+        "left_canonical_sha256": "b3ca8179dd68c225db213591c8969d376301024800fcd9d7fad1dd580143a67e",
+        "right_canonical_sha256": "b3ca8179dd68c225db213591c8969d376301024800fcd9d7fad1dd580143a67e",
+        "first_difference": null
+      }
+    },
+    {
+      "name": "pnpm_graph_summary_equivalent",
+      "pass": true,
+      "details": {
+        "equal": true,
+        "left_sha256": "37224eec7f508531712ccda53f749f7794c484852467daffa3c273e24978d65d",
+        "right_sha256": "37224eec7f508531712ccda53f749f7794c484852467daffa3c273e24978d65d",
+        "left_canonical_sha256": "eddd45d3cc1dd7e0239567b3a43347cbbf0dc807aec51b0fd16a5338791894ed",
+        "right_canonical_sha256": "eddd45d3cc1dd7e0239567b3a43347cbbf0dc807aec51b0fd16a5338791894ed",
+        "first_difference": null
+      }
+    },
+    {
+      "name": "npm_installed_paths_and_versions_equivalent",
+      "pass": false,
+      "details": {
+        "equal": false,
+        "left_sha256": "eca9c3802ada5ed1fafa016b83536b41f3aa343fcf4548430366b378a14141e8",
+        "right_sha256": "0f9fa3bc6c4082f996658805a43a8be05c3f8162b62165a2d0b3a3edc23a6ee5",
+        "left_canonical_sha256": "0ea7d7b171394a770bc26eef811938b1f872b9ce53a4cb66331ededcf8216b7c",
+        "right_canonical_sha256": "7ed2edbc2161c3eaa2fc96d2e8e58124e7c69e158307f73804473d52a6b5b5eb",
+        "first_difference": {
+          "line": 3551,
+          "left": "    \"version\": \"0.162.0\",",
+          "right": "    \"version\": \"0.163.0\","
+        },
+        "matrix_packages": 619,
+        "control_packages": 619
+      }
+    },
+    {
+      "name": "pnpm_installed_paths_and_versions_equivalent",
+      "pass": true,
+      "details": {
+        "equal": true,
+        "left_sha256": "9ec221097074a8478406e072f2b6fcbc2804f3de494a7b15f9580d7f9d57c93d",
+        "right_sha256": "9ec221097074a8478406e072f2b6fcbc2804f3de494a7b15f9580d7f9d57c93d",
+        "left_canonical_sha256": "2296cfcc48e758ff8ac792d055edcfa5df2d05e002dff623432bc4a9170cb582",
+        "right_canonical_sha256": "2296cfcc48e758ff8ac792d055edcfa5df2d05e002dff623432bc4a9170cb582",
+        "first_difference": null,
+        "matrix_symlinks": 1854,
+        "control_symlinks": 1854
+      }
+    },
+    {
+      "name": "pnpm_installed_symlinks_private",
+      "pass": true,
+      "details": {
+        "absolute": 0,
+        "broken": 0,
+        "escaped": 0
+      }
+    },
+    {
+      "name": "npm_effective_settings_equivalent",
+      "pass": true,
+      "details": {
+        "equal": true,
+        "left_sha256": "3eca18c934e75b3124d3c65bdc19ad6d3c2d665d637e8793f9b4020c3cf91c85",
+        "right_sha256": "3eca18c934e75b3124d3c65bdc19ad6d3c2d665d637e8793f9b4020c3cf91c85",
+        "left_canonical_sha256": "48bbf28c4f6e4825f71fb2894f2a6172256db020590a21237d133a236da82271",
+        "right_canonical_sha256": "48bbf28c4f6e4825f71fb2894f2a6172256db020590a21237d133a236da82271",
+        "first_difference": null
+      }
+    },
+    {
+      "name": "pnpm_effective_settings_equivalent",
+      "pass": true,
+      "details": {
+        "equal": true,
+        "left_sha256": "b9523afd73ecf2f3c34df5f592682b9e6662434bd819c3068688b0881163bd13",
+        "right_sha256": "b9523afd73ecf2f3c34df5f592682b9e6662434bd819c3068688b0881163bd13",
+        "left_canonical_sha256": "648ce1e48a3a8eeab9bde30625ee68c5ac5588dc1d3fe3e85b60dff73e748a60",
+        "right_canonical_sha256": "648ce1e48a3a8eeab9bde30625ee68c5ac5588dc1d3fe3e85b60dff73e748a60",
+        "first_difference": null
+      }
+    },
+    {
+      "name": "npm_install_diagnostics_equivalent",
+      "pass": true,
+      "details": {
+        "stdout": {
+          "equal": true,
+          "left_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+          "right_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+          "left_canonical_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+          "right_canonical_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+          "first_difference": null
+        },
+        "raw_sanitized_stdout": {
+          "equal": true,
+          "left_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+          "right_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+          "left_canonical_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+          "right_canonical_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+          "first_difference": null
+        },
+        "raw_sanitized_stderr": {
+          "equal": false,
+          "left_sha256": "5fd0696ae4f60ab98a12e55c70d65b291bd19ccf4344c9f80e272102f815b4fb",
+          "right_sha256": "584d212891423fb928a23107649bf1af92a72515e2b8104f6b73db2e898da136",
+          "left_canonical_sha256": "5fd0696ae4f60ab98a12e55c70d65b291bd19ccf4344c9f80e272102f815b4fb",
+          "right_canonical_sha256": "584d212891423fb928a23107649bf1af92a72515e2b8104f6b73db2e898da136",
+          "first_difference": {
+            "line": 1,
+            "left": "\"npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting <EMAIL>\"",
+            "right": "\"npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting <EMAIL>\\nnpm notice\\nnpm notice New major version of npm available! 11.19.1 -> 12.2.3\\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\\nnpm notice To update run: npm install -g npm@12.2.3\\nnpm notice\""
+          }
+        },
+        "stderr_after_notice_removal": {
+          "equal": true,
+          "left_sha256": "5fd0696ae4f60ab98a12e55c70d65b291bd19ccf4344c9f80e272102f815b4fb",
+          "right_sha256": "5fd0696ae4f60ab98a12e55c70d65b291bd19ccf4344c9f80e272102f815b4fb",
+          "left_canonical_sha256": "5fd0696ae4f60ab98a12e55c70d65b291bd19ccf4344c9f80e272102f815b4fb",
+          "right_canonical_sha256": "5fd0696ae4f60ab98a12e55c70d65b291bd19ccf4344c9f80e272102f815b4fb",
+          "first_difference": null
+        },
+        "matrix_notice_lines": [],
+        "control_notice_lines": [
+          "npm notice",
+          "npm notice New major version of npm available! 11.19.1 -> 12.2.3",
+          "npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3",
+          "npm notice To update run: npm install -g npm@12.2.3",
+          "npm notice"
+        ],
+        "raw_stderr_differs_only_by_npm_notice_lines": true,
+        "notice_handling": "Only lines beginning with `npm notice` are excluded from diagnostic equivalence comparison. Raw sanitized stderr remains preserved and is compared separately."
+      }
+    },
+    {
+      "name": "pnpm_install_diagnostics_equivalent",
+      "pass": true,
+      "details": {
+        "stdout": {
+          "equal": true,
+          "left_sha256": "e36957461d8cc5b94609d54f444731b444a8ec99cac56affa3275cb23b1e7052",
+          "right_sha256": "e36957461d8cc5b94609d54f444731b444a8ec99cac56affa3275cb23b1e7052",
+          "left_canonical_sha256": "e36957461d8cc5b94609d54f444731b444a8ec99cac56affa3275cb23b1e7052",
+          "right_canonical_sha256": "e36957461d8cc5b94609d54f444731b444a8ec99cac56affa3275cb23b1e7052",
+          "first_difference": null
+        },
+        "stderr": {
+          "equal": true,
+          "left_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+          "right_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+          "left_canonical_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+          "right_canonical_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+          "first_difference": null
+        }
+      }
+    },
+    {
+      "name": "npm_explain_diagnostics_equivalent",
+      "pass": true,
+      "details": {
+        "packages": [
+          "@emnapi/core",
+          "@emnapi/runtime",
+          "@emnapi/wasi-threads",
+          "@napi-rs/wasm-runtime",
+          "@tybys/wasm-util",
+          "tslib"
+        ]
+      }
+    },
+    {
+      "name": "npm_installed_theme_matches_matrix_tarball",
+      "pass": true,
+      "details": {
+        "consumer_root_relative": "consumers/npm",
+        "installed_theme_realpath": "<CONSUMER>/node_modules/suntory-theme",
+        "package_json_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "integration_bundle_sha256": "c219983f2f0b8c4a1ae4b572577e7e76893c67a762684362b2192769fdf02410",
+        "package_json_matches_matrix_tarball": true,
+        "integration_matches_matrix_tarball": true,
+        "name": "suntory-theme",
+        "version": "6.17.0",
+        "peerDependencies": {
+          "astro": "7.4.14",
+          "@astrojs/svelte": "9.1.6",
+          "svelte": "^5.59.1",
+          "sharp": "^0.35.6",
+          "@astrojs/check": "^0.9.12",
+          "typescript": "^6.0.3"
+        },
+        "peerDependenciesMeta": {
+          "sharp": {
+            "optional": true
+          },
+          "@astrojs/check": {
+            "optional": true
+          },
+          "typescript": {
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "pnpm_installed_theme_matches_matrix_tarball",
+      "pass": true,
+      "details": {
+        "consumer_root_relative": "consumers/pnpm",
+        "installed_theme_realpath": "<CONSUMER>/node_modules/.pnpm/suntory-theme@file+..+..+pack+suntory-theme-6.17.0.tgz_@astrojs+svelte@9.1.6_@types+nod_d07102bded2dd7bc8f858d2d08859af9/node_modules/suntory-theme",
+        "package_json_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "integration_bundle_sha256": "c219983f2f0b8c4a1ae4b572577e7e76893c67a762684362b2192769fdf02410",
+        "package_json_matches_matrix_tarball": true,
+        "integration_matches_matrix_tarball": true,
+        "name": "suntory-theme",
+        "version": "6.17.0",
+        "peerDependencies": {
+          "astro": "7.4.14",
+          "@astrojs/svelte": "9.1.6",
+          "svelte": "^5.59.1",
+          "sharp": "^0.35.6",
+          "@astrojs/check": "^0.9.12",
+          "typescript": "^6.0.3"
+        },
+        "peerDependenciesMeta": {
+          "sharp": {
+            "optional": true
+          },
+          "@astrojs/check": {
+            "optional": true
+          },
+          "typescript": {
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "peer_declarations_match_matrix",
+      "pass": true,
+      "details": {
+        "npm": {
+          "astro": "7.4.14",
+          "@astrojs/svelte": "9.1.6",
+          "svelte": "^5.59.1",
+          "sharp": "^0.35.6",
+          "@astrojs/check": "^0.9.12",
+          "typescript": "^6.0.3"
+        },
+        "pnpm": {
+          "astro": "7.4.14",
+          "@astrojs/svelte": "9.1.6",
+          "svelte": "^5.59.1",
+          "sharp": "^0.35.6",
+          "@astrojs/check": "^0.9.12",
+          "typescript": "^6.0.3"
+        }
+      }
+    },
+    {
+      "name": "npm_peer_and_reported_constraint_resolutions_equivalent",
+      "pass": true,
+      "details": {
+        "equal": true,
+        "left_sha256": "c268085fbac63763abe8cd767b86f286be96f4f7bb45e979cc3862a9dff58eb2",
+        "right_sha256": "c268085fbac63763abe8cd767b86f286be96f4f7bb45e979cc3862a9dff58eb2",
+        "left_canonical_sha256": "ade87b5ce2fc6c26c705a2bdabbb28d5e729fa2371851a56997cfc749b2a4359",
+        "right_canonical_sha256": "ade87b5ce2fc6c26c705a2bdabbb28d5e729fa2371851a56997cfc749b2a4359",
+        "first_difference": null
+      }
+    },
+    {
+      "name": "pnpm_peer_and_reported_constraint_resolutions_equivalent",
+      "pass": true,
+      "details": {
+        "equal": true,
+        "left_sha256": "3bd8b0ee23ed0e86e01dae9b416ba846a92b18c5eb8174bc165dd6084642ecdb",
+        "right_sha256": "3bd8b0ee23ed0e86e01dae9b416ba846a92b18c5eb8174bc165dd6084642ecdb",
+        "left_canonical_sha256": "c947462f466fb63ed0aac359343e3fa2d508b39da75b51de355948cc810f62f9",
+        "right_canonical_sha256": "c947462f466fb63ed0aac359343e3fa2d508b39da75b51de355948cc810f62f9",
+        "first_difference": null
+      }
+    }
+  ],
+  "all_checks_passed": false,
+  "check_count": 26,
+  "failure_count": 2,
+  "gaps": [
+    "npm_full_resolved_graph_equivalent",
+    "npm_installed_paths_and_versions_equivalent"
+  ],
+  "scope_notes": [
+    "No builds were run, as required by this control.",
+    "Both managers started from identical lockfile-free starter inputs with suntory-theme absent and the exact same tarball supplied explicitly.",
+    "The local tarball `file:` URL is normalized to `file:<TARBALL>` in the full resolved graph comparison. Registry URLs are unchanged.",
+    "Normalized diagnostics remove only elapsed times, pnpm progress lines, private path prefixes and email addresses. Lines beginning with `npm notice` are excluded from npm diagnostic equivalence comparison only; raw sanitized stderr remains preserved and is compared separately.",
+    "The matrix remains the source of build evidence. This control addresses P-07 install-time sanitized environment."
+  ]
+}

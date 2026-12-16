@@ -1,0 +1,7 @@
+# #154 · Independent classification and subsequent resolution drift
+
+Supplement to 90d731e020d00f1671eb59b703104a051c25d134:docs/audit/wp-simplify-decouple-ci-2026-12/closeout-2/ for a8bbb30e3f58a4df48a367c47e36264880d94108. Independent QA covers the four hashes listed in independent-qa.md, including the first environment control. It establishes all six theme-triggered records as non-peer residue. No blanket waiver, historical recertification or final P-07 credit.
+
+A subsequent environment control against the same packed theme resolved different transitive npm versions beneath Vite. drift.json maps each changed path from the first control to the second. The independent review does not cover the second control. No build ran for that graph and the earlier eight builds do not qualify it. Keep the first graph evidence bound to its original inputs. The second comparison excluded npm notices from one derived comparison. No equivalence credit is taken for that comparison. stderr.sanitized retains the deprecation warning and update notice. No additional attempts or dependency changes are proposed here.
+
+Gate status remains BLOCKED. Bind actual consumer graphs at the successor candidate and assess affected build boundaries. The only requested scope decision remains an isolated R9 current-pin correction preserving all four experimental files. No activation or integration tuple is authorized.
