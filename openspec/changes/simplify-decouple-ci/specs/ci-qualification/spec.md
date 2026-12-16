@@ -5,7 +5,7 @@ Give contributors fast feedback while keeping each applicable product, security,
 ## ADDED Requirements
 
 ### Requirement: Conservative applicability and protected reporting
-Every PR to and push on dev or main SHALL report quality, Astro Check for Node.js 24 and Astro Build for Node.js 24 from the existing trusted producer. Classification SHALL cover all changed paths, including both sides of moves. Obligations combine by union. Only a proven exclusion MAY be reported as NOT APPLICABLE with scope and reason, separately from executed PASS.
+Every PR to and push on dev or main SHALL report quality, Astro Check for Node.js 24 and Astro Build for Node.js 24 from the existing app-bound producer under independently reviewed policy. Classification SHALL cover all changed paths, including both sides of moves. Obligations combine by union. Only a proven exclusion MAY be reported as NOT APPLICABLE with scope and reason, separately from executed PASS.
 
 #### Scenario: Documentation alone
 - **WHEN** a complete comparison contains only eligible repository prose
@@ -25,7 +25,7 @@ Every PR to and push on dev or main SHALL report quality, Astro Check for Node.j
 
 #### Scenario: Broken evidence
 - **WHEN** a mandatory producer, assertion or result is missing, skipped, empty, cancelled, stale, flaky, from the wrong app, attempt, tree or revision, or incorrectly excluded
-- **THEN** a required check blocks progression even when other jobs are green
+- **THEN** mandatory checks reject detected failures and independent review SHALL block progression on any gap even when reported checks are green
 
 ### Requirement: Reusable product feedback
 Routine product changes SHALL execute one production build, zero frozen WP qualification batches, and one browser suite with each applicable case executed once against that build. All applicable security, visibility, accessibility, disabled-feature and publication controls SHALL remain binding.
@@ -68,18 +68,26 @@ The change SHALL report matched elapsed time and work counts. Targets under 60 s
 - **THEN** the measurement and cause are retained, with no automatic correctness failure or removal of checks to meet the target
 
 ### Requirement: Trusted policy and integration freshness
-The existing integration point SHALL enforce the reviewed base policy, complete expected suite inventory, live base and head, tested merge parents and tree, trusted workflow and latest successful attempts together. The three app-15368 contexts SHALL remain continuous. Unproven enforcement SHALL block cutover pending Owner decision.
+Preserve PR requirements, dev non-strict, main strict and all three app-15368 contexts. Independent review SHALL compare policy, workflow, guards and actual results against the reviewed base, authorized changes and complete expected inventory. Each integration SHALL require separate explicit Owner authorization for the reviewed tuple. Rehearse controls before cutover. Residual races and same-app substitutions remain possible.
+
+#### Scenario: Authorized integration
+- **WHEN** a reviewed PR is ready for integration
+- **THEN** serialize qualifying integrations with overlapping bases or evidence through reconciliation. Immediately before merging recheck live base/head, tested merge SHA, parents and tree, policy, review closure, authorization and latest applicable evidence including attempts and exclusions. Refuse any mismatch or gap.
 
 #### Scenario: Previously green result
 - **WHEN** only the base advances or a candidate removes its own guard and reports green
-- **THEN** integration is refused until fresh proof under trusted policy is enforceable, even on non-strict dev
+- **THEN** refuse integration, reconcile policy and evidence, renew independent review and obtain fresh Owner authorization
+
+#### Scenario: Drift after the final read
+- **WHEN** an authorized merge completes
+- **THEN** independently verify the actual push SHA, parents, tree, reviewed policy, required CI and combined applicable evidence. Stop acceptance and dependent integrations on drift or missing proof until reconciled. Never substitute a tested merge for integrated evidence.
 
 #### Scenario: Comparison history
 - **WHEN** a push introduces and reverts package changes or the tested merge adds paths absent from the PR diff
 - **THEN** the union of complete parent-edge and endpoint comparisons retains the additional obligations
 
 #### Scenario: Unsafe shortcut
-- **WHEN** either original or resulting regular blob is absent, mode changes, history is truncated or the path is unknown
+- **WHEN** a regular blob is absent outside the proven inert new documentation exception, mode changes, history is truncated or the path is unknown
 - **THEN** run full coverage on an authenticated target and block on untrusted identity or failed classification
 
 ### Requirement: Publication and distribution parity
