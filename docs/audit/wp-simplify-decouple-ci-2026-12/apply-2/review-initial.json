@@ -1,0 +1,14 @@
+{
+  "role": "reviewer",
+  "agent": "01a27922-4976-7d90-9d67-81d60988db70",
+  "submission": {
+    "submission_id": "01a27a2f-bcaa-7431-9750-cc112eb63c8e"
+  },
+  "routing": "group/free-deepseek",
+  "status": {
+    "01a27922-4976-7d90-9d67-81d60988db70": {
+      "completed": "Checkpoint HOLD. Task 2.4 should remain open.\n\nThe font implementation aligns with Owner A–D, but `rootlog` is not a clean post-install offline `pnpm build`. Pnpm's pre-run dependency check fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION` for `@fontsource/zen-maru-gothic@5.3.2` because the configured registry manifest lacks that version. Pnpm then warns that `node_modules` may be out of sync before the build proceeds. Reconcile the pin or registry and provide clean offline build evidence.\n\nThe remaining local evidence is strong:\n\n- Exact package pins and lockfile integrity are present. `local-fonts.test.mjs` passes.\n- All five outputs contain the same 22 WOFF2 faces and 280,672 bytes, matching the baseline hashes.\n- `visual.json` reports identical screenshots and face metrics at 390 and 1440 pixels, with seven local font requests.\n- The missing-font negative control fails with `ENOENT`.\n- `NOTICE` contains the three copyright notices and OFL 1.1. The candidate tarball binds the same `NOTICE`.\n- `green2` passes 47/47, `uml` passes 7/7, and `sec` passes 27/27.\n- The six PlantUML source tests are present in Check. The OpenSpec changes reflect Owner A–D.\n\nOpen limits remain. `scripts/local-fonts.test.mjs` is manually evidenced and not wired into a checked command. The one-per-product-Build F-40 invocation remains for later cutover work. Classification remains disconnected and requires authenticated inventory from a trusted caller, so no meaningful scope or enforcement is established.\n\nThis is a checkpoint only. No activation, cutover, or final Gate verdict is issued."
+    }
+  },
+  "timed_out": false
+}

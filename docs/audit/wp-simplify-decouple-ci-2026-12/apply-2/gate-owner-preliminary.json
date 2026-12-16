@@ -1,0 +1,14 @@
+{
+  "role": "gate_owner",
+  "agent": "01a27922-490d-7151-91f3-7234deb05c21",
+  "submission": {
+    "submission_id": "01a27a29-2709-75b1-bb47-a6f6570b4408"
+  },
+  "routing": "group/free-deepseek",
+  "status": {
+    "01a27922-490d-7151-91f3-7234deb05c21": {
+      "completed": "**Preliminary Gaps**\nNo final verdict is issued.\n\n- The three required contexts and integration ID `15368` match task 1.4. `dev` has `strict_required_status_checks_policy: false`, while `main` has `true`, preserving the required static settings.\n- Native required-workflow protection is not eligible under the captured plan. `required-workflows.txt` limits the feature to GitHub Enterprise Cloud and GitHub Enterprise Server `>=3.12`. `plan.json` records `free`, and the organization-rules request returned `404`. Neither branch has a `workflows` rule in its effective rules.\n- Trusted workflow identity remains unenforced. Required checks bind only the three context names and app `15368`. A candidate can alter its workflow or guard while continuing to emit checks through that same app. No rule binds the workflow file, protected ref, action pins, or reviewed test inventory.\n- Freshness is incomplete. Main’s strict setting is the only captured control addressing base advancement, while `dev` remains non-strict. The evidence contains no base-only advancement control on either branch.\n- Guard deletion is unresolved. No evidence demonstrates that a candidate deleting or replacing the guard is blocked at integration.\n- No-bypass is unproven. The captured actor has repository admin permission and organization member role `admin`, while ruleset bypass actors were not captured.\n- `default_workflow_permissions: read` and `can_approve_pull_request_reviews: false` provide permission controls. Allowing all actions does not provide trusted workflow or action-pin enforcement.\n\n**Minimal Options**\n- Retain existing execution and stop cutover. This is the only captured option consistent with the current Owner conditions of no paid service, no settings writes, preservation of `dev` non-strict and `main` strict, and no new context.\n- Supersede those Owner conditions and authorize a concrete native required-workflow arrangement plus the necessary settings writes. Because the documented rule is available only on GHEC or GHES `>=3.12`, that option also requires an Owner-authorized platform or plan change. It would still need independent evidence that base-only advancement and candidate deletion of the guard are both blocked.\n\nNo tests, edits, delegation, qualification, protection operations, or network access were used."
+    }
+  },
+  "timed_out": false
+}
