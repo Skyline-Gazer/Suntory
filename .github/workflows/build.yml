@@ -35,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify PlantUML source safety and local font inputs
+        run: node --import tsx --test scripts/plantuml-source.test.mjs scripts/local-fonts.test.mjs
+
       - name: Run Astro Check
         run: pnpm astro check
 
