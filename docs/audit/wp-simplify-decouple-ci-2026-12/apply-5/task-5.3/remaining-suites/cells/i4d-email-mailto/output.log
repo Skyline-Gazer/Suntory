@@ -1,0 +1,14 @@
+✔ D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT (2.069868ms)
+✔ D1: leading U+FEFF survives the mailto decoder (0.634353ms)
+✔ D1: ASCII remains intact and a wrong mailbox fails the equality predicate (3.626551ms)
+✔ D2 boundary: the plugin encodes and restores a raw UTF-8 href (3.1003ms)
+✔ D2 retained build: the generated mailto resolves to the original address (3681.180974ms)
+ℹ Built payload: %E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp; decoded href: mailto:%E6%B5%8B%E8%AF%95@%E4%BE%8B%E3%81%88.jp
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4126.575445

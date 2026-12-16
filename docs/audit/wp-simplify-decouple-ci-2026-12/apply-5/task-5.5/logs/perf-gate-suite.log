@@ -1,0 +1,33 @@
+✔ frozen ceilings match Performance_Budget = B (1.669218ms)
+✔ clean dev measurements pass every ceiling (GREEN) (1.593106ms)
+✔ exceeding 35 KB gz critical CSS fails (RED) (0.49346ms)
+✔ any router JS above 0 B fails (RED) (0.280517ms)
+✔ exceeding 1.0 KB gz router CSS delta fails (RED) (0.282371ms)
+✔ exceeding 30 s scale-300 wall clock fails (RED) (0.210955ms)
+✔ exceeding 50 KB median post HTML fails (RED) (0.245233ms)
+✔ exceeding 150 KB max post HTML fails (RED) (0.209747ms)
+✔ any determinism diff fails (RED, strict mode) (0.273711ms)
+✔ any clock leak fails (RED, strict mode) (0.451734ms)
+✔ telemetry mode reports non-zero determinism/clock-leak without failing (0.39808ms)
+✔ unregistered size-ceiling failure survives every mode (exit-honesty) (0.299843ms)
+✔ registered debts are exempted but stay visible in the verdict (0.513737ms)
+✔ missing data is never registrable (0.28145ms)
+✔ empty-output failure is never registrable even under its key (0.400311ms)
+✔ telemetry mode still fails closed on missing determinism data (0.246175ms)
+✔ ceilings are inclusive: exactly-at-ceiling passes (0.192039ms)
+✔ missing measurement dimensions fail closed (RED) (0.242649ms)
+✔ negative control: redaction strips secret-shaped strings from evidence (0.192561ms)
+✔ verdict records the toolchain and runner class when supplied (0.187236ms)
+✔ empty dist (zero post pages) fails closed instead of passing as zero (0.171281ms)
+✔ unmeasured router CSS delta fails closed (no silent zero) (0.198544ms)
+✔ dist with no stylesheet references fails closed (no silent zero CSS) (0.18797ms)
+✔ missing postHtmlPostCount fails closed (0.226866ms)
+✔ minified router CSS rules are measured without marker comments (3.613642ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.823514

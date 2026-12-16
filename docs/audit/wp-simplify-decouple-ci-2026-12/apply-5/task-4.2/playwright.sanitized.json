@@ -1,0 +1,2949 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "<CANDIDATE_ROOT>/node_modules/@playwright/test/cli.js",
+      "test",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=json",
+      "--output=/tmp/s154-42-v2/raw/test-results"
+    ],
+    "configFile": "<CANDIDATE_ROOT>/playwright.config.ts",
+    "rootDir": "<CANDIDATE_ROOT>",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/s154-42-v2/raw/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "features",
+        "name": "features",
+        "testDir": "<CANDIDATE_ROOT>/src/components/features",
+        "testIgnore": [],
+        "testMatch": [
+          "CodeGroupManager.spec.ts",
+          "PublicationSurfaces.spec.ts",
+          "NoindexAmendmentConformance.spec.ts",
+          "CoreJourneys.spec.ts",
+          "Accessibility.spec.ts",
+          "DisabledBurden.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/tmp/s154-42-v2/raw/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "wp-l5-i4a",
+        "name": "wp-l5-i4a",
+        "testDir": "<CANDIDATE_ROOT>/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "wp-l5-i4a-category-query.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/tmp/s154-42-v2/raw/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "wp-l5-i4b",
+        "name": "wp-l5-i4b",
+        "testDir": "<CANDIDATE_ROOT>/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "wp-l5-i4b-nav-a11y.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/tmp/s154-42-v2/raw/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "r8",
+        "name": "r8",
+        "testDir": "<CANDIDATE_ROOT>/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "R8.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/tmp/s154-42-v2/raw/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "i4c",
+        "name": "i4c",
+        "testDir": "<CANDIDATE_ROOT>/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "wp-l5-i4c*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/s154-42-v2/raw/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "features",
+        "testDir": "<CANDIDATE_ROOT>/src/components/features",
+        "snapshotDir": "<CANDIDATE_ROOT>/src/components/features",
+        "testIgnore": [],
+        "testMatch": [
+          "CodeGroupManager.spec.ts",
+          "PublicationSurfaces.spec.ts",
+          "NoindexAmendmentConformance.spec.ts",
+          "CoreJourneys.spec.ts",
+          "Accessibility.spec.ts",
+          "DisabledBurden.spec.ts"
+        ],
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4336",
+          "trace": "retain-on-failure",
+          "channel": "chromium",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "features"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/s154-42-v2/raw/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "wp-l5-i4a",
+        "testDir": "<CANDIDATE_ROOT>/tests",
+        "snapshotDir": "<CANDIDATE_ROOT>/tests",
+        "testIgnore": [],
+        "testMatch": "wp-l5-i4a-category-query.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4336",
+          "trace": "retain-on-failure",
+          "channel": "chromium",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "wp-l5-i4a"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/s154-42-v2/raw/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "wp-l5-i4b",
+        "testDir": "<CANDIDATE_ROOT>/tests",
+        "snapshotDir": "<CANDIDATE_ROOT>/tests",
+        "testIgnore": [],
+        "testMatch": "wp-l5-i4b-nav-a11y.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4336",
+          "trace": "retain-on-failure",
+          "channel": "chromium",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "wp-l5-i4b"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/s154-42-v2/raw/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "r8",
+        "testDir": "<CANDIDATE_ROOT>/tests",
+        "snapshotDir": "<CANDIDATE_ROOT>/tests",
+        "testIgnore": [],
+        "testMatch": "R8.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4336",
+          "trace": "retain-on-failure",
+          "channel": "chromium",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "r8"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/s154-42-v2/raw/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "i4c",
+        "testDir": "<CANDIDATE_ROOT>/tests",
+        "snapshotDir": "<CANDIDATE_ROOT>/tests",
+        "testIgnore": [],
+        "testMatch": "wp-l5-i4c*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4336",
+          "trace": "retain-on-failure",
+          "channel": "chromium",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "i4c"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm preview --host 127.0.0.1 --port 4336",
+      "url": "http://127.0.0.1:4336",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "ASTRO_PREVIEW_BACKGROUND": "1"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "src/components/features/Accessibility.spec.ts",
+      "file": "src/components/features/Accessibility.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "accessibility baseline",
+          "file": "src/components/features/Accessibility.spec.ts",
+          "line": 85,
+          "column": 6,
+          "specs": [
+            {
+              "title": "desktop landmarks, headings, accessible names, and light/dark contrast",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3764,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:11.604Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab57d0ae9c622c96674-a235687cd0aaa7e0d7e3",
+              "file": "src/components/features/Accessibility.spec.ts",
+              "line": 86,
+              "column": 2
+            },
+            {
+              "title": "RH-28: skip-to-main link is the first Tab stop and jumps to <main>",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2488,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:15.612Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab57d0ae9c622c96674-8788ff5bc23cdc2e0679",
+              "file": "src/components/features/Accessibility.spec.ts",
+              "line": 138,
+              "column": 2
+            },
+            {
+              "title": "keyboard Tab navigation moves focus across navbar controls without trapping",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2446,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:18.132Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab57d0ae9c622c96674-303d8404ffc9fc49b221",
+              "file": "src/components/features/Accessibility.spec.ts",
+              "line": 185,
+              "column": 2
+            },
+            {
+              "title": "mobile 390x844 viewport avoids horizontal overflow and exposes accessible menu toggle",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1590,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:20.597Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab57d0ae9c622c96674-964a1ed68864bbef736f",
+              "file": "src/components/features/Accessibility.spec.ts",
+              "line": 227,
+              "column": 2
+            },
+            {
+              "title": "prefers-reduced-motion media mode keeps content readable and settled",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1809,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:22.229Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab57d0ae9c622c96674-bc3fa90382e5e48c548c",
+              "file": "src/components/features/Accessibility.spec.ts",
+              "line": 258,
+              "column": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "src/components/features/CodeGroupManager.spec.ts",
+      "file": "src/components/features/CodeGroupManager.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "compact tabs maintain one keyboard stop and hide only inactive panels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "features",
+              "projectName": "features",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2603,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:35:24.078Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b91ec2599d100b8c500-55043dde79ca6698d826",
+          "file": "src/components/features/CodeGroupManager.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "rich tabs keep explanatory text and highlighted code in the same panel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "features",
+              "projectName": "features",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2275,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:35:26.696Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b91ec2599d100b8c500-5dada823d525d92d9d75",
+          "file": "src/components/features/CodeGroupManager.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "fence labels resolve emoji and npm2yarn generates four highlighted commands",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "features",
+              "projectName": "features",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2343,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:35:28.989Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b91ec2599d100b8c500-78bfc52b21f05894fd27",
+          "file": "src/components/features/CodeGroupManager.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "sync and local persistence survive reload and in-app navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "features",
+              "projectName": "features",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7471,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:35:31.348Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b91ec2599d100b8c500-ff220ca4d6e43cd29086",
+          "file": "src/components/features/CodeGroupManager.spec.ts",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "vertical tabs fit narrow screens and keep vertical keyboard navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "features",
+              "projectName": "features",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2514,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:35:38.834Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b91ec2599d100b8c500-e3717b5e3ff995546a60",
+          "file": "src/components/features/CodeGroupManager.spec.ts",
+          "line": 136,
+          "column": 1
+        },
+        {
+          "title": "all code panels remain readable without JavaScript and in print",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "features",
+              "projectName": "features",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5534,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:35:41.374Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b91ec2599d100b8c500-a681de27e1fa1a6c8390",
+          "file": "src/components/features/CodeGroupManager.spec.ts",
+          "line": 157,
+          "column": 1
+        },
+        {
+          "title": "tabs follow Firefly's theme hue in light and dark mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "features",
+              "projectName": "features",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3457,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:35:46.929Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b91ec2599d100b8c500-582bdf2e9990d22f938d",
+          "file": "src/components/features/CodeGroupManager.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "horizontal arrow navigation follows RTL direction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "features",
+              "projectName": "features",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2889,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:35:50.413Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b91ec2599d100b8c500-5fa69e59a5c5324b9035",
+          "file": "src/components/features/CodeGroupManager.spec.ts",
+          "line": 215,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "src/components/features/CoreJourneys.spec.ts",
+      "file": "src/components/features/CoreJourneys.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "core reader journeys",
+          "file": "src/components/features/CoreJourneys.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "fails when the required archive navigation link is removed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 972,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:53.340Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "864fa54dcae89dbd4e60-c917eea5d58503a90e2b",
+              "file": "src/components/features/CoreJourneys.spec.ts",
+              "line": 5,
+              "column": 2
+            },
+            {
+              "title": "home pagination and post -> archive -> tags -> categories -> about navigation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9362,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:54.340Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "864fa54dcae89dbd4e60-bf035017150b511ac3e2",
+              "file": "src/components/features/CoreJourneys.spec.ts",
+              "line": 18,
+              "column": 2
+            },
+            {
+              "title": "missing route returns 404 and offers a real home link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1843,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:03.717Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "864fa54dcae89dbd4e60-5af796aae0eee87d7bed",
+              "file": "src/components/features/CoreJourneys.spec.ts",
+              "line": 70,
+              "column": 2
+            },
+            {
+              "title": "theme toggle switches light and dark modes and persists across navigation and reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4598,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:05.582Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "864fa54dcae89dbd4e60-740433105b008071e441",
+              "file": "src/components/features/CoreJourneys.spec.ts",
+              "line": 78,
+              "column": 2
+            },
+            {
+              "title": "production Pagefind search returns real indexed hits with zero mocked results",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2023,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:10.207Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "864fa54dcae89dbd4e60-40c5fbf7aa4e485e7aab",
+              "file": "src/components/features/CoreJourneys.spec.ts",
+              "line": 134,
+              "column": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "src/components/features/DisabledBurden.spec.ts",
+      "file": "src/components/features/DisabledBurden.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "baseline disabled-burden contract (F-44 & F-71)",
+          "file": "src/components/features/DisabledBurden.spec.ts",
+          "line": 35,
+          "column": 6,
+          "specs": [
+            {
+              "title": "baseline build emits zero third-party comment or analytics requests across core routes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6130,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:12.269Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "384286e299127c936458-5a22620ae39f92eb0783",
+              "file": "src/components/features/DisabledBurden.spec.ts",
+              "line": 36,
+              "column": 2
+            },
+            {
+              "title": "negative detector catches injected third-party analytics and comment requests",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1754,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:18.434Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "384286e299127c936458-734eb61f38d852635d17",
+              "file": "src/components/features/DisabledBurden.spec.ts",
+              "line": 79,
+              "column": 2
+            }
+          ]
+        },
+        {
+          "title": "full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09)",
+          "file": "src/components/features/DisabledBurden.spec.ts",
+          "line": 116,
+          "column": 6,
+          "specs": [
+            {
+              "title": "post-trim default build carries zero decorative feature output",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4899,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:20.215Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "384286e299127c936458-662baa1ab229989ba17f",
+              "file": "src/components/features/DisabledBurden.spec.ts",
+              "line": 117,
+              "column": 2
+            },
+            {
+              "title": "scrubbed demo credentials never appear in served pages (SEC-R11-08d)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2518,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:25.131Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "384286e299127c936458-ab8c2c9e60106c3ecad0",
+              "file": "src/components/features/DisabledBurden.spec.ts",
+              "line": 175,
+              "column": 2
+            },
+            {
+              "title": "zero localStorage panel writes on load",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1534,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:27.687Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "384286e299127c936458-ebc05c3f8e044c590db1",
+              "file": "src/components/features/DisabledBurden.spec.ts",
+              "line": 186,
+              "column": 2
+            }
+          ]
+        },
+        {
+          "title": "disabled optional routes return true 404 (F-52/F-55/F-59)",
+          "file": "src/components/features/DisabledBurden.spec.ts",
+          "line": 200,
+          "column": 6,
+          "specs": [
+            {
+              "title": "disabled route /booknav/ is not emitted (true 404)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 814,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:29.272Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "384286e299127c936458-96d5cd80443dff57685e",
+              "file": "src/components/features/DisabledBurden.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "disabled route /sponsor/ is not emitted (true 404)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 624,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:30.135Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "384286e299127c936458-0b617eb2e6550565dfcf",
+              "file": "src/components/features/DisabledBurden.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "disabled route /vndb/ is not emitted (true 404)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:30.779Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "384286e299127c936458-ba700faa400aca15e55a",
+              "file": "src/components/features/DisabledBurden.spec.ts",
+              "line": 202,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "src/components/features/NoindexAmendmentConformance.spec.ts",
+      "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "WP-L5-R12 noindex amendment (outcomes 3–6)",
+          "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+          "line": 95,
+          "column": 6,
+          "specs": [
+            {
+              "title": "outcome 3: noindex retained on on-site listings (positive + negative controls)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3220,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:31.390Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c63b52dae44c46b78f65-b0e34cdac9fdcf93679b",
+              "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+              "line": 96,
+              "column": 2
+            },
+            {
+              "title": "outcome 4: exports exclude noindex; control present on each surface (negative controls)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 63,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:34.624Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c63b52dae44c46b78f65-d286d8424fde4f016467",
+              "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+              "line": 141,
+              "column": 2
+            },
+            {
+              "title": "outcome 5: robots noindex metadata on noindex page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 779,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:34.700Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c63b52dae44c46b78f65-9ddd1a971dd368d568ba",
+              "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+              "line": 165,
+              "column": 2
+            },
+            {
+              "title": "outcome 6a: draft+noindex — no route, listing, or export",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 91,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:35.501Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c63b52dae44c46b78f65-35b8421b70d732fb817a",
+              "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+              "line": 175,
+              "column": 2
+            },
+            {
+              "title": "outcome 6b: unlisted+noindex — route, robots, absent listings/exports; control on exports",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1900,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:35.616Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c63b52dae44c46b78f65-8f55c290981c75f428f2",
+              "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+              "line": 191,
+              "column": 2
+            },
+            {
+              "title": "outcome 4 supplement: Pagefind excludes noindex; control indexed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:37.538Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c63b52dae44c46b78f65-62a6a68785a14b51c848",
+              "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+              "line": 218,
+              "column": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "src/components/features/PublicationSurfaces.spec.ts",
+      "file": "src/components/features/PublicationSurfaces.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)",
+          "file": "src/components/features/PublicationSurfaces.spec.ts",
+          "line": 64,
+          "column": 6,
+          "specs": [
+            {
+              "title": "draft fixture emits zero built routes, feeds, llms, allPostMeta, sitemap, OG, Pagefind",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:37.567Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cefd5e4391d264a7d20-a5b0b86d6ea9b43237c0",
+              "file": "src/components/features/PublicationSurfaces.spec.ts",
+              "line": 65,
+              "column": 2
+            },
+            {
+              "title": "noindex fixture renders with robots meta but is absent from sitemap/RSS/Atom/llms/allPostMeta/Pagefind",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 817,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:37.595Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cefd5e4391d264a7d20-d3942581a1242232b73a",
+              "file": "src/components/features/PublicationSurfaces.spec.ts",
+              "line": 93,
+              "column": 2
+            },
+            {
+              "title": "unlisted fixture renders HTTP 200 at direct URL with zero entries in listings/feeds/indexes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2278,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:38.432Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cefd5e4391d264a7d20-0f47dcc029cdad461bc9",
+              "file": "src/components/features/PublicationSurfaces.spec.ts",
+              "line": 124,
+              "column": 2
+            },
+            {
+              "title": "legacy encrypted-demo route returns 404 (negative control)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 35,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:40.732Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cefd5e4391d264a7d20-7bc91f1b885166315583",
+              "file": "src/components/features/PublicationSurfaces.spec.ts",
+              "line": 172,
+              "column": 2
+            },
+            {
+              "title": "public control post keeps full entries on every surface (negative control)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "features",
+                  "projectName": "features",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2058,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:40.784Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cefd5e4391d264a7d20-95f35e462036cfe83a15",
+              "file": "src/components/features/PublicationSurfaces.spec.ts",
+              "line": 182,
+              "column": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tests/wp-l5-i4a-category-query.spec.ts",
+      "file": "tests/wp-l5-i4a-category-query.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "WP-L5-I4A A6 category query highlighting",
+          "file": "tests/wp-l5-i4a-category-query.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "?category= highlights a real category pill (not a special pill)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4a",
+                  "projectName": "wp-l5-i4a",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1155,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:43.752Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c9dca93a3443ea93d0b1-170a0758be9fc7ffaf4d",
+              "file": "tests/wp-l5-i4a-category-query.spec.ts",
+              "line": 4,
+              "column": 2
+            },
+            {
+              "title": "A6 negative control: unrelated category query does not highlight fixtures",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4a",
+                  "projectName": "wp-l5-i4a",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1051,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:45.204Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c9dca93a3443ea93d0b1-914ba0c6ededccbb76d5",
+              "file": "tests/wp-l5-i4a-category-query.spec.ts",
+              "line": 17,
+              "column": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "WP-L5-I4B nav accessibility and colors",
+          "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "F3 closed dropdown menu is invisible and items not tab-reachable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1392,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:47.376Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-bded4202be133da6141a",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 6,
+              "column": 2
+            },
+            {
+              "title": "F3 after keyboard open, menu items are tab reachable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1430,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:49.080Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-cebf9654d511f83d719b",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 30,
+              "column": 2
+            },
+            {
+              "title": "F4 tab past last item closes dropdown; tab between items keeps it open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1291,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:50.538Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-ee181625f58a084165af",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 52,
+              "column": 2
+            },
+            {
+              "title": "F4 negative control: tab between items keeps aria-expanded true",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1015,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:51.856Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-1bb89fff1f2a5d9fd0d9",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 75,
+              "column": 2
+            },
+            {
+              "title": "F6 retained keyboard: Escape closes and returns focus to trigger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1037,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:52.888Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-69f078a8a0779aa4e663",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 90,
+              "column": 2
+            },
+            {
+              "title": "F6 ArrowDown opens and cycles dropdown items",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1083,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:53.952Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-284ebd4605224dec8fdc",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 107,
+              "column": 2
+            },
+            {
+              "title": "F6 retained keyboard: Space toggles dropdown open and closed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 832,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:55.061Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-fd3e6ece72d625473e97",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 124,
+              "column": 2
+            },
+            {
+              "title": "F6 negative control: Space does not toggle when trigger is not focused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 999,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:55.919Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-b0631028e2933c824201",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 140,
+              "column": 2
+            },
+            {
+              "title": "F6 ArrowUp from first item wraps to last item",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1005,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:56.939Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-0ebd9a9e86ded73b8241",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 154,
+              "column": 2
+            },
+            {
+              "title": "F6 negative control: ArrowUp from second item focuses first",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1310,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:57.964Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-a3c1c8f1d6b511731877",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 172,
+              "column": 2
+            },
+            {
+              "title": "F6 click outside closes dropdown",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1272,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:36:59.303Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-0b36434e488f246f6322",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 192,
+              "column": 2
+            },
+            {
+              "title": "F6 negative control: click on open trigger does not close dropdown",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:00.592Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-d6cba4aeb4d8dfbe9640",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 206,
+              "column": 2
+            },
+            {
+              "title": "H2 computed color .btn-plain light and dark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 968,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:01.716Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-8774097a1b55a789ad96",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 267,
+              "column": 3
+            },
+            {
+              "title": "H2 computed color .btn-regular light and dark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1008,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:02.701Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-fe116cc92f61a9ac30e0",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 267,
+              "column": 3
+            },
+            {
+              "title": "H2 computed color .dropdown-item light and dark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1057,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:03.753Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-3fb0eb27461c5170f1fd",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 267,
+              "column": 3
+            },
+            {
+              "title": "H2 computed color .text-90 light and dark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 943,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:04.838Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-e4faa183327f1d3e3381",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 267,
+              "column": 3
+            },
+            {
+              "title": "H2 computed color .text-75 light and dark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1027,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:05.803Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-de66c017637bd4e7c445",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 267,
+              "column": 3
+            },
+            {
+              "title": "H2 computed color .text-50 light and dark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 962,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:06.847Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-40597f043333050d90e5",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 267,
+              "column": 3
+            },
+            {
+              "title": "H2 computed color .text-30 light and dark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1016,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:07.822Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-a3e2d2e015ebdb4c5e0c",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 267,
+              "column": 3
+            },
+            {
+              "title": "H2 computed color .text-25 light and dark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 964,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:08.851Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-6e1e593a739a20809b1f",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 267,
+              "column": 3
+            },
+            {
+              "title": "H2 negative control: text-25 does not match text-90 alpha in dark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wp-l5-i4b",
+                  "projectName": "wp-l5-i4b",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1148,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:09.831Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d146984bbb70b01bceba-0c3d82d0ccb221d2e5cb",
+              "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+              "line": 296,
+              "column": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tests/R8.spec.ts",
+      "file": "tests/R8.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "R8.7 draft and unlisted stay off /",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "r8",
+              "projectName": "r8",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1519,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:37:11.760Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b02c5f3393bd00b7869a-f9c426f42365ff3f22da",
+          "file": "tests/R8.spec.ts",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "R8.7 draft and unlisted stay off /2/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "r8",
+              "projectName": "r8",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1033,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:37:13.559Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b02c5f3393bd00b7869a-ce505ef2cf1deaf43bcc",
+          "file": "tests/R8.spec.ts",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "R8.7 draft and unlisted stay off /archive/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "r8",
+              "projectName": "r8",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 857,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:37:14.630Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b02c5f3393bd00b7869a-87567f6cee70c7ff948d",
+          "file": "tests/R8.spec.ts",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "R8.7 draft and unlisted stay off /categories/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "r8",
+              "projectName": "r8",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 834,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:37:15.512Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b02c5f3393bd00b7869a-1867b28c266ebda7a77a",
+          "file": "tests/R8.spec.ts",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "R8.7 draft and unlisted stay off /tags/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "r8",
+              "projectName": "r8",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 968,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T08:37:16.364Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b02c5f3393bd00b7869a-74e9b87a83a5465f35f8",
+          "file": "tests/R8.spec.ts",
+          "line": 5,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "tests/wp-l5-i4c-pagefind.spec.ts",
+      "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "WP-L5-I4C pagefind lifecycle",
+          "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C1: /search loads pagefind.js at most once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "i4c",
+                  "projectName": "i4c",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1059,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:18.226Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c0cc1f19538af7c79de0-c37c08d1cd8c129e9a36",
+              "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+              "line": 16,
+              "column": 2
+            },
+            {
+              "title": "C1 negative: without shared loader two imports would be observable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "i4c",
+                  "projectName": "i4c",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 980,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:19.596Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c0cc1f19538af7c79de0-8f82357aa731f6d9d9ec",
+              "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+              "line": 36,
+              "column": 2
+            },
+            {
+              "title": "C2: document pagefindready makes search usable; window dispatch does not",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "i4c",
+                  "projectName": "i4c",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 940,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:20.621Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c0cc1f19538af7c79de0-00b50666b699577c6ed0",
+              "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+              "line": 53,
+              "column": 2
+            },
+            {
+              "title": "C2 negative: document-dispatched pagefindready is observable on document",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "i4c",
+                  "projectName": "i4c",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 671,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:21.608Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c0cc1f19538af7c79de0-f1b2bd9ce148a2b88cbc",
+              "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+              "line": 71,
+              "column": 2
+            },
+            {
+              "title": "C3: failed pagefind probe ends loading with error or empty state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "i4c",
+                  "projectName": "i4c",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2021,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:22.307Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c0cc1f19538af7c79de0-8097711e2419401ac209",
+              "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+              "line": 90,
+              "column": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tests/wp-l5-i4c-panzoom.spec.ts",
+      "file": "tests/wp-l5-i4c-panzoom.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "WP-L5-I4C panzoom reinit",
+          "file": "tests/wp-l5-i4c-panzoom.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C4: even reinits keep double-click zoom to a single step",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "i4c",
+                  "projectName": "i4c",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1510,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:37:24.358Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "59750e31aaf6ef5807de-e11c1296cf6299d50b39",
+              "file": "tests/wp-l5-i4c-panzoom.spec.ts",
+              "line": 4,
+              "column": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T08:35:03.640Z",
+    "duration": 142454.48500000002,
+    "expected": 71,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "s154-task42-consolidated-verification-v1",
+  "allChecksPass": true,
+  "positiveChecks": {
+    "projectionHygiene": {
+      "forbiddenKeysAbsent": true,
+      "basenameFieldsSafe": true,
+      "knownCanariesAndPathsAbsent": true,
+      "traceEntriesPreserved": true,
+      "traceFilesPreserved": true,
+      "traceEventsTotalPreserved": true,
+      "traceByTypePreserved": true,
+      "traceSequencePreserved": true,
+      "networkPreserved": true,
+      "stacksPreserved": true,
+      "statsPreserved": true,
+      "testCountPreserved": true,
+      "oneAttemptZeroRetries": true,
+      "safeScreenshotAttachmentMarked": true,
+      "rawAttachmentsNotRetained": true,
+      "retentionFlagsHonest": true
+    },
+    "screenshot": {
+      "digestMatchesNativeAttachment": true,
+      "secretPanelSolidBlack": true,
+      "safePanelPreserved": true,
+      "negativeControlUnsafe": true
+    },
+    "rawArtifactExclusion": {
+      "unexpectedFiles": [],
+      "rawHashesInProof": [],
+      "rawExtensionsInProof": [],
+      "onlyOnePngInProof": true,
+      "allRawArtifactHashesAbsent": true
+    },
+    "proofFilesClean": true,
+    "inventoryCitations": {
+      "configShaMatches": true,
+      "configProperties": true,
+      "defaultCount": true,
+      "routineCount": true,
+      "qualifyingCount": true,
+      "qualifyingEqualsUnion": true,
+      "listRelations": true,
+      "archivedResultsShape": true,
+      "qualifyingReportShape": true,
+      "r12RunTests": true,
+      "r12Controls": true,
+      "r12Spec": true,
+      "negativeControlsCited": true,
+      "projectCountsMatch": true
+    }
+  },
+  "negativeControls": [
+    {
+      "name": "canary-in-projection-rejected",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "private-path-in-projection-rejected",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "raw-trace-hash-in-proof-rejected",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "unsafe-native-screenshot-rejected",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "unretained-error-context-overclaim-rejected",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "unknown-event-payload-fail-closed",
+      "expected": "no-payload",
+      "actual": "no-payload"
+    }
+  ],
+  "counts": {
+    "rawCanaries": {
+      "canaryHits": 22,
+      "queryTokenHits": 9,
+      "headerTokenHits": 2,
+      "privatePathOccurrences": 28,
+      "byArtifact": {
+        "resultsJson": 5,
+        "errorContext": 6,
+        "traceZip": 9,
+        "runLog": 2
+      }
+    },
+    "projectedCanaries": {
+      "canaryHits": 0,
+      "queryTokenHits": 0,
+      "headerTokenHits": 0,
+      "genericSecretMarkerHits": 0,
+      "privatePathOccurrences": 0
+    },
+    "projection": {
+      "traceEntries": 7,
+      "traceFiles": 5,
+      "traceEvents": 86,
+      "traceUnrecognized": 0,
+      "networkResources": 0,
+      "stackFiles": 2,
+      "stacks": 10,
+      "frames": 10,
+      "tests": 1,
+      "attempts": 1,
+      "retries": 0,
+      "retainedScreenshots": 1
+    },
+    "screenshot": {
+      "sha256": "e6ab2d0d5ec6f40748404ae9bc1806cb8fbdaca4ff4c3e84a9dbc788dbceea53",
+      "bytes": 4035,
+      "width": 800,
+      "height": 600,
+      "secretPanelUniqueColors": 1,
+      "secretPanelBlackPixels": 24000,
+      "safePanelUniqueColors": 32,
+      "safePanelGreenPixels": 22842,
+      "negativeControlUniqueColors": 240,
+      "negativeControlWhiteTextPixels": 591
+    },
+    "inventory": {
+      "default": 60,
+      "routine": 65,
+      "qualifying": 71,
+      "archivedCases": 71,
+      "archivedUniqueIds": 71,
+      "qualifyingRunTests": 71,
+      "qualifyingRunAttempts": 71,
+      "qualifyingRunRetries": 0,
+      "r12Tests": 6
+    }
+  },
+  "proofBoundary": {
+    "preCutoverScope": true,
+    "productFilesModified": false,
+    "newBrowserSuiteExecuted": false,
+    "projectionMode": "offline allowlisted structural projection",
+    "screenshotMode": "native Playwright masked failure screenshot retained from bounded positive fixture",
+    "rawArtifactsPublished": false,
+    "limitations": [
+      "Allowlisted projection is an offline evidence-retention proof, not product CI wiring or a custom orchestration framework.",
+      "Masked screenshot safety is proven for the bounded fixture mask selector and pixel region, not for arbitrary unknown pages or secrets.",
+      "Projection retains short reviewed test identifiers and titles. Untrusted metadata would require separate allowlisting.",
+      "Pagination R12 control flags aggregate homepage plus numbered pages. The R12 browser spec separately verifies an eligible actual post card on the numbered page.",
+      "No new full browser suite, product build, or Trace Viewer rendering was executed in this consolidation."
+    ]
+  }
+}

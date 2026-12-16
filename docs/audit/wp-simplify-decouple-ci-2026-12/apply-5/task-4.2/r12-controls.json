@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "checks": {
+    "on_site_listings": {
+      "passed": true,
+      "cases": [
+        {
+          "file": "dist/index.html",
+          "noindex_present": true,
+          "control_present": true
+        },
+        {
+          "file": "dist/archive/index.html",
+          "noindex_present": true,
+          "control_present": true
+        },
+        {
+          "file": "dist/series/index.html",
+          "noindex_present": true,
+          "control_present": true
+        }
+      ]
+    },
+    "taxonomy_indexes": {
+      "passed": true,
+      "categories": {
+        "fixture_category_present": true,
+        "fixture_tag_present": true,
+        "control_category_present": true
+      },
+      "tags": {
+        "fixture_tag_present": true,
+        "control_category_present": true
+      }
+    },
+    "pagination": {
+      "passed": true,
+      "numbered_pages": 1,
+      "live_numbered_pages": 1,
+      "pagination_control_present": true,
+      "pagination_noindex_present": true,
+      "cases": [
+        {
+          "file": "dist/2/index.html",
+          "bytes": 210811,
+          "control_present": false,
+          "noindex_present": false
+        }
+      ]
+    },
+    "exports_and_sitemap": {
+      "passed": true,
+      "export_surfaces": 9,
+      "export_control_present": true,
+      "export_noindex_absent": true,
+      "sitemap_control_present": true,
+      "sitemap_noindex_absent": true,
+      "cases": [
+        {
+          "file": "dist/api/allPostMeta.json",
+          "control_present": true,
+          "noindex_absent": true
+        },
+        {
+          "file": "dist/atom.xml",
+          "control_present": true,
+          "noindex_absent": true
+        },
+        {
+          "file": "dist/llms-full.txt",
+          "control_present": true,
+          "noindex_absent": true
+        },
+        {
+          "file": "dist/llms.txt",
+          "control_present": true,
+          "noindex_absent": true
+        },
+        {
+          "file": "dist/rss.xml",
+          "control_present": true,
+          "noindex_absent": true
+        },
+        {
+          "file": "dist/zh-cn/atom.xml",
+          "control_present": true,
+          "noindex_absent": true
+        },
+        {
+          "file": "dist/zh-cn/llms-full.txt",
+          "control_present": true,
+          "noindex_absent": true
+        },
+        {
+          "file": "dist/zh-cn/llms.txt",
+          "control_present": true,
+          "noindex_absent": true
+        },
+        {
+          "file": "dist/zh-cn/rss.xml",
+          "control_present": true,
+          "noindex_absent": true
+        }
+      ]
+    },
+    "markdown_mirrors": {
+      "passed": true,
+      "noindex_mirror_absent": true,
+      "control_mirror_present": true
+    },
+    "pagefind": {
+      "passed": true,
+      "control_indexed": true,
+      "noindex_absent": true
+    },
+    "robots_and_coexistence": {
+      "passed": true,
+      "noindex_robots_metadata": true,
+      "draft_route_absent": true,
+      "draft_dist_occurrences": 0,
+      "unlisted_route_present": true
+    }
+  }
+}

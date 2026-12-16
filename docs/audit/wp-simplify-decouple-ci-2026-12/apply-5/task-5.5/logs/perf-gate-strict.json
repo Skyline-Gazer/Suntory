@@ -1,0 +1,42 @@
+{
+  "budget": "B",
+  "strictDeterminism": true,
+  "pass": false,
+  "failures": [
+    "scale300BuildWallMs: 53256 exceeds Performance_Budget=B ceiling 30000",
+    "determinismDiffCount: 35 exceeds Performance_Budget=B ceiling 0",
+    "clockLeakCount: 1 exceeds Performance_Budget=B ceiling 0"
+  ],
+  "registeredDebts": [
+    "criticalCssGzBytes: 59150 exceeds Performance_Budget=B ceiling 35000",
+    "postHtmlMedianRawBytes: 240230 exceeds Performance_Budget=B ceiling 50000",
+    "postHtmlMaxRawBytes: 1076475 exceeds Performance_Budget=B ceiling 150000"
+  ],
+  "telemetry": {
+    "determinismDiffCount": 35,
+    "clockLeakCount": 1
+  },
+  "measurements": {
+    "routerJsBytes": 0,
+    "criticalCssGzBytes": 59150,
+    "criticalCssMeasured": true,
+    "routerCssDeltaGzBytes": 903,
+    "routerCssDeltaMeasured": true,
+    "postHtmlPostCount": 19,
+    "postHtmlMedianRawBytes": 240230,
+    "postHtmlMaxRawBytes": 1076475,
+    "postCount": 19,
+    "scale300BuildWallMs": 53256,
+    "determinismDiffCount": 35,
+    "clockLeakCount": 1
+  },
+  "context": {
+    "runnerClass": "local-isolated-cold-diagnostic",
+    "toolchain": {
+      "node": "v24.22.3",
+      "astro": "7.4.14"
+    },
+    "distRoot": "dist",
+    "postCount": 19
+  }
+}

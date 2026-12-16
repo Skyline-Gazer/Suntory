@@ -1,0 +1,5 @@
+# Averroes · initial diagnostic assessment
+
+Strict installs pass §2.1–2.2. The six `graph.json` extraneous entries in the packed starter are optional-dependency hoisting residue: `@napi-rs/wasm-runtime@1.3.0` plus its `@emnapi/*`, `@tybys/wasm-util`, and `tslib` chain. They are not `peerDependencies` failures. `explain.json` shows no installed required parent, while `@tailwindcss/oxide-wasm32-wasi` has its own satisfied nested bundle.
+
+`starter-only`, `oxide-only`, and `vite-only` are clean, so the cluster is theme-graph-triggered but non-peer. Under §2.3/P-06, the classification boundary is whether these are “peer diagnostics”: they are optional-hoisting diagnostics, not peer incompatibilities. Under §2.5 they must be explicitly recorded as theme-attributable, non-peer artifacts. No waiver is available. If P-06 is read as barring every extraneous diagnostic regardless of peer nature, the six are a hard stop until eliminated or explicitly resolved by an Owner-approved contract interpretation.

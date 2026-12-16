@@ -1,0 +1,1280 @@
+{
+  "schema": "suntory-i4e-current-fixture-evidence-v1",
+  "label": "candidate",
+  "candidate_commit": "300b08f147da1848eef3e969a14713360a092f17",
+  "candidate_tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+  "node_version": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "probe_script_sha256": "2adc07dc1edb16c0858c10ac5da5f926996097bb7b3a49dea35a68c7526e97e5",
+  "real_publisher": "publishBundleAttachments",
+  "scenario_count": 18,
+  "scenarios": [
+    {
+      "name": "S1_nondefault_zh_cn",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "hello/index.md",
+          "type": "file",
+          "size": 56,
+          "sha256": "51f4ed6eafe3bd95a8ed64cfe65766044bc531a211d5497555de57556f981437",
+          "target": null
+        },
+        {
+          "path": "hello/photo.png",
+          "type": "file",
+          "size": 6,
+          "sha256": "75304abee7e464ff32541b22283f696055fd1b7f32de2b249018dd6df8062ab4",
+          "target": null
+        }
+      ],
+      "result": {
+        "bundles": 1,
+        "published": [
+          {
+            "destination": "zh-cn/posts/hello/photo.png",
+            "source": "<CONTENT_ROOT>/hello/photo.png"
+          }
+        ],
+        "deduplicated": []
+      },
+      "error": null,
+      "dist_files": [
+        {
+          "path": "zh-cn/posts/hello/photo.png",
+          "type": "file",
+          "size": 6,
+          "sha256": "75304abee7e464ff32541b22283f696055fd1b7f32de2b249018dd6df8062ab4",
+          "target": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "zh-cn/posts/hello/photo.png",
+          "evidence_path": "artifacts/candidate/S1_nondefault_zh_cn/zh-cn/posts/hello/photo.png",
+          "size": 6,
+          "sha256": "75304abee7e464ff32541b22283f696055fd1b7f32de2b249018dd6df8062ab4"
+        }
+      ],
+      "after": null,
+      "check": {
+        "kind": "expect_success",
+        "ok": true,
+        "actual_code": null
+      }
+    },
+    {
+      "name": "S2_default_en",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "hello/a.bin",
+          "type": "file",
+          "size": 1,
+          "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+          "target": null
+        },
+        {
+          "path": "hello/b.bin",
+          "type": "file",
+          "size": 1,
+          "sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+          "target": null
+        },
+        {
+          "path": "hello/index.md",
+          "type": "file",
+          "size": 44,
+          "sha256": "681708c880c07af5e2a5f2199de4ecde3ecedb233b60357a6f36fae257ef3851",
+          "target": null
+        },
+        {
+          "path": "hello/photo.png",
+          "type": "file",
+          "size": 6,
+          "sha256": "2ca17bde904793577abfe8f72f313a419e6a6e2012237e615ba70ce5af26c8be",
+          "target": null
+        }
+      ],
+      "result": {
+        "bundles": 1,
+        "published": [
+          {
+            "destination": "posts/hello/a.bin",
+            "source": "<CONTENT_ROOT>/hello/a.bin"
+          },
+          {
+            "destination": "posts/hello/b.bin",
+            "source": "<CONTENT_ROOT>/hello/b.bin"
+          },
+          {
+            "destination": "posts/hello/photo.png",
+            "source": "<CONTENT_ROOT>/hello/photo.png"
+          }
+        ],
+        "deduplicated": []
+      },
+      "error": null,
+      "dist_files": [
+        {
+          "path": "posts/hello/a.bin",
+          "type": "file",
+          "size": 1,
+          "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+          "target": null
+        },
+        {
+          "path": "posts/hello/b.bin",
+          "type": "file",
+          "size": 1,
+          "sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+          "target": null
+        },
+        {
+          "path": "posts/hello/photo.png",
+          "type": "file",
+          "size": 6,
+          "sha256": "2ca17bde904793577abfe8f72f313a419e6a6e2012237e615ba70ce5af26c8be",
+          "target": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "posts/hello/a.bin",
+          "evidence_path": "artifacts/candidate/S2_default_en/posts/hello/a.bin",
+          "size": 1,
+          "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+        },
+        {
+          "path": "posts/hello/b.bin",
+          "evidence_path": "artifacts/candidate/S2_default_en/posts/hello/b.bin",
+          "size": 1,
+          "sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        {
+          "path": "posts/hello/photo.png",
+          "evidence_path": "artifacts/candidate/S2_default_en/posts/hello/photo.png",
+          "size": 6,
+          "sha256": "2ca17bde904793577abfe8f72f313a419e6a6e2012237e615ba70ce5af26c8be"
+        }
+      ],
+      "after": null,
+      "check": {
+        "kind": "expect_success",
+        "ok": true,
+        "actual_code": null
+      }
+    },
+    {
+      "name": "S2_nested_default_en",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "hello/img/deep/photo.png",
+          "type": "file",
+          "size": 13,
+          "sha256": "5a2c38358f3b43f103444862bbfa31f00f00b698d921f07345b45414a1c98a3e",
+          "target": null
+        },
+        {
+          "path": "hello/img/other.png",
+          "type": "file",
+          "size": 12,
+          "sha256": "99ee788e3a96ee8d608f769d6ade3489a37d9ceeaae0803ca458cef761fe83cb",
+          "target": null
+        },
+        {
+          "path": "hello/index.md",
+          "type": "file",
+          "size": 44,
+          "sha256": "681708c880c07af5e2a5f2199de4ecde3ecedb233b60357a6f36fae257ef3851",
+          "target": null
+        }
+      ],
+      "result": {
+        "bundles": 1,
+        "published": [
+          {
+            "destination": "posts/hello/img/deep/photo.png",
+            "source": "<CONTENT_ROOT>/hello/img/deep/photo.png"
+          },
+          {
+            "destination": "posts/hello/img/other.png",
+            "source": "<CONTENT_ROOT>/hello/img/other.png"
+          }
+        ],
+        "deduplicated": []
+      },
+      "error": null,
+      "dist_files": [
+        {
+          "path": "posts/hello/img/deep/photo.png",
+          "type": "file",
+          "size": 13,
+          "sha256": "5a2c38358f3b43f103444862bbfa31f00f00b698d921f07345b45414a1c98a3e",
+          "target": null
+        },
+        {
+          "path": "posts/hello/img/other.png",
+          "type": "file",
+          "size": 12,
+          "sha256": "99ee788e3a96ee8d608f769d6ade3489a37d9ceeaae0803ca458cef761fe83cb",
+          "target": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "posts/hello/img/deep/photo.png",
+          "evidence_path": "artifacts/candidate/S2_nested_default_en/posts/hello/img/deep/photo.png",
+          "size": 13,
+          "sha256": "5a2c38358f3b43f103444862bbfa31f00f00b698d921f07345b45414a1c98a3e"
+        },
+        {
+          "path": "posts/hello/img/other.png",
+          "evidence_path": "artifacts/candidate/S2_nested_default_en/posts/hello/img/other.png",
+          "size": 12,
+          "sha256": "99ee788e3a96ee8d608f769d6ade3489a37d9ceeaae0803ca458cef761fe83cb"
+        }
+      ],
+      "after": null,
+      "check": {
+        "kind": "expect_success",
+        "ok": true,
+        "actual_code": null
+      }
+    },
+    {
+      "name": "S3_same_slug_two_locales",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "hello-en/index.md",
+          "type": "file",
+          "size": 65,
+          "sha256": "d52cc448fb3582bc85da440f69d42246c81e4191c1216403b961b31eeff58ced",
+          "target": null
+        },
+        {
+          "path": "hello-en/photo.png",
+          "type": "file",
+          "size": 2,
+          "sha256": "69374b09b1681162ba2d6bba92d6a167ea5ca5921eb172eb173e999e3be5d8ba",
+          "target": null
+        },
+        {
+          "path": "hello/index.md",
+          "type": "file",
+          "size": 56,
+          "sha256": "51f4ed6eafe3bd95a8ed64cfe65766044bc531a211d5497555de57556f981437",
+          "target": null
+        },
+        {
+          "path": "hello/photo.png",
+          "type": "file",
+          "size": 2,
+          "sha256": "e0f5e60c89070efab4b523a5b1f5e257abfab93428fd268129adf1b1d00413a5",
+          "target": null
+        }
+      ],
+      "result": {
+        "bundles": 2,
+        "published": [
+          {
+            "destination": "posts/hello/photo.png",
+            "source": "<CONTENT_ROOT>/hello-en/photo.png"
+          },
+          {
+            "destination": "zh-cn/posts/hello/photo.png",
+            "source": "<CONTENT_ROOT>/hello/photo.png"
+          }
+        ],
+        "deduplicated": []
+      },
+      "error": null,
+      "dist_files": [
+        {
+          "path": "posts/hello/photo.png",
+          "type": "file",
+          "size": 2,
+          "sha256": "69374b09b1681162ba2d6bba92d6a167ea5ca5921eb172eb173e999e3be5d8ba",
+          "target": null
+        },
+        {
+          "path": "zh-cn/posts/hello/photo.png",
+          "type": "file",
+          "size": 2,
+          "sha256": "e0f5e60c89070efab4b523a5b1f5e257abfab93428fd268129adf1b1d00413a5",
+          "target": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "posts/hello/photo.png",
+          "evidence_path": "artifacts/candidate/S3_same_slug_two_locales/posts/hello/photo.png",
+          "size": 2,
+          "sha256": "69374b09b1681162ba2d6bba92d6a167ea5ca5921eb172eb173e999e3be5d8ba"
+        },
+        {
+          "path": "zh-cn/posts/hello/photo.png",
+          "evidence_path": "artifacts/candidate/S3_same_slug_two_locales/zh-cn/posts/hello/photo.png",
+          "size": 2,
+          "sha256": "e0f5e60c89070efab4b523a5b1f5e257abfab93428fd268129adf1b1d00413a5"
+        }
+      ],
+      "after": null,
+      "check": {
+        "kind": "record_only",
+        "ok": true,
+        "actual_code": null
+      }
+    },
+    {
+      "name": "S4_nested_nondefault_zh_cn",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "hello/img/deep/photo.png",
+          "type": "file",
+          "size": 10,
+          "sha256": "ddbe87fe6f67c5d761521cbd7eabc38bd1eed503c16d1483063b2d9576c6879c",
+          "target": null
+        },
+        {
+          "path": "hello/index.md",
+          "type": "file",
+          "size": 56,
+          "sha256": "51f4ed6eafe3bd95a8ed64cfe65766044bc531a211d5497555de57556f981437",
+          "target": null
+        }
+      ],
+      "result": {
+        "bundles": 1,
+        "published": [
+          {
+            "destination": "zh-cn/posts/hello/img/deep/photo.png",
+            "source": "<CONTENT_ROOT>/hello/img/deep/photo.png"
+          }
+        ],
+        "deduplicated": []
+      },
+      "error": null,
+      "dist_files": [
+        {
+          "path": "zh-cn/posts/hello/img/deep/photo.png",
+          "type": "file",
+          "size": 10,
+          "sha256": "ddbe87fe6f67c5d761521cbd7eabc38bd1eed503c16d1483063b2d9576c6879c",
+          "target": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "zh-cn/posts/hello/img/deep/photo.png",
+          "evidence_path": "artifacts/candidate/S4_nested_nondefault_zh_cn/zh-cn/posts/hello/img/deep/photo.png",
+          "size": 10,
+          "sha256": "ddbe87fe6f67c5d761521cbd7eabc38bd1eed503c16d1483063b2d9576c6879c"
+        }
+      ],
+      "after": null,
+      "check": {
+        "kind": "expect_success",
+        "ok": true,
+        "actual_code": null
+      }
+    },
+    {
+      "name": "S5_configurable_default_zh_cn",
+      "default_locale": "zh-CN",
+      "inputs": [
+        {
+          "path": "hello-en/index.md",
+          "type": "file",
+          "size": 65,
+          "sha256": "d52cc448fb3582bc85da440f69d42246c81e4191c1216403b961b31eeff58ced",
+          "target": null
+        },
+        {
+          "path": "hello-en/photo.png",
+          "type": "file",
+          "size": 11,
+          "sha256": "8bcbe701599dda53856061b0227a56f8814133262c9f658ccfe04168ccc7d6b6",
+          "target": null
+        },
+        {
+          "path": "hello/index.md",
+          "type": "file",
+          "size": 56,
+          "sha256": "51f4ed6eafe3bd95a8ed64cfe65766044bc531a211d5497555de57556f981437",
+          "target": null
+        },
+        {
+          "path": "hello/photo.png",
+          "type": "file",
+          "size": 10,
+          "sha256": "c44097cba9d5a5b5d71027c70007471b16cb97e897e6f7970ec8942124002047",
+          "target": null
+        }
+      ],
+      "result": {
+        "bundles": 2,
+        "published": [
+          {
+            "destination": "en/posts/hello/photo.png",
+            "source": "<CONTENT_ROOT>/hello-en/photo.png"
+          },
+          {
+            "destination": "posts/hello/photo.png",
+            "source": "<CONTENT_ROOT>/hello/photo.png"
+          }
+        ],
+        "deduplicated": []
+      },
+      "error": null,
+      "dist_files": [
+        {
+          "path": "en/posts/hello/photo.png",
+          "type": "file",
+          "size": 11,
+          "sha256": "8bcbe701599dda53856061b0227a56f8814133262c9f658ccfe04168ccc7d6b6",
+          "target": null
+        },
+        {
+          "path": "posts/hello/photo.png",
+          "type": "file",
+          "size": 10,
+          "sha256": "c44097cba9d5a5b5d71027c70007471b16cb97e897e6f7970ec8942124002047",
+          "target": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "en/posts/hello/photo.png",
+          "evidence_path": "artifacts/candidate/S5_configurable_default_zh_cn/en/posts/hello/photo.png",
+          "size": 11,
+          "sha256": "8bcbe701599dda53856061b0227a56f8814133262c9f658ccfe04168ccc7d6b6"
+        },
+        {
+          "path": "posts/hello/photo.png",
+          "evidence_path": "artifacts/candidate/S5_configurable_default_zh_cn/posts/hello/photo.png",
+          "size": 10,
+          "sha256": "c44097cba9d5a5b5d71027c70007471b16cb97e897e6f7970ec8942124002047"
+        }
+      ],
+      "after": null,
+      "check": {
+        "kind": "record_only",
+        "ok": true,
+        "actual_code": null
+      }
+    },
+    {
+      "name": "S3_negative_same_locale_collision",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "a/index.md",
+          "type": "file",
+          "size": 54,
+          "sha256": "f71212022df16e4ddde4a464f189d0794b5e42a80b2781055186cebb0638fddc",
+          "target": null
+        },
+        {
+          "path": "a/photo.png",
+          "type": "file",
+          "size": 1,
+          "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+          "target": null
+        },
+        {
+          "path": "b/index.md",
+          "type": "file",
+          "size": 54,
+          "sha256": "f71212022df16e4ddde4a464f189d0794b5e42a80b2781055186cebb0638fddc",
+          "target": null
+        },
+        {
+          "path": "b/photo.png",
+          "type": "file",
+          "size": 1,
+          "sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+          "target": null
+        }
+      ],
+      "result": null,
+      "error": {
+        "name": "AttachmentError",
+        "code": "ATTACHMENT_COLLISION",
+        "message": "[ATTACHMENT_COLLISION] destination=posts/dup/photo.png ids=en/dup,en/dup sources=<CONTENT_ROOT>/a/photo.png, <CONTENT_ROOT>/b/photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)"
+      },
+      "dist_files": [],
+      "artifacts": [],
+      "after": null,
+      "check": {
+        "kind": "expect_error",
+        "expected_code": "ATTACHMENT_COLLISION",
+        "actual_code": "ATTACHMENT_COLLISION",
+        "ok": true,
+        "dist_file_count": 0
+      }
+    },
+    {
+      "name": "containment_eligibility_exclusions",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "public/index.md",
+          "type": "file",
+          "size": 44,
+          "sha256": "681708c880c07af5e2a5f2199de4ecde3ecedb233b60357a6f36fae257ef3851",
+          "target": null
+        },
+        {
+          "path": "public/ok.png",
+          "type": "file",
+          "size": 2,
+          "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+          "target": null
+        },
+        {
+          "path": "secret-draft/index.md",
+          "type": "file",
+          "size": 56,
+          "sha256": "9fed00fc1708f37560e8a26d61fdbea7f98058599cefbec1fee92c884a1970df",
+          "target": null
+        },
+        {
+          "path": "secret-draft/leak.png",
+          "type": "file",
+          "size": 5,
+          "sha256": "53dd5f4b25e5f226916dff10264af7da41c3fdc8ac9162ca6fae61e734e19d26",
+          "target": null
+        },
+        {
+          "path": "secret-encrypted/index.md",
+          "type": "file",
+          "size": 60,
+          "sha256": "dd3ed01134d63678274227eb79d6bb4def82373c0cc5c21959fc77e41e113a68",
+          "target": null
+        },
+        {
+          "path": "secret-encrypted/leak.png",
+          "type": "file",
+          "size": 9,
+          "sha256": "394115ac4eb09aa49429348816b2038127b0f9e3a520372ae100ca19fb08fd50",
+          "target": null
+        },
+        {
+          "path": "secret-hint/index.md",
+          "type": "file",
+          "size": 63,
+          "sha256": "65f6038776fab93956ac8bfb450cb6d4eadff43937b31f5bbfe57e0e8de703ab",
+          "target": null
+        },
+        {
+          "path": "secret-hint/leak.png",
+          "type": "file",
+          "size": 4,
+          "sha256": "fc1b8229a4cd735b71b2f55d9fd5326fe3262dbe37bedf41d893413bc9047f2b",
+          "target": null
+        },
+        {
+          "path": "secret-password/index.md",
+          "type": "file",
+          "size": 61,
+          "sha256": "a988873f2915b2b6ae00b0980cbe6b22f8e5f7650b817c3a75045729c041a301",
+          "target": null
+        },
+        {
+          "path": "secret-password/leak.png",
+          "type": "file",
+          "size": 8,
+          "sha256": "0be64ae89ddd24e225434de95d501711339baeee18f009ba9b4369af27d30d60",
+          "target": null
+        },
+        {
+          "path": "secret-private/index.md",
+          "type": "file",
+          "size": 58,
+          "sha256": "70f2d8073cbf717bd7d6039a9f4ad9079359b897ad15861758da84d4304a3305",
+          "target": null
+        },
+        {
+          "path": "secret-private/leak.png",
+          "type": "file",
+          "size": 7,
+          "sha256": "7109ec0807d8f2bd40aa93347ea112977e316242f2d457864041f59dfb684fc0",
+          "target": null
+        }
+      ],
+      "result": {
+        "bundles": 1,
+        "published": [
+          {
+            "destination": "posts/public/ok.png",
+            "source": "<CONTENT_ROOT>/public/ok.png"
+          }
+        ],
+        "deduplicated": []
+      },
+      "error": null,
+      "dist_files": [
+        {
+          "path": "posts/public/ok.png",
+          "type": "file",
+          "size": 2,
+          "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+          "target": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "posts/public/ok.png",
+          "evidence_path": "artifacts/candidate/containment_eligibility_exclusions/posts/public/ok.png",
+          "size": 2,
+          "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        }
+      ],
+      "after": null,
+      "check": {
+        "kind": "expect_success",
+        "ok": true,
+        "actual_code": null
+      }
+    },
+    {
+      "name": "containment_contained_symlink",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "linked/index.md",
+          "type": "file",
+          "size": 44,
+          "sha256": "681708c880c07af5e2a5f2199de4ecde3ecedb233b60357a6f36fae257ef3851",
+          "target": null
+        },
+        {
+          "path": "linked/link.png",
+          "type": "symlink",
+          "size": null,
+          "sha256": null,
+          "target": "../shared/real.png"
+        },
+        {
+          "path": "shared/real.png",
+          "type": "file",
+          "size": 4,
+          "sha256": "f147f077a3dd56afd40647d257ee1c6b7f089e071158a3a59fab5bbffb35de56",
+          "target": null
+        }
+      ],
+      "result": {
+        "bundles": 1,
+        "published": [
+          {
+            "destination": "posts/linked/link.png",
+            "source": "<CONTENT_ROOT>/shared/real.png"
+          }
+        ],
+        "deduplicated": []
+      },
+      "error": null,
+      "dist_files": [
+        {
+          "path": "posts/linked/link.png",
+          "type": "file",
+          "size": 4,
+          "sha256": "f147f077a3dd56afd40647d257ee1c6b7f089e071158a3a59fab5bbffb35de56",
+          "target": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "posts/linked/link.png",
+          "evidence_path": "artifacts/candidate/containment_contained_symlink/posts/linked/link.png",
+          "size": 4,
+          "sha256": "f147f077a3dd56afd40647d257ee1c6b7f089e071158a3a59fab5bbffb35de56"
+        }
+      ],
+      "after": null,
+      "check": {
+        "kind": "expect_success",
+        "ok": true,
+        "actual_code": null
+      }
+    },
+    {
+      "name": "containment_symlink_escape",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "linked/escape.png",
+          "type": "symlink",
+          "size": null,
+          "sha256": null,
+          "target": "../../../../outside/external.png"
+        },
+        {
+          "path": "linked/index.md",
+          "type": "file",
+          "size": 44,
+          "sha256": "681708c880c07af5e2a5f2199de4ecde3ecedb233b60357a6f36fae257ef3851",
+          "target": null
+        }
+      ],
+      "result": null,
+      "error": {
+        "name": "AttachmentError",
+        "code": "ATTACHMENT_SYMLINK_ESCAPE",
+        "message": "[ATTACHMENT_SYMLINK_ESCAPE] source=<CONTENT_ROOT>/linked/index.md path=en/linked/escape.png expected=realpath inside the content root actual=<SCENARIO>/outside/external.png fix=remove the escaping symlink; external data is never copied"
+      },
+      "dist_files": [],
+      "artifacts": [],
+      "after": {
+        "ok": true,
+        "external_untouched": true,
+        "external_sha256": "943435e39e419f317afd23b45eef79b69b49f3768781b108d6a96a478ccb3031"
+      },
+      "check": {
+        "kind": "expect_error",
+        "expected_code": "ATTACHMENT_SYMLINK_ESCAPE",
+        "actual_code": "ATTACHMENT_SYMLINK_ESCAPE",
+        "ok": true,
+        "dist_file_count": 0
+      }
+    },
+    {
+      "name": "containment_protected_reference",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "public/index.md",
+          "type": "file",
+          "size": 44,
+          "sha256": "681708c880c07af5e2a5f2199de4ecde3ecedb233b60357a6f36fae257ef3851",
+          "target": null
+        },
+        {
+          "path": "public/leak.png",
+          "type": "symlink",
+          "size": null,
+          "sha256": null,
+          "target": "../secret/leak.png"
+        },
+        {
+          "path": "secret/index.md",
+          "type": "file",
+          "size": 58,
+          "sha256": "70f2d8073cbf717bd7d6039a9f4ad9079359b897ad15861758da84d4304a3305",
+          "target": null
+        },
+        {
+          "path": "secret/leak.png",
+          "type": "file",
+          "size": 6,
+          "sha256": "0917b13a9091915d54b6336f45909539cce452b3661b21f386418a257883b30a",
+          "target": null
+        }
+      ],
+      "result": null,
+      "error": {
+        "name": "AttachmentError",
+        "code": "ATTACHMENT_PROTECTED_SOURCE",
+        "message": "[ATTACHMENT_PROTECTED_SOURCE] source=<CONTENT_ROOT>/public/index.md path=en/public/leak.png actual=<CONTENT_ROOT>/secret/leak.png fix=remove the reference to the protected bundle"
+      },
+      "dist_files": [],
+      "artifacts": [],
+      "after": null,
+      "check": {
+        "kind": "expect_error",
+        "expected_code": "ATTACHMENT_PROTECTED_SOURCE",
+        "actual_code": "ATTACHMENT_PROTECTED_SOURCE",
+        "ok": true,
+        "dist_file_count": 0
+      }
+    },
+    {
+      "name": "containment_missing_dangling_symlink",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "dangling/ghost.png",
+          "type": "symlink",
+          "size": null,
+          "sha256": null,
+          "target": "never-committed.bin"
+        },
+        {
+          "path": "dangling/index.md",
+          "type": "file",
+          "size": 44,
+          "sha256": "681708c880c07af5e2a5f2199de4ecde3ecedb233b60357a6f36fae257ef3851",
+          "target": null
+        }
+      ],
+      "result": null,
+      "error": {
+        "name": "AttachmentError",
+        "code": "ATTACHMENT_MISSING",
+        "message": "[ATTACHMENT_MISSING] source=<CONTENT_ROOT>/dangling/index.md path=en/dangling/ghost.png expected=resolvable attachment file actual=dangling symlink fix=commit the attachment or remove the reference"
+      },
+      "dist_files": [],
+      "artifacts": [],
+      "after": null,
+      "check": {
+        "kind": "expect_error",
+        "expected_code": "ATTACHMENT_MISSING",
+        "actual_code": "ATTACHMENT_MISSING",
+        "ok": true,
+        "dist_file_count": 0
+      }
+    },
+    {
+      "name": "containment_output_collision_zero_partial",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "hello/a.png",
+          "type": "file",
+          "size": 1,
+          "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+          "target": null
+        },
+        {
+          "path": "hello/b.png",
+          "type": "file",
+          "size": 1,
+          "sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+          "target": null
+        },
+        {
+          "path": "hello/index.md",
+          "type": "file",
+          "size": 44,
+          "sha256": "681708c880c07af5e2a5f2199de4ecde3ecedb233b60357a6f36fae257ef3851",
+          "target": null
+        }
+      ],
+      "result": null,
+      "error": {
+        "name": "Error",
+        "code": null,
+        "message": "[ATTACHMENT_OUTPUT_COLLISION] destination=posts/hello/b.png expected=nonexistent output path actual=already exists (a generated page or a prior attachment) fix=avoid attachment filenames that collide with built output (e.g. index.html); the build aborts before any copy"
+      },
+      "dist_files": [
+        {
+          "path": "posts/hello/b.png",
+          "type": "file",
+          "size": 8,
+          "sha256": "b08f7d7fb88787ca6030d75176a48d2c80c75a419f80e21b20f4982e1441ea7d",
+          "target": null
+        }
+      ],
+      "artifacts": [],
+      "after": {
+        "ok": true,
+        "a_removed": true,
+        "b_preexisting_intact": true
+      },
+      "check": {
+        "kind": "expect_error",
+        "expected_code": "ATTACHMENT_OUTPUT_COLLISION",
+        "actual_code": "ATTACHMENT_OUTPUT_COLLISION",
+        "ok": true,
+        "dist_file_count": 1
+      }
+    },
+    {
+      "name": "containment_case_collision",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "lower/index.md",
+          "type": "file",
+          "size": 54,
+          "sha256": "f71212022df16e4ddde4a464f189d0794b5e42a80b2781055186cebb0638fddc",
+          "target": null
+        },
+        {
+          "path": "lower/photo.png",
+          "type": "file",
+          "size": 1,
+          "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+          "target": null
+        },
+        {
+          "path": "upper/index.md",
+          "type": "file",
+          "size": 54,
+          "sha256": "f71212022df16e4ddde4a464f189d0794b5e42a80b2781055186cebb0638fddc",
+          "target": null
+        },
+        {
+          "path": "upper/Photo.png",
+          "type": "file",
+          "size": 1,
+          "sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+          "target": null
+        }
+      ],
+      "result": null,
+      "error": {
+        "name": "AttachmentError",
+        "code": "ATTACHMENT_COLLISION",
+        "message": "[ATTACHMENT_COLLISION] destination=posts/dup/Photo.png ids=en/dup,en/dup sources=<CONTENT_ROOT>/lower/photo.png, <CONTENT_ROOT>/upper/Photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)"
+      },
+      "dist_files": [],
+      "artifacts": [],
+      "after": null,
+      "check": {
+        "kind": "expect_error",
+        "expected_code": "ATTACHMENT_COLLISION",
+        "actual_code": "ATTACHMENT_COLLISION",
+        "ok": true,
+        "dist_file_count": 0
+      }
+    },
+    {
+      "name": "containment_nfc_collision",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "nfc/café.png",
+          "type": "file",
+          "size": 3,
+          "sha256": "13a717cfaf6cf44760af64aa969f88a6a632ba73875cac9628314ff6164c962a",
+          "target": null
+        },
+        {
+          "path": "nfc/index.md",
+          "type": "file",
+          "size": 54,
+          "sha256": "f71212022df16e4ddde4a464f189d0794b5e42a80b2781055186cebb0638fddc",
+          "target": null
+        },
+        {
+          "path": "nfd/café.png",
+          "type": "file",
+          "size": 3,
+          "sha256": "8088da219c162b1c3733594fe2015156ee7b84042ea821ad552e9448e8cbbcdd",
+          "target": null
+        },
+        {
+          "path": "nfd/index.md",
+          "type": "file",
+          "size": 54,
+          "sha256": "f71212022df16e4ddde4a464f189d0794b5e42a80b2781055186cebb0638fddc",
+          "target": null
+        }
+      ],
+      "result": null,
+      "error": {
+        "name": "AttachmentError",
+        "code": "ATTACHMENT_COLLISION",
+        "message": "[ATTACHMENT_COLLISION] destination=posts/dup/café.png ids=en/dup,en/dup sources=<CONTENT_ROOT>/nfc/café.png, <CONTENT_ROOT>/nfd/café.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)"
+      },
+      "dist_files": [],
+      "artifacts": [],
+      "after": null,
+      "check": {
+        "kind": "expect_error",
+        "expected_code": "ATTACHMENT_COLLISION",
+        "actual_code": "ATTACHMENT_COLLISION",
+        "ok": true,
+        "dist_file_count": 0
+      }
+    },
+    {
+      "name": "containment_file_dir_collision",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "dir/index.md",
+          "type": "file",
+          "size": 54,
+          "sha256": "f71212022df16e4ddde4a464f189d0794b5e42a80b2781055186cebb0638fddc",
+          "target": null
+        },
+        {
+          "path": "dir/photo.png/x.png",
+          "type": "file",
+          "size": 3,
+          "sha256": "d313ad93be2d2599267359ea396fa98713c2a69d8530c6da6b00d6b9380bc872",
+          "target": null
+        },
+        {
+          "path": "file/index.md",
+          "type": "file",
+          "size": 54,
+          "sha256": "f71212022df16e4ddde4a464f189d0794b5e42a80b2781055186cebb0638fddc",
+          "target": null
+        },
+        {
+          "path": "file/photo.png",
+          "type": "file",
+          "size": 4,
+          "sha256": "9ef2faffd23e7fdda264eeeb3114357fcb304142506cbb023c2894ac10f71654",
+          "target": null
+        }
+      ],
+      "result": null,
+      "error": {
+        "name": "AttachmentError",
+        "code": "ATTACHMENT_COLLISION",
+        "message": "[ATTACHMENT_COLLISION] destination=posts/dup/photo.png conflicts=posts/dup/photo.png/x.png ids=en/dup,en/dup expected=one output entry per destination actual=file and directory destinations collide fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)"
+      },
+      "dist_files": [],
+      "artifacts": [],
+      "after": null,
+      "check": {
+        "kind": "expect_error",
+        "expected_code": "ATTACHMENT_COLLISION",
+        "actual_code": "ATTACHMENT_COLLISION",
+        "ok": true,
+        "dist_file_count": 0
+      }
+    },
+    {
+      "name": "containment_nested_markdown_excluded",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "hello/index.md",
+          "type": "file",
+          "size": 44,
+          "sha256": "681708c880c07af5e2a5f2199de4ecde3ecedb233b60357a6f36fae257ef3851",
+          "target": null
+        },
+        {
+          "path": "hello/nested/note.md",
+          "type": "file",
+          "size": 4,
+          "sha256": "7a552636e3317c1d116f1c562c91b3ecff5ffcbb4dc5d1b6b77af7a2b9bef711",
+          "target": null
+        },
+        {
+          "path": "hello/photo.png",
+          "type": "file",
+          "size": 5,
+          "sha256": "183514034b5bc90a17c2cff528642dcc290f1aef3bf0b5c5bdd6c12b1d3fe296",
+          "target": null
+        }
+      ],
+      "result": {
+        "bundles": 1,
+        "published": [
+          {
+            "destination": "posts/hello/photo.png",
+            "source": "<CONTENT_ROOT>/hello/photo.png"
+          }
+        ],
+        "deduplicated": []
+      },
+      "error": null,
+      "dist_files": [
+        {
+          "path": "posts/hello/photo.png",
+          "type": "file",
+          "size": 5,
+          "sha256": "183514034b5bc90a17c2cff528642dcc290f1aef3bf0b5c5bdd6c12b1d3fe296",
+          "target": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "posts/hello/photo.png",
+          "evidence_path": "artifacts/candidate/containment_nested_markdown_excluded/posts/hello/photo.png",
+          "size": 5,
+          "sha256": "183514034b5bc90a17c2cff528642dcc290f1aef3bf0b5c5bdd6c12b1d3fe296"
+        }
+      ],
+      "after": null,
+      "check": {
+        "kind": "expect_success",
+        "ok": true,
+        "actual_code": null
+      }
+    },
+    {
+      "name": "containment_unloaded_boundary_excluded",
+      "default_locale": "en",
+      "inputs": [
+        {
+          "path": "hello/index.md",
+          "type": "file",
+          "size": 44,
+          "sha256": "681708c880c07af5e2a5f2199de4ecde3ecedb233b60357a6f36fae257ef3851",
+          "target": null
+        },
+        {
+          "path": "hello/ok.png",
+          "type": "file",
+          "size": 2,
+          "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+          "target": null
+        },
+        {
+          "path": "hello/sub/index.markdown",
+          "type": "file",
+          "size": 8,
+          "sha256": "723c7ea2458a0a1121d81a38134a324fba5e89c4dc0dc3ebc01e94c394f13e3f",
+          "target": null
+        },
+        {
+          "path": "hello/sub/leak.png",
+          "type": "file",
+          "size": 4,
+          "sha256": "3887e3124d9cc4aaaa4dc41393e425596a77f17770cdc593f433cf2cd0d14681",
+          "target": null
+        }
+      ],
+      "result": {
+        "bundles": 1,
+        "published": [
+          {
+            "destination": "posts/hello/ok.png",
+            "source": "<CONTENT_ROOT>/hello/ok.png"
+          }
+        ],
+        "deduplicated": []
+      },
+      "error": null,
+      "dist_files": [
+        {
+          "path": "posts/hello/ok.png",
+          "type": "file",
+          "size": 2,
+          "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+          "target": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "posts/hello/ok.png",
+          "evidence_path": "artifacts/candidate/containment_unloaded_boundary_excluded/posts/hello/ok.png",
+          "size": 2,
+          "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        }
+      ],
+      "after": null,
+      "check": {
+        "kind": "expect_success",
+        "ok": true,
+        "actual_code": null
+      }
+    }
+  ],
+  "lexical_checks": [
+    {
+      "name": "traversal",
+      "reference_sha256": "56e42c16bcbbf079c517a138183be54de2ebca99e940dc1e8b71b3c78dac58d8",
+      "reference_preview": "../outside.png",
+      "expected_code": "ATTACHMENT_TRAVERSAL",
+      "actual_ok": false,
+      "actual_code": "ATTACHMENT_TRAVERSAL",
+      "ok": true,
+      "normalized": null
+    },
+    {
+      "name": "absolute_unix",
+      "reference_sha256": "74acf31844532670be412c65b8251ee55d072549080b1cffdbea6b1a192230a0",
+      "reference_preview": "/etc/passwd",
+      "expected_code": "ATTACHMENT_ABSOLUTE",
+      "actual_ok": false,
+      "actual_code": "ATTACHMENT_ABSOLUTE",
+      "ok": true,
+      "normalized": null
+    },
+    {
+      "name": "absolute_windows",
+      "reference_sha256": "894f75b66758df141464809579229ebea14eb9ef4caea3d110e2262a06520fb0",
+      "reference_preview": "C:\\win\\evil.png",
+      "expected_code": "ATTACHMENT_BACKSLASH",
+      "actual_ok": false,
+      "actual_code": "ATTACHMENT_BACKSLASH",
+      "ok": true,
+      "normalized": null
+    },
+    {
+      "name": "absolute_unc",
+      "reference_sha256": "cea50eeda8b6cb7c443db208c718474df70f8dcc819bb444326fe47820d4a92c",
+      "reference_preview": "//host/share.png",
+      "expected_code": "ATTACHMENT_ABSOLUTE",
+      "actual_ok": false,
+      "actual_code": "ATTACHMENT_ABSOLUTE",
+      "ok": true,
+      "normalized": null
+    },
+    {
+      "name": "encoded_traversal",
+      "reference_sha256": "74a91de1f8a1e61499ba5baf92acf86fd48cc793ea9ac1de1a0ad0f19e4e2197",
+      "reference_preview": "%2e%2e/evil.png",
+      "expected_code": "ATTACHMENT_ENCODED_ESCAPE",
+      "actual_ok": false,
+      "actual_code": "ATTACHMENT_ENCODED_ESCAPE",
+      "ok": true,
+      "normalized": null
+    },
+    {
+      "name": "encoded_nul",
+      "reference_sha256": "b75cdb44d66f09f9cd8964e0ed29591597635fe53fa1cfc9acfd01e11ad4c98f",
+      "reference_preview": "a%00b.png",
+      "expected_code": "ATTACHMENT_ENCODED_ESCAPE",
+      "actual_ok": false,
+      "actual_code": "ATTACHMENT_ENCODED_ESCAPE",
+      "ok": true,
+      "normalized": null
+    },
+    {
+      "name": "encoded_backslash",
+      "reference_sha256": "5937e2756d17f4dc6dbb0d65c1c37ddeb38ad4b3a549cf8c127bc52aacb0a5d3",
+      "reference_preview": "a%5cb.png",
+      "expected_code": "ATTACHMENT_ENCODED_ESCAPE",
+      "actual_ok": false,
+      "actual_code": "ATTACHMENT_ENCODED_ESCAPE",
+      "ok": true,
+      "normalized": null
+    },
+    {
+      "name": "nul",
+      "reference_sha256": "7ae06f30586055c67a97110855ef6acde29c9943474941f1ce9ee95cddfdc6e0",
+      "reference_preview": "a<NUL>b.png",
+      "expected_code": "ATTACHMENT_NUL",
+      "actual_ok": false,
+      "actual_code": "ATTACHMENT_NUL",
+      "ok": true,
+      "normalized": null
+    },
+    {
+      "name": "backslash",
+      "reference_sha256": "afc3db1b381c68e1a726bdd531f59b48d27cafcd0ed25ede56af8eedc5297155",
+      "reference_preview": "a\\b.png",
+      "expected_code": "ATTACHMENT_BACKSLASH",
+      "actual_ok": false,
+      "actual_code": "ATTACHMENT_BACKSLASH",
+      "ok": true,
+      "normalized": null
+    },
+    {
+      "name": "empty",
+      "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reference_preview": "",
+      "expected_code": "ATTACHMENT_EMPTY",
+      "actual_ok": false,
+      "actual_code": "ATTACHMENT_EMPTY",
+      "ok": true,
+      "normalized": null
+    },
+    {
+      "name": "literal_percent",
+      "reference_sha256": "b9da972f27f24540d23f7b728e6f695d4581df4016b3b1c099ba48a041f72d85",
+      "reference_preview": "100%_chart.png",
+      "expected_code": null,
+      "actual_ok": true,
+      "actual_code": null,
+      "ok": true,
+      "normalized": "100%_chart.png"
+    }
+  ],
+  "invariants_ok": true
+}

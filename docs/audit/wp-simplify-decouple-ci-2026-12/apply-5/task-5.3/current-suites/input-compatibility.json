@@ -1,0 +1,119 @@
+{
+  "paths_relative_to": "s154-5-pack",
+  "candidate_manifest_recheck": {
+    "source_record": "evidence/candidate-archive-verification.json",
+    "source_record_sha256": "4a3d448025f773ca79cbde955b7ae1f0df64bdcf87c6d6a7d994d2055f5dfe3f",
+    "expected_commit": "300b08f147da1848eef3e969a14713360a092f17",
+    "expected_tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+    "manifest_files_checked": 688,
+    "mismatches": [],
+    "current_tracked_files_match_archive_manifest": true
+  },
+  "source_worktree_read_only_check": {
+    "source_worktree": "suntory-worktrees/simplify-decouple-ci",
+    "commit": "300b08f147da1848eef3e969a14713360a092f17",
+    "tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+    "status_lines": [
+      " M scripts/lib/consumer-contract.mjs",
+      " M scripts/lib/dep-compat-consumer.mjs",
+      " M scripts/wp-l5-dep-compat.test.mjs"
+    ],
+    "dirty_files": [
+      {
+        "status": " M",
+        "path": "scripts/lib/consumer-contract.mjs",
+        "sha256": "e4737e2b8ebad1ca6d1364118cf1d8b505db2dbfcffee24aba074fb695c017a2"
+      },
+      {
+        "status": " M",
+        "path": "scripts/lib/dep-compat-consumer.mjs",
+        "sha256": "02fa08c6359015c4847ab7b2d6c69433c69784d292c75f7e1cb3a161d7d38eb0"
+      },
+      {
+        "status": " M",
+        "path": "scripts/wp-l5-dep-compat.test.mjs",
+        "sha256": "2a1f44527477539996b3976c74c669c6a01a00b1b5a6d89946a18391e66692d4"
+      }
+    ],
+    "expected_pre_existing_paths": [
+      "scripts/lib/consumer-contract.mjs",
+      "scripts/lib/dep-compat-consumer.mjs",
+      "scripts/wp-l5-dep-compat.test.mjs"
+    ],
+    "matches_prior_source_untouched_record": false,
+    "prior_record": "evidence/source-untouched.json",
+    "prior_record_sha256": "ae77a0a4a887395c94dd662aa006e2c724d8aa1745d800c3ddacda03d92720fc"
+  },
+  "existing_dist_ml1_input_probe": {
+    "required_paths": [
+      "posts/hello/index.html",
+      "fr/index.html",
+      "fr/posts/bonjour/index.html"
+    ],
+    "dists": [
+      {
+        "dist": "evidence/builds/final/en-default-blog/dist",
+        "posts_hello_index": true,
+        "fr_index": false,
+        "fr_posts_bonjour_index": false,
+        "posts_bonjour_index": false
+      },
+      {
+        "dist": "evidence/builds/final/en-default-root/dist",
+        "posts_hello_index": true,
+        "fr_index": false,
+        "fr_posts_bonjour_index": false,
+        "posts_bonjour_index": false
+      },
+      {
+        "dist": "evidence/builds/final/zh-default-blog/dist",
+        "posts_hello_index": true,
+        "fr_index": false,
+        "fr_posts_bonjour_index": false,
+        "posts_bonjour_index": false
+      },
+      {
+        "dist": "evidence/builds/final/zh-default-root/dist",
+        "posts_hello_index": true,
+        "fr_index": false,
+        "fr_posts_bonjour_index": false,
+        "posts_bonjour_index": false
+      },
+      {
+        "dist": "evidence/npm-strict/builds/en-default-blog/dist",
+        "posts_hello_index": true,
+        "fr_index": false,
+        "fr_posts_bonjour_index": false,
+        "posts_bonjour_index": false
+      },
+      {
+        "dist": "evidence/npm-strict/builds/en-default-root/dist",
+        "posts_hello_index": true,
+        "fr_index": false,
+        "fr_posts_bonjour_index": false,
+        "posts_bonjour_index": false
+      },
+      {
+        "dist": "evidence/npm-strict/builds/zh-default-blog/dist",
+        "posts_hello_index": true,
+        "fr_index": false,
+        "fr_posts_bonjour_index": false,
+        "posts_bonjour_index": false
+      },
+      {
+        "dist": "evidence/npm-strict/builds/zh-default-root/dist",
+        "posts_hello_index": true,
+        "fr_index": false,
+        "fr_posts_bonjour_index": false,
+        "posts_bonjour_index": false
+      }
+    ],
+    "compatible_dist_count": 0
+  },
+  "capacity": {
+    "before": "evidence/task-5-3-current-suites/capacity-before.txt",
+    "before_sha256": "b9c71a0516057951f5bbed8a2824440d0c33ce7bdf4d2e9de34162cb8b0e3ea4",
+    "after": "evidence/task-5-3-current-suites/capacity-after.txt",
+    "after_sha256": "b9c71a0516057951f5bbed8a2824440d0c33ce7bdf4d2e9de34162cb8b0e3ea4"
+  }
+}

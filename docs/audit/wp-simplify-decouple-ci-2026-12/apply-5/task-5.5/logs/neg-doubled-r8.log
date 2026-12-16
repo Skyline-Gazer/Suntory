@@ -1,0 +1,40 @@
+✔ R8.1 all supported locales including empty feeds, default-only root (15.783806ms)
+✔ R8.2 every sitemap entry has a canonical self alternate and x-default (0.544036ms)
+✖ R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translations (4.283641ms)
+✔ R8.5 content clock and identical XML inventories across builds (3.143618ms)
+✔ R8.6 bare dates end the UTC day while explicit midnight survives (4.248803ms)
+✔ R8 hidden posts excluded from every feed and sitemap, unlisted still routes (78.634334ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.851935
+
+✖ failing tests:
+
+test at ../../build-a/scripts/r8-publication.test.mjs:66:1
+✖ R8.3 HTML, feeds, sitemap and llms agree on canonical URLs and translations (4.283641ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'https://firefly.cuteleaf.cn/blog/blog/posts/code-examples/'
+  - 'https://firefly.cuteleaf.cn/blog/posts/code-examples/'
+  
+      at checkCanonical (file://<ROOT>/build-a/scripts/r8-publication.test.mjs:64:9)
+      at TestContext.<anonymous> (file://<ROOT>/build-a/scripts/r8-publication.test.mjs:70:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'https://firefly.cuteleaf.cn/blog/blog/posts/code-examples/',
+    expected: 'https://firefly.cuteleaf.cn/blog/posts/code-examples/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

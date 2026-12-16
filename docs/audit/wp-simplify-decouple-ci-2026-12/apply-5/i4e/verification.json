@@ -1,0 +1,741 @@
+{
+  "schema": "suntory-i4e-current-verification-v1",
+  "candidate_commit": "300b08f147da1848eef3e969a14713360a092f17",
+  "candidate_tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+  "baseline_commit": "352e4388e5ee061baf090021f2416002f0d04023",
+  "baseline_tree": "4048854eab0fed325cc4780b0ee11f4472f36459",
+  "node_version": "v24.22.3",
+  "all_checks_ok": true,
+  "failed_checks": [],
+  "checks": [
+    {
+      "id": "probe_script_identity",
+      "ok": true,
+      "detail": {
+        "probe_script_sha256": "2adc07dc1edb16c0858c10ac5da5f926996097bb7b3a49dea35a68c7526e97e5"
+      }
+    },
+    {
+      "id": "artifact_digest_integrity",
+      "ok": true,
+      "detail": {
+        "candidate": {
+          "recorded_count": 15,
+          "on_disk_count": 15,
+          "missing": [],
+          "mismatches": [],
+          "unrecorded": []
+        },
+        "baseline": {
+          "recorded_count": 11,
+          "on_disk_count": 11,
+          "missing": [],
+          "mismatches": [],
+          "unrecorded": []
+        }
+      }
+    },
+    {
+      "id": "archive_hashes",
+      "ok": true,
+      "detail": [
+        {
+          "archive": "candidate-300b08f1.tar",
+          "recorded_sha256": "98cd68cd9ab1bbe6dd6ba64e12ab1bf205b317f861346e30d9f94fabc85f942d",
+          "actual_sha256": "98cd68cd9ab1bbe6dd6ba64e12ab1bf205b317f861346e30d9f94fabc85f942d",
+          "ok": true
+        },
+        {
+          "archive": "baseline-352e4388e.tar",
+          "recorded_sha256": "6df08c7315220ab50c208e203ff334ac822bbc7540d735b63b6d6bf0fa36adde",
+          "actual_sha256": "6df08c7315220ab50c208e203ff334ac822bbc7540d735b63b6d6bf0fa36adde",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "extracted_source_hashes",
+      "ok": true,
+      "detail": {
+        "verified_count": 14,
+        "total": 14,
+        "failures": []
+      }
+    },
+    {
+      "id": "real_publisher_enumeration",
+      "ok": true,
+      "detail": {
+        "real_publisher": "publishBundleAttachments",
+        "bundle_checks": [
+          {
+            "label": "candidate",
+            "scenario": "S1_nondefault_zh_cn",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "candidate",
+            "scenario": "S2_default_en",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "candidate",
+            "scenario": "S2_nested_default_en",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "candidate",
+            "scenario": "S3_same_slug_two_locales",
+            "expected": 2,
+            "actual": 2,
+            "ok": true
+          },
+          {
+            "label": "candidate",
+            "scenario": "S4_nested_nondefault_zh_cn",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "candidate",
+            "scenario": "S5_configurable_default_zh_cn",
+            "expected": 2,
+            "actual": 2,
+            "ok": true
+          },
+          {
+            "label": "candidate",
+            "scenario": "containment_eligibility_exclusions",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "candidate",
+            "scenario": "containment_contained_symlink",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "candidate",
+            "scenario": "containment_nested_markdown_excluded",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "candidate",
+            "scenario": "containment_unloaded_boundary_excluded",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "baseline",
+            "scenario": "S1_nondefault_zh_cn",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "baseline",
+            "scenario": "S2_default_en",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "baseline",
+            "scenario": "S2_nested_default_en",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "baseline",
+            "scenario": "S4_nested_nondefault_zh_cn",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "baseline",
+            "scenario": "containment_eligibility_exclusions",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "baseline",
+            "scenario": "containment_contained_symlink",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "baseline",
+            "scenario": "containment_nested_markdown_excluded",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          },
+          {
+            "label": "baseline",
+            "scenario": "containment_unloaded_boundary_excluded",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "predicate_1_default_bytes_equal",
+      "ok": true,
+      "detail": [
+        {
+          "scenario": "S2_default_en",
+          "candidate_destinations": [
+            "posts/hello/a.bin",
+            "posts/hello/b.bin",
+            "posts/hello/photo.png"
+          ],
+          "baseline_destinations": [
+            "posts/hello/a.bin",
+            "posts/hello/b.bin",
+            "posts/hello/photo.png"
+          ],
+          "candidate_artifact_sha256": {
+            "posts/hello/a.bin": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "posts/hello/b.bin": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+            "posts/hello/photo.png": "2ca17bde904793577abfe8f72f313a419e6a6e2012237e615ba70ce5af26c8be"
+          },
+          "baseline_artifact_sha256": {
+            "posts/hello/a.bin": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "posts/hello/b.bin": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+            "posts/hello/photo.png": "2ca17bde904793577abfe8f72f313a419e6a6e2012237e615ba70ce5af26c8be"
+          },
+          "same_destinations": true,
+          "same_digests": true,
+          "same_bytes": true,
+          "deduplicated_empty": true,
+          "ok": true
+        },
+        {
+          "scenario": "S2_nested_default_en",
+          "candidate_destinations": [
+            "posts/hello/img/deep/photo.png",
+            "posts/hello/img/other.png"
+          ],
+          "baseline_destinations": [
+            "posts/hello/img/deep/photo.png",
+            "posts/hello/img/other.png"
+          ],
+          "candidate_artifact_sha256": {
+            "posts/hello/img/deep/photo.png": "5a2c38358f3b43f103444862bbfa31f00f00b698d921f07345b45414a1c98a3e",
+            "posts/hello/img/other.png": "99ee788e3a96ee8d608f769d6ade3489a37d9ceeaae0803ca458cef761fe83cb"
+          },
+          "baseline_artifact_sha256": {
+            "posts/hello/img/deep/photo.png": "5a2c38358f3b43f103444862bbfa31f00f00b698d921f07345b45414a1c98a3e",
+            "posts/hello/img/other.png": "99ee788e3a96ee8d608f769d6ade3489a37d9ceeaae0803ca458cef761fe83cb"
+          },
+          "same_destinations": true,
+          "same_digests": true,
+          "same_bytes": true,
+          "deduplicated_empty": true,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "predicate_4_locale_separation",
+      "ok": true,
+      "detail": {
+        "candidate": {
+          "ok": true,
+          "label": "candidate",
+          "scenario": "S3_same_slug_two_locales",
+          "destinations": [
+            "posts/hello/photo.png",
+            "zh-cn/posts/hello/photo.png"
+          ]
+        },
+        "baseline": {
+          "ok": true,
+          "label": "baseline",
+          "actual_error": "ATTACHMENT_COLLISION",
+          "dist_file_count": 0
+        }
+      }
+    },
+    {
+      "id": "S1_nondefault_locale_path",
+      "ok": true,
+      "detail": {
+        "candidate": {
+          "ok": true,
+          "label": "candidate",
+          "scenario": "S1_nondefault_zh_cn",
+          "destinations": [
+            "zh-cn/posts/hello/photo.png"
+          ]
+        },
+        "baseline": {
+          "ok": true,
+          "label": "baseline",
+          "scenario": "S1_nondefault_zh_cn",
+          "destinations": [
+            "posts/hello/photo.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "predicate_9_nested_nondefault_path",
+      "ok": true,
+      "detail": {
+        "candidate": {
+          "ok": true,
+          "label": "candidate",
+          "scenario": "S4_nested_nondefault_zh_cn",
+          "destinations": [
+            "zh-cn/posts/hello/img/deep/photo.png"
+          ]
+        },
+        "baseline": {
+          "ok": true,
+          "label": "baseline",
+          "scenario": "S4_nested_nondefault_zh_cn",
+          "destinations": [
+            "posts/hello/img/deep/photo.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "predicate_7_configurable_default_locale",
+      "ok": true,
+      "detail": {
+        "candidate": {
+          "ok": true,
+          "label": "candidate",
+          "scenario": "S5_configurable_default_zh_cn",
+          "destinations": [
+            "en/posts/hello/photo.png",
+            "posts/hello/photo.png"
+          ]
+        },
+        "baseline": {
+          "ok": true,
+          "label": "baseline",
+          "actual_error": "ATTACHMENT_COLLISION",
+          "dist_file_count": 0
+        }
+      }
+    },
+    {
+      "id": "predicate_5_collision_fail_closed",
+      "ok": true,
+      "detail": [
+        {
+          "label": "candidate",
+          "scenario": "S3_negative_same_locale_collision",
+          "expected": "ATTACHMENT_COLLISION",
+          "actual": "ATTACHMENT_COLLISION",
+          "dist_file_count": 0,
+          "ok": true
+        },
+        {
+          "label": "baseline",
+          "scenario": "S3_negative_same_locale_collision",
+          "expected": "ATTACHMENT_COLLISION",
+          "actual": "ATTACHMENT_COLLISION",
+          "dist_file_count": 0,
+          "ok": true
+        },
+        {
+          "label": "candidate",
+          "scenario": "containment_case_collision",
+          "expected": "ATTACHMENT_COLLISION",
+          "actual": "ATTACHMENT_COLLISION",
+          "dist_file_count": 0,
+          "ok": true
+        },
+        {
+          "label": "baseline",
+          "scenario": "containment_case_collision",
+          "expected": "ATTACHMENT_COLLISION",
+          "actual": "ATTACHMENT_COLLISION",
+          "dist_file_count": 0,
+          "ok": true
+        },
+        {
+          "label": "candidate",
+          "scenario": "containment_nfc_collision",
+          "expected": "ATTACHMENT_COLLISION",
+          "actual": "ATTACHMENT_COLLISION",
+          "dist_file_count": 0,
+          "ok": true
+        },
+        {
+          "label": "baseline",
+          "scenario": "containment_nfc_collision",
+          "expected": "ATTACHMENT_COLLISION",
+          "actual": "ATTACHMENT_COLLISION",
+          "dist_file_count": 0,
+          "ok": true
+        },
+        {
+          "label": "candidate",
+          "scenario": "containment_file_dir_collision",
+          "expected": "ATTACHMENT_COLLISION",
+          "actual": "ATTACHMENT_COLLISION",
+          "dist_file_count": 0,
+          "ok": true
+        },
+        {
+          "label": "baseline",
+          "scenario": "containment_file_dir_collision",
+          "expected": "ATTACHMENT_COLLISION",
+          "actual": "ATTACHMENT_COLLISION",
+          "dist_file_count": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "eligibility_exclusions",
+      "ok": true,
+      "detail": [
+        {
+          "label": "candidate",
+          "bundles": 1,
+          "destinations": [
+            "posts/public/ok.png"
+          ],
+          "ok": true
+        },
+        {
+          "label": "baseline",
+          "bundles": 1,
+          "destinations": [
+            "posts/public/ok.png"
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "contained_symlink_allowed",
+      "ok": true,
+      "detail": [
+        {
+          "label": "candidate",
+          "ok": true,
+          "destinations": [
+            "posts/linked/link.png"
+          ]
+        },
+        {
+          "label": "baseline",
+          "ok": true,
+          "destinations": [
+            "posts/linked/link.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symlink_escape_fail_closed",
+      "ok": true,
+      "detail": [
+        {
+          "label": "candidate",
+          "ok": true,
+          "actual_error": "ATTACHMENT_SYMLINK_ESCAPE",
+          "external_untouched": true
+        },
+        {
+          "label": "baseline",
+          "ok": true,
+          "actual_error": "ATTACHMENT_SYMLINK_ESCAPE",
+          "external_untouched": true
+        }
+      ]
+    },
+    {
+      "id": "protected_source_reference_fail_closed",
+      "ok": true,
+      "detail": [
+        {
+          "label": "candidate",
+          "ok": true,
+          "actual_error": "ATTACHMENT_PROTECTED_SOURCE"
+        },
+        {
+          "label": "baseline",
+          "ok": true,
+          "actual_error": "ATTACHMENT_PROTECTED_SOURCE"
+        }
+      ]
+    },
+    {
+      "id": "missing_dangling_fail_closed",
+      "ok": true,
+      "detail": [
+        {
+          "label": "candidate",
+          "ok": true,
+          "actual_error": "ATTACHMENT_MISSING"
+        },
+        {
+          "label": "baseline",
+          "ok": true,
+          "actual_error": "ATTACHMENT_MISSING"
+        }
+      ]
+    },
+    {
+      "id": "output_collision_zero_partial_output",
+      "ok": true,
+      "detail": [
+        {
+          "label": "candidate",
+          "ok": true,
+          "actual_error": "ATTACHMENT_OUTPUT_COLLISION",
+          "after": {
+            "ok": true,
+            "a_removed": true,
+            "b_preexisting_intact": true
+          },
+          "dist_files": [
+            {
+              "path": "posts/hello/b.png",
+              "type": "file",
+              "size": 8,
+              "sha256": "b08f7d7fb88787ca6030d75176a48d2c80c75a419f80e21b20f4982e1441ea7d",
+              "target": null
+            }
+          ]
+        },
+        {
+          "label": "baseline",
+          "ok": true,
+          "actual_error": "ATTACHMENT_OUTPUT_COLLISION",
+          "after": {
+            "ok": true,
+            "a_removed": true,
+            "b_preexisting_intact": true
+          },
+          "dist_files": [
+            {
+              "path": "posts/hello/b.png",
+              "type": "file",
+              "size": 8,
+              "sha256": "b08f7d7fb88787ca6030d75176a48d2c80c75a419f80e21b20f4982e1441ea7d",
+              "target": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested_markdown_excluded",
+      "ok": true,
+      "detail": [
+        {
+          "label": "candidate",
+          "ok": true,
+          "destinations": [
+            "posts/hello/photo.png"
+          ]
+        },
+        {
+          "label": "baseline",
+          "ok": true,
+          "destinations": [
+            "posts/hello/photo.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unloaded_boundary_excluded",
+      "ok": true,
+      "detail": [
+        {
+          "label": "candidate",
+          "ok": true,
+          "destinations": [
+            "posts/hello/ok.png"
+          ]
+        },
+        {
+          "label": "baseline",
+          "ok": true,
+          "destinations": [
+            "posts/hello/ok.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lexical_reference_controls",
+      "ok": true,
+      "detail": [
+        {
+          "label": "candidate",
+          "ok": true,
+          "cases": [
+            {
+              "name": "traversal",
+              "actual_code": "ATTACHMENT_TRAVERSAL",
+              "expected_code": "ATTACHMENT_TRAVERSAL",
+              "ok": true
+            },
+            {
+              "name": "absolute_unix",
+              "actual_code": "ATTACHMENT_ABSOLUTE",
+              "expected_code": "ATTACHMENT_ABSOLUTE",
+              "ok": true
+            },
+            {
+              "name": "absolute_windows",
+              "actual_code": "ATTACHMENT_BACKSLASH",
+              "expected_code": "ATTACHMENT_BACKSLASH",
+              "ok": true
+            },
+            {
+              "name": "absolute_unc",
+              "actual_code": "ATTACHMENT_ABSOLUTE",
+              "expected_code": "ATTACHMENT_ABSOLUTE",
+              "ok": true
+            },
+            {
+              "name": "encoded_traversal",
+              "actual_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "expected_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "ok": true
+            },
+            {
+              "name": "encoded_nul",
+              "actual_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "expected_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "ok": true
+            },
+            {
+              "name": "encoded_backslash",
+              "actual_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "expected_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "ok": true
+            },
+            {
+              "name": "nul",
+              "actual_code": "ATTACHMENT_NUL",
+              "expected_code": "ATTACHMENT_NUL",
+              "ok": true
+            },
+            {
+              "name": "backslash",
+              "actual_code": "ATTACHMENT_BACKSLASH",
+              "expected_code": "ATTACHMENT_BACKSLASH",
+              "ok": true
+            },
+            {
+              "name": "empty",
+              "actual_code": "ATTACHMENT_EMPTY",
+              "expected_code": "ATTACHMENT_EMPTY",
+              "ok": true
+            },
+            {
+              "name": "literal_percent",
+              "actual_code": null,
+              "expected_code": null,
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "baseline",
+          "ok": true,
+          "cases": [
+            {
+              "name": "traversal",
+              "actual_code": "ATTACHMENT_TRAVERSAL",
+              "expected_code": "ATTACHMENT_TRAVERSAL",
+              "ok": true
+            },
+            {
+              "name": "absolute_unix",
+              "actual_code": "ATTACHMENT_ABSOLUTE",
+              "expected_code": "ATTACHMENT_ABSOLUTE",
+              "ok": true
+            },
+            {
+              "name": "absolute_windows",
+              "actual_code": "ATTACHMENT_BACKSLASH",
+              "expected_code": "ATTACHMENT_BACKSLASH",
+              "ok": true
+            },
+            {
+              "name": "absolute_unc",
+              "actual_code": "ATTACHMENT_ABSOLUTE",
+              "expected_code": "ATTACHMENT_ABSOLUTE",
+              "ok": true
+            },
+            {
+              "name": "encoded_traversal",
+              "actual_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "expected_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "ok": true
+            },
+            {
+              "name": "encoded_nul",
+              "actual_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "expected_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "ok": true
+            },
+            {
+              "name": "encoded_backslash",
+              "actual_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "expected_code": "ATTACHMENT_ENCODED_ESCAPE",
+              "ok": true
+            },
+            {
+              "name": "nul",
+              "actual_code": "ATTACHMENT_NUL",
+              "expected_code": "ATTACHMENT_NUL",
+              "ok": true
+            },
+            {
+              "name": "backslash",
+              "actual_code": "ATTACHMENT_BACKSLASH",
+              "expected_code": "ATTACHMENT_BACKSLASH",
+              "ok": true
+            },
+            {
+              "name": "empty",
+              "actual_code": "ATTACHMENT_EMPTY",
+              "expected_code": "ATTACHMENT_EMPTY",
+              "ok": true
+            },
+            {
+              "name": "literal_percent",
+              "actual_code": null,
+              "expected_code": null,
+              "ok": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

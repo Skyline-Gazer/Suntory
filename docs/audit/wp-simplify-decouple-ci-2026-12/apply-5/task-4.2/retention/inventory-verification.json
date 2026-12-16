@@ -1,0 +1,256 @@
+{
+  "schema": "s154-task42-inventory-citations-v1",
+  "config": {
+    "pathAlias": "playwright.config.ts",
+    "candidateCommit": "03fa434f5b65af6fda2a3e8876153c75a3ea9aaf",
+    "currentHead": "300b08f147da1848eef3e969a14713360a092f17",
+    "sha256": "5b9b08022cd16d7fbafaf1ac167beca192ef7486a87cfc8be13dd379997194f4",
+    "candidateSha256": "5b9b08022cd16d7fbafaf1ac167beca192ef7486a87cfc8be13dd379997194f4",
+    "checks": {
+      "candidateMatchesCurrent": true,
+      "singleModeVariable": true,
+      "invalidModeFails": true,
+      "projectsPresent": true,
+      "singleWebServer": true,
+      "previewCommand": true,
+      "singleWorker": true,
+      "zeroRetriesExtended": true,
+      "chromiumChannel": true,
+      "failureScreenshot": true,
+      "failureTrace": true
+    }
+  },
+  "inventory": {
+    "default": {
+      "alias": "archive/default.list",
+      "count": 60,
+      "unique": 60,
+      "projects": {
+        "features": 37,
+        "wp-l5-i4a": 2,
+        "wp-l5-i4b": 21
+      },
+      "sha256": "93a5ad825dbe6603c070b64ff41680634593e19be23f07a6bb24786f4f00e365"
+    },
+    "routine": {
+      "alias": "archive/routine.list",
+      "count": 65,
+      "unique": 65,
+      "projects": {
+        "features": 37,
+        "wp-l5-i4a": 2,
+        "wp-l5-i4b": 21,
+        "r8": 5
+      },
+      "sha256": "df1302064b8d27a72d38604dd3b12dff1724be7c41416ec6456d86f0f727e567"
+    },
+    "qualifying": {
+      "alias": "archive/union.list",
+      "count": 71,
+      "unique": 71,
+      "projects": {
+        "features": 37,
+        "wp-l5-i4a": 2,
+        "wp-l5-i4b": 21,
+        "r8": 5,
+        "i4c": 6
+      },
+      "sha256": "561e7a2e846a2b27a09e90c45b6f8bed7d63424c368b229b13f178110ce69000",
+      "equalsArchivedUnion": true
+    },
+    "relations": {
+      "defaultSubsetOfRoutine": true,
+      "routineSubsetOfQualifying": true,
+      "r8Increment": 5,
+      "i4cIncrement": 6
+    }
+  },
+  "execution": {
+    "archivedBrowserResults": {
+      "alias": "archive/browser-results.json",
+      "sha256": "2f2efd3e37e7ae4c2d9d69597abd11f6c1087b8df8c7ca8926e18b07c7e9fdd4",
+      "fields": [
+        "project",
+        "file",
+        "line",
+        "title",
+        "singlePassedAttemptMs"
+      ],
+      "caseCount": 71,
+      "uniqueIds": 71,
+      "missingAgainstUnion": 0,
+      "extraAgainstUnion": 0,
+      "projectCounts": {
+        "features": 37,
+        "wp-l5-i4a": 2,
+        "wp-l5-i4b": 21,
+        "r8": 5,
+        "i4c": 6
+      },
+      "allSinglePassedDurationsPositive": true,
+      "stats": {
+        "startTime": "2026-12-15T14:08:21.749Z",
+        "duration": 130338.41100000001,
+        "expected": 71,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "qualifyingPlaywrightReport": {
+      "alias": "qualifying/playwright.json",
+      "sha256": "dd6fa1182c598578eb7feaee81a2099d501e2bbb129d0395ca0297498f919deb",
+      "testCount": 71,
+      "attemptCount": 71,
+      "retryCount": 0,
+      "projectCounts": {
+        "features": 37,
+        "wp-l5-i4a": 2,
+        "wp-l5-i4b": 21,
+        "r8": 5,
+        "i4c": 6
+      },
+      "resultStatuses": {
+        "passed": 71
+      },
+      "stats": {
+        "startTime": "2026-12-16T01:34:34.345Z",
+        "duration": 138888.309,
+        "expected": 71,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  },
+  "r12": {
+    "spec": {
+      "pathAlias": "src/components/features/NoindexAmendmentConformance.spec.ts",
+      "sha256": "faf4c7762c0d56a1f28093a0d5de912644cd4b480cd83db16fa22fff7f61e5fe",
+      "testCount": 6
+    },
+    "qualifyingRunTests": [
+      {
+        "title": "outcome 3: noindex retained on on-site listings (positive + negative controls)",
+        "status": "expected",
+        "attempts": 1,
+        "resultStatuses": [
+          "passed"
+        ]
+      },
+      {
+        "title": "outcome 4: exports exclude noindex; control present on each surface (negative controls)",
+        "status": "expected",
+        "attempts": 1,
+        "resultStatuses": [
+          "passed"
+        ]
+      },
+      {
+        "title": "outcome 5: robots noindex metadata on noindex page",
+        "status": "expected",
+        "attempts": 1,
+        "resultStatuses": [
+          "passed"
+        ]
+      },
+      {
+        "title": "outcome 6a: draft+noindex — no route, listing, or export",
+        "status": "expected",
+        "attempts": 1,
+        "resultStatuses": [
+          "passed"
+        ]
+      },
+      {
+        "title": "outcome 6b: unlisted+noindex — route, robots, absent listings/exports; control on exports",
+        "status": "expected",
+        "attempts": 1,
+        "resultStatuses": [
+          "passed"
+        ]
+      },
+      {
+        "title": "outcome 4 supplement: Pagefind excludes noindex; control indexed",
+        "status": "expected",
+        "attempts": 1,
+        "resultStatuses": [
+          "passed"
+        ]
+      }
+    ],
+    "controls": {
+      "alias": "logs/r12-controls.json",
+      "sha256": "d1fc2a992732004ad6e4a261d72df5b282768cac656480c3f7b94440000ad75a",
+      "recheckAlias": "logs/r12-controls-recheck.json",
+      "recheckSha256": "d1fc2a992732004ad6e4a261d72df5b282768cac656480c3f7b94440000ad75a",
+      "recheckByteIdentical": true,
+      "summary": {
+        "allPassed": true,
+        "onSiteListings": {
+          "passed": true,
+          "cases": 3,
+          "allNoindexAndControl": true
+        },
+        "taxonomyIndexes": {
+          "passed": true,
+          "categories": {
+            "fixture_category_present": true,
+            "fixture_tag_present": true,
+            "control_category_present": true
+          },
+          "tags": {
+            "fixture_tag_present": true,
+            "control_category_present": true
+          }
+        },
+        "pagination": {
+          "passed": true,
+          "numberedPages": 1,
+          "liveNumberedPages": 1,
+          "controlPresent": true,
+          "noindexPresent": true,
+          "numberedCases": [
+            {
+              "file": "dist/2/index.html",
+              "bytes": 210791,
+              "control_present": false,
+              "noindex_present": false
+            }
+          ],
+          "scopeNote": "pagination_control_present and pagination_noindex_present aggregate homepage plus numbered pages; the R12 browser spec separately asserts an eligible actual post card on each numbered page."
+        },
+        "exportsAndSitemap": {
+          "passed": true,
+          "exportSurfaces": 9,
+          "allExportControlsPresent": true,
+          "allExportsExcludeNoindex": true,
+          "sitemapControlPresent": true,
+          "sitemapExcludesNoindex": true
+        },
+        "markdownMirrors": {
+          "passed": true,
+          "noindex_mirror_absent": true,
+          "control_mirror_present": true
+        },
+        "pagefind": {
+          "passed": true,
+          "control_indexed": true,
+          "noindex_absent": true
+        },
+        "robotsAndCoexistence": {
+          "passed": true,
+          "noindex_robots_metadata": true,
+          "draft_route_absent": true,
+          "draft_dist_occurrences": 0,
+          "unlisted_route_present": true
+        }
+      }
+    }
+  },
+  "negativeControls": {
+    "alias": "browser-controls.md",
+    "sha256": "9c23d5f391043fe81ea2ac1b3af5c1e3dfb2b6633e903c5b9f1404e181579679",
+    "mentionsFourteenRejected": true
+  }
+}

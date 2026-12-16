@@ -1,0 +1,50 @@
+{
+  "schema": "suntory-s154-task55-activation-boundary-v1",
+  "candidate_commit": "300b08f147da1848eef3e969a14713360a092f17",
+  "active_r8": {
+    "activation_record": "docs/contract-activation-r8-2026-12-15.md",
+    "activation_record_sha256": "fa274f485b3d141d2b4c12654b161a29a08f1e8b9222009924dca75a2c167a8e",
+    "v1_5_sha256": "301a35f76f413de007d52946eb6ca0db8b76f40d6a01dcff1e8e5f5bf591250a"
+  },
+  "prospective_r8": {
+    "document": "docs/wp-l5-r8-contract-delta-v1.6.md",
+    "sha256": "e052da32d5f4353ce708bf5fadf4fb6f05a5cae2956e35d7c1e7d1f41a6bb5e4",
+    "status_text": "Requires exact-byte Owner approval and a separate activation record.",
+    "activation_record_found": false,
+    "delta_v3_1_sha256": "33c2afee0d6000352faa8b31553e69d0375d6a6a03955a3916d6f5ade9725782"
+  },
+  "workflow": {
+    "path": ".github/workflows/build.yml",
+    "sha256": "00849d6d2a72a0938121ba8f4114e24b4add9adad016acb5b4aa334a8ab45062",
+    "ci_scope_reference_count": 0,
+    "packed_step_lines": [
+      145,
+      148
+    ],
+    "packed_step_unconditional": true,
+    "roots_build_probe_lines": [
+      250,
+      291
+    ],
+    "clock_leaks_line_number": 279,
+    "clock_leaks_line": "clock_leaks=$(grep -l \"lastBuildDate\" dist/rss.xml 2>/dev/null | wc -l)",
+    "clock_leaks_line_matches_v1_2_verbatim": true,
+    "clock_leaks_line_sha256": "6233d3bd9571b18f0c27773ec5fde32743a9257a632b0b38dbd9fe02533007ad",
+    "r8_compare_lines": [
+      293,
+      298
+    ]
+  },
+  "current_support": {
+    "ci_scope_output_scopes": [
+      "docs",
+      "product",
+      "full"
+    ],
+    "packed_r8_3_exclusion_implemented": false,
+    "one_build_visible_unshipped_prose_implemented": false,
+    "changed_full_feed_payload_one_build_assertions_present": false,
+    "metadata_and_rc_require_full_scope_in_ci_scope_tests": true,
+    "notes": "The prospective v1.6 exclusion and one-build R8.5 behavior require activation and implementation/wiring. This control run does not claim them."
+  }
+}

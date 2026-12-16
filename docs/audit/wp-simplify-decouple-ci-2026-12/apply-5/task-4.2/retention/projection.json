@@ -1,0 +1,912 @@
+{
+  "schema": "s154-playwright-sanitized-retention-proof-v1",
+  "sourceFixture": "native-masked-positive",
+  "config": {
+    "version": "1.65.2",
+    "workers": 1,
+    "projects": [
+      {
+        "name": "",
+        "retries": 0,
+        "repeatEach": 1,
+        "timeout": 15000
+      }
+    ]
+  },
+  "stats": {
+    "startTime": "2026-12-16T08:10:58.472Z",
+    "duration": 1598.9129999999998,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "id": "33459b0cee36fa0488f7-507925bb0b863bf406d3",
+      "file": "probe.spec.mjs",
+      "title": "native masked failure screenshot probe",
+      "ok": false,
+      "project": "",
+      "expectedStatus": "passed",
+      "status": "unexpected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 554,
+      "error": {
+        "messageLength": 189,
+        "stackLength": 246,
+        "snippetLength": 456,
+        "location": {
+          "file": "probe.spec.mjs",
+          "line": 41,
+          "column": 31
+        }
+      },
+      "stdoutEntries": 2,
+      "stderrEntries": 0,
+      "attachments": [
+        {
+          "name": "sanitized-failure-screenshot",
+          "contentType": "image/png",
+          "bytes": 4035,
+          "retained": true,
+          "safe": true,
+          "sha256": "e6ab2d0d5ec6f40748404ae9bc1806cb8fbdaca4ff4c3e84a9dbc788dbceea53",
+          "evidenceFile": "retained-failure-screenshot.png",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "bytes": 2377,
+          "retained": false
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "bytes": 4546,
+          "retained": false
+        }
+      ]
+    }
+  ],
+  "trace": {
+    "entries": [
+      {
+        "category": "trace",
+        "bytes": 9958
+      },
+      {
+        "category": "trace",
+        "bytes": 3416
+      },
+      {
+        "category": "network",
+        "bytes": 0
+      },
+      {
+        "category": "stacks",
+        "bytes": 202
+      },
+      {
+        "category": "trace",
+        "bytes": 285
+      },
+      {
+        "category": "network",
+        "bytes": 0
+      },
+      {
+        "category": "stacks",
+        "bytes": 202
+      }
+    ],
+    "files": [
+      {
+        "fileIndex": 0,
+        "kind": "trace",
+        "bytes": 9958,
+        "events": 66,
+        "byType": {
+          "context-options": 1,
+          "before": 31,
+          "after": 31,
+          "error": 1,
+          "stdout": 2
+        }
+      },
+      {
+        "fileIndex": 1,
+        "kind": "trace",
+        "bytes": 3416,
+        "events": 19,
+        "byType": {
+          "context-options": 1,
+          "before": 6,
+          "event": 1,
+          "after": 6,
+          "log": 4,
+          "console": 1
+        }
+      },
+      {
+        "fileIndex": 2,
+        "kind": "network",
+        "bytes": 0,
+        "events": 0,
+        "byType": {}
+      },
+      {
+        "fileIndex": 3,
+        "kind": "trace",
+        "bytes": 285,
+        "events": 1,
+        "byType": {
+          "context-options": 1
+        }
+      },
+      {
+        "fileIndex": 4,
+        "kind": "network",
+        "bytes": 0,
+        "events": 0,
+        "byType": {}
+      }
+    ],
+    "events": {
+      "total": 86,
+      "byType": {
+        "context-options": 3,
+        "before": 37,
+        "after": 37,
+        "error": 1,
+        "stdout": 2,
+        "event": 1,
+        "log": 4,
+        "console": 1
+      },
+      "unrecognized": 0,
+      "sequence": [
+        {
+          "fileIndex": 0,
+          "index": 0,
+          "type": "context-options",
+          "version": 10,
+          "origin": "testRunner",
+          "playwrightVersion": "1.65.2",
+          "platform": "linux",
+          "sdkLanguage": "javascript"
+        },
+        {
+          "fileIndex": 0,
+          "index": 1,
+          "type": "before",
+          "callId": "qgxi@1",
+          "class": "Test",
+          "method": "hook",
+          "startTime": 1561.935
+        },
+        {
+          "fileIndex": 0,
+          "index": 2,
+          "type": "before",
+          "callId": "qgxi@30",
+          "parentId": "qgxi@1",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 1598.111
+        },
+        {
+          "fileIndex": 0,
+          "index": 3,
+          "type": "before",
+          "callId": "qgxi@31",
+          "parentId": "qgxi@30",
+          "class": "Test",
+          "method": "pw:api",
+          "startTime": 1600.87
+        },
+        {
+          "fileIndex": 0,
+          "index": 4,
+          "type": "after",
+          "callId": "qgxi@31",
+          "endTime": 1776.861
+        },
+        {
+          "fileIndex": 0,
+          "index": 5,
+          "type": "after",
+          "callId": "qgxi@30",
+          "endTime": 1777.02
+        },
+        {
+          "fileIndex": 0,
+          "index": 6,
+          "type": "before",
+          "callId": "qgxi@34",
+          "parentId": "qgxi@1",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 1778.78
+        },
+        {
+          "fileIndex": 0,
+          "index": 7,
+          "type": "before",
+          "callId": "qgxi@35",
+          "parentId": "qgxi@34",
+          "class": "Test",
+          "method": "pw:api",
+          "startTime": 1780.417
+        },
+        {
+          "fileIndex": 0,
+          "index": 8,
+          "type": "after",
+          "callId": "qgxi@35",
+          "endTime": 1800.365
+        },
+        {
+          "fileIndex": 0,
+          "index": 9,
+          "type": "after",
+          "callId": "qgxi@34",
+          "endTime": 1810.413
+        },
+        {
+          "fileIndex": 0,
+          "index": 10,
+          "type": "before",
+          "callId": "qgxi@42",
+          "parentId": "qgxi@1",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 1810.961
+        },
+        {
+          "fileIndex": 0,
+          "index": 11,
+          "type": "before",
+          "callId": "qgxi@43",
+          "parentId": "qgxi@42",
+          "class": "Test",
+          "method": "pw:api",
+          "startTime": 1811.907
+        },
+        {
+          "fileIndex": 0,
+          "index": 12,
+          "type": "after",
+          "callId": "qgxi@43",
+          "endTime": 1963.774
+        },
+        {
+          "fileIndex": 0,
+          "index": 13,
+          "type": "after",
+          "callId": "qgxi@42",
+          "endTime": 1963.84
+        },
+        {
+          "fileIndex": 0,
+          "index": 14,
+          "type": "after",
+          "callId": "qgxi@1",
+          "endTime": 1963.907
+        },
+        {
+          "fileIndex": 0,
+          "index": 15,
+          "type": "before",
+          "callId": "qgxi@45",
+          "class": "Test",
+          "method": "pw:api",
+          "startTime": 1965.957
+        },
+        {
+          "fileIndex": 0,
+          "index": 16,
+          "type": "after",
+          "callId": "qgxi@45",
+          "endTime": 1970.617
+        },
+        {
+          "fileIndex": 0,
+          "index": 17,
+          "type": "before",
+          "callId": "qgxi@47",
+          "class": "Test",
+          "method": "pw:api",
+          "startTime": 1972.959
+        },
+        {
+          "fileIndex": 0,
+          "index": 18,
+          "type": "before",
+          "callId": "qgxi@49",
+          "class": "Test",
+          "method": "pw:api",
+          "startTime": 1987.449
+        },
+        {
+          "fileIndex": 0,
+          "index": 19,
+          "type": "after",
+          "callId": "qgxi@49",
+          "endTime": 1990.999
+        },
+        {
+          "fileIndex": 0,
+          "index": 20,
+          "type": "after",
+          "callId": "qgxi@47",
+          "endTime": 2013.021
+        },
+        {
+          "fileIndex": 0,
+          "index": 21,
+          "type": "before",
+          "callId": "qgxi@51",
+          "class": "Test",
+          "method": "pw:api",
+          "startTime": 2013.88
+        },
+        {
+          "fileIndex": 0,
+          "index": 22,
+          "type": "after",
+          "callId": "qgxi@51",
+          "endTime": 2114.739
+        },
+        {
+          "fileIndex": 0,
+          "index": 23,
+          "type": "before",
+          "callId": "qgxi@53",
+          "class": "Test",
+          "method": "expect",
+          "startTime": 2118.812
+        },
+        {
+          "fileIndex": 0,
+          "index": 24,
+          "type": "after",
+          "callId": "qgxi@53",
+          "endTime": 2123.276
+        },
+        {
+          "fileIndex": 0,
+          "index": 25,
+          "type": "error",
+          "stackFrameCount": 1
+        },
+        {
+          "fileIndex": 0,
+          "index": 26,
+          "type": "before",
+          "callId": "qgxi@54",
+          "class": "Test",
+          "method": "hook",
+          "startTime": 2124.259
+        },
+        {
+          "fileIndex": 0,
+          "index": 27,
+          "type": "before",
+          "callId": "qgxi@55",
+          "parentId": "qgxi@54",
+          "class": "Test",
+          "method": "hook",
+          "startTime": 2124.738
+        },
+        {
+          "fileIndex": 0,
+          "index": 28,
+          "type": "stdout",
+          "time": 2125.323
+        },
+        {
+          "fileIndex": 0,
+          "index": 29,
+          "type": "before",
+          "callId": "qgxi@56",
+          "parentId": "qgxi@55",
+          "class": "Test",
+          "method": "pw:api",
+          "startTime": 2126.668
+        },
+        {
+          "fileIndex": 0,
+          "index": 30,
+          "type": "after",
+          "callId": "qgxi@56",
+          "endTime": 2271.939
+        },
+        {
+          "fileIndex": 0,
+          "index": 31,
+          "type": "stdout",
+          "time": 2272.099
+        },
+        {
+          "fileIndex": 0,
+          "index": 32,
+          "type": "before",
+          "callId": "qgxi@58",
+          "parentId": "qgxi@55",
+          "class": "Test",
+          "method": "test.attach",
+          "startTime": 2272.793
+        },
+        {
+          "fileIndex": 0,
+          "index": 33,
+          "type": "after",
+          "callId": "qgxi@58",
+          "endTime": 2273.334
+        },
+        {
+          "fileIndex": 0,
+          "index": 34,
+          "type": "after",
+          "callId": "qgxi@55",
+          "endTime": 2273.433
+        },
+        {
+          "fileIndex": 0,
+          "index": 35,
+          "type": "before",
+          "callId": "qgxi@59",
+          "parentId": "qgxi@54",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2274.192
+        },
+        {
+          "fileIndex": 0,
+          "index": 36,
+          "type": "after",
+          "callId": "qgxi@59",
+          "endTime": 2274.39
+        },
+        {
+          "fileIndex": 0,
+          "index": 37,
+          "type": "before",
+          "callId": "qgxi@60",
+          "parentId": "qgxi@54",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2275.212
+        },
+        {
+          "fileIndex": 0,
+          "index": 38,
+          "type": "before",
+          "callId": "qgxi@67",
+          "parentId": "qgxi@60",
+          "class": "Test",
+          "method": "pw:api",
+          "startTime": 2314.795
+        },
+        {
+          "fileIndex": 0,
+          "index": 39,
+          "type": "after",
+          "callId": "qgxi@67",
+          "endTime": 2332.347
+        },
+        {
+          "fileIndex": 0,
+          "index": 40,
+          "type": "after",
+          "callId": "qgxi@60",
+          "endTime": 2332.399
+        },
+        {
+          "fileIndex": 0,
+          "index": 41,
+          "type": "before",
+          "callId": "qgxi@74",
+          "class": "Test",
+          "method": "test.attach",
+          "startTime": 2336.106
+        },
+        {
+          "fileIndex": 0,
+          "index": 42,
+          "type": "after",
+          "callId": "qgxi@74",
+          "endTime": 2336.119
+        },
+        {
+          "fileIndex": 0,
+          "index": 43,
+          "type": "before",
+          "callId": "qgxi@78",
+          "parentId": "qgxi@54",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2338.538
+        },
+        {
+          "fileIndex": 0,
+          "index": 44,
+          "type": "after",
+          "callId": "qgxi@78",
+          "endTime": 2338.576
+        },
+        {
+          "fileIndex": 0,
+          "index": 45,
+          "type": "before",
+          "callId": "qgxi@80",
+          "parentId": "qgxi@54",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2339.069
+        },
+        {
+          "fileIndex": 0,
+          "index": 46,
+          "type": "after",
+          "callId": "qgxi@80",
+          "endTime": 2339.089
+        },
+        {
+          "fileIndex": 0,
+          "index": 47,
+          "type": "before",
+          "callId": "qgxi@82",
+          "parentId": "qgxi@54",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2339.482
+        },
+        {
+          "fileIndex": 0,
+          "index": 48,
+          "type": "after",
+          "callId": "qgxi@82",
+          "endTime": 2339.523
+        },
+        {
+          "fileIndex": 0,
+          "index": 49,
+          "type": "before",
+          "callId": "qgxi@89",
+          "parentId": "qgxi@54",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2341.249
+        },
+        {
+          "fileIndex": 0,
+          "index": 50,
+          "type": "after",
+          "callId": "qgxi@89",
+          "endTime": 2341.265
+        },
+        {
+          "fileIndex": 0,
+          "index": 51,
+          "type": "before",
+          "callId": "qgxi@93",
+          "parentId": "qgxi@54",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2342.256
+        },
+        {
+          "fileIndex": 0,
+          "index": 52,
+          "type": "after",
+          "callId": "qgxi@93",
+          "endTime": 2342.272
+        },
+        {
+          "fileIndex": 0,
+          "index": 53,
+          "type": "before",
+          "callId": "qgxi@96",
+          "parentId": "qgxi@54",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2342.811
+        },
+        {
+          "fileIndex": 0,
+          "index": 54,
+          "type": "after",
+          "callId": "qgxi@96",
+          "endTime": 2342.824
+        },
+        {
+          "fileIndex": 0,
+          "index": 55,
+          "type": "after",
+          "callId": "qgxi@54",
+          "endTime": 2344.462
+        },
+        {
+          "fileIndex": 0,
+          "index": 56,
+          "type": "before",
+          "callId": "qgxi@103",
+          "class": "Test",
+          "method": "hook",
+          "startTime": 2344.826
+        },
+        {
+          "fileIndex": 0,
+          "index": 57,
+          "type": "before",
+          "callId": "qgxi@108",
+          "parentId": "qgxi@103",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2346.961
+        },
+        {
+          "fileIndex": 0,
+          "index": 58,
+          "type": "after",
+          "callId": "qgxi@108",
+          "endTime": 2407.497
+        },
+        {
+          "fileIndex": 0,
+          "index": 59,
+          "type": "before",
+          "callId": "qgxi@113",
+          "parentId": "qgxi@103",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2408.628
+        },
+        {
+          "fileIndex": 0,
+          "index": 60,
+          "type": "after",
+          "callId": "qgxi@113",
+          "endTime": 2408.649
+        },
+        {
+          "fileIndex": 0,
+          "index": 61,
+          "type": "before",
+          "callId": "qgxi@114",
+          "parentId": "qgxi@103",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2408.661
+        },
+        {
+          "fileIndex": 0,
+          "index": 62,
+          "type": "after",
+          "callId": "qgxi@114",
+          "endTime": 2408.677
+        },
+        {
+          "fileIndex": 0,
+          "index": 63,
+          "type": "before",
+          "callId": "qgxi@116",
+          "parentId": "qgxi@103",
+          "class": "Test",
+          "method": "fixture",
+          "startTime": 2409.03
+        },
+        {
+          "fileIndex": 0,
+          "index": 64,
+          "type": "after",
+          "callId": "qgxi@116",
+          "endTime": 2409.047
+        },
+        {
+          "fileIndex": 0,
+          "index": 65,
+          "type": "after",
+          "callId": "qgxi@103",
+          "endTime": 2409.971
+        },
+        {
+          "fileIndex": 1,
+          "index": 0,
+          "type": "context-options",
+          "version": 10,
+          "origin": "library",
+          "browserName": "chromium",
+          "playwrightVersion": "1.65.2",
+          "platform": "linux",
+          "sdkLanguage": "javascript",
+          "channel": "chromium"
+        },
+        {
+          "fileIndex": 1,
+          "index": 1,
+          "type": "before",
+          "callId": "qgxi@43",
+          "class": "BrowserContext",
+          "method": "newPage",
+          "startTime": 1813.096
+        },
+        {
+          "fileIndex": 1,
+          "index": 2,
+          "type": "event",
+          "class": "BrowserContext",
+          "method": "page",
+          "time": 1961.832
+        },
+        {
+          "fileIndex": 1,
+          "index": 3,
+          "type": "after",
+          "callId": "qgxi@43",
+          "endTime": 1961.949
+        },
+        {
+          "fileIndex": 1,
+          "index": 4,
+          "type": "before",
+          "callId": "qgxi@45",
+          "class": "Page",
+          "method": "setNetworkInterceptionPatterns",
+          "startTime": 1966.563
+        },
+        {
+          "fileIndex": 1,
+          "index": 5,
+          "type": "after",
+          "callId": "qgxi@45",
+          "endTime": 1970.223
+        },
+        {
+          "fileIndex": 1,
+          "index": 6,
+          "type": "before",
+          "callId": "qgxi@47",
+          "class": "Frame",
+          "method": "goto",
+          "startTime": 1973.478
+        },
+        {
+          "fileIndex": 1,
+          "index": 7,
+          "type": "log",
+          "callId": "qgxi@47",
+          "time": 1975.605
+        },
+        {
+          "fileIndex": 1,
+          "index": 8,
+          "type": "before",
+          "callId": "qgxi@49",
+          "class": "Route",
+          "method": "fulfill",
+          "startTime": 1988.653
+        },
+        {
+          "fileIndex": 1,
+          "index": 9,
+          "type": "after",
+          "callId": "qgxi@49",
+          "endTime": 1990.63
+        },
+        {
+          "fileIndex": 1,
+          "index": 10,
+          "type": "console",
+          "messageType": "log",
+          "time": 2005.333
+        },
+        {
+          "fileIndex": 1,
+          "index": 11,
+          "type": "after",
+          "callId": "qgxi@47",
+          "endTime": 2012.362
+        },
+        {
+          "fileIndex": 1,
+          "index": 12,
+          "type": "before",
+          "callId": "qgxi@51",
+          "class": "Frame",
+          "method": "waitForTimeout",
+          "startTime": 2014.305
+        },
+        {
+          "fileIndex": 1,
+          "index": 13,
+          "type": "after",
+          "callId": "qgxi@51",
+          "endTime": 2114.255
+        },
+        {
+          "fileIndex": 1,
+          "index": 14,
+          "type": "before",
+          "callId": "qgxi@56",
+          "class": "Page",
+          "method": "screenshot",
+          "startTime": 2127.164
+        },
+        {
+          "fileIndex": 1,
+          "index": 15,
+          "type": "log",
+          "callId": "qgxi@56",
+          "time": 2127.769
+        },
+        {
+          "fileIndex": 1,
+          "index": 16,
+          "type": "log",
+          "callId": "qgxi@56",
+          "time": 2138.779
+        },
+        {
+          "fileIndex": 1,
+          "index": 17,
+          "type": "log",
+          "callId": "qgxi@56",
+          "time": 2141.357
+        },
+        {
+          "fileIndex": 1,
+          "index": 18,
+          "type": "after",
+          "callId": "qgxi@56",
+          "endTime": 2271.531
+        },
+        {
+          "fileIndex": 3,
+          "index": 0,
+          "type": "context-options",
+          "version": 10,
+          "origin": "library",
+          "playwrightVersion": "1.65.2",
+          "platform": "linux",
+          "sdkLanguage": "javascript"
+        }
+      ]
+    },
+    "network": [],
+    "stacks": {
+      "fileCount": 2,
+      "stackCount": 10,
+      "frameCount": 10
+    }
+  },
+  "retention": {
+    "rawArtifactsRetained": false,
+    "rawTraceReportOrErrorContextPublished": false,
+    "failureScreenshotRetained": true,
+    "failureScreenshotSafe": true,
+    "screenshotRetentionSatisfied": true,
+    "allowlistedProjectionOnly": true,
+    "retainedScreenshot": {
+      "file": "retained-failure-screenshot.png",
+      "contentType": "image/png",
+      "bytes": 4035,
+      "width": 800,
+      "height": 600,
+      "sha256": "e6ab2d0d5ec6f40748404ae9bc1806cb8fbdaca4ff4c3e84a9dbc788dbceea53"
+    }
+  },
+  "sourceEvidenceDigests": {
+    "positiveResultsJson": "e76ef3060da10aedaa06140330382edf227e9a42b4e77b359eaa809a8958c538",
+    "positiveTraceZip": "1bf4704bfea428f6e09018a1e10f309f7c2f31b0146d238aba8bb30dd01eb8c2",
+    "positiveErrorContext": "a0950bec9b345156208c336ce278794d9212780bb7a530922bfc96c4b4186246",
+    "positiveRunLog": "5f4cbbf941686b37273113a281e1cf90c6c8760e411a25902862e807741acf5f",
+    "maskedScreenshot": "e6ab2d0d5ec6f40748404ae9bc1806cb8fbdaca4ff4c3e84a9dbc788dbceea53",
+    "negativeAutoScreenshot": "cb05b37576602be432273de5d3cef7fbe134f9836ee928ad094368c608622699"
+  }
+}

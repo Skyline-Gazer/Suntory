@@ -1,0 +1,140 @@
+{
+  "paths_relative_to": "s154-5-pack",
+  "items": [
+    {
+      "label": "strict_npm_install",
+      "cwd": "npm-strict-consumer",
+      "command": "npm install --strict-peer-deps --registry=https://registry.npmjs.org/",
+      "exit": "0",
+      "output": "evidence/npm-strict/install.log",
+      "exit_file": "evidence/npm-strict/install.exit",
+      "output_sha256": "d0fc167e59f58189f41b7878627e4c4c00bc6ac2b686946dd070e9b0e539cc6b",
+      "exit_file_value": 0
+    },
+    {
+      "label": "npm_ls_all_json",
+      "cwd": "npm-strict-consumer",
+      "command": "npm ls --all --json",
+      "exit": "0",
+      "output": "evidence/npm-strict/npm-ls-all.json",
+      "exit_file": "evidence/npm-strict/npm-ls-all.exit",
+      "output_sha256": "28df3638c91f2016589f292630f08c9668a6d8d283f5ef36820475137694b82c",
+      "exit_file_value": 0
+    },
+    {
+      "label": "npm_explain_@emnapi/core",
+      "cwd": "npm-strict-consumer",
+      "command": "npm explain @emnapi/core",
+      "exit": "0",
+      "output": "evidence/npm-strict/explain/at_emnapi_core.txt",
+      "exit_file": "evidence/npm-strict/explain/at_emnapi_core.exit",
+      "output_sha256": "fb683a53958d00b846a4d02f7e70ad7795b95df8a35b93e65b952c023afe69fd",
+      "exit_file_value": 0
+    },
+    {
+      "label": "npm_explain_@emnapi/runtime",
+      "cwd": "npm-strict-consumer",
+      "command": "npm explain @emnapi/runtime",
+      "exit": "0",
+      "output": "evidence/npm-strict/explain/at_emnapi_runtime.txt",
+      "exit_file": "evidence/npm-strict/explain/at_emnapi_runtime.exit",
+      "output_sha256": "7ffc26d23cc73fe8a9470252f1990d3631fba20533b054d25af029b86d21e625",
+      "exit_file_value": 0
+    },
+    {
+      "label": "npm_explain_@emnapi/wasi-threads",
+      "cwd": "npm-strict-consumer",
+      "command": "npm explain @emnapi/wasi-threads",
+      "exit": "0",
+      "output": "evidence/npm-strict/explain/at_emnapi_wasi-threads.txt",
+      "exit_file": "evidence/npm-strict/explain/at_emnapi_wasi-threads.exit",
+      "output_sha256": "f04a6b243ec75e0d20b18e8438913331a55349d8ace3416fc11c9776f56ed83d",
+      "exit_file_value": 0
+    },
+    {
+      "label": "npm_explain_@napi-rs/wasm-runtime",
+      "cwd": "npm-strict-consumer",
+      "command": "npm explain @napi-rs/wasm-runtime",
+      "exit": "0",
+      "output": "evidence/npm-strict/explain/at_napi-rs_wasm-runtime.txt",
+      "exit_file": "evidence/npm-strict/explain/at_napi-rs_wasm-runtime.exit",
+      "output_sha256": "db1f568e8a17bc0633b428068ab99b94458d75cb8aa97decef2af0461bc3b0c8",
+      "exit_file_value": 0
+    },
+    {
+      "label": "npm_explain_@tybys/wasm-util",
+      "cwd": "npm-strict-consumer",
+      "command": "npm explain @tybys/wasm-util",
+      "exit": "0",
+      "output": "evidence/npm-strict/explain/at_tybys_wasm-util.txt",
+      "exit_file": "evidence/npm-strict/explain/at_tybys_wasm-util.exit",
+      "output_sha256": "97bef701eeb78f7e8f0bfeae73c29782eeae9d9fcab023576b4950cf6836e00f",
+      "exit_file_value": 0
+    },
+    {
+      "label": "npm_explain_tslib",
+      "cwd": "npm-strict-consumer",
+      "command": "npm explain tslib",
+      "exit": "0",
+      "output": "evidence/npm-strict/explain/tslib.txt",
+      "exit_file": "evidence/npm-strict/explain/tslib.exit",
+      "output_sha256": "1211c804a16560327e1551ac78de4ec4a12c52da03394963a4f20ded7de39012",
+      "exit_file_value": 0
+    },
+    {
+      "label": "build_en-default-root",
+      "cwd": "npm-strict-consumer",
+      "command": "BASE_URL=<recorded> node node_modules/astro/bin/astro.mjs build",
+      "exit": "0",
+      "output": "evidence/npm-strict/builds/en-default-root/build.log",
+      "exit_file": "evidence/npm-strict/builds/en-default-root/exit",
+      "dist": "evidence/npm-strict/builds/en-default-root/dist",
+      "output_sha256": "08ff16ee27b3499b8de03414b951fae67e3e27c56a7d8db0c50f6eae71a9b34b",
+      "exit_file_value": 0
+    },
+    {
+      "label": "build_en-default-blog",
+      "cwd": "npm-strict-consumer",
+      "command": "BASE_URL=<recorded> node node_modules/astro/bin/astro.mjs build",
+      "exit": "0",
+      "output": "evidence/npm-strict/builds/en-default-blog/build.log",
+      "exit_file": "evidence/npm-strict/builds/en-default-blog/exit",
+      "dist": "evidence/npm-strict/builds/en-default-blog/dist",
+      "output_sha256": "e0d9e3b2e31a448f53a273416b09d9b7c3774060a5f2f7cde4c89c4714ae815a",
+      "exit_file_value": 0
+    },
+    {
+      "label": "build_zh-default-root",
+      "cwd": "npm-strict-consumer",
+      "command": "BASE_URL=<recorded> node node_modules/astro/bin/astro.mjs build",
+      "exit": "0",
+      "output": "evidence/npm-strict/builds/zh-default-root/build.log",
+      "exit_file": "evidence/npm-strict/builds/zh-default-root/exit",
+      "dist": "evidence/npm-strict/builds/zh-default-root/dist",
+      "output_sha256": "82d8d861380bd80bfcc1054768250619d199d1d2117c1638fbed07f190b818ad",
+      "exit_file_value": 0
+    },
+    {
+      "label": "build_zh-default-blog",
+      "cwd": "npm-strict-consumer",
+      "command": "BASE_URL=<recorded> node node_modules/astro/bin/astro.mjs build",
+      "exit": "0",
+      "output": "evidence/npm-strict/builds/zh-default-blog/build.log",
+      "exit_file": "evidence/npm-strict/builds/zh-default-blog/exit",
+      "dist": "evidence/npm-strict/builds/zh-default-blog/dist",
+      "output_sha256": "5d7285810f88ea9da32f07ce12aadbdc64350492c6e0a3a55db2f57acb1bec5c",
+      "exit_file_value": 0
+    },
+    {
+      "label": "verification",
+      "cwd": ".",
+      "command": "node evidence/npm-strict/verify-npm-strict.mjs .",
+      "exit": "0",
+      "output": "evidence/npm-strict/verify.stdout",
+      "exit_file": "evidence/npm-strict/verify.exit",
+      "verification": "evidence/npm-strict/npm-strict-verification.json",
+      "output_sha256": "f612b896ff966a7a1f2ee97e517f3858af241c91c6c507100f704c6c5bc08be6",
+      "exit_file_value": 0
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "s154-task42-inventory-v2",
+  "candidate": {
+    "commit": "300b08f147da1848eef3e969a14713360a092f17",
+    "tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+    "configSha256": "5b9b08022cd16d7fbafaf1ac167beca192ef7486a87cfc8be13dd379997194f4"
+  },
+  "configChecks": {
+    "singleModeVariable": true,
+    "invalidModeFails": true,
+    "projectsPresent": true,
+    "singleWebServer": true,
+    "previewCommand": true,
+    "singleWorker": true,
+    "zeroRetriesExtended": true,
+    "chromiumChannel": true,
+    "failureScreenshot": true,
+    "failureTrace": true
+  },
+  "inventories": {
+    "default": {
+      "alias": "evidence/inventory/default.list",
+      "count": 60,
+      "unique": 60,
+      "projects": {
+        "features": 37,
+        "wp-l5-i4a": 2,
+        "wp-l5-i4b": 21
+      },
+      "sha256": "93a5ad825dbe6603c070b64ff41680634593e19be23f07a6bb24786f4f00e365"
+    },
+    "routine": {
+      "alias": "evidence/inventory/routine.list",
+      "count": 65,
+      "unique": 65,
+      "projects": {
+        "features": 37,
+        "wp-l5-i4a": 2,
+        "wp-l5-i4b": 21,
+        "r8": 5
+      },
+      "sha256": "df1302064b8d27a72d38604dd3b12dff1724be7c41416ec6456d86f0f727e567"
+    },
+    "qualifying": {
+      "alias": "evidence/inventory/qualifying.list",
+      "count": 71,
+      "unique": 71,
+      "projects": {
+        "features": 37,
+        "wp-l5-i4a": 2,
+        "wp-l5-i4b": 21,
+        "r8": 5,
+        "i4c": 6
+      },
+      "sha256": "561e7a2e846a2b27a09e90c45b6f8bed7d63424c368b229b13f178110ce69000"
+    },
+    "relations": {
+      "defaultSubsetOfRoutine": true,
+      "routineSubsetOfQualifying": true,
+      "r8Increment": 5,
+      "i4cIncrement": 6,
+      "defaultUnchangedCount": 60,
+      "routineCount": 65,
+      "qualifyingCount": 71
+    }
+  },
+  "execution": {
+    "rawReportSha256": "2e2f158f3d7b658fa91b6f882b1f3c2ad74135e040365d318524bf19e0a0c20e",
+    "testCount": 71,
+    "uniqueIds": 71,
+    "attemptCount": 71,
+    "retryCount": 0,
+    "projectCounts": {
+      "features": 37,
+      "wp-l5-i4a": 2,
+      "wp-l5-i4b": 21,
+      "r8": 5,
+      "i4c": 6
+    },
+    "resultStatuses": {
+      "passed": 71
+    },
+    "exactIdMatchReviewedInventory": true,
+    "exactIdMatchArchivedBrowserResults": true,
+    "missingAgainstReviewedInventory": 0,
+    "extraAgainstReviewedInventory": 0,
+    "missingAgainstArchivedBrowserResults": 0,
+    "extraAgainstArchivedBrowserResults": 0
+  },
+  "r12": {
+    "specSha256": "faf4c7762c0d56a1f28093a0d5de912644cd4b480cd83db16fa22fff7f61e5fe",
+    "runTestCount": 6,
+    "controlsSha256": "17c0e4ca75e40ff6ba88cf9cb1e671f859d235d46f37e08f6b207dffff810e77",
+    "controlsPassed": true
+  }
+}

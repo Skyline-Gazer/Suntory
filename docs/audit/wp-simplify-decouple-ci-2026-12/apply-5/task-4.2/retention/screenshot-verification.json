@@ -1,0 +1,146 @@
+{
+  "schema": "s154-native-masked-screenshot-verification-v1",
+  "retained": {
+    "alias": "evidence/retained-failure-screenshot.png",
+    "sha256": "e6ab2d0d5ec6f40748404ae9bc1806cb8fbdaca4ff4c3e84a9dbc788dbceea53",
+    "bytes": 4035,
+    "width": 800,
+    "height": 600,
+    "bitDepth": 8,
+    "colorType": 2,
+    "interlace": 0,
+    "textChunks": 0,
+    "digestMatchesNativeAttachment": true
+  },
+  "pixelChecks": {
+    "secretPanel": {
+      "total": 24000,
+      "uniqueColors": 1,
+      "top": [
+        {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "count": 24000
+        }
+      ]
+    },
+    "safePanel": {
+      "total": 24000,
+      "uniqueColors": 32,
+      "top": [
+        {
+          "rgb": [
+            0,
+            255,
+            0
+          ],
+          "count": 22842
+        },
+        {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "count": 476
+        },
+        {
+          "rgb": [
+            0,
+            7,
+            0
+          ],
+          "count": 70
+        },
+        {
+          "rgb": [
+            0,
+            31,
+            0
+          ],
+          "count": 56
+        },
+        {
+          "rgb": [
+            0,
+            143,
+            0
+          ],
+          "count": 44
+        }
+      ]
+    },
+    "pageBackgroundPixel": [
+      255,
+      255,
+      255
+    ],
+    "secretPanelSolidBlack": true,
+    "safePanelPreserved": true
+  },
+  "scan": {
+    "canaryHits": 0,
+    "queryTokenHits": 0,
+    "headerTokenHits": 0,
+    "genericSecretMarkerHits": 0,
+    "markerHitsTotal": 0,
+    "privatePathOccurrences": 0
+  },
+  "negativeControl": {
+    "alias": "native-auto-failure-screenshot",
+    "sha256": "cb05b37576602be432273de5d3cef7fbe134f9836ee928ad094368c608622699",
+    "bytes": 6751,
+    "retainedInProof": false,
+    "secretPanel": {
+      "total": 24000,
+      "uniqueColors": 240,
+      "top": [
+        {
+          "rgb": [
+            255,
+            0,
+            0
+          ],
+          "count": 22042
+        },
+        {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "count": 591
+        },
+        {
+          "rgb": [
+            255,
+            0,
+            7
+          ],
+          "count": 57
+        },
+        {
+          "rgb": [
+            255,
+            7,
+            0
+          ],
+          "count": 52
+        },
+        {
+          "rgb": [
+            255,
+            31,
+            7
+          ],
+          "count": 45
+        }
+      ]
+    },
+    "unsafe": true
+  },
+  "allPassed": true
+}

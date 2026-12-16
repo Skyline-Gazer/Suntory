@@ -1,0 +1,31 @@
+✔ identical complete inputs produce an identical fingerprint (7.089914ms)
+✔ fingerprint covers every required input dimension (2.530339ms)
+✔ mutating content file invalidates the fingerprint (OUT-0426) (3.846076ms)
+✔ mutating bundle asset invalidates the fingerprint (OUT-0426) (5.232749ms)
+✔ mutating public asset invalidates the fingerprint (OUT-0426) (3.574664ms)
+✔ mutating template/config file invalidates the fingerprint (OUT-0426) (3.151024ms)
+✔ mutating lockfile invalidates the fingerprint (OUT-0426) (3.169213ms)
+✔ mutating toolchain version invalidates the fingerprint (OUT-0426) (2.753437ms)
+✔ mutating build flag invalidates the fingerprint (OUT-0426) (2.813819ms)
+✔ mutating relevant env invalidates the fingerprint (OUT-0426) (2.846607ms)
+✔ mutating publish instant invalidates the fingerprint (OUT-0426) (2.709508ms)
+✔ theme digest participates: theme source edit invalidates (OUT-0426) (3.107272ms)
+✔ symlinked content input hashes the real file bytes (2.674218ms)
+✔ missing input file fails closed (0.581362ms)
+✔ secrets in relevant env are hashed, never echoed (0 plaintext leaks) (4.067234ms)
+✔ identical fingerprint + matching prior manifest -> skip rebuild (OUT-0425) (2.400974ms)
+✔ changed fingerprint + matching manifest -> rebuild (OUT-0426) (3.889714ms)
+✔ missing prior manifest -> rebuild, never unsafe skip (2.1314ms)
+✔ corrupt/mismatched manifest -> rebuild (2.416789ms)
+✔ manifest version mismatch -> rebuild even when hash matches (2.305078ms)
+✔ app source edit (pages/layouts/components) invalidates the fingerprint (5.913547ms)
+✔ an env var the caller did not declare cannot invalidate the fingerprint (4.222737ms)
+✔ app source hashing skips src/integration (no double count with theme digest) (2.708969ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 426.211009

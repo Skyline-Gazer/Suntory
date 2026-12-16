@@ -1,0 +1,281 @@
+{
+  "task": "#154 task 5.3 current-candidate Node suite verification",
+  "paths_relative_to": "s154-5-pack",
+  "candidate": {
+    "commit": "300b08f147da1848eef3e969a14713360a092f17",
+    "tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+    "archive_verification": "evidence/candidate-archive-verification.json",
+    "archive_verification_sha256": "4a3d448025f773ca79cbde955b7ae1f0df64bdcf87c6d6a7d994d2055f5dfe3f",
+    "archive_aggregate_sha256": "0a5d6a416a794236a777659b4227080748ae88f2d3012acb2916c7fb91c19b67",
+    "manifest_file_count": 688,
+    "manifest_rechecked_mismatches": 0
+  },
+  "runtime": {
+    "node_version": "v24.22.3",
+    "tsx_version": "4.23.15",
+    "package_manager_used": null
+  },
+  "constraints": {
+    "no_product_or_remote_edits": true,
+    "no_distinct_builds": true,
+    "no_historical_replay": true,
+    "historical_i4e_identity_claimed": false,
+    "full_qualification_claimed": false
+  },
+  "summary": {
+    "cells_total": 9,
+    "run_pass": 4,
+    "run_fail": 0,
+    "blocked_not_run": 5,
+    "executed_tests_passed": 11,
+    "executed_tests_failed": 0,
+    "executed_tests_skipped": 0,
+    "all_executed_ids_and_counts_match": true
+  },
+  "items": [
+    {
+      "id": "fetch-dedup",
+      "status": "RUN_PASS",
+      "test_file": "scripts/wp-l5-i4c-fetch-dedup.test.mjs",
+      "test_file_sha256": "dcf0022343663766c105305fb5046bbc56cd413271adbd9b3a3eb3d7c83ef765",
+      "cwd": "candidate",
+      "command": "node --import tsx --test --test-reporter=spec scripts/wp-l5-i4c-fetch-dedup.test.mjs",
+      "env": {
+        "TMPDIR": "<SCRATCH>/tmp",
+        "TMP": "<SCRATCH>/tmp",
+        "TEMP": "<SCRATCH>/tmp",
+        "NO_COLOR": "1",
+        "FORCE_COLOR": "0"
+      },
+      "inputs": "Exact candidate source plus private copied node_modules; no build input.",
+      "expected_test_ids": [
+        "C5: failed fetchWithDedup does not emit unhandledRejection",
+        "C5 negative: detached finally rejection can surface as unhandledRejection"
+      ],
+      "expected_test_count": 2,
+      "actual_test_ids": [
+        "C5: failed fetchWithDedup does not emit unhandledRejection",
+        "C5 negative: detached finally rejection can surface as unhandledRejection"
+      ],
+      "actual_test_count": 2,
+      "pass_count": 2,
+      "fail_count": 0,
+      "skipped_count": 0,
+      "todo_count": 0,
+      "exit_status": 0,
+      "output": "evidence/task-5-3-current-suites/logs/fetch-dedup.log",
+      "output_sha256": "fe792626d1f86caee86687aca7f7ac51720ee72bf464baf6ecfe866d2e198b3d",
+      "exit_file": "evidence/task-5-3-current-suites/exits/fetch-dedup.exit",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "ids_match": true
+    },
+    {
+      "id": "pagefind-loader",
+      "status": "RUN_PASS",
+      "test_file": "scripts/wp-l5-i4c-pagefind-loader.test.mjs",
+      "test_file_sha256": "ebdfc75dccb6b8050779368482fdb29577cebde5f107c1bc747dd910e4cdcead",
+      "cwd": "candidate",
+      "command": "node --import tsx --test --test-reporter=spec scripts/wp-l5-i4c-pagefind-loader.test.mjs",
+      "env": {
+        "TMPDIR": "<SCRATCH>/tmp",
+        "TMP": "<SCRATCH>/tmp",
+        "TEMP": "<SCRATCH>/tmp",
+        "NO_COLOR": "1",
+        "FORCE_COLOR": "0"
+      },
+      "inputs": "Exact candidate source plus private copied node_modules; no build input.",
+      "expected_test_ids": [
+        "C1 structural: uses navbar loader when __loadPagefind already exists",
+        "C1 structural: defines shared loader and deduplicates pending import",
+        "C1 negative: parallel slow imports without shared pending start twice"
+      ],
+      "expected_test_count": 3,
+      "actual_test_ids": [
+        "C1 structural: uses navbar loader when __loadPagefind already exists",
+        "C1 structural: defines shared loader and deduplicates pending import",
+        "C1 negative: parallel slow imports without shared pending start twice"
+      ],
+      "actual_test_count": 3,
+      "pass_count": 3,
+      "fail_count": 0,
+      "skipped_count": 0,
+      "todo_count": 0,
+      "exit_status": 0,
+      "output": "evidence/task-5-3-current-suites/logs/pagefind-loader.log",
+      "output_sha256": "02dc79402a998a3862fdbcd2a887235bab76a909489a1203b01a807f6796d66a",
+      "exit_file": "evidence/task-5-3-current-suites/exits/pagefind-loader.exit",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "ids_match": true
+    },
+    {
+      "id": "panzoom-listeners",
+      "status": "RUN_PASS",
+      "test_file": "scripts/wp-l5-i4c-panzoom-listeners.test.mjs",
+      "test_file_sha256": "34624e02b24bb9af67851a0bc474ee0c90b739818d9b869626dc06d46e6d1f3d",
+      "cwd": "candidate",
+      "command": "node --import tsx --test --test-reporter=spec scripts/wp-l5-i4c-panzoom-listeners.test.mjs",
+      "env": {
+        "TMPDIR": "<SCRATCH>/tmp",
+        "TMP": "<SCRATCH>/tmp",
+        "TEMP": "<SCRATCH>/tmp",
+        "NO_COLOR": "1",
+        "FORCE_COLOR": "0"
+      },
+      "inputs": "Exact candidate source plus private copied node_modules; no build input.",
+      "expected_test_ids": [
+        "C4: reinit leaves one dblclick listener effective",
+        "C4 negative: duplicate dblclick listeners cancel zoom (no abort)"
+      ],
+      "expected_test_count": 2,
+      "actual_test_ids": [
+        "C4: reinit leaves one dblclick listener effective",
+        "C4 negative: duplicate dblclick listeners cancel zoom (no abort)"
+      ],
+      "actual_test_count": 2,
+      "pass_count": 2,
+      "fail_count": 0,
+      "skipped_count": 0,
+      "todo_count": 0,
+      "exit_status": 0,
+      "output": "evidence/task-5-3-current-suites/logs/panzoom-listeners.log",
+      "output_sha256": "bf8775c3926023100c42cfa90154f19b81f65988b9c382cd99d45684dbeb6c49",
+      "exit_file": "evidence/task-5-3-current-suites/exits/panzoom-listeners.exit",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "ids_match": true
+    },
+    {
+      "id": "i4d-lqips",
+      "status": "RUN_PASS",
+      "test_file": "scripts/wp-l5-i4d-lqips.test.mjs",
+      "test_file_sha256": "cf5af7604acbafbdb307bd3f821f8f2d54d00ef15a417ec69a67699d11881c5f",
+      "cwd": "candidate",
+      "command": "node --import tsx --test --test-reporter=spec scripts/wp-l5-i4d-lqips.test.mjs",
+      "env": {
+        "TMPDIR": "<SCRATCH>/tmp",
+        "TMP": "<SCRATCH>/tmp",
+        "TEMP": "<SCRATCH>/tmp",
+        "NO_COLOR": "1",
+        "FORCE_COLOR": "0"
+      },
+      "inputs": "Exact candidate source plus private copied node_modules; temporary LQIP fixtures under isolated scratch; no Astro build input.",
+      "expected_test_ids": [
+        "D4 replacement: in-place image swap changes placeholder value",
+        "D4 removal: deleted image drops its key",
+        "D4 idempotence: consecutive runs over unchanged tree are byte-identical",
+        "D4 negative control: unstable generator output fails the idempotence predicate"
+      ],
+      "expected_test_count": 4,
+      "actual_test_ids": [
+        "D4 replacement: in-place image swap changes placeholder value",
+        "D4 removal: deleted image drops its key",
+        "D4 idempotence: consecutive runs over unchanged tree are byte-identical",
+        "D4 negative control: unstable generator output fails the idempotence predicate"
+      ],
+      "actual_test_count": 4,
+      "pass_count": 4,
+      "fail_count": 0,
+      "skipped_count": 0,
+      "todo_count": 0,
+      "exit_status": 0,
+      "output": "evidence/task-5-3-current-suites/logs/i4d-lqips.log",
+      "output_sha256": "9e40dea1e154ade1ec2d0bedc8a558c587be5f2f6ee1143cb6f93bbbc8e050e3",
+      "exit_file": "evidence/task-5-3-current-suites/exits/i4d-lqips.exit",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "ids_match": true
+    },
+    {
+      "id": "base-path",
+      "status": "BLOCKED_NOT_RUN",
+      "test_file": "scripts/base-path.test.mjs",
+      "test_file_sha256": "af26185f147efa0ee099d00a53711d4078ac4e63cb784683ca30119a07bfcabd",
+      "expected_test_ids": [
+        "url-utils: joinUrl, url(), external passthrough, canonical URLs, and isArticleDetailPage",
+        "site-root & run-pagefind helpers resolve base URLs and output roots cleanly",
+        "feed-utils retains sanitize-html (SD-02)",
+        "built artifacts under BASE_URL=/ allow /_astro/ and emit root-prefixed discovery/feed URLs",
+        "built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discovery/feed/sitemap URLs with /blog/"
+      ],
+      "expected_test_count": 5,
+      "expected_skip_count": 0,
+      "command": null,
+      "reason": "Full suite cannot consume an existing dist. runAstroBuild() creates fresh output directories and spawns pnpm exec astro build for BASE_URL=/ and BASE_URL=/blog/. Running it would create distinct builds and invoke pnpm, both outside this cell."
+    },
+    {
+      "id": "llms-exports",
+      "status": "BLOCKED_NOT_RUN",
+      "test_file": "scripts/llms-exports.test.mjs",
+      "test_file_sha256": "4b34937f297df0e219232735466100325e88107f103441f4a994dd942381acfc",
+      "expected_test_ids": [
+        "R7.1 all exports use the same post selection function",
+        "R7.6 npm pack contains root, locale and mirror routes",
+        "R7.1 packed schema rejects legacy private posts before publication",
+        "R7.2 hidden articles never enter either text export or any mirror, direct HTML remains",
+        "R7.3 single locale exports are byte-identical to populated root exports",
+        "R7.3 + R7.6 packed consumer splits llms.txt by language",
+        "R7.3 + R7.6 packed consumer splits llms-full.txt by language",
+        "R7.4 canonical HTML targets and exactly one base prefix at /",
+        "R7.4 canonical HTML targets and exactly one base prefix at /blog/",
+        "R7.4 negative control detects a doubled prefix",
+        "R7.5 consecutive builds emit the same complete set and bytes"
+      ],
+      "expected_test_count": 11,
+      "expected_skip_count": 0,
+      "command": null,
+      "reason": "Top-level setup always runs npm pack and a fresh starter Astro build for BASE_URL=/, followed by two additional BASE_URL=/blog/ builds. It accepts no existing tarball or dist input, so the full suite requires distinct builds."
+    },
+    {
+      "id": "i4d-bilibili-build",
+      "status": "BLOCKED_NOT_RUN",
+      "test_file": "tests/wp-l5-i4d-bilibili-build.test.mjs",
+      "test_file_sha256": "10724ab25a3e3b02797e0193a428a21de25ca8d2c28106c46d506e64aa8df524",
+      "expected_test_ids": [
+        "D3: fail-http renders error panel without statistics cards",
+        "D3: fail-code renders error panel without statistics cards",
+        "D3: malformed success on page 1 rejects",
+        "D3: malformed success on page 2 rejects",
+        "D3: all seven locales define error copy",
+        "D3: successful empty list keeps normal empty state without error panel"
+      ],
+      "expected_test_count": 6,
+      "expected_skip_count": 0,
+      "command": null,
+      "reason": "Full suite builds three distinct Bilibili fixtures (fail-http, fail-code, empty-ok) through Astro. It accepts no existing dist input. WP_L5_I4D_BASELINE must remain unset so the locale test is not designed-skipped."
+    },
+    {
+      "id": "i4d-email-mailto",
+      "status": "BLOCKED_NOT_RUN",
+      "test_file": "tests/wp-l5-i4d-email-mailto.test.mjs",
+      "test_file_sha256": "31ba34913164ced9eaa9e27b2e332707ad8e9820bb916da77d8ba45b776c2bb1",
+      "expected_test_ids": [
+        "D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT",
+        "D1: leading U+FEFF survives the mailto decoder",
+        "D1: ASCII remains intact and a wrong mailbox fails the equality predicate",
+        "D2 boundary: the plugin encodes and restores a raw UTF-8 href",
+        "D2 retained build: the generated mailto resolves to the original address"
+      ],
+      "expected_test_count": 5,
+      "expected_skip_count": 0,
+      "command": null,
+      "reason": "The retained-build test always creates a fresh mailto fixture and spawns Astro build. It accepts no existing dist input, so the full suite requires a distinct build."
+    },
+    {
+      "id": "ml1-packed-built-artifact",
+      "status": "BLOCKED_NOT_RUN",
+      "test_file": "scripts/wp-l5-ml1-built-artifact.test.mjs",
+      "test_file_sha256": "d3e9f7f542b8a345dcc42edf9fb30df28ea840342c8ab9562ee3864c08ae9426",
+      "expected_test_ids": [
+        "M1 default-locale and prefixed post paths",
+        "M3 locale home lists isolate posts",
+        "M4 alternates use locale-qualified hrefs on both variants",
+        "M5 locale feed entry URLs match HTML canonical",
+        "M6 sitemap lists both locale URLs with hreflang alternates",
+        "M7 non-default post absent from unprefixed route (negative)",
+        "M9 visibility cases per locale in packed dist"
+      ],
+      "expected_test_count": 7,
+      "expected_skip_count": 0,
+      "command": null,
+      "reason": "Suite requires ML1_PACKED_DIST or R8_PACKED_DIST containing the dedicated en/fr/ja packed fixture. All eight existing current-candidate dists lack fr/index.html and fr/posts/bonjour/index.html. Unset input would skip all seven tests; no compatible packed dist exists."
+    }
+  ]
+}

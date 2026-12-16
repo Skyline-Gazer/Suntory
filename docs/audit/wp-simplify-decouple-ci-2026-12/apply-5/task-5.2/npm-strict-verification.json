@@ -1,0 +1,349 @@
+{
+  "paths_relative_to": "s154-5-pack",
+  "generated_at_utc": "2026-12-16T08:01:14.281Z",
+  "candidate": {
+    "commit": "300b08f147da1848eef3e969a14713360a092f17",
+    "tree": "cbc117c6250d320cbdde3a002b1afd57be467c36"
+  },
+  "install": {
+    "command": "npm install --strict-peer-deps --registry=https://registry.npmjs.org/",
+    "exit_status": 0,
+    "log": "evidence/npm-strict/install.log",
+    "log_sha256": "d0fc167e59f58189f41b7878627e4c4c00bc6ac2b686946dd070e9b0e539cc6b",
+    "package_lock_sha256": "fbfd9964324ce19f099db62f1c80c772314e1e1a15030a5bb166a188b0ac73d3",
+    "installed_provenance": "evidence/npm-strict/installed-theme-provenance.json",
+    "installed_provenance_sha256": "d67d36d599144b0da00c9b92c0db6b3842b2e6021f830cd3b87eb9dc46a4a504",
+    "npm_ls_all_json": "evidence/npm-strict/npm-ls-all.json",
+    "npm_ls_all_sha256": "28df3638c91f2016589f292630f08c9668a6d8d283f5ef36820475137694b82c",
+    "named_dependency_summary": "evidence/npm-strict/named-dependency-summary.json",
+    "named_dependency_summary_sha256": "fdbbedfc0e5bb760f9848c3c91c62b17a064d811e39da3351ba5ee4e1f2a00b9",
+    "all_six_named_packages_have_extraneous_top_level_occurrence": true
+  },
+  "builds": [
+    {
+      "name": "en-default-root",
+      "default_locale": "en",
+      "base_url": "/",
+      "exit_status": 0,
+      "build_log": "evidence/npm-strict/builds/en-default-root/build.log",
+      "build_log_sha256": "08ff16ee27b3499b8de03414b951fae67e3e27c56a7d8db0c50f6eae71a9b34b",
+      "dist_path": "evidence/npm-strict/builds/en-default-root/dist",
+      "dist_file_count": 222,
+      "dist_aggregate_sha256": "20d0ccac43a2a0a3d9b458cb82f16e7cd1acb47bf1bbe7ad326a94453683f8b4",
+      "same_filename_distinct_sha256": true,
+      "no_base_segment_in_dist_paths": true,
+      "pages": [
+        {
+          "locale": "en",
+          "route": "/posts/en-bundle/",
+          "page_url": "https://example.test/posts/en-bundle/",
+          "html_path": "evidence/npm-strict/builds/en-default-root/dist/posts/en-bundle/index.html",
+          "html_sha256": "1aa7d2869ef30ab21deac0af5e9535bdd95e0754d410c6ad6f5bfbefc7e2a9c0",
+          "attachments": [
+            {
+              "label": "direct_same_filename",
+              "html_href": "photo.bin",
+              "page_url": "https://example.test/posts/en-bundle/",
+              "resolved_url": "https://example.test/posts/en-bundle/photo.bin",
+              "dist_relative_path": "posts/en-bundle/photo.bin",
+              "physical_path": "evidence/npm-strict/builds/en-default-root/dist/posts/en-bundle/photo.bin",
+              "bytes": 15,
+              "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            },
+            {
+              "label": "nested_relative_link",
+              "html_href": "nested/deep.bin",
+              "page_url": "https://example.test/posts/en-bundle/",
+              "resolved_url": "https://example.test/posts/en-bundle/nested/deep.bin",
+              "dist_relative_path": "posts/en-bundle/nested/deep.bin",
+              "physical_path": "evidence/npm-strict/builds/en-default-root/dist/posts/en-bundle/nested/deep.bin",
+              "bytes": 16,
+              "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            }
+          ]
+        },
+        {
+          "locale": "zh-cn",
+          "route": "/zh-cn/posts/zh-bundle/",
+          "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+          "html_path": "evidence/npm-strict/builds/en-default-root/dist/zh-cn/posts/zh-bundle/index.html",
+          "html_sha256": "7b832d866b17f56fc9a5f7db72b67fcd3d945823dcfb9c6e381f7a44ef7f4bbc",
+          "attachments": [
+            {
+              "label": "direct_same_filename",
+              "html_href": "photo.bin",
+              "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+              "resolved_url": "https://example.test/zh-cn/posts/zh-bundle/photo.bin",
+              "dist_relative_path": "zh-cn/posts/zh-bundle/photo.bin",
+              "physical_path": "evidence/npm-strict/builds/en-default-root/dist/zh-cn/posts/zh-bundle/photo.bin",
+              "bytes": 15,
+              "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            },
+            {
+              "label": "nested_relative_link",
+              "html_href": "nested/deep.bin",
+              "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+              "resolved_url": "https://example.test/zh-cn/posts/zh-bundle/nested/deep.bin",
+              "dist_relative_path": "zh-cn/posts/zh-bundle/nested/deep.bin",
+              "physical_path": "evidence/npm-strict/builds/en-default-root/dist/zh-cn/posts/zh-bundle/nested/deep.bin",
+              "bytes": 16,
+              "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "en-default-blog",
+      "default_locale": "en",
+      "base_url": "/blog/",
+      "exit_status": 0,
+      "build_log": "evidence/npm-strict/builds/en-default-blog/build.log",
+      "build_log_sha256": "e0d9e3b2e31a448f53a273416b09d9b7c3774060a5f2f7cde4c89c4714ae815a",
+      "dist_path": "evidence/npm-strict/builds/en-default-blog/dist",
+      "dist_file_count": 222,
+      "dist_aggregate_sha256": "f6dbd03a786c60a383df3de2c9d7801c034b981a7017827fde1a2bc47f41b00a",
+      "same_filename_distinct_sha256": true,
+      "no_base_segment_in_dist_paths": true,
+      "pages": [
+        {
+          "locale": "en",
+          "route": "/posts/en-bundle/",
+          "page_url": "https://example.test/blog/posts/en-bundle/",
+          "html_path": "evidence/npm-strict/builds/en-default-blog/dist/posts/en-bundle/index.html",
+          "html_sha256": "ab163e90c0b2a1540aee2fe027799442ca61f72b6a579833ceca6b1e7b6be540",
+          "attachments": [
+            {
+              "label": "direct_same_filename",
+              "html_href": "photo.bin",
+              "page_url": "https://example.test/blog/posts/en-bundle/",
+              "resolved_url": "https://example.test/blog/posts/en-bundle/photo.bin",
+              "dist_relative_path": "posts/en-bundle/photo.bin",
+              "physical_path": "evidence/npm-strict/builds/en-default-blog/dist/posts/en-bundle/photo.bin",
+              "bytes": 15,
+              "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            },
+            {
+              "label": "nested_relative_link",
+              "html_href": "nested/deep.bin",
+              "page_url": "https://example.test/blog/posts/en-bundle/",
+              "resolved_url": "https://example.test/blog/posts/en-bundle/nested/deep.bin",
+              "dist_relative_path": "posts/en-bundle/nested/deep.bin",
+              "physical_path": "evidence/npm-strict/builds/en-default-blog/dist/posts/en-bundle/nested/deep.bin",
+              "bytes": 16,
+              "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            }
+          ]
+        },
+        {
+          "locale": "zh-cn",
+          "route": "/zh-cn/posts/zh-bundle/",
+          "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+          "html_path": "evidence/npm-strict/builds/en-default-blog/dist/zh-cn/posts/zh-bundle/index.html",
+          "html_sha256": "244a1336973bd4f8167952b14336ccf4e35889f594f9cfdf6586c19b1137c2a9",
+          "attachments": [
+            {
+              "label": "direct_same_filename",
+              "html_href": "photo.bin",
+              "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+              "resolved_url": "https://example.test/blog/zh-cn/posts/zh-bundle/photo.bin",
+              "dist_relative_path": "zh-cn/posts/zh-bundle/photo.bin",
+              "physical_path": "evidence/npm-strict/builds/en-default-blog/dist/zh-cn/posts/zh-bundle/photo.bin",
+              "bytes": 15,
+              "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            },
+            {
+              "label": "nested_relative_link",
+              "html_href": "nested/deep.bin",
+              "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+              "resolved_url": "https://example.test/blog/zh-cn/posts/zh-bundle/nested/deep.bin",
+              "dist_relative_path": "zh-cn/posts/zh-bundle/nested/deep.bin",
+              "physical_path": "evidence/npm-strict/builds/en-default-blog/dist/zh-cn/posts/zh-bundle/nested/deep.bin",
+              "bytes": 16,
+              "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "zh-default-root",
+      "default_locale": "zh-cn",
+      "base_url": "/",
+      "exit_status": 0,
+      "build_log": "evidence/npm-strict/builds/zh-default-root/build.log",
+      "build_log_sha256": "82d8d861380bd80bfcc1054768250619d199d1d2117c1638fbed07f190b818ad",
+      "dist_path": "evidence/npm-strict/builds/zh-default-root/dist",
+      "dist_file_count": 222,
+      "dist_aggregate_sha256": "388d8bd2e59be2324138aa23362dd9e609cca350de48e325ad5d0a782a192a92",
+      "same_filename_distinct_sha256": true,
+      "no_base_segment_in_dist_paths": true,
+      "pages": [
+        {
+          "locale": "zh-cn",
+          "route": "/posts/zh-bundle/",
+          "page_url": "https://example.test/posts/zh-bundle/",
+          "html_path": "evidence/npm-strict/builds/zh-default-root/dist/posts/zh-bundle/index.html",
+          "html_sha256": "3a780524f9be0188b2101d47b182aa83810b72931ff298916eecfb7db1f1ae1b",
+          "attachments": [
+            {
+              "label": "direct_same_filename",
+              "html_href": "photo.bin",
+              "page_url": "https://example.test/posts/zh-bundle/",
+              "resolved_url": "https://example.test/posts/zh-bundle/photo.bin",
+              "dist_relative_path": "posts/zh-bundle/photo.bin",
+              "physical_path": "evidence/npm-strict/builds/zh-default-root/dist/posts/zh-bundle/photo.bin",
+              "bytes": 15,
+              "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            },
+            {
+              "label": "nested_relative_link",
+              "html_href": "nested/deep.bin",
+              "page_url": "https://example.test/posts/zh-bundle/",
+              "resolved_url": "https://example.test/posts/zh-bundle/nested/deep.bin",
+              "dist_relative_path": "posts/zh-bundle/nested/deep.bin",
+              "physical_path": "evidence/npm-strict/builds/zh-default-root/dist/posts/zh-bundle/nested/deep.bin",
+              "bytes": 16,
+              "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            }
+          ]
+        },
+        {
+          "locale": "en",
+          "route": "/en/posts/en-bundle/",
+          "page_url": "https://example.test/en/posts/en-bundle/",
+          "html_path": "evidence/npm-strict/builds/zh-default-root/dist/en/posts/en-bundle/index.html",
+          "html_sha256": "1729e3a7793eb0c92acb121af32aad17d2dfe46f3c4f6a0cba943fab50271852",
+          "attachments": [
+            {
+              "label": "direct_same_filename",
+              "html_href": "photo.bin",
+              "page_url": "https://example.test/en/posts/en-bundle/",
+              "resolved_url": "https://example.test/en/posts/en-bundle/photo.bin",
+              "dist_relative_path": "en/posts/en-bundle/photo.bin",
+              "physical_path": "evidence/npm-strict/builds/zh-default-root/dist/en/posts/en-bundle/photo.bin",
+              "bytes": 15,
+              "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            },
+            {
+              "label": "nested_relative_link",
+              "html_href": "nested/deep.bin",
+              "page_url": "https://example.test/en/posts/en-bundle/",
+              "resolved_url": "https://example.test/en/posts/en-bundle/nested/deep.bin",
+              "dist_relative_path": "en/posts/en-bundle/nested/deep.bin",
+              "physical_path": "evidence/npm-strict/builds/zh-default-root/dist/en/posts/en-bundle/nested/deep.bin",
+              "bytes": 16,
+              "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "zh-default-blog",
+      "default_locale": "zh-cn",
+      "base_url": "/blog/",
+      "exit_status": 0,
+      "build_log": "evidence/npm-strict/builds/zh-default-blog/build.log",
+      "build_log_sha256": "5d7285810f88ea9da32f07ce12aadbdc64350492c6e0a3a55db2f57acb1bec5c",
+      "dist_path": "evidence/npm-strict/builds/zh-default-blog/dist",
+      "dist_file_count": 222,
+      "dist_aggregate_sha256": "cc1d7c8f0c67bbaf6c77ee6e2485aa843996598a967ac1afb37c579c9ebc4913",
+      "same_filename_distinct_sha256": true,
+      "no_base_segment_in_dist_paths": true,
+      "pages": [
+        {
+          "locale": "zh-cn",
+          "route": "/posts/zh-bundle/",
+          "page_url": "https://example.test/blog/posts/zh-bundle/",
+          "html_path": "evidence/npm-strict/builds/zh-default-blog/dist/posts/zh-bundle/index.html",
+          "html_sha256": "0a5f36830087cb064bb565a6e9ae6dd9c346947de14339d0fe09b87e3a523639",
+          "attachments": [
+            {
+              "label": "direct_same_filename",
+              "html_href": "photo.bin",
+              "page_url": "https://example.test/blog/posts/zh-bundle/",
+              "resolved_url": "https://example.test/blog/posts/zh-bundle/photo.bin",
+              "dist_relative_path": "posts/zh-bundle/photo.bin",
+              "physical_path": "evidence/npm-strict/builds/zh-default-blog/dist/posts/zh-bundle/photo.bin",
+              "bytes": 15,
+              "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            },
+            {
+              "label": "nested_relative_link",
+              "html_href": "nested/deep.bin",
+              "page_url": "https://example.test/blog/posts/zh-bundle/",
+              "resolved_url": "https://example.test/blog/posts/zh-bundle/nested/deep.bin",
+              "dist_relative_path": "posts/zh-bundle/nested/deep.bin",
+              "physical_path": "evidence/npm-strict/builds/zh-default-blog/dist/posts/zh-bundle/nested/deep.bin",
+              "bytes": 16,
+              "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            }
+          ]
+        },
+        {
+          "locale": "en",
+          "route": "/en/posts/en-bundle/",
+          "page_url": "https://example.test/blog/en/posts/en-bundle/",
+          "html_path": "evidence/npm-strict/builds/zh-default-blog/dist/en/posts/en-bundle/index.html",
+          "html_sha256": "fc377741f01f298089298ce68bd8643262d68fee0dfa943058ae60269c5ee7e2",
+          "attachments": [
+            {
+              "label": "direct_same_filename",
+              "html_href": "photo.bin",
+              "page_url": "https://example.test/blog/en/posts/en-bundle/",
+              "resolved_url": "https://example.test/blog/en/posts/en-bundle/photo.bin",
+              "dist_relative_path": "en/posts/en-bundle/photo.bin",
+              "physical_path": "evidence/npm-strict/builds/zh-default-blog/dist/en/posts/en-bundle/photo.bin",
+              "bytes": 15,
+              "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            },
+            {
+              "label": "nested_relative_link",
+              "html_href": "nested/deep.bin",
+              "page_url": "https://example.test/blog/en/posts/en-bundle/",
+              "resolved_url": "https://example.test/blog/en/posts/en-bundle/nested/deep.bin",
+              "dist_relative_path": "en/posts/en-bundle/nested/deep.bin",
+              "physical_path": "evidence/npm-strict/builds/zh-default-blog/dist/en/posts/en-bundle/nested/deep.bin",
+              "bytes": 16,
+              "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+              "expected_bytes_match": true,
+              "no_base_segment_in_dist_path": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "all_checks_passed": true
+}

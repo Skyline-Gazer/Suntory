@@ -1,0 +1,1957 @@
+{
+  "schema": "s154-task42-qualifying-run-v2",
+  "candidate": {
+    "commit": "300b08f147da1848eef3e969a14713360a092f17",
+    "tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+    "buildLabel": "build-a"
+  },
+  "invocation": {
+    "mode": "qualifying",
+    "ci": true,
+    "workers": 1,
+    "retries": 0,
+    "reporter": "json",
+    "previewServers": 1,
+    "previewCommand": "pnpm preview --host 127.0.0.1 --port 4336",
+    "previewUrl": "http://127.0.0.1:4336",
+    "previewReuseExistingServer": false,
+    "previewStartCount": 1,
+    "allProjectsChannelChromium": true,
+    "allProjectsFailureScreenshot": true,
+    "allProjectsFailureTrace": true,
+    "nodeVersion": "v24.22.3",
+    "playwrightVersion": "1.65.2"
+  },
+  "rawArtifacts": {
+    "report": {
+      "alias": "raw/playwright.json",
+      "bytes": 100078,
+      "sha256": "2e2f158f3d7b658fa91b6f882b1f3c2ad74135e040365d318524bf19e0a0c20e"
+    },
+    "stdout": {
+      "alias": "raw/playwright.stdout",
+      "bytes": 195,
+      "sha256": "d6425a03187af98f7ceb2020a2892fbf0c5a75c915b895abc670e15c0836af2d"
+    },
+    "stderr": {
+      "alias": "raw/playwright.stderr",
+      "bytes": 1267,
+      "sha256": "4bf44387b8250d91daeb5277085bfc64c2d2a9f95a45f16f48b19cf96322d158"
+    },
+    "exitCode": {
+      "alias": "raw/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "value": 0
+    },
+    "lastRun": {
+      "alias": "raw/test-results/.last-run.json",
+      "bytes": 45,
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+      "status": "passed"
+    }
+  },
+  "stats": {
+    "startTime": "2026-12-16T08:35:03.640Z",
+    "durationMs": 142454.48500000002,
+    "expected": 71,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "errors": 0,
+    "exitCode": 0
+  },
+  "counters": {
+    "tests": 71,
+    "uniqueIds": 71,
+    "attempts": 71,
+    "retries": 0,
+    "passed": 71,
+    "failed": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "resultStatuses": {
+      "passed": 71
+    },
+    "projectCounts": {
+      "features": 37,
+      "wp-l5-i4a": 2,
+      "wp-l5-i4b": 21,
+      "r8": 5,
+      "i4c": 6
+    }
+  },
+  "idParity": {
+    "reviewedInventoryAlias": "evidence/inventory/qualifying.list",
+    "reviewedInventorySha256": "561e7a2e846a2b27a09e90c45b6f8bed7d63424c368b229b13f178110ce69000",
+    "runInventoryAlias": "evidence/inventory/qualifying-from-run.list",
+    "runInventorySha256": "561e7a2e846a2b27a09e90c45b6f8bed7d63424c368b229b13f178110ce69000",
+    "byteIdenticalToReviewed": true,
+    "archivedBrowserResultsAlias": "archive/browser-results.json",
+    "archivedBrowserResultsSha256": "2f2efd3e37e7ae4c2d9d69597abd11f6c1087b8df8c7ca8926e18b07c7e9fdd4",
+    "archivedBrowserCaseCount": 71,
+    "missingAgainstArchivedBrowserResults": 0,
+    "extraAgainstArchivedBrowserResults": 0,
+    "orderMatchesArchivedBrowserResults": true
+  },
+  "projectConfigs": [
+    {
+      "name": "features",
+      "retries": 0,
+      "timeout": 60000,
+      "repeatEach": 1
+    },
+    {
+      "name": "wp-l5-i4a",
+      "retries": 0,
+      "timeout": 60000,
+      "repeatEach": 1
+    },
+    {
+      "name": "wp-l5-i4b",
+      "retries": 0,
+      "timeout": 60000,
+      "repeatEach": 1
+    },
+    {
+      "name": "r8",
+      "retries": 0,
+      "timeout": 60000,
+      "repeatEach": 1
+    },
+    {
+      "name": "i4c",
+      "retries": 0,
+      "timeout": 60000,
+      "repeatEach": 1
+    }
+  ],
+  "r12": {
+    "specAlias": "evidence/candidate/NoindexAmendmentConformance.spec.ts",
+    "specSha256": "faf4c7762c0d56a1f28093a0d5de912644cd4b480cd83db16fa22fff7f61e5fe",
+    "specTestCount": 6,
+    "runTestCount": 6,
+    "outcomes": [
+      {
+        "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:96:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 3: noindex retained on on-site listings (positive + negative controls)",
+        "project": "features",
+        "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+        "line": 96,
+        "column": 2,
+        "suitePath": [
+          "WP-L5-R12 noindex amendment (outcomes 3–6)"
+        ],
+        "title": "outcome 3: noindex retained on on-site listings (positive + negative controls)",
+        "expectedStatus": "passed",
+        "status": "expected",
+        "attempts": 1,
+        "retry": 0,
+        "durationMs": 3220,
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3220
+          }
+        ]
+      },
+      {
+        "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:141:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 4: exports exclude noindex; control present on each surface (negative controls)",
+        "project": "features",
+        "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+        "line": 141,
+        "column": 2,
+        "suitePath": [
+          "WP-L5-R12 noindex amendment (outcomes 3–6)"
+        ],
+        "title": "outcome 4: exports exclude noindex; control present on each surface (negative controls)",
+        "expectedStatus": "passed",
+        "status": "expected",
+        "attempts": 1,
+        "retry": 0,
+        "durationMs": 63,
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 63
+          }
+        ]
+      },
+      {
+        "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:165:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 5: robots noindex metadata on noindex page",
+        "project": "features",
+        "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+        "line": 165,
+        "column": 2,
+        "suitePath": [
+          "WP-L5-R12 noindex amendment (outcomes 3–6)"
+        ],
+        "title": "outcome 5: robots noindex metadata on noindex page",
+        "expectedStatus": "passed",
+        "status": "expected",
+        "attempts": 1,
+        "retry": 0,
+        "durationMs": 779,
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 779
+          }
+        ]
+      },
+      {
+        "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:175:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 6a: draft+noindex — no route, listing, or export",
+        "project": "features",
+        "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+        "line": 175,
+        "column": 2,
+        "suitePath": [
+          "WP-L5-R12 noindex amendment (outcomes 3–6)"
+        ],
+        "title": "outcome 6a: draft+noindex — no route, listing, or export",
+        "expectedStatus": "passed",
+        "status": "expected",
+        "attempts": 1,
+        "retry": 0,
+        "durationMs": 91,
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 91
+          }
+        ]
+      },
+      {
+        "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:191:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 6b: unlisted+noindex — route, robots, absent listings/exports; control on exports",
+        "project": "features",
+        "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+        "line": 191,
+        "column": 2,
+        "suitePath": [
+          "WP-L5-R12 noindex amendment (outcomes 3–6)"
+        ],
+        "title": "outcome 6b: unlisted+noindex — route, robots, absent listings/exports; control on exports",
+        "expectedStatus": "passed",
+        "status": "expected",
+        "attempts": 1,
+        "retry": 0,
+        "durationMs": 1900,
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1900
+          }
+        ]
+      },
+      {
+        "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:218:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 4 supplement: Pagefind excludes noindex; control indexed",
+        "project": "features",
+        "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+        "line": 218,
+        "column": 2,
+        "suitePath": [
+          "WP-L5-R12 noindex amendment (outcomes 3–6)"
+        ],
+        "title": "outcome 4 supplement: Pagefind excludes noindex; control indexed",
+        "expectedStatus": "passed",
+        "status": "expected",
+        "attempts": 1,
+        "retry": 0,
+        "durationMs": 7,
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 7
+          }
+        ]
+      }
+    ],
+    "controls": {
+      "alias": "evidence/r12-controls.json",
+      "sha256": "17c0e4ca75e40ff6ba88cf9cb1e671f859d235d46f37e08f6b207dffff810e77",
+      "passed": true,
+      "onSiteListings": {
+        "passed": true,
+        "cases": 3,
+        "allNoindexAndControl": true
+      },
+      "taxonomyIndexes": {
+        "passed": true,
+        "categories": {
+          "fixture_category_present": true,
+          "fixture_tag_present": true,
+          "control_category_present": true
+        },
+        "tags": {
+          "fixture_tag_present": true,
+          "control_category_present": true
+        }
+      },
+      "pagination": {
+        "passed": true,
+        "numberedPages": 1,
+        "liveNumberedPages": 1,
+        "paginationControlPresent": true,
+        "paginationNoindexPresent": true,
+        "cases": [
+          {
+            "file": "dist/2/index.html",
+            "bytes": 210811,
+            "control_present": false,
+            "noindex_present": false
+          }
+        ],
+        "scopeNote": "The dist-level aggregate includes homepage plus numbered pages; the R12 browser spec separately asserts an eligible actual post card on the numbered page."
+      },
+      "exportsAndSitemap": {
+        "passed": true,
+        "exportSurfaces": 9,
+        "exportControlPresent": true,
+        "exportNoindexAbsent": true,
+        "sitemapControlPresent": true,
+        "sitemapNoindexAbsent": true
+      },
+      "markdownMirrors": {
+        "passed": true,
+        "noindex_mirror_absent": true,
+        "control_mirror_present": true
+      },
+      "pagefind": {
+        "passed": true,
+        "control_indexed": true,
+        "noindex_absent": true
+      },
+      "robotsAndCoexistence": {
+        "passed": true,
+        "noindex_robots_metadata": true,
+        "draft_route_absent": true,
+        "draft_dist_occurrences": 0,
+        "unlisted_route_present": true
+      }
+    },
+    "controlsComparisonAlias": "evidence/r12-controls-comparison.json"
+  },
+  "tests": [
+    {
+      "id": "[features] › src/components/features/Accessibility.spec.ts:86:2 › accessibility baseline › desktop landmarks, headings, accessible names, and light/dark contrast",
+      "project": "features",
+      "file": "src/components/features/Accessibility.spec.ts",
+      "line": 86,
+      "column": 2,
+      "suitePath": [
+        "accessibility baseline"
+      ],
+      "title": "desktop landmarks, headings, accessible names, and light/dark contrast",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 3764,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3764
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/Accessibility.spec.ts:138:2 › accessibility baseline › RH-28: skip-to-main link is the first Tab stop and jumps to <main>",
+      "project": "features",
+      "file": "src/components/features/Accessibility.spec.ts",
+      "line": 138,
+      "column": 2,
+      "suitePath": [
+        "accessibility baseline"
+      ],
+      "title": "RH-28: skip-to-main link is the first Tab stop and jumps to <main>",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2488,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2488
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/Accessibility.spec.ts:185:2 › accessibility baseline › keyboard Tab navigation moves focus across navbar controls without trapping",
+      "project": "features",
+      "file": "src/components/features/Accessibility.spec.ts",
+      "line": 185,
+      "column": 2,
+      "suitePath": [
+        "accessibility baseline"
+      ],
+      "title": "keyboard Tab navigation moves focus across navbar controls without trapping",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2446,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2446
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/Accessibility.spec.ts:227:2 › accessibility baseline › mobile 390x844 viewport avoids horizontal overflow and exposes accessible menu toggle",
+      "project": "features",
+      "file": "src/components/features/Accessibility.spec.ts",
+      "line": 227,
+      "column": 2,
+      "suitePath": [
+        "accessibility baseline"
+      ],
+      "title": "mobile 390x844 viewport avoids horizontal overflow and exposes accessible menu toggle",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1590,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1590
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/Accessibility.spec.ts:258:2 › accessibility baseline › prefers-reduced-motion media mode keeps content readable and settled",
+      "project": "features",
+      "file": "src/components/features/Accessibility.spec.ts",
+      "line": 258,
+      "column": 2,
+      "suitePath": [
+        "accessibility baseline"
+      ],
+      "title": "prefers-reduced-motion media mode keeps content readable and settled",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1809,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1809
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CodeGroupManager.spec.ts:5:1 › compact tabs maintain one keyboard stop and hide only inactive panels",
+      "project": "features",
+      "file": "src/components/features/CodeGroupManager.spec.ts",
+      "line": 5,
+      "column": 1,
+      "suitePath": [],
+      "title": "compact tabs maintain one keyboard stop and hide only inactive panels",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2603,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2603
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CodeGroupManager.spec.ts:28:1 › rich tabs keep explanatory text and highlighted code in the same panel",
+      "project": "features",
+      "file": "src/components/features/CodeGroupManager.spec.ts",
+      "line": 28,
+      "column": 1,
+      "suitePath": [],
+      "title": "rich tabs keep explanatory text and highlighted code in the same panel",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2275,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2275
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CodeGroupManager.spec.ts:50:1 › fence labels resolve emoji and npm2yarn generates four highlighted commands",
+      "project": "features",
+      "file": "src/components/features/CodeGroupManager.spec.ts",
+      "line": 50,
+      "column": 1,
+      "suitePath": [],
+      "title": "fence labels resolve emoji and npm2yarn generates four highlighted commands",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2343,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2343
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CodeGroupManager.spec.ts:80:1 › sync and local persistence survive reload and in-app navigation",
+      "project": "features",
+      "file": "src/components/features/CodeGroupManager.spec.ts",
+      "line": 80,
+      "column": 1,
+      "suitePath": [],
+      "title": "sync and local persistence survive reload and in-app navigation",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 7471,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7471
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CodeGroupManager.spec.ts:136:1 › vertical tabs fit narrow screens and keep vertical keyboard navigation",
+      "project": "features",
+      "file": "src/components/features/CodeGroupManager.spec.ts",
+      "line": 136,
+      "column": 1,
+      "suitePath": [],
+      "title": "vertical tabs fit narrow screens and keep vertical keyboard navigation",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2514,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2514
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CodeGroupManager.spec.ts:157:1 › all code panels remain readable without JavaScript and in print",
+      "project": "features",
+      "file": "src/components/features/CodeGroupManager.spec.ts",
+      "line": 157,
+      "column": 1,
+      "suitePath": [],
+      "title": "all code panels remain readable without JavaScript and in print",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 5534,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5534
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CodeGroupManager.spec.ts:177:1 › tabs follow Firefly's theme hue in light and dark mode",
+      "project": "features",
+      "file": "src/components/features/CodeGroupManager.spec.ts",
+      "line": 177,
+      "column": 1,
+      "suitePath": [],
+      "title": "tabs follow Firefly's theme hue in light and dark mode",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 3457,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3457
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CodeGroupManager.spec.ts:215:1 › horizontal arrow navigation follows RTL direction",
+      "project": "features",
+      "file": "src/components/features/CodeGroupManager.spec.ts",
+      "line": 215,
+      "column": 1,
+      "suitePath": [],
+      "title": "horizontal arrow navigation follows RTL direction",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2889,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2889
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CoreJourneys.spec.ts:5:2 › core reader journeys › fails when the required archive navigation link is removed",
+      "project": "features",
+      "file": "src/components/features/CoreJourneys.spec.ts",
+      "line": 5,
+      "column": 2,
+      "suitePath": [
+        "core reader journeys"
+      ],
+      "title": "fails when the required archive navigation link is removed",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 972,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 972
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CoreJourneys.spec.ts:18:2 › core reader journeys › home pagination and post -> archive -> tags -> categories -> about navigation",
+      "project": "features",
+      "file": "src/components/features/CoreJourneys.spec.ts",
+      "line": 18,
+      "column": 2,
+      "suitePath": [
+        "core reader journeys"
+      ],
+      "title": "home pagination and post -> archive -> tags -> categories -> about navigation",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 9362,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9362
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CoreJourneys.spec.ts:70:2 › core reader journeys › missing route returns 404 and offers a real home link",
+      "project": "features",
+      "file": "src/components/features/CoreJourneys.spec.ts",
+      "line": 70,
+      "column": 2,
+      "suitePath": [
+        "core reader journeys"
+      ],
+      "title": "missing route returns 404 and offers a real home link",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1843,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1843
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CoreJourneys.spec.ts:78:2 › core reader journeys › theme toggle switches light and dark modes and persists across navigation and reload",
+      "project": "features",
+      "file": "src/components/features/CoreJourneys.spec.ts",
+      "line": 78,
+      "column": 2,
+      "suitePath": [
+        "core reader journeys"
+      ],
+      "title": "theme toggle switches light and dark modes and persists across navigation and reload",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 4598,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4598
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/CoreJourneys.spec.ts:134:2 › core reader journeys › production Pagefind search returns real indexed hits with zero mocked results",
+      "project": "features",
+      "file": "src/components/features/CoreJourneys.spec.ts",
+      "line": 134,
+      "column": 2,
+      "suitePath": [
+        "core reader journeys"
+      ],
+      "title": "production Pagefind search returns real indexed hits with zero mocked results",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2023,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2023
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/DisabledBurden.spec.ts:36:2 › baseline disabled-burden contract (F-44 & F-71) › baseline build emits zero third-party comment or analytics requests across core routes",
+      "project": "features",
+      "file": "src/components/features/DisabledBurden.spec.ts",
+      "line": 36,
+      "column": 2,
+      "suitePath": [
+        "baseline disabled-burden contract (F-44 & F-71)"
+      ],
+      "title": "baseline build emits zero third-party comment or analytics requests across core routes",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 6130,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6130
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/DisabledBurden.spec.ts:79:2 › baseline disabled-burden contract (F-44 & F-71) › negative detector catches injected third-party analytics and comment requests",
+      "project": "features",
+      "file": "src/components/features/DisabledBurden.spec.ts",
+      "line": 79,
+      "column": 2,
+      "suitePath": [
+        "baseline disabled-burden contract (F-44 & F-71)"
+      ],
+      "title": "negative detector catches injected third-party analytics and comment requests",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1754,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1754
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/DisabledBurden.spec.ts:117:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › post-trim default build carries zero decorative feature output",
+      "project": "features",
+      "file": "src/components/features/DisabledBurden.spec.ts",
+      "line": 117,
+      "column": 2,
+      "suitePath": [
+        "full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09)"
+      ],
+      "title": "post-trim default build carries zero decorative feature output",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 4899,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4899
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/DisabledBurden.spec.ts:175:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › scrubbed demo credentials never appear in served pages (SEC-R11-08d)",
+      "project": "features",
+      "file": "src/components/features/DisabledBurden.spec.ts",
+      "line": 175,
+      "column": 2,
+      "suitePath": [
+        "full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09)"
+      ],
+      "title": "scrubbed demo credentials never appear in served pages (SEC-R11-08d)",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2518,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2518
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/DisabledBurden.spec.ts:186:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › zero localStorage panel writes on load",
+      "project": "features",
+      "file": "src/components/features/DisabledBurden.spec.ts",
+      "line": 186,
+      "column": 2,
+      "suitePath": [
+        "full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09)"
+      ],
+      "title": "zero localStorage panel writes on load",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1534,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1534
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /booknav/ is not emitted (true 404)",
+      "project": "features",
+      "file": "src/components/features/DisabledBurden.spec.ts",
+      "line": 202,
+      "column": 3,
+      "suitePath": [
+        "disabled optional routes return true 404 (F-52/F-55/F-59)"
+      ],
+      "title": "disabled route /booknav/ is not emitted (true 404)",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 814,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 814
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /sponsor/ is not emitted (true 404)",
+      "project": "features",
+      "file": "src/components/features/DisabledBurden.spec.ts",
+      "line": 202,
+      "column": 3,
+      "suitePath": [
+        "disabled optional routes return true 404 (F-52/F-55/F-59)"
+      ],
+      "title": "disabled route /sponsor/ is not emitted (true 404)",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 624,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 624
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /vndb/ is not emitted (true 404)",
+      "project": "features",
+      "file": "src/components/features/DisabledBurden.spec.ts",
+      "line": 202,
+      "column": 3,
+      "suitePath": [
+        "disabled optional routes return true 404 (F-52/F-55/F-59)"
+      ],
+      "title": "disabled route /vndb/ is not emitted (true 404)",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 570,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 570
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:96:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 3: noindex retained on on-site listings (positive + negative controls)",
+      "project": "features",
+      "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+      "line": 96,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-R12 noindex amendment (outcomes 3–6)"
+      ],
+      "title": "outcome 3: noindex retained on on-site listings (positive + negative controls)",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 3220,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3220
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:141:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 4: exports exclude noindex; control present on each surface (negative controls)",
+      "project": "features",
+      "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+      "line": 141,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-R12 noindex amendment (outcomes 3–6)"
+      ],
+      "title": "outcome 4: exports exclude noindex; control present on each surface (negative controls)",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 63,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 63
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:165:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 5: robots noindex metadata on noindex page",
+      "project": "features",
+      "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+      "line": 165,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-R12 noindex amendment (outcomes 3–6)"
+      ],
+      "title": "outcome 5: robots noindex metadata on noindex page",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 779,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 779
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:175:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 6a: draft+noindex — no route, listing, or export",
+      "project": "features",
+      "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+      "line": 175,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-R12 noindex amendment (outcomes 3–6)"
+      ],
+      "title": "outcome 6a: draft+noindex — no route, listing, or export",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 91,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 91
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:191:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 6b: unlisted+noindex — route, robots, absent listings/exports; control on exports",
+      "project": "features",
+      "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+      "line": 191,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-R12 noindex amendment (outcomes 3–6)"
+      ],
+      "title": "outcome 6b: unlisted+noindex — route, robots, absent listings/exports; control on exports",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1900,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1900
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/NoindexAmendmentConformance.spec.ts:218:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 4 supplement: Pagefind excludes noindex; control indexed",
+      "project": "features",
+      "file": "src/components/features/NoindexAmendmentConformance.spec.ts",
+      "line": 218,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-R12 noindex amendment (outcomes 3–6)"
+      ],
+      "title": "outcome 4 supplement: Pagefind excludes noindex; control indexed",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 7,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/PublicationSurfaces.spec.ts:65:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › draft fixture emits zero built routes, feeds, llms, allPostMeta, sitemap, OG, Pagefind",
+      "project": "features",
+      "file": "src/components/features/PublicationSurfaces.spec.ts",
+      "line": 65,
+      "column": 2,
+      "suitePath": [
+        "canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)"
+      ],
+      "title": "draft fixture emits zero built routes, feeds, llms, allPostMeta, sitemap, OG, Pagefind",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 16,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 16
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/PublicationSurfaces.spec.ts:93:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › noindex fixture renders with robots meta but is absent from sitemap/RSS/Atom/llms/allPostMeta/Pagefind",
+      "project": "features",
+      "file": "src/components/features/PublicationSurfaces.spec.ts",
+      "line": 93,
+      "column": 2,
+      "suitePath": [
+        "canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)"
+      ],
+      "title": "noindex fixture renders with robots meta but is absent from sitemap/RSS/Atom/llms/allPostMeta/Pagefind",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 817,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 817
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/PublicationSurfaces.spec.ts:124:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › unlisted fixture renders HTTP 200 at direct URL with zero entries in listings/feeds/indexes",
+      "project": "features",
+      "file": "src/components/features/PublicationSurfaces.spec.ts",
+      "line": 124,
+      "column": 2,
+      "suitePath": [
+        "canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)"
+      ],
+      "title": "unlisted fixture renders HTTP 200 at direct URL with zero entries in listings/feeds/indexes",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2278,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2278
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/PublicationSurfaces.spec.ts:172:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › legacy encrypted-demo route returns 404 (negative control)",
+      "project": "features",
+      "file": "src/components/features/PublicationSurfaces.spec.ts",
+      "line": 172,
+      "column": 2,
+      "suitePath": [
+        "canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)"
+      ],
+      "title": "legacy encrypted-demo route returns 404 (negative control)",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 35,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 35
+        }
+      ]
+    },
+    {
+      "id": "[features] › src/components/features/PublicationSurfaces.spec.ts:182:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › public control post keeps full entries on every surface (negative control)",
+      "project": "features",
+      "file": "src/components/features/PublicationSurfaces.spec.ts",
+      "line": 182,
+      "column": 2,
+      "suitePath": [
+        "canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10)"
+      ],
+      "title": "public control post keeps full entries on every surface (negative control)",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2058,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2058
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4a] › tests/wp-l5-i4a-category-query.spec.ts:4:2 › WP-L5-I4A A6 category query highlighting › ?category= highlights a real category pill (not a special pill)",
+      "project": "wp-l5-i4a",
+      "file": "tests/wp-l5-i4a-category-query.spec.ts",
+      "line": 4,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4A A6 category query highlighting"
+      ],
+      "title": "?category= highlights a real category pill (not a special pill)",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1155,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1155
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4a] › tests/wp-l5-i4a-category-query.spec.ts:17:2 › WP-L5-I4A A6 category query highlighting › A6 negative control: unrelated category query does not highlight fixtures",
+      "project": "wp-l5-i4a",
+      "file": "tests/wp-l5-i4a-category-query.spec.ts",
+      "line": 17,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4A A6 category query highlighting"
+      ],
+      "title": "A6 negative control: unrelated category query does not highlight fixtures",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1051,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1051
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:6:2 › WP-L5-I4B nav accessibility and colors › F3 closed dropdown menu is invisible and items not tab-reachable",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 6,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F3 closed dropdown menu is invisible and items not tab-reachable",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1392,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1392
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:30:2 › WP-L5-I4B nav accessibility and colors › F3 after keyboard open, menu items are tab reachable",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 30,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F3 after keyboard open, menu items are tab reachable",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1430,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1430
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:52:2 › WP-L5-I4B nav accessibility and colors › F4 tab past last item closes dropdown; tab between items keeps it open",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 52,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F4 tab past last item closes dropdown; tab between items keeps it open",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1291,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1291
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:75:2 › WP-L5-I4B nav accessibility and colors › F4 negative control: tab between items keeps aria-expanded true",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 75,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F4 negative control: tab between items keeps aria-expanded true",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1015,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1015
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:90:2 › WP-L5-I4B nav accessibility and colors › F6 retained keyboard: Escape closes and returns focus to trigger",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 90,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F6 retained keyboard: Escape closes and returns focus to trigger",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1037,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1037
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:107:2 › WP-L5-I4B nav accessibility and colors › F6 ArrowDown opens and cycles dropdown items",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 107,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F6 ArrowDown opens and cycles dropdown items",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1083,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1083
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:124:2 › WP-L5-I4B nav accessibility and colors › F6 retained keyboard: Space toggles dropdown open and closed",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 124,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F6 retained keyboard: Space toggles dropdown open and closed",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 832,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 832
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:140:2 › WP-L5-I4B nav accessibility and colors › F6 negative control: Space does not toggle when trigger is not focused",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 140,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F6 negative control: Space does not toggle when trigger is not focused",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 999,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 999
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:154:2 › WP-L5-I4B nav accessibility and colors › F6 ArrowUp from first item wraps to last item",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 154,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F6 ArrowUp from first item wraps to last item",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1005,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1005
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:172:2 › WP-L5-I4B nav accessibility and colors › F6 negative control: ArrowUp from second item focuses first",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 172,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F6 negative control: ArrowUp from second item focuses first",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1310,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1310
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:192:2 › WP-L5-I4B nav accessibility and colors › F6 click outside closes dropdown",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 192,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F6 click outside closes dropdown",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1272,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1272
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:206:2 › WP-L5-I4B nav accessibility and colors › F6 negative control: click on open trigger does not close dropdown",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 206,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "F6 negative control: click on open trigger does not close dropdown",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1109,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1109
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .btn-plain light and dark",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 267,
+      "column": 3,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "H2 computed color .btn-plain light and dark",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 968,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 968
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .btn-regular light and dark",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 267,
+      "column": 3,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "H2 computed color .btn-regular light and dark",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1008,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1008
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .dropdown-item light and dark",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 267,
+      "column": 3,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "H2 computed color .dropdown-item light and dark",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1057,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1057
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .text-90 light and dark",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 267,
+      "column": 3,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "H2 computed color .text-90 light and dark",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 943,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 943
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .text-75 light and dark",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 267,
+      "column": 3,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "H2 computed color .text-75 light and dark",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1027,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1027
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .text-50 light and dark",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 267,
+      "column": 3,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "H2 computed color .text-50 light and dark",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 962,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 962
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .text-30 light and dark",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 267,
+      "column": 3,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "H2 computed color .text-30 light and dark",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1016,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1016
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .text-25 light and dark",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 267,
+      "column": 3,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "H2 computed color .text-25 light and dark",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 964,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 964
+        }
+      ]
+    },
+    {
+      "id": "[wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:296:2 › WP-L5-I4B nav accessibility and colors › H2 negative control: text-25 does not match text-90 alpha in dark",
+      "project": "wp-l5-i4b",
+      "file": "tests/wp-l5-i4b-nav-a11y.spec.ts",
+      "line": 296,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4B nav accessibility and colors"
+      ],
+      "title": "H2 negative control: text-25 does not match text-90 alpha in dark",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1148,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1148
+        }
+      ]
+    },
+    {
+      "id": "[r8] › tests/R8.spec.ts:5:2 › R8.7 draft and unlisted stay off /",
+      "project": "r8",
+      "file": "tests/R8.spec.ts",
+      "line": 5,
+      "column": 2,
+      "suitePath": [],
+      "title": "R8.7 draft and unlisted stay off /",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1519,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1519
+        }
+      ]
+    },
+    {
+      "id": "[r8] › tests/R8.spec.ts:5:2 › R8.7 draft and unlisted stay off /2/",
+      "project": "r8",
+      "file": "tests/R8.spec.ts",
+      "line": 5,
+      "column": 2,
+      "suitePath": [],
+      "title": "R8.7 draft and unlisted stay off /2/",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1033,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1033
+        }
+      ]
+    },
+    {
+      "id": "[r8] › tests/R8.spec.ts:5:2 › R8.7 draft and unlisted stay off /archive/",
+      "project": "r8",
+      "file": "tests/R8.spec.ts",
+      "line": 5,
+      "column": 2,
+      "suitePath": [],
+      "title": "R8.7 draft and unlisted stay off /archive/",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 857,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 857
+        }
+      ]
+    },
+    {
+      "id": "[r8] › tests/R8.spec.ts:5:2 › R8.7 draft and unlisted stay off /categories/",
+      "project": "r8",
+      "file": "tests/R8.spec.ts",
+      "line": 5,
+      "column": 2,
+      "suitePath": [],
+      "title": "R8.7 draft and unlisted stay off /categories/",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 834,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 834
+        }
+      ]
+    },
+    {
+      "id": "[r8] › tests/R8.spec.ts:5:2 › R8.7 draft and unlisted stay off /tags/",
+      "project": "r8",
+      "file": "tests/R8.spec.ts",
+      "line": 5,
+      "column": 2,
+      "suitePath": [],
+      "title": "R8.7 draft and unlisted stay off /tags/",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 968,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 968
+        }
+      ]
+    },
+    {
+      "id": "[i4c] › tests/wp-l5-i4c-pagefind.spec.ts:16:2 › WP-L5-I4C pagefind lifecycle › C1: /search loads pagefind.js at most once",
+      "project": "i4c",
+      "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+      "line": 16,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4C pagefind lifecycle"
+      ],
+      "title": "C1: /search loads pagefind.js at most once",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1059,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1059
+        }
+      ]
+    },
+    {
+      "id": "[i4c] › tests/wp-l5-i4c-pagefind.spec.ts:36:2 › WP-L5-I4C pagefind lifecycle › C1 negative: without shared loader two imports would be observable",
+      "project": "i4c",
+      "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+      "line": 36,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4C pagefind lifecycle"
+      ],
+      "title": "C1 negative: without shared loader two imports would be observable",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 980,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 980
+        }
+      ]
+    },
+    {
+      "id": "[i4c] › tests/wp-l5-i4c-pagefind.spec.ts:53:2 › WP-L5-I4C pagefind lifecycle › C2: document pagefindready makes search usable; window dispatch does not",
+      "project": "i4c",
+      "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+      "line": 53,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4C pagefind lifecycle"
+      ],
+      "title": "C2: document pagefindready makes search usable; window dispatch does not",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 940,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 940
+        }
+      ]
+    },
+    {
+      "id": "[i4c] › tests/wp-l5-i4c-pagefind.spec.ts:71:2 › WP-L5-I4C pagefind lifecycle › C2 negative: document-dispatched pagefindready is observable on document",
+      "project": "i4c",
+      "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+      "line": 71,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4C pagefind lifecycle"
+      ],
+      "title": "C2 negative: document-dispatched pagefindready is observable on document",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 671,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 671
+        }
+      ]
+    },
+    {
+      "id": "[i4c] › tests/wp-l5-i4c-pagefind.spec.ts:90:2 › WP-L5-I4C pagefind lifecycle › C3: failed pagefind probe ends loading with error or empty state",
+      "project": "i4c",
+      "file": "tests/wp-l5-i4c-pagefind.spec.ts",
+      "line": 90,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4C pagefind lifecycle"
+      ],
+      "title": "C3: failed pagefind probe ends loading with error or empty state",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 2021,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2021
+        }
+      ]
+    },
+    {
+      "id": "[i4c] › tests/wp-l5-i4c-panzoom.spec.ts:4:2 › WP-L5-I4C panzoom reinit › C4: even reinits keep double-click zoom to a single step",
+      "project": "i4c",
+      "file": "tests/wp-l5-i4c-panzoom.spec.ts",
+      "line": 4,
+      "column": 2,
+      "suitePath": [
+        "WP-L5-I4C panzoom reinit"
+      ],
+      "title": "C4: even reinits keep double-click zoom to a single step",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "attempts": 1,
+      "retry": 0,
+      "durationMs": 1510,
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1510
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "rawTestResults": {
+    "entries": [
+      ".last-run.json"
+    ],
+    "status": "passed",
+    "failedTests": []
+  }
+}

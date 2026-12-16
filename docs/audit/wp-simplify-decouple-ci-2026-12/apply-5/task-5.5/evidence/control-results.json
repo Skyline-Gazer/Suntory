@@ -1,0 +1,141 @@
+{
+  "schema": "suntory-s154-task55-control-results-v1",
+  "candidate": {
+    "commit": "300b08f147da1848eef3e969a14713360a092f17",
+    "tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+    "archive_sha256": "98cd68cd9ab1bbe6dd6ba64e12ab1bf205b317f861346e30d9f94fabc85f942d",
+    "isolated_git_fixture_commit": "b41421b4958d4d8423d1096c9ff272eff84bd996",
+    "isolated_git_fixture_tree": "cbc117c6250d320cbdde3a002b1afd57be467c36"
+  },
+  "captured_output": {
+    "path": "$HOME/workspace/tmp/s154-5-budget/build-b/dist",
+    "candidate_commit": "300b08f147da1848eef3e969a14713360a092f17",
+    "candidate_tree": "cbc117c6250d320cbdde3a002b1afd57be467c36"
+  },
+  "negative_controls": {
+    "wall_clock_drift": {
+      "log": "logs/neg-clock-r8.log",
+      "exit_status": 1,
+      "tests": 6,
+      "pass": 5,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "intended_assertion": "R8.5 content clock",
+      "observed_actual": "Sun, 04 Jan 1970 23:59:59 GMT",
+      "observed_expected": "Sat, 03 Jan 1970 23:59:59 GMT",
+      "clock_leaks": 1,
+      "intended_failure_observed": true
+    },
+    "doubled_prefix": {
+      "log": "logs/neg-doubled-r8.log",
+      "exit_status": 1,
+      "tests": 6,
+      "pass": 5,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "base_url": "/blog/",
+      "intended_assertion": "R8.3 canonical URL equality",
+      "observed_actual": "https://firefly.cuteleaf.cn/blog/blog/posts/code-examples/",
+      "observed_expected": "https://firefly.cuteleaf.cn/blog/posts/code-examples/",
+      "mutated_files": 50,
+      "replacement_count": 898,
+      "intended_failure_observed": true
+    },
+    "visible_body_feed_payload_change": {
+      "without_R8_COMPARE": {
+        "log": "logs/payload-change-no-compare.log",
+        "exit_status": 0,
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "with_R8_COMPARE": {
+        "log": "logs/payload-change-with-compare.log",
+        "exit_status": 1,
+        "tests": 6,
+        "pass": 5,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "failed_file": "atom.xml",
+        "intended_assertion": "R8.5 identical XML inventory/bytes"
+      },
+      "changed_files": 5,
+      "clock_leaks": 1,
+      "metadata_description_summary_unchanged": true,
+      "one_build_feed_payload_assertion_present": false
+    }
+  },
+  "targeted_suites": {
+    "perf_budget_gate": {
+      "log": "logs/perf-gate-suite.log",
+      "exit_status": 0,
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "build_fingerprint": {
+      "log": "logs/build-fingerprint-suite.log",
+      "exit_status": 0,
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "ci_scope": {
+      "log": "logs/ci-scope-suite.log",
+      "exit_status": 0,
+      "tests": 44,
+      "pass": 44,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "perf_gate_cli": {
+    "telemetry_captured_pair_reference": {
+      "path": "$HOME/workspace/tmp/s154-5-budget/evidence/perf-gate-telemetry.json",
+      "strictDeterminism": false,
+      "pass": false,
+      "failures": [
+        "scale300BuildWallMs: 53256 exceeds Performance_Budget=B ceiling 30000"
+      ],
+      "registeredDebts": [
+        "criticalCssGzBytes: 59150 exceeds Performance_Budget=B ceiling 35000",
+        "postHtmlMedianRawBytes: 240230 exceeds Performance_Budget=B ceiling 50000",
+        "postHtmlMaxRawBytes: 1076475 exceeds Performance_Budget=B ceiling 150000"
+      ],
+      "telemetry": {
+        "determinismDiffCount": 35,
+        "clockLeakCount": 1
+      }
+    },
+    "strict_determinism_on_captured_pair": {
+      "log": "logs/perf-gate-strict.json",
+      "exit_status": 1,
+      "strictDeterminism": true,
+      "pass": false,
+      "failures": [
+        "scale300BuildWallMs: 53256 exceeds Performance_Budget=B ceiling 30000",
+        "determinismDiffCount: 35 exceeds Performance_Budget=B ceiling 0",
+        "clockLeakCount: 1 exceeds Performance_Budget=B ceiling 0"
+      ],
+      "registeredDebts": [
+        "criticalCssGzBytes: 59150 exceeds Performance_Budget=B ceiling 35000",
+        "postHtmlMedianRawBytes: 240230 exceeds Performance_Budget=B ceiling 50000",
+        "postHtmlMaxRawBytes: 1076475 exceeds Performance_Budget=B ceiling 150000"
+      ],
+      "telemetry": {
+        "determinismDiffCount": 35,
+        "clockLeakCount": 1
+      }
+    }
+  }
+}

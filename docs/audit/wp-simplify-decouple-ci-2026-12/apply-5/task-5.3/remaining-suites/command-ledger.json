@@ -1,0 +1,455 @@
+{
+  "task": "#154 task 5.3 remaining five suites, corrected host-store preflight",
+  "paths_relative_to": "s154-5-pack",
+  "candidate": {
+    "commit": "300b08f147da1848eef3e969a14713360a092f17",
+    "tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+    "archive_verification": "evidence/candidate-archive-verification.json",
+    "archive_verification_sha256": "4a3d448025f773ca79cbde955b7ae1f0df64bdcf87c6d6a7d994d2055f5dfe3f",
+    "build_a": "workspace/tmp/s154-5-budget/build-a",
+    "build_a_manifest_files_checked": 688,
+    "build_a_mismatches": 0,
+    "preflight_copy_manifest_files_checked": 688,
+    "preflight_copy_mismatches": 0
+  },
+  "runtime": {
+    "node_version": "v24.22.3",
+    "default_pnpm_binary": "/usr/bin/pnpm",
+    "pnpm_version_in_copy": "12.23.0",
+    "store_path_matches_recorded_store_dir": true,
+    "only_preflight_env_overrides": [
+      "TMPDIR",
+      "TMP",
+      "TEMP"
+    ]
+  },
+  "preflight": {
+    "pnpm_version": {
+      "command": "pnpm --version",
+      "exit_status": 0,
+      "output": "evidence/task-5-3-resume2-suites/logs/pnpm-version.log",
+      "output_sha256": "84a532e2f3ff95712b674f57ade343a3601a956b873d5d29576e84243b15c95b"
+    },
+    "pnpm_store_path": {
+      "command": "pnpm store path",
+      "exit_status": 0,
+      "output": "evidence/task-5-3-resume2-suites/logs/pnpm-store-path.log",
+      "output_sha256": "ae72bbd2e9ab64636f21b97213ff29e68c7a1e4921faec71a41bdc52b4ee340f",
+      "paths_equal": true,
+      "reported_store_sanitized": "<HOME>/.local/share/pnpm/store/v11",
+      "recorded_store_sanitized": "<HOME>/.local/share/pnpm/store/v11",
+      "result_file": "evidence/task-5-3-resume2-suites/store-check-result.json",
+      "result_file_sha256": "7954c6de05b4637cc973e06f9ac7e98b8b98517b8d4a110df62ef0015553a151"
+    },
+    "pnpm_exec_astro": {
+      "command": "pnpm exec astro --version",
+      "exit_status": 0,
+      "stdout": "astro  v7.4.14",
+      "dependency_recreation_attempted": false,
+      "dependency_tree_changed": false,
+      "clean": true,
+      "output": "evidence/task-5-3-resume2-suites/logs/pnpm-exec-astro.log",
+      "output_sha256": "66edbdef38cde4a891535ae158db3c1fe001a2de962e8fe07a36056569b622fd",
+      "result_file": "evidence/task-5-3-resume2-suites/exec-preflight-result.json",
+      "result_file_sha256": "9fcfb7120108fedcbf90f5b6abcf78e895ee469ab59c00742e408d75569a5ff1"
+    }
+  },
+  "preserved_prior_receipts": {
+    "first_failed_preflight": {
+      "path": "evidence/task-5-3-remaining-suites/SHA256SUMS.txt",
+      "sha256": "53e18b924f82eb65657bd507b9d45e58e8ba25a11771709563dcc6e2941d68a7"
+    },
+    "second_failed_preflight": {
+      "path": "evidence/task-5-3-resume-suites/SHA256SUMS.txt",
+      "sha256": "4da84276d67602b6522a07bf51975b03c940992d7537cc0f78b7cb17ef1fc579"
+    }
+  },
+  "constraints": {
+    "policy_suppressed": false,
+    "pnpm_config_altered": false,
+    "product_or_remote_edits": false,
+    "shared_dependency_writes": false,
+    "suite_retries": 0,
+    "historical_i4e_identity_claimed": false,
+    "full_gate_acceptance_claimed": false
+  },
+  "capacity": {
+    "before_copy": {
+      "path": "evidence/task-5-3-resume2-suites/capacity-before-copy.txt",
+      "sha256": "3e149037d5fc1748c5f16df51997605979cb741655d6607c4645f3068dd96b17"
+    },
+    "after_copy": {
+      "path": "evidence/task-5-3-resume2-suites/capacity-after-copy.txt",
+      "sha256": "75367075e27db06ccdbef62bf2bf4090598f2accd4c51df7654d668065e1a5c0"
+    },
+    "before_store_check": {
+      "path": "evidence/task-5-3-resume2-suites/capacity-before-store-check.txt",
+      "sha256": "75367075e27db06ccdbef62bf2bf4090598f2accd4c51df7654d668065e1a5c0"
+    },
+    "after_store_check": {
+      "path": "evidence/task-5-3-resume2-suites/capacity-after-store-check.txt",
+      "sha256": "75367075e27db06ccdbef62bf2bf4090598f2accd4c51df7654d668065e1a5c0"
+    },
+    "after_exec_preflight": {
+      "path": "evidence/task-5-3-resume2-suites/capacity-after-exec-preflight.txt",
+      "sha256": "75367075e27db06ccdbef62bf2bf4090598f2accd4c51df7654d668065e1a5c0"
+    },
+    "final": {
+      "path": "evidence/task-5-3-resume2-suites/capacity-final.txt",
+      "sha256": "7e86e61ab7b7e32305590d88d9b2dada490264162380521556dbab16a211804f"
+    }
+  },
+  "summary": {
+    "cells_total": 5,
+    "run_pass": 5,
+    "run_fail": 0,
+    "tests_passed": 34,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "first_failure": null,
+    "all_expected_ids_and_counts_match": true
+  },
+  "cells": [
+    {
+      "id": "base-path",
+      "status": "RUN_PASS",
+      "test_file": "scripts/base-path.test.mjs",
+      "test_file_sha256": "af26185f147efa0ee099d00a53711d4078ac4e63cb784683ca30119a07bfcabd",
+      "candidate_copy": "work/task-5-3-resume2/cells/base-path/candidate",
+      "command": "node --import tsx --test --test-reporter=spec scripts/base-path.test.mjs",
+      "cwd": "work/task-5-3-resume2/cells/base-path/candidate",
+      "env_overrides": {
+        "TMPDIR": "<SCRATCH>/work/task-5-3-resume2/cells/base-path/tmp",
+        "TMP": "<SCRATCH>/work/task-5-3-resume2/cells/base-path/tmp",
+        "TEMP": "<SCRATCH>/work/task-5-3-resume2/cells/base-path/tmp"
+      },
+      "host_env_overrides": [],
+      "required_builds": "Two suite-internal Astro builds for BASE_URL=/ and BASE_URL=/blog/",
+      "expected_test_ids": [
+        "url-utils: joinUrl, url(), external passthrough, canonical URLs, and isArticleDetailPage",
+        "site-root & run-pagefind helpers resolve base URLs and output roots cleanly",
+        "feed-utils retains sanitize-html (SD-02)",
+        "built artifacts under BASE_URL=/ allow /_astro/ and emit root-prefixed discovery/feed URLs",
+        "built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discovery/feed/sitemap URLs with /blog/"
+      ],
+      "expected_test_count": 5,
+      "expected_skip_count": 0,
+      "actual_test_ids": [
+        "url-utils: joinUrl, url(), external passthrough, canonical URLs, and isArticleDetailPage",
+        "site-root & run-pagefind helpers resolve base URLs and output roots cleanly",
+        "feed-utils retains sanitize-html (SD-02)",
+        "built artifacts under BASE_URL=/ allow /_astro/ and emit root-prefixed discovery/feed URLs",
+        "built artifacts under BASE_URL=/blog/ allow /_astro/ and prefix all discovery/feed/sitemap URLs with /blog/"
+      ],
+      "actual_test_count": 5,
+      "pass_count": 5,
+      "fail_count": 0,
+      "skipped_count": 0,
+      "todo_count": 0,
+      "ids_match": true,
+      "exit_status": 0,
+      "output": "evidence/task-5-3-resume2-suites/cells/base-path/output.log",
+      "output_sha256": "db1dbcd613e9c4ff7a1a002ab2e0e322f0c47f1a2fae270d22c8f739e0428c67",
+      "exit_file": "evidence/task-5-3-resume2-suites/cells/base-path/exit.txt",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "copy_verification": "evidence/task-5-3-resume2-suites/cells/base-path/copy-verification.json",
+      "copy_verification_sha256": "fdef1291f26cf9d6d6d4674fedddc3dbfbebe7e1fe3a052c65a5a05717898af2",
+      "post_run_source_verification": "evidence/task-5-3-resume2-suites/cells/base-path/post-run-source-verification.json",
+      "post_run_source_verification_sha256": "ce19488339774000919e136e90e3c414d8e08adce406654769848a3897aef5ee",
+      "source_manifest_mismatches_after_run": 0,
+      "capacity": {
+        "before_copy": "evidence/task-5-3-resume2-suites/cells/base-path/capacity-before-copy.txt",
+        "before_copy_sha256": "75367075e27db06ccdbef62bf2bf4090598f2accd4c51df7654d668065e1a5c0",
+        "before_run": "evidence/task-5-3-resume2-suites/cells/base-path/capacity-before.txt",
+        "before_run_sha256": "7ae5ff1d1b845e1ab4b37f57e65a625582f5a1b836708eb0ed39830d1cacc497",
+        "after_run": "evidence/task-5-3-resume2-suites/cells/base-path/capacity-after.txt",
+        "after_run_sha256": "415b3feb7bf81637a5ff0ec6dcd53296798e023cbb9df28cb096a70ecdb5a283"
+      }
+    },
+    {
+      "id": "llms-exports",
+      "status": "RUN_PASS",
+      "test_file": "scripts/llms-exports.test.mjs",
+      "test_file_sha256": "4b34937f297df0e219232735466100325e88107f103441f4a994dd942381acfc",
+      "candidate_copy": "work/task-5-3-resume2/cells/llms-exports/candidate",
+      "command": "node --import tsx --test --test-reporter=spec scripts/llms-exports.test.mjs",
+      "cwd": "work/task-5-3-resume2/cells/llms-exports/candidate",
+      "env_overrides": {
+        "TMPDIR": "<SCRATCH>/work/task-5-3-resume2/cells/llms-exports/tmp",
+        "TMP": "<SCRATCH>/work/task-5-3-resume2/cells/llms-exports/tmp",
+        "TEMP": "<SCRATCH>/work/task-5-3-resume2/cells/llms-exports/tmp"
+      },
+      "host_env_overrides": [],
+      "required_builds": "Suite-internal npm pack plus three starter Astro builds",
+      "expected_test_ids": [
+        "R7.1 all exports use the same post selection function",
+        "R7.6 npm pack contains root, locale and mirror routes",
+        "R7.1 packed schema rejects legacy private posts before publication",
+        "R7.2 hidden articles never enter either text export or any mirror, direct HTML remains",
+        "R7.3 single locale exports are byte-identical to populated root exports",
+        "R7.3 + R7.6 packed consumer splits llms.txt by language",
+        "R7.3 + R7.6 packed consumer splits llms-full.txt by language",
+        "R7.4 canonical HTML targets and exactly one base prefix at /",
+        "R7.4 canonical HTML targets and exactly one base prefix at /blog/",
+        "R7.4 negative control detects a doubled prefix",
+        "R7.5 consecutive builds emit the same complete set and bytes"
+      ],
+      "expected_test_count": 11,
+      "expected_skip_count": 0,
+      "actual_test_ids": [
+        "R7.1 all exports use the same post selection function",
+        "R7.6 npm pack contains root, locale and mirror routes",
+        "R7.1 packed schema rejects legacy private posts before publication",
+        "R7.2 hidden articles never enter either text export or any mirror, direct HTML remains",
+        "R7.3 single locale exports are byte-identical to populated root exports",
+        "R7.3 + R7.6 packed consumer splits llms.txt by language",
+        "R7.3 + R7.6 packed consumer splits llms-full.txt by language",
+        "R7.4 canonical HTML targets and exactly one base prefix at /",
+        "R7.4 canonical HTML targets and exactly one base prefix at /blog/",
+        "R7.4 negative control detects a doubled prefix",
+        "R7.5 consecutive builds emit the same complete set and bytes"
+      ],
+      "actual_test_count": 11,
+      "pass_count": 11,
+      "fail_count": 0,
+      "skipped_count": 0,
+      "todo_count": 0,
+      "ids_match": true,
+      "exit_status": 0,
+      "output": "evidence/task-5-3-resume2-suites/cells/llms-exports/output.log",
+      "output_sha256": "74663bd43f4beb1d44225f08c4bdfc88c178b87f6cfcde138ca042cad7ee318a",
+      "exit_file": "evidence/task-5-3-resume2-suites/cells/llms-exports/exit.txt",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "copy_verification": "evidence/task-5-3-resume2-suites/cells/llms-exports/copy-verification.json",
+      "copy_verification_sha256": "fdef1291f26cf9d6d6d4674fedddc3dbfbebe7e1fe3a052c65a5a05717898af2",
+      "post_run_source_verification": "evidence/task-5-3-resume2-suites/cells/llms-exports/post-run-source-verification.json",
+      "post_run_source_verification_sha256": "812c8a2c9401fc1247d6e98de680ca847b2b46a74f4ef4ba336002127a3be818",
+      "source_manifest_mismatches_after_run": 0,
+      "capacity": {
+        "before_copy": "evidence/task-5-3-resume2-suites/cells/llms-exports/capacity-before-copy.txt",
+        "before_copy_sha256": "415b3feb7bf81637a5ff0ec6dcd53296798e023cbb9df28cb096a70ecdb5a283",
+        "before_run": "evidence/task-5-3-resume2-suites/cells/llms-exports/capacity-before.txt",
+        "before_run_sha256": "50f144916e19f023a53557b58f5940cc57ce627cb7360798206c884472c2d9c4",
+        "after_run": "evidence/task-5-3-resume2-suites/cells/llms-exports/capacity-after.txt",
+        "after_run_sha256": "73a766804b5e023b17035e77a525bf4773c5ea8bbfe5d98cc85e6c1de0ce77cd"
+      }
+    },
+    {
+      "id": "i4d-bilibili-build",
+      "status": "RUN_PASS",
+      "test_file": "tests/wp-l5-i4d-bilibili-build.test.mjs",
+      "test_file_sha256": "10724ab25a3e3b02797e0193a428a21de25ca8d2c28106c46d506e64aa8df524",
+      "candidate_copy": "work/task-5-3-resume2/cells/i4d-bilibili-build/candidate",
+      "command": "node --import tsx --test --test-reporter=spec tests/wp-l5-i4d-bilibili-build.test.mjs",
+      "cwd": "work/task-5-3-resume2/cells/i4d-bilibili-build/candidate",
+      "env_overrides": {
+        "TMPDIR": "<SCRATCH>/work/task-5-3-resume2/cells/i4d-bilibili-build/tmp",
+        "TMP": "<SCRATCH>/work/task-5-3-resume2/cells/i4d-bilibili-build/tmp",
+        "TEMP": "<SCRATCH>/work/task-5-3-resume2/cells/i4d-bilibili-build/tmp"
+      },
+      "host_env_overrides": [],
+      "required_builds": "Three suite-internal Bilibili Astro fixture builds",
+      "expected_test_ids": [
+        "D3: fail-http renders error panel without statistics cards",
+        "D3: fail-code renders error panel without statistics cards",
+        "D3: malformed success on page 1 rejects",
+        "D3: malformed success on page 2 rejects",
+        "D3: all seven locales define error copy",
+        "D3: successful empty list keeps normal empty state without error panel"
+      ],
+      "expected_test_count": 6,
+      "expected_skip_count": 0,
+      "actual_test_ids": [
+        "D3: fail-http renders error panel without statistics cards",
+        "D3: fail-code renders error panel without statistics cards",
+        "D3: malformed success on page 1 rejects",
+        "D3: malformed success on page 2 rejects",
+        "D3: all seven locales define error copy",
+        "D3: successful empty list keeps normal empty state without error panel"
+      ],
+      "actual_test_count": 6,
+      "pass_count": 6,
+      "fail_count": 0,
+      "skipped_count": 0,
+      "todo_count": 0,
+      "ids_match": true,
+      "exit_status": 0,
+      "output": "evidence/task-5-3-resume2-suites/cells/i4d-bilibili-build/output.log",
+      "output_sha256": "f4372bc1aa18dba6ba4b4869740e0ae256676c47c866d987a9f9d3b4e59442db",
+      "exit_file": "evidence/task-5-3-resume2-suites/cells/i4d-bilibili-build/exit.txt",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "copy_verification": "evidence/task-5-3-resume2-suites/cells/i4d-bilibili-build/copy-verification.json",
+      "copy_verification_sha256": "fdef1291f26cf9d6d6d4674fedddc3dbfbebe7e1fe3a052c65a5a05717898af2",
+      "post_run_source_verification": "evidence/task-5-3-resume2-suites/cells/i4d-bilibili-build/post-run-source-verification.json",
+      "post_run_source_verification_sha256": "0fad0fa0678ca85a11811270b9ee65a74e816fb4769b7044a0159cf14231dc28",
+      "source_manifest_mismatches_after_run": 0,
+      "capacity": {
+        "before_copy": "evidence/task-5-3-resume2-suites/cells/i4d-bilibili-build/capacity-before-copy.txt",
+        "before_copy_sha256": "73a766804b5e023b17035e77a525bf4773c5ea8bbfe5d98cc85e6c1de0ce77cd",
+        "before_run": "evidence/task-5-3-resume2-suites/cells/i4d-bilibili-build/capacity-before.txt",
+        "before_run_sha256": "8388b2b86b062ecef93472ca3167d27b4a3d864eca516954183898984795dad6",
+        "after_run": "evidence/task-5-3-resume2-suites/cells/i4d-bilibili-build/capacity-after.txt",
+        "after_run_sha256": "8388b2b86b062ecef93472ca3167d27b4a3d864eca516954183898984795dad6"
+      }
+    },
+    {
+      "id": "i4d-email-mailto",
+      "status": "RUN_PASS",
+      "test_file": "tests/wp-l5-i4d-email-mailto.test.mjs",
+      "test_file_sha256": "31ba34913164ced9eaa9e27b2e332707ad8e9820bb916da77d8ba45b776c2bb1",
+      "candidate_copy": "work/task-5-3-resume2/cells/i4d-email-mailto/candidate",
+      "command": "node --import tsx --test --test-reporter=spec tests/wp-l5-i4d-email-mailto.test.mjs",
+      "cwd": "work/task-5-3-resume2/cells/i4d-email-mailto/candidate",
+      "env_overrides": {
+        "TMPDIR": "<SCRATCH>/work/task-5-3-resume2/cells/i4d-email-mailto/tmp",
+        "TMP": "<SCRATCH>/work/task-5-3-resume2/cells/i4d-email-mailto/tmp",
+        "TEMP": "<SCRATCH>/work/task-5-3-resume2/cells/i4d-email-mailto/tmp"
+      },
+      "host_env_overrides": [],
+      "required_builds": "One suite-internal retained mailto Astro build",
+      "expected_test_ids": [
+        "D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT",
+        "D1: leading U+FEFF survives the mailto decoder",
+        "D1: ASCII remains intact and a wrong mailbox fails the equality predicate",
+        "D2 boundary: the plugin encodes and restores a raw UTF-8 href",
+        "D2 retained build: the generated mailto resolves to the original address"
+      ],
+      "expected_test_count": 5,
+      "expected_skip_count": 0,
+      "actual_test_ids": [
+        "D1: non-ASCII mailbox survives MAILTO_ONCLICK_SCRIPT",
+        "D1: leading U+FEFF survives the mailto decoder",
+        "D1: ASCII remains intact and a wrong mailbox fails the equality predicate",
+        "D2 boundary: the plugin encodes and restores a raw UTF-8 href",
+        "D2 retained build: the generated mailto resolves to the original address"
+      ],
+      "actual_test_count": 5,
+      "pass_count": 5,
+      "fail_count": 0,
+      "skipped_count": 0,
+      "todo_count": 0,
+      "ids_match": true,
+      "exit_status": 0,
+      "output": "evidence/task-5-3-resume2-suites/cells/i4d-email-mailto/output.log",
+      "output_sha256": "e07bc6b7374b8e5212f6381bc2a5736a395ebef7e1c03abcb5b627c6abe16e2d",
+      "exit_file": "evidence/task-5-3-resume2-suites/cells/i4d-email-mailto/exit.txt",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "copy_verification": "evidence/task-5-3-resume2-suites/cells/i4d-email-mailto/copy-verification.json",
+      "copy_verification_sha256": "fdef1291f26cf9d6d6d4674fedddc3dbfbebe7e1fe3a052c65a5a05717898af2",
+      "post_run_source_verification": "evidence/task-5-3-resume2-suites/cells/i4d-email-mailto/post-run-source-verification.json",
+      "post_run_source_verification_sha256": "6097f44306aeac3168c6f655a2e37a9bac1686d2301c2142acadde9c8ebe098a",
+      "source_manifest_mismatches_after_run": 0,
+      "capacity": {
+        "before_copy": "evidence/task-5-3-resume2-suites/cells/i4d-email-mailto/capacity-before-copy.txt",
+        "before_copy_sha256": "8388b2b86b062ecef93472ca3167d27b4a3d864eca516954183898984795dad6",
+        "before_run": "evidence/task-5-3-resume2-suites/cells/i4d-email-mailto/capacity-before.txt",
+        "before_run_sha256": "4d6a828d123b4d3c8eadcaea6383dac205bd8af60d395b41331ddbdf9180d312",
+        "after_run": "evidence/task-5-3-resume2-suites/cells/i4d-email-mailto/capacity-after.txt",
+        "after_run_sha256": "4d6a828d123b4d3c8eadcaea6383dac205bd8af60d395b41331ddbdf9180d312"
+      }
+    },
+    {
+      "id": "ml1-packed-built-artifact",
+      "status": "RUN_PASS",
+      "test_file": "scripts/wp-l5-ml1-built-artifact.test.mjs",
+      "test_file_sha256": "d3e9f7f542b8a345dcc42edf9fb30df28ea840342c8ab9562ee3864c08ae9426",
+      "candidate_copy": "work/task-5-3-resume2/cells/ml1-packed/candidate",
+      "command": "ML1_PACKED_DIST=../consumer/dist node --test --test-reporter=spec scripts/wp-l5-ml1-built-artifact.test.mjs",
+      "cwd": "work/task-5-3-resume2/cells/ml1-packed/candidate",
+      "env_overrides": {
+        "TMPDIR": "<SCRATCH>/work/task-5-3-resume2/cells/ml1-packed/tmp",
+        "TMP": "<SCRATCH>/work/task-5-3-resume2/cells/ml1-packed/tmp",
+        "TEMP": "<SCRATCH>/work/task-5-3-resume2/cells/ml1-packed/tmp",
+        "ML1_PACKED_DIST": "../consumer/dist"
+      },
+      "host_env_overrides": [],
+      "required_builds": "Dedicated package build, npm pack, and one packed consumer Astro build",
+      "expected_test_ids": [
+        "M1 default-locale and prefixed post paths",
+        "M3 locale home lists isolate posts",
+        "M4 alternates use locale-qualified hrefs on both variants",
+        "M5 locale feed entry URLs match HTML canonical",
+        "M6 sitemap lists both locale URLs with hreflang alternates",
+        "M7 non-default post absent from unprefixed route (negative)",
+        "M9 visibility cases per locale in packed dist"
+      ],
+      "expected_test_count": 7,
+      "expected_skip_count": 0,
+      "actual_test_ids": [
+        "M1 default-locale and prefixed post paths",
+        "M3 locale home lists isolate posts",
+        "M4 alternates use locale-qualified hrefs on both variants",
+        "M5 locale feed entry URLs match HTML canonical",
+        "M6 sitemap lists both locale URLs with hreflang alternates",
+        "M7 non-default post absent from unprefixed route (negative)",
+        "M9 visibility cases per locale in packed dist"
+      ],
+      "actual_test_count": 7,
+      "pass_count": 7,
+      "fail_count": 0,
+      "skipped_count": 0,
+      "todo_count": 0,
+      "ids_match": true,
+      "exit_status": 0,
+      "output": "evidence/task-5-3-resume2-suites/cells/ml1-packed/output.log",
+      "output_sha256": "fbe7bcd9fe2df580cfe4283d53662cc80bd22cabc99341bda28153dce7a6e473",
+      "exit_file": "evidence/task-5-3-resume2-suites/cells/ml1-packed/exit.txt",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "copy_verification": "evidence/task-5-3-resume2-suites/cells/ml1-packed/copy-verification.json",
+      "copy_verification_sha256": "fdef1291f26cf9d6d6d4674fedddc3dbfbebe7e1fe3a052c65a5a05717898af2",
+      "post_run_source_verification": "evidence/task-5-3-resume2-suites/cells/ml1-packed/post-run-source-verification.json",
+      "post_run_source_verification_sha256": "1713cff2861831842ec9c54fbcb2e8c14a417b91ea2c331199dd12e3b6a4772c",
+      "source_manifest_mismatches_after_run": 0,
+      "capacity": {
+        "before_copy": "evidence/task-5-3-resume2-suites/cells/ml1-packed/capacity-before-copy.txt",
+        "before_copy_sha256": "4d6a828d123b4d3c8eadcaea6383dac205bd8af60d395b41331ddbdf9180d312",
+        "before_run": "evidence/task-5-3-resume2-suites/cells/ml1-packed/capacity-before.txt",
+        "before_run_sha256": "7e86e61ab7b7e32305590d88d9b2dada490264162380521556dbab16a211804f",
+        "after_run": "evidence/task-5-3-resume2-suites/cells/ml1-packed/capacity-after.txt",
+        "after_run_sha256": "7e86e61ab7b7e32305590d88d9b2dada490264162380521556dbab16a211804f"
+      },
+      "required_input_builds": [
+        {
+          "id": "package-build",
+          "exit_status": 0,
+          "output": "evidence/task-5-3-resume2-suites/cells/ml1-packed/package-build.log",
+          "output_sha256": "fc17961ef20c6bc50b1cc4912ba9c8c1d8f30fadb267aaf13bdef7dc58b9532d",
+          "exit_file": "evidence/task-5-3-resume2-suites/cells/ml1-packed/package-build.exit",
+          "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "id": "npm-pack",
+          "exit_status": 0,
+          "output": "evidence/task-5-3-resume2-suites/cells/ml1-packed/npm-pack.log",
+          "output_sha256": "b2eaac4303bb82e0338ca7c2e2905fde854fb851a80bc760a69aa4b4d1417eff",
+          "exit_file": "evidence/task-5-3-resume2-suites/cells/ml1-packed/npm-pack.exit",
+          "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "id": "astro-build",
+          "exit_status": 0,
+          "output": "evidence/task-5-3-resume2-suites/cells/ml1-packed/astro-build.log",
+          "output_sha256": "7d842d98f433f4cbc952cb92d30e8dfd22706db08d3f38a9bdcdca09e354bb1f",
+          "exit_file": "evidence/task-5-3-resume2-suites/cells/ml1-packed/astro-build.exit",
+          "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ],
+      "tarball": {
+        "path": "work/task-5-3-resume2/cells/ml1-packed/pack/suntory-theme-6.17.0.tgz",
+        "bytes": 607987,
+        "sha256": "f77ec195d6f163f8b2794d6624c1edc9d60848648e249f877fa6048c414b04d9"
+      },
+      "tarball_manifest": "evidence/task-5-3-resume2-suites/cells/ml1-packed/tarball.json",
+      "tarball_manifest_sha256": "a24971b543e5474988240dd5930d54d8c3303779594873e048aca5a731fc3f4b",
+      "packed_dist_manifest": {
+        "path": "work/task-5-3-resume2/cells/ml1-packed/consumer/dist",
+        "file_count": 230,
+        "aggregate_sha256": "681655c1dc3253f873a6f456074e8e7391a217316c4a6196152d288c839112b4"
+      },
+      "packed_dist_manifest_file": "evidence/task-5-3-resume2-suites/cells/ml1-packed/packed-dist-manifest.json",
+      "packed_dist_manifest_sha256": "17f4a9000bb4399ea1deff587a7c752453d022244f65bbc3ef36ecee18d6954b",
+      "fixture_manifest": "evidence/task-5-3-resume2-suites/cells/ml1-packed/fixture-manifest.json",
+      "fixture_manifest_sha256": "2d9a5cfffac7a09d81efa8188a8dbb23bdaa3e3a0e24b50415aec482422b4baf"
+    }
+  ]
+}

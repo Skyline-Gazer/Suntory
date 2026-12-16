@@ -1,0 +1,35 @@
+{
+  "schema": "suntory-s154-task55-post-run-integrity-v1",
+  "source_worktree": {
+    "head": "300b08f147da1848eef3e969a14713360a092f17",
+    "tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+    "status_short": [
+      " M scripts/lib/consumer-contract.mjs",
+      " M scripts/lib/dep-compat-consumer.mjs",
+      " M scripts/wp-l5-dep-compat.test.mjs"
+    ]
+  },
+  "candidate_git_fixture_tree_matches_candidate_tree": true,
+  "build_b_xml_hashes_match_cold_pair_manifest": {
+    "atom.xml": true,
+    "rss.xml": true,
+    "sitemap-0.xml": true,
+    "sitemap-index.xml": true,
+    "zh-cn/atom.xml": true,
+    "zh-cn/rss.xml": true
+  },
+  "build_b_selected_html_hashes_match_cold_pair_manifest": {
+    "posts/firefly/index.html": true,
+    "posts/code-examples/index.html": true
+  },
+  "candidate_scripts_match_extracted_archive": {
+    "scripts/ci-scope.mjs": true,
+    "scripts/ci-scope.test.mjs": true,
+    "scripts/perf-budget-gate.mjs": true,
+    "scripts/perf-budget-gate.test.mjs": true,
+    "scripts/build-fingerprint.test.mjs": true,
+    "scripts/r8-publication.test.mjs": true,
+    "scripts/r8-packed-test.sh": true
+  },
+  "all_checks_pass": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "s154-task42-r12-controls-comparison-v2",
+  "current": {
+    "alias": "evidence/r12-controls.json",
+    "sha256": "17c0e4ca75e40ff6ba88cf9cb1e671f859d235d46f37e08f6b207dffff810e77",
+    "passed": true
+  },
+  "prior": {
+    "alias": "s154-browser/logs/r12-controls.json",
+    "sha256": "d1fc2a992732004ad6e4a261d72df5b282768cac656480c3f7b94440000ad75a",
+    "passed": true
+  },
+  "booleanChecksIdentical": true,
+  "differences": [
+    {
+      "path": "$.checks.pagination.cases.0.bytes",
+      "prior": 210791,
+      "current": 210811
+    }
+  ],
+  "note": "Only the recorded byte length of dist/2/index.html differs (210791 prior, 210811 on build-a); all R12 checks and controls remain true."
+}

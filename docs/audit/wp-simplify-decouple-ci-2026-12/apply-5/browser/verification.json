@@ -1,0 +1,179 @@
+{
+  "schema": "s154-playwright-failure-projection-verification-v1",
+  "allChecksPass": true,
+  "positiveChecks": {
+    "schema": true,
+    "forbiddenKeysAbsent": true,
+    "knownCanariesAbsent": true,
+    "privatePathsAbsent": true,
+    "rawMarkersAbsent": true,
+    "rawCanaryCoverage": true,
+    "retentionHonest": true,
+    "outputFilesAllowlisted": true,
+    "rawImageHashesAbsent": true,
+    "traceEntriesPreserved": true,
+    "traceFilesPreserved": true,
+    "traceEventsPreserved": true,
+    "traceSequencePreserved": true,
+    "networkPreserved": true,
+    "stacksPreserved": true,
+    "statsPreserved": true,
+    "testCountPreserved": true,
+    "attachmentsUnretained": true
+  },
+  "negativeControls": [
+    {
+      "name": "canary-base-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "knownCanariesAbsent"
+      ]
+    },
+    {
+      "name": "canary-query-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "knownCanariesAbsent"
+      ]
+    },
+    {
+      "name": "canary-header-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "knownCanariesAbsent"
+      ]
+    },
+    {
+      "name": "canary-DOM-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "knownCanariesAbsent"
+      ]
+    },
+    {
+      "name": "canary-console-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "knownCanariesAbsent"
+      ]
+    },
+    {
+      "name": "canary-store-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "knownCanariesAbsent"
+      ]
+    },
+    {
+      "name": "canary-failure-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "knownCanariesAbsent"
+      ]
+    },
+    {
+      "name": "absolute-path-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "privatePathsAbsent"
+      ]
+    },
+    {
+      "name": "forbidden-raw-field-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "forbiddenKeysAbsent"
+      ]
+    },
+    {
+      "name": "screenshot-retention-overclaim-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "retentionHonest"
+      ]
+    },
+    {
+      "name": "screenshot-attachment-overclaim-rejected",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "retentionHonest",
+        "attachmentsUnretained"
+      ]
+    },
+    {
+      "name": "placeholder-image-not-retention",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "retentionHonest"
+      ]
+    },
+    {
+      "name": "removed-image-not-retention",
+      "expected": "reject",
+      "actual": "rejected",
+      "failedChecks": [
+        "retentionHonest"
+      ]
+    },
+    {
+      "name": "unknown-event-payload-fail-closed",
+      "expected": "no-payload",
+      "actual": "no-payload"
+    }
+  ],
+  "counts": {
+    "rawCanaryCounts": {
+      "base": 35,
+      "query": 11,
+      "header": 2,
+      "DOM": 7,
+      "console": 5,
+      "store": 2,
+      "failure": 8
+    },
+    "projectedCanaryCounts": {
+      "base": 0,
+      "query": 0,
+      "header": 0,
+      "DOM": 0,
+      "console": 0,
+      "store": 0,
+      "failure": 0
+    },
+    "rawPrivatePathOccurrences": 50,
+    "projectedPrivatePathOccurrences": 0,
+    "rawTraceEntries": 14,
+    "projectedTraceEntries": 14,
+    "rawTraceEvents": 85,
+    "projectedTraceEvents": 85,
+    "rawNetworkResources": 1,
+    "projectedNetworkResources": 1,
+    "rawImageArtifacts": 5,
+    "rawUniqueImageHashes": 3,
+    "projectedImageArtifacts": 0
+  },
+  "proofBoundary": {
+    "task42ScreenshotRetention": "unsatisfied",
+    "statement": "Allowlisted projection omits raw trace payloads and images. It preserves structural diagnostics only and does not prove screenshot sanitization or satisfy failure screenshot retention."
+  },
+  "limitations": [
+    "No failure screenshot or trace image is retained; placeholder or removed images do not satisfy task 4.2 screenshot retention.",
+    "No Trace Viewer rendering or visual inspection was performed; verification is structural against the captured fixture.",
+    "Allowlisted test identifiers and project enums are short validated strings; untrusted test metadata could still carry secrets.",
+    "Known-canary absence is fixture-specific and does not prove arbitrary unknown secrets are absent.",
+    "This is a private prototype only, not integrated Playwright configuration, CI behavior, or a retention policy."
+  ],
+  "verificationOutputClean": true
+}

@@ -1,0 +1,62 @@
+Listing tests:
+  [features] › src/components/features/Accessibility.spec.ts:86:2 › accessibility baseline › desktop landmarks, headings, accessible names, and light/dark contrast
+  [features] › src/components/features/Accessibility.spec.ts:138:2 › accessibility baseline › RH-28: skip-to-main link is the first Tab stop and jumps to <main>
+  [features] › src/components/features/Accessibility.spec.ts:185:2 › accessibility baseline › keyboard Tab navigation moves focus across navbar controls without trapping
+  [features] › src/components/features/Accessibility.spec.ts:227:2 › accessibility baseline › mobile 390x844 viewport avoids horizontal overflow and exposes accessible menu toggle
+  [features] › src/components/features/Accessibility.spec.ts:258:2 › accessibility baseline › prefers-reduced-motion media mode keeps content readable and settled
+  [features] › src/components/features/CodeGroupManager.spec.ts:5:1 › compact tabs maintain one keyboard stop and hide only inactive panels
+  [features] › src/components/features/CodeGroupManager.spec.ts:28:1 › rich tabs keep explanatory text and highlighted code in the same panel
+  [features] › src/components/features/CodeGroupManager.spec.ts:50:1 › fence labels resolve emoji and npm2yarn generates four highlighted commands
+  [features] › src/components/features/CodeGroupManager.spec.ts:80:1 › sync and local persistence survive reload and in-app navigation
+  [features] › src/components/features/CodeGroupManager.spec.ts:136:1 › vertical tabs fit narrow screens and keep vertical keyboard navigation
+  [features] › src/components/features/CodeGroupManager.spec.ts:157:1 › all code panels remain readable without JavaScript and in print
+  [features] › src/components/features/CodeGroupManager.spec.ts:177:1 › tabs follow Firefly's theme hue in light and dark mode
+  [features] › src/components/features/CodeGroupManager.spec.ts:215:1 › horizontal arrow navigation follows RTL direction
+  [features] › src/components/features/CoreJourneys.spec.ts:5:2 › core reader journeys › fails when the required archive navigation link is removed
+  [features] › src/components/features/CoreJourneys.spec.ts:18:2 › core reader journeys › home pagination and post -> archive -> tags -> categories -> about navigation
+  [features] › src/components/features/CoreJourneys.spec.ts:70:2 › core reader journeys › missing route returns 404 and offers a real home link
+  [features] › src/components/features/CoreJourneys.spec.ts:78:2 › core reader journeys › theme toggle switches light and dark modes and persists across navigation and reload
+  [features] › src/components/features/CoreJourneys.spec.ts:134:2 › core reader journeys › production Pagefind search returns real indexed hits with zero mocked results
+  [features] › src/components/features/DisabledBurden.spec.ts:36:2 › baseline disabled-burden contract (F-44 & F-71) › baseline build emits zero third-party comment or analytics requests across core routes
+  [features] › src/components/features/DisabledBurden.spec.ts:79:2 › baseline disabled-burden contract (F-44 & F-71) › negative detector catches injected third-party analytics and comment requests
+  [features] › src/components/features/DisabledBurden.spec.ts:117:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › post-trim default build carries zero decorative feature output
+  [features] › src/components/features/DisabledBurden.spec.ts:175:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › scrubbed demo credentials never appear in served pages (SEC-R11-08d)
+  [features] › src/components/features/DisabledBurden.spec.ts:186:2 › full disabled-burden acceptance (F-60..63 & optional defaults, L5-WP-09) › zero localStorage panel writes on load
+  [features] › src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /booknav/ is not emitted (true 404)
+  [features] › src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /sponsor/ is not emitted (true 404)
+  [features] › src/components/features/DisabledBurden.spec.ts:202:3 › disabled optional routes return true 404 (F-52/F-55/F-59) › disabled route /vndb/ is not emitted (true 404)
+  [features] › src/components/features/NoindexAmendmentConformance.spec.ts:96:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 3: noindex retained on on-site listings (positive + negative controls)
+  [features] › src/components/features/NoindexAmendmentConformance.spec.ts:141:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 4: exports exclude noindex; control present on each surface (negative controls)
+  [features] › src/components/features/NoindexAmendmentConformance.spec.ts:165:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 5: robots noindex metadata on noindex page
+  [features] › src/components/features/NoindexAmendmentConformance.spec.ts:175:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 6a: draft+noindex — no route, listing, or export
+  [features] › src/components/features/NoindexAmendmentConformance.spec.ts:191:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 6b: unlisted+noindex — route, robots, absent listings/exports; control on exports
+  [features] › src/components/features/NoindexAmendmentConformance.spec.ts:218:2 › WP-L5-R12 noindex amendment (outcomes 3–6) › outcome 4 supplement: Pagefind excludes noindex; control indexed
+  [features] › src/components/features/PublicationSurfaces.spec.ts:65:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › draft fixture emits zero built routes, feeds, llms, allPostMeta, sitemap, OG, Pagefind
+  [features] › src/components/features/PublicationSurfaces.spec.ts:93:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › noindex fixture renders with robots meta but is absent from sitemap/RSS/Atom/llms/allPostMeta/Pagefind
+  [features] › src/components/features/PublicationSurfaces.spec.ts:124:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › unlisted fixture renders HTTP 200 at direct URL with zero entries in listings/feeds/indexes
+  [features] › src/components/features/PublicationSurfaces.spec.ts:172:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › legacy encrypted-demo route returns 404 (negative control)
+  [features] › src/components/features/PublicationSurfaces.spec.ts:182:2 › canonical publication visibility (OD-03 / ICR-OD-16, L5-WP-10) › public control post keeps full entries on every surface (negative control)
+  [wp-l5-i4a] › tests/wp-l5-i4a-category-query.spec.ts:4:2 › WP-L5-I4A A6 category query highlighting › ?category= highlights a real category pill (not a special pill)
+  [wp-l5-i4a] › tests/wp-l5-i4a-category-query.spec.ts:17:2 › WP-L5-I4A A6 category query highlighting › A6 negative control: unrelated category query does not highlight fixtures
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:6:2 › WP-L5-I4B nav accessibility and colors › F3 closed dropdown menu is invisible and items not tab-reachable
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:30:2 › WP-L5-I4B nav accessibility and colors › F3 after keyboard open, menu items are tab reachable
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:52:2 › WP-L5-I4B nav accessibility and colors › F4 tab past last item closes dropdown; tab between items keeps it open
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:75:2 › WP-L5-I4B nav accessibility and colors › F4 negative control: tab between items keeps aria-expanded true
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:90:2 › WP-L5-I4B nav accessibility and colors › F6 retained keyboard: Escape closes and returns focus to trigger
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:107:2 › WP-L5-I4B nav accessibility and colors › F6 ArrowDown opens and cycles dropdown items
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:124:2 › WP-L5-I4B nav accessibility and colors › F6 retained keyboard: Space toggles dropdown open and closed
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:140:2 › WP-L5-I4B nav accessibility and colors › F6 negative control: Space does not toggle when trigger is not focused
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:154:2 › WP-L5-I4B nav accessibility and colors › F6 ArrowUp from first item wraps to last item
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:172:2 › WP-L5-I4B nav accessibility and colors › F6 negative control: ArrowUp from second item focuses first
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:192:2 › WP-L5-I4B nav accessibility and colors › F6 click outside closes dropdown
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:206:2 › WP-L5-I4B nav accessibility and colors › F6 negative control: click on open trigger does not close dropdown
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .btn-plain light and dark
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .btn-regular light and dark
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .dropdown-item light and dark
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .text-90 light and dark
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .text-75 light and dark
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .text-50 light and dark
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .text-30 light and dark
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:267:3 › WP-L5-I4B nav accessibility and colors › H2 computed color .text-25 light and dark
+  [wp-l5-i4b] › tests/wp-l5-i4b-nav-a11y.spec.ts:296:2 › WP-L5-I4B nav accessibility and colors › H2 negative control: text-25 does not match text-90 alpha in dark
+Total: 60 tests in 8 files
