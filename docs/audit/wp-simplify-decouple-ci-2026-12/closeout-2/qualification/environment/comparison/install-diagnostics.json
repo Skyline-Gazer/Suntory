@@ -1,0 +1,56 @@
+{
+  "npm": {
+    "stdout": {
+      "equal": true,
+      "left_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+      "right_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+      "left_canonical_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+      "right_canonical_sha256": "bd3aa89343098affdc5ae3849774c43bd2f1a006bc697cd7bce32a47329ec070",
+      "first_difference": null
+    },
+    "stderr": {
+      "equal": false,
+      "left_sha256": "5fd0696ae4f60ab98a12e55c70d65b291bd19ccf4344c9f80e272102f815b4fb",
+      "right_sha256": "584d212891423fb928a23107649bf1af92a72515e2b8104f6b73db2e898da136",
+      "left_canonical_sha256": "5fd0696ae4f60ab98a12e55c70d65b291bd19ccf4344c9f80e272102f815b4fb",
+      "right_canonical_sha256": "584d212891423fb928a23107649bf1af92a72515e2b8104f6b73db2e898da136",
+      "first_difference": {
+        "line": 1,
+        "left": "\"npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting <EMAIL>\"",
+        "right": "\"npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting <EMAIL>\\nnpm notice\\nnpm notice New major version of npm available! 11.19.1 -> 12.2.3\\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\\nnpm notice To update run: npm install -g npm@12.2.3\\nnpm notice\""
+      }
+    }
+  },
+  "pnpm": {
+    "stdout": {
+      "equal": true,
+      "left_sha256": "e36957461d8cc5b94609d54f444731b444a8ec99cac56affa3275cb23b1e7052",
+      "right_sha256": "e36957461d8cc5b94609d54f444731b444a8ec99cac56affa3275cb23b1e7052",
+      "left_canonical_sha256": "e36957461d8cc5b94609d54f444731b444a8ec99cac56affa3275cb23b1e7052",
+      "right_canonical_sha256": "e36957461d8cc5b94609d54f444731b444a8ec99cac56affa3275cb23b1e7052",
+      "first_difference": null
+    },
+    "stderr": {
+      "equal": true,
+      "left_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "right_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "left_canonical_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "right_canonical_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "first_difference": null
+    }
+  },
+  "normalization": {
+    "paths": [
+      "consumer root -> <CONSUMER>",
+      "private pnpm store -> <PNPM_STORE>",
+      "private npm cache -> <NPM_CACHE>",
+      "tmp -> <TMP>",
+      "home -> <HOME>"
+    ],
+    "volatile": [
+      "elapsed durations -> <TIME>",
+      "pnpm progress/download/store-location lines filtered",
+      "email addresses -> <EMAIL>"
+    ]
+  }
+}

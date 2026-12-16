@@ -1,0 +1,666 @@
+{
+  "bundle": "wp-simplify-decouple-ci-2026-12/closeout-2/controls",
+  "scope": "Sanitized audit controls and DEP-COMPAT P-01 through P-26 and P-17 mapping. No acceptance verdict.",
+  "candidate": {
+    "commit": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+    "tree": "39bda937ab9784502880768ee7171aab466a7278",
+    "archive_sha256": "584ad7f6ee126c26204eea896b08d188df6676361f3a80cdc129db1dee8b785d",
+    "node_version": "v24.22.3",
+    "git_version": "git version 2.53.0",
+    "control_dependency": {
+      "package": "yaml",
+      "version": "2.9.1",
+      "package_json_sha256": "1c6441703d8204a23ded0d37ddf57c3b69d821dc392f20852d1f605bb9b8861c",
+      "mode": "isolated read-only symlink inside scratch archive; no install or shared-tree write"
+    }
+  },
+  "baseline_p17": {
+    "commit": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+    "tree": "12a1dcdfd74375906357e23fb3cd3f72faf45722"
+  },
+  "contract_inputs": {
+    "docs/wp-l5-dep-compat-contract-v3.md": "d271e92dc37a809d29a1e1d573079ffc06e1f745dade307b04f98dadf028ba64",
+    "docs/wp-l5-dep-compat-contract-delta-v3.1.md": "33c2afee0d6000352faa8b31553e69d0375d6a6a03955a3916d6f5ade9725782",
+    "docs/contract-activation-dep-compat-2026-12-14.md": "975c311e98ae75d6488d009589b6f4eb0ed3b6b1aa0c70cc17ec877b5d539fb8",
+    "openspec/changes/simplify-decouple-ci/design.md": "d7b03d806629e5ab4ebf233eafea46647ce77c8d38672f6380e01dcc35b3c324"
+  },
+  "dirty_exclusion": {
+    "clean_scripts_only": true,
+    "dirty_scripts_excluded_clean": true,
+    "control_scripts_clean": true,
+    "dirty_files": [
+      {
+        "path": "openspec/changes/simplify-decouple-ci/tasks.md",
+        "worktree_sha256": "fe0ddb637976016db33ed3c22e6e9d7c4e01a31246d926229e7bcfcbfef2c08f",
+        "archive_sha256": "82149dcc4b3703fc2518d2504c08c03bc211bb24bf84cf06f5a6b6bce8df78c9",
+        "committed_blob_sha256": "82149dcc4b3703fc2518d2504c08c03bc211bb24bf84cf06f5a6b6bce8df78c9",
+        "archive_matches_commit": true,
+        "worktree_edits_excluded_from_archive": true
+      },
+      {
+        "path": "scripts/lib/consumer-contract.mjs",
+        "worktree_sha256": "e4737e2b8ebad1ca6d1364118cf1d8b505db2dbfcffee24aba074fb695c017a2",
+        "archive_sha256": "3be5e846fe41b7c5d4d3f725e94e39d7bfa5b39ccbc3ff94bfe0a9440b864287",
+        "committed_blob_sha256": "3be5e846fe41b7c5d4d3f725e94e39d7bfa5b39ccbc3ff94bfe0a9440b864287",
+        "archive_matches_commit": true,
+        "worktree_edits_excluded_from_archive": true
+      },
+      {
+        "path": "scripts/lib/dep-compat-consumer.mjs",
+        "worktree_sha256": "02fa08c6359015c4847ab7b2d6c69433c69784d292c75f7e1cb3a161d7d38eb0",
+        "archive_sha256": "647be121d158894e1ee9da13e6397684e43789977b350e7ba4ca7f02f991609e",
+        "committed_blob_sha256": "647be121d158894e1ee9da13e6397684e43789977b350e7ba4ca7f02f991609e",
+        "archive_matches_commit": true,
+        "worktree_edits_excluded_from_archive": true
+      },
+      {
+        "path": "scripts/wp-l5-dep-compat.test.mjs",
+        "worktree_sha256": "2a1f44527477539996b3976c74c669c6a01a00b1b5a6d89946a18391e66692d4",
+        "archive_sha256": "f380cd29126bb894d3ca3ba313e050662cd783981a7e7de7b7f61ac89d878d9c",
+        "committed_blob_sha256": "f380cd29126bb894d3ca3ba313e050662cd783981a7e7de7b7f61ac89d878d9c",
+        "archive_matches_commit": true,
+        "worktree_edits_excluded_from_archive": true
+      }
+    ],
+    "clean_control_scripts": [
+      {
+        "path": "scripts/check-dep-peer-compat.mjs",
+        "archive_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "committed_blob_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "archive_matches_commit": true
+      },
+      {
+        "path": "scripts/check-package-boundary.mjs",
+        "archive_sha256": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f",
+        "committed_blob_sha256": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f",
+        "archive_matches_commit": true
+      }
+    ]
+  },
+  "p13": {
+    "check_source_path": "scripts/check-dep-peer-compat.mjs",
+    "check_source_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+    "unsatisfied_peer_failures": [
+      "@astrojs/mdx@8.2.0 requires astro ^7.5.0; manifest supplies 7.4.14",
+      "@astrojs/mdx@8.2.0 requires @astrojs/markdown-satteri ^0.5.0; manifest supplies 0.4.10"
+    ],
+    "unsatisfied_peer_failed_as_expected": true,
+    "admitted_range_rejection": "admitted @astrojs/mdx range permits 8.2.0: @astrojs/mdx@8.2.0 requires astro ^7.5.0; manifest supplies 7.4.14; @astrojs/mdx@8.2.0 requires @astrojs/markdown-satteri ^0.5.0; manifest supplies 0.4.10",
+    "admitted_range_diagnostic_matched": true
+  },
+  "p14": {
+    "distinct_failure_messages": 4,
+    "conditions": [
+      {
+        "condition": "unsatisfied_peer",
+        "diagnostics": [
+          "admitted @astrojs/mdx range permits 8.2.0: @astrojs/mdx@8.2.0 requires astro ^7.5.0; manifest supplies 7.4.14; @astrojs/mdx@8.2.0 requires @astrojs/markdown-satteri ^0.5.0; manifest supplies 0.4.10"
+        ]
+      },
+      {
+        "condition": "missing_or_unparseable_evidence",
+        "diagnostics": [
+          "missing or unparseable packed manifest",
+          "missing @astrojs/mdx dependency"
+        ]
+      },
+      {
+        "condition": "prohibited_resolver_configuration",
+        "diagnostics": [
+          "prohibited resolver configuration: package.json overrides",
+          "prohibited resolver configuration: package.json resolutions",
+          "weakened peer enforcement in consumer .npmrc: /legacy-peer-deps\\s*=\\s*true/i"
+        ]
+      },
+      {
+        "condition": "unproved_range_invariant",
+        "diagnostics": [
+          "cannot establish §3.1 invariant for @astrojs/mdx declaration \">=8.1.6 <9.0.0\""
+        ]
+      }
+    ]
+  },
+  "p16": {
+    "nc1_fired": true,
+    "nc2_fired": true,
+    "nc3_fired": true,
+    "restored_after_each": true,
+    "restorations": [
+      {
+        "control": "NC-1_incompatible_peer_pair",
+        "target_fixture": "positive-fixture.json",
+        "pristine_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "negative_state_sha256": "0dd61dc14d11dc06d47e262157631fe6a2b7e08bca59a19e954fe0fff18b7c2a",
+        "restored_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "negative_control_fired": true,
+        "fixture_restored": true,
+        "check_source_before_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_after_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_unchanged": true,
+        "positive_check_after_restore": true
+      },
+      {
+        "control": "NC-2_overrides",
+        "target_fixture": "positive-fixture.json",
+        "pristine_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "negative_state_sha256": "56877f9deebe586864173cfbbf3ec9617ec1cea2785aeb0955c483742aea10ab",
+        "restored_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "negative_control_fired": true,
+        "fixture_restored": true,
+        "check_source_before_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_after_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_unchanged": true,
+        "positive_check_after_restore": true
+      },
+      {
+        "control": "NC-2_resolutions",
+        "target_fixture": "positive-fixture.json",
+        "pristine_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "negative_state_sha256": "eb24ec059156f797cf3a509f386109d6730fd8daea04acf01e73ea56c8aa7c59",
+        "restored_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "negative_control_fired": true,
+        "fixture_restored": true,
+        "check_source_before_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_after_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_unchanged": true,
+        "positive_check_after_restore": true
+      },
+      {
+        "control": "NC-3_npmrc_legacy",
+        "target_fixture": "positive-consumer.npmrc",
+        "pristine_sha256": "61540fd325e2b04781e458c6755e0dfe6943ac7d79bf750d381311c7c69e4f37",
+        "negative_state_sha256": "a093bb2fed59d699b7f9a62a5203cc196054c624e9c39c6d908c9e7db5dd2464",
+        "restored_sha256": "61540fd325e2b04781e458c6755e0dfe6943ac7d79bf750d381311c7c69e4f37",
+        "negative_control_fired": true,
+        "fixture_restored": true,
+        "check_source_before_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_after_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_unchanged": true,
+        "positive_check_after_restore": true
+      },
+      {
+        "control": "NC-3_npmrc_strict_false",
+        "target_fixture": "positive-consumer.npmrc",
+        "pristine_sha256": "61540fd325e2b04781e458c6755e0dfe6943ac7d79bf750d381311c7c69e4f37",
+        "negative_state_sha256": "474e8b3392fc0c864d7433e50eee230a9d14b76995272f44f00425a0ef79eec7",
+        "restored_sha256": "61540fd325e2b04781e458c6755e0dfe6943ac7d79bf750d381311c7c69e4f37",
+        "negative_control_fired": true,
+        "fixture_restored": true,
+        "check_source_before_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_after_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_unchanged": true,
+        "positive_check_after_restore": true
+      },
+      {
+        "control": "NC-3_pnpm_rules",
+        "target_fixture": "positive-consumer-pnpm-workspace.yaml",
+        "pristine_sha256": "db3c51674d1930e0464e4f412cf39898925d71e5c0e3b0d7ed9027478dc11781",
+        "negative_state_sha256": "3c4f82a8da8ede34c2882b4124123c2eac9f45e75d496af8ef02e097288e8e82",
+        "restored_sha256": "db3c51674d1930e0464e4f412cf39898925d71e5c0e3b0d7ed9027478dc11781",
+        "negative_control_fired": true,
+        "fixture_restored": true,
+        "check_source_before_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_after_sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "check_source_unchanged": true,
+        "positive_check_after_restore": true
+      }
+    ]
+  },
+  "p15": {
+    "workflow": {
+      "path": ".github/workflows/build.yml",
+      "sha256": "00849d6d2a72a0938121ba8f4114e24b4add9adad016acb5b4aa334a8ab45062",
+      "l5_baseline": "4b9519372c18311b7a09ed38feff980aeff5d714",
+      "step_name": "Run frozen package checks when applicable",
+      "step_line": 162,
+      "function_lines": [
+        170,
+        183
+      ],
+      "invocation_lines": [
+        {
+          "line": 220,
+          "text": "run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \\"
+        },
+        {
+          "line": 221,
+          "text": "package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \\"
+        },
+        {
+          "line": 222,
+          "text": "scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/"
+        }
+      ],
+      "invocation_count": 1,
+      "test_file": "scripts/wp-l5-dep-compat.test.mjs",
+      "product_paths": [
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/check-dep-peer-compat.mjs",
+        "scripts/lib/dep-compat-consumer.mjs",
+        "scripts/fixtures/wp-l5-dep-compat/"
+      ]
+    },
+    "referenced_paths": [
+      {
+        "path": "scripts/wp-l5-dep-compat.test.mjs",
+        "exists": true,
+        "kind": "file"
+      },
+      {
+        "path": "package.json",
+        "exists": true,
+        "kind": "file"
+      },
+      {
+        "path": "pnpm-lock.yaml",
+        "exists": true,
+        "kind": "file"
+      },
+      {
+        "path": "scripts/check-dep-peer-compat.mjs",
+        "exists": true,
+        "kind": "file"
+      },
+      {
+        "path": "scripts/lib/dep-compat-consumer.mjs",
+        "exists": true,
+        "kind": "file"
+      },
+      {
+        "path": "scripts/fixtures/wp-l5-dep-compat/",
+        "exists": true,
+        "kind": "directory"
+      }
+    ],
+    "guard_present": true,
+    "active_wiring_present": true,
+    "guard_harness": {
+      "cases": [
+        {
+          "case_id": "applicable_test_file_present",
+          "exit_code": 0,
+          "stdout": "+ node --import tsx --test scripts/dummy.test.mjs",
+          "stderr": "",
+          "fake_node_invocation": "--import tsx --test scripts/dummy.test.mjs",
+          "passed": true
+        },
+        {
+          "case_id": "check_absent_no_product_change",
+          "exit_code": 0,
+          "stdout": "FIXTURE: NOT APPLICABLE; package implementation is absent",
+          "stderr": "",
+          "fake_node_invocation": "",
+          "passed": true
+        },
+        {
+          "case_id": "check_removed_product_changed",
+          "exit_code": 1,
+          "stdout": "::error::FIXTURE changed the product tree but scripts/dummy.test.mjs is missing",
+          "stderr": "",
+          "fake_node_invocation": "",
+          "passed": true
+        }
+      ],
+      "observed_expected_results": true
+    },
+    "removal_of_invocation_proof": {
+      "local_proof_feasible": false,
+      "static_wiring_present": true,
+      "reason": "Deleting the WP-L5-DEP-COMPAT run_package_tests invocation removes the only candidate-local trigger. Candidate-bound CI mutation/run or independent workflow-diff review is required to prove invocation removal fails CI."
+    },
+    "gaps": [
+      "No candidate-bound CI run or run link showing the DEP-COMPAT check executed is included.",
+      "Invocation or guard removal failure is not locally provable from the candidate workflow. Candidate-bound CI mutation and execution or independent workflow-diff review is required.",
+      "The guard harness uses an isolated dummy fixture and fake node executable. It does not execute candidate tests.",
+      "Prospective v3.1 section 5.3 and P-15 are not active and are not evaluated by these controls."
+    ]
+  },
+  "p17": {
+    "candidate_enumeration": {
+      "files_scanned": [
+        {
+          "file": ".github/workflows/asset-provenance.yml",
+          "sha256": "7ab942be791ac5d2d0734da4f23e5b98de8b3546a8ebe5f36eeaf69d690c3662",
+          "bytes": 1936
+        },
+        {
+          "file": ".github/workflows/biome.yml",
+          "sha256": "39adf3b81f805992482a0295a25a4d48c3ff32e10293391547585a0e19d0dc6b",
+          "bytes": 1408
+        },
+        {
+          "file": ".github/workflows/build.yml",
+          "sha256": "00849d6d2a72a0938121ba8f4114e24b4add9adad016acb5b4aa334a8ab45062",
+          "bytes": 14884
+        },
+        {
+          "file": ".github/workflows/deploy.yml",
+          "sha256": "123b59d0443af633b9059789aa0479a77a2d28d409251cfbd77e40246b7695da",
+          "bytes": 1623
+        },
+        {
+          "file": ".npmrc",
+          "sha256": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "bytes": 38
+        },
+        {
+          "file": "package.json",
+          "sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "bytes": 7143
+        },
+        {
+          "file": "pnpm-lock.yaml",
+          "sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          "bytes": 326371
+        },
+        {
+          "file": "pnpm-workspace.yaml",
+          "sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "bytes": 147
+        },
+        {
+          "file": "starter/package.json",
+          "sha256": "7075dc9ee67d47a7e6b7f14e88b0c1d4ed17dbb46a02f05a7567c8034e6b65d4",
+          "bytes": 373
+        }
+      ],
+      "config_keys": [
+        {
+          "file": "pnpm-lock.yaml",
+          "line": 184,
+          "key": "overrides",
+          "text": "overrides:",
+          "file_sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176"
+        },
+        {
+          "file": "pnpm-workspace.yaml",
+          "line": 8,
+          "key": "overrides",
+          "text": "overrides:",
+          "file_sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622"
+        }
+      ],
+      "override_entries": [
+        {
+          "file": "pnpm-lock.yaml",
+          "line": 185,
+          "key": "katex",
+          "value": "^0.19.1",
+          "text": "katex: ^0.19.1",
+          "source_kind": "yaml_overrides",
+          "json_path": null,
+          "peer_package_reference": false,
+          "classification": "requires_graph_classification",
+          "file_sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176"
+        },
+        {
+          "file": "pnpm-workspace.yaml",
+          "line": 9,
+          "key": "katex",
+          "value": "\"^0.19.1\"",
+          "text": "katex: \"^0.19.1\"",
+          "source_kind": "yaml_overrides",
+          "json_path": null,
+          "peer_package_reference": false,
+          "classification": "requires_graph_classification",
+          "file_sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622"
+        }
+      ],
+      "suppression_or_force": [],
+      "summary": {
+        "file_count": 9,
+        "config_key_count": 2,
+        "override_entry_count": 2,
+        "suppression_or_force_count": 0,
+        "named_peer_override_entry_count": 0,
+        "any_named_peer_override": false,
+        "any_suppression_or_force": false,
+        "enumeration_complete": true,
+        "requires_independent_graph_proof": true
+      }
+    },
+    "diff_vs_baseline": {
+      "baseline_commit": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+      "candidate_commit": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+      "files": [
+        {
+          "path": ".github/workflows/asset-provenance.yml",
+          "baseline_sha256": "583dfbac8f953c0ec57c9f94f69f507472563707625cea4a276c12e40b333ea1",
+          "candidate_sha256": "7ab942be791ac5d2d0734da4f23e5b98de8b3546a8ebe5f36eeaf69d690c3662",
+          "change": "changed"
+        },
+        {
+          "path": ".github/workflows/biome.yml",
+          "baseline_sha256": "e992b83cd001993f358babc8e71379a99facab06fbd3bb8c6593ba1cf7379d3c",
+          "candidate_sha256": "39adf3b81f805992482a0295a25a4d48c3ff32e10293391547585a0e19d0dc6b",
+          "change": "changed"
+        },
+        {
+          "path": ".github/workflows/build.yml",
+          "baseline_sha256": "9460e70b1569f4ca429dc2dbf3b6651fdcaa80dd658bc68166cd4976a30f9378",
+          "candidate_sha256": "00849d6d2a72a0938121ba8f4114e24b4add9adad016acb5b4aa334a8ab45062",
+          "change": "changed"
+        },
+        {
+          "path": ".github/workflows/deploy.yml",
+          "baseline_sha256": "123b59d0443af633b9059789aa0479a77a2d28d409251cfbd77e40246b7695da",
+          "candidate_sha256": "123b59d0443af633b9059789aa0479a77a2d28d409251cfbd77e40246b7695da",
+          "change": "unchanged"
+        },
+        {
+          "path": ".npmrc",
+          "baseline_sha256": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "candidate_sha256": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "change": "unchanged"
+        },
+        {
+          "path": "package.json",
+          "baseline_sha256": "20e069078edd3d28b6b3f2926a8361c1736176f0b463c7bc25dcf4dd779b856c",
+          "candidate_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "change": "changed"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "baseline_sha256": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06",
+          "candidate_sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          "change": "changed"
+        },
+        {
+          "path": "pnpm-workspace.yaml",
+          "baseline_sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "candidate_sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "change": "unchanged"
+        },
+        {
+          "path": "starter/package.json",
+          "baseline_sha256": "7075dc9ee67d47a7e6b7f14e88b0c1d4ed17dbb46a02f05a7567c8034e6b65d4",
+          "candidate_sha256": "7075dc9ee67d47a7e6b7f14e88b0c1d4ed17dbb46a02f05a7567c8034e6b65d4",
+          "change": "unchanged"
+        }
+      ],
+      "workspace_override": {
+        "path": "pnpm-workspace.yaml",
+        "line": 9,
+        "key": "katex",
+        "value": "^0.19.1",
+        "workspace_file_unchanged": true
+      },
+      "lockfile_override": {
+        "path": "pnpm-lock.yaml",
+        "lines": [
+          184,
+          185
+        ],
+        "key": "katex",
+        "value": "^0.19.1",
+        "override_block_unchanged": true
+      },
+      "package_resolver_keys_baseline": [],
+      "package_resolver_keys_candidate": [],
+      "npmrc_unchanged": true,
+      "starter_package_json_unchanged": true,
+      "workflow_suppression_or_force_count_baseline": 0,
+      "workflow_suppression_or_force_count_candidate": 0
+    },
+    "five_activation_duties": [
+      {
+        "duty": "complete enumeration",
+        "static_evidence": "9 files scanned, 2 katex override entries at pnpm-workspace.yaml:9 and pnpm-lock.yaml:185, zero suppression or force flags",
+        "gap": "Independent review must confirm the applicable file inventory."
+      },
+      {
+        "duty": "per-entry graph classification",
+        "static_evidence": "Both entries remain requires_graph_classification",
+        "gap": "Actual strict npm and pnpm dependency graphs and machine-checkable classification evidence are required."
+      },
+      {
+        "duty": "non-participation in astro, @astrojs/mdx, or @astrojs/markdown-satteri peer resolution",
+        "static_evidence": "No static name match to the three peers",
+        "gap": "Graph-path proof is required."
+      },
+      {
+        "duty": "no introduction, modification, replacement, relocation, or repurposing",
+        "static_evidence": "Workspace override unchanged, lockfile override block unchanged, no package resolver keys or workflow suppression flags introduced",
+        "gap": "Independent review of the complete change set and lockfile context is required."
+      },
+      {
+        "duty": "no dependence on a retained override",
+        "static_evidence": "None",
+        "gap": "Actual strict graphs and comparison or removal analysis are required."
+      }
+    ]
+  },
+  "unchanged_inputs": {
+    "all_present_and_unchanged": true,
+    "files": [
+      {
+        "group": "p01_p03",
+        "path": "package.json",
+        "sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p01_p03",
+        "path": "pnpm-lock.yaml",
+        "sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p01_p03",
+        "path": "pnpm-workspace.yaml",
+        "sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p01_p03",
+        "path": "docs/wp-l5-dep-compat-supported-versions.md",
+        "sha256": "2f23565c629db106098f63c87838a25646380b7d52f85bbed9085bc1ce94c479",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p01_p03",
+        "path": "docs/wp-l5-dep-compat-contract-v3.md",
+        "sha256": "d271e92dc37a809d29a1e1d573079ffc06e1f745dade307b04f98dadf028ba64",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p01_p03",
+        "path": "docs/wp-l5-dep-compat-contract-delta-v3.1.md",
+        "sha256": "33c2afee0d6000352faa8b31553e69d0375d6a6a03955a3916d6f5ade9725782",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p01_p03",
+        "path": "scripts/check-dep-peer-compat.mjs",
+        "sha256": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p01_p03",
+        "path": "scripts/check-package-boundary.mjs",
+        "sha256": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p25",
+        "path": "docs/wp-l5-r9-contract.md",
+        "sha256": "c09e5e8187162d81fe08657c33f8ed37273a25d049ebd329a7d4fe7659db146c",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p25",
+        "path": "docs/wp-l5-r9-contract-delta-v1.1.md",
+        "sha256": "66d255a05568e5c469a36d9dad9ecbb7144218a4e5f0bfd66823adb14852e3ae",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p25",
+        "path": "docs/wp-l5-r9-contract-delta-v1.2.md",
+        "sha256": "232bba2168bf7efc4ed0bd26964cc773b83385e1c0d8804f9acc888b4c28995a",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p25",
+        "path": "docs/wp-l5-r9-contract-delta-v1.3.md",
+        "sha256": "9dec5309660603800c0b36033c7ddff04e93cc4f05e548ddd78718a5ac03cde9",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p25",
+        "path": "docs/contract-activation-2026-12-14.md",
+        "sha256": "6f2a8019a8899855da27dfb4bdce06559b4c6973bc13957febca6718b3ae8255",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p25",
+        "path": "scripts/package-boundary.test.mjs",
+        "sha256": "14fea961ed0bf28ec510514abc8160cb04b309b44e9a748ae1f61ae6cd5f933c",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p25",
+        "path": "scripts/content-publication-consistency.test.mjs",
+        "sha256": "4532db4997150d1bdfd1ba71032d2a9339ed3dfdc691cf2e95ea573d0feefc67",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p25",
+        "path": "scripts/content-identity.test.mjs",
+        "sha256": "3586f7d12e7ff575544ec1752b69722e1b9a5be8f12850e7c24508d994637d42",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p25",
+        "path": "scripts/lib/consumer-contract.mjs",
+        "sha256": "3be5e846fe41b7c5d4d3f725e94e39d7bfa5b39ccbc3ff94bfe0a9440b864287",
+        "unchanged_before_after": true
+      },
+      {
+        "group": "p25",
+        "path": "scripts/build-theme-package.mjs",
+        "sha256": "29f07f74fd6de510f93cdf0432c2d25ad3ae48469b5ff4e39fac4a2c000bb828",
+        "unchanged_before_after": true
+      }
+    ]
+  },
+  "capacity": {
+    "before": {
+      "available_gib": 28,
+      "used_percent": 77
+    },
+    "after": {
+      "available_gib": 28,
+      "used_percent": 77
+    },
+    "scope": "controls run only. Not a substitute for per-install and per-build capacity logs."
+  },
+  "limitations": [
+    "No installs, builds, package-manager matrix runs, existing test reruns, or I4E replay were performed.",
+    "P13, P14, and P16 are direct function controls on archived scripts and isolated fixtures.",
+    "P15 lacks a candidate-bound CI run and a locally provable invocation-removal failure.",
+    "P17 is static enumeration and diff only. Graph classification and non-participation proof remain open.",
+    "P01 through P03 and P25 input hashes verify integrity only and do not re-qualify those predicates.",
+    "No acceptance, PASS, FAIL, activation, cutover, integration, release, or replay determination is made."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-12-16T12:39:55.561Z",
+  "command": [
+    "/usr/bin/npm",
+    "pack",
+    "--foreground-scripts",
+    "--pack-destination=$RUN/pack",
+    "--registry=https://registry.npmjs.org/"
+  ],
+  "exit": 0,
+  "script": "node scripts/build-theme-package.mjs",
+  "script_expected": "node scripts/build-theme-package.mjs",
+  "forbidden_lifecycle_scripts": [],
+  "dist_present_before_pack": false,
+  "completion_marker": "build-theme-package: dist/ ready",
+  "completion_marker_observed": true,
+  "built_dist": {
+    "file_count": 11,
+    "aggregate_sha256": "717f55001e618241120c47c7916479d8badac7cc21435350d265b55f9efbb843"
+  },
+  "packed_dist": {
+    "file_count": 11,
+    "aggregate_sha256": "717f55001e618241120c47c7916479d8badac7cc21435350d265b55f9efbb843"
+  },
+  "packed_dist_matches_built_dist": true
+}

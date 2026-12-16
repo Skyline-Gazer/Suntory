@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "kind": "pre-cutover-katex-override-baseline",
+  "preparedAt": "2026-12-16T12:44:27.710Z",
+  "observedHead": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+  "tooling": {
+    "node": "v24.22.3",
+    "yamlVersion": "2.9.1"
+  },
+  "sourceFiles": {
+    "package.json": {
+      "sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+      "bytes": 7143
+    },
+    "starter/package.json": {
+      "sha256": "7075dc9ee67d47a7e6b7f14e88b0c1d4ed17dbb46a02f05a7567c8034e6b65d4",
+      "bytes": 373
+    },
+    "pnpm-workspace.yaml": {
+      "sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+      "bytes": 147
+    },
+    "pnpm-lock.yaml": {
+      "sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+      "bytes": 326371
+    },
+    ".npmrc": {
+      "sha256": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+      "bytes": 38
+    }
+  },
+  "overrideEnumeration": {
+    "repoOverrides": [
+      {
+        "file": "pnpm-workspace.yaml",
+        "keyLine": 8,
+        "entryLine": 9,
+        "key": "katex",
+        "value": "^0.19.1",
+        "classification": "pre-existing"
+      },
+      {
+        "file": "pnpm-lock.yaml",
+        "keyLine": 184,
+        "entryLine": 185,
+        "key": "katex",
+        "value": "^0.19.1",
+        "classification": "pre-existing"
+      }
+    ],
+    "manifestOverrideBlocks": [],
+    "directDependencies": [
+      {
+        "file": "package.json",
+        "section": "dependencies",
+        "line": 80,
+        "key": "katex",
+        "value": "^0.19.1",
+        "kind": "direct-dependency-not-an-override"
+      },
+      {
+        "file": "package.json",
+        "section": "dependencies",
+        "line": 90,
+        "key": "rehype-katex",
+        "value": "^7.0.1",
+        "kind": "direct-dependency-not-an-override"
+      }
+    ],
+    "otherResolverSettings": {
+      "packageJsonOverrides": null,
+      "packageJsonResolutions": null,
+      "packageJsonPnpm": null,
+      "starterOverrides": null,
+      "starterResolutions": null
+    }
+  },
+  "graphNonparticipation": {
+    "lockfile": "pnpm-lock.yaml",
+    "lockfileSha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+    "lockfileDocumentCount": 2,
+    "mainLockDocumentIndex": 1,
+    "settings": {
+      "autoInstallPeers": true,
+      "excludeLinksFromLockfile": false
+    },
+    "targets": {
+      "astro": {
+        "package": "astro",
+        "version": "7.4.14",
+        "rootSnapshots": [
+          "astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1)"
+        ],
+        "results": [
+          {
+            "rootSnapshot": "astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1)",
+            "reachableSnapshots": 473,
+            "katexSnapshots": [],
+            "missingSnapshots": []
+          }
+        ],
+        "katexReachable": false,
+        "incomplete": false
+      },
+      "mdx": {
+        "package": "@astrojs/mdx",
+        "version": "8.1.6",
+        "rootSnapshots": [
+          "@astrojs/mdx@8.1.6(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@astrojs/markdown-satteri@0.4.10)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))"
+        ],
+        "results": [
+          {
+            "rootSnapshot": "@astrojs/mdx@8.1.6(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@astrojs/markdown-satteri@0.4.10)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))",
+            "reachableSnapshots": 474,
+            "katexSnapshots": [],
+            "missingSnapshots": []
+          }
+        ],
+        "katexReachable": false,
+        "incomplete": false
+      },
+      "markdown-satteri": {
+        "package": "@astrojs/markdown-satteri",
+        "version": "0.4.10",
+        "rootSnapshots": [
+          "@astrojs/markdown-satteri@0.4.10"
+        ],
+        "results": [
+          {
+            "rootSnapshot": "@astrojs/markdown-satteri@0.4.10",
+            "reachableSnapshots": 82,
+            "katexSnapshots": [],
+            "missingSnapshots": []
+          }
+        ],
+        "katexReachable": false,
+        "incomplete": false
+      }
+    },
+    "allKatexDependencyReferences": [
+      {
+        "snapshot": "micromark-extension-math@3.1.0",
+        "section": "dependencies",
+        "resolvedOrRange": "0.19.1"
+      },
+      {
+        "snapshot": "rehype-katex@7.0.1",
+        "section": "dependencies",
+        "resolvedOrRange": "0.19.1"
+      }
+    ],
+    "katexSnapshot": {
+      "key": "katex@0.19.1",
+      "present": true,
+      "snapshot": {
+        "dependencies": {
+          "commander": "15.0.0"
+        }
+      }
+    },
+    "installedManifests": {
+      "astro": {
+        "name": "astro",
+        "version": "7.4.14",
+        "sha256": "6aabf9f07fe29b62bd3dd0f562773b8130adfbfdf88953d35f73f10b52584ae9",
+        "bytes": 8036,
+        "hasKatex": {
+          "dependencies": false,
+          "optionalDependencies": false,
+          "peerDependencies": false
+        },
+        "peerDependencies": {
+          "@astrojs/markdown-remark": "^7.3.0"
+        }
+      },
+      "@astrojs/mdx": {
+        "name": "@astrojs/mdx",
+        "version": "8.1.6",
+        "sha256": "460d97826c93f1cd90363af771647cbf4b71bb7ebb96af604ff576f03c5eb89b",
+        "bytes": 2050,
+        "hasKatex": {
+          "dependencies": false,
+          "optionalDependencies": false,
+          "peerDependencies": false
+        },
+        "peerDependencies": {
+          "@astrojs/markdown-remark": "^7.3.0",
+          "@astrojs/markdown-satteri": "^0.4.0",
+          "astro": "^7.2.10"
+        }
+      },
+      "@astrojs/markdown-satteri": {
+        "name": "@astrojs/markdown-satteri",
+        "version": "0.4.10",
+        "sha256": "678a0e5d439fb7bf36514986111ddb4eab20133028c137f8c1964caf4c60bf22",
+        "bytes": 1068,
+        "hasKatex": {
+          "dependencies": false,
+          "optionalDependencies": false,
+          "peerDependencies": false
+        },
+        "peerDependencies": {}
+      },
+      "katex": {
+        "name": "katex",
+        "version": "0.19.1",
+        "sha256": "b4f886cca569791ed1c44ccc02e40885163fe53d45251b00f0a5b584b925b9e6",
+        "bytes": 7282,
+        "hasKatex": {
+          "dependencies": false,
+          "optionalDependencies": false,
+          "peerDependencies": false
+        },
+        "peerDependencies": {}
+      }
+    },
+    "checks": {
+      "allTargetsPresent": true,
+      "noKatexReachability": true,
+      "noInstalledKatexDependency": true,
+      "noTargetOverride": true,
+      "noManifestOverrides": true
+    },
+    "nonparticipationProven": true,
+    "conclusion": "The pre-existing katex override is enumerated with file and line and does not participate in astro, @astrojs/mdx or @astrojs/markdown-satteri peer resolution in the recorded baseline."
+  }
+}

@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "kind": "s154-generation8-peer-attribution-correction",
+  "generatedAt": "2026-12-16T12:53:58.696Z",
+  "status": "CORRECTED_ATTRIBUTION",
+  "scope": {
+    "worktreeHead": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+    "packSha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+    "evidenceMode": "read-only-existing-install-evidence",
+    "newInstalls": 0,
+    "builds": 0,
+    "networkRequests": 0,
+    "productEdits": 0,
+    "cleanupPerformed": false,
+    "historicalReplay": false
+  },
+  "correction": {
+    "supersedesResidueAttributionIn": [
+      "followup.md",
+      "followup.json"
+    ],
+    "priorFilesModified": false,
+    "correctedClassification": "theme-attributable-optional-bundled-hoisting-residue",
+    "uniqueNpmRootDiagnostics": 6,
+    "themeAttributableResidueCount": 6,
+    "unclassifiedCount": 0
+  },
+  "preservedPriorEvidence": {
+    "unchanged": true,
+    "files": [
+      {
+        "relativePath": "followup.md",
+        "sha256": "278b0687c92e2b0a2c7bfdc3724cfbece6edb127d860f697d2067d85334d1f5b",
+        "bytes": 6118
+      },
+      {
+        "relativePath": "followup.json",
+        "sha256": "99a88d733b9e3cd35f85c36e8cc9815aa49c3320eedec483993a43777169486f",
+        "bytes": 44010
+      },
+      {
+        "relativePath": "followup.mjs",
+        "sha256": "b6d2510b70cf0fb8e349be26ec9805ac3fbc11b5e4d5527da64a0f7708399ace",
+        "bytes": 38438
+      },
+      {
+        "relativePath": "followup.SHA256SUMS",
+        "sha256": "89a6a70f89a4f2af1fe5a4124dd4c921eeea8b483f44e49430b0df0af5521d9b",
+        "bytes": 237
+      }
+    ]
+  },
+  "themeTriggerChain": {
+    "summary": "The only npm graph path to @tailwindcss/oxide-wasm32-wasi is through suntory-theme, @tailwindcss/vite, and @tailwindcss/oxide optionalDependencies. The optional bundle declares and bundles the six packages that appear as npm root residue.",
+    "nodes": [
+      {
+        "name": "suntory-theme",
+        "version": "6.17.0",
+        "relativePackageJson": "node_modules/suntory-theme/package.json",
+        "packageJsonSha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615"
+      },
+      {
+        "name": "@tailwindcss/vite",
+        "version": "4.3.5",
+        "relativePackageJson": "node_modules/@tailwindcss/vite/package.json",
+        "packageJsonSha256": "c26068c39e5ca3d846efa3ab6a1b2bc60f5d52d99cc6b15b10562db235db2315"
+      },
+      {
+        "name": "@tailwindcss/oxide",
+        "version": "4.3.5",
+        "relativePackageJson": "node_modules/@tailwindcss/oxide/package.json",
+        "packageJsonSha256": "367d97370c4ce4e4c7ebb2720a2fd17e6da1ef53ab270220cc8a82e4bddcbc13"
+      },
+      {
+        "name": "@tailwindcss/oxide-wasm32-wasi",
+        "version": "4.3.5",
+        "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/package.json",
+        "packageJsonSha256": "f7fbfd8769992c4b48e75661a19851b5302ca87f679f949c9f69ba395a6275d2"
+      }
+    ],
+    "edges": [
+      {
+        "from": "suntory-theme@6.17.0",
+        "to": "@tailwindcss/vite@4.3.5",
+        "edgeType": "dependencies",
+        "declaredRange": "^4.3.5"
+      },
+      {
+        "from": "@tailwindcss/vite@4.3.5",
+        "to": "@tailwindcss/oxide@4.3.5",
+        "edgeType": "dependencies",
+        "declaredRange": "4.3.5"
+      },
+      {
+        "from": "@tailwindcss/oxide@4.3.5",
+        "to": "@tailwindcss/oxide-wasm32-wasi@4.3.5",
+        "edgeType": "optionalDependencies",
+        "declaredRange": "4.3.5"
+      },
+      {
+        "from": "@tailwindcss/oxide-wasm32-wasi@4.3.5",
+        "to": [
+          "@emnapi/core",
+          "@emnapi/runtime",
+          "@emnapi/wasi-threads",
+          "@napi-rs/wasm-runtime",
+          "@tybys/wasm-util",
+          "tslib"
+        ],
+        "edgeType": "dependencies+bundledDependencies",
+        "declaredRanges": {
+          "@emnapi/core": "^1.11.3",
+          "@emnapi/runtime": "^1.11.3",
+          "@emnapi/wasi-threads": "^1.2.3",
+          "@napi-rs/wasm-runtime": "^1.2.2",
+          "@tybys/wasm-util": "^0.10.3",
+          "tslib": "^2.8.1"
+        },
+        "bundledDependencies": [
+          "@napi-rs/wasm-runtime",
+          "@emnapi/core",
+          "@emnapi/runtime",
+          "@tybys/wasm-util",
+          "@emnapi/wasi-threads",
+          "tslib"
+        ]
+      }
+    ],
+    "npmGraphPathsToOxideWasm": [
+      {
+        "path": [
+          "suntory-theme",
+          "@tailwindcss/vite",
+          "@tailwindcss/oxide",
+          "@tailwindcss/oxide-wasm32-wasi"
+        ],
+        "version": "4.3.5",
+        "extraneous": false
+      }
+    ],
+    "consumerRootDirectDependencies": {
+      "@astrojs/svelte": "9.1.6",
+      "astro": "7.4.14",
+      "suntory-theme": "file:../../pack/suntory-theme-6.17.0.tgz",
+      "svelte": "^5.59.1",
+      "yaml": "^2.9.1"
+    },
+    "consumerRootDeclaresAnyResiduePackage": false
+  },
+  "npmRootResidueEntries": [
+    {
+      "name": "@emnapi/core",
+      "attribution": "theme-attributable-optional-bundled-hoisting-residue",
+      "triggerPath": [
+        "suntory-theme@6.17.0",
+        "@tailwindcss/vite@4.3.5",
+        "@tailwindcss/oxide@4.3.5",
+        "@tailwindcss/oxide-wasm32-wasi@4.3.5",
+        "@emnapi/core@1.11.3"
+      ],
+      "declaredByOptionalBundle": {
+        "manifestRelativePath": "node_modules/@tailwindcss/oxide-wasm32-wasi/package.json",
+        "manifestSha256": "f7fbfd8769992c4b48e75661a19851b5302ca87f679f949c9f69ba395a6275d2",
+        "declaredRange": "^1.11.3",
+        "listedInBundledDependencies": true
+      },
+      "npmRootCopy": {
+        "relativePackageJson": "node_modules/@emnapi/core/package.json",
+        "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+        "version": "1.11.3",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": false
+        },
+        "graphFlags": {
+          "extraneous": true,
+          "overridden": false
+        }
+      },
+      "bundledNestedCopy": {
+        "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core/package.json",
+        "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+        "version": "1.11.3",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": true
+        },
+        "graphFlags": {
+          "extraneous": false,
+          "overridden": false
+        }
+      },
+      "peerSupplyToThemeClosure": false,
+      "explanation": "The root copy is a separately resolved optional version of @emnapi/core, declared by @tailwindcss/oxide-wasm32-wasi@4.3.5 and reached only through the theme trigger chain. npm marks the root copy extraneous at consumer root, while the bundled nested copy remains inside the theme-triggered optional bundle. Both versions satisfy the bundle range ^1.11.3."
+    },
+    {
+      "name": "@emnapi/runtime",
+      "attribution": "theme-attributable-optional-bundled-hoisting-residue",
+      "triggerPath": [
+        "suntory-theme@6.17.0",
+        "@tailwindcss/vite@4.3.5",
+        "@tailwindcss/oxide@4.3.5",
+        "@tailwindcss/oxide-wasm32-wasi@4.3.5",
+        "@emnapi/runtime@1.11.3"
+      ],
+      "declaredByOptionalBundle": {
+        "manifestRelativePath": "node_modules/@tailwindcss/oxide-wasm32-wasi/package.json",
+        "manifestSha256": "f7fbfd8769992c4b48e75661a19851b5302ca87f679f949c9f69ba395a6275d2",
+        "declaredRange": "^1.11.3",
+        "listedInBundledDependencies": true
+      },
+      "npmRootCopy": {
+        "relativePackageJson": "node_modules/@emnapi/runtime/package.json",
+        "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+        "version": "1.11.3",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": false
+        },
+        "graphFlags": {
+          "extraneous": true,
+          "overridden": false
+        }
+      },
+      "bundledNestedCopy": {
+        "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime/package.json",
+        "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+        "version": "1.11.3",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": true
+        },
+        "graphFlags": {
+          "extraneous": false,
+          "overridden": false
+        }
+      },
+      "peerSupplyToThemeClosure": false,
+      "explanation": "The root copy is a separately resolved optional version of @emnapi/runtime, declared by @tailwindcss/oxide-wasm32-wasi@4.3.5 and reached only through the theme trigger chain. npm marks the root copy extraneous at consumer root, while the bundled nested copy remains inside the theme-triggered optional bundle. Both versions satisfy the bundle range ^1.11.3."
+    },
+    {
+      "name": "@emnapi/wasi-threads",
+      "attribution": "theme-attributable-optional-bundled-hoisting-residue",
+      "triggerPath": [
+        "suntory-theme@6.17.0",
+        "@tailwindcss/vite@4.3.5",
+        "@tailwindcss/oxide@4.3.5",
+        "@tailwindcss/oxide-wasm32-wasi@4.3.5",
+        "@emnapi/wasi-threads@1.2.3"
+      ],
+      "declaredByOptionalBundle": {
+        "manifestRelativePath": "node_modules/@tailwindcss/oxide-wasm32-wasi/package.json",
+        "manifestSha256": "f7fbfd8769992c4b48e75661a19851b5302ca87f679f949c9f69ba395a6275d2",
+        "declaredRange": "^1.2.3",
+        "listedInBundledDependencies": true
+      },
+      "npmRootCopy": {
+        "relativePackageJson": "node_modules/@emnapi/wasi-threads/package.json",
+        "packageJsonSha256": "0b51d849aac71d228be21cd71ad380182193965e03a477e980869228c178df12",
+        "version": "1.2.3",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": false
+        },
+        "graphFlags": {
+          "extraneous": true,
+          "overridden": false
+        }
+      },
+      "bundledNestedCopy": {
+        "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads/package.json",
+        "packageJsonSha256": "0b51d849aac71d228be21cd71ad380182193965e03a477e980869228c178df12",
+        "version": "1.2.3",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": true
+        },
+        "graphFlags": {
+          "extraneous": false,
+          "overridden": false
+        }
+      },
+      "peerSupplyToThemeClosure": false,
+      "explanation": "The root copy is a separately resolved optional version of @emnapi/wasi-threads, declared by @tailwindcss/oxide-wasm32-wasi@4.3.5 and reached only through the theme trigger chain. npm marks the root copy extraneous at consumer root, while the bundled nested copy remains inside the theme-triggered optional bundle. Both versions satisfy the bundle range ^1.2.3."
+    },
+    {
+      "name": "@napi-rs/wasm-runtime",
+      "attribution": "theme-attributable-optional-bundled-hoisting-residue",
+      "triggerPath": [
+        "suntory-theme@6.17.0",
+        "@tailwindcss/vite@4.3.5",
+        "@tailwindcss/oxide@4.3.5",
+        "@tailwindcss/oxide-wasm32-wasi@4.3.5",
+        "@napi-rs/wasm-runtime@1.3.0"
+      ],
+      "declaredByOptionalBundle": {
+        "manifestRelativePath": "node_modules/@tailwindcss/oxide-wasm32-wasi/package.json",
+        "manifestSha256": "f7fbfd8769992c4b48e75661a19851b5302ca87f679f949c9f69ba395a6275d2",
+        "declaredRange": "^1.2.2",
+        "listedInBundledDependencies": true
+      },
+      "npmRootCopy": {
+        "relativePackageJson": "node_modules/@napi-rs/wasm-runtime/package.json",
+        "packageJsonSha256": "dd2f212734ec7062afa1db6151afaf2d85869507de4afab3a1a4f7011aecd749",
+        "version": "1.3.0",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": false
+        },
+        "graphFlags": {
+          "extraneous": true,
+          "overridden": false
+        }
+      },
+      "bundledNestedCopy": {
+        "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime/package.json",
+        "packageJsonSha256": "6f4a99993d18e4e00859967ddb6c1dec7e71787e13fb3cc585aeedd94a2594ac",
+        "version": "1.2.2",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": true
+        },
+        "graphFlags": {
+          "extraneous": false,
+          "overridden": false
+        }
+      },
+      "peerSupplyToThemeClosure": false,
+      "explanation": "The root copy is a separately resolved optional version of @napi-rs/wasm-runtime, declared by @tailwindcss/oxide-wasm32-wasi@4.3.5 and reached only through the theme trigger chain. npm marks the root copy extraneous at consumer root, while the bundled nested copy remains inside the theme-triggered optional bundle. Both versions satisfy the bundle range ^1.2.2."
+    },
+    {
+      "name": "@tybys/wasm-util",
+      "attribution": "theme-attributable-optional-bundled-hoisting-residue",
+      "triggerPath": [
+        "suntory-theme@6.17.0",
+        "@tailwindcss/vite@4.3.5",
+        "@tailwindcss/oxide@4.3.5",
+        "@tailwindcss/oxide-wasm32-wasi@4.3.5",
+        "@tybys/wasm-util@0.10.5"
+      ],
+      "declaredByOptionalBundle": {
+        "manifestRelativePath": "node_modules/@tailwindcss/oxide-wasm32-wasi/package.json",
+        "manifestSha256": "f7fbfd8769992c4b48e75661a19851b5302ca87f679f949c9f69ba395a6275d2",
+        "declaredRange": "^0.10.3",
+        "listedInBundledDependencies": true
+      },
+      "npmRootCopy": {
+        "relativePackageJson": "node_modules/@tybys/wasm-util/package.json",
+        "packageJsonSha256": "8e03a6c411bf372ecad13e7c6b227486b858b5e98daad62b5f2cf0dc4a196e2e",
+        "version": "0.10.5",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": false
+        },
+        "graphFlags": {
+          "extraneous": true,
+          "overridden": false
+        }
+      },
+      "bundledNestedCopy": {
+        "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util/package.json",
+        "packageJsonSha256": "25f12211a053d9b47c9c4604191a8367317898a25445c8455f329a90741c5b61",
+        "version": "0.10.3",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": true
+        },
+        "graphFlags": {
+          "extraneous": false,
+          "overridden": false
+        }
+      },
+      "peerSupplyToThemeClosure": false,
+      "explanation": "The root copy is a separately resolved optional version of @tybys/wasm-util, declared by @tailwindcss/oxide-wasm32-wasi@4.3.5 and reached only through the theme trigger chain. npm marks the root copy extraneous at consumer root, while the bundled nested copy remains inside the theme-triggered optional bundle. Both versions satisfy the bundle range ^0.10.3."
+    },
+    {
+      "name": "tslib",
+      "attribution": "theme-attributable-optional-bundled-hoisting-residue",
+      "triggerPath": [
+        "suntory-theme@6.17.0",
+        "@tailwindcss/vite@4.3.5",
+        "@tailwindcss/oxide@4.3.5",
+        "@tailwindcss/oxide-wasm32-wasi@4.3.5",
+        "tslib@2.9.1"
+      ],
+      "declaredByOptionalBundle": {
+        "manifestRelativePath": "node_modules/@tailwindcss/oxide-wasm32-wasi/package.json",
+        "manifestSha256": "f7fbfd8769992c4b48e75661a19851b5302ca87f679f949c9f69ba395a6275d2",
+        "declaredRange": "^2.8.1",
+        "listedInBundledDependencies": true
+      },
+      "npmRootCopy": {
+        "relativePackageJson": "node_modules/tslib/package.json",
+        "packageJsonSha256": "7e9ccc6977540dd94f86f98d0ab9ac405cd3507ac5a2c34752498b250718366b",
+        "version": "2.9.1",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": false
+        },
+        "graphFlags": {
+          "extraneous": true,
+          "overridden": false
+        }
+      },
+      "bundledNestedCopy": {
+        "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib/package.json",
+        "packageJsonSha256": "f02b4851df316f29bdfcd404aa1eb41e4e216b5859015f81fcd3e91caf8be931",
+        "version": "2.8.1",
+        "satisfiesBundleDeclaredRange": true,
+        "lockEntry": {
+          "optional": true,
+          "inBundle": true
+        },
+        "graphFlags": {
+          "extraneous": false,
+          "overridden": false
+        }
+      },
+      "peerSupplyToThemeClosure": false,
+      "explanation": "The root copy is a separately resolved optional version of tslib, declared by @tailwindcss/oxide-wasm32-wasi@4.3.5 and reached only through the theme trigger chain. npm marks the root copy extraneous at consumer root, while the bundled nested copy remains inside the theme-triggered optional bundle. Both versions satisfy the bundle range ^2.8.1."
+    }
+  ],
+  "diagnosticTopology": {
+    "npmTopLevelProblemDiagnostics": 6,
+    "matchingRootGraphNodeDiagnostics": 6,
+    "graphNodeMirrorCount": 6,
+    "uniqueDiagnostics": 6,
+    "attributionCounts": {
+      "theme-attributable-optional-bundled-hoisting-residue": 6
+    },
+    "unclassified": 0
+  },
+  "triggerVsPeerClosure": {
+    "distinction": "Installation provenance and runtime peer closure are separate. All six npm root entries are theme-attributable installation residue triggered through the theme optional Tailwind WASM bundle. Root residue supplies zero peers to the theme dependency closure; the two satisfied root-residue peer edges are internal to that residue cluster, while the theme closure uses its own nested bundled copies.",
+    "triggerAttribution": {
+      "result": "theme-attributable",
+      "triggerChain": [
+        "suntory-theme@6.17.0",
+        "@tailwindcss/vite@4.3.5",
+        "@tailwindcss/oxide@4.3.5",
+        "@tailwindcss/oxide-wasm32-wasi@4.3.5"
+      ],
+      "explanation": "Each root residue package is named by the optional bundle manifest, each root version satisfies the corresponding declared range, and no other npm graph path introduces @tailwindcss/oxide-wasm32-wasi."
+    },
+    "peerClosure": {
+      "rootResidueSuppliesPeerToThemeClosure": false,
+      "rootResiduePeerSupplyToThemeClosureCount": 0,
+      "rootResidueInternalSatisfiedPeerEdges": [
+        {
+          "from": "@napi-rs/wasm-runtime@1.3.0",
+          "fromRelativePackageJson": "node_modules/@napi-rs/wasm-runtime/package.json",
+          "fromPackageJsonSha256": "dd2f212734ec7062afa1db6151afaf2d85869507de4afab3a1a4f7011aecd749",
+          "peer": "@emnapi/core",
+          "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+          "resolved": {
+            "name": "@emnapi/core",
+            "version": "1.11.3",
+            "relativePackageJson": "node_modules/@emnapi/core/package.json",
+            "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+            "isRootResidue": true,
+            "outsideConsumer": false
+          },
+          "rangeEvaluation": {
+            "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+            "version": "1.11.3",
+            "validRange": true,
+            "validVersion": true,
+            "satisfies": true
+          },
+          "satisfied": true
+        },
+        {
+          "from": "@napi-rs/wasm-runtime@1.3.0",
+          "fromRelativePackageJson": "node_modules/@napi-rs/wasm-runtime/package.json",
+          "fromPackageJsonSha256": "dd2f212734ec7062afa1db6151afaf2d85869507de4afab3a1a4f7011aecd749",
+          "peer": "@emnapi/runtime",
+          "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+          "resolved": {
+            "name": "@emnapi/runtime",
+            "version": "1.11.3",
+            "relativePackageJson": "node_modules/@emnapi/runtime/package.json",
+            "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+            "isRootResidue": true,
+            "outsideConsumer": false
+          },
+          "rangeEvaluation": {
+            "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+            "version": "1.11.3",
+            "validRange": true,
+            "validVersion": true,
+            "satisfies": true
+          },
+          "satisfied": true
+        }
+      ],
+      "rootResidueInternalSatisfiedPeerEdgeCount": 2,
+      "themeClosureNestedPeerEdges": {
+        "npm": [
+          {
+            "from": "@napi-rs/wasm-runtime@1.2.2",
+            "fromRelativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "6f4a99993d18e4e00859967ddb6c1dec7e71787e13fb3cc585aeedd94a2594ac",
+            "peer": "@emnapi/core",
+            "range": "^1.7.1 || ^2.0.0-alpha.3",
+            "resolved": {
+              "name": "@emnapi/core",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core/package.json",
+              "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+              "isRootResidue": false,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || ^2.0.0-alpha.3",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          },
+          {
+            "from": "@napi-rs/wasm-runtime@1.2.2",
+            "fromRelativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "6f4a99993d18e4e00859967ddb6c1dec7e71787e13fb3cc585aeedd94a2594ac",
+            "peer": "@emnapi/runtime",
+            "range": "^1.7.1 || ^2.0.0-alpha.3",
+            "resolved": {
+              "name": "@emnapi/runtime",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime/package.json",
+              "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+              "isRootResidue": false,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || ^2.0.0-alpha.3",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          }
+        ],
+        "pnpm": [
+          {
+            "from": "@napi-rs/wasm-runtime@1.2.2",
+            "fromRelativePackageJson": "node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "6f4a99993d18e4e00859967ddb6c1dec7e71787e13fb3cc585aeedd94a2594ac",
+            "peer": "@emnapi/core",
+            "range": "^1.7.1 || ^2.0.0-alpha.3",
+            "resolved": {
+              "name": "@emnapi/core",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core/package.json",
+              "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+              "isRootResidue": false,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || ^2.0.0-alpha.3",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          },
+          {
+            "from": "@napi-rs/wasm-runtime@1.2.2",
+            "fromRelativePackageJson": "node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "6f4a99993d18e4e00859967ddb6c1dec7e71787e13fb3cc585aeedd94a2594ac",
+            "peer": "@emnapi/runtime",
+            "range": "^1.7.1 || ^2.0.0-alpha.3",
+            "resolved": {
+              "name": "@emnapi/runtime",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime/package.json",
+              "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+              "isRootResidue": false,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || ^2.0.0-alpha.3",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          }
+        ],
+        "totalAcrossManagers": 4
+      },
+      "explanation": "The nested @napi-rs/wasm-runtime@1.2.2 inside @tailwindcss/oxide-wasm32-wasi resolves its peer declarations to nested bundled copies in both managers. The root @napi-rs/wasm-runtime@1.3.0 and its two peer edges remain inside the npm root residue cluster and do not enter the theme closure."
+    }
+  },
+  "managerSummary": {
+    "npm": {
+      "managerVersion": "11.19.1",
+      "rootResiduePackageCount": 6,
+      "themeAttributableResidueDiagnosticCount": 6,
+      "nestedBundledCopyCount": 6,
+      "rootResidueSuppliesThemeClosurePeer": false,
+      "rootResidueInternalSatisfiedPeerEdgeCount": 2,
+      "nestedThemeNapiPeerEdgeCount": 2
+    },
+    "pnpm": {
+      "managerVersion": "12.23.0",
+      "rootResiduePackageCount": 0,
+      "themeAttributableResidueDiagnosticCount": 0,
+      "nestedBundledCopyCount": 6,
+      "rootResidueSuppliesThemeClosurePeer": false,
+      "rootResidueInternalSatisfiedPeerEdgeCount": 0,
+      "nestedThemeNapiPeerEdgeCount": 2
+    }
+  },
+  "supportingEvidence": {
+    "raw/npm-graph.stdout.json": {
+      "relativePath": "raw/npm-graph.stdout.json",
+      "sha256": "b78ba92bfebf6fa81e9c8f72f92183d3dc2021d1796c8f08b4a1b619f551b535",
+      "bytes": 257957
+    },
+    "raw/pnpm-graph.stdout.json": {
+      "relativePath": "raw/pnpm-graph.stdout.json",
+      "sha256": "422f6ac10be2062bb6fb1453ecff77aee37a4033dcfbaf0453b3ad9c2db204a3",
+      "bytes": 710270
+    },
+    "consumers/npm/package.json": {
+      "relativePath": "consumers/npm/package.json",
+      "sha256": "627ccc264bfa667ff86d35117135c59297be73b32532620fe5c855f611a4c8ac",
+      "bytes": 435
+    },
+    "consumers/npm/package-lock.json": {
+      "relativePath": "consumers/npm/package-lock.json",
+      "sha256": "dcb2304ff190055839906a1f97cdc3ed2cf2e487458503e227feb7116360b0c0",
+      "bytes": 413137
+    },
+    "consumers/npm/node_modules/suntory-theme/package.json": {
+      "relativePath": "consumers/npm/node_modules/suntory-theme/package.json",
+      "sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+      "bytes": 7143
+    },
+    "consumers/npm/node_modules/@tailwindcss/vite/package.json": {
+      "relativePath": "consumers/npm/node_modules/@tailwindcss/vite/package.json",
+      "sha256": "c26068c39e5ca3d846efa3ab6a1b2bc60f5d52d99cc6b15b10562db235db2315",
+      "bytes": 991
+    },
+    "consumers/npm/node_modules/@tailwindcss/oxide/package.json": {
+      "relativePath": "consumers/npm/node_modules/@tailwindcss/oxide/package.json",
+      "sha256": "367d97370c4ce4e4c7ebb2720a2fd17e6da1ef53ab270220cc8a82e4bddcbc13",
+      "bytes": 2284
+    },
+    "consumers/npm/node_modules/@tailwindcss/oxide-wasm32-wasi/package.json": {
+      "relativePath": "consumers/npm/node_modules/@tailwindcss/oxide-wasm32-wasi/package.json",
+      "sha256": "f7fbfd8769992c4b48e75661a19851b5302ca87f679f949c9f69ba395a6275d2",
+      "bytes": 1037
+    }
+  },
+  "limitations": [
+    "Attribution is derived from the existing pinned installs, their package manifests, package-lock.json, and captured npm/pnpm graphs. No fresh install or controlled npm hoisting experiment was run.",
+    "npm marks the six root copies extraneous relative to the consumer root; this is distinct from installation provenance, which traces all six to the theme optional Tailwind WASM bundle.",
+    "The P-07 Tailwind range insiders-token semver limitation and missing full install-time environment snapshot are unchanged and outside this attribution correction."
+  ]
+}

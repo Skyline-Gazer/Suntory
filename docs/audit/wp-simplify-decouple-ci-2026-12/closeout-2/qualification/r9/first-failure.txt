@@ -1,0 +1,40 @@
+pack lockfile root=<EXPORT_ROOT> actual=2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176 expected=9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: lockfile differs from authorized shared toolchain lock
++ actual - expected
+
++ '2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176'
+- '9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06'
+
+    at verifyPackingLock (file://<EXPORT_ROOT>/scripts/lib/consumer-contract.mjs:291:9)
+    at file://<EXPORT_ROOT>/scripts/package-boundary.test.mjs:59:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176',
+  expected: '9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+✖ scripts/package-boundary.test.mjs (279.851356ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 312.721342
+
+✖ failing tests:
+
+test at scripts/package-boundary.test.mjs:1:1
+✖ scripts/package-boundary.test.mjs (279.851356ms)
+  'test failed'

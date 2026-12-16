@@ -1,0 +1,1026 @@
+[
+  {
+    "label": "source_head_before",
+    "command": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "$SOURCE",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 13,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/source-before-head.stdout",
+      "sha256": "ffc88987c7d01f7d102c7ac5b36227f328c4b2eb0015f1ff644290605b0ec24a",
+      "bytes": 41
+    },
+    "stderr": {
+      "path": "evidence/candidate/source-before-head.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/source-before-head.exit"
+  },
+  {
+    "label": "source_tree_before",
+    "command": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "cwd": "$SOURCE",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 12,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/source-before-tree.stdout",
+      "sha256": "a345b5c8fe5dada7cc2367a39504a5cd19d985e310510672808e96f4ae51203f",
+      "bytes": 41
+    },
+    "stderr": {
+      "path": "evidence/candidate/source-before-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/source-before-tree.exit"
+  },
+  {
+    "label": "source_status_before",
+    "command": [
+      "/usr/bin/git",
+      "status",
+      "--porcelain",
+      "--untracked-files=all"
+    ],
+    "cwd": "$SOURCE",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 10,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/source-before-status.stdout",
+      "sha256": "ccadc6f35d1419d53d81a13bfd2db2d4268621db014d5c1be7baaeca5249a1c4",
+      "bytes": 163
+    },
+    "stderr": {
+      "path": "evidence/candidate/source-before-status.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/source-before-status.exit"
+  },
+  {
+    "label": "source_diff_before",
+    "command": [
+      "/usr/bin/git",
+      "diff",
+      "--binary",
+      "HEAD"
+    ],
+    "cwd": "$SOURCE",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 13,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/source-before-diff.bin",
+      "sha256": "3bbba88bc697cc6685b04c16d56303548908279898ae892fa207bae9151a1862",
+      "bytes": 62921
+    },
+    "stderr": {
+      "path": "evidence/candidate/source-before-diff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/source-before-diff.exit"
+  },
+  {
+    "label": "tool_node_version",
+    "command": [
+      "/usr/bin/node",
+      "--version"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 7,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/commands/tool_node_version/stdout",
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "bytes": 9
+    },
+    "stderr": {
+      "path": "evidence/commands/tool_node_version/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/commands/tool_node_version/exit"
+  },
+  {
+    "label": "tool_npm_version",
+    "command": [
+      "/usr/bin/npm",
+      "--version"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 154,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/commands/tool_npm_version/stdout",
+      "sha256": "acb90e420303a6e949fec90f74faf64cc372894b3964e310a261689b898f41b0",
+      "bytes": 8
+    },
+    "stderr": {
+      "path": "evidence/commands/tool_npm_version/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/commands/tool_npm_version/exit"
+  },
+  {
+    "label": "tool_pnpm_version",
+    "command": [
+      "$HOME/workspace/tmp/s154-final-matrix/tools/pnpm-tool/pnpm",
+      "--version"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 23,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/commands/tool_pnpm_version/stdout",
+      "sha256": "84a532e2f3ff95712b674f57ade343a3601a956b873d5d29576e84243b15c95b",
+      "bytes": 8
+    },
+    "stderr": {
+      "path": "evidence/commands/tool_pnpm_version/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/commands/tool_pnpm_version/exit"
+  },
+  {
+    "label": "candidate_archive",
+    "command": [
+      "/usr/bin/git",
+      "archive",
+      "--format=tar",
+      "--output=$RUN/candidate/source.tar",
+      "a8bbb30e3f58a4df48a367c47e36264880d94108"
+    ],
+    "cwd": "$SOURCE",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 81,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/archive.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stderr": {
+      "path": "evidence/candidate/archive.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/archive.exit"
+  },
+  {
+    "label": "candidate_archive_extract",
+    "command": [
+      "/usr/bin/tar",
+      "-xf",
+      "$RUN/candidate/source.tar",
+      "-C",
+      "$RUN/candidate/source"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 46,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/extract.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stderr": {
+      "path": "evidence/candidate/extract.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/extract.exit"
+  },
+  {
+    "label": "candidate_ls_tree",
+    "command": [
+      "/usr/bin/git",
+      "ls-tree",
+      "-r",
+      "-z",
+      "--full-tree",
+      "a8bbb30e3f58a4df48a367c47e36264880d94108"
+    ],
+    "cwd": "$SOURCE",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 19,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/ls-tree.z",
+      "sha256": "e6fe075e5e20b197acd8b45e6d998114f48cd3dbe475b24c52df79616bd96c8c",
+      "bytes": 59716
+    },
+    "stderr": {
+      "path": "evidence/candidate/ls-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/ls-tree.exit"
+  },
+  {
+    "label": "candidate_install",
+    "command": [
+      "$HOME/workspace/tmp/s154-final-matrix/tools/pnpm-tool/pnpm",
+      "--store-dir",
+      "$RUN/stores/candidate",
+      "--registry=https://registry.npmjs.org/",
+      "install",
+      "--frozen-lockfile",
+      "--strict-peer-dependencies"
+    ],
+    "cwd": "candidate/source",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 15306,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/install.stdout",
+      "sha256": "bd3aa53310f1a8a833bfe18d9cf94463421d8e018b74518dd7814257c8eaaa90",
+      "bytes": 4654
+    },
+    "stderr": {
+      "path": "evidence/candidate/install.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/install.exit"
+  },
+  {
+    "label": "candidate_pack",
+    "command": [
+      "/usr/bin/npm",
+      "pack",
+      "--foreground-scripts",
+      "--pack-destination=$RUN/pack",
+      "--registry=https://registry.npmjs.org/"
+    ],
+    "cwd": "candidate/source",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 4527,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/npm-pack.stdout",
+      "sha256": "6d975fa6216d9f1e1a1f2f64ad4bfb082b88654201308a930c214e351fa7341e",
+      "bytes": 97
+    },
+    "stderr": {
+      "path": "evidence/candidate/npm-pack.stderr",
+      "sha256": "f7d8947834a0b5a8a7f817660f26af942bc82585b4d3731093a99e46c4e1e16b",
+      "bytes": 16519
+    },
+    "exit_file": "evidence/candidate/npm-pack.exit"
+  },
+  {
+    "label": "candidate_tarball_list",
+    "command": [
+      "/usr/bin/tar",
+      "-tzf",
+      "$RUN/pack/suntory-theme-6.17.0.tgz"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 22,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/tarball-contents.txt",
+      "sha256": "06be572096d972f1033b3bb8b0363276022675b833fd661eadad1bda25499247",
+      "bytes": 12838
+    },
+    "stderr": {
+      "path": "evidence/candidate/tarball-list.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/tarball-list.exit"
+  },
+  {
+    "label": "candidate_tarball_extract",
+    "command": [
+      "/usr/bin/tar",
+      "-xzf",
+      "$RUN/pack/suntory-theme-6.17.0.tgz",
+      "-C",
+      "$RUN/candidate/packed-preview"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 29,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/tarball-extract.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stderr": {
+      "path": "evidence/candidate/tarball-extract.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/tarball-extract.exit"
+  },
+  {
+    "label": "npm_install",
+    "command": [
+      "/usr/bin/npm",
+      "install",
+      "--strict-peer-deps",
+      "--registry=https://registry.npmjs.org/"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 56066,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/npm/install/stdout",
+      "sha256": "9dc48b1c195029dfa7b57ee3953ed74521f770513a4545dd45cb95d58926c0fe",
+      "bytes": 266
+    },
+    "stderr": {
+      "path": "evidence/managers/npm/install/stderr",
+      "sha256": "7111c62ae2092d9b58027df87630d8b02e59865110181ada987f1c997e08f6b2",
+      "bytes": 277
+    },
+    "exit_file": "evidence/managers/npm/install/exit"
+  },
+  {
+    "label": "npm_config",
+    "command": [
+      "/usr/bin/npm",
+      "config",
+      "list",
+      "--json",
+      "--registry=https://registry.npmjs.org/",
+      "--strict-peer-deps"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 189,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/npm/config/stdout",
+      "sha256": "9dbe5afd88eb945169301e67d02cb0ec0c3a961da8495e6c20d6bab0880c0294",
+      "bytes": 4493
+    },
+    "stderr": {
+      "path": "evidence/managers/npm/config/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/npm/config/exit"
+  },
+  {
+    "label": "npm_graph",
+    "command": [
+      "/usr/bin/npm",
+      "ls",
+      "--all",
+      "--json"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 774,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/npm/graph/list.stdout",
+      "sha256": "ecfd51b9d0f0070a6eff1c6bfe51bc6a092a645e2fa7414ffcf8e6c41f8197c6",
+      "bytes": 260823
+    },
+    "stderr": {
+      "path": "evidence/managers/npm/graph/list.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/npm/graph/list.exit"
+  },
+  {
+    "label": "npm_explain_at_emnapi_core",
+    "command": [
+      "/usr/bin/npm",
+      "explain",
+      "@emnapi/core"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 574,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/npm/graph/explain/at_emnapi_core.stdout",
+      "sha256": "9d629c5a3ca6963e94d2637ae833b2d8702e6be2e31e0df43b95df5153d61d8d",
+      "bytes": 1577
+    },
+    "stderr": {
+      "path": "evidence/managers/npm/graph/explain/at_emnapi_core.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/npm/graph/explain/at_emnapi_core.exit"
+  },
+  {
+    "label": "npm_explain_at_emnapi_runtime",
+    "command": [
+      "/usr/bin/npm",
+      "explain",
+      "@emnapi/runtime"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 579,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/npm/graph/explain/at_emnapi_runtime.stdout",
+      "sha256": "ef2760d4f8558dd6250c1355d1903f220bdb654dd15feb5386bda07a9be5c61f",
+      "bytes": 1598
+    },
+    "stderr": {
+      "path": "evidence/managers/npm/graph/explain/at_emnapi_runtime.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/npm/graph/explain/at_emnapi_runtime.exit"
+  },
+  {
+    "label": "npm_explain_at_emnapi_wasi-threads",
+    "command": [
+      "/usr/bin/npm",
+      "explain",
+      "@emnapi/wasi-threads"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 636,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/npm/graph/explain/at_emnapi_wasi-threads.stdout",
+      "sha256": "c40f3e02fe8b2da5e2b2aa2deb6c4d92eb5a16cc553a1f1a4edb044ea0939ecb",
+      "bytes": 2393
+    },
+    "stderr": {
+      "path": "evidence/managers/npm/graph/explain/at_emnapi_wasi-threads.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/npm/graph/explain/at_emnapi_wasi-threads.exit"
+  },
+  {
+    "label": "npm_explain_at_napi-rs_wasm-runtime",
+    "command": [
+      "/usr/bin/npm",
+      "explain",
+      "@napi-rs/wasm-runtime"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 579,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/npm/graph/explain/at_napi-rs_wasm-runtime.stdout",
+      "sha256": "fdb8507410cdebfc4d596f1642bb68b5ac392250efe973dbd911bc00243c068a",
+      "bytes": 730
+    },
+    "stderr": {
+      "path": "evidence/managers/npm/graph/explain/at_napi-rs_wasm-runtime.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/npm/graph/explain/at_napi-rs_wasm-runtime.exit"
+  },
+  {
+    "label": "npm_explain_at_tybys_wasm-util",
+    "command": [
+      "/usr/bin/npm",
+      "explain",
+      "@tybys/wasm-util"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 640,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/npm/graph/explain/at_tybys_wasm-util.stdout",
+      "sha256": "d5508267b5136d0f90bed4a00aa91a62a90f89dc297b25454c942470a40834d5",
+      "bytes": 1499
+    },
+    "stderr": {
+      "path": "evidence/managers/npm/graph/explain/at_tybys_wasm-util.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/npm/graph/explain/at_tybys_wasm-util.exit"
+  },
+  {
+    "label": "npm_explain_tslib",
+    "command": [
+      "/usr/bin/npm",
+      "explain",
+      "tslib"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 636,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/npm/graph/explain/tslib.stdout",
+      "sha256": "888eb4027516c2d35bc7369afd5ea5af0ec99d06cd74ad4aeb6877b4881a9f3c",
+      "bytes": 7995
+    },
+    "stderr": {
+      "path": "evidence/managers/npm/graph/explain/tslib.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/npm/graph/explain/tslib.exit"
+  },
+  {
+    "label": "pnpm_install",
+    "command": [
+      "$HOME/workspace/tmp/s154-final-matrix/tools/pnpm-tool/pnpm",
+      "--store-dir",
+      "$RUN/stores/pnpm-consumer",
+      "--registry=https://registry.npmjs.org/",
+      "add",
+      "--strict-peer-dependencies",
+      "file:../../pack/suntory-theme-6.17.0.tgz"
+    ],
+    "cwd": "consumers/pnpm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 7927,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/pnpm/install/stdout",
+      "sha256": "c88d4ad88b438c966fbab7fb0ac91cb5c14da2bca29014a9b872f9470b49ed19",
+      "bytes": 1571
+    },
+    "stderr": {
+      "path": "evidence/managers/pnpm/install/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/pnpm/install/exit"
+  },
+  {
+    "label": "pnpm_config",
+    "command": [
+      "$HOME/workspace/tmp/s154-final-matrix/tools/pnpm-tool/pnpm",
+      "--store-dir",
+      "$RUN/stores/pnpm-consumer",
+      "--registry=https://registry.npmjs.org/",
+      "--strict-peer-dependencies",
+      "config",
+      "list",
+      "--json"
+    ],
+    "cwd": "consumers/pnpm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 49,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/pnpm/config/stdout",
+      "sha256": "67de475be66a09c0e22c70adfb66d928d2a861e64b5fcc8089833a83d5260288",
+      "bytes": 548
+    },
+    "stderr": {
+      "path": "evidence/managers/pnpm/config/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/pnpm/config/exit"
+  },
+  {
+    "label": "pnpm_graph",
+    "command": [
+      "$HOME/workspace/tmp/s154-final-matrix/tools/pnpm-tool/pnpm",
+      "list",
+      "--depth",
+      "Infinity",
+      "--json",
+      "--registry=https://registry.npmjs.org/"
+    ],
+    "cwd": "consumers/pnpm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 118,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/managers/pnpm/graph/list.stdout",
+      "sha256": "13949b5a2c0d732ea64feb90959bed1de7e1ccbf8886dcfed9f3c52ec23fcf25",
+      "bytes": 812559
+    },
+    "stderr": {
+      "path": "evidence/managers/pnpm/graph/list.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/managers/pnpm/graph/list.exit"
+  },
+  {
+    "label": "build_npm-en-root",
+    "command": [
+      "/usr/bin/node",
+      "node_modules/astro/bin/astro.mjs",
+      "build"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 13895,
+    "env_overrides": {
+      "BASE_URL": "/"
+    },
+    "stdout": {
+      "path": "evidence/cells/npm-en-root/build.stdout",
+      "sha256": "90c0296a5e1152d7f4bdfcfa31cbb6ef7c0902c202776596996d2de9c9293948",
+      "bytes": 6430
+    },
+    "stderr": {
+      "path": "evidence/cells/npm-en-root/build.stderr",
+      "sha256": "e002a19e720774928f8678d727ed1794a873a4e03e6eadc0f88389474af3bfa8",
+      "bytes": 4440
+    },
+    "exit_file": "evidence/cells/npm-en-root/build.exit"
+  },
+  {
+    "label": "build_npm-en-blog",
+    "command": [
+      "/usr/bin/node",
+      "node_modules/astro/bin/astro.mjs",
+      "build"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 12061,
+    "env_overrides": {
+      "BASE_URL": "/blog/"
+    },
+    "stdout": {
+      "path": "evidence/cells/npm-en-blog/build.stdout",
+      "sha256": "73a95bfbb9f4eee0bb137706faa648bdf7fab163b44995220c01d89a95f070e1",
+      "bytes": 6433
+    },
+    "stderr": {
+      "path": "evidence/cells/npm-en-blog/build.stderr",
+      "sha256": "e002a19e720774928f8678d727ed1794a873a4e03e6eadc0f88389474af3bfa8",
+      "bytes": 4440
+    },
+    "exit_file": "evidence/cells/npm-en-blog/build.exit"
+  },
+  {
+    "label": "build_npm-zh-cn-root",
+    "command": [
+      "/usr/bin/node",
+      "node_modules/astro/bin/astro.mjs",
+      "build"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 11790,
+    "env_overrides": {
+      "BASE_URL": "/"
+    },
+    "stdout": {
+      "path": "evidence/cells/npm-zh-cn-root/build.stdout",
+      "sha256": "908043cd0c4ec4569a7ae332c94dd2cb368fd4e6cfcd57a3d2fd97ed97df305d",
+      "bytes": 6409
+    },
+    "stderr": {
+      "path": "evidence/cells/npm-zh-cn-root/build.stderr",
+      "sha256": "e002a19e720774928f8678d727ed1794a873a4e03e6eadc0f88389474af3bfa8",
+      "bytes": 4440
+    },
+    "exit_file": "evidence/cells/npm-zh-cn-root/build.exit"
+  },
+  {
+    "label": "build_npm-zh-cn-blog",
+    "command": [
+      "/usr/bin/node",
+      "node_modules/astro/bin/astro.mjs",
+      "build"
+    ],
+    "cwd": "consumers/npm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 12079,
+    "env_overrides": {
+      "BASE_URL": "/blog/"
+    },
+    "stdout": {
+      "path": "evidence/cells/npm-zh-cn-blog/build.stdout",
+      "sha256": "d92dd39ddee0dbe45e4ef9d0708ba51f703d7bdbaeb020b8a82538f841ed2dc2",
+      "bytes": 6416
+    },
+    "stderr": {
+      "path": "evidence/cells/npm-zh-cn-blog/build.stderr",
+      "sha256": "e002a19e720774928f8678d727ed1794a873a4e03e6eadc0f88389474af3bfa8",
+      "bytes": 4440
+    },
+    "exit_file": "evidence/cells/npm-zh-cn-blog/build.exit"
+  },
+  {
+    "label": "build_pnpm-en-root",
+    "command": [
+      "/usr/bin/node",
+      "node_modules/astro/bin/astro.mjs",
+      "build"
+    ],
+    "cwd": "consumers/pnpm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 16535,
+    "env_overrides": {
+      "BASE_URL": "/"
+    },
+    "stdout": {
+      "path": "evidence/cells/pnpm-en-root/build.stdout",
+      "sha256": "53fcc620d726f2006fd017747649edb62192f14eddfaceb061c22752c8b77d74",
+      "bytes": 6432
+    },
+    "stderr": {
+      "path": "evidence/cells/pnpm-en-root/build.stderr",
+      "sha256": "e002a19e720774928f8678d727ed1794a873a4e03e6eadc0f88389474af3bfa8",
+      "bytes": 4440
+    },
+    "exit_file": "evidence/cells/pnpm-en-root/build.exit"
+  },
+  {
+    "label": "build_pnpm-en-blog",
+    "command": [
+      "/usr/bin/node",
+      "node_modules/astro/bin/astro.mjs",
+      "build"
+    ],
+    "cwd": "consumers/pnpm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 14260,
+    "env_overrides": {
+      "BASE_URL": "/blog/"
+    },
+    "stdout": {
+      "path": "evidence/cells/pnpm-en-blog/build.stdout",
+      "sha256": "f2104147f95f09fee85b04ad2346e4e48535e28bd95f514eaaba46af29d6aa52",
+      "bytes": 6440
+    },
+    "stderr": {
+      "path": "evidence/cells/pnpm-en-blog/build.stderr",
+      "sha256": "e002a19e720774928f8678d727ed1794a873a4e03e6eadc0f88389474af3bfa8",
+      "bytes": 4440
+    },
+    "exit_file": "evidence/cells/pnpm-en-blog/build.exit"
+  },
+  {
+    "label": "build_pnpm-zh-cn-root",
+    "command": [
+      "/usr/bin/node",
+      "node_modules/astro/bin/astro.mjs",
+      "build"
+    ],
+    "cwd": "consumers/pnpm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 14270,
+    "env_overrides": {
+      "BASE_URL": "/"
+    },
+    "stdout": {
+      "path": "evidence/cells/pnpm-zh-cn-root/build.stdout",
+      "sha256": "bee8b1843dff4cd946ff5c4025b0e626d01f2cd007f8b6b0cfaedb2833bc270e",
+      "bytes": 6418
+    },
+    "stderr": {
+      "path": "evidence/cells/pnpm-zh-cn-root/build.stderr",
+      "sha256": "e002a19e720774928f8678d727ed1794a873a4e03e6eadc0f88389474af3bfa8",
+      "bytes": 4440
+    },
+    "exit_file": "evidence/cells/pnpm-zh-cn-root/build.exit"
+  },
+  {
+    "label": "build_pnpm-zh-cn-blog",
+    "command": [
+      "/usr/bin/node",
+      "node_modules/astro/bin/astro.mjs",
+      "build"
+    ],
+    "cwd": "consumers/pnpm",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 14126,
+    "env_overrides": {
+      "BASE_URL": "/blog/"
+    },
+    "stdout": {
+      "path": "evidence/cells/pnpm-zh-cn-blog/build.stdout",
+      "sha256": "04872702e2efa4ca6ee447392f61b7c68c5ec84715ff366693d1e500929eb901",
+      "bytes": 6421
+    },
+    "stderr": {
+      "path": "evidence/cells/pnpm-zh-cn-blog/build.stderr",
+      "sha256": "e002a19e720774928f8678d727ed1794a873a4e03e6eadc0f88389474af3bfa8",
+      "bytes": 4440
+    },
+    "exit_file": "evidence/cells/pnpm-zh-cn-blog/build.exit"
+  },
+  {
+    "label": "source_head_after",
+    "command": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "$SOURCE",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 11,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/source-after-head.stdout",
+      "sha256": "ffc88987c7d01f7d102c7ac5b36227f328c4b2eb0015f1ff644290605b0ec24a",
+      "bytes": 41
+    },
+    "stderr": {
+      "path": "evidence/candidate/source-after-head.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/source-after-head.exit"
+  },
+  {
+    "label": "source_tree_after",
+    "command": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "cwd": "$SOURCE",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 10,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/source-after-tree.stdout",
+      "sha256": "a345b5c8fe5dada7cc2367a39504a5cd19d985e310510672808e96f4ae51203f",
+      "bytes": 41
+    },
+    "stderr": {
+      "path": "evidence/candidate/source-after-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/source-after-tree.exit"
+  },
+  {
+    "label": "source_status_after",
+    "command": [
+      "/usr/bin/git",
+      "status",
+      "--porcelain",
+      "--untracked-files=all"
+    ],
+    "cwd": "$SOURCE",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 16,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/source-after-status.stdout",
+      "sha256": "ccadc6f35d1419d53d81a13bfd2db2d4268621db014d5c1be7baaeca5249a1c4",
+      "bytes": 163
+    },
+    "stderr": {
+      "path": "evidence/candidate/source-after-status.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/source-after-status.exit"
+  },
+  {
+    "label": "source_diff_after",
+    "command": [
+      "/usr/bin/git",
+      "diff",
+      "--binary",
+      "HEAD"
+    ],
+    "cwd": "$SOURCE",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 19,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/candidate/source-after-diff.bin",
+      "sha256": "3bbba88bc697cc6685b04c16d56303548908279898ae892fa207bae9151a1862",
+      "bytes": 62921
+    },
+    "stderr": {
+      "path": "evidence/candidate/source-after-diff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/candidate/source-after-diff.exit"
+  },
+  {
+    "label": "verify_matrix",
+    "command": [
+      "/usr/bin/node",
+      "$HOME/workspace/tmp/s154-final-matrix/verify-matrix.mjs",
+      "$RUN"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "duration_ms": 594,
+    "env_overrides": null,
+    "stdout": {
+      "path": "evidence/verify.stdout",
+      "sha256": "519833777823fdb5e7653a6b97882795b1256ff3fa59a53433a5a0692c1ecf84",
+      "bytes": 197
+    },
+    "stderr": {
+      "path": "evidence/verify.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit_file": "evidence/verify.exit"
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "candidate": {
+    "commit": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+    "tree": "39bda937ab9784502880768ee7171aab466a7278",
+    "export": "git archive HEAD",
+    "archive_sha256": "584ad7f6ee126c26204eea896b08d188df6676361f3a80cdc129db1dee8b785d",
+    "exported_status": "clean"
+  },
+  "package_boundary": {
+    "command": "SUNTORY_R9_CONSUMER_E2E=1 npm_config_registry=https://registry.npmjs.org/ TMPDIR=<isolated> node --test scripts/package-boundary.test.mjs",
+    "exit_status": 1,
+    "outcome": "BLOCKED_FIRST_FAILURE",
+    "first_failure": {
+      "location": "scripts/lib/consumer-contract.mjs:verifyPackingLock (called from scripts/package-boundary.test.mjs:59)",
+      "assertion": "lockfile differs from authorized shared toolchain lock",
+      "actual": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+      "expected": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06"
+    },
+    "tests_executed": 0,
+    "transitions_executed": false,
+    "integrity_fallback_executed": false,
+    "user_preservation_executed": false,
+    "stderr_empty": true
+  },
+  "og_containment": {
+    "command": "node --import tsx --test --test-name-pattern=SEC-R11-10a scripts/security-regressions.test.mjs",
+    "exit_status": 0,
+    "outcome": "PASS",
+    "test_id": "SEC-R11-10a",
+    "test_name": "og/[...slug].ts enforces src/public path containment and rejects symlinks",
+    "tests": {
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    "stderr_empty": true
+  },
+  "contract_pin_freeze": {
+    "any_contract_freezes_lockfile_digest_pin": false,
+    "checked_contracts_and_records": [
+      "docs/wp-l5-r9-contract.md",
+      "docs/wp-l5-r9-contract-delta-v1.1.md",
+      "docs/wp-l5-r9-contract-delta-v1.2.md",
+      "docs/wp-l5-r9-contract-delta-v1.3.md",
+      "docs/wp-l5-dep-compat-contract-v3.md",
+      "docs/wp-l5-dep-compat-contract-delta-v3.1.md",
+      "docs/contract-activation-2026-12-14.md",
+      "docs/contract-activation-dep-compat-2026-12-14.md",
+      "openspec/changes/simplify-decouple-ci/design.md",
+      "openspec/changes/simplify-decouple-ci/tasks.md",
+      "closeout-2/proposal/design.md"
+    ],
+    "findings": [
+      "No checked contract or activation record names R9_LOCK_SHA256 or either lockfile SHA-256.",
+      "R9 v1.0 section 4 forbids modifying pnpm-lock.yaml inside that work package write scope; it does not freeze a digest.",
+      "R9 v1.2 is the only activated R9 delta recorded in docs/contract-activation-2026-12-14.md; R9 v1.3 remains prospective with no activation record found.",
+      "DEP-COMPAT v3 section 3.1 requires exact pins or bounded invariants for affected astro, @astrojs/mdx and @astrojs/markdown-satteri peer-set declarations; it does not freeze the pnpm-lock.yaml digest.",
+      "The 9e4cc5c6... value is executable harness state in scripts/lib/consumer-contract.mjs, introduced or refreshed by f8334398 and left unchanged by font/lockfile commit 6cdd4c22."
+    ]
+  },
+  "source_evidence": {
+    "root": "~/workspace/tmp/s154-final-r9/evidence",
+    "sha256": {
+      "package-boundary.stdout.txt": "bd4385b4f3ef3acc3ae7b8108d331b191edc3e541fe8aa71eb7eefc8b307efe2",
+      "package-boundary.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "package-boundary.exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "og-containment.stdout.txt": "dba3e66d9b82f28c24a232c82a089e5af7e4466c65b18c609639077513faa646",
+      "og-containment.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "og-containment.exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "summary.json": "dd9b378178bf96473362298bd93396e1d90a7f4e27bde7755d7ed64977e28b5c",
+      "SHA256SUMS": "1c0363baf31475fc9e75703841b591952aabb7bea3a564f3e6986beaf57f9495"
+    }
+  },
+  "constraints": {
+    "rerun": false,
+    "repository_edits": false,
+    "cleanup": false
+  }
+}

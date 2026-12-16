@@ -1,0 +1,82 @@
+{
+  "candidate": {
+    "commit": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+    "tree": "39bda937ab9784502880768ee7171aab466a7278",
+    "export": "git archive HEAD",
+    "archive_sha256": "584ad7f6ee126c26204eea896b08d188df6676361f3a80cdc129db1dee8b785d",
+    "exported_status": "clean"
+  },
+  "pins": {
+    "r9_lock_sha256_constant": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06",
+    "r9_lock_constant_source": "scripts/lib/consumer-contract.mjs:279-280",
+    "r9_historical_lock_sha256_constant": "764a5a8f871c58a66078cdc87b004b4edb5980f9f52cf46cd0f2138161e24617",
+    "r9_pack_base_commit": "d90c0e97a4c726f32178412b46ec7a6ca41f4295",
+    "base_pnpm_lock_sha256": "764a5a8f871c58a66078cdc87b004b4edb5980f9f52cf46cd0f2138161e24617",
+    "candidate_pnpm_lock_sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176"
+  },
+  "timeline": [
+    {
+      "commit": "d90c0e97a4c726f32178412b46ec7a6ca41f4295",
+      "subject": "Merge pull request #129 from Skyline-Gazer/docs/wp-l5-pkg-closeout",
+      "pnpm_lock_sha256": "764a5a8f871c58a66078cdc87b004b4edb5980f9f52cf46cd0f2138161e24617",
+      "r9_lock_sha256_constant": "764a5a8f871c58a66078cdc87b004b4edb5980f9f52cf46cd0f2138161e24617",
+      "consumer_contract_touched": "baseline",
+      "note": "Historical R9 pack base and expected historical lock digest."
+    },
+    {
+      "commit": "f8334398630e718e65533e2ceb20c6bc7338f386",
+      "subject": "chore(r9): refresh authorized packing lock digest after dep-compat importer edits",
+      "pnpm_lock_sha256": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06",
+      "r9_lock_sha256_constant": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06",
+      "consumer_contract_touched": true,
+      "note": "Pin matched the then-current lockfile."
+    },
+    {
+      "commit": "e9d08f4284c2df845d666258e03a767706a905e4",
+      "subject": "fix(r9): verify packing lock by expected digest per commit (no worktree skip)",
+      "pnpm_lock_sha256": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06",
+      "r9_lock_sha256_constant": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06",
+      "consumer_contract_touched": true,
+      "note": "Commit-keyed lock verification retained the same candidate pin."
+    },
+    {
+      "commit": "6cdd4c225aadb9236cbbbbe7ae4dbf6ce329c21d",
+      "subject": "fix(fonts): resolve pinned local faces for site and packed consumers",
+      "pnpm_lock_sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+      "r9_lock_sha256_constant": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06",
+      "consumer_contract_touched": false,
+      "note": "Font dependency changes updated pnpm-lock.yaml but did not update R9_LOCK_SHA256."
+    },
+    {
+      "commit": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+      "subject": "fix(og): resolve Takumi from the packed theme during prerender",
+      "pnpm_lock_sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+      "r9_lock_sha256_constant": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06",
+      "consumer_contract_touched": false,
+      "note": "Candidate lockfile still differs from the hardcoded candidate pin."
+    }
+  ],
+  "contract_freeze_check": {
+    "any_contract_freezes_lockfile_digest_pin": false,
+    "checked_contracts_and_records": [
+      "docs/wp-l5-r9-contract.md",
+      "docs/wp-l5-r9-contract-delta-v1.1.md",
+      "docs/wp-l5-r9-contract-delta-v1.2.md",
+      "docs/wp-l5-r9-contract-delta-v1.3.md",
+      "docs/wp-l5-dep-compat-contract-v3.md",
+      "docs/wp-l5-dep-compat-contract-delta-v3.1.md",
+      "docs/contract-activation-2026-12-14.md",
+      "docs/contract-activation-dep-compat-2026-12-14.md",
+      "openspec/changes/simplify-decouple-ci/design.md",
+      "openspec/changes/simplify-decouple-ci/tasks.md",
+      "closeout-2/proposal/design.md"
+    ],
+    "findings": [
+      "No checked contract or activation record names R9_LOCK_SHA256 or either lockfile SHA-256.",
+      "R9 v1.0 section 4 forbids modifying pnpm-lock.yaml inside that work package write scope; it does not freeze a digest.",
+      "R9 v1.2 is the only activated R9 delta recorded in docs/contract-activation-2026-12-14.md; R9 v1.3 remains prospective with no activation record found.",
+      "DEP-COMPAT v3 section 3.1 requires exact pins or bounded invariants for affected astro, @astrojs/mdx and @astrojs/markdown-satteri peer-set declarations; it does not freeze the pnpm-lock.yaml digest.",
+      "The 9e4cc5c6... value is executable harness state in scripts/lib/consumer-contract.mjs, introduced or refreshed by f8334398 and left unchanged by font/lockfile commit 6cdd4c22."
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+Failed to render image.
+Error: Failed to load the native @takumi-rs/core backend. On a runtime without the native addon, pass a `module` (a WASM binary) to render with the WASM backend instead.
+    at file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1431:8
+    at async RendererProvider.load (file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1518:9)
+    ... 3 lines matching cause stack trace ...
+    at async Object.start (file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1617:19) {
+  [cause]: Error: Cannot find @takumi-rs/core-linux-x64-gnu. Keep @takumi-rs/core out of the bundle, and install @takumi-rs/core-linux-x64-gnu where the app runs. See https://takumi.kane.tw/docs/troubleshooting#cannot-find-native-binding
+      at file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/export_DElN5auV.mjs:834:33
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      ... 4 lines matching cause stack trace ...
+      at async render (file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1590:16)
+      at async Object.start (file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1617:19) {
+    cause: Error: Cannot find module '@takumi-rs/core-wasm32-wasi'
+    Require stack:
+    - $HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/export_DElN5auV.mjs
+        at file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/export_DElN5auV.mjs:719:17
+        ... 8 lines matching cause stack trace ...
+        at async render (file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1590:16) {
+      cause: [Error]
+    }
+  }
+}
+20:24:52 [ERROR] [build] Caught error rendering /og/en-bundle.png: Error: Failed to load the native @takumi-rs/core backend. On a runtime without the native addon, pass a `module` (a WASM binary) to render with the WASM backend instead.
+Failed to load the native @takumi-rs/core backend. On a runtime without the native addon, pass a `module` (a WASM binary) to render with the WASM backend instead.
+  Stack trace:
+    at file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1431:8
+    at async RendererProvider.get (file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1513:19)
+    at async render (file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1590:16)
+  Caused by:
+  Cannot find @takumi-rs/core-linux-x64-gnu. Keep @takumi-rs/core out of the bundle, and install @takumi-rs/core-linux-x64-gnu where the app runs. See https://takumi.kane.tw/docs/troubleshooting#cannot-find-native-binding
+    at file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/export_DElN5auV.mjs:834:33
+    at async node:internal/modules/esm/loader:647:26
+    at async RendererProvider.get (file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1513:19)
+    at async render (file://$HOME/workspace/tmp/s154-final-trial/work/consumer-2.23.2/dist/.prerender/chunks/_.._JVgbLJEg.mjs:1590:16)

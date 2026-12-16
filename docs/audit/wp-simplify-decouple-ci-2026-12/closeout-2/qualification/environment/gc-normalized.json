@@ -1,0 +1,29 @@
+{
+  "config_differences_control_matrix": {
+    "cache": [
+      "<NPM_CACHE>",
+      "<RUN_ROOT>/cache/npm"
+    ],
+    "color": [
+      true,
+      false
+    ],
+    "shell": [
+      "sh",
+      "/bin/bash"
+    ]
+  },
+  "graph_digests_control_matrix": {
+    "graph/list.json": [
+      "daa51c21d59d7a98630ef55c14bc0638666f884fb37f140cd39027688f145dc6",
+      "84df016f03fb04503dba6d34068e5b96157766742a0556a4848325df63920476"
+    ],
+    "graph/summary.json": [
+      "eb975dbba1ae1a21220262fbc04cf90ff8d5a5d6b1ed95b7a9a7778a52f144fd",
+      "eb975dbba1ae1a21220262fbc04cf90ff8d5a5d6b1ed95b7a9a7778a52f144fd"
+    ]
+  },
+  "normalization": "Substitute each isolated run root and home, then serialize sorted JSON with Python json.dumps.",
+  "consumer_path_reconciled_graph_sha256": "84df016f03fb04503dba6d34068e5b96157766742a0556a4848325df63920476",
+  "additional_normalization": "Expand control <CONSUMER> into <RUN_ROOT>/consumers/npm. Both complete graphs now have the stated identical digest."
+}
