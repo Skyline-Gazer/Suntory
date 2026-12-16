@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { TextDecoder } from "node:util";
 
-const demo = "src/content/posts/firefly.md";
-const paragraph = /^## 🌟 项目概述\n\n/u;
+const article = /^src\/content\/posts\/(?:[\w-]+\/)*[\w-]+\.md$/;
+const narrative =
+	/^(?:docs\/(?:[\w-]+\/)*[\w-]+|openspec\/changes\/archive\/[\w-]+\/(?:proposal|design|tasks))\.md$/;
 const plain = /^[\p{L}\p{N} ，。、！？；：.]+$/u;
 
 // Prose semantics need trusted review. Only a descriptive repository
@@ -23,59 +24,59 @@ export function records(raw) {
 	}
 }
 
-function eligible(file, oldText, newText) {
-	const old = oldText.split("\n");
-	const next = newText.split("\n");
-	if (
-		old.length !== next.length ||
-		oldText.includes("\0") ||
-		newText.includes("\0")
-	)
-		return false;
-	const changed = old.flatMap((line, i) => (line === next[i] ? [] : [i]));
-	if (changed.length !== 1) return false;
-	const i = changed[0];
-	const label = "**Firefly** ";
-	if (file === demo && old[i].startsWith(label) && next[i].startsWith(label)) {
-		old[i] = old[i].slice(label.length);
-		next[i] = next[i].slice(label.length);
-	}
-	if (file !== demo)
-		return (
-			file === "AGENTS.md" &&
-			i === 0 &&
-			title.test(old[i]) &&
-			title.test(next[i])
-		);
-	if (
-		![old[i], next[i]].every(
-			(line) =>
-				plain.test(line) &&
-				!/^(?:import|export)\b/i.test(line) &&
-				line === line.trim() &&
-				line.length > 0,
-		)
-	)
-		return false;
-	const prefix = `${old.slice(0, i).join("\n")}\n`;
+function sentence(line) {
 	return (
-		/^---\n[\s\S]*?\n---\n\n## 🌟 项目概述\n\n$/u.test(prefix) &&
-		paragraph.test(`${old.slice(i - 2, i).join("\n")}\n`) &&
-		next[i + 1] === ""
+		plain.test(line) &&
+		line === line.trim() &&
+		!/^(?:import|export)\b|^\d+\.\s/i.test(line)
 	);
+}
+
+// Syntax only. The protected caller must independently establish that both
+// the path and the actual edited paragraph are inert for all excluded inputs.
+function eligible(file, oldText, newText, post) {
+	if (newText.includes("\0") || oldText?.includes("\0")) return false;
+	const next = newText.split("\n");
+	if (oldText === null)
+		return (
+			!post &&
+			next.some(Boolean) &&
+			next.every(
+				(line, i) =>
+					!line ||
+					(i === 0 && line.startsWith("# ")
+						? sentence(line.slice(2))
+						: sentence(line)),
+			)
+		);
+	const old = oldText.split("\n");
+	if (old.length !== next.length) return false;
+	const changed = old.flatMap((line, i) => (line === next[i] ? [] : [i]));
+	if (!changed.length) return false;
+	if (file === "AGENTS.md")
+		return (
+			changed.length === 1 &&
+			changed[0] === 0 &&
+			title.test(old[0]) &&
+			title.test(next[0])
+		);
+	const end = post ? old.indexOf("---", 1) : -1;
+	if (post && (old[0] !== "---" || end < 2)) return false;
+	return changed.every((i) => {
+		if (i <= end || (i && old[i - 1] !== "") || old[i + 1] !== "") return false;
+		const label = post
+			? (old[i].match(/^\*\*[\p{L}\p{N} ]+\*\* /u)?.[0] ?? "")
+			: "";
+		return (
+			next[i].startsWith(label) &&
+			[old[i], next[i]].every((line) => sentence(line.slice(label.length)))
+		);
+	});
 }
 
 // Call only from the authenticated policy revision. The caller verifies the live
 // event tuple and trust before using this classification, never a user ref.
-export function classify({
-	cwd,
-	event,
-	before,
-	after,
-	base,
-	head,
-	demoExclusion,
-}) {
+export function classify({ cwd, event, before, after, base, head, inventory }) {
 	const git = (...args) =>
 		execFileSync("git", ["--no-replace-objects", ...args], {
 			cwd,
@@ -155,32 +156,53 @@ export function classify({
 		const parts = records(raw);
 		if (!parts) return full("incomplete comparison");
 		for (let i = 0; i < parts.length; i += 2) {
-			const m = /^:100644 100644 ([a-f0-9]{40}) ([a-f0-9]{40}) M$/.exec(
-				parts[i],
-			);
+			const m =
+				/^:(100644|000000) 100644 ([a-f0-9]{40}) ([a-f0-9]{40}) ([MA])$/.exec(
+					parts[i],
+				);
 			const file = parts[i + 1];
-			if (!m || !(file === demo || file === "AGENTS.md"))
-				return full("qualifying path or mode");
+			if (!m) return full("qualifying path or mode");
+			const added = m[4] === "A";
+			const post = article.test(file);
+			if (file !== "AGENTS.md") {
+				if (
+					(!post && !narrative.test(file)) ||
+					(added && (post || !file.startsWith("docs/"))) ||
+					/^docs\/(?:wp-|contract-|packaging-contract|ci\.|conventions\.|deployment\.|configuration\.|consumer-install\.)/i.test(
+						file,
+					)
+				)
+					return full("qualifying path");
+				if (!Array.isArray(inventory)) return full("missing inventory");
+				const matches = inventory.filter(
+					(p) =>
+						p?.path === file &&
+						p.blob === m[3] &&
+						p.previous === m[2] &&
+						p.base === start,
+				);
+				const [proof] = matches;
+				if (
+					matches.length !== 1 ||
+					proof.fixture !== false ||
+					proof.package !== false ||
+					proof.starter !== false ||
+					proof.policy !== false ||
+					proof.generated !== false ||
+					proof.visible !== true
+				)
+					return full("unverified inventory");
+			} else if (added) return full("new guidance");
 			const contents = (id) => decoder.decode(git("cat-file", "blob", id));
 			try {
-				if (!eligible(file, contents(m[1]), contents(m[2])))
+				if (
+					!eligible(file, added ? null : contents(m[2]), contents(m[3]), post)
+				)
 					return full("non-prose change");
 			} catch {
 				return full("unreadable content");
 			}
-			if (file === demo) {
-				// Require an independently verified inventory at this protected base.
-				// Every intervening package, starter or test edit already forces full.
-				if (
-					demoExclusion?.base !== start ||
-					demoExclusion.path !== demo ||
-					demoExclusion.package !== false ||
-					demoExclusion.starter !== false ||
-					demoExclusion.fixture !== false
-				)
-					return full("unverified inventory");
-				product = true;
-			}
+			product ||= post;
 		}
 	}
 	return product

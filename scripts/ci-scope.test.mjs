@@ -16,7 +16,12 @@ import { classify } from "./ci-scope.mjs";
 const post = "src/content/posts/firefly.md";
 const prose =
 	"---\ntitle: Example\n---\n\n## 🌟 项目概述\n\n普通文字\n\nOutside\n";
-const exclusion = (base) => ({
+const exclusion = (base, git, after) => ({
+	policy: false,
+	generated: false,
+	visible: true,
+	previous: git("rev-parse", `${base}:${post}`),
+	blob: git("rev-parse", `${after}:${post}`),
 	base,
 	path: post,
 	package: false,
@@ -55,7 +60,9 @@ function history(t) {
 			event: "push",
 			before: base,
 			after,
-			demoExclusion: exclusion(base),
+			inventory: git("ls-tree", "HEAD", post)
+				? [exclusion(base, git, "HEAD")]
+				: [],
 			...extra,
 		});
 	return { git, write, commit, base, push, cwd };
@@ -64,7 +71,7 @@ for (const [name, file, value, expected = "full"] of [
 	["docs", "AGENTS.md", "# Repository guidance\n", "docs"],
 	["body", post, prose.replace("普通", "一般"), "product"],
 	["metadata", post, prose.replace("Example", "Title")],
-	["outside", post, prose.replace("Outside", "Else")],
+	["second plain paragraph", post, prose.replace("Outside", "Else"), "product"],
 	["other post", "src/content/posts/new.md", prose],
 	["package", "package.json", "[]"],
 	["shipped", "README.md", "text"],
@@ -190,7 +197,7 @@ test("real repository guidance heading and unshipped demo fixture", (t) => {
 			cwd,
 			event: "push",
 			before,
-			demoExclusion: exclusion(before),
+			inventory: [exclusion(before, git, product)],
 			after: product,
 		}).scope,
 		"product",
@@ -200,7 +207,7 @@ test("real repository guidance heading and unshipped demo fixture", (t) => {
 			cwd,
 			event: "push",
 			before: after,
-			demoExclusion: exclusion(after),
+			inventory: [exclusion(after, git, product)],
 			after: product,
 		}).scope,
 		"product",
@@ -251,19 +258,19 @@ test("policy paraphrases cannot use docs scope", (t) => {
 });
 
 test("a fixture or package inventory change invalidates the demo exclusion", (t) => {
-	const { write, push, commit, base } = history(t);
+	const { write, push, commit, base, git } = history(t);
 	write(post, prose.replace("普通", "一般"));
 	const after = commit();
 	for (const demoExclusion of [
 		undefined,
 		{},
-		exclusion(after),
+		exclusion(after, git, after),
 		...["package", "starter", "fixture"].map((key) => ({
-			...exclusion(base),
+			...exclusion(base, git, after),
 			[key]: true,
 		})),
 	]) {
-		assert.equal(push(after, { demoExclusion }).scope, "full");
+		assert.equal(push(after, { inventory: [demoExclusion] }).scope, "full");
 	}
 });
 
@@ -314,3 +321,57 @@ test("provisional merge and integrated push verify distinct commits", (t) => {
 		}),
 	);
 });
+
+for (const [file, kind, phrase] of [
+	["docs/architecture.md", "docs", "本文描述"],
+	["src/content/posts/markdown-mermaid.md", "product", "本文演示"],
+	["src/content/posts/markdown-extended.md", "product", "您可以添加"],
+	["docs/features.md", "docs"],
+	["docs/notes/context.md", "new"],
+	["openspec/changes/archive/2026-08-01-example/design.md", "docs"],
+	["src/content/posts/guide/usage.md", "product"],
+	["src/content/posts/another.md", "product"],
+]) {
+	test(`verified prose ${file}`, (t) => {
+		const { write, commit, push, git } = history(t);
+		const body = phrase
+			? execFileSync("git", ["show", `HEAD:${file}`], { encoding: "utf8" })
+			: (kind === "product" ? "---\ntitle: Post\n---\n\n" : "") +
+				"# Context\n\nOrdinary text.\n\n";
+		if (kind !== "new") write(file, body);
+		write("seed", "base");
+		const before = commit();
+		write(file, body.replace(phrase ?? "Ordinary", "Visible"));
+		const after = commit();
+		const proof = {
+			...exclusion(before, git, after),
+			previous:
+				kind === "new" ? "0".repeat(40) : git("rev-parse", `${before}:${file}`),
+			path: file,
+			policy: false,
+			generated: false,
+			visible: true,
+			blob: git("rev-parse", `${after}:${file}`),
+		};
+		const check = (change) =>
+			push(after, { before, inventory: [{ ...proof, ...change }] }).scope;
+		assert.equal(
+			push(after, { before, inventory: [proof, { ...proof, policy: true }] })
+				.scope,
+			"full",
+		);
+		assert.equal(check({}), kind === "product" ? kind : "docs");
+		for (const change of [
+			{ policy: true },
+			{ fixture: true },
+			{ generated: true },
+			{ visible: false },
+			{ base: after },
+			{ blob: "" },
+			{ previous: "" },
+			{ starter: true },
+			{ package: true },
+		])
+			assert.equal(check(change), "full");
+	});
+}
