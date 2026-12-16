@@ -1,0 +1,12 @@
+# AUDIT DERIVATIVE — NOT THE ORIGINAL BYTES
+# source: f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/captures/i4e-baseline-probe-contractor.txt
+# original_sha256: 05e7d5f9773967d1b05a3cd79ddb32c7e92e62af793d3c75b193ba5cf15c38bd
+# redaction: absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed.
+# exact original bytes remain in the restricted source store and are not published.
+S1-nondefault-locale destinations=["posts/hello/photo.png"]
+S1-nondefault-locale onDisk=posts/hello/photo.png
+S2-default-locale destinations=["posts/hello/photo.png"]
+S2-default-locale onDisk=posts/hello/photo.png
+S3-two-locales-same-slug THREW=[ATTACHMENT_COLLISION] destination=posts/hello/photo.png ids=en/hello,zh-cn/hello sources=$HOME/orca/workspaces/Suntory/logperch/.scratch/i4e-probe-j8tyUs/root-P1shQR/src/content/posts/hello-en/photo.png, $HOME/orca/workspaces/Suntory/logperch/.scratch/i4e-probe-j8tyUs/root-P1shQR/src/content/posts/hello/photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)
+S4-nested-nondefault-locale destinations=["posts/hello/img/deep/photo.png"]
+S4-nested-nondefault-locale onDisk=posts/hello/img/deep/photo.png

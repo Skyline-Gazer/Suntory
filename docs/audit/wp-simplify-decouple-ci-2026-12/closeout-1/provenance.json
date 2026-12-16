@@ -1,0 +1,389 @@
+{
+  "schema": "suntory-closeout-evidence-provenance-v1",
+  "generated_at": "2026-12-16T00:00:00Z",
+  "work_package": "WP-SIMPLIFY-DECOUPLE-CI",
+  "gate": "GATE-SIMPLIFY-DECOUPLE-CI",
+  "gate_owner_role": "McClintock",
+  "independent_reviewer": "Averroes",
+  "candidate": {
+    "commit": "300b08f147da1848eef3e969a14713360a092f17",
+    "tree": "cbc117c6250d320cbdde3a002b1afd57be467c36",
+    "tarball_sha256": "98cd68cd9ab1bbe6dd6ba64e12ab1bf205b317f861346e30d9f94fabc85f942d"
+  },
+  "historical_commit_recovery": {
+    "f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84": {
+      "classification": "EXACT_ORIGINAL_UNREACHABLE",
+      "parent": "58143c5bff1af75c9fb725159de7516734bd87b5",
+      "tree": "0ff120c8667ddb7a4c172e2783230a2240631a2a",
+      "subject": "chore(wp-l5-i4e): GATE-L5-I4E round 2 independent PASS receipt",
+      "refs_containing_locally": [],
+      "is_ancestor": {
+        "HEAD": false,
+        "origin/dev": false,
+        "origin/main": false,
+        "origin/audit-and-analysis": false
+      },
+      "inherited_evidence_objects": 25
+    },
+    "df107ea064aceacf48711b569a5d1315422f2ed7": {
+      "classification": "EXACT_ORIGINAL_HISTORICAL_TIP",
+      "evidence_objects": 27
+    }
+  },
+  "primary_recovery": {
+    "i4e-baseline-352e4388e.txt": {
+      "classification": "EXACT_ORIGINAL",
+      "original_sha256": "23811e478e51380d4721eafb971a710d737b39e224e6271662d93f0a3730dcd7",
+      "original_size": 1404,
+      "computed_git_blob_oid": "9c1a6f1f5e39fb642ede0132b6dd3e63c650af04",
+      "in_accessible_git_store": false,
+      "provenance": "$HOME/backups/workspace-retention-20261214-222015/suntory-continuity/receipts/captures/i4e-baseline-352e4388e.txt",
+      "published_path": "redacted-derivatives/i4e-baseline-352e4388e.txt.redacted.txt",
+      "published_sha256": "a97ed0b59872f0e850c0430a47d653fa674e6cef72d2567d6cd21edc1024e839",
+      "exact_bytes_published": false,
+      "reason": "original contains user-home absolute paths"
+    },
+    "i4e-baseline-probe.mjs": {
+      "classification": "EXACT_ORIGINAL",
+      "original_sha256": "46f7f5b1226e5e103d75d1f2e4b53e38df2ad22bc58e59f1bb503e5f67e2c700",
+      "original_size": 3021,
+      "computed_git_blob_oid": "141f7517149cbf0d93b825fe782836e0aeb1d1dd",
+      "in_accessible_git_store": false,
+      "provenance": "$HOME/backups/workspace-retention-20261214-222015/suntory-continuity/scratch/i4e-baseline-probe.mjs",
+      "published_path": "originals/i4e-baseline-probe.mjs",
+      "published_sha256": "46f7f5b1226e5e103d75d1f2e4b53e38df2ad22bc58e59f1bb503e5f67e2c700",
+      "exact_bytes_published": true,
+      "reason": "contains no credentials or private absolute paths"
+    }
+  },
+  "historical_evidence_exact_identities": {
+    "contractor_receipt": {
+      "path": "receipts/wp-l5-i4e-contractor-receipt.json",
+      "sha256": "170e389923544f12cbe6bf6340f0b3d6e3c08b5a6490583060c0707264b23b6f",
+      "published_path": "redacted-derivatives/wp-l5-i4e-contractor-receipt.json.redacted.json"
+    },
+    "contract_v1.1": {
+      "path": "docs/wp-l5-i4e-contract.md",
+      "sha256": "31eb1f28df90df128c17d9fe10ea01fca95fc4984008b3f7dc3477f7ffb7f968",
+      "published_path": "originals/wp-l5-i4e-contract.md"
+    },
+    "round2_receipt": {
+      "path": "receipts/wp-l5-i4e-round2-receipt.md",
+      "sha256": "bb7ed14491d5835d23428e1f8f528881a7d279fe17b6a1bfa4e3a2a1c2da9167"
+    },
+    "round2_red": {
+      "path": "receipts/captures/wp-l5-i4e-red.txt",
+      "sha256": "11b3d707bd7707e1ffc0befc2bea2b6d59625cf78565695ae34fbf2776ec8464",
+      "published_path": "redacted-derivatives/wp-l5-i4e-red.txt.redacted.txt"
+    },
+    "round2_green": {
+      "path": "receipts/captures/wp-l5-i4e-green.txt",
+      "sha256": "3b86e0180151111ec99faf9badf4ef410dc2ea6b3779cd27c21fd23fd950336b",
+      "published_path": "redacted-derivatives/wp-l5-i4e-green.txt.redacted.txt"
+    },
+    "round2_gate_receipt": {
+      "path": "receipts/wp-l5-i4e-gate-receipt-2026-12-14-r2.json",
+      "sha256": "e266e61747d39b27632fb62aeb4e96a52da0a6d4e69779a1606251e7953bb0b6",
+      "published_path": "redacted-derivatives/wp-l5-i4e-gate-receipt-2026-12-14-r2.json.redacted.json"
+    },
+    "round2_verdict": {
+      "path": "receipts/gate-l5-i4e-verdict-r2.md",
+      "sha256": "61f025916781fa4a31d0706f98d1f65c3a1799c19d5e135b34e19d4fd0cc602a",
+      "published_path": "redacted-derivatives/gate-l5-i4e-verdict-r2.md.redacted.md"
+    },
+    "round3_receipt": {
+      "path": "receipts/wp-l5-i4e-round3-receipt.md",
+      "sha256": "f88ee96882c4842b4e0836537635603660af5f8138e2c407878e6851d5cb2004",
+      "published_path": "redacted-derivatives/wp-l5-i4e-round3-receipt.md.redacted.md"
+    },
+    "committed_clean_red": {
+      "path": "receipts/captures/wp-l5-i4e-clean-red-352e4388e.txt",
+      "sha256": "2f9aef0a051e96281c0ad40fac8b1bd2e96eafea99fd6836ffc27fa22734346b",
+      "published_path": "redacted-derivatives/wp-l5-i4e-clean-red-352e4388e.txt.redacted.txt"
+    }
+  },
+  "redacted_derivatives": [
+    {
+      "label": "baseline-capture",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "23811e478e51380d4721eafb971a710d737b39e224e6271662d93f0a3730dcd7",
+      "original_size": 1404,
+      "source": "$HOME/backups/workspace-retention-20261214-222015/suntory-continuity/receipts/captures/i4e-baseline-352e4388e.txt",
+      "published_path": "redacted-derivatives/i4e-baseline-352e4388e.txt.redacted.txt",
+      "published_sha256": "a97ed0b59872f0e850c0430a47d653fa674e6cef72d2567d6cd21edc1024e839",
+      "published_size": 1803,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "clean-red-capture",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "2f9aef0a051e96281c0ad40fac8b1bd2e96eafea99fd6836ffc27fa22734346b",
+      "original_size": 6829,
+      "source": "df107ea064aceacf48711b569a5d1315422f2ed7:receipts/captures/wp-l5-i4e-clean-red-352e4388e.txt",
+      "published_path": "redacted-derivatives/wp-l5-i4e-clean-red-352e4388e.txt.redacted.txt",
+      "published_sha256": "5d10cdef80505064bbb79d6436411d43903f0902ec4a9f2f9733f67f764603ae",
+      "published_size": 7163,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "candidate-green-capture",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "d2e286c3454cd323d301018dfd481482e6b0d041545e0ceb367bf8c41c7f3804",
+      "original_size": 845,
+      "source": "df107ea064aceacf48711b569a5d1315422f2ed7:receipts/captures/wp-l5-i4e-candidate-green.txt",
+      "published_path": "redacted-derivatives/wp-l5-i4e-candidate-green.txt.redacted.txt",
+      "published_sha256": "665d411ab101f2f0595ece3a75c65d986078f9da84b561d0d221ff4f1795b800",
+      "published_size": 1247,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "predicate1-matrix-capture",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "070e4f71b62ca15b9df2b5239d8785aaedb5e960d02efe2b33a0cbf097db45dd",
+      "original_size": 3871,
+      "source": "df107ea064aceacf48711b569a5d1315422f2ed7:receipts/captures/wp-l5-i4e-predicate1-matrix.txt",
+      "published_path": "redacted-derivatives/wp-l5-i4e-predicate1-matrix.txt.redacted.txt",
+      "published_sha256": "c5627321f7dece33432ae4060c35f6a2c16d724afaf448976efa7b85ca8df1f0",
+      "published_size": 4255,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "predicate1-astro-build-capture",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "4547c42bd9f12c2b1355075aa7b99a57fdc82513e364e0069b2dbade28179b58",
+      "original_size": 7044,
+      "source": "df107ea064aceacf48711b569a5d1315422f2ed7:receipts/captures/wp-l5-i4e-predicate1-astro-build.txt",
+      "published_path": "redacted-derivatives/wp-l5-i4e-predicate1-astro-build.txt.redacted.txt",
+      "published_sha256": "e77a4e8910d2ff1817cb1585cadd38f2dee8482d1b82b95d0a52b8402c159ccb",
+      "published_size": 7457,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "contractor-receipt",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "170e389923544f12cbe6bf6340f0b3d6e3c08b5a6490583060c0707264b23b6f",
+      "original_size": 6053,
+      "source": "f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/wp-l5-i4e-contractor-receipt.json",
+      "published_path": "redacted-derivatives/wp-l5-i4e-contractor-receipt.json.redacted.json",
+      "published_sha256": "92fdb758b62ab48eda1ceea2e004111e9cc84d2b2eddfd193a1c1be922300e61",
+      "published_size": 6419,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "round2-red",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "11b3d707bd7707e1ffc0befc2bea2b6d59625cf78565695ae34fbf2776ec8464",
+      "original_size": 6599,
+      "source": "f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/captures/wp-l5-i4e-red.txt",
+      "published_path": "redacted-derivatives/wp-l5-i4e-red.txt.redacted.txt",
+      "published_sha256": "281b39e42566201d90c6547f846136b814bf4d11f39c686b72fbf68d6e5b79fe",
+      "published_size": 6917,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "round2-green",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "3b86e0180151111ec99faf9badf4ef410dc2ea6b3779cd27c21fd23fd950336b",
+      "original_size": 882,
+      "source": "f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/captures/wp-l5-i4e-green.txt",
+      "published_path": "redacted-derivatives/wp-l5-i4e-green.txt.redacted.txt",
+      "published_sha256": "ce2b09de280d1216838ed53b42718c17a90e0d009d975f83c3087d80eff46916",
+      "published_size": 1274,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "round2-receipt",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "e266e61747d39b27632fb62aeb4e96a52da0a6d4e69779a1606251e7953bb0b6",
+      "original_size": 10571,
+      "source": "f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/wp-l5-i4e-gate-receipt-2026-12-14-r2.json",
+      "published_path": "redacted-derivatives/wp-l5-i4e-gate-receipt-2026-12-14-r2.json.redacted.json",
+      "published_sha256": "6df71c49d8cc17c996268a0fbc1f3f775999dea13b4b8bf1cf80bc7b8bf23159",
+      "published_size": 11399,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "round2-verdict",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "61f025916781fa4a31d0706f98d1f65c3a1799c19d5e135b34e19d4fd0cc602a",
+      "original_size": 1476,
+      "source": "f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/gate-l5-i4e-verdict-r2.md",
+      "published_path": "redacted-derivatives/gate-l5-i4e-verdict-r2.md.redacted.md",
+      "published_sha256": "13b411ab1145525a331eca88f62b07cff15b6ecf2b5941d47f1fb21797d17f7e",
+      "published_size": 1885,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "round3-receipt",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "f88ee96882c4842b4e0836537635603660af5f8138e2c407878e6851d5cb2004",
+      "original_size": 5457,
+      "source": "df107ea064aceacf48711b569a5d1315422f2ed7:receipts/wp-l5-i4e-round3-receipt.md",
+      "published_path": "redacted-derivatives/wp-l5-i4e-round3-receipt.md.redacted.md",
+      "published_sha256": "41928feb942291960c87bbe33a46138fdb1ffccc2a447ff98b2e62329ce92271",
+      "published_size": 5868,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "packed-consumer-capture",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "ed95760e0e126a2ddcdc0259bd25c66e312f331bf89e93b0c5a996f7e1a88090",
+      "original_size": 8056,
+      "source": "df107ea064aceacf48711b569a5d1315422f2ed7:receipts/captures/wp-l5-i4e-packed-consumer.txt",
+      "published_path": "redacted-derivatives/wp-l5-i4e-packed-consumer.txt.redacted.txt",
+      "published_sha256": "4aa75139a37170286e3d323eb017222e43951cf5939578e57339aad4175dfe4c",
+      "published_size": 8450,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "baseline-probe-contractor-capture",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "05e7d5f9773967d1b05a3cd79ddb32c7e92e62af793d3c75b193ba5cf15c38bd",
+      "original_size": 869,
+      "source": "f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/captures/i4e-baseline-probe-contractor.txt",
+      "published_path": "redacted-derivatives/i4e-baseline-probe-contractor.txt.redacted.txt",
+      "published_sha256": "234a7017a6c9e4ac33f79af52e1c0a04156c7d44a1868ba9457e1131b9d2c595",
+      "published_size": 1271,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    },
+    {
+      "label": "candidate-probe-contractor-capture",
+      "classification": "DERIVATIVE_NOT_EXACT",
+      "original_sha256": "f531df8cdb3e1530fac8e6536d85f33f081dadd0b275b86a1f2cdd8e7ab2e5e4",
+      "original_size": 588,
+      "source": "f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/captures/i4e-candidate-probe-contractor.txt",
+      "published_path": "redacted-derivatives/i4e-candidate-probe-contractor.txt.redacted.txt",
+      "published_sha256": "faafcc0cb3b584b2d6bfc4df1ab07d91ec7d557ceafc93555c058c5dc4d1ded4",
+      "published_size": 999,
+      "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed; derivative marker added"
+    }
+  ],
+  "missing_or_inaccessible": [
+    {
+      "item": "ORCA original .scratch/gate-i4e-clean-red.txt",
+      "classification": "INACCESSIBLE",
+      "reason": "ORCA starfish workspace absent"
+    },
+    {
+      "item": "receipts/wp-l5-i4e-gate-receipt-2026-12-14-r3.json",
+      "expected_sha256": "987ccf8008a6d16360838e188d8b94e23772151d51ef4e8eeb5107beaaf9853d",
+      "classification": "MISSING_OR_INACCESSIBLE"
+    },
+    {
+      "item": "receipts/gate-l5-i4e-verdict-r3.md",
+      "expected_sha256": "8a723ac9ddf39d5495e5410dfde90aaa224d2a422e51c971e700cd3c1ce898e9",
+      "classification": "MISSING_OR_INACCESSIBLE"
+    },
+    {
+      "item": "receipts/rev-l5-i4e-review-r3.json",
+      "expected_sha256": "c0454c7c8577e40e633251247c6980f70f9f142c18fbca7a1756b3308981c5d0",
+      "classification": "MISSING_OR_INACCESSIBLE"
+    },
+    {
+      "item": "round-3 cownose workspace and commit 47eb33bc8d09b3faca0b090cff240a6350edd1d2",
+      "classification": "INACCESSIBLE_OR_MISSING"
+    }
+  ],
+  "published_reports_and_exact_safe_evidence": {
+    "gate-owner-assessment": {
+      "path": "gate-owner-assessment.md",
+      "sha256": "aba4f9fa3b2d196d614bb6c59f456cdee2364f9e9556a53109c0faabf8014bbe",
+      "size": 14111,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "independent-review": {
+      "path": "independent-review-averroes.md",
+      "sha256": "1795334cfd30f922955ae1cdac0487f5202f5e7c6ec9a11838a0762a45785800",
+      "size": 9122,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "i4e-recovery-curie-report": {
+      "path": "i4e-recovery-curie-report.md",
+      "sha256": "eb9793645ab9cc3f1b297ab3e7ed58ef40798e5ef91b5cfcc9b98e201a8f1ad3",
+      "size": 10746,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "i4e-recovery-lagrange-report": {
+      "path": "i4e-recovery-lagrange-report.md",
+      "sha256": "fe0c54e69c6f05c6aa898d95df33de42698cb0c6b7778851efad472e16b3a05d",
+      "size": 13236,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "i4e-search-ledger": {
+      "path": "i4e-search-ledger.json",
+      "sha256": "f749e84274a1c90c502a35b40adeb8d76f9d26a6ac56a3f614b88a6104833685",
+      "size": 625392,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "i4e-session-exact-scan": {
+      "path": "i4e-session-exact-scan.json",
+      "sha256": "87b17287269995733c1b0aea84f582b61f0621d0999f6d6713915f3537b60455",
+      "size": 25681,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "dep-compat-p06-gibbs-report": {
+      "path": "dep-compat-p06-gibbs-report.md",
+      "sha256": "bf2d4ccc1cfd4759387e50ea053a792939c76c732957d3271eb0543a08717008",
+      "size": 19393,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "dep-compat-v3.2-proposal": {
+      "path": "wp-l5-dep-compat-contract-delta-v3.2-proposal.md",
+      "sha256": "d38f13743e523c18ef54d09e2cb280c55e30498dafeba7f1df902af1aa1b1171",
+      "size": 8129,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "dep-compat-godel-report": {
+      "path": "dep-compat-godel-report.md",
+      "sha256": "e77d7708adbf357ff1928d38591d2e52a717d27c82e3b0ddb184e2c895828e88",
+      "size": 12861,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "pnpm-packed-consumer-build-stderr": {
+      "path": "pnpm-packed-consumer-build.stderr",
+      "sha256": "485091f7e4d8cfd20bf3c686b02848a6dbf10e01a3db37a94deb1c037d31ef38",
+      "size": 3335,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "i4e-baseline-probe-exact-original": {
+      "path": "originals/i4e-baseline-probe.mjs",
+      "sha256": "46f7f5b1226e5e103d75d1f2e4b53e38df2ad22bc58e59f1bb503e5f67e2c700",
+      "size": 3021,
+      "classification": "EXACT_COPY_SAFE"
+    },
+    "wp-l5-i4e-contract-exact-original": {
+      "path": "originals/wp-l5-i4e-contract.md",
+      "sha256": "31eb1f28df90df128c17d9fe10ea01fca95fc4984008b3f7dc3477f7ffb7f968",
+      "size": 15576,
+      "classification": "EXACT_ORIGINAL_FROM_GIT"
+    }
+  },
+  "prohibitions_observed": [
+    "No activation",
+    "No enforcement removal or ruleset mutation",
+    "No integration or CI cutover",
+    "No release, deployment, main promotion, or lifecycle advancement",
+    "No historical Gate PASS inheritance",
+    "No exact unsanitized original with private absolute paths published"
+  ],
+  "task_tracking_checkpoint": {
+    "path": "task-tracking-state.json",
+    "checked_count": 12,
+    "unchecked_count": 14,
+    "checked_task_ids": [
+      "1.1",
+      "1.2",
+      "1.4",
+      "2.1",
+      "2.3",
+      "2.4",
+      "3.1",
+      "3.3",
+      "4.1",
+      "4.2",
+      "5.3",
+      "5.4"
+    ],
+    "note": "Full working tasks.md is intentionally not republished because it contains a local private Git identity value."
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "work_package": "WP-L5-I4E",
+  "gate": "GATE-L5-I4E",
+  "date": "2026-12-14",
+  "candidate": {
+    "base": "352e4388e5ee061baf090021f2416002f0d04023",
+    "base_tree": "4048854eab0fed325cc4780b0ee11f4472f36459",
+    "last_code_commit": "059709764c4a2ea6bfdc2df3591897467b10e33d",
+    "last_code_tree": "8730123753e07c976d4d6a54e96601ff8648285c",
+    "receipt_only_commits": [
+      "82ba052568a7adfe7214848d30a698e9182fda78",
+      "66dcad59343e177a113517eefab1729eadbe8306",
+      "adb451f1f51ae7021170b45d6f80fbd204e3b974",
+      "d9f54f86d563e624323167a03df03172cc855ba0"
+    ],
+    "branch": "feat/wp-l5-i4e-attachment-locale",
+    "branch_head_resolution": "Resolve the current branch tip with git rev-parse HEAD on the delivered branch; it is not recorded in this receipt because a receipt cannot name the commit that contains it."
+  },
+  "contract": {
+    "path": "docs/wp-l5-i4e-contract.md",
+    "sha256": "6e349b8adddceaf3571251b9690e254426416a75847dc53695bc0796f7cbbe2e",
+    "dispatch_hash_match": true,
+    "delta_v1_1": {
+      "path": "docs/wp-l5-i4e-contract-delta-v1.1.md",
+      "sha256": "afad21efca5b58029007e00c4757ace5e857d91fbf19b2ad4dd8f664a712d8ba",
+      "dispatch_hash_match": true
+    }
+  },
+  "implementation_summary": {
+    "change": "planBundleAttachments now prefixes destinations with the canonical locale segment when it differs from the site default, using qualifiedId/routeSlug and canonicalLocale (defaultLocale passed from publishBundleAttachments).",
+    "a2": "attachment-containment.test.mjs entry() helper now supplies production-shaped routeSlug plus qualifiedId with optional lang; masking via routeSlug=qualifiedId removed."
+  },
+  "documentation": {
+    "updated": [
+      "docs/content-guide.md"
+    ],
+    "site_root_workaround_search": "No in-scope documentation contained a link-from-site-root attachment workaround; content-guide now states locale-aware same-directory publication explicitly."
+  },
+  "commands": [
+    {
+      "label": "baseline_probe",
+      "command": "TMPDIR=<workspace> node --import tsx $HOME/workspace/suntory-continuity/scratch/i4e-baseline-probe.mjs <worktree>",
+      "exit_status": 0,
+      "capture": "receipts/captures/i4e-baseline-probe-contractor.txt",
+      "capture_sha256": "05e7d5f9773967d1b05a3cd79ddb32c7e92e62af793d3c75b193ba5cf15c38bd"
+    },
+    {
+      "label": "candidate_probe",
+      "command": "TMPDIR=<workspace> node --import tsx $HOME/workspace/suntory-continuity/scratch/i4e-baseline-probe.mjs <worktree>",
+      "exit_status": 0,
+      "capture": "receipts/captures/i4e-candidate-probe-contractor.txt",
+      "capture_sha256": "f531df8cdb3e1530fac8e6536d85f33f081dadd0b275b86a1f2cdd8e7ab2e5e4"
+    },
+    {
+      "label": "regression_red",
+      "command": "TMPDIR=<workspace> node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs",
+      "exit_status": 1,
+      "pass": 2,
+      "fail": 3,
+      "capture": "receipts/captures/wp-l5-i4e-red.txt",
+      "capture_sha256": "a4d0ab000efbe3a27c27a98137cad65e709bb8b0c1092cf6df21c3ea4fe0c718",
+      "failure_reason": "Destination lacked zh-cn prefix on S1/S4; S3 threw ATTACHMENT_COLLISION"
+    },
+    {
+      "label": "regression_green",
+      "command": "TMPDIR=<workspace> node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs",
+      "exit_status": 0,
+      "pass": 5,
+      "fail": 0,
+      "capture": "receipts/captures/wp-l5-i4e-green.txt",
+      "capture_sha256": "c298dc54583b6beb9165448f9f3a91478c6a156b62931176ebdc40741699fb99"
+    },
+    {
+      "label": "test_wp_l5_i4e",
+      "command": "pnpm run test:wp-l5-i4e",
+      "exit_status": 0,
+      "pass": 5,
+      "fail": 0
+    },
+    {
+      "label": "attachment_suite",
+      "command": "node --import tsx --test scripts/attachment-containment.test.mjs",
+      "exit_status": 0,
+      "pass": 31,
+      "fail": 0
+    },
+    {
+      "label": "test_content_publication",
+      "command": "pnpm run test:content-publication",
+      "exit_status": 0,
+      "pass": 9,
+      "fail": 0
+    },
+    {
+      "label": "test_security",
+      "command": "pnpm run test:security",
+      "exit_status": 0,
+      "pass": 27,
+      "fail": 0
+    },
+    {
+      "label": "astro_build_default",
+      "command": "TMPDIR=<workspace> node_modules/.bin/astro build",
+      "exit_status": 0,
+      "attachment_evidence": "dist/posts/guide/index.html and dist/posts/guide/cover.avif share parent directory (A3 default locale)"
+    },
+    {
+      "label": "astro_build_base_url_blog",
+      "command": "TMPDIR=<workspace> BASE_URL=/blog/ node_modules/.bin/astro build",
+      "exit_status": 0,
+      "destination_contains_blog": false
+    },
+    {
+      "label": "shared_node_modules_symlink_check",
+      "command": "find $HOME/orca/workspaces/Suntory/mizuchi/node_modules -maxdepth 2 -type l -lname '*logperch*'",
+      "exit_status": 0,
+      "output": "empty"
+    },
+    {
+      "label": "a3_a4_nondefault_fixture",
+      "command": "node --import tsx inline script (publishBundleAttachments zh-CN hello + URL resolve photo.png)",
+      "exit_status": 0,
+      "observed": "A3_nondefault_same_dir true; A4_resolved_path /zh-cn/posts/hello/photo.png; A4_disk_exists true"
+    }
+  ],
+  "baseline_capture_authoritative": {
+    "path": "receipts/captures/i4e-baseline-352e4388e.txt",
+    "sha256": "23811e478e51380d4721eafb971a710d737b39e224e6271662d93f0a3730dcd7",
+    "present_in_tree": false,
+    "note": "GC baseline capture referenced in contract; contractor probe transcript at i4e-baseline-probe-contractor.txt reproduces the same four scenarios at base code before fix."
+  },
+  "gate_scrutiny": [
+    "attachmentRoutePrefix derives locale from qualifiedId suffix match; legacy qualifiedId without locale slash (qualifiedId===routeSlug) is treated as default locale for unit tests only—production enumeration always emits locale/routeSlug via qualifyId.",
+    "Demo site content has no non-default-locale bundle posts; A3/A4 for zh-cn use publisher fixture evidence in addition to default-locale dist/posts/guide/."
+  ],
+  "_audit_derivative": {
+    "original_sha256": "170e389923544f12cbe6bf6340f0b3d6e3c08b5a6490583060c0707264b23b6f",
+    "source": "f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/wp-l5-i4e-contractor-receipt.json",
+    "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed",
+    "exact_original_bytes_published": false
+  }
+}

@@ -1,0 +1,21 @@
+# AUDIT DERIVATIVE — NOT THE ORIGINAL BYTES
+# source: $HOME/backups/workspace-retention-20261214-222015/suntory-continuity/receipts/captures/i4e-baseline-352e4388e.txt
+# original_sha256: 23811e478e51380d4721eafb971a710d737b39e224e6271662d93f0a3730dcd7
+# redaction: absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed.
+# exact original bytes remain in the restricted source store and are not published.
+# WP-L5-I4E baseline: attachment destination for a frontmatter-locale post
+# captured: 2026-12-14T01:12:27Z
+# worktree: $HOME/orca/workspaces/Suntory/seapen
+# HEAD: 352e4388e5ee061baf090021f2416002f0d04023
+# origin/dev: 352e4388e5ee061baf090021f2416002f0d04023
+# probe: $HOME/workspace/suntory-continuity/scratch/i4e-baseline-probe.mjs
+# command: TMPDIR=<workspace tmp> node --import tsx scratch/i4e-baseline-probe.mjs $HOME/orca/workspaces/Suntory/seapen
+# fixture: content/posts/hello/index.md (+ photo.png beside it); S3 adds hello-en with slug: hello
+S1-nondefault-locale destinations=["posts/hello/photo.png"]
+S1-nondefault-locale onDisk=posts/hello/photo.png
+S2-default-locale destinations=["posts/hello/photo.png"]
+S2-default-locale onDisk=posts/hello/photo.png
+S3-two-locales-same-slug THREW=[ATTACHMENT_COLLISION] destination=posts/hello/photo.png ids=en/hello,zh-cn/hello sources=$HOME/workspace/.tmp-gc/<ephemeral-probe-root>/src/content/posts/hello-en/photo.png, $HOME/workspace/.tmp-gc/<ephemeral-probe-root>/src/content/posts/hello/photo.png expected=unique case-insensitive destination per locale fix=rename one of the colliding attachments; both source paths are named (ICR-OD-05=A, exit 5 family)
+S4-nested-nondefault-locale destinations=["posts/hello/img/deep/photo.png"]
+S4-nested-nondefault-locale onDisk=posts/hello/img/deep/photo.png
+# exit status 0

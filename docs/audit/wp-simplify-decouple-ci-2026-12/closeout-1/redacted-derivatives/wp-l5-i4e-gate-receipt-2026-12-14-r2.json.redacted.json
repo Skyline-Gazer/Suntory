@@ -1,0 +1,200 @@
+{
+  "gate": "GATE-L5-I4E",
+  "round": 2,
+  "gate_owner": "independent",
+  "evaluated_at_utc": "2026-12-14T02:51:00Z",
+  "worktree": "$HOME/orca/workspaces/Suntory/starfish",
+  "overall_verdict": "PASS",
+  "limitations": [
+    "Predicates 2 and 3 for non-default locale used an independent scratch fixture build at .scratch/i4e-gate-fixture-build (astro.config parseYaml locales patched in scratch only); it is not a committed artefact.",
+    "Predicate 1 compared default-locale publisher output on the S2 fixture matrix and posts/guide via astro build parent-directory check, not an exhaustive byte diff of every demo attachment in dist/.",
+    "Shared mizuchi node_modules circular symlink layout is deferred by Owner decision; this gate run did not use pnpm and measurements succeeded via ln -s ../mizuchi/node_modules."
+  ],
+  "identity": {
+    "candidate_head": "58143c5bff1af75c9fb725159de7516734bd87b5",
+    "candidate_tree": "7b59c9fe57cf2acd8b395fd982c85660807950b7",
+    "round1_tip": "654ab0e7c48d0b733a3a3b8c809f8ee09d50518d",
+    "product_baseline": "352e4388e5ee061baf090021f2416002f0d04023",
+    "product_baseline_tree": "4048854eab0fed325cc4780b0ee11f4472f36459",
+    "branch": "feat/wp-l5-i4e-attachment-locale",
+    "pr": "Skyline-Gazer/Suntory#142",
+    "identity_commands": [
+      {
+        "command": "git rev-parse HEAD",
+        "exit_status": 0,
+        "observed": "58143c5bff1af75c9fb725159de7516734bd87b5"
+      },
+      {
+        "command": "git rev-parse HEAD^{tree}",
+        "exit_status": 0,
+        "observed": "7b59c9fe57cf2acd8b395fd982c85660807950b7"
+      },
+      {
+        "command": "git merge-base --is-ancestor 352e4388e5ee061baf090021f2416002f0d04023 58143c5bff1af75c9fb725159de7516734bd87b5",
+        "exit_status": 0,
+        "observed": "baseline is ancestor of candidate"
+      }
+    ]
+  },
+  "contract_basis": {
+    "dispatch_contract_v1_1_sha256": "31eb1f28df90df128c17d9fe10ea01fca95fc4984008b3f7dc3477f7ffb7f968",
+    "dispatch_delta_v1_1_sha256": "afad21efca5b58029007e00c4757ace5e857d91fbf19b2ad4dd8f664a712d8ba",
+    "dispatch_approval_package_sha256": "5bdd782fb6119d2c01b92ff047177d3c25618df7fe0e2f12e34e60d945f2f40d",
+    "repo_contract_path": "docs/wp-l5-i4e-contract.md",
+    "repo_contract_sha256": "31eb1f28df90df128c17d9fe10ea01fca95fc4984008b3f7dc3477f7ffb7f968",
+    "digest_verification_command": "sha256sum dispatch/wp-l5-i4e-contract-v1.1.md dispatch/wp-l5-i4e-contract-delta-v1.1.md dispatch/wp-l5-i4e-approval-package-2026-12-14.md docs/wp-l5-i4e-contract.md",
+    "digest_verification_exit_status": 0
+  },
+  "scope": {
+    "verdict": "PASS",
+    "full_diff_command": "git diff --name-only 352e4388e5ee061baf090021f2416002f0d04023..58143c5bff1af75c9fb725159de7516734bd87b5",
+    "round2_only_command": "git diff --name-only 654ab0e7c48d0b733a3a3b8c809f8ee09d50518d..58143c5bff1af75c9fb725159de7516734bd87b5",
+    "round2_paths": [
+      "docs/wp-l5-i4e-contract.md",
+      "receipts/captures/wp-l5-i4e-green.txt",
+      "receipts/captures/wp-l5-i4e-packed-consumer.txt",
+      "receipts/captures/wp-l5-i4e-red.txt",
+      "receipts/wp-l5-i4e-round2-receipt.md",
+      "scripts/wp-l5-i4e-attachment-locale.test.mjs"
+    ],
+    "note": "Locale-aware product code landed in round 1 (059709764); round 2 adds S5, contract v1.1 bytes, and evidence captures only. No round-2 product-source change required."
+  },
+  "predicates": {
+    "1": {
+      "verdict": "PASS",
+      "command": "publisher probe default locale on baseline worktree 352e4388e and candidate HEAD (posts/hello/photo.png); astro build on candidate dist/posts/guide same parent for cover.avif and index.html",
+      "exit_status": 0,
+      "evidence": "Both baselines published [\"posts/hello/photo.png\"] with bytes PNG-EN; guide attachment shares parent directory with index.html (SAME_PARENT_DIR:true)"
+    },
+    "2": {
+      "verdict": "PASS",
+      "command": "node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs (S1); scratch fixture astro build dist/zh-cn/posts/i4e-gate-fixture/",
+      "exit_status": 0,
+      "evidence": "S1 pass; fixture index.html and gate-fixture.bin share parent directory (SAME_PARENT:true)"
+    },
+    "3": {
+      "verdict": "PASS",
+      "command": "read scratch fixture dist/zh-cn/posts/i4e-gate-fixture/index.html; resolve href gate-fixture.bin against page URL",
+      "exit_status": 0,
+      "evidence": "href=gate-fixture.bin resolves to /zh-cn/posts/i4e-gate-fixture/gate-fixture.bin; disk bytes GATE-FIXTURE-BYTES"
+    },
+    "4": {
+      "verdict": "PASS",
+      "command": "node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs (S3)",
+      "exit_status": 0,
+      "evidence": "two locales same slug distinct zh-cn and default destinations with correct bytes"
+    },
+    "5": {
+      "verdict": "PASS",
+      "command": "node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs (S3-negative)",
+      "exit_status": 0,
+      "evidence": "ATTACHMENT_COLLISION on same-locale slug collision"
+    },
+    "6": {
+      "verdict": "PASS",
+      "command": "TMPDIR=<workspace>/.tmp node_modules/.bin/astro build; BASE_URL=/blog/ node_modules/.bin/astro build; scratch fixture BASE_URL=/blog/ astro build",
+      "exit_status": 0,
+      "evidence": "no dist/blog segment; attachments under dist/zh-cn/posts/... and dist/posts/guide/ without base path in filesystem destination"
+    },
+    "7": {
+      "verdict": "PASS",
+      "command": "node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs (S5)",
+      "exit_status": 0,
+      "evidence": "defaultLocale zh-CN: zh-CN bundle unprefixed posts/hello/; en bundle under en/posts/hello/"
+    },
+    "8": {
+      "verdict": "PASS",
+      "command": "node --import tsx --test scripts/attachment-containment.test.mjs; node --import tsx --test scripts/security-regressions.test.mjs",
+      "exit_status": 0,
+      "evidence": "attachment 31/31 pass; security 27/27 pass"
+    },
+    "9": {
+      "verdict": "PASS",
+      "command": "node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs (S4)",
+      "exit_status": 0,
+      "evidence": "zh-cn/posts/hello/img/deep/photo.png published with nested structure"
+    },
+    "10": {
+      "verdict": "PASS",
+      "command": "clean baseline worktree at 352e4388e + candidate regression test RED; candidate HEAD GREEN; sha256sum committed captures",
+      "exit_status_red": 1,
+      "exit_status_green": 0,
+      "evidence": "clean RED: pass 2 fail 4 (S1,S3,S4,S5 fail for missing locale prefix / collision); GREEN pass 6 fail 0. Contractor overlay RED disclosed in capture header; gate treats clean checkout as authoritative and overlay as consistent supplementary evidence.",
+      "capture_manifest": {
+        "receipts/captures/wp-l5-i4e-red.txt": "11b3d707bd7707e1ffc0befc2bea2b6d59625cf78565695ae34fbf2776ec8464",
+        "receipts/captures/wp-l5-i4e-green.txt": "3b86e0180151111ec99faf9badf4ef410dc2ea6b3779cd27c21fd23fd950336b",
+        "gate_clean_red_capture": ".scratch/gate-i4e-clean-red.txt"
+      }
+    },
+    "11": {
+      "verdict": "PASS",
+      "command": "node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs; scripts/attachment-containment.test.mjs; scripts/content-publication-consistency.test.mjs; scripts/security-regressions.test.mjs",
+      "exit_status": 0,
+      "evidence": "wp-l5-i4e 6/6; attachment 31/31; content-publication 9/9; security 27/27"
+    }
+  },
+  "packed_consumer": {
+    "verdict": "PASS",
+    "command": "node scripts/build-theme-package.mjs; npm pack --ignore-scripts --pack-destination .scratch/pack; tar extract to $HOME/workspace/suntory-round2/consumer; BASE_URL=/blog/ astro build",
+    "exit_status": 0,
+    "tarball_sha256": "08a37ab1913e3302c1a2d9ac9b1730f8435302ce3720df331ba74f1632ba1981",
+    "capture_path": "receipts/captures/wp-l5-i4e-packed-consumer.txt",
+    "capture_sha256": "ed95760e0e126a2ddcdc0259bd25c66e312f331bf89e93b0c5a996f7e1a88090"
+  },
+  "evidence_standards": {
+    "A1": {
+      "verdict": "PASS",
+      "note": "wp-l5-i4e suite calls publishBundleAttachments exclusively"
+    },
+    "A2": {
+      "verdict": "PASS",
+      "command": "review scripts/attachment-containment.test.mjs entry(); node --import tsx --test scripts/attachment-containment.test.mjs",
+      "exit_status": 0,
+      "note": "routeSlug unqualified; qualifiedId derived from lang via canonicalLocale"
+    },
+    "A3": {
+      "verdict": "PASS",
+      "note": "all capture_sha256 values in this receipt recomputed with sha256sum from files on disk at judgment time"
+    },
+    "A4": {
+      "verdict": "PASS",
+      "note": "no inherited round-1 PASS; mocked path-only evidence not used for acceptance"
+    }
+  },
+  "scrutiny": {
+    "red_overlay_vs_clean_baseline": {
+      "conclusion": "Contract §7 requires RED at 352e4388e. File overlay on candidate worktree is insufficient as sole proof because surrounding tree differs from baseline; gate independently ran git worktree add at 352e4388e with the delivered regression test (exit 1, same failure family). Contractor overlay capture remains valid supplementary evidence and matches clean outcome.",
+      "clean_red_command": "git worktree add .scratch/i4e-red-clean 352e4388e; cp scripts/wp-l5-i4e-attachment-locale.test.mjs; TMPDIR=<workspace>/.tmp node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs",
+      "clean_red_exit_status": 1
+    },
+    "contractor_symlink_check_row": {
+      "conclusion": "Round-2 contractor receipt lists symlink_check exit 0 with 34 logperch matches — a non-empty find output recorded as pass. Gate measured find node_modules -maxdepth 2 -lname '*logperch*' from mizuchi: 0 matches at judgment time (environment may differ after prior remediation). No gate predicate depends on that row.",
+      "gate_command": "cd mizuchi && find node_modules -maxdepth 2 -type l -lname '*logperch*' | wc -l",
+      "gate_exit_status": 0,
+      "gate_match_count": 0
+    },
+    "locale_derivation": {
+      "conclusion": "attachmentRoutePrefix uses canonicalLocale(defaultLocale) and qualifiedId suffix; production enumeration supplies locale/routeSlug via qualifyId. qualifiedId===routeSlug branch is test-only.",
+      "risk": "low"
+    }
+  },
+  "commands_executed": [
+    "git fetch canonical --prune",
+    "sha256sum contract/delta/approval docs/wp-l5-i4e-contract.md",
+    "ln -s ../mizuchi/node_modules node_modules",
+    "node --import tsx --test scripts/wp-l5-i4e-attachment-locale.test.mjs",
+    "node --import tsx --test scripts/attachment-containment.test.mjs",
+    "node --import tsx --test scripts/content-publication-consistency.test.mjs",
+    "node --import tsx --test scripts/security-regressions.test.mjs",
+    "git worktree add .scratch/i4e-red-clean 352e4388e (clean RED)",
+    "node_modules/.bin/astro build (candidate default and BASE_URL=/blog/)",
+    "scratch fixture astro build default and BASE_URL=/blog/",
+    "node scripts/build-theme-package.mjs; npm pack --ignore-scripts; packed consumer astro build"
+  ],
+  "_audit_derivative": {
+    "original_sha256": "e266e61747d39b27632fb62aeb4e96a52da0a6d4e69779a1606251e7953bb0b6",
+    "source": "f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/wp-l5-i4e-gate-receipt-2026-12-14-r2.json",
+    "redaction": "absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed",
+    "exact_original_bytes_published": false
+  }
+}

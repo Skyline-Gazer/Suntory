@@ -1,0 +1,14 @@
+# AUDIT DERIVATIVE — NOT THE ORIGINAL BYTES
+# source: f083146e1bd86bf6eed0d8b3a7ebd5d6d6bc9c84:receipts/captures/i4e-candidate-probe-contractor.txt
+# original_sha256: f531df8cdb3e1530fac8e6536d85f33f081dadd0b275b86a1f2cdd8e7ab2e5e4
+# redaction: absolute user-home prefix replaced with $HOME; ephemeral probe roots collapsed.
+# exact original bytes remain in the restricted source store and are not published.
+S1-nondefault-locale destinations=["zh-cn/posts/hello/photo.png"]
+S1-nondefault-locale onDisk=zh-cn/posts/hello/photo.png
+S2-default-locale destinations=["posts/hello/photo.png"]
+S2-default-locale onDisk=posts/hello/photo.png
+S3-two-locales-same-slug destinations=["posts/hello/photo.png","zh-cn/posts/hello/photo.png"]
+S3-two-locales-same-slug onDisk=posts/hello/photo.png
+S3-two-locales-same-slug onDisk=zh-cn/posts/hello/photo.png
+S4-nested-nondefault-locale destinations=["zh-cn/posts/hello/img/deep/photo.png"]
+S4-nested-nondefault-locale onDisk=zh-cn/posts/hello/img/deep/photo.png
