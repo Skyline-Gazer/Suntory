@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-SIMPLIFY-DECOUPLE-CI",
+  "gate": "GATE-SIMPLIFY-DECOUPLE-CI",
+  "candidate": {
+    "commit": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+    "tree": "087a2934fe93a4096ab7f9150ea2c03626386520",
+    "parent": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+    "remote_ref": "refs/heads/ci/simplify-decouple-ci-r9-candidate-03ed",
+    "pull_request": "https://github.com/Skyline-Gazer/Suntory/pull/166",
+    "subject": "fix: refresh R9 packing lock digest"
+  },
+  "authorized_diff": {
+    "files": [
+      "scripts/lib/consumer-contract.mjs"
+    ],
+    "insertions": 1,
+    "deletions": 1,
+    "old_R9_LOCK_SHA256": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06",
+    "new_R9_LOCK_SHA256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176"
+  },
+  "lock_provenance": {
+    "independently_recomputed_current_pnpm_lock_sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+    "preserved_historical_pin": "764a5a8f871c58a66078cdc87b004b4edb5980f9f52cf46cd0f2138161e24617",
+    "font_commit": "6cdd4c225aadb9236cbbbbe7ae4dbf6ce329c21d",
+    "basis": "The font commit changed the approved shared lockfile without refreshing the executable R9 pin. The authorized successor corrects only that omitted constant."
+  },
+  "canonical_artifact": {
+    "source_archive_sha256": "8b56a284847ab45bf76ed40702d47d322f738d60c532bd12afb473fc122679d8",
+    "source_tree_aggregate_sha256": "5d8dae62f1fafbb31b83062f85215acb10f581912e488608aaf6514879eb6a57",
+    "tarball": "suntory-theme-6.17.0.tgz",
+    "tarball_sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+    "integration_bundle_sha256": "c219983f2f0b8c4a1ae4b572577e7e76893c67a762684362b2192769fdf02410",
+    "members": 318
+  },
+  "protected_original_worktree": {
+    "branch": "ci/simplify-decouple-ci",
+    "commit": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+    "status": "PRESERVED_UNCHANGED",
+    "dirty_file_sha256": {
+      "openspec/changes/simplify-decouple-ci/tasks.md": "fe0ddb637976016db33ed3c22e6e9d7c4e01a31246d926229e7bcfcbfef2c08f",
+      "scripts/lib/consumer-contract.mjs": "e4737e2b8ebad1ca6d1364118cf1d8b505db2dbfcffee24aba074fb695c017a2",
+      "scripts/lib/dep-compat-consumer.mjs": "02fa08c6359015c4847ab7b2d6c69433c69784d292c75f7e1cb3a161d7d38eb0",
+      "scripts/wp-l5-dep-compat.test.mjs": "2a1f44527477539996b3976c74c669c6a01a00b1b5a6d89946a18391e66692d4"
+    }
+  },
+  "reconciliation": {
+    "dev_base": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+    "dev_is_ancestor_of_candidate": true,
+    "historical_evidence_preserved": true,
+    "candidate_not_merged": true
+  }
+}

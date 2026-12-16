@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "canonical_artifact": {
+    "tarball_sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+    "integration_bundle_sha256": "c219983f2f0b8c4a1ae4b572577e7e76893c67a762684362b2192769fdf02410",
+    "source_archive_sha256": "8b56a284847ab45bf76ed40702d47d322f738d60c532bd12afb473fc122679d8",
+    "reproduced_by": [
+      "fresh exact-source archive plus frozen isolated pnpm install",
+      "candidate CI using a clean dependency install"
+    ]
+  },
+  "noncanonical_artifacts": [
+    {
+      "sha256": "5997a299edb5cee9cd60c0caa87a0037c867c3855dfca71d8b312e65eb536bdc",
+      "cause": "manual pack resolved dependencies through a symlink to the original dirty experimental worktree, embedding that absolute dependency path in package/dist/integration/index.js",
+      "disposition": "EXCLUDED from candidate artifact identity"
+    },
+    {
+      "sha256": "2fda3bea8de3d0bb1fc7febbac08a7768e0cc4917382834a6c23e08445c6bc09",
+      "cause": "focused local R9 runner likewise used the candidate worktree dependency symlink",
+      "disposition": "EXCLUDED from canonical artifact identity; transition and integrity checks retained with this explicit limitation"
+    }
+  ],
+  "member_difference": {
+    "noncanonical_vs_canonical": [
+      "package/dist/integration/index.js"
+    ],
+    "other_members_identical": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "active_contract_basis": {
+    "base": "docs/wp-l5-r9-contract.md",
+    "base_sha256": "c09e5e8187162d81fe08657c33f8ed37273a25d049ebd329a7d4fe7659db146c",
+    "applicable_deltas": [
+      {
+        "path": "docs/wp-l5-r9-contract-delta-v1.1.md",
+        "sha256": "66d255a05568e5c469a36d9dad9ecbb7144218a4e5f0bfd66823adb14852e3ae"
+      },
+      {
+        "path": "docs/wp-l5-r9-contract-delta-v1.2.md",
+        "sha256": "232bba2168bf7efc4ed0bd26964cc773b83385e1c0d8804f9acc888b4c28995a"
+      }
+    ],
+    "prospective_v1_3_not_applied": true
+  },
+  "candidate_ci": {
+    "run_id": 49823116393,
+    "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49823116393",
+    "head_sha": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+    "status": "completed",
+    "conclusion": "success",
+    "check_job": {
+      "id": 153510681350,
+      "conclusion": "success"
+    },
+    "build_job": {
+      "id": 153510682109,
+      "conclusion": "success",
+      "frozen_package_step": "Run frozen package checks when applicable",
+      "frozen_package_step_conclusion": "success"
+    },
+    "clean_install_tarball_sha256_observed": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7"
+  },
+  "focused_local_run": {
+    "receipt": "run2-pass",
+    "exit_code": 0,
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 391386.092663,
+    "stdout_sha256": "66f099534b6b265e6fc6f4b893e879deb90dc61dab78ef45d21d6430fae67536",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage": [
+      "npm and pnpm upgrade transitions",
+      "npm and pnpm rollback transitions",
+      "distinct same-version prior and next artifacts",
+      "installed artifact identity and R9 v1.2 integrity fallback",
+      "user-file preservation hashes",
+      "single-package inventory and diagnostics",
+      "newly introduced OG PNG assertions"
+    ],
+    "artifact_identity_caveat": "The focused local runner executed from the candidate worktree whose node_modules symlink pointed to the original dirty worktree. Its locally emitted tarball digest is not used as canonical candidate identity. Candidate CI performed a clean install and emitted canonical tarball SHA-256 c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7. The focused run remains transition and integrity evidence for the exact candidate source and declared dependency graph."
+  },
+  "negative_control": {
+    "control": "incorrect R9 packing lock digest rejected",
+    "exit_code": 0,
+    "observed_actual": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+    "supplied_expected": "0000000000000000000000000000000000000000000000000000000000000000",
+    "result": "CONTROL_PASSED: incorrect packing lock digest rejected",
+    "stdout_sha256": "45fe79ad5bc54ec68aad3d7d051238f924a352830348ff7ed045eff6d36f33ed"
+  },
+  "exact_candidate_matrix": {
+    "run_id": "gen8-03ed-final2",
+    "cells": 8,
+    "cells_passed": 8,
+    "checks": 105,
+    "failures": 0,
+    "managers": [
+      "npm",
+      "pnpm"
+    ],
+    "bases": [
+      "/",
+      "/blog/"
+    ],
+    "locales": [
+      "en",
+      "zh-cn"
+    ],
+    "run_json_sha256": "67363c4079a7623d0e2af814744c96452850712fdb8ce53e8e340a6f62042541",
+    "verification_json_sha256": "a77e708eb76159ee6e4bdc27e802eef07f91ee5378c1afce15ff17fcd79c99b7",
+    "manifest_sha256": "1eea0fd861350da222a694e29e9f403b766998908e3d91f69a39dc6181ebb336",
+    "tarball_sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7"
+  },
+  "disposition": "PASS for the active R9 v1.2 predicates at the exact candidate, subject to independent review and the separate overall DEP-COMPAT P-15 blocker."
+}

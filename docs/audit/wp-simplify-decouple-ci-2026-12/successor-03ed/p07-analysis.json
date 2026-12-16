@@ -1,0 +1,149 @@
+{
+  "schema": "suntory-154-p07-analysis-v1",
+  "scope": "DEP-COMPAT P-07 only; read-only analysis; no qualification replay or contract modification",
+  "disposition": {
+    "status": "PASS",
+    "subject": "P-07 per-manager peer-compatibility evidence for @tailwindcss/typography@0.5.20 against tailwindcss@4.3.5",
+    "waiver": false,
+    "token_stripped": false,
+    "diagnostics_suppressed": false,
+    "contract_modified": false,
+    "separate_predicates_not_closed": [
+      "P-06",
+      "P-08",
+      "overall GATE-L5-DEP-COMPAT acceptance"
+    ]
+  },
+  "candidate": {
+    "commit": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+    "tree": "087a2934fe93a4096ab7f9150ea2c03626386520",
+    "node": "v24.22.3",
+    "tarball_sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+    "source_archive_sha256": "8b56a284847ab45bf76ed40702d47d322f738d60c532bd12afb473fc122679d8",
+    "source_tree_aggregate_sha256": "5d8dae62f1fafbb31b83062f85215acb10f581912e488608aaf6514879eb6a57",
+    "package_json_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615"
+  },
+  "upstream_declaration": {
+    "package": "@tailwindcss/typography",
+    "version": "0.5.20",
+    "official_tag": "v0.5.20",
+    "official_tag_commit": "e3714a3fe55551ce9d51eec4721183ed6b1d5cd1",
+    "peer_dependencies": {
+      "tailwindcss": ">=3.0.0 || >=4.0.0 || insiders"
+    },
+    "resolved_peer": {
+      "package": "tailwindcss",
+      "version": "4.3.5"
+    },
+    "raw_declaration_preserved": true,
+    "installed_manifest_matches_official_declaration": true
+  },
+  "package_manager_semantics": {
+    "npm": {
+      "version": "11.19.1",
+      "bundled_components": {
+        "npm-package-arg": "13.0.2",
+        "@npmcli/arborist": "9.9.1",
+        "semver": "7.8.5"
+      },
+      "source_references": [
+        "/usr/lib/node_modules/npm/node_modules/npm-package-arg/lib/npa.js:454-473 (line 462: semver.validRange(spec, true))",
+        "/usr/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/dep-valid.js:66-74 (line 74: semver.satisfies(child.version, requested.fetchSpec, true))"
+      ],
+      "native_range_semantics": "npm classifies and evaluates registry range specs in loose semver mode. For the raw peer expression, loose parsing yields '>=3.0.0||>=4.0.0' and drops the non-semver 'insiders' arm.",
+      "effective_range_for_tailwindcss_4_3_5": ">=3.0.0||>=4.0.0",
+      "satisfies_tailwindcss_4_3_5": true
+    },
+    "pnpm": {
+      "version": "12.23.0",
+      "release": {
+        "tag": "v12.23.0",
+        "annotated_tag_object": "4292dc68f3ae942e10f32985864ae35f193b4036",
+        "commit": "2939f3827a5cfc0de8d1c4b678c7fae58a04cb9e"
+      },
+      "source_references": [
+        "crates/resolving-resolver-base/src/peer_range.rs: get_peer_version_range splits '||' arms and maps an unrecognized bare specifier without a protocol to ANY_VERSION_RANGE ('*')",
+        "crates/resolving-deps-resolver/src/resolve_peers/context/peer_specifier.rs: normalized peer range is parsed as ComparablePeerRange",
+        "crates/resolving-deps-resolver/src/resolve_peers/walker/peer_issues.rs: peer issue only when comparable_range.satisfies(parent.version) is false"
+      ],
+      "native_range_semantics": "pnpm normalizes the opaque bare 'insiders' arm to '*', yielding an effective peer range whose numeric arms admit tailwindcss@4.3.5 and whose fallback arm admits any version.",
+      "effective_range_for_tailwindcss_4_3_5": ">=3.0.0 || >=4.0.0 || *",
+      "satisfies_tailwindcss_4_3_5": true
+    }
+  },
+  "strict_node_semver_limitation": {
+    "semver_version": "7.8.5",
+    "raw_range": ">=3.0.0 || >=4.0.0 || insiders",
+    "strict_validRange": null,
+    "strict_Range_error": "Invalid comparator: insiders",
+    "strict_satisfies_4_3_5": false,
+    "loose_validRange": ">=3.0.0||>=4.0.0",
+    "loose_satisfies_4_3_5": true,
+    "interpretation": "Strict node-semver cannot parse the literal upstream expression because 'insiders' is a non-semver token. That is a parser limitation, not an npm or pnpm compatibility failure; both pinned package managers deterministically accept 4.3.5 through their native peer semantics."
+  },
+  "strict_install_and_graph_evidence": {
+    "evidence_root": "$HOME/workspace/suntory-continuity/154-final/r9-successor/matrix-gen8-03ed-final2",
+    "source_files": [
+      "evidence/verification.json",
+      "evidence/command-ledger.json",
+      "consumers/package-lock.json",
+      "consumers/pnpm-lock.yaml"
+    ],
+    "consumer_roots": [
+      "<MATRIX_RUN_ROOT>/consumers/npm",
+      "<MATRIX_RUN_ROOT>/consumers/pnpm"
+    ],
+    "npm": {
+      "install_command": "/usr/bin/npm install --strict-peer-deps --registry=https://registry.npmjs.org/",
+      "install_exit": 0,
+      "install_stdout_sha256": "1d37fb2adfc1b7fc550733b943b689622a7cd1189ff7afffcd76e5a4422a2dbb",
+      "install_stderr_sha256": "7111c62ae2092d9b58027df87630d8b02e59865110181ada987f1c997e08f6b2",
+      "install_diagnostics_note": "Raw stderr contains only the glob@10.5.0 deprecation warning; no Tailwind peer warning.",
+      "graph_command": "/usr/bin/npm ls --all --json",
+      "graph_exit": 0,
+      "graph_stdout_sha256": "146727e5abc1a86c0fc1641460d7a08aaf455275c730ce47e2c3e35d4874bc74",
+      "graph_counts": {
+        "invalid": 0,
+        "missing": 0,
+        "overridden": 0,
+        "peer_missing": 0,
+        "extraneous": 6
+      },
+      "extraneous_note": "The six npm root extraneous records are theme-triggered optional-bundle residue outside the Tailwind typography peer question and remain subject to P-06/P-08."
+    },
+    "pnpm": {
+      "install_command": "pnpm --store-dir <isolated-store> --registry=https://registry.npmjs.org/ add --strict-peer-dependencies file:../../pack/suntory-theme-6.17.0.tgz",
+      "install_exit": 0,
+      "install_stdout_sha256": "90644841b664d3881f35749273e02215d647809e25abf783000b1b02a302cf3d",
+      "install_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "graph_command": "pnpm list --depth Infinity --json --registry=https://registry.npmjs.org/",
+      "graph_exit": 0,
+      "graph_stdout_sha256": "70370abaff06495cd4af2b41963be2236b496a8f868544fcdb0d34c58302accb",
+      "graph_counts": {
+        "invalid": 0,
+        "missing": 0,
+        "overridden": 0,
+        "peer_missing": 0,
+        "extraneous": 0
+      }
+    }
+  },
+  "contract_basis": {
+    "active_contract": "docs/wp-l5-dep-compat-contract-v3.md",
+    "active_contract_sha256": "d271e92dc37a809d29a1e1d573079ffc06e1f745dade307b04f98dadf028ba64",
+    "activation_record": "docs/contract-activation-dep-compat-2026-12-14.md",
+    "activation_record_sha256": "975c311e98ae75d6488d009589b6f4eb0ed3b6b1aa0c70cc17ec877b5d539fb8",
+    "sections": [
+      "§2.4: per-manager version, effective configuration, relevant environment, exact command and exit, raw diagnostics, complete graph, peer declarations with resolved versions, and machine-verifiable peer compatibility result",
+      "§9 P-07: Full per-manager evidence set captured",
+      "§9 preamble: no waiver and no PASS_WITH_LIMITATIONS",
+      "§11: acceptance requires predicates evidenced from logs"
+    ],
+    "interpretation": "§2.4 requires a machine-verifiable result per package manager but does not select strict node-semver. The pinned npm 11.19.1 and pnpm 12.23.0 native peer evaluators both deterministically accept tailwindcss@4.3.5 while the raw upstream declaration remains intact and diagnostics remain unsuppressed."
+  },
+  "environment_capture_note": {
+    "evidence": "$HOME/workspace/suntory-continuity/154-final/r9-successor/p07-runtime-environment.json",
+    "captured": "Read-only /proc/<pid>/environ hashes and safe allowlists for the runner and active build, plus documentation that the runner computes one commandEnv for install/build subprocesses and overrides only PATH, TMPDIR/TMP/TEMP, and npm_config_cache.",
+    "limitation": "Runtime-derived capture; it is not a direct /proc snapshot of the install subprocess environment. This is separate from the Tailwind peer-range semantics and, under §2.4's relevant-environment requirement, does not alter the PASS disposition for the peer-compatibility result."
+  }
+}

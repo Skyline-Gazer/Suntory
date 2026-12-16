@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "active_contract": {
+    "path": "docs/wp-l5-dep-compat-contract-v3.md",
+    "sha256": "d271e92dc37a809d29a1e1d573079ffc06e1f745dade307b04f98dadf028ba64",
+    "activation_record": "docs/contract-activation-dep-compat-2026-12-14.md",
+    "activation_record_sha256": "975c311e98ae75d6488d009589b6f4eb0ed3b6b1aa0c70cc17ec877b5d539fb8"
+  },
+  "inactive_proposal": {
+    "path": "docs/wp-l5-dep-compat-contract-delta-v3.2.md",
+    "sha256": "d38f13743e523c18ef54d09e2cb280c55e30498dafeba7f1df902af1aa1b1171",
+    "activation": "NOT_ACTIVATED"
+  },
+  "graph_results": {
+    "npm": {
+      "invalid": 0,
+      "missing": 0,
+      "override": 0,
+      "peer_missing": 0,
+      "extraneous": 6
+    },
+    "pnpm": {
+      "invalid": 0,
+      "missing": 0,
+      "extraneous": 0,
+      "overridden": 0,
+      "peer_missing": 0
+    }
+  },
+  "theme_attributable_non_peer_records": [
+    {
+      "name": "@emnapi/core",
+      "version": "1.11.3",
+      "classification": "theme-chain-triggered optional-bundling hoisting residue"
+    },
+    {
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "classification": "theme-chain-triggered optional-bundling hoisting residue"
+    },
+    {
+      "name": "@emnapi/wasi-threads",
+      "version": "1.2.3",
+      "classification": "theme-chain-triggered optional-bundling hoisting residue"
+    },
+    {
+      "name": "@napi-rs/wasm-runtime",
+      "version": "1.3.0",
+      "classification": "theme-chain-triggered optional-bundling hoisting residue"
+    },
+    {
+      "name": "@tybys/wasm-util",
+      "version": "0.10.5",
+      "classification": "theme-chain-triggered optional-bundling hoisting residue"
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "classification": "theme-chain-triggered optional-bundling hoisting residue"
+    }
+  ],
+  "classification": {
+    "peer_incompatibilities": 0,
+    "theme_attributable_peer_diagnostics": 0,
+    "non_theme_dependency_diagnostics": 0,
+    "theme_attributable_non_peer_diagnostics": 6,
+    "waiver_used": false,
+    "diagnostics_suppressed": false
+  },
+  "disposition": {
+    "P-06": "PASS under active v3 section 2.3 because no theme-attributable invalid, missing or extraneous peer diagnostic exists.",
+    "P-08": "PASS because there are zero unrelated non-theme dependency diagnostics, with all six theme-attributable non-peer records preserved and classified rather than mislabelled.",
+    "rationale": "P-06 is peer-diagnostic specific. The six records remain theme-attributable and are not accepted as unrelated, and no blanket exception or inactive amendment is relied on."
+  }
+}

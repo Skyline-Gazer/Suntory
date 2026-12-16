@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "contract_predicate": {
+    "id": "P-15",
+    "section": "DEP-COMPAT v3 sections 5.3 and 9",
+    "text": "Check runs in existing CI and removal fails CI.",
+    "active_contract_sha256": "d271e92dc37a809d29a1e1d573079ffc06e1f745dade307b04f98dadf028ba64"
+  },
+  "candidate_positive_execution": {
+    "run_id": 49823116393,
+    "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49823116393",
+    "head_sha": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+    "head_branch": "ci/simplify-decouple-ci-r9-candidate-03ed",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 153510681350,
+        "name": "Astro Check for Node.js 24",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-16T14:43:17Z",
+        "completedAt": "2026-12-16T14:43:58Z",
+        "selected_steps": [
+          {
+            "number": 21,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 153510682109,
+        "name": "Astro Build for Node.js 24",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-16T14:43:18Z",
+        "completedAt": "2026-12-16T15:08:17Z",
+        "selected_steps": [
+          {
+            "number": 17,
+            "name": "Run frozen package checks when applicable",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 18,
+            "name": "Compare R8 feeds and sitemap across consecutive root builds",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 37,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "dep_compat_invocation_occurrences_in_downloaded_log": 1,
+    "clean_candidate_tarball_sha256_observed_in_log": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+    "note": "The candidate workflow contains the frozen DEP-COMPAT invocation and its containing build job succeeded. Candidate workflow logs are large and are summarized rather than published raw."
+  },
+  "negative_control": {
+    "worktree_purpose": "bounded P-15 invocation-removal control",
+    "pull_request": "https://github.com/Skyline-Gazer/Suntory/pull/167",
+    "control_commit": "cd24a205e3698abe8eec7b687e09e95b41cfa5d2",
+    "control_tree": "533ce75a61a1483ae48801bf37da77cd6c6e4b57",
+    "parent": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+    "changed_file": ".github/workflows/build.yml",
+    "exact_source_diff": "3 deletions removing only the WP-L5-DEP-COMPAT run_package_tests invocation",
+    "run_id": 49823275333,
+    "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49823275333",
+    "head_sha": "cd24a205e3698abe8eec7b687e09e95b41cfa5d2",
+    "head_branch": "ci/simplify-decouple-ci-r9-p15-invocation-removed",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 153511258967,
+        "name": "Astro Build for Node.js 24",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-16T14:44:04Z",
+        "completedAt": "2026-12-16T15:04:13Z",
+        "selected_steps": [
+          {
+            "number": 17,
+            "name": "Run frozen package checks when applicable",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 18,
+            "name": "Compare R8 feeds and sitemap across consecutive root builds",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 37,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 153511259846,
+        "name": "Astro Check for Node.js 24",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-16T14:44:03Z",
+        "completedAt": "2026-12-16T14:44:41Z",
+        "selected_steps": [
+          {
+            "number": 21,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "dep_compat_invocation_occurrences_in_downloaded_log": 0,
+    "result": "CI remained green after removal of the mandatory DEP-COMPAT invocation"
+  },
+  "disposition": {
+    "P-15": "FAIL",
+    "overall_gate": "FAIL CLOSED",
+    "reason": "Active DEP-COMPAT v3 section 5.3 requires that removal fails CI. The exact negative control removed only the invocation and the existing CI run completed successfully, so the removal did not fail CI.",
+    "boundary": "No workflow, ruleset, activation or cutover mutation is authorized or performed."
+  }
+}

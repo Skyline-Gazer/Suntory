@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "work_package": "#154 WP-SIMPLIFY-DECOUPLE-CI",
+  "artifact": "dependency_drift_reconciliation",
+  "analysis_mode": "read_only",
+  "qualification_rerun": false,
+  "prepared_date": "2026-12-16",
+  "candidate": {
+    "commit": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+    "tree": "087a2934fe93a4096ab7f9150ea2c03626386520",
+    "source_archive_sha256": "8b56a284847ab45bf76ed40702d47d322f738d60c532bd12afb473fc122679d8",
+    "source_tree_aggregate_sha256": "5d8dae62f1fafbb31b83062f85215acb10f581912e488608aaf6514879eb6a57",
+    "matrix_run_id": "gen8-03ed-final2",
+    "matrix_result": {
+      "all_checks_passed": true,
+      "check_count": 105,
+      "failure_count": 0
+    }
+  },
+  "compared_candidate": {
+    "commit": "a8bbb30e3f58a4df48a367c47e36264880d94108",
+    "tree": "39bda937ab9784502880768ee7171aab466a7278",
+    "source_archive_sha256": "584ad7f6ee126c26204eea896b08d188df6676361f3a80cdc129db1dee8b785d",
+    "source_tree_aggregate_sha256": "1bd0d497276175cc875a22ae8df2a366478dd8ba8a74bb608e9ff198beed2eec",
+    "matrix_run_id": "gen8-a8bbb30e",
+    "matrix_result": {
+      "all_checks_passed": true,
+      "check_count": 105,
+      "failure_count": 0
+    }
+  },
+  "commit_delta": {
+    "changed_files": [
+      "scripts/lib/consumer-contract.mjs"
+    ],
+    "detail": "R9_LOCK_SHA256 changed from 9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06 to 2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176.",
+    "candidate_source_dependency_inputs_changed": false
+  },
+  "source_dependency_inputs": {
+    "equal_across_candidates": true,
+    "evidence_file": "evidence/candidate/input-integrity.json",
+    "files": [
+      {
+        "path": "package.json",
+        "sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615"
+      },
+      {
+        "path": "pnpm-lock.yaml",
+        "sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176"
+      },
+      {
+        "path": "pnpm-workspace.yaml",
+        "sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622"
+      },
+      {
+        "path": ".npmrc",
+        "sha256": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0"
+      }
+    ]
+  },
+  "packaged_artifact_equality": {
+    "tarball": {
+      "path": "pack/suntory-theme-6.17.0.tgz",
+      "sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+      "equal_across_candidates": true
+    },
+    "built_and_packed_dist_aggregate_sha256": "717f55001e618241120c47c7916479d8badac7cc21435350d265b55f9efbb843",
+    "built_and_packed_dist_equal_across_candidates": true,
+    "installed_theme_package_json_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+    "installed_integration_bundle_sha256": "c219983f2f0b8c4a1ae4b572577e7e76893c67a762684362b2192769fdf02410"
+  },
+  "npm_graph": {
+    "lockfile": {
+      "path": "consumers/npm/package-lock.json",
+      "earlier_sha256": "dcb2304ff190055839906a1f97cdc3ed2cf2e487458503e227feb7116360b0c0",
+      "final_sha256": "c06edaa0498a29eb55c169c5bb40dc3779e759d8d56405f40278a92bceb072de",
+      "equal_across_candidates": false
+    },
+    "lockfile_delta": {
+      "changed_entries": 18,
+      "added_entries": 0,
+      "removed_entries": 0,
+      "all_changes_under_path": "node_modules/vite/node_modules/",
+      "unchanged_vite": {
+        "version": "8.4.4",
+        "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.4.tgz",
+        "integrity_unchanged": true,
+        "declared_rolldown_range": "~1.5.0"
+      },
+      "changed_package_groups": [
+        {
+          "package": "rolldown",
+          "path": "node_modules/vite/node_modules/rolldown",
+          "earlier_version": "1.5.0",
+          "final_version": "1.5.1"
+        },
+        {
+          "package": "@oxc-project/types",
+          "path": "node_modules/vite/node_modules/@oxc-project/types",
+          "earlier_version": "0.162.0",
+          "final_version": "0.163.0"
+        },
+        {
+          "package_group": "@rolldown/binding-*",
+          "count": 16,
+          "path_prefix": "node_modules/vite/node_modules/@rolldown/",
+          "packages": [
+            "binding-android-arm-eabi",
+            "binding-android-arm64",
+            "binding-darwin-arm64",
+            "binding-darwin-x64",
+            "binding-freebsd-x64",
+            "binding-linux-arm-gnueabihf",
+            "binding-linux-arm64-gnu",
+            "binding-linux-arm64-musl",
+            "binding-linux-ppc64-gnu",
+            "binding-linux-s390x-gnu",
+            "binding-linux-x64-gnu",
+            "binding-linux-x64-musl",
+            "binding-openharmony-arm64",
+            "binding-wasm32-wasi",
+            "binding-win32-arm64-msvc",
+            "binding-win32-x64-msvc"
+          ],
+          "earlier_version": "1.5.0",
+          "final_version": "1.5.1"
+        }
+      ],
+      "unchanged_other_rolldown_instances": [
+        {
+          "path": "node_modules/rolldown",
+          "version": "1.3.4"
+        },
+        {
+          "path": "node_modules/@astrojs/vite-plugin-astro/node_modules/rolldown",
+          "version": "1.4.0"
+        }
+      ],
+      "unchanged_related_package": {
+        "package": "@rolldown/pluginutils",
+        "version": "1.1.2"
+      }
+    },
+    "installed_graph_occurrence_deltas": [
+      {
+        "chain": "@astrojs/svelte > vite > rolldown",
+        "earlier_version": "1.5.0",
+        "final_version": "1.5.1"
+      },
+      {
+        "chain": "@astrojs/svelte > vite > rolldown > @oxc-project/types",
+        "earlier_version": "0.162.0",
+        "final_version": "0.163.0"
+      },
+      {
+        "chain": "@astrojs/svelte > vite > rolldown > @rolldown/binding-linux-x64-gnu",
+        "earlier_version": "1.5.0",
+        "final_version": "1.5.1"
+      }
+    ],
+    "summary_counts": {
+      "earlier_and_final_equal_fields": {
+        "objects": 1645,
+        "versioned": 1459,
+        "invalid": 0,
+        "missing": 0,
+        "overridden": 0,
+        "extraneous": 6,
+        "peer_missing": 0,
+        "problem_entries": 12
+      },
+      "extraneous_records_identical": {
+        "all_versions_equal": true,
+        "records": [
+          {
+            "name": "@emnapi/core",
+            "version": "1.11.3"
+          },
+          {
+            "name": "@emnapi/runtime",
+            "version": "1.11.3"
+          },
+          {
+            "name": "@emnapi/wasi-threads",
+            "version": "1.2.3"
+          },
+          {
+            "name": "@napi-rs/wasm-runtime",
+            "version": "1.3.0"
+          },
+          {
+            "name": "@tybys/wasm-util",
+            "version": "0.10.5"
+          },
+          {
+            "name": "tslib",
+            "version": "2.9.1"
+          }
+        ]
+      }
+    },
+    "raw_graph_list_sha256": {
+      "earlier": "ecfd51b9d0f0070a6eff1c6bfe51bc6a092a645e2fa7414ffcf8e6c41f8197c6",
+      "final": "146727e5abc1a86c0fc1641460d7a08aaf455275c730ce47e2c3e35d4874bc74",
+      "equal": false
+    },
+    "conclusion": "Fresh final npm install re-resolved the Vite-nested rolldown patch within Vite 8.4.4 declared ~1.5.0 range, producing the 18-entry lockfile delta and the three installed Linux occurrence deltas. Candidate source dependency inputs did not change."
+  },
+  "pnpm_graph": {
+    "lockfile": {
+      "path": "consumers/pnpm/pnpm-lock.yaml",
+      "earlier_sha256": "ac3e33a5c909f1043428059e522ffdbf9229dc450efb712208e0e58e585401cd",
+      "final_sha256": "ac3e33a5c909f1043428059e522ffdbf9229dc450efb712208e0e58e585401cd",
+      "equal_across_candidates": true
+    },
+    "raw_graph_list_sha256": {
+      "earlier": "13949b5a2c0d732ea64feb90959bed1de7e1ccbf8886dcfed9f3c52ec23fcf25",
+      "final": "70370abaff06495cd4af2b41963be2236b496a8f868544fcdb0d34c58302accb",
+      "equal": false
+    },
+    "raw_difference_basis": "Raw list.json documents differ only by the run-specific consumer root embedded in path fields.",
+    "normalized_equality": {
+      "basis": "UTF-8 list.json text after replacing every literal run root with <ROOT>",
+      "earlier_normalized_sha256": "5d26aa58c2583aca27183c4e816e52e60b3b168c3f585c11082e155912dae580",
+      "final_normalized_sha256": "5d26aa58c2583aca27183c4e816e52e60b3b168c3f585c11082e155912dae580",
+      "equal": true
+    },
+    "summary_counts": {
+      "earlier_and_final_equal_fields": {
+        "objects": 1552,
+        "versioned": 1552,
+        "resolved": 1551,
+        "official_registry": 1550,
+        "non_official": 1,
+        "unique_paths": 735,
+        "invalid": 0,
+        "missing": 0,
+        "extraneous": 0,
+        "overridden": 0,
+        "peer_missing": 0,
+        "problem_entries": 0
+      },
+      "summary_sha256_earlier_and_final": "53355f1dceeeeea07973ad04f5199cfab20e4c247e55d223e939182a6f42d8a8"
+    },
+    "conclusion": "pnpm lockfile and semantic dependency graph are identical across both candidates, with zero package or version deltas."
+  },
+  "applicability_and_invalidation": {
+    "candidate_source_dependency_inputs_unchanged": true,
+    "earlier_evidence_scope": "Valid only for candidate a8bbb30e3f58a4df48a367c47e36264880d94108 and its exact tree and captured npm graph.",
+    "final_evidence_scope": "Valid only for candidate 03ed25f0d1d728abcc95a7a42796adc02ae2e185 and its exact tree, archive, and captured npm lockfile/graph.",
+    "inherited_pass_permitted": false,
+    "invalidated_for_final_candidate": [
+      "Earlier candidate identity, tree, archive, and verification receipts",
+      "Earlier npm consumer lockfile and exact npm dependency graph"
+    ],
+    "semantically_unchanged_but_candidate_binding_still_required": [
+      "pnpm consumer lockfile and graph",
+      "candidate source dependency inputs",
+      "packed tarball and built/packed dist contents"
+    ],
+    "reason": "Design line 82 prohibits inherited package PASS across candidates. DEP-COMPAT v3 P-04 through P-08 and v3.1 require exact candidate-bound installs, graphs, and diagnostics. Cross-candidate equality supports reconciliation but does not transfer acceptance."
+  },
+  "qualification_conclusion": {
+    "additional_candidate_qualification_required_for_this_drift": false,
+    "basis": "Final candidate matrix gen8-03ed-final2 completed 105/105 checks with fresh frozen candidate install, strict peer enforcement, official registry, and the exact final npm and pnpm graphs.",
+    "boundary": "Applicability is limited to the exact 03ed25f0 commit/tree/archive and captured npm lockfile c06edaa0498a29eb55c169c5bb40dc3779e759d8d56405f40278a92bceb072de. Vite nested rolldown is not pinned by candidate source, so a later fresh npm install can resolve a different graph and would require new exact-input qualification.",
+    "existing_contract_obligations_outside_drift": [
+      {
+        "id": "DEP-COMPAT-P-06",
+        "status": "unadjudicated",
+        "detail": "Both npm graphs retain the same six theme-attributable extraneous records. The 105/105 matrix result does not itself accept or waive them under P-06."
+      },
+      {
+        "id": "integrated_revision_qualification",
+        "status": "pending_integration",
+        "detail": "Actual integrated or RC revision evidence at the stronger combined scope remains required after integration or activation and is not supplied by either candidate-only matrix."
+      }
+    ]
+  },
+  "referenced_evidence": {
+    "locator": {
+      "earlier_matrix_run_id": "gen8-a8bbb30e",
+      "final_matrix_run_id": "gen8-03ed-final2"
+    },
+    "files": [
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "evidence/verification.json",
+        "sha256": "09146436282c89aac67e83950bce1928f598646552480db511620e3d525312e0"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "evidence/verification.json",
+        "sha256": "a77e708eb76159ee6e4bdc27e802eef07f91ee5378c1afce15ff17fcd79c99b7"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "evidence/candidate/input-integrity.json",
+        "sha256": "70b90333a2bfc86abdb69ad8472425488486c6db2bf8748eb54e22df42cd962a"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "evidence/candidate/input-integrity.json",
+        "sha256": "b54f40cd644b00fbfe6de5764ca1cb7bb5e81fbf493ed94d2e4329f20f9272a0"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "consumers/npm/package-lock.json",
+        "sha256": "dcb2304ff190055839906a1f97cdc3ed2cf2e487458503e227feb7116360b0c0"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "consumers/npm/package-lock.json",
+        "sha256": "c06edaa0498a29eb55c169c5bb40dc3779e759d8d56405f40278a92bceb072de"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "consumers/pnpm/pnpm-lock.yaml",
+        "sha256": "ac3e33a5c909f1043428059e522ffdbf9229dc450efb712208e0e58e585401cd"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "consumers/pnpm/pnpm-lock.yaml",
+        "sha256": "ac3e33a5c909f1043428059e522ffdbf9229dc450efb712208e0e58e585401cd"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "evidence/managers/npm/graph/list.json",
+        "sha256": "ecfd51b9d0f0070a6eff1c6bfe51bc6a092a645e2fa7414ffcf8e6c41f8197c6"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "evidence/managers/npm/graph/list.json",
+        "sha256": "146727e5abc1a86c0fc1641460d7a08aaf455275c730ce47e2c3e35d4874bc74"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "evidence/managers/npm/graph/summary.json",
+        "sha256": "f364a66c3ec58f433cc237a17620aa44eeeded654221d42b704cd96a65fad219"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "evidence/managers/npm/graph/summary.json",
+        "sha256": "0a083566d0aa2bd9ac72370cb1c63fe71481314ab9d65fb8ec2b2962bcc461db"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "evidence/managers/pnpm/graph/list.json",
+        "sha256": "13949b5a2c0d732ea64feb90959bed1de7e1ccbf8886dcfed9f3c52ec23fcf25"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "evidence/managers/pnpm/graph/list.json",
+        "sha256": "70370abaff06495cd4af2b41963be2236b496a8f868544fcdb0d34c58302accb"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "evidence/managers/pnpm/graph/summary.json",
+        "sha256": "53355f1dceeeeea07973ad04f5199cfab20e4c247e55d223e939182a6f42d8a8"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "evidence/managers/pnpm/graph/summary.json",
+        "sha256": "53355f1dceeeeea07973ad04f5199cfab20e4c247e55d223e939182a6f42d8a8"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "candidate/source.tar",
+        "sha256": "584ad7f6ee126c26204eea896b08d188df6676361f3a80cdc129db1dee8b785d"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "candidate/source.tar",
+        "sha256": "8b56a284847ab45bf76ed40702d47d322f738d60c532bd12afb473fc122679d8"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "pack/suntory-theme-6.17.0.tgz",
+        "sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "pack/suntory-theme-6.17.0.tgz",
+        "sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "evidence/candidate/built-dist.json",
+        "sha256": "130b95f6349460668cc5bf75cad7d88ffa744923df93cbcaa503f7b76928c679"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "evidence/candidate/built-dist.json",
+        "sha256": "130b95f6349460668cc5bf75cad7d88ffa744923df93cbcaa503f7b76928c679"
+      },
+      {
+        "run_id": "gen8-a8bbb30e",
+        "path": "evidence/candidate/packed-dist.json",
+        "sha256": "130b95f6349460668cc5bf75cad7d88ffa744923df93cbcaa503f7b76928c679"
+      },
+      {
+        "run_id": "gen8-03ed-final2",
+        "path": "evidence/candidate/packed-dist.json",
+        "sha256": "130b95f6349460668cc5bf75cad7d88ffa744923df93cbcaa503f7b76928c679"
+      }
+    ]
+  }
+}

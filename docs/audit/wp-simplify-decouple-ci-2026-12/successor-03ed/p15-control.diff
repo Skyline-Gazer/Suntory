@@ -1,0 +1,14 @@
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 26c7d925..1a598f79 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -217,9 +217,6 @@ jobs:
+             src/integration/theme-sitemap.mjs src/lib/content-loader.ts
+           run_package_tests WP-L5-R9-DIAG scripts/content-identity.test.mjs \
+             scripts/lib/content-identity.ts src/lib/content-identity.ts
+-          run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \
+-            package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \
+-            scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/
+ 
+           if [[ -f scripts/base-path.test.mjs ]]; then
+             echo "+ BASE_URL=/blog/ pnpm build"
