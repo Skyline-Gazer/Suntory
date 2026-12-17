@@ -1,4 +1,4 @@
-# Repository guidelines
+# Suntory Repository guidelines
 
 ## Work from a contract
 
