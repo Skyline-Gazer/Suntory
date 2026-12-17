@@ -79,6 +79,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify DEP-COMPAT CI wiring and P-15 context
+        env:
+          L5_BASELINE: 4b9519372c18311b7a09ed38feff980aeff5d714
+        run: node scripts/dep-compat-ci-proof.mjs preflight
+
+      - name: Capture DEP-COMPAT P-15 execution context
+        id: p15_context
+        run: node scripts/dep-compat-ci-proof.mjs capture
+
       - name: Restore dual Astro caches (ICR-OD-08=C)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -162,6 +171,7 @@ jobs:
       - name: Run frozen package checks when applicable
         env:
           L5_BASELINE: 4b9519372c18311b7a09ed38feff980aeff5d714
+          DEP_COMPAT_P15_CONTEXT_SHA256: ${{ steps.p15_context.outputs.context_sha256 }}
           TMPDIR: ${{ runner.temp }}
         shell: bash
         run: |
@@ -177,6 +187,24 @@ jobs:
               fi
               echo "::error::$package changed the product tree but $test_file is missing"
               return 1
+            fi
+            if [[ "$package" == "WP-L5-DEP-COMPAT" ]]; then
+              local proof_dir="${DEP_COMPAT_P15_DIR:-$RUNNER_TEMP/dep-compat-p15}"
+              local events_file="$proof_dir/test-events.ndjson"
+              local exit_file="$proof_dir/test-exit"
+              local started_file="$proof_dir/test-started-at"
+              local finished_file="$proof_dir/test-finished-at"
+              rm -f -- "$events_file" "$exit_file" "$started_file" "$finished_file"
+              date -u +%Y-%m-%dT%H:%M:%S.%3NZ > "$started_file"
+              echo "+ node --import tsx --test --test-isolation=none --test-reporter=spec --test-reporter=./scripts/dep-compat-ci-reporter.mjs $test_file"
+              local rc=0
+              DEP_COMPAT_P15_DIR="$proof_dir" node --import tsx --test --test-isolation=none \
+                --test-reporter=spec --test-reporter-destination=stdout \
+                --test-reporter=./scripts/dep-compat-ci-reporter.mjs \
+                --test-reporter-destination="$events_file" "$test_file" || rc=$?
+              printf '%s\n' "$rc" > "$exit_file"
+              date -u +%Y-%m-%dT%H:%M:%S.%3NZ > "$finished_file"
+              return "$rc"
             fi
             echo "+ node --import tsx --test $test_file"
             node --import tsx --test "$test_file"
@@ -217,9 +245,28 @@ jobs:
             src/integration/theme-sitemap.mjs src/lib/content-loader.ts
           run_package_tests WP-L5-R9-DIAG scripts/content-identity.test.mjs \
             scripts/lib/content-identity.ts src/lib/content-identity.ts
+
+          restore_p15_checkout() {
+            if [[ "${DEP_COMPAT_P15_SWITCHED:-0}" == "1" ]]; then
+              git switch --detach "$DEP_COMPAT_P15_CHECKOUT_COMMIT"
+              DEP_COMPAT_P15_SWITCHED=0
+            fi
+          }
+          if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
+            echo "::error::P15 invocation requires a clean tracked tree"
+            exit 1
+          fi
+          if [[ "${DEP_COMPAT_P15_RUN_AT_PR_HEAD:-0}" == "1" ]]; then
+            trap restore_p15_checkout EXIT
+            git switch --detach "$DEP_COMPAT_P15_EXECUTION_COMMIT"
+            DEP_COMPAT_P15_SWITCHED=1
+          fi
           run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \
             package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \
             scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/
+          restore_p15_checkout
+          trap - EXIT
+          node scripts/dep-compat-ci-proof.mjs finalize
 
           if [[ -f scripts/base-path.test.mjs ]]; then
             echo "+ BASE_URL=/blog/ pnpm build"
