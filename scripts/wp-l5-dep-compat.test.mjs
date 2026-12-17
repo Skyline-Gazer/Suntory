@@ -1,8 +1,16 @@
 // WP-L5-DEP-COMPAT — compatibility check, negative controls, consumer predicates.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import {
+	existsSync,
+	mkdtempSync,
+	readFileSync,
+	realpathSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { test } from "node:test";
 import {
 	assertAdmittedRangePeerClean,
@@ -19,6 +27,7 @@ import {
 import {
 	cleanupDir,
 	packTarballInRepo,
+	registryEnv,
 	scaffoldConsumerSite,
 	scratchTmp,
 } from "./lib/consumer-contract.mjs";
@@ -38,6 +47,165 @@ const consumerE2e =
 	process.env.SUNTORY_DEP_COMPAT_E2E === "1" ||
 	process.env.CI === "true" ||
 	process.env.GITHUB_ACTIONS === "true";
+
+function p15Sha256(value) {
+	return createHash("sha256").update(value).digest("hex");
+}
+
+function p15Normalize(value, replacements) {
+	if (typeof value === "string") {
+		let output = value;
+		for (const [from, to] of replacements) output = output.replaceAll(from, to);
+		return output;
+	}
+	if (Array.isArray(value))
+		return value.map((item) => p15Normalize(item, replacements));
+	if (value && typeof value === "object") {
+		return Object.fromEntries(
+			Object.keys(value)
+				.sort()
+				.map((key) => [key, p15Normalize(value[key], replacements)]),
+		);
+	}
+	return value;
+}
+
+function p15GraphNodeCount(graph) {
+	let count = 0;
+	const walk = (node) => {
+		if (Array.isArray(node)) {
+			for (const item of node) walk(item);
+			return;
+		}
+		if (!node || typeof node !== "object") return;
+		for (const field of [
+			"dependencies",
+			"devDependencies",
+			"optionalDependencies",
+		]) {
+			for (const child of Object.values(node[field] ?? {})) {
+				count += 1;
+				walk(child);
+			}
+		}
+	};
+	walk(graph);
+	return count;
+}
+
+function captureP15ConsumerEvidence(
+	repoRoot,
+	siteRoot,
+	tarball,
+	packageManager,
+) {
+	const directory = process.env.DEP_COMPAT_P15_DIR;
+	if (!directory) return;
+	const graphArgs =
+		packageManager === "npm"
+			? ["ls", "--all", "--json"]
+			: ["list", "--depth", "Infinity", "--json"];
+	const graphRun = spawnSync(packageManager, graphArgs, {
+		cwd: siteRoot,
+		encoding: "utf8",
+		env: registryEnv(),
+		maxBuffer: 64 * 1024 * 1024,
+	});
+	if (graphRun.error || graphRun.status !== 0) {
+		throw new Error(
+			`P15 ${packageManager} graph failed: ${graphRun.error?.message ?? graphRun.status}`,
+		);
+	}
+	const relativeTarball = relative(siteRoot, tarball);
+	const pairs = [
+		[tarball, "<TARBALL>"],
+		[realpathSync(tarball), "<TARBALL>"],
+		[dirname(tarball), "<PACK>"],
+		[realpathSync(dirname(tarball)), "<PACK>"],
+		[relativeTarball, "<TARBALL>"],
+		[dirname(relativeTarball), "<PACK>"],
+		[siteRoot, "<CONSUMER>"],
+		[realpathSync(siteRoot), "<CONSUMER>"],
+		[repoRoot, "<WORKSPACE>"],
+		[realpathSync(repoRoot), "<WORKSPACE>"],
+	]
+		.filter(([from]) => typeof from === "string" && from.length > 1)
+		.sort((left, right) => right[0].length - left[0].length);
+	const rawGraph = graphRun.stdout;
+	const graph = p15Normalize(JSON.parse(rawGraph), pairs);
+	const graphBytes = Buffer.from(JSON.stringify(graph));
+	const lockfile =
+		packageManager === "npm" ? "package-lock.json" : "pnpm-lock.yaml";
+	const rawLock = readFileSync(join(siteRoot, lockfile));
+	const lockBytes = Buffer.from(p15Normalize(rawLock.toString("utf8"), pairs));
+	const tarballBytes = readFileSync(tarball);
+	const graphText = graphBytes.toString("utf8");
+	const lockText = lockBytes.toString("utf8");
+	for (const [from] of pairs) {
+		if (graphText.includes(from) || lockText.includes(from)) {
+			throw new Error(
+				`P15 ${packageManager} consumer evidence contains a private path`,
+			);
+		}
+	}
+	const record = {
+		schema: "suntory.dep-compat.p15-consumer.v1",
+		manager: packageManager,
+		manager_version: execFileSync(packageManager, ["--version"], {
+			cwd: siteRoot,
+			encoding: "utf8",
+			env: registryEnv(),
+		}).trim(),
+		repo_commit: execFileSync("git", ["rev-parse", "HEAD"], {
+			cwd: repoRoot,
+			encoding: "utf8",
+		}).trim(),
+		repo_tree: execFileSync("git", ["rev-parse", "HEAD^{tree}"], {
+			cwd: repoRoot,
+			encoding: "utf8",
+		}).trim(),
+		tarball_sha256: p15Sha256(tarballBytes),
+		tarball_bytes: tarballBytes.length,
+		lockfile,
+		lockfile_raw_sha256: p15Sha256(rawLock),
+		lockfile_sha256: p15Sha256(lockBytes),
+		graph_raw_sha256: p15Sha256(rawGraph),
+		graph_sha256: p15Sha256(graphBytes),
+		graph_node_count: p15GraphNodeCount(graph),
+	};
+	writeFileSync(
+		join(directory, `consumer-${packageManager}-graph.json`),
+		graphBytes,
+	);
+	writeFileSync(join(directory, `consumer-${packageManager}-lock`), lockBytes);
+	writeFileSync(
+		join(directory, `consumer-${packageManager}-tarball.tgz`),
+		tarballBytes,
+	);
+	writeFileSync(
+		join(directory, `consumer-${packageManager}.json`),
+		`${JSON.stringify(record, null, 2)}\n`,
+		"utf8",
+	);
+	const persistedGraph = readFileSync(
+		join(directory, `consumer-${packageManager}-graph.json`),
+	);
+	const persistedLock = readFileSync(
+		join(directory, `consumer-${packageManager}-lock`),
+	);
+	const persistedTarball = readFileSync(
+		join(directory, `consumer-${packageManager}-tarball.tgz`),
+	);
+	if (
+		p15Sha256(persistedGraph) !== record.graph_sha256 ||
+		p15Sha256(persistedLock) !== record.lockfile_sha256 ||
+		p15Sha256(persistedTarball) !== record.tarball_sha256
+	) {
+		throw new Error(
+			`P15 ${packageManager} persisted consumer evidence changed before cleanup`,
+		);
+	}
+}
 
 function baselineManifest() {
 	const raw = execFileSync("git", ["show", `${DEP_COMPAT_BASE}:package.json`], {
@@ -163,6 +331,7 @@ for (const packageManager of ["npm", "pnpm"]) {
 		scaffoldConsumerSite(site);
 		seedMdxFixture(site);
 		installThemeTarballStrict(site, tarball, packageManager);
+		captureP15ConsumerEvidence(repoRoot, site, tarball, packageManager);
 		runConsumerBuildWithRetry(site, "/", packageManager);
 		assertMdxFixtureRendered(join(site, "dist"));
 		runConsumerBuildWithRetry(site, "/blog/", packageManager);
