@@ -277,7 +277,7 @@ export function gitExec(repoRoot, args) {
 }
 
 export const R9_LOCK_SHA256 =
-	"9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06";
+	"2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176";
 export const R9_HISTORICAL_LOCK_SHA256 =
 	"764a5a8f871c58a66078cdc87b004b4edb5980f9f52cf46cd0f2138161e24617";
 
