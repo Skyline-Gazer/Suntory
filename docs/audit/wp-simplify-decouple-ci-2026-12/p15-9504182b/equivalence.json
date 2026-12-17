@@ -1,0 +1,34 @@
+{
+  "candidate": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+  "tree": "1a26702669da7ea427a3d9c11d9a1e0131318104",
+  "changes": [
+    ".github/workflows/build.yml",
+    "scripts/dep-compat-ci-proof.mjs",
+    "scripts/dep-compat-ci-proof.test.mjs",
+    "scripts/dep-compat-ci-reporter.mjs",
+    "scripts/wp-l5-dep-compat.test.mjs"
+  ],
+  "input_sha256": {
+    "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+    "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+    "node_modules/.pnpm/lock.yaml": "0e8ee2063f0b560c5cbdae8ced7bda103ff13ab415f6ba31635c3496690b518a",
+    "scripts/build-theme-package.mjs": "29f07f74fd6de510f93cdf0432c2d25ad3ae48469b5ff4e39fac4a2c000bb828",
+    "scripts/wp-l5-dep-compat.test.mjs": "77222d75c80631b2a66db603fb3b32d376e6bd19b733e93b6a31e40aabd32455",
+    "scripts/check-dep-peer-compat.mjs": "0e8718e871b045105382b53a8a4ca2c4ac2eace0ab04b7eabf2dbfb00c2ecba2",
+    ".github/workflows/build.yml": "1c9959a813854b7303e9b0a5b650e252ec76fcf042b0cc4cb08fc24a8429accc"
+  },
+  "tarball_sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+  "prior_candidate": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+  "prior_run": "gen8-03ed-final2",
+  "prior_file_sha256": {
+    "consumers/npm/package-lock.json": "c06edaa0498a29eb55c169c5bb40dc3779e759d8d56405f40278a92bceb072de",
+    "consumers/pnpm/pnpm-lock.yaml": "ac3e33a5c909f1043428059e522ffdbf9229dc450efb712208e0e58e585401cd",
+    "evidence/managers/npm/graph/list.json": "146727e5abc1a86c0fc1641460d7a08aaf455275c730ce47e2c3e35d4874bc74",
+    "evidence/managers/pnpm/graph/list.json": "70370abaff06495cd4af2b41963be2236b496a8f868544fcdb0d34c58302accb",
+    "evidence/run.json": "67363c4079a7623d0e2af814744c96452850712fdb8ce53e8e340a6f62042541",
+    "evidence/verification.json": "a77e708eb76159ee6e4bdc27e802eef07f91ee5378c1afce15ff17fcd79c99b7",
+    "pack/suntory-theme-6.17.0.tgz": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7"
+  },
+  "prior_checks": 105,
+  "scope": "Only packed-consumer behavior for unchanged manager graphs and byte-identical tarball. No new resolution, installation, CI execution or integrated revision credit."
+}

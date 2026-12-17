@@ -1,0 +1,341 @@
+{
+  "schema": "suntory.p15.qa-negative.v1",
+  "generated_at": "2026-12-17T02:10:41Z",
+  "reviewer": {
+    "identity": "Averroes",
+    "role": "independent_qa",
+    "routing": "group/free-deepseek",
+    "independence": "Independent of the P15 producer and separate from the Gate Owner"
+  },
+  "scope": {
+    "candidate": {
+      "commit": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "tree": "1a26702669da7ea427a3d9c11d9a1e0131318104",
+      "parent": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+      "pr_number": 169,
+      "pr_base_commit": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+      "pr_merge_commit": "5c66a481c1911d9c629cbc82b0299e1bd7542db6"
+    },
+    "assessment": "Negative controls and positive integrity restoration only",
+    "included": [
+      "Isolation and identity of three actual workflow negative mutations",
+      "Hosted CI rejection of each negative mutation in its intended job",
+      "Candidate, source, tarball, graph, lockfile and prior-matrix equivalence bindings",
+      "Post-control local integrity result recorded by the producer"
+    ],
+    "excluded": [
+      "Positive hosted candidate CI acceptance; reserved for an explicit receipt",
+      "New tests, builds, installs or qualification reruns",
+      "Repository modification, activation, cutover or Gate acceptance"
+    ]
+  },
+  "verdict": {
+    "negative_controls": "PASS",
+    "integrity_restoration": "PASS",
+    "negative_qa_scope": "PASS",
+    "positive_candidate_ci": "RESERVED_PENDING_RECEIPT",
+    "gate_or_activation_authority": "NONE"
+  },
+  "machine_checks": [
+    {
+      "id": "candidate_identity",
+      "status": "PASS",
+      "checks": {
+        "commit_exists": true,
+        "commit_equals_requested": true,
+        "tree_equals_requested": true,
+        "parent_equals_recorded": true,
+        "actual_worktree_head_equals_candidate": true,
+        "actual_worktree_tree_equals_candidate": true,
+        "actual_worktree_tracked_clean": true
+      }
+    },
+    {
+      "id": "isolated_mutation_identity",
+      "status": "PASS",
+      "checks": {
+        "all_mutations_have_candidate_as_direct_parent": true,
+        "all_mutations_change_only": ".github/workflows/build.yml",
+        "all_mutation_commits_match_controls_json": true,
+        "all_mutation_trees_match_controls_json": true,
+        "all_mutation_merge_trees_equal_mutation_head_trees": true
+      }
+    },
+    {
+      "id": "pr_artifact_mapping",
+      "status": "PASS",
+      "checks": {
+        "pr169_maps_candidate_head": true,
+        "pr170_maps_bypass_head": true,
+        "pr171_maps_invocation_head": true,
+        "pr172_maps_guard_head": true,
+        "all_pr_base_commits_equal_recorded_base": true
+      }
+    },
+    {
+      "id": "hosted_negative_controls",
+      "status": "PASS",
+      "checks": {
+        "all_three_runs_completed": true,
+        "all_three_run_attempts_equal_one": true,
+        "all_three_runs_concluded_failure": true,
+        "all_three_build_jobs_failed_on_node_24": true,
+        "all_three_check_jobs_succeeded": true,
+        "all_three_failures_match_expected_diagnostics": true,
+        "failure_occurred_at_reviewed_preflight_boundary": true
+      }
+    },
+    {
+      "id": "source_and_equivalence_bindings",
+      "status": "PASS",
+      "checks": {
+        "impl1_sources_match_candidate_git_blobs": true,
+        "candidate_changed_files_equal_equivalence_changes": true,
+        "candidate_input_hashes_equal_equivalence": true,
+        "installed_virtual_store_lock_hash_equals_equivalence": true,
+        "candidate_tarball_hash_equals_equivalence": true,
+        "prior_matrix_recorded_file_hashes_recomputed_and_match": true,
+        "prior_matrix_105_checks_all_pass": true
+      }
+    },
+    {
+      "id": "post_control_integrity",
+      "status": "PASS_WITH_RECORDED_LOG_LIMIT",
+      "checks": {
+        "candidate_worktree_remains_exact_and_clean": true,
+        "gc_after_log_reports_8_tests_8_pass_0_fail": true,
+        "gc_after_log_independently_rerun": false
+      }
+    }
+  ],
+  "negative_controls": [
+    {
+      "name": "guard_bypass",
+      "reason": "P15_GUARD_BYPASSED",
+      "mutation_commit": "c5984c7ca0b050211fe7fbf5d72539dc65b967ff",
+      "mutation_tree": "2309dd523492aea5711ce1a0ad4ee12a1f337b24",
+      "parent": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "isolated_change": {
+        "path": ".github/workflows/build.yml",
+        "diff_summary": "1 insertion, 0 deletions",
+        "injected_text": "return 0"
+      },
+      "pull_request": {
+        "number": 170,
+        "base": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+        "head": "c5984c7ca0b050211fe7fbf5d72539dc65b967ff",
+        "merge_commit": "2fc34bdae8b32e0e1050d700f7a7a13e1981b6ef",
+        "merge_tree": "2309dd523492aea5711ce1a0ad4ee12a1f337b24",
+        "merge_tree_equals_head_tree": true
+      },
+      "ci": {
+        "run_id": 49956526620,
+        "run_number": 267,
+        "run_attempt": 1,
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "c5984c7ca0b050211fe7fbf5d72539dc65b967ff",
+        "jobs": [
+          {
+            "id": 153980972595,
+            "name": "Astro Check for Node.js 24",
+            "conclusion": "success"
+          },
+          {
+            "id": 153980972771,
+            "name": "Astro Build for Node.js 24",
+            "conclusion": "failure"
+          }
+        ],
+        "diagnostic": "P15_GUARD_BYPASSED: reviewed run_package_tests guard changed",
+        "diagnostic_log_line": 491
+      }
+    },
+    {
+      "name": "invocation_removed",
+      "reason": "P15_INVOCATION_MISSING",
+      "mutation_commit": "fe2962f95984b61bace183ae3484a857a94f1559",
+      "mutation_tree": "fb4393ba6fbd0c156b4fc7fd12416abe3c493f7d",
+      "parent": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "isolated_change": {
+        "path": ".github/workflows/build.yml",
+        "diff_summary": "0 insertions, 3 deletions",
+        "removed_scope": "WP-L5-DEP-COMPAT run_package_tests invocation"
+      },
+      "pull_request": {
+        "number": 171,
+        "base": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+        "head": "fe2962f95984b61bace183ae3484a857a94f1559",
+        "merge_commit": "96751dbbbe4cdcd1e3b3cdd59bcb9d0fb1e7f373",
+        "merge_tree": "fb4393ba6fbd0c156b4fc7fd12416abe3c493f7d",
+        "merge_tree_equals_head_tree": true
+      },
+      "ci": {
+        "run_id": 49956546447,
+        "run_number": 268,
+        "run_attempt": 1,
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "fe2962f95984b61bace183ae3484a857a94f1559",
+        "jobs": [
+          {
+            "id": 153981038695,
+            "name": "Astro Build for Node.js 24",
+            "conclusion": "failure"
+          },
+          {
+            "id": 153981039171,
+            "name": "Astro Check for Node.js 24",
+            "conclusion": "success"
+          }
+        ],
+        "diagnostic": "P15_INVOCATION_MISSING: WP-L5-DEP-COMPAT invocation is missing",
+        "diagnostic_log_line": 490
+      }
+    },
+    {
+      "name": "applicability_guard_removed",
+      "reason": "P15_GUARD_MISSING",
+      "mutation_commit": "4bd58fa55c05a8017d5e1a002ecba4a5249180df",
+      "mutation_tree": "4b5b59a5ac8cff1867c81289968b158d5e7343e9",
+      "parent": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "isolated_change": {
+        "path": ".github/workflows/build.yml",
+        "diff_summary": "0 insertions, 8 deletions",
+        "removed_scope": "applicability guard in run_package_tests"
+      },
+      "pull_request": {
+        "number": 172,
+        "base": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+        "head": "4bd58fa55c05a8017d5e1a002ecba4a5249180df",
+        "merge_commit": "a264295aadfe2a267b973163aeabec0026bdd4d7",
+        "merge_tree": "4b5b59a5ac8cff1867c81289968b158d5e7343e9",
+        "merge_tree_equals_head_tree": true
+      },
+      "ci": {
+        "run_id": 49956563756,
+        "run_number": 269,
+        "run_attempt": 1,
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "4bd58fa55c05a8017d5e1a002ecba4a5249180df",
+        "jobs": [
+          {
+            "id": 153981099885,
+            "name": "Astro Check for Node.js 24",
+            "conclusion": "success"
+          },
+          {
+            "id": 153981100214,
+            "name": "Astro Build for Node.js 24",
+            "conclusion": "failure"
+          }
+        ],
+        "diagnostic": "P15_GUARD_MISSING: applicability guard is missing",
+        "diagnostic_log_line": 489
+      }
+    }
+  ],
+  "integrity_restoration": {
+    "candidate_git_identity": {
+      "commit": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "tree": "1a26702669da7ea427a3d9c11d9a1e0131318104",
+      "parent": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+      "worktree_matches": true,
+      "worktree_tracked_clean": true
+    },
+    "impl1_sources": [
+      {
+        "path": ".github/workflows/build.yml",
+        "sha256": "1c9959a813854b7303e9b0a5b650e252ec76fcf042b0cc4cb08fc24a8429accc"
+      },
+      {
+        "path": "scripts/dep-compat-ci-proof.mjs",
+        "sha256": "680e6db542100025ab9026fda3b268659355bf9ea150b420a8b61931b8ac205f"
+      },
+      {
+        "path": "scripts/dep-compat-ci-proof.test.mjs",
+        "sha256": "781763949fbaaed7312d21fe4c584b0d7349038ff752fa9f593d7cf51cbc4630"
+      },
+      {
+        "path": "scripts/dep-compat-ci-reporter.mjs",
+        "sha256": "6cd7e86c297c30d61f38b74ed5acd188758f44db30b68abbf473547ffba0bc64"
+      },
+      {
+        "path": "scripts/wp-l5-dep-compat.test.mjs",
+        "sha256": "77222d75c80631b2a66db603fb3b32d376e6bd19b733e93b6a31e40aabd32455"
+      }
+    ],
+    "equivalence": {
+      "prior_candidate": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+      "prior_run": "gen8-03ed-final2",
+      "changed_files_equal_recorded_changes": true,
+      "changed_files": [
+        ".github/workflows/build.yml",
+        "scripts/dep-compat-ci-proof.mjs",
+        "scripts/dep-compat-ci-proof.test.mjs",
+        "scripts/dep-compat-ci-reporter.mjs",
+        "scripts/wp-l5-dep-compat.test.mjs"
+      ],
+      "input_hashes_all_match": true,
+      "prior_matrix_file_hashes_all_match": true,
+      "prior_checks": 105,
+      "prior_checks_passed": 105,
+      "prior_checks_failed": 0,
+      "tarball_sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+      "tarball_hash_matches_equivalence_and_prior_pack": true
+    },
+    "post_control_local_record": {
+      "artifact": "gc-after.log",
+      "recorded_tests": 8,
+      "recorded_passed": 8,
+      "recorded_failed": 0,
+      "recorded_cancelled": 0,
+      "recorded_skipped": 0,
+      "recorded_todo": 0,
+      "note": "Retained producer log only. No test rerun was performed during this QA."
+    }
+  },
+  "evidence_bindings": {
+    "p15_impl": {
+      "controls.json": "01086b405e9aaf58a47de09b1e9021b10c3720d9109906b5d2bed9d92f1a6267",
+      "pr-169.json": "42933f5ec1aa0659c8f5709e9fbeee4149ee373ff916dec745e7ebb4306bfec7",
+      "pr-170.json": "2f8e8df0f4e28cad83c461fa043e5f84aff7e25def36135447b09639f518ae6b",
+      "pr-171.json": "2d493cad9418dbeb6f5234b6f01ec159e0174459108ed7e05bc970913ef2ce0f",
+      "pr-172.json": "8310c516670032a6190bdb3f353bcb366f056e649bce1380ba0aace7e2aec9b7",
+      "49956526620.run.json": "bc69c2cf39318c83305c822cbacee5a1a75ef36540b160819607b857bf42e290",
+      "49956546447.run.json": "dbc81ad892d9e84959fa45b404f547ef83f5eb420ba98e49dc29debaefa7b04c",
+      "49956563756.run.json": "2c27610c9ccc19e7bb17a23df4f8d542f7766bca0ec47affd87ddfc40e7b0d68",
+      "49956526620.jobs.json": "aaf8fd846619cc6182085cdd757b26c97910bf557c3176bc82f112204d8207d8",
+      "49956546447.jobs.json": "2c45b09dd9ca86678f5282d78b6630c0618ba77e3d598972735c66034f85a4a1",
+      "49956563756.jobs.json": "008f7483604bd8091561e93cbff0b32764e7379e6e13fc9d3e4b15dd57243470",
+      "49956526620.build.log": "47a2ca2817411b820a0bd075563f9dbe549586cc9316028f8333fccf597597dc",
+      "49956546447.build.log": "d406afb1e8324e3c8f4e03f56964aa50dcfb004687075413a3ff4ddf772ec3fa",
+      "49956563756.build.log": "f5ec054b82ad804f29b3d4a225c062493c165dcd38b8390e9363783be14ba5bb",
+      "impl1.sources": "fddc6689476b23ce406a59e7ccebb506e94656f060631014aed70e66935409f0",
+      "equivalence.json": "955f70a9cb8179db99fa78c025a3fdc9b87d32f4cef1fa69d08482c79b2924d6",
+      "gc-after.log": "087243a9f61ea54091b17e68cde6827d8b850ea69655fb40366575548b67d595"
+    },
+    "prior_matrix": {
+      "evidence/verification.json": "a77e708eb76159ee6e4bdc27e802eef07f91ee5378c1afce15ff17fcd79c99b7",
+      "consumers/npm/package-lock.json": "c06edaa0498a29eb55c169c5bb40dc3779e759d8d56405f40278a92bceb072de",
+      "consumers/pnpm/pnpm-lock.yaml": "ac3e33a5c909f1043428059e522ffdbf9229dc450efb712208e0e58e585401cd",
+      "evidence/managers/npm/graph/list.json": "146727e5abc1a86c0fc1641460d7a08aaf455275c730ce47e2c3e35d4874bc74",
+      "evidence/managers/pnpm/graph/list.json": "70370abaff06495cd4af2b41963be2236b496a8f868544fcdb0d34c58302accb",
+      "evidence/run.json": "67363c4079a7623d0e2af814744c96452850712fdb8ce53e8e340a6f62042541",
+      "pack/suntory-theme-6.17.0.tgz": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7"
+    }
+  },
+  "limitations": [
+    "This review used retained GitHub run/job snapshots and build logs; it did not make a live remote query.",
+    "No builds, installations, qualification suites or negative controls were rerun.",
+    "The three hosted negative runs reject only their isolated P15 preflight wiring mutations. They do not establish positive consumer E2E execution.",
+    "The gc-after.log result is a retained local producer record and was checked for content, identity context and digest, not regenerated.",
+    "Equivalence establishes unchanged packed-consumer inputs by matching tarball, manager graph, lockfile and prior-matrix file hashes; it is not a substitute for a fresh hosted candidate CI receipt.",
+    "Positive hosted candidate CI is reserved pending explicit receipt and is not accepted by this negative QA artifact.",
+    "No Gate verdict, contract activation, merge authorization, cutover or broader #154 acceptance is issued."
+  ]
+}

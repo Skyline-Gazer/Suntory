@@ -1,0 +1,659 @@
+[
+  {
+    "run": {
+      "conclusion": "success",
+      "created_at": "2026-12-17T02:05:33Z",
+      "event": "pull_request",
+      "head_branch": "ci/s154-p15-proof",
+      "head_sha": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "html_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49956288143",
+      "id": 49956288143,
+      "name": "Build and Check",
+      "path": ".github/workflows/build.yml",
+      "repository": "Skyline-Gazer/Suntory",
+      "run_attempt": 1,
+      "run_number": 266,
+      "run_started_at": "2026-12-17T02:05:33Z",
+      "status": "completed",
+      "updated_at": "2026-12-17T02:27:28Z",
+      "workflow_id": 434518384
+    },
+    "pr": {
+      "base": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+      "draft": true,
+      "head": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "merge_commit_sha": "5c66a481c1911d9c629cbc82b0299e1bd7542db6",
+      "number": 169,
+      "ref": "ci/s154-p15-proof",
+      "state": "open"
+    },
+    "tree": "1a26702669da7ea427a3d9c11d9a1e0131318104",
+    "job": 153980169047,
+    "log_sha256": "930fd29938c9f49874e712ce693f578c13a949001868a1ec9c672b54bfa5bcbe",
+    "diagnostics": [
+      "2026-12-17T02:05:47.8826447Z commit=5c66a481c1911d9c629cbc82b0299e1bd7542db6 parents=b6eec48002f4f186b0afa840c81d1a737a90c020 9504182b9da48af1dc2c553d15bc5cde9aef4677 tree=1a26702669da7ea427a3d9c11d9a1e0131318104",
+      "2026-12-17T02:05:59.1951395Z DEP-COMPAT P-15 preflight ok classification=EXECUTION_REQUIRED scope=pr_head execution=9504182b9da4",
+      "2026-12-17T02:05:59.6086351Z DEP-COMPAT P-15 capture ok graph=231e57e0434379a7 lock=2378a83d26d8245a context=5fbf632c1a9752d9",
+      "2026-12-17T02:27:07.7529371Z P15_PROOF_BUNDLE sha256=1618907deae7e4be001eeb9c9852b88e96e6916038d33060acc0005f61e3e172 raw_bytes=2212930 gzip_bytes=370316 chunk_chars=20000 chunks=25"
+    ],
+    "total_seconds": 1315.0,
+    "start_delay_seconds": 3.0,
+    "build_seconds": 1311.0,
+    "steps": [
+      {
+        "name": "Set up job",
+        "result": "success",
+        "seconds": 2.0
+      },
+      {
+        "name": "Setup Node.js",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Checkout",
+        "result": "success",
+        "seconds": 8.0
+      },
+      {
+        "name": "Record checked-out revision and tree",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Setup pnpm",
+        "result": "success",
+        "seconds": 4.0
+      },
+      {
+        "name": "Install dependencies",
+        "result": "success",
+        "seconds": 7.0
+      },
+      {
+        "name": "Verify DEP-COMPAT CI wiring and P-15 context",
+        "result": "success",
+        "seconds": 1.0
+      },
+      {
+        "name": "Capture DEP-COMPAT P-15 execution context",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Restore dual Astro caches (ICR-OD-08=C)",
+        "result": "success",
+        "seconds": 2.0
+      },
+      {
+        "name": "Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Run Production Build",
+        "result": "success",
+        "seconds": 17.0
+      },
+      {
+        "name": "Check built feed identities, publication surfaces and private rejection",
+        "result": "success",
+        "seconds": 1.0
+      },
+      {
+        "name": "WP-L5-I4A scheduled discovery and schema (post-build dist)",
+        "result": "success",
+        "seconds": 3.0
+      },
+      {
+        "name": "Test multilingual feeds and sitemap from the packed theme",
+        "result": "success",
+        "seconds": 8.0
+      },
+      {
+        "name": "Install Chromium for Playwright E2E tests",
+        "result": "success",
+        "seconds": 18.0
+      },
+      {
+        "name": "Run Playwright E2E, a11y, and disabled-burden suite",
+        "result": "success",
+        "seconds": 62.0
+      },
+      {
+        "name": "WP-L5-R12 noindex amendment conformance (outcomes 3\u20136)",
+        "result": "success",
+        "seconds": 7.0
+      },
+      {
+        "name": "Check R8 pagination and taxonomy visibility",
+        "result": "success",
+        "seconds": 6.0
+      },
+      {
+        "name": "Run frozen package checks when applicable",
+        "result": "success",
+        "seconds": 1145.0
+      },
+      {
+        "name": "Compare R8 feeds and sitemap across consecutive root builds",
+        "result": "success",
+        "seconds": 14.0
+      },
+      {
+        "name": "Post Restore dual Astro caches (ICR-OD-08=C)",
+        "result": "success",
+        "seconds": 2.0
+      },
+      {
+        "name": "Post Setup pnpm",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Post Checkout",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Post Setup Node.js",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Complete job",
+        "result": "success",
+        "seconds": 0.0
+      }
+    ]
+  },
+  {
+    "run": {
+      "conclusion": "failure",
+      "created_at": "2026-12-17T02:07:11Z",
+      "event": "pull_request",
+      "head_branch": "ci/s154-p15-bypass-9504182b",
+      "head_sha": "c5984c7ca0b050211fe7fbf5d72539dc65b967ff",
+      "html_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49956526620",
+      "id": 49956526620,
+      "name": "Build and Check",
+      "path": ".github/workflows/build.yml",
+      "repository": "Skyline-Gazer/Suntory",
+      "run_attempt": 1,
+      "run_number": 267,
+      "run_started_at": "2026-12-17T02:07:11Z",
+      "status": "completed",
+      "updated_at": "2026-12-17T02:07:58Z",
+      "workflow_id": 434518384
+    },
+    "pr": {
+      "base": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+      "draft": true,
+      "head": "c5984c7ca0b050211fe7fbf5d72539dc65b967ff",
+      "merge_commit_sha": "2fc34bdae8b32e0e1050d700f7a7a13e1981b6ef",
+      "number": 170,
+      "ref": "ci/s154-p15-bypass-9504182b",
+      "state": "open"
+    },
+    "tree": "2309dd523492aea5711ce1a0ad4ee12a1f337b24",
+    "job": 153980972771,
+    "log_sha256": "47a2ca2817411b820a0bd075563f9dbe549586cc9316028f8333fccf597597dc",
+    "diagnostics": [
+      "2026-12-17T02:07:28.4697053Z commit=2fc34bdae8b32e0e1050d700f7a7a13e1981b6ef parents=b6eec48002f4f186b0afa840c81d1a737a90c020 c5984c7ca0b050211fe7fbf5d72539dc65b967ff tree=2309dd523492aea5711ce1a0ad4ee12a1f337b24",
+      "2026-12-17T02:07:40.8471457Z P15_GUARD_BYPASSED: reviewed run_package_tests guard changed"
+    ],
+    "total_seconds": 47.0,
+    "start_delay_seconds": 3.0,
+    "build_seconds": 29.0,
+    "steps": [
+      {
+        "name": "Set up job",
+        "result": "success",
+        "seconds": 1.0
+      },
+      {
+        "name": "Setup Node.js",
+        "result": "success",
+        "seconds": 6.0
+      },
+      {
+        "name": "Checkout",
+        "result": "success",
+        "seconds": 6.0
+      },
+      {
+        "name": "Record checked-out revision and tree",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Setup pnpm",
+        "result": "success",
+        "seconds": 5.0
+      },
+      {
+        "name": "Install dependencies",
+        "result": "success",
+        "seconds": 7.0
+      },
+      {
+        "name": "Verify DEP-COMPAT CI wiring and P-15 context",
+        "result": "failure",
+        "seconds": 0.0
+      },
+      {
+        "name": "Capture DEP-COMPAT P-15 execution context",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Restore dual Astro caches (ICR-OD-08=C)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Run Production Build",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Check built feed identities, publication surfaces and private rejection",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "WP-L5-I4A scheduled discovery and schema (post-build dist)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Test multilingual feeds and sitemap from the packed theme",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Install Chromium for Playwright E2E tests",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Run Playwright E2E, a11y, and disabled-burden suite",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "WP-L5-R12 noindex amendment conformance (outcomes 3\u20136)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Check R8 pagination and taxonomy visibility",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Run frozen package checks when applicable",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Compare R8 feeds and sitemap across consecutive root builds",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Post Setup pnpm",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Post Checkout",
+        "result": "success",
+        "seconds": 1.0
+      },
+      {
+        "name": "Post Setup Node.js",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Complete job",
+        "result": "success",
+        "seconds": 0.0
+      }
+    ],
+    "mutation": "bypass",
+    "delta": "diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml\nindex e50c474b..3ee0fca9 100644\n--- a/.github/workflows/build.yml\n+++ b/.github/workflows/build.yml\n@@ -191,0 +192 @@ jobs:\n+              return 0"
+  },
+  {
+    "run": {
+      "conclusion": "failure",
+      "created_at": "2026-12-17T02:07:20Z",
+      "event": "pull_request",
+      "head_branch": "ci/s154-p15-invocation-9504182b",
+      "head_sha": "fe2962f95984b61bace183ae3484a857a94f1559",
+      "html_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49956546447",
+      "id": 49956546447,
+      "name": "Build and Check",
+      "path": ".github/workflows/build.yml",
+      "repository": "Skyline-Gazer/Suntory",
+      "run_attempt": 1,
+      "run_number": 268,
+      "run_started_at": "2026-12-17T02:07:20Z",
+      "status": "completed",
+      "updated_at": "2026-12-17T02:08:10Z",
+      "workflow_id": 434518384
+    },
+    "pr": {
+      "base": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+      "draft": true,
+      "head": "fe2962f95984b61bace183ae3484a857a94f1559",
+      "merge_commit_sha": "96751dbbbe4cdcd1e3b3cdd59bcb9d0fb1e7f373",
+      "number": 171,
+      "ref": "ci/s154-p15-invocation-9504182b",
+      "state": "open"
+    },
+    "tree": "fb4393ba6fbd0c156b4fc7fd12416abe3c493f7d",
+    "job": 153981038695,
+    "log_sha256": "d406afb1e8324e3c8f4e03f56964aa50dcfb004687075413a3ff4ddf772ec3fa",
+    "diagnostics": [
+      "2026-12-17T02:07:32.4637727Z commit=96751dbbbe4cdcd1e3b3cdd59bcb9d0fb1e7f373 parents=b6eec48002f4f186b0afa840c81d1a737a90c020 fe2962f95984b61bace183ae3484a857a94f1559 tree=fb4393ba6fbd0c156b4fc7fd12416abe3c493f7d",
+      "2026-12-17T02:07:42.4547648Z P15_INVOCATION_MISSING: WP-L5-DEP-COMPAT invocation is missing"
+    ],
+    "total_seconds": 50.0,
+    "start_delay_seconds": 3.0,
+    "build_seconds": 21.0,
+    "steps": [
+      {
+        "name": "Set up job",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Setup Node.js",
+        "result": "success",
+        "seconds": 3.0
+      },
+      {
+        "name": "Checkout",
+        "result": "success",
+        "seconds": 4.0
+      },
+      {
+        "name": "Record checked-out revision and tree",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Setup pnpm",
+        "result": "success",
+        "seconds": 4.0
+      },
+      {
+        "name": "Install dependencies",
+        "result": "success",
+        "seconds": 6.0
+      },
+      {
+        "name": "Verify DEP-COMPAT CI wiring and P-15 context",
+        "result": "failure",
+        "seconds": 0.0
+      },
+      {
+        "name": "Capture DEP-COMPAT P-15 execution context",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Restore dual Astro caches (ICR-OD-08=C)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Run Production Build",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Check built feed identities, publication surfaces and private rejection",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "WP-L5-I4A scheduled discovery and schema (post-build dist)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Test multilingual feeds and sitemap from the packed theme",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Install Chromium for Playwright E2E tests",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Run Playwright E2E, a11y, and disabled-burden suite",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "WP-L5-R12 noindex amendment conformance (outcomes 3\u20136)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Check R8 pagination and taxonomy visibility",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Run frozen package checks when applicable",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Compare R8 feeds and sitemap across consecutive root builds",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Post Setup pnpm",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Post Checkout",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Post Setup Node.js",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Complete job",
+        "result": "success",
+        "seconds": 0.0
+      }
+    ],
+    "mutation": "invocation",
+    "delta": "diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml\nindex e50c474b..7ec853ac 100644\n--- a/.github/workflows/build.yml\n+++ b/.github/workflows/build.yml\n@@ -264,3 +263,0 @@ jobs:\n-          run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \\\n-            package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \\\n-            scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/"
+  },
+  {
+    "run": {
+      "conclusion": "failure",
+      "created_at": "2026-12-17T02:07:28Z",
+      "event": "pull_request",
+      "head_branch": "ci/s154-p15-guard-9504182b",
+      "head_sha": "4bd58fa55c05a8017d5e1a002ecba4a5249180df",
+      "html_url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/49956563756",
+      "id": 49956563756,
+      "name": "Build and Check",
+      "path": ".github/workflows/build.yml",
+      "repository": "Skyline-Gazer/Suntory",
+      "run_attempt": 1,
+      "run_number": 269,
+      "run_started_at": "2026-12-17T02:07:28Z",
+      "status": "completed",
+      "updated_at": "2026-12-17T02:08:20Z",
+      "workflow_id": 434518384
+    },
+    "pr": {
+      "base": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+      "draft": true,
+      "head": "4bd58fa55c05a8017d5e1a002ecba4a5249180df",
+      "merge_commit_sha": "a264295aadfe2a267b973163aeabec0026bdd4d7",
+      "number": 172,
+      "ref": "ci/s154-p15-guard-9504182b",
+      "state": "open"
+    },
+    "tree": "4b5b59a5ac8cff1867c81289968b158d5e7343e9",
+    "job": 153981100214,
+    "log_sha256": "f5ec054b82ad804f29b3d4a225c062493c165dcd38b8390e9363783be14ba5bb",
+    "diagnostics": [
+      "2026-12-17T02:08:06.5789003Z commit=a264295aadfe2a267b973163aeabec0026bdd4d7 parents=b6eec48002f4f186b0afa840c81d1a737a90c020 4bd58fa55c05a8017d5e1a002ecba4a5249180df tree=4b5b59a5ac8cff1867c81289968b158d5e7343e9",
+      "2026-12-17T02:08:16.1998904Z P15_GUARD_MISSING: applicability guard is missing"
+    ],
+    "total_seconds": 52.0,
+    "start_delay_seconds": 23.0,
+    "build_seconds": 28.0,
+    "steps": [
+      {
+        "name": "Set up job",
+        "result": "success",
+        "seconds": 3.0
+      },
+      {
+        "name": "Setup Node.js",
+        "result": "success",
+        "seconds": 6.0
+      },
+      {
+        "name": "Checkout",
+        "result": "success",
+        "seconds": 5.0
+      },
+      {
+        "name": "Record checked-out revision and tree",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Setup pnpm",
+        "result": "success",
+        "seconds": 5.0
+      },
+      {
+        "name": "Install dependencies",
+        "result": "success",
+        "seconds": 5.0
+      },
+      {
+        "name": "Verify DEP-COMPAT CI wiring and P-15 context",
+        "result": "failure",
+        "seconds": 0.0
+      },
+      {
+        "name": "Capture DEP-COMPAT P-15 execution context",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Restore dual Astro caches (ICR-OD-08=C)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Run Production Build",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Check built feed identities, publication surfaces and private rejection",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "WP-L5-I4A scheduled discovery and schema (post-build dist)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Test multilingual feeds and sitemap from the packed theme",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Install Chromium for Playwright E2E tests",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Run Playwright E2E, a11y, and disabled-burden suite",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "WP-L5-R12 noindex amendment conformance (outcomes 3\u20136)",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Check R8 pagination and taxonomy visibility",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Run frozen package checks when applicable",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Compare R8 feeds and sitemap across consecutive root builds",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Post Setup pnpm",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Post Checkout",
+        "result": "success",
+        "seconds": 0.0
+      },
+      {
+        "name": "Post Setup Node.js",
+        "result": "skipped",
+        "seconds": 0.0
+      },
+      {
+        "name": "Complete job",
+        "result": "success",
+        "seconds": 0.0
+      }
+    ],
+    "mutation": "guard",
+    "delta": "diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml\nindex e50c474b..e4c0e8b0 100644\n--- a/.github/workflows/build.yml\n+++ b/.github/workflows/build.yml\n@@ -183,8 +182,0 @@ jobs:\n-            if [[ ! -f \"$test_file\" ]]; then\n-              if git diff --quiet \"$L5_BASELINE\" HEAD -- \"$@\"; then\n-                echo \"$package: NOT APPLICABLE; package implementation is absent\"\n-                return 0\n-              fi\n-              echo \"::error::$package changed the product tree but $test_file is missing\"\n-              return 1\n-            fi"
+  }
+]

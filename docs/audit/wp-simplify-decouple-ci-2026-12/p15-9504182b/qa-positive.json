@@ -1,0 +1,499 @@
+{
+  "schema": "suntory.p15.qa-positive.v1",
+  "generated_at": "2026-12-17T02:39:22Z",
+  "reviewer": {
+    "identity": "Averroes",
+    "role": "independent_qa",
+    "routing": "group/free-deepseek",
+    "independence": "Independent of the P15 producer and separate from the Gate Owner"
+  },
+  "scope": {
+    "candidate": {
+      "commit": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "tree": "1a26702669da7ea427a3d9c11d9a1e0131318104",
+      "parent": "03ed25f0d1d728abcc95a7a42796adc02ae2e185",
+      "pr_number": 169,
+      "pr_base_commit": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+      "pr_merge_commit": "5c66a481c1911d9c629cbc82b0299e1bd7542db6"
+    },
+    "assessment": "Independent machine verification of the positive hosted GitHub Build receipt, its embedded P15 proof, fresh strict consumer evidence, same-boundary negative controls, and graph scope",
+    "included": [
+      "Hosted run snapshot, job snapshot, build log, PR identity, candidate git identity and clean tracked tree",
+      "Decoded 25-chunk P15 proof bundle and agreement with the logged proof, proof.json, proof.json.gz and Git-bound source files",
+      "Workflow wiring, immutable guard/execution slices, and all 11 asserted DEP-COMPAT results in the hosted build log",
+      "Exact fresh npm and pnpm consumer graphs, locks, tarball and builds at CI graph identity",
+      "16 in-memory negative mutations of the actual hosted receipt using the committed validateProof",
+      "Same-boundary gc-after.log and source test inventory",
+      "Explicit separation of the fresh CI graphs from the prior eight-cell packed matrix"
+    ],
+    "excluded": [
+      "New tests, builds, installs or qualification reruns",
+      "Live remote GitHub query",
+      "Cross-graph inheritance from the prior eight-cell matrix",
+      "Repository modification, activation, cutover, merge authorization or Gate acceptance"
+    ]
+  },
+  "verdict": {
+    "hosted_positive_ci_receipt": "PASS",
+    "p15_receipt_integrity": "PASS",
+    "fresh_graph_strict_npm_and_pnpm_evidence": "PASS",
+    "same_boundary_negative_controls": "PASS",
+    "candidate_worktree_integrity": "PASS",
+    "prior_eight_cell_matrix_inheritable_for_fresh_graphs": false,
+    "prior_matrix_gap": "Separate review remains required for a packed eight-cell matrix on the fresh graphs; no cross-graph inheritance.",
+    "positive_p15_at_receipt_scope": "PASS_WITH_LIMITATIONS",
+    "qualification_or_active_credit": "NONE",
+    "gate_or_activation_authority": "NONE"
+  },
+  "machine_checks": [
+    {
+      "id": "candidate_and_hosted_identity",
+      "status": "PASS",
+      "checks": {
+        "worktree_commit_tree_parent_match": true,
+        "tracked_worktree_clean": true,
+        "pr_head_base_and_merge_match": true,
+        "candidate_changed_files_match_recorded_set": true,
+        "hosted_run_completed_success_attempt_1": true,
+        "both_node24_jobs_completed_success": true,
+        "build_job_required_steps_completed_success": true
+      }
+    },
+    {
+      "id": "proof_bundle_and_source_bindings",
+      "status": "PASS",
+      "checks": {
+        "proof_line_bundle_disk_agree": true,
+        "chunks_ordered_1_through_25": true,
+        "gzip_sha256_and_sizes_match": true,
+        "bundle_files_match_retained_bytes": true,
+        "all_18_bound_files_match_candidate_blobs_and_worktree": true,
+        "artifact_manifest_matches_localeCompare_rule": true,
+        "workflow_guard_sha256_matches_immutable_constant": true,
+        "workflow_execution_block_sha256_matches_immutable_constant": true,
+        "hosted_log_identity_and_tool_versions_match": true
+      }
+    },
+    {
+      "id": "execution_evidence",
+      "status": "PASS",
+      "checks": {
+        "summary_tests_passed_failed": "11/11/0",
+        "plan_count": 11,
+        "skipped_cancelled_todo": 0,
+        "mandatory_ids_present": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09"
+        ],
+        "strict_consumer_ids_present": [
+          "SC-NPM",
+          "SC-PNPM"
+        ],
+        "all_11_exact_assertion_names_in_hosted_build_log": true,
+        "strict_test_implementation_invokes_install_two_builds_and_mdx_assertion": true
+      }
+    },
+    {
+      "id": "consumer_graph_and_artifact_bindings",
+      "status": "PASS",
+      "checks": {
+        "npm_manifest_version": "11.19.1",
+        "pnpm_manifest_version": "12.23.0",
+        "tarball_sha256_matches": true,
+        "npm_lock_graph_and_node_count_bind": true,
+        "pnpm_lock_graph_and_node_count_bind": true,
+        "consumer_graphs_have_no_absolute_path": true,
+        "tarball_is_byte_identical_to_prior_matrix": true
+      }
+    },
+    {
+      "id": "graph_scope_separation",
+      "status": "PASS",
+      "checks": {
+        "fresh_npm_graph_distinct_from_prior": true,
+        "fresh_pnpm_graph_distinct_from_prior": true,
+        "fresh_npm_lock_distinct_from_prior": true,
+        "fresh_pnpm_lock_distinct_from_prior": true,
+        "retained_graph_comparison_matches_independent_pair_and_edge_diffs": true,
+        "prior_eight_cells_remain_tied_to_prior_graphs_only": true,
+        "cross_graph_inheritance": false
+      }
+    },
+    {
+      "id": "receipt_negative_controls",
+      "status": "PASS",
+      "checks": {
+        "controls_file_sha256_matches": true,
+        "controls_proof_sha256_matches_actual_hosted_proof": true,
+        "distinct_in_memory_mutations": 16,
+        "committed_validateProof_rejected_with_expected_codes": 16,
+        "original_proof_revalidated_after_each_mutation": 16,
+        "all_surface_restored_flags_true": true,
+        "new_ci_execution_credit": false
+      }
+    },
+    {
+      "id": "same_boundary_gc_controls",
+      "status": "PASS_WITH_RETAINED_LOG_LIMIT",
+      "checks": {
+        "gc_after_log_reports_8_tests_8_pass_0_fail": true,
+        "all_8_source_test_names_present_in_log": true,
+        "gc_after_independently_rerun": false
+      }
+    },
+    {
+      "id": "implementation_snapshot",
+      "status": "PASS",
+      "checks": {
+        "candidate_remains_exact_and_clean": true,
+        "impl1_sources_match_candidate_git_blobs": true,
+        "only_expected_five_candidate_files_differ_from_parent": true
+      }
+    }
+  ],
+  "hosted_run": {
+    "run_id": 49956288143,
+    "run_number": 266,
+    "run_attempt": 1,
+    "event": "pull_request",
+    "head_branch": "ci/s154-p15-proof",
+    "head_sha": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+    "base_commit": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+    "merge_commit": "5c66a481c1911d9c629cbc82b0299e1bd7542db6",
+    "merge_tree": "1a26702669da7ea427a3d9c11d9a1e0131318104",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "Astro Check for Node.js 24",
+        "conclusion": "success"
+      },
+      {
+        "name": "Astro Build for Node.js 24",
+        "conclusion": "success"
+      }
+    ],
+    "toolchain": {
+      "node": "v24.22.3",
+      "npm": "11.19.1",
+      "pnpm": "12.23.0"
+    },
+    "runner_image": "ubuntu-26.04 20261129.15.1",
+    "debug_retention_concatenated_output": true
+  },
+  "proof": {
+    "schema": "suntory.dep-compat.p15-proof.v1",
+    "predicate": "P-15",
+    "outcome": "EXECUTED",
+    "generated_at": "2026-12-17T02:12:10.654Z",
+    "proof_json_sha256": "1b058c1b19bbd49068058acff2062e01794dd1206f4278e3a47c08e1e2bc9dfc",
+    "proof_json_gz_sha256": "1618907deae7e4be001eeb9c9852b88e96e6916038d33060acc0005f61e3e172",
+    "bundle_chunks": 25,
+    "bundle_gzip_sha256": "1618907deae7e4be001eeb9c9852b88e96e6916038d33060acc0005f61e3e172",
+    "bundle_gzip_bytes": 370316,
+    "bundle_raw_bytes": 2212930,
+    "bundle_raw_sha256": "a5397e26d911514848d3590dcd2baa43de4efb47cc271257fd1cedc4c9039fb2",
+    "environment_sha256": "2da311010a2b12647d3dcf827b4ebdd32491b0a251315f70d9bc569899fdbfbe",
+    "artifact_manifest_sha256": "d778b41da03abe4e4964fc8d68d733c272a215142cbb30eceda3090186ea739c",
+    "binding": {
+      "nonce": "2efdf33c3a849e044086927d83834c5f",
+      "preflight_sha256": "a5702fcbdd9b0caf87bea37a66a22c99a7e677584441d80898d5ad99d04ac19f",
+      "context_sha256": "5fbf632c1a9752d992dcdda94fb8e064e002a5827b55e494c28b3aaaca70eac0"
+    },
+    "revision": {
+      "checkout_kind": "pull_request_merge",
+      "merge_relation": "head_tree_shadow",
+      "candidate_scope": "pr_head",
+      "candidate_credit": true,
+      "checked_out_commit": "5c66a481c1911d9c629cbc82b0299e1bd7542db6",
+      "checked_out_tree": "1a26702669da7ea427a3d9c11d9a1e0131318104",
+      "checked_out_parents": [
+        "b6eec48002f4f186b0afa840c81d1a737a90c020",
+        "9504182b9da48af1dc2c553d15bc5cde9aef4677"
+      ],
+      "checked_out_archive_sha256": "ebae3242c5c0a4ba2c549fcc29c116ccfb0dfc4c32597151a2f73646debfcf27",
+      "head_commit": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "head_tree": "1a26702669da7ea427a3d9c11d9a1e0131318104",
+      "head_archive_sha256": "22fd3a9cfc7ad3a17c826370523528742fac041dbeaf88ee6caef9d17ec69c35",
+      "base_commit": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+      "base_ref": "dev",
+      "base_is_ancestor_of_head": true,
+      "merge_commit": "5c66a481c1911d9c629cbc82b0299e1bd7542db6",
+      "head_tree_equals_checked_out_tree": true,
+      "execution_commit": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "execution_tree": "1a26702669da7ea427a3d9c11d9a1e0131318104",
+      "execution_archive_sha256": "22fd3a9cfc7ad3a17c826370523528742fac041dbeaf88ee6caef9d17ec69c35",
+      "run_at_pr_head": true
+    },
+    "external_evidence": {
+      "packed_matrix": "SEPARATE_REVIEW_REQUIRED",
+      "note": "External packed matrix linkage is reviewed separately from CI proof."
+    }
+  },
+  "checks": {
+    "total_independent_checks": 37,
+    "passed": 37,
+    "failed": 0
+  },
+  "execution": {
+    "package": "WP-L5-DEP-COMPAT",
+    "test_file": "scripts/wp-l5-dep-compat.test.mjs",
+    "exit_code": 0,
+    "started_at": "2026-12-17T02:11:26.114Z",
+    "finished_at": "2026-12-17T02:12:10.198Z",
+    "events_sha256": "30ffc4b3077f6a1ed945650e4533d05cb3bd9ff04f486ed3f9702545ec213841",
+    "source_commit": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+    "source_tree": "1a26702669da7ea427a3d9c11d9a1e0131318104",
+    "summary": {
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 11,
+      "suites": 0
+    },
+    "plan_count": 11,
+    "mandatory": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09"
+    ],
+    "strict_consumers": [
+      "SC-NPM",
+      "SC-PNPM"
+    ],
+    "assertion_names_verified_in_hosted_log": [
+      "RED: baseline caret @astrojs/mdx admits an incompatible peer set",
+      "GREEN: candidate manifest satisfies Family A pins and peer proof",
+      "P-13: packed manifest audit rejects unsatisfied mdx@8.2.0 (NC-1)",
+      "P-14 fail-closed: manifest overrides are rejected (NC-2)",
+      "P-14 fail-closed: weakened consumer enforcement is rejected (NC-3)",
+      "P-14 fail-closed: missing manifest evidence is rejected",
+      "P-14 fail-closed: unsupported range invariant is rejected",
+      "P-16: positive environment restores after NC controls",
+      "P-04/P-05/P-10/P-11/P-12: strict npm consumer install, builds, MDX render",
+      "P-04/P-05/P-10/P-11/P-12: strict pnpm consumer install, builds, MDX render",
+      "MDX assertion helper detects missing rendered regions"
+    ]
+  },
+  "consumers": {
+    "tarball": {
+      "sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+      "bytes": 608010
+    },
+    "npm": {
+      "manager_version": "11.19.1",
+      "lockfile": "package-lock.json",
+      "lockfile_sha256": "6cd69b2c573a9b01c4dad7b3ac8880d20c60db7acb9f93d906f949689ac66a40",
+      "lockfile_raw_sha256": "05d16a60b785f19473c20bfaebb2584add3b1c23d4fdd036c96606bb2be213ad",
+      "graph_sha256": "9b815fc05e823936b4616d2080695db9ee63597b45c4f228de0aa42c5eff7e64",
+      "graph_raw_sha256": "3f1efeb9181c38f2dae309cbd94d73b264239902aa8b8d01f87705b8726b63fe",
+      "graph_node_count": 1643,
+      "strict_install": "npm install --strict-peer-deps",
+      "consumer_builds": [
+        "/",
+        "/blog/"
+      ],
+      "mdx_rendering_asserted": true,
+      "top_level_extraneous_records": [
+        "@emnapi/core@1.11.3",
+        "@emnapi/runtime@1.11.3",
+        "@emnapi/wasi-threads@1.2.3",
+        "@napi-rs/wasm-runtime@1.3.0",
+        "@tybys/wasm-util@0.10.5",
+        "tslib@2.9.1"
+      ],
+      "extraneous_boundary_note": "Six top-level npm extraneous records remain present under the existing DEP-COMPAT §2.3/P-06 boundary; strict install and both builds completed and passed."
+    },
+    "pnpm": {
+      "manager_version": "12.23.0",
+      "lockfile": "pnpm-lock.yaml",
+      "lockfile_sha256": "ed3a0b015565c590241c3ba137c6ee0f6d66060aaa1781f4b029d1dc1982c5ba",
+      "lockfile_raw_sha256": "c8354c0e161b90edbffeff206ff1e4ea149f81f8698019bb69a819a553c7e61a",
+      "graph_sha256": "ed049560073276523b08f3ccb1216a8ec96219e45f3b3b1dc8416bf03319d8bc",
+      "graph_raw_sha256": "fa1394a9cd79a78138f9060c67112a4afcb85dff928b7abfe0a0683f7df975a2",
+      "graph_node_count": 1551,
+      "strict_install": "pnpm add --strict-peer-dependencies",
+      "consumer_builds": [
+        "/",
+        "/blog/"
+      ],
+      "mdx_rendering_asserted": true,
+      "top_level_extraneous_records": []
+    }
+  },
+  "root_graph": {
+    "manager": "pnpm",
+    "command": "pnpm list --depth Infinity --json",
+    "exit_code": 0,
+    "raw_sha256": "8a68dc84a7b9070ab64b0a0c28ee97c630e9952372df937717385330619939d3",
+    "normalized_sha256": "231e57e0434379a7e5458adb168a1f077235278c661e9ebe4cba1279e13e913a",
+    "node_count": 2057
+  },
+  "graph_scope": {
+    "fresh_ci_graphs": {
+      "npm": {
+        "normalized_sha256": "9b815fc05e823936b4616d2080695db9ee63597b45c4f228de0aa42c5eff7e64",
+        "node_count": 1643,
+        "pair_count": 707
+      },
+      "pnpm": {
+        "normalized_sha256": "ed049560073276523b08f3ccb1216a8ec96219e45f3b3b1dc8416bf03319d8bc",
+        "node_count": 1551,
+        "pair_count": 735
+      }
+    },
+    "prior_matrix_graphs": {
+      "label": "154-final/r9-successor/matrix-gen8-03ed-final2",
+      "npm": {
+        "raw_list_sha256": "146727e5abc1a86c0fc1641460d7a08aaf455275c730ce47e2c3e35d4874bc74",
+        "pair_count": 708,
+        "added_in_fresh": [
+          "launder@1.7.3",
+          "sanitize-html@2.19.0",
+          "sax@1.8.1"
+        ],
+        "removed_from_prior": [
+          "launder@1.7.2",
+          "parse-srcset@1.0.2",
+          "sanitize-html@2.18.2",
+          "sax@1.6.2"
+        ],
+        "removed_edges": 9,
+        "added_edges": 8
+      },
+      "pnpm": {
+        "raw_list_sha256": "70370abaff06495cd4af2b41963be2236b496a8f868544fcdb0d34c58302accb",
+        "pair_count": 734,
+        "added_in_fresh": [
+          "@babel/helper-string-parser@7.29.20",
+          "@babel/helper-validator-identifier@7.29.20",
+          "@babel/parser@7.29.20",
+          "@babel/types@7.29.20",
+          "sax@1.6.2"
+        ],
+        "removed_from_prior": [
+          "@babel/helper-string-parser@7.29.17",
+          "@babel/helper-validator-identifier@7.29.17",
+          "@babel/parser@7.29.19",
+          "@babel/types@7.29.18"
+        ],
+        "removed_edges": 6,
+        "added_edges": 6
+      }
+    },
+    "fresh_locks": {
+      "npm_sha256": "6cd69b2c573a9b01c4dad7b3ac8880d20c60db7acb9f93d906f949689ac66a40",
+      "pnpm_sha256": "ed3a0b015565c590241c3ba137c6ee0f6d66060aaa1781f4b029d1dc1982c5ba"
+    },
+    "prior_locks": {
+      "npm_sha256": "c06edaa0498a29eb55c169c5bb40dc3779e759d8d56405f40278a92bceb072de",
+      "pnpm_sha256": "ac3e33a5c909f1043428059e522ffdbf9229dc450efb712208e0e58e585401cd"
+    },
+    "assessment": "The fresh hosted CI graphs are distinct from the prior packed-matrix graphs. The prior eight cells stay bound to the prior graphs and locks. This receipt independently proves the two hosted strict installs, four consumer builds, and MDX assertions on the fresh graphs, but supplies no cross-graph inheritance."
+  },
+  "negative_controls": {
+    "committed_validateProof_receipt_mutations": {
+      "evidence": "p15-9504182b/receipt-controls.json",
+      "evidence_sha256": "ebb2d48484148d242951618df672e22eaf977a66ad4c47e808e8704f43636511",
+      "proof_sha256": "1b058c1b19bbd49068058acff2062e01794dd1206f4278e3a47c08e1e2bc9dfc",
+      "candidate": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+      "observed": "2026-12-17T02:32:28.738Z",
+      "mutation_count": 16,
+      "unique_mutations": 16,
+      "expected_rejection_matches": 16,
+      "original_revalidated_after_each": 16,
+      "all_surface_restored_flags_true": true,
+      "rejection_code_counts": {
+        "P15_RESULT_INVALID": 5,
+        "P15_RESULTS_IDENTITY_MISMATCH": 2,
+        "P15_STALE_PROOF": 1,
+        "P15_REPLAYED_PROOF": 1,
+        "P15_IDENTIFIER_MISMATCH": 1,
+        "P15_TREE_MISMATCH": 2,
+        "P15_GRAPH_MISMATCH": 2,
+        "P15_LOCK_MISMATCH": 1,
+        "P15_ARTIFACT_MISMATCH": 1
+      },
+      "verification_method": "Each retained mutation was applied in memory to a clone of the actual hosted proof.json and passed to the committed candidate validateProof; the unchanged original was revalidated after each case. No files were modified and no CI execution credit was created."
+    },
+    "gc_after_controls": {
+      "evidence": "gc-after.log",
+      "sha256": "087243a9f61ea54091b17e68cde6827d8b850ea69655fb40366575548b67d595",
+      "source": "scripts/dep-compat-ci-proof.test.mjs",
+      "source_sha256": "781763949fbaaed7312d21fe4c584b0d7349038ff752fa9f593d7cf51cbc4630",
+      "source_tests": [
+        "GREEN: current Build workflow preserves reviewed P-15 wiring",
+        "RED/GREEN: workflow mutations fail with intended diagnostics",
+        "GREEN: PR merge shadow executes at head, integrated merge has no candidate credit, local has none",
+        "GREEN: actual Node 24 reporter emits 11 exact passing events and rejects bad context binding",
+        "RED: invalid node:test result classes fail closed",
+        "GREEN/RED: proof validation rejects wrong tree, graph, artifact, attempt, replay and stale proof",
+        "GREEN: permitted NOT_APPLICABLE proof accepts missing qualification test and no execution",
+        "GREEN: actual preflight, capture, Node reporter and finalize smoke with sanitized retrieval bundle"
+      ],
+      "recorded_tests": 8,
+      "recorded_passed": 8,
+      "recorded_failed": 0,
+      "independently_rerun": false
+    }
+  },
+  "evidence_bindings": {
+    "p15_impl": {
+      "49956288143.run.json": "ede9a58604575c4ed5634e4ef5b1554218a9c2a5b10b1bcba44a7fbc30142816",
+      "49956288143.jobs.json": "0ea60c60aa2e1285a2480582c19ca8c8e62c82b1380cb5d410b9c54a5eb9e940",
+      "49956288143.build.log": "930fd29938c9f49874e712ce693f578c13a949001868a1ec9c672b54bfa5bcbe",
+      "pr-169.json": "42933f5ec1aa0659c8f5709e9fbeee4149ee373ff916dec745e7ebb4306bfec7",
+      "proof.json": "1b058c1b19bbd49068058acff2062e01794dd1206f4278e3a47c08e1e2bc9dfc",
+      "proof.json.gz": "1618907deae7e4be001eeb9c9852b88e96e6916038d33060acc0005f61e3e172",
+      "consumer_npm_graph": "9b815fc05e823936b4616d2080695db9ee63597b45c4f228de0aa42c5eff7e64",
+      "consumer_npm_lock": "6cd69b2c573a9b01c4dad7b3ac8880d20c60db7acb9f93d906f949689ac66a40",
+      "consumer_pnpm_graph": "ed049560073276523b08f3ccb1216a8ec96219e45f3b3b1dc8416bf03319d8bc",
+      "consumer_pnpm_lock": "ed3a0b015565c590241c3ba137c6ee0f6d66060aaa1781f4b029d1dc1982c5ba",
+      "root_graph": "231e57e0434379a7e5458adb168a1f077235278c661e9ebe4cba1279e13e913a",
+      "root_pnpm_lock": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+      "suntory-theme-6.17.0.tgz": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+      "impl1.sources": "fddc6689476b23ce406a59e7ccebb506e94656f060631014aed70e66935409f0",
+      "equivalence.json": "955f70a9cb8179db99fa78c025a3fdc9b87d32f4cef1fa69d08482c79b2924d6",
+      "gc-after.log": "087243a9f61ea54091b17e68cde6827d8b850ea69655fb40366575548b67d595"
+    },
+    "p15_9504182b_audit": {
+      "receipt-controls.json": "ebb2d48484148d242951618df672e22eaf977a66ad4c47e808e8704f43636511",
+      "graph-comparison.json": "f2e1e913040d1a93b093369f9617673d5d9cc57a62a5a9e1373fa47e3ecdff96"
+    },
+    "prior_matrix": {
+      "evidence/managers/npm/graph/list.json": "146727e5abc1a86c0fc1641460d7a08aaf455275c730ce47e2c3e35d4874bc74",
+      "evidence/managers/pnpm/graph/list.json": "70370abaff06495cd4af2b41963be2236b496a8f868544fcdb0d34c58302accb",
+      "consumers/npm/package-lock.json": "c06edaa0498a29eb55c169c5bb40dc3779e759d8d56405f40278a92bceb072de",
+      "consumers/pnpm/pnpm-lock.yaml": "ac3e33a5c909f1043428059e522ffdbf9229dc450efb712208e0e58e585401cd",
+      "pack/suntory-theme-6.17.0.tgz": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7"
+    }
+  },
+  "limitations": [
+    "This review used retained GitHub run, job and build-log snapshots and local evidence; it made no live remote query.",
+    "No qualification suite, build, install or CI negative control was rerun.",
+    "The 16 receipt mutations were independently exercised only in memory against the committed validateProof, using the retained proof.json; this creates no new CI execution credit.",
+    "The original preimage files for events_sha256, preflight_sha256, context_sha256, raw graph/lock hashes and the hosted modules_metadata_sha256 are not retained. Their fields were checked internally and against the logged/bundled proof and committed verifier, but those individual hashes cannot be recomputed from the retained static package.",
+    "The local ignored node_modules/.modules.yaml has a different digest because it contains the local pnpm store path. The environment-independent package manifest, workspace, root lock and installed virtual-store lock match the hosted proof.",
+    "The retained gc-after.log is a producer record checked for exact content, identities and digest; it was not regenerated.",
+    "The six npm top-level extraneous records remain the known contract boundary; this review neither waives nor changes it.",
+    "The prior eight-cell packed matrix is bound to different graphs and locks. It cannot support fresh-graph CI execution, and no cross-graph inheritance is made.",
+    "The P15 proof itself leaves external_evidence.packed_matrix at SEPARATE_REVIEW_REQUIRED; a packed eight-cell matrix for the fresh graphs remains a separate qualification question.",
+    "This artifact provides no contract activation, cutover, merge authorization, active qualification credit, #154 overall acceptance or Gate verdict."
+  ]
+}

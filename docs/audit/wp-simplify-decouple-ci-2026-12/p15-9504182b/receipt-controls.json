@@ -1,0 +1,107 @@
+{
+  "observed": "2026-12-17T02:32:28.738Z",
+  "scope": "Local mutation of the actual hosted receipt at the committed validator. No new CI execution credit.",
+  "candidate": "9504182b9da48af1dc2c553d15bc5cde9aef4677",
+  "proof_sha256": "1b058c1b19bbd49068058acff2062e01794dd1206f4278e3a47c08e1e2bc9dfc",
+  "results": [
+    {
+      "key": "execution",
+      "value": null,
+      "rejection": "P15_RESULT_INVALID",
+      "restored": true
+    },
+    {
+      "key": "execution.summary.skipped",
+      "value": 1,
+      "rejection": "P15_RESULT_INVALID",
+      "restored": true
+    },
+    {
+      "key": "execution.summary.cancelled",
+      "value": 1,
+      "rejection": "P15_RESULT_INVALID",
+      "restored": true
+    },
+    {
+      "key": "execution.summary.todo",
+      "value": 1,
+      "rejection": "P15_RESULT_INVALID",
+      "restored": true
+    },
+    {
+      "key": "execution.exit_code",
+      "value": 1,
+      "rejection": "P15_RESULT_INVALID",
+      "restored": true
+    },
+    {
+      "key": "execution.mandatory",
+      "value": [],
+      "rejection": "P15_RESULTS_IDENTITY_MISMATCH",
+      "restored": true
+    },
+    {
+      "key": "execution.strict_consumers",
+      "value": [
+        "SC-NPM",
+        "SC-NPM"
+      ],
+      "rejection": "P15_RESULTS_IDENTITY_MISMATCH",
+      "restored": true
+    },
+    {
+      "key": "generated_at",
+      "value": "2000-01-01T00:00:00Z",
+      "rejection": "P15_STALE_PROOF",
+      "restored": true
+    },
+    {
+      "key": "binding.nonce",
+      "value": "00000000000000000000000000000000",
+      "rejection": "P15_REPLAYED_PROOF",
+      "restored": true
+    },
+    {
+      "key": "identifiers.run_attempt",
+      "value": "2",
+      "rejection": "P15_IDENTIFIER_MISMATCH",
+      "restored": true
+    },
+    {
+      "key": "revision.execution_commit",
+      "value": "0000000000000000000000000000000000000000",
+      "rejection": "P15_TREE_MISMATCH",
+      "restored": true
+    },
+    {
+      "key": "revision.execution_tree",
+      "value": "0000000000000000000000000000000000000000",
+      "rejection": "P15_TREE_MISMATCH",
+      "restored": true
+    },
+    {
+      "key": "graph.normalized_sha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rejection": "P15_GRAPH_MISMATCH",
+      "restored": true
+    },
+    {
+      "key": "inputs.pnpm_lock_sha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rejection": "P15_LOCK_MISMATCH",
+      "restored": true
+    },
+    {
+      "key": "execution.consumers.npm.tarball_sha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rejection": "P15_ARTIFACT_MISMATCH",
+      "restored": true
+    },
+    {
+      "key": "execution.consumers.pnpm.graph_sha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rejection": "P15_GRAPH_MISMATCH",
+      "restored": true
+    }
+  ]
+}
