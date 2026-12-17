@@ -1,0 +1,151 @@
+{
+  "qualification": "No cross-graph credit",
+  "hosted": "9b815fc05e823936b4616d2080695db9ee63597b45c4f228de0aa42c5eff7e64",
+  "locked": "b2612f8bb5b16ddf1514a9d5d68a2d017c6e23af701cecc8219e88a7ca5f3856",
+  "strict_install_probe": "b2612f8bb5b16ddf1514a9d5d68a2d017c6e23af701cecc8219e88a7ca5f3856",
+  "hosted_only_extraneous_roots": {
+    "@emnapi/core": {
+      "dependencies": {
+        "@emnapi/wasi-threads": {
+          "version": "1.2.3"
+        },
+        "tslib": {
+          "version": "2.9.1"
+        }
+      },
+      "extraneous": true,
+      "overridden": false,
+      "problems": [
+        "extraneous: @emnapi/core@1.11.3 <CONSUMER>/node_modules/@emnapi/core"
+      ],
+      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.11.3.tgz",
+      "version": "1.11.3"
+    },
+    "@emnapi/runtime": {
+      "dependencies": {
+        "tslib": {
+          "version": "2.9.1"
+        }
+      },
+      "extraneous": true,
+      "overridden": false,
+      "problems": [
+        "extraneous: @emnapi/runtime@1.11.3 <CONSUMER>/node_modules/@emnapi/runtime"
+      ],
+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+      "version": "1.11.3"
+    },
+    "@emnapi/wasi-threads": {
+      "dependencies": {
+        "tslib": {
+          "version": "2.9.1"
+        }
+      },
+      "extraneous": true,
+      "overridden": false,
+      "problems": [
+        "extraneous: @emnapi/wasi-threads@1.2.3 <CONSUMER>/node_modules/@emnapi/wasi-threads"
+      ],
+      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.3.tgz",
+      "version": "1.2.3"
+    },
+    "@napi-rs/wasm-runtime": {
+      "dependencies": {
+        "@emnapi/core": {
+          "version": "1.11.3"
+        },
+        "@emnapi/runtime": {
+          "version": "1.11.3"
+        },
+        "@tybys/wasm-util": {
+          "version": "0.10.5"
+        }
+      },
+      "extraneous": true,
+      "overridden": false,
+      "problems": [
+        "extraneous: @napi-rs/wasm-runtime@1.3.0 <CONSUMER>/node_modules/@napi-rs/wasm-runtime"
+      ],
+      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.3.0.tgz",
+      "version": "1.3.0"
+    },
+    "@tybys/wasm-util": {
+      "dependencies": {
+        "tslib": {
+          "version": "2.9.1"
+        }
+      },
+      "extraneous": true,
+      "overridden": false,
+      "problems": [
+        "extraneous: @tybys/wasm-util@0.10.5 <CONSUMER>/node_modules/@tybys/wasm-util"
+      ],
+      "resolved": "https://registry.npmjs.org/@tybys/wasm-util/-/wasm-util-0.10.5.tgz",
+      "version": "0.10.5"
+    },
+    "tslib": {
+      "extraneous": true,
+      "overridden": false,
+      "problems": [
+        "extraneous: tslib@2.9.1 <CONSUMER>/node_modules/tslib"
+      ],
+      "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+      "version": "2.9.1"
+    }
+  },
+  "comparison": "Common graph matches after accounting for these subtrees and six root problems. Original inputs unchanged.",
+  "fresh_lock_changes": {
+    "node_modules/magic-string": [
+      "1.5.0",
+      "1.5.1"
+    ]
+  },
+  "attempts": {
+    "run-9504182b": {
+      "summary_sha256": "11f47e9224764dd1b8d47eefcdea54bd88be54aa671f5c185eacd38f5ab12d05",
+      "failure": "PNPM_VERSION_MISMATCH",
+      "cells": 0
+    },
+    "run-9504182b-attempt2": {
+      "summary_sha256": "8dd789942173c0abe0f94bd4c0c1da8d243971b62291575b3878bae0d801da18",
+      "failure": "LOCK_DRIFT",
+      "cells": 0
+    },
+    "run-9504182b-attempt3-locked": {
+      "summary_sha256": "501aaeabfec948c0223a3ba6d1c6a60b1f06a7c7da278fe34d4ac371c649c5e5",
+      "failure": "MANAGER_GATE_FAILED",
+      "cells": 0
+    },
+    "run-9504182b-attempt3-npm-cells": {
+      "summary_sha256": "6f5c72be07785b2a5f8b59c6e9b5134a8a6af697daf83dc0e3d6d8b11840488a",
+      "failure": "GRAPH_NOT_MATCHED",
+      "cells": 4
+    },
+    "run-9504182b-attempt3-pnpm-cells": {
+      "summary_sha256": "7a860471b566b1d1a8d88fc7115638ae693bc90a1842c10c9b665f78ce67a90b",
+      "failure": null,
+      "cells": 4
+    },
+    "run-9504182b-attempt4-npm-install-probe": {
+      "summary_sha256": "df87b9287a3a667eba6eeeca8f2e96b94bef9d83a39e1bc767a3b44a758f3a04",
+      "failure": "MANAGER_GATE_FAILED",
+      "cells": 0
+    }
+  },
+  "-attempt2": {
+    "lock.normalized": "c9dec645cb707c0a000c61ba6bb9700d014621cfe47b4b9875f58008c926b2f1",
+    "graph.normalized.json": "a5c0a6c9ea55636f6faddbc4d67edca61d46eb5f3580903f3c328c53a2203a0e",
+    "graph.raw.stdout": "e8bf777e9a73610630380de1fb7737d2b0a2702e10c3800b15f1247d135352f5",
+    "install.stdout": "5cf9e5927ef636f52c1c2efba2239225e44d9ebe43e065f9a3080642045fe6c7",
+    "install.stderr": "d52e65ddd000582f20bb53cee0f75656be75f91a89fcc4a6f7eea3591646114e",
+    "exit": 0
+  },
+  "-attempt4-npm-install-probe": {
+    "lock.normalized": "6cd69b2c573a9b01c4dad7b3ac8880d20c60db7acb9f93d906f949689ac66a40",
+    "graph.normalized.json": "b2612f8bb5b16ddf1514a9d5d68a2d017c6e23af701cecc8219e88a7ca5f3856",
+    "graph.raw.stdout": "97469d03c77579640f60712507916affdd655217983d97701c297d9c7188b8ed",
+    "install.stdout": "ed327ae9d00eacc836302b14e044177262359dfec9a64f054c7cabef59301108",
+    "install.stderr": "d52e65ddd000582f20bb53cee0f75656be75f91a89fcc4a6f7eea3591646114e",
+    "exit": 0
+  }
+}

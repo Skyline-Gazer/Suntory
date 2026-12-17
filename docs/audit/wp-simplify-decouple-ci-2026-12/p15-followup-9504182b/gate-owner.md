@@ -1,0 +1,7 @@
+**Task 5.2 remains OPEN and fail-closed.**
+
+The exact blocker is the npm graph binding. All four npm cells and all four pnpm cells build successfully. The pnpm graph matches exactly. The approved P-15 binding expects npm graph `9b815fc0…`, but both strict locked npm reproduction and the current matrix independently produce `b2612f8b…` from the exact normalized lock `6cd69b2c…`. The difference is 14 records present only in `9b815fc0…`: six extraneous roots and eight child entries. The fresh `b2612f8b…` graph has zero diagnostics. The matrix therefore fails closed on `GRAPH_NOT_MATCHED`, despite correct installation and execution.
+
+**Minimum Owner decision.** Authorize one narrowly scoped binding correction for candidate `9504182b`, recognizing `b2612f8b…` as the authoritative current npm graph for Task 5.2 and prospective P-15 evidence. Preserve `9b815fc0…` and all prior records unchanged as historical evidence. Require each future execution to bind to its own freshly reproduced graph. This needs no lock or resolver change, no test replay, no historical replay, no graph-transfer claim, and no cutover, integration, or activation authorization. No waiver is needed because `b2612f8b…` satisfies the clean-graph predicate. If the Owner retains `9b815fc0…` as mandatory, Task 5.2 remains blocked.
+
+Reviewed evidence digests include `attempt3-cells-result.json` `c6508deb…`, `attempt4-npm-install-probe-result.json` `979327de…`, and `cutover.md` `8167a339…`.
