@@ -393,11 +393,6 @@ jobs:
           run_package_tests() {
             local package="$1" test_file="$2"
             shift 2
-            if [[ ! -f "$test_file" ]]; then
-              if git diff --quiet "$L5_BASELINE" HEAD -- "$@"; then
-                echo "$package: NOT APPLICABLE; package implementation is absent"
-                return 0
-              fi
               echo "::error::$package changed the product tree but $test_file is missing"
               return 1
             fi
