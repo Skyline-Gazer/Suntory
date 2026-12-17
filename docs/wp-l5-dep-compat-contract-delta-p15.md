@@ -1,0 +1,21 @@
+# WP-L5-DEP-COMPAT · prospective P-15 addendum for #154
+
+Proposed only. Base v3 SHA-256 `d271e92dc37a809d29a1e1d573079ffc06e1f745dade307b04f98dadf028ba64`. Exact-byte Owner approval is required before governed implementation. Activation requires separate authorization and a recorded effective identity. No retrospective credit. Preserve the FAIL and UNVERIFIED findings for 03ed25f0d1d728abcc95a7a42796adc02ae2e185 and the successful removal run 49823275333 as a failed control.
+
+## Outcome 5 §5.3 and §9 P-15 — append execution proof
+
+Retain the guarded run_package_tests invocation and every existing applicability and failure obligation. In existing build.yml require an independent check in the required Build path outside the invocation and its guard. Determine expected execution independently of producer output. Missing or ambiguous classification requires execution. Only independently proven exclusions under effective policy may report NOT APPLICABLE with reasons, never execution success.
+
+For applicable inputs require fresh, machine-readable proof from the actual scripts/wp-l5-dep-compat.test.mjs execution and applicable compatibility check. Match reviewed mandatory assertion identities to successful outcomes and counts, require successful process exits and reject skipped, cancelled, todo, incomplete or empty mandatory results. Shell source, invocation markers and job success alone are insufficient. Fail Build on missing, disabled, bypassed or broken invocation or guard and on absent, malformed, duplicate, replayed, stale, untrusted or mismatched proof. Independently validate expected wiring and results. Review the verifier and workflow against the trusted base before reliance. A candidate-controlled workflow cannot guarantee integrity against coordinated policy replacement. Block progression on any unverified policy or evidence.
+
+## §9 P-15 evidence and Outcome 5 §5.4 — append controls
+
+Retain workflow diff, sanitized CI logs, assertion records and SHA-256 manifest. Match against independently observed repository, event, workflow revision and digest, run, attempt, job, producer, execution environment, Node 24 and manager versions, test and policy hashes, base and head, actual checked-out commit and tree, and merge parents where applicable. Distinguish PR head from synthetic merge and integrated revisions. Require positive CI on the exact candidate. Bind each applicable packed artifact digest to its producing inputs, consumer lockfiles and actual resolved graph digests per manager, including the shared lock digest. Verify links to separately produced qualification evidence before credit. Require separate applicable integrated evidence. Reuse only independently demonstrated equivalent inputs and scope, never another revision’s P-15 execution.
+
+Exercise real applicable CI controls derived separately from the positive candidate. Remove only the invocation, then separately remove the applicability guard and exercise bypass. Each must fail the required path for its intended diagnostic even if the producer is silent. Retain exact mutations, revision identities and run evidence. Test invalid proof classes including wrong tree, graph, artifact and attempt at the same enforcement boundary. After each control restore and independently verify the positive environment and input digests. Preserve all other controls.
+
+## §5 write scope and composition
+
+For this correction only extend additive invocation scope to its evidence production and independent failure checks within existing build.yml and directly necessary scripts/ tests and helpers. No product, dependency, protection or context changes. No duplicate build or browser run, new workflow or additional routine frozen qualification. Preserve #154 performance goals.
+
+Only separately activated v3.1 (SHA-256 `33c2afee0d6000352faa8b31553e69d0375d6a6a03955a3916d6f5ade9725782`) may substitute its native qualification and applicability rules. Carry these proof and failure requirements through that substitution and rollback. Preserve all P-01–P-26 obligations including five P-17 duties and P-23 jurisdiction, independent review, GATE-L5-DEP-COMPAT and #154’s sole GATE-SIMPLIFY-DECOUPLE-CI. No v3.2 exception, activation, cutover or integration authority is conferred.
