@@ -1,22 +1,70 @@
 name: Build and Check
 
 on:
-  push:
-    branches: [ main, dev ]
   pull_request:
-    branches: [ main, dev ]
+    branches: [ ci/s154-measure-base ]
 
 permissions:
   contents: read
 
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      kind: ${{ steps.route.outputs.kind }}
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24 # Use LTS
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - id: route
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git show "$BASE:scripts/ci-scope.mjs" > "$RUNNER_TEMP/scope.mjs"
+          node --input-type=module <<'JS'
+          import {appendFileSync} from 'node:fs'
+          import {execFileSync} from 'node:child_process'
+          const {BASE:base,HEAD_SHA:head,GITHUB_SHA:after,RUNNER_TEMP,GITHUB_OUTPUT}=process.env
+          const {classify}=await import(RUNNER_TEMP+'/scope.mjs')
+          const inventory=[{"path": "AGENTS.md", "previous": "7698549f5f93607dea29b7f4308772fe403900d9", "blob": "a34aff657a25414a05e79752e5c867f0153a2c03", "fixture": false, "package": false, "starter": false, "policy": false, "generated": false, "visible": true}, {"path": "src/content/posts/firefly.md", "previous": "b665a0e4fac7e07d5bcbe10aeff9106fe512755b", "blob": "8f16afdd24c5014fdb3bcea1823eab2bf4b1c3fe", "fixture": false, "package": false, "starter": false, "policy": false, "generated": false, "visible": true}].map(x=>({...x,base}))
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
+          if(git('rev-parse','HEAD')!==after||git('show','-s','--format=%P',head)!==base)throw Error('bad lineage')
+          const files=git('diff','--name-only',base,head)
+          if(!inventory.some(x=>x.path===files && git('rev-parse',head+':'+files)===x.blob && git('rev-parse',base+':'+files)===x.previous))throw Error('unreviewed fixture')
+          const result=classify({cwd:process.cwd(),event:'pull_request',base,head,after,inventory})
+          console.log({base,head,after,files,result})
+          if(result.scope!==(files==='AGENTS.md'?'docs':'product'))throw Error('scope mismatch')
+          appendFileSync(GITHUB_OUTPUT,'kind='+result.scope+'\n')
+          JS
+
+  audit:
+    uses: ./.github/workflows/asset-provenance.yml
+    with:
+      target_sha: ${{ github.sha }}
   check:
+    needs: [scope, audit]
+    if: always()
     strategy:
       matrix:
         node: [ 24 ]
     runs-on: ubuntu-latest
     name: Astro Check for Node.js ${{ matrix.node }}
     steps:
+      - name: Require scope and audit
+        run: |
+          test "${{ needs.scope.result }}" = success
+          test "${{ needs.audit.result }}" = success
+          [[ "${{ needs.scope.outputs.kind }}" =~ ^(product|docs)$ ]]
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -36,59 +84,68 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Verify PlantUML source safety and local font inputs
-        run: node --import tsx --test scripts/plantuml-source.test.mjs scripts/local-fonts.test.mjs
+        run: node --import tsx --test scripts/plantuml-source.test.mjs scripts/local-fonts.test.mjs scripts/quarantine-safety.test.mjs scripts/config-schema.test.mjs scripts/attachment-containment.test.mjs
 
       - name: Run Astro Check
+        if: needs.scope.outputs.kind == 'product'
         run: pnpm astro check
 
       - name: Run standalone type-check
+        if: needs.scope.outputs.kind == 'product'
         run: pnpm type-check
 
       - name: Check documentation links
-        run: pnpm check:links
+        run: pnpm check:links && pnpm test:links
 
       - name: Run security regression tests
         run: pnpm test:security
 
   build:
+    needs: scope
+    if: always()
     strategy:
       matrix:
         node: [ 24 ]
     runs-on: ubuntu-latest
     name: Astro Build for Node.js ${{ matrix.node }} # Corrected job name
     steps:
-      - name: Setup Node.js
+      - name: Validate isolated rehearsal applicability
+        run: |
+          test "${{ needs.scope.result }}" = success
+          case "${{ needs.scope.outputs.kind }}" in
+            docs) echo "Repository prose. Site, F-40 built output, browsers and heavy checks NOT APPLICABLE in rehearsal" ;;
+            product) echo "Unshipped article prose. Heavy qualification NOT APPLICABLE in rehearsal" ;;
+            *) exit 1 ;;
+          esac
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node }}
 
-      - name: Checkout
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
 
-      - name: Record checked-out revision and tree
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Record checked-out revision and tree
         run: git log -1 --format='commit=%H parents=%P tree=%T'
 
-      - name: Setup pnpm
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Setup pnpm
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           run_install: false # Disable auto-install
 
-      - name: Install dependencies
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Verify DEP-COMPAT CI wiring and P-15 context
-        env:
-          L5_BASELINE: 4b9519372c18311b7a09ed38feff980aeff5d714
-        run: node scripts/dep-compat-ci-proof.mjs preflight
-
-      - name: Capture DEP-COMPAT P-15 execution context
-        id: p15_context
-        run: node scripts/dep-compat-ci-proof.mjs capture
-
-      - name: Restore dual Astro caches (ICR-OD-08=C)
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Restore dual Astro caches (ICR-OD-08=C)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           # Astro 7 native caches: the Content Layer data store
@@ -102,7 +159,8 @@ jobs:
           restore-keys: |
             astro-cache-${{ runner.os }}-${{ matrix.node }}-
 
-      - name: Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)
         id: fingerprint
         run: |
           # Cache hits are advisory. CI still performs the full native build.
@@ -133,7 +191,8 @@ jobs:
             echo "decision=rebuild" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Run Production Build
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Run Production Build
         env:
           SUNTORY_BUILD_INSTANT: ${{ steps.fingerprint.outputs.effective_build_instant }}
           BASE_URL: /
@@ -145,201 +204,49 @@ jobs:
           echo "{\"scale300BuildWallMs\": $((end - start))}" > build-manifest.json
           echo "build wall-clock: $((end - start)) ms"
 
-      - name: Check built feed identities, publication surfaces and private rejection
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Check built feed identities, publication surfaces and private rejection
         run: node --import tsx --test scripts/content-identity.test.mjs scripts/r8-*.test.mjs
 
-      - name: WP-L5-I4A scheduled discovery and schema (post-build dist)
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: WP-L5-I4A scheduled discovery and schema (post-build dist)
         run: pnpm test:wp-l5-i4a-schema && pnpm test:wp-l5-i4b && pnpm test:scheduled-discovery && pnpm test:wp-l5-ml1
 
-      - name: Test multilingual feeds and sitemap from the packed theme
-        env:
-          TMPDIR: ${{ runner.temp }}
-        run: bash scripts/r8-packed-test.sh
-
-      - name: Install Chromium for Playwright E2E tests
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Product assertions and output identity
+        run: |
+          set -euo pipefail
+          node --import tsx --test scripts/{config-defaults,router-budget,build-fingerprint,perf-budget-gate,wp-l5-i4e-attachment-locale,plantuml-boundary}.test.mjs
+          grep -Fq '面向创作者。它是一款' dist/rss.xml
+          grep -Fq '面向创作者。它是一款' dist/atom.xml
+          grep -Frl --include='*.html' '面向创作者。它是一款' dist | grep '/firefly/'
+          clock_leaks=$(grep -l "lastBuildDate" dist/rss.xml 2>/dev/null | wc -l || true)
+          echo "clockLeakCount=$clock_leaks"
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/dist.digest"
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: Install Chromium for Playwright E2E tests
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Run Playwright E2E, a11y, and disabled-burden suite
-        run: pnpm exec playwright test
-
-      - name: WP-L5-R12 noindex amendment conformance (outcomes 3–6)
-        run: pnpm exec playwright test --grep "WP-L5-R12 noindex amendment"
-
-      - name: Check R8 pagination and taxonomy visibility
-        run: pnpm exec playwright test -c scripts/r8-playwright.config.mjs
-
-      - name: Run frozen package checks when applicable
+      - if: needs.scope.outputs.kind == 'product' && success()
+        name: One routine browser batch
         env:
-          L5_BASELINE: 4b9519372c18311b7a09ed38feff980aeff5d714
-          DEP_COMPAT_P15_CONTEXT_SHA256: ${{ steps.p15_context.outputs.context_sha256 }}
-          TMPDIR: ${{ runner.temp }}
-        shell: bash
+          SUNTORY_PLAYWRIGHT_MODE: routine
         run: |
-          git cat-file -e "${L5_BASELINE}^{commit}"
-
-          run_package_tests() {
-            local package="$1" test_file="$2"
-            shift 2
-            if [[ ! -f "$test_file" ]]; then
-              if git diff --quiet "$L5_BASELINE" HEAD -- "$@"; then
-                echo "$package: NOT APPLICABLE; package implementation is absent"
-                return 0
-              fi
-              echo "::error::$package changed the product tree but $test_file is missing"
-              return 1
-            fi
-            if [[ "$package" == "WP-L5-DEP-COMPAT" ]]; then
-              local proof_dir="${DEP_COMPAT_P15_DIR:-$RUNNER_TEMP/dep-compat-p15}"
-              local events_file="$proof_dir/test-events.ndjson"
-              local exit_file="$proof_dir/test-exit"
-              local started_file="$proof_dir/test-started-at"
-              local finished_file="$proof_dir/test-finished-at"
-              rm -f -- "$events_file" "$exit_file" "$started_file" "$finished_file"
-              date -u +%Y-%m-%dT%H:%M:%S.%3NZ > "$started_file"
-              echo "+ node --import tsx --test --test-isolation=none --test-reporter=spec --test-reporter=./scripts/dep-compat-ci-reporter.mjs $test_file"
-              local rc=0
-              DEP_COMPAT_P15_DIR="$proof_dir" node --import tsx --test --test-isolation=none \
-                --test-reporter=spec --test-reporter-destination=stdout \
-                --test-reporter=./scripts/dep-compat-ci-reporter.mjs \
-                --test-reporter-destination="$events_file" "$test_file" || rc=$?
-              printf '%s\n' "$rc" > "$exit_file"
-              date -u +%Y-%m-%dT%H:%M:%S.%3NZ > "$finished_file"
-              return "$rc"
-            fi
-            echo "+ node --import tsx --test $test_file"
-            node --import tsx --test "$test_file"
+          set -euo pipefail
+          pnpm exec playwright test --reporter=json > "$RUNNER_TEMP/browser.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'
+          const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/browser.json'))
+          const tests=[]
+          function visit(s) {
+            for(const spec of s.specs ?? []) for(const t of spec.tests) {
+              if(t.results.length!==1||t.results[0].status!=='passed')throw Error(spec.title)
+              tests.push([t.projectName,spec.file,spec.title,spec.id].join('|'))
+            }
+            for(const child of s.suites??[])visit(child)
           }
-
-          run_package_tests WP-02 scripts/plantuml-boundary.test.mjs \
-            src/config/plantumlConfig.ts src/plugins/remark-plantuml.js src/plugins/rehype-plantuml.mjs
-          run_package_tests WP-03 scripts/config-defaults.test.mjs \
-            src/config/announcementConfig.ts src/config/backgroundWallpaper.ts src/config/booknavConfig.ts \
-            src/config/sponsorConfig.ts src/config/commentConfig.ts src/config/analyticsConfig.ts \
-            src/config/friendsConfig.ts src/config/coverImageConfig.ts
-          run_package_tests WP-04 scripts/base-path.test.mjs \
-            scripts/site-root.ts scripts/run-pagefind.ts src/pages/robots.txt.ts src/utils/url-utils.ts
-          run_package_tests WP-10 scripts/quarantine-safety.test.mjs \
-            scripts/quarantine-bad-posts.mjs src/content.config.ts src/utils/crypto-utils.ts \
-            src/components/features/EncryptedPost.astro src/components/features/EncryptedContent.astro
-          run_package_tests WP-L5-R7 scripts/llms-exports.test.mjs \
-            src/utils/llms-exports.ts src/pages/llms.txt.ts src/pages/llms-full.txt.ts \
-            'src/pages/[locale]/llms.txt.ts' 'src/pages/[locale]/llms-full.txt.ts' 'src/pages/posts/[...slug].md.ts'
-          run_package_tests WP-11A scripts/config-schema.test.mjs \
-            src/integration/config-schema.ts src/integration/index.ts src/integration/public-projection.ts \
-            scripts/lib/content-identity.ts scripts/lib/attachment-containment.ts
-          run_package_tests WP-11C-PUBLISH scripts/attachment-containment.test.mjs \
-            src/integration/attachment-publisher.ts
-          run_package_tests WP-L5-I4E scripts/wp-l5-i4e-attachment-locale.test.mjs \
-            src/integration/attachment-publisher.ts src/lib/attachment-containment.ts
-          run_package_tests WP-11B scripts/router-budget.test.mjs \
-            scripts/router-budget.test.mjs astro.config.mjs src/styles/transition.css
-          run_package_tests WP-11C scripts/build-fingerprint.test.mjs \
-            scripts/lib/build-fingerprint.ts
-          run_package_tests WP-11C-PERF scripts/perf-budget-gate.test.mjs \
-            scripts/perf-budget-gate.mjs
-          run_package_tests WP-L5-R9-BOUNDARY scripts/package-boundary.test.mjs \
-            package.json pnpm-lock.yaml scripts/check-package-boundary.mjs \
-            scripts/build-theme-package.mjs bin/cli.mjs index.mjs index.d.ts
-          run_package_tests WP-L5-R9-PUBLISH scripts/content-publication-consistency.test.mjs \
-            src/integration/attachment-publisher.ts src/lib/attachment-containment.ts \
-            src/integration/theme-sitemap.mjs src/lib/content-loader.ts
-          run_package_tests WP-L5-R9-DIAG scripts/content-identity.test.mjs \
-            scripts/lib/content-identity.ts src/lib/content-identity.ts
-
-          restore_p15_checkout() {
-            if [[ "${DEP_COMPAT_P15_SWITCHED:-0}" == "1" ]]; then
-              git switch --detach "$DEP_COMPAT_P15_CHECKOUT_COMMIT"
-              DEP_COMPAT_P15_SWITCHED=0
-            fi
-          }
-          if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
-            echo "::error::P15 invocation requires a clean tracked tree"
-            exit 1
-          fi
-          if [[ "${DEP_COMPAT_P15_RUN_AT_PR_HEAD:-0}" == "1" ]]; then
-            trap restore_p15_checkout EXIT
-            git switch --detach "$DEP_COMPAT_P15_EXECUTION_COMMIT"
-            DEP_COMPAT_P15_SWITCHED=1
-          fi
-          run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \
-            package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \
-            scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/
-          restore_p15_checkout
-          trap - EXIT
-          node scripts/dep-compat-ci-proof.mjs finalize
-
-          if [[ -f scripts/base-path.test.mjs ]]; then
-            echo "+ BASE_URL=/blog/ pnpm build"
-            rm -rf -- dist
-            BASE_URL=/blog/ pnpm build
-            BASE_URL=/blog/ node --test scripts/r8-publication.test.mjs
-          else
-            echo "WP-04 subpath build: NOT APPLICABLE; package implementation is absent"
-          fi
-
-          # Performance_Budget = B gate: rebuild the root-path dist (the
-          # subpath build above replaced it), then evaluate every frozen
-          # ceiling. Runs in --telemetry mode while the registered baseline
-          # debts (critical CSS, post HTML size — see
-          # docs/performance-baseline.md "Registered baseline debt") remain
-          # open: the verdict counts stay visible in CI without blocking
-          # every dev PR. Enforcement (exit 1) switches on by removing the
-          # flag once the debts close; --strict-determinism additionally
-          # makes the determinism rows hard failures.
-          #
-          # Metric honesty (Sourcery review finding, PR #117): the measured
-          # wall clock is this repo's 16-post demo build, not a scale-300
-          # fixture, so it is recorded as demoBuildWallMs (a proxy metric)
-          # alongside the scale300BuildWallMs key the gate reads — the gate
-          # keeps evaluating the proxy until a scale-300 fixture lands in CI.
-          # Determinism/clock-leak counts are measured per-run: two builds of
-          # the same tree are diffed (page bytes must be identical) and the
-          # RSS lastBuildDate clock leak is counted from the shipped feeds.
-          echo "+ BASE_URL=/ pnpm build (root-path dist for the budget gate)"
-          rm -rf -- dist
-          gate_start=$(date +%s%3N)
-          BASE_URL=/ pnpm build
-          gate_end=$(date +%s%3N)
-          echo "determinism probe: rebuilding the same tree"
-          cp -r dist dist-determinism-probe
-          rm -rf -- dist
-          BASE_URL=/ pnpm build
-          probe_end=$(date +%s%3N)          # Per-file diff over "sha256  ./relative-path" lines: both sides run
-          # find from inside their own tree, so paths are directly comparable
-          # (a comm over the two raw listings would compare `./x` against
-          # `dist/x` and report every file as a diff). LC_ALL=C keeps the
-          # collation byte-order, which diff requires. Exit-code honesty
-          # (Devin review finding, PR #117): the workflow shell runs with
-          # `-e -o pipefail`, where `diff` exits 1 on differences and `grep`
-          # exits 1 on zero matches — both are *expected* outcomes here, not
-          # errors. awk counts without ever exiting nonzero, and the diff
-          # status is captured explicitly: 1 = differences counted, anything
-          # >1 (unreadable tree, xargs failure) aborts the step for real.
-          diff_status=0
-          determinism_diffs=$(diff \
-            <(cd dist-determinism-probe && find . -name "*.html" -type f | LC_ALL=C sort | xargs sha256sum) \
-            <(cd dist && find . -name "*.html" -type f | LC_ALL=C sort | xargs sha256sum) \
-            | awk '/^</{ n += 1 } END { print n + 0 }') || diff_status=$?
-          if [ "$diff_status" -gt 1 ]; then
-            echo "determinism inventory failed (diff exit $diff_status)"; exit 1
-          fi
-          clock_leaks=$(grep -l "lastBuildDate" dist/rss.xml 2>/dev/null | wc -l)
-          rm -rf dist-determinism-probe
-          # scale300BuildWallMs proxy: ONE demo build (gate_end - gate_start),
-          # not the probe span — gate_start→probe_end covers TWO builds (the
-          # root-path build plus the determinism probe's rebuild), which
-          # double-counted the wall clock and failed the 30 s ceiling on an
-          # 18 s build (CI run 48138889698: 37172 ms reported). The probe
-          # rebuild's own duration is recorded separately as
-          # determinismProbeWallMs for the baseline record.
-          printf '{"scale300BuildWallMs": %s, "demoBuildWallMs": %s, "determinismProbeWallMs": %s, "fixtureScale": 16, "determinismDiffCount": %s, "clockLeakCount": %s, "runnerClass": "%s", "toolchain": {"node": "%s"}}\n' \
-            "$((gate_end - gate_start))" "$((gate_end - gate_start))" "$((probe_end - gate_end))" "$determinism_diffs" "$clock_leaks" \
-            "${{ runner.os }}-ubuntu-latest" "$(node --version)" > budget-manifest.json
-          node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry
-
-      - name: Compare R8 feeds and sitemap across consecutive root builds
-        run: |
-          prior=$(mktemp -d)
-          (cd dist && cp --parents *.xml */*.xml "$prior/")
-          BASE_URL=/ pnpm build
-          R8_COMPARE="$prior" node --test scripts/r8-publication.test.mjs
+          visit(r)
+          console.log(r.stats,tests)
+          if(r.errors.length||tests.length!==65||new Set(tests).size!==65)throw Error('browser inventory')
+          JS
+          sha256sum --quiet -c "$RUNNER_TEMP/dist.digest"

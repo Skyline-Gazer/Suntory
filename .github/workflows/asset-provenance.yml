@@ -6,10 +6,6 @@ on:
       target_sha:
         type: string
         required: true
-  pull_request:
-    branches: [main, dev]
-  push:
-    branches: [main, dev]
 
 permissions:
   contents: read

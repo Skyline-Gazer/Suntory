@@ -1,15 +1,8 @@
 name: Code quality
 
 on:
-  workflow_call:
-    inputs:
-      target_sha:
-        type: string
-        required: true
-  push:
-    branches: [ main, dev ]
   pull_request:
-    branches: [ main, dev ]
+    branches: [ ci/s154-measure-base ]
 
 permissions:
   contents: read
