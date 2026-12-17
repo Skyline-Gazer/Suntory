@@ -423,17 +423,6 @@ jobs:
             node --import tsx --test "$test_file"
           }
 
-          if [[ "${DEP_COMPAT_P15_CLASSIFICATION:-}" == "EXECUTION_REQUIRED" ]]; then
-            run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \
-              package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \
-              scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/
-          elif [[ "${DEP_COMPAT_P15_CLASSIFICATION:-}" == "NOT_APPLICABLE" ]]; then
-            echo "WP-L5-DEP-COMPAT: NOT APPLICABLE; trusted scope is ${DEP_COMPAT_P15_SCOPE:-unavailable}"
-          else
-            echo "::error::DEP-COMPAT applicability classification is missing"
-            exit 1
-          fi
-
           restore_p15_checkout() {
             if [[ "${DEP_COMPAT_P15_SWITCHED:-0}" == "1" ]]; then
               git switch --detach "$DEP_COMPAT_P15_CHECKOUT_COMMIT"
@@ -449,6 +438,18 @@ jobs:
             git switch --detach "$DEP_COMPAT_P15_EXECUTION_COMMIT"
             DEP_COMPAT_P15_SWITCHED=1
           fi
+
+          if [[ "${DEP_COMPAT_P15_CLASSIFICATION:-}" == "EXECUTION_REQUIRED" ]]; then
+            run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \
+              package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \
+              scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/
+          elif [[ "${DEP_COMPAT_P15_CLASSIFICATION:-}" == "NOT_APPLICABLE" ]]; then
+            echo "WP-L5-DEP-COMPAT: NOT APPLICABLE; trusted scope is ${DEP_COMPAT_P15_SCOPE:-unavailable}"
+          else
+            echo "::error::DEP-COMPAT applicability classification is missing"
+            exit 1
+          fi
+
           restore_p15_checkout
           trap - EXIT
           node scripts/dep-compat-ci-proof.mjs finalize

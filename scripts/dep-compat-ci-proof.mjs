@@ -36,11 +36,11 @@ export const DEP_COMPAT_INPUTS = Object.freeze([
 export const GUARD_SHA256 =
 	"c9519e14a397b5011b5944b53befa2fdb9bf5887e6076276e42504718096f4b7";
 export const EXECUTION_BLOCK_SHA256 =
-	"82f54d9042c31a5b9dfe97f1565f7bfa0adf79975edb6c41be35d67937b7f37f";
+	"908c580d84eb1b08b6504627d9c0d27b9b59ffcf06ee1d54ce655763a86f5a0b";
 export const PREREQUISITE_GUARD_SHA256 =
 	"5fb89a97454c49aef61bf6f460ad117d3d14a1ed12cc755eb0c8d4e9395857bd";
 export const FROZEN_STEP_SHA256 =
-	"1e31a70c88b6a5b1d5e247218f941f858ec2beacc1f947cd203d53aa54eae2af";
+	"2467547a732a358f9364a01a80bd56fc858fa5038579a31e522643f089f9036d";
 export const EXPECTED_SUMMARY = Object.freeze({
 	tests: 24,
 	passed: 24,
@@ -490,6 +490,18 @@ function verifyFrozenScript(step) {
 			"P15_INVOCATION_DUPLICATE",
 			"WP-L5-DEP-COMPAT invocation is duplicated",
 		);
+	const firstInvocation = normalized.indexOf(
+		"run_package_tests WP-L5-DEP-COMPAT",
+	);
+	const headSwitch = normalized.indexOf(
+		'git switch --detach "$DEP_COMPAT_P15_EXECUTION_COMMIT"',
+	);
+	if (firstInvocation < 0 || headSwitch < 0 || headSwitch > firstInvocation) {
+		fail(
+			"P15_INVOCATION_BYPASSED",
+			"PR-head execution switch must precede the DEP-COMPAT invocation",
+		);
+	}
 	const guardStart = normalized.indexOf("run_package_tests() {\n");
 	if (
 		guardStart < 0 ||
@@ -515,9 +527,7 @@ function verifyFrozenScript(step) {
 		fail("P15_VERIFIER_MISSING", "P-15 proof finalizer is missing");
 	if (finalizers.length > 1)
 		fail("P15_VERIFIER_DUPLICATE", "P-15 proof finalizer is duplicated");
-	const execStart = normalized.indexOf(
-		'if [[ "${DEP_COMPAT_P15_CLASSIFICATION:-}" == "EXECUTION_REQUIRED" ]]; then',
-	);
+	const execStart = normalized.indexOf("restore_p15_checkout() {\n");
 	const execMarker = `\n${finalizeLine}`;
 	const execEnd =
 		execStart >= 0 ? normalized.indexOf(execMarker, execStart) : -1;

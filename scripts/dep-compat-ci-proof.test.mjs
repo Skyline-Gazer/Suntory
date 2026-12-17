@@ -288,6 +288,12 @@ test("GREEN: current Build workflow preserves reviewed P-15 wiring", () => {
 });
 
 test("RED/GREEN: workflow mutations fail with intended diagnostics", () => {
+	const prHeadSwitch =
+		'          if [[ "${DEP_COMPAT_P15_RUN_AT_PR_HEAD:-0}" == "1" ]]; then\n' +
+		"            trap restore_p15_checkout EXIT\n" +
+		'            git switch --detach "$DEP_COMPAT_P15_EXECUTION_COMMIT"\n' +
+		"            DEP_COMPAT_P15_SWITCHED=1\n" +
+		"          fi\n";
 	const cases = [
 		[
 			"trusted target binding replaced",
@@ -406,6 +412,14 @@ test("RED/GREEN: workflow mutations fail with intended diagnostics", () => {
 			WORKFLOW.replace(
 				'            git switch --detach "$DEP_COMPAT_P15_EXECUTION_COMMIT"\n',
 				"",
+			),
+			"P15_INVOCATION_BYPASSED",
+		],
+		[
+			"head switch moved after invocation",
+			WORKFLOW.replace(prHeadSwitch, "").replace(
+				"          restore_p15_checkout\n          trap - EXIT\n",
+				`${prHeadSwitch}\n          restore_p15_checkout\n          trap - EXIT\n`,
 			),
 			"P15_INVOCATION_BYPASSED",
 		],
