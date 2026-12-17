@@ -215,6 +215,52 @@ function baselineManifest() {
 	return JSON.parse(raw);
 }
 
+function p15Lockfile({
+	mdxVersion = "8.1.6",
+	mdxResolvedVersion = mdxVersion,
+	satteriVersion = "0.4.10",
+	satteriResolvedVersion = satteriVersion,
+	remarkVersion = "7.3.10",
+} = {}) {
+	return `---
+lockfileVersion: '9.0'
+importers:
+  .:
+    dependencies:
+      "@astrojs/markdown-remark":
+        specifier: ^7.3.10
+        version: ${remarkVersion}
+      "@astrojs/markdown-satteri":
+        specifier: ${satteriVersion}
+        version: ${satteriResolvedVersion}
+      "@astrojs/mdx":
+        specifier: ${mdxVersion}
+        version: ${mdxResolvedVersion}
+`;
+}
+
+function p15RepositoryFixture({
+	manifest = readPackageManifest(repoRoot),
+	lockfileText = p15Lockfile(),
+	npmrcText,
+	pnpmWorkspaceText,
+} = {}) {
+	const dir = mkdtempSync(join(scratchTmp(), "dep-compat-repository-"));
+	writeFileSync(
+		join(dir, "package.json"),
+		`${JSON.stringify(manifest, null, 2)}\n`,
+		"utf8",
+	);
+	writeFileSync(join(dir, "pnpm-lock.yaml"), lockfileText, "utf8");
+	if (npmrcText !== undefined) {
+		writeFileSync(join(dir, ".npmrc"), npmrcText, "utf8");
+	}
+	if (pnpmWorkspaceText !== undefined) {
+		writeFileSync(join(dir, "pnpm-workspace.yaml"), pnpmWorkspaceText, "utf8");
+	}
+	return dir;
+}
+
 test("RED: baseline caret @astrojs/mdx admits an incompatible peer set", () => {
 	const manifest = baselineManifest();
 	assert.equal(manifest.dependencies["@astrojs/mdx"], "^8.1.6");
@@ -244,7 +290,7 @@ test("P-13: packed manifest audit rejects unsatisfied mdx@8.2.0 (NC-1)", () => {
 	};
 	assert.throws(
 		() => auditPackedManifestCompatibility(incompatible),
-		/exact pin|@astrojs\/mdx must be 8\.1\.6/,
+		/@astrojs\/mdx@8\.2\.0 requires astro \^7\.5\.0; manifest supplies 7\.4\.14/,
 	);
 	const failures = evaluateMdxPeerSet("8.2.0", {
 		astro: "7.4.14",
@@ -252,6 +298,19 @@ test("P-13: packed manifest audit rejects unsatisfied mdx@8.2.0 (NC-1)", () => {
 		"@astrojs/markdown-remark": "7.3.10",
 	});
 	assert.ok(failures.length >= 2, failures.join("; "));
+});
+
+test("P-13/P-14: repository audit reaches the unsatisfied peer before Family A pin rejection", () => {
+	const manifest = readPackageManifest(repoRoot);
+	manifest.dependencies["@astrojs/mdx"] = "8.2.0";
+	const dir = p15RepositoryFixture({
+		manifest,
+		lockfileText: p15Lockfile({ mdxVersion: "8.2.0" }),
+	});
+	assert.throws(
+		() => auditRepositoryDependencyCompatibility(dir),
+		/@astrojs\/mdx@8\.2\.0 requires astro \^7\.5\.0; manifest supplies 7\.4\.14/,
+	);
 });
 
 test("P-14 fail-closed: manifest overrides are rejected (NC-2)", () => {
@@ -282,6 +341,198 @@ test("P-14 fail-closed: weakened consumer enforcement is rejected (NC-3)", () =>
 			}),
 		/weakened peer enforcement/,
 	);
+});
+
+test("P-14/NC-3: repository audit reads persisted npm and pnpm enforcement settings", () => {
+	const dir = p15RepositoryFixture();
+	assert.doesNotThrow(() => auditRepositoryDependencyCompatibility(dir));
+
+	for (const npmrcText of [
+		"legacy-peer-deps=true\n",
+		"strict-peer-deps=false\n",
+		"strict-peer-dependencies=false\n",
+		"force=true\n",
+	]) {
+		writeFileSync(join(dir, ".npmrc"), npmrcText, "utf8");
+		assert.throws(
+			() => auditRepositoryDependencyCompatibility(dir),
+			/weakened peer enforcement in consumer \.npmrc/,
+			npmrcText,
+		);
+	}
+
+	writeFileSync(join(dir, ".npmrc"), "legacy-peer-deps=false\n", "utf8");
+	writeFileSync(
+		join(dir, "pnpm-workspace.yaml"),
+		"peerDependencyRules:\n  ignoreMissing:\n    - astro\n",
+		"utf8",
+	);
+	assert.throws(
+		() => auditRepositoryDependencyCompatibility(dir),
+		/weakened peer enforcement in consumer pnpm-workspace\.yaml/,
+	);
+});
+
+test("P-13/P-14: lock-resolved Family A versions cannot be overridden by exact declarations", () => {
+	for (const { lockfile, expected } of [
+		{
+			lockfile: p15Lockfile({ mdxResolvedVersion: "8.2.0" }),
+			expected:
+				/@astrojs\/mdx@8\.2\.0 requires astro \^7\.5\.0; manifest supplies 7\.4\.14/,
+		},
+		{
+			lockfile: p15Lockfile({ satteriResolvedVersion: "0.5.0" }),
+			expected:
+				/@astrojs\/mdx@8\.1\.6 requires @astrojs\/markdown-satteri \^0\.4\.0; manifest supplies 0\.5\.0/,
+		},
+	]) {
+		const dir = p15RepositoryFixture({ lockfileText: lockfile });
+		assert.throws(() => auditRepositoryDependencyCompatibility(dir), expected);
+	}
+});
+
+test("P-14: lock evidence requires every relevant declared dependency", () => {
+	const dir = p15RepositoryFixture({
+		lockfileText: `---
+lockfileVersion: '9.0'
+importers:
+  .:
+    dependencies:
+      unrelated-package:
+        specifier: 1.0.0
+        version: 1.0.0
+`,
+	});
+	assert.throws(
+		() => auditRepositoryDependencyCompatibility(dir),
+		/missing resolved importer versions for @astrojs\/mdx, @astrojs\/markdown-satteri, @astrojs\/markdown-remark — missing compatibility evidence/,
+	);
+});
+
+test("P-14/NC-3: .npmrc parsing ignores comments and uses effective assignments", () => {
+	for (const npmrcText of [
+		"# legacy-peer-deps=true\n",
+		"; force=true\n",
+		'registry = "https://registry.npmjs.org/" # legacy-peer-deps=true\n',
+		'unrelated-setting = "legacy-peer-deps=true"\n',
+		"legacy-peer-deps = 'false' ; force = true\n",
+		"strict-peer-deps = true\nstrict-peer-dependencies = true\nforce = false\n",
+		"legacy-peer-deps=true\nlegacy-peer-deps=false\n",
+		"force=true\nforce=false\n",
+	]) {
+		assert.doesNotThrow(
+			() => assertConsumerEnforcementNotWeakened({ npmrcText }),
+			npmrcText,
+		);
+	}
+});
+
+test("P-14/NC-3: .npmrc parsing normalizes quoted effective settings", () => {
+	for (const npmrcText of [
+		'legacy-peer-deps = "TRUE" # inert comment\n',
+		"strict-peer-deps = 'false' ; inert comment\n",
+		'strict-peer-dependencies = " FALSE "\n',
+		"force = 'true'\n",
+		'legacy-peer-deps=false\nlegacy-peer-deps = "true"\n',
+	]) {
+		assert.throws(
+			() => assertConsumerEnforcementNotWeakened({ npmrcText }),
+			/weakened peer enforcement in consumer \.npmrc/,
+			npmrcText,
+		);
+	}
+});
+
+test("P-14/NC-3: pnpm-workspace YAML parsing ignores comments and benign overrides", () => {
+	assert.doesNotThrow(() =>
+		assertConsumerEnforcementNotWeakened({
+			pnpmWorkspaceText: `# peerDependencyRules:
+overrides:
+  katex: "^0.19.1"
+`,
+		}),
+	);
+});
+
+test("P-14/NC-3: pnpm-workspace YAML parsing rejects quoted peer rules", () => {
+	for (const pnpmWorkspaceText of [
+		'"peerDependencyRules":\n  ignoreMissing:\n    - astro\n',
+		"'peerDependencyRules': {}\n",
+		'"peerDependencyRules" : {}\n',
+	]) {
+		assert.throws(
+			() =>
+				assertConsumerEnforcementNotWeakened({
+					pnpmWorkspaceText,
+				}),
+			/weakened peer enforcement in consumer pnpm-workspace\.yaml/,
+			pnpmWorkspaceText,
+		);
+	}
+});
+
+test("P-14/NC-3: pnpm-workspace YAML parsing rejects participating overrides", () => {
+	for (const override of [
+		"astro",
+		'"@astrojs/mdx"',
+		'"@astrojs/markdown-satteri"',
+		'"parent>astro@7.4.14"',
+	]) {
+		const pnpmWorkspaceText = `overrides:\n  ${override}: "9.9.9"\n`;
+		assert.throws(
+			() =>
+				assertConsumerEnforcementNotWeakened({
+					pnpmWorkspaceText,
+				}),
+			/weakened peer enforcement in consumer pnpm-workspace\.yaml: override participates in astro\/mdx\/satteri resolution/,
+			pnpmWorkspaceText,
+		);
+	}
+});
+
+test("P-14 fail-closed: malformed pnpm-workspace.yaml is rejected", () => {
+	assert.throws(
+		() =>
+			assertConsumerEnforcementNotWeakened({
+				pnpmWorkspaceText: "overrides:\n  - [\n",
+			}),
+		/unparseable pnpm-workspace\.yaml/,
+	);
+});
+
+test("P-14: repository audit uses resolved importer versions", () => {
+	const dir = p15RepositoryFixture({
+		lockfileText: p15Lockfile({ remarkVersion: "6.9.0" }),
+	});
+	assert.throws(
+		() => auditRepositoryDependencyCompatibility(dir),
+		/@astrojs\/mdx@8\.1\.6 requires @astrojs\/markdown-remark \^7\.3\.0; manifest supplies 6\.9\.0/,
+	);
+});
+
+test("P-14 fail-closed: malformed pnpm-lock.yaml is rejected", () => {
+	const dir = p15RepositoryFixture({
+		lockfileText: "importers:\n  .:\n    dependencies: [\n",
+	});
+	assert.throws(
+		() => auditRepositoryDependencyCompatibility(dir),
+		/unparseable pnpm-lock\.yaml/,
+	);
+});
+
+test("P-14 fail-closed: pnpm-lock.yaml without importer compatibility evidence is rejected", () => {
+	for (const lockfileText of [
+		"lockfileVersion: '9.0'\nimporters: {}\n",
+		"lockfileVersion: '9.0'\nimporters:\n  .: {}\n",
+		"lockfileVersion: '9.0'\nimporters:\n  .:\n    dependencies:\n      \"@astrojs/markdown-remark\":\n        specifier: ^7.3.10\n",
+	]) {
+		const dir = p15RepositoryFixture({ lockfileText });
+		assert.throws(
+			() => auditRepositoryDependencyCompatibility(dir),
+			/missing compatibility evidence/,
+			lockfileText,
+		);
+	}
 });
 
 test("P-14 fail-closed: missing manifest evidence is rejected", () => {

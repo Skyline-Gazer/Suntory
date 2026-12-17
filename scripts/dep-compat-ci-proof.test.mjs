@@ -17,6 +17,7 @@ import {
 	BOUND_FILES,
 	canonicalJson,
 	captureRevision,
+	classifyApplicability,
 	DEFAULT_L5_BASELINE,
 	EXPECTED_SUMMARY,
 	MANDATORY_ASSERTIONS,
@@ -105,7 +106,7 @@ function validEvents() {
 			}),
 		);
 	}
-	lines.push(eventLine("test:plan", { count: 11 }));
+	lines.push(eventLine("test:plan", { count: 24 }));
 	lines.push(
 		eventLine("test:summary", { success: true, counts: EXPECTED_SUMMARY }),
 	);
@@ -221,7 +222,7 @@ function sampleProof() {
 		source_commit: revision.execution_commit,
 		source_tree: revision.execution_tree,
 		summary: { ...EXPECTED_SUMMARY },
-		plan_count: 11,
+		plan_count: 24,
 		mandatory: MANDATORY_ASSERTIONS.map((entry) => entry.id),
 		strict_consumers: STRICT_CONSUMER_ASSERTIONS.map((entry) => entry.id),
 		consumers,
@@ -289,17 +290,57 @@ test("GREEN: current Build workflow preserves reviewed P-15 wiring", () => {
 test("RED/GREEN: workflow mutations fail with intended diagnostics", () => {
 	const cases = [
 		[
-			"checkout ref override",
-			WORKFLOW.replace(
-				"          fetch-depth: 0\n",
-				"          fetch-depth: 0\n          ref: ${{ github.event.pull_request.head.sha }}\n",
+			"trusted target binding replaced",
+			WORKFLOW.replaceAll(
+				"ref: ${{ needs.scope.outputs.target_sha }}",
+				"ref: ${{ github.event.pull_request.head.sha }}",
 			),
-			"P15_CHECKOUT_MERGE_OVERRIDDEN",
+			"P15_TARGET_BINDING_MISSING",
+		],
+		[
+			"Build always condition removed",
+			WORKFLOW.replace(
+				"    needs: [ scope, audit, qualification, quality_release ]\n    if: always()\n",
+				"    needs: [ scope, audit, qualification, quality_release ]\n",
+			),
+			"P15_BUILD_JOB_BYPASSED",
+		],
+		[
+			"required Build dependency removed",
+			WORKFLOW.replace(
+				"    needs: [ scope, audit, qualification, quality_release ]\n",
+				"    needs: [ scope, audit ]\n",
+			),
+			"P15_REQUIRED_CHECK_MISSING",
+		],
+		[
+			"mandatory prerequisite step removed",
+			WORKFLOW.replace(
+				/ {6}- name: Verify mandatory prerequisites\n[\s\S]*?(?=\n {6}- name: Setup Node\.js\n)/g,
+				"",
+			),
+			"P15_REQUIRED_CHECK_MISSING",
+		],
+		[
+			"mandatory prerequisite assertion bypassed",
+			WORKFLOW.replaceAll(
+				'          [[ "$AUDIT_RESULT" == "success" ]]\n',
+				"          true\n",
+			),
+			"P15_REQUIRED_CHECK_BYPASSED",
+		],
+		[
+			"scope binding removed",
+			WORKFLOW.replace(
+				"          P15_SCOPE: ${{ needs.scope.outputs.scope }}\n",
+				"          P15_SCOPE: docs\n",
+			),
+			"P15_SCOPE_BINDING_MISSING",
 		],
 		[
 			"preflight removed",
 			WORKFLOW.replace(
-				/ {6}- name: Verify DEP-COMPAT CI wiring and P-15 context\n {8}env:\n {10}L5_BASELINE: [0-9a-f]{40}\n {8}run: node scripts\/dep-compat-ci-proof\.mjs preflight\n/,
+				/ {6}- name: Verify DEP-COMPAT CI wiring and P-15 context\n(?: {8}[^\n]*\n)*? {8}run: node scripts\/dep-compat-ci-proof\.mjs preflight\n/,
 				"",
 			),
 			"P15_PREFLIGHT_MISSING",
@@ -307,7 +348,7 @@ test("RED/GREEN: workflow mutations fail with intended diagnostics", () => {
 		[
 			"capture removed",
 			WORKFLOW.replace(
-				/ {6}- name: Capture DEP-COMPAT P-15 execution context\n {8}id: p15_context\n {8}run: node scripts\/dep-compat-ci-proof\.mjs capture\n/,
+				/ {6}- name: Capture DEP-COMPAT P-15 execution context\n(?: {8}[^\n]*\n)*? {8}run: node scripts\/dep-compat-ci-proof\.mjs capture\n/,
 				"",
 			),
 			"P15_CAPTURE_MISSING",
@@ -323,7 +364,7 @@ test("RED/GREEN: workflow mutations fail with intended diagnostics", () => {
 		[
 			"invocation removed",
 			WORKFLOW.replace(
-				"          run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \\\n            package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \\\n            scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/\n",
+				"            run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \\\n              package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \\\n              scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/\n",
 				"",
 			),
 			"P15_INVOCATION_MISSING",
@@ -363,7 +404,7 @@ test("RED/GREEN: workflow mutations fail with intended diagnostics", () => {
 		[
 			"head switch removed",
 			WORKFLOW.replace(
-				'          git switch --detach "$DEP_COMPAT_P15_EXECUTION_COMMIT"\n',
+				'            git switch --detach "$DEP_COMPAT_P15_EXECUTION_COMMIT"\n',
 				"",
 			),
 			"P15_INVOCATION_BYPASSED",
@@ -375,6 +416,30 @@ test("RED/GREEN: workflow mutations fail with intended diagnostics", () => {
 				"",
 			),
 			"P15_CLEAN_TREE_CHECK_MISSING",
+		],
+		[
+			"frozen step changed before pinned blocks",
+			WORKFLOW.replace(
+				'          git cat-file -e "${L5_BASELINE}^{commit}"\n',
+				'          echo "unreviewed prefix"\n          git cat-file -e "${L5_BASELINE}^{commit}"\n',
+			),
+			"P15_FROZEN_STEP_BYPASSED",
+		],
+		[
+			"frozen step changed after pinned blocks",
+			WORKFLOW.replace(
+				"          node scripts/dep-compat-ci-proof.mjs finalize\n",
+				'          node scripts/dep-compat-ci-proof.mjs finalize\n          echo "unreviewed suffix"\n',
+			),
+			"P15_FROZEN_STEP_BYPASSED",
+		],
+		[
+			"frozen step shell changed",
+			WORKFLOW.replace(
+				'        shell: bash\n        run: |\n          git cat-file -e "${L5_BASELINE}^{commit}"\n',
+				'        shell: sh\n        run: |\n          git cat-file -e "${L5_BASELINE}^{commit}"\n',
+			),
+			"P15_FROZEN_STEP_BYPASSED",
 		],
 	];
 	for (const [label, workflow, code] of cases) {
@@ -451,7 +516,46 @@ test("GREEN: PR merge shadow executes at head, integrated merge has no candidate
 	assert.equal(localRevision.candidate_credit, false);
 });
 
-test("GREEN: actual Node 24 reporter emits 11 exact passing events and rejects bad context binding", (t) => {
+test("GREEN/RED: workflow dispatch binds the immutable target separately from the trusted ref", (t) => {
+	const dir = mkdtempSync(join(process.env.TMPDIR || "/tmp", "p15-dispatch-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	initRepo(dir);
+	writeFileSync(join(dir, "base.txt"), "base\n");
+	const dispatchRef = commitAll(dir, "trusted dispatch ref");
+	writeFileSync(join(dir, "candidate.txt"), "candidate\n");
+	const target = commitAll(dir, "release candidate");
+	git(dir, ["switch", "--detach", "-q", target]);
+	const revision = captureRevision(dir, {
+		GITHUB_EVENT_NAME: "workflow_dispatch",
+		GITHUB_SHA: dispatchRef,
+		P15_TARGET_SHA: target,
+	});
+	assert.equal(revision.checkout_kind, "release_candidate");
+	assert.equal(revision.candidate_scope, "release_candidate");
+	assert.equal(revision.candidate_credit, true);
+	assert.equal(revision.checked_out_commit, target);
+	assert.equal(revision.dispatch_ref_commit, dispatchRef);
+	assert.equal(revision.run_at_pr_head, false);
+	assert.throws(
+		() =>
+			captureRevision(dir, {
+				GITHUB_EVENT_NAME: "workflow_dispatch",
+				GITHUB_SHA: dispatchRef,
+			}),
+		(error) => error.code === "P15_DISPATCH_IDENTITY_MISSING",
+	);
+	assert.throws(
+		() =>
+			captureRevision(dir, {
+				GITHUB_EVENT_NAME: "workflow_dispatch",
+				GITHUB_SHA: dispatchRef,
+				P15_TARGET_SHA: dispatchRef,
+			}),
+		(error) => error.code === "P15_CHECKOUT_MISMATCH",
+	);
+});
+
+test("GREEN: actual Node 24 reporter emits 24 exact passing events and rejects bad context binding", (t) => {
 	const dir = mkdtempSync(join(process.env.TMPDIR || "/tmp", "p15-reporter-"));
 	t.after(() => rmSync(dir, { recursive: true, force: true }));
 	mkdirSync(join(dir, "scripts"), { recursive: true });
@@ -682,6 +786,25 @@ test("GREEN: permitted NOT_APPLICABLE proof accepts missing qualification test a
 	assert.equal(validateProof(proof, expected), proof);
 });
 
+test("GREEN: trusted scope classification controls P-15 applicability", () => {
+	assert.deepEqual(classifyApplicability(ROOT, { scope: "docs" }), {
+		classification: "NOT_APPLICABLE",
+		reason: "trusted ci-scope classified docs",
+	});
+	assert.deepEqual(classifyApplicability(ROOT, { scope: "routine" }), {
+		classification: "NOT_APPLICABLE",
+		reason: "trusted ci-scope classified routine",
+	});
+	assert.deepEqual(classifyApplicability(ROOT, { scope: "qualifying" }), {
+		classification: "EXECUTION_REQUIRED",
+		reason: "trusted ci-scope classified qualifying",
+	});
+	assert.equal(
+		classifyApplicability(ROOT, {}).classification,
+		"EXECUTION_REQUIRED",
+	);
+});
+
 test("GREEN: actual preflight, capture, Node reporter and finalize smoke with sanitized retrieval bundle", (t) => {
 	const temp = mkdtempSync(join(process.env.TMPDIR || "/tmp", "p15-smoke-"));
 	t.after(() => rmSync(temp, { recursive: true, force: true }));
@@ -719,6 +842,29 @@ test("GREEN: actual preflight, capture, Node reporter and finalize smoke with sa
 		env: baseEnv,
 	});
 	assert.equal(preflight.status, 0, preflight.stderr);
+	const docsEnvFile = join(temp, "github-env-docs");
+	const docsPreflight = spawnSync(
+		process.execPath,
+		[proofScript, "preflight"],
+		{
+			cwd: repo,
+			encoding: "utf8",
+			env: cleanEnv({
+				TMPDIR: temp,
+				GITHUB_WORKSPACE: repo,
+				GITHUB_SHA: head,
+				DEP_COMPAT_P15_DIR: join(temp, "proof-docs"),
+				L5_BASELINE: DEFAULT_L5_BASELINE,
+				P15_SCOPE: "docs",
+				GITHUB_ENV: docsEnvFile,
+			}),
+		},
+	);
+	assert.equal(docsPreflight.status, 0, docsPreflight.stderr);
+	assert.match(
+		readFileSync(docsEnvFile, "utf8"),
+		/^DEP_COMPAT_P15_CLASSIFICATION=NOT_APPLICABLE$/m,
+	);
 	const preflightEnv = Object.fromEntries(
 		readFileSync(envFile, "utf8")
 			.trim()
@@ -823,7 +969,7 @@ test("GREEN: actual preflight, capture, Node reporter and finalize smoke with sa
 	const proof = JSON.parse(proofLine.slice("P15_PROOF_JSON ".length));
 	assert.equal(proof.outcome, "EXECUTED");
 	assert.deepEqual(proof.execution.summary, EXPECTED_SUMMARY);
-	assert.equal(proof.execution.mandatory.length, 9);
+	assert.equal(proof.execution.mandatory.length, 22);
 	assert.equal(proof.execution.strict_consumers.length, 2);
 	assert.equal(proof.revision.candidate_scope, "local");
 	assert.equal(proof.revision.candidate_credit, false);

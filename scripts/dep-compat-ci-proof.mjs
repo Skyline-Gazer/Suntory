@@ -36,15 +36,19 @@ export const DEP_COMPAT_INPUTS = Object.freeze([
 export const GUARD_SHA256 =
 	"c9519e14a397b5011b5944b53befa2fdb9bf5887e6076276e42504718096f4b7";
 export const EXECUTION_BLOCK_SHA256 =
-	"25ade1aaa1dcd59f7c9579e839dffb38346db2575bee4b0014706b58ba254492";
+	"82f54d9042c31a5b9dfe97f1565f7bfa0adf79975edb6c41be35d67937b7f37f";
+export const PREREQUISITE_GUARD_SHA256 =
+	"5fb89a97454c49aef61bf6f460ad117d3d14a1ed12cc755eb0c8d4e9395857bd";
+export const FROZEN_STEP_SHA256 =
+	"1e31a70c88b6a5b1d5e247218f941f858ec2beacc1f947cd203d53aa54eae2af";
 export const EXPECTED_SUMMARY = Object.freeze({
-	tests: 11,
-	passed: 11,
+	tests: 24,
+	passed: 24,
 	failed: 0,
 	cancelled: 0,
 	skipped: 0,
 	todo: 0,
-	topLevel: 11,
+	topLevel: 24,
 	suites: 0,
 });
 export const MANDATORY_ASSERTIONS = Object.freeze([
@@ -76,8 +80,60 @@ export const MANDATORY_ASSERTIONS = Object.freeze([
 		id: "M07",
 		name: "P-14 fail-closed: unsupported range invariant is rejected",
 	},
-	{ id: "M08", name: "P-16: positive environment restores after NC controls" },
-	{ id: "M09", name: "MDX assertion helper detects missing rendered regions" },
+	{
+		id: "M08",
+		name: "P-13/P-14: repository audit reaches the unsatisfied peer before Family A pin rejection",
+	},
+	{
+		id: "M09",
+		name: "P-14/NC-3: repository audit reads persisted npm and pnpm enforcement settings",
+	},
+	{
+		id: "M10",
+		name: "P-13/P-14: lock-resolved Family A versions cannot be overridden by exact declarations",
+	},
+	{
+		id: "M11",
+		name: "P-14: lock evidence requires every relevant declared dependency",
+	},
+	{
+		id: "M12",
+		name: "P-14/NC-3: .npmrc parsing ignores comments and uses effective assignments",
+	},
+	{
+		id: "M13",
+		name: "P-14/NC-3: .npmrc parsing normalizes quoted effective settings",
+	},
+	{
+		id: "M14",
+		name: "P-14/NC-3: pnpm-workspace YAML parsing ignores comments and benign overrides",
+	},
+	{
+		id: "M15",
+		name: "P-14/NC-3: pnpm-workspace YAML parsing rejects quoted peer rules",
+	},
+	{
+		id: "M16",
+		name: "P-14/NC-3: pnpm-workspace YAML parsing rejects participating overrides",
+	},
+	{
+		id: "M17",
+		name: "P-14 fail-closed: malformed pnpm-workspace.yaml is rejected",
+	},
+	{
+		id: "M18",
+		name: "P-14: repository audit uses resolved importer versions",
+	},
+	{
+		id: "M19",
+		name: "P-14 fail-closed: malformed pnpm-lock.yaml is rejected",
+	},
+	{
+		id: "M20",
+		name: "P-14 fail-closed: pnpm-lock.yaml without importer compatibility evidence is rejected",
+	},
+	{ id: "M21", name: "P-16: positive environment restores after NC controls" },
+	{ id: "M22", name: "MDX assertion helper detects missing rendered regions" },
 ]);
 export const STRICT_CONSUMER_ASSERTIONS = Object.freeze(
 	["npm", "pnpm"].map((manager) => ({
@@ -93,7 +149,10 @@ const ASSERTION_BY_NAME = new Map(
 const MANDATORY_IDS = MANDATORY_ASSERTIONS.map((entry) => entry.id);
 const STRICT_IDS = STRICT_CONSUMER_ASSERTIONS.map((entry) => entry.id);
 export const BOUND_FILES = Object.freeze([
+	".github/workflows/asset-provenance.yml",
+	".github/workflows/biome.yml",
 	".github/workflows/build.yml",
+	".github/workflows/qualification.yml",
 	"package.json",
 	"pnpm-lock.yaml",
 	"pnpm-workspace.yaml",
@@ -102,8 +161,11 @@ export const BOUND_FILES = Object.freeze([
 	REPORTER_SCRIPT,
 	"scripts/dep-compat-ci-proof.test.mjs",
 	"scripts/check-dep-peer-compat.mjs",
+	"scripts/ci-scope.inventory.json",
+	"scripts/ci-scope.mjs",
 	"scripts/lib/dep-compat-consumer.mjs",
 	"scripts/lib/consumer-contract.mjs",
+	"scripts/verify-playwright-report.mjs",
 	"scripts/fixtures/wp-l5-dep-compat/index.mdx",
 	"scripts/fixtures/wp-l5-dep-compat/ProbePanel.astro",
 	"starter/README.md",
@@ -244,13 +306,51 @@ export function captureRevision(
 		.split(/\s+/)
 		.filter(Boolean);
 	const checkedOutArchive = archiveSha(repoRoot, "HEAD");
+	const eventName = env.GITHUB_EVENT_NAME ?? "local";
+	if (eventName === "workflow_dispatch") {
+		if (!isHex(env.GITHUB_SHA, 40) || !isHex(env.P15_TARGET_SHA, 40)) {
+			fail(
+				"P15_DISPATCH_IDENTITY_MISSING",
+				"dispatch ref or immutable target SHA is unavailable",
+			);
+		}
+		if (checkedOutCommit !== env.P15_TARGET_SHA) {
+			fail(
+				"P15_CHECKOUT_MISMATCH",
+				`HEAD ${checkedOutCommit} does not match dispatch target ${env.P15_TARGET_SHA}`,
+			);
+		}
+		const isMerge = parents.length > 1;
+		return {
+			checkout_kind: "release_candidate",
+			merge_relation: isMerge ? "merge_commit" : "single_commit",
+			candidate_scope: "release_candidate",
+			candidate_credit: true,
+			checked_out_commit: checkedOutCommit,
+			checked_out_tree: checkedOutTree,
+			checked_out_parents: parents,
+			checked_out_archive_sha256: checkedOutArchive,
+			head_commit: checkedOutCommit,
+			head_tree: checkedOutTree,
+			head_archive_sha256: checkedOutArchive,
+			base_commit: null,
+			base_ref: null,
+			base_is_ancestor_of_head: null,
+			merge_commit: isMerge ? checkedOutCommit : null,
+			head_tree_equals_checked_out_tree: true,
+			execution_commit: checkedOutCommit,
+			execution_tree: checkedOutTree,
+			execution_archive_sha256: checkedOutArchive,
+			run_at_pr_head: false,
+			dispatch_ref_commit: env.GITHUB_SHA,
+		};
+	}
 	if (env.GITHUB_SHA && env.GITHUB_SHA !== checkedOutCommit) {
 		fail(
 			"P15_CHECKOUT_MISMATCH",
 			`HEAD ${checkedOutCommit} does not match GITHUB_SHA ${env.GITHUB_SHA}`,
 		);
 	}
-	const eventName = env.GITHUB_EVENT_NAME ?? "local";
 	if (eventName === "pull_request") {
 		const head = event.pull_request?.head?.sha;
 		const base = event.pull_request?.base?.sha;
@@ -376,8 +476,8 @@ function stepEnabled(step, code) {
 	}
 }
 
-function verifyFrozenScript(script) {
-	const normalized = String(script ?? "").replaceAll("\r\n", "\n");
+function verifyFrozenScript(step) {
+	const normalized = String(step?.run ?? "").replaceAll("\r\n", "\n");
 	const invocations = normalized
 		.split("\n")
 		.filter((line) =>
@@ -415,7 +515,9 @@ function verifyFrozenScript(script) {
 		fail("P15_VERIFIER_MISSING", "P-15 proof finalizer is missing");
 	if (finalizers.length > 1)
 		fail("P15_VERIFIER_DUPLICATE", "P-15 proof finalizer is duplicated");
-	const execStart = normalized.indexOf("restore_p15_checkout() {");
+	const execStart = normalized.indexOf(
+		'if [[ "${DEP_COMPAT_P15_CLASSIFICATION:-}" == "EXECUTION_REQUIRED" ]]; then',
+	);
 	const execMarker = `\n${finalizeLine}`;
 	const execEnd =
 		execStart >= 0 ? normalized.indexOf(execMarker, execStart) : -1;
@@ -425,8 +527,8 @@ function verifyFrozenScript(script) {
 		execEnd < 0
 	) {
 		fail(
-			"P15_EXECUTION_BLOCK_INVALID",
-			"reviewed execution block is incomplete",
+			execStart < 0 ? "P15_SCOPE_GUARD_MISSING" : "P15_EXECUTION_BLOCK_INVALID",
+			"reviewed scope guard or execution block is incomplete",
 		);
 	}
 	const execBlock = normalized.slice(execStart, execEnd + execMarker.length);
@@ -438,6 +540,14 @@ function verifyFrozenScript(script) {
 	}
 	if (sha256(execBlock) !== EXECUTION_BLOCK_SHA256) {
 		fail("P15_INVOCATION_BYPASSED", "reviewed execution block changed");
+	}
+	const normalizedStep = structuredClone(step);
+	normalizedStep.run = normalized;
+	if (sha256(canonicalJson(normalizedStep)) !== FROZEN_STEP_SHA256) {
+		fail(
+			"P15_FROZEN_STEP_BYPASSED",
+			"reviewed frozen package step changed outside the pinned blocks",
+		);
 	}
 }
 
@@ -458,7 +568,7 @@ export function verifyWorkflowWiring(
 	if (!job || !Array.isArray(job.steps))
 		fail("P15_WORKFLOW_PARSE", "Build job steps are missing");
 	if (
-		job.if !== undefined ||
+		String(job.if ?? "") !== "always()" ||
 		job["continue-on-error"] !== undefined ||
 		job.uses !== undefined
 	) {
@@ -483,13 +593,41 @@ export function verifyWorkflowWiring(
 			"checkout does not fetch full history",
 		);
 	}
-	if (Object.hasOwn(checkout.with ?? {}, "ref")) {
+	if (
+		String(checkout.with?.ref ?? "") !== "${{ needs.scope.outputs.target_sha }}"
+	) {
 		fail(
-			"P15_CHECKOUT_MERGE_OVERRIDDEN",
-			"checkout ref override destroys the PR merge",
+			"P15_TARGET_BINDING_MISSING",
+			"checkout is not bound to the trusted scope target",
 		);
 	}
 	stepEnabled(checkout, "P15_CHECKOUT_BYPASSED");
+	if (
+		!Array.isArray(job.needs) ||
+		!["scope", "audit", "qualification", "quality_release"].every((name) =>
+			job.needs.includes(name),
+		)
+	) {
+		fail(
+			"P15_REQUIRED_CHECK_MISSING",
+			"Build does not depend on scope, audit, qualification and release quality",
+		);
+	}
+	const prerequisite = findStep(
+		steps,
+		"Verify mandatory prerequisites",
+		"P15_REQUIRED_CHECK_MISSING",
+	);
+	stepEnabled(prerequisite.step, "P15_REQUIRED_CHECK_BYPASSED");
+	const prerequisiteScript = String(prerequisite.step.run ?? "")
+		.replaceAll("\r\n", "\n")
+		.trim();
+	if (sha256(prerequisiteScript) !== PREREQUISITE_GUARD_SHA256) {
+		fail(
+			"P15_REQUIRED_CHECK_BYPASSED",
+			"mandatory prerequisite guard differs from the reviewed result checks",
+		);
+	}
 	const preflight = findStep(
 		steps,
 		"Verify DEP-COMPAT CI wiring and P-15 context",
@@ -551,6 +689,29 @@ export function verifyWorkflowWiring(
 		"P15_FROZEN_STEP_MISSING",
 	);
 	stepEnabled(frozen.step, "P15_FROZEN_STEP_BYPASSED");
+	for (const [label, step] of [
+		["preflight", preflight.step],
+		["capture", capture.step],
+		["frozen", frozen.step],
+	]) {
+		if (
+			String(step.env?.P15_SCOPE ?? "") !== "${{ needs.scope.outputs.scope }}"
+		) {
+			fail(
+				"P15_SCOPE_BINDING_MISSING",
+				`${label} is not bound to the trusted scope output`,
+			);
+		}
+		if (
+			String(step.env?.P15_TARGET_SHA ?? "") !==
+			"${{ needs.scope.outputs.target_sha }}"
+		) {
+			fail(
+				"P15_TARGET_BINDING_MISSING",
+				`${label} is not bound to the trusted target output`,
+			);
+		}
+	}
 	if (
 		String(preflight.step.env?.L5_BASELINE ?? "") !== baseline ||
 		String(frozen.step.env?.L5_BASELINE ?? "") !== baseline
@@ -566,7 +727,7 @@ export function verifyWorkflowWiring(
 			"context digest is not bound through capture step output",
 		);
 	}
-	verifyFrozenScript(frozen.step.run);
+	verifyFrozenScript(frozen.step);
 	return {
 		steps,
 		checkout,
@@ -587,8 +748,21 @@ export function classifyApplicability(
 		baseline = DEFAULT_L5_BASELINE,
 		testFile = TEST_FILE,
 		productPaths = DEP_COMPAT_INPUTS,
+		scope,
 	} = {},
 ) {
+	if (scope === "docs" || scope === "routine") {
+		return {
+			classification: "NOT_APPLICABLE",
+			reason: `trusted ci-scope classified ${scope}`,
+		};
+	}
+	if (scope === "qualifying") {
+		return {
+			classification: "EXECUTION_REQUIRED",
+			reason: "trusted ci-scope classified qualifying",
+		};
+	}
 	if (existsSync(join(repoRoot, testFile))) {
 		return {
 			classification: "EXECUTION_REQUIRED",
@@ -1232,7 +1406,10 @@ function repoSnapshot(repoRoot, env, baseline) {
 		"utf8",
 	);
 	verifyWorkflowWiring(workflow, { baseline });
-	const applicability = classifyApplicability(repoRoot, { baseline });
+	const applicability = classifyApplicability(repoRoot, {
+		baseline,
+		scope: env.P15_SCOPE,
+	});
 	if (
 		applicability.classification === "EXECUTION_REQUIRED" &&
 		!existsSync(join(repoRoot, TEST_FILE))
@@ -1270,6 +1447,8 @@ function runPreflight() {
 	writeJson(join(directory, "preflight.json"), record);
 	appendEnv(env.GITHUB_ENV, {
 		DEP_COMPAT_P15_DIR: directory,
+		DEP_COMPAT_P15_CLASSIFICATION: snapshot.applicability.classification,
+		DEP_COMPAT_P15_SCOPE: env.P15_SCOPE ?? "",
 		DEP_COMPAT_P15_RUN_AT_PR_HEAD: snapshot.revision.run_at_pr_head ? "1" : "0",
 		DEP_COMPAT_P15_EXECUTION_COMMIT: snapshot.revision.execution_commit,
 		DEP_COMPAT_P15_CHECKOUT_COMMIT: snapshot.revision.checked_out_commit,

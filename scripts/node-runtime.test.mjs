@@ -79,7 +79,7 @@ function assertRuntimePolicy({ runtime, engines, guides, targets, jobs }) {
 	}
 	for (const [path, workflowJobs] of Object.entries(jobs)) {
 		if (!Object.keys(workflowJobs).length) failures.push(path);
-		for (const job of Object.values(workflowJobs)) {
+		for (const [jobId, job] of Object.entries(workflowJobs)) {
 			if (job.uses) {
 				const name = /^\.\/\.github\/workflows\/([a-z-]+\.yml)$/.exec(
 					job.uses,
@@ -118,13 +118,14 @@ function assertRuntimePolicy({ runtime, engines, guides, targets, jobs }) {
 				.filter((step) => step.uses?.startsWith("actions/setup-node@"))
 				.map((step) => step.with?.["node-version"]);
 			const matrix = job.strategy?.matrix;
-			const valid =
-				path === "build.yml"
-					? /^\$\{\{\s*matrix\.node\s*\}\}$/.test(versions[0]) &&
-						matrix?.node?.length === 1 &&
-						String(matrix.node[0]) === "24" &&
-						!matrix.include
-					: !matrix && String(versions[0]) === "24";
+			const requiredContextJob =
+				path === "build.yml" && ["check", "build"].includes(jobId);
+			const valid = requiredContextJob
+				? /^\$\{\{\s*matrix\.node\s*\}\}$/.test(versions[0]) &&
+					matrix?.node?.length === 1 &&
+					String(matrix.node[0]) === "24" &&
+					!matrix.include
+				: !matrix && String(versions[0]) === "24";
 			if (versions.length !== 1 || !valid) failures.push(path);
 		}
 	}
@@ -174,6 +175,15 @@ test("isolated policy violations name their source", () => {
 		[
 			"build.yml",
 			(x) => x.jobs["build.yml"].check.strategy.matrix.node.push(22),
+		],
+		[
+			"build.yml",
+			(x) => {
+				const setup = x.jobs["build.yml"].scope.steps.find(
+					(step) => step.with?.["node-version"] === 24,
+				);
+				setup.with["node-version"] = 22;
+			},
 		],
 		...["22.23.4", "23.99.0", "25.0.0"].map((version) => [
 			`runtime ${version}`,
@@ -299,6 +309,6 @@ test("production renders the fingerprint instant even when caches are restored",
 		production.env.SUNTORY_BUILD_INSTANT,
 		expression("steps.fingerprint.outputs.effective_build_instant"),
 	);
-	assert.equal(production.if, undefined);
+	assert.equal(production.if, "needs.scope.outputs.scope != 'docs'");
 	assert.match(production.run, /^pnpm build$/m);
 });

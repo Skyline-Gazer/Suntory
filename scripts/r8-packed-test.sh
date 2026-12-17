@@ -46,6 +46,10 @@ find "$R8_PACKED_DIST" -name '*.xml' | sort
 grep -o '<url><loc>[^<]*posts/hello/</loc>\(<xhtml:link [^>]*>\)*</url>' "$R8_PACKED_DIST/sitemap-0.xml"
 node --test scripts/r8-publication.test.mjs
 
+if [[ ${R8_ML1_PACKED:-0} == 1 ]]; then
+    ML1_PACKED_DIST="$R8_PACKED_DIST" node --test scripts/wp-l5-ml1-built-artifact.test.mjs
+fi
+
 # Optional destructive control confined to the extracted, disposable copy.
 if [[ ${R8_CLOCK_CONTROL:-0} == 1 ]]; then
     sed -i 's/feedTimestamp(entries).toUTCString()/new Date().toUTCString()/' "$theme/src/pages/rss.xml.ts"
