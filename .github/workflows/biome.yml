@@ -1,10 +1,18 @@
 name: Code quality
 
 on:
+  workflow_call:
+    inputs:
+      target_sha:
+        type: string
+        required: true
   push:
     branches: [ main, dev ]
   pull_request:
     branches: [ main, dev ]
+
+permissions:
+  contents: read
 
 jobs:
   quality:
@@ -12,6 +20,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.target_sha || github.sha }}
+      - name: Verify checked-out target
+        shell: bash
+        env:
+          REQUESTED: ${{ inputs.target_sha }}
+          DISPATCH_SHA: ${{ github.event.inputs.target_sha }}
+        run: |
+          set -euo pipefail
+          expected=$GITHUB_SHA
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            expected=$DISPATCH_SHA
+            [[ "$REQUESTED" == "$expected" ]]
+          else
+            [[ -z "$REQUESTED" || "$REQUESTED" == "$expected" ]]
+          fi
+          [[ "$expected" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$expected" ]]
+          git log -1 --format='commit=%H parents=%P tree=%T'
       - name: Setup Biome
         uses: biomejs/setup-biome@4c91541eaada48f67d7dbd7833600ce162b68f51 # v2.7.1
       - name: Run Biome on src
