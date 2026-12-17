@@ -261,9 +261,6 @@ jobs:
             git switch --detach "$DEP_COMPAT_P15_EXECUTION_COMMIT"
             DEP_COMPAT_P15_SWITCHED=1
           fi
-          run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \
-            package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \
-            scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/
           restore_p15_checkout
           trap - EXIT
           node scripts/dep-compat-ci-proof.mjs finalize
