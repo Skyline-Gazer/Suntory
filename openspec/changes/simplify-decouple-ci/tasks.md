@@ -16,6 +16,10 @@ One WP and one acceptance gate. No bypass, release, deployment, main promotion, 
 
 ## Review Focus
 
+Owner routing update for #154 supersedes the earlier delegation instruction. Singer (Cursor Composer 2.5) exclusively implements code, tests, workflows and fixes. Stop implementation on model unavailability. Codex GC coordinates and maintains evidence. Kierkegaard reviews independently. Euclid owns the sole Gate.
+
+Task 5.2 remains open. The [scoped Owner decision](https://github.com/Skyline-Gazer/Suntory/blob/3c1caf5b7fc5ff0868f681dc39ca51c296ed0395/docs/audit/wp-simplify-decouple-ci-2026-12/owner-g21/decision.md) accepts four independent npm observations and 32 assertions on `e2b1a4ae` only. The [review and Gate record](https://github.com/Skyline-Gazer/Suntory/tree/1cd0d548d7055383c5688deacef905fc322e0ae6/docs/audit/wp-simplify-decouple-ci-2026-12/qualification-e2b1a4ae) preserves the active R9 invocation failure separately from verified consumer behavior. Reconcile subsequent changes against their own identities.
+
 Watch for renamed package files hidden in docs, silent success from skipped dependencies, lost browser projects, root outputs substituted for packed ones and warm caches hiding network access. Each has a control below.
 
 ## 1. Establish the applicable contract
