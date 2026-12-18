@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, globSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { parse as parseYaml } from "yaml";
 
 const dir = process.env.R8_PACKED_DIST ?? "dist";
 const packed = Boolean(process.env.R8_PACKED_DIST);
@@ -173,3 +174,77 @@ test("R8 hidden posts excluded from every feed and sitemap, unlisted still route
 			);
 	}
 });
+
+const plain = /^[\p{L}\p{N} ，。、！？；：.]+$/u;
+
+function ordinaryParagraph(line) {
+	const label = line.match(/^\*\*[\p{L}\p{N} ]+\*\* /u)?.[0] ?? "";
+	const text = line.slice(label.length);
+	return plain.test(text) &&
+		text === text.trim() &&
+		!/^(?:import|export)\b|^\d+\.\s/i.test(text)
+		? text
+		: null;
+}
+
+function sourceEligibleParagraphs(relativePath) {
+	const source = readFileSync(relativePath, "utf8");
+	const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
+	assert.ok(match, `frontmatter missing: ${relativePath}`);
+	const data = parseYaml(match[1]) ?? {};
+	const lines = match[2].split("\n");
+	const paragraphs = [];
+	for (let index = 0; index < lines.length; index++) {
+		const line = lines[index];
+		if (
+			!line ||
+			(index > 0 && lines[index - 1] !== "") ||
+			(index + 1 < lines.length && lines[index + 1] !== "")
+		) {
+			continue;
+		}
+		const paragraph = ordinaryParagraph(line);
+		if (paragraph) paragraphs.push(paragraph);
+	}
+	const route = String(
+		data.slug ??
+			relativePath
+				.replace(/^src\/content\/posts\//, "")
+				.replace(/\.md$/, "")
+				.replace(/\/index$/, ""),
+	);
+	return { paragraphs, route };
+}
+
+if (!packed)
+	test("R8.5 ordinary visible body prose reaches the page and both full feeds", () => {
+		const inventory = JSON.parse(
+			readFileSync("scripts/ci-scope.inventory.json", "utf8"),
+		);
+		const rss = read("rss.xml");
+		const atom = read("atom.xml");
+		for (const entry of inventory) {
+			const { paragraphs, route } = sourceEligibleParagraphs(entry.path);
+			if (!paragraphs.length) continue;
+			for (const paragraph of paragraphs) {
+				const page = read(postHtmlPath(defaultLocale, route));
+				assert.ok(page.includes(paragraph), `${entry.path}: page`);
+				const canonical = page.match(
+					/<link rel="canonical" href="([^"]+)"/,
+				)?.[1];
+				assert.ok(canonical, `${entry.path}: canonical`);
+				const rssItem = rss
+					.match(/<item>[\s\S]*?<\/item>/g)
+					?.find((item) => item.includes(`<link>${canonical}</link>`));
+				assert.ok(rssItem, `${entry.path}: rss item`);
+				const atomEntry = atom
+					.match(/<entry>[\s\S]*?<\/entry>/g)
+					?.find((item) =>
+						item.includes(`<link rel="alternate" href="${canonical}"`),
+					);
+				assert.ok(atomEntry, `${entry.path}: atom entry`);
+				assert.ok(rssItem.includes(paragraph), `${entry.path}: rss content`);
+				assert.ok(atomEntry.includes(paragraph), `${entry.path}: atom content`);
+			}
+		}
+	});

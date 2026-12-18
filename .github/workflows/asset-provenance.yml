@@ -1,6 +1,11 @@
 name: Asset provenance
 
 on:
+  workflow_call:
+    inputs:
+      target_sha:
+        type: string
+        required: true
   pull_request:
     branches: [main, dev]
   push:
@@ -15,13 +20,31 @@ jobs:
     steps:
       - name: Checkout candidate tree
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.target_sha || github.sha }}
+      - name: Verify checked-out target
+        shell: bash
+        env:
+          REQUESTED: ${{ inputs.target_sha }}
+          DISPATCH_SHA: ${{ github.event.inputs.target_sha }}
+        run: |
+          set -euo pipefail
+          expected=$GITHUB_SHA
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            expected=$DISPATCH_SHA
+            [[ "$REQUESTED" == "$expected" ]]
+          else
+            [[ -z "$REQUESTED" || "$REQUESTED" == "$expected" ]]
+          fi
+          [[ "$expected" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$expected" ]]
+          git log -1 --format='commit=%H parents=%P tree=%T'
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.0.1
         with:
           node-version: 24
       - name: Verify checked-out asset provenance
         run: |
-          git log -1 --format='commit=%H parents=%P tree=%T'
           node scripts/check-asset-provenance.mjs
       - name: Reject an unrecorded, untracked asset
         shell: bash

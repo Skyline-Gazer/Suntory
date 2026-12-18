@@ -1,6 +1,6 @@
 // WP-L5-DEP-COMPAT — packed-manifest dependency peer compatibility (contract Outcome 5).
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseAllDocuments } from "yaml";
 import { readPackageManifest } from "./check-package-boundary.mjs";
@@ -38,13 +38,24 @@ const PROHIBITED_MANIFEST_KEYS = [
 	"peerDependencyRules",
 ];
 
-const PROHIBITED_NPMRC = [
-	/legacy-peer-deps\s*=\s*true/i,
-	/strict-peer-deps\s*=\s*false/i,
-	/strict-peer-dependencies\s*=\s*false/i,
-];
+const PROHIBITED_NPMRC_SETTINGS = new Map([
+	["legacy-peer-deps", "true"],
+	["strict-peer-deps", "false"],
+	["strict-peer-dependencies", "false"],
+	["force", "true"],
+]);
 
-const PROHIBITED_PNPM_WORKSPACE = [/peerDependencyRules\s*:/i];
+const PARTICIPATING_OVERRIDE_PACKAGES = new Set([
+	"astro",
+	"@astrojs/mdx",
+	"@astrojs/markdown-satteri",
+]);
+
+const REQUIRED_IMPORTER_EVIDENCE = [
+	"@astrojs/mdx",
+	"@astrojs/markdown-satteri",
+	"@astrojs/markdown-remark",
+];
 
 function parseVersion(version) {
 	const core = String(version).trim().split("-")[0];
@@ -67,11 +78,14 @@ export function satisfiesVersion(range, version) {
 		const base = parseVersion(r.slice(1));
 		const actual = parseVersion(v);
 		if (actual[0] !== base[0]) return false;
-		if (actual[0] > base[0]) return true;
-		if (actual[0] < base[0]) return false;
-		if (actual[1] > base[1]) return true;
-		if (actual[1] < base[1]) return false;
-		return actual[2] >= base[2];
+		if (actual[0] > 0) {
+			return (
+				actual[1] > base[1] || (actual[1] === base[1] && actual[2] >= base[2])
+			);
+		}
+		if (actual[1] !== base[1]) return false;
+		if (base[1] > 0) return actual[2] >= base[2];
+		return actual[2] === base[2];
 	}
 	throw new Error(`unsupported range invariant for automatic proof: ${range}`);
 }
@@ -81,29 +95,72 @@ function lockfileVersionString(versionField) {
 	return String(versionField).split("(")[0];
 }
 
-export function readImporterResolvedVersions(repoRoot) {
+function readPnpmLockfile(repoRoot) {
 	const raw = readFileSync(join(repoRoot, "pnpm-lock.yaml"), "utf8");
-	const lock = parseAllDocuments(raw).at(-1);
-	if (!lock) {
+	const documents = parseAllDocuments(raw);
+	const malformed =
+		documents.length === 0 ||
+		documents.some((document) => document.errors.length > 0);
+	const lock = malformed ? null : documents.at(-1).toJS();
+	if (!lock || typeof lock !== "object" || Array.isArray(lock)) {
 		throw new Error(
 			"unparseable pnpm-lock.yaml — missing compatibility evidence",
 		);
 	}
+	return lock;
+}
+
+export function readImporterResolvedVersions(repoRoot) {
+	const lock = readPnpmLockfile(repoRoot);
+	const importer = lock.importers?.["."];
+	if (!importer || typeof importer !== "object" || Array.isArray(importer)) {
+		throw new Error(
+			"pnpm-lock.yaml has no importer . — missing compatibility evidence",
+		);
+	}
 	const out = {};
-	for (const section of ["dependencies", "devDependencies"]) {
-		const block = lock.getIn(["importers", ".", section]);
-		if (!block || typeof block !== "object") continue;
+	for (const section of [
+		"dependencies",
+		"devDependencies",
+		"optionalDependencies",
+	]) {
+		const block = importer[section];
+		if (!block || typeof block !== "object" || Array.isArray(block)) {
+			continue;
+		}
 		for (const [name, entry] of Object.entries(block)) {
 			const ver = lockfileVersionString(entry?.version);
 			if (ver) out[name] = ver;
 		}
 	}
+	if (Object.keys(out).length === 0) {
+		throw new Error(
+			"pnpm-lock.yaml has no resolved importer versions — missing compatibility evidence",
+		);
+	}
 	return out;
 }
 
+function assertRelevantImporterVersions(manifest, lockResolved) {
+	const declared = {
+		...(manifest.dependencies ?? {}),
+		...(manifest.optionalDependencies ?? {}),
+		...(manifest.devDependencies ?? {}),
+	};
+	const required = REQUIRED_IMPORTER_EVIDENCE.filter((name) =>
+		Object.hasOwn(declared, name),
+	);
+	const missing = required.filter((name) => !lockResolved[name]);
+	if (missing.length > 0) {
+		throw new Error(
+			`pnpm-lock.yaml is missing resolved importer versions for ${missing.join(", ")} — missing compatibility evidence`,
+		);
+	}
+}
+
 function concreteVersion(name, declared, lockResolved) {
-	if (declared && /^\d+\.\d+\.\d+$/.test(declared)) return declared;
 	if (lockResolved?.[name]) return lockResolved[name];
+	if (declared && /^\d+\.\d+\.\d+$/.test(declared)) return declared;
 	if (declared?.startsWith("^")) return declared.slice(1);
 	return declared;
 }
@@ -187,23 +244,24 @@ export function assertNoProhibitedManifestResolver(manifest) {
 	}
 }
 
-export function assertLockfileOverridesPeerSafe(repoRoot) {
-	const raw = readFileSync(join(repoRoot, "pnpm-lock.yaml"), "utf8");
-	const docs = parseAllDocuments(raw);
-	const lock = docs.at(-1);
-	if (!lock) {
-		throw new Error(
-			"unparseable pnpm-lock.yaml — missing compatibility evidence",
-		);
+function overridePackageName(selector) {
+	const target = String(selector).trim().split(">").at(-1).trim();
+	if (!target.startsWith("@")) {
+		const versionSeparator = target.indexOf("@");
+		return versionSeparator === -1 ? target : target.slice(0, versionSeparator);
 	}
-	const overrides = lock.get("overrides");
+	const slash = target.indexOf("/");
+	if (slash === -1) return target;
+	const versionSeparator = target.indexOf("@", slash + 1);
+	return versionSeparator === -1 ? target : target.slice(0, versionSeparator);
+}
+
+export function assertLockfileOverridesPeerSafe(repoRoot) {
+	const lock = readPnpmLockfile(repoRoot);
+	const overrides = lock.overrides;
 	if (overrides && typeof overrides === "object") {
 		for (const name of Object.keys(overrides)) {
-			if (
-				name === "astro" ||
-				name === "@astrojs/mdx" ||
-				name === "@astrojs/markdown-satteri"
-			) {
+			if (PARTICIPATING_OVERRIDE_PACKAGES.has(overridePackageName(name))) {
 				throw new Error(
 					`lockfile override participates in astro/mdx/satteri resolution: ${name}`,
 				);
@@ -212,22 +270,122 @@ export function assertLockfileOverridesPeerSafe(repoRoot) {
 	}
 }
 
+function readOptionalRepoFile(repoRoot, filename) {
+	const path = join(repoRoot, filename);
+	return existsSync(path) ? readFileSync(path, "utf8") : "";
+}
+
+function stripNpmrcComment(value) {
+	let output = "";
+	let quote = null;
+	let escaped = false;
+	for (const char of value) {
+		if (escaped) {
+			output += char;
+			escaped = false;
+			continue;
+		}
+		if (char === "\\") {
+			escaped = true;
+			continue;
+		}
+		if (quote) {
+			output += char;
+			if (char === quote) quote = null;
+			continue;
+		}
+		if (char === '"' || char === "'") {
+			quote = char;
+			output += char;
+			continue;
+		}
+		if (char === "#" || char === ";") break;
+		output += char;
+	}
+	if (escaped) output += "\\";
+	return output.trim();
+}
+
+function normalizeNpmrcToken(value) {
+	let token = stripNpmrcComment(value);
+	if (token.length >= 2) {
+		const quote = token[0];
+		if ((quote === '"' || quote === "'") && token.at(-1) === quote) {
+			token = token.slice(1, -1).trim();
+		}
+	}
+	return token;
+}
+
+function parseNpmrcSettings(text) {
+	const settings = new Map();
+	for (const line of text.split(/\r?\n/)) {
+		const trimmed = line.trim();
+		if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith(";")) {
+			continue;
+		}
+		const separator = line.indexOf("=");
+		const rawKey = separator === -1 ? line : line.slice(0, separator);
+		const rawValue = separator === -1 ? "true" : line.slice(separator + 1);
+		const key = normalizeNpmrcToken(rawKey).toLowerCase();
+		if (!key) continue;
+		settings.set(key, normalizeNpmrcToken(rawValue).toLowerCase());
+	}
+	return settings;
+}
+
+function parsePnpmWorkspace(text) {
+	if (!text.trim()) return {};
+	let documents = [];
+	try {
+		documents = parseAllDocuments(text);
+	} catch {
+		documents = [];
+	}
+	const malformed =
+		documents.length === 0 ||
+		documents.some((document) => document.errors.length > 0);
+	const value = malformed ? null : documents.at(-1).toJS();
+	if (malformed) {
+		throw new Error(
+			"unparseable pnpm-workspace.yaml — missing consumer enforcement evidence",
+		);
+	}
+	if (value === null) return {};
+	if (!value || typeof value !== "object" || Array.isArray(value)) {
+		throw new Error(
+			"unparseable pnpm-workspace.yaml — missing consumer enforcement evidence",
+		);
+	}
+	return value;
+}
+
 export function assertConsumerEnforcementNotWeakened({
 	npmrcText = "",
 	pnpmWorkspaceText = "",
 }) {
-	for (const pattern of PROHIBITED_NPMRC) {
-		if (pattern.test(npmrcText)) {
+	const npmrcSettings = parseNpmrcSettings(npmrcText);
+	for (const [name, prohibitedValue] of PROHIBITED_NPMRC_SETTINGS) {
+		if (npmrcSettings.get(name) === prohibitedValue) {
 			throw new Error(
-				`weakened peer enforcement in consumer .npmrc: ${pattern}`,
+				`weakened peer enforcement in consumer .npmrc: ${name}=${prohibitedValue}`,
 			);
 		}
 	}
-	for (const pattern of PROHIBITED_PNPM_WORKSPACE) {
-		if (pattern.test(pnpmWorkspaceText)) {
-			throw new Error(
-				`weakened peer enforcement in consumer pnpm-workspace.yaml: ${pattern}`,
-			);
+	const workspace = parsePnpmWorkspace(pnpmWorkspaceText);
+	if (Object.hasOwn(workspace, "peerDependencyRules")) {
+		throw new Error(
+			"weakened peer enforcement in consumer pnpm-workspace.yaml: peerDependencyRules",
+		);
+	}
+	const overrides = workspace.overrides;
+	if (overrides && typeof overrides === "object" && !Array.isArray(overrides)) {
+		for (const selector of Object.keys(overrides)) {
+			if (PARTICIPATING_OVERRIDE_PACKAGES.has(overridePackageName(selector))) {
+				throw new Error(
+					`weakened peer enforcement in consumer pnpm-workspace.yaml: override participates in astro/mdx/satteri resolution: ${selector}`,
+				);
+			}
 		}
 	}
 }
@@ -262,7 +420,11 @@ export function assertAdmittedRangePeerClean(manifest, lockResolved = null) {
 	}
 	if (/^\d+\.\d+\.\d+$/.test(mdxDecl)) {
 		const resolved = resolveThemeVersions(manifest, lockResolved);
-		const failures = evaluateMdxPeerSet(mdxDecl, resolved);
+		const resolvedMdx = resolved["@astrojs/mdx"];
+		if (!resolvedMdx) {
+			throw new Error("missing resolved @astrojs/mdx — compatibility evidence");
+		}
+		const failures = evaluateMdxPeerSet(resolvedMdx, resolved);
 		if (failures.length > 0) {
 			throw new Error(failures.join("; "));
 		}
@@ -293,13 +455,18 @@ export function auditPackedManifestCompatibility(
 		throw new Error("missing or unparseable packed manifest");
 	}
 	assertNoProhibitedManifestResolver(manifest);
-	assertFamilyAManifestPins(manifest);
 	assertAdmittedRangePeerClean(manifest, lockResolved);
+	assertFamilyAManifestPins(manifest);
 }
 
 export function auditRepositoryDependencyCompatibility(repoRoot) {
 	const manifest = readPackageManifest(repoRoot);
+	assertConsumerEnforcementNotWeakened({
+		npmrcText: readOptionalRepoFile(repoRoot, ".npmrc"),
+		pnpmWorkspaceText: readOptionalRepoFile(repoRoot, "pnpm-workspace.yaml"),
+	});
 	const lockResolved = readImporterResolvedVersions(repoRoot);
+	assertRelevantImporterVersions(manifest, lockResolved);
 	auditPackedManifestCompatibility(manifest, lockResolved);
 	assertLockfileOverridesPeerSafe(repoRoot);
 	return manifest;
