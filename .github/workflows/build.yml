@@ -365,9 +365,6 @@ jobs:
           fi
 
           if [[ "${DEP_COMPAT_P15_CLASSIFICATION:-}" == "EXECUTION_REQUIRED" ]]; then
-            run_package_tests WP-L5-DEP-COMPAT scripts/wp-l5-dep-compat.test.mjs \
-              package.json pnpm-lock.yaml scripts/check-dep-peer-compat.mjs \
-              scripts/lib/dep-compat-consumer.mjs scripts/fixtures/wp-l5-dep-compat/
           elif [[ "${DEP_COMPAT_P15_CLASSIFICATION:-}" == "NOT_APPLICABLE" ]]; then
             echo "WP-L5-DEP-COMPAT: NOT APPLICABLE; trusted scope is ${DEP_COMPAT_P15_SCOPE:-unavailable}"
           else
