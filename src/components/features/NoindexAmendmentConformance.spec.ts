@@ -127,14 +127,14 @@ test.describe("WP-L5-R12 noindex amendment (outcomes 3–6)", () => {
 		const pageHtmls = paginationDistPaths().map((rel) => readDist(rel) ?? "");
 		expect(pageHtmls.some((h) => h.includes(PUBLIC_CONTROL_SLUG))).toBe(true);
 		expect(pageHtmls.some((h) => h.includes(NOINDEX_SLUG))).toBe(true);
-
-		// Pagination surfaces must be live; eligibility is proven across the built set.
-		for (const rel of paginationDistPaths()) {
-			if (rel === "index.html") continue;
+		const numberedPages = numberedPaginationDistPaths();
+		expect(numberedPages.length, "numbered pages").toBeGreaterThan(0);
+		for (const rel of numberedPages) {
 			const pageNum = rel.match(/^(\d+)\//)?.[1];
 			const resp = await page.goto(`/${pageNum}/`);
 			expect(resp?.ok(), `page /${pageNum}/`).toBe(true);
 			expect((await page.content()).length).toBeGreaterThan(500);
+			await expectEligibleActualPostCard(page, `page /${pageNum}/`);
 		}
 	});
 
@@ -221,3 +221,55 @@ test.describe("WP-L5-R12 noindex amendment (outcomes 3–6)", () => {
 		expect(decoded).toContain(PUBLIC_CONTROL_SLUG);
 	});
 });
+
+function numberedPaginationDistPaths(): string[] {
+	return paginationDistPaths()
+		.filter((rel) => /^(\d+)\/index\.html$/.test(rel))
+		.sort((a, b) => Number.parseInt(a, 10) - Number.parseInt(b, 10));
+}
+
+const HIDDEN_FIXTURE_SLUGS = new Set([
+	"wp10-fixture-draft",
+	"wp10-fixture-unlisted",
+	DRAFT_NOINDEX_SLUG,
+	UNLISTED_NOINDEX_SLUG,
+	"wp-i4a-future-scheduled",
+]);
+
+function isEligibleActualPostCard(card: {
+	href: string;
+	text: string;
+}): boolean {
+	if (!card.text) return false;
+	let url: URL;
+	try {
+		url = new URL(card.href, "https://example.invalid");
+	} catch {
+		return false;
+	}
+	if (url.origin !== "https://example.invalid") return false;
+	const match = url.pathname.match(
+		/^\/(?:[a-z]{2,3}(?:-[a-z0-9]{2,8})*\/)?posts\/(.+?)\/?$/,
+	);
+	if (!match) return false;
+	const slug = match[1];
+	if (HIDDEN_FIXTURE_SLUGS.has(slug)) return false;
+	const rel = url.pathname.replace(/^\/+|\/+$/g, "");
+	return rel.length > 0 && existsSync(path.join(distRoot, rel, "index.html"));
+}
+
+async function expectEligibleActualPostCard(
+	page: import("@playwright/test").Page,
+	label: string,
+): Promise<void> {
+	const cards = await page.locator("a.post-card-title").evaluateAll((nodes) =>
+		nodes.map((node) => ({
+			href: node.getAttribute("href") ?? "",
+			text: (node.textContent ?? "").trim(),
+		})),
+	);
+	expect(
+		cards.filter(isEligibleActualPostCard).length,
+		`${label} eligible actual post card`,
+	).toBeGreaterThan(0);
+}

@@ -111,3 +111,7 @@ ffmpeg -v error -f lavfi -i "color=c=0x52646e:s=${width}x${height}" \
   -frames:v 1 -threads 1 -c:v libaom-av1 -cpu-used 6 -crf 34 \
   -pix_fmt yuv420p -map_metadata -1 "$output"
 ```
+
+## Bundled Fontsource faces
+
+Inter 5.3.2 (300–700 in 100 steps), Zen Maru Gothic 5.3.2 (300, 400, 500, 700) and JetBrains Mono 5.3.1 (400, 700) use normal Latin and Cyrillic WOFF2 files from exact npm dependencies. See NOTICE for copyright and SIL OFL 1.1. Retain these notices when distributing generated sites. The lockfile pins package integrity. No remote font provider is needed for these defaults.

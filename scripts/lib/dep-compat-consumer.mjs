@@ -82,6 +82,39 @@ export function assertMdxFixtureRendered(distRoot) {
 	}
 }
 
+export function finalizeConsumerBuildRecord(record) {
+	if (record.blocked) {
+		throw new Error("BLOCKED_CAPACITY");
+	}
+	if (record.status !== 0 || record.signal || record.error) {
+		const detail = [
+			record.signal ? `signal ${record.signal}` : null,
+			record.error,
+			record.status != null ? `exit ${record.status}` : null,
+		]
+			.filter(Boolean)
+			.join(", ");
+		const failure = new Error(
+			detail ? `consumer build failed (${detail})` : "consumer build failed",
+		);
+		failure.retryable = isRetryableConsumerBuildFailure(failure, record);
+		throw failure;
+	}
+	return record;
+}
+
+export function isRetryableConsumerBuildFailure(error, record) {
+	const parts = [
+		String(error?.message ?? error ?? ""),
+		record?.stderr ?? "",
+		record?.stdout ?? "",
+	];
+	return parts.some(
+		(text) =>
+			text.includes("CannotFetchFontFile") || text.includes("fetch failed"),
+	);
+}
+
 export function runConsumerBuildWithRetry(
 	siteRoot,
 	baseUrl = "/",
@@ -91,13 +124,14 @@ export function runConsumerBuildWithRetry(
 	let lastError;
 	for (let attempt = 1; attempt <= attempts; attempt += 1) {
 		try {
-			runConsumerBuild(siteRoot, baseUrl, packageManager);
-			return;
+			const record = runConsumerBuild(siteRoot, baseUrl, packageManager);
+			return finalizeConsumerBuildRecord(record);
 		} catch (error) {
+			if (error?.message === "BLOCKED_CAPACITY") {
+				throw error;
+			}
 			lastError = error;
-			const text = String(error);
-			const retryable =
-				text.includes("CannotFetchFontFile") || text.includes("fetch failed");
+			const retryable = error?.retryable === true;
 			if (!retryable || attempt === attempts) {
 				throw error;
 			}
