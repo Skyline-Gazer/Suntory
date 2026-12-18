@@ -1,0 +1,601 @@
+﻿2026-12-18T09:17:50.4336669Z Current runner version: '2.338.2'
+2026-12-18T09:17:50.4382147Z ##[group]Runner Image Provisioner
+2026-12-18T09:17:50.4382958Z Hosted Compute Agent
+2026-12-18T09:17:50.4383447Z Version: 20261207.648
+2026-12-18T09:17:50.4383949Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T09:17:50.4384637Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T09:17:50.4385248Z Worker ID: {bec1f48a-46ae-476e-aafa-6406ddf23d1b}
+2026-12-18T09:17:50.4386128Z Region: westus3
+2026-12-18T09:17:50.4386611Z Cloud: Azure
+2026-12-18T09:17:50.4387073Z ##[endgroup]
+2026-12-18T09:17:50.4388687Z ##[group]Operating System
+2026-12-18T09:17:50.4389253Z Ubuntu
+2026-12-18T09:17:50.4389749Z 26.04.1
+2026-12-18T09:17:50.4390183Z LTS
+2026-12-18T09:17:50.4390605Z ##[endgroup]
+2026-12-18T09:17:50.4391112Z ##[group]Runner Image
+2026-12-18T09:17:50.4391664Z Image: ubuntu-26.04
+2026-12-18T09:17:50.4392120Z Version: 20261214.36.1
+2026-12-18T09:17:50.4393266Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T09:17:50.4394596Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T09:17:50.4395471Z ##[endgroup]
+2026-12-18T09:17:50.4396667Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T09:17:50.4398433Z Contents: read
+2026-12-18T09:17:50.4399004Z Metadata: read
+2026-12-18T09:17:50.4399514Z ##[endgroup]
+2026-12-18T09:17:50.4401357Z Secret source: Actions
+2026-12-18T09:17:50.4402169Z Cache mode: write
+2026-12-18T09:17:50.4403085Z Prepare workflow directory
+2026-12-18T09:17:50.4614352Z Prepare all required actions
+2026-12-18T09:17:50.4656903Z Getting action download info
+2026-12-18T09:17:50.8885063Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-18T09:17:51.1038338Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-18T09:17:51.1359822Z Download action repository 'pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413' (SHA:ea17c68df8912ef543352723c149a84f56e3d413)
+2026-12-18T09:17:51.6282389Z Complete job name: Astro Check for Node.js 24
+2026-12-18T09:17:51.6823107Z ##[group]Run set -euo pipefail
+2026-12-18T09:17:51.6823527Z [36;1mset -euo pipefail[0m
+2026-12-18T09:17:51.6823851Z [36;1m[[ "$SCOPE_RESULT" == "success" ]][0m
+2026-12-18T09:17:51.6824202Z [36;1m[[ "$AUDIT_RESULT" == "success" ]][0m
+2026-12-18T09:17:51.6824572Z [36;1m[[ "$SCOPE" =~ ^(docs|routine|qualifying)$ ]][0m
+2026-12-18T09:17:51.6824948Z [36;1mecho "scope=$SCOPE audit=$AUDIT_RESULT"[0m
+2026-12-18T09:17:51.6857133Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T09:17:51.6857606Z env:
+2026-12-18T09:17:51.6857855Z   SCOPE_RESULT: success
+2026-12-18T09:17:51.6858124Z   AUDIT_RESULT: success
+2026-12-18T09:17:51.6858390Z   SCOPE: qualifying
+2026-12-18T09:17:51.6858652Z ##[endgroup]
+2026-12-18T09:17:51.6954395Z scope=qualifying audit=success
+2026-12-18T09:17:51.7109556Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-18T09:17:51.7110008Z with:
+2026-12-18T09:17:51.7110246Z   node-version: 24
+2026-12-18T09:17:51.7110503Z   check-latest: false
+2026-12-18T09:17:51.7112504Z   token: ***
+2026-12-18T09:17:51.7112760Z   package-manager-cache: true
+2026-12-18T09:17:51.7113055Z ##[endgroup]
+2026-12-18T09:17:51.7951370Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2026-12-18T09:17:51.8630874Z ##[group]Environment details
+2026-12-18T09:17:52.1317194Z node: v24.24.0
+2026-12-18T09:17:52.1317846Z npm: 11.21.3
+2026-12-18T09:17:52.1318395Z yarn: 1.22.22
+2026-12-18T09:17:52.1320027Z ##[endgroup]
+2026-12-18T09:17:52.1611989Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-18T09:17:52.1612942Z with:
+2026-12-18T09:17:52.1613507Z   ref: f8e6e74ad73357c1a70f34e73ba0ab97ee3be1a6
+2026-12-18T09:17:52.1614240Z   fetch-depth: 1
+2026-12-18T09:17:52.1614796Z   persist-credentials: false
+2026-12-18T09:17:52.1615451Z   repository: Skyline-Gazer/Suntory
+2026-12-18T09:17:52.1621080Z   token: ***
+2026-12-18T09:17:52.1621587Z   ssh-strict: true
+2026-12-18T09:17:52.1622118Z   ssh-user: git
+2026-12-18T09:17:52.1622630Z   clean: true
+2026-12-18T09:17:52.1623176Z   sparse-checkout-cone-mode: true
+2026-12-18T09:17:52.1623820Z   fetch-tags: false
+2026-12-18T09:17:52.1624366Z   show-progress: true
+2026-12-18T09:17:52.1624902Z   lfs: false
+2026-12-18T09:17:52.1625396Z   submodules: false
+2026-12-18T09:17:52.1626057Z   set-safe-directory: true
+2026-12-18T09:17:52.1626689Z   allow-unsafe-pr-checkout: false
+2026-12-18T09:17:52.1627323Z ##[endgroup]
+2026-12-18T09:17:52.2207886Z Syncing repository: Skyline-Gazer/Suntory
+2026-12-18T09:17:52.2209820Z ##[group]Getting Git version info
+2026-12-18T09:17:52.2211195Z Working directory is '/home/runner/work/Suntory/Suntory'
+2026-12-18T09:17:52.2232453Z [command]/usr/bin/git version
+2026-12-18T09:17:52.2269821Z git version 2.56.1
+2026-12-18T09:17:52.2282314Z ##[endgroup]
+2026-12-18T09:17:52.2290975Z Temporarily overriding HOME='/home/runner/work/_temp/e8dc268c-8cc1-4172-ae15-616e3c8e58e2' before making global git config changes
+2026-12-18T09:17:52.2294193Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T09:17:52.2296846Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Suntory/Suntory
+2026-12-18T09:17:52.2367412Z Deleting the contents of '/home/runner/work/Suntory/Suntory'
+2026-12-18T09:17:52.2369664Z ##[group]Determining repository object format
+2026-12-18T09:17:52.2371371Z ##[endgroup]
+2026-12-18T09:17:52.2372724Z ##[group]Initializing the repository
+2026-12-18T09:17:52.2374180Z [command]/usr/bin/git init /home/runner/work/Suntory/Suntory
+2026-12-18T09:17:52.2492086Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T09:17:52.2494194Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T09:17:52.2496379Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T09:17:52.2497805Z hint: call:
+2026-12-18T09:17:52.2498555Z hint:
+2026-12-18T09:17:52.2499586Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T09:17:52.2500713Z hint:
+2026-12-18T09:17:52.2501861Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T09:17:52.2503811Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T09:17:52.2505178Z hint:
+2026-12-18T09:17:52.2506050Z hint: 	git branch -m <name>
+2026-12-18T09:17:52.2506918Z hint:
+2026-12-18T09:17:52.2508346Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T09:17:52.2510399Z Initialized empty Git repository in /home/runner/work/Suntory/Suntory/.git/
+2026-12-18T09:17:52.2512956Z [command]/usr/bin/git remote add origin https://github.com/Skyline-Gazer/Suntory
+2026-12-18T09:17:52.2566440Z ##[endgroup]
+2026-12-18T09:17:52.2567798Z ##[group]Disabling automatic garbage collection
+2026-12-18T09:17:52.2570153Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T09:17:52.2613848Z ##[endgroup]
+2026-12-18T09:17:52.2615107Z ##[group]Setting up auth
+2026-12-18T09:17:52.2615891Z Removing SSH command configuration
+2026-12-18T09:17:52.2617381Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T09:17:52.2646949Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T09:17:52.3024970Z Removing HTTP extra header
+2026-12-18T09:17:52.3030372Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T09:17:52.3060580Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T09:17:52.3265774Z Removing includeIf entries pointing to credentials config files
+2026-12-18T09:17:52.3269376Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T09:17:52.3295861Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T09:17:52.3503983Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-758374ec-e1eb-41ca-9e96-483f586f425f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T09:17:52.3534919Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Suntory/Suntory/.git.path /home/runner/work/_temp/git-credentials-758374ec-e1eb-41ca-9e96-483f586f425f.config
+2026-12-18T09:17:52.3561307Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-758374ec-e1eb-41ca-9e96-483f586f425f.config
+2026-12-18T09:17:52.3590291Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-758374ec-e1eb-41ca-9e96-483f586f425f.config
+2026-12-18T09:17:52.3616490Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-758374ec-e1eb-41ca-9e96-483f586f425f.config
+2026-12-18T09:17:52.3640478Z ##[endgroup]
+2026-12-18T09:17:52.3641390Z ##[group]Fetching the repository
+2026-12-18T09:17:52.3645097Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin f8e6e74ad73357c1a70f34e73ba0ab97ee3be1a6
+2026-12-18T09:17:53.2532289Z From https://github.com/Skyline-Gazer/Suntory
+2026-12-18T09:17:53.2534526Z  * branch            f8e6e74ad73357c1a70f34e73ba0ab97ee3be1a6 -> FETCH_HEAD
+2026-12-18T09:17:53.2542199Z [command]/usr/bin/git rev-parse --verify --quiet f8e6e74ad73357c1a70f34e73ba0ab97ee3be1a6^{object}
+2026-12-18T09:17:53.2567685Z f8e6e74ad73357c1a70f34e73ba0ab97ee3be1a6
+2026-12-18T09:17:53.2571394Z ##[endgroup]
+2026-12-18T09:17:53.2572383Z ##[group]Determining the checkout info
+2026-12-18T09:17:53.2573461Z ##[endgroup]
+2026-12-18T09:17:53.2575547Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T09:17:53.2629375Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T09:17:53.2659504Z ##[group]Checking out the ref
+2026-12-18T09:17:53.2662679Z [command]/usr/bin/git checkout --progress --force f8e6e74ad73357c1a70f34e73ba0ab97ee3be1a6
+2026-12-18T09:17:53.3091381Z Note: switching to 'f8e6e74ad73357c1a70f34e73ba0ab97ee3be1a6'.
+2026-12-18T09:17:53.3092210Z 
+2026-12-18T09:17:53.3093008Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-18T09:17:53.3094691Z changes and commit them, and you can discard any commits you make in this
+2026-12-18T09:17:53.3096412Z state without impacting any branches by switching back to a branch.
+2026-12-18T09:17:53.3097287Z 
+2026-12-18T09:17:53.3097994Z If you want to create a new branch to retain commits you create, you may
+2026-12-18T09:17:53.3099513Z do so (now or later) by using -c with the switch command. Example:
+2026-12-18T09:17:53.3100068Z 
+2026-12-18T09:17:53.3100342Z   git switch -c <new-branch-name>
+2026-12-18T09:17:53.3100728Z 
+2026-12-18T09:17:53.3100983Z Or undo this operation with:
+2026-12-18T09:17:53.3101445Z 
+2026-12-18T09:17:53.3101743Z   git switch -
+2026-12-18T09:17:53.3102104Z 
+2026-12-18T09:17:53.3102681Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-18T09:17:53.3103353Z 
+2026-12-18T09:17:53.3104364Z HEAD is now at f8e6e74 Merge c3823960f381f29bdc0872d8e7395d9d0e66e93a into b6eec48002f4f186b0afa840c81d1a737a90c020
+2026-12-18T09:17:53.3107033Z ##[endgroup]
+2026-12-18T09:17:53.3145779Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T09:17:53.3170028Z f8e6e74ad73357c1a70f34e73ba0ab97ee3be1a6
+2026-12-18T09:17:53.3178291Z ##[group]Removing auth
+2026-12-18T09:17:53.3179318Z Removing SSH command configuration
+2026-12-18T09:17:53.3181198Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T09:17:53.3212002Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T09:17:53.3435843Z Removing HTTP extra header
+2026-12-18T09:17:53.3437927Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T09:17:53.3466405Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T09:17:53.3688689Z Removing includeIf entries pointing to credentials config files
+2026-12-18T09:17:53.3690958Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T09:17:53.3718195Z includeif.gitdir:/home/runner/work/Suntory/Suntory/.git.path
+2026-12-18T09:17:53.3720231Z includeif.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path
+2026-12-18T09:17:53.3721811Z includeif.gitdir:/github/workspace/.git.path
+2026-12-18T09:17:53.3723366Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T09:17:53.3729059Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Suntory/Suntory/.git.path
+2026-12-18T09:17:53.3759865Z /home/runner/work/_temp/git-credentials-758374ec-e1eb-41ca-9e96-483f586f425f.config
+2026-12-18T09:17:53.3770924Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Suntory/Suntory/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-758374ec\-e1eb\-41ca\-9e96\-483f586f425f\.config
+2026-12-18T09:17:53.3807208Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path
+2026-12-18T09:17:53.3830529Z /home/runner/work/_temp/git-credentials-758374ec-e1eb-41ca-9e96-483f586f425f.config
+2026-12-18T09:17:53.3839700Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-758374ec\-e1eb\-41ca\-9e96\-483f586f425f\.config
+2026-12-18T09:17:53.3874175Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-18T09:17:53.3908032Z /github/runner_temp/git-credentials-758374ec-e1eb-41ca-9e96-483f586f425f.config
+2026-12-18T09:17:53.3914175Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-758374ec\-e1eb\-41ca\-9e96\-483f586f425f\.config
+2026-12-18T09:17:53.3948774Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T09:17:53.3972792Z /github/runner_temp/git-credentials-758374ec-e1eb-41ca-9e96-483f586f425f.config
+2026-12-18T09:17:53.3980165Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-758374ec\-e1eb\-41ca\-9e96\-483f586f425f\.config
+2026-12-18T09:17:53.4015237Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T09:17:53.4251685Z Removing credentials config '/home/runner/work/_temp/git-credentials-758374ec-e1eb-41ca-9e96-483f586f425f.config'
+2026-12-18T09:17:53.4258553Z ##[endgroup]
+2026-12-18T09:17:53.4379384Z ##[group]Run set -euo pipefail
+2026-12-18T09:17:53.4380001Z [36;1mset -euo pipefail[0m
+2026-12-18T09:17:53.4380615Z [36;1m[[ "$EXPECTED_TARGET" =~ ^[0-9a-f]{40}$ ]][0m
+2026-12-18T09:17:53.4381394Z [36;1m[[ "$(git rev-parse HEAD)" == "$EXPECTED_TARGET" ]][0m
+2026-12-18T09:17:53.4382223Z [36;1mgit log -1 --format='commit=%H parents=%P tree=%T'[0m
+2026-12-18T09:17:53.4417524Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T09:17:53.4418245Z env:
+2026-12-18T09:17:53.4418829Z   EXPECTED_TARGET: f8e6e74ad73357c1a70f34e73ba0ab97ee3be1a6
+2026-12-18T09:17:53.4419682Z ##[endgroup]
+2026-12-18T09:17:53.4506294Z commit=f8e6e74ad73357c1a70f34e73ba0ab97ee3be1a6 parents= tree=07bfa020e585cd38e7d05002a8e9f17fe4a4e084
+2026-12-18T09:17:53.4594556Z ##[group]Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+2026-12-18T09:17:53.4595346Z with:
+2026-12-18T09:17:53.4595790Z   run_install: false
+2026-12-18T09:17:53.4596439Z   dest: ~/setup-pnpm
+2026-12-18T09:17:53.4596911Z   cache: false
+2026-12-18T09:17:53.4597417Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-18T09:17:53.4598051Z   package_json_file: package.json
+2026-12-18T09:17:53.4598615Z   standalone: false
+2026-12-18T09:17:53.4599086Z ##[endgroup]
+2026-12-18T09:17:53.5573860Z ##[group]Running self-installer...
+2026-12-18T09:17:55.9770108Z 
+2026-12-18T09:17:55.9771047Z added 2 packages, and audited 3 packages in 2s
+2026-12-18T09:17:55.9789196Z 
+2026-12-18T09:17:55.9791784Z found 0 vulnerabilities
+2026-12-18T09:17:56.0214794Z Checking for updates...
+2026-12-18T09:17:56.1817255Z Switching pnpm from v12.3.4 to v12.23.0...
+2026-12-18T09:17:57.1449190Z Downloading @pnpm/exe.linux-x64@12.23.0: 0.00 B/27.57 MB
+2026-12-18T09:17:57.4457028Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-18T09:17:57.4460493Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-18T09:17:57.4461119Z   Virtual store is at:             node_modules/.bin/global/v11/8f8-18f24e77a5c05f8f-0/node_modules/.pnpm
+2026-12-18T09:17:57.4497730Z .../global/v11/8f8-18f24e77a5c05f8f-0    | Progress: resolved 2, reused 0, downloaded 2, added 2, done
+2026-12-18T09:17:57.8179725Z Successfully updated pnpm to v12.23.0
+2026-12-18T09:17:57.8238340Z ##[endgroup]
+2026-12-18T09:17:57.8239038Z Installation Completed!
+2026-12-18T09:17:57.8359703Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-18T09:17:57.8359980Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-18T09:17:57.8393197Z shell: /usr/bin/bash -e {0}
+2026-12-18T09:17:57.8393365Z env:
+2026-12-18T09:17:57.8393544Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T09:17:57.8393734Z ##[endgroup]
+2026-12-18T09:17:57.9065438Z ? Verifying lockfile against supply-chain policies (0/991 entries)...
+2026-12-18T09:17:58.0478647Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-18T09:17:58.0496676Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-18T09:17:58.0497217Z   Virtual store is at:             node_modules/.pnpm
+2026-12-18T09:17:58.0720877Z Downloading @rolldown/binding-linux-x64-gnu@1.2.19: 0.00 B/8.83 MB
+2026-12-18T09:17:58.1050158Z Downloading @pagefind/linux-x64@1.6.0: 0.00 B/7.54 MB
+2026-12-18T09:17:58.2358003Z Downloading @img/sharp-libvips-linux-x64@1.3.5: 0.00 B/8.32 MB
+2026-12-18T09:17:58.3098191Z Downloading @img/sharp-libvips-linux-x64@1.3.4: 0.00 B/8.21 MB
+2026-12-18T09:17:58.3452420Z Downloading @rolldown/binding-linux-x64-gnu@1.3.4: 0.00 B/9.44 MB
+2026-12-18T09:17:58.3813912Z Downloading @mermanjs/web@0.11.0: 0.00 B/7.21 MB
+2026-12-18T09:17:58.4628650Z Downloading @fontsource/zen-maru-gothic@5.3.2: 0.00 B/38.77 MB
+2026-12-18T09:17:58.8770256Z Downloading @mermanjs/node-linux-x64-gnu@0.11.0: 0.00 B/17.24 MB
+2026-12-18T09:17:58.8987173Z Downloading simple-icons@16.28.0: 0.00 B/6.49 MB
+2026-12-18T09:17:58.9106737Z Downloading @biomejs/cli-linux-x64@2.6.9: 0.00 B/35.53 MB
+2026-12-18T09:17:58.9799993Z Downloading @cloudflare/workerd-linux-64@1.20261129.1: 0.00 B/51.52 MB
+2026-12-18T09:17:59.0687587Z Downloading @cloudflare/workerd-linux-64@1.20261123.1: 0.00 B/50.50 MB
+2026-12-18T09:17:59.9324694Z ✓ Lockfile passes supply-chain policies (991/991 entries in 2s)
+2026-12-18T09:17:59.9336640Z Lockfile is up to date, resolution step is skipped
+2026-12-18T09:18:00.9489104Z Progress: resolved 789, reused 0, downloaded 491, added 478
+2026-12-18T09:18:01.6712822Z Packages: +789
+2026-12-18T09:18:01.6713197Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-18T09:18:01.7175547Z Progress: resolved 789, reused 0, downloaded 789, added 789, done
+2026-12-18T09:18:01.7239453Z .../node_modules/workerd postinstall$ node install.js
+2026-12-18T09:18:01.7240272Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2026-12-18T09:18:01.7240697Z .../node_modules/workerd postinstall$ node install.js
+2026-12-18T09:18:02.9755303Z .../node_modules/workerd postinstall: Done
+2026-12-18T09:18:03.8681770Z .../node_modules/workerd postinstall: Done
+2026-12-18T09:18:03.9828155Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2026-12-18T09:18:04.1060579Z 
+2026-12-18T09:18:04.1061245Z dependencies:
+2026-12-18T09:18:04.1061566Z + @astrojs/markdown-remark 7.3.10
+2026-12-18T09:18:04.1061868Z + @astrojs/markdown-satteri 0.4.10
+2026-12-18T09:18:04.1062163Z + @astrojs/mdx 8.1.6
+2026-12-18T09:18:04.1062308Z + @astrojs/rss 4.0.20
+2026-12-18T09:18:04.1062449Z + @astrojs/sitemap 3.7.7
+2026-12-18T09:18:04.1062601Z + @astrojs/starlight 0.41.7
+2026-12-18T09:18:04.1062809Z + @expressive-code/plugin-collapsible-sections 0.44.4
+2026-12-18T09:18:04.1063090Z + @expressive-code/plugin-line-numbers 0.44.4
+2026-12-18T09:18:04.1063269Z + @fancyapps/ui 6.1.15
+2026-12-18T09:18:04.1063437Z + @fontsource-variable/noto-sans-sc 5.3.1
+2026-12-18T09:18:04.1063611Z + @fontsource/inter 5.3.2
+2026-12-18T09:18:04.1063774Z + @fontsource/jetbrains-mono 5.3.1
+2026-12-18T09:18:04.1063947Z + @fontsource/zen-maru-gothic 5.3.2
+2026-12-18T09:18:04.1064119Z + @iconify-json/fa7-brands 1.2.4
+2026-12-18T09:18:04.1064288Z + @iconify-json/fa7-regular 1.2.3
+2026-12-18T09:18:04.1064455Z + @iconify-json/fa7-solid 1.2.5
+2026-12-18T09:18:04.1064629Z + @iconify-json/material-symbols 1.2.101
+2026-12-18T09:18:04.1064793Z + @iconify-json/mdi 1.2.3
+2026-12-18T09:18:04.1065279Z + @iconify-json/mingcute 1.2.10
+2026-12-18T09:18:04.1065448Z + @iconify-json/simple-icons 1.2.105
+2026-12-18T09:18:04.1065621Z + @iconify-json/svg-spinners 1.2.4
+2026-12-18T09:18:04.1065778Z + @iconify/svelte 5.2.4
+2026-12-18T09:18:04.1066058Z + @iconify/types 2.0.0
+2026-12-18T09:18:04.1066289Z + @mermanjs/node 0.11.0
+2026-12-18T09:18:04.1066425Z + @mermanjs/web 0.11.0
+2026-12-18T09:18:04.1066576Z + @tailwindcss/typography 0.5.20
+2026-12-18T09:18:04.1066730Z + @tailwindcss/vite 4.3.5
+2026-12-18T09:18:04.1066889Z + astro-expressive-code 0.44.4
+2026-12-18T09:18:04.1067039Z + astro-icon 1.2.0
+2026-12-18T09:18:04.1067167Z + ci-info 4.5.0
+2026-12-18T09:18:04.1067286Z + dayjs 1.11.23
+2026-12-18T09:18:04.1067414Z + ec-lang-logo 1.0.5
+2026-12-18T09:18:04.1067570Z + expressive-code-collapsible 0.1.0
+2026-12-18T09:18:04.1067756Z + expressive-code-language-badge 1.1.0
+2026-12-18T09:18:04.1067919Z + github-slugger 2.0.0
+2026-12-18T09:18:04.1068051Z + gray-matter 4.0.3
+2026-12-18T09:18:04.1068192Z + hast-util-from-html 2.1.0
+2026-12-18T09:18:04.1068346Z + hastscript 9.0.3
+2026-12-18T09:18:04.1068468Z + katex 0.19.1
+2026-12-18T09:18:04.1068600Z + mdast-util-to-string 4.0.0
+2026-12-18T09:18:04.1068744Z + pagefind 1.6.0
+2026-12-18T09:18:04.1068867Z + pako 3.0.3
+2026-12-18T09:18:04.1068984Z + qrcode 1.5.4
+2026-12-18T09:18:04.1069109Z + reading-time 1.5.0
+2026-12-18T09:18:04.1069261Z + rehype-autolink-headings 7.1.0
+2026-12-18T09:18:04.1069415Z + rehype-callouts 2.2.0
+2026-12-18T09:18:04.1069555Z + rehype-code-group 2.0.1
+2026-12-18T09:18:04.1069700Z + rehype-components 0.3.0
+2026-12-18T09:18:04.1069839Z + rehype-katex 7.0.1
+2026-12-18T09:18:04.1069974Z + rehype-slug 6.0.0
+2026-12-18T09:18:04.1070148Z + remark-admonition-to-blockquote-callout 1.0.1
+2026-12-18T09:18:04.1070333Z + remark-directive 4.0.0
+2026-12-18T09:18:04.1070469Z + remark-math 6.0.0
+2026-12-18T09:18:04.1070599Z + remark-sectionize 2.1.0
+2026-12-18T09:18:04.1070737Z + sanitize-html 2.18.2
+2026-12-18T09:18:04.1070863Z + stylus 0.64.0
+2026-12-18T09:18:04.1070996Z + tailwindcss 4.3.5
+2026-12-18T09:18:04.1071123Z + takumi-js 2.22.1
+2026-12-18T09:18:04.1071253Z + unist-util-visit 5.2.0
+2026-12-18T09:18:04.1071382Z + yaml 2.9.1
+2026-12-18T09:18:04.1071452Z 
+2026-12-18T09:18:04.1071504Z devDependencies:
+2026-12-18T09:18:04.1071632Z + @astrojs/check 0.9.12
+2026-12-18T09:18:04.1071960Z + @astrojs/cloudflare 14.4.10
+2026-12-18T09:18:04.1072175Z + @astrojs/svelte 9.1.6
+2026-12-18T09:18:04.1072343Z + @astrojs/ts-plugin 1.11.0
+2026-12-18T09:18:04.1072488Z + @biomejs/biome 2.6.9
+2026-12-18T09:18:04.1072628Z + @napi-rs/wasm-runtime 1.2.7
+2026-12-18T09:18:04.1072782Z + @playwright/test 1.65.2
+2026-12-18T09:18:04.1072920Z + @types/hast 3.0.5
+2026-12-18T09:18:04.1073046Z + @types/mdast 4.0.4
+2026-12-18T09:18:04.1073179Z + @types/qrcode 1.5.6
+2026-12-18T09:18:04.1073319Z + @types/sanitize-html 2.16.2
+2026-12-18T09:18:04.1073459Z + astro 7.4.14
+2026-12-18T09:18:04.1073581Z + esbuild 0.28.2
+2026-12-18T09:18:04.1073701Z + glob 13.0.7
+2026-12-18T09:18:04.1073824Z + pinyin-pro 3.29.5
+2026-12-18T09:18:04.1073961Z + postcss-import 16.2.0
+2026-12-18T09:18:04.1074100Z + postcss-nesting 14.0.3
+2026-12-18T09:18:04.1074269Z + satteri 0.11.7
+2026-12-18T09:18:04.1074388Z + sharp 0.35.6
+2026-12-18T09:18:04.1074515Z + subset-font 2.9.0
+2026-12-18T09:18:04.1074638Z + svelte 5.59.1
+2026-12-18T09:18:04.1074760Z + tsx 4.23.15
+2026-12-18T09:18:04.1074880Z + typescript 6.0.3
+2026-12-18T09:18:04.1075004Z + wrangler 4.170.0
+2026-12-18T09:18:04.1075076Z 
+2026-12-18T09:18:04.1788394Z Done in 6.3s using pnpm v12.23.0
+2026-12-18T09:18:04.2202009Z ##[group]Run node --import tsx --test scripts/plantuml-source.test.mjs scripts/local-fonts.test.mjs
+2026-12-18T09:18:04.2202412Z [36;1mnode --import tsx --test scripts/plantuml-source.test.mjs scripts/local-fonts.test.mjs[0m
+2026-12-18T09:18:04.2232570Z shell: /usr/bin/bash -e {0}
+2026-12-18T09:18:04.2232714Z env:
+2026-12-18T09:18:04.2232861Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T09:18:04.2233038Z ##[endgroup]
+2026-12-18T09:18:04.3894758Z ✔ Inter uses only supported local faces (4.682989ms)
+2026-12-18T09:18:04.3898363Z ✔ JetBrains Mono uses only supported local faces (1.50499ms)
+2026-12-18T09:18:04.3913199Z ✔ Zen Maru Gothic uses only supported local faces (1.792388ms)
+2026-12-18T09:18:04.4164868Z ✔ F-40 default config is disabled with empty server (0.508077ms)
+2026-12-18T09:18:04.4167964Z ✔ F-40 disabled mode leaves plantuml fenced code blocks untouched (0.582407ms)
+2026-12-18T09:18:04.4168925Z ✔ F-40 rejects any remote PlantUML service URL with PLANTUML_EXTERNAL_SERVICE_FORBIDDEN (0.366996ms)
+2026-12-18T09:18:04.4169722Z ✔ external renderer configuration is rejected without echoing endpoint data (0.320608ms)
+2026-12-18T09:18:04.4170510Z ✔ F-40 enabled without local renderer fails closed with PLANTUML_LOCAL_RENDERER_UNAVAILABLE (0.123074ms)
+2026-12-18T09:18:04.4171351Z ✔ F-40 rehypePlantuml stays no-op when disabled and fails closed on plantuml-container nodes (0.43681ms)
+2026-12-18T09:18:04.4171888Z ℹ tests 9
+2026-12-18T09:18:04.4172134Z ℹ suites 0
+2026-12-18T09:18:04.4172372Z ℹ pass 9
+2026-12-18T09:18:04.4172610Z ℹ fail 0
+2026-12-18T09:18:04.4172827Z ℹ cancelled 0
+2026-12-18T09:18:04.4173091Z ℹ skipped 0
+2026-12-18T09:18:04.4173316Z ℹ todo 0
+2026-12-18T09:18:04.4173597Z ℹ duration_ms 154.412087
+2026-12-18T09:18:04.4296137Z ##[group]Run node --import tsx --test scripts/quarantine-safety.test.mjs scripts/config-schema.test.mjs scripts/attachment-containment.test.mjs
+2026-12-18T09:18:04.4297140Z [36;1mnode --import tsx --test scripts/quarantine-safety.test.mjs scripts/config-schema.test.mjs scripts/attachment-containment.test.mjs[0m
+2026-12-18T09:18:04.4341590Z shell: /usr/bin/bash -e {0}
+2026-12-18T09:18:04.4341837Z env:
+2026-12-18T09:18:04.4342082Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T09:18:04.4342376Z ##[endgroup]
+2026-12-18T09:18:04.7662137Z ✔ localized bundles sharing an id and filename plan to locale-qualified destinations (3.784773ms)
+2026-12-18T09:18:04.7666204Z ✔ protected (draft/legacy/legacy) bundles plan 0 bytes (0.432604ms)
+2026-12-18T09:18:04.7667006Z ✔ same-locale destination collisions fail closed naming both sources (1.246436ms)
+2026-12-18T09:18:04.7667663Z ✔ case-only destination collisions fail closed (case-insensitive filesystems) (0.849305ms)
+2026-12-18T09:18:04.7668650Z ✔ lexical `../` traversal in a filename fails closed (0.304943ms)
+2026-12-18T09:18:04.7669088Z ✔ absolute attachment paths fail closed (0.064586ms)
+2026-12-18T09:18:04.7669485Z ✔ percent-encoded escapes fail closed (0.071957ms)
+2026-12-18T09:18:04.7669858Z ✔ symlinks pointing outside the content root fail closed (0.767042ms)
+2026-12-18T09:18:04.7670173Z ✔ contained symlinks inside the content root plan cleanly (0.79996ms)
+2026-12-18T09:18:04.7670461Z ✔ symlinked bundle directory roots fail closed (0.596779ms)
+2026-12-18T09:18:04.7670771Z ✔ missing attachment files fail closed (dangling reference) (0.554095ms)
+2026-12-18T09:18:04.7671109Z ✔ empty bundle directories plan zero files (vacuous-case guard) (0.464351ms)
+2026-12-18T09:18:04.7671390Z ✔ plan is deterministic across runs (0.941021ms)
+2026-12-18T09:18:04.7671715Z ✔ nested bundle subdirectories are enumerated with relative paths preserved (1.659139ms)
+2026-12-18T09:18:04.7672075Z ✔ nested markdown at any depth is never planned as an attachment (0.605ms)
+2026-12-18T09:18:04.7672408Z ✔ file-versus-directory destination collisions fail closed (1.262228ms)
+2026-12-18T09:18:04.7672777Z ✔ NFC-equivalent destination names collide (normalization-insensitive FS) (1.159396ms)
+2026-12-18T09:18:04.7673142Z ✔ published attachments land under the ROUTE slug, not the feed id (5.713273ms)
+2026-12-18T09:18:04.7673496Z ✔ noindex/unlisted bundles publish attachments (direct-URL contract) (1.859297ms)
+2026-12-18T09:18:04.7673776Z ✔ draft/legacy bundles copy 0 bytes (1.609906ms)
+2026-12-18T09:18:04.7674072Z ✔ inline YAML comments on protected flags do not leak attachments (1.310621ms)
+2026-12-18T09:18:04.7674418Z ✔ draft and legacy fields fail closed regardless of scalar spelling (3.752845ms)
+2026-12-18T09:18:04.7674750Z ✔ localized attachments follow their respective page paths (2.538277ms)
+2026-12-18T09:18:04.7675073Z ✔ attachment never overwrites generated output (index.html) (1.622866ms)
+2026-12-18T09:18:04.7675423Z ✔ public symlink to a protected bundle fails closed naming both paths (0.876314ms)
+2026-12-18T09:18:04.7696545Z ✔ public parent of a protected bundle fails closed naming both bundles (0.688194ms)
+2026-12-18T09:18:04.7697493Z ✔ public nested bundle owns its attachments even with a custom slug (0.722125ms)
+2026-12-18T09:18:04.7698471Z ✔ attachment visibility follows YAML mappings and fails closed on invalid values (12.864466ms)
+2026-12-18T09:18:04.7726755Z ✔ Astro resolves a merged draft even when the config YAML parser misses it (1.464069ms)
+2026-12-18T09:18:04.7727641Z ✔ only supported bundle indexes publish to the resolved route slug (2.402917ms)
+2026-12-18T09:18:04.7744289Z ✔ two locales with the same slug publish distinct locale-qualified routes (2.167997ms)
+2026-12-18T09:18:05.5262580Z ✔ deprecated root-level aliases migrate with a warning instead of aborting setup (3.725945ms)
+2026-12-18T09:18:05.5268220Z ✔ explicit canonical values take precedence over legacy aliases (0.327418ms)
+2026-12-18T09:18:05.5269251Z ✔ alias migration never masks an invalid non-mapping parent (archive: false) (0.866109ms)
+2026-12-18T09:18:05.5270019Z ✔ alias migration never masks an invalid non-mapping parent (feeds: 3) (0.247579ms)
+2026-12-18T09:18:05.5270790Z ✔ parser error text never leaks document values into diagnostics (0.129543ms)
+2026-12-18T09:18:05.5271293Z ✔ unknown non-deprecated keys still fail closed (0.233788ms)
+2026-12-18T09:18:05.5271847Z ✔ empty consumer content warns and skips only unavailable optional pages (767.059448ms)
+2026-12-18T09:18:05.5272449Z ✔ removed devPrivatePreview warns without changing effective config (0.477491ms)
+2026-12-18T09:18:05.5273105Z ✔ post schema rejects resolved legacy keys before dropping or publishing content (50.589378ms)
+2026-12-18T09:18:05.7550098Z ✔ walk() skips directory symlinks pointing outside the posts root (279.556184ms)
+2026-12-18T09:18:05.7550721Z ✔ walk() skips file symlinks whose target escapes the posts root (176.982016ms)
+2026-12-18T09:18:05.7551327Z ✔ quarantineFile() refuses to move a path that escapes the posts root (189.095465ms)
+2026-12-18T09:18:05.7560760Z ✔ quarantine refuses to overwrite existing quarantine copies (evidence preservation) (200.632001ms)
+2026-12-18T09:18:05.7563103Z ✔ malformed frontmatter post is quarantined, not silently skipped (200.012173ms)
+2026-12-18T09:18:05.7589378Z ✔ in-root legacy password post is quarantined cleanly (fail-closed diagnostics) (147.941672ms)
+2026-12-18T09:18:05.7673114Z ℹ tests 46
+2026-12-18T09:18:05.7673362Z ℹ suites 0
+2026-12-18T09:18:05.7673569Z ℹ pass 46
+2026-12-18T09:18:05.7673751Z ℹ fail 0
+2026-12-18T09:18:05.7673943Z ℹ cancelled 0
+2026-12-18T09:18:05.7674167Z ℹ skipped 0
+2026-12-18T09:18:05.7674336Z ℹ todo 0
+2026-12-18T09:18:05.7674498Z ℹ duration_ms 1303.006288
+2026-12-18T09:18:05.7771173Z ##[group]Run pnpm check:links
+2026-12-18T09:18:05.7771381Z [36;1mpnpm check:links[0m
+2026-12-18T09:18:05.7802177Z shell: /usr/bin/bash -e {0}
+2026-12-18T09:18:05.7802361Z env:
+2026-12-18T09:18:05.7802530Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T09:18:05.7802734Z ##[endgroup]
+2026-12-18T09:18:05.8004285Z $ node scripts/check-doc-links.mjs
+2026-12-18T09:18:05.8368048Z Link check passed: 98 Markdown files.
+2026-12-18T09:18:05.8489923Z ##[group]Run pnpm test:links
+2026-12-18T09:18:05.8490123Z [36;1mpnpm test:links[0m
+2026-12-18T09:18:05.8520170Z shell: /usr/bin/bash -e {0}
+2026-12-18T09:18:05.8520322Z env:
+2026-12-18T09:18:05.8520474Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T09:18:05.8520650Z ##[endgroup]
+2026-12-18T09:18:05.8738974Z $ node --test scripts/check-doc-links.test.mjs
+2026-12-18T09:18:05.9381685Z ✔ relative, encoded and nested links resolve (1.299153ms)
+2026-12-18T09:18:05.9382647Z ✔ missing target is reported (0.205285ms)
+2026-12-18T09:18:05.9383781Z ✔ anchors are validated in the target document (0.724068ms)
+2026-12-18T09:18:05.9384616Z ✔ external URLs and bare anchors of external targets are skipped (0.076433ms)
+2026-12-18T09:18:05.9385342Z ✔ code blocks and inline code do not produce links (0.636887ms)
+2026-12-18T09:18:05.9444763Z ℹ tests 5
+2026-12-18T09:18:05.9444986Z ℹ suites 0
+2026-12-18T09:18:05.9445188Z ℹ pass 5
+2026-12-18T09:18:05.9456548Z ℹ fail 0
+2026-12-18T09:18:05.9457854Z ℹ cancelled 0
+2026-12-18T09:18:05.9458254Z ℹ skipped 0
+2026-12-18T09:18:05.9458519Z ℹ todo 0
+2026-12-18T09:18:05.9458867Z ℹ duration_ms 44.924095
+2026-12-18T09:18:05.9550232Z ##[group]Run pnpm test:security
+2026-12-18T09:18:05.9550430Z [36;1mpnpm test:security[0m
+2026-12-18T09:18:05.9579957Z shell: /usr/bin/bash -e {0}
+2026-12-18T09:18:05.9580092Z env:
+2026-12-18T09:18:05.9580242Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T09:18:05.9580418Z ##[endgroup]
+2026-12-18T09:18:05.9799041Z $ node --import tsx --test scripts/security-regressions.test.mjs
+2026-12-18T09:18:07.4566181Z ✔ SEC-R11-02/D1: cover paths stay inside a trusted workspace (2.3319ms)
+2026-12-18T09:18:07.4566849Z ✔ argv filter rejects traversal, absolute and Windows paths (0.171785ms)
+2026-12-18T09:18:07.4567369Z ✔ containment rejects escaping relative paths (0.407396ms)
+2026-12-18T09:18:07.4568010Z ✔ SEC-R11-04/D2/D3/D6: new-post is contained, exclusive and non-destructive (403.66894ms)
+2026-12-18T09:18:07.4568640Z ✔ new-post scaffold derives path-distinct ids for nested bundles (176.553594ms)
+2026-12-18T09:18:07.4569444Z ✔ new-post scaffold emits a feed-valid explicit id (E-R2-002 v1.1) (92.301142ms)
+2026-12-18T09:18:07.4588470Z ✔ SEC-R11-04/D1: new-post rejects a redirected src/content ancestor (79.464026ms)
+2026-12-18T09:18:07.4589425Z ✔ SEC-R11-04/D1: a symlinked workspace root is canonicalized, not rejected (83.242354ms)
+2026-12-18T09:18:10.0154469Z ✔ SEC-R11-04/D3: concurrent creation keeps exactly one post (110.435341ms)
+2026-12-18T09:18:10.0155328Z ✔ SEC-R11-12: package is marked private (0.74573ms)
+2026-12-18T09:18:10.0156356Z ✔ OD-01: env scanner resolves provable keys and fails closed (8.354284ms)
+2026-12-18T09:18:10.0157292Z ✔ OD-01: env scanner rejects mutable, shadowed, aliased and dynamic access (2.723974ms)
+2026-12-18T09:18:10.0157848Z ✔ OD-01: env scanner covers Astro/Svelte markup and TSX (3.461592ms)
+2026-12-18T09:18:10.0158648Z ✔ OD-01: env scanner sees whitespace/comment-separated import.meta (0.881201ms)
+2026-12-18T09:18:10.0159200Z ✔ OD-01: client source stays inside the public env projection (328.711902ms)
+2026-12-18T09:18:10.0159782Z ✔ OD-01/D5: config guard inspects supported hook forms and names the rest (0.918707ms)
+2026-12-18T09:18:10.0160432Z ✔ OD-01/D5: config loader detects a forbidden module registered through imports (593.063862ms)
+2026-12-18T09:18:11.0941293Z ✔ OD-01/D5: actual Astro/Vite config has no unaccounted unresolved entries (2605.503134ms)
+2026-12-18T09:18:11.0966266Z [VNDB] Unsafe cover id "../../SUNTORY-E2E-PWN", skipping
+2026-12-18T09:18:11.0969444Z ✔ SEC-R11-02/D1: cover directory initialization validates before mkdir (1.383088ms)
+2026-12-18T09:18:11.1115875Z [VNDB] Unsafe cover id "v456", skipping
+2026-12-18T09:18:11.1116832Z [VNDB] Unsafe cover id "link", skipping
+2026-12-18T09:18:11.9807586Z ✔ SEC-R11-02/D7: VNDB E2E keeps writes inside an owned workspace (18.010804ms)
+2026-12-18T09:18:11.9813443Z ✔ SEC-R11-04: new-post quotes YAML title/slug and blocks URL-encoded traversal (771.211671ms)
+2026-12-18T09:18:11.9823476Z ✔ SEC-R11-05a: serializeJsonLd prevents </script> breakout and about.astro uses it (4.499956ms)
+2026-12-18T09:18:11.9824240Z ✔ SEC-R11-05b: Calendar renders titles as text and preserves post ID segments (2.152223ms)
+2026-12-18T09:18:11.9824987Z ✔ SEC-R11-05c: renderTocItemHTML escapes text/attrs and rejects javascript: hrefs (0.187489ms)
+2026-12-18T09:18:11.9825688Z ✔ SEC-R11-08e: .gitignore ignores .env.* variants while keeping .env.example unignored (72.702589ms)
+2026-12-18T09:18:12.0129268Z ✔ SEC-R11-10a: og/[...slug].ts enforces src/public path containment and rejects symlinks (27.701196ms)
+2026-12-18T09:18:12.0130183Z ✔ SEC-R11-10b: subset-fonts.ts resolves font paths strictly inside public/ and rejects traversal/symlinks (21.194452ms)
+2026-12-18T09:18:12.1067788Z ℹ tests 27
+2026-12-18T09:18:12.1068062Z ℹ suites 0
+2026-12-18T09:18:12.1068239Z ℹ pass 27
+2026-12-18T09:18:12.1068367Z ℹ fail 0
+2026-12-18T09:18:12.1068506Z ℹ cancelled 0
+2026-12-18T09:18:12.1068653Z ℹ skipped 0
+2026-12-18T09:18:12.1068819Z ℹ todo 0
+2026-12-18T09:18:12.1068984Z ℹ duration_ms 6100.487307
+2026-12-18T09:18:12.1188445Z ##[group]Run node --import tsx --test scripts/ci-workflow-performance.test.mjs scripts/lib/dep-compat-consumer.test.mjs
+2026-12-18T09:18:12.1188953Z [36;1mnode --import tsx --test scripts/ci-workflow-performance.test.mjs scripts/lib/dep-compat-consumer.test.mjs[0m
+2026-12-18T09:18:12.1219870Z shell: /usr/bin/bash -e {0}
+2026-12-18T09:18:12.1220023Z env:
+2026-12-18T09:18:12.1220179Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T09:18:12.1220366Z ##[endgroup]
+2026-12-18T09:18:12.2802191Z ✔ check and build keep frozen install without pnpm store cache until trusted (0.944406ms)
+2026-12-18T09:18:12.2847160Z ✔ docs critical path uses shallow fetch only where full history is not required (0.150614ms)
+2026-12-18T09:18:12.2856486Z ✔ Check job runs CI workflow performance guard suite (0.154921ms)
+2026-12-18T09:18:12.2857235Z ✔ package producers run after capture and before production build (0.092738ms)
+2026-12-18T09:18:12.2858066Z ✔ pnpm setup must not enable store cache (0.113158ms)
+2026-12-18T09:18:12.2858686Z ✔ each build job step invokes pnpm build at most once (0.15494ms)
+2026-12-18T09:18:12.2859324Z ✔ Playwright steps in build job use explicit per-step scope guards (0.222321ms)
+2026-12-18T09:18:12.2860036Z ✔ qualifying budget manifest uses production wall time without zero fallback (0.55803ms)
+2026-12-18T09:18:12.3252932Z capacity 2026-12-18T09:18:12.324Z before npm consumer build freeBytes=90734309376
+2026-12-18T09:18:12.3253696Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-18T09:18:12.3254226Z /dev/root       145G   60G   85G  42% /
+2026-12-18T09:18:12.4156126Z capacity 2026-12-18T09:18:12.415Z after npm consumer build freeBytes=90734292992
+2026-12-18T09:18:12.4156656Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-18T09:18:12.4157257Z /dev/root       145G   60G   85G  42% /
+2026-12-18T09:18:12.4698209Z capacity 2026-12-18T09:18:12.469Z before npm consumer build freeBytes=90734301184
+2026-12-18T09:18:12.4698699Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-18T09:18:12.4699008Z /dev/root       145G   60G   85G  42% /
+2026-12-18T09:18:12.5637059Z capacity 2026-12-18T09:18:12.563Z after npm consumer build freeBytes=90734284800
+2026-12-18T09:18:12.5637517Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-18T09:18:12.5637715Z /dev/root       145G   60G   85G  42% /
+2026-12-18T09:18:12.6179752Z capacity 2026-12-18T09:18:12.617Z before npm consumer build freeBytes=90734292992
+2026-12-18T09:18:12.6180228Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-18T09:18:12.6180540Z /dev/root       145G   60G   85G  42% /
+2026-12-18T09:18:12.7098118Z capacity 2026-12-18T09:18:12.709Z after npm consumer build freeBytes=90734280704
+2026-12-18T09:18:12.7098591Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-18T09:18:12.7099093Z /dev/root       145G   60G   85G  42% /
+2026-12-18T09:18:12.7117493Z ✔ finalizeConsumerBuildRecord rejects blocked capacity before status zero (1.245364ms)
+2026-12-18T09:18:12.7121106Z ✔ finalizeConsumerBuildRecord fails on partial output with non-zero exit (0.317302ms)
+2026-12-18T09:18:12.7121514Z ✔ isRetryableConsumerBuildFailure reads child stderr without surfacing it (0.106608ms)
+2026-12-18T09:18:12.7121905Z ✔ runConsumerBuildWithRetry surfaces real partial npm build failure (190.465492ms)
+2026-12-18T09:18:12.7122318Z ✔ runConsumerBuildWithRetry retries font failures recorded on the child process (293.715262ms)
+2026-12-18T09:18:12.7190985Z ℹ tests 13
+2026-12-18T09:18:12.7191232Z ℹ suites 0
+2026-12-18T09:18:12.7191436Z ℹ pass 13
+2026-12-18T09:18:12.7191631Z ℹ fail 0
+2026-12-18T09:18:12.7191835Z ℹ cancelled 0
+2026-12-18T09:18:12.7192045Z ℹ skipped 0
+2026-12-18T09:18:12.7192230Z ℹ todo 0
+2026-12-18T09:18:12.7192447Z ℹ duration_ms 570.752617
+2026-12-18T09:18:12.7397835Z ##[group]Run pnpm astro check
+2026-12-18T09:18:12.7398068Z [36;1mpnpm astro check[0m
+2026-12-18T09:18:12.7428072Z shell: /usr/bin/bash -e {0}
+2026-12-18T09:18:12.7428261Z env:
+2026-12-18T09:18:12.7428444Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T09:18:12.7428620Z ##[endgroup]
+2026-12-18T09:18:12.7901321Z $ astro check
+2026-12-18T09:18:14.9511416Z [2m09:18:14[22m [34m[suntory-theme][39m suntory-theme: config validated (1 locales), server-only boundary active
+2026-12-18T09:18:15.2899559Z [2m09:18:15[22m [34m[content][39m Syncing content
+2026-12-18T09:18:17.0976831Z [2m09:18:17[22m [34m[content][39m Synced content
+2026-12-18T09:18:17.0987887Z [2m09:18:17[22m [34m[types][39m Generated [2m2.09s[22m
+2026-12-18T09:18:17.1045481Z [2m09:18:17[22m [34m[check][39m Getting diagnostics for Astro files in /home/runner/work/Suntory/Suntory...
+2026-12-18T09:18:20.1508354Z [96msrc/collections.ts[0m:[93m118[0m:[93m14[0m - [93mwarning[0m[90m ts(6385): [0m'ZodIssueCode' is deprecated.
+2026-12-18T09:18:20.1509085Z 
+2026-12-18T09:18:20.1510360Z [7m118[0m      code: z.ZodIssueCode.custom,
+2026-12-18T09:18:20.1510903Z [7m   [0m [93m             ~~~~~~~~~~~~[0m
+2026-12-18T09:18:20.1511209Z 
+2026-12-18T09:18:21.1995562Z [96msrc/components/layout/PostMeta.astro[0m:[93m55[0m:[93m2[0m - [93mwarning[0m[90m ts(6133): [0m'password' is declared but its value is never read.
+2026-12-18T09:18:21.1996624Z 
+2026-12-18T09:18:21.1997244Z [7m55[0m  password,
+2026-12-18T09:18:21.1997729Z [7m  [0m [93m ~~~~~~~~[0m
+2026-12-18T09:18:21.1998034Z 
+2026-12-18T09:18:22.2947832Z Result (266 files): 
+2026-12-18T09:18:22.2948134Z - 0 errors
+2026-12-18T09:18:22.2948358Z - 0 warnings
+2026-12-18T09:18:22.2948507Z - 2 hints
+2026-12-18T09:18:22.2948582Z 
+2026-12-18T09:18:22.3993668Z ##[group]Run pnpm type-check
+2026-12-18T09:18:22.3993853Z [36;1mpnpm type-check[0m
+2026-12-18T09:18:22.4023573Z shell: /usr/bin/bash -e {0}
+2026-12-18T09:18:22.4023716Z env:
+2026-12-18T09:18:22.4024004Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T09:18:22.4024204Z ##[endgroup]
+2026-12-18T09:18:22.4248181Z $ tsc --noEmit --isolatedDeclarations
+2026-12-18T09:18:24.9150981Z Post job cleanup.
+2026-12-18T09:18:25.0064581Z Pruning is unnecessary.
+2026-12-18T09:18:25.0234298Z Post job cleanup.
+2026-12-18T09:18:25.0815078Z [command]/usr/bin/git version
+2026-12-18T09:18:25.0880998Z git version 2.56.1
+2026-12-18T09:18:25.0904029Z Temporarily overriding HOME='/home/runner/work/_temp/3672f494-a118-4028-9f79-7e935b76be28' before making global git config changes
+2026-12-18T09:18:25.0904808Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T09:18:25.0907819Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Suntory/Suntory
+2026-12-18T09:18:25.0941758Z Removing SSH command configuration
+2026-12-18T09:18:25.0947151Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T09:18:25.0980576Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T09:18:25.1237308Z Removing HTTP extra header
+2026-12-18T09:18:25.1242302Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T09:18:25.1280116Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T09:18:25.1502898Z Removing includeIf entries pointing to credentials config files
+2026-12-18T09:18:25.1508381Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T09:18:25.1535182Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T09:18:25.1855214Z Post job cleanup.
+2026-12-18T09:18:25.2742199Z Cleaning up orphan processes

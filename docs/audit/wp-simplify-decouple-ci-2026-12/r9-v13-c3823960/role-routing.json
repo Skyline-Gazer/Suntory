@@ -1,0 +1,78 @@
+{
+  "candidate": "c3823960f381f29bdc0872d8e7395d9d0e66e93a",
+  "tree": "07bfa020e585cd38e7d05002a8e9f17fe4a4e084",
+  "mandatory_subagent_model": "cursor/composer-2.5",
+  "provider": "magpie",
+  "routing_override": {
+    "source": "Owner Override — Mandatory Model Routing, 2026-12-18",
+    "scope": "all #154 and successor-session subagents except Codex GC",
+    "explicit_dispatch_binding_required": true,
+    "prompt_only_binding_allowed": false,
+    "fallback_allowed": false,
+    "unavailable_behavior": "fail-closed BLOCKED",
+    "role_isolation_required": true
+  },
+  "sessions": {
+    "Singer": {
+      "session_id": "01a28861-74c9-7821-bd13-06d9a0451f60",
+      "jsonl": "/home/ian/.codex/sessions/2026/12/18/rollout-2026-12-18T17-00-18-01a28861-74c9-7821-bd13-06d9a0451f60.jsonl",
+      "evidence_fields": ["turn_context.model", "token_usage_record.payload.model", "event_msg.payload.guardian.model"],
+      "role": "sole implementation actor",
+      "runtime_verification": {
+        "observed_model": "cursor/composer-2.5",
+        "provider_route": "magpie",
+        "last_turn_context_at": "2026-12-18T09:33:36.651Z",
+        "last_token_usage_at": "2026-12-18T09:36:34.112Z"
+      }
+    },
+    "Independent Reviewer": {
+      "name": "Kierkegaard",
+      "session_id": "01a28861-75c1-7990-b0bf-7373bea51f02",
+      "jsonl": "/home/ian/.codex/sessions/2026/12/18/rollout-2026-12-18T17-00-18-01a28861-75c1-7990-b0bf-7373bea51f02.jsonl",
+      "evidence_fields": ["turn_context.model", "token_usage_record.payload.model"],
+      "role": "independent QA and review, no implementation or Gate signature",
+      "runtime_verification": {
+        "observed_model": "cursor/composer-2.5",
+        "provider_route": "magpie",
+        "last_turn_context_at": "2026-12-18T09:55:03.886Z",
+        "last_token_usage_at": "2026-12-18T09:56:48.725Z"
+      }
+    },
+    "Gate Owner": {
+      "name": "Euclid",
+      "session_id": "01a28861-7670-7471-a6ea-8316019b7e72",
+      "jsonl": "/home/ian/.codex/sessions/2026/12/18/rollout-2026-12-18T17-00-18-01a28861-7670-7471-a6ea-8316019b7e72.jsonl",
+      "evidence_fields": ["turn_context.model", "token_usage_record.payload.model"],
+      "role": "sole GATE-SIMPLIFY-DECOUPLE-CI Owner, no implementation",
+      "runtime_verification": {
+        "observed_model": "cursor/composer-2.5",
+        "provider_route": "magpie",
+        "last_turn_context_at": "2026-12-18T09:55:08.712Z",
+        "last_token_usage_at": "2026-12-18T09:57:30.934Z"
+      }
+    }
+  },
+  "routing_files": {
+    "codex_agents": {"path": "/home/ian/.codex/AGENTS.md", "sha256": "2da53fa053b168af99c2b7626b98fcc17c918a39919f72b40dde9f20d97c3100"},
+    "codex_config": {"path": "/home/ian/.codex/config.toml", "sha256": "47e773b7295aa0f9d4094f903c30965bea0e20ee5c003a7aaec1c6855ceb449c"},
+    "backup_agents": {"path": "/home/ian/.codex/routing-backup-20261218/AGENTS.md", "sha256": "e46cf392193fa08b239de7367f44801d4e1688fe3eb96a409bbd6e236b9cab1c"},
+    "backup_config": {"path": "/home/ian/.codex/routing-backup-20261218/config.toml", "sha256": "a583ec563529bf30f2786e498a958026f0ba03cbfa2538bedf030ce477fb994c"}
+  },
+  "historical_sessions_preserved": {
+    "Singer": "01a286c9-9baf-7da1-9866-6667fe31dbb1",
+    "Independent Reviewer": "01a286c9-bcbb-7ce0-a763-03bfdb488e52",
+    "Gate Owner": "01a286c9-bd20-7b12-9c8c-42622111f8a4"
+  },
+  "provider_verification": {
+    "session_journal_provider_field": null,
+    "configured_model_provider": "magpie",
+    "config_path": "/home/ian/.codex/config.toml",
+    "config_sha256": "47e773b7295aa0f9d4094f903c30965bea0e20ee5c003a7aaec1c6855ceb449c",
+    "agents_path": "/home/ian/.codex/AGENTS.md",
+    "agents_sha256": "2da53fa053b168af99c2b7626b98fcc17c918a39919f72b40dde9f20d97c3100",
+    "conclusion": "all three isolated role sessions executed with cursor/composer-2.5 on the configured magpie provider route"
+  },
+  "role_isolation": true,
+  "fallback_allowed": false,
+  "unavailable_behavior": "BLOCKED"
+}
